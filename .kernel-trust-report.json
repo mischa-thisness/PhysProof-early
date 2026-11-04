@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T03:36:10.519771+00:00",
+  "generated": "2026-11-04T04:42:10.684919+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2455,7 +2455,9 @@
     "PhysProof.Physics.Quantum.GridEdgeCircuit": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEdgeGround": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEntropy": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridEntropyConditional": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEntropyContinuity": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridEntropyRegionDistance": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEntropySubadditivity": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEntropySubmodularity": "kernel-pure",
     "PhysProof.Physics.Quantum.GridLocalAction": "kernel-pure",
@@ -2539,6 +2541,7 @@
     "PhysProof.Targets.GridSwapBoundary": "kernel-pure",
     "PhysProof.Targets.GridSwapSharpness": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxBellControls": "kernel-pure",
+    "PhysProof.Targets.GridThreeBoxClusterControls": "kernel-pure",
     "PhysProof.Targets.GridThreeBoxGHZControls": "kernel-pure",
     "PhysProof.Targets.GridTwoLayerGapFidelity": "kernel-pure",
     "PhysProof.Targets.GridTwoLayerGapObstruction": "kernel-pure",
@@ -2717,9 +2720,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 1163,
-    "modules": 1163,
-    "import_edges": 2400,
+    "files_scanned": 1166,
+    "modules": 1166,
+    "import_edges": 2406,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2738,7 +2741,7 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 1080,
+      "kernel-pure": 1083,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 77
     },

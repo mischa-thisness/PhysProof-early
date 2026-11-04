@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-04T04:03:59.392215+00:00",
-  "source_revision": "8231f131f96bfd8e874edd281179fb9100dae8d8",
+  "generated_at": "2026-11-04T05:11:56.025515+00:00",
+  "source_revision": "45ce18eebe46d6836b478ab3f62d9269bee6d2cb",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1049-two-sided-three-box-tripartite-info-and-subadditivity-submodularity-bridge",
-        "session_id": "1049",
-        "title": "Session 1049 — Subadditivity & submodularity entropy bridge, surcharge-free disjoint union MI/CMI, separate-box disjoint dual-properBox hierarchy, two-sided three-box tripartite information (|I_3|) (24 theorems), L=3 four-site GHZ positive-I_3 control & overlap SSA (14 Codex guards: 10 theorems + 4 definitions) & R4 uv_stability re-derivation",
-        "outcome": "Proved 24 new pure-kernel theorems (0 definitions; +1,333 lines, 12,286 -> 13,619 lines; 472 assert_pure_kernel guards total) and 2 compiled L=2 bellGridState example declarations in PhysProof/Targets/GridIsoperimetry.lean (SHA-256 3c1b09d5c651a461baa9a3aad90d36f8ae5e8c301b5eb8ac0aa017b422f8df0d, Attempt #45 on uniform_area_law_unconditional), reviewed and byte-identically integrated 3 submitted Codex worker tasks under pexp-1027-01 across 3 new Lean modules (14 assert_pure_kernel guards = 10 public theorems + 4 public definitions: PhysProof/Physics/Quantum/GridEntropySubadditivity.lean at e888fbb7429588a8084397a84a9b1634086e3461, PhysProof/Targets/GridThreeBoxGHZControls.lean at f0f3430037c21d7e3e1502399fa77a52e6c5981c, and PhysProof/Physics/Quantum/GridEntropySubmodularity.lean at f756230a3755339882155b5a1b809b8ff232eb46), and completed the Session 1049 R4 blocker re-derivation of uv_stability (PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean:403, Attempt #32).",
+        "id": "session-1050-unrestricted-submodularity-mi-properbox3-and-cluster-tripartite-controls",
+        "session_id": "1050",
+        "title": "Session 1050 — Unrestricted submodularity MI, overlap-free properBox₂/everyLine_properBox₂, surcharge-free three-box properBox₃ hierarchy, difference-region MI bounds (25 theorems), region-distance/conditional entropy & L=3 cluster negative-I_3 control (16 new Codex guards: 14 theorems + 2 definitions, plus 3 s1049 ancestry merges) & R4 latticeGapSurvivesContinuumLimit_unconditional re-derivation",
+        "outcome": "Proved 25 new pure-kernel theorems (0 definitions; +975 lines, 13,619 -> 14,594 lines; 497 assert_pure_kernel guards total) and 2 compiled L=2 bellGridState example declarations in PhysProof/Targets/GridIsoperimetry.lean (SHA-256 e46718a4d44b4b59e89176267c038090398cb89520a7d4e0cd8e6a660e156361, Attempts #46-#47 on uniform_area_law_unconditional), reviewed and byte-identically integrated 3 new Session 1050 Codex worker leaves under pexp-1027-01 across 3 new Lean modules (16 assert_pure_kernel guards = 14 public theorems + 2 public definitions and 16 compiled inline example controls: PhysProof/Physics/Quantum/GridEntropyRegionDistance.lean at b980f12c6042e0afcd23a01cb913597f5a780b20, PhysProof/Physics/Quantum/GridEntropyConditional.lean at 06d3877af4e5ca45d0f8be85640420a263afde90, and PhysProof/Targets/GridThreeBoxClusterControls.lean at 0ad37dfb557993b426a7b504f663a0f1d62bb66a) alongside --no-ff Git ancestry merges of the 3 already-landed Session 1049 Codex leaves (e888fbb74, f0f343003, f756230a3, preserving all 16+29+22=67 owned files byte-identically for registry closure), and completed the Session 1050 R4 blocker re-derivation of latticeGapSurvivesContinuumLimit_unconditional (PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:198, Attempt #36).",
         "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-04T03:21:00Z",
-        "record_path": "JOURNAL/continuity/session-1049-two-sided-three-box-tripartite-info-and-subadditivity-submodularity-bridge.json",
-        "investigation_id": "gemini-two-sided-three-box-tripartite-info-and-subadditivity-submodularity-bridge-2026-11-03",
+        "recorded_at": "2026-11-04T04:23:00Z",
+        "record_path": "JOURNAL/continuity/session-1050-unrestricted-submodularity-mi-properbox3-and-cluster-tripartite-controls.json",
+        "investigation_id": "gemini-unrestricted-submodularity-mi-and-cluster-integration-2026-11-03",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "1049",
+    "latest_session": "1050",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1389,7 +1389,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "8231f131f96bfd8e874edd281179fb9100dae8d8",
+      "to_revision": "45ce18eebe46d6836b478ab3f62d9269bee6d2cb",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1401,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "8231f131f96bfd8e874edd281179fb9100dae8d8",
+          "to_revision": "45ce18eebe46d6836b478ab3f62d9269bee6d2cb",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1559,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "8231f131f96bfd8e874edd281179fb9100dae8d8",
+      "revision": "45ce18eebe46d6836b478ab3f62d9269bee6d2cb",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "d6255832aac950a9717a68e96a7591a0c17dc9e30888df0d1bfbf7ab1cbf1c2a"
+      "fingerprint": "32692dfcf612ad14445267510b85a96886d90fbb8cb22a372f57a05698f1f248"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-11-03T00:39:57Z",
-      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 8c74287af031).",
+      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current f24a5ab59fff).",
       "fingerprint": "a925f3507c5f0a4f6dbb17375eb6ce366fe49ba09f1612ad1f25e359c65176be",
-      "current_fingerprint": "8c74287af0311c0cae1842f64ccf5a96b90a9cce964f6e955b46eba08dbd87e7"
+      "current_fingerprint": "f24a5ab59fff40277b6cbb7da8f7b0c3523fe78dc32fb50a9047d2740c17fa34"
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1587,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-04T03:15:27.418001+00:00",
+      "recorded_at": "2026-11-04T04:21:37.832323+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1597,11 +1597,11 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 1164,
+      "modules_measured": 1167,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 16346
+      "excluded_unresolved_consumers": 16391
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1611,10 +1611,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1796,
+    "review_lag_commits": 1812,
     "fingerprints": {
-      "lean_sources": "d6255832aac950a9717a68e96a7591a0c17dc9e30888df0d1bfbf7ab1cbf1c2a",
-      "census": "330883a2254121fbee6aa0bedd48c3df9dfb67aeecd12f5975d5f0dcf8960e6b",
+      "lean_sources": "32692dfcf612ad14445267510b85a96886d90fbb8cb22a372f57a05698f1f248",
+      "census": "d0f36b8c32b0a51ea9b4425dc641877742872741f270cc94eda1a8dde144b6db",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

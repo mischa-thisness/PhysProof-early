@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-04T04:36:49Z",
+  "generated_at": "2026-11-04T05:51:02Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -101,8 +101,8 @@
       "class": "attackable",
       "verdict": "GREEN",
       "raw_verdict": "GREEN",
-      "attempts": 43,
-      "real_attempts": 20,
+      "attempts": 45,
+      "real_attempts": 21,
       "distinct_families": 4,
       "probes": 3,
       "mathlib_searches": 1,
@@ -112,8 +112,8 @@
       "family_counts": {
         "mathlib-lookup": 1,
         "decomposition": 15,
-        "direct": 4,
-        "verification": 4,
+        "direct": 5,
+        "verification": 5,
         "legacy": 19
       },
       "sessions_touched": [
@@ -152,7 +152,8 @@
         1047,
         1048,
         1049,
-        1050
+        1050,
+        1051
       ],
       "unmet": []
     },
@@ -1099,7 +1100,7 @@
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 29,
+      "attempts": 30,
       "real_attempts": 22,
       "distinct_families": 4,
       "probes": 0,
@@ -1108,7 +1109,7 @@
       "postmortem_written": false,
       "ladder_max_step": 8,
       "family_counts": {
-        "verification": 7,
+        "verification": 8,
         "brute": 19,
         "decomposition": 2,
         "direct": 1
@@ -1122,7 +1123,8 @@
         920,
         957,
         980,
-        1031
+        1031,
+        1051
       ],
       "unmet": []
     },

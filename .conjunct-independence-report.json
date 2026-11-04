@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T03:35:56.412133+00:00",
+  "generated": "2026-11-04T04:41:56.327822+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -5451,7 +5451,7 @@
           "witness": {
             "name": "exists_flip",
             "file": "PhysProof/Targets/GridIsoperimetry.lean",
-            "line": 112,
+            "line": 115,
             "instance": "k"
           }
         },
@@ -5542,7 +5542,7 @@
           "witness": {
             "name": "exists_flip",
             "file": "PhysProof/Targets/GridIsoperimetry.lean",
-            "line": 112,
+            "line": 115,
             "instance": "k"
           }
         },
@@ -6338,7 +6338,7 @@
           "witness": {
             "name": "exists_flip",
             "file": "PhysProof/Targets/GridIsoperimetry.lean",
-            "line": 112,
+            "line": 115,
             "instance": "k"
           }
         },
@@ -6496,7 +6496,7 @@
           "witness": {
             "name": "exists_flip",
             "file": "PhysProof/Targets/GridIsoperimetry.lean",
-            "line": 112,
+            "line": 115,
             "instance": "k"
           }
         },
@@ -10228,7 +10228,7 @@
           "witness": {
             "name": "exists_flip",
             "file": "PhysProof/Targets/GridIsoperimetry.lean",
-            "line": 112,
+            "line": 115,
             "instance": "k"
           }
         }
@@ -15524,6 +15524,125 @@
         }
       ],
       "evidence_strength": "weak"
+    },
+    {
+      "name": "threeBoxCluster_entropies",
+      "file": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "line": 337,
+      "kind": "theorem-conclusion",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "conjunct_heads": [
+        "vonNeumannEntropy",
+        "vonNeumannEntropy",
+        "vonNeumannEntropy",
+        "vonNeumannEntropy",
+        "vonNeumannEntropy",
+        "vonNeumannEntropy",
+        "vonNeumannEntropy"
+      ],
+      "proof_components": 7,
+      "suspicious_pairs": [
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 1,
+          "text_i": "vonNeumannEntropy threeBoxClusterState threeBoxBellF = Real.log 2",
+          "text_j": "vonNeumannEntropy threeBoxClusterState threeBoxBellG = Real.log 2",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 1 and 2 are identical: `entropy_two _ (by tauto)`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 2,
+          "text_i": "vonNeumannEntropy threeBoxClusterState threeBoxBellF = Real.log 2",
+          "text_j": "vonNeumannEntropy threeBoxClusterState threeBoxBellH = Real.log 2",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 1 and 3 are identical: `entropy_two _ (by tauto)`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 0,
+          "conjunct_j": 3,
+          "text_i": "vonNeumannEntropy threeBoxClusterState threeBoxBellF = Real.log 2",
+          "text_j": "vonNeumannEntropy threeBoxClusterState (threeBoxBellF \u222a threeBoxBellG) = Real.log 2",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 1 and 4 are identical: `entropy_two _ (by tauto)`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 2,
+          "text_i": "vonNeumannEntropy threeBoxClusterState threeBoxBellG = Real.log 2",
+          "text_j": "vonNeumannEntropy threeBoxClusterState threeBoxBellH = Real.log 2",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 2 and 3 are identical: `entropy_two _ (by tauto)`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 1,
+          "conjunct_j": 3,
+          "text_i": "vonNeumannEntropy threeBoxClusterState threeBoxBellG = Real.log 2",
+          "text_j": "vonNeumannEntropy threeBoxClusterState (threeBoxBellF \u222a threeBoxBellG) = Real.log 2",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 2 and 4 are identical: `entropy_two _ (by tauto)`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 2,
+          "conjunct_j": 3,
+          "text_i": "vonNeumannEntropy threeBoxClusterState threeBoxBellH = Real.log 2",
+          "text_j": "vonNeumannEntropy threeBoxClusterState (threeBoxBellF \u222a threeBoxBellG) = Real.log 2",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 3 and 4 are identical: `entropy_two _ (by tauto)`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        },
+        {
+          "conjunct_i": 4,
+          "conjunct_j": 5,
+          "text_i": "vonNeumannEntropy threeBoxClusterState (threeBoxBellF \u222a threeBoxBellH) = 2 * Real.log 2",
+          "text_j": "vonNeumannEntropy threeBoxClusterState (threeBoxBellG \u222a threeBoxBellH) = 2 * Real.log 2",
+          "evidence": [
+            {
+              "kind": "shared-proof-component",
+              "detail": "proof components 5 and 6 are identical: `entropy_four _ (by tauto)`"
+            }
+          ],
+          "pair_strength": "moderate",
+          "reading": "independence of these two conjuncts is NOT established; syntactic overlap only"
+        }
+      ],
+      "evidence_strength": "moderate"
     },
     {
       "name": "casini_bekenstein_from_relative_entropy_unconditional",
@@ -30078,16 +30197,16 @@
     }
   ],
   "stats": {
-    "files_scanned": 1163,
-    "declarations_scanned": 33609,
+    "files_scanned": 1166,
+    "declarations_scanned": 33683,
     "predicates_with_arity_ge_3": 174,
     "arity_earned": 2,
     "arity_partially_earned": 3,
     "arity_unaudited": 153,
     "predicates_with_suspicious_pairs": 14,
-    "theorem_conjunctions_seen": 3029,
-    "theorem_conjunctions_flagged": 257,
+    "theorem_conjunctions_seen": 3030,
+    "theorem_conjunctions_flagged": 258,
     "instance_duplicate_components": 58,
-    "total_findings": 329
+    "total_findings": 330
   }
 }

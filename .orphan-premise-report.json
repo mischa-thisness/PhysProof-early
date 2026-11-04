@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T03:36:07.888948+00:00",
+  "generated": "2026-11-04T04:42:08.264899+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -5760,20 +5760,20 @@
   ],
   "skipped_external": {
     "distinct_symbols": 337,
-    "total_occurrences": 17839,
+    "total_occurrences": 18061,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Finset",
-        2394
+        2564
       ],
       [
         "Fin",
-        1533
+        1540
       ],
       [
         "List",
-        1049
+        1059
       ],
       [
         "Set",
@@ -5793,7 +5793,7 @@
       ],
       [
         "Fintype",
-        443
+        445
       ],
       [
         "h",
@@ -5825,7 +5825,7 @@
       ],
       [
         "\u03b9",
-        289
+        298
       ],
       [
         "TopologicalSpace",
@@ -5833,7 +5833,7 @@
       ],
       [
         "DecidableEq",
-        255
+        259
       ],
       [
         "CompleteSpace",
@@ -5849,7 +5849,7 @@
       ],
       [
         "NeZero",
-        194
+        197
       ],
       [
         "Bool",
@@ -5857,7 +5857,7 @@
       ],
       [
         "Disjoint",
-        167
+        175
       ],
       [
         "POVM",
@@ -5865,7 +5865,7 @@
       ],
       [
         "\u03b1",
-        125
+        127
       ],
       [
         "Option",
@@ -5887,7 +5887,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 259,
-    "total_occurrences": 8988,
+    "total_occurrences": 9031,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -5896,7 +5896,7 @@
       ],
       [
         "State",
-        524
+        550
       ],
       [
         "E",
@@ -5908,7 +5908,7 @@
       ],
       [
         "Configuration",
-        270
+        283
       ],
       [
         "Site",
@@ -6069,15 +6069,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 1163,
-    "declarations_parsed": 36384,
+    "files_scanned": 1166,
+    "declarations_parsed": 36476,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
-    "definition_sites": 7427,
-    "producer_symbols": 2002,
-    "theorems_with_premises": 14700,
+    "definition_sites": 7437,
+    "producer_symbols": 2003,
+    "theorems_with_premises": 14758,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 8988,
+    "data_alias_premises_skipped": 9031,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
     "findings_total": 134,

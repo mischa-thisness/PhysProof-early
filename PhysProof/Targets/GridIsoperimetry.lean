@@ -4,6 +4,7 @@ import PhysProof.Physics.Quantum.GridEntropySubadditivity
 import PhysProof.Physics.Quantum.GridEntropySubmodularity
 import PhysProof.Physics.Quantum.GridEntropyRegionDistance
 import PhysProof.Physics.Quantum.GridEntropyConditional
+import PhysProof.Physics.Quantum.GridEntropyRegionStability
 import PhysProof.Util.AssertPureKernel
 
 /-!
@@ -13169,6 +13170,567 @@ theorem mutualInformation_le_add_vonNeumannEntropy_sdiff_right
   rw [mutualInformation_comm]
   exact mutualInformation_le_add_vonNeumannEntropy_sdiff_left Ω hΩ B A
 
+/-! ### Symmetric-Difference Region-Perturbation Stability Hierarchy
+
+Lifting `GridEntropyRegionStability` (`abs_vonNeumannEntropy_conditional_region_sub_le` and
+`abs_vonNeumannEntropy_mutual_region_sub_le`) to `conditionalEntropy`, `mutualInformation`,
+`conditionalMutualInformation`, and `tripartiteInformation`, and combining with the 2D proper-box
+isoperimetric inequality and `D`-bounded-use `edge_circuit` dynamical bounds. Because
+`(A ∆ A') \ B ⊆ A ∆ A'` and `(A ∆ A') \ (B ∪ C) ⊆ (A ∆ A') \ C ⊆ A ∆ A'`, proper-box confinement
+of the unconditioned symmetric difference `symmDiff A A'` (or `symmDiff A A' \ C` for CMI)
+automatically confines every relative-complement perturbation term with zero geometric hypotheses
+on the unperturbed regions `B, C`. -/
+
+/-- **Conditional-entropy region-perturbation stability (`|S_Ω(A | B) - S_Ω(A' | B)| ≤ S_Ω((A ∆ A') \ B)`):**
+Perturbing `A` to `A'` with conditioner `B` fixed changes `conditionalEntropy` by at most the
+entropy of the changed sites outside `B`. -/
+theorem abs_conditionalEntropy_region_sub_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B : Finset (Vertex L)) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A' B| ≤
+      vonNeumannEntropy Ω (symmDiff A A' \ B) :=
+  abs_vonNeumannEntropy_conditional_region_sub_le Ω hΩ A A' B
+
+/-- **Conditional-entropy region-perturbation relative-cardinality bound:**
+`|S_Ω(A | B) - S_Ω(A' | B)| ≤ |(A ∆ A') \ B| * log q`. -/
+theorem abs_conditionalEntropy_region_sub_le_card
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B : Finset (Vertex L)) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A' B| ≤
+      (symmDiff A A' \ B).card * Real.log q :=
+  abs_vonNeumannEntropy_conditional_region_sub_le_card Ω hΩ A A' B
+
+/-- **Conditional-entropy region-perturbation symmetric-difference cardinality bound:**
+`|S_Ω(A | B) - S_Ω(A' | B)| ≤ |A ∆ A'| * log q`. -/
+theorem abs_conditionalEntropy_region_sub_le_card_symmDiff
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B : Finset (Vertex L)) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A' B| ≤
+      (symmDiff A A').card * Real.log q := by
+  refine (abs_conditionalEntropy_region_sub_le_card Ω hΩ A A' B).trans ?_
+  have hc : ((symmDiff A A' \ B).card : ℝ) ≤ (symmDiff A A').card := by
+    exact_mod_cast Finset.card_le_card (Finset.sdiff_subset : symmDiff A A' \ B ⊆ symmDiff A A')
+  exact mul_le_mul_of_nonneg_right hc (Real.log_natCast_nonneg q)
+
+/-- **Disjoint-perturbation conditional-entropy stability:**
+When `Disjoint (symmDiff A A') B`, `|S_Ω(A | B) - S_Ω(A' | B)| ≤ S_Ω(A ∆ A')`. -/
+theorem abs_conditionalEntropy_region_sub_le_vonNeumannEntropy_of_disjoint
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    {A A' B : Finset (Vertex L)} (hD : Disjoint (symmDiff A A') B) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A' B| ≤
+      vonNeumannEntropy Ω (symmDiff A A') := by
+  have h := abs_conditionalEntropy_region_sub_le Ω hΩ A A' B
+  rwa [Finset.sdiff_eq_self_of_disjoint hD] at h
+
+/-- **Proper-box boundary-area bound on conditional-entropy region perturbation:**
+When `symmDiff A A' \ B` is supported in a proper 2D box `R × S`,
+`|S_Ω(A | B) - S_Ω(A' | B)| ≤ (min(|S|, |R|) * log q) * boundary ((A ∆ A') \ B)`. -/
+theorem abs_conditionalEntropy_region_sub_le_min_colRow_log_bdry_of_properBox
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' \ B → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' \ B → i ∈ R) :
+    |conditionalEntropy Ω A B - conditionalEntropy Ω A' B| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) * boundary (symmDiff A A' \ B) :=
+  (abs_conditionalEntropy_region_sub_le Ω hΩ A A' B).trans
+    (vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_properBox
+      Ω hΩ (symmDiff A A' \ B) S R hproperS hproperR hS hR)
+
+/-- **Bounded-use edge-circuit boundary-area bound on conditional-entropy region perturbation:**
+For any `D`-bounded-use edge-circuit state `Ω`,
+`|S_Ω(A | B) - S_Ω(A' | B)| ≤ (2 * D * log q) * boundary ((A ∆ A') \ B)`. -/
+theorem abs_conditionalEntropy_region_sub_edge_circuit_le_boundary
+    {q : ℕ} (gs : List (EdgeGate L q))
+    (A A' B : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    |conditionalEntropy
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B -
+      conditionalEntropy
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A' B| ≤
+      (2 * D * Real.log q) * boundary (symmDiff A A' \ B) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  exact (abs_conditionalEntropy_region_sub_le _ hΩ A A' B).trans
+    (entropy_edge_circuit_le_boundary gs (symmDiff A A' \ B) c D hD)
+
+/-- **Joint dynamical-and-geometric proper-box bound on conditional-entropy region perturbation:**
+When `symmDiff A A' \ B` lies in a proper 2D box `R × S`, any `D`-bounded-use edge-circuit state
+`Ω` satisfies
+`|S_Ω(A | B) - S_Ω(A' | B)| ≤ (min (2 * D) (min |S| |R|) * log q) * boundary ((A ∆ A') \ B)`. -/
+theorem abs_conditionalEntropy_region_sub_edge_circuit_le_min_depth_properBox
+    {q : ℕ} (gs : List (EdgeGate L q))
+    (A A' B : Finset (Vertex L)) (S R : Finset (Fin L))
+    (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' \ B → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' \ B → i ∈ R) :
+    |conditionalEntropy
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B -
+      conditionalEntropy
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A' B| ≤
+      (min (2 * (D : ℝ)) (min (S.card : ℝ) (R.card : ℝ)) * Real.log q) *
+        boundary (symmDiff A A' \ B) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rcases le_total (2 * (D : ℝ)) (min (S.card : ℝ) (R.card : ℝ)) with hD_le | hSR_le
+  · rw [min_eq_left hD_le]
+    exact abs_conditionalEntropy_region_sub_edge_circuit_le_boundary gs A A' B c D hD
+  · rw [min_eq_right hSR_le]
+    exact abs_conditionalEntropy_region_sub_le_min_colRow_log_bdry_of_properBox
+      _ hΩ A A' B S R hproperS hproperR hS hR
+
+/-- **Mutual-information left-region perturbation stability
+(`|I_Ω(A : B) - I_Ω(A' : B)| ≤ S_Ω(A ∆ A') + S_Ω((A ∆ A') \ B)`):**
+Perturbing `A` to `A'` with `B` fixed changes `mutualInformation` by at most the sum of the
+entropies of `A ∆ A'` and `(A ∆ A') \ B`. -/
+theorem abs_mutualInformation_region_sub_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B : Finset (Vertex L)) :
+    |mutualInformation Ω A B - mutualInformation Ω A' B| ≤
+      vonNeumannEntropy Ω (symmDiff A A') + vonNeumannEntropy Ω (symmDiff A A' \ B) :=
+  abs_vonNeumannEntropy_mutual_region_sub_le Ω hΩ A A' B
+
+/-- **Mutual-information left-region perturbation cardinality bound:**
+`|I_Ω(A : B) - I_Ω(A' : B)| ≤ 2 * |A ∆ A'| * log q`. -/
+theorem abs_mutualInformation_region_sub_le_card
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B : Finset (Vertex L)) :
+    |mutualInformation Ω A B - mutualInformation Ω A' B| ≤
+      2 * (symmDiff A A').card * Real.log q :=
+  abs_vonNeumannEntropy_mutual_region_sub_le_card Ω hΩ A A' B
+
+/-- **Mutual-information right-region perturbation stability
+(`|I_Ω(A : B) - I_Ω(A : B')| ≤ S_Ω(B ∆ B') + S_Ω((B ∆ B') \ A)`):** -/
+theorem abs_mutualInformation_region_sub_right_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B B' : Finset (Vertex L)) :
+    |mutualInformation Ω A B - mutualInformation Ω A B'| ≤
+      vonNeumannEntropy Ω (symmDiff B B') + vonNeumannEntropy Ω (symmDiff B B' \ A) := by
+  rw [mutualInformation_comm Ω A B, mutualInformation_comm Ω A B']
+  exact abs_mutualInformation_region_sub_le Ω hΩ B B' A
+
+/-- **Mutual-information right-region perturbation cardinality bound:**
+`|I_Ω(A : B) - I_Ω(A : B')| ≤ 2 * |B ∆ B'| * log q`. -/
+theorem abs_mutualInformation_region_sub_right_le_card
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B B' : Finset (Vertex L)) :
+    |mutualInformation Ω A B - mutualInformation Ω A B'| ≤
+      2 * (symmDiff B B').card * Real.log q := by
+  rw [mutualInformation_comm Ω A B, mutualInformation_comm Ω A B']
+  exact abs_mutualInformation_region_sub_le_card Ω hΩ B B' A
+
+/-- **Disjoint-perturbation mutual-information stability:**
+When `Disjoint (symmDiff A A') B`, `|I_Ω(A : B) - I_Ω(A' : B)| ≤ 2 * S_Ω(A ∆ A')`. -/
+theorem abs_mutualInformation_region_sub_le_two_vonNeumannEntropy_of_disjoint
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    {A A' B : Finset (Vertex L)} (hD : Disjoint (symmDiff A A') B) :
+    |mutualInformation Ω A B - mutualInformation Ω A' B| ≤
+      2 * vonNeumannEntropy Ω (symmDiff A A') := by
+  have h := abs_mutualInformation_region_sub_le Ω hΩ A A' B
+  rw [Finset.sdiff_eq_self_of_disjoint hD] at h
+  linarith
+
+/-- **Proper-box boundary-area bound on mutual-information region perturbation:**
+When `symmDiff A A'` is supported in a proper 2D box `R × S`, `(symmDiff A A') \ B` is
+automatically supported in `R × S` as well (with zero geometric hypotheses on `B`), giving
+`|I_Ω(A : B) - I_Ω(A' : B)| ≤
+  (min(|S|, |R|) * log q) * (boundary (A ∆ A') + boundary ((A ∆ A') \ B))`. -/
+theorem abs_mutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → i ∈ R) :
+    |mutualInformation Ω A B - mutualInformation Ω A' B| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (boundary (symmDiff A A') + boundary (symmDiff A A' \ B)) := by
+  have hD := vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_properBox
+    Ω hΩ (symmDiff A A') S R hproperS hproperR hS hR
+  have hDB := vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_properBox
+    Ω hΩ (symmDiff A A' \ B) S R hproperS hproperR
+    (fun i j hij => hS i j (Finset.sdiff_subset hij))
+    (fun i j hij => hR i j (Finset.sdiff_subset hij))
+  linarith [abs_mutualInformation_region_sub_le Ω hΩ A A' B]
+
+/-- **Bounded-use edge-circuit boundary-area bound on mutual-information region perturbation:**
+For any `D`-bounded-use edge-circuit state `Ω`,
+`|I_Ω(A : B) - I_Ω(A' : B)| ≤
+  (2 * D * log q) * (boundary (A ∆ A') + boundary ((A ∆ A') \ B))`. -/
+theorem abs_mutualInformation_region_sub_edge_circuit_le_add_boundary
+    {q : ℕ} (gs : List (EdgeGate L q))
+    (A A' B : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    |mutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B -
+      mutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A' B| ≤
+      (2 * D * Real.log q) *
+        (boundary (symmDiff A A') + boundary (symmDiff A A' \ B)) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  have h1 := entropy_edge_circuit_le_boundary gs (symmDiff A A') c D hD
+  have h2 := entropy_edge_circuit_le_boundary gs (symmDiff A A' \ B) c D hD
+  linarith [abs_mutualInformation_region_sub_le _ hΩ A A' B]
+
+/-- **Joint dynamical-and-geometric proper-box bound on mutual-information region perturbation:**
+When `symmDiff A A'` lies in a proper 2D box `R × S`, any `D`-bounded-use edge-circuit state `Ω`
+satisfies (with zero hypotheses on `B`)
+`|I_Ω(A : B) - I_Ω(A' : B)| ≤
+  (min (2 * D) (min |S| |R|) * log q) * (boundary (A ∆ A') + boundary ((A ∆ A') \ B))`. -/
+theorem abs_mutualInformation_region_sub_edge_circuit_le_add_min_depth_properBox
+    {q : ℕ} (gs : List (EdgeGate L q))
+    (A A' B : Finset (Vertex L)) (S R : Finset (Fin L))
+    (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → i ∈ R) :
+    |mutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B -
+      mutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A' B| ≤
+      (min (2 * (D : ℝ)) (min (S.card : ℝ) (R.card : ℝ)) * Real.log q) *
+        (boundary (symmDiff A A') + boundary (symmDiff A A' \ B)) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rcases le_total (2 * (D : ℝ)) (min (S.card : ℝ) (R.card : ℝ)) with hD_le | hSR_le
+  · rw [min_eq_left hD_le]
+    exact abs_mutualInformation_region_sub_edge_circuit_le_add_boundary gs A A' B c D hD
+  · rw [min_eq_right hSR_le]
+    exact abs_mutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+      _ hΩ A A' B S R hproperS hproperR hS hR
+
+/-- **Conditional-mutual-information left-region perturbation stability
+(`|I_Ω(A : B | C) - I_Ω(A' : B | C)| ≤ S_Ω((A ∆ A') \ C) + S_Ω((A ∆ A') \ (B ∪ C))`):**
+Perturbing `A` to `A'` with `B, C` fixed changes `conditionalMutualInformation` by at most the
+sum of the entropies of `(A ∆ A') \ C` and `(A ∆ A') \ (B ∪ C)`. -/
+theorem abs_conditionalMutualInformation_region_sub_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B C : Finset (Vertex L)) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A' B C| ≤
+      vonNeumannEntropy Ω (symmDiff A A' \ C) +
+        vonNeumannEntropy Ω (symmDiff A A' \ (B ∪ C)) := by
+  have h1 := abs_conditionalEntropy_region_sub_le Ω hΩ A A' C
+  have h2 := abs_conditionalEntropy_region_sub_le Ω hΩ A A' (B ∪ C)
+  obtain ⟨h1l, h1r⟩ := abs_le.mp h1
+  obtain ⟨h2l, h2r⟩ := abs_le.mp h2
+  unfold conditionalMutualInformation
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Conditional-mutual-information right-region perturbation stability:**
+`|I_Ω(A : B | C) - I_Ω(A : B' | C)| ≤ S_Ω((B ∆ B') \ C) + S_Ω((B ∆ B') \ (A ∪ C))`. -/
+theorem abs_conditionalMutualInformation_region_sub_right_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A B B' C : Finset (Vertex L)) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A B' C| ≤
+      vonNeumannEntropy Ω (symmDiff B B' \ C) +
+        vonNeumannEntropy Ω (symmDiff B B' \ (A ∪ C)) := by
+  rw [conditionalMutualInformation_comm Ω A B C, conditionalMutualInformation_comm Ω A B' C]
+  exact abs_conditionalMutualInformation_region_sub_le Ω hΩ B B' A C
+
+/-- **Conditioner-screened cardinality bound on conditional-mutual-information perturbation:**
+Because `(A ∆ A') \ (B ∪ C) ⊆ (A ∆ A') \ C`, sites of `A ∆ A'` inside the conditioner `C`
+contribute zero to both terms, giving
+`|I_Ω(A : B | C) - I_Ω(A' : B | C)| ≤ 2 * |(A ∆ A') \ C| * log q`. -/
+theorem abs_conditionalMutualInformation_region_sub_le_card_sdiff
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B C : Finset (Vertex L)) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A' B C| ≤
+      2 * (symmDiff A A' \ C).card * Real.log q := by
+  refine (abs_conditionalMutualInformation_region_sub_le Ω hΩ A A' B C).trans ?_
+  have hC := vonNeumannEntropy_le_volume Ω hΩ (symmDiff A A' \ C)
+  have hBC := vonNeumannEntropy_le_volume Ω hΩ (symmDiff A A' \ (B ∪ C))
+  have hsub : symmDiff A A' \ (B ∪ C) ⊆ symmDiff A A' \ C := by
+    intro v hv
+    rw [Finset.mem_sdiff, Finset.mem_union] at hv
+    exact Finset.mem_sdiff.mpr ⟨hv.1, fun hvC => hv.2 (Or.inr hvC)⟩
+  have hc : ((symmDiff A A' \ (B ∪ C)).card : ℝ) ≤ (symmDiff A A' \ C).card := by
+    exact_mod_cast Finset.card_le_card hsub
+  have hm := mul_le_mul_of_nonneg_right hc (Real.log_natCast_nonneg q)
+  nlinarith
+
+/-- **Unconditional symmetric-difference cardinality bound on CMI region perturbation:**
+`|I_Ω(A : B | C) - I_Ω(A' : B | C)| ≤ 2 * |A ∆ A'| * log q`. -/
+theorem abs_conditionalMutualInformation_region_sub_le_card
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B C : Finset (Vertex L)) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A' B C| ≤
+      2 * (symmDiff A A').card * Real.log q := by
+  refine (abs_conditionalMutualInformation_region_sub_le_card_sdiff Ω hΩ A A' B C).trans ?_
+  have hc : ((symmDiff A A' \ C).card : ℝ) ≤ (symmDiff A A').card := by
+    exact_mod_cast Finset.card_le_card (Finset.sdiff_subset : symmDiff A A' \ C ⊆ symmDiff A A')
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  nlinarith
+
+/-- **Proper-box boundary-area bound on CMI region perturbation:**
+When `symmDiff A A' \ C` is supported in a proper 2D box `R × S`, `symmDiff A A' \ (B ∪ C)` is
+automatically supported in `R × S` as well (with zero geometric hypotheses on `B`), giving
+`|I_Ω(A : B | C) - I_Ω(A' : B | C)| ≤
+  (min(|S|, |R|) * log q) * (boundary ((A ∆ A') \ C) + boundary ((A ∆ A') \ (B ∪ C)))`. -/
+theorem abs_conditionalMutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' \ C → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' \ C → i ∈ R) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A' B C| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (boundary (symmDiff A A' \ C) + boundary (symmDiff A A' \ (B ∪ C))) := by
+  have hsub : symmDiff A A' \ (B ∪ C) ⊆ symmDiff A A' \ C := by
+    intro v hv
+    rw [Finset.mem_sdiff, Finset.mem_union] at hv
+    exact Finset.mem_sdiff.mpr ⟨hv.1, fun hvC => hv.2 (Or.inr hvC)⟩
+  have hDC := vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_properBox
+    Ω hΩ (symmDiff A A' \ C) S R hproperS hproperR hS hR
+  have hDBC := vonNeumannEntropy_le_min_colSupport_rowSupport_mul_log_bdry_of_properBox
+    Ω hΩ (symmDiff A A' \ (B ∪ C)) S R hproperS hproperR
+    (fun i j hij => hS i j (hsub hij))
+    (fun i j hij => hR i j (hsub hij))
+  linarith [abs_conditionalMutualInformation_region_sub_le Ω hΩ A A' B C]
+
+/-- **Bounded-use edge-circuit boundary-area bound on CMI region perturbation:**
+For any `D`-bounded-use edge-circuit state `Ω`,
+`|I_Ω(A : B | C) - I_Ω(A' : B | C)| ≤
+  (2 * D * log q) * (boundary ((A ∆ A') \ C) + boundary ((A ∆ A') \ (B ∪ C)))`. -/
+theorem abs_conditionalMutualInformation_region_sub_edge_circuit_le_add_boundary
+    {q : ℕ} (gs : List (EdgeGate L q))
+    (A A' B C : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    |conditionalMutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B C -
+      conditionalMutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A' B C| ≤
+      (2 * D * Real.log q) *
+        (boundary (symmDiff A A' \ C) + boundary (symmDiff A A' \ (B ∪ C))) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  have h1 := entropy_edge_circuit_le_boundary gs (symmDiff A A' \ C) c D hD
+  have h2 := entropy_edge_circuit_le_boundary gs (symmDiff A A' \ (B ∪ C)) c D hD
+  linarith [abs_conditionalMutualInformation_region_sub_le _ hΩ A A' B C]
+
+/-- **Joint dynamical-and-geometric proper-box bound on CMI region perturbation:**
+When `symmDiff A A' \ C` lies in a proper 2D box `R × S`, any `D`-bounded-use edge-circuit state
+`Ω` satisfies (with zero hypotheses on `B`)
+`|I_Ω(A : B | C) - I_Ω(A' : B | C)| ≤
+  (min (2 * D) (min |S| |R|) * log q) *
+    (boundary ((A ∆ A') \ C) + boundary ((A ∆ A') \ (B ∪ C)))`. -/
+theorem abs_conditionalMutualInformation_region_sub_edge_circuit_le_add_min_depth_properBox
+    {q : ℕ} (gs : List (EdgeGate L q))
+    (A A' B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' \ C → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' \ C → i ∈ R) :
+    |conditionalMutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B C -
+      conditionalMutualInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A' B C| ≤
+      (min (2 * (D : ℝ)) (min (S.card : ℝ) (R.card : ℝ)) * Real.log q) *
+        (boundary (symmDiff A A' \ C) + boundary (symmDiff A A' \ (B ∪ C))) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rcases le_total (2 * (D : ℝ)) (min (S.card : ℝ) (R.card : ℝ)) with hD_le | hSR_le
+  · rw [min_eq_left hD_le]
+    exact abs_conditionalMutualInformation_region_sub_edge_circuit_le_add_boundary
+      gs A A' B C c D hD
+  · rw [min_eq_right hSR_le]
+    exact abs_conditionalMutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+      _ hΩ A A' B C S R hproperS hproperR hS hR
+
+/-- **Four-term relative-complement perturbation bound on tripartite interaction information:**
+Because `S(B)`, `S(C)`, and `S(B ∪ C)` cancel in `I₃(A : B : C) - I₃(A' : B : C)`, perturbing `A`
+to `A'` changes `tripartiteInformation` by at most the sum of the entropies of `A ∆ A'`,
+`(A ∆ A') \ B`, `(A ∆ A') \ C`, and `(A ∆ A') \ (B ∪ C)`. -/
+theorem abs_tripartiteInformation_region_sub_le
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B C : Finset (Vertex L)) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A' B C| ≤
+      vonNeumannEntropy Ω (symmDiff A A') +
+        vonNeumannEntropy Ω (symmDiff A A' \ B) +
+        vonNeumannEntropy Ω (symmDiff A A' \ C) +
+        vonNeumannEntropy Ω (symmDiff A A' \ (B ∪ C)) := by
+  rw [tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation Ω A B C,
+    tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation Ω A' B C]
+  have hMI := abs_mutualInformation_region_sub_le Ω hΩ A A' B
+  have hCMI := abs_conditionalMutualInformation_region_sub_le Ω hΩ A A' B C
+  obtain ⟨hMIl, hMIr⟩ := abs_le.mp hMI
+  obtain ⟨hCMIl, hCMIr⟩ := abs_le.mp hCMI
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Four-times-symmetric-difference cardinality bound on tripartite-information perturbation:**
+`|I₃(A : B : C) - I₃(A' : B : C)| ≤ 4 * |A ∆ A'| * log q`. -/
+theorem abs_tripartiteInformation_region_sub_le_card
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B C : Finset (Vertex L)) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A' B C| ≤
+      4 * (symmDiff A A').card * Real.log q := by
+  rw [tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation Ω A B C,
+    tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation Ω A' B C]
+  have hMI := abs_mutualInformation_region_sub_le_card Ω hΩ A A' B
+  have hCMI := abs_conditionalMutualInformation_region_sub_le_card Ω hΩ A A' B C
+  obtain ⟨hMIl, hMIr⟩ := abs_le.mp hMI
+  obtain ⟨hCMIl, hCMIr⟩ := abs_le.mp hCMI
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Proper-box boundary-area bound on tripartite-information region perturbation:**
+When `symmDiff A A'` lies in a proper 2D box `R × S`, all four relative-complement terms lie in
+`R × S` automatically (with zero geometric hypotheses on `B` or `C`), giving
+`|I₃(A : B : C) - I₃(A' : B : C)| ≤
+  (min(|S|, |R|) * log q) *
+    (boundary (A ∆ A') + boundary ((A ∆ A') \ B) +
+      boundary ((A ∆ A') \ C) + boundary ((A ∆ A') \ (B ∪ C)))`. -/
+theorem abs_tripartiteInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → i ∈ R) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A' B C| ≤
+      (min (S.card : ℝ) (R.card : ℝ) * Real.log q) *
+        (boundary (symmDiff A A') + boundary (symmDiff A A' \ B) +
+          boundary (symmDiff A A' \ C) + boundary (symmDiff A A' \ (B ∪ C))) := by
+  rw [tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation Ω A B C,
+    tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation Ω A' B C]
+  have hMI := abs_mutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+    Ω hΩ A A' B S R hproperS hproperR hS hR
+  have hCMI := abs_conditionalMutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+    Ω hΩ A A' B C S R hproperS hproperR
+    (fun i j hij => hS i j (Finset.sdiff_subset hij))
+    (fun i j hij => hR i j (Finset.sdiff_subset hij))
+  obtain ⟨hMIl, hMIr⟩ := abs_le.mp hMI
+  obtain ⟨hCMIl, hCMIr⟩ := abs_le.mp hCMI
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Bounded-use edge-circuit boundary-area bound on tripartite-information region perturbation:**
+For any `D`-bounded-use edge-circuit state `Ω`,
+`|I₃(A : B : C) - I₃(A' : B : C)| ≤
+  (2 * D * log q) *
+    (boundary (A ∆ A') + boundary ((A ∆ A') \ B) +
+      boundary ((A ∆ A') \ C) + boundary ((A ∆ A') \ (B ∪ C)))`. -/
+theorem abs_tripartiteInformation_region_sub_edge_circuit_le_add_boundary
+    {q : ℕ} (gs : List (EdgeGate L q))
+    (A A' B C : Finset (Vertex L)) (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D) :
+    |tripartiteInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B C -
+      tripartiteInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A' B C| ≤
+      (2 * D * Real.log q) *
+        (boundary (symmDiff A A') + boundary (symmDiff A A' \ B) +
+          boundary (symmDiff A A' \ C) + boundary (symmDiff A A' \ (B ∪ C))) := by
+  let Ω := runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)
+  rw [tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation Ω A B C,
+    tripartiteInformation_eq_mutualInformation_sub_conditionalMutualInformation Ω A' B C]
+  have hMI := abs_mutualInformation_region_sub_edge_circuit_le_add_boundary gs A A' B c D hD
+  have hCMI := abs_conditionalMutualInformation_region_sub_edge_circuit_le_add_boundary
+    gs A A' B C c D hD
+  obtain ⟨hMIl, hMIr⟩ := abs_le.mp hMI
+  obtain ⟨hCMIl, hCMIr⟩ := abs_le.mp hCMI
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- **Joint dynamical-and-geometric proper-box bound on tripartite-information perturbation:**
+When `symmDiff A A'` lies in a proper 2D box `R × S`, any `D`-bounded-use edge-circuit state `Ω`
+satisfies (with zero hypotheses on `B` or `C`)
+`|I₃(A : B : C) - I₃(A' : B : C)| ≤
+  (min (2 * D) (min |S| |R|) * log q) *
+    (boundary (A ∆ A') + boundary ((A ∆ A') \ B) +
+      boundary ((A ∆ A') \ C) + boundary ((A ∆ A') \ (B ∪ C)))`. -/
+theorem abs_tripartiteInformation_region_sub_edge_circuit_le_add_min_depth_properBox
+    {q : ℕ} (gs : List (EdgeGate L q))
+    (A A' B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (c : Configuration L q) (D : ℕ)
+    (hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → i ∈ R) :
+    |tripartiteInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A B C -
+      tripartiteInformation
+        (runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)) A' B C| ≤
+      (min (2 * (D : ℝ)) (min (S.card : ℝ) (R.card : ℝ)) * Real.log q) *
+        (boundary (symmDiff A A') + boundary (symmDiff A A' \ B) +
+          boundary (symmDiff A A' \ C) + boundary (symmDiff A A' \ (B ∪ C))) := by
+  have hΩ : ‖runLocalGates (gs.map EdgeGate.toLocalGate) (productGround c)‖ = 1 :=
+    (runLocalGates_norm _ _).trans (productGround_norm c)
+  rcases le_total (2 * (D : ℝ)) (min (S.card : ℝ) (R.card : ℝ)) with hD_le | hSR_le
+  · rw [min_eq_left hD_le]
+    exact abs_tripartiteInformation_region_sub_edge_circuit_le_add_boundary gs A A' B C c D hD
+  · rw [min_eq_right hSR_le]
+    exact abs_tripartiteInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+      _ hΩ A A' B C S R hproperS hproperR hS hR
+
+/-- **Single-boundary cardinal-routed proper-box bound on mutual-information perturbation:**
+Although `S_Ω((A ∆ A') \ B)` is not bounded by `S_Ω(A ∆ A')`, its cardinality satisfies
+`|(A ∆ A') \ B| ≤ |A ∆ A'|`, and when `symmDiff A A'` lies in a proper 2D box `R × S`,
+`card_le_min_colSupport_rowSupport_mul_boundary_of_properBox` bounds `|A ∆ A'|` by
+`min(|S|, |R|) * boundary (A ∆ A')`. Combining with `abs_mutualInformation_region_sub_le_card`
+eliminates `boundary ((A ∆ A') \ B)` altogether:
+`|I_Ω(A : B) - I_Ω(A' : B)| ≤ (2 * min(|S|, |R|) * log q) * boundary (A ∆ A')`. -/
+theorem abs_mutualInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → i ∈ R) :
+    |mutualInformation Ω A B - mutualInformation Ω A' B| ≤
+      (2 * min (S.card : ℝ) (R.card : ℝ) * Real.log q) * boundary (symmDiff A A') := by
+  have hcard := abs_mutualInformation_region_sub_le_card Ω hΩ A A' B
+  have hiso := card_le_min_colSupport_rowSupport_mul_boundary_of_properBox
+    (symmDiff A A') S R hproperS hproperR hS hR
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm := mul_le_mul_of_nonneg_right hiso hlog
+  nlinarith
+
+/-- **Single-boundary cardinal-routed proper-box bound on CMI region perturbation:**
+Combining the conditioner-screened cardinality bound
+`abs_conditionalMutualInformation_region_sub_le_card_sdiff` (`≤ 2 * |(A ∆ A') \ C| * log q`) with
+`card_le_min_colSupport_rowSupport_mul_boundary_of_properBox` on `symmDiff A A' \ C` eliminates
+`boundary ((A ∆ A') \ (B ∪ C))` altogether:
+`|I_Ω(A : B | C) - I_Ω(A' : B | C)| ≤
+  (2 * min(|S|, |R|) * log q) * boundary ((A ∆ A') \ C)`. -/
+theorem abs_conditionalMutualInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' \ C → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' \ C → i ∈ R) :
+    |conditionalMutualInformation Ω A B C - conditionalMutualInformation Ω A' B C| ≤
+      (2 * min (S.card : ℝ) (R.card : ℝ) * Real.log q) * boundary (symmDiff A A' \ C) := by
+  have hcard := abs_conditionalMutualInformation_region_sub_le_card_sdiff Ω hΩ A A' B C
+  have hiso := card_le_min_colSupport_rowSupport_mul_boundary_of_properBox
+    (symmDiff A A' \ C) S R hproperS hproperR hS hR
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm := mul_le_mul_of_nonneg_right hiso hlog
+  nlinarith
+
+/-- **Single-boundary cardinal-routed proper-box bound on tripartite-information perturbation:**
+Combining `abs_tripartiteInformation_region_sub_le_card` (`≤ 4 * |A ∆ A'| * log q`) with
+`card_le_min_colSupport_rowSupport_mul_boundary_of_properBox` on `symmDiff A A'` bounds the
+tripartite-information shift solely in terms of `boundary (A ∆ A')`:
+`|I₃(A : B : C) - I₃(A' : B : C)| ≤ (4 * min(|S|, |R|) * log q) * boundary (A ∆ A')`. -/
+theorem abs_tripartiteInformation_region_sub_le_four_min_colRow_log_bdry_of_properBox
+    {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A A' B C : Finset (Vertex L)) (S R : Finset (Fin L))
+    (hproperS : ∃ j₀ : Fin L, j₀ ∉ S) (hproperR : ∃ i₀ : Fin L, i₀ ∉ R)
+    (hS : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → j ∈ S)
+    (hR : ∀ i j : Fin L, (i, j) ∈ symmDiff A A' → i ∈ R) :
+    |tripartiteInformation Ω A B C - tripartiteInformation Ω A' B C| ≤
+      (4 * min (S.card : ℝ) (R.card : ℝ) * Real.log q) * boundary (symmDiff A A') := by
+  have hcard := abs_tripartiteInformation_region_sub_le_card Ω hΩ A A' B C
+  have hiso := card_le_min_colSupport_rowSupport_mul_boundary_of_properBox
+    (symmDiff A A') S R hproperS hproperR hS hR
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hm := mul_le_mul_of_nonneg_right hiso hlog
+  nlinarith
+
 /-! ## Tests and controls -/
 
 /-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
@@ -13633,6 +14195,50 @@ example :
     ⟨1, by decide⟩ ⟨0, by decide⟩ (by decide) (by decide)
     ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide)
 
+-- Proper-box (`R × S = {0} × {1}`) mutual-information region-perturbation witness at `L = 2`
+-- on `bellGridState` with overlapping conditioner `B = {(0, 0), (0, 1)}` (`A = ∅`, `A' = {(0, 1)}`,
+-- `symmDiff A A' = {(0, 1)} ⊆ {0} × {1}`, `symmDiff A A' \ B = ∅`).
+example :
+    |mutualInformation bellGridState
+        (∅ : Finset (Vertex 2)) ({(0, 0), (0, 1)} : Finset (Vertex 2)) -
+      mutualInformation bellGridState
+        ({(0, 1)} : Finset (Vertex 2)) ({(0, 0), (0, 1)} : Finset (Vertex 2))| ≤
+      (min (({1} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        (boundary (symmDiff (∅ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2))) +
+          boundary (symmDiff (∅ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2)) \
+            ({(0, 0), (0, 1)} : Finset (Vertex 2)))) :=
+  abs_mutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+    bellGridState bellGridState_norm
+    (∅ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2)) ({(0, 0), (0, 1)} : Finset (Vertex 2))
+    ({1} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+    ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide)
+
+-- Conditioner-screened proper-box (`R × S = {0} × {0}`) CMI region-perturbation witness at `L = 2`
+-- on `bellGridState`: `A = ∅`, `A' = {(0, 0), (1, 1)}`, `B = {(0, 1)}`, `C = {(1, 1)}` where
+-- `symmDiff A A' = {(0, 0), (1, 1)}` spans both rows and columns, yet `symmDiff A A' \ C = {(0, 0)} ⊆ {0} × {0}`.
+example :
+    |conditionalMutualInformation bellGridState
+        (∅ : Finset (Vertex 2)) ({(0, 1)} : Finset (Vertex 2)) ({(1, 1)} : Finset (Vertex 2)) -
+      conditionalMutualInformation bellGridState
+        ({(0, 0), (1, 1)} : Finset (Vertex 2))
+        ({(0, 1)} : Finset (Vertex 2))
+        ({(1, 1)} : Finset (Vertex 2))| ≤
+      (min (({0} : Finset (Fin 2)).card : ℝ) (({0} : Finset (Fin 2)).card : ℝ) *
+          Real.log (2 : ℕ)) *
+        (boundary
+            (symmDiff (∅ : Finset (Vertex 2)) ({(0, 0), (1, 1)} : Finset (Vertex 2)) \
+              ({(1, 1)} : Finset (Vertex 2))) +
+          boundary
+            (symmDiff (∅ : Finset (Vertex 2)) ({(0, 0), (1, 1)} : Finset (Vertex 2)) \
+              (({(0, 1)} : Finset (Vertex 2)) ∪ ({(1, 1)} : Finset (Vertex 2))))) :=
+  abs_conditionalMutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+    bellGridState bellGridState_norm
+    (∅ : Finset (Vertex 2)) ({(0, 0), (1, 1)} : Finset (Vertex 2))
+    ({(0, 1)} : Finset (Vertex 2)) ({(1, 1)} : Finset (Vertex 2))
+    ({0} : Finset (Fin 2)) ({0} : Finset (Fin 2))
+    ⟨1, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide)
+
 #check @zeroHamiltonian_gap_control
 #check vonNeumannEntropy_le_half_log_boundary_sq
 #check eq_empty_or_eq_univ_of_boundary_eq_zero
@@ -14071,6 +14677,36 @@ set_option linter.style.longLine false in
 #check abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_properBox₃
 #check mutualInformation_le_add_vonNeumannEntropy_sdiff_left
 #check mutualInformation_le_add_vonNeumannEntropy_sdiff_right
+#check abs_conditionalEntropy_region_sub_le
+#check abs_conditionalEntropy_region_sub_le_card
+#check abs_conditionalEntropy_region_sub_le_card_symmDiff
+#check abs_conditionalEntropy_region_sub_le_vonNeumannEntropy_of_disjoint
+#check abs_conditionalEntropy_region_sub_le_min_colRow_log_bdry_of_properBox
+#check abs_conditionalEntropy_region_sub_edge_circuit_le_boundary
+#check abs_conditionalEntropy_region_sub_edge_circuit_le_min_depth_properBox
+#check abs_mutualInformation_region_sub_le
+#check abs_mutualInformation_region_sub_le_card
+#check abs_mutualInformation_region_sub_right_le
+#check abs_mutualInformation_region_sub_right_le_card
+#check abs_mutualInformation_region_sub_le_two_vonNeumannEntropy_of_disjoint
+#check abs_mutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+#check abs_mutualInformation_region_sub_edge_circuit_le_add_boundary
+#check abs_mutualInformation_region_sub_edge_circuit_le_add_min_depth_properBox
+#check abs_conditionalMutualInformation_region_sub_le
+#check abs_conditionalMutualInformation_region_sub_right_le
+#check abs_conditionalMutualInformation_region_sub_le_card_sdiff
+#check abs_conditionalMutualInformation_region_sub_le_card
+#check abs_conditionalMutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+#check abs_conditionalMutualInformation_region_sub_edge_circuit_le_add_boundary
+#check abs_conditionalMutualInformation_region_sub_edge_circuit_le_add_min_depth_properBox
+#check abs_tripartiteInformation_region_sub_le
+#check abs_tripartiteInformation_region_sub_le_card
+#check abs_tripartiteInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+#check abs_tripartiteInformation_region_sub_edge_circuit_le_add_boundary
+#check abs_tripartiteInformation_region_sub_edge_circuit_le_add_min_depth_properBox
+#check abs_mutualInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+#check abs_conditionalMutualInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+#check abs_tripartiteInformation_region_sub_le_four_min_colRow_log_bdry_of_properBox
 assert_pure_kernel exists_flip_aux
 assert_pure_kernel exists_flip
 assert_pure_kernel exists_rowEdge_crossing
@@ -14590,5 +15226,38 @@ assert_pure_kernel abs_condMutualInfo_biUnion_union_compl_le_add_min_colRow_bdry
 assert_pure_kernel abs_condMutualInfo_biUnion_union_compl_edge_circuit_le_add_min_depth_properBox₃
 assert_pure_kernel mutualInformation_le_add_vonNeumannEntropy_sdiff_left
 assert_pure_kernel mutualInformation_le_add_vonNeumannEntropy_sdiff_right
+assert_pure_kernel abs_conditionalEntropy_region_sub_le
+assert_pure_kernel abs_conditionalEntropy_region_sub_le_card
+assert_pure_kernel abs_conditionalEntropy_region_sub_le_card_symmDiff
+assert_pure_kernel abs_conditionalEntropy_region_sub_le_vonNeumannEntropy_of_disjoint
+assert_pure_kernel abs_conditionalEntropy_region_sub_le_min_colRow_log_bdry_of_properBox
+assert_pure_kernel abs_conditionalEntropy_region_sub_edge_circuit_le_boundary
+assert_pure_kernel abs_conditionalEntropy_region_sub_edge_circuit_le_min_depth_properBox
+assert_pure_kernel abs_mutualInformation_region_sub_le
+assert_pure_kernel abs_mutualInformation_region_sub_le_card
+assert_pure_kernel abs_mutualInformation_region_sub_right_le
+assert_pure_kernel abs_mutualInformation_region_sub_right_le_card
+assert_pure_kernel abs_mutualInformation_region_sub_le_two_vonNeumannEntropy_of_disjoint
+assert_pure_kernel abs_mutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+assert_pure_kernel abs_mutualInformation_region_sub_edge_circuit_le_add_boundary
+assert_pure_kernel abs_mutualInformation_region_sub_edge_circuit_le_add_min_depth_properBox
+assert_pure_kernel abs_conditionalMutualInformation_region_sub_le
+assert_pure_kernel abs_conditionalMutualInformation_region_sub_right_le
+assert_pure_kernel abs_conditionalMutualInformation_region_sub_le_card_sdiff
+assert_pure_kernel abs_conditionalMutualInformation_region_sub_le_card
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalMutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+assert_pure_kernel abs_conditionalMutualInformation_region_sub_edge_circuit_le_add_boundary
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalMutualInformation_region_sub_edge_circuit_le_add_min_depth_properBox
+assert_pure_kernel abs_tripartiteInformation_region_sub_le
+assert_pure_kernel abs_tripartiteInformation_region_sub_le_card
+assert_pure_kernel abs_tripartiteInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox
+assert_pure_kernel abs_tripartiteInformation_region_sub_edge_circuit_le_add_boundary
+assert_pure_kernel abs_tripartiteInformation_region_sub_edge_circuit_le_add_min_depth_properBox
+assert_pure_kernel abs_mutualInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+set_option linter.style.longLine false in
+assert_pure_kernel abs_conditionalMutualInformation_region_sub_le_two_min_colRow_log_bdry_of_properBox
+assert_pure_kernel abs_tripartiteInformation_region_sub_le_four_min_colRow_log_bdry_of_properBox
 assert_pure_kernel isoperimetry_equality_two_by_two
 end PhysProof.GridAreaLaw

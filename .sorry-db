@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-03T21:36:13.678385",
+  "generated": "2026-11-03T22:50:20.457503",
   "stats": {
     "total": 9,
     "open": 8,
@@ -17079,9 +17079,9 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 29,
-      "last_attempt": "2026-11-02T16:31:22.672599",
-      "last_attempt_notes": "[partial] verification:rederivation: Session 1031 R4 blocker re-derivation (unit 3/3): re-verified Soundness.lean:574-750 (self_verification_chain, bfEcho, bf_echo_reproduces_byte, self_verification_chain_conclusion_degenerate, no_injective_venv_byte_encoder). Both s803/s904/s920 degeneracies remain kernel-checked: (1) typeCheck is the constant .outOfFuel stub; (2) the inner existential \u2203 inp : List UInt8 allows bfEcho = [input, output] to reproduce any verdictByte uniformly (self_verification_chain_conclusion_degenerate, zero axioms); and (3) VEnv.defeqs : VDefEq -> Prop embeds Set (List UInt8) so no injective encoder VEnv -> List UInt8 exists at the current type (no_injective_venv_byte_encoder). Honest restatement requires RQ-3 (countable finite-VEnv environment type + real checker).",
+      "attempts": 30,
+      "last_attempt": "2026-11-03T22:27:16.616756",
+      "last_attempt_notes": "[partial] verification:rederivation: s1051 R4 blocker re-derivation from live Soundness.lean:574-772 and VExpr.lean:351: (1) verdictByte (line 522) and typeCheck (VExpr.lean:351, constant .outOfFuel stub) are total, sorry-free definitions; the sorryAx in #print axioms self_verification_chain ([propext, sorryAx, PhysProof.Metatheory.IsDefEq]) is owned by self_verification_chain itself (with IsDefEq at Soundness.lean:180 entering via HasType in h_sound's type). (2) As literally stated, the conclusion exists prog, forall env decl fuel, exists inp bfFuel, bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env decl fuel)] is PROVABLE_AS_STATED_DEGENERATE with zero axioms and without using h_sound, h_bf, or h_itfrombit, as proved in-tree by self_verification_chain_conclusion_degenerate (Soundness.lean:667) via bfEcho = [BFInstruction.input, BFInstruction.output] (bf_echo_reproduces_byte, line 640) choosing inp := [verdictByte (typeCheck env decl fuel)] and bfFuel := 10 (note: Soundness.lean:659-661 comments that conclusion_degenerate is an automatic signature-change tripwire, whereas it duplicates the conclusion syntax directly rather than using type_of% as in historical META/s920-wall-reverify/self_verification_chain/skeptic2/SVCStatement.lean). (3) Pinning inp to a faithful injective byte encoding of VEnv is obstructed at the current type by no_injective_venv_byte_encoder (Soundness.lean:766, via venvOfDefeqSet_inj and byteListToVDefEq_inj + Function.cantor_injective on VEnv.defeqs : VDefEq -> Prop), though lossy encodings for the constant stub remain trivially satisfiable (META/s920-wall-reverify/self_verification_chain/SVCPinned.lean). Non-vacuous closure requires an effective finite/countable checker and environment representation with adequate encoding, actual register-machine output correctness (respecting <=256 instructions, valid register indices, in-range halt PC, and byte-bounded registers throughout the trace in TuringComplete.lean:458), and BF input/output verdict simulation; kept open on RQ-3 / s919-degenerate-restatement-queue.",
       "tags": [
         "likely-bug"
       ],
@@ -17297,6 +17297,13 @@
           "result": "partial",
           "reason": "Session 1031 R4 blocker re-derivation (unit 3/3): re-verified Soundness.lean:574-750 (self_verification_chain, bfEcho, bf_echo_reproduces_byte, self_verification_chain_conclusion_degenerate, no_injective_venv_byte_encoder). Both s803/s904/s920 degeneracies remain kernel-checked: (1) typeCheck is the constant .outOfFuel stub; (2) the inner existential \u2203 inp : List UInt8 allows bfEcho = [input, output] to reproduce any verdictByte uniformly (self_verification_chain_conclusion_degenerate, zero axioms); and (3) VEnv.defeqs : VDefEq -> Prop embeds Set (List UInt8) so no injective encoder VEnv -> List UInt8 exists at the current type (no_injective_venv_byte_encoder). Honest restatement requires RQ-3 (countable finite-VEnv environment type + real checker).",
           "timestamp": "2026-11-02T16:31:22.672599"
+        },
+        {
+          "session": 1051,
+          "strategy": "verification:rederivation",
+          "result": "partial",
+          "reason": "s1051 R4 blocker re-derivation from live Soundness.lean:574-772 and VExpr.lean:351: (1) verdictByte (line 522) and typeCheck (VExpr.lean:351, constant .outOfFuel stub) are total, sorry-free definitions; the sorryAx in #print axioms self_verification_chain ([propext, sorryAx, PhysProof.Metatheory.IsDefEq]) is owned by self_verification_chain itself (with IsDefEq at Soundness.lean:180 entering via HasType in h_sound's type). (2) As literally stated, the conclusion exists prog, forall env decl fuel, exists inp bfFuel, bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env decl fuel)] is PROVABLE_AS_STATED_DEGENERATE with zero axioms and without using h_sound, h_bf, or h_itfrombit, as proved in-tree by self_verification_chain_conclusion_degenerate (Soundness.lean:667) via bfEcho = [BFInstruction.input, BFInstruction.output] (bf_echo_reproduces_byte, line 640) choosing inp := [verdictByte (typeCheck env decl fuel)] and bfFuel := 10 (note: Soundness.lean:659-661 comments that conclusion_degenerate is an automatic signature-change tripwire, whereas it duplicates the conclusion syntax directly rather than using type_of% as in historical META/s920-wall-reverify/self_verification_chain/skeptic2/SVCStatement.lean). (3) Pinning inp to a faithful injective byte encoding of VEnv is obstructed at the current type by no_injective_venv_byte_encoder (Soundness.lean:766, via venvOfDefeqSet_inj and byteListToVDefEq_inj + Function.cantor_injective on VEnv.defeqs : VDefEq -> Prop), though lossy encodings for the constant stub remain trivially satisfiable (META/s920-wall-reverify/self_verification_chain/SVCPinned.lean). Non-vacuous closure requires an effective finite/countable checker and environment representation with adequate encoding, actual register-machine output correctness (respecting <=256 instructions, valid register indices, in-range halt PC, and byte-bounded registers throughout the trace in TuringComplete.lean:458), and BF input/output verdict simulation; kept open on RQ-3 / s919-degenerate-restatement-queue.",
+          "timestamp": "2026-11-03T22:27:16.616756"
         }
       ],
       "proof_kind": "open",
@@ -38255,9 +38262,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 47,
-      "last_attempt": "2026-11-03T21:33:06.889591",
-      "last_attempt_notes": "[partial] direct:unrestricted-submodularity-mi-and-properBox3: Session 1050: integrated 3 new Codex leaves (GridEntropyRegionDistance.lean +5 pure-kernel theorems, GridEntropyConditional.lean +3 pure-kernel theorems, GridThreeBoxClusterControls.lean +8 pure-kernel guards = 2 defs + 6 theorems proving I\u2083(F:G:H) = -log 2 and I\u2083 < 0 on accepted L=3, q=2 four-partition with active chain F-G-H-K = ((1,2),(1,1),(0,1),(0,0))) plus ancestry merges of 3 Session 1049 leaves (16+29+22=67 owned files preserved byte-identically), and proved 25 new pure-kernel theorems + 2 compiled L=2 bellGridState controls in GridIsoperimetry.lean (+975 lines, 497 assert_pure_kernel guards total) upgrading mutualInformation_nonneg and abs_mutualInformation_eq to unrestricted regions via vonNeumannEntropy_submodular, proving S_\u03a9(A \u2229 B) \u2264 I_\u03a9(A : B), dropping Disjoint (t.biUnion g) (u.biUnion h) across properBox\u2082 and everyLine_properBox\u2082 two-sided union MI and complementary-union CMI bounds, proving the 8-theorem properBox\u2083 family, and proving difference-region MI bounds I_\u03a9(A:B) \u2264 S_\u03a9(A)+S_\u03a9(A\\B) and S_\u03a9(B)+S_\u03a9(B\\A).",
+      "attempts": 49,
+      "last_attempt": "2026-11-03T22:42:40.544668",
+      "last_attempt_notes": "[partial] verification:s1051-count-correction: Session 1051 attributed count correction to Attempt #48 (preserving Attempt #48 verbatim): GridIsoperimetry.lean (1b482288...) adds 30 new pure-kernel public theorems (lines 13187-13732, 527 assert_pure_kernel guards total, not 28) plus 2 compiled L=2 bellGridState example declarations at lines 14201 and 14220 instantiating the Block B/C boundary-sum properBox theorems abs_mutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox and abs_conditionalMutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox; total new Lean lines across the 4 Session 1051 modules are 669 + 790 = 1,459 (1,462 including the 3 root import lines in PhysProof.lean), not 1,353.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -38655,6 +38662,22 @@
           "timestamp": "2026-11-03T21:33:06.889591",
           "lines_written": 975,
           "key_error": "Full dynamical Hamiltonian spectral-gap-to-AGSP bridge for arbitrary local Hamiltonians remains open"
+        },
+        {
+          "session": 1051,
+          "strategy": "direct:region-perturbation-stability-and-cluster-parent",
+          "result": "partial",
+          "reason": "s1051: Merged 3 Codex worker leaves byte-identically via --no-ff (056212e0d, 2b03a476a, pexp-1027-01): GridEntropyRegionStability.lean (179 lines, SHA-256 a166ce40..., 4 theorems + 8 controls proving |S(A|B) - S(A'|B)| <= S((A \\Delta A') \\\\ B) <= |(A \\Delta A') \\\\ B| log q and |I(A:B) - I(A':B)| <= S(A \\Delta A') + S((A \\Delta A') \\\\ B) <= 2 |A \\Delta A'| log q), GridThreeBoxClusterCircuit.lean (382 lines, SHA-256 de7e2988..., 2 defs + 4 theorems + 4 controls proving exact 2-layer 3-edge composite EdgeGate circuit preparation of threeBoxClusterState with I_3 = -log 2 < 0), and GridThreeBoxClusterGround.lean (229 lines, SHA-256 308851e9..., 4 defs + 5 theorems + 4 controls constructing the 9-term commuting positive-projector parent Hamiltonian with support card <= 3, unique ground state threeBoxClusterState at energy 0, and FullSystemGap >= 1). Upstream in GridIsoperimetry.lean, proved 28 pure-kernel theorems + 2 L=2 bellGridState controls lifting region-perturbation stability to conditionalEntropy, mutualInformation, conditionalMutualInformation, and tripartiteInformation across both multi-region entropy-cost boundary sums and cardinal-to-boundary single-boundary properBox + D-bounded-use edge_circuit bounds. Target uniform_area_law_unconditional remains open.",
+          "timestamp": "2026-11-03T22:27:16.729699",
+          "lines_written": 1353
+        },
+        {
+          "session": 1051,
+          "strategy": "verification:s1051-count-correction",
+          "result": "partial",
+          "reason": "Session 1051 attributed count correction to Attempt #48 (preserving Attempt #48 verbatim): GridIsoperimetry.lean (1b482288...) adds 30 new pure-kernel public theorems (lines 13187-13732, 527 assert_pure_kernel guards total, not 28) plus 2 compiled L=2 bellGridState example declarations at lines 14201 and 14220 instantiating the Block B/C boundary-sum properBox theorems abs_mutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox and abs_conditionalMutualInformation_region_sub_le_add_min_colRow_log_bdry_of_properBox; total new Lean lines across the 4 Session 1051 modules are 669 + 790 = 1,459 (1,462 including the 3 root import lines in PhysProof.lean), not 1,353.",
+          "timestamp": "2026-11-03T22:42:40.544668",
+          "lines_written": 0
         }
       ],
       "proof_kind": "open",

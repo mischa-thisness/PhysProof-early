@@ -405,6 +405,7 @@ import PhysProof.Physics.Quantum.GridEntropySubadditivity
 import PhysProof.Physics.Quantum.GridEntropySubmodularity
 import PhysProof.Physics.Quantum.GridEntropyRegionDistance
 import PhysProof.Physics.Quantum.GridEntropyConditional
+import PhysProof.Physics.Quantum.GridEntropyRegionStability
 import PhysProof.Physics.Quantum.GridOrthogonalGapStability
 import PhysProof.Physics.Quantum.GridOrthogonalGapFidelity
 import PhysProof.Targets.GridAreaLaw
@@ -433,6 +434,8 @@ import PhysProof.Targets.GridIsoperimetry
 import PhysProof.Targets.GridThreeBoxBellControls
 import PhysProof.Targets.GridThreeBoxGHZControls
 import PhysProof.Targets.GridThreeBoxClusterControls
+import PhysProof.Targets.GridThreeBoxClusterCircuit
+import PhysProof.Targets.GridThreeBoxClusterGround
 import PhysProof.Targets.GridStripSharpness
 import PhysProof.Targets.GridCheegerProfile
 import PhysProof.Targets.GridCheeger
