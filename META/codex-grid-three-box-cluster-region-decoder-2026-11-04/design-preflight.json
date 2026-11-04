@@ -1,0 +1,112 @@
+{
+  "author": "Codex loop_review",
+  "created_utc": "2026-11-04T12:23:26.366511+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-decoder-2026-11-04",
+  "observed_head": "bbee0b057fc0bbc5f0deca21356676758751678b",
+  "grade": "Read-only source/API feasibility; no new declaration authored, elaborated or built; no claim acquired.",
+  "candidate_leaf": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+  "exact_proposed_statement": "theorem threeBoxCluster_region_decoder_exists_iff (A : Finset (Vertex 3)) :\n  (\u2203 D : CPTPMap (RegionConfiguration 2 A) (Fin 2),\n    \u2200 \u03c8 : Ket (Fin 2),\n      D (reducedMState (threeBoxClusterLogicalState \u03c8)\n        (threeBoxClusterLogicalState_norm \u03c8) A) = MState.pure \u03c8) \u2194\n  (1, 2) \u2208 A \u2227 (1, 1) \u2208 A \u2227 ((0, 1) \u2208 A \u2228 (0, 0) \u2208 A)",
+  "recommended_exports": [
+    "Actual region-specific CPTP decoder taking the criterion as a construction argument; choose FGH if H is present, otherwise FGK.",
+    "Its all-pure-logical-input recovery theorem.",
+    "Existence iff theorem with the same channel quantified before every logical Ket."
+  ],
+  "restriction": {
+    "equivalence": "e := regionPartitionEquiv S (A \\ S) A Finset.disjoint_sdiff (Finset.union_sdiff_of_subset hSA)",
+    "channel": "CPTPMap.traceRight \u2218\u2098 CPTPMap.ofEquiv e.symm",
+    "earned_action": "reducedMState_partition_traceRight \u03a9 h\u03a9 S (A \\ S) A ...",
+    "anchors": [
+      "GridPureRegion.lean:29/79",
+      "CPTPMap/CPTP.lean:181/187/270/278",
+      "Mathlib/Data/Finset/Basic.lean:270",
+      "Mathlib/Data/Finset/SDiff.lean:72"
+    ],
+    "pitfall": "ofEquiv uses the inverse e.symm because e maps subset\u00d7remainder configurations to A. traceRight keeps the subset."
+  },
+  "mirror": {
+    "sites": "F=(1,2),G=(1,1),H=(0,1),K=(0,0)",
+    "route": [
+      "Define sigma := Equiv.swap H K. Every actual branch c_i is invariant under precomposition with sigma because H/K hold the same repeated bit. Earn this directly from threeBoxClusterConfiguration, with finite 4\u00d79 coordinate cases if needed.",
+      "Derive arbitrary encoded logicalState \u03c8 invariance from the finite actual branch expansion; do not infer it merely from matching classical supports.",
+      "Let e : Config(FGK) \u2243 Config(FGH) be pullback under sigma; let g : Config(FGH\u1d9c) \u2243 Config(FGK\u1d9c) be corresponding exterior pullback. Prove actual join compatibility.",
+      "For coefficient matrices C_K,C_H prove C_K.submatrix e.symm g = C_H. Matrix.conjTranspose_submatrix and Matrix.submatrix_mul_equiv then give (C_K*C_K\u1d34).submatrix e.symm e.symm = C_H*C_H\u1d34.",
+      "MState.ext_m yields ofEquiv e (rho_FGK \u03c8)=rho_FGH \u03c8, so the existing threeBoxClusterDecoder recovers FGK after this relabel. No reproof of its decoding Gram is needed."
+    ],
+    "main_gap": "No ready-made public grid permutation-covariance or restriction-channel theorem found. The local/exterior swap equivalences and actual coefficient compatibility are the bounded new proof work. Existing decoder logical_apply/coherent_superposition/phaseKet are private, so reconstruct small public-definition bridges rather than referencing private names."
+  },
+  "necessity": [
+    "If E fails, threeBoxCluster_reducedDensity_ne_iff yields equal original \u03a9/\u039e reduced matrices on A. MState.ext_m upgrades to normalized reductions.",
+    "Use actual logical \u00b1 Kets with vectors [r,r] and [r,-r], r=sqrt(1/2), earning their normalization. From coherent\u00b1 definitions, their encodings are \u03a9 and \u039e. Existing decoder examples have these equalities but they are not exported named lemmas.",
+    "One proposed universal decoder would map the same input density both to pure logical+ and pure logical\u2212. Their (0,1) entries are +1/2 and -1/2 by MState.pure_apply, contradiction. No general recovery criterion, entropy monotonicity, or CPTP contractivity is required."
+  ],
+  "controls": [
+    "FGH and FGK recover the same genuinely nonreal relative-phase logical Ket.",
+    "Univ recovers via actual restriction channel.",
+    "Singleton F can distinguish coherent basis labels but admits no universal recovery channel, showing why C(A) is insufficient.",
+    "FG (both repeated first-bit sites but neither H/K) and empty region have no universal decoder."
+  ],
+  "scope_cautions": [
+    "Fixed 3\u00d73 qubit code, fixed coherent encoding, pure logical Ket recovery only. No mixed or reference-system theorem and no physical implementation-depth assertion.",
+    "Do not replace existence of one channel working for all \u03c8 with \u2200\u03c8\u2203D; that admits trivial input-dependent preparation.",
+    "RDM inequality alone does not imply recovery; sufficiency is earned by explicit channels.",
+    "Additional spectator sites are removed by the actual restriction channel.",
+    "No all-region count or generic QEC characterization is needed."
+  ],
+  "duplicate_search": "Searched project for grid CPTP restriction/region recovery and decoder iff; only current fixed FGH decoder found. Existing original-region classification supplies the needed necessity condition.",
+  "dependencies": "Target decoder + target original RegionClassification + Physics/GridPureRegion (directly or existing transitive closure); no root imports or physics-to-target inversion.",
+  "effort": "One bounded target leaf, moderate rather than trivial: mirror dependent-subtype gluing is the main elaboration risk. All finite work can remain over four branches and nine sites/eight local coordinates, avoiding global 512-configuration enumeration.",
+  "pins": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+      "sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+      "sha256": "748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588"
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridPureRegion.lean",
+      "sha256": "cc7944b1665c9c1f81ea15eec809c4b73cf093675d0d37146fae44250e879498"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridNestedReduction.lean",
+      "sha256": "51150ec0322dca21bd3bffd19c9caff95edc17979729a4dde3ecef99ddad2b88"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropy.lean",
+      "sha256": "c0afc2c63a4b211958ee3f87e4da404f962abb3b275ab483b33952b689037d2e"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/CPTPMap/CPTP.lean",
+      "sha256": "704dc9b7acd1798b300f07b0e46aa4a76e952a50ba386235fe1cb6a82020aa75"
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/Finite/MState.lean",
+      "sha256": "8b736d1c51e249076edd79c908461584bbc20927dabf8f512ef21f5a0aa6a082"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Matrix/Mul.lean",
+      "sha256": "4b3e2555069a9d170d08ad28130800c09191f11ebdaad08f3861af53ee849e93"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ConjTranspose.lean",
+      "sha256": "e92cc79679ca50a315a94afdb2264186528f73273ad24f928ebff859c2619af1"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Finset/Basic.lean",
+      "sha256": "53bb84e53e5075aa59464fb469aa88460bec677f1b753f268603a07296d45b81"
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Data/Finset/SDiff.lean",
+      "sha256": "c455231312006244f45743f32be0481164844cb0820212aa7f27ca22a4edfc0d"
+    }
+  ]
+}

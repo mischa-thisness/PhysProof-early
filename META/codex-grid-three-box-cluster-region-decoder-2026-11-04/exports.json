@@ -1,0 +1,45 @@
+{
+  "source_sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+  "attempt": 2,
+  "exports": [
+    {
+      "name": "PhysProof.GridAreaLaw.threeBoxClusterRegionDecoder",
+      "kind": "definition",
+      "check_line": 270,
+      "guard_exact_full_line_present": true,
+      "check_output_observed": "info: PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean:270:0: PhysProof.GridAreaLaw.threeBoxClusterRegionDecoder (A : Finset (Vertex 3))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "guard_grade": "Whole target passed with exact named assert_pure_kernel line; explicit standard-trio output observed."
+    },
+    {
+      "name": "PhysProof.GridAreaLaw.threeBoxClusterRegionDecoder_recovers",
+      "kind": "theorem",
+      "check_line": 271,
+      "guard_exact_full_line_present": true,
+      "check_output_observed": "info: PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean:271:0: PhysProof.GridAreaLaw.threeBoxClusterRegionDecoder_recovers (A : Finset (Vertex 3))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "guard_grade": "Whole target passed with exact named assert_pure_kernel line; explicit standard-trio output observed."
+    },
+    {
+      "name": "PhysProof.GridAreaLaw.threeBoxCluster_region_decoder_exists_iff",
+      "kind": "theorem",
+      "check_line": 272,
+      "guard_exact_full_line_present": true,
+      "check_output_observed": "info: PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean:272:0: PhysProof.GridAreaLaw.threeBoxCluster_region_decoder_exists_iff (A : Finset (Vertex 3)) :",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "guard_grade": "Whole target passed with exact named assert_pure_kernel line; explicit standard-trio output observed."
+    }
+  ]
+}

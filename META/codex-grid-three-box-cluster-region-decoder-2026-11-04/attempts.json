@@ -1,0 +1,86 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "fac478152dba55794c14c74492b9bf136c1ce43359fb20637f6d6c8e635d2373",
+      "snapshot": "source-attempt-1.target.lean.txt",
+      "actual_exit_code": 1,
+      "raw": {
+        "original_path": "META/codex-grid-three-box-cluster-region-decoder-2026-11-04/build-attempt-1.log",
+        "stored_path": "META/codex-grid-three-box-cluster-region-decoder-2026-11-04/build-attempt-1.log.gz",
+        "codec": "gzip",
+        "original_sha256": "7683e65109bc0e10e5cc108fef74f5ec3037f48d47de382c3df639a0a9e785ca",
+        "stored_sha256": "42e61005fa60e9862ef304173d65d14410bd85ad77f8195f8a1a8ba1189ae1d5",
+        "original_bytes": 2382699,
+        "stored_bytes": 221729,
+        "roundtrip_exact": true,
+        "raw_whitespace": {
+          "line_count": 27729,
+          "trailing_horizontal_whitespace_lines": 17,
+          "CRLF_count": 0,
+          "ends_with_LF": true
+        }
+      },
+      "wrapper": {
+        "original_path": "META/codex-grid-three-box-cluster-region-decoder-2026-11-04/wrapper-attempt-1.log",
+        "stored_path": "META/codex-grid-three-box-cluster-region-decoder-2026-11-04/wrapper-attempt-1.log.gz",
+        "codec": "gzip",
+        "original_sha256": "7683e65109bc0e10e5cc108fef74f5ec3037f48d47de382c3df639a0a9e785ca",
+        "stored_sha256": "42e61005fa60e9862ef304173d65d14410bd85ad77f8195f8a1a8ba1189ae1d5",
+        "original_bytes": 2382699,
+        "stored_bytes": 221729,
+        "roundtrip_exact": true,
+        "raw_whitespace": {
+          "line_count": 27729,
+          "trailing_horizontal_whitespace_lines": 17,
+          "CRLF_count": 0,
+          "ends_with_LF": true
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "snapshot": "source-attempt-2.target.lean.txt",
+      "actual_exit_code": 0,
+      "raw": {
+        "original_path": "META/codex-grid-three-box-cluster-region-decoder-2026-11-04/build-attempt-2.log",
+        "stored_path": "META/codex-grid-three-box-cluster-region-decoder-2026-11-04/build-attempt-2.log.gz",
+        "codec": "gzip",
+        "original_sha256": "f5edea4a3315de729dc45f049bcd1236a0c545cc0026dc1813981dcaf8c67543",
+        "stored_sha256": "60b318d74ccc30272205f6bec80efd0db61d539f200d1ded1b87ee9d5b7ad7a5",
+        "original_bytes": 2378772,
+        "stored_bytes": 221376,
+        "roundtrip_exact": true,
+        "raw_whitespace": {
+          "line_count": 27661,
+          "trailing_horizontal_whitespace_lines": 17,
+          "CRLF_count": 0,
+          "ends_with_LF": true
+        }
+      },
+      "wrapper": {
+        "original_path": "META/codex-grid-three-box-cluster-region-decoder-2026-11-04/wrapper-attempt-2.log",
+        "stored_path": "META/codex-grid-three-box-cluster-region-decoder-2026-11-04/wrapper-attempt-2.log.gz",
+        "codec": "gzip",
+        "original_sha256": "f5edea4a3315de729dc45f049bcd1236a0c545cc0026dc1813981dcaf8c67543",
+        "stored_sha256": "60b318d74ccc30272205f6bec80efd0db61d539f200d1ded1b87ee9d5b7ad7a5",
+        "original_bytes": 2378772,
+        "stored_bytes": 221376,
+        "roundtrip_exact": true,
+        "raw_whitespace": {
+          "line_count": 27661,
+          "trailing_horizontal_whitespace_lines": 17,
+          "CRLF_count": 0,
+          "ends_with_LF": true
+        }
+      }
+    }
+  ],
+  "exits": [
+    1,
+    0
+  ],
+  "final_pass_attempt": 2,
+  "failed_boundary": "Attempt1 whole package failed despite constructor guard success; no partial acceptance."
+}

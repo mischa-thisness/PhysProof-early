@@ -1,0 +1,83 @@
+{
+  "source_sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+  "attempts": [
+    {
+      "attempt": 1,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "base": "bbee0b057fc0bbc5f0deca21356676758751678b",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridThreeBoxClusterRegionDecoder"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-region-decoder-2026-11-04",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T12:33:54.872622+00:00",
+      "finished_utc": "2026-11-04T12:34:28.109838+00:00",
+      "elapsed_seconds": 33.237,
+      "exit_code": 1,
+      "sources": {
+        "target": {
+          "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+          "snapshot": "source-attempt-1.target.lean.txt",
+          "sha256": "fac478152dba55794c14c74492b9bf136c1ce43359fb20637f6d6c8e635d2373"
+        }
+      },
+      "raw_log": "build-attempt-1.log",
+      "raw_log_sha256": "7683e65109bc0e10e5cc108fef74f5ec3037f48d47de382c3df639a0a9e785ca",
+      "raw_log_bytes": 2382699
+    },
+    {
+      "attempt": 2,
+      "cwd": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-region-decoder-2026-11-04",
+      "base": "bbee0b057fc0bbc5f0deca21356676758751678b",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Targets.GridThreeBoxClusterRegionDecoder"
+      ],
+      "identity": {
+        "PHYSPROOF_AGENT": "codex",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-grid-three-box-cluster-region-decoder-2026-11-04",
+        "PHYSPROOF_COORDINATION_ROLE": "worker",
+        "LAKE_NO_EMIT": "1"
+      },
+      "PHYSPROOF_SESSION_ID": "unset",
+      "started_utc": "2026-11-04T12:35:34.307822+00:00",
+      "finished_utc": "2026-11-04T12:35:41.735937+00:00",
+      "elapsed_seconds": 7.428,
+      "exit_code": 0,
+      "sources": {
+        "target": {
+          "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+          "snapshot": "source-attempt-2.target.lean.txt",
+          "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843"
+        }
+      },
+      "raw_log": "build-attempt-2.log",
+      "raw_log_sha256": "f5edea4a3315de729dc45f049bcd1236a0c545cc0026dc1813981dcaf8c67543",
+      "raw_log_bytes": 2378772
+    }
+  ],
+  "final_validation": {
+    "actual_exit": 0,
+    "jobs": 18426,
+    "leaf_compile_seconds": 2.9,
+    "exports": 3,
+    "guards": 3,
+    "checks": 3,
+    "standard_trio_reports": 3,
+    "controls": 4,
+    "own_diagnostics": [],
+    "dependency_header_warnings_retained": true,
+    "budget": "Default wrapper limits, no source override."
+  },
+  "earlier_attempt": "Attempt1 FAILED exit1: basis-indicator orientation, coefficient rfl and matrix type-inference errors plus propagated two theorem guard failures. Passing constructor guard did not validate package. Six lint/deprecation warnings retained.",
+  "scope": "Targeted local incremental wrapper, not full build, clean replay, independent kernel replay, integration or publication.",
+  "execution": "Every receipt records actual cwd, exact command, task identity, session unset, LAKE_NO_EMIT=1 and timestamps; ambient environment not exhaustively captured."
+}

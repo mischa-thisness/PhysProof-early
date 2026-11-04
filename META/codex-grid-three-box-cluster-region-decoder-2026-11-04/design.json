@@ -1,0 +1,32 @@
+{
+  "proposed_exports": [
+    "threeBoxClusterRegionDecoder",
+    "threeBoxClusterRegionDecoder_recovers",
+    "threeBoxCluster_region_decoder_exists_iff"
+  ],
+  "physical_scope": "One fixed 3x3 qubit code, coherent plus/minus encoding of normalized pure logical kets. The constructed CPTP channel depends on the retained region and geometric eligibility, never on the unknown input.",
+  "proof_spine": [
+    "Actual CPTP partial trace sends larger-region reduction to a contained triple.",
+    "Actual H/K site swap preserves all four branch configurations and every complex encoded superposition.",
+    "Local and exterior pullbacks give the mirrored actual coefficient matrix; exterior permutation preserves its Gram.",
+    "FGK is relabeled to FGH, then the reviewed existing decoder is reused.",
+    "Equal original cluster/partner reductions outside E preclude decoding their distinct logical plus/minus density matrices."
+  ],
+  "controls": [
+    "FGH and FGK both recover the same nonreal phase input.",
+    "Proper four-site retained region with a spectator admits one decoder for every input.",
+    "Singleton F has actual perfect coherent-label readout yet no universal quantum decoder.",
+    "Empty region cannot recover; full region can."
+  ],
+  "source_preservation": "The complete initial three public headers and four control headers are frozen in initial-interface.json. Any later typed changes will be disclosed; no statement weakening permitted.",
+  "architecture": "Single new Targets leaf, importing reviewed targets plus GridPureRegion physics. Existing core sources, root imports and other lanes untouched.",
+  "validation_plan": "Default-budget bash scripts/lake-build.sh target only with private cache, codex worker/task identity, LAKE_NO_EMIT=1 and session unset; each attempt separately snapshots source, raw wrapper output, raw Lake output, actual exit and input identity.",
+  "nonclaims": [
+    "mixed/reference inputs",
+    "arbitrary codes",
+    "physical circuit depth",
+    "general QEC criterion",
+    "independent clean replay",
+    "integration/publication"
+  ]
+}
