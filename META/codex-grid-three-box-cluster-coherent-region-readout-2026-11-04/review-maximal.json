@@ -1,0 +1,217 @@
+{
+  "reviewer": "Codex maximal_cut independent reviewer",
+  "utc": "2026-11-04T10:35:09.250487+00:00",
+  "verdict": "PASS",
+  "actionable_findings": [],
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-readout-2026-11-04",
+  "base": "7e199727ee8ad16c161acf02207d8aea3f112fd8",
+  "source_sha256": "ea5bb291654c6e2cfa6a51c59a799287d6e2f31c4a77a2f838a443a96f20c17a",
+  "source_lines": 419,
+  "source_equals_final_snapshot": true,
+  "coverage": "Read all 419 final source lines plus complete initial-to-final delta, actual effectPOVM/binarySuccess/identical_control/local trace dependencies, all attempt source/raw/exit receipts, and rehashed 24 retained manual/dependency/toolchain pins.",
+  "declaration_preservation": {
+    "public_count": 3,
+    "public_complete_blocks_byte_identical": true,
+    "control_count": 5,
+    "control_blocks_byte_identical": true
+  },
+  "mathematics": [
+    "F/G-present cases use actual bit-phase diagonal matrices with positive complementary effects.",
+    "HK fallback genuinely assumes no F/no G, yielding r2=r0 and r3=r1; retained H and K guarantee two distinct labels and actual exterior agreement.",
+    "Rank-one Gram terms plus nonnegative remainder prove positivity on the entire local configuration space.",
+    "Actual coherent two-branch vectors earn complex expectations +1/-1; normalized reduced MStates and trace identity yield four actual Born laws and equal-prior success 1.",
+    "Perfect-readout converse uses actual density classification and the identical-state success 1/2 theorem, not an unsupported inference from inequality alone.",
+    "Three minimal-region branch controls, six-site equal-state control, and unused HK half-laws are substantive."
+  ],
+  "scope_limits": [
+    "Fixed coherent pair and chosen binary outcome convention.",
+    "No claim every measurement is informative, no globally projective family, no coherent recovery or general QEC claim."
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "source_sha256": "7e867c1bc0d3e331a1399371913f4e7629298dc3180f4b6b3a08f2f3f7a0602f",
+      "source_snapshot_verified": true,
+      "raw_sha256": "a979c6c9a1a0708ce718ca99526e2f192a458f55f7247d1b90b0748e9ffcfd59",
+      "raw_bytes": 2312997,
+      "raw_receipt_verified": true,
+      "exit_code": 1,
+      "exit_sidecars": [
+        1,
+        1
+      ],
+      "own_warnings": [
+        "warning: PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:136:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead",
+        "warning: PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:138:19: `dif_neg` has been deprecated: Use `dite_eq_right` instead",
+        "warning: PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:138:31: `dif_pos` has been deprecated: Use `dite_eq_left` instead",
+        "warning: PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:140:17: `dif_neg` has been deprecated: Use `dite_eq_right` instead",
+        "warning: PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:140:29: `dif_neg` has been deprecated: Use `dite_eq_right` instead",
+        "warning: PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:260:19: `dif_pos` has been deprecated: Use `dite_eq_left` instead",
+        "warning: PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:262:19: `dif_neg` has been deprecated: Use `dite_eq_right` instead",
+        "warning: PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:262:31: `dif_pos` has been deprecated: Use `dite_eq_left` instead",
+        "warning: PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:264:17: `dif_neg` has been deprecated: Use `dite_eq_right` instead",
+        "warning: PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:264:29: `dif_neg` has been deprecated: Use `dite_eq_right` instead"
+      ],
+      "own_errors": [
+        "error: PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:251:2: Type mismatch",
+        "error: PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:411:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterCoherentRegionReadout_perfect' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+        "error: PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean:412:0: assert_pure_kernel failed: 'PhysProof.GridAreaLaw.threeBoxClusterCoherent_perfect_region_readout_iff' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+      ],
+      "receipt_sha256": "7ac4274c560b65202e057a2ea5d12846773779a7203e5f9f2c6896c5812c709f"
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "ea5bb291654c6e2cfa6a51c59a799287d6e2f31c4a77a2f838a443a96f20c17a",
+      "source_snapshot_verified": true,
+      "raw_sha256": "0c585a500c3e43791a6f39a290a89ae22a5f65f8103844c001bbfa2bdad7490a",
+      "raw_bytes": 2309071,
+      "raw_receipt_verified": true,
+      "exit_code": 0,
+      "exit_sidecars": [
+        0,
+        0
+      ],
+      "own_warnings": [],
+      "own_errors": [],
+      "receipt_sha256": "9b9af02c8f9763336bab547d3b2891f4ef8127e16094d2d09469ed97e2ea87ac"
+    }
+  ],
+  "final_build_observation": {
+    "jobs": 18418,
+    "own_leaf_seconds": 3.1,
+    "checks": 3,
+    "guards": 3,
+    "explicit_axiom_reports": 3,
+    "reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "own_diagnostics": 0,
+    "source_budget_override": false,
+    "correct_own_compiler_invocation_observed": true
+  },
+  "pins": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cc703597e43ac781df5bc28ba93fe3e80989d5ef72cd15142e7e0bf975a0e8d0",
+      "matches": true
+    },
+    {
+      "path": "DIRECTIVES.md",
+      "sha256": "38dba23351f4a7199f7b9434451bcb2ad65e36476d106e5553080a36a128a14c",
+      "matches": true
+    },
+    {
+      "path": "AUTONOMY.md",
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "matches": true
+    },
+    {
+      "path": "docs/SESSION-CONTINUITY.md",
+      "sha256": "3d691f29dddb44368f87b13320af9a4621fe48b142536946d56a18b5c1c3236f",
+      "matches": true
+    },
+    {
+      "path": "PROTOCOLS.md",
+      "sha256": "5c021c71fbdf32eb31ca7b169bc0c03f9072bcbe3d2e462accd2109527cb9001",
+      "matches": true
+    },
+    {
+      "path": "docs/EFFORT-PROTOCOL.md",
+      "sha256": "fae00f2521be32e4c80becb33f4c4516f220d2565d0cf74ff51c5bcc4221a856",
+      "matches": true
+    },
+    {
+      "path": "docs/GOTCHAS.md",
+      "sha256": "7f431e0dccf40d4adce74d880a603a2446442afe27b3135a920c78d7db67dbed",
+      "matches": true
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "02e6bf5cec470ef20aa635ab6e89250e1a6ed8426ccf0fa3b5ef04626f7b870b",
+      "matches": true
+    },
+    {
+      "path": "docs/WITNESS-DEPTH.md",
+      "sha256": "091da653e0ff04bdb6e25b9facafbf67029ea63466a1ffd28537c43c151d7153",
+      "matches": true
+    },
+    {
+      "path": "docs/COORDINATION.md",
+      "sha256": "d2655a5a77885f7ecba28ae0af6d62f7f1fbc7ab610b5666044458b5d867e0d5",
+      "matches": true
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "6e978702fab19dc3b1c2d8c64d5277ecbfa767790b31cfa3a7592178935b008d",
+      "matches": true
+    },
+    {
+      "path": "docs/YANG-MILLS-CONSTRUCTION.md",
+      "sha256": "b131134695a88673cc9e3cc994e454f98aaa60f8f3f3282e5976201d283a0f2b",
+      "matches": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "matches": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "matches": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738",
+      "matches": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridProductGround.lean",
+      "sha256": "7bf115636dd40a7a5b05315f0611b8dd99cb315bdb8b5cc583cf7a567913585d",
+      "matches": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b",
+      "matches": true
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean",
+      "sha256": "fb7425d475fa3567cc5d02a21462f7ed1351c9dc1a9fcca87c49665095c33a6d",
+      "matches": true
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+      "sha256": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f",
+      "matches": true
+    },
+    {
+      "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPOVMInformation.lean",
+      "sha256": "982f1d4920a9ecc4c7e6931a9bca83e5883a29527fc399a7117487bf8f9dbbdb",
+      "matches": true
+    },
+    {
+      "path": ".lake/packages/quantumInfo/QuantumInfo/ForMathlib/HermitianMat/Basic.lean",
+      "sha256": "2df09ce45c133f3f524d3dab85b0ae6de6cb7fafa01c390b96eea982c8e73615",
+      "matches": true
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/PosDef.lean",
+      "sha256": "5cd511b7c6e7c77c36b094ca090ebb1598fe5a02067ecebfaf725eb8f222d794",
+      "matches": true
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "matches": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724",
+      "matches": true
+    }
+  ],
+  "evidence_grade": "Independent source/delta review plus observed author targeted seeded incremental compilation; not independent clean replay, integration, or publication. No reviewer build or repository write."
+}

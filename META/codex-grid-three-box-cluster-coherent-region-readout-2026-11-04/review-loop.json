@@ -1,0 +1,47 @@
+{
+  "reviewer": "Codex loop_review",
+  "reviewed_at_utc": "2026-11-04T10:34:26.700036+00:00",
+  "worktree": "/home/mischa/projects/PhysProof-worktrees/codex-grid-three-box-cluster-coherent-region-readout-2026-11-04",
+  "source": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+  "source_sha256": "ea5bb291654c6e2cfa6a51c59a799287d6e2f31c4a77a2f838a443a96f20c17a",
+  "source_bytes": 20871,
+  "lines": 419,
+  "initial_source_sha256": "7e867c1bc0d3e331a1399371913f4e7629298dc3180f4b6b3a08f2f3f7a0602f",
+  "raw_log_sha256": "0c585a500c3e43791a6f39a290a89ae22a5f65f8103844c001bbfa2bdad7490a",
+  "raw_log_bytes": 2309071,
+  "attempt_exits": [
+    1,
+    0
+  ],
+  "final_exit": 0,
+  "jobs": 18418,
+  "own_leaf_seconds": 3.1,
+  "own_diagnostics": [],
+  "exports": {
+    "threeBoxClusterCoherentRegionReadout": {
+      "check": true,
+      "guard": true,
+      "axioms": true
+    },
+    "threeBoxClusterCoherentRegionReadout_perfect": {
+      "check": true,
+      "guard": true,
+      "axioms": true
+    },
+    "threeBoxClusterCoherent_perfect_region_readout_iff": {
+      "check": true,
+      "guard": true,
+      "axioms": true
+    }
+  },
+  "controls": 5,
+  "pins_revalidated": 24,
+  "public_declarations_and_bodies_byte_identical": true,
+  "controls_byte_identical": true,
+  "delta": "Only private deprecated dependent-if aliases replaced with dite_eq_left/right; private sparse expectation closes by explicit sparse/liftLocal_add normalization; line wraps.",
+  "attempt1": "FAILED: one private expectation type mismatch, two propagated sorryAx guard failures, ten deprecated-name warnings. No partial package acceptance.",
+  "result": "PASS; no actionable mathematical, scope, or evidence findings",
+  "scope": "Actual normalized coherent pair, arbitrary region eligible iff F or G or both H/K; actual binary POVM with full-space PSD/completeness; four deterministic Born laws and equal-prior success1; existence necessity through identical-state half-success. No family projectivity or recovery/QEC conclusion.",
+  "grade": "Independent full initial source plus complete final delta review and observed author targeted local incremental wrapper; no independent clean replay, integration, or publication.",
+  "writes": "This private receipt only; no project writes/builds/mail/registry."
+}
