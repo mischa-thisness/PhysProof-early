@@ -87,10 +87,6 @@ import PhysProof.Foundations.ItFromBit.Compiler
 
 set_option autoImplicit false
 
--- Kernel `decide` on the shim example needs more than the default recursion
--- depth. This option adds no axiom.
-set_option maxRecDepth 100000
-
 universe u
 
 namespace PhysProof
@@ -334,6 +330,9 @@ theorem not_noIOL_ioShim (rm : RegisterMachine) : ¬ NoIOL (ioShim rm) := by
     h .input (by simp [ioShim])
   exact not_noIO_input h'
 
+-- The closed `rfl` computation needs more than the default recursion depth;
+-- the option is scoped to this declaration and adds no axiom.
+set_option maxRecDepth 100000 in
 /-- **With the glue, the halting machine echoes every byte.** The run does not
     depend on the byte's value (the compiled loop tests cell 0, not cell 5),
     so one closed computation covers all 256 bytes. -/
@@ -353,6 +352,9 @@ theorem ioShim_witnesses_byte_family {α : Type u} (v : α → UInt8) :
       bfRunOnInput (ioShim haltRM) inp k = some [v a] :=
   fun a => ⟨[v a], 2000, ioShim_halt_echoes (v a)⟩
 
+-- Kernel `decide` here needs more than the default recursion depth; the
+-- option is scoped to this declaration and adds no axiom.
+set_option maxRecDepth 100000 in
 /-- A non-identity compiled machine does real work through the glue:
     `inc R0; halt` maps input `41` to output `42`. -/
 theorem ioShim_inc_example : bfRunOnInput (ioShim incHaltRM) [41] 5000 = some [42] := by
@@ -371,7 +373,8 @@ example : bfRunOnInput (compile incHaltRM) [7] 5000 = none ∨
   compile_output_free incHaltRM [7] 5000
 
 -- The concrete run halts with empty output (so the left disjunct is not the
--- only one that occurs).
+-- only one that occurs). Recursion depth raised for this check only.
+set_option maxRecDepth 100000 in
 example : bfRunOnInput (compile incHaltRM) [7] 5000 = some [] := by
   decide +kernel
 

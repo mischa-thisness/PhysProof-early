@@ -66,8 +66,11 @@ every run of a compiled machine halts with empty output or does not halt
 with no input, and assumes small register values. Step 4 needs a BF
 simulation theorem with input and output for an unbounded input family,
 which is not in tree. The local `typeCheck` is also still the constant
-`.outOfFuel` stub, so `kernel_simulable_by_bf` (in
-`DigitalPhysicsBootstrap.lean`) has a proof strategy, not a proof.
+`.outOfFuel` stub. `kernel_simulable_by_bf` (in
+`DigitalPhysicsBootstrap.lean`) is proved, but only by a program that
+depends on the decision bit alone and ignores the computation (as its own
+docstring says); the full kernel simulation it was meant to support has a
+proof strategy, not a proof.
 
 ## Connection to PhysProof integrity
 
@@ -518,14 +521,21 @@ in-tree compiler emits no `.input` and no `.output`
 (`compile_output_free`, `compile_never_emits_a_byte` in
 `ItFromBit/CompilerIOFree.lean`), and ingredient 2 is halting-only, starts
 from `BFState.initial []` with no input, and assumes small register values
-(`rmTraceSmall`). Input/output glue around `compile` is not enough on its
-own either: with an answer-dependent input, two I/O instructions already
+(`rmTraceSmall`). Input/output glue around `compile` does not rescue the
+route: with an answer-dependent input, two I/O instructions of glue already
 witness the unpinned one-byte shape by echoing
-(`ioShim_witnesses_byte_family`). The missing piece is a BF simulation
-theorem with input and output for an unbounded input family.
+(`ioShim_witnesses_byte_family`), so the glue, not the compiler, would carry
+any content. The missing piece is a BF simulation theorem with input and
+output for an unbounded input family.
 
 The stronger version would be the concrete bridge for
 `kernel_simulable_by_bf` in `DigitalPhysicsBootstrap.lean`.
+
+The NOTE comment inside the proof body below predates this docstring and
+still says the stronger statement requires `typeCheck_rm_simulable` with
+simulation correctness composed with
+`brainfuck_simulates_register_machine_from_zero`. It is kept byte-identical
+with the body; this docstring supersedes it.
 
 Reference: arXiv:2403.14064 (verified checker) + TuringComplete.lean (BF) -/
 theorem verified_typeCheck_bf_simulable :
@@ -606,7 +616,8 @@ would suffice even against the real checker. Neither is a proof of the
 chain. The echo route is kernel-checked below
 (`self_verification_chain_conclusion_degenerate`); it works for every
 verdict function, so it covers the stub as well. The `example` after it
-pins this theorem's type.
+pins this theorem's type: each link hypothesis, their number and order,
+and the conclusion, up to definitional equality.
 
 **The route once named here is not available as it stands.** Earlier
 versions of this docstring named the intended proof as: Gödel-encode
@@ -639,7 +650,13 @@ Link 1 is provable without `typeCheck_sound` only because the stub never
 returns `.accepted`, Link 2 as typed is the empty-program halting
 statement (`verified_typeCheck_bf_simulable`), and Link 3 is the genuine
 `gapDetectorUnary_correct`; the conclusion is provable without any of the
-three (the certificate below). -/
+three (the certificate below).
+
+The NOTE comment inside the proof body predates this docstring: it still
+names "RM simulation-correctness + RM→BF compilation with a pinned input
+encoding" as the honest closure. It is kept byte-identical with the body
+(and keeps the "reopened s647" / "DO NOT close" markers); this docstring
+supersedes it. -/
 theorem self_verification_chain
     -- Link 1: Lean4Lean's typeCheck is sound
     (h_sound : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
@@ -738,11 +755,21 @@ theorem bf_echo_reproduces_byte (b : UInt8) :
     **A one-way statement pin, not a two-sided tripwire.** This declaration's
     own type and value never mention `self_verification_chain`, so on its own
     it would survive any restatement unchanged. The `example` directly below
-    supplies the pin: it fails to elaborate if the type of
-    `self_verification_chain` changes in place (any hypothesis or the
-    conclusion; mutation-checked for a pinned-input variant and a
-    dropped-link variant). It does not fire when `typeCheck` becomes a real
-    checker, since the echo route survives that, nor when a corrected
+    supplies the pin. Its three binders carry explicit types, spelled as the
+    link hypotheses are spelled today, so it fails to elaborate if the type of
+    `self_verification_chain` changes in place to one that is not
+    definitionally equal to the current one: a change to the content of any
+    link hypothesis, to their number or order, or to the conclusion. This is
+    mutation-checked outside the build for nine variants (input pinned in the
+    conclusion; Link 1 dropped; Link 2 replaced by a pinned-output form; all
+    three links replaced by unrelated Props; all three replaced by `False`;
+    Link 1's conclusion weakened; Link 3's fuel bound changed; Links 1 and 2
+    swapped; a fourth hypothesis added). A restatement that is
+    definitionally equal to the current type passes: for example, writing
+    `TypeCheckResult.outOfFuel` for `typeCheck env decl fuel` in Link 1 is the
+    same proposition while `typeCheck` is the constant stub, and the pin
+    accepts it (checked). The pin does not fire when `typeCheck` becomes a
+    real checker, since the echo route survives that, nor when a corrected
     statement is added beside this one as a new declaration. Nothing in the
     build catches deleting both this certificate and the pin; doing so
     without strengthening the statement re-hides the defect.
@@ -763,11 +790,26 @@ theorem self_verification_chain_conclusion_degenerate :
 -- Build-checked axiom claim for the certificate above (standard three only).
 assert_pure_kernel self_verification_chain_conclusion_degenerate
 
--- One-way statement pin: elaborates only while the type of
--- `self_verification_chain` is exactly "three link hypotheses imply the
--- degenerate conclusion". An `example` adds no declaration and moves no count.
+-- One-way statement pin. Each binder carries its own type, spelled as the
+-- link hypotheses of `self_verification_chain` are spelled today, so the
+-- elaborator checks every hypothesis (and their number) against the live
+-- type, and the body checks the live conclusion against the certificate,
+-- all up to definitional equality. Bare `fun _ _ _` binders would take
+-- their types from the expected type and check only the arity and the
+-- conclusion. An `example` adds no declaration and moves no count.
 example : type_of% @self_verification_chain :=
-  fun _ _ _ => self_verification_chain_conclusion_degenerate
+  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        typeCheck env decl fuel = .accepted →
+        ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
+      (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
+        ∃ (prog : List BFInstruction) (inp : List UInt8)
+          (bfFuel : Nat) (output : List UInt8),
+          bfRunOnInput prog inp bfFuel = some output)
+      (_ : ∀ (spec : FiniteSpectrum) (fuel : Nat)
+          (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+        bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+          some [if hasGap spec then 1 else 0]) =>
+    self_verification_chain_conclusion_degenerate
 
 /-- **Why pinning the input is a type change, not a proof effort (s803).**
 

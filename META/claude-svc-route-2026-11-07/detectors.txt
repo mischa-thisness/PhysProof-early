@@ -1,5 +1,5 @@
 Honesty detectors run in worktree /home/mischa/projects/PhysProof/.worktrees/claude-svc-route-2026-11-07
-base ef1273f8925a327a336a40fbf26621847334c5a2, after all three source files were final except a one-line comment edit in PinnedComputation.lean (no declaration change).
+Fix round: run after all three source files were final (first-round commit a3e2a92e5 + fix-round edits), base ef1273f8925a327a336a40fbf26621847334c5a2.
 Makefile recipes read: conditional-form, axiom-discharge, exfalso, unused-hyp, degenerate-witness are each '@python3 scripts/<detector>.py'.
 The scripts scan source only (no lake, no subprocess, no emit) and write a report JSON; the regenerated reports were restored with git checkout -- <file> and are NOT committed.
 
@@ -43,12 +43,17 @@ The scripts scan source only (no lake, no subprocess, no emit) and write a repor
      ======================================================================
    hits naming CompilerIOFree.lean / PinnedComputation.lean: 0
    hits naming Metatheory/Soundness.lean: 2
+     > HIGH     PhysProof/Foundations/Metatheory/Soundness.lean:464  typeCheck_rm_simulable  [constant-lambda-witness]
+     > HIGH   PhysProof/Foundations/Metatheory/Soundness.lean:574  self_verification_chain
 
-degenerate-witness Soundness hits, compared with the committed HEAD report (.degenerate-witness-report.json at ef1273f89):
-  mode_a  self_verification_chain        HEAD line 574, now line 574 (line taken from .sorry-db, not re-scanned; pre-existing advisory, registered refused escape)
-  mode_b  typeCheck_rm_simulable         HEAD line 436, now line 461 (same pre-existing constant-lambda finding; line shift from docstring growth only)
-  registry_violations: HEAD [] , now []  (the '.refused-escapes.json' binding for self_verification_chain still finds its 'reopened s647' / 'DO NOT close' markers: the body NOTE is byte-identical)
-  No finding names any declaration added or changed by this branch.
+degenerate-witness Soundness hits (both pre-existing; neither names a declaration added or changed by this branch):
+  mode_a  self_verification_chain   line 574 (taken from .sorry-db, not re-scanned; live line is now 660; registered refused escape, shape exists-input-echo)
+  mode_b  typeCheck_rm_simulable    line 464 (same pre-existing constant-lambda finding as at base line 436; shift from docstring growth only)
+  registry_violations: []  (the '.refused-escapes.json' binding for self_verification_chain finds its 'reopened s647' / 'DO NOT close' markers at lines 683/687, 23-27 lines below the theorem line 660; the body is byte-identical)
 
-Code-identity check of Soundness.lean (all comments and docstrings stripped, base vs branch):
-  only difference = the two added lines 'assert_pure_kernel self_verification_chain_conclusion_degenerate' and the 'example : type_of% @self_verification_chain := ...' pin.
+Code-identity checks of Soundness.lean (strip.py removes all comments and docstrings):
+  base ef1273f89 vs fix-round head: only difference = the added 'assert_pure_kernel self_verification_chain_conclusion_degenerate' line and the 'example : type_of% @self_verification_chain := ...' pin (now with typed binders).
+  first round a3e2a92e5 vs fix-round head: only difference = the pin's 'fun _ _ _' replaced by the typed-binder lambda.
+  Full source text (comments included) from the declaration keyword to the end of the body, base vs head: identical for self_verification_chain (1883 chars), verified_typeCheck_bf_simulable (982), typeCheck_rm_simulable (1167), self_verification_chain_conclusion_degenerate (404).
+
+Build warnings in Soundness.lean, first round vs fix round: same kinds and counts (8 dashboard-header, 1 'declaration uses sorry' = self_verification_chain, 1 module-doc position, 3 longLine, 6 pre-existing unusedVariables); the pin adds none (Link 2's binders are named _env/_decl/_fuel).

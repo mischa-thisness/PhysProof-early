@@ -22,7 +22,7 @@ example : ¬ PinnedOn (fun _ : FiniteSpectrum => ([] : List UInt8))
   obtain ⟨k₂, h₂⟩ := h []
   have := bfRunOnInput_det _ _ _ _ _ _ h₁ h₂
   exact gap_verdict_nonconstant (List.cons.inj this).1
--- The mutant itself: claiming it IS pinned must not be provable by the echo.
-#check_failure (⟨[BFInstruction.input, BFInstruction.output], fun _ => ⟨10, rfl⟩⟩ :
-  PinnedOn (fun _ : FiniteSpectrum => ([] : List UInt8))
-    (fun spec => if hasGap spec then (1 : UInt8) else 0))
+-- (A `#check_failure` of the echo against the constant encoder stood here in
+-- the first round. It was uninformative: it failed because `rfl` cannot close
+-- a goal over a bound spectrum, not because the pinned claim is false. It is
+-- removed; the proved negation above is the control.)

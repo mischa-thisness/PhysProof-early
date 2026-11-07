@@ -10,13 +10,4 @@
 'PhysProof.smuggle_injective' does not depend on any axioms
 'PhysProof.bfEcho_prints_head' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.pinned_with_smuggling_encoder' depends on axioms: [propext, Classical.choice, Quot.sound]
-Application type mismatch: The argument
-  rfl
-has type
-  ?m.22 = ?m.22
-but is expected to have type
-  bfRunOnInput [BFInstruction.input, BFInstruction.output] ((fun x => []) x✝) 10 =
-    some [(fun spec => if hasGap spec = true then 1 else 0) x✝]
-in the application
-  Exists.intro 10 rfl
 exit=0

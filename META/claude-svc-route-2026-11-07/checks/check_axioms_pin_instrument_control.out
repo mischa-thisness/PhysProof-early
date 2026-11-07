@@ -1,7 +1,8 @@
 fun x x_1 x_2 =>
   self_verification_chain_conclusion_degenerate : (∀ (env : VEnv) (decl : VConstant) (fuel : ℕ),
     typeCheck env decl fuel = TypeCheckResult.accepted → ∃ u, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
-  (∀ (env : VEnv) (decl : VConstant) (fuel : ℕ), ∃ prog inp bfFuel output, bfRunOnInput prog inp bfFuel = some output) →
+  (∀ (_env : VEnv) (_decl : VConstant) (_fuel : ℕ),
+      ∃ prog inp bfFuel output, bfRunOnInput prog inp bfFuel = some output) →
     (∀ (spec : FiniteSpectrum) (fuel : ℕ),
         (encodeUnary spec).length * 25 + 1200 ≤ fuel →
           bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [if hasGap spec = true then 1 else 0]) →
@@ -9,4 +10,4 @@ fun x x_1 x_2 =>
         ∀ (env : VEnv) (decl : VConstant) (fuel : ℕ),
           ∃ inp bfFuel, bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env decl fuel)]
 check_axioms_pin_instrument_control.lean:5:0: error: unexpected success
-exit=1 (expected 1)
+exit=1

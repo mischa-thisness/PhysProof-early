@@ -6,10 +6,70 @@ Worker: Claude Code (Opus 5.5), worktree
 Spec: `/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/specs/claude-svc-route-2026-11-07.md`
 (revised Unit 1', Unit 2, revised Unit 3 "PinnedComputation").
 
+Two commits: `a3e2a92e5` (first round) and a fix-round commit on top of it
+(see "Fix round" below). Line numbers in this README are for the fix-round
+head.
+
 No sorry added or removed. No axiom added. No statement or proof body of any
-existing declaration changed (Soundness.lean differs from base, with all
-comments stripped, only by one `assert_pure_kernel` line and one `example`;
-see `detectors.txt`). No count moves.
+existing declaration changed: Soundness.lean differs from base, with all
+comments stripped, only by one `assert_pure_kernel` line and one `example`
+(the statement pin); the full source text of `self_verification_chain`,
+`verified_typeCheck_bf_simulable`, `typeCheck_rm_simulable` and
+`self_verification_chain_conclusion_degenerate` from the declaration keyword
+to the end of the body is byte-identical with base (see `detectors.txt`).
+No count moves.
+
+## Fix round (second commit)
+
+Two adversarial reviews of `a3e2a92e5` found four blocking defects. All four
+are addressed:
+
+1. **The pin did not check hypothesis content.** The first-round pin
+   `fun _ _ _ => self_verification_chain_conclusion_degenerate` takes its
+   binder types from the expected type, so it checked only the number of
+   hypotheses and the conclusion. The docstring's "any hypothesis" was false
+   (the reviewers' probes elaborate with Link 2 replaced, and with all three
+   links replaced by `False`). Fixed by the reviewers' preferred route: the
+   pin's three binders now carry explicit types, spelled as the link
+   hypotheses are spelled today (Soundness.lean:800-812). The docstring
+   (:755-775), the code comment (:793-799) and the svc docstring (:617-619)
+   now say exactly what is checked: each link hypothesis, their number and
+   order, and the conclusion, up to definitional equality. The boundary is
+   stated and checked: a definitionally equal restatement (Link 1 with the
+   constant `typeCheck` stub unfolded to `TypeCheckResult.outOfFuel`) passes.
+   New mutation checks: `checks/check_axioms_pin_mutants.lean` (see below).
+2. **False module-doc sentence about `kernel_simulable_by_bf`.** Replaced
+   (Soundness.lean:68-73): it is proved, but only by a program that depends
+   on the decision bit alone and ignores the computation; the full kernel
+   simulation has a proof strategy, not a proof.
+   `checks/check_axioms_kernel_simulable.lean` prints its axioms
+   (`[propext, Classical.choice, Quot.sound]`, no `sorryAx`) and confirms its
+   type does not mention `typeCheck`.
+3. **First commit's title overclaims.** "...so the bootstrap's named route
+   cannot witness the self-verification chain" asserts the negative result
+   that this README rejects as an overclaim (an I/O shim around `compile`
+   does witness the live conclusion). The fix round was told to add a new
+   commit and not to amend, so the title of `a3e2a92e5` cannot be changed
+   here. Corrected title, for use if the integrator squashes or rewrites:
+   **"The RM-to-BF compiler can never print a byte, so no bare compiled
+   machine can be the self-verification chain's program"**. The fix-round
+   commit message repeats this.
+4. Same defect as 1, found by the second reviewer with a different mutant
+   (all three links replaced by unrelated Props). Covered by mutant D.
+
+Non-blocking notes also addressed: the stale body NOTE comments of
+`self_verification_chain` and `verified_typeCheck_bf_simulable` are now
+flagged in their docstrings (:533-538, :655-659) as predating and superseded
+by the docstring (the bodies stay byte-identical, so the "reopened s647" /
+"DO NOT close" markers stay at :683/:687, within 35 lines of the theorem at
+:660); the muddled "glue is not enough on its own" sentence is reworded
+(:524-529); `set_option maxRecDepth 100000` in CompilerIOFree.lean is now
+scoped with `in` to the three closed computations that need it (:335,
+:357, :377) instead of the whole file (the first rebuild showed
+`ioShim_halt_echoes` needs it as well as the two `decide +kernel` sites); the
+uninformative `#check_failure` in `checks/check_axioms_pinned.lean` is
+removed (it failed on `rfl` elaboration over a bound variable, not on the
+claim); README line ranges corrected; follow-up list extended.
 
 ## What landed
 
@@ -17,7 +77,7 @@ see `detectors.txt`). No count moves.
 
 `PhysProof/Foundations/Metatheory/Soundness.lean`
 
-* `self_verification_chain_conclusion_degenerate` (line 753), docstring:
+* `self_verification_chain_conclusion_degenerate` (line 780), docstring:
   * "zero axioms (not even the standard three)" replaced by the measured
     `[propext, Classical.choice, Quot.sound]`, with both entry points named
     (`BFState.write`'s Int `==` via core `Int.instLinearOrderPackage`;
@@ -25,58 +85,56 @@ see `detectors.txt`). No count moves.
     are absent in v4.30.0-rc1 (`Init/Data/Int/Package.lean` and
     `Init/Data/UInt/Package.lean` do not exist in that toolchain; checked in
     `~/.elan/toolchains/`), so the s803 claim predates them.
-  * "two-sided tripwire" replaced by "one-way statement pin", with what it does
-    and does not catch.
-* line 764: `assert_pure_kernel self_verification_chain_conclusion_degenerate`
+  * "two-sided tripwire" replaced by "one-way statement pin", with what it
+    checks (each hypothesis, their number and order, the conclusion, up to
+    definitional equality) and what it does not (a definitionally equal
+    restatement; `typeCheck` becoming a real checker; a corrected statement
+    added beside this one; deleting both certificate and pin).
+* line 791: `assert_pure_kernel self_verification_chain_conclusion_degenerate`
   (build-checked axiom claim; outside the auto-generated sorry-guard block).
-* line 769: `example : type_of% @self_verification_chain := fun _ _ _ =>
-  self_verification_chain_conclusion_degenerate` (the pin). Mutation-checked in
-  `checks/check_axioms_soundness_compiler.lean`: an input-pinned variant and a
-  dropped-Link-1 variant both fail with a type mismatch; the instrument is
-  validated in `checks/check_axioms_pin_instrument_control.lean` (`#check_failure`
-  on the live type reports "unexpected success", exit 1 as expected). The MetaM
-  check there prints `type=false value=false`: the certificate alone does not
-  mention `self_verification_chain`, which is why the pin is needed.
-* Route correction (spec Unit 1'(c), done in the same branch because Unit 2 is
-  now in tree): docstring and module-level prose only, citing landed names:
-  header `diffRationale` (lines 13-21), module doc "Kernel-BF Bridge" (lines
-  50-70), NARRATIVE (lines 150-157), `typeCheck_rm_simulable` docstring (lines
-  441-448), `verified_typeCheck_bf_simulable` docstring (lines 506-529),
-  `self_verification_chain` docstring (lines 606-642), and two back-references
-  in the `venv_powerset_injects` / `no_injective_venv_byte_encoder` docstrings.
-  The svc docstring no longer plans an in-place strengthening; it says the
+* lines 800-812: the pin, `example : type_of% @self_verification_chain :=
+  fun (_ : <Link 1>) (_ : <Link 2>) (_ : <Link 3>) =>
+  self_verification_chain_conclusion_degenerate`, binder types spelled out.
+* Route correction (spec Unit 1'(c)): docstring and module-level prose only,
+  citing landed names: header `diffRationale` (lines 14-21), module doc
+  "Kernel-BF Bridge" (lines 50-73), NARRATIVE (lines 153-160),
+  `typeCheck_rm_simulable` docstring (lines 444-451),
+  `verified_typeCheck_bf_simulable` docstring (lines 509-540),
+  `self_verification_chain` docstring (lines 578-659), and two
+  back-references in the `venv_powerset_injects` /
+  `no_injective_venv_byte_encoder` docstrings (lines 886-889). The svc
+  docstring no longer plans an in-place strengthening; it says the
   restatement choice is the owner's (DIRECTIVES s837) and takes no position.
 * NOT edited (they sit inside proof bodies, which the task keeps
-  byte-identical): the comments at `typeCheck_rm_simulable` body (old
-  :447-455), `verified_typeCheck_bf_simulable` body (old :496-504), and the svc
-  body NOTE (old :597-605). They still name the RM-to-BF route. The svc NOTE
-  keeps the "reopened s647" / "DO NOT close" markers, so the
-  `.refused-escapes.json` binding still passes (registry_violations = []).
+  byte-identical): the comments in the bodies of `typeCheck_rm_simulable`,
+  `verified_typeCheck_bf_simulable`, and the svc body NOTE. They still name
+  the RM-to-BF route; the two docstrings now say so and supersede them.
 
-### (b) Unit 2: `PhysProof/Foundations/ItFromBit/CompilerIOFree.lean` (new, 398 lines)
+### (b) Unit 2: `PhysProof/Foundations/ItFromBit/CompilerIOFree.lean` (new, 401 lines)
 
 Imports only `PhysProof.Foundations.ItFromBit.Compiler` (no Metatheory import,
 per the spec's layering note).
 
 | line | declaration | plain statement |
 |---|---|---|
-| 101 | `NoIO`, 109 `NoIOL` | instruction / program with no `.input`, `.output` at any depth |
-| 140, 143 | `not_noIO_output`, `not_noIO_input` | the predicate is not trivial |
-| 149 | `step_noIO` | one step keeps I/O-freeness and the output buffer |
-| 190 | `run_noIO` | a halting run of an I/O-free program leaves output unchanged |
-| 209 | `noIOL_output_free` | any I/O-free program's run is `none` or `some []` |
-| 256 | `noIOL_compile` | every `compile rm` is I/O-free |
-| 277 | `compile_output_free` | every run of `compile rm` on every input is `none` or `some []` |
-| 286 | `compile_never_emits_a_byte` | it is never `some [b]` |
-| 303 | `no_compiled_machine_witnesses_byte_family` | for nonempty `α`, any `v : α → UInt8`: no `rm` makes `compile rm` the program of `∀ a, ∃ inp k, run = some [v a]` |
-| 318-325 | `ioShim`, `haltRM`, `incHaltRM` | I/O glue (one `,`, one `.`) around `compile rm`; two tiny machines |
-| 331 | `not_noIOL_ioShim` | the glue is outside the fragment |
-| 340 | `ioShim_halt_echoes` | glued halting machine echoes every byte |
-| 351 | `ioShim_witnesses_byte_family` (`-- degenerate-by-design`) | glued program witnesses the unpinned one-byte shape for every verdict |
-| 358 | `ioShim_inc_example` | glued `inc R0; halt` maps 41 to 42 |
+| 97 | `NoIO`, 105 `NoIOL` | instruction / program with no `.input`, `.output` at any depth |
+| 122 | `noIOL_replicate` | replicating an I/O-free instruction stays I/O-free |
+| 136, 139 | `not_noIO_output`, `not_noIO_input` | the predicate is not trivial |
+| 145 | `step_noIO` | one step keeps I/O-freeness and the output buffer |
+| 186 | `run_noIO` | a halting run of an I/O-free program leaves output unchanged |
+| 205 | `noIOL_output_free` | any I/O-free program's run is `none` or `some []` |
+| 252 | `noIOL_compile` | every `compile rm` is I/O-free |
+| 273 | `compile_output_free` | every run of `compile rm` on every input is `none` or `some []` |
+| 282 | `compile_never_emits_a_byte` | it is never `some [b]` |
+| 299 | `no_compiled_machine_witnesses_byte_family` | for nonempty `α`, any `v : α → UInt8`: no `rm` makes `compile rm` the program of `∀ a, ∃ inp k, run = some [v a]` |
+| 314, 318, 321 | `ioShim`, `haltRM`, `incHaltRM` | I/O glue (one `,`, one `.`) around `compile rm`; two tiny machines |
+| 327 | `not_noIOL_ioShim` | the glue is outside the fragment |
+| 339 | `ioShim_halt_echoes` | glued halting machine echoes every byte |
+| 350 | `ioShim_witnesses_byte_family` (`-- degenerate-by-design`) | glued program witnesses the unpinned one-byte shape for every verdict |
+| 360 | `ioShim_inc_example` | glued `inc R0; halt` maps 41 to 42 |
 
-Plus `#check` lines and four `example`s (369-385), and `assert_pure_kernel` on
-the eight headline results (389-396).
+Plus `#check` lines (365-368) and four `example`s (371-390), and
+`assert_pure_kernel` on the eight headline results (392-399).
 
 **Deviation from the task's name list.** The task listed
 `rm_route_cannot_witness_svc_conclusion` in this file. It was replaced by the
@@ -91,7 +149,7 @@ a one-line specialization, checked (not landed) in
 `checks/check_axioms_soundness_compiler.lean` (the `example` with
 `α := VEnv × VConstant × Nat`).
 
-### (c) Revised Unit 3: `PhysProof/Foundations/ItFromBit/PinnedComputation.lean` (new, 358 lines)
+### (c) Revised Unit 3: `PhysProof/Foundations/ItFromBit/PinnedComputation.lean` (new, 358 lines; unchanged in the fix round)
 
 Imports `PhysProof.Foundations.ItFromBit.GapCorrectness` and
 `Mathlib.Tactic.DeriveCountable`. Checker-free; does not import Metatheory.
@@ -111,9 +169,9 @@ Imports `PhysProof.Foundations.ItFromBit.GapCorrectness` and
 | 291 | `bfEcho_prints_head` | `,.` prints the first input byte |
 | 302 | `pinned_with_smuggling_encoder` (`-- degenerate-by-design`) | gate (ii): a verdict-dependent injective encoder pins every verdict via the echo |
 
-Plus `#check` lines, five `example`s (315-344) including the encoder mutant
-control (334: under a constant encoder the gap verdict is NOT pinned), and
-`assert_pure_kernel` on nine results (347-355).
+Plus `#check` lines (308-312), five `example`s (316-346) including the
+encoder mutant control (335: under a constant encoder the gap verdict is NOT
+pinned, proved), and `assert_pure_kernel` on nine results (348-356).
 
 Left out, per the revised unit: `FinVEnv`, `svcEncode`, `SVCPinned`,
 `svcPinned_stub`, any `self_verification_chain_pinned`, a second `Pinned`
@@ -130,10 +188,31 @@ and `pinned_factors` (both would need a Metatheory import).
   machine does real work through the glue).
 * PinnedComputation: positive `gapDetector_pinned` with non-constant verdict;
   negative `gap_domain_has_unpinned` on the same domain and encoder; mutant
-  `example` (constant encoder cannot pin the gap verdict); the smuggling gate.
-  The scratch check also confirms `#check_failure` of the echo against the
-  constant encoder.
-* Soundness pin: two mutants fail, instrument validated (see (a)).
+  `example` at :335 (constant encoder cannot pin the gap verdict, proved);
+  the smuggling gate.
+* Soundness pin (`checks/check_axioms_pin_mutants.lean`, generated by
+  `checks/gen_pin_checks.py`, which copies the in-tree pin term verbatim
+  from Soundness.lean so the checks test the term that is in tree):
+  * live controls: the term elaborates against `type_of%
+    @self_verification_chain` and against the live type spelled out;
+  * nine mutants, each first checked well-formed (`#check (... : Prop)`
+    succeeds) and then shown to make the pin term fail with a type mismatch
+    (`#check_failure`): A input pinned in the conclusion; B Link 1 dropped;
+    C Link 2 replaced by a pinned-output form; D all three links replaced
+    by unrelated Props; E all three replaced by `False`; F Link 1's
+    conclusion weakened to `True`; G Link 3's fuel bound 1200 changed to
+    1300; H Links 1 and 2 swapped; I a fourth hypothesis added;
+  * the defect, shown: the first-round `fun _ _ _` form elaborates against
+    mutants C, D and E;
+  * boundary control: Link 1 with `typeCheck env decl fuel` replaced by
+    `TypeCheckResult.outOfFuel` (definitionally equal while the stub is
+    constant) elaborates, as the docstring says;
+  * instrument control (`checks/check_axioms_pin_instrument_control.lean`):
+    `#check_failure` of the pin term on the live type reports "unexpected
+    success", exit 1 as expected, so `#check_failure` is informative here.
+  The MetaM check in `checks/check_axioms_soundness_compiler.lean` prints
+  `type=false value=false`: the certificate alone does not mention
+  `self_verification_chain`, which is why the pin is needed.
 
 ## What this does NOT prove
 
@@ -149,20 +228,24 @@ and `pinned_factors` (both would need a Metatheory import).
 * `pinned_family_not_all` is a cardinality fact valid for any countable
   program class; its unpinned verdict is non-constructive and says nothing
   about BF's computational power.
+* The statement pin is one-way and up to definitional equality: it does not
+  catch a definitionally equal restatement, `typeCheck` becoming a real
+  checker, a corrected statement added beside this one, or deletion of both
+  the certificate and the pin.
 * `PinnedComputation.lean` is not registered as the svc statement-repair spec;
   do not log it as an attempt that advances self_verification_chain.
 
 ## Relation to the open target
 
-Target: `self_verification_chain` (Soundness.lean:643, body sorry). It stays
+Target: `self_verification_chain` (Soundness.lean:660, body sorry). It stays
 DEGENERATE as typed (`self_verification_chain_conclusion_degenerate`). This
 branch (i) makes the two false docstring claims true and build-checked, (ii)
 lands the kernel certificate that the docstring's old closure route through
-`compile` cannot produce an output byte, and (iii) lands the checker-free
-pinned shape with two-sided controls. None of these closes the target; the
-real content (countable environment type, checker-independent encoder, real
-checker `typeCheckFin`, BF-with-I/O Turing completeness) remains open and the
-restatement is Mischa's decision.
+`compile` cannot produce an output byte from the bare compiled image, and
+(iii) lands the checker-free pinned shape with two-sided controls. None of
+these closes the target; the real content (countable environment type,
+checker-independent encoder, real checker `typeCheckFin`, BF-with-I/O Turing
+completeness) remains open and the restatement is Mischa's decision.
 
 ## Integrator requests
 
@@ -171,22 +254,45 @@ restatement is Mischa's decision.
    import PhysProof.Foundations.ItFromBit.CompilerIOFree
    import PhysProof.Foundations.ItFromBit.PinnedComputation
    ```
-2. New-module review / glossary entries for `CompilerIOFree.lean`
+   Until they land, `bash scripts/check-orphans.sh` exits 1 on this branch
+   (both modules unreachable from `PhysProof.lean`, as docs/COORDINATION.md
+   expects for worker branches), and the default `lake build` target does not
+   compile the new modules or their `assert_pure_kernel` footers. One
+   reviewer loaded all 990 root imports plus these two in one scratch file
+   (exit 0, no duplicate-declaration clash).
+2. Commit title of `a3e2a92e5` overclaims (fix-round item 3). If the branch
+   is squashed or its history rewritten, use the corrected title: "The
+   RM-to-BF compiler can never print a byte, so no bare compiled machine can
+   be the self-verification chain's program".
+3. New-module review / glossary entries for `CompilerIOFree.lean`
    (dashboard id `bf_compiler_io_free`, blockedBy `bf_compiler`) and
    `PinnedComputation.lean` (id `bf_pinned_computation`, blockedBy
    `bf_gap_correctness`); both blockedBy ids exist as `@dashboard` ids
    (`Compiler.lean:2`, `GapCorrectness.lean:2`).
-3. `.sorry-db` regeneration: `self_verification_chain` moved from line 574 to
-   line 643 (docstring growth only).
-4. Follow-ups outside this task's claimed paths:
+4. `.sorry-db` regeneration: `self_verification_chain` moved from line 574 to
+   line 660 (docstring growth only).
+5. Follow-ups outside this task's claimed paths:
    * `Compiler.lean` docstring at `compile` (lines 384-388): "This suffices for
      demonstrating Turing completeness" overclaims; the compiler is I/O-free
      and register-capped (cite `compile_never_emits_a_byte`).
+   * `DigitalPhysicsBootstrap.lean:371-377` ("Composing this with ... gives
+     *full* kernel simulation") and `:390-397` (proof path step "3. Compile
+     RM → BF via `compile`") name the RM-to-BF route that
+     `compile_never_emits_a_byte` rules out for the bare compiler.
+   * `VExpr.lean:47-50` ("hence BF-simulable. This gives
+     `kernel_simulable_by_bf` a concrete proof path") makes the same route
+     claim.
+   * `DigitalPhysicsBootstrap.lean:222-226`, `:404-407` and `:751-752` say
+     `kernel_simulable_by_bf` carries two `native_decide` compiler-trust
+     axioms. Its proof now uses kernel `decide`, and `#print axioms` gives
+     `[propext, Classical.choice, Quot.sound]`
+     (`checks/check_axioms_kernel_simulable.out`).
    * Body comments in Soundness.lean that still name the RM-to-BF route
      (inside `typeCheck_rm_simulable`, `verified_typeCheck_bf_simulable`, and
-     the svc body NOTE): left byte-identical by rule; if the owner allows
-     comment edits inside bodies, the svc NOTE must keep a "reopened" or
-     "DO NOT close" marker within 35 lines below the theorem line.
+     the svc body NOTE): left byte-identical by rule; two docstrings now say
+     they are superseded. If the owner allows comment edits inside bodies,
+     the svc NOTE must keep a "reopened" or "DO NOT close" marker within 35
+     lines below the theorem line.
    * `.refused-escapes.json` note for self_verification_chain, the
      Papers/bootstrap copies (index.html, CHAPTER-PLAN.md,
      drafts/04-classifier.tex, drafts/06-extensions.tex, predrafting
@@ -196,15 +302,19 @@ restatement is Mischa's decision.
    * The s1051 record listing `#print axioms self_verification_chain` as
      `[propext, sorryAx, IsDefEq]` is stale; measured now:
      `[propext, sorryAx, Classical.choice, Quot.sound, IsDefEq]`.
-5. Decisions Mischa owes (unchanged by this branch): D1 restate as new
+6. Decisions Mischa owes (unchanged by this branch): D1 restate as new
    declarations or retire the self-reference claim; D2 environment type and
    canonical encoder, separate `typeCheckFin`; D3 fund BF-with-I/O
    Turing-completeness; D4 register svc as statement-repair project #3.
 
 ## Evidence files
 
-* `build-receipt.json`: base SHA, sha256 of each changed file, toolchain,
-  build commands, exit codes, last lines, `#print axioms` per headline.
-* `detectors.txt`: the five honesty detectors, commands and relevant output.
+* `build-receipt.json`: base SHA, first-round SHA, sha256 of each changed
+  file, toolchain, build commands, exit codes, last lines, `#print axioms`
+  per headline.
+* `detectors.txt`: the five honesty detectors, commands and relevant output,
+  plus the code-identity checks.
 * `checks/`: the scratch axiom/mutation check files and their outputs, run
-  with the worktree's `.lake` on `LEAN_PATH`.
+  with the worktree's `.lake` on `LEAN_PATH` from inside a scratch run
+  directory. The last line of each `.out` (`exit=N`) is appended by the
+  runner, not printed by Lean.
