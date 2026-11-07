@@ -1,27 +1,30 @@
-Honesty detectors, task claude-hl-atlas-2026-11-07, fix round (2026-11-07 UTC).
+Honesty detectors, task claude-hl-atlas-2026-11-07, round 2 (2026-11-07 UTC).
 
-Timing. The first-round run (det_*.json, 2026-11-07T03:26-03:27Z) PRECEDED the final guard edits of
-8b1335c9c (source mtime 03:28:17Z); the first-round wording "on the final sources" was inaccurate.
-This fix-round run started at 2026-11-07T04:00:55Z, after the last edit to either source file
-(NormedAtlasHolonomy.lean 03:49:29Z, HorizontalLiftReplacement.lean 04:00:11Z). Outputs:
-/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/det3/
-Final sha256: NormedAtlasHolonomy.lean dfd58080df9d72c4f78f1a4084e912ed30591a4097eeeff1875530786f4e70d5,
+Timing. This round-2 run started at 2026-11-07T04:32:12Z and ended at 04:33:19Z, after the last edit to
+either source file (NormedAtlasHolonomy.lean 04:28:53Z; HorizontalLiftReplacement.lean is byte-unchanged
+since 04:00:11Z). Outputs:
+/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/det/
+Final sha256: NormedAtlasHolonomy.lean 52dc103b53e15185c32037ccbe89d0d988be015439d531c8a0da2e070d6f7a20,
 HorizontalLiftReplacement.lean 9166fa4e9a5891f3ebbdb474f029614824d49e204b97945b94c6d6530c323733.
+(History: the first-round run, det_*.json at 2026-11-07T03:26-03:27Z, preceded the final guard edits of
+8b1335c9c; the fix-round run is in .../det3/. Both are superseded by this run.)
 
 Makefile recipes read: conditional-form -> scripts/detect-conditional-form.py; axiom-discharge -> scripts/detect-axiom-discharge.py;
 exfalso -> scripts/detect-exfalso-vacuous.py; unused-hyp -> scripts/detect-unused-hypothesis.py. All four only os.walk the PhysProof/ source
 tree and write a report JSON in the repo root; none builds, emits or calls the network.
 
 Scan-scope check (validate the instrument first): each script's find_lean_files('PhysProof') returns 1203 files and includes
-NormedAtlasHolonomy.lean and HorizontalLiftReplacement.lean (checked by importing each script and calling find_lean_files).
+NormedAtlasHolonomy.lean and HorizontalLiftReplacement.lean (checked again in round 2 by importing each script and calling
+find_lean_files).
 
 Commands (from the worktree root):
-  python3 scripts/detect-conditional-form.py --json > .../det3/detect-conditional-form.json     # exit 0
-  python3 scripts/detect-axiom-discharge.py --json > .../det3/detect-axiom-discharge.json       # exit 0
-  python3 scripts/detect-exfalso-vacuous.py --json > .../det3/detect-exfalso-vacuous.json       # exit 0
-  python3 scripts/detect-unused-hypothesis.py --json > .../det3/detect-unused-hypothesis.json   # exit 0
+  python3 scripts/detect-conditional-form.py --json > .../round2/det/detect-conditional-form.json     # exit 0
+  python3 scripts/detect-axiom-discharge.py --json > .../round2/det/detect-axiom-discharge.json       # exit 0
+  python3 scripts/detect-exfalso-vacuous.py --json > .../round2/det/detect-exfalso-vacuous.json       # exit 0
+  python3 scripts/detect-unused-hypothesis.py --json > .../round2/det/detect-unused-hypothesis.json   # exit 0
   git checkout -- .axiom-discharge-report.json .conditional-form-report.json .exfalso-vacuous-report.json .unused-hypothesis-report.json
-  (regenerated report files restored; none committed)
+  (regenerated report files restored; none committed; git status afterwards shows only the source edit and the
+  pre-existing untracked dashboard/node_modules and tests/node_modules symlinks)
 
 Result: findings naming NormedAtlasHolonomy.lean or HorizontalLiftReplacement.lean:
   detect-conditional-form: 0
@@ -32,10 +35,11 @@ Result: findings naming NormedAtlasHolonomy.lean or HorizontalLiftReplacement.le
 Name-level grep of all four JSON outputs for the new declarations and namespaces (transport_rmul, holonomySubgroup, chainHol,
 PathChain, rmul_indep, coord_rmul, horizontal_eq_of_start, horizontal_exists_of_start, horizontal_const_of,
 uniqueness_fails_without_cover, lmul_chart_dependent, holonomy_nontrivial, su2_stay, un_existsUnique, flipped_, gluedLift_const,
-const_not_horizontal, const_section_not_horizontal, horizontal_lift_not_const, covers_seg, lowerPiece, form_false, along_half_imI,
-QuaternionRectangleAtlas, FourDimHolonomyExample, AtlasLegacyShapeExample, UnitaryMatrixAtlas): 0 hits each.
+const_not_horizontal, const_section_not_horizontal, horizontal_lift_not_const, lowerPiece, form_false, along_half_imI,
+rect_hol, transport_seg, loopHolonomySet, chartTransport, transport_spec, QuaternionRectangleAtlas, FourDimHolonomyExample,
+AtlasLegacyShapeExample, UnitaryMatrixAtlas): 0 hits each.
 The one hit for the string 'transport_const' is the pre-existing UnitaryBundleLift.transport_const_eq_exp
-(PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean, unused-hypothesis, low confidence), not a declaration added here.
+(PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean:1703, unused-hypothesis), not a declaration added here.
 
 Detector summaries (whole tree, unchanged by this task):
   axiom-discharge: total_axioms 104 total_findings 54
@@ -43,16 +47,26 @@ Detector summaries (whole tree, unchanged by this task):
   unused-hypothesis: {'total_findings': 520, 'findings_with_3plus': 22, 'high_confidence': 18, 'low_confidence': 502, 'high_confidence_3plus': 3}
   conditional-form: 21 theorems counted as 'done' are actually conditional-form
 
-Root environment linters (the gap that let the first-round defect through). The four detectors above scan source text only;
-they do not run the root `#lint only vacuousDecl sorryInDef barePropField impossibleInstance synTaut checkUnivs in PhysProof`
-(PhysProof.lean:1767). That lint was run on scratch root copies (build-receipt.json, root_lint):
-  base root (ef1273f89, unchanged)                         exit 0  Found 0 errors in 38529 declarations
-  + NormedAtlasHolonomy + HorizontalLiftReplacement        exit 0  Found 0 errors in 38645 declarations, All linting checks passed!
-  + NormedAtlasHolonomy + NormedAtlasLegacyShape (renamed) exit 0  Found 0 errors in 38645 declarations, All linting checks passed!
-  mutant: NormedAtlasHolonomy without @[nolint vacuousDecl] exit 1  Found 1 error in 38594 declarations
-          (covers_seg: existential with `True` body)  -- the negated control fails, so the nolint is load-bearing.
+Suppression audit (round 2). bash scripts/nolint-audit.sh --check -> exit 0, "nolint audit: 13 current, 13 registered",
+"No new suppressions". The audit's scan (^[[:space:]]*@\[[^]]*nolint under PhysProof/, Linter.lean excluded) gives the same
+13 lines at base ef1273f89 and in the worktree; neither new file carries @[nolint].
 
-Forbidden-token scan of the two files: grep -nE 'sorry|^axiom|Probe|probe|\+/-|native_decide' -> no matches.
-Kernel guards: every theorem in both files (39 + 36) is under assert_pure_kernel; the wrapper builds would fail on sorryAx or a
-non-standard axiom. Environment scan (Lean.collectAxioms over all 154 + 89 constants the two modules add): no axiom outside
-[propext, Classical.choice, Quot.sound].
+Root environment linters. The four detectors above scan source text only; they do not run the root
+`#lint only vacuousDecl sorryInDef barePropField impossibleInstance synTaut checkUnivs in PhysProof` (PhysProof.lean:1767).
+That lint was re-run in round 2 on scratch root copies (build-receipt.json, root_lint; script
+.../round2/rootlint/run.sh):
+  base root (ef1273f89, unchanged)                         exit 0  Found 0 errors in 38529 declarations
+  + NormedAtlasHolonomy + HorizontalLiftReplacement        exit 0  Found 0 errors in 38644 declarations, All linting checks passed!
+  + NormedAtlasHolonomy + NormedAtlasLegacyShape (renamed) exit 0  Found 0 errors in 38644 declarations, All linting checks passed!
+  Round-1 negated control (historical, round-1 source): NormedAtlasHolonomy with a top-level covers_seg and without
+  @[nolint vacuousDecl] -> exit 1, Found 1 error in 38594 declarations (covers_seg: existential with `True` body). Round 2
+  removed that declaration, so no suppression is needed.
+
+Orphan check. bash scripts/check-orphans.sh -> exit 1: 1203 modules, 1201 reachable, both new modules ORPHANED. Expected until
+the root imports of integrator request 1 land.
+
+Forbidden-token scan of the two files: grep -nE 'sorry|^axiom|Probe|probe|\+/-|native_decide|nolint' -> no matches.
+Kernel guards: every theorem in both files (40 + 37, counted in the Lean environment as theorem constants with source
+declaration ranges) is under assert_pure_kernel (0 unguarded; 0 guards naming a missing constant); the wrapper builds would fail
+on sorryAx or a non-standard axiom. Environment scan (Lean.collectAxioms over all 153 + 89 constants the two modules add): no
+axiom outside [propext, Classical.choice, Quot.sound], and no sorryAx.

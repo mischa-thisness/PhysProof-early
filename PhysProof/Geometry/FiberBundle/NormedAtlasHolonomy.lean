@@ -498,15 +498,6 @@ def seg (p q : Pl) : BaseIntervalPath Pl 0 1 where
 
 theorem seg_start (p q : Pl) : (seg p q).pos 0 = p := by simp [seg]
 theorem seg_end (p q : Pl) : (seg p q).pos 1 = q := by simp [seg]
-/-- Every straight segment is covered: the only chart's domain is `univ`.
-
-`@[nolint vacuousDecl]`: after unfolding `Covers`, the body is
-`∀ t ∈ Icc 0 1, ∃ _ : Unit, _ ∈ univ`, and `_ ∈ univ` reduces to `True`, so the root
-`#lint` linter reads an existential with a `True` body. That is the honest content
-here (a one-chart atlas whose domain is the whole plane covers every path); it is a
-hypothesis-discharging lemma for `rect`, not a headline. -/
-@[nolint vacuousDecl]
-theorem covers_seg (p q : Pl) : atlas.Covers (seg p q) := fun _ _ => ⟨(), mem_univ _⟩
 
 /-- Transport along a straight segment is left multiplication by `exp(-A(q - p))`. -/
 theorem transport_seg (p q : Pl) (hcov : atlas.Covers (seg p q))
@@ -541,14 +532,15 @@ theorem transport_seg (p q : Pl) (hcov : atlas.Covers (seg p q))
   rw [coord_symm_val, he, one_smul, coord_val]
 
 /-- The boundary of the `S × T` coordinate rectangle as a four-segment
-piecewise-`C¹` loop at the origin. -/
+piecewise-`C¹` loop at the origin. Each segment's cover proof is the term
+`fun _ _ => ⟨(), mem_univ _⟩` at type `atlas.Covers _`: the only chart's domain is `univ`. -/
 def rect (S T : ℝ) : atlas.PathChain ((0 : ℝ), (0 : ℝ)) ((0 : ℝ), (0 : ℝ)) :=
-  .cons (seg (0, 0) (S, 0)) (covers_seg _ _) (seg_start _ _)
-  (.cons (seg (S, 0) (S, T)) (covers_seg _ _)
+  .cons (seg (0, 0) (S, 0)) (show atlas.Covers _ from fun _ _ => ⟨(), mem_univ _⟩) (seg_start _ _)
+  (.cons (seg (S, 0) (S, T)) (show atlas.Covers _ from fun _ _ => ⟨(), mem_univ _⟩)
     ((seg_start (S, 0) (S, T)).trans (seg_end (0, 0) (S, 0)).symm)
-  (.cons (seg (S, T) (0, T)) (covers_seg _ _)
+  (.cons (seg (S, T) (0, T)) (show atlas.Covers _ from fun _ _ => ⟨(), mem_univ _⟩)
     ((seg_start (S, T) (0, T)).trans (seg_end (S, 0) (S, T)).symm)
-  (.cons (seg (0, T) (0, 0)) (covers_seg _ _)
+  (.cons (seg (0, T) (0, 0)) (show atlas.Covers _ from fun _ _ => ⟨(), mem_univ _⟩)
     ((seg_start (0, T) (0, 0)).trans (seg_end (S, T) (0, T)).symm)
   (.nil (seg_end (0, T) (0, 0))))))
 
@@ -705,7 +697,7 @@ assert_pure_kernel QuaternionRectangleAtlas.coord_val
 assert_pure_kernel QuaternionRectangleAtlas.coord_symm_val
 assert_pure_kernel QuaternionRectangleAtlas.seg_start
 assert_pure_kernel QuaternionRectangleAtlas.seg_end
-assert_pure_kernel QuaternionRectangleAtlas.covers_seg
+assert_pure_kernel QuaternionRectangleAtlas.rect
 assert_pure_kernel FourDimHolonomyExample.coord_symm_val
 
 end PhysProof.UnitaryBundleLift

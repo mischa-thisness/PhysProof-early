@@ -2,12 +2,12 @@
  "task": "claude-hl-atlas-2026-11-07",
  "base_sha": "ef1273f8925a327a336a40fbf26621847334c5a2",
  "branch": "claude/claude-hl-atlas-2026-11-07",
- "parent_commit": "8b1335c9cd85e77a91f2089fe92e0f43dfc49eb8",
- "round": "fix round (new commit on top of 8b1335c9c, not amended)",
+ "parent_commit": "fc609041739a237e80a6fda39e23dcf1945aaa7d",
+ "round": "round 2 (one new commit on top of fc6090417; 8b1335c9c and fc6090417 not amended)",
  "toolchain": "leanprover/lean4:v4.36.0-rc2",
  "mathlib": "9d581dff (pinned in lake-manifest.json)",
  "files_sha256": {
-  "PhysProof/Geometry/FiberBundle/NormedAtlasHolonomy.lean": "dfd58080df9d72c4f78f1a4084e912ed30591a4097eeeff1875530786f4e70d5",
+  "PhysProof/Geometry/FiberBundle/NormedAtlasHolonomy.lean": "52dc103b53e15185c32037ccbe89d0d988be015439d531c8a0da2e070d6f7a20",
   "PhysProof/Geometry/FiberBundle/HorizontalLiftReplacement.lean": "9166fa4e9a5891f3ebbdb474f029614824d49e204b97945b94c6d6530c323733"
  },
  "builds": [
@@ -15,34 +15,36 @@
    "module": "PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy",
    "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-hl-atlas-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy",
    "exit_code": 0,
-   "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/final_NormedAtlasHolonomy.log",
+   "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/build_NAH2.log",
    "last_lines": [
-    "✔ [18233/18233] Ran PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy:irArts",
+    "ℹ [18232/18233] Built PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy (42s)",
     "Build completed successfully (18233 jobs).",
-    "NormedAtlasHolonomy exit=0"
+    "exit=0"
    ],
-   "note": "Final source (mtime 2026-11-07T03:49:29Z) was compiled by the wrapper in fix1c.log (\"Built PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy (37s)\", olean 03:50:17Z); the final run replayed it. No warning or error lines for this file in either log (only info lines from #check)."
+   "note": "Built on the final round-2 source (mtime 2026-11-07T04:28:53Z, olean 04:29:58Z). No warning or error line names either new file; the warnings in the log are replayed from pre-existing upstream modules (e.g. DeterminantDerivative.lean, NormedBaseAtlas.lean)."
   },
   {
    "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftReplacement",
    "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-hl-atlas-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.HorizontalLiftReplacement",
    "exit_code": 0,
-   "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/final_HorizontalLiftReplacement.log",
+   "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/build_HLR2.log",
    "last_lines": [
-    "✔ [18235/18235] Ran PhysProof.Geometry.FiberBundle.HorizontalLiftReplacement:irArts",
+    "ℹ [18232/18235] Replayed PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy",
+    "ℹ [18234/18235] Built PhysProof.Geometry.FiberBundle.HorizontalLiftReplacement (24s)",
     "Build completed successfully (18235 jobs).",
-    "HorizontalLiftReplacement exit=0"
+    "exit=0"
    ],
-   "note": "Built on the final source (mtime 2026-11-07T04:00:11Z, olean 04:00:28Z), NormedAtlasHolonomy replayed. No warning or error lines for this file (only info lines from #check)."
+   "note": "Source byte-unchanged in round 2 (mtime 04:00:11Z); rebuilt against the new NormedAtlasHolonomy olean (olean 04:30:48Z). No warning or error line names either new file."
   }
  ],
  "axiom_check": {
-  "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/check_axioms_fix.lean",
-  "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/check_axioms_fix.out",
-  "command": "LEAN_PATH=<worktree .lake/build/lib/lean + .lake/packages/*/.lake/build/lib/lean> ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_fix.lean",
+  "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/check_axioms_r2.lean",
+  "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/check_axioms_r2.out",
+  "command": "LEAN_PATH=<worktree .lake/build/lib/lean + .lake/packages/*/.lake/build/lib/lean> ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_r2.lean",
   "exit_code": 0,
   "declarations_checked": 69,
   "all_within_standard_three": true,
+  "change_from_round1": "QuaternionRectangleAtlas.covers_seg (removed) replaced by QuaternionRectangleAtlas.rect",
   "print_axioms": {
    "PhysProof.UnitaryBundleLift.BaseIntervalPath.const": [
     "Classical.choice",
@@ -359,7 +361,7 @@
     "Quot.sound",
     "propext"
    ],
-   "PhysProof.UnitaryBundleLift.QuaternionRectangleAtlas.covers_seg": [
+   "PhysProof.UnitaryBundleLift.QuaternionRectangleAtlas.rect": [
     "Classical.choice",
     "Quot.sound",
     "propext"
@@ -392,24 +394,23 @@
   }
  },
  "axiom_env_scan": {
-  "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/check_axioms_envscan.lean",
-  "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/check_axioms_envscan.out",
+  "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/check_axioms_envscan_r2.lean",
+  "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/check_axioms_envscan_r2.out",
   "exit_code": 0,
-  "method": "Lean.collectAxioms on every constant whose module index is one of the two new modules (includes compiler/equation auxiliaries such as PathChain.ctorIdx._impl and *._unsafe_rec)",
+  "method": "Lean.collectAxioms on every constant whose module index is one of the two new modules (includes compiler/equation auxiliaries such as PathChain.ctorIdx._impl and *._unsafe_rec); source-theorems = theorem constants that have declaration ranges and are not internal details",
   "summary": [
-   "SUMMARY PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy: constants=154 user-facing=88 outside-standard-three=[]",
-   "SUMMARY PhysProof.Geometry.FiberBundle.HorizontalLiftReplacement: constants=89 user-facing=51 outside-standard-three=[]"
+   "SUMMARY PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy: constants=153 user-facing=87 source-theorems=40 outside-standard-three=[] sorryAx=[]",
+   "SUMMARY PhysProof.Geometry.FiberBundle.HorizontalLiftReplacement: constants=89 user-facing=51 source-theorems=37 outside-standard-three=[] sorryAx=[]"
   ]
  },
  "root_lint": {
   "what": "scratch copy of PhysProof.lean (base ef1273f89, identical to the worktree root) compiled with the toolchain lean and the lakefile leanOptions passed as -D flags; the root runs `#lint only vacuousDecl sorryInDef barePropField impossibleInstance synTaut checkUnivs in PhysProof` (PhysProof.lean:1767 at base)",
   "flags": "-DautoImplicit=false -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true -DmaxSynthPendingDepth=3 -DmaxHeartbeats=500000",
   "scripts": [
-   "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/rootlint/run.sh",
-   "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/rootlint/run_mutant.sh"
+   "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/rootlint/run.sh"
   ],
   "base": {
-   "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/rootlint/base/PhysProofRootCopy.lean",
+   "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/rootlint/base/PhysProofRootCopy.lean",
    "exit_code": 0,
    "lint": [
     "-- Found 0 errors in 38529 declarations (plus 29808 automatically generated ones) in PhysProof with 6 linters",
@@ -417,7 +418,7 @@
    ]
   },
   "current_name": {
-   "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/rootlint/a/PhysProofRootCopy.lean",
+   "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/rootlint/a/PhysProofRootCopy.lean",
    "change": "two imports after line 262: NormedAtlasHolonomy, HorizontalLiftReplacement",
    "diff": [
     "262a263,264",
@@ -426,35 +427,80 @@
    ],
    "exit_code": 0,
    "lint": [
-    "-- Found 0 errors in 38645 declarations (plus 29935 automatically generated ones) in PhysProof with 6 linters",
+    "-- Found 0 errors in 38644 declarations (plus 29935 automatically generated ones) in PhysProof with 6 linters",
     "-- All linting checks passed!"
    ],
-   "started": "2026-11-07T04:01:39Z",
-   "ended": "2026-11-07T04:02:19Z",
-   "other_output": "one pre-existing longLine warning at root-copy line 1665 (base PhysProof.lean:1663, unchanged by this task)"
+   "started": "2026-11-07T04:31:00Z",
+   "ended": "2026-11-07T04:33:10Z",
+   "other_output": "one pre-existing longLine warning at root-copy line 1665 (base PhysProof.lean:1663, unchanged by this task)",
+   "suppressions_in_new_files": 0
   },
   "renamed": {
-   "module_file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/rootlint/b/stage/PhysProof/Geometry/FiberBundle/NormedAtlasLegacyShape.lean",
+   "module_file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/rootlint/b/stage/PhysProof/Geometry/FiberBundle/NormedAtlasLegacyShape.lean",
    "module_compile": "lean --root=<stage> -o <cp -as mirror>/PhysProof/Geometry/FiberBundle/NormedAtlasLegacyShape.olean, exit 0",
    "change": "two imports after line 262: NormedAtlasHolonomy, NormedAtlasLegacyShape",
    "exit_code": 0,
    "lint": [
-    "-- Found 0 errors in 38645 declarations (plus 29935 automatically generated ones) in PhysProof with 6 linters",
+    "-- Found 0 errors in 38644 declarations (plus 29935 automatically generated ones) in PhysProof with 6 linters",
     "-- All linting checks passed!"
    ],
-   "started": "2026-11-07T04:02:23Z",
-   "ended": "2026-11-07T04:03:02Z"
+   "started": "2026-11-07T04:33:45Z",
+   "ended": "2026-11-07T04:35:01Z"
   },
-  "mutant_without_nolint": {
+  "round1_scripts": [
+   "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/rootlint/run.sh",
+   "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/rootlint/run_mutant.sh"
+  ],
+  "round1_mutant_without_nolint": {
    "change": "NormedAtlasHolonomy with the single `@[nolint vacuousDecl]` line removed (diff: 508d507 < @[nolint vacuousDecl]), compiled into a cp -as mirror; root copy imports it after line 262",
    "exit_code": 1,
    "lint": [
     "PhysProofRootCopy.lean:1768:0: error: -- Found 1 error in 38594 declarations (plus 29897 automatically generated ones) in PhysProof with 6 linters",
     "#check PhysProof.UnitaryBundleLift.QuaternionRectangleAtlas.covers_seg /- existential with `True` body — witness exists trivially. Strengthen the existential body to a real property. -/"
    ],
-   "expected": "fail on covers_seg (negated control): observed"
+   "expected": "fail on covers_seg (negated control): observed",
+   "note": "historical: run on the fix-round source (the NormedAtlasHolonomy committed in fc6090417) with the nolint line removed. Round 2 removed covers_seg, so no suppression is needed."
   }
  },
- "in_file_guards": "every theorem in both files (39 + 36) carries assert_pure_kernel, plus BaseIntervalPath.const, transport, holonomySubgroup and other defs named in the guard lists; the module builds fail on sorryAx or any non-standard axiom",
- "detectors": "META/claude-hl-atlas-2026-11-07/detectors.txt"
+ "in_file_guards": "every theorem in both files (40 + 37, Lean-environment count) carries assert_pure_kernel; NormedAtlasHolonomy has 44 guards (the 40 theorems plus the defs BaseIntervalPath.const, NormedTransportAtlas.transport, NormedTransportAtlas.holonomySubgroup, QuaternionRectangleAtlas.rect), HorizontalLiftReplacement has 37; 0 unguarded theorems, 0 guards naming a missing constant; the module builds fail on sorryAx or any non-standard axiom",
+ "detectors": "META/claude-hl-atlas-2026-11-07/detectors.txt",
+ "failed_attempt_round2": {
+  "what": "first round-2 edit: cover proofs in rect as the bare lambda  (no show ascription)",
+  "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/build_NAH.log",
+  "exit_code": 1,
+  "errors": [
+   "NormedAtlasHolonomy.lean:550:38: unsolved goals (rect_hol; simp only did not use transport_seg)",
+   "assert_pure_kernel failed: 'PhysProof.UnitaryBundleLift.QuaternionRectangleAtlas.rect_hol' depends on non-standard axiom(s) [sorryAx]",
+   "assert_pure_kernel failed: 'PhysProof.UnitaryBundleLift.QuaternionRectangleAtlas.holonomy_nontrivial' depends on non-standard axiom(s) [sorryAx]"
+  ],
+  "resolution": "; tested in scratch /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/NAH_try1.lean (exit 0, no warning or error lines), then built by the wrapper (builds[0])"
+ },
+ "nolint_audit": {
+  "command": "bash scripts/nolint-audit.sh --check",
+  "exit_code": 0,
+  "output": [
+   "nolint audit: 13 current, 13 registered",
+   "  No new suppressions"
+  ],
+  "base_comparison": "the audit scan (^[[:space:]]*@\\[[^]]*nolint under PhysProof/, Linter.lean excluded) lists the same 13 lines at ef1273f89 and in the worktree; .nolint-registry unchanged"
+ },
+ "orphan_check": {
+  "command": "bash scripts/check-orphans.sh",
+  "exit_code": 1,
+  "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/round2/orphans.out",
+  "result": "1203 modules, 1201 reachable; ORPHANED: HorizontalLiftReplacement, NormedAtlasHolonomy",
+  "expected": "green only once the root imports of integrator request 1 land"
+ },
+ "sorry_db_drift": {
+  "committed_normalized_hash_base": "6e7751d1",
+  "committed_normalized_hash_head": "6e7751d1",
+  "recheck_scan_base_archive": "5b158b5a",
+  "recheck_scan_round1_head": "5b158b5a",
+  "recheck_files": [
+   "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/review-build/round2/sorrydb.base.json",
+   "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/review-build/round2/sorrydb.head.json"
+  ],
+  "method": "normalized hash as in scripts/sorry-db-guard.sh (generated, meta, stats.meta and per-entry proof_kind stripped), sha256 prefix; the two scans differ only in the generated timestamp",
+  "conclusion": "the guard WARN 6e7751d1 -> 5b158b5a exists at base; this branch changes no catalogue entry"
+ }
 }

@@ -5,8 +5,9 @@ Spec: `/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/specs/clau
 (the adversarial review's revised units were followed where they differ from the original units,
 inside the two claimed paths).
 
-Commits: `8b1335c9c` (first submission) and a fix-round commit on top of it (not amended). The fix
-round answers two blocking review findings; see "Fix round" at the end.
+Commits: `8b1335c9c` (first submission), `fc6090417` (fix round) and a round-2 commit on top (none
+amended). The fix round answers two blocking review findings, and round 2 answers the round-1
+recheck notes; see "Fix round" and "Round 2" at the end.
 
 ## What landed
 
@@ -15,25 +16,30 @@ imports `NormedAtlasHolonomy` and `MatrixHorizontalLift`. Only `HorizontalLiftRe
 leaf. Both build through `scripts/lake-build.sh` with exit 0 and no warning or error lines for
 either file. No linter is switched off: the earlier section-wide
 `set_option linter.unusedSectionVars false` is gone, and the six theorems that do not use
-`[StarModule ℝ 𝔸] [ContinuousStar 𝔸]` carry `omit ... in`. One declaration carries
-`@[nolint vacuousDecl]` (`QuaternionRectangleAtlas.covers_seg`, reason below).
+`[StarModule ℝ 𝔸] [ContinuousStar 𝔸]` carry `omit ... in`. No declaration in either file carries
+`@[nolint]`: round 2 removed the one suppression together with the declaration it sat on
+(`covers_seg`, see "Round 2").
 
-Every theorem in both files (39 + 36) is under `assert_pure_kernel`. `#print axioms` on 69 headline
+Every theorem in both files (40 + 37) is under `assert_pure_kernel`. The count is taken in the Lean
+environment (theorem constants of each module that have source declaration ranges) and agrees with a
+source regex that allows a leading attribute such as `@[simp]`. `#print axioms` on 69 headline
 and supporting declarations gives `[propext, Classical.choice, Quot.sound]` and nothing else. An
-environment scan over every constant the two modules add (154 + 89, of which 88 + 51 are
+environment scan over every constant the two modules add (153 + 89, of which 87 + 51 are
 user-facing; the rest are compiler and equation auxiliaries) finds no axiom outside those three
-(`build-receipt.json`). No `sorry`, no `axiom`, no edit to any existing file.
+and no `sorryAx` (`build-receipt.json`). No `sorry`, no `axiom`, no edit to any existing file.
 
 A scratch copy of the base `PhysProof.lean` with the two root imports added compiles with exit 0,
 and the root `#lint only vacuousDecl sorryInDef barePropField impossibleInstance synTaut
-checkUnivs in PhysProof` reports `Found 0 errors in 38645 declarations ... All linting checks
-passed!` (base root: 38529 declarations, 0 errors). The same holds with the module renamed to
-`NormedAtlasLegacyShape`. Removing the one `nolint` makes the root lint fail on `covers_seg`
-(negated control). Details are in `build-receipt.json`, under `root_lint`.
+checkUnivs in PhysProof` reports `Found 0 errors in 38644 declarations ... All linting checks
+passed!` with no suppression in either file (base root: 38529 declarations, 0 errors). The same
+holds with the module renamed to `NormedAtlasLegacyShape`. In round 1 a top-level `covers_seg`
+without `@[nolint vacuousDecl]` made this lint fail (negated control); round 2 removed that
+declaration instead of suppressing the finding. Details are in `build-receipt.json`, under
+`root_lint`.
 
 | File | Lines | Imports |
 |---|---|---|
-| `PhysProof/Geometry/FiberBundle/NormedAtlasHolonomy.lean` | 711 | `NormedBaseAtlas` |
+| `PhysProof/Geometry/FiberBundle/NormedAtlasHolonomy.lean` | 703 | `NormedBaseAtlas` |
 | `PhysProof/Geometry/FiberBundle/HorizontalLiftReplacement.lean` (rename requested, see integrator request 2) | 604 | `NormedAtlasHolonomy`, `MatrixHorizontalLift` |
 
 `transport_const` and `BaseIntervalPath.const` live in `NormedAtlasHolonomy.lean` only; the second
@@ -69,10 +75,10 @@ and unitary transitions that act on the left. The in-tree theorem used throughou
 | 370–398 | `chainHol`, `coord_chain_eval`, `chainHol_append`, `chainHol_nil`, `chainHol_reverse` | The holonomy of a loop chain in chart `i`. It is anti-multiplicative in the order of travel, equals `1` on the empty chain, and inverts under reversal. |
 | 408, 419 | `holonomySubgroup`, `mem_holonomySubgroup` | The holonomy group of piecewise-C¹ loops at `x`, read in chart `i`, as a genuine `Subgroup (unitary 𝔸)`. |
 | 424, 436 | `chartTransport_mem_holonomySubgroup`, `loopHolonomySet_subset_holonomySubgroup` | Single C¹ loops embed in it. |
-| 450–509 | `QuaternionRectangleAtlas.Pl`, `A`, `A_apply`, `conn`, `atlas`, `form_eq`, `coord_val`, `coord_symm_val`, `seg`, `seg_start`, `seg_end`, `covers_seg` | The one-chart `(i, j)` quaternion connection on `ℝ²` and straight segments. `covers_seg` (508–509) carries `@[nolint vacuousDecl]`, see "Fix round". |
-| 512–567 | `QuaternionRectangleAtlas.transport_seg`, `rect`, `rect_hol`, `holonomy_nontrivial` | Non-degeneracy control (below). |
-| 581, 587 | `FourDimHolonomyExample.one_mem_4d`, `transport_rmul_4d` | The family on `FourDimAtlasExample.atlas`. `one_mem_4d` is the constant loop at `path.pos 0`, which the lower chart contains. `transport_rmul_4d` runs along the four-coordinate path, which no single chart contains. |
-| 597–627 | `FourDimHolonomyExample.lmul`, `unitJ`, `mid`, `mid_mem`, `coord_val`, `coord_symm_val`, `lmul_chart_dependent` | Mutant control (below). |
+| 450–500 | `QuaternionRectangleAtlas.Pl`, `A`, `A_apply`, `conn`, `atlas`, `form_eq`, `coord_val`, `coord_symm_val`, `seg`, `seg_start`, `seg_end` | The one-chart `(i, j)` quaternion connection on `ℝ²` and straight segments. |
+| 503–559 | `QuaternionRectangleAtlas.transport_seg`, `rect`, `rect_hol`, `holonomy_nontrivial` | Non-degeneracy control (below). Each of the four segments of `rect` carries its cover proof inline, `show atlas.Covers _ from fun _ _ => ⟨(), mem_univ _⟩` (the only chart's domain is `univ`). |
+| 573, 579 | `FourDimHolonomyExample.one_mem_4d`, `transport_rmul_4d` | The family on `FourDimAtlasExample.atlas`. `one_mem_4d` is the constant loop at `path.pos 0`, which the lower chart contains. `transport_rmul_4d` runs along the four-coordinate path, which no single chart contains. |
+| 589–619 | `FourDimHolonomyExample.lmul`, `unitJ`, `mid`, `mid_mem`, `coord_val`, `coord_symm_val`, `lmul_chart_dependent` | Mutant control (below). |
 
 ### HorizontalLiftReplacement.lean
 
@@ -133,9 +139,10 @@ and unitary transitions that act on the left. The in-tree theorem used throughou
 * **Inhabited hypotheses**: `fourDim_coversBase`, `fourDim_const_itinerary`, `one_mem_4d` (a
   constant loop inside the lower chart), and `transport_rmul_4d` (along a path that no single
   chart contains, `FourDimAtlasExample.no_single_chart`).
-* **Root-lint negated control** (fix round). With the `@[nolint vacuousDecl]` line removed from
-  `covers_seg`, the root-copy lint fails on `covers_seg`, so the suppression is load-bearing
-  (`build-receipt.json`, `root_lint.mutant_without_nolint`).
+* **Root-lint negated control** (fix round, on the round-1 source). With the
+  `@[nolint vacuousDecl]` line removed from the then top-level `covers_seg`, the root-copy lint
+  failed on `covers_seg` (`build-receipt.json`, `root_lint.round1_mutant_without_nolint`). This is
+  why round 2 removed the declaration: the root lint now passes with no suppression.
 
 ## What this does NOT prove
 
@@ -203,6 +210,9 @@ which this work does not touch, and migration is a statement change that only Mi
    If the rename is declined, the second line is
    `import PhysProof.Geometry.FiberBundle.HorizontalLiftReplacement`. The root-copy lint passes
    with either line (`build-receipt.json`, `root_lint.current_name` and `root_lint.renamed`).
+   `bash scripts/check-orphans.sh` exits 1 on this branch and lists both new modules as orphaned
+   (1203 modules, 1201 reachable from the root). That is expected: it turns green only once these
+   two imports land.
 2. **Precondition of integration: rename the module to a neutral path.** The coordination claim
    fixed the path `PhysProof/Geometry/FiberBundle/HorizontalLiftReplacement.lean`, taken from the
    original triage proposal. The worker cannot amend the claim (it may not run `coordination.py`)
@@ -250,9 +260,15 @@ which this work does not touch, and migration is a statement change that only Mi
 6. Not built (follow-ups): a `LocallyTrivialPrincipalBundle` bridge to the legacy `P`/`proj` types
    (spec unit 2); `SU(n)` at atlas level; an atlas with `n ≥ 3`; chart-change conjugacy of
    `holonomySubgroup`; `C^∞` (rather than analytic) inputs; the left/right action reconciliation.
-7. At merge, run `bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py`. A
-   sorry-db-guard WARN about the catalogue hash (`6e7751d1 -> 5b158b5a`) was seen at commit time.
-   The new files contain no `sorry`.
+7. **sorry-db-guard WARN (not caused by this branch).** The pre-commit sorry-db-guard warns that the
+   normalized catalogue hash would change (`6e7751d1 -> 5b158b5a`). That drift already exists at
+   base. The committed `.sorry-db` is unchanged on the branch and its normalized hash is `6e7751d1`
+   at both `ef1273f89` and HEAD. The round-1 recheck's `sorry-scan` of a scratch archive of
+   `ef1273f89` gives `5b158b5a`, the same as its scan of the round-1 HEAD, and the two scan outputs
+   differ only in the `generated` timestamp (`review-build/round2/sorrydb.{base,head}.json`). The
+   branch changes no catalogue entry, and the new files contain no `sorry`. Refreshing the
+   catalogue (`bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py`) is base
+   upkeep for the integrator, not a consequence of this merge.
 8. For later environment scans: Lean generates the `PathChain` compiler auxiliaries
    (`PathChain.ctorIdx._impl` with `implemented_by`, and `eval/append/reverse._unsafe_rec`). They
    are not source tokens and carry only the standard three axioms (environment scan in
@@ -272,6 +288,8 @@ which this work does not touch, and migration is a statement change that only Mi
    chart's domain is `univ`. The `assert_pure_kernel` guard on `covers_seg` is kept. `rect` is
    unchanged; inlining the cover proof was not attempted, following the review. The root-copy lint
    now passes (0 errors in 38645 declarations), and the negated control fails as expected.
+   *Superseded in round 2:* the declaration, its suppression and its guard were removed, and the
+   cover proof is now inlined in `rect` (see "Round 2").
 3. Non-blocking items addressed:
    - The header of `NormedAtlasHolonomy.lean` now separates `one_mem_4d` (a constant loop inside
      one chart) from `transport_rmul_4d` (the no-single-chart path).
@@ -282,3 +300,35 @@ which this work does not touch, and migration is a statement change that only Mi
      wording were added.
    - The detectors were re-run after the final source edits (`detectors.txt`).
    - The root-copy lint is now part of the receipt.
+
+## Round 2 (2026-11-07 UTC, after the recheck of `fc6090417`)
+
+1. **No new suppression.** `QuaternionRectangleAtlas.covers_seg` is no longer a declaration. Its
+   only use was the four cover arguments of `rect`, and each now carries the proof inline as
+   `show atlas.Covers _ from fun _ _ => ⟨(), mem_univ _⟩`. The `show` gives the proof the stated
+   type `atlas.Covers (seg p q)`, the type of `transport_seg`'s cover hypothesis. A first attempt
+   with the bare lambda compiled `rect`, but `simp only [..., transport_seg]` in `rect_hol` no
+   longer rewrote, and `rect_hol` and `holonomy_nontrivial` then failed `assert_pure_kernel` on
+   `sorryAx` (wrapper exit 1, log `round2/build_NAH.log` under the scratch run directory
+   `/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/`).
+   Neither the statement nor the proof of `rect_hol` or `holonomy_nontrivial` changed. The guard
+   `assert_pure_kernel QuaternionRectangleAtlas.covers_seg` went with its declaration. It is
+   replaced by `assert_pure_kernel QuaternionRectangleAtlas.rect`, so the axiom closure of the
+   inlined proofs stays guarded, through `rect`. `bash scripts/nolint-audit.sh --check` now
+   reports `13 current, 13 registered` and `No new suppressions`, and the set of `@[nolint]`
+   lines under `PhysProof/` (the audit's own scan) is identical to base. No `.nolint-registry`
+   change is needed. The root-copy lint gives 0 errors in 38644 declarations, with the current
+   name and with the rename.
+2. **Theorem counts.** 40 + 37 (round 1 had 41 + 37 with `covers_seg`). The earlier "39 + 36"
+   came from a `^theorem` regex that missed `@[simp] theorem const_pos`, `A_apply` and
+   `fourForm_apply`. The count now comes from the Lean environment, and every counted theorem is
+   named by an `assert_pure_kernel` line (declaration-to-guard cross-check: 0 unguarded, and 0
+   guards naming a missing constant). `NormedAtlasHolonomy` has 44 guards: the 40 theorems plus the
+   defs `BaseIntervalPath.const`, `NormedTransportAtlas.transport`,
+   `NormedTransportAtlas.holonomySubgroup` and `QuaternionRectangleAtlas.rect`.
+   `HorizontalLiftReplacement` has 37, one per theorem.
+3. Integrator request 7 now says the sorry-db-guard drift exists at base. Request 1 now says that
+   orphan-check turns green only once the root imports land. The rename stays a precondition in
+   request 2, because it is outside the claim.
+4. `HorizontalLiftReplacement.lean` is byte-unchanged in round 2. It was rebuilt against the new
+   `NormedAtlasHolonomy` olean.
