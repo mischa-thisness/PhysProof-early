@@ -1,0 +1,12 @@
+DensitySkeleton.lean:81:21: error: Application type mismatch: The argument
+  regularizedCoefficient_transmutation m hm v f
+has type
+  GaussianTransmutation (Real.pi ^ 2 * m ^ 2) fun t x => regularizedCoefficient m hm v f (t, x)
+but is expected to have type
+  GaussianTransmutation (4 * Real.pi ^ 2 * m ^ 2) fun t x => regularizedCoefficient m hm v f (t, x)
+in the application
+  unique_continuation_of_transmutation (regularizedCoefficient_transmutation m hm v f)
+'PhysProof.DensityRoute.unique_continuation_of_transmutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.tube_annihilator_propagates' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.oneParticleTubeDensity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.not_hasMassGap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

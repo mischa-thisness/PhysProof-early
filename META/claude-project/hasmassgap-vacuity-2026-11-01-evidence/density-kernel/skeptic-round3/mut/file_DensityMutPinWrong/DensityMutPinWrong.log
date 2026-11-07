@@ -1,0 +1,6 @@
+DensityMutPinWrong.lean:6:2: error: Type mismatch
+  DensityRoute.free_scalar_not_hasMassGap
+has type
+  ∀ (m : ℝ) (hm : 0 < m) (Δ : ℝ), ¬(FreeScalarVacuumAlgebraNet.theory m hm).hasMassGap Δ
+but is expected to have type
+  ∀ (m : ℝ) (hm : 0 < m) (Δ : ℝ), (FreeScalarVacuumAlgebraNet.theory m hm).hasMassGap Δ

@@ -1,0 +1,8 @@
+DensityMutTarget.lean:41:41: error: Application type mismatch: The argument
+  hg
+has type
+  Function.support ⇑g ⊆ WithLp.ofLp ⁻¹' FreeScalarCompactLocalMode.box
+but is expected to have type
+  Function.support ⇑g ⊆ WithLp.ofLp ⁻¹' separatedBox
+in the application
+  target_tsupport_margin hT hr g hg

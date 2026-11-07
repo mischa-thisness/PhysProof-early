@@ -1,0 +1,18 @@
+DensitySkeleton.lean:172:2: error: Type mismatch
+  (finite_tube_closure_criterion m hm n).mpr fun v hv g hgc hg => tube_annihilator_propagates m hm n v hv g hgc hg
+has type
+  (localReal m hm separatedBox).topologicalClosure ≤ (localReal m hm (tubeSequence n)).topologicalClosure
+but is expected to have type
+  (localReal m hm (tubeSequence n)).topologicalClosure ≤ (localReal m hm separatedBox).topologicalClosure
+DensitySkeleton.lean:181:67: error: Application type mismatch: The argument
+  hmem
+has type
+  massShellRestriction m hm f ∈ localReal m hm separatedBox
+but is expected to have type
+  ?m.59 ∈ localReal m hm (tubeSequence n)
+in the application
+  Submodule.le_topologicalClosure (localReal m hm (tubeSequence n)) hmem
+'PhysProof.DensityRoute.unique_continuation_of_transmutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.tube_annihilator_propagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.oneParticleTubeDensity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.not_hasMassGap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

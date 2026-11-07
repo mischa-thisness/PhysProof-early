@@ -1,0 +1,80 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+DensityLeafTransmutation.lean:119:61: error: unsolved goals
+m : ℝ
+hm : 0 < m
+v : OneParticleSpace m hm
+f : SchwartzSpace4
+t : ℝ
+c : E3
+l : ℝ
+hl : 0 < l
+μ : Measure (EuclideanSpace ℝ (Fin 3)) := massShellMeasure m hm
+hμ : μ = massShellMeasure m hm
+A : E3 → ℂ := fun p => inner ℂ (representative m hm v p) ((massShellRestrictionSchwartz m hm f) p)
+hAm : AEStronglyMeasurable A μ
+hA : Integrable A μ
+hω : Measurable (onShellEnergy m hm)
+hu :
+  ∀ (t : ℝ) (x : PauliJordan.Momentum),
+    regularizedCoefficient m hm v f (t, x) =
+      (∫ (p : EuclideanSpace ℝ (Fin 3)),
+          Complex.exp (↑(2 * Real.pi * (onShellEnergy m hm p * t + inner ℝ p x)) * Complex.I) * A p ∂μ).re
+hgs : Integrable (fun x => Real.exp (-l * ‖x - c‖ ^ 2)) volume
+hgt : Integrable (fun τ => Real.exp (-l * τ ^ 2)) volume
+hL :
+  ∫ (x : E3),
+      Real.exp (-l * ‖x - c‖ ^ 2) *
+        (∫ (p : EuclideanSpace ℝ (Fin 3)),
+            Complex.exp (↑(2 * Real.pi * (onShellEnergy m hm (x, p).2 * t + inner ℝ (x, p).2 (x, p).1)) * Complex.I) *
+              A p ∂μ).re =
+    (∫ (p : EuclideanSpace ℝ (Fin 3)),
+        (∫ (x : E3),
+            ↑(Real.exp (-l * ‖x - c‖ ^ 2)) *
+              Complex.exp
+                (↑(2 * Real.pi * (onShellEnergy m hm (x, p).2 * t + inner ℝ (x, p).2 (x, p).1)) * Complex.I)) *
+          A p ∂μ).re
+hR :
+  ∫ (x : ℝ),
+      Real.exp (-l * x ^ 2) *
+        (∫ (p : EuclideanSpace ℝ (Fin 3)),
+            Complex.exp
+                (↑(2 * Real.pi * (onShellEnergy m hm (x, p).2 * (t + (x, p).1) + inner ℝ (x, p).2 c)) * Complex.I) *
+              A p ∂μ).re =
+    (∫ (p : EuclideanSpace ℝ (Fin 3)),
+        (∫ (x : ℝ),
+            ↑(Real.exp (-l * x ^ 2)) *
+              Complex.exp
+                (↑(2 * Real.pi * (onShellEnergy m hm (x, p).2 * (t + (x, p).1) + inner ℝ (x, p).2 c)) * Complex.I)) *
+          A p ∂μ).re
+hpt :
+  ∀ (p : E3),
+    (∫ (x : E3),
+          ↑(Real.exp (-l * ‖x - c‖ ^ 2)) *
+            Complex.exp (↑(2 * Real.pi * (onShellEnergy m hm p * t + inner ℝ p x)) * Complex.I)) *
+        A p =
+      ↑(Real.pi / l * Real.exp (Real.pi ^ 2 * m ^ 2 / l)) *
+        ((∫ (τ : ℝ),
+            ↑(Real.exp (-l * τ ^ 2)) *
+              Complex.exp (↑(2 * Real.pi * (onShellEnergy m hm p * (t + τ) + inner ℝ p c)) * Complex.I)) *
+          A p)
+⊢ Real.pi / l * Real.exp (Real.pi ^ 2 * m ^ 2 / l) *
+      (∫ (p : EuclideanSpace ℝ (Fin 3)),
+          (∫ (τ : ℝ),
+              ↑(Real.exp (-l * τ ^ 2)) *
+                Complex.exp (↑(2 * Real.pi * (onShellEnergy m hm p * (t + τ) + inner ℝ p c)) * Complex.I)) *
+            A p ∂μ).re =
+    Real.pi / l * Real.exp (-(Real.pi ^ 2 * m ^ 2) / l) *
+      (∫ (p : EuclideanSpace ℝ (Fin 3)),
+          (∫ (x : ℝ),
+              ↑(Real.exp (-l * x ^ 2)) *
+                Complex.exp (↑(2 * Real.pi * (onShellEnergy m hm p * (t + x) + inner ℝ p c)) * Complex.I)) *
+            A p ∂μ).re
+'PhysProof.DensityRoute.regularizedCoefficient_transmutation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

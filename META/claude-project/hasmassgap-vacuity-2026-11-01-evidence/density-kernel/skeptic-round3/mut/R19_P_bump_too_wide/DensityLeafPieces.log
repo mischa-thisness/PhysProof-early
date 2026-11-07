@@ -1,0 +1,9 @@
+DensityLeafPieces.lean:52:42: error: Application type mismatch: The argument
+  this
+has type
+  x ∈ Metric.ball y b.rOut
+but is expected to have type
+  x ∈ Metric.ball y r
+in the application
+  Metric.ball_subset_closedBall this
+'PhysProof.DensityRoute.eq_zero_of_local' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

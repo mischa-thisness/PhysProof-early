@@ -1,0 +1,8 @@
+DensityMutDiamond.lean:48:11: error: Application type mismatch: The argument
+  ht
+has type
+  |t| < T + 1 - r
+but is expected to have type
+  |(t, x).1| < T - r
+in the application
+  And.intro ht

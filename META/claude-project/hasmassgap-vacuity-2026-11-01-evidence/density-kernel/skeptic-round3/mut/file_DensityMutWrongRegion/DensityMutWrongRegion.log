@@ -1,0 +1,7 @@
+DensityMutWrongRegion.lean:7:2: error: Type mismatch
+  DensityRoute.oneParticleTubeDensity m hm n
+has type
+  shellVectors m hm FreeScalarSeparatedCovarianceNonzero.separatedBox ⊆
+    closure (shellVectors m hm (FreeScalarFiniteTubeGeometry.tubeSequence n))
+but is expected to have type
+  shellVectors m hm box ⊆ closure (shellVectors m hm (FreeScalarFiniteTubeGeometry.tubeSequence n))

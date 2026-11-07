@@ -1,0 +1,4 @@
+'PhysProof.Lens1Sub.localized_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens1Sub.localized_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+massShellRestriction_smul : ∀ (m : ℝ) (hm : 0 < m) (r : ℝ) (f : SchwartzSpace4),
+  massShellRestriction m hm (r • f) = ↑r • massShellRestriction m hm f

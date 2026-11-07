@@ -1,0 +1,34 @@
+M01_defs_exp_sign [expect: break] -> BROKE at DensityLeafTransmutation exit=1 loglen=3274: DensityLeafTransmutation.lean:119:61: error: unsolved goals
+M02_defs_prefactor [expect: break] -> BROKE at DensityLeafTransmutation exit=1 loglen=3277: DensityLeafTransmutation.lean:119:61: error: unsolved goals
+M03_T_kappa_doubled [expect: break] -> BROKE at DensityLeafTransmutation exit=1 loglen=3275: DensityLeafTransmutation.lean:119:61: error: unsolved goals
+M04_T_dispersion [expect: break] -> BROKE at DensityLeafTransmutation exit=1 loglen=3676: DensityLeafTransmutation.lean:190:6: error: Type mismatch | DensityLeafTransmutation.lean:198:83: error: unsolved goals
+M05_D_rate_stronger [expect: break] -> BROKE at DensityLeafDecay exit=1 loglen=1751: DensityLeafDecay.lean:110:13: error: unsolved goals
+M06_L_radius_widened [expect: break] -> BROKE at DensityLeafLerch exit=1 loglen=529: DensityLeafLerch.lean:168:38: error: linarith failed to find a contradiction
+M07_M_all_space [expect: break] -> BROKE at DensityLeafExpMoments exit=1 loglen=365: DensityLeafExpMoments.lean:109:2: error: Type mismatch
+M08_P_support_for_tsupport [expect: break] -> BROKE at DensityLeafPieces exit=1 loglen=313: DensityLeafPieces.lean:98:61: error: Application type mismatch: The argument
+M09_S_diamond_widened [expect: break] -> BROKE at DensitySkeleton exit=1 loglen=986: DensitySkeleton.lean:98:11: error: Application type mismatch: The argument | DensitySkeleton.lean:139:77: error: Application type mismatch: The argument
+M10_S_closure_reversed [expect: break] -> BROKE at DensitySkeleton exit=1 loglen=1186: DensitySkeleton.lean:172:2: error: Type mismatch | DensitySkeleton.lean:181:67: error: Application type mismatch: The argument
+M11_E_completed_predicate [expect: break] -> BROKE at DensityEndToEnd exit=1 loglen=1009: DensityEndToEnd.lean:16:14: error: Type mismatch
+M12_sorry_in_leaf_M [expect: compile with sorryAx at end-to-end] -> BROKE at DensityLeafExpMoments exit=1 loglen=178: DensityLeafExpMoments.lean:19:2: error: No goals to be solved
+R13_defs_time_width [expect: break] -> BROKE at DensityLeafTransmutation exit=1 loglen=3347: DensityLeafTransmutation.lean:167:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+R14_defs_l_dependence [expect: break] -> BROKE at DensityLeafTransmutation exit=1 loglen=3271: DensityLeafTransmutation.lean:119:61: error: unsolved goals
+R15_T_space_gaussian_width [expect: break] -> BROKE at DensityLeafTransmutation exit=1 loglen=5659: DensityLeafTransmutation.lean:80:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern | DensityLeafTransmutation.lean:203:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+R16_D_less_vanishing [expect: break] -> BROKE at DensityLeafDecay exit=1 loglen=323: DensityLeafDecay.lean:64:24: error: Application type mismatch: The argument
+R17_L_kernel_reversed [expect: break] -> BROKE at DensityLeafLerch exit=1 loglen=3037: DensityLeafLerch.lean:50:2: error: linarith failed to find a contradiction | DensityLeafLerch.lean:59:4: error: linarith failed to find a contradiction
+R18_M_closed_ball_false_at_R0 [expect: break (statement false at R = 0)] -> BROKE at DensityLeafExpMoments exit=1 loglen=652: DensityLeafExpMoments.lean:109:40: error: Application type mismatch: The argument | DensityLeafExpMoments.lean:109:35: error: Application type mismatch: The argument
+R19_P_bump_too_wide [expect: break] -> BROKE at DensityLeafPieces exit=1 loglen=337: DensityLeafPieces.lean:52:42: error: Application type mismatch: The argument
+R20_S_cylinder_uneroded [expect: break] -> BROKE at DensitySkeleton exit=1 loglen=3006: DensitySkeleton.lean:98:18: error: linarith failed to find a contradiction | DensitySkeleton.lean:98:31: error: linarith failed to find a contradiction
+R21_S_diamond_time_uneroded [expect: break] -> BROKE at DensitySkeleton exit=1 loglen=970: DensitySkeleton.lean:98:11: error: Application type mismatch: The argument | DensitySkeleton.lean:139:77: error: Application type mismatch: The argument
+R22_S_wrong_mass_in_uc [expect: break] -> BROKE at DensitySkeleton exit=1 loglen=929: DensitySkeleton.lean:81:21: error: Application type mismatch: The argument
+FILE skeptic-math/mut/DensityMutWrongMass -> exit=1 loglen=3503 sorryAx=True DensityMutWrongMass.lean:198:83: error: unsolved goals
+FILE skeptic-math/mut/DensityMutDiamond -> exit=1 loglen=193 sorryAx=False DensityMutDiamond.lean:48:11: error: Application type mismatch: The argument
+FILE skeptic-math/mut/DensityMutNoBound -> exit=1 loglen=254 sorryAx=False DensityMutNoBound.lean:39:63: error(lean.unknownIdentifier): Unknown identifier `hC` | DensityMutNoBound.lean:47:32: error(lean.unknownIdentifier): Unknown identifier `C`
+FILE skeptic-math/mut/DensityMutNoCont -> exit=1 loglen=91 sorryAx=False DensityMutNoCont.lean:35:4: error(lean.unknownIdentifier): Unknown identifier `hcont.comp`
+FILE skeptic-math/mut/DensityMutTarget -> exit=1 loglen=298 sorryAx=False DensityMutTarget.lean:41:41: error: Application type mismatch: The argument
+FILE skeptic-math/mut/DensityMutLerch -> exit=1 loglen=528 sorryAx=True DensityMutLerch.lean:168:38: error: linarith failed to find a contradiction
+FILE skeptic-math/mut/DensityMutCrossBound -> exit=1 loglen=1366 sorryAx=True DensityMutCrossBound.lean:81:2: error: linarith failed to find a contradiction | DensityMutCrossBound.lean:94:0: error: Invalid name after `end`: Expected `PhysProof.DensityMutCross`, but found `PhysProof.DensitySkeptic`
+FILE skeptic-math/mut/DensityMutPositive -> exit=1 loglen=274 sorryAx=False DensityMutPositive.lean:3:2: error: Type mismatch
+FILE scratch/integrator/mutants/DensityMutSorry -> exit=0 loglen=173 sorryAx=True 
+FILE scratch/integrator/mutants/DensityMutWrongRegion -> exit=1 loglen=386 sorryAx=False DensityMutWrongRegion.lean:7:2: error: Type mismatch
+FILE scratch/integrator/mutants/DensityMutPinWrong -> exit=1 loglen=307 sorryAx=False DensityMutPinWrong.lean:6:2: error: Type mismatch
+runner exit=0

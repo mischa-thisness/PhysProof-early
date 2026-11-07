@@ -1,0 +1,3 @@
+import PhysProof.Targets.SpectralGapUndecidability
+#print axioms PhysProof.spectral_gap_halting_reduction
+#print axioms PhysProof.spectral_gap_halting_reduction_unconditional

@@ -1,0 +1,73 @@
+DensitySkeleton.lean:98:18: error: linarith failed to find a contradiction
+m : ℝ
+hm : 0 < m
+v : OneParticleSpace m hm
+T r : ℝ
+hr : r < 1 / 4
+hvan : ∀ (g : SchwartzSpace4), Function.support ⇑g ⊆ WithLp.ofLp ⁻¹' tube T → (realFunctional m hm v) g = 0
+f : SchwartzSpace4
+hf : tsupport ⇑f ⊆ Metric.closedBall 0 r
+t : ℝ
+x : E3
+ht : |t| < T - r
+hx : ‖x - spatialPart (tubeCenter T)‖ < 1 / 4
+hi : ∀ (i : Fin 3), |x.ofLp i - (spatialPart (tubeCenter T)).ofLp i| ≤ ‖x - spatialPart (tubeCenter T)‖
+h0 : |x.ofLp 0 - (T + 16)| ≤ ‖x - spatialPart (tubeCenter T)‖
+h1 : |x.ofLp 1| ≤ ‖x - spatialPart (tubeCenter T)‖
+h2 : |x.ofLp 2| ≤ ‖x - spatialPart (tubeCenter T)‖
+e0 : (spatialPart (tubeCenter T)).ofLp 0 = T + 16
+e1 : (spatialPart (tubeCenter T)).ofLp 1 = 0
+e2 : (spatialPart (tubeCenter T)).ofLp 2 = 0
+a✝ : 1 / 4 - r ≤ |(t, x).2.ofLp 0 - (T + 16)|
+⊢ False
+failed
+DensitySkeleton.lean:98:31: error: linarith failed to find a contradiction
+m : ℝ
+hm : 0 < m
+v : OneParticleSpace m hm
+T r : ℝ
+hr : r < 1 / 4
+hvan : ∀ (g : SchwartzSpace4), Function.support ⇑g ⊆ WithLp.ofLp ⁻¹' tube T → (realFunctional m hm v) g = 0
+f : SchwartzSpace4
+hf : tsupport ⇑f ⊆ Metric.closedBall 0 r
+t : ℝ
+x : E3
+ht : |t| < T - r
+hx : ‖x - spatialPart (tubeCenter T)‖ < 1 / 4
+hi : ∀ (i : Fin 3), |x.ofLp i - (spatialPart (tubeCenter T)).ofLp i| ≤ ‖x - spatialPart (tubeCenter T)‖
+h0 : |x.ofLp 0 - (T + 16)| ≤ ‖x - spatialPart (tubeCenter T)‖
+h1 : |x.ofLp 1| ≤ ‖x - spatialPart (tubeCenter T)‖
+h2 : |x.ofLp 2| ≤ ‖x - spatialPart (tubeCenter T)‖
+e0 : (spatialPart (tubeCenter T)).ofLp 0 = T + 16
+e1 : (spatialPart (tubeCenter T)).ofLp 1 = 0
+e2 : (spatialPart (tubeCenter T)).ofLp 2 = 0
+a✝ : 1 / 4 - r ≤ |(t, x).2.ofLp 1|
+⊢ False
+failed
+DensitySkeleton.lean:98:44: error: linarith failed to find a contradiction
+m : ℝ
+hm : 0 < m
+v : OneParticleSpace m hm
+T r : ℝ
+hr : r < 1 / 4
+hvan : ∀ (g : SchwartzSpace4), Function.support ⇑g ⊆ WithLp.ofLp ⁻¹' tube T → (realFunctional m hm v) g = 0
+f : SchwartzSpace4
+hf : tsupport ⇑f ⊆ Metric.closedBall 0 r
+t : ℝ
+x : E3
+ht : |t| < T - r
+hx : ‖x - spatialPart (tubeCenter T)‖ < 1 / 4
+hi : ∀ (i : Fin 3), |x.ofLp i - (spatialPart (tubeCenter T)).ofLp i| ≤ ‖x - spatialPart (tubeCenter T)‖
+h0 : |x.ofLp 0 - (T + 16)| ≤ ‖x - spatialPart (tubeCenter T)‖
+h1 : |x.ofLp 1| ≤ ‖x - spatialPart (tubeCenter T)‖
+h2 : |x.ofLp 2| ≤ ‖x - spatialPart (tubeCenter T)‖
+e0 : (spatialPart (tubeCenter T)).ofLp 0 = T + 16
+e1 : (spatialPart (tubeCenter T)).ofLp 1 = 0
+e2 : (spatialPart (tubeCenter T)).ofLp 2 = 0
+a✝ : 1 / 4 - r ≤ |(t, x).2.ofLp 2|
+⊢ False
+failed
+'PhysProof.DensityRoute.unique_continuation_of_transmutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.tube_annihilator_propagates' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.oneParticleTubeDensity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.not_hasMassGap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

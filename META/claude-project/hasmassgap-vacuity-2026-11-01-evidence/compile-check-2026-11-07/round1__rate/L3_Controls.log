@@ -1,0 +1,13 @@
+L3_Controls.lean:189:28: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.mul_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PhysProof.Lens3.control_nonzero_at_positive_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens3.control_nonzero_at_every_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens3.onePoint_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens3.onePoint_hasMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens3.collar_iff_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens3.wedge_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]

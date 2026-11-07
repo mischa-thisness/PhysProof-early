@@ -1,0 +1,30 @@
+DensityMutCrossBound.lean:81:2: error: linarith failed to find a contradiction
+T : ℝ
+hT : 8 ≤ T
+d : ℝ
+hd : 0 < d
+h : ∀ x ∈ causalCompletion box, ∀ y ∈ causalCompletion (tube T), lorentzInner (x - y) (x - y) ≥ d ^ 2
+hx : 0 ∈ causalCompletion box
+hc : separatedCenter ∈ separatedBox
+hy : separatedCenter ∈ causalCompletion (tube T)
+hi : 576 ≥ d ^ 2
+he : lorentzInner (0 - separatedCenter) (0 - separatedCenter) = 576
+a✝ : 23 < d
+⊢ False
+failed
+'PhysProof.DensityMutCross.collar_true_invariant_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityMutCross.wightman_true_hk_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.freeScalarField_locality_axiom✝]
+'PhysProof.DensityMutCross.transfer_hypothesis_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.freeScalarField_locality_axiom✝]
+'PhysProof.DensityMutCross.clustering_true_invariant_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityMutCross.no_bounded_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityMutCross.completed_separation_bounded' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+DensityMutCrossBound.lean:94:0: error: Invalid name after `end`: Expected `PhysProof.DensityMutCross`, but found `PhysProof.DensitySkeptic`

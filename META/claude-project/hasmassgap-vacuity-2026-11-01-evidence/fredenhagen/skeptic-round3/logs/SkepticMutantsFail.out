@@ -1,0 +1,54 @@
+SkepticMutantsFail.lean:43:2: error: Type mismatch
+  fredenhagen_open { mass_pos := hm, support := hsupp, unit := hΩ, zero_eq := hzero } hτ fun t ht =>
+    hcomm t (LT.lt.le ht)
+has type
+  ‖covariance Ω A B‖ ≤
+    Real.exp (-m * τ) * √(‖(ContinuousLinearMap.adjoint A) Ω‖ * ‖B Ω‖ * ‖A Ω‖ * ‖(ContinuousLinearMap.adjoint B) Ω‖)
+but is expected to have type
+  ‖inner ℂ Ω (A (B Ω)) - inner ℂ Ω (A Ω) * inner ℂ Ω (B Ω)‖ ≤
+    Real.exp (-(2 * m) * τ) *
+      √(‖(ContinuousLinearMap.adjoint A) Ω‖ * ‖B Ω‖ * ‖A Ω‖ * ‖(ContinuousLinearMap.adjoint B) Ω‖)
+SkepticMutantsFail.lean:56:44: error: Tactic `assumption` failed
+
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+m τ : ℝ
+hm : 0 < m
+hτ : 0 < τ
+hsupp : E.proj ({0} ∪ Ici m)ᶜ ⋯ = OrthogonalProjection.zero
+Ω : H
+hΩ : ‖Ω‖ = 1
+A B : H →L[ℂ] H
+hcomm : ∀ (t : ℝ), |t| ≤ τ → E.expOp t ∘SL A ∘SL E.expOp (-t) * B = B * E.expOp t ∘SL A ∘SL E.expOp (-t)
+⊢ (E.proj {0} ⋯).toClm = ((InnerProductSpace.rankOne ℂ) Ω) Ω
+SkepticMutantsFail.lean:68:67: error: Tactic `assumption` failed
+
+H : Type u_1
+inst✝² : NormedAddCommGroup H
+inst✝¹ : InnerProductSpace ℂ H
+inst✝ : CompleteSpace H
+E : BorelPVM H
+m τ : ℝ
+hm : 0 < m
+hτ : 0 < τ
+hsupp : E.proj ({0} ∪ Ici m)ᶜ ⋯ = OrthogonalProjection.zero
+Ω : H
+hΩ : ‖Ω‖ = 1
+hzero : (E.proj {0} ⋯).toClm = ((InnerProductSpace.rankOne ℂ) Ω) Ω
+A B : H →L[ℂ] H
+t : ℝ
+ht : |t| < τ
+⊢ Commute (E.expOp t ∘SL A ∘SL E.expOp (-t)) B
+SkepticMutantsFail.lean:82:72: error: Application type mismatch: The argument
+  LT.lt.le ht
+has type
+  |t| ≤ τ
+but is expected to have type
+  |t| ≤ τ / 2
+in the application
+  hcomm t (LT.lt.le ht)
+'PhysProof.SkepticMutantsFail.control_unmutated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SkepticMutantsFail.mutant_half_window_half_rate' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+DensityMutPositive.lean:3:2: error: Type mismatch
+  DensityRoute.free_scalar_not_hasMassGap m hm ?m.15
+has type
+  ¬(FreeScalarVacuumAlgebraNet.theory m hm).hasMassGap ?m.15
+but is expected to have type
+  (FreeScalarVacuumAlgebraNet.theory m hm).hasMassGap (2 * Real.pi * m)

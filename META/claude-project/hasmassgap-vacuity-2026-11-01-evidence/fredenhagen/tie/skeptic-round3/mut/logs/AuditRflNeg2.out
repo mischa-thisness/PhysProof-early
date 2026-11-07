@@ -1,0 +1,10 @@
+AuditRflNeg2.lean:5:11: error: Type mismatch
+  __src✝.covariance
+has type
+  ∀ (g : PoincareCover) (α : Unit) (f : SchwartzSpace4) (x : ↥__src✝.commonDomain),
+    (__src✝.poincareRep g) ↑((__src✝.fieldMap α f) x) =
+      ∑ β, __src✝.spinRep g.2 α β • ↑((__src✝.fieldMap β (poincareActTestFn g f)) ⟨(__src✝.poincareRep g) ↑x, ⋯⟩)
+but is expected to have type
+  ∀ (g : PoincareCover) (α : Unit) (f : SchwartzSpace4) (x : ↥__src✝.commonDomain),
+    (__src✝.poincareRep g) ↑((__src✝.fieldMap α f) x) =
+      ∑ β, 2 • ↑((__src✝.fieldMap β (poincareActTestFn g f)) ⟨(__src✝.poincareRep g) ↑x, ⋯⟩)
