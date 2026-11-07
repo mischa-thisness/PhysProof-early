@@ -1,0 +1,111 @@
+theorem decay_core {Δ C T₀ : ℝ} (hΔ : 0 < Δ) (hC : 0 < C) (hT : 7 ≤ T₀)
+    (hb : ∀ ξ : EuclideanSpace ℝ (Fin 3), T₀ < ‖ξ‖ →
+      ∀ (a : (theory m hm).net.algebra box)
+        (b : (theory m hm).net.algebra (poincareActOnRegion (translationElement (spatial ξ)) box)),
+        ‖truncated (theory m hm) a b‖ ≤
+          C * ‖(theory m hm).net.embed _ a‖ * ‖(theory m hm).net.embed _ b‖ *
+            Real.exp (-Δ * (‖ξ‖ - 6)))
+    (f : SchwartzSpace4) (hf : Function.support f ⊆ WithLp.ofLp ⁻¹' box) {N : ℕ} (hN : 1 ≤ N) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ ξ : EuclideanSpace ℝ (Fin 3),
+      ‖@inner ℂ (OneParticleSpace m hm) _ (massShellRestriction m hm f)
+        (poincareOneParticle m hm (spatial ξ, 1) (massShellRestriction m hm f))‖ ≤
+      K * Real.exp (-((Δ * N / (N + 2)) * ‖ξ‖)) := by
+  obtain ⟨w, hw⟩ := exists_weights N
+  set Ψ := massShellRestriction m hm f with hΨ
+  set Ω : ScalarFockSpace m hm := vacuum (OneParticleSpace m hm) with hΩ
+  set v : ScalarFockSpace m hm := segalField Ψ Ω with hv
+  set K' : ℝ := ‖(iteratedSegalField Ψ Ω (N + 1) : ScalarFockSpace m hm)‖ *
+        ∑ j : Fin (N + 1), |w j| * (((j : ℕ) : ℝ) + 1) ^ (N + 1) with hK'
+  have hK'0 : 0 ≤ K' := by
+    apply mul_nonneg (norm_nonneg _)
+    exact Finset.sum_nonneg fun j _ => by positivity
+  set W : ℝ := ∑ j : Fin (N + 1), |w j| with hW
+  have hW0 : 0 ≤ W := Finset.sum_nonneg fun j _ => abs_nonneg _
+  have hv0 : 0 ≤ ‖v‖ := norm_nonneg _
+  set K₀ := C * (W * W) + 4 * ‖v‖ * K' + 2 * K' ^ 2 with hK₀
+  have hK₀0 : 0 ≤ K₀ := by positivity
+  have hNr : (0 : ℝ) < (N : ℝ) + 2 := by positivity
+  set c := Δ * N / (N + 2) with hc
+  have hc0 : 0 ≤ c := by positivity
+  have hT0 : 0 < T₀ := by linarith
+  refine ⟨K₀ * Real.exp (6 * c) + ‖Ψ‖ ^ 2 * Real.exp (T₀ * c), by positivity, fun ξ => ?_⟩
+  by_cases hξ : T₀ < ‖ξ‖
+  · set r := ‖ξ‖ - 6 with hr
+    have hr1 : 1 < r := by rw [hr]; linarith
+    have hr0 : 0 < r := by linarith
+    set s := Real.exp (-(Δ / (N + 2)) * r) with hs
+    have hs0 : 0 < s := Real.exp_pos _
+    have hs1 : s ≤ 1 := Real.exp_le_one_iff.mpr (by
+      have : 0 < Δ / ((N : ℝ) + 2) := by positivity
+      nlinarith)
+    set g : PoincareCover := translationElement (spatial ξ) with hg
+    have hbound := hb ξ hξ (weightedU m hm f hf w s) (transform m hm g box (weightedU m hm f hf w s))
+    rw [← hr] at hbound
+    have hna : ‖(theory m hm).net.embed box (weightedU m hm f hf w s)‖ ≤ W :=
+      weightedU_norm_le m hm f hf w s
+    have hnb : ‖(theory m hm).net.embed (poincareActOnRegion g box)
+        (transform m hm g box (weightedU m hm f hf w s))‖ ≤ W :=
+      (le_of_eq (norm_transform m hm g box (weightedU m hm f hf w s))).trans
+        (weightedU_norm_le m hm f hf w s)
+    have he : Real.exp (-Δ * r) = s ^ (N + 2) := by
+      rw [hs, ← Real.exp_nat_mul]
+      congr 1
+      push_cast
+      field_simp
+    have hcov : ‖vacuumCovariance m hm (weightedU m hm f hf w s : regionAlgebra m hm box)
+        (transform m hm g box (weightedU m hm f hf w s) : regionAlgebra m hm _)‖ ≤
+        C * (W * W) * s ^ (N + 2) := by
+      refine hbound.trans ?_
+      rw [he]
+      apply mul_le_mul_of_nonneg_right _ (by positivity)
+      rw [mul_assoc]
+      apply mul_le_mul_of_nonneg_left _ hC.le
+      exact mul_le_mul hna hnb (norm_nonneg _) hW0
+    have hlead := weighted_leading m hm f hf hN w hw g hs0
+    simp only at hlead
+    have hX : @inner ℂ (ScalarFockSpace m hm) _ v (poincare m hm g v) =
+        inner ℂ Ψ (poincareOneParticle m hm g Ψ) := fock_inner_eq m hm Ψ g
+    rw [hX] at hlead
+    set X := @inner ℂ (OneParticleSpace m hm) _ Ψ (poincareOneParticle m hm g Ψ) with hXdef
+    have hs2 : 0 < s ^ 2 := by positivity
+    have hmain : s ^ 2 * ‖X‖ ≤ s ^ 2 * (K₀ * s ^ N) := by
+      have hpow : s ^ (2 * N + 2) ≤ s ^ (N + 2) :=
+        pow_le_pow_of_le_one hs0.le hs1 (by omega)
+      have h4 : 2 * K' ^ 2 * s ^ (2 * N + 2) ≤ 2 * K' ^ 2 * s ^ (N + 2) :=
+        mul_le_mul_of_nonneg_left hpow (by positivity)
+      have : s ^ 2 * (K₀ * s ^ N) = C * (W * W) * s ^ (N + 2) + 4 * ‖v‖ * K' * s ^ (N + 2) +
+          2 * K' ^ 2 * s ^ (N + 2) := by
+        rw [hK₀, pow_add s N 2]; ring
+      rw [this]
+      linarith
+    have hX' : ‖X‖ ≤ K₀ * s ^ N := le_of_mul_le_mul_left hmain hs2
+    have hsN : s ^ N = Real.exp (6 * c) * Real.exp (-(c * ‖ξ‖)) := by
+      rw [hs, ← Real.exp_nat_mul, ← Real.exp_add, hr, hc]
+      congr 1
+      field_simp
+      ring
+    calc ‖X‖ ≤ K₀ * s ^ N := hX'
+      _ = K₀ * Real.exp (6 * c) * Real.exp (-(c * ‖ξ‖)) := by rw [hsN]; ring
+      _ ≤ _ := by
+        apply mul_le_mul_of_nonneg_right _ (Real.exp_pos _).le
+        have : 0 ≤ ‖Ψ‖ ^ 2 * Real.exp (T₀ * c) := by positivity
+        linarith
+  · have hξ' : ‖ξ‖ ≤ T₀ := not_lt.mp hξ
+    have hT : ‖poincareOneParticle m hm (spatial ξ, 1) Ψ‖ = ‖Ψ‖ :=
+      (poincareOneParticle m hm (spatial ξ, 1)).norm_map Ψ
+    have hin : ‖@inner ℂ (OneParticleSpace m hm) _ Ψ (poincareOneParticle m hm (spatial ξ, 1) Ψ)‖ ≤
+        ‖Ψ‖ ^ 2 := by
+      refine (norm_inner_le_norm _ _).trans (le_of_eq ?_)
+      rw [hT]; ring
+    have he : 1 ≤ Real.exp (T₀ * c) * Real.exp (-(c * ‖ξ‖)) := by
+      rw [← Real.exp_add]
+      apply Real.one_le_exp
+      nlinarith [mul_nonneg hc0 (sub_nonneg.mpr hξ')]
+    calc _ ≤ ‖Ψ‖ ^ 2 * 1 := by rw [mul_one]; exact hin
+      _ ≤ ‖Ψ‖ ^ 2 * (Real.exp (T₀ * c) * Real.exp (-(c * ‖ξ‖))) :=
+        mul_le_mul_of_nonneg_left he (by positivity)
+      _ = ‖Ψ‖ ^ 2 * Real.exp (T₀ * c) * Real.exp (-(c * ‖ξ‖)) := by ring
+      _ ≤ _ := by
+        apply mul_le_mul_of_nonneg_right _ (Real.exp_pos _).le
+        have : 0 ≤ K₀ * Real.exp (6 * c) := by positivity
+        linarith

@@ -1,0 +1,1 @@
+cd "/home/mischa/projects/PhysProof-scratch/hasmassgap-recon/root/scratchpad/probes/round2/density/verify-a"; timeout 300 python3 -I "/home/mischa/projects/PhysProof-scratch/hasmassgap-recon/root/scratchpad/probes/round2/density/num/transmutation_check.py" 2>&1 | head -60

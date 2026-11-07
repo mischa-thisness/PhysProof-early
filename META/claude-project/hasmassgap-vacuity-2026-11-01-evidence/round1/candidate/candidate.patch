@@ -1,0 +1,441 @@
+--- a/PhysProof/Physics/QFT/Axioms/HaagKastler.lean
++++ b/PhysProof/Physics/QFT/Axioms/HaagKastler.lean
+@@ -68,11 +68,13 @@
+                          as a time-translation-invariance placeholder implied by HK4)
+ - `GNS_Hilbert`        : GNS Hilbert space from Mathlib's `PositiveLinearMap.GNS`
+ - `HKTheory.hasMassGap`: mass gap as exponential decay of vacuum correlations
++- `HKTheory.hasCollarMassGap`: the same decay in the radius of a common time-translation
++                         collar; weakest mass-gap predicate here, target of the Wightman bridge
+ 
+ ## Sorry status
+ 
+ - `GNS_Hilbert`: no sorry (delegates to Mathlib's GNS construction)
+-- `hasMassGap`: fully defined, no sorry
++- `hasMassGap`, `hasCausallyCompleteMassGap`, `hasCollarMassGap`: fully defined, no sorry
+ - `wightman_to_haagKastler`: no sorry (conditional form, s209). It takes
+   `hk : HKTheory` and the implication `h_gap` as hypotheses and returns
+   `⟨hk, h_gap⟩`, so it builds no net. Its conclusion does not tie the net to
+@@ -806,6 +808,13 @@
+ Hilbert space and Hamiltonian explicitly, making it more natural in the
+ algebraic framework.
+ 
++**Known defect (review 2026-11).** The separation premise bounds pairwise Lorentz intervals
++and does not supply a time-commutation interval. On the free scalar net,
++`FreeScalarFiniteTubeCovarianceReduction.actual_pair_incompatibility_control` shows the
++bounded-region restriction of this estimate incompatible with the unproved premise
++`TubeVacuumApproximation`; no unconditional refutation is on record. The Wightman bridge
++targets the weaker `HKTheory.hasCollarMassGap` (`HKTheory.hasCollarMassGap_of_hasMassGap`).
++
+ Reference: Haag, *Local Quantum Physics*, Ch. V;
+ Fredenhagen, "A remark on the cluster theorem", *Commun. Math. Phys.* 97 (1985) 461–463. -/
+ def HKTheory.hasMassGap (hk : HKTheory) (Δ : ℝ) : Prop :=
+@@ -884,10 +893,174 @@
+     hbound O₁ O₂ a₁ a₂ hloc d hd ?_⟩
+   rwa [causalCompletion_separation_iff_of_causallyComplete hO₁ hO₂ d]
+ 
++/-! ### Time-collar form of the mass gap
++
++`HKTheory.hasMassGap` and `HKTheory.hasCausallyCompleteMassGap` constrain pairwise Lorentz
++intervals. `HKTheory.hasCollarMassGap` constrains a geometric sufficient condition for the
++commutation hypothesis of Fredenhagen's cluster theorem: an interval of time translations
++along which the regions stay spacelike.
++The helpers live in their own namespace because `FreeScalarLorentzFrameClustering` has
++definitionally equal declarations of the same short names. -/
++
++namespace MinkowskiFrame
++
++/-- The time axis `Λ e₀` of the Poincare frame `g`, where `Λ = sl2c_to_lorentz g.2`. -/
++noncomputable def frameTime (g : PoincareCover) : MinkowskiSpace :=
++  lorentzAction (sl2c_to_lorentz g.2) (Pi.single 0 1)
++
++/-- Translation of a region by `t • u`. -/
++def directionTranslate (u : MinkowskiSpace) (t : ℝ) (O : Set MinkowskiSpace) :
++    Set MinkowskiSpace := (fun x => x + t • u) '' O
++
++/-- Restricted Lorentz transformations preserve the Lorentz inner product. -/
++theorem lorentzInner_lorentzAction (Λ : RestrictedLorentzGroup) (x y : MinkowskiSpace) :
++    lorentzInner (lorentzAction Λ x) (lorentzAction Λ y) = lorentzInner x y := by
++  change dotProduct (minkowskiMetric.mulVec (Λ.val.mulVec x)) (Λ.val.mulVec y) =
++    dotProduct (minkowskiMetric.mulVec x) y
++  calc
++    _ = dotProduct y (Λ.val.transpose.mulVec
++        (minkowskiMetric.mulVec (Λ.val.mulVec x))) := by
++      symm
++      rw [Matrix.dotProduct_mulVec, Matrix.vecMul_transpose, dotProduct_comm]
++    _ = dotProduct y ((Λ.val.transpose * minkowskiMetric * Λ.val).mulVec x) := by
++      simp only [Matrix.mulVec_mulVec, Matrix.mul_assoc]
++    _ = _ := by rw [Λ.property.1, dotProduct_comm]
++
++/-- The frame time axis is unit timelike. -/
++theorem frameTime_unit (g : PoincareCover) :
++    lorentzInner (frameTime g) (frameTime g) = -1 := by
++  rw [frameTime, lorentzInner_lorentzAction, lorentzInner_self_eq]
++  norm_num [Pi.single_apply, Fin.ext_iff]
++
++/-- Expansion of the Lorentz square along a direction. -/
++theorem square_add_direction (q u : MinkowskiSpace) (t : ℝ) :
++    lorentzInner (q + t • u) (q + t • u) =
++      lorentzInner q q + 2 * t * lorentzInner q u + t ^ 2 * lorentzInner u u := by
++  simp [lorentzInner, minkowskiMetric, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
++  ring
++
++/-- A unit-timelike collar forces the interval: if `(q + t u)² > 0` for `|t| < r`, then
++`q² ≥ r²`. -/
++theorem sq_ge_of_collar {q u : MinkowskiSpace} (hu : lorentzInner u u = -1) {r : ℝ}
++    (hr : 0 < r) (h : ∀ t : ℝ, |t| < r → 0 < lorentzInner (q + t • u) (q + t • u)) :
++    r ^ 2 ≤ lorentzInner q q := by
++  by_contra hlt
++  push Not at hlt
++  have hsq (t : ℝ) (ht : |t| < r) :
++      0 < lorentzInner q q + 2 * t * lorentzInner q u - t ^ 2 := by
++    have := h t ht
++    rw [square_add_direction, hu] at this
++    linarith
++  set Q := lorentzInner q q
++  set P := lorentzInner q u
++  have hQ0 : 0 < Q := by simpa using hsq 0 (by simpa using hr)
++  set s := Real.sqrt ((Q + r ^ 2) / 2) with hs
++  have hs2 : s ^ 2 = (Q + r ^ 2) / 2 := Real.sq_sqrt (by positivity)
++  have hs0 : 0 ≤ s := Real.sqrt_nonneg _
++  have hsr : s < r := by
++    apply lt_of_pow_lt_pow_left₀ 2 hr.le
++    rw [hs2]; linarith
++  have habs : |s| < r := by rwa [abs_of_nonneg hs0]
++  have habs' : |-s| < r := by rwa [abs_neg]
++  by_cases hP : 0 ≤ P
++  · have := hsq (-s) habs'
++    nlinarith
++  · push Not at hP
++    have := hsq s habs
++    nlinarith
++
++/-- A time collar on `(O, V)` bounds all-pairs intervals on `(O'', V'')` from below. -/
++theorem completed_pairs_of_collar {O V : Set MinkowskiSpace} {u : MinkowskiSpace}
++    (hu : lorentzInner u u = -1) {r : ℝ} (hr : 0 < r)
++    (hc : ∀ t : ℝ, |t| < r → directionTranslate u t V ⊆ causalComplement O) :
++    ∀ x ∈ causalCompletion O, ∀ y ∈ causalCompletion V,
++      lorentzInner (x - y) (x - y) ≥ r ^ 2 := by
++  intro x hx y hy
++  have hq : ∀ t : ℝ, |t| < r →
++      0 < lorentzInner ((y - x) + t • u) ((y - x) + t • u) := by
++    intro t ht
++    have hO : O ⊆ causalComplement (directionTranslate u t V) := by
++      intro w hw z hz
++      rw [lorentzInner_sub_self_comm]
++      exact hc t ht hz w hw
++    have hO'' : x ∈ causalComplement (directionTranslate u t V) := by
++      have h1 := causalCompletion_mono hO hx
++      have h2 := causalComplement_causalCompletion (directionTranslate u t V)
++      unfold causalCompletion at h1 h2
++      rwa [h2] at h1
++    have hV' : x - t • u ∈ causalComplement V := by
++      intro v hv
++      have hmem : v + t • u ∈ directionTranslate u t V := ⟨v, hv, rfl⟩
++      have := hO'' _ hmem
++      have heq : x - t • u - v = x - (v + t • u) := by abel
++      rwa [heq]
++    have := hy (x - t • u) hV'
++    have heq : y - (x - t • u) = (y - x) + t • u := by abel
++    rwa [heq] at this
++  have := sq_ge_of_collar hu hr hq
++  rw [lorentzInner_sub_self_comm] at this
++  exact this
++
++end MinkowskiFrame
++
++/-- Time-collar mass-gap predicate: a uniform constant `C`, and decay `exp (-Δ r)` in the
++radius `r` of a common time-translation locality collar, measured along the time axis of
++any Poincare frame `g`.
++
++The collar is a geometric sufficient condition for the hypothesis of Fredenhagen's theorem,
++which asks that the two operators commute under time translations with `|t| < r`. The
++constant `C` is free and the bound uses operator norms, so this is weaker than his estimate.
++It is a clustering predicate with no spectral content: a one-point net satisfies it at every
++`Δ > 0`. It is the weakest of the three mass-gap predicates in this file at the same `Δ` and
++`C`:
++`hasMassGap → hasCausallyCompleteMassGap → hasCollarMassGap`
++(`HKTheory.hasCausallyCompleteMassGap_of_hasMassGap`,
++`HKTheory.hasCollarMassGap_of_hasCausallyCompleteMassGap`).
++
++Reference: Fredenhagen, "A remark on the cluster theorem", *Commun. Math. Phys.* 97 (1985)
++461–463. -/
++def HKTheory.hasCollarMassGap (hk : HKTheory) (Δ : ℝ) : Prop :=
++  0 < Δ ∧ ∃ (C : ℝ), 0 < C ∧
++    ∀ (g : PoincareCover) (O V : Set MinkowskiSpace)
++      (a : hk.net.algebra (poincareActOnRegion g O))
++      (b : hk.net.algebra (poincareActOnRegion g V)) (r : ℝ), 0 < r →
++      (∀ t : ℝ, |t| < r →
++        MinkowskiFrame.directionTranslate (MinkowskiFrame.frameTime g) t
++            (poincareActOnRegion g V) ⊆
++          causalComplement (poincareActOnRegion g O)) →
++      ‖hk.vacuum (hk.net.embed _ a * hk.net.embed _ b)
++        - hk.vacuum (hk.net.embed _ a) * hk.vacuum (hk.net.embed _ b)‖
++        ≤ C * ‖hk.net.embed _ a‖ * ‖hk.net.embed _ b‖ * Real.exp (-Δ * r)
++
++/-- The causally completed predicate implies the time-collar predicate at the same `Δ`
++and `C`: a collar of radius `r` gives all-pairs interval `≥ r²` on the completions. -/
++theorem HKTheory.hasCollarMassGap_of_hasCausallyCompleteMassGap
++    (hk : HKTheory) {Δ : ℝ} (h : hk.hasCausallyCompleteMassGap Δ) :
++    hk.hasCollarMassGap Δ := by
++  obtain ⟨hΔ, C, hC, hb⟩ := h
++  refine ⟨hΔ, C, hC, fun g O V a b r hr hc => ?_⟩
++  have hu := MinkowskiFrame.frameTime_unit g
++  have h0 := hc 0 (by simpa using hr)
++  have hloc : poincareActOnRegion g V ⊆ causalComplement (poincareActOnRegion g O) := by
++    intro y hy
++    apply h0
++    exact ⟨y, hy, by simp⟩
++  exact hb _ _ a b hloc r hr (MinkowskiFrame.completed_pairs_of_collar hu hr hc)
++
++/-- The uncompleted predicate implies the time-collar predicate at the same `Δ` and `C`. -/
++theorem HKTheory.hasCollarMassGap_of_hasMassGap
++    (hk : HKTheory) {Δ : ℝ} (h : hk.hasMassGap Δ) :
++    hk.hasCollarMassGap Δ :=
++  hk.hasCollarMassGap_of_hasCausallyCompleteMassGap
++    (hk.hasCausallyCompleteMassGap_of_hasMassGap h)
++
+ #check @HKTheory.hasMassGap
+ #check @HKTheory.hasCausallyCompleteMassGap
+ #check @HKTheory.hasCausallyCompleteMassGap_of_hasMassGap
+ #check @HKTheory.hasCausallyCompleteMassGap_apply_of_causallyComplete
++#check @HKTheory.hasCollarMassGap
++#check @HKTheory.hasCollarMassGap_of_hasCausallyCompleteMassGap
++#check @HKTheory.hasCollarMassGap_of_hasMassGap
+ #check @causalCompletion
+ #check @subset_causalCompletion
+ #check @causalCompletion_idempotent
+@@ -1067,8 +1240,8 @@
+        (requires Kallen-Lehmann or Combes-Thomas) as an explicit output tuple.
+        The substantive constructive-QFT-to-AQFT machinery is deferred. -/
+     (hk : HKTheory.{u, u})
+-    (h_gap : ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ) :
+-    ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ :=
++    (h_gap : ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasCollarMassGap Δ) :
++    ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasCollarMassGap Δ :=
+   ⟨hk, h_gap⟩
+   -- SORRY STATUS: conditional form — HK theory + gap transfer are hypotheses.
+   --   REFERENCE: Haag, Local Quantum Physics, Ch. III.4, Ch. V;
+@@ -1183,7 +1356,7 @@
+     Given a Wightman theory `qft : WightmanTheory FI H`, the property asserts
+     the existence of a Haag-Kastler local-algebra net `hk : HKTheory.{u, u}`
+     such that every Wightman mass gap `Δ` of `qft` transfers to a
+-    Haag-Kastler mass gap of `hk`.
++    time-collar mass gap (`HKTheory.hasCollarMassGap`) of `hk`.
+ 
+     **Why a named def.** Pre-iter-13, the conclusion of
+     `wightman_to_haagKastler_unconditional` was a bare two-binder existential
+@@ -1192,7 +1365,9 @@
+     `BorchersWightmanHKNetProperty`, mirroring the iter-6 / iter-7 / iter-11 /
+     iter-12 structural-typing patterns. The named property is logically
+     equivalent to the previous existential — but structurally typed via the
+-    named `def`. Path β projection theorems (extract `hk`, extract gap
++    named `def`. The 2026-11 retarget then replaced `hk.hasMassGap` by the weaker
++    `hk.hasCollarMassGap`, here and in the axiom.
++    Path β projection theorems (extract `hk`, extract gap
+     transfer for a specific `Δ`, extract HKTheory fields such as `locality`,
+     `poincareAction`, `vacuum`) become a stable surface for downstream
+     consumers and survive any eventual axiom retirement (when Mathlib /
+@@ -1207,19 +1382,23 @@
+     {FI : Type*} [Fintype FI] [DecidableEq FI]
+     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+     (qft : WightmanTheory FI H) : Prop :=
+-  ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ
++  ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasCollarMassGap Δ
+ 
+ /-- **Mathlib-debt axiom (session 250):** The Borchers construction preserves
+     the mass gap — any Wightman mass gap `Δ > 0` transfers to an AQFT
+-    mass gap (exponential clustering) for the constructed net.
++    time-collar mass gap (`HKTheory.hasCollarMassGap`) for the constructed net.
+ 
+     **Mathematical content.** The Wightman mass gap is a spectral-gap
+     condition on the Hamiltonian: `σ(H) ⊆ {0} ∪ [Δ, ∞)`. In the
+     Haag-Kastler framework the same condition manifests as exponential
+     clustering of truncated correlations:
+-      `|ω(A B) - ω(A) ω(B)| ≤ C ‖A‖ ‖B‖ exp(-Δ d)`
+-    for spacelike-separated regions at distance `d`. The transfer is
+-    via:
++      `|ω(A B) - ω(A) ω(B)| ≤ C ‖A‖ ‖B‖ exp(-Δ r)`
++    for regions that stay spacelike under every time translation with
++    `|t| < r`, along the time axis of any Poincare frame. Through locality
++    the collar implies the commutation hypothesis of Fredenhagen's cluster
++    theorem; pairwise Lorentz distance alone does not supply it (see the note
++    on `HKTheory.hasMassGap`).
++    The transfer is via:
+ 
+     * The Kallen-Lehmann spectral representation: two-point functions
+       admit an integral decomposition `∫ ρ(m²) Δ_F(m²)` over mass shells.
+@@ -1247,7 +1426,7 @@
+ axiom borchers_wightman_hk_gap_transfer {FI : Type*} [Fintype FI] [DecidableEq FI]
+     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+     (qft : WightmanTheory FI H) :
+-    ∀ Δ : ℝ, qft.hasMassGap Δ → (borchers_wightman_hk_net qft).hasMassGap Δ
++    ∀ Δ : ℝ, qft.hasMassGap Δ → (borchers_wightman_hk_net qft).hasCollarMassGap Δ
+ 
+ /-- **Borchers Wightman→Haag-Kastler property witness — composed from the
+     Mathlib-debt axiom pair** (session 346 Stream D iter 13).
+@@ -1286,7 +1465,7 @@
+ /-- **UNCONDITIONAL Wightman-to-Haag-Kastler.**
+ 
+     For any Wightman QFT `qft`, there exists a Haag-Kastler theory `hk` such
+-    that every Wightman mass gap of `qft` is a Haag-Kastler mass gap of
++    that every Wightman mass gap of `qft` is a time-collar mass gap of
+     `hk`; no HK theory is supplied as input. Its axiom closure is
+     `borchers_wightman_hk_net` and `borchers_wightman_hk_gap_transfer`
+     (plus Lean's core axioms). The statement does not mention `qft`'s
+@@ -1309,7 +1488,7 @@
+     * `borchers_wightman_hk_net qft : HKTheory.{u, u}` supplies the
+       construction (data);
+     * `borchers_wightman_hk_gap_transfer qft : ∀ Δ, qft.hasMassGap Δ →
+-      (borchers_wightman_hk_net qft).hasMassGap Δ` supplies the
++      (borchers_wightman_hk_net qft).hasCollarMassGap Δ` supplies the
+       mass-gap-preservation property.
+ 
+     This is structurally NOT naked axiom dispatch: the proof projects via
+@@ -1327,7 +1506,7 @@
+ theorem wightman_to_haagKastler_unconditional {FI : Type*} [Fintype FI] [DecidableEq FI]
+     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+     (qft : WightmanTheory FI H) :
+-    ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ := by
++    ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasCollarMassGap Δ := by
+   -- Extract the named property witness, then destructure into the
+   -- existential. This is structurally NOT naked axiom dispatch — the
+   -- first tactic is `obtain`, not `exact some_axiom`. The named property
+@@ -1365,25 +1544,25 @@
+   h.choose
+ 
+ /-- **Path β: gap-transfer property of the extracted net.** For every
+-    Wightman mass gap `Δ` of `qft`, the extracted Haag-Kastler net
+-    inherits the same mass gap. -/
++    Wightman mass gap `Δ` of `qft`, the extracted Haag-Kastler net has the
++    time-collar mass gap at the same `Δ`. -/
+ theorem BorchersWightmanHKNetProperty.gap_transfer
+     {FI : Type*} [Fintype FI] [DecidableEq FI]
+     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+     {qft : WightmanTheory FI H}
+     (h : BorchersWightmanHKNetProperty qft) :
+-    ∀ Δ : ℝ, qft.hasMassGap Δ → h.hk.hasMassGap Δ :=
++    ∀ Δ : ℝ, qft.hasMassGap Δ → h.hk.hasCollarMassGap Δ :=
+   h.choose_spec
+ 
+ /-- **Path β: gap-transfer specialised to a single mass gap value.**
+     Given a Wightman mass gap `Δ`, the extracted Haag-Kastler net has
+-    mass gap `Δ`. Pure projection of `gap_transfer`. -/
+-theorem BorchersWightmanHKNetProperty.hk_hasMassGap
++    time-collar mass gap `Δ`. Pure projection of `gap_transfer`. -/
++theorem BorchersWightmanHKNetProperty.hk_hasCollarMassGap
+     {FI : Type*} [Fintype FI] [DecidableEq FI]
+     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+     {qft : WightmanTheory FI H}
+     (h : BorchersWightmanHKNetProperty qft) (Δ : ℝ) (hΔ : qft.hasMassGap Δ) :
+-    h.hk.hasMassGap Δ :=
++    h.hk.hasCollarMassGap Δ :=
+   h.gap_transfer Δ hΔ
+ 
+ /-- **Path β: extract the local algebra net** from the extracted
+@@ -1464,30 +1643,30 @@
+       h.hk.vacuum (h.hk.poincareAction g a) = h.hk.vacuum a :=
+   h.hk.vacuum_invariant
+ 
+-/-- **Path β: at least one mass gap exists if the Wightman theory has a
+-    mass gap.** Existential variant: if `qft` exhibits any mass gap
+-    `Δ > 0`, then so does the extracted Haag-Kastler net. -/
+-theorem BorchersWightmanHKNetProperty.exists_hk_hasMassGap_of_qft
++/-- **Path β: at least one time-collar mass gap exists if the Wightman theory
++    has a mass gap.** Existential variant: if `qft` exhibits any mass gap
++    `Δ > 0`, then the extracted Haag-Kastler net has a time-collar mass gap. -/
++theorem BorchersWightmanHKNetProperty.exists_hk_hasCollarMassGap_of_qft
+     {FI : Type*} [Fintype FI] [DecidableEq FI]
+     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+     {qft : WightmanTheory FI H}
+     (h : BorchersWightmanHKNetProperty qft)
+     (hgap : ∃ Δ : ℝ, qft.hasMassGap Δ) :
+-    ∃ Δ : ℝ, h.hk.hasMassGap Δ := by
++    ∃ Δ : ℝ, h.hk.hasCollarMassGap Δ := by
+   obtain ⟨Δ, hΔ⟩ := hgap
+-  exact ⟨Δ, h.hk_hasMassGap Δ hΔ⟩
++  exact ⟨Δ, h.hk_hasCollarMassGap Δ hΔ⟩
+ 
+ /-- **Path β: equivalence between the named property and the bare
+     existential.** Records that `BorchersWightmanHKNetProperty qft` is
+     definitionally equal to the bare existential
+-    `∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ`.
++    `∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasCollarMassGap Δ`.
+     Useful for callers who want the unfolded form. -/
+ theorem BorchersWightmanHKNetProperty.iff_existential
+     {FI : Type*} [Fintype FI] [DecidableEq FI]
+     {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+     (qft : WightmanTheory FI H) :
+     BorchersWightmanHKNetProperty qft ↔
+-      ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ :=
++      ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasCollarMassGap Δ :=
+   Iff.rfl
+ 
+ /-! ### Exponential clustering and the Split Property
+@@ -1741,7 +1920,7 @@
+ Haag, Local Quantum Physics, Ch. V;
+ Eriksson, AQFT-Petz paper, Section 16.2. -/
+ theorem massGap_information_bridge
+-    (hk : HKTheory) (Δ : ℝ) (hΔ : hk.hasMassGap Δ) :
++    (hk : HKTheory) (Δ : ℝ) (hΔ : hk.hasCollarMassGap Δ) :
+     -- The mass gap Δ > 0 and there exists a recovery bound constant
+     ∃ (C : ℝ), 0 < C ∧
+       -- For all separations r > 0, the Petz recovery bound applies
+@@ -1769,7 +1948,7 @@
+ #check @borchersWightmanHKNetProperty
+ #check @BorchersWightmanHKNetProperty.hk
+ #check @BorchersWightmanHKNetProperty.gap_transfer
+-#check @BorchersWightmanHKNetProperty.hk_hasMassGap
++#check @BorchersWightmanHKNetProperty.hk_hasCollarMassGap
+ #check @BorchersWightmanHKNetProperty.localAlgebraNet
+ #check @BorchersWightmanHKNetProperty.locality
+ #check @BorchersWightmanHKNetProperty.poincareAction
+@@ -1777,7 +1956,7 @@
+ #check @BorchersWightmanHKNetProperty.vacuum_positive
+ #check @BorchersWightmanHKNetProperty.vacuum_normalized
+ #check @BorchersWightmanHKNetProperty.vacuum_invariant
+-#check @BorchersWightmanHKNetProperty.exists_hk_hasMassGap_of_qft
++#check @BorchersWightmanHKNetProperty.exists_hk_hasCollarMassGap_of_qft
+ #check @BorchersWightmanHKNetProperty.iff_existential
+ 
+ end PhysProof
+@@ -1821,6 +2000,16 @@
+ assert_no_sorry HKTheory.hasCausallyCompleteMassGap
+ assert_no_sorry HKTheory.hasCausallyCompleteMassGap_of_hasMassGap
+ assert_no_sorry HKTheory.hasCausallyCompleteMassGap_apply_of_causallyComplete
++assert_no_sorry MinkowskiFrame.frameTime
++assert_no_sorry MinkowskiFrame.directionTranslate
++assert_no_sorry MinkowskiFrame.lorentzInner_lorentzAction
++assert_no_sorry MinkowskiFrame.frameTime_unit
++assert_no_sorry MinkowskiFrame.square_add_direction
++assert_no_sorry MinkowskiFrame.sq_ge_of_collar
++assert_no_sorry MinkowskiFrame.completed_pairs_of_collar
++assert_no_sorry HKTheory.hasCollarMassGap
++assert_no_sorry HKTheory.hasCollarMassGap_of_hasCausallyCompleteMassGap
++assert_no_sorry HKTheory.hasCollarMassGap_of_hasMassGap
+ assert_no_sorry wightmanLocalAlgebraNet
+ assert_no_sorry vacuumFunctional
+ assert_no_sorry poincareRep_adjoint_eq_inv
+@@ -1842,7 +2031,7 @@
+ assert_no_sorry borchersWightmanHKNetProperty
+ assert_no_sorry BorchersWightmanHKNetProperty.hk
+ assert_no_sorry BorchersWightmanHKNetProperty.gap_transfer
+-assert_no_sorry BorchersWightmanHKNetProperty.hk_hasMassGap
++assert_no_sorry BorchersWightmanHKNetProperty.hk_hasCollarMassGap
+ assert_no_sorry BorchersWightmanHKNetProperty.localAlgebraNet
+ assert_no_sorry BorchersWightmanHKNetProperty.locality
+ assert_no_sorry BorchersWightmanHKNetProperty.poincareAction
+@@ -1850,7 +2039,13 @@
+ assert_no_sorry BorchersWightmanHKNetProperty.vacuum_positive
+ assert_no_sorry BorchersWightmanHKNetProperty.vacuum_normalized
+ assert_no_sorry BorchersWightmanHKNetProperty.vacuum_invariant
+-assert_no_sorry BorchersWightmanHKNetProperty.exists_hk_hasMassGap_of_qft
++assert_no_sorry BorchersWightmanHKNetProperty.exists_hk_hasCollarMassGap_of_qft
+ assert_no_sorry BorchersWightmanHKNetProperty.iff_existential
++assert_pure_kernel MinkowskiFrame.frameTime_unit
++assert_pure_kernel MinkowskiFrame.sq_ge_of_collar
++assert_pure_kernel MinkowskiFrame.completed_pairs_of_collar
++assert_pure_kernel HKTheory.hasCollarMassGap
++assert_pure_kernel HKTheory.hasCollarMassGap_of_hasCausallyCompleteMassGap
++assert_pure_kernel HKTheory.hasCollarMassGap_of_hasMassGap
+ end PhysProof
+ -- ============================================================

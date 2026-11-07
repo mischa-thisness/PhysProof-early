@@ -1,0 +1,163 @@
+pin: types are the same Expr = true; compiled is a theorem = true
+collectAxioms PhysProof.DensityRoute.free_scalar_not_hasMassGap = [propext, Classical.choice, Quot.sound]
+closure: 82891 constants, 3276 under PhysProof
+in closure PhysProof.DensityRoute.regularizedCoefficient_transmutation = true
+in closure PhysProof.DensityRoute.gaussian_decay_of_cylinder = true
+in closure PhysProof.DensityRoute.closedBall_integral_eq_zero_of_gaussian_decay = true
+in closure PhysProof.DensityRoute.eq_zero_of_exp_moments = true
+in closure PhysProof.DensityRoute.eq_zero_of_local = true
+in closure PhysProof.DensityRoute.oneParticleTubeDensity = true
+in closure PhysProof.DensityProbe.not_hasMassGap_of_oneParticleTubeDensity = true
+in closure PhysProof.FreeScalarLocalRealKleinGordon.finite_tube_closure_criterion = true
+in closure PhysProof.HKTheory.hasMassGap = true
+in closure PhysProof.FreeScalarVacuumAlgebraNet.theory = true
+sorryAx in closure = false
+modules touched by the closure: 110
+[PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction,
+ PhysProof.Analysis.SpectralTheory.DirectSumBorelCalculus,
+ PhysProof.Physics.QFT.FreeField.FreeScalarVacuumAlgebraNet,
+ PhysProof.Physics.QFT.FreeField.PauliJordanConeWeight,
+ PhysProof.Analysis.ComplexAnalysis.RealCenteredBallGluing,
+ PhysProof.Physics.QFT.Axioms.WightmanAxioms,
+ PhysProof.Analysis.UnboundedOperator.StonesTheorem,
+ PhysProof.Physics.QFT.FreeField.FockSpace,
+ PhysProof.Physics.QFT.FreeField.PauliJordanLocalizedEnergy,
+ PhysProof.Analysis.SpectralTheory.PVMBridge,
+ PhysProof.Analysis.UnboundedOperator.Closure,
+ PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering,
+ PhysProof.Physics.QFT.FreeField.ScalarField,
+ PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDecay,
+ PhysProof.Physics.QFT.FreeField.PauliJordanFinitePropagation,
+ PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup,
+ PhysProof.Physics.QFT.FreeField.PauliJordanInitialData,
+ PhysProof.Physics.QFT.FreeField.PauliJordanLocalEnergy,
+ PhysProof.Physics.QFT.FreeField.FreeScalarCompactSmearingApproximation,
+ PhysProof.Physics.QFT.FreeField.FreeScalarEuclideanDecay,
+ PhysProof.Physics.QFT.FreeField.FreeScalarLocalityNeighborhood,
+ DensityLeafExpMoments,
+ DensityLeafDecay,
+ PhysProof.Analysis.UnboundedOperator.BorelPVM,
+ PhysProof.Physics.QFT.Axioms.HaagKastler,
+ PhysProof.Physics.QFT.FreeField.MassShellLorentz,
+ PhysProof.Physics.QFT.Axioms.PoincareGroup,
+ PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension,
+ DensityLeafLerch,
+ PhysProof.Physics.QFT.FreeField.FockStrongContinuity,
+ PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering,
+ PhysProof.Physics.QFT.FreeField.FreeScalarFutureTubeCorrelation,
+ PhysProof.Analysis.SpectralTheory.DirectSumBorelPVM,
+ PhysProof.Analysis.UnboundedOperator.BorelPVMInvariantSubspace,
+ PhysProof.Mathlib.HilbertTensorProduct,
+ PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2,
+ PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeGeometry,
+ PhysProof.Physics.QFT.FreeField.MassShellConjugation,
+ PhysProof.Physics.QFT.FreeField.PoincareActionLaw,
+ PhysProof.Physics.QFT.FreeField.PauliJordanTimeEvolution,
+ PhysProof.Foundations.Convention,
+ PhysProof.Physics.QFT.FreeField.FreeScalarLocalityBoundaryMatching,
+ PhysProof.Analysis.UnboundedOperator.Adjoint,
+ PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension,
+ PhysProof.Physics.QFT.FreeField.FockAntiunitaryPoincare,
+ PhysProof.Mathlib.ULiftInnerProduct,
+ PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation,
+ PhysProof.Physics.QFT.FreeField.SegalFieldLocalSeries,
+ PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization,
+ PhysProof.Analysis.Distribution.GraphRestrictionDensity,
+ PhysProof.Physics.QFT.FreeField.PauliJordanCausalSupport,
+ PhysProof.Analysis.UnboundedOperator.SpectralTheorem,
+ PhysProof.Physics.QFT.FreeField.SegalFieldLocalAlgebras,
+ PhysProof.Physics.QFT.FreeField.PoincareFourierAction,
+ PhysProof.Analysis.UnboundedOperator.Basic,
+ PhysProof.Physics.QFT.FreeField.SegalFieldBounds,
+ PhysProof.Physics.QFT.FreeField.FreeScalarTubeBoundaryGluing,
+ PhysProof.Physics.QFT.FreeField.PauliJordan,
+ PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap,
+ PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2,
+ PhysProof.Physics.QFT.FreeField.FockAntiunitaryTranslations,
+ DensityReduction,
+ PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum,
+ PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint,
+ PhysProof.Physics.QFT.FreeField.FockCyclicity,
+ PhysProof.Mathlib.IteratedTensor,
+ PhysProof.Physics.QFT.FreeField.PauliJordanTimeSlicing,
+ DensityLeafPieces,
+ PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure,
+ PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner,
+ PhysProof.Analysis.Distribution.SchwartzSpace,
+ PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction,
+ DensitySkeleton,
+ PhysProof.Analysis.SpectralTheory.BoundedTransformLift,
+ PhysProof.Physics.QFT.FreeField.FreeScalarVacuumSpectralProjection,
+ PhysProof.Analysis.UnboundedOperator.Spectrum,
+ PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation,
+ PhysProof.Analysis.UnboundedOperator.SpectralMeasure,
+ PhysProof.Physics.QFT.FreeField.FockSecondQuantization,
+ PhysProof.Physics.QFT.FreeField.FreeScalarMassiveJointSupport,
+ PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer,
+ PhysProof.Physics.QFT.FreeField.FreeScalarLocalityFourierExtension,
+ DensityDefs,
+ PhysProof.Physics.QFT.FreeField.FreeScalarLocalRealKleinGordon,
+ PhysProof.Analysis.Distribution.SchwartzCutoffApproximation,
+ PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution,
+ PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation,
+ PhysProof.Physics.QFT.FreeField.SegalSmearingStrongContinuity,
+ PhysProof.Analysis.SpectralTheory.BorelPVM4SubspaceInvariance,
+ PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance,
+ PhysProof.Analysis.UnboundedOperator.AnalyticVector,
+ PhysProof.Analysis.SpectralTheory.BorelPVM4FunctionalCalculus,
+ PhysProof.Physics.QFT.FreeField.FreeScalarLocalityAmbientExtension,
+ PhysProof.Physics.QFT.FreeField.FreeScalarSeparatedCovarianceNonzero,
+ PhysProof.Analysis.SpectralTheory.BorelPVMIsometricCompression,
+ DensityEndToEnd,
+ PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration,
+ PhysProof.Physics.QFT.FreeField.SymmetricL2Realization,
+ PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction,
+ PhysProof.Physics.QFT.Axioms.MinkowskiCausal,
+ DensityLeafTransmutation,
+ PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded,
+ PhysProof.Analysis.SpectralTheory.SpectralUniqueness,
+ PhysProof.Physics.QFT.FreeField.FreeScalarCompactLocalMode,
+ PhysProof.Physics.QFT.FreeField.MassShellSpectrum,
+ PhysProof.Analysis.UnboundedOperator.MeasurableMapPVMOnL2,
+ PhysProof.Mathlib.SymMapDescent,
+ PhysProof.Analysis.ComplexAnalysis.RealAxisGluing,
+ PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation,
+ PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus]
+import closure: 11255 modules, 153 under PhysProof
+'PhysProof.DensityAudit.free_scalar_not_hasMassGap_pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityAudit.oneParticleTubeDensity_unfolds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityAudit.onePoint_hasMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityAudit.hasMassGap_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityAudit.tube_closure_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityAudit.tube_closure_discriminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhysProof.HKTheory.hasMassGap : PhysProof.HKTheory → ℝ → Prop
+def PhysProof.HKTheory.hasMassGap.{u_1, u_2} : PhysProof.HKTheory → ℝ → Prop :=
+fun hk Δ =>
+  0 < Δ ∧
+    ∃ C,
+      0 < C ∧
+        ∀ (O₁ O₂ : Set PhysProof.MinkowskiSpace) (a₁ : hk.net.algebra O₁) (a₂ : hk.net.algebra O₂),
+          O₂ ⊆ PhysProof.causalComplement O₁ →
+            ∀ (d : ℝ),
+              0 < d →
+                (∀ x ∈ O₁, ∀ y ∈ O₂, PhysProof.lorentzInner (x - y) (x - y) ≥ d ^ 2) →
+                  ‖hk.vacuum ((hk.net.embed O₁) a₁ * (hk.net.embed O₂) a₂) -
+                        hk.vacuum ((hk.net.embed O₁) a₁) * hk.vacuum ((hk.net.embed O₂) a₂)‖ ≤
+                    C * ‖(hk.net.embed O₁) a₁‖ * ‖(hk.net.embed O₂) a₂‖ * Real.exp (-Δ * d)
+def PhysProof.DensityProbe.OneParticleTubeDensity : (m : ℝ) → 0 < m → Prop :=
+fun m hm =>
+  ∀ (n : ℕ),
+    PhysProof.DensityProbe.shellVectors m hm PhysProof.FreeScalarSeparatedCovarianceNonzero.separatedBox ⊆
+      closure (PhysProof.DensityProbe.shellVectors m hm (PhysProof.FreeScalarFiniteTubeGeometry.tubeSequence n))
+def PhysProof.DensityProbe.shellVectors : (m : ℝ) →
+  (hm : 0 < m) → Set PhysProof.MinkowskiSpace → Set (PhysProof.OneParticleSpace m hm) :=
+fun m hm O => PhysProof.FreeScalarLocalAlgebras.localizedOneParticle m hm (WithLp.ofLp ⁻¹' O)
+def PhysProof.FreeScalarLocalAlgebras.localizedOneParticle : (m : ℝ) →
+  (hm : 0 < m) → Set PhysProof.PauliJordan.Position → Set (PhysProof.OneParticleSpace m hm) :=
+fun m hm O => {v | ∃ f, Function.support ⇑f ⊆ O ∧ v = PhysProof.massShellRestriction m hm f}
+def PhysProof.FreeScalarFiniteTubeGeometry.tubeSequence : ℕ → Set PhysProof.MinkowskiSpace :=
+fun n => PhysProof.FreeScalarFiniteTubeGeometry.tube (↑n + 8)
+def PhysProof.FreeScalarFiniteTubeGeometry.tube : ℝ → Set PhysProof.MinkowskiSpace :=
+fun T => {q | |q 0| < T ∧ |q 1 - (T + 16)| < 1 / 4 ∧ |q 2| < 1 / 4 ∧ |q 3| < 1 / 4}
+def PhysProof.FreeScalarSeparatedCovarianceNonzero.separatedBox : Set PhysProof.MinkowskiSpace :=
+{x | ∀ (i : Fin 4), |x i - PhysProof.FreeScalarSeparatedCovarianceNonzero.separatedCenter i| < 3 / 2}

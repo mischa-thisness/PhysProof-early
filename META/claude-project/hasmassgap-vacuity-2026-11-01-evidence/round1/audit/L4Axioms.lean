@@ -1,0 +1,33 @@
+import PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer
+open PhysProof
+-- nodes the trust report ties to the Borchers axiom
+#print axioms PhysProof.causalComplement
+#print axioms PhysProof.DoubleCone
+#print axioms PhysProof.GNS_Hilbert
+#print axioms PhysProof.HKTheory
+#print axioms PhysProof.HKTheory.hasMassGap
+#print axioms PhysProof.HKTheory.hasCausallyCompleteMassGap
+#print axioms PhysProof.wightman_to_haagKastler
+-- the 25, axiom closures
+#print axioms PhysProof.borchers_wightman_hk_net
+#print axioms PhysProof.borchers_wightman_hk_gap_transfer
+#print axioms PhysProof.BorchersWightmanHKNetProperty
+#print axioms PhysProof.borchersWightmanHKNetProperty
+#print axioms PhysProof.wightman_to_haagKastler_unconditional
+#print axioms PhysProof.BorchersWightmanHKNetProperty.hk
+#print axioms PhysProof.BorchersWightmanHKNetProperty.gap_transfer
+#print axioms PhysProof.BorchersWightmanHKNetProperty.hk_hasMassGap
+#print axioms PhysProof.BorchersWightmanHKNetProperty.localAlgebraNet
+#print axioms PhysProof.BorchersWightmanHKNetProperty.locality
+#print axioms PhysProof.BorchersWightmanHKNetProperty.poincareAction
+#print axioms PhysProof.BorchersWightmanHKNetProperty.vacuum
+#print axioms PhysProof.BorchersWightmanHKNetProperty.vacuum_positive
+#print axioms PhysProof.BorchersWightmanHKNetProperty.vacuum_normalized
+#print axioms PhysProof.BorchersWightmanHKNetProperty.vacuum_invariant
+#print axioms PhysProof.BorchersWightmanHKNetProperty.exists_hk_hasMassGap_of_qft
+#print axioms PhysProof.BorchersWightmanHKNetProperty.iff_existential
+#print axioms PhysProof.massGap_information_bridge
+#print axioms PhysProof.HKTheory.hasCausallyCompleteMassGap_of_hasMassGap
+#print axioms PhysProof.HKTheory.hasCausallyCompleteMassGap_apply_of_causallyComplete
+#print axioms PhysProof.FreeScalarUniformCovarianceTransfer.hasMassGap_of_bounded_estimate
+#print axioms PhysProof.FreeScalarUniformCovarianceTransfer.hasCausallyCompleteMassGap_of_bounded_estimate

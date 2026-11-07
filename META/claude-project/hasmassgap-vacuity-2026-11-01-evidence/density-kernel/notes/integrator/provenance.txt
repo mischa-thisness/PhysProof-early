@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/mischa/projects/PhysProof-scratch/hasmassgap-recon/root/scratchpad/probes/round2/density/provenance_check.py", line 7, in <module>
+    mods = [l.strip() for l in open(f"{D}/notes/integrator/phys-import-closure.txt") if l.strip()]
+                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/mischa/projects/PhysProof-scratch/hasmassgap-recon/root/scratchpad/probes/round2/density/notes/integrator/phys-import-closure.txt'

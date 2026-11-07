@@ -1,0 +1,27 @@
+== Lean family, closed-form d^2 vs full-cone DE
+R=1 c=1.25 r0=0.05                         d2_DE=0.0909 d=0.301496 r_brute=0.050000 r_closed=0.050000 ratio=0.165840
+    Lean bound r0(4R(c-1)+r0)=0.0525  mutant bound r0(4Rc+r0)=0.2525  closed d2=0.0909
+R=1 c=1.25 r0=0.01                         d2_DE=0.018036 d=0.134298 r_brute=0.010000 r_closed=0.010000 ratio=0.074461
+    Lean bound r0(4R(c-1)+r0)=0.0101  mutant bound r0(4Rc+r0)=0.0501  closed d2=0.018036
+R=1 c=1.25 r0=1.0                          d2_DE=2.25 d=1.500000 r_brute=1.000000 r_closed=1.000000 ratio=0.666667
+    Lean bound r0(4R(c-1)+r0)=2  mutant bound r0(4Rc+r0)=6  closed d2=2.25
+R=1 c=2.0 r0=0.1                           d2_DE=0.6075 d=0.779423 r_brute=0.100000 r_closed=0.100000 ratio=0.128300
+    Lean bound r0(4R(c-1)+r0)=0.41  mutant bound r0(4Rc+r0)=0.81  closed d2=0.6075
+R=1.5 c=2.0 r0=0.1                         d2_DE=0.9075 d=0.952628 r_brute=0.100000 r_closed=0.100000 ratio=0.104973
+    Lean bound r0(4R(c-1)+r0)=0.61  mutant bound r0(4Rc+r0)=1.21  closed d2=0.9075
+== colleague's 'bounded rapidity and radius' rows: symmetric family at the box corner
+theta=0.1 R/d=1 (reported 0.9975)          d2_DE=1 d=1.000000 r_brute=0.997499 r_closed=0.997499 ratio=0.997499
+theta=1 R/d=1 (reported 0.7457)            d2_DE=1 d=1.000000 r_brute=0.744748 r_closed=0.744748 ratio=0.744748
+theta=3 R/d=1 (reported 0.1349)            d2_DE=1 d=1.000000 r_brute=0.127974 r_closed=0.127974 ratio=0.127974
+theta=1 R/d=10 (reported 0.1137)           d2_DE=1 d=1.000000 r_brute=0.103580 r_closed=0.103580 ratio=0.103580
+theta=3 R/d=10 (reported 0.025006)         d2_DE=1 d=1.000000 r_brute=0.012970 r_closed=0.012970 ratio=0.012970
+theta=3 R/d=0.1 (reported 0.731196)        d2_DE=1 d=1.000000 r_brute=0.729518 r_closed=0.729518 ratio=0.729518
+theta=1 R/d=0.1 (reported 0.974581)        d2_DE=1 d=1.000000 r_brute=0.974475 r_closed=0.974475 ratio=0.974475
+== in-plane displacement control: tilted but ratio should be 1
+inplane R=1 c=1.25 r0=0.05                 d2_DE=0.0025 d=0.050000 r_brute=0.050000 r_closed=0.050000 ratio=1.000000
+inplane R=1 c=2.0 r0=0.1                   d2_DE=0.01 d=0.100000 r_brute=0.100000 r_closed=0.100000 ratio=1.000000
+inplane R=1 c=14.0 r0=2.0                  d2_DE=4 d=2.000000 r_brute=2.000000 r_closed=2.000000 ratio=1.000000
+== same-tilt (parallel) control
+parallel R=1 c=1.25 r0=0.05                d2_DE=0.3025 d=0.550000 r_brute=0.550000 r_closed=0.550000 ratio=1.000000
+parallel R=1 c=2.0 r0=0.1                  d2_DE=4.41 d=2.100000 r_brute=2.100000 r_closed=2.100000 ratio=1.000000
+done

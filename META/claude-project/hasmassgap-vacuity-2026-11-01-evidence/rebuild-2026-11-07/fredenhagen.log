@@ -1,0 +1,142 @@
+=== FredenhagenCore
+'PhysProof.FredenhagenCore.weight_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenCore.substrip_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenCore.collar_decay_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenCore.collar_decay_geom_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenCore.collar_decay_geom_needs_analyticity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+=== Fredenhagen
+'PhysProof.Fredenhagen.vector_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Fredenhagen.fredenhagen_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Fredenhagen.fredenhagen_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Fredenhagen.fredenhagen_1985' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Fredenhagen.fredenhagen_1985_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Fredenhagen.covariance_eq_zero_of_forall_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Fredenhagen.fredenhagen_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Fredenhagen.sqrt_mul_le_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== FredenhagenOperator
+'PhysProof.FredenhagenOperator.mem_ker_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenOperator.support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenOperator.zero_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenOperator.gappedVacuum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenOperator.group_generator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenOperator.fredenhagen_1985_verbatim' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== FredenhagenBounded
+'PhysProof.FredenhagenBounded.differentiable_bandCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenBounded.match_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenBounded.bounded_generator_forces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== FredenhagenControls
+'PhysProof.FredenhagenControls.twoLevel_gappedVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.not_gappedVacuum_mass_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.not_gappedVacuum_wrong_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.commutation_load_bearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.twoLevel_premises_force_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.number_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.number_nonscalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.nondegeneracy_load_bearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== FredenhagenFreeNet
+'PhysProof.FredenhagenFreeNet.free_gappedVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenFreeNet.commutesOnCollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenFreeNet.free_net_fredenhagen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenFreeNet.free_net_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== L3_Rate
+L3_Rate.lean:476:16: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+L3_Rate.lean:479:17: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+L3_Rate.lean:485:6: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+L3_Rate.lean:488:6: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+'PhysProof.Lens3.one_particle_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens3.no_fast_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens3.overlap_eq_fourierInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens3.rapidity_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens3.not_hasCollarMassGap_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens3.not_hasCollarMassGap_above_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens3.hasCollarMassGap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens3.hasCausallyCompleteMassGap_rate_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Lens3.hasMassGap_rate_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== FredenhagenSharp
+'PhysProof.FredenhagenSharp.collar_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenSharp.free_not_gappedVacuum_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenSharp.support_load_bearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenSharp.free_gappedVacuum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== FredenhagenNet
+'PhysProof.FredenhagenNet.commute_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenNet.GappedRepresentation.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenNet.GappedRepresentation.covariance_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenNet.freeRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenNet.two_no_gappedRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenNet.free_energy_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenNet.twoLevel_energy_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== FredenhagenFinal
+'PhysProof.FredenhagenCore.collar_decay_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenCore.collar_decay_geom_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenCore.collar_decay_geom_needs_analyticity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Fredenhagen.vector_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Fredenhagen.fredenhagen_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Fredenhagen.fredenhagen_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Fredenhagen.fredenhagen_1985' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Fredenhagen.fredenhagen_1985_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Fredenhagen.fredenhagen_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Fredenhagen.covariance_eq_zero_of_forall_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenOperator.mem_ker_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenOperator.gappedVacuum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenOperator.group_generator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenOperator.fredenhagen_1985_verbatim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenBounded.bounded_generator_forces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.twoLevel_gappedVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.not_gappedVacuum_mass_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.not_gappedVacuum_wrong_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.commutation_load_bearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.nondegeneracy_load_bearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.twoLevel_premises_force_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.number_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenControls.number_nonscalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenFreeNet.free_gappedVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenFreeNet.commutesOnCollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenFreeNet.free_net_fredenhagen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenFreeNet.free_net_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenSharp.free_not_gappedVacuum_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenSharp.support_load_bearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenSharp.free_gappedVacuum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenNet.GappedRepresentation.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenNet.GappedRepresentation.covariance_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenNet.freeRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenNet.two_no_gappedRepresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenNet.free_energy_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenNet.twoLevel_energy_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenFinal.freeHamiltonian_premises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenFinal.fredenhagen_1985_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenFinal.free_net_sharpens_legs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FredenhagenFinal.collar_decay_recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
