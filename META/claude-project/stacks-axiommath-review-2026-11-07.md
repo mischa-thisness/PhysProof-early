@@ -18,8 +18,8 @@ contact.
   `gemini/stacks-modeling-2026-11-07` at `ebca18b57`, 7 files, +2,241 lines. It already builds
   versions of several options below: a tag and tier attribute, two new linters, a hand-written
   `formalization.yaml`, and two ported StacksCore modules. Gemini reports that Mischa approved
-  these four directions in Gemini's own conversation. I have not seen his words, so I take that as
-  reported. §6 gives the content fixes I would apply before integrating it.
+  these four directions in Gemini's own conversation. No repository record of that approval exists
+  and I have not seen his words, so I take it as reported only. §6 gives the content fixes I would apply before integrating it.
 - **Integration review.** On Mischa's word at 04:23Z, a separate Claude thread ("Integrate and
   deploy today's seat work") is now the integrator and reviews both branches.
 
@@ -65,7 +65,8 @@ contact.
   `lake build`. The authors' fix landed about 24 hours later. Per its message, the kernel had
   rejected a duplicated auto-generated equation lemma. At least 11 tags marked formalized sit in
   modules that could not build at that commit.
-- **No CI, and the review process is untested.** There is no CI. formalization.yaml rates the review
+- **No CI, and the review process is untested.** There is no public CI configuration (no
+  `.github/workflows`); any private CI is unknown. formalization.yaml rates the review
   "self-assessed". At 02:35Z on 2026-11-07 no outside issue or PR had a maintainer response. The
   release was three days old, and 6 of those 11 items were under 24 hours old.
 - **Axiom's statuses are honest in places but not explained.** Axiom flags its own doubtful tags as
@@ -90,8 +91,8 @@ contact.
 1. **Fix the doc drift this review found**, and **extend PhysProof's existing prose-vs-Lean edge
    audit** (`edge-provenance-diff.py`) from module imports to declaration edges. Both are internal,
    small and within existing authority.
-2. **Integrate the Gemini branch only with the content fixes in §6.** Mischa approved its direction,
-   per Gemini. But its manifest fails the schema and claims human statement review that never
+2. **Integrate the Gemini branch only with the content fixes in §6.** Gemini's handoff says Mischa
+   approved its direction; no repository record of that approval exists. In any case, its manifest fails the schema and claims human statement review that never
    happened. Its "core" tier means kernel-pure, and untagged declarations default to it. Its file
    headers bear on the licence question, which is Mischa's alone.
 3. **Pilot the identity layer**: permanent PhysProof result IDs, each graded by how it relates to
@@ -197,8 +198,9 @@ reproduced from the shipped data, and I do not use it.
   with 0 comments and no assignee. No claim had been approved. Kim Morrison (`kim-em`) opened four
   PRs replacing bespoke Frontier proofs with existing Mathlib theorems.
 - **Public history.** Main has three commits, plus one on a PR branch. Development happened "in a
-  repository internal to Axiom Math". The completion figures were measured on a non-public
-  "release" branch, eight hours before the public commit they are labelled with existed.
+  repository internal to Axiom Math". INFERENCE: `completion.measured_at`
+  (2026-11-03T20:43:05Z, branch "release", which is not public) is about 8 hours earlier than
+  the author-set commit timestamp of `f8e70c5`, the commit the figures are labelled with.
 
 **Credit.**
 - Four named maintainers. formalization.yaml lists three reviewers and acknowledges de Jong.
@@ -263,9 +265,9 @@ Verdicts are for PhysProof against Stacks (INFERENCE).
 | **Status meaning** | Coverage of a source item, assigned by Axiom's pipeline, labelled, no reason codes. | Proof kinds from detectors (`.proof-kind-summary.json`): genuine 567, specified 21, axiom-discharged 62, vacuous 3, inhabitation-only 7, sorry-transitive 7, stale 158, open 8, permanent 32 (`.sorry-db`). The file itself calls these "legacy raw source-form" labels and "partially-unverified", not certification. 62 of the "genuine" depend on non-standard axioms, and the census-confirmed counts are null. | **Different.** A richer disclosure taxonomy, with its own stated limits. Nothing on fidelity to a source. |
 | **Axioms** | Standard three only, library-wide (Axiom's claim, consistent with the sample audit). | 101 declared project axioms (Levels L2–L5 of the axiom ledger: 23, 12, 65, 1; 3 unclassified at the default), 34 `native_decide` auxiliary axioms, `sorryAx`. 67,767 of 68,337 constants have only standard axioms. `assert_pure_kernel` is used on 17,374 lines in 940 files. | **Different.** Weaker as a blanket rule. Every exception is named and measured; selected ones are build-guarded. |
 | **Admissions** | Zero `sorry`. Undone work is labelled (partial, conditional, wrong) or excluded by scope. | 40 `sorry` tokens: 8 open and 32 permanent by design. The headline "done" (650) includes 21 specified and 62 axiom-discharged results. | **Different.** PhysProof counts its admissions in the total; Stacks labels its weak tags but keeps them out of its headline. |
-| **Review** | By tier and per declaration (`draft` or `reviewed`), not displayed. Core is about 1.2% of tagged declarations. "Self-assessed". | Integration review: SHA and evidence binding, build, detectors. All 365 Validation rows carry a seat review bound to file hashes, which goes stale when inputs change (`scripts/build-unified-validation.py`). No recorded human statement review. About 3,800 commits carry Claude trailers and 16 carry Codex trailers; Gemini and loop commits carry none. | **Mixed.** PhysProof is stronger on bound, expiring reviews for Validation rows and has no human review tier; Stacks has a small human tier. |
+| **Review** | By tier and per declaration (`draft` or `reviewed`), not displayed. Core is about 1.2% of tagged declarations. "Self-assessed". | Integration review: SHA and evidence binding, build, detectors. All 365 Validation rows carry a seat review bound to file hashes, which goes stale when inputs change (`scripts/build-unified-validation.py`). No recorded human statement review. 3,836 commits carry a Claude Co-Authored-By trailer. Gemini (336) and Codex (165, plus 16 Co-Authored-By) sign with an `Agent:` trailer. Loop close-out commits carry none. | **Mixed.** PhysProof is stronger on bound, expiring reviews for Validation rows and has no human review tier; Stacks has a small human tier. |
 | **History** | Three public commits; internal repository; internal ilean and ledger commits. | 8,903 commits, 1,003 journals, 461 create-only continuity records, exact-commit receipt procedure, all public on SourceHut. | **Stronger** on process transparency. |
-| **CI** | None. | `.build.yml` exists; SourceHut requires a paid account, so it does not run. | **Equal**: neither runs. |
+| **CI** | No public CI configuration (no `.github/workflows`); private CI unknown. | `.build.yml` exists; SourceHut rejected job submission on 2026-10-06 (paid account required); no hosted CI success is claimed. | **Equal**: neither shows a hosted CI run. |
 | **Self-description** | `formalization.yaml` v0.4. | None on main. Gemini's branch adds one that fails the schema (§6). | **Weaker.** |
 | **Dependency audit** | Lean and citation graphs both in the data; the overlap is never stated (41.6% by derivation). | `edge-provenance-diff.py` (2026-08-21): 622 of 835 hand-written edges (74.5%) have an import path at module level; 206 have none; 413 imports have no written edge. | **Equal or stronger**, already measured at a coarser grain. |
 | **Presentation** | Static, dated, commit-pinned (commit not displayed); per-tag page beside the source text. | Live Worker over KV; content-addressed atlas carrying `gitHead`; per-declaration axiom closure and detector marks; freshness gates. | **Different.** Richer and live, but not citable by commit. |
@@ -282,8 +284,10 @@ Verdicts are for PhysProof against Stacks (INFERENCE).
   - The Project instructions (`META/claude-project/PROJECT-INSTRUCTIONS.md:28`) say "47 checks";
     the Makefile has 49.
 - **Licence headers.** NOTICE.md records an open, Level 4 licence-header decision for 40 files.
-  About 300 tracked PhysProof Lean files now carry Apache or "All rights reserved" headers that
-  contradict the repo's CC0 dedication.
+  About 300 tracked PhysProof Lean files carry Apache or "All rights reserved" headers. About 200
+  are in-house boilerplate under the open Level 4 decision. About 100 are SPDX Apache-2.0 notices
+  on code adapted from OpenAI's math release, and 34 of those are listed in no NOTICE file (the
+  integrator review's count).
 - **No human statement review is recorded anywhere.**
 
 ---
@@ -304,8 +308,9 @@ Its report says the four targets built (2,801 jobs) and pass `assert_pure_kernel
 rebuild them. Its evidence folder holds `report.md` and `validation.json` only, with no raw build
 log or source-hash receipt. That makes it a reported targeted check, not a reproduced one, and
 nothing has been integrated or replayed. Gemini reports Mischa approved the four directions (tiers
-as metadata, tags and `formalization.yaml`, linters and the erratum pattern, the ports). The points
-below are about content, not whether to do it.
+as metadata, tags and `formalization.yaml`, linters and the erratum pattern, the ports). No
+repository record of that approval exists. The points below are about content, not whether to do
+it.
 
 Facts I checked that bear on integrating it:
 1. **The manifest fails the v0.4 schema.** It lacks three required properties, `project`,
@@ -314,10 +319,12 @@ Facts I checked that bear on integrating it:
    which no record in the tree supports.
 2. **"Core" means something different here.** `phys_tier core` is decided by kernel purity: only
    standard axioms, no `sorryAx`. Moreover, `classifyDeclTier` (`PhysTagAttribute.lean:196-201`)
-   classes every *untagged* declaration whose closure has only standard axioms as `core` by
-   default. So most of the library would read "Core" without anyone having looked at it. Stacks'
+   would class every *untagged* declaration whose closure has only standard axioms as `core` by
+   default, if called; `classifyDeclTier` has no call sites at `ebca18b57`. If it is ever wired in,
+   most of the library would read "Core" without anyone having looked at it. Stacks'
    Core means *human-reviewed*. Calling kernel-pure code "Core" invites the reading that it was
-   reviewed (INFERENCE). A4 below keeps these apart. Codex reached the same finding independently.
+   reviewed (INFERENCE). A4 below keeps these apart. Codex's handoff note (mail `f05541c6`) reached the same finding
+   independently.
 3. **`@[phys_tag]` uses Stacks' exact format** (four digits or capitals), so PhysProof IDs could be
    mistaken for Stacks tags.
 4. **The ported files carry a header** reading "Copyright (c) 2026 PhysProof Contributors. All
@@ -328,12 +335,13 @@ Facts I checked that bear on integrating it:
    12 Stacks source files the ports name, 10 are byte-identical at both commits.
    - The other two differ only by changes from the Lean v4.35 bump:
      `StacksCore/Algebra/Homology/ExactCouple.lean` (`α` becomes `α.asHom`) and
-     `StacksCore/CategoryTheory/Subobject/Limits.lean` (105 lines removed).
-   - The ports' headers should cite `f8e70c5` and say so.
-   - The "144 files / 646 tags" figures Codex mentions appear in neither the branch report, its
+     `StacksCore/CategoryTheory/Subobject/Limits.lean` (4 lines added, 101 removed).
+   - The ports' headers already cite `f8e70c5`; they should add that it failed to build.
+   - The "144 files / 646 tags" figures that Codex's handoff note (mail `f05541c6`) mentions appear in neither the branch report, its
      manifest nor `validation.json`, so I could not trace them.
 6. **The two ported modules have no stated PhysProof consumer** (INFERENCE from the branch report).
-   Mischa approved porting them, per Gemini. For later ports, B1 below argues for waiting until
+   Gemini reports that Mischa approved porting them; no repository record of that approval exists.
+   For later ports, B1 below argues for waiting until
    there is a consumer.
 
 **Criteria I would apply**, all for Mischa and the integrator:
@@ -523,7 +531,8 @@ surfaces for open work already exist: `/sorrys`, Good-First-Sorrys, the `/progre
 - **No overlap.** PhysProof has 0 `Mathlib.AlgebraicGeometry` imports. Its centre of mass is
   functional analysis, operator algebras, measure theory and matrices, and Stacks has none of these.
   The nearest topic, Čech cohomology, does not match: PhysProof's `CechSetCohomology.lean` is
-  set-level, over a graph of module imports.
+  set-level, over principal down-sets of an arbitrary directed graph (intended reading: module
+  imports).
 - **Toolchain skew.** Stacks main is on Lean v4.35.0 and Mathlib v4.35.0; PhysProof is on
   v4.36.0-rc2 with Mathlib `9d581dff`. The one real consumer (Weil) pins all three exactly. No
   Stacks revision for 4.36 exists.
@@ -575,7 +584,8 @@ surfaces for open work already exist: `/sorrys`, Good-First-Sorrys, the `/progre
 ### B4. As a source of formats and conventions. *Yes, cheap.*
 - `formalization.yaml` (A3), the two attribute templates (A1), the graded vocabulary (A2), the
   blueprint and reference-policy wording (A5, A10).
-- **Usable today, with no new code:** Mathlib's `@[wikidata QID]` (166 uses in PhysProof's Mathlib)
+- **Usable today, with no new code:** Mathlib's `@[wikidata QID]` (about 170 uses in PhysProof's Mathlib;
+  168 to 178 depending on the count's regex)
   and `@[dlmf REF]` (22 uses), on named physics results and special-function lemmas. Level 1.
 
 ### B5. As a publishing surface. *No.*
@@ -623,11 +633,13 @@ Each question takes yes or no unless it offers options. My recommendation is in 
    their repo copy? *Yes. They are your text.*
 4. **Extend `edge-provenance-diff.py` to declaration edges (A7)**, report-only? *Yes. Within the
    s837 rule; listed so you can see it.*
-5. **The Gemini branch.** Its direction is already approved, per Gemini. Integrate it as is (a),
+5. **The Gemini branch.** Gemini reports an approval of its direction; no repository record
+   exists, so this is still your decision. Integrate it as is (a),
    integrate it with §6's content fixes (b), or hold it until A1–A3 are designed (c)? *b.* The
    integrator thread reviews it; this is my recommendation to that review.
 6. **The licence-header question:** about 300 files have Apache or "All rights reserved" headers
-   under a CC0 repo. Do you want a proposal with options? *Yes. Level 4, so yours alone.*
+   under a CC0 repo. About 200 are in-house boilerplate; about 100 are SPDX notices on adapted
+   OpenAI math code, 34 of them missing from NOTICE files. Do you want a proposal with options? *Yes. Level 4, so yours alone.*
 7. **Start the ID pilot (A1 phases 0–1 with A2 grades)**, on a branch that is not mirrored? *Yes.*
 8. **Make IDs permanent and public** once you have seen the pilot? *Decide after the pilot.*
 9. **A generated, schema-checked `formalization.yaml` (A3)**, with `review.status` set to
@@ -726,7 +738,7 @@ first version was committed.
     - the fidelity sample;
     - the observed maintainer response;
     - the Weil consumer's exact pins;
-    - the Xena and de Jong context;
+    - the Xena context (Codex also cites de Jong's notice);
     - the Gemini manifest's schema failure.
   - **Codex adds** product and design detail: page structure, navigation (Library · Atlas ·
     Frontiers · Research journal · Contribute), the routing 404s on direct requests (Stacks issue
@@ -739,7 +751,8 @@ first version was committed.
 *Footer.* Worktree `.claude/worktrees/wonderful-pascal-435ef0`, branch
 `claude/wonderful-pascal-435ef0`, base `ef1273f89`. Registry claims
 `claude-stacks-review-2026-11-07` (this file) and `claude-stacks-review-evidence-2026-11-07` (the
-evidence folder). Not committed to main and not pushed, at the coordinator's instruction. Stacks
+evidence folder). Submitted for integration at the commit that adds this sentence (a fixup on `e0ca629a5`); the
+worker did not push. Stacks
 data snapshot `repo_commit f8e70c5`, generated 2026-11-04T10:03Z. Stacks repository read at main
 `5ed82d1`. PhysProof state read between 2026-11-07T01:46Z and 03:25Z. Method: seven research agents
 and a gap critic built the evidence notes. Five adversarial reviewers (facts, PhysProof grounding,

@@ -30,3 +30,12 @@ filed.
 The research claims are sourced in the evidence notes. Stacks build and axiom claims rest on
 Axiom's statements plus a 180-file token audit; nothing was rebuilt. The fidelity grades come
 from an AI agent. Landing this is the integrator's call; acting on the §9 decisions is Mischa's.
+
+## Fixup for the integrator review (plan M3, after 05:30Z)
+- The integrator thread's plan asked for 12 fixups at `e0ca629a5`. All are applied in the review
+  file, and two dispositions in `adversarial-review.md` are corrected.
+- **Base and head:** the fixup is one signed commit on top of `e0ca629a5`. The base is still
+  `ef1273f89`.
+- **Validation:** `gitleaks protect --staged` reported no leaks, and every relative link still
+  resolves. The change holds no Lean.
+- **Claims:** both were renewed before this commit and are resubmitted at the new head.

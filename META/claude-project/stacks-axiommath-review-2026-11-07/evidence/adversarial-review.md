@@ -57,7 +57,7 @@ Reviewer's summary: The draft has four blocker errors. A7 says PhysProof "has ne
 | physproof-17 | minor | §6 B2 | 23 is the number of directory entries: 19 *_fixture.lean files, 2 JSON companions, 1 synthetic-input directory and README.md. The evidence correctly says '23 entries'. | Accepted; applied. |
 | physproof-18 | minor | §4 Axioms | 17,374 command lines span 940 files once PhysProof.lean (159 lines) is included. PhysProof/ alone has 17,215 lines in 939 files. Any occurrence of the token gives 17,561 lines in 949 files. | Accepted; applied. |
 | physproof-19 | minor | §1 and §3 cross-references | There is no §6.2 (two occurrences); the target is §6 B2. | Accepted; applied. |
-| physproof-20 | minor | §4 Review | 3,837 of 8,903 commits have Claude trailers and 16 have Codex. 5,050 (57%) have none, including Gemini and automated loop commits. The trailers cannot support 'essentially all' by themselves. | Accepted; applied. |
+| physproof-20 | minor | §4 Review | 3,837 of 8,903 commits have Claude trailers and 16 have Codex. 5,050 (57%) have none, including Gemini and automated loop commits. The trailers cannot support 'essentially all' by themselves. | Accepted, but first applied wrongly: e0ca629a5 said Gemini and loop commits carry no trailer. Corrected in the integrator-requested fixup (plan M3 item 2). 3,836 commits carry a Claude Co-Authored-By trailer; Gemini (336) and Codex (165, plus 16 Co-Authored-By) sign with an `Agent:` trailer; loop close-out commits carry none. |
 | physproof-21 | minor | §5 A8 | No `@audit false-statement` tags exist in current PhysProof Lean (36 axiom-trace, 3 severity, 1 false-signature). | Accepted; applied. |
 | physproof-22 | minor | §6 B1 | The 8 h is 23 × a 'cold build ~20 min' figure from docs/QUICKSTART.md, written on 2026-04-24 when PhysProof had 218 Lean files. The project removed it on 2026-10-07 (63de06651, 'Avoid a fixed cold-build time estimate'). The draft never states the base. | Accepted; applied. |
 | physproof-23 | minor | §5 A1 | A project-wide attribute module that is imported at the root and applied across many files is L2 ('Refactor spanning more than one module'; 'ambiguous → higher'). | Accepted; applied. |
@@ -89,7 +89,7 @@ Reviewer's summary: There are three blockers. (1) §9 says a four-reviewer panel
 | honesty-14 | minor | §1 No CI bullet (l.49-51) | The bullet gives no ages. 6 of the 11 items were under 24 hours old, and the snapshot fell on a Friday evening in US time. The §9 caveat exists, but the §1 bullet is what readers take away. | Accepted; applied. |
 | honesty-15 | minor | §3 table, PR row (l.219) | The row presents a maintainer's own chore PR, whose review state is unknown, as a contradiction of the review policy. The evidence shows only that the policy is untested. | Accepted; applied. |
 | honesty-16 | minor | §2.4 (l.155-156), §2.5 (l.172), §2.7 (l.206) | Three small overstatements. The docstrings are one click away on GitHub. The affiliation of Kim Morrison is not sourced in any evidence note. About half of the 26 HN comments sit in a thread about the prose, and two of those defend the post. | Accepted; applied. |
-| honesty-17 | minor | §4 Review row (l.242) | Commit trailers undercount Codex and Gemini authorship, so using them as seat attribution misstates who did the work. | Accepted; applied. |
+| honesty-17 | minor | §4 Review row (l.242) | Commit trailers undercount Codex and Gemini authorship, so using them as seat attribution misstates who did the work. | Accepted, but first applied wrongly: e0ca629a5 said Gemini and loop commits carry no trailer. Corrected in the integrator-requested fixup (plan M3 item 2). 3,836 commits carry a Claude Co-Authored-By trailer; Gemini (336) and Codex (165, plus 16 Co-Authored-By) sign with an `Agent:` trailer; loop close-out commits carry none. |
 | honesty-18 | minor | B6 (l.525-527) | The draft drops the evidence note's caveat that the 'verbatim' claim is not shown to be checked by machine. | Accepted; applied. |
 | honesty-19 | minor | §1 l.68, §3 l.227 | There is no §6.2. Section 6 has only subsections B1-B7. | Accepted; applied. |
 | honesty-20 | minor | B1 Cost (l.446-448) | The 20-minute PhysProof cold-build baseline behind this estimate has no source. | Accepted; applied. |
@@ -139,3 +139,15 @@ Reviewer's summary: The decision menu is the main problem. §8 leaves out A6, A8
 | reader-15 | minor | §3 | The column header does not say whose claim is meant. | Accepted; applied. |
 
 Totals: {'major': 39, 'minor': 51, 'blocker': 9}
+
+## Integrator review fixups (2026-11-07, after 05:30Z)
+
+The integrator thread's plan (item M3, 12 fixups) asked for corrections at `e0ca629a5`, and they are applied in the following commit:
+- **Gemini's reported approval:** every sentence relaying it now says no repository record of that approval exists.
+- **Commit trailers:** the counts are corrected (see the two rows above).
+- **Licence headers:** the count of about 300 is split into about 200 in-house boilerplate headers and about 100 SPDX notices on adapted OpenAI math code, 34 of them missing from NOTICE files.
+- **The completion timestamp** is now labelled INFERENCE.
+- **CI wording** now distinguishes no public configuration from unknown private CI.
+- **Two attributions** now point to Codex's handoff mail `f05541c6`.
+- **Smaller corrections:** Limits.lean shows 4 lines added and 101 removed; the ports already cite `f8e70c5`; the Čech graph wording is corrected; the wikidata count is now 168 to 178; `classifyDeclTier` has no call sites; and the footer is updated.
+- **Lead's own spot checks:** Agent trailers (Gemini 336, Codex 147+18), 102 SPDX Apache-2.0 headers by a first-five-lines scan, Limits.lean numstat 4/101, and a `git grep` showing no `classifyDeclTier` call sites.
