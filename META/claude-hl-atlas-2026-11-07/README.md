@@ -332,3 +332,10 @@ which this work does not touch, and migration is a statement change that only Mi
    request 2, because it is outside the claim.
 4. `HorizontalLiftReplacement.lean` is byte-unchanged in round 2. It was rebuilt against the new
    `NormedAtlasHolonomy` olean.
+
+## Integration note (2026-11-07)
+
+The integrator renamed `PhysProof/Geometry/FiberBundle/HorizontalLiftReplacement.lean` to
+`PhysProof/Geometry/FiberBundle/NormedAtlasLegacyShape.lean` (integrator request 2) and dropped the
+module-docstring sentence about the rename. No declaration changed. References above to the old
+path describe the branch as submitted at 32e10cbe7.

@@ -260,6 +260,9 @@ import PhysProof.Geometry.FiberBundle.NormedBaseGeometry
 import PhysProof.Geometry.FiberBundle.NormedBasePullback
 import PhysProof.Geometry.FiberBundle.NormedBaseAtlas
 import PhysProof.Geometry.FiberBundle.NormedBaseBundle
+import PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy
+import PhysProof.Geometry.FiberBundle.NormedAtlasLegacyShape
+import PhysProof.Geometry.FiberBundle.BundleAtlasBridge
 import PhysProof.Geometry.FiberBundle.HolonomyIdentification
 import PhysProof.Geometry.FiberBundle.HolonomyRateSharp
 import PhysProof.Geometry.FiberBundle.CubicRateRefuted
@@ -639,6 +642,8 @@ import PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection
 import PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower
 import PhysProof.Physics.QFT.Constructive.WilsonBlockResampling
 import PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation
+import PhysProof.Physics.QFT.Constructive.WilsonDecimationRG
+import PhysProof.Physics.QFT.Constructive.WilsonBlockLink
 import PhysProof.Physics.QFT.Constructive.WilsonBlockL2
 import PhysProof.Physics.QFT.Constructive.WilsonBlockKernel
 import PhysProof.Physics.QFT.Constructive.WilsonBlockTower
@@ -675,6 +680,8 @@ import PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks
 import PhysProof.Foundations.ItFromBit.GapCorrectness
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Foundations.ItFromBit.HardwareInTheLoop
+import PhysProof.Foundations.ItFromBit.CompilerIOFree
+import PhysProof.Foundations.ItFromBit.PinnedComputation
 -- Foundations: Metatheory (Lean4Lean — verified kernel types)
 import PhysProof.Foundations.Metatheory.VExpr
 import PhysProof.Foundations.Metatheory.Soundness

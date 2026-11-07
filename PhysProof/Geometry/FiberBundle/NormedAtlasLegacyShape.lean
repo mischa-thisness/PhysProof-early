@@ -18,10 +18,7 @@ This module states the pair in the legacy SHAPE (fix the bundle, quantify over e
 path) on those corrected types, gives them a real use site, and instantiates the
 structure-group carrier on matrices. Nothing here replaces, edits or closes any
 declaration; the statements are counterparts and a proposed shape for the open
-decision s920-horizontal-lift-restatement. The module path was fixed by the
-coordination claim, from the original triage proposal, and is not a claim that
-anything is replaced; a rename to a neutral path (for example
-`NormedAtlasLegacyShape.lean`) is requested as a precondition of integration.
+decision s920-horizontal-lift-restatement.
 
 ## The legacy-shaped pair (`NormedTransportAtlas` namespace)
 
