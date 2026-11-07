@@ -1,0 +1,251 @@
+{
+  "task": "claude-hl-bundle-bridge-2026-11-07",
+  "branch": "claude/claude-hl-bundle-bridge-2026-11-07",
+  "base_sha": "ef1273f8925a327a336a40fbf26621847334c5a2",
+  "files": {
+    "PhysProof/Geometry/FiberBundle/BundleAtlasBridge.lean": {
+      "sha256": "51b8ac96ca1d278c0248ee8ab9918b48925d408b9fd278a729484b9e6212f82e",
+      "status": "new",
+      "lines": 839
+    },
+    "META/claude-hl-bundle-bridge-2026-11-07/README.md": {
+      "sha256": "c499ff3a72cb01260db24b7d550b5ebb3272bbcaea74cbc89a280952b47f6185",
+      "status": "new"
+    },
+    "META/claude-hl-bundle-bridge-2026-11-07/detectors.txt": {
+      "sha256": "259acd0b081b2d06e2f2220180416fa42b0ab26c8ed3118da01275824fb19733",
+      "status": "new"
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib_rev": "9d581dff",
+  "build": {
+    "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-hl-bundle-bridge-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-1.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.BundleAtlasBridge",
+    "wrapper_exit_code": 0,
+    "wrapper_exit_sidecar": "0",
+    "warnings_in_new_file": 0,
+    "errors_in_log": 0,
+    "last_lines": [
+      "  p₀.1 = NormedBaseExample.path.pos 0 →",
+      "    ∃! l,",
+      "      (∀ (t : ↑(Icc 0 1)), BundleAtlasWitness.fourDimBundle.proj (l t) = NormedBaseExample.path.pos ↑t) ∧",
+      "        BundleAtlasWitness.fourDimConnection.IsHorizontalP NormedBaseExample.path l ∧ l ⟨0, ⋯⟩ = p₀",
+      "info: PhysProof/Geometry/FiberBundle/BundleAtlasBridge.lean:731:0: BundleAtlasWitness.fourDim_unstarred_no_left_law : ¬∃ val,",
+      "    ∀ x ∈ BundleAtlasWitness.fourDimBundle.baseSet false ∩ BundleAtlasWitness.fourDimBundle.baseSet true,",
+      "      ∀ (p : NormedBaseExample.Base × ↥(unitary (Quaternion ℝ))),",
+      "        BundleAtlasWitness.fourDimBundle.proj p = x →",
+      "          ↑((BundleAtlasWitness.fourDimBundle.triv true).coord p) =",
+      "            val x * ↑((BundleAtlasWitness.fourDimBundle.triv false).coord p)",
+      "✔ [18235/18235] Ran PhysProof.Geometry.FiberBundle.BundleAtlasBridge:irArts",
+      "Build completed successfully (18235 jobs)."
+    ],
+    "scope": "single-module wrapper build (18235 jobs, dependencies up to date); not a full-project build"
+  },
+  "axioms_check": {
+    "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-bundle-bridge-2026-11-07/check_axioms_bridge.lean",
+    "command": "LEAN_PATH=<worktree .lake/build/lib/lean + .lake/packages/*/.lake/build/lib/lean> ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_bridge.lean",
+    "exit_code": 0,
+    "print_axioms": {
+      "PhysProof.LocallyTrivialPrincipalBundle.starTrans": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LocallyTrivialPrincipalBundle.fibreSmul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LocallyTrivialPrincipalBundle.starChartEquiv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LocallyTrivialPrincipalBundle.starCoordEquiv": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LocallyTrivialPrincipalBundle.starCoordEquiv_of_mem": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LocallyTrivialPrincipalBundle.star_coord_smul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LocallyTrivialPrincipalBundle.starChartEquiv_smul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LocallyTrivialPrincipalBundle.starCoordEquiv_smul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LocallyTrivialPrincipalBundle.commute_of_unstarred_left_law": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleConnection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleConnection.toAtlas": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleConnection.toAtlas_covers": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleConnection.IsHorizontalP": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleConnection.isHorizontalP_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleConnection.existsUnique_horizontalP": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleConnection.horizontalP_unique": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleConnection.IsHorizontalP.smul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleConnection.IsHorizontalP.continuous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleConnection.horizontalLift_existsUnique_bundle": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleConnection.horizontalLift_exists_bundle": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleConnection.horizontalLift_unique_bundle": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleConnection.horizontalLift_smul_bundle": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.leftAct": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.trivB": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.uU": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.uU_continuous": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.frameChart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.frameLTB": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.starTrans_frame": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.frameConnection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.domain_cover": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.fourDimBundle": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.fourDimConnection": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.fourDim_lift_existsUnique": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.fourDim_starTrans_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.fourDim_starTrans_nonconstant": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.fourDim_no_single_chart": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.fourDim_unstarred_no_left_law": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "all_standard_three": true,
+    "count": 38
+  },
+  "in_file_guards": {
+    "assert_no_sorry": 37,
+    "assert_pure_kernel": 37
+  },
+  "sorry_tokens_in_new_file": 0,
+  "axiom_declarations_in_new_file": 0,
+  "files_note": "build-receipt.json itself is not hashed (self-reference).",
+  "commit_hooks": "pre-commit passed; sorry-db-guard WARN (fresh scan would change .sorry-db 6e7751d1 -> 5b158b5a; .sorry-db not in claimed paths, left to integrator)"
+}
