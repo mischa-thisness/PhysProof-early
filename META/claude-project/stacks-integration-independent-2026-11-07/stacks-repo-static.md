@@ -145,3 +145,11 @@ Examples:
 2. The reverse does not work. Under the Lean module rules a `module` file cannot import non-module files (UNVERIFIED from source), so a PhysProof file cannot feed into a Stacks module unless PhysProof moves to modules.
 3. Visibility follows `public` / `@[expose]`. `private` Stacks declarations are not usable. Private `import`s, such as Core's `import StacksCore.Tactic.StacksAttribute`, are not re-exported, so a PhysProof file needs its own import to use `add_to_stacks`. The exact non-module-importer semantics are UNVERIFIED.
 4. Compatibility is unproven. StacksCore was written against Mathlib v4.35.0, and M is 357 commits ahead. Static API spot-checks pass, but no build exists.
+
+---
+
+## Correction note (2026-11-07, added by the parent after the adversarial review)
+
+- **§(f) implication 3 is wrong for a non-module importer, which every PhysProof file is.** When the importing file is not a `module`, Lean imports at the private level and loads the full private data of the whole transitive closure, ignoring public/private import markers and `@[expose]` (toolchain v4.36.0-rc2: `src/lean/Lean/Elab/Import.lean:150-155`; `Lean/Environment.lean:2486, 2547, 2803-2806`). Private imports are therefore visible and `add_to_stacks` would be in scope without its own import; only name-mangled `private` declarations stay unreachable by name. Importing one Stacks module brings in its whole private closure, notation included.
+- **§(f) implication 2 is confirmed:** a `module` file cannot import a non-module file (`Lean/Environment.lean:2480-2484`).
+- **Process incident (top of this file):** the pack attribution remains "likely"; the files' timestamps (21:42 and 21:44) match the agent's run.

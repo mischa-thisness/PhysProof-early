@@ -1,0 +1,365 @@
+{
+ "rule": "One rule applied to all 32 items after the adversarial review: a row is WEAKER-THAN-LABEL when its @[stacks] string (or its absence) claims more of the tag than the declaration proves, whatever the docstring says. This follows Stacks' own CONTRIBUTING.md ('If it covers only part of the tag, say which part in the attribute's comment'). The four first-pass reviewers had applied this unevenly.",
+ "frame": "tagged theorem/lemma rows of the prose-inclusive tools/tags.py row set; defs, abbrevs, instances, structures and add_to_stacks registrations are NOT sampled",
+ "reviewing": "one AI reviewer per item, no agreement check; tag pages read from the live stacks.math.columbia.edu site, not the pinned commit a5811b23",
+ "tally": {
+  "StacksFrontier": {
+   "WEAKER-THAN-LABEL": 5,
+   "PARTIAL-AS-LABELED": 10,
+   "FAITHFUL": 9
+  },
+  "StacksCore": {
+   "FAITHFUL": 6,
+   "PARTIAL-AS-LABELED": 2
+  }
+ },
+ "frontier_weaker_wilson95": {
+  "k": 5,
+  "n": 24,
+  "interval": [
+   0.0924,
+   0.4047
+  ]
+ },
+ "core_weaker_wilson95": {
+  "k": 0,
+  "n": 8,
+  "interval": [
+   0,
+   0.3244
+  ]
+ },
+ "confidence_counts": {
+  "StacksFrontier": {
+   "medium": 15,
+   "high": 8,
+   "low": 1
+  },
+  "StacksCore": {
+   "high": 6,
+   "medium": 2
+  }
+ },
+ "items": [
+  {
+   "tag": "0C65",
+   "tier": "StacksFrontier",
+   "decl": "Stacks.Models.intersectionProduct_eq_degreePairing",
+   "first_pass_verdict": "WEAKER-THAN-LABEL",
+   "reconciled_verdict": "WEAKER-THAN-LABEL",
+   "reconciliation_note": "",
+   "content_note": "proved by rfl against the definition (as is the first equality in the source)",
+   "confidence": "medium"
+  },
+  {
+   "tag": "0E2M",
+   "tier": "StacksFrontier",
+   "decl": "Stacks.Duality.ExactSupportBaseChange.baseChangeSheafHomExactSupport_isIso_of_flat_pseudoCoherent",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "PARTIAL-AS-LABELED",
+   "reconciliation_note": "",
+   "content_note": "label honest and narrow, but the theorem is near-circular: hpush is equivalent to the conclusion and the tag assertion is not proved (ExactSupportFlatBaseChange.lean:234-240); it also carries hst, disclosed only in the module doc",
+   "confidence": "high"
+  },
+  {
+   "tag": "034J",
+   "tier": "StacksFrontier",
+   "decl": "exists_prime_vCapD_singleton_isField_of_not_isJacobsonRing",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "high"
+  },
+  {
+   "tag": "0EKG",
+   "tier": "StacksFrontier",
+   "decl": "Stacks.AlgebraicGeometry.ProjConeTwist.awayToSection_puncturedPi_app",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "PARTIAL-AS-LABELED",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "0DQJ",
+   "tier": "StacksFrontier",
+   "decl": "AlgebraicGeometry.Stack.AlgebraicStacks.isLocallyOfFinitePresentation_of_isLocallyOfFiniteType",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "07TR",
+   "tier": "StacksFrontier",
+   "decl": "Stacks.Groupoids.GroupoidScheme.isQuasicoherent_pushforwardSource_pullbackTarget",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "PARTIAL-AS-LABELED",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "high"
+  },
+  {
+   "tag": "074E",
+   "tier": "StacksCore",
+   "decl": "directSum_simple_module_over_simple_algebra",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "high"
+  },
+  {
+   "tag": "0EHL",
+   "tier": "StacksCore",
+   "decl": "Ideal.exists_add_mem_notMem'",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "high"
+  },
+  {
+   "tag": "0AMZ",
+   "tier": "StacksFrontier",
+   "decl": "closure_map_eq_ker_completedTensorProduct",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "high"
+  },
+  {
+   "tag": "0200",
+   "tier": "StacksFrontier",
+   "decl": "hasDenseChowModification",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "high"
+  },
+  {
+   "tag": "05VG",
+   "tier": "StacksFrontier",
+   "decl": "isLocallyGeneratedBySectionsOnSite_iff_associatedModule",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "PARTIAL-AS-LABELED",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "0H68",
+   "tier": "StacksFrontier",
+   "decl": "cap_flatPullback",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "PARTIAL-AS-LABELED",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "0CQE",
+   "tier": "StacksFrontier",
+   "decl": "inverseLimit_hasRightDerivedFunctor_and_homology_shortExact",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "037S",
+   "tier": "StacksFrontier",
+   "decl": "isGeometricallyConnected_iff_forall_finite_separable",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "07DQ",
+   "tier": "StacksCore",
+   "decl": "exists_mul_eq_smul_one_of_mem_minorIdeal",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "PARTIAL-AS-LABELED",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "high"
+  },
+  {
+   "tag": "05QH",
+   "tier": "StacksCore",
+   "decl": "isStrict_f_of_exact_map_gr",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "PARTIAL-AS-LABELED",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "high"
+  },
+  {
+   "tag": "057U",
+   "tier": "StacksFrontier",
+   "decl": "isFlatOverAt_iff_pushforward",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "WEAKER-THAN-LABEL",
+   "reconciliation_note": "attribute names 'equivalence of (a), (b) and (c)'; this declaration proves (b)<->(c) only, a sibling proves (a)<->(b) (FlatnessTransfer.lean:285)",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "0ANI",
+   "tier": "StacksFrontier",
+   "decl": "hasProperty_tfae_of_isLocallyNoetherian",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "05PR",
+   "tier": "StacksFrontier",
+   "decl": "oppEpiSheaf_exists_injective_coseparator",
+   "first_pass_verdict": "WEAKER-THAN-LABEL",
+   "reconciled_verdict": "WEAKER-THAN-LABEL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "06PH",
+   "tier": "StacksFrontier",
+   "decl": "isSurjective_toActionQuotientSheaf",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "PARTIAL-AS-LABELED",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "high"
+  },
+  {
+   "tag": "02IM",
+   "tier": "StacksFrontier",
+   "decl": "jacobsonSpace_compl_zeroLocus_jacobson",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "high"
+  },
+  {
+   "tag": "00M4",
+   "tier": "StacksFrontier",
+   "decl": "swap_not_isDiagonalizable",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "WEAKER-THAN-LABEL",
+   "reconciliation_note": "bare @[stacks 00M4] on the characteristic-2 clause only; the Tor and sign clauses are covered by no declaration (Swap.lean:482)",
+   "content_note": "",
+   "confidence": "high"
+  },
+  {
+   "tag": "0FLG",
+   "tier": "StacksCore",
+   "decl": "ι_totalShift₁₂Iso_hom_f",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "high"
+  },
+  {
+   "tag": "00DV",
+   "tier": "StacksCore",
+   "decl": "Submodule.exists_sub_one_mem_and_span_image_eq_top",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "high"
+  },
+  {
+   "tag": "01DR",
+   "tier": "StacksFrontier",
+   "decl": "internalHom_exact_of_injective",
+   "first_pass_verdict": "WEAKER-THAN-LABEL",
+   "reconciled_verdict": "WEAKER-THAN-LABEL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "03YU",
+   "tier": "StacksFrontier",
+   "decl": "statement2_cohomology",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "PARTIAL-AS-LABELED",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "0GSJ",
+   "tier": "StacksFrontier",
+   "decl": "relativeDimension_closureSubschemeMap",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "0BSW",
+   "tier": "StacksFrontier",
+   "decl": "galoisEquiv_preimage_range_etaleFundamentalGroupMap_decomposition",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "PARTIAL-AS-LABELED",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "0B0Q",
+   "tier": "StacksFrontier",
+   "decl": "isFiniteLocallyFreeOfRank_conormalSheaf_diagonal",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "PARTIAL-AS-LABELED",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "08QN",
+   "tier": "StacksFrontier",
+   "decl": "isTransport_functorialitySquareComparison",
+   "first_pass_verdict": "PARTIAL-AS-LABELED",
+   "reconciled_verdict": "PARTIAL-AS-LABELED",
+   "reconciliation_note": "",
+   "content_note": "bookkeeping fragment: true by construction, almost no mathematical content",
+   "confidence": "low"
+  },
+  {
+   "tag": "0G6B",
+   "tier": "StacksCore",
+   "decl": "ιTotal_totalMapHomotopy₁_hom",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  },
+  {
+   "tag": "02MX",
+   "tier": "StacksCore",
+   "decl": "exact_grothendieckGroup_map",
+   "first_pass_verdict": "FAITHFUL",
+   "reconciled_verdict": "FAITHFUL",
+   "reconciliation_note": "",
+   "content_note": "",
+   "confidence": "medium"
+  }
+ ]
+}
