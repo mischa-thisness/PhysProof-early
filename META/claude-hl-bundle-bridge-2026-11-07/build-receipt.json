@@ -4,16 +4,16 @@
   "base_sha": "ef1273f8925a327a336a40fbf26621847334c5a2",
   "files": {
     "PhysProof/Geometry/FiberBundle/BundleAtlasBridge.lean": {
-      "sha256": "d3bb449d12ddcf65aea86b9504a9c6bd9014ecf9d9e603adecd7b8860b5d33b9",
+      "sha256": "2e59863973fa9dd925662375982a2623e02e248f144f7857777303e478fac157",
       "status": "new",
-      "lines": 846
+      "lines": 852
     },
     "META/claude-hl-bundle-bridge-2026-11-07/README.md": {
-      "sha256": "f5fd66250c1fce459ccdedb58ac8feed145892340f0780b75ed0dc733d477be1",
+      "sha256": "d40857635622dcbf3248b16c7c9f5038a73d9b614248a2099cead68f97d2ca4b",
       "status": "new"
     },
     "META/claude-hl-bundle-bridge-2026-11-07/detectors.txt": {
-      "sha256": "514ff770a1e8ab4603c5c3717ad1a8d4de7976253169ebfe60b40a08898db32b",
+      "sha256": "cb38c826ca5ed830b7f867c62ebc99899bc45fc0a036789bd9103f7f23145ceb",
       "status": "new"
     }
   },
@@ -30,7 +30,7 @@
       "    ∃! l,",
       "      (∀ (t : ↑(Icc 0 1)), BundleAtlasWitness.fourDimBundle.proj (l t) = NormedBaseExample.path.pos ↑t) ∧",
       "        BundleAtlasWitness.fourDimConnection.IsHorizontalP NormedBaseExample.path l ∧ l ⟨0, ⋯⟩ = p₀",
-      "info: PhysProof/Geometry/FiberBundle/BundleAtlasBridge.lean:736:0: BundleAtlasWitness.fourDim_unstarred_no_left_law : ¬∃ val,",
+      "info: PhysProof/Geometry/FiberBundle/BundleAtlasBridge.lean:742:0: BundleAtlasWitness.fourDim_unstarred_no_left_law : ¬∃ val,",
       "    ∀ x ∈ BundleAtlasWitness.fourDimBundle.baseSet false ∩ BundleAtlasWitness.fourDimBundle.baseSet true,",
       "      ∀ (p : NormedBaseExample.Base × ↥(unitary (Quaternion ℝ))),",
       "        BundleAtlasWitness.fourDimBundle.proj p = x →",
@@ -40,11 +40,16 @@
       "Build completed successfully (18235 jobs)."
     ],
     "scope": "single-module wrapper build (18235 jobs, dependencies up to date); not a full-project build",
-    "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-bundle-bridge-2026-11-07/build-fix1.log"
+    "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-bundle-bridge-2026-11-07/round2/build-round2.log",
+    "module_line": "ℹ [18234/18235] Built PhysProof.Geometry.FiberBundle.BundleAtlasBridge (115s)",
+    "earlier_logs": {
+      "round_0": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-bundle-bridge-2026-11-07/final-build.log",
+      "fix_round_1": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-bundle-bridge-2026-11-07/build-fix1.log"
+    }
   },
   "axioms_check": {
-    "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-bundle-bridge-2026-11-07/check_axioms_bridge.lean",
-    "command": "LEAN_PATH=<worktree .lake/build/lib/lean + .lake/packages/*/.lake/build/lib/lean> ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_bridge.lean",
+    "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-bundle-bridge-2026-11-07/round2/check_axioms_round2.lean",
+    "command": "LEAN_PATH=<worktree .lake/build/lib/lean + .lake/packages/*/.lake/build/lib/lean> ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_round2.lean",
     "exit_code": 0,
     "print_axioms": {
       "PhysProof.LocallyTrivialPrincipalBundle.starTrans": [
@@ -240,8 +245,8 @@
     },
     "all_standard_three": true,
     "count": 38,
-    "out": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-bundle-bridge-2026-11-07/check_axioms_bridge_fix1.out",
-    "note": "fix round 1 rerun against the rebuilt olean; output byte-identical to the first-round check_axioms_bridge.out"
+    "out": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-bundle-bridge-2026-11-07/round2/check_axioms_round2.out",
+    "note": "round 2 rerun against the rebuilt olean; output byte-identical (cmp) to check_axioms_bridge_fix1.out, which was byte-identical to the round-0 check_axioms_bridge.out"
   },
   "in_file_guards": {
     "assert_no_sorry": 38,
@@ -250,9 +255,15 @@
   "sorry_tokens_in_new_file": 0,
   "axiom_declarations_in_new_file": 0,
   "files_note": "build-receipt.json itself is not hashed (self-reference).",
-  "commit_hooks": "pre-commit passed; sorry-db-guard WARN (fresh scan would change .sorry-db 6e7751d1 -> 5b158b5a; .sorry-db not in claimed paths, left to integrator)",
+  "commit_hooks": "rounds 0 and 1: pre-commit passed; sorry-db-guard WARN (fresh scan would change .sorry-db 6e7751d1 -> 5b158b5a; .sorry-db not in claimed paths, left to integrator). Round 2: hook output saved in round2/commit-round2.log (not recorded here, to avoid self-reference)",
   "fix_round_1": {
     "parent_commit": "9e21412954578d0999d06307efd8118a81d41f6f",
     "changes": "docstrings only (horizontalLift_unique_bundle consumer mapping [blocking]; commute_of_unstarred_left_law; Kobayashi-Nomizu citations; Nakahara section; starCoordEquiv) plus assert_no_sorry/assert_pure_kernel BundleConnection; no statement or proof changed"
+  },
+  "round_2": {
+    "parent_commit": "ca144896082347b163bca372af964cdee1936696",
+    "changes": "docstrings only in the Lean file (module docstring gauge-law notation, 𝔸-valued, Nakahara §10.1.3, witness bullet, QuaternionBaseManifold.lean citation; BundleConnection legacy-ConnectionForm remark cites form_apply_self; IsHorizontalP.continuous wording; horizontalLift_existsUnique_bundle names CompleteSpace; uU_continuous docstring added; frameConnection restriction to U i); README (s931 scope, CompleteSpace in the no-conditional-form note, continuity bullet, warnings wording, evidence files by round, renumbered table, integrator requests 1/4 extended and 6/7 added, Round 2 section); detectors.txt run 4",
+    "code_unchanged_check": "comment-stripped source of the Lean file equals that of ca1448960",
+    "detectors_out": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-bundle-bridge-2026-11-07/round2/r2-detect-*.json"
   }
 }

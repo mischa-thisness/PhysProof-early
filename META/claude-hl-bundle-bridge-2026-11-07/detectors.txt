@@ -38,3 +38,12 @@ cmd: python3 scripts/<detector>.py --json   (from the worktree root); the four r
   detect-unused-hypothesis: exit 0; total_findings=520, findings_with_3plus=22, high_confidence=18; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: []
 Totals are identical to Run 1. Run 2's control root was not rerun: the fix round changed no
 statement or proof, only docstrings and two guard lines, so the instrument check still applies.
+
+== Run 4: round 2 (docstring-only edits; code unchanged against ca1448960 after stripping comments), full tree
+cmd: python3 scripts/<detector>.py --json > round2/r2-<detector>.json   (from the worktree root); the four
+  regenerated report JSONs were restored with `git checkout -- <report>` afterwards.
+  detect-conditional-form: exit 0; stats total_theorems=25829, conditional_count=24, tautological_count=4, done_counted=21; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: []
+  detect-axiom-discharge: exit 0; total_axioms=104, total_findings=54; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: []
+  detect-exfalso-vacuous: exit 0; total_findings=1, high_severity=0; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: []
+  detect-unused-hypothesis: exit 0; total_findings=520, findings_with_3plus=22, high_confidence=18; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: [] (the word "continuous" matches 4 findings, all in other files: NeuralApproximation.lean, FreeScalarGaussianTimeLocalization.lean, NeuralVerification.lean; the same 4 as in run 3)
+Totals are identical to runs 1 and 3. Run 2's control root was not rerun: no statement or proof changed.

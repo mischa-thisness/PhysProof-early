@@ -9,17 +9,19 @@ import PhysProof.Geometry.FiberBundle.NormedBaseBundle
 /-!
 # Bundle-to-atlas bridge: equivariant unique horizontal lifts on a locally trivial bundle
 
-**Physics and mathematics.** A gauge field with structure group `U = unitary 𝔸` is, in a
-local trivialization `φ_i` of a principal bundle `P → E`, a skew-adjoint matrix-valued
+**Physics and mathematics.** A gauge field with structure group `unitary 𝔸` is, in a
+local trivialization `φ_i` of a principal bundle `P → E`, a skew-adjoint `𝔸`-valued
 one-form `A_i` on the patch `U_i`. On an overlap, two local descriptions are related by the
 bundle's own transition function, and the potentials obey the inhomogeneous gauge law
-`A_j = (g A_i − dg) g*`. A path `γ` in the base lifts horizontally from a starting point
-`p₀ ∈ π⁻¹(γ 0)` exactly when, in every chart, its fibre coordinate solves the
-parallel-transport ODE `ġ = −A(γ)(γ′) g`. Kobayashi–Nomizu, *Foundations of Differential
-Geometry* I, §II.3, Prop. 3.1 states that the horizontal lift exists and is unique; the
-remark on `R_a` that follows it gives right-equivariance, `R_a` maps the lift from `p₀` to the
-lift from `p₀ a`. Nakahara, *Geometry, Topology and Physics* (2nd ed.), §10.1–10.3, gives the
-local-potential form.
+`A_j = (s A_i − ds) s*`, where `s` is the transition written to act on the left (in this
+file `s = star g_ij`, see below). A lift of a base path `γ` starting at
+`p₀ ∈ π⁻¹(γ 0)` is horizontal exactly when, in every chart, its fibre coordinate (here the
+star chart coordinate) solves the parallel-transport ODE `ġ = −A(γ)(γ′) g`.
+Kobayashi–Nomizu, *Foundations of Differential Geometry* I, §II.3, Prop. 3.1 states that the
+horizontal lift exists and is unique; the remark on `R_a` that follows it gives
+right-equivariance, `R_a` maps the lift from `p₀` to the lift from `p₀ a`. Nakahara,
+*Geometry, Topology and Physics* (2nd ed.), §10.1.3, gives the local-potential form and its
+compatibility condition on overlaps.
 
 This module connects the project's two existing pictures of that statement.
 
@@ -53,7 +55,8 @@ frame-twisted charts. `BundleAtlasWitness.fourDimBundle` is its two-chart instan
 * the bundle's own transition is the in-tree cocycle and is nonconstant on the overlap
   (`fourDim_starTrans_eq`, `fourDim_starTrans_nonconstant`);
 * the four-coordinate path lies in neither chart alone (`fourDim_no_single_chart`);
-* the unique lift exists from every start (`fourDim_lift_existsUnique`).
+* exactly one horizontal lift exists from every start over `γ 0`
+  (`fourDim_lift_existsUnique`).
 
 A convention mutant must fail, and does: the UN-starred coordinate admits no
 left-transition law on this bundle (`fourDim_unstarred_no_left_law`, via the general
@@ -81,7 +84,7 @@ coordinates. See the regularity clarification in docs/STATEMENT-REPAIR-PROTOTYPE
 * `BundleConnection` is the Čech form of a connection (local potentials and the gauge law).
   `P` carries no manifold structure here, so this is not a connection one-form on the total
   space; the smooth total-space picture is `QuaternionBase` over `E × S³`
-  (NormedBaseBundle.lean, NormedBaseGeometry.lean).
+  (QuaternionBaseManifold.lean, NormedBaseGeometry.lean, NormedBaseBundle.lean).
 * Merely smooth (`C^∞`) or `C¹` data are not covered (see Regularity).
 -/
 set_option autoImplicit false
@@ -226,9 +229,11 @@ domains. See docs/STATEMENT-REPAIR-PROTOTYPES.md, "Actual base pullback and regu
 clarification".
 
 **What this is not.** It is not a connection one-form on the total space `P`, which carries
-no manifold structure here. It also does not identify the legacy `ConnectionForm`
-(Connection.lean): that form is the identity on coordinates for every connection, so it
-carries no information (`HorizontalLiftChoice.horizontal_iff`). -/
+no manifold structure here. It is also not matched to the legacy `ConnectionForm`
+(Connection.lean): for every connection, at each point `q` that form returns the coordinates
+`c` of every tangent vector `⟨q, c⟩` unchanged (`HorizontalLiftChoice.form_apply_self`), so
+its horizontality condition does not depend on the connection
+(`HorizontalLiftChoice.horizontal_iff`). -/
 structure BundleConnection (LTB : LocallyTrivialPrincipalBundle (unitary 𝔸) P E ι) where
   /-- The local potential on each patch. -/
   conn : ι → OpenBaseConnection E 𝔸
@@ -379,8 +384,8 @@ one patch `baseSet i`. There the lift is recovered from its chart coordinate,
 `l s = φ_i⁻¹ (γ s, c_i (l s))`. On that window `star (c_i (l s))` is a solution of the chart ODE,
 hence continuous, and the inverse chart is continuous on `baseSet i × G`. This bears on the
 second half of docs/STATEMENT-REPAIRS.md §1, acceptance item 3: the corrected horizontality
-excludes jumping lifts (pointwise fibre choices) for a mathematical reason, since the lift is
-forced through ODE solutions.
+excludes jumping lifts (discontinuous pointwise fibre choices) for a mathematical reason,
+since the lift is forced through ODE solutions.
 
 What it does not do: it does not reproduce the old inconsistency over the frozen legacy types
 (the first half of that item, which lives in HorizontalLiftChoice.lean). It shows topological
@@ -446,10 +451,10 @@ theorem IsHorizontalP.continuous (A : BundleConnection LTB) {a b : ℝ}
 
 /-! ### The corrected pair in the legacy shape on `[0, 1]` -/
 
-/-- **Corrected horizontal lift, legacy shape.** For every real-analytic bundle connection
-on a locally trivial `unitary 𝔸`-bundle over a real normed base, every `C¹` base path
-`γ : [0, 1] → E` and every `p₀ ∈ π⁻¹(γ 0)`, there is EXACTLY ONE `P`-valued lift that covers
-`γ`, is horizontal and starts at `p₀`.
+/-- **Corrected horizontal lift, legacy shape.** For a complete `𝔸`, every real-analytic
+bundle connection on a locally trivial `unitary 𝔸`-bundle over a real normed base, every `C¹`
+base path `γ : [0, 1] → E` and every `p₀ ∈ π⁻¹(γ 0)`, there is EXACTLY ONE `P`-valued lift
+that covers `γ`, is horizontal and starts at `p₀`.
 
 **Relation to the open target.** This sits beside
 `horizontalLift_exists_unconditional`/`horizontalLift_unique` (Connection.lean) and
@@ -547,6 +552,7 @@ def trivB : PrincipalBundle (unitary 𝔸) (E × unitary 𝔸) E where
 def uU (u : BaseUnitaryFrame E 𝔸) (x : E) : unitary 𝔸 := ⟨u.val x, u.mem_unitary x⟩
 
 omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+/-- A base unitary frame is continuous as a map into the group `unitary 𝔸`. -/
 theorem uU_continuous (u : BaseUnitaryFrame E 𝔸) : Continuous (uU u) :=
   u.smooth.continuous.subtype_mk _
 
@@ -595,9 +601,9 @@ theorem starTrans_frame (u : ι → BaseUnitaryFrame E 𝔸) (U : ι → Set E)
     Submonoid.coe_mul, Unitary.coe_star]
   rfl
 
-/-- **The frame connection**: the potentials `(u i).gauge P0` of `NormedTransportAtlas.ofFrames`.
-The gauge law against the bundle's own transitions is the law of `ofFrames`, transported
-through `starTrans_frame`. -/
+/-- **The frame connection**: the potentials `(u i).gauge P0`, restricted to `U i`, of
+`NormedTransportAtlas.ofFrames`. The gauge law against the bundle's own transitions is the
+law of `ofFrames`, transported through `starTrans_frame`. -/
 def frameConnection (P0 : OpenBaseConnection E 𝔸) (hP : P0.domain = univ)
     (u : ι → BaseUnitaryFrame E 𝔸) (U : ι → Set E) (hU : ∀ i, IsOpen (U i))
     (hcov : ⋃ i, U i = univ) : BundleConnection (frameLTB u U hU hcov) where
