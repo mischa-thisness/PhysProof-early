@@ -1,0 +1,207 @@
+Honesty detectors, task claude-hk-causal-locality-2026-11-07 (run 2026-11-07 in the worktree, base ef1273f89)
+
+Makefile recipes read first (all four are source-only Python scans that write one report file each; none runs lake or a subprocess):
+  conditional-form: ; @python3 scripts/detect-conditional-form.py
+  axiom-discharge: ; @python3 scripts/detect-axiom-discharge.py
+  exfalso: ; @python3 scripts/detect-exfalso-vacuous.py
+  unused-hyp: ; @python3 scripts/detect-unused-hypothesis.py
+  grep -c subprocess in the four scripts: 0 0 0 0; file collection: os.walk over PhysProof/
+
+Commands (run from the worktree root):
+  python3 scripts/detect-conditional-form.py   -> exit 0
+  python3 scripts/detect-axiom-discharge.py   -> exit 0
+  python3 scripts/detect-exfalso-vacuous.py   -> exit 0
+  python3 scripts/detect-unused-hypothesis.py   -> exit 0
+
+Hits naming either new file (grep -c 'LCQFTCausalLocality\|CausalComplementBridge' <report>):
+  .axiom-discharge-report.json: 0
+  .conditional-form-report.json: 0
+  .exfalso-vacuous-report.json: 0
+  .unused-hypothesis-report.json: 0
+
+Totals, worktree run vs the committed HEAD report (same base content minus the two new files):
+  conditional-form: total_theorems 25846 vs 25806 (+40 = 35 + 5 new theorems, so both files were scanned); conditional 24 vs 24; tautological 4 vs 4
+  axiom-discharge:  total_findings 54 vs 54
+  exfalso-vacuous:  total_findings 1 vs 1
+  unused-hypothesis: total_findings 520 vs 520
+
+conditional-form summary line (stderr):
+  SUMMARY: 24 conditional-form, 4 tautological / 25846 total theorems
+
+Instrument validation: the +40 theorem delta in the conditional-form scan equals
+grep -cE '^theorem ' over the two new files (35 + 5), so the detectors read them.
+Regenerated report files were restored afterwards:
+  git checkout -- .axiom-discharge-report.json .conditional-form-report.json .exfalso-vacuous-report.json .unused-hypothesis-report.json
+
+Module-header linter (report only): python3 scripts/check-module-header.py --dir PhysProof/Physics/QFT/Axioms --json <scratch>
+  CausalComplementBridge.lean: CONFORMING, position header, missing_sections []
+  LCQFTCausalLocality.lean:    CONFORMING, position header, missing_sections []
+
+Sorry scan: the scanner's token regex is \b(?:sorry|admit)\b over comment-stripped code;
+neither new file has a sorry/admit token in code (assert_no_sorry does not match, because _ is a word character).
+Build logs: 0 "declaration uses 'sorry'" lines; axiom census: 0 sorryAx.
+
+================================================================
+Fix round (after two adversarial reviews of ee9f508ec), run 2026-11-07 in the worktree on the
+final fix-round source (both modules rebuilt through the wrapper first, exit 0).
+
+Commands (run from the worktree root):
+  python3 scripts/detect-conditional-form.py   -> exit 0
+  python3 scripts/detect-axiom-discharge.py   -> exit 0
+  python3 scripts/detect-exfalso-vacuous.py   -> exit 0
+  python3 scripts/detect-unused-hypothesis.py   -> exit 0
+
+Hits naming either new file (grep -c 'LCQFTCausalLocality\|CausalComplementBridge' <report>):
+  .axiom-discharge-report.json: 0
+  .conditional-form-report.json: 0
+  .exfalso-vacuous-report.json: 0
+  .unused-hypothesis-report.json: 0
+Hits naming the fix-round declarations (grep -c for einsteinCausality_of_range_keyed,
+trace_violates_timeSlice, trace_push_surjective_iff, pointCount, timeSlab in each report): 0 each.
+
+Totals (fix round vs round 1):
+  conditional-form: total_theorems 25855 vs 25846 (+9 = 44 - 35 theorems in
+                    LCQFTCausalLocality.lean, so the new file was scanned); conditional 24 vs 24;
+                    tautological 4 vs 4
+  axiom-discharge:  total_findings 54 vs 54
+  exfalso-vacuous:  total_findings 1 vs 1
+  unused-hypothesis: total_findings 520 vs 520
+conditional-form summary line (stderr):
+  SUMMARY: 24 conditional-form, 4 tautological / 25855 total theorems
+
+Instrument validation: grep -cE '^theorem ' gives 44 (LCQFTCausalLocality.lean) and 5
+(CausalComplementBridge.lean); the +9 theorem delta equals the fix round's net change
+(einsteinCausality_of_range_keyed, pointGen_commute, traceCon_mink_le_ker_pointCount,
+pointCount_map_val, pointCountQ_push_of_notMem, pointCountQ_gen, timeZero_subset_timeSlab,
+timeSlab_causallyConvex, ptB_notMem_timeSlab, trace_push_not_surjective_of_notMem,
+trace_push_surjective_iff, trace_violates_timeSlice, trace_timeSlab_not_surjective = 13 added,
+minus countGen_commute, traceCon_mink_le_ker_countB, countB_map_val, countBQ_push_ptA = 4 removed).
+Regenerated report files were restored afterwards:
+  git checkout -- .axiom-discharge-report.json .conditional-form-report.json .exfalso-vacuous-report.json .unused-hypothesis-report.json
+
+Module-header linter (report only): python3 scripts/check-module-header.py --dir PhysProof/Physics/QFT/Axioms --json <scratch>
+  CausalComplementBridge.lean: CONFORMING, missing_sections []
+  LCQFTCausalLocality.lean:    CONFORMING, missing_sections []
+
+Sorry scan: neither file has a sorry/admit token in code. Build logs: 0 "declaration uses
+'sorry'" lines, 0 error lines. Axiom census (probes/check_axioms_fix_round.out): 136 constants,
+0 sorryAx in any axiom set; 68 pure kernel.
+
+Instrument follow-up (closed): grep -rn "value?" over scripts/, PhysProof/, tests/ (*.lean,
+*.py, *.sh) finds one use, scripts/ExportProofDeclarations.lean:150, with allowOpaque := true.
+The other closure walkers (scripts/validation_axiom_evidence.py:44-51 embedded Lean,
+PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:22-26) match
+.thmInfo v => v.value and so include proof bodies.
+
+================================================================
+Round 2 (polish after the round-1 recheck), run 2026-11-07 in the worktree on the round-2
+source, after both module targets were built through the wrapper (exit 0; LCQFTCausalLocality
+recompiled, the unchanged CausalComplementBridge replayed). The only source change in
+this round is the module docstring of LCQFTCausalLocality.lean ("Where it breaks", first
+bullet); no declaration changed.
+
+Commands (run from the worktree root):
+  python3 scripts/detect-conditional-form.py   -> exit 0
+  python3 scripts/detect-axiom-discharge.py   -> exit 0
+  python3 scripts/detect-exfalso-vacuous.py   -> exit 0
+  python3 scripts/detect-unused-hypothesis.py   -> exit 0
+
+Hits naming either new file (grep -c 'LCQFTCausalLocality\|CausalComplementBridge' <report>):
+  .axiom-discharge-report.json: 0
+  .conditional-form-report.json: 0
+  .exfalso-vacuous-report.json: 0
+  .unused-hypothesis-report.json: 0
+Hits naming any declaration of either file: the 80 distinct names declared at column 0 by
+theorem/def/structure/abbrev (with noncomputable/private/protected) in the two files; each
+name's last component was searched as the end of a quoted JSON string, and, when longer than
+5 characters, also as a whole word: 0 hits in every report. (Every finding in these reports
+carries its file path, so the file-name count above is the decisive check.)
+
+Totals (round 2 vs fix round): identical.
+  conditional-form: total_theorems 25855 vs 25855; conditional 24 vs 24; tautological 4 vs 4
+  axiom-discharge:  total_findings 54 vs 54
+  exfalso-vacuous:  total_findings 1 vs 1
+  unused-hypothesis: total_findings 520 vs 520
+conditional-form summary line (stderr):
+  SUMMARY: 24 conditional-form, 4 tautological / 25855 total theorems
+grep -cE '^theorem ' still gives 44 (LCQFTCausalLocality.lean) and 5 (CausalComplementBridge.lean).
+Regenerated report files were restored afterwards:
+  git checkout -- .axiom-discharge-report.json .conditional-form-report.json .exfalso-vacuous-report.json .unused-hypothesis-report.json
+
+Module-header linter (report only): python3 scripts/check-module-header.py --dir PhysProof/Physics/QFT/Axioms --json <scratch>
+  CausalComplementBridge.lean: CONFORMING, position header, missing_sections [], lines 293
+  LCQFTCausalLocality.lean:    CONFORMING, position header, missing_sections [], lines 1152
+  (the linter's `lines` is len(text.split("\n")), one more than `wc -l` for a file ending in a newline)
+
+Axiom census (probes/check_axioms_round2.out, the fix-round probe re-run on the round-2 build,
+lean exit 0): 136 constants, 68 pure kernel, 0 sorryAx; output identical to
+probes/check_axioms_fix_round.out except the probe file name on two linter-warning lines.
+Build logs: 0 lines starting with "error", 0 "declaration uses 'sorry'" lines.
+
+================================================================
+Round 3 (fix for the round-2 reviews), run 2026-11-07 in the worktree on the round-3 source,
+after both module targets were built through the wrapper (exit 0; LCQFTCausalLocality
+recompiled, the unchanged CausalComplementBridge replayed). Source changes this round, all in
+LCQFTCausalLocality.lean: docstrings and comments (time-slice scope, "default fields", guard
+comment) and 10 new `assert_no_sorry` lines for placeholder-carrying definitions. No
+declaration statement, body or name changed.
+
+Commands (run from the worktree root):
+  python3 scripts/detect-conditional-form.py   -> exit 0
+  python3 scripts/detect-axiom-discharge.py   -> exit 0
+  python3 scripts/detect-exfalso-vacuous.py   -> exit 0
+  python3 scripts/detect-unused-hypothesis.py   -> exit 0
+
+Hits naming either new file (grep -c 'LCQFTCausalLocality\|CausalComplementBridge' <report>):
+  .axiom-discharge-report.json: 0
+  .conditional-form-report.json: 0
+  .exfalso-vacuous-report.json: 0
+  .unused-hypothesis-report.json: 0
+Hits naming any declaration of either file (scratch fix3_detector_names.py): the 80 distinct
+names declared at column 0; each name's last component searched as the end of a quoted JSON
+string, and, when longer than 5 characters, as a whole word, both with an identifier boundary
+on the left: 0 hits in every report. (Without the left boundary, `id` and `comp` match the
+tail of unrelated identifiers such as `halfGrid`; those 2 matches are instrument noise, not
+findings.)
+
+Totals (round 3 vs round 2): identical.
+  conditional-form: total_theorems 25855; conditional 24; tautological 4
+  axiom-discharge:  total_findings 54
+  exfalso-vacuous:  total_findings 1
+  unused-hypothesis: total_findings 520
+conditional-form summary line (stderr):
+  SUMMARY: 24 conditional-form, 4 tautological / 25855 total theorems
+grep -cE '^theorem ' still gives 44 (LCQFTCausalLocality.lean) and 5 (CausalComplementBridge.lean).
+Regenerated report files were restored afterwards:
+  git checkout -- .axiom-discharge-report.json .conditional-form-report.json .exfalso-vacuous-report.json .unused-hypothesis-report.json
+
+name-claim-lint (advisory, `python3 scripts/lint-name-claim.py`, exit 0; .name-claim-report.json
+restored with git checkout afterwards): one finding on this branch,
+  [MEDIUM] LCQFTCausalLocality.lean:970 trace_timeSlab_not_surjective, polarity: "negated name
+  token(s) ['not'] but the statement is a bare positive membership".
+  False positive: the linter reads only the first conjunct (`{x | x 0 = 0} ⊆ timeSlab`); the
+  third conjunct is `¬ Function.Surjective (traceQFT.push (regionEmbed TraceModel.timeSlab))`,
+  which is what the name says. Left as is.
+
+Module-header linter (report only): python3 scripts/check-module-header.py --dir PhysProof/Physics/QFT/Axioms --json <scratch>
+  CausalComplementBridge.lean: CONFORMING, position header, missing_sections [], lines 293
+  LCQFTCausalLocality.lean:    CONFORMING, position header, missing_sections [], lines 1182
+  (`wc -l` 1181; the linter counts one more, as before)
+
+Integration gates measured for the README integrator requests (report only, nothing written to
+tracked files; the tracked .sorry-db stayed byte-identical to HEAD):
+  python3 scripts/check-glossary-coverage.py --gate -> exit 1; HARD new-module-review for both
+    new paths; 336 HARD findings, 334 with the two files excluded, 334 with both paths added
+    to module_inventory in memory (request 2).
+  SORRY_DB_IN=.sorry-db SORRY_DB_OUT=<scratch> bash scripts/sorry-scan.sh -> exit 0; nodes
+    627 -> 629 (causal_complement_bridge, lcqft_causal_locality, both done); sorry records
+    866 -> 866; guard-normalised hash 6e7751d1 -> 067bbe34 (request 8).
+  python3 scripts/update-doc-state.py --check -> exit 1; 9 stale markers, 8 from this branch
+    (request 9).
+
+Axiom census (probes/check_axioms_round3.out, the fix-round probe re-run on the round-3 build,
+lean exit 0): 136 constants, 68 pure kernel, 0 sorryAx; output identical to
+probes/check_axioms_round2.out except the probe file name on two linter-warning lines.
+Build logs: 0 lines starting with "error", 0 "declaration uses 'sorry'" lines.
+The round-2 reviewer's rv_honesty.lean, copied to scratch and compiled against the round-3
+build: exit 0, 0 error lines.
