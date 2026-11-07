@@ -41,3 +41,32 @@ $ node tests/argon-decode.mjs   -> argon-decode: ok (920 checks), exit 0
 $ node tests/spa-client-regressions.mjs   -> PASS spa client regressions (5 groups), exit 0
 $ node evidence/served_text_check.mjs dashboard/dist/index.js   -> 4/4 PASS, exit 0 (evidence/served_text_check.out)
 $ mutant: old phrase re-injected into a copy of dist/index.js -> FAIL /papers and / with stale=["four minimal"], exit 1
+
+# Fix round 2 (2026-11-07 UTC), on top of 39aa7b728. No Lean file under PhysProof/ changed in this round either;
+# the only .lean edits are META evidence files, which the detectors do not scan. Re-run anyway:
+$ python3 scripts/detect-conditional-form.py   (exit 0)
+SUMMARY: 24 conditional-form, 4 tautological / 25806 total theorems
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+$ python3 scripts/detect-axiom-discharge.py   (exit 0)
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+$ python3 scripts/detect-exfalso-vacuous.py   (exit 0)
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+$ python3 scripts/detect-unused-hypothesis.py   (exit 0)
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+# Regenerated report files again differed only in the 'generated' timestamp; restored with git checkout -- <the four .json reports>.
+
+# Round-2 builds and checks
+$ flock ... env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridDiagonalGround   -> exit 0, Build completed successfully (18306 jobs), all Replayed (oleans current)
+$ flock ... bash scripts/lake-build.sh PhysProof.Targets.GridThreeBoxClusterOperatorAccess   -> exit 0, Build completed successfully (18434 jobs), all Replayed
+$ LEAN_PATH=$LP lean check_axioms_cited_names.lean   -> exit 0 (3 minimality controls incl. FGHK worst case; 15 #print axioms, all [propext, Classical.choice, Quot.sound])
+$ LEAN_PATH=$LP lean check_minimal_fghk_mutant_must_fail.lean   -> exit 1 as required (decide: proposition is false)
+$ node --check <5 edited .js>   -> OK
+$ node scripts/validate-dashboard-js.js   -> All pre-deploy validation checks passed, exit 0
+$ (cd dashboard && SKIP_PREBUILD=1 node esbuild.config.mjs)   -> exit 0, dist/index.js 18,729,849 bytes (local test build only; NOT for deploy)
+$ node tests/papers-reading-contract.mjs   -> PASS: 29 research routes ..., exit 0
+$ node tests/dashboard-smoke.js   -> All assertions passed, exit 0
+$ node tests/argon-decode.mjs   -> argon-decode: ok (920 checks)
+$ node tests/spa-client-regressions.mjs   -> PASS spa client regressions (5 groups)
+$ node evidence/served_text_check.mjs dashboard/dist/index.js   -> 4/4 PASS, exit 0
+$ mutant: old limit phrase re-injected into a copy of dist/index.js -> FAIL /papers and / stale=["No spectral-gap bound for diagonal Hamiltonians"], exit 1
+$ cmp .claude/skills/papers-index/SKILL.md .agents/skills/papers-index/SKILL.md   -> identical

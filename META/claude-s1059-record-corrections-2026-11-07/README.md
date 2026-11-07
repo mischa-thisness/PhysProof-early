@@ -10,19 +10,86 @@ Text corrections only, in the seven claimed files. No Lean file was added or
 changed, so there are no new declarations, no root import and no glossary or
 new-module review entry to request.
 
-The session-1059 publication credited `PhysProof/Physics/Quantum/GridDiagonalGround.lean`
-with theorems that do not exist. It described a "universal spectral-gap lower bound
-Δ ≥ 1 for computational-basis diagonal Hamiltonians" and "four minimal 3-qubit
-keys" (`FGH`, `FGK`, `FHJ`, `FJK`). The corrected text says what the Lean proves.
+The session-1059 records credited `PhysProof/Physics/Quantum/GridDiagonalGround.lean`
+with results it does not prove. Where each wrong statement came from (all checked
+with `git grep` at `ef1273f89`; corrected in fix round 2, see below):
+
+- `hasAreaLaw_basisState` and `gridHamiltonian_diagonal_basis_uniqueGround_and_gap`
+  appear only in the journal (`JOURNAL/session-1059.md:42`) and the heartbeat
+  (`heartbeats.md:95`, `:115`, `:137`). Neither exists. No dashboard string named them.
+- A Δ ≥ 1 gap for computational-basis diagonal Hamiltonians was claimed by the journal
+  (L1, L18, L36, L106), the heartbeat (L88, L92, L95, L115, L137), the continuity
+  record (`JOURNAL/continuity/session-1059-…-cmi.json` L14, L34), the dashboard tooltip
+  (`papers.js:29`, `client-app.js:5242`), the thesis (`site-registry.js:177`), the
+  reading-guide contribution (`reading-guide.js:34`) and the Argon copy of all three
+  (`catalog-data.js:3`). It is not proved.
+- "the four minimal 3-qubit keys" was in the dashboard strings only (tooltip, thesis,
+  contribution and the Argon copy), with no list. The list `FGH`, `FGK`, `FHJ`, `FJK`
+  was in the papers-index skill entry only (both `SKILL.md:62` mirrors). The heartbeat
+  (`heartbeats.md:101`) calls `FGH`, `FGK` "the four 3-tile keys". The journal never
+  claims four keys; only its paper title has "Four-Key Vault".
+
+The corrected text says what the Lean proves: two minimal keys, `FGH` and `FGK`, and
+no site `J`.
 
 | File:line | Wrong text (base `ef1273f89`) | Corrected to |
 |---|---|---|
 | `dashboard/src/html/papers.js:29` (tooltip, `String.raw` fragment) | "the four minimal 3-qubit keys for the 9-qubit cluster state … diagonal ground-state gap Δ ≥ 1" | "the two minimal 3-site recovery keys (FGH, FGK) for the 9-qubit cluster code … zero regional entropy for unique ground states of computational-basis diagonal operators (no spectral gap used)" |
 | `dashboard/src/html/client-app.js:5242` (`PP_PAPERS` tooltip, cooked template, `\\u` escapes kept) | same as above | same as above |
 | `dashboard/src/lib/site-registry.js:177` (thesis; served as `og:description` of `/cluster-area-law`) | "the four minimal 3-qubit keys … universal spectral-gap lower bound Δ ≥ 1 for computational-basis diagonal Hamiltonians" | the exact recovery criterion, whose only inclusion-minimal regions are FGH and FGK; the diagonal unique-ground theorem with "(no spectral gap is assumed or proved)" |
-| `dashboard/src/lib/reading-guide.js:34` (contribution and limit) | "classifies the four minimal 3-qubit keys … establishes Δ ≥ 1 for computational-basis diagonal ground states"; limit cites "axiomatic GridEntropySetup instances" | contribution states the criterion F ∧ G ∧ (H ∨ K), the two keys and the diagonal unique-ground theorem. Limit: no spectral-gap bound for diagonal Hamiltonians is proved, the only gap fact is the constructed `productHamiltonian` control, and the GridIsoperimetry calculus holds for normalized states on the open L×L grid |
+| `dashboard/src/lib/reading-guide.js:34` (contribution and limit) | "classifies the four minimal 3-qubit keys … establishes Δ ≥ 1 for computational-basis diagonal ground states"; limit cites "axiomatic GridEntropySetup instances" | contribution states the criterion F ∧ G ∧ (H ∨ K), the two keys and the diagonal unique-ground theorem. Limit: no general spectral-gap bound for computational-basis diagonal Hamiltonians is proved (wording sharpened in fix round 2), the only gap fact is the constructed `productHamiltonian` control, and the GridIsoperimetry calculus holds for normalized states on the open L×L grid |
 | `dashboard/src/argon/catalog-data.js:3` (frozen Argon copy: tip, contribution, limit of the one `/cluster-area-law` entry) | the same three wrong strings | the same corrected strings. The contribution and limit are copied from `reading-guide.js:34` with `json.dumps`. The file has no generator |
-| `.claude/skills/papers-index/SKILL.md:62` and `.agents/skills/papers-index/SKILL.md:62` (identical mirrors; `cmp` equal before and after) | "exact 4-key combinatorial criterion (`FGH`, `FGK`, `FHJ`, `FJK`)", "universal spectral-gap lower bound $\Delta \ge 1$ … (`GridDiagonalGround.lean`)", `GridDiagonalGround.lean` listed under `PhysProof/Targets/` | the real criteria and theorem names; the module path `PhysProof/Physics/Quantum/GridDiagonalGround.lean`; an explicit no-gap boundary; and a "Record errors, do not repeat" note naming the fabricated names and the paper's dangling anchor |
+| `.claude/skills/papers-index/SKILL.md:62` and `.agents/skills/papers-index/SKILL.md:62` (identical mirrors; `cmp` equal before and after) | "exact 4-key combinatorial criterion (`FGH`, `FGK`, `FHJ`, `FJK`)", "universal spectral-gap lower bound $\Delta \ge 1$ … (`GridDiagonalGround.lean`)", `GridDiagonalGround.lean` listed under `PhysProof/Targets/` | the real criteria and theorem names; the module path `PhysProof/Physics/Quantum/GridDiagonalGround.lean`; an explicit no-gap boundary; and a "Record errors, do not repeat" note naming the fabricated names, which record carried each wrong statement, and the paper's dangling anchor (provenance corrected in fix round 2) |
+
+## Fix round 2 (2026-11-07, new commit on top of `39aa7b728`)
+
+Two adversarial reviews of `39aa7b728` found one blocking defect, which this round fixes.
+
+- **Blocking, fixed.** The SKILL.md "Record errors, do not repeat" sentence pointed at
+  the wrong records. It said the journal, the heartbeat and the dashboard tooltips had
+  named `hasAreaLaw_basisState` and `gridHamiltonian_diagonal_basis_uniqueGround_and_gap`
+  and listed `FGH`, `FGK`, `FHJ`, `FJK`, and that "none of these exists", which also
+  covered `FGH` and `FGK`. The replacement is the reviewer's sentence, set in the
+  entry's code and math markup, with two additions, each checked with `git grep` at
+  `ef1273f89`:
+  - the reading-guide contribution also claimed Δ ≥ 1;
+  - `heartbeats.md:101` calls `FGH`, `FGK` "the four 3-tile keys".
+
+  The provenance list at the top of this README now gives the same attribution. The
+  edit is applied by `evidence/skill_fix_round2.py`, which requires each old string to
+  match exactly once and the two mirrors to be byte-identical before and after.
+- **Non-blocking, fixed.**
+  - "No spectral-gap bound for diagonal Hamiltonians is proved" now reads "No general
+    spectral-gap bound for computational-basis diagonal Hamiltonians is proved"
+    (SKILL.md, `reading-guide.js:34`, `catalog-data.js:3`). `productHamiltonian c` is
+    diagonal (`productHamiltonian_diagonal`, `GridProductGround.lean:81`) and has the
+    unit gap `productHamiltonian_gap`, so the old wording was too strong.
+  - The SKILL.md count wording now gives the paper's `20` modules as the paper's
+    count and the measured `22` (`21` cluster modules and `GridDiagonalGround.lean`).
+    It states that the module, line and guard counts do not reproduce, with the
+    measured values (one command, below).
+  - Integrator requests 4(a), 4(d), 4(e) and 8 are corrected, and `heartbeats.md:101`
+    is added to request 3.
+  - The Lean controls now include the worst case: `FGHK` distinguishes but is not
+    minimal, and `FGH` is minimal. There is also a mutant that must fail.
+- **Not changed (outside this task's focus, though the files are claimed; integrator request 8).** The dashboard strings still
+  carry the paper's unqualified headline counts "+10,275 Lean lines, 282 pure-kernel
+  declarations, 94 controls" (`papers.js:29`, `client-app.js:5242`,
+  `site-registry.js:177`, `reading-guide.js:34`, `catalog-data.js:3`). Only the SKILL.md
+  entry says they do not reproduce. They should be recounted and replaced together.
+
+Count measurement (run right before writing the SKILL.md numbers):
+
+```
+files=$(git diff --name-status 008fad118 ef1273f89 -- 'PhysProof/*.lean' | awk '$1=="A"{print $2}')
+# sum of `git show ef1273f89:$f | wc -l` and of `grep -c '^assert_pure_kernel'` over $files
+modules=22 lines=5226 guards=60          (21 GridThreeBoxCluster* + GridDiagonalGround.lean)
+GridIsoperimetry.lean  008fad118: lines=16808 guards=586   ef1273f89: lines=22798 guards=809
+```
+
+`GridIsoperimetry.lean` is unchanged between `008fad118` and `5e0ee4a49~1`
+(`git diff --quiet` exits 0). So the spec's window, which starts at `5e0ee4a49~1`, and
+the window that starts at `008fad118` give the same +5,990 lines and +223 guards.
 
 **A wrong name the brief did not list.** `GridEntropySetup`, cited in the reading-guide
 limit and in the Argon copy, is not a declaration anywhere in the repo
@@ -85,16 +152,31 @@ All names below compiled against this worktree's `.lake` oleans with
   present and none of the stale phrases appears (`four minimal`, `FHJ`, `FJK`,
   `Δ ≥ 1`, its `\u` escape, `diagonal ground-state gap`, `universal spectral-gap`,
   `GridEntropySetup`, `hasAreaLaw_basisState`,
-  `gridHamiltonian_diagonal_basis_uniqueGround_and_gap`). Every inline script and
-  `/argon.js` parses in V8. Result: 4/4 PASS (`evidence/served_text_check.out`).
+  `gridHamiltonian_diagonal_basis_uniqueGround_and_gap`, and since round 2 the
+  over-strong `No spectral-gap bound for diagonal Hamiltonians`). Every inline script
+  and `/argon.js` parses in V8. Result: 4/4 PASS (`evidence/served_text_check.out`,
+  re-run on a fresh round-2 build).
 - **Mutant (served text).** In a copy of the built worker I put the old phrase "the
   four minimal 3-qubit keys for the 9-qubit cluster state" back in place of one of
   the three occurrences of the new phrase. The same checker then FAILed on `/papers`
   and `/` (`stale=["four minimal"]`) and exited 1. The check depends on the phrase.
-- **Non-vacuity (Lean).** In `evidence/check_axioms_cited_names.lean`,
-  `threeBoxCluster_minimal_distinguishing_iff` is used to prove that the third
-  triple `{F,H,K}` is *not* an inclusion-minimal distinguishing region. So the
-  theorem's two-triple list does exclude a third 3-site set.
+  Round 2 adds a second mutant. In a copy of the round-2 build I put the old limit
+  phrase "No spectral-gap bound for diagonal Hamiltonians is proved" back in place of
+  the first of its two occurrences in `index.js`. The checker FAILed on `/papers` and
+  `/` with exactly that stale phrase and exited 1.
+- **Non-vacuity (Lean).** `evidence/check_axioms_cited_names.lean` has three
+  controls that use `threeBoxCluster_minimal_distinguishing_iff`. All compile (exit 0):
+  - The triple `{F,H,K}` is *not* inclusion-minimal. This control is weak: `{F,H,K}`
+    lacks `G`, so it does not distinguish the pair at all.
+  - (Round 2, the worst case.) `{F,G,H,K}` *does* distinguish the pair: it satisfies
+    F ∧ G ∧ (H ∨ K), by `threeBoxCluster_reducedDensity_ne_iff`. It is still *not*
+    inclusion-minimal. So the theorem rejects a distinguishing region, not only a
+    non-distinguishing one.
+  - (Round 2, the positive side.) `{F,G,H}` is inclusion-minimal, via `.mpr (Or.inl rfl)`.
+- **Mutant (Lean, round 2).** `evidence/check_minimal_fghk_mutant_must_fail.lean`
+  claims `{F,G,H,K}` is inclusion-minimal and closes the reduced goal with `decide`.
+  It fails (exit 1): "Tactic `decide` proved that the proposition … is false"
+  (`evidence/check_minimal_fghk_mutant_must_fail.out`).
 - **Mutant (Lean).** `evidence/check_axioms_retracted_names_must_fail.lean` runs
   `#check` on `hasAreaLaw_basisState`,
   `gridHamiltonian_diagonal_basis_uniqueGround_and_gap` and
@@ -106,11 +188,12 @@ All names below compiled against this worktree's `.lake` oleans with
 - It changes no Lean statement or proof. It proves no gap bound, and it does not
   prove the region counts (96 E-regions, 320 C∧¬E, 96 private) in Lean. Those
   counts remain prose arithmetic, and the skill text now says so.
-- It does not recount the headline numbers "+10,275 Lean lines, 282 pure-kernel
-  declarations, 94 controls, 20 new modules". The finding paper-counts-not-reproduced
-  says they do not reproduce. I left them as the paper's numbers, and the skill
-  entry now says they are unreproduced. A recount over a stated commit window is an
-  integrator request.
+- It does not replace the headline numbers "+10,275 Lean lines, 282 pure-kernel
+  declarations, 94 controls, 20 new modules" in the dashboard strings. I re-measured
+  the module, line and guard counts (fix round 2, above), and they do not reproduce.
+  The SKILL.md entry gives the measured values. The five dashboard strings still carry
+  the paper's numbers unqualified. I did not measure the `94` controls. Replacing the
+  numbers in the paper and on the dashboard together is integrator request 8.
 - It does not correct the journal, heartbeats, continuity record, paper body, live
   event or live site. Those files are outside the claim; see the requests below.
   The live site changes only after integration and `make deploy`.
@@ -153,7 +236,8 @@ build at step 3, after every `scripts/bundle-*.js` paper bundler. My local
    - `heartbeats.md:92`: `& Diagonal Ground-State Gap Δ ≥ 1` → `& Unique Diagonal Grounds Have Zero Regional Entropy`.
    - `heartbeats.md:93`: `` `ae498119...` `` → `` `1761cdb0...` ``.
    - `heartbeats.md:95`: replace the whole bullet with:
-     ``   - `GridDiagonalGround.lean` (`ac7e0b4b...`, `140` lines) proves `diagonal_uniqueGround_eq_phase_productGround` (`line 61`: a unique normalized ground of a computational-basis diagonal operator `Matrix.diagonal d` is a single basis state `productGround c` up to global phase) and `diagonal_uniqueGround_entropy_zero` (`line 82`: hence every regional von Neumann entropy is zero), with no gap, locality or Hermiticity premise; `4` controls at `lines 91, 102, 116, 124` (the constructed `productHamiltonian c` inhabits the hypotheses and has the unit gap `productHamiltonian_gap`; the zero operator's entangled Bell ground shows uniqueness is needed; a nonreal global phase; the empty grid). No spectral-gap bound for diagonal Hamiltonians is proved.``
+     ``   - `GridDiagonalGround.lean` (`ac7e0b4b...`, `140` lines) proves `diagonal_uniqueGround_eq_phase_productGround` (`line 61`: a unique normalized ground of a computational-basis diagonal operator `Matrix.diagonal d` is a single basis state `productGround c` up to global phase) and `diagonal_uniqueGround_entropy_zero` (`line 82`: hence every regional von Neumann entropy is zero), with no gap, locality or Hermiticity premise; `4` controls at `lines 91, 102, 116, 124` (the constructed `productHamiltonian c` inhabits the hypotheses and has the unit gap `productHamiltonian_gap`; the zero operator's entangled Bell ground shows uniqueness is needed; a nonreal global phase; the empty grid). No general spectral-gap bound for computational-basis diagonal Hamiltonians is proved.``
+   - `heartbeats.md:101`: `only when $A$ holds one of the four 3-tile keys $FGH, FGK$` → `only when $A$ contains one of the two minimal 3-tile keys $FGH, FGK$` (`threeBoxCluster_minimal_distinguishing_iff`).
    - `heartbeats.md:115`: `(38, 176, 350, 11, "  hasAreaLaw_basisState (S=0); gap >= 1")` → `(38, 176, 350, 11, "  diagonal_uniqueGround_entropy_zero (S=0)")`.
    - `heartbeats.md:137`: text content `  hasAreaLaw_basisState (S=0); gap &gt;= 1` → `  diagonal_uniqueGround_entropy_zero (S=0)`.
 4. **Dated follow-up in the next journal** (`JOURNAL/session-1059.md` is immutable).
@@ -162,12 +246,12 @@ build at step 3, after every `scripts/bundle-*.js` paper bundler. My local
      - Its SHA-256 is `ac7e0b4b85f07a5164ad389ee91afecada0d26d7d46ffe3ffa61fc1967ce6f29`, not `be9697324b…` (L21, L42).
      - It exports `diagonal_uniqueGround_eq_phase_productGround` (L61) and `diagonal_uniqueGround_entropy_zero` (L82). Its controls are at L91/102/116/124.
      - `hasAreaLaw_basisState` and `gridHamiltonian_diagonal_basis_uniqueGround_and_gap` exist on no ref, and neither do `gridHamiltonian`, `hasAreaLaw` or `hasUniqueGroundState`.
-     - The module uses no gap, and no spectral-gap bound for computational-basis diagonal Hamiltonians is proved. Its only gap fact is `productHamiltonian_gap` (GridProductGround.lean:159), for the constructed `productHamiltonian c`. `zeroHamiltonian_gap_control` (:259) is a pure-kernel counterexample to the universal wording.
-     - This corrects L1 (title), L16, L18, L36, L42 and L106.
+     - The module uses no gap, and no general spectral-gap bound for computational-basis diagonal Hamiltonians is proved. Its only gap fact is `productHamiltonian_gap` (GridProductGround.lean:159), for the constructed `productHamiltonian c`. `zeroHamiltonian_gap_control` (:259) is a pure-kernel counterexample to the universal wording.
+     - This corrects L1 (title), L18, L36, L42 and L106. (L16 makes no gap or diagonal claim and needs no correction.)
    - (b) GridThreeBoxClusterLogicalZSupport.lean SHA-256 is `1761cdb023fc5a2db41340bf06b55f4b29ed7800e7330331b257bd58c3f8f98f`, not `ae4981197f…` (L20, L40). `threeBoxClusterLogicalZGate_exists_iff` is at L197, not L198.
    - (c) The mobile SVG SHA-256 (L72) is `005902d2e782ed4dfdbc812225c201a5dd068b197e8b5ea966e0b508fedc3806`.
-   - (d) The Section-52 table (L52–55): use the 42 names in source order from `evidence/section52-names.txt`, which is generated by `awk 'NR>=18713 && NR<=19604 && /^theorem /' PhysProof/Targets/GridIsoperimetry.lean`. The group descriptions should condition on A∆B, not on A.
-   - (e) The cluster code has two inclusion-minimal recovery regions, FGH and FGK (`threeBoxCluster_minimal_distinguishing_iff`). The "four minimal keys" and "FHJ, FJK" wording is corrected on this branch.
+   - (d) The Section-52 table, rows A–C (L52–54; keep row D at L55, the 3 `bellGridState` controls): use the 42 names in source order from `evidence/section52-names.txt`, which is generated by `awk 'NR>=18713 && NR<=19604 && /^theorem /' PhysProof/Targets/GridIsoperimetry.lean` (use this range: the spec's `NR<=19620` also picks up `isoperimetry_equality_two_by_two` at L19609 and returns 43). The group descriptions should condition on A∆B, not on A.
+   - (e) Optional, for the record: the cluster code has exactly two inclusion-minimal recovery regions, FGH and FGK (`threeBoxCluster_minimal_distinguishing_iff`). The journal itself never claimed four keys or named FHJ/FJK. The "four minimal 3-qubit keys" wording (dashboard) and the FHJ/FJK list (papers-index skill) are corrected on this branch. The heartbeat's "four 3-tile keys" is request 3 (`heartbeats.md:101`).
 5. **Continuity record**
    `JOURNAL/continuity/session-1059-cluster-logical-z-operator-access-diagonal-ground-and-symmdiff-sdiff-cmi.json`:
    - line 14: the title's `computational-basis diagonal ground-state gap (Delta >= 1)` → `computational-basis diagonal unique-ground zero entropy (no gap)`;
@@ -185,9 +269,16 @@ build at step 3, after every `scripts/bundle-*.js` paper bundler. My local
    thesis, `reading-guide.js` and the papers-index SKILL.md against the declaration
    index. `evidence/served_text_check.mjs` is a narrower model of it.
 8. **Counts.** Recount the cluster-area-law headline numbers with one command over a
-   stated commit window (the verifier measured 22 new modules, 60 + 223 guards and
-   5,226 + 5,990 lines between `008fad118` and HEAD). Update the paper, the four
-   dashboard strings and the skill entry together. Also add the paper to
+   stated commit window, then update the paper, the five dashboard strings
+   (`papers.js:29`, `client-app.js:5242`, `site-registry.js:177`, `reading-guide.js:34`,
+   `catalog-data.js:3`) and the skill entry together. The measured values (fix round 2):
+   - the 22 modules added by `git diff --name-status 008fad118 ef1273f89` have 5,226
+     lines and 60 guards;
+   - `GridIsoperimetry.lean` grows by 5,990 lines and 223 guards between `5e0ee4a49~1`
+     (the spec's window) and `ef1273f89`. `008fad118` gives the same numbers, since the
+     file is unchanged between `008fad118` and `5e0ee4a49~1`.
+
+   I did not count the `94` controls. Also add the paper to
    `Papers/README.md` and reconcile the README's "24 papers" with its "23-paper
    status ledger".
 9. **Mischa decides** how to handle a published honesty violation by the integrator

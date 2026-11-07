@@ -44,3 +44,28 @@ example : ¬ (reducedDensity threeBoxClusterState ({(1, 2), (0, 1), (0, 0)} : Fi
   intro h
   rcases (threeBoxCluster_minimal_distinguishing_iff _).mp h with h1 | h1 <;>
     exact absurd h1 (by decide)
+
+-- Control at the worst case (fix round 2): the four-site region F,G,H,K distinguishes the pair
+-- (it satisfies F ∧ G ∧ (H ∨ K)) but is NOT inclusion-minimal, because it strictly contains
+-- both triples. So the theorem rejects a distinguishing region, not only a non-distinguishing one.
+open PhysProof.GridQuantumState PhysProof.GridAreaLaw in
+example :
+    reducedDensity threeBoxClusterState ({(1, 2), (1, 1), (0, 1), (0, 0)} : Finset (Vertex 3)) ≠
+        reducedDensity threeBoxClusterPartner ({(1, 2), (1, 1), (0, 1), (0, 0)} : Finset (Vertex 3)) ∧
+      ¬ (reducedDensity threeBoxClusterState ({(1, 2), (1, 1), (0, 1), (0, 0)} : Finset (Vertex 3)) ≠
+          reducedDensity threeBoxClusterPartner ({(1, 2), (1, 1), (0, 1), (0, 0)} : Finset (Vertex 3)) ∧
+        ∀ B : Finset (Vertex 3), B ⊂ {(1, 2), (1, 1), (0, 1), (0, 0)} →
+          reducedDensity threeBoxClusterState B = reducedDensity threeBoxClusterPartner B) := by
+  refine ⟨(threeBoxCluster_reducedDensity_ne_iff _).mpr (by decide), ?_⟩
+  intro h
+  rcases (threeBoxCluster_minimal_distinguishing_iff _).mp h with h1 | h1 <;>
+    exact absurd h1 (by decide)
+
+-- Control (positive side): F,G,H is an inclusion-minimal distinguishing region.
+open PhysProof.GridQuantumState PhysProof.GridAreaLaw in
+example :
+    reducedDensity threeBoxClusterState ({(1, 2), (1, 1), (0, 1)} : Finset (Vertex 3)) ≠
+        reducedDensity threeBoxClusterPartner ({(1, 2), (1, 1), (0, 1)} : Finset (Vertex 3)) ∧
+      ∀ B : Finset (Vertex 3), B ⊂ {(1, 2), (1, 1), (0, 1)} →
+        reducedDensity threeBoxClusterState B = reducedDensity threeBoxClusterPartner B :=
+  (threeBoxCluster_minimal_distinguishing_iff _).mpr (Or.inl rfl)

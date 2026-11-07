@@ -6,12 +6,12 @@ const env = { PHYSPROOF: { get: async () => null } };
 const ctx = { waitUntil() {} };
 const BAD = ['four minimal', 'FHJ', 'FJK', 'Δ ≥ 1', '\\u0394 \\u2265 1', 'diagonal ground-state gap',
   'universal spectral-gap', 'GridEntropySetup', 'hasAreaLaw_basisState',
-  'gridHamiltonian_diagonal_basis_uniqueGround_and_gap'];
+  'gridHamiltonian_diagonal_basis_uniqueGround_and_gap', 'No spectral-gap bound for diagonal Hamiltonians'];
 const GOOD = {
   '/papers': ['two minimal 3-site recovery keys (FGH, FGK)'],
   '/cluster-area-law': ['two 3-site keys FGH and FGK', 'no spectral gap is assumed or proved'],
   '/': ['two minimal 3-site recovery keys (FGH, FGK)'],
-  '/argon.js': ['two minimal 3-site recovery keys (FGH, FGK)', 'No spectral-gap bound for diagonal Hamiltonians is proved'],
+  '/argon.js': ['two minimal 3-site recovery keys (FGH, FGK)', 'No general spectral-gap bound for computational-basis diagonal Hamiltonians is proved'],
 };
 let fail = 0;
 for (const route of Object.keys(GOOD)) {
