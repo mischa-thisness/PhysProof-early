@@ -1,8 +1,8 @@
 {
   "task": "claude-lattice-gap-honesty-2026-11-07",
-  "round": "round 2 (polish after the round-1 recheck of 4d22f7dd12656c061b98ab1b0fd82610a9d61057; recheck verdict accept, no blocking items)",
+  "round": "round 2 fix (answering two adversarial reviews of f4fc61a742520a7b8c59bb51f338ff4f6ca78543 with two blocking record items; earlier: round 2 polish of 4d22f7dd12656c061b98ab1b0fd82610a9d61057)",
   "base_sha": "ef1273f8925a327a336a40fbf26621847334c5a2",
-  "previous_head": "4d22f7dd12656c061b98ab1b0fd82610a9d61057",
+  "previous_head": "f4fc61a742520a7b8c59bb51f338ff4f6ca78543",
   "branch": "claude/claude-lattice-gap-honesty-2026-11-07",
   "toolchain": {
     "lean-toolchain": "leanprover/lean4:v4.36.0-rc2",
@@ -10,6 +10,24 @@
     "mathlib": "9d581dff (lake-manifest)"
   },
   "sha256_final": {
+    "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean": "ea5607ba799b40c1993dba345f447766fc4e0c16a5b22cf193ba493ce60d77d3",
+    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean": "96a829290ecbcbd3f3ee7279a16ef0f7e2a95f97c4a9bac96e6819fabf759ce0",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean": "3906c39553c4e14f076c419a10a7db25455cf337e03fc85850f12cd928137bc9",
+    "PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean": "4253679f195a067ce2ce3eced48d1f6025c82ad2ce33d61f98e92e46ecc4d5c8",
+    "META/claude-lattice-gap-honesty-2026-11-07/README.md": "619f4cdecedcb165062a79e137bba5cc08b665e4592cedccae4be3a0807275ce",
+    "META/claude-lattice-gap-honesty-2026-11-07/detectors.txt": "d127ab6e18ab277712531c73e89c4f7756f859106e2d53acf4566942a55f70c8",
+    "META/claude-lattice-gap-honesty-2026-11-07/code_token_check.py": "41a31e919c8f201978f3ad73003bd5a83ebd8637406ad7e2008ec8d510bb387d",
+    "META/claude-lattice-gap-honesty-2026-11-07/check_axioms_lattice_gap_honesty.lean": "6701d1f111b2a9959243773c440f663c8a816c68237e634acc071e9e44575f3a",
+    "META/claude-lattice-gap-honesty-2026-11-07/check_axioms_lattice_gap_honesty.out": "cec6fe5bf432beb1251e6cf37672ababd950f724ce9b3b2aed776021b691a6b0",
+    "META/claude-lattice-gap-honesty-2026-11-07/check_module_constants.lean": "ebe567338865ae65cb2421640ce812955b0b60318d921fe100f67cc5f4265c48",
+    "META/claude-lattice-gap-honesty-2026-11-07/check_module_constants.out": "039b9f3a7aca4669500f476d17a692b7118dce081a9b3c2f04160b6c0f3b2c61"
+  },
+  "sha256_base": {
+    "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean": "15fc7a8c421cf426ea5c8981def47f9dc70ce1ec6dc503688fd45962ff8d8675",
+    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean": "e8db5e92e42273bdfdabb92c48cd326ce32e9fa438a84cf4ec5906e62e427102",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean": "600613f91dc0f4c52a7acaf69a04023bd50f812712a05024044713521114b848"
+  },
+  "sha256_previous_head": {
     "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean": "ea5607ba799b40c1993dba345f447766fc4e0c16a5b22cf193ba493ce60d77d3",
     "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean": "96a829290ecbcbd3f3ee7279a16ef0f7e2a95f97c4a9bac96e6819fabf759ce0",
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean": "0c62dfcce6b844b3501d6cd9bf2b3ebd4c914fed21e419002e8da9650c19fdd4",
@@ -20,27 +38,11 @@
     "META/claude-lattice-gap-honesty-2026-11-07/check_axioms_lattice_gap_honesty.lean": "6701d1f111b2a9959243773c440f663c8a816c68237e634acc071e9e44575f3a",
     "META/claude-lattice-gap-honesty-2026-11-07/check_axioms_lattice_gap_honesty.out": "cec6fe5bf432beb1251e6cf37672ababd950f724ce9b3b2aed776021b691a6b0"
   },
-  "sha256_base": {
-    "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean": "15fc7a8c421cf426ea5c8981def47f9dc70ce1ec6dc503688fd45962ff8d8675",
-    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean": "e8db5e92e42273bdfdabb92c48cd326ce32e9fa438a84cf4ec5906e62e427102",
-    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean": "600613f91dc0f4c52a7acaf69a04023bd50f812712a05024044713521114b848"
-  },
-  "sha256_previous_head": {
-    "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean": "da9a03a8676261c7353b2e5c02754e9b4e20fc624339529fed6b6ddbf0d0c5f9",
-    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean": "e3afcc147de988f9540745e0724a916d74a89efa6f0b6098157b554ffb541ac5",
-    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean": "ad1e7c64f12be74a76dff6a592f6f984a2b5c521d52222fd9d2c4cd15a38976a",
-    "PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean": "19750bd14a3c533c959789f84d96cf0e79d609dc1f9eefad4f5e153fe3881c4a",
-    "META/claude-lattice-gap-honesty-2026-11-07/README.md": "8f69cce781ee49470e2a3737fe5b3f92e8081e6fc96dad36edb4c9ed8b419fce",
-    "META/claude-lattice-gap-honesty-2026-11-07/detectors.txt": "0a0ece24a2e4c80a787583ff2d4b04f69eb9336df77219cf8827f80947bcc804",
-    "META/claude-lattice-gap-honesty-2026-11-07/code_token_check.py": "41a31e919c8f201978f3ad73003bd5a83ebd8637406ad7e2008ec8d510bb387d",
-    "META/claude-lattice-gap-honesty-2026-11-07/check_axioms_lattice_gap_honesty.lean": "6701d1f111b2a9959243773c440f663c8a816c68237e634acc071e9e44575f3a",
-    "META/claude-lattice-gap-honesty-2026-11-07/check_axioms_lattice_gap_honesty.out": "cec6fe5bf432beb1251e6cf37672ababd950f724ce9b3b2aed776021b691a6b0"
-  },
   "source_mtimes": {
     "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean": "2026-11-06T21:28:49.910677-07:00",
     "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean": "2026-11-06T21:28:41.083261-07:00",
-    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean": "2026-11-06T21:28:49.908642-07:00",
-    "PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean": "2026-11-06T21:29:11.319613-07:00"
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean": "2026-11-06T22:05:05.555453-07:00",
+    "PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean": "2026-11-06T22:05:05.556873-07:00"
   },
   "build_command_template": "cd /home/mischa/projects/PhysProof/.worktrees/claude-lattice-gap-honesty-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-2.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.<Module>",
   "builds_final": [
@@ -48,8 +50,10 @@
       "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
       "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-lattice-gap-honesty-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-2.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.TransferMatrix",
       "exit_code": 0,
-      "finished_at": "2026-11-06T21:30:09-07:00",
-      "olean_mtime": "2026-11-06T21:30:06.876261-07:00",
+      "started_at": "2026-11-06T22:05:31-07:00",
+      "finished_at": "2026-11-06T22:05:43-07:00",
+      "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/fixround/final_Physics.QFT.Constructive.TransferMatrix.log",
+      "olean_mtime": "2026-11-06T22:05:43.120183-07:00",
       "last_lines": [
         "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.Analytic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
         "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
@@ -82,8 +86,10 @@
       "module": "PhysProof.Physics.QFT.Constructive.LatticeLimit",
       "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-lattice-gap-honesty-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-2.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.LatticeLimit",
       "exit_code": 0,
-      "finished_at": "2026-11-06T21:30:40-07:00",
-      "olean_mtime": "2026-11-06T21:30:38.827634-07:00",
+      "started_at": "2026-11-06T22:05:43-07:00",
+      "finished_at": "2026-11-06T22:05:48-07:00",
+      "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/fixround/final_Physics.QFT.Constructive.LatticeLimit.log",
+      "olean_mtime": "2026-11-06T22:05:48.520163-07:00",
       "last_lines": [
         "Note: This linter can be disabled with `set_option linter.style.longLine false`",
         "✔ [7177/7177] Ran PhysProof.Physics.QFT.Constructive.LatticeLimit:irArts",
@@ -112,8 +118,10 @@
       "module": "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit",
       "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-lattice-gap-honesty-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-2.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit",
       "exit_code": 0,
-      "finished_at": "2026-11-06T21:32:34-07:00",
-      "olean_mtime": "2026-11-06T21:32:30.907940-07:00",
+      "started_at": "2026-11-06T22:05:48-07:00",
+      "finished_at": "2026-11-06T22:06:09-07:00",
+      "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/fixround/final_Physics.QFT.Constructive.LatticeLimitStatementAudit.log",
+      "olean_mtime": "2026-11-06T22:06:08.592094-07:00",
       "last_lines": [
         "warning: PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
         "warning: PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
@@ -133,8 +141,10 @@
       "module": "PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects",
       "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-lattice-gap-honesty-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-2.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects",
       "exit_code": 0,
-      "finished_at": "2026-11-06T21:33:08-07:00",
-      "olean_mtime": "2026-11-06T21:33:05.754346-07:00",
+      "started_at": "2026-11-06T22:06:09-07:00",
+      "finished_at": "2026-11-06T22:06:22-07:00",
+      "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/fixround/final_Physics.QFT.Constructive.LatticeGapRung4Objects.log",
+      "olean_mtime": "2026-11-06T22:06:21.852049-07:00",
       "last_lines": [
         "⚠ [7539/7539] Ran PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects:irArts",
         "warning: PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
@@ -144,7 +154,7 @@
       "errors": []
     }
   ],
-  "build_note": "Round 2: the four wrapper builds above (logs /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/final_*.log, exits in /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/final_exits.txt) ran after the last Lean source edit of round 2; each reports success and every olean is newer than its source. Inside them Lake also recompiled ContinuumLimit (in the LatticeLimit build) and RenormalizationGroup (in the LatticeGapRung4Objects build), both downstream of TransferMatrix.",
+  "build_note": "Round 2 fix: the four wrapper builds above (logs /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/fixround/final_*.log, exits in /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/fixround/final_exits.txt) ran after the last Lean source edit of the round-2 fix; each reports success and every olean is newer than its source. Inside them Lake also recompiled ContinuumLimit (in the LatticeLimit build) and RenormalizationGroup (in the LatticeGapRung4Objects build), both downstream of TransferMatrix.",
   "downstream_builds": {
     "command_template": "cd /home/mischa/projects/PhysProof/.worktrees/claude-lattice-gap-honesty-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-2.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.<Module>",
     "results": [
@@ -155,7 +165,7 @@
       "PhysProof.Physics.QFT.Constructive.SymmetryRecovery exit 0 :: Build completed successfully (7177 jobs).",
       "PhysProof.Targets.ConstructiveProofChain exit 0 :: Build completed successfully (18363 jobs)."
     ],
-    "note": "Results recorded for 9c90f467a1701ce996e7ee58ee1cf563518a788e. Fix-round and round-2 edits to TransferMatrix.lean and LatticeLimit.lean are comment/docstring only (code tokens identical to base, to 9c90f467a and to 4d22f7dd12656c061b98ab1b0fd82610a9d61057); round-2 edits to all four Lean files are comment/docstring only (code tokens identical to 4d22f7dd12656c061b98ab1b0fd82610a9d61057). The downstream importers (ContinuumLimit, TransferMatrixKernelAudit, WilsonOSTransferKernel, WilsonTransferSquareRoot, ConstructiveProofChain, root PhysProof) are rebuilt in the parent's combined probe, not by this worker; ContinuumLimit and RenormalizationGroup were recompiled in round 2 only as dependencies of the LatticeLimit and LatticeGapRung4Objects wrapper builds."
+    "note": "Results recorded for 9c90f467a1701ce996e7ee58ee1cf563518a788e. Fix-round, round-2 and round-2 fix edits to TransferMatrix.lean and LatticeLimit.lean are comment/docstring only (code tokens identical to base); round-2 and round-2 fix edits to all four Lean files are comment/docstring only (code tokens identical to 4d22f7dd12656c061b98ab1b0fd82610a9d61057 and to f4fc61a742520a7b8c59bb51f338ff4f6ca78543). The downstream importers (ContinuumLimit, TransferMatrixKernelAudit, WilsonOSTransferKernel, WilsonTransferSquareRoot, ConstructiveProofChain, root PhysProof) are rebuilt in the parent's combined probe, not by this worker; ContinuumLimit and RenormalizationGroup were recompiled in round 2 and in the round-2 fix only as dependencies of the LatticeLimit and LatticeGapRung4Objects wrapper builds."
   },
   "code_token_checks_vs_base": {
     "LatticeLimit": [
@@ -190,9 +200,9 @@
   "axiom_check": {
     "file": "META/claude-lattice-gap-honesty-2026-11-07/check_axioms_lattice_gap_honesty.lean",
     "command": "LEAN_PATH=<worktree .lake/build/lib/lean + .lake/packages/*/.lake/build/lib/lean> ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_lattice_gap_honesty.lean",
-    "started_at": "2026-11-06T21:33:37-07:00",
-    "finished_at": "2026-11-06T21:34:06-07:00",
-    "timing_note": "Round 2: run after the last Lean source edit and after all four round-2 wrapper builds (last finished 2026-11-06T21:33:08-07:00), from a copy in /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/; output identical to the 4d22f7dd1 output.",
+    "started_at": "2026-11-06T22:06:43-07:00",
+    "finished_at": "2026-11-06T22:06:49-07:00",
+    "timing_note": "Round 2 fix: run after the last Lean source edit and after all four round-2 fix wrapper builds (last finished 2026-11-06T22:06:22-07:00), from a copy in /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/fixround/; output byte-identical to the committed f4fc61a74 .out (after the same trailing EXIT 0 line).",
     "exit_code": 0,
     "print_axioms": {
       "PhysProof.Constructive.LatticeLimitStatementAudit.transferEv1_closed_form": [
@@ -520,7 +530,7 @@
     "count": 64,
     "all_new_declarations_pure_kernel": true,
     "note": "latticeGapSurvivesContinuumLimit_unconditional is listed as a control: it still depends on sorryAx (unchanged target).",
-    "run_copy": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/check_axioms_lattice_gap_honesty.lean (byte-identical to the META file; output copied back to the META .out)"
+    "run_copy": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/fixround/check_axioms_lattice_gap_honesty.lean (byte-identical to the META file)"
   },
   "reviewer_probe": {
     "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/review-honesty/check_rung4_degenerate_N.lean",
@@ -529,8 +539,27 @@
   },
   "earlier_heads": [
     "9c90f467a1701ce996e7ee58ee1cf563518a788e",
-    "4d22f7dd12656c061b98ab1b0fd82610a9d61057"
+    "4d22f7dd12656c061b98ab1b0fd82610a9d61057",
+    "f4fc61a742520a7b8c59bb51f338ff4f6ca78543"
   ],
   "round2_changes": "Docstring/comment text only in all four Lean files (code tokens identical to 4d22f7dd12656c061b98ab1b0fd82610a9d61057): N >= 2 qualifiers on rung4_inequality_on_strong_window, the module docstring (continuum bullet, section E), PinnedPrefactorBound and rung4Shape_pinned_forces_prefactor_bound; 'asserts nothing' qualified in the audit (two places), TransferMatrix.lean:1229 and LatticeLimit.lean:255-256 (line count kept). README: round-2 section, line table refreshed, integrator requests 1 and 12-14. No declaration added, removed or changed.",
-  "code_token_check_script": "Unchanged in round 2. The round-1 recheck note (string literal containing '/-' mis-tokenized) does not hold: at depth 0 a double quote consumes the whole literal before later characters are examined; test in /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/tokcheck/ (a.lean vs b.lean CODE IDENTICAL with '/-', '-/', '--' inside literals; a.lean vs c.lean reports the changed literal). Known limitation: a character literal '\"' would open a string; none occurs in the checked files."
+  "code_token_check_script": "Unchanged in round 2. The round-1 recheck note (string literal containing '/-' mis-tokenized) does not hold: at depth 0 a double quote consumes the whole literal before later characters are examined; test in /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/tokcheck/ (a.lean vs b.lean CODE IDENTICAL with '/-', '-/', '--' inside literals; a.lean vs c.lean reports the changed literal). Known limitation: a character literal '\"' would open a string; none occurs in the checked files.",
+  "constant_scan": {
+    "file": "META/claude-lattice-gap-honesty-2026-11-07/check_module_constants.lean",
+    "output": "META/claude-lattice-gap-honesty-2026-11-07/check_module_constants.out",
+    "started_at": "2026-11-06T22:06:49-07:00",
+    "finished_at": "2026-11-06T22:06:53-07:00",
+    "exit_code": 0,
+    "LatticeLimitStatementAudit": "22 constants, all non-internal, for 21 source declarations (8 base + 13 new); the extra one is PhysProof.latticeMassGap.congr_simp, kernel trio only",
+    "LatticeGapRung4Objects": "64 constants, 44 non-internal, for 43 source declarations; the extra non-internal one is PhysProof.Constructive.RGFlow.mk.congr_simp, kernel trio only"
+  },
+  "gate_status": {
+    "measured_on": "git archive copies of ef1273f89 (base) and f4fc61a742520a7b8c59bb51f338ff4f6ca78543 (head; the round-2 fix changes no code token) under /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/fixround/{base,head}_tree with the 641 META files named by the glossary data and the JOURNAL Markdown copied in; the orphan, glossary and name-claim runs were repeated in the worktree on the round-2 fix source with identical output",
+    "orphan_check": "Until the root import of LatticeGapRung4Objects lands, `make orphan-check`, and therefore `make integrity` and `make audit`, exits 1 on LatticeGapRung4Objects. The branch introduces this; it is not pre-existing. bash scripts/check-orphans.sh: base 1201 modules, 1201 reachable, exit 0; head 1202 modules, 1201 reachable, ORPHANED (1) PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects, exit 1. orphan-check is in INTEGRITY_CHECKS (Makefile:408) and is the prerequisite of audit (Makefile:757). make integrity has other checks red at base too (e.g. glossary-coverage).",
+    "glossary_coverage_gate": "python3 scripts/check-glossary-coverage.py --gate exits 1 at base and head. Base 334 HARD (329 new-module-review, 3 unmapped-document, 2 unmapped-domain), head 335 HARD: one new HARD new-module-review for PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean until the review entry lands. 346 ADVISORY at both; the stale-source-review advisories for transfer-matrix and partition-function fire at base already.",
+    "degenerate_witness_gate": "python3 scripts/detect-degenerate-witness.py --gate --summary exits 1 identically at base and head: mode-b 30 [0 critical], mode-a 5, registry violations 0, registry entries 6. Reports differ only in the line of the pre-existing targetConclusion_iff_exists_pos (:137 -> :155), the file count (1201 -> 1202) and the timestamp.",
+    "name_claim_lint": "python3 scripts/lint-name-claim.py (advisory, exit 0): base 153, head 154 findings; the new one is MEDIUM polarity on LatticeLimitStatementAudit.lean:488 existential_coupling_bounded_fails.",
+    "sorry_db_guard": "pre-commit sorry-db-guard WARN (normalized sha256 6e7751d1 -> 4872dfbc; re-run standalone on the staged round-2 fix Lean files, .sorry-db unchanged by the check); BLOCK under STRICT=1. Regenerate at integration with bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py, never the scan alone."
+  },
+  "round2_fix_changes": "Lean: comment/docstring text only (code tokens identical to f4fc61a742520a7b8c59bb51f338ff4f6ca78543; line counts kept): TransferMatrix.lean:1166 'exports that for' -> 'exports a defined eigenvalue pair for'; LatticeGapRung4Objects.lean:40-42 the oneLoopRGFlow identification now says 'For N >= 1 ... on (0, 1)'; LatticeGapRung4Objects.lean:104 'showed' -> 'argued'. META: README integrator requests 1, 2, 7, 12, 13, 14 extended and request 15 added (gate status), Controls split (targets_near_continuum_iff listed as a reduction), 'Round 2 fix' section; detectors.txt round-2 fix header and base/head gate comparison; check_module_constants.lean/.out added; this receipt. No declaration added, removed or changed."
 }

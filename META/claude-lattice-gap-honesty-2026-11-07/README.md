@@ -7,9 +7,11 @@ Spec: `/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/specs/clau
 (the adversarial review's REVISED units were followed where they differ from the proposal).
 
 Commits: `9c90f467a` (first submission), `4d22f7dd1` (fix round, answering two
-adversarial reviews of `9c90f467a`; section "Fix round" below) and the round-2 polish
-commit on top of it (section "Round 2" below). Line numbers in this file are for the
-round-2 head.
+adversarial reviews of `9c90f467a`; section "Fix round" below), `f4fc61a74` (round-2
+polish; section "Round 2" below) and the round-2 fix commit on top of it, answering two
+reviews of `f4fc61a74` (section "Round 2 fix" below). Line numbers in this file are for
+the round-2 fix head; that commit keeps the line count of every Lean file, so they are
+also the `f4fc61a74` line numbers.
 
 Target concerned: `latticeGapSurvivesContinuumLimit_unconditional`
 (`PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:218` after this branch; it was
@@ -141,7 +143,10 @@ proof that rate 0 is always cluster-valid at N ≥ 2 (argued only).
   `honest_shape_holds`, `rung4_inequality_on_strong_window` (with the `example` at
   a = a* for SU(2) and `strongWindowSpacing_lt_one`, so the window is non-empty),
   `log_two_le_clusterRateAt` at SU(3), β = 1/200, `pinnedPrefactorBound_strong`,
-  `targets_near_continuum_iff` (an iff, both directions), `ratio_2D_family` (all g, N).
+  `ratio_2D_family` (all g, N).
+- Reduction, not a positive instance: `targets_near_continuum_iff` reduces the
+  near-continuum floor over the defined 4-D Targets pair to the sign of one number,
+  `-log(λ₁/λ₀)`. It exhibits no case where that number is positive.
 - **No kernel non-vacuity control exists for `LatticeGapRung4 N` itself at N ≥ 2.**
   Every positive and mutant control is on `Rung4Shape` with synthetic inputs. That
   `LatticeGapRung4 N` is a meaningful, expected-true statement for N ≥ 2 rests on the
@@ -204,8 +209,35 @@ d2671882).
    `lakefile.toml` declares `[[lean_lib]] PhysProof` with no `globs`, so only modules
    reachable from `PhysProof.lean` are compiled. The round-1 recheck's root-closure probe
    (`import PhysProof` plus the new module) loaded with no name clash.
+   **Until this import lands, `make orphan-check`, and therefore `make integrity` and
+   `make audit`, exits 1 on LatticeGapRung4Objects. The branch introduces this; it is
+   not pre-existing.** Measured with `bash scripts/check-orphans.sh` (the
+   `orphan-check` recipe, `Makefile:1461`): at this head it reports 1202 modules, 1201
+   reachable, `ORPHANED (1)`
+   `PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects`, exit 1; on a
+   `git archive` of the base `ef1273f89` it reports 1201 of 1201 reachable, exit 0.
+   `orphan-check` is listed in `INTEGRITY_CHECKS` (`Makefile:408`) and is the
+   prerequisite of `audit` (`Makefile:757`). (`make integrity` has other checks that
+   are red at base as well, e.g. `glossary-coverage`, request 2; this branch adds the
+   orphan failure to them.)
 2. Glossary / new-module review entries for `LatticeGapRung4Objects.lean` (new module,
-   43 declarations) and for the 13 new declarations of `LatticeLimitStatementAudit.lean`.
+   43 declarations) and for the 13 new declarations of `LatticeLimitStatementAudit.lean`
+   (an environment scan counts 14 new constants there, request 14). Until the review
+   entry for the new module lands, `python3 scripts/check-glossary-coverage.py --gate`
+   (`make glossary-coverage`) has one new HARD finding,
+   `new-module-review: PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean`.
+   The gate is already red at base: 334 HARD findings at base (329 `new-module-review`,
+   3 `unmapped-document`, 2 `unmapped-domain`) against 335 at this head (330
+   `new-module-review`, the same 5 others), exit 1 at both, and 346 ADVISORY findings at
+   both. Base and head were compared on `git archive` copies of `ef1273f89` and
+   `f4fc61a74`, with the 641 META files the glossary data names and the JOURNAL
+   Markdown copied in. The output for `f4fc61a74` is identical to a run in this
+   worktree. The only differences are that new HARD line and the module count (1201,
+   then 1202). The ADVISORY `stale-source-review` findings for the glossary entries
+   `transfer-matrix` and `partition-function` (source `TransferMatrix.lean`) already
+   fire at base, so this branch does not introduce them. This branch's edits to
+   `TransferMatrix.lean` are comment-only, and a re-stamp of those two reviews should
+   be taken against the branch version of the file.
 3. `docs/STRATEGY.md:59-62` (generated AUTO-STATE file; not edited here): M1–M3 do not
    "supply exactly the defined objects"; they give a lattice-units rate m(β) only, and an
    honest restatement also needs a gap-independent β(a) (see
@@ -225,8 +257,13 @@ d2671882).
    line; refresh `reverified_session` if desired.
 6. `prop-2026-08-20-001`: its resolution_note carries the stale s856 reason; an
    amendment entry (not a reopen: the reject outcome stands) is the integrator's call.
-7. `.sorry-db` record for the target stores line 198 (now 218); regenerate at
-   integration (new done theorems were added as well).
+7. `.sorry-db` record for the target stores line 198 (now 218), and new done theorems
+   were added. At integration, run
+   `bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py` (never the
+   scan alone); until then the pre-commit sorry-db-guard WARNs (normalized sha
+   6e7751d1 -> 4872dfbc) and BLOCKs under STRICT=1. Per the guard's own warning text
+   (`scripts/sorry-db-guard.sh`), the scan alone strips the 26 permanent-by-design
+   `proof_kind` tags, which is why the classifier must follow it.
 8. Do NOT edit the historical stale `:198` references in `.session-continuity.json`,
    `heartbeats.md` and `dashboard/src/data/openai-math.json`; they are records.
 9. Optional docstring follow-up in `WilsonStrongCouplingDecayRate.lean` (not my path):
@@ -245,13 +282,14 @@ d2671882).
     `TransferMatrixKernelAudit`, `WilsonOSTransferKernel`, `WilsonTransferSquareRoot`,
     `ConstructiveProofChain`, and the root `PhysProof`) are rebuilt in the parent's
     combined probe, not by this worker. This worker ran wrapper builds of the four
-    changed modules only in round 2 (`build-receipt.json`, `builds_final`). Lake
-    recompiled `ContinuumLimit` (imports `TransferMatrix`) inside the `LatticeLimit`
-    build and `RenormalizationGroup` (imports `ContinuumLimit`) inside the
+    changed modules only, in round 2 and again in the round-2 fix
+    (`build-receipt.json`, `builds_final`). In both rounds Lake recompiled
+    `ContinuumLimit` (imports `TransferMatrix`) inside the `LatticeLimit` build and
+    `RenormalizationGroup` (imports `ContinuumLimit`) inside the
     `LatticeGapRung4Objects` build, both successfully. The per-importer results in
-    `downstream_builds` are the ones recorded for `9c90f467a`. All fix-round and round-2
-    edits to `LatticeLimit.lean` and `TransferMatrix.lean` are comment or docstring only
-    (code tokens identical to base, `code_token_checks_vs_base`).
+    `downstream_builds` are the ones recorded for `9c90f467a`. All fix-round, round-2
+    and round-2 fix edits to `LatticeLimit.lean` and `TransferMatrix.lean` are comment
+    or docstring only (code tokens identical to base, `code_token_checks_vs_base`).
 13. (round 2) If the branch is squashed, the squash message must use the corrected
     wording: `LatticeGapRung4 N` is the open lattice mass-gap problem **for N ≥ 2**, and a
     degenerate pure-kernel theorem at N ≤ 1. The first commit `9c90f467a` still carries
@@ -259,7 +297,10 @@ d2671882).
     the open lattice mass-gap problem and is not asserted", and "Its finiteness at beta > 0
     is unproved". Each holds only for N ≥ 2; at N ≤ 1 finiteness fails. The `4d22f7dd1`
     message corrects the second and third, and the round-2 message corrects the first.
-    Nothing was amended.
+    Nothing was amended. The `4d22f7dd1` message also says that every "open problem"
+    sentence now says N >= 2. That was incomplete: the round-2 sweep (`f4fc61a74`)
+    found and qualified more sentences of the same class. A squash message must not
+    carry that sentence over verbatim.
 14. (round 2) An environment scan of `LatticeGapRung4Objects` finds 44 non-internal
     constants for 43 source declarations. Elaboration adds the auxiliary
     `PhysProof.Constructive.RGFlow.mk.congr_simp` (round-1 recheck; re-checked in round 2
@@ -268,7 +309,32 @@ d2671882).
     and the equation lemmas `wilsonBetaOneLoop.eq_1` and
     `PhysProof.Constructive.oneLoopRGFlow.eq_1`. The extra constants are harmless and
     coexist with the root closure. Declaration counts taken from environment scans
-    should expect them.
+    should expect them. (round-2 fix) The audit `LatticeLimitStatementAudit` gains one
+    auxiliary constant too. An environment scan finds 22 constants there, all
+    non-internal, for 21 source declarations (8 base + 13 new). The extra one is
+    `PhysProof.latticeMassGap.congr_simp`, generated in the audit, which uses
+    `latticeMassGap` from its new import `Targets.MassGapFromLattice`. Its
+    `#print axioms` is the kernel trio only. The round-2 review's root-closure probe
+    (`round2-review-build/rb2_root_closure.out`) loads it beside `import PhysProof`.
+    So in an environment scan the "13 new declarations" of request 2 are 14 new
+    constants. Scan: `check_module_constants.lean`/`.out` in this directory (both
+    modules, run after the round-2 fix builds).
+15. (round-2 fix) Gate status, this head against base `ef1273f89`. Each was measured
+    with the same command on both. `orphan-check`: introduced here, see request 1.
+    `glossary-coverage --gate`: red at both, plus one HARD finding, see request 2.
+    `python3 scripts/detect-degenerate-witness.py --gate --summary`: exits 1
+    identically at base and at this head. Both report 30 mode-b findings (0
+    critical), 5 mode-a findings, 0 registry violations and 6 registry entries. The
+    two `.degenerate-witness-report.json` files differ only in the line of the
+    pre-existing `targetConclusion_iff_exists_pos` (:137 at base, :155 here), the
+    scan stats (1201 then 1202 files) and the timestamp. `scripts/lint-name-claim.py`
+    (advisory; `make name-claim-lint` runs it with `--summary` and exits 0): 153
+    findings at base, 154 here. The one new finding is MEDIUM polarity on a branch
+    declaration, `LatticeLimitStatementAudit.lean:488`
+    `existential_coupling_bounded_fails`: the positive name token "bounded" sits over a
+    negated conclusion. The name is meant as "the bounded rate fails". A rename (for
+    example `not_existential_coupling_of_zero_rate`) is left to integration or a
+    later round, because it would change code and guard lines.
 
 ## Fix round (answering the two reviews of `9c90f467a`)
 
@@ -382,6 +448,60 @@ The recheck's non-blocking notes:
   The real remaining limitation is a character literal `'"'`, which would open a string.
   A grep finds none in the base, `4d22f7dd1` or round-2 versions of the four files.
 
+## Round 2 fix (2026-11-07, answering two reviews of `f4fc61a74`)
+
+Both blocking items concerned the record, not the Lean. Both are taken.
+- Gate status was missing. Integrator request 1 now says that `make orphan-check`, and
+  with it `make integrity` and `make audit`, exits 1 on `LatticeGapRung4Objects` until
+  the root import lands, and that the branch introduces this. Request 2 now gives the
+  glossary gate's one new HARD `new-module-review` finding, against 334 HARD findings
+  already present at base. The new request 15 says that `detect-degenerate-witness
+  --gate` exits 1 identically at base and here. Each number was measured on both trees
+  (`detectors.txt`, section "Round-2 fix"). The receipt carries the same facts
+  (`build-receipt.json`, `gate_status`).
+- Request 7 now gives the exact regeneration command
+  (`bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py`, never the scan
+  alone) and the guard's WARN / STRICT=1 BLOCK behaviour. Following the old wording
+  literally could have stripped the permanent-by-design `proof_kind` tags.
+
+Non-blocking notes:
+- `TransferMatrix.lean:1166`: "This section exports that for the 2-D SU(N) ..." now
+  reads "exports a defined eigenvalue pair for the 2-D SU(N) ...". The old wording
+  could be read as saying the section exports a gap-free coupling map, which it does
+  not. Comment only, one line, line count kept.
+- `LatticeGapRung4Objects.lean:40-42`: the identification with `oneLoopRGFlow` now
+  carries its range, "For `N ≥ 1` it is identified on `(0, 1)`". These are the hypotheses
+  `hN : 1 ≤ N`, `0 < a`, `a < 1` of `wilsonBetaOneLoop_eq_two_N_div_sq`. The `N ≥ 1`
+  also covers `tendsto_wilsonBetaOneLoop` and `wilsonBetaOneLoop_exp_neg` in the same
+  sentence, which carry `hN : 1 ≤ N` as well.
+- `LatticeGapRung4Objects.lean:104`: "The adversarial review showed" is now "argued",
+  because the decisive weak-coupling step is not kernel-checked (as the section says
+  a few lines later).
+- Controls: `targets_near_continuum_iff` moved out of the non-vacuity list into its own
+  bullet, as a reduction to one number's sign.
+- Request 14 now also covers the audit's auxiliary constant
+  `PhysProof.latticeMassGap.congr_simp` (22 non-internal constants for 21 source
+  declarations, `check_module_constants.out`).
+- Request 13: the `4d22f7dd1` sentence that every "open problem" sentence says N >= 2
+  must not be carried into a squash message verbatim.
+- Name-claim lint: the one new advisory MEDIUM finding,
+  `existential_coupling_bounded_fails`, is recorded in request 15. No rename was made in
+  this round.
+- Glossary `stale-source-review` for `transfer-matrix` and `partition-function`: the
+  note attributed these two advisories to this branch's `TransferMatrix.lean` edit, but
+  they fire at base already, so the branch does not introduce them. A re-stamp should
+  still use the branch version of the file. Recorded in request 2.
+- Request 12 (downstream importers): confirmed by the review. Only its build sentence
+  was extended to cover the round-2 fix builds.
+
+Lean: docstring or comment text only, in `TransferMatrix.lean` (one line) and
+`LatticeGapRung4Objects.lean` (four lines). Code tokens are identical to `f4fc61a74` in
+all four files, and to base for `LatticeLimit.lean` and `TransferMatrix.lean`. The
+audit's insert-only check passes. No declaration was added, removed or changed. The
+four changed modules were rebuilt through the wrapper, and the axiom check
+(`check_axioms_lattice_gap_honesty.out`, byte-identical to the round-2 output) and the
+five honesty detectors (stdout byte-identical to round 2) were re-run on this source.
+
 ## Evidence files
 
 - `build-receipt.json`: base SHA, sha256 of every new/changed file, toolchain, build
@@ -390,6 +510,14 @@ The recheck's non-blocking notes:
 - `code_token_check.py`: comment- and string-aware code-token comparison (tokenizer from
   `META/claude-transfer-relabel-2026-10-17/strip_lean.py`, plus an insert-only mode).
 - `check_axioms_lattice_gap_honesty.lean` / `.out`: the axiom check, run against this
-  worktree's `.lake` after the final builds (re-run in round 2 after the round-2 builds).
+  worktree's `.lake` after the final builds (re-run in round 2 after the round-2 builds,
+  and in the round-2 fix after its builds).
+- `check_module_constants.lean` / `.out` (round-2 fix): environment scan of the constants
+  of `LatticeLimitStatementAudit` and `LatticeGapRung4Objects`, plus `#print axioms` of
+  the two auxiliary `congr_simp` constants.
 - Round-2 logs: `/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/`
   (`final_*.log`, `final_exits.txt`, `axiom_check_times.txt`, `detectors.raw`, `tokcheck/`).
+- Round-2 fix logs: the `fixround/` subdirectory of that directory (`final_*.log`,
+  `final_exits.txt`, `axiom_check_times.txt`, `detectors.raw`, `report_search.txt`,
+  `tokcheck_vs_prev.txt`, `tokcheck_vs_base.txt`, and the base/head gate outputs
+  `orphans_*.out`, `glossary_*.out`, `degwit_*.out`, `nameclaim_*.out`).

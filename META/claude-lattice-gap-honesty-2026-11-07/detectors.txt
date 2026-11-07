@@ -1,9 +1,12 @@
-Honesty detectors, run in the worktree on the ROUND-2 final source state (2026-11-07,
-after the round-2 wrapper builds of all four changed modules; supersedes the fix-round
-run recorded at 4d22f7dd1). Round-2 source changes are docstring/comment only (code tokens
-identical to 4d22f7dd1 in all four Lean files), so no code that the detectors read changed;
-declaration lines moved by +2 or +3 in the audit (two docstring edits) and by +6 to +10 in
-the new module.
+Honesty detectors, run in the worktree on the ROUND-2 FIX source state (2026-11-07, after
+the round-2 fix wrapper builds of all four changed modules; supersedes the round-2 run
+recorded at f4fc61a74). Round-2 fix source changes are docstring/comment only (code tokens
+identical to f4fc61a74 in all four Lean files) and keep every Lean file's line count, so no
+declaration line moved. The stdout of all five detectors is byte-identical to the round-2
+run (/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/fixround/detectors.raw against
+/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/detectors.raw), so the summaries,
+the report search and the full stdout below stand as recorded. The report search was re-run
+on the regenerated reports (/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/fixround/report_search.txt) with the same result.
 Worktree: /home/mischa/projects/PhysProof/.worktrees/claude-lattice-gap-honesty-2026-11-07
 Makefile recipes read: conditional-form -> python3 scripts/detect-conditional-form.py;
 axiom-discharge -> python3 scripts/detect-axiom-discharge.py; exfalso -> python3 scripts/detect-exfalso-vacuous.py;
@@ -52,6 +55,38 @@ scripts/detect-degenerate-witness.py:482), REFUSAL_MARKER_RE hits inside the win
 NOTE's REFUSED at :261 is outside the window. .refused-escapes.json source_comment_line
 225 points at the marker. Round 2 kept the LatticeLimit.lean line count, so none of these
 lines moved.
+
+== Round-2 fix: gates compared with base ef1273f89 (answering two reviews of f4fc61a74)
+Base and head were run on git archive copies of ef1273f89 and f4fc61a74 under
+/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/fixround/{base,head}_tree,
+with the 641 META files named by the glossary data and the JOURNAL Markdown copied in (the
+round-2 fix commit changes no code token, so f4fc61a74 stands for the head). Outputs:
+/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/fixround/.
+### bash scripts/check-orphans.sh   (make orphan-check; in INTEGRITY_CHECKS, Makefile:408; prerequisite of audit, Makefile:757)
+base: modules under PhysProof/: 1201, reachable from root: 1201, exit 0
+head: modules under PhysProof/: 1202, reachable from root: 1201,
+      ORPHANED (1): PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects, exit 1
+      Introduced by this branch; cleared by the root import (README integrator request 1).
+Re-run in this worktree on the round-2 fix source: check-orphans.sh, the glossary gate and
+lint-name-claim.py give output identical to the f4fc61a74 runs above (the regenerated
+.name-claim-report.json was restored with git checkout).
+### python3 scripts/check-glossary-coverage.py --gate   (make glossary-coverage)
+base: 334 hard (329 new-module-review, 3 unmapped-document, 2 unmapped-domain); 346 advisory; exit 1
+head: 335 hard (330 new-module-review, same 5 others); 346 advisory; exit 1
+      The only differences: "HARD new-module-review:  PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean"
+      and the module count 1201 -> 1202. The head-tree output equals the worktree run.
+      ADVISORY stale-source-review for transfer-matrix and partition-function fires at base
+      and head alike.
+### python3 scripts/detect-degenerate-witness.py --gate --summary
+base: mode-b 30 [0 critical] / mode-a 5 / registry violations 0 (registry entries: 6), exit 1
+head: identical summary, exit 1. The report JSONs differ only in the line of the
+      pre-existing targetConclusion_iff_exists_pos (:137 -> :155), the scan stats
+      (1201 -> 1202 files) and the timestamp.
+### python3 scripts/lint-name-claim.py   (advisory; make name-claim-lint uses --summary)
+base: 153 findings over 1201 files, exit 0
+head: 154 findings over 1202 files, exit 0. New: [MEDIUM]
+      LatticeLimitStatementAudit.lean:488 existential_coupling_bounded_fails, polarity:
+      positive-claim name token 'bounded' over a negated conclusion (README request 15).
 
 == Full stdout (round-2 run, after the last source edit and the round-2 builds)
 ### python3 scripts/detect-conditional-form.py

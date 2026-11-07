@@ -37,9 +37,9 @@ degenerate ranks `N ≤ 1` it is a theorem with no physical content (section D).
   `g(a)⁻² = 2 b₀ log (1 / (a Λ))` with `b₀ = 11 N / (48 π²)` for `SU(N)`
   (Gross and Wilczek 1973; Politzer 1973). With `Λ = 1` and Wilson's
   `β = 2 N / g²` (Wilson 1974) this is `β(a) = 4 N b₀ log a⁻¹`, which is
-  `wilsonBetaOneLoop`. It is identified with the in-tree flow
-  `oneLoopRGFlow (betaCoefficient_SUN N)` (`ContinuumLimit.lean`) by
-  `wilsonBetaOneLoop_eq_two_N_div_sq`. It runs to weak coupling as `a → 0⁺`
+  `wilsonBetaOneLoop`. For `N ≥ 1` it is identified on `(0, 1)` with the in-tree
+  flow `oneLoopRGFlow (betaCoefficient_SUN N)` (`ContinuumLimit.lean`) by
+  `wilsonBetaOneLoop_eq_two_N_div_sq`, runs to weak coupling as `a → 0⁺`
   (`tendsto_wilsonBetaOneLoop`) and is onto the reals
   (`wilsonBetaOneLoop_exp_neg`). The two-loop map is the sharp one: at two
   loops the true spacing is `a · (b₀ g²)^(-b₁/(2 b₀²))` up to `Λ`, so the
@@ -101,7 +101,7 @@ degenerate ranks `N ≤ 1` it is a theorem with no physical content (section D).
 
 The first draft of this brick (2026-11-07 triage) used a fixed-`N` copy of the
 in-tree M3 predicate `ValidDecayRate`, whose prefactor is pinned to
-`MF · MG · (3 |S| / 5)`. The adversarial review showed that this object makes
+`MF · MG · (3 |S| / 5)`. The adversarial review argued that this object makes
 the proposed restatement (stated for `N ≥ 2`) FALSE rather than open:
 
 * `SeparatedAt S T 0` always holds (`separatedAt_zero`), so every pinned-valid
