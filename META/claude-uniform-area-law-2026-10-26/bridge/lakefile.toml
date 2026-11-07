@@ -1,0 +1,22 @@
+name = "area_law_bridge"
+version = "0.1.0"
+defaultTargets = ["AreaLawBridge"]
+
+# Separate investigation package; it is not part of PhysProof's library or counts.
+# TNLean is pinned to the commit inspected on 2026-10-26.
+
+[leanOptions]
+relaxedAutoImplicit = false
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "TNLean"
+git = "https://github.com/LionSR/TNLean.git"
+rev = "729d0287cc9d07376a1d1d318420f23cfe08f1c9"
+
+[[lean_lib]]
+name = "PhysProofMirror"
+
+[[lean_lib]]
+name = "AreaLawBridge"

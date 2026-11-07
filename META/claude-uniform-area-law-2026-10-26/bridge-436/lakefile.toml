@@ -1,0 +1,29 @@
+name = "area_law_bridge_436"
+version = "0.1.0"
+defaultTargets = ["AreaLawBridge"]
+
+# Compatibility experiment, 2026-11-06: does TNLean's area-law closure build on
+# PhysProof main's exact toolchain and Mathlib (v4.36.0-rc2, 9d581dff)? TNLean
+# itself pins v4.36.0-rc1. Separate investigation package; not part of
+# PhysProof's library or counts. The mirror is copied from origin/main ef1273f89.
+
+[leanOptions]
+relaxedAutoImplicit = false
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "TNLean"
+git = "https://github.com/LionSR/TNLean.git"
+rev = "ebbd2b5a10c4f687df2df0e46cb9d0d35ac087f5"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "9d581dfff2e41de989072ea63abf3daf69311520"
+
+[[lean_lib]]
+name = "PhysProofMirror"
+
+[[lean_lib]]
+name = "AreaLawBridge"
