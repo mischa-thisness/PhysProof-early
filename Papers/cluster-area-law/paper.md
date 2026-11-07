@@ -36,7 +36,7 @@ By De Morgan's laws, $E(A) \iff \neg C(A^c)$: a region $A$ is quantum-eligible i
 
 ## 4. Product & Diagonal Ground States (Session 933 and Session 1059)
 
-In `GridProductGround.lean` and `GridDiagonalGround.lean`, any state $\Omega$ satisfying `UniqueGround (Matrix.diagonal d) Ω E₀` for a computational-product-basis diagonal Hamiltonian `Matrix.diagonal d` is a global-phase multiple of a single computational basis state (`diagonal_uniqueGround_eq_phase_productGround`) and has zero regional entanglement entropy $S_\Omega(A) = 0$ for every $A \subseteq \mathrm{Vertex}\;L$ (`diagonal_uniqueGround_entropy_zero`).
+In `GridDiagonalGround.lean` (building on the product grounds of `GridProductGround.lean`), any state $\Omega$ satisfying `UniqueGround (Matrix.diagonal d) Ω E₀` for a computational-product-basis diagonal Hamiltonian `Matrix.diagonal d` is a global-phase multiple of a single computational basis state (`diagonal_uniqueGround_eq_phase_productGround`) and has zero regional entanglement entropy $S_\Omega(A) = 0$ for every $A \subseteq \mathrm{Vertex}\;L$ (`diagonal_uniqueGround_entropy_zero`).
 
 ## 5. The Boolean Perturbation & Lattice-Absorption Calculus (`GridIsoperimetry.lean` §§47–52)
 
