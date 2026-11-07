@@ -1,0 +1,69 @@
+{
+  "task": "gemini-su2-cg-spin10-retirement-2026-11-06",
+  "owner": "Gemini 4 Argon (Antigravity worker)",
+  "branch": "gemini/su2-cg-spin10-retirement-2026-11-06",
+  "worktree": "/home/mischa/projects/PhysProof/.worktrees/gemini-su2-cg-spin10-retirement-2026-11-06",
+  "base_commit": "ef1273f8925a327a336a40fbf26621847334c5a2",
+  "owned_paths": [
+    "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+    "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+    "PhysProof/Physics/GUT/Spin10Model.lean",
+    "PhysProof/Targets/GrandUnification.lean",
+    "META/gemini-su2-cg-spin10-retirement-2026-11-06"
+  ],
+  "files": [
+    {
+      "path": "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+      "lines": 623,
+      "sha256": "8f7eac94c67b4f25a39d6a291b6414abd868e5ebf833792b29ebf94532d138da",
+      "sorrys": 0,
+      "axioms": 0
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "lines": 1693,
+      "sha256": "d1c65915e89b0bbf569c45fd5ba5eddde703b0585dfa7053580fa7ed0a236288",
+      "sorrys": 0,
+      "axioms": 0
+    },
+    {
+      "path": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "lines": 429,
+      "sha256": "17b33d64937de4fb1f16acd297f0d6682bf39a98af5f4e55455809a983b1784b",
+      "sorrys": 0,
+      "axioms": 0
+    },
+    {
+      "path": "PhysProof/Targets/GrandUnification.lean",
+      "lines": 886,
+      "sha256": "f1fac4f2a64df6c551d8a59d1ab9505efbf1c03620dac7a882c362b116cee542",
+      "sorrys": 0,
+      "axioms_declared_in_file": 1
+    }
+  ],
+  "retired_axioms": [
+    "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
+    "PhysProof.inclSU5_Spin10",
+    "PhysProof.inclPS_Spin10",
+    "PhysProof.baez_huerta_commutative_axiom"
+  ],
+  "validation_commands": [
+    {
+      "command": "LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SU2Irreps PhysProof.Foundations.Pregeometry.SpinNetwork PhysProof.Foundations.Pregeometry.SpinfoamModel PhysProof.Validation.QuantumGravity.SpinNetworkTest PhysProof.Physics.GUT.Spin10Model PhysProof.Targets.GrandUnification",
+      "exit_code": 0,
+      "jobs": 18551,
+      "log_sha256": "1d9d56a5fdf46263f8751872b5dccd4f83372eedb2ddeb6fa0733f16362b714c"
+    },
+    {
+      "command": "LAKE_NO_EMIT=1 LEAN_NUM_THREADS=2 bash scripts/lake-build.sh PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan PhysProof.Algebra.LieGroup.SU2Irreps PhysProof.Foundations.Pregeometry.SpinNetwork PhysProof.Foundations.Pregeometry.SpinfoamModel PhysProof.Validation.QuantumGravity.SpinNetworkTest PhysProof.Physics.GUT.Spin10Model PhysProof.Targets.GrandUnification",
+      "exit_code": 0,
+      "jobs": 18551,
+      "log_sha256": "7c65d8c94e277efed10980687b3413433906f2ac18d6f5cb5bf523c14fcd73bb"
+    }
+  ],
+  "integrator_requests": [
+    "PhysProof.lean: add imports for PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation, SU2PolynomialUnitarity, SU2PolynomialIrreducibility, SU2PolynomialTensorIntertwiners, SU2PolynomialClebschGordan, SU2PolynomialUnitaryClebschGordan, and PhysProof.Physics.GUT.GUTStandardModelSpinDiagram if not already imported at top level",
+    "PhysProof/Axioms/MathLibDebt.lean: remove retired entries clebschGordan_equivariant_iso_inhabited_axiom and baez_huerta_commutative_axiom from mathlibDebtItems",
+    "PhysProof/Axioms/DegenerateStatements.lean: remove retired entries inclSU5_Spin10 and inclPS_Spin10 from degenerateStatementItems"
+  ]
+}
