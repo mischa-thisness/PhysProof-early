@@ -1,0 +1,400 @@
+{
+  "task": "claude-lattice-gap-honesty-2026-11-07",
+  "base_sha": "ef1273f8925a327a336a40fbf26621847334c5a2",
+  "branch": "claude/claude-lattice-gap-honesty-2026-11-07",
+  "toolchain": {
+    "lean-toolchain": "leanprover/lean4:v4.36.0-rc2",
+    "lean --version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "mathlib": "9d581dff (lake-manifest)"
+  },
+  "sha256_final": {
+    "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean": "9c8084e81a05c3a01f8ef9d273fd4020388b9561b1566a7674ed8af7242f9293",
+    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean": "b86c4e09241ae77fd93d02f5524921a0e8b93a4d410e6f20acb055ca4e9eba2b",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean": "31ad6683caa5335de381af758dc04f554e065c34cd0361eb12d49e0bb10ff2e8",
+    "PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean": "1f5c537b9ec0ced4dcf385dc7ecf794ad66c96fd0b475b893a86003b8abac724",
+    "META/claude-lattice-gap-honesty-2026-11-07/README.md": "35214e59e664d8875577de280e133d4e67f1347b26eefef83477c2a19195ebb0",
+    "META/claude-lattice-gap-honesty-2026-11-07/detectors.txt": "b43891821f6ff3a900fa9d0c166b8663ade3c24379502431a414d52f71a9270c",
+    "META/claude-lattice-gap-honesty-2026-11-07/code_token_check.py": "41a31e919c8f201978f3ad73003bd5a83ebd8637406ad7e2008ec8d510bb387d",
+    "META/claude-lattice-gap-honesty-2026-11-07/check_axioms_lattice_gap_honesty.lean": "8afb42be1b0b4da17c09a2f235909e19922b017c3110ebbb9f7590ae128ebaee",
+    "META/claude-lattice-gap-honesty-2026-11-07/check_axioms_lattice_gap_honesty.out": "f912f35c0fba038b3344d22c083ca3ba3cabd4e3bfb92d604d58dbcde15ca946"
+  },
+  "sha256_base": {
+    "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean": "15fc7a8c421cf426ea5c8981def47f9dc70ce1ec6dc503688fd45962ff8d8675",
+    "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean": "e8db5e92e42273bdfdabb92c48cd326ce32e9fa438a84cf4ec5906e62e427102",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean": "600613f91dc0f4c52a7acaf69a04023bd50f812712a05024044713521114b848"
+  },
+  "build_command_template": "cd /home/mischa/projects/PhysProof/.worktrees/claude-lattice-gap-honesty-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-2.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.<Module>",
+  "builds_final": [
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+      "exit_code": 0,
+      "last_lines": [
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.Analytic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "Build completed successfully (7173 jobs)."
+      ],
+      "own_file_diagnostics": [
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:115:0: The module doc-string for a file should be the first command after the imports",
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:1:0: * `/- @dashboard`:",
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:2:0: * `id: transfer`:",
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:2:0: * `id: transfer`:",
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:4:0: * `phase: 4",
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:4:0: * `phase: 4",
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:18:0: * `  `:",
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:10:185: * ` and `:",
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:3:0: * `label: Transfer Matrix`:",
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:362:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.transferMatrix_positive`:",
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:613:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.transferMatrix_squareRoot_double_application",
+        "warning: PhysProof/Physics/QFT/Constructive/TransferMatrix.lean:630:0: automatically included section variable(s) unused in theorem `PhysProof.Constructive.transferMatrix_squareRoot_comp_eq`:"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.LatticeLimit",
+      "exit_code": 0,
+      "last_lines": [
+        "Note: This linter can be disabled with `set_option linter.style.longLine false`",
+        "✔ [7177/7177] Ran PhysProof.Physics.QFT.Constructive.LatticeLimit:irArts",
+        "Build completed successfully (7177 jobs)."
+      ],
+      "own_file_diagnostics": [
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:98:0: The module doc-string for a file should be the first command after the imports",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:1:0: * `/- @dashboard`:",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:2:0: * `id: lattice_limi`:",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:2:0: * `id: lattice_limit`:",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:4:0: * `phase: 4",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:4:0: * `phase: 4",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:10:0: * `  `:",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:14:51: * ` and `:",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:8:61: * `.`:",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:3:0: * `label: Lattice Mass Gap Limit`:",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:218:8: declaration uses `sorry`",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:16:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit",
+      "exit_code": 0,
+      "last_lines": [
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "Build completed successfully (18409 jobs)."
+      ],
+      "own_file_diagnostics": [
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean:117:0: The module doc-string for a file should be the first command after the imports",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean:4:0: * `-/`:",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean:13:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean:14:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean:15:100: This line exceeds the 100 character limit, please shorten it!",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean:16:100: This line exceeds the 100 character limit, please shorten it!"
+      ]
+    },
+    {
+      "module": "PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects",
+      "exit_code": 0,
+      "last_lines": [
+        "⚠ [7539/7539] Ran PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects:irArts",
+        "warning: PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "Build completed successfully (7539 jobs)."
+      ],
+      "own_file_diagnostics": []
+    }
+  ],
+  "downstream_builds": {
+    "command_template": "cd /home/mischa/projects/PhysProof/.worktrees/claude-lattice-gap-honesty-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-2.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.<Module>",
+    "results": [
+      "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit exit 0 :: Build completed successfully (7175 jobs).",
+      "PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel exit 0 :: Build completed successfully (7567 jobs).",
+      "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot exit 0 :: Build completed successfully (7583 jobs).",
+      "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit exit 0 :: Build completed successfully (7181 jobs).",
+      "PhysProof.Physics.QFT.Constructive.SymmetryRecovery exit 0 :: Build completed successfully (7177 jobs).",
+      "PhysProof.Targets.ConstructiveProofChain exit 0 :: Build completed successfully (18363 jobs)."
+    ]
+  },
+  "code_token_checks": {
+    "LatticeLimit": "CODE IDENTICAL (155 tokens)",
+    "TransferMatrix": "CODE IDENTICAL (3635 tokens)",
+    "LatticeLimitStatementAudit": [
+      "CODE DIFFERS: base 505 tokens, edited 1733 tokens; 4 insertion block(s), 0 delete/replace block(s)",
+      "  insert at base token 4: 2 tokens, starting 'import PhysProof.Targets.MassGapFromLattice import Mathlib.Analysis.SpecialFunctions.Exp import Mathlib.Analysis.SpecialFunctions.Log.Basic import Mathlib.Util.AssertNoSorry'",
+      "  insert at base token 471: 1168 tokens, starting 'theorem transferEv1_closed_form (g : ℝ) (N : ℕ)'",
+      "  insert at base token 489: 24 tokens, starting 'assert_no_sorry LatticeLimitStatementAudit.transferEv1_closed_form assert_no_sorry LatticeLimitStatementAudit.ratio_2D_family assert_no_sorry LatticeLimitStatementAudit.targets_near_continuum_iff assert_no_sorry LatticeLimitStatementAudit.fixed_all_spacings_false'",
+      "  insert at base token 503: 34 tokens, starting 'assert_pure_kernel transferEv1_closed_form assert_pure_kernel ratio_2D_family assert_pure_kernel targets_near_continuum_iff assert_pure_kernel fixed_all_spacings_false'",
+      "INSERT-ONLY: PASS"
+    ]
+  },
+  "axiom_check": {
+    "file": "META/claude-lattice-gap-honesty-2026-11-07/check_axioms_lattice_gap_honesty.lean",
+    "command": "LEAN_PATH=<worktree .lake/build/lib/lean + packages> ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_lattice_gap_honesty.lean",
+    "exit_code": 0,
+    "print_axioms": {
+      "PhysProof.Constructive.LatticeLimitStatementAudit.transferEv1_closed_form": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.LatticeLimitStatementAudit.ratio_2D_family": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.LatticeLimitStatementAudit.targets_near_continuum_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.LatticeLimitStatementAudit.fixed_all_spacings_false": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.LatticeLimitStatementAudit.fixed_bounded_spacings_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.LatticeLimitStatementAudit.existential_coupling_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.LatticeLimitStatementAudit.neg_log_unbounded": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.LatticeLimitStatementAudit.existential_coupling_gamed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.LatticeLimitStatementAudit.existential_coupling_bounded_fails": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.LatticeLimitStatementAudit.HonestShape": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.LatticeLimitStatementAudit.honest_shape_holds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.LatticeLimitStatementAudit.honest_shape_fails": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.LatticeLimitStatementAudit.gap_renormalised_trap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.wilsonBetaOneLoop": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.wilsonBetaOneLoop_eq_two_N_div_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.tendsto_wilsonBetaOneLoop": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.wilsonBetaOneLoop_exp_neg": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.wilsonBetaOneLoop_pos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.ValidClusterRateAt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.clusterRateAt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.validClusterRateAt_antitone": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.validClusterRateAt_of_valid": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.ofReal_le_clusterRateAt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.strongCouplingDecayRate_le_clusterRateAt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.log_two_le_clusterRateAt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.validClusterRateAt_zero_coupling": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.clusterRateAt_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.strongWindowSpacing": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.strongWindowSpacing_lt_one": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.wilsonBetaOneLoop_mem_window": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.rung4_inequality_on_strong_window": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.strongWindowSpacing_two_gt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.Rung4Shape": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.LatticeGapRung4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.rung4Shape_exp_neg_log": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.not_rung4Shape_exp_neg_two_log": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.not_rung4Shape_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.rung4Shape_constant_strong_coupling": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.rung4_of_eventually_top": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.rung4Shape_wilsonBetaOneLoop_eventually_pos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.latticeGapRung4_eventually_pos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.PinnedPrefactorBound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.separatedAt_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.pinnedPrefactorBound_of_validDecayRate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.pinnedPrefactorBound_strong": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.pinnedPrefactorBound_of_strongCouplingDecayRate_pos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.strongCouplingDecayRate_eq_zero_of_not_pinned": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.LatticeGapRung4Objects.rung4Shape_pinned_forces_prefactor_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.latticeGapSurvivesContinuumLimit_unconditional": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.LatticeLimitStatementAudit.statement_ladder_summary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.Constructive.latticeGapSurvives_2D_SUN_export": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.transferMatrix_largestEigenvalue": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "PhysProof.transferMatrix_secondEigenvalue": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "all_new_declarations_pure_kernel": true,
+    "note": "latticeGapSurvivesContinuumLimit_unconditional is listed as a control: it still depends on sorryAx (unchanged target)."
+  }
+}

@@ -155,6 +155,9 @@ example : ∀ (a : ℝ), 0 < a → 0 < (fun a => 1 + a) a :=
     YM-charter in-house construction obligation, not a textbook gap), so it
     cannot be made build-safe yet. Until that export lands, the current
     existential + preserved `sorry` + this flag is the honest holding pattern.
+    (Superseded, see the next two paragraphs: the export exists, for 2-D only,
+    and a restatement over defined eigenvalues at fixed coupling is not the
+    honest form either.)
 
     **s797 re-verification — the export LANDED, and this blocker is stale for
     the 2-D window.** `TransferMatrix.lean` now carries `transferEv0`,
@@ -162,15 +165,29 @@ example : ∀ (a : ℝ), 0 < a → 0 < (fun a => 1 + a) a :=
     `latticeGapSurvives_2D_SUN_export` — all defined (non-existential), all
     proved, no axiom and no `sorry`, for the 2-D SU(N) exactly-solvable
     subclass, with `gapBound = g²N/2` achieved with equality at every `a > 0`.
-    That is precisely the closure shape this paragraph asks for.
+    That is precisely the closure shape this paragraph asks for. (s920
+    caveat, recorded 2026-11-07: that 2-D pair is a closed-form exponential
+    family written as a `def`, with no in-tree link to an operator; at
+    `(g, N) = (1, 2)` its ratio is the s573 gaming witness
+    (`LatticeLimitStatementAudit.ratio_2D_family`).)
 
     So the blocker as written — *the restatement is blocked on an export that
     has not landed* — is **half true**, and the true half is a different
     sentence: the export exists for **2-D SU(N)**, and what remains open is the
-    **4-D general case**, which needs the Mathlib-debt axiom
-    `transferMatrix_spectral_square_root_exists` (spectral theorem / Mercer for
-    compact self-adjoint integral operators on `L²(Gᴺ, Haar)`) plus Balaban RG
-    and the cluster expansion.
+    **4-D general case**. (Corrected 2026-11-07, from s919/s920: the 4-D case
+    does not need the Mathlib-debt axiom `transferMatrix_spectral_square_root_exists`.
+    That axiom is degenerate (scope note in `TransferMatrix.lean`): it asks only
+    for a bare-function square root and supplies no eigenvalues. A defined,
+    axiom-free 4-D pair already exists, `transferMatrix_largestEigenvalue` /
+    `transferMatrix_secondEigenvalue` in `Targets/MassGapFromLattice.lean`
+    (`sSup` over a point spectrum; its nonemptiness, boundedness and the
+    simplicity of the top eigenvalue are unproved). Restating over it at a
+    fixed coupling is false for all spacings
+    (`lattice_massGap_uniform_hbound_unsatisfiable`) and one-number positivity
+    near the continuum (`LatticeLimitStatementAudit.targets_near_continuum_iff`).
+    What is missing is a coupling map `β(a)` fixed without the gap, a
+    volume-uniform or infinite-volume rate, and the asymptotic-scaling bound,
+    which needs Balaban RG and the cluster expansion.)
 
     `TransferMatrix.lean`'s own section docstring already says *"this brick does
     NOT touch the LatticeLimit.lean sorry"* — so the file that is right knew,
@@ -189,9 +206,12 @@ example : ∀ (a : ℝ), 0 < a → 0 < (fun a => 1 + a) a :=
     would tie the existence claim to a specific `WilsonAction`-derived
     transfer-matrix spectrum, but that requires the infinite-volume
     limit infrastructure (`ThermodynamicLimit.lean`) to be coupled
-    in. The current statement is the weakest honest form: existence
-    of *some* uniform lower bound on *some* lattice gap function for
-    each compact `G`.
+    in. (Corrected 2026-11-07: the current statement is not a weakest
+    honest form of anything. With the gap function existential it is
+    equivalent to `∃ x : ℝ, 0 < x`
+    (`LatticeLimitStatementAudit.targetConclusion_iff_exists_pos`), so it
+    carries no lattice content; that is why it is a registered statement
+    bug and keeps its `sorry`.)
 
     Companion to conditional-form `latticeGapSurvivesContinuumLimit`
     above (session 468, witness-depth lift per s247 template). -/
@@ -219,6 +239,20 @@ theorem latticeGapSurvivesContinuumLimit_unconditional
   --   then restate this target over those defs, exactly as 2-D is stated.
   --   Full evidence: LatticeLimitStatementAudit.lean (s855, rungs 1–3
   --   measured, both arms at rung 3).
+  -- CORRECTION (2026-11-07, from s920, META/s920-wall-reverify/VERDICTS.md:516):
+  --   the s856 decision (reject, keep this sorry) STANDS and the constant-
+  --   witness close stays REFUSED; its reason and remedy are stale. (1) A
+  --   defined, axiom-free 4-D pair exists (`transferMatrix_largestEigenvalue`/
+  --   `_secondEigenvalue`, Targets/MassGapFromLattice.lean; pure-kernel guards
+  --   in LatticeLimitStatementAudit.lean), its spectral facts unproved. (2) The
+  --   remedy "restate exactly as 2-D is stated" (and the s573 "ONLY
+  --   non-vacuous form" below) is FALSE at fixed beta for all spacings
+  --   (`lattice_massGap_uniform_hbound_unsatisfiable`, `fixed_all_spacings_false`)
+  --   and one-number positivity near the continuum (`targets_near_continuum_iff`).
+  --   (3) Missing: a gap-independent beta(a) (`existential_coupling_iff`,
+  --   `gap_renormalised_trap`), a volume-uniform or infinite-volume rate, and
+  --   the asymptotic-scaling bound (objects defined, nothing asserted, in
+  --   LatticeGapRung4Objects.lean).
   -- NOTE: honest companion added session 468 (witness-depth fix per s247 template).
   -- Closure requires: (a) Wilson-action transfer-matrix spectrum
   --   construction, (b) Balaban UV stability (~1500 pages), (c) cluster
