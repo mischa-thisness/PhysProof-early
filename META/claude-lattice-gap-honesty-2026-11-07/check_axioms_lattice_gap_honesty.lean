@@ -1,6 +1,8 @@
 import PhysProof.Physics.QFT.Constructive.LatticeLimit
 import PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit
 import PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects
+-- (edge fix) `targets_near_continuum_iff` and the guards on the 4-D Targets pair moved here:
+import PhysProof.Targets.LatticeGapStatementAuditTargets
 
 #print axioms PhysProof.Constructive.LatticeLimitStatementAudit.transferEv1_closed_form
 #print axioms PhysProof.Constructive.LatticeLimitStatementAudit.ratio_2D_family
@@ -67,3 +69,6 @@ import PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects
 #print axioms PhysProof.Constructive.LatticeLimitStatementAudit.TargetConclusion
 #print axioms PhysProof.Constructive.LatticeLimitStatementAudit.PinnedGap
 #print axioms PhysProof.Constructive.LatticeLimitStatementAudit.definedPair_can_hold
+-- (edge fix) the other two Targets declarations whose pure-kernel guards moved
+#print axioms PhysProof.latticeMassGap
+#print axioms PhysProof.lattice_massGap_uniform_hbound_unsatisfiable

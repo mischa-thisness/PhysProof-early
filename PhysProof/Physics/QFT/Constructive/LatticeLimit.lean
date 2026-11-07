@@ -182,9 +182,9 @@ example : ∀ (a : ℝ), 0 < a → 0 < (fun a => 1 + a) a :=
     `transferMatrix_secondEigenvalue` in `Targets/MassGapFromLattice.lean`
     (`sSup` over a point spectrum; its nonemptiness, boundedness and the
     simplicity of the top eigenvalue are unproved). Restating over it at a
-    fixed coupling is false for all spacings
-    (`lattice_massGap_uniform_hbound_unsatisfiable`) and one-number positivity
-    near the continuum (`LatticeLimitStatementAudit.targets_near_continuum_iff`).
+    fixed coupling is false for all spacings (`lattice_massGap_uniform_hbound_unsatisfiable`)
+    and one-number positivity near the continuum (`targets_near_continuum_iff`,
+    namespace `LatticeLimitStatementAudit`, Targets/LatticeGapStatementAuditTargets.lean).
     What is missing is a coupling map `β(a)` fixed without the gap, a
     volume-uniform or infinite-volume rate, and the asymptotic-scaling bound,
     which needs Balaban RG and the cluster expansion.)
@@ -245,7 +245,7 @@ theorem latticeGapSurvivesContinuumLimit_unconditional
   --   witness close stays REFUSED; its reason and remedy are stale. (1) A
   --   defined, axiom-free 4-D pair exists (`transferMatrix_largestEigenvalue`/
   --   `_secondEigenvalue`, Targets/MassGapFromLattice.lean; pure-kernel guards
-  --   in LatticeLimitStatementAudit.lean), its spectral facts unproved. (2) The
+  --   in Targets/LatticeGapStatementAuditTargets.lean), spectral facts unproved. (2) The
   --   remedy "restate exactly as 2-D is stated" (and the s573 "ONLY
   --   non-vacuous form" below) is FALSE at fixed beta for all spacings
   --   (`lattice_massGap_uniform_hbound_unsatisfiable`, `fixed_all_spacings_false`)

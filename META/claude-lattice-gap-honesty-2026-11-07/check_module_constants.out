@@ -1,4 +1,4 @@
-PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit: raw 22; non-internal 22
+PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit: raw 20; non-internal 20
 non-internal: [PhysProof.Constructive.LatticeLimitStatementAudit.HonestShape,
  PhysProof.Constructive.LatticeLimitStatementAudit.PinnedGap,
  PhysProof.Constructive.LatticeLimitStatementAudit.TargetConclusion,
@@ -18,9 +18,7 @@ non-internal: [PhysProof.Constructive.LatticeLimitStatementAudit.HonestShape,
  PhysProof.Constructive.LatticeLimitStatementAudit.statement_ladder_summary,
  PhysProof.Constructive.LatticeLimitStatementAudit.targetConclusion_holds,
  PhysProof.Constructive.LatticeLimitStatementAudit.targetConclusion_iff_exists_pos,
- PhysProof.Constructive.LatticeLimitStatementAudit.targets_near_continuum_iff,
- PhysProof.Constructive.LatticeLimitStatementAudit.transferEv1_closed_form,
- PhysProof.latticeMassGap.congr_simp]
+ PhysProof.Constructive.LatticeLimitStatementAudit.transferEv1_closed_form]
 PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects: raw 64; non-internal 44
 non-internal: [PhysProof.Constructive.RGFlow.mk.congr_simp,
  PhysProof.LatticeGapRung4Objects.LatticeGapRung4,
@@ -66,6 +64,9 @@ non-internal: [PhysProof.Constructive.RGFlow.mk.congr_simp,
  PhysProof.LatticeGapRung4Objects.wilsonBetaOneLoop_exp_neg,
  PhysProof.LatticeGapRung4Objects.wilsonBetaOneLoop_mem_window,
  PhysProof.LatticeGapRung4Objects.wilsonBetaOneLoop_pos]
+PhysProof.Targets.LatticeGapStatementAuditTargets: raw 2; non-internal 2
+non-internal: [PhysProof.Constructive.LatticeLimitStatementAudit.targets_near_continuum_iff,
+ PhysProof.latticeMassGap.congr_simp]
 'PhysProof.latticeMassGap.congr_simp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.Constructive.RGFlow.mk.congr_simp' depends on axioms: [propext, Classical.choice, Quot.sound]
 EXIT 0

@@ -135,4 +135,6 @@
 'PhysProof.Constructive.LatticeLimitStatementAudit.definedPair_can_hold' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'PhysProof.latticeMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.lattice_massGap_uniform_hbound_unsatisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
 EXIT 0

@@ -10,7 +10,7 @@ phase: 4
 difficulty: medium
 blocks:
 blockedBy: lattice_limit
-desc: Executes the refused-escape registry's own never-run claims about latticeGapSurvivesContinuumLimit_unconditional, and measures exactly where the statement acquires content. Three rungs, all kernel-checked. (1) As written, with the gap function existentially quantified, the conclusion is EQUIVALENT to "there exists a positive real" — proved as an iff, so the compact-group binder and every instance on it are inert and the theorem certifies nothing about lattice gauge theory. (2) Pinning the gap to the LatticeMassGap formula but leaving the two eigenvalue functions existential does NOT remove the escape — the s573 witness exp(-a)/exp(-2a) gives gap identically 1, now exhibited rather than asserted. (3) With the eigenvalue pair DEFINED the statement finally has content, and the audit shows both arms: a defined pair for which it FAILS (ev1 = exp(-a^2), gap = a, no uniform positive floor) and the 2-D SU(N) transfer-matrix pair for which it HOLDS with gapBound = g^2 N / 2. Correction (2026-11-07, from s920): that 2-D pair is a closed-form exponential family written as a def, and at (g,N) = (1,2) its ratio is the s573 gaming witness; at a fixed coupling the rung-3 form is false over the defined 4-D pair. The section "Rung 3 revisited" lands these findings and the conditions an honest restatement needs.
+desc: Executes the refused-escape registry's own never-run claims about latticeGapSurvivesContinuumLimit_unconditional, and measures exactly where the statement acquires content. Three rungs, all kernel-checked. (1) As written, with the gap function existentially quantified, the conclusion is EQUIVALENT to "there exists a positive real" — proved as an iff, so the compact-group binder and every instance on it are inert and the theorem certifies nothing about lattice gauge theory. (2) Pinning the gap to the LatticeMassGap formula but leaving the two eigenvalue functions existential does NOT remove the escape — the s573 witness exp(-a)/exp(-2a) gives gap identically 1, now exhibited rather than asserted. (3) With the eigenvalue pair DEFINED the statement finally has content, and the audit shows both arms: a defined pair for which it FAILS (ev1 = exp(-a^2), gap = a, no uniform positive floor) and the 2-D SU(N) transfer-matrix pair for which it HOLDS with gapBound = g^2 N / 2. Correction (2026-11-07, from s920): that 2-D pair is a closed-form exponential family written as a def, and at (g,N) = (1,2) its ratio is the s573 gaming witness; at a fixed coupling the rung-3 form is false over the defined 4-D pair. The section "Rung 3 revisited" lands these findings and the conditions an honest restatement needs; its one lemma over the defined 4-D pair (targets_near_continuum_iff) and the pure-kernel guards on that pair are in the companion module Targets/LatticeGapStatementAuditTargets.lean, because this Physics module does not import Targets.
 relevance: latticeGapSurvivesContinuumLimit_unconditional is the tree's most neglected attackable target (counts as recorded at s855, not re-measured on 2026-11-07: 55 sessions since a real attempt, 22 real attempts). Every attempt was spent on a statement whose own NOTE, and whose refused-escape registry entry, already recorded two suspicions in prose. Neither had been executed. Executing them converts a self-authored bail reason into a corroborated statement finding, which is what the Effort Protocol requires before a target may leave the attackable pool. The remedy this file first named (restate over defined eigenvalue functions, as the 2-D export is stated) was superseded by s920: at a fixed coupling that form is false, and an honest restatement also needs a coupling map beta(a) fixed without the gap. The target itself is deliberately NOT closed by this file.
 diffRationale: Medium. The three witnesses are short exp/log computations; the value is in identifying which of the three rungs is the honest one and proving both arms at that rung rather than only the flattering one.
 ref: LatticeLimit.lean s468/s573/s579 NOTEs; TransferMatrix.lean s797 export; .refused-escapes.json entry (refused since s579)
@@ -59,13 +59,20 @@ construction of that pair as what stays open. That remedy is withdrawn:
 * a defined, axiom-free 4-D pair already exists (`Targets/MassGapFromLattice.lean`),
   and at a fixed coupling the rung-3 form over it is false for all spacings
   (`lattice_massGap_uniform_hbound_unsatisfiable`) and one-number positivity
-  near the continuum (`targets_near_continuum_iff`);
+  near the continuum (`targets_near_continuum_iff`, in the companion module
+  `Targets/LatticeGapStatementAuditTargets.lean`, which also carries the
+  pure-kernel guards on that pair);
 * an honest restatement needs a coupling map `β(a)` fixed without the gap, a
   volume-uniform rate, and spacings near the continuum only
   (`existential_coupling_iff`, `gap_renormalised_trap`, `HonestShape`).
 
 Do not restate the target over `transferEv0`/`transferEv1`. The section
-"Rung 3 revisited" below carries the kernel lemmas;
+"Rung 3 revisited" below carries the kernel lemmas, except
+`targets_near_continuum_iff`: it is stated over the 4-D pair of
+`Targets/MassGapFromLattice.lean`, and an import of a `Targets` module from
+this `Physics` module would be an upward edge that
+`scripts/check-architecture-layers.py --gate` rejects, so it lives in
+`Targets/LatticeGapStatementAuditTargets.lean` under the same name;
 `LatticeGapRung4Objects.lean` defines candidate objects and asserts the
 rung-4 shape for no `N ≥ 2`; at `N ≤ 1` (a one-point gauge group) that shape
 is a degenerate theorem there (`latticeGapRung4_zero`, `latticeGapRung4_one`).
@@ -110,7 +117,6 @@ unrelated import error. -/
 
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
-import PhysProof.Targets.MassGapFromLattice
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Util.AssertNoSorry
@@ -292,7 +298,10 @@ over the 2-D pair `transferEv0`/`transferEv1`. The s920 re-verification
 (`META/s920-wall-reverify/VERDICTS.md`, lattice-gap section; probes P2-P4 in
 `META/s920-wall-reverify/latticeGapSurvivesContinuumLimit_unconditional/`)
 found that this arm is weaker than it reads and that rung 3 is not where an
-honest restatement lives. This section lands those findings in the kernel.
+honest restatement lives. This section lands those findings in the kernel,
+with one lemma (`targets_near_continuum_iff`) and the pure-kernel guards on
+the 4-D Targets pair in the companion module
+`Targets/LatticeGapStatementAuditTargets.lean`, which imports this one.
 
 * The 2-D pair is a closed-form exponential family written as a `def`
   (`ratio_2D_family`). At `(g, N) = (1, 2)`, the instance
@@ -306,9 +315,12 @@ honest restatement lives. This section lands those findings in the kernel.
   `Targets/MassGapFromLattice.lean` at one fixed coupling, the all-spacings form
   is false (`lattice_massGap_uniform_hbound_unsatisfiable`) and the
   near-continuum form is positivity of one lattice number
-  (`targets_near_continuum_iff`). That pair's spectral facts (nonemptiness,
-  boundedness, simplicity of the top eigenvalue) are unproved, so it is not
-  "the 4-D spectrum".
+  (`targets_near_continuum_iff`, in
+  `Targets/LatticeGapStatementAuditTargets.lean`, same namespace; this
+  `Physics` module does not import `Targets`, see the layer map in
+  `scripts/check-architecture-layers.py`). That pair's spectral facts
+  (nonemptiness, boundedness, simplicity of the top eigenvalue) are unproved,
+  so it is not "the 4-D spectrum".
 * For any spacing-free lattice-units rate `m`: at fixed coupling the
   all-spacings form is false and the near-continuum form is one-number
   positivity (`fixed_all_spacings_false`, `fixed_bounded_spacings_iff`). With
@@ -370,46 +382,11 @@ example (a : ℝ) :
   unfold LatticeMassGap
   rw [h]
 
-/-- **The defined 4-D pair at a fixed coupling, near the continuum, is one
-number's positivity (s920 P3).** Over the axiom-free `sSup` pair of
-`Targets/MassGapFromLattice.lean`, the near-continuum form
-`∃ c > 0, ∀ a ∈ (0, a₀], c ≤ latticeMassGap β a` holds iff
-`0 < -log (λ₁ / λ₀)` at the one coupling `β`. The spacing binder is inert,
-because that transfer matrix takes no spacing and `latticeMassGap = C / a`.
-
-Together with `lattice_massGap_uniform_hbound_unsatisfiable` (the all-spacings
-form is false), this shows that restating the target over this pair at fixed
-`β`, "exactly as 2-D is stated", is either false or a finite-lattice
-statement. What this does NOT prove: anything about the sign of
-`-log (λ₁ / λ₀)`; the pair's spectral facts are unproved, and an empty or
-unbounded eigenvalue set makes the `sSup` a junk value. -/
-theorem targets_near_continuum_iff {G : Type*}
-    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
-    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [PhysProof.CompactSimpleLieGroup G]
-    [SecondCountableTopology G]
-    (N : ℕ) (β : ℝ) (trace : G → ℝ) (n : ℕ) (htrace : Continuous trace)
-    (a₀ : ℝ) (ha₀ : 0 < a₀) :
-    (∃ c : ℝ, 0 < c ∧ ∀ a : ℝ, 0 < a → a ≤ a₀ →
-        c ≤ PhysProof.latticeMassGap (G := G) (N := N) β a trace n htrace) ↔
-      0 < -Real.log
-        (PhysProof.transferMatrix_secondEigenvalue (G := G) (N := N) β trace n htrace /
-          PhysProof.transferMatrix_largestEigenvalue (G := G) (N := N) β trace n htrace) := by
-  set C : ℝ := -Real.log
-    (PhysProof.transferMatrix_secondEigenvalue (G := G) (N := N) β trace n htrace /
-      PhysProof.transferMatrix_largestEigenvalue (G := G) (N := N) β trace n htrace)
-    with hC
-  have hgap : ∀ a : ℝ,
-      PhysProof.latticeMassGap (G := G) (N := N) β a trace n htrace = C / a := by
-    intro a; simp only [PhysProof.latticeMassGap, hC]; ring
-  simp only [hgap]
-  constructor
-  · rintro ⟨c, hc, h⟩
-    have h1 := h a₀ ha₀ le_rfl
-    rw [le_div_iff₀ ha₀] at h1
-    nlinarith
-  · intro hCpos
-    refine ⟨C / a₀, div_pos hCpos ha₀, fun a ha hle => ?_⟩
-    exact div_le_div_of_nonneg_left hCpos.le ha hle
+-- `targets_near_continuum_iff` (s920 P3, the near-continuum form over the
+-- defined 4-D `sSup` pair at one fixed coupling) is stated over
+-- `Targets/MassGapFromLattice.lean`, so it lives, under this namespace and
+-- name, in `Targets/LatticeGapStatementAuditTargets.lean`, which imports this
+-- module.
 
 /-- **Any spacing-free rate at fixed coupling: the all-spacings form is false
 (s920 P2 B).** A lattice-units rate at one coupling is one number `C`, and the
@@ -540,7 +517,6 @@ example : HonestShape id (fun a => 2 * a) 1 :=
   gap_renormalised_trap id (fun a => 2 * a) 2 1 (by norm_num) (fun _ _ => rfl)
 
 #check @ratio_2D_family
-#check @targets_near_continuum_iff
 #check @existential_coupling_iff
 #check @existential_coupling_gamed
 #check @honest_shape_holds
@@ -563,7 +539,7 @@ assert_no_sorry LatticeLimitStatementAudit.statement_ladder_summary
 -- s920 rung-3-revisited section (2026-11-07)
 assert_no_sorry LatticeLimitStatementAudit.transferEv1_closed_form
 assert_no_sorry LatticeLimitStatementAudit.ratio_2D_family
-assert_no_sorry LatticeLimitStatementAudit.targets_near_continuum_iff
+-- (`targets_near_continuum_iff`: guarded in Targets/LatticeGapStatementAuditTargets.lean)
 assert_no_sorry LatticeLimitStatementAudit.fixed_all_spacings_false
 assert_no_sorry LatticeLimitStatementAudit.fixed_bounded_spacings_iff
 assert_no_sorry LatticeLimitStatementAudit.existential_coupling_iff
@@ -589,11 +565,15 @@ assert_pure_kernel statement_ladder_summary
 assert_pure_kernel TargetConclusion
 assert_pure_kernel PinnedGap
 assert_pure_kernel definedPair_can_hold
--- s920 rung-3-revisited section (2026-11-07): the new audit lemmas, and the
--- defined 4-D Targets pair the corrected LatticeLimit.lean NOTE cites as axiom-free.
+-- s920 rung-3-revisited section (2026-11-07): the new audit lemmas. The guards
+-- on `targets_near_continuum_iff` and on the defined 4-D Targets pair that the
+-- corrected LatticeLimit.lean NOTE cites as axiom-free
+-- (`transferMatrix_largestEigenvalue`, `transferMatrix_secondEigenvalue`,
+-- `latticeMassGap`, `lattice_massGap_uniform_hbound_unsatisfiable`) are in
+-- Targets/LatticeGapStatementAuditTargets.lean: this Physics module does not
+-- import Targets.
 assert_pure_kernel transferEv1_closed_form
 assert_pure_kernel ratio_2D_family
-assert_pure_kernel targets_near_continuum_iff
 assert_pure_kernel fixed_all_spacings_false
 assert_pure_kernel fixed_bounded_spacings_iff
 assert_pure_kernel existential_coupling_iff
@@ -604,9 +584,5 @@ assert_pure_kernel honest_shape_holds
 assert_pure_kernel honest_shape_fails
 assert_pure_kernel gap_renormalised_trap
 assert_pure_kernel HonestShape
-assert_pure_kernel PhysProof.transferMatrix_largestEigenvalue
-assert_pure_kernel PhysProof.transferMatrix_secondEigenvalue
-assert_pure_kernel PhysProof.latticeMassGap
-assert_pure_kernel PhysProof.lattice_massGap_uniform_hbound_unsatisfiable
 end PhysProof.Constructive.LatticeLimitStatementAudit
 -- ============================================================
