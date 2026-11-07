@@ -47,3 +47,15 @@ cmd: python3 scripts/<detector>.py --json > round2/r2-<detector>.json   (from th
   detect-exfalso-vacuous: exit 0; total_findings=1, high_severity=0; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: []
   detect-unused-hypothesis: exit 0; total_findings=520, findings_with_3plus=22, high_confidence=18; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: [] (the word "continuous" matches 4 findings, all in other files: NeuralApproximation.lean, FreeScalarGaussianTimeLocalization.lean, NeuralVerification.lean; the same 4 as in run 3)
 Totals are identical to runs 1 and 3. Run 2's control root was not rerun: no statement or proof changed.
+
+== Run 5: round-2 fix (two docstring edits; code unchanged against 6b7e2556f after stripping comments), full tree
+cmd: python3 scripts/<detector>.py --json > round2fix/r2f-<detector>.json   (from the worktree root); the four
+  regenerated report JSONs were restored with `git checkout -- <report>` afterwards.
+  detect-conditional-form: exit 0; stats total_theorems=25829, conditional_count=24, tautological_count=4, done_counted=21; "BundleAtlasBridge" occurs nowhere in the output
+  detect-axiom-discharge: exit 0; total_axioms=104, total_findings=54; "BundleAtlasBridge" occurs nowhere in the output
+  detect-exfalso-vacuous: exit 0; total_findings=1; "BundleAtlasBridge" occurs nowhere in the output
+  detect-unused-hypothesis: exit 0; total_findings=520, findings_with_3plus=22, high_confidence=18; "BundleAtlasBridge" occurs nowhere in the output
+  Name check: none of the 39 short names in round2/my_names.txt occurs as a whole identifier in any of the four
+  outputs (the substring "continuous" still occurs inside approx_of_continuous, in another file, as in run 4).
+  Each output equals its run-4 counterpart (round2/r2-<detector>.json) after dropping the `generated` timestamp.
+Run 2's control root was not rerun: no statement or proof changed.

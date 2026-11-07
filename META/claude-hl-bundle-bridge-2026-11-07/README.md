@@ -108,9 +108,15 @@ bridge as the mutation point. Suppose the plain chart coordinate `c_i` were used
 `NormedTransportAtlas.coord`. `coord_change` would then need a left law `c_true = val · c_false`.
 On the 4D overlap at `x = (1/2, 1/2, 1/2, 1/2)` that forces the transition `cos(1/2) − sin(1/2) i`
 to commute with `j`, which is false: the `imK` component gives `sin(1/2) = −sin(1/2)`. The star
-convention is therefore load-bearing. The probe's other natural mutant, dropping the inhomogeneous
-`−ds s*` term, is already covered in-tree by `FourDimAtlasExample.conjugation_alone_wrong_4d`,
-and the bridge's `law` field is that same law.
+convention is therefore load-bearing. The probe's other natural mutant drops the inhomogeneous
+`−ds s*` term. Its in-tree control, `FourDimAtlasExample.conjugation_alone_wrong_4d`
+(NormedBaseAtlas.lean:714), evaluates the two chart forms at the origin `x = 0`. The origin is
+not in the overlap, because `0 ∉ {1/4 < x₀}`, so that theorem tests the gauge formula off the
+overlap, not the law that `BundleConnection.law` requires on it. A scratch control outside the
+tree covers the overlap point: `rv2_homogeneous_law_fails` (written by the round-2 reviewer,
+recompiled in the fix round, pure kernel; `round2fix/homog_overlap_control.lean`) shows that the
+conjugation-only law fails for `fourDimConnection` at `x = (1/2, 1/2, 1/2, 1/2)`. It is not part
+of this branch.
 
 ## What this does NOT prove
 
@@ -173,15 +179,36 @@ locally trivial `unitary 𝔸`-bundle over a real normed base.
    ```
    It imports no unreleased module, and no module imports it. Until it lands, the module is
    invisible to root-level gates, including the environment-wide `#lint` at PhysProof.lean:1767.
+   One gate goes red meanwhile: `make orphan-check` (`scripts/check-orphans.sh`, in
+   `INTEGRITY_CHECKS` at Makefile:408 and a prerequisite of `make audit` at Makefile:757)
+   exits 1 naming this module: "ORPHANED (1)", 1202 modules, 1201 reachable. It is green at base `ef1273f89`
+   (1201 modules, all reachable; `round2fix/orphans_base.out`). So `make integrity` and
+   `make audit` stay red until this import lands.
    The round-1 recheck reports that a scratch file importing all 990 current root imports plus
    this module loads with exit 0 and no duplicate-declaration error
    (`review-build/r1_rootclash.lean`).
-2. **New-module review / glossary entries** for: `BundleConnection` (Čech-form unitary bundle
-   connection, analytic data), `BundleConnection.toAtlas` (bundle-to-atlas bridge, star
-   convention), `horizontalLift_existsUnique_bundle` (corrected legacy-shaped `∃!` lift, which
-   does NOT discharge the legacy sorry), `horizontalLift_smul_bundle` (equivariance), and
-   `fourDimBundle` (4D SU(2) two-chart witness).
-3. **docs/STATEMENT-REPAIR-PROTOTYPES.md**: proposed new subsection under "Horizontal lifts":
+2. **New-module review / glossary entries.** The gate is `make glossary-coverage`
+   (`python3 scripts/check-glossary-coverage.py --gate`, in `INTEGRITY_CHECKS`). On this branch
+   it reports `HARD new-module-review: PhysProof/Geometry/FiberBundle/BundleAtlasBridge.lean`.
+   That finding clears when the path `PhysProof/Geometry/FiberBundle/BundleAtlasBridge.lean`
+   is added to the `module_inventory` array of `dashboard/src/data/glossary-coverage.json`
+   (key at :1793; the array is sorted, so the entry goes between
+   `.../BracketExtraction.lean` at :2196 and `.../BundleHorizontalLift.lean` at :2197). Until
+   then the gate stays red for this module. It is also red at base for unrelated reasons:
+   334 HARD findings without this module, 335 with it (`round2fix/glossary_gate_branch.out`,
+   `round2fix/glossary_counterfactual.out`). Suggested glossary entries: `BundleConnection`
+   (Čech-form unitary bundle connection, analytic data), `BundleConnection.toAtlas`
+   (bundle-to-atlas bridge, star convention), `horizontalLift_existsUnique_bundle` (corrected
+   legacy-shaped `∃!` lift, which does NOT discharge the legacy sorry),
+   `horizontalLift_smul_bundle` (equivariance), and `fourDimBundle` (4D SU(2) two-chart
+   witness).
+3. **docs/STATEMENT-REPAIR-PROTOTYPES.md**. Land request 1 first: the file's header says it is
+   kept under live path/name verification (`check-doc-freshness.py`), and the names below
+   should be in the root build before the doc cites them. Proposed new dated subsection under
+   "## Horizontal lifts" (:9), immediately before that section's last subsection,
+   "### Geometry consumer inventory" (:263). The normed-base followups this module builds on
+   sit later in the file, at :450-522 after "## Verification boundary" (:385), so appending
+   after :522 is the other reasonable place.
    > ### Bundle-to-atlas bridge (2026-11-07)
    > `BundleAtlasBridge.lean` turns a `LocallyTrivialPrincipalBundle (unitary 𝔸) P E ι` with a
    > chartwise connection (`BundleConnection`: local potentials and the inhomogeneous gauge law
@@ -206,20 +233,39 @@ locally trivial `unitary 𝔸`-bundle over a real normed base.
    `parallelTransport` uses only the existence half (META/s920-statement-repairs/consumers.json).
 5. **`.sorry-db` refresh**: no sorry token was added or removed. The pre-commit sorry-db-guard
    WARNed that a fresh scan would change the catalogue (normalized sha256 6e7751d1 → 5b158b5a).
-   This is the new module's declarations entering the scan, not a new open item. `.sorry-db` is
-   outside my claimed paths, so the integrator's scan+classify at close-out should refresh it.
-6. **Squash message, if the two or three commits are squashed**: the first commit's message
+   The WARN is pre-existing drift: a scan of base `ef1273f89` without this module gives the
+   same 6e7751d1 → 5b158b5a. The fresh scan has no BundleAtlasBridge entry. The difference is
+   classifier-only fields on 40 existing records plus stats provenance. The 40 records are all
+   8 open and all 32 permanent records. They include the two legacy Connection.lean targets,
+   `horizontalLift_exists_unconditional` and `horizontalLift_unique`. Each loses
+   `proof_form_kind`, `proof_evidence_status` and `proof_evidence_extra_axioms`. The stats
+   change `done` 650 → 664 and four provenance keys: `done_proof_form_raw`,
+   `done_evidence_status`, `done_scanner_raw` and `done_source`. No record is added or removed
+   (866 both ways). The fresh scans of base and branch are identical apart from the `generated`
+   timestamp, so the drift the WARN reports is the same with or without this branch. The guard
+   only WARNs and does not block the commit. This branch adds nothing to `.sorry-db`, and the
+   usual scan+classify at close-out applies. Evidence: `round2fix/sorrydb_branch_fresh.json` (my scan of this
+   branch), the reviewer's `round2-review-honesty/sorrydb_base_fresh.json` (a `git archive`
+   of base), and `round2fix/sorrydb_diff.py`.
+6. **Squash message, if the commits are squashed**: the first commit's message
    (`9e2141295`, message lines 10-11) cites "Kobayashi-Nomizu I, Prop. II.3.1(b)". That
    proposition has no part (b). The squash message should read "Kobayashi-Nomizu I, §II.3,
-   Prop. 3.1 and the remark on R_a that follows", as the source and this README do. History is
+   Prop. 3.1 and the remark on R_a that follows", as the source and this README do. The second
+   commit's message (`ca1448960`, message lines 28-29) says s931 answered s927 "at the concrete
+   E x S3 scope". That is false: s931's scope is base `ℝ × ℝ`
+   (META/s931-manifold-integration/migration-review.md:7). The squash message should say
+   "base ℝ × ℝ (plane times quaternion unit sphere)" instead of "E x S3 scope". History is
    not rewritten on this branch.
-7. **Joint build with the sibling branch** `claude/claude-hl-atlas-2026-11-07` (head `fc6090417`
-   when checked on 2026-11-07; it adds HorizontalLiftReplacement.lean and
-   NormedAtlasHolonomy.lean). Both open namespace `PhysProof.UnitaryBundleLift`. The sibling's
-   declarations sit in other sub-namespaces (`NormedTransportAtlas`, `AtlasLegacyShapeExample`,
-   `UnitaryMatrixAtlas`, `QuaternionRectangleAtlas`, `FourDimHolonomyExample`,
-   `BaseIntervalPath`, `OpenBaseConnection`), and a comparison of declared short names at that
-   head found no overlap. Build the two together once both land.
+7. **Joint build with the sibling branch** `claude/claude-hl-atlas-2026-11-07`. When checked
+   again on 2026-11-07 its head was `32e10cbe7` (earlier `fc6090417`; the step between them
+   touches only NormedAtlasHolonomy.lean and that branch's META). It adds
+   HorizontalLiftReplacement.lean and NormedAtlasHolonomy.lean. Both branches open namespace
+   `PhysProof.UnitaryBundleLift`. The sibling's declarations sit in other sub-namespaces
+   (`NormedTransportAtlas`, `AtlasLegacyShapeExample`, `UnitaryMatrixAtlas`,
+   `QuaternionRectangleAtlas`, `FourDimHolonomyExample`, `BaseIntervalPath`,
+   `OpenBaseConnection`). A comparison of declared short names at `32e10cbe7` found no overlap
+   (`round2fix/sib_short.txt`, `round2fix/my_short.txt`). The integrator should use the live
+   head and build the two together once both land.
 
 ## Evidence files
 
@@ -237,7 +283,15 @@ locally trivial `unitary 𝔸`-bundle over a real normed base.
     `fix1-detect-*.json` detector outputs;
   - round-1 recheck (reviewer, no git writes): `review-build/r1_*`;
   - round 2: `round2/build-round2.log`, `round2/check_axioms_round2.lean`/`.out`, the
-    `round2/r2-detect-*.json` detector outputs.
+    `round2/r2-detect-*.json` detector outputs;
+  - round-2 review (reviewer, no git writes): `round2-review-build/`, `round2-review-honesty/`;
+  - round-2 fix (commit on top of `6b7e2556f`): `round2fix/build-round2fix.log`,
+    `round2fix/check_axioms_round2fix.lean`/`.out`, the `round2fix/r2f-detect-*.json` detector
+    outputs, `round2fix/orphans_branch.out` and `orphans_base.out`,
+    `round2fix/glossary_gate_branch.out` and `glossary_counterfactual.out` (with
+    `glossary_base_counterfactual.py`), `round2fix/sorrydb_branch_fresh.json` with
+    `sorrydb_diff.py`, `round2fix/homog_overlap_control.lean`/`.out`, and
+    `round2fix/sib_short.txt`/`my_short.txt`.
 
 ## Fix round 1 (new commit on top of `9e2141295`)
 
@@ -301,3 +355,42 @@ declarations give `[propext, Classical.choice, Quot.sound]`, byte-identical to f
 four detectors were rerun on the full tree with the same totals and no finding in the new file
 (`build-receipt.json`, `detectors.txt` run 4).
 
+
+## Round 2 fix (2026-11-07, new commit on top of `6b7e2556f`)
+
+The round-2 review found three blocking defects, all in this README's integrator requests. Each
+was checked before it was corrected:
+- Request 5 (`.sorry-db`) named the wrong cause for the sorry-db-guard WARN. I ran a fresh
+  `sorry-scan.sh` of this branch into a scratch file. Its normalized hash is 5b158b5a, and it
+  has no BundleAtlasBridge entry. It equals the reviewer's scan of base `ef1273f89` apart from
+  the `generated` timestamp. The diff against `.sorry-db` touches only classifier fields on the
+  40 open and permanent records and the `done` provenance in stats. The request now says this.
+  The 40 records are 8 open and 32 permanent, not all permanent as the review's proposed
+  wording had it.
+- Request 1 (root import) now names the gate that the missing import turns red:
+  `make orphan-check`, which exits 1 on this branch and 0 at base, so `make integrity` and
+  `make audit` are red too.
+- Request 2 (glossary) now names `make glossary-coverage`, its `new-module-review` finding, and
+  the `module_inventory` entry that clears it. The gate gives 335 HARD findings with this
+  module and 334 with the module taken out of the inventory. The branch adds only this module
+  and META, so the second figure stands for base.
+
+Non-blocking notes applied:
+- Lean docstrings (2 edits, line count unchanged at 852, code unchanged). The module docstring
+  now says "discontinuous pointwise fibre choices", matching `IsHorizontalP.continuous` and
+  this README. `fourDim_unstarred_no_left_law` now says the `star` is "load-bearing against the
+  un-starred mutant" instead of "necessary".
+- Mutant control section: the in-tree control for dropping `−ds s*` is at the origin, which is
+  outside the overlap. The overlap check is cited as a scratch control (recompiled, pure
+  kernel), not as part of this branch.
+- Request 3 gives the place in docs/STATEMENT-REPAIR-PROTOTYPES.md and the order (1 before 3).
+- Request 6 also covers the "E x S3 scope" wording in `ca1448960`'s message.
+- Request 7 cites the sibling's new head `32e10cbe7`. I compared short names again there and
+  found no overlap.
+
+Rebuilt through the wrapper: exit 0, `Built PhysProof.Geometry.FiberBundle.BundleAtlasBridge`,
+0 errors and 0 warnings in the new file (its 14 log lines are the `#check` infos).
+`#print axioms` was rerun on the rebuilt olean. All 38 declarations give
+`[propext, Classical.choice, Quot.sound]`, and the output is byte-identical to round 2. The
+four detectors were rerun on the full tree. Their outputs equal round 2's apart from
+timestamps, and none names a new declaration (`detectors.txt` run 5).

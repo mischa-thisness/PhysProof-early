@@ -44,8 +44,8 @@ proved as well (`horizontalLift_smul_bundle`). The left action on `P` becomes ri
 multiplication by `star h` in star coordinates (`starCoordEquiv_smul`), and the ODE is
 invariant under constant right multiplication.
 Every horizontal lift is a continuous curve in `P`
-(`BundleConnection.IsHorizontalP.continuous`). So the pointwise fibre choices with no
-continuity, which make the legacy existence schema true at the zero velocity assignment
+(`BundleConnection.IsHorizontalP.continuous`). So discontinuous pointwise fibre choices,
+the kind of lift that makes the legacy existence schema true at the zero velocity assignment
 (`HorizontalLiftChoice.exists_true_at_zero`), are not horizontal here.
 
 **Witness.** `BundleAtlasWitness.frameLTB` is the product bundle `E × unitary 𝔸` with
@@ -686,9 +686,9 @@ theorem fourDim_no_single_chart (i : Bool) :
 
 /-- **Mutant control (star convention).** On the 4D bundle, the UN-starred chart coordinate
 admits NO left-transition law `c_true = val · c_false` over the overlap. So it cannot serve
-as `NormedTransportAtlas.coord`, and the `star` in `starCoordEquiv` is necessary. The
-transition at `x = (1/2, 1/2, 1/2, 1/2)` is `cos(1/2) − sin(1/2) i`, which does not commute
-with `j`. -/
+as `NormedTransportAtlas.coord`, and the `star` in `starCoordEquiv` is load-bearing against
+the un-starred mutant. The transition at `x = (1/2, 1/2, 1/2, 1/2)` is
+`cos(1/2) − sin(1/2) i`, which does not commute with `j`. -/
 theorem fourDim_unstarred_no_left_law :
     ¬ ∃ val : NormedBaseExample.Base → Quaternion ℝ,
       ∀ x ∈ fourDimBundle.baseSet false ∩ fourDimBundle.baseSet true,
