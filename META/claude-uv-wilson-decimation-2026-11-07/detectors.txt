@@ -135,3 +135,55 @@ Source scans of the two new files:
   git diff --stat ef1273f89 -- PhysProof.lean RenormalizationGroup.lean -> empty; DO NOT CLOSE at RenormalizationGroup.lean:412 present
 
 Proof-script mutant re-run against the rebuilt module: mutant_plaquette_one_one.lean exit 1 ("unsolved goals" at 10:60), as expected.
+
+==========================================================================
+Round-2 fix, 2026-11-06, on top of f86b9a842 (run after the final source edit)
+==========================================================================
+
+F=/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix
+Makefile recipes re-read (unchanged): Makefile:1436 conditional-form, 1478 unused-hyp, 1479 axiom-discharge, 1482 exfalso.
+
+$ python3 scripts/detect-conditional-form.py   -> exit=0, stdout lines naming WilsonBlockLink|WilsonDecimationRG: 0
+  SUMMARY: 24 conditional-form, 4 tautological / 25854 total theorems (25849 before; +5 new theorems)
+$ python3 scripts/detect-axiom-discharge.py    -> exit=0, lines naming new modules: 0
+$ python3 scripts/detect-exfalso-vacuous.py    -> exit=0, lines naming new modules: 0
+$ python3 scripts/detect-unused-hypothesis.py  -> exit=0, lines naming new modules: 0
+  report JSON entries naming WilsonBlockLink|WilsonDecimationRG:
+  .conditional-form-report.json 0, .axiom-discharge-report.json 0, .exfalso-vacuous-report.json 0, .unused-hypothesis-report.json 0
+  Outputs: $F/det-<script>-fix.out
+Restored afterwards:
+  git checkout -- .conditional-form-report.json .axiom-discharge-report.json .exfalso-vacuous-report.json .unused-hypothesis-report.json
+
+Guard coverage (Python regex over def/theorem headers, private included; every def/theorem has exactly one
+`assert_pure_kernel <name>` line, every theorem exactly one `assert_no_sorry <name>` line) -> no missing name
+  WilsonBlockLink.lean:    41 decls, 41 assert_pure_kernel; 34 theorems, 34 assert_no_sorry
+  WilsonDecimationRG.lean: 15 decls, 15 assert_pure_kernel; 14 theorems, 15 assert_no_sorry (the extra one is the def blockEffAction)
+
+#print axioms ($F/check_axioms_fix.lean): exit 0, 53/53 public declarations [propext, Classical.choice, Quot.sound];
+  the 48 also in check_axioms_round2.json are unchanged.
+Foreign constants ($F/foreign_consts_fix.lean): exit 0; WilsonDecimationRG 18 constants, outside: []; WilsonBlockLink 62, outside: []
+
+Source scans of the two new files:
+  grep -n -i probe                                                       -> no match
+  grep -n -w -E 'sorry|axiom|admit|native_decide|implemented_by|extern|unsafe|opaque' -> no match
+  grep -n -F '+/-'                                                       -> no match
+  grep -n -w decide WilsonBlockLink.lean -> :181 (1 : ZMod 2) ≠ 0, :430 and :436 (the two hits_* lemmas), :518 (0 : Fin 4) ≠ 1; all kernel decide
+
+Gates (integrator requests 1, 2, 6):
+$ bash scripts/check-orphans.sh                       -> exit 1; 1203 modules, 1201 reachable, ORPHANED (2):
+    PhysProof.Physics.QFT.Constructive.WilsonBlockLink, PhysProof.Physics.QFT.Constructive.WilsonDecimationRG   ($F/orphan-check-head.out)
+$ make orphan-check                                   -> exit 2, "make: *** [Makefile:1461: orphan-check] Error 1"   ($F/make-orphan-check.out)
+$ make audit                                          -> exit 2, same line; the audit recipe is not reached   ($F/make-audit.out)
+  base ef1273f89 (git archive into $F/base-tree):     -> exit 0; 1201 modules, 1201 reachable   ($F/orphan-check-base.out)
+  HEAD + the two import lines after PhysProof.lean:641 ($F/head-plus-imports): exit 0; 1203 modules, 1203 reachable
+$ python3 scripts/check-glossary-coverage.py --gate   -> exit 1; 336 hard (331 new-module-review, 3 unmapped-document,
+    2 unmapped-domain); this branch's: new-module-review for the two new paths   ($F/glossary-gate-head.out)
+  $F/glossary_base_equiv.py (analyze() with the two paths dropped from the module inventory) -> 334 hard   ($F/glossary_base_equiv.out)
+  None of these runs wrote a tracked file (git status --porcelain afterwards: only the untracked node_modules dirs).
+
+.sorry-db drift: $F/sorrydb, git archive HEAD PhysProof plus the edited WilsonBlockLink.lean, SORRY_SCAN_NO_LOCK=1 sorry-scan.sh
+  with SORRY_DB_IN = the committed .sorry-db -> 9 open, 9 sorry tokens, 664 done, 3 vacuous, 627 dashboard nodes; normhash 5b158b5a
+  (committed 6e7751d1); unchanged from base.
+
+Proof-script mutant re-run against the rebuilt module: mutant_plaquette_one_one.lean exit 1 ("unsolved goals" at 10:60), as expected
+  ($F/mutant_plaquette_one_one-fix.out). Its general statement is now refuted in the file, at the N = 2, d = 2, m = 2 instance, by plaquette_one_one_mutant_false.

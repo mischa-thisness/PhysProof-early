@@ -8,18 +8,22 @@ I followed the adversarial review's revised units U1' and U3'.
 ## What landed
 
 Two new modules. Neither has a `sorry`, a new axiom or a `native_decide`.
-All 48 new public declarations have axiom closure `[propext, Classical.choice, Quot.sound]`;
-`build-receipt.json` holds the `#print axioms` output. Since the fix round
-(see below), every one of the 50 declarations in the two files (35 in
-`WilsonBlockLink`, 15 in `WilsonDecimationRG`; 48 public, 2 private helpers,
-theorems and defs alike) has an in-file `assert_pure_kernel` guard. Since
-round 2 (see the end of this file), each of the 43 theorems (29 in
-`WilsonBlockLink`, 14 in `WilsonDecimationRG`, private helpers included) and
-the def `blockEffAction` also carries `assert_no_sorry`; before round 2 only
-12 headlines did. At `da58c7549` the `assert_pure_kernel` coverage was not complete:
-`dblZ_intCast` and the seven defs had no `assert_pure_kernel` (their closure
-was pure, checked by `#print axioms`), although this README said every public
-theorem had one. No existing declaration was edited.
+All 53 new public declarations have axiom closure `[propext, Classical.choice, Quot.sound]`;
+`build-receipt.json` holds the `#print axioms` output. Every one of the 56
+declarations in the two files (41 in `WilsonBlockLink`, 15 in
+`WilsonDecimationRG`; 53 public and 3 private helpers, theorems and defs
+alike) has an in-file `assert_pure_kernel` guard. Each of the 48 theorems
+(34 in `WilsonBlockLink`, 14 in `WilsonDecimationRG`, private helpers
+included) and the def `blockEffAction` also carries `assert_no_sorry`.
+History: the fix round (see below) gave `assert_pure_kernel` to all 50
+declarations present then (35 in `WilsonBlockLink`); round 2 gave
+`assert_no_sorry` to each of the 43 theorems present then (before it only 12
+headlines had one); the round-2 fix (see the end of this file) added six
+control declarations to `WilsonBlockLink` with both guards. At `da58c7549` the
+`assert_pure_kernel` coverage was not complete: `dblZ_intCast`, the seven defs
+and the two private helpers had no `assert_pure_kernel` (the closure of the
+eight public ones was pure, checked by `#print axioms`), although this README
+said every public theorem had one. No existing declaration was edited.
 
 ### U1': `PhysProof/Physics/QFT/Constructive/WilsonDecimationRG.lean` (namespace `PhysProof.WilsonDecimationRG`)
 
@@ -47,33 +51,38 @@ There are also two private helpers (`integrable_of_abs_le` at line 140 and
 
 | line | declaration | plain statement |
 |---|---|---|
-| 95 | `dblZ m : ZMod m →+ ZMod (2m)` | the DOUBLING map `k ↦ 2k` (`ZMod.lift` of `zmultiplesHom 2`). No halving map is used |
-| 103, 106 | `dblZ_intCast`, `dblZ_one` | `dblZ k = k•2`, and `dblZ 1 = 2` |
-| 111, 115 | `fineParity`, `fineParity_dblZ` | parity `ZMod (2m) →+* ZMod 2`; doubled points are even |
-| 122 | `dblZ_injective` | doubling is injective |
-| 134, 136 | `dblSite`, `dblSite_injective` | coarse site `x` maps to fine site `2x`, injectively |
-| 142, 151 | `dblSite_shift`, `shift_shift_dblSite` | one coarse step is two fine steps |
-| 164, 168 | `fineLink`, `fineParity_shift_self` | `inl` gives `(2x, μ)` and `inr` gives `(2x+μ̂, μ)` |
-| 174 | `fineLink_injective` | distinct coarse links use disjoint fine links (proved by parity), for every `m` including `m = 0` (no `[NeZero m]` binder) |
-| 199, 202, 205 | `blockLink`, `continuous_blockLink`, `measurable_blockLink` | `U'(x,μ) = U(2x,μ)·U(2x+μ̂,μ)` |
-| 213 | `measurePreserving_restrict_injective` | restricting a product probability measure along an injection preserves it |
-| 232, 240 | `measurePreserving_mul_pair`, `measurePreserving_mulPairs` | the product of independent Haar links is Haar (Mathlib's `measurePreserving_prod_mul`; no hand-made pushforward lemma) |
-| 252 | `measurePreserving_blockLink` | product Haar on side `2m` maps to product Haar on side `m` |
-| 264 | `blockLink_siteGauge` | `blockLink (g·U) = (g ∘ dblSite)·blockLink U` for every fine gauge `g` |
-| 275 | `blockLink_plaquette` | **geometry pin**: the coarse 1×1 plaquette of the blocked links is the fine 2×2 rectangle at `2x` |
-| 288, 294 | `blockLink_plaqHolonomy`, `loopObservable_blockLink` | the same pin in `plaqTuple` and observable form |
-| 302 | `wilsonGibbsAction_blockLink` | the coarse Wilson action of the blocked links is the sum of the fine 2×2 loop actions |
-| 319, 322 | `effMeasure β`, `effMeasure_isProbability` | the exact blocked law: the pushforward of `wilsonGibbs (torusPlaquettes d (2m)) β` under `blockLink`; a probability measure |
-| 332 | `effMeasure_ac` | `effMeasure β ≪` coarse product Haar, so the blocked law has a density (a.e. positivity of that density, which `-log` of it would need, is not proved) |
-| 345 | `effMeasure_gauge` | coarse gauge invariance for every `g'`, via `Function.extend dblSite g' 1` |
-| 359 | `effMeasure_zero` | at `β = 0` the blocked law is coarse Haar (the degenerate model) |
-| 365 | `integral_effMeasure_plaquette` | the coarse plaquette mean of the blocked law is the fine `W(2,2)` at `2x` |
-| 377 | `measurePreserving_firstHalf` | control (i): keeping only the first half-link is ALSO Haar-preserving, so measure preservation does not pin the geometry |
-| 386 | `effMeasure_plaquette_pos` | for SU(2), `μ ≠ ν` and `β > 0`, the coarse plaquette mean of the blocked law is `> 0` (`wilsonW_even_box_pos`); this holds for every coarse side `m ≥ 1` |
-| 396 | `haar_plaquette_zero` | under coarse Haar, for SU(2), `μ ≠ ν` and `m > 1`, the same mean is `0` (`wilsonW_haar_zero_of_ne`) |
-| 406 | `effMeasure_ne_haar` | control (ii), a mutant that must fail: the blocked SU(2) law is NOT coarse Haar for `β > 0`, `μ ≠ ν` and `m > 1` (`m = 1` is left open in the kernel. There the coarse torus has one site, so the coarse plaquette is the commutator of two links; an out-of-kernel Schur-orthogonality computation, not checked in Lean, gives its Haar mean as 1/4) |
+| 101 | `dblZ m : ZMod m →+ ZMod (2m)` | the DOUBLING map `k ↦ 2k` (`ZMod.lift` of `zmultiplesHom 2`). No halving map is used |
+| 109, 112 | `dblZ_intCast`, `dblZ_one` | `dblZ k = k•2`, and `dblZ 1 = 2` |
+| 117, 121 | `fineParity`, `fineParity_dblZ` | parity `ZMod (2m) →+* ZMod 2`; doubled points are even |
+| 128 | `dblZ_injective` | doubling is injective |
+| 140, 142 | `dblSite`, `dblSite_injective` | coarse site `x` maps to fine site `2x`, injectively |
+| 148, 157 | `dblSite_shift`, `shift_shift_dblSite` | one coarse step is two fine steps |
+| 170, 174 | `fineLink`, `fineParity_shift_self` | `inl` gives `(2x, μ)` and `inr` gives `(2x+μ̂, μ)` |
+| 180 | `fineLink_injective` | distinct coarse links use disjoint fine links (proved by parity), for every `m` including `m = 0` (no `[NeZero m]` binder) |
+| 205, 208, 211 | `blockLink`, `continuous_blockLink`, `measurable_blockLink` | `U'(x,μ) = U(2x,μ)·U(2x+μ̂,μ)` |
+| 219 | `measurePreserving_restrict_injective` | restricting a product probability measure along an injection preserves it |
+| 238, 246 | `measurePreserving_mul_pair`, `measurePreserving_mulPairs` | the product of independent Haar links is Haar (Mathlib's `measurePreserving_prod_mul`; no hand-made pushforward lemma) |
+| 258 | `measurePreserving_blockLink` | product Haar on side `2m` maps to product Haar on side `m` |
+| 270 | `blockLink_siteGauge` | `blockLink (g·U) = (g ∘ dblSite)·blockLink U` for every fine gauge `g` |
+| 281 | `blockLink_plaquette` | **geometry pin**: the coarse 1×1 plaquette of the blocked links is the fine 2×2 rectangle at `2x` |
+| 294, 300 | `blockLink_plaqHolonomy`, `loopObservable_blockLink` | the same pin in `plaqTuple` and observable form |
+| 308 | `wilsonGibbsAction_blockLink` | the coarse Wilson action of the blocked links is the sum of the fine 2×2 loop actions |
+| 325, 328 | `effMeasure β`, `effMeasure_isProbability` | the exact blocked law: the pushforward of `wilsonGibbs (torusPlaquettes d (2m)) β` under `blockLink`; a probability measure |
+| 338 | `effMeasure_ac` | `effMeasure β ≪` coarse product Haar, so the blocked law has a density (a.e. positivity of that density, which `-log` of it would need, is not proved) |
+| 351 | `effMeasure_gauge` | coarse gauge invariance for every `g'`, via `Function.extend dblSite g' 1` |
+| 365 | `effMeasure_zero` | at `β = 0` the blocked law is coarse Haar (the degenerate model) |
+| 371 | `integral_effMeasure_plaquette` | the coarse plaquette mean of the blocked law is the fine `W(2,2)` at `2x` |
+| 383 | `measurePreserving_firstHalf` | control (i): keeping only the first half-link is ALSO Haar-preserving, so measure preservation does not pin the geometry |
+| 392 | `effMeasure_plaquette_pos` | for SU(2), `μ ≠ ν` and `β > 0`, the coarse plaquette mean of the blocked law is `> 0` (`wilsonW_even_box_pos`); this holds for every coarse side `m ≥ 1` |
+| 402 | `haar_plaquette_zero` | under coarse Haar, for SU(2), `μ ≠ ν` and `m > 1`, the same mean is `0` (`wilsonW_haar_zero_of_ne`) |
+| 412 | `effMeasure_ne_haar` | control (ii), a mutant that must fail: the blocked SU(2) law is NOT coarse Haar for `β > 0`, `μ ≠ ν` and `m > 1` (`m = 1` is left open in the kernel. There the coarse torus has one site, so the coarse plaquette is the commutator of two links; an out-of-kernel Schur-orthogonality computation, not checked in Lean, gives its Haar mean as 1/4) |
+| 423 | `secondHalfOrigin` | the second half-link `fineLink (inr (0, 0))` of the coarse link `(0, 0)` on the fine `d = 2`, side-4 torus (round-2 fix) |
+| 428, 434 | `hits_box22_secondHalfOrigin`, `hits_box11_secondHalfOrigin` | the fine 2×2 loop at the origin in the `(0, 1)` plane passes `secondHalfOrigin` once; the fine 1×1 plaquette there does not (kernel `decide`; round-2 fix) |
+| 451 | `plaquette_one_one_mutant_false` | control (iii), a mutant proved false in the kernel: with the fine 1×1 plaquette in place of the fine 2×2 rectangle, the identity of `blockLink_plaquette` fails at `N = 2`, `d = 2`, `m = 2`, witnessed by `centerFlip secondHalfOrigin * 1` (round-2 fix) |
+| 472 | `firstHalf_fails_plaquette_pin` | control (iv): the Haar-preserving first-half map of `measurePreserving_firstHalf` fails the geometry pin pointwise, at the same instance and witness. The measure-level statement (its pushforward plaquette mean) is not proved (round-2 fix) |
 
-There are also four `example` instances, among them the 4D side 4 → side 2
+There are also one private helper (`negOneSU2_ne_one` at line 438, round-2
+fix), four `example` instances, among them the 4D side 4 → side 2
 blocking at `β = 1` (`effMeasure ≠ Haar`), and the `#check` lines.
 
 ## Controls
@@ -91,20 +100,31 @@ blocking at `β = 1` (`effMeasure ≠ Haar`), and the `#check` lines.
   `DependsOn fourOriginObservable (retainedBlock : Set (Edge 4 4))ᶜ`, so the
   kernel statement itself names the proper block.
   `effMeasure_ne_haar` shows that "the blocked law is just Haar" is false.
+  Since the round-2 fix, `plaquette_one_one_mutant_false` shows in the kernel
+  that the 1×1 mutant of the geometry pin (fine 1×1 plaquette in place of the
+  fine 2×2 rectangle) is false at `N = 2`, `d = 2`, `m = 2`: on the center
+  flip `centerFlip secondHalfOrigin * 1` the blocked coarse plaquette has
+  holonomy `negOneSU2` and the fine 1×1 plaquette has holonomy `1`.
 - **A passing mutant, which shows a test's limit.** `measurePreserving_firstHalf`
   passes measure preservation with the wrong geometry. The load-bearing
   geometry lemma is therefore `blockLink_plaquette`, not measure preservation
-  or covariance.
-- **Proof-script mutant** (weaker evidence). In
+  or covariance. Since the round-2 fix, `firstHalf_fails_plaquette_pin`
+  proves in the kernel that this first-half map fails the geometry pin
+  pointwise (same instance and witness).
+- **Proof-script mutant** (weaker evidence, now superseded). In
   `runs/.../mutant_plaquette_one_one.lean` the fine 2×2 rectangle is replaced
-  by the fine 1×1 plaquette, and the same tactic script fails (exit 1). This
-  only shows that the script does not close arbitrary loop identities. It does
-  not prove the mutated statement false.
+  by the fine 1×1 plaquette, and the same tactic script fails (exit 1). By
+  itself this only shows that the script does not close arbitrary loop
+  identities. The mutated statement (for all `N`, `d`, `m`) is now known to be
+  false: the in-file theorem `plaquette_one_one_mutant_false` refutes its
+  `N = 2`, `d = 2`, `m = 2` instance.
 - **A control I priced and dropped (not written in Lean).** A must-fail control for the
-  `firstHalf` map on the plaquette (its pushforward plaquette mean is an
-  open-path expectation) would need a center-gauge argument at the site
+  `firstHalf` map at the level of the measure (its pushforward plaquette mean
+  is an open-path expectation) would need a center-gauge argument at the site
   `2x+μ̂`. That argument breaks for `m = 1`, where `2ν̂ = 0`. Pricing it at
-  60 to 80 lines, I did not do it.
+  60 to 80 lines, I did not do it. The pointwise version is the in-file
+  `firstHalf_fails_plaquette_pin` (round-2 fix); it does not give the
+  measure-level statement.
 
 ## What this does NOT prove
 
@@ -155,6 +175,22 @@ presuppose it. The open count is unchanged.
    I built both modules standalone through the wrapper. I did NOT run the
    full-project build: there is no root import yet, and the main checkout
    belongs to the integrator.
+   **Gates red until this lands.** This branch turns `make orphan-check` red.
+   `scripts/check-orphans.sh` exits 1 here: it reports 1203 modules under
+   `PhysProof/`, 1201 reachable from the root, and `ORPHANED (2)`, naming
+   exactly `PhysProof.Physics.QFT.Constructive.WilsonBlockLink` and
+   `PhysProof.Physics.QFT.Constructive.WilsonDecimationRG`; `make` reports
+   `[Makefile:1461: orphan-check] Error 1` and itself exits 2. `make audit`
+   fails the same way (measured: exit 2, the audit recipe is never reached),
+   because it has `orphan-check` as a prerequisite (`Makefile:757`).
+   `make integrity`, whose `INTEGRITY_CHECKS` include `orphan-check`
+   (`Makefile:408`), cannot pass while it fails (not run here; see request
+   6). At base `ef1273f89` the script is
+   green (1201 modules, 1201 reachable, exit 0), so these two modules are the
+   only orphans. With the two import lines above inserted after
+   `PhysProof.lean:641` (checked on a scratch copy of HEAD) it is green again:
+   1203 modules, 1203 reachable, exit 0. `make integrity` stays red after
+   that for the base reason in request 6.
 2. Glossary coverage (`scripts/check-glossary-coverage.py` raises
    `new-module-review` for both paths). Add both modules to `module_inventory`
    and the coverage map in `dashboard/src/data/glossary-coverage.json`.
@@ -162,6 +198,19 @@ presuppose it. The open count is unchanged.
    `gibbs-measure`, `wilson-plaquette`, `lattice-gauge`, `gauge-theory`.
    A new entry for "decimation / block-link map" may be warranted. Its scope
    should state: exact, not Bałaban, no flow.
+   **This does not turn the gate green.** `check-glossary-coverage.py --gate`
+   (`make glossary-coverage`, `Makefile:954`, in `INTEGRITY_CHECKS`) is
+   already red at base. In this worktree it exits 1 with 336 hard findings
+   (331 `new-module-review`, 3 `unmapped-document`, 2 `unmapped-domain`). Only
+   2 of them come from this branch: the `new-module-review` entries for
+   `PhysProof/Physics/QFT/Constructive/WilsonBlockLink.lean` and
+   `.../WilsonDecimationRG.lean`. Rerunning the script's own `analyze()` with
+   these two paths dropped from the discovered module inventory (every other
+   input it reads is identical between base and HEAD) gives 334 hard
+   findings, so doing this request removes those 2 entries and leaves the
+   gate red. (The comment at `Makefile:952` calls new modules advisory, but
+   the script files `new-module-review` as an error, at
+   `check-glossary-coverage.py:493`, and counts every error as hard.)
 3. Naming. The adversarial review asked that U1' not carry "RG" in its file
    name (suggested `WilsonBlockEffectiveAction.lean`). The claimed path fixed
    the name `WilsonDecimationRG.lean`, so the module docstring states the
@@ -177,8 +226,11 @@ presuppose it. The open count is unchanged.
 5. `.sorry-db`. On commit, the pre-commit `sorry-db-guard.sh` raised a
    WARN-level drift notice (projected hash `6e7751d1 → 5b158b5a`). The commit
    still went through, with hooks on. I did not refresh `.sorry-db`: it is not
-   a claimed path, and the guard says refreshing is close-out work (scan plus
-   classifier). Neither new file contains a `sorry` token, so the drift cannot
+   a claimed path, and the guard says refreshing is close-out work. The
+   command the guard prints is
+   `bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py`
+   (never the scan alone, which strips the permanent-by-design `proof_kind`
+   tags). Neither new file contains a `sorry` token, so the drift cannot
    come from a new open sorry. Re-measured in the fix round (commands in
    `detectors.txt`): `scripts/sorry-scan.sh` run in scratch, with
    `SORRY_DB_IN` the committed `.sorry-db` (identical at base and HEAD) and
@@ -186,13 +238,20 @@ presuppose it. The open count is unchanged.
    over the same tree plus the two new files. Both runs report 9 open, 9 sorry
    tokens, 664 done and 627 dashboard nodes, and both give normalized hash
    `5b158b5a`, against `6e7751d1` for the committed `.sorry-db`. The base was
-   already drifting; this branch contributes no drift.
+   already drifting; this branch contributes no drift. Re-measured in the
+   round-2 fix over the HEAD tree with the edited `WilsonBlockLink.lean`: the
+   same counts and the same hash `5b158b5a`.
 6. `make integrity` expectation. `scripts/check-architecture-layers.py --gate`
    exits 1 in this worktree, with exactly two upward edges:
    `PhysProof.Axioms.MathLibDebt -> PhysProof.Analysis.MargolusLevitinBound`
    and `-> PhysProof.Analysis.OrthogonalizingSpectralEvolution`
    (`MathLibDebt.lean:179-180`, unchanged from base `ef1273f89`). The gate
    output names neither new module. The gate is red whatever this branch does.
+   It is not the only red gate: until request 1 lands, `make orphan-check`
+   (and so `make audit` and `make integrity`) also fails, naming exactly the
+   two new modules; see request 1. `make glossary-coverage` is red at base
+   and stays red after request 2; see request 2. I did not run
+   `make integrity` itself (it runs envcheck and many report writers).
 7. Decision input for Mischa (no action needed for these bricks): the
    restatement form for `uv_stability` and the count presentation (decision
    d2671882). The flow-direction finding stands: any restatement must flow by
@@ -265,7 +324,9 @@ No statement changed. One proof script and the two guard lists changed.
    non-recursive global definition, `unfold` is identical to `delta`
    (toolchain `Init/Tactics.lean:871`). After the rebuild the same probe
    prints no foreign constant for either module (18 and 55 constants).
-   Line numbers are unchanged, so the tables above still hold.
+   Line numbers were unchanged at `f86b9a842`. The round-2 fix below moves
+   every `WilsonBlockLink` declaration down by 6 lines; the tables above give
+   the current lines.
 2. **The `m = 1` row is reworded.** The `effMeasure_ne_haar` row no longer
    states the `m = 1` Haar mean as a fact. It says that `m = 1` is left open
    in the kernel, and that the value 1/4 comes from an out-of-kernel
@@ -284,8 +345,8 @@ No statement changed. One proof script and the two guard lists changed.
    Mathlib's `assert_no_sorry` (`Mathlib/Util/AssertNoSorry.lean`) checks
    `sorryAx` alone.
 
-Re-measured after the final edit (commands, exits and log paths are in
-`build-receipt.json` and `detectors.txt`):
+Re-measured after the final edit of round 2 (commands, exits and log paths
+are in `build-receipt.json` under `round_2` and in `detectors.txt`):
 - Both wrapper builds succeed: `WilsonDecimationRG` rebuilt (5.6s),
   `WilsonBlockLink` rebuilt (15s). Neither log has a warning or error
   naming either file.
@@ -302,3 +363,82 @@ Not done in this round:
   imports (integrator request 1) are added.
 - The `da58c7549` commit message is not corrected in history: no amend and
   no rebase. The correction stands in the fix-round section above.
+
+## Round-2 fix (2026-11-06, one new commit on top of `f86b9a842`)
+
+Two adversarial reviewers found one blocking defect at `f86b9a842`, in the
+integrator requests, plus non-blocking notes.
+
+1. **Blocking: the requests did not say which gates stay red.** Request 6
+   named only the base-red architecture-layers gate. This branch itself
+   turns `make orphan-check` red, and so `make audit` and `make integrity`.
+   Request 1 now says so, with the measured output at HEAD, the green
+   result at base, and the green result once the two import lines are
+   added (a scratch copy of HEAD). Request 2 now says that
+   `check-glossary-coverage.py --gate` is red at base and that doing the
+   request removes only this branch's 2 of its 336 hard findings. Request 6
+   points to both.
+2. **The plaquette mutant is now proved false in the kernel, in the file.**
+   A reviewer showed in a scratch file that the fine 1×1 mutant of
+   `blockLink_plaquette` is false, not merely unprovable by the script, and
+   that the Haar-preserving first-half map fails the geometry pin pointwise.
+   I moved both proofs into `WilsonBlockLink.lean` as controls (iii) and
+   (iv): `secondHalfOrigin` (def), `hits_box22_secondHalfOrigin`,
+   `hits_box11_secondHalfOrigin` (both by kernel `decide`), the private
+   helper `negOneSU2_ne_one`, `plaquette_one_one_mutant_false` and
+   `firstHalf_fails_plaquette_pin`. They use only modules already in the
+   import closure (`loopHolonomy_centerFlip` from `RectangleHaarPoint`,
+   `centerFlip` and `negOneSU2` from `HaarPointExpectation`,
+   `loopHolonomy_one` from `LoopObservableNondegenerate`); no import line
+   changed. The module docstring's control list (item 7) names them. No
+   existing statement or proof changed.
+3. **Receipt and README wording.** The receipt's axiom-check command now
+   names the file it ran. The round-2 reason now says the equation lemma sat
+   in namespace `PhysProof.WilsonGibbs` (defined in
+   `WilsonActivatedTwoCopy.lean:169`), not in "the namespace of
+   WilsonActivatedTwoCopy", which is a module. The `da58c7549` guard gap now
+   lists the two private helpers too. Request 5 gives the exact refresh
+   command.
+
+Corrections to commit messages, which cannot be amended (the parent may
+correct them at push time):
+- `da58c7549`: see the fix-round section above ("Coarse Haar gives 0" needs
+  `μ ≠ ν` and coarse side `m > 1`).
+- `5b60f8012`: it says "At m = 1 the coarse plaquette is a commutator with
+  nonzero Haar mean" as a plain fact. The value (1/4 by a reviewer's
+  Schur-orthogonality computation) is not checked in Lean; `m = 1` is open in
+  the kernel.
+- `f86b9a842`: its body says `eq_1` sat in "the namespace of
+  WilsonActivatedTwoCopy". The namespace is `PhysProof.WilsonGibbs`
+  (`WilsonActivatedTwoCopy.lean:24`); the definition is at
+  `WilsonActivatedTwoCopy.lean:169`. Its title ("in WilsonGibbs") is right.
+
+Re-measured after the final edit (commands, exits and log paths are in
+`build-receipt.json` and `detectors.txt`):
+- Wrapper builds: `WilsonBlockLink` rebuilt (16s) and `WilsonDecimationRG`
+  replayed (source unchanged), both "Build completed successfully", wrapper
+  exit 0. Neither log has a warning or error naming either file. (A first
+  build of the new controls drew one `linter.flexible` warning on a
+  `simp at h0`; the final proofs close with `simpa using` instead.)
+- `#print axioms`: all 53 public declarations have closure
+  `[propext, Classical.choice, Quot.sound]`; the 48 checked before are
+  unchanged.
+- Foreign constants: none for either module (18 constants in
+  `WilsonDecimationRG`, 62 in `WilsonBlockLink`).
+- Guard coverage: 56/56 declarations carry `assert_pure_kernel`, and 48/48
+  theorems carry `assert_no_sorry`.
+- The four source-scanning detectors exit 0 (conditional-form now counts
+  25854 theorems, 5 more than before), and no output line or report entry
+  names either new module.
+- `.sorry-db` drift: unchanged (normalized hash `5b158b5a` over the HEAD
+  tree with the edited file, as at base).
+- The proof-script mutant still fails (exit 1); its general statement is
+  now refuted, at the `N = 2`, `d = 2`, `m = 2` instance, by
+  `plaquette_one_one_mutant_false`.
+
+Not done in this round:
+- No full-project build and no root-environment name-clash probe with the
+  six new names. The new names all sit in `PhysProof.WilsonBlockLink`, a
+  namespace no other module opens or declares (`grep -rln "namespace
+  PhysProof.WilsonBlockLink" PhysProof` lists only this file). The full
+  build stays with the integrator, after request 1.

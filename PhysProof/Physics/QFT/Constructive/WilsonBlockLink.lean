@@ -62,6 +62,12 @@ stated for `SU(2)` where the in-tree positivity facts live):
    `SU(2)`, `μ ≠ ν`, `m > 1` and `β > 0` the blocked law is NOT coarse Haar
    (`effMeasure_ne_haar`): its coarse plaquette mean is the fine `W(2,2) > 0`
    (`wilsonW_even_box_pos`) whereas under coarse Haar it is `0`.
+   (iii) Must-fail mutant of the geometry pin: with the fine `1 × 1`
+   plaquette in place of the fine `2 × 2` rectangle the identity is false
+   (`plaquette_one_one_mutant_false`, at `N = 2`, `d = 2`, `m = 2`, witnessed
+   by a center flip on one second half-link). (iv) The first-half map of (i)
+   fails the geometry pin pointwise (`firstHalf_fails_plaquette_pin`, same
+   instance and witness); its measure-level plaquette mean is not computed.
 
 **What this does NOT prove or claim.**
 * This is an exact single-path decimation map, NOT Bałaban's averaging map,
@@ -411,6 +417,76 @@ theorem effMeasure_ne_haar (hm : 1 < m) {β : ℝ} (hβ : 0 < β) {μ ν : Fin d
   rw [h, haar_plaquette_zero hm 0 hμν] at hpos
   exact lt_irrefl _ hpos
 
+/-- The second half-link `fineLink (inr (0, 0))` of the coarse link `(0, 0)`
+on the fine `d = 2`, side-4 torus. The fine `2 × 2` loop at the origin in the
+`(0, 1)` plane passes it once; the fine `1 × 1` plaquette there does not. -/
+def secondHalfOrigin : Edge 2 (2 * 2) :=
+  fineLink (d := 2) (m := 2) (.inr ((0 : Site 2 2), (0 : Fin 2)))
+
+/-- The fine `2 × 2` loop at the origin in the `(0, 1)` plane passes
+`secondHalfOrigin` exactly once (kernel `decide`). -/
+theorem hits_box22_secondHalfOrigin :
+    hits (rectangleLoop (0 : Site 2 (2 * 2)) 0 1 2 2) secondHalfOrigin = 1 := by
+  decide
+
+/-- The fine `1 × 1` plaquette at the origin in the `(0, 1)` plane does not
+pass `secondHalfOrigin` (kernel `decide`). -/
+theorem hits_box11_secondHalfOrigin :
+    hits (rectangleLoop (0 : Site 2 (2 * 2)) 0 1 1 1) secondHalfOrigin = 0 := by
+  decide
+
+private theorem negOneSU2_ne_one : (negOneSU2 : GaugeGroup 2) ≠ 1 := by
+  intro h
+  have h2 := congrArg (fun g : GaugeGroup 2 => ((g : Matrix (Fin 2) (Fin 2) ℂ) 0 0)) h
+  simp at h2
+  norm_num at h2
+
+/-- **Control (iii), must-fail mutant of the geometry pin.** With the fine
+`1 × 1` plaquette in place of the fine `2 × 2` rectangle, the identity of
+`blockLink_plaquette` is false, already at `N = 2`, `d = 2`, `m = 2`. The
+witness is the center flip `centerFlip secondHalfOrigin * 1`: the blocked
+coarse plaquette at the origin in the `(0, 1)` plane has holonomy `negOneSU2`
+(one hit, through `blockLink_plaquette`), and the fine `1 × 1` plaquette there
+has holonomy `1` (no hit). -/
+theorem plaquette_one_one_mutant_false :
+    ¬ ∀ (U : ConfigSpace 2 (Edge 2 (2 * 2))) (x : Site 2 2) (μ ν : Fin 2),
+      loopHolonomy (blockLink U) (rectangleLoop x μ ν 1 1) =
+        loopHolonomy U (rectangleLoop (dblSite x) μ ν 1 1) := by
+  intro h
+  have h0 := h (centerFlip secondHalfOrigin * 1) 0 0 1
+  rw [blockLink_plaquette] at h0
+  have hd : dblSite (d := 2) (m := 2) 0 = 0 := by
+    funext μ; simp [dblSite]
+  rw [hd, loopHolonomy_centerFlip, loopHolonomy_centerFlip, hits_box22_secondHalfOrigin,
+    hits_box11_secondHalfOrigin, loopHolonomy_one] at h0
+  exact negOneSU2_ne_one (by simpa using h0)
+
+/-- **Control (iv): the Haar-preserving first-half map fails the geometry pin
+pointwise.** The map of `measurePreserving_firstHalf` (keep only `U(2x, μ)`)
+does not send the coarse `1 × 1` plaquette to the fine `2 × 2` rectangle,
+already at `N = 2`, `d = 2`, `m = 2`: on `centerFlip secondHalfOrigin * 1` it
+sees only the identity links (holonomy `1`), while the fine `2 × 2` loop has
+holonomy `negOneSU2`. This is a pointwise statement; the measure-level
+statement (the pushforward plaquette mean of the first-half map) is not
+proved here. -/
+theorem firstHalf_fails_plaquette_pin :
+    ¬ ∀ (U : ConfigSpace 2 (Edge 2 (2 * 2))) (x : Site 2 2) (μ ν : Fin 2),
+      loopHolonomy (fun e : Edge 2 2 => U (fineLink (.inl e))) (rectangleLoop x μ ν 1 1) =
+        loopHolonomy U (rectangleLoop (dblSite x) μ ν 2 2) := by
+  intro h
+  have h0 := h (centerFlip secondHalfOrigin * 1) 0 0 1
+  have hd : dblSite (d := 2) (m := 2) 0 = 0 := by
+    funext μ; simp [dblSite]
+  have hfh : (fun e : Edge 2 2 => (centerFlip secondHalfOrigin * 1 :
+      ConfigSpace 2 (Edge 2 (2 * 2))) (fineLink (.inl e))) = 1 := by
+    funext e
+    have hne : fineLink (d := 2) (m := 2) (.inl e) ≠ secondHalfOrigin := by
+      intro h'; exact Sum.inl_ne_inr (fineLink_injective h')
+    simp [centerFlip, Function.update_of_ne hne]
+  rw [hfh, hd, loopHolonomy_centerFlip, hits_box22_secondHalfOrigin,
+    loopHolonomy_one] at h0
+  exact negOneSU2_ne_one (by simpa using h0.symm)
+
 /-! ## Tests -/
 
 #check @dblZ
@@ -424,6 +500,8 @@ theorem effMeasure_ne_haar (hm : 1 < m) {β : ℝ} (hβ : 0 < β) {μ ν : Fin d
 #check @effMeasure_gauge
 #check @integral_effMeasure_plaquette
 #check @effMeasure_ne_haar
+#check @plaquette_one_one_mutant_false
+#check @firstHalf_fails_plaquette_pin
 
 /-- Instance: doubling on the coarse circle of side 2 sends 1 to 2 in `ZMod 4`. -/
 example : dblZ 2 1 = (2 : ZMod 4) := dblZ_one
@@ -510,5 +588,16 @@ assert_pure_kernel measurePreserving_firstHalf
 assert_pure_kernel effMeasure_plaquette_pos
 assert_pure_kernel haar_plaquette_zero
 assert_pure_kernel effMeasure_ne_haar
+assert_no_sorry hits_box22_secondHalfOrigin
+assert_no_sorry hits_box11_secondHalfOrigin
+assert_no_sorry negOneSU2_ne_one
+assert_no_sorry plaquette_one_one_mutant_false
+assert_no_sorry firstHalf_fails_plaquette_pin
+assert_pure_kernel secondHalfOrigin
+assert_pure_kernel hits_box22_secondHalfOrigin
+assert_pure_kernel hits_box11_secondHalfOrigin
+assert_pure_kernel negOneSU2_ne_one
+assert_pure_kernel plaquette_one_one_mutant_false
+assert_pure_kernel firstHalf_fails_plaquette_pin
 
 end PhysProof.WilsonBlockLink
