@@ -50,7 +50,9 @@ Controls:
   of the inhabited two-chart `ℝ⁴` atlas. This is why the right action is the one that
   descends to the bundle.
 * `FourDimHolonomyExample.one_mem_4d` and `transport_rmul_4d`: the family instantiated
-  on `FourDimAtlasExample.atlas`, along a path that no single chart contains.
+  on `FourDimAtlasExample.atlas`. `one_mem_4d` is the constant loop at `path.pos 0`,
+  which the lower chart contains; `transport_rmul_4d` runs along the four-coordinate
+  path, which no single chart contains (`FourDimAtlasExample.no_single_chart`).
 
 ## What this does not prove
 
@@ -125,10 +127,10 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [StarRing 𝔸]
 variable [StarModule ℝ 𝔸] [ContinuousStar 𝔸]
 variable {F : E → Type*} {ι : Type*} (B : NormedTransportAtlas E 𝔸 F ι)
-set_option linter.unusedSectionVars false
 
 /-! ## Transport along a covered path -/
 
+omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
 /-- The constant section over a constant path is horizontal in every chart. -/
 theorem isHorizontal_const (x : E) {a b : ℝ} (z : F x) :
     B.IsHorizontal (BaseIntervalPath.const x a b) (fun _ => z) := by
@@ -167,6 +169,7 @@ theorem transport_const [CompleteSpace 𝔸] (x : E) {a b : ℝ} (hab : a ≤ b)
 def rmul (i : ι) (x : E) (z : F x) (h : unitary 𝔸) : F x :=
   (B.coord i x).symm (B.coord i x z * h)
 
+omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
 /-- Chart independence of the right action: transitions act on the LEFT
 (`coord_change`), so right multiplication read in any chart containing `x` gives the
 same coordinates. -/
@@ -183,6 +186,7 @@ theorem coord_rmul {i j : ι} {x : E} (hi : x ∈ (B.connection i).domain)
     (B.coord j x z : 𝔸) * (h : 𝔸)
   rw [e2, mul_assoc]
 
+omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
 /-- The right action does not depend on the chart used to read it. -/
 theorem rmul_indep {i j : ι} {x : E} (hi : x ∈ (B.connection i).domain)
     (hj : x ∈ (B.connection j).domain) (z : F x) (h : unitary 𝔸) :
@@ -196,6 +200,7 @@ def rmulSection {a b : ℝ} {γ : BaseIntervalPath E a b} (hcov : B.Covers γ)
     (f : (t : Icc a b) → F (γ.pos t)) (h : unitary 𝔸) : (t : Icc a b) → F (γ.pos t) :=
   fun t => B.rmul (Classical.choose (hcov t t.2)) (γ.pos t) (f t) h
 
+omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
 /-- **Right equivariance of horizontality** (K&N I, Ch. II §1, condition (b) of a
 connection: the horizontal distribution is `R_a`-invariant), at the atlas grade. -/
 theorem IsHorizontal.rmulSection {a b : ℝ} {γ : BaseIntervalPath E a b}
@@ -268,10 +273,12 @@ theorem one_mem_loopHolonomySet [CompleteSpace 𝔸] (i : ι) (x : E)
 
 /-! ## Piecewise-`C¹` loops and the holonomy subgroup -/
 
+omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
 theorem coord_cast (i : ι) {x y : E} (h : x = y) (z : F x) :
     B.coord i y (cast (congrArg F h) z) = B.coord i x z := by
   subst h; rfl
 
+omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
 theorem rmul_cast (i : ι) {x y : E} (h : x = y) (z : F x) (g : unitary 𝔸) :
     B.rmul i y (cast (congrArg F h) z) g = cast (congrArg F h) (B.rmul i x z g) := by
   subst h; rfl
@@ -491,6 +498,14 @@ def seg (p q : Pl) : BaseIntervalPath Pl 0 1 where
 
 theorem seg_start (p q : Pl) : (seg p q).pos 0 = p := by simp [seg]
 theorem seg_end (p q : Pl) : (seg p q).pos 1 = q := by simp [seg]
+/-- Every straight segment is covered: the only chart's domain is `univ`.
+
+`@[nolint vacuousDecl]`: after unfolding `Covers`, the body is
+`∀ t ∈ Icc 0 1, ∃ _ : Unit, _ ∈ univ`, and `_ ∈ univ` reduces to `True`, so the root
+`#lint` linter reads an existential with a `True` body. That is the honest content
+here (a one-chart atlas whose domain is the whole plane covers every path); it is a
+hypothesis-discharging lemma for `rect`, not a headline. -/
+@[nolint vacuousDecl]
 theorem covers_seg (p q : Pl) : atlas.Covers (seg p q) := fun _ _ => ⟨(), mem_univ _⟩
 
 /-- Transport along a straight segment is left multiplication by `exp(-A(q - p))`. -/
