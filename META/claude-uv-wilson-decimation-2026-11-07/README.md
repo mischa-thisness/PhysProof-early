@@ -12,8 +12,11 @@ All 48 new public declarations have axiom closure `[propext, Classical.choice, Q
 `build-receipt.json` holds the `#print axioms` output. Since the fix round
 (see below), every one of the 50 declarations in the two files (35 in
 `WilsonBlockLink`, 15 in `WilsonDecimationRG`; 48 public, 2 private helpers,
-theorems and defs alike) has an in-file `assert_pure_kernel` guard, and the
-headlines also carry `assert_no_sorry`. At `da58c7549` this was not so:
+theorems and defs alike) has an in-file `assert_pure_kernel` guard. Since
+round 2 (see the end of this file), each of the 43 theorems (29 in
+`WilsonBlockLink`, 14 in `WilsonDecimationRG`, private helpers included) and
+the def `blockEffAction` also carries `assert_no_sorry`; before round 2 only
+12 headlines did. At `da58c7549` the `assert_pure_kernel` coverage was not complete:
 `dblZ_intCast` and the seven defs had no `assert_pure_kernel` (their closure
 was pure, checked by `#print axioms`), although this README said every public
 theorem had one. No existing declaration was edited.
@@ -68,7 +71,7 @@ There are also two private helpers (`integrable_of_abs_le` at line 140 and
 | 377 | `measurePreserving_firstHalf` | control (i): keeping only the first half-link is ALSO Haar-preserving, so measure preservation does not pin the geometry |
 | 386 | `effMeasure_plaquette_pos` | for SU(2), `μ ≠ ν` and `β > 0`, the coarse plaquette mean of the blocked law is `> 0` (`wilsonW_even_box_pos`); this holds for every coarse side `m ≥ 1` |
 | 396 | `haar_plaquette_zero` | under coarse Haar, for SU(2), `μ ≠ ν` and `m > 1`, the same mean is `0` (`wilsonW_haar_zero_of_ne`) |
-| 406 | `effMeasure_ne_haar` | control (ii), a mutant that must fail: the blocked SU(2) law is NOT coarse Haar for `β > 0`, `μ ≠ ν` and `m > 1` (`m = 1` is left open: there the coarse plaquette is a commutator and its Haar mean is not `0`) |
+| 406 | `effMeasure_ne_haar` | control (ii), a mutant that must fail: the blocked SU(2) law is NOT coarse Haar for `β > 0`, `μ ≠ ν` and `m > 1` (`m = 1` is left open in the kernel. There the coarse torus has one site, so the coarse plaquette is the commutator of two links; an out-of-kernel Schur-orthogonality computation, not checked in Lean, gives its Haar mean as 1/4) |
 
 There are also four `example` instances, among them the 4D side 4 → side 2
 blocking at `β = 1` (`effMeasure ≠ Haar`), and the `#check` lines.
@@ -243,3 +246,59 @@ Non-blocking review notes also taken:
 Not changed: the imports that are already pulled in transitively
 (`WilsonBlockLink.lean:5,6,7,10`, `WilsonDecimationRG.lean:7`). The spec asked
 for them, and no gate checks for them.
+
+## Round 2 (2026-11-06, one new commit on top of `5b60f8012`)
+
+No statement changed. One proof script and the two guard lists changed.
+
+1. **A foreign equation lemma is no longer realized.** At `5b60f8012`,
+   `integral_mul_fiberZ` rewrote with `rw [configPairMeasure, ...]` at
+   `WilsonDecimationRG.lean:179` and `:194`. That made this module realize
+   `PhysProof.WilsonGibbs.configPairMeasure.eq_1`, an equation lemma in the
+   namespace of the module that defines `configPairMeasure`
+   (`WilsonActivatedTwoCopy.lean:169`). A probe that lists, for each new
+   module, every constant it adds outside its own namespace printed exactly
+   that one name for `WilsonDecimationRG` (19 constants) and none for
+   `WilsonBlockLink` (55 constants). Both lines now read
+   `unfold configPairMeasure; rw [integral_prod _ ...]`. This is the form
+   already used at `:173` and at `WilsonBlockResampling.lean:279`. For a
+   non-recursive global definition, `unfold` is identical to `delta`
+   (toolchain `Init/Tactics.lean:871`). After the rebuild the same probe
+   prints no foreign constant for either module (18 and 55 constants).
+   Line numbers are unchanged, so the tables above still hold.
+2. **The `m = 1` row is reworded.** The `effMeasure_ne_haar` row no longer
+   states the `m = 1` Haar mean as a fact. It says that `m = 1` is left open
+   in the kernel, and that the value 1/4 comes from an out-of-kernel
+   Schur-orthogonality computation. (Sketch, not checked in Lean: for SU(2),
+   `∫ B X B⁻¹ dB = (tr X / 2)·1`, so `∫∫ tr(A B A⁻¹ B⁻¹) = ∫ |tr A|²/2 = 1/2`,
+   and `loopObservable` carries the factor `1/N = 1/2`.)
+3. **`assert_no_sorry` on each theorem.** The spec (section 9, "Guards")
+   asks for `assert_no_sorry` and `assert_pure_kernel` on each theorem.
+   Before this round only 12 headlines had `assert_no_sorry`. I added 32
+   lines (8 in `WilsonDecimationRG`, 24 in `WilsonBlockLink`), so every one
+   of the 43 theorems now carries both guards, and the def `blockEffAction`
+   keeps its `assert_no_sorry` (44 `assert_no_sorry` lines in all). These
+   lines add no new evidence. `assert_pure_kernel`
+   (`PhysProof/Util/AssertPureKernel.lean:68-76`) allows only `propext`,
+   `Classical.choice` and `Quot.sound`, so it already fails on `sorryAx`.
+   Mathlib's `assert_no_sorry` (`Mathlib/Util/AssertNoSorry.lean`) checks
+   `sorryAx` alone.
+
+Re-measured after the final edit (commands, exits and log paths are in
+`build-receipt.json` and `detectors.txt`):
+- Both wrapper builds succeed: `WilsonDecimationRG` rebuilt (5.6s),
+  `WilsonBlockLink` rebuilt (15s). Neither log has a warning or error
+  naming either file.
+- All 48 public declarations still have `#print axioms` closure
+  `[propext, Classical.choice, Quot.sound]`, the same as in the fix round.
+- Guard coverage: 50/50 declarations carry `assert_pure_kernel`, and 43/43
+  theorems carry `assert_no_sorry`.
+- The four source-scanning detectors exit 0, and no output line or report
+  entry names either new module.
+- The proof-script mutant still fails (exit 1).
+
+Not done in this round:
+- No full-project build. That stays with the integrator, after the root
+  imports (integrator request 1) are added.
+- The `da58c7549` commit message is not corrected in history: no amend and
+  no rebase. The correction stands in the fix-round section above.

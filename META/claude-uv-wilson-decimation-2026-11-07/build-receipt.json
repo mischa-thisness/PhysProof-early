@@ -6,12 +6,12 @@
  "mathlib": "9d581dff (lake-manifest pin)",
  "files": {
   "PhysProof/Physics/QFT/Constructive/WilsonDecimationRG.lean": {
-   "sha256": "31c96e48812dd9f39087b1b57c039365381d0e57178dd39174199c0b5b8bfde6",
-   "lines": 370
+   "sha256": "9c2769bdf88c5bd726a0a501d7cbcb6d147667e642d07a5b12378a3991ad0016",
+   "lines": 378
   },
   "PhysProof/Physics/QFT/Constructive/WilsonBlockLink.lean": {
-   "sha256": "7e980eed7e2461c6b0591e808c0f89613537bafd760a4dbbbba22c7c70afe854",
-   "lines": 490
+   "sha256": "53d20120fc9a69ee8094d72eb5fc368f47095daec6bb4abe65ae7312f23e8c87",
+   "lines": 514
   }
  },
  "builds": [
@@ -20,31 +20,33 @@
    "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-uv-wilson-decimation-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonDecimationRG",
    "wrapper_exit": 0,
    ".last-build-output.exit": "0",
-   "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/build-WilsonDecimationRG-fix1.log",
+   "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/build-WilsonDecimationRG-round2.log",
    "last_lines": [
     "  0 < β → ¬∃ c, ∀ (U : ConfigSpace 2 (Edge 4 4)), blockEffAction (torusPlaquettes 4 4) retainedBlock β U = c",
     "✔ [7405/7405] Ran PhysProof.Physics.QFT.Constructive.WilsonDecimationRG:irArts",
     "Build completed successfully (7405 jobs)."
    ],
-   "warnings_in_new_file": 0
+   "warnings_in_new_file": 0,
+   "rebuilt": "Built PhysProof.Physics.QFT.Constructive.WilsonDecimationRG (5.6s)"
   },
   {
    "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
    "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-uv-wilson-decimation-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
    "wrapper_exit": 0,
    ".last-build-output.exit": "0",
-   "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/build-WilsonBlockLink-fix1.log",
+   "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/build-WilsonBlockLink-round2.log",
    "last_lines": [
     "  1 < m → ∀ {β : ℝ}, 0 < β → ∀ {μ ν : Fin d}, μ ≠ ν → effMeasure β ≠ configMeasure 2 (Edge d m)",
     "✔ [7425/7425] Ran PhysProof.Physics.QFT.Constructive.WilsonBlockLink:irArts",
     "Build completed successfully (7425 jobs)."
    ],
-   "warnings_in_new_file": 0
+   "warnings_in_new_file": 0,
+   "rebuilt": "Built PhysProof.Physics.QFT.Constructive.WilsonBlockLink (15s)"
   }
  ],
  "axiom_check": {
-  "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/check_axioms_fix1.lean",
-  "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/check_axioms_fix1.out",
+  "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/check_axioms_round2.lean",
+  "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/check_axioms_round2.out",
   "command": "LEAN_PATH=<worktree .lake/build/lib/lean + .lake/packages/*/.lake/build/lib/lean> ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_fix1.lean",
   "exit": 0,
   "declarations_checked": 48,
@@ -290,28 +292,37 @@
     "Classical.choice",
     "Quot.sound"
    ]
-  }
+  },
+  "parsed": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/check_axioms_round2.json",
+  "same_as_fix_round": true
  },
- "in_file_guards": "every declaration in both files (50: 35 in WilsonBlockLink, 15 in WilsonDecimationRG; 48 public plus the 2 private helpers integrable_of_abs_le and origin_haar_zero_wilson_pos; theorems and defs) carries assert_pure_kernel, and the headlines also carry assert_no_sorry; these elaborate during the wrapper build, so a build success is itself a pure-kernel certificate for all 50. At da58c7549 dblZ_intCast and the seven defs (blockEffAction, dblZ, fineParity, dblSite, fineLink, blockLink, effMeasure) had no assert_pure_kernel; their closure was pure by #print axioms.",
+ "in_file_guards": "every declaration in both files (50: 35 in WilsonBlockLink, 15 in WilsonDecimationRG; 48 public plus the 2 private helpers integrable_of_abs_le and origin_haar_zero_wilson_pos; theorems and defs) carries assert_pure_kernel. Since round 2 every theorem (43: 29 in WilsonBlockLink, 14 in WilsonDecimationRG, private helpers included) also carries assert_no_sorry, and so does the def blockEffAction (44 assert_no_sorry lines); before round 2 only 12 headlines did. assert_pure_kernel (PhysProof/Util/AssertPureKernel.lean:68-76) already rejects sorryAx, so the added assert_no_sorry lines are spec conformance, not new evidence. All guards elaborate during the wrapper build, so a build success is itself a pure-kernel certificate for all 50. At da58c7549 dblZ_intCast and the seven defs (blockEffAction, dblZ, fineParity, dblSite, fineLink, blockLink, effMeasure) had no assert_pure_kernel; their closure was pure by #print axioms.",
  "mutant_compile_check": {
   "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/mutant_plaquette_one_one.lean",
   "exit": 1,
   "expected": "fail",
   "note": "proof-script mutant of blockLink_plaquette with the fine 2x2 rectangle replaced by the fine 1x1 plaquette; the same tactic script leaves unsolved goals. This is evidence that the script does not close arbitrary loop identities, not a proof that the mutant statement is false.",
   "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/mutant_plaquette_one_one-fix1.out",
-  "rerun": "fix round, against the rebuilt WilsonBlockLink: exit 1, \"unsolved goals\" at mutant_plaquette_one_one.lean:10:60"
+  "rerun": "fix round, against the rebuilt WilsonBlockLink: exit 1, \"unsolved goals\" at mutant_plaquette_one_one.lean:10:60",
+  "output_round2": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/mutant_plaquette_one_one-round2.out",
+  "exit_round2": 1
  },
- "previous_head": "da58c7549d14698c6c7cd94324151973ad457715",
+ "previous_head": "5b60f80120d2a24e5c3ab9f17cc686db1a847aa4",
  "fix_round": "new commit on top of da58c7549 (no amend); docstring rewording, assert_pure_kernel guards for every declaration, fineLink_injective binder dropped, const_mutant_fails_exactness statement names retainedBlock",
  "guard_count_check": {
   "WilsonBlockLink.lean": {
    "declarations": 35,
    "assert_pure_kernel": 35,
+   "theorems": 29,
+   "assert_no_sorry": 29,
    "missing": []
   },
   "WilsonDecimationRG.lean": {
    "declarations": 15,
    "assert_pure_kernel": 15,
+   "theorems": 14,
+   "assert_no_sorry": 15,
+   "assert_no_sorry_note": "14 theorems plus the def blockEffAction",
    "missing": []
   }
  },
@@ -340,5 +351,51 @@
   ],
   "source": "MathLibDebt.lean:179-180, unchanged from base ef1273f89",
   "lines_naming_new_modules": 0
+ },
+ "round_2": {
+  "date": "2026-11-06",
+  "on_top_of": "5b60f80120d2a24e5c3ab9f17cc686db1a847aa4 (new commit, no amend or rebase)",
+  "statements_changed": 0,
+  "proof_change": "WilsonDecimationRG.lean:179 and :194 (inside integral_mul_fiberZ): rw [configPairMeasure, integral_prod _ ...] -> unfold configPairMeasure; rw [integral_prod _ ...]",
+  "reason": "the rw realized PhysProof.WilsonGibbs.configPairMeasure.eq_1, an equation lemma in the namespace of WilsonActivatedTwoCopy (def at WilsonActivatedTwoCopy.lean:169); unfold of a non-recursive global definition is identical to delta (toolchain Init/Tactics.lean:871) and realizes nothing",
+  "foreign_constant_probe": {
+   "file_before": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/foreign_consts_before.lean",
+   "output_before": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/foreign_consts_before.out",
+   "before": {
+    "WilsonDecimationRG": {
+     "constants": 19,
+     "outside_own_namespace": [
+      "PhysProof.WilsonGibbs.configPairMeasure.eq_1"
+     ]
+    },
+    "WilsonBlockLink": {
+     "constants": 55,
+     "outside_own_namespace": []
+    }
+   },
+   "file_after": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/foreign_consts_after.lean",
+   "output_after": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/foreign_consts_after.out",
+   "after": {
+    "WilsonDecimationRG": {
+     "constants": 18,
+     "outside_own_namespace": []
+    },
+    "WilsonBlockLink": {
+     "constants": 55,
+     "outside_own_namespace": []
+    }
+   },
+   "exit": 0,
+   "command": "LEAN_PATH=<worktree .lake/build/lib/lean + .lake/packages/*/.lake/build/lib/lean> ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean <file>",
+   "method": "for each module, the constNames of its moduleData whose name is not prefixed by the module namespace (private names matched by containing it)"
+  },
+  "guards_added": {
+   "assert_no_sorry": {
+    "WilsonDecimationRG": 8,
+    "WilsonBlockLink": 24
+   }
+  },
+  "readme": "effMeasure_ne_haar row: m = 1 left open in the kernel; the 1/4 Haar mean is an out-of-kernel Schur computation; Round 2 section added",
+  "build_exits": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/build-round2-exits.txt"
  }
 }

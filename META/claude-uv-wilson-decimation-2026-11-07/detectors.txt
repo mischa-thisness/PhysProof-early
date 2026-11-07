@@ -96,3 +96,42 @@ $ python3 scripts/check-architecture-layers.py --gate -> exit 1, RED with 2 upwa
   (MathLibDebt.lean:179-180; git diff ef1273f89 -- MathLibDebt.lean empty). Lines naming the new modules: 0.
 
 Proof-script mutant re-run against the rebuilt module: mutant_plaquette_one_one.lean exit 1 ("unsolved goals" at 10:60), as expected.
+
+==========================================================================
+Round 2, 2026-11-06, on top of 5b60f8012 (run after the final source edit)
+==========================================================================
+
+R=/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2
+Makefile recipes re-read (unchanged): Makefile:1436 conditional-form, 1478 unused-hyp, 1479 axiom-discharge, 1482 exfalso.
+
+$ python3 scripts/detect-conditional-form.py   -> exit=0, stdout lines naming WilsonBlockLink|WilsonDecimationRG: 0
+  SUMMARY: 24 conditional-form, 4 tautological / 25849 total theorems
+$ python3 scripts/detect-axiom-discharge.py    -> exit=0, lines naming new modules: 0
+$ python3 scripts/detect-exfalso-vacuous.py    -> exit=0, lines naming new modules: 0
+$ python3 scripts/detect-unused-hypothesis.py  -> exit=0, lines naming new modules: 0
+  report JSON entries naming WilsonBlockLink|WilsonDecimationRG:
+  .conditional-form-report.json 0, .axiom-discharge-report.json 0, .exfalso-vacuous-report.json 0, .unused-hypothesis-report.json 0
+  Outputs: $R/det-<script>-round2.out
+Restored afterwards:
+  git checkout -- .conditional-form-report.json .axiom-discharge-report.json .exfalso-vacuous-report.json .unused-hypothesis-report.json
+
+Guard coverage:
+  every def/theorem has exactly one `assert_pure_kernel <name>` line, every theorem exactly one `assert_no_sorry <name>` line
+  (same loop as above, plus the theorem-only loop with `^assert_no_sorry $n$`) -> no MISSING line
+  WilsonBlockLink.lean:    35 decls, 35 assert_pure_kernel; 29 theorems, 29 assert_no_sorry
+  WilsonDecimationRG.lean: 15 decls, 15 assert_pure_kernel; 14 theorems, 15 assert_no_sorry (the extra one is the def blockEffAction)
+
+Foreign constants (constants each module adds outside its own namespace), $R/foreign_consts_{before,after}.lean, exit 0:
+  before (5b60f8012 oleans): WilsonDecimationRG 19 constants, outside: [PhysProof.WilsonGibbs.configPairMeasure.eq_1]; WilsonBlockLink 55, outside: []
+  after  (round-2 oleans):   WilsonDecimationRG 18 constants, outside: []; WilsonBlockLink 55, outside: []
+
+#print axioms ($R/check_axioms_round2.lean): exit 0, 48/48 public declarations [propext, Classical.choice, Quot.sound],
+  identical to check_axioms_fix1.json.
+
+Source scans of the two new files:
+  grep -n -i probe                                   -> no match
+  grep -n -w -E 'sorry|axiom|admit|native_decide'    -> no match
+  grep -n -F '+/-'                                   -> no match
+  git diff --stat ef1273f89 -- PhysProof.lean RenormalizationGroup.lean -> empty; DO NOT CLOSE at RenormalizationGroup.lean:412 present
+
+Proof-script mutant re-run against the rebuilt module: mutant_plaquette_one_one.lean exit 1 ("unsolved goals" at 10:60), as expected.
