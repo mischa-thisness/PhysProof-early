@@ -435,4 +435,134 @@ run_elab do
   unless (badParams good.toArray).isEmpty do
     throwError "Legacy universe gate rejected a universe paired with a good parameter"
 
+/-! ## Stacks-inspired specification linters (`universeBumpWitness` & `unusedPhysicsHyp`)
+
+Inspired by the post-hoc formalization audit in Axiom Math's Stacks Project in Lean
+(`StacksFrontier/AlgebraicGeometry/Spaces/Groupoids/QuasicoherentGenerators.lean`,
+Stacks Tag 0780), where a theorem quantifying existentially over a bumped universe
+`∃ (T : Type (u + 1)) (F : T → X), ...` was discharged trivially using `PUnit.{u + 2}`
+while ignoring six domain hypotheses.
+-/
+
+/-- Check whether a proposition's conclusion is an existential `∃ (T : Sort v), ...`
+whose witness domain is a bumped universe sort (`Sort (u + k)` with `k ≥ 2`, i.e.
+`Type (u + 1)` or higher). Such universe-bumped type existentials often allow
+degenerate `ULift` or `PUnit` witnesses unless accompanied by an explicit
+small-index cardinal/universe bound. -/
+private def hasUniverseBumpTypeWitness (ty : Expr) : MetaM Bool := do
+  forallTelescopeReducing ty fun _ concl => do
+    if let some (dom, _) := concl.app2? ``Exists then
+      let domWhnf ← whnf dom
+      if let .sort v := domWhnf then
+        return !v.isZero && v.getOffset ≥ 2
+    return false
+
+-- Two-sided regression for `hasUniverseBumpTypeWitness`:
+-- flags `∃ (T : Type (u + 1)), ...` (`Sort (u + 2)`), while permitting both value
+-- existentials (`∃ n : Nat, ...`) and ground-universe type existentials (`∃ T : Type, ...`).
+run_elab do
+  let u := Level.param `u
+  let bumpedSort := Expr.sort (.succ (.succ u))
+  let bumpedPred := Expr.lam `T bumpedSort (mkConst ``True) .default
+  let bumpedExists := mkApp2 (mkConst ``Exists [.succ (.succ (.succ u))]) bumpedSort bumpedPred
+  unless ← hasUniverseBumpTypeWitness bumpedExists do
+    throwError "universeBumpWitness missed `∃ (T : Type (u + 1)), ...`"
+  let baseTypeExists ← Lean.Elab.Term.elabType (← `(∃ (T : Type), Nonempty T))
+  if ← hasUniverseBumpTypeWitness baseTypeExists then
+    throwError "universeBumpWitness falsely flagged ground `∃ (T : Type), Nonempty T`"
+  let valueExists ← Lean.Elab.Term.elabType (← `(∃ (n : Nat), n = n))
+  if ← hasUniverseBumpTypeWitness valueExists then
+    throwError "universeBumpWitness falsely flagged value existential `∃ (n : Nat), n = n`"
+
+/-- Linter that flags existential quantifications over bumped type universes
+(`∃ (T : Type (u + 1)), ...`), the specification hazard caught in Stacks Tag 0780.
+Use `@[nolint universeBumpWitness]` when a universe bump is genuinely intended. -/
+@[env_linter] public def universeBumpWitness : Batteries.Tactic.Lint.Linter where
+  noErrorsFound := "No universe-bumped existential type witnesses found in PhysProof."
+  errorsFound := "UNIVERSE-BUMPED EXISTENTIAL TYPE WITNESSES FOUND. Quantifying over \
+    `∃ (T : Type (u + 1)), ...` can admit trivial `ULift` or `PUnit` witnesses \
+    (cf. Stacks Tag 0780). Verify that `T` is genuinely constrained or add \
+    `@[nolint universeBumpWitness]`."
+  test declName := do
+    unless declName.getRoot == `PhysProof do return none
+    if ← Batteries.Tactic.Lint.isAutoDecl declName then return none
+    let info ← getConstInfo declName
+    unless ← isProp info.type do return none
+    if ← hasUniverseBumpTypeWitness info.type then
+      return some m!"conclusion quantifies existentially over a bumped type universe \
+        (`Type (u + 1)` or higher); check for degenerate `ULift`/`PUnit` witnesses."
+    return none
+
+/-- Return the user-facing names of explicit `Prop` hypotheses in a proof term `val`
+(of type `ty`) that are not prefixed with `_`, do not appear in the type of any
+subsequent binder, and do not appear in the proof body. -/
+private def findUnusedExplicitPropHyps (ty val : Expr) : MetaM (Array Name) := do
+  if val.hasSorry then return #[]
+  lambdaTelescope val fun xs body => do
+    let mut unused : Array Name := #[]
+    for i in [:xs.size] do
+      let x := xs[i]!
+      let decl ← x.fvarId!.getDecl
+      let cleanName := decl.userName.eraseMacroScopes
+      if decl.binderInfo.isExplicit && !cleanName.isAnonymous &&
+          !cleanName.toString.startsWith "_" then
+        if ← isProp decl.type then
+          let usedInBody := body.containsFVar x.fvarId!
+          let mut usedInLaterBinder := false
+          for j in [i + 1 : xs.size] do
+            let laterDecl ← xs[j]!.fvarId!.getDecl
+            if laterDecl.type.containsFVar x.fvarId! then
+              usedInLaterBinder := true
+          if !usedInBody && !usedInLaterBinder then
+            unused := unused.push cleanName
+    let _ := ty
+    return unused
+
+-- Two-sided regression for `findUnusedExplicitPropHyps`:
+-- flags an unused explicit `Prop` hypothesis (`hpos : n > 0`), while passing both
+-- used hypotheses and intentionally underscore-prefixed hypotheses (`_hpos`).
+run_elab do
+  let unusedTerm ← Lean.Elab.Term.elabTerm
+    (← `(fun (n : Nat) (hpos : n > 0) => (rfl : n = n))) none
+  let unusedTy ← inferType unusedTerm
+  let flagged ← findUnusedExplicitPropHyps unusedTy unusedTerm
+  unless flagged == #[`hpos] do
+    throwError s!"unusedPhysicsHyp regression failed: expected #[hpos], got {flagged}"
+  let usedTerm ← Lean.Elab.Term.elabTerm
+    (← `(fun (n : Nat) (hpos : n > 0) => hpos)) none
+  let usedTy ← inferType usedTerm
+  let flaggedUsed ← findUnusedExplicitPropHyps usedTy usedTerm
+  unless flaggedUsed.isEmpty do
+    throwError s!"unusedPhysicsHyp falsely flagged used hypothesis: {flaggedUsed}"
+  let underscoreTerm ← Lean.Elab.Term.elabTerm
+    (← `(fun (n : Nat) (_hpos : n > 0) => (rfl : n = n))) none
+  let underscoreTy ← inferType underscoreTerm
+  let flaggedUnderscore ← findUnusedExplicitPropHyps underscoreTy underscoreTerm
+  unless flaggedUnderscore.isEmpty do
+    throwError s!"unusedPhysicsHyp falsely flagged underscore-prefixed hypothesis: {flaggedUnderscore}"
+
+/-- Linter that flags completed (`sorry`-free) theorems in `PhysProof.*` with explicit
+`Prop` hypotheses that never appear in the proof term. In formalizations of physics and
+algebraic geometry (cf. Stacks Tag 0780), an unused domain hypothesis in a finished theorem
+is a strong signal that the conclusion was weakened or discharged via a degenerate witness.
+Prefix intentionally unused hypotheses with `_` or add `@[nolint unusedPhysicsHyp]`. -/
+@[env_linter] public def unusedPhysicsHyp : Batteries.Tactic.Lint.Linter where
+  noErrorsFound := "No unused explicit Prop hypotheses found in completed PhysProof theorems."
+  errorsFound := "UNUSED EXPLICIT PROP HYPOTHESES FOUND IN COMPLETED THEOREMS. \
+    Verify that the conclusion was not discharged via a degenerate witness ignoring \
+    domain assumptions (cf. Stacks Tag 0780), or prefix intentionally unused \
+    hypotheses with `_`."
+  test declName := do
+    unless declName.getRoot == `PhysProof do return none
+    if ← Batteries.Tactic.Lint.isAutoDecl declName then return none
+    let info ← getConstInfo declName
+    match info with
+    | .thmInfo val =>
+      let unused ← findUnusedExplicitPropHyps val.type val.value
+      if unused.isEmpty then return none
+      let names := unused.map (fun n => m!"`{n}`") |>.toList
+      return some m!"completed theorem does not use explicit Prop hypothesis/hypotheses: \
+        {MessageData.joinSep names ", "}"
+    | _ => return none
+
 end PhysProof.Linter

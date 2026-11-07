@@ -1,0 +1,34 @@
+{
+  "task_id": "gemini-stacks-modeling-2026-11-07",
+  "branch": "gemini/stacks-modeling-2026-11-07",
+  "base_commit": "ef1273f8925a327a336a40fbf26621847334c5a2",
+  "owner": "Gemini 4 Argon (Antigravity worker)",
+  "owned_paths": [
+    "formalization.yaml",
+    "PhysProof/Util/PhysTagAttribute.lean",
+    "PhysProof/Linter.lean",
+    "PhysProof/Topology/StacksCoreCover.lean",
+    "PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean",
+    "META/gemini-stacks-modeling-2026-11-07"
+  ],
+  "validation": {
+    "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Util.PhysTagAttribute PhysProof.Linter PhysProof.Topology.StacksCoreCover PhysProof.CategoryTheory.StacksCoreSpectralSequence",
+    "exit_code": 0,
+    "jobs_completed": 2801,
+    "sorry_count": 0,
+    "custom_axiom_count": 0,
+    "verify_phys_tier_core": "passed",
+    "assert_pure_kernel": "passed",
+    "linters": [
+      "vacuousDecl",
+      "sorryInDef",
+      "barePropField",
+      "universeBumpWitness",
+      "unusedPhysicsHyp"
+    ],
+    "linter_errors": 0
+  },
+  "integrator_requests": [
+    "Add `import PhysProof.Util.PhysTagAttribute`, `import PhysProof.Topology.StacksCoreCover`, and `import PhysProof.CategoryTheory.StacksCoreSpectralSequence` to `PhysProof.lean`."
+  ]
+}

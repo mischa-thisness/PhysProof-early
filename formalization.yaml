@@ -1,0 +1,195 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/v0.4/schema/v0.4.json
+
+schema_version: "0.4"
+
+title: "PhysProof: Formalized Physics, Computation, and Information in Lean 4"
+
+prover: "lean4"
+mathlib: true
+
+webpage: "https://physproof.org/"
+
+# Single-library architecture with elaborator-enforced Core vs. Frontier tier exposure
+# (`PhysProof/Util/PhysTagAttribute.lean`):
+# - `@[phys_tier core]`: pure-kernel (`propext`, `Classical.choice`, `Quot.sound` only;
+#   zero `sorryAx`, zero project axioms), general-purpose mathematical & physical API.
+# - `@[phys_tier frontier]`: research-frontier formalizations, Charter Layer 1-10 targets,
+#   and open constructive QFT / complexity conjectures.
+
+sources:
+  - title: "Quantum Yang-Mills Theory (Clay Millennium Problem Specification)"
+    authors:
+      - "Arthur Jaffe"
+      - "Edward Witten"
+    year: 2000
+    url: "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf"
+  - title: "Quantum Physics: A Functional Integral Point of View"
+    authors:
+      - "James Glimm"
+      - "Arthur Jaffe"
+    year: 1987
+    doi: "10.1007/978-1-4612-4728-9"
+  - title: "Axioms for Euclidean Green's Functions I & II"
+    authors:
+      - "Konrad Osterwalder"
+      - "Robert Schrader"
+    year: 1973
+    doi: "10.1007/BF01645738"
+  - title: "PCT, Spin and Statistics, and All That"
+    authors:
+      - "Raymond F. Streater"
+      - "Arthur S. Wightman"
+    year: 1964
+  - title: "The Stacks Project"
+    authors:
+      - "The Stacks Project Authors"
+      - "Aise Johan de Jong"
+    year: 2026
+    url: "https://stacks.math.columbia.edu"
+  - title: "Stacks Project in Lean (StacksCore port upstream)"
+    authors:
+      - "Axiom Math"
+    year: 2026
+    url: "https://github.com/AxiomMath/Stacks"
+
+classification:
+  msc:
+    - "81T08"
+    - "81T13"
+    - "81P45"
+    - "18F20"
+    - "18G40"
+    - "54D20"
+    - "68Q15"
+  arxiv:
+    - "math-ph"
+    - "hep-th"
+    - "quant-ph"
+    - "cs.CC"
+    - "math.CT"
+    - "math.GN"
+
+ai:
+  role: "automated"
+  tools:
+    - "Claude Code"
+    - "Codex"
+    - "Gemini 4 Argon (Antigravity)"
+  human_review: "statement"
+  notes: >-
+    Three-pillar formalization (Yang-Mills, It from Bit, AWARENESS) in a single
+    Lean 4 library (`PhysProof`) with elaborator-tracked Core vs. Frontier tiers
+    (`@[phys_tier core]` / `@[phys_tier frontier]`), tag cross-references
+    (`@[phys_tag]`), and literature locators (`@[lit_ref]`). Build-gated compile-time
+    linters (`vacuousDecl`, `sorryInDef`, `barePropField`, `unusedPhysicsHyp`,
+    `universeBumpWitness`) and kernel-axiom assertions (`assert_pure_kernel`,
+    `assert_not_vacuous`) enforce statement and proof honesty inside the Lean 4
+    elaborator.
+
+status:
+  complete: false
+  statements: "complete"
+  faithful: "partial"
+  sorry_free: false
+  axiom_free: false
+
+alignment:
+  granularity: "statement"
+  statements:
+    - source: "Stacks 09UV"
+      declarations:
+        - "PhysProof.Topology.StacksCoreCover.relatively_compact_refinement"
+      status: "sorry_free"
+      faithful: true
+      notes: "Ported from AxiomMath/Stacks StacksCore.Topology.Compact.ShrinkCover (Apache-2.0); Core tier, pure-kernel."
+    - source: "Stacks 004Q"
+      declarations:
+        - "PhysProof.Topology.StacksCoreCover.refine_open_cover_by_basis"
+      status: "sorry_free"
+      faithful: true
+      notes: "Ported from AxiomMath/Stacks StacksCore.Topology.Bases.RefineCover (Apache-2.0); Core tier, pure-kernel."
+    - source: "Stacks 0D5P"
+      declarations:
+        - "PhysProof.Topology.StacksCoreCover.isTopologicalBasis_generateFrom"
+        - "TopologicalSpace.IsTopologicalBasis.eq_generateFrom"
+      status: "sorry_free"
+      faithful: true
+      notes: "Ported from AxiomMath/Stacks StacksCore.Topology.Bases.OfCollection (Apache-2.0); Core tier, pure-kernel."
+    - source: "Stacks 0068"
+      declarations:
+        - "LocallyCompactSpace"
+        - "PhysProof.Topology.StacksCoreCover.IsOpenMap.hasBasis_nhds_isOpen_isCompact"
+      status: "sorry_free"
+      faithful: true
+      notes: "Ported from AxiomMath/Stacks StacksCore.Topology.Compact.LocallyQuasiCompact (Apache-2.0); Core tier, pure-kernel."
+    - source: "Stacks 005N"
+      declarations:
+        - "generalized_tube_lemma"
+      status: "sorry_free"
+      faithful: true
+    - source: "Stacks 08ZZ"
+      declarations:
+        - "TopologicalSpace.IsOpenCover.exists_finite_nonempty_disjoint_clopen_cover"
+      status: "sorry_free"
+      faithful: true
+    - source: "Stacks 0BDS"
+      declarations:
+        - "LocallyFinite"
+      status: "sorry_free"
+      faithful: true
+    - source: "Stacks 005D"
+      declarations:
+        - "CompactSpace.iInter_nonempty"
+      status: "sorry_free"
+      faithful: true
+    - source: "Stacks 012Y"
+      declarations:
+        - "CategoryTheory.HomologicalComplex₂"
+        - "CategoryTheory.HomologicalComplex₂.d_f_comp_d_f"
+        - "CategoryTheory.HomologicalComplex₂.d_comm"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.DoubleComplex"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.DoubleComplex.equivHomologicalComplex₂"
+      status: "sorry_free"
+      faithful: true
+      notes: "Ported from AxiomMath/Stacks StacksCore.Algebra.Homology.HomologicalBicomplex (Apache-2.0); Core tier, pure-kernel."
+    - source: "Stacks 011N"
+      declarations:
+        - "CategoryTheory.SpectralSequence"
+        - "CategoryTheory.SpectralSequence.Hom"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded.d_comp_d"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded.homologyIso"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded.Hom.d_f"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded.Hom.homologyMap_comm"
+      status: "sorry_free"
+      faithful: true
+      notes: "Ported from AxiomMath/Stacks StacksCore.Algebra.Homology.SpectralSequence.Basic (Apache-2.0); Core tier, pure-kernel."
+    - source: "Stacks 011Q"
+      declarations:
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom"
+      status: "sorry_free"
+      faithful: true
+      notes: "Ported from AxiomMath/Stacks StacksCore.Algebra.Homology.ExactCouple (Apache-2.0); Core tier, pure-kernel."
+    - source: "Stacks 011R"
+      declarations:
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.d_comp_d"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.kernelSubobject_d_eq_pullback_kernelSubobject"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.kernelSubobject_d_eq_pullback_imageSubobject"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.imageSubobject_d_eq_exists_imageSubobject"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.imageSubobject_d_eq_exists_kernelSubobject"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.derived"
+        - "PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.derivedFunctor"
+      status: "sorry_free"
+      faithful: true
+      notes: "Ported from AxiomMath/Stacks StacksCore.Algebra.Homology.ExactCouple (Apache-2.0); Core tier, pure-kernel."
+    - source: "PhysProof Tag YM01 (Erratum & Statement Repair Pattern)"
+      declarations:
+        - "PhysProof.Tag.Examples.unbounded_correlator_positivity_erratum"
+      status: "sorry_free"
+      faithful: false
+      notes: >-
+        Conjoined erratum theorem (`RepairedStatement ∧ ¬LiteralStatement`) modeled on
+        AxiomMath/Stacks Tag 0GHB (`ContractionRepresentsErratum.lean`), proving both the
+        repaired positivity bound under nonnegativity and the refutation of the literal
+        unrestricted bound.
