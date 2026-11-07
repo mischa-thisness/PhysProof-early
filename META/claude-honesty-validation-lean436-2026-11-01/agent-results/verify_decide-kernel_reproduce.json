@@ -1,0 +1,175 @@
+{
+ "lens": "REPRODUCE (adversarial re-run of decide-kernel probe). Verifier dir V=/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/decide-kernel-verify-reproduce. I re-ran the checks with my own probes and methods rather than the probe's tools wherever possible: a forward memoized DFS instead of the probe's reverse BFS, a min-fuel binary search on the repo's bfRun instead of the probe's step loop, the repo's own census commands on a planted env, and a patched detector copy with a symlinked tree. One gap: the full `import PhysProof` census (7.5 GB, needs a heavy slot) waited about 35 min without getting one, so I stopped it. Whole-environment numbers therefore rest on a subset env plus a static argument plus the probe's artifact. Unrelated to me: at 20:36:46 local some other process rewrote the tracked worktree file .kernel-trust-report.json (37 sites, the unpatched script's default mode). My runs used only --root corpus mode or scratch copies. I did not touch or revert that file.",
+ "verdicts": [
+  {
+   "proposal_id": "DK1",
+   "verdict": "CONFIRMED",
+   "reproduced": "(1) Fresh probe V/dk1.lean (`import ...ScanChecks`): `theorem vr_n6_kernel : phase6_output_check = true := by decide +kernel`, plus plain-decide twins and the same for phase6_on_scanResult_check. All 4 give [propext, Classical.choice, Quot.sound]; the originals show `..._native.native_decide.ax_1_1`. Whole file 1.54 s wall, exit 1 only because of the planted mutants. Mutants: the negation `= false` is rejected ('decide proved that the proposition ... is false'). A semantic mutant (expect [0] for every c8, c9) is rejected. Its true restriction (c8=0) passes. (2) In-file check the probe skipped: copies of GapCorrectnessStructureNative.lean / ScanChecks.lean with the target line changed to `decide +kernel` and the other 7 / 18 native sites stubbed with sorry, run with the lakefile -D options (V/infile/). Results: `phase6_output_verified` and `phase6_on_scanResult_verified` both depend only on the standard 3. NativeInFile exit 0 in 53 s. ScanInFile's only error is the expected `assert_no_sorry` from my stubs.",
+   "corrections": "None to the claim. Context: phase6_output_verified (N6) is in no done-counted theorem's closure. S18 is in the closure of 4 genuine theorems that keep 16-17 other native axioms. So the gain is 2 axioms and 2 false docstrings, with no change to anyone's trust grade, as the probe itself says.",
+   "residual_risks": "A full lake rebuild of the 2 modules was not run with the real native sites present. The in-file check stubbed them.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "DK2",
+   "verdict": "WEAKENED",
+   "reproduced": "Subset env, closure of GapCorrectness + ScanChecks + FuelBoundedAgreeBF, 242,431 constants (V/envv_mid.lean): 34 `_native` axioms, all PhysProof (19/8/5/2), all `_native.native_decide.ax_1_1`. Guard prototype V/guard.lean, mutants added one at a time: 34 ok -> native_decide 35 FAIL -> decide +native 36 FAIL -> bv_decide 37 FAIL -> forged `PhysProof.fake._native.native_decide.ax_9_9 : False` 38 FAIL. The allowlist flags each new axiom. A decide +kernel control adds 0. Scan takes 355-486 ms on 242k constants; the probe's 1.0-1.3 s on 869k is plausible but I did not re-measure it at full size. NEW: V/implby2.lean, `def g n := n == n; @[implemented_by g] def f n := n != n; theorem bad : f 0 = true := by native_decide; theorem boom : False := ...` gives `'boom' depends on axioms: [bad._native.native_decide.ax_1_1]`. That is a proof of False carrying exactly one native axiom, indistinguishable by count or shape from an honest site.",
+   "corrections": "The count guard alone does not bound what native_decide certifies. An implemented_by swap (the s904 bug class) still yields False under the budget. The implemented_by/csimp/extern audit (the prototype's step (b)) must be part of the gate, not optional. The full audit's type check (`decide (owner stmt) = true`) would false-alarm on bv_decide: that axiom's type is `Std.Tactic.BVDecide.Reflect.verifyBVExpr w3._expr_def_1_1 w3._cert_def_1_1 = true` (V/axtype.lean). The guard needs a per-tactic shape table.",
+   "residual_risks": "A rename of `_native` must fail closed. A guard placed in PhysProof.lean covers what the root imports; that is currently all 1061 modules (static import closure, 0 orphans), but this is not enforced.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "DK3",
+   "verdict": "CONFIRMED",
+   "reproduced": "`rg -c 'linter.style.native' --glob '*.trace' .lake/build/lib/lean/PhysProof`: StructureNative 8, Frames 5, Computation 2, ScanChecks 19 (total 34). The probe's counter re-run gives 34 across 1060 traces in 0.38 s. Mutant: in a 2-trace copy, a planted native warning moves the count 5 -> 6 and a planted 'unused variable' warning is ignored. Re-ran the probe's linter mutant file verbatim: warnings at lines 9, 11, 15 and 18 only.",
+   "corrections": "Weaker than stated. A one-line `set_option linter.style.native false in` silences the warning while the axiom is still minted (a1 depends on a1._native.native_decide.ax_1_1). The traces in this .lake were written by a different checkout's build (LEAN_PATH in the trace log points to PhysProof-scratch/rc2-public-verify-2026-10-31), so they describe that build, not this tree. Useful only as a file:line hint next to DK2.",
+   "residual_risks": "Bypassable. Misses bv_decide and macro use sites. Stale traces.",
+   "revised_strength": 3
+  },
+  {
+   "proposal_id": "DK4",
+   "verdict": "CONFIRMED",
+   "reproduced": "End-to-end, stronger than the probe's name-literal test. V/classify_e2e.lean plants 2 real declared axioms plus theorems using native_decide, decide +native and bv_decide, then runs the repo's own `#axiom_pair_census` and `#axiom_carrier_census`. Output: 'DECLARED project axioms reached by some proof: 4' (truth 2); 'generated native_decide axioms ... 1'; 'DISTINCT CO-OCCURRING PAIRS: 3' (truth 1); the carrier census lists `PhysProof.dn._native.decide.ax_1_1` and `PhysProof.bv._native.bv_decide.ax_1_5` as declared project axioms. Detector: the original on the worktree (`--root` corpus mode) gives 37 sites, 6 direct, 77 transitive. The extra 3 are AxiomCarriers.lean:223, :285 and AxiomCooccurrence.lean:168. My patched copy (backtick added to the line-281 lookbehind) gives 34 sites, 4 direct, 77 transitive, and the transitive set diff is empty. Self-test exit 0 for both. My planted corpus (V/corp): the patch drops only the ` and `` name literals and keeps native_decide, both macro quotations `(tactic| native_decide)` / `(tactic|native_decide)`, decide +native and bv_decide.",
+   "corrections": "The 'annotate ofReduceBool as legacy' part is already partly done: the detector's NATIVE_AXIOM_DESCRIPTION already says 'older Lean: Lean.ofReduceBool'. The defect is latent today: 0 decide +native / bv_decide in code.",
+   "residual_risks": "Add both name shapes to the detector self-test and to a Lean-side test.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "DK5",
+   "verdict": "WEAKENED",
+   "reproduced": "Independent forward-DFS census plus collectAxioms on the subset env (V/envv_mid.lean): 64 PhysProof theorems reach a `_native` axiom (34 owners + 30 downstream) in 7 modules (ScanChecks 30, StructureNative 9, Structure 8, Frames 6, Computation 6, FuelBoundedAgreeBF 3, GapCorrectness 2). collectAxioms agrees on all 501 theorems in those modules (0 disagreements). The 64-name list is IDENTICAL to the probe's reach64.txt. A static check finds 0 code references to any of the 64 names outside these 7 files and no simp/instance attributes on them, which supports 'no other module reaches' at full scale. collectAxioms on the 9 genuine theorems at RC2 (V/genuine9.lean) gives native counts 18/18/1/1/12/12/12/17/17; the union with the 3 bitmap it_from_bit twins is 18 owners; it_from_bit has 0.",
+   "corrections": "The '9 done-counted genuine theorems on compiler trust' are NOT newly visible. The existing .genuine-closure-report.json (generated 2026-09-28T00:15Z) already lists exactly these 9 under impure_by_bucket {'native_decide': 9}. What is actually new: (a) replacing the kernel-trust report's import over-approximation, under which 4 headline anchors (YangMillsMassGap, BekensteinBousso, AreaTheorem, CompressionIntelligence) show 'transitive-possible' that a declaration census would refute; (b) refreshing the stale closure report on RC2.",
+   "residual_risks": "The full `import PhysProof` env run was not reproduced by me (no heavy slot); full scale rests on the probe's run plus my static argument.",
+   "revised_strength": 3
+  },
+  {
+   "proposal_id": "DK6",
+   "verdict": "CONFIRMED",
+   "reproduced": "Steps by a different method: binary search for the least fuel at which the repo's own `bfRun` returns some (V/steps.lean, 137 s). Results: C1 2,701,761, C2 2,704,832, max per run 20,816, per-n [271, 1573, 5437, 10589, 20816], all identical to the probe. Ledger arithmetic: 256x22000 = 5,632,000 and 15,872x600 = 9,523,200, i.e. runs x fuel labelled as steps. Counts: ScanChecks 19, Native 8, Frames 5, Computation 2 (34), against the ledger's x23 / x12 / '42 keep' / '~90 remain'. Heartbeats: `set_option maxHeartbeats 1000` gives '(kernel) deterministic timeout'. Under 500000, a single 20.8k-step run (22.8 s) and a 4-value chunk (83k steps, 53 s, 5.0 GB) both complete. Plain `decide` at 500000 also completes a single 5,437-step run (8.4 s).",
+   "corrections": "Extend the fix to in-source docstrings that repeat the errors: GapCorrectnessComputation C1/C2 docstrings ('about 5.6 million interpreter steps', 'dies at whnf'); StructureNative header '~47 native_decide' (8); ScanChecks header '25 native_decide' (19); FuelBoundedAgreeBF lines 537, 549 and 772 'Inherits the 23 native_decide' (18 measured); Interpreter.lean:382 'v4.30.0-rc1'. Quote the per-step kernel cost as 0.34-1.1 ms on this shared machine: my runs gave 0.66-1.10 ms/step.",
+   "residual_risks": "Timings are load-dependent by about 3x.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "DK7",
+   "verdict": "WEAKENED",
+   "reproduced": "Kernel single runs (V/kscale.lean, 6G cap): n=0 118 ms, n=64 3,817 ms, n=255 14,374 ms (rerun 22,776 ms), i.e. 0.69-1.10 ms/step against the probe's 0.34-0.61. Kernel negative control (n=255, `= false`) rejected after 13.6 s. 4-value chunk n=252..255: 55.1 s / 5,086 MiB and 53.1 s / 4,975 MiB (probe: 35.6 s / 5.5 GB). Not re-run: the 22 GB monolith, the 8-chunk OOM, Frame/scanBody slices.",
+   "corrections": "Under my load the cost is up to about 2x the probe's figures: about 20-28 CPU-h rather than 11-14. Heartbeats are not binding at chunk-4 under the default 500000; memory is (about 5 GB). Only 12 of the 24 'feasible' sites (C1, C2, N5, S05-S12, S19) appear in any done-counted closure. The other 12 (F1-F5, N3, N4, N7, S01-S04) protect no counted theorem, so a receipt limited to those 12 halves the cost. Swapping in-tree still makes only C1/C2 pure.",
+   "residual_risks": "The per-family extrapolations for S05-S12, N3 and N7 remain analogies, not measurements.",
+   "revised_strength": 2
+  },
+  {
+   "proposal_id": "DK8",
+   "verdict": "CONFIRMED",
+   "reproduced": "The dependency claim, by collectAxioms (V/genuine9.lean): all 7 non-C1/C2 genuine theorems carry scanBody_wideTapeCheck_00..11 (S13-S16). gapDetectorBitmap_correct, unary_bitmap_agree, bitmap_nonzero_any_tail and bitmap_nonzero_tail_eq_canonical also carry phases14_fullTape_verified (S17). The `wideOne` restatement in the probe's slice matches scanBody_wideTapeCheck's body (600 + 593 tape reads). I did not re-run the 32.4 s slice or the OOMs.",
+   "corrections": "Sharpen: N1, N2 and N8 sit in no done-counted closure, so their infeasibility does not affect the honest count. Only S13-S17 matter.",
+   "residual_risks": "Unmeasured research. Infeasibility figures come from the probe's slices only.",
+   "revised_strength": 2
+  }
+ ],
+ "fact_checks": [
+  {
+   "claim": "34 native_decide sites in 4 files (Computation 2, Frames 5, StructureNative 8, ScanChecks 19); 0 decide +native / bv_decide / native:=true in code",
+   "holds": true,
+   "note": "rg in tactic position: 2/5/8/19. rg for `+native|native:=true|bv_decide|bv_check` finds prose only. 247 raw hits in 51 files are comments and docstrings."
+  },
+  {
+   "claim": "The build's linter.style.native recorded 34 warnings in 4 files; reading them takes 0.42 s",
+   "holds": true,
+   "note": "rg counts 8+5+2+19; the probe's tool takes 0.38 s. The traces come from another checkout's build (f3f5a99fc); `git diff f3f5a99fc 8662eb646` touches no ItFromBit/Util file."
+  },
+  {
+   "claim": "Env: 34 `_native` axioms (19/8/5/2); 64 theorems in 7 modules reach one",
+   "holds": true,
+   "note": "Reproduced on a subset env (closure of the 7 modules) with a different algorithm: identical 64-name list, collectAxioms agrees on 501/501. The full-env run was not reproduced (no heavy slot); a static zero-outside-reference check backs it."
+  },
+  {
+   "claim": "321 PhysProof implemented_by, all compiler-generated ctorIdx._impl; bfRunImplFast swap gone",
+   "holds": true,
+   "note": "321 not recounted (subset env: 1, ctorIdx). Source has 0 live @[implemented_by]/csimp/extern attributes (3 rg hits, all comments). In the subset env bfRun has no implemented_by."
+  },
+  {
+   "claim": "Lean.ofReduceBool / ofReduceNat / trustCompiler do not exist on 4.36",
+   "holds": true,
+   "note": "`env.contains` gives (false, false, false, false), including Lean.reduceBool."
+  },
+  {
+   "claim": "Per-use axiom names: native_decide -> ._native.native_decide.ax_1_1, decide +native -> ._native.decide.ax_1_1, bv_decide -> ._native.bv_decide.ax_1_5; the axiom's type is literally `decide P = true`",
+   "holds": false,
+   "note": "The names hold. The type holds for native_decide and decide +native only. The bv_decide axiom is `verifyBVExpr _expr_def _cert_def = true`. bv_decide on `x + 0 = x` minted no axiom: preprocessing closed it."
+  },
+  {
+   "claim": "phase6_output_verified / phase6_on_scanResult_verified convert to decide +kernel (42 / 14 ms), standard 3 axioms",
+   "holds": true,
+   "note": "My fresh probe: both sites in both modes in 1.54 s total. Also elaborated in-file with the lakefile options."
+  },
+  {
+   "claim": "Probe tool rejects negated and mutated claims",
+   "holds": true,
+   "note": "My own negation and semantic mutants were rejected; a kernel-negated full run was rejected after 13.6 s, so the kernel really computed."
+  },
+  {
+   "claim": "C1 2,701,761 and C2 2,704,832 steps; the ledger's 5.6M / 9.5M are runs x fuel",
+   "holds": true,
+   "note": "Independent min-fuel binary search on bfRun gives identical totals and per-n values."
+  },
+  {
+   "claim": "Kernel cost about 0.34-0.61 ms per BF step",
+   "holds": false,
+   "note": "Linear holds. My runs gave 0.66-1.10 ms/step under load average 17-21. The range should be 0.34-1.1."
+  },
+  {
+   "claim": "Memory, not heartbeats, binds; 4-value chunk 35.6 s / 5.5 GB",
+   "holds": true,
+   "note": "Mine: 53-55 s, 5.0-5.1 GB, and it completes under the default maxHeartbeats 500000. The monolith and the 8-chunk OOM were not re-run."
+  },
+  {
+   "claim": "decide +kernel obeys maxHeartbeats ('(kernel) deterministic timeout')",
+   "holds": true,
+   "note": "Reproduced at maxHeartbeats 1000."
+  },
+  {
+   "claim": "linter.style.native catches native_decide / +native / native:=true; flags a macro only at its definition; misses bv_decide; `set_option ... false in` silences it",
+   "holds": true,
+   "note": "Verbatim re-run plus my variants (inside `have`, inside `first`, a macro used twice). The silenced site still mints its axiom."
+  },
+  {
+   "claim": "isGeneratedNativeAxiom misbooks `_native.decide` / `_native.bv_decide` as declared project debt",
+   "holds": true,
+   "note": "End-to-end in the repo's own #axiom_pair_census (4 declared instead of 2; 3 pairs instead of 1) and #axiom_carrier_census."
+  },
+  {
+   "claim": "Env guard: mutants caught (new site, forged axiom, reuse)",
+   "holds": true,
+   "note": "Each of native_decide, decide +native, bv_decide and a forged axiom adds 1; the kernel-decide control adds 0. Caveat: an implemented_by swap proves False with a single native axiom that the count cannot distinguish."
+  },
+  {
+   "claim": "detect-kernel-trust-extension.py reports 37 / 6 direct due to 3 backtick name literals; fix gives 34 / 4, transitive 77 unchanged, self-test passes",
+   "holds": true,
+   "note": "Reproduced on a patched copy with a symlinked tree; no false negatives on my planted corpus."
+  },
+  {
+   "claim": "9 done/genuine .sorry-db entries reach native axioms; only bitmap_correct_* lose it via feasible migration",
+   "holds": true,
+   "note": "Leaf-name cross-ref finds 9 done/genuine + 4 done/stale; collectAxioms at RC2 confirms. .genuine-closure-report.json (2026-09-28) already lists the same 9."
+  },
+  {
+   "claim": "Planted trace warning raises the trace count; a non-native warning is ignored",
+   "holds": true,
+   "note": "5 -> 6 in a 2-trace copy."
+  },
+  {
+   "claim": ".genuine-closure-report.json last generated 2026-09-28",
+   "holds": true,
+   "note": "generated 2026-09-28T00:15:26Z; .kernel-trust-report.json at HEAD 2026-10-25, 37 sites."
+  }
+ ],
+ "new_findings": [
+  "implemented_by swap remains a live False-producing route on 4.36, and a native-axiom count cannot see it. V/implby2.lean: `def g n := n == n; @[implemented_by g] def f n := n != n; theorem bad : f 0 = true := by native_decide; theorem f_false : f 0 = false := by decide; theorem boom : False := absurd (bad.symm.trans f_false) (by decide)` gives `'boom' depends on axioms: [bad._native.native_decide.ax_1_1]`. A post-hoc `attribute [implemented_by g] f` after f was compiled did NOT take effect in my test (native_decide evaluated f's own body), so the attribute-at-definition form is the hazard. Any DK2 gate must pair the count with an implemented_by/csimp/extern audit.",
+  "16 of the 34 native sites protect no done-counted theorem. The union of native owners over the 9 genuine theorems plus the 3 bitmap it_from_bit twins is exactly 18: C1, C2, N5, S05-S19. F1-F5, N1-N4, N6, N7, N8 and S01-S04 appear in no done-counted closure (collectAxioms, V/genuine9.lean). This should steer DK7: either receipt only those 12 feasible sites, or let Mischa decide whether the orphan sites earn their keep.",
+  "Stale numbers inside Lean docstrings (DK6 covered only docs/AXIOM-LEDGER.md): the C1/C2 docstrings say 'about 5.6 million interpreter steps' and 'dies at whnf (500000 heartbeats)'; StructureNative '~47 native_decide' (8); ScanChecks '25 native_decide' (19); FuelBoundedAgreeBF:537/549/772 'inherits 23 native_decide' (18); Interpreter.lean:382 'this toolchain (v4.30.0-rc1)'.",
+  "The DK2 full-audit shape check must special-case bv_decide (axiom type is `Std.Tactic.BVDecide.Reflect.verifyBVExpr ... = true`, with auxiliary _expr_def/_cert_def constants). Also, bv_decide does not always mint an axiom: preprocessing can close the goal, as with `x + 0 = x`.",
+  "The kernel-trust report's 4 'transitive-possible' headline anchors (YangMillsMassGap, BekensteinBousso, AreaTheorem, CompressionIntelligence) are an import artefact: none of the 64 native-reaching names is referenced outside the 7 ItFromBit/Interpretability files, and none carries simp/instance attributes.",
+  "Process note: the worktree's tracked .kernel-trust-report.json was rewritten at 2026-10-31 20:36:46 local (37 sites, the unpatched script's default mode) by a process other than this verifier. The shared worktree is being written by some probe.",
+  "Plain `decide` (elaborator path) completes a single 5,437-step C1 run under the default 500000 heartbeats (8.4 s), so the 'plain decide dies at whnf' boundary sits between one run and the 256-run monolith. Not bisected."
+ ]
+}

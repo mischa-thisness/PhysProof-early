@@ -1,0 +1,178 @@
+{
+ "dimension": "expr-condform-exfalso",
+ "summary": "I wrote one Lean 4.36-rc2 metaprogram (ExprHonesty.lean, 743 lines, compiled to an olean) that checks every Prop-typed theorem, def and instance at the Expr level in three ways. CF is a root walk over hypothesis fvars, constructors, projections, auxiliary unfolding and eta. STMT asks whether the conclusion can be closed from the hypotheses by assumption plus constructors alone, whatever the proof is. EXF searches for a False witness, anywhere in the proof, that uses only stated binders, and splits each hit into HYP-FALSE, HYP-CONTRA or DERIVED. On the 10-26 corpora, CF-strict catches 39/39 (0/24 false alarms) against the regex's 5/39, and EXF catches 63/66 (0/26) against 10/66 (5/26). These are in-sample numbers, because I designed the rules with the corpora in view. On a 45-case holdout I wrote and froze before its first run, the first run gave CF-strict 14/24 (1/9 false alarms), EXF 10/12 (0/9) and regex CF 2/24. One 23,469-Prop sweep of the live tree takes 226 s at 7.96 GB peak RSS. It confirms 20 of the 24 regex CONDITIONAL-FORM findings and flags lattice_massGap_uniform (REPACK and STMT-REPACK). It also adds 22 new strict CF hits, one of them a second done-counted genuine theorem, freeScalarField_massGap, which is a true positive and says so in its own comments. If classify-proof-kind used these findings, the simulated buckets would move from genuine 565 / specified 21 to 563 / 23, with the headline of 650 unchanged. On the live tree, EXF flags only mlrandom_implies_incompressible, the same result as the 10-26 kernel prototype. It does not flag K_auxInterp_one, the regex's only live finding, which the 10-26 skeptic had already judged a false positive. Four bugs found during the sweeps are fixed and reported as negative results. Several blind spots remain, chiefly binder order (modus ponens reads as eta-identity), data witnesses, and vacuity that the kernel decides or that arises from index unification.",
+ "facts": [
+  {
+   "claim": "10-26 corpora extracted; META and pkg tarballs are byte-identical",
+   "command": "sha256sum META/.../detector-mutants/{conditional-form,exfalso-vacuous}/*.tar.gz pkg/*conditional-form* pkg/*exfalso*; tar -xzf into S/probes/expr-condform-exfalso/corpus/",
+   "exit_code": "0",
+   "key_output": "conditional-form study f284b9a1\u2026, skeptic 31b23753\u2026; exfalso study 2b7aebfe\u2026, skeptic 523adc99\u2026 (same hashes in META and pkg). Published regex: CF 5/39 caught, 0/24 false alarms; EXF 10/66 caught, 5/26 false alarms (recomputed from result.json should_flag/flagged)",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/expr-condform-exfalso/corpus/"
+  },
+  {
+   "claim": "Expr scanner, final version v8 (CF + STMT + EXF in one command), compiled with the RC2 toolchain",
+   "command": "cd W && lake env lean --root=$P/src -o $P/build-v8/ExprHonesty.olean $P/src/ExprHonesty.lean",
+   "exit_code": "0",
+   "key_output": "olean sha256 eec00398\u2026; source 743 lines, frozen as live/ExprHonesty.v8.lean (sha 40b24416\u2026)",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/expr-condform-exfalso/live/ExprHonesty.v8.lean",
+   "kernel_checked": true
+  },
+  {
+   "claim": "CF corpus: Expr-strict 39/39 caught, 0/24 false alarms (regex 5/39, 0/24); weak tier adds C03 And-swap as a false alarm; STMT 36/39 with false alarm C24 (\u27e8g, h.trans rfl\u27e9, arguably conditional form in disguise)",
+   "command": "B=build-v8 tools/run1.sh runs/CFCorpus.lean (+ cf_setA, cf_setB on the real E8GeckCompactSimple mutant files); python3 -I tools/score.py $P",
+   "exit_code": "0",
+   "key_output": "expr STRICT (IDENTITY|REPACK|POINTWISE): caught 39/39  false alarms 0/24 | WEAK: 39/39 FA 1/24 [C03] | skeptic adversarial set: STRICT 7/9 FA 0/3, WEAK 9/9 FA 0/3 | CF study STMT: 36/39 FA 1/24 [C24]; 3.0 s wall, 1.6 GB",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/expr-condform-exfalso/runs/score-v8.txt"
+  },
+  {
+   "claim": "EXF corpus: Expr 63/66 caught, 0/26 false alarms (regex 10/66, 5/26); on the skeptic's fresh 20, 14/14 caught; Y01/Y02/Y06 are flagged, and these are judgement calls (vacuous '\u2200 x \u2208 S' antecedent; the study's M07 convention counts this shape as should-flag)",
+   "command": "B=build-v8 tools/run1.sh runs/EXFCorpus.lean (+ exf_setA/setB/round1); python3 -I tools/score.py $P",
+   "exit_code": "0",
+   "key_output": "expr ANY: caught 63/66 false alarms 0/26; missed H01 (revert+decide, no False subterm), H15 (cases index unification via Nat.Internal.elimOffset), H20 (example, not in env) | ROOT-spine only 60/66 | skeptic: 14/14, FA 3/6 [Y01,Y02,Y06] | sources of true positives: DERIVED 55, HYP-FALSE 20, HYP-CONTRA 1, HYP-NEG+DERIVED 1",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/expr-condform-exfalso/runs/score-v8.txt"
+  },
+  {
+   "claim": "Author holdout, frozen before its first run (24 CF should-flag, 9 compiling CF controls, 12 EXF should-flag, 9 EXF controls). First run with v1: CF-strict 14/24 caught, 1 false alarm; EXF 10/12, 0 false alarms. After refits (v8): STMT 19/24 with 0 false alarms, CF-strict\u222aSTMT 21/24 with 1 false alarm. Regex: CF 2/24, EXF 0/12",
+   "command": "sha256sum holdout/Holdout.lean holdout/labels.json (frozen 15b4eed2\u2026, 26745128\u2026, unchanged); B=build-v1 run1.sh holdout/Holdout.lean; score_holdout.py; python3 scripts/detect-conditional-form.py --json --root $P/holdout; detect-exfalso-vacuous.py --json --root $P/holdout",
+   "exit_code": "Holdout run exit=1 (g06 does not compile: norm_num not imported; excluded), regex exit 0",
+   "key_output": "v1: CF STRICT 14/24 FA [g09_modus_ponens]; WEAK 17/24 FA [g05_proj_lemma, g09]; EXF 10/12 FA 0/9 (missed v3_rcases_eq, v6_laundered) | v8: STMT 19/24 FA 0; STRICT\u222aSTMT 21/24 FA [g09]; WEAK\u222aSTMT 23/24 (missed f04_subtype_witness) | regex CF flags f04, f05 only; regex EXF 0 findings | tautology-audit 14/24 FA 0/9",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/expr-condform-exfalso/runs/holdout-score-v8.txt"
+  },
+  {
+   "claim": "Live sweep of all constants in PhysProof modules, one process: 226 s scan, 234 s wall, peak RSS 7.96 GB",
+   "command": "heavy.sh tools/runlive.sh build-v8 live/LiveV8.lean live-v8  (import PhysProof; #expr_honesty_modules PhysProof)",
+   "exit_code": "0",
+   "key_output": "candidates=32065 prop=23469 cf=64 (IDENTITY 18, REPACK 25, DESTRUCT 12, PROJ 9) stmt=37 exf=1 err=0 budget-exhausted=8; live-v8.jsonl sha 4a9abd6e\u2026",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/expr-condform-exfalso/live/live-v8.jsonl"
+  },
+  {
+   "claim": "lattice_massGap_uniform is flagged, and is currently done-counted genuine",
+   "command": "python3 -I tools/livediff.py $P live/live-v8.jsonl; python3 -I tools/buckets.py (loads build_classifier read-only)",
+   "exit_code": "0",
+   "key_output": "CF REPACK leaves=[h\u0394\u2080, hbound] ctors=[Exists.intro, And.intro]; STMT-REPACK; bucket=genuine. Buckets reproduce: genuine 565, specified 21, axiom_discharged 64, vacuous 3",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/expr-condform-exfalso/live/livediff-v8.txt"
+  },
+  {
+   "claim": "Diff against .conditional-form-report.json: 20/24 COND findings confirmed (incl. all 20 done-counted COND findings); 4 not flagged; 0/4 TAUT forwarders; 22 new strict hits",
+   "command": "python3 -I tools/livediff.py $P live/live-v8.jsonl",
+   "exit_code": "0",
+   "key_output": "Not flagged: pvmRepresentsC_not_unique_of_dyadic_twin (the middle element is the lemma pvmRepresentsC_congr_pvm h hrep, which does real work), common_optimum_of_faithfulProxy (hf x hx hmax is a specialization), OSReconstructionWithMassGapProperty.exists_pos_gap (a Prop field of a DATA structure, a blind spot), isTransport_endpoint (flagged REPACK; not done-counted). TAUT gram_schmidt_seminorm etc. and gribov are lemma/axiom forwarders, out of scope by design. Done-counted Expr strict: specified 20, genuine 2",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/expr-condform-exfalso/live/livediff-v8.txt"
+  },
+  {
+   "claim": "I opened 8 new hits in source. 5 are true positives relevant to honesty, 2 are definitional restatements (correct detections, wrong bucket label), 1 is a false positive from binder order",
+   "command": "sed/awk on the source lines listed in livediff-v8.txt",
+   "exit_code": "0",
+   "key_output": "TP freeScalarField_massGap (ScalarField.lean:2599, done-counted GENUINE): `unfold \u2026; exact \u27e8hm, h_vanish_below_gap, h_nonzero_above_gap\u27e9`, own comment says 'Conditional form is retained'; the regex misses it because the proof starts with unfold | TP lattice_massGap_uniform | TP bargmann_hall_wightman_extension_axiom (CPTTheorem.lean:966): \u27e8_hForwardTube, \u27e8negOne, rfl\u27e9\u27e9 | TP bekenstein_bounds_finiteSpectrum (BekensteinBound.lean:333): comment says 'This is a tautology by assumption' | TP neural_simulation_thesis (STMT only): docstring 'the theorem itself certifies nothing' | DEFEQ spectralEnergies_no_gap (`fun _ he => he`), colorFin_injective_value (`:= h`) | FP bmv_witness_requires_locc: `hInference hLOCC hGIE` (modus ponens, eta-identity in Expr)",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/expr-condform-exfalso/live/livediff-v8.txt"
+  },
+  {
+   "claim": "Simulated classify-proof-kind counts (read-only: mutates only the in-memory set returned by build_classifier). Union moves 2 theorems genuine\u2192specified; Expr-only also moves gribov specified\u2192axiom_discharged; headline unchanged",
+   "command": "cd /tmp && python3 -I tools/countsim.py live/live-v8.jsonl",
+   "exit_code": "0",
+   "key_output": "current {genuine 565, specified 21, axiom_discharged 64, vacuous 3} | regex \u222a Expr CF strict {563, 23, 64, 3} | Expr only (CF strict \u222a STMT) {563, 22, 65, 3} | + EXF vacuous: no change (mlrandom has no .sorry-db entry) | headline done = 650 in every case",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/expr-condform-exfalso/tools/countsim.py"
+  },
+  {
+   "claim": "EXF on the live tree: one finding, mlrandom_implies_incompressible (DERIVED via absurd, uses hrand, s). This matches the 10-26 kernel prototype. The regex's only live finding, K_auxInterp_one, is not flagged (the skeptic had already judged it a false positive)",
+   "command": "python3 -I tools/livediff.py $P live/live-v8.jsonl",
+   "exit_code": "0",
+   "key_output": "EXF findings: 1 \u2026 mlrandom_implies_incompressible \u2026 src=DERIVED spine=True how=absurd | K_auxInterp_one -> NOT FLAGGED by Expr",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/expr-condform-exfalso/live/livediff-v8.txt"
+  },
+  {
+   "claim": "tautology-audit.py overlaps STMT and the identity shapes, but recalls less and does not feed counts",
+   "command": "python3 scripts/tautology-audit.py --json [--root <corpus>]  (stdout only)",
+   "exit_code": "live 1 (high findings), corpora 0",
+   "key_output": "live: 894 findings = 892 definitional_rfl + 2 tautology (hasGap_of_le; rising_eq_ascPochhammer 'conclusion \u211a restates hypothesis') | CF matrix 21/37 FA 1/24 [C03] | skeptic adversarial set 4/9 FA 1/3 [x06_ctrl] | holdout 14/24 FA 0/9; 7.5 s",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/expr-condform-exfalso/live/taut-live.json"
+  }
+ ],
+ "proposals": [
+  {
+   "id": "EXH-1",
+   "title": "Land the Expr-level CF/STMT/EXF scanner as a report-only detector alongside the regex detectors",
+   "what": "Add scripts/lean/ExprHonesty.lean (the 743-line v8 probe: #expr_honesty_modules command) plus scripts/detect-expr-honesty.py (~200 LOC). The driver generates `import PhysProof; import ExprHonesty`, runs it with LEAN_PATH, converts the JSONL into .expr-honesty-report.json, and diffs it against .conditional-form-report.json and .exfalso-vacuous-report.json. --gate fails closed when SUMMARY is missing, when candidates fall below a floor, or when errors are non-zero. It must use tryCatchRuntimeEx, per-check heartbeat budgets (CF 2M, EXF 10M, STMT 5M) and value?(allowOpaque := true).",
+   "honesty_gain": "It catches the named-argument, unfold-first, tactic and where-aux shapes the regex misses. On the live tree it surfaces freeScalarField_massGap and lattice_massGap_uniform, both done-counted genuine. EXF searches the whole term rather than a 4-line window, and splits HYP-FALSE / HYP-CONTRA / DERIVED. What it does NOT catch: lemma forwarders (the TAUT bucket), specialization (h 3), Prop fields of data structures (exists_pos_gap), hypotheses hidden in data witnesses (f04), kernel-decided vacuity (revert+decide), cases index unification (H15, rcases \u27e8\u27e9), transitive laundering through a helper lemma. Binder order also makes modus ponens look like eta-identity (bmv_witness_requires_locc).",
+   "evidence": "CF corpus 39/39 caught, 0/24 false alarms (regex 5/39). EXF 63/66 caught, 0/26 false alarms (regex 10/66, 5/26). Frozen holdout, first run: CF-strict 14/24 (1 false alarm), EXF 10/12 (0/9); regex 2/24 and 0/12. Live: 23,469 Prop declarations, 226 s, 7.96 GB peak, 0 errors, 8 budget-exhausted. Of 8 opened new hits: 5 true positives, 2 definitional restatements, 1 false positive.",
+   "cost": "~750 LOC Lean + ~200 LOC Python. ~4 min per run after a full build. One process at ~8 GB RSS (needs a heavy slot; cannot run during builds). Review effort: one careful read of ~750 lines of Meta code.",
+   "autonomy_level": "L2: detector and tooling wiring, report-only, with no effect on counts or public numbers. A new CI or cron hook would be L3.",
+   "strength": 5,
+   "risks": "In-sample rule design: every corpus was visible while I wrote the rules, and the holdout is author-written, not independent. Lean Meta API drift across toolchain bumps (on 4.36, theorem values need allowOpaque, and `have` is a letE). Runtime depends on per-declaration budgets; v5/v6 without them did not finish in 1422 s and 939 s."
+  },
+  {
+   "id": "EXH-2",
+   "title": "Mutant self-test for the Expr scanner (a detector that cannot fail proves nothing)",
+   "what": "Check the extracted 10-26 corpora (61 CF + 7 adversarial files, 58+32+20 EXF files, set A/B/round1), the frozen 45-case author holdout and the v8 targeted checks (data-work control good_add, eq_-named mutant) into tests/honesty-fraud-corpus/expr/ with a labels.json. Add a `make test-expr-honesty` target that runs gen_corpus + score (the combined files elaborate in 3-5 s at ~2 GB). It fails if any labelled control is flagged, or if recall drops below the recorded floors (CF 39/39, EXF 63/66, holdout CF-strict 15/24 and EXF 10/12).",
+   "honesty_gain": "It locks in recall and false-alarm rates, and catches regressions such as the four bugs found here: uncaught heartbeat exceptions, noConfusion treated as an eliminator, the name filter, and DESTRUCT accepting data work. It does NOT validate live precision, which still needs hit review.",
+   "evidence": "All corpora run in 3.0 s (CF, 1.6 GB) and 4.9 s (EXF, 2.1 GB). Scores were identical across v5, v6, v7 and v8, which shows that the bug fixes changed no labelled outcome except the intended ones.",
+   "cost": "~110 corpus files copied (~200 KB), ~150 LOC Python scorer, ~10 s runtime, ~2 GB RAM.",
+   "autonomy_level": "L2: test and tooling wiring; changes no counts.",
+   "strength": 5,
+   "risks": "`make test` has been broken since about 2026-10-23, so the target must run standalone. Labels for Y01/Y02/Y06, C24 and g09 are disputed; record both readings."
+  },
+  {
+   "id": "EXH-3",
+   "title": "Feed Expr CF-strict (\u222a regex) into classify-proof-kind's specified bucket",
+   "what": "classify-proof-kind.py build_classifier: specified |= names of Expr CF IDENTITY/REPACK/POINTWISE findings matched to .sorry-db entries by (file, name suffix). Option B: replace the regex set with Expr CF-strict \u222a STMT-used.",
+   "honesty_gain": "lattice_massGap_uniform (already self-described as conditional form) and freeScalarField_massGap (comment: 'Conditional form is retained') leave genuine. Option B also moves gribov_no_global_gauge to axiom_discharged, which agrees with its allowlist reason. It does NOT add lemma forwarders or specialization shapes, so the regex TAUT bucket must stay in the union.",
+   "evidence": "countsim.py on live-v8: union gives genuine 565\u2192563, specified 21\u219223; Expr-only gives specified 22, axiom_discharged 65; headline 650 unchanged in all variants. All 20 done-counted regex COND findings are also Expr hits.",
+   "cost": "~25 LOC in classify-proof-kind.py plus the report from EXH-1. Count changes need sign-off.",
+   "autonomy_level": "L3: changes the honest-count buckets and public numbers (DIRECTIVES s837), so it needs Mischa's approval.",
+   "strength": 4,
+   "risks": "The name mapping between Expr full names and .sorry-db short names is a suffix match plus a file check; 0 ambiguities in this run, but not proven. STMT-DEFEQ uses default transparency under a budget, so results can vary near the budget."
+  },
+  {
+   "id": "EXH-4",
+   "title": "STMT statement-level repackaging check as a review signal",
+   "what": "Keep the STMT tiers (IDENTITY, REPACK, DEFEQ, DESTRUCT; -UNUSED when the matched hypothesis is not referenced by the proof) in the EXH-1 report as a separate review list, not a bucket.",
+   "honesty_gain": "It catches proof detours that defeat every proof-shape detector: byContradiction, helper-lemma laundering, Exists.elim, And.left \u27e8h,h\u27e9, simpa. On the holdout it caught e1, e4, e8_laundered and e9 with 0/10 false alarms. It does NOT apply hypotheses (it misses f02 and f12 pointwise; the proof-level CF catches those), and it cannot judge whether a weak-looking statement is intended.",
+   "evidence": "Holdout STMT 19/24, 0 false alarms; CF corpus 36/39 with 1 disputed false alarm (C24). Live: 37 STMT rows; 5 hits not in CF-strict or the regex, none done-counted. neural_simulation_thesis is caught by STMT only, and its docstring discloses that it certifies nothing.",
+   "cost": "Included in EXH-1 (~110 LOC of the scanner). It was the main runtime risk: the 2M-heartbeat default-defeq pass did not finish; the 5M per-declaration total budget finishes.",
+   "autonomy_level": "L2 as report-only; L3 if it feeds buckets.",
+   "strength": 3,
+   "risks": "The default-transparency fallback is budget-bound and therefore non-monotone across toolchains."
+  },
+  {
+   "id": "EXH-5",
+   "title": "Expr EXF witness search in place of detect-exfalso-vacuous.py (report first, bucket later)",
+   "what": "Use the EXF part of EXH-1 (stated-only False witness anywhere in the term; all-arms case splits; distinct-constructor noConfusion only) as the vacuity detector, report-only. Feeding vacuous_set is L3.",
+   "honesty_gain": "Recall rises from 10/66 to 63/66 with 0/26 false alarms. The source split separates 'hypothesis typed False' from 'derived contradiction'. It does NOT catch revert+decide, cases index unification, examples, or laundering through a vacuous helper (v6_laundered). Y01-type shapes, where a vacuous \u2200x\u2208S antecedent comes from the conclusion, cannot be told apart from stated premises.",
+   "evidence": "Live: only mlrandom_implies_incompressible, identical to the 10-26 kernel prototype. The regex's live finding K_auxInterp_one (a false positive per the skeptic) is not reproduced. No count change today.",
+   "cost": "Included in EXH-1.",
+   "autonomy_level": "L2 report-only; L3 if wired into vacuous_set.",
+   "strength": 3,
+   "risks": "The noConfusion suffix heuristic inherited from the 10-26 prototype produced 2 live false positives through fin_cases (List.cons.noConfusion is injectivity). Fixed in v5; other per-constructor principles may need the same care."
+  },
+  {
+   "id": "EXH-6",
+   "title": "Close the measured blind spots: transitive laundering, data-structure Prop fields, data witnesses",
+   "what": "Add three rules, ~120 LOC Lean in total. (a) Propagation: flag a theorem whose body, after peeling, is the head application of an already-flagged CF or EXF declaration to stated-only arguments; run a second pass over the hit set. (b) Allow PROJ leaves whose base is a stated data binder of a structure type (exists_pos_gap). (c) For constructor data arguments that are Subtype.mk/structure constructors, inspect their proof fields (f04).",
+   "honesty_gain": "Targets v6_laundered, e8_laundered (proof level), exists_pos_gap and f04_subtype_witness, all measured misses. It does NOT fix binder order, decide-evaluated vacuity or index unification.",
+   "evidence": "Measured misses: holdout v6_laundered and f04, live exists_pos_gap. Regex catches f04 where Expr does not.",
+   "cost": "~120 LOC Lean, under 10 s extra runtime (second pass only over hits plus callers).",
+   "autonomy_level": "L2 (detector refinement, report-only).",
+   "strength": 2,
+   "risks": "(b) will also flag benign accessor lemmas for Property bundles, as PROJ already does: 9 PROJ hits live, none done-counted."
+  }
+ ],
+ "negative_results": [
+  "v4 live run aborted after 24 s: a deterministic heartbeat timeout escaped every try/catch. Lean 4 try/catch does not catch runtime exceptions; tryCatchRuntimeEx is required (fixed in v5).",
+  "The noConfusion suffix rule inherited from the 10-26 kernel prototype treated per-constructor injectivity (List.cons.noConfusion) as an empty-type eliminator. It produced 2 live false positives through fin_cases: FreeScalarLocalityNeighborhood.norm_spatial_direction_sq and PageWoottersTwoTimeInstrument.joint_formula. Reproduced on a 3-element fin_cases probe; fixed in v5 (type-level noConfusion counts only for distinct constructors).",
+  "v5 (2M heartbeats per STMT default-transparency comparison, nested withCurrHeartbeats) did not finish in 1422 s and was killed. v6 reached 4000 of 32k declarations in 482 s; 25 declarations used 362 s (worst WilsonTransferL2.norm_fluctuationProj_sq_eq_norm_sq_sub_norm_inner_unitState_sq at 89.5 s). Cause: nested budget resets, plus polymorphic-codomain inferType candidates on every HAdd/DFunLike node. Fixed in v7 (268 s total).",
+  "The name filter inherited from the prototype (component startsWith eq_/proof_/match_) silently dropped 88 user theorems such as eq_top_of_givens_mem. Fixed in v8; the 87 recovered constants produced no new hits.",
+  "The DESTRUCT weak tier accepted data work: UnboundedOperator.AnalyticVector.add (`exact \u27e8a.add b\u27e9`) and 4 similar declarations were false positives in v7, because a destructured discriminant counted as hypothesis use. Fixed in v8 and confirmed by the control V8.good_add.",
+  "Proof-shape CF cannot see detours (byContradiction, helper laundering, Exists.elim): first holdout run strict misses e1, e4, e8_laundered, e9. Only the statement-level STMT check catches them.",
+  "Expr-level EXF has no witness for revert+decide (H01), for cases on an impossible equation via Nat.Internal.elimOffset index unification (H15, holdout v3_rcases_eq), for examples (H20), or for laundering through a vacuous helper (v6_laundered).",
+  "Binder order: `(hPQ : P \u2192 Q) (hP : P) : Q := hPQ hP` is eta-identity in Expr. It is flagged IDENTITY: holdout control g09 and live bmv_witness_requires_locc are false positives under the corpus convention.",
+  "The EXF anywhere-search found no live vacuous theorem beyond mlrandom_implies_incompressible across 23,469 Prop declarations. 8 declarations exhausted their budget, so their verdict is unknown.",
+  "Holdout control g06 did not compile (norm_num not imported) and is excluded. I accidentally deleted the first-run holdout output in a cleanup; regenerated from the saved v1 source, it reproduced the logged first-run numbers exactly (14/24 CF strict, FA g09; 10/12 EXF)."
+ ],
+ "open_questions": [
+  "Disputed labels need a policy call: should C24 (\u27e8g, h.trans rfl\u27e9), Y01/Y02/Y06 (vacuous \u2200x\u2208S antecedent) and g09/bmv_witness_requires_locc (modus ponens) count as conditional form / vacuous? Expr semantics and the 10-26 conventions disagree on them.",
+  "Should definitional restatements (spectralEnergies_no_gap, colorFin_injective_value: identity up to unfolding) go to 'tautological' rather than 'specified'? Neither is done-counted today.",
+  "The 8 budget-exhausted declarations (e.g. SpecialOrthogonalGroup.surj_of_trace_pos, WilsonLatticeSeparation.cyclicDist_triangle) were not judged. Would they need larger budgets or a separate pass?",
+  "tautology-audit's live 'tautology' hit rising_eq_ascPochhammer ('conclusion \u211a restates hypothesis') looks like a parse false positive; not verified here.",
+  "Whether to wire Expr EXF into vacuous_set is moot for counts today (mlrandom has no .sorry-db entry), but needs a decision before any future hit lands on a done-counted theorem."
+ ]
+}

@@ -1,0 +1,256 @@
+{
+ "dimension": "decide-kernel",
+ "summary": "Lean 4.36 RC2 PhysProof has exactly 34 compiler-trust sites, all `native_decide`, all in 4 ItFromBit files. Four independent counts agree: my comment-stripped regex, the build's own Mathlib `linter.style.native` warnings in Lake traces, the environment count of `_native` axioms, and the 34 generated `<decl>._native.native_decide.ax_1_1` axioms. The repo detector reports 37 because it counts 3 backtick name literals. No user-written implemented_by, csimp or extern exists: all 321 implemented_by links are compiler-generated `ctorIdx._impl`, so the s904 bfRunImplFast swap is confirmed gone. 64 theorems in 7 modules actually reach a native axiom, against 81 modules flagged by import closure. 9 of those 64 are done-counted `genuine`. Only 2 sites move to the kernel for free (phase6_output_verified 42 ms, phase6_on_scanResult_verified 14 ms; both drop to the standard 3 axioms). Another ~24 sites are kernel-feasible but cost ~15-50 CPU-min each and need chunking: a monolithic 256-case declaration reached more than 22 GB within 5 minutes. The remaining 8 sites (wideTape x4, fullTape, N1/N2/N8) are infeasible by decide. Those 5 tape sites are what keep 7 of the 9 `genuine` theorems compiler-trusted. The highest-value moves are cheap: an environment-level native-axiom budget guard (1.3 s), a fix for the classifier that would book `decide +native` / `bv_decide` axioms as declared project debt, a detector fix, and doc corrections where the ledger repeats the fuel-vs-steps error it warns about.",
+ "facts": [
+  {
+   "claim": "Comment/string-stripped census: 34 native_decide tactic sites in 4 files (Computation 2, Frames 5, StructureNative 8, StructureScanChecks 19). 0 decide +native / native:=true / bv_decide / ofReduceBool / implemented_by / csimp / @[extern] / unsafe in code. Already 153 `decide +kernel` and 1133 plain `decide` uses.",
+   "command": "python3 -I $P/tools/census.py $W/PhysProof   (P=/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/decide-kernel, W=worktree)",
+   "key_output": "native_decide sites 34 files 4; decide_kernel 153/20 files; all other escape kinds 0 (raw grep had 247 native_decide hits in 51 files, all others prose)",
+   "exit_code": "0",
+   "artifact": "$P/census.txt",
+   "kernel_checked": false
+  },
+  {
+   "claim": "The build's own Mathlib linter.style.native (already ON via weak.linter.mathlibStandardSet in lakefile.toml) recorded exactly 34 warnings across 1,060 Lake .trace logs, in the same 4 files. Reading them takes 0.42 s.",
+   "command": "python3 -I $P/tools/trace_native_census.py $W/.lake/build/lib/lean/PhysProof",
+   "key_output": "{\"traces\": 1060, \"native_lint_warnings\": 34, \"files\": 4}",
+   "exit_code": "0",
+   "artifact": "$P/trace_native_census.txt",
+   "kernel_checked": false
+  },
+  {
+   "claim": "Whole-environment census (import PhysProof). 869,444 constants, 62,475 in PhysProof modules. 34 `_native` axioms (19/8/5/2 by module), all named <decl>._native.native_decide.ax_1_1. 64 theorems in 7 modules reach one; the 3 modules beyond the 4 direct ones are GapCorrectness, GapCorrectnessStructure and Interpretability.FuelBoundedAgreeBF. Lean.ofReduceBool, ofReduceNat and trustCompiler do not exist on 4.36 (env.contains=false). 321 PhysProof implemented_by links, 0 of them other than compiler-generated ctorIdx := getObjTagNat. 119 partial defs. 0 csimp entries touch PhysProof (checked in the ScanChecks import closure).",
+   "command": "$S/heavy.sh python3 -I $P/tools/measure.py $P/lean/env_census.lean ; ... env_census2.lean ; measure.py $P/linter/csimp_check.lean",
+   "key_output": "native axioms 34; PhysProof constants reaching a native axiom: 64 ... in 7 modules; (b) PhysProof implemented_by: 321; NOT ctorIdx._impl: 0; toolchain has Lean.ofReduceBool: false; csimp entries touching PhysProof: 0",
+   "exit_code": "0 (175 s, 7.5 GB RSS)",
+   "artifact": "$P/lean/env_census.lean.out, $P/lean/env_census2.lean.out, $P/reach64.txt",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Per-use native axiom naming on 4.36: native_decide -> d._native.native_decide.ax_1_1; decide +native and (config:={native:=true}) -> d._native.decide.ax_1_1; bv_decide -> d._native.bv_decide.ax_1_5. The axiom's type is literally `decide P = true`.",
+   "command": "measure.py $P/linter/native_linter_mutants.lean ; measure.py $P/linter/core_trust_consts.lean",
+   "key_output": "'m2' depends on axioms: [m2._native.decide.ax_1_1]; 'm3' ... m3._native.bv_decide.ax_1_5]; axiom t._native.native_decide.ax_1_1 : decide (10 * 10 = 100) = true",
+   "exit_code": "0",
+   "artifact": "$P/linter/",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Two sites convert trivially. #kdecide re-proves the EXACT type of the original declaration (ci.type) with decide +kernel or plain decide, and collectAxioms drops the native axiom. phase6_output_verified: kernel 42 ms, plain 58 ms. phase6_on_scanResult_verified: kernel 14 ms, plain 24 ms. Both give [propext, Classical.choice, Quot.sound]. Both docstrings currently say 'kernel-checked computation ... native_decide runs', which is false.",
+   "command": "MEMCAP=6G python3 -I $P/tools/measure.py $P/lean/N6_kernel.lean ; ... S18_kernel.lean",
+   "key_output": "ORIG ... phase6_output_verified._native.native_decide.ax_1_1; RESULT ... mode=kernel ms=42 axioms=[propext, Classical.choice, Quot.sound]; S18 kernel ms=14",
+   "exit_code": "0",
+   "artifact": "$P/lean/N6_kernel.lean.out, $P/lean/S18_kernel.lean.out",
+   "kernel_checked": true
+  },
+  {
+   "claim": "The probe tool can fail. A negated claim (check = false) and a planted semantic mutant (expect [0] where the output is [1]) are REJECTED by both decide +kernel and native_decide. The unmutated case passes under kernel, plain and native.",
+   "command": "measure.py $P/lean/controls.lean",
+   "key_output": "ctl_neg kernel REJECTED; ctl_neg native REJECTED; ctl_mut kernel REJECTED; ctl_mut native REJECTED; ctl_pos kernel/plain STD3",
+   "exit_code": "0",
+   "artifact": "$P/lean/controls.lean.out",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Kernel cost is linear in interpreter steps, about 0.34-0.61 ms per BF step on this loaded machine (load avg 10-15; ~2x noise between runs). Measured steps: C1 2,701,761 and C2 2,704,832 (AXIOM-LEDGER says '\u22485.6 M'); phases14 x256 2,649,544; frame/scanBody x15,872 4,253,200 (ledger says '\u22489.5 M'). The ledger figures are fuel, not steps.",
+   "command": "measure.py $P/lean/scale_C_bitmap.lean ; measure.py $P/lean/step_census.lean",
+   "key_output": "c_n0 71ms, c_n16 801, c_n64 1937, c_n128 4065, c_n255 7139 ms for steps [271,..,1573,5437,10589,20816]; ('C1 zero tail', 2701761) ('frameBody x15872', 4253200)",
+   "exit_code": "0",
+   "artifact": "$P/lean/scale_C_bitmap.lean.out, $P/lean/step_census.lean.out",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Memory, not heartbeats, is the binding limit. Monolithic C1 under decide +kernel (maxHeartbeats 0) reached RSS 12.7 GB + swap 9.7 GB (~22 GB) at ~5 min and was killed by me. A 4-value chunk in one declaration took 35.6 s and 5.5 GB; an 8-value chunk was OOM-killed at a 6 GB no-swap cap. Separate per-value declarations peak at 3.2 GB.",
+   "command": "heavy.sh measure.py C1_kernel_full.lean (killed) + tools/rsswatch.sh ; MEMCAP=6G measure.py sc_C_chunk4.lean / sc_C_chunk8.lean",
+   "key_output": "C1_rss.log: 71s rss=12427MiB swap=9764MiB; c_chunk4 ms=35640 peak 5505 MiB; sc_C_chunk8 exit -9",
+   "exit_code": "-9 (chunk8), 0 (chunk4)",
+   "artifact": "$P/C1_rss.log, $P/lean/sc_C_chunk*.json",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Scaled slices of the larger families. Frame 256-run block: 30.1 s, 5.4 GB (x62 gives ~31 min per F site). scanBody cell10 256-block: 24.3 s, 4.3 GB (~25 min per S01-S04). phases14 n=255: 12.6 s. wideTape single run v=255: 32.4 s, and a 16-run block was OOM-killed at 6 GB (~70 CPU-h per S13-S16). fullTape for ONE byte0 with only 2,000 of 42,003 cells was OOM-killed at 6 GB after 85 s (S17 infeasible).",
+   "command": "measure.py scale_F_frame.lean ; MEMCAP=6G measure.py sc_s_cell10_block / sc_p14_n255 / sc_s_wide_v255 / sc_s_wide_block16 / sc_p14_tape2000_n255",
+   "key_output": "f_block256 ms=30104 STD3 peak 5420; s_cell10_block ms=24257; p14_n255 ms=12593; s_wide_v255 ms=32422; wide_block16 exit -9; p14_tape2000 exit -9",
+   "exit_code": "0 / -9",
+   "artifact": "$P/RESULTS.tsv (per-site table)",
+   "kernel_checked": true
+  },
+  {
+   "claim": "native_decide in the IR interpreter (probe context): 29 of 34 sites take 0.002-13 s. N1, N2 and N8 take 126-135 s. S13-S17 exceed 150 s.",
+   "command": "tools/sweep.sh native 150 3",
+   "key_output": "all_positions_match 128207 ms; allPositions_single1_verified 134558 ms; S13..S17 TIMEOUT 150 s",
+   "exit_code": "0 (29 sites), TIMEOUT (5)",
+   "artifact": "$P/native_table.txt",
+   "kernel_checked": true
+  },
+  {
+   "claim": "decide +kernel obeys maxHeartbeats ('(kernel) deterministic timeout' at 1000). The s787 note 'dies at whnf (500000 heartbeats)' is the plain-decide elaborator message. No parallel speedup inside one file: 4 independent ~6 s kernel theorems took 25.4 s wall for 25.3 s CPU, even with Elab.async true and -j 4.",
+   "command": "measure.py heartbeat_test.lean ; LEANARGS='-j 4' measure.py par_split_async.lean",
+   "key_output": "error: (kernel) deterministic timeout; {wall_s: 25.36, cpu_s: 25.3}",
+   "exit_code": "1 / 0",
+   "artifact": "$P/lean/heartbeat_test.lean.out, $P/lean/par_split_async.lean.json",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Changing the tape representation buys only ~2x. A zipper-tape interpreter (natively equal to bfRunOnInput on all 256 C1 inputs) ran n=255 in 6.2 s under the kernel, against 12.7 s for the closure tape in the same process.",
+   "command": "measure.py zipper_experiment.lean",
+   "key_output": "true; z_n255 ms=6214; c_n255_again ms=12669",
+   "exit_code": "0",
+   "artifact": "$P/lean/zipper_experiment.lean",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Mathlib 9d581dff linter.style.native (linter.style.nativeDecide deprecated since 2026-08-28) catches native_decide, decide +native and native:=true. It flags a hiding macro only at its definition, not at the use site. It MISSES bv_decide, which still mints a native axiom. No false alarms on decide +kernel, plain decide or a `native_decide name literal. set_option ... false in silences it.",
+   "command": "measure.py $P/linter/native_linter_mutants.lean",
+   "key_output": "warnings at lines 9 (m1), 11 (m2), 15 (macro def), 18 (m5); none at 13 (bv_decide), 16, 20, 22, 24, 27",
+   "exit_code": "0",
+   "artifact": "$P/linter/native_linter_mutants.lean.out",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Latent classifier defect. PhysProof.Util.AxiomCooccurrence.isGeneratedNativeAxiom (line 168; same `native_decide` component test in AxiomCarriers.lean 223 and 285) returns false for `_native.decide.ax` and `_native.bv_decide.ax`, so isDeclaredProjectAxiom books them as recorded project debt. There are 0 live instances today.",
+   "command": "measure.py $P/linter/classifier_mutants.lean (open private ... from PhysProof.Util.AxiomCooccurrence)",
+   "key_output": "(`PhysProof.t._native.decide.ax_1_1, false, true), (`PhysProof.t._native.bv_decide.ax_1_5, false, true)",
+   "exit_code": "0",
+   "artifact": "$P/linter/classifier_mutants.lean",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Native-axiom audit as a prototype root guard. Over the whole environment: count+module scan in 1.0-1.3 s; a full statement/reference audit (each axiom typed `decide (owner stmt) = true` and referenced only by its owner) in 45-51 s, with 0 violations live. Planted mutants are all caught: a theorem citing another declaration's native axiom (1 violation), a forged `PhysProof.forged._native.native_decide.ax_1_1 : False` (flagged), and a new native_decide site (count 34 -> 36).",
+   "command": "$S/heavy.sh python3 -I $P/tools/measure.py $P/lean/env_census2.lean",
+   "key_output": "(a) minimal guard: 34 native axioms found in 1289 ms; (c) 34 axioms, 0 violations; after mutants: 36 axioms, 2 violations [... referenced by [phases14_fuel_verified, probe_reuse] ..., forged ... owner missing]",
+   "exit_code": "0 (147 s, 7.6 GB)",
+   "artifact": "$P/lean/env_census2.lean.out",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Repo detector false positive. detect-kernel-trust-extension.py counts `native_decide name literals (Util/AxiomCarriers 223, 285; Util/AxiomCooccurrence 168): it reports 37 sites and 6 direct modules where there are 34 and 4. Adding ` to the NATIVE_DECIDE_PATTERN lookbehind gives 34 sites and 4 direct modules, the self-test still passes, and the planted corpus goes from 2 to 1. The 77 'transitive' modules are unchanged; they are an import over-approximation, since the env census finds only 3 extra modules with native-reaching theorems.",
+   "command": "cd $P/detcopy && python3 -I scripts/detect-kernel-trust-extension.py --root $P/detcopy/PhysProof --json (patched copy) vs original in --root corpus mode; --self-test",
+   "key_output": "orig: sites 37 direct 6 transitive 77; fixed: sites 34 direct 4 transitive 77; SELF-TEST PASSED (both)",
+   "exit_code": "0",
+   "artifact": "$P/ktr-now.json, $P/ktr-fixed.json",
+   "kernel_checked": false
+  },
+  {
+   "claim": "9 .sorry-db entries with status done / proof_kind genuine reach native axioms: gapDetectorBitmap_correct, unary_bitmap_agree, bitmap_correct_{zero,nonzero}_tail, scanBody_stateEq, scanBody_inputBuf_ext, bitmapScanLoop_postState, bitmap_nonzero_tail_eq_canonical, bitmap_nonzero_any_tail. Only the 2 bitmap_correct_* lose native trust via the feasible migration; the other 7 depend on wideTape (S13-S16) and/or fullTape (S17). .genuine-closure-report.json was last generated 2026-09-28.",
+   "command": "python3 cross-ref of $P/reach64.txt vs .sorry-db 'sorrys'; python3 over .genuine-closure-report.json findings",
+   "key_output": "Counter({('done', 'genuine'): 9, ('done', 'stale'): 4}); gapDetectorBitmap_correct native owners 18 infeasible 5",
+   "exit_code": "0",
+   "artifact": "$P/reach64.txt",
+   "kernel_checked": false
+  },
+  {
+   "claim": "A trace-log ratchet counter has to be able to fail. In a copied trace tree, a planted native lint warning raised the count from 34 to 35; a planted non-native warning was ignored.",
+   "command": "cpio copy of .trace tree into $P/tracecopy, inject 2 log entries, run trace_native_census.py (copy deleted after)",
+   "key_output": "native_lint_warnings 35, files 5; planted line found 1",
+   "exit_code": "0",
+   "artifact": "$P/tools/trace_native_census.py",
+   "kernel_checked": false
+  }
+ ],
+ "proposals": [
+  {
+   "id": "DK1",
+   "title": "Convert phase6_output_verified and phase6_on_scanResult_verified to `decide +kernel`, and correct their docstrings",
+   "what": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:970 and GapCorrectnessStructureScanChecks.lean:1008: replace `native_decide` with `decide +kernel`, and remove the false 'kernel-checked computation ... native_decide runs' sentences. Statements are unchanged: the probe re-proved the exact original types.",
+   "honesty_gain": "Removes 2 of 34 compiler-trust axioms and makes 2 docstrings true. It does NOT make any done-counted theorem kernel-pure: gapDetectorBitmap_correct etc. still carry 16+ other native axioms.",
+   "evidence": "42 ms and 14 ms under the kernel (plain decide 58 and 24 ms). collectAxioms gives [propext, Classical.choice, Quot.sound]. The probe tool rejects negated and mutated claims (controls.lean).",
+   "cost": "2 tactic lines + 2 docstrings; under 0.1 s build; ScanChecks and StructureNative rebuild (their remaining native checks dominate that rebuild). The kernel-trust report count drops 37 -> 35 (32 after DK4).",
+   "autonomy_level": "L2: proof-only change, statement unchanged, no taxonomy change. The public escape-site count moves, so flag it to Mischa at landing.",
+   "strength": 5,
+   "risks": "Low. Not verified by a full module rebuild in a reflink copy (~15-25 min because of the other native sites in those files); evidence is exact-type re-proof in a probe."
+  },
+  {
+   "id": "DK2",
+   "title": "Environment-level native-axiom budget guard (authoritative ratchet)",
+   "what": "New Util command (about 60-80 LOC Lean), invoked from PhysProof.lean (env scans belong in the root). It scans env.constants for axioms with a `_native` name component and fails the build if the count exceeds the budget (34, then 32 after DK1) or any lies outside the 4 allowlisted ItFromBit modules. The full audit (type = `decide (owner stmt) = true`; referenced only by its owner) runs as a make target, not every build.",
+   "honesty_gain": "Catches every native evaluation on 4.36, whatever the syntax: native_decide, decide +native, bv_decide, macros from imported libraries, hand-written look-alike axioms, cross-citation of a generated axiom. It does NOT catch compiler bugs (it bounds trust, does not remove it), partial/unsafe defs (119 partial), or a correct-but-misleading statement.",
+   "evidence": "Prototype env_census2.lean: 1.0-1.3 s over 869,444 constants, 0 violations live. Mutants: new site 34 -> 36, forged axiom flagged, reuse flagged. Full audit 45-51 s.",
+   "cost": "About 80 LOC Lean; +1.3 s per root build (root import RSS is already ~7.5 GB); a full audit target of ~50 s.",
+   "autonomy_level": "L2: detector/gate wiring. The budget value mirrors an existing count; changing what counts as allowed is L3.",
+   "strength": 5,
+   "risks": "Name-shape dependence: if a future Lean renames `_native`, the guard must fail closed (assert that the count of the known 34 owners is non-zero)."
+  },
+  {
+   "id": "DK3",
+   "title": "Zero-cost syntax ratchet from the build's own linter.style.native warnings",
+   "what": "scripts/native-lint-ratchet.py (about 40 LOC): count `is not allowed in mathlib` native warnings in .lake/build/lib/lean/PhysProof/**/*.trace and fail if the count exceeds 34 or a file outside the allowlist appears. The linter is already enabled via weak.linter.mathlibStandardSet; no lakefile change is needed.",
+   "honesty_gain": "Fast early signal that names file:line, with no Lean run. It does NOT catch bv_decide (planted bv_decide produced `_native.bv_decide.ax_1_5` without a warning), macro use sites (only the macro definition is flagged), or commands with errors (the linter skips them). DK2 stays authoritative.",
+   "evidence": "34 trace warnings = 34 env axioms = 34 stripped census; 0.42 s. Planted trace warning 34 -> 35; a non-native control is ignored.",
+   "cost": "About 40 LOC Python, 0.4 s, no RAM to speak of.",
+   "autonomy_level": "L2 (tooling/detector).",
+   "strength": 4,
+   "risks": "Traces from a cache or partial build may lag the source; run after `lake build`."
+  },
+  {
+   "id": "DK4",
+   "title": "Fix native-axiom classification in Util/AxiomCooccurrence and AxiomCarriers, and the backtick false positive in detect-kernel-trust-extension.py",
+   "what": "AxiomCooccurrence.lean:168 and AxiomCarriers.lean:223,285: test `\u00b7 == `_native` instead of `\u00b7 == `native_decide`. detect-kernel-trust-extension.py:281: add ` to the lookbehind (`(?<![\\w.'`])`). Also annotate the ofReduceBool/ofReduceNat/trustCompiler patterns as legacy: those constants do not exist on 4.36.",
+   "honesty_gain": "Stops `decide +native` / `bv_decide` axioms from being counted as declared project debt (latent today). Corrects the published escape-site count 37 -> 34 and direct modules 6 -> 4. Does NOT change the 77-module transitive figure (see DK5).",
+   "evidence": "classifier_mutants.lean: _native.decide and _native.bv_decide give generated=false, declared=true. Patched detector: 34 sites, 4 direct, self-test PASSED, planted corpus 2 -> 1.",
+   "cost": "3 Lean tokens + 1 regex char; rebuild of 2 Util modules; regenerate .kernel-trust-report.json.",
+   "autonomy_level": "L2 (detector correctness). The public count changes as a consequence; report it.",
+   "strength": 4,
+   "risks": "None found. Add the two name shapes to the detector self-test."
+  },
+  {
+   "id": "DK5",
+   "title": "Replace the module-import blast radius with the declaration-level env census, and refresh the genuine-closure report",
+   "what": "Have detect-kernel-trust-extension.py (or a new make target) consume an env census (env_census.lean shape, 175 s, 7.5 GB) listing the theorems that reach a `_native` axiom. Regenerate .genuine-closure-report.json (last run 2026-09-28) on RC2.",
+   "honesty_gain": "Moves the trust report from 'transitive-possible' (81 modules) to 'does depend' (64 theorems in 7 modules). Makes visible that 9 done-counted `genuine` theorems sit on compiler trust. Labelling them (e.g. a `compiler-trusted` qualifier) is a taxonomy decision left to Mischa.",
+   "evidence": "env census: 64 theorems / 7 modules versus 4 direct + 77 transitive modules; 9 done/genuine entries cross-referenced in .sorry-db.",
+   "cost": "About 60 LOC Python glue; 3 min / 7.5 GB per run (heavy slot).",
+   "autonomy_level": "L2 for the report; L3 for any change to the honest-count taxonomy or headline numbers.",
+   "strength": 4,
+   "risks": "The census must also cover private names (it does: `_private...` owners resolved)."
+  },
+  {
+   "id": "DK6",
+   "title": "Correct the stale and wrong numbers in docs/AXIOM-LEDGER.md section 3 and the site banners",
+   "what": "Replace '256 runs x 22000 fuel \u2248 5.6 M steps' with the measured 2,701,761 / 2,704,832 steps, and '15 872 runs x 600 fuel \u2248 9.5 M' with 4,253,200. Restate the failure mode: decide +kernel is linear (~0.34-0.61 ms/step) and memory-bound; 'dies at whnf (500000 heartbeats)' is the plain-decide or default-heartbeat message. Update counts: x23 -> 19, x12 -> 8, '42 keep native_decide' -> 34, '~90 remain' (line 452) -> 34.",
+   "honesty_gain": "Removes the fuel-vs-steps conflation that the same section names as the original error. Public prose then matches measurement. No code changes.",
+   "evidence": "step_census.lean, scale probes, RESULTS.tsv.",
+   "cost": "About 15 doc lines.",
+   "autonomy_level": "L2 (documentation of measured facts).",
+   "strength": 4,
+   "risks": "Timings carry ~2x noise from machine load; quote ranges."
+  },
+  {
+   "id": "DK7",
+   "title": "Opt-in kernel-shadow receipt for the 24 kernel-feasible sites (not in the default build)",
+   "what": "A make target that writes scratch files importing each ItFromBit module and re-proves each site's exact type by chunked `decide +kernel`. Chunks: at most 4 byte0 values, or one 256-run block, per declaration, kept under 6 GB each. Plus a ~20 LOC List.all-split glue lemma per family. Sites: C1, C2, F1-F5, N3, N4, N5, N7, S01-S12, S19. Emit a receipt (META/) stating that the kernel reproduced each native result.",
+   "honesty_gain": "Independent kernel evidence that the compiled evaluator returned the right Bools for 24 of the 32 remaining sites. It does NOT change the shipped axiom closure unless the proofs are swapped in-tree. Swapping in-tree would make only C1/C2 (2 of the 9 genuine) kernel-pure, at roughly +12 CPU-h per clean build.",
+   "evidence": "Linear per-step cost; monolith over 22 GB, chunk4 5.5 GB / 35.6 s, chunk8 OOM; per-family extrapolations in RESULTS.tsv. S05-S12, N3 and N7 are estimates by analogy, not measured.",
+   "cost": "Generator about 150 LOC; ~11-14 CPU-h total, ~6-7 h wall on the 2 heavy slots; peak ~5.5 GB per process.",
+   "autonomy_level": "L2 as a hand-run tooling target; L3 if scheduled as CI/cron or swapped into the default build.",
+   "strength": 3,
+   "risks": "Long runs on a shared machine; extrapolations may be off by about 2x."
+  },
+  {
+   "id": "DK8",
+   "title": "Structural replacement for the 8 decide-infeasible sites (research)",
+   "what": "Replace the enumerations in S13-S16 (wideTape), S17 (fullTape) and N1/N2/N8 (7,680-7,936 full-program cases x 2) with symbolic lemmas, e.g. a pointer-range/locality lemma that removes the 1,193-cell and 42,003-cell tape sweeps. Unmeasured hypothesis.",
+   "honesty_gain": "S13-S17 are what keep 7 of the 9 genuine-counted theorems compiler-trusted. Replacing them is the only route to a kernel-pure bitmap detector chain.",
+   "evidence": "Negative results: S13 single run 32.4 s and a 16-run block OOM at 6 GB; S17 one byte0 with 2,000 cells OOM at 6 GB; N1/N2/N8 extrapolate to 16-28 CPU-h each; the zipper tape gives only ~2x.",
+   "cost": "Unknown; proof engineering, likely several hundred LOC.",
+   "autonomy_level": "L2 for new lemmas; L3 if any published statement changes.",
+   "strength": 2,
+   "risks": "May be hard; nothing headline depends on it (it_from_bit uses the unary detector)."
+  }
+ ],
+ "negative_results": [
+  "Monolithic `decide +kernel` of a 256-case native site is memory-infeasible: C1 reached ~22 GB RSS+swap in ~5 min and I killed it. A full F1 run was started and killed before it got a slot, so there is no measured completion for any large site; large-site times are extrapolated from slices.",
+  "No parallel speedup within one file: 4 kernel theorems gave wall 25.4 s for CPU 25.3 s, even with Elab.async true and lean -j 4.",
+  "Changing the tape representation (zipper instead of an Int\u2192UInt8 closure) only halves kernel time (6.2 s vs 12.7 s). Per-step overhead dominates, so representation alone cannot rescue N1/N2/N8 or S13-S17.",
+  "The Mathlib linter is not airtight: bv_decide is never flagged, and macro use sites are not flagged (only the macro's definition is).",
+  "S05-S12, N3 and N7 kernel costs were NOT measured directly; they are estimated by analogy (native-time ratios, step counts).",
+  "I did not rebuild the edited modules in a reflink copy after the 2 trivial conversions (cost ~15-25 min because of the remaining native sites). The evidence is an exact-type re-proof in a probe file.",
+  "The 34 native axioms all sit in non-headline ItFromBit modules. No headline anchor's closure reaches them (consistent with the assert_pure_kernel guards); not re-verified anchor by anchor here.",
+  "Timings were taken under load average 10-15 from other seats; repeat runs of the same goal differed by up to ~1.8x (c_n255 7.1 s vs 12.7 s)."
+ ],
+ "open_questions": [
+  "Should done-counted `genuine` theorems whose closure contains a generated native axiom (9 today) carry a `compiler-trusted` qualifier in the honest-count taxonomy? This is L3, Mischa's call.",
+  "Is ~6-7 h of wall time for a hand-run kernel-shadow receipt worth it, given that it changes no count? Or go straight to structural proofs for S13-S17?",
+  "Would an external checker (nanoda_bin / lean4lean) re-check chunked decide +kernel proofs faster than the elaboration kernel? Not measured.",
+  "Does a full lake build of ScanChecks/StructureNative run native_decide compiled or interpreted? Probe native times came from the interpreter (N1/N2/N8 ~130 s each)."
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "lens": "HONESTY VALUE AND POLICY (adversarial verifier for probe dimension make-test). Evidence is under /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test-verify-value/. Script runs used a private `git clone --shared` of HEAD 8662eb646, now deleted. Lean probes ran against W's .lake.",
+ "verdicts": [
+  {
+   "proposal_id": "MT-R1",
+   "verdict": "CONFIRMED",
+   "reproduced": "Private clone at 8662eb646. `bash tests/emission-compliance-record-guard.sh`: exit 1, 'record-guard: 18 passed, 1 failed'. After `git apply --include=tests/emission-compliance-record-guard.sh candidate-repair-code.diff`: exit 0, '19 passed, 0 failed'. With the s851 mutant (scripts/emission-compliance.py:514 changed to `if False and existing and not force:`): exit 1, '11 passed, 8 failed'. With a fully empty seed (`if [ -f \"$REAL_DB\" ]` replaced by `if false`): exit 0, '19 passed, 0 failed'. The live DB now holds real sessions 998 and 999 (manual_activity=4 each). `git show 9b38a1e28:.emission-compliance.json` contains session 998 and its parent does not. Logs: em-head.log, em-patched.log, em-mutant.log, em-emptyseed.log.",
+   "corrections": "The honesty value is narrow. .emission-compliance.json is process telemetry: the briefing composer and emit tooling read it, and scripts/repo_state.py classifies it as 'report'. It is not a proof-honesty count. Fully detaching the seed from the live DB also passes 19/0, is simpler, and removes the dependency on live data. The 998/999 filter keeps that dependency. Most of the value is unblocking the fail-fast umbrella past step 50.",
+   "residual_risks": "Neither seed variant tests how emission scores are computed, only the keep/replace rule. An empty seed gives up whatever realism the real DB shape adds.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "MT-R2",
+   "verdict": "CONFIRMED",
+   "reproduced": "The Makefile comment above test-dashboard says 'Nothing here needs network ..., a browser, a build or dashboard/dist'. tests/search-index-shards.mjs:17-21 exits 1 when dashboard/dist/index.js is missing. 9ac8003ea added it to test-dashboard. tests/session-continuity-browser.js:61-63 rebuilds first, 'so the test cannot accidentally exercise an older ignored bundle after integration'. The main checkout has dashboard/dist/index.js (18,996,537 B, mtime 19:57).",
+   "corrections": "The value is broader than the proposal states. In any checkout that already has a dist (main has one), the shard test in test-dashboard runs against whatever bundle is there. A stale bundle can therefore pass, which is the exact hazard the browser test's own comment guards against. Moving the test after the rebuild fixes both the fresh-checkout failure and this false-green. The honesty value is indirect (test hygiene), and it is a repair, not a new check.",
+   "residual_risks": "After the move, the test depends on puppeteer and node_modules through the browser step's build. If a later edit removes or reorders that build, the hidden ordering dependency breaks again.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "MT-R3",
+   "verdict": "WEAKENED",
+   "reproduced": "In the clone: `build-unified-validation.py --check` exit 1 ('catalogue is stale') and `build-glossary.py --check` exit 1 ('Stale generated glossary file'). After regenerating (what the dashboard build and make-test step 103 do), both --check commands exit 0. The regenerated catalogue has reviewed=0 and source_audited=9. The regenerated glossary flips entries from 'Source reviewed 2026-10-11 at revision 1b243a5077a9' to 'Source review needs renewal \u00b7 source changed: AGENTS.md' and similar (62-line diff in docs/generated/dashboard-glossary.md). repo_state.classify gives 'source' for all three regenerated files, so verify-checkout would compute source_changed=True. Timing: --check took 70.1 s, and 73.3 s under cProfile, with 66.7 s in scripts/generate-validation-omnibus.py:_namespace_at (3,675 calls), at load average about 20. `python3 tests/test-unified-validation.py -v` at HEAD: 8 of 14 pass (the audit-invalidation, binding and name-collision machinery tests). The 6 that fail pin data state: named rows must be reviewed_bound, counts.reviewed >= 22, every cited source must be current. `git merge-base --is-ancestor a7b848b0b HEAD`: NOT_IN_HEAD. The a7b848b0b message justifies the re-bind by 'verifying 0 theorem-signature or measurement changes'. `grep -rniE 're-?bind' docs PROTOCOLS.md DIRECTIVES.md AGENTS.md`: 0 hits.",
+   "corrections": "(1) Cost is wrong by about 100x: the catalogue --check takes about 70 s here, not 0.7 s. The glossary --check does take about 1 s. (2) Placement decides whether the check can fail. After any dashboard build, including make-test step 103, both --check commands pass trivially, so they must run before any build or compare against `git show HEAD:`. (3) CI already covers part of this: verify-checkout fails with a generic 'Source or HEAD changed' because the three files are classified 'source'. The --check adds an early, local, named failure. (4) The honesty case is stronger than stated: the committed glossary (readable on SourceHut) claims source reviews that its own builder revokes. (5) Split the proposal. R3a: wire both --check commands before any build step (L2). R3b: landing a7b848b0b is an L3 public-count decision already pending with the integrator, and no written rule says what justifies a re-bind after a toolchain bump. R3c: separate test-unified-validation's machinery tests (always required) from its currency pins (reported).",
+   "residual_risks": "--check verifies that generated files match their inputs, not that reviews or re-binds were justified. Once a re-bind lands, the gate goes green regardless of how the re-bind was made. Every edit to a review-bound source (AGENTS.md, COORDINATION.md, reviewed Lean files) makes the shared generated files stale, which means merge churn and conflicts on glossary.js and dashboard-glossary.md between seats, paid by the integrator.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "MT-G1",
+   "verdict": "WEAKENED",
+   "reproduced": "`make -p -n | grep ^INTEGRITY_CHECKS` (51 words) includes honesty-self-test (34), test-bound-widening (35), kernel-trust-gate (46) and rigor-gate-advisory (47), but not rigor-selftest. verify-checkout.py planned_steps already runs `make integrity` plus lean436-trust-scan, lean436-envcheck-regression, test-verify-kernels and test-repository-maintenance. Timed in the clone, the 12 honesty-relevant make-test commands take about 5.3 s in total: test-bound-widening 0.6, honesty-self-test 1.2, rigor-selftest 1.3, phantom-params 0.1, refuted-debt 0.1, signature-registry 0.1, axiom-census-cache 0.4, census-contract 0.2, unified-build-receipts 0.3, validation-axiom-evidence 0.2, unified-validation 0.5 (exit 1), lean436-trust-scan 0.3 (honesty-subset.txt). docs/COORDINATION.md:386-387 already says 'Run the required full wrapper build, honesty detectors and smoke checks before advancing main'. AUTONOMY.md Level 4 lists 'Merge to main without smoke test + build passing'. A recursive grep for `make test` callers found only the Makefile help line.",
+   "corrections": "As an honesty gate, the full umbrella is overpriced: 262 s plus chromium for gains that come mostly from rigor-selftest. The only honesty harness that runs nowhere else is rigor-selftest. Adding it to INTEGRITY_CHECKS (1 line, 1.3 s, L2 detector wiring) puts it in make integrity, CI verify-checkout and the session briefing. Requiring full `make test` at every landing also conflicts with L3 gating. test-unified-validation pins review currency, so every toolchain bump would block all landings until an L3 re-bind is approved, unless the currency pins are split out first (MT-R3c). The L3 label is correct. Its value as a general QA gate is separate from its honesty value.",
+   "residual_risks": "Without some gate the 106 wired tests keep rotting. Browser steps make the gate flaky on hosts without chromium. COORDINATION's 'honesty detectors' names no command, so that ambiguity remains whichever option is chosen.",
+   "revised_strength": 2
+  },
+  {
+   "proposal_id": "MT-G2",
+   "verdict": "WEAKENED",
+   "reproduced": "Kernel probe NativeGuard.lean (the assert_pure_kernel elab copied from PhysProof/Validation/Consistency.lean:727), `lake env lean`: exit 1. The control `by decide` passes. Errors fire on `decide +native`, `decide (config := { native := true })`, `native_decide`, and on the indirect `t_indirect := \u27e8t_plus, trivial\u27e9`. `#print axioms t_plus` gives [t_plus._native.decide.ax_1_1]. scripts/axiom-closure-census.py does not filter generated native axioms ('deliberately NOT filtered out'). genuine-closure-check.py:82 matches '._native.'. kernel-trust-gate is already in INTEGRITY_CHECKS. `grep -rnE 'decide \\+native|native := true|bv_decide' PhysProof`: 0 uses. `python3 scripts/check-glossary-coverage.py --self-test`: 'Ran 45 tests ... OK'. Its self_test() (line 620) runs tests/test_glossary_coverage.py, which is already a make-test step.",
+   "corrections": "The defect class (native evaluation via decide +native) is caught at the kernel and census level for every declaration, including indirect use the source detector cannot see. The detector's decide_native path is an advisory duplicate. Four of the seven listed tests already run in CI (verify-checkout). tests/test_glossary_coverage.py is already run by make test, so the list is wrong there. What remains is local early warning, about 15 s. The more useful RC2 target is the kernel-side classifiers that key on the name `native_decide` (see new_findings).",
+   "residual_risks": "The source detector's site counts and 'possibly-kernel-reducible' advisory are reporting features. Testing them still has hygiene value, but no honest count depends on them.",
+   "revised_strength": 2
+  },
+  {
+   "proposal_id": "MT-G3",
+   "verdict": "REFUTED",
+   "reproduced": "Glossary regeneration at HEAD revokes stale reviews: 'Source reviewed 2026-10-11 ...' becomes 'Source review needs renewal' for entries whose sources changed. Catalogue regeneration takes reviewed from 365 to 0, which matches the live site's 0/365. scripts/repo_state.py classifies .honesty-self-test.json as 'report', a regenerated report that verify-checkout snapshots by design. In a tree with one uncommitted edit, `git diff --exit-code` exits 1. verify-checkout.py already compares before and after hashes of tracked inputs by class (changed_tracked_inputs, source_changed).",
+   "corrections": "The honesty rationale is backwards. The test byproducts are the honest values. The committed copies overstate review currency. Keeping the tree clean would preserve the overstatement, and committing the byproduct would correct it. The right fix is MT-R3a (--check before any build), not hiding the regeneration. (a) conflicts with the repo_state policy that reports may be regenerated. (c) as specified fails on every normal pre-commit run in a dirty dev tree. A hash snapshot of tracked files taken before and after the run, like verify-checkout's, would avoid that.",
+   "residual_risks": "Hygiene still matters: tests should not write 'source'-class files. That is better handled by building into a temp outdir inside session-continuity-browser.js. It is not an honesty gate.",
+   "revised_strength": 1
+  },
+  {
+   "proposal_id": "MT-G4",
+   "verdict": "WEAKENED",
+   "reproduced": "scripts/verify-checkout.py:62-75 run_step already writes, for each step: the command, exit code, log and log sha256, and continues through every step. main() records input sha256 before and after, changed_tracked_inputs and source_changed, and writes a create-only receipt.json.",
+   "corrections": "Not new machinery. Add a make-test suite to verify-checkout's run_step, or split `test:` into sub-targets so `make -k test` keeps going. Either avoids a new 80-LOC script that parses the Makefile. The value is visibility into test runs, not honesty.",
+   "residual_risks": "Fail-fast masking stays until some option is adopted. A receipt alone does not make anyone read it.",
+   "revised_strength": 2
+  },
+  {
+   "proposal_id": "MT-G5",
+   "verdict": "WEAKENED",
+   "reproduced": "The probe's orphan list has at least two false positives. tests/dashboard-mobile-audit.js is wired: Makefile:1383 `mobile-audit: ; @cd tests && node dashboard-mobile-audit.js` (the scanner missed the `cd tests` form). tests/test_glossary_coverage.py is run by `check-glossary-coverage.py --self-test` (45 tests), which is a make-test step. tests/validation-evidence-sandbox.py needs a built checkout and current .validation-axiom-evidence.json. tests/frozen-capstones-controls.py needs --project/--exporter/--replay. Live and browser tests are deliberately kept out of the offline umbrella. No existing test-wiring audit was found in scripts/.",
+   "corrections": "The '35 orphans' baseline is at most 33 and includes integration tests that need arguments. A ratchet pinned to this scanner would start from a wrong allowlist. Its honesty value is meta-hygiene only.",
+   "residual_risks": "The scanner needs a mutant and control of its own: plant an unwired test as a positive, and use a `cd tests && node X` wired test as the control.",
+   "revised_strength": 2
+  }
+ ],
+ "fact_checks": [
+  {
+   "claim": "No lifecycle or CI path runs `make test`",
+   "holds": true,
+   "note": "A recursive grep across scripts, .githooks, .claude/hooks, .build.yml and the Makefile found only the Makefile help line (Makefile:78)."
+  },
+  {
+   "claim": "rigor-selftest runs only inside `make test`",
+   "holds": true,
+   "note": "Not in INTEGRITY_CHECKS (51 words). Only kernel-trust-gate and rigor-gate-advisory run the detectors, not their self-tests."
+  },
+  {
+   "claim": "honesty-self-test is inside make test, and its gain would be new for a landing gate",
+   "holds": false,
+   "note": "honesty-self-test and test-bound-widening are already in INTEGRITY_CHECKS. CI runs them through verify-checkout `make integrity`, and end-session.sh runs honesty-self-test as a blocking step."
+  },
+  {
+   "claim": "build-unified-validation.py --check adds about 0.7 s",
+   "holds": false,
+   "note": "Measured 70.1 s and 73.3 s at load average about 20, with 66.7 s in generate-validation-omnibus.py:_namespace_at. build-glossary --check takes 0.95 s."
+  },
+  {
+   "claim": "No target runs build-unified-validation --check or an equivalent freshness gate",
+   "holds": false,
+   "note": "Nothing runs the catalogue --check, but tests/glossary-generation.mjs:63 runs build-glossary --check, and verify-checkout's source_changed covers both files because repo_state classifies them as 'source'. The glossary check runs in CI after dashboard-build, so it cannot fail there: exit 1 standalone at HEAD, exit 0 after regeneration."
+  },
+  {
+   "claim": "tests/test_glossary_coverage.py is not run by make test",
+   "holds": false,
+   "note": "check-glossary-coverage.py --self-test (a make-test step) discovers and runs it: 45 tests, OK."
+  },
+  {
+   "claim": "Emission guard red since 9b38a1e28 because of a real session 998; patched test catches the s851 mutant",
+   "holds": true,
+   "note": "Reproduced: 18/1 at HEAD, 19/0 patched, 11/8 with the mutant. 9b38a1e28 adds session 998 to the DB."
+  },
+  {
+   "claim": "All 91 trails stale and test-unified-validation red at HEAD",
+   "holds": true,
+   "note": "8 of 14 tests pass. The 6 failures are data-currency pins, not machinery regressions."
+  },
+  {
+   "claim": "Regenerated tracked files are test byproducts that could be committed as false evidence",
+   "holds": false,
+   "note": "Regeneration revokes stale review claims (glossary 'reviewed 2026-10-11' becomes 'needs renewal'; catalogue 365 becomes 0). The committed copies are the overstatement."
+  },
+  {
+   "claim": "decide +native escapes are only caught by tests/lean436-trust-scan.py",
+   "holds": false,
+   "note": "Kernel probe: assert_pure_kernel fires on decide +native, native := true, native_decide and indirect use. The census keeps all generated native axioms."
+  },
+  {
+   "claim": "Gemini re-bind a7b848b0b is already in HEAD",
+   "holds": false,
+   "note": "NOT_IN_HEAD. It is on gemini/rc2-gates-and-envcheck-2026-10-31, and its justification is a signature and measurement diff, with no written re-bind rule."
+  }
+ ],
+ "new_findings": [
+  "RC2 naming gap in the kernel-side classifiers. In Lean 4.36, `decide +native` and `decide (config := {native := true})` create axioms named `<decl>._native.decide.ax_1_1`, while `native_decide` still creates `._native.native_decide.ax_1_1` (probe NativeNames.lean, exit 0). PhysProof/Util/AxiomCooccurrence.lean:168 (isGeneratedNativeAxiom) and PhysProof/Util/AxiomCarriers.lean:223 and 285 test `components.any (\u00b7 == native_decide)`, and scripts/build-progress-observatory.py:581 tests `\"native_decide\" in ax`. A decide +native axiom would therefore be counted as a declared project axiom (debt), or as 'unclassified', instead of as compiler trust. genuine-closure-check.py and build-proof-atlas.py match '._native.' and are unaffected, so the genuine count is safe. The gap is latent: PhysProof uses decide +native 0 times today. Fix: match the `_native` component (about 4 LOC) plus a Lean fixture. L2.",
+  "Nine of the 18 local `assert_pure_kernel` copies call `Lean.throwError` with a plain string literal: Falsifiability, DigitalTest, CPViolationTest, QuantumAlgorithmBenchmarksTest, COVibrationTest, InformationTheoryBenchmarksTest, Consistency, TopQuarkTest, HiggsTest. Their failure message therefore prints a literal '{name}' and '{extra}' (seen in the NativeGuard.lean output). This only affects diagnostics: the guard still fails closed at the right line. Fix: use the `throwError m!` interpolation form.",
+  "Cheapest honesty gain on this dimension: add rigor-selftest to INTEGRITY_CHECKS. That is 1 Makefile line and about 1.3 s, and it runs in make integrity, CI verify-checkout and the session briefing, with no need to gate on all of `make test`. The AUTO-STATE integrity-checks count would move from 49 to 50.",
+  "test-unified-validation mixes machinery invariants (8 tests, passing) with review-currency pins (6 tests, failing). If it is a required gate, every toolchain bump rewards a fast hash re-bind, and no document says what evidence justifies one. a7b848b0b re-bound all 91 trails, citing a signature and measurement diff, within hours of the bump.",
+  "Process disclosure: I accidentally appended one line to W/README.md (a `git diff --exit-code` demonstration meant for the clone) and restored it at once with `git checkout -- README.md`. Verified: blob 9e879de22cf0dc7b74fb30c935d6e27ee1f2b4c7 equals HEAD:README.md and `git status --porcelain` is empty. Nothing else in W was written."
+ ]
+}

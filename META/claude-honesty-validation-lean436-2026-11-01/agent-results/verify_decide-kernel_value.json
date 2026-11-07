@@ -1,0 +1,152 @@
+{
+ "lens": "HONESTY VALUE AND POLICY (adversarial verifier for probe dimension decide-kernel). For each proposal I asked: does the existing machinery already catch this defect class? Can the check fail? Who pays for its false positives? Is the autonomy level right? All verifier artifacts are under /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/decide-kernel-verify-value/ (V below). W = the worktree at 8662eb646.",
+ "verdicts": [
+  {
+   "proposal_id": "DK1",
+   "verdict": "CONFIRMED",
+   "reproduced": "V/lean/dk1_recheck.lean has source-syntax restatements (not the probe's #kdecide macro): `theorem vv_phase6_output : PhysProof.phase6_output_check = true := by decide +kernel`, and the same for phase6_on_scanResult_check. It also has exact-type checks against the shipped theorems and a negated control. Run: `cd W && LAKE_NO_EMIT=1 timeout 300 lake env lean V/lean/dk1_recheck.lean`, exit 1, but only from the planted control. Both vv_ theorems print 'depends on axioms: [propext, Classical.choice, Quot.sound]'. The shipped phase6_output_verified also lists `phase6_output_verified._native.native_decide.ax_1_1`. The control `... = false := by decide +kernel` is rejected ('Tactic decide proved that the proposition ... is false'). Wall time 1.56 s including imports. `git blame` puts the false 'kernel-checked computation ... native_decide runs' sentences in c0c6a3867 (2026-07-29, the construction-tautology bulk disclosure pass). A contradiction scan over all 34 real sites, using escape_sites from the kernel-trust report (V/contra_lint.py), finds exactly these 2.",
+   "corrections": "The cheap conversion was not new information. The existing kernel-trust detector already lists both sites among its 31 'possibly-kernel-reducible' advisories (.kernel-trust-report.json advisories include phase6_output_verified and phase6_on_scanResult_verified), so DK1 acts on a standing advisory. The probe's measurements show the advisory list is right for these 2 of 31 at a cheap threshold. The detector's disclosure classifier rates both sites 'named-only', so it did not notice that the docstring claims the opposite of the truth (see the new findings). phase6_on_scanResult_verified is in the closure of gapDetectorBitmap_correct, so DK1 moves that theorem from 18 to 17 native axioms. The same change should therefore update the already-stale '23 native_decide' prose in FuelBoundedAgreeBF.lean, or better, pin the number (new finding 2). Autonomy: this is two separate one-file proof edits with statements unchanged. AUTONOMY.md calls that L1 ('Refactor within one file'), so the probe's L2 is conservative, which is fine. Count movement from honest proof work is not the s837 'public count' gate.",
+   "residual_risks": "No full module rebuild in a reflink copy. The evidence is an exact-type kernel re-proof in a scratch file, which is what addDecl would check. No headline, done-count or genuine-closure status changes. The honesty gain is two false docstring sentences becoming true, plus two compiler-trust axioms removed.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "DK2",
+   "verdict": "WEAKENED",
+   "reproduced": "(1) Gap check. I copied the source tree to V/ktr-mut (deleted afterwards) and appended to Foundations/ItFromBit/Interpreter.lean a disclosed native_decide theorem and an undisclosed one. Then `cd V/ktr-mut && python3 -I scripts/detect-kernel-trust-extension.py --gate --summary` gave '36 escape sites ... [0 critical]', gate_exit=0. The detector's main() gates only on critical findings (an undisclosed escape in a headline-anchor module) or a missing anchor. So the STRICT kernel-trust-gate in INTEGRITY_CHECKS lets compiler trust grow anywhere outside headline modules: the gap DK2 claims is real. (2) Sibling check. The committed W/.axiom-closure-census.json (from scripts/axiom-closure-census.py, generated 2026-10-26) already lists all 34 `_native` axioms as carriers and 64 native-reaching declarations in 7 modules, the probe's numbers exactly. PhysProof/Util/AxiomCarriers.lean already provides two-sided carrier gates (`assert_axiom_carriers_confined_matching` with a STALE-PATTERN rot guard) whose house convention is to live in PhysProof.lean. (3) Precedence. assert_pure_kernel (14,147 guard lines in 797 files, hand- or batch-written, not regenerated) already fails the build if any guarded declaration gains a native axiom.",
+   "corrections": "The claimed catch list is overstated for the 1.3 s minimal guard. It catches count growth, a site in a new module, and use sites of macro-hidden native_decide. It does NOT catch cross-citation of a generated axiom (count unchanged; only the 50 s full audit sees that, and the existing source scanner already flags explicit `_native` references as kind native_axiom). Hand-written look-alike axioms are caught by the count but are also visible to every source-level `axiom` scanner. bv_decide and decide +native are already caught lexically by detect-kernel-trust-extension.py; tests/lean436-trust-scan.py, 7 tests, OK. Design corrections: (a) Use an exact two-sided pin (`= 34`), not `\u2264 budget`. A one-sided ratchet lets two retired sites quietly regrow after DK1, and the in-tree carrier gates are two-sided by design. (b) Implement it inside AxiomCarriers.lean as a component predicate rather than a new 80-LOC module. (c) Keep the budget out of PhysProof.lean's prose: it is the hottest shared file, and every legitimate disclosed native_decide would then need a root-file edit from any seat. (d) A cheaper complement already reaches the live gap: an exact-count check in the existing kernel-trust-gate (~10 LOC Python). Policy: an immediate build-failing gate conflicts with the standing never-gate-on-a-first-run / three-clean-runs rule (docs/RIGOR-DETECTORS.md:390,422,498,532), unless it is argued explicitly as an exact kernel fact like assert_axiom_retired. The project policy also permits disclosed native_decide; a ratchet makes 'compiler trust may not grow without a recorded bump' a new norm. s837's blanket L2 covers detector wiring, but this should be flagged to Mischa, not slipped in.",
+   "residual_risks": "The value is bounded: no headline is exposed (the assert_pure_kernel anchors already cover them), and the protected modules are bitmap-detector internals that are already disclosed as compiler-trusted-by-design. The guard depends on the `_native` name shape.",
+   "revised_strength": 3
+  },
+  {
+   "proposal_id": "DK3",
+   "verdict": "REFUTED",
+   "reproduced": "`bash -c 'grep -o \"linter.style.native[^\\\"]\\{0,40\\}\" -r --include=*.trace PhysProof | wc -l'` in W/.lake/build/lib/lean gives 34. That confirms the instrument works, but it measures a quantity the tree already counts with a strictly stronger scanner. detect-kernel-trust-extension.py does a comment- and string-stripped source scan covering native_decide, every literal decide +native / native:=true form, bv_decide/bv_check and generated-axiom references (tests/lean436-trust-scan.py: `Ran 7 tests ... OK` against my patched copy). The probe's own linter mutants show the Mathlib linter misses bv_decide and flags macros only at their definition. The source scanner also sees the token inside a macro quote: V/bt_mutants.py shows `(tactic| native_decide)` flagged at its definition.",
+   "corrections": "DK3 adds a third count for one quantity and no new catch. Its blind spots are a superset of the existing scanner's: bv_decide, `set_option linter.style.native false in`, commands that fail to elaborate, and stale or partial traces. The tree already has three disagreeing counters (34/37/38, see new findings); a fourth makes reconciliation worse. If anything is wired, fix and pin the existing scanner (DK4 plus an exact count in kernel-trust-gate).",
+   "residual_risks": "None from not doing it.",
+   "revised_strength": 1
+  },
+  {
+   "proposal_id": "DK4",
+   "verdict": "CONFIRMED",
+   "reproduced": "I copied scripts/detect-kernel-trust-extension.py and _lean_decl_re.py into V/ktr-orig and V/ktr-fixed (PhysProof/ and tests/ symlinked to W). The fixed copy changes only line 281, adding a backtick to the lookbehind. Both are run as `python3 -I scripts/detect-kernel-trust-extension.py --gate --summary` against the live tree. orig: 37 sites, tiers {kernel-pure 977, direct 6, transitive 77}, severity {medium 26, low 2, high 1}, 29 findings. fixed: 34 sites, {979, 4, 77}, {medium 25, low 2}, 27 findings. Both: --self-test 'SELF-TEST PASSED' (exit 0), and tests/lean436-trust-scan.py repointed at the fixed copy gives 7 tests OK. Mutants (V/bt_mutants.py): the fix stops flagging `` `native_decide `` and ``` ``native_decide ``` name literals, but still flags `(tactic| native_decide)`, `(tactic|native_decide)`, `by native_decide` and `first | native_decide | rfl`. The committed report's only HIGH finding (of 29) is carrierCensus at PhysProof/Util/AxiomCarriers.lean:285, a Name literal: a false positive.",
+   "corrections": "The Python half is worth more than the probe said: it removes the kernel-trust report's ONLY high-severity finding, which is a false positive, and corrects the published 6 direct modules to 4. The sibling scripts/compiler-trust-scan.py reports yet another number ('native_decide uses: 38'): the same 3 name literals plus a string literal at Util/AxiomCooccurrence.lean:385, because it strips neither strings nor nested comments. The fix should cover it too. The Lean half's 'honesty gain' is mis-framed. Booking a `_native.decide`/`_native.bv_decide` axiom as declared project debt over-reports it in the co-occurrence and carrier rankings. In a confinement gate it would show up as a NEW carrier and break the build. That is fail-closed noise, not a hidden defect, and has 0 live instances. Testing for a bare `_native` component also widens a name-only exemption. Prefer requiring the axiom's owner prefix to exist in the environment and its type to have the `decide _ = true` shape. Only PhysProof.lean imports the two Util modules, so the rebuild cost is the root only.",
+   "residual_risks": "After the fix the 77-module transitive figure is unchanged; it is an import over-approximation by design (see DK5). The detector still does not treat `macro` commands as attribution boundaries: macro-quote sites are charged to the preceding def (pre-existing, minor).",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "DK5",
+   "verdict": "WEAKENED",
+   "reproduced": "I copied W/scripts/genuine-closure-check.py, W/.sorry-db, W/.axiom-closure-census.json and W/.axiom-stratification.json to V/gcc, then ran `cd V/gcc && python3 -I scripts/genuine-closure-check.py --summary` (exit 0). It reports 'impure by bucket: project-axiom=53, native_decide=9'. The 9 are gapDetectorBitmap_correct, unary_bitmap_agree, bitmap_nonzero_any_tail, bitmap_nonzero_tail_eq_canonical, bitmapScanLoop_postState, scanBody_inputBuf_ext, scanBody_stateEq, bitmap_correct_nonzero_tail and bitmap_correct_zero_tail: identical to the probe's 9. The STALE committed W/.genuine-closure-report.json (generated 2026-09-28) already lists the same 9 under native_decide. The census lists 64 native-reaching declarations by module: ScanChecks 30, StructureNative 9, Structure 8, Computation 6, Frames 6, FuelBoundedAgreeBF 3, GapCorrectness 2. Those are the probe's '64 theorems in 7 modules'.",
+   "corrections": "The core claim, that this 'makes visible that 9 done-counted genuine theorems sit on compiler trust', is already delivered by existing tooling: `make axiom-carriers` and `make genuine-closure-check`, live since s849, with a native_decide bucket. A new env census (175 s, 7.5 GB) would duplicate scripts/axiom-closure-census.py. What remains is small. (a) Have detect-kernel-trust-extension.py read the cached .axiom-closure-census.json, with its freshness check, to downgrade its 4 'transitive-possible' headline modules (Targets.YangMillsMassGap, Holography.BekensteinBousso, Holography.AreaTheorem, Metatheory.CompressionIntelligence). The census shows no native-reaching declaration in any of them. The 77 transitive modules would become 3 consumer modules. About 30 LOC, no new Lean run. (b) Regenerate the committed report, which is just `make genuine-closure-check`. The labelling question is not open in the sense the probe implies: genuine-closure-check.py's docstring already states that `genuine` is a proof-FORM verdict and a downstream axiom is disclosed by #print axioms, not by proof kind. Changing that remains L3.",
+   "residual_risks": "The census is cached and refuses on stale ileans, so a kernel-trust consumer must fail closed on a stale census rather than read old data.",
+   "revised_strength": 2
+  },
+  {
+   "proposal_id": "DK6",
+   "verdict": "CONFIRMED",
+   "reproduced": "Text present in W/docs/AXIOM-LEDGER.md: '**256 runs \u00d7 22000 fuel** \u2248 5.6 M steps' (256\u00d722000 = 5,632,000) and '**15 872 runs \u00d7 600 fuel** \u2248 9.5 M steps' (15,872\u00d7600 = 9,523,200). Both are literally runs \u00d7 fuel, in the section whose own lesson is 'Fuel is an upper bound, not a step count'. Also present: line 309 'Every one of the 42', line 452 '~90 `native_decide` sites remain', and table rows \u00d712/\u00d723. My comment- and string-stripped count (V/strip_count.py) gives 2/5/8/19 = 34 in the 4 files and 0 elsewhere. The site banners are stale too: StructureNative 'All 12 sites' and '~47 native_decide verification proofs' (live 8); ScanChecks 'All 23 sites' and '25 native_decide checks' (live 19). The bitmap_correct_zero_tail and bitmap_correct_nonzero_tail docstrings (GapCorrectnessComputation.lean ~1248 and ~1268) repeat 'about 5.6 million interpreter steps'. I did not re-measure the probe's 2.70 M / 4.25 M step counts (numbers, not value).",
+   "corrections": "Section 3 is a dated s787 measurement record. Strike through and annotate with a dated correction, per the house rule of marking superseded rather than overwriting; do not replace the historical table. Line 452 is present-tense and wrong (even at s787 the remainder was 42), so fix it outright. Widen the scope to the 2 bitmap_correct docstrings and the 4 module banners. Also add the FuelBoundedAgreeBF.lean trust-grade prose: '23 native_decide axioms: 2/4/17' at lines 228, 522, 537, 549 and 772, also embedded in Papers/stochastic-superoptimization/claim-audit.json. That prose is kernel-false today: 18 = 2/1/15 (new finding 1). Autonomy: doc wording is L1/L2, but these lines carry public counts, which s837 gates by its letter. Notify Mischa when landing. The corrections all lower the stated trust debt, i.e. the published prose overstates it. Doc edits alone will drift again; pairing them with a build-checked count pin (new finding 2) makes the fix durable.",
+   "residual_risks": "The probe's '(kernel) deterministic timeout vs whnf' reinterpretation of s787's failure message is inference about what s787 actually ran. State it as such.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "DK7",
+   "verdict": "WEAKENED",
+   "reproduced": "Not re-run, by design. The value check is by reading. The 24 target sites serve the bitmap detector only. Its consumers (gapDetectorBitmap_meets_gapOracle, it_from_bit_bitmap_on_finset, it_from_bit_via_meets_bitmap in FuelBoundedAgreeBF.lean) are already disclosed 'compiler-trusted-by-design' and guarded only with assert_no_sorry. Papers/stochastic-superoptimization/index.html says no native_decide supports its guarded results. The historical failure mode that made native results describe a different function (implemented_by bfRunImplFast) is gone and gated by csimp-gate. .compiler-trust-registry.json has `known: []` with the two entries retired s904. Separately, my own full-environment probe (V/lean/sibling_carriers.lean) waited 900 s for a heavy slot and timed out without running (exit=124 wall=900). The two slots are a binding shared constraint on this machine right now.",
+   "corrections": "The value is insurance against a Lean compiler/runtime bug flipping a Bool in non-headline checks. It changes no closure, count or reader-facing claim. A new 'kernel-shadowed' status word surfaced in counts would be taxonomy, i.e. L3. The receipt goes stale on every toolchain bump. The receipt is also only as strong as the chunk-to-whole glue lemmas: those must be kernel-checked too, or it certifies chunks rather than the original propositions. Ten of the 24 site costs (S05\u2013S12, N3, N7) are unmeasured analogies. 6\u20137 h of both heavy slots is a real coordination cost to the other seats. Run it only if Mischa wants the receipt, not as a default.",
+   "residual_risks": "About 2\u00d7 extrapolation error, as the probe states. The in-tree swap (+12 CPU-h per clean build) is plainly not viable.",
+   "revised_strength": 2
+  },
+  {
+   "proposal_id": "DK8",
+   "verdict": "CONFIRMED",
+   "reproduced": "V/lean/bitmap_axioms.lean imports FuelBoundedAgreeBF and runs collectAxioms through a small #nativeCount command. Run: `cd W && LAKE_NO_EMIT=1 timeout 300 lake env lean V/lean/bitmap_axioms.lean`, exit 0. It prints 'PhysProof.gapDetectorBitmap_correct: total axioms 21, native 18, by module [(\u2026GapCorrectnessComputation, 2), (\u2026GapCorrectnessStructureNative, 1), (\u2026GapCorrectnessStructureScanChecks, 15)]'. it_from_bit_via_meets_bitmap gives the same. The census list shows 12 of those 18 are scanBody_{full,tape,wideTape}Check_{00..11}. So the tape-sweep families the probe calls decide-infeasible dominate the closure, consistent with the claim that structural lemmas are the only route to a kernel-pure bitmap chain.",
+   "corrections": "Correctly labelled as research and unmeasured. Nothing published or headline depends on it: it_from_bit uses the unary detector, and the bitmap consumers are disclosed. So the honesty value is completeness rather than repair. Any change to the published bitmap statements is L3.",
+   "residual_risks": "Unknown cost. It may not terminate in reasonable effort.",
+   "revised_strength": 2
+  }
+ ],
+ "fact_checks": [
+  {
+   "claim": "34 native_decide tactic sites, all in 4 ItFromBit files (2/5/8/19)",
+   "holds": true,
+   "note": "V/strip_count.py (independent comment/string stripper) over all PhysProof/**/*.lean: total 34, zero outside the 4 files. The Lake traces contain 34 'linter.style.native' strings. The census has 34 `_native` carriers."
+  },
+  {
+   "claim": "64 declarations in 7 modules reach a native axiom; 9 done/genuine among them",
+   "holds": true,
+   "note": "Already present in the committed .axiom-closure-census.json (2026-10-26) and in genuine-closure-check output (native_decide=9). This is existing tooling, not a new instrument."
+  },
+  {
+   "claim": "phase6_output_verified and phase6_on_scanResult_verified convert to decide +kernel with only the standard 3 axioms",
+   "holds": true,
+   "note": "V/lean/dk1_recheck.lean: both give [propext, Classical.choice, Quot.sound]; negated control rejected; 1.56 s wall."
+  },
+  {
+   "claim": "Both docstrings falsely say 'kernel-checked computation' while native_decide runs",
+   "holds": true,
+   "note": "Introduced by c0c6a3867 (2026-07-29). The kernel-trust classifier rates both 'named-only'. They are the only 2 of the 34 sites with this contradiction (V/contra_lint.py)."
+  },
+  {
+   "claim": "detect-kernel-trust-extension.py reports 37 sites and 6 direct modules because of 3 backtick Name literals; fixed lookbehind gives 34 and 4, self-test passes",
+   "holds": true,
+   "note": "Reproduced in V/ktr-orig vs V/ktr-fixed. The fix also removes the report's only HIGH finding (AxiomCarriers.lean:285, a false positive). The lean436 unit tests (7) pass."
+  },
+  {
+   "claim": "The existing kernel-trust-gate would not catch a new native_decide outside headline modules",
+   "holds": true,
+   "note": "Not stated by the probe; verified here. A planted disclosed site and a planted undisclosed site in Interpreter.lean (copy) both pass: gate_exit=0, '[0 critical]'."
+  },
+  {
+   "claim": "9 genuine-counted theorems on compiler trust is newly made visible by DK5",
+   "holds": false,
+   "note": "The committed .genuine-closure-report.json from 2026-09-28 already lists the same 9 under impure_by_bucket native_decide."
+  },
+  {
+   "claim": "DK2's minimal 1.3 s guard catches cross-citation of a generated axiom",
+   "holds": false,
+   "note": "Count-only: cross-citation leaves the count unchanged. Only the 45\u201351 s full audit catches it, and the source scanner already flags explicit `_native` references."
+  },
+  {
+   "claim": "The isGeneratedNativeAxiom misclassification hides compiler trust",
+   "holds": false,
+   "note": "It books `_native.decide/bv_decide` as DECLARED project debt, the conservative (over-reporting) direction. A confinement gate would fail on it, not pass. 0 live instances."
+  },
+  {
+   "claim": "Mathlib linter traces add detection beyond the existing source scanner",
+   "holds": false,
+   "note": "The source scanner already covers bv_decide and decide +native (which the linter misses) and sees macro-definition tokens. DK3 refuted."
+  },
+  {
+   "claim": "gapDetectorBitmap_correct carries 23 native_decide axioms (2/4/17), as FuelBoundedAgreeBF.lean docstrings and the stochastic-superoptimization claim-audit.json state",
+   "holds": false,
+   "note": "Kernel collectAxioms on RC2: 18 = 2 Computation / 1 StructureNative / 15 ScanChecks (V/lean/bitmap_axioms.lean). The 2026-10-26 census agrees. The paper prose (paper.md/index.html) does not repeat the 23; it appears in Lean docstrings and the generated audit JSON."
+  },
+  {
+   "claim": "AXIOM-LEDGER '\u22485.6 M steps' and '\u22489.5 M steps' are fuel products",
+   "holds": true,
+   "note": "256\u00d722000 = 5,632,000; 15,872\u00d7600 = 9,523,200. The bitmap_correct_* docstrings repeat '5.6 million interpreter steps'. The actual step counts (2.70 M / 4.25 M) are the probe's measurement and were not re-run here."
+  },
+  {
+   "claim": "compiler-trust-scan.py agrees with the other counters",
+   "holds": false,
+   "note": "It reports 'native_decide uses: 38' = 34 + 3 Name literals + 1 string literal (AxiomCooccurrence.lean:385). It strips neither strings nor nested comments."
+  },
+  {
+   "claim": "An existing in-Lean command (#axiom_carriers_matching) can answer DK2's carrier question",
+   "holds": true,
+   "note": "Code-level only. AxiomCarriers.lean defines it, and its dot-suffix matcher would match the current 34 via 'native_decide.ax_1_1', but not `_native.decide.*` or `ax_1_2`. My full-environment run of it timed out waiting for a heavy slot (exit=124, wall=900 s, Lean never started), so its runtime is unmeasured."
+  }
+ ],
+ "new_findings": [
+  "NF1 (stale public trust-grade count). PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean says gapDetectorBitmap_correct carries '23 native_decide axioms (2/4/17)' at lines 228, 522, 537, 549 and 772. The text is copied into Papers/stochastic-superoptimization/claim-audit.json. Kernel collectAxioms on RC2 gives 18 (2/1/15): V/lean/bitmap_axioms.lean, exit 0. The error overstates trust debt (conservative direction), but no gate checks it. DK1 would move it to 17.",
+  "NF2 (proposal: build-checked count pin). An `assert_native_axiom_count <decl> = N` command, about 20 LOC in Util/AssertNotAxiom.lean or AssertPureKernel.lean, placed beside each prose trust-grade claim. Prototype V/lean/native_count_pin.lean: the live value 18 passes, the stale 23 fails with \"assert_native_axiom_count failed: 'PhysProof.gapDetectorBitmap_correct' has 18 generated native axiom(s), pinned 23\" (exit 1), and the pure control gapDetectorBitmap_meets_gapOracle_of_le = 0 passes. Cost about 3 s per module check. It does not read prose: someone must add the pin next to each claim. A docstring lint requiring a pin for any 'N native_decide' phrase would close that gap. L2 (guard), strength 4.",
+  "NF3 (proposal: contradictory-disclosure tier in detect-kernel-trust-extension). Flag a native escape whose own docstring asserts 'kernel-checked', 'kernel-verified', 'pure kernel' or 'axiom-free' without a preceding negation. Prototype V/contra_lint.py: live 2 of 34 sites (both DK1 sites, both true positives). A planted positive in a GapCorrectnessFrames copy is caught (2\u21923). The negated control 'This is not kernel-checked: ...' is not flagged (stays 2). About 25 LOC plus fixtures. It becomes a zero-hit ratchet once DK1 lands. Strength 3.",
+  "NF4 (proposal: exact pin in the existing gate). The strict kernel-trust-gate fails only on critical findings: an undisclosed escape in a headline-anchor module. Planted disclosed and undisclosed native_decide sites in a non-headline module pass with gate_exit=0. A two-sided exact site count, or per-file counts held in .compiler-trust-registry.json style entries with reasons, in detect-kernel-trust-extension.py --gate closes the live gap for about 10 LOC of Python with no Lean cost. Complement to DK2.",
+  "NF5 (instrument disagreement). Three counters give three numbers for one quantity: env axioms 34, detect-kernel-trust-extension 37 (Name literals), compiler-trust-scan 38 (Name literals plus a string literal at Util/AxiomCooccurrence.lean:385; non-nested comment regex, no string stripping). The published openai-math.json dashboard data quotes '38 native_decide uses'. Make the env count authoritative and fix or retire the native count in compiler-trust-scan.",
+  "NF6 (minor fail-silent). genuine-closure-check.py exits 0 printing '565 ... 0 pure-kernel, 62 carry a non-kernel axiom, 503 unresolved' when the gitignored .axiom-closure-pure.json is absent, which is the case in every fresh worker worktree. There is no warning: the mtime warning fires only when the file exists. The native bucket (9) is still correct, and `make genuine-closure-check` self-heals because it runs the census first. A missing sibling should exit 2.",
+  "NF7 (policy). Both DK2 and DK3 propose immediate gating. The standing never-gate-on-a-first-run / three-clean-runs rule (docs/RIGOR-DETECTORS.md:390,422,498,532) applies unless the guard is argued explicitly as an exact kernel fact like assert_axiom_retired. A budget ratchet also introduces a new norm, that compiler trust may not grow silently, on top of the existing disclose-don't-eliminate policy. Under s837 that is detector wiring (L2), but it should be named to Mischa.",
+  "NF8 (detector attribution, minor, pre-existing). detect-kernel-trust-extension does not treat `macro` commands as attribution boundaries: a native_decide inside `macro ... => `(tactic| native_decide)` is charged to the preceding def (V/bt_mutants.py: both macro-quote sites attributed to isGen2).",
+  "Dead end: the full-environment run of the existing #axiom_carriers_matching command (V/lean/sibling_carriers.lean) waited the whole 900 s timeout on the two-slot heavy semaphore (load average about 21) and never started Lean (exit=124). Its runtime as a root guard is unmeasured. The sibling claim rests on reading the code and on the committed census JSON."
+ ]
+}

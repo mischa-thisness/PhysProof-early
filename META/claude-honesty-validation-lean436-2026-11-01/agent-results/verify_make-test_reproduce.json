@@ -1,0 +1,180 @@
+{
+ "lens": "REPRODUCE (adversarial re-run of probe \"make-test\" at HEAD 8662eb646; independent shared clone in /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test-verify-reproduce/, node_modules symlinked from main, LAKE_NO_EMIT=1, PHYSPROOF_* unset; clone and sparse sandbox deleted afterwards, logs kept, 2.4 MB)",
+ "verdicts": [
+  {
+   "proposal_id": "MT-R1",
+   "verdict": "CONFIRMED",
+   "reproduced": "In a fresh clone: `bash tests/emission-compliance-record-guard.sh` gave exit 1, 'FAIL written', 'record-guard: 18 passed, 1 failed'. The seed .emission-compliance.json has session 998 with manual_activity=4. First-parent 81127bc97 has no 998 record and the next commit, 9b38a1e28, has [(998,4)]. All 279 first-parent commits from 9b38a1e28 to HEAD carry a 998 record with activity >0, so the failure has been continuous ever since. Fixture added in a1ff01f69 (2026-09-10). Applied the probe's candidate diff (tests/ only): control exit 0, 19 passed / 0 failed. Planted mutant `if False and existing and not force` at scripts/emission-compliance.py:514: exit 1, 11 passed / 8 failed. sha1 of the real DB unchanged.",
+   "corrections": "The seed also holds a real session 999 record (manual_activity=4, added by a455f6ae4). It is harmless today because Step 1 writes 13 events and 13 > 4. A real 999 with 13 or more events would break Step 1 as well, so the patch is right to drop both 998 and 999.",
+   "residual_risks": "The fix only guards the keep/replace rule. It does not check score correctness. Pinning to synthetic session numbers that cannot occur (e.g. 900001+) is more durable than dropping rows.",
+   "revised_strength": 5
+  },
+  {
+   "proposal_id": "MT-R2",
+   "verdict": "CONFIRMED",
+   "reproduced": "`git show 9ac8003ea -- Makefile` adds `@node tests/search-index-shards.mjs` and `search-index-upload.py` to test-dashboard (2026-10-31 16:03). The test's lines 3-4 and 18-20 exit 1 when dashboard/dist/index.js is missing. The Makefile comment above test-dashboard says no build and no dist are needed, and docs/DASHBOARD-GUIDE.md:366 says 'no build, browser or network'. In my fresh clone, step 046 failed (exit 1, 0.0 s, 'dashboard/dist/index.js missing'), and 047 search-index-upload.py passed without dist. With the line moved after session-continuity-browser.js and dist deleted first, the umbrella log shows 'PASS: sharded search index'.",
+   "corrections": "None.",
+   "residual_risks": "The fix leaves a hidden ordering dependency on session-continuity-browser.js (puppeteer) having run esbuild. An explicit build step is cleaner but regenerates tracked generated files (see MT-G3).",
+   "revised_strength": 5
+  },
+  {
+   "proposal_id": "MT-R3",
+   "verdict": "WEAKENED",
+   "reproduced": "At HEAD: an independent hashlib recount gives trails 91 / stale 91 (91 lake-manifest.json, 91 lean-toolchain, plus 9 distinct PhysProof sources). test-unified-validation.py: FAILED (failures=17). `build-unified-validation.py --check` exits 1 with 'catalogue is stale'. Committed counts are reviewed=365 and source_audited=10; the step-103 regeneration gives 0 and 9. `build-glossary.py --check` exits 1 'Stale generated glossary file: dashboard/src/html/glossary.js' (1.6 s). git grep finds no caller of either --check. With a7b848b0b's three data files on HEAD (full clone): the test gives 'Ran 14 tests OK' (exit 0) and trails stale 0/91, BUT `--check` still exits 1. My diff of build() against the committed file: only source_fingerprint differs (committed fa10b130\u2026 vs regenerated f3e84be7\u2026), and 0 of 364 rows differ. Timing: `time build-unified-validation.py --check` = 82.5 s real / 74 s user. cProfile: 51.7 s in generate-validation-omnibus.py:_namespace_at (3675 calls).",
+   "corrections": "(1) Cost: --check takes about 72-83 s of CPU, not about 0.7 s. (2) Landing a7b848b0b's data alone does not make --check green. Its committed catalogue's source_fingerprint was computed on its own tree, which includes e1888449d. The integrator must regenerate dashboard/src/data/unified-validation.json after the merge, or land e1888449d with it; otherwise the proposed --check gate is red on arrival. (3) --check is a byte-for-byte comparison of the whole output, including source_fingerprint and verification.local_build. It therefore goes red on any change to the fingerprinted inputs, not only when review counts are stale. The data repair itself (test green, 0/91 stale) is confirmed.",
+   "residual_risks": "The re-bind is manual and only as good as the review behind it. Every toolchain bump will turn this red until someone re-binds. Adding the 75 s --check to `make test` lengthens the umbrella by about 20%.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "MT-G1",
+   "verdict": "CONFIRMED",
+   "reproduced": "`git grep` for make-test invocations in scripts, Makefile, .githooks, .claude and .build.yml finds only the Makefile:78 help text and the end-session.sh:475 comment. .build.yml runs only verify-checkout.py, whose planned_steps do not include `make test`, and installs chromium with PUPPETEER_EXECUTABLE_PATH set. Full umbrella with R1+R2+R3 applied and no dashboard/dist at start: 'Test umbrella green', exit=0, wall=373.1s, max_child_rss=598MB, user=209s, sys=99s (log make-test-fixed.log). An earlier identical attempt failed inside dashboard-freshness-check with 32x 'OSError: [Errno 28] No space left on device', because the shared 32 GB /tmp tmpfs was full (df 100%; about 25 GB belonged to other sessions). Log: make-test-fixed-ENOSPC.log.",
+   "corrections": "Expect about 4.5-6.5 min wall time depending on load (262 s in the probe's run, 373 s in mine) and 0.55-0.6 GB peak child RSS. The run also needs several GB free in /tmp: dashboard-freshness-check fixtures fail closed with ENOSPC when it is full, which is a fifth environment-only failure class.",
+   "residual_risks": "Flaky on hosts without chromium or with a small or full /tmp. Must wait for R1-R3 (and the catalogue regeneration noted under R3). L3 policy decision.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "MT-G2",
+   "verdict": "WEAKENED",
+   "reproduced": "kt-never mutant (`return []` as the first line of decide_native_sites): `detect-kernel-trust-extension.py --self-test` stays at exit 0 'SELF-TEST PASSED', `make rigor-selftest` stays at exit 0 'All 12 rigor detectors pass', and `tests/lean436-trust-scan.py` goes to exit 1 with 9 FAIL subtests (e.g. form='decide (native := true)'). Controls: trust-scan 7 OK, self-test exit 0. audit-selftest-coverage (--json to scratch): 477 unrun lines; detect-kernel-trust-extension 58%, decide_native_sites(16). The candidate tests run standalone in the clone, with no tracked-file writes: lean436-envcheck-regression 18 OK 12.1 s; lean436-trust-scan 7 OK 0.1 s; test-verify-kernels 33 OK; test-repository-maintenance 17 OK; test-docs-transcript-classification 8 OK 6.7 s; test_glossary_publication 16 OK 1.8 s; test-stoke-superopt 8 OK; test_glossary_coverage 45 OK.",
+   "corrections": "tests/test_glossary_coverage.py is already run by `make test`: step 012, `check-glossary-coverage.py --self-test`, calls unittest discover with pattern='test_glossary_coverage.py' (scripts/check-glossary-coverage.py:622), and its log shows 'Ran 45 tests OK'. Drop it from the list. Six new lines are needed, not seven. Runtime is about 22 s here, not 15 s. The kernel-trust detector's own --self-test, not only the make target, is blind to the mutant, so the fixture addition is the more important half.",
+   "residual_risks": "lean436-envcheck-regression depends on the bundled RC2 toolchain, so it can fail for environment reasons only on other hosts. Native escapes through macros or library lemmas stay invisible to the source scanner.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "MT-G3",
+   "verdict": "CONFIRMED",
+   "reproduced": "My step runner recorded git status before and after each of the 106 steps. Step 001 (honesty-self-test) DIRTIED ' M .honesty-self-test.json'. Step 103 (session-continuity-browser.js, 91.5 s) DIRTIED unified-validation.json, glossary.js and docs/generated/dashboard-glossary.md. No other step wrote a tracked file. The repaired full umbrella left the same four files modified (unified-validation.json differing only in source_fingerprint). REPORT_PATH is hard-coded at scripts/test-honesty-detectors.py:36. verify-checkout.py:165 refuses a dirty start ('Checkout was not clean at start').",
+   "corrections": "None. Note that the symlinked node_modules show as untracked ('??'), because `node_modules/` in .gitignore does not match a symlink. A `git diff --exit-code` gate is unaffected, but a porcelain-based gate would trip on them.",
+   "residual_risks": "end-session.sh and the dashboard read .honesty-self-test.json from the repo path, so the default must stay for lifecycle runs. The diff gate would be red until the committed generated files are regenerated.",
+   "revised_strength": 3
+  },
+  {
+   "proposal_id": "MT-G4",
+   "verdict": "CONFIRMED",
+   "reproduced": "Independent runner (runsteps.py, my own recipe parser) counts STEPCOUNT 106. Fresh clone: non-zero only at 046 search-index-shards, 050 emission guard and 071 test-unified-validation. TOTAL 106, nonzero 3, sum of step times 374.6 s. Probe's unfixed umbrella log: 'make[1]: *** [Makefile:649: test-dashboard] Error 1 / make: *** [Makefile:558: test] Error 2'.",
+   "corrections": "Off by one: the umbrella stops at 0-based index 46 (the 47th step), and 59 steps are hidden. After test-unified-validation (index 71), 34 steps remain hidden, not 35.",
+   "residual_risks": "Parsing the recipe is brittle. Use an explicit step list or `make -n`.",
+   "revised_strength": 3
+  },
+  {
+   "proposal_id": "MT-G5",
+   "verdict": "WEAKENED",
+   "reproduced": "My orphans.py over tracked tests/*.{py,sh,mjs,js} plus scripts/tests/*: 138 candidates; 91 referenced directly in the umbrella recipes (test, test-dashboard, rigor-selftest, docs-gate-selftest, honesty-self-test, test-bound-widening); 8 only in other Makefile targets; 5 only in verify-checkout; 34 with no reference. Of those 34, test_glossary_coverage.py actually runs transitively in `make test`. Ran the two 'honesty-relevant orphans': frozen-capstones-controls.py exit 2 (argparse requires --project/--exporter/--replay); validation-evidence-sandbox.py exit 1 'ModuleNotFoundError: No module named _input_fingerprint'. With PYTHONPATH=scripts, it then fails asserting the matrix producer exit (it needs a built checkout).",
+   "corrections": "Counts are 92 in the umbrella (91 direct + 1 transitive), 8 in other targets, 5 in verify-checkout only and 33 in none. dashboard-mobile-audit.js is in the `mobile-audit` target; the probe listed it as an orphan even though its own line said 'referenced by: Makefile'. frozen-capstones-controls.py is a parameterised harness and cannot be wired as a plain test. validation-evidence-sandbox.py is silently broken when run standalone: it puts only scripts/dashboard-freshness on sys.path, while sandbox.py imports _input_fingerprint from scripts/ (since e3591bb7d, 2026-10-11 at the latest). That broken test supports the ratchet's rationale more strongly than the probe's evidence did.",
+   "residual_risks": "The allowlist can grow silently unless it is pinned. Name matching misses transitive runners such as unittest discover.",
+   "revised_strength": 3
+  }
+ ],
+ "fact_checks": [
+  {
+   "claim": "106 steps; 3 non-zero on a fresh first pass (search-index-shards, emission guard, test-unified-validation)",
+   "holds": true,
+   "note": "My own runner on a shared clone gave STEPCOUNT 106 and non-zero at 046, 050 and 071, total 374.6 s. Results: /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test-verify-reproduce/run1/results.json"
+  },
+  {
+   "claim": "Fresh-state umbrella stops at search-index-shards (Makefile:649, exit 2)",
+   "holds": true,
+   "note": "Step 046 exits 1 with no dist. The probe log shows make[1] Makefile:649 Error 1 and make Error 2. It is the 47th step (0-based index 46)."
+  },
+  {
+   "claim": "search-index-shards wired into test-dashboard by 9ac8003ea; target comment promises no dist",
+   "holds": true,
+   "note": "Confirmed by git show, the test header and DASHBOARD-GUIDE.md:366."
+  },
+  {
+   "claim": "Emission guard FIRST BAD 9b38a1e28 / LAST GOOD 81127bc97 (seed holds a real session 998)",
+   "holds": true,
+   "note": "Adjacent first-parent commits (rev-list positions 279 and 280). All 279 first-parent commits since then carry a 998 record. A real 999 record (manual 4, a455f6ae4) also exists."
+  },
+  {
+   "claim": "Hermetic seed: control 19/0, s851 mutant 11 pass / 8 fail",
+   "holds": true,
+   "note": "Reproduced exactly; the real DB checksum is unchanged."
+  },
+  {
+   "claim": "All 91 trails stale at HEAD (91 manifest, 91 toolchain, 9 sources)",
+   "holds": true,
+   "note": "Independent hashlib recount."
+  },
+  {
+   "claim": "test-unified-validation red since 0d85cbe06; last good 5f0207364",
+   "holds": true,
+   "note": "Re-ran both endpoints: 5f0207364 OK, 0d85cbe06 FAILED (failures=5). Spot checks at 36f067ad6 (18), 1c4745da0 (15) and 568b87c52 (15) match the probe. 52e2b9550 and da023ddb1, which the probe did not sample, are also red, with 0/91 stale trails and 13 'reviewed_bound' != 'unreviewed' failures."
+  },
+  {
+   "claim": "Copying a7b848b0b's 3 data files onto HEAD gives 0 stale trails and a green test",
+   "holds": true,
+   "note": "Needs META/*.md present: in a META-less sparse sandbox, 1 trail stayed stale because it binds META/hydrogen-*/research*.md."
+  },
+  {
+   "claim": "(implied by MT-R3) the re-bind data plus --check would be green",
+   "holds": false,
+   "note": "On HEAD with the re-bind data, --check exits 1. Only source_fingerprint differs (fa10b130 vs f3e84be7), so the catalogue must be regenerated after landing."
+  },
+  {
+   "claim": "--check adds about 0.7 s",
+   "holds": false,
+   "note": "82.5 s real / 74 s user; 51.7 s of it in generate-validation-omnibus._namespace_at."
+  },
+  {
+   "claim": "Committed catalogue reviewed=365/source_audited=10; regenerated gives 0/9",
+   "holds": true,
+   "note": "git show HEAD counts plus the step-103 regeneration."
+  },
+  {
+   "claim": "build-glossary.py --check fails at HEAD",
+   "holds": true,
+   "note": "Exit 1 'Stale generated glossary file: dashboard/src/html/glossary.js', 1.6 s."
+  },
+  {
+   "claim": "Full make test green with the three repairs",
+   "holds": true,
+   "note": "exit=0 wall=373.1s max_child_rss=598MB. The first attempt failed only because /tmp was full (ENOSPC)."
+  },
+  {
+   "claim": "make test dirties .honesty-self-test.json (step 001) and 3 generated files (step 103)",
+   "holds": true,
+   "note": "These are the only tracked-file writers among the 106 steps."
+  },
+  {
+   "claim": "honesty-self-test 10/10 and rigor-selftest 12/12 pass",
+   "holds": true,
+   "note": "Both exit 0 in the sandbox."
+  },
+  {
+   "claim": "kt-never mutant: rigor-selftest green, lean436-trust-scan red",
+   "holds": true,
+   "note": "The detector's own --self-test is also green under the mutant. Trust-scan shows 9 FAIL subtests."
+  },
+  {
+   "claim": "audit-selftest-coverage: 477 unrun lines; decide_native_sites(16) unrun",
+   "holds": true,
+   "note": "Reproduced, with --json written to scratch."
+  },
+  {
+   "claim": "No lifecycle/CI path runs make test; rigor self-tests only in make test",
+   "holds": true,
+   "note": "git grep finds no callers. rigor-summary.py --check-selftests exists but nothing calls it."
+  },
+  {
+   "claim": "Orphans: 91 umbrella / 7 other targets / 5 verify-checkout only / 35 none",
+   "holds": false,
+   "note": "Corrected: 91 direct + 1 transitive (test_glossary_coverage.py via check-glossary-coverage --self-test), 8 other targets (dashboard-mobile-audit.js is in mobile-audit), 5 verify-checkout only, 33 none."
+  },
+  {
+   "claim": "The 8 unwired tests are green in about 15 s and write no tracked files",
+   "holds": true,
+   "note": "About 22 s here; no tracked-file writes. One of the 8 (test_glossary_coverage) is not actually unwired."
+  }
+ ],
+ "new_findings": [
+  "The committed RC2 re-bind catalogue (a7b848b0b) is fingerprinted against its own tree, which includes e1888449d. Landing only the 3 data files leaves `build-unified-validation.py --check` red (source_fingerprint fa10b130 vs f3e84be7, 0/364 rows differ), so the integrator must regenerate dashboard/src/data/unified-validation.json after the merge.",
+  "build-unified-validation.py's build() takes about 72-83 s of CPU, 51.7 s of it in generate-validation-omnibus.py:_namespace_at (3675 calls, apparently a quadratic namespace scan). That is the real cost of any --check gate and of every dashboard build, and is a cheap optimisation target.",
+  "tests/validation-evidence-sandbox.py (honesty-relevant and unwired) is broken when run standalone: ModuleNotFoundError _input_fingerprint, because the test adds only scripts/dashboard-freshness to sys.path while sandbox.py imports from scripts/ (since e3591bb7d, 2026-10-11, at the latest). Even with PYTHONPATH=scripts it needs a built checkout. This is direct evidence that unwired tests rot.",
+  "tests/frozen-capstones-controls.py is a parameterised harness (requires --project/--exporter/--replay), not a standalone test. Wiring it needs a fixture project, not one Makefile line.",
+  "A fifth environment-only failure class: on this shared machine the 32 GB /tmp tmpfs filled (about 25 GB from other sessions), and dashboard-freshness-check then errored with 32 ENOSPC tracebacks. A `make test` landing gate needs several GB of free /tmp, or TMPDIR pointed at disk.",
+  "From 10-23 to 10-27, first-parent main had 0/91 stale trails yet test-unified-validation was red with 13 'reviewed_bound' != 'unreviewed' failures. The rewritten test (0a107c571 and 23d238f49, 10-25, on claude/updates-2026-10-25) reached first-parent main only through 62bf12582 on 10-31, the same day RC2 hashes invalidated every trail. The test was therefore never green on main between 10-14 and 10-31.",
+  "The kernel-trust detector's own --self-test, not just `make rigor-selftest`, passes with decide_native_sites stubbed to return []. Its fixture has no positive case for the Lean 4.36 `decide +native` / `(native := true)` forms."
+ ]
+}

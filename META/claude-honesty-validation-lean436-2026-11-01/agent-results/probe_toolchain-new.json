@@ -1,0 +1,244 @@
+{
+ "dimension": "toolchain-new",
+ "summary": "Probed the honesty-relevant new parts of Lean 4.36.0-rc2 / Mathlib 9d581dff: lean-beam, the module system, option declarations, linters and how the trust-sensitive tactics produce axioms. The biggest gap: a theorem added through `debug.skipKernelTC`, either by `set_option` or set inside a metaprogram (including a version whose option name is built from strings), shows \"does not depend on any axioms\". A downstream proof of `1 = 2` then passes the exact `assert_pure_kernel` code, and the H2 detector, compiler-trust-scan and Mathlib's `linter.style.setOption` all miss it. Only kernel replay (leanchecker) catches it, and envcheck currently SIGSEGVs on RC2. In 4.36, `collectAxioms` reads per-module axiom tables stored in the .olean instead of walking imported bodies. An independent body walk agrees with it on every non-standard axiom across all 62,475 PhysProof constants (27 differences, all among the three standard axioms), and the module system is not an axiom blind spot (4 of 4 importer setups report a private axiom; leanchecker replays private bodies). Native-evaluation axioms are now per use (`<decl>._native.<tactic>.ax_N_M`; `Lean.ofReduceBool` and `Lean.trustCompiler` no longer exist). Nothing in Lean tags them except their name, so the project's name-based classifiers miss genuine `decide +native` and `bv_decide` axioms and accept a spoofed one. A prototype re-checker caught 3 of 3 spoofs and verified 3 of 3 genuine control uses; on PhysProof all 34 native axioms pass the shape check, 2 can be checked by the kernel outright, and the native re-evaluation of the other 32 was not run to completion here. The build already writes linter warnings into Lake's .trace logs (12,924 warnings over 1,060 modules), and no script reads them. lean-beam works on PhysProof without writing anything to the worktree, but its run-at reports success with no message when a probe closes the goal with `sorry`.",
+ "facts": [
+  {
+   "claim": "lean-beam 0.2.0 and lean-beam-mcp 0.2.0 ship with the RC2 toolchain, built against the same compiler commit (b35cb10c). The CLI offers run-at, run-at-handle/run-with, goals, todo, hover, references, sync, save and close-save. The MCP server exposes 24 tools, including lean_run_at, lean_goals, lean_todo and lean_save.",
+   "command": "lean-beam --version; lean-beam --help; printf initialize+tools/list | lean-beam-mcp",
+   "key_output": "lean-beam 0.2.0 ... bundled Lean: ... commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a; tools: beam_version, lean_run_at, lean_run_at_handle, lean_goals, lean_todo, lean_save, lean_close_save, ... (24)",
+   "exit_code": "0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/beam/mcp-tools.json",
+   "kernel_checked": false
+  },
+  {
+   "claim": "lean-beam works on a PhysProof file. On HonestGaps.lean, `todo` listed the 3 permanent sorries with their goals (open 4.4 s, todo 12.3 s), and each run-at probe took about 0.3 s wall (43 ms average inside the server). The probe confirmed the docstring's CANDOR claim that vagueness_ontological_gap closes by an rfl witness; two negative controls failed as expected. The lakefile options were applied (mathlibStandardSet header/longLine diagnostics appeared), unlike with `lake env lean`. Nothing was written to the worktree when the session directory pointed to scratch; beam requires that directory to be mode 0700.",
+   "command": "lean-beam --root W --session-dir S/beam/wsess2 serve; ... todo PhysProof/Foundations/Metatheory/HonestGaps.lean 1; run-at <file> 1 245 2 -- '<tactic>'; find W -newer marker",
+   "key_output": "sorry {'line': 245,...} target: \u2200 (bench : EmpiricalBenchmark), \u2200 e \u2208 bench.experiments, \u2203 r, e.measured = r | [intro bench e _; exact \u27e8_, rfl\u27e9] success= True goals= 0 ms=309 | [intro bench e _; exact \u27e80, rfl\u27e9] success= False | [exfalso; simp] success= False | find: (empty)",
+   "exit_code": "0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/beam/w-runat-summary.txt",
+   "kernel_checked": false
+  },
+  {
+   "claim": "HAZARD: lean-beam run-at returns success=true, no goals and no message when a probe closes the goal with sorry, admit, sorryAx, or `first | <failing tactic> | sorry`. Commands do work at command positions, so `#print axioms` exposes the sorry.",
+   "command": "lean-beam --root R run-at BeamProbe.lean 1 1 2 -- '<t>'; run-at BeamProbe.lean 1 3 0 -- '#print axioms probeThm'",
+   "key_output": "[sorry] success= True goals= 0 messages= [] | [first | (exfalso; omega) | sorry] success= True goals= 0 messages= [] | [exfalso; omega] success= False | #print axioms -> 'probeThm' depends on axioms: [sorryAx]",
+   "exit_code": "0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/beam/sorry-masking.txt",
+   "kernel_checked": false
+  },
+  {
+   "claim": "The 4.36 module system works. Compiling a `module` file with `lean -o` produces .olean, .olean.private, .olean.server, .ir and .ir.sig. PhysProof has 0 module headers: all 25 `^module` grep hits are docstring prose, and Lake's setup.json says isModule=false. Mathlib has 8,666 module files, and PhysProof modules load Mathlib's .olean.server and .olean.private parts.",
+   "command": "lean -R . -o out/Mod/A.olean Mod/A.lean; ls out/Mod; grep -rlE '^module' PhysProof | wc -l; grep -rlE '^module' .lake/packages/mathlib/Mathlib | wc -l; cat .lake/build/ir/PhysProof/Physics/Quantum/TsirelsonBound.setup.json",
+   "key_output": "A.olean A.olean.private A.olean.server A.ir A.ir.sig; 25 (all prose, e.g. 'Representations.lean: 438:module, and complex module structures'); 8666; \"isModule\": false; importArts lists .olean, .olean.server, .olean.private",
+   "exit_code": "0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/mod",
+   "kernel_checked": true
+  },
+  {
+   "claim": "The module system is NOT an axiom blind spot. A public theorem whose hidden proof uses a PRIVATE custom axiom reports that axiom in all four importer setups: plain files, a non-module importer of a module, a module importer, and `import all`. One real difference: in a `module` importer, imported theorems appear as axiomInfo with no body, yet collectAxioms still returns the underlying axiom. So the answer comes from the stored per-module table, not from walking the body.",
+   "command": "lean -R . CheckPlain.lean / CheckNonModOfMod.lean / CheckModOfMod.lean / CheckModImportAll.lean (LEAN_PATH=scratch out)",
+   "key_output": "CheckModOfMod: thmPrivAx: kind=axiom ... collectAxioms=[_private.Mod.A.0.privAx]; '#print axioms downstream2' -> [_private.Mod.A.0.privAx]; CheckNonModOfMod: 'downstream2' depends on axioms: [privAx\u271d]; exposed def using private axiom -> error 'Unknown identifier privAx ... would need to be public'",
+   "exit_code": "0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/mod/CheckModOfMod.out",
+   "kernel_checked": true
+  },
+  {
+   "claim": "leanchecker replays the private (theorem-body) part of module-system files: it caught a kernel-bypassed theorem inside a `module` file and passed an honest module with a private axiom (it permits custom axioms).",
+   "command": "leanchecker Mod.E; leanchecker Mod.A",
+   "key_output": "Mod.E: leanchecker found a problem ... (kernel) declaration type mismatch, 'modBad' has type Nat but it is expected to have type False EXIT=1; Mod.A EXIT=0",
+   "exit_code": "1 / 0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/mod/leanchecker-modE.out",
+   "kernel_checked": true
+  },
+  {
+   "claim": "In 4.36, collectAxioms looks up stored per-module tables (exportedAxiomsExt) for imported declarations; the source says 'axiom collection never crosses module boundaries'. An independent body walk over all 62,475 PhysProof constants agrees on every non-standard axiom. The 27 differences involve only the three standard axioms, on structures, constructor indices and projections. Lean's own output is inconsistent in one such case: BandClaim reports no axioms while its constructor reports three. The comparator does fire on a control: in a module-importer view, 6 of 8 constants differ.",
+   "command": "run.sh CrossCheck2.out CrossCheck2.lean (import PhysProof; bodyWalk vs Lean.collectAxioms); control XMod.lean / XNonMod.lean",
+   "key_output": "PhysProof constants=62475 same=62448 differ=27 nonStandardClosure=574 diffsInvolvingNonStandardAxiom=0 bodywalk_ms=40266 | 'PhysProof.BandClaim' does not depend on any axioms | 'PhysProof.BandClaim.mk' depends on axioms: [propext, Classical.choice, Quot.sound] | control XMod: same=2 differ=6; XNonMod: same=10 differ=0 | EXIT=0 WALL=159.6s (55.2 s for first run)",
+   "exit_code": "0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/axcache/CrossCheck2.out",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Lean.getOptionDecls lists 690 options in core and 920 with PhysProof imported. The options that weaken checking or honesty: debug.skipKernelTC (its own text: 'WARNING ... may compromise soundness'), debug.byAsSorry, debug.proofAsSorry, debug.terminalTacticsAsSorry, warn.sorry (default true) and warningAsError. There is no 'trust' option (trust is the CLI flag -t) and no 'kernel.' prefix. PhysProof sets none of these: 0 hits across .lean/.toml/.sh/.py outside .lake.",
+   "command": "run.sh OptsAll.out OptsAll.lean (#eval Lean.getOptionDecls with prefix filter); grep -rhoE 'set_option +[A-Za-z_.]+' PhysProof | sort | uniq -c; grep -rnE 'skipKernelTC|byAsSorry|proofAsSorry|terminalTacticsAsSorry|warn\\.sorry|warningAsError' (excl .lake)",
+   "key_output": "TOTAL_OPTIONS 920 | OPT debug.skipKernelTC :: default=false :: skip kernel type checker. WARNING: ... may compromise soundness | OPT warn.sorry :: default=true | set_option counts: autoImplicit 491, linter.style.longLine 248, relaxedAutoImplicit 175, backward.isDefEq.respectTransparency 118, maxHeartbeats 81, maxRecDepth 43, allowUnsafeReducibility 6, Elab.async 3 | kernel-weakening grep: 0 lines",
+   "exit_code": "0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/opts/OptsAll.out",
+   "kernel_checked": false
+  },
+  {
+   "claim": "Three planted kernel bypasses each add a `False` theorem with an ill-typed body and report NO axioms: M1 uses `set_option debug.skipKernelTC`; M2 sets the option inside a metaprogram; M2b builds the option name from strings, leaving 0 trust tokens in code. A downstream `1 = 2` passes the verbatim assert_pure_kernel logic, including under `lean -t 0`. leanchecker and leanchecker-paranoid reject them (EXIT 1). The H2 detector and compiler-trust-scan find 0 escape sites and call the module 'kernel-pure' 100%; their positive control (native_decide/bv_decide file) gives 8 H2 sites, so the zero is meaningful.",
+   "command": "lean -o Ktc/Bad.olean Ktc/Bad.lean; lean Ktc/Use.lean; lean -t 0 Ktc/Use.lean; leanchecker Ktc.Bad; leanchecker-paranoid Ktc.Bad; leanchecker Ktc.Obf; detect-kernel-trust-extension.py --root corpus --json; compiler-trust-scan.py --root corpus --json",
+   "key_output": "'ktcBad' does not depend on any axioms | 'fromBad' does not depend on any axioms | assert_pure_kernel PASSED for fromBad / fromBad2 | 'obfUse' does not depend on any axioms | leanchecker: (kernel) declaration type mismatch, 'ktcBad2' has type Nat but ... False EXIT=1 | H2 on mutants: escape_sites 0, kernel-pure 1 (100%) | H2 on control: 8 {'native_decide': 2, 'bv_decide': 3, ...} | cts: sites [] ",
+   "exit_code": "0 (lean), 1 (leanchecker)",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/ktc",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Sorries can enter without a `sorry` token or warning, but collectAxioms still catches them. `debug.byAsSorry` and `debug.terminalTacticsAsSorry` turn proofs into sorryAx with no source token (a warning is still printed). `set_option warn.sorry false` gives sorryAx with NO warning, so any sorry count taken from build logs misses it.",
+   "command": "lean -o Ktc/Bad.olean Ktc/Bad.lean; lean Ktc/Use.lean",
+   "key_output": "build log warnings only at Bad.lean:19 (byAsSorry) and :27 (terminalTacticsAsSorry), none for silentSorry | 'byAsSorryThm' depends on axioms: [sorryAx] | 'silentSorry' depends on axioms: [sorryAx] | assert_pure_kernel failed: 'byAsSorryThm' depends on non-standard axiom(s) [sorryAx]",
+   "exit_code": "0 / 1",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/ktc/Use.out",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Mathlib's linter.style.setOption (part of mathlibStandardSet, which the lakefile turns on through `weak.`) flags only the unscoped form `set_option debug.X true`. It misses `set_option debug.X true in ...` because withSetOptionIn strips the wrapper, misses warn.sorry (its forbidden roots are only debug/pp/profiler/trace) and misses options set by metaprograms. `set_option linter.unusedVariables false in` hides an unused hypothesis. The controls fired: unused hypothesis with the linter on, native_decide, and the unscoped debug option.",
+   "command": "run.sh SetOptionLinter2.out SetOptionLinter2.lean (Mathlib linters on; M1..M7 mutants + c1..c3 controls)",
+   "key_output": "warnings only: :19 declaration uses sorry (byAsSorry); :31 Variable name `h` is not explicitly referenced (c1); :33 Using `native_decide` is not allowed (c2); :38 Setting options starting with 'debug'... (M7 unscoped) \u2014 none for M1,M2,M3(option),M4,M5,M6",
+   "exit_code": "0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/linters/SetOptionLinter2.out",
+   "kernel_checked": true
+  },
+  {
+   "claim": "How the trust-sensitive tactics show up in #print axioms on 4.36: decide and decide +kernel need no axioms; native_decide and decide +native each add a fresh per-use axiom whose type is `decide P = true`; bv_decide adds a per-use native axiom only when it reaches the SAT/LRAT path; grind gives only the three standard axioms (interactive `grind => bv_decide` can reach the native path, per source); omega uses propext and Quot.sound; simp uses propext. Native axioms propagate to downstream theorems. Lean.ofReduceBool and Lean.trustCompiler no longer exist.",
+   "command": "run.sh Trust.out Trust.lean; lean Propagate.lean",
+   "key_output": "t_decide: no axioms | t_decide_kernel: no axioms | t_native_decide: [t_native_decide._native.native_decide.ax_1_1] | t_decide_native: [t_decide_native._native.decide.ax_1_1] | t_bv_norm: [propext, Classical.choice, Quot.sound] | t_bv_sat: [... , t_bv_sat._native.bv_decide.ax_1_5] | t_grind_ring: [propext, Classical.choice, Quot.sound] | t_omega: [propext, Quot.sound] | axiom t_native_decide._native.native_decide.ax_1_1 : decide (2 ^ 10 = 1024) = true | Unknown identifier `Lean.trustCompiler` / `Lean.ofReduceBool` | 't_down' depends on axioms: [t_nd._native.native_decide.ax_1_1]",
+   "exit_code": "1 (only the two expected unknown-identifier errors)",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/trust/Trust.out",
+   "kernel_checked": true
+  },
+  {
+   "claim": "A native axiom's only marker is its name: Lean.Meta.nativeEqTrue builds it with mkAuxDeclName and records no tag. Lean accepts a hand-written axiom with a generated-looking name and a false `decide P = true` type, and a proof of False built on it shows only that axiom. PhysProof's name-based classifiers misfile it. genuine-closure-check.bucket_axiom calls it native_decide, and also calls any axiom whose name merely contains 'native_decide' native. AxiomCooccurrence.isGeneratedNativeAxiom (copied verbatim into the probe) returns false for genuine decide +native and bv_decide axioms, so those would count as declared project debt, and returns true for the spoof.",
+   "command": "lean Spoof.lean; python3 bucket_axiom(...); lean NameBucket.lean",
+   "key_output": "'spoofFalse' depends on axioms: [spoofThm._native.native_decide.ax_1_1] | bucket: spoofThm._native.native_decide.ax_1_1 -> native_decide; PhysProof.X.y_native_decide_bridge -> native_decide | u3._native.bv_decide.ax_1_5: isGeneratedNativeAxiom=false; u2._native.decide.ax_1_1: false; u1._native.native_decide.ax_1_1: true; spoof._native.native_decide.ax_1_1: true",
+   "exit_code": "0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/trust/NameBucket.out",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Prototype native-axiom re-checker. It checks the type shape (Eq Bool e true, e closed), then asks the kernel to prove `e = true` and `e = false` under a heartbeat budget, then re-evaluates e natively. Controls: 3 genuine uses verified (2 by the kernel, 1 bv_decide by re-evaluation) and 3 spoofs caught (2 by shape, 1 refuted by the kernel). PhysProof: 34 native axioms, which matches the 34 linter.style.native build warnings (the H2 source scan finds 37 sites; 3 are Util metaprograms that merely name native_decide). All 34 pass the shape check. Two (phase6_output_verified, phase6_on_scanResult_verified) are kernel-checkable within 2000 heartbeats; 32 are kernel-inconclusive. The native re-evaluation of those 32 did not finish within a 600 s run, and a 40-minute rerun waited in the heavy queue and was cancelled.",
+   "command": "lean Control.lean; run.sh PhysProofNative.out PhysProofNative.lean (v1); detect-kernel-trust-extension.py --root W/PhysProof --json",
+   "key_output": "Control: native axioms=6 kernelOk=2 reevalOk=1 shapeFail=2 refutedOrUnchecked=1; KERNEL-REFUTES m1... decide (2 + 2 = 5) to false | PhysProof: native axioms=34 kernelOk=2 shapeFail=0 (v1 'KERNEL-REFUTES' label meant kernel-inconclusive; fixed in v2) | v2 run: EXIT=124 WALL=600s | H2 live: escape_sites 37 {'native_decide': 37}; SOURCE-ONLY Util/AxiomCarriers.lean 223, 285; Util/AxiomCooccurrence.lean 168",
+   "exit_code": "0 / 124",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/native",
+   "kernel_checked": true
+  },
+  {
+   "claim": "Lake already keeps every module's build messages in the `log` field of its .trace file, and no script in scripts/ reads them. The clean RC2 build's 1,060 PhysProof traces hold 12,924 warnings, including 135 unused-variable warnings (104 on theorem/lemma signature binders, crude heuristic), 207 unusedSectionVars, 40 'declaration uses sorry' (matching the snapshot's 40 sorry tokens), 34 style.native, 99 unreachableTactic, 34 unusedFintypeInType, 21 unusedDecidableInType, 9 defProp and 6 setOption (all unscoped maxHeartbeats).",
+   "command": "python3 -I harvest.py W/.lake/build/lib/lean/PhysProof out.json; python3 -I unused.py W out.json; grep -rln 'unused variable|\\.trace|\"log\"' scripts/",
+   "key_output": "traces 1060 with_log 1060 levels {'trace': 1060, 'warning': 12924, 'info': 11388} | 135 linter.unusedVariables (91 theorem-sig, 13 lemma-sig) | 207 unusedSectionVars | 40 sorry | 34 linter.style.native | example: HilbertSchmidt.lean:421:5 `hcompact` (disclosed in docstring) | scripts hits: only session-vitals/verify-kernels/emit-sysmetrics (not log harvesting)",
+   "exit_code": "0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new/buildlog/physproof-warnings.json",
+   "kernel_checked": false
+  },
+  {
+   "claim": "The live tree has no code uses of addDecl, addDeclWithoutChecking, withOptions, Options.setBool or modifyEnv in PhysProof/*.lean (the only hits are prose in VExpr.lean). A gate on these tokens would therefore start with an empty allowlist.",
+   "command": "grep -rnE 'addDecl|addDeclWithoutChecking|\\.setBool|withOptions|modifyEnv' PhysProof --include='*.lean'",
+   "key_output": "PhysProof/Foundations/Metatheory/VExpr.lean:47/131/342 (docstring/comment prose only)",
+   "exit_code": "0",
+   "artifact": "",
+   "kernel_checked": false
+  }
+ ],
+ "proposals": [
+  {
+   "id": "TN-1",
+   "title": "Treat kernel replay as the ONLY defence against kernel-bypassed declarations; land an envcheck fix and seed it with planted bypass fixtures",
+   "what": "Land one of the two RC2 envcheck fixes under review (per-module processes, af62925c5; or Gemini's cache pre-warm, e1888449d). Add the three bypass mutants from S/probes/toolchain-new/ktc/src/Ktc/{Bad,Obf}.lean as a replay self-test: a fixture .olean that envcheck must REJECT with exit 1, plus an honest module it must accept. Record in docs/RIGOR-DETECTORS.md that #print axioms, assert_pure_kernel, H2, compiler-trust-scan and Mathlib setOption cannot see this class.",
+   "honesty_gain": "Catches every way of adding a declaration without the kernel (debug.skipKernelTC by set_option, set inside a metaprogram, or with the option name built from strings), which today leaves a downstream proof of `1 = 2` passing assert_pure_kernel. Does NOT catch: wrong statements, sorry (collectAxioms already does), native-evaluation trust, or a bug in the kernel itself (only the export checkers lean4lean, nanoda and con-* give independence there).",
+   "evidence": "M1/M2/M2b: 'fromBad' does not depend on any axioms; assert_pure_kernel PASSED for fromBad and fromBad2; `lean -t 0` also passes. leanchecker/leanchecker-paranoid: 'declaration type mismatch' EXIT=1. H2: 0 escape sites, kernel-pure 100% (its control gives 8 sites). Replay also catches the same bypass inside a `module` file (Mod.E).",
+   "cost": "Fixture: about 30 lines of Lean plus about 20 lines of shell in the envcheck self-test; replaying a core-only module takes seconds. The full replay is the known ~18 min on 3 workers (per the RC2 record). No extra RAM beyond envcheck.",
+   "risks": "Fixture oleans are toolchain-specific and must be rebuilt at each bump. The per-module-process fix is slower; the pre-warm fix leaves an upstream use-after-free in place.",
+   "autonomy_level": "L2: fixing and wiring existing infrastructure. Making replay a new CI or cron gate would be L3.",
+   "strength": 5
+  },
+  {
+   "id": "TN-2",
+   "title": "Source gate for options and APIs that weaken trust",
+   "what": "New scripts/detect-trust-weakening-options.py with --gate and --self-test, run on comment- and string-stripped PhysProof/**/*.lean and lakefile.toml. It fails on: set_option debug.*, warn.sorry, warningAsError false, or linter.{style.setOption, style.native, unusedVariables, unusedSectionVars} false (scoped or not); the tokens skipKernelTC, byAsSorry, proofAsSorry, terminalTacticsAsSorry and addDeclWithoutChecking; and addDecl, withOptions, Options.set* or modifyEnv outside an allowlist with a reason (PhysProof/Util). Self-test fixtures are mutants M1\u2013M7 from S/probes/toolchain-new/linters/SetOptionLinter2.lean plus the benign controls (scoped maxHeartbeats, linter.unusedSimpArgs false).",
+   "honesty_gain": "Catches kernel bypass by option or metaprogram, sorry injected without a `sorry` token, a silenced sorry warning, and switching off the linters other checks rely on: 6 of the 7 planted mutants. Does NOT catch the bypass whose option name is built from strings (TN-1 is needed for that), does not judge whether an allowlisted metaprogram is sound, and says nothing about whether a statement is right.",
+   "evidence": "Mathlib linter.style.setOption caught 0 of M1\u2013M6 and only the unscoped M7. H2 and compiler-trust-scan report 0 sites on the mutants. The live tree has 0 hits for the forbidden options and 0 code uses of the API tokens (VExpr.lean prose only), so the allowlist starts empty.",
+   "cost": "About 100 lines of Python and 40 lines of fixtures; under 2 s; negligible RAM; small review.",
+   "risks": "False alarms on legitimate meta-code added later (needs a reasoned allowlist). Obfuscation is still possible, so the gate must not be described as complete.",
+   "autonomy_level": "L2: detector and wiring under the blanket authorization. Adding it to a new CI or cron would be L3.",
+   "strength": 4
+  },
+  {
+   "id": "TN-3",
+   "title": "Classify native axioms by what they are, not by their name; re-verify them in the environment",
+   "what": "(a) Replace the substring and name-component tests in scripts/genuine-closure-check.py:82, scripts/build-proof-atlas.py:1140, PhysProof/Util/AxiomCooccurrence.lean:168 and PhysProof/Util/AxiomCarriers.lean:223 with one rule: the name has an exact `_native` component AND the type is `@Eq Bool e true` with e closed. (b) Add the Lean re-checker S/probes/toolchain-new/native/NativeRecheck.inc (about 90 lines) as `make native-recheck`. It runs the shape check, then a budgeted kernel proof of `e = true` and of `e = false`, then a native re-evaluation in a fresh process. It reports KERNEL-OK, KERNEL-REFUTES, REEVAL-OK or UNCHECKED for each of the 34 axioms.",
+   "honesty_gain": "Catches hand-written axioms that imitate generated ones, and project axioms whose names happen to contain 'native_decide'. It also stops genuine `decide +native` and `bv_decide` axioms being filed as declared project debt, which matters because 4.36 makes `decide +native` the standard spelling (native_decide is now a synonym). It finds 2 uses that could be kernel-checked instead. Does NOT catch compiler or runtime bugs (re-evaluation uses the same compiler), and does not replace TN-1.",
+   "evidence": "Spoof axiom accepted by Lean; bucket_axiom -> native_decide; isGeneratedNativeAxiom: bv_decide=false, decide+native=false, spoof=true. Re-checker controls: 3 of 3 genuine verified, 3 of 3 spoofs caught. PhysProof: 34 axioms (equal to the 34 linter.style.native warnings), 34 of 34 pass the shape check, 2 of 34 KERNEL-OK.",
+   "cost": "Classifier fixes about 10 lines per site (4 sites). Re-checker: about 90 lines of Lean. Kernel pass about 72 s including the 7.5 GB `import PhysProof`; the native re-evaluation of the 32 kernel-inconclusive axioms took more than 528 s and did not finish here, so budget about 15\u201340 min under heavy.sh or run it per release.",
+   "risks": "The v1 prototype mislabelled 'kernel stuck' as 'refuted'; v2 counts as refuted only a successful kernel proof of `e = false`. Unbounded Kernel.isDefEq hung for over 120 s, so the budget must go through addDecl with maxHeartbeats. If AxiomCooccurrence/AxiomCarriers feed public counts, changing their bucketing touches the honest-count taxonomy (no count changes today).",
+   "autonomy_level": "L2 for the detector and the script classifier fixes. L3 if the change alters the public honest-count buckets (it does not today: all 34 are native_decide).",
+   "strength": 4
+  },
+  {
+   "id": "TN-4",
+   "title": "Read the warnings the build already writes to Lake .trace logs",
+   "what": "New scripts/harvest-build-log.py (based on S/probes/toolchain-new/buildlog/harvest.py and unused.py, about 150 lines). It walks .lake/build/lib/lean/PhysProof/**/*.trace, checks each trace's depHash and outputs are current, sorts the `log` warnings into classes, and writes .build-lint-report.json. Uses: the Lean unused-variable warnings on theorem signatures become an exact feed for the unused-hypothesis class (a candidate replacement for the regex detector); counts of style.native, sorry, unusedSectionVars, unusedFintype/DecidableInType and defProp become ratchets; and it cross-checks native-use counts (linter 34 = environment 34).",
+   "honesty_gain": "Uses Lean-semantic signals the build already computes. On the 2026-10-26 mutant matrix the Lean unusedVariables linter caught 41 of 43 with 0 false alarms on 19 controls, against 20 of 43 with 4 false alarms for the regex detector. Does NOT catch linters that were switched off (M6) or a silenced sorry warning (M4); pair it with TN-2. Does not model vacuity or conditional form, and still misses the M11/M34 shapes.",
+   "evidence": "1,060 of 1,060 traces carry logs; 12,924 warnings; 135 unused-variable (104 on theorem/lemma signatures), 207 unusedSectionVars, 40 sorry, 34 style.native. No script parses them.",
+   "cost": "About 150 lines of Python; under 10 s; under 200 MB RAM; no extra build.",
+   "risks": "The message wording changed in 4.36 ('Variable name `x` is not explicitly referenced', not 'unused variable'), so pin the regexes to the toolchain and have the self-test fail on a parse count of 0. A partially rebuilt tree can leave old logs behind, hence the freshness check.",
+   "autonomy_level": "L2: tooling and detector wiring. Swapping it in as the source of a public count would be L3.",
+   "strength": 4
+  },
+  {
+   "id": "TN-5",
+   "title": "Cross-check the axiom instrument once per toolchain bump",
+   "what": "Ship S/probes/toolchain-new/axcache/CrossCheck2.lean (a body-walk collector of about 40 lines compared with Lean.collectAxioms) as `make axiom-instrument-check`, run at each toolchain or Mathlib bump. Fail on any difference that involves a non-standard axiom. Report the standard-axiom inconsistency on inductive types (BandClaim reports none, BandClaim.mk reports three) upstream.",
+   "honesty_gain": "Re-checks the instrument behind the 14,332 assert_pure_kernel guards and #print axioms now that 4.36 answers from stored per-module tables instead of walking bodies. It would catch a toolchain regression, or a table that disagrees with the bodies. Does NOT catch kernel-bypassed declarations (both methods agree there; that is TN-1's job) and does not test statements.",
+   "evidence": "62,475 constants: 62,448 agree, 27 differ (standard axioms only), 0 differences involving a non-standard axiom. Control: the module-importer view gives 6 of 8 differences, so the comparator can fire.",
+   "cost": "About 60 lines of Lean; one run is about 55\u2013160 s wall with about 7.5 GB RSS under heavy.sh.",
+   "risks": "Both methods depend on traversal order for inductive cycles, so differences among standard axioms are expected noise; the gate must only look at non-standard axioms. Two minimal reproductions did not reproduce the inconsistency, so the upstream report needs a better test case.",
+   "autonomy_level": "L2: a tooling check. Wiring it into CI would be L3.",
+   "strength": 3
+  },
+  {
+   "id": "TN-6",
+   "title": "lean-beam for agents' statement-verification probes, through a sorry-refusing wrapper",
+   "what": "Add scripts/beam-probe.sh. It starts `lean-beam serve` with --session-dir set to a 0700 scratch directory, under a 6 GB systemd cap and a timeout. It refuses probe text containing sorry, admit, sorryAx, native_decide or the TN-2 tokens. It reports success only when run-at succeeds AND, for any candidate proof, a follow-up `#print axioms` at a command position shows only the three standard axioms. It never runs save or close-save, which write build artifacts, on a shared worktree. It documents the MCP tools (lean_run_at, lean_goals, lean_todo) for seats that choose to use them.",
+   "honesty_gain": "Cheap, repeatable statement probes (vacuity, degenerate-witness and CANDOR checks) at about 0.3 s each after a 13 s open, with the lakefile options applied; `lake env lean` ignores those options and pays a 7.5 GB `import PhysProof` per probe. Does NOT produce a kernel-checked artifact (whether run-at kernel-checks is unknown), so a result is a lead; the conclusion still needs a compiled file plus collectAxioms.",
+   "evidence": "HonestGaps CANDOR claim confirmed in 309 ms with 2 negative controls failing; no writes in the worktree. Hazard: run-at success=true with no message for `sorry` and for `first | (exfalso; omega) | sorry`.",
+   "cost": "About 60 lines of shell; RAM depends on the file's imports (HonestGaps stayed under a 6 GB cap); review is small.",
+   "risks": "Agents trusting the bare success flag; the daemon outliving its session if `stop` is skipped; save/close-save changing .lake on a shared tree.",
+   "autonomy_level": "L2 for the wrapper script. Changing seats' standing MCP configuration is configuration, so that part is Mischa's call (L3).",
+   "strength": 3
+  },
+  {
+   "id": "TN-7",
+   "title": "Guardrails to record before PhysProof adopts the module system",
+   "what": "Add a short section to docs/RIGOR-DETECTORS.md, plus a fail-closed check in census and gate Lean files (abort if `(\u2190 getEnv).header.isModule` and `import all` is not used). Content: (1) census and gate files must be non-module or use `import all`, because in a module importer imported theorems are axiomInfo with no body; (2) collectAxioms, #print axioms and leanchecker remain correct across module boundaries; (3) private axioms print as `privAx\u271d` and are named `_private.<Mod>.0.<n>`, so tools must use collectAxioms names, never parse #print axioms text by prefix.",
+   "honesty_gain": "Stops axiom censuses and env scanners from silently counting every imported theorem as an axiom, or skipping bodies, once module headers arrive. Does NOT add detection today: PhysProof has 0 module files.",
+   "evidence": "CheckModOfMod: thmPubAx kind=axiom, hasValue=false, collectAxioms=[pubAx]. Body-walk control: 6 of 8 differences in the module view, 0 of 10 in the non-module view. leanchecker caught a bypass inside a module file.",
+   "cost": "About 20 lines of docs plus about 5 lines per census file; no runtime cost.",
+   "risks": "Low.",
+   "autonomy_level": "L2 for docs and guards. Adopting the module system itself is a toolchain-level decision (L3).",
+   "strength": 2
+  },
+  {
+   "id": "TN-8",
+   "title": "Replace two native_decide uses with decide +kernel",
+   "what": "In GapCorrectnessStructureNative.lean:969 (phase6_output_verified) and GapCorrectnessStructureScanChecks.lean:1007 (phase6_on_scanResult_verified), try `decide +kernel` in place of `native_decide` and keep it if it builds.",
+   "honesty_gain": "Removes 2 of the 34 compiler-trust axioms; their claims would then rest on the kernel alone. Does NOT affect the other 32 (kernel-inconclusive within budget).",
+   "evidence": "The re-checker reported KERNEL-OK for both: the kernel accepted `Eq.refl true : decide P = true` within 2000 heartbeats. Not yet tested inside the files.",
+   "cost": "2 one-line edits plus a rebuild of 2 modules and their dependents.",
+   "risks": "In-file `decide +kernel` may need a larger maxRecDepth or heartbeats. It changes the public compiler-trust tally.",
+   "autonomy_level": "L3 as a change to public counts, although no theorem statement changes.",
+   "strength": 2
+  }
+ ],
+ "negative_results": [
+  "`lean -t 0` (--trust=0, described as 'type check all imported modules') does NOT re-check imports in 4.36: the kernel-bypassed fromBad and fromBad2 still passed assert_pure_kernel. In the source, trustLevel is stored in the environment header and never used to re-check.",
+  "The module system is not an axiom blind spot: private axioms behind hidden theorem bodies are reported in all four importer setups, and leanchecker replays private bodies. The only real hazard is env scanners running inside module importers (TN-7).",
+  "Default grind produced only propext, Classical.choice and Quot.sound in 3 of 3 examples; no native axiom. Only the interactive `grind => bv_decide` path calls nativeEqTrue (from the source, not probed).",
+  "bv_decide closed by normalization (t_bv_norm) produces no native axiom, but the H2 detector counts every bv_decide token as an escape site: a source-level false positive. Only the SAT path adds `._native.bv_decide.ax_1_5`.",
+  "The H2 detector reports 37 native_decide sites on the live tree against 34 environment native axioms. The 3 extras are Util metaprograms that only name native_decide (AxiomCarriers.lean:223 and :285, AxiomCooccurrence.lean:168).",
+  "Mathlib's linter.style.setOption caught 0 of the 6 scoped or metaprogram trust mutants; it fires only on unscoped `set_option debug.*`. It never flags warn.sorry.",
+  "Two minimal reproductions (Mod/C.lean, Mod/D.lean) of the collectAxioms inconsistency on inductive types did NOT reproduce it. The PhysProof instance (BandClaim) is real but its mechanism is unexplained.",
+  "Native re-checker v1 mislabelled 32 kernel-stuck checks as KERNEL-REFUTES; a failed `e = true` check is not a refutation. v2 counts as refuted only a successful kernel proof of `e = false`. The v1 output is kept, renamed *.v1-REFUTES-means-kernel-inconclusive.out. An unbudgeted Lean.Kernel.isDefEq ran for over 120 s, so the kernel check must go through addDecl with maxHeartbeats.",
+  "The native re-evaluation of the 32 kernel-inconclusive PhysProof axioms did not complete: a 600 s run timed out (EXIT=124), and a 2400 s rerun spent about 27 min waiting in the heavy.sh queue and was cancelled. False-alarm rate on the live tree for the re-evaluation path: unmeasured.",
+  "lean-beam serve run under heavy.sh would hold a heavy slot for its whole lifetime; it ran instead with its own 6 GB systemd cap and a 280 s timeout. `leanchecker --help` dumps core. `lean4lean --help` started checking toolchain .oleans and reported 'incompatible header' (e.g. LeanIR.olean). Both are side observations for the kernels dimension, not investigated.",
+  "PhysProof sets no debug.*, kernel.*, warn.sorry or warningAsError option. allowUnsafeReducibility (6 uses), backward.isDefEq.respectTransparency (118) and Elab.async false (3) affect only elaboration, not kernel checking.",
+  "The study already has an Expr-level unused-argument signal: Batteries `#lint` unusedArguments runs as informational in scripts/run-lint.sh, and synTaut is build-gated in PhysProof.lean:1632. These are not new."
+ ],
+ "open_questions": [
+  "Why do the stored axiom tables give incomplete standard-axiom sets for 27 inductive-related constants (e.g. BandClaim reports none while BandClaim.mk reports three)? Can the same mechanism ever drop a sorryAx or project axiom reachable only through a constructor type? Not reproduced in 2 minimal attempts.",
+  "Does lean-beam run-at send the speculative proof term through the kernel, or only through the elaborator? This was not established.",
+  "What fraction of the 32 kernel-inconclusive native axioms re-evaluate to true, and how long does the re-evaluation take? A 600 s budget was not enough.",
+  "W/.kernel-trust-report.json (tracked) was modified at 20:36:46 local by a production run of detect-kernel-trust-extension.py (root=PhysProof, 1,060 files). This probe did not do it: all its H2 runs used --root (corpus mode, which writes nothing), the last at 20:19:47. Another dimension's probe should check whether it caused the change, and it should be reverted or explained before anything is committed from W."
+ ]
+}

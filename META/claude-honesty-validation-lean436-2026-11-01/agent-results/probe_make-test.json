@@ -1,0 +1,214 @@
+{
+ "dimension": "make-test",
+ "summary": "At HEAD 8662eb646, I ran all 106 steps of `make test` one at a time in a private copy of the worktree (all tracked files, node_modules symlinked, no .lake). Two steps fail. A third, search-index-shards, fails only when no dashboard/dist build exists, as in a fresh checkout. That is where the fail-fast umbrella stops: step 46, which leaves the 59 steps after it unrun. None of the three failures comes from the environment alone. (a) emission-compliance-record-guard.sh is a stale, non-hermetic test: it seeds from the tracked .emission-compliance.json, which has held a real session 998 since 9b38a1e28 (2026-10-22, confirmed by bisection). (b) search-index-shards.mjs was wired into test-dashboard by 9ac8003ea (2026-10-31) even though it needs dashboard/dist, which only a later step (session-continuity-browser.js) builds. (c) test-unified-validation.py correctly reports that all 91 validation trails are stale. The RC2 toolchain bump changed the lean-toolchain and lake-manifest hashes, and the test has been red at every sampled main commit since 0d85cbe06 (2026-10-14), each time for a different reason. Applying three small repairs in the copy made `make test` green end to end (exit 0, 261.7 s wall, max child RSS 545 MB): a hermetic seed, a move of one Makefile line, and Gemini's re-bind data from a7b848b0b. No lifecycle path runs `make test`, but rigor-selftest runs only there. honesty-self-test (10/10) and rigor-selftest (12/12) both pass. One planted detector mutant on the Lean 4.36 `decide +native` path stays green under rigor-selftest and is caught only by tests/lean436-trust-scan.py, which `make test` does not run.",
+ "facts": [
+  {
+   "claim": "Running each step on its own: 106 steps, 3 non-zero on the first pass (search-index-shards, emission-compliance-record-guard, test-unified-validation). On the second pass search-index-shards passed because run 1 had built dashboard/dist.",
+   "command": "python3 probes/make-test/run_steps.py <copy> probes/make-test/run1 (each step: timeout 300, LAKE_NO_EMIT=1, PHYSPROOF_* unset)",
+   "exit_code": "per step; see results.json",
+   "key_output": "046 exit=1 dash:node tests/search-index-shards.mjs; 050 exit=1 bash tests/emission-compliance-record-guard.sh; 071 exit=1 python3 tests/test-unified-validation.py; TOTAL 106 steps, 3 non-zero (run2: 2 non-zero)",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test/run1/results.json"
+  },
+  {
+   "claim": "In a state with no dashboard/dist (as in a fresh checkout), the real umbrella stops at search-index-shards inside test-dashboard.",
+   "command": "rm -rf dashboard/dist; make test",
+   "exit_code": "2",
+   "key_output": "search-index-shards: dashboard/dist/index.js missing \u2014 build the Worker first; make[1]: *** [Makefile:649: test-dashboard] Error 1",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test/make-test-unfixed.log"
+  },
+  {
+   "claim": "search-index-shards was added to test-dashboard by 9ac8003ea (2026-10-31 16:03). The target's own comment promises no build and no dashboard/dist. It passes only after session-continuity-browser.js (step 103) has run esbuild.",
+   "command": "git show --stat 9ac8003ea; head -21 tests/search-index-shards.mjs; grep esbuild tests/session-continuity-browser.js",
+   "key_output": "Makefile: tests/search-index-shards.mjs and tests/search-index-upload.py run in make test-dashboard; line 63 execFileSync(process.execPath, ['esbuild.config.mjs'])"
+  },
+  {
+   "claim": "The emission guard test copies the live tracked .emission-compliance.json, which now holds a real session 998 record (manual_activity=4). That record outranks the fixture's empty window, so Step 6 fails. Bisection over first-parent main gives FIRST BAD 9b38a1e28 (Session 998 close-out, 2026-10-22 07:44). The fixture design dates from a1ff01f69 (2026-09-10).",
+   "command": "python3 -I fp_bisect.py <W> 8662eb646 2026-10-01 'bash tests/emission-compliance-record-guard.sh' scripts tests/... .emission-compliance.json",
+   "exit_code": "0",
+   "key_output": "LAST GOOD 81127bc97 / FIRST BAD 9b38a1e28; at HEAD: Step 6 ... FAIL written; record-guard: 18 passed, 1 failed; with session 998 removed from the seed: 19 passed, 0 failed",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test/bisect-emission.txt"
+  },
+  {
+   "claim": "The hermetic-seed fix still catches the defect the test exists for. Planting the s851 dedupe mutant (keep-guard disabled) makes the patched test fail; the unmutated control passes.",
+   "command": "sed mutant 'if False and existing and not force' in scripts/emission-compliance.py; bash tests/emission-compliance-record-guard.sh",
+   "exit_code": "mutant 1 / control 0",
+   "key_output": "mutant: record-guard: 11 passed, 8 failed; control: record-guard: 19 passed, 0 failed",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test/emission-patched-vs-mutant.log"
+  },
+  {
+   "claim": "At HEAD, all 91 validation trails are stale. Every trail binds lean-toolchain and lake-manifest.json hashes from before RC2. Some trails also bind 9 changed PhysProof sources.",
+   "command": "python3 probes/make-test/stale_inputs.py <copy>",
+   "key_output": "trails 91 stale 91; 91 lake-manifest.json; 91 lean-toolchain; 6 PhysProof/Physics/Quantum/IdentityChannelCapacity.lean; ...",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test/stale_inputs.py"
+  },
+  {
+   "claim": "test-unified-validation has been red on first-parent main since 0d85cbe06 (2026-10-14). It was red at all 21 sampled commits (every 25th) from 10-16 to 10-31, for changing reasons: source drift, then stale 'unreviewed_neighbor' expectations around 10-26 (when trails were 0 stale), then RC2 hashes. The bisection assumes the failure stayed red once it started.",
+   "command": "fp_bisect.py ... 2026-10-12 'python3 tests/test-unified-validation.py'; fp_sample.py ... 2026-10-15 25 ...",
+   "key_output": "LAST GOOD 5f0207364 / FIRST BAD 0d85cbe06; samples: every row exit=1, FAILED (failures=9..18)",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test/sample-unified.txt"
+  },
+  {
+   "claim": "Gemini's re-bind fixes the test. Copying only a7b848b0b's 3 data files onto HEAD gives 0 stale trails and a green test. On a7b848b0b's own tree, the test passes and the catalogue check passes.",
+   "command": "git show a7b848b0b:{data/validation-trails.json,data/validation-evidence-reviews.json,dashboard/src/data/unified-validation.json}; python3 tests/test-unified-validation.py; python3 scripts/build-unified-validation.py --check",
+   "exit_code": "0 / 0",
+   "key_output": "trails 91 stale 0; Ran 14 tests ... OK; at a7b848b0b: test-exit=0, check-exit=0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test/uv-at-a7b8.log"
+  },
+  {
+   "claim": "The committed dashboard/src/data/unified-validation.json at HEAD claims reviewed=365 and source_audited=10. Regenerating from HEAD inputs gives reviewed=0 and source_audited=9. The committed value has been 365 since 1f5cd4b37 changed the toolchain hash (2026-10-30). No target runs --check.",
+   "command": "git show HEAD:dashboard/src/data/unified-validation.json | jq counts; python3 scripts/build-unified-validation.py --check; grep -rn 'build-unified-validation.py --check' Makefile scripts .githooks",
+   "exit_code": "1",
+   "key_output": "365 10 25cb70c2b1cddad1; 'Unified validation catalogue is stale; regenerate it.'; grep: no hits"
+  },
+  {
+   "claim": "The committed glossary is also stale at HEAD. The diff is in review-renewal metadata (sources changed: AGENTS.md, docs/COORDINATION.md).",
+   "command": "python3 scripts/build-glossary.py --check (with HEAD glossary.js and dashboard-glossary.md)",
+   "exit_code": "1",
+   "key_output": "Stale generated glossary file: dashboard/src/html/glossary.js",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test/glossary-check.log"
+  },
+  {
+   "claim": "With the three repairs applied and no dashboard/dist at start, the full `make test` umbrella is green.",
+   "command": "python3 timed.py timeout 900 make test (copy with candidate-repair-code.diff and a7b848b0b data)",
+   "exit_code": "0",
+   "key_output": "exit=0 wall=261.7s max_child_rss=545MB user=163s sys=38s; 'Test umbrella green (gate, lifecycle, release-planning and dashboard checks)'",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test/make-test-fixed.log"
+  },
+  {
+   "claim": "`make test` writes to tracked files. honesty-self-test rewrites .honesty-self-test.json. session-continuity-browser.js runs the dashboard build, which regenerates unified-validation.json, glossary.js and docs/generated/dashboard-glossary.md.",
+   "command": "run_steps2.py (git status --porcelain before and after each step)",
+   "key_output": "001 prereq:honesty-self-test DIRTIED [' M .honesty-self-test.json']; 103 node tests/session-continuity-browser.js DIRTIED [unified-validation.json, glossary.js, dashboard-glossary.md]",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test/run2.out"
+  },
+  {
+   "claim": "Both honesty harnesses inside `make test` pass, and they turn red on planted mutants. Exception: the kernel-trust `decide +native` path.",
+   "command": "make honesty-self-test; make rigor-selftest; python3 -I mutants.py <sandbox> probes/make-test/mutants",
+   "exit_code": "0/0 on controls",
+   "key_output": "HONESTY MACHINERY SELF-TEST \u2014 10/10; All 12 rigor detectors pass; cf-never red (flagged=0), cf-always red (flagged=161), we-never red, ct-never red, kt-never (decide_native_sites -> []) got=green exit=0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test/mutants/mutants.json"
+  },
+  {
+   "claim": "tests/lean436-trust-scan.py catches the kt-never mutant. It runs only in scripts/verify-checkout.py, not in `make test`. audit-selftest-coverage.py separately reports that decide_native_sites (16 lines) never runs under the detector's own self-test.",
+   "command": "python3 tests/lean436-trust-scan.py (control, then mutant); python3 scripts/audit-selftest-coverage.py",
+   "exit_code": "control 0 / mutant 1",
+   "key_output": "FAIL: test_mixed_and_direct_literal_configuration_items (form='decide (native := true)') ... Lists differ: [] != [('configured','native_decide',1)]; coverage: detect-kernel-trust-extension 58% 70 decide_native_sites(16) ...; 477 unrun analysis lines across 12 detectors",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test/selftest-coverage.txt"
+  },
+  {
+   "claim": "Tests not wired into `make test`: 5 run only in verify-checkout, 7 only in other Makefile targets, and 35 in no Makefile target or verify-checkout (out of 138 test files). The 8 I ran are green in about 15 s total and write no tracked files.",
+   "command": "orphan enumeration script; then python3 each of tests/{lean436-envcheck-regression,lean436-trust-scan,test-verify-kernels,test-repository-maintenance,test-docs-transcript-classification,test_glossary_coverage,test_glossary_publication,test-stoke-superopt}.py",
+   "exit_code": "0 each",
+   "key_output": "lean436-envcheck-regression 18 OK 6.1s; lean436-trust-scan 7 OK; test-verify-kernels 33 OK; test-repository-maintenance 17 OK; docs-transcript 8 OK 4.8s; glossary_coverage 45 OK; glossary_publication 16 OK 2.6s; stoke 8 OK",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/make-test/orphan-tests.txt"
+  },
+  {
+   "claim": "No lifecycle script or CI path runs `make test`. end-session.sh runs only test-honesty-detectors.py, which is blocking unless ALLOW_HONESTY_SELFTEST_FAIL=1. superend does not run it (a documented gap). rigor self-tests run only in `make test`, since end-session calls rigor-summary.py without --check-selftests. verify-checkout.py (CI .build.yml) runs make integrity plus 9 selected tests.",
+   "command": "grep -rn 'make test' scripts Makefile .githooks .claude/hooks; sed -n 465,490p,645,660p scripts/end-session.sh; sed -n 930,940p scripts/superend-session.sh; sed -n 98,128p scripts/verify-checkout.py",
+   "key_output": "end-session.sh:475 '(the autonomous loop closes via this script, not `make test`)'; HONESTY_SELF_FAIL -> INTEGRITY_CRITICAL; superend 'never runs the honesty fraud-corpus gate'; verify-checkout steps: integrity, tooling-tests, replay-wrapper-tests, bundled-replay-wrapper-tests, native-trust-scanner-tests, kernel-wrapper-tests ..."
+  }
+ ],
+ "proposals": [
+  {
+   "id": "MT-R1",
+   "title": "Make the emission record-guard test hermetic",
+   "what": "In tests/emission-compliance-record-guard.sh, seed the scratch DB from the real one but drop the synthetic sessions 998/999. Alternatively, move the fixture to session numbers that can never be real (for example 900001+). Patch: 10 lines, in candidate-repair-code.diff.",
+   "honesty_gain": "Restores the gate that protects the session_end emission scores (the s851 record-replacement defect). It does not test score correctness, only the keep/replace rule.",
+   "evidence": "FIRST BAD 9b38a1e28. Patched test: 19/0 on control, 11 pass / 8 FAIL on the planted s851 mutant.",
+   "cost": "10 LOC, under 3 s runtime, negligible RAM, about 10 min to review",
+   "autonomy_level": "L2: test-fixture repair, tooling only",
+   "risks": "A future real session numbered 900001 would need the same change. Dropping rows from a copy never touches the live DB (the checksum guard still passes).",
+   "strength": 5
+  },
+  {
+   "id": "MT-R2",
+   "title": "Run search-index-shards after a build, outside test-dashboard",
+   "what": "Move `@node tests/search-index-shards.mjs` from test-dashboard into `test`, after session-continuity-browser.js (which builds dist). Better: add an explicit build step and remove the hidden ordering dependency. Update the Makefile comment and DASHBOARD-GUIDE line 366. 2 Makefile lines plus about 2 doc lines.",
+   "honesty_gain": "Keeps test-dashboard true to its stated contract (no build, no dist). Unblocks the 59 steps that fail-fast hides in a fresh checkout. It does not make the shard test pass without a build.",
+   "evidence": "Introduced by 9ac8003ea (2026-10-31). Fails with no dist (make test exit 2 at Makefile:649). Passes after a build (run2). Full umbrella green after the move.",
+   "cost": "2-4 LOC, about 0.1 s",
+   "autonomy_level": "L2: test wiring",
+   "risks": "Placed after the browser test, it inherits that test's dependence on puppeteer and node_modules. An explicit build step would dirty the generated tracked files (see MT-G3).",
+   "strength": 5
+  },
+  {
+   "id": "MT-R3",
+   "title": "Land the RC2 validation-trail re-bind (a7b848b0b data), then gate the generated catalogue",
+   "what": "Integrate Gemini's re-bind of data/validation-trails.json, data/validation-evidence-reviews.json and dashboard/src/data/unified-validation.json (Codex verified it). Then add `python3 scripts/build-unified-validation.py --check` and `python3 scripts/build-glossary.py --check` to `make test`, or as a separate gate before landing.",
+   "honesty_gain": "The committed public catalogue currently claims reviewed=365 / source_audited=10 while its own builder gives 0 / 9 at HEAD. --check would catch a stale public count in git (the SourceHut mirror), and the same check for the glossary's review-renewal metadata. It does not check that the reviews are correct, only that their bindings are current.",
+   "evidence": "At HEAD: --check exit 1, 'catalogue is stale'. With a7b848b0b data: test-unified-validation OK. At a7b848b0b's own tree: test exit 0 and --check exit 0. build-glossary --check at HEAD: exit 1.",
+   "cost": "Data merge (3 files, about 480 lines changed) plus 2 Makefile lines; --check adds about 0.7 s and build-glossary --check about 1 s",
+   "autonomy_level": "Re-binding review evidence touches public counts, so it is L3 (owner or integrator). Wiring the --check lines is L2.",
+   "risks": "Every toolchain bump will turn this red again until someone re-binds the trails. That is the intended signal, but it needs an owner. The re-bind is hand-made and only as good as the review behind it.",
+   "strength": 5
+  },
+  {
+   "id": "MT-G1",
+   "title": "Require `make test` green (in a fresh state) before the integrator lands a merge",
+   "what": "Add `make test` (rm -rf dashboard/dist first, LAKE_NO_EMIT=1) to the integrator checklist in docs/COORDINATION.md. Optionally add it as a step in scripts/verify-checkout.py, which CI runs from .build.yml. Expect about 262 s wall and about 0.55 GB peak child RSS; needs node_modules (npm ci, already bootstrapped in verify-checkout) and puppeteer/chromium (present in .build.yml).",
+   "honesty_gain": "Today nothing forces `make test` to be green. It has been red in a fresh checkout since 10-14 (validation) and 10-22 (emission). rigor-selftest, the only runner of the 12 rigor self-tests, sits inside it. The gate would stop silent rot of the 106 wired tests. It does not catch kernel-level faults (envcheck and verify-kernels cover those) or gaps in detector recall.",
+   "evidence": "No caller of `make test` in scripts, .githooks, .claude/hooks or .build.yml. A full green run after R1-R3: exit 0, 261.7 s, 545 MB.",
+   "cost": "About 5 doc lines (checklist) or 1 line in verify-checkout planned_steps. Adds about 4.5 min per landing.",
+   "autonomy_level": "L3: a new landing gate or CI step is policy (DIRECTIVES s837 / AUTONOMY new-CI clause)",
+   "risks": "Browser tests make it flaky on hosts without chromium. The 136 s dashboard-freshness-check dominates runtime. Requires R1-R3 first, or it blocks every landing.",
+   "strength": 4
+  },
+  {
+   "id": "MT-G2",
+   "title": "Wire the RC2 and honesty tests that `make test` does not run",
+   "what": "Add tests/lean436-trust-scan.py, tests/lean436-envcheck-regression.py, tests/test-verify-kernels.py, tests/test-repository-maintenance.py, tests/test-docs-transcript-classification.py, tests/test_glossary_coverage.py and tests/test_glossary_publication.py to the `test` recipe (or a `test-honesty` sub-target). Also add a `decide +native` / `(native := true)` positive to the kernel_trust_fixture so rigor-selftest covers that path itself.",
+   "honesty_gain": "Catches regressions in Lean 4.36 native-evaluation detection (`decide +native`, `native := true`, `bv_decide`) and in the fail-closed controls of the replay wrapper and verify-kernels on every `make test`, not only on SourceHut CI. It does not catch native escapes reached through macros or Mathlib lemmas, which the detector does not see.",
+   "evidence": "kt-never mutant: rigor-selftest exit 0 (blind), lean436-trust-scan exit 1. audit-selftest-coverage: decide_native_sites(16) never run. All 8 wired candidates green in about 15 s with no tree writes.",
+   "cost": "7 Makefile lines plus about 10 fixture lines; about 15 s; under 200 MB",
+   "autonomy_level": "L2: detector and test wiring under the blanket tooling authorization",
+   "risks": "lean436-envcheck-regression drives process boundaries (6 s). On a machine without the bundled toolchain it could fail for environment reasons only; it was green here.",
+   "strength": 4
+  },
+  {
+   "id": "MT-G3",
+   "title": "`make test` must leave the tracked tree clean",
+   "what": "(a) Send .honesty-self-test.json to $TMPDIR when the harness runs under `make test` (an env or flag override of REPORT_PATH in scripts/test-honesty-detectors.py, about 5 LOC). (b) Have session-continuity-browser.js build into a temporary outdir, or snapshot and restore the generated files. (c) End `test:` with `git diff --exit-code -- . ':!dashboard/dist'` so it fails if a test writes a tracked file. About 30 LOC.",
+   "honesty_gain": "Prevents test byproducts from being committed as evidence (a regenerated glossary with new review dates, a regenerated catalogue). Keeps verify-checkout's 'checkout was clean at start' precondition true after a local test run. It does not tell you whether the regenerated content is right.",
+   "evidence": "run2: step 001 dirties .honesty-self-test.json; step 103 dirties unified-validation.json, glossary.js and dashboard-glossary.md.",
+   "cost": "About 30-40 LOC, negligible runtime",
+   "autonomy_level": "L2: tooling",
+   "risks": "end-session.sh reads .honesty-self-test.json from the repo path, so keep that default for lifecycle runs. The diff check would be red until MT-R3 regenerates the committed generated files.",
+   "strength": 3
+  },
+  {
+   "id": "MT-G4",
+   "title": "Run every step and write a per-step receipt instead of stopping at the first failure",
+   "what": "Add scripts/run-test-umbrella.py (about 80 LOC, modelled on probes/make-test/run_steps.py). It reads the `test:` recipe, runs each step with a timeout, writes .state/test-umbrella.json (step, exit, seconds, tracked files written) and exits non-zero if any step failed. Keep `make test` as the entry point.",
+   "honesty_gain": "Fail-fast hid 35 to 59 downstream steps for 17+ days, so one stale fixture masked every later regression. A per-step receipt shows exactly which tests ran and passed. It does not stop new tests from going unwired (see MT-G5).",
+   "evidence": "Fresh checkout: stops at step 46 of 106. Run individually, the remaining steps found exactly two more failures, in about 296 s total.",
+   "cost": "About 80 LOC, no extra runtime",
+   "autonomy_level": "L2: tooling",
+   "risks": "Parsing the Makefile recipe is brittle (the recipe has 1 compound line). Use `make -n test` or an explicit step list.",
+   "strength": 3
+  },
+  {
+   "id": "MT-G5",
+   "title": "Ratchet tests wired into no target",
+   "what": "Add a small check (about 40 LOC) that lists every tracked tests/*.{py,sh,mjs,js} not referenced by any Makefile target or by verify-checkout.py. Fail on any new orphan beyond a pinned allowlist, currently 35 files.",
+   "honesty_gain": "Stops tests like lean436-trust-scan from catching mutants nobody runs. It does not check that a wired test is meaningful.",
+   "evidence": "Of 138 test files, 91 are in the umbrella, 7 in other targets, 5 in verify-checkout only and 35 in none. 3 of the orphans are honesty-relevant: frozen-capstones-controls, validation-evidence-sandbox, test-docs-transcript-classification.",
+   "cost": "About 40 LOC, under 1 s",
+   "autonomy_level": "L2",
+   "risks": "The allowlist could be extended silently, so pin it the same way as PINNED_BOILERPLATE_TRAILS.",
+   "strength": 2
+  }
+ ],
+ "negative_results": [
+  "The four environment causes in the 2026-10-11 memory note no longer fail at HEAD. check-doc-freshness --self-test passes without heartbeats.json, docs-gate-selftest passes under a worktree path, and header-stats-regression C3 passes. Puppeteer tests pass with node_modules symlinked from the main checkout.",
+  "No failure is environment-only. search-index-shards needs a dist build, but it was wired into a target that promises no build, so it counts as a wiring regression and not an environment issue.",
+  "Calling `make test` 'broken since about 2026-10-23' undercounts. In a fresh checkout, test-unified-validation has been red since 0d85cbe06 (2026-10-14) at every sampled commit, the emission guard since 9b38a1e28 (2026-10-22), and search-index-shards since 9ac8003ea (2026-10-31). Sampling every 25th commit could miss short green windows.",
+  "A green honesty-self-test (10/10) shows only that the small planted corpus passes, for example 4 conditional-form positives. It says nothing about the recall gaps found in the 2026-10-26 mutant study. I did not extend it with those mutants here.",
+  "My copy was on tmpfs, so a btrfs reflink was impossible. I rsynced the worktree without .lake and gave it a private detached gitdir copy. No step needed .lake.",
+  "/usr/bin/time is absent. I measured RSS with Python's resource.getrusage, which reports the maximum RSS of the largest child, not the summed RSS of the process tree.",
+  "The ct-never mutant was caught even though audit-selftest-coverage lists classify_closure(10 lines) as partly unrun. The coverage audit reads lines, not behaviour, so it marks untested lines for a reader to check and is not a verdict that the detector is untested."
+ ],
+ "open_questions": [
+  "Should test-unified-validation be required green at every landing? A toolchain bump turns it red by design until someone re-binds the trails by hand. One option is a separate review-currency target that is reported but not required, plus a required --check on the committed catalogue.",
+  "superend skips the honesty fraud-corpus gate that make end runs, and that gap is documented. The owner needs to decide whether to port the gate into superend or correct docs/SESSION-PROTOCOL.md.",
+  "Should the committed generated files (unified-validation.json, glossary.js, docs/generated/dashboard-glossary.md) stay in git at all, given that deploy regenerates them and the committed copies drift? The live site shows 0/365 while git shows 365."
+ ]
+}
