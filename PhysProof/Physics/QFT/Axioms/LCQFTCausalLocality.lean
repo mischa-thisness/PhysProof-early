@@ -63,8 +63,9 @@ generators of two timelike-related points do not commute, so the global Minkowsk
 non-commutative and the old range-keyed causality field is false. In it a region's algebra
 exhausts the global one only when the region is all of Minkowski space, so the model avoids
 the U46-009 constant-net collapse but also violates every time-slice axiom that applies to
-a proper region, including one keyed on the causally convex slab around `t = 0`; whether a
-class with a contentful time-slice has a non-commutative model is open. A mutant, the
+a proper region (call such an axiom contentful), including one keyed on the causally convex
+slab around `t = 0`; whether a class with a contentful time-slice axiom has a
+non-commutative model is open. A mutant, the
 free-monoid functor with every field except causality, fails the locality conclusion.
 -/
 
@@ -85,7 +86,7 @@ breaks: "Measurements" here are elements of a monoid, not operators on a Hilbert
 probabilities, no states, no dynamics. The toy theory is a combinatorial word model, not a
 physical field. "Proves the textbook rule follows" is a projection of the framework's own
 axiom, and the regions keep the causal order of the ambient spacetime, which matches a
-region's own order only for causally convex regions.
+region's own order for causally convex regions (convexity is sufficient, not necessary).
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="6" y1="60" x2="26" y2="40" stroke="var(--text2)"/>
   <line x1="46" y1="60" x2="26" y2="40" stroke="var(--text2)"/>
@@ -163,7 +164,7 @@ covariance over causal symmetries; and the class has a non-commutative model.
 
 ## Why this matters
 
-It is the first sorry-free statement of the honest Haag-Kastler recovery from a locally
+It is the in-tree sorry-free statement of the honest Haag-Kastler recovery from a locally
 covariant theory: commuting observables in spacelike-separated regions, not merely disjoint
 images (the separation grade of `haagKastler_is_lcqft_on_minkowski_causal`).
 
@@ -206,7 +207,7 @@ images (the separation grade of `haagKastler_is_lcqft_on_minkowski_causal`).
   outside this result, and `traceQFT` satisfies the vacuous one trivially. Whether a class
   with a contentful time-slice axiom has a non-commutative model is open.
 * A region object carries the ambient causal order restricted to the region; that equals the
-  region's own causal order only for causally convex regions.
+  region's own causal order for causally convex regions (sufficient, not necessary).
 * The domain category is causal, not isometric: causal symmetries include dilations
   (`isCausalSymmetry_dilation`), so the covariance clause includes scale transport. Whether
   massive theories are natural models of this class is not addressed.
@@ -290,8 +291,8 @@ theorem CausalEmbedding.sep_map {M N : CausalGlobHyp} (f : CausalEmbedding M N)
 /-! ### The monoid-valued locally covariant theory -/
 
 /-- **The functor layer**: each causally ordered spacetime gets a monoid of observables,
-and each causal embedding a monoid homomorphism, functorially. The monoid structure is the
-minimum needed to state commutation; there is no linear, `*`- or C*-structure. -/
+and each causal embedding a monoid homomorphism, functorially. A monoid is a small
+structure in which commutation can be stated; there is no linear, `*`- or C*-structure. -/
 structure LocCovMonoidFunctor where
   /-- The observables of each spacetime. -/
   algebra : CausalGlobHyp → Type
@@ -339,7 +340,8 @@ def CausalGlobHyp.mink : CausalGlobHyp where
   order := inferInstanceAs (HasCausalOrder MinkowskiSpace)
 
 /-- A region of Minkowski space as a causal object, with the ambient order restricted to
-it. This is the region's own causal order only when the region is causally convex. -/
+it. This is the region's own causal order when the region is causally convex (sufficient,
+not necessary). -/
 def CausalGlobHyp.region (O : Set MinkowskiSpace) : CausalGlobHyp where
   toGlobHypSpacetime := minkowskiRegion O
   order := inferInstanceAs (HasCausalOrder ↥O)

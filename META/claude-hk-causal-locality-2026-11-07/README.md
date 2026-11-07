@@ -207,7 +207,7 @@ none.
 
 ## What this does NOT prove
 
-* It does not close, restate or re-point `haagKastler_is_lcqft_on_minkowski_unconditional`.
+* It does not close, edit or re-point `haagKastler_is_lcqft_on_minkowski_unconditional`.
 * The locality clause is a projection of the class's own causality field (BFV's sense of
   Haag-Kastler recovery); four of the five clauses are functoriality.
 * No C*-structure, no state or vacuum, no Poincare representation, no dynamics. `traceQFT` is a
@@ -508,3 +508,12 @@ exit 0, with 0 error lines, 0 sorry warnings, and longLine warnings on header li
 census probe was re-run on this build (`probes/check_axioms_round3.out`) and is identical to
 round 2 apart from the probe file name. The detectors, the module-header linter and the
 reviewer's `rv_honesty.lean` were re-run (`detectors.txt`, Round 3).
+
+## Integrator wording pass (2026-11-07)
+
+After the final adversarial review (accept, non-blocking notes) the integrator made docstring-only
+edits in `LCQFTCausalLocality.lean`: "contentful" is now defined at first use (a time-slice axiom
+that applies to a proper region); "only for causally convex regions" became "for causally convex
+regions (sufficient, not necessary)" at three sites; "the first sorry-free statement" became "the
+in-tree sorry-free statement"; the monoid sentence no longer says it is the minimum structure. Here,
+"restate" became "edit" in the does-not list. No statement or proof changed.

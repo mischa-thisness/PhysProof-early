@@ -9,11 +9,11 @@
   "mathlib_rev": "9d581dfff2e41de989072ea63abf3daf69311520",
   "new_files": {
     "PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean": "c92203c7bc4cbb2d535f55507fdb68b4d7880daf06ab4953005acf13455c97c0",
-    "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean": "b4ec018fea92a96b5d25b1d8f0e24b5be7817539a69f59372d89ce13095b26ae"
+    "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean": "54b0b76474d44f1cbc05da08bb0b895a15aa1c071b025385a5b3bfb1cfdd51dd"
   },
   "changed_existing_files": [],
   "meta_files": {
-    "META/claude-hk-causal-locality-2026-11-07/README.md": "ffc7d3512942142346fd3aaa3a68f9006a91fe85720edc66cc765af395870cad",
+    "META/claude-hk-causal-locality-2026-11-07/README.md": "83cbb74899441cd4d11c56e5002c93678ef6e2f219d8eddf19e8fa3a010e7183",
     "META/claude-hk-causal-locality-2026-11-07/detectors.txt": "81be93eb4dcb8dd3d2e717c42c452faf64db0a417b00ec2ea391f6c9c171d61a"
   },
   "probe_receipts": {
@@ -1028,5 +1028,21 @@
   "previous_receipt_for_ee9f508ec": {
     "axiom_check_probe": "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_all.lean",
     "closure_probe": "META/claude-hk-causal-locality-2026-11-07/probes/check_hk_closure_with_proofs.lean"
+  },
+  "integrator_wording_pass_2026_11_07": {
+    "files_changed": [
+      "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean",
+      "META/claude-hk-causal-locality-2026-11-07/README.md"
+    ],
+    "kind": "docstring-only",
+    "sha256": {
+      "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean": "54b0b76474d44f1cbc05da08bb0b895a15aa1c071b025385a5b3bfb1cfdd51dd"
+    },
+    "build": {
+      "command": "LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
+      "exit": 0,
+      "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/integrator/build-wording.log",
+      "tail": "Build completed successfully (18271 jobs)."
+    }
   }
 }
