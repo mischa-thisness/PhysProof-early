@@ -5,7 +5,10 @@ The pin term is the text between the line
 `example : type_of% @self_verification_chain :=` and the next blank line.
 Each mutant ascribes that exact term to a mutated type; every mutant must
 FAIL (so `#check_failure` succeeds), the live type must elaborate, and the
-defeq-residual control is expected to elaborate (documents the boundary).
+two boundary controls (defeq restatement; Link 1 binder made implicit) are
+expected to elaborate (they document what the pin does not catch). The
+round-1 form of the term (both `no_implicit_lambda% ` wrappers removed) is
+shown to elaborate against mutants J, K and L.
 """
 import sys
 
@@ -60,7 +63,25 @@ mutants = {
         some [if hasGap spec then 1 else 0])""", C],
   "H_link_order_swapped": [L2, L1, L3, C],
   "I_extra_hypothesis": [L1, L2, L3, "True", C],
+  # Round 2: binders the elaborator would introduce on its own (implicit
+  # lambda) if the pin had no `no_implicit_lambda%` wrappers.
+  "J_implicit_False_before_link1": ["∀ {h0 : False},\n  " + L1, L2, L3, C],
+  "K_instance_Fact_False_after_link3": [L1, L2, L3, "∀ [Fact False],\n  " + C],
+  "L_instance_Nonempty_VEnv_after_link3": [L1, L2, L3, "∀ [Nonempty VEnv],\n  " + C],
 }
+
+# Round-2 boundary: Link 1's explicit binder made implicit. Only binder
+# information changes and the Prop is definitionally equal, so the pin is
+# expected to ELABORATE (not caught).
+L1_IMPLICIT = """∀ {h_sound : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      typeCheck env decl fuel = .accepted →
+      ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)},
+  """
+
+# The round-1 typed-binder term: the in-tree term with both
+# `no_implicit_lambda% ` wrappers removed.
+assert term.count("no_implicit_lambda% ") == 2, "expected two no_implicit_lambda% wrappers"
+term_round1 = term.replace("no_implicit_lambda% ", "")
 
 def arrow(parts):
     return " →\n  ".join(parts)
@@ -103,6 +124,19 @@ o.append("-- (Link 1 with the constant stub unfolded) is NOT caught. Expected to
 o.append("example :\n  " + arrow(["""(∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
       TypeCheckResult.outOfFuel = .accepted →
       ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))""", L2, L3, C]) + " :=\n" + term)
+o.append("")
+o.append("-- ROUND-1 typed form (no `no_implicit_lambda%`) on mutants J, K, L: these")
+o.append("-- ELABORATE, because the elaborator introduces the added implicit or")
+o.append("-- instance binder on its own. This is the defect the wrappers fix.")
+for name in ["J_implicit_False_before_link1", "K_instance_Fact_False_after_link3",
+             "L_instance_Nonempty_VEnv_after_link3"]:
+    o.append(f'#eval IO.println "== ROUND-1 typed form on {name}: elaborates (the defect)"')
+    o.append(f"example :\n  " + arrow(mutants[name]) + " :=\n" + term_round1)
+    o.append("")
+o.append('#eval IO.println "== BOUNDARY: Link 1 binder made implicit elaborates (not caught)"')
+o.append("-- BOUNDARY control: Link 1's explicit binder turned into an implicit one.")
+o.append("-- Binder information is not part of definitional equality. Expected to ELABORATE.")
+o.append("example :\n  " + L1_IMPLICIT + arrow([L2, L3, C]) + " :=\n" + term)
 o.append("")
 open(out, "w", encoding="utf-8").write("\n".join(o) + "\n")
 open(out.replace("check_axioms_pin_mutants.lean", "check_axioms_pin_instrument_control.lean"), "w", encoding="utf-8").write(

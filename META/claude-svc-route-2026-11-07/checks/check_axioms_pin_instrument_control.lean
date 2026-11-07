@@ -3,7 +3,7 @@ open PhysProof PhysProof.Metatheory
 set_option linter.unusedVariables false
 -- Instrument control: must ERROR ('unexpected success') on the live type.
 #check_failure ((
-  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
       (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
@@ -14,5 +14,5 @@ set_option linter.unusedVariables false
           (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
-    self_verification_chain_conclusion_degenerate :
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate :
   type_of% @self_verification_chain))

@@ -3,13 +3,14 @@
   "branch": "claude/claude-svc-route-2026-11-07",
   "base_sha": "ef1273f8925a327a336a40fbf26621847334c5a2",
   "first_round_sha": "a3e2a92e5f7527974c255112b59ac56d2a2b71b1",
-  "note": "This receipt describes the fix-round commit on top of first_round_sha; sha256 values are of the files as committed in the fix round.",
+  "fix_round_sha": "a4f42847ff431cf0dd7aa16435371d94a932a1fe",
+  "note": "This receipt describes the round-2 commit on top of fix_round_sha (which sits on first_round_sha); sha256 values are of the files as committed in round 2. Round-2 run directory: /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-svc-route-2026-11-07/round2",
   "toolchain": "leanprover/lean4:v4.36.0-rc2 (~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2)",
   "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520 (lake-manifest.json at base)",
   "sha256": {
     "PhysProof/Foundations/ItFromBit/CompilerIOFree.lean": "75d00b5a88b3885b538738e19c12e05f37121f4c7d32352c902835f9ab5c62bb",
     "PhysProof/Foundations/ItFromBit/PinnedComputation.lean": "4e35fdcc485d1832cbeecebe2bb07b36f121a6b1473d3f0868e1e2272869c7a1",
-    "PhysProof/Foundations/Metatheory/Soundness.lean": "887e35ecfd8eb1e3bee01bd1c069403d8ae27904cc01b984718832fb6432ea00"
+    "PhysProof/Foundations/Metatheory/Soundness.lean": "6b006522710bf73c941e01119c9f2c960faba5d66e61358c847efb9010edc979"
   },
   "sha256_base_Soundness.lean": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
   "sha256_first_round": {
@@ -17,25 +18,17 @@
     "PhysProof/Foundations/ItFromBit/PinnedComputation.lean": "4e35fdcc485d1832cbeecebe2bb07b36f121a6b1473d3f0868e1e2272869c7a1",
     "PhysProof/Foundations/Metatheory/Soundness.lean": "cdffc7f342d82ad36e90bf1876bc16bc7e65ca19f580c94b03fe1a3157ee8398"
   },
+  "sha256_fix_round": {
+    "PhysProof/Foundations/ItFromBit/CompilerIOFree.lean": "75d00b5a88b3885b538738e19c12e05f37121f4c7d32352c902835f9ab5c62bb",
+    "PhysProof/Foundations/ItFromBit/PinnedComputation.lean": "4e35fdcc485d1832cbeecebe2bb07b36f121a6b1473d3f0868e1e2272869c7a1",
+    "PhysProof/Foundations/Metatheory/Soundness.lean": "887e35ecfd8eb1e3bee01bd1c069403d8ae27904cc01b984718832fb6432ea00"
+  },
   "builds": [
-    {
-      "module": "PhysProof.Foundations.ItFromBit.CompilerIOFree",
-      "command": "cd {W} && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-1.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Foundations.ItFromBit.CompilerIOFree",
-      "exit": 0,
-      "last_lines": [
-        "warning: PhysProof/Foundations/ItFromBit/CompilerIOFree.lean:74:100: This line exceeds the 100 character limit, please shorten it!",
-        "You can use \"string gaps\" to format long strings: within a string quotation, using a '\\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.",
-        "",
-        "Note: This linter can be disabled with `set_option linter.style.longLine false`",
-        "✔ [204/204] Ran PhysProof.Foundations.ItFromBit.CompilerIOFree:irArts",
-        "Build completed successfully (204 jobs)."
-      ],
-      "notes": "Fix round: maxRecDepth scoped with `set_option ... in` to ioShim_halt_echoes, ioShim_inc_example and one example. A first attempt (scoped to the two decide sites only, and with `set_option ... in` placed after a docstring) failed: exit 1, max recursion at ioShim_halt_echoes and a parse error; that attempt's log was overwritten by the successful run recorded here. Final run rebuilt the module. Warnings: module-doc position, longLine in the PLAIN block (house pattern)."
-    },
     {
       "module": "PhysProof.Foundations.Metatheory.Soundness",
       "command": "cd {W} && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-1.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Foundations.Metatheory.Soundness",
       "exit": 0,
+      "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-svc-route-2026-11-07/round2/build-Soundness.final.log",
       "last_lines": [
         "You can use \"string gaps\" to format long strings: within a string quotation, using a '\\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.",
         "",
@@ -44,26 +37,13 @@
         "warning: PhysProof/Foundations/Metatheory/Soundness.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
         "Build completed successfully (1987 jobs)."
       ],
-      "notes": "Fix round: docstring/comment edits plus the pin's typed binders. Final run rebuilt the module. Only sorry warning: the pre-existing self_verification_chain (line 660). Warning kinds and counts identical to the first round."
-    },
-    {
-      "module": "PhysProof.Foundations.ItFromBit.PinnedComputation",
-      "command": "cd {W} && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-1.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Foundations.ItFromBit.PinnedComputation",
-      "exit": 0,
-      "last_lines": [
-        "You can use \"string gaps\" to format long strings: within a string quotation, using a '\\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.",
-        "",
-        "Note: This linter can be disabled with `set_option linter.style.longLine false`",
-        "⚠ [1823/1823] Ran PhysProof.Foundations.ItFromBit.PinnedComputation:irArts",
-        "warning: PhysProof/Foundations/ItFromBit/PinnedComputation.lean: imports `Mathlib.Tactic.DeriveCountable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
-        "Build completed successfully (1823 jobs)."
-      ],
-      "notes": "Not changed in the fix round; wrapper run confirms it is up to date and builds (exit 0)."
+      "notes": "Round 2 final run, on the committed Soundness.lean (sha256 checked against the source before and after the build). It rebuilt the module ('Built PhysProof.Foundations.Metatheory.Soundness (8.4s)'). An earlier round-2 run on an intermediate copy (docstring wording only differed) also exited 0: build-Soundness.log. Only sorry warning: the pre-existing self_verification_chain (line 662). Warning kinds and counts are identical to the fix round."
     },
     {
       "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
       "command": "cd {W} && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-1.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Targets.DigitalPhysicsBootstrap",
       "exit": 0,
+      "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-svc-route-2026-11-07/round2/build-DigitalPhysicsBootstrap.final.log",
       "last_lines": [
         "warning: PhysProof/Targets/DigitalPhysicsBootstrap.lean:227:100: This line exceeds the 100 character limit, please shorten it!",
         "",
@@ -72,7 +52,37 @@
         "warning: PhysProof/Targets/DigitalPhysicsBootstrap.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
         "Build completed successfully (18229 jobs)."
       ],
-      "notes": "Not a changed file. Rebuilt only because it imports Soundness, so that checks/check_axioms_kernel_simulable.lean reads an olean built against the fix-round Soundness."
+      "notes": "Not a changed file. Rebuilt after the final Soundness build ('Built PhysProof.Targets.DigitalPhysicsBootstrap (50s)') because it imports Soundness, so that checks/check_axioms_kernel_simulable.lean reads an olean built against the round-2 Soundness."
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.CompilerIOFree",
+      "command": "cd {W} && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-1.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Foundations.ItFromBit.CompilerIOFree",
+      "exit": 0,
+      "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-svc-route-2026-11-07/round2/build-CompilerIOFree.log",
+      "last_lines": [
+        "warning: PhysProof/Foundations/ItFromBit/CompilerIOFree.lean:74:100: This line exceeds the 100 character limit, please shorten it!",
+        "You can use \"string gaps\" to format long strings: within a string quotation, using a '\\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.",
+        "",
+        "Note: This linter can be disabled with `set_option linter.style.longLine false`",
+        "✔ [204/204] Ran PhysProof.Foundations.ItFromBit.CompilerIOFree:irArts",
+        "Build completed successfully (204 jobs)."
+      ],
+      "notes": "Not changed in round 2 (sha256 equals the fix round). Wrapper run confirms it is up to date and builds."
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.PinnedComputation",
+      "command": "cd {W} && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-1.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Foundations.ItFromBit.PinnedComputation",
+      "exit": 0,
+      "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-svc-route-2026-11-07/round2/build-PinnedComputation.log",
+      "last_lines": [
+        "You can use \"string gaps\" to format long strings: within a string quotation, using a '\\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.",
+        "",
+        "Note: This linter can be disabled with `set_option linter.style.longLine false`",
+        "⚠ [1823/1823] Ran PhysProof.Foundations.ItFromBit.PinnedComputation:irArts",
+        "warning: PhysProof/Foundations/ItFromBit/PinnedComputation.lean: imports `Mathlib.Tactic.DeriveCountable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "Build completed successfully (1823 jobs)."
+      ],
+      "notes": "Not changed since the first round (sha256 equals both earlier rounds). Wrapper run confirms it is up to date and builds."
     }
   ],
   "axiom_check_command": "cd <scratch run dir> && LP=<worktree>/.lake/build/lib/lean:<worktree>/.lake/packages/*/.lake/build/lib/lean; LEAN_PATH=$LP ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean <file>.lean (sources and outputs copied to META/claude-svc-route-2026-11-07/checks/; check_axioms_pin_mutants.lean is generated by checks/gen_pin_checks.py from the in-tree pin term)",
@@ -186,11 +196,11 @@
     ]
   },
   "axiom_check_exits": {
-    "check_axioms_soundness_compiler.lean": "exit=0",
-    "check_axioms_pinned.lean": "exit=0",
-    "check_axioms_pin_mutants.lean": "exit=0 (all nine mutants fail with Type mismatch; live controls, old-form-on-mutants examples and the defeq boundary control elaborate)",
+    "check_axioms_soundness_compiler.lean": "exit=0 (output identical to the fix round)",
+    "check_axioms_pinned.lean": "exit=0 (output identical to the fix round)",
+    "check_axioms_pin_mutants.lean": "exit=0 (all twelve mutants A-L fail with Type mismatch; live controls elaborate; the fun _ _ _ form elaborates against C, D, E; the typed form without no_implicit_lambda% elaborates against J, K, L; both boundary controls, the defeq restatement and Link 1's binder made implicit, elaborate)",
     "check_axioms_pin_instrument_control.lean": "exit=1 (expected 1: #check_failure reports unexpected success on the live type)",
-    "check_axioms_kernel_simulable.lean": "exit=0"
+    "check_axioms_kernel_simulable.lean": "exit=0 (output identical to the fix round)"
   },
-  "build_gated_guards": "every headline new theorem carries assert_pure_kernel in its file (CompilerIOFree.lean:392-399, PinnedComputation.lean:348-356); Soundness.lean:791 assert_pure_kernel self_verification_chain_conclusion_degenerate; Soundness.lean:800-812 the typed-binder statement pin (an example, elaborated at every build of the module)"
+  "build_gated_guards": "every headline new theorem carries assert_pure_kernel in its file (CompilerIOFree.lean:392-399, PinnedComputation.lean:348-356); Soundness.lean:810 assert_pure_kernel self_verification_chain_conclusion_degenerate; Soundness.lean:826-838 the no_implicit_lambda%-wrapped typed-binder statement pin (an example, elaborated at every build of the module)"
 }

@@ -6,9 +6,9 @@ Worker: Claude Code (Opus 5.5), worktree
 Spec: `/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/specs/claude-svc-route-2026-11-07.md`
 (revised Unit 1', Unit 2, revised Unit 3 "PinnedComputation").
 
-Two commits: `a3e2a92e5` (first round) and a fix-round commit on top of it
-(see "Fix round" below). Line numbers in this README are for the fix-round
-head.
+Three commits: `a3e2a92e5` (first round), `a4f42847f` (fix round) and a
+round-2 commit on top of them (see "Round 2" and "Fix round" below). Line
+numbers in this README are for the round-2 head.
 
 No sorry added or removed. No axiom added. No statement or proof body of any
 existing declaration changed: Soundness.lean differs from base, with all
@@ -18,6 +18,55 @@ comments stripped, only by one `assert_pure_kernel` line and one `example`
 `self_verification_chain_conclusion_degenerate` from the declaration keyword
 to the end of the body is byte-identical with base (see `detectors.txt`).
 No count moves.
+
+## Round 2 (2026-11-07 UTC, third commit)
+
+The round-1 recheck of `a4f42847f` found one blocking defect, now fixed:
+
+* **The typed-binder pin missed implicit and instance binders at the ends.**
+  When the expected type starts with an implicit binder, or has an implicit
+  or instance-implicit binder right before the conclusion, Lean's
+  elaborator introduces that binder on its own (implicit lambda). So the
+  `a4f42847f` pin still elaborated with `{h0 : False}` added before Link 1,
+  or `[Fact False]` or `[Nonempty VEnv]` added after Link 3: a changed,
+  and in the first two cases vacuous, statement. Fixed by the reviewer's
+  preferred, verified form (Soundness.lean:826-838):
+  `example : type_of% @self_verification_chain := no_implicit_lambda% fun
+  (_ : <Link 1>) (_ : <Link 2>) (_ : <Link 3>) => no_implicit_lambda%
+  self_verification_chain_conclusion_degenerate`, binder types unchanged.
+* **Mechanism wording corrected.** Lean's `fun` elaborator discards the
+  unification of each binder type with the expected domain
+  (`propagateExpectedType` in the toolchain's `Lean/Elab/Binders.lean`
+  does `discard <| isDefEq ...`). What rejects a mismatch is the type check
+  of the body against what is left of the expected type, and the final
+  type check of the whole lambda against the live type. The pin docstring
+  (:757-794), the code comment (:812-825) and the svc docstring (:618-622)
+  now say this.
+* **Remaining boundary stated.** With this form, turning a link's explicit
+  binder into an implicit one (for example `{h_sound : ...}` for
+  `(h_sound : ...)`) is NOT caught: only binder information changes, and
+  definitional equality ignores it. The definitionally equal restatement
+  (Link 1 with the stub unfolded) is still not caught either. Both are
+  boundary controls in the mutant suite and both elaborate.
+* **Mutant suite extended** (`checks/gen_pin_checks.py`): mutants J
+  (`{h0 : False}` before Link 1), K (`[Fact False]` after Link 3) and L
+  (`[Nonempty VEnv]` after Link 3). All twelve mutants now fail with
+  `Type mismatch`. The generator also shows that the `a4f42847f` form
+  (the in-tree term with both wrappers removed) elaborates against J, K and
+  L, and adds the binder-made-implicit boundary control. The live controls
+  and the defeq boundary control still elaborate; the instrument control
+  still reports `unexpected success` (exit 1).
+
+Unchanged: `CompilerIOFree.lean` and `PinnedComputation.lean`; the statement
+and body of `self_verification_chain` and of every pre-existing declaration
+(byte-identical with base); the sorry. With comments stripped, Soundness.lean
+differs from `a4f42847f` only by the two `no_implicit_lambda%` tokens.
+
+Non-blocking items from the recheck: the `a3e2a92e5` title still overclaims
+(no-amend rule; corrected title in integrator request 2); the orphan and
+`.sorry-db` items stay integrator requests (`self_verification_chain` is now
+at line 662, from docstring growth only); the out-of-scope follow-ups stay
+listed below.
 
 ## Fix round (second commit)
 
@@ -31,11 +80,12 @@ are addressed:
    (the reviewers' probes elaborate with Link 2 replaced, and with all three
    links replaced by `False`). Fixed by the reviewers' preferred route: the
    pin's three binders now carry explicit types, spelled as the link
-   hypotheses are spelled today (Soundness.lean:800-812). The docstring
-   (:755-775), the code comment (:793-799) and the svc docstring (:617-619)
-   now say exactly what is checked: each link hypothesis, their number and
-   order, and the conclusion, up to definitional equality. The boundary is
-   stated and checked: a definitionally equal restatement (Link 1 with the
+   hypotheses are spelled today (now Soundness.lean:826-838). The fix-round
+   docstring, code comment and svc docstring said this checked each link
+   hypothesis, their number and order, and the conclusion. That was false
+   for an implicit or instance binder added first or last; round 2 fixed
+   the pin and the wording (see "Round 2"). The defeq boundary was stated
+   and checked: a definitionally equal restatement (Link 1 with the
    constant `typeCheck` stub unfolded to `TypeCheckResult.outOfFuel`) passes.
    New mutation checks: `checks/check_axioms_pin_mutants.lean` (see below).
 2. **False module-doc sentence about `kernel_simulable_by_bf`.** Replaced
@@ -59,10 +109,10 @@ are addressed:
 
 Non-blocking notes also addressed: the stale body NOTE comments of
 `self_verification_chain` and `verified_typeCheck_bf_simulable` are now
-flagged in their docstrings (:533-538, :655-659) as predating and superseded
+flagged in their docstrings (:533-538, :657-661) as predating and superseded
 by the docstring (the bodies stay byte-identical, so the "reopened s647" /
-"DO NOT close" markers stay at :683/:687, within 35 lines of the theorem at
-:660); the muddled "glue is not enough on its own" sentence is reworded
+"DO NOT close" markers stay at :685/:689, within 35 lines of the theorem at
+:662); the muddled "glue is not enough on its own" sentence is reworded
 (:524-529); `set_option maxRecDepth 100000` in CompilerIOFree.lean is now
 scoped with `in` to the three closed computations that need it (:335,
 :357, :377) instead of the whole file (the first rebuild showed
@@ -77,7 +127,7 @@ claim); README line ranges corrected; follow-up list extended.
 
 `PhysProof/Foundations/Metatheory/Soundness.lean`
 
-* `self_verification_chain_conclusion_degenerate` (line 780), docstring:
+* `self_verification_chain_conclusion_degenerate` (line 799), docstring:
   * "zero axioms (not even the standard three)" replaced by the measured
     `[propext, Classical.choice, Quot.sound]`, with both entry points named
     (`BFState.write`'s Int `==` via core `Int.instLinearOrderPackage`;
@@ -85,24 +135,28 @@ claim); README line ranges corrected; follow-up list extended.
     are absent in v4.30.0-rc1 (`Init/Data/Int/Package.lean` and
     `Init/Data/UInt/Package.lean` do not exist in that toolchain; checked in
     `~/.elan/toolchains/`), so the s803 claim predates them.
-  * "two-sided tripwire" replaced by "one-way statement pin", with what it
-    checks (each hypothesis, their number and order, the conclusion, up to
-    definitional equality) and what it does not (a definitionally equal
-    restatement; `typeCheck` becoming a real checker; a corrected statement
-    added beside this one; deleting both certificate and pin).
-* line 791: `assert_pure_kernel self_verification_chain_conclusion_degenerate`
+  * "two-sided tripwire" replaced by "one-way statement pin" (:757-794),
+    with what it checks (the content, number and order of the link
+    hypotheses, and the conclusion, up to definitional equality), how (the
+    type check of the body and of the whole lambda, not per binder), and
+    what it does not catch (a definitionally equal restatement; a link's
+    explicit binder made implicit; `typeCheck` becoming a real checker; a
+    corrected statement added beside this one; deleting both certificate
+    and pin).
+* line 810: `assert_pure_kernel self_verification_chain_conclusion_degenerate`
   (build-checked axiom claim; outside the auto-generated sorry-guard block).
-* lines 800-812: the pin, `example : type_of% @self_verification_chain :=
-  fun (_ : <Link 1>) (_ : <Link 2>) (_ : <Link 3>) =>
-  self_verification_chain_conclusion_degenerate`, binder types spelled out.
+* lines 826-838: the pin, `example : type_of% @self_verification_chain :=
+  no_implicit_lambda% fun (_ : <Link 1>) (_ : <Link 2>) (_ : <Link 3>) =>
+  no_implicit_lambda% self_verification_chain_conclusion_degenerate`, binder
+  types spelled out.
 * Route correction (spec Unit 1'(c)): docstring and module-level prose only,
   citing landed names: header `diffRationale` (lines 14-21), module doc
   "Kernel-BF Bridge" (lines 50-73), NARRATIVE (lines 153-160),
   `typeCheck_rm_simulable` docstring (lines 444-451),
   `verified_typeCheck_bf_simulable` docstring (lines 509-540),
-  `self_verification_chain` docstring (lines 578-659), and two
+  `self_verification_chain` docstring (lines 578-661), and two
   back-references in the `venv_powerset_injects` /
-  `no_injective_venv_byte_encoder` docstrings (lines 886-889). The svc
+  `no_injective_venv_byte_encoder` docstrings (lines 842-843, 912-915). The svc
   docstring no longer plans an in-place strengthening; it says the
   restatement choice is the owner's (DIRECTIVES s837) and takes no position.
 * NOT edited (they sit inside proof bodies, which the task keeps
@@ -195,18 +249,24 @@ and `pinned_factors` (both would need a Metatheory import).
   from Soundness.lean so the checks test the term that is in tree):
   * live controls: the term elaborates against `type_of%
     @self_verification_chain` and against the live type spelled out;
-  * nine mutants, each first checked well-formed (`#check (... : Prop)`
+  * twelve mutants, each first checked well-formed (`#check (... : Prop)`
     succeeds) and then shown to make the pin term fail with a type mismatch
     (`#check_failure`): A input pinned in the conclusion; B Link 1 dropped;
     C Link 2 replaced by a pinned-output form; D all three links replaced
     by unrelated Props; E all three replaced by `False`; F Link 1's
     conclusion weakened to `True`; G Link 3's fuel bound 1200 changed to
-    1300; H Links 1 and 2 swapped; I a fourth hypothesis added;
-  * the defect, shown: the first-round `fun _ _ _` form elaborates against
+    1300; H Links 1 and 2 swapped; I a fourth hypothesis added; J
+    `{h0 : False}` added before Link 1; K `[Fact False]` added after Link 3;
+    L `[Nonempty VEnv]` added after Link 3;
+  * the first-round defect, shown: the `fun _ _ _` form elaborates against
     mutants C, D and E;
-  * boundary control: Link 1 with `typeCheck env decl fuel` replaced by
+  * the fix-round defect, shown: the typed form without the two
+    `no_implicit_lambda%` wrappers elaborates against mutants J, K and L;
+  * boundary control 1: Link 1 with `typeCheck env decl fuel` replaced by
     `TypeCheckResult.outOfFuel` (definitionally equal while the stub is
     constant) elaborates, as the docstring says;
+  * boundary control 2: Link 1's explicit binder turned into an implicit
+    one (`{h_sound : ...}`) elaborates, as the docstring says;
   * instrument control (`checks/check_axioms_pin_instrument_control.lean`):
     `#check_failure` of the pin term on the live type reports "unexpected
     success", exit 1 as expected, so `#check_failure` is informative here.
@@ -229,15 +289,16 @@ and `pinned_factors` (both would need a Metatheory import).
   program class; its unpinned verdict is non-constructive and says nothing
   about BF's computational power.
 * The statement pin is one-way and up to definitional equality: it does not
-  catch a definitionally equal restatement, `typeCheck` becoming a real
-  checker, a corrected statement added beside this one, or deletion of both
-  the certificate and the pin.
+  catch a definitionally equal restatement, a link's explicit binder turned
+  into an implicit one (binder information only), `typeCheck` becoming a
+  real checker, a corrected statement added beside this one, or deletion of
+  both the certificate and the pin.
 * `PinnedComputation.lean` is not registered as the svc statement-repair spec;
   do not log it as an attempt that advances self_verification_chain.
 
 ## Relation to the open target
 
-Target: `self_verification_chain` (Soundness.lean:660, body sorry). It stays
+Target: `self_verification_chain` (Soundness.lean:662, body sorry). It stays
 DEGENERATE as typed (`self_verification_chain_conclusion_degenerate`). This
 branch (i) makes the two false docstring claims true and build-checked, (ii)
 lands the kernel certificate that the docstring's old closure route through
@@ -269,8 +330,9 @@ completeness) remains open and the restatement is Mischa's decision.
    `PinnedComputation.lean` (id `bf_pinned_computation`, blockedBy
    `bf_gap_correctness`); both blockedBy ids exist as `@dashboard` ids
    (`Compiler.lean:2`, `GapCorrectness.lean:2`).
-4. `.sorry-db` regeneration: `self_verification_chain` moved from line 574 to
-   line 660 (docstring growth only).
+4. `.sorry-db` regeneration with scan + classify (not the scan alone):
+   `self_verification_chain` moved from line 574 to line 662 (docstring
+   growth only).
 5. Follow-ups outside this task's claimed paths:
    * `Compiler.lean` docstring at `compile` (lines 384-388): "This suffices for
      demonstrating Turing completeness" overclaims; the compiler is I/O-free

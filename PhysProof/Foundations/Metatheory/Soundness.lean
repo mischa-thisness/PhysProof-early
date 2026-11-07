@@ -616,8 +616,10 @@ would suffice even against the real checker. Neither is a proof of the
 chain. The echo route is kernel-checked below
 (`self_verification_chain_conclusion_degenerate`); it works for every
 verdict function, so it covers the stub as well. The `example` after it
-pins this theorem's type: each link hypothesis, their number and order,
-and the conclusion, up to definitional equality.
+pins this theorem's type up to definitional equality: the content, number
+and order of the link hypotheses, and the conclusion. It does not see a
+definitionally equal restatement, nor a link's explicit binder turned into
+an implicit one (binder information only; the proposition is the same).
 
 **The route once named here is not available as it stands.** Earlier
 versions of this docstring named the intended proof as: Gödel-encode
@@ -755,24 +757,41 @@ theorem bf_echo_reproduces_byte (b : UInt8) :
     **A one-way statement pin, not a two-sided tripwire.** This declaration's
     own type and value never mention `self_verification_chain`, so on its own
     it would survive any restatement unchanged. The `example` directly below
-    supplies the pin. Its three binders carry explicit types, spelled as the
-    link hypotheses are spelled today, so it fails to elaborate if the type of
-    `self_verification_chain` changes in place to one that is not
-    definitionally equal to the current one: a change to the content of any
-    link hypothesis, to their number or order, or to the conclusion. This is
-    mutation-checked outside the build for nine variants (input pinned in the
-    conclusion; Link 1 dropped; Link 2 replaced by a pinned-output form; all
-    three links replaced by unrelated Props; all three replaced by `False`;
-    Link 1's conclusion weakened; Link 3's fuel bound changed; Links 1 and 2
-    swapped; a fourth hypothesis added). A restatement that is
-    definitionally equal to the current type passes: for example, writing
-    `TypeCheckResult.outOfFuel` for `typeCheck env decl fuel` in Link 1 is the
-    same proposition while `typeCheck` is the constant stub, and the pin
-    accepts it (checked). The pin does not fire when `typeCheck` becomes a
-    real checker, since the echo route survives that, nor when a corrected
-    statement is added beside this one as a new declaration. Nothing in the
-    build catches deleting both this certificate and the pin; doing so
-    without strengthening the statement re-hides the defect.
+    supplies the pin: a lambda whose three binders carry explicit types,
+    spelled as the link hypotheses are spelled today, with this certificate
+    as its body, wrapped at both ends in `no_implicit_lambda%`. The check is
+    not made binder by binder: Lean's `fun` elaborator discards the
+    unification of each binder type with the expected domain. What rejects a
+    mismatch is the type check of the body against what is left of the
+    expected type after three binders, and the final type check of the whole
+    lambda against the type of `self_verification_chain`, both up to
+    definitional equality. So the pin fails to elaborate if that type changes
+    in place to one that is not definitionally equal to the current one: a
+    change to the content of any link hypothesis, to their number or order,
+    or to the conclusion. The two `no_implicit_lambda%` wrappers are needed
+    for the number: without them the elaborator introduces, on its own, an
+    implicit or instance-implicit binder of the expected type that comes
+    before Link 1 or after Link 3, so the bare lambda elaborates with
+    `{h0 : False}` added before Link 1, or with `[Fact False]` or
+    `[Nonempty VEnv]` added after Link 3 (checked). This is mutation-checked
+    outside the build for twelve variants (input pinned in
+    the conclusion; Link 1 dropped; Link 2 replaced by a pinned-output form;
+    all three links replaced by unrelated Props; all three replaced by
+    `False`; Link 1's conclusion weakened; Link 3's fuel bound changed; Links
+    1 and 2 swapped; a fourth hypothesis added; `{h0 : False}` added before
+    Link 1; `[Fact False]` added after Link 3; `[Nonempty VEnv]` added after
+    Link 3). Two kinds of restatement pass, both checked: one definitionally
+    equal to the current type (writing `TypeCheckResult.outOfFuel` for
+    `typeCheck env decl fuel` in Link 1 is the same proposition while
+    `typeCheck` is the constant stub), and one that only turns a link's
+    explicit binder into an implicit one (`{h_sound : …}` for
+    `(h_sound : …)`), since binder information is not part of definitional
+    equality and the proposition is unchanged. The pin does not fire when
+    `typeCheck` becomes a real checker, since the echo route survives that,
+    nor when a corrected statement is added beside this one as a new
+    declaration. Nothing in the build catches deleting both this certificate
+    and the pin; doing so without strengthening the statement re-hides the
+    defect.
 
     Tagged `degenerate-by-design` for `detect-degenerate-witness.py`: the
     degenerate witness is the *content*, not an escape. -/
@@ -791,14 +810,21 @@ theorem self_verification_chain_conclusion_degenerate :
 assert_pure_kernel self_verification_chain_conclusion_degenerate
 
 -- One-way statement pin. Each binder carries its own type, spelled as the
--- link hypotheses of `self_verification_chain` are spelled today, so the
--- elaborator checks every hypothesis (and their number) against the live
--- type, and the body checks the live conclusion against the certificate,
--- all up to definitional equality. Bare `fun _ _ _` binders would take
--- their types from the expected type and check only the arity and the
--- conclusion. An `example` adds no declaration and moves no count.
+-- link hypotheses of `self_verification_chain` are spelled today, and the
+-- body is the certificate. Lean's `fun` elaborator discards the unification
+-- of each binder type with the expected domain; what rejects a mismatch is
+-- the type check of the body against the rest of the expected type and the
+-- final type check of the whole lambda against the live type, both up to
+-- definitional equality. The two `no_implicit_lambda%` wrappers stop the
+-- elaborator from introducing an implicit or instance binder of the live
+-- type on its own before Link 1 or after Link 3, so an added `{h0 : False}`
+-- or `[Fact False]` there is a mismatch too. Not caught: a link's explicit
+-- binder made implicit (binder information only; the Prop is the same).
+-- Bare `fun _ _ _` binders would take their types from the expected type
+-- and check only the arity and the conclusion. An `example` adds no
+-- declaration and moves no count.
 example : type_of% @self_verification_chain :=
-  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
       (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
@@ -809,7 +835,7 @@ example : type_of% @self_verification_chain :=
           (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
-    self_verification_chain_conclusion_degenerate
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate
 
 /-- **Why pinning the input is a type change, not a proof effort (s803).**
 

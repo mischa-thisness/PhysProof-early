@@ -7,7 +7,7 @@ def encMock : VEnv → VConstant → Nat → List UInt8 := fun _ _ fuel => [UInt
 
 -- LIVE control: the in-tree pin term elaborates against the live type.
 example : type_of% @self_verification_chain :=
-  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
       (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
@@ -18,7 +18,7 @@ example : type_of% @self_verification_chain :=
           (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
-    self_verification_chain_conclusion_degenerate
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate
 
 -- LIVE control, spelled out: the same term against the spelled live type.
 example :
@@ -38,7 +38,7 @@ example :
         ∃ (inp : List UInt8) (bfFuel : Nat),
           bfRunOnInput prog inp bfFuel =
             some [verdictByte (typeCheck env decl fuel)]) :=
-  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
       (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
@@ -49,7 +49,7 @@ example :
           (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
-    self_verification_chain_conclusion_degenerate
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate
 
 -- Instrument control: #check_failure on the live type must report
 -- 'unexpected success' (an error), so the mutant checks are informative.
@@ -77,7 +77,7 @@ example :
             some [verdictByte (typeCheck env decl fuel)])) : Prop)
 #eval IO.println "== MUTANT A_conclusion_input_pinned: pin term (expected: elaboration error)"
 #check_failure ((
-  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
       (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
@@ -88,7 +88,7 @@ example :
           (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
-    self_verification_chain_conclusion_degenerate :
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate :
   (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
       typeCheck env decl fuel = .accepted →
       ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
@@ -125,7 +125,7 @@ example :
             some [verdictByte (typeCheck env decl fuel)])) : Prop)
 #eval IO.println "== MUTANT B_link1_dropped: pin term (expected: elaboration error)"
 #check_failure ((
-  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
       (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
@@ -136,7 +136,7 @@ example :
           (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
-    self_verification_chain_conclusion_degenerate :
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate :
   (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
       ∃ (prog : List BFInstruction) (inp : List UInt8)
         (bfFuel : Nat) (output : List UInt8),
@@ -172,7 +172,7 @@ example :
             some [verdictByte (typeCheck env decl fuel)])) : Prop)
 #eval IO.println "== MUTANT C_link2_content_pinned_output: pin term (expected: elaboration error)"
 #check_failure ((
-  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
       (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
@@ -183,7 +183,7 @@ example :
           (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
-    self_verification_chain_conclusion_degenerate :
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate :
   (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
       typeCheck env decl fuel = .accepted →
       ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
@@ -215,7 +215,7 @@ example :
             some [verdictByte (typeCheck env decl fuel)])) : Prop)
 #eval IO.println "== MUTANT D_all_three_links_replaced: pin term (expected: elaboration error)"
 #check_failure ((
-  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
       (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
@@ -226,7 +226,7 @@ example :
           (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
-    self_verification_chain_conclusion_degenerate :
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate :
   (∀ (env : VEnv) (decl : VConstant) (fuel : Nat), typeCheck env decl fuel ≠ .accepted) →
   (∃ prog : List BFInstruction, ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         ∃ bfFuel, bfRunOnInput prog [] bfFuel = some [verdictByte (typeCheck env decl fuel)]) →
@@ -251,7 +251,7 @@ example :
             some [verdictByte (typeCheck env decl fuel)])) : Prop)
 #eval IO.println "== MUTANT E_all_three_links_False: pin term (expected: elaboration error)"
 #check_failure ((
-  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
       (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
@@ -262,7 +262,7 @@ example :
           (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
-    self_verification_chain_conclusion_degenerate :
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate :
   False →
   False →
   False →
@@ -293,7 +293,7 @@ example :
             some [verdictByte (typeCheck env decl fuel)])) : Prop)
 #eval IO.println "== MUTANT F_link1_content_conclusion_weakened: pin term (expected: elaboration error)"
 #check_failure ((
-  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
       (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
@@ -304,7 +304,7 @@ example :
           (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
-    self_verification_chain_conclusion_degenerate :
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate :
   (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
       typeCheck env decl fuel = .accepted → True) →
   (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
@@ -343,7 +343,7 @@ example :
             some [verdictByte (typeCheck env decl fuel)])) : Prop)
 #eval IO.println "== MUTANT G_link3_content_fuel_bound_changed: pin term (expected: elaboration error)"
 #check_failure ((
-  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
       (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
@@ -354,7 +354,7 @@ example :
           (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
-    self_verification_chain_conclusion_degenerate :
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate :
   (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
       typeCheck env decl fuel = .accepted →
       ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
@@ -394,7 +394,7 @@ example :
             some [verdictByte (typeCheck env decl fuel)])) : Prop)
 #eval IO.println "== MUTANT H_link_order_swapped: pin term (expected: elaboration error)"
 #check_failure ((
-  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
       (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
@@ -405,7 +405,7 @@ example :
           (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
-    self_verification_chain_conclusion_degenerate :
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate :
   (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
       ∃ (prog : List BFInstruction) (inp : List UInt8)
         (bfFuel : Nat) (output : List UInt8),
@@ -446,7 +446,7 @@ example :
             some [verdictByte (typeCheck env decl fuel)])) : Prop)
 #eval IO.println "== MUTANT I_extra_hypothesis: pin term (expected: elaboration error)"
 #check_failure ((
-  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
       (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
@@ -457,7 +457,7 @@ example :
           (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
-    self_verification_chain_conclusion_degenerate :
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate :
   (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
       typeCheck env decl fuel = .accepted →
       ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
@@ -470,6 +470,165 @@ example :
       bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
         some [if hasGap spec then 1 else 0]) →
   True →
+  (∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)])))
+
+-- MUTANT J_implicit_False_before_link1: the mutant type is well-formed (#check must succeed),
+-- and the in-tree pin term must FAIL to elaborate against it.
+#eval IO.println "== MUTANT J_implicit_False_before_link1: well-formedness"
+#check ((
+  ∀ {h0 : False},
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      typeCheck env decl fuel = .accepted →
+      ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      ∃ (prog : List BFInstruction) (inp : List UInt8)
+        (bfFuel : Nat) (output : List UInt8),
+        bfRunOnInput prog inp bfFuel = some output) →
+  (∀ (spec : FiniteSpectrum) (fuel : Nat)
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+      bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+        some [if hasGap spec then 1 else 0]) →
+  (∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)])) : Prop)
+#eval IO.println "== MUTANT J_implicit_False_before_link1: pin term (expected: elaboration error)"
+#check_failure ((
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        typeCheck env decl fuel = .accepted →
+        ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
+      (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
+        ∃ (prog : List BFInstruction) (inp : List UInt8)
+          (bfFuel : Nat) (output : List UInt8),
+          bfRunOnInput prog inp bfFuel = some output)
+      (_ : ∀ (spec : FiniteSpectrum) (fuel : Nat)
+          (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+        bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+          some [if hasGap spec then 1 else 0]) =>
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate :
+  ∀ {h0 : False},
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      typeCheck env decl fuel = .accepted →
+      ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      ∃ (prog : List BFInstruction) (inp : List UInt8)
+        (bfFuel : Nat) (output : List UInt8),
+        bfRunOnInput prog inp bfFuel = some output) →
+  (∀ (spec : FiniteSpectrum) (fuel : Nat)
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+      bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+        some [if hasGap spec then 1 else 0]) →
+  (∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)])))
+
+-- MUTANT K_instance_Fact_False_after_link3: the mutant type is well-formed (#check must succeed),
+-- and the in-tree pin term must FAIL to elaborate against it.
+#eval IO.println "== MUTANT K_instance_Fact_False_after_link3: well-formedness"
+#check ((
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      typeCheck env decl fuel = .accepted →
+      ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      ∃ (prog : List BFInstruction) (inp : List UInt8)
+        (bfFuel : Nat) (output : List UInt8),
+        bfRunOnInput prog inp bfFuel = some output) →
+  (∀ (spec : FiniteSpectrum) (fuel : Nat)
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+      bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+        some [if hasGap spec then 1 else 0]) →
+  ∀ [Fact False],
+  (∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)])) : Prop)
+#eval IO.println "== MUTANT K_instance_Fact_False_after_link3: pin term (expected: elaboration error)"
+#check_failure ((
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        typeCheck env decl fuel = .accepted →
+        ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
+      (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
+        ∃ (prog : List BFInstruction) (inp : List UInt8)
+          (bfFuel : Nat) (output : List UInt8),
+          bfRunOnInput prog inp bfFuel = some output)
+      (_ : ∀ (spec : FiniteSpectrum) (fuel : Nat)
+          (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+        bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+          some [if hasGap spec then 1 else 0]) =>
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate :
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      typeCheck env decl fuel = .accepted →
+      ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      ∃ (prog : List BFInstruction) (inp : List UInt8)
+        (bfFuel : Nat) (output : List UInt8),
+        bfRunOnInput prog inp bfFuel = some output) →
+  (∀ (spec : FiniteSpectrum) (fuel : Nat)
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+      bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+        some [if hasGap spec then 1 else 0]) →
+  ∀ [Fact False],
+  (∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)])))
+
+-- MUTANT L_instance_Nonempty_VEnv_after_link3: the mutant type is well-formed (#check must succeed),
+-- and the in-tree pin term must FAIL to elaborate against it.
+#eval IO.println "== MUTANT L_instance_Nonempty_VEnv_after_link3: well-formedness"
+#check ((
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      typeCheck env decl fuel = .accepted →
+      ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      ∃ (prog : List BFInstruction) (inp : List UInt8)
+        (bfFuel : Nat) (output : List UInt8),
+        bfRunOnInput prog inp bfFuel = some output) →
+  (∀ (spec : FiniteSpectrum) (fuel : Nat)
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+      bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+        some [if hasGap spec then 1 else 0]) →
+  ∀ [Nonempty VEnv],
+  (∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)])) : Prop)
+#eval IO.println "== MUTANT L_instance_Nonempty_VEnv_after_link3: pin term (expected: elaboration error)"
+#check_failure ((
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        typeCheck env decl fuel = .accepted →
+        ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
+      (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
+        ∃ (prog : List BFInstruction) (inp : List UInt8)
+          (bfFuel : Nat) (output : List UInt8),
+          bfRunOnInput prog inp bfFuel = some output)
+      (_ : ∀ (spec : FiniteSpectrum) (fuel : Nat)
+          (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+        bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+          some [if hasGap spec then 1 else 0]) =>
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate :
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      typeCheck env decl fuel = .accepted →
+      ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      ∃ (prog : List BFInstruction) (inp : List UInt8)
+        (bfFuel : Nat) (output : List UInt8),
+        bfRunOnInput prog inp bfFuel = some output) →
+  (∀ (spec : FiniteSpectrum) (fuel : Nat)
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+      bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+        some [if hasGap spec then 1 else 0]) →
+  ∀ [Nonempty VEnv],
   (∃ prog : List BFInstruction,
       ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         ∃ (inp : List UInt8) (bfFuel : Nat),
@@ -542,6 +701,41 @@ example :
         ∃ (inp : List UInt8) (bfFuel : Nat),
           bfRunOnInput prog inp bfFuel =
             some [verdictByte (typeCheck env decl fuel)]) :=
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        typeCheck env decl fuel = .accepted →
+        ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
+      (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
+        ∃ (prog : List BFInstruction) (inp : List UInt8)
+          (bfFuel : Nat) (output : List UInt8),
+          bfRunOnInput prog inp bfFuel = some output)
+      (_ : ∀ (spec : FiniteSpectrum) (fuel : Nat)
+          (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+        bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+          some [if hasGap spec then 1 else 0]) =>
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate
+
+-- ROUND-1 typed form (no `no_implicit_lambda%`) on mutants J, K, L: these
+-- ELABORATE, because the elaborator introduces the added implicit or
+-- instance binder on its own. This is the defect the wrappers fix.
+#eval IO.println "== ROUND-1 typed form on J_implicit_False_before_link1: elaborates (the defect)"
+example :
+  ∀ {h0 : False},
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      typeCheck env decl fuel = .accepted →
+      ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      ∃ (prog : List BFInstruction) (inp : List UInt8)
+        (bfFuel : Nat) (output : List UInt8),
+        bfRunOnInput prog inp bfFuel = some output) →
+  (∀ (spec : FiniteSpectrum) (fuel : Nat)
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+      bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+        some [if hasGap spec then 1 else 0]) →
+  (∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)]) :=
   fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
         typeCheck env decl fuel = .accepted →
         ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
@@ -554,4 +748,101 @@ example :
         bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
           some [if hasGap spec then 1 else 0]) =>
     self_verification_chain_conclusion_degenerate
+
+#eval IO.println "== ROUND-1 typed form on K_instance_Fact_False_after_link3: elaborates (the defect)"
+example :
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      typeCheck env decl fuel = .accepted →
+      ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      ∃ (prog : List BFInstruction) (inp : List UInt8)
+        (bfFuel : Nat) (output : List UInt8),
+        bfRunOnInput prog inp bfFuel = some output) →
+  (∀ (spec : FiniteSpectrum) (fuel : Nat)
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+      bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+        some [if hasGap spec then 1 else 0]) →
+  ∀ [Fact False],
+  (∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)]) :=
+  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        typeCheck env decl fuel = .accepted →
+        ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
+      (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
+        ∃ (prog : List BFInstruction) (inp : List UInt8)
+          (bfFuel : Nat) (output : List UInt8),
+          bfRunOnInput prog inp bfFuel = some output)
+      (_ : ∀ (spec : FiniteSpectrum) (fuel : Nat)
+          (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+        bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+          some [if hasGap spec then 1 else 0]) =>
+    self_verification_chain_conclusion_degenerate
+
+#eval IO.println "== ROUND-1 typed form on L_instance_Nonempty_VEnv_after_link3: elaborates (the defect)"
+example :
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      typeCheck env decl fuel = .accepted →
+      ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      ∃ (prog : List BFInstruction) (inp : List UInt8)
+        (bfFuel : Nat) (output : List UInt8),
+        bfRunOnInput prog inp bfFuel = some output) →
+  (∀ (spec : FiniteSpectrum) (fuel : Nat)
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+      bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+        some [if hasGap spec then 1 else 0]) →
+  ∀ [Nonempty VEnv],
+  (∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)]) :=
+  fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        typeCheck env decl fuel = .accepted →
+        ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
+      (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
+        ∃ (prog : List BFInstruction) (inp : List UInt8)
+          (bfFuel : Nat) (output : List UInt8),
+          bfRunOnInput prog inp bfFuel = some output)
+      (_ : ∀ (spec : FiniteSpectrum) (fuel : Nat)
+          (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+        bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+          some [if hasGap spec then 1 else 0]) =>
+    self_verification_chain_conclusion_degenerate
+
+#eval IO.println "== BOUNDARY: Link 1 binder made implicit elaborates (not caught)"
+-- BOUNDARY control: Link 1's explicit binder turned into an implicit one.
+-- Binder information is not part of definitional equality. Expected to ELABORATE.
+example :
+  ∀ {h_sound : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      typeCheck env decl fuel = .accepted →
+      ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u)},
+  (∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+      ∃ (prog : List BFInstruction) (inp : List UInt8)
+        (bfFuel : Nat) (output : List UInt8),
+        bfRunOnInput prog inp bfFuel = some output) →
+  (∀ (spec : FiniteSpectrum) (fuel : Nat)
+        (hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+      bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+        some [if hasGap spec then 1 else 0]) →
+  (∃ prog : List BFInstruction,
+      ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        ∃ (inp : List UInt8) (bfFuel : Nat),
+          bfRunOnInput prog inp bfFuel =
+            some [verdictByte (typeCheck env decl fuel)]) :=
+  no_implicit_lambda% fun (_ : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
+        typeCheck env decl fuel = .accepted →
+        ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u))
+      (_ : ∀ (_env : VEnv) (_decl : VConstant) (_fuel : Nat),
+        ∃ (prog : List BFInstruction) (inp : List UInt8)
+          (bfFuel : Nat) (output : List UInt8),
+          bfRunOnInput prog inp bfFuel = some output)
+      (_ : ∀ (spec : FiniteSpectrum) (fuel : Nat)
+          (_hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel),
+        bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel =
+          some [if hasGap spec then 1 else 0]) =>
+    no_implicit_lambda% self_verification_chain_conclusion_degenerate
 
