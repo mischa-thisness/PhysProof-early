@@ -1,0 +1,72 @@
+check_unit_review.lean:171:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+check_unit_review.lean:218:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+check_unit_review.lean:344:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+check_unit_review.lean:359:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+HKFix.haagKastler_is_lcqft_on_minkowski_local: 1265 consts; HaagKastler.lean: 0: []
+HKFix.haagKastler_is_lcqft_on_minkowski_local: hasMassGap-named: []
+HKFix.traceQFT: 330 consts; HaagKastler.lean: 0: []
+HKFix.traceQFT: hasMassGap-named: []
+HKFix.trace_mink_timelike_noncomm: 1179 consts; HaagKastler.lean: 0: []
+HKFix.trace_mink_timelike_noncomm: hasMassGap-named: []
+HKFix.trace_refutes_range_keyed: 1412 consts; HaagKastler.lean: 0: []
+HKFix.trace_refutes_range_keyed: hasMassGap-named: []
+HKFix.freeFunctor_fails_locality: 1160 consts; HaagKastler.lean: 0: []
+HKFix.freeFunctor_fails_locality: hasMassGap-named: []
+HKFix.trace_local_not_surjective: 1240 consts; HaagKastler.lean: 0: []
+HKFix.trace_local_not_surjective: hasMassGap-named: []
+HKFix.mink_eq_ofMixin: 1055 consts; HaagKastler.lean: 0: []
+HKFix.mink_eq_ofMixin: hasMassGap-named: []
+HKFix.region_eq_ofMixin: 1062 consts; HaagKastler.lean: 0: []
+HKFix.region_eq_ofMixin: hasMassGap-named: []
+HKFix.wall_includes_dilation_covariance: 1121 consts; HaagKastler.lean: 0: []
+HKFix.wall_includes_dilation_covariance: hasMassGap-named: []
+PhysProof.HKTheory.hasMassGap: 2381 consts; HaagKastler.lean: 11: [PhysProof.HKTheory.vacuum,
+ PhysProof.HKTheory.hasMassGap,
+ PhysProof.LocalAlgebraNet.algebraInst,
+ PhysProof.LocalAlgebraNet.algebra,
+ PhysProof.HKTheory.net,
+ PhysProof.LocalAlgebraNet.globalAlgebra,
+ PhysProof.causalComplement,
+ PhysProof.HKTheory,
+ PhysProof.LocalAlgebraNet,
+ PhysProof.LocalAlgebraNet.globalInst,
+ PhysProof.LocalAlgebraNet.embed]
+PhysProof.HKTheory.hasMassGap: hasMassGap-named: [PhysProof.HKTheory.hasMassGap]
+'HKFix.haagKastler_is_lcqft_on_minkowski_local' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+'HKFix.traceQFT' depends on axioms: [propext,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ PreservesOrientationM.placeholder]
+'HKFix.trace_refutes_range_keyed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+'HKFix.isCausalSymmetry_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HKFix.wall_includes_dilation_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+exit=0

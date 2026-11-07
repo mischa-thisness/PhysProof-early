@@ -10,7 +10,7 @@ phase: 6
 difficulty: medium
 blocks: lcqft
 blockedBy: causal_mixin, causal_complement_bridge
-desc: A new locally covariant structure, LocCovMonoidQFT, whose spacetimes carry their causal order as data and whose algebras are monoids, so that Einstein causality is stated as commutation of pushed-forward observables over causally separated images. Over it, haagKastler_is_lcqft_on_minkowski_local proves isotony as law, Haag-Kastler locality at full grade (commuting embedded observables) and covariance over causal symmetries, all sorry-free. The class is shown non-degenerate by the spacelike trace monoid, a model whose global Minkowski algebra is non-commutative, which refutes the old range-keyed causality field, and whose local algebras do not exhaust the global one.
+desc: A new locally covariant structure, LocCovMonoidQFT, whose spacetimes carry their causal order as data and whose algebras are monoids, so that Einstein causality is stated as commutation of pushed-forward observables over causally separated images. Over it, haagKastler_is_lcqft_on_minkowski_local proves isotony as law, Haag-Kastler locality at full grade (commuting embedded observables) and covariance over causal symmetries, all sorry-free. The class, which has no time-slice axiom, is shown non-degenerate by the spacelike trace monoid, a model whose global Minkowski algebra is non-commutative and which refutes the old range-keyed causality field. That model violates every time-slice axiom, contentful or not, so whether a class with a contentful time-slice axiom has a non-commutative model is open.
 relevance: The old wall haagKastler_is_lcqft_on_minkowski_unconditional (LCQFT.lean) is degenerate as stated, and its structure LocCovQFTTheory has a placeholder causality field, a range-disjointness notion of spacelike separation, and a time-slice field that collapses every model to a constant net (audit U46-009). The s920 restatement sketch (B) was refuted twice by kernel-checked probes. This module is the repaired restatement as a new declaration beside the old one; the old sorry, its record and the public count are untouched.
 ref: PhysProof/Physics/QFT/Axioms/LCQFT.lean, PhysProof/Physics/QFT/Axioms/CausalMixin.lean, PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean
 links:
@@ -46,7 +46,9 @@ and reflect the order, which is what makes them carry spacelike pairs to spaceli
 The algebras are monoids and the pushes are monoid homomorphisms, so causality can say
 `Commute`. And the structure has no time-slice field: Brunetti, Fredenhagen and Verch treat
 causality and time-slice as separate properties of the functor, and Haag-Kastler recovery
-needs only isotony and causality.
+needs only isotony and causality. The omission carries a cost the file states: the model
+below violates every time-slice axiom, a correctly keyed one included, so the class it
+shows non-degenerate is the class without time-slice.
 
 The wall itself is then short. Isotony and covariance are functoriality applied to region
 inclusions and causal symmetries; locality is the causality field applied to two region
@@ -56,10 +58,12 @@ a deep proof. So the module's weight is on showing the class is not degenerate. 
 is the spacelike trace monoid: the free monoid on spacetime points, modulo commutation of
 spacelike-separated generators (a Cartier-Foata partially commutative monoid). In it the
 generators of two timelike-related points do not commute, so the global Minkowski algebra is
-non-commutative, the old range-keyed causality field is false, and the algebra of a
-one-point region is not all of the global algebra although the old `IsCauchyMorphism` holds
-for its embedding. A mutant, the free-monoid functor with every field except causality,
-fails the locality conclusion.
+non-commutative and the old range-keyed causality field is false. In it a region's algebra
+exhausts the global one only when the region is all of Minkowski space, so the model avoids
+the U46-009 constant-net collapse but also violates every time-slice axiom, including one
+keyed on the causally convex slab around `t = 0`; whether a class with a contentful
+time-slice has a non-commutative model is open. A mutant, the free-monoid functor with every
+field except causality, fails the locality conclusion.
 -/
 
 /- PLAIN
@@ -97,7 +101,7 @@ region's own order only for causally convex regions.
 /- REFERENCES
 PAPER: Brunetti, R., Fredenhagen, K. & Verch, R., "The generally covariant locality principle", CMP 237 (2003) 31-68
   doi: 10.1007/s00220-003-0815-7
-  "Def 2.1 spacelike separation, Axiom 3 Einstein causality, Axiom 4 time-slice (kept out here), and the recovery of the Haag-Kastler net"
+  "Def 2.1 spacelike separation, Axiom 3 Einstein causality, Axiom 4 time-slice (kept out here), and the recovery of the Haag-Kastler net; numbering as cited in LCQFT.lean, not re-verified against the paper here"
 
 TEXTBOOK: Haag, R., "Local Quantum Physics: Fields, Particles, Algebras", 2nd ed. (Springer, 1996)
   url: https://doi.org/10.1007/978-3-642-61458-3
@@ -143,9 +147,15 @@ covariance over causal symmetries; and the class has a non-commutative model.
   commutative.
 * `trace_refutes_range_keyed`, `trace_refutes_range_keyed_field` — range-disjoint regions
   whose observables do not commute; the range-keyed causality field is false in `traceQFT`.
+  With `einsteinCausality_of_range_keyed` (range-keyed implies corrected) the corrected
+  field is strictly weaker.
 * `freeFunctor_fails_locality` — mutant control: without the causality field, locality fails.
-* `trace_local_not_surjective` — the old `IsCauchyMorphism` holds for a one-point region, yet
-  its algebra does not exhaust the global one: no U46-009 collapse.
+* `trace_push_surjective_iff`, `trace_violates_timeSlice`, `trace_timeSlab_not_surjective` —
+  in `traceQFT` a region's algebra exhausts the global one only for the whole of Minkowski
+  space, so `traceQFT` violates every time-slice axiom, a correctly keyed one included.
+* `trace_local_not_surjective` — the degenerate U46-009 `IsCauchyMorphism` holds for a
+  one-point region whose algebra does not exhaust the global one; only that first half is
+  specific to U46-009.
 * `mink_eq_ofMixin` — the Minkowski object is the one derived from the s799 mixin, by `rfl`.
 
 ## Why this matters
@@ -156,25 +166,39 @@ images (the separation grade of `haagKastler_is_lcqft_on_minkowski_causal`).
 
 ## Where it breaks
 
-* NOT pure kernel. Every declaration that touches a `GlobHypSpacetime` or `LocMorphism`
-  inherits the skeleton's placeholder axioms through their default fields:
-  `IsGloballyHyperbolicP.placeholder`, `HasCauchySurfaceP.placeholder`,
-  `CausallyConvexM.placeholder`, `PreservesOrientationM.placeholder` (LCQFT.lean's
-  pre-existing debt). Their guards are `assert_no_sorry`, and the axiom sets are recorded
-  in the build receipt. Pure kernel: the trace-monoid combinatorics (including
-  `trace_causality`, the causality field of the model), `CausalEmbedding.sep_map`
-  and the dilation guards.
+* NOT pure kernel, for most declarations. Everything that mentions `CausalGlobHyp.mink` or
+  `.region`, the region or symmetry embeddings, `CausalEmbedding.id` / `.comp`, or the
+  structures `LocCovMonoidFunctor` / `LocCovMonoidQFT` (whose functoriality fields mention
+  `id` and `comp`) inherits some of the skeleton's placeholder axioms through the
+  `GlobHypSpacetime` and `LocMorphism` default fields: `IsGloballyHyperbolicP.placeholder`,
+  `HasCauchySurfaceP.placeholder`, `CausallyConvexM.placeholder`,
+  `PreservesOrientationM.placeholder` (LCQFT.lean's pre-existing debt). That covers the wall,
+  `traceQFT`, every trace-model headline, and also `tracePush_id`, `tracePush_comp`,
+  `TraceModel.detGen_commute` and the Minkowski-specific counters. Their guards are
+  `assert_no_sorry`; the per-constant axiom sets are in the build receipt. Pure kernel:
+  `CausalGlobHyp.Prec` / `.Sep` / `.SepRegions` / `.ofMixin`, `CausalEmbedding.sep_map`, the
+  free-monoid lemmas, `traceCon_of_rel`, `trace_gen_commute`, `traceCon_le_ker`,
+  `tracePush_coe`, `tracePush_mk'`, `trace_causality` (the model's causality field, for
+  arbitrary embeddings), the witness-point and time-slab lemmas, and the dilation guards.
 * The locality clause is a projection of the `einsteinCausality` field; isotony and
   covariance hold for every `LocCovMonoidFunctor` (`locCovMonoidFunctor_isotony_covariance`).
   The content is that the class is non-degenerate, shown by `traceQFT`.
-* `traceQFT` is a universal combinatorial model, not a physical QFT: no C*-structure, no
-  state, no dynamics. The degenerate one-element model also inhabits the class.
+* `traceQFT` is a combinatorial model (object by object, the monoid presented by the points
+  with exactly the spacelike commutation relations), not a physical QFT: no C*-structure, no
+  state, no dynamics. No universal property among models of the class is claimed. The
+  degenerate one-element model also inhabits the class.
+* The non-degeneracy evidence covers the class WITHOUT time-slice. `traceQFT` violates every
+  time-slice axiom, contentful or not (`trace_violates_timeSlice`): a region's algebra
+  exhausts `A(Minkowski)` only when the region is all of Minkowski space, so even the
+  causally convex slab `|t| < 1` around `t = 0` fails (`trace_timeSlab_not_surjective`).
+  Whether a class with a contentful time-slice axiom has a non-commutative model is open.
 * A region object carries the ambient causal order restricted to the region; that equals the
   region's own causal order only for causally convex regions.
 * The domain category is causal, not isometric: causal symmetries include dilations
   (`isCausalSymmetry_dilation`), so the covariance clause includes scale transport. Whether
   massive theories are natural models of this class is not addressed.
-* Universe 0 only. No time-slice axiom (U46-009 decides whether one can ever be added).
+* Universe 0 only. No time-slice axiom; U46-009 decides how a contentful one would be keyed,
+  and adding any time-slice axiom excludes `traceQFT`.
 * The old wall `haagKastler_is_lcqft_on_minkowski_unconditional` (LCQFT.lean:587) is not
   touched, not closed and not re-pointed; whether to retire or re-point it is Mischa's
   decision. Nothing here states or bears on `hasMassGap`. The main wall's dependency
@@ -183,8 +207,9 @@ images (the separation grade of `haagKastler_is_lcqft_on_minkowski_causal`).
   `lorentzInner_sub_self_comm` through the bridge).
 
 Provenance: task claude-hk-causal-locality-2026-11-07 (2026-11-07); s920 verdict and both
-skeptic refutations; audit U46-009; probes check_hk_monoid_restatement.lean and
-check_unit_review.lean.
+skeptic refutations; audit U46-009; probes check_hk_monoid_restatement.lean,
+check_unit_review.lean and (for the time-slice lemmas, from the honesty review)
+rh_probe.lean, copied with sha256 receipts to META/claude-hk-causal-locality-2026-11-07/probes/.
 -/
 
 set_option autoImplicit false
@@ -275,9 +300,16 @@ observables pushed along two embeddings whose images are spacelike separated com
 
 There is deliberately NO time-slice field. Under the current skeleton the existing
 `IsCauchyMorphism` reduces to "the image is nonempty" (audit U46-009), so the existing
-`timeSlice` would make every nonempty region's algebra exhaust the global one;
-`trace_local_not_surjective` shows it would exclude `traceQFT`. A time-slice axiom can be
-added only once it is keyed on a contentful Cauchy predicate. -/
+`timeSlice` would make every nonempty region's algebra exhaust the global one. But the
+omission is not only about U46-009: the class's only non-commutative witness, `traceQFT`,
+violates EVERY time-slice axiom, contentful or not, because in it a region's algebra
+exhausts `A(Minkowski)` only when the region is all of Minkowski space
+(`trace_push_surjective_iff`, `trace_violates_timeSlice`). That includes a correctly keyed
+BFV Axiom 4: the causally convex slab `|t| < 1` around the Cauchy surface `t = 0` has a
+non-surjective push (`trace_timeSlab_not_surjective`). So the non-degeneracy evidence in
+this file covers the class WITHOUT time-slice; adding any time-slice axiom, the U46-009
+repair direction included, excludes `traceQFT`, and whether a class with a contentful
+time-slice axiom has a non-commutative model is open. -/
 structure LocCovMonoidQFT extends LocCovMonoidFunctor where
   /-- **Einstein causality**: pushed observables over causally separated images commute. -/
   einsteinCausality : ∀ (M₁ M₂ N : CausalGlobHyp) (f₁ : CausalEmbedding M₁ N)
@@ -362,7 +394,9 @@ every `LocCovMonoidFunctor` (`locCovMonoidFunctor_isotony_covariance`). This is 
 of recovering the Haag-Kastler net: the content sits in the class, which is shown
 non-degenerate by `traceQFT`, `trace_refutes_range_keyed` and `freeFunctor_fails_locality`,
 not in a deep proof. There is no C*-structure, no vacuum, no Poincare representation, and
-no time-slice axiom. Causal symmetries include dilations (`isCausalSymmetry_dilation`), so
+no time-slice axiom; `traceQFT` violates every time-slice axiom
+(`trace_violates_timeSlice`), so the non-degeneracy evidence is for the class without one.
+Causal symmetries include dilations (`isCausalSymmetry_dilation`), so
 (iii) is transport over the causal category, not the isometric one. The hypothesis of (ii)
 is `SpacelikeSeparatedRegions`, which keeps the dependency closure free of HaagKastler.lean
 constants; the `HKTheory.locality`-shaped form is the corollary
@@ -560,12 +594,21 @@ theorem trace_causality (M₁ M₂ N : CausalGlobHyp) (f₁ : CausalEmbedding M�
 
 /-- **The spacelike trace monoid model of `LocCovMonoidQFT`.** Each causally ordered
 spacetime gets the free monoid on its points modulo commutation of spacelike-separated
-letters; causal embeddings act by relabelling. It is the universal monoid-valued model in
-which exactly the commutations Einstein causality demands are imposed, and no others.
+letters; causal embeddings act by relabelling. Object by object, `TraceAlg M` is the monoid
+presented by the points of `M` with exactly the spacelike commutation relations, and
+`Con.lift` gives that presentation its universal property (any monoid map out of the free
+monoid under which the images of spacelike-separated letters commute factors through it, as
+`detectQ` and `pointCountQ` do).
 
-What this is not: a physical QFT. It has no linear or C*-structure, no state, no field
-equation. It inherits two placeholder axioms (`CausallyConvexM.placeholder`,
-`PreservesOrientationM.placeholder`) through the `LocMorphism` default fields. -/
+What this is not: a universal object of the class. No universal property of `traceQFT`
+among `LocCovMonoidQFT` models is stated or proved. Under the evident notion of morphism
+(natural families of monoid homs, not defined in this file) it is not initial: the identity
+and the trivial family sending everything to `1` are two different endomorphisms (informal
+remark, not kernel-checked). It is not a physical QFT:
+it has no linear or C*-structure, no state, no field equation, and it violates every
+time-slice axiom (`trace_violates_timeSlice`). It inherits two placeholder axioms
+(`CausallyConvexM.placeholder`, `PreservesOrientationM.placeholder`) through the
+`LocMorphism` default fields. -/
 def traceQFT : LocCovMonoidQFT where
   algebra := TraceAlg
   push := fun f => tracePush f
@@ -647,48 +690,83 @@ theorem old_cauchy_holds_for_point :
     CausallyConvexM.placeholder _, ⟨ptA, ⟨ptA, Set.mem_singleton ptA⟩, rfl⟩⟩
 
 open Classical in
-/-- Counter letters: `ptB ↦ true`, every other point erased. -/
-noncomputable def countGen (z : MinkowskiSpace) : FreeMonoid Bool :=
-  if z = ptB then FreeMonoid.of true else 1
+/-- Counter letters for a point `p`: `p ↦ true`, every other point erased. -/
+noncomputable def pointGen (p z : MinkowskiSpace) : FreeMonoid Bool :=
+  if z = p then FreeMonoid.of true else 1
 
-/-- The `ptB`-counter on words. -/
-noncomputable def countB : FreeMonoid MinkowskiSpace →* FreeMonoid Bool :=
-  FreeMonoid.lift countGen
+/-- The `p`-counter on words: the word of `true`s recording each occurrence of `p`. -/
+noncomputable def pointCount (p : MinkowskiSpace) : FreeMonoid MinkowskiSpace →* FreeMonoid Bool :=
+  FreeMonoid.lift (pointGen p)
 
-theorem countGen_commute (x y : MinkowskiSpace) : Commute (countGen x) (countGen y) := by
-  by_cases hx : x = ptB
-  · by_cases hy : y = ptB
+theorem pointGen_commute (p x y : MinkowskiSpace) : Commute (pointGen p x) (pointGen p y) := by
+  by_cases hx : x = p
+  · by_cases hy : y = p
     · rw [hx, hy]
-    · simp [countGen, hy]
-  · simp [countGen, hx]
+    · simp [pointGen, hy]
+  · simp [pointGen, hx]
 
-theorem traceCon_mink_le_ker_countB : traceCon mink ≤ Con.ker countB := by
+theorem traceCon_mink_le_ker_pointCount (p : MinkowskiSpace) :
+    traceCon mink ≤ Con.ker (pointCount p) := by
   refine Con.conGen_le.2 ?_
   rintro u v ⟨x, y, -, rfl, rfl⟩
   refine (Con.ker_rel _).2 ?_
-  simp only [countB]
-  exact (countGen_commute x y).eq
+  simp only [pointCount]
+  exact (pointGen_commute p x y).eq
 
-/-- The `ptB`-counter on the trace monoid of Minkowski space. -/
-noncomputable def countBQ : TraceAlg mink →* FreeMonoid Bool :=
-  (traceCon mink).lift countB traceCon_mink_le_ker_countB
+/-- The `p`-counter on the trace monoid of Minkowski space. It descends from words because
+its letters all commute, so it ignores every relation, spacelike or not. -/
+noncomputable def pointCountQ (p : MinkowskiSpace) : TraceAlg mink →* FreeMonoid Bool :=
+  (traceCon mink).lift (pointCount p) (traceCon_mink_le_ker_pointCount p)
 
-theorem countB_map_val (u : FreeMonoid ↥({ptA} : Set MinkowskiSpace)) :
-    countB (FreeMonoid.map Subtype.val u) = 1 := by
+theorem pointCount_map_val {O : Set MinkowskiSpace} {p : MinkowskiSpace} (hp : p ∉ O)
+    (u : FreeMonoid ↥O) : pointCount p (FreeMonoid.map Subtype.val u) = 1 := by
   refine FreeMonoid.inductionOn' u ?_ ?_
   · simp
   · rintro ⟨b, hb⟩ u ih
     rw [map_mul, map_mul, ih, FreeMonoid.map_of]
-    rw [Set.mem_singleton_iff] at hb
-    subst hb
-    simp [countB, countGen, ptB_ne_ptA.symm]
+    have hb' : b ≠ p := fun h => hp (h ▸ hb)
+    simp [pointCount, pointGen, hb']
 
-/-- Everything pushed in from the region `{ptA}` has `ptB`-count zero. -/
-theorem countBQ_push_ptA (w : TraceAlg (region {ptA})) :
-    countBQ (tracePush (regionEmbed {ptA}) w) = 1 := by
+/-- Everything pushed in from a region `O` that misses `p` has `p`-count zero. -/
+theorem pointCountQ_push_of_notMem {O : Set MinkowskiSpace} {p : MinkowskiSpace} (hp : p ∉ O)
+    (w : TraceAlg (region O)) : pointCountQ p (tracePush (regionEmbed O) w) = 1 := by
   refine Con.induction_on w (fun u => ?_)
   rw [tracePush_coe]
-  exact countB_map_val u
+  exact pointCount_map_val hp u
+
+/-- The generator of `p` has `p`-count one. -/
+theorem pointCountQ_gen (p : MinkowskiSpace) :
+    pointCountQ p ((traceCon mink).mk' (FreeMonoid.of p)) = FreeMonoid.of true := by
+  have : pointCountQ p ((traceCon mink).mk' (FreeMonoid.of p)) = pointCount p (FreeMonoid.of p) :=
+    Con.lift_coe _ _
+  rw [this]
+  simp [pointCount, pointGen]
+
+/-- The open time slab `|t| < 1`, a neighbourhood of the hyperplane `t = 0`. -/
+def timeSlab : Set MinkowskiSpace := {x | |x 0| < 1}
+
+/-- The slab contains the hyperplane `t = 0`, the standard Cauchy surface of Minkowski space
+(its Cauchy property is physics background here; the project's `HasCauchySurfaceP` is a
+placeholder and is not used). -/
+theorem timeZero_subset_timeSlab : {x : MinkowskiSpace | x 0 = 0} ⊆ timeSlab := by
+  intro x hx
+  simp only [Set.mem_ofPred_eq] at hx
+  simp [timeSlab, hx]
+
+/-- The slab is causally convex in `MinkowskiPrecedes`: anything causally between two of its
+points is in it. So its inclusion is a legitimate BFV-style Cauchy morphism candidate, not
+an artefact of a degenerate Cauchy predicate. -/
+theorem timeSlab_causallyConvex {x y z : MinkowskiSpace} (hx : x ∈ timeSlab)
+    (hy : y ∈ timeSlab) (hxz : MinkowskiPrecedes x z) (hzy : MinkowskiPrecedes z y) :
+    z ∈ timeSlab := by
+  simp only [timeSlab, Set.mem_ofPred_eq, abs_lt] at hx hy ⊢
+  obtain ⟨h1, -⟩ := hxz
+  obtain ⟨h2, -⟩ := hzy
+  exact ⟨by linarith [hx.1], by linarith [hy.2]⟩
+
+/-- `ptB = (1,0,0,0)` lies outside the open slab. -/
+theorem ptB_notMem_timeSlab : ptB ∉ timeSlab := by
+  simp [timeSlab, ptB]
 
 end TraceModel
 
@@ -723,10 +801,12 @@ theorem trace_mink_timelike_noncomm :
   rw [e1, e2] at h
   exact absurd (congrArg FreeMonoid.toList h) (by decide)
 
-/-- **The corrected causality axiom is strictly weaker than the range-keyed one.** The
+/-- **The range-keyed causality hypothesis fails to give commutation in `traceQFT`.** The
 one-point regions `{ptA}` and `{ptB}` have disjoint embedded ranges, which is exactly the
 old `LCQFT.SpacelikeSeparated` hypothesis (and the range-keyed field the LCQFT.lean TODO
-proposes), yet their embedded generators do not commute in `traceQFT`. -/
+proposes), yet their embedded generators do not commute in `traceQFT`. This is the
+strictness half of "the corrected field is strictly weaker than the range-keyed one"; the
+implication half is `einsteinCausality_of_range_keyed`. -/
 theorem trace_refutes_range_keyed :
     Disjoint (Set.range (regionEmbed {ptA}).map) (Set.range (regionEmbed {ptB}).map) ∧
     ¬ Commute (traceQFT.push (regionEmbed {ptA})
@@ -754,6 +834,22 @@ theorem trace_refutes_range_keyed_field :
         ∀ (a₁ : traceQFT.algebra M₁) (a₂ : traceQFT.algebra M₂),
           Commute (traceQFT.push f₁ a₁) (traceQFT.push f₂ a₂)) := fun hall =>
   trace_refutes_range_keyed.2 (hall _ _ _ _ _ trace_refutes_range_keyed.1 _ _)
+
+/-- **The range-keyed causality field implies the corrected one**, for every
+`LocCovMonoidFunctor`: causally separated ranges are disjoint, since a shared point would be
+spacelike from itself (`not_spacelikeSeparated_self`, reflexivity of the order). With
+`trace_refutes_range_keyed_field` (the converse fails in `traceQFT`) this makes the corrected
+field strictly weaker. -/
+theorem einsteinCausality_of_range_keyed (F : LocCovMonoidFunctor)
+    (h : ∀ (M₁ M₂ N : CausalGlobHyp) (f₁ : CausalEmbedding M₁ N) (f₂ : CausalEmbedding M₂ N),
+        Disjoint (Set.range f₁.map) (Set.range f₂.map) →
+        ∀ (a₁ : F.algebra M₁) (a₂ : F.algebra M₂), Commute (F.push f₁ a₁) (F.push f₂ a₂)) :
+    ∀ (M₁ M₂ N : CausalGlobHyp) (f₁ : CausalEmbedding M₁ N) (f₂ : CausalEmbedding M₂ N),
+      N.SepRegions (Set.range f₁.map) (Set.range f₂.map) →
+      ∀ (a₁ : F.algebra M₁) (a₂ : F.algebra M₂), Commute (F.push f₁ a₁) (F.push f₂ a₂) := by
+  intro M₁ M₂ N f₁ f₂ hsep
+  refine h M₁ M₂ N f₁ f₂ (Set.disjoint_left.2 fun x hx₁ hx₂ => ?_)
+  exact @PhysProof.not_spacelikeSeparated_self N.carrier N.order x (hsep x hx₁ x hx₂)
 
 /-! ### Mutant control: the free-monoid functor -/
 
@@ -789,30 +885,93 @@ theorem freeFunctor_fails_locality :
   have h3 := congrFun h2.1 1
   simp at h3
 
-/-! ### No U46-009 collapse -/
+/-! ### Local algebras and time-slice: `traceQFT` violates every time-slice axiom -/
 
-/-- **Local algebras do not exhaust the global one.** The old `IsCauchyMorphism` holds for
-the embedding of the one-point region `{ptA}`, yet in `traceQFT` its push is not surjective:
-the generator of `ptB` is not in its image (it has `ptB`-count one, everything from `{ptA}`
-has count zero). So there is no U46-009 collapse to a constant net, and adding the existing
-`timeSlice` field to `LocCovMonoidQFT` would exclude `traceQFT`. -/
+/-- **In `traceQFT`, a region missing a point has a non-surjective push.** If `p ∉ O`, the
+generator of `p` is not in the image of `A(O) → A(Minkowski)`: it has `p`-count one, while
+everything pushed in from `O` has `p`-count zero. -/
+theorem trace_push_not_surjective_of_notMem {O : Set MinkowskiSpace} {p : MinkowskiSpace}
+    (hp : p ∉ O) : ¬ Function.Surjective (traceQFT.push (regionEmbed O)) := by
+  intro hs
+  obtain ⟨w, hw⟩ := hs ((traceCon mink).mk' (FreeMonoid.of p))
+  have h := congrArg (TraceModel.pointCountQ p) hw
+  have h1 : TraceModel.pointCountQ p (traceQFT.push (regionEmbed O) w) = 1 :=
+    TraceModel.pointCountQ_push_of_notMem hp w
+  rw [h1, TraceModel.pointCountQ_gen] at h
+  exact absurd (congrArg FreeMonoid.toList h) (by decide)
+
+/-- **A region's algebra exhausts the global one exactly when the region is all of Minkowski
+space.** In `traceQFT`, `A(O) → A(Minkowski)` is surjective iff `O = Set.univ`.
+
+So `traceQFT` violates EVERY time-slice axiom, contentful or not: any such axiom demands
+that the push along some Cauchy morphism of a proper region be an isomorphism, in particular
+surjective (`trace_violates_timeSlice`, `trace_timeSlab_not_surjective`). -/
+theorem trace_push_surjective_iff (O : Set MinkowskiSpace) :
+    Function.Surjective (traceQFT.push (regionEmbed O)) ↔ O = Set.univ := by
+  constructor
+  · intro hs
+    by_contra hne
+    obtain ⟨p, hp⟩ := (Set.ne_univ_iff_exists_notMem O).1 hne
+    exact trace_push_not_surjective_of_notMem hp hs
+  · intro hO a
+    have hmem : ∀ x : MinkowskiSpace, x ∈ O := fun x => hO ▸ Set.mem_univ x
+    let up : MinkowskiSpace → (region O).carrier := fun x => ⟨x, hmem x⟩
+    refine Con.induction_on a (fun (w : FreeMonoid MinkowskiSpace) => ?_)
+    refine ⟨(traceCon (region O)).mk' (FreeMonoid.map up w), ?_⟩
+    change tracePush (regionEmbed O) ((traceCon (region O)).mk' (FreeMonoid.map up w))
+      = (traceCon mink).mk' w
+    rw [tracePush_mk']
+    exact congrArg (traceCon mink).mk'
+      ((TraceModel.map_comp_apply (regionEmbed O).map up w).symm.trans
+        (TraceModel.map_id_apply w))
+
+/-- **`traceQFT` violates every time-slice axiom that applies to a proper region.** Let
+`IsCauchy` be any predicate on causal embeddings, and suppose it accepts the embedding of
+some region `O ≠ Set.univ` into Minkowski space. Then the time-slice axiom keyed on it,
+"the push along every `IsCauchy` embedding is surjective" (BFV Axiom 4 asks for an
+isomorphism, which is stronger), is false in `traceQFT`.
+
+This covers the degenerate U46-009 predicate, which accepts `{ptA}`
+(`trace_local_not_surjective`), and a correctly keyed one, which accepts the causally convex
+slab `|t| < 1` around the Cauchy surface `t = 0` (`trace_timeSlab_not_surjective`). So the
+non-degeneracy evidence for `LocCovMonoidQFT` is evidence for the class WITHOUT a time-slice
+axiom: adding any time-slice axiom excludes `traceQFT`, and whether a class with a
+contentful time-slice axiom has a non-commutative model is open. -/
+theorem trace_violates_timeSlice
+    (IsCauchy : ∀ {M N : CausalGlobHyp}, CausalEmbedding M N → Prop)
+    {O : Set MinkowskiSpace} (hO : O ≠ Set.univ) (hC : IsCauchy (regionEmbed O)) :
+    ¬ (∀ {M N : CausalGlobHyp} (f : CausalEmbedding M N),
+        IsCauchy f → Function.Surjective (traceQFT.push f)) := fun hall =>
+  hO ((trace_push_surjective_iff O).1 (hall (regionEmbed O) hC))
+
+/-- **The time-slice failure is not an artefact of U46-009.** The open slab `|t| < 1`
+contains the hyperplane `t = 0` and is causally convex, so its inclusion is what a correctly
+keyed time-slice axiom (BFV Axiom 4) would accept; yet its push in `traceQFT` is not
+surjective, because `ptB = (1,0,0,0)` is outside it. -/
+theorem trace_timeSlab_not_surjective :
+    {x : MinkowskiSpace | x 0 = 0} ⊆ TraceModel.timeSlab ∧
+    (∀ x ∈ TraceModel.timeSlab, ∀ y ∈ TraceModel.timeSlab, ∀ z,
+        MinkowskiPrecedes x z → MinkowskiPrecedes z y → z ∈ TraceModel.timeSlab) ∧
+    ¬ Function.Surjective (traceQFT.push (regionEmbed TraceModel.timeSlab)) :=
+  ⟨TraceModel.timeZero_subset_timeSlab,
+   fun _ hx _ hy _ hxz hzy => TraceModel.timeSlab_causallyConvex hx hy hxz hzy,
+   trace_push_not_surjective_of_notMem TraceModel.ptB_notMem_timeSlab⟩
+
+/-- **The degenerate U46-009 Cauchy predicate holds for a one-point region whose algebra
+does not exhaust the global one.** The old `IsCauchyMorphism` holds for the embedding of
+`{ptA}` (under the skeleton's placeholders it reduces to a nonempty image), yet in `traceQFT`
+its push is not surjective. So the existing `timeSlice` field would collapse the class
+(U46-009) and exclude `traceQFT`.
+
+Only the first conjunct is specific to U46-009. The second is an instance of
+`trace_push_not_surjective_of_notMem`: `traceQFT` violates every time-slice axiom, contentful
+or not (`trace_violates_timeSlice`, `trace_timeSlab_not_surjective`), so this theorem is not
+evidence that a repaired time-slice axiom would admit `traceQFT`. -/
 theorem trace_local_not_surjective :
     IsCauchyMorphism (minkowskiRegion {ptA}) minkowskiGlobHyp (minkowskiRegionEmbed {ptA}) ∧
-    ¬ Function.Surjective (traceQFT.push (regionEmbed {ptA})) := by
-  refine ⟨TraceModel.old_cauchy_holds_for_point, ?_⟩
-  intro hs
-  obtain ⟨w, hw⟩ := hs ((traceCon mink).mk' (FreeMonoid.of ptB))
-  have h := congrArg TraceModel.countBQ hw
-  have h1 : TraceModel.countBQ (traceQFT.push (regionEmbed {ptA}) w) = 1 :=
-    TraceModel.countBQ_push_ptA w
-  have e : TraceModel.countBQ ((traceCon mink).mk' (FreeMonoid.of ptB)) = FreeMonoid.of true := by
-    have : TraceModel.countBQ ((traceCon mink).mk' (FreeMonoid.of ptB))
-        = TraceModel.countB (FreeMonoid.of ptB) :=
-      Con.lift_coe _ _
-    rw [this]
-    simp [TraceModel.countB, TraceModel.countGen]
-  rw [h1, e] at h
-  exact absurd (congrArg FreeMonoid.toList h) (by decide)
+    ¬ Function.Surjective (traceQFT.push (regionEmbed {ptA})) :=
+  ⟨TraceModel.old_cauchy_holds_for_point,
+   trace_push_not_surjective_of_notMem (p := ptB) (fun h => TraceModel.ptB_ne_ptA h)⟩
 
 /-! ### Shape (c) consumes shape (a) -/
 
@@ -835,7 +994,8 @@ theorem region_eq_ofMixin (O : Set MinkowskiSpace) :
 
 /-- **Dilations are causal symmetries.** `x ↦ 2 • x` preserves and reflects
 `MinkowskiPrecedes` (with inverse `x ↦ (1/2) • x`). So the covariance clause of the wall
-quantifies over a group that contains dilations as well as Poincare transformations: it is
+quantifies over a group that contains dilations as well as orthochronous Poincare
+transformations (time reversal is excluded, CausalMixin.lean `IsCausalSymmetry`): it is
 transport over the causal category, not over BFV's category of isometric embeddings. -/
 theorem isCausalSymmetry_dilation :
     IsCausalSymmetry (fun x : MinkowskiSpace => (2 : ℝ) • x) := by
@@ -896,6 +1056,22 @@ example (A : LocCovMonoidQFT) (O : Set MinkowskiSpace) (x : A.algebra (region O)
       = A.push (symMorph isCausalSymmetry_dilation) (A.push (regionEmbed O) x) :=
   (haagKastler_is_lcqft_on_minkowski_local A).2.2.2.2 _ isCausalSymmetry_dilation O x
 
+#check @trace_violates_timeSlice
+#check @einsteinCausality_of_range_keyed
+
+/-- `trace_violates_timeSlice` instantiated on the slab, with the predicate "is the slab's
+own region embedding into Minkowski space": even a time-slice axiom that asks only this one
+embedding's push to be surjective fails in `traceQFT`. -/
+example : ¬ (∀ {M N : CausalGlobHyp} (f : CausalEmbedding M N),
+    HEq f (regionEmbed TraceModel.timeSlab) → Function.Surjective (traceQFT.push f)) :=
+  trace_violates_timeSlice (fun f => HEq f (regionEmbed TraceModel.timeSlab))
+    (O := TraceModel.timeSlab)
+    (fun h => TraceModel.ptB_notMem_timeSlab (h ▸ Set.mem_univ _)) HEq.rfl
+
+/-- The whole of Minkowski space is the one region whose push is surjective. -/
+example : Function.Surjective (traceQFT.push (regionEmbed (Set.univ : Set MinkowskiSpace))) :=
+  (trace_push_surjective_iff _).2 rfl
+
 /-- The degenerate one-element model also inhabits the class. Inhabitation alone is
 therefore no evidence of content; the evidence is `trace_mink_timelike_noncomm` and
 `freeFunctor_fails_locality`. -/
@@ -912,8 +1088,9 @@ end PhysProof.LCQFT
 -- Mechanical-honesty guards. Grades measured by `collectAxioms` (build receipt).
 --
 -- * Pure kernel (Lean's three standard axioms only): the order-reflection lemma, the
---   trace-monoid combinatorics, Einstein causality of the trace model, and the dilation
---   boundary guards.
+--   free-monoid lemmas, the trace-monoid lemmas that do not mention `id`, `comp`, `mink` or
+--   `region` (relation, kernel and push-on-words lemmas), Einstein causality of the trace
+--   model, the witness-point and time-slab lemmas, and the dilation boundary guards.
 assert_pure_kernel PhysProof.LCQFT.CausalEmbedding.sep_map
 assert_pure_kernel PhysProof.LCQFT.TraceModel.map_id_apply
 assert_pure_kernel PhysProof.LCQFT.TraceModel.map_comp_apply
@@ -926,15 +1103,21 @@ assert_pure_kernel PhysProof.LCQFT.tracePush_mk'
 assert_pure_kernel PhysProof.LCQFT.trace_causality
 assert_pure_kernel PhysProof.LCQFT.TraceModel.ptA_precedes_ptB
 assert_pure_kernel PhysProof.LCQFT.TraceModel.ptB_ne_ptA
-assert_pure_kernel PhysProof.LCQFT.TraceModel.countGen_commute
-assert_pure_kernel PhysProof.LCQFT.TraceModel.countB_map_val
+assert_pure_kernel PhysProof.LCQFT.TraceModel.pointGen_commute
+assert_pure_kernel PhysProof.LCQFT.TraceModel.pointCount_map_val
+assert_pure_kernel PhysProof.LCQFT.TraceModel.timeZero_subset_timeSlab
+assert_pure_kernel PhysProof.LCQFT.TraceModel.timeSlab_causallyConvex
+assert_pure_kernel PhysProof.LCQFT.TraceModel.ptB_notMem_timeSlab
 assert_pure_kernel PhysProof.LCQFT.isCausalSymmetry_dilation
 assert_pure_kernel PhysProof.LCQFT.dilation_not_isometric
 --
 -- * NOT pure kernel, and honestly so: these inherit the LCQFT skeleton's placeholder axioms
 --   (IsGloballyHyperbolicP, HasCauchySurfaceP, CausallyConvexM, PreservesOrientationM —
 --   LCQFT.lean's pre-existing debt, some subset per declaration) through the
---   GlobHypSpacetime / LocMorphism default fields. None contains an admitted gap.
+--   GlobHypSpacetime / LocMorphism default fields, reached through `mink`, `region`, the
+--   region/symmetry embeddings, `CausalEmbedding.id` / `.comp`, or the functor structures.
+--   This includes the trace-model lemmas `tracePush_id` and `tracePush_comp`. None
+--   contains an admitted gap.
 assert_no_sorry PhysProof.LCQFT.CausalGlobHyp.mink_sepRegions_iff
 assert_no_sorry PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local
 assert_no_sorry PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local_hkLocality
@@ -946,13 +1129,19 @@ assert_no_sorry PhysProof.LCQFT.locCovMonoidQFT_nonempty
 assert_no_sorry PhysProof.LCQFT.TraceModel.detGen_commute
 assert_no_sorry PhysProof.LCQFT.TraceModel.traceCon_mink_le_ker
 assert_no_sorry PhysProof.LCQFT.TraceModel.old_cauchy_holds_for_point
-assert_no_sorry PhysProof.LCQFT.TraceModel.traceCon_mink_le_ker_countB
-assert_no_sorry PhysProof.LCQFT.TraceModel.countBQ_push_ptA
+assert_no_sorry PhysProof.LCQFT.TraceModel.traceCon_mink_le_ker_pointCount
+assert_no_sorry PhysProof.LCQFT.TraceModel.pointCountQ_push_of_notMem
+assert_no_sorry PhysProof.LCQFT.TraceModel.pointCountQ_gen
 assert_no_sorry PhysProof.LCQFT.trace_mink_timelike_noncomm
 assert_no_sorry PhysProof.LCQFT.trace_refutes_range_keyed
 assert_no_sorry PhysProof.LCQFT.trace_refutes_range_keyed_field
+assert_no_sorry PhysProof.LCQFT.einsteinCausality_of_range_keyed
 assert_no_sorry PhysProof.LCQFT.freeFunctor
 assert_no_sorry PhysProof.LCQFT.freeFunctor_fails_locality
+assert_no_sorry PhysProof.LCQFT.trace_push_not_surjective_of_notMem
+assert_no_sorry PhysProof.LCQFT.trace_push_surjective_iff
+assert_no_sorry PhysProof.LCQFT.trace_violates_timeSlice
+assert_no_sorry PhysProof.LCQFT.trace_timeSlab_not_surjective
 assert_no_sorry PhysProof.LCQFT.trace_local_not_surjective
 assert_no_sorry PhysProof.LCQFT.mink_eq_ofMixin
 assert_no_sorry PhysProof.LCQFT.region_eq_ofMixin

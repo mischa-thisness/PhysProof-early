@@ -1,0 +1,29 @@
+'RHReview.trace_push_not_surjective_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'RHReview.trace_slab_not_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/review-honesty/rh_probe.lean:120:10: warning: Local variable 'zero' resembles constructor 'Nat.zero' - write '.zero' (with a dot) or 'Nat.zero' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/review-honesty/rh_probe.lean:129:6: warning: Local variable 'zero' resembles constructor 'Nat.zero' - write '.zero' (with a dot) or 'Nat.zero' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+PhysProof.null_pair_not_separated: HK=2 massGap=0 sorryAx=false
+PhysProof.rightDoubleCone_leftDoubleCone_spacelikeSeparatedRegions: HK=28 massGap=0 sorryAx=false
+PhysProof.spacelikeSeparated_iff_lorentz: HK=1 massGap=0 sorryAx=false
+PhysProof.subset_causalComplement_iff: HK=2 massGap=0 sorryAx=false
+PhysProof.timelike_pair_disjoint_not_causalComplement: HK=1 massGap=0 sorryAx=false
+PhysProof.Physics.QFT.Axioms.CausalComplementBridge: 5 constants; 0 with 0 HK / 0 massGap / no sorryAx
+PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local_hkLocality: HK=2 massGap=0 sorryAx=false
+PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality: 121 constants; 120 with 0 HK / 0 massGap / no sorryAx
+exit=0

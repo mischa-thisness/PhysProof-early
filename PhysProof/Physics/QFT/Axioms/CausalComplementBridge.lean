@@ -139,9 +139,13 @@ through `subset_causalComplement_iff`.
 * Read-only dependency on HaagKastler.lean. Used directly: `causalComplement`,
   `lorentzInner_sub_self_comm`, `rightDoubleCone`, `leftDoubleCone` and
   `rightDoubleCone_leftDoubleCone_causalCompletion_separated`; the double-cone result's
-  transitive closure reaches 28 HaagKastler.lean constants, all wedge and double-cone
-  geometry. Nothing here mentions or bears on `hasMassGap`. If `causalComplement` is ever
-  redefined, this bridge must be re-checked.
+  transitive closure, proof bodies included, reaches 28 HaagKastler.lean constants: 15
+  wedge and double-cone constants, 11 causal-complement and causal-completion constants
+  (`causalComplement`, `causalComplement_antitone`, `causalCompletion` with `.eq_1` and
+  `causalCompletion_mono`, and six wedge lemmas about them), and the two Lorentz-form
+  lemmas `lorentzInner_self_eq` and `lorentzInner_sub_self_comm`. Nothing here mentions or
+  bears on `hasMassGap`. If `causalComplement` is ever redefined, this bridge must be
+  re-checked.
 * The double-cone result is about the specific pair `rightDoubleCone a`, `leftDoubleCone a`
   with `0 < a`. It is NOT a claim that any two nonempty double cones are separated (false in
   general), and it adds little beyond `spacelikeSeparatedRegions_nonvacuous` (CausalMixin)

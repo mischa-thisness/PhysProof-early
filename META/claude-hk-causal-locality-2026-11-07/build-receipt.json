@@ -1,24 +1,45 @@
 {
   "task": "claude-hk-causal-locality-2026-11-07",
-  "generated": "2026-11-07T03:29:27.953188+00:00",
+  "round": "fix round after two adversarial reviews of ee9f508ec9ad8079eb2adc978cb1cb9bcb269714",
+  "generated": "2026-11-07T04:04:03.600318+00:00",
   "base_sha": "ef1273f8925a327a336a40fbf26621847334c5a2",
+  "parent_commit": "ee9f508ec9ad8079eb2adc978cb1cb9bcb269714",
   "branch": "claude/claude-hk-causal-locality-2026-11-07",
   "toolchain": "leanprover/lean4:v4.36.0-rc2",
   "mathlib_rev": "9d581dfff2e41de989072ea63abf3daf69311520",
   "new_files": {
-    "PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean": "281a7ec8b9733ef000005df82aeca1edcb65938860afc2ea09fa3dc8b61e6b13",
-    "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean": "584a0efc87e5e3361b2db1facfeb5d1754b6bbee5b83269dfa88a455427538e9"
+    "PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean": "c92203c7bc4cbb2d535f55507fdb68b4d7880daf06ab4953005acf13455c97c0",
+    "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean": "e6c9ebfbba77cd5f3d90b7ae471be7e672798967f24cfe5d0a26434d88e09a52"
   },
   "changed_existing_files": [],
+  "meta_files": {
+    "META/claude-hk-causal-locality-2026-11-07/README.md": "e4c07811a690dc7f1bcc7b022fb312561af060ffc7bb17e9e022f710f2e555b6",
+    "META/claude-hk-causal-locality-2026-11-07/detectors.txt": "d86be3bc31f148a09b238814b3948b0675b3140c372756b833ee92ee85581c22"
+  },
   "probe_receipts": {
     "META/claude-hk-causal-locality-2026-11-07/probes/bridge_sign_mutant_check.lean": "ed43b4dd9391af07ee6304c1a60a44b95e3cbfc5f24cbff821dd1542c80099fb",
     "META/claude-hk-causal-locality-2026-11-07/probes/bridge_sign_mutant_check.out": "08843aa32af8c38042df4f795b2419dcc1f9bb70b8dcec1dac2b14552813a9a0",
     "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_all.lean": "b5a80a82bde7f525fb123c01d6dc3cf37d80aeddc88ed4434e2998102b72fd95",
     "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_all.out": "630054126b7b4ed2f81bdc489a307abeb19f24eb9bea95e27cdd9de5bfa26504",
+    "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_fix_round.lean": "e0d7e6c5b568fa26a54f08b3eaa03e1553bdab698f67e7351ac4c61b0ffc5aa0",
+    "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_fix_round.out": "ac26fd4d9b2f6c8ee16657d2a00fedfda29de5142aae961b3a6655c8ed3d1367",
     "META/claude-hk-causal-locality-2026-11-07/probes/check_hk_closure_with_proofs.lean": "71b9646e8bbe9b04c1af1bdf06229f3b77519d1043d8046c75ca316df1b61a42",
     "META/claude-hk-causal-locality-2026-11-07/probes/check_hk_closure_with_proofs.out": "8e9fa9a37bb2703ce199019945d1652b16ad1cc12f1126edd1d9a1e06ac51b92",
+    "META/claude-hk-causal-locality-2026-11-07/probes/check_hk_monoid_restatement.lean": "501e6721d47d19d531b6ca6b9ba7c709001d087ba4e90aaf008498c9190da07c",
+    "META/claude-hk-causal-locality-2026-11-07/probes/check_hk_monoid_restatement.out": "743ef4f6518c81ba3eefa89837c488ebd42e8433f8e8fe90daf45b2f71547b7a",
     "META/claude-hk-causal-locality-2026-11-07/probes/check_instrument_thm_bodies.lean": "844ae6772c751a5b9bc273773bd2bb85721c852b039cc87795e9c80cffc3a239",
-    "META/claude-hk-causal-locality-2026-11-07/probes/check_instrument_thm_bodies.out": "c29040df7ad9d56e22c676cc3582557c49e46ac422e3892ebb8f79c581dfb530"
+    "META/claude-hk-causal-locality-2026-11-07/probes/check_instrument_thm_bodies.out": "c29040df7ad9d56e22c676cc3582557c49e46ac422e3892ebb8f79c581dfb530",
+    "META/claude-hk-causal-locality-2026-11-07/probes/check_unit_review.lean": "70f93f2fd0978964df7c22314e9b23405fe144829b463c293d8e9ae6beffdba8",
+    "META/claude-hk-causal-locality-2026-11-07/probes/check_unit_review.out": "ca27e08ce2c4cc347be4acf48d01a7e816b2cfa7470b6c29038cde00babe50f4",
+    "META/claude-hk-causal-locality-2026-11-07/probes/rh_probe.lean": "7e3a97221d5e9dffe74fb4ababd0f61d6d2a7f05f3ef0ad6a2f61ab142b3eaa2",
+    "META/claude-hk-causal-locality-2026-11-07/probes/rh_probe.out": "2ee5728b28bb37b099425edf0afb5e44f421ce2c07a704d9b072fb2deb6e4649"
+  },
+  "probe_provenance": {
+    "META/claude-hk-causal-locality-2026-11-07/probes/check_hk_monoid_restatement.lean": "copied from PhysProof-scratch/claude-loop-2026-11-07/probes/haagKastler_lcqft/ (triage probe, cited in LCQFTCausalLocality.lean provenance)",
+    "META/claude-hk-causal-locality-2026-11-07/probes/check_unit_review.lean": "copied from PhysProof-scratch/claude-loop-2026-11-07/probes/haagKastler_lcqft_unitreview/ (unit-review probe, cited in provenance)",
+    "META/claude-hk-causal-locality-2026-11-07/probes/rh_probe.lean": "copied from PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/review-honesty/ (honesty reviewer; source of the time-slice lemmas landed in the fix round). Compiled against ee9f508ec.",
+    "META/claude-hk-causal-locality-2026-11-07/probes/bridge_sign_mutant_check.lean": "review probe check_bridge_controls.lean, sha256 prefix ed43b4dd matches the spec; re-run against the fix-round build: exit 0",
+    "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_fix_round.lean": "fix-round census: collectAxioms per constant, closure with proof bodies (value? allowOpaque := true), #print axioms per headline"
   },
   "builds": {
     "PhysProof.Physics.QFT.Axioms.CausalComplementBridge": {
@@ -47,9 +68,20 @@
     }
   },
   "axiom_check": {
-    "command": "LP=/home/mischa/projects/PhysProof/.worktrees/claude-hk-causal-locality-2026-11-07/.lake/build/lib/lean; for d in /home/mischa/projects/PhysProof/.worktrees/claude-hk-causal-locality-2026-11-07/.lake/packages/*/.lake/build/lib/lean; do LP=$LP:$d; done; LEAN_PATH=$LP ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_all.lean",
-    "exit_code": 0,
-    "sorryAx_occurrences": 0,
+    "probe": "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_fix_round.lean",
+    "command": "LP=/home/mischa/projects/PhysProof/.worktrees/claude-hk-causal-locality-2026-11-07/.lake/build/lib/lean; for d in /home/mischa/projects/PhysProof/.worktrees/claude-hk-causal-locality-2026-11-07/.lake/packages/*/.lake/build/lib/lean; do LP=$LP:$d; done; LEAN_PATH=$LP ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_fix_round.lean",
+    "exit_line": [
+      "exit=0"
+    ],
+    "module_summaries": [
+      "PhysProof.Physics.QFT.Axioms.CausalComplementBridge: 5 constants, 5 pure kernel",
+      "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality: 131 constants, 63 pure kernel",
+      "PhysProof.Physics.QFT.Axioms.CausalComplementBridge: 5 constants; 0 with 0 HK / 0 massGap / no sorryAx",
+      "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality: 131 constants; 130 with 0 HK / 0 massGap / no sorryAx"
+    ],
+    "sorryAx_occurrences_in_axiom_sets": 0,
+    "constants_census_count": 136,
+    "pure_kernel_count": 68,
     "print_axioms_headlines": {
       "PhysProof.spacelikeSeparated_iff_lorentz": [
         "propext",
@@ -103,6 +135,10 @@
         "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
         "PhysProof.LCQFT.PreservesOrientationM.placeholder"
       ],
+      "PhysProof.LCQFT.trace_causality": [
+        "propext",
+        "Quot.sound"
+      ],
       "PhysProof.LCQFT.traceQFT": [
         "propext",
         "Quot.sound",
@@ -140,7 +176,50 @@
         "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
         "PhysProof.LCQFT.PreservesOrientationM.placeholder"
       ],
+      "PhysProof.LCQFT.einsteinCausality_of_range_keyed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "PhysProof.LCQFT.CausallyConvexM.placeholder",
+        "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+      ],
       "PhysProof.LCQFT.freeFunctor_fails_locality": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "PhysProof.LCQFT.CausallyConvexM.placeholder",
+        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+        "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+      ],
+      "PhysProof.LCQFT.trace_push_not_surjective_of_notMem": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "PhysProof.LCQFT.CausallyConvexM.placeholder",
+        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+        "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+      ],
+      "PhysProof.LCQFT.trace_push_surjective_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "PhysProof.LCQFT.CausallyConvexM.placeholder",
+        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+        "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+      ],
+      "PhysProof.LCQFT.trace_violates_timeSlice": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "PhysProof.LCQFT.CausallyConvexM.placeholder",
+        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+        "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+      ],
+      "PhysProof.LCQFT.trace_timeSlab_not_surjective": [
         "propext",
         "Classical.choice",
         "Quot.sound",
@@ -159,6 +238,13 @@
         "PhysProof.LCQFT.PreservesOrientationM.placeholder"
       ],
       "PhysProof.LCQFT.mink_eq_ofMixin": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+      ],
+      "PhysProof.LCQFT.region_eq_ofMixin": [
         "propext",
         "Classical.choice",
         "Quot.sound",
@@ -439,42 +525,6 @@
         "Quot.sound",
         "propext"
       ],
-      "PhysProof.LCQFT.TraceModel.countB": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "PhysProof.LCQFT.TraceModel.countBQ": [
-        "Classical.choice",
-        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
-        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
-        "Quot.sound",
-        "propext"
-      ],
-      "PhysProof.LCQFT.TraceModel.countBQ_push_ptA": [
-        "Classical.choice",
-        "PhysProof.LCQFT.CausallyConvexM.placeholder",
-        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
-        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
-        "PhysProof.LCQFT.PreservesOrientationM.placeholder",
-        "Quot.sound",
-        "propext"
-      ],
-      "PhysProof.LCQFT.TraceModel.countB_map_val": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "PhysProof.LCQFT.TraceModel.countGen": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
-      "PhysProof.LCQFT.TraceModel.countGen_commute": [
-        "Classical.choice",
-        "Quot.sound",
-        "propext"
-      ],
       "PhysProof.LCQFT.TraceModel.detGen": [
         "Classical.choice",
         "Quot.sound",
@@ -516,6 +566,49 @@
         "Quot.sound",
         "propext"
       ],
+      "PhysProof.LCQFT.TraceModel.pointCount": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.LCQFT.TraceModel.pointCountQ": [
+        "Classical.choice",
+        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.LCQFT.TraceModel.pointCountQ_gen": [
+        "Classical.choice",
+        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.LCQFT.TraceModel.pointCountQ_push_of_notMem": [
+        "Classical.choice",
+        "PhysProof.LCQFT.CausallyConvexM.placeholder",
+        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+        "PhysProof.LCQFT.PreservesOrientationM.placeholder",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.LCQFT.TraceModel.pointCount_map_val": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.LCQFT.TraceModel.pointGen": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.LCQFT.TraceModel.pointGen_commute": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "PhysProof.LCQFT.TraceModel.ptA": [
         "Classical.choice",
         "Quot.sound",
@@ -536,6 +629,26 @@
         "Quot.sound",
         "propext"
       ],
+      "PhysProof.LCQFT.TraceModel.ptB_notMem_timeSlab": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.LCQFT.TraceModel.timeSlab": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.LCQFT.TraceModel.timeSlab_causallyConvex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.LCQFT.TraceModel.timeZero_subset_timeSlab": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
       "PhysProof.LCQFT.TraceModel.traceCon_mink_le_ker": [
         "Classical.choice",
         "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
@@ -543,7 +656,7 @@
         "Quot.sound",
         "propext"
       ],
-      "PhysProof.LCQFT.TraceModel.traceCon_mink_le_ker_countB": [
+      "PhysProof.LCQFT.TraceModel.traceCon_mink_le_ker_pointCount": [
         "Classical.choice",
         "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
         "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
@@ -552,6 +665,13 @@
       ],
       "PhysProof.LCQFT.dilation_not_isometric": [
         "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.LCQFT.einsteinCausality_of_range_keyed": [
+        "Classical.choice",
+        "PhysProof.LCQFT.CausallyConvexM.placeholder",
+        "PhysProof.LCQFT.PreservesOrientationM.placeholder",
         "Quot.sound",
         "propext"
       ],
@@ -692,6 +812,24 @@
         "Quot.sound",
         "propext"
       ],
+      "PhysProof.LCQFT.trace_push_not_surjective_of_notMem": [
+        "Classical.choice",
+        "PhysProof.LCQFT.CausallyConvexM.placeholder",
+        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+        "PhysProof.LCQFT.PreservesOrientationM.placeholder",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.LCQFT.trace_push_surjective_iff": [
+        "Classical.choice",
+        "PhysProof.LCQFT.CausallyConvexM.placeholder",
+        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+        "PhysProof.LCQFT.PreservesOrientationM.placeholder",
+        "Quot.sound",
+        "propext"
+      ],
       "PhysProof.LCQFT.trace_refutes_range_keyed": [
         "Classical.choice",
         "PhysProof.LCQFT.CausallyConvexM.placeholder",
@@ -709,89 +847,120 @@
         "PhysProof.LCQFT.PreservesOrientationM.placeholder",
         "Quot.sound",
         "propext"
+      ],
+      "PhysProof.LCQFT.trace_timeSlab_not_surjective": [
+        "Classical.choice",
+        "PhysProof.LCQFT.CausallyConvexM.placeholder",
+        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+        "PhysProof.LCQFT.PreservesOrientationM.placeholder",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.LCQFT.trace_violates_timeSlice": [
+        "Classical.choice",
+        "PhysProof.LCQFT.CausallyConvexM.placeholder",
+        "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+        "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+        "PhysProof.LCQFT.PreservesOrientationM.placeholder",
+        "Quot.sound",
+        "propext"
       ]
     }
   },
   "haagKastler_dependency_closure_including_proof_bodies": {
-    "probe": "META/claude-hk-causal-locality-2026-11-07/probes/check_hk_closure_with_proofs.lean",
-    "instrument_control": "PhysProof.spacelikeSeparated_iff_lorentz must show lorentzInner_sub_self_comm (only reachable through a proof body); PhysProof.HKTheory.hasMassGap must show 11",
-    "results": {
-      "PhysProof.spacelikeSeparated_iff_lorentz": {
-        "closure_size": 12392,
-        "haagKastler_constants": 1
-      },
-      "PhysProof.HKTheory.hasMassGap": {
-        "closure_size": 14492,
-        "haagKastler_constants": 11
-      },
-      "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local": {
-        "closure_size": 12472,
-        "haagKastler_constants": 0
-      },
-      "PhysProof.LCQFT.locCovMonoidFunctor_isotony_covariance": {
-        "closure_size": 12466,
-        "haagKastler_constants": 0
-      },
-      "PhysProof.LCQFT.traceQFT": {
-        "closure_size": 1354,
-        "haagKastler_constants": 0
-      },
-      "PhysProof.LCQFT.trace_mink_timelike_noncomm": {
-        "closure_size": 12609,
-        "haagKastler_constants": 0
-      },
-      "PhysProof.LCQFT.trace_refutes_range_keyed": {
-        "closure_size": 12710,
-        "haagKastler_constants": 0
-      },
-      "PhysProof.LCQFT.trace_refutes_range_keyed_field": {
-        "closure_size": 12711,
-        "haagKastler_constants": 0
-      },
-      "PhysProof.LCQFT.freeFunctor_fails_locality": {
-        "closure_size": 12484,
-        "haagKastler_constants": 0
-      },
-      "PhysProof.LCQFT.trace_local_not_surjective": {
-        "closure_size": 12698,
-        "haagKastler_constants": 0
-      },
-      "PhysProof.LCQFT.mink_eq_ofMixin": {
-        "closure_size": 12388,
-        "haagKastler_constants": 0
-      },
-      "PhysProof.LCQFT.isCausalSymmetry_dilation": {
-        "closure_size": 9362,
-        "haagKastler_constants": 0
-      },
-      "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local_hkLocality": {
-        "closure_size": 12497,
-        "haagKastler_constants": 2
-      },
-      "PhysProof.subset_causalComplement_iff": {
-        "closure_size": 12396,
-        "haagKastler_constants": 2
+    "probe": "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_fix_round.lean",
+    "walker": "type and value? (allowOpaque := true), so theorem bodies are included",
+    "constants_with_nonzero_HK_or_massGap_or_sorryAx": {
+      "PhysProof.null_pair_not_separated": {
+        "closure_size": 12415,
+        "haagKastler_constants": 2,
+        "hasMassGap_named": 0,
+        "sorryAx": false,
+        "haagKastler_list": [
+          "PhysProof.causalComplement",
+          "PhysProof.lorentzInner_sub_self_comm"
+        ]
       },
       "PhysProof.rightDoubleCone_leftDoubleCone_spacelikeSeparatedRegions": {
         "closure_size": 12665,
-        "haagKastler_constants": 28
+        "haagKastler_constants": 28,
+        "hasMassGap_named": 0,
+        "sorryAx": false,
+        "haagKastler_list": [
+          "PhysProof.DoubleCone",
+          "PhysProof.DoubleCone._proof_1",
+          "PhysProof.causalComplement",
+          "PhysProof.causalComplement_antitone",
+          "PhysProof.causalComplement_closedLeftWedge",
+          "PhysProof.causalComplement_closedRightWedge",
+          "PhysProof.causalComplement_leftWedge",
+          "PhysProof.causalComplement_rightWedge",
+          "PhysProof.causalCompletion",
+          "PhysProof.causalCompletion.eq_1",
+          "PhysProof.causalCompletion_leftWedge",
+          "PhysProof.causalCompletion_mono",
+          "PhysProof.causalCompletion_rightWedge",
+          "PhysProof.closedLeftWedge",
+          "PhysProof.closedRightWedge",
+          "PhysProof.leftDoubleCone",
+          "PhysProof.leftDoubleCone_nonempty",
+          "PhysProof.leftDoubleCone_subset_leftWedge_neg",
+          "PhysProof.leftWedge",
+          "PhysProof.lorentzInner_self_eq",
+          "PhysProof.lorentzInner_sub_self_comm",
+          "PhysProof.rightDoubleCone",
+          "PhysProof.rightDoubleCone._proof_1",
+          "PhysProof.rightDoubleCone_leftDoubleCone_causalCompletion_separated",
+          "PhysProof.rightDoubleCone_nonempty",
+          "PhysProof.rightDoubleCone_subset_rightWedge",
+          "PhysProof.rightWedge",
+          "PhysProof.rightWedge_leftWedge_neg_separated"
+        ]
+      },
+      "PhysProof.spacelikeSeparated_iff_lorentz": {
+        "closure_size": 12392,
+        "haagKastler_constants": 1,
+        "hasMassGap_named": 0,
+        "sorryAx": false,
+        "haagKastler_list": [
+          "PhysProof.lorentzInner_sub_self_comm"
+        ]
+      },
+      "PhysProof.subset_causalComplement_iff": {
+        "closure_size": 12396,
+        "haagKastler_constants": 2,
+        "hasMassGap_named": 0,
+        "sorryAx": false,
+        "haagKastler_list": [
+          "PhysProof.causalComplement",
+          "PhysProof.lorentzInner_sub_self_comm"
+        ]
       },
       "PhysProof.timelike_pair_disjoint_not_causalComplement": {
         "closure_size": 9346,
-        "haagKastler_constants": 1
+        "haagKastler_constants": 1,
+        "hasMassGap_named": 0,
+        "sorryAx": false,
+        "haagKastler_list": [
+          "PhysProof.causalComplement"
+        ]
       },
-      "PhysProof.null_pair_not_separated": {
-        "closure_size": 12415,
-        "haagKastler_constants": 2
-      },
-      "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional": {
-        "closure_size": 35,
-        "haagKastler_constants": 0
-      },
-      "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_causal": {
-        "closure_size": 12454,
-        "haagKastler_constants": 0
+      "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local_hkLocality": {
+        "closure_size": 12497,
+        "haagKastler_constants": 2,
+        "hasMassGap_named": 0,
+        "sorryAx": false,
+        "haagKastler_list": [
+          "PhysProof.causalComplement",
+          "PhysProof.lorentzInner_sub_self_comm"
+        ]
       }
-    }
+    },
+    "every_other_constant": "0 HaagKastler.lean constants, 0 hasMassGap-named constants, no sorryAx (see module_summaries)"
+  },
+  "previous_receipt_for_ee9f508ec": {
+    "axiom_check_probe": "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_all.lean",
+    "closure_probe": "META/claude-hk-causal-locality-2026-11-07/probes/check_hk_closure_with_proofs.lean"
   }
 }
