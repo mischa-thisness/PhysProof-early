@@ -2,8 +2,10 @@
 Bridge from TNLean's square-grid area law to PhysProof's `UniformAreaLaw`.
 
 PhysProof's statement is taken from `PhysProofMirror`, which copies the PhysProof
-definitions (commit ba5f0cd1e) verbatim; `META/claude-uniform-area-law-2026-10-26`
-records the fidelity check. TNLean is pinned at
+definitions (commit ba5f0cd1e): `GridState.lean` byte for byte; `GridAreaLaw.lean`
+except imports, the removed sorry theorem and the v4.35 `SimpleGraph.symm` field
+syntax; the `cut` definition text verbatim. `META/claude-uniform-area-law-2026-10-26`
+records the fidelity checks. TNLean is pinned at
 LionSR/TNLean@729d0287cc9d07376a1d1d318420f23cfe08f1c9.
 
 This package is an investigation receipt. It is not part of PhysProof's library,

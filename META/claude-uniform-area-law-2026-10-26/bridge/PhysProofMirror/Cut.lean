@@ -1,7 +1,9 @@
 /-
 Mirror of the `cut` definition in PhysProof/Targets/HolographicEntropyCone.lean
 (PhysProof commit ba5f0cd1e, lines 413-421 and the enclosing namespace). Only the
-imports that the definition needs are kept; the definition text is verbatim.
+imports that the definition needs are kept; the definition text is verbatim. The
+source file's unused section variable `{ι : Type*} [DecidableEq ι]` (line 123) is
+omitted, so the universe parameter is named `u_1` here instead of `u_2`.
 -/
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Lattice.Lemmas
