@@ -1,0 +1,168 @@
+{
+  "task": "claude-svc-route-2026-11-07",
+  "branch": "claude/claude-svc-route-2026-11-07",
+  "base_sha": "ef1273f8925a327a336a40fbf26621847334c5a2",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2 (~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2)",
+  "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520 (lake-manifest.json at base)",
+  "sha256": {
+    "PhysProof/Foundations/ItFromBit/CompilerIOFree.lean": "5231370c9aa2ec6580bc190e76441fa900781da87700b52cdb4e18d6168a0368",
+    "PhysProof/Foundations/ItFromBit/PinnedComputation.lean": "4e35fdcc485d1832cbeecebe2bb07b36f121a6b1473d3f0868e1e2272869c7a1",
+    "PhysProof/Foundations/Metatheory/Soundness.lean": "cdffc7f342d82ad36e90bf1876bc16bc7e65ca19f580c94b03fe1a3157ee8398"
+  },
+  "sha256_base_Soundness.lean": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+  "builds": [
+    {
+      "module": "PhysProof.Foundations.Metatheory.Soundness",
+      "command": "cd {W} && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-1.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Foundations.Metatheory.Soundness",
+      "exit": 0,
+      "last_lines": [
+        "You can use \"string gaps\" to format long strings: within a string quotation, using a '\\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.",
+        "",
+        "Note: This linter can be disabled with `set_option linter.style.longLine false`",
+        "⚠ [1987/1987] Ran PhysProof.Foundations.Metatheory.Soundness:irArts",
+        "warning: PhysProof/Foundations/Metatheory/Soundness.lean: imports `Mathlib.Util.AssertNoSorry` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "Build completed successfully (1987 jobs)."
+      ],
+      "notes": "Final run rebuilt the module (\"Built PhysProof.Foundations.Metatheory.Soundness\"). Only sorry warning: the pre-existing self_verification_chain (line 643). Other warnings are pre-existing style/linter and unusedVariables on unchanged declarations."
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.CompilerIOFree",
+      "command": "cd {W} && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-1.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Foundations.ItFromBit.CompilerIOFree",
+      "exit": 0,
+      "last_lines": [
+        "warning: PhysProof/Foundations/ItFromBit/CompilerIOFree.lean:74:100: This line exceeds the 100 character limit, please shorten it!",
+        "You can use \"string gaps\" to format long strings: within a string quotation, using a '\\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.",
+        "",
+        "Note: This linter can be disabled with `set_option linter.style.longLine false`",
+        "✔ [204/204] Ran PhysProof.Foundations.ItFromBit.CompilerIOFree:irArts",
+        "Build completed successfully (204 jobs)."
+      ],
+      "notes": "Module compiled (\"Built ... CompilerIOFree (3.4s)\") at the current source hash in the first run; the final run was a hash-checked no-op. Warnings at compile: module-docstring position and longLine on the PLAIN block only; no sorry."
+    },
+    {
+      "module": "PhysProof.Foundations.ItFromBit.PinnedComputation",
+      "command": "cd {W} && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-1.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Foundations.ItFromBit.PinnedComputation",
+      "exit": 0,
+      "last_lines": [
+        "You can use \"string gaps\" to format long strings: within a string quotation, using a '\\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.",
+        "",
+        "Note: This linter can be disabled with `set_option linter.style.longLine false`",
+        "⚠ [1823/1823] Ran PhysProof.Foundations.ItFromBit.PinnedComputation:irArts",
+        "warning: PhysProof/Foundations/ItFromBit/PinnedComputation.lean: imports `Mathlib.Tactic.DeriveCountable` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+        "Build completed successfully (1823 jobs)."
+      ],
+      "notes": "Final run rebuilt the module (\"Built ... PinnedComputation (2.9s)\"). Warnings: module-system import note, module-docstring position, longLine on the PLAIN block; no sorry."
+    }
+  ],
+  "axiom_check_command": "LP=<worktree>/.lake/build/lib/lean:<worktree>/.lake/packages/*/.lake/build/lib/lean; LEAN_PATH=$LP ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean <file>.lean (files in META/claude-svc-route-2026-11-07/checks/)",
+  "print_axioms": {
+    "PhysProof.Metatheory.self_verification_chain_conclusion_degenerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.Metatheory.self_verification_chain": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound",
+      "IsDefEq"
+    ],
+    "PhysProof.run_noIO": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.noIOL_compile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.compile_output_free": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.compile_never_emits_a_byte": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.no_compiled_machine_witnesses_byte_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.ioShim_halt_echoes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.ioShim_witnesses_byte_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.ioShim_inc_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.BFMirror.ofTree_toTree": [],
+    "PhysProof.instCountableListBFInstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.bfRunOnInput_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.PinnedOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.pinned_family_not_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.pinnedOn_not_universal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.gapDetector_pinned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.gap_verdict_nonconstant": [
+      "propext"
+    ],
+    "PhysProof.gap_domain_has_unpinned": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.smuggle_injective": [],
+    "PhysProof.bfEcho_prints_head": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.pinned_with_smuggling_encoder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axiom_check_exits": {
+    "check_axioms_soundness_compiler.lean": 0,
+    "check_axioms_pinned.lean": 0,
+    "check_axioms_pin_instrument_control.lean": "1 (expected: #check_failure reports unexpected success on the live type)"
+  },
+  "build_gated_guards": "every headline new theorem carries assert_pure_kernel in its file (CompilerIOFree.lean:389-396, PinnedComputation.lean:347-355); Soundness.lean:764 assert_pure_kernel self_verification_chain_conclusion_degenerate"
+}

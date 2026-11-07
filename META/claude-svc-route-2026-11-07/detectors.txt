@@ -1,0 +1,54 @@
+Honesty detectors run in worktree /home/mischa/projects/PhysProof/.worktrees/claude-svc-route-2026-11-07
+base ef1273f8925a327a336a40fbf26621847334c5a2, after all three source files were final except a one-line comment edit in PinnedComputation.lean (no declaration change).
+Makefile recipes read: conditional-form, axiom-discharge, exfalso, unused-hyp, degenerate-witness are each '@python3 scripts/<detector>.py'.
+The scripts scan source only (no lake, no subprocess, no emit) and write a report JSON; the regenerated reports were restored with git checkout -- <file> and are NOT committed.
+
+== python3 scripts/detect-conditional-form.py  (exit 0)
+   summary tail:
+     SUMMARY: 24 conditional-form, 4 tautological / 25852 total theorems
+     WARNING: 21 theorems counted as 'done' are conditional-form
+     Report: .conditional-form-report.json
+     ================================================================
+   hits naming CompilerIOFree.lean / PinnedComputation.lean: 0
+   hits naming Metatheory/Soundness.lean: 0
+== python3 scripts/detect-axiom-discharge.py  (exit 0)
+   summary tail:
+       PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean:47  classical_counts_with_background_floor
+         discharges → contagion.   (axiom at PhysProof/Linter.lean:229)
+     
+     ======================================================================
+   hits naming CompilerIOFree.lean / PinnedComputation.lean: 0
+   hits naming Metatheory/Soundness.lean: 0
+== python3 scripts/detect-exfalso-vacuous.py  (exit 0)
+   summary tail:
+     ----------------------------------------------------------------------
+       PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:298  K_auxInterp_one
+     
+     ======================================================================
+   hits naming CompilerIOFree.lean / PinnedComputation.lean: 0
+   hits naming Metatheory/Soundness.lean: 0
+== python3 scripts/detect-unused-hypothesis.py  (exit 0)
+   summary tail:
+       ... and 460 more (see .unused-hypothesis-report.json)
+     
+       ★ = high-confidence (truly cosmetic); · = low-confidence (implicit-use tactics in body)
+     ================================================================
+   hits naming CompilerIOFree.lean / PinnedComputation.lean: 0
+   hits naming Metatheory/Soundness.lean: 0
+== python3 scripts/detect-degenerate-witness.py  (exit 0)
+   summary tail:
+       HIGH   PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean:403  uv_stability
+         - registered refused escape (shape geometric-coupling-sequence, refused since s852) — RESTATE before proving; do not close as typed
+     
+     ======================================================================
+   hits naming CompilerIOFree.lean / PinnedComputation.lean: 0
+   hits naming Metatheory/Soundness.lean: 2
+
+degenerate-witness Soundness hits, compared with the committed HEAD report (.degenerate-witness-report.json at ef1273f89):
+  mode_a  self_verification_chain        HEAD line 574, now line 574 (line taken from .sorry-db, not re-scanned; pre-existing advisory, registered refused escape)
+  mode_b  typeCheck_rm_simulable         HEAD line 436, now line 461 (same pre-existing constant-lambda finding; line shift from docstring growth only)
+  registry_violations: HEAD [] , now []  (the '.refused-escapes.json' binding for self_verification_chain still finds its 'reopened s647' / 'DO NOT close' markers: the body NOTE is byte-identical)
+  No finding names any declaration added or changed by this branch.
+
+Code-identity check of Soundness.lean (all comments and docstrings stripped, base vs branch):
+  only difference = the two added lines 'assert_pure_kernel self_verification_chain_conclusion_degenerate' and the 'example : type_of% @self_verification_chain := ...' pin.

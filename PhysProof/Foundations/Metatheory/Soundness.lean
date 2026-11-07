@@ -11,10 +11,14 @@ relevance: Type uniqueness validates our signature drift detector. Soundness \
   means the verified typechecker's accept/reject is trustworthy. The \
   kernel-BF bridge closes the self-referential loop in the bootstrap.
 diffRationale: Hard. The metatheorems are stated as axioms referencing \
-  Lean4Lean proofs. The kernel-BF bridge requires encoding the typechecker \
-  as a register machine — the key unsolved step; self_verification_chain \
-  carries it as an honest sorry since s647 (its prior sorry-free form was \
-  a trivially-witnessed halting existential).
+  Lean4Lean proofs. The kernel-BF bridge requires a BF program with input \
+  and output that prints the typechecker's verdict on a pinned input \
+  encoding — the key unsolved step. The in-tree RM-to-BF compiler cannot \
+  supply it alone: it emits no I/O (compile_never_emits_a_byte, \
+  CompilerIOFree.lean). self_verification_chain carries an honest sorry \
+  since s647 (its prior sorry-free form was a trivially-witnessed halting \
+  existential); its current conclusion is itself degenerate \
+  (self_verification_chain_conclusion_degenerate).
 ref: Carneiro (2024), arXiv:2403.14064, Sections 2.3-4
 url: https://arxiv.org/abs/2403.14064
 links:
@@ -45,15 +49,25 @@ These are stated as axioms here, with references to their Lean4Lean proofs.
 
 ## The Kernel-BF Bridge
 
-The central construction for the Digital Physics Bootstrap:
+The central construction planned for the Digital Physics Bootstrap:
 
 1. Lean4Lean's typechecker is a fuel-bounded Lean 4 function (total)
 2. Total functions on finite data are register-machine computable
 3. Register machines compile to BF (`TuringComplete.lean`)
-4. Therefore the kernel's accept/reject decision is BF-computable
+4. The intended conclusion: the kernel's accept/reject decision is
+   BF-computable
 
-This gives `kernel_simulable_by_bf` (in `DigitalPhysicsBootstrap.lean`)
-a concrete proof strategy.
+Steps 2-4 are a plan, not proved here. Step 3 as it stands in tree does not
+deliver step 4: `compile` emits no `.input` and no `.output` instruction, so
+every run of a compiled machine halts with empty output or does not halt
+(`compile_output_free`, `compile_never_emits_a_byte` in
+`ItFromBit/CompilerIOFree.lean`), and
+`brainfuck_simulates_register_machine_from_zero` is halting-only, starts
+with no input, and assumes small register values. Step 4 needs a BF
+simulation theorem with input and output for an unbounded input family,
+which is not in tree. The local `typeCheck` is also still the constant
+`.outOfFuel` stub, so `kernel_simulable_by_bf` (in
+`DigitalPhysicsBootstrap.lean`) has a proof strategy, not a proof.
 
 ## Connection to PhysProof integrity
 
@@ -133,10 +147,14 @@ flagship `self_verification_chain` carries the file's one real proof-term sorry,
 in session 647: its previous conclusion was the bare halting existential (already carried
 by the empty-program witness, with two of its three link hypotheses unused), so it
 verified nothing about the chain; it now states the strong claim that a single BF program
-outputs the typechecker's verdict byte. Closing it for real requires restricting VEnv to
-finite environments and composing RM simulation correctness with the
-BF-simulates-register-machine theorem from TuringComplete.lean -- documented future
-architectural work.
+outputs the typechecker's verdict byte. That conclusion is itself degenerate (the echo
+program `,.` proves it with no link hypotheses: `self_verification_chain_conclusion_degenerate`),
+so closing the sorry as typed would verify nothing. Any honest version needs a countable
+environment type, an input encoding fixed independently of the checker, a real checker,
+and a BF simulation theorem with input and output; the in-tree RM-to-BF compiler emits no
+I/O (`compile_never_emits_a_byte`, CompilerIOFree.lean), so composing it with
+TuringComplete.lean does not suffice alone. Whether to restate the theorem is the owner's
+decision (DIRECTIVES s837).
 -/
 
 set_option autoImplicit false
@@ -420,7 +438,14 @@ A stronger simulation correctness statement would require:
 2. Defining `encodeVEnv : FiniteVEnv → Nat` and `decodeResult : RMState → TypeCheckResult`
 3. Proving `decodeResult finalState = typeCheck env decl fuel`
 
-This architectural change is documented but not yet implemented.
+This architectural change is documented but not yet implemented. Caution
+on the sketch in the proof comment below (prose, not kernel-checked): it
+keeps `∃ initState` inside `∀ env decl fuel`, so the initial state could
+carry the answer, the same slack as the `∃ inp` of
+`self_verification_chain`. A faithful version pins `initState` to an
+encoding of `(env, decl, fuel)` fixed independently of the checker. Even
+then, the compiled program cannot print a result: `compile` emits no I/O
+(`compile_never_emits_a_byte`, `ItFromBit/CompilerIOFree.lean`).
 
 **Why no `*_unconditional` companion (s647).** Per the s579
 companion-refusal boundary, a strong-simulation companion is
@@ -478,13 +503,29 @@ A stronger simulation correctness statement would be:
     bfRunOnInput prog inp bfFuel = some output ∧
     decodeOutput output = typeCheck env decl fuel`
 
-This requires:
+That sketch is itself degenerate: `∃ prog inp` sits inside the `∀`, so
+the program or its input may depend on the answer. A faithful version
+fixes one program and pins the input to an encoding of
+`(env, decl, fuel)` chosen independently of the checker.
+
+The original plan listed three ingredients:
 1. `typeCheck_rm_simulable` with simulation correctness (not just halting)
 2. `brainfuck_simulates_register_machine_from_zero` (proved in TuringComplete.lean)
 3. An encoding of typeCheck results as BF output bytes
 
-The stronger version is the concrete bridge for `kernel_simulable_by_bf`
-in `DigitalPhysicsBootstrap.lean`.
+Ingredients 1 and 2 cannot deliver an output byte as they stand. The
+in-tree compiler emits no `.input` and no `.output`
+(`compile_output_free`, `compile_never_emits_a_byte` in
+`ItFromBit/CompilerIOFree.lean`), and ingredient 2 is halting-only, starts
+from `BFState.initial []` with no input, and assumes small register values
+(`rmTraceSmall`). Input/output glue around `compile` is not enough on its
+own either: with an answer-dependent input, two I/O instructions already
+witness the unpinned one-byte shape by echoing
+(`ioShim_witnesses_byte_family`). The missing piece is a BF simulation
+theorem with input and output for an unbounded input family.
+
+The stronger version would be the concrete bridge for
+`kernel_simulable_by_bf` in `DigitalPhysicsBootstrap.lean`.
 
 Reference: arXiv:2403.14064 (verified checker) + TuringComplete.lean (BF) -/
 theorem verified_typeCheck_bf_simulable :
@@ -562,15 +603,43 @@ While `typeCheck` is the constant `.outOfFuel` stub, the literal Prop
 below is satisfiable by a constant-output BF program; and because `inp`
 is existentially quantified inside the `∀`, an input-echoing program
 would suffice even against the real checker. Neither is a proof of the
-chain — the sorry stands for the intended composite proof:
-Gödel-encode the inputs (`godelEncode`), prove RM simulation
-correctness (the strong form of `typeCheck_rm_simulable`), compile
-RM → BF (`TuringComplete.lean`), with `inp` pinned to a concrete
-encoding of `(env, decl, fuel)` once finite-`VEnv` environments land.
-At that point the statement itself is to be strengthened to remove the
-`∃ inp` slack. The three link hypotheses are retained as the chain's
-named statement shape (the bootstrap paper cites them as Links 1–3);
-the intended proof routes through the strengthened Link 2. -/
+chain. The echo route is kernel-checked below
+(`self_verification_chain_conclusion_degenerate`); it works for every
+verdict function, so it covers the stub as well. The `example` after it
+pins this theorem's type.
+
+**The route once named here is not available as it stands.** Earlier
+versions of this docstring named the intended proof as: Gödel-encode
+the inputs (`godelEncode`), prove RM simulation correctness (the strong
+form of `typeCheck_rm_simulable`), compile RM → BF (`TuringComplete.lean`),
+with `inp` pinned to a concrete encoding of `(env, decl, fuel)`. Three
+kernel-checked facts bear on that composition:
+* the compiler emits no I/O, so no `compile rm` ever outputs a byte
+  (`compile_never_emits_a_byte`), and no `compile rm` can be the
+  program of this conclusion
+  (`no_compiled_machine_witnesses_byte_family`, in
+  `ItFromBit/CompilerIOFree.lean`);
+* with I/O glue around `compile` and an input that may depend on the
+  answer, the conclusion is witnessed trivially by the same echo
+  (`ioShim_witnesses_byte_family`), so the glue, not the compiler, would
+  carry any content;
+* no faithful byte encoder of `VEnv` exists at the current type
+  (`no_injective_venv_byte_encoder`), so `inp` cannot be pinned until the
+  environment type changes.
+Any honest version needs a countable environment type, an encoder fixed
+independently of the checker, a real non-constant checker, and a BF
+simulation theorem with input and output for an unbounded input family
+(not in tree; `brainfuck_simulates_register_machine_from_zero` is
+halting-only and input-free). Whether a corrected statement replaces this
+one in place or is added beside it as a new declaration is the owner's
+decision (DIRECTIVES s837: statement changes stay gated); this docstring
+takes no position. The three link hypotheses are retained as the chain's
+named statement shape (the bootstrap paper cites them as Links 1–3).
+Link 1 is provable without `typeCheck_sound` only because the stub never
+returns `.accepted`, Link 2 as typed is the empty-program halting
+statement (`verified_typeCheck_bf_simulable`), and Link 3 is the genuine
+`gapDetectorUnary_correct`; the conclusion is provable without any of the
+three (the certificate below). -/
 theorem self_verification_chain
     -- Link 1: Lean4Lean's typeCheck is sound
     (h_sound : ∀ (env : VEnv) (decl : VConstant) (fuel : Nat),
@@ -643,12 +712,22 @@ theorem bf_echo_reproduces_byte (b : UInt8) :
 /-- **Degeneracy certificate for `self_verification_chain` — DO NOT read this
     as the chain being proved.**
 
-    This theorem proves, with **zero axioms** (not even the standard three)
-    and with all three link hypotheses absent, exactly the proposition that
-    `self_verification_chain` concludes. That is a *defect report about the
-    statement*, in the same sense as the s803 finding on
-    `mathlib_debt_limit_kernel_weak_star`: a claim provable without its
-    premises is not carrying the content its name advertises.
+    This theorem proves, using only Lean's standard three axioms
+    (`propext`, `Classical.choice`, `Quot.sound`; measured at v4.36.0-rc2
+    and build-checked by the `assert_pure_kernel` line below) and with all
+    three link hypotheses absent, exactly the proposition that
+    `self_verification_chain` concludes. Neither axiom-bearing entry point
+    comes from the certificate's own argument: `BFState.write`'s Int `==`
+    resolves through core `Int.instLinearOrderPackage`, and `bfExecOne`'s
+    loop test `s.current == 0` resolves through `instLinearOrderPackageUInt8`
+    (`collectAxioms` walks the whole interpreter definition, although `,.`
+    never takes the loop branch). Both instances are absent in Lean
+    v4.30.0-rc1, so the s803 note "zero axioms" predates them.
+
+    The theorem is a *defect report about the statement*, in the same sense
+    as the s803 finding on `mathlib_debt_limit_kernel_weak_star`: a claim
+    provable without its premises is not carrying the content its name
+    advertises.
 
     Why this is honest rather than the forbidden cheap close: the `sorry` in
     `self_verification_chain` stays exactly where it is. What lands here is
@@ -656,9 +735,16 @@ theorem bf_echo_reproduces_byte (b : UInt8) :
     conclusion cannot distinguish a real kernel-simulating Brainfuck program
     from `,.`.
 
-    **This declaration is a two-sided tripwire.** It fails to compile the day
-    the `∃ inp` slack is removed from `self_verification_chain`'s conclusion,
-    which is precisely when someone must re-read this note. Deleting it
+    **A one-way statement pin, not a two-sided tripwire.** This declaration's
+    own type and value never mention `self_verification_chain`, so on its own
+    it would survive any restatement unchanged. The `example` directly below
+    supplies the pin: it fails to elaborate if the type of
+    `self_verification_chain` changes in place (any hypothesis or the
+    conclusion; mutation-checked for a pinned-input variant and a
+    dropped-link variant). It does not fire when `typeCheck` becomes a real
+    checker, since the echo route survives that, nor when a corrected
+    statement is added beside this one as a new declaration. Nothing in the
+    build catches deleting both this certificate and the pin; doing so
     without strengthening the statement re-hides the defect.
 
     Tagged `degenerate-by-design` for `detect-degenerate-witness.py`: the
@@ -674,9 +760,19 @@ theorem self_verification_chain_conclusion_degenerate :
     ⟨[verdictByte (typeCheck env decl fuel)], 10,
       bf_echo_reproduces_byte _⟩⟩
 
+-- Build-checked axiom claim for the certificate above (standard three only).
+assert_pure_kernel self_verification_chain_conclusion_degenerate
+
+-- One-way statement pin: elaborates only while the type of
+-- `self_verification_chain` is exactly "three link hypotheses imply the
+-- degenerate conclusion". An `example` adds no declaration and moves no count.
+example : type_of% @self_verification_chain :=
+  fun _ _ _ => self_verification_chain_conclusion_degenerate
+
 /-- **Why pinning the input is a type change, not a proof effort (s803).**
 
-    The docstring above plans to remove the `∃ inp` slack by pinning `inp` to
+    The `self_verification_chain` docstring planned (until it was revised to
+    record the blocked route) to remove the `∃ inp` slack by pinning `inp` to
     "a concrete encoding of `(env, decl, fuel)`", described as blocked on
     finite-`VEnv` environments. The obstruction is sharper than difficulty.
 
@@ -745,10 +841,10 @@ theorem venvOfDefeqSet_inj : Function.Injective venvOfDefeqSet := by
 
 /-- **No faithful input encoder for `VEnv` exists (session 803).**
 
-    `self_verification_chain`'s docstring plans to remove the `∃ inp` slack
-    by pinning the Brainfuck program's input to "a concrete encoding of
-    `(env, decl, fuel)`", and records the obstruction as "blocked on
-    finite-`VEnv` environments". This theorem says the obstruction is not
+    `self_verification_chain`'s docstring planned (before its revision) to
+    remove the `∃ inp` slack by pinning the Brainfuck program's input to "a
+    concrete encoding of `(env, decl, fuel)`", and recorded the obstruction as
+    "blocked on finite-`VEnv` environments". This theorem says the obstruction is not
     difficulty and not effort: at the current type there is **no** injective
     `VEnv → List UInt8` at all, so no faithful encoding exists to pin to.
 
