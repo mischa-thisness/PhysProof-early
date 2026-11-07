@@ -16,9 +16,10 @@ bundle's own transition function, and the potentials obey the inhomogeneous gaug
 `A_j = (g A_i − dg) g*`. A path `γ` in the base lifts horizontally from a starting point
 `p₀ ∈ π⁻¹(γ 0)` exactly when, in every chart, its fibre coordinate solves the
 parallel-transport ODE `ġ = −A(γ)(γ′) g`. Kobayashi–Nomizu, *Foundations of Differential
-Geometry* I, Prop. II.3.1, states: the horizontal lift exists, is unique, and is
-right-equivariant, `R_a` maps the lift from `p₀` to the lift from `p₀ a`. Nakahara,
-*Geometry, Topology and Physics* (2nd ed.), §10.1–10.3, gives the local-potential form.
+Geometry* I, §II.3, Prop. 3.1 states that the horizontal lift exists and is unique; the
+remark on `R_a` that follows it gives right-equivariance, `R_a` maps the lift from `p₀` to the
+lift from `p₀ a`. Nakahara, *Geometry, Topology and Physics* (2nd ed.), §10.1–10.3, gives the
+local-potential form.
 
 This module connects the project's two existing pictures of that statement.
 
@@ -136,8 +137,9 @@ def starChartEquiv (i : ι) (x : E) (hx : x ∈ LTB.baseSet i) :
 open Classical in
 /-- **Total fibre coordinate attached to chart `i`.** On `baseSet i` it is the star chart
 coordinate. Off `baseSet i` it uses a classically chosen covering chart. That branch only
-makes the coordinate total, as `NormedTransportAtlas.coord` requires; nothing in this module
-reads it, because every atlas statement is guarded by membership in the chart domain. -/
+makes the coordinate total, as `NormedTransportAtlas.coord` requires. `starCoordEquiv_smul`
+proves the action law on that branch too, but no result's truth depends on the branch's
+value, because every atlas statement is guarded by membership in the chart domain. -/
 def starCoordEquiv (i : ι) (x : E) : {p : P // LTB.proj p = x} ≃ unitary 𝔸 :=
   if hx : x ∈ LTB.baseSet i then LTB.starChartEquiv i x hx
   else LTB.starChartEquiv (LTB.exists_mem_baseSet x).choose x
@@ -179,10 +181,11 @@ omit [NormedSpace ℝ E] [NormedAlgebra ℝ 𝔸] [StarModule ℝ 𝔸] in
 /-- **Mutant control, general form.** Suppose the UN-starred chart coordinate obeyed a
 left-transition law `c_j = val * c_i` on the whole fibre over `x`, the shape
 `NormedTransportAtlas.coord_change` asks for. Then the bundle transition `g_ij x` would
-commute with every unitary. In a non-abelian structure group (`fourDim_unstarred_no_left_law`)
-the law therefore fails, so the `star` in the bridge is load-bearing, not cosmetic.
-It says nothing about whether a non-central transition can occur; the 4D witness supplies
-one. -/
+commute with every unitary. Wherever `g_ij x` is non-central, as on the 4D witness
+(`fourDim_unstarred_no_left_law`), the law therefore fails, so the `star` in the bridge is
+load-bearing, not cosmetic. (Where `g_ij x` is central, for instance `g_ij x = 1`, the law
+can hold even in a non-abelian group.) It says nothing about whether a non-central
+transition can occur; the 4D witness supplies one. -/
 theorem commute_of_unstarred_left_law {i j : ι} {x : E} (hi : x ∈ LTB.baseSet i)
     (hj : x ∈ LTB.baseSet j) (val : 𝔸)
     (hval : ∀ p : P, LTB.proj p = x →
@@ -213,7 +216,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 form.** It consists of local potentials `conn i` (skew-adjoint `𝔸`-valued one-forms) on each
 patch, compatible with the bundle's OWN transition functions through the inhomogeneous gauge
 law `A_j = (s A_i − ds) s*`, where `s = starTrans i j`. This is the law of
-`OpenBaseFrameChange` (Nakahara §10.3, with transitions written in star coordinates).
+`OpenBaseFrameChange` (Nakahara §10.1.3, the compatibility condition on local connection
+forms, with transitions written in star coordinates).
 
 **Regularity: analytic, not smooth.** `trans_smooth` is stated at order `ω`, and
 `OpenBaseConnection.smooth` uses `ContDiffOn ℝ ⊤`, which in the pinned Mathlib also IS `ω`.
@@ -351,11 +355,11 @@ theorem horizontalP_unique [CompleteSpace 𝔸] (A : BundleConnection LTB) {a b 
     ⟨hl₁, hh₁, rfl⟩ ⟨hl₂, hh₂, h0.symm⟩
 
 omit [StarModule ℝ 𝔸] in
-/-- **Right-equivariance of horizontality** (Kobayashi–Nomizu I, Prop. II.3.1(b), in the
-left-action convention of `LocalTriviality`). If `l` is a horizontal lift of `γ`, so is
-`t ↦ h • l t`. In star coordinates the left action is right multiplication by `star h`
-(`star_coord_smul`), and right multiplication by a constant preserves solutions of
-`ġ = −A g` (`HasDerivWithinAt.mul_const`). -/
+/-- **Right-equivariance of horizontality** (Kobayashi–Nomizu I, §II.3, Prop. 3.1 and the
+remark on `R_a` that follows, in the left-action convention of `LocalTriviality`). If `l` is a
+horizontal lift of `γ`, so is `t ↦ h • l t`. In star coordinates the left action is right
+multiplication by `star h` (`star_coord_smul`), and right multiplication by a constant
+preserves solutions of `ġ = −A g` (`HasDerivWithinAt.mul_const`). -/
 theorem IsHorizontalP.smul (A : BundleConnection LTB) {a b : ℝ} {γ : BaseIntervalPath E a b}
     {l : Icc a b → P} (hl : ∀ t, LTB.proj (l t) = γ.pos t) (hh : A.IsHorizontalP γ l)
     (h : unitary 𝔸) : A.IsHorizontalP γ (fun t => h • l t) := by
@@ -466,9 +470,10 @@ theorem horizontalLift_exists_bundle [CompleteSpace 𝔸] (A : BundleConnection 
   (A.horizontalLift_existsUnique_bundle γ p₀ hp₀).exists
 
 /-- **Uniqueness half**: two horizontal lifts with the same start agree everywhere. This is
-the corrected counterpart of `horizontalLift_unique`, the half consumed by
-`parallelTransport` and `parallelTransport_const_loop` in the legacy file. It is not a proof
-of that legacy statement. -/
+the corrected counterpart of `horizontalLift_unique`, the half consumed directly by
+`parallelTransport_const_loop` (and transitively by `holonomyGroup_one_mem`) in the legacy
+file; `parallelTransport` itself uses only the existence half. It is not a proof of that
+legacy statement. -/
 theorem horizontalLift_unique_bundle [CompleteSpace 𝔸] (A : BundleConnection LTB)
     (γ : BaseIntervalPath E 0 1) {l₁ l₂ : Icc (0 : ℝ) 1 → P}
     (hl₁ : ∀ t, LTB.proj (l₁ t) = γ.pos t) (hh₁ : A.IsHorizontalP γ l₁)
@@ -476,10 +481,10 @@ theorem horizontalLift_unique_bundle [CompleteSpace 𝔸] (A : BundleConnection 
     (h0 : l₁ ⟨0, le_rfl, zero_le_one⟩ = l₂ ⟨0, le_rfl, zero_le_one⟩) : l₁ = l₂ :=
   A.horizontalP_unique γ zero_le_one hl₁ hh₁ hl₂ hh₂ h0
 
-/-- **Equivariance of the unique lift** (Kobayashi–Nomizu I, Prop. II.3.1(b)). If `l` is the
-horizontal lift from `p₀` and `l'` is the horizontal lift from `h • p₀`, then
-`l' = h • l` pointwise. In the left-action convention of `LocalTriviality`, the structure
-group acts on lifts by the same left action. -/
+/-- **Equivariance of the unique lift** (Kobayashi–Nomizu I, §II.3, Prop. 3.1 and the remark
+on `R_a` that follows). If `l` is the horizontal lift from `p₀` and `l'` is the horizontal lift
+from `h • p₀`, then `l' = h • l` pointwise. In the left-action convention of
+`LocalTriviality`, the structure group acts on lifts by the same left action. -/
 theorem horizontalLift_smul_bundle [CompleteSpace 𝔸] (A : BundleConnection LTB)
     (γ : BaseIntervalPath E 0 1) (h : unitary 𝔸) {l l' : Icc (0 : ℝ) 1 → P}
     (hl : ∀ t, LTB.proj (l t) = γ.pos t) (hh : A.IsHorizontalP γ l)
@@ -767,6 +772,7 @@ assert_no_sorry LocallyTrivialPrincipalBundle.star_coord_smul
 assert_no_sorry LocallyTrivialPrincipalBundle.starChartEquiv_smul
 assert_no_sorry LocallyTrivialPrincipalBundle.starCoordEquiv_smul
 assert_no_sorry LocallyTrivialPrincipalBundle.commute_of_unstarred_left_law
+assert_no_sorry BundleConnection
 assert_no_sorry BundleConnection.toAtlas
 assert_no_sorry BundleConnection.toAtlas_covers
 assert_no_sorry BundleConnection.isHorizontalP_iff
@@ -805,6 +811,7 @@ assert_pure_kernel LocallyTrivialPrincipalBundle.star_coord_smul
 assert_pure_kernel LocallyTrivialPrincipalBundle.starChartEquiv_smul
 assert_pure_kernel LocallyTrivialPrincipalBundle.starCoordEquiv_smul
 assert_pure_kernel LocallyTrivialPrincipalBundle.commute_of_unstarred_left_law
+assert_pure_kernel BundleConnection
 assert_pure_kernel BundleConnection.toAtlas
 assert_pure_kernel BundleConnection.toAtlas_covers
 assert_pure_kernel BundleConnection.isHorizontalP_iff
