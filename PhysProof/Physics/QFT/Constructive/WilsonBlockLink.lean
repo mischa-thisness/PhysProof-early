@@ -12,17 +12,20 @@ import PhysProof.Util.AssertPureKernel
 /-!
 # The exact decimation block-link map from torus side `2m` to side `m`
 
-**Physics.** The simplest position-space renormalization-group map for a
-lattice gauge field halves the lattice: the coarse link from coarse site `x`
-in direction `μ` is the parallel transport along the two fine links it covers,
+**Physics.** A simple blocking map of the kind used in position-space
+renormalization-group treatments of lattice gauge fields halves the lattice:
+the coarse link from coarse site `x` in direction `μ` is the parallel
+transport along the two fine links it covers,
 
   `U'(x, μ) = U(2x, μ) · U(2x + μ̂, μ)`.
 
 This is the decimation half of the Migdal-Kadanoff recursion for lattice
 gauge theories (A. A. Migdal, Sov. Phys. JETP 42 (1975) 413; L. P. Kadanoff,
-Ann. Phys. 100 (1976) 359), applied here exactly and without bond moving, and
-the kind of blocking whose iterates underlie Monte Carlo renormalization-group
-matching (R. H. Swendsen, Phys. Rev. Lett. 42 (1979) 859). The blocked law is
+Ann. Phys. 100 (1976) 359), applied here exactly and without bond moving. It
+is a blocking of the kind iterated in Monte Carlo renormalization-group
+matching (R. H. Swendsen, Phys. Rev. Lett. 42 (1979) 859, introduced the
+method for spin systems; gauge-theory MCRG blockings usually add staples to
+the link product, which this map does not). The blocked law is
 the pushforward of the actual fine Wilson-Gibbs law (K. G. Wilson, Phys. Rev.
 D 10 (1974) 2445) under this map.
 
@@ -168,7 +171,7 @@ theorem fineParity_shift_self (y : Site d (2 * m)) (μ : Fin d) :
 
 /-- **Disjointness**: distinct coarse links use disjoint fine links (the first
 and second half-links are told apart by the parity of the `μ` coordinate). -/
-theorem fineLink_injective [NeZero m] : Function.Injective (fineLink (d := d) (m := m)) := by
+theorem fineLink_injective : Function.Injective (fineLink (d := d) (m := m)) := by
   have hone : (1 : ZMod 2) ≠ 0 := by decide
   rintro (⟨x, μ⟩ | ⟨x, μ⟩) (⟨y, ν⟩ | ⟨y, ν⟩) h <;>
     simp only [fineLink, Prod.mk.injEq] at h <;> obtain ⟨h1, rfl⟩ := h
@@ -310,8 +313,9 @@ theorem wilsonGibbsAction_blockLink [NeZero m] (U : ConfigSpace N (Edge d (2 * m
 variable [NeZero m]
 
 /-- **The exact blocked law**: the pushforward of the actual fine Wilson-Gibbs
-law on side `2m` under the block-link map. An exact decimation RG law; no
-matching and no effective coupling. -/
+law on side `2m` under the block-link map: the exact law of the blocked
+links after one decimation. It is not an RG step: no matching, no effective
+coupling and no flow. -/
 def effMeasure (β : ℝ) : Measure (ConfigSpace N (Edge d m)) :=
   (wilsonGibbs (torusPlaquettes d (2 * m)) β).map (blockLink (N := N) (d := d) (m := m))
 
@@ -321,8 +325,10 @@ theorem effMeasure_isProbability (β : ℝ) :
   unfold effMeasure
   infer_instance
 
-/-- The blocked law has a density against coarse product Haar, so an exact
-effective action exists (its locality is not asserted). -/
+/-- The blocked law has a density against coarse product Haar (absolute
+continuity gives the Radon-Nikodym density only; that the density is a.e.
+positive, which `-log` of it as an effective action would need, is not
+proved here, and neither is its locality). -/
 theorem effMeasure_ac (β : ℝ) :
     effMeasure (N := N) (d := d) (m := m) β ≪ configMeasure N (Edge d m) := by
   have hac : wilsonGibbs (N := N) (torusPlaquettes d (2 * m)) β ≪
@@ -445,6 +451,13 @@ assert_no_sorry blockLink_siteGauge
 assert_no_sorry blockLink_plaquette
 assert_no_sorry effMeasure_gauge
 assert_no_sorry effMeasure_ne_haar
+assert_pure_kernel dblZ
+assert_pure_kernel fineParity
+assert_pure_kernel dblSite
+assert_pure_kernel fineLink
+assert_pure_kernel blockLink
+assert_pure_kernel effMeasure
+assert_pure_kernel dblZ_intCast
 assert_pure_kernel dblZ_one
 assert_pure_kernel fineParity_dblZ
 assert_pure_kernel dblZ_injective

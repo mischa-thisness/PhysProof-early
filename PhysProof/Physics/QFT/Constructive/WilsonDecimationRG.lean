@@ -12,10 +12,12 @@ import PhysProof.Util.AssertPureKernel
 **Physics.** In Wilson's lattice gauge theory (K. G. Wilson, *Confinement of
 quarks*, Phys. Rev. D 10 (1974) 2445) the finite-volume law of the link
 variables is `dμ_β(U) = Z(β)⁻¹ exp(-β S(U)) dHaar(U)` with the plaquette
-action `S(U) = Σ_p (1 - (1/N) Re tr U_p)`. The first half of any
-position-space renormalization-group step is a *decimation*: choose a block
-`B` of links, integrate them out exactly against product Haar measure with
-the actual Wilson weight, and keep the remaining links. What is left is a law
+action `S(U) = Σ_p (1 - (1/N) Re tr U_p)`. One simple kind of
+position-space renormalization-group step begins with a *decimation*: choose a
+block `B` of links, integrate them out exactly against product Haar measure
+with the actual Wilson weight, and keep the remaining links. (Other kinds of
+RG step keep none of the fine variables: Bałaban's averaging map,
+majority-rule maps and smeared block-spin kernels.) What is left is a law
 on the retained links whose Boltzmann factor is the fiber partition function
 
   `exp(-S_eff(U)) = ∫ exp(-β S(U_out, V_B)) dHaar(V)`,
@@ -43,16 +45,19 @@ general measure-theoretic caveats about effective interactions).
   function preserved) is the `F = 1` corollary.
 * **Mutant control** (`const_mutant_normalizes`, `const_mutant_fails_exactness`):
   the constant candidate `-log Z` passes the normalization identity (so the
-  `F = 1` identity alone pins nothing), but it FAILS marginal exactness at a
-  proper block of the full 4D SU(2) side-4 action for every `β > 0`.
+  `F = 1` identity alone pins nothing), but it FAILS marginal exactness at the
+  proper block `retainedBlock` of the full 4D SU(2) side-4 action for every
+  `β > 0`; the statement also records that the test observable depends only
+  on links outside that block.
 * **Non-degeneracy control** (`retained_blockEffAction_nonconstant`): at the
   proper block `retainedBlock` of `torusPlaquettes 4 4`, the effective action
   is not constant for any `β > 0`.
 
 **What this does NOT prove or claim.**
 * Everything lives on ONE edge set `E`: there is no coarse lattice, no
-  rescaling, no effective coupling and no flow. The word "RG" in the module
-  name refers only to the decimation half of an RG step. The coarse-lattice
+  rescaling, no effective coupling and no flow. "RG" in the module name
+  refers only to decimation, one kind of RG step; the module does not
+  construct an RG step, not even of that kind. The coarse-lattice
   block-link map is in `WilsonBlockLink`; this module does not connect to it.
 * `blockEffAction` agrees with the `S_eff` of the `RGStep` docstring in
   `RenormalizationGroup.lean` only for the trivial blocking "restrict to the
@@ -253,13 +258,19 @@ private theorem origin_haar_zero_wilson_pos {β : ℝ} (hβ : 0 < β) :
 `-log Z` does NOT satisfy marginal exactness: at the proper block
 `retainedBlock` of the full 4D SU(2) side-4 action, for the retained origin
 plaquette observable and every `β > 0`, the constant's left side is `0`
-(Haar mean of the observable) while the actual right side is positive. -/
+(Haar mean of the observable) while the actual right side is positive. The
+first conjunct (from the in-tree `origin_dependsOn_retained_outside`) puts
+the admissibility of the observable for that block into the statement
+itself: the observable depends only on links outside `retainedBlock`, so it
+is one of the `F` that `integral_mul_fiberZ` quantifies over. -/
 theorem const_mutant_fails_exactness {β : ℝ} (hβ : 0 < β) :
+    DependsOn fourOriginObservable (retainedBlock : Set (Edge 4 4))ᶜ ∧
     ∫ U, fourOriginObservable U *
         Real.exp (-(-Real.log (partitionZ (configMeasure 2 (Edge 4 4))
           (wilsonGibbsAction (torusPlaquettes 4 4)) β))) ∂configMeasure 2 (Edge 4 4) ≠
       ∫ U, fourOriginObservable U *
         Real.exp (-β * wilsonGibbsAction (torusPlaquettes 4 4) U) ∂configMeasure 2 (Edge 4 4) := by
+  refine ⟨origin_dependsOn_retained_outside, ?_⟩
   obtain ⟨h0, hpos⟩ := origin_haar_zero_wilson_pos hβ
   rw [integral_mul_const, h0, zero_mul]
   intro h
@@ -325,7 +336,8 @@ example : ¬ ∃ c : ℝ, ∀ U : ConfigSpace 2 (Edge 4 4),
   retained_blockEffAction_nonconstant (by norm_num)
 
 /-- Instance at a concrete positive coupling: the constant mutant fails. -/
-example : ∫ U, fourOriginObservable U *
+example : DependsOn fourOriginObservable (retainedBlock : Set (Edge 4 4))ᶜ ∧
+    ∫ U, fourOriginObservable U *
         Real.exp (-(-Real.log (partitionZ (configMeasure 2 (Edge 4 4))
           (wilsonGibbsAction (torusPlaquettes 4 4)) 1))) ∂configMeasure 2 (Edge 4 4) ≠
       ∫ U, fourOriginObservable U *
@@ -339,6 +351,9 @@ assert_no_sorry integral_wilsonGibbs_eq_effective
 assert_no_sorry const_mutant_normalizes
 assert_no_sorry const_mutant_fails_exactness
 assert_no_sorry retained_blockEffAction_nonconstant
+assert_pure_kernel blockEffAction
+assert_pure_kernel integrable_of_abs_le
+assert_pure_kernel origin_haar_zero_wilson_pos
 assert_pure_kernel measurable_blockEffAction
 assert_pure_kernel blockEffAction_replace
 assert_pure_kernel exp_neg_blockEffAction

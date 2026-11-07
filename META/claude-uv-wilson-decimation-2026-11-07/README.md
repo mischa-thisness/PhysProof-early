@@ -8,61 +8,67 @@ I followed the adversarial review's revised units U1' and U3'.
 ## What landed
 
 Two new modules. Neither has a `sorry`, a new axiom or a `native_decide`.
-All 48 new declarations have axiom closure `[propext, Classical.choice, Quot.sound]`;
-`build-receipt.json` holds the `#print axioms` output. Every public theorem
-has an in-file `assert_pure_kernel` guard, and the headlines also carry
-`assert_no_sorry`. No existing declaration was edited.
+All 48 new public declarations have axiom closure `[propext, Classical.choice, Quot.sound]`;
+`build-receipt.json` holds the `#print axioms` output. Since the fix round
+(see below), every one of the 50 declarations in the two files (35 in
+`WilsonBlockLink`, 15 in `WilsonDecimationRG`; 48 public, 2 private helpers,
+theorems and defs alike) has an in-file `assert_pure_kernel` guard, and the
+headlines also carry `assert_no_sorry`. At `da58c7549` this was not so:
+`dblZ_intCast` and the seven defs had no `assert_pure_kernel` (their closure
+was pure, checked by `#print axioms`), although this README said every public
+theorem had one. No existing declaration was edited.
 
 ### U1': `PhysProof/Physics/QFT/Constructive/WilsonDecimationRG.lean` (namespace `PhysProof.WilsonDecimationRG`)
 
 | line | declaration | plain statement |
 |---|---|---|
-| 85 | `blockEffAction P B β U` | `-log fiberZ`: the block links are integrated out against product Haar with the actual Wilson weight, and the outside links are held fixed |
-| 89 | `measurable_blockEffAction` | it is measurable |
-| 95 | `blockEffAction_replace` | bookkeeping: it depends only on the retained links (from `fiberZ_replace`) |
-| 102 | `exp_neg_blockEffAction` | bookkeeping: `exp(-S_eff) = fiberZ` |
-| 108 | `blockEffAction_empty` | bookkeeping: an empty block gives `β·S` (the identity step) |
-| 117 | `blockEffAction_univ` | bookkeeping: the full block gives the constant `-log Z` |
-| 128 | `blockEffAction_zero_coupling` | bookkeeping: at `β = 0` it is identically `0` for every block |
-| 147 | `integral_mul_fiberZ` | **marginal exactness**: `∫ F·fiberZ dHaar = ∫ F·exp(-βS) dHaar` for every bounded measurable `F` of the retained links (Fubini, `measurePreserving_swapBlock`, `integral_map`) |
-| 196 | `integral_fiberZ` | the `F = 1` case: `∫ fiberZ dHaar = Z` |
-| 209 | `integral_wilsonGibbs_eq_effective` | `∫ F dμ_β = Z⁻¹ ∫ exp(-S_eff)·F dHaar` for such `F` |
-| 227 | `const_mutant_normalizes` | mutant, first half: the constant `-log Z` passes normalization |
-| 257 | `const_mutant_fails_exactness` | mutant, second half (must fail): the constant `-log Z` fails marginal exactness on `torusPlaquettes 4 4` for the retained origin plaquette, at every `β > 0` |
-| 281 | `retained_blockEffAction_nonconstant` | non-degeneracy: for `β > 0` the effective action on `torusPlaquettes 4 4` with the proper block `retainedBlock` is not constant |
+| 90 | `blockEffAction P B β U` | `-log fiberZ`: the block links are integrated out against product Haar with the actual Wilson weight, and the outside links are held fixed |
+| 94 | `measurable_blockEffAction` | it is measurable |
+| 100 | `blockEffAction_replace` | bookkeeping: it depends only on the retained links (from `fiberZ_replace`) |
+| 107 | `exp_neg_blockEffAction` | bookkeeping: `exp(-S_eff) = fiberZ` |
+| 113 | `blockEffAction_empty` | bookkeeping: an empty block gives `β·S` (the identity step) |
+| 122 | `blockEffAction_univ` | bookkeeping: the full block gives the constant `-log Z` |
+| 133 | `blockEffAction_zero_coupling` | bookkeeping: at `β = 0` it is identically `0` for every block |
+| 152 | `integral_mul_fiberZ` | **marginal exactness**: `∫ F·fiberZ dHaar = ∫ F·exp(-βS) dHaar` for every bounded measurable `F` of the retained links (Fubini, `measurePreserving_swapBlock`, `integral_map`) |
+| 201 | `integral_fiberZ` | the `F = 1` case: `∫ fiberZ dHaar = Z` |
+| 214 | `integral_wilsonGibbs_eq_effective` | `∫ F dμ_β = Z⁻¹ ∫ exp(-S_eff)·F dHaar` for such `F` |
+| 232 | `const_mutant_normalizes` | mutant, first half: the constant `-log Z` passes normalization |
+| 266 | `const_mutant_fails_exactness` | mutant, second half (must fail): the origin plaquette observable depends only on links outside `retainedBlock` (so it is admissible for that block), and the constant `-log Z` fails marginal exactness on `torusPlaquettes 4 4` for it, at every `β > 0` |
+| 292 | `retained_blockEffAction_nonconstant` | non-degeneracy: for `β > 0` the effective action on `torusPlaquettes 4 4` with the proper block `retainedBlock` is not constant |
 
-There are also two private helpers (lines 135 and 236), four `example`
-instances and the `#check` lines.
+There are also two private helpers (`integrable_of_abs_le` at line 140 and
+`origin_haar_zero_wilson_pos` at line 241), four `example` instances and the
+`#check` lines.
 
 ### U3': `PhysProof/Physics/QFT/Constructive/WilsonBlockLink.lean` (namespace `PhysProof.WilsonBlockLink`)
 
 | line | declaration | plain statement |
 |---|---|---|
-| 92 | `dblZ m : ZMod m →+ ZMod (2m)` | the DOUBLING map `k ↦ 2k` (`ZMod.lift` of `zmultiplesHom 2`). No halving map is used |
-| 100, 103 | `dblZ_intCast`, `dblZ_one` | `dblZ k = k•2`, and `dblZ 1 = 2` |
-| 108, 112 | `fineParity`, `fineParity_dblZ` | parity `ZMod (2m) →+* ZMod 2`; doubled points are even |
-| 119 | `dblZ_injective` | doubling is injective |
-| 131, 133 | `dblSite`, `dblSite_injective` | coarse site `x` maps to fine site `2x`, injectively |
-| 139, 148 | `dblSite_shift`, `shift_shift_dblSite` | one coarse step is two fine steps |
-| 161, 165 | `fineLink`, `fineParity_shift_self` | `inl` gives `(2x, μ)` and `inr` gives `(2x+μ̂, μ)` |
-| 171 | `fineLink_injective` | distinct coarse links use disjoint fine links (proved by parity) |
-| 196, 199, 202 | `blockLink`, `continuous_blockLink`, `measurable_blockLink` | `U'(x,μ) = U(2x,μ)·U(2x+μ̂,μ)` |
-| 210 | `measurePreserving_restrict_injective` | restricting a product probability measure along an injection preserves it |
-| 229, 237 | `measurePreserving_mul_pair`, `measurePreserving_mulPairs` | the product of independent Haar links is Haar (Mathlib's `measurePreserving_prod_mul`; no hand-made pushforward lemma) |
-| 249 | `measurePreserving_blockLink` | product Haar on side `2m` maps to product Haar on side `m` |
-| 261 | `blockLink_siteGauge` | `blockLink (g·U) = (g ∘ dblSite)·blockLink U` for every fine gauge `g` |
-| 272 | `blockLink_plaquette` | **geometry pin**: the coarse 1×1 plaquette of the blocked links is the fine 2×2 rectangle at `2x` |
-| 285, 291 | `blockLink_plaqHolonomy`, `loopObservable_blockLink` | the same pin in `plaqTuple` and observable form |
-| 299 | `wilsonGibbsAction_blockLink` | the coarse Wilson action of the blocked links is the sum of the fine 2×2 loop actions |
-| 315, 318 | `effMeasure β`, `effMeasure_isProbability` | the exact blocked law: the pushforward of `wilsonGibbs (torusPlaquettes d (2m)) β` under `blockLink`; a probability measure |
-| 326 | `effMeasure_ac` | `effMeasure β ≪` coarse product Haar, so an exact effective density exists |
-| 339 | `effMeasure_gauge` | coarse gauge invariance for every `g'`, via `Function.extend dblSite g' 1` |
-| 353 | `effMeasure_zero` | at `β = 0` the blocked law is coarse Haar (the degenerate model) |
-| 359 | `integral_effMeasure_plaquette` | the coarse plaquette mean of the blocked law is the fine `W(2,2)` at `2x` |
-| 371 | `measurePreserving_firstHalf` | control (i): keeping only the first half-link is ALSO Haar-preserving, so measure preservation does not pin the geometry |
-| 380 | `effMeasure_plaquette_pos` | for SU(2), `μ ≠ ν` and `β > 0`, the coarse plaquette mean of the blocked law is `> 0` (`wilsonW_even_box_pos`) |
-| 390 | `haar_plaquette_zero` | under coarse Haar, for SU(2), `μ ≠ ν` and `m > 1`, the same mean is `0` (`wilsonW_haar_zero_of_ne`) |
-| 400 | `effMeasure_ne_haar` | control (ii), a mutant that must fail: the blocked SU(2) law is NOT coarse Haar for `β > 0`, `μ ≠ ν` and `m > 1` |
+| 95 | `dblZ m : ZMod m →+ ZMod (2m)` | the DOUBLING map `k ↦ 2k` (`ZMod.lift` of `zmultiplesHom 2`). No halving map is used |
+| 103, 106 | `dblZ_intCast`, `dblZ_one` | `dblZ k = k•2`, and `dblZ 1 = 2` |
+| 111, 115 | `fineParity`, `fineParity_dblZ` | parity `ZMod (2m) →+* ZMod 2`; doubled points are even |
+| 122 | `dblZ_injective` | doubling is injective |
+| 134, 136 | `dblSite`, `dblSite_injective` | coarse site `x` maps to fine site `2x`, injectively |
+| 142, 151 | `dblSite_shift`, `shift_shift_dblSite` | one coarse step is two fine steps |
+| 164, 168 | `fineLink`, `fineParity_shift_self` | `inl` gives `(2x, μ)` and `inr` gives `(2x+μ̂, μ)` |
+| 174 | `fineLink_injective` | distinct coarse links use disjoint fine links (proved by parity), for every `m` including `m = 0` (no `[NeZero m]` binder) |
+| 199, 202, 205 | `blockLink`, `continuous_blockLink`, `measurable_blockLink` | `U'(x,μ) = U(2x,μ)·U(2x+μ̂,μ)` |
+| 213 | `measurePreserving_restrict_injective` | restricting a product probability measure along an injection preserves it |
+| 232, 240 | `measurePreserving_mul_pair`, `measurePreserving_mulPairs` | the product of independent Haar links is Haar (Mathlib's `measurePreserving_prod_mul`; no hand-made pushforward lemma) |
+| 252 | `measurePreserving_blockLink` | product Haar on side `2m` maps to product Haar on side `m` |
+| 264 | `blockLink_siteGauge` | `blockLink (g·U) = (g ∘ dblSite)·blockLink U` for every fine gauge `g` |
+| 275 | `blockLink_plaquette` | **geometry pin**: the coarse 1×1 plaquette of the blocked links is the fine 2×2 rectangle at `2x` |
+| 288, 294 | `blockLink_plaqHolonomy`, `loopObservable_blockLink` | the same pin in `plaqTuple` and observable form |
+| 302 | `wilsonGibbsAction_blockLink` | the coarse Wilson action of the blocked links is the sum of the fine 2×2 loop actions |
+| 319, 322 | `effMeasure β`, `effMeasure_isProbability` | the exact blocked law: the pushforward of `wilsonGibbs (torusPlaquettes d (2m)) β` under `blockLink`; a probability measure |
+| 332 | `effMeasure_ac` | `effMeasure β ≪` coarse product Haar, so the blocked law has a density (a.e. positivity of that density, which `-log` of it would need, is not proved) |
+| 345 | `effMeasure_gauge` | coarse gauge invariance for every `g'`, via `Function.extend dblSite g' 1` |
+| 359 | `effMeasure_zero` | at `β = 0` the blocked law is coarse Haar (the degenerate model) |
+| 365 | `integral_effMeasure_plaquette` | the coarse plaquette mean of the blocked law is the fine `W(2,2)` at `2x` |
+| 377 | `measurePreserving_firstHalf` | control (i): keeping only the first half-link is ALSO Haar-preserving, so measure preservation does not pin the geometry |
+| 386 | `effMeasure_plaquette_pos` | for SU(2), `μ ≠ ν` and `β > 0`, the coarse plaquette mean of the blocked law is `> 0` (`wilsonW_even_box_pos`); this holds for every coarse side `m ≥ 1` |
+| 396 | `haar_plaquette_zero` | under coarse Haar, for SU(2), `μ ≠ ν` and `m > 1`, the same mean is `0` (`wilsonW_haar_zero_of_ne`) |
+| 406 | `effMeasure_ne_haar` | control (ii), a mutant that must fail: the blocked SU(2) law is NOT coarse Haar for `β > 0`, `μ ≠ ν` and `m > 1` (`m = 1` is left open: there the coarse plaquette is a commutator and its Haar mean is not `0`) |
 
 There are also four `example` instances, among them the 4D side 4 → side 2
 blocking at `β = 1` (`effMeasure ≠ Haar`), and the `#check` lines.
@@ -77,7 +83,10 @@ blocking at `β = 1` (`effMeasure ≠ Haar`), and the `#check` lines.
   degenerate model.
 - **Mutants that must fail, proved false in the kernel.**
   `const_mutant_fails_exactness` shows that the constant effective action
-  passes normalization (`const_mutant_normalizes`) but fails exactness.
+  passes normalization (`const_mutant_normalizes`) but fails exactness. Since
+  the fix round its statement also carries the admissibility conjunct
+  `DependsOn fourOriginObservable (retainedBlock : Set (Edge 4 4))ᶜ`, so the
+  kernel statement itself names the proper block.
   `effMeasure_ne_haar` shows that "the blocked law is just Haar" is false.
 - **A passing mutant, which shows a test's limit.** `measurePreserving_firstHalf`
   passes measure preservation with the wrong geometry. The load-bearing
@@ -122,10 +131,12 @@ at :412) is untouched, and so is `RenormalizationGroup.lean`
 (`git diff ef1273f89 -- RenormalizationGroup.lean` is empty).
 As triaged, `uv_stability` is degenerate: its conclusion is equivalent to
 True, and its strict-decrease sign is opposite to asymptotic freedom under
-coarse-graining. The bricks here are defined objects that any rung-3
-restatement would have to name: an exact effective action and an exact
-side-2m → side-m blocked law. They define no coupling and no flow, so they
-neither prove, refute nor bear on the truth of `uv_stability` or on its sign.
+coarse-graining. The bricks here are defined objects that an effective-action-form or
+multi-level MCRG restatement could build on; the scalar single-level form
+would use `blockLink` but not `blockEffAction`, and a Bałaban-form
+restatement needs a different (averaging) map that neither module supplies.
+They define no coupling and no flow, so they neither prove, refute nor bear
+on the truth of `uv_stability` or on its sign.
 Choosing the restatement form (effective-action form, multi-level MCRG, or
 single-level scalar matching) is Mischa's decision, and this work does not
 presuppose it. The open count is unchanged.
@@ -165,10 +176,70 @@ presuppose it. The open count is unchanged.
    still went through, with hooks on. I did not refresh `.sorry-db`: it is not
    a claimed path, and the guard says refreshing is close-out work (scan plus
    classifier). Neither new file contains a `sorry` token, so the drift cannot
-   come from a new open sorry. I did not establish whether the base was
-   already drifting.
-6. Decision input for Mischa (no action needed for these bricks): the
+   come from a new open sorry. Re-measured in the fix round (commands in
+   `detectors.txt`): `scripts/sorry-scan.sh` run in scratch, with
+   `SORRY_DB_IN` the committed `.sorry-db` (identical at base and HEAD) and
+   `SORRY_DB_OUT` under the run directory, over the base `PhysProof/` tree and
+   over the same tree plus the two new files. Both runs report 9 open, 9 sorry
+   tokens, 664 done and 627 dashboard nodes, and both give normalized hash
+   `5b158b5a`, against `6e7751d1` for the committed `.sorry-db`. The base was
+   already drifting; this branch contributes no drift.
+6. `make integrity` expectation. `scripts/check-architecture-layers.py --gate`
+   exits 1 in this worktree, with exactly two upward edges:
+   `PhysProof.Axioms.MathLibDebt -> PhysProof.Analysis.MargolusLevitinBound`
+   and `-> PhysProof.Analysis.OrthogonalizingSpectralEvolution`
+   (`MathLibDebt.lean:179-180`, unchanged from base `ef1273f89`). The gate
+   output names neither new module. The gate is red whatever this branch does.
+7. Decision input for Mischa (no action needed for these bricks): the
    restatement form for `uv_stability` and the count presentation (decision
    d2671882). The flow-direction finding stands: any restatement must flow by
    the inverse (bare-coupling) map, or reverse the sign, and must index steps
    by torus size.
+
+## Fix round (after review of `da58c7549`)
+
+Two adversarial reviewers found three blocking defects. All three are fixed
+in a new commit on top of `da58c7549` (no amend).
+
+1. `WilsonDecimationRG` module docstring. It claimed that "the first half of
+   any position-space renormalization-group step is a decimation". That is
+   false as a general claim: Bałaban's averaging map, majority-rule maps and
+   smeared block-spin kernels keep no fine variables. It now says "One simple
+   kind of position-space RG step begins with a decimation" and names those
+   other kinds. The boundary paragraph now says that "RG" in the module name
+   refers only to decimation, one kind of RG step, and that the module does
+   not construct an RG step.
+2. This README overclaimed the bricks' relevance to `uv_stability`. The
+   sentence now matches the spec review: `blockEffAction` is not on the path
+   of the scalar single-level form, and a Bałaban-form restatement needs an
+   averaging map that neither module supplies.
+3. Guards. `assert_pure_kernel dblZ_intCast` was missing. It is added, and so
+   are guards for the seven defs and the two private helpers. Every
+   declaration in both files now carries one (the count check is in
+   `detectors.txt`).
+
+Non-blocking review notes also taken:
+- `fineLink_injective` dropped its unused `[NeZero m]` binder (the proof is
+  unchanged; the build `#check` shows `∀ {d m : ℕ}, Function.Injective fineLink`).
+- `const_mutant_fails_exactness` gained the `DependsOn ... retainedBlock`
+  conjunct, so the statement names its block.
+- The `effMeasure_ac` docstring says "density", not "effective action": absolute
+  continuity gives a Radon-Nikodym density, and `-log` of it would need a.e.
+  positivity, which is not proved.
+- The Swendsen citation is softened to "a blocking of the kind iterated in
+  MCRG matching". The docstring now notes that Swendsen's 1979 paper treated
+  spin systems, and that gauge MCRG blockings usually add staples to the link
+  product. The `WilsonBlockLink` opening no longer calls the map "the
+  simplest position-space RG map", and the `effMeasure` docstring no longer
+  calls it "an exact decimation RG law".
+- Correction to the `da58c7549` commit message (it cannot be amended without
+  rewriting history). It says "Coarse Haar gives 0, so the blocked law is not
+  Haar" and omits the hypotheses. The correct statement is: for `μ ≠ ν` and
+  coarse side `m > 1`, coarse Haar gives 0. At `m = 1` the coarse plaquette is a
+  commutator, and the reviewer computed its Haar mean as 1/4 by Schur
+  orthogonality. That computation is not in the kernel, and `effMeasure_ne_haar`
+  leaves `m = 1` open. The new commit message records this correction.
+
+Not changed: the imports that are already pulled in transitively
+(`WilsonBlockLink.lean:5,6,7,10`, `WilsonDecimationRG.lean:7`). The spec asked
+for them, and no gate checks for them.
