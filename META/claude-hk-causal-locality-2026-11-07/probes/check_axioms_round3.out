@@ -1,0 +1,502 @@
+check_axioms_round3.lean:46:10: warning: Local variable 'zero' resembles constructor 'Nat.zero' - write '.zero' (with a dot) or 'Nat.zero' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+check_axioms_round3.lean:56:6: warning: Local variable 'zero' resembles constructor 'Nat.zero' - write '.zero' (with a dot) or 'Nat.zero' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+PURE PhysProof.null_pair_not_separated :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.rightDoubleCone_leftDoubleCone_spacelikeSeparatedRegions :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.spacelikeSeparated_iff_lorentz :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.subset_causalComplement_iff :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.timelike_pair_disjoint_not_causalComplement :: [Classical.choice, Quot.sound, propext]
+PhysProof.Physics.QFT.Axioms.CausalComplementBridge: 5 constants, 5 pure kernel
+PURE PhysProof.LCQFT.CausalEmbedding :: []
+PURE PhysProof.LCQFT.CausalEmbedding.casesOn :: []
+PLACEHOLDER PhysProof.LCQFT.CausalEmbedding.comp :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PURE PhysProof.LCQFT.CausalEmbedding.ctorIdx :: []
+PLACEHOLDER PhysProof.LCQFT.CausalEmbedding.id :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PURE PhysProof.LCQFT.CausalEmbedding.map_prec :: []
+PURE PhysProof.LCQFT.CausalEmbedding.mk :: []
+PURE PhysProof.LCQFT.CausalEmbedding.mk.inj :: []
+PURE PhysProof.LCQFT.CausalEmbedding.mk.injEq :: [propext]
+PURE PhysProof.LCQFT.CausalEmbedding.mk.noConfusion :: []
+PURE PhysProof.LCQFT.CausalEmbedding.mk.sizeOf_spec :: []
+PURE PhysProof.LCQFT.CausalEmbedding.noConfusion :: []
+PURE PhysProof.LCQFT.CausalEmbedding.noConfusionType :: []
+PURE PhysProof.LCQFT.CausalEmbedding.rec :: []
+PURE PhysProof.LCQFT.CausalEmbedding.recOn :: []
+PURE PhysProof.LCQFT.CausalEmbedding.reflect_prec :: []
+PLACEHOLDER PhysProof.LCQFT.CausalEmbedding.regionEmbed :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.CausalEmbedding.regionIncl :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PURE PhysProof.LCQFT.CausalEmbedding.sep_map :: []
+PLACEHOLDER PhysProof.LCQFT.CausalEmbedding.symMorph :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.CausalEmbedding.symOnRegion :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PURE PhysProof.LCQFT.CausalEmbedding.toLocMorphism :: []
+PURE PhysProof.LCQFT.CausalGlobHyp :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.Prec :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.Sep :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.SepRegions :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.casesOn :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.ctorIdx :: []
+PLACEHOLDER PhysProof.LCQFT.CausalGlobHyp.mink :: [Classical.choice,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.CausalGlobHyp.mink_sepRegions_iff :: [Classical.choice,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ Quot.sound,
+ propext]
+PURE PhysProof.LCQFT.CausalGlobHyp.mk :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.mk.inj :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.mk.injEq :: [propext]
+PURE PhysProof.LCQFT.CausalGlobHyp.mk.noConfusion :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.mk.sizeOf_spec :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.noConfusion :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.noConfusionType :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.ofMixin :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.order :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.rec :: []
+PURE PhysProof.LCQFT.CausalGlobHyp.recOn :: []
+PLACEHOLDER PhysProof.LCQFT.CausalGlobHyp.region :: [Classical.choice,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ Quot.sound,
+ propext]
+PURE PhysProof.LCQFT.CausalGlobHyp.toGlobHypSpacetime :: []
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.algebra :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.casesOn :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.ctorIdx :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.inst :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.mk :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.mk.inj :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.mk.injEq :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.mk.noConfusion :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.mk.sizeOf_spec :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.noConfusion :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.noConfusionType :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.push :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.push_comp :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.push_id :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.rec :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidFunctor.recOn :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT.casesOn :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT.ctorIdx :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT.einsteinCausality :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT.mk :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT.mk.inj :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT.mk.injEq :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT.mk.noConfusion :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT.mk.sizeOf_spec :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT.noConfusion :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT.noConfusionType :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT.rec :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT.recOn :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PLACEHOLDER PhysProof.LCQFT.LocCovMonoidQFT.toLocCovMonoidFunctor :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+PURE PhysProof.LCQFT.TraceAlg :: [Quot.sound, propext]
+PURE PhysProof.LCQFT.TraceModel.commute_map_words :: [Quot.sound, propext]
+PURE PhysProof.LCQFT.TraceModel.detGen :: [Classical.choice, Quot.sound, propext]
+PLACEHOLDER PhysProof.LCQFT.TraceModel.detGen_commute :: [Classical.choice,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ Quot.sound,
+ propext]
+PURE PhysProof.LCQFT.TraceModel.detect :: [Classical.choice, Quot.sound, propext]
+PLACEHOLDER PhysProof.LCQFT.TraceModel.detectQ :: [Classical.choice,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ Quot.sound,
+ propext]
+PURE PhysProof.LCQFT.TraceModel.map_comp_apply :: [Quot.sound, propext]
+PURE PhysProof.LCQFT.TraceModel.map_id_apply :: [Quot.sound, propext]
+PLACEHOLDER PhysProof.LCQFT.TraceModel.old_cauchy_holds_for_point :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PURE PhysProof.LCQFT.TraceModel.pointCount :: [Classical.choice, Quot.sound, propext]
+PLACEHOLDER PhysProof.LCQFT.TraceModel.pointCountQ :: [Classical.choice,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.TraceModel.pointCountQ_gen :: [Classical.choice,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.TraceModel.pointCountQ_push_of_notMem :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PURE PhysProof.LCQFT.TraceModel.pointCount_map_val :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.LCQFT.TraceModel.pointGen :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.LCQFT.TraceModel.pointGen_commute :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.LCQFT.TraceModel.ptA :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.LCQFT.TraceModel.ptA_precedes_ptB :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.LCQFT.TraceModel.ptB :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.LCQFT.TraceModel.ptB_ne_ptA :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.LCQFT.TraceModel.ptB_notMem_timeSlab :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.LCQFT.TraceModel.timeSlab :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.LCQFT.TraceModel.timeSlab_causallyConvex :: [Classical.choice, Quot.sound, propext]
+PURE PhysProof.LCQFT.TraceModel.timeZero_subset_timeSlab :: [Classical.choice, Quot.sound, propext]
+PLACEHOLDER PhysProof.LCQFT.TraceModel.traceCon_mink_le_ker :: [Classical.choice,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.TraceModel.traceCon_mink_le_ker_pointCount :: [Classical.choice,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ Quot.sound,
+ propext]
+PURE PhysProof.LCQFT.dilation_not_isometric :: [Classical.choice, Quot.sound, propext]
+PLACEHOLDER PhysProof.LCQFT.einsteinCausality_of_range_keyed :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.freeFunctor :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.freeFunctor_fails_locality :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local_hkLocality :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PURE PhysProof.LCQFT.isCausalSymmetry_dilation :: [Classical.choice, Quot.sound, propext]
+PLACEHOLDER PhysProof.LCQFT.locCovMonoidFunctor_isotony_covariance :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.locCovMonoidQFT_nonempty :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.mink_eq_ofMixin :: [Classical.choice,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.region_eq_ofMixin :: [Classical.choice,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ Quot.sound,
+ propext]
+PURE PhysProof.LCQFT.traceCon :: [Quot.sound, propext]
+PURE PhysProof.LCQFT.traceCon_le_ker :: [Quot.sound, propext]
+PURE PhysProof.LCQFT.traceCon_of_rel :: [Quot.sound, propext]
+PURE PhysProof.LCQFT.tracePush :: [Quot.sound, propext]
+PURE PhysProof.LCQFT.tracePush_coe :: [Quot.sound, propext]
+PLACEHOLDER PhysProof.LCQFT.tracePush_comp :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.tracePush_id :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PURE PhysProof.LCQFT.tracePush_mk' :: [Quot.sound, propext]
+PLACEHOLDER PhysProof.LCQFT.traceQFT :: [PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PURE PhysProof.LCQFT.traceRel :: [Quot.sound, propext]
+PURE PhysProof.LCQFT.trace_causality :: [Quot.sound, propext]
+PURE PhysProof.LCQFT.trace_gen_commute :: [Quot.sound, propext]
+PLACEHOLDER PhysProof.LCQFT.trace_local_not_surjective :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.trace_mink_timelike_noncomm :: [Classical.choice,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.trace_push_not_surjective_of_notMem :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.trace_push_surjective_iff :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.trace_refutes_range_keyed :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.trace_refutes_range_keyed_field :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.trace_timeSlab_not_surjective :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PLACEHOLDER PhysProof.LCQFT.trace_violates_timeSlice :: [Classical.choice,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder,
+ Quot.sound,
+ propext]
+PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality: 131 constants, 63 pure kernel
+PhysProof.null_pair_not_separated: closure 12415; HK=2 massGap=0 sorryAx=false; HK list: [PhysProof.causalComplement,
+ PhysProof.lorentzInner_sub_self_comm]
+PhysProof.rightDoubleCone_leftDoubleCone_spacelikeSeparatedRegions: closure 12665; HK=28 massGap=0 sorryAx=false; HK list: [PhysProof.DoubleCone,
+ PhysProof.DoubleCone._proof_1,
+ PhysProof.causalComplement,
+ PhysProof.causalComplement_antitone,
+ PhysProof.causalComplement_closedLeftWedge,
+ PhysProof.causalComplement_closedRightWedge,
+ PhysProof.causalComplement_leftWedge,
+ PhysProof.causalComplement_rightWedge,
+ PhysProof.causalCompletion,
+ PhysProof.causalCompletion.eq_1,
+ PhysProof.causalCompletion_leftWedge,
+ PhysProof.causalCompletion_mono,
+ PhysProof.causalCompletion_rightWedge,
+ PhysProof.closedLeftWedge,
+ PhysProof.closedRightWedge,
+ PhysProof.leftDoubleCone,
+ PhysProof.leftDoubleCone_nonempty,
+ PhysProof.leftDoubleCone_subset_leftWedge_neg,
+ PhysProof.leftWedge,
+ PhysProof.lorentzInner_self_eq,
+ PhysProof.lorentzInner_sub_self_comm,
+ PhysProof.rightDoubleCone,
+ PhysProof.rightDoubleCone._proof_1,
+ PhysProof.rightDoubleCone_leftDoubleCone_causalCompletion_separated,
+ PhysProof.rightDoubleCone_nonempty,
+ PhysProof.rightDoubleCone_subset_rightWedge,
+ PhysProof.rightWedge,
+ PhysProof.rightWedge_leftWedge_neg_separated]
+PhysProof.spacelikeSeparated_iff_lorentz: closure 12392; HK=1 massGap=0 sorryAx=false; HK list: [PhysProof.lorentzInner_sub_self_comm]
+PhysProof.subset_causalComplement_iff: closure 12396; HK=2 massGap=0 sorryAx=false; HK list: [PhysProof.causalComplement,
+ PhysProof.lorentzInner_sub_self_comm]
+PhysProof.timelike_pair_disjoint_not_causalComplement: closure 9346; HK=1 massGap=0 sorryAx=false; HK list: [PhysProof.causalComplement]
+PhysProof.Physics.QFT.Axioms.CausalComplementBridge: 5 constants; 0 with 0 HK / 0 massGap / no sorryAx
+PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local_hkLocality: closure 12497; HK=2 massGap=0 sorryAx=false; HK list: [PhysProof.causalComplement,
+ PhysProof.lorentzInner_sub_self_comm]
+PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality: 131 constants; 130 with 0 HK / 0 massGap / no sorryAx
+'PhysProof.spacelikeSeparated_iff_lorentz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.subset_causalComplement_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.rightDoubleCone_leftDoubleCone_spacelikeSeparatedRegions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.timelike_pair_disjoint_not_causalComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.null_pair_not_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_local_hkLocality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.locCovMonoidFunctor_isotony_covariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.trace_causality' depends on axioms: [propext, Quot.sound]
+'PhysProof.LCQFT.traceQFT' depends on axioms: [propext,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.locCovMonoidQFT_nonempty' depends on axioms: [propext,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.trace_mink_timelike_noncomm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder]
+'PhysProof.LCQFT.trace_refutes_range_keyed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.trace_refutes_range_keyed_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.einsteinCausality_of_range_keyed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.freeFunctor_fails_locality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.trace_push_not_surjective_of_notMem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.trace_push_surjective_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.trace_violates_timeSlice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.trace_timeSlab_not_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.trace_local_not_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.mink_eq_ofMixin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder]
+'PhysProof.LCQFT.region_eq_ofMixin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.HasCauchySurfaceP.placeholder,
+ PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder]
+'PhysProof.LCQFT.isCausalSymmetry_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.LCQFT.dilation_not_isometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

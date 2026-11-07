@@ -1,20 +1,20 @@
 {
   "task": "claude-hk-causal-locality-2026-11-07",
-  "round": "round 2 polish after the round-1 recheck (verdict accept) of d39e0eab1d02e509ab6c21967bad75e8c2e783bf",
-  "generated": "2026-11-07T04:35:50.681641+00:00",
+  "round": "round 3: fix for the two adversarial reviews of the round-2 commit 0d19b37c6959f11a05aedaefc0d04e92e7f90fbc",
+  "generated": "2026-11-07T05:12:01.177155+00:00",
   "base_sha": "ef1273f8925a327a336a40fbf26621847334c5a2",
-  "parent_commit": "d39e0eab1d02e509ab6c21967bad75e8c2e783bf",
+  "parent_commit": "0d19b37c6959f11a05aedaefc0d04e92e7f90fbc",
   "branch": "claude/claude-hk-causal-locality-2026-11-07",
   "toolchain": "leanprover/lean4:v4.36.0-rc2",
   "mathlib_rev": "9d581dfff2e41de989072ea63abf3daf69311520",
   "new_files": {
     "PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean": "c92203c7bc4cbb2d535f55507fdb68b4d7880daf06ab4953005acf13455c97c0",
-    "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean": "c87ef30b80e0a6816aca16bee80f431b1b49c73b950d954a8e3c7fa83e64d3da"
+    "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean": "b4ec018fea92a96b5d25b1d8f0e24b5be7817539a69f59372d89ce13095b26ae"
   },
   "changed_existing_files": [],
   "meta_files": {
-    "META/claude-hk-causal-locality-2026-11-07/README.md": "62f99d0c4db59af8e65e22372b0d6ed427f55189d4af2d6a19a2d9c5b1365746",
-    "META/claude-hk-causal-locality-2026-11-07/detectors.txt": "8a7e509e5cef7c72f0cfe0fd2a421b242580f68f9b0748836137c7cc119bdf91"
+    "META/claude-hk-causal-locality-2026-11-07/README.md": "ffc7d3512942142346fd3aaa3a68f9006a91fe85720edc66cc765af395870cad",
+    "META/claude-hk-causal-locality-2026-11-07/detectors.txt": "81be93eb4dcb8dd3d2e717c42c452faf64db0a417b00ec2ea391f6c9c171d61a"
   },
   "probe_receipts": {
     "META/claude-hk-causal-locality-2026-11-07/probes/bridge_sign_mutant_check.lean": "ed43b4dd9391af07ee6304c1a60a44b95e3cbfc5f24cbff821dd1542c80099fb",
@@ -24,6 +24,7 @@
     "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_fix_round.lean": "e0d7e6c5b568fa26a54f08b3eaa03e1553bdab698f67e7351ac4c61b0ffc5aa0",
     "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_fix_round.out": "ac26fd4d9b2f6c8ee16657d2a00fedfda29de5142aae961b3a6655c8ed3d1367",
     "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_round2.out": "891fd8c6033ad49625a7c0d01aa0da025961efae010de624736f017f5073efd4",
+    "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_round3.out": "4ca70253ff2e5aec3ec4a6c0f045c952cd8882b3e9352975322bf0465fcb314a",
     "META/claude-hk-causal-locality-2026-11-07/probes/check_hk_closure_with_proofs.lean": "71b9646e8bbe9b04c1af1bdf06229f3b77519d1043d8046c75ca316df1b61a42",
     "META/claude-hk-causal-locality-2026-11-07/probes/check_hk_closure_with_proofs.out": "8e9fa9a37bb2703ce199019945d1652b16ad1cc12f1126edd1d9a1e06ac51b92",
     "META/claude-hk-causal-locality-2026-11-07/probes/check_hk_monoid_restatement.lean": "501e6721d47d19d531b6ca6b9ba7c709001d087ba4e90aaf008498c9190da07c",
@@ -41,14 +42,15 @@
     "META/claude-hk-causal-locality-2026-11-07/probes/rh_probe.lean": "copied from PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/review-honesty/ (honesty reviewer; source of the time-slice lemmas landed in the fix round). Compiled against ee9f508ec.",
     "META/claude-hk-causal-locality-2026-11-07/probes/bridge_sign_mutant_check.lean": "review probe check_bridge_controls.lean, sha256 prefix ed43b4dd matches the spec; re-run against the fix-round build: exit 0",
     "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_fix_round.lean": "fix-round census: collectAxioms per constant, closure with proof bodies (value? allowOpaque := true), #print axioms per headline",
-    "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_round2.out": "round 2: check_axioms_fix_round.lean copied byte-identical to scratch round2/check_axioms_round2.lean and re-run on the round-2 build; output identical to check_axioms_fix_round.out except the probe file name on two linter-warning lines"
+    "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_round2.out": "round 2: check_axioms_fix_round.lean copied byte-identical to scratch round2/check_axioms_round2.lean and re-run on the round-2 build; output identical to check_axioms_fix_round.out except the probe file name on two linter-warning lines",
+    "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_round3.out": "round 3: check_axioms_fix_round.lean copied byte-identical to scratch round2/check_axioms_round3.lean and re-run on the round-3 build; output identical to check_axioms_round2.out except the probe file name on two linter-warning lines"
   },
   "builds": {
     "PhysProof.Physics.QFT.Axioms.CausalComplementBridge": {
       "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-hk-causal-locality-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-2.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.QFT.Axioms.CausalComplementBridge",
       "exit_code": 0,
-      "log_path": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/round2/round2-build-CausalComplementBridge.log",
-      "exit_path": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/round2/round2-build-CausalComplementBridge.exit",
+      "log_path": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/round2/round3-build-CausalComplementBridge.log",
+      "exit_path": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/round2/round3-build-CausalComplementBridge.exit",
       "last_lines": [
         "Note: This linter can be disabled with `set_option linter.style.longLine false`",
         "⚠ [18269/18269] Ran PhysProof.Physics.QFT.Axioms.CausalComplementBridge:irArts",
@@ -61,8 +63,8 @@
     "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality": {
       "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-hk-causal-locality-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-2.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
       "exit_code": 0,
-      "log_path": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/round2/round2-build-LCQFTCausalLocality.log",
-      "exit_path": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/round2/round2-build-LCQFTCausalLocality.exit",
+      "log_path": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/round2/round3-build-LCQFTCausalLocality.log",
+      "exit_path": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/round2/round3-build-LCQFTCausalLocality.exit",
       "last_lines": [
         "Note: This linter can be disabled with `set_option linter.style.longLine false`",
         "⚠ [18271/18271] Ran PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality:irArts",
@@ -74,9 +76,9 @@
     }
   },
   "axiom_check": {
-    "probe": "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_fix_round.lean (run as round2/check_axioms_round2.lean)",
-    "output": "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_round2.out",
-    "command": "cd /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/round2 && LP=/home/mischa/projects/PhysProof/.worktrees/claude-hk-causal-locality-2026-11-07/.lake/build/lib/lean; for d in /home/mischa/projects/PhysProof/.worktrees/claude-hk-causal-locality-2026-11-07/.lake/packages/*/.lake/build/lib/lean; do LP=$LP:$d; done; LEAN_PATH=$LP ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_round2.lean",
+    "probe": "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_fix_round.lean (run as round2/check_axioms_round3.lean)",
+    "output": "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_round3.out",
+    "command": "cd /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/round2 && LP=/home/mischa/projects/PhysProof/.worktrees/claude-hk-causal-locality-2026-11-07/.lake/build/lib/lean; for d in /home/mischa/projects/PhysProof/.worktrees/claude-hk-causal-locality-2026-11-07/.lake/packages/*/.lake/build/lib/lean; do LP=$LP:$d; done; LEAN_PATH=$LP ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_round3.lean",
     "exit_line": [
       "exit=0"
     ],
@@ -966,10 +968,62 @@
     },
     "every_other_constant": "0 HaagKastler.lean constants, 0 hasMassGap-named constants, no sorryAx (see module_summaries)"
   },
+  "round3_source_change": "LCQFTCausalLocality.lean only: docstrings and comments (time-slice scope qualified to axioms that apply to a proper region; placeholder fields set explicitly in LocMorphism.id/.comp; guard comment names the witness lemmas) and 10 new assert_no_sorry lines for placeholder-carrying definitions; +30 lines (1151 -> 1181 by wc -l); no declaration statement, body or name changed; CausalComplementBridge.lean unchanged",
   "round2_source_change": "LCQFTCausalLocality.lean module docstring only (Where it breaks, first bullet, +3 lines); no declaration statement, body, name or guard changed; CausalComplementBridge.lean unchanged",
+  "guards_LCQFTCausalLocality": {
+    "assert_pure_kernel": 19,
+    "assert_no_sorry": 37
+  },
+  "integration_gates_measured_round3": {
+    "glossary_coverage_gate": {
+      "command": "python3 scripts/check-glossary-coverage.py --gate",
+      "exit_code": 1,
+      "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/round2/round3-glossary-gate.out",
+      "this_branch": "HARD new-module-review for PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean and PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean",
+      "hard_findings": "head hard_findings 336 | without the two modules 334",
+      "with_both_paths_in_module_inventory_in_memory": "hard_findings as is 336 | with both paths in module_inventory 334\nremaining findings naming the two paths: []"
+    },
+    "sorry_scan_scratch": {
+      "command": "SORRY_DB_IN=.sorry-db SORRY_DB_OUT=<scratch> bash scripts/sorry-scan.sh",
+      "exit_code": 0,
+      "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/round2/round3-sorry-db.scan.json",
+      "delta": [
+        "guard-normalized hash: tracked 6e7751d1 scan 067bbe34 DIFFER",
+        "same, nodes removed:   tracked e697c77d scan 6f19eb50 DIFFER",
+        "nodes type list count 627 -> 629",
+        "nodes added ['causal_complement_bridge', 'lcqft_causal_locality'] removed []",
+        "   causal_complement_bridge status done file PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean",
+        "   lcqft_causal_locality status done file PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean",
+        "pre-existing nodes changed: 0 []",
+        "sorry records 866 -> 866",
+        "scan sorry records naming the two new files: 0",
+        "top-level keys differing: ['sorrys', 'stats', 'nodes']"
+      ]
+    },
+    "doc_state_check": {
+      "command": "python3 scripts/update-doc-state.py --check",
+      "exit_code": 1,
+      "output": [
+        "stale AUTO-STATE:lean-files in README.md: '1201' -> '1203'",
+        "stale AUTO-STATE:lean-loc in README.md: '680045' -> '681518'",
+        "stale AUTO-STATE:heartbeats in README.md: '869' -> '870'",
+        "stale AUTO-STATE:lean-files in ROADMAP.md: '1201' -> '1203'",
+        "stale AUTO-STATE:lean-loc in ROADMAP.md: '680045' -> '681518'",
+        "stale AUTO-STATE:reference-files in docs/ARCHITECTURE.md: '312' -> '314'",
+        "stale AUTO-STATE:narrative-files in docs/ARCHITECTURE.md: '398' -> '400'",
+        "stale AUTO-STATE:reference-files in docs/AUDIT-PROTOCOL.md: '312' -> '314'",
+        "stale AUTO-STATE:narrative-files in docs/AUDIT-PROTOCOL.md: '398' -> '400'",
+        "FAIL: 9 stale AUTO-STATE marker(s) detected."
+      ]
+    }
+  },
+  "previous_receipt_for_0d19b37c6": {
+    "axiom_check_output": "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_round2.out",
+    "build_logs": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/round2/round2-build-*.log"
+  },
   "previous_receipt_for_d39e0eab1": {
     "axiom_check_output": "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_fix_round.out",
-    "build_logs": "runs/claude-hk-causal-locality-2026-11-07/fix-round/final-build-*.log"
+    "build_logs": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hk-causal-locality-2026-11-07/fix-round/final-build-*.log"
   },
   "previous_receipt_for_ee9f508ec": {
     "axiom_check_probe": "META/claude-hk-causal-locality-2026-11-07/probes/check_axioms_all.lean",
