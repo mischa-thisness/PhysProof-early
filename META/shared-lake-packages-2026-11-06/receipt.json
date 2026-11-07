@@ -1,0 +1,31 @@
+{
+  "task": "shared-lake-packages-2026-11-06",
+  "measured_on": "legion-cachy, 2026-11-06, after the 2026-11-04 btrfs metadata ENOSPC",
+  "per_worktree_files_before": {
+    "lake_build": 9616,
+    "lake_packages": 147784
+  },
+  "per_worktree_files_after": {
+    "lake_build": 9616,
+    "lake_packages": "symlink to main when lake-manifest.json is identical"
+  },
+  "worktrees_measured": 66,
+  "build_files_rewritten_per_worktree": {
+    "median": 16.0,
+    "max": 15850,
+    "total": 56116
+  },
+  "prototype": {
+    "command": "LAKE_NO_EMIT=1 LAKE_QUIET=1 bash scripts/lake-build.sh PhysProof",
+    "result": "Build completed successfully (20689 jobs)",
+    "wall_seconds": 7.2,
+    "main_packages_files_touched": 0,
+    "build_files_rewritten": 0
+  },
+  "fresh_worktree_test": {
+    "setup_seconds": 3.0,
+    "build": "Build completed successfully (20689 jobs)",
+    "main_packages_files_touched": 0
+  },
+  "head": "9587547f60d519a3d735e40300d84aef80fbf21a"
+}

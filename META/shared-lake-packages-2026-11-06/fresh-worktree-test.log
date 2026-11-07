@@ -1,0 +1,16 @@
+  Worktree:  /home/mischa/projects/PhysProof-scratch/wt-test
+  Sharing .lake/packages from main (manifest identical); copying .lake/build via reflink...
+  ✅ .lake ready (shared packages, private build 6.9G)
+Worktree ready. Run 'bash scripts/lake-build.sh PhysProof.Module.Name' to verify.
+bash scripts/setup-worktree.sh  0.02s user 0.68s system 23% cpu 2.965 total
+total 4
+drwxr-xr-x 1 mischa mischa   26 Nov  6 19:02 .
+drwxr-xr-x 1 mischa mischa 7920 Nov  6 19:02 ..
+drwxr-xr-x 1 mischa mischa   10 Oct 31 11:39 build
+lrwxrwxrwx 1 mischa mischa   46 Nov  6 19:02 packages -> /home/mischa/projects/PhysProof/.lake/packages
+-- All linting checks passed!
+Build completed successfully (20689 jobs).
+LAKE_NO_EMIT=1 LAKE_QUIET=1 timeout 900 bash scripts/lake-build.sh PhysProof   9.41s user 3.43s system 150% cpu 8.545 total
+tail -2  0.01s user 0.01s system 0% cpu 8.545 total
+build_exit=? packages_touched=0
+done
