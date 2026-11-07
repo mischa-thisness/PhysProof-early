@@ -13,9 +13,11 @@ proves the statement, copied verbatim from PhysProof, from the sorry-free theore
 at commit `729d0287cc9d07376a1d1d318420f23cfe08f1c9`. The proof depends only on `propext`,
 `Classical.choice` and `Quot.sound`.
 
-**PhysProof's in-tree `sorry` is unchanged.** PhysProof builds on Lean v4.30.0-rc1. TNLean needs
-v4.35.0-rc3 and an import closure of 1,128 modules (about 248k lines, including the companion
-library QICLean). How the proof enters the tree is Mischa's decision ([options](#landing-options)).
+**PhysProof's in-tree `sorry` is unchanged.** When this work started PhysProof built on Lean
+v4.30.0-rc1; main has since moved to v4.36.0-rc2 (landed 2026-10-31). TNLean's theorem needs an
+import closure of about 1,130 modules (about 248k lines, including the companion library
+QICLean), and as of 2026-11-06 it does not yet build on main's exact Mathlib (see the rc2 test
+below). How the proof enters the tree is Mischa's decision ([options](#landing-options)).
 
 What the target is: the frustrated, global-gap two-dimensional *entanglement* area law
 S(A) ≤ C·|∂A| for unique gapped ground states of nearest-neighbour Hamiltonians on the open
@@ -46,7 +48,8 @@ constraints (WilsonLoopExpectation field, `0 ≤ field`, RP road Stage B) were n
 | Mathlib v4.30 → v4.35 meaning check of the statement's definitional closure: `UniformAreaLaw`'s own type and value hashes are identical; 772 changed non-proof constants reviewed by group (operators, inner/norm, spectral/entropy, graph/combinatorics, scalars); 5 reviewers + 10 adversarial skeptics found no change of meaning | `receipts/drift/{DepClosure.lean,v430.out,v435.out,diff-nonproof.txt,semantic-review.json}` |
 | Bridge proof, 427 lines: edges, support/norm, gap, entropy, boundary, Hamiltonian transport | `bridge/AreaLawBridge/*.lean`, `bridge/AreaLawBridge.lean` |
 | Full sandboxed package build: 10,099 jobs, exit 0, main theorem axioms `[propext, Classical.choice, Quot.sound]` | `receipts/bridge-build.log` |
-| Five-kernel replay `lake check --paranoid` | PENDING |
+| Five-kernel replay `lake check --paranoid`: the 2026-10-26 run was cut off by a machine restart during the external-kernel stage; the 2026-11-06 rerun passed the build stage (standard axioms only) and was still in the external kernels at submission. The receipt follows separately | `receipts/lake-check-paranoid.log` (partial), `receipts/lake-check-paranoid-2026-11-06.log` (in progress, not committed) |
+| 4.36-rc2 compatibility test (2026-11-06): TNLean HEAD `ebbd2b5` (upstream on v4.36.0-rc1) against main's exact Mathlib `9d581dff` (v4.36.0-rc2). Lake resolved the same Mathlib dependency revisions as main's manifest; the new closure's trust scan is clean; 16 of 1,131 closure modules fail with 34 tactic-drift errors (rewrite/simp/unsolved goals), 13 of them in QICLean | `bridge-436/`, `receipts/closure-436/`, `receipts/tnlean-closure-build-436.log` |
 | Four honesty detectors (`conditional-form`, `axiom-discharge`, `exfalso`, `unused-hyp`) with `--root` on the bridge and mirror sources only: 0 findings over 18 theorems. Weak evidence on its own (a 2026-10-26 review saw planted mutants pass three of four with `--root`) | `receipts/detectors-bridge-only.txt` |
 | Adversarial review, 6 independent skeptics in 3 lenses (statement identity, bridge soundness, trust chain): 0 problems. They confirmed the theorem's type is literally the constant `PhysProof.GridAreaLaw.UniformAreaLaw` (TNLean's lookalike rejected as a negative control), no shadowing, the v4.30 hash dump matches PhysProof's real oleans, TNLean's constant is chosen before L, the Hamiltonian, the state and the region, and its hypotheses are weaker than PhysProof's (the sound direction). One skeptic replayed the full 90,099-constant closure into a fresh kernel with `Lean.Kernel.Environment.replay` (accepted; a bogus `False` proof rejected by the same path). Gametheory (TNLean's Brouwer dependency) has real `sorry`s, but none of its constants is in the closure | `receipts/bridge-review.json` |
 
@@ -67,19 +70,20 @@ constraints (WilsonLoopExpectation field, `0 ≤ field`, RP road Stage B) were n
 
 These are Mischa's decisions (toolchain pins, dependencies and public counts are level 3).
 
-**A. Record now, land with the toolchain upgrade (recommended).** Keep the in-tree `sorry`.
-The integrator records this attempt in `.sorry-db` (result: externally kernel-checked at v4.35,
-pointing here) and, once Codex's `lean436-foundations-port-2026-10-23` claim on
-`PhysProof/Targets/**` is released or recovered, adds a NOTE to the target's docstring. When
-PhysProof moves to a Lean/Mathlib release that some TNLean commit also uses, add TNLean as a
-pinned Lake dependency and move the 427-line bridge in-tree; the `sorry` then becomes a real,
-in-tree kernel-checked proof and the done count rises by one. Before that, measure name clashes
-between QICLean (root-level names such as `vonNeumannEntropy`) and PhysProof's quantum
-libraries.
+**A. TNLean as a pinned Lake dependency (recommended).** Add TNLean to PhysProof's lakefile and
+move the 427-line bridge in-tree; the `sorry` then becomes a real, in-tree kernel-checked proof
+and the done count rises by one. Main is on v4.36.0-rc2 and TNLean HEAD on v4.36.0-rc1, so this
+can land either (A1) when TNLean moves to rc2 or v4.36.0, or (A2) now through a patched copy of
+the 16 failing closure modules, kept until upstream catches up. Until then, keep the `sorry` and
+let the integrator record this attempt in `.sorry-db` (externally kernel-checked at v4.35,
+pointing here) and add a NOTE to the target's docstring; Codex's
+`lean436-foundations-port-2026-10-23` claim on that file is now released. Before landing, measure
+name clashes between QICLean (root-level names such as `vonNeumannEntropy`) and PhysProof's
+quantum libraries.
 
-**B. Port TNLean's closure down to v4.30.** About 1,128 modules and 248k lines, with Mathlib
-API drift across five releases. The 2026-10-21 trial port in the other direction measured
-about 11 errors per file. Not recommended: large cost, and the copy would diverge from upstream.
+**B. Port TNLean's closure into the tree.** About 1,130 modules and 248k lines become PhysProof
+source. No external dependency, but large, and the copy would diverge from upstream fixes. Not
+recommended.
 
 **C. Do nothing in-tree.** Leave the sorry and this folder as the record. Cheapest, but the
 target's docstring and `.sorry-db` would keep calling an established result open.
@@ -88,8 +92,9 @@ target's docstring and `.sorry-db` would keep calling an established result open
 
 - Owned paths: `META/claude-uniform-area-law-2026-10-26/` only. No PhysProof Lean, canonical
   store, journal or dashboard file changed.
-- Requested of the integrator: the `.sorry-db` attempt entry and, after the Codex claim is
-  resolved, the docstring NOTE (option A).
+- Requested of the integrator: the `.sorry-db` attempt entry and the docstring NOTE while the
+  `sorry` stays (option A). This branch adds only files under its own META folder, so its old base
+  (`ba5f0cd1e`) does not conflict with main.
 - Reproduce: in `bridge/`, `lake update` (network, resolves the pinned manifest), then
   `../tools/sandbox-lake.sh build` (no network). The script's bridge path is absolute; edit it
   for another checkout.
