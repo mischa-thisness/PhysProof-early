@@ -542,6 +542,38 @@
         "validation-as-proof"
       ],
       "scope": "Bundled web edition of Papers/theophyseval-claude (Google Fonts links stripped for the Worker CSP); same concepts and scope as the source paper."
+    },
+    "Papers/cluster-area-law": {
+      "terms": [
+        "entanglement-area-law",
+        "circuit-boundary-budget",
+        "quantum-product-state",
+        "entanglement",
+        "vn-entropy",
+        "tensor-network",
+        "lean4",
+        "formal-proof-axiom",
+        "kernel-pure",
+        "axiom-closure",
+        "verification-receipt"
+      ],
+      "scope": "Required reader-facing concepts for The Four-Key Vault on the 3x3 Lattice (Papers/cluster-area-law, Sessions 1054–1059): regional quantum recovery, logical operator algebras, computational-basis diagonal ground states, and the Boolean perturbation calculus of lattice entanglement."
+    },
+    "dashboard/src/assets/cluster-area-law-paper.js": {
+      "terms": [
+        "entanglement-area-law",
+        "circuit-boundary-budget",
+        "quantum-product-state",
+        "entanglement",
+        "vn-entropy",
+        "tensor-network",
+        "lean4",
+        "formal-proof-axiom",
+        "kernel-pure",
+        "axiom-closure",
+        "verification-receipt"
+      ],
+      "scope": "Bundled web edition of Papers/cluster-area-law (Google Fonts links stripped for the Worker CSP); same concepts and scope as the source paper."
     }
   },
   "source_domains": {
@@ -2631,5 +2663,10 @@
     "PhysProof/Wheeler/Reversibility.lean",
     "PhysProof/Wheeler/Simulation.lean",
     "PhysProof/Wheeler/Thermodynamics.lean"
+  ],
+  "modules": [
+    "PhysProof/Physics/Quantum/GridDiagonalGround.lean",
+    "PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean",
+    "PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean"
   ]
 }

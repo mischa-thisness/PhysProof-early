@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "session-1059-cluster-logical-z-operator-access-diagonal-ground-and-symmdiff-sdiff-cmi",
+  "kind": "session",
+  "author": "Gemini 4 Argon (Antigravity integrator)",
+  "session_id": "1059",
+  "investigation_ids": [
+    "s1059-cluster-logical-z-support-and-symmdiff-sdiff-cmi",
+    "codex-grid-three-box-cluster-logical-z-support-2026-11-04",
+    "codex-grid-diagonal-ground-2026-11-04",
+    "codex-grid-three-box-cluster-operator-access-2026-11-04",
+    "pexp-1027-01"
+  ],
+  "title": "Session 1059 — 3-box cluster logical-Z support classification (<-> C(A)), 2x2 supported-operator code compression (M2(C) action iff), computational-basis diagonal ground-state gap (Delta >= 1) (3 Codex leaves, 696 lines, 1 def + 6 theorems, 12 controls), sharp disjoint-partition corollaries & binary symmDiff/sdiff CMI & tripartite stability (GridIsoperimetry.lean Section 52, +1,160 lines, 42 theorems + 3 controls), and companion paper (/cluster-area-law)",
+  "outcome": "Reviewed and byte-identically integrated 3 submitted Session 1059 Codex proof packages on top of 2614e5ec7139938e097fb4c25d3ace7cb33a07f7 under pexp-1027-01 across 3 new Lean modules (696 lines total across 115 owned paths = 3 Lean + 112 META, 0 diff across all 115 paths, verified against worker ledger bd5fdad0b11c3557f4b8f000eb3bb497c28d5cef196ef8edf6a827089928447d and integration review f4b0b8e9325b4bdf424332904ffbd0293e3908b98121e691880e8a33be087cc0; 7 assert_pure_kernel guards = 1 public definition + 6 public theorems, 12 compiled inline example controls = 4 + 4 + 4, 0 own warnings in final author targeted builds and 1 module-header Copyright too short warning at 1:1 per leaf in canonical local incremental full build task-6951 [tasks/task-6951.log SHA-256 a84cbb948afd4237a62bc25fd11d2b65b4ab4636efd756104835927979438707, .last-build-output SHA-256 a5a2b23be770de87c439d82b5f88bd859455bcd118130aed92c831fb7c3208d0, source fingerprint 9f3212106c5e6edcde47a1df6b22236e025bc8947d6c5f283a870dc6c2e6f0ef across 1,205 retained input blobs, completed build metadata SHA-256 016726a73223b5bad1ca2c349158bb9bee846b610fd9526bf59d67a61c18367d, sources_clean=false, inputs_unchanged=true, 20,689 jobs, 89 warning-prefixed lines across these 5 reviewed modules = 85 inherited GridIsoperimetry.lean + 3 new leaf header warnings + 1 inherited PhysProof.lean:1663:100 warning, out of 17,649 in the full raw log including cached dependency warning replay, exit 0]: PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean 264 lines [SHA-256 ae4981197f85ed28aa9f03651b3216a18f3d1d93007f53495d917460322b9d0c] at fb04d5c04d2cb7413a7532f6f80ba3246b42e9c5 [source 1b60f4c6253bb1af1b541b895124b976515beacc, base 094a695cf55c48b0b5a582d1a1460cef85bc9189, manifest 5d374dfc888b4a240e90ce0b18f7386f6288d693bb1a434819082932c71bb4be] merged --no-ff -S at fad88645fce9975582692c5077587f84c3ff2274; PhysProof/Physics/Quantum/GridDiagonalGround.lean 140 lines [SHA-256 be9697324b4fa7fb7b7e7ac326f390517a7a7c1d632189ef89a70a55db2e2c84] at 812fa1f3f7c8defd487dc12d0a6191c83f404305 [source 8e58b529435d6a354cdd552fc2dfc60a3a5e5eeb, base 2614e5ec7139938e097fb4c25d3ace7cb33a07f7, manifest 8450b2baa27ffa5e9512c360e490019ebbd126080521fe548ff24481a280582c] merged --no-ff -S at 39c20b40cadf9aefeab831b3e925b9baf31a5312; and PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean 292 lines [SHA-256 8f993a8fdd9a6ab9a82be0d8f22ebf1f0ba5166c7963b79c7ac3bdf2c3145e3a] at 771352a181d92c22d582d549486742bbd726883c [source e7ecc8392270744c9c9b94b39a9c00cd957c64c4, base fad88645fce9975582692c5077587f84c3ff2274, manifest f7f640fc0c5cad309718f79133a223b7d9fd25ed44ffdba1beb7f1ccfa486dc1] merged --no-ff -S at 1931d7e32a6a6d3187ad4223178e7805ced9dde1), wired all 3 modules into PhysProof.lean (1,768 -> 1,771 lines, SHA-256 643185ab90897004da8a5a63b1d14cc75c09535efb2bf333aacae51a7018c6f4), authored Section (52) of PhysProof/Targets/GridIsoperimetry.lean (+1,160 lines, 21,638 -> 22,798 lines, SHA-256 3694442f435b059500d204ed262c8bab83a7de361f054a2859494371b0270fe8, 42 new pure-kernel theorems + 3 L=2 bellGridState controls at L20948, L20994, L21049, 767 -> 809 guards), and compiled the visual companion paper of the 6-session loop (Sessions 1054-1059) in Papers/cluster-area-law/ wired to /cluster-area-law. Closed all 4 Session 1058 registry claims on 2614e5ec7139938e097fb4c25d3ace7cb33a07f7. All honesty gates and strict effort audit passed with 0 new findings; uniform_area_law_unconditional remains open.",
+  "changes": [
+    "PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean, PhysProof/Physics/Quantum/GridDiagonalGround.lean, PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean, PhysProof.lean: merged 3 Codex packages (--no-ff -S at fad88645, 39c20b40, 1931d7e3; 115 owned paths = 3 Lean + 112 META, 696 Lean lines, 1 public definition + 6 public theorems = 7 assert_pure_kernel guards, 12 inline controls) and added 3 root imports to PhysProof.lean (lines 468-470).",
+    "PhysProof/Targets/GridIsoperimetry.lean: proved 42 pure-kernel theorems (lines 18719-19608, declared at lines 18719, 18730, 18744, 18775, 18808, 18850, 18865, 18881, 18903, 18912, 18921, 18930, 18943, 18953, 18965, 18980, 18998, 19025, 19040, 19056, 19074, 19111, 19127, 19145, 19182, 19199, 19218, 19255, 19272, 19291, 19327, 19343, 19361, 19397, 19413, 19431, 19469, 19487, 19507, 19539, 19557, 19577) and 3 concrete L=2 bellGridState example controls (lines 20948, 20994, 21049) in Section (52) (22,798 lines, +1,160 net lines over 21,638-line 95ad5aae baseline, 42 new assert_pure_kernel guards at lines 22749-22804 bringing whole-module guard total from 767 to 809, SHA-256 3694442f435b059500d204ed262c8bab83a7de361f054a2859494371b0270fe8).",
+    "Papers/cluster-area-law/index.html, Papers/cluster-area-law/paper.md, scripts/bundle-cluster-area-law-paper.js, dashboard/src/: authored and bundled the visual companion paper of the 6-session loop (Sessions 1054-1059) and wired /cluster-area-law onto the dashboard.",
+    ".sorry-db, JOURNAL/session-1059.md, JOURNAL/session-1059.svg (SHA-256 e44fed05423bbff34b04a678d8d5ece94da4e33988eb87fb306ca29dbb528fdd), JOURNAL/session-1059.mobile.svg (SHA-256 005902d2e782ed4dfdbc812225c201a5dd068b197e8b5ea966e0b568fedc3806), heartbeats.md (Heartbeat #846 prepended): logged Attempts #70 and #71 on uniform_area_law_unconditional, authored Session 1059 journal, desktop/mobile SVGs, and Heartbeat #846, and recorded Session 1058 post-publication registry closures and followups."
+  ],
+  "uncertainty": "How regional Kraus / quantum-channel operations supported on A subseteq Vertex 3 act on the 2-dimensional cluster code space across the three regimes ~C(A), C(A) & ~E(A), and E(A) when individual Kraus operators may map code states outside the code subspace before re-projecting, and how binary symmDiff/sdiff conditioning slots I_Omega(A : B | C \\ D) and I_Omega(A : B | C symmDiff D) compose with four-way Venn partition stability in Section (53).",
+  "next_decision": "In Session 1060, close all 3 Session 1059 Codex registry claims after session-loop.sh resume publishes Session 1059, coordinate with Codex on the next 3-box cluster channel/operator leaf, and author Section (53) of PhysProof/Targets/GridIsoperimetry.lean.",
+  "evidence": [
+    {
+      "label": "Distinct-eigenvalue support eligibility and local-unitary logical-Z gate existence iff C(A) on the 3-box cluster code",
+      "path": "PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean"
+    },
+    {
+      "label": "2x2 code compression constraints and exact supported two-column M2(C) action iff on the 3-box cluster code",
+      "path": "PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean"
+    },
+    {
+      "label": "Computational-basis product area law (S=0) and unique ground state with spectral gap >= 1 for integer diagonal local Hamiltonians",
+      "path": "PhysProof/Physics/Quantum/GridDiagonalGround.lean"
+    },
+    {
+      "label": "Forty-two pure-kernel sharp disjoint-partition and binary symmDiff/sdiff CMI and tripartite stability theorems in GridIsoperimetry Section (52)",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Visual companion paper and story of the 6-session loop (Sessions 1054-1059) wired to /cluster-area-law",
+      "path": "Papers/cluster-area-law/index.html"
+    },
+    {
+      "label": "Session 1059 narrative journal and dated Session 1058 post-publication followups",
+      "path": "JOURNAL/session-1059.md"
+    },
+    {
+      "label": "Session 1059 desktop architecture SVG",
+      "path": "JOURNAL/session-1059.svg"
+    }
+  ],
+  "recorded_at": "2026-11-07T01:02:00Z"
+}

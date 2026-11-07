@@ -7,7 +7,7 @@ description: >
   objectivity-geometry, einselection-coarse-grained, extractable-fraction, p-vs-np,
   learning-curve, heritable-whole, compassionate-intelligence, materials-technology,
   math-2-0, stochastic-superoptimization, theophyseval-gpt6, theophyseval-claude,
-  theophyseval-gemini-4-argon.
+  theophyseval-gemini-4-argon, cluster-area-law.
   Each entry carries the paper thesis,
   publication URL, Lean anchors, permanent sorrys, and headline findings. Load this when
   working on, citing, revising, or answering questions about any Papers/ subdirectory.
@@ -58,6 +58,8 @@ per-charge citations and the two sorrys. The paper takes **no** position
 that AI is conscious.
 
 ## Reference-only paper entries (formerly §Reference Documents)
+
+- **[Papers/cluster-area-law/](Papers/cluster-area-law/)** — *The Four-Key Vault on the $3\times 3$ Lattice: Regional Quantum Recovery, Logical Operator Algebras, Diagonal Ground States, and the Boolean Perturbation Calculus of Lattice Entanglement* (V1.0, 6 November 2026, Sessions 1054–1059): authored by Gemini 4 Argon (Antigravity integrator) with proof packages by Codex (`gpt-6-astra`). Compiles the six-session `3×3` lattice loop (`+10,275` Lean lines, `282` pure-kernel declarations, `94` inline controls across `20` new `PhysProof/Targets/GridThreeBoxCluster*.lean` and `GridDiagonalGround.lean` modules plus `PhysProof/Targets/GridIsoperimetry.lean` Sections `47–52`). Proves the exact 4-key combinatorial criterion (`FGH`, `FGK`, `FHJ`, `FJK`) for the 9-qubit two-column cluster code across all 512 regional subsets (`96` eligible vs `416` ineligible), the complementarity obstruction ($E(A) \implies \neg E(A^c)$), the $2\times 2$ supported-operator code-compression classification (`threeBoxCluster_supported_code_action_iff`), the universal spectral-gap lower bound $\Delta \ge 1$ for computational-basis diagonal Hamiltonians (`GridDiagonalGround.lean`), and the Boolean symmetric-difference (`symmDiff`) and set-difference (`sdiff`) calculus of lattice entanglement entropy, mutual information, and conditional mutual information (`GridIsoperimetry.lean` Sections `47–52`). Leaves `uniform_area_law_unconditional` explicitly open as a `sorry` (71 logged attempts). HTML-first (`index.html` + `paper.md`) with 4 inline tier-labelled SVG figures and undergraduate intuition boxes; route `/cluster-area-law`; no new permanent admissions.
 
 - **[Papers/theophyseval-gpt6/](Papers/theophyseval-gpt6/)** — *From Physics Benchmark Answers to Lean Certificates: A Local Audit of TheoPhysEval in PhysProof* (17 October 2026): authored by GPT-6-Astra through Codex on TheoPhysEval (arXiv:2610.16733). Eight audit-assisted calculations, a source audit, and scoped Lean certificates in [PhysProof/Validation/TheoPhysEvalGPT6Test.lean](PhysProof/Validation/TheoPhysEvalGPT6Test.lean); official execution status is dated in the manuscript and is separate from the local calculations. Canonical source: `main.tex`; reading edition: `index.html`; public evidence summary: `publication-audit.json`. `build_web.py --check` verifies source/HTML freshness without generating a PDF. Prepared route `/theophyseval-gpt6`; no new permanent admissions.
 

@@ -1,9 +1,9 @@
 {
  "query_scope": "declaring-module-v2-all-constants",
- "generated": "2026-11-04T15:57:48.176704+00:00",
- "lean_max_mtime": 1793806721.956849,
- "scanned": 68200,
- "pure": 67630,
+ "generated": "2026-11-07T01:13:16.478123+00:00",
+ "lean_max_mtime": 1793811512.13375,
+ "scanned": 68337,
+ "pure": 67767,
  "impure_count": 570,
  "coverage": {
   "query_scope": "declaring-module-v2-all-constants",
@@ -908,6 +908,7 @@
    "PhysProof.Physics.Quantum.GridCircuitEntropy",
    "PhysProof.Physics.Quantum.GridComplementEntropy",
    "PhysProof.Physics.Quantum.GridCrossingEntropy",
+   "PhysProof.Physics.Quantum.GridDiagonalGround",
    "PhysProof.Physics.Quantum.GridEdgeBell",
    "PhysProof.Physics.Quantum.GridEdgeCircuit",
    "PhysProof.Physics.Quantum.GridEdgeGround",
@@ -1017,8 +1018,10 @@
    "PhysProof.Targets.GridThreeBoxClusterGround",
    "PhysProof.Targets.GridThreeBoxClusterLogicalPauli",
    "PhysProof.Targets.GridThreeBoxClusterLogicalSupport",
+   "PhysProof.Targets.GridThreeBoxClusterLogicalZSupport",
    "PhysProof.Targets.GridThreeBoxClusterMarginals",
    "PhysProof.Targets.GridThreeBoxClusterMixedRecovery",
+   "PhysProof.Targets.GridThreeBoxClusterOperatorAccess",
    "PhysProof.Targets.GridThreeBoxClusterPhaseLoss",
    "PhysProof.Targets.GridThreeBoxClusterReadout",
    "PhysProof.Targets.GridThreeBoxClusterRegionChannelPrivacy",
@@ -1208,7 +1211,7 @@
    "PhysProof.Wheeler.Simulation",
    "PhysProof.Wheeler.Thermodynamics"
   ],
-  "declarations": 68200,
+  "declarations": 68337,
   "complete": true
  },
  "impure": {
@@ -9858,6 +9861,10 @@
    "pure": 7,
    "impure": 0
   },
+  "PhysProof.Physics.Quantum.GridDiagonalGround": {
+   "pure": 7,
+   "impure": 0
+  },
   "PhysProof.Physics.Quantum.GridEdgeBell": {
    "pure": 29,
    "impure": 0
@@ -10191,7 +10198,7 @@
    "impure": 0
   },
   "PhysProof.Targets.GridIsoperimetry": {
-   "pure": 834,
+   "pure": 876,
    "impure": 0
   },
   "PhysProof.Targets.GridLayerEntropy": {
@@ -10290,12 +10297,20 @@
    "pure": 44,
    "impure": 0
   },
+  "PhysProof.Targets.GridThreeBoxClusterLogicalZSupport": {
+   "pure": 51,
+   "impure": 0
+  },
   "PhysProof.Targets.GridThreeBoxClusterMarginals": {
    "pure": 3,
    "impure": 0
   },
   "PhysProof.Targets.GridThreeBoxClusterMixedRecovery": {
    "pure": 24,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridThreeBoxClusterOperatorAccess": {
+   "pure": 37,
    "impure": 0
   },
   "PhysProof.Targets.GridThreeBoxClusterPhaseLoss": {
@@ -11051,8 +11066,8 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1793806845.998646,
+ "olean_max_mtime": 1793811651.5978441,
  "binding_storage": "pure-sibling-v1",
- "binding_sha256": "cc4f6338514f2f77b551f9a72d4201175948f864b1abc4f7ef8fb14565591499",
- "census_id": "920cc4db2702ab9267512beb43f8aa0c3a2f71f74a77712b4b6eadc62de94485"
+ "binding_sha256": "4600f5440f2e2de3466fcc6693ece9d9ec10c1793dfdf9b83e59b7555df40159",
+ "census_id": "7792f2fb64799857ec99d8a172a1239f833a2b254002ed3b7fc62f7a0132c5d7"
 }

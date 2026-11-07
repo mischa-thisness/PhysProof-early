@@ -157,6 +157,31 @@ PAPERS = {
                              "PhysProof.Validation.TheoPhysEvalClaude.Quivers",
                              "PhysProof.Validation.TheoPhysEvalClaude.PiSeries",
                              "PhysProof.Validation.TheoPhysEvalClaudeTest"]),
+    # cluster-area-law (2026-11-06, s1054–s1059): the 20 3x3 cluster & grid
+    # modules plus GridIsoperimetry.lean Sections 47–52.
+    "cluster-area-law": ("The Four-Key Vault on the 3x3 Lattice",
+                         ["PhysProof.Targets.GridIsoperimetry",
+                          "PhysProof.Targets.GridThreeBoxClusterRegionInformation",
+                          "PhysProof.Targets.GridThreeBoxClusterRegionEntanglement",
+                          "PhysProof.Targets.GridThreeBoxClusterRegionReadout",
+                          "PhysProof.Targets.GridThreeBoxClusterRegionClassification",
+                          "PhysProof.Targets.GridThreeBoxClusterRegionDecoder",
+                          "PhysProof.Targets.GridThreeBoxClusterCoherentPair",
+                          "PhysProof.Targets.GridThreeBoxClusterCoherentReadout",
+                          "PhysProof.Targets.GridThreeBoxClusterCoherentRegionInformation",
+                          "PhysProof.Targets.GridThreeBoxClusterCoherentRegionReadout",
+                          "PhysProof.Targets.GridThreeBoxClusterCoherentRegionClassification",
+                          "PhysProof.Targets.GridThreeBoxClusterRegionRecovery",
+                          "PhysProof.Targets.GridThreeBoxClusterMixedRecovery",
+                          "PhysProof.Targets.GridThreeBoxClusterRegionDephasing",
+                          "PhysProof.Targets.GridThreeBoxClusterComplementaryInformation",
+                          "PhysProof.Targets.GridThreeBoxClusterCodePrivacy",
+                          "PhysProof.Targets.GridThreeBoxClusterRegionChannelPrivacy",
+                          "PhysProof.Targets.GridThreeBoxClusterLogicalPauli",
+                          "PhysProof.Targets.GridThreeBoxClusterLogicalSupport",
+                          "PhysProof.Targets.GridThreeBoxClusterLogicalZSupport",
+                          "PhysProof.Targets.GridThreeBoxClusterOperatorAccess",
+                          "PhysProof.Physics.Quantum.GridDiagonalGround"]),
 }
 
 

@@ -47,6 +47,8 @@ import { LEARNING_CURVE_PAPER_HTML } from './assets/learning-curve-paper.js';
 import { MATH_2_0_PAPER_HTML } from './assets/math-2-0-paper.js';
 import { THEOPHYSEVAL_CLAUDE_PAPER_HTML } from './assets/theophyseval-claude-paper.js';
 import { THEOPHYSEVAL_GEMINI_4_ARGON_PAPER_HTML } from './assets/theophyseval-gemini-4-argon-paper.js';
+import { CLUSTER_AREA_LAW_PAPER_HTML } from './assets/cluster-area-law-paper.js';
+import CLUSTER_AREA_LAW_PAPER_MD from '../../Papers/cluster-area-law/paper.md';
 import THEOPHYSEVAL_GPT6_HTML from '../../Papers/theophyseval-gpt6/index.html';
 import THEOPHYSEVAL_GPT6_TEX from '../../Papers/theophyseval-gpt6/main.tex';
 import THEOPHYSEVAL_GPT6_AUDIT from '../../Papers/theophyseval-gpt6/publication-audit.json';
@@ -747,6 +749,24 @@ export default {
         return new Response(withChrome(withLeanRefs(THEOPHYSEVAL_GEMINI_4_ARGON_PAPER_HTML), "/theophyseval-gemini-4-argon"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+
+      // The Four-Key Vault on the 3x3 Lattice (Papers/cluster-area-law/, Sessions 1054–1059)
+      if (path === "/cluster-area-law" || path === "/cluster-area-law/") {
+        return new Response(withChrome(withLeanRefs(CLUSTER_AREA_LAW_PAPER_HTML), "/cluster-area-law"), {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path === "/cluster-area-law/paper.md") {
+        return new Response(CLUSTER_AREA_LAW_PAPER_MD, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/markdown; charset=utf-8",
             "Cache-Control": "public, max-age=300"
           })
         });

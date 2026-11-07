@@ -1239,6 +1239,7 @@ export function getArgonShellHtml() {
           <button class="argon-ctrl-btn" data-action="simulate-global-cascade" title="Simulate Proof Unlock Cascade Wavefront">🌊 Cascade</button>
           <button class="argon-ctrl-btn" id="argon-zen-btn" data-action="toggle-zen" title="Focus 3D Cosmos — Toggle Side Docks (F)">⛶ Focus 3D</button>
           <button class="argon-ctrl-btn" data-action="reset-camera" title="Reset 3D Camera">🎯 Reset</button>
+          <a class="argon-ctrl-btn" href="/cluster-area-law" title="New Companion Paper (Sessions 1054–1059): The Four-Key Vault on the 3×3 Lattice">◈ Four-Key Vault Paper ↗</a>
           <a class="argon-ctrl-btn" href="/classic" title="Open Classic 2D Dashboard">2D Classic ↗</a>
         </div>
       </div>

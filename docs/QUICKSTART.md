@@ -48,8 +48,8 @@ rows across <!-- AUTO-STATE:validation-files -->89<!-- /AUTO-STATE:validation-fi
 reference documents in `docs/` · a mandatory core of
 <!-- AUTO-STATE:docs-mandated -->4<!-- /AUTO-STATE:docs-mandated --> files,
 with additional task manuals selected by the shared manifest ·
-<!-- AUTO-STATE:journals -->1002<!-- /AUTO-STATE:journals --> session journals ·
-<!-- AUTO-STATE:papers -->23<!-- /AUTO-STATE:papers --> companion papers.
+<!-- AUTO-STATE:journals -->1003<!-- /AUTO-STATE:journals --> session journals ·
+<!-- AUTO-STATE:papers -->24<!-- /AUTO-STATE:papers --> companion papers.
 
 ---
 

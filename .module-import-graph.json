@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T15:57:23.899633+00:00",
+  "generated": "2026-11-07T01:12:33.337431+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -901,6 +901,7 @@
     "PhysProof.Physics.Quantum.GridCircuitEntropy",
     "PhysProof.Physics.Quantum.GridComplementEntropy",
     "PhysProof.Physics.Quantum.GridCrossingEntropy",
+    "PhysProof.Physics.Quantum.GridDiagonalGround",
     "PhysProof.Physics.Quantum.GridEdgeBell",
     "PhysProof.Physics.Quantum.GridEdgeCircuit",
     "PhysProof.Physics.Quantum.GridEdgeGround",
@@ -1010,8 +1011,10 @@
     "PhysProof.Targets.GridThreeBoxClusterGround",
     "PhysProof.Targets.GridThreeBoxClusterLogicalPauli",
     "PhysProof.Targets.GridThreeBoxClusterLogicalSupport",
+    "PhysProof.Targets.GridThreeBoxClusterLogicalZSupport",
     "PhysProof.Targets.GridThreeBoxClusterMarginals",
     "PhysProof.Targets.GridThreeBoxClusterMixedRecovery",
+    "PhysProof.Targets.GridThreeBoxClusterOperatorAccess",
     "PhysProof.Targets.GridThreeBoxClusterPhaseLoss",
     "PhysProof.Targets.GridThreeBoxClusterReadout",
     "PhysProof.Targets.GridThreeBoxClusterRegionChannelPrivacy",
@@ -7843,6 +7846,14 @@
       "to": "PhysProof.Physics.Quantum.GridComplementEntropy"
     },
     {
+      "from": "PhysProof.Physics.Quantum.GridDiagonalGround",
+      "to": "PhysProof.Physics.Quantum.GridProductGround"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridDiagonalGround",
+      "to": "PhysProof.Physics.Quantum.GridBellControl"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.GridEdgeBell",
       "to": "PhysProof.Physics.Quantum.GridBellGate"
     },
@@ -8611,6 +8622,10 @@
       "to": "PhysProof.Targets.GridThreeBoxClusterPhaseLoss"
     },
     {
+      "from": "PhysProof.Targets.GridThreeBoxClusterLogicalZSupport",
+      "to": "PhysProof.Targets.GridThreeBoxClusterCoherentRegionClassification"
+    },
+    {
       "from": "PhysProof.Targets.GridThreeBoxClusterMarginals",
       "to": "PhysProof.Physics.Quantum.GridLocalExpectations"
     },
@@ -8621,6 +8636,14 @@
     {
       "from": "PhysProof.Targets.GridThreeBoxClusterMixedRecovery",
       "to": "PhysProof.Targets.GridThreeBoxClusterDecoder"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterOperatorAccess",
+      "to": "PhysProof.Targets.GridThreeBoxClusterLogicalSupport"
+    },
+    {
+      "from": "PhysProof.Targets.GridThreeBoxClusterOperatorAccess",
+      "to": "PhysProof.Targets.GridThreeBoxClusterLogicalZSupport"
     },
     {
       "from": "PhysProof.Targets.GridThreeBoxClusterPhaseLoss",
@@ -11036,12 +11059,12 @@
     }
   ],
   "stats": {
-    "node_count": 1198,
-    "edge_count": 2458,
+    "node_count": 1201,
+    "edge_count": 2463,
     "external_count": 610,
-    "total_bytes": 35877927,
-    "avg_bytes_per_module": 29948.2,
-    "root_count": 189,
+    "total_bytes": 35986077,
+    "avg_bytes_per_module": 29963.4,
+    "root_count": 190,
     "leaf_count": 58,
     "max_fan_in": 369,
     "max_fan_out": 88,
@@ -11058,8 +11081,8 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 354,
-      "Targets": 73,
+      "Physics": 355,
+      "Targets": 75,
       "Topology": 3,
       "Util": 5,
       "Validation": 142,
@@ -11528,6 +11551,7 @@
     "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.CoulombCharge",
+    "PhysProof.Physics.Quantum.GridDiagonalGround",
     "PhysProof.Physics.Quantum.HOMDetectionResponse",
     "PhysProof.Physics.Quantum.HydrogenForm",
     "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian",
@@ -11543,7 +11567,7 @@
     "PhysProof.Targets.GridLayerEntropy",
     "PhysProof.Targets.GridSwapSharpness",
     "PhysProof.Targets.GridThreeBoxClusterComplementaryInformation",
-    "PhysProof.Targets.GridThreeBoxClusterLogicalSupport",
+    "PhysProof.Targets.GridThreeBoxClusterOperatorAccess",
     "PhysProof.Targets.GridThreeBoxClusterReadout",
     "PhysProof.Targets.GridThreeBoxClusterRegionChannelPrivacy",
     "PhysProof.Targets.GridThreeBoxClusterRegionEntanglement",

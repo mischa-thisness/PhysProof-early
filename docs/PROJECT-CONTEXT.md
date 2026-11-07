@@ -69,7 +69,7 @@ that distinguishes genuine proofs from conditional-form, axiom-discharged,
 vacuous, warrant-empty, inhabitation-only, or sorry-transitive "done" work
 (<!-- AUTO-STATE:proof-kinds -->7<!-- /AUTO-STATE:proof-kinds --> buckets since s920+, extending the s888 D3 taxonomy of `prop-2026-08-26-001`).
 
-**Companion papers.** <!-- AUTO-STATE:papers -->23<!-- /AUTO-STATE:papers --> companion papers and evaluation suites under `Papers/`,
+**Companion papers.** <!-- AUTO-STATE:papers -->24<!-- /AUTO-STATE:papers --> companion papers and evaluation suites under `Papers/`,
 from *The In-Verse Elephant, Compiled* (s306) through *Math 2.0, Compiled* (V1.0,
 2026-10-11), the October 2026 research/applications papers (*The Heritable Whole*,
 *Compassionate Intelligence*, *From Proof to Prototype*, *Stochastic Superoptimization

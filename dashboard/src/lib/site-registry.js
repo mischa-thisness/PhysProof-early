@@ -172,6 +172,10 @@ export const SITE_PAGES = [
     href: '/theophyseval-claude', label: 'The Answer Key, Compiled (Claude Opus 5.5)', section: 'paper', date: 'October 2026 · V1.0',
     thesis: 'TheoPhysEval (arXiv:2610.16733) run through PhysProof by Claude Opus 5.5: a source audit of every reference, a formal track whose kernel-checked answers agree with the benchmark’s key wherever they reach (seven of fifty problems, three in full), and an isolated-track agent run that scored 46 of 50, the paper’s own number for this model.',
   },
+  {
+    href: '/cluster-area-law', label: 'The Four-Key Vault on the 3×3 Lattice', section: 'paper', date: 'November 2026 · V1.0',
+    thesis: 'Six sessions on the 3×3 lattice (s1054–s1059, +10,275 Lean lines, 282 pure-kernel declarations, 94 controls): the four minimal 3-qubit keys for the 9-qubit cluster state, a sharp 2×2 supported-operator code-compression classification, universal spectral-gap lower bound Δ ≥ 1 for computational-basis diagonal Hamiltonians, and the Boolean symmetric-difference/set-difference calculus of lattice entanglement.',
+  },
 
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
   {

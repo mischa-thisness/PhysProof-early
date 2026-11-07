@@ -5239,6 +5239,7 @@ var PP_PAPERS = [
   { href: '/math-2-0', label: 'Math 2.0, Compiled', date: 'October 2026 \\u00b7 V1.0', tip: 'Tao\\u2019s Caltech 2026 lecture and AI-views page as twenty-eight claims: one filter read as verification and as honest reporting; for the undiscounted total, where renewal comes from decides the sign of speed\\u2019s effect; four value judgements left open' },
   { href: '/stochastic-superoptimization', label: 'Let Search Wander', date: 'October 2026 · Companion paper', tip: 'Stochastic superoptimization and certified incumbents: finite-domain Lean proofs, counterexample refinement, and a reproducible small-machine search experiment' },
   { href: '/theophyseval-claude', label: 'The Answer Key, Compiled (Claude Opus 5.5)', date: 'October 2026 \\u00b7 V1.0', tip: 'TheoPhysEval run through PhysProof by Claude Opus 5.5: a source audit, kernel-checked answers or entries for seven of fifty problems (three in full) that agree with the benchmark\\u2019s key wherever they reach, and an isolated-track agent run scored 46 of 50' },
+  { href: '/cluster-area-law', label: 'The Four-Key Vault on the 3\\u00d73 Lattice', date: 'November 2026 \\u00b7 V1.0', tip: 'Six sessions on the 3\\u00d73 lattice (s1054\\u2013s1059, +10,275 Lean lines, 282 pure-kernel declarations, 94 controls): the four minimal 3-qubit keys for the 9-qubit cluster state, 2\\u00d72 supported-operator code compression, diagonal ground-state gap \\u0394 \\u2265 1, and the Boolean perturbation calculus of lattice entanglement' },
 ];
 // Pillar/theorem papers + first-person essays (s873, MORE-audit P3): real
 // routes the worker has served for months that were reachable only from deep
@@ -19186,6 +19187,7 @@ window.renderLighthouse = function() {
     + '<button type="button" class="lh-btn lh-btn-green" data-node-id="' + esc(featId) + '" onclick="triggerCascadeFromBtn(this)" title="Animate curated connections from ' + esc(featTitle) + ' through the conceptual map; this animation does not predict proof completion">✦ Cascade Ripple</button>'
     + '<button type="button" class="lh-btn" onclick="rollProofOracle()" title="Jump to a high-drama theorem node with rich cognitive strategy history">🎲 Surprise Me</button>'
     + '<button type="button" class="lh-btn" onclick="openSessionArtGallery()" title="Open the full-screen gallery of AI-authored session &amp; heartbeat SVG artwork">✦ Art Gallery</button>'
+    + '<a href="/cluster-area-law" class="lh-btn lh-btn-amber" style="text-decoration:none" title="New companion paper/story (Sessions 1054\\u20131059): The Four-Key Vault on the 3\\u00d73 Lattice \\u2014 Regional Quantum Recovery, Logical Operator Algebras, Diagonal Ground States, and the Boolean Perturbation Calculus of Lattice Entanglement">◈ New Paper: The Four-Key Vault &rarr;</a>'
     + '</div>'
     + '</div>'
     + '<button type="button" class="lh-collapse-btn" onclick="toggleLighthouseCollapse()" title="' + (window._lighthouseCollapsed ? 'Expand banner' : 'Compact banner') + '" aria-label="Toggle banner size">' + (window._lighthouseCollapsed ? '&#9656;' : '&#9662;') + '</button>'

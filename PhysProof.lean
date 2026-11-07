@@ -391,6 +391,7 @@ import PhysProof.Physics.Quantum.GridMaximalCut
 import PhysProof.Physics.Quantum.GridArbitraryCut
 import PhysProof.Physics.Quantum.GridEntropyContinuity
 import PhysProof.Physics.Quantum.GridBellControl
+import PhysProof.Physics.Quantum.GridDiagonalGround
 import PhysProof.Physics.Quantum.GridBellGate
 import PhysProof.Physics.Quantum.GridCircuitEntropy
 import PhysProof.Physics.Quantum.GridEdgeCircuit
@@ -465,6 +466,8 @@ import PhysProof.Targets.GridThreeBoxClusterRegionDephasing
 import PhysProof.Targets.GridThreeBoxClusterRegionChannelPrivacy
 import PhysProof.Targets.GridThreeBoxClusterRegionEntanglement
 import PhysProof.Targets.GridThreeBoxClusterLogicalSupport
+import PhysProof.Targets.GridThreeBoxClusterLogicalZSupport
+import PhysProof.Targets.GridThreeBoxClusterOperatorAccess
 import PhysProof.Targets.GridStripSharpness
 import PhysProof.Targets.GridCheegerProfile
 import PhysProof.Targets.GridCheeger

@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-04T15:21:51.514771+00:00",
-  "source_revision": "094a695cf55c48b0b5a582d1a1460cef85bc9189",
+  "generated_at": "2026-11-04T16:29:38.976236+00:00",
+  "source_revision": "2614e5ec7139938e097fb4c25d3ace7cb33a07f7",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1057-cluster-region-recovery-dephasing-pauli-and-inter-union-absorption-stability",
-        "session_id": "1057",
-        "title": "Session 1057 — 3-box cluster regional CPTP recovery (E(A)), mixed/reference channels, logical Pauli gates & nonrecoverable dephasing (~E(A)) (5 Codex leaves, 1,182 lines, 5 defs + 11 theorems, 20 controls), and binary intersection/union perturbation stability with singleton lattice-absorption sharpening (GridIsoperimetry.lean Section 50, +863 lines, 38 theorems + 3 controls)",
-        "outcome": "Reviewed and byte-identically integrated 5 submitted Session 1057 Codex proof packages on top of 2a14b16af3b0cbef0fb86ee8596d171cd88ba396 under pexp-1027-01 across 5 new Lean modules (1,182 lines total across 233 owned paths = 5 Lean + 228 META, 0 diff across all 233 paths; 16 assert_pure_kernel guards = 5 public definitions + 11 public theorems, 20 compiled inline example controls = 4 + 4 + 4 + 4 + 4, 16 #print axioms reports = 3 + 4 + 3 + 2 + 4, 0 own warnings in final author targeted builds and 1 module-header Copyright too short warning at 1:1 per leaf in canonical local incremental full builds task-6241 [20,673 jobs, exit 0, 4 leaves + Section 50, 90 warning-prefixed lines in these reviewed modules, out of 17,641 in the full raw log] and task-6330 [tasks/task-6330.log SHA-256 6a23c3b7d0c966b4a3ed3e713aab4c0e9278d4bba62d148089064fb00550a3fe, .last-build-output SHA-256 ba6b496764bfc1aa4b98db8aabb4874cf4b9f8599984c56f6490c69abdb9592b, source fingerprint 2fa21a64d25a728dc6fdee4125d7184e7996b5ab1f77c97d5a4707d32fa1ca4f across 1,198 retained input blobs, completed build metadata SHA-256 a5f46527..., sources_clean=false, inputs_unchanged=true, 20,675 jobs, 91 warning-prefixed lines in these reviewed modules = 85 GridIsoperimetry.lean + 5 new leaf header warnings + 1 PhysProof.lean:1656:100 warning, out of 17,642 in the full raw log including cached dependency warning replay, exit 0]: PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean 279 lines [SHA-256 10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843] at f32b404b66b65161906c9c7d74cd0f9811f738d9 [source 58cc81cbf24fd8160e21f657bcb9baf166413bea, base bbee0b057fc0bbc5f0deca21356676758751678b, manifest ac6e18e4034cc880af6ed332a15e2b7dd76cfa620ca4a542da5ba629c38644b0] merged --no-ff -S at b4c527c9559dfbc9f4977081ae12ca9503f01c57; PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean 188 lines [SHA-256 24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6] at db43589cba5bfc5e08ab95173e3b4dd879c59c75 [source 1b030dee182e40cde8fd32ed3acb4384852acff0, base bbee0b057fc0bbc5f0deca21356676758751678b, manifest 9a33788a8cfb2cefb6a95516ffdd0909caea74a3136afdb8e7013984b4898183] merged --no-ff -S at 1fe7f580b0929487caccc15f650432f40e830748; PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean 235 lines [SHA-256 ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda] at 39d9477d93186c405cb3c786ff0e338ee2685e19 [source 488866c672cefb40d5d55546f38a3969a7f70bb5, base 07bbf78c1b8debc6f2efa9f7ad84ea406907233d, manifest 9a92e1e145b69a8e4e054708c4cb39e1d8aa0cda0ede2f8e7d99a21fdc9b6670] merged --no-ff -S at 311f163a3eff51667c01bac2bb9432db73328193; PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean 262 lines [SHA-256 de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7] at 8f74a5bb07afc2e42af55cb2a59a786434fd57fc [source 5f32b1a5b22c4c8b0a9b648fd215dc4c4d57c55d, base 2a14b16af3b0cbef0fb86ee8596d171cd88ba396, manifest 260b9ebef162bfb014c54061da61f86256976eeff6ad0e0a391583352851469f] merged --no-ff -S at 8dc19002ae89863d4513cb9e8e46e5d9bcc504d9; and PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean 218 lines [SHA-256 0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3] at 22a1c6db2960d3b2446ee4b9a6fa041ce4318efb [source fc001af4287ec0e9facc2e94fd89d1430460905f, base 8dc19002ae89863d4513cb9e8e46e5d9bcc504d9, manifest 3947b15275d357ca77ee4745b93960e26d067c97e80581d91a6b53d2c977f4bf] merged --no-ff -S at f1f9cded3722b3b630e12f61c526098ef4771133), wired all 5 into PhysProof.lean (1,759 -> 1,764 lines, SHA-256 5eebdbf5bb8d7ad3c6412c7a9f2dfe817f30489abbd814ef5243318bcee202a4), and authored Section (50) of PhysProof/Targets/GridIsoperimetry.lean (20,567 lines total, +863 net lines over 19,704-line baseline c08390f5ab8c1620161e21f3a1507873bbd73ca3043c104718efa0afa5200c20; SHA-256 f616b874e78d1f1bc7d5b1612b30aa1ec280fafdcff0a88ef59e1a7b8eae07fc; 38 new pure-kernel theorems at lines 17266-17891, 3 concrete L=2 bellGridState example controls at lines 18949, 18988, 19033, 38 #checks at lines 19721-19764, and 38 assert_pure_kernel guards at lines 20520-20565, bringing whole-module guard coverage from 691 to 729; +2,050 Lean lines total across 6 modules). Honesty and scope boundaries: uniform_area_law_unconditional (PhysProof/Targets/GridAreaLaw.lean:60) remains open (Attempts #66 and #67 logged in .sorry-db); standalone strict effort audit step-6430 (and Codex independent read-only receipt 98d5bf0b0a946e58060370f8121de2843b1d843157a31ba72ec63ba43e01e89f) exits 0 with unlogged_targets = [] and red_rot.violation = false; Lean validation is local incremental compilation rather than clean from-scratch replay or external lean4checker; and dated Session 1056 post-deploy followups (overall task-6127 exit 0, .dashboard-freshness.json 28 OK receipt e3eb16bc05914117d33c654d6e0d2a21e99f26c22d6b91aa997875d659f0bb23, and committed SVG hashes 8be0875d... / 8b04425e...) are recorded in JOURNAL/session-1057.md Section 5.",
+        "id": "session-1058-cluster-dephasing-channel-privacy-entanglement-logical-support-and-inter-union-cmi",
+        "session_id": "1058",
+        "title": "Session 1058 — 3-box cluster regional dephasing (~E(A)), replacement & classical-readout channel privacy (~C(A) vs C(A) & ~E(A)), Bell MES separability (<-> ~E(A)) & logical-X support classification (<-> E(A)) (4 Codex leaves, 917 lines, 1 def + 8 theorems, 16 controls), and sharp card/properBox2 lattice-absorption bounds with binary intersection/union CMI & tripartite stability (GridIsoperimetry.lean Section 51, +1,071 lines, 38 theorems + 3 controls)",
+        "outcome": "Reviewed and byte-identically integrated 4 submitted Session 1058 Codex proof packages on top of 094a695cf55c48b0b5a582d1a1460cef85bc9189 under pexp-1027-01 across 4 new Lean modules (917 lines total across 168 owned paths = 4 Lean + 164 META, 0 diff across all 168 paths, verified against worker ledger 98af85f047acff294b7e4bb253b9e7c1deb62669e47c3382d75c008de073eba8 and canonical integration review 87ff2797a7c1be42f17c2b7a5eb549c38cbb7fdf301856073ff43c461a95eb67; 9 assert_pure_kernel guards = 1 public definition + 8 public theorems, 16 compiled inline example controls = 4 + 4 + 4 + 4, 9 #print axioms reports = 4 + 2 + 1 + 2, 0 own warnings in final author targeted builds and 1 module-header Copyright too short warning at 1:1 per leaf in canonical local incremental full build task-6723 [tasks/task-6723.log SHA-256 44e0d0df48ca9096b4a363e1bb717cdb26397fb8deafdd2f1d4c0f85e73b6222, .last-build-output SHA-256 d74878ced372a0d55e4e27998ec7826ff0ac3de9bc3f36f76c58baf07e0c1041, source fingerprint 42ece5ab8b7bd1db3d91d235c3050202977c95c866efbc65292a10d0c727fbdd across 1,202 retained input blobs, completed build metadata SHA-256 6c7f196e0036731aa0061e0ec2c4208c4cacde3845aecf07ff15d57777471843, sources_clean=false, inputs_unchanged=true, 20,683 jobs, 90 warning-prefixed lines across these 6 reviewed modules = 85 inherited GridIsoperimetry.lean + 4 new leaf header warnings + 1 inherited PhysProof.lean:1660:100 warning, out of 17,646 in the full raw log including cached dependency warning replay, exit 0]: PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean 320 lines [SHA-256 f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9] at 21f299c45613c34601ee89844eca5fbc8026f962 [source 5aa71f0882a422048e0bab813876633e8aecd73a, base f1f9cded3722b3b630e12f61c526098ef4771133, manifest f0a57af114be5a3cfeab0ae7c5f67ec16a77ae5773deb3f6c9a6e2b408880989] merged --no-ff -S at f759e08112fad982e9b87a9202dfeb90aeee9d72; PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean 224 lines [SHA-256 e29ece295a06f6fa052d5f5c857b7ccf26e739eebbc1b65a3cd0839977fe7166] at b2f3e942ab93abffc341d151afc603a8fd6aa92a [source 90aaccf89226444ab027f174bbd78a1e3c1b8013, base 21f299c45613c34601ee89844eca5fbc8026f962, manifest 5bb736e4fd87992b70c64a478dad08704ce18da25cd35a8bdfe569dc689306b6] merged --no-ff -S at c9112b4b1c81d05830b5c58c573f39e2f3eca499; PhysProof/Targets/GridThreeBoxClusterRegionEntanglement.lean 152 lines [SHA-256 5dae1d5e48ba76396b2cc55b4b16fa3589c30d005475cd58d236bbbd2ac6f434] at a38f147dd1ce335c7e761a9e9ee01879515f0bd8 [source 972dcf88b98299a2aae9bf6cd76ca19815148e01, base 21f299c45613c34601ee89844eca5fbc8026f962, manifest cc7080d3f2e3ac5ef19724461940ed1c1e307d4ed59dba6a590f87902be6e2dd] merged --no-ff -S at 58aca82b6a326aec6a0a42c1976e4858743071ba; and PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean 221 lines [SHA-256 b93297a6ac18f56dd96d1780b3f4f671c2597c0ceb6b80dd6308df978333bf45] at 084bb22dba8465f3363f385c31e9c3583eba8951 [source 62792cfc37a005d222c58e681076851ca4908db8, base 094a695cf55c48b0b5a582d1a1460cef85bc9189, manifest e908d4a0aad136ab5d3a2b61cecfacf75ec3bd7901dc302afc440c214bde00de] merged --no-ff -S at 374c43900ee6f790543e0f66e04357ff4caf0744), wired all 4 modules into PhysProof.lean (1,764 -> 1,768 lines, SHA-256 2e6150a2a2b4e1c3b10681cfd3e3bdbefd8f107a11929735ca83a6e786bcde1f), and authored Section (51) of PhysProof/Targets/GridIsoperimetry.lean (+1,071 lines, 20,567 -> 21,638 lines, SHA-256 95ad5aae929c5d82040df806176eb8a24eec7fac23ec4ef29a4f6917426bd15b, 38 new pure-kernel theorems + 3 L=2 bellGridState controls at L19894, L19940, L19995, 729 -> 767 guards). Closed all 5 Session 1057 registry claims on 094a695cf55c48b0b5a582d1a1460cef85bc9189 and repaired the historical journal upload to 982/982 IDs via task-6576 (55bd3d41...). All honesty gates and strict effort audit passed with 0 new findings; uniform_area_law_unconditional remains open.",
         "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-04T14:26:00Z",
-        "record_path": "JOURNAL/continuity/session-1057-cluster-region-recovery-dephasing-pauli-and-inter-union-absorption-stability.json",
+        "recorded_at": "2026-11-04T15:52:00Z",
+        "record_path": "JOURNAL/continuity/session-1058-cluster-dephasing-channel-privacy-entanglement-logical-support-and-inter-union-cmi.json",
         "investigation_id": null,
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "1057",
+    "latest_session": "1058",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1389,7 +1389,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "094a695cf55c48b0b5a582d1a1460cef85bc9189",
+      "to_revision": "2614e5ec7139938e097fb4c25d3ace7cb33a07f7",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1401,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "094a695cf55c48b0b5a582d1a1460cef85bc9189",
+          "to_revision": "2614e5ec7139938e097fb4c25d3ace7cb33a07f7",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1559,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "094a695cf55c48b0b5a582d1a1460cef85bc9189",
+      "revision": "2614e5ec7139938e097fb4c25d3ace7cb33a07f7",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "f94af59a88d6b7e6661e2c263ee0f4aa119aed9d9e225ba36e9a5d8ad98dfac1"
+      "fingerprint": "5ead31c490c98fab4bdf52ef3e1f0bd9d2602f2b334fbf7f44e7dbe713344fd5"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-11-03T00:39:57Z",
-      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 11e8be0d4c7b).",
+      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current b3cf9127771b).",
       "fingerprint": "a925f3507c5f0a4f6dbb17375eb6ce366fe49ba09f1612ad1f25e359c65176be",
-      "current_fingerprint": "11e8be0d4c7bb80cf19bf8427ed1983807b4a1775c2fa861c45b40b639d23eac"
+      "current_fingerprint": "b3cf9127771b5d26b5238e8ae68675bf9fa855c44182158f2a21f8133dda9fde"
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1587,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-04T15:19:30.778690+00:00",
+      "recorded_at": "2026-11-04T15:40:46.695239+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1597,11 +1597,11 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 1195,
+      "modules_measured": 1199,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 17149
+      "excluded_unresolved_consumers": 17298
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1611,10 +1611,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1912,
+    "review_lag_commits": 1925,
     "fingerprints": {
-      "lean_sources": "f94af59a88d6b7e6661e2c263ee0f4aa119aed9d9e225ba36e9a5d8ad98dfac1",
-      "census": "31ecb2bd7dd6ffa3a2dd76b09da3299e60853991f4b97647d396b1d273e6b3be",
+      "lean_sources": "5ead31c490c98fab4bdf52ef3e1f0bd9d2602f2b334fbf7f44e7dbe713344fd5",
+      "census": "7708680ae8de3cb7e0860515533aed642381982c8ce923fff80dc2fdd2e97876",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }

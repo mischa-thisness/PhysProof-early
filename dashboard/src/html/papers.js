@@ -20,9 +20,21 @@ function _ensureTheoPhysEvalGPT6Paper() {
   }
 }
 if (typeof Promise !== 'undefined') Promise.resolve().then(_ensureTheoPhysEvalGPT6Paper);
+function _ensureClusterAreaLawPaper() {
+  if (typeof PP_PAPERS !== 'undefined' && Array.isArray(PP_PAPERS) && !PP_PAPERS.some(function(p) { return p.href === '/cluster-area-law'; })) {
+    PP_PAPERS.push({
+      href: '/cluster-area-law',
+      label: 'The Four-Key Vault on the 3\u00d73 Lattice',
+      date: 'November 2026 \u00b7 V1.0',
+      tip: 'Six sessions on the 3\u00d73 lattice (s1054\u2013s1059, +10,275 Lean lines, 282 pure-kernel declarations, 94 controls): the four minimal 3-qubit keys for the 9-qubit cluster state, 2\u00d72 supported-operator code compression, diagonal ground-state gap \u0394 \u2265 1, and the Boolean perturbation calculus of lattice entanglement'
+    });
+  }
+}
+if (typeof Promise !== 'undefined') Promise.resolve().then(_ensureClusterAreaLawPaper);
 function renderPapersView() {
   _ensureTheoPhysEvalPaper();
   _ensureTheoPhysEvalGPT6Paper();
+  _ensureClusterAreaLawPaper();
   function card(p, kind) {
     var guide = PAPER_GUIDES[p.href];
     return '<a href="' + p.href + '" class="pp-paper-card"' + (guide ? ' data-paper="' + p.href + '"' : '') + '>'
