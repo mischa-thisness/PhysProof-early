@@ -21,6 +21,7 @@ the reboot (`density-kernel/notes/sha256.txt`).
 
   `build_committed.py` reruns the check.
 - `rebuild-2026-11-07/`: the first recompile after the replay, from the replay tree.
+- `round1/audit/census-2026-11-07/`: the kernel census metaprograms rerun on 2026-11-07, with their TSV output.
 - The `skeptic-round3/` folders: work done live on 2026-11-07 by the third-round skeptics, with their
   own logs, mutants and checkpoints.
 
@@ -37,7 +38,7 @@ reran what they could.
 | `commutation/` | The commutation-premise predicate, its free-net iff, its incomparability with `hasMassGap`, and the published prefactor |
 | `doublecone/` | No uniform collar bound on double cones, with numerics scripts |
 | `literature/` | Literature notes (Araki 1963, Strohmaier 2000 and others) and my reading of Fredenhagen 1985 |
-| `reviewer-reports/` | Final reports of every reviewer and skeptic, verbatim, with scratch paths normalised |
+| `reviewer-reports/` | Structured results of every workflow agent (round 1, round 2, round 3, final check) from the surviving journals, and the two standalone reviews of the first draft, with scratch paths normalised |
 
 Scripts carry the scratch directory they were written for, so set the directory variables at their top
 before running them. Files named `*Probe*.lean` were left out because commits block them.

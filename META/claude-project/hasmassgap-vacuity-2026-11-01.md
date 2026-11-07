@@ -22,9 +22,11 @@ main's oleans, read through `#print axioms`, sometimes with `leanchecker` replay
 1. **`hasMassGap` is false on the free massive scalar net, at every `Δ`.** A probe proves
    `DensityRoute.free_scalar_not_hasMassGap : ∀ m hm Δ, ¬ (theory m hm).hasMassGap Δ` with no `sorry`
    and only `propext`, `Classical.choice`, `Quot.sound`. The step that was still open on 2026-11-04,
-   real-linear density of tube vectors, is proved there in 1,573 lines through a Gaussian identity
-   (section 3). It is also a published theorem: Araki 1963, Lemma 7, and the proof of Strohmaier 2000,
-   Theorem 5.1. Reviewers read both in full text.
+   real-linear density of tube vectors, is proved through a Gaussian identity (section 3): about 1,008
+   lines of density proof in a 1,573-line chain. It is also published. Araki 1963, Lemma 7 states its
+   dual form (density then follows by the duality step compiled here), and the proof of Strohmaier
+   2000, Theorem 5.1 states it directly. A reviewer read Araki in full and Strohmaier at pp. 7-8 and
+   11-13.
 2. **The axiom's intended reading is false for the free field.** `free_realized_not_hasMassGap`
    (standard axioms) shows the actual free net is realized in the actual free Wightman theory: the
    realization is bounded-cyclic, the theory has gap `2πm` and a nondegenerate vacuum, and the net fails
@@ -42,18 +44,24 @@ main's oleans, read through `#print axioms`, sometimes with `leanchecker` replay
    `WightmanTheory` as written. A compiled counter-model meets every stored clause, with every smeared
    field zero, which the structure permits. Nor can nondegeneracy be dropped: given a gap, the bound is
    equivalent to it. The counter-model tells us about the structure, not about physical theories.
+   "Realized" means represented covariantly on the theory's Hilbert space with its vacuum state. The
+   smeared fields play no role, and no net is constructed: the net is a hypothesis.
 5. **The s1026 "resolved" record does not settle this.** No net with excitations is shown to satisfy
    `hasCausallyCompleteMassGap`, and its truth is open. The recorded falsifier is useless on both of its
    readings (section 7).
-6. **No proof depends on any of this.** 22 declarations in two files reach these predicates in the
-   kernel. No theorem under `PhysProof/Targets` does. The Millennium capstones use the Wightman and OS
+6. **No theorem outside two files depends on this.** 22 declarations in `HaagKastler.lean` and
+   `FreeScalarUniformCovarianceTransfer.lean` reach these predicates in the kernel; no theorem under
+   `PhysProof/Targets` does. The Millennium capstones use the Wightman and OS
    predicates, which have their own flagged problems. The exposure is public text and ledgers:
    - the Pillar 1 headline list;
    - the `.sorry-db` tags;
    - the Yang-Mills paper;
    - a `next-step.md` that still points work at a refuted target.
 
-**Recommendation: option 1, retire the two axioms by proof (section 6).**
+**Recommendation: option 1, in two separate yeses (section 6).** First, land the new theorems as
+additions, correct the record, label the axiom pair degenerate, and take the hollow headline off the
+Pillar 1 list. Second, only after the additions pass the wrapper build and the detectors, delete the two
+hollow axioms and the old headline.
 
 ## 2. What was checked, and how far to trust it
 
@@ -64,8 +72,9 @@ Grades used below:
 - **R**: primary text read. **A**: abstract, review or secondary source only.
 
 A reboot on 2026-11-06 wiped the RAM scratch disk that held the probes. I rebuilt every file from the
-recorded tool calls in the session transcripts. For the density chain the rebuilt sources match the
-SHA-256 hashes the fleet recorded before the reboot. The replay stubbed out the compilers, so logs it
+recorded tool calls in the session transcripts. For the density chain, 11 of 12 rebuilt sources match
+the SHA-256 hashes the fleet recorded before the reboot; the twelfth, the 43-line `DensityEndToEnd.lean`,
+had no recorded hash. The replay stubbed out the compilers, so logs it
 produced proved nothing; I removed them. The compile evidence is a fresh compile of the sources exactly
 as committed: **78 modules, all exit 0, no `sorry`, 676 axiom prints**
 (`compile-check-2026-11-07/`). Three probes print project axioms on purpose:
@@ -84,7 +93,7 @@ Folders below are under `META/claude-project/hasmassgap-vacuity-2026-11-01-evide
 | Fredenhagen 1985 with exact prefactor, PVM form and self-adjoint-operator form | K | `fredenhagen/` |
 | Its premises hold on the free net with nonzero covariance, at every `τ` | K | `fredenhagen/` |
 | `wightman_fredenhagen`, `WightmanRealization`, `realized_transfer` | K | `fredenhagen/tie/` |
-| `free_realized_not_hasMassGap` | K | `fredenhagen/tie/skeptic-round3/dens/` |
+| `free_realized_not_hasMassGap` | K (outside the 78; the round-3 skeptic's logs, and a 35-module recompile from the committed sources by the final check) | `fredenhagen/tie/skeptic-round3/dens/` |
 | `vacuum_unique_does_not_give_nondegeneracy`, `fredenhagenBoundAt_iff`, `intended_gap_transfer_false` | K | `fredenhagen/tie/` |
 | Commutation predicate on the free net: exactly `0 < Δ ≤ 2πm` | K | `commutation/` |
 | Commutation predicate and `hasMassGap` are incomparable | K | `commutation/` |
@@ -93,7 +102,7 @@ Folders below are under `META/claude-project/hasmassgap-vacuity-2026-11-01-evide
 | No uniform collar bound on causally complete rods, nor on double cones | K | `round1/rods/`, `doublecone/` |
 | One-point net proves the headline; joint model of both axioms | K | `round1/audit/` |
 | The s1026 falsifier cannot fire on its natural reading | K | `round1/audit/` |
-| 25-constant kernel closure, with planted controls | metaprogram, not a `#print axioms` result | `round1/audit/` |
+| 25-constant kernel closure, with planted controls | metaprogram, rerun 2026-11-07: 25 repo constants (23 in `HaagKastler.lean`, 2 in `FreeScalarUniformCovarianceTransfer`), none under `Targets`; 22 for `BoundedCovarianceEstimate` (`census-2026-11-07/`) | `round1/audit/` |
 | Real-linear tube density is published | R | `literature/` |
 | Truth of `hasCausallyCompleteMassGap` on the free net | **open** | section 4 |
 | Truth of the distance form on double cones | **open** | section 4 |
@@ -101,11 +110,12 @@ Folders below are under `META/claude-project/hasmassgap-vacuity-2026-11-01-evide
 Independent checks, beyond each author's own:
 
 - **Round 1** (2026-11-04): seven reviewers, then a claim-by-claim check of the first draft and an
-  adversarial reading of its menu. I recompiled every round-1 probe myself: 12 files, 74 axiom prints,
-  none nonstandard.
-- **Round 2** skeptics: each recompiled in a fresh directory and planted mutants. All 13 mutants on the
-  commutation group and all 6 on the double cones broke where predicted. Of 12 on the density chain,
-  round 3 confirmed that 11 broke; the 12th, a `sorry` control, was a broken instrument.
+  adversarial reading of its menu. I recompiled the 12 non-audit round-1 probes myself: 74 axiom
+  prints, none nonstandard. The audit modules are covered by the 78-module compile check.
+- **Round 2** skeptics: each recompiled in a fresh directory and planted mutants. They reported that all
+  13 mutants on the commutation group and all 6 on the double cones broke where predicted; no logs of
+  those runs survive and round 3 did not rerun them. Of 12 on the density chain, round 3 confirmed that
+  11 broke; the 12th, a `sorry` control, was a broken instrument.
 - **Round 3** (2026-11-07, after the reboot), live:
   - *Fredenhagen.* Compared with the paper hypothesis by hypothesis. The skeptic kernel-proved false the
     mutants for rate `2m`, half window, and dropped nondegeneracy, commutation or support. The theorem
@@ -115,7 +125,7 @@ Independent checks, beyond each author's own:
   - *Density.* The skeptic reran 11 of the earlier 12 mutants for real; the 12th was a broken
     instrument. It added 10 new mathematical mutants, all of which broke, and found no proof that goes
     through a junk value.
-- **Numerics.** The density chain's central identity was checked at 70 to 170 digits, with wrong-mass
+- **Numerics.** The density chain's central identity was checked at 90 to 170 digits, with wrong-mass
   and wrong-dispersion controls that fail.
 
 ## 3. Why the tube breaks `hasMassGap`
@@ -154,7 +164,8 @@ Reeh-Schlieder density holds for any open region but gives no norm bound.
 - *The steps.* Vanishing on the cylinder makes the time side decay like `e^{-l D²}`. A Lerch-type
   argument turns that decay into vanishing exponential moments on a ball. Stone-Weierstrass on
   exponentials gives `u = 0` there, and a partition of unity extends this to arbitrary compact tests.
-- *Size.* Five leaves of 100 to 240 lines, 1,573 lines in the chain.
+- *Size.* Five leaves of 102 to 241 lines. The density proof is about 1,008 lines; the whole chain,
+  with the reduction and the end-to-end file, is 1,573.
 - *Junk values.* A skeptic searched for proofs that run through a non-integrable Bochner integral, a
   division by zero or a vacuous hypothesis, and found none. Without the boundedness hypothesis, unique
   continuation through the identity is false (`DensityR3Junk`). The chain discharges that hypothesis
@@ -203,14 +214,15 @@ each of them. `HKTheory.spectralCondition` (:750) is only time invariance.
 
 - A compiled family of opposite-boosted double cones has collar radius over invariant distance tending
   to 0 (`no_uniform_collar_constant`). The infimum is 0 even at fixed relative rapidity.
-- The ratio is exactly 1 for parallel axes, and also for some tilted pairs.
+- The ratio is exactly 1 for parallel axes (K), and numerically also for some tilted pairs (N).
 - The distance form on double cones is implied by `hasMassGap` and false above `2πm`. In between it is
   open.
 
-**Commutation versus `hasMassGap`.** Neither implies the other (`clustering_hasMassGap_independent`).
+**Commutation versus `hasMassGap`.** Neither implies the other (`clustering_hasMassGap_independent`,
+whose first witness is a net with scalar local algebras).
 
-- A white-noise net satisfies `hasMassGap` but not the commutation predicate. It also lacks a strongly
-  continuous time action, so it is far from a QFT.
+- A white-noise net with nonscalar local observables also satisfies `hasMassGap` but not the commutation
+  predicate (`noise_separates`). It lacks a strongly continuous time action, so it is far from a QFT.
 - The completion of the free net satisfies the commutation predicate but not `hasMassGap`.
 - So retargeting the axiom to the commutation form would change the axiom base, not weaken it.
   Retargeting to the collar form would weaken it.
@@ -241,12 +253,14 @@ the clause through `BoundedCovarianceEstimate` without naming it. Registries lis
 `honest-unconditional` and `genuine`, and records it as blocking `ym_mass_gap`, `lcqft` and
 `digital_physics`. No kernel dependency backs those tags.
 
-**Blast radius of each route, as measured.**
+**Blast radius of each route.** The collar figures are pre-reboot measurements; their logs did not
+survive.
 
 - **Collar retarget** (`round1/candidate/candidate.patch`):
   - adds 1 predicate, 7 helpers and 2 chain theorems;
   - changes 6 same-name types and renames 2 projections; no proof text breaks;
-  - the patched file, all 43 downstream modules and the root compiled against an overlay on 2026-11-04;
+  - the patched file, all 43 downstream modules and the root compiled against an overlay on 2026-11-04
+    (reported; logs lost in the reboot);
   - public counts from a private detector run: `total_theorems` +7, and the file's signature entries go
     from 70 to 80;
   - the signature registry has no axiom kind, so it would raise nothing on the weakening of the axiom
@@ -262,39 +276,64 @@ Paper text is wrong under every option:
 
 ## 6. Decision
 
-**1. Retire the axiom pair by proof (recommended).**
-- *What:* replace the two axioms with the compiled `realized_transfer`, restate the headline as that
-  theorem, and keep `hasMassGap` with its refutation frozen beside it.
-- *Gain:* the project asserts something true, with real content, proved in house. Today it asserts an
-  opaque existential that a one-point net satisfies.
-- *Cost:* a substantial landing (stages below), and a Pillar 1 headline whose statement changes. The
-  axiom count falls by 2, which must be presented as retirement by construction.
+**1. Two yeses (recommended).** The steps are separate so that nothing irreversible happens before
+the new code builds.
 
-**2. Record only.** Land the refutation and the new theorems as additions, and change no existing
-statement. Two further steps go with it:
-- Label the pair in the s919 degenerate-statement register. `borchers_wightman_hk_net` meets its
-  criterion; the transfer is a joint-model case, so the register's wording needs extending.
-- Take the headline off the headline list and out of `capstone`.
+- **Yes 1, now: additions and corrections.** No existing statement changes.
+  - Land the refutation, Fredenhagen's theorem, the commutation predicate and the Wightman tie, each
+    under its own name (stage A below).
+  - Make the record corrections in section 7.
+  - Label `borchers_wightman_hk_net` and `borchers_wightman_hk_gap_transfer` in the s919
+    degenerate-statement register. The net axiom meets its criterion. The transfer is a joint-model
+    case, so the register's wording needs extending.
+  - Take `wightman_to_haagKastler_unconditional` off the Pillar 1 headline list, and drop its
+    `capstone` and `genuine` tags in `.sorry-db`.
+- **Yes 2, later: deletion.** Asked only after stage A passes the wrapper build and the detectors.
+  - Delete the two axioms, `borchersWightmanHKNetProperty` and the old headline.
+  - Decide separately whether the new theorem earns a headline slot.
 
-This follows the s919 precedent and can be upgraded to option 1 later. Meanwhile the axiom keeps
-asserting, in its docstring's reading, something now refuted for the free field.
+  Describe this honestly in the ledger: two hollow axioms deleted. They are provable only through a
+  trivial net, and their intended reading is refuted for the free field. This is not retirement by
+  construction: nothing is proved at their types. It also departs from the s919 precedent, which kept
+  degenerate axioms and restated them.
 
-**3. Retarget the existing axioms** to the collar or commutation form and keep them opaque. My first
-draft recommended this. Two reviewers argued against it, and I now agree: it rewords a hollow statement
-without adding content, and option 1 does better.
+*Reply text:* "Yes 1" for the first step. Yes 2 is asked again when stage A is green.
 
-**4. Retarget to causal completion.** Not recommended: its truth is open, it has no witness, and
-nothing published stands behind it.
+**2. Yes 1 only, and keep the axioms.** This follows the s919 keep-and-restate precedent. The axioms
+stay, labelled degenerate, and a restatement is queued.
+- *Cost:* nothing in the repo asserts a theorem in their place.
+- *Benefit:* no deletion precedent.
+- Upgrading to option 1 later costs nothing, because nothing depends on the pair.
 
-**Why option 1 is not "weakening to make it true".** AGENTS.md Core Principle 5 asks us to preserve the
-strength of every type signature and to earn sorry-free status "by proving the original claim, never by
-softening".
-- The current headline is already provable with no axiom at all, so replacing it loses no strength.
-- The replacement adds hypotheses (a realization and nondegeneracy) and proves a conclusion the old
-  statement never had.
-- Two things still change publicly: the headline's statement, and the axiom count, which falls by 2.
-- Neither change earns a sorry closure. The `.sorry-db` entry should be re-tagged by what the new
-  theorem proves.
+**3. Retarget the existing axioms to the collar or commutation form, and keep them opaque.**
+- My first draft recommended this. Two reviewers argued against it, and I agree: it rewords a hollow
+  statement without adding content.
+- The lens-3 reviewer's advice was "add beside; do not replace" until the original is disposed of.
+  `free_scalar_not_hasMassGap` now disposes of it. Retargeting still adds nothing that option 1 does not.
+
+**4. Retarget to causal completion.** Not recommended. Its truth is open, it has no witness, and nothing
+published stands behind it.
+
+**If you say nothing, nothing lands.** This decision is in no proposal queue yet, and the s1026 record
+still reads "resolved", so no tooling shows it pending. Meanwhile:
+- the refuted headline stays on Pillar 1, in the paper and in `.sorry-db`;
+- a `next-step.md` keeps pointing at the refuted bounded estimate.
+
+I am asking the integrator to file a proposal and the s1026 followup, so the question is visible.
+Marking the stale `next-step.md` superseded is probably not gated; I am leaving it to the integrator,
+because it is outside my claim.
+
+**What option 1 does to Core Principle 5.** AGENTS.md asks us to preserve the strength of every type
+signature and to earn sorry-free status "by proving the original claim, never by softening".
+- The intended claim was that a gapped Wightman theory has a Borchers net with the gap transferred.
+  Option 1 abandons it as currently unprovable. Every construction the literature check found adds
+  hypotheses.
+- The new theorem is not stronger. It has extra hypotheses, and its conclusion (clustering) is
+  incomparable with the old one (`hasMassGap`).
+- What makes this acceptable is that the old statement is hollow: the one-point net proves it. The old
+  slot does not get a softened version of the old claim. Under its own name, a different theorem lands
+  that is true and has real content.
+- Whether that is in the spirit of Principle 5 is your call. If it is not, choose option 2.
 
 **`docs/STATEMENT-REPAIRS.md`, by analogy.** Its numbered lists belong to two named projects, so none
 binds this case by letter. Against the OS project's list:
@@ -304,54 +343,66 @@ binds this case by letter. Against the OS project's list:
 | 1. The old argument cannot apply to the new types | met: the new theorem has explicit hypotheses (K) |
 | 2. Inhabited model, nonzero correlation, failing control, positive `Δ` alone not enough | met on the free net (K); the one-point net satisfies every clustering predicate, as expected |
 | 3. Pure-kernel refutation of the old statement over frozen legacy types | refutation met (K); the frozen copy is a landing task |
-| 4. Consumer inventory and review of each remaining axiom | inventory met; no axiom remains under option 1 |
-| 5. Regressions, full build, integrity, no weakened theorem or count inflation | **not run**; the axiom count falls by 2 and must be disclosed as retirement by construction |
+| 4. Consumer inventory and review of each remaining axiom | inventory met; under yes 2 no axiom remains |
+| 5. Regressions, full build, integrity, no weakened theorem or count inflation | **not run**; yes 2 is gated on it |
 
-**Sub-decision: nondegeneracy.** Either keep it as an explicit hypothesis (recommended), or strengthen
-`WightmanTheory.vacuum_unique` to uniqueness under translations. The second changes a public structure.
-s919 found that a different `WightmanTheory` repair would falsify the Clay axiom, so any such change
-needs re-testing first.
+**Sub-decisions for yes 1.**
+- **Nondegeneracy.** Keep it as an explicit hypothesis (recommended). The alternative is to strengthen
+  `WightmanTheory.vacuum_unique` to uniqueness under translations. That changes a public structure, and
+  s919 found that a different `WightmanTheory` repair would falsify the Clay axiom, so it needs
+  re-testing first.
+- **Name.** Rename the collar predicate to collar clustering before landing. As written, the tie's
+  conclusion uses `HasCollarMassGap`, a "mass gap" name that the one-point net satisfies.
+- **Units.** The open owner decision `s919-free-scalar-gap-normalisation` could rescale the mass shell
+  so that the gap reads `m`. If you choose that, the iffs "exactly `0 < Δ ≤ 2πm`" are restated to
+  match. Nothing else depends on the units.
 
-### Stages under option 1
+### Stage A (yes 1)
 
-**Stage A, additive.** It adds theorems and changes public counts, so it needs your yes.
-
-- Land the density chain and `free_scalar_not_hasMassGap` under `PhysProof/Physics/QFT/FreeField/`, with
-  `assert_pure_kernel` guards. `hasMassGap` keeps its def byte-identical and gains a defect note.
-- Put Fredenhagen's theorem in an `Analysis` module, moving its 14 generic symbol lemmas out of the Fock
-  namespace. Add `HKTheory.hasCommutationClustering` and its free-net iff.
+- Put the density chain and `free_scalar_not_hasMassGap` under `PhysProof/Physics/QFT/FreeField/`,
+  with `assert_pure_kernel` guards. `hasMassGap` keeps its def byte-identical and gains a defect note.
+- Put Fredenhagen's theorem in an `Analysis` module. Move the 12 generic symbol declarations its
+  closure uses (10 lemmas, 2 defs) out of `FreeScalarComplexTimeCorrelation`. Add
+  `HKTheory.hasCommutationClustering` and its free-net iff.
 - Add `WightmanRealization`, `wightman_fredenhagen` and `realized_transfer`, with their controls. The
-  tie files use `open private` on `freeScalarField`. That is not a soundness hazard, but landing needs
+  tie files use `open private` on `freeScalarField`. That is no soundness hazard, but landing needs
   public names or an acyclic split.
-- Make the corrections in section 7, and add a `hk-mass-gap` entry to `docs/statement-repairs.json`.
+- Add a `hk-mass-gap` entry in `docs/statement-repairs.json`.
 - At landing, run the wrapper build, `make conditional-form`, `make axiom-discharge`, `make exfalso`,
   `make unused-hyp` and `make integrity`. None of these has run on this work in the repo.
 
-Measured size of what exists, all probe code that will need tidying before it is repo code:
+**Size.** About 9,100 lines of probe code, which needs tidying before it is repo code:
 
-| Part | Size |
+| Part | Lines |
 |---|---|
-| Density chain | 1,573 lines |
-| Fredenhagen | 779 lines of core; 2,271 with controls |
-| Wightman tie | 3,082 lines in its own modules |
-| Commutation group | 2,186 lines |
+| Density chain | 1,573 |
+| Fredenhagen, with controls | 2,271 (779 of core) |
+| Wightman tie | 3,082 |
+| Commutation group | 2,186 |
 
-**Stage B, the statement change.**
-- Remove both axioms.
-- Restate `wightman_to_haagKastler_unconditional` as the realized transfer.
-- Keep `BorchersWightmanHKNetProperty` only if a consumer needs it.
-- Migrate the registries and the paper.
+**Effect on counts.** The probes hold about 490 theorem declarations (density 50, Fredenhagen 125, tie
+179, commutation 133). Many are controls and counter-models, so how many land is a tidying choice. No
+new axiom or sorry.
 
-What stays open, stated honestly:
-- Whether every Wightman theory admits a bounded-cyclic realization is not a known theorem. Every
-  construction the literature check found adds hypotheses (grade A).
-- In the stored structure, `intended_gap_transfer_false` refutes a bounded-cyclic realization together
-  with clustering in a degenerate theory. Whether that model has any bounded-cyclic realization at all
-  is undecided.
-- A bare realization is too weak as an existence clause: the one-point and scalar-local nets realize
-  every theory. So the content lies in the for-all form or under `IsBoundedCyclic`.
-- The lab-frame conclusions need only time covariance of the realization. Full Poincaré covariance is
-  used only by the all-directions form and the converse.
+**Who lands it.** A worker seat lands it under a registry claim, and the integrator merges it.
+
+### Stage B (yes 2)
+
+- Delete the two axioms, `borchersWightmanHKNetProperty`, the old headline and the path-β projections.
+  `massGap_information_bridge` and the two `FreeScalarUniformCovarianceTransfer` theorems keep their
+  statements; the bridge needs only `Δ > 0`.
+- Land `realized_transfer` under its own name, and decide separately whether it becomes a headline.
+- Migrate the registries and the paper. The axiom count falls by 2, recorded as "hollow, deleted".
+- Stage B has never been compiled as a patch, so its blast radius is not measured.
+- What stays open:
+  - Whether every Wightman theory admits a bounded-cyclic realization is not a known theorem.
+  - In the stored structure, `intended_gap_transfer_false` refutes a bounded-cyclic realization together
+    with clustering in a degenerate theory. Whether that model has any bounded-cyclic realization at all
+    is undecided.
+  - A bare realization is too weak as an existence clause, because the one-point and scalar-local nets
+    realize every theory.
+  - The lab-frame conclusions need only time covariance. Full Poincaré covariance is used only by the
+    all-directions form and the converse.
 
 ## 7. Record corrections, whichever option is chosen
 
@@ -401,6 +452,14 @@ checker, which confirmed each one.
   - `META/free-scalar-uniform-covariance-transfer-2026-10-27/next-step.md` names the bounded estimate as
     the target.
   - The `free-scalar-klein-gordon-regularization` next step assumes Carleman estimates are needed.
+
+- The paper ranks these axioms by word-grep "YM-uses" as part of the dominant Layer-9-to-11 build, and
+  reports the classifier verdict "genuine". `Papers/modules/PhysProof_Physics_QFT_Axioms_HaagKastler.html`
+  and `.papers-db` say the net is "reconstructed from its fields".
+
+Credit: the s919 axiom sweep (2026-10-06) found first, in the kernel, that the headline is provable with
+no axiom through a one-point net (`META/s919-scope/axiom-sweep/DIGEST.md`). This review confirms it and
+adds the refutation of the intended reading.
 
 No proposal, statement-repair project or RQ item covers this defect yet.
 
