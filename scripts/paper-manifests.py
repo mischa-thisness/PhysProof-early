@@ -157,8 +157,9 @@ PAPERS = {
                              "PhysProof.Validation.TheoPhysEvalClaude.Quivers",
                              "PhysProof.Validation.TheoPhysEvalClaude.PiSeries",
                              "PhysProof.Validation.TheoPhysEvalClaudeTest"]),
-    # cluster-area-law (2026-11-06, s1054–s1059): the 20 3x3 cluster & grid
-    # modules plus GridIsoperimetry.lean Sections 47–52.
+    # cluster-area-law (2026-11-06, s1054–s1059): the 22 window modules
+    # (21 GridThreeBoxCluster* + GridDiagonalGround) plus GridIsoperimetry.lean
+    # Sections 47–52.
     "cluster-area-law": ("The Four-Key Vault on the 3x3 Lattice",
                          ["PhysProof.Targets.GridIsoperimetry",
                           "PhysProof.Targets.GridThreeBoxClusterRegionInformation",
@@ -166,7 +167,8 @@ PAPERS = {
                           "PhysProof.Targets.GridThreeBoxClusterRegionReadout",
                           "PhysProof.Targets.GridThreeBoxClusterRegionClassification",
                           "PhysProof.Targets.GridThreeBoxClusterRegionDecoder",
-                          "PhysProof.Targets.GridThreeBoxClusterCoherentPair",
+                          "PhysProof.Targets.GridThreeBoxClusterDecoder",
+                          "PhysProof.Targets.GridThreeBoxClusterPhaseLoss",
                           "PhysProof.Targets.GridThreeBoxClusterCoherentReadout",
                           "PhysProof.Targets.GridThreeBoxClusterCoherentRegionInformation",
                           "PhysProof.Targets.GridThreeBoxClusterCoherentRegionReadout",

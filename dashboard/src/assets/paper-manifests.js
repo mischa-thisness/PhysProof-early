@@ -4,14 +4,14 @@ export const PAPER_MANIFESTS = {
  "awareness": {
   "title": "The Participatory Proof",
   "anchor_modules": 15,
-  "closure_modules": 71,
+  "closure_modules": 90,
   "node_bearing": 73,
-  "axiom_count_sum": 16,
+  "axiom_count_sum": 10,
   "sorry_count_sum": 6,
   "debt_nodes": [
    {
     "id": "so_connectivity",
-    "axiom_count": 10,
+    "axiom_count": 5,
     "sorry_count": 0,
     "status": "done"
    },
@@ -26,12 +26,6 @@ export const PAPER_MANIFESTS = {
     "axiom_count": 1,
     "sorry_count": 2,
     "status": "ready"
-   },
-   {
-    "id": "matrix_lie",
-    "axiom_count": 1,
-    "sorry_count": 0,
-    "status": "done"
    },
    {
     "id": "representations",
@@ -379,6 +373,16 @@ export const PAPER_MANIFESTS = {
   "anchor_modules": 6,
   "closure_modules": 7,
   "node_bearing": 2,
+  "axiom_count_sum": 0,
+  "sorry_count_sum": 0,
+  "debt_nodes": [],
+  "missing_anchors": []
+ },
+ "cluster-area-law": {
+  "title": "The Four-Key Vault on the 3x3 Lattice",
+  "anchor_modules": 23,
+  "closure_modules": 89,
+  "node_bearing": 20,
   "axiom_count_sum": 0,
   "sorry_count_sum": 0,
   "debt_nodes": [],
