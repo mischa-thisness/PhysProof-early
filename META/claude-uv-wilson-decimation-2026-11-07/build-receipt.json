@@ -1,0 +1,820 @@
+{
+ "task": "claude-uv-wilson-decimation-2026-11-07",
+ "branch": "claude/claude-uv-wilson-decimation-2026-11-07",
+ "base_sha": "ef1273f8925a327a336a40fbf26621847334c5a2",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2 (Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release))",
+ "mathlib": "9d581dff (lake-manifest pin)",
+ "files": {
+  "PhysProof/Physics/QFT/Constructive/WilsonDecimationRG.lean": {
+   "sha256": "9c2769bdf88c5bd726a0a501d7cbcb6d147667e642d07a5b12378a3991ad0016",
+   "lines": 378
+  },
+  "PhysProof/Physics/QFT/Constructive/WilsonBlockLink.lean": {
+   "sha256": "c4da03ab5fc722a513c52af8e2267c3451ab0c8c0ec0ad7e242b1ff123480f64",
+   "lines": 603
+  }
+ },
+ "builds": [
+  {
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
+   "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-uv-wilson-decimation-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
+   "wrapper_exit": 0,
+   ".last-build-output.exit": "0",
+   "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/build-WilsonBlockLink-fix.log",
+   "last_lines": [
+    "      loopHolonomy U (rectangleLoop (dblSite x) μ ν 2 2)",
+    "✔ [7425/7425] Ran PhysProof.Physics.QFT.Constructive.WilsonBlockLink:irArts",
+    "Build completed successfully (7425 jobs)."
+   ],
+   "warnings_in_new_file": 0,
+   "rebuilt": "Built PhysProof.Physics.QFT.Constructive.WilsonBlockLink (16s)",
+   "note": "a first build of the new controls (log overwritten by this one) drew one linter.flexible warning on `simp at h0`; the final proofs use `simpa using`"
+  },
+  {
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonDecimationRG",
+   "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-uv-wilson-decimation-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonDecimationRG",
+   "wrapper_exit": 0,
+   ".last-build-output.exit": "0",
+   "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/build-WilsonDecimationRG-fix.log",
+   "last_lines": [
+    "  0 < β → ¬∃ c, ∀ (U : ConfigSpace 2 (Edge 4 4)), blockEffAction (torusPlaquettes 4 4) retainedBlock β U = c",
+    "✔ [7405/7405] Ran PhysProof.Physics.QFT.Constructive.WilsonDecimationRG:irArts",
+    "Build completed successfully (7405 jobs)."
+   ],
+   "warnings_in_new_file": 0,
+   "rebuilt": "Replayed PhysProof.Physics.QFT.Constructive.WilsonDecimationRG (source unchanged since f86b9a842)"
+  }
+ ],
+ "axiom_check": {
+  "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/check_axioms_fix.lean",
+  "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/check_axioms_fix.out",
+  "command": "LEAN_PATH=<worktree .lake/build/lib/lean + .lake/packages/*/.lake/build/lib/lean> ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_fix.lean",
+  "exit": 0,
+  "declarations_checked": 53,
+  "all_pure_kernel": true,
+  "print_axioms": {
+   "PhysProof.WilsonDecimationRG.blockEffAction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonDecimationRG.measurable_blockEffAction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonDecimationRG.blockEffAction_replace": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonDecimationRG.exp_neg_blockEffAction": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonDecimationRG.blockEffAction_empty": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonDecimationRG.blockEffAction_univ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonDecimationRG.blockEffAction_zero_coupling": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonDecimationRG.integral_mul_fiberZ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonDecimationRG.integral_fiberZ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonDecimationRG.integral_wilsonGibbs_eq_effective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonDecimationRG.const_mutant_normalizes": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonDecimationRG.const_mutant_fails_exactness": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonDecimationRG.retained_blockEffAction_nonconstant": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.dblZ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.dblZ_intCast": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.dblZ_one": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.fineParity": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.fineParity_dblZ": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.dblZ_injective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.dblSite": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.dblSite_injective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.dblSite_shift": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.shift_shift_dblSite": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.fineLink": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.fineParity_shift_self": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.fineLink_injective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.blockLink": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.continuous_blockLink": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.measurable_blockLink": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.measurePreserving_restrict_injective": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.measurePreserving_mul_pair": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.measurePreserving_mulPairs": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.measurePreserving_blockLink": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.blockLink_siteGauge": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.blockLink_plaquette": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.blockLink_plaqHolonomy": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.loopObservable_blockLink": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.wilsonGibbsAction_blockLink": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.effMeasure": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.effMeasure_isProbability": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.effMeasure_ac": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.effMeasure_gauge": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.effMeasure_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.integral_effMeasure_plaquette": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.measurePreserving_firstHalf": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.effMeasure_plaquette_pos": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.haar_plaquette_zero": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.effMeasure_ne_haar": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.secondHalfOrigin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.hits_box22_secondHalfOrigin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.hits_box11_secondHalfOrigin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.plaquette_one_one_mutant_false": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "PhysProof.WilsonBlockLink.firstHalf_fails_plaquette_pin": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  "parsed": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/check_axioms_fix.json",
+  "same_as_round_2_for_the_48_checked_before": true
+ },
+ "in_file_guards": "every declaration in both files (56: 41 in WilsonBlockLink, 15 in WilsonDecimationRG; 53 public plus the 3 private helpers integrable_of_abs_le, origin_haar_zero_wilson_pos and negOneSU2_ne_one; theorems and defs) carries assert_pure_kernel. Every theorem (48: 34 in WilsonBlockLink, 14 in WilsonDecimationRG, private helpers included) also carries assert_no_sorry, and so does the def blockEffAction (49 assert_no_sorry lines). History: the fix round brought assert_pure_kernel to all 50 declarations then present; round 2 brought assert_no_sorry to all 43 theorems then present (before it only 12 headlines had one); the round-2 fix added 6 declarations to WilsonBlockLink with both guards. assert_pure_kernel (PhysProof/Util/AssertPureKernel.lean:68-76) already rejects sorryAx, so the assert_no_sorry lines are spec conformance, not new evidence. All guards elaborate during the wrapper build, so a build success is itself a pure-kernel certificate for all 56. At da58c7549 dblZ_intCast, the seven defs (blockEffAction, dblZ, fineParity, dblSite, fineLink, blockLink, effMeasure) and the two private helpers integrable_of_abs_le and origin_haar_zero_wilson_pos had no assert_pure_kernel; the closure of the eight public ones was pure by #print axioms.",
+ "mutant_compile_check": {
+  "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/mutant_plaquette_one_one.lean",
+  "exit": 1,
+  "expected": "fail",
+  "note": "proof-script mutant of blockLink_plaquette with the fine 2x2 rectangle replaced by the fine 1x1 plaquette; the same tactic script leaves unsolved goals. This is evidence that the script does not close arbitrary loop identities, not a proof that the mutant statement is false.",
+  "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/mutant_plaquette_one_one-fix1.out",
+  "rerun": "fix round, against the rebuilt WilsonBlockLink: exit 1, \"unsolved goals\" at mutant_plaquette_one_one.lean:10:60",
+  "output_round2": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/mutant_plaquette_one_one-round2.out",
+  "exit_round2": 1,
+  "output_round2_fix": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/mutant_plaquette_one_one-fix.out",
+  "exit_round2_fix": 1,
+  "statement_false_in_kernel": "since the round-2 fix the mutated statement is proved false in the file: plaquette_one_one_mutant_false (WilsonBlockLink.lean:451), at N = 2, d = 2, m = 2, witnessed by centerFlip secondHalfOrigin * 1; firstHalf_fails_plaquette_pin (WilsonBlockLink.lean:472) shows the Haar-preserving first-half map fails the geometry pin pointwise at the same instance"
+ },
+ "previous_head": "f86b9a842f0d12e4d8e8230e0c5802eb1624ccd4",
+ "fix_round": "new commit on top of da58c7549 (no amend); docstring rewording, assert_pure_kernel guards for every declaration, fineLink_injective binder dropped, const_mutant_fails_exactness statement names retainedBlock",
+ "guard_count_check": {
+  "WilsonBlockLink.lean": {
+   "declarations": 41,
+   "assert_pure_kernel": 41,
+   "theorems": 34,
+   "assert_no_sorry": 34,
+   "private": 1,
+   "missing": []
+  },
+  "WilsonDecimationRG.lean": {
+   "declarations": 15,
+   "assert_pure_kernel": 15,
+   "theorems": 14,
+   "assert_no_sorry": 15,
+   "assert_no_sorry_note": "14 theorems plus the def blockEffAction",
+   "missing": [],
+   "private": 2
+  },
+  "checked_at": "round-2 fix, final source"
+ },
+ "sorry_db_drift": {
+  "command": "cd <tree> && SORRY_SCAN_NO_LOCK=1 SORRY_DB_IN=<committed .sorry-db> SORRY_DB_OUT=<scratch out> bash scripts/sorry-scan.sh; normalized hash by review-build/normhash.py",
+  "dir": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/sorrydb-fix1",
+  "committed_sorry_db_identical_base_and_head": true,
+  "base_tree": {
+   "scan": "9 open, 9 sorry tokens, 664 done, 3 vacuous, 627 dashboard nodes",
+   "normhash": "5b158b5a"
+  },
+  "base_plus_two_new_files": {
+   "scan": "9 open, 9 sorry tokens, 664 done, 3 vacuous, 627 dashboard nodes",
+   "normhash": "5b158b5a"
+  },
+  "committed_normhash": "6e7751d1",
+  "conclusion": "base already drifts; this branch contributes no drift",
+  "round_2_fix": {
+   "dir": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/sorrydb",
+   "tree": "git archive HEAD (f86b9a842) PhysProof, with the edited WilsonBlockLink.lean copied in",
+   "scan": "9 open, 9 sorry tokens, 664 done, 3 vacuous, 627 dashboard nodes",
+   "normhash": "5b158b5a",
+   "committed_normhash": "6e7751d1"
+  }
+ },
+ "architecture_layers_gate": {
+  "command": "python3 scripts/check-architecture-layers.py --gate",
+  "exit": 1,
+  "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/arch-gate-fix1.out",
+  "offending_edges": [
+   "PhysProof.Axioms.MathLibDebt -> PhysProof.Analysis.MargolusLevitinBound",
+   "PhysProof.Axioms.MathLibDebt -> PhysProof.Analysis.OrthogonalizingSpectralEvolution"
+  ],
+  "source": "MathLibDebt.lean:179-180, unchanged from base ef1273f89",
+  "lines_naming_new_modules": 0
+ },
+ "round_2": {
+  "date": "2026-11-06",
+  "on_top_of": "5b60f80120d2a24e5c3ab9f17cc686db1a847aa4 (new commit, no amend or rebase)",
+  "statements_changed": 0,
+  "proof_change": "WilsonDecimationRG.lean:179 and :194 (inside integral_mul_fiberZ): rw [configPairMeasure, integral_prod _ ...] -> unfold configPairMeasure; rw [integral_prod _ ...]",
+  "reason": "the rw realized PhysProof.WilsonGibbs.configPairMeasure.eq_1, an equation lemma in namespace PhysProof.WilsonGibbs (WilsonActivatedTwoCopy.lean:24; configPairMeasure defined in WilsonActivatedTwoCopy.lean:169); unfold of a non-recursive global definition is identical to delta (toolchain Init/Tactics.lean:871) and realizes nothing",
+  "foreign_constant_probe": {
+   "file_before": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/foreign_consts_before.lean",
+   "output_before": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/foreign_consts_before.out",
+   "before": {
+    "WilsonDecimationRG": {
+     "constants": 19,
+     "outside_own_namespace": [
+      "PhysProof.WilsonGibbs.configPairMeasure.eq_1"
+     ]
+    },
+    "WilsonBlockLink": {
+     "constants": 55,
+     "outside_own_namespace": []
+    }
+   },
+   "file_after": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/foreign_consts_after.lean",
+   "output_after": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/foreign_consts_after.out",
+   "after": {
+    "WilsonDecimationRG": {
+     "constants": 18,
+     "outside_own_namespace": []
+    },
+    "WilsonBlockLink": {
+     "constants": 55,
+     "outside_own_namespace": []
+    }
+   },
+   "exit": 0,
+   "command": "LEAN_PATH=<worktree .lake/build/lib/lean + .lake/packages/*/.lake/build/lib/lean> ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean <file>",
+   "method": "for each module, the constNames of its moduleData whose name is not prefixed by the module namespace (private names matched by containing it)"
+  },
+  "guards_added": {
+   "assert_no_sorry": {
+    "WilsonDecimationRG": 8,
+    "WilsonBlockLink": 24
+   }
+  },
+  "readme": "effMeasure_ne_haar row: m = 1 left open in the kernel; the 1/4 Haar mean is an out-of-kernel Schur computation; Round 2 section added",
+  "build_exits": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/build-round2-exits.txt",
+  "builds": [
+   {
+    "module": "PhysProof.Physics.QFT.Constructive.WilsonDecimationRG",
+    "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-uv-wilson-decimation-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonDecimationRG",
+    "wrapper_exit": 0,
+    ".last-build-output.exit": "0",
+    "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/build-WilsonDecimationRG-round2.log",
+    "last_lines": [
+     "  0 < β → ¬∃ c, ∀ (U : ConfigSpace 2 (Edge 4 4)), blockEffAction (torusPlaquettes 4 4) retainedBlock β U = c",
+     "✔ [7405/7405] Ran PhysProof.Physics.QFT.Constructive.WilsonDecimationRG:irArts",
+     "Build completed successfully (7405 jobs)."
+    ],
+    "warnings_in_new_file": 0,
+    "rebuilt": "Built PhysProof.Physics.QFT.Constructive.WilsonDecimationRG (5.6s)"
+   },
+   {
+    "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
+    "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-uv-wilson-decimation-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
+    "wrapper_exit": 0,
+    ".last-build-output.exit": "0",
+    "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/build-WilsonBlockLink-round2.log",
+    "last_lines": [
+     "  1 < m → ∀ {β : ℝ}, 0 < β → ∀ {μ ν : Fin d}, μ ≠ ν → effMeasure β ≠ configMeasure 2 (Edge d m)",
+     "✔ [7425/7425] Ran PhysProof.Physics.QFT.Constructive.WilsonBlockLink:irArts",
+     "Build completed successfully (7425 jobs)."
+    ],
+    "warnings_in_new_file": 0,
+    "rebuilt": "Built PhysProof.Physics.QFT.Constructive.WilsonBlockLink (15s)"
+   }
+  ],
+  "axiom_check": {
+   "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/check_axioms_round2.lean",
+   "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/check_axioms_round2.out",
+   "command": "LEAN_PATH=<worktree .lake/build/lib/lean + .lake/packages/*/.lake/build/lib/lean> ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_round2.lean",
+   "exit": 0,
+   "declarations_checked": 48,
+   "all_pure_kernel": true,
+   "print_axioms": {
+    "PhysProof.WilsonDecimationRG.blockEffAction": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonDecimationRG.measurable_blockEffAction": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonDecimationRG.blockEffAction_replace": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonDecimationRG.exp_neg_blockEffAction": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonDecimationRG.blockEffAction_empty": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonDecimationRG.blockEffAction_univ": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonDecimationRG.blockEffAction_zero_coupling": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonDecimationRG.integral_mul_fiberZ": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonDecimationRG.integral_fiberZ": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonDecimationRG.integral_wilsonGibbs_eq_effective": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonDecimationRG.const_mutant_normalizes": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonDecimationRG.const_mutant_fails_exactness": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonDecimationRG.retained_blockEffAction_nonconstant": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.dblZ": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.dblZ_intCast": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.dblZ_one": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.fineParity": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.fineParity_dblZ": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.dblZ_injective": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.dblSite": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.dblSite_injective": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.dblSite_shift": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.shift_shift_dblSite": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.fineLink": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.fineParity_shift_self": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.fineLink_injective": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.blockLink": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.continuous_blockLink": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.measurable_blockLink": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.measurePreserving_restrict_injective": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.measurePreserving_mul_pair": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.measurePreserving_mulPairs": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.measurePreserving_blockLink": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.blockLink_siteGauge": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.blockLink_plaquette": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.blockLink_plaqHolonomy": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.loopObservable_blockLink": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.wilsonGibbsAction_blockLink": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.effMeasure": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.effMeasure_isProbability": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.effMeasure_ac": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.effMeasure_gauge": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.effMeasure_zero": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.integral_effMeasure_plaquette": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.measurePreserving_firstHalf": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.effMeasure_plaquette_pos": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.haar_plaquette_zero": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "PhysProof.WilsonBlockLink.effMeasure_ne_haar": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "parsed": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/check_axioms_round2.json",
+   "same_as_fix_round": true,
+   "command_note": "corrected in the round-2 fix: at f86b9a842 this string named check_axioms_fix1.lean although the file/output fields name round2/check_axioms_round2.lean; the two outputs are identical"
+  },
+  "reason_note": "reworded in the round-2 fix: at f86b9a842 this field said 'in the namespace of WilsonActivatedTwoCopy', which is a module, not a namespace"
+ },
+ "orphan_check": {
+  "command": "bash scripts/check-orphans.sh (make orphan-check, Makefile:1461; in INTEGRITY_CHECKS Makefile:408; prerequisite of audit Makefile:757)",
+  "head": {
+   "exit": 1,
+   "modules": 1203,
+   "reachable": 1201,
+   "orphaned": [
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
+    "PhysProof.Physics.QFT.Constructive.WilsonDecimationRG"
+   ],
+   "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/orphan-check-head.out"
+  },
+  "make_orphan_check": {
+   "exit": 2,
+   "line": "make: *** [Makefile:1461: orphan-check] Error 1",
+   "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/make-orphan-check.out"
+  },
+  "make_audit": {
+   "exit": 2,
+   "line": "make: *** [Makefile:1461: orphan-check] Error 1 (audit recipe not reached)",
+   "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/make-audit.out"
+  },
+  "base": {
+   "exit": 0,
+   "modules": 1201,
+   "reachable": 1201,
+   "tree": "git archive ef1273f89 into /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/base-tree",
+   "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/orphan-check-base.out"
+  },
+  "head_plus_two_root_imports": {
+   "exit": 0,
+   "modules": 1203,
+   "reachable": 1203,
+   "tree": "git archive HEAD into /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/head-plus-imports, the two import lines inserted after PhysProof.lean:641",
+   "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/orphan-check-head-plus-imports.out"
+  }
+ },
+ "glossary_coverage_gate": {
+  "command": "python3 scripts/check-glossary-coverage.py --gate (make glossary-coverage, Makefile:954)",
+  "exit": 1,
+  "hard_findings_head": 336,
+  "by_code_head": {
+   "new-module-review": 331,
+   "unmapped-document": 3,
+   "unmapped-domain": 2
+  },
+  "from_this_branch": [
+   "new-module-review PhysProof/Physics/QFT/Constructive/WilsonBlockLink.lean",
+   "new-module-review PhysProof/Physics/QFT/Constructive/WilsonDecimationRG.lean"
+  ],
+  "hard_findings_without_the_two_new_modules": 334,
+  "method": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/glossary_base_equiv.py reruns the script's analyze() with the two paths dropped from the discovered module inventory; every other input is identical between base and HEAD",
+  "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/glossary-gate-head.out",
+  "equiv_output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/glossary_base_equiv.out"
+ },
+ "round_2_fix": {
+  "date": "2026-11-06",
+  "on_top_of": "f86b9a842f0d12e4d8e8230e0c5802eb1624ccd4 (new commit, no amend or rebase)",
+  "statements_changed": 0,
+  "proofs_changed": 0,
+  "declarations_added": {
+   "WilsonBlockLink": [
+    "secondHalfOrigin (def, :423)",
+    "hits_box22_secondHalfOrigin (:428)",
+    "hits_box11_secondHalfOrigin (:434)",
+    "negOneSU2_ne_one (private, :438)",
+    "plaquette_one_one_mutant_false (:451)",
+    "firstHalf_fails_plaquette_pin (:472)"
+   ]
+  },
+  "line_shift": "every pre-existing WilsonBlockLink declaration moved down by 6 lines (module docstring item 7 gained 6 lines)",
+  "imports_changed": false,
+  "foreign_constant_probe": {
+   "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/foreign_consts_fix.lean",
+   "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/foreign_consts_fix.out",
+   "exit": 0,
+   "WilsonDecimationRG": {
+    "constants": 18,
+    "outside_own_namespace": []
+   },
+   "WilsonBlockLink": {
+    "constants": 62,
+    "outside_own_namespace": []
+   }
+  },
+  "detectors": {
+   "conditional-form": 0,
+   "axiom-discharge": 0,
+   "exfalso": 0,
+   "unused-hyp": 0,
+   "lines_or_entries_naming_new_modules": 0,
+   "conditional_form_total_theorems": 25854,
+   "outputs": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-uv-wilson-decimation-2026-11-07/round2/fix/det-<script>-fix.out"
+  },
+  "readme": "integrator requests 1, 2, 5, 6 state the red gates and the exact .sorry-db refresh command; Controls and tables updated; Round-2 fix section added"
+ }
+}
