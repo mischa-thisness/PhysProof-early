@@ -1,0 +1,38 @@
+{
+  "base": "ef1273f8925a327a336a40fbf26621847334c5a2",
+  "source_path": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+  "source_sha256": "4ed68d0523d1d2a614632b382c593a97fe0c749631377924a1efe86a42709806",
+  "original_source_sha256": "6f25902d8bf274da95fe8d40c0519a937a451c3d1e13374c716a6cdd652f04bc",
+  "unchanged_declaration_types": {
+    "instCompactSimpleLieGroupG₂": "CompactSimpleLieGroup G₂",
+    "E₈": "Type",
+    "instTopologicalSpaceE₈": "TopologicalSpace E₈",
+    "instGroupE₈": "Group E₈",
+    "instCompactSimpleLieGroupE₈": "CompactSimpleLieGroup E₈",
+    "instT2SpaceE₈": "T2Space E₈"
+  },
+  "added_declarations": {
+    "instIsTopologicalGroupE₈": "IsTopologicalGroup E₈",
+    "E₈_nontrivial": "∃ g : E₈, g ≠ 1"
+  },
+  "removed_axioms": [
+    "instCompactSimpleLieGroupG₂",
+    "E₈",
+    "instTopologicalSpaceE₈",
+    "instGroupE₈",
+    "instCompactSimpleLieGroupE₈"
+  ],
+  "added_axioms": [],
+  "remaining_axiom_declarations_in_file": {},
+  "changed_tracked_lean_files": [
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean"
+  ],
+  "integrator_requests": [
+    "Add assert_axiom_retired \"PhysProof.instCompactSimpleLieGroupG₂\" in PhysProof.lean",
+    "Add assert_axiom_retired \"PhysProof.E₈\" in PhysProof.lean",
+    "Add assert_axiom_retired \"PhysProof.instTopologicalSpaceE₈\" in PhysProof.lean",
+    "Add assert_axiom_retired \"PhysProof.instGroupE₈\" in PhysProof.lean",
+    "Add assert_axiom_retired \"PhysProof.instCompactSimpleLieGroupE₈\" in PhysProof.lean",
+    "Regenerate .axiom-stratification.json and v2 axiom-closure census at integration closeout (101 -> 96 project axioms; L3 12 -> 7)"
+  ]
+}
