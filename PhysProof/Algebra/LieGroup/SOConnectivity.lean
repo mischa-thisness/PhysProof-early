@@ -78,7 +78,8 @@ import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction
 import PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal
 import PhysProof.Algebra.LieGroup.SU2Sphere
-import PhysProof.Algebra.LieGroup.OctonionAutomorphism
+import PhysProof.Algebra.LieGroup.OctonionAutomorphismSimple
+import PhysProof.Algebra.LieGroup.E8GeckCompactSimple
 import Mathlib.Util.AssertNoSorry
 
 
@@ -3556,8 +3557,8 @@ theorem SO6_is_compact_simple : CompactSimpleLieGroup (SpecialOrthogonalGroup 6)
 -/
 
 /-- The exceptional group G₂, constructed as all real linear automorphisms of
-    the Cayley–Dickson octonion algebra. The carrier no longer needs an axiom;
-    the compact-simple Lie group property remains a separate obligation below. -/
+    the Cayley–Dickson octonion algebra. Its compact-simple structure is
+    constructed from these concrete automorphisms below. -/
 def G₂ : Type := Octonion.Aut
 
 /-- The canonical subspace topology from invertible continuous endomorphisms
@@ -3572,60 +3573,90 @@ attribute [instance] instTopologicalSpaceG₂
 
 attribute [instance] instGroupG₂
 
-/-- G2 is a compact simple Lie group. This follows from the Killing-Cartan
-    classification: G₂ is the automorphism group of the octonions, a connected
-    14-dimensional compact Lie group with no proper non-trivial closed normal
-    subgroups. -/
-axiom instCompactSimpleLieGroupG₂ : CompactSimpleLieGroup G₂
+/-- G₂ is compact simple by the concrete octonion automorphism construction:
+    norm preservation gives compactness, explicit quaternion families give
+    connectedness and simplicity, and the operator topology gives NSS. -/
+theorem instCompactSimpleLieGroupG₂ : CompactSimpleLieGroup G₂ where
+  topGroup := Octonion.instIsTopologicalGroupAut
+  compact := Octonion.instCompactSpaceAut
+  connected := Octonion.aut_connected
+  t2 := Octonion.instT2SpaceAut
+  non_abelian := Octonion.not_commutative
+  simple := fun N hN _ hconn => @Octonion.normal_connected_eq_bot_or_top N hN hconn
+  noSmallSubgroups := Octonion.noSmallSubgroups
 
 attribute [instance] instCompactSimpleLieGroupG₂
 
-/-- G₂ is Hausdorff by its concrete endomorphism topology, independently of
-    the compact-simple property axiom. This declaration was already a theorem
-    since s919; the present construction removes its remaining axiom dependency. -/
+/-- G₂ is Hausdorff by its concrete endomorphism topology. -/
 instance instT2SpaceG₂ : T2Space G₂ := Octonion.instT2SpaceAut
 
 /-- Composition and inversion are continuous in the concrete G₂ topology. -/
 instance instIsTopologicalGroupG₂ : IsTopologicalGroup G₂ :=
   Octonion.instIsTopologicalGroupAut
 
-/-- A concrete nonidentity G₂ automorphism, independent of the remaining
-    compact-simple Lie group axiom. -/
+/-- A concrete nonidentity G₂ automorphism. -/
 theorem G₂_nontrivial : ∃ g : G₂, g ≠ 1 :=
   ⟨Octonion.gradingAut, Octonion.gradingAut_ne_one⟩
 
-/-- The exceptional Lie group E8: the largest exceptional simple group.
-    Axiomatized as an opaque type with postulated structure. The 248-dimensional
-    compact simple Lie group corresponding to the Dynkin diagram E₈. -/
-axiom E₈ : Type
--- gemini-suggest: Construct E8 using the Serre construction from `Mathlib.Algebra.Lie.SerreConstruction`
--- for the E8 Cartan matrix. This would provide the Lie algebra; the group would follow from exp.
--- STATUS: ACCEPTED — same Mathlib path as G2. Mathlib.Algebra.Lie.SerreConstruction from the E8 Cartan matrix provides the 248-dimensional Lie algebra.
+#check @instCompactSimpleLieGroupG₂
+example : CompactSimpleLieGroup G₂ := inferInstance
 
-/-- E8 has a topology (axiomatized). As a 248-dimensional compact manifold,
-    E₈ carries a natural topology. -/
-axiom instTopologicalSpaceE₈ : TopologicalSpace E₈
+/-- The exceptional Lie group E₈, constructed as the connected identity
+    component of the automorphism group of the 248-dimensional compact real
+    E₈ Lie algebra (`E8GeckCompactSimple.Carrier`). -/
+def E₈ : Type := E8GeckCompactSimple.Carrier
+-- gemini-suggest: Construct E8 using the Serre construction from
+-- `Mathlib.Algebra.Lie.SerreConstruction` for the E8 Cartan matrix.
+-- STATUS: ACCEPTED — same Mathlib path as G2; SerreConstruction from the E8
+-- Cartan matrix provides the 248-dimensional Lie algebra.
+
+/-- The canonical subspace topology on E₈ inherited from continuous linear
+    equivalences of the compact real E₈ Lie algebra. -/
+@[implicit_reducible] def instTopologicalSpaceE₈ : TopologicalSpace E₈ :=
+  inferInstanceAs (TopologicalSpace E8GeckCompactSimple.Carrier)
 
 attribute [instance] instTopologicalSpaceE₈
 
-/-- E8 is a group (axiomatized). -/
-axiom instGroupE₈ : Group E₈
+/-- Group operations on E₈ are composition and inversion of Lie algebra
+    automorphisms in the connected identity component. -/
+@[implicit_reducible] def instGroupE₈ : Group E₈ :=
+  inferInstanceAs (Group E8GeckCompactSimple.Carrier)
 
 attribute [instance] instGroupE₈
 
-/-- E8 is a compact simple Lie group. This follows from the Killing-Cartan
-    classification: E₈ is the largest exceptional simple Lie group, a connected
-    248-dimensional compact Lie group of rank 8 with no proper non-trivial
-    closed normal subgroups. -/
-axiom instCompactSimpleLieGroupE₈ : CompactSimpleLieGroup E₈
+/-- E₈ is compact simple by the concrete Geck compact-form automorphism
+    construction (`E8GeckCompactSimple.compactSimple`): Killing-norm
+    preservation gives compactness, path-component definition gives
+    connectedness, root-reflection generation gives group simplicity, and the
+    faithful ambient operator homomorphism gives NSS. -/
+theorem instCompactSimpleLieGroupE₈ : CompactSimpleLieGroup E₈ :=
+  E8GeckCompactSimple.compactSimple
 
 attribute [instance] instCompactSimpleLieGroupE₈
 
 /-- E₈ is Hausdorff. Until session 919 this was its own axiom, declared before
-    `instCompactSimpleLieGroupE₈`; the s919 axiom sweep found it redundant, since
-    `CompactSimpleLieGroup` carries a `t2 : T2Space` field. It is now that field of
-    the sibling axiom, under the same name and type, so it adds no axiom of its own. -/
+    `instCompactSimpleLieGroupE₈`; the s919 axiom sweep projected the `t2`
+    field, which now rests on the pure-kernel `identityAutT2` proof. -/
 instance instT2SpaceE₈ : T2Space E₈ := instCompactSimpleLieGroupE₈.t2
+
+/-- Composition and inversion are continuous in the concrete E₈ topology. -/
+instance instIsTopologicalGroupE₈ : IsTopologicalGroup E₈ :=
+  E8GeckCompactExponential.identityAutTopologicalGroup
+
+/-- A concrete nonidentity E₈ automorphism from non-abelianness of E₈. -/
+theorem E₈_nontrivial : ∃ g : E₈, g ≠ 1 := by
+  by_contra! hall
+  apply instCompactSimpleLieGroupE₈.non_abelian
+  intro g h
+  rw [hall g, hall h]
+
+#check @E₈
+#check @instTopologicalSpaceE₈
+#check @instGroupE₈
+#check @instCompactSimpleLieGroupE₈
+#check @instIsTopologicalGroupE₈
+#check @E₈_nontrivial
+example : CompactSimpleLieGroup E₈ := inferInstance
 
 /-- For the Yang-Mills mass gap problem: `SU(2)` is a compact simple Lie group,
     proved 100% pure-kernel directly via `su2_simple` (the `SU(2) → SO(3)` double
@@ -3714,8 +3745,26 @@ assert_pure_kernel SO6_is_compact_simple
 assert_pure_kernel G₂
 assert_pure_kernel instTopologicalSpaceG₂
 assert_pure_kernel instGroupG₂
+assert_pure_kernel instCompactSimpleLieGroupG₂
+assert_not_axiom instCompactSimpleLieGroupG₂ uses instCompactSimpleLieGroupG₂
+#print axioms instCompactSimpleLieGroupG₂
 assert_pure_kernel instT2SpaceG₂
 assert_pure_kernel instIsTopologicalGroupG₂
 assert_pure_kernel G₂_nontrivial
+assert_pure_kernel E₈
+assert_pure_kernel instTopologicalSpaceE₈
+assert_pure_kernel instGroupE₈
+assert_pure_kernel instCompactSimpleLieGroupE₈
+assert_not_axiom instCompactSimpleLieGroupE₈ uses instCompactSimpleLieGroupE₈
+#print axioms E₈
+#print axioms instTopologicalSpaceE₈
+#print axioms instGroupE₈
+#print axioms instCompactSimpleLieGroupE₈
+assert_pure_kernel instT2SpaceE₈
+assert_pure_kernel instIsTopologicalGroupE₈
+assert_pure_kernel E₈_nontrivial
+#print axioms instT2SpaceE₈
+#print axioms instIsTopologicalGroupE₈
+#print axioms E₈_nontrivial
 end PhysProof
 -- ============================================================
