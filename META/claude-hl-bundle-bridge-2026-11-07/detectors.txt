@@ -1,0 +1,61 @@
+Honesty detectors for claude-hl-bundle-bridge-2026-11-07
+Worktree: /home/mischa/projects/PhysProof/.worktrees/claude-hl-bundle-bridge-2026-11-07
+Recipes (Makefile): conditional-form -> scripts/detect-conditional-form.py;
+  axiom-discharge -> scripts/detect-axiom-discharge.py; exfalso -> scripts/detect-exfalso-vacuous.py;
+  unused-hyp -> scripts/detect-unused-hypothesis.py. All four are source-only scanners (os.walk over
+  PhysProof/, untracked files included) that write one report JSON in the project root; the regenerated
+  reports were restored with `git checkout -- <report>` after each run and are not committed.
+
+New declarations checked (38): starTrans, fibreSmul, starChartEquiv, starCoordEquiv, starCoordEquiv_of_mem, star_coord_smul, starChartEquiv_smul, starCoordEquiv_smul, commute_of_unstarred_left_law, BundleConnection, toAtlas, toAtlas_covers, IsHorizontalP, isHorizontalP_iff, existsUnique_horizontalP, horizontalP_unique, IsHorizontalP.smul, IsHorizontalP.continuous, horizontalLift_existsUnique_bundle, horizontalLift_exists_bundle, horizontalLift_unique_bundle, horizontalLift_smul_bundle, leftAct, trivB, uU, uU_continuous, frameChart, frameLTB, starTrans_frame, frameConnection, domain_cover, fourDimBundle, fourDimConnection, fourDim_lift_existsUnique, fourDim_starTrans_eq, fourDim_starTrans_nonconstant, fourDim_no_single_chart, fourDim_unstarred_no_left_law
+
+== Run 1: full tree, final source
+cmd: python3 scripts/<detector>.py --json   (from the worktree root)
+  detect-conditional-form: exit 0; totals={'total_theorems': 25829, 'conditional_count': 24, 'tautological_count': 4, 'done_counted': 21}; findings naming a new declaration or BundleAtlasBridge.lean: []
+  detect-axiom-discharge: exit 0; totals=54; findings naming a new declaration or BundleAtlasBridge.lean: []
+  detect-exfalso-vacuous: exit 0; totals=1; findings naming a new declaration or BundleAtlasBridge.lean: []
+  detect-unused-hypothesis: exit 0; totals={'total_findings': 520, 'findings_with_3plus': 22, 'high_confidence': 18, 'low_confidence': 502}; findings naming a new declaration or BundleAtlasBridge.lean: []
+
+== Run 2: instrument control (scan root = scratch copy of BundleAtlasBridge.lean + planted mutants)
+cmd: python3 scripts/<detector>.py --json --root /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-bundle-bridge-2026-11-07/detroot/PhysProof
+planted mutants (MutantControls.lean, scratch only):
+  mutantCond (conclusion repackages hypothesis), mutantExfalso (exfalso from 1 = 2),
+  mutantUnused (three unused hypotheses), mutantDischarge (body = project axiom mutantAx)
+  detect-conditional-form: exit 0; mutant findings: ['mutantCond']; bridge findings: []
+  detect-axiom-discharge: exit 0; mutant findings: ['mutantAx', 'mutantAx n', 'mutantDischarge']; bridge findings: []
+  detect-exfalso-vacuous: exit 0; mutant findings: ['mutantExfalso']; bridge findings: []
+  detect-unused-hypothesis: exit 0; mutant findings: ['mutantUnused']; bridge findings: []
+
+Verdict: every detector flags its planted mutant on the control root, so it reads files of this kind;
+none names any declaration added here, on the control root or on the full tree.
+
+== Run 3: fix round 1 (docstring edits + BundleConnection guard pair), full tree
+cmd: python3 scripts/<detector>.py --json   (from the worktree root); the four regenerated report
+  JSONs (.conditional-form-report.json, .axiom-discharge-report.json, .exfalso-vacuous-report.json,
+  .unused-hypothesis-report.json) were restored with `git checkout -- <report>` afterwards.
+  detect-conditional-form: exit 0; stats total_theorems=25829, conditional_count=24, tautological_count=4, done_counted=21; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: []
+  detect-axiom-discharge: exit 0; total_axioms=104, total_findings=54; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: []
+  detect-exfalso-vacuous: exit 0; total_findings=1, high_severity=0; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: []
+  detect-unused-hypothesis: exit 0; total_findings=520, findings_with_3plus=22, high_confidence=18; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: []
+Totals are identical to Run 1. Run 2's control root was not rerun: the fix round changed no
+statement or proof, only docstrings and two guard lines, so the instrument check still applies.
+
+== Run 4: round 2 (docstring-only edits; code unchanged against ca1448960 after stripping comments), full tree
+cmd: python3 scripts/<detector>.py --json > round2/r2-<detector>.json   (from the worktree root); the four
+  regenerated report JSONs were restored with `git checkout -- <report>` afterwards.
+  detect-conditional-form: exit 0; stats total_theorems=25829, conditional_count=24, tautological_count=4, done_counted=21; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: []
+  detect-axiom-discharge: exit 0; total_axioms=104, total_findings=54; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: []
+  detect-exfalso-vacuous: exit 0; total_findings=1, high_severity=0; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: []
+  detect-unused-hypothesis: exit 0; total_findings=520, findings_with_3plus=22, high_confidence=18; "BundleAtlasBridge" occurs nowhere in the output; findings naming a new declaration: [] (the word "continuous" matches 4 findings, all in other files: NeuralApproximation.lean, FreeScalarGaussianTimeLocalization.lean, NeuralVerification.lean; the same 4 as in run 3)
+Totals are identical to runs 1 and 3. Run 2's control root was not rerun: no statement or proof changed.
+
+== Run 5: round-2 fix (two docstring edits; code unchanged against 6b7e2556f after stripping comments), full tree
+cmd: python3 scripts/<detector>.py --json > round2fix/r2f-<detector>.json   (from the worktree root); the four
+  regenerated report JSONs were restored with `git checkout -- <report>` afterwards.
+  detect-conditional-form: exit 0; stats total_theorems=25829, conditional_count=24, tautological_count=4, done_counted=21; "BundleAtlasBridge" occurs nowhere in the output
+  detect-axiom-discharge: exit 0; total_axioms=104, total_findings=54; "BundleAtlasBridge" occurs nowhere in the output
+  detect-exfalso-vacuous: exit 0; total_findings=1; "BundleAtlasBridge" occurs nowhere in the output
+  detect-unused-hypothesis: exit 0; total_findings=520, findings_with_3plus=22, high_confidence=18; "BundleAtlasBridge" occurs nowhere in the output
+  Name check: none of the 39 short names in round2/my_names.txt occurs as a whole identifier in any of the four
+  outputs (the substring "continuous" still occurs inside approx_of_continuous, in another file, as in run 4).
+  Each output equals its run-4 counterpart (round2/r2-<detector>.json) after dropping the `generated` timestamp.
+Run 2's control root was not rerun: no statement or proof changed.
