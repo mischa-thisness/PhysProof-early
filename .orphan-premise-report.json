@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-04T16:01:23.068530+00:00",
+  "generated": "2026-11-07T01:18:11.551032+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -6205,16 +6205,16 @@
   ],
   "skipped_external": {
     "distinct_symbols": 335,
-    "total_occurrences": 18915,
+    "total_occurrences": 18989,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Finset",
-        3249
+        3315
       ],
       [
         "Fin",
-        1577
+        1582
       ],
       [
         "List",
@@ -6230,7 +6230,7 @@
       ],
       [
         "Matrix",
-        555
+        558
       ],
       [
         "MState",
@@ -6332,7 +6332,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 262,
-    "total_occurrences": 9457,
+    "total_occurrences": 9526,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -6341,7 +6341,7 @@
       ],
       [
         "State",
-        805
+        859
       ],
       [
         "E",
@@ -6353,7 +6353,7 @@
       ],
       [
         "Configuration",
-        308
+        313
       ],
       [
         "Site",
@@ -6388,16 +6388,16 @@
         141
       ],
       [
+        "Operator",
+        141
+      ],
+      [
         "Momentum",
         141
       ],
       [
         "K",
         140
-      ],
-      [
-        "Operator",
-        132
       ],
       [
         "Edge",
@@ -6514,15 +6514,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 1198,
-    "declarations_parsed": 37395,
+    "files_scanned": 1201,
+    "declarations_parsed": 37515,
     "prop_valued_defs": 152,
     "prop_def_unfoldings": 182,
-    "definition_sites": 7526,
+    "definition_sites": 7533,
     "producer_symbols": 2011,
-    "theorems_with_premises": 15259,
+    "theorems_with_premises": 15330,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 9457,
+    "data_alias_premises_skipped": 9526,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
     "findings_total": 149,
