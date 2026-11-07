@@ -1,10 +1,10 @@
 {
-  "generated": "2026-11-07T01:14:12.980747+00:00",
+  "generated": "2026-11-07T07:09:23.853490+00:00",
   "stats": {
     "companions_total": 79,
     "by_classification": {
-      "axiom-shim": 26,
-      "smuggle-only": 15,
+      "axiom-shim": 25,
+      "smuggle-only": 16,
       "specification": 12,
       "type-equivalent": 7,
       "no-conditional": 19
@@ -1111,11 +1111,9 @@
           "H_space",
           "\u2203"
         ],
-        "witness_axioms": [
-          "E\u2088"
-        ],
+        "witness_axioms": [],
         "is_specified_conditional": false,
-        "classification": "axiom-shim"
+        "classification": "smuggle-only"
       },
       "discovery_source": "sorry-db-tag"
     },
@@ -1663,7 +1661,7 @@
       "unconditional": {
         "name": "latticeGapSurvivesContinuumLimit_unconditional",
         "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-        "line": 198,
+        "line": 218,
         "status": "open",
         "tags": [
           "honest-unconditional",

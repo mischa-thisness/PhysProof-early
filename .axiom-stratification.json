@@ -1,10 +1,10 @@
 {
-  "generated": "2026-11-07T01:10:09.732000+00:00",
+  "generated": "2026-11-07T07:06:56.218027+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 180,
+      "line": 201,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
@@ -13,7 +13,7 @@
     {
       "name": "IsDefEq.closedN'",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 204,
+      "line": 225,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
@@ -22,7 +22,7 @@
     {
       "name": "IsDefEq.isType",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 246,
+      "line": 267,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
@@ -31,7 +31,7 @@
     {
       "name": "IsDefEq.uniq",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 280,
+      "line": 301,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
@@ -40,7 +40,7 @@
     {
       "name": "IsDefEq.weakN",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 229,
+      "line": 250,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
@@ -175,7 +175,7 @@
     {
       "name": "typeCheck_sound",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 334,
+      "line": 355,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
@@ -206,15 +206,6 @@
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
-      "degenerate_statement": false
-    },
-    {
-      "name": "E₈",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3600,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Type axiom for E₈ (Killing-Cartan classification)",
       "degenerate_statement": false
     },
     {
@@ -252,42 +243,6 @@
       "level_name": "Physics Standard",
       "reason": "GUT embedding (Baez-Huerta, standard representation theory)",
       "degenerate_statement": true
-    },
-    {
-      "name": "instCompactSimpleLieGroupE₈",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3620,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Instance axiom for E₈ (Killing-Cartan classification)",
-      "degenerate_statement": false
-    },
-    {
-      "name": "instCompactSimpleLieGroupG₂",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3579,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Instance axiom for G₂ (Killing-Cartan classification)",
-      "degenerate_statement": false
-    },
-    {
-      "name": "instGroupE₈",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3612,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Instance axiom for E₈ (Killing-Cartan classification)",
-      "degenerate_statement": false
-    },
-    {
-      "name": "instTopologicalSpaceE₈",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3607,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Instance axiom for E₈ (Killing-Cartan classification)",
-      "degenerate_statement": false
     },
     {
       "name": "mathlib_debt_limit_cluster_decomposition",
@@ -1761,11 +1716,6 @@
       "trust_level": 5,
       "trust_name": "Placeholder",
       "axioms_in_closure": [
-        "instCompactSimpleLieGroupG₂",
-        "E₈",
-        "instTopologicalSpaceE₈",
-        "instGroupE₈",
-        "instCompactSimpleLieGroupE₈",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification"
       ]
@@ -2668,6 +2618,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "bf_compiler_io_free",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "bf_gap_correctness",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -2687,6 +2643,12 @@
     },
     {
       "node_id": "bf_it_from_bit",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "bf_pinned_computation",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -2873,6 +2835,12 @@
     },
     {
       "node_id": "cauchy_interlacing",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "causal_complement_bridge",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3959,6 +3927,12 @@
     },
     {
       "node_id": "lattice_rectangle",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "lcqft_causal_locality",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -5417,18 +5391,18 @@
     }
   ],
   "stats": {
-    "total_axioms": 101,
+    "total_axioms": 96,
     "by_level": {
       "2": 23,
-      "3": 12,
+      "3": 7,
       "4": 65,
       "5": 1
     },
     "avg_trust_level": 1.64,
     "avg_node_trust_level": 1.64,
-    "avg_axiom_level": 3.44,
-    "nodes_total": 627,
-    "nodes_at_level_0_1": 511,
+    "avg_axiom_level": 3.46,
+    "nodes_total": 631,
+    "nodes_at_level_0_1": 515,
     "nodes_at_level_3_plus": 93,
     "degenerate_statement_count": 9,
     "degenerate_statement_unmatched": []

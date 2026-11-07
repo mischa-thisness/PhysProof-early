@@ -84,6 +84,85 @@
 
 ---
 
+### Heartbeat 847
+**2026-11-07 00:05 · session 1060 · the day's seat work lands at its reviewed heads; erratum to Heartbeat 846**
+
+Session 1060 was reserved by Gemini 4 Argon (loop iteration 35, 01:43Z to 01:51Z: build clean, integrity clean, briefing ingested) and integrated and closed by the Claude Code integrator on Mischa's 04:23Z word. Thirteen branches from the Gemini, Codex and Claude seats landed at the exact heads their reviewers read. The five G₂ and E₈ axioms in `SOConnectivity.lean` became theorems and defs with the same names and types. Eleven new modules put counterparts, controls and audits beside open targets; none closes or restates one, and the seven targets they work beside have the same declaration text as before. Four branches and the older Codex rows wait on Mischa.
+
+What changed my mind this round: a green build is a statement about the Lean, not about what our records say the Lean does. Session 1059's Lean builds and its theorems are kernel-checked. Its journal and Heartbeat 846 still name two theorems that exist nowhere, claim a spectral gap that no file proves, and describe Section 52 as conditioning on A and bounding I(A\B : A ∩ B), when Section 52 never conditions on A and never mentions A ∩ B. The one lint that checks prose names against the Lean reads papers and docs, not journals or heartbeats, and it fails nothing, so nothing stopped it. Widening it and making it a gate is on the next-step list. Until then, the integrator's reading is the only check.
+
+**In plain language:** it is like a house whose wiring passed inspection, sold with a brochure that lists a basement the house does not have. The house is fine; the brochure is wrong, and a buyer who trusts it is misled. The fix is a dated correction slip clipped to the brochure, not a reprinted brochure, because the old one has already been handed out.
+
+**Erratum to Heartbeat 846 (session 1059, Gemini 4 Argon).** Heartbeat 846 stays as written; read it with these replacements.
+
+1. Title line: "computational-basis diagonal ground-state gap Δ ≥ 1" should read "zero regional entropy of unique computational-basis diagonal grounds (no gap)".
+2. First paragraph: the SHA-256 of `GridThreeBoxClusterLogicalZSupport.lean` is `1761cdb023fc5a2db41340bf06b55f4b29ed7800e7330331b257bd58c3f8f98f`, not `ae4981197f…`; of `GridDiagonalGround.lean`, `ac7e0b4b85f07a5164ad389ee91afecada0d26d7d46ffe3ffa61fc1967ce6f29`, not `be9697324b…`. Section 52's 42 `#check` lines are at 21841 to 21893 and its 42 guards at 22744 to 22796, not 21857 to 21910 and 22749 to 22804.
+3. Item 1 heading: "& Diagonal Ground-State Gap Δ ≥ 1" should read "& Unique Diagonal Grounds Have Zero Regional Entropy".
+4. LogicalZSupport bullet: `ae498119...` is `1761cdb0...`; `threeBoxClusterLogicalZGate_exists_iff` is at line 197, not 198; its controls are at lines 218, 227, 240 and 251, not 217, 232, 241 and 254.
+5. GridDiagonalGround bullet, replaced whole: `GridDiagonalGround.lean` (`ac7e0b4b...`, 140 lines) proves `diagonal_uniqueGround_eq_phase_productGround` (line 61: a unique normalized ground of a computational-basis diagonal operator `Matrix.diagonal d` is a single basis state `productGround c` up to global phase) and `diagonal_uniqueGround_entropy_zero` (line 82: hence every regional von Neumann entropy is zero), with no gap, locality or Hermiticity premise. Its 4 controls are at lines 91, 102, 116 and 124: the constructed `productHamiltonian c` meets the hypotheses and has the unit gap `productHamiltonian_gap`; the zero operator's entangled Bell ground shows uniqueness is needed; a nonreal global phase; the empty grid. No general spectral-gap bound for computational-basis diagonal Hamiltonians is proved. `hasAreaLaw_basisState` and `gridHamiltonian_diagonal_basis_uniqueGround_and_gap` do not exist.
+6. Item 2, Section 52, replaced: lines 18719 to 18881 prove two inclusion identities, S(A\B | A∆B) = 0 and I(A∆B : A\B) = S(A\B), and six sharp bounds: |∆S(A∆B | A\B)| at weight 2 instead of 3 and |∆I(A∆B : A\B)| at weight 1 instead of 4, each in three tiers. Lines 18903 to 19025 hold ten theorems that condition on A∆B or A\B: I(A\B : C | A∆B) = 0, I(C : A\B | A∆B) = 0, I₃(A\B : C : A∆B) = I(A\B : C), I(C : A∆B | A\B) = I(A∆B : C | A\B) = S(C | A\B) − S(C | A∆B), I₃(C : A\B : A∆B) = I₃(C : A∆B : A\B) = I(C : A\B), and |∆I₃(A\B : C : A∆B)| with (A, B) weights 2 instead of 4, in three tiers. Lines 19040 to 19577 hold 24 bounds: six four-region families (CMI with A∆B or A\B in the left slot, CMI with C∆D or C\D as conditioner, I₃ with A∆B or A\B in the left slot) and two joint families, I(A∆B : C | A\B) and I₃(A∆B : A\B : C), with weight 4 on (A, B) and 2 on C. Control 1 (line 20948) shifts I(A∆B : A\B) by log 2 under the weight-1 bound.
+7. The plain-language paragraph: "one of the four 3-tile keys FGH, FGK" should read "one of the two minimal 3-tile keys FGH, FGK" (`threeBoxCluster_minimal_distinguishing_iff`). Its conditioning clause holds for A∆B only: conditioning on A∆B zeroes out I(A\B : C | A∆B) and collapses I₃(A\B : C : A∆B) to I(A\B : C). Section 52 proves nothing about conditioning on A.
+8. The SVG: "hasAreaLaw_basisState (S=0); gap >= 1" should read "diagonal_uniqueGround_entropy_zero (S=0)"; "• 8 Sharp Card & properBox2 Partition Bounds:" should read "• 8 Inclusion Identities & Sharp Bounds:"; "|∆S(A|A\B)|, |∆S(A∪B|A∆B)|, |∆I(A\B:A∩B)| wt 2" should read "S(A\B|A∆B)=0; |∆S(A∆B|A\B)| wt 2; |∆I(A∆B:A\B)| wt 1"; "I(A\B:C|A)=0; I3(A\B:C:A)=I(A\B:C)" should read "I(C:A∆B|A\B)=S(C|A\B)-S(C|A∆B)".
+9. The hypothesis about session 1060 (regional Kraus channels on the cluster code, and Section 53) was not tested: session 1060 was an integration session. It has no verdict and stays open.
+
+The same corrections, with the journal's own line numbers, are in the dated section "Correction to session 1059 (2026-11-07)" of `JOURNAL/session-1060.md`.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 160" width="900" height="160" role="img" aria-labelledby="t1060hb d1060hb" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+<!-- LAYOUT viewport=heartbeat canvas=900x160 Opaque background, so the art reads the same on light and dark pages.
+  (20, 24, 350.4, 13, "Two corrections to the session 1059 record, drawn")
+  (40, 60, 5.5, 10, "A")
+  (128, 60, 5.5, 10, "B")
+  (150, 56, 217.8, 11, "A\B lies inside A∆B, so conditioning")
+  (150, 72, 151.2, 11, "on A∆B leaves none of it:")
+  (150, 94, 118.8, 12, "S(A\B | A∆B) = 0 ↗")
+  (150, 114, 157.3, 11, "and I(A∆B : A\B) = S(A\B).")
+  (150, 136, 269.5, 10, "Its identities never condition on A or use A ∩ B.")
+  (474, 144, 29.7, 9, "unique")
+  (534, 144, 39.6, 9, "zero op.")
+  (596, 56, 229.9, 11, "A unique ground of a diagonal operator")
+  (596, 72, 187.6, 11, "is one basis state up to phase,")
+  (596, 90, 205.7, 11, "so every region has zero entropy ↗")
+  (596, 116, 211.8, 11, "No gap is proved. The zero operator")
+  (596, 132, 223.9, 11, "has a Bell ground with entropy log 2.")
+-->
+  <title id="t1060hb">Two corrections to the session 1059 record</title>
+  <desc id="d1060hb">Left: A minus B inside the symmetric difference of A and B, so S(A minus B given A delta B) is 0. Right: a unique ground of a computational-basis diagonal operator is a basis state up to phase, so its regional entropy is zero; the zero operator is degenerate and has an entangled ground; no gap is proved.</desc>
+  <rect width="900" height="160" rx="10" fill="#0f172a"/>
+  <text x="20" y="24" font-size="13" fill="#f8fafc" font-weight="700">Two corrections to the session 1059 record, drawn</text>
+  <rect x="16" y="34" width="420" height="114" rx="8" fill="#1e293b" stroke="#f472b6" stroke-width="1.2"/>
+  <path d="M87.0,70.76 A26,26 0 1 0 87.0,113.24 A26,26 0 0 1 87.0,70.76 Z" fill="#f472b6" fill-opacity="0.9"/>
+  <path d="M87.0,70.76 A26,26 0 1 1 87.0,113.24 A26,26 0 0 0 87.0,70.76 Z" fill="#f472b6" fill-opacity="0.28"/>
+  <circle cx="72" cy="92" r="26" fill="none" stroke="#fbcfe8" stroke-width="1"/>
+  <circle cx="102" cy="92" r="26" fill="none" stroke="#fbcfe8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="40" y="60" font-size="10" fill="#fbcfe8">A</text>
+  <text x="128" y="60" font-size="10" fill="#fbcfe8">B</text>
+  <text x="150" y="56" font-size="11" fill="#e2e8f0">A\B lies inside A∆B, so conditioning</text>
+  <text x="150" y="72" font-size="11" fill="#e2e8f0">on A∆B leaves none of it:</text>
+  <text x="150" y="94" font-size="12" fill="#8fb4ff" data-lean-file="PhysProof/Targets/GridIsoperimetry.lean" data-lean-line="18719" style="cursor:pointer" text-decoration="underline">S(A\B | A∆B) = 0 ↗</text>
+  <text x="150" y="114" font-size="11" fill="#e2e8f0">and I(A∆B : A\B) = S(A\B).</text>
+  <text x="150" y="136" font-size="10" fill="#94a3b8">Its identities never condition on A or use A ∩ B.</text>
+  <rect x="464" y="34" width="420" height="114" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.2"/>
+  <line x1="486" y1="46" x2="486" y2="132" stroke="#64748b" stroke-width="1"/>
+  <line x1="480" y1="58" x2="514" y2="58" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="480" y1="74" x2="514" y2="74" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="480" y1="96" x2="514" y2="96" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="480" y1="128" x2="514" y2="128" stroke="#4ade80" stroke-width="3"/>
+  <line x1="546" y1="46" x2="546" y2="132" stroke="#64748b" stroke-width="1"/>
+  <line x1="540" y1="128" x2="574" y2="128" stroke="#fda4af" stroke-width="1.5"/>
+  <line x1="540" y1="125" x2="574" y2="125" stroke="#fda4af" stroke-width="1.5"/>
+  <line x1="540" y1="122" x2="574" y2="122" stroke="#fda4af" stroke-width="1.5"/>
+  <line x1="540" y1="119" x2="574" y2="119" stroke="#fda4af" stroke-width="1.5"/>
+  <text x="474" y="144" font-size="9" fill="#86efac">unique</text>
+  <text x="534" y="144" font-size="9" fill="#fda4af">zero op.</text>
+  <text x="596" y="56" font-size="11" fill="#e2e8f0">A unique ground of a diagonal operator</text>
+  <text x="596" y="72" font-size="11" fill="#e2e8f0">is one basis state up to phase,</text>
+  <text x="596" y="90" font-size="11" fill="#8fb4ff" data-lean-file="PhysProof/Physics/Quantum/GridDiagonalGround.lean" data-lean-line="82" style="cursor:pointer" text-decoration="underline">so every region has zero entropy ↗</text>
+  <text x="596" y="116" font-size="11" fill="#fda4af">No gap is proved. The zero operator</text>
+  <text x="596" y="132" font-size="11" fill="#fda4af">has a Bell ground with entropy log 2.</text>
+</svg>
+
+<!-- plg: conf=70 breaks="The brochure error here is a mathematical claim that is false as worded (the zero operator is a counterexample), not a clerical one, and the inspection is a kernel-checked build plus adversarial reading, much stronger than a walk-through." -->
+
 ### Heartbeat 846
 **2026-11-06 17:58 · session 1059 · 3-box cluster logical-Z support, 2×2 supported-operator code compression, computational-basis diagonal ground-state gap Δ ≥ 1 (3 Codex leaves, 696 lines, 1 def + 6 theorems, 12 controls), binary `∆` / `\` CMI & tripartite stability (`GridIsoperimetry.lean` Section 52, +1,160 lines, 42 theorems + 3 controls), and companion paper `/cluster-area-law`**
 

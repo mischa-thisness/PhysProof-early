@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "s1060-followup-s1059-capsule-amendment",
+  "kind": "followup",
+  "author": "Claude Code integrator (Opus 5.5)",
+  "session_id": "1060",
+  "investigation_id": "s1059-cluster-logical-z-support-and-symmdiff-sdiff-cmi",
+  "subject": {
+    "kind": "investigation",
+    "id": "s1059-cluster-logical-z-support-and-symmdiff-sdiff-cmi"
+  },
+  "status": "revised",
+  "summary": "Dated amendment (2026-11-07) to the session 1059 capsule JOURNAL/continuity/session-1059-cluster-logical-z-operator-access-diagonal-ground-and-symmdiff-sdiff-cmi.json (author Gemini 4 Argon), which stays as written. Line 14 (title): 'computational-basis diagonal ground-state gap (Delta >= 1)' should read 'computational-basis diagonal unique-ground zero entropy (no gap)'. Line 15 (outcome): the SHA-256 of PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean is 1761cdb023fc5a2db41340bf06b55f4b29ed7800e7330331b257bd58c3f8f98f, not ae4981197f...; of PhysProof/Physics/Quantum/GridDiagonalGround.lean, ac7e0b4b85f07a5164ad389ee91afecada0d26d7d46ffe3ffa61fc1967ce6f29, not be9697324b.... Line 17: the three root imports are at PhysProof.lean lines 394, 469 and 470 at ef1273f89, not 468-470. Line 18: the 42 Section 52 assert_pure_kernel guards are at lines 22744-22796, not 22749-22804. Line 20: JOURNAL/session-1059.mobile.svg has SHA-256 005902d2e782ed4dfdbc812225c201a5dd068b197e8b5ea966e0b508fedc3806 (the record has ...b568fedc...). Line 34 (evidence label) should read 'Unique ground of a computational-basis diagonal operator is a phase times a basis state, hence zero regional entropy (no gap premise)'. GridDiagonalGround.lean exports diagonal_uniqueGround_eq_phase_productGround (line 61) and diagonal_uniqueGround_entropy_zero (line 82); hasAreaLaw_basisState and gridHamiltonian_diagonal_basis_uniqueGround_and_gap do not exist, and no general spectral-gap bound for computational-basis diagonal Hamiltonians is proved (zeroHamiltonian_gap_control, GridProductGround.lean:259, refutes the universal wording). The Claude worker of claude-s1059-record-corrections-2026-11-07 (request 5) found lines 14, 15 and 34; the integration review found lines 17, 18 and 20; the integrator re-checked each in the tree at the integration tip. The full correction is the dated section of JOURNAL/session-1060.md.",
+  "evidence": [
+    {
+      "label": "Session 1060 journal, section 'Correction to session 1059 (2026-11-07)'",
+      "path": "JOURNAL/session-1060.md"
+    },
+    {
+      "label": "The two theorems GridDiagonalGround actually exports, and its no-gap docstring",
+      "path": "PhysProof/Physics/Quantum/GridDiagonalGround.lean"
+    },
+    {
+      "label": "Record-corrections worker README (provenance of each wrong statement)",
+      "path": "META/claude-s1059-record-corrections-2026-11-07/README.md"
+    }
+  ],
+  "recorded_at": "2026-11-07T07:05:13.202021Z"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-06T18:08:50.840201",
+  "generated": "2026-11-07T00:05:56.390736",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -7501,6 +7501,14 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"6\" y=\"22\" width=\"20\" height=\"14\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <rect x=\"6\" y=\"44\" width=\"20\" height=\"14\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <circle cx=\"12\" cy=\"29\" r=\"1.8\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <circle cx=\"18\" cy=\"29\" r=\"1.8\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <circle cx=\"14\" cy=\"51\" r=\"1.8\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"30\" y1=\"40\" x2=\"42\" y2=\"40\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <polyline points=\"38,36 42,40 38,44\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <rect x=\"46\" y=\"34\" width=\"28\" height=\"12\" stroke=\"var(--text2)\"/>\n  <line x1=\"53\" y1=\"34\" x2=\"53\" y2=\"46\" stroke=\"var(--text2)\"/>\n  <line x1=\"60\" y1=\"34\" x2=\"60\" y2=\"46\" stroke=\"var(--text2)\"/>\n  <line x1=\"67\" y1=\"34\" x2=\"67\" y2=\"46\" stroke=\"var(--text2)\"/>\n  <polygon points=\"46.5,26 52.5,26 49.5,31\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n</svg>"
       }
     },
+    "PhysProof/Foundations/ItFromBit/CompilerIOFree.lean": {
+      "plain": {
+        "text": "A translator turns instructions for a simple counting machine into a tiny tape language. This file checks one fact about the translator's output: it never contains the two words of the tape language that read a letter in or write a letter out. So a translated program, run on anything, ends with an empty printout or never ends. To get a printed answer you must add your own reading and writing steps around it, and the file shows that two such steps are already enough to copy any input letter straight to the output.",
+        "confidence": 80,
+        "breaks": "The picture hides that \"never ends\" means \"does not halt within the given fuel\", and that the copying trick only works because the input is allowed to depend on the answer.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"24\" y=\"26\" width=\"32\" height=\"28\" rx=\"3\" stroke=\"var(--text2)\"/>\n  <line x1=\"6\" y1=\"40\" x2=\"22\" y2=\"40\" stroke=\"var(--red)\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"58\" y1=\"40\" x2=\"74\" y2=\"40\" stroke=\"var(--red)\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"10\" y1=\"34\" x2=\"18\" y2=\"46\" stroke=\"var(--red)\"/>\n  <line x1=\"62\" y1=\"34\" x2=\"70\" y2=\"46\" stroke=\"var(--red)\"/>\n  <line x1=\"30\" y1=\"34\" x2=\"50\" y2=\"34\" stroke=\"var(--text2)\"/>\n  <line x1=\"30\" y1=\"40\" x2=\"50\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"30\" y1=\"46\" x2=\"44\" y2=\"46\" stroke=\"var(--text2)\"/>\n</svg>"
+      }
+    },
     "PhysProof/Foundations/ItFromBit/GapCorrectness.lean": {
       "references": [
         {
@@ -7917,6 +7925,14 @@
         "confidence": 72,
         "breaks": "the equivalence is airtight only for this finite, decidable case; the general infinite-lattice version is provably undecidable (Cubitt\u2013Perez-Garcia\u2013Wolf 2015) \u2014 there the vending-machine bulb cannot exist, so the analogy must not be read as \"every physical question is computable.\"",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"8\" y=\"14\" width=\"26\" height=\"52\" rx=\"3\" stroke=\"var(--text2)\"/>\n  <circle cx=\"21\" cy=\"26\" r=\"5\" stroke=\"var(--green)\"/>\n  <line x1=\"14\" y1=\"40\" x2=\"28\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"14\" y1=\"48\" x2=\"28\" y2=\"48\" stroke=\"var(--text2)\"/>\n  <line x1=\"14\" y1=\"56\" x2=\"28\" y2=\"56\" stroke=\"var(--text2)\"/>\n  <path d=\"M38 40 h10\" stroke=\"var(--text2)\"/>\n  <path d=\"M45 36 l4 4 l-4 4\" stroke=\"var(--text2)\"/>\n  <circle cx=\"62\" cy=\"40\" r=\"10\" stroke=\"var(--green)\"/>\n  <path d=\"M62 33 v9 M62 46 v1\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/ItFromBit/PinnedComputation.lean": {
+      "plain": {
+        "text": "Picture a vending machine that must print the right ticket for each customer. If each customer may hand the machine any slip of paper they like, a machine that just copies the slip onto the ticket always \"gets it right\", which proves nothing. This file insists instead that every customer's slip is written by a fixed clerk who never looks at the answer. Under that rule some ticket-printing jobs can be done (the gap detector already does one), and a counting argument shows that some jobs can never be done by any single machine, because there are only countably many machines.",
+        "confidence": 78,
+        "breaks": "The counting argument says some job is impossible but cannot name a sensible one; the job it produces is generally not something anyone could write down as a recipe.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"8\" y=\"30\" width=\"16\" height=\"20\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <line x1=\"24\" y1=\"40\" x2=\"34\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <rect x=\"34\" y=\"26\" width=\"22\" height=\"28\" rx=\"3\" stroke=\"var(--text2)\"/>\n  <line x1=\"56\" y1=\"40\" x2=\"66\" y2=\"40\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <rect x=\"66\" y=\"34\" width=\"8\" height=\"12\" stroke=\"var(--green)\"/>\n  <path d=\"M16 30 C 16 14, 64 14, 70 34\" stroke=\"var(--red)\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"36\" y1=\"12\" x2=\"46\" y2=\"22\" stroke=\"var(--red)\"/>\n  <line x1=\"46\" y1=\"12\" x2=\"36\" y2=\"22\" stroke=\"var(--red)\"/>\n</svg>"
       }
     },
     "PhysProof/Foundations/ItFromBit/RegisterMachine.lean": {
@@ -8790,7 +8806,7 @@
           "urls": []
         }
       ],
-      "narrative": "This file formalizes the metatheory of Lean 4's own type system and uses it to construct\na self-referential loop: the proof assistant that verifies PhysProof can itself be\nsimulated by BF (Brainfuck), the minimal Turing-complete language formalized elsewhere in\nthe library. Following Carneiro's Lean4Lean project (arXiv:2403.14064), the file\naxiomatizes four key metatheorems -- closedness, weakening, type uniqueness, and\ntypechecker soundness -- referencing their proofs in the verified Lean4Lean codebase\nrather than reproducing the 3000+ line development. It then builds a concrete Goedel\nencoding of VExpr (the library's virtual expression type) via Cantor pairing, giving\nevery term in Lean's type theory a unique natural number representation, following the\nencoding tradition originating in Church (1936). The empirical anchor is PhysProof's own\nbuild pipeline: the lean4checker tool that runs during `make envcheck` IS Lean4Lean's\nexecutable frontend, so the axiomatized soundness theorem directly describes the tool\nthat validates every .olean file in the project. Formalization status, honestly: the two\nsimulability theorems (`typeCheck_rm_simulable` and `verified_typeCheck_bf_simulable`) are\nproved only in a weak sense -- they witness that SOME register machine or BF program halts\non all inputs, not that it computes the same result as `typeCheck` (their names overstate\ntheir types; both docstrings carry an explicit naming caveat since session 647) -- and the\nflagship `self_verification_chain` carries the file's one real proof-term sorry, reopened\nin session 647: its previous conclusion was the bare halting existential (already carried\nby the empty-program witness, with two of its three link hypotheses unused), so it\nverified nothing about the chain; it now states the strong claim that a single BF program\noutputs the typechecker's verdict byte. Closing it for real requires restricting VEnv to\nfinite environments and composing RM simulation correctness with the\nBF-simulates-register-machine theorem from TuringComplete.lean -- documented future\narchitectural work.",
+      "narrative": "This file formalizes the metatheory of Lean 4's own type system and uses it to construct\na self-referential loop: the proof assistant that verifies PhysProof can itself be\nsimulated by BF (Brainfuck), the minimal Turing-complete language formalized elsewhere in\nthe library. Following Carneiro's Lean4Lean project (arXiv:2403.14064), the file\naxiomatizes four key metatheorems -- closedness, weakening, type uniqueness, and\ntypechecker soundness -- referencing their proofs in the verified Lean4Lean codebase\nrather than reproducing the 3000+ line development. It then builds a concrete Goedel\nencoding of VExpr (the library's virtual expression type) via Cantor pairing, giving\nevery term in Lean's type theory a unique natural number representation, following the\nencoding tradition originating in Church (1936). The empirical anchor is PhysProof's own\nbuild pipeline: the lean4checker tool that runs during `make envcheck` IS Lean4Lean's\nexecutable frontend, so the axiomatized soundness theorem directly describes the tool\nthat validates every .olean file in the project. Formalization status, honestly: the two\nsimulability theorems (`typeCheck_rm_simulable` and `verified_typeCheck_bf_simulable`) are\nproved only in a weak sense -- they witness that SOME register machine or BF program halts\non all inputs, not that it computes the same result as `typeCheck` (their names overstate\ntheir types; both docstrings carry an explicit naming caveat since session 647) -- and the\nflagship `self_verification_chain` carries the file's one real proof-term sorry, reopened\nin session 647: its previous conclusion was the bare halting existential (already carried\nby the empty-program witness, with two of its three link hypotheses unused), so it\nverified nothing about the chain; it now states the strong claim that a single BF program\noutputs the typechecker's verdict byte. That conclusion is itself degenerate (the echo\nprogram `,.` proves it with no link hypotheses: `self_verification_chain_conclusion_degenerate`),\nso closing the sorry as typed would verify nothing. Any honest version needs a countable\nenvironment type, an input encoding fixed independently of the checker, a real checker,\nand a BF simulation theorem with input and output; the in-tree RM-to-BF compiler emits no\nI/O (`compile_never_emits_a_byte`, CompilerIOFree.lean), so composing it with\nTuringComplete.lean does not suffice alone. Whether to restate the theorem is the owner's\ndecision (DIRECTIVES s837).",
       "plain": {
         "text": "Imagine a strict **inspector** who stamps each document in a building as valid, then asks whether that very stamping job could be written out as a simple step-by-step recipe a tiny toy machine could follow \u2014 so the building's own records would end up describing the inspector who approved them. This file writes down the rules the inspector obeys (borrowing their proofs from a trusted source) and gives every document a unique ID number, but the closing claim that the toy machine reproduces the inspector's **exact** verdict is honestly left unfinished \u2014 the dashed loop that never quite snaps shut.",
         "confidence": 67,
@@ -14524,6 +14540,43 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"40\" y1=\"14\" x2=\"40\" y2=\"44\" stroke=\"var(--text2)\"/>\n  <path d=\"M 20,29 Q 40,9 60,29\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <polyline points=\"23.5,26 20,29.2 16.5,26.5\" stroke=\"var(--green)\"/>\n  <polyline points=\"56.5,26 60,29.2 63.5,26.5\" stroke=\"var(--green)\"/>\n  <circle cx=\"20\" cy=\"33\" r=\"3.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"60\" cy=\"33\" r=\"3.4\" stroke=\"var(--green)\"/>\n  <polyline points=\"24,33 31,33 28.5,30.5 31,33 28.5,35.5\" stroke=\"var(--green)\"/>\n  <polyline points=\"56,33 49,33 51.5,30.5 49,33 51.5,35.5\" stroke=\"var(--green)\"/>\n  <line x1=\"22\" y1=\"54\" x2=\"58\" y2=\"54\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <polygon points=\"40,54 36,62 44,62\" stroke=\"var(--amber)\"/>\n  <line x1=\"22\" y1=\"54\" x2=\"22\" y2=\"59\" stroke=\"var(--amber)\"/>\n  <line x1=\"18\" y1=\"59\" x2=\"26\" y2=\"59\" stroke=\"var(--amber)\"/>\n  <line x1=\"58\" y1=\"54\" x2=\"58\" y2=\"59\" stroke=\"var(--amber)\"/>\n  <line x1=\"54\" y1=\"59\" x2=\"62\" y2=\"59\" stroke=\"var(--amber)\"/>\n</svg>"
       }
     },
+    "PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Haag, R., \"Local Quantum Physics: Fields, Particles, Algebras\", 2nd ed. (Springer, 1996)",
+          "url": "https://doi.org/10.1007/978-3-642-61458-3",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Ch. III.1 \u2014 the causal complement O' and the locality axiom keyed on it",
+          "urls": [
+            "https://doi.org/10.1007/978-3-642-61458-3"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Brunetti, R., Fredenhagen, K. & Verch, R., \"The generally covariant locality principle\", CMP 237 (2003) 31-68",
+          "url": null,
+          "doi": "10.1007/s00220-003-0815-7",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Def 2.1 \u2014 spacelike separation of subregions, the order-theoretic form",
+          "urls": []
+        }
+      ],
+      "narrative": "The tree had grown two words for the same physical idea. HaagKastler.lean (the session-era\nAQFT layer) defines the causal complement of a region metrically: a point lies in `O'` when\nits Lorentz interval to every point of `O` is strictly positive, i.e. spacelike in the\nmostly-plus signature `(-,+,+,+)` that `lorentzInner` uses. The causal layer of sessions\n792-799 (CausalStructure, MinkowskiCausal, CausalMixin) defines spacelike separation\norder-theoretically: neither point is in the other's closed causal future, where the\ncausal future is `MinkowskiPrecedes` (time-ordered and non-positive interval).\n\nThe bridge is the observation that these agree pointwise. If the interval is positive,\nneither ordering can satisfy the non-positivity clause of `MinkowskiPrecedes`. If the\ninterval is non-positive, then whichever of the two points has the smaller time coordinate\nprecedes the other, so the pair is not spacelike. Totality of the order on the time\ncoordinate (`le_total`) is the whole argument. The region form follows by symmetry of\nthe interval (`lorentzInner_sub_self_comm`) and of spacelike separation.\n\nThe two controls state the edges of the bridge. A timelike pair of points is disjoint as\nsets, which is all the old `LCQFT.SpacelikeSeparated` (range disjointness) checks, yet it\nis not in the causal complement; so the bridged relation is not disjointness under another\nname. A lightlike pair is on neither side: the strict `> 0` of `causalComplement` and the\nclosed `\u2264 0` of `MinkowskiPrecedes` put the light cone on the same side. The adversarial\nreview's sign mutant (`\u2265 0` in place of `> 0`) breaks the iff on exactly that pair; it is\nkept as a probe receipt in META, not in the library.",
+      "plain": {
+        "text": "Physicists say two regions are \"spacelike separated\" when no signal, even one travelling\nat light speed, can get from any point of one to any point of the other. The project had\nwritten that sentence twice, in two different notations, in two different parts of the\ncode. One version measures distances with the spacetime ruler and asks for a positive\nanswer. The other version asks whether either point can reach the other. This file\nproves the two versions say exactly the same thing, so a statement written in one notation\ncan be read in the other without loss. It also checks two borderline cases: two events\nat the same place one second apart (clearly not separated, even though they are different\npoints) and two events joined by a light ray (also not separated, in both notations).\n\nLCQFT layer's abstract spacetimes carry no ruler, so there the order-theoretic version is\nthe only one available. The light-ray boundary case is a convention (closed light cone),\nand the review's sign mutant shows the equivalence depends on it.",
+        "confidence": 90,
+        "breaks": "\"Exactly the same thing\" holds for the flat Minkowski space of this file only; the",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"10\" y1=\"70\" x2=\"40\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"70\" y1=\"70\" x2=\"40\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"10\" y1=\"10\" x2=\"40\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"70\" y1=\"10\" x2=\"40\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"40\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"72\" cy=\"40\" r=\"3\" stroke=\"var(--green)\"/>\n  <circle cx=\"8\" cy=\"40\" r=\"3\" stroke=\"var(--green)\"/>\n  <circle cx=\"40\" cy=\"14\" r=\"3\" fill=\"var(--red)\" stroke=\"var(--red)\"/>\n  <circle cx=\"58\" cy=\"22\" r=\"3\" stroke=\"var(--red)\"/>\n  <path d=\"M44 40 h24\" stroke=\"var(--green)\" stroke-dasharray=\"2 3\"/>\n</svg>"
+      }
+    },
     "PhysProof/Physics/QFT/Axioms/CausalMixin.lean": {
       "references": [
         {
@@ -14794,6 +14847,43 @@
         "confidence": 72,
         "breaks": "The plot-of-land image keeps the functorial carry-over but drops the Lorentzian causal structure (spacelike separation, Cauchy surfaces) the file only stubs with placeholder predicates \u2014 the causal half now lives opt-in in CausalMixin.lean, not here \u2014 and the rulebooks carry no algebra multiplication yet, so Einstein-causality is a placeholder rather than real commutativity.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <polygon points=\"9,11 23,9 25,22 11,24\" stroke=\"var(--text2)\"/>\n  <polygon points=\"7,42 31,40 33,61 9,64\" stroke=\"var(--text2)\"/>\n  <polygon points=\"12,46 22,45 23,55 13,56\" stroke=\"var(--text2)\"/>\n  <line x1=\"16\" y1=\"26\" x2=\"16\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <polyline points=\"13,35 16,39 19,35\" stroke=\"var(--text2)\"/>\n  <circle cx=\"61\" cy=\"16\" r=\"6\" stroke=\"var(--text2)\"/>\n  <circle cx=\"61\" cy=\"51\" r=\"7\" stroke=\"var(--text2)\"/>\n  <line x1=\"27\" y1=\"16\" x2=\"54\" y2=\"16\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"34\" y1=\"51\" x2=\"53\" y2=\"51\" stroke=\"var(--green)\" stroke-width=\"2.2\"/>\n  <line x1=\"61\" y1=\"23\" x2=\"61\" y2=\"43\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <polyline points=\"58,40 61,44 64,40\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <rect x=\"44\" y=\"66\" width=\"13\" height=\"11\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"44\" y1=\"71.5\" x2=\"57\" y2=\"71.5\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2\"/>\n  <line x1=\"50.5\" y1=\"66\" x2=\"50.5\" y2=\"77\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2\"/>\n  <path d=\"M58 68 Q66 62 61 58\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Brunetti, R., Fredenhagen, K. & Verch, R., \"The generally covariant locality principle\", CMP 237 (2003) 31-68",
+          "url": null,
+          "doi": "10.1007/s00220-003-0815-7",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Def 2.1 spacelike separation, Axiom 3 Einstein causality, Axiom 4 time-slice (kept out here), and the recovery of the Haag-Kastler net; numbering as cited in LCQFT.lean, not re-verified against the paper here",
+          "urls": []
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Haag, R., \"Local Quantum Physics: Fields, Particles, Algebras\", 2nd ed. (Springer, 1996)",
+          "url": "https://doi.org/10.1007/978-3-642-61458-3",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Ch. III.1 \u2014 isotony, locality and covariance of the net",
+          "urls": [
+            "https://doi.org/10.1007/978-3-642-61458-3"
+          ]
+        }
+      ],
+      "narrative": "Three defects kept `haagKastler_is_lcqft_on_minkowski_unconditional` from saying anything.\nIts algebras carry no multiplication, so the Einstein-causality field of\n`LocCovQFTTheory` is the placeholder `push f\u2081 a\u2081 = push f\u2081 a\u2081`. Its notion of spacelike\nseparation is range disjointness, which a timelike pair of points satisfies. And its\ntime-slice field, keyed on an `IsCauchyMorphism` that reduces under the skeleton's\nplaceholders to \"the image is nonempty\", forces every nonempty region's algebra to exhaust\nthe global algebra (audit U46-009), so every model is a constant net. The s920 sketch (B)\ntried to repair the second defect with a universally bound `[CausalOrderOn N]`; one\nskeptic fired that binder at the discrete order and recovered range disjointness, the\nother used the degenerate time-slice to prove every model commutative.\n\nThis module answers all three. The causal order becomes data of the spacetime object\n(`CausalGlobHyp`), so a different order is a different object with a different algebra\nand no binder can be fired at a degenerate order. Morphisms (`CausalEmbedding`) preserve\nand reflect the order, which is what makes them carry spacelike pairs to spacelike pairs.\nThe algebras are monoids and the pushes are monoid homomorphisms, so causality can say\n`Commute`. And the structure has no time-slice field: Brunetti, Fredenhagen and Verch treat\ncausality and time-slice as separate properties of the functor, and Haag-Kastler recovery\nneeds only isotony and causality. The omission carries a cost the file states: the model\nbelow violates every time-slice axiom that applies to a proper region (one whose Cauchy\npredicate accepts the embedding of some region other than all of Minkowski space), a\ncorrectly keyed one included, so the class it shows non-degenerate is the class without\ntime-slice.\n\nThe wall itself is then short. Isotony and covariance are functoriality applied to region\ninclusions and causal symmetries; locality is the causality field applied to two region\nembeddings, whose images are the regions themselves. That is what BFV mean by recovering\nthe Haag-Kastler net from a locally covariant theory: the content sits in the class, not in\na deep proof. So the module's weight is on showing the class is not degenerate. The model\nis the spacelike trace monoid: the free monoid on spacetime points, modulo commutation of\nspacelike-separated generators (a Cartier-Foata partially commutative monoid). In it the\ngenerators of two timelike-related points do not commute, so the global Minkowski algebra is\nnon-commutative and the old range-keyed causality field is false. In it a region's algebra\nexhausts the global one only when the region is all of Minkowski space, so the model avoids\nthe U46-009 constant-net collapse but also violates every time-slice axiom that applies to\na proper region (call such an axiom contentful), including one keyed on the causally convex\nslab around `t = 0`; whether a class with a contentful time-slice axiom has a\nnon-commutative model is open. A mutant, the\nfree-monoid functor with every field except causality, fails the locality conclusion.",
+      "plain": {
+        "text": "A local quantum field theory assigns to each region of spacetime a collection of\nmeasurements that can be made there, and the central physical rule is that measurements in\ntwo regions that cannot signal each other do not disturb each other: done in either order,\nthey give the same result. The project's general framework had a slot for that rule but\nfilled it with a statement that says nothing, because its measurements could not be\ncombined at all. This file builds a version of the framework in which measurements can be\ncombined one after another, writes the rule properly, and proves that the textbook rule for\nflat spacetime follows from it. To check the framework is not secretly empty or trivial, it\nexhibits a toy theory in which measurements at the same place at two different times do\nNOT commute, while measurements at spacelike separation do; and a broken toy theory without\nthe rule, in which the textbook rule fails.\n\nprobabilities, no states, no dynamics. The toy theory is a combinatorial word model, not a\nphysical field. \"Proves the textbook rule follows\" is a projection of the framework's own\naxiom, and the regions keep the causal order of the ambient spacetime, which matches a\nregion's own order for causally convex regions (convexity is sufficient, not necessary).",
+        "confidence": 82,
+        "breaks": "\"Measurements\" here are elements of a monoid, not operators on a Hilbert space: no",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"6\" y1=\"60\" x2=\"26\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"46\" y1=\"60\" x2=\"26\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"6\" y1=\"20\" x2=\"26\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <line x1=\"46\" y1=\"20\" x2=\"26\" y2=\"40\" stroke=\"var(--text2)\"/>\n  <circle cx=\"26\" cy=\"40\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"64\" cy=\"40\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <path d=\"M30 37 q17 -10 31 0\" stroke=\"var(--green)\"/>\n  <path d=\"M61 43 q-17 10 -31 0\" stroke=\"var(--green)\"/>\n  <circle cx=\"26\" cy=\"14\" r=\"3\" fill=\"var(--red)\" stroke=\"var(--red)\"/>\n  <path d=\"M23 18 v18\" stroke=\"var(--red)\" stroke-dasharray=\"2 3\"/>\n</svg>"
       }
     },
     "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean": {
@@ -25518,13 +25608,13 @@
     }
   },
   "stats": {
-    "files_with_references": 310,
-    "files_with_narratives": 398,
-    "files_with_plain": 552,
-    "total_entries": 1454,
+    "files_with_references": 312,
+    "files_with_narratives": 400,
+    "files_with_plain": 556,
+    "total_entries": 1458,
     "by_type": {
-      "PAPER": 1234,
-      "TEXTBOOK": 210,
+      "PAPER": 1236,
+      "TEXTBOOK": 212,
       "EXPERIMENT": 3,
       "OPEN": 7
     }

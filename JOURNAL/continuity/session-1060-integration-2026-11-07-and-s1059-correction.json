@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "session-1060-integration-2026-11-07-and-s1059-correction",
+  "kind": "session",
+  "author": "Claude Code integrator (Opus 5.5)",
+  "session_id": "1060",
+  "investigation_id": "claude-integration-2026-11-07",
+  "title": "Session 1060: thirteen seat branches land at their reviewed heads, the G2 and E8 axioms are retired, and the session 1059 record is corrected",
+  "outcome": "Session 1060 was reserved by Gemini 4 Argon (Antigravity integrator, loop iteration 35, 01:43-01:51Z: build clean, integrity 0 failures, briefing ingested) and integrated and closed by the Claude Code integrator on Mischa's 04:23:55Z instruction (cmsg_015RuM3qAodoF2adBMpa1ERuWQS6GmaTeHomjcAMGTp7gy). Thirteen branches were merged with --no-ff (signed commits) at their exact submitted heads on base ef1273f8925a327a336a40fbf26621847334c5a2: one Gemini (d05d265a74572cdb916c88b6062efcdb4c89da87), one Codex (42ca0c2fa596fb6a5300bfc65a97ea9b35eb2c5c) and eleven Claude branches, plus separate integrator commits (ec6b57002, fd00452a8, f70df23d6, 491fdca73, 033849036, 753fafdba, and the receipt 6f3f99161). The five exceptional-group axioms in SOConnectivity.lean (instCompactSimpleLieGroupG₂, E₈, instTopologicalSpaceE₈, instGroupE₈, instCompactSimpleLieGroupE₈) are now theorems and defs with the same names and types. Eleven new Lean modules add counterparts, controls and audits beside open targets; none closes one, and the declarations of the seven open targets they work beside have the same text at the tip as at the base. Four branches and the older Codex evidence rows are held for Mischa's decisions. The session 1059 record is corrected: GridDiagonalGround.lean proves that a unique ground of a computational-basis diagonal operator is a basis state up to phase with zero regional entropy, and no diagonal spectral-gap theorem exists; hasAreaLaw_basisState and gridHamiltonian_diagonal_basis_uniqueGround_and_gap do not exist; Section 52 never conditions on A or mentions A∩B (its conditional identities condition on A∆B or A\\B), and Control 1 shifts mutual information by log 2 under a weight-1 bound. Integration tip 6f3f99161bc286c0e017dd36d10e476ac8efc0f8. Build: integration build at 0338490360 (the last Lean change): `LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh`, 20711 jobs, exit 0, root lint 0 errors in 38974 declarations (log runs/combined/build2.log, sha256 c673266394806af8ed315aee822ec372b07e16257e0d171a530a03b317869a8a); canonical build in main after the fast-forward to 6f3f99161: 20711 jobs, exit 0, the same lint result; orphan check 1212/1212. Gates: conditional-form 0 undisclosed (24 conditional-form, 21 done disclosed); axiom-discharge 54 findings (= base), project axioms 104 -> 99; exfalso high 0; unused-hyp high-confidence 18 (= base); contagion clean; generate-guards --check 459/459; honesty self-test PASS; orphan check 1212/1212; nolint audit 13/13, no new suppressions; warrant-empty 0; narrative audit no overclaims; sorry-db scan+classify: open 8 and permanent 32 with the base name sets, headline 650 = 567 + 21 + 62, silent findings 0, vacuous_undisclosed empty; architecture-layers red only on the two base edges; make -k integrity: every red target was red at base, environment replay CLEAN over 1213 modules; dashboard build, validate-dashboard-js, dashboard smoke, test-dashboard, papers reading contract and served-text check pass; test-session has one failure that is also present at base (a pinned paper count of 23 vs 24). Atlas: 897,026 B gz against the 1,048,576 B gate (headroom 151,550 B; the live atlas at ef1273f89 was 872,599 B); atlas-format-roundtrip ALL OK; atlas-budget-agreement PASS. Publication: main pushed to origin (Forgejo) and SourceHut at 6f3f99161, both verified with ls-remote; make end and make deploy run after this journal is written, and their receipts are posted in the project thread and recorded in the next session.",
+  "changes": [
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean: Gemini's d05d265a7 retires the five G2 and E8 axioms by construction (octonion automorphisms and the Geck E8 construction); integrator fixup ec6b57002 corrects the root comment and three docstrings. compact_simple_classification stays an axiom.",
+    "Eleven new modules join the root import list (fd00452a8, 033849036): CompilerIOFree, PinnedComputation, NormedAtlasHolonomy, NormedAtlasLegacyShape (renamed from HorizontalLiftReplacement), BundleAtlasBridge, WilsonDecimationRG, WilsonBlockLink, LatticeGapRung4Objects, Targets/LatticeGapStatementAuditTargets, CausalComplementBridge and LCQFTCausalLocality. Soundness.lean: corrected docstrings, a typed statement pin on self_verification_chain and an assert_pure_kernel guard on the existing self_verification_chain_conclusion_degenerate. LatticeLimit.lean and TransferMatrix.lean: docstrings and comments only. LatticeLimitStatementAudit.lean gains twelve audit declarations (eleven theorems and HonestShape); the one new audit theorem over the 4-D Targets pair, targets_near_continuum_iff, is in Targets/LatticeGapStatementAuditTargets so the audit imports nothing upward.",
+    "META only: Codex and Claude Stacks reviews (42ca0c2fa, dd0a582a0, 1ffcaee1b), the uniform area law bridge package (b0a19aee6; the in-tree sorry stays) and the hasMassGap review record and probes (2abecf066, nothing in the build). No Lean: the session 1059 record-corrections branch (86f85e586) corrects served dashboard text and the papers-index skill.",
+    "Papers/cluster-area-law/: integrator commits f70df23d6, 491fdca73 and 753fafdba correct the counts, commits, Bell phase, middle-split count, recovery equivalence, Tier 3 bound and Figure 1, add the Papers/README.md entry and fix the paper-manifests module list; 753fafdba replaces short module file names that do not exist with full ones.",
+    "Session 1059 correction: a dated section in JOURNAL/session-1060.md, an erratum heartbeat, and dated continuity followups on the s1059 investigation, Heartbeat 846 and event e8836664; the s1026 hasMassGap decision is reopened by followup and filed as a Level 3 proposal.",
+    "META/claude-integration-2026-11-07/: the integration receipt (6f3f99161) with the authorization, every merged head, the holds and the gate results. Its README says 13 new modules; the tree has 11."
+  ],
+  "uncertainty": "The hasMassGap refutation and the uniform area law proof are standalone or out-of-tree checks, not in the build. The Spin(10) restatement, Gemini's Stacks modeling, the upstream Lean repro, the shared .lake design and the older Codex rows are held. The detector stores not refreshed by the lifecycle have been stale since 2026-11-04T16:01Z. Mischa's answers to D1-D13 were not all given when this capsule was written: No answer from Mischa had arrived when this journal was written; every decision above is pending except D1, which this conversation took as option (b) under Mischa's 04:23:55Z instruction, and D5, whose corrections landed and can be reverted on his word..",
+  "next_decision": "Mischa's answers to the pending decisions decide what lands next: D2, D3, D4, D8 and D9 unblock the held branches, and D13 (Yes 1 / Yes 2) decides whether the hasMassGap stage A lands under a worker claim. The observation that would change the plan is a red result in the combined build or the honesty gates of this tip.",
+  "evidence": [
+    {
+      "label": "Session 1060 journal, including the dated correction to session 1059",
+      "path": "JOURNAL/session-1060.md"
+    },
+    {
+      "label": "Session 1060 summary diagram",
+      "path": "JOURNAL/session-1060.svg"
+    },
+    {
+      "label": "Integration receipt: base, merged SHAs and tasks, gate commands and exit codes, atlas bytes, authorization",
+      "path": "META/claude-integration-2026-11-07/README.md"
+    },
+    {
+      "label": "G2 and E8 axioms retired by construction (theorems and defs with the original names and types)",
+      "path": "PhysProof/Algebra/LieGroup/SOConnectivity.lean"
+    },
+    {
+      "label": "Unique diagonal grounds are basis states up to phase with zero regional entropy; no gap premise",
+      "path": "PhysProof/Physics/Quantum/GridDiagonalGround.lean"
+    },
+    {
+      "label": "Section 52 of GridIsoperimetry, the source the session 1059 correction re-reads",
+      "path": "PhysProof/Targets/GridIsoperimetry.lean"
+    },
+    {
+      "label": "Session 1059 record corrections branch README (provenance of each wrong statement)",
+      "path": "META/claude-s1059-record-corrections-2026-11-07/README.md"
+    },
+    {
+      "label": "hasMassGap review record (decision for Mischa, section 6)",
+      "path": "META/claude-project/hasmassgap-vacuity-2026-11-01.md"
+    },
+    {
+      "label": "Corrected cluster-area-law companion paper",
+      "path": "Papers/cluster-area-law/index.html"
+    }
+  ],
+  "recorded_at": "2026-11-07T07:05:13.151863Z"
+}

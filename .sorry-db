@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-06T18:09:12.675682",
+  "generated": "2026-11-07T00:06:12.835105",
   "stats": {
     "total": 9,
     "open": 8,
@@ -3004,7 +3004,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-09T20:11:17.378616",
       "last_attempt_notes": "",
-      "line": 2470,
+      "line": 2471,
       "missing_typeclasses": [],
       "name": "lemma sun_center_finite",
       "reference": "",
@@ -3025,7 +3025,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3069,
+      "line": 3070,
       "name": "lemma psu_simple",
       "kind": "lemma",
       "decl_name": "psu_simple",
@@ -3099,7 +3099,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] (from journal)",
-      "line": 3433,
+      "line": 3434,
       "missing_typeclasses": [],
       "name": "instance instCompactSimpleLieGroupSU",
       "reference": "",
@@ -3118,7 +3118,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3477,
+      "line": 3478,
       "name": "lemma son_simple",
       "kind": "lemma",
       "decl_name": "son_simple",
@@ -3190,7 +3190,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 51] [success] (from journal)",
-      "line": 3523,
+      "line": 3524,
       "missing_typeclasses": [],
       "name": "instance SOSimple",
       "reference": "Montgomery-Zippin, Topological Transformation Groups, Ch. 4",
@@ -16942,7 +16942,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] Cantor pairing",
-      "line": 397,
+      "line": 418,
       "missing_typeclasses": [],
       "name": "def godelEncode",
       "reference": "",
@@ -16992,7 +16992,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] weak existential",
-      "line": 436,
+      "line": 464,
       "missing_typeclasses": [],
       "name": "theorem typeCheck_rm_simulable",
       "reference": "Cutland, \"Computability\" (1980), Chapter 4",
@@ -17042,7 +17042,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 130] [success] weak existential",
-      "line": 490,
+      "line": 541,
       "missing_typeclasses": [],
       "name": "theorem verified_typeCheck_bf_simulable",
       "reference": "",
@@ -17061,7 +17061,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 574,
+      "line": 662,
       "name": "theorem self_verification_chain",
       "kind": "theorem",
       "decl_name": "self_verification_chain",
@@ -31527,7 +31527,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
-      "line": 198,
+      "line": 218,
       "name": "theorem latticeGapSurvivesContinuumLimit_unconditional",
       "kind": "theorem",
       "decl_name": "latticeGapSurvivesContinuumLimit_unconditional",
@@ -44075,7 +44075,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 5,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -51002,6 +51002,26 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/ItFromBit/CompilerIOFree.lean",
+      "body": "# The in-tree RM \u2192 BF compiler is I/O-free\n\n`compile : RegisterMachine \u2192 List BFInstruction` (`Compiler.lean`) is built\nfrom `bfRight`, `bfLeft`, `bfClear`, `bfSet`, `bfDec`, the move/copy\nprimitives and loops. None of them contains the Brainfuck instructions `.`\n(output) or `,` (input). This file turns that observation into theorems:\n\n* `NoIO` / `NoIOL`: an instruction (list) contains no `.input` and no\n  `.output` at any loop depth;\n* `run_noIO`: a halting run of an I/O-free program leaves the output buffer\n  unchanged;\n* `noIOL_compile`: every compiled register machine is I/O-free;\n* `compile_output_free`: every run of `compile rm`, on every input and at\n  every fuel, is `none` or `some []`;\n* `compile_never_emits_a_byte`: hence it never returns `some [b]`;\n* `no_compiled_machine_witnesses_byte_family`: no `compile rm` can serve as\n  the single program in a statement of the shape\n  `\u2203 prog, \u2200 a, \u2203 inp k, bfRunOnInput prog inp k = some [v a]`.\n\n## Two-sided control\n\n`ioShim rm` wraps `compile rm` in five-cell moves plus one `.input` and one\n`.output`. `ioShim_halt_echoes` shows that with this glue the halting machine\nalready echoes any byte, and `ioShim_witnesses_byte_family` shows that the\nglued program witnesses the one-byte family shape for every verdict function\nwhen the input may depend on the verdict. `ioShim_inc_example` shows a\nnon-identity compiled machine (`inc R0; halt`) computing `41 \u21a6 42` through\nthe glue. So the I/O-freeness proved here is a property of the bare compiler\nimage, and it is broken by two instructions of glue.\n\n## What this does not prove\n\n* It does not refute any target theorem. It is a certificate about one\n  candidate proof route: the bare compiler output cannot print a byte.\n* It says nothing about BF programs that add their own input/output code\n  around compiled machines. Such glue exists (`ioShim`), and with an input\n  that may depend on the answer it makes the unpinned one-byte shape\n  degenerate, exactly as `bfEcho` already does.\n* It does not say whether a pinned-input statement (input fixed by an\n  encoder that does not mention the verdict) is provable through some\n  extension of `compile`. That needs a BF-with-I/O simulation theorem for an\n  unbounded input family, which is not in tree. The in-tree simulation\n  theorem `brainfuck_simulates_register_machine_from_zero`\n  (`TuringComplete.lean`) is halting-only, starts from `BFState.initial []`\n  with no input, and assumes at most 256 instructions and small register\n  values (`rmTraceSmall`).",
+      "id": "bf_compiler_io_free",
+      "label": "BF Compiler Is I/O-Free",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "bf_compiler"
+      ],
+      "desc": "Kernel certificate that the in-tree register-machine to Brainfuck \\",
+      "relevance": "Records, as theorems, that the compiler in Compiler.lean cannot \\",
+      "diffRationale": "Easy. Structural induction over BF instruction lists and \\",
+      "ref": "Mueller (1993), Brainfuck specification; Minsky (1967), register machines",
+      "url": "https://esolangs.org/wiki/Brainfuck",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
       "body": "# GapCorrectness: BF Programs Compute `hasGap`\n\nThis file proves that the [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck)\ngap detector programs defined in `GapDetector.lean` correctly compute the\n`hasGap` function. Specifically:\n\n1. The **unary** BF program, when run on the unary encoding of a spectrum,\n   produces output that agrees with `hasGap`.\n2. The **bitmap** BF program, when run on the bitmap encoding of a spectrum,\n   produces output that agrees with `hasGap`.\n3. The two encodings **agree**: both programs produce semantically equivalent\n   results for any spectrum within the bitmap's 256-level range.\n\n## \"It from Bit\" context\n\n[Wheeler's](https://en.wikipedia.org/wiki/John_Archibald_Wheeler)\n\"[It from Bit](https://en.wikipedia.org/wiki/It_from_bit)\" thesis claims\nphysical observables reduce to binary queries. Here we formalize the\ncorrectness of that reduction: the BF programs that detect\n[spectral gaps](https://en.wikipedia.org/wiki/Spectral_gap_(physics)) are\n*provably faithful* to the mathematical definition `hasGap`. This bridges\nthe gap between the mathematical specification (does this spectrum have a\ngap?) and the computational substrate (does this BF program output 1?).\n\nThe proof technique is\n[program verification](https://en.wikipedia.org/wiki/Formal_verification)\nvia symbolic execution: trace the BF program through all possible inputs\nand show each path produces the correct output. This is analogous to\n[Hoare logic](https://en.wikipedia.org/wiki/Hoare_logic) reasoning about\nloop invariants and postconditions.\n\n## Proof decomposition\n\nThe correctness proof is factored into two independent results:\n\n1. **`gapDetectorDirect_eq_hasGap`** (proved): A simplified \"direct\" function\n   capturing the BF program's three-flag logic agrees with `hasGap`. This is\n   pure list/boolean reasoning with no BF execution.\n\n2. **`gapDetectorUnary_correct`** (proved): The BF interpreter, when run on\n   the concrete gap detector program with the unary encoding, produces the\n   same result as the direct function. This required symbolic tracing of the\n   BF interpreter (via the imported computation/frames/structure files).\n\n## Main results\n\n* `PhysProof.gapDetectorDirect` -- simplified direct computation matching BF logic\n* `PhysProof.gapDetectorDirect_eq_hasGap` -- the direct function equals `hasGap` (proved)\n* `PhysProof.bfRun_fuel_mono` -- fuel monotonicity for `bfRun` (proved)\n* `PhysProof.bfRunOnInput_fuel_mono` -- fuel monotonicity for `bfRunOnInput` (proved)\n* `PhysProof.gapDetectorUnary_correct` -- the unary BF program computes `hasGap`\n* `PhysProof.gapDetectorBitmap_correct` -- the bitmap BF program computes `hasGap`\n* `PhysProof.unary_bitmap_agree` -- both programs agree on bounded spectra\n\n## Connection to Yang-Mills\n\nThese correctness theorems are essential for the `it_from_bit` capstone:\nthey ensure that the BF program faithfully detects the same spectral gap\nthat appears in the [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nproblem. Without correctness, the \"bit\" side of \"It from Bit\" would be\nmerely empirical, not formal.\n\n## Build architecture\n\nThe computationally expensive proofs (native_decide exhaustive checks,\nhigh-heartbeat simp step-throughs) are in `GapCorrectnessComputation.lean`.\nThis file contains only the logical assembly \u2014 it builds fast even when the\ncomputation file's cache is stale.",
       "id": "bf_gap_correctness",
@@ -51413,6 +51433,26 @@
           "type": "wiki"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/PinnedComputation.lean",
+      "body": "# Pinned BF computation, with two-sided controls\n\n`PinnedOn enc v` says: ONE Brainfuck program, run on the input `enc a`,\nhalts with output exactly `[v a]`, for every `a`. The input is fixed by the\nencoder, so it cannot carry the answer unless the encoder does.\n\n## Contents\n\n* a mutual mirror `BFMirror.BFTree` / `BFMirror.BFNode` of the nested\n  inductive `BFInstruction`, `ofTree_toTree`, and\n  `Countable (List BFInstruction)` (Mathlib's `Countable` deriving handler\n  rejects the nested inductive directly);\n* `bfRunOnInput_det`: two halting runs of one program on one input give the\n  same output, whatever the fuel;\n* `pinned_family_not_all`, `pinnedOn_not_universal`: on any domain into which\n  `\u2115` injects, for every encoder, some verdict is NOT pinned;\n* positive control `gapDetector_pinned`: Link 3 of the self-verification\n  chain, `gapDetectorUnary_correct`, is an instance of `PinnedOn` with a\n  non-constant verdict (`gap_verdict_nonconstant`), on an infinite domain,\n  under the named encoder `encodeUnary`;\n* negative control on the same domain and encoder: `gap_domain_has_unpinned`;\n* encoder gate `pinned_with_smuggling_encoder`: an injective encoder that\n  depends on the verdict reopens the echo route.\n\n## What this does not prove\n\n* `pinned_family_not_all` is pure cardinality: countably many programs, a\n  deterministic run, and Cantor's diagonal. It holds for ANY countable class\n  of programs, and the unpinned verdict it produces is non-constructive (in\n  general an uncomputable function). It says nothing about what BF can\n  compute.\n* Nothing here proves that any typechecker verdict is pinned, and nothing\n  here restates or advances `PhysProof.Metatheory.self_verification_chain`.\n  The shape is offered as a checker-free leaf; whether it becomes the\n  specification of a corrected chain statement is the owner's decision.\n* The missing theorem for any such use is BF Turing-completeness with input\n  and output: a pinned simulation for an unbounded family beyond the gap\n  detector. It is not in tree, and the in-tree RM \u2192 BF compiler emits no\n  I/O (`compile_never_emits_a_byte`, `CompilerIOFree.lean`).",
+      "id": "bf_pinned_computation",
+      "label": "Pinned BF Computation",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "bf_gap_correctness"
+      ],
+      "desc": "The pinned-input shape of \"a Brainfuck program computes a verdict\" \\",
+      "relevance": "A statement of the form \"for every input there is SOME byte \\",
+      "diffRationale": "Easy. Determinism of the fuel-bounded interpreter, a \\",
+      "ref": "Cantor (1891) diagonal argument; Mueller (1993), Brainfuck specification",
+      "url": "https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -52196,7 +52236,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "body": "# Lean4Lean Soundness: Metatheorems and the Kernel-BF Bridge\n\nThis file states the key metatheorems of Lean's type theory \u2014 proved in\nLean4Lean (Carneiro, [arXiv:2403.14064](https://arxiv.org/abs/2403.14064))\n\u2014 and builds the bridge from the verified typechecker to BF simulation.\n\n## Metatheorems (from Lean4Lean)\n\n- **Type uniqueness**: if `\u0393 \u22a2 e : \u03b1` and `\u0393 \u22a2 e : \u03b2`, then `\u03b1 \u2261 \u03b2`\n- **Soundness**: if `typeCheck` accepts, the declaration is well-typed\n- **Weakening**: typing is preserved under context extension\n- **Closedness**: well-typed terms have no dangling de Bruijn indices\n\nThese are stated as axioms here, with references to their Lean4Lean proofs.\n\n## The Kernel-BF Bridge\n\nThe central construction for the Digital Physics Bootstrap:\n\n1. Lean4Lean's typechecker is a fuel-bounded Lean 4 function (total)\n2. Total functions on finite data are register-machine computable\n3. Register machines compile to BF (`TuringComplete.lean`)\n4. Therefore the kernel's accept/reject decision is BF-computable\n\nThis gives `kernel_simulable_by_bf` (in `DigitalPhysicsBootstrap.lean`)\na concrete proof strategy.\n\n## Connection to PhysProof integrity\n\n- `make envcheck` (lean4checker) IS Lean4Lean's executable frontend\n- `make sig-drift` catches violations of type uniqueness\n- `make axioms` detects false-done via `Expr.hasSorry` \u2014 which Lean4Lean's\n  soundness guarantees cannot be introduced by the verified checker",
+      "body": "# Lean4Lean Soundness: Metatheorems and the Kernel-BF Bridge\n\nThis file states the key metatheorems of Lean's type theory \u2014 proved in\nLean4Lean (Carneiro, [arXiv:2403.14064](https://arxiv.org/abs/2403.14064))\n\u2014 and builds the bridge from the verified typechecker to BF simulation.\n\n## Metatheorems (from Lean4Lean)\n\n- **Type uniqueness**: if `\u0393 \u22a2 e : \u03b1` and `\u0393 \u22a2 e : \u03b2`, then `\u03b1 \u2261 \u03b2`\n- **Soundness**: if `typeCheck` accepts, the declaration is well-typed\n- **Weakening**: typing is preserved under context extension\n- **Closedness**: well-typed terms have no dangling de Bruijn indices\n\nThese are stated as axioms here, with references to their Lean4Lean proofs.\n\n## The Kernel-BF Bridge\n\nThe central construction planned for the Digital Physics Bootstrap:\n\n1. Lean4Lean's typechecker is a fuel-bounded Lean 4 function (total)\n2. Total functions on finite data are register-machine computable\n3. Register machines compile to BF (`TuringComplete.lean`)\n4. The intended conclusion: the kernel's accept/reject decision is\n   BF-computable\n\nSteps 2-4 are a plan, not proved here. Step 3 as it stands in tree does not\ndeliver step 4: `compile` emits no `.input` and no `.output` instruction, so\nevery run of a compiled machine halts with empty output or does not halt\n(`compile_output_free`, `compile_never_emits_a_byte` in\n`ItFromBit/CompilerIOFree.lean`), and\n`brainfuck_simulates_register_machine_from_zero` is halting-only, starts\nwith no input, and assumes small register values. Step 4 needs a BF\nsimulation theorem with input and output for an unbounded input family,\nwhich is not in tree. The local `typeCheck` is also still the constant\n`.outOfFuel` stub. `kernel_simulable_by_bf` (in\n`DigitalPhysicsBootstrap.lean`) is proved, but only by a program that\ndepends on the decision bit alone and ignores the computation (as its own\ndocstring says); the full kernel simulation it was meant to support has a\nproof strategy, not a proof.\n\n## Connection to PhysProof integrity\n\n- `make envcheck` (lean4checker) IS Lean4Lean's executable frontend\n- `make sig-drift` catches violations of type uniqueness\n- `make axioms` detects false-done via `Expr.hasSorry` \u2014 which Lean4Lean's\n  soundness guarantees cannot be introduced by the verified checker",
       "id": "metatheory_soundness",
       "label": "Lean4Lean Soundness",
       "phase": 9,
@@ -58623,6 +58663,41 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean",
+      "body": "# Causal complement bridge\n\n`O\u2082 \u2286 causalComplement O\u2081 \u2194 SpacelikeSeparatedRegions O\u2081 O\u2082`, pure kernel, with a\ntimelike and a lightlike control.",
+      "id": "causal_complement_bridge",
+      "label": "Causal complement = spacelike separation, two vocabularies joined",
+      "phase": 6,
+      "difficulty": "easy",
+      "blocks": [
+        "lcqft"
+      ],
+      "blockedBy": [
+        "causal_mixin"
+      ],
+      "desc": "A pure-kernel bridge between the two notions of \"outside the light cone\" the tree carries. Haag-Kastler's causalComplement (a positive Lorentz interval to every point of the region) and the causal layer's SpacelikeSeparatedRegions (neither point can signal the other under MinkowskiPrecedes) are the same relation: O\u2082 \u2286 O\u2081' iff every point of O\u2081 is spacelike from every point of O\u2082. Two controls fix what the bridge is not: a timelike pair is disjoint as sets yet not in the complement, and a lightlike pair is on neither side.",
+      "relevance": "The corrected LCQFT locality wall states its hypothesis as SpacelikeSeparatedRegions, so that its dependency closure contains no HaagKastler.lean constant. Haag-Kastler's own locality axiom (HKTheory.locality) is keyed on O\u2082 \u2286 causalComplement O\u2081. This bridge lets the one be restated in the other's shape as a corollary, and carries the standard bounded double cones of HaagKastler.lean into the causal vocabulary.",
+      "ref": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean, PhysProof/Physics/QFT/Axioms/CausalStructure.lean, PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean, PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Haag, Local Quantum Physics, Ch. III.1",
+          "url": "https://doi.org/10.1007/978-3-642-61458-3",
+          "type": "textbook"
+        },
+        {
+          "title": "Brunetti, Fredenhagen & Verch, The generally covariant locality principle, CMP 237 (2003)",
+          "url": "https://doi.org/10.1007/s00220-003-0815-7",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
       "body": "# Causal mixin\n\nThe optional causal-order attachment on `GlobHypSpacetime`, and the\nHaag-Kastler recovery clauses it makes stateable.",
       "id": "causal_mixin",
@@ -58808,6 +58883,47 @@
       "axiom_count": 4,
       "status": "ready",
       "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean",
+      "body": "# LCQFT causal locality\n\nThe corrected Haag-Kastler recovery wall over a monoid-valued, causally ordered LCQFT,\nwith a non-commutative model and a mutant control.",
+      "id": "lcqft_causal_locality",
+      "label": "Haag-Kastler locality at full grade, over a monoid-valued LCQFT",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "lcqft"
+      ],
+      "blockedBy": [
+        "causal_mixin",
+        "causal_complement_bridge"
+      ],
+      "desc": "A new locally covariant structure, LocCovMonoidQFT, whose spacetimes carry their causal order as data and whose algebras are monoids, so that Einstein causality is stated as commutation of pushed-forward observables over causally separated images. Over it, haagKastler_is_lcqft_on_minkowski_local proves isotony as law, Haag-Kastler locality at full grade (commuting embedded observables) and covariance over causal symmetries, all sorry-free. The class, which has no time-slice axiom, is shown non-degenerate by the spacelike trace monoid, a model whose global Minkowski algebra is non-commutative and which refutes the old range-keyed causality field. That model violates every time-slice axiom that applies to a proper region (one whose Cauchy predicate accepts the embedding of some region other than all of Minkowski space), a correctly keyed one included, so whether a class with a contentful time-slice axiom has a non-commutative model is open.",
+      "relevance": "The old wall haagKastler_is_lcqft_on_minkowski_unconditional (LCQFT.lean) is degenerate as stated, and its structure LocCovQFTTheory has a placeholder causality field, a range-disjointness notion of spacelike separation, and a time-slice field that collapses every model to a constant net (audit U46-009). The s920 restatement sketch (B) was refuted twice by kernel-checked probes. This module is the repaired restatement as a new declaration beside the old one; the old sorry, its record and the public count are untouched.",
+      "ref": "PhysProof/Physics/QFT/Axioms/LCQFT.lean, PhysProof/Physics/QFT/Axioms/CausalMixin.lean, PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Brunetti, Fredenhagen & Verch, The generally covariant locality principle, CMP 237 (2003)",
+          "url": "https://doi.org/10.1007/s00220-003-0815-7",
+          "type": "paper"
+        },
+        {
+          "title": "Haag, Local Quantum Physics, Ch. III",
+          "url": "https://doi.org/10.1007/978-3-642-61458-3",
+          "type": "textbook"
+        },
+        {
+          "title": "Cartier & Foata, Problemes combinatoires de commutation et rearrangements, LNM 85 (1969)",
+          "url": "https://doi.org/10.1007/BFb0079468",
+          "type": "book"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
@@ -59787,7 +59903,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
-      "body": "# The `latticeGap` statement ladder, executed\n\n`LatticeLimit.lean`'s proof-body NOTE and `.refused-escapes.json` between them\nrecord two claims about `latticeGapSurvivesContinuumLimit_unconditional`:\n\n1. \"Constant-witness escape (e.g. `latticeGap a := 1`) is REFUSED here\" \u2014 the\n   reason the `sorry` is preserved;\n2. \"s573 finding shows tying `latticeGap` to the `LatticeMassGap` formula does\n   NOT remove the escape (`exp(-a)/exp(-2a)` game)\" \u2014 the reason the obvious\n   repair is not the repair.\n\nBoth are true. Neither had been run. This module runs them, and then asks the\nquestion neither had asked: *at which rung does the statement start to have\ncontent?*\n\n## The ladder\n\n| Rung | What is quantified | Verdict |\n|------|--------------------|---------|\n| 1 \u2014 as written | `\u2203 latticeGap : \u211d \u2192 \u211d` free | `\u2194 \u2203 x : \u211d, 0 < x`. No content. |\n| 2 \u2014 formula-pinned | `\u2203 ev\u2080 ev\u2081 : \u211d \u2192 \u211d` free | still gameable (gap \u2261 1). No content. |\n| 3 \u2014 pair defined | `ev\u2080 ev\u2081` given | **falsifiable**, and satisfied by the 2-D SU(N) pair. |\n\nRung 3 is where the statement becomes a claim about lattice gauge theory, and\nit is the rung `latticeGapSurvives_2D_SUN_export` already occupies for the\nexactly-solvable 2-D subclass. The named remedy for the open target is\ntherefore not \"attack it harder\" but \"restate it at rung 3\", which is the\n`transferEv`-parameterised form; what stays open is the 4-D construction of\nthat pair, exactly as `TransferMatrix.lean`'s own docstring says.\n\n## What is NOT done here\n\n`latticeGapSurvivesContinuumLimit_unconditional` is **not closed**. Rung 1's\nproof is one `exact` away from closing it, and that is precisely the escape\nthe s468 NOTE refuses and `.refused-escapes.json` has registered since s579.\nProving the escape exists is the finding; taking it would be the fraud.\n\n## A blind spot this module walked into \u2014 and the correction (s855 \u2192 s856)\n\n`targetConclusion_iff_exists_pos` closes an \u2203-bearing goal with the constant\nwitness `fun _ => x`, and `detect-degenerate-witness.py` did not flag it.\n\n**Session 855 recorded the wrong reason for that, and session 856 falsified\nit.** The s855 note blamed an indirection: the constant lambda sits inside the\n`mpr` branch of an `Iff`, so \u2014 the argument went \u2014 the scanner's proof-head\nmatching could not see one hop past it. Tested directly in s856, that is\nfalse. The scanner is textual and does not care about hops: a witness of the\nform `foo.mpr \u27e8fun _ => 0, h\u27e9` **is** flagged. What actually blocked it was\nmuch simpler and entirely local \u2014 `CONST_LAMBDA_RE` recognised only *literal*\nconstants (`fun _ => 0`, `trivial`, `default`, \u2026) and `fun _ => x` returns a\nbound *variable*, which discards its argument just as completely but did not\nmatch the pattern.\n\nThe gap is now closed at the scanner (s856,\n`constant-identifier-witness`), deliberately as a **separate and weaker**\nclass: a first run returned 21 raw hits, of which 10 were `fun _ => rfl` \u2014 a\nproof term, not a witness \u2014 and among the remainder\n`isAware_underdetermines` uses `fun _ => true` as its *intended* witness,\nsince the theorem's content is that two systems differing only in that\nconstant flag are both aware. Constant is sometimes exactly right. So the\ncheck is rated `medium`, is named for the syntax it matches rather than for a\nverdict, and says so in its own detail line.\n\nThe episode is left written down because it is the more useful half: a\nmechanism asserted from a plausible story survived a commit, and only\nexecution killed it. Four probes, one of which was a false red from an\nunrelated import error.",
+      "body": "# The `latticeGap` statement ladder, executed\n\n`LatticeLimit.lean`'s proof-body NOTE and `.refused-escapes.json` between them\nrecord two claims about `latticeGapSurvivesContinuumLimit_unconditional`:\n\n1. \"Constant-witness escape (e.g. `latticeGap a := 1`) is REFUSED here\" \u2014 the\n   reason the `sorry` is preserved;\n2. \"s573 finding shows tying `latticeGap` to the `LatticeMassGap` formula does\n   NOT remove the escape (`exp(-a)/exp(-2a)` game)\" \u2014 the reason the obvious\n   repair is not the repair.\n\nBoth are true. Neither had been run. This module runs them, and then asks the\nquestion neither had asked: *at which rung does the statement start to have\ncontent?*\n\n## The ladder\n\n| Rung | What is quantified | Verdict |\n|------|--------------------|---------|\n| 1 \u2014 as written | `\u2203 latticeGap : \u211d \u2192 \u211d` free | `\u2194 \u2203 x : \u211d, 0 < x`. No content. |\n| 2 \u2014 formula-pinned | `\u2203 ev\u2080 ev\u2081 : \u211d \u2192 \u211d` free | still gameable (gap \u2261 1). No content. |\n| 3 \u2014 pair defined | `ev\u2080 ev\u2081` given | **falsifiable**; satisfied by the 2-D closed form. |\n\nRung 3 is where the statement first becomes falsifiable, and it is the rung\n`latticeGapSurvives_2D_SUN_export` occupies for the exactly-solvable 2-D\nsubclass.\n\n**Correction (2026-11-07, from s920).** The s855 text here named the remedy\n\"restate it at rung 3\", the `transferEv`-parameterised form, with the 4-D\nconstruction of that pair as what stays open. That remedy is withdrawn:\n\n* the 2-D pair is a closed-form exponential family written as a `def`, and at\n  `(g, N) = (1, 2)` its ratio is the s573 gaming witness (`ratio_2D_family`);\n* a defined, axiom-free 4-D pair already exists (`Targets/MassGapFromLattice.lean`),\n  and at a fixed coupling the rung-3 form over it is false for all spacings\n  (`lattice_massGap_uniform_hbound_unsatisfiable`) and one-number positivity\n  near the continuum (`targets_near_continuum_iff`, in the companion module\n  `Targets/LatticeGapStatementAuditTargets.lean`, which also carries the\n  pure-kernel guards on that pair);\n* an honest restatement needs a coupling map `\u03b2(a)` fixed without the gap, a\n  volume-uniform rate, and spacings near the continuum only\n  (`existential_coupling_iff`, `gap_renormalised_trap`, `HonestShape`).\n\nDo not restate the target over `transferEv0`/`transferEv1`. The section\n\"Rung 3 revisited\" below carries the kernel lemmas, except\n`targets_near_continuum_iff`: it is stated over the 4-D pair of\n`Targets/MassGapFromLattice.lean`, and an import of a `Targets` module from\nthis `Physics` module would be an upward edge that\n`scripts/check-architecture-layers.py --gate` rejects, so it lives in\n`Targets/LatticeGapStatementAuditTargets.lean` under the same name;\n`LatticeGapRung4Objects.lean` defines candidate objects and asserts the\nrung-4 shape for no `N \u2265 2`; at `N \u2264 1` (a one-point gauge group) that shape\nis a degenerate theorem there (`latticeGapRung4_zero`, `latticeGapRung4_one`).\n\n## What is NOT done here\n\n`latticeGapSurvivesContinuumLimit_unconditional` is **not closed**. Rung 1's\nproof is one `exact` away from closing it, and that is precisely the escape\nthe s468 NOTE refuses and `.refused-escapes.json` has registered since s579.\nProving the escape exists is the finding; taking it would be the fraud.\n\n## A blind spot this module walked into \u2014 and the correction (s855 \u2192 s856)\n\n`targetConclusion_iff_exists_pos` closes an \u2203-bearing goal with the constant\nwitness `fun _ => x`, and `detect-degenerate-witness.py` did not flag it.\n\n**Session 855 recorded the wrong reason for that, and session 856 falsified\nit.** The s855 note blamed an indirection: the constant lambda sits inside the\n`mpr` branch of an `Iff`, so \u2014 the argument went \u2014 the scanner's proof-head\nmatching could not see one hop past it. Tested directly in s856, that is\nfalse. The scanner is textual and does not care about hops: a witness of the\nform `foo.mpr \u27e8fun _ => 0, h\u27e9` **is** flagged. What actually blocked it was\nmuch simpler and entirely local \u2014 `CONST_LAMBDA_RE` recognised only *literal*\nconstants (`fun _ => 0`, `trivial`, `default`, \u2026) and `fun _ => x` returns a\nbound *variable*, which discards its argument just as completely but did not\nmatch the pattern.\n\nThe gap is now closed at the scanner (s856,\n`constant-identifier-witness`), deliberately as a **separate and weaker**\nclass: a first run returned 21 raw hits, of which 10 were `fun _ => rfl` \u2014 a\nproof term, not a witness \u2014 and among the remainder\n`isAware_underdetermines` uses `fun _ => true` as its *intended* witness,\nsince the theorem's content is that two systems differing only in that\nconstant flag are both aware. Constant is sometimes exactly right. So the\ncheck is rated `medium`, is named for the syntax it matches rather than for a\nverdict, and says so in its own detail line.\n\nThe episode is left written down because it is the more useful half: a\nmechanism asserted from a plausible story survived a commit, and only\nexecution killed it. Four probes, one of which was a false red from an\nunrelated import error.",
       "id": "lattice_limit_statement_audit",
       "label": "latticeGap statement ladder \u2014 executed",
       "phase": 4,
@@ -59796,8 +59912,8 @@
       "blockedBy": [
         "lattice_limit"
       ],
-      "desc": "Executes the refused-escape registry's own never-run claims about latticeGapSurvivesContinuumLimit_unconditional, and measures exactly where the statement acquires content. Three rungs, all kernel-checked. (1) As written, with the gap function existentially quantified, the conclusion is EQUIVALENT to \"there exists a positive real\" \u2014 proved as an iff, so the compact-group binder and every instance on it are inert and the theorem certifies nothing about lattice gauge theory. (2) Pinning the gap to the LatticeMassGap formula but leaving the two eigenvalue functions existential does NOT remove the escape \u2014 the s573 witness exp(-a)/exp(-2a) gives gap identically 1, now exhibited rather than asserted. (3) With the eigenvalue pair DEFINED the statement finally has content, and the audit shows both arms: a defined pair for which it FAILS (ev1 = exp(-a^2), gap = a, no uniform positive floor) and the 2-D SU(N) transfer-matrix pair for which it HOLDS with gapBound = g^2 N / 2.",
-      "relevance": "latticeGapSurvivesContinuumLimit_unconditional is the tree's most neglected attackable target (55 sessions since a real attempt, 22 real attempts). Every attempt was spent on a statement whose own NOTE, and whose refused-escape registry entry, already recorded two suspicions in prose. Neither had been executed. Executing them converts a self-authored bail reason into a corroborated statement finding with a NAMED remedy \u2014 the target should be restated over defined eigenvalue functions, exactly as the 2-D export already is \u2014 which is what the Effort Protocol requires before a target may leave the attackable pool. The target itself is deliberately NOT closed by this file.",
+      "desc": "Executes the refused-escape registry's own never-run claims about latticeGapSurvivesContinuumLimit_unconditional, and measures exactly where the statement acquires content. Three rungs, all kernel-checked. (1) As written, with the gap function existentially quantified, the conclusion is EQUIVALENT to \"there exists a positive real\" \u2014 proved as an iff, so the compact-group binder and every instance on it are inert and the theorem certifies nothing about lattice gauge theory. (2) Pinning the gap to the LatticeMassGap formula but leaving the two eigenvalue functions existential does NOT remove the escape \u2014 the s573 witness exp(-a)/exp(-2a) gives gap identically 1, now exhibited rather than asserted. (3) With the eigenvalue pair DEFINED the statement finally has content, and the audit shows both arms: a defined pair for which it FAILS (ev1 = exp(-a^2), gap = a, no uniform positive floor) and the 2-D SU(N) transfer-matrix pair for which it HOLDS with gapBound = g^2 N / 2. Correction (2026-11-07, from s920): that 2-D pair is a closed-form exponential family written as a def, and at (g,N) = (1,2) its ratio is the s573 gaming witness; at a fixed coupling the rung-3 form is false over the defined 4-D pair. The section \"Rung 3 revisited\" lands these findings and the conditions an honest restatement needs; its one lemma over the defined 4-D pair (targets_near_continuum_iff) and the pure-kernel guards on that pair are in the companion module Targets/LatticeGapStatementAuditTargets.lean, because this Physics module does not import Targets.",
+      "relevance": "latticeGapSurvivesContinuumLimit_unconditional is the tree's most neglected attackable target (counts as recorded at s855, not re-measured on 2026-11-07: 55 sessions since a real attempt, 22 real attempts). Every attempt was spent on a statement whose own NOTE, and whose refused-escape registry entry, already recorded two suspicions in prose. Neither had been executed. Executing them converts a self-authored bail reason into a corroborated statement finding, which is what the Effort Protocol requires before a target may leave the attackable pool. The remedy this file first named (restate over defined eigenvalue functions, as the 2-D export is stated) was superseded by s920: at a fixed coupling that form is false, and an honest restatement also needs a coupling map beta(a) fixed without the gap. The target itself is deliberately NOT closed by this file.",
       "diffRationale": "Medium. The three witnesses are short exp/log computations; the value is in identifying which of the three rungs is the honest one and proving both arms at that rung rather than only the flattering one.",
       "ref": "LatticeLimit.lean s468/s573/s579 NOTEs; TransferMatrix.lean s797 export; .refused-escapes.json entry (refused since s579)",
       "url": "https://link.springer.com/article/10.1007/BF01212448",

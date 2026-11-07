@@ -25,7 +25,7 @@
 | claude-s1059-record-corrections-2026-11-07 | 86f85e586 | Corrects the served text and papers-index skill that credited theorems which do not exist. |
 
 The integrator also added:
-- root imports for all 13 new modules;
+- root imports for all 11 new modules (the message of 033849036 says 13, which is the number of merged branches);
 - the cluster-area-law paper corrections (f70df23d6, 491fdca73, 753fafdba): counts, commit references, the Bell phase, the middle-split count, the recovery equivalence, the Tier-3 constant, Figure 1 and the module names. Two verifiers accepted them.
 
 ## Held

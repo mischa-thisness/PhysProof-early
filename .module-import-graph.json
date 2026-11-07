@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T01:12:33.337431+00:00",
+  "generated": "2026-11-07T07:08:22.973124+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -430,6 +430,7 @@
     "PhysProof.Foundations.ItFromBit.Brainfuck",
     "PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization",
     "PhysProof.Foundations.ItFromBit.Compiler",
+    "PhysProof.Foundations.ItFromBit.CompilerIOFree",
     "PhysProof.Foundations.ItFromBit.GapCorrectness",
     "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
     "PhysProof.Foundations.ItFromBit.GapCorrectnessFrames",
@@ -440,6 +441,7 @@
     "PhysProof.Foundations.ItFromBit.HardwareInTheLoop",
     "PhysProof.Foundations.ItFromBit.Interpreter",
     "PhysProof.Foundations.ItFromBit.ItFromBit",
+    "PhysProof.Foundations.ItFromBit.PinnedComputation",
     "PhysProof.Foundations.ItFromBit.RegisterMachine",
     "PhysProof.Foundations.ItFromBit.ShortGapDetector",
     "PhysProof.Foundations.ItFromBit.TuringComplete",
@@ -552,6 +554,7 @@
     "PhysProof.Foundations.Units",
     "PhysProof.Geometry.FiberBundle.AssociatedBundle",
     "PhysProof.Geometry.FiberBundle.BracketExtraction",
+    "PhysProof.Geometry.FiberBundle.BundleAtlasBridge",
     "PhysProof.Geometry.FiberBundle.BundleHorizontalLift",
     "PhysProof.Geometry.FiberBundle.ChartedPathTransport",
     "PhysProof.Geometry.FiberBundle.Connection",
@@ -575,6 +578,8 @@
     "PhysProof.Geometry.FiberBundle.KillingForm",
     "PhysProof.Geometry.FiberBundle.LocalTriviality",
     "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift",
+    "PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy",
+    "PhysProof.Geometry.FiberBundle.NormedAtlasLegacyShape",
     "PhysProof.Geometry.FiberBundle.NormedBaseAtlas",
     "PhysProof.Geometry.FiberBundle.NormedBaseBundle",
     "PhysProof.Geometry.FiberBundle.NormedBaseFrame",
@@ -658,10 +663,12 @@
     "PhysProof.Physics.GUT.YukawaFermionMasses",
     "PhysProof.Physics.Gravity.PhotonSphere",
     "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+    "PhysProof.Physics.QFT.Axioms.CausalComplementBridge",
     "PhysProof.Physics.QFT.Axioms.CausalMixin",
     "PhysProof.Physics.QFT.Axioms.CausalStructure",
     "PhysProof.Physics.QFT.Axioms.HaagKastler",
     "PhysProof.Physics.QFT.Axioms.LCQFT",
+    "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
     "PhysProof.Physics.QFT.Axioms.MinkowskiCausal",
     "PhysProof.Physics.QFT.Axioms.OSTheoryCollapse",
     "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader",
@@ -676,6 +683,7 @@
     "PhysProof.Physics.QFT.Constructive.GibbsDensityIntegral",
     "PhysProof.Physics.QFT.Constructive.HaarMomentDerivative",
     "PhysProof.Physics.QFT.Constructive.HaarPointExpectation",
+    "PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects",
     "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
     "PhysProof.Physics.QFT.Constructive.LatticeLimit",
     "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit",
@@ -704,11 +712,13 @@
     "PhysProof.Physics.QFT.Constructive.WilsonBlockDynamics",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockKernel",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockL2",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockOperator",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockResampling",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockTower",
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
     "PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison",
+    "PhysProof.Physics.QFT.Constructive.WilsonDecimationRG",
     "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection",
     "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower",
     "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusReflection",
@@ -1037,6 +1047,7 @@
     "PhysProof.Targets.HolographicEntropyCone",
     "PhysProof.Targets.ItFromBitBridge",
     "PhysProof.Targets.ItFromBitUAT",
+    "PhysProof.Targets.LatticeGapStatementAuditTargets",
     "PhysProof.Targets.MassGapFromLattice",
     "PhysProof.Targets.MassGapFromOS",
     "PhysProof.Targets.NeuralVerification",
@@ -1571,7 +1582,11 @@
     },
     {
       "from": "PhysProof.Algebra.LieGroup.SOConnectivity",
-      "to": "PhysProof.Algebra.LieGroup.OctonionAutomorphism"
+      "to": "PhysProof.Algebra.LieGroup.OctonionAutomorphismSimple"
+    },
+    {
+      "from": "PhysProof.Algebra.LieGroup.SOConnectivity",
+      "to": "PhysProof.Algebra.LieGroup.E8GeckCompactSimple"
     },
     {
       "from": "PhysProof.Algebra.LieGroup.SU2Irreps",
@@ -4114,6 +4129,10 @@
       "to": "PhysProof.Foundations.ItFromBit.RegisterMachine"
     },
     {
+      "from": "PhysProof.Foundations.ItFromBit.CompilerIOFree",
+      "to": "PhysProof.Foundations.ItFromBit.Compiler"
+    },
+    {
       "from": "PhysProof.Foundations.ItFromBit.GapCorrectness",
       "to": "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation"
     },
@@ -4176,6 +4195,10 @@
     {
       "from": "PhysProof.Foundations.ItFromBit.ItFromBit",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.ItFromBit.PinnedComputation",
+      "to": "PhysProof.Foundations.ItFromBit.GapCorrectness"
     },
     {
       "from": "PhysProof.Foundations.ItFromBit.RegisterMachine",
@@ -5162,6 +5185,18 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Geometry.FiberBundle.BundleAtlasBridge",
+      "to": "PhysProof.Geometry.FiberBundle.NormedBaseAtlas"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.BundleAtlasBridge",
+      "to": "PhysProof.Geometry.FiberBundle.LocalTriviality"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.BundleAtlasBridge",
+      "to": "PhysProof.Geometry.FiberBundle.NormedBaseBundle"
+    },
+    {
       "from": "PhysProof.Geometry.FiberBundle.BundleHorizontalLift",
       "to": "PhysProof.Geometry.FiberBundle.CrossChartLift"
     },
@@ -5364,6 +5399,18 @@
     {
       "from": "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift",
       "to": "PhysProof.Analysis.Matrix.DeterminantDerivative"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy",
+      "to": "PhysProof.Geometry.FiberBundle.NormedBaseAtlas"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.NormedAtlasLegacyShape",
+      "to": "PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.NormedAtlasLegacyShape",
+      "to": "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift"
     },
     {
       "from": "PhysProof.Geometry.FiberBundle.NormedBaseAtlas",
@@ -5970,6 +6017,14 @@
       "to": "PhysProof.Analysis.UnboundedOperator.AntiunitaryBorelConjugation"
     },
     {
+      "from": "PhysProof.Physics.QFT.Axioms.CausalComplementBridge",
+      "to": "PhysProof.Physics.QFT.Axioms.CausalMixin"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.CausalComplementBridge",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Axioms.CausalMixin",
       "to": "PhysProof.Physics.QFT.Axioms.LCQFT"
     },
@@ -5996,6 +6051,14 @@
     {
       "from": "PhysProof.Physics.QFT.Axioms.LCQFT",
       "to": "PhysProof.Linter"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
+      "to": "PhysProof.Physics.QFT.Axioms.CausalComplementBridge"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Physics.QFT.Axioms.MinkowskiCausal",
@@ -6148,6 +6211,18 @@
     {
       "from": "PhysProof.Physics.QFT.Constructive.HaarPointExpectation",
       "to": "PhysProof.Physics.QFT.Constructive.PlaquetteExpectation"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects",
+      "to": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
@@ -6402,6 +6477,30 @@
       "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
+      "to": "PhysProof.Physics.QFT.Constructive.RectangleExpectation"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
+      "to": "PhysProof.Physics.QFT.Constructive.RectangleHaarPoint"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonBlockOperator",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockL2"
     },
@@ -6440,6 +6539,18 @@
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison",
       "to": "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonDecimationRG",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonDecimationRG",
+      "to": "PhysProof.Physics.QFT.Constructive.WilsonFiniteTorusSign"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonDecimationRG",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection",
@@ -8838,6 +8949,18 @@
       "to": "PhysProof.Targets.NeuralVerification"
     },
     {
+      "from": "PhysProof.Targets.LatticeGapStatementAuditTargets",
+      "to": "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit"
+    },
+    {
+      "from": "PhysProof.Targets.LatticeGapStatementAuditTargets",
+      "to": "PhysProof.Targets.MassGapFromLattice"
+    },
+    {
+      "from": "PhysProof.Targets.LatticeGapStatementAuditTargets",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Targets.MassGapFromLattice",
       "to": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
     },
@@ -11059,14 +11182,14 @@
     }
   ],
   "stats": {
-    "node_count": 1201,
-    "edge_count": 2463,
-    "external_count": 610,
-    "total_bytes": 35986077,
-    "avg_bytes_per_module": 29963.4,
-    "root_count": 190,
+    "node_count": 1212,
+    "edge_count": 2491,
+    "external_count": 611,
+    "total_bytes": 36352388,
+    "avg_bytes_per_module": 29993.7,
+    "root_count": 194,
     "leaf_count": 58,
-    "max_fan_in": 369,
+    "max_fan_in": 375,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 101,
@@ -11076,13 +11199,13 @@
       "CategoryTheory": 1,
       "Combinatorics": 10,
       "Computable": 2,
-      "Foundations": 271,
-      "Geometry": 55,
+      "Foundations": 273,
+      "Geometry": 58,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 355,
-      "Targets": 75,
+      "Physics": 360,
+      "Targets": 76,
       "Topology": 3,
       "Util": 5,
       "Validation": 142,
@@ -11091,7 +11214,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        335
+        339
       ],
       [
         "Mathlib.Tactic",
@@ -11253,7 +11376,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        369
+        375
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -11467,7 +11590,9 @@
     "PhysProof.Foundations.Holography.BekensteinBousso",
     "PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit",
     "PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization",
+    "PhysProof.Foundations.ItFromBit.CompilerIOFree",
     "PhysProof.Foundations.ItFromBit.HardwareInTheLoop",
+    "PhysProof.Foundations.ItFromBit.PinnedComputation",
     "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
     "PhysProof.Foundations.Metatheory.ChiangTest",
     "PhysProof.Foundations.Metatheory.CommonModelCompiled",
@@ -11501,13 +11626,14 @@
     "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast",
     "PhysProof.Foundations.TrianglePattern",
     "PhysProof.Geometry.FiberBundle.AssociatedBundle",
+    "PhysProof.Geometry.FiberBundle.BundleAtlasBridge",
     "PhysProof.Geometry.FiberBundle.ConnectionKernelAudit",
     "PhysProof.Geometry.FiberBundle.ExteriorDerivative",
     "PhysProof.Geometry.FiberBundle.GaugeQuotient",
     "PhysProof.Geometry.FiberBundle.GeneralC1Assembly",
     "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
     "PhysProof.Geometry.FiberBundle.KillingForm",
-    "PhysProof.Geometry.FiberBundle.NormedBaseBundle",
+    "PhysProof.Geometry.FiberBundle.NormedAtlasLegacyShape",
     "PhysProof.Geometry.FiberBundle.ParallelTransportAlong",
     "PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry",
     "PhysProof.Geometry.Riemannian.HodgeStar",
@@ -11517,23 +11643,23 @@
     "PhysProof.Physics.Cosmology.CyclicUniverse.TimeSymmetry",
     "PhysProof.Physics.GUT.GUTStandardModelSpinDiagram",
     "PhysProof.Physics.GUT.YukawaFermionMasses",
-    "PhysProof.Physics.QFT.Axioms.CausalMixin",
+    "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
     "PhysProof.Physics.QFT.Axioms.OSTheoryCollapse",
     "PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls",
+    "PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects",
     "PhysProof.Physics.QFT.Constructive.LatticeLimit",
-    "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit",
     "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
     "PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint",
     "PhysProof.Physics.QFT.Constructive.WilsonBlockDynamics",
-    "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower",
+    "PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
+    "PhysProof.Physics.QFT.Constructive.WilsonDecimationRG",
     "PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging",
     "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopClustering",
     "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral",
-    "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate",
     "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
     "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
@@ -11575,6 +11701,7 @@
     "PhysProof.Targets.GridTwoLayerGapFidelity",
     "PhysProof.Targets.GridTwoLayerPhaseEntropy",
     "PhysProof.Targets.ItFromBitUAT",
+    "PhysProof.Targets.LatticeGapStatementAuditTargets",
     "PhysProof.Targets.PregeometryTarget",
     "PhysProof.Targets.SpectralGapHierarchy",
     "PhysProof.Util.AxiomCarriers",

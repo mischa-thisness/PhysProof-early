@@ -1911,6 +1911,18 @@
       "status": "approved",
       "resolved_at": "2026-10-23T23:27:25Z",
       "resolution_note": "Mischa explicitly approved the bounded removal in the current Codex chat on 2026-10-23: Approve the bounded removal (Recommended). Applies to the reviewed four-file candidate at worker SHA 5730f3b5edc614e9a1fb42459c3c54b0d3890661; preserve the universal refutation and Borel construction; add and check the root retirement guard."
+    },
+    {
+      "id": "prop-2026-11-07-001",
+      "created_at": "2026-11-07T07:03:44Z",
+      "expires_at": "2026-12-07T07:03:44Z",
+      "session": 1060,
+      "level": 3,
+      "title": "HKTheory.hasMassGap: land the free-net refutation and its replacement theorems as additions (Yes 1), and delete the two hollow Borchers axioms only after that is green (Yes 2)",
+      "rationale": "Review record: META/claude-project/hasmassgap-vacuity-2026-11-01.md (Claude seat, landed as META only at 2abecf066 in the 2026-11-07 integration; nothing in the build). Standalone kernel probes against main's oleans show: (1) DensityRoute.free_scalar_not_hasMassGap: HKTheory.hasMassGap fails on the free massive scalar net at every \u0394, with only propext, Classical.choice and Quot.sound; the density step is also published (Araki 1963 Lemma 7; Strohmaier 2000 Thm 5.1). (2) free_realized_not_hasMassGap: the actual free net is realized in the actual free Wightman theory, which has gap 2\u03c0m, so the intended reading of borchers_wightman_hk_gap_transfer is false; as typed the axiom pair stays consistent only through a one-point net (first found by the s919 axiom sweep). (3) Fredenhagen 1985's abstract clustering theorem is kernel-proved with his prefactor. (4) realized_transfer, using no project axiom, gives Fredenhagen clustering at rate \u0394 for any net realized in a Wightman theory with qft.hasMassGap \u0394 and a nondegenerate zero-energy subspace. 22 declarations in HaagKastler.lean and FreeScalarUniformCovarianceTransfer.lean reach these predicates; no theorem under PhysProof/Targets does. Exposure is public text: the Pillar 1 headline list, .sorry-db tags, the Yang-Mills paper and a stale next-step.md. Options (record section 6): (1, recommended) Yes 1 now: add the refutation, Fredenhagen's theorem, the commutation predicate and the Wightman tie under their own names with guards, make the section 7 record corrections, label the two axioms degenerate in the s919 register, take wightman_to_haagKastler_unconditional off Pillar 1 and drop its capstone and genuine tags; Yes 2 later, only after stage A passes the wrapper build and the detectors: delete the two axioms, borchersWightmanHKNetProperty and the old headline (recorded as hollow, deleted; not retirement by construction). (2) Yes 1 only, keep the axioms (s919 precedent). (3) Retarget the axioms to the collar or commutation form (not recommended). (4) Retarget to causal completion (not recommended; truth open). Sub-decisions for Yes 1: keep nondegeneracy as an explicit hypothesis; rename the collar predicate; units per open decision s919-free-scalar-gap-normalisation. Limits: about 9,100 lines of probe code need tidying; stage B has never been compiled as a patch. Level 3 because it changes axioms, a headline and public counts (DIRECTIVES s837). Continuity: followup s1060-followup-s1026-hasmassgap-reopened reopens decision s1026-hasmassgap-causally-complete-disposition. Silence for 30 days is rejection (AUTONOMY.md).",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }
