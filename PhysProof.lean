@@ -664,6 +664,8 @@ import PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit
 import PhysProof.Physics.QFT.Constructive.SymmetryRecovery
 import PhysProof.Physics.QFT.Constructive.LatticeLimit
 import PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit
+import PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects
+import PhysProof.Targets.LatticeGapStatementAuditTargets
 import PhysProof.Physics.QFT.Constructive.SpectralCorrelationDecay
 -- Physics: QFT 2D Exact Solutions
 import PhysProof.Physics.QFT.TwoDimensional.YangMills2D
@@ -833,6 +835,8 @@ import PhysProof.Physics.QFT.Axioms.LCQFT
 import PhysProof.Physics.QFT.Axioms.CausalStructure
 import PhysProof.Physics.QFT.Axioms.MinkowskiCausal
 import PhysProof.Physics.QFT.Axioms.CausalMixin
+import PhysProof.Physics.QFT.Axioms.CausalComplementBridge
+import PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality
 
 -- Foundations: Pregeometry (Phase 6F-6K — spacetime from information)
 import PhysProof.Foundations.Pregeometry.CausalSet
