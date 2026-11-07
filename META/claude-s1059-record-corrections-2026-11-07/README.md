@@ -18,11 +18,15 @@ with `git grep` at `ef1273f89`; corrected in fix round 2, see below):
   appear only in the journal (`JOURNAL/session-1059.md:42`) and the heartbeat
   (`heartbeats.md:95`, `:115`, `:137`). Neither exists. No dashboard string named them.
 - A Δ ≥ 1 gap for computational-basis diagonal Hamiltonians was claimed by the journal
-  (L1, L18, L36, L106), the heartbeat (L88, L92, L95, L115, L137), the continuity
-  record (`JOURNAL/continuity/session-1059-…-cmi.json` L14, L34), the dashboard tooltip
-  (`papers.js:29`, `client-app.js:5242`), the thesis (`site-registry.js:177`), the
-  reading-guide contribution (`reading-guide.js:34`) and the Argon copy of all three
-  (`catalog-data.js:3`). It is not proved.
+  (L1, L18, L36, L106, and L42 through the nonexistent theorem), the heartbeat (L88, L92,
+  L95, L115, L137), the continuity record (`JOURNAL/continuity/session-1059-…-cmi.json`
+  L14, L34), the dashboard tooltip (`papers.js:29`, `client-app.js:5242`), the thesis
+  (`site-registry.js:177`), the reading-guide contribution (`reading-guide.js:34`), the
+  Argon copy of the tooltip and the contribution (`catalog-data.js:3`, two occurrences)
+  and this papers-index entry itself (`SKILL.md:62`, both mirrors). It is not proved.
+  The paper does not make this claim: `Papers/cluster-area-law/index.html:388-389`
+  credits the unit gap to `productHamiltonian c` only and states the diagonal theorem
+  without a gap.
 - "the four minimal 3-qubit keys" was in the dashboard strings only (tooltip, thesis,
   contribution and the Argon copy), with no list. The list `FGH`, `FGK`, `FHJ`, `FJK`
   was in the papers-index skill entry only (both `SKILL.md:62` mirrors). The heartbeat
@@ -36,7 +40,7 @@ no site `J`.
 |---|---|---|
 | `dashboard/src/html/papers.js:29` (tooltip, `String.raw` fragment) | "the four minimal 3-qubit keys for the 9-qubit cluster state … diagonal ground-state gap Δ ≥ 1" | "the two minimal 3-site recovery keys (FGH, FGK) for the 9-qubit cluster code … zero regional entropy for unique ground states of computational-basis diagonal operators (no spectral gap used)" |
 | `dashboard/src/html/client-app.js:5242` (`PP_PAPERS` tooltip, cooked template, `\\u` escapes kept) | same as above | same as above |
-| `dashboard/src/lib/site-registry.js:177` (thesis; served as `og:description` of `/cluster-area-law`) | "the four minimal 3-qubit keys … universal spectral-gap lower bound Δ ≥ 1 for computational-basis diagonal Hamiltonians" | the exact recovery criterion, whose only inclusion-minimal regions are FGH and FGK; the diagonal unique-ground theorem with "(no spectral gap is assumed or proved)" |
+| `dashboard/src/lib/site-registry.js:177` (thesis; served as `og:description` of `/cluster-area-law`) | "the four minimal 3-qubit keys … universal spectral-gap lower bound Δ ≥ 1 for computational-basis diagonal Hamiltonians" | the exact recovery criterion, whose only inclusion-minimal regions are FGH and FGK; the diagonal unique-ground theorem with "(no spectral gap is assumed or proved)", narrowed in the polish round to "(the theorem neither assumes nor proves a spectral gap)"; the paper's counts replaced by measured ones in the polish round (all five files) |
 | `dashboard/src/lib/reading-guide.js:34` (contribution and limit) | "classifies the four minimal 3-qubit keys … establishes Δ ≥ 1 for computational-basis diagonal ground states"; limit cites "axiomatic GridEntropySetup instances" | contribution states the criterion F ∧ G ∧ (H ∨ K), the two keys and the diagonal unique-ground theorem. Limit: no general spectral-gap bound for computational-basis diagonal Hamiltonians is proved (wording sharpened in fix round 2), the only gap fact is the constructed `productHamiltonian` control, and the GridIsoperimetry calculus holds for normalized states on the open L×L grid |
 | `dashboard/src/argon/catalog-data.js:3` (frozen Argon copy: tip, contribution, limit of the one `/cluster-area-law` entry) | the same three wrong strings | the same corrected strings. The contribution and limit are copied from `reading-guide.js:34` with `json.dumps`. The file has no generator |
 | `.claude/skills/papers-index/SKILL.md:62` and `.agents/skills/papers-index/SKILL.md:62` (identical mirrors; `cmp` equal before and after) | "exact 4-key combinatorial criterion (`FGH`, `FGK`, `FHJ`, `FJK`)", "universal spectral-gap lower bound $\Delta \ge 1$ … (`GridDiagonalGround.lean`)", `GridDiagonalGround.lean` listed under `PhysProof/Targets/` | the real criteria and theorem names; the module path `PhysProof/Physics/Quantum/GridDiagonalGround.lean`; an explicit no-gap boundary; and a "Record errors, do not repeat" note naming the fabricated names, which record carried each wrong statement, and the paper's dangling anchor (provenance corrected in fix round 2) |
@@ -72,7 +76,7 @@ Two adversarial reviews of `39aa7b728` found one blocking defect, which this rou
     is added to request 3.
   - The Lean controls now include the worst case: `FGHK` distinguishes but is not
     minimal, and `FGH` is minimal. There is also a mutant that must fail.
-- **Not changed (outside this task's focus, though the files are claimed; integrator request 8).** The dashboard strings still
+- **Not changed in fix round 2 (changed in the polish round below).** The dashboard strings still
   carry the paper's unqualified headline counts "+10,275 Lean lines, 282 pure-kernel
   declarations, 94 controls" (`papers.js:29`, `client-app.js:5242`,
   `site-registry.js:177`, `reading-guide.js:34`, `catalog-data.js:3`). Only the SKILL.md
@@ -94,6 +98,89 @@ the window that starts at `008fad118` give the same +5,990 lines and +223 guards
 **A wrong name the brief did not list.** `GridEntropySetup`, cited in the reading-guide
 limit and in the Argon copy, is not a declaration anywhere in the repo
 (`git grep GridEntropySetup` returns only those two files). It is removed.
+
+## Polish round (2026-11-07, third commit, on top of `44658866b`)
+
+The workflow's round-2 brief accepted `44658866b` and asked for four consistency fixes.
+All edits are applied by `evidence/polish_fix.py`, which requires each old string to
+match the stated number of times and keeps the two SKILL.md mirrors byte-identical.
+
+- **Counts in the five served strings are now measured, not the paper's.**
+  `papers.js:29`, `client-app.js:5242`, `site-registry.js:177`, `reading-guide.js:34` and
+  `catalog-data.js:3` (tip and contribution) said "+10,275 Lean lines, 282 pure-kernel
+  declarations, 94 controls". They now say "+11,216 net Lean lines, 283 new
+  pure-kernel-guarded declarations, 108 inline examples". One command gives all three,
+  over `008fad118..ef1273f89`, which is sessions 1054–1059 (`008fad118` closes session
+  1053 and `ef1273f89` closes 1059; `.session-number` reads 1053 and 1059 there):
+
+  ```
+  $ bash META/claude-s1059-record-corrections-2026-11-07/evidence/count_window.sh 008fad118 ef1273f89
+  window=008fad118..ef1273f89 added_modules=22 modified_modules=1 net_lines=11216 guards=283 new_guarded_names=283 examples=108 theorems=269
+  ```
+
+  The script walks `git diff --name-status` over `PhysProof/*.lean`, root `PhysProof.lean`
+  excluded (it gains 22 import lines). For each file it takes the line count and the
+  counts of `^assert_pure_kernel ` and `^example` lines at both ends, and adds up the
+  differences. The 22 added modules give 5,226 lines, 60 guards and 90 examples.
+  `GridIsoperimetry.lean`, the one modified file, gives +5,990 lines (+6,408/−418),
+  +223 guards (586 → 809) and +18 examples (38 → 56). The 283 guarded names are
+  distinct (`new_guarded_names`), and I checked separately that each one is declared in
+  its guard's file at `ef1273f89` and that none is declared in `GridIsoperimetry.lean`
+  at `008fad118`. So "new" holds for every guarded declaration. "Examples" means
+  top-level `example` blocks, which the paper calls inline example controls. Only the
+  paper's 18 GridIsoperimetry controls match. Its 282, 94, 20 modules, +5,673 lines and
+  585 → 809 do not.
+- **The site-registry no-gap clause is narrowed.** `site-registry.js:177` now says "(the
+  theorem neither assumes nor proves a spectral gap)". The old "(no spectral gap is
+  assumed or proved)", read literally, also covered the module's first control, which
+  uses `productHamiltonian_gap`.
+- **SKILL.md:62 (both mirrors).**
+  - The "Record errors" sentence now also names the continuity record, the Argon copy
+    and this index entry itself before its correction as records that claimed Δ ≥ 1.
+    The `git grep` at `ef1273f89` for every Δ ≥ 1 / `\Delta \ge 1` / `Delta >= 1` /
+    `gap >= 1` form, and for diagonal-plus-gap wording, finds exactly the records listed
+    in the provenance bullet at the top. Every other hit is about a different
+    construction or quantity, for example the session-1045/1046 Bell-gap and
+    `productGround` parent-Hamiltonian results, session 1051's `ClusterGround`, the
+    s609 `DiagonalGapOnHilbertBasis` module, a switch-chain mixing bound, a W-boson mass
+    gap, and a report that disclaims any ground-state gap.
+  - The count sentence now gives the measured totals as well as the paper's figures,
+    and says that these totals do not reproduce.
+  - The "four keys" reading now has a citation. It is the paper's own analogy
+    (`Papers/cluster-area-law/index.html:192-193`, Act I, "In Plain Terms · The Four-Key
+    Vault Analogy": four locks, the master dials F and G and the two halves (H, K) of a
+    split key). The four active sites are the ones `paper.md` §1 introduces (line 15).
+- **Retracted names, checked off the mutant's path** (non-blocking note):
+  - `evidence/pickaxe_all_refs.out`: `git log --all -S <name> -- '*.lean'` over all 1939
+    refs. `hasAreaLaw_basisState`, `gridHamiltonian_diagonal_basis_uniqueGround_and_gap`
+    and `threeBoxClusterCoherent_mutualInformation_eq_iff` occur in a `.lean` file only
+    in this branch's own mutant (`39aa7b728`). `GridEntropySetup` occurs in none.
+  - `evidence/check_env_scan_retracted_names.{lean,out}`: an environment scan, exit 0,
+    over the 810,306 constants imported by `GridDiagonalGround` and
+    `GridThreeBoxClusterOperatorAccess`. That is 76 PhysProof modules, including
+    `GridIsoperimetry` and `GridProductGround`, both just rebuilt through the wrapper
+    with every job Replayed. No constant has a last name component equal to any of the
+    seven retracted names: the three above, `GridEntropySetup`, `gridHamiltonian`,
+    `hasAreaLaw` and `hasUniqueGroundState`. Four real names are found once each, as
+    controls.
+  - The scan does not import `GridThreeBoxClusterCoherentRegionInformation`, so for
+    `threeBoxClusterCoherent_mutualInformation_eq_iff` the pickaxe is the evidence.
+- **Checks on the new head's files** (`evidence/`):
+  - `node --check` passes on the five edited `.js` files and on `served_text_check.mjs`.
+  - `scripts/validate-dashboard-js.js` exits 0.
+  - The local test build `SKIP_PREBUILD=1 node esbuild.config.mjs` exits 0. Do not deploy it.
+  - `served_text_check.mjs` now also requires the measured-count phrase on all four
+    routes and the narrowed clause on `/cluster-area-law`. It also rejects the paper's
+    count phrase and the old clause. Result: 4/4 PASS.
+  - Two mutants of the built worker fail (`served_text_mutants_polish.out`, exit 1 each):
+    - the old count phrase put back in the first of its 6 occurrences fails `/papers`
+      and `/`;
+    - the old clause put back fails `/cluster-area-law`.
+  - `tests/papers-reading-contract.mjs`, `tests/dashboard-smoke.js` (16 PASS, "All
+    assertions passed"), `tests/argon-decode.mjs` and `tests/spa-client-regressions.mjs`
+    all exit 0.
+  - The four honesty detectors exit 0, with no finding naming a touched module. Their
+    reports differed only in `generated` and were restored.
 
 ## What the Lean actually proves (every name grep-verified and compiled)
 
@@ -155,7 +242,7 @@ All names below compiled against this worktree's `.lake` oleans with
   `gridHamiltonian_diagonal_basis_uniqueGround_and_gap`, and since round 2 the
   over-strong `No spectral-gap bound for diagonal Hamiltonians`). Every inline script
   and `/argon.js` parses in V8. Result: 4/4 PASS (`evidence/served_text_check.out`,
-  re-run on a fresh round-2 build).
+  re-run on a fresh polish-round build, where the check also covers the measured counts).
 - **Mutant (served text).** In a copy of the built worker I put the old phrase "the
   four minimal 3-qubit keys for the 9-qubit cluster state" back in place of one of
   the three occurrences of the new phrase. The same checker then FAILed on `/papers`
@@ -188,12 +275,12 @@ All names below compiled against this worktree's `.lake` oleans with
 - It changes no Lean statement or proof. It proves no gap bound, and it does not
   prove the region counts (96 E-regions, 320 C∧¬E, 96 private) in Lean. Those
   counts remain prose arithmetic, and the skill text now says so.
-- It does not replace the headline numbers "+10,275 Lean lines, 282 pure-kernel
-  declarations, 94 controls, 20 new modules" in the dashboard strings. I re-measured
-  the module, line and guard counts (fix round 2, above), and they do not reproduce.
-  The SKILL.md entry gives the measured values. The five dashboard strings still carry
-  the paper's numbers unqualified. I did not measure the `94` controls. Replacing the
-  numbers in the paper and on the dashboard together is integrator request 8.
+- It does not change the paper's own headline numbers ("+10,275 Lean lines, 282
+  pure-kernel declarations, 94 controls, 20 new modules"), which are outside the claim.
+  Since the polish round, the five dashboard strings carry the measured counts and the
+  SKILL.md entry gives both. Until the paper is updated (integrator request 8), the
+  served `/cluster-area-law` page shows the paper's figures in its body and the measured
+  ones in its `og:description`.
 - It does not correct the journal, heartbeats, continuity record, paper body, live
   event or live site. Those files are outside the claim; see the requests below.
   The live site changes only after integration and `make deploy`.
@@ -268,17 +355,25 @@ build at step 3, after every `scripts/bundle-*.js` paper bundler. My local
    `<code>` Lean identifier in `Papers/*/index.html`, `paper.md`, `site-registry.js`
    thesis, `reading-guide.js` and the papers-index SKILL.md against the declaration
    index. `evidence/served_text_check.mjs` is a narrower model of it.
-8. **Counts.** Recount the cluster-area-law headline numbers with one command over a
-   stated commit window, then update the paper, the five dashboard strings
-   (`papers.js:29`, `client-app.js:5242`, `site-registry.js:177`, `reading-guide.js:34`,
-   `catalog-data.js:3`) and the skill entry together. The measured values (fix round 2):
-   - the 22 modules added by `git diff --name-status 008fad118 ef1273f89` have 5,226
-     lines and 60 guards;
-   - `GridIsoperimetry.lean` grows by 5,990 lines and 223 guards between `5e0ee4a49~1`
-     (the spec's window) and `ef1273f89`. `008fad118` gives the same numbers, since the
-     file is unchanged between `008fad118` and `5e0ee4a49~1`.
+8. **Counts in the paper (outside the claim).** The five dashboard strings and the skill
+   entry now carry the counts that `evidence/count_window.sh 008fad118 ef1273f89`
+   measures: +11,216 net Lean lines, 283 new pure-kernel-guarded declarations and 108
+   inline examples. Of these, the 22 added modules give 5,226 lines, 60 guards and 90
+   examples, and `GridIsoperimetry.lean` gives +5,990 lines, 586 → 809 guards and
+   38 → 56 examples. (`5e0ee4a49~1`, the spec's window start, gives the same
+   GridIsoperimetry numbers, since the file is unchanged between it and `008fad118`.)
+   Update the paper to match, then run `node scripts/bundle-cluster-area-law-paper.js`.
+   The lines to change:
+   - `paper.md:7` (scope line);
+   - `paper.md:11` ("20 new Lean 4 modules", "224-theorem");
+   - `paper.md:41` (+5,673, 224, 585 → 809);
+   - `index.html:68` (dateline);
+   - `index.html:86-87`, `:152-159` (table and note), `:398`, `:502`, `:512`, `:523`, `:542`.
 
-   I did not count the `94` controls. Also add the paper to
+   The paper's 20-module subtotals (4,582 lines, 58 declarations, 76 controls) match
+   no 20 of the 22 added modules. Dropping any two removes at least 3 guards
+   (one module has 1 guard, the rest have 2 to 4) and at most 10 examples (each module
+   has 3 to 5). The subtotals would need 2 guards and 14 examples removed. Also add the paper to
    `Papers/README.md` and reconcile the README's "24 papers" with its "23-paper
    status ledger".
 9. **Mischa decides** how to handle a published honesty violation by the integrator

@@ -6,12 +6,15 @@ const env = { PHYSPROOF: { get: async () => null } };
 const ctx = { waitUntil() {} };
 const BAD = ['four minimal', 'FHJ', 'FJK', 'Δ ≥ 1', '\\u0394 \\u2265 1', 'diagonal ground-state gap',
   'universal spectral-gap', 'GridEntropySetup', 'hasAreaLaw_basisState',
-  'gridHamiltonian_diagonal_basis_uniqueGround_and_gap', 'No spectral-gap bound for diagonal Hamiltonians'];
+  'gridHamiltonian_diagonal_basis_uniqueGround_and_gap', 'No spectral-gap bound for diagonal Hamiltonians',
+  // Polish round: the paper's unreproduced counts and the over-broad no-gap clause.
+  '10,275 Lean lines, 282 pure-kernel declarations, 94 controls', 'no spectral gap is assumed or proved'];
+const COUNTS = '+11,216 net Lean lines, 283 new pure-kernel-guarded declarations, 108 inline examples';
 const GOOD = {
-  '/papers': ['two minimal 3-site recovery keys (FGH, FGK)'],
-  '/cluster-area-law': ['two 3-site keys FGH and FGK', 'no spectral gap is assumed or proved'],
-  '/': ['two minimal 3-site recovery keys (FGH, FGK)'],
-  '/argon.js': ['two minimal 3-site recovery keys (FGH, FGK)', 'No general spectral-gap bound for computational-basis diagonal Hamiltonians is proved'],
+  '/papers': ['two minimal 3-site recovery keys (FGH, FGK)', COUNTS],
+  '/cluster-area-law': ['two 3-site keys FGH and FGK', 'the theorem neither assumes nor proves a spectral gap', COUNTS],
+  '/': ['two minimal 3-site recovery keys (FGH, FGK)', COUNTS],
+  '/argon.js': ['two minimal 3-site recovery keys (FGH, FGK)', 'No general spectral-gap bound for computational-basis diagonal Hamiltonians is proved', COUNTS],
 };
 let fail = 0;
 for (const route of Object.keys(GOOD)) {
