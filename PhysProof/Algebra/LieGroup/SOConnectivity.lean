@@ -3605,10 +3605,9 @@ example : CompactSimpleLieGroup G₂ := inferInstance
     component of the automorphism group of the 248-dimensional compact real
     E₈ Lie algebra (`E8GeckCompactSimple.Carrier`). -/
 def E₈ : Type := E8GeckCompactSimple.Carrier
--- gemini-suggest: Construct E8 using the Serre construction from
--- `Mathlib.Algebra.Lie.SerreConstruction` for the E8 Cartan matrix.
--- STATUS: ACCEPTED — same Mathlib path as G2; SerreConstruction from the E8
--- Cartan matrix provides the 248-dimensional Lie algebra.
+-- Construction route: Mathlib's Geck construction for `CartanMatrix.E₈`
+-- (`E8GeckConstruction`, `E8GeckCompactSimple`); the earlier gemini-suggest
+-- Serre-construction route was not used. G₂ is `Octonion.Aut`.
 
 /-- The canonical subspace topology on E₈ inherited from continuous linear
     equivalences of the compact real E₈ Lie algebra. -/
@@ -3626,9 +3625,10 @@ attribute [instance] instGroupE₈
 
 /-- E₈ is compact simple by the concrete Geck compact-form automorphism
     construction (`E8GeckCompactSimple.compactSimple`): Killing-norm
-    preservation gives compactness, path-component definition gives
-    connectedness, root-reflection generation gives group simplicity, and the
-    faithful ambient operator homomorphism gives NSS. -/
+    preservation gives compactness, the connected identity component gives
+    connectedness, Lie-ideal invariance of the simple compact algebra plus the
+    local slice gives the normal-subgroup dichotomy, and the faithful ambient
+    operator homomorphism gives NSS. -/
 theorem instCompactSimpleLieGroupE₈ : CompactSimpleLieGroup E₈ :=
   E8GeckCompactSimple.compactSimple
 
@@ -3643,7 +3643,7 @@ instance instT2SpaceE₈ : T2Space E₈ := instCompactSimpleLieGroupE₈.t2
 instance instIsTopologicalGroupE₈ : IsTopologicalGroup E₈ :=
   E8GeckCompactExponential.identityAutTopologicalGroup
 
-/-- A concrete nonidentity E₈ automorphism from non-abelianness of E₈. -/
+/-- E₈ has a nonidentity element; this follows (non-constructively) from non-abelianness. -/
 theorem E₈_nontrivial : ∃ g : E₈, g ≠ 1 := by
   by_contra! hall
   apply instCompactSimpleLieGroupE₈.non_abelian

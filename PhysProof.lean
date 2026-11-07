@@ -1747,10 +1747,11 @@ assert_no_sorry PhysProof.CybenkoLemma1.relu_discriminatory_axiom
 assert_pure_kernel PhysProof.CybenkoLemma1.relu_discriminatory_axiom
 assert_pure_kernel PhysProof.CybenkoLemma1.jordan_parts_eq_on_halfspace
 -- Two REDUNDANT axioms (SOConnectivity.lean): `instT2SpaceG₂` / `instT2SpaceE₈`
--- asserted what the sibling axioms `instCompactSimpleLieGroupG₂` / `…E₈` already
--- carry in their `t2` field. They are now instances projecting that field, same
--- names and types. This is not a proof from the kernel: the Hausdorff property
--- still rests on the (opaque) exceptional-group axioms, just no longer twice.
+-- asserted what the sibling axioms `instCompactSimpleLieGroupG₂` / `…E₈` carried
+-- in their `t2` field; s919 made them instances with the same names and types.
+-- Since then `instT2SpaceG₂` became `Octonion.instT2SpaceAut` (pure kernel), and
+-- the 2026-11-07 integration of d05d265a7 retired the five exceptional-group
+-- axioms, so `instT2SpaceE₈` now projects a pure-kernel `t2`. Both are pure kernel.
 assert_axiom_retired "PhysProof.instT2SpaceG₂"
 assert_axiom_retired "PhysProof.instT2SpaceE₈"
 
