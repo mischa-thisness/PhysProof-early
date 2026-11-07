@@ -173,13 +173,16 @@ images (the separation grade of `haagKastler_is_lcqft_on_minkowski_causal`).
   `GlobHypSpacetime` and `LocMorphism` default fields: `IsGloballyHyperbolicP.placeholder`,
   `HasCauchySurfaceP.placeholder`, `CausallyConvexM.placeholder`,
   `PreservesOrientationM.placeholder` (LCQFT.lean's pre-existing debt). That covers the wall,
-  `traceQFT`, every trace-model headline, and also `tracePush_id`, `tracePush_comp`,
-  `TraceModel.detGen_commute` and the Minkowski-specific counters. Their guards are
-  `assert_no_sorry`; the per-constant axiom sets are in the build receipt. Pure kernel:
-  `CausalGlobHyp.Prec` / `.Sep` / `.SepRegions` / `.ofMixin`, `CausalEmbedding.sep_map`, the
-  free-monoid lemmas, `traceCon_of_rel`, `trace_gen_commute`, `traceCon_le_ker`,
+  `traceQFT`, every trace-model headline except `trace_causality`, and also `tracePush_id`,
+  `tracePush_comp`, `TraceModel.old_cauchy_holds_for_point` and the detector and point-counter
+  lemmas on the Minkowski trace algebra (`TraceModel.detGen_commute`, `traceCon_mink_le_ker`,
+  `traceCon_mink_le_ker_pointCount`, `pointCountQ_push_of_notMem`, `pointCountQ_gen`). Their
+  guards are `assert_no_sorry`; the per-constant axiom sets are in the build receipt. Pure
+  kernel: `CausalGlobHyp.Prec` / `.Sep` / `.SepRegions` / `.ofMixin`, `CausalEmbedding.sep_map`,
+  the free-monoid lemmas, `traceCon_of_rel`, `trace_gen_commute`, `traceCon_le_ker`,
   `tracePush_coe`, `tracePush_mk'`, `trace_causality` (the model's causality field, for
-  arbitrary embeddings), the witness-point and time-slab lemmas, and the dilation guards.
+  arbitrary embeddings), the witness lemmas `TraceModel.ptA_precedes_ptB`, `ptB_ne_ptA`,
+  `pointGen_commute`, `pointCount_map_val`, the three time-slab lemmas, and the dilation guards.
 * The locality clause is a projection of the `einsteinCausality` field; isotony and
   covariance hold for every `LocCovMonoidFunctor` (`locCovMonoidFunctor_isotony_covariance`).
   The content is that the class is non-degenerate, shown by `traceQFT`.

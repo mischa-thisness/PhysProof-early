@@ -6,17 +6,22 @@ Worker: Claude Code (Claude Opus 5.5), workflow worker in worktree
 Spec: `PhysProof-scratch/claude-loop-2026-11-07/specs/claude-hk-causal-locality-2026-11-07.md`
 (units 1 and 2; the adversarial review's REVISED unit 2 followed where it differs).
 
-Commits: `ee9f508ec` (first submission) and a fix-round commit on top of it (this README's
-version). The fix round answers two adversarial reviews; see "Fix round" at the end.
+Commits: `ee9f508ec` (first submission), `d39e0eab1` (fix round, answering two adversarial
+reviews; see "Fix round") and a round-2 polish commit on top of it (this README's version; see
+"Round 2" at the end).
 
 ## What landed
 
 Two new modules, nothing else in the library changed.
 
-| File | Lines | Grade |
+| File | Lines (`wc -l`) | Grade |
 |---|---|---|
 | `PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean` | 292 | every theorem `assert_pure_kernel` (5) |
-| `PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean` | 1148 | 19 declarations `assert_pure_kernel`, 27 `assert_no_sorry` (inherit LCQFT placeholder axioms) |
+| `PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean` | 1151 | 19 declarations `assert_pure_kernel`, 27 `assert_no_sorry` (inherit LCQFT placeholder axioms) |
+
+Both files end with a newline. `scripts/check-module-header.py` reports `lines` one higher
+(293 and 1152) because it counts the pieces of `text.split("\n")`, which include the empty
+string after the final newline.
 
 No `sorry`, no new `axiom`, no edit to any existing declaration, no edit to
 `HaagKastler.lean`, `LCQFT.lean`, `CausalMixin.lean` or `PhysProof.lean`. The old wall
@@ -45,54 +50,54 @@ Structures and definitions:
 
 | Declaration | Line | Role |
 |---|---|---|
-| `CausalGlobHyp` | 230 | `GlobHypSpacetime.{0}` plus a causal order on its points, as data (shape (c)). |
-| `CausalGlobHyp.Prec` / `.Sep` / `.SepRegions` | 235 / 239 / 244 | The object's own causal order, separation, region separation. |
-| `CausalEmbedding` | 251 | `LocMorphism` that preserves and reflects the causal order. |
-| `CausalEmbedding.id` / `.comp` | 259 / 265 | Category structure. |
-| `LocCovMonoidFunctor` | 282 | Monoid-valued functor, pushes are monoid homs. |
-| `LocCovMonoidQFT` | 313 | Adds Einstein causality keyed on causal separation. NO time-slice field (see the caveat below). |
-| `CausalGlobHyp.mink` / `.region` | 323 / 329 | Minkowski space and its regions as causal objects. |
-| `CausalEmbedding.regionEmbed` / `.regionIncl` / `.symMorph` / `.symOnRegion` | 334 / 341 / 348 / 355 | Region embeddings, inclusions, causal symmetries. |
-| `traceRel` / `traceCon` / `TraceAlg` / `tracePush` | 525 / 529 / 533 / 557 | The spacelike trace monoid and its pushforward. |
-| `traceQFT` | 612 | The trace-monoid model of `LocCovMonoidQFT`. |
-| `freeFunctor` | 858 | Mutant: free monoids, every functor field, no causality. |
-| `CausalGlobHyp.ofMixin` | 979 | Objects from the s799 `CausalOrderOn` mixin. |
-| `TraceModel.ptA`, `ptB`, `detGen`, `detect`, `detectQ` | 628-682 | Witness points and the timelike-pair detector. |
-| `TraceModel.pointGen`, `pointCount`, `pointCountQ` | 694-718 | The point-`p` counter, on letters, words and traces (fix round; replaces the `ptB`-only counter). |
-| `TraceModel.timeSlab` | 746 | The open slab `|t| < 1` (fix round). |
+| `CausalGlobHyp` | 233 | `GlobHypSpacetime.{0}` plus a causal order on its points, as data (shape (c)). |
+| `CausalGlobHyp.Prec` / `.Sep` / `.SepRegions` | 238 / 242 / 247 | The object's own causal order, separation, region separation. |
+| `CausalEmbedding` | 254 | `LocMorphism` that preserves and reflects the causal order. |
+| `CausalEmbedding.id` / `.comp` | 262 / 268 | Category structure. |
+| `LocCovMonoidFunctor` | 285 | Monoid-valued functor, pushes are monoid homs. |
+| `LocCovMonoidQFT` | 316 | Adds Einstein causality keyed on causal separation. NO time-slice field (see the caveat below). |
+| `CausalGlobHyp.mink` / `.region` | 326 / 332 | Minkowski space and its regions as causal objects. |
+| `CausalEmbedding.regionEmbed` / `.regionIncl` / `.symMorph` / `.symOnRegion` | 337 / 344 / 351 / 358 | Region embeddings, inclusions, causal symmetries. |
+| `traceRel` / `traceCon` / `TraceAlg` / `tracePush` | 528 / 532 / 536 / 560 | The spacelike trace monoid and its pushforward. |
+| `traceQFT` | 615 | The trace-monoid model of `LocCovMonoidQFT`. |
+| `freeFunctor` | 861 | Mutant: free monoids, every functor field, no causality. |
+| `CausalGlobHyp.ofMixin` | 982 | Objects from the s799 `CausalOrderOn` mixin. |
+| `TraceModel.ptA`, `ptB`, `detGen`, `detect`, `detectQ` | 631-685 | Witness points and the timelike-pair detector. |
+| `TraceModel.pointGen`, `pointCount`, `pointCountQ` | 697-721 | The point-`p` counter, on letters, words and traces (fix round; replaces the `ptB`-only counter). |
+| `TraceModel.timeSlab` | 749 | The open slab `|t| < 1` (fix round). |
 
 Headline theorems:
 
 | Declaration | Line | Plain statement |
 |---|---|---|
-| `haagKastler_is_lcqft_on_minkowski_local` | 409 | **The corrected wall.** For every `LocCovMonoidQFT`, the Minkowski region net has isotony as a law (3 clauses), Haag-Kastler locality at full grade (observables of spacelike-separated regions commute after embedding), and covariance over causal symmetries. |
-| `haagKastler_is_lcqft_on_minkowski_local_hkLocality` | 454 | The locality clause with `HKTheory.locality`'s exact hypothesis `O₂ ⊆ causalComplement O₁`. |
-| `locCovMonoidFunctor_isotony_covariance` | 465 | Honest accounting: the isotony and covariance clauses hold for every `LocCovMonoidFunctor`, causality field or not. |
-| `trace_causality` | 587 | Einstein causality holds in the trace model (pure kernel). |
-| `locCovMonoidQFT_nonempty` | 620 | The class is inhabited by `traceQFT`. |
-| `trace_mink_timelike_noncomm` | 781 | Non-vacuity: in `traceQFT` the generators of the timelike pair `0`, `(1,0,0,0)` do not commute, so `A(Minkowski)` is non-commutative. |
-| `trace_refutes_range_keyed` | 810 | `{ptA}`, `{ptB}` have disjoint embedded ranges, yet their embedded generators do not commute. |
-| `trace_refutes_range_keyed_field` | 831 | The range-keyed causality field (the LCQFT.lean TODO) is false in `traceQFT`. |
-| `einsteinCausality_of_range_keyed` | 843 | (fix round) For every `LocCovMonoidFunctor`, the range-keyed field implies the corrected one (causally separated ranges are disjoint, by reflexivity of the order). With the previous row, the corrected field is strictly weaker. |
-| `freeFunctor_fails_locality` | 868 | Mutant control: without causality, the locality clause fails on `{0}`, `{(0,1,0,0)}`. |
-| `trace_push_not_surjective_of_notMem` | 893 | (fix round) In `traceQFT`, if `p ∉ O` then `A(O) → A(Minkowski)` is not surjective. |
-| `trace_push_surjective_iff` | 909 | (fix round) In `traceQFT`, `A(O) → A(Minkowski)` is surjective iff `O = Set.univ`. |
-| `trace_violates_timeSlice` | 940 | (fix round) For ANY predicate `IsCauchy` on causal embeddings that accepts the embedding of some region `O ≠ Set.univ`, the time-slice axiom "every `IsCauchy` push is surjective" is false in `traceQFT`. |
-| `trace_timeSlab_not_surjective` | 951 | (fix round) The open slab `|t| < 1` contains the hyperplane `t = 0` and is causally convex, yet its push in `traceQFT` is not surjective: a correctly keyed time-slice axiom fails too. |
-| `trace_local_not_surjective` | 970 | The degenerate U46-009 `IsCauchyMorphism` holds for `regionEmbed {ptA}`, and its push is not surjective. Only the first conjunct is U46-009-specific; the second is an instance of `trace_push_not_surjective_of_notMem`. |
-| `mink_eq_ofMixin` / `region_eq_ofMixin` | 985 / 989 | Shape (c) consumes the approved shape (a) by `rfl`. |
-| `isCausalSymmetry_dilation` / `dilation_not_isometric` | 1000 / 1019 | Boundary guard: `x ↦ 2x` is a causal symmetry and not an isometry, so the covariance clause includes dilations (besides orthochronous Poincare maps; time reversal is not a causal symmetry). |
+| `haagKastler_is_lcqft_on_minkowski_local` | 412 | **The corrected wall.** For every `LocCovMonoidQFT`, the Minkowski region net has isotony as a law (3 clauses), Haag-Kastler locality at full grade (observables of spacelike-separated regions commute after embedding), and covariance over causal symmetries. |
+| `haagKastler_is_lcqft_on_minkowski_local_hkLocality` | 457 | The locality clause with `HKTheory.locality`'s exact hypothesis `O₂ ⊆ causalComplement O₁`. |
+| `locCovMonoidFunctor_isotony_covariance` | 468 | Honest accounting: the isotony and covariance clauses hold for every `LocCovMonoidFunctor`, causality field or not. |
+| `trace_causality` | 590 | Einstein causality holds in the trace model (pure kernel). |
+| `locCovMonoidQFT_nonempty` | 623 | The class is inhabited by `traceQFT`. |
+| `trace_mink_timelike_noncomm` | 784 | Non-vacuity: in `traceQFT` the generators of the timelike pair `0`, `(1,0,0,0)` do not commute, so `A(Minkowski)` is non-commutative. |
+| `trace_refutes_range_keyed` | 813 | `{ptA}`, `{ptB}` have disjoint embedded ranges, yet their embedded generators do not commute. |
+| `trace_refutes_range_keyed_field` | 834 | The range-keyed causality field (the LCQFT.lean TODO) is false in `traceQFT`. |
+| `einsteinCausality_of_range_keyed` | 846 | (fix round) For every `LocCovMonoidFunctor`, the range-keyed field implies the corrected one (causally separated ranges are disjoint, by reflexivity of the order). With the previous row, the corrected field is strictly weaker. |
+| `freeFunctor_fails_locality` | 871 | Mutant control: without causality, the locality clause fails on `{0}`, `{(0,1,0,0)}`. |
+| `trace_push_not_surjective_of_notMem` | 896 | (fix round) In `traceQFT`, if `p ∉ O` then `A(O) → A(Minkowski)` is not surjective. |
+| `trace_push_surjective_iff` | 912 | (fix round) In `traceQFT`, `A(O) → A(Minkowski)` is surjective iff `O = Set.univ`. |
+| `trace_violates_timeSlice` | 943 | (fix round) For ANY predicate `IsCauchy` on causal embeddings that accepts the embedding of some region `O ≠ Set.univ`, the time-slice axiom "every `IsCauchy` push is surjective" is false in `traceQFT`. |
+| `trace_timeSlab_not_surjective` | 954 | (fix round) The open slab `|t| < 1` contains the hyperplane `t = 0` and is causally convex, yet its push in `traceQFT` is not surjective: a correctly keyed time-slice axiom fails too. |
+| `trace_local_not_surjective` | 973 | The degenerate U46-009 `IsCauchyMorphism` holds for `regionEmbed {ptA}`, and its push is not surjective. Only the first conjunct is U46-009-specific; the second is an instance of `trace_push_not_surjective_of_notMem`. |
+| `mink_eq_ofMixin` / `region_eq_ofMixin` | 988 / 992 | Shape (c) consumes the approved shape (a) by `rfl`. |
+| `isCausalSymmetry_dilation` / `dilation_not_isometric` | 1003 / 1022 | Boundary guard: `x ↦ 2x` is a causal symmetry and not an isometry, so the covariance clause includes dilations (besides orthochronous Poincare maps; time reversal is not a causal symmetry). |
 
-Helper theorems (all guarded): `CausalEmbedding.sep_map` 273, `CausalGlobHyp.mink_sepRegions_iff` 366,
-`TraceModel.map_id_apply` 488, `TraceModel.map_comp_apply` 495, `TraceModel.commute_map_words` 504,
-`traceCon_of_rel` 535, `trace_gen_commute` 540, `traceCon_le_ker` 547, `tracePush_coe` 560,
-`tracePush_mk'` 565, `tracePush_id` 570, `tracePush_comp` 576, `TraceModel.ptA_precedes_ptB` 633,
-`TraceModel.ptB_ne_ptA` 639, `TraceModel.detGen_commute` 649, `TraceModel.traceCon_mink_le_ker` 673,
-`TraceModel.old_cauchy_holds_for_point` 687, `TraceModel.pointGen_commute` 701,
-`TraceModel.traceCon_mink_le_ker_pointCount` 708, `TraceModel.pointCount_map_val` 721,
-`TraceModel.pointCountQ_push_of_notMem` 731, `TraceModel.pointCountQ_gen` 738,
-`TraceModel.timeZero_subset_timeSlab` 751, `TraceModel.timeSlab_causallyConvex` 759,
-`TraceModel.ptB_notMem_timeSlab` 768.
+Helper theorems (all guarded): `CausalEmbedding.sep_map` 276, `CausalGlobHyp.mink_sepRegions_iff` 369,
+`TraceModel.map_id_apply` 491, `TraceModel.map_comp_apply` 498, `TraceModel.commute_map_words` 507,
+`traceCon_of_rel` 538, `trace_gen_commute` 543, `traceCon_le_ker` 550, `tracePush_coe` 563,
+`tracePush_mk'` 568, `tracePush_id` 573, `tracePush_comp` 579, `TraceModel.ptA_precedes_ptB` 636,
+`TraceModel.ptB_ne_ptA` 642, `TraceModel.detGen_commute` 652, `TraceModel.traceCon_mink_le_ker` 676,
+`TraceModel.old_cauchy_holds_for_point` 690, `TraceModel.pointGen_commute` 704,
+`TraceModel.traceCon_mink_le_ker_pointCount` 711, `TraceModel.pointCount_map_val` 724,
+`TraceModel.pointCountQ_push_of_notMem` 734, `TraceModel.pointCountQ_gen` 741,
+`TraceModel.timeZero_subset_timeSlab` 754, `TraceModel.timeSlab_causallyConvex` 762,
+`TraceModel.ptB_notMem_timeSlab` 771.
 
 Removed in the fix round (superseded by the point-parametric counter; nothing outside this
 branch used them): `TraceModel.countGen`, `countB`, `countBQ`, `countGen_commute`,
@@ -109,33 +114,55 @@ the review. Additions beyond the spec, from the unit review probe: `trace_refute
 one-element model and the dilation clause; from the honesty review (fix round): the time-slice
 lemmas above and `einsteinCausality_of_range_keyed`.
 
-## Axioms (measured, `probes/check_axioms_fix_round.out`)
+## Axioms (measured, `probes/check_axioms_round2.out`)
 
-Census of every non-internal constant of both modules with `collectAxioms`:
+Census of every non-internal constant of both modules with `collectAxioms`, re-run on the
+round-2 build with the unchanged fix-round probe (`probes/check_axioms_fix_round.lean`, copied
+under a new name; its output differs from `probes/check_axioms_fix_round.out` only in the probe
+file name on two linter-warning lines):
 CausalComplementBridge 5 constants, 5 pure kernel; LCQFTCausalLocality 131 constants, 63 pure
-kernel. `sorryAx`: 0 occurrences in any axiom set.
+kernel. `sorryAx`: 0 occurrences in any axiom set. Grouped by measured axiom set (theorems
+first, then the definitions with the same set):
 
 * Bridge: all five theorems `[propext, Classical.choice, Quot.sound]`.
-* Wall, `_hkLocality`, `locCovMonoidFunctor_isotony_covariance`, `trace_refutes_range_keyed(_field)`,
-  `einsteinCausality_of_range_keyed`, `freeFunctor_fails_locality`, the four time-slice
-  theorems, `trace_local_not_surjective`: kernel three plus
-  `IsGloballyHyperbolicP.placeholder`, `HasCauchySurfaceP.placeholder`,
-  `CausallyConvexM.placeholder`, `PreservesOrientationM.placeholder`.
-* `traceQFT`, `locCovMonoidQFT_nonempty`: `[propext, Quot.sound]` plus `CausallyConvexM.placeholder`,
-  `PreservesOrientationM.placeholder` (no `Classical.choice`).
-* `trace_mink_timelike_noncomm`, `mink_eq_ofMixin`: kernel three plus `HasCauchySurfaceP.placeholder`,
-  `IsGloballyHyperbolicP.placeholder`.
-* Also NOT pure kernel, although they are trace-monoid lemmas: `tracePush_id`, `tracePush_comp`
-  (through `CausalEmbedding.id` / `.comp`, which use the `LocMorphism` default fields),
-  `TraceModel.detGen_commute`, `TraceModel.traceCon_mink_le_ker`,
-  `TraceModel.traceCon_mink_le_ker_pointCount`, `TraceModel.pointCountQ_push_of_notMem`,
-  `TraceModel.pointCountQ_gen` (through `mink` / `region`). The first submission's summary
-  wrongly grouped `tracePush_id` and `tracePush_comp` with the pure-kernel lemmas; the file's
-  guards (`assert_no_sorry`) were already correct.
-* Pure kernel: `CausalGlobHyp.Prec` / `.Sep` / `.SepRegions` / `.ofMixin`,
-  `CausalEmbedding.sep_map`, the free-monoid lemmas, `traceCon_of_rel`, `trace_gen_commute`,
-  `traceCon_le_ker`, `tracePush_coe`, `tracePush_mk'`, `trace_causality`, the witness-point and
-  time-slab lemmas, `isCausalSymmetry_dilation`, `dilation_not_isometric`.
+* Kernel three plus all four placeholders (`IsGloballyHyperbolicP.placeholder`,
+  `HasCauchySurfaceP.placeholder`, `CausallyConvexM.placeholder`,
+  `PreservesOrientationM.placeholder`): the wall, `_hkLocality`,
+  `locCovMonoidFunctor_isotony_covariance`, `trace_refutes_range_keyed(_field)`,
+  `freeFunctor_fails_locality`, the four time-slice theorems
+  (`trace_push_not_surjective_of_notMem`, `trace_push_surjective_iff`,
+  `trace_violates_timeSlice`, `trace_timeSlab_not_surjective`), `trace_local_not_surjective`,
+  `TraceModel.old_cauchy_holds_for_point`, `TraceModel.pointCountQ_push_of_notMem`; the
+  definitions `CausalEmbedding.regionEmbed` / `.regionIncl` / `.symMorph` / `.symOnRegion`.
+* `einsteinCausality_of_range_keyed`: kernel three plus `CausallyConvexM.placeholder`,
+  `PreservesOrientationM.placeholder` only, without `IsGloballyHyperbolicP.placeholder` or
+  `HasCauchySurfaceP.placeholder` (it is stated for every `LocCovMonoidFunctor` and mentions no
+  Minkowski object). Round 1 put it in the four-placeholder group, which overstated its debt.
+* `[propext, Quot.sound]` plus `CausallyConvexM.placeholder`, `PreservesOrientationM.placeholder`
+  (no `Classical.choice`): `locCovMonoidQFT_nonempty`, `tracePush_id`, `tracePush_comp`; the
+  definitions `traceQFT`, `freeFunctor`. `tracePush_id` and `tracePush_comp` reach the
+  placeholders through `CausalEmbedding.id` / `.comp`, which use the `LocMorphism` default
+  fields; the first submission's summary wrongly grouped them with the pure-kernel lemmas (the
+  file's `assert_no_sorry` guards were already correct).
+* Kernel three plus `HasCauchySurfaceP.placeholder`, `IsGloballyHyperbolicP.placeholder`:
+  `trace_mink_timelike_noncomm`, `mink_eq_ofMixin`, `region_eq_ofMixin`,
+  `CausalGlobHyp.mink_sepRegions_iff`, `TraceModel.detGen_commute`,
+  `TraceModel.traceCon_mink_le_ker`, `TraceModel.traceCon_mink_le_ker_pointCount`,
+  `TraceModel.pointCountQ_gen`; the definitions `CausalGlobHyp.mink` / `.region`,
+  `TraceModel.detectQ`, `TraceModel.pointCountQ`.
+* `CausallyConvexM.placeholder`, `PreservesOrientationM.placeholder` only, no kernel axiom:
+  the definitions `CausalEmbedding.id` / `.comp` and the structures `LocCovMonoidFunctor`,
+  `LocCovMonoidQFT` with their generated constants (their two `mk.injEq` lemmas also carry
+  `propext`).
+* Pure kernel (a subset of the kernel three): every bridge theorem, `CausalGlobHyp.Prec` /
+  `.Sep` / `.SepRegions` / `.ofMixin`, `CausalEmbedding.sep_map`, the free-monoid lemmas,
+  `traceCon_of_rel`, `trace_gen_commute`, `traceCon_le_ker`, `tracePush_coe`, `tracePush_mk'`,
+  `trace_causality`, the witness lemmas `TraceModel.ptA_precedes_ptB`, `ptB_ne_ptA`,
+  `pointGen_commute`, `pointCount_map_val`, the three time-slab lemmas,
+  `isCausalSymmetry_dilation`, `dilation_not_isometric`; the definitions `traceRel`,
+  `traceCon`, `TraceAlg`, `tracePush`, `TraceModel.ptA` / `ptB` / `detGen` / `detect` /
+  `pointGen` / `pointCount` / `timeSlab`; the structures `CausalGlobHyp`, `CausalEmbedding`
+  with their generated constants (empty axiom set, except `[propext]` for their `mk.injEq`).
 
 The placeholders are LCQFT.lean's pre-existing debt, inherited through the default fields of
 `GlobHypSpacetime` and `LocMorphism`; this submission adds none.
@@ -173,10 +200,12 @@ The placeholders are LCQFT.lean's pre-existing debt, inherited through the defau
   Haag-Kastler recovery); four of the five clauses are functoriality.
 * No C*-structure, no state or vacuum, no Poincare representation, no dynamics. `traceQFT` is a
   combinatorial model, not a physical QFT. No universal property of `traceQFT` among models of
-  the class is stated or proved (it is not initial: its trivial natural endomorphism makes maps
-  out of it non-unique). What is true is per object: `TraceAlg M` is the monoid presented by
-  the points of `M` with exactly the spacelike commutation relations, and `Con.lift` gives that
-  presentation its universal property.
+  the class is stated or proved (informal remark, not kernel-checked: under the evident notion
+  of morphism, which the file does not define, it is not initial, because the identity and the
+  trivial family sending everything to `1` are two different endomorphisms). What is true is
+  per object: `TraceAlg M` is the monoid presented by the points of `M` with exactly the
+  spacelike commutation relations, and `Con.lift` gives that presentation its universal
+  property.
 * Regions carry the ambient causal order restricted to the region; this is the region's own
   order only for causally convex regions.
 * The domain category is causal, not isometric: dilations are causal symmetries, so whether
@@ -200,7 +229,7 @@ option: changing the statement, retiring or re-pointing the record, or moving th
 Mischa's decision (DIRECTIVES s837).
 
 HaagKastler.lean / hasMassGap dependency, measured with proof bodies included
-(`probes/check_axioms_fix_round.out`, walker using `value? (allowOpaque := true)`): 130 of the 131
+(`probes/check_axioms_round2.out`, walker using `value? (allowOpaque := true)`): 130 of the 131
 LCQFTCausalLocality constants (the wall, every trace-model and time-slice headline) have 0
 HaagKastler.lean constants and 0 hasMassGap constants in their closure. Only `_hkLocality`
 reaches HaagKastler.lean (`causalComplement`, `lorentzInner_sub_self_comm`). In the bridge,
@@ -213,7 +242,7 @@ two wedge-subset lemmas, `rightWedge`, `leftWedge`, `closedRightWedge`, `closedL
 `causalComplement_antitone`, four `causalComplement_*Wedge` lemmas, `causalCompletion`,
 `causalCompletion.eq_1`, `causalCompletion_mono`, two `causalCompletion_*Wedge` lemmas), and 2
 Lorentz-form lemmas (`lorentzInner_self_eq`, `lorentzInner_sub_self_comm`). Full list:
-`probes/check_axioms_fix_round.out`. The other bridge theorems reach 1
+`probes/check_axioms_round2.out`. The other bridge theorems reach 1
 or 2 (`causalComplement`, `lorentzInner_sub_self_comm`). No bridge or locality constant has a
 hasMassGap-named constant or `sorryAx` in its closure.
 
@@ -319,3 +348,31 @@ Non-blocking notes, all addressed:
   reviewer's `rh_probe.lean` (with their `.out`) copied to `probes/`, sha256 in
   `build-receipt.json`.
 * longLine warnings: house style, unchanged.
+
+## Round 2 (2026-11-07, polish after the round-1 recheck, verdict accept)
+
+Documentation-only. No declaration statement, body, name or guard changed; the census output
+is the same as the fix round's (see "Axioms").
+
+* `LCQFTCausalLocality.lean`, module docstring "Where it breaks", first bullet: "every
+  trace-model headline" is now "every trace-model headline except `trace_causality`", which is
+  pure kernel (`[propext, Quot.sound]`). The same bullet now names the non-pure helpers
+  exactly (`TraceModel.old_cauchy_holds_for_point` and the detector and point-counter lemmas on
+  the Minkowski trace algebra), and lists the pure witness lemmas by name instead of "the
+  witness-point lemmas", which could be read as including `old_cauchy_holds_for_point`. The
+  edit adds 3 lines, and every declaration follows it, so each moved down by 3; the line columns
+  above were recomputed from the round-2 file.
+* README "Axioms": regrouped by measured axiom set. `einsteinCausality_of_range_keyed` moved out
+  of the four-placeholder group into its own bullet (kernel three plus `CausallyConvexM` and
+  `PreservesOrientationM` placeholders only). `region_eq_ofMixin`,
+  `CausalGlobHyp.mink_sepRegions_iff`, `TraceModel.old_cauchy_holds_for_point` and the
+  definitions are now placed in their groups, so the list covers every constant in the census.
+* README "What this does NOT prove": the claim that `traceQFT` is not initial is now labelled
+  an informal remark, not kernel-checked, using the wording of the `traceQFT` docstring.
+* README line counts: 1151 (`wc -l`) for the edited module, with the linter's +1 explained.
+* Receipts: both module targets built through the wrapper (exit 0; LCQFTCausalLocality
+  recompiled, the unchanged CausalComplementBridge replayed); census, detectors and module-header
+  linter re-run; `build-receipt.json` regenerated for round 2 (it keeps pointers to the earlier
+  receipts' probes) and `detectors.txt` given a round-2 section; the census output is
+  `probes/check_axioms_round2.out`.
+
