@@ -1,0 +1,9 @@
+DensityLeafDecay.lean:64:24: error: Application type mismatch: The argument
+  hcnorm
+has type
+  ‖c - c₀‖ < ε
+but is expected to have type
+  ‖c - c₀‖ < ε / 2
+in the application
+  hvan (t + τ) c hτ hcnorm
+'PhysProof.DensityRoute.gaussian_decay_of_cylinder' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

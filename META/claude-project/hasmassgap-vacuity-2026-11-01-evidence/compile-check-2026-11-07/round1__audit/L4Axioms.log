@@ -1,0 +1,52 @@
+'PhysProof.causalComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DoubleCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.GNS_Hilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.HKTheory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.HKTheory.hasMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.HKTheory.hasCausallyCompleteMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.wightman_to_haagKastler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.borchers_wightman_hk_net' depends on axioms: [propext,
+ Classical.choice,
+ borchers_wightman_hk_net,
+ Quot.sound]
+'PhysProof.borchers_wightman_hk_gap_transfer' depends on axioms: [propext,
+ Classical.choice,
+ borchers_wightman_hk_gap_transfer,
+ borchers_wightman_hk_net,
+ Quot.sound]
+'PhysProof.BorchersWightmanHKNetProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.borchersWightmanHKNetProperty' depends on axioms: [propext,
+ Classical.choice,
+ borchers_wightman_hk_gap_transfer,
+ borchers_wightman_hk_net,
+ Quot.sound]
+'PhysProof.wightman_to_haagKastler_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ borchers_wightman_hk_gap_transfer,
+ borchers_wightman_hk_net,
+ Quot.sound]
+'PhysProof.BorchersWightmanHKNetProperty.hk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorchersWightmanHKNetProperty.gap_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorchersWightmanHKNetProperty.hk_hasMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorchersWightmanHKNetProperty.localAlgebraNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorchersWightmanHKNetProperty.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorchersWightmanHKNetProperty.poincareAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorchersWightmanHKNetProperty.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorchersWightmanHKNetProperty.vacuum_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorchersWightmanHKNetProperty.vacuum_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorchersWightmanHKNetProperty.vacuum_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BorchersWightmanHKNetProperty.exists_hk_hasMassGap_of_qft' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BorchersWightmanHKNetProperty.iff_existential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.massGap_information_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.HKTheory.hasCausallyCompleteMassGap_of_hasMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.HKTheory.hasCausallyCompleteMassGap_apply_of_causallyComplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarUniformCovarianceTransfer.hasMassGap_of_bounded_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarUniformCovarianceTransfer.hasCausallyCompleteMassGap_of_bounded_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

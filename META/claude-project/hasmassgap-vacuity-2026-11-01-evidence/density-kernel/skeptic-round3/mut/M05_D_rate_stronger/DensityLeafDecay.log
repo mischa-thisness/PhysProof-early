@@ -1,0 +1,44 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+DensityLeafDecay.lean:110:13: error: unsolved goals
+κ : ℝ
+u : ℝ → E3 → ℝ
+hT : GaussianTransmutation κ u
+C : ℝ
+hC : ∀ (t : ℝ) (x : E3), |u t x| ≤ C
+T' ε : ℝ
+hε : 0 < ε
+c₀ : E3
+hvan : ∀ (t : ℝ) (x : E3), |t| < T' → ‖x - c₀‖ < ε → u t x = 0
+t : ℝ
+ht : |t| < T'
+a : E3
+hC0 : 0 ≤ C
+Dm : ℝ := T' - |t|
+hDm : Dm = T' - |t|
+hDpos : 0 < Dm
+l : ℝ
+hl : max 1 (‖a‖ / (2 * ε) + 1) ≤ l
+hl1 : 1 ≤ l
+hl2 : ‖a‖ / (2 * ε) + 1 ≤ l
+hl0 : 0 < l
+c : E3 := c₀ + (2 * l)⁻¹ • a
+hc : c = c₀ + (2 * l)⁻¹ • a
+hcnorm : ‖c - c₀‖ < ε
+hshift :
+  ∫ (y : E3), Real.exp (-l * ‖y‖ ^ 2) * (Real.exp (inner ℝ a y) * u t (c₀ + y)) =
+    Real.exp (‖a‖ ^ 2 / (4 * l)) * ∫ (x : E3), Real.exp (-l * ‖x - c‖ ^ 2) * u t x
+htime : |∫ (τ : ℝ), Real.exp (-l * τ ^ 2) * u (t + τ) c| ≤ C * Real.exp (Dm ^ 2) * √Real.pi * Real.exp (-l * Dm ^ 2)
+hscal : 0 ≤ Real.pi / l * Real.exp (κ / l)
+h1 : Real.exp (‖a‖ ^ 2 / (4 * l)) ≤ Real.exp (‖a‖ ^ 2 / 4)
+h2 : Real.pi / l ≤ Real.pi
+h3 : Real.exp (κ / l) ≤ Real.exp |κ|
+hprod : Real.pi / l * Real.exp (κ / l) ≤ Real.pi * Real.exp |κ|
+⊢ Real.exp (‖a‖ ^ 2 * (1 / 4)) * Real.pi * Real.exp |κ| * C * Real.exp (Dm ^ 2) * √Real.pi * Real.exp (-(Dm ^ 2 * l)) =
+    Real.exp (‖a‖ ^ 2 * (1 / 4)) * Real.pi * Real.exp |κ| * C * Real.exp (Dm ^ 2) * √Real.pi *
+      Real.exp (-l - l * T' * 2 + l * T' * |t| * 2 - l * T' ^ 2 + l * |t| * 2 - l * |t| ^ 2)
+'PhysProof.DensityRoute.gaussian_decay_of_cylinder' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

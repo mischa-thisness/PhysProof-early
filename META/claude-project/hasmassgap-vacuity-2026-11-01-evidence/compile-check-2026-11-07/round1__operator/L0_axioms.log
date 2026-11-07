@@ -1,0 +1,23 @@
+'PhysProof.FreeScalarFiniteTubeCovarianceReduction.actual_pair_incompatibility_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarFiniteTubeCovarianceReduction.no_bounded_estimate_of_tube_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarFiniteTubeCovarianceReduction.covariance_error_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarSeparatedCovarianceNonzero.separated_box_nonzero_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarFiniteTubeGeometry.tube_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarFiniteTubeGeometry.tube_locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarFiniteTubeGeometry.sequence_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarVacuumAlgebraNet.theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SegalSmearingStrongContinuity.continuous_smearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+FreeScalarFiniteTubeCovarianceReduction.TubeVacuumApproximation : (m : ℝ) →
+  (hm : 0 < m) → FreeScalarNormControlledApproximation.Op m hm → ℝ → Prop
+def PhysProof.FreeScalarFiniteTubeCovarianceReduction.TubeVacuumApproximation : (m : ℝ) →
+  (hm : 0 < m) → FreeScalarNormControlledApproximation.Op m hm → ℝ → Prop :=
+fun m hm D K =>
+  ∀ (n : ℕ) (ε : ℝ), 0 < ε → ∃ Dn, ‖↑Dn‖ ≤ K ∧ ‖(↑Dn - D) (BoseFockSpace.vacuum (OneParticleSpace m hm))‖ < ε

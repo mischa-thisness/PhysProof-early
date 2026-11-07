@@ -1,0 +1,17 @@
+DensityLeafExpMoments.lean:109:40: error: Application type mismatch: The argument
+  Metric.isOpen_ball
+has type
+  IsOpen (Metric.ball ?m.1399 ?m.1400)
+but is expected to have type
+  IsOpen K
+in the application
+  Measure.eqOn_open_of_ae_eq ?m.1396 Metric.isOpen_ball
+DensityLeafExpMoments.lean:109:35: error: Application type mismatch: The argument
+  hae2
+has type
+  h =ᵐ[volume.restrict (Metric.ball 0 R)] 0
+but is expected to have type
+  h =ᵐ[Measure.restrict ?m.1391 K] fun x => 0
+in the application
+  Measure.eqOn_open_of_ae_eq hae2
+'PhysProof.DensityRoute.eq_zero_of_exp_moments' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

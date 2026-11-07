@@ -1,0 +1,20 @@
+DensitySkeleton.lean:98:11: error: Application type mismatch: The argument
+  ht
+has type
+  |t| < T - r + 1
+but is expected to have type
+  |(t, x).1| < T - r
+in the application
+  And.intro ht
+DensitySkeleton.lean:139:77: error: Application type mismatch: The argument
+  hdiamond
+has type
+  |z.1| + ‖z.2 - spatialPart (tubeCenter T)‖ < T - r
+but is expected to have type
+  |z.1| + ‖z.2 - spatialPart (tubeCenter T)‖ < T - r + 1
+in the application
+  coefficient_vanishes_on_diamond m hm v hr hvan f₀ hsupp z.1 z.2 hdiamond
+'PhysProof.DensityRoute.unique_continuation_of_transmutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.tube_annihilator_propagates' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.oneParticleTubeDensity' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.not_hasMassGap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

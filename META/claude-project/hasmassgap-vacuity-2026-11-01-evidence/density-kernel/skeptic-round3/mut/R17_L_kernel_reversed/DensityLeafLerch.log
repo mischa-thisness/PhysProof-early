@@ -1,0 +1,75 @@
+DensityLeafLerch.lean:50:2: error: linarith failed to find a contradiction
+R Λ : ℝ
+x : E3
+this : Real.exp (-Real.exp (Λ * (R ^ 2 - ‖x‖ ^ 2))) ≤ 1
+a✝ : 1 - Real.exp (-Real.exp (Λ * (‖x‖ ^ 2 - R ^ 2))) < 0
+⊢ False
+failed
+DensityLeafLerch.lean:59:4: error: linarith failed to find a contradiction
+case pos
+R Λ l₀ : ℝ
+hl₀ : 0 ≤ l₀
+hl : l₀ ≤ Λ
+x : E3
+hx : ‖x‖ ^ 2 ≤ R ^ 2
+h1 : 1 ≤ Real.exp (l₀ * (R ^ 2 - ‖x‖ ^ 2))
+h2 : 0 < Real.exp (-Real.exp (Λ * (R ^ 2 - ‖x‖ ^ 2)))
+a✝ : Real.exp (l₀ * (R ^ 2 - ‖x‖ ^ 2)) < 1 - Real.exp (-Real.exp (Λ * (‖x‖ ^ 2 - R ^ 2)))
+⊢ False
+failed
+DensityLeafLerch.lean:64:4: error: linarith failed to find a contradiction
+case neg
+R Λ l₀ : ℝ
+hl₀ : 0 ≤ l₀
+hl : l₀ ≤ Λ
+x : E3
+hx : ¬‖x‖ ^ 2 ≤ R ^ 2
+hneg : R ^ 2 - ‖x‖ ^ 2 ≤ 0
+h1 : -Real.exp (Λ * (R ^ 2 - ‖x‖ ^ 2)) + 1 ≤ Real.exp (-Real.exp (Λ * (R ^ 2 - ‖x‖ ^ 2)))
+h2 : Real.exp (Λ * (R ^ 2 - ‖x‖ ^ 2)) ≤ Real.exp (l₀ * (R ^ 2 - ‖x‖ ^ 2))
+a✝ : Real.exp (l₀ * (R ^ 2 - ‖x‖ ^ 2)) < 1 - Real.exp (-Real.exp (Λ * (‖x‖ ^ 2 - R ^ 2)))
+⊢ False
+failed
+DensityLeafLerch.lean:120:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (1 - Real.exp (-Real.exp (Λ * (R ^ 2 - ‖x‖ ^ 2)))) * g x
+in the target expression
+  ∑' (k : ℕ), F k x = (1 - Real.exp (-Real.exp (Λ * (‖x‖ ^ 2 - R ^ 2)))) * g x
+
+g : E3 → ℝ
+hint : ∀ (l : ℝ), 0 < l → Integrable (fun x => Real.exp (-l * ‖x‖ ^ 2) * g x) volume
+D K l₀ : ℝ
+hl₀ : 0 < l₀
+hdecay : ∀ (l : ℝ), l₀ ≤ l → |∫ (x : E3), Real.exp (-l * ‖x‖ ^ 2) * g x| ≤ K * Real.exp (-l * D ^ 2)
+R Λ : ℝ
+hΛ : l₀ ≤ Λ
+hΛ0 : 0 < Λ
+lk : ℕ → ℝ := fun k => (↑k + 1) * Λ
+hlk : ∀ (k : ℕ), 0 < lk k
+hlk' : ∀ (k : ℕ), l₀ ≤ lk k
+ck : ℕ → ℝ := fun k => (-1) ^ k * Real.exp (lk k * R ^ 2) / ↑(k + 1)!
+F : ℕ → E3 → ℝ := fun k x => ck k * (Real.exp (-lk k * ‖x‖ ^ 2) * g x)
+hFint : ∀ (k : ℕ), Integrable (F k) volume
+hck : ∀ (k : ℕ), |ck k| = Real.exp (Λ * R ^ 2) ^ (k + 1) / ↑(k + 1)!
+hFnorm : ∀ (k : ℕ), ∫ (x : E3), ‖F k x‖ ≤ |ck k| * ∫ (x : E3), ‖Real.exp (-Λ * ‖x‖ ^ 2) * g x‖
+hsummable : Summable fun k => ∫ (x : E3), ‖F k x‖
+x : E3
+h :
+  HasSum (fun i => (-1) ^ i * Real.exp (Λ * (R ^ 2 - ‖x‖ ^ 2)) ^ (i + 1) / ↑(i + 1)! * g x)
+    ((1 - Real.exp (-Real.exp (Λ * (R ^ 2 - ‖x‖ ^ 2)))) * g x)
+⊢ ∑' (k : ℕ), F k x = (1 - Real.exp (-Real.exp (Λ * (‖x‖ ^ 2 - R ^ 2)))) * g x
+DensityLeafLerch.lean:222:8: error: Type mismatch: After simplification, term
+  h3
+ has type
+  Tendsto (fun x_1 => (1 - Real.exp (-Real.exp (Λ x_1 * (R ^ 2 - ‖x‖ ^ 2)))) * g x) atTop (𝓝 (g x))
+but is expected to have type
+  Tendsto (fun n => (1 - Real.exp (-Real.exp (Λ n * (‖x‖ ^ 2 - R ^ 2)))) * g x) atTop (𝓝 (g x))
+DensityLeafLerch.lean:235:8: error: Type mismatch: After simplification, term
+  h3
+ has type
+  Tendsto (fun x_1 => (1 - Real.exp (-Real.exp (Λ x_1 * (R ^ 2 - ‖x‖ ^ 2)))) * g x) atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun n => (1 - Real.exp (-Real.exp (Λ n * (‖x‖ ^ 2 - R ^ 2)))) * g x) atTop (𝓝 0)
+'PhysProof.DensityRoute.closedBall_integral_eq_zero_of_gaussian_decay' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

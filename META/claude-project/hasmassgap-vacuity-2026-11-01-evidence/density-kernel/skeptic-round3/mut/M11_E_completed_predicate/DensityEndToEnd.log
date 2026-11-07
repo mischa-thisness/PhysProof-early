@@ -1,0 +1,16 @@
+DensityEndToEnd.lean:16:14: error: Type mismatch
+  not_hasMassGap_of_oneParticleTubeDensity m hm (oneParticleTubeDensity m hm)
+has type
+  ∀ (Δ : ℝ), ¬(FreeScalarVacuumAlgebraNet.theory m hm).hasMassGap Δ
+but is expected to have type
+  ∀ (Δ : ℝ), ¬(FreeScalarVacuumAlgebraNet.theory m hm).hasCausallyCompleteMassGap Δ
+'PhysProof.DensityRoute.oneParticleTubeDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.free_scalar_not_hasMassGap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.witnessTubeDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.symplecticTubeUniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.DensityRoute.free_scalar_not_hasMassGap_via_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.DensityRoute.free_scalar_not_hasMassGap_via_symplectic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

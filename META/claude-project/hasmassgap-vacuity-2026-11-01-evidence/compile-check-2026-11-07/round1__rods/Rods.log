@@ -1,0 +1,42 @@
+PhysProof.Rods.completed_separation_without_collar : ∀ (d r : ℝ),
+  0 < d →
+    0 < r →
+      ∃ O V,
+        IsOpen O ∧
+          IsOpen V ∧
+            Bornology.IsBounded O ∧
+              Bornology.IsBounded V ∧
+                O.Nonempty ∧
+                  V.Nonempty ∧
+                    PhysProof.causalCompletion O = O ∧
+                      PhysProof.causalCompletion V = V ∧
+                        V ⊆ PhysProof.causalComplement O ∧
+                          (∀ x ∈ PhysProof.causalCompletion O,
+                              ∀ y ∈ PhysProof.causalCompletion V, d ^ 2 ≤ PhysProof.lorentzInner (x - y) (x - y)) ∧
+                            ∀ (u : PhysProof.MinkowskiSpace),
+                              PhysProof.lorentzInner u u = -1 →
+                                ¬PhysProof.FreeScalarLorentzFrameClustering.HasDirectionCollar O V u r
+def PhysProof.FreeScalarLorentzFrameClustering.HasDirectionCollar : Set PhysProof.MinkowskiSpace →
+  Set PhysProof.MinkowskiSpace → PhysProof.MinkowskiSpace → ℝ → Prop :=
+fun O V u r =>
+  ∀ (t : ℝ),
+    |t| < r → PhysProof.FreeScalarLorentzFrameClustering.directionTranslate u t V ⊆ PhysProof.causalComplement O
+def PhysProof.FreeScalarLorentzFrameClustering.directionTranslate : PhysProof.MinkowskiSpace →
+  ℝ → Set PhysProof.MinkowskiSpace → Set PhysProof.MinkowskiSpace :=
+fun u t O => (fun x => x + t • u) '' O
+def PhysProof.causalComplement : Set PhysProof.MinkowskiSpace → Set PhysProof.MinkowskiSpace :=
+fun O => {x | ∀ y ∈ O, PhysProof.lorentzInner (x - y) (x - y) > 0}
+def PhysProof.causalCompletion : Set PhysProof.MinkowskiSpace → Set PhysProof.MinkowskiSpace :=
+fun O => PhysProof.causalComplement (PhysProof.causalComplement O)
+'PhysProof.Rods.completed_separation_without_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Rods.completed_separation_without_collar_with_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Rods.rods_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Rods.rods_no_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Rods.rods_square_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Rods.completion_rod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Rods.generic_agrees_with_rightWedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Rods.slab_not_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Rods.parallel_rods_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Rods.parallel_rods_square' depends on axioms: [propext, Classical.choice, Quot.sound]

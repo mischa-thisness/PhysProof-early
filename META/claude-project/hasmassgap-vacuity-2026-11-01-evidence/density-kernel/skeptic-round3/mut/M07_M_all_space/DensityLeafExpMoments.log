@@ -1,0 +1,7 @@
+DensityLeafExpMoments.lean:109:2: error: Type mismatch
+  Measure.eqOn_open_of_ae_eq hae2 Metric.isOpen_ball (Continuous.continuousOn hc) continuousOn_const
+has type
+  Set.EqOn h 0 (Metric.ball 0 R)
+but is expected to have type
+  ∀ (x : E3), h x = 0
+'PhysProof.DensityRoute.eq_zero_of_exp_moments' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
