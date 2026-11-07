@@ -28,7 +28,8 @@ sketched what an honest restatement needs:
 
 This module DEFINES those objects from in-tree material and proves what can be
 proved about them today. It states the resulting shape as a `Prop`
-(`LatticeGapRung4`), and does not assert it.
+(`LatticeGapRung4`), and does not assert it for any `N ≥ 2`. At the
+degenerate ranks `N ≤ 1` it is a theorem with no physical content (section D).
 
 ## Physics
 
@@ -48,12 +49,20 @@ proved about them today. It states the resulting shape as a `Prop`
 * **Clustering rate.** `ValidClusterRateAt N β r` says the `SU(N)` Wilson
   measure `wilsonGibbs (torusPlaquettes 4 L) β` clusters exponentially at rate
   `r` in the plaquette-graph separation `SeparatedAt`, with one prefactor `C`
-  that may depend on `β` but is uniform in the torus side `L`, the supports
-  and the observables. Uniformity in `L` is what makes the rate a statement
+  that may depend on `N`, `β` and `r` (it is chosen after them) but is uniform
+  in the torus side `L`, the supports `S`, `T`, the cutoff `m` and the
+  observables `F`, `G`. Uniformity in `L` is what makes the rate a statement
   about large volume: at one fixed `L` the separation is bounded, so for a
   single `L` any `r` would be valid with a large enough `C` (argued, not
   kernel-checked). `clusterRateAt N β` is the `ℝ≥0∞`
   supremum of the valid rates.
+* **Degenerate ranks `N ≤ 1`.** `SU(0)` and `SU(1)` are one-point groups
+  (`gaugeGroup_subsingleton_of_le_one`), so every observable is constant,
+  every covariance is `0`, every rate is valid and `clusterRateAt N β = ⊤` at
+  every `β` (`clusterRateAt_of_le_one`). Hence `LatticeGapRung4 0` and
+  `LatticeGapRung4 1` are theorems (`latticeGapRung4_zero`,
+  `latticeGapRung4_one`), with no physical content. Only `N ≥ 2` carries the
+  mass-gap question.
 * **Rung-4 shape.** `Rung4Shape m β` says `c · a ≤ m (β a)` for all small
   `a`, i.e. the physical gap `m (β a) / a` has a positive floor near the
   continuum. `LatticeGapRung4 N := Rung4Shape (clusterRateAt N) (wilsonBetaOneLoop N)`.
@@ -71,12 +80,17 @@ proved about them today. It states the resulting shape as a `Prop`
   `wilsonBetaOneLoop_mem_window`, `rung4_inequality_on_strong_window` (the
   rung-4 inequality with `c = log 2` on `[a*, 1)`), `strongWindowSpacing_two_gt`
   (`a* > 0.97` for `SU(2)`).
-* (D) `Rung4Shape`, `LatticeGapRung4` (a `def`, not asserted); the controls
+* (D) `Rung4Shape`, `LatticeGapRung4` (a `def`, not asserted at `N ≥ 2`); the controls
   `rung4Shape_exp_neg_log` (holds on a non-degenerate input),
   `not_rung4Shape_exp_neg_two_log` (mutant: fails), `not_rung4Shape_zero`
   (zero rate fails); the traps `rung4Shape_constant_strong_coupling` and
   `rung4_of_eventually_top`; and `rung4Shape_wilsonBetaOneLoop_eventually_pos`
-  with its corollary `latticeGapRung4_eventually_pos`.
+  with its corollary `latticeGapRung4_eventually_pos`. The degenerate ranks
+  (added 2026-11-07 after review): `gaugeGroup_subsingleton_of_le_one`,
+  `not_subsingleton_gaugeGroup_two` (mutant: the degeneracy stops at `N = 2`),
+  `validClusterRateAt_of_le_one`, `clusterRateAt_of_le_one`,
+  `validClusterRateAt_one`, `clusterRateAt_one`, `latticeGapRung4_zero`,
+  `latticeGapRung4_one` (the eventually-`⊤` trap realised at `N = 1`).
 * (E) The dropped object: `PinnedPrefactorBound`, `separatedAt_zero`,
   `pinnedPrefactorBound_of_validDecayRate`, `pinnedPrefactorBound_strong`,
   `pinnedPrefactorBound_of_strongCouplingDecayRate_pos`,
@@ -129,15 +143,29 @@ the proposed restatement FALSE rather than open:
   (`strongWindowSpacing_two_gt`).
 * One-loop prescription with `Λ = 1`; no two-loop scaling, no Balaban UV
   stability, no infinite-volume limit, no physical-distance conversion.
-* `LatticeGapRung4 N` is **not asserted**. It is the open lattice mass-gap
-  problem along a gap-independent trajectory: proving it needs exponential
-  clustering at every weak coupling with the correct asymptotic scaling.
+* `LatticeGapRung4 N` is **not asserted for any `N ≥ 2`**. For `N ≥ 2` it is
+  the open lattice mass-gap problem along a gap-independent trajectory:
+  proving it needs exponential clustering at every weak coupling with the
+  correct asymptotic scaling. For `N ≤ 1` it is a degenerate theorem
+  (`latticeGapRung4_zero`, `latticeGapRung4_one`) and says nothing about
+  Yang-Mills. Any declaration promoted from it must carry `(hN : 2 ≤ N)`.
   Whether it becomes a sorry-bearing declaration beside the original target
   (a public open-count change) is the owner's decision.
-* Finiteness of `clusterRateAt N β` at any `β > 0` is not proved, and no
-  nonzero separated covariance is exhibited. `rung4_of_eventually_top` shows
-  why that matters: a rate that is eventually `⊤` would make `LatticeGapRung4`
-  hold for no physical reason.
+* Finiteness of the rate fails at `N ≤ 1`: there `clusterRateAt N β = ⊤` at
+  every `β` (`clusterRateAt_of_le_one`). For `N ≥ 2`, finiteness of
+  `clusterRateAt N β` at any `β > 0` is not proved, and no nonzero separated
+  covariance is exhibited. `rung4_of_eventually_top` shows why that matters:
+  a rate that is eventually `⊤` makes `LatticeGapRung4` hold for no physical
+  reason, and at `N = 1` this trap is realised (`latticeGapRung4_one`).
+* There is no kernel non-vacuity control for `LatticeGapRung4 N` itself at
+  `N ≥ 2`. The positive and mutant controls are on `Rung4Shape` with
+  synthetic inputs. That `LatticeGapRung4 N` is a meaningful, expected-true
+  statement for `N ≥ 2` rests on the argued weak-coupling physics only, not
+  on anything kernel-checked: if a physical mass `M` exists, two-loop
+  asymptotic scaling makes the lattice rate along the one-loop map behave
+  like `(M / Λ) · (2 log a⁻¹)^(b₁ / (2 b₀²)) · a` with `b₁ > 0`, so the floor
+  `c · a` would hold with room to spare (Montvay and Münster, asymptotic
+  scaling).
 * The brick shows only that the objects of the s920 sketch can be defined
   without gap input. It refutes nothing in the kernel and closes nothing: the
   target in `LatticeLimit.lean` keeps its `sorry`, and no statement there is
@@ -229,10 +257,14 @@ theorem wilsonBetaOneLoop_pos (N : ℕ) (hN : 1 ≤ N) {a : ℝ} (ha : 0 < a) (h
 /-! ## (B) A volume-uniform clustering rate with an existential prefactor -/
 
 /-- `r` is a valid clustering rate of the `SU(N)` Wilson measure at coupling
-`β` when one prefactor `C ≥ 0` (allowed to depend on `β`, on nothing else)
-bounds every separated covariance by `C · MF · MG · |S| · exp (-r m)`, for
-every torus side `L`, all disjoint supports, every separation cutoff `m` and
-every bounded measurable local observable pair.
+`β` when one prefactor `C ≥ 0` bounds every separated covariance by
+`C · MF · MG · |S| · exp (-r m)`, for every torus side `L`, all disjoint
+supports, every separation cutoff `m` and every bounded measurable local
+observable pair. `C` is chosen after `N`, `β` and `r`, so it may depend on
+them; it is uniform in `L`, `S`, `T`, `m`, `F` and `G`.
+
+At `N ≤ 1` the predicate holds for every `β` and `r`
+(`validClusterRateAt_of_le_one`): the gauge group is a single point.
 
 Unlike the in-tree `ValidDecayRate` (prefactor pinned to `3 |S| / 5`, every
 `N` at once), the prefactor is existential and `N` is fixed. Section (E)
@@ -249,8 +281,9 @@ def ValidClusterRateAt (N : ℕ) (β r : ℝ) : Prop :=
 
 /-- The volume-uniform clustering rate of the `SU(N)` Wilson measure at
 coupling `β`, in lattice units: the `ℝ≥0∞` supremum of the valid rates.
-It is not a spectral gap and no transfer operator appears; its finiteness at
-`β > 0` is not proved. -/
+It is not a spectral gap and no transfer operator appears. Finiteness fails
+at `N ≤ 1`, where the rate is `⊤` at every `β` (`clusterRateAt_of_le_one`).
+For `N ≥ 2` its finiteness at `β > 0` is not proved. -/
 def clusterRateAt (N : ℕ) (β : ℝ) : ℝ≥0∞ :=
   ⨆ (r : ℝ) (_ : ValidClusterRateAt N β r), ENNReal.ofReal r
 
@@ -390,7 +423,11 @@ def Rung4Shape (m : ℝ → ℝ≥0∞) (β : ℝ → ℝ) : Prop :=
 /-- **The rung-4 statement, as a `Prop` only.** Volume-uniform exponential
 clustering of the `SU(N)` Wilson measure along the one-loop trajectory, with
 a rate whose physical value `rate / a` stays bounded below as `a → 0⁺`.
-This is the open lattice mass-gap problem; it is not asserted anywhere. -/
+For `N ≥ 2` this is the open lattice mass-gap problem, and it is not asserted
+anywhere. For `N ≤ 1` it is a theorem with no physical content
+(`latticeGapRung4_zero`, `latticeGapRung4_one`: the gauge group is a point and
+the rate is `⊤`). The `def` itself does not carry `2 ≤ N`; any declaration
+promoted from it must take `(hN : 2 ≤ N)`. -/
 def LatticeGapRung4 (N : ℕ) : Prop :=
   Rung4Shape (clusterRateAt N) (wilsonBetaOneLoop N)
 
@@ -443,10 +480,13 @@ theorem rung4Shape_constant_strong_coupling (N : ℕ) :
   have := Real.log_pos (by norm_num : (1 : ℝ) < 2)
   nlinarith
 
-/-- **Trap 2, a rate that is eventually `⊤`:** if the cluster rate were `⊤` at
-all large couplings, `LatticeGapRung4` would hold for no physical reason. A
-proof of `LatticeGapRung4` must therefore come with, or be checked against,
-finiteness of the rate at weak coupling, which is not proved here. -/
+/-- **Trap 2, a rate that is eventually `⊤`:** if the cluster rate is `⊤` at
+all large couplings, `LatticeGapRung4` holds for no physical reason. The trap
+is not hypothetical: at `N = 1` the rate is `⊤` at every coupling
+(`clusterRateAt_one`), and this lemma then gives `latticeGapRung4_one`. A
+proof of `LatticeGapRung4 N` for `N ≥ 2` must therefore come with, or be
+checked against, finiteness of the rate at weak coupling, which is not proved
+here. -/
 theorem rung4_of_eventually_top (N : ℕ) (hN : 1 ≤ N)
     (htop : ∀ᶠ β in atTop, clusterRateAt N β = ⊤) : LatticeGapRung4 N := by
   have hev := (tendsto_wilsonBetaOneLoop N hN).eventually htop
@@ -459,6 +499,96 @@ theorem rung4_of_eventually_top (N : ℕ) (hN : 1 ≤ N)
   change ENNReal.ofReal (1 * a) ≤ clusterRateAt N (wilsonBetaOneLoop N a)
   rw [hball hd hmem]
   exact le_top
+
+/-! ### Degenerate ranks `N ≤ 1` (recorded 2026-11-07 after review)
+
+`SU(0)` and `SU(1)` are one-point groups, so the Wilson measure clusters at
+every rate, `clusterRateAt N β = ⊤` at every `β`, and `LatticeGapRung4 N`
+holds as a theorem with no physical content. These lemmas are why every "open problem"
+sentence in this module is qualified by `N ≥ 2`. Kernel facts about trivial
+groups; they say nothing about `SU(N)` for `N ≥ 2`. -/
+
+/-- `SU(0)` and `SU(1)` have one element. For `N = 0` the type of `0 × 0`
+matrices is a point; for `N = 1` the only `1 × 1` matrix of
+determinant `1` is `1`. Stated as a theorem, not a global instance, so it
+cannot shadow anything downstream. -/
+theorem gaugeGroup_subsingleton_of_le_one {N : ℕ} (hN : N ≤ 1) :
+    Subsingleton (GaugeGroup N) := by
+  rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hN with rfl | rfl
+  · exact ⟨fun A B => Subtype.ext (Subsingleton.elim _ _)⟩
+  · have key : ∀ C : GaugeGroup 1, (C : Matrix (Fin 1) (Fin 1) ℂ) = 1 := by
+      intro C
+      have hd := C.2.2
+      ext i j
+      fin_cases i; fin_cases j
+      simpa [Matrix.det_fin_one] using hd
+    exact ⟨fun A B => Subtype.ext ((key A).trans (key B).symm)⟩
+
+/-- **Mutant control: the degeneracy stops at `N = 2`.** `SU(2)` is not a point
+(`-1 ≠ 1` in it), so `gaugeGroup_subsingleton_of_le_one` cannot be stretched
+past `N ≤ 1`. What this does NOT show: that `clusterRateAt 2 β` is finite at
+any `β > 0`; that remains unproved. -/
+theorem not_subsingleton_gaugeGroup_two : ¬ Subsingleton (GaugeGroup 2) := by
+  intro h
+  have hmem : (-1 : Matrix (Fin 2) (Fin 2) ℂ) ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+    rw [Matrix.mem_specialUnitaryGroup_iff]
+    refine ⟨?_, ?_⟩
+    · rw [Matrix.mem_unitaryGroup_iff]
+      simp
+    · rw [Matrix.det_neg]
+      simp
+  have he := congrArg (fun C : GaugeGroup 2 => (C : Matrix (Fin 2) (Fin 2) ℂ) 0 0)
+    (h.elim ⟨-1, hmem⟩ 1)
+  simp at he
+  norm_num at he
+
+/-- **At `N ≤ 1` every rate is valid at every coupling.** Every observable on
+a one-point gauge group is constant, so every covariance is `0` and the
+prefactor `C = 0` works. This is why `clusterRateAt` is only meaningful at
+`N ≥ 2`. -/
+theorem validClusterRateAt_of_le_one {N : ℕ} (hN : N ≤ 1) (β r : ℝ) :
+    ValidClusterRateAt N β r := by
+  have := gaugeGroup_subsingleton_of_le_one hN
+  refine ⟨0, le_rfl, ?_⟩
+  intro L _ S T hST m hsep F G hF hG hFS hGT MF MG hMF hMG hFb hGb
+  have : IsProbabilityMeasure (wilsonGibbs (N := N) (torusPlaquettes 4 L) β) :=
+    wilsonGibbs_isProbability _ _
+  have hFc : F = fun _ => F (fun _ => 1) := by
+    funext U; exact congrArg F (Subsingleton.elim _ _)
+  rw [hFc, covariance_const_left]
+  simp
+
+/-- **Finiteness of the rate fails at `N ≤ 1`:** `clusterRateAt N β = ⊤` at
+every coupling `β`. -/
+theorem clusterRateAt_of_le_one {N : ℕ} (hN : N ≤ 1) (β : ℝ) : clusterRateAt N β = ⊤ := by
+  unfold clusterRateAt
+  rw [iSup₂_eq_top]
+  intro b hb
+  obtain ⟨n, hn⟩ := ENNReal.exists_nat_gt (lt_top_iff_ne_top.mp hb)
+  exact ⟨(n : ℝ), validClusterRateAt_of_le_one hN β _, by simpa using hn⟩
+
+/-- `SU(1)`: every rate is valid at every coupling (the `N = 1` case of
+`validClusterRateAt_of_le_one`; the `1` is the rank `N`, not a coupling). -/
+theorem validClusterRateAt_one (β r : ℝ) : ValidClusterRateAt 1 β r :=
+  validClusterRateAt_of_le_one le_rfl β r
+
+/-- `SU(1)`: the cluster rate is `⊤` at every coupling `β` (the `1` is the
+rank `N`; compare `clusterRateAt_zero`, which is about the coupling `β = 0`). -/
+theorem clusterRateAt_one (β : ℝ) : clusterRateAt 1 β = ⊤ :=
+  clusterRateAt_of_le_one le_rfl β
+
+/-- **`LatticeGapRung4 0` is a theorem**, degenerately: the rate is `⊤` at every
+coupling. Not a mass-gap statement. -/
+theorem latticeGapRung4_zero : LatticeGapRung4 0 := by
+  refine ⟨1, one_pos, 1, one_pos, fun a _ _ => ?_⟩
+  rw [clusterRateAt_of_le_one (by norm_num)]
+  exact le_top
+
+/-- **`LatticeGapRung4 1` is a theorem**, through the eventually-`⊤` trap
+`rung4_of_eventually_top`: the trap is realised at `N = 1`. Not a mass-gap
+statement. -/
+theorem latticeGapRung4_one : LatticeGapRung4 1 :=
+  rung4_of_eventually_top 1 le_rfl (Eventually.of_forall clusterRateAt_one)
 
 /-- **What the shape demands at weak coupling:** along the one-loop map, the
 rung-4 shape for any rate `m` forces `m β > 0` at every sufficiently large `β`
@@ -485,7 +615,8 @@ theorem rung4Shape_wilsonBetaOneLoop_eventually_pos {m : ℝ → ℝ≥0∞} (N 
 
 /-- `LatticeGapRung4 N` would give a positive cluster rate at every
 sufficiently weak coupling: exponential clustering throughout the weak-coupling
-regime, which is exactly the open part. -/
+regime. For `N ≥ 2` that is a necessary consequence of the open part, not the
+whole of it; `LatticeGapRung4` also demands the scaling `c · a ≤ m (β a)`. -/
 theorem latticeGapRung4_eventually_pos (N : ℕ) (hN : 1 ≤ N) (h : LatticeGapRung4 N) :
     ∃ β₁ : ℝ, ∀ β : ℝ, β₁ ≤ β → 0 < clusterRateAt N β :=
   rung4Shape_wilsonBetaOneLoop_eventually_pos N hN h
@@ -556,6 +687,9 @@ theorem rung4Shape_pinned_forces_prefactor_bound (N : ℕ) (hN : 1 ≤ N)
 #check @LatticeGapRung4
 #check @rung4_inequality_on_strong_window
 #check @rung4Shape_pinned_forces_prefactor_bound
+#check @clusterRateAt_of_le_one
+#check @latticeGapRung4_zero
+#check @latticeGapRung4_one
 
 -- The map is onto: SU(3) reaches the coupling 6 at a = exp (-6 / (12 b₀)).
 example : wilsonBetaOneLoop 3 (Real.exp (-(6 / (4 * (3 : ℕ) * betaCoefficient_SUN 3)))) = 6 :=
@@ -584,6 +718,11 @@ example : PinnedPrefactorBound 2 (1 / 160) :=
 -- Zero coupling is degenerate for the rate (recorded, not a gap statement).
 example : clusterRateAt 2 0 = ⊤ := clusterRateAt_zero 2
 
+-- Degenerate rank: SU(1) clusters at every rate even at weak coupling β = 100,
+-- so its rate is ⊤ there (recorded, not a gap statement).
+example : clusterRateAt 1 100 = ⊤ := clusterRateAt_one 100
+example : ValidClusterRateAt 0 100 1000 := validClusterRateAt_of_le_one (by norm_num) 100 1000
+
 end PhysProof.LatticeGapRung4Objects
 
 -- ============================================================
@@ -609,6 +748,14 @@ assert_no_sorry not_rung4Shape_exp_neg_two_log
 assert_no_sorry not_rung4Shape_zero
 assert_no_sorry rung4Shape_constant_strong_coupling
 assert_no_sorry rung4_of_eventually_top
+assert_no_sorry gaugeGroup_subsingleton_of_le_one
+assert_no_sorry not_subsingleton_gaugeGroup_two
+assert_no_sorry validClusterRateAt_of_le_one
+assert_no_sorry clusterRateAt_of_le_one
+assert_no_sorry validClusterRateAt_one
+assert_no_sorry clusterRateAt_one
+assert_no_sorry latticeGapRung4_zero
+assert_no_sorry latticeGapRung4_one
 assert_no_sorry rung4Shape_wilsonBetaOneLoop_eventually_pos
 assert_no_sorry latticeGapRung4_eventually_pos
 assert_no_sorry separatedAt_zero
@@ -644,6 +791,14 @@ assert_pure_kernel not_rung4Shape_exp_neg_two_log
 assert_pure_kernel not_rung4Shape_zero
 assert_pure_kernel rung4Shape_constant_strong_coupling
 assert_pure_kernel rung4_of_eventually_top
+assert_pure_kernel gaugeGroup_subsingleton_of_le_one
+assert_pure_kernel not_subsingleton_gaugeGroup_two
+assert_pure_kernel validClusterRateAt_of_le_one
+assert_pure_kernel clusterRateAt_of_le_one
+assert_pure_kernel validClusterRateAt_one
+assert_pure_kernel clusterRateAt_one
+assert_pure_kernel latticeGapRung4_zero
+assert_pure_kernel latticeGapRung4_one
 assert_pure_kernel rung4Shape_wilsonBetaOneLoop_eventually_pos
 assert_pure_kernel latticeGapRung4_eventually_pos
 assert_pure_kernel PinnedPrefactorBound

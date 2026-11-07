@@ -1,14 +1,17 @@
-Honesty detectors, run in the worktree on the final source state (2026-11-07).
+Honesty detectors, run in the worktree on the FIX-ROUND final source state (2026-11-07,
+after the final wrapper builds; supersedes the run recorded for 9c90f467a).
 Worktree: /home/mischa/projects/PhysProof/.worktrees/claude-lattice-gap-honesty-2026-11-07
 Makefile recipes read: conditional-form -> python3 scripts/detect-conditional-form.py;
 axiom-discharge -> python3 scripts/detect-axiom-discharge.py; exfalso -> python3 scripts/detect-exfalso-vacuous.py;
 unused-hyp -> python3 scripts/detect-unused-hypothesis.py; degenerate-witness-gate -> python3 scripts/detect-degenerate-witness.py --gate --summary.
 All five scan Lean source (and .sorry-db) and write a report JSON in the project root; none builds or emits.
-The regenerated report files were restored afterwards with git checkout -- <file> and are NOT committed.
+The regenerated report files were restored afterwards with
+  git checkout -- .axiom-discharge-report.json .conditional-form-report.json .degenerate-witness-report.json .exfalso-vacuous-report.json .unused-hypothesis-report.json
+and are NOT committed.
 
 == Exit codes and summaries
 ### python3 scripts/detect-conditional-form.py
-SUMMARY: 24 conditional-form, 4 tautological / 25846 total theorems
+SUMMARY: 24 conditional-form, 4 tautological / 25854 total theorems
 ### exit 0
 ### python3 scripts/detect-axiom-discharge.py
 ### exit 0
@@ -20,28 +23,42 @@ SUMMARY: 24 conditional-form, 4 tautological / 25846 total theorems
 Degenerate-witness: mode-b (done, GATE) 30 [0 critical] / mode-a (open, advisory) 5 / registry violations 0 (registry entries: 6)
 ### exit 1
 
-== Search of detector stdout and all five report JSONs for my files and declarations
-pattern: LatticeGapRung4|LatticeLimitStatementAudit|LatticeLimit.lean|TransferMatrix.lean|<every new declaration name>|definedPair_can_hold|statement_ladder_summary|latticeGapSurvives
-hits (all are PRE-EXISTING declarations whose statement and body this branch does not change; all present in the base reports):
-  .conditional-form-report.json   transferMatrix_positive  TransferMatrix.lean:362  CONDITIONAL-FORM (self-annotated, pre-existing)
-  .unused-hypothesis-report.json  latticeGapSurvivesContinuumLimit  LatticeLimit.lean:112  unused hbound (low, pre-existing)
-  .degenerate-witness-report.json latticeGapSurvivesContinuumLimit_unconditional  mode-a advisory high: 'registered refused escape - RESTATE before proving; do not close as typed' (expected; line 198 comes from .sorry-db, decl now at 218)
-  .degenerate-witness-report.json targetConclusion_iff_exists_pos  mode-b medium constant-identifier-witness (pre-existing s856 finding, documented in the audit module docstring)
-No finding names any declaration added by this branch (13 in LatticeLimitStatementAudit.lean, 35 in LatticeGapRung4Objects.lean).
+The conditional-form scanner covers the new module: its theorem count went from 25846
+(run on 9c90f467a) to 25854, exactly the 8 theorems added in the fix round.
+
+== Search of all five report JSONs for findings whose name is one of 64 declarations
+(all 43 of LatticeGapRung4Objects.lean, the 13 new audit declarations, and the touched or
+cited base declarations TargetConclusion, PinnedGap, definedPair_can_hold,
+definedPair_can_fail, statement_ladder_summary, targetConclusion_iff_exists_pos,
+latticeGapSurvivesContinuumLimit, latticeGapSurvivesContinuumLimit_unconditional):
+  .degenerate-witness-report.json mode_a  latticeGapSurvivesContinuumLimit_unconditional  LatticeLimit.lean:198 (line from .sorry-db; decl now at 218) -- expected advisory: registered refused escape, RESTATE before proving
+  .degenerate-witness-report.json mode_b  targetConclusion_iff_exists_pos  LatticeLimitStatementAudit.lean:153  medium (pre-existing s856 finding, documented in the audit docstring)
+  .unused-hypothesis-report.json          latticeGapSurvivesContinuumLimit  LatticeLimit.lean:112  low (pre-existing, unused hbound)
+No finding names any declaration added by this branch.
+
+Intermediate run (fix round, before the last edit): unused-hypothesis flagged the new
+gaugeGroup_subsingleton_of_le_one (hN "unused", low) because its first proof used
+`interval_cases N`, which reads hN from the context without naming it. The hypothesis is
+load-bearing (the statement is false at N = 2: not_subsingleton_gaugeGroup_two). The proof
+was rewritten to consume hN explicitly (Nat.le_one_iff_eq_zero_or_eq_one.mp hN); the
+finding is gone in the final run above.
 
 == degenerate-witness --gate exit 1: cause
 The gate exits 1 whenever any mode-b finding exists (scripts/detect-degenerate-witness.py:789-790).
-All 30 mode-b findings are pre-existing declarations elsewhere in the tree (0 critical); none is new here.
-Registry violations: 0. The registry binding for latticeGapSurvivesContinuumLimit_unconditional passes:
-decl at LatticeLimit.lean:218, refusal markers 'REFUSED' at :244 (new dated correction) and :260 (s468 NOTE);
-window = lines 203-253. .refused-escapes.json source_comment_line (225) is stale: integrator request.
+All 30 mode-b findings are pre-existing declarations (0 critical); none is new here.
+Registry violations: 0. Binding for latticeGapSurvivesContinuumLimit_unconditional:
+decl at LatticeLimit.lean:218, window lines 203-253 (decl_line-16 .. decl_line+35,
+scripts/detect-degenerate-witness.py:482), REFUSAL_MARKER_RE hits inside the window at
+:225 (new one-line binding marker after the sorry) and :245 (dated correction). The
+s468 NOTE's REFUSED at :261 is outside the window. .refused-escapes.json
+source_comment_line 225 points at the new marker.
 
-== Full stdout
+== Full stdout (final run, after the last source edit and final builds)
 ### python3 scripts/detect-conditional-form.py
 ================================================================
 CONDITIONAL-FORM TAUTOLOGY DETECTOR
 ================================================================
-Scanned 1202 files, 25846 theorems
+Scanned 1202 files, 25854 theorems
 
 CONDITIONAL-FORM (24):
 ----------------------------------------------------------------
@@ -160,7 +177,7 @@ TAUTOLOGICAL (4):
     Forwards 3 hypotheses to `gribov_no_global_gauge_axiom` with existential conclusion
 
 ================================================================
-SUMMARY: 24 conditional-form, 4 tautological / 25846 total theorems
+SUMMARY: 24 conditional-form, 4 tautological / 25854 total theorems
 WARNING: 21 theorems counted as 'done' are conditional-form
 Report: .conditional-form-report.json
 ================================================================

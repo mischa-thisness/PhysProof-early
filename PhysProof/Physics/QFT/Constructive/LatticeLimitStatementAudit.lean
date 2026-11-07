@@ -11,7 +11,7 @@ difficulty: medium
 blocks:
 blockedBy: lattice_limit
 desc: Executes the refused-escape registry's own never-run claims about latticeGapSurvivesContinuumLimit_unconditional, and measures exactly where the statement acquires content. Three rungs, all kernel-checked. (1) As written, with the gap function existentially quantified, the conclusion is EQUIVALENT to "there exists a positive real" — proved as an iff, so the compact-group binder and every instance on it are inert and the theorem certifies nothing about lattice gauge theory. (2) Pinning the gap to the LatticeMassGap formula but leaving the two eigenvalue functions existential does NOT remove the escape — the s573 witness exp(-a)/exp(-2a) gives gap identically 1, now exhibited rather than asserted. (3) With the eigenvalue pair DEFINED the statement finally has content, and the audit shows both arms: a defined pair for which it FAILS (ev1 = exp(-a^2), gap = a, no uniform positive floor) and the 2-D SU(N) transfer-matrix pair for which it HOLDS with gapBound = g^2 N / 2. Correction (2026-11-07, from s920): that 2-D pair is a closed-form exponential family written as a def, and at (g,N) = (1,2) its ratio is the s573 gaming witness; at a fixed coupling the rung-3 form is false over the defined 4-D pair. The section "Rung 3 revisited" lands these findings and the conditions an honest restatement needs.
-relevance: latticeGapSurvivesContinuumLimit_unconditional is the tree's most neglected attackable target (55 sessions since a real attempt, 22 real attempts). Every attempt was spent on a statement whose own NOTE, and whose refused-escape registry entry, already recorded two suspicions in prose. Neither had been executed. Executing them converts a self-authored bail reason into a corroborated statement finding, which is what the Effort Protocol requires before a target may leave the attackable pool. The remedy this file first named (restate over defined eigenvalue functions, as the 2-D export is stated) was superseded by s920: at a fixed coupling that form is false, and an honest restatement also needs a coupling map beta(a) fixed without the gap. The target itself is deliberately NOT closed by this file.
+relevance: latticeGapSurvivesContinuumLimit_unconditional is the tree's most neglected attackable target (counts as recorded at s855, not re-measured on 2026-11-07: 55 sessions since a real attempt, 22 real attempts). Every attempt was spent on a statement whose own NOTE, and whose refused-escape registry entry, already recorded two suspicions in prose. Neither had been executed. Executing them converts a self-authored bail reason into a corroborated statement finding, which is what the Effort Protocol requires before a target may leave the attackable pool. The remedy this file first named (restate over defined eigenvalue functions, as the 2-D export is stated) was superseded by s920: at a fixed coupling that form is false, and an honest restatement also needs a coupling map beta(a) fixed without the gap. The target itself is deliberately NOT closed by this file.
 diffRationale: Medium. The three witnesses are short exp/log computations; the value is in identifying which of the three rungs is the honest one and proving both arms at that rung rather than only the flattering one.
 ref: LatticeLimit.lean s468/s573/s579 NOTEs; TransferMatrix.lean s797 export; .refused-escapes.json entry (refused since s579)
 url: https://link.springer.com/article/10.1007/BF01212448
@@ -292,10 +292,14 @@ over the 2-D pair `transferEv0`/`transferEv1`. The s920 re-verification
 found that this arm is weaker than it reads and that rung 3 is not where an
 honest restatement lives. This section lands those findings in the kernel.
 
-* The 2-D pair is a closed-form exponential family written as a `def`; no
-  in-tree declaration links it to an operator spectrum (`ratio_2D_family`). At
-  `(g, N) = (1, 2)`, the instance `statement_ladder_summary` uses, its ratio is
-  the s573 gaming witness `exp (-2a) / exp (-a)`.
+* The 2-D pair is a closed-form exponential family written as a `def`
+  (`ratio_2D_family`). At `(g, N) = (1, 2)`, the instance
+  `statement_ladder_summary` uses, its ratio is the s573 gaming witness
+  `exp (-2a) / exp (-a)`. That no in-tree declaration links the pair to an
+  operator spectrum is a dated source-grep finding, not a theorem: on
+  2026-11-07, `git grep -w` over `PhysProof/` finds `transferEv0`,
+  `transferEv1` and `transferEigenvalue2D` only in `TransferMatrix.lean`,
+  `LatticeLimit.lean` and this file.
 * Over the defined, axiom-free 4-D `sSup` pair of
   `Targets/MassGapFromLattice.lean` at one fixed coupling, the all-spacings form
   is false (`lattice_massGap_uniform_hbound_unsatisfiable`) and the
@@ -331,9 +335,12 @@ So the 2-D "defined pair" is a closed-form exponential family. Its gap is the
 constant `g² N / 2` (`latticeMassGap_transferEv_eq`), and at `(g, N) = (1, 2)`
 its ratio equals the s573 rung-2 gaming witness `exp (-2a) / exp (-a)` (the
 `example` below). What this does NOT say: it does not say the 2-D formula is
-wrong physics (it is the Migdal heat-kernel spectrum); it says only that no
-in-tree declaration derives it from an operator, so `definedPair_can_hold`
-certifies a property of a formula, not of a transfer operator. -/
+wrong physics (it is the Migdal heat-kernel spectrum), and it does not say
+anything about operators; it is an identity between real expressions. That no
+in-tree declaration derives the pair from an operator is a separate, dated
+source-grep finding (section docstring above), and together the two mean
+`definedPair_can_hold` certifies a property of a formula, not of a transfer
+operator. -/
 theorem ratio_2D_family (g : ℝ) (N : ℕ) (a : ℝ) :
     transferEv1 g N a / transferEv0 g a = Real.exp (-(g ^ 2 * (N : ℝ) / 2) * a) := by
   rw [transferEv0_eq_one, div_one, transferEv1_closed_form]
@@ -575,6 +582,10 @@ assert_pure_kernel targetConclusion_holds
 assert_pure_kernel formulaPinned_existential_is_gameable
 assert_pure_kernel definedPair_can_fail
 assert_pure_kernel statement_ladder_summary
+-- hardening added 2026-11-07 (review): base declarations that had no guard.
+assert_pure_kernel TargetConclusion
+assert_pure_kernel PinnedGap
+assert_pure_kernel definedPair_can_hold
 -- s920 rung-3-revisited section (2026-11-07): the new audit lemmas, and the
 -- defined 4-D Targets pair the corrected LatticeLimit.lean NOTE cites as axiom-free.
 assert_pure_kernel transferEv1_closed_form

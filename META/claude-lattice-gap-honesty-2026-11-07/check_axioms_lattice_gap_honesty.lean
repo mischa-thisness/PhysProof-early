@@ -41,6 +41,14 @@ import PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects
 #print axioms PhysProof.LatticeGapRung4Objects.not_rung4Shape_zero
 #print axioms PhysProof.LatticeGapRung4Objects.rung4Shape_constant_strong_coupling
 #print axioms PhysProof.LatticeGapRung4Objects.rung4_of_eventually_top
+#print axioms PhysProof.LatticeGapRung4Objects.gaugeGroup_subsingleton_of_le_one
+#print axioms PhysProof.LatticeGapRung4Objects.not_subsingleton_gaugeGroup_two
+#print axioms PhysProof.LatticeGapRung4Objects.validClusterRateAt_of_le_one
+#print axioms PhysProof.LatticeGapRung4Objects.clusterRateAt_of_le_one
+#print axioms PhysProof.LatticeGapRung4Objects.validClusterRateAt_one
+#print axioms PhysProof.LatticeGapRung4Objects.clusterRateAt_one
+#print axioms PhysProof.LatticeGapRung4Objects.latticeGapRung4_zero
+#print axioms PhysProof.LatticeGapRung4Objects.latticeGapRung4_one
 #print axioms PhysProof.LatticeGapRung4Objects.rung4Shape_wilsonBetaOneLoop_eventually_pos
 #print axioms PhysProof.LatticeGapRung4Objects.latticeGapRung4_eventually_pos
 #print axioms PhysProof.LatticeGapRung4Objects.PinnedPrefactorBound
@@ -56,3 +64,6 @@ import PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects
 #print axioms PhysProof.Constructive.latticeGapSurvives_2D_SUN_export
 #print axioms PhysProof.transferMatrix_largestEigenvalue
 #print axioms PhysProof.transferMatrix_secondEigenvalue
+#print axioms PhysProof.Constructive.LatticeLimitStatementAudit.TargetConclusion
+#print axioms PhysProof.Constructive.LatticeLimitStatementAudit.PinnedGap
+#print axioms PhysProof.Constructive.LatticeLimitStatementAudit.definedPair_can_hold

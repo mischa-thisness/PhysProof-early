@@ -167,9 +167,9 @@ example : ∀ (a : ℝ), 0 < a → 0 < (fun a => 1 + a) a :=
     subclass, with `gapBound = g²N/2` achieved with equality at every `a > 0`.
     That is precisely the closure shape this paragraph asks for. (s920
     caveat, recorded 2026-11-07: that 2-D pair is a closed-form exponential
-    family written as a `def`, with no in-tree link to an operator; at
-    `(g, N) = (1, 2)` its ratio is the s573 gaming witness
-    (`LatticeLimitStatementAudit.ratio_2D_family`).)
+    family written as a `def`, and a source grep that day finds no in-tree
+    link to an operator; at `(g, N) = (1, 2)` its ratio is the s573 gaming
+    witness (`LatticeLimitStatementAudit.ratio_2D_family`).)
 
     So the blocker as written — *the restatement is blocked on an export that
     has not landed* — is **half true**, and the true half is a different
@@ -222,6 +222,7 @@ theorem latticeGapSurvivesContinuumLimit_unconditional
         (∀ (a : ℝ), 0 < a → gapBound ≤ latticeGap a) ∧
         (∀ (a : ℝ), 0 < a → 0 < latticeGap a) := by
   sorry
+  -- REFUSED escape, DO NOT CLOSE as typed (.refused-escapes.json binding; NOTEs below).
   -- NOTE (s856, DECISION): prop-2026-08-20-001 (restate at rung 3 over defined
   --   transfer eigenvalues) is RESOLVED REJECTED in favour of its own stated
   --   alternative: the statement-bug tag STANDS (applied to .sorry-db s856)
