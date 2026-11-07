@@ -252,8 +252,8 @@ theorem latticeGapSurvivesContinuumLimit_unconditional
   --   and one-number positivity near the continuum (`targets_near_continuum_iff`).
   --   (3) Missing: a gap-independent beta(a) (`existential_coupling_iff`,
   --   `gap_renormalised_trap`), a volume-uniform or infinite-volume rate, and
-  --   the asymptotic-scaling bound (objects defined, nothing asserted, in
-  --   LatticeGapRung4Objects.lean).
+  --   the asymptotic-scaling bound (objects defined in LatticeGapRung4Objects.lean;
+  --   rung-4 shape asserted there for no N >= 2, degenerate theorem at N <= 1).
   -- NOTE: honest companion added session 468 (witness-depth fix per s247 template).
   -- Closure requires: (a) Wilson-action transfer-matrix spectrum
   --   construction, (b) Balaban UV stability (~1500 pages), (c) cluster

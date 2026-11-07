@@ -102,7 +102,7 @@ degenerate ranks `N ≤ 1` it is a theorem with no physical content (section D).
 The first draft of this brick (2026-11-07 triage) used a fixed-`N` copy of the
 in-tree M3 predicate `ValidDecayRate`, whose prefactor is pinned to
 `MF · MG · (3 |S| / 5)`. The adversarial review showed that this object makes
-the proposed restatement FALSE rather than open:
+the proposed restatement (stated for `N ≥ 2`) FALSE rather than open:
 
 * `SeparatedAt S T 0` always holds (`separatedAt_zero`), so every pinned-valid
   rate forces the distance-free bound `|cov F G| ≤ (3 |S| / 5) MF MG` for all
@@ -111,9 +111,11 @@ the proposed restatement FALSE rather than open:
   (`strongCouplingDecayRate_eq_zero_of_not_pinned`, stated here for the
   in-tree `∀ N` pinned rate `strongCouplingDecayRate`, which has the same
   prefactor).
-* The rung-4 shape over a pinned rate forces that distance-free bound at
-  every sufficiently weak coupling (`rung4Shape_pinned_forces_prefactor_bound`).
-* At weak coupling the bound fails. **This step is argued, not kernel-checked.**
+* The rung-4 shape over a pinned rate, along the one-loop map at any `N ≥ 1`,
+  forces that distance-free bound at every sufficiently weak coupling
+  (`rung4Shape_pinned_forces_prefactor_bound`).
+* At weak coupling and `N ≥ 2` the bound fails. **This step is argued, not
+  kernel-checked.**
   Take `L = 3`, `S = {e}` and `T` the other three edges of one plaquette `p`,
   with `W` the holonomy of `T` so that `U_p = U_e W`. The Gibbs density is
   `exp (-β S_W)` with `S_W ≥ 0` vanishing on flat configurations, so by
@@ -122,10 +124,12 @@ the proposed restatement FALSE rather than open:
   `|f| ≤ 1`, Haar mean `0` and Haar variance `> 3/5` (a smoothing of
   `sign (Re U₁₁)`, odd under `U ↦ diag(-1, -1, 1, …, 1) U`). With
   `F = f (U_e)` and `G = f (W⁻¹)`, `cov (F, G) → Var_Haar f > 3/5`.
-* So the pinned rate is `0` at all large `β`, and the pinned form of rung 4
-  is false. The two-loop asymptotic-scaling heuristic concerns the physical
-  correlation length; it does not apply to an object whose prefactor is
-  frozen at its strong-coupling value. The pinned rate is therefore not
+* So the in-tree `∀ N` pinned rate, and a fixed-`N` copy at every `N ≥ 2`,
+  is `0` at all large `β`; for `N ≥ 2` (the proposal's range) the pinned
+  form of rung 4 is false. The two-loop
+  asymptotic-scaling heuristic concerns the physical correlation length; it
+  does not apply to an object whose prefactor is frozen at its
+  strong-coupling value. The pinned rate is therefore not
   defined here, and must never be the corrected statement. The existential
   prefactor of `ValidClusterRateAt` removes the defect: at `m = 0` the bound
   only asks `C ≥ |cov| / (MF MG |S|)`, which a bounded covariance satisfies
@@ -137,10 +141,12 @@ the proposed restatement FALSE rather than open:
 * `clusterRateAt` is a correlation-decay rate of finite-volume Wilson measures
   in the plaquette-graph separation. It is **not a spectral or transfer-matrix
   gap**, and no transfer operator appears.
-* **Nothing here is near the continuum.** The only positive input is the M2
-  cluster-expansion bound on `0 ≤ β ≤ 1/160`, which the one-loop trajectory
-  covers only for `a ∈ [a*, 1)` with `a* > 0.97` for `SU(2)`
-  (`strongWindowSpacing_two_gt`).
+* **Nothing here is near the continuum for `N ≥ 2`.** There the only positive
+  input is the M2 cluster-expansion bound on `0 ≤ β ≤ 1/160`, which the
+  one-loop trajectory covers only for `a ∈ [a*, 1)` with `a* > 0.97` for
+  `SU(2)` (`strongWindowSpacing_two_gt`). At `N ≤ 1` the rate is `⊤` at every
+  coupling, near the continuum included (`clusterRateAt_of_le_one`); that is
+  the degeneracy of a one-point group, not continuum information.
 * One-loop prescription with `Λ = 1`; no two-loop scaling, no Balaban UV
   stability, no infinite-volume limit, no physical-distance conversion.
 * `LatticeGapRung4 N` is **not asserted for any `N ≥ 2`**. For `N ≥ 2` it is
@@ -380,8 +386,10 @@ theorem wilsonBetaOneLoop_mem_window (N : ℕ) (hN : 1 ≤ N) {a : ℝ}
 
 /-- **The rung-4 inequality on the outer window** `[a*, 1)`, with `c = log 2`,
 by pushing the in-tree M2 bound along the defined trajectory. This is far from
-the continuum (`a* > 0.97` for `SU(2)`); the part `a < a*` is the open
-mathematics. -/
+the continuum (`a* > 0.97` for `SU(2)`). For `N ≥ 2` the part `a < a*` is the
+open mathematics. At `N ≤ 1` the inequality holds degenerately at every `a`,
+because the rate is `⊤` at every coupling (`clusterRateAt_of_le_one`; for
+`N = 1`, `clusterRateAt_one`). -/
 theorem rung4_inequality_on_strong_window (N : ℕ) (hN : 1 ≤ N) {a : ℝ}
     (ha : strongWindowSpacing N ≤ a) (ha1 : a < 1) :
     ENNReal.ofReal (Real.log 2 * a) ≤ clusterRateAt N (wilsonBetaOneLoop N a) := by
@@ -626,7 +634,8 @@ theorem latticeGapRung4_eventually_pos (N : ℕ) (hN : 1 ≤ N) (h : LatticeGapR
 /-- The distance-free bound that a pinned prefactor forces: the `m = 0`
 instance of the pinned M3 predicate, `|cov F G| ≤ (3 |S| / 5) MF MG` for all
 disjoint supports. It holds at strong coupling (`pinnedPrefactorBound_strong`)
-and is argued (module docstring, section E) to fail at weak coupling. -/
+and is argued (module docstring, section E) to fail at weak coupling for
+`N ≥ 2`. -/
 def PinnedPrefactorBound (N : ℕ) (β : ℝ) : Prop :=
   ∀ (L : ℕ) [NeZero L] (S T : Finset (Edge 4 L)), Disjoint S T →
     ∀ (F G : ConfigSpace N (Edge 4 L) → ℝ), Measurable F → Measurable G →
@@ -669,9 +678,10 @@ theorem strongCouplingDecayRate_eq_zero_of_not_pinned {N : ℕ} {β : ℝ}
   exact h (pinnedPrefactorBound_of_strongCouplingDecayRate_pos (pos_iff_ne_zero.mpr h') N)
 
 /-- **The pinned form of rung 4 forces the distance-free bound at every
-sufficiently weak coupling.** Combined with the argued weak-coupling failure
-of that bound (module docstring, section E), the pinned form is false; this
-is why the pinned rate was dropped from this brick. -/
+sufficiently weak coupling.** The bound is demanded at every rank `N'`, and
+its weak-coupling failure is argued at `N' ≥ 2` (module docstring, section E),
+so the pinned form is false at every `N ≥ 1` this lemma covers (argued, not
+kernel-checked); this is why the pinned rate was dropped from this brick. -/
 theorem rung4Shape_pinned_forces_prefactor_bound (N : ℕ) (hN : 1 ≤ N)
     (h : Rung4Shape strongCouplingDecayRate (wilsonBetaOneLoop N)) :
     ∃ β₁ : ℝ, ∀ β : ℝ, β₁ ≤ β → ∀ N' : ℕ, PinnedPrefactorBound N' β := by

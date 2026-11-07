@@ -66,7 +66,9 @@ construction of that pair as what stays open. That remedy is withdrawn:
 
 Do not restate the target over `transferEv0`/`transferEv1`. The section
 "Rung 3 revisited" below carries the kernel lemmas;
-`LatticeGapRung4Objects.lean` defines candidate objects and asserts nothing.
+`LatticeGapRung4Objects.lean` defines candidate objects and asserts the
+rung-4 shape for no `N ≥ 2`; at `N ≤ 1` (a one-point gauge group) that shape
+is a degenerate theorem there (`latticeGapRung4_zero`, `latticeGapRung4_one`).
 
 ## What is NOT done here
 
@@ -317,7 +319,8 @@ honest restatement lives. This section lands those findings in the kernel.
 * Only when the rate and the coupling map are both defined does the shape
   separate inputs (`HonestShape`, `honest_shape_holds`, `honest_shape_fails`).
   `LatticeGapRung4Objects.lean` defines a gap-free one-loop map and a
-  volume-uniform cluster rate for this shape, and does not assert the result.
+  volume-uniform cluster rate for this shape, and asserts the result for no
+  `N ≥ 2` (at `N ≤ 1` it is a degenerate theorem, `latticeGapRung4_one`).
 
 None of this touches `latticeGapSurvivesContinuumLimit_unconditional`, which
 keeps its `sorry`. -/

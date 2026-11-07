@@ -6,9 +6,10 @@ Branch `claude/claude-lattice-gap-honesty-2026-11-07`, base
 Spec: `/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/specs/claude-lattice-gap-honesty-2026-11-07.md`
 (the adversarial review's REVISED units were followed where they differ from the proposal).
 
-Commits: `9c90f467a` (first submission) and the fix-round commit on top of it, which
-answers two adversarial reviews of `9c90f467a` (section "Fix round" below). Line
-numbers in this file are for the fix-round head.
+Commits: `9c90f467a` (first submission), `4d22f7dd1` (fix round, answering two
+adversarial reviews of `9c90f467a`; section "Fix round" below) and the round-2 polish
+commit on top of it (section "Round 2" below). Line numbers in this file are for the
+round-2 head.
 
 Target concerned: `latticeGapSurvivesContinuumLimit_unconditional`
 (`PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:218` after this branch; it was
@@ -45,19 +46,19 @@ P2(A,B,C,D), P3, P4; all pure kernel, all guarded with `assert_no_sorry` and
 
 | Declaration | Line | Plain statement |
 |---|---|---|
-| `transferEv1_closed_form` | 327 | `transferEv1 g N a = exp (-(g²) N a / 2)` by `rfl` |
-| `ratio_2D_family` | 344 | for all g, N, a: `transferEv1 g N a / transferEv0 g a = exp (-(g² N / 2) a)`; (1,2) = s573 ratio and same `LatticeMassGap` as the s573 witness are two `example`s after it |
-| `targets_near_continuum_iff` | 383 | over the defined 4-D Targets pair at fixed beta, the near-continuum floor holds iff `0 < -log(λ₁/λ₀)` (one number) |
-| `fixed_all_spacings_false` | 416 | for any number C, no c > 0 has `c ≤ C/a` for all a > 0 |
-| `fixed_bounded_spacings_iff` | 427 | near-continuum version: iff `0 < C` |
-| `existential_coupling_iff` | 443 | existential coupling map gives a floor iff the rate m is unbounded above |
-| `neg_log_unbounded` | 469 | `-log` is unbounded above |
-| `existential_coupling_gamed` | 479 | so the existential-coupling form is satisfied by the strong-coupling rate `-log` |
-| `existential_coupling_bounded_fails` | 485 | a bounded rate (0) cannot satisfy it |
-| `HonestShape` | 495 | defined rate m, defined map β, floor on `m (β a) / a` for a in (0, a₀) |
-| `honest_shape_holds` | 500 | `exp(-b)` along `log a⁻¹` satisfies it |
-| `honest_shape_fails` | 509 | `exp(-2b)` along `log a⁻¹` does not |
-| `gap_renormalised_trap` | 530 | a map defined by "gap at β(a) = M a" satisfies it by construction |
+| `transferEv1_closed_form` | 330 | `transferEv1 g N a = exp (-(g²) N a / 2)` by `rfl` |
+| `ratio_2D_family` | 347 | for all g, N, a: `transferEv1 g N a / transferEv0 g a = exp (-(g² N / 2) a)`; (1,2) = s573 ratio and same `LatticeMassGap` as the s573 witness are two `example`s after it |
+| `targets_near_continuum_iff` | 386 | over the defined 4-D Targets pair at fixed beta, the near-continuum floor holds iff `0 < -log(λ₁/λ₀)` (one number) |
+| `fixed_all_spacings_false` | 419 | for any number C, no c > 0 has `c ≤ C/a` for all a > 0 |
+| `fixed_bounded_spacings_iff` | 430 | near-continuum version: iff `0 < C` |
+| `existential_coupling_iff` | 446 | existential coupling map gives a floor iff the rate m is unbounded above |
+| `neg_log_unbounded` | 472 | `-log` is unbounded above |
+| `existential_coupling_gamed` | 482 | so the existential-coupling form is satisfied by the strong-coupling rate `-log` |
+| `existential_coupling_bounded_fails` | 488 | a bounded rate (0) cannot satisfy it |
+| `HonestShape` | 498 | defined rate m, defined map β, floor on `m (β a) / a` for a in (0, a₀) |
+| `honest_shape_holds` | 503 | `exp(-b)` along `log a⁻¹` satisfies it |
+| `honest_shape_fails` | 512 | `exp(-2b)` along `log a⁻¹` does not |
+| `gap_renormalised_trap` | 533 | a map defined by "gap at β(a) = M a" satisfies it by construction |
 
 Import added to the audit: `PhysProof.Targets.MassGapFromLattice` (no cycle: its
 import closure contains neither the audit, `LatticeLimit`, `TransferMatrix` nor the
@@ -80,54 +81,54 @@ Namespace `PhysProof.LatticeGapRung4Objects`. Imports `RenormalizationGroup`,
 
 | Declaration | Line | Plain statement |
 |---|---|---|
-| `wilsonBetaOneLoop` | 205 | `β(a) = 4 N b₀ log a⁻¹`, one-loop, Λ = 1, no gap input |
-| `wilsonBetaOneLoop_eq_two_N_div_sq` | 210 | on (0,1) it equals `2N / g(a)²` for the in-tree `oneLoopRGFlow (betaCoefficient_SUN N)` |
-| `tendsto_wilsonBetaOneLoop` | 226 | β(a) → ∞ as a → 0⁺ (N ≥ 1) |
-| `wilsonBetaOneLoop_exp_neg` | 239 | β(exp(-β/(4N b₀))) = β: the map is onto (N ≥ 1) |
-| `wilsonBetaOneLoop_pos` | 249 | positive on (0,1) (N ≥ 1) |
-| `ValidClusterRateAt` | 272 | ∃ C ≥ 0, for all L, S, T, m, F, G: `|cov| ≤ C MF MG |S| exp(-r m)` under `wilsonGibbs (torusPlaquettes 4 L) β`, fixed N. C is chosen after N, β, r (may depend on them) and is uniform in L, S, T, m, F, G |
-| `clusterRateAt` | 287 | ℝ≥0∞ supremum of valid rates |
-| `validClusterRateAt_antitone` | 291 | smaller rates stay valid |
-| `validClusterRateAt_of_valid` | 302 | an in-tree pinned M3 rate is a cluster rate with C = 3/5 |
-| `ofReal_le_clusterRateAt` | 311 | valid r is a lower bound |
-| `strongCouplingDecayRate_le_clusterRateAt` | 316 | in-tree M3 rate ≤ cluster rate, every N |
-| `log_two_le_clusterRateAt` | 324 | ≥ log 2 on 0 ≤ β ≤ 1/160 |
-| `validClusterRateAt_zero_coupling`, `clusterRateAt_zero` | 329, 335 | at β = 0 every rate is valid, the rate is ⊤ (recorded degeneracy in the coupling) |
-| `strongWindowSpacing`, `strongWindowSpacing_lt_one` | 346, 350 | a* = exp(-1/(160·4N b₀)) < 1 |
-| `wilsonBetaOneLoop_mem_window` | 360 | on [a*, 1] the map lies in [0, 1/160] |
-| `rung4_inequality_on_strong_window` | 385 | on [a*, 1): `ofReal (log 2 · a) ≤ clusterRateAt N (β(a))` |
-| `strongWindowSpacing_two_gt` | 396 | a* > 0.97 for SU(2) |
-| `Rung4Shape` | 419 | ∃ c > 0, ∃ a₀ > 0, ∀ a ∈ (0, a₀): `ofReal (c a) ≤ m (β a)` |
-| `LatticeGapRung4` | 431 | `Rung4Shape (clusterRateAt N) (wilsonBetaOneLoop N)`, a `def`; not asserted for any N ≥ 2; a degenerate theorem at N ≤ 1 (below). The def carries no `2 ≤ N` |
-| `rung4Shape_exp_neg_log` | 437 | positive control: non-constant inputs satisfy the shape |
-| `not_rung4Shape_exp_neg_two_log` | 447 | mutant control: squared decay fails |
-| `not_rung4Shape_zero` | 466 | negative control: zero rate fails for every map |
-| `rung4Shape_constant_strong_coupling` | 475 | trap: frozen coupling 1/160 makes the shape a theorem on the actual rate |
-| `rung4_of_eventually_top` | 490 | trap: an eventually-⊤ rate makes `LatticeGapRung4 N` hold (N ≥ 1); realised at N = 1 |
-| *fix* `gaugeGroup_subsingleton_of_le_one` | 515 | SU(0) and SU(1) have one element (a theorem, not a global instance) |
-| *fix* `not_subsingleton_gaugeGroup_two` | 531 | mutant control: SU(2) is not a point (-1 ≠ 1), so the degeneracy stops at N = 2; says nothing about finiteness of the SU(2) rate |
-| *fix* `validClusterRateAt_of_le_one` | 549 | at N ≤ 1 every rate r is valid at every β (C = 0: every observable is constant, every covariance 0) |
-| *fix* `clusterRateAt_of_le_one` | 563 | at N ≤ 1, `clusterRateAt N β = ⊤` at every β: finiteness fails |
-| *fix* `validClusterRateAt_one`, `clusterRateAt_one` | 572, 577 | the N = 1 cases (the `1` is the rank N, not a coupling) |
-| *fix* `latticeGapRung4_zero` | 582 | `LatticeGapRung4 0` holds (rate ⊤ everywhere) |
-| *fix* `latticeGapRung4_one` | 590 | `LatticeGapRung4 1` holds, through `rung4_of_eventually_top` |
-| `rung4Shape_wilsonBetaOneLoop_eventually_pos` | 596 | along the one-loop map the shape forces `m β > 0` for all large β |
-| `latticeGapRung4_eventually_pos` | 620 | corollary for the cluster rate: a necessary consequence of the open part (N ≥ 2), not the whole of it |
-| `PinnedPrefactorBound` | 630 | the distance-free bound `|cov| ≤ (3|S|/5) MF MG` |
-| `separatedAt_zero` | 639 | every pair of supports is separated at cutoff 0 |
-| `pinnedPrefactorBound_of_validDecayRate` | 645 | a pinned-valid rate forces the distance-free bound |
-| `pinnedPrefactorBound_strong` | 652 | the bound holds on [0, 1/160] (predicate non-empty) |
-| `pinnedPrefactorBound_of_strongCouplingDecayRate_pos` | 657 | positive pinned rate forces it |
-| `strongCouplingDecayRate_eq_zero_of_not_pinned` | 666 | if the bound fails for one N, the pinned rate is exactly 0 |
-| `rung4Shape_pinned_forces_prefactor_bound` | 675 | the pinned form of rung 4 forces the bound at every large β |
+| `wilsonBetaOneLoop` | 211 | `β(a) = 4 N b₀ log a⁻¹`, one-loop, Λ = 1, no gap input |
+| `wilsonBetaOneLoop_eq_two_N_div_sq` | 216 | on (0,1) it equals `2N / g(a)²` for the in-tree `oneLoopRGFlow (betaCoefficient_SUN N)` |
+| `tendsto_wilsonBetaOneLoop` | 232 | β(a) → ∞ as a → 0⁺ (N ≥ 1) |
+| `wilsonBetaOneLoop_exp_neg` | 245 | β(exp(-β/(4N b₀))) = β: the map is onto (N ≥ 1) |
+| `wilsonBetaOneLoop_pos` | 255 | positive on (0,1) (N ≥ 1) |
+| `ValidClusterRateAt` | 278 | ∃ C ≥ 0, for all L, S, T, m, F, G: `|cov| ≤ C MF MG |S| exp(-r m)` under `wilsonGibbs (torusPlaquettes 4 L) β`, fixed N. C is chosen after N, β, r (may depend on them) and is uniform in L, S, T, m, F, G |
+| `clusterRateAt` | 293 | ℝ≥0∞ supremum of valid rates |
+| `validClusterRateAt_antitone` | 297 | smaller rates stay valid |
+| `validClusterRateAt_of_valid` | 308 | an in-tree pinned M3 rate is a cluster rate with C = 3/5 |
+| `ofReal_le_clusterRateAt` | 317 | valid r is a lower bound |
+| `strongCouplingDecayRate_le_clusterRateAt` | 322 | in-tree M3 rate ≤ cluster rate, every N |
+| `log_two_le_clusterRateAt` | 330 | ≥ log 2 on 0 ≤ β ≤ 1/160 |
+| `validClusterRateAt_zero_coupling`, `clusterRateAt_zero` | 335, 341 | at β = 0 every rate is valid, the rate is ⊤ (recorded degeneracy in the coupling) |
+| `strongWindowSpacing`, `strongWindowSpacing_lt_one` | 352, 356 | a* = exp(-1/(160·4N b₀)) < 1 |
+| `wilsonBetaOneLoop_mem_window` | 366 | on [a*, 1] the map lies in [0, 1/160] |
+| `rung4_inequality_on_strong_window` | 393 | on [a*, 1): `ofReal (log 2 · a) ≤ clusterRateAt N (β(a))` |
+| `strongWindowSpacing_two_gt` | 404 | a* > 0.97 for SU(2) |
+| `Rung4Shape` | 427 | ∃ c > 0, ∃ a₀ > 0, ∀ a ∈ (0, a₀): `ofReal (c a) ≤ m (β a)` |
+| `LatticeGapRung4` | 439 | `Rung4Shape (clusterRateAt N) (wilsonBetaOneLoop N)`, a `def`; not asserted for any N ≥ 2; a degenerate theorem at N ≤ 1 (below). The def carries no `2 ≤ N` |
+| `rung4Shape_exp_neg_log` | 445 | positive control: non-constant inputs satisfy the shape |
+| `not_rung4Shape_exp_neg_two_log` | 455 | mutant control: squared decay fails |
+| `not_rung4Shape_zero` | 474 | negative control: zero rate fails for every map |
+| `rung4Shape_constant_strong_coupling` | 483 | trap: frozen coupling 1/160 makes the shape a theorem on the actual rate |
+| `rung4_of_eventually_top` | 498 | trap: an eventually-⊤ rate makes `LatticeGapRung4 N` hold (N ≥ 1); realised at N = 1 |
+| *fix* `gaugeGroup_subsingleton_of_le_one` | 523 | SU(0) and SU(1) have one element (a theorem, not a global instance) |
+| *fix* `not_subsingleton_gaugeGroup_two` | 539 | mutant control: SU(2) is not a point (-1 ≠ 1), so the degeneracy stops at N = 2; says nothing about finiteness of the SU(2) rate |
+| *fix* `validClusterRateAt_of_le_one` | 557 | at N ≤ 1 every rate r is valid at every β (C = 0: every observable is constant, every covariance 0) |
+| *fix* `clusterRateAt_of_le_one` | 571 | at N ≤ 1, `clusterRateAt N β = ⊤` at every β: finiteness fails |
+| *fix* `validClusterRateAt_one`, `clusterRateAt_one` | 580, 585 | the N = 1 cases (the `1` is the rank N, not a coupling) |
+| *fix* `latticeGapRung4_zero` | 590 | `LatticeGapRung4 0` holds (rate ⊤ everywhere) |
+| *fix* `latticeGapRung4_one` | 598 | `LatticeGapRung4 1` holds, through `rung4_of_eventually_top` |
+| `rung4Shape_wilsonBetaOneLoop_eventually_pos` | 604 | along the one-loop map the shape forces `m β > 0` for all large β |
+| `latticeGapRung4_eventually_pos` | 628 | corollary for the cluster rate: a necessary consequence of the open part (N ≥ 2), not the whole of it |
+| `PinnedPrefactorBound` | 639 | the distance-free bound `|cov| ≤ (3|S|/5) MF MG` |
+| `separatedAt_zero` | 648 | every pair of supports is separated at cutoff 0 |
+| `pinnedPrefactorBound_of_validDecayRate` | 654 | a pinned-valid rate forces the distance-free bound |
+| `pinnedPrefactorBound_strong` | 661 | the bound holds on [0, 1/160] (predicate non-empty) |
+| `pinnedPrefactorBound_of_strongCouplingDecayRate_pos` | 666 | positive pinned rate forces it |
+| `strongCouplingDecayRate_eq_zero_of_not_pinned` | 675 | if the bound fails for one N, the pinned rate is exactly 0 |
+| `rung4Shape_pinned_forces_prefactor_bound` | 685 | the pinned form of rung 4 forces the bound at every large β |
 
 **Dropped, and why.** The proposal's pinned `ValidDecayRateAt`/`wilsonDecayRateAt`
 (a fixed-N copy of the in-tree M3 predicate with prefactor pinned to `3|S|/5`) is not
-defined. With it the proposed restatement is false, not open: the pinned prefactor
-forces the distance-free bound (section E lemmas, kernel-checked, stated on the in-tree
-pinned rate `strongCouplingDecayRate`, which has the same prefactor), and that bound
-fails at weak coupling by a Laplace-concentration and Haar-marginal argument
-(L = 3, S = {e}, T = rest of a plaquette, F = f(U_e), G = f(W⁻¹), cov → Var_Haar f > 3/5).
+defined. With it the proposed restatement (stated for N ≥ 2) is false, not open: the
+pinned prefactor forces the distance-free bound (section E lemmas, kernel-checked, stated
+on the in-tree pinned rate `strongCouplingDecayRate`, which has the same prefactor), and
+that bound fails at weak coupling for N ≥ 2 by a Laplace-concentration and Haar-marginal
+argument (L = 3, S = {e}, T = rest of a plaquette, F = f(U_e), G = f(W⁻¹), cov → Var_Haar f > 3/5).
 That last step is argued in the module docstring, not kernel-checked. The rate was
 replaced by `clusterRateAt` with an existential prefactor, as the review prescribed.
 Also not landed: the optional (F) abstract ports in this module (they landed in the
@@ -167,8 +168,10 @@ proof that rate 0 is always cluster-valid at N ≥ 2 (argued only).
   mass-gap problem (exponential clustering at every weak coupling with correct
   asymptotic scaling). For N ≤ 1 it is a degenerate theorem (SU(0), SU(1) are trivial
   groups; the rate is ⊤ at every coupling) and says nothing about Yang-Mills.
-- Nothing is near the continuum: the only positive input (M2) reaches a ∈ [a*, 1),
-  a* > 0.97 for SU(2).
+- Nothing is near the continuum for N ≥ 2: there the only positive input (M2) reaches
+  a ∈ [a*, 1), a* > 0.97 for SU(2). (At N ≤ 1 the rate is ⊤ at every coupling, near
+  the continuum included; that is the one-point-group degeneracy, not continuum
+  information.)
 - `clusterRateAt` is not a spectral or transfer-matrix gap. Its finiteness fails at
   N ≤ 1 (`clusterRateAt_of_le_one`); for N ≥ 2 its finiteness at β > 0 is not proved
   and no nonzero separated covariance is exhibited.
@@ -196,7 +199,11 @@ d2671882).
 1. Root imports in `PhysProof.lean` (I did not edit it):
    `import PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects`
    (next to the existing `import PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit`,
-   line 661 at base). The audit is already imported.
+   line 661 at base). The audit is already imported. Until this import lands the new
+   module and its guards are not built or enforced by a default `lake build`:
+   `lakefile.toml` declares `[[lean_lib]] PhysProof` with no `globs`, so only modules
+   reachable from `PhysProof.lean` are compiled. The round-1 recheck's root-closure probe
+   (`import PhysProof` plus the new module) loaded with no name clash.
 2. Glossary / new-module review entries for `LatticeGapRung4Objects.lean` (new module,
    43 declarations) and for the 13 new declarations of `LatticeLimitStatementAudit.lean`.
 3. `docs/STRATEGY.md:59-62` (generated AUTO-STATE file; not edited here): M1–M3 do not
@@ -225,7 +232,7 @@ d2671882).
 9. Optional docstring follow-up in `WilsonStrongCouplingDecayRate.lean` (not my path):
    the pinned prefactor makes `strongCouplingDecayRate β = 0` whenever the distance-free
    bound fails (`strongCouplingDecayRate_eq_zero_of_not_pinned`), and that bound is argued
-   to fail at weak coupling.
+   to fail at weak coupling for N ≥ 2.
 10. Build-closure note: the audit now imports `PhysProof.Targets.MassGapFromLattice`,
     which brings `import Mathlib` and the OS / Wightman / Reconstruction / `MassGapFromOS`
     layer into its closure (rebuild cost; `hasMassGap` is not referenced).
@@ -234,6 +241,34 @@ d2671882).
     sorry-bearing declaration (+1 open), and if so it **must carry `(hN : 2 ≤ N)`**
     (at N ≤ 1 it is a pure-kernel theorem, `latticeGapRung4_zero`/`_one`); (c)
     d2671882, how the live degenerate target is counted.
+12. (round 2) Downstream importers of the changed modules (`ContinuumLimit`,
+    `TransferMatrixKernelAudit`, `WilsonOSTransferKernel`, `WilsonTransferSquareRoot`,
+    `ConstructiveProofChain`, and the root `PhysProof`) are rebuilt in the parent's
+    combined probe, not by this worker. This worker ran wrapper builds of the four
+    changed modules only in round 2 (`build-receipt.json`, `builds_final`). Lake
+    recompiled `ContinuumLimit` (imports `TransferMatrix`) inside the `LatticeLimit`
+    build and `RenormalizationGroup` (imports `ContinuumLimit`) inside the
+    `LatticeGapRung4Objects` build, both successfully. The per-importer results in
+    `downstream_builds` are the ones recorded for `9c90f467a`. All fix-round and round-2
+    edits to `LatticeLimit.lean` and `TransferMatrix.lean` are comment or docstring only
+    (code tokens identical to base, `code_token_checks_vs_base`).
+13. (round 2) If the branch is squashed, the squash message must use the corrected
+    wording: `LatticeGapRung4 N` is the open lattice mass-gap problem **for N ≥ 2**, and a
+    degenerate pure-kernel theorem at N ≤ 1. The first commit `9c90f467a` still carries
+    three unqualified sentences: "Nothing here is near the continuum", "LatticeGapRung4 is
+    the open lattice mass-gap problem and is not asserted", and "Its finiteness at beta > 0
+    is unproved". Each holds only for N ≥ 2; at N ≤ 1 finiteness fails. The `4d22f7dd1`
+    message corrects the second and third, and the round-2 message corrects the first.
+    Nothing was amended.
+14. (round 2) An environment scan of `LatticeGapRung4Objects` finds 44 non-internal
+    constants for 43 source declarations. Elaboration adds the auxiliary
+    `PhysProof.Constructive.RGFlow.mk.congr_simp` (round-1 recheck; re-checked in round 2
+    with `round2/check_module_constants.lean`). The module's raw constant list has 64
+    entries; the other 20 are internal details: 4 `_proof_` and 14 `_simp_` helpers,
+    and the equation lemmas `wilsonBetaOneLoop.eq_1` and
+    `PhysProof.Constructive.oneLoopRGFlow.eq_1`. The extra constants are harmless and
+    coexist with the root closure. Declaration counts taken from environment scans
+    should expect them.
 
 ## Fix round (answering the two reviews of `9c90f467a`)
 
@@ -273,6 +308,80 @@ Non-blocking notes, all taken:
   `definedPair_can_hold`.
 - Registry binding marker: integrator request 5.
 
+## Round 2 (2026-11-07, polish after the round-1 recheck of `4d22f7dd1`)
+
+The recheck accepted `4d22f7dd1` with no blocking item. Every round-2 change to the four
+Lean files is docstring or comment text: `code_token_check.py` reports CODE IDENTICAL
+against `4d22f7dd1` for all four (`build-receipt.json`, `code_token_checks_vs_previous_head`).
+No declaration was added, removed or changed; the module still has 43 declarations.
+
+N ≥ 2 qualifiers. The recheck's item was `rung4_inequality_on_strong_window`, whose
+docstring said "the part `a < a*` is the open mathematics" without a rank. It now says
+that for N ≥ 2 the part `a < a*` is the open mathematics, and that at N ≤ 1 the
+inequality holds degenerately at every `a`, because the rate is ⊤
+(`clusterRateAt_of_le_one`; at N = 1, `clusterRateAt_one`). I then swept the four Lean
+files, this README and the receipts once more for any sentence that calls something
+open, unproved, false or "not asserted" without the N ≥ 2 qualifier, in a case where
+N ≤ 1 makes it a theorem. Fixed:
+- Module docstring, "What is NOT claimed": "Nothing here is near the continuum" is now
+  "for N ≥ 2". It also says that at N ≤ 1 the rate is ⊤ at every coupling, near the
+  continuum included, and that this is one-point-group degeneracy.
+- Module docstring, section E: the proposed restatement is "(stated for N ≥ 2)". The
+  argued weak-coupling failure of the pinned bound is "at N ≥ 2". The pinned shape forces
+  the bound "along the one-loop map at any N ≥ 1", the hypothesis of
+  `rung4Shape_pinned_forces_prefactor_bound`. The pinned form of rung 4 is false "for
+  N ≥ 2 (the proposal's range)".
+- `PinnedPrefactorBound` docstring: argued to fail at weak coupling "for N ≥ 2".
+- `rung4Shape_pinned_forces_prefactor_bound` docstring: the bound is demanded at every
+  rank N′, its failure is argued at N′ ≥ 2, so the pinned form is false at every N ≥ 1
+  that the lemma covers (argued, not kernel-checked).
+- Audit module docstring and the "Rung 3 revisited" section: "asserts nothing" and "does
+  not assert the result" now say that the new module asserts the rung-4 shape for no
+  N ≥ 2, and that at N ≤ 1 the shape is a degenerate theorem (`latticeGapRung4_zero`,
+  `latticeGapRung4_one`).
+- `TransferMatrix.lean:1229` ("defines such objects and asserts nothing") and
+  `LatticeLimit.lean:255-256` ("objects defined, nothing asserted") have the same fix.
+  The `LatticeLimit.lean` edit keeps the line count, so `:218`, `:225`, `:245`, `:261`
+  and the detector window `:203-:253` do not move.
+- This README: "Nothing is near the continuum", "Dropped, and why" and integrator
+  request 9 are qualified the same way.
+- Receipts (`build-receipt.json`, `detectors.txt`): no such sentence found.
+
+Left as is, already qualified: the `LatticeGapRung4` and `clusterRateAt` docstrings,
+`rung4_of_eventually_top`, `latticeGapRung4_eventually_pos`, and
+`not_subsingleton_gaugeGroup_two` (which is about N = 2). Also left: the pre-existing "4-D
+remains the open target" sentences in `LatticeLimit.lean` and `TransferMatrix.lean`. Those
+concern the original target over an arbitrary compact `G`, not `LatticeGapRung4`.
+
+The recheck's non-blocking notes:
+- Squash wording for the first commit's unqualified sentences: integrator request 13.
+- Default `lake build` and the module's guards: the lakefile has no globs, so they are
+  enforced only once the root import lands. Integrator request 1.
+- Downstream importers: integrator request 12. `ContinuumLimit` (which imports
+  `TransferMatrix`) and `RenormalizationGroup` (which imports `ContinuumLimit`) were
+  recompiled in this round only as dependencies of the `LatticeLimit` and
+  `LatticeGapRung4Objects` wrapper builds. The other importers and the root are left to
+  the parent's combined probe.
+- `detect-degenerate-witness --gate` exit 1: re-run on the round-2 source
+  (`detectors.txt`). The counts are unchanged and no finding names a branch
+  declaration. `.sorry-db` regeneration is integrator request 7.
+- `RGFlow.mk.congr_simp` (44 non-internal constants for 43 declarations): integrator request 14.
+- `code_token_check.py` and `/-` inside string literals: **not changed, because the note
+  is wrong.** The tokenizer scans left to right. At depth 0, a `"` consumes the whole
+  literal, through its closing quote, before any later character is examined. A comment
+  opener is recognised only at a position where `--` or `/-` begins, which can never be
+  the position of a `"`. So the order of the checks does not matter. Test, outside the
+  repo, in
+  `/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/tokcheck/`:
+  - `a.lean` against `b.lean`, string literals containing `/-`, `-/` and `--`, with only
+    a trailing line comment removed: CODE IDENTICAL.
+  - `a.lean` against `c.lean`, one character changed inside the literal that contains
+    `--`: reported as a replace.
+  - A variant with string literals checked first gives the same token stream on
+    `a.lean`.
+  The real remaining limitation is a character literal `'"'`, which would open a string.
+  A grep finds none in the base, `4d22f7dd1` or round-2 versions of the four files.
+
 ## Evidence files
 
 - `build-receipt.json`: base SHA, sha256 of every new/changed file, toolchain, build
@@ -281,4 +390,6 @@ Non-blocking notes, all taken:
 - `code_token_check.py`: comment- and string-aware code-token comparison (tokenizer from
   `META/claude-transfer-relabel-2026-10-17/strip_lean.py`, plus an insert-only mode).
 - `check_axioms_lattice_gap_honesty.lean` / `.out`: the axiom check, run against this
-  worktree's `.lake` after the final builds.
+  worktree's `.lake` after the final builds (re-run in round 2 after the round-2 builds).
+- Round-2 logs: `/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-lattice-gap-honesty-2026-11-07/round2/`
+  (`final_*.log`, `final_exits.txt`, `axiom_check_times.txt`, `detectors.raw`, `tokcheck/`).
