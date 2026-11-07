@@ -12,13 +12,16 @@ contact.
 
 **Two other seats worked on the same subject at the same time.**
 - **Codex** submitted its own review: claim `codex-stacks-review-2026-11-07`, branch
-  `codex/stacks-review-2026-11-07` at `42ca0c2fa`. I did not read it, so the two reviews are
-  independent. Mischa or the integrator can compare them; no decision below waits on that.
+  `codex/stacks-review-2026-11-07` at `42ca0c2fa`. I finished this review without reading it, so
+  the first version (`bcba34117`) is independent. I then read it and reconciled the two in §11.
 - **Gemini** submitted an implementation: claim `gemini-stacks-modeling-2026-11-07`, branch
   `gemini/stacks-modeling-2026-11-07` at `ebca18b57`, 7 files, +2,241 lines. It already builds
   versions of several options below: a tag and tier attribute, two new linters, a hand-written
-  `formalization.yaml`, and two ported StacksCore modules. §6 gives the criteria I would apply
-  before integrating it.
+  `formalization.yaml`, and two ported StacksCore modules. Gemini reports that Mischa approved
+  these four directions in Gemini's own conversation. I have not seen his words, so I take that as
+  reported. §6 gives the content fixes I would apply before integrating it.
+- **Integration review.** On Mischa's word at 04:23Z, a separate Claude thread ("Integrate and
+  deploy today's seat work") is now the integrator and reviews both branches.
 
 **How to read it.**
 - *INFERENCE* marks a judgment rather than a measurement. *UNCHECKED* marks something no one in
@@ -87,9 +90,10 @@ contact.
 1. **Fix the doc drift this review found**, and **extend PhysProof's existing prose-vs-Lean edge
    audit** (`edge-provenance-diff.py`) from module imports to declaration edges. Both are internal,
    small and within existing authority.
-2. **Decide what to integrate from the Gemini branch**, using the criteria in §6. It is already
-   submitted, and parts of it conflict with gates: a manifest that fails the schema and claims human
-   statement review, and file headers on the licence question that is Mischa's alone.
+2. **Integrate the Gemini branch only with the content fixes in §6.** Mischa approved its direction,
+   per Gemini. But its manifest fails the schema and claims human statement review that never
+   happened. Its "core" tier means kernel-pure, and untagged declarations default to it. Its file
+   headers bear on the licence question, which is Mischa's alone.
 3. **Pilot the identity layer**: permanent PhysProof result IDs, each graded by how it relates to
    its source. Start by rolling the existing `claim-audit.json` binding out to every companion
    paper.
@@ -297,7 +301,11 @@ Verdicts are for PhysProof against Stacks (INFERENCE).
 - A hand-written root `formalization.yaml`.
 
 Its report says the four targets built (2,801 jobs) and pass `assert_pure_kernel`. I did not
-rebuild them.
+rebuild them. Its evidence folder holds `report.md` and `validation.json` only, with no raw build
+log or source-hash receipt. That makes it a reported targeted check, not a reproduced one, and
+nothing has been integrated or replayed. Gemini reports Mischa approved the four directions (tiers
+as metadata, tags and `formalization.yaml`, linters and the erratum pattern, the ports). The points
+below are about content, not whether to do it.
 
 Facts I checked that bear on integrating it:
 1. **The manifest fails the v0.4 schema.** It lacks three required properties, `project`,
@@ -305,22 +313,36 @@ Facts I checked that bear on integrating it:
    `webpage: https://physproof.org/` does not resolve. It also states `human_review: "statement"`,
    which no record in the tree supports.
 2. **"Core" means something different here.** `phys_tier core` is decided by kernel purity: only
-   standard axioms, no `sorryAx`. Stacks' Core means *human-reviewed*. Calling kernel-pure code
-   "Core" invites the reading that it was reviewed (INFERENCE). A4 below keeps these apart.
+   standard axioms, no `sorryAx`. Moreover, `classifyDeclTier` (`PhysTagAttribute.lean:196-201`)
+   classes every *untagged* declaration whose closure has only standard axioms as `core` by
+   default. So most of the library would read "Core" without anyone having looked at it. Stacks'
+   Core means *human-reviewed*. Calling kernel-pure code "Core" invites the reading that it was
+   reviewed (INFERENCE). A4 below keeps these apart. Codex reached the same finding independently.
 3. **`@[phys_tag]` uses Stacks' exact format** (four digits or capitals), so PhysProof IDs could be
    mistaken for Stacks tags.
 4. **The ported files carry a header** reading "Copyright (c) 2026 PhysProof Contributors. All
    rights reserved. Released under Apache 2.0", naming Axiom's repo in prose. NOTICE.md is not
-   updated. That adds to the open Level 4 licence-header decision. The port is taken from
-   `f8e70c5`, the commit that did not build, though the ported StacksCore topology files were not
-   affected.
-5. **The two ported modules have no stated PhysProof consumer** (INFERENCE from the branch report).
-   B1 below argues for vendoring only when there is one.
+   updated. That adds to the open Level 4 licence-header decision.
+5. **The port pins `f8e70c5`, the review pins `5ed82d1`.** The port takes from `f8e70c5`, the
+   commit that did not build; Codex's review and this one read the repository at `5ed82d1`. Of the
+   12 Stacks source files the ports name, 10 are byte-identical at both commits.
+   - The other two differ only by changes from the Lean v4.35 bump:
+     `StacksCore/Algebra/Homology/ExactCouple.lean` (`α` becomes `α.asHom`) and
+     `StacksCore/CategoryTheory/Subobject/Limits.lean` (105 lines removed).
+   - The ports' headers should cite `f8e70c5` and say so.
+   - The "144 files / 646 tags" figures Codex mentions appear in neither the branch report, its
+     manifest nor `validation.json`, so I could not trace them.
+6. **The two ported modules have no stated PhysProof consumer** (INFERENCE from the branch report).
+   Mischa approved porting them, per Gemini. For later ports, B1 below argues for waiting until
+   there is a consumer.
 
 **Criteria I would apply**, all for Mischa and the integrator:
 - The manifest validates against the schema, is generated from live stores rather than hand-written
   (A3), and claims no human review that is not recorded.
-- The tier labels say "kernel-pure", not "core".
+- The tier labels say "kernel-pure", not "core", and untagged declarations are not classed by
+  default.
+- The evidence includes a raw build log and a source-hash receipt, so the integrator can tell a
+  reproduced check from a reported one.
 - The ID format is distinct from Stacks tags.
 - The ported files carry an accurate attribution header, with a NOTICE.md row each.
 - Nothing is ported without a consumer.
@@ -410,6 +432,9 @@ Facts I checked that bear on integrating it:
   `seat-reviewed` (a different seat, with a continuity record linked) and `human-reviewed`
   (Mischa or a named mathematician). Keep this separate from kernel purity, which the axiom census
   already records.
+- **What a review binds to.** The statement text, the definitions it uses and the identity of its
+  dependency closure. A statement whose printed text is unchanged can still change meaning when a
+  definition under it changes. Codex makes this point too.
 - **Effort.** Small for the field. The reviewing itself is the real and ongoing cost.
 - **Level.** Level 2 as a field. Any published count is Mischa's, and so is who counts as a human
   reviewer.
@@ -598,8 +623,9 @@ Each question takes yes or no unless it offers options. My recommendation is in 
    their repo copy? *Yes. They are your text.*
 4. **Extend `edge-provenance-diff.py` to declaration edges (A7)**, report-only? *Yes. Within the
    s837 rule; listed so you can see it.*
-5. **The Gemini branch:** integrate it as is (a), integrate it with §6's fixes (b), or hold it until
-   A1–A3 are designed (c)? *b.*
+5. **The Gemini branch.** Its direction is already approved, per Gemini. Integrate it as is (a),
+   integrate it with §6's content fixes (b), or hold it until A1–A3 are designed (c)? *b.* The
+   integrator thread reviews it; this is my recommendation to that review.
 6. **The licence-header question:** about 300 files have Apache or "All rights reserved" headers
    under a CC0 repo. Do you want a proposal with options? *Yes. Level 4, so yours alone.*
 7. **Start the ID pilot (A1 phases 0–1 with A2 grades)**, on a branch that is not mirrored? *Yes.*
@@ -620,6 +646,13 @@ Each question takes yes or no unless it offers options. My recommendation is in 
     written or reviewed by you.*
 16. **Defer the outside contributor board (A11), the benchmark (B3) and external-statement
     anchoring (B7)?** *Yes, defer all three.*
+17. **Codex's library of 10–20 result pages** (§11), starting with its interactive 3×3 "Where can
+    one classical bit be read?" page? *Yes, as the presentation half of the A1 pilot, built on the
+    same IDs.*
+18. **Codex's finite-gluing bridge pilot** (§11): compare PhysProof's down-set gluing with sheaf
+    matching families, searching Mathlib first and adding no Stacks dependency? *Yes, but low
+    priority. It also tests a real limit in PhysProof's own gluing: uniqueness holds only on the
+    covered vertices.*
 
 ---
 
@@ -639,6 +672,70 @@ Each question takes yes or no unless it offers options. My recommendation is in 
 
 ---
 
+## 11. Reconciliation with Codex's review (added after reading it)
+
+Codex's report is `META/codex-stacks-review-2026-11-07/reports/Stacks and PhysProof.md` at
+`42ca0c2fa`. It came with a handoff naming three points to reconcile. I read both after this review's
+first version was committed.
+
+**Where the two agree.**
+- **Identity.** Make PhysProof a library of permanent, citable results whose IDs survive renames,
+  with versions or successors when a claim changes. Codex proposes the form `PP-QI-0001`, which
+  also avoids the Stacks-tag collision (A1).
+- **Graded mapping.** Label each declaration's relation to its result: full formalization, clause,
+  restricted case or generalization (A2).
+- **Separate review.** Keep a statement-review field apart from the proof kinds, because "genuine"
+  is only what remains when no detector fires (A4).
+- **Tiers as metadata,** not directories.
+- **A corrections ledger** that keeps the original wording (A8).
+- **Blueprints tied to the claim registry**, with AI and human review attributed separately (A5).
+- **No broad Stacks dependency.** Mathlib first.
+- **Licences.** Apache-2.0 for the code, GFDL for the text.
+- **The three reconcile points**: §6 points 2 and 5 and its receipt paragraph answer them.
+
+**What Codex adds that this review now adopts.**
+- **A first library of 10–20 result pages.** One proposed page is an interactive "Where can one
+  classical bit be read?" over the existing 3×3 coherent-cluster theorem
+  (`PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean`). It is shown as a finite
+  model, with its quantifiers visible and no claim of general recovery. This is the presentation
+  half of the identity pilot, which this review had left implicit (§9 item 17).
+- **Six dimensions on each result page,** kept separate: scientific role, mathematical scope,
+  machine evidence, semantic review, empirical evidence, and workflow or release state.
+- **Review bound to definitions and dependencies**, not only to statement text (added to A4).
+- **AXLE's limits.** Axiom's hosted Lean service has neither a Stacks nor a PhysProof 4.36
+  environment. Its `verify_proof` replaces the candidate's imports, so a hosted success would not
+  show that a PhysProof module compiles. That is a reason to keep integration local.
+- **A warning about PhysProof's own code.** `secondChernNumber`
+  (`PhysProof/Geometry/FiberBundle/Curvature.lean`) is documented as a constant-zero placeholder.
+  Algebraic Chern classes from Stacks must not quietly stand in for the missing smooth invariant.
+
+**Where they differ.**
+- **The Čech and gluing bridge.** This review graded PhysProof's `CechSetCohomology.lean` a poor
+  match for Stacks (set-level, over an import graph). Codex proposes a small pilot comparing its
+  down-set gluing with sheaf matching families.
+  - The pilot also tests a real limit. Reading `GluesTo`, a gluing constrains the global assignment
+    only on the down-sets of the cover. So uniqueness holds only on covered vertices, as Codex says,
+    and an ordinary sheaf-gluing claim would need the ambient space restricted to the covered union.
+  - I agree it is worth doing as a Mathlib-first pilot that adds no dependency. I still rate its
+    relevance to the three anchors low (§9 item 18).
+- **Coverage.** Codex's report covers the site, the contribution process and seven sampled modules,
+  and says it is not a semantic audit.
+  - **This review adds**, all absent from Codex's report:
+    - the failed build at the indexed commit;
+    - the empty 0F5X statement and the trivial 0780 one;
+    - the fidelity sample;
+    - the observed maintainer response;
+    - the Weil consumer's exact pins;
+    - the Xena and de Jong context;
+    - the Gemini manifest's schema failure.
+  - **Codex adds** product and design detail: page structure, navigation (Library · Atlas ·
+    Frontiers · Research journal · Contribute), the routing 404s on direct requests (Stacks issue
+    #3), and AXLE.
+
+**Not disputed.** Neither review contradicts a measured fact in the other.
+
+---
+
 *Footer.* Worktree `.claude/worktrees/wonderful-pascal-435ef0`, branch
 `claude/wonderful-pascal-435ef0`, base `ef1273f89`. Registry claims
 `claude-stacks-review-2026-11-07` (this file) and `claude-stacks-review-evidence-2026-11-07` (the
@@ -646,5 +743,6 @@ evidence folder). Not committed to main and not pushed, at the coordinator's ins
 data snapshot `repo_commit f8e70c5`, generated 2026-11-04T10:03Z. Stacks repository read at main
 `5ed82d1`. PhysProof state read between 2026-11-07T01:46Z and 03:25Z. Method: seven research agents
 and a gap critic built the evidence notes. Five adversarial reviewers (facts, PhysProof grounding,
-honesty and governance, completeness, reader) checked the first draft, and this version applies
-their accepted findings.
+honesty and governance, completeness, reader) checked the first draft, and `bcba34117` applies
+their accepted findings. A second revision, after 04:30Z, adds §11 and the Gemini receipt, tier
+default and pin facts in §6.
