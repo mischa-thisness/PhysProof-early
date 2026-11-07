@@ -1,0 +1,37 @@
+Honesty detectors, task claude-hl-atlas-2026-11-07, run in worktree on the final sources (2026-11-07 UTC).
+Makefile recipes read: conditional-form -> scripts/detect-conditional-form.py; axiom-discharge -> scripts/detect-axiom-discharge.py;
+exfalso -> scripts/detect-exfalso-vacuous.py; unused-hyp -> scripts/detect-unused-hypothesis.py. All four only os.walk the PhysProof/ source
+tree and write a report JSON in the repo root; none builds, emits or calls the network.
+
+Scan-scope check (validate the instrument first): each script's find_lean_files(PhysProof/) returns 1203 files and includes
+  HorizontalLiftReplacement.lean and NormedAtlasHolonomy.lean (checked by importing each script and calling find_lean_files).
+
+Commands (from the worktree root):
+  python3 scripts/detect-conditional-form.py --json > /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/det_detect-conditional-form.json   # exit 0
+  python3 scripts/detect-axiom-discharge.py --json > /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/det_detect-axiom-discharge.json   # exit 0
+  python3 scripts/detect-exfalso-vacuous.py --json > /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/det_detect-exfalso-vacuous.json   # exit 0
+  python3 scripts/detect-unused-hypothesis.py --json > /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/det_detect-unused-hypothesis.json   # exit 0
+  git checkout -- .axiom-discharge-report.json .conditional-form-report.json .exfalso-vacuous-report.json .unused-hypothesis-report.json
+  (regenerated report files restored; none committed)
+
+Result: findings naming NormedAtlasHolonomy.lean or HorizontalLiftReplacement.lean:
+  detect-conditional-form: 0
+  detect-axiom-discharge: 0
+  detect-exfalso-vacuous: 0
+  detect-unused-hypothesis: 0
+
+Name-level grep of all four JSON outputs for new declarations (transport_rmul, holonomySubgroup, chainHol,
+horizontal_eq_of_start, horizontal_exists_of_start, horizontal_const_of, uniqueness_fails_without_cover, lmul_chart_dependent,
+holonomy_nontrivial, su2_stay, un_existsUnique, flipped_, gluedLift_const, const_not_horizontal, and the four new namespaces): 0 hits each.
+The one hit for the string 'transport_const' is the pre-existing UnitaryBundleLift.transport_const_eq_exp
+(PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean:1703, unused-hypothesis, low confidence), not a declaration added here.
+
+Detector summaries (whole tree, unchanged by this task):
+  axiom-discharge: total_axioms 104 total_findings 54
+  exfalso-vacuous: total_findings 1 high_severity 0 (K_auxInterp_one, KolmogorovComplexity.lean)
+  unused-hypothesis: {'total_findings': 520, 'findings_with_3plus': 22, 'high_confidence': 18, 'low_confidence': 502, 'high_confidence_3plus': 3}
+  conditional-form: 21 theorems counted as 'done' are actually conditional-form
+
+Forbidden-token scan of the two new files: grep -n 'sorry|^axiom|Probe|probe|+/-|native_decide' -> no matches.
+Kernel guards: every theorem in both files is under assert_pure_kernel (guards for helper lemmas were appended after the detector run; they are commands, not declarations, so the scan is unaffected); the module builds would fail on sorryAx or any
+non-standard axiom (this fired during development on a mis-elaborated mutant, which is how the guard was seen to bite).

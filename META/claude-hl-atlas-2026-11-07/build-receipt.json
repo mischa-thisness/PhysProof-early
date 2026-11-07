@@ -1,0 +1,369 @@
+{
+  "task": "claude-hl-atlas-2026-11-07",
+  "base_sha": "ef1273f8925a327a336a40fbf26621847334c5a2",
+  "branch": "claude/claude-hl-atlas-2026-11-07",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib": "9d581dff (pinned in lake-manifest.json)",
+  "files_sha256": {
+    "PhysProof/Geometry/FiberBundle/NormedAtlasHolonomy.lean": "e2224220b907db306ef97dc05eeeaa55399e760402eceeef153985dfac057313",
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftReplacement.lean": "67bda10cc52ccd2d8ee6247a6de4cea46a46830e1baae7d7984c891a6a3ee2a3"
+  },
+  "builds": [
+    {
+      "module": "PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy",
+      "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-hl-atlas-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy",
+      "exit_code": 0,
+      "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/build7a.log",
+      "last_lines": [
+        "info: PhysProof/Geometry/FiberBundle/NormedAtlasHolonomy.lean:639:0: FourDimHolonomyExample.lmul_chart_dependent : FourDimHolonomyExample.lmul false FourDimHolonomyExample.mid 1",
+        "    FourDimHolonomyExample.unitJ ≠",
+        "  FourDimHolonomyExample.lmul true FourDimHolonomyExample.mid 1 FourDimHolonomyExample.unitJ",
+        "✔ [18233/18233] Ran PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy:irArts",
+        "Build completed successfully (18233 jobs).",
+        "exit_a=0"
+      ],
+      "note": "Built (19s) on the committed source; no warnings or errors in the new file."
+    },
+    {
+      "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftReplacement",
+      "command": "cd /home/mischa/projects/PhysProof/.worktrees/claude-hl-atlas-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.HorizontalLiftReplacement",
+      "exit_code": 0,
+      "log": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/build7b.log",
+      "last_lines": [
+        "      g 0 = ↑z ∧",
+        "        UnitaryMatrixAtlas.connection.Horizontal NormedBaseExample.path g ∧",
+        "          ∀ t ∈ Icc 0 1, g t ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ",
+        "✔ [18235/18235] Ran PhysProof.Geometry.FiberBundle.HorizontalLiftReplacement:irArts",
+        "Build completed successfully (18235 jobs).",
+        "exit_b=0"
+      ],
+      "note": "Built (40s) on the committed source, NormedAtlasHolonomy replayed; no warnings or errors in either new file."
+    }
+  ],
+  "axiom_check": {
+    "file": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/check_axioms_hl_atlas.lean",
+    "output": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-hl-atlas-2026-11-07/check_axioms_hl_atlas.out",
+    "command": "LEAN_PATH=<worktree .lake/build/lib/lean + packages> ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_hl_atlas.lean",
+    "exit_code": 0,
+    "declarations_checked": 63,
+    "all_within_standard_three": true,
+    "print_axioms": {
+      "PhysProof.UnitaryBundleLift.BaseIntervalPath.const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.OpenBaseConnection.horizontal_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.OpenBaseConnection.Horizontal.mul_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.isHorizontal_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.transport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.transport_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.transport_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.rmul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.coord_rmul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.rmul_indep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.rmulSection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.IsHorizontal.rmulSection": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.transport_rmul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.chartTransport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.coord_transport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.loopHolonomySet": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.one_mem_loopHolonomySet": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.coord_cast": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.rmul_cast": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.transport_reverse_heq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.PathChain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.PathChain.eval": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.PathChain.append": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.PathChain.reverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.PathChain.eval_append": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.PathChain.eval_rmul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.PathChain.eval_reverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.chainHol": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.coord_chain_eval": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.chainHol_append": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.chainHol_nil": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.chainHol_reverse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.holonomySubgroup": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.mem_holonomySubgroup": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.chartTransport_mem_holonomySubgroup": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.loopHolonomySet_subset_holonomySubgroup": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.QuaternionRectangleAtlas.transport_seg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.QuaternionRectangleAtlas.rect_hol": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.QuaternionRectangleAtlas.holonomy_nontrivial": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.FourDimHolonomyExample.one_mem_4d": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.FourDimHolonomyExample.transport_rmul_4d": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.FourDimHolonomyExample.lmul_chart_dependent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.CoversBase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.horizontal_exists_of_start": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.horizontal_eq_of_start": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.horizontal_exists_of_start_unit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.horizontal_eq_of_start_unit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.horizontal_const_of_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.gluedLift_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.horizontal_const_of_mem_chart": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.NormedTransportAtlas.itinerary_eval_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.AtlasLegacyShapeExample.fourDim_coversBase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.AtlasLegacyShapeExample.flipped_not_horizontal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.AtlasLegacyShapeExample.flipped_control_inhabited": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.AtlasLegacyShapeExample.uniqueness_fails_without_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.AtlasLegacyShapeExample.const_fails_without_chart": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.AtlasLegacyShapeExample.const_not_horizontal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.AtlasLegacyShapeExample.fourDim_const_itinerary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.UnitaryMatrixAtlas.un_existsUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.UnitaryMatrixAtlas.coefficients_noncommute": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.UnitaryMatrixAtlas.every_coefficient_nonzero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.UnitaryMatrixAtlas.u2_existsUnique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PhysProof.UnitaryBundleLift.UnitaryMatrixAtlas.su2_stay": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "in_file_guards": "every theorem in both files (41 + 33) carries assert_pure_kernel, plus BaseIntervalPath.const, transport, holonomySubgroup and other defs named in the guard list; the build fails on sorryAx or any non-standard axiom"
+}
