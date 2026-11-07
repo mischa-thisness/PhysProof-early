@@ -1,0 +1,26 @@
+'PhysProof.Metatheory.self_verification_chain_conclusion_degenerate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.self_verification_chain' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ IsDefEq]
+'PhysProof.run_noIO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.noIOL_compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.compile_output_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.compile_never_emits_a_byte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.no_compiled_machine_witnesses_byte_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ioShim_halt_echoes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ioShim_witnesses_byte_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ioShim_inc_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+check_axioms_soundness_compiler.lean:27:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+certificate mentions self_verification_chain: type=false value=false
+exit=0

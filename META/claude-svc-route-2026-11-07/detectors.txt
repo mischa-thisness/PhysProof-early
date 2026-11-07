@@ -1,0 +1,104 @@
+Honesty detectors run in worktree /home/mischa/projects/PhysProof/.worktrees/claude-svc-route-2026-11-07
+
+== Round 2 (2026-11-07 UTC), run after all three source files were final for round 2
+   (a4f42847f + round-2 edits to Soundness.lean; CompilerIOFree.lean and
+   PinnedComputation.lean unchanged since a4f42847f).
+Makefile recipes read: conditional-form, axiom-discharge, exfalso, unused-hyp are each
+'@python3 scripts/<detector>.py'; degenerate-witness is '@python3 scripts/detect-degenerate-witness.py --summary'.
+The scripts scan source only and write a report JSON; the regenerated reports were
+restored with git checkout -- <file> and are NOT committed. Outputs and report copies:
+/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/runs/claude-svc-route-2026-11-07/round2/det-*.out, report.*.json
+
+  detect-conditional-form.py      exit 0  "SUMMARY: 24 conditional-form, 4 tautological / 25852 total theorems"
+  detect-axiom-discharge.py       exit 0
+  detect-exfalso-vacuous.py       exit 0
+  detect-unused-hypothesis.py     exit 0
+  detect-degenerate-witness.py --summary  exit 0  "mode-b (done, GATE) 30 [0 critical] / mode-a (open, advisory) 5 / registry violations 0 (registry entries: 6)"
+
+  Hits naming CompilerIOFree.lean / PinnedComputation.lean, in stdout and in each report JSON: 0 for all five.
+  Hits naming Metatheory/Soundness.lean: 0 for the first four (stdout and report JSON).
+  degenerate-witness report JSON, Soundness entries (the same two pre-existing findings as in the fix round;
+  neither names a declaration added or changed by this branch):
+    mode_a_findings  self_verification_chain  line 574 (from .sorry-db, not re-scanned; live line is now 662)
+    mode_b_findings  typeCheck_rm_simulable   line 464, severity high (unchanged declaration)
+    registry_violations: []  ('reopened s647' / 'DO NOT close' markers now at lines 685/689,
+                              23-27 lines below the theorem line 662; the body is byte-identical)
+
+Code-identity checks of Soundness.lean, round 2 (strip.py removes all comments and docstrings;
+copies in the round2 scratch dir: strip.py, s.base, s.prev, s.head):
+  base ef1273f89 vs round-2 head: only difference = the added
+    'assert_pure_kernel self_verification_chain_conclusion_degenerate' line and the
+    'example : type_of% @self_verification_chain := no_implicit_lambda% fun ... => no_implicit_lambda% ...' pin.
+  fix round a4f42847f vs round-2 head: only difference = the two 'no_implicit_lambda%' tokens
+    (pin lines 'fun (_ : ...' and 'self_verification_chain_conclusion_degenerate').
+  Full source text (comments included) from the 'theorem' keyword to the first blank line followed by a
+  non-indented token, base vs round-2 head: identical for self_verification_chain (1881 chars),
+  verified_typeCheck_bf_simulable (980), typeCheck_rm_simulable (1165),
+  self_verification_chain_conclusion_degenerate (404). (The fix-round record gave 1883/982/1167/404 with a
+  different end-of-span rule; both rules give identity.)
+
+Build warnings in Soundness.lean, round 2 vs fix round: same kinds and counts (8 dashboard-header,
+1 'declaration uses sorry' = self_verification_chain at line 662, 1 module-doc position, 3 longLine,
+6 pre-existing unusedVariables); the pin adds none.
+
+======================================================================
+Fix-round record (a4f42847f), kept for history; its line numbers are for a4f42847f.
+======================================================================
+Fix round: run after all three source files were final (first-round commit a3e2a92e5 + fix-round edits), base ef1273f8925a327a336a40fbf26621847334c5a2.
+Makefile recipes read: conditional-form, axiom-discharge, exfalso, unused-hyp, degenerate-witness are each '@python3 scripts/<detector>.py'.
+The scripts scan source only (no lake, no subprocess, no emit) and write a report JSON; the regenerated reports were restored with git checkout -- <file> and are NOT committed.
+
+== python3 scripts/detect-conditional-form.py  (exit 0)
+   summary tail:
+     SUMMARY: 24 conditional-form, 4 tautological / 25852 total theorems
+     WARNING: 21 theorems counted as 'done' are conditional-form
+     Report: .conditional-form-report.json
+     ================================================================
+   hits naming CompilerIOFree.lean / PinnedComputation.lean: 0
+   hits naming Metatheory/Soundness.lean: 0
+== python3 scripts/detect-axiom-discharge.py  (exit 0)
+   summary tail:
+       PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean:47  classical_counts_with_background_floor
+         discharges → contagion.   (axiom at PhysProof/Linter.lean:229)
+     
+     ======================================================================
+   hits naming CompilerIOFree.lean / PinnedComputation.lean: 0
+   hits naming Metatheory/Soundness.lean: 0
+== python3 scripts/detect-exfalso-vacuous.py  (exit 0)
+   summary tail:
+     ----------------------------------------------------------------------
+       PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:298  K_auxInterp_one
+     
+     ======================================================================
+   hits naming CompilerIOFree.lean / PinnedComputation.lean: 0
+   hits naming Metatheory/Soundness.lean: 0
+== python3 scripts/detect-unused-hypothesis.py  (exit 0)
+   summary tail:
+       ... and 460 more (see .unused-hypothesis-report.json)
+     
+       ★ = high-confidence (truly cosmetic); · = low-confidence (implicit-use tactics in body)
+     ================================================================
+   hits naming CompilerIOFree.lean / PinnedComputation.lean: 0
+   hits naming Metatheory/Soundness.lean: 0
+== python3 scripts/detect-degenerate-witness.py  (exit 0)
+   summary tail:
+       HIGH   PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean:403  uv_stability
+         - registered refused escape (shape geometric-coupling-sequence, refused since s852) — RESTATE before proving; do not close as typed
+     
+     ======================================================================
+   hits naming CompilerIOFree.lean / PinnedComputation.lean: 0
+   hits naming Metatheory/Soundness.lean: 2
+     > HIGH     PhysProof/Foundations/Metatheory/Soundness.lean:464  typeCheck_rm_simulable  [constant-lambda-witness]
+     > HIGH   PhysProof/Foundations/Metatheory/Soundness.lean:574  self_verification_chain
+
+degenerate-witness Soundness hits (both pre-existing; neither names a declaration added or changed by this branch):
+  mode_a  self_verification_chain   line 574 (taken from .sorry-db, not re-scanned; live line is now 660; registered refused escape, shape exists-input-echo)
+  mode_b  typeCheck_rm_simulable    line 464 (same pre-existing constant-lambda finding as at base line 436; shift from docstring growth only)
+  registry_violations: []  (the '.refused-escapes.json' binding for self_verification_chain finds its 'reopened s647' / 'DO NOT close' markers at lines 683/687, 23-27 lines below the theorem line 660; the body is byte-identical)
+
+Code-identity checks of Soundness.lean (strip.py removes all comments and docstrings):
+  base ef1273f89 vs fix-round head: only difference = the added 'assert_pure_kernel self_verification_chain_conclusion_degenerate' line and the 'example : type_of% @self_verification_chain := ...' pin (now with typed binders).
+  first round a3e2a92e5 vs fix-round head: only difference = the pin's 'fun _ _ _' replaced by the typed-binder lambda.
+  Full source text (comments included) from the declaration keyword to the end of the body, base vs head: identical for self_verification_chain (1883 chars), verified_typeCheck_bf_simulable (982), typeCheck_rm_simulable (1167), self_verification_chain_conclusion_degenerate (404).
+
+Build warnings in Soundness.lean, first round vs fix round: same kinds and counts (8 dashboard-header, 1 'declaration uses sorry' = self_verification_chain, 1 module-doc position, 3 longLine, 6 pre-existing unusedVariables); the pin adds none (Link 2's binders are named _env/_decl/_fuel).
