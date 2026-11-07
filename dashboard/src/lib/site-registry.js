@@ -174,7 +174,7 @@ export const SITE_PAGES = [
   },
   {
     href: '/cluster-area-law', label: 'The Four-Key Vault on the 3×3 Lattice', section: 'paper', date: 'November 2026 · V1.0',
-    thesis: 'Six sessions on the 3×3 lattice (s1054–s1059, +10,275 Lean lines, 282 pure-kernel declarations, 94 controls): the four minimal 3-qubit keys for the 9-qubit cluster state, a sharp 2×2 supported-operator code-compression classification, universal spectral-gap lower bound Δ ≥ 1 for computational-basis diagonal Hamiltonians, and the Boolean symmetric-difference/set-difference calculus of lattice entanglement.',
+    thesis: 'Six sessions on the 3×3 lattice (s1054–s1059, +10,275 Lean lines, 282 pure-kernel declarations, 94 controls): the exact recovery criterion for the 9-qubit cluster code, whose only inclusion-minimal regions are the two 3-site keys FGH and FGK; a sharp 2×2 supported-operator code-compression classification; the theorem that a unique ground state of a computational-basis diagonal operator is a single basis state up to phase, so every regional entropy is zero (no spectral gap is assumed or proved); and the Boolean symmetric-difference/set-difference calculus of lattice entanglement.',
   },
 
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---

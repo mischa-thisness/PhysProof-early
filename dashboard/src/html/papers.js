@@ -26,7 +26,7 @@ function _ensureClusterAreaLawPaper() {
       href: '/cluster-area-law',
       label: 'The Four-Key Vault on the 3\u00d73 Lattice',
       date: 'November 2026 \u00b7 V1.0',
-      tip: 'Six sessions on the 3\u00d73 lattice (s1054\u2013s1059, +10,275 Lean lines, 282 pure-kernel declarations, 94 controls): the four minimal 3-qubit keys for the 9-qubit cluster state, 2\u00d72 supported-operator code compression, diagonal ground-state gap \u0394 \u2265 1, and the Boolean perturbation calculus of lattice entanglement'
+      tip: 'Six sessions on the 3\u00d73 lattice (s1054\u2013s1059, +10,275 Lean lines, 282 pure-kernel declarations, 94 controls): the two minimal 3-site recovery keys (FGH, FGK) for the 9-qubit cluster code, 2\u00d72 supported-operator code compression, zero regional entropy for unique ground states of computational-basis diagonal operators (no spectral gap used), and the Boolean perturbation calculus of lattice entanglement'
     });
   }
 }
