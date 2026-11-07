@@ -1,0 +1,162 @@
+{
+  "base": "ef1273f8925a327a336a40fbf26621847334c5a2",
+  "integration_branch": "claude/integrate-2026-11-07",
+  "authorization": "Mischa, project thread, 2026-11-07T04:23:55Z (cmsg_015RuM3qAodoF2adBMpa1ERuWQS6GmaTeHomjcAMGTp7gy): \"Do it to all of it! Check all of Gemini and Codex work today, integrate commit push deploy live(ensure web app is updated (statsz, node graph, atlas, etc ) unlimited tokens, unl\"",
+  "integrator": "Claude Code integrator (Opus 5.5), thread 'Integrate and deploy today's seat work'",
+  "preserve_ref": {
+    "branch": "claude/preserve-main-s1060-2026-11-07",
+    "commit": "af723a253aab897d3f81f5ec162790806fa1c78c"
+  },
+  "merged": [
+    {
+      "task": "gemini-exceptional-compact-simple-retirement-2026-11-06",
+      "head": "d05d265a74572cdb916c88b6062efcdb4c89da87",
+      "seat": "Gemini 4 Argon"
+    },
+    {
+      "task": "codex-stacks-review-2026-11-07",
+      "head": "42ca0c2fa596fb6a5300bfc65a97ea9b35eb2c5c",
+      "seat": "Codex"
+    },
+    {
+      "task": "claude-uniform-area-law-2026-10-26",
+      "head": "b0a19aee673958847ce1235c4a99774f224ea2ac",
+      "seat": "Claude (area-law thread)"
+    },
+    {
+      "task": "claude-svc-route-2026-11-07",
+      "head": "f97d4a772fa85d8038f8a574986f9b75d30de7ce",
+      "seat": "Claude (worker loop)"
+    },
+    {
+      "task": "claude-hl-atlas-2026-11-07",
+      "head": "32e10cbe73e73e6f5fa7d2d5f983f6cfc5792171",
+      "seat": "Claude (worker loop)"
+    },
+    {
+      "task": "claude-hl-bundle-bridge-2026-11-07",
+      "head": "3d99dd5ae97fef2797403f933b08c50c1c30e259",
+      "seat": "Claude (worker loop)"
+    },
+    {
+      "task": "claude-uv-wilson-decimation-2026-11-07",
+      "head": "da626a7f5dffeeea37d3f1ba27043dc31822aaa1",
+      "seat": "Claude (worker loop)"
+    },
+    {
+      "task": "claude-s1059-record-corrections-2026-11-07",
+      "head": "86f85e586a176f660a65c926e31fba75f09cc3d3",
+      "seat": "Claude (worker loop)"
+    },
+    {
+      "task": "claude-stacks-review-2026-11-07 + claude-stacks-review-evidence-2026-11-07",
+      "head": "dd0a582a01f1137beaa44ad66678da9b0253f672",
+      "seat": "Claude (Stacks thread)"
+    },
+    {
+      "task": "claude-stacks-integration-independent-2026-11-07",
+      "head": "1ffcaee1b1e038865eac2732e247fb2a75a77afd",
+      "seat": "Claude (independent Stacks thread)"
+    },
+    {
+      "task": "claude-lattice-gap-honesty-2026-11-07 + claude-lattice-gap-audit-targets-2026-11-07",
+      "head": "a6004d813471e1b55c97ea859c4ed3cba95adbc9",
+      "seat": "Claude (worker loop)"
+    },
+    {
+      "task": "claude-hk-causal-locality-2026-11-07",
+      "head": "0539b2d1a0e1faa3f08baef354d0e29b9c7bd487",
+      "seat": "Claude (worker loop)"
+    },
+    {
+      "task": "claude-hasmassgap-vacuity-2026-11-04",
+      "head": "2abecf066c6eab955821e13017da9c54e16e38e9",
+      "seat": "Claude (mass-gap thread)"
+    }
+  ],
+  "held": {
+    "gemini-su2-cg-spin10-retirement-2026-11-06@7599fb9abf71": "Spin(10) half restates the Baez-Huerta square and conjunct 1 of grand_unified_proof_spin10 (+ _unconditional) and overrides the s919 keep-as-axioms decision; Mischa decides (D2). SU(2) half lands once split.",
+    "gemini-stacks-modeling-2026-11-07@ebca18b57754": "approval found in Gemini's harness log (02:11:48Z); content defects listed in mail d9edf635 (invented literature citations on a toy erratum, schema-failing formalization.yaml with unsupported human_review, wrong DOI, wrong 0068 tag, unverified phys_tier core, dead docstring injection, linter type bug, licence headers).",
+    "claude-honesty-validation-lean436-2026-11-04@defb316f664a": "publishes an upstream Lean collectAxioms repro before any upstream report; Mischa decides (D4).",
+    "shared-lake-setup-worktree-2026-11-06@9522b8fe2d0f": "shared writable .lake/packages contradicts COORDINATION; recommend reject (D8).",
+    "lean436-* and axiom-loop-replay rows (10-23..10-29)": "older Codex META evidence; outside today's scope; Mischa decides (D9)."
+  },
+  "builds": {
+    "build1": {
+      "head": "fd00452a880df4b2f83ca9e7a6250a529dadd196",
+      "jobs": 20703,
+      "exit": 0,
+      "root_lint": "0 errors in 38821 declarations"
+    },
+    "build2": {
+      "head": "0338490360fe0721daaa23f997a946c799dbbf3d",
+      "jobs": 20711,
+      "exit": 0,
+      "root_lint": "0 errors in 38974 declarations",
+      "command": "LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh"
+    }
+  },
+  "orphan_check": "1212 reachable, 0 orphaned",
+  "sorry_db": {
+    "open": "8 (same names as base)",
+    "permanent": "32 (same names as base)",
+    "records": 866,
+    "headline_done": 650,
+    "genuine": 567,
+    "specified": 21,
+    "axiom_discharged": 62,
+    "silent_findings": 0,
+    "vacuous_undisclosed": []
+  },
+  "gates": {
+    "conditional-form": 0,
+    "axiom-discharge": 0,
+    "exfalso": 0,
+    "unused-hyp": 0,
+    "contagion": 0,
+    "generate-guards-check": 0,
+    "honesty-self-test": 0,
+    "orphan-check": 0,
+    "nolint-audit": 0,
+    "axiom-carriers": 0,
+    "warrant-empty": 0,
+    "narrative-audit": 0,
+    "architecture-layers": 1,
+    "atlas": 0,
+    "atlas-roundtrip": 0,
+    "atlas-budget-agreement": 0,
+    "dashboard-build": 0,
+    "validate-dashboard-js": 0,
+    "papers-reading-contract": 0,
+    "served-text": 1,
+    "dashboard-smoke": 0,
+    "test-dashboard": 0,
+    "test-session": 2,
+    "integrity": 2,
+    "served-text (rerun with absolute dist path)": 0
+  },
+  "gate_notes": {
+    "axiom-discharge": "54 findings = base; project axioms 104 -> 99 (five exceptional-group axioms retired)",
+    "unused-hyp": "18 high-confidence = base",
+    "axiom-closure-census": "impure 570 -> 645: 81 new carriers, all in LCQFTCausalLocality (disclosed inheritance of LCQFT placeholder defaults), minus retired E8/G2 carriers",
+    "architecture-layers": "red only on the two base edges Axioms.MathLibDebt -> Analysis.{MargolusLevitinBound, OrthogonalizingSpectralEvolution}",
+    "integrity": "red targets are all red at base: architecture-layers (base edges), glossary-coverage (module_inventory last audited 2026-10-18; +12 new modules this round), doc-freshness (AUTO-STATE markers, refreshed by make end), construction-tautology-gate (16 undisclosed highs, all in base files), rigor-gate (no finding in a changed file); environment replay CLEAN over 1213 modules",
+    "test-session": "one failure, tests/test-doc-freshness-selftest.py pins render_papers()=='23' but it is 24 at base too (pre-existing stale pin)"
+  },
+  "atlas": {
+    "hash": "f3e567f483e2",
+    "nodes": 35752,
+    "bin_gz_bytes": 897026,
+    "budget_bytes": 1048576,
+    "headroom_bytes": 151550,
+    "live_base_gz_bytes": 872599
+  },
+  "followups": [
+    "module_inventory entries in dashboard/src/data/glossary-coverage.json for the 12 new modules plus requested glossary entries",
+    "README.md:170 prose '23-paper status ledger' (AUTO-STATE already 24)",
+    "papers-index SKILL.md mirrors: update after the paper corrections land",
+    "phantom axiom-discharge: classical_counts_with_background_floor is counted because the scanner reads 'axiom contagion.' in a Linter.lean string (Mischa's call on the public count)",
+    "tests/test-doc-freshness-selftest.py stale pin 23 vs 24",
+    "stale store refresh in a quiet window: make construction-tautology-full orphan-premise-full conjunct-independence-full kernel-trust-full falsifier-lint-full dimension-lint-full phantom-enforcement-full witness-depth"
+  ]
+}
