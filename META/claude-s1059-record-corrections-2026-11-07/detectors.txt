@@ -1,0 +1,101 @@
+# Honesty detectors, run in the worktree at base ef1273f8925a327a336a40fbf26621847334c5a2 + this branch's text edits (2026-11-07 UTC)
+# No Lean file is added or changed by this task, so no finding can name a declaration it added or changed.
+# Makefile recipes read: conditional-form -> scripts/detect-conditional-form.py; axiom-discharge -> scripts/detect-axiom-discharge.py;
+#   exfalso -> scripts/detect-exfalso-vacuous.py; unused-hyp -> scripts/detect-unused-hypothesis.py. All scan source and write a report JSON.
+
+$ python3 scripts/detect-conditional-form.py   (exit 0)
+SUMMARY: 24 conditional-form, 4 tautological / 25806 total theorems
+WARNING: 21 theorems counted as 'done' are conditional-form
+Report: .conditional-form-report.json
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+
+$ python3 scripts/detect-axiom-discharge.py   (exit 0)
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+
+$ python3 scripts/detect-exfalso-vacuous.py   (exit 0)
+HIGH SEVERITY (self-indicted — comment admits the vacuity)
+LOW SEVERITY (exfalso proof — may be legitimate contradiction)
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+
+$ python3 scripts/detect-unused-hypothesis.py   (exit 0)
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+
+# Regenerated report files differed from the committed ones only in the 'generated' timestamp:
+-  "generated": "2026-11-07T01:12:45.116353+00:00",
++  "generated": "2026-11-07T03:22:21.272114+00:00",
+-  "generated": "2026-11-07T01:10:16.757075+00:00",
++  "generated": "2026-11-07T03:22:01.392498+00:00",
+-  "generated": "2026-11-07T01:12:34.500103+00:00",
++  "generated": "2026-11-07T03:22:23.474462+00:00",
+-  "generated": "2026-11-07T01:12:42.380724+00:00",
++  "generated": "2026-11-07T03:22:49.821404+00:00",
+# Restored with: git checkout -- .axiom-discharge-report.json .conditional-form-report.json .exfalso-vacuous-report.json .unused-hypothesis-report.json
+
+# Dashboard checks
+$ node --check <each edited .js>   -> OK for papers.js, site-registry.js, reading-guide.js, catalog-data.js, client-app.js
+$ node scripts/validate-dashboard-js.js   (before edits: passed, 1 inconclusive [no dist]; after edits + local dist: all checks passed, exit 0)
+$ (cd dashboard && SKIP_PREBUILD=1 node esbuild.config.mjs)   -> dist/index.js 18,729,793 bytes (local test build only; NOT for deploy)
+$ node tests/papers-reading-contract.mjs   -> PASS: 29 research routes, complete scope/topic coverage, reading-path destinations, return links, related reading, 145 emitted scripts
+$ node tests/dashboard-smoke.js   -> exit 0, All assertions passed (16 PASS; see evidence/dashboard-smoke.log)
+$ node tests/argon-decode.mjs   -> argon-decode: ok (920 checks), exit 0
+$ node tests/spa-client-regressions.mjs   -> PASS spa client regressions (5 groups), exit 0
+$ node evidence/served_text_check.mjs dashboard/dist/index.js   -> 4/4 PASS, exit 0 (evidence/served_text_check.out)
+$ mutant: old phrase re-injected into a copy of dist/index.js -> FAIL /papers and / with stale=["four minimal"], exit 1
+
+# Fix round 2 (2026-11-07 UTC), on top of 39aa7b728. No Lean file under PhysProof/ changed in this round either;
+# the only .lean edits are META evidence files, which the detectors do not scan. Re-run anyway:
+$ python3 scripts/detect-conditional-form.py   (exit 0)
+SUMMARY: 24 conditional-form, 4 tautological / 25806 total theorems
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+$ python3 scripts/detect-axiom-discharge.py   (exit 0)
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+$ python3 scripts/detect-exfalso-vacuous.py   (exit 0)
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+$ python3 scripts/detect-unused-hypothesis.py   (exit 0)
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+# Regenerated report files again differed only in the 'generated' timestamp; restored with git checkout -- <the four .json reports>.
+
+# Round-2 builds and checks
+$ flock ... env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridDiagonalGround   -> exit 0, Build completed successfully (18306 jobs), all Replayed (oleans current)
+$ flock ... bash scripts/lake-build.sh PhysProof.Targets.GridThreeBoxClusterOperatorAccess   -> exit 0, Build completed successfully (18434 jobs), all Replayed
+$ LEAN_PATH=$LP lean check_axioms_cited_names.lean   -> exit 0 (3 minimality controls incl. FGHK worst case; 15 #print axioms, all [propext, Classical.choice, Quot.sound])
+$ LEAN_PATH=$LP lean check_minimal_fghk_mutant_must_fail.lean   -> exit 1 as required (decide: proposition is false)
+$ node --check <5 edited .js>   -> OK
+$ node scripts/validate-dashboard-js.js   -> All pre-deploy validation checks passed, exit 0
+$ (cd dashboard && SKIP_PREBUILD=1 node esbuild.config.mjs)   -> exit 0, dist/index.js 18,729,849 bytes (local test build only; NOT for deploy)
+$ node tests/papers-reading-contract.mjs   -> PASS: 29 research routes ..., exit 0
+$ node tests/dashboard-smoke.js   -> All assertions passed, exit 0
+$ node tests/argon-decode.mjs   -> argon-decode: ok (920 checks)
+$ node tests/spa-client-regressions.mjs   -> PASS spa client regressions (5 groups)
+$ node evidence/served_text_check.mjs dashboard/dist/index.js   -> 4/4 PASS, exit 0
+$ mutant: old limit phrase re-injected into a copy of dist/index.js -> FAIL /papers and / stale=["No spectral-gap bound for diagonal Hamiltonians"], exit 1
+$ cmp .claude/skills/papers-index/SKILL.md .agents/skills/papers-index/SKILL.md   -> identical
+
+# Polish round (2026-11-07 UTC), third commit on top of 44658866b. Again no Lean file under PhysProof/ changed;
+# the new .lean in META (check_env_scan_retracted_names.lean) is an evidence file the detectors do not scan. Re-run:
+$ python3 scripts/detect-conditional-form.py   (exit 0)
+SUMMARY: 24 conditional-form, 4 tautological / 25806 total theorems
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+$ python3 scripts/detect-axiom-discharge.py   (exit 0)
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+$ python3 scripts/detect-exfalso-vacuous.py   (exit 0)
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+$ python3 scripts/detect-unused-hypothesis.py   (exit 0)
+  findings naming GridDiagonalGround / GridProductGround / GridThreeBoxCluster*: 0
+# Regenerated report files differed only in the 'generated' timestamp; restored with git checkout -- <the four .json reports>.
+
+# Polish-round builds and checks
+$ flock ... env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridDiagonalGround   -> exit 0, Build completed successfully (18306 jobs), 0 Built (all Replayed)
+$ flock ... bash scripts/lake-build.sh PhysProof.Targets.GridThreeBoxClusterOperatorAccess   -> exit 0, Build completed successfully (18434 jobs), 0 Built (all Replayed)
+$ LEAN_PATH=$LP lean evidence/check_env_scan_retracted_names.lean   -> exit 0 (0 constants for each of 7 retracted names; 1 for each of 4 controls; 810306 constants scanned)
+$ git log --all -S <name> -- '*.lean' over 1939 refs   -> only this branch's mutant file (39aa7b728) for the 3 cited names; none for GridEntropySetup
+$ bash evidence/count_window.sh 008fad118 ef1273f89   -> net_lines=11216 guards=283 new_guarded_names=283 examples=108
+$ node --check <5 edited .js> evidence/served_text_check.mjs   -> OK
+$ node scripts/validate-dashboard-js.js   -> exit 0, All pre-deploy validation checks passed
+$ (cd dashboard && SKIP_PREBUILD=1 node esbuild.config.mjs)   -> exit 0 (local test build only; NOT for deploy)
+$ node evidence/served_text_check.mjs dashboard/dist/index.js   -> 4/4 PASS, exit 0
+$ mutants (served_text_mutants_polish.out): old count phrase -> FAIL /papers and /, exit 1; old no-gap clause -> FAIL /cluster-area-law, exit 1
+$ node tests/papers-reading-contract.mjs   -> PASS (29 research routes), exit 0
+$ node tests/dashboard-smoke.js   -> exit 0, All assertions passed (16 PASS)
+$ node tests/argon-decode.mjs   -> argon-decode: ok (920 checks), exit 0
+$ node tests/spa-client-regressions.mjs   -> PASS spa client regressions (5 groups), exit 0

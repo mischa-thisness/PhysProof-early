@@ -1,0 +1,416 @@
+{
+  "task": "claude-s1059-record-corrections-2026-11-07",
+  "branch": "claude/claude-s1059-record-corrections-2026-11-07",
+  "base_sha": "ef1273f8925a327a336a40fbf26621847334c5a2",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2 (~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean); node v26.13.0; esbuild 0.25.12",
+  "lean_changes": "none: no .lean file under PhysProof/ was added or changed, so PhysProof.lean needs no root import; wrapper builds of PhysProof.Physics.Quantum.GridDiagonalGround and PhysProof.Targets.GridThreeBoxClusterOperatorAccess were run in fix round 2 and again in the polish round only to confirm that the worktree oleans used by the evidence files are current (0 jobs Built)",
+  "changed_files": {
+    "dashboard/src/html/papers.js": {
+      "base_sha256": "44edcca4fa588f2562b6b26225ec291bcfa2737c3e2dad739d54fbf76597ab47",
+      "new_sha256": "068a8fdce11522ae77a2aa0d6ecf805fe20e602d15110605f5b9c073bf604013",
+      "round1_sha256": "bd972cca5e705bad5e10d6ffada994134ddf5b890a7913e81b2a650b246c5f2b",
+      "round2_sha256": "bd972cca5e705bad5e10d6ffada994134ddf5b890a7913e81b2a650b246c5f2b"
+    },
+    "dashboard/src/lib/site-registry.js": {
+      "base_sha256": "706773505a8efd6f7253ca8750ee962a9f4840a87c62aac9d4e52eabbaf99e6d",
+      "new_sha256": "a5da9c62068f0413894cfbe5b6a066109a81e725cdfbcc8857ce80f266166840",
+      "round1_sha256": "8338de9fed62485dee5c3611f713168153ec9224ebd483ece663663a944dde46",
+      "round2_sha256": "8338de9fed62485dee5c3611f713168153ec9224ebd483ece663663a944dde46"
+    },
+    "dashboard/src/lib/reading-guide.js": {
+      "base_sha256": "53822473a63dbf70c31def50441851e886290fae64b9def5e5336fe6c9943ee1",
+      "new_sha256": "8fe7d8645b4c15c27608d555c5fb1336f6bcd33bbd35b89933405fc96c4a8c21",
+      "round1_sha256": "d5fdbb397bf78b690fc0d94470de1e66d74d2254e2f91b4f3b43ff7b21038744",
+      "round2_sha256": "1c4d5254910ed97e73eba562e4c84b4f52783e2e19d4a7dce6ab3dc744373a32"
+    },
+    "dashboard/src/argon/catalog-data.js": {
+      "base_sha256": "f3ca1b477190e6aeb3416fd497df7cd86d9b63a33c006433ee7589bb72316763",
+      "new_sha256": "b45832be7e28422994a53f34114e3f77e2ebc36589e089a0b6b9779aefad49cb",
+      "round1_sha256": "8a0ded533caa78747ebb93a63cddf3f1171d7f159ad1867a9239a6419cd87730",
+      "round2_sha256": "5482e6fdfdc3250d8cd7b6ac3e5dbbc239c0dd5e53ffde6b93befa13bc1ec8f3"
+    },
+    "dashboard/src/html/client-app.js": {
+      "base_sha256": "b55fbbf57d46ffa9d8cdd9fd1f04c31a6c86afbee25ad5b3c055d33515ab73c5",
+      "new_sha256": "ec3e884914bf059dbcafff5919e28eb7f6599b669a83cdcf0863d93c1f0b9b38",
+      "round1_sha256": "e4f287c2888ac8df5fc7b0d13665a7a5e0d2b7e9a70cd11935be2a53631d4421",
+      "round2_sha256": "e4f287c2888ac8df5fc7b0d13665a7a5e0d2b7e9a70cd11935be2a53631d4421"
+    },
+    ".claude/skills/papers-index/SKILL.md": {
+      "base_sha256": "689235fc2a1c1e2442f79919565d7d234757cb85d69f5842c65789a02690e789",
+      "new_sha256": "99f6f8afb2efb67671fddee04ec3f7240dbab713884e2e0e738a6d277be219fd",
+      "round1_sha256": "e5ca905b094a35bd670849f6418dfce4eb08fde7a4b03cedb096c438b0b3a324",
+      "round2_sha256": "8fb3265d38b14d86db61a3233b39f5ba8dd792ac664c6fcf4628cee899dbbe16"
+    },
+    ".agents/skills/papers-index/SKILL.md": {
+      "base_sha256": "689235fc2a1c1e2442f79919565d7d234757cb85d69f5842c65789a02690e789",
+      "new_sha256": "99f6f8afb2efb67671fddee04ec3f7240dbab713884e2e0e738a6d277be219fd",
+      "round1_sha256": "e5ca905b094a35bd670849f6418dfce4eb08fde7a4b03cedb096c438b0b3a324",
+      "round2_sha256": "8fb3265d38b14d86db61a3233b39f5ba8dd792ac664c6fcf4628cee899dbbe16"
+    }
+  },
+  "evidence_files": {
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/check_axioms_cited_names.lean": "e6966adbb5bc360f93531e01dadbe0bba4a8bff4420f6d04b5a9d00c04705e1b",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/check_axioms_cited_names.out": "698cef6e4f9b5292796d4cc26dea237cf1bb57eaf79e8a3202b8e1eeb8948e41",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/check_axioms_retracted_names_must_fail.lean": "082b4de60af188ccdd83f93338af5241a565f221d9d9c290ce40074d8123ce35",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/check_axioms_retracted_names_must_fail.out": "4b04330db4dadb64543e23ea987d6dd2266c762e256aa94c0d22601fd7711342",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/check_env_scan_retracted_names.lean": "3832816d832bdcbae0ac6ea7060fe4b23b366b6599dfb4fedef179152e5b073e",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/check_env_scan_retracted_names.out": "82214158a8443dd581b1fe6cc388ced6e32eca725045199399c20510d55d8380",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/check_minimal_fghk_mutant_must_fail.lean": "8b2a2f01788dc536c84fe239768ae3f581f158169223aa1165f6a91863a9b1d8",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/check_minimal_fghk_mutant_must_fail.out": "e1a2de1e9cf84b32a9f2f7c0e21c918366d9b45181f9fa4aef0e027261e41695",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/count_window.out": "3c497a9ba902c04701ad12820b4f3097749b2fb72c9e4be9dd2034803e406ec2",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/count_window.sh": "bed6a235f3bf96c41349d42e8ee8a54a39e9266b7f39dec2a1ffeee0d6185b33",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/dashboard-smoke.log": "7ea921f2170f4264c168f0c9daf7b778dddd73a7167671442d55a05965da105c",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/papers-reading-contract.out": "c6c9b3d9d771e438d921c5addaa70f9e43798961e689e5298ff9fad1129381f0",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/pickaxe_all_refs.out": "4b624a86b475cc1487858638508fd7190218f263fb4dc11c98ed32b798c16c7b",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/polish_fix.py": "2122873663593049ff9a98290b77b1d33bea2b3beb0e715f39748f5ff5d92417",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/section52-names.txt": "233d08095357696f242cae1ffc558bcd799b1d180ca8a2a46e7547163071c0d3",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/served_text_check.mjs": "fc7b036aeb76e3c8e66ad93287db428515e4a88fc92376396d5e96d8fd9de1e0",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/served_text_check.out": "cc70bc0fd0f11553bc75e8b9f8fbbc9650f9940e61da619d8065d46a9843abb8",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/served_text_mutants_polish.out": "46204d24e810100a132d12fb78c2dbdca312efa798ef88c65a5a2b831e627bae",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/skill_fix.py": "9662529930d2d001bd39b85435f4f8b1453719491ed5f5d8d71d78fda3538581",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/skill_fix_round2.py": "78fb3cf66e2c702e93301a7233dd11f6fb94d58f8f4dd1b45d34cb9bbd7c476d",
+    "META/claude-s1059-record-corrections-2026-11-07/evidence/validate-dashboard-js.out": "0373ac4dd143d7e80a80f7d1d44bfc46c2515fb8e5acd89c999637d349e67833",
+    "META/claude-s1059-record-corrections-2026-11-07/README.md": "3506edd7dd75901d56797fe5323774f542d44dbe9524c9d3ae3b28eadb138c97",
+    "META/claude-s1059-record-corrections-2026-11-07/detectors.txt": "36e6d6c2951bb7dc42765a3efd6b53fd84ddfbb198f87931ca3258ad37104c05"
+  },
+  "commands": [
+    {
+      "cmd": "node --check <each changed .js>",
+      "exit": 0
+    },
+    {
+      "cmd": "node scripts/validate-dashboard-js.js",
+      "exit": 0,
+      "tail": "Build output: no known bad patterns / All pre-deploy validation checks passed"
+    },
+    {
+      "cmd": "cd dashboard && SKIP_PREBUILD=1 node esbuild.config.mjs",
+      "exit": 0,
+      "note": "local test build only, gitignored dist/, must not be deployed; make deploy rebuilds with prebuild"
+    },
+    {
+      "cmd": "node tests/papers-reading-contract.mjs",
+      "exit": 0,
+      "tail": "PASS: 29 research routes, complete scope/topic coverage, reading-path destinations, return links, related reading, 145 emitted scripts"
+    },
+    {
+      "cmd": "node tests/dashboard-smoke.js",
+      "exit": 0,
+      "tail": "All assertions passed."
+    },
+    {
+      "cmd": "node tests/argon-decode.mjs",
+      "exit": 0,
+      "tail": "argon-decode: ok (920 checks)"
+    },
+    {
+      "cmd": "node tests/spa-client-regressions.mjs",
+      "exit": 0
+    },
+    {
+      "cmd": "node META/claude-s1059-record-corrections-2026-11-07/evidence/served_text_check.mjs dashboard/dist/index.js",
+      "exit": 0,
+      "tail": "4/4 PASS"
+    },
+    {
+      "cmd": "served_text_check.mjs on a mutant copy of dist/index.js with the old 'four minimal' phrase re-injected",
+      "exit": 1,
+      "tail": "FAIL /papers and / stale=[\"four minimal\"]"
+    },
+    {
+      "cmd": "LP=<worktree>/.lake/build/lib/lean:<worktree>/.lake/packages/*/.lake/build/lib/lean; LEAN_PATH=$LP lean check_axioms_cited_names.lean",
+      "exit": 0
+    },
+    {
+      "cmd": "LEAN_PATH=$LP lean check_axioms_retracted_names_must_fail.lean",
+      "exit": 1,
+      "expected_exit": 1,
+      "output": [
+        "check_axioms_retracted_names_must_fail.lean:6:8: error(lean.unknownIdentifier): Unknown identifier `hasAreaLaw_basisState`",
+        "check_axioms_retracted_names_must_fail.lean:7:8: error(lean.unknownIdentifier): Unknown identifier `gridHamiltonian_diagonal_basis_uniqueGround_and_gap`",
+        "check_axioms_retracted_names_must_fail.lean:8:8: error(lean.unknownIdentifier): Unknown identifier `threeBoxClusterCoherent_mutualInformation_eq_iff`",
+        "check_axioms_retracted_names_must_fail.lean:9:8: error(lean.unknownIdentifier): Unknown identifier `PhysProof.GridQuantumState.hasAreaLaw_basisState`",
+        "check_axioms_retracted_names_must_fail.lean:10:8: error(lean.unknownIdentifier): Unknown identifier `PhysProof.GridQuantumState.gridHamiltonian_diagonal_basis_uniqueGround_and_gap`",
+        "check_axioms_retracted_names_must_fail.lean:11:8: error(lean.unknownIdentifier): Unknown identifier `PhysProof.GridAreaLaw.threeBoxClusterCoherent_mutualInformation_eq_iff`"
+      ]
+    }
+  ],
+  "print_axioms_cited_names": {
+    "PhysProof.GridQuantumState.diagonal_uniqueGround_eq_phase_productGround": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridQuantumState.diagonal_uniqueGround_entropy_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridQuantumState.productHamiltonian_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridQuantumState.zeroHamiltonian_gap_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxCluster_minimal_distinguishing_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxClusterCoherent_minimal_distinguishing_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxClusterCoherent_reducedDensity_ne_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxClusterCoherentRegionReadout_information": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxClusterCoherent_full_information_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxClusterCoherent_cross_reducedDensity_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxClusterCoherent_code_private_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxCluster_region_decoder_exists_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxClusterRegionDecoder_channel_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxCluster_region_correction_iff_complement_private": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.GridAreaLaw.threeBoxCluster_supported_code_action_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "round1_head_sha": "39aa7b72896bd752bd2ad271f9bb23fb60202468",
+  "fix_round": 2,
+  "round2_commands": [
+    {
+      "cmd": "python3 -I META/claude-s1059-record-corrections-2026-11-07/evidence/skill_fix_round2.py <worktree>",
+      "exit": 0,
+      "tail": "applied 4 replacements to 2 files"
+    },
+    {
+      "cmd": "cmp .claude/skills/papers-index/SKILL.md .agents/skills/papers-index/SKILL.md",
+      "exit": 0
+    },
+    {
+      "cmd": "cd /home/mischa/projects/PhysProof/.worktrees/claude-s1059-record-corrections-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridDiagonalGround",
+      "exit": 0,
+      "note": "no Lean source changed on this branch; confirms the worktree oleans used for the evidence files are current (every job Replayed)",
+      "tail": [
+        "✔ [18306/18306] Ran PhysProof.Physics.Quantum.GridDiagonalGround:irArts",
+        "Build completed successfully (18306 jobs)."
+      ]
+    },
+    {
+      "cmd": "cd /home/mischa/projects/PhysProof/.worktrees/claude-s1059-record-corrections-2026-11-07 && flock -w 7200 /home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Targets.GridThreeBoxClusterOperatorAccess",
+      "exit": 0,
+      "tail": [
+        "✔ [18434/18434] Ran PhysProof.Targets.GridThreeBoxClusterOperatorAccess:irArts",
+        "Build completed successfully (18434 jobs)."
+      ]
+    },
+    {
+      "cmd": "LEAN_PATH=$LP ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_axioms_cited_names.lean",
+      "exit": 0,
+      "note": "now includes the FGHK worst-case control (distinguishes, not minimal) and the FGH-is-minimal control"
+    },
+    {
+      "cmd": "LEAN_PATH=$LP ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_minimal_fghk_mutant_must_fail.lean",
+      "exit": 1,
+      "expected_exit": 1,
+      "output": [
+        "check_minimal_fghk_mutant_must_fail.lean:12:57: error: Tactic `decide` proved that the proposition",
+        "  {(1, 2), (1, 1), (0, 1), (0, 0)} = {(1, 2), (1, 1), (0, 1)} ∨",
+        "    {(1, 2), (1, 1), (0, 1), (0, 0)} = {(1, 2), (1, 1), (0, 0)}",
+        "is false",
+        "exit=1"
+      ]
+    },
+    {
+      "cmd": "node --check <5 edited .js>",
+      "exit": 0
+    },
+    {
+      "cmd": "node scripts/validate-dashboard-js.js",
+      "exit": 0,
+      "tail": "All pre-deploy validation checks passed"
+    },
+    {
+      "cmd": "cd dashboard && SKIP_PREBUILD=1 node esbuild.config.mjs",
+      "exit": 0,
+      "note": "local test build only, gitignored dist/, must not be deployed"
+    },
+    {
+      "cmd": "node tests/papers-reading-contract.mjs",
+      "exit": 0
+    },
+    {
+      "cmd": "node tests/dashboard-smoke.js",
+      "exit": 0,
+      "tail": "All assertions passed."
+    },
+    {
+      "cmd": "node tests/argon-decode.mjs",
+      "exit": 0,
+      "tail": "argon-decode: ok (920 checks)"
+    },
+    {
+      "cmd": "node tests/spa-client-regressions.mjs",
+      "exit": 0
+    },
+    {
+      "cmd": "node META/claude-s1059-record-corrections-2026-11-07/evidence/served_text_check.mjs dashboard/dist/index.js",
+      "exit": 0,
+      "tail": "4/4 PASS"
+    },
+    {
+      "cmd": "served_text_check.mjs on a mutant copy of dist/index.js with the old limit phrase 'No spectral-gap bound for diagonal Hamiltonians is proved' re-injected",
+      "exit": 1,
+      "tail": "FAIL /papers and / stale=[\"No spectral-gap bound for diagonal Hamiltonians\"]"
+    },
+    {
+      "cmd": "python3 scripts/detect-{conditional-form,axiom-discharge,exfalso-vacuous,unused-hypothesis}.py",
+      "exit": 0,
+      "findings_naming_touched_modules": 0
+    }
+  ],
+  "round2_head_sha": "44658866bab5809f2384d3ebe71ac35aea8c4c94",
+  "polish_round": {
+    "date": "2026-11-07",
+    "base_head_sha": "44658866bab5809f2384d3ebe71ac35aea8c4c94",
+    "summary": "measured counts replace the paper counts in the five served strings; site-registry no-gap clause narrowed to the theorem; SKILL.md record-errors sentence completed, count totals added, four-key analogy cited to index.html:192-193 and paper.md section 1",
+    "count_measurement": {
+      "cmd": "bash META/claude-s1059-record-corrections-2026-11-07/evidence/count_window.sh 008fad118 ef1273f89",
+      "exit": 0,
+      "output": "window=008fad118..ef1273f89 added_modules=22 modified_modules=1 net_lines=11216 guards=283 new_guarded_names=283 examples=108 theorems=269"
+    },
+    "commands": [
+      {
+        "cmd": "python3 -I META/claude-s1059-record-corrections-2026-11-07/evidence/polish_fix.py <worktree>",
+        "exit": 0,
+        "tail": "applied 6 served-string replacement groups to 5 files and 3 replacements to 2 SKILL.md mirrors"
+      },
+      {
+        "cmd": "cmp .claude/skills/papers-index/SKILL.md .agents/skills/papers-index/SKILL.md",
+        "exit": 0
+      },
+      {
+        "cmd": "node --check <5 edited .js> META/.../evidence/served_text_check.mjs",
+        "exit": 0
+      },
+      {
+        "cmd": "node scripts/validate-dashboard-js.js",
+        "exit": 0,
+        "log": "evidence/validate-dashboard-js.out",
+        "tail": "All pre-deploy validation checks passed"
+      },
+      {
+        "cmd": "cd dashboard && SKIP_PREBUILD=1 node esbuild.config.mjs",
+        "exit": 0,
+        "note": "local test build only, gitignored dist/, must not be deployed"
+      },
+      {
+        "cmd": "node META/claude-s1059-record-corrections-2026-11-07/evidence/served_text_check.mjs dashboard/dist/index.js",
+        "exit": 0,
+        "log": "evidence/served_text_check.out",
+        "tail": "4/4 PASS"
+      },
+      {
+        "cmd": "served_text_check.mjs on a dist copy with the old count phrase in the first of its 6 occurrences",
+        "exit": 1,
+        "expected_exit": 1,
+        "log": "evidence/served_text_mutants_polish.out",
+        "tail": "FAIL /papers and / stale=[\"10,275 Lean lines, 282 pure-kernel declarations, 94 controls\"]"
+      },
+      {
+        "cmd": "served_text_check.mjs on a dist copy with the old clause (no spectral gap is assumed or proved)",
+        "exit": 1,
+        "expected_exit": 1,
+        "log": "evidence/served_text_mutants_polish.out",
+        "tail": "FAIL /cluster-area-law"
+      },
+      {
+        "cmd": "node tests/papers-reading-contract.mjs",
+        "exit": 0,
+        "log": "evidence/papers-reading-contract.out"
+      },
+      {
+        "cmd": "node tests/dashboard-smoke.js",
+        "exit": 0,
+        "log": "evidence/dashboard-smoke.log",
+        "tail": "All assertions passed."
+      },
+      {
+        "cmd": "node tests/argon-decode.mjs",
+        "exit": 0,
+        "tail": "argon-decode: ok (920 checks)"
+      },
+      {
+        "cmd": "node tests/spa-client-regressions.mjs",
+        "exit": 0
+      },
+      {
+        "cmd": "cd <worktree> && flock -w 7200 .../build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridDiagonalGround",
+        "exit": 0,
+        "tail": "Build completed successfully (18306 jobs).",
+        "note": "0 jobs Built, all Replayed"
+      },
+      {
+        "cmd": "cd <worktree> && flock -w 7200 .../build-slot-0.lock env LAKE_NO_EMIT=1 LAKE_LOCK_WAIT=3600 bash scripts/lake-build.sh PhysProof.Targets.GridThreeBoxClusterOperatorAccess",
+        "exit": 0,
+        "tail": "Build completed successfully (18434 jobs).",
+        "note": "0 jobs Built, all Replayed"
+      },
+      {
+        "cmd": "LEAN_PATH=$LP ~/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean check_env_scan_retracted_names.lean",
+        "exit": 0,
+        "log": "evidence/check_env_scan_retracted_names.out",
+        "tail": "0 constants per retracted name (7), 1 per control (4), 810306 constants scanned"
+      },
+      {
+        "cmd": "git log --all -S <name> -- '*.lean' (4 names, 1939 refs)",
+        "exit": 0,
+        "log": "evidence/pickaxe_all_refs.out",
+        "tail": "only 39aa7b728 META mutant file for the 3 cited names; none for GridEntropySetup"
+      },
+      {
+        "cmd": "python3 scripts/detect-{conditional-form,axiom-discharge,exfalso-vacuous,unused-hypothesis}.py",
+        "exit": 0,
+        "findings_naming_touched_modules": 0,
+        "note": "reports differed only in generated timestamp; restored"
+      }
+    ]
+  }
+}

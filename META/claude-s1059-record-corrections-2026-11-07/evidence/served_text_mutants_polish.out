@@ -1,0 +1,14 @@
+--- mutant counts
+FAIL /papers status=200 bytes=2360702 scripts_parsed=4 parse_errors=0 stale=["10,275 Lean lines, 282 pure-kernel declarations, 94 controls"] missing=[]
+PASS /cluster-area-law status=200 bytes=121521 scripts_parsed=5 parse_errors=0 stale=[] missing=[]
+FAIL / status=200 bytes=2360702 scripts_parsed=4 parse_errors=0 stale=["10,275 Lean lines, 282 pure-kernel declarations, 94 controls"] missing=[]
+PASS /argon.js status=200 bytes=593805 scripts_parsed=1 parse_errors=0 stale=[] missing=[]
+INFO /cluster-area-law still contains threeBoxClusterCoherent_mutualInformation_eq_iff (paper body, outside claim): true
+exit=1
+--- mutant nogap
+PASS /papers status=200 bytes=2360726 scripts_parsed=4 parse_errors=0 stale=[] missing=[]
+FAIL /cluster-area-law status=200 bytes=121504 scripts_parsed=5 parse_errors=0 stale=["no spectral gap is assumed or proved"] missing=["the theorem neither assumes nor proves a spectral gap"]
+PASS / status=200 bytes=2360726 scripts_parsed=4 parse_errors=0 stale=[] missing=[]
+PASS /argon.js status=200 bytes=593805 scripts_parsed=1 parse_errors=0 stale=[] missing=[]
+INFO /cluster-area-law still contains threeBoxClusterCoherent_mutualInformation_eq_iff (paper body, outside claim): true
+exit=1

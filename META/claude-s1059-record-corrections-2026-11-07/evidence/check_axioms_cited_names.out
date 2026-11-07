@@ -1,0 +1,49 @@
+@diagonal_uniqueGround_eq_phase_productGround : ∀ {L q : ℕ} (d : Configuration L q → ℂ) {Ω : State L q} {E₀ : ℝ},
+  UniqueGround (Matrix.diagonal d) Ω E₀ → ∃ c θ, Ω = phase θ • productGround c
+@diagonal_uniqueGround_entropy_zero : ∀ {L q : ℕ} (d : Configuration L q → ℂ) {Ω : State L q} {E₀ : ℝ},
+  UniqueGround (Matrix.diagonal d) Ω E₀ → ∀ (A : Finset (Vertex L)), vonNeumannEntropy Ω A = 0
+@productHamiltonian_gap : ∀ {L q : ℕ} (c : Configuration L q),
+  FullSystemGap (productHamiltonian c) (productGround c) 0 1
+zeroHamiltonian_gap_control : ¬FullSystemGap 0 (productGround fun x => 0) 0 1
+'PhysProof.GridQuantumState.diagonal_uniqueGround_eq_phase_productGround' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridQuantumState.diagonal_uniqueGround_entropy_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridQuantumState.productHamiltonian_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.GridQuantumState.zeroHamiltonian_gap_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.GridAreaLaw.threeBoxCluster_minimal_distinguishing_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridAreaLaw.threeBoxClusterCoherent_minimal_distinguishing_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridAreaLaw.threeBoxClusterCoherent_reducedDensity_ne_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridAreaLaw.threeBoxClusterCoherentRegionReadout_information' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridAreaLaw.threeBoxClusterCoherent_full_information_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridAreaLaw.threeBoxClusterCoherent_cross_reducedDensity_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridAreaLaw.threeBoxClusterCoherent_code_private_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridAreaLaw.threeBoxCluster_region_decoder_exists_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridAreaLaw.threeBoxClusterRegionDecoder_channel_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridAreaLaw.threeBoxCluster_region_correction_iff_complement_private' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GridAreaLaw.threeBoxCluster_supported_code_action_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit=0
