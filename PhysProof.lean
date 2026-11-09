@@ -10,6 +10,7 @@ import PhysProof.Util.AssertNotVacuous
 import PhysProof.Util.AssertPureKernel
 import PhysProof.Util.AxiomCooccurrence
 import PhysProof.Util.AxiomCarriers
+import PhysProof.Util.PhysTagAttribute
 
 -- Reviewed concrete constructions, session1020
 import PhysProof.Algebra.LieGroup.EuclideanSpinIsometricEmbedding
@@ -347,6 +348,7 @@ import PhysProof.Validation.CosmologyGravity.HawkingRadiatedEnergy
 import PhysProof.Validation.QuantumInfo.DerivedQuantumBenchmarks
 import PhysProof.Physics.QFT.Constructive.ActivatedPlaquette
 import PhysProof.Topology.SphereCover
+import PhysProof.Topology.StacksCoreCover
 import PhysProof.Combinatorics.PlaneColoring.Bounds
 
 -- Physics: Classical Mechanics & Field Theory
@@ -767,6 +769,7 @@ import PhysProof.Foundations.Metatheory.RevElephantTaxonomy
 import PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge
 import PhysProof.Foundations.Metatheory.SheafOfSorries
 import PhysProof.CategoryTheory.CechSetCohomology
+import PhysProof.CategoryTheory.StacksCoreSpectralSequence
 -- s879: the live-import hollow-triangle motif (SheafOfSorries' open
 -- live-graph question, resolved at motif level on measured data)
 import PhysProof.Foundations.Metatheory.LiveImportHollow
