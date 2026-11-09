@@ -730,7 +730,10 @@ def stage2_parse_ileans(A):
                 st["duplicateNormNames"] += 1
                 continue
             names[n] = Decl(n, mod, rel, rng[4], d0=rng[0], d1=rng[2], private=(n != raw))
-        ranges = sorted((dc.d0, dc.d1, dc) for dc in names.values())
+        # Two declarations can share a range: an `initialize` extension and its
+        # generated initFn. Break ties by name so Decl objects are never compared.
+        ranges = sorted(((dc.d0, dc.d1, dc) for dc in names.values()),
+                        key=lambda r: (r[0], r[1], r[2].name))
         starts = [r[0] for r in ranges]
         aliases = A.aliases[mod]
         usages = A.usages[mod]
@@ -956,7 +959,8 @@ def stage4_edges(A):
     # per-module containment index for usage sources
     ranges_by_mod = {}
     for mod, names in A.by_module.items():
-        rs = sorted((dc.d0, dc.d1, dc) for dc in names.values() if dc.has_range)
+        rs = sorted(((dc.d0, dc.d1, dc) for dc in names.values() if dc.has_range),
+                    key=lambda r: (r[0], r[1], r[2].name))
         ranges_by_mod[mod] = (rs, [r[0] for r in rs])
     edges = set()
     orphan_ex = collections.Counter()
