@@ -1,0 +1,81 @@
+{
+ "note": "Adversarial review of v1 (2026-11-09): each probe package was built by the reviewer with Lean v4.36.0-rc2 and queried with the v2 QUERY from this commit.",
+ "probes": {
+  "probe": {
+   "setup": "TableDrop fixture plus a declaration whose \u00ab\u2026\u00bb name holds a tab and newlines and spells a forged TABLE_CHECK and CENSUS_END",
+   "table_check": {
+    "method": "kernel-reverse-walk-v2",
+    "nodes": 843,
+    "seeds": 2,
+    "compared": 843,
+    "foreign_axioms": [],
+    "upstream_sorry": [],
+    "upstream_imports_outside": [],
+    "unprintable_names": 1
+   },
+   "mismatches": 9,
+   "v2_refusal_reasons": [
+    "1 name(s) hold a tab, newline or carriage return and were not printed, so the query rows cannot be trusted",
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty.V11', 'PhysProof.CompiledHonesty.V11.ctorIdx', 'PhysProof.CompiledHonesty.V17']"
+   ]
+  },
+  "probe2": {
+   "setup": "module Mathlib.Evil imports a project axiom and holds the dropping structures; a project theorem uses them",
+   "table_check": {
+    "method": "kernel-reverse-walk-v2",
+    "nodes": 4,
+    "seeds": 2,
+    "compared": 4,
+    "foreign_axioms": [],
+    "upstream_sorry": [],
+    "upstream_imports_outside": [
+     "Mathlib.Evil"
+    ],
+    "unprintable_names": 0
+   },
+   "mismatches": 0,
+   "v2_refusal_reasons": [
+    "axiom-table cross-check trusts upstream-rooted modules unseen, and these import modules outside the upstream roots: ['Mathlib.Evil']"
+   ]
+  },
+  "probe3": {
+   "setup": "module Batteries.FakeUpstream defines a type by sorry behind a dropped table entry; a project theorem uses it",
+   "table_check": {
+    "method": "kernel-reverse-walk-v2",
+    "nodes": 3,
+    "seeds": 1,
+    "compared": 3,
+    "foreign_axioms": [],
+    "upstream_sorry": [
+     "PhysProof.CompiledHonesty.Bad",
+     "PhysProof.CompiledHonesty.Opq"
+    ],
+    "upstream_imports_outside": [],
+    "unprintable_names": 0
+   },
+   "mismatches": 0,
+   "v2_refusal_reasons": [
+    "axiom-table cross-check does not walk upstream libraries, and these upstream constants use sorryAx: ['PhysProof.CompiledHonesty.Bad', 'PhysProof.CompiledHonesty.Opq']"
+   ]
+  }
+ },
+ "live_tree": {
+  "oleans": "main checkout at 768f3ac68, read through LEAN_PATH",
+  "table_check": {
+   "method": "kernel-reverse-walk-v2",
+   "nodes": 73433,
+   "seeds": 132,
+   "compared": 69731,
+   "foreign_axioms": [],
+   "upstream_sorry": [],
+   "upstream_imports_outside": [],
+   "unprintable_names": 0
+  },
+  "mismatches": 0,
+  "reasons": [],
+  "query_seconds": {
+   "v1": 23,
+   "v2": 85
+  }
+ }
+}

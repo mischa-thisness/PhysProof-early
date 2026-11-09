@@ -764,9 +764,26 @@ scanned declaration's non-standard axioms with the table's answer
 (`table_check` in the census). A missing, partial or disagreeing check makes
 the census not current, so every consumer shows unknown counts instead of
 trusting a guard that may have passed wrongly. On 2026-11-09 the check found
-0 disagreements over 69,731 declarations; it adds about 24 s to the census.
-Only an importing module is exposed: a guard in the module that defines the
-structure is not fooled.
+0 disagreements over 69,731 declarations. The query takes about 85 s, against
+23 s without the check; most of the difference is the upstream `sorryAx` scan
+described below. Only an importing module is exposed: a guard in the module
+that defines the structure is not fooled.
+
+The walk leaves upstream libraries (`Init`, `Lean`, `Mathlib`, `Batteries`
+and the other roots listed in the query) out of its graph. That is sound only
+while nothing non-standard can sit inside them, so instead of walking them
+the query checks three things, each of which refuses the census: an upstream
+axiom other than the standard three and `sorryAx`; an upstream constant that
+uses `sorryAx` itself; and an upstream-rooted module that imports a module
+outside those roots, which is what a project file compiled under a name such
+as `Mathlib.Evil` would look like. A name whose printed form holds a tab,
+newline or carriage return (a `«…»` identifier can) is never printed, since
+it could split or forge a query row; it is counted, and any count refuses.
+These four came from an adversarial review of the first version (method
+`kernel-reverse-walk-v1`), which built a probe for each: a module named
+`Mathlib.Evil`, a `sorry` in a fake `Batteries` module, and a forged
+`TABLE_CHECK` row. Each probe gave a clean census under v1 and is refused
+under v2.
 
 **`debug.skipKernelTC` leaves no trace.** A declaration added under it never
 reaches the kernel, and `#print axioms` reports nothing. Only replay sees it.
@@ -778,7 +795,7 @@ now acknowledges only modules whose `replayFromImports` returned, collected
 from each worker. With a planted skip-the-last-module mutant, the old adapter
 reported CLEAN and the new one fails with "acknowledgements did not match".
 
-**Controls.** `scripts/compiled-honesty-check.py` gained three trust
+**Controls.** `scripts/compiled-honesty-check.py` gained four trust
 controls. They run wherever that script runs: `make proof-evidence-prepare`
 (through `verify-checkout.py --proof-evidence`) and
 `scripts/test-honesty-detectors.py --compiled`. They need real Lean builds,
@@ -788,19 +805,22 @@ so they are not part of `make test` or `make integrity`:
 |---|---|
 | `replay_rejects_bypass` | `tests/compiled-honesty/KernelBypass.lean` builds and its `assert_pure_kernel` passes (the known blind spot), and the real `envcheck.sh` rejects it with the kernel's own message |
 | `replay_clean` | a clean package replays CLEAN |
-| `table_drop_accounted` | every planted carrier in `TableDrop.lean` / `TableDropUse.lean` is either reported by the table or caught as a drop by the census, and the census refuses exactly when a drop exists |
+| `replay_ack_detects_skip` | the real adapter, mutated so each replay loop skips its last module, is refused on its acknowledgements at one and at two workers; an adapter that acknowledges its input list instead reads CLEAN and fails this |
+| `table_drop_accounted` | at least one planted drop is reproduced; every planted carrier in `TableDrop.lean` / `TableDropUse.lean` is either reported by the table or caught by the census; no mismatch shows the walk missing something the table has, or names anything outside the fixture; and the census refuses for the disagreement and for nothing else |
 
-Each control was shown to fail on a planted fault: silencing the census
-comparison fails `table_drop_accounted`, and removing the bypass from the
-fixture fails `replay_rejects_bypass`. If a future toolchain stops dropping
-the planted names, `table_drop_accounted` still passes and records
-`drop_reproduced: false`; there is then nothing for the comparison to catch.
+Each control was shown to fail on its own planted fault, with the other three
+still passing: the census comparison silenced (`table_drop_accounted`), the
+bypass made well-typed so replay accepts it (`replay_rejects_bypass`), and the
+adapter reverted to its pre-2026-11-09 version (`replay_ack_detects_skip`).
+On rc2 the fixture reproduces 3 planted drops (`s11`, `s17`, `s22`); none of
+the 48 `sorry` carriers drops. If a toolchain stops dropping them,
+`table_drop_accounted` fails rather than passing with nothing to catch, and
+the fixture must be re-planted or the control retired.
 
 `make honesty-self-test` (already in `INTEGRITY_CHECKS`) now also runs the
 twelve rigor-detector fixtures, which previously ran only inside `make test`.
 
 Not covered: a bypass in a module that replay does not replay (imports are
-trusted; only the export path rechecks them), and drops inside upstream
-libraries, which the walk leaves out (their only safe non-standard axiom is
-`sorryAx`, which is seeded; any other is reported as foreign and refuses
-the census).
+trusted; only the export path rechecks them), and a drop inside an upstream
+library that involves only upstream constants and standard axioms, which by
+the checks above can carry nothing non-standard.

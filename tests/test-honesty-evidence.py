@@ -252,7 +252,8 @@ class ContentEvidenceTests(unittest.TestCase):
         # leanprover/lean4#15226: Lean's stored tables dropped an axiom that the
         # census's kernel walk found. The census must not be current.
         self.c["table_check"] = {"method": census.TABLE_CHECK_METHOD, "nodes": 4, "seeds": 2,
-                                 "compared": 2, "foreign_axioms": [],
+                                 "compared": 2, "foreign_axioms": [], "upstream_sorry": [],
+                                 "upstream_imports_outside": [], "unprintable_names": 0,
                                  "mismatches": [{"name": "Fixture.good", "missing": ["sorryAx"],
                                                  "surplus": []}]}
         self.resign()
@@ -268,13 +269,13 @@ class ContentEvidenceTests(unittest.TestCase):
 
     def test_query_parser_rejects_truncation_duplicate_and_bad_rows(self):
         good = ("CENSUS_START\nSCANNED\t1\nPURE\t1\nMODULE\tPhysProof\n"
-                "PURE_NAME\tFixture.good\tPhysProof\nTABLE_CHECK\t3\t1\t1\t\nCENSUS_END\n")
+                "PURE_NAME\tFixture.good\tPhysProof\nTABLE_CHECK\t3\t1\t1\t\t\t\t0\nCENSUS_END\n")
         self.assertEqual(census.parse_query_output(good)["scanned"], 1)
         for bad in (good.replace("CENSUS_END\n", ""),
                     good.replace("PURE\t1", "PURE\t1\nPURE\t1"),
                     good.replace("CENSUS_END", "PURE_NAME\tFixture.good\tPhysProof\nCENSUS_END"),
                     good.replace("PURE_NAME\tFixture.good\tPhysProof", "PURE_NAME\tFixture.good"),
-                    good.replace("TABLE_CHECK\t3\t1\t1\t\n", "")):
+                    good.replace("TABLE_CHECK\t3\t1\t1\t\t\t\t0\n", "")):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 census.parse_query_output(bad)
 

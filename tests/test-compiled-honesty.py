@@ -108,22 +108,59 @@ class Controls(unittest.TestCase):
         self.assertFalse(c.assess_replay({'exit_code': 0}, 'TIMEOUT after 300s', False))
         self.assertFalse(c.assess_replay({'exit_code': 1}, 'CLEAN', False))
 
+    def test_ack_mutant_applies_to_the_live_adapter_and_needs_a_refusal(self):
+        live = (c.ROOT / 'scripts/EnvcheckCoverage.lean').read_text()
+        mutant = c.mutate_skip_last(live)
+        self.assertIsNotNone(mutant)
+        self.assertIn('for arg in arr.pop do', mutant)
+        self.assertIn('while h : idx + 1 < arr.size do', mutant)
+        moved = live.replace('while h : idx < arr.size do', 'while h : idx < arr.size ∧ True do')
+        self.assertIsNone(c.mutate_skip_last(moved))
+        refused = {'receipt': {'exit_code': 1, 'timed_out': False}, 'log': 'error: ' + c.ACK_REFUSAL}
+        clean = {'receipt': {'exit_code': 0, 'timed_out': False}, 'log': 'CLEAN'}
+        other = {'receipt': {'exit_code': 1, 'timed_out': False}, 'log': 'error: kernel crashed'}
+        hung = {'receipt': {'exit_code': None, 'timed_out': True}, 'log': c.ACK_REFUSAL}
+        self.assertTrue(c.assess_ack_mutant([refused, refused]))
+        for runs in ([refused, clean], [other], [hung], []):
+            self.assertFalse(c.assess_ack_mutant(runs))
+
     def test_table_drop_requires_every_carrier_accounted_for(self):
-        planted = {'P.t0': 'sorryAx', 'P.s0': 'P.Opq'}
-        def result(impure, mismatches):
-            return {'scanned': 2, 'impure': impure,
-                    'table_check': {'method': c.census.TABLE_CHECK_METHOD, 'nodes': 2, 'seeds': 2,
-                                    'compared': 2, 'foreign_axioms': [], 'mismatches': mismatches}}
-        reported = result({'P.t0': {'axioms': ['sorryAx']}, 'P.s0': {'axioms': ['P.Opq']}}, [])
-        self.assertEqual(c.assess_table_drop(reported, planted), (True, 0))
-        caught = result({'P.t0': {'axioms': ['sorryAx']}},
-                        [{'name': 'P.s0', 'missing': ['P.Opq'], 'surplus': []}])
-        self.assertEqual(c.assess_table_drop(caught, planted), (True, 1))
-        silent = result({'P.t0': {'axioms': ['sorryAx']}}, [])
-        self.assertFalse(c.assess_table_drop(silent, planted)[0])
+        t0, s0, opq = c.PREFIX + 't0', c.PREFIX + 's0', c.PREFIX + 'Opq'
+        planted = {t0: 'sorryAx', s0: opq}
+        def result(impure, mismatches, **extra):
+            check = {'method': c.census.TABLE_CHECK_METHOD, 'nodes': 2, 'seeds': 2,
+                     'compared': 2, 'foreign_axioms': [], 'upstream_sorry': [],
+                     'upstream_imports_outside': [], 'unprintable_names': 0,
+                     'mismatches': mismatches}
+            check.update(extra)
+            return {'scanned': 2, 'impure': impure, 'table_check': check}
+        drop = {'name': s0, 'missing': [opq], 'surplus': []}
+        caught = result({t0: {'axioms': ['sorryAx']}}, [drop])
+        self.assertEqual(c.assess_table_drop(caught, planted)[:2], (True, 1))
+        # No drop reproduced: the control has nothing to catch, so it fails.
+        reported = result({t0: {'axioms': ['sorryAx']}, s0: {'axioms': [opq]}}, [])
+        self.assertEqual(c.assess_table_drop(reported, planted)[:2], (False, 0))
+        # A drop the walk misses.
+        self.assertFalse(c.assess_table_drop(result({t0: {'axioms': ['sorryAx']}}, []), planted)[0])
+        # The walk blind to what the table has (surplus) is not a drop caught.
+        blind = result({t0: {'axioms': ['sorryAx']}, s0: {'axioms': [opq]}},
+                       [{'name': s0, 'missing': [], 'surplus': [opq]}])
+        self.assertFalse(c.assess_table_drop(blind, planted)[0])
+        both = result({t0: {'axioms': ['sorryAx']}}, [drop, {'name': t0, 'missing': ['sorryAx'],
+                                                             'surplus': [opq]}])
+        self.assertFalse(c.assess_table_drop(both, planted)[0])
+        # A mismatch outside the fixture, or of an axiom nobody planted.
+        stray = result({t0: {'axioms': ['sorryAx']}}, [drop, {'name': 'Other.x', 'missing': [opq],
+                                                              'surplus': []}])
+        self.assertFalse(c.assess_table_drop(stray, planted)[0])
+        alien = result({t0: {'axioms': ['sorryAx']}}, [{'name': s0, 'missing': [opq, 'X.ax'],
+                                                        'surplus': []}])
+        self.assertFalse(c.assess_table_drop(alien, planted)[0])
+        # A refusal for some other reason does not count as catching the drop.
+        foreign = result({t0: {'axioms': ['sorryAx']}}, [drop], foreign_axioms=['Mathlib.ax'])
+        self.assertFalse(c.assess_table_drop(foreign, planted)[0])
         for broken in (None, {'impure': {}}, result({}, [])):
             self.assertFalse(c.assess_table_drop(broken, planted)[0])
-
 
 if __name__ == '__main__':
     unittest.main()

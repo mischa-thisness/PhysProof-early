@@ -10,7 +10,8 @@ Toolchain Lean 4.36.0-rc2, Mathlib 9d581dff, base commit 768f3ac68.
 |---|---|
 | Table-free reverse walk over kernel constants, compared with `collectAxioms` for every scanned declaration; a missing, partial or disagreeing check makes the census not current | `scripts/axiom-closure-census.py` |
 | Replay acknowledges only modules whose `replayFromImports` returned, collected from each worker | `scripts/EnvcheckCoverage.lean` |
-| Three trust controls: `replay_rejects_bypass`, `replay_clean`, `table_drop_accounted` | `scripts/compiled-honesty-check.py`, `tests/compiled-honesty/{KernelBypass,TableDrop,TableDropUse}.lean` |
+| Four trust controls: `replay_rejects_bypass`, `replay_clean`, `replay_ack_detects_skip`, `table_drop_accounted` | `scripts/compiled-honesty-check.py`, `tests/compiled-honesty/{KernelBypass,TableDrop,TableDropUse}.lean` |
+| After review (v2): the upstream libraries the walk skips are checked instead of trusted, unprintable names are counted and never printed, and the table-drop control requires a reproduced drop with an exact refusal | same files |
 | `make honesty-self-test` also runs the twelve rigor-detector fixtures, so they gate `make integrity` | `Makefile` |
 | Tests and docs | `tests/test-{compiled-honesty,honesty-evidence,axiom-census-cache}.py`, `tests/compiled-honesty/README.md`, `docs/RIGOR-DETECTORS.md` |
 
@@ -52,6 +53,41 @@ in files this change does not touch:
 - five browser tests fail because puppeteer finds no Chrome 131 (`svg-style-isolation`,
   `spa-header-browser`, `spa-a11y-browser`, `import-overlay-regression`) or because of a UI
   assertion (`session-continuity-browser`).
+
+## Adversarial review and v2
+
+An independent reviewer was given the diff, without these conclusions, and asked to make
+the instruments pass when they should fail
+([adversarial-review-findings.md](adversarial-review-findings.md)). It confirmed the edge
+set matches `CollectAxioms.collect`, the drop is real on rc2 and absent on v4.29.0-rc6, and
+the replay acknowledgements cannot be completed by a skipped module. It then built three
+probes that the first version (`kernel-reverse-walk-v1`) passed as clean:
+
+- a module named `Mathlib.Evil` (upstream root, project content) importing a project axiom;
+- a `sorry` inside a fake `Batteries` module behind a dropped table entry;
+- a declaration whose `«…»` name holds a tab and newlines and spells a forged `TABLE_CHECK`.
+
+It also showed that `table_drop_accounted` counted surplus rows (walk blindness) as drops,
+accepted any refusal reason, and would pass vacuously on a toolchain that no longer drops.
+
+v2 refuses all three probes, each for its own reason
+([review-probes-v2.json](review-probes-v2.json)). On the live tree (main at 768f3ac68, read
+through `LEAN_PATH`), v2 finds no upstream axiom, no upstream `sorry`, no upstream-rooted
+module importing outside the upstream roots, no unprintable name, and 0 mismatches over
+69,731 declarations. The query takes 85 s against 23 s for v1, and nearly all of the
+difference is the scan for `sorryAx` in upstream terms.
+
+The controls were re-run with v2 ([compiled-honesty-runs-v2.json](compiled-honesty-runs-v2.json),
+script [run-mutants.py](run-mutants.py)). The real run passes all 9 build cases, 5 semantic
+controls and 4 trust controls, with 3 planted drops caught (`s11`, `s17`, `s22`). Three
+planted faults each fail exactly their own control, and the other three controls still pass:
+
+- census comparison silenced: `table_drop_accounted` fails;
+- bypass made well-typed, so the build passes and replay accepts: `replay_rejects_bypass` fails
+  (this exercises the replay-acceptance branch; the v1 evidence only reached a failed build);
+- adapter reverted to its pre-2026-11-09 version: `replay_ack_detects_skip` fails.
+
+The v1 evidence above (9 "drops", three controls) is kept as it was measured.
 
 ## For the integrator
 

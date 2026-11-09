@@ -5,11 +5,12 @@ All library builds use copied exact lake-build.sh with LAKE_NO_EMIT=1. Each fixt
 has its own private package/build cache. Expected rejection means the actual guard
 named the expected forbidden axiom; arbitrary build failure is not a passing test.
 
-Three trust controls test the instruments behind the guard. A kernel-bypassed
+Four trust controls test the instruments behind the guard. A kernel-bypassed
 theorem must pass the build-time guard (its known blind spot) and be rejected by
 the real `envcheck.sh` replay, with the kernel's message; a clean package must
-replay CLEAN. A planted axiom-table drop (leanprover/lean4#15226) must be fully
-accounted for by the census's table-free cross-check.
+replay CLEAN; a replay adapter mutated to skip its last module must be refused
+on its acknowledgements at one and two workers. A planted axiom-table drop (leanprover/lean4#15226) must be
+reproduced and fully accounted for by the census's table-free cross-check.
 """
 from __future__ import annotations
 import argparse
@@ -30,7 +31,16 @@ MODULE = 'PhysProof.CompiledHonesty'
 PREFIX = MODULE + '.'
 BUILD_CASES = {'clean', 'sorry', 'custom_axiom', 'native', 'conditional',
                'semantic_base', 'changed_type', 'changed_definition', 'missing_companion'}
-TRUST_CASES = {'replay_rejects_bypass', 'replay_clean', 'table_drop_accounted'}
+TRUST_CASES = {'replay_rejects_bypass', 'replay_clean', 'replay_ack_detects_skip',
+               'table_drop_accounted'}
+# The replay adapter's loops, and the mutant that makes each skip its last
+# module. An honest adapter acknowledges only what it replayed, so envcheck.sh
+# must then refuse; an adapter that acknowledges its input list instead (the
+# version before 2026-11-09) reads CLEAN, and the control fails.
+ACK_MUTATIONS = (('      for arg in arr do\n        replayFromImports arg.toName',
+                  '      for arg in arr.pop do\n        replayFromImports arg.toName'),
+                 ('while h : idx < arr.size do', 'while h : idx + 1 < arr.size do'))
+ACK_REFUSAL = 'replay acknowledgements did not match the exact module census'
 SEMANTIC_EXPECTATIONS = {'semantic_base': 'pass', 'changed_type': 'review_required',
                          'changed_definition': 'review_required', 'missing_companion': 'fail',
                          'pure_logic_boundary': 'review_required'}
@@ -42,10 +52,10 @@ census = importlib.util.module_from_spec(census_spec)
 census_spec.loader.exec_module(census)
 
 
-def command(argv, cwd, destination, timeout):
+def command(argv, cwd, destination, timeout, extra_env=None):
     start = time.monotonic()
     with destination.open('w') as stream:
-        process = subprocess.Popen(argv, cwd=cwd, env=dict(os.environ, LAKE_NO_EMIT='1'),
+        process = subprocess.Popen(argv, cwd=cwd, env=dict(os.environ, LAKE_NO_EMIT='1', **(extra_env or {})),
                                    stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
         try:
             code = process.wait(timeout=timeout)
@@ -109,21 +119,45 @@ def assess_replay(receipt, log, expect_reject):
 def assess_table_drop(result, planted):
     """Every planted carrier is either reported by the table or caught as a drop.
 
-    `planted` maps declaration name to the axiom its closure must carry. A drop
-    the walk misses, or a reported mismatch the census would not refuse, fails.
-    Whether the toolchain drops anything at all is recorded, not required: once
-    leanprover/lean4#15226 is fixed upstream there is nothing left to catch."""
+    `planted` maps declaration name to the axiom its closure must carry. Returns
+    (passed, planted drops caught, why). It fails when a drop goes uncaught,
+    when the walk misses an axiom the table has (a surplus: the walk, not the
+    table, is blind), when a mismatch names anything outside the fixture or an
+    axiom that was not planted, when the census refuses for any reason other
+    than the disagreement or does not refuse for it, and when no planted drop
+    was reproduced at all. The last makes the control fail rather than pass
+    vacuously once leanprover/lean4#15226 is fixed upstream: the fixture must
+    then be re-planted or the control retired. (Adversarial review, 2026-11-09:
+    the first version counted surplus rows as drops and accepted any refusal.)"""
     if not isinstance(result, dict) or not isinstance(result.get('table_check'), dict):
-        return False, 0
+        return False, 0, 'no table check in the census result'
     check = result['table_check']
-    missing = {m['name']: set(m['missing']) for m in check.get('mismatches', [])}
+    mismatches = check.get('mismatches')
+    if not isinstance(mismatches, list):
+        return False, 0, 'table check carries no mismatch list'
+    planted_axioms = set(planted.values())
+    missing = {}
+    for m in mismatches:
+        if m.get('surplus'):
+            return False, 0, f"the walk missed an axiom the table has: {m.get('name')}"
+        if not str(m.get('name', '')).startswith(PREFIX) or not set(m.get('missing') or []) <= planted_axioms:
+            return False, 0, f"mismatch outside the planted fixture: {m.get('name')}"
+        missing[m['name']] = set(m['missing'])
+    drops = 0
     for name, axiom in planted.items():
         reported = axiom in (result.get('impure', {}).get(name, {}).get('axioms') or [])
         caught = axiom in missing.get(name, set())
         if reported == caught:
-            return False, len(missing)
-    refused = bool(census.table_check_reasons(result))
-    return refused == bool(missing), len(missing)
+            return False, drops, f'{name} is ' + ('both reported and caught' if reported else 'neither reported nor caught')
+        drops += caught
+    reasons = census.table_check_reasons(result)
+    disagreement = [r for r in reasons if 'disagree with a kernel walk' in r]
+    if reasons != disagreement or bool(disagreement) != bool(missing):
+        return False, drops, f'the census refusal does not match the drops: {reasons}'
+    if not drops:
+        return False, 0, ('no planted drop was reproduced, so the control has nothing to catch: '
+                          're-plant a drop for this toolchain or retire the control')
+    return True, drops, None
 
 
 def assess_complete_run(results, semantic, inputs_unchanged, trust=None):
@@ -265,9 +299,46 @@ def fixture_package(output, label, copied, modules):
     return package
 
 
+def mutate_skip_last(adapter):
+    """The skip-last-module mutant of the replay adapter, or None if a loop moved."""
+    for old, new in ACK_MUTATIONS:
+        if adapter.count(old) != 1:
+            return None
+        adapter = adapter.replace(old, new)
+    return adapter
+
+
+def assess_ack_mutant(runs):
+    """Every worker setting must refuse the mutant on its acknowledgements."""
+    return bool(runs) and all(not r['receipt'].get('timed_out') and r['receipt'].get('exit_code') not in (0, None)
+                              and ACK_REFUSAL in r['log'] for r in runs)
+
+
 def trust_controls(output, corpus, copied, timeout):
     """Controls on the instruments the guard leans on: replay and the census."""
     rows = []
+    package = fixture_package(output, 'replay_ack_detects_skip', copied, {MODULE: (corpus / 'Clean.lean').read_text()})
+    adapter = package / 'scripts/EnvcheckCoverage.lean'
+    mutant = mutate_skip_last(adapter.read_text())
+    row = {'case': 'replay_ack_detects_skip'}
+    if mutant is None:
+        row.update(passed=False, error='the adapter loops moved; update ACK_MUTATIONS with the adapter')
+    else:
+        adapter.write_text(mutant)
+        build = command(['bash', 'scripts/lake-build.sh', 'PhysProof'], package, package / 'build.log', timeout)
+        row['build'] = build
+        if build.get('exit_code') != 0 or build.get('timed_out'):
+            row.update(passed=False, error='fixture build failed')
+        else:
+            runs = []
+            for workers in ('1', '2'):
+                log = package / f'envcheck-w{workers}.log'
+                receipt = command(['bash', 'scripts/envcheck.sh', '--force'], package, log,
+                                  max(timeout, 300), {'PHYSPROOF_ENVCHECK_WORKERS': workers})
+                runs.append({'workers': workers, 'receipt': receipt, 'log': log.read_text()})
+            row['replays'] = [{'workers': r['workers'], **r['receipt']} for r in runs]
+            row['passed'] = assess_ack_mutant(runs)
+    rows.append(row)
     for label, source, expect_reject in (('replay_rejects_bypass', 'KernelBypass.lean', True),
                                          ('replay_clean', 'Clean.lean', False)):
         package = fixture_package(output, label, copied, {MODULE: (corpus / source).read_text()})
@@ -295,12 +366,13 @@ def trust_controls(output, corpus, copied, timeout):
             planted[f'{PREFIX}t{k}'] = 'sorryAx'
             planted[f'{PREFIX}c{k}'] = 'sorryAx'
             planted[f'{PREFIX}s{k}'] = PREFIX + 'Opq'
-        passed, drops = assess_table_drop(result, planted)
+        passed, drops, why = assess_table_drop(result, planted)
         if result is not None:
             audit.write_json(package / 'census-query.json', {k: v for k, v in result.items()
                                                              if not k.startswith('_')})
-        row.update(passed=passed, drops_caught=drops, drop_reproduced=drops > 0,
-                   note='drop_reproduced false means this toolchain no longer drops the planted names')
+        row.update(passed=passed, drops_caught=drops, drop_reproduced=drops > 0)
+        if why:
+            row['error'] = why
     rows.append(row)
     return rows
 

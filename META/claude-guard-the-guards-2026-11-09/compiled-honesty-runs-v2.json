@@ -1,0 +1,86 @@
+{
+ "real": {
+  "passed": true,
+  "cases": {
+   "clean": true,
+   "sorry": true,
+   "custom_axiom": true,
+   "native": true,
+   "conditional": true,
+   "semantic_base": true,
+   "changed_type": true,
+   "changed_definition": true,
+   "missing_companion": true
+  },
+  "trust_controls": [
+   {
+    "case": "replay_ack_detects_skip",
+    "passed": true,
+    "drops_caught": null,
+    "drop_reproduced": null,
+    "error": null
+   },
+   {
+    "case": "replay_rejects_bypass",
+    "passed": true,
+    "drops_caught": null,
+    "drop_reproduced": null,
+    "error": null
+   },
+   {
+    "case": "replay_clean",
+    "passed": true,
+    "drops_caught": null,
+    "drop_reproduced": null,
+    "error": null
+   },
+   {
+    "case": "table_drop_accounted",
+    "passed": true,
+    "drops_caught": 3,
+    "drop_reproduced": true,
+    "error": null
+   }
+  ]
+ },
+ "mutants": {
+  "M1-census-comparison-silenced": {
+   "exit": 1,
+   "passed": false,
+   "failed_cases": [],
+   "trust": {
+    "replay_ack_detects_skip": true,
+    "replay_rejects_bypass": true,
+    "replay_clean": true,
+    "table_drop_accounted": false
+   },
+   "errors": {
+    "table_drop_accounted": "PhysProof.CompiledHonesty.s11 is neither reported nor caught"
+   }
+  },
+  "M2-bypass-well-typed": {
+   "exit": 1,
+   "passed": false,
+   "failed_cases": [],
+   "trust": {
+    "replay_ack_detects_skip": true,
+    "replay_rejects_bypass": false,
+    "replay_clean": true,
+    "table_drop_accounted": true
+   },
+   "errors": {}
+  },
+  "M3-adapter-reverted": {
+   "exit": 1,
+   "passed": false,
+   "failed_cases": [],
+   "trust": {
+    "replay_ack_detects_skip": false,
+    "replay_rejects_bypass": true,
+    "replay_clean": true,
+    "table_drop_accounted": true
+   },
+   "errors": {}
+  }
+ }
+}

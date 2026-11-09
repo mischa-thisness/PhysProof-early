@@ -22,14 +22,18 @@ definition while keeping the theorem type fixed, and remove a required exact-nam
 companion. Their kernel builds pass; the declaration-contract layer detects them.
 The last case is a contract violation, while structural changes demand review.
 
-Three trust controls test the instruments behind the guard rather than the
+Four trust controls test the instruments behind the guard rather than the
 guard. `KernelBypass.lean` adds a theorem under `debug.skipKernelTC`: its build
 and its `assert_pure_kernel` pass, and the real `envcheck.sh` replay must
 reject it with the kernel's message, while a clean package must replay CLEAN.
-`TableDrop.lean` and `TableDropUse.lean` plant structures whose field types
-reach `sorry` or a test axiom; Lean's stored axiom tables drop some of them in
-an importer (leanprover/lean4#15226). The census's table-free cross-check must
-account for every planted carrier and refuse exactly when a drop exists.
+A copy of the replay adapter mutated to skip its last module must be refused
+on its acknowledgements. `TableDrop.lean` and `TableDropUse.lean` plant
+structures whose field types reach `sorry` or a test axiom; Lean's stored
+axiom tables drop some of them in an importer (leanprover/lean4#15226; on rc2,
+`s11`, `s17` and `s22`). The census's table-free cross-check must catch every
+planted drop and refuse for that reason alone, and at least one drop must be
+reproduced, so the control fails instead of passing vacuously on a toolchain
+that no longer drops.
 
 The exporter imports compiler metadata at private visibility; it is not another
 kernel checker. The structural SHA-256 comparison preserves binder info and
