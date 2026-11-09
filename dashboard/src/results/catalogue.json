@@ -216,7 +216,7 @@
     {
       "declaration": "PhysProof.UnboundedOperator.gappedOperator_spectrum",
       "title": "An actual operator with a spectral gap",
-      "domain": "Yang–Mills foundations",
+      "domain": "Spectral theory",
       "role": "model_dependent_result",
       "summary": "An explicitly defined multiplication operator on L²(ℝ) has spectrum {0}∪[Δ,∞) when Δ>0.",
       "explanation": [
@@ -285,7 +285,7 @@
       "title": "When a growing budget still leaves an error floor",
       "domain": "Quantum field theory",
       "role": "model_dependent_result",
-      "summary": "In the specified massive free-field model, a remote operator cannot approximate a fixed target arbitrarily well on the vacuum if its norm budget times the proved decay tends to zero.",
+      "summary": "In the specified massive free-field model, if a target operator has nonzero vacuum covariance with an operator in the fixed box, remote operators cannot approximate it arbitrarily well on the vacuum when their norm budget times the proved decay tends to zero.",
       "explanation": [
         "Fix a local operator A in the reference box and a target operator D with nonzero vacuum covariance with A. Now move a second box farther away and permit any operator B inside it, subject to a distance-dependent norm budget K(L). The question is whether B can reproduce D’s action on the vacuum as the box recedes.",
         "The theorem gives a uniform obstruction under a precise premise: K(L)·exp[−2πm(L−4)] must tend to zero, with m>0 and a nonnegative budget. For all sufficiently large L, every permitted B has approximation error at least ‖cov(A,D)‖/(2‖A‖), a strictly positive number. The lower bound concerns the vector norm of (B−D) acting on the vacuum.",
@@ -549,7 +549,7 @@
       "role": "open_target",
       "summary": "The declaration named “unconditional” obtains its nontrivial gapped quantum field theory from an explicit construction axiom. The outstanding work is to replace that axiom with mathematics.",
       "explanation": [
-        "The target asks for a Hilbert space and a nontrivial Wightman theory with a positive mass gap, together with the stated classical-limit condition. Its inputs include a compact simple Lie group, a classical action and an Euler–Lagrange operator, with admissibility hypotheses connecting them.",
+        "The target asks for a Hilbert space and a nontrivial Wightman theory with a positive mass gap, together with the stated classical-limit condition. Its inputs are a compact simple Lie group G, a classical action on scalar fields MinkowskiSpace→ℝ and an Euler–Lagrange operator, with four hypotheses on the action and operator. None of those hypotheses mentions G, and nothing requires the action to be the Yang–Mills action; the source docstring records this (PhysProof/Targets/YangMillsMassGap.lean:263–275).",
         "In the pinned source, the theorem’s body calls constructive_yang_mills_existence_axiom, unpacks the resulting objects and properties, and repackages them. The axiom supplies the decisive existence and gap claim. The suffix “unconditional” means that the theorem does not take an already-built gapped theory as an input; it does not mean that the construction has been proved without project axioms.",
         "This page records an open scientific obligation even though the Lean declaration has a proof body. A completed construction would need to produce the theory and discharge the required properties from justified foundations. The explicit spectral toy on another page is a useful comparison: a chosen gapped multiplication operator addresses a much narrower problem."
       ],
@@ -557,12 +557,13 @@
         "G carries TopologicalSpace, Group and CompactSimpleLieGroup structures.",
         "The action is on scalar functions MinkowskiSpace→ℝ, with a specified Euler–Lagrange operator tied to it by IsEulerLagrangeOpOf.",
         "The inputs assume the action is bounded below, has a global minimizer, and is not identically zero.",
-        "The displayed conclusion is exactly the project’s WightmanTheory formulation: nontriviality, existence of a positive Δ satisfying hasMassGap, and hasClassicalLimit."
+        "The displayed conclusion is exactly the project’s WightmanTheory formulation: nontriviality, existence of a positive Δ satisfying hasMassGap, and hasClassicalLimit.",
+        "The field index type yangMillsFieldContent G is Fin 4 × Fin (lieDim G). lieDim is read from the axiom compact_simple_classification, which as currently stated never mentions G. The source records that lieDim is therefore the same arbitrary value for every G (PhysProof/Algebra/LieGroup/CompactSimple.lean:811–821 and 862–874), so the formal target does not yet tie the gauge-field components to the Lie algebra of G."
       ],
       "nonClaims": [
         "This is not a solution of the Clay Millennium Yang–Mills problem.",
         "A proof body or a theorem name containing “unconditional” is not evidence that the construction axiom has been eliminated.",
-        "This page does not independently certify that the project’s formulation is equivalent to the complete physical or prize-problem specification."
+        "The project formulation is not yet the prize-problem specification: its source records that the classical action is an arbitrary input rather than the Yang–Mills Lagrangian, and that lieDim G is currently the same for every G. This page certifies no further equivalence."
       ],
       "declarations": [
         {
@@ -595,7 +596,7 @@
       },
       "machineEvidence": {
         "status": "source_inspected",
-        "text": "Source inspection shows the theorem directly invokes constructive_yang_mills_existence_axiom. This page does not certify a build or independent replay, and no such check would by itself discharge that construction assumption."
+        "text": "Source inspection shows the theorem directly invokes constructive_yang_mills_existence_axiom. Its statement also depends on the axiom compact_simple_classification (PhysProof/Algebra/LieGroup/CompactSimple.lean:854) through yangMillsFieldContent and lieDim; the tracked axiom-closure census lists both. This page does not certify a build or independent replay, and no such check would by itself discharge either axiom."
       },
       "workflow": {
         "status": "source_integrated",
@@ -614,7 +615,7 @@
       "declaration": "PhysProof.alpha_mutant_rejected",
       "title": "A wrong constant that passes a wide test",
       "domain": "Empirical validation",
-      "role": "empirical_validation",
+      "role": "negative_control",
       "summary": "A deliberately transposed inverse fine-structure constant fails a tight reference band but passes the wider catalogue band. The two results expose what each check can detect.",
       "explanation": [
         "The negative control changes the encoded value 137.035999177 to 137.035999717 while keeping the uncertainty 0.000000021. This is a fabricated transcription error, not a new measurement. Its interval is [137.035999696,137.035999738].",
@@ -663,7 +664,7 @@
       ],
       "empirical": {
         "status": "negative_control",
-        "text": "Synthetic transcription-error control. The existing Validation row records the tight-band rejection; the linked companion theorem records the same mutant’s acceptance by a wider band. This is evidence about the checks, not a new observation of nature.",
+        "text": "Synthetic transcription-error control. The existing Validation row registers both comparisons, the tight-band refutation and the wide-band acceptance, and its benchmark annotation is flagged false against the tight band, which is the intended outcome here. This is evidence about the checks, not a new observation of nature.",
         "rows": [
           {
             "id": "alpha_inverse_mutant-bec6523c",

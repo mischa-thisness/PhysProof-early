@@ -34,7 +34,7 @@ function shell(title, description, body, scripts = '', canonicalPath = '/results
 function card(result, featured, hidden = false) {
   const href = resultHref(result.declaration);
   return '<article class="result-card' + (featured ? ' result-featured' : '') + '" data-result-card'
-    + ' data-search="' + esc([result.title, result.summary, result.domain, result.role, result.declaration].join(' ').toLowerCase())
+    + ' data-search="' + esc([result.title, result.summary, result.domain, label(result.role), result.declaration].join(' ').toLowerCase())
     + '" data-domain="' + esc(result.domain) + '"' + (hidden ? ' hidden' : '') + '>'
     + '<div class="result-card-meta"><span>' + esc(result.domain) + '</span><span>' + esc(label(result.role)) + '</span></div>'
     + '<h2><a href="' + esc(href) + '">' + esc(result.title) + '<span aria-hidden="true"> ↗</span></a></h2>'
@@ -49,21 +49,21 @@ function card(result, featured, hidden = false) {
 function indexPage(catalogue, params) {
   const results = catalogue.results;
   const q = (params.get('q') || '').slice(0, 200);
-  const domain = params.get('domain') || '';
+  const domain = (params.get('domain') || '').slice(0, 80);
   const domains = [...new Set(results.map(r => r.domain))];
-  const matches = r => (!q || [r.title, r.summary, r.domain, r.role, r.declaration].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
+  const matches = r => (!q || [r.title, r.summary, r.domain, label(r.role), r.declaration].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
     && (!domain || r.domain === domain);
   const count = results.filter(matches).length;
   const body = '<main id="result-main" class="result-index" tabindex="-1">'
     + '<header class="result-intro"><p class="result-eyebrow">The PhysProof library</p>'
     + '<h1>Start with a question.</h1><p class="result-deck">Explore what the mathematics says, which assumptions it needs, '
     + 'and what evidence supports it.</p><p class="result-intro-note">' + results.length
-    + ' selected results · Theorems, model results, open targets, and a deliberate negative control.</p></header>'
+    + ' selected results · Theorems, model results, a specification, an open target and a deliberate negative control.</p></header>'
     + '<form class="result-filters" action="/results" method="get" aria-label="Find a result">'
     + '<label>Search results<input id="result-search" name="q" type="search" value="' + esc(q)
-    + '" placeholder="Try information, gravity, or a Lean name"></label>'
+    + '" placeholder="Try information, gap, or a Lean name"></label>'
     + '<label>Area<select id="result-domain" name="domain"><option value="">All areas</option>'
-    + (domain && !domains.includes(domain) ? '<option selected value="' + esc(domain) + '">Unknown area: ' + esc(domain) + '</option>' : '')
+    + (domain && !domains.includes(domain) ? '<option selected value="' + esc(domain) + '">Unknown area</option>' : '')
     + domains.map(d => '<option' + (domain === d ? ' selected' : '') + ' value="' + esc(d) + '">' + esc(d) + '</option>').join('')
     + '</select></label><button type="submit">Find</button><a class="result-reset" href="/results">Reset</a></form>'
     + '<p id="result-count" class="result-count" role="status">' + count + ' of ' + results.length + ' results</p>'
