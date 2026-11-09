@@ -217,8 +217,8 @@ already reject both defects. Item 1 is what covers the whole tree.
 ### Decisions this needs
 
 Level 2 under the s837 blanket, with no count change. The three-clean-runs rule applies to new checks unless argued as an exact kernel fact, as with
-`assert_axiom_retired`. If the cross-check ever fires, the resulting count change is gated. Both Lean bugs were already reported upstream
-before this study; see "Upstream status" near the top. No new report is needed.
+`assert_axiom_retired`. If the cross-check ever fires, the resulting count change is gated. Both Lean bugs are already reported upstream (the
+axiom-table one since 2026-09-19); see "Upstream status" near the top. No new report is needed.
 
 ## 2. Turn on the statement audit we already have
 
