@@ -1,0 +1,156 @@
+{
+ "lens": "REPRODUCE (adversarial re-run of probe \"replay\"). All re-runs are in V=/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/replay-verify-reproduce (2.3 MB, SHA256SUMS inside). Every fixture olean was rebuilt from source with RC2 lean (b35cb10c); none of the probe's oleans were reused. Not re-run: the adapter pair on real Mathlib modules and the 6-Mathlib-module memory comparison. Both were queued on heavy.sh for more than 15 minutes behind other seats, so I cancelled them.",
+ "verdicts": [
+  {
+   "proposal_id": "replay-1",
+   "verdict": "CONFIRMED",
+   "reproduced": "I built three fresh mini projects in V/runs (projA: crash-shaped and clean; projB: projA plus PhysProof.Planted, which is mutant 1; projC: clean and not crash-shaped) and ran `ENVCHECK_TIMEOUT=300 ENVCHECK_WORKERS=2 bash scripts/envcheck.sh --force` with LEAN_PATH=V/lib (log V/e2e.log). projA: main exit 1, 'FAILED (process exit 245 ...)' and 'helper failed (exit -11)'; gemini 0 CLEAN; permodule 0 CLEAN. projB: main 1 (exit 245, it crashes before reaching Planted); gemini 1, with the kernel message but no module name; permodule 1, 'error: replay failed in module PhysProof.Planted' plus 'declaration type mismatch'. projC: CLEAN for all three. Census mutant (my own sed, `sorted(modules)[:-1]`): FAILED 'replay acknowledgements did not match the exact module census' on A, B and C. projD (PhysProof.User proves 1=2 from an outside planted module): permodule CLEAN, which reproduces the imports-trusted boundary. The record's receipt at af62925c5 lists modules 1061, workers 3, wall_seconds 1062, exit_0 1061.",
+   "corrections": "(1) Prototype bug. envcheck.permodule.sh reads `os.environ.get('ENVCHECK_WORKERS','1')`, but envcheck.sh only assigns ENVCHECK_WORKERS=2 on Linux and never exports it. Under a default `make envcheck` the pool therefore has 1 worker: with `env -u ENVCHECK_WORKERS` the receipt shows workers 1. A full run would then take about 3x the record's 1,062 s (roughly 50 min) unless the variable is exported or passed through. The Linux default is also 2, not 3. (2) The diff against main is 53 added and 16 removed lines. (3) A transient failure: a first xargs -P3/-P6 per-module round exited 123 at about 12 GB free memory while other seats were building. Three later rounds exited 0. It fails closed, but process isolation is not immune to memory pressure.",
+   "residual_risks": "I did not re-run the full 1,061-module replay. The 18-minute runtime comes from the record only.",
+   "revised_strength": 5
+  },
+  {
+   "proposal_id": "replay-2",
+   "verdict": "CONFIRMED",
+   "reproduced": "Mutants built from fresh source, all exit 0 with no axiom trace: Planted1 'plantedFalse does not depend on any axioms'; Planted2, Planted3 ('uses3') and PlantedPriv the same. ControlIllTyped exits 1 with '(kernel) declaration type mismatch'. PlantedUser builds (exit 0, no axioms) and its `assert_pure_kernel one_eq_two` passes. I added a guard control, GuardCtl (`assert_pure_kernel fromAx`), which exits 1 ('depends on non-standard axiom(s) [badAx]'), so the guard can fail. Stock canary: `leanchecker M1 M2` exits 139, `M1` exits 0, `M2` exits 0. End-to-end FAILED and CLEAN cells as listed under replay-1. Each run took 2.4-8.5 s at load average 40-50.",
+   "corrections": "(1) RAM. memtree on one end-to-end per-module run with 2 workers measured PSS 1.43-1.91 GiB and RSS 2.74-3.82 GiB, not under 1 GB. (2) PlantedUser imports PhysProof.Util.AssertPureKernel, so that fixture needs the project build: it is not toolchain-only. Drop the assert line or build that module in the test. (3) I suggest adding two mutants I built (V/src/Planted5.lean and Planted6.lean). One uses `addAndCompile`, the other `_root_.Lean.addDecl`; both set the option through `withTheReader Core.Context (fun c => c.setOptions (c.options.insert opt (.ofBool true)))` with the option name built from strings. Both build exit 0, `#print axioms` is clean, and leanchecker and leanchecker-paranoid both exit 1 with 'while replaying declaration plantedFalse5/6'. They are the shapes the replay-3 scan misses, so the fixture should cover them.",
+   "residual_risks": "A fixture covers known routes only. The canary depends on upstream behaviour by design.",
+   "revised_strength": 5
+  },
+  {
+   "proposal_id": "replay-3",
+   "verdict": "WEAKENED",
+   "reproduced": "`python3 -I $P/census/bypass_scan.py $W V/src` flags Planted1, Planted2, Planted3, PlantedPriv, Control and ControlIllTyped, and passes the rest (22 files, 6 flagged). On PhysProof/ plus PhysProof.lean: files=1061 flagged=0. On my new mutants V/src/Planted5.lean and Planted6.lean, which are real kernel-bypass declarations rejected by both olean checkers: 'ok' for both, files=2 flagged=0. Text tests in V/scantest: `Lean.modifyEnv`, `MonadEnv.modifyEnv`, `addAndCompile` and `_root_.Lean.addDecl` are all unflagged; only a bare `Lean.addDecl` is flagged. The `(?<![\\w.'])` lookbehind skips any name qualified with a dot, and addAndCompile has no addDecl token.",
+   "corrections": "Corrected claim: the prototype catches the 4 shapes it was written against (4/4). On 2 independently written bypass shapes its recall is 0/2. The lookbehinds have to change before it means anything, for example by matching qualified names and covering addAndCompile and Core.Context.setOptions. Even then it remains a weak, advisory scan, and replay is the real gate. The landing-green part (0 of 1,061 files flagged) holds.",
+   "residual_risks": "Every regex fix invites the next spelling. The 2026-10-26 mutant study already showed that regex scanners in this repo have weak recall.",
+   "revised_strength": 2
+  },
+  {
+   "proposal_id": "replay-4",
+   "verdict": "WEAKENED",
+   "reproduced": "In .lake/packages/quantumInfo, `find .lake/build/lib/lean -name '*.olean' | wc -l` gives 53 (49 QuantumInfo, 4 ClassicalInfo), built from 83 source files. `QuantumInfo/Finite/Entropy/DPI.lean:419: axiom sandwichedRenyiEntropy_DPI_ax` is present. envcheck.sh's module list is .lake/build/lib/lean/PhysProof* only (read in code). Imports-trusted boundary: leanchecker, paranoid and both adapters accept PlantedUser (exit 0), and the projD end-to-end gives CLEAN. Export path: `lake check --paranoid --from-export` exits 1 on planted-user and on planted3 (con-leche: 'type mismatch in theorem plantedFalse'). The control and my NatCtl control (a 38 KB export with Nat literals and False.elim) exit 0, with all six checkers accepting.",
+   "corrections": "Replaying QuantumInfo cannot tell us anything about sandwichedRenyiEntropy_DPI_ax: replay permits axioms (AxiomMod with `axiom badAx : False` gets leanchecker exit 0). The gain is limited to catching kernel-bypass declarations in the fork's 53 built modules. 'About 20 LOC' is optimistic, because envcheck.sh's headers, census and source-mtime checks are all keyed to PhysProof paths. Runtime is still unmeasured.",
+   "residual_risks": "Per-module Mathlib import cost for QuantumInfo is unmeasured. Mathlib and the other dependencies stay trusted.",
+   "revised_strength": 2
+  },
+  {
+   "proposal_id": "replay-5",
+   "verdict": "CONFIRMED",
+   "reproduced": "`git show e1888449d -- scripts/EnvcheckCoverage.lean`: `let numWorkers := 6`, and acknowledgements are printed with `for arg in arr do` after all tasks finish. e1888449d does not touch envcheck.sh (0-line diff), whose receipt hardcodes \"workers\": 1. Off-by-one mutant (my sed `idx + 1 < arr.size`): projB exit 0 CLEAN, receipt completed=True with all 4 modules listed. The unmodified gemini adapter gives FAILED on projB. Committed receipt keys: workers=1, and there is no expected_modules, missing_compiled_modules or orphan_compiled_modules, although the README (line 65) lists them. envcheck-rc2-controls.json holds 6 controls, none of them a kernel reject. Memory, toolchain-only, LMod1-6 (`import Lean`), two rounds at load average about 40: gemini 6 tasks anon 3.98 / 2.71 GiB; sequential pre-warm (numWorkers 1) 0.67 / 0.67; per-module -P3 1.94 / 1.97; -P6 0.16 (round failed) / 3.77 (V/lmods-memory.log).",
+   "corrections": "'Several times the anonymous memory' holds against sequential pre-warm (about 4-6x) and per-module -P3 (about 1.4-2x). It does not hold against per-module -P6 at equal concurrency on toolchain-only modules (0.7-1.05x). The probe's Lean-only figure (gemini 5.61 GiB) did not reproduce, and I measured 2.71-3.98. The 17-21 GiB Mathlib figure was not re-measured. Its mechanism is now directly supported: V/mech/maps2.log shows that re-importing modules this process already maps (Init/Prelude, Std/Data/HashMap/Basic, Lean/CoreM) adds no new mapping, so they become heap copies, while unmapped ones such as Lean/Elab/Command get mmapped and then unmapped. Pre-warm is soundness-neutral: findRootWithExt depends only on the root, so cached and lazy resolution give identical paths.",
+   "residual_risks": "It still depends on the private oleanRootCacheRef semantics.",
+   "revised_strength": 2
+  },
+  {
+   "proposal_id": "replay-6",
+   "verdict": "CONFIRMED",
+   "reproduced": "4-file repro from fresh source: `leanchecker M1 M2` exits 139, `M1` exits 0, `M2` exits 0. Also `leanchecker CrashC CrashD` (import Lean.Elab.Command) exits 139, each alone exits 0, and `CrashA CrashB` (Init only) exits 0. On real modules, `lake env leanchecker PhysProof.Util.AssertPureKernel PhysProof.Util.AssertNotVacuous` exits 139, each alone exits 0. Source: Lean/Util/Path.lean findOLean caches `pkg := mod.getRoot` in oleanRootCacheRef, and lean.h lean_name_eq reads the cached key's hash field.",
+   "corrections": "The mechanism text should be refined. A root cached under a Name from a freed transitive region is necessary but not sufficient for a SIGSEGV: the freed region must also have been munmapped. In the main adapter, [Control,M1], [CrashC,CrashD] and [M3,M2,M1] all exit 0, even though in the Control case the Std root is first reached through Lean.Data.NameMap.Basic (V/mech/firststd.log). That module is already mapped by the host process, so the replay holds a heap copy of it. Also, stock leanchecker reverses its target list (List.insert) and runs tasks concurrently, so `leanchecker M3 M2 M1` exits 139 although the sequential adapter on the same list exits 0. The report should not equate the two.",
+   "residual_risks": "None technical. Filing upstream is outward action, L3.",
+   "revised_strength": 3
+  },
+  {
+   "proposal_id": "replay-7",
+   "verdict": "REFUTED",
+   "reproduced": "My independent stripper (V/census/mycensus.py) gives axiom declarations: raw 188, stripped 103. The env fold (V/env/my-env-census.txt; exit 0, 46.5 s, peak RSS 8.04 GiB) gives project_axioms declared 103, native_generated 34. Public surfaces: README.md:195 and :531, docs/AUDIT-PROTOCOL.md:42 and docs/PITCHES.md:36/134 show the AUTO-STATE '103 axioms'. .axiom-stratification.json and .axiom-dependency-matrix.json both show \"total_axioms\": 103. A repo-wide grep finds no instrument or doc that publishes 188 axioms.",
+   "corrections": "The premise is false. The project already publishes 103, measured comment-free. The 188 figure exists only in the study brief's KNOWN STATE (a raw grep). Correct the brief; there is nothing to change in the repo. Showing native_decide-generated axioms (34) separately is at most a cosmetic addition.",
+   "residual_risks": "None.",
+   "revised_strength": 0
+  }
+ ],
+ "fact_checks": [
+  {
+   "claim": "Toolchain-only crash: leanchecker M1 M2 exits 139, each alone exits 0; Lean.Elab.Command pair crashes; Init-only pair does not",
+   "holds": true,
+   "note": "Rebuilt from source. V/crash.log; crash/ re-run gives CrashC CrashD 139, CrashA CrashB 0"
+  },
+  {
+   "claim": "Crash on real PhysProof modules with stock checker; main adapter crashes and Gemini adapter passes on the PhysicalConstants+KillingForm pair",
+   "holds": true,
+   "note": "I re-ran stock only (AssertPureKernel+AssertNotVacuous 139; each 0). The adapter pair on Mathlib modules was not re-run (heavy queue). The probe's t1.log is consistent"
+  },
+  {
+   "claim": "Mechanism: crash only when a root is first cached under a Name from a freed transitive-import region; main adapter [M3,M2,M1] exits 0",
+   "holds": true,
+   "note": "Necessary, not sufficient. The freed region must be munmapped; heap-copied regions of host-mapped modules do not fault ([Control,M1] and [CrashC,CrashD] exit 0). Stock leanchecker with M3 M2 M1 exits 139 because it reverses order and runs concurrently"
+  },
+  {
+   "claim": "Elaborator accepts 4 ill-typed planted theorems with no axiom trace; downstream 1=2 passes assert_pure_kernel; without bypass the kernel rejects",
+   "holds": true,
+   "note": "All rebuilt. Guard control GuardCtl exits 1, so assert_pure_kernel can fail"
+  },
+  {
+   "claim": "lean -t 0 does not recheck the planted import",
+   "holds": true,
+   "note": "PlantedUserT0 exit 0, 'does not depend on any axioms'"
+  },
+  {
+   "claim": "leanchecker and paranoid reject all planting modules and accept Control, M1, AxiomMod and PlantedUser; lean4lean olean mode fails on everything with 'incompatible header'",
+   "holds": true,
+   "note": "V/olean-checkers.log (24 runs)"
+  },
+  {
+   "claim": "Export path: all six checkers reject PlantedUser and accept the control",
+   "holds": true,
+   "note": "lean4lean's rejection is a PANIC ('invalid environment extension has been accessed') and nanoda's is an assertion panic. My NatCtl control (38 KB export) is accepted by all six, so the rejections are attributable. Planted3 export is also rejected"
+  },
+  {
+   "claim": "End-to-end envcheck matrix: projA 1/0/0, projB 1/1/1, projC 0/0/0 (main/gemini/permodule)",
+   "holds": true,
+   "note": "V/e2e.log, every cell reproduced"
+  },
+  {
+   "claim": "Gemini off-by-one mutant gives CLEAN with completed receipt; per-module skip mutant is caught",
+   "holds": true,
+   "note": "Reproduced with my own sed edits"
+  },
+  {
+   "claim": "In-process 6-task concurrency uses several times the anon memory of separate processes (Lean-only: gemini 5.61, pm3 1.99, pm6 3.31 GiB)",
+   "holds": false,
+   "note": "My re-measurement: gemini6 2.71-3.98, seq 0.67, P3 1.94-1.97, P6 3.77 GiB anon. At equal concurrency (P6) the in-process run is not several times larger on toolchain-only modules. The Mathlib 17-21 GiB figure was not re-measured; its mechanism is supported by V/mech/maps2.log"
+  },
+  {
+   "claim": "Gemini receipt says workers=1, README lists absent fields, and no RC2 control is a kernel reject",
+   "holds": true,
+   "note": "git show e1888449d receipt keys and controls JSON"
+  },
+  {
+   "claim": "Only prior real reject is Codex's RC1 META fixture; committed envcheck tests drive fakes",
+   "holds": true,
+   "note": "report.md 'v4.36.0-rc1'; tests write fake toolchain/bin/lean and leanchecker; envcheck-wrapper-regression.sh says 'fake checker only'"
+  },
+  {
+   "claim": "Source census: unsafe 0, partial def 3, implemented_by/extern/csimp 0, native_decide 37 in 6 files, skipKernelTC/debug/ofReduceBool/addDecl/modifyEnv 0, run_* 3, axiom 103, sorry 40",
+   "holds": true,
+   "note": "An independent stripper agrees on every count. Correction: native_decide 37 = 34 tactic sites in 4 ItFromBit files plus 3 name literals (`native_decide) in Util/AxiomCarriers and Util/AxiomCooccurrence. 34 matches the 34 generated axioms"
+  },
+  {
+   "claim": "Env census: 869,444 constants, 62,475 project, 440 replay-skipped (321 ctorIdx._impl, 119 _unsafe_rec), 103 declared + 34 native axioms, dependency axioms include sandwichedRenyiEntropy_DPI_ax",
+   "holds": true,
+   "note": "My own fold over map\u2081 gives identical numbers, 0 other skipped shapes, 10 nonstandard dependency axioms. The counts 'safe refs to skipped = 0' and '64 theorems reach native' were not re-counted; the kernel forbids safe references to unsafe or partial constants anyway"
+  },
+  {
+   "claim": "188 is raw grep including comments; 103 comment-stripped = env 137-34",
+   "holds": true,
+   "note": "Holds, and the public README/docs already say 103, so replay-7 has nothing to fix"
+  },
+  {
+   "claim": "Replay accepts an explicit axiom of False",
+   "holds": true,
+   "note": "leanchecker AxiomMod exit 0; #print axioms shows [badAx]"
+  },
+  {
+   "claim": "Bypass scan flags all 4 mutants and 0 of 1,061 PhysProof files; a skipKernelTC-only grep catches 1 of 4",
+   "holds": true,
+   "note": "Holds, but recall on 2 new real mutants is 0/2"
+  }
+ ],
+ "new_findings": [
+  "Two new kernel-bypass mutants: V/src/Planted5.lean uses addAndCompile and V/src/Planted6.lean uses _root_.Lean.addDecl. Both set the option through withTheReader Core.Context (c.setOptions (c.options.insert opt (.ofBool true))), with the option name built from strings. Both build exit 0 with no axiom trace, both are rejected by leanchecker and leanchecker-paranoid, and both evade bypass_scan.py. Qualified Lean.modifyEnv and MonadEnv.modifyEnv also evade it, because the lookbehind rejects a preceding '.'. Add both to the replay-2 fixture.",
+  "Likely silent stale-key reads in the current single-process adapter, not proven. Re-imported modules the host lean already maps become heap copies (V/mech/maps2.log: Init/Prelude, Std/HashMap/Basic and Lean/CoreM keep a map count of 1 through import and free, while Lean/Elab/Command goes 0 to 1 to 0). For Control (import Lean) the first Std root comes from Lean.Data.NameMap.Basic, which is host-mapped (V/mech/firststd.log). The main adapter [Control,M1] then exits 0 with that key's region already freed. GLIBC_TUNABLES mmap_threshold did not force a fault, probably because Lean links mimalloc. Per-module processes and Gemini's pre-warm both avoid this; the RC1-era single-process path did not.",
+  "Prototype defect in replay-1: ENVCHECK_WORKERS is not exported by envcheck.sh, so the per-module pool defaults to 1 worker under make envcheck (receipt workers=1 measured with env -u).",
+  "Stock leanchecker reorders targets (List.insert reverses them) and runs them as concurrent IO.asTask tasks. Its crash behaviour on a list is therefore not the same experiment as the sequential adapter: `leanchecker M3 M2 M1` exits 139 while the adapter on [M3,M2,M1] exits 0.",
+  "The repo's public axiom count is already 103 (README AUTO-STATE, .axiom-stratification.json). The brief's '188 axiom declarations' and '633 sorry tokens' are raw-grep figures (my raw counts: axiom lines 188, sorry words 1,146), against 40 comment-stripped sorry tokens.",
+  "lean4lean and nanoda reject the planted export by panicking (lean4lean: 'invalid environment extension has been accessed'; nanoda: 'assertion failed: self.def_eq(u, v)'), not with a diagnostic. A NatCtl control of similar shape is accepted by all six, so the rejections are attributable, but verify-kernels receipts should not count a panic as a reasoned rejection without a paired control."
+ ]
+}

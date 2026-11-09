@@ -1,0 +1,175 @@
+{
+ "dimension": "trails",
+ "summary": "A trail review is current only while every file in its `inputs` map keeps its sha256 (`review_current` in scripts/build-unified-validation.py). All 91 trails also bind lake-manifest.json and lean-toolchain, and a test requires this (tests/test-unified-validation.py:203,276). Statements are never bound: a step is tied to its file by a name lookup, and only the file's bytes are hashed. RC2 reset 0/91 trails (0/364 rows) because those two pin files changed. 80 trails were stale for that reason alone. The other 11 sit on 9 changed Lean files that hold 0 signature changes and 4 proof-only edits; of 766 named declarations, 760 are byte-identical. I built a statement fingerprint as a Lean metaprogram: it hashes the type with proofs erased, plus the in-project closure (types and values), the names of Mathlib/core constants it mentions, and the axioms. It passes 60/60 mutant checks on both toolchains and is deterministic over 764 constants (two runs per toolchain, plus a run with the imports reversed). It takes 13 s and 7.3 GB on RC2. On the verified 4.30 build of 52e2b9550 against RC2, the variant that also erases instance arguments (V1) keeps 582/764 fingerprints and carries 18/91 trails exactly. Every remaining change traces to 21 of 1,684 in-project constants, whose source is identical, and to three upstream Mathlib causes; the main one is that Set `\u2286` now elaborates to `\u2264`, through `Measurement.consistentWith`. Planted mutants also show that the current binding has a real hole: changing what `consistentWith` (Consistency.lean) or `Dimension.energy` (Units.lean) means leaves 91/91 trails marked reviewed, because those files are bound by no trail, while a docstring edit in a bound file makes trails stale.",
+ "facts": [
+  {
+   "claim": "What a review binds: review_current = every path in review['inputs'] exists with matching sha256; no statement, signature or declaration hash is stored. Steps are only anchored by source-regex name resolution. All 91 trails bind lake-manifest.json, lean-toolchain, Validation/Measurement.lean and TestablePrediction.lean; 134 unique inputs; 397 steps, 364 measurement rows (365 benchmark rows on the dashboard). Evidence reviews (10) bind 3-ish files and NOT the pins.",
+   "command": "cd W && sed -n '/def review_current/,/+3p' scripts/build-unified-validation.py; python3 -c '<Counter over trails[*].inputs>' ; sed -n 195,211p tests/test-unified-validation.py",
+   "exit_code": "0",
+   "key_output": "91 PhysProof/Validation/Measurement.lean / 91 TestablePrediction.lean / 91 lake-manifest.json / 91 lean-toolchain; steps total 397; measurements total 364; test: required = {review['file'], 'lean-toolchain', 'lake-manifest.json'}"
+  },
+  {
+   "claim": "Why RC2 reset 0/365: against f3f5a99fc 0/91 trails are current (91/91 at 52e2b9550). Stale causes: lake-manifest.json 91, lean-toolchain 91; 80 trails stale only by the two pins; 11 trails also touch 9 changed Lean files. The CHSH certificate stayed current; 9/10 evidence reviews stayed current (hydrogen_2s_6p_2026 stale via 3 proof-only-changed files). The trails file is byte-identical between 52e2b9550 and f3f5a99fc.",
+   "command": "python3 /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/trails/source_diff.py --out srcdiff-A-B.json",
+   "exit_code": "0",
+   "key_output": "trails_current_at_a 91, trails_current_at_b 0, rows_current_at_b 0, trails_stale_only_by_toolchain_pins 80, trails_with_lean_source_change 11, n_changed_lean_inputs 9",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/trails/srcdiff-A-B.json"
+  },
+  {
+   "claim": "Source-level quantification 52e2b9550->f3f5a99fc: 11 of 134 inputs changed bytes (2 pins + 9 Lean files). Of 766 unique named declarations (376 step decls, 359 measurement rows, evidence steps and certificate): 0 signature changes, 0 docstring-only, 4 proof-only (3 step decls: MargolusLevitinFinite.evolve_hasDerivAt, math2_w5_odd_order_catalan_bell_matches_derived, hydrogen_mass_input; plus its unqualified evidence-step alias), 760 byte-identical, 2 unresolved reference-only rows (ConstructiveQFTTest betaCoefficient_SUN, massGap_2D_SUN). The other edits are proofs of non-step lemmas plus an import rename (Math2Test) and a `deriving` split (StandardModelGroup). The classifier passes 11/11 planted cases (signature, binder, attribute, proof, doc, whitespace, comment, def value), including a recorded blind spot: a step whose own text is unchanged but whose dependency's value changed still reads 'identical'.",
+   "command": "python3 selftest_source_diff.py source_diff.py; python3 source_diff.py --out srcdiff-A-B.json",
+   "exit_code": "0",
+   "key_output": "ALL_OK (11 cases); status_all {identical 760, proof_only 4, unresolved(a=0,b=0) 2}; status_steps {identical 373, proof_only 3}",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/trails/selftest_source_diff.out"
+  },
+  {
+   "claim": "Build provenance for the cross-toolchain comparison: for every one of the 130 trail Lean files, the Lake source hash recorded in /home/mischa/projects/PhysProof/.lake/build.v430-2026-10-31 equals Lake.Hash.ofText of the 52e2b9550 bytes (Lean 4.30.0 714601ba). The worktree's RC2 .lake equals the f3f5a99fc bytes (Lean 4.36.0 b35cb10c).",
+   "command": "lean --run LakeHash.lean <files> ; python3 trace_match.py ... build.v430-2026-10-31 lakehash-A.tsv ; ... worktree .lake/build lakehash-B.tsv",
+   "exit_code": "0",
+   "key_output": "v430: match 130 mismatch 0 missing 0; rc2: match 130 mismatch 0 missing 0",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/trails/trace-match-A-v430.json"
+  },
+  {
+   "claim": "Fingerprint metaprogram (fp_lib.lean.part, 315 LOC; FNV-1a-64 Merkle hash over canonical strings, so it is independent of Name.hash/mixHash; sha256 over the manifest in Python). Mutant suite: 15 compiled mutants x 4 modes (sem, strict, inst=V1, extsig) give 60/60 expected outcomes on BOTH Lean 4.30.0-rc1 and 4.36.0-rc2. The fingerprint changes on: a transitive dependency's value, a data value, a binder-info change, a new sorry, a conclusion change, an external rename, and an in-project instance whose data is the same but whose name is new. It does not change on: a proof edit, a docstring, a proof inside a def, an unused def, or a binder rename (semantic modes only). Two blind spots are documented: an external def's value (external_value_BLIND) and, in V1 only, a swap between external instances (external_instance_swap_BLIND_V1). Core-only fingerprints are identical across the two toolchains. The type-only ablation misses the dependency-value, instance and sorry mutants.",
+   "command": "python3 gen_mutants.py rc2|v430; for f in mutants/*.lean; do lean $f; done; python3 eval_mutants.py rc2; python3 eval_mutants.py v430",
+   "exit_code": "0",
+   "key_output": "60 OK lines, ALL_OK (rc2); 60 OK lines, ALL_OK (v430); control rc2-vs-v430: all modes 6/6 equal",
+   "kernel_checked": true,
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/trails/mutants/eval.rc2.txt"
+  },
+  {
+   "claim": "Real run over every named declaration of all 91 trails (766 requests, 764 resolved; the 2 unresolved are the reference-only rows). Deterministic: run1 vs run2 is 764/764 equal in every mode on RC2 and on v4.30, and an earlier run with the import order reversed was also 764/764 equal. Cost on RC2: 13.4 s wall, about 10 s compute, maxrss 7,256 MB. On v4.30: 38-55 s, about 6.2-6.6 GB (4.30 has no precomputed axiom extension). There are 1,684 in-project closure constants; closure size median 6, max 74; external names median 19.5, max 167; axioms are the standard three for 762 constants and none for 2.",
+   "command": "cd W && heavy.sh timeout 900 python3 measure.py lake env lean real/Probe_rc2final1.lean (x2); heavy.sh env LEAN_PATH=<v430 build+packages> lean real/Probe_v430final{1,2}.lean; python3 final_report.py",
+   "exit_code": "0",
+   "key_output": "TRAILFP: 766 roots, 1684 memoized in-project constants, 9995 ms; MEASURE wall_s=13.4 maxrss_mb=7256; determinism_rc2 all *_eq 764; determinism_v430 all *_eq 764",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/trails/final-report.json"
+  },
+  {
+   "claim": "What the fingerprint would have saved at RC2 (4.30 build of 52e2b9550 vs RC2 build of f3f5a99fc). Constants keeping their fingerprint: V0 (proofs erased) 441/764, V1 (+ closed out-of-project instance arguments erased) 582/764, V1+external signatures 571, strict 431, type-only 628. Pretty-printed root types are identical for 764/764. Trails carried exactly: V0 5, V1 18 (83 rows), V1+extsig 13, strict 4; the file-hash scheme carried 0.",
+   "command": "python3 final_report.py",
+   "exit_code": "0",
+   "key_output": "cross_v430_to_rc2: sem_eq 441, inst_eq 582, inst_extsig_eq 571, strict_eq 431, type_only_eq 628; trail_level inst:trails_carried 18, inst:rows_carried 83",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/trails/final-report.json"
+  },
+  {
+   "claim": "Why the fingerprints changed (false invalidations, all upstream). V0 changes come from Mathlib instance-path refactors: Monoid.toPow -> Monoid.toNPow+NPow.toPow (182 roots), HasSubset.Subset/Set.instHasSubset -> Set.instLE (174), and normed/C*-hierarchy paths. The 182 residual V1 changes trace to only 21 in-project constants: 17 sit in byte-identical files, and 4 have identical declarations in a file changed only at one proof line (DensityOperator.lean:1158). The causes are (a) Mathlib 9d581dff dropping `instance : HasSubset (Set \u03b1)` from Mathlib/Data/Set/Defs.lean, so `m.interval \u2286 bound` in Measurement.consistentWith now elaborates to `\u2264` (171 roots); (b) setOf -> Set.ofPred (4); (c) instance paths in non-instance positions. 0 axiom changes. Tiering (A = exact V1 match; B = V1 changed while source and pretty-print stay identical; C = needs re-review) gives A 18 trails/83 rows, B 73/281, C 0. The script reports C=2 because it could not resolve the structure fields DensityOperator.mk/.op; a manual diff shows they are unchanged.",
+   "command": "python3 tiers.py; python3 tiers_from_cmp.py; git -C W diff -U0 52e2b9550 f3f5a99fc -- PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean; diff of Mathlib/Data/Set/Defs.lean between .lake/packages and packages.v430",
+   "exit_code": "0",
+   "key_output": "changed in-project constants (V1): 21 {file_identical 17, identical 2, file_changed_decl_unresolved 2}; trails by tier {'B': 71, 'A': 18, 'C': 2}; the only DensityOperator.lean change is the toMState proof line; v430 Defs.lean:91 'instance : HasSubset (Set \u03b1) := \u27e8(\u00b7 \u2264 \u00b7)\u27e9' absent in RC2",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/trails/tiers.json"
+  },
+  {
+   "claim": "The current binding fails open, shown with planted mutants (the repo's own review_current, unmodified, on the tree of Gemini's RC2 re-bind a7b848b0b). Changing what Measurement.consistentWith means (containment -> overlap) leaves 91/91 trails current. Changing Dimension.energy (M L^2 T^-2 -> M L T) leaves 91/91 current. A docstring-only change in a bound step file (BellTheorem.lean) drops it to 88/91 (spurious). The positive control, one blank line in the bound Measurement.lean, gives 0/91. Coverage: the fingerprint closure of all 91 trails reaches PhysProof modules that no trail binds: Foundations.Units (90 trails), Validation.Consistency (72), Physics.Quantum.Pauli (5) and others. Conversely, 50 of 377 bound Lean-file bindings lie outside the trail's closure.",
+   "command": "python3 -I hole/binding_hole.py hole/ ; python3 trail_level.py real/fp.v430final1.jsonl real/fp.rc2final1.jsonl real/trail-level.json",
+   "exit_code": "0",
+   "key_output": "91/91 | consistentWith overlap; 91/91 | Dimension.energy := M L T; 88/91 | docstring-only BellTheorem.lean; 0/91 | positive control; trails reaching unbound modules: 91",
+   "artifact": "/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/trails/hole/binding_hole.json"
+  },
+  {
+   "claim": "The hand re-bind a7b848b0b (Gemini, branch gemini/rc2-gates-and-envcheck-2026-10-31, not on main) changed 198 input hashes (91 lean-toolchain + 91 lake-manifest + 16 entries over the 9 Lean files) and no other field. It is current 91/91 against 8662eb646 and a7b848b0b, and 90/91 against f3f5a99fc (because of the 0a107c571 docstring renewal). Its claim of '0 theorem-signature changes' agrees with source_diff. I found no Codex verification artifact for it in any git ref.",
+   "command": "python3 -I rebind_check.py; git log --all --since=2026-10-31 | grep -i a7b848",
+   "exit_code": "0",
+   "key_output": "re-bound input hashes: 198 distinct files: 11 non-input field changes: 0; current against 8662eb646: 91/91; f3f5a99fc: 90/91"
+  },
+  {
+   "claim": "The file-hash binding has already pushed honesty fixes back: 1f5e783de withdrew docstring corrections in three review-bound modules ('the files are hash-bound by other seats review records'), and 0a107c571 re-bound a trail by hand for a docstring-only edit to MandelstamTammConstant.lean.",
+   "command": "git -C W show -s 1f5e783de 0a107c571",
+   "exit_code": "0",
+   "key_output": "'Restore three review-bound modules to their main content (prose corrections withdrawn)'; 'PhysProof/Physics/Quantum/MandelstamTammConstant.lean changed only in a module docstring ... re-bound'"
+  },
+  {
+   "claim": "Trust boundary (Mathlib/core named only), measured. The V1 closures mention 330 distinct out-of-project constants. Between Mathlib 0c154d671 and 9d581dff (and Lean 4.30 and 4.36): 3 are absent at 4.30 (Set.ofPred, Semiring.toAddCommMonoid, instDistribOfSemiring), 16 changed their type hash (e.g. HasDerivAt, FiniteDimensional, LinearMap.trace, Polynomial.coeff), and 63 of 272 defs changed their proof- and instance-erased value hash, including core Bool.not and Decidable.isTrue. Hashing external values too would invalidate 307/764 roots and 87/91 trails, about the same as the current pin binding.",
+   "command": "heavy.sh lake env lean real/ProbeExt_rc2.lean; heavy.sh ... lean real/ProbeExt_v430.lean; python3 final_report.py",
+   "exit_code": "0",
+   "key_output": "external_constants_rc2_names: n 330, type_changed 16, def_value_changed 63, def_value_same 209, absent_in_v430 3; roots mentioning a value-changed external def: 307 of 764; trails 87 of 91",
+   "kernel_checked": true
+  }
+ ],
+ "proposals": [
+  {
+   "id": "trails-1",
+   "title": "Bind trail reviews to V1 statement fingerprints instead of file bytes and toolchain pins",
+   "what": "Port the probe's fp_lib.lean.part into scripts/TrailFingerprint.lean (~320 LOC). Add scripts/trail-fingerprints.py (~120 LOC): it builds the request list from data/validation-trails.json and evidence reviews, runs it through `lake env lean`, takes sha256 of each manifest, and writes data/validation-fingerprints.json. That file records per-constant closure entries, the external names, the axioms, the toolchain, the tool's sha, and fingerprint(root) of the build inputs it was computed from. Each step and measurement in the trails gets an `fp` field. The builder gets ~60 LOC: a review is reviewed_bound iff every bound fp equals the current fp AND the fingerprint file's source_fingerprint equals fingerprint(root), so the fingerprint can never describe stale oleans. The wholesale bindings of lean-toolchain, lake-manifest.json, Measurement.lean and TestablePrediction.lean are dropped, because the closure covers what they stood for. tests/test-unified-validation.py:203,276 (which require the pins) need rewriting (~80 LOC).",
+   "honesty_gain": "Catches what the current scheme misses: meaning changes in in-project definitions outside the bound files (planted consistentWith and Dimension.energy changes keep 91/91 'reviewed' today), plus statement or binder-info changes, data-value changes and new axioms or sorry. Removes spurious invalidations from docstrings, proofs, whitespace and toolchain bumps whose elaborated statements are unchanged: at RC2 it keeps 582/764 constants and 18/91 trails, against 0 today. It also removes the incentive to withdraw docstring corrections (1f5e783de). It does NOT catch changes to the meaning of Mathlib/core definitions (only their names are bound), swaps between non-canonical external instances (a documented V1 mutant), or prose drift in the trail's own claim/limits text. It is not an adversarial hash (FNV-64 Merkle plus sha256), and it says nothing about proofs beyond their axiom sets.",
+   "evidence": "Mutants: 60/60 on both toolchains. Determinism: 764/764 across two runs per toolchain and reversed imports. Cross-bump: 582/764 constants, 18 trails (83 rows) carried. Hole demo: 91/91 stay current under meaning-changing mutants in Consistency.lean and Units.lean. All 91 trails' closures reach unbound modules.",
+   "cost": "About 600 LOC including tests. Runtime about 14 s wall and 7.3 GB RSS on RC2 for all 766 declarations; it needs a finished build (oleans), so it runs after `scripts/lake-build.sh`, not from the source-only builder. One extra JSON file of about 2 MB (per-root output; it can be deduplicated by constant to about 0.3 MB).",
+   "autonomy_level": "Tooling and scripts are L2. Changing what reviewed_bound means on the public /validation page is a public-count and honesty-taxonomy change: L3 (Mischa, per DIRECTIVES s837). The trail data files are claimed by Codex: change them through the registry or the integrator.",
+   "strength": 5,
+   "risks": "About 24% of constants still change on a Mathlib bump (182/764 at RC2) through upstream notation and instance-path refactors, so a bump is not free. If someone runs the fingerprint against stale oleans it would bind the wrong thing, so the source_fingerprint gate is mandatory. Name resolution must follow the builder's anchor logic exactly. Two reference-only rows need an explicit rule."
+  },
+  {
+   "id": "trails-2",
+   "title": "Close the binding coverage hole now, even before fingerprints",
+   "what": "Cheapest stopgap: add each trail's in-project closure modules to its `inputs` (computed once by the fingerprint probe's `modules` field), at minimum PhysProof/Validation/Consistency.lean (72 trails) and PhysProof/Foundations/Units.lean (90 trails). Add a builder test that fails when a trail step's closure module is unbound. That test can be a static import-graph check (about 40 LOC, no Lean run) as an approximation.",
+   "honesty_gain": "Makes the 'reviewed_bound' badge fail closed on changes to the meaning of definitions every trail's statement depends on (consistentWith, Dimension.*), which planted mutants show it currently ignores. It does NOT reduce spurious invalidations; it increases them (more files bound), and it is still file-granular.",
+   "evidence": "binding_hole.json: a consistentWith overlap mutant and a Dimension.energy mutant leave 91/91 current. trail-level.json: 91/91 trails reach unbound modules (Units 90, Consistency 72, Pauli 5, ...).",
+   "cost": "A data-only re-bind of 91 trails (a script, not by hand) plus about 40 LOC of test. Seconds to run.",
+   "autonomy_level": "L2 for the test and the script. The trail data edit is Codex-owned. It does not change any public count unless reviews go stale.",
+   "strength": 4,
+   "risks": "More stale reviews on unrelated edits to Units.lean or Consistency.lean. This is superseded by trails-1 if that lands."
+  },
+  {
+   "id": "trails-3",
+   "title": "Mechanical carry-forward receipts with a tiered label (exact / elaboration-drift / re-review)",
+   "what": "On every fingerprint run, compare against the bound fps. Tier A (all fps equal): label reviewed_carried and write a receipt JSON with from_commit, to_commit, both toolchains, the tool sha, per-step fps and run evidence; no human step. Tier B (V1 changed, but the closure set and axioms are unchanged, the pretty-printed root type is identical, and the source of every changed in-project constant is byte-identical or proof-only): label carried_drift, listing the changed constants with the named upstream cause; one person acknowledges per constant, not per trail. Tier C: stale_review. Implemented in scripts/trail-fingerprints.py (+~100 LOC) plus source_diff-style declaration classification (~250 LOC; the probe's source_diff.py passes an 11-case self-test).",
+   "honesty_gain": "Each badge says exactly which check carried it: a machine receipt, or a human re-review. At RC2 this would have given A 18 trails/83 rows and B 73 trails/281 rows, with C = 0; 21 constant acknowledgements in place of 198 hand-edited hashes. It does NOT certify that the elaboration drift preserves meaning; tier B rests on identical source plus identical pretty-print, which is evidence, not proof. Mathlib meaning changes stay invisible.",
+   "evidence": "tiers.json (A 18, B 71, C 2; the 2 Cs are a resolver gap on the structure fields DensityOperator.mk/.op, and a manual diff shows only a proof line changed at DensityOperator.lean:1158). The 21 changed constants: 17 in byte-identical files, 4 with identical declarations. pp equal 764/764.",
+   "cost": "About 350 LOC. Negligible runtime beyond trails-1.",
+   "autonomy_level": "L3: adds public review labels and changes what the dashboard counts as reviewed (honest-count taxonomy).",
+   "strength": 4,
+   "risks": "Tier B could become a rubber stamp. Mitigate by requiring the receipt to name each upstream cause and by capping tier B, for example by counting B separately from A in public counts."
+  },
+  {
+   "id": "trails-4",
+   "title": "Per-constant review ledger instead of per-trail re-binding",
+   "what": "Store acknowledgements keyed by in-project constant fingerprint, e.g. data/validation-constant-reviews.json {constant, fp, reviewer, date, note}, and derive a trail's status from its steps' closures. When a shared definition such as Measurement.consistentWith changes, one review covers every trail that uses it (171 roots here).",
+   "honesty_gain": "Re-review effort scales with what actually changed: 21 constants at RC2 against 91 trails, with review attached to the definition that changed rather than to every trail it reaches. It does NOT add detection power beyond trails-1, and it needs care so that a constant review cannot silently cover a statement change in a root.",
+   "evidence": "inproject_constants: 1,684 total, changed_V1 21 (changed_V0 277, strict 294). 171 roots share consistentWith.",
+   "cost": "About 150 LOC in the builder and tests plus one data file.",
+   "autonomy_level": "L2 for the mechanism. The policy that a constant review substitutes for a trail review is L3.",
+   "strength": 3,
+   "risks": "Review provenance becomes more indirect: the dashboard must show which constant review a trail's badge depends on."
+  },
+  {
+   "id": "trails-5",
+   "title": "Ship the fingerprint mutant suite as a test",
+   "what": "tests/test-trail-fingerprint.py: generate the 15 core-only mutant Lean files (gen_mutants.py), run them with the pinned lean, and assert all 60 expectations, including the two documented BLIND cases (an external value, and an external instance swap under V1) so the limits stay pinned. Optionally also run on the previous toolchain at bump time to confirm the hash itself is version-stable (core-only fingerprints were identical across 4.30 and 4.36).",
+   "honesty_gain": "The fingerprint becomes an instrument that has been shown to fail (it must flag the dependency-value, data, binder-info, sorry and statement mutants) and to stay quiet on proof, docstring and unused edits. Without this, a regression in the metaprogram (for example proof erasure swallowing real data) would pass silently. It covers only the shapes in the suite.",
+   "evidence": "eval.rc2.txt and eval.v430.txt: 60 OK, ALL_OK. The type-only ablation misses 5 of the mutants the full fingerprint catches.",
+   "cost": "About 150 LOC. About 25 s (15 lean runs of about 1.5 s, under 1 GB each), no Mathlib needed.",
+   "autonomy_level": "L2 (test and tooling). Adding it to a scheduled CI is L3.",
+   "strength": 3,
+   "risks": "Core-only mutants do not exercise Mathlib-specific elaboration such as coercions or notation classes. Add a small Mathlib-importing mutant set if cost allows."
+  },
+  {
+   "id": "trails-6",
+   "title": "Do not hash Mathlib/core definition values; keep names-only plus instance erasure (decision record)",
+   "what": "Document in docs/RIGOR-DETECTORS.md or PROTOCOLS that the fingerprint trusts out-of-project constants by name. Optionally include their V1 type hashes (extsig), but not their values. Show the published limit beside every carried badge.",
+   "honesty_gain": "States the trust boundary instead of implying the fingerprint certifies Mathlib semantics. Answers the design question with data: including in-project values closes false preservation for in-project definitions (the dependency-value and data mutants), but including external values reduces to pin binding (87/91 trails and 307/764 roots invalidated by 63 Mathlib/core defs whose value hashes changed, mostly meaning-preserving refactors such as Matrix.add, Polynomial.C and Bool.not). The extsig variant buys detection of external signature changes (16 at RC2) for 18 -> 13 carried trails.",
+   "evidence": "final-report.json external_constants_rc2_names; external_value_BLIND mutant; inst_extsig_eq 571 vs inst_eq 582.",
+   "cost": "Documentation only (about 40 lines). Extsig, if adopted, is already in the probe and adds about 0.4 s.",
+   "autonomy_level": "L3 as an honesty-taxonomy statement on the public page; L2 as an internal design note.",
+   "strength": 2,
+   "risks": "Readers may still over-read 'carried'. The limit must sit next to the badge."
+  }
+ ],
+ "negative_results": [
+  "A plain proof-erased fingerprint (V0) is too brittle across a Mathlib bump: only 441/764 constants and 5/91 trails survive RC2, because Mathlib instance-path refactors (Monoid.toPow -> Monoid.toNPow+NPow.toPow, Set subset instance) rewrite elaborated terms whose source is byte-identical.",
+  "A type-only fingerprint (no closure) is unsound: it misses the transitive-dependency-value, data-through-instance, new-instance and sorry mutants. Its higher survival (628/764, 34 trails) is not a reason to use it.",
+  "Even V1 does not make toolchain bumps free: 182/764 constants and 73/91 trails change at RC2 through one shared definition (consistentWith, \u2286 -> \u2264) and a few upstream renames. The 18/91 trail carry-forward is modest; most of the saving comes only with the tier-B drift rule, which is policy.",
+  "Hashing Mathlib/core definition values would invalidate 87/91 trails at RC2, which is no better than today's pin binding.",
+  "My regex declaration resolver cannot resolve structure fields or constructors (DensityOperator.op/.mk), so tiers.py reported C=2. A manual diff shows the file changed only at a proof line (DensityOperator.lean:1158), so C=0. A production version must resolve constants through the Lean environment (declaration ranges), not regex.",
+  "I did not rebuild a mutated PhysProof tree to show the fingerprint catching a real-codebase meaning change (too costly under the shared build lock and semaphore). The real-codebase sensitivity evidence is the RC2 natural experiment instead: consistentWith's elaborated value changed while Consistency.lean's bytes did not, and the fingerprint flagged its 171 dependent roots. That is backed by the synthetic mutants.",
+  "The source_diff classifier has a recorded blind spot by design: a step whose own text is unchanged reads 'identical' even when a definition it depends on changed. So '0 signature changes' (Gemini's claim, which I confirm) is not evidence that the statements' meaning is unchanged.",
+  "I found no Codex verification artifact for the a7b848b0b re-bind in any git ref; it may exist only in the seat mailbox, which I did not read.",
+  "Operational: the final runs waited about 45 min for the two-slot heavy semaphore held by other probes' kernel checkers. The first attempt wrapped `timeout` around heavy.sh (so it counted queue time) and was stopped and relaunched."
+ ],
+ "open_questions": [
+  "Is a tier-B 'carried_drift' label acceptable on the public /validation counts, or must drift count as stale until a human acknowledges it? (L3, Mischa)",
+  "Where should the fingerprint step run? It needs built oleans and about 7.3 GB, while the unified-validation builder is source-only today. After scripts/lake-build.sh in the integrator flow, or in `make end`? A new CI or cron job is L3.",
+  "Should the 10 evidence reviews and the CHSH certificate move to fingerprints too? They do not bind the pins today, so they survived RC2 apart from one proof-only file change.",
+  "How should the 2 reference-only rows (betaCoefficient_SUN, massGap_2D_SUN, which name imported parameterized formulas) be bound: by the formula constant they reference, or explicitly unbound?",
+  "Codex holds the trail files: does the redesign go to Codex as a task, or does Codex release the claim to a tooling seat?",
+  "Should instance erasure stay at 'closed, all-external instance arguments' (V1), or also cover instances in non-instance positions (the residual normed-hierarchy drift in about 8 roots), at a higher risk of false preservation?"
+ ]
+}

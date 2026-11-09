@@ -1,0 +1,176 @@
+{
+ "lens": "REPRODUCE (adversarial re-run of probe \"toolchain-new\"). All my files: /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/toolchain-new-verify-reproduce (written as V below). I rebuilt every mutant from scratch and used the project's REAL assert_pure_kernel (import PhysProof.Util.AssertPureKernel from the W build), not the probe's copy. I added controls the probe lacked and ran one heavy job (import PhysProof, under heavy.sh: 91 s run after 9 min in the queue). The worktree is unchanged: git status still shows only the pre-existing ` M .kernel-trust-report.json`, mtime 20:36:46 both before and after my corpus-mode H2 runs. About 1.4 MB of scratch is left.",
+ "verdicts": [
+  {
+   "proposal_id": "TN-1",
+   "verdict": "CONFIRMED",
+   "reproduced": "Rebuilt Ktc/Bad.lean (M1 set_option, M2 withOptions), Obf.lean (M2b string-built name) and a new M1only.lean with `lean -o` (EXIT 0). With the REAL command, `import PhysProof.Util.AssertPureKernel` and `assert_pure_kernel fromBad / fromBad2 / fromObf` on proofs of 1=2, 2=3 and 3=4 all pass: V/ktc/UseReal.out shows \"'fromBad' does not depend on any axioms\", EXIT_UseReal=0. Negative control `assert_pure_kernel silentSorry` fails (EXIT 1). `lean -t 0` gives the same result, EXIT 0 with 0 errors. leanchecker and leanchecker-paranoid reject all four bypass modules: EXIT 1, '(kernel) declaration type mismatch ... has type Nat but it is expected to have type False', about 5 s each. They accept the honest module, which has a custom axiom (EXIT 0). H2 on the mutant corpus finds 0 escape sites (kernel-pure 100%); its control (native_decide plus decide +native) finds 2. I also wrote a new mutant, M2d (V/ktc/src/Ktc/Obf2.lean: modifyScope plus addAndCompile, option name built from strings). It contains 0 of the tokens addDecl, withOptions, setBool, Options.set, modifyEnv, skipKernelTC, set_option, sorry or axiom, and it still passes the real assert_pure_kernel (USE_EXIT=0). leanchecker rejects it (LC_EXIT=1).",
+   "corrections": "The claim holds, and M2d shows a source-token defence cannot replace replay. One fixture trap: leanchecker spawns `lean` from PATH. Without the toolchain on PATH it exits 1 with 'no default toolchain configured', even for the honest module. A 'must reject' self-test that checks only the exit code therefore passes for the wrong reason. It has to match the '(kernel) declaration type mismatch' text and also require the honest fixture to exit 0.",
+   "residual_risks": "Envcheck still SIGSEGVs on RC2 until one of the two fixes lands. Replay skips unsafe and partial constants and trusts imported packages. Fixture oleans are tied to the toolchain version.",
+   "revised_strength": 5
+  },
+  {
+   "proposal_id": "TN-2",
+   "verdict": "WEAKENED",
+   "reproduced": "Re-ran the setOption linter probe with mutants M1\u2013M7 plus new M8\u2013M11 (V/linters/SL.lean, `lake env lean`, 5 s, EXIT 0). Command-level `set_option debug.skipKernelTC true in theorem` (M8) is not flagged. Tactic-level (M9, line 46) and term-level (M10, line 48) scoped `set_option debug.* in` ARE flagged. Unscoped `set_option warn.sorry false` (M11) is not flagged, and the sorry after it produces no warning. `set_option linter.unusedVariables false in` hides M6. Live-tree grep (comments not stripped): 0 hits for the kernel-weakening options (skipKernelTC, byAsSorry, proofAsSorry, terminalTacticsAsSorry, warn.sorry, warningAsError, addDeclWithoutChecking) in .lean/.toml/.sh/.py. But `set_option linter.unusedSectionVars false` appears UNSCOPED at PhysProof/Physics/Quantum/TsirelsonBound.lean:69. Other linters switched off in the tree: unusedDecidableInType (PermanentPosSemidef.lean:167, scoped), checkUnivs (2), unusedSimpArgs (5). Metaprogram entry points (comments stripped): liftCoreM 33 in 22 files, elab 32 in 22 files, #eval 42 in 5 files, run_cmd 1, run_elab 2.",
+   "corrections": "(1) The live tree is not clean against TN-2's own rule list: TsirelsonBound.lean:69 disables unusedSectionVars and would trip the gate on day one. (2) The probe says TN-2 cannot catch M2b, but M2b as written contains withOptions, o.setBool and addDecl, which the proposed token list does flag. The real gap is M2d (modifyScope plus addAndCompile), which TN-2's tokens miss entirely. Covering it means gating every metaprogram entry point (run_cmd, #eval, elab, liftCoreM). That allowlist starts at about 22\u201327 files, not empty. (3) Mathlib's setOption linter is not limited to unscoped options. It misses only the command-level `set_option ... in <command>` form, warn.sorry, and options set from code.",
+   "residual_risks": "Any token list can be evaded by a metaprogram. This is a tripwire for accidents, not a defence. TN-1 remains the guarantee.",
+   "revised_strength": 3
+  },
+  {
+   "proposal_id": "TN-3",
+   "verdict": "WEAKENED",
+   "reproduced": "Fresh V/trust/T.lean, core only, EXIT 1 (only the 2 expected unknown identifiers). `#print axioms` gives:\n- v_nd: [v_nd._native.native_decide.ax_1_1]\n- v_dn: [v_dn._native.decide.ax_1_1]\n- v_bv_sat: std3 + [v_bv_sat._native.bv_decide.ax_1_5]\n- v_bv_norm, v_grind: std3 only\n- v_omega: [propext, Quot.sound]\n- decide and decide +kernel: no axioms\n- a native axiom propagates to a downstream theorem\nLean.ofReduceBool and Lean.trustCompiler are unknown identifiers. Spoof: `axiom spoofT._native.native_decide.ax_1_1 : decide (2+2=5)=true` proves False; spoofFalse shows [propext, spoof].\n\nThe verbatim isGeneratedNativeAxiom returns false for decide +native and bv_decide and true for the spoof. bucket_axiom (genuine-closure-check.py, imported and called) maps the spoof, `PhysProof.X.y_native_decide_bridge`, `u2._native.decide...` and `u3._native.bv_decide...` all to native_decide. Source check: Lean/Meta/Native.lean nativeEqTrue adds a plain axiomDecl named by mkAuxDeclName and records no tag.\n\nRe-checker control V/native/Ctl.lean (33 s), with the probe's 6 cases plus my m4 (well-founded recursion, false), m5 (expensive to evaluate, false) and g4 (true): native axioms=9, kernelOk=3, reevalOk=1, shapeFail=2, refutedOrUnchecked=3. m5 gives REEVAL-REFUTES, so the re-evaluation branch can fail.\n\nOn PhysProof (heavy run, import PhysProof): 34 axioms with a `_native` component, all native_decide. The kernel pass over the ItFromBit closure (V/heavy/CombinedSmall.out) gives native=34, shapeOk=34, kernelOk=2 (exactly phase6_output_verified and phase6_on_scanResult_verified), kernelRefutes=0, kernelInconclusive=32. The pass took 188 s, not 72 s. Build-log linter.style.native = 34. H2 live = 37 (19+8+5+2 in ItFromBit; 3 are name literals in Util/AxiomCarriers.lean x2 and AxiomCooccurrence.lean x1). Source grep: 0 uses of decide +native or bv_decide (6 hits are bv_omega).",
+   "corrections": "(1) Part (a) alone does not catch a spoof with the right shape: name plus `@Eq Bool e true` with e closed accepts spoofT, whose content is false. Only part (b), refutation by kernel or re-evaluation, catches it. (2) Only AxiomCooccurrence:168 and AxiomCarriers:223 misfile genuine decide +native and bv_decide axioms. genuine-closure-check:82 and build-proof-atlas:1140 already match `._native.`, so for them only the spoof and substring problem applies. Both problems are latent: PhysProof has 0 decide +native or bv_decide uses today. (3) The kernel pass took 188 s here, not about 72 s. The cost of re-evaluating the 32 inconclusive axioms is still unmeasured.",
+   "residual_risks": "Re-evaluation trusts the same compiler. No @[implemented_by] or csimp sites remain (compiler-trust-scan live: sites []), so re-evaluation runs the real definitions. A kernel-inconclusive TRUE spoof can only be confirmed, never refuted.",
+   "revised_strength": 3
+  },
+  {
+   "proposal_id": "TN-4",
+   "verdict": "WEAKENED",
+   "reproduced": "Own harvester V/buildlog/h.py over W/.lake/build/lib/lean/PhysProof: 1060 traces, 1060 with a log; levels trace 1060, warning 12924, info 11388. linter.unusedVariables 135, unusedSectionVars 207, sorry 40, style.native 34, unreachableTactic 99, unusedFintypeInType 34, unusedDecidableInType 21, defProp 9, setOption 6 (all 'Unscoped option maxHeartbeats'). In scripts/, no reader of trace `log` fields: hits are only prune-stale-oleans, session-vitals and verify-kernels, for other purposes.\n\nThe linter claim was re-run on RC2: I extracted the 2026-10-26 matrix (62 files: 43 should_flag, 19 controls) into one file (V/uh/work/All.lean, `lake env lean`, 6 s). The linter flags 40 of 43 mutants (misses M11, M34, M18) and raises 0 false alarms on the 19 controls. M23 is caught only by unusedSectionVars ('automatically included section variable(s) unused'). M18_instance is now an elaboration ERROR on 4.36 ('instance has 1 argument that cannot be inferred').",
+   "corrections": "The counts reproduce. The '41 of 43 with 0 false alarms' figure is from the 10-26 study (it includes unusedSectionVars for M23). On RC2 the linter catches 40 of 43; the M18 shape is now rejected by the elaborator. The traces in W were written by a build of f3f5a99fc in /home/mischa/projects/PhysProof-scratch/rc2-public-verify-2026-10-31/PhysProof-check (paths are in the log's first trace line), so the proposed depHash freshness check is required. TsirelsonBound.lean:69 turns off unusedSectionVars for its whole file, which is a blind spot this harvester inherits.",
+   "residual_risks": "The linter sees syntactic references in info trees, not proof-term use. It misses M11 and M34. Messages are toolchain-worded.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "TN-5",
+   "verdict": "CONFIRMED",
+   "reproduced": "Heavy run V/heavy/Combined.lean (import PhysProof; V/heavy/Combined.out; EXIT 0; run 21:10:49\u219221:12:20).\n- Roots: 62,475.\n- The probe's bodyWalk vs collectAxioms: same=62,448, differ=27, 0 differences involving a non-standard axiom. Exact match to the probe.\n- An independent cycle-correct closure (dependency graph of 182,794 nodes and 9,497,391 edges; post-order fixpoint, 3 passes): differ=32, 0 non-standard differences, and never an axiom present in the table but absent from the closure.\n- BandClaim reports no axioms; BandClaim.mk reports std3. Reproduced.\n\nThe probe left the mechanism unexplained. CollectAxioms.lean caches per-module results at olean export (exportEntriesFnEx) in shared state with a cycle sentinel. The order comes from foldStage2, so an inductive whose constructor is visited first gets cached without its other constructors' axioms.\n\nPlanted reproduction (V/cyc), 40 copies:\n- `inductive I_k | a (h : badAx = badAx) | b`: in an importer, badAx is missing from I_k for 2/40, I_k.b for 33/40, useB_k for 2/40 and mentionI_k for 2/40. In the same file 0/40 are missing.\n- sorry variant, `J_k | a (s : S_k) | b` where `S_k.h : sorryDef = sorryDef`: sorryAx is missing from useJb_k for 6/40, mentionS_k for 2/40, S_k for 2/40, and from J15.rec.\n- On this corpus the probe's bodyWalk comparator reports 124 non-standard differences and my fixpoint 97. The comparator is therefore shown to fire on the real failure mode, not only on the module-view control.",
+   "corrections": "Stronger than the probe said: the stored tables CAN drop a project axiom or sorryAx in an importer while the same file reports it. PhysProof is unaffected today (0 non-standard differences by both methods). In every planted case the dropped axiom is reached only through Lean's over-approximating edge from an inductive to its constructors. I found no case where an axiom actually used by the proof term was dropped (argued, not proven). The gate should use the cycle-correct fixpoint comparator; the probe's memoised walk has its own order-dependent sentinel.",
+   "residual_risks": "Count consistency (sorry-transitive and genuine) can differ between same-file `#print axioms` and the census in PhysProof.lean. The cost is about 7.5 GB and 90\u2013160 s.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "TN-6",
+   "verdict": "WEAKENED",
+   "reproduced": "Own scratch project (V/beam). At a tactic position, run-at reports success=true with no messages for sorry, admit, `exact sorryAx _ false`, `first | (exfalso; omega) | sorry`, and on `(1:Nat)=2` for `first | decide | sorry`. decide and omega correctly report success=false. New check: an ill-typed `run_tac ... assign (mkConst Nat.zero)` gives success=true at a tactic position, while the same text compiled as a file gives '(kernel) declaration type mismatch'. So tactic-position run-at is NOT kernel-checked.\n\nAt a command position, run-at accepts exactly one command ('runAtSupportsOneCommandOnly'). run-at-handle with a whole theorem IS kernel-checked: the ill-typed theorem returns success=false with '(kernel) declaration type mismatch', and sorry produces 'declaration uses `sorry`'. run-with on the returned next_handle with `#print axioms cand` reports [sorryAx] for sorry candidates and [propext, Quot.sound] for an omega proof.\n\nOn W HonestGaps.lean: todo lists 3 sorry items (6.5 s); header-linter diagnostics are present (lakefile options applied); run-at about 0.2 s; rfl witness succeeds while \u27e80, rfl\u27e9 and `exfalso; simp` fail; `find W -newer marker` is empty. lean-beam-mcp lists 24 tools.",
+   "corrections": "The probe's evidence that '#print axioms at a command position exposes the sorry' was confounded: the file's own probeThm was itself `sorry`, so the print reflected the file, not the probe. The proposed design (run-at, then #print axioms) does not work. The working design is run-at-handle with a whole `theorem cand ... := by <tactic>` at a command position, which is kernel-checked, followed by run-with `#print axioms cand`. The probe's open question is now answered: tactic-position run-at does not kernel-check.",
+   "residual_risks": "A wrapper that uses the tactic-position success flag would certify sorry and ill-typed proofs. Daemon lifetime and save/close-save writes on a shared tree remain risks.",
+   "revised_strength": 3
+  },
+  {
+   "proposal_id": "TN-7",
+   "verdict": "CONFIRMED",
+   "reproduced": "Rebuilt Mod/{A,APlain,B,BPlain,E} (all EXIT 0); module builds emit .olean, .olean.private, .olean.server, .ir and .ir.sig. Four importer setups (V/mod/*.out): downstream2, thmPrivAx and thmViaHelper report the private axiom in all four. The kind is thm in the plain, non-module and `import all` setups and axiom in a module importer; collectAxioms gives [_private.Mod.A.0.privAx]. The name prints as privAx\u271d (plain / non-module), _private.Mod.A.0.privAx (module) and privAx (import all). leanchecker: Mod.A EXIT 0, Mod.B EXIT 0, Mod.E EXIT 1 (type mismatch). PhysProof: 0 of 1060 files have a module header after stripping comments; setup.json has isModule false; all 8,666 Mathlib files are modules.",
+   "corrections": "`ci.value?` (default arguments) is false for theorems in every setup, so hasValue=false is uninformative. The real signal is kind=axiom in module importers.",
+   "residual_risks": "No detection value until module headers are adopted.",
+   "revised_strength": 2
+  },
+  {
+   "proposal_id": "TN-8",
+   "verdict": "CONFIRMED",
+   "reproduced": "V/tn8/K.lean imports GapCorrectnessStructureScanChecks (6 GB cap, 10 s total, EXIT 0). `theorem k1 : phase6_output_check = true := by decide +kernel` and `theorem k2 : phase6_on_scanResult_check = true := by decide +kernel` both succeed under maxHeartbeats 500000; `#print axioms` gives [propext, Classical.choice, Quot.sound]. The originals carry `..._native.native_decide.ax_1_1`. The heavy-job kernel pass independently gives kernelOk for exactly these 2 of 34.",
+   "corrections": "This was tested downstream, not in place. The two docstrings (GapCorrectnessStructureNative.lean:960 onward, ScanChecks.lean:1000 onward) already say 'this is a kernel-checked computation' while the proofs use native_decide. TN-8 would make those docstrings true; without it they overstate.",
+   "residual_risks": "The public compiler-trust tally drops from 34 to 32. Dependents need a rebuild.",
+   "revised_strength": 3
+  }
+ ],
+ "fact_checks": [
+  {
+   "claim": "A kernel-bypassed False theorem (skipKernelTC by set_option, set in a metaprogram, or with a string-built name) shows no axioms and a downstream 1=2 passes assert_pure_kernel",
+   "holds": true,
+   "note": "Re-checked with the real PhysProof.Util.AssertPureKernel and a negative control; `lean -t 0` also passes."
+  },
+  {
+   "claim": "leanchecker and leanchecker-paranoid reject the bypass and accept an honest module with a custom axiom",
+   "holds": true,
+   "note": "Only when the toolchain lean is on PATH; otherwise both fixtures exit 1 for an environment reason."
+  },
+  {
+   "claim": "Mathlib linter.style.setOption flags only the unscoped form",
+   "holds": false,
+   "note": "It also flags term-level and tactic-level `set_option debug.* in`. It misses the command-level `... in <command>` form, warn.sorry, and options set from code."
+  },
+  {
+   "claim": "PhysProof sets none of the kernel-weakening options",
+   "holds": true,
+   "note": "0 hits in .lean/.toml/.sh/.py/Makefile outside .lake. But the live tree is not empty under TN-2's linter-off rule: TsirelsonBound.lean:69 has unscoped unusedSectionVars false."
+  },
+  {
+   "claim": "TN-2 cannot catch the string-built-name bypass (M2b)",
+   "holds": false,
+   "note": "M2b uses withOptions, setBool and addDecl, all on TN-2's token list. My M2d (modifyScope plus addAndCompile) evades every listed token."
+  },
+  {
+   "claim": "In 4.36, native axioms are per use and named <decl>._native.<tactic>.ax_N_M with no other tag; ofReduceBool and trustCompiler are gone",
+   "holds": true,
+   "note": "T.lean output plus the Lean/Meta/Native.lean source."
+  },
+  {
+   "claim": "PhysProof has 34 native axioms, all pass the shape check, 2 are kernel-checkable",
+   "holds": true,
+   "note": "Environment count over all 62,475 roots: 34 with a `_native` component. Kernel pass: 34/34 shape, 2 OK, 32 inconclusive, 0 refuted (188 s)."
+  },
+  {
+   "claim": "Re-checker controls: 3/3 genuine verified, 3/3 spoofs caught",
+   "holds": true,
+   "note": "Extended to 4/4 genuine and 5/5 spoofs. The REEVAL-REFUTES path is now exercised (m5); the probe's controls never exercised it."
+  },
+  {
+   "claim": "collectAxioms and body walk agree on non-standard axioms across all 62,475 PhysProof constants (27 differences)",
+   "holds": true,
+   "note": "Exact reproduction. A cycle-correct fixpoint gives 32 differences, also 0 non-standard."
+  },
+  {
+   "claim": "The collectAxioms inductive inconsistency has no known mechanism and did not reproduce in minimal cases",
+   "holds": false,
+   "note": "Mechanism: cycle sentinel in export-time shared-state collection, with an order from foldStage2. It reproduces with 40 copies, dropping badAx or sorryAx from 2\u20136 of 40 theorems in an importer."
+  },
+  {
+   "claim": "Lake traces hold 12,924 warnings incl. 135 unusedVariables, 207 unusedSectionVars, 40 sorry, 34 style.native, 99 unreachableTactic, 34 unusedFintypeInType, 21 unusedDecidableInType, 9 defProp, 6 setOption",
+   "holds": true,
+   "note": "Exact, with an independent harvester. The traces come from the f3f5a99fc build in PhysProof-scratch/rc2-public-verify-2026-10-31."
+  },
+  {
+   "claim": "The Lean unusedVariables linter catches 41/43 of the 10-26 mutants with 0 false alarms on 19 controls",
+   "holds": false,
+   "note": "On RC2: 40 of 43 (counting unusedSectionVars for M23), 0 of 19 false alarms. M18 is now an elaboration error, so the 41 is a 4.30-era number."
+  },
+  {
+   "claim": "lean-beam run-at returns success with no message for sorry-closed probes",
+   "holds": true,
+   "note": "Reproduced, and extended: a tactic-position run-at also accepts an ill-typed proof (no kernel check)."
+  },
+  {
+   "claim": "A follow-up #print axioms at a command position exposes a probe's sorry",
+   "holds": false,
+   "note": "Confounded: it reports the file's declaration. A command run-at takes one command only. The working route is run-at-handle with a whole theorem, then run-with #print axioms."
+  },
+  {
+   "claim": "lean-beam does not write to the worktree; 24 MCP tools",
+   "holds": true,
+   "note": "find -newer is empty after update/todo/run-at on HonestGaps; tools/list returns 24."
+  },
+  {
+   "claim": "Module system is not an axiom blind spot; module importers see imported theorems as axiomInfo",
+   "holds": true,
+   "note": "4/4 setups report the private axiom; kind=axiom only in a module importer."
+  },
+  {
+   "claim": "bv_decide closed by normalization adds no native axiom but H2 counts it",
+   "holds": true,
+   "note": "v_bv_norm: std3 only; H2 on that file reports escape_sites 1 {'bv_decide': 1}."
+  },
+  {
+   "claim": "phase6_output_verified and phase6_on_scanResult_verified can use decide +kernel",
+   "holds": true,
+   "note": "Both succeed in a downstream file in 10 s, axioms std3."
+  },
+  {
+   "claim": "KNOWN STATE: 188 axiom declarations",
+   "holds": false,
+   "note": "Side check: the environment has 137 axiom constants in PhysProof modules (34 native + 103 hand-written). A comment-stripped grep finds 106. The 188 raw-grep figure counts docstring prose lines (e.g. CompactSimple.lean:812 'axiom asserts no more than ...')."
+  }
+ ],
+ "new_findings": [
+  "Stored axiom tables can drop non-standard axioms (Lean 4.36): in an importer, collectAxioms can omit a project axiom or sorryAx that the same-file query reports. Cause: cycle-sentinel caching at olean export, in foldStage2 order. 40-copy reproduction: sorryAx missing from 6/40 `theorem useJb_k : J_k := J_k.b` and 2/40 `mentionS_k : S_k \u2192 True`; also missing from J15.rec. Every case goes through the inductive-to-constructor edge, and I found no proof-term-used axiom dropped. PhysProof today: 0 non-standard differences. Files: V/cyc/{Cyc/M.lean,Cyc/MS.lean,CheckCyc.lean,CheckCycS.lean,CrossCyc.out}.",
+  "lean-beam: tactic-position run-at is not kernel-checked. An ill-typed `run_tac` assignment returns success=true; run-at-handle on a whole theorem returns '(kernel) declaration type mismatch'. Agent probes must be whole-theorem commands checked with run-with `#print axioms` (V/beam/run3.out, run4.out).",
+  "M2d kernel bypass (V/ktc/src/Ktc/Obf2.lean): modifyScope plus addAndCompile with a string-built option name contains none of the tokens TN-2 proposes. It passes the real assert_pure_kernel; leanchecker rejects it. Gating metaprogram entry points would touch about 22\u201327 files (liftCoreM in 22, elab in 22, #eval in 5).",
+  "Envcheck self-test trap: without the toolchain on PATH, leanchecker exits 1 ('no default toolchain configured') on honest modules too. A reject fixture must match the kernel message, not the exit code.",
+  "Live tree disables a linter the honesty checks rely on: unscoped `set_option linter.unusedSectionVars false` at PhysProof/Physics/Quantum/TsirelsonBound.lean:69, plus a scoped unusedDecidableInType false at PermanentPosSemidef.lean:167.",
+  "compiler-trust-scan counts only the `native_decide` spelling: 1 of 2 on a control with decide +native (documented in its header). H2 counts both, plus bv_decide closed by normalization, which adds no axiom.",
+  "The two KERNEL-OK native_decide theorems have docstrings that call them 'a kernel-checked computation'; the docstrings overstate until TN-8 lands.",
+  "Environment census: 137 axiom constants in PhysProof modules (34 native, 103 hand-written) against the raw-grep '188 axiom declarations', which counts prose lines."
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "lens": "REPRODUCE (adversarial verifier for pins-and-search). All re-runs are under V=/tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/pins-and-search-verify-reproduce. Lean jobs went through heavy.sh, peak RSS 6.2-6.8 GB, each 4-95 s. The worktree is unchanged; .kernel-trust-report.json was already modified before I started. Summary: almost every number reproduces exactly, including both cross-toolchain sweeps, which came out byte-identical. The weaknesses are in what the evidence means. (1) A new instance-only mutant, M6, empties validation_omnibus and still passes PS-1's instance-erased shallow pin. (2) A plain source restatement pin (`example : <statement> := @thm`), which the probe never tried, catches all 7 mutants including M6 and stayed stable across the toolchain bump. (3) All four real-code hits from PS-3's sweep were already known and recorded in the repo. (4) PS-4 duplicates an existing 2026-10-26 proposal that has stronger evidence.",
+ "verdicts": [
+  {
+   "proposal_id": "PS-1",
+   "verdict": "WEAKENED",
+   "reproduced": "(a) In `cd W && heavy.sh python3 P/run.py V/mut_new.out -- lake env lean V/mut_new.lean`, the #statement_ihash lines re-derive the probe's literals exactly on the real theorems: 5b894438c9c95c3/7055eefa37b09803, 24fbd57a86a49372/cc37cdd7d1d92f2c, 73e1ad1b0996939/ce8e89939764caa. (b) Re-running the probe's ipins_mutant.lean (exit 1) gives the same 5 errors with the same hashes at lines 279-283 (M1, M2, M3b, M4, M5) and no errors at control lines 276-278. The #guard_msgs version (pins_guard.lean: exit 0, 0 bytes output; pins_mutant.lean --json, then summarize_pins.py) is identical to pins_mutant3.summary, including the default-pp pin passing M3b. (c) Cross-toolchain: the re-run sweeps under RC2 and v4.30-rc1 (old oleans in main/.lake/build.v430-2026-10-31) are byte-identical (cmp) to the probe's TSVs. compare_sweeps.py reproduces the joint table: 274/173/13/8/4/1 over 473 theorems. Instance-erased hash stable 461/473, default pp 456, raw 274, pp.explicit 275. On the 3 headline theorems, v4.30 ipins_pass and pins_pass re-runs give identical instance-erased shallow hashes 3/3, raw shallow 2/3 (lattice differs: f72164f159164daa vs f3282a4dac645898), default pp 3/3 and pp.explicit 2/3. (d) NEW mutant M6: validation_omnibus restated with the instance argument replaced by `trivInst` (theoreticalBound := Set.univ), so every measurement is consistent. #print axioms gives [propext, Classical.choice, Quot.sound]. The instance-erased shallow hash is 73e1ad1b0996939, identical to the real theorem, and the shallow-only pin (mut_new.lean line 230) PASSES. Default #check prints the same text as the original. Only the deep pin (line 231: 86b7eb0adefedb95 \u2260 ce8e89939764caa) and the raw hash (5b93265b0973b462 vs ffb8a122105f9ad2) catch it. NEW M7 (unsatisfiable `[Fact (1=2)]` instance binder) is caught (d47f632d54e1aefc \u2260 24fbd57a86a49372). (e) NEW restatement pins (V/restate.lean: `example : <verbatim statement> := @thm`, 14 pins, no meta code). All 7 mutants (M1, M2, M3b, M4, M5, M6, M7) fail with 'Type mismatch' at lines 184, 229, 244, 259, 274, 283 and 286. All 7 controls pass (3 real theorems, 3 PinCtrl copies, 1 extra control). Run: 5.7 s, 6.78 GB. Under v4.30-rc1 the 3 headline restatement pins pass (V/v430/restate_ctrl.lean, exit 0). I also restated proj_subset, proj_subset_zero and norm_proj_mono, all of whose instance-erased hashes churned across the bump. Those pins pass under both RC2 and v4.30 (V/restate_churn.lean), and a planted \u2264\u2192\u2265 mutant fails in both (line 23).",
+   "corrections": "The mechanism works: it is deterministic, catches the probe's 5 mutants and passes its 3 controls. Five corrections. (1) The instance-erased shallow hash is blind to an instance-only swap that removes ALL content of validation_omnibus. TestablePrediction.isConsistent takes the data-carrying class as an [inst] argument, which the hash erases. The probe listed instance-only changes as a known blind spot but still proposed the omnibus theorems as shallow-pin candidates; for any typeclass-carried statement only the deep pin catches this. (2) A design the probe did not consider dominates the hash pin for this job: a source restatement pin, `example <binders> : <statement> := @thm`. It caught 7/7 mutants including M6 and was stable across 4.30-rc1\u21924.36-rc2 on 6/6 tested theorems, including 3 where the instance-erased hash churned. It needs no new Lean meta code (about 3-15 lines per pin), and an update shows up as a reviewable text diff rather than a hex literal. It shares the hash pin's limit: edits to definitions the statement mentions (M3a) pass. (3) The 2.5% churn figure comes from one 473-theorem sample in the import closure of DigitalPhysicsBootstrap, with churn concentrated in PVM/UnboundedOperator modules. It is not a library-wide rate. (4) Instance-erased and default-pp are both stable for 448/473 theorems, not 447. (5) A grep count finds 84 theorem/lemma declarations with `_unconditional` in the name (77 ending exactly in `_unconditional`), not 82.",
+   "revised_strength": 4,
+   "residual_risks": "No single pin form catches definition edits. Restatement pins rely on defeq, which can be slow on large statements; the 3 headline pins together cost far less than 1 s on top of the import. The pin file must use fully qualified names and the right opens/variables. A pin update by the same author is still only as good as its review."
+  },
+  {
+   "proposal_id": "PS-2",
+   "verdict": "CONFIRMED",
+   "reproduced": "`diff P/iomni_ctrl.lean P/iomni_mut.lean` shows one changed line (315: the AwarenessA2Test entry replaced by AwarenessA1Test). Both copies were re-run: ctrl exit=0 with empty output, so validationRegistry_length = 249, 7 assert_pure_kernel and 4 assert_no_sorry all pass. The mutant exits 1 with exactly 1 error: 'deep f98e40321dd84494 \u2260 pinned ce8e89939764caa'. The deep pin also catches my new M6 instance-swap mutant, which every shallow form misses. Under v4.30, the instance-erased deep hashes are 7055eefa37b09803 (same), d32a58e5cdb462fd vs cc37cdd7d1d92f2c (differs) and 76d3973e89919725 vs ce8e89939764caa (differs), so 1/3 stable as claimed. compare_deep.py on the saved TSVs reproduces the churn: omnibus 5/1645 (Measurement.consistentWith plus 4 *_consistent theorems, all with identical source); lattice 34/173 (25 _proof_N, 1 match_1, 6 defs, 2 ctors). Cost: 171-467 ms per theorem.",
+   "corrections": "No numeric corrections. The deep pin is also the only tested pin form that catches M6. The current prototype's closure INCLUDES `_proof_N` auxiliary theorems; excluding them leaves 9/148 churn for lattice. Even the omnibus deep pin breaks on a toolchain bump, because Measurement.consistentWith, which all 249 entries go through, changed elaborated value with identical source.",
+   "revised_strength": 3,
+   "residual_risks": "Every legitimate registry addition and every bump re-pins it, so it is only useful as a reviewed churn report, as the probe proposes. It does not judge whether a change is legitimate."
+  },
+  {
+   "proposal_id": "PS-3",
+   "verdict": "WEAKENED",
+   "reproduced": "(a) The re-run planted matrix (planted_light.lean --json, exit 0, 8.1 s) matches the probe's saved table except where randomness or later fixes explain it: plausible found a different Bool counterexample (b:=true c:=false), and decide's maxRecDepth now shows as TIMEOUT because the .lean was edited after the saved run. Vacuity is 5/6 generic and 6/6 only with the hand-written `unfold Planted.Admissible`. plausible: 4/5 counterexamples, missing \u211d. 0 vacuity or refutation flags on the 6 controls. circ.lean: '6 Prop theorems checked, 3 circular' and '46 Prop theorems checked, 0 circular'. (b) The light_sample.lean re-run (33.2 s, 3.72 GB) produces 384 messages, identical to the original after removing timings. (c) Fresh kernel probe V/realhits.lean using real `theorem` declarations: `theorem verify_latticeGap_as_stated.{u} : type_of% @PhysProof.latticeGapSurvivesContinuumLimit_unconditional.{u} := fun _ _ _ _ => \u27e81, one_pos, fun _ => 1, fun _ _ => le_rfl, fun _ _ => one_pos\u27e9` has axioms [propext, Classical.choice, Quot.sound]. `intros; grind` FAILS on it, matching the probe. `type_of% @PhysProof.lattice_massGap_uniform := by intros; grind` succeeds with standard axioms. #print shows lattice_massGap_uniform's proof term is `Exists.intro \u0394\u2080 \u27e8h\u0394\u2080, hbound\u27e9`. (d) In the split tables, exact? SELF-CITEs in 11/12 targets.",
+   "corrections": "(1) None of the four real-code hits is new; all were already recorded in the repo. latticeGapSurvivesContinuumLimit_unconditional is tagged statement-bug in .sorry-db ('rung-1 conclusion is equivalent to (\u2203 x : \u211d, 0 < x)', a refused constant-witness escape), and the kernel theorems targetConclusion_iff_exists_pos / targetConclusion_holds in PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean already prove this. lattice_massGap_uniform's hbound is proved unsatisfiable by lattice_massGap_uniform_hbound_unsatisfiable, and the 2026-10-26 study already flags it as conditional form. self_verification_chain_conclusion_degenerate exists. spectral_gap_halting_reduction already has proof_kind 'specified'. So the sweep found 0 new defects in about 69 real targets. That is good recall on known defects, not discovery. (2) latticeGap was closed only by `wsearch`, a macro that tries exactly the witnesses 1 and `fun _ => 1`. (3) 'Unfolding project definitions found in the hypotheses' was not implemented generically; P2d's 6/6 used a hand-written def name. (4) The harness's 'PROVED kernel-ok' label is unsound when the kernel rejects a term. For ComputableReal.add/mul it printed 'PROVED kernel-ok' with the aux declaration itself in its axiom list, so the aux was added despite the kernel error. The probe disclosed this, but the proposed tool must check that the aux is a thmInfo and is not in its own axiom list. (5) The probe says .sorry-db mislabels ComputableReal.add/mul as theorems. That is false: .sorry-db records kind 'def'. The probe's sample selection included non-Prop defs. (6) The conditional-form and vacuity parts overlap the 2026-10-26 proposal 'Make the kernel the instrument' (a vacuous-closure proof-term walk over 35,757 constants in 3.5 min, plus a conditional-form check: is the proof a constructor of bound variables?). That check would catch lattice_massGap_uniform more cheaply and with less noise than 'grind closes it', which also fired on 3/6 true controls.",
+   "revised_strength": 3,
+   "residual_risks": "Statement-level vacuity (unsatisfiable hypotheses even when the proof does not go through False) and finite counterexample search are what PS-3 adds beyond the 2026-10-26 proof-term checks. Neither has found a new real defect yet. plausible cannot test \u211d or structure statements."
+  },
+  {
+   "proposal_id": "PS-4",
+   "verdict": "WEAKENED",
+   "reproduced": "V/linter/unused.lean re-run: exit 0, 3.8 s, 6.52 GB. #kernel_unused flags 11/12 (all except L7 `have := h`) and 0/3 controls. linter.unusedVariables gives exactly 8 warnings ('not explicitly referenced'): L1-L6, L11, L12. It is silent on L7, L8 (instance), L9 (`_h`) and L10 (sorry). In L4, both tools flag only h2, not the equally unneeded h. `grep -rhoE '\\(_h\u2026 :' PhysProof | wc -l` gives 201, in 63 files, as claimed. RIGOR-DETECTORS.md at 0aadbf5a8 (submitted, not an ancestor of HEAD: `git merge-base --is-ancestor` fails) and result.json from the 2026-10-26 study were read.",
+   "corrections": "(1) The linter caught 8/12, not 9/12; the probe's own list of 4 misses implies 8. (2) The kernel's 11/12 counts L10, a sorry body, where every hypothesis is trivially unused, so it is 10/11 on non-sorry shapes. (3) This is not a new proposal. The 2026-10-26 study already built and measured a 55-line hasLooseBVar telescope check: 41/43 planted shapes, 0/19 false alarms, 13 s over 29,912 declarations. Its live-tree Expr-level census found 427 of 454 low-confidence regex findings were wrong. That is far stronger evidence than this probe's 15 synthetic theorems. On that matrix, Lean's own linter also caught 41/43, so the probe's 8/12 reflects a mutant set weighted toward the linter's blind spots (`_h`, instance, `have`, sorry). PS-4 should be folded into the existing proposal, not filed separately.",
+   "revised_strength": 2,
+   "residual_risks": "Underscore-named binders are deliberately unused by convention, so flagging all 201 needs an allowlist or a capstone-only scope. Hypotheses that tactics consumed without needing them (omega/grind) stay invisible to both tools."
+  },
+  {
+   "proposal_id": "PS-5",
+   "verdict": "CONFIRMED",
+   "reproduced": "`cd V && python3 -I V/drift_mutants.py W V` (a copy that writes only to V) gives: M1 and M2 GATE FAIL (exists_weakened high); M4, M5 and M3b produce no findings, GATE PASS; M3a's registry hash is unchanged, GATE PASS. The registry hash changed for 5/6 mutants. .signature-registry holds 29,350 entries, 19,929 of them theorems. scripts/signature-registry.py overwrites the baseline only when the gate passes, so medium/low drift is absorbed into the baseline. NEW noise measurement (V/sig_noise.py: extract_signatures on W/PhysProof compared with the 2026-10-25T19:10 baseline, a window of 74 commits that includes the RC2 bump): 27 hash changes, 15 of them on theorems/lemmas, 0 on done-counted theorems. Of 805 done decl_names, 697 match a registry name. detect_drift reports 7 medium findings.",
+   "corrections": "The probe left review noise unmeasured. In this window the proposed trigger would have fired 0 times, though that is one short window. Coverage gap: 108 of 805 done decl_names do not match a registry name, so a done-set trigger keyed on names covers about 87% unless name matching is fixed. The check is still text-based: it misses definition edits (M3a) but would catch M6, since the source text changes.",
+   "revised_strength": 2,
+   "residual_risks": "Overlaps PS-1. A restatement pin covers the same mutants semantically. Reformat-only edits would trigger it."
+  }
+ ],
+ "fact_checks": [
+  {
+   "claim": "assert_* commands check axioms/sorry/shape only; no build-gated command pins a statement",
+   "holds": true,
+   "note": "Correct about commands. Missed precedent: PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean has 10 `type_of% @horizontalLift_unique \u2194 UniqSchema` kernel theorems, and LatticeLimitStatementAudit.lean is a statement-level kernel audit. These are build-checked statement relations, not pins of the theorem itself. Only 1 #guard_msgs use exists in PhysProof, and it is not a #check."
+  },
+  {
+   "claim": "Pins pass on real modules; closures 46/173/1645; 12-925 ms",
+   "holds": true,
+   "note": "pins_guard.lean re-run: exit 0, 0 bytes output. Literals re-derived identically. 24-434 ms per theorem on my run."
+  },
+  {
+   "claim": "Mutants: hash 3/3, pp.explicit 3/3, default pp 2/3 (misses M3b)",
+   "holds": true,
+   "note": "pins_mutant.lean re-run; summary identical to pins_mutant3.summary."
+  },
+  {
+   "claim": "Registry swap is caught only by the deep pin; in-file guards pass",
+   "holds": true,
+   "note": "iomni_ctrl exit 0, empty output; iomni_mut exactly 1 error (deep f98e40321dd84494). The two files differ in one line."
+  },
+  {
+   "claim": "signature-registry drift gate blocks 2/6",
+   "holds": true,
+   "note": "Reproduced exactly; registry hash changed for 5/6."
+  },
+  {
+   "claim": "Cross-toolchain: default pp 3/3, pp.explicit 2/3, raw shallow 2/3, raw deep 0/3, instance-erased shallow 3/3, instance-erased deep 1/3",
+   "holds": true,
+   "note": "Re-ran pins_pass and ipins_pass under v4.30-rc1 and RC2; all six figures reproduce."
+  },
+  {
+   "claim": "473-theorem sample: raw 274, pp.explicit 275, default pp 456, instance-erased 461, both 447",
+   "holds": false,
+   "note": "Sweep TSVs reproduce byte-identically under both toolchains, and every count reproduces except 'both stable': 448 (274+173+1), not 447. The sample is one import closure, not the library."
+  },
+  {
+   "claim": "Instance-erased pins: 5/5 mutants fail, 3/3 controls pass",
+   "holds": true,
+   "note": "Reproduced. A new instance-only mutant (M6) that empties validation_omnibus PASSES the shallow pin; only the deep pin or raw hash catches it."
+  },
+  {
+   "claim": "plausible (129d1ba9) and grind available on RC2",
+   "holds": true,
+   "note": "lake-manifest: plausible 129d1ba9a1 main, mathlib 9d581dfff2. The planted re-run used both successfully."
+  },
+  {
+   "claim": "Planted matrix: vacuity 5/6 (6/6 with unfold), circular 3/3, false finite 4/5, controls 0",
+   "holds": true,
+   "note": "Reproduced. The unfold step names the planted definition by hand; it is not generic."
+  },
+  {
+   "claim": "latticeGapSurvivesContinuumLimit_unconditional provable as stated with standard axioms",
+   "holds": true,
+   "note": "Fresh type_of% kernel theorem; axioms [propext, Classical.choice, Quot.sound]. Already known: tagged statement-bug in .sorry-db, and targetConclusion_holds in LatticeLimitStatementAudit.lean proves it."
+  },
+  {
+   "claim": "lattice_massGap_uniform closed by grind (conditional form)",
+   "holds": true,
+   "note": "Fresh kernel theorem; proof term is `Exists.intro \u0394\u2080 \u27e8h\u0394\u2080, hbound\u27e9`. Already known (lattice_massGap_uniform_hbound_unsatisfiable; 2026-10-26 study)."
+  },
+  {
+   "claim": "exact? self-cited the target in 11 of 12 targets",
+   "holds": true,
+   "note": "Counted from the split tables; the 12th (self_verification_chain) closed through the existing degenerate lemma."
+  },
+  {
+   "claim": "Light false-alarm sample: 0/30 vacuity, 0/46 circularity, 2 shallow closures",
+   "holds": true,
+   "note": "Re-run gives 384 identical messages after removing timings."
+  },
+  {
+   "claim": "Every PROVED result was re-checked by addDecl (kernel-ok)",
+   "holds": false,
+   "note": "For ComputableReal.add/mul the harness printed 'PROVED kernel-ok' with the aux constant itself in the axiom list: the kernel rejected the term but the aux was added anyway. The probe disclosed this; the real-code hits are genuinely kernel-accepted (my fresh theorem probe)."
+  },
+  {
+   "claim": "ComputableReal.add/mul are recorded as kind 'theorem' in .sorry-db",
+   "holds": false,
+   "note": ".sorry-db records kind 'def' (name 'def ComputableReal.add', status done, proof_kind genuine). The mislabel was in the probe's sample selection."
+  },
+  {
+   "claim": "All 8 open sorries are tagged likely-bug",
+   "holds": false,
+   "note": "7/8. uniform_area_law_unconditional has no tags. stats ready=8 while every status is 'open' is confirmed."
+  },
+  {
+   "claim": "linter.unusedVariables flags 9/12 planted theorems",
+   "holds": false,
+   "note": "8/12 (L1-L6, L11, L12). Kernel check 11/12 reproduced, one of which is the sorry body."
+  },
+  {
+   "claim": "201 `(_h\u2026 :` binders in 63 files",
+   "holds": true,
+   "note": "Reproduced exactly."
+  },
+  {
+   "claim": "82 *_unconditional theorems",
+   "holds": false,
+   "note": "grep finds 84 theorem/lemma names containing _unconditional, 77 ending exactly in it."
+  },
+  {
+   "claim": ".signature-registry 29,350 entries, 19,929 theorems; baseline overwritten unless critical/high",
+   "holds": true,
+   "note": "Counted; main() writes REGISTRY_FILE only when gate_fail is false."
+  },
+  {
+   "claim": "lakefile sets pp.unicode.fun = true",
+   "holds": true,
+   "note": "lakefile.toml line 7."
+  },
+  {
+   "claim": "Deep churn: omnibus 5/1645, lattice 34/173 (25 _proof_N)",
+   "holds": true,
+   "note": "compare_deep.py re-run on the saved TSVs; the deep-hash inequality was re-observed under both toolchains."
+  }
+ ],
+ "new_findings": [
+  "M6, an instance-only weakening: validation_omnibus restated as `\u2200 v \u2208 validationRegistry, @TestablePrediction.isConsistent v.Experiment (trivInst v.Experiment)`, where trivInst has theoreticalBound := Set.univ. It kernel-checks with standard axioms only. It passes the instance-erased shallow pin (hash 73e1ad1b0996939, same as the real theorem), and its default #check text is identical to the original's. The deep pin and the raw hash catch it. File: V/mut_new.lean, output V/mut_new.out.",
+  "Source restatement pins (`example <binders> : <verbatim statement> := @thm ...`) caught 7/7 mutants (M1, M2, M3b, M4, M5, M6, M7) and passed 7/7 controls on RC2 in 5.7 s total, including import. Under v4.30-rc1 they passed for the 3 headline theorems and for 3 PVM theorems whose instance-erased hash churned across the bump. A planted \u2264\u2192\u2265 mutant failed under both toolchains. Files: V/restate.lean, V/restate_churn.lean, V/v430/restate_ctrl.lean, V/v430/restate_churn.lean. No new meta code is needed.",
+  "All four real-code hits of the PS-3 sweep were already recorded in the repo, three of them with kernel theorems (LatticeLimitStatementAudit.targetConclusion_holds, lattice_massGap_uniform_hbound_unsatisfiable, self_verification_chain_conclusion_degenerate) and one as proof_kind 'specified'. New-defect yield of the sweep: 0.",
+  "PS-4 duplicates the 2026-10-26 'Make the kernel the instrument' proposal (RIGOR-DETECTORS.md at 0aadbf5a8, not yet on main), which has stronger evidence: 41/43 shapes, 0/19 false alarms, 13 s over 29,912 declarations, and a live-tree census.",
+  "PS-5 noise: since the 2026-10-25 signature baseline (74 commits, RC2 bump included), 15 theorem/lemma signature hashes changed, 0 of them done-counted; 697 of 805 done decl_names match registry names.",
+  "The deep-closure prototype includes auto-generated `_proof_N` theorems, which make up 25 of lattice's 34 churned constants. The omnibus deep pin breaks across the bump because Measurement.consistentWith, which every registry entry depends on, changed elaborated value with identical source."
+ ]
+}

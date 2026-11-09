@@ -1,0 +1,140 @@
+{
+ "lens": "HONESTY VALUE AND POLICY (adversarial verifier, probe dimension \"replay\"). Artifacts are in /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/replay-verify-value (244 KB, SHA256SUMS inside). Context the probe missed: origin/main has moved from 8662eb646 to 6e341a143, though envcheck code there is unchanged. Gemini's branch went past e1888449d to 474eab92a and b5e8f4e23. The shared registry holds SUBMITTED claims on scripts/envcheck.sh, scripts/EnvcheckCoverage.lean, tests/lean436-envcheck-regression.py and tests/envcheck-wrapper-regression.sh (Gemini tasks gemini-envcheck-portfolio-and-scheduler-2026-10-31 and gemini-rc2-gates-and-envcheck-2026-10-31, head b5e8f4e23). Codex's honesty-evidence-2026-10-31 (3948091ab) holds a claim on tests/compiled-honesty.",
+ "verdicts": [
+  {
+   "proposal_id": "replay-1",
+   "verdict": "WEAKENED",
+   "reproduced": "Read the record on origin/main: `git show origin/main:META/claude-envcheck-rc2-2026-10-31/README.md`. Section 'Proposed fix' already specifies per-module processes with ENVCHECK_JOBS default 3, an exact census, module-named failures, a timeout raise and a canary. Harness and receipt in the same directory: per-module-replay.sh.txt, receipt.json (1,061 modules, 1,062 s). `git show 474eab92a -- scripts/envcheck.sh` shows ENVCHECK_TIMEOUT 900->1800, ENVCHECK_WORKERS bounded 1..64, and receipt fields \"workers\": workers and \"timeout_seconds\". `python3 scripts/coordination.py status` shows scripts/envcheck.sh and scripts/EnvcheckCoverage.lean in Gemini's submitted claims at b5e8f4e23. Linux default in envcheck.sh is ENVCHECK_WORKERS=2. `uptime` gave load average 47.15 during this check.",
+   "corrections": "This is not new work. It is one of two fixes already recorded and submitted, and the choice belongs to the integrator review. Three of its items are already on Gemini's tip: the timeout raise, the worker count in the receipt and configurable workers. Its marginal honesty value over Gemini's tip: it does not depend on the private oleanRootCacheRef, its census is not tautological, failures name the module, and it uses less memory at equal worker counts. It catches no defect class that the fixed gate would otherwise miss; its value is gate availability and diagnostics. Implementation must land after, or rebase onto, Gemini's 474eab92a envcheck.sh, or go through the integrator; editing those claimed paths now breaks COORDINATION. Runtime is fragile at the defaults. At Linux's 2 workers, per-module replay is about 1,590 s, extrapolated from 1,062 s at 3 workers, against an 1,800 s timeout on a machine at load ~47. On a 1-worker Mac seat it is about 53 min, so the timeout must scale with modules/workers, not just be raised once. Until a fix lands, the newest CLEAN on record (main checkout .envcheck-result) is from 2026-10-26, before RC2.",
+   "residual_risks": "Process overhead is about 27 CPU-min per full run. If upstream fixes the bug, the workaround is pure cost. Neither fix covers imports, unsafe/partial constants or axioms.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "replay-2",
+   "verdict": "CONFIRMED",
+   "reproduced": "New mutant Mut5: a plain `set_option debug.skipKernelTC true in theorem mut5False : False := by cheat_close`, where the tactic uses unchecked MVarId.assign. No addDecl, modifyEnv or run_cmd. Build: `cd $V/src; LEAN_PATH=$V/lib:$LP $T/bin/lean --root=$V/src -Dweak.linter.mathlibStandardSet=true -o $V/lib/Mut5.olean Mut5.lean` gave exit 0 with \"'mut5_one_eq_two' does not depend on any axioms\", and `assert_pure_kernel mut5_one_eq_two` on (1:Nat)=2 raised no error. Control Ctl5, the same file without the option: exit 1, \"(kernel) declaration type mismatch, 'ctl5False' has type True but it is expected to have type False\". `PATH=$T/bin:$PATH LEAN_PATH=$V/lib:$LP leanchecker Mut5`: exit 1, \"while replaying declaration 'mut5False': (kernel) declaration type mismatch\". A true theorem under skipKernelTC (Lint1) replays with exit 0. Mut6, a scan-evading form, builds with exit 0, no axioms, and leanchecker exit 1 (mut6.log). `grep -n 'toolchain/bin' tests/lean436-envcheck-regression.py`: the tests drive a Python fake lean/leanchecker, both at HEAD and at Gemini's tip (19 tests). Codex META holds two real RC1 rejects, both META-only: META/lean436-trust-audit-2026-10-23/envcheck-fixture/PrivateBroken.lean and review-followup-fixture/PhysProof/Corrupt.lean.",
+   "corrections": "Value holds. Replay is the only instrument that rejects this class: kernel guards, #print axioms and the build all pass it, so a mutation control is what makes envcheck's CLEAN mean something. Add Mut5 to the fixture set: a scoped `set_option ... in theorem` is the most plausible shape for an agent to write (for example to escape a kernel timeout). Codex left two prior real rejects, not one. The canary in (f) duplicates item 5 of the af62925c5 record. It can also falsely signal 'retire the workaround': the crash depends on import shape, so the fixture's toolchain-only shape could stop crashing while Mathlib-shaped imports still crash. The natural home is beside Codex's tests/compiled-honesty (Clean/Conditional/CustomAxiom/Native/Sorry compiled mutants), where 'assert_pure_kernel passes, replay rejects' can be recorded as a known blind spot. That path and the envcheck test files are under submitted Codex/Gemini claims, so this needs coordination. `make test` stops at the first red and is broken. Wiring into INTEGRITY_CHECKS changes its asserted size (49) and, as a new check, falls under the three-clean-runs graduation rule. L2 is right for the test; a new CI/cron job would be L3.",
+   "residual_risks": "Fixtures prove rejection of known routes only. The class has zero occurrences in the tree, so the expected yield is protection against regressions in the instrument, not new findings.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "replay-3",
+   "verdict": "WEAKENED",
+   "reproduced": "`grep -rln 'skipKernelTC|addDeclWithoutChecking|addDeclCore|doCheck' scripts tests Makefile` returned nothing. `python3 scripts/detect-kernel-trust-extension.py --summary` (exit 0): 37 native_decide sites; its documented kinds are native_decide/decide +native/bv_decide/ofReduceBool/trustCompiler/implemented_by/extern/csimp/unsafe only. Mathlib's linter.style.setOption is in mathlibStandardSet (Mathlib/Init.lean:111), which lakefile.toml enables. It warns on a global `set_option debug.skipKernelTC true` (Lint2) and on the tactic-level form (Lint3). It is silent on `set_option ... in <command>` (Lint1, exit 0), because withSetOptionIn strips the wrapper. Its output is a warning that nothing gates. The probe's bypass_scan.py flags Mut5 and Lint1-4. Mut6 assembles the option name from string pieces and sets it via withScope and Options.set inside a custom `elab` command. bypass_scan on it: 'ok Mut6.lean: [] flagged=0'. Mut6 builds with exit 0 and no axioms, and leanchecker exits 1. Census `python3 -I $V/metaprog_sites.py $W $W/PhysProof`: 24 of 1,061 files contain elab/run_cmd/run_elab entry points (5 Util guard files, Linter.lean, CompassionateDecisionAudit run_cmd, 17 Validation files that each define a `local elab \"assert_pure_kernel\"`). Mut5 and Mut6 both contain `elab`.",
+   "corrections": "There is a real gap: no source-level detector covers this class, and while envcheck crashes on RC2 nothing covers it at all. But the token blacklist catches only naive spellings; Mut6 evades it in 12 lines. A better design: a positive allowlist of metaprogram entry points (elab/macro/syntax/run_cmd/run_elab/initialize/@[command_elab]...), with reason-carrying entries like .compiler-trust-registry.json. That covers 24 known files today and flags Mut5, Mut6 and all four probe mutants. Disclosure must not soften the skipKernelTC/doCheck kinds, unlike native_decide. Adding kinds to the already-strict kernel-trust-gate skips the three-clean-runs rule (Makefile:454-470, RIGOR-DETECTORS:532), so land them report-form first or record why immediate strictness is safe (0 hits plus planted mutants). L2 detector wiring is correct; a ban on project metaprograms is L3.",
+   "residual_risks": "Any source scan can be evaded by a determined author. Replay stays the backstop, and it must be working for this to matter.",
+   "revised_strength": 3
+  },
+  {
+   "proposal_id": "replay-4",
+   "verdict": "WEAKENED",
+   "reproduced": "`timeout 900 heavy.sh python3 -I $V/qi-replay.py QuantumInfo.Finite.Entropy.DPI QuantumInfo.Finite.Entropy.SSA ClassicalInfo.Prob` gave exit 0 for all three: 7.6 s/6.13 GiB, 7.7 s/6.16 GiB, 4.9 s/2.18 GiB maxrss. 53 QI oleans built (83 sources). `head -c 400 .lake/packages/quantumInfo/.lake/build/lib/lean/QuantumInfo/Finite/Entropy/DPI.trace` shows a local-build log, so the oleans were kernel-checked at build. `grep -c sandwiched .axiom-closure-census.json`: no axiom-name occurrence (the only matching lines are module names). `git show 474eab92a --stat` covers verification/selected-theorems.json (4 -> 18 roots); Codex 3948091ab has 'reviewed 18-root contracts'.",
+   "corrections": "The cost estimate holds (about 2 min with 3 workers). The honesty value is overstated in two places. (1) Replay permits axioms, so sandwichedRenyiEntropy_DPI_ax is irrelevant to replay; collectAxioms gates already see it, and the census shows no PhysProof closure reaching it. (2) QI was built locally, so replay adds only a check for kernel bypass in QI source or for olean tampering after the build. A source scan of the 83 QI files covers the first in seconds (the probe found 0 tokens). The headline-theorem export path is already being extended on two submitted branches (18 roots). The receipt already carries the claim string 'replayed against trusted imported environments', so an imports_trusted package list is cosmetic.",
+   "residual_risks": "Mathlib oleans are trusted by every olean replay. Only the export path checks them, and only for selected closures.",
+   "revised_strength": 2
+  },
+  {
+   "proposal_id": "replay-5",
+   "verdict": "WEAKENED",
+   "reproduced": "`git show 474eab92a -- scripts/EnvcheckCoverage.lean`: numWorkers now comes from PHYSPROOF_ENVCHECK_WORKERS (default 1, max 64), and envcheck.sh records the real worker count. In both the 1-worker and N-worker branches, acknowledgements are still printed by `for arg in arr do IO.println ... (\"replayed\", toJson arg)` after the replay loop finishes. The wrapper's check `replayed != [{\"replayed\": name} for name in sorted(modules)]` therefore verifies only that the list file was parsed.",
+   "corrections": "Items (b) workers from config, (c) receipt worker count and the timeout raise are already fixed on Gemini's submitted tip, so the probe compared against stale code (e1888449d). Item (a) is still valid at the tip and is a genuine check that cannot fail. It is directly actionable on the branch in review: print each ack inside the loop right after its replayFromImports returns (about 3 LOC). Item (e): the 17-21 GiB figure was for 6 tasks; the Linux default is now 2, which is unmeasured. Item (d), the README fields, was not re-checked at the tip.",
+   "residual_risks": "Pre-warm still depends on Lean-private cache semantics. That fails closed (a crash), so it is an availability risk, not a false-CLEAN risk, unless a silent use-after-free exists (untested).",
+   "revised_strength": 3
+  },
+  {
+   "proposal_id": "replay-6",
+   "verdict": "CONFIRMED",
+   "reproduced": "The af62925c5 record (on origin/main) already says 'Filing is an outward action for Mischa to approve'. WebSearch for 'lean4 leanchecker replayFromImports segfault oleanRootCacheRef freeRegions' found no public report.",
+   "corrections": "L3 is correct and already pending with Mischa. The probe's addition is a smaller reproduction, plus a correction to the record's 'Any two modules in one process crash' (an Init-only pair passes). It has no effect on any honesty count; its only payoff is retiring a workaround.",
+   "residual_risks": "None technical.",
+   "revised_strength": 2
+  },
+  {
+   "proposal_id": "replay-7",
+   "verdict": "REFUTED",
+   "reproduced": "In .axiom-stratification.json and .axiom-dependency-matrix.json, stats.total_axioms is 103 in both. `grep -rhoE '\"[a-zA-Z_]*axiom[a-zA-Z_]*\"\\s*:\\s*[0-9]+' dashboard/src/data/ .proof-kind-summary.json` finds no 188. `grep -rE '^\\s*(@\\[[^]]*\\]\\s*)?((private|protected|noncomputable)\\s+)*axiom\\s' --include='*.lean' PhysProof | wc -l` gives 188.",
+   "corrections": "The project's own instruments already report 103 declared axioms. 188 is the workflow brief's own raw grep, not a project public count, so there is no public instrument to switch. The only remaining action is for the study synthesis not to repeat 188. The brief's 'sorry tokens 633' is similarly unsourced: the CLAUDE.md snapshot says 40 sorry tokens in source, and a raw word grep gives 1,439.",
+   "residual_risks": "None for the project.",
+   "revised_strength": 1
+  }
+ ],
+ "fact_checks": [
+  {
+   "claim": "kernel-trust-gate is already in INTEGRITY_CHECKS (strict)",
+   "holds": true,
+   "note": "Makefile:406; the list has 49 entries. Makefile:1754 says kernel-trust-gate is wired STRICT."
+  },
+  {
+   "claim": "No existing detector or linter catches skipKernelTC / addDeclCore bypasses",
+   "holds": true,
+   "note": "No match in scripts/tests/Makefile. Mathlib's setOption linter warns only on the global and tactic-level forms, not on `set_option ... in <command>`, and nothing gates its warnings (Lint1-4 in lint-probe.log)."
+  },
+  {
+   "claim": "skipKernelTC leaves no axiom trace and a downstream 1 = 2 passes assert_pure_kernel",
+   "holds": true,
+   "note": "Reproduced with a new shape (Mut5, plain scoped set_option on a theorem, no addDecl). Log at $V/mut5-build.log."
+  },
+  {
+   "claim": "Olean replay rejects the planted declaration",
+   "holds": true,
+   "note": "leanchecker exit 1 for Mut5 and Mut6; exit 0 for a true theorem under skipKernelTC (mut5-replay.log, mut6.log)."
+  },
+  {
+   "claim": "The prototype bypass_scan.py catches the bypass routes",
+   "holds": false,
+   "note": "It catches the probe's 4 mutants and Mut5. Mut6 (option name from string pieces, set via withScope/Options.set in a custom elab) gives flagged=0, builds axiom-free, and only replay rejects it."
+  },
+  {
+   "claim": "Gemini's adapter prints acknowledgements from the input list",
+   "holds": true,
+   "note": "True at e1888449d and still true at the submitted tip 474eab92a."
+  },
+  {
+   "claim": "Gemini hardcodes 6 tasks, records workers=1, timeout stays 900 s",
+   "holds": false,
+   "note": "True at e1888449d only. Fixed at 474eab92a (configurable workers, workers and timeout_seconds in the receipt, ENVCHECK_TIMEOUT 1800)."
+  },
+  {
+   "claim": "Before today there was one real kernel-reject demonstration",
+   "holds": false,
+   "note": "There were two, both Codex RC1 doCheck:=false fixtures kept only in META: envcheck-fixture/PrivateBroken.lean and review-followup-fixture/PhysProof/Corrupt.lean. Neither is wired into tests."
+  },
+  {
+   "claim": "Committed envcheck tests use a fake lean/checker",
+   "holds": true,
+   "note": "tests/lean436-envcheck-regression.py writes Python fakes for toolchain/bin/lean and leanchecker, at HEAD and at Gemini's tip."
+  },
+  {
+   "claim": "verify-kernels receipts exist for four theorems only",
+   "holds": true,
+   "note": "True on main. Gemini's 474eab92a (submitted) expands verification/selected-theorems.json to 18 roots."
+  },
+  {
+   "claim": "188 axiom declarations is a project count",
+   "holds": false,
+   "note": "It is a raw grep that includes comments. The project instruments (.axiom-stratification.json, .axiom-dependency-matrix.json) say 103."
+  },
+  {
+   "claim": "QuantumInfo per-module replay costs about 2-3 min with 3 workers",
+   "holds": true,
+   "note": "Measured 4.9-7.7 s and 2.2-6.2 GiB maxrss per module for 3 modules (qi-replay.log). 53 modules / 3 workers is about 2 min."
+  },
+  {
+   "claim": "The envcheck paths are free to edit",
+   "holds": false,
+   "note": "scripts/envcheck.sh, scripts/EnvcheckCoverage.lean and both envcheck test files are in Gemini's submitted claims (head b5e8f4e23). tests/compiled-honesty is in Codex's submitted claim (3948091ab)."
+  },
+  {
+   "claim": "The 17 Validation-local `assert_pure_kernel` elab copies are weaker than the Util guard",
+   "holds": false,
+   "note": "Every copy has collectAxioms, throwError and the same three standard axioms. Nothing checks that they stay equivalent, though."
+  }
+ ],
+ "new_findings": [
+  "A plain `set_option debug.skipKernelTC true in theorem ...` with no addDecl or modifyEnv token (Mut5) builds with exit 0, is axiom-free and passes assert_pure_kernel on (1:Nat)=2. Mathlib's setOption linter, enabled through mathlibStandardSet, does not see this scoped form. Replay is the only current detector, and it crashes on RC2.",
+  "The token-blacklist scan can be evaded in 12 lines (Mut6: option name built from strings, set via withScope and Options.set inside a custom elab command). A positive allowlist of metaprogram entry points catches it at almost no false-positive cost: 24 of 1,061 files today, and both mutants define `elab`.",
+  "17 Validation files define their own `local elab \"assert_pure_kernel\"`. They are equivalent to the Util version today, but no check keeps them equal, so a weakened local copy would silently hollow out guards in that file. The same allowlist, or an equality check against PhysProof/Util/AssertPureKernel.lean, would cover this.",
+  "Gemini's submitted envcheck branch (474eab92a, b5e8f4e23) already carries replay-1's timeout and receipt items and fixes 3 of replay-5's 6 items. Both proposals must be judged against that tip, and any implementation goes through the integrator because the paths are claimed.",
+  "Main-checkout .envcheck-result still shows 'CLEAN (1046 modules verified)' from 2026-10-26, before RC2, in the legacy 'verified' wording. --async callers print it as the last completed verdict, so until a fix lands the only CLEAN on record predates the toolchain."
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "lens": "HONESTY VALUE AND POLICY (adversarial verifier, dimension \"trails\"). Scratch: /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-vibrant-davinci-ea2aae/8805b005-1074-428a-ad22-7986b99aa2da/scratchpad/probes/trails-verify-value/",
+ "verdicts": [
+  {
+   "proposal_id": "trails-1",
+   "verdict": "WEAKENED",
+   "reproduced": "(a) rebind_history.py over every commit touching data/validation-trails.json plus a7b848b0b, exit 0: TOTAL commits 43, rebind_only 868, restamped 3, hash_changes_rebind_only 1167 (rebind_history.out). The wave commits say so in their own messages, e.g. ab4b5b8cb 'Refresh SHA-256 input hashes in data/validation-trails.json (365/365 reviewed)' (Gemini 4 Argon lead integrator). (b) The probe's source_diff.py run over --a c6eeee251 (s978) --b a7b848b0b, exit 0: of 199 steps present at both ends, 190 identical, 7 comment_only, 2 proof_only; 0 signature changes. Over 9e35e7ccf->ab4b5b8cb, exit 0: 763/766 identical, 1 comment_only. (c) gen_more.py + RC2 lean, 6 files, exit 0, 0 errors. YAML @experiment value 10->99 plus DOI change gives 0 roots changed in all 5 modes. root_becomes_axiom changes Mut.t (sem/strict/inst/extsig). structure_field_prop_change changes m1/ti/tm. docstring_caveat gives 0 (mut/eval_more.out). (d) norm/L2Operator.lean vs norm/Elementwise.lean (real Mathlib, `lake env lean`, rc 0, ~1.9 s each): for Mut.claim and Mut.normX, inst=EQUAL and inst_extsig=EQUAL while sem/strict/type_only differ; pp equal. (e) In the real fp.rc2final1.jsonl, V1 erases Matrix.instL2OpNormedRing in 6 roots: chsh_pauli_norm, chshPredictionCorpus_matches_derived, chsh_prediction_certificate, norm_merminOp_eq_four, mermin_ceiling_matches_derived, mermin_ghz_stabilizer_decomp_matches_derived (erased_instances.txt). (f) grep: consistentWith_Icc_iff appears 257 times in 69 of the 130 bound Lean files.",
+   "corrections": "The value is real but rests on a different basis than the probe gives. The main gain is not the RC2 bump (18/91 trails). File binding has already degenerated into routine mechanical re-binding: 1,167 hash rewrites under the original author and date, which the tests force. Those test lines (tests/test-unified-validation.py 155, 176, 180, 223, 238, 260, 368, 379) assert that named rows are reviewed_bound, so any edit to a bound file fails the test until the hashes are refreshed. A fingerprint turns those unverified re-binds into checked carry-forward. No wrong badge was found at source level, so the gain is evidence, not a correction. Four required design fixes. (1) Keep binding the @experiment annotation. Its value, uncertainty, theory_bound, DOI and reference are what each reviewed row displays, and the fingerprint cannot see comments. Hash the normalized annotation row, as evidence_reviews already does (`audit['annotation'] == actual`), and add a YAML-vs-Lean value/uncertainty check (0/359 mismatches today; a planted mutant is flagged). (2) Do not ship V1 as specified. Its instance erasure is blind to scoped norm swaps on real Mathlib, and the flagship CHSH and Mermin roots are exposed. Use V0 for meaning-carrying classes (Norm, Inner, Dist, order on non-canonical types, MeasurableSpace) or keep erased instance names. (3) The 91/91 'fails open' hole demo is source-only. A buildable change to consistentWith's meaning would break consistentWith_Icc_iff users in 69 bound files, so the realistic residual hole is narrower: proof-transparent definitions such as Dimension.* (18 bound files) and about 40 domain modules reached by 1-3 trails. (4) 1f5e783de: 2 of its 3 files were trail-bound, but HilbertSpaceQM.lean was bound by Papers/materials-technology/claim-audit.json, a sibling hash-binding scheme that is also used in 3 papers. Build one shared fingerprint service. Sibling tools: signature-registry.py (sig-drift) stops at ':=' and compares session to session, so it does not cover definition bodies or reviews. axiom-closure-census.py already walks the `import PhysProof` env; run the fingerprint in that pass instead of a second 7.3 GB one. The fingerprint's axiom component duplicates the census and assert_pure_kernel. Ownership: data/validation-trails.json is held by Gemini's SUBMITTED task gemini-rc2-gates-and-envcheck-2026-10-31, not by Codex; the builder and test are unclaimed. The L3 label for the reviewed_bound semantics is correct. The public text 'Source-hash-bound review documenting the primary DOI' (dashboard/src/html/validation-report.js:218) must also change, which is L3.",
+   "residual_risks": "Mathlib meaning changes stay invisible (names only). A docstring caveat removal stays silent; add a non-blocking 'prose changed since review' flag rather than nothing. Needs oleans, so it must run after the build in the integrator flow, and wiring it into the lifecycle is L3. tests/test-unified-validation.py runs only in `make test` (Makefile:582), which is broken, so nothing gates today.",
+   "revised_strength": 4
+  },
+  {
+   "proposal_id": "trails-2",
+   "verdict": "REFUTED",
+   "reproduced": "git log -- PhysProof/Validation/Consistency.lean: 6 commits after the 2026-10-20 review date (a5555164e, 77cabccdd, 9b38a1e28, 90088a771, 4397708c0, 5237f6af1, all waves adding _matches_derived theorems). Units.lean was last changed 2026-08-07 (c4f3c52c4). Trail dates: 77/91 are 2026-10-20. consistentWith_Icc_iff: 257 uses in 69 bound files (exit 0). rebind_history: wave sessions refreshed hashes wholesale every session (16-50 trails per commit).",
+   "corrections": "(1) The headline target is already compile-coupled. A buildable change to consistentWith's meaning falsifies consistentWith_Icc_iff and breaks bound files, which changes their bytes. (2) Scripting the current Consistency.lean hash into 72 human reviews asserts that the reviewers saw bytes they never saw (6 later edits), under their names: the same unreceipted re-bind pattern. (3) In practice binding more files buys nothing. Each Consistency.lean edit (6 in the waves) would stale 72 trails, and the routine is to refresh hashes, so false-positive churn rises and detection does not. (4) 'L2, no public count change' is wrong. The proposed failing test changes when the public reviewed count drops, it rewrites other seats' reviews, and the data is held by Gemini's submitted claim. Only the Units.lean binding is defensible (bytes unchanged since before every review), and its payoff is Dimension metadata.",
+   "residual_risks": "If trails-1 does not land, the Units.lean (Dimension.*) metadata hole stays open.",
+   "revised_strength": 1
+  },
+  {
+   "proposal_id": "trails-3",
+   "verdict": "WEAKENED",
+   "reproduced": "In the norm-swap probe, pp is equal (root types '\u211d'/'Prop') while the meaning differs. The probe's own data: pp equal 764/764 while 182 V1 fingerprints changed at RC2. So pp identity discriminated nothing in either the natural experiment or my probe. rebind_history: 3 restamps against 868 re-binds.",
+   "corrections": "Tier A (exact fingerprint plus receipt) is the most valuable piece of the menu: it replaces about 1,167 unreceipted re-binds with machine evidence. Tier B's criterion is weaker than presented. Its pretty-print component is non-discriminating, because pp of a root does not show closure bodies or instances. Tier B therefore reduces to 'the source of the changed constants is byte-identical' plus a human acknowledgement, which is a scoped re-bind. Given the measured habit of mechanical re-binding, tier B acknowledgements must be per-constant, named and dated, and must NOT count toward the public 'reviewed' number. The L3 label is correct.",
+   "residual_risks": "Rubber-stamped tier B acknowledgements; upstream meaning changes with identical source (notation or coercion re-elaboration) get carried.",
+   "revised_strength": 3
+  },
+  {
+   "proposal_id": "trails-4",
+   "verdict": "WEAKENED",
+   "reproduced": "Text comparison: trails-3 tier B already specifies 'one person acknowledges per constant, not per trail'. Probe: 21 changed in-project constants at RC2.",
+   "corrections": "This largely duplicates trails-3's per-constant acknowledgement; merge them. It pays only at toolchain bumps, because additive edits do not change fingerprints. It creates a new review object type whose substitution for a trail review is an L3 taxonomy change.",
+   "residual_risks": "Indirect provenance: a constant review could appear to cover a changed root statement.",
+   "revised_strength": 2
+  },
+  {
+   "proposal_id": "trails-5",
+   "verdict": "CONFIRMED",
+   "reproduced": "6 extra mutants on RC2 core lean, exit 0: 2 blind as designed (YAML annotation, docstring caveat), 2 caught (root becomes axiom, structure-field Prop). The Mathlib norm-swap pair gives V1 BLIND and V0 caught, at about 2 s per file.",
+   "corrections": "Valuable only if trails-1 lands. Add the YAML-annotation mutant (it pins the need for separate annotation binding) and the Mathlib scoped-norm-swap pair (2 files, about 4 s). That pair exercises V1's real-Mathlib blind spot, which the core-only suite misses. Wire it somewhere that runs: `make test` is broken.",
+   "residual_risks": "It covers only the listed shapes.",
+   "revised_strength": 3
+  },
+  {
+   "proposal_id": "trails-6",
+   "verdict": "CONFIRMED",
+   "reproduced": "No re-run of the external-value numbers (accepted). The norm probe adds that the trust boundary also covers erased instances, not just names.",
+   "corrections": "The doc must also state the instance-erasure limit if any V1 variant is used. Receipts should still record lean-toolchain and lake-manifest, displayed as 'reviewed under X, carried to Y' rather than as a staleness trigger, so the move of the Mathlib trust boundary stays visible.",
+   "residual_risks": "Readers may over-read 'carried'.",
+   "revised_strength": 2
+  }
+ ],
+ "fact_checks": [
+  {
+   "claim": "RC2 reset: 0/91 current at f3f5a99fc, 80 trails stale only by the two pins, 11 also with Lean source changes, 9 changed Lean inputs; status_all identical 760 / proof_only 4 / unresolved 2",
+   "holds": true,
+   "note": "Reproduced: source_diff.py --out srcdiff-rc2-rerun.json, exit 0"
+  },
+  {
+   "claim": "The trails file is byte-identical between 52e2b9550 and f3f5a99fc",
+   "holds": true,
+   "note": "git diff 52e2b9550 f3f5a99fc -- data/validation-trails.json: 0 lines"
+  },
+  {
+   "claim": "Codex holds the trail files in the registry",
+   "holds": false,
+   "note": "coordination.py status (exit 0): the only active or submitted claim on data/validation-trails.json and data/validation-evidence-reviews.json is gemini-rc2-gates-and-envcheck-2026-10-31 (Gemini 4 Argon, submitted). scripts/build-unified-validation.py and the test are unclaimed."
+  },
+  {
+   "claim": "The current binding fails open: a consistentWith overlap mutant leaves 91/91 trails current",
+   "holds": true,
+   "note": "True for review_current in isolation (a source-only demo), but overstated for a buildable change: consistentWith_Icc_iff has 257 uses in 69 bound files, so a meaning change would break bound files. Dimension.energy is the plausible buildable case."
+  },
+  {
+   "claim": "1f5e783de withdrew docstring corrections because of trail hash binding",
+   "holds": true,
+   "note": "Partly. Of the 3 files, 2 were trail-bound; HilbertSpaceQM.lean was bound by Papers/materials-technology/claim-audit.json, a sibling scheme a trails-only fingerprint does not fix."
+  },
+  {
+   "claim": "Tests require the pins (tests/test-unified-validation.py:203,276)",
+   "holds": true,
+   "note": "Only for 8 trails (two tests with 4 reviews each). Separately, lines 155-379 assert that named rows are reviewed_bound, which forces re-binding after any edit to a bound file."
+  },
+  {
+   "claim": "Gemini's a7b848b0b claim of '0 theorem-signature changes'",
+   "holds": true,
+   "note": "Confirmed more broadly: s978->a7b848b0b shows 0 signature changes among 199 persistent steps."
+  },
+  {
+   "claim": "Pretty-printed root types identical 764/764 supports tier B",
+   "holds": false,
+   "note": "The equality holds, but it is non-discriminating: pp equal while 182 V1 fingerprints changed, and pp equal in the norm-swap probe where the meaning differs."
+  },
+  {
+   "claim": "V1's instance blind spot is limited to a documented core-only external-instance swap",
+   "holds": false,
+   "note": "Real Mathlib: L2Operator vs Elementwise scoped norm gives V1/extsig EQUAL; 6 real CHSH and Mermin roots have Matrix.instL2OpNormedRing erased under V1."
+  },
+  {
+   "claim": "No existing tool checks the @experiment YAML values against the Lean Measurement values",
+   "holds": true,
+   "note": "grep over scripts/ and tests/ found none. My checker yaml_vs_lean.py: control 0/359 mismatches, planted mutant 1/359 (exit 0)."
+  }
+ ],
+ "new_findings": [
+  "The file-hash binding already degenerated into routine mechanical re-binding. There were 1,167 input-hash rewrites across 868 trail re-binds in 42 commits (2026-10-08 to 10-31), with the original author and date kept; only 3 trail events got a new review stamp. The wave sessions 979-1012 by the lead integrator wrote 'Refresh SHA-256 input hashes (365/365 reviewed)' into their commit messages. Artifact: rebind_history.out.",
+  "The tests force that practice: tests/test-unified-validation.py asserts that specific rows are reviewed_bound (lines 155, 176, 180, 223, 238, 260, 368, 379), so any edit to a bound file fails until the hashes are refreshed. Any redesign must rewrite those assertions.",
+  "At source level, the mechanical re-binds carried no statement change. From s978 to a7b848b0b: 0 signature changes among 199 persistent step declarations (190 identical, 7 comment-only, 2 proof-only). From 9e35e7ccf to ab4b5b8cb: 763/766 identical. The defect of the status quo is that the badge is unverified, not that it is wrong.",
+  "Session 986 (559612853) changed the measurement sets of 8 trails and removed 2 steps without a new review stamp (scope_growth.out).",
+  "A design gap in trails-1: statement fingerprints do not cover the @experiment YAML annotation that each reviewed row displays (value, uncertainty, theory_bound, DOI, reference). The mutant changes 0 fingerprints in all modes. Fix: bind the annotation row as evidence_reviews already does, and add a YAML-vs-Lean value check (0/359 mismatches today).",
+  "V1 instance erasure misses a meaning change on real Mathlib. Swapping the scoped matrix norm (L2Operator vs Elementwise) leaves the V1 and V1+extsig fingerprints equal while V0 differs. Six real trail roots are exposed (chsh_pauli_norm, chshPredictionCorpus_matches_derived, chsh_prediction_certificate, three Mermin theorems). Artifacts: norm/*.lean, erased_instances.txt.",
+  "A sibling hash-binding scheme, Papers/*/claim-audit.json (heritable-whole, materials-technology, stochastic-superoptimization), causes the same withdrawal pressure. A fingerprint service should be shared across trails, evidence reviews and paper audits.",
+  "Cost: the axiom-closure-census `import PhysProof` env walk could host the fingerprint pass and save a separate 7.3 GB, 13 s run that queues behind heavy semaphores."
+ ]
+}
