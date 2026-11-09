@@ -40,6 +40,23 @@ else reads these instruments.
 Items 3 and 4 need decisions from you sooner than item 2 needs work. Item 3 is the only item with a live
 public-count mismatch, and item 4 is the only one with a deadline.
 
+## Upstream status (added 2026-11-09)
+
+Mischa ruled on 2026-11-09 to report the axiom-table bug upstream before landing this record. A search of
+`leanprover/lean4` showed both Lean bugs described here were already public, with fixes in progress:
+
+- **The axiom-table drop** is [leanprover/lean4#15226](https://github.com/leanprover/lean4/issues/15226), opened
+  2026-09-19 (open, labels `bug` and `P-medium`). It gives the same mechanism and affected versions from v4.30.0 on, and a
+  comment on its fix PR shows the `sorry` case. Two fixes are open: [#15385](https://github.com/leanprover/lean4/pull/15385)
+  caches each inductive block as a unit, and [#15556](https://github.com/leanprover/lean4/pull/15556) (labelled
+  `will-merge-soon`) removes the stored tables and collects imported axioms on demand. Neither is in v4.36.0-rc2, the
+  newest tag on 2026-11-09, and `CollectAxioms.lean` on `master` is unchanged apart from visibility modifiers.
+- **The `leanchecker A B` crash** is [leanprover/lean4#16267](https://github.com/leanprover/lean4/issues/16267), fixed by
+  [#16320](https://github.com/leanprover/lean4/pull/16320), merged 2026-11-06. It will reach PhysProof with the next
+  toolchain bump. The pre-warm workaround in `EnvcheckCoverage.lean` can then be retired.
+
+Item 1's cross-check stays useful until a fixed toolchain lands, and as a regression guard afterwards.
+
 ## What already landed while this was written
 
 Codex and Gemini did several things I set out to propose. I checked each on `origin/main`.
@@ -200,8 +217,8 @@ already reject both defects. Item 1 is what covers the whole tree.
 ### Decisions this needs
 
 Level 2 under the s837 blanket, with no count change. The three-clean-runs rule applies to new checks unless argued as an exact kernel fact, as with
-`assert_axiom_retired`. If the cross-check ever fires, the resulting count change is gated. Filing upstream is level 4, so it is yours: the drop reproduces
-on stable v4.35.0, and a small order test (`Mech.lean` in the evidence) is the tightest report. `leanchecker A B` exiting 139 is the other one.
+`assert_axiom_retired`. If the cross-check ever fires, the resulting count change is gated. Both Lean bugs were already reported upstream
+before this study; see "Upstream status" near the top. No new report is needed.
 
 ## 2. Turn on the statement audit we already have
 
