@@ -46,9 +46,10 @@ Pure-kernel topological cover and refinement infrastructure ported from
 /- NARRATIVE
 Constructive gauge theory and principal bundle trivializations (Yang-Mills
 Charter Layer 7) repeatedly require refining or shrinking an open cover without
-losing track of its index set or local compactness. This module ports eight
+losing track of its index set or local compactness. This module ports four
 human-reviewed topological results from Axiom Math's `StacksCore/Topology`
-library into PhysProof on Lean `v4.36.0-rc2` under the Apache-2.0 license:
+library, and registers four Mathlib declarations under their Stacks tags, into PhysProof
+on Lean `v4.36.0-rc2` under the Apache-2.0 license:
 1. **Stacks 09UV (`relatively_compact_refinement`):** every open cover `U : I → Set X`
    of a compact Hausdorff space admits an open cover `V : I → Set X` with the
    *same index set* `I` such that `closure (V i) ⊆ U i` for every `i`, proved by

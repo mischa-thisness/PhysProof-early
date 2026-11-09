@@ -67,7 +67,9 @@ Lean `v4.36.0-rc2` under the Apache-2.0 license:
    refinements (`ShortComplex.exact_iff_exact_up_to_refinements`) without
    pseudoelements, and packages derivation into the endofunctor
    `derivedFunctor : ExactCouple C ⥤ ExactCouple C`.
-Every declaration in this module is tagged `@[phys_tier kernel_pure]` and verified
+Every declaration in this module except the private helper
+`factorThruImage_comp_eq_of_comp_ι` and generated `simps`/`reassoc` lemmas is tagged
+`@[phys_tier kernel_pure]` and verified
 pure-kernel by `verify_phys_tier_kernel_pure` and `assert_pure_kernel`.
 -/
 

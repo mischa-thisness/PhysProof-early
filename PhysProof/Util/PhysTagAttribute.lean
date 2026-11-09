@@ -77,11 +77,11 @@ CODE: Axiom Math, "Stacks Project in Lean" (2026)
 
 ONLINE: The Stacks Project Authors, "The Stacks Project" (2026)
   url: https://stacks.math.columbia.edu
-  "Four-character immutable tag system (0001-0GZY) for algebraic geometry and homological algebra"
+  "Four-character immutable tag system (0000-0HB3 at stacks-project a04446e5) for algebraic geometry and homological algebra"
 
 BOOK: Glimm & Jaffe, "Quantum Physics: A Functional Integral Point of View", 2nd ed., Springer (1987)
   doi: 10.1007/978-1-4612-4728-9
-  "Reference for Euclidean correlator positivity and reflection positivity locators"
+  "Canonical GJ corpus for `@[lit_ref GJ ...]` section locators"
 -/
 
 import Lean.Elab.Command
@@ -114,7 +114,7 @@ def normalizeSpaces (s : String) : String :=
   " ".intercalate ((s.splitOn " ").filter (· ≠ ""))
 
 /-- The longest clause comment accepted on `@[phys_tag]`, `@[lit_ref]`, or `@[phys_tier]`:
-a concise clause marker (e.g. `"(ii)"`, `"affine case"`, `"erratum: needs w ≥ 0"`),
+a concise clause marker (e.g. `"(ii)"` or `"affine case"`),
 not an explanation. Matches `Stacks.EgaSga.maxCommentLength`. -/
 def maxCommentLength : Nat := 24
 
@@ -200,10 +200,10 @@ tier annotations distinct from unclassified declarations and from semantic revie
 def findDeclTier? (env : Environment) (decl : Name) : Option Tier :=
   ((allTierEntries env).find? (·.declName == decl)).map (·.tier)
 
-/-- Record a tier classification on `decl`. When `checkKernelNow` is true and the tier is
-`kernelPure`, verifies via `Lean.collectAxioms` that `decl` depends only on `propext`,
+/-- Record a tier classification on `decl`. When `checkKernelNow` is true (the default) and
+the tier is `kernelPure`, verifies via `Lean.collectAxioms` that `decl` depends only on `propext`,
 `Classical.choice`, and `Quot.sound` (an axiom-closure check, not a semantic review). -/
-def addTier (decl : Name) (tierStr note : String) (checkKernelNow : Bool := false) :
+def addTier (decl : Name) (tierStr note : String) (checkKernelNow : Bool := true) :
     CoreM Unit := do
   let tier ← match Tier.parse tierStr with
     | .ok t => pure t
@@ -244,6 +244,7 @@ initialize
 declaration and immediately verifies pure-kernel status when the tier is `kernel_pure`. -/
 syntax (name := addToPhysTier) "add_to_phys_tier " ident (ppSpace str)? ppSpace ident : command
 
+/-- Elaborator for `add_to_phys_tier`. -/
 @[command_elab addToPhysTier]
 def elabAddToPhysTier : CommandElab := fun stx => do
   let (tierId, note, declStx) ← match stx with
@@ -256,7 +257,7 @@ def elabAddToPhysTier : CommandElab := fun stx => do
 /-- `verify_phys_tier_kernel_pure` checks every `@[phys_tier kernel_pure]` declaration
 registered in the current file and fails compilation if any depends on `sorryAx` or a
 project axiom. -/
-elab "verify_phys_tier_kernel_pure" : command => do
+elab (name := verifyPhysTierKernelPure) "verify_phys_tier_kernel_pure" : command => do
   let entries := localTierEntries (← getEnv)
   for e in entries do
     if e.tier == .kernelPure then
@@ -357,6 +358,7 @@ existing declaration. -/
 syntax (name := addToPhysTag)
   "add_to_phys_tag " physTagToken (ppSpace str)? ppSpace ident : command
 
+/-- Elaborator for `add_to_phys_tag`. -/
 @[command_elab addToPhysTag]
 def elabAddToPhysTag : CommandElab := fun stx => do
   let (tok, comment, declStx) ← match stx with
@@ -435,7 +437,7 @@ structure LitRef where
   declName : Name
   /-- The canonical work (`STACKS`, `EGA`, `SGA`, `YM`, `GJ`, `OS`, `SW`, ...). -/
   work : LitWork
-  /-- The validated locator string (e.g. `"09UV"`, `"IV 5.8.6"`, `"6.1.2"`). -/
+  /-- The validated locator string (e.g. `"09UV"`, `"IV 5.8.6"`, `"4 IV 4.9.4"`). -/
   locator : String
   /-- Short clause marker (at most `maxCommentLength` characters). -/
   comment : String
@@ -482,7 +484,8 @@ def egaPart (vol : String) (sec : Nat) : Option String :=
     else if sec ≤ 21 then some "IV₄" else none
   | _ => none
 
-/-- Validate an EGA reference `"VOL NUMBER"` and render it for the docstring. -/
+/-- Validate an EGA reference `"VOL NUMBER"` and return its rendered form (validation only;
+nothing is written to docstrings). -/
 def parseEgaLocator (ref : String) : Except String String := do
   let [vol, num] := (ref.splitOn " ").filter (· ≠ "") |
     throw s!"expected \"VOLUME NUMBER\", e.g. \"IV 5.8.6\", got \"{ref}\""
@@ -506,7 +509,8 @@ def isSgaNumber (s : String) : Bool :=
   let allowed (c : Char) : Bool := c.isAlphanum || c == '(' || c == ')'
   parts.all (fun p => !p.isEmpty && p.all allowed) && s.any Char.isDigit
 
-/-- Validate an SGA reference `"VOL EXPOSÉ NUMBER"` and render it for the docstring. -/
+/-- Validate an SGA reference `"VOL EXPOSÉ NUMBER"` and return its rendered form (validation only;
+nothing is written to docstrings). -/
 def parseSgaLocator (ref : String) : Except String String := do
   let [vol, exp, num] := (ref.splitOn " ").filter (· ≠ "") |
     throw s!"expected \"VOLUME EXPOSÉ NUMBER\", e.g. \"4 IV 4.9.4\", got \"{ref}\""
@@ -534,7 +538,7 @@ def validateStacksLocator (raw : String) : Except String String := do
     throw s!"Stacks Project locator must be alphanumeric, got '{raw}'"
   return t
 
-/-- Validate and render a `(work, locator)` pair for docstrings. -/
+/-- Validate a `(work, locator)` pair and return its rendered form (validation only). -/
 def renderLitLocator (work : LitWork) (locator : String) : Except String String := do
   match work with
   | .stacks =>
@@ -590,6 +594,7 @@ literature reference to an existing declaration. -/
 syntax (name := addToLitRef)
   "add_to_lit_ref " ident ppSpace str (ppSpace str)? ppSpace ident : command
 
+/-- Elaborator for `add_to_lit_ref`. -/
 @[command_elab addToLitRef]
 def elabAddToLitRef : CommandElab := fun stx => do
   let (workId, loc, comment, declStx) ← match stx with

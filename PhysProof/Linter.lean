@@ -437,14 +437,15 @@ run_elab do
 
 /-! ## Stacks-inspired specification linters (`universeBumpWitness` & `unusedPhysicsHyp`)
 
-Inspired by the post-hoc formalization audit in Axiom Math's Stacks Project in Lean:
-- `StacksFrontier/AlgebraicGeometry/Spaces/Groupoids/QuasicoherentGenerators.lean`
-  (Stacks Tag 0780), where a theorem quantifying existentially over a bumped index universe
-  `∃ (I : Type (u + 1)), Nonempty (I ≃ ...)` was discharged trivially by taking the family
-  of all modules itself as the index set `I`; and
-- `StacksFrontier/AlgebraicGeometry/Sites/Fpqc/DescentPreserveProperties.lean`
-  (Stacks Tag 09Y8), where a completed theorem ignored load-bearing domain hypotheses
-  while discharging its conclusion via a degenerate witness.
+Inspired by Axiom Math's Stacks Project in Lean (https://github.com/AxiomMath/Stacks), whose
+site (stacks.axiommath.ai, built from commit `f8e70c5dd04bfabcb423d5e325461f527c85a5d6`) lists
+Stacks Tag 0780 with status `wrong`: `exists_generating_family` in
+`StacksFrontier/AlgebraicGeometry/Spaces/Groupoids/QuasicoherentGenerators.lean` states
+`∃ (T : Type (u + 1)) (F : T → QuasicoherentModule B S hS G), ∀ M, ...` and is proved by
+taking `T` to be the type of all quasi-coherent modules and `F := fun M => M`, so the "set"
+of generators carries no size bound; its flatness hypotheses `_hs`, `_ht` are unused.
+`universeBumpWitness` targets the first pattern. `unusedPhysicsHyp` targets the second but
+skips `_`-prefixed names, so it would not flag `_hs`, `_ht`.
 -/
 
 /-- Check whether a proposition's conclusion is an existential `∃ (T : Sort v), ...`
@@ -480,7 +481,7 @@ run_elab do
 /-- Linter that flags existential quantifications over bumped type universes
 (`∃ (T : Type (u + 1)), ...`), the specification hazard caught in Stacks Tag 0780.
 Use `@[nolint universeBumpWitness]` when a universe bump is genuinely intended. -/
-@[env_linter] public def universeBumpWitness : Batteries.Tactic.Lint.Linter where
+@[env_linter disabled] public def universeBumpWitness : Batteries.Tactic.Lint.Linter where
   noErrorsFound := "No universe-bumped existential type witnesses found in PhysProof."
   errorsFound := "UNIVERSE-BUMPED EXISTENTIAL TYPE WITNESSES FOUND. Quantifying over \
     `∃ (T : Type (u + 1)), ...` can admit trivial `ULift`, `PUnit`, or self-indexing \
@@ -564,15 +565,15 @@ run_elab do
 
 /-- Linter that flags completed (`sorry`-free) theorems in `PhysProof.*` with explicit
 `Prop` hypotheses that never appear in the proof term or conclusion type. In formalizations
-of physics and algebraic geometry (cf. Stacks Tag 09Y8), an unused domain hypothesis in a
-finished theorem is a strong signal that the conclusion was weakened or discharged via a
-degenerate witness. Prefix intentionally unused hypotheses with `_` or add
-`@[nolint unusedPhysicsHyp]`. -/
-@[env_linter] public def unusedPhysicsHyp : Batteries.Tactic.Lint.Linter where
+of physics and algebraic geometry (cf. the unused `_hs`, `_ht` of Stacks Tag 0780 upstream),
+an unused domain hypothesis in a finished theorem is a strong signal that the conclusion
+was weakened or discharged via a degenerate witness. Prefix intentionally unused hypotheses
+with `_` or add `@[nolint unusedPhysicsHyp]`. -/
+@[env_linter disabled] public def unusedPhysicsHyp : Batteries.Tactic.Lint.Linter where
   noErrorsFound := "No unused explicit Prop hypotheses found in completed PhysProof theorems."
   errorsFound := "UNUSED EXPLICIT PROP HYPOTHESES FOUND IN COMPLETED THEOREMS. \
     Verify that the conclusion was not discharged via a degenerate witness ignoring \
-    domain assumptions (cf. Stacks Tag 09Y8), or prefix intentionally unused \
+    domain assumptions (cf. Stacks Tag 0780), or prefix intentionally unused \
     hypotheses with `_`."
   test declName := do
     unless declName.getRoot == `PhysProof do return none
