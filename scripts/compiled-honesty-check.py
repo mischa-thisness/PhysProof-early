@@ -4,6 +4,12 @@
 All library builds use copied exact lake-build.sh with LAKE_NO_EMIT=1. Each fixture
 has its own private package/build cache. Expected rejection means the actual guard
 named the expected forbidden axiom; arbitrary build failure is not a passing test.
+
+Three trust controls test the instruments behind the guard. A kernel-bypassed
+theorem must pass the build-time guard (its known blind spot) and be rejected by
+the real `envcheck.sh` replay, with the kernel's message; a clean package must
+replay CLEAN. A planted axiom-table drop (leanprover/lean4#15226) must be fully
+accounted for by the census's table-free cross-check.
 """
 from __future__ import annotations
 import argparse
@@ -24,12 +30,16 @@ MODULE = 'PhysProof.CompiledHonesty'
 PREFIX = MODULE + '.'
 BUILD_CASES = {'clean', 'sorry', 'custom_axiom', 'native', 'conditional',
                'semantic_base', 'changed_type', 'changed_definition', 'missing_companion'}
+TRUST_CASES = {'replay_rejects_bypass', 'replay_clean', 'table_drop_accounted'}
 SEMANTIC_EXPECTATIONS = {'semantic_base': 'pass', 'changed_type': 'review_required',
                          'changed_definition': 'review_required', 'missing_companion': 'fail',
                          'pure_logic_boundary': 'review_required'}
 spec = importlib.util.spec_from_file_location('proof_declaration_audit', ROOT / 'scripts/proof-declaration-audit.py')
 audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
+census_spec = importlib.util.spec_from_file_location('axiom_closure_census', ROOT / 'scripts/axiom-closure-census.py')
+census = importlib.util.module_from_spec(census_spec)
+census_spec.loader.exec_module(census)
 
 
 def command(argv, cwd, destination, timeout):
@@ -86,13 +96,43 @@ def assess_semantic_control(label, report, candidate=None, baseline=None):
     return True
 
 
-def assess_complete_run(results, semantic, inputs_unchanged):
+def assess_replay(receipt, log, expect_reject):
+    """A rejection counts only if the kernel itself named the planted declaration."""
+    if receipt.get('timed_out') or receipt.get('exit_code') is None:
+        return False
+    if not expect_reject:
+        return receipt['exit_code'] == 0 and 'CLEAN' in log
+    return (receipt['exit_code'] != 0 and '(kernel) declaration type mismatch' in log
+            and "while replaying declaration 'PhysProof.CompiledHonesty.bypassed'" in log)
+
+
+def assess_table_drop(result, planted):
+    """Every planted carrier is either reported by the table or caught as a drop.
+
+    `planted` maps declaration name to the axiom its closure must carry. A drop
+    the walk misses, or a reported mismatch the census would not refuse, fails.
+    Whether the toolchain drops anything at all is recorded, not required: once
+    leanprover/lean4#15226 is fixed upstream there is nothing left to catch."""
+    if not isinstance(result, dict) or not isinstance(result.get('table_check'), dict):
+        return False, 0
+    check = result['table_check']
+    missing = {m['name']: set(m['missing']) for m in check.get('mismatches', [])}
+    for name, axiom in planted.items():
+        reported = axiom in (result.get('impure', {}).get(name, {}).get('axioms') or [])
+        caught = axiom in missing.get(name, set())
+        if reported == caught:
+            return False, len(missing)
+    refused = bool(census.table_check_reasons(result))
+    return refused == bool(missing), len(missing)
+
+
+def assess_complete_run(results, semantic, inputs_unchanged, trust=None):
     """Require every named control, literal success, and unchanged test inputs."""
     def complete(rows, expected):
         return (len(rows) == len(expected) and {r['case'] for r in rows} == set(expected)
                 and all(r.get('passed') is True for r in rows))
     return (inputs_unchanged is True and complete(results, BUILD_CASES)
-            and complete(semantic, SEMANTIC_EXPECTATIONS))
+            and complete(semantic, SEMANTIC_EXPECTATIONS) and complete(trust or [], TRUST_CASES))
 
 
 def fixture_contract(name, classification='mathematical_theorem', companion=False):
@@ -132,7 +172,9 @@ def execute(output, timeout=120):
     results, snapshots = [], {}
     copied = ['lean-toolchain', 'PhysProof/Util/AssertPureKernel.lean',
               'scripts/lake-build.sh', 'scripts/build-status.py']
-    source_hashes = {name: audit.digest(ROOT / name) for name in copied}
+    replay_tools = ['scripts/envcheck.sh', 'scripts/EnvcheckCoverage.lean', 'scripts/lean4checker-revision']
+    source_hashes = {name: audit.digest(ROOT / name) for name in copied + replay_tools}
+    source_hashes['scripts/axiom-closure-census.py'] = audit.digest(ROOT / 'scripts/axiom-closure-census.py')
     source_hashes['scripts/ExportProofDeclarations.lean'] = audit.digest(ROOT / 'scripts/ExportProofDeclarations.lean')
     source_hashes['scripts/proof-declaration-audit.py'] = audit.digest(ROOT / 'scripts/proof-declaration-audit.py')
     source_hashes['scripts/compiled-honesty-check.py'] = audit.digest(Path(__file__))
@@ -194,14 +236,73 @@ def execute(output, timeout=120):
                          'observed': report['status'], 'unconditional_claim_certified': False})
     else:
         semantic.append({'case': 'pure_logic_boundary', 'passed': False, 'error': 'missing snapshot'})
+    trust = trust_controls(output, corpus, copied + replay_tools, timeout)
     unchanged = all(audit.digest(ROOT / name) == sha for name, sha in source_hashes.items())
     report = {'schema_version': 1, 'kind': 'compiled-honesty-controls',
-              'passed': assess_complete_run(results, semantic, unchanged),
+              'passed': assess_complete_run(results, semantic, unchanged, trust),
               'source_hashes': source_hashes, 'inputs_unchanged': unchanged,
-              'cases': results, 'semantic_controls': semantic,
+              'cases': results, 'semantic_controls': semantic, 'trust_controls': trust,
               'scope': 'isolated fixture packages; exact copied guard; no production theorem validation or external kernel replay'}
     audit.write_json(output / 'receipt.json', report)
     return report
+
+
+def fixture_package(output, label, copied, modules):
+    """A private package whose root `PhysProof.lean` imports exactly `modules`."""
+    package = output / label
+    package.mkdir()
+    for name in copied:
+        dest = package / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / name, dest)
+    (package / 'lakefile.toml').write_text('name = "CompiledHonestyFixture"\n[[lean_lib]]\nname = "PhysProof"\n')
+    (package / '.lake/packages').mkdir(parents=True)
+    for module, text in modules.items():
+        path = package / (module.replace('.', '/') + '.lean')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+    (package / 'PhysProof.lean').write_text(''.join(f'import {m}\n' for m in modules))
+    return package
+
+
+def trust_controls(output, corpus, copied, timeout):
+    """Controls on the instruments the guard leans on: replay and the census."""
+    rows = []
+    for label, source, expect_reject in (('replay_rejects_bypass', 'KernelBypass.lean', True),
+                                         ('replay_clean', 'Clean.lean', False)):
+        package = fixture_package(output, label, copied, {MODULE: (corpus / source).read_text()})
+        build = command(['bash', 'scripts/lake-build.sh', 'PhysProof'], package, package / 'build.log', timeout)
+        row = {'case': label, 'build': build, 'expected_replay': 'reject' if expect_reject else 'clean'}
+        if build.get('exit_code') != 0 or build.get('timed_out'):
+            row.update(passed=False, error='fixture build failed; the guard blind spot was not reached')
+        else:
+            replay = command(['bash', 'scripts/envcheck.sh', '--force'], package, package / 'envcheck.log',
+                             max(timeout, 300))
+            row['replay'] = replay
+            row['passed'] = assess_replay(replay, (package / 'envcheck.log').read_text(), expect_reject)
+        rows.append(row)
+    package = fixture_package(output, 'table_drop_accounted', copied, {
+        MODULE + '.TableDrop': (corpus / 'TableDrop.lean').read_text(),
+        MODULE + '.TableDropUse': (corpus / 'TableDropUse.lean').read_text()})
+    build = command(['bash', 'scripts/lake-build.sh', 'PhysProof'], package, package / 'build.log', timeout)
+    row = {'case': 'table_drop_accounted', 'build': build}
+    if build.get('exit_code') != 0 or build.get('timed_out'):
+        row.update(passed=False, error='fixture build failed')
+    else:
+        result = census.run_query(max(timeout, 300), key=0.0, project_dir=str(package))
+        planted = {}
+        for k in range(24):
+            planted[f'{PREFIX}t{k}'] = 'sorryAx'
+            planted[f'{PREFIX}c{k}'] = 'sorryAx'
+            planted[f'{PREFIX}s{k}'] = PREFIX + 'Opq'
+        passed, drops = assess_table_drop(result, planted)
+        if result is not None:
+            audit.write_json(package / 'census-query.json', {k: v for k, v in result.items()
+                                                             if not k.startswith('_')})
+        row.update(passed=passed, drops_caught=drops, drop_reproduced=drops > 0,
+                   note='drop_reproduced false means this toolchain no longer drops the planted names')
+    rows.append(row)
+    return rows
 
 
 def main():

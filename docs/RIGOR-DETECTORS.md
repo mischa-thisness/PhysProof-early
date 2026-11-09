@@ -743,3 +743,64 @@ branch and on its parked sibling (see `META/honesty-loose-ends-2026-10-26/`).
    - Should the four detectors gate on kernel results once those exist?
    - Should `lattice_massGap_uniform` move to `specified` now, by a ledger
      edit, before any detector change?
+
+---
+
+## 2026-11-09 addition — guarding the guards
+
+The kernel guards (`assert_pure_kernel` and the axiom census) carry the
+weight that the source scanners cannot. The 2026-11-01 study
+([proposal](../META/claude-project/honesty-validation-lean436-2026-11-01.md))
+found two ways for them to pass on something they should refuse. Both are
+now covered by checks that have been shown able to fail.
+
+**Lean's stored axiom tables can drop an axiom** (leanprover/lean4#15226,
+present since v4.30.0, still in v4.36.0-rc2). An importing module's
+`collectAxioms`, and so `#print axioms` and `assert_pure_kernel`, can omit a
+`sorry` or project axiom reached only through an imported structure's field
+type. `scripts/axiom-closure-census.py` now walks the kernel constants
+itself, with the edges of `CollectAxioms.collect`, and compares every
+scanned declaration's non-standard axioms with the table's answer
+(`table_check` in the census). A missing, partial or disagreeing check makes
+the census not current, so every consumer shows unknown counts instead of
+trusting a guard that may have passed wrongly. On 2026-11-09 the check found
+0 disagreements over 69,731 declarations; it adds about 24 s to the census.
+Only an importing module is exposed: a guard in the module that defines the
+structure is not fooled.
+
+**`debug.skipKernelTC` leaves no trace.** A declaration added under it never
+reaches the kernel, and `#print axioms` reports nothing. Only replay sees it.
+
+**Replay's own census could not fail.** `scripts/EnvcheckCoverage.lean`
+printed an acknowledgement for every module in its input list after the
+workers finished, so a loop that skipped modules still read as complete. It
+now acknowledges only modules whose `replayFromImports` returned, collected
+from each worker. With a planted skip-the-last-module mutant, the old adapter
+reported CLEAN and the new one fails with "acknowledgements did not match".
+
+**Controls.** `scripts/compiled-honesty-check.py` gained three trust
+controls. They run wherever that script runs: `make proof-evidence-prepare`
+(through `verify-checkout.py --proof-evidence`) and
+`scripts/test-honesty-detectors.py --compiled`. They need real Lean builds,
+so they are not part of `make test` or `make integrity`:
+
+| Control | Requires |
+|---|---|
+| `replay_rejects_bypass` | `tests/compiled-honesty/KernelBypass.lean` builds and its `assert_pure_kernel` passes (the known blind spot), and the real `envcheck.sh` rejects it with the kernel's own message |
+| `replay_clean` | a clean package replays CLEAN |
+| `table_drop_accounted` | every planted carrier in `TableDrop.lean` / `TableDropUse.lean` is either reported by the table or caught as a drop by the census, and the census refuses exactly when a drop exists |
+
+Each control was shown to fail on a planted fault: silencing the census
+comparison fails `table_drop_accounted`, and removing the bypass from the
+fixture fails `replay_rejects_bypass`. If a future toolchain stops dropping
+the planted names, `table_drop_accounted` still passes and records
+`drop_reproduced: false`; there is then nothing for the comparison to catch.
+
+`make honesty-self-test` (already in `INTEGRITY_CHECKS`) now also runs the
+twelve rigor-detector fixtures, which previously ran only inside `make test`.
+
+Not covered: a bypass in a module that replay does not replay (imports are
+trusted; only the export path rechecks them), and drops inside upstream
+libraries, which the walk leaves out (their only safe non-standard axiom is
+`sorryAx`, which is seeded; any other is reported as foreign and refuses
+the census).

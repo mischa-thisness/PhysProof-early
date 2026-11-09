@@ -1,0 +1,88 @@
+0	python3 tests/test-session-daemons.py
+0	python3 tests/test-session-make-boundaries.py
+0	python3 tests/test-session-process-audit.py
+1	python3 tests/test-doc-freshness-selftest.py
+0	python3 tests/test-governance-make-ordering.py
+0	python3 tests/test-briefing-composition.py
+0	python3 tests/test-briefing-pipeline.py
+0	python3 tests/test-briefing-dispatch.py
+0	python3 scripts/tests/test-session-governance.py
+0	python3 scripts/tests/test-session-lifecycle.py
+0	python3 scripts/check-glossary-coverage.py --self-test
+0	python3 scripts/check-glossary-semantic.py --self-test
+0	python3 scripts/check-doc-freshness.py --self-test
+0	python3 scripts/detect-phantom-params.py --self-test
+0	python3 scripts/verify-docs-read.py --self-test
+0	python3 scripts/brute-prove.py --self-test
+0	python3 scripts/detect-refuted-called-debt.py --self-test > /dev/null && echo "refuted-debt-prose self-test: all fixtures pass" || { python3 scripts/detect-refuted-called-debt.py --self-test | grep FAIL; exit 1; }
+0	python3 scripts/signature-registry.py --self-test
+0	python3 scripts/_ledger_lists.py --self-test
+0	bash .claude/hooks/plg-emit-guard.sh --self-test
+0	make docs-gate-selftest --no-print-directory
+2	make test-dashboard --no-print-directory
+0	bash tests/end-session-proof-delta.sh
+0	bash tests/end-session-deploy-notice.sh
+0	bash tests/emission-compliance-record-guard.sh
+0	python3 tests/test-release-audit.py
+0	python3 tests/test-atlas-freshness.py
+0	python3 tests/test-atlas-bundle-identity.py
+0	bash tests/deploy-atlas-freshness.sh
+0	python3 tests/deploy-browser-gate.py
+0	python3 tests/deploy-smoke-teardown.py
+0	node tests/dashboard-browser-selection.js
+1	node tests/svg-style-isolation.js
+1	node tests/spa-header-browser.mjs
+1	node tests/spa-a11y-browser.mjs
+0	python3 tests/test-backup-offsite.py
+0	python3 tests/header-producers-regression.py
+0	python3 tests/session-vitals-regression.py
+0	python3 tests/test-budget-capsule.py
+0	node tests/session-vitals-ui.mjs
+0	bash tests/envcheck-wrapper-regression.sh
+0	python3 tests/push-dashboard-prerequisites.py
+0	python3 tests/push-dashboard-journals.py
+0	python3 tests/dashboard-freshness-check.py
+0	python3 tests/test-census-contract-root-module.py
+0	python3 tests/test-root-module-lifecycle.py
+0	python3 tests/test-unified-build-receipts.py
+0	python3 tests/validation-axiom-evidence.py
+0	python3 tests/test-deploy-ordering-guard.py
+0	python3 tests/test-gitleaks-config.py
+0	python3 tests/test-prune-worktrees-safety.py
+0	python3 tests/test-seats.py
+0	python3 tests/test-end-session-commit-refusal.py
+0	python3 tests/test-coordination.py
+0	python3 tests/test-agent-mailbox.py
+0	python3 tests/test-coordination-dispositions.py
+0	python3 tests/test-coordination-cleanup.py
+0	python3 tests/test-lake-build-concurrency.py
+0	python3 tests/test-proof-claims-concurrency.py
+0	python3 tests/test-worker-harness-boundaries.py
+0	python3 tests/test-freshness-producer-keys.py
+0	node tests/sync-universe-metrics.mjs
+0	node tests/progress-api.mjs
+0	node tests/progress-rendering.js
+0	node tests/roadmap-api.mjs
+0	node tests/roadmap-rendering.js
+0	python3 tests/test-progress-observatory.py
+0	python3 tests/test-session-continuity.py
+0	python3 tests/test-emission-identity.py
+0	python3 tests/test-emission-header-currency.py
+0	python3 tests/test-heartbeat-publication.py
+0	python3 tests/test-heartbeat-labels.py
+0	python3 tests/test-session-publication.py
+0	python3 tests/test-continuity-staging.py
+0	python3 tests/test-session-workflow.py
+0	python3 tests/test-next-priority.py
+0	python3 tests/end-session-assigned-artifacts.py
+0	python3 tests/narrative-journal-prose.py
+0	node tests/session-continuity-api.mjs
+0	node tests/session-continuity-rendering.js
+1	node tests/session-continuity-browser.js
+0	node tests/dashboard-worker-memos.mjs
+0	node tests/search-index-shards.mjs
+0	node tests/header-stats-regression.mjs
+1	node tests/import-overlay-regression.js
+0	python3 tests/test-unified-validation.py
+0	echo ""
+0	echo "Test umbrella green (gate, lifecycle, release-planning and dashboard checks)"

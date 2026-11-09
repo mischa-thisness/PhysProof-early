@@ -248,18 +248,33 @@ class ContentEvidenceTests(unittest.TestCase):
         self.p["census_id"] = "0" * 64
         self.assert_unknown()
 
+    def test_axiom_table_disagreement_is_unknown(self):
+        # leanprover/lean4#15226: Lean's stored tables dropped an axiom that the
+        # census's kernel walk found. The census must not be current.
+        self.c["table_check"] = {"method": census.TABLE_CHECK_METHOD, "nodes": 4, "seeds": 2,
+                                 "compared": 2, "foreign_axioms": [],
+                                 "mismatches": [{"name": "Fixture.good", "missing": ["sorryAx"],
+                                                 "surplus": []}]}
+        self.resign()
+        self.assert_unknown()
+        self.assertTrue(any("disagree" in r for r in self.status()["reasons"]))
+        self.c["table_check"]["mismatches"] = []
+        self.resign()
+        self.assertTrue(self.status()["current"], self.status()["reasons"])
+
     def test_missing_project_artifact_is_unknown(self):
         (self.root / ".lake/build/lib/lean/PhysProof/A.olean").unlink()
         self.assert_unknown()
 
     def test_query_parser_rejects_truncation_duplicate_and_bad_rows(self):
         good = ("CENSUS_START\nSCANNED\t1\nPURE\t1\nMODULE\tPhysProof\n"
-                "PURE_NAME\tFixture.good\tPhysProof\nCENSUS_END\n")
+                "PURE_NAME\tFixture.good\tPhysProof\nTABLE_CHECK\t3\t1\t1\t\nCENSUS_END\n")
         self.assertEqual(census.parse_query_output(good)["scanned"], 1)
         for bad in (good.replace("CENSUS_END\n", ""),
                     good.replace("PURE\t1", "PURE\t1\nPURE\t1"),
                     good.replace("CENSUS_END", "PURE_NAME\tFixture.good\tPhysProof\nCENSUS_END"),
-                    good.replace("PURE_NAME\tFixture.good\tPhysProof", "PURE_NAME\tFixture.good")):
+                    good.replace("PURE_NAME\tFixture.good\tPhysProof", "PURE_NAME\tFixture.good"),
+                    good.replace("TABLE_CHECK\t3\t1\t1\t\n", "")):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 census.parse_query_output(bad)
 

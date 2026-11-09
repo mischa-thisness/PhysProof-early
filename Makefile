@@ -556,7 +556,6 @@ test: test-bound-widening honesty-self-test test-proof-evidence
 	@python3 scripts/_ledger_lists.py --self-test
 	@bash .claude/hooks/plg-emit-guard.sh --self-test
 	@$(MAKE) docs-gate-selftest --no-print-directory
-	@$(MAKE) rigor-selftest --no-print-directory
 	@$(MAKE) test-dashboard --no-print-directory
 	@bash tests/end-session-proof-delta.sh
 	@bash tests/end-session-deploy-notice.sh
@@ -1482,7 +1481,9 @@ register-axiom-discharge: axiom-discharge
 exfalso: ; @python3 scripts/detect-exfalso-vacuous.py
 proof-kind: ; @python3 scripts/classify-proof-kind.py
 honest: ; @python3 scripts/classify-proof-kind.py --markdown
-honesty-self-test: ; @python3 scripts/test-honesty-detectors.py
+# Also runs the twelve rigor-detector fixtures, so they gate `make integrity`
+# without changing the asserted INTEGRITY_CHECKS count.
+honesty-self-test: ; @python3 scripts/test-honesty-detectors.py && $(MAKE) --no-print-directory rigor-selftest
 
 # The audit of the audits (s852, hb 573's missing instrument). For each
 # INTEGRITY_CHECKS target: is it a gate, and does any positive control exist

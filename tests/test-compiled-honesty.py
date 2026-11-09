@@ -79,16 +79,50 @@ class Controls(unittest.TestCase):
     def test_complete_run_requires_all_controls_and_stable_inputs(self):
         builds = [{'case': name, 'passed': True} for name in sorted(c.BUILD_CASES)]
         semantic = [{'case': name, 'passed': True} for name in sorted(c.SEMANTIC_EXPECTATIONS)]
-        self.assertTrue(c.assess_complete_run(builds, semantic, True))
+        trust = [{'case': name, 'passed': True} for name in sorted(c.TRUST_CASES)]
+        self.assertTrue(c.assess_complete_run(builds, semantic, True, trust))
         for unchanged in (False, None, 'true'):
-            self.assertFalse(c.assess_complete_run(builds, semantic, unchanged))
-        self.assertFalse(c.assess_complete_run(builds[:-1], semantic, True))
-        self.assertFalse(c.assess_complete_run(builds, semantic[:-1], True))
-        self.assertFalse(c.assess_complete_run([], [], True))
+            self.assertFalse(c.assess_complete_run(builds, semantic, unchanged, trust))
+        self.assertFalse(c.assess_complete_run(builds[:-1], semantic, True, trust))
+        self.assertFalse(c.assess_complete_run(builds, semantic[:-1], True, trust))
+        self.assertFalse(c.assess_complete_run(builds, semantic, True, trust[:-1]))
+        self.assertFalse(c.assess_complete_run(builds, semantic, True))
+        self.assertFalse(c.assess_complete_run([], [], True, []))
         failed = copy.deepcopy(semantic); failed[0]['passed'] = False
-        self.assertFalse(c.assess_complete_run(builds, failed, True))
+        self.assertFalse(c.assess_complete_run(builds, failed, True, trust))
+        failed_trust = copy.deepcopy(trust); failed_trust[0]['passed'] = False
+        self.assertFalse(c.assess_complete_run(builds, semantic, True, failed_trust))
         duplicate = builds[:-1] + [builds[0]]
-        self.assertFalse(c.assess_complete_run(duplicate, semantic, True))
+        self.assertFalse(c.assess_complete_run(duplicate, semantic, True, trust))
+
+    def test_replay_rejection_must_come_from_the_kernel(self):
+        kernel = ("while replaying declaration 'PhysProof.CompiledHonesty.bypassed':\n"
+                  "(kernel) declaration type mismatch")
+        self.assertTrue(c.assess_replay({'exit_code': 1}, kernel, True))
+        for receipt, log in (({'exit_code': 0}, kernel), ({'exit_code': 1}, 'error: helper crashed'),
+                             ({'exit_code': 139}, 'Segmentation fault'), ({'exit_code': None, 'timed_out': True}, kernel),
+                             ({'exit_code': 1}, "(kernel) declaration type mismatch in 'other'")):
+            with self.subTest(receipt=receipt, log=log):
+                self.assertFalse(c.assess_replay(receipt, log, True))
+        self.assertTrue(c.assess_replay({'exit_code': 0}, 'Environment replay: CLEAN (3 modules)', False))
+        self.assertFalse(c.assess_replay({'exit_code': 0}, 'TIMEOUT after 300s', False))
+        self.assertFalse(c.assess_replay({'exit_code': 1}, 'CLEAN', False))
+
+    def test_table_drop_requires_every_carrier_accounted_for(self):
+        planted = {'P.t0': 'sorryAx', 'P.s0': 'P.Opq'}
+        def result(impure, mismatches):
+            return {'scanned': 2, 'impure': impure,
+                    'table_check': {'method': c.census.TABLE_CHECK_METHOD, 'nodes': 2, 'seeds': 2,
+                                    'compared': 2, 'foreign_axioms': [], 'mismatches': mismatches}}
+        reported = result({'P.t0': {'axioms': ['sorryAx']}, 'P.s0': {'axioms': ['P.Opq']}}, [])
+        self.assertEqual(c.assess_table_drop(reported, planted), (True, 0))
+        caught = result({'P.t0': {'axioms': ['sorryAx']}},
+                        [{'name': 'P.s0', 'missing': ['P.Opq'], 'surplus': []}])
+        self.assertEqual(c.assess_table_drop(caught, planted), (True, 1))
+        silent = result({'P.t0': {'axioms': ['sorryAx']}}, [])
+        self.assertFalse(c.assess_table_drop(silent, planted)[0])
+        for broken in (None, {'impure': {}}, result({}, [])):
+            self.assertFalse(c.assess_table_drop(broken, planted)[0])
 
 
 if __name__ == '__main__':

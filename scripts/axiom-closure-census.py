@@ -102,6 +102,9 @@ BUILD_LOCK = os.path.join(PROJECT_DIR, ".lake-build.lock")
 REFUSED_EXIT = 2          # default mode: refusal / query failure
 PUBLISH_REFUSED_EXIT = 4  # --publish-mode: "this tree cannot be measured"
 PUBLISH_TIMEOUT = 600     # --publish-mode default query bound (DESIGN §5.2)
+# Version of the table-free cross-check carried in `table_check`; a census
+# without it, or with any disagreement, is not current (leanprover/lean4#15226).
+TABLE_CHECK_METHOD = "kernel-reverse-walk-v1"
 
 QUERY = r'''import Lean
 
@@ -117,6 +120,7 @@ unsafe def main : IO Unit := do
   let rows ← IO.mkRef (#[] : Array String)
   let scanned ← IO.mkRef (0 : Nat)
   let pure ← IO.mkRef (0 : Nat)
+  let tables ← IO.mkRef ({} : Std.HashMap Name (Array Name))
   for modName in env.header.moduleNames do
     if modName.getRoot == `PhysProof then
       rows.modify (·.push s!"MODULE\t{modName}")
@@ -133,12 +137,75 @@ unsafe def main : IO Unit := do
     let (axioms, _) ← (Lean.collectAxioms (m := CoreM) name).toIO ctx st
     let extra := axioms.filter fun a =>
       !(a == ``propext || a == ``Classical.choice || a == ``Quot.sound)
+    tables.modify (·.insert name extra)
     if extra.isEmpty then
       pure.modify (· + 1)
       rows.modify (·.push s!"PURE_NAME\t{name}\t{modName}")
     else
       let axs := ",".intercalate (extra.toList.map toString)
       rows.modify (·.push s!"{name}\t{modName}\t{axs}")
+  -- Table-free cross-check (leanprover/lean4#15226). Since v4.30 `collectAxioms`
+  -- answers imported constants from per-module tables written at export time,
+  -- and a cycle sentinel between an inductive and its constructors can leave
+  -- an inductive's entry without its constructors' axioms; every importer then
+  -- under-reports. Re-derive each scanned constant's non-standard closure from
+  -- the kernel constants alone, with the edges of `CollectAxioms.collect`, by
+  -- reverse reachability from each non-standard axiom. Upstream libraries are
+  -- left out of the graph; their only safe non-standard axiom is `sorryAx`,
+  -- which is seeded, and any other is reported as foreign so the gap is visible.
+  let upstream : List Name := [`Init, `Std, `Lean, `Mathlib, `Batteries, `Aesop, `Qq,
+    `ProofWidgets, `Plausible, `ImportGraph, `LeanSearchClient, `Cli, `Lake]
+  let mut rev : Std.HashMap Name (Array Name) := {}
+  let mut seeds : Array Name := #[``sorryAx]
+  let mut foreign : Array Name := #[]
+  let mut nodes := 0
+  for (n, ci) in env.constants.map₁.toList do
+    let root := match env.getModuleIdxFor? n with
+      | some idx => (env.header.moduleNames[idx.toNat]!).getRoot
+      | none => Name.anonymous
+    let standard := n == ``propext || n == ``Classical.choice || n == ``Quot.sound
+    if upstream.contains root then
+      if ci matches .axiomInfo _ && !ci.isUnsafe && !standard && n != ``sorryAx then
+        foreign := foreign.push n
+      continue
+    nodes := nodes + 1
+    if ci matches .axiomInfo _ && !standard then
+      seeds := seeds.push n
+    let deps := match ci with
+      | .axiomInfo v => v.type.getUsedConstants
+      | .defnInfo v => v.type.getUsedConstants ++ v.value.getUsedConstants
+      | .thmInfo v => v.type.getUsedConstants ++ v.value.getUsedConstants
+      | .opaqueInfo v => v.type.getUsedConstants ++ v.value.getUsedConstants
+      | .quotInfo _ => #[]
+      | .ctorInfo v => v.type.getUsedConstants
+      | .recInfo v => v.type.getUsedConstants
+      | .inductInfo v => v.type.getUsedConstants ++ v.ctors.toArray
+    for d in deps do
+      rev := rev.alter d fun | some a => some (a.push n) | none => some #[n]
+  let mut walked : Std.HashMap Name (Array Name) := {}
+  for s in seeds do
+    let mut seen : NameSet := NameSet.empty.insert s
+    let mut todo : Array Name := #[s]
+    while !todo.isEmpty do
+      let c := todo.back!
+      todo := todo.pop
+      for p in rev.getD c #[] do
+        unless seen.contains p do
+          seen := seen.insert p
+          todo := todo.push p
+    for c in seen do
+      walked := walked.alter c fun | some a => some (a.push s) | none => some #[s]
+  let mut compared := 0
+  for (name, tbl) in (← tables.get).toList do
+    compared := compared + 1
+    let w := walked.getD name #[]
+    let missing := w.filter fun a => !tbl.contains a
+    let surplus := tbl.filter fun a => !w.contains a
+    unless missing.isEmpty && surplus.isEmpty do
+      let csv (xs : Array Name) := ",".intercalate (xs.toList.map toString)
+      rows.modify (·.push s!"TABLE_MISMATCH\t{name}\t{csv missing}\t{csv surplus}")
+  let foreignCsv := ",".intercalate (foreign.toList.map toString)
+  rows.modify (·.push s!"TABLE_CHECK\t{nodes}\t{seeds.size}\t{compared}\t{foreignCsv}")
   IO.println "CENSUS_START"
   IO.println s!"SCANNED\t{← scanned.get}"
   IO.println s!"PURE\t{← pure.get}"
@@ -304,16 +371,18 @@ def load_cache():
         return None
 
 
-def run_query(timeout: int, key: float | None = None):
+def run_query(timeout: int, key: float | None = None, project_dir: str | None = None):
     """Run the Lean query. `key` is the .lean max mtime sampled BEFORE the
     query (main() passes it), so an edit landing mid-query cannot stamp the
-    pre-edit measurement with the post-edit key; main() then re-checks."""
+    pre-edit measurement with the post-edit key; main() then re-checks.
+    `project_dir` lets a fixture package (compiled-honesty-check.py) run the
+    identical query against its own build."""
     with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", delete=False,
                                      dir="/tmp") as f:
         f.write(QUERY)
         tmp = f.name
     try:
-        res = subprocess.run(["lake", "env", "lean", "--run", tmp], cwd=PROJECT_DIR,
+        res = subprocess.run(["lake", "env", "lean", "--run", tmp], cwd=project_dir or PROJECT_DIR,
                              capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         sys.stderr.write(f"axiom-closure-census: Lean query timed out after "
@@ -355,6 +424,8 @@ def parse_query_output(stdout: str) -> dict:
     seen_names = set()
     inside = ended = False
     headers = set()
+    table_check = None
+    mismatches = []
     for line in stdout.splitlines():
         if line == "CENSUS_START":
             if inside:
@@ -379,6 +450,18 @@ def parse_query_output(stdout: str) -> dict:
             if len(parts) != 2 or parts[1] in modules:
                 raise ValueError("duplicate/malformed query module")
             modules.append(parts[1])
+        elif parts[0] == "TABLE_CHECK":
+            if table_check is not None or len(parts) != 5:
+                raise ValueError("duplicate/malformed axiom-table check")
+            table_check = {"method": TABLE_CHECK_METHOD, "nodes": int(parts[1]),
+                           "seeds": int(parts[2]), "compared": int(parts[3]),
+                           "foreign_axioms": sorted(a for a in parts[4].split(",") if a)}
+        elif parts[0] == "TABLE_MISMATCH":
+            if len(parts) != 4 or not parts[1] or parts[1] in {m["name"] for m in mismatches}:
+                raise ValueError("duplicate/malformed axiom-table mismatch")
+            mismatches.append({"name": parts[1],
+                               "missing": sorted(a for a in parts[2].split(",") if a),
+                               "surplus": sorted(a for a in parts[3].split(",") if a)})
         elif parts[0] == "PURE_NAME":
             if len(parts) != 3 or not parts[2] or parts[1] in seen_names:
                 raise ValueError("duplicate/malformed pure declaration")
@@ -410,7 +493,11 @@ def parse_query_output(stdout: str) -> dict:
     for rec in impure.values():
         module_totals.setdefault(rec["module"], {"pure": 0, "impure": 0})
         module_totals[rec["module"]]["impure"] += 1
+    if table_check is None:
+        raise ValueError("query output lacks the axiom-table cross-check")
+    table_check["mismatches"] = sorted(mismatches, key=lambda m: m["name"])
     return {
+        "table_check": table_check,
         "scanned": scanned,
         "pure": pure,
         "impure_count": len(impure),
@@ -526,11 +613,44 @@ def cache_pair_usable(census, pure, cur_mtime: float,
     return not module_totals_violations(census)
 
 
+def table_check_reasons(census) -> list[str]:
+    """Why the table-free cross-check does not vouch for this census.
+
+    Empty means every scanned declaration's non-standard axioms, as read from
+    Lean's stored tables, matched a walk of the kernel constants. A missing or
+    partial check is unknown, not clean. A disagreement means a build-time
+    `assert_pure_kernel` in an importing module may have passed wrongly."""
+    check = census.get("table_check") if isinstance(census, dict) else None
+    if not isinstance(check, dict) or check.get("method") != TABLE_CHECK_METHOD:
+        return ["axiom-table cross-check missing (census predates it or the query omitted it)"]
+    reasons = []
+    mismatches = check.get("mismatches")
+    if (type(check.get("compared")) is not int or check.get("compared") != census.get("scanned")
+            or type(check.get("nodes")) is not int or check["nodes"] < check["compared"]
+            or type(check.get("seeds")) is not int or check["seeds"] < 1
+            or not isinstance(mismatches, list)):
+        reasons.append("axiom-table cross-check incomplete")
+    if check.get("foreign_axioms"):
+        reasons.append("axiom-table cross-check cannot see upstream axioms "
+                       f"{check['foreign_axioms'][:3]}")
+    if isinstance(mismatches, list) and mismatches:
+        names = [m.get("name") for m in mismatches if isinstance(m, dict)]
+        reasons.append(f"Lean's axiom tables disagree with a kernel walk for {len(mismatches)} "
+                       f"declaration(s), so a guard may have passed wrongly "
+                       f"(leanprover/lean4#15226): {names[:3]}")
+    return reasons
+
+
 def content_pair_reasons(census, pure, binding) -> list[str]:
     """Strict content and compiled-coverage contract; old mtime caches fail closed."""
     reasons = []
     if not isinstance(census, dict) or not isinstance(pure, dict):
         return ["missing or malformed census/pure sibling"]
+    # A census from the query always carries `table_check` (the parser refuses
+    # output without it), and the binding pins this script's bytes, so a census
+    # written before the check existed already fails on its instrument binding.
+    if "table_check" in census:
+        reasons.extend(table_check_reasons(census))
     try:
         if not binding.get("complete"):
             reasons.extend(binding.get("errors") or ["incomplete input inventory"])
@@ -644,7 +764,7 @@ def _hermetic_checks() -> list:
     good = ("CENSUS_START\nSCANNED\t4\nPURE\t2\n"
             "PURE_NAME\tPhysProof.a\tPhysProof.M\nPURE_NAME\tPhysProof.b\tPhysProof.N\n"
             "PhysProof.c\tPhysProof.M\tsorryAx\nPhysProof.d\tPhysProof.N\tPhysProof.ax\n"
-            "CENSUS_END\n")
+            "TABLE_CHECK\t9\t2\t4\t\nCENSUS_END\n")
     c = parse_query_output(good)
     if c["module_totals"] != {"PhysProof.M": {"pure": 1, "impure": 1},
                               "PhysProof.N": {"pure": 1, "impure": 1}}:
@@ -694,6 +814,30 @@ def _hermetic_checks() -> list:
         fails.append("(h9) a PURE total that disagrees with its rows passed")
     if not module_totals_violations(parse_query_output(good.replace("SCANNED\t4", "SCANNED\t5"))):
         fails.append("(h10) a SCANNED total that disagrees with the rows passed")
+    # (h15)-(h21) the table-free cross-check (leanprover/lean4#15226). Each
+    # refusal branch is planted; a clean complete check is the control.
+    def with_check(check_row, extra=""):
+        return good.replace("TABLE_CHECK\t9\t2\t4\t\n", extra + check_row)
+    if table_check_reasons(c):
+        fails.append(f"(h15) a clean, complete table check was refused: {table_check_reasons(c)}")
+    if not table_check_reasons({"scanned": 4}):
+        fails.append("(h16) a census without the table check was vouched for")
+    dropped_ax = parse_query_output(with_check(
+        "TABLE_CHECK\t9\t2\t4\t\n", "TABLE_MISMATCH\tPhysProof.a\tsorryAx\t\n"))
+    if not any("disagree" in r for r in table_check_reasons(dropped_ax)):
+        fails.append("(h17) a table that dropped sorryAx was accepted")
+    if not table_check_reasons(parse_query_output(with_check("TABLE_CHECK\t9\t2\t3\t\n"))):
+        fails.append("(h18) a table check that compared fewer declarations than scanned was accepted")
+    if not table_check_reasons(parse_query_output(with_check("TABLE_CHECK\t9\t2\t4\tMathlib.ax\n"))):
+        fails.append("(h19) a table check blind to an upstream axiom was accepted")
+    for label, text in (("(h20) duplicate table check",
+                         with_check("TABLE_CHECK\t9\t2\t4\t\nTABLE_CHECK\t9\t2\t4\t\n")),
+                        ("(h21) query output without its table check", with_check(""))):
+        try:
+            parse_query_output(text)
+            fails.append(f"{label} was accepted")
+        except ValueError:
+            pass
     return fails
 
 
@@ -861,7 +1005,7 @@ def main() -> int:
               f"{anchor_global} censused; "
               f"module_totals over {len(mt)} modules sum to pure "
               f"{census['pure']} and scanned {census['scanned']}; "
-              f"hermetic fixtures h1-h14 pass")
+              f"hermetic fixtures h1-h21 pass")
         return 0
 
     if args.summary or True:

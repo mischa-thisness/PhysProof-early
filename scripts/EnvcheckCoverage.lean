@@ -78,24 +78,33 @@ unsafe def envcheckAction : IO Unit := do
       throw <| IO.userError s!"invalid PHYSPROOF_ENVCHECK_WORKERS: {workersStr}"
     if numWorkers == 0 || numWorkers > 64 then
       throw <| IO.userError s!"invalid PHYSPROOF_ENVCHECK_WORKERS (must be 1..64): {workersStr}"
+    -- Acknowledge only modules whose replay returned: each worker reports the
+    -- names it actually replayed, and the union is printed from this thread
+    -- (worker-task output escapes `lean --json` capture). Printing the input
+    -- list instead would let a loop that skipped a module read as complete.
+    let mut replayed : Array String := #[]
     if numWorkers == 1 then
       for arg in arr do
         replayFromImports arg.toName
+        replayed := replayed.push arg
     else
-      let mut workers : Array (Task (Except IO.Error Unit)) := #[]
+      let mut workers : Array (Task (Except IO.Error (Array String))) := #[]
       for w in [0:numWorkers] do
         let t ← IO.asTask do
           let mut idx := w
+          let mut done : Array String := #[]
           while h : idx < arr.size do
             replayFromImports arr[idx].toName
+            done := done.push arr[idx]
             idx := idx + numWorkers
+          return done
         workers := workers.push t
       for w in workers do
         match w.get with
-        | .ok () => pure ()
+        | .ok done => replayed := replayed ++ done
         | .error e => throw e
-    for arg in arr do
-      IO.println <| Json.compress <| Json.mkObj [("replayed", toJson arg)]
+    for name in replayed.qsort (· < ·) do
+      IO.println <| Json.compress <| Json.mkObj [("replayed", toJson name)]
   | _ => throw <| IO.userError s!"unsupported envcheck action: {action}"
 
 -- LeanChecker already defines `main`. A #eval entrypoint lets us reuse its
