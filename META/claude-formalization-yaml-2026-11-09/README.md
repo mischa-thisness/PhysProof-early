@@ -6,7 +6,11 @@ the Stacks review thread on 2026-11-09, Mischa ruled 4y: generate PhysProof's `f
 
 **What is committed.** Only the generator, `scripts/generate-formalization-yaml.py`. Its output is
 not committed: a manifest at the repo root, or anywhere in the mirrored tree, would publish counts.
-The script refuses to write the repo-root `formalization.yaml`, and exits with code 2 if asked to.
+
+**Where it may write.** With `--out`, the script refuses any path inside a git work tree and exits 2.
+That covers this checkout, every worktree `git worktree list` reports, and any directory that
+`git rev-parse --show-toplevel` places in a work tree. Redirecting stdout (`> formalization.yaml`)
+is not guarded. `--review-status` accepts only `agent-reviewed` and `self-assessed`.
 
 **Run.**
 ```sh
@@ -17,20 +21,26 @@ python3 -I -B scripts/generate-formalization-yaml.py \
 ```
 The schema is
 https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json.
-The first local draft, generated at `cf0cea83f` on 2026-11-09, validates against it. That draft sits
+The local draft is regenerated in place by each run; its header records the HEAD, the generator's sha256 (with "(dirty)" when the script differs from HEAD) and each store's `generated` stamp. The draft made by the version that fixed the integrator's review validates against the schema. That draft sits
 outside the repository, at the `--out` path above.
 
-**Where each value comes from.** All values are read at run time; none is typed in by hand.
+**Where each value comes from.** Every count, axiom name and declaration name is read at run time.
+Descriptive fields (project, sources, classification, scope, automation and review notes) are fixed
+text in the script. The output's header records each store's `generated` stamp, and marks a store
+"(dirty)" when it differs from HEAD.
 
 | Field | Source |
 |---|---|
 | `status.sorry_count` | `.sorry-db` `stats`: open plus permanent-by-design |
-| `status.axioms` | The kernel three, `sorryAx` and the native_decide auxiliaries from `.axiom-closure-census.json`, plus every declared axiom in `.axiom-stratification.json` |
-| `status.main_results` | The headline theorems in `docs/pillar-criteria.json`. Each gets its non-kernel axiom closure from the census, and its existence is checked against `.decl-index.json`. A pillar name the tree lacks is marked NOT FOUND. |
-| `fidelity.divergences` | Counts of permanent sorrys, placeholder axioms and native_decide auxiliaries. The schema has no field for permanent admissions, so this text says it. |
+| `status.axioms` | The kernel three (fixed in the script), then every census carrier by full name: declared axioms, `sorryAx` and the native_decide auxiliaries. The census count is cross-checked against `.axiom-stratification.json`; a mismatch is stated in `fidelity.divergences`. |
+| `status.main_results` | The headline theorems in `docs/pillar-criteria.json`, each resolved through `.decl-index.json` to its full name and file. Each note gives the result's honest-count kind from `.sorry-db` (for example `specified`: the conclusion is taken as hypotheses), or says it is untracked. A result whose module is outside census coverage gets no axioms. A pillar name the tree lacks is marked NOT FOUND. A short name with several matches gets no axioms. Each resolved result lists the non-kernel axioms the census finds in its closure. The kernel three are listed but not measured per result, because the census does not record them. |
+| `fidelity.divergences` | Counts of permanent sorrys, the open or permanent sorrys in theorems named `*_unconditional` (a name rule, listed), declared axioms named `*.placeholder`, and native_decide auxiliaries, plus a name-level cross-check of census against stratification. All are computed from the stores. The schema has no field for permanent admissions, so this text says it. |
 | `review.status` | `--review-status`, default "agent-reviewed". The published wording is Mischa's choice. |
 
 **Limits.**
 - The v0.4 schema tolerates unknown keys, so "valid" checks the required structure, not the content.
-- Each main result's closure is looked up by short name in the census. A short name shared by
-  several constants is reported as such rather than resolved.
+- Each main result is resolved by short name in `.decl-index.json`. The index is generated at
+  deploy, so it can lag the tree. A short name shared by several declarations is reported, and gets
+  no axioms.
+- Each main result's closure is read from the census by full name. A private constant matches by
+  its suffix.
