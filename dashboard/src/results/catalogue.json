@@ -1,0 +1,693 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "2111aff66de066fc0111abcd35f082055b9caace",
+  "authoredAt": "2026-11-09",
+  "author": "Codex",
+  "results": [
+    {
+      "declaration": "PhysProof.GridAreaLaw.threeBoxClusterCoherent_full_information_iff",
+      "title": "Where can one classical bit be read?",
+      "domain": "Quantum information",
+      "role": "theorem",
+      "summary": "For a particular pair of quantum states on a 3×3 grid, a region reveals the whole classical label exactly when it contains (1,2), contains (1,1), or contains both (0,1) and (0,0).",
+      "explanation": [
+        "Prepare one of two specified, normalized, orthogonal quantum states, called the coherent plus and minus states, with equal probability. The question is what someone can learn about that classical choice when they can measure only a selected part of the grid. The theorem gives an exact answer for every subset of the nine sites.",
+        "Some regions have a binary measurement that identifies the label perfectly. Its measured information is log 2 in natural-logarithm units, equivalent to one bit. A region qualifies if it contains either of the sites (1,2) and (1,1), or the two sites (0,1) and (0,0) together. Extra sites do not invalidate eligibility. These coordinates denote individual sites; they are not the larger regions used elsewhere in the cluster construction.",
+        "Outside that criterion, the two reduced states are identical. The companion theorem then says that every measurement with finitely many outcomes has zero information about the label. This makes the boundary substantive: even a six-site region can reveal nothing, while a suitable one-site region can reveal the full bit. An eligible region still permits deliberately uninformative measurements; the result is about what can be obtained."
+      ],
+      "scope": [
+        "The ensemble is the actual reduced-state pair threeBoxClusterCoherentPlus/Minus on Vertex 3, with local configuration dimension 2 and uniform label distribution on Fin 2.",
+        "The region A is any finite subset of the 3×3 grid. Eligibility is (1,2)∈A or (1,1)∈A or both (0,1)∈A and (0,0)∈A.",
+        "The positive statement is existence of a two-outcome POVM attaining Real.log 2. The zero-information companion quantifies over every finite outcome type.",
+        "The interactive grid evaluates this finite region criterion. It is an illustration of the statement, not a fresh Lean proof or a physical simulation."
+      ],
+      "nonClaims": [
+        "This does not recover an arbitrary unknown quantum state or establish quantum error correction.",
+        "It does not assert that every measurement on an eligible region is informative.",
+        "It does not supply a general theorem about all cluster states, all lattice sizes, biased label probabilities or noisy preparations."
+      ],
+      "declarations": [
+        {
+          "name": "PhysProof.GridAreaLaw.threeBoxClusterCoherent_full_information_iff",
+          "file": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean",
+          "line": 87,
+          "relation": "Primary equivalence",
+          "statement": "theorem threeBoxClusterCoherent_full_information_iff (A : Finset (Vertex 3)) :\n    (∃ Λ : POVM (Fin 2) (RegionConfiguration 2 A),\n      measuredInformation (ProbDistribution.uniform : ProbDistribution (Fin 2))\n        (threeBoxClusterCoherentRegionEnsemble A) Λ = Real.log 2) ↔\n      (1, 2) ∈ A ∨ (1, 1) ∈ A ∨ ((0, 1) ∈ A ∧ (0, 0) ∈ A)",
+          "contextNote": "Exact source excerpt in namespace PhysProof.GridAreaLaw.",
+          "sourceSha256": "9eb2235de476a32a2ba35942836227b2a10da966dcc5963172ffdac56991ec46"
+        },
+        {
+          "name": "PhysProof.GridAreaLaw.threeBoxClusterCoherentRegionReadout_information",
+          "file": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean",
+          "line": 37,
+          "relation": "Constructed binary readout",
+          "statement": "theorem threeBoxClusterCoherentRegionReadout_information (A : Finset (Vertex 3))\n    (hA : (1, 2) ∈ A ∨ (1, 1) ∈ A ∨ ((0, 1) ∈ A ∧ (0, 0) ∈ A)) :\n    measuredInformation (ProbDistribution.uniform : ProbDistribution (Fin 2))\n      (threeBoxClusterCoherentRegionEnsemble A) (threeBoxClusterCoherentRegionReadout A hA) =\n        Real.log 2",
+          "contextNote": "Exact source excerpt in namespace PhysProof.GridAreaLaw.",
+          "sourceSha256": "9eb2235de476a32a2ba35942836227b2a10da966dcc5963172ffdac56991ec46"
+        },
+        {
+          "name": "PhysProof.GridAreaLaw.threeBoxClusterCoherent_measuredInformation_zero_of_not_criterion",
+          "file": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean",
+          "line": 61,
+          "relation": "Zero-information converse",
+          "statement": "theorem threeBoxClusterCoherent_measuredInformation_zero_of_not_criterion\n    (A : Finset (Vertex 3))\n    (hA : ¬ ((1, 2) ∈ A ∨ (1, 1) ∈ A ∨ ((0, 1) ∈ A ∧ (0, 0) ∈ A)))\n    {X : Type*} [Fintype X] [DecidableEq X]\n    (Λ : POVM X (RegionConfiguration 2 A)) :\n    measuredInformation (ProbDistribution.uniform : ProbDistribution (Fin 2))\n      (threeBoxClusterCoherentRegionEnsemble A) Λ = 0",
+          "contextNote": "Exact source excerpt in namespace PhysProof.GridAreaLaw.",
+          "sourceSha256": "9eb2235de476a32a2ba35942836227b2a10da966dcc5963172ffdac56991ec46"
+        }
+      ],
+      "empirical": {
+        "status": "not_attached",
+        "text": "No experimental measurement is attached to this result page. Its mathematical claim and any physical application have separate evidential requirements.",
+        "rows": []
+      },
+      "semanticReview": {
+        "status": "not_recorded",
+        "text": "No independent semantic review is attached to this page."
+      },
+      "machineEvidence": {
+        "status": "source_inspected",
+        "text": "Source inspection at the pinned revision checked the declaration, its surrounding definitions and this page’s scope. This page does not certify a Lean build, an axiom-closure audit or an independent replay."
+      },
+      "workflow": {
+        "status": "source_integrated",
+        "text": "The Lean source is present in pinned main revision 2111aff66de066fc0111abcd35f082055b9caace. This page’s editorial text has its own review and publication steps; source presence does not establish either."
+      },
+      "analogy": {
+        "text": "Think of a secret chosen by a fair coin and stored across nine lockers. Two particular lockers each reveal it, and another pair reveals it only together. Merely opening more lockers is less important than opening the right combination.",
+        "confidence": 76,
+        "breaks": "The lockers stand for subsystems of quantum states, and opening means choosing a measurement. The secret here is one classical label, not an arbitrary quantum message."
+      },
+      "interactive": "cluster"
+    },
+    {
+      "declaration": "PhysProof.hasGap_iff_finiteSpectrumHasGap",
+      "title": "When a finite gap detector tells the truth",
+      "domain": "It from Bit",
+      "role": "theorem",
+      "summary": "The Boolean gap check agrees exactly with a mathematical gap predicate on a finite list of natural-number energy labels.",
+      "explanation": [
+        "A detector returning “yes” is useful only when its output means what we intended. This theorem connects the executable Boolean hasGap to an explicit proposition: zero is present, at least one excited label is present, and all nonzero labels lie at or above some natural number Δ≥2.",
+        "The two directions matter. A successful computation supplies a witness for the proposition, and any spectrum satisfying the proposition makes the computation return true. The use of natural numbers makes the gap here discrete: there must be at least one missing integer label above zero. A list containing only the ground label does not qualify, because the definition also requires an excitation.",
+        "This is a small, exact bridge between computation and mathematics. It becomes useful to the separate tiny-program page, which connects the same predicate to an interpreter run. The finite encoding must be justified separately before this can say anything about a physical Hamiltonian."
+      ],
+      "scope": [
+        "FiniteSpectrum is a finite list of natural-number labels; the theorem does not assume a continuum spectrum.",
+        "FiniteSpectrumHasGap requires 0 in the list, Δ≥2, no positive label below Δ, and at least one label at or above Δ.",
+        "The existential Δ records a qualifying discrete gap; the theorem does not compute the largest possible gap width."
+      ],
+      "nonClaims": [
+        "No quantum field theory or continuum mass gap is constructed here.",
+        "A natural-number label is not automatically a measured energy in a physical unit.",
+        "The theorem does not justify discretizing or truncating a real operator’s spectrum."
+      ],
+      "declarations": [
+        {
+          "name": "PhysProof.hasGap_iff_finiteSpectrumHasGap",
+          "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+          "line": 233,
+          "relation": "Primary equivalence",
+          "statement": "theorem hasGap_iff_finiteSpectrumHasGap (spec : FiniteSpectrum) :\n    hasGap spec = true ↔ ∃ Δ : Nat, FiniteSpectrumHasGap spec Δ",
+          "contextNote": "Exact source excerpt in namespace PhysProof.",
+          "sourceSha256": "04e82b1519ea7bfaa1aa295f14093e31c9a8d25fa24c052ebd31af4148938dca"
+        }
+      ],
+      "empirical": {
+        "status": "not_attached",
+        "text": "No experimental measurement is attached to this result page. Its mathematical claim and any physical application have separate evidential requirements.",
+        "rows": []
+      },
+      "semanticReview": {
+        "status": "not_recorded",
+        "text": "No independent semantic review is attached to this page."
+      },
+      "machineEvidence": {
+        "status": "source_inspected",
+        "text": "Source inspection at the pinned revision checked the declaration, its surrounding definitions and this page’s scope. This page does not certify a Lean build, an axiom-closure audit or an independent replay."
+      },
+      "workflow": {
+        "status": "source_integrated",
+        "text": "The Lean source is present in pinned main revision 2111aff66de066fc0111abcd35f082055b9caace. This page’s editorial text has its own review and publication steps; source presence does not establish either."
+      },
+      "analogy": {
+        "text": "It is like checking a seating chart: seat zero is occupied, someone sits farther along, and there is at least one empty numbered seat between the ground seat and every other occupant. The program and the written rule give the same answer.",
+        "confidence": 90,
+        "breaks": "The seating chart models a finite list of integer labels. Real energy spectra may be continuous, and their physical interpretation is additional work."
+      },
+      "relatedDeclarations": [
+        "PhysProof.ItFromBit.ShortGapDetector.it_from_bit_tiny_fuel_sharp"
+      ]
+    },
+    {
+      "declaration": "PhysProof.ItFromBit.ShortGapDetector.it_from_bit_tiny_fuel_sharp",
+      "title": "Why this tiny detector needs 19 fuel",
+      "domain": "It from Bit",
+      "role": "theorem",
+      "summary": "For this particular interpreter and program, the gap/output equivalence holds for every encoded finite spectrum exactly when the fuel parameter is at least 19.",
+      "explanation": [
+        "The same discrete gap question can be asked through a tiny Brainfuck program. The input is not an arbitrary byte tape: encodeUnary prepares a specific representation of a finite spectrum. The result states an exact cutoff for the interpreter’s fuel parameter. At every fuel value at least 19, the program prints [1] exactly when that encoded spectrum has the defined gap.",
+        "The lower boundary is tested on a real counterexample to a smaller allowance: the encoding of [0,2] has a gap, but at fuel 18 the run has not halted. The theorem combines that control with the all-input correctness argument. This is an exact threshold within the stated interpreter semantics, rather than a timing estimate for a computer.",
+        "The encoding is part of the achievement. A companion control shows that the tiny program and the larger in-tree detector disagree on [2,1], which is outside the encoding’s image. Two programs can implement the same question on valid representations while behaving differently on other byte tapes."
+      ],
+      "scope": [
+        "The quantified inputs are all FiniteSpectrum values after encodeUnary.",
+        "Fuel is the natural-number parameter of bfRunOnInput; the theorem concerns this program and interpreter.",
+        "The success event is the exact output some [1]. The supporting controls include both a gapped input [0,2] and a gapless input [0,1,2]."
+      ],
+      "nonClaims": [
+        "Nineteen is not a universal minimum program size or a lower bound for every algorithm.",
+        "The theorem does not give wall-clock runtime, physical energy cost or a complexity theorem for arbitrary input representations.",
+        "It does not establish agreement between the detectors on every byte tape."
+      ],
+      "declarations": [
+        {
+          "name": "PhysProof.ItFromBit.ShortGapDetector.it_from_bit_tiny_fuel_sharp",
+          "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+          "line": 682,
+          "relation": "Exact fuel equivalence",
+          "statement": "theorem it_from_bit_tiny_fuel_sharp (fuel : Nat) :\n    (∀ spec : FiniteSpectrum, (∃ Δ : Nat, FiniteSpectrumHasGap spec Δ) ↔\n      bfRunOnInput tinyGapDetector (encodeUnary spec) fuel = some [1]) ↔ 19 ≤ fuel",
+          "contextNote": "Exact source excerpt in namespace PhysProof.ItFromBit.ShortGapDetector.",
+          "sourceSha256": "dccda2e5d814ea3c31fa197e0169dddecfbe8c754b40c4633306d6fa142b4bf0"
+        },
+        {
+          "name": "PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_both_verdicts",
+          "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+          "line": 662,
+          "relation": "Positive and negative input controls",
+          "statement": "theorem tinyGapDetector_both_verdicts :\n    bfRunOnInput tinyGapDetector (encodeUnary [0, 2]) 100 = some [1] ∧\n    bfRunOnInput tinyGapDetector (encodeUnary [0, 1, 2]) 100 = some [0]",
+          "contextNote": "Exact source excerpt in namespace PhysProof.ItFromBit.ShortGapDetector.",
+          "sourceSha256": "dccda2e5d814ea3c31fa197e0169dddecfbe8c754b40c4633306d6fa142b4bf0"
+        },
+        {
+          "name": "PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_differs_off_image",
+          "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+          "line": 634,
+          "relation": "Off-encoding disagreement control",
+          "statement": "theorem tinyGapDetector_differs_off_image :\n    bfRunOnInput tinyGapDetector [2, 1] 100 = some [1] ∧\n    bfRunOnInput gapDetectorUnaryAST [2, 1] 1250 = some [0]",
+          "contextNote": "Exact source excerpt in namespace PhysProof.ItFromBit.ShortGapDetector.",
+          "sourceSha256": "dccda2e5d814ea3c31fa197e0169dddecfbe8c754b40c4633306d6fa142b4bf0"
+        }
+      ],
+      "empirical": {
+        "status": "not_attached",
+        "text": "No experimental measurement is attached to this result page. Its mathematical claim and any physical application have separate evidential requirements.",
+        "rows": []
+      },
+      "semanticReview": {
+        "status": "not_recorded",
+        "text": "No independent semantic review is attached to this page."
+      },
+      "machineEvidence": {
+        "status": "source_inspected",
+        "text": "Source inspection at the pinned revision checked the declaration, its surrounding definitions and this page’s scope. This page does not certify a Lean build, an axiom-closure audit or an independent replay."
+      },
+      "workflow": {
+        "status": "source_integrated",
+        "text": "The Lean source is present in pinned main revision 2111aff66de066fc0111abcd35f082055b9caace. This page’s editorial text has its own review and publication steps; source presence does not establish either."
+      },
+      "analogy": {
+        "text": "A tiny reader understands a prescribed ticket format. Give it enough interpreter allowance and it answers every valid ticket correctly; feed it an unrelated scrap of paper and its answer need not match a different reader’s.",
+        "confidence": 82,
+        "breaks": "The allowance is a formal fuel parameter, not elapsed time. Validity refers to a mathematical encoding, not a file-format parser that has itself been measured."
+      },
+      "relatedDeclarations": [
+        "PhysProof.hasGap_iff_finiteSpectrumHasGap"
+      ]
+    },
+    {
+      "declaration": "PhysProof.UnboundedOperator.gappedOperator_spectrum",
+      "title": "An actual operator with a spectral gap",
+      "domain": "Yang–Mills foundations",
+      "role": "model_dependent_result",
+      "summary": "An explicitly defined multiplication operator on L²(ℝ) has spectrum {0}∪[Δ,∞) when Δ>0.",
+      "explanation": [
+        "A spectral gap can be made concrete before confronting interacting quantum fields. This model multiplies a square-integrable function by a real function g: g(x)=0 for x≤0, and g(x)=x+Δ for x>0. The theorem computes the spectrum of the resulting unbounded operator exactly.",
+        "Zero belongs to the spectrum, and the rest begins at Δ. Although g never takes the value Δ on the positive half-line, values arbitrarily close to Δ occur on sets of positive measure. That is why the spectral set includes its endpoint. The proof connects the multiplication operator’s spectrum to the symbol’s essential range, which accounts for measure rather than isolated point values.",
+        "This supplies a useful explicit example of the mathematical shape “vacuum level, empty interval, continuum above it.” It also separates a genuine constructed model from the much larger Yang–Mills target: choosing a symbol with a gap is not the task of deriving the interacting theory’s Hamiltonian and proving that it has one."
+      ],
+      "scope": [
+        "The Hilbert space is Lp ℂ 2 with Lebesgue measure on ℝ, and the operator is the specified gappedOperator Δ.",
+        "The spectrum uses the repository’s unbounded-operator framework; Δ is a strictly positive real number.",
+        "The spectral set is {0} together with real complex numbers whose real part is at least Δ."
+      ],
+      "nonClaims": [
+        "This does not construct a four-dimensional Yang–Mills quantum field theory.",
+        "It does not establish a unique vacuum; functions supported on the nonpositive half-line already illustrate the degeneracy of this toy construction.",
+        "It is not a measured particle spectrum or evidence for a particular experimental mass."
+      ],
+      "declarations": [
+        {
+          "name": "PhysProof.UnboundedOperator.gappedOperator_spectrum",
+          "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+          "line": 201,
+          "relation": "Exact spectrum",
+          "statement": "theorem gappedOperator_spectrum (Δ : ℝ) (hΔ : 0 < Δ) :\n    (gappedOperator Δ).spectrum = gapSet Δ",
+          "contextNote": "Exact source excerpt in namespace PhysProof.UnboundedOperator.",
+          "sourceSha256": "45af65278304d1c812da8751d17f1885a209c9ac68ceb3d8ea650cc9494d65eb"
+        },
+        {
+          "name": "PhysProof.UnboundedOperator.gappedOperator_has_gap",
+          "file": "PhysProof/Analysis/UnboundedOperator/MassGapToyModel.lean",
+          "line": 208,
+          "relation": "Gap consequence",
+          "statement": "theorem gappedOperator_has_gap (Δ : ℝ) (hΔ : 0 < Δ) :\n    (0 : ℂ) ∈ (gappedOperator Δ).spectrum ∧\n      ∀ z : ℂ, z.im = 0 → 0 < z.re → z.re < Δ → z ∉ (gappedOperator Δ).spectrum",
+          "contextNote": "Exact source excerpt in namespace PhysProof.UnboundedOperator.",
+          "sourceSha256": "45af65278304d1c812da8751d17f1885a209c9ac68ceb3d8ea650cc9494d65eb"
+        }
+      ],
+      "empirical": {
+        "status": "not_attached",
+        "text": "No experimental measurement is attached to this result page. Its mathematical claim and any physical application have separate evidential requirements.",
+        "rows": []
+      },
+      "semanticReview": {
+        "status": "not_recorded",
+        "text": "No independent semantic review is attached to this page."
+      },
+      "machineEvidence": {
+        "status": "source_inspected",
+        "text": "Source inspection at the pinned revision checked the declaration, its surrounding definitions and this page’s scope. This page does not certify a Lean build, an axiom-closure audit or an independent replay."
+      },
+      "workflow": {
+        "status": "source_integrated",
+        "text": "The Lean source is present in pinned main revision 2111aff66de066fc0111abcd35f082055b9caace. This page’s editorial text has its own review and publication steps; source presence does not establish either."
+      },
+      "analogy": {
+        "text": "Picture a ground platform at height zero and a ramp whose lowest limiting height is Δ. There is no platform or ramp in between. The spectrum records the ground level and the whole closed ramp of allowed spectral values.",
+        "confidence": 83,
+        "breaks": "A spectrum is a set associated with an operator, not a collection of physical platforms. The endpoint can be spectral without being an eigenvalue."
+      },
+      "relatedDeclarations": [
+        "PhysProof.yang_mills_existence_and_mass_gap_unconditional"
+      ]
+    },
+    {
+      "declaration": "PhysProof.FreeScalarRemoteBoxGrowingBudget.eventually_remote_box_error_floor_of_weighted_budget",
+      "title": "When a growing budget still leaves an error floor",
+      "domain": "Quantum field theory",
+      "role": "model_dependent_result",
+      "summary": "In the specified massive free-field model, a remote operator cannot approximate a fixed target arbitrarily well on the vacuum if its norm budget times the proved decay tends to zero.",
+      "explanation": [
+        "Fix a local operator A in the reference box and a target operator D with nonzero vacuum covariance with A. Now move a second box farther away and permit any operator B inside it, subject to a distance-dependent norm budget K(L). The question is whether B can reproduce D’s action on the vacuum as the box recedes.",
+        "The theorem gives a uniform obstruction under a precise premise: K(L)·exp[−2πm(L−4)] must tend to zero, with m>0 and a nonnegative budget. For all sufficiently large L, every permitted B has approximation error at least ‖cov(A,D)‖/(2‖A‖), a strictly positive number. The lower bound concerns the vector norm of (B−D) acting on the vacuum.",
+        "A growing budget can still satisfy this condition. The companion theorem covers exponential budgets K₀·exp[α(L−4)] whenever K₀≥0 and α<2πm. With positive K₀ and α, the allowance grows without bound while the obstruction survives. At the critical exponent the weighted budget becomes K₀; the boundary control only shows that a positive K₀ fails this sufficient premise."
+      ],
+      "scope": [
+        "Context parameters are m:ℝ with hm:0<m. A belongs to the algebra of the fixed box; D is an operator of the specified free-field construction.",
+        "The hypothesis vacuumCovariance m hm A D ≠ 0 is essential to the positive floor.",
+        "The result quantifies eventually over translation L and then over every B in translatedBox L with operator norm at most K(L).",
+        "The weighted-budget condition is K(L)·exp[−(2πm)(L−4)]→0. It is an assumption of the general theorem, proved for the stated subcritical exponential family."
+      ],
+      "nonClaims": [
+        "The result does not say that the error tends to 1 or compute an optimal asymptotic error.",
+        "It does not prove that critical or faster-growing budgets suffice for approximation.",
+        "It does not construct local approximants, establish Reeh–Schlieder density, or cover arbitrary moving regions."
+      ],
+      "declarations": [
+        {
+          "name": "PhysProof.FreeScalarRemoteBoxGrowingBudget.eventually_remote_box_error_floor_of_weighted_budget",
+          "file": "PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean",
+          "line": 36,
+          "relation": "General conditional error floor",
+          "statement": "theorem eventually_remote_box_error_floor_of_weighted_budget\n    (A : regionAlgebra m hm box) (D : Op m hm)\n    (hne : vacuumCovariance m hm A D ≠ 0) (K : ℝ → ℝ) (_hK : ∀ L, 0 ≤ K L)\n    (hbudget : Tendsto (fun L => K L * Real.exp (-(2 * Real.pi * m) * (L - 4)))\n      atTop (𝓝 0)) :\n    0 < ‖vacuumCovariance m hm A D‖ / (2 * ‖(A : Op m hm)‖) ∧\n    ∀ᶠ L : ℝ in atTop, ∀ B : regionAlgebra m hm (translatedBox L),\n      ‖(B : Op m hm)‖ ≤ K L →\n        ‖vacuumCovariance m hm A D‖ / (2 * ‖(A : Op m hm)‖) ≤\n          ‖((B : Op m hm) - D) (vacuum (OneParticleSpace m hm))‖",
+          "contextNote": "Exact source excerpt in namespace PhysProof.FreeScalarRemoteBoxGrowingBudget. The surrounding source declares variable (m : ℝ) (hm : 0 < m). Those context parameters are used by the displayed theorem and are not repeated in its source header. The open namespaces at lines 26–29 resolve the operator, vacuum and box notation.",
+          "sourceSha256": "e38b1cc713d0ace0c096bfa84a072b043a8228c2b84aefb1aeec54b4b873594c"
+        },
+        {
+          "name": "PhysProof.FreeScalarRemoteBoxGrowingBudget.eventually_remote_box_error_floor_of_subcritical_budget",
+          "file": "PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean",
+          "line": 95,
+          "relation": "Subcritical exponential family",
+          "statement": "theorem eventually_remote_box_error_floor_of_subcritical_budget\n    (A : regionAlgebra m hm box) (D : Op m hm)\n    (hne : vacuumCovariance m hm A D ≠ 0) (K₀ : ℝ) (hK₀ : 0 ≤ K₀)\n    (α : ℝ) (hα : α < 2 * Real.pi * m) :\n    0 < ‖vacuumCovariance m hm A D‖ / (2 * ‖(A : Op m hm)‖) ∧\n    ∀ᶠ L : ℝ in atTop, ∀ B : regionAlgebra m hm (translatedBox L),\n      ‖(B : Op m hm)‖ ≤ exponentialBudget K₀ α L →\n        ‖vacuumCovariance m hm A D‖ / (2 * ‖(A : Op m hm)‖) ≤\n          ‖((B : Op m hm) - D) (vacuum (OneParticleSpace m hm))‖",
+          "contextNote": "Exact source excerpt in namespace PhysProof.FreeScalarRemoteBoxGrowingBudget. The surrounding source declares variable (m : ℝ) (hm : 0 < m). Those context parameters are used by the displayed theorem and are not repeated in its source header. The open namespaces at lines 26–29 resolve the operator, vacuum and box notation.",
+          "sourceSha256": "e38b1cc713d0ace0c096bfa84a072b043a8228c2b84aefb1aeec54b4b873594c"
+        },
+        {
+          "name": "PhysProof.FreeScalarRemoteBoxGrowingBudget.critical_budget_not_tendsto_zero",
+          "file": "PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean",
+          "line": 125,
+          "relation": "Scalar boundary control",
+          "statement": "theorem critical_budget_not_tendsto_zero (K₀ : ℝ) (hK₀ : 0 < K₀) :\n    ¬ Tendsto (fun L : ℝ => exponentialBudget K₀ (2 * Real.pi * m) L *\n      Real.exp (-(2 * Real.pi * m) * (L - 4))) atTop (𝓝 0)",
+          "contextNote": "Exact source excerpt in namespace PhysProof.FreeScalarRemoteBoxGrowingBudget. The surrounding source declares variable (m : ℝ) (hm : 0 < m). This scalar statement uses m; the displayed header does not repeat that context parameter.",
+          "sourceSha256": "e38b1cc713d0ace0c096bfa84a072b043a8228c2b84aefb1aeec54b4b873594c"
+        }
+      ],
+      "empirical": {
+        "status": "not_attached",
+        "text": "No experimental measurement is attached to this result page. Its mathematical claim and any physical application have separate evidential requirements.",
+        "rows": []
+      },
+      "semanticReview": {
+        "status": "not_recorded",
+        "text": "No independent semantic review is attached to this page."
+      },
+      "machineEvidence": {
+        "status": "source_inspected",
+        "text": "Source inspection at the pinned revision checked the declaration, its surrounding definitions and this page’s scope. This page does not certify a Lean build, an axiom-closure audit or an independent replay."
+      },
+      "workflow": {
+        "status": "source_integrated",
+        "text": "The Lean source is present in pinned main revision 2111aff66de066fc0111abcd35f082055b9caace. This page’s editorial text has its own review and publication steps; source presence does not establish either."
+      },
+      "analogy": {
+        "text": "Moving a workshop farther away weakens the connection it can use. Giving the workshop more resources still cannot close the mismatch when its budget grows more slowly than that connection decays.",
+        "confidence": 57,
+        "breaks": "The formal resources are operator norms and the mismatch is a vacuum-vector norm. This is not a communications experiment, a signal-speed result or an energy-cost measurement."
+      },
+      "relatedDeclarations": [
+        "PhysProof.UnboundedOperator.gappedOperator_spectrum"
+      ]
+    },
+    {
+      "declaration": "PhysProof.bekenstein_bounds_finiteSpectrum",
+      "title": "The Bekenstein interface assumes its bound",
+      "domain": "Information and physical models",
+      "role": "specification",
+      "summary": "This declaration rewrites an assumed limit on a finite spectrum’s length into the exponential formula that defines the named Bekenstein bound.",
+      "explanation": [
+        "Named mathematical interfaces help different modules speak the same language. Here bekensteinMaxStates R E is defined as exp(2πRE). The theorem says that if the length of a finite spectrum is at most that named quantity, then it is at most the explicit exponential expression.",
+        "The premise and conclusion become identical when the definitions are unfolded. The proof therefore passes along the hypothesis. That is useful as an interface statement, but its physical meaning is not an additional deduction: this declaration does not establish that an actual region of radius R and energy E satisfies the assumed bound.",
+        "Keeping this page beside more substantive theorems makes a distinction visible that a single “proved” badge would hide. A formal specification can state how a physical assumption would constrain a representation while leaving both the justification of that assumption and the connection to an apparatus as separate work."
+      ],
+      "scope": [
+        "R and E are real numbers with positive-radius and positive-energy hypotheses; the spectrum is a FiniteSpectrum.",
+        "The premise already bounds spec.length by bekensteinMaxStates R E.",
+        "The conclusion unfolds bekensteinMaxStates and bekensteinBound to Real.exp (2 * Real.pi * R * E). The positivity hypotheses are unused by this proof."
+      ],
+      "nonClaims": [
+        "This is not a derivation of the Bekenstein entropy bound from gravitation or quantum field theory.",
+        "There is no PhysicallyRealizable predicate in this statement.",
+        "It does not prove that every physical spectrum is finite or identify list length with a general system’s information capacity."
+      ],
+      "declarations": [
+        {
+          "name": "PhysProof.bekenstein_bounds_finiteSpectrum",
+          "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
+          "line": 346,
+          "relation": "Definitional interface",
+          "statement": "theorem bekenstein_bounds_finiteSpectrum (R E : ℝ) (hR : 0 < R) (hE : 0 < E)\n    (spec : FiniteSpectrum) :\n    -- Antecedent: the length is bounded by the named limit bekensteinMaxStates R E\n    -- (no physical-realizability predicate appears in this statement)\n    (spec.length : ℝ) ≤ bekensteinMaxStates R E →\n    -- This is a tautology by assumption, but the TYPE SIGNATURE is the point:\n    -- it formally connects FiniteSpectrum to bekensteinMaxStates\n    (spec.length : ℝ) ≤ Real.exp (2 * Real.pi * R * E)",
+          "contextNote": "Exact source excerpt in namespace PhysProof.",
+          "sourceSha256": "896a436f0551328c4c771241a7f6341eff388351280acf8c02e3d55955d75cd6"
+        }
+      ],
+      "empirical": {
+        "status": "not_attached",
+        "text": "No experimental measurement is attached to this result page. Its mathematical claim and any physical application have separate evidential requirements.",
+        "rows": []
+      },
+      "semanticReview": {
+        "status": "not_recorded",
+        "text": "No independent semantic review is attached to this page."
+      },
+      "machineEvidence": {
+        "status": "source_inspected",
+        "text": "Source inspection at the pinned revision checked the declaration, its surrounding definitions and this page’s scope. This page does not certify a Lean build, an axiom-closure audit or an independent replay."
+      },
+      "workflow": {
+        "status": "source_integrated",
+        "text": "The Lean source is present in pinned main revision 2111aff66de066fc0111abcd35f082055b9caace. This page’s editorial text has its own review and publication steps; source presence does not establish either."
+      },
+      "analogy": {
+        "text": "A contract calls a limit “the capacity.” This statement replaces that label with the formula printed in the contract. It checks that the two descriptions match; it does not show that a real container obeys the contract.",
+        "confidence": 95,
+        "breaks": "The container is an analogy for a physical interpretation that is absent from this theorem’s type."
+      },
+      "relatedDeclarations": [
+        "PhysProof.hasGap_iff_finiteSpectrumHasGap"
+      ]
+    },
+    {
+      "declaration": "PhysProof.Awareness.AlphabetRelativity.isAware_not_determined_by_expressive_data",
+      "title": "Same descriptions, different AWARENESS outcomes",
+      "domain": "AWARENESS",
+      "role": "model_dependent_result",
+      "summary": "Two constructed systems share their substrate, alphabet, encoding, target, classifier and benchmark, yet differ on the formal IsAware predicate because their interpreters behave differently.",
+      "explanation": [
+        "The example holds the descriptive data fixed and changes what executes. Both systems encode a Boolean state p as [p] and have the same target [true,p]. The executable interpreter concatenates its program with its input, so the program [true] reaches that target for every state. The inert interpreter ignores its program and merely returns [p], so it cannot do so.",
+        "The headline theorem records all the shared fields and the opposing outcomes. The executable system satisfies IsAware at tolerance 0.03; the inert one fails because it lacks alphabetization closure. The point is a precise separation: possessing the same symbols and descriptions does not determine this formal operational property.",
+        "The witness is intentionally small. Its temperature is the assigned number 295, its classifier issues a chosen verdict, and its one-entry benchmark has predicted=measured=0. In this declared-grade definition, thermodynamic grounding means positive temperature and honest classification requires at least one genuine verdict. These predicates are not measurements of a running machine’s thermodynamics or a certification of all its judgments."
+      ],
+      "scope": [
+        "The theorem concerns the explicitly constructed execSystem and inertSystem in AlphabetRelativity.lean.",
+        "IsAware is the conjunction defined in Awareness/Core.lean, evaluated at ε=0.03.",
+        "The systems differ in interpreter behavior while the six displayed descriptive fields agree.",
+        "The benchmark is a synthetic, one-entry zero-deviation witness. It is not an external experiment."
+      ],
+      "nonClaims": [
+        "AWARENESS here does not entail consciousness, sentience, moral patienthood or intentional agency.",
+        "The result does not establish that the live PhysProof software realizes either toy interpreter or all four predicates.",
+        "It does not derive Landauer or Bekenstein bounds, nor independently validate the toy classifier."
+      ],
+      "declarations": [
+        {
+          "name": "PhysProof.Awareness.AlphabetRelativity.isAware_not_determined_by_expressive_data",
+          "file": "PhysProof/Foundations/Awareness/AlphabetRelativity.lean",
+          "line": 392,
+          "relation": "Controlled formal separation",
+          "statement": "theorem isAware_not_determined_by_expressive_data :\n    execSystem.P = inertSystem.P ∧\n    execSystem.A = inertSystem.A ∧\n    execSystem.f.enc = inertSystem.f.enc ∧\n    execSystem.f.f = inertSystem.f.f ∧\n    execSystem.classifier = inertSystem.classifier ∧\n    execSystem.benchmark = inertSystem.benchmark ∧\n    PhysicalAwareSystem.IsAware execSystem 0.03 ∧\n    ¬ PhysicalAwareSystem.IsAware inertSystem 0.03",
+          "contextNote": "Exact source excerpt in namespace PhysProof.Awareness.AlphabetRelativity.",
+          "sourceSha256": "e1e8041527ab6cbc8e3d0323bf27e837dd43e11c1bdf0d1b8c875db00fe17a53"
+        }
+      ],
+      "empirical": {
+        "status": "not_attached",
+        "text": "The source uses a synthetic benchmark with one zero-deviation entry. No apparatus measurement or live-system observation is attached to this page.",
+        "rows": []
+      },
+      "semanticReview": {
+        "status": "not_recorded",
+        "text": "No independent semantic review is attached to this page."
+      },
+      "machineEvidence": {
+        "status": "source_inspected",
+        "text": "Source inspection at the pinned revision checked the declaration, its surrounding definitions and this page’s scope. This page does not certify a Lean build, an axiom-closure audit or an independent replay."
+      },
+      "workflow": {
+        "status": "source_integrated",
+        "text": "The Lean source is present in pinned main revision 2111aff66de066fc0111abcd35f082055b9caace. This page’s editorial text has its own review and publication steps; source presence does not establish either."
+      },
+      "analogy": {
+        "text": "Two recipe cards can contain exactly the same instructions. One kitchen follows the recipe; another simply hands the ingredients back. Identical descriptions do not settle what the kitchen actually does.",
+        "confidence": 84,
+        "breaks": "The kitchens represent two small mathematical interpreters. Successful execution of this toy target is not a theory or test of phenomenal consciousness."
+      },
+      "relatedDeclarations": [
+        "PhysProof.CategoryTheory.CechSet.gluingProperty_holds"
+      ]
+    },
+    {
+      "declaration": "PhysProof.CategoryTheory.CechSet.gluingProperty_holds",
+      "title": "When local assignments fit together",
+      "domain": "AWARENESS mathematics",
+      "role": "theorem",
+      "summary": "Assignments on dependency down-sets extend to one global assignment whenever they agree on every overlap; uniqueness holds on the covered region.",
+      "explanation": [
+        "Suppose several local views attach a value to each vertex they can reach in a directed graph. A vertex may appear in more than one view. The compatibility condition asks those views to give it the same value wherever they overlap.",
+        "The theorem constructs a global assignment from any such compatible family. At a covered vertex it chooses one covering view and reads its value; overlap agreement ensures that another choice would give the same answer. At a vertex outside the cover it uses a default value, which is why the value type must be inhabited.",
+        "A companion theorem identifies the exact uniqueness boundary: any two gluings agree at covered vertices. Nothing in the local data constrains uncovered vertices. For a proof-library application, this is mathematics for combining consistent local assignments; the theorem does not establish that a real collection of classifiers already agrees or that their common answer is correct."
+      ],
+      "scope": [
+        "V is an arbitrary vertex type, imp is a directed relation, and M is a list of cover indices. No finite or acyclic graph hypothesis is required.",
+        "MemDown means reachability by zero or more imp edges from a cover index.",
+        "The value type A has an Inhabited instance, enabling a default outside the cover.",
+        "Compatibility is assumed for the local family; uniqueness is restricted to vertices reached from some index in M."
+      ],
+      "nonClaims": [
+        "This is set-valued degree-zero gluing, not a general higher-cohomology vanishing theorem.",
+        "It does not prove agreement or semantic correctness of actual proof-status classifiers.",
+        "It does not give uniqueness outside the covered region or resolve inconsistent local reports."
+      ],
+      "declarations": [
+        {
+          "name": "PhysProof.CategoryTheory.CechSet.gluingProperty_holds",
+          "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+          "line": 217,
+          "relation": "Existence of a gluing",
+          "statement": "theorem gluingProperty_holds (imp : V → V → Prop) (M : List V)\n    (A : Type*) [Inhabited A] : GluingProperty imp M A",
+          "contextNote": "Exact source excerpt in namespace PhysProof.CategoryTheory.CechSet. The surrounding source declares variable {V : Type*} {A : Type*}. The theorem header rebinds A; V is supplied by the surrounding context.",
+          "sourceSha256": "4c6a876ffc16f0c4fe0ef0c4ec00d08925a5b9ab2a7648544031031337f9b7d8"
+        },
+        {
+          "name": "PhysProof.CategoryTheory.CechSet.gluesTo_unique_on_cover",
+          "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+          "line": 233,
+          "relation": "Uniqueness on covered vertices",
+          "statement": "theorem gluesTo_unique_on_cover (imp : V → V → Prop) (M : List V)\n    (fam : LocalFamily imp A) {c₁ c₂ : V → A}\n    (h₁ : GluesTo imp M fam c₁) (h₂ : GluesTo imp M fam c₂) :\n    ∀ v : V, (∃ m, m ∈ M ∧ MemDown imp m v) → c₁ v = c₂ v",
+          "contextNote": "Exact source excerpt in namespace PhysProof.CategoryTheory.CechSet. The surrounding source declares variable {V : Type*} {A : Type*}; both are context parameters of this source excerpt.",
+          "sourceSha256": "4c6a876ffc16f0c4fe0ef0c4ec00d08925a5b9ab2a7648544031031337f9b7d8"
+        }
+      ],
+      "empirical": {
+        "status": "not_attached",
+        "text": "No experimental measurement is attached to this result page. Its mathematical claim and any physical application have separate evidential requirements.",
+        "rows": []
+      },
+      "semanticReview": {
+        "status": "not_recorded",
+        "text": "No independent semantic review is attached to this page."
+      },
+      "machineEvidence": {
+        "status": "source_inspected",
+        "text": "Source inspection at the pinned revision checked the declaration, its surrounding definitions and this page’s scope. This page does not certify a Lean build, an axiom-closure audit or an independent replay."
+      },
+      "workflow": {
+        "status": "source_integrated",
+        "text": "The Lean source is present in pinned main revision 2111aff66de066fc0111abcd35f082055b9caace. This page’s editorial text has its own review and publication steps; source presence does not establish either."
+      },
+      "analogy": {
+        "text": "Several maps mark the same towns. If every overlapping pair gives a town the same label, the maps can be pasted into one labelled atlas. Blank territory can receive a default label, but the original maps do not determine it.",
+        "confidence": 92,
+        "breaks": "The maps are assignments on graph down-sets. Agreement of labels does not establish that the labels are true."
+      },
+      "relatedDeclarations": [
+        "PhysProof.Awareness.AlphabetRelativity.isAware_not_determined_by_expressive_data"
+      ]
+    },
+    {
+      "declaration": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+      "title": "The Yang–Mills construction still owed",
+      "domain": "Yang–Mills",
+      "role": "open_target",
+      "summary": "The declaration named “unconditional” obtains its nontrivial gapped quantum field theory from an explicit construction axiom. The outstanding work is to replace that axiom with mathematics.",
+      "explanation": [
+        "The target asks for a Hilbert space and a nontrivial Wightman theory with a positive mass gap, together with the stated classical-limit condition. Its inputs include a compact simple Lie group, a classical action and an Euler–Lagrange operator, with admissibility hypotheses connecting them.",
+        "In the pinned source, the theorem’s body calls constructive_yang_mills_existence_axiom, unpacks the resulting objects and properties, and repackages them. The axiom supplies the decisive existence and gap claim. The suffix “unconditional” means that the theorem does not take an already-built gapped theory as an input; it does not mean that the construction has been proved without project axioms.",
+        "This page records an open scientific obligation even though the Lean declaration has a proof body. A completed construction would need to produce the theory and discharge the required properties from justified foundations. The explicit spectral toy on another page is a useful comparison: a chosen gapped multiplication operator addresses a much narrower problem."
+      ],
+      "scope": [
+        "G carries TopologicalSpace, Group and CompactSimpleLieGroup structures.",
+        "The action is on scalar functions MinkowskiSpace→ℝ, with a specified Euler–Lagrange operator tied to it by IsEulerLagrangeOpOf.",
+        "The inputs assume the action is bounded below, has a global minimizer, and is not identically zero.",
+        "The displayed conclusion is exactly the project’s WightmanTheory formulation: nontriviality, existence of a positive Δ satisfying hasMassGap, and hasClassicalLimit."
+      ],
+      "nonClaims": [
+        "This is not a solution of the Clay Millennium Yang–Mills problem.",
+        "A proof body or a theorem name containing “unconditional” is not evidence that the construction axiom has been eliminated.",
+        "This page does not independently certify that the project’s formulation is equivalent to the complete physical or prize-problem specification."
+      ],
+      "declarations": [
+        {
+          "name": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "line": 552,
+          "relation": "Axiom-backed target",
+          "statement": "theorem yang_mills_existence_and_mass_gap_unconditional\n    (G : Type*) [TopologicalSpace G] [Group G]\n    [CompactSimpleLieGroup G]\n    (classicalAction : (MinkowskiSpace → ℝ) → ℝ)\n    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ)\n    (hEL : IsEulerLagrangeOpOf classicalAction eulerLagrangeOp)\n    (hBoundedBelow : ∃ C : ℝ, ∀ φ : MinkowskiSpace → ℝ, classicalAction φ ≥ C)\n    (hMinimizer : ∃ φ₀ : MinkowskiSpace → ℝ,\n      ∀ φ : MinkowskiSpace → ℝ, classicalAction φ₀ ≤ classicalAction φ)\n    (hNontrivial : ∃ φ : MinkowskiSpace → ℝ, classicalAction φ ≠ 0) :\n    ∃ (H_space : Type)\n      (_ : NormedAddCommGroup H_space)\n      (_ : InnerProductSpace ℂ H_space)\n      (_ : CompleteSpace H_space)\n      (qft : WightmanTheory (yangMillsFieldContent G) H_space),\n      qft.isNontrivial ∧\n      (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧\n      qft.hasClassicalLimit classicalAction eulerLagrangeOp",
+          "contextNote": "Exact source excerpt in namespace PhysProof.",
+          "sourceSha256": "2a7e05aebbdbf410f95e31bbdaad68ca6722b34cec73e64f7591e9ca02061a81"
+        },
+        {
+          "name": "PhysProof.constructive_yang_mills_existence_axiom",
+          "file": "PhysProof/Targets/YangMillsMassGap.lean",
+          "line": 492,
+          "relation": "Outstanding construction assumption",
+          "statement": "axiom constructive_yang_mills_existence_axiom\n    (G : Type*) [TopologicalSpace G] [Group G]\n    [CompactSimpleLieGroup G]\n    (classicalAction : (MinkowskiSpace → ℝ) → ℝ)\n    (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ)\n    (hEL : IsEulerLagrangeOpOf classicalAction eulerLagrangeOp)\n    (hBoundedBelow : ∃ C : ℝ, ∀ φ : MinkowskiSpace → ℝ, classicalAction φ ≥ C)\n    (hMinimizer : ∃ φ₀ : MinkowskiSpace → ℝ,\n      ∀ φ : MinkowskiSpace → ℝ, classicalAction φ₀ ≤ classicalAction φ)\n    (hNontrivial : ∃ φ : MinkowskiSpace → ℝ, classicalAction φ ≠ 0) :\n    ∃ (H_space : Type)\n      (_ : NormedAddCommGroup H_space)\n      (_ : InnerProductSpace ℂ H_space)\n      (_ : CompleteSpace H_space)\n      (qft : WightmanTheory (yangMillsFieldContent G) H_space),\n      qft.isNontrivial ∧\n      (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧\n      qft.hasClassicalLimit classicalAction eulerLagrangeOp",
+          "contextNote": "Exact source excerpt in namespace PhysProof.",
+          "sourceSha256": "2a7e05aebbdbf410f95e31bbdaad68ca6722b34cec73e64f7591e9ca02061a81"
+        }
+      ],
+      "empirical": {
+        "status": "not_attached",
+        "text": "No experimental measurement is attached to this result page. Its mathematical claim and any physical application have separate evidential requirements.",
+        "rows": []
+      },
+      "semanticReview": {
+        "status": "not_recorded",
+        "text": "No independent semantic review is attached to this page."
+      },
+      "machineEvidence": {
+        "status": "source_inspected",
+        "text": "Source inspection shows the theorem directly invokes constructive_yang_mills_existence_axiom. This page does not certify a build or independent replay, and no such check would by itself discharge that construction assumption."
+      },
+      "workflow": {
+        "status": "source_integrated",
+        "text": "The Lean source is present in pinned main revision 2111aff66de066fc0111abcd35f082055b9caace. This page’s editorial text has its own review and publication steps; source presence does not establish either."
+      },
+      "analogy": {
+        "text": "The plan for a bridge specifies what must be delivered, and an explicit promise supplies the finished bridge. Checking what follows from that promise is useful, but constructing the bridge is still the outstanding job.",
+        "confidence": 91,
+        "breaks": "The promise is a named Lean axiom. The analogy does not judge whether all details of the mathematical specification capture the physical target."
+      },
+      "relatedDeclarations": [
+        "PhysProof.UnboundedOperator.gappedOperator_spectrum"
+      ]
+    },
+    {
+      "declaration": "PhysProof.alpha_mutant_rejected",
+      "title": "A wrong constant that passes a wide test",
+      "domain": "Empirical validation",
+      "role": "empirical_validation",
+      "summary": "A deliberately transposed inverse fine-structure constant fails a tight reference band but passes the wider catalogue band. The two results expose what each check can detect.",
+      "explanation": [
+        "The negative control changes the encoded value 137.035999177 to 137.035999717 while keeping the uncertainty 0.000000021. This is a fabricated transcription error, not a new measurement. Its interval is [137.035999696,137.035999738].",
+        "The rejection theorem says that this interval is not contained in the tight band [137.035999156,137.035999198]. The companion acceptance theorem says that the same interval is contained in [137.03,137.04]. The exact-offset theorem also locks the mutation to the recorded reference value: their difference is 0.000000540, and their uncertainties agree.",
+        "The lesson is about test sensitivity. A broad plausibility check can correctly accept a range while missing an error in the last digits. Showing the passing mutant beside the successful rejection prevents a negative control from being advertised as universal error detection. The existing Validation row retains its false flag for the tight test; here that flag is the intended outcome."
+      ],
+      "scope": [
+        "The source compares hand-encoded rational values and real intervals using Measurement.consistentWith, which requires containment of the entire encoded measurement interval in the chosen band.",
+        "The tight and wide tests use different explicitly stated bands. Their verdicts are consistent with each other.",
+        "The reused Validation row is alpha_inverse_mutant-bec6523c from the pinned unified-validation catalogue.",
+        "The datum is synthetic; the page audits this formal comparison rather than re-authenticating the external reference table."
+      ],
+      "nonClaims": [
+        "Rejecting this planted error is not a physical falsification of quantum electrodynamics.",
+        "Acceptance by the wide band does not certify the last digits or the correctness of a transcription.",
+        "One caught mutation does not establish universal error detection, a statistical confidence level or source authenticity."
+      ],
+      "declarations": [
+        {
+          "name": "PhysProof.alpha_mutant_rejected",
+          "file": "PhysProof/Validation/MutationTest.lean",
+          "line": 198,
+          "relation": "Tight-band rejection",
+          "statement": "theorem alpha_mutant_rejected :\n    ¬ (alpha_inverse_mutant.consistentWith\n        (Set.Icc ((137035999156 : ℝ) / 1000000000)\n                 ((137035999198 : ℝ) / 1000000000)))",
+          "contextNote": "Exact source excerpt in namespace PhysProof.",
+          "sourceSha256": "11fd6f3bb4b36e80b8f84e93645813a332736eeab68cefca5f118f91043e409d"
+        },
+        {
+          "name": "PhysProof.alpha_transposed_passes_canonical_band",
+          "file": "PhysProof/Validation/MutationTest.lean",
+          "line": 223,
+          "relation": "Wide-band acceptance",
+          "statement": "theorem alpha_transposed_passes_canonical_band :\n    alpha_inverse_mutant.consistentWith (Set.Icc ((13703 : ℝ)/100) (13704/100))",
+          "contextNote": "Exact source excerpt in namespace PhysProof.",
+          "sourceSha256": "11fd6f3bb4b36e80b8f84e93645813a332736eeab68cefca5f118f91043e409d"
+        },
+        {
+          "name": "PhysProof.alpha_mutant_transposition_delta_lock",
+          "file": "PhysProof/Validation/MutationTest.lean",
+          "line": 242,
+          "relation": "Exact offset and uncertainty lock",
+          "statement": "theorem alpha_mutant_transposition_delta_lock :\n    alpha_inverse_mutant.value - alpha_inverse_codata2022.value = 54 / 100000000 ∧\n      alpha_inverse_mutant.uncertainty = alpha_inverse_codata2022.uncertainty",
+          "contextNote": "Exact source excerpt in namespace PhysProof.",
+          "sourceSha256": "11fd6f3bb4b36e80b8f84e93645813a332736eeab68cefca5f118f91043e409d"
+        }
+      ],
+      "empirical": {
+        "status": "negative_control",
+        "text": "Synthetic transcription-error control. The existing Validation row records the tight-band rejection; the linked companion theorem records the same mutant’s acceptance by a wider band. This is evidence about the checks, not a new observation of nature.",
+        "rows": [
+          {
+            "id": "alpha_inverse_mutant-bec6523c",
+            "label": "alpha^-1 mutant (transposed digits) correctly rejected"
+          }
+        ]
+      },
+      "semanticReview": {
+        "status": "not_recorded",
+        "text": "No independent semantic review is attached to this page."
+      },
+      "machineEvidence": {
+        "status": "source_inspected",
+        "text": "Source inspection at the pinned revision checked the declaration, its surrounding definitions and this page’s scope. This page does not certify a Lean build, an axiom-closure audit or an independent replay."
+      },
+      "workflow": {
+        "status": "source_integrated",
+        "text": "The Lean source is present in pinned main revision 2111aff66de066fc0111abcd35f082055b9caace. This page’s editorial text has its own review and publication steps; source presence does not establish either."
+      },
+      "analogy": {
+        "text": "A doorway-width gauge can tell you that a key is small enough to pass through a doorway. It cannot tell you whether the key’s fine teeth were cut correctly. A closer-fitting gauge catches the defect that the broad one misses.",
+        "confidence": 90,
+        "breaks": "The formal tests are exact interval-containment statements. They do not model instrument error probabilities or guarantee that every defect is caught."
+      }
+    }
+  ]
+}

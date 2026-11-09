@@ -12,6 +12,8 @@ import GLOSSARY_JS from 'glossary:client';
 import { renderMd } from './lib/render-md.js';
 import { sitePage } from './lib/site-registry.js';
 import { CHSH_HTML } from './html/chsh.js';
+import RESULT_CATALOGUE from './results/catalogue.json';
+import { renderResultsPage } from './results/page.js';
 import { DARWINISM_HTML } from './html/darwinism.js';
 import { MANIFESTS_HTML } from './html/manifests.js';
 import { GROWTH_HTML } from './html/growth.js';
@@ -136,6 +138,26 @@ function withLeanRefs(html) {
     LEAN_REF_PAGE_CACHE.set(html, out);
   }
   return out;
+}
+
+// Result pages vary with the selected declaration and search query. Decorate
+// one fixed frame only: the satellite cache is intended for static documents,
+// and its length-based key cannot distinguish arbitrary equal-length queries.
+let resultsFrame;
+function withResultsChrome(html) {
+  if (!resultsFrame) {
+    // Suppress static catalogue metadata; each generated page supplies its own.
+    const metadataMarker = '<meta property="og:title" content="RESULTS_DYNAMIC_METADATA">';
+    resultsFrame = withChrome(injectLeanRefs(
+      '<!doctype html><html lang="en"><head>' + metadataMarker + '<!--RESULTS_HEAD--></head>'
+      + '<body class="result-library"><!--RESULTS_BODY--></body></html>'), '/results')
+      .replace(metadataMarker, '');
+  }
+  const head = html.slice(html.indexOf('<head>') + 6, html.indexOf('</head>'));
+  const bodyStart = html.indexOf('<body');
+  const body = html.slice(html.indexOf('>', bodyStart) + 1, html.lastIndexOf('</body>'));
+  return resultsFrame.replace('<!--RESULTS_HEAD-->', () => head)
+    .replace('<!--RESULTS_BODY-->', () => body);
 }
 
 // SPA shell memo: the ~1.5 MB body is constant per deploy except the og
@@ -421,6 +443,13 @@ export default {
       }
 
       // A build-time snapshot: audit judgments and local receipts stay distinct.
+      if (path === '/results') {
+        const page = renderResultsPage(RESULT_CATALOGUE, url.searchParams);
+        return new Response(withResultsChrome(page.html), {
+          status: page.status,
+          headers: withSecurityHeaders({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' }),
+        });
+      }
       if (path === '/validation') {
         return new Response(withChrome(VALIDATION_HTML.replace('__VALIDATION_SCRIPT__', '/validation/validation.' + VALIDATION_HASH + '.js'), '/validation'), {
           headers: withSecurityHeaders({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' }),
