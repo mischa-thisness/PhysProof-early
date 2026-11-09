@@ -28,8 +28,35 @@ REPORT-FORM, NOT A GATE. Per new_detector_first_run (s751/s851) the first
 run measures the detector: findings must be audited against source before
 any gate keys on this output. Writes .edge-provenance-diff.json.
 
+Declaration pass (--decl, 2026-11-09, from the Stacks review's A7):
+an import path says a module COULD use another; the `.ilean` files say
+which declarations actually name which constants. `--decl` builds the
+module "uses" graph from those references (a usage counts only when
+the ilean records its enclosing declaration) and splits the curated
+edges that have an import path into:
+
+  used                      a declaration-use path exists from the
+                            dependent module to the dependency module.
+  command-only              no declaration-use path, but the dependent
+                            names the dependency's constants outside any
+                            declaration (assert_* guards, #check,
+                            #print axioms, examples): an audit or check
+                            dependency, not a mathematical one.
+  import-without-use        an import path exists but the dependent never
+                            names a constant of the dependency at all,
+                            directly or through other named uses.
+
+The use graph aggregates declarations by module, so "used" can be an
+over-approximation. "import-without-use" can also be a false finding:
+ileans record identifiers written in source, not instances found by
+typeclass resolution, `simp` lemmas applied unnamed, or notation, so a
+dependency carried only by those is invisible here. Audit before
+gating, as above. Nothing is written unless --out is given.
+
 Usage:
     python3 scripts/edge-provenance-diff.py [--json] [--self-test]
+    python3 scripts/edge-provenance-diff.py --decl [--ilean-root DIR]
+        [--lean-root DIR] [--out FILE] [--json]
 """
 
 from __future__ import annotations
@@ -169,6 +196,145 @@ def run(sorry_db_path: Path, import_graph_path: Path):
     }
 
 
+def load_uses(mods, ilean_root: Path, lean_root: Path):
+    """Two module graphs over named-constant references into PhysProof modules.
+
+    `uses`: references inside a declaration (the ilean records the enclosing
+    declaration). `names`: every reference, including commands such as
+    `assert_pure_kernel` or `#check` that sit outside any declaration.
+    Returns (uses, names, missing, stale). A module whose ilean is missing or
+    older than its source is left out of both graphs and listed instead.
+    """
+    uses, names, missing, stale = {}, {}, [], []
+    for m in sorted(mods):
+        rel = m.replace(".", "/")
+        ilean = ilean_root / (rel + ".ilean")
+        src = lean_root / (rel + ".lean")
+        if not ilean.is_file():
+            missing.append(m)
+            continue
+        if src.is_file() and src.stat().st_mtime > ilean.stat().st_mtime:
+            stale.append(m)
+            continue
+        d = json.load(open(ilean, encoding="utf-8"))
+        targets, named = set(), set()
+        for key, ref in d.get("references", {}).items():
+            try:
+                c = json.loads(key)["c"]
+            except (KeyError, ValueError, TypeError):
+                continue  # non-constant identifiers
+            rm = c.get("m", "")
+            if rm == m or rm not in mods:
+                continue
+            usages = ref.get("usages", [])
+            if usages:
+                named.add(rm)
+            if any(len(u) >= 5 and u[4] for u in usages):
+                targets.add(rm)
+        uses[m] = targets
+        names[m] = named
+    return uses, names, missing, stale
+
+
+def run_decl(sorry_db_path: Path, import_graph_path: Path,
+             ilean_root: Path, lean_root: Path):
+    """Split import-backed curated edges by whether a declaration use path exists."""
+    by_id, curated = load_curated(sorry_db_path)
+    mods, direct = load_imports(import_graph_path)
+    uses, names, missing, stale = load_uses(mods, ilean_root, lean_root)
+    unread = set(missing) | set(stale)
+
+    tcache, ucache, ncache = {}, {}, {}
+
+    def timports(m):
+        if m not in tcache:
+            tcache[m] = transitive(direct, m)
+        return tcache[m]
+
+    def tuses(m):
+        if m not in ucache:
+            ucache[m] = transitive(uses, m)
+        return ucache[m]
+
+    def tnames(m):
+        if m not in ncache:
+            ncache[m] = transitive(names, m)
+        return ncache[m]
+
+    used, command_only, import_without_use, skipped = [], [], [], []
+    for dependent, dependency, src in curated:
+        nd, nb = by_id.get(dependent), by_id.get(dependency)
+        if nd is None or nb is None:
+            continue
+        md = file_to_module(nd.get("file", ""))
+        mb = file_to_module(nb.get("file", ""))
+        if md not in mods or mb not in mods or md == mb:
+            continue
+        if mb not in timports(md):
+            continue  # story-without-structure; reported by run()
+        row = {"dependent": dependent, "dependency": dependency, "declared_in": src,
+               "dependent_module": md, "dependency_module": mb}
+        if md in unread:
+            row["why"] = "dependent module's ilean missing or stale"
+            skipped.append(row)
+        elif mb in tuses(md):
+            used.append(row)
+        elif mb in tnames(md):
+            command_only.append(row)
+        else:
+            import_without_use.append(row)
+
+    # structure-without-story at use level: a direct USE between node-bearing
+    # modules with no curated edge either way (tighter than direct imports).
+    nodes_by_module = defaultdict(list)
+    for n in by_id.values():
+        m = file_to_module(n.get("file", ""))
+        if m in mods:
+            nodes_by_module[m].append(n["id"])
+    curated_pairs = set()
+    for a, b, _ in curated:
+        na, nb2 = by_id.get(a), by_id.get(b)
+        if na and nb2:
+            ma, mb2 = file_to_module(na.get("file", "")), file_to_module(nb2.get("file", ""))
+            curated_pairs.update({(ma, mb2), (mb2, ma)})
+    use_without_story = sum(
+        1 for m, ts in uses.items() if m in nodes_by_module
+        for t in ts if t in nodes_by_module and (m, t) not in curated_pairs)
+
+    return {
+        "ilean_root": str(ilean_root),
+        "modules_with_uses": len(uses),
+        "ilean_missing_count": len(missing),
+        "ilean_stale_count": len(stale),
+        "ilean_missing": missing[:50],
+        "ilean_stale": stale[:50],
+        "import_backed_edges_classified": len(used) + len(command_only) + len(import_without_use),
+        "used_count": len(used),
+        "command_only_count": len(command_only),
+        "command_only": command_only,
+        "import_without_use_count": len(import_without_use),
+        "import_without_use": import_without_use,
+        "skipped_count": len(skipped),
+        "skipped": skipped,
+        "use_without_story_count": use_without_story,
+        "note": ("REPORT-FORM. 'import-without-use' means no NAMED-constant path; "
+                 "instance-, simp- and notation-only dependencies are invisible to "
+                 "ileans, so audit each finding before acting."),
+    }
+
+
+def _write_ilean(path: Path, module: str, refs):
+    """Fixture helper: refs = [(target_module, enclosing_decl_or_None)]."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    references = {}
+    for i, (tm, enc) in enumerate(refs):
+        usage = [1, 0, 1, 5, enc] if enc else [1, 0, 1, 5]
+        references[json.dumps({"c": {"m": tm, "n": "c%d" % i}})] = {
+            "definition": None, "usages": [usage]}
+    json.dump({"version": 2, "module": module, "decls": {}, "directImports": [],
+               "references": references}, open(path, "w"))
+
+
 def self_test() -> int:
     """Both directions (validate_the_control_negated, s852)."""
     import tempfile
@@ -200,6 +366,55 @@ def self_test() -> int:
         for name, okc in checks:
             print("  %s  %s" % ("PASS" if okc else "FAIL", name))
             failures += 0 if okc else 1
+
+        # --decl: A->B, A->D and A->F are import-backed curated edges. A names
+        # a constant of B inside a declaration (used); its only reference into
+        # D has no enclosing declaration (an assert_* guard, say), so A->D is
+        # command-only; it never names F (import-without-use). E's ilean is
+        # missing, so E->B is skipped.
+        json.dump({"nodes": [
+            {"id": "a", "file": "PhysProof/A.lean", "blockedBy": ["b", "d", "f"], "blocks": []},
+            {"id": "f", "file": "PhysProof/F.lean", "blockedBy": [], "blocks": []},
+            {"id": "b", "file": "PhysProof/B.lean", "blockedBy": [], "blocks": []},
+            {"id": "d", "file": "PhysProof/D.lean", "blockedBy": [], "blocks": []},
+            {"id": "e", "file": "PhysProof/E.lean", "blockedBy": ["b"], "blocks": []},
+        ]}, open(sdb, "w"))
+        json.dump({"modules": ["PhysProof.A", "PhysProof.B", "PhysProof.D", "PhysProof.E",
+                               "PhysProof.F"],
+                   "edges": [{"from": "PhysProof.A", "to": "PhysProof.B"},
+                             {"from": "PhysProof.A", "to": "PhysProof.D"},
+                             {"from": "PhysProof.A", "to": "PhysProof.F"},
+                             {"from": "PhysProof.E", "to": "PhysProof.B"}]},
+                  open(img, "w"))
+        il = tmp / "ilean"
+        _write_ilean(il / "PhysProof/A.ilean", "PhysProof.A",
+                     [("PhysProof.B", "PhysProof.a1"), ("PhysProof.D", None),
+                      ("Mathlib.X", "PhysProof.a1")])
+        _write_ilean(il / "PhysProof/B.ilean", "PhysProof.B", [])
+        _write_ilean(il / "PhysProof/D.ilean", "PhysProof.D", [])
+        _write_ilean(il / "PhysProof/F.ilean", "PhysProof.F", [])
+        dres = run_decl(sdb, img, il, tmp / "no-sources")
+        dchecks = [
+            ("decl: used edge a->b classified used", dres["used_count"] == 1),
+            ("decl: a->d (reference outside any declaration) is command-only",
+             [f["dependency"] for f in dres["command_only"]] == ["d"]),
+            ("decl: a->f (never named) is import-without-use",
+             [f["dependency"] for f in dres["import_without_use"]] == ["f"]),
+            ("decl: missing ilean skips e->b, never counts it",
+             [f["dependent"] for f in dres["skipped"]] == ["e"]),
+            ("decl: non-PhysProof targets ignored", dres["modules_with_uses"] == 4),
+        ]
+        # Negated control: give A a declaration-enclosed use of D and the
+        # finding must disappear (the fixture is load-bearing).
+        _write_ilean(il / "PhysProof/A.ilean", "PhysProof.A",
+                     [("PhysProof.B", "PhysProof.a1"), ("PhysProof.D", "PhysProof.a2")])
+        dres2 = run_decl(sdb, img, il, tmp / "no-sources")
+        dchecks.append(("decl control: enclosed use of D moves a->d to used",
+                        dres2["command_only_count"] == 0 and dres2["used_count"] == 2
+                        and dres2["import_without_use_count"] == 1))
+        for name, okc in dchecks:
+            print("  %s  %s" % ("PASS" if okc else "FAIL", name))
+            failures += 0 if okc else 1
     print("  %s" % ("all fixtures pass" if not failures else "%d FAILED" % failures))
     return 1 if failures else 0
 
@@ -208,9 +423,44 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--decl", action="store_true",
+                    help="declaration-use pass over .ilean references; writes only with --out")
+    ap.add_argument("--ilean-root", type=Path,
+                    default=ROOT / ".lake" / "build" / "lib" / "lean",
+                    help="directory holding PhysProof/**/*.ilean (default: this checkout's build)")
+    ap.add_argument("--lean-root", type=Path, default=ROOT,
+                    help="source root used for the ilean staleness check")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="with --decl: write the declaration report here")
     args = ap.parse_args()
     if args.self_test:
         return self_test()
+    if args.decl:
+        res = run_decl(SORRY_DB, IMPORT_GRAPH, args.ilean_root, args.lean_root)
+        if args.out:
+            json.dump(res, open(args.out, "w"), indent=1)
+        if args.json:
+            print(json.dumps(res, indent=1))
+            return 0
+        print("edge-provenance-diff --decl  (import-backed curated edges vs declaration uses)")
+        print("  ileans read:              %d (missing %d, stale %d)"
+              % (res["modules_with_uses"], res["ilean_missing_count"], res["ilean_stale_count"]))
+        print("  import-backed edges:      %d" % res["import_backed_edges_classified"])
+        print("  used (declaration path):  %d" % res["used_count"])
+        print("  command-only (guards/#check, no declaration path): %d" % res["command_only_count"])
+        print("  IMPORT without use:       %d" % res["import_without_use_count"])
+        for f in res["import_without_use"][:12]:
+            print("    - %s blockedBy %s  (%s -> %s: imported, never named)"
+                  % (f["dependent"], f["dependency"],
+                     f["dependent_module"].split(".")[-1],
+                     f["dependency_module"].split(".")[-1]))
+        if res["import_without_use_count"] > 12:
+            print("    ... and %d more" % (res["import_without_use_count"] - 12))
+        print("  skipped (stale/missing dependent ilean): %d" % res["skipped_count"])
+        print("  use without story:        %d (direct uses between node files, no curated edge)"
+              % res["use_without_story_count"])
+        print("  [report-form; instance/simp/notation dependencies are invisible; audit first]")
+        return 0
     res = run(SORRY_DB, IMPORT_GRAPH)
     json.dump(res, open(OUT, "w"), indent=1)
     if args.json:
