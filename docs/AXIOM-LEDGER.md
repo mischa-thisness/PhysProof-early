@@ -22,6 +22,24 @@ counting one of them.**
 | Kernel axioms `propext`, `Classical.choice`, `Quot.sound` | **3** | **No** — floor, not debt |
 | Declared gaps (`sorry`) | 7 open + 26 permanent-by-design | 7 yes; 26 never, by design |
 
+> **2026-11-09 note (Mischa's ruling 5y in the Stacks review thread).** The table
+> above is the s787 measurement and is kept as written. For current values, read the
+> live stores, which the build regenerates:
+>
+> - **Project `axiom` declarations:** **96** at `2111aff66` — L2 23 · L3 7 · L4 65 ·
+>   L5 1 (`.axiom-stratification.json` `stats`, generated 2026-11-07T07:06Z). A
+>   comment- and string-stripped scan of `PhysProof/**/*.lean` finds the same 96, in 43
+>   files. The count was 101 before the 2026-11-07 integration retired the five G₂/E₈
+>   axioms (`META/claude-integration-2026-11-07/`).
+> - **Per-constant axiom closure:** of 69,216 project constants scanned, 68,571 rest
+>   only on the kernel three and 645 do not (`.axiom-closure-census.json`, generated
+>   2026-11-07T07:08Z).
+> - **Declared gaps:** 8 open and 32 permanent-by-design sorrys (`.sorry-db` `stats`,
+>   generated 2026-11-07T00:06Z).
+>
+> These figures are dated. Re-measure before quoting them, since every landing can move
+> them.
+
 The second row is the one nobody was counting. `.axiom-stratification.json`
 counts source-level `axiom` declarations. `scripts/detect-kernel-trust-extension.py`
 counts *escape sites*. Neither reports what `#print axioms` actually returns —
