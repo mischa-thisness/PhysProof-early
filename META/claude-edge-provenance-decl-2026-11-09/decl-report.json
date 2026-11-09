@@ -6,8 +6,8 @@
  "ilean_missing": [],
  "ilean_stale": [],
  "import_backed_edges_classified": 939,
- "used_count": 800,
- "command_only_count": 5,
+ "used_count": 776,
+ "command_only_count": 29,
  "command_only": [
   {
    "dependent": "pvm_continuous_axiom_audit",
@@ -24,11 +24,144 @@
    "dependency_module": "PhysProof.Analysis.UnboundedOperator.BorelPVM"
   },
   {
+   "dependent": "common_model_compiled",
+   "dependency": "cmc_awareness_bridge",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Foundations.Metatheory.CommonModelCompiled",
+   "dependency_module": "PhysProof.Foundations.Cognition.AwarenessBridge"
+  },
+  {
+   "dependent": "common_model_compiled",
+   "dependency": "cmc_cognitive_cycle",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Foundations.Metatheory.CommonModelCompiled",
+   "dependency_module": "PhysProof.Foundations.Cognition.CognitiveCycle"
+  },
+  {
+   "dependent": "common_model_compiled",
+   "dependency": "common_model_graph",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Foundations.Metatheory.CommonModelCompiled",
+   "dependency_module": "PhysProof.Foundations.Cognition.CommonModel"
+  },
+  {
+   "dependent": "common_model_compiled",
+   "dependency": "holographic_memory",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Foundations.Metatheory.CommonModelCompiled",
+   "dependency_module": "PhysProof.Foundations.Cognition.HolographicMemory"
+  },
+  {
+   "dependent": "common_model_compiled",
+   "dependency": "super_turing_bands",
+   "declared_in": "blocks",
+   "dependent_module": "PhysProof.Foundations.Metatheory.CommonModelCompiled",
+   "dependency_module": "PhysProof.Foundations.Cognition.SuperTuring"
+  },
+  {
    "dependent": "neural_gap_axiom_audit",
    "dependency": "neural_gap_detection",
    "declared_in": "blockedBy",
    "dependent_module": "PhysProof.Foundations.ComputableAnalysis.NeuralGapAxiomAudit",
    "dependency_module": "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection"
+  },
+  {
+   "dependent": "constructor_impossibility_triangle",
+   "dependency": "constructor_info_medium",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.ConstructorTheory.ImpossibilityTriangle",
+   "dependency_module": "PhysProof.Foundations.ConstructorTheory.InformationMedium"
+  },
+  {
+   "dependent": "bf_gap_detector",
+   "dependency": "bf_interpreter",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.ItFromBit.GapDetector",
+   "dependency_module": "PhysProof.Foundations.ItFromBit.Interpreter"
+  },
+  {
+   "dependent": "common_model_compiled",
+   "dependency": "cognitive_architecture_test",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.CommonModelCompiled",
+   "dependency_module": "PhysProof.Validation.CognitiveArchitectureTest"
+  },
+  {
+   "dependent": "compression_intelligence",
+   "dependency": "cross_entropy_kl",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+   "dependency_module": "PhysProof.Foundations.InformationTheory.CrossEntropyKL"
+  },
+  {
+   "dependent": "compression_intelligence",
+   "dependency": "source_coding",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+   "dependency_module": "PhysProof.Foundations.InformationTheory.SourceCoding"
+  },
+  {
+   "dependent": "compression_intelligence",
+   "dependency": "loss_uniqueness",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+   "dependency_module": "PhysProof.Foundations.InformationTheory.LossUniqueness"
+  },
+  {
+   "dependent": "schmidhuber_compiled",
+   "dependency": "short_gap_detector",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+   "dependency_module": "PhysProof.Foundations.ItFromBit.ShortGapDetector"
+  },
+  {
+   "dependent": "tao_icm_compiled",
+   "dependency": "goodhart_divergence",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.TaoICM",
+   "dependency_module": "PhysProof.Foundations.ProofEconomy.Goodhart"
+  },
+  {
+   "dependent": "tao_icm_compiled",
+   "dependency": "exposition_channel",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.TaoICM",
+   "dependency_module": "PhysProof.Foundations.ProofEconomy.ExpositionChannel"
+  },
+  {
+   "dependent": "tao_icm_compiled",
+   "dependency": "shannon_entropy",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.TaoICM",
+   "dependency_module": "PhysProof.Foundations.InformationTheory.ShannonEntropy"
+  },
+  {
+   "dependent": "tao_icm_compiled",
+   "dependency": "cross_entropy_kl",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.TaoICM",
+   "dependency_module": "PhysProof.Foundations.InformationTheory.CrossEntropyKL"
+  },
+  {
+   "dependent": "tao_math2_compiled",
+   "dependency": "red_blue_team",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.TaoMath2",
+   "dependency_module": "PhysProof.Foundations.ProofEconomy.RedBlueTeam"
+  },
+  {
+   "dependent": "tao_math2_compiled",
+   "dependency": "problem_frontier",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.TaoMath2",
+   "dependency_module": "PhysProof.Foundations.ProofEconomy.Frontier"
+  },
+  {
+   "dependent": "tao_math2_compiled",
+   "dependency": "living_network",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Foundations.Metatheory.TaoMath2",
+   "dependency_module": "PhysProof.Foundations.ProofEconomy.LivingNetwork"
   },
   {
    "dependent": "connection_kernel_audit",
@@ -38,11 +171,46 @@
    "dependency_module": "PhysProof.Geometry.FiberBundle.Connection"
   },
   {
+   "dependent": "interactive_explore",
+   "dependency": "consistency",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Interactive.Explore",
+   "dependency_module": "PhysProof.Validation.Consistency"
+  },
+  {
+   "dependent": "band_gap",
+   "dependency": "bf_bridge",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.CondensedMatter.BandGap",
+   "dependency_module": "PhysProof.Targets.ItFromBitBridge"
+  },
+  {
    "dependent": "transfer_matrix_kernel_audit",
    "dependency": "transfer",
    "declared_in": "blockedBy",
    "dependent_module": "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
    "dependency_module": "PhysProof.Physics.QFT.Constructive.TransferMatrix"
+  },
+  {
+   "dependent": "fockspace_continuity_harness",
+   "dependency": "fock",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
+   "dependency_module": "PhysProof.Physics.QFT.FreeField.FockSpace"
+  },
+  {
+   "dependent": "riemann_hypothesis",
+   "dependency": "spectral_thm",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Targets.RiemannHypothesis",
+   "dependency_module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem"
+  },
+  {
+   "dependent": "co_vibration_test",
+   "dependency": "harmonic_osc",
+   "declared_in": "blockedBy",
+   "dependent_module": "PhysProof.Validation.COVibrationTest",
+   "dependency_module": "PhysProof.Physics.Quantum.HarmonicOscillator"
   }
  ],
  "import_without_use_count": 134,
@@ -988,6 +1156,6 @@
  ],
  "skipped_count": 0,
  "skipped": [],
- "use_without_story_count": 1363,
+ "use_without_story_count": 1341,
  "note": "REPORT-FORM. 'import-without-use' means no NAMED-constant path; instance-, simp- and notation-only dependencies are invisible to ileans, so audit each finding before acting."
 }

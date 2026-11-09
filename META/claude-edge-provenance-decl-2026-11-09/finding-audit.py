@@ -31,16 +31,18 @@ for r in rep["import_without_use"]:
     inst = [n for n in bd if n.split(".")[-1].startswith("inst")]
     direct = bool(re.search(r"^import\s+" + re.escape(B) + r"\s*$", raw, re.M))
     if in_code: cls = "code-mention (check by hand)"
-    elif in_any: cls = "comment-only mention (analogy, not dependency)"
-    elif inst: cls = "no mention; B defines instances (possible implicit use)"
+    elif in_any: cls = "comment-only mention"
     else: cls = "no mention at all"
     res["classes"][cls] = res["classes"].get(cls, 0) + 1
+    res["instance_possible"] = res.get("instance_possible", 0) + (1 if inst else 0)
     res["rows"].append({"edge": [r["dependent"], r["dependency"]], "A": A, "B": B, "class": cls,
+                        "B_defines_instances": bool(inst),
                         "direct_import": direct, "code_mentions": in_code[:6],
                         "comment_mentions": [s for s in in_any if s not in in_code][:6],
                         "B_instances": inst[:4]})
 json.dump(res, open(sys.argv[4], "w"), indent=1)
 for k, v in sorted(res["classes"].items(), key=lambda x: -x[1]): print(v, k)
+print(res.get("instance_possible", 0), "findings whose dependency module defines instances (instance-only use not ruled out)")
 print("direct imports among findings:", sum(x["direct_import"] for x in res["rows"]))
 for x in res["rows"]:
     if x["class"].startswith("code"): print("CODE", x["edge"], x["code_mentions"])

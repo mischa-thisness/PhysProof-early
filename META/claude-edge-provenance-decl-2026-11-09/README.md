@@ -10,6 +10,8 @@ declaration-level pass, `--decl`.
 **Status.** Report-form only. Nothing gates on it, it changes no count, and it never writes the
 tracked `.edge-provenance-diff.json`; its report is written only to an explicit `--out` path. Per
 the project's rule for new detectors, this first run measures the instrument as much as the tree.
+The integrator's review (2026-11-09, two verifiers) corrected the first version of this file and of
+the code; the figures below are the corrected run.
 
 ## What `--decl` does
 
@@ -18,13 +20,14 @@ For every curated edge "A blockedBy B" whose module has an import path to B's mo
 
 | class | meaning |
 |---|---|
-| used | Some declaration in A names a constant of B, or names a module that in turn reaches B by such uses. The ilean records the enclosing declaration. |
-| command-only | A names B's constants only outside declarations: `assert_*` guards, `#check`, `#print axioms`, examples. This is an audit dependency, not a mathematical one. |
+| used | A declaration in A names a constant of B, or names a module that in turn reaches B by such uses. |
+| command-only | A names B's constants only in commands. That covers `assert_*` guards and `#print axioms`, which have no enclosing entry, and `#check`, `example` and `#eval`, which Lean 4.36 ileans file under the pseudo-declarations `_check`, `_example` and `_eval`. This is an audit dependency, not a mathematical one. |
 | import-without-use | A never names a constant of B, directly or through other named uses. |
 
 Two limits apply to the classes:
-- **Aggregation over-approximates.** Uses are aggregated per module, so "used" can include paths
-  that no single declaration chain actually takes. The two finding classes are not affected by this.
+- **Aggregation over-approximates "used".** Uses are aggregated per module, so "used" can include
+  paths no single declaration chain takes. The two finding classes are therefore lower bounds on
+  the edges that lack a real declaration-level dependency.
 - **Ileans record only identifiers written in source.** Instances found by typeclass resolution,
   `simp` lemmas applied unnamed, and notation are invisible. A dependency carried only by those is
   falsely reported as import-without-use.
@@ -32,19 +35,23 @@ Two limits apply to the classes:
 ## Run
 
 ```sh
-python3 -I -B scripts/edge-provenance-diff.py --self-test        # 10 fixtures, incl. a negated control: all pass
+python3 -I -B scripts/edge-provenance-diff.py --self-test        # fixtures incl. a #check pseudo-declaration and a negated control: all pass
 python3 -I -B scripts/edge-provenance-diff.py --decl \
   --ilean-root /home/mischa/projects/PhysProof/.lake/build/lib/lean \
   --lean-root  /home/mischa/projects/PhysProof \
   --out META/claude-edge-provenance-decl-2026-11-09/decl-report.json
+python3 -I -B META/claude-edge-provenance-decl-2026-11-09/finding-audit.py \
+  META/claude-edge-provenance-decl-2026-11-09/decl-report.json \
+  /home/mischa/projects/PhysProof/.lake/build/lib/lean . \
+  META/claude-edge-provenance-decl-2026-11-09/finding-audit.json
 ```
 
-- **Inputs.** Curated edges come from `.sorry-db` and imports from `.module-import-graph.json`, both
-  at `2111aff66`. The ileans are the main checkout's build of `2111aff66`. Main has no modified
-  `.lean` files, the newest root ilean is 2026-11-07T06:50Z, and the staleness check found 1,212
-  ileans read, 0 missing and 0 stale.
-- **Side effects.** The run reads the main checkout only. `git status` of this worktree showed only
-  the intended files.
+- **Inputs.** The curated edges (`.sorry-db`) and the import graph (`.module-import-graph.json`)
+  come from the script's own checkout (this worktree, at `2111aff66`). The ileans come from the
+  main checkout's build of `2111aff66`. Main has no modified `.lean` files, the newest root ilean is
+  2026-11-07T06:50Z, and the staleness check found 1,212 ileans read, 0 missing and 0 stale.
+- **Side effects.** The run reads main's ileans and sources and writes only `--out`. `git status` of
+  this worktree showed only the intended files.
 
 ## Results
 
@@ -53,36 +60,43 @@ classes come from `decl-report.json`. All 1,192 curated edges:
 
 | class | edges | share |
 |---|---|---|
-| used: a declaration path exists | 800 | 67.1% |
-| command-only | 5 | 0.4% |
+| used: a declaration path exists | 776 | 65.1% |
+| command-only | 29 | 2.4% |
 | import-without-use | 134 | 11.2% |
 | no import path at all (story-without-structure, module level) | 248 | 20.8% |
 | same module | 4 | 0.3% |
 | unmappable (node id or file missing) | 1 | 0.1% |
 
 The first module-level run (2026-08-21) had 835 curated edges, 622 of them (74.5%) with an import
-path. Now 943 of 1,192 (79.1%) have one, but only 800 of them reach the dependency through a named
-use.
+path. Now the module-level count of "backed" edges is 943. That includes the 4 same-module edges,
+so 939 of 1,192 (78.8%) have an import path between different modules. Only 776 of those reach the
+dependency through a declaration use.
 
 ## Audit of the 134 import-without-use findings
 
 `finding-audit.py` produced `finding-audit.json`. For each finding it strips comments and strings
-from A's source and searches for B's declaration short names. This is a heuristic aid, not a proof:
+from A's source and searches for B's declaration short names. It also flags whether B defines any
+instance. This is a heuristic aid, not a proof:
 
 | audit class | count | reading |
 |---|---|---|
 | B's names appear only in A's comments | 68 | Often an analogy. ContinuousMultiplicationOnL2 says it mirrors the discrete `mulLp_spectrum` skeleton of DiagonalSpectrumOnHilbertBasis, imports it, and uses none of it (checked in the ilean). Some hits are generic words such as `placeholder` or `trivial`, so this class over-counts true analogy cases. |
-| no mention at all | 55 | The import and the curated edge carry no named use. Examples: `refl_pos` → `gaussian`, `perron_frobenius` → `hilbert_schmidt`, `algorithmic_probability` → `kolmogorov_complexity`. |
-| A defines its own same-named declaration | 4 | A parallel definition rather than a use: `recordChannel` (Aharonov-Bohm), `Spacetime` (Poisson-Minkowski), `conditional` (Page-Wootters), `all_length`/`mem_all` (cognitive cycle). Checked in both ileans. |
-| B defines instances, and A could use one implicitly | 7 | Unresolved. Examples: `gut_anomaly` → `gut_georgi_glashow` (SU(5) instances), and three `*_test` → `testable_prediction`. These may be the known blind spot. |
+| no mention at all | 62 | The import and the curated edge carry no named use. Examples: `refl_pos` → `gaussian`, `perron_frobenius` → `hilbert_schmidt`, `algorithmic_probability` → `kolmogorov_complexity`. |
+| B's names appear in A's code | 4 | A parallel definition rather than a use: A defines its own `recordChannel` (Aharonov-Bohm), `Spacetime` (Poisson-Minkowski), `conditional` (Page-Wootters), `all_length`/`mem_all` (cognitive cycle). Checked in both ileans. |
 
-So at least 127 of the 134 findings are not explained by the instance blind spot. Whether a curated
-edge with no named use should be removed, re-annotated (for example as "analogy" or "parallel"), or
-backed by a real use is an editorial question for each module's owner. This run recommends none of
-those changes.
+Separately, in 17 of the 134 findings B defines at least one instance. Examples: `gut_anomaly` →
+`gut_georgi_glashow` (SU(5) instances), and three `*_test` → `testable_prediction`. For those 17, an
+instance-only dependency, which ileans cannot see, is not ruled out. In the other 117, the dependency
+module defines no instance, so the instance blind spot cannot explain them; unnamed `simp` lemmas or
+notation still could.
+
+Whether a curated edge with no named use should be removed, re-annotated (for example as "analogy"
+or "parallel"), or backed by a real use is an editorial question for each module's owner. This run
+recommends none of those changes.
 
 ## Files
 - `decl-report.json`: the `--decl` report, with every import-without-use and command-only edge.
 - `finding-audit.json`, `finding-audit.py`: the heuristic audit above.
-- The code change is in `scripts/edge-provenance-diff.py`: `load_uses`, `run_decl`, the `--decl`
-  options and the extended `--self-test`. The default behaviour without `--decl` is unchanged.
+- The code change is in `scripts/edge-provenance-diff.py`: `load_uses`, `run_decl`,
+  `COMMAND_PSEUDO_DECLS`, the `--decl` options and the extended `--self-test`. The default
+  behaviour without `--decl` is unchanged.

@@ -39,8 +39,11 @@ edges that have an import path into:
                             dependent module to the dependency module.
   command-only              no declaration-use path, but the dependent
                             names the dependency's constants outside any
-                            declaration (assert_* guards, #check,
-                            #print axioms, examples): an audit or check
+                            declaration: in assert_* guards and
+                            #print axioms (no enclosing entry), or in
+                            #check, example and #eval, which Lean 4.36
+                            ileans file under the pseudo-declarations
+                            _check, _example and _eval. An audit or check
                             dependency, not a mathematical one.
   import-without-use        an import path exists but the dependent never
                             names a constant of the dependency at all,
@@ -68,6 +71,8 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Enclosing names Lean gives to commands rather than declarations.
+COMMAND_PSEUDO_DECLS = {"_check", "_example", "_eval"}
 SORRY_DB = ROOT / ".sorry-db"
 IMPORT_GRAPH = ROOT / ".module-import-graph.json"
 OUT = ROOT / ".edge-provenance-diff.json"
@@ -229,7 +234,8 @@ def load_uses(mods, ilean_root: Path, lean_root: Path):
             usages = ref.get("usages", [])
             if usages:
                 named.add(rm)
-            if any(len(u) >= 5 and u[4] for u in usages):
+            if any(len(u) >= 5 and u[4]
+                   and u[4].split(".")[-1] not in COMMAND_PSEUDO_DECLS for u in usages):
                 targets.add(rm)
         uses[m] = targets
         names[m] = named
@@ -367,50 +373,55 @@ def self_test() -> int:
             print("  %s  %s" % ("PASS" if okc else "FAIL", name))
             failures += 0 if okc else 1
 
-        # --decl: A->B, A->D and A->F are import-backed curated edges. A names
-        # a constant of B inside a declaration (used); its only reference into
-        # D has no enclosing declaration (an assert_* guard, say), so A->D is
-        # command-only; it never names F (import-without-use). E's ilean is
-        # missing, so E->B is skipped.
+        # --decl: A->B, A->D, A->F and A->G are import-backed curated edges. A
+        # names a constant of B inside a declaration (used); its only reference
+        # into D has no enclosing declaration (an assert_* guard) and its only
+        # reference into G sits in a #check (pseudo-declaration _check), so
+        # A->D and A->G are command-only; it never names F
+        # (import-without-use). E's ilean is missing, so E->B is skipped.
         json.dump({"nodes": [
-            {"id": "a", "file": "PhysProof/A.lean", "blockedBy": ["b", "d", "f"], "blocks": []},
+            {"id": "a", "file": "PhysProof/A.lean", "blockedBy": ["b", "d", "f", "g"], "blocks": []},
             {"id": "f", "file": "PhysProof/F.lean", "blockedBy": [], "blocks": []},
+            {"id": "g", "file": "PhysProof/G.lean", "blockedBy": [], "blocks": []},
             {"id": "b", "file": "PhysProof/B.lean", "blockedBy": [], "blocks": []},
             {"id": "d", "file": "PhysProof/D.lean", "blockedBy": [], "blocks": []},
             {"id": "e", "file": "PhysProof/E.lean", "blockedBy": ["b"], "blocks": []},
         ]}, open(sdb, "w"))
         json.dump({"modules": ["PhysProof.A", "PhysProof.B", "PhysProof.D", "PhysProof.E",
-                               "PhysProof.F"],
+                               "PhysProof.F", "PhysProof.G"],
                    "edges": [{"from": "PhysProof.A", "to": "PhysProof.B"},
                              {"from": "PhysProof.A", "to": "PhysProof.D"},
                              {"from": "PhysProof.A", "to": "PhysProof.F"},
+                             {"from": "PhysProof.A", "to": "PhysProof.G"},
                              {"from": "PhysProof.E", "to": "PhysProof.B"}]},
                   open(img, "w"))
         il = tmp / "ilean"
         _write_ilean(il / "PhysProof/A.ilean", "PhysProof.A",
                      [("PhysProof.B", "PhysProof.a1"), ("PhysProof.D", None),
-                      ("Mathlib.X", "PhysProof.a1")])
+                      ("PhysProof.G", "_check"), ("Mathlib.X", "PhysProof.a1")])
         _write_ilean(il / "PhysProof/B.ilean", "PhysProof.B", [])
         _write_ilean(il / "PhysProof/D.ilean", "PhysProof.D", [])
         _write_ilean(il / "PhysProof/F.ilean", "PhysProof.F", [])
+        _write_ilean(il / "PhysProof/G.ilean", "PhysProof.G", [])
         dres = run_decl(sdb, img, il, tmp / "no-sources")
         dchecks = [
             ("decl: used edge a->b classified used", dres["used_count"] == 1),
-            ("decl: a->d (reference outside any declaration) is command-only",
-             [f["dependency"] for f in dres["command_only"]] == ["d"]),
+            ("decl: a->d (no enclosing entry) and a->g (#check pseudo-declaration) are command-only",
+             sorted(f["dependency"] for f in dres["command_only"]) == ["d", "g"]),
             ("decl: a->f (never named) is import-without-use",
              [f["dependency"] for f in dres["import_without_use"]] == ["f"]),
             ("decl: missing ilean skips e->b, never counts it",
              [f["dependent"] for f in dres["skipped"]] == ["e"]),
-            ("decl: non-PhysProof targets ignored", dres["modules_with_uses"] == 4),
+            ("decl: non-PhysProof targets ignored", dres["modules_with_uses"] == 5),
         ]
         # Negated control: give A a declaration-enclosed use of D and the
         # finding must disappear (the fixture is load-bearing).
         _write_ilean(il / "PhysProof/A.ilean", "PhysProof.A",
-                     [("PhysProof.B", "PhysProof.a1"), ("PhysProof.D", "PhysProof.a2")])
+                     [("PhysProof.B", "PhysProof.a1"), ("PhysProof.D", "PhysProof.a2"),
+                      ("PhysProof.G", "PhysProof.a3")])
         dres2 = run_decl(sdb, img, il, tmp / "no-sources")
-        dchecks.append(("decl control: enclosed use of D moves a->d to used",
-                        dres2["command_only_count"] == 0 and dres2["used_count"] == 2
+        dchecks.append(("decl control: declaration uses of D and G move both to used",
+                        dres2["command_only_count"] == 0 and dres2["used_count"] == 3
                         and dres2["import_without_use_count"] == 1))
         for name, okc in dchecks:
             print("  %s  %s" % ("PASS" if okc else "FAIL", name))
