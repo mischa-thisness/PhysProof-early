@@ -1,0 +1,10 @@
+{
+  "task": "shared-lake-setup-worktree-2026-11-06",
+  "head": "9522b8fe2d0fc3bc57ab620f7f5412d6ad6b5e1e",
+  "branch": "claude/shared-lake-packages-2026-11-06",
+  "disposition": "rejected by Mischa (D8)",
+  "ruling": "Mischa, project chat, 2026-11-09T22:27:37Z (cmsg_015RuM3qAodoF2adBMpa1ERuCa6zgHLHZGJ94rn7N77o8h): \"reject\"",
+  "reason": "scripts/setup-worktree.sh would symlink every worker's .lake/packages to the main checkout's live, writable packages, which docs/COORDINATION.md forbids (each worker needs a separate writable .lake tree). Integration review 2026-11-07 (unit claude-other) found Lake can write into the shared directory (missing builds, checkout --detach, git clean, lake clean), no test reaches the new branch, and verify-kernels refuses linked packages.",
+  "preserved": "The branch and its commits stay on the local ref claude/shared-lake-packages-2026-11-06; nothing is deleted. scripts/setup-worktree.sh is released from the claim.",
+  "next_owner": "none; a redesign (read-only content-addressed cache, manifest/toolchain refusal, guarded lake clean, tests) would be a new proposal for Mischa"
+}
