@@ -5283,6 +5283,7 @@ var PP_MORE_GROUPS = [
   { key: 'pulse', label: 'Live & Reference' }
 ];
 var PP_MORE_ROUTES = [
+  { href: '/results', label: 'Research results', group: 'physics', desc: 'Scientific questions, exact statements, assumptions and separate evidence' },
   { href: '/validation', label: 'Unified Validation', group: 'honesty', desc: 'One theorem, the experimental constellation, and reviewed derivation trails into the Atlas' },
   { href: '/openai-math', label: 'OpenAI math sidequest', group: 'honesty', desc: 'Pinned family audit, integration queue, scope gaps and dated build receipts' },
   { href: '/progress', view: 'progress', label: 'Mathematical progress', group: 'honesty', desc: 'Assumptions retired, scope gained, reuse, frontier movement, and verified dead ends' },
@@ -5303,7 +5304,7 @@ var PP_MORE_ROUTES = [
   { href: '/feed.xml', label: 'RSS feed', external: true, group: 'pulse', desc: 'Session journals as a feed' },
 ];
 // Shared with the Papers gallery: these tools already have a primary home.
-var PP_READING_TOOL_HREFS = ['/paper-manifests', '/glossary', '/atlas', '/chsh', '/darwinism', '/explain/spectral-gap'];
+var PP_READING_TOOL_HREFS = ['/results', '/paper-manifests', '/glossary', '/atlas', '/chsh', '/darwinism', '/explain/spectral-gap'];
 // Milestone essays + project docs (formerly the phone-only hamburger menu).
 // s873 (MORE-audit P4): the milestone stories are real reading pages
 // (/story/<key>, SSR at 17px serif); their old 11px modal loaders are gone.

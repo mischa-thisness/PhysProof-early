@@ -37,6 +37,10 @@ export const SITE_SECTIONS = {
 export const SITE_PAGES = [
   { href: '/astra-nature', label: 'GPT-6 Astra · Nature', section: 'essay', thesis: 'A dated companion essay on claims, evidence, and accountable collaboration. Authored by Codex.' },
   {
+    href: '/results', label: 'Research results', section: 'explore',
+    thesis: 'Ten selected scientific questions, with exact Lean statements, explicit assumptions, and separate evidence and review.',
+  },
+  {
     href: '/validation', label: 'Unified Validation', section: 'explore', darkOnly: true,
     thesis: 'One scoped theorem, every benchmark row, and explicit trails from mathematical bounds to recorded inputs.',
   },
