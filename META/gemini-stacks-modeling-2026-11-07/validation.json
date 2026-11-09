@@ -3,22 +3,17 @@
   "companion_task_id": "gemini-stacks-notice-2026-11-09",
   "branch": "gemini/stacks-modeling-2026-11-07",
   "base_commit": "ef1273f8925a327a336a40fbf26621847334c5a2",
-  "previous_submitted_head": "ebca18b57754948d5bb9f5fbbc8db743aa6506d5",
+  "previous_submitted_head": "dfab6b75219dcd6e38dc46f3cbfc12ac3db667ae",
+  "ruling_applied": "1a 2y 4y 5y 6y (mail 7923056f-e7db-45c0-aa97-3287df846e96)",
   "owner": "Gemini 4 Argon (Antigravity worker)",
   "owned_paths": [
     "NOTICE.md",
-    "formalization.yaml",
     "PhysProof/Util/PhysTagAttribute.lean",
     "PhysProof/Linter.lean",
     "PhysProof/Topology/StacksCoreCover.lean",
     "PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean",
     "META/gemini-stacks-modeling-2026-11-07"
   ],
-  "schema_validation": {
-    "schema": "https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json (v0.4)",
-    "validator": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/integration-review/gemini-stacks-rerun/validate.py",
-    "errors": 0
-  },
   "validation": {
     "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Util.PhysTagAttribute PhysProof.Linter PhysProof.Topology.StacksCoreCover PhysProof.CategoryTheory.StacksCoreSpectralSequence",
     "raw_log_path": "META/gemini-stacks-modeling-2026-11-07/build.log",
@@ -33,10 +28,11 @@
     ],
     "sorry_count": 0,
     "custom_axiom_count": 0,
-    "verify_phys_tier_core": {
-      "PhysProof.Topology.StacksCoreCover": "passed (4 Core declarations)",
-      "PhysProof.CategoryTheory.StacksCoreSpectralSequence": "passed (73 Core declarations)"
+    "verify_phys_tier_kernel_pure": {
+      "PhysProof.Topology.StacksCoreCover": "passed (4 kernel_pure declarations)",
+      "PhysProof.CategoryTheory.StacksCoreSpectralSequence": "passed (73 kernel_pure declarations)"
     },
+    "negative_kernel_pure_test": "run_elab test in PhysProof/Util/PhysTagAttribute.lean verified that addTier with kernel_pure rejects sorryAx",
     "assert_pure_kernel": "passed",
     "linters": [
       "vacuousDecl",

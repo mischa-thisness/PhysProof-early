@@ -1,12 +1,13 @@
 /-
-Dedicated to the public domain under CC0 1.0 Universal (see LICENSE),
-with third-party Apache-2.0 exceptions recorded in NOTICE.md.
-
-Portions adapted from AxiomMath/Stacks (Copyright (c) 2026 Axiom Math, Apache-2.0):
+Adapted from AxiomMath/Stacks (https://github.com/AxiomMath/Stacks) at commit
+`f8e70c5dd04bfabcb423d5e325461f527c85a5d6` (byte-identical at
+`5ed82d14634e8d9576bb844c7bd4e3da66d450e7`), released under the Apache-2.0 license
+(see NOTICE.md and LICENSES/Apache-2.0.txt):
 - `StacksCore/Tactic/StacksAttribute.lean`
 - `StacksCore/Tactic/EgaSgaAttribute.lean`
-at commits `f8e70c5dd04bfabcb423d5e325461f527c85a5d6` and
-`5ed82d14634e8d9576bb844c7bd4e3da66d450e7` (both files byte-identical across those commits).
+Original authors: Kenny Lau, Brian Nugent, Ashvin A. Swaminathan, Yunzhou Xie.
+PhysProof adaptations and extensions are dedicated to the public domain under CC0 1.0
+Universal (see LICENSE), subject to the upstream Apache-2.0 terms recorded in NOTICE.md.
 -/
 
 /- @dashboard
@@ -16,9 +17,9 @@ phase: 0
 difficulty: easy
 blocks:
 blockedBy:
-desc: Compile-time elaborator attributes @[phys_tier], @[phys_tag], and @[lit_ref] with PersistentEnvExtension tracking, 24-char clause validation, and pure-kernel Core tier verification.
-relevance: Exposes Core vs. Frontier tiers inside PhysProof's single library and replaces comment-only tag/literature conventions with Lean environment extensions validated during elaboration.
-ref: PhysProof/Util/AssertPureKernel.lean, formalization.yaml
+desc: Compile-time elaborator attributes @[phys_tier], @[phys_tag], and @[lit_ref] with PersistentEnvExtension tracking, 24-char clause validation, and kernel_pure tier verification.
+relevance: Exposes kernel_pure vs. frontier tiers inside PhysProof's single library and provides Lean environment extensions validated during elaboration.
+ref: PhysProof/Util/AssertPureKernel.lean
 links:
   - Axiom Math 2026: The Stacks Project Formalized | https://stacks.axiommath.ai/ | code
   - Stacks Project: Tags and Cross-References | https://stacks.math.columbia.edu/tags | doc
@@ -28,33 +29,33 @@ contagion: 0
 ---
 # Elaborator Tag, Literature & Tier Attributes
 
-Compile-time environment extensions for Core vs. Frontier tier exposure,
-4-character alphanumeric tags (`@[phys_tag]`), and structured literature
+Compile-time environment extensions for `kernel_pure` vs. `frontier` tier exposure,
+prefixed PhysProof tags (`@[phys_tag "PP-xxxx"]`), and structured literature
 citations (`@[lit_ref]`).
 -/
 
 /- NARRATIVE
-This module brings the elaborator-level cross-reference and tier architecture of
+This module adapts the elaborator-level cross-reference and tier machinery of
 Axiom Math's Stacks Project in Lean into PhysProof while keeping a single Lean
 library. Rather than splitting the repository into separate Lake packages that
-would duplicate compilation, PhysProof exposes the `Core` versus `Frontier`
-distinction directly in the Lean environment via `@[phys_tier core]` and
-`@[phys_tier frontier]` (`tierExt`), alongside `verify_phys_tier_core`, which
-checks via `Lean.collectAxioms` that every `Core`-tagged declaration in the
-current module rests solely on Lean's three standard axioms (`propext`,
-`Classical.choice`, `Quot.sound`). Second, `@[phys_tag]` (`tagExt`) and
-`@[lit_ref]` (`litRefExt`) record 4-character alphanumeric tags and structured
-literature locators (`STACKS`, `EGA`, `SGA`, `YM`, `GJ`, `OS`, `SW`,
-`ITFROMBIT`, `AWARENESS`, `ELEPHANT`) at compile time, enforcing the 24-character
-clause-marker discipline from `StacksCore/Tactic/EgaSgaAttribute.lean` so
-optional comments name the exact clause realized (`"(ii)"`, `"erratum: needs w ≥ 0"`)
-rather than free-form prose.
+would duplicate compilation, PhysProof exposes the `kernel_pure` versus `frontier`
+distinction directly in the Lean environment via `@[phys_tier kernel_pure]` and
+`@[phys_tier frontier]` (`tierExt`), alongside `verify_phys_tier_kernel_pure`,
+which checks via `Lean.collectAxioms` that every `kernel_pure`-tagged declaration
+in the current module rests solely on Lean's three standard axioms (`propext`,
+`Classical.choice`, `Quot.sound`). Second, `@[phys_tag]` (`tagExt`) validates
+`PP-xxxx` tags (distinct from 4-character Stacks tags) and `@[lit_ref]`
+(`litRefExt`) records structured literature locators (`STACKS`, `EGA`, `SGA`,
+`YM`, `GJ`, `OS`, `SW`, `ITFROMBIT`, `AWARENESS`, `ELEPHANT`) at compile time,
+enforcing the 24-character clause-marker discipline from
+`StacksCore/Tactic/EgaSgaAttribute.lean` so optional comments name the exact
+clause realized (`"(ii)"`, `"affine case"`) rather than free-form prose.
 -/
 
 /- PLAIN
-Think of a museum catalog where every artifact carries three tamper-proof metal plates stamped at the foundry: which wing it belongs to (**Core** bedrock or **Frontier** research), its four-character catalog code (**phys_tag**), and the exact book, chapter, and clause it realizes (**lit_ref**). Because the stamping machine is built into the Lean compiler itself, a typo in a catalog code, a sprawling note where a short clause number belongs, or a piece of unfinished work sneaking into the Core wing stops the press immediately.
+Think of a museum catalog where every artifact can carry three tamper-proof metal plates stamped at the foundry: whether its proof rests solely on Lean's standard kernel axioms (**kernel_pure**) or sits on the open research frontier (**frontier**), a prefixed catalog code (**phys_tag** `PP-xxxx`), and the exact book, chapter, and clause it realizes (**lit_ref**). Because the stamping machine is built into the Lean compiler itself, a malformed catalog code, a sprawling note where a short clause number belongs, or a non-standard axiom sneaking into a `kernel_pure` declaration stops compilation immediately.
 confidence: 85
-breaks: The metal-plate image does not show that the tags live inside a serialized Lean PersistentEnvExtension queryable across imports, nor that Lean attributes defined with `initialize` take effect in downstream modules importing this file.
+breaks: The metal-plate image does not show that the annotations live inside serialized Lean PersistentEnvExtensions queryable across imports, nor that `kernel_pure` checks axiom closure (`Lean.collectAxioms`) rather than human semantic review.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <rect x="10" y="14" width="26" height="52" rx="3" stroke="var(--green)"/>
   <line x1="15" y1="24" x2="31" y2="24" stroke="var(--green)"/>
@@ -92,12 +93,13 @@ import PhysProof.Util.AssertPureKernel
 This module defines three persistent environment extensions and their associated
 attributes/commands for PhysProof:
 
-1. **Core vs. Frontier Tier Exposure (`@[phys_tier core]` / `@[phys_tier frontier]`):**
-   Exposes architectural tiers inside the single `PhysProof` library, with
-   `verify_phys_tier_core` checking via `Lean.collectAxioms` that every `Core`-tagged
-   declaration rests only on `propext`, `Classical.choice`, and `Quot.sound`.
-2. **Immutable 4-Character Tags (`@[phys_tag]`, `add_to_phys_tag`, `#phys_tags?`):**
-   Validates 4-character alphanumeric tags (`09UV`, `YM01`, etc.) at elaboration time.
+1. **Kernel-Pure vs. Frontier Tier Exposure (`@[phys_tier kernel_pure]` / `@[phys_tier frontier]`):**
+   Exposes axiom-purity tiers inside the single `PhysProof` library, with
+   `@[phys_tier kernel_pure]` (at `afterCompilation` time) and `verify_phys_tier_kernel_pure`
+   checking via `Lean.collectAxioms` that every `kernel_pure`-tagged declaration rests only on
+   `propext`, `Classical.choice`, and `Quot.sound`.
+2. **Prefixed PhysProof Tags (`@[phys_tag]`, `add_to_phys_tag`, `#phys_tags?`):**
+   Validates `PP-xxxx` tags (distinct from 4-character Stacks Project tags) at elaboration time.
 3. **Structured Literature Citations (`@[lit_ref]`, `add_to_lit_ref`, `#lit_refs?`):**
    Validates structured locators across `STACKS`, `EGA`, `SGA`, `YM`, `GJ`, `OS`, `SW`,
    `ITFROMBIT`, `AWARENESS`, and `ELEPHANT`, enforcing `maxCommentLength := 24`.
@@ -129,15 +131,16 @@ def validateCommentLength (comment : String) : CoreM Unit := do
     throwError m!"the comment \"{comment}\" is {comment.length} characters; name the clause \
       realized in at most {maxCommentLength}, e.g. \"(ii)\" or \"affine case\""
 
-/-! ## 1. Core vs. Frontier Tier Exposure (`@[phys_tier]`) -/
+/-! ## 1. Kernel-Pure vs. Frontier Tier Exposure (`@[phys_tier]`) -/
 
-/-- Architectural tier within the single `PhysProof` library:
-- `core`: reusable, general-purpose mathematical and physical API resting purely on Lean's
-  three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+/-- Axiom-purity tier within the single `PhysProof` library:
+- `kernelPure`: declarations verified by `Lean.collectAxioms` to rest solely on Lean's
+  three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). This is a machine
+  axiom-closure property, not a claim of human semantic review.
 - `frontier`: research-frontier formalizations, Charter Layer 1–10 constructions, and
-  tag-specific or conjecture-level statements. -/
+  conjecture-level or axiom-dependent statements. -/
 inductive Tier where
-  | core
+  | kernelPure
   | frontier
   deriving BEq, Hashable, Inhabited, Repr
 
@@ -145,23 +148,23 @@ namespace Tier
 
 /-- Human-readable name for a `Tier`. -/
 def asString : Tier → String
-  | .core => "core"
+  | .kernelPure => "kernel_pure"
   | .frontier => "frontier"
 
-/-- Parse `"core"` or `"frontier"` into a `Tier`. -/
+/-- Parse `"kernel_pure"` (or `"kernel-pure"`) or `"frontier"` into a `Tier`. -/
 def parse (s : String) : Except String Tier :=
   match (normalizeSpaces s).toLower with
-  | "core" => .ok .core
+  | "kernel_pure" | "kernel-pure" => .ok .kernelPure
   | "frontier" => .ok .frontier
-  | other => .error s!"expected tier 'core' or 'frontier', got '{other}'"
+  | other => .error s!"expected tier 'kernel_pure' or 'frontier', got '{other}'"
 
 end Tier
 
-/-- An environment entry recording the architectural tier of a declaration. -/
+/-- An environment entry recording the `@[phys_tier]` classification of a declaration. -/
 structure TierEntry where
   /-- The declaration carrying the tier classification. -/
   declName : Name
-  /-- Whether the declaration belongs to `core` or `frontier`. -/
+  /-- Whether the declaration is tagged `kernelPure` or `frontier`. -/
   tier : Tier
   /-- Optional short clause/role marker (at most `maxCommentLength` chars). -/
   note : String
@@ -192,13 +195,13 @@ def nonStandardAxioms (decl : Name) : CoreM (List Name) := do
   return axs.toList.filter (fun a => !standard.contains a)
 
 /-- Look up the explicit `@[phys_tier]` classification of `decl` in `env`, if any.
-Untagged declarations return `none` rather than defaulting to `core`, keeping explicit
+Untagged declarations return `none` rather than defaulting to `kernelPure`, keeping explicit
 tier annotations distinct from unclassified declarations and from semantic review. -/
 def findDeclTier? (env : Environment) (decl : Name) : Option Tier :=
   ((allTierEntries env).find? (·.declName == decl)).map (·.tier)
 
 /-- Record a tier classification on `decl`. When `checkKernelNow` is true and the tier is
-`core`, verifies via `Lean.collectAxioms` that `decl` depends only on `propext`,
+`kernelPure`, verifies via `Lean.collectAxioms` that `decl` depends only on `propext`,
 `Classical.choice`, and `Quot.sound` (an axiom-closure check, not a semantic review). -/
 def addTier (decl : Name) (tierStr note : String) (checkKernelNow : Bool := false) :
     CoreM Unit := do
@@ -206,11 +209,11 @@ def addTier (decl : Name) (tierStr note : String) (checkKernelNow : Bool := fals
     | .ok t => pure t
     | .error e => throwError e
   validateCommentLength note
-  if checkKernelNow && tier == .core then
+  if checkKernelNow && tier == .kernelPure then
     let extra ← nonStandardAxioms decl
     if !extra.isEmpty then
-      throwError m!"@[phys_tier core] rejected '{decl}': declaration depends on non-standard \
-        axiom(s) {extra} (Core tier requires pure-kernel: \
+      throwError m!"@[phys_tier kernel_pure] rejected '{decl}': declaration depends on \
+        non-standard axiom(s) {extra} (kernel_pure tier requires \
         propext, Classical.choice, Quot.sound only)."
   let env ← getEnv
   if (allTierEntries env).any (fun e => e.declName == decl) then
@@ -218,15 +221,15 @@ def addTier (decl : Name) (tierStr note : String) (checkKernelNow : Bool := fals
   else
     modifyEnv (tierExt.addEntry · { declName := decl, tier, note })
 
-/-- `@[phys_tier core]` or `@[phys_tier frontier "layer 7"]`: record whether a declaration
-belongs to the reusable `Core` tier or the research `Frontier` tier. Applied after compilation
-so `@[phys_tier core]` immediately checks transitive axiom closure. -/
+/-- `@[phys_tier kernel_pure]` or `@[phys_tier frontier "layer 7"]`: record whether a
+declaration is verified `kernel_pure` or belongs to the `frontier` tier. Applied after
+compilation so `@[phys_tier kernel_pure]` immediately checks transitive axiom closure. -/
 syntax (name := physTierAttr) "phys_tier " ident (ppSpace str)? : attr
 
 initialize
   registerBuiltinAttribute {
     name := `physTierAttr
-    descr := "Classify a PhysProof declaration into the Core or Frontier tier."
+    descr := "Classify a PhysProof declaration into the kernel_pure or frontier tier."
     add := fun decl stx kind => do
       unless kind == AttributeKind.global do throwError "this attribute must be global"
       let (tierId, note) ← match stx with
@@ -237,8 +240,8 @@ initialize
     applicationTime := .afterCompilation
   }
 
-/-- `add_to_phys_tier core "clause" decl` attaches a tier classification to an existing
-declaration and immediately verifies pure-kernel status when the tier is `core`. -/
+/-- `add_to_phys_tier kernel_pure "clause" decl` attaches a tier classification to an existing
+declaration and immediately verifies pure-kernel status when the tier is `kernel_pure`. -/
 syntax (name := addToPhysTier) "add_to_phys_tier " ident (ppSpace str)? ppSpace ident : command
 
 @[command_elab addToPhysTier]
@@ -250,18 +253,20 @@ def elabAddToPhysTier : CommandElab := fun stx => do
   let decl ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo declStx
   liftCoreM <| addTier decl tierId note true
 
-/-- `verify_phys_tier_core` checks every `@[phys_tier core]` declaration registered in the
-current file and fails compilation if any depends on `sorryAx` or a project axiom. -/
-elab "verify_phys_tier_core" : command => do
+/-- `verify_phys_tier_kernel_pure` checks every `@[phys_tier kernel_pure]` declaration
+registered in the current file and fails compilation if any depends on `sorryAx` or a
+project axiom. -/
+elab "verify_phys_tier_kernel_pure" : command => do
   let entries := localTierEntries (← getEnv)
   for e in entries do
-    if e.tier == .core then
+    if e.tier == .kernelPure then
       let extra ← liftCoreM <| nonStandardAxioms e.declName
       if !extra.isEmpty then
-        throwError m!"verify_phys_tier_core failed: Core-tier declaration '{e.declName}' \
+        throwError m!"verify_phys_tier_kernel_pure failed: kernel_pure declaration '{e.declName}' \
           depends on non-standard axiom(s) {extra}."
 
-/-- `#phys_tiers?` lists the Core/Frontier tier classifications registered in the current file. -/
+/-- `#phys_tiers?` lists the `kernel_pure`/`frontier` tier classifications registered in the
+current file. -/
 elab "#phys_tiers?" : command => do
   let entries := localTierEntries (← getEnv)
   let lines := entries.toList.map fun e =>
@@ -270,11 +275,11 @@ elab "#phys_tiers?" : command => do
 
 /-! ## 2. Elaborator Tagging (`@[phys_tag]`, `add_to_phys_tag`, `#phys_tags?`) -/
 
-/-- A recorded 4-character alphanumeric tag on a declaration. -/
+/-- A recorded `PP-xxxx` PhysProof tag on a declaration. -/
 structure TagEntry where
   /-- The declaration carrying the tag. -/
   declName : Name
-  /-- Validated 4-character uppercase alphanumeric tag (e.g. `"09UV"`, `"YM01"`). -/
+  /-- Validated `PP-xxxx` uppercase alphanumeric tag (e.g. `"PP-0001"`). -/
   tag : String
   /-- Short clause marker (at most `maxCommentLength` characters). -/
   comment : String
@@ -296,16 +301,18 @@ def allTags (env : Environment) : Array TagEntry :=
 def localTags (env : Environment) : Array TagEntry :=
   (PersistentEnvExtension.getState tagExt env).1.toArray.reverse
 
-/-- Validate a 4-character alphanumeric tag (`A-Z` or `0-9`, uppercase normalized). -/
+/-- Validate a PhysProof tag in `PP-xxxx` format (`"PP-"` followed by 4 uppercase ASCII
+letters or digits, so it can never be mistaken for a 4-character Stacks Project tag). -/
 def validateTagString (raw : String) : Except String String := do
   let t := (normalizeSpaces raw).toUpper
-  if t.length != 4 then
-    throw s!"tag must be 4 characters long, got '{raw}' ({t.length} characters)"
-  unless t.all (fun c => c.isUpper || c.isDigit) do
-    throw s!"tag '{raw}' must consist only of ASCII letters and digits"
+  unless t.startsWith "PP-" && t.length == 7 do
+    throw s!"PhysProof tag must have format 'PP-XXXX' (7 chars), got '{raw}'"
+  let suffix := (t.drop 3).toString
+  unless suffix.all (fun c => c.isUpper || c.isDigit) do
+    throw s!"PhysProof tag suffix in '{raw}' must consist only of ASCII letters and digits"
   return t
 
-/-- Validate and record a tag on `decl`. -/
+/-- Validate and record a `PP-xxxx` tag on `decl`. -/
 def addTag (decl : Name) (rawTag comment : String) : CoreM Unit := do
   let tag ← match validateTagString rawTag with
     | .ok t => pure t
@@ -317,7 +324,7 @@ def addTag (decl : Name) (rawTag comment : String) : CoreM Unit := do
   else
     modifyEnv (tagExt.addEntry · { declName := decl, tag, comment })
 
-/-- Syntax category for a tag token (either an identifier like `YM01` or string like `"09UV"`). -/
+/-- Syntax category for a tag token (string literal like `"PP-0001"` or identifier). -/
 syntax physTagToken := ident <|> str
 
 /-- Extract raw string from `physTagToken` in `CoreM`. -/
@@ -327,14 +334,13 @@ def extractTagTokenCore (stx : TSyntax `PhysProof.Tag.physTagToken) : CoreM Stri
   | `(physTagToken| $s:str) => pure s.getString
   | _ => throwUnsupportedSyntax
 
-/-- `@[phys_tag YM01 "clause"]` or `@[phys_tag "09UV" "shrinking lemma"]`: attach a validated
-4-character tag to a declaration. -/
+/-- `@[phys_tag "PP-0001" "clause"]`: attach a validated `PP-xxxx` tag to a declaration. -/
 syntax (name := physTagAttr) "phys_tag " physTagToken (ppSpace str)? : attr
 
 initialize
   registerBuiltinAttribute {
     name := `physTagAttr
-    descr := "Attach a 4-character alphanumeric PhysProof/Stacks tag to a declaration."
+    descr := "Attach a PP-xxxx PhysProof tag to a declaration."
     add := fun decl stx kind => do
       unless kind == AttributeKind.global do throwError "this attribute must be global"
       let (tok, comment) ← match stx with
@@ -346,8 +352,8 @@ initialize
     applicationTime := .beforeElaboration
   }
 
-/-- `add_to_phys_tag "005N" "tube lemma" generalized_tube_lemma` attaches a tag to an
-existing (e.g. Mathlib) declaration. -/
+/-- `add_to_phys_tag "PP-0001" "clause" decl` attaches a `PP-xxxx` tag to an
+existing declaration. -/
 syntax (name := addToPhysTag)
   "add_to_phys_tag " physTagToken (ppSpace str)? ppSpace ident : command
 
@@ -519,11 +525,20 @@ def validateSectionLocator (workName ref : String) : Except String String := do
     throw s!"{workName} locator '{ref}' must contain an alphanumeric identifier"
   return s!"{workName} §{cleaned}"
 
+/-- Validate a 4-character Columbia Stacks Project tag locator (e.g., `"09UV"`). -/
+def validateStacksLocator (raw : String) : Except String String := do
+  let t := raw.toUpper
+  if t.length != 4 then
+    throw s!"Stacks Project locator must have 4 characters, got '{raw}'"
+  unless t.all (fun c => c.isUpper || c.isDigit) do
+    throw s!"Stacks Project locator must be alphanumeric, got '{raw}'"
+  return t
+
 /-- Validate and render a `(work, locator)` pair for docstrings. -/
 def renderLitLocator (work : LitWork) (locator : String) : Except String String := do
   match work with
   | .stacks =>
-    let tag ← validateTagString locator
+    let tag ← validateStacksLocator locator
     return s!"[Stacks Project, Tag {tag}](https://stacks.math.columbia.edu/tag/{tag})"
   | .ega => parseEgaLocator locator
   | .sga => parseSgaLocator locator
@@ -592,16 +607,32 @@ elab "#lit_refs?" : command => do
   logInfo (MessageData.joinSep lines "\n")
 
 -- Two-sided compile-time unit tests for tag, tier, and literature locator parsers
-#guard (validateTagString "09uv").toOption == some "09UV"
-#guard (validateTagString "YM01").toOption == some "YM01"
-#guard (validateTagString "09U").isOk == false
-#guard (validateTagString "09UVX").isOk == false
-#guard (validateTagString "09_V").isOk == false
-#guard (Tier.parse "core").toOption == some .core
+#guard (validateTagString "pp-09uv").toOption == some "PP-09UV"
+#guard (validateTagString "PP-YM01").toOption == some "PP-YM01"
+#guard (validateTagString "09UV").isOk == false
+#guard (validateTagString "PP-09U").isOk == false
+#guard (validateTagString "PP-09UVX").isOk == false
+#guard (validateTagString "PP-09_V").isOk == false
+#guard (Tier.parse "kernel_pure").toOption == some .kernelPure
+#guard (Tier.parse "kernel-pure").toOption == some .kernelPure
 #guard (Tier.parse "FRONTIER").toOption == some .frontier
+#guard (Tier.parse "core").isOk == false
 #guard (Tier.parse "unknown").isOk == false
 #guard (renderLitLocator .ega "IV 5.8.6").toOption == some "EGA IV₂, §5, (5.8.6)"
 #guard (renderLitLocator .sga "4 IV 4.9.4").toOption == some "SGA 4, Exp. IV, (4.9.4)"
 #guard (renderLitLocator .ega "IV 99.1").isOk == false
+
+-- Negative compile-time test: `addTier` with `kernel_pure` rejects non-standard axioms
+run_elab do
+  let extra ← nonStandardAxioms ``sorryAx
+  unless extra == [``sorryAx] do
+    throwError m!"Expected nonStandardAxioms ``sorryAx == [``sorryAx], got {extra}"
+  let rejected ← try
+    addTier ``sorryAx "kernel_pure" "negative test" true
+    pure false
+  catch _ =>
+    pure true
+  unless rejected do
+    throwError "Expected @[phys_tier kernel_pure] to reject sorryAx"
 
 end PhysProof.Tag

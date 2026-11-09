@@ -2,7 +2,8 @@
 Dedicated to the public domain under CC0 1.0 Universal (see LICENSE),
 with third-party Apache-2.0 exceptions recorded in NOTICE.md.
 
-Ported from AxiomMath/Stacks (Copyright (c) 2026 Axiom Math, Apache-2.0 license)
+Ported from AxiomMath/Stacks (Apache-2.0 license; original authors:
+Kenny Lau, Brian Nugent, Ashvin A. Swaminathan, Yunzhou Xie)
 at commits `f8e70c5dd04bfabcb423d5e325461f527c85a5d6` and
 `5ed82d14634e8d9576bb844c7bd4e3da66d450e7` (all eight files byte-identical across those commits):
 - `StacksCore/Topology/Compact/ShrinkCover.lean` (Stacks Tag 09UV)
@@ -39,7 +40,7 @@ contagion: 0
 
 Pure-kernel topological cover and refinement infrastructure ported from
 `AxiomMath/Stacks` (`StacksCore/Topology/*`) to Lean `v4.36.0-rc2`, tagged with
-`@[phys_tier core]`, `@[phys_tag]`, and `@[lit_ref]`.
+`@[phys_tier kernel_pure]` and `@[lit_ref]`.
 -/
 
 /- NARRATIVE
@@ -65,7 +66,7 @@ library into PhysProof on Lean `v4.36.0-rc2` under the Apache-2.0 license:
 5. **Stacks 005N, 08ZZ, 0BDS, 005D:** cross-reference registrations connecting
    Mathlib's `generalized_tube_lemma`, `exists_finite_nonempty_disjoint_clopen_cover`,
    `LocallyFinite`, and `CompactSpace.iInter_nonempty` to their canonical Stacks tags.
-Every declaration in this file is verified pure-kernel (`verify_phys_tier_core` and
+Every declaration in this file is verified pure-kernel (`verify_phys_tier_kernel_pure` and
 `assert_pure_kernel`).
 -/
 
@@ -115,7 +116,7 @@ import PhysProof.Linter
 
 This module ports self-contained topological cover and basis refinement results from
 `AxiomMath/Stacks` (`StacksCore/Topology/*`) to Lean `v4.36.0-rc2` and registers them
-in PhysProof's `@[phys_tier]`, `@[phys_tag]`, and `@[lit_ref]` environment extensions.
+in PhysProof's `@[phys_tier]` and `@[lit_ref]` environment extensions.
 -/
 
 open Set
@@ -133,8 +134,7 @@ made point-finite: extract a finite subcover indexed by `J : Finset I` and repla
 for `i ∉ J`.
 
 Ported from `StacksCore/Topology/Compact/ShrinkCover.lean` (Apache-2.0). -/
-@[phys_tier core "shrinking lemma",
-  phys_tag "09UV" "closure V_i ⊆ U_i",
+@[phys_tier kernel_pure "shrinking lemma",
   lit_ref STACKS "09UV" "closure V_i ⊆ U_i"]
 theorem relatively_compact_refinement
     {X : Type*} [TopologicalSpace X] [T2Space X] [CompactSpace X]
@@ -167,8 +167,7 @@ theorem relatively_compact_refinement
 some `𝓤 i` satisfies `⋃₀ V = U`.
 
 Ported from `StacksCore/Topology/Bases/RefineCover.lean` (Apache-2.0). -/
-@[phys_tier core "basis refines cover",
-  phys_tag "004Q" "basis cover refinement",
+@[phys_tier kernel_pure "basis refines cover",
   lit_ref STACKS "004Q" "basis cover refinement"]
 theorem refine_open_cover_by_basis
     {X : Type*} [TopologicalSpace X]
@@ -191,8 +190,7 @@ theorem refine_open_cover_by_basis
 refines its own pairwise intersections is a topological basis for the topology it generates.
 
 Ported from `StacksCore/Topology/Bases/OfCollection.lean` (Apache-2.0). -/
-@[phys_tier core "basis from collection",
-  phys_tag "0D5P" "existence",
+@[phys_tier kernel_pure "basis from collection",
   lit_ref STACKS "0D5P" "existence"]
 theorem isTopologicalBasis_generateFrom {X : Type*} {B : Set (Set X)}
     (hcov : ⋃₀ B = univ)
@@ -200,12 +198,10 @@ theorem isTopologicalBasis_generateFrom {X : Type*} {B : Set (Set X)}
     @TopologicalSpace.IsTopologicalBasis X (TopologicalSpace.generateFrom B) B :=
   @TopologicalSpace.IsTopologicalBasis.mk X (TopologicalSpace.generateFrom B) B hinter hcov rfl
 
-add_to_phys_tag "0D5P" "uniqueness" TopologicalSpace.IsTopologicalBasis.eq_generateFrom
 add_to_lit_ref STACKS "0D5P" "uniqueness" TopologicalSpace.IsTopologicalBasis.eq_generateFrom
 
 /-! ## 3. Locally Quasi-Compact Spaces & Open Surjections (Stacks 0068) -/
 
-add_to_phys_tag "0068" "locally quasi-compact" LocallyCompactSpace
 add_to_lit_ref STACKS "0068" "locally quasi-compact" LocallyCompactSpace
 
 /-- A continuous open surjection carries a fundamental system of quasi-compact open
@@ -214,7 +210,7 @@ the map is open, quasi-compact because it is continuous, and contains `y`.
 
 Ported from `StacksCore/Topology/Compact/LocallyQuasiCompact.lean` (Apache-2.0; untagged
 companion lemma in the file for Stacks 0068). -/
-@[phys_tier core "compact-open nhds push"]
+@[phys_tier kernel_pure "compact-open nhds push"]
 theorem IsOpenMap.hasBasis_nhds_isOpen_isCompact {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} (hopen : IsOpenMap f) (hcont : Continuous f)
     (hsurj : Function.Surjective f)
@@ -232,22 +228,17 @@ theorem IsOpenMap.hasBasis_nhds_isOpen_isCompact {X Y : Type*} [TopologicalSpace
 
 /-! ## 4. Tube Lemma, Clopen Refinement, Locally Finite Families & FIP (005N, 08ZZ, 0BDS, 005D) -/
 
-add_to_phys_tag "005N" "tube lemma" generalized_tube_lemma
 add_to_lit_ref STACKS "005N" "tube lemma" generalized_tube_lemma
 
-add_to_phys_tag "08ZZ" "disjoint clopen cover"
-  TopologicalSpace.IsOpenCover.exists_finite_nonempty_disjoint_clopen_cover
 add_to_lit_ref STACKS "08ZZ" "disjoint clopen cover"
   TopologicalSpace.IsOpenCover.exists_finite_nonempty_disjoint_clopen_cover
 
-add_to_phys_tag "0BDS" "locally finite family" LocallyFinite
 add_to_lit_ref STACKS "0BDS" "locally finite family" LocallyFinite
 
-add_to_phys_tag "005D" "finite intersection" CompactSpace.iInter_nonempty
 add_to_lit_ref STACKS "005D" "finite intersection" CompactSpace.iInter_nonempty
 
 -- Pure-kernel and concrete instantiation checks
-verify_phys_tier_core
+verify_phys_tier_kernel_pure
 assert_pure_kernel relatively_compact_refinement
 assert_pure_kernel refine_open_cover_by_basis
 assert_pure_kernel isTopologicalBasis_generateFrom
@@ -258,7 +249,6 @@ assert_pure_kernel IsOpenMap.hasBasis_nhds_isOpen_isCompact
 #check @isTopologicalBasis_generateFrom
 #check @IsOpenMap.hasBasis_nhds_isOpen_isCompact
 #phys_tiers?
-#phys_tags?
 #lit_refs?
 
 /-- Concrete instantiation of `relatively_compact_refinement` on `Unit` with the trivial
