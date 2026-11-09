@@ -72,7 +72,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # Enclosing names Lean gives to commands rather than declarations.
-COMMAND_PSEUDO_DECLS = {"_check", "_example", "_eval"}
+COMMAND_PSEUDO_DECLS = {"_check", "_example", "_eval", "_synth_cmd"}
 SORRY_DB = ROOT / ".sorry-db"
 IMPORT_GRAPH = ROOT / ".module-import-graph.json"
 OUT = ROOT / ".edge-provenance-diff.json"
@@ -205,8 +205,10 @@ def load_uses(mods, ilean_root: Path, lean_root: Path):
     """Two module graphs over named-constant references into PhysProof modules.
 
     `uses`: references inside a declaration (the ilean records the enclosing
-    declaration). `names`: every reference, including commands such as
-    `assert_pure_kernel` or `#check` that sit outside any declaration.
+    declaration), excluding the command pseudo-declarations in
+    COMMAND_PSEUDO_DECLS (`#check`, `example`, `#eval`, `#synth`). `names`: every
+    reference, including those commands and guards such as `assert_pure_kernel`
+    that have no enclosing entry at all.
     Returns (uses, names, missing, stale). A module whose ilean is missing or
     older than its source is left out of both graphs and listed instead.
     """
