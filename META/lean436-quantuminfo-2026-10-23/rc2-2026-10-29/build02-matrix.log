@@ -1,0 +1,311 @@
+⚠ [5628/5631] Replayed QuantumInfo.ForMathlib.Misc
+warning: QuantumInfo/ForMathlib/Misc.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Misc.lean: imports `Mathlib.Order.CompletePartialOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Misc.lean:146:8: This simp argument is unused:
+  Equiv.sigmaFiberEquiv_symm_apply_fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [implies_true, Equiv.trans_apply, Equiv.sigmaCongrRight_apply, Equiv.sigmaFiberEquiv_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [5629/5631] Ran QuantumInfo.ForMathlib.Misc:irArts
+warning: QuantumInfo/ForMathlib/Misc.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Misc.lean: imports `Mathlib.Order.CompletePartialOrder` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [5630/5631] Building QuantumInfo.ForMathlib.Matrix (9.3s)
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Algebra.Algebra.Spectrum.Quasispectrum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Analysis.CStarAlgebra.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Data.Multiset.Functor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.LinearAlgebra.Matrix.Kronecker` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Analysis.Matrix.HermitianFunctionalCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.LinearAlgebra.Matrix.IsDiag` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: QuantumInfo/ForMathlib/Matrix.lean: imports `Mathlib.Tactic.Bound` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/QuantumInfo/ForMathlib/Matrix.lean -o /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean/QuantumInfo/ForMathlib/Matrix.olean -i /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean/QuantumInfo/ForMathlib/Matrix.ilean -c /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/ir/QuantumInfo/ForMathlib/Matrix.c --setup /home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/build/ir/QuantumInfo/ForMathlib/Matrix.setup.json --json
+warning: QuantumInfo/ForMathlib/Matrix.lean:63:36: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:64:29: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:66:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:197:81: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:229:14: `ite_cond_eq_false` has been deprecated: Use `ite_eq_right_of_eq_false` instead
+
+Hint: Replace the deprecated name:
+  i̵t̵e̵_̵c̵o̵n̵d̵_̵e̵q̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲_̲o̲f̲_̲e̲q̲_̲f̲a̲l̲s̲e̲
+error: QuantumInfo/ForMathlib/Matrix.lean:411:82: unsolved goals
+n : Type u_3
+𝕜 : Type u_5
+inst✝² : Fintype n
+inst✝¹ : RCLike 𝕜
+A : Matrix n n 𝕜
+inst✝ : DecidableEq n
+hA : A.IsHermitian
+c : ℝ
+U : Matrix n n 𝕜 := ↑hA.eigenvectorUnitary
+hU : Uᴴ = star U
+hU' : U * star U = 1
+hc : c • 1 = U * c • 1 * Uᴴ
+i j : n
+⊢ ↑c * 1 i j = if i = j then ↑c else 0
+warning: QuantumInfo/ForMathlib/Matrix.lean:413:34: This simp argument is unused:
+  one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_apply, smul_ite, RCLike.real_smul_eq_coe_mul, mul_one, smul_zero, diagonal,
+    Function.comp_apply, of_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:413:45: This simp argument is unused:
+  smul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_apply, one_apply, RCLike.real_smul_eq_coe_mul, mul_one, smul_zero, diagonal,
+    Function.comp_apply, of_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:413:84: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_apply, one_apply, smul_ite, RCLike.real_smul_eq_coe_mul, smul_zero, diagonal,
+    Function.comp_apply, of_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:413:93: This simp argument is unused:
+  smul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_apply, one_apply, smul_ite, RCLike.real_smul_eq_coe_mul, mul_one, diagonal,
+    Function.comp_apply, of_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: QuantumInfo/ForMathlib/Matrix.lean:449:82: unsolved goals
+n : Type u_3
+𝕜 : Type u_5
+inst✝² : Fintype n
+inst✝¹ : RCLike 𝕜
+A : Matrix n n 𝕜
+inst✝ : DecidableEq n
+hA : A.IsHermitian
+c : ℝ
+U : Matrix n n 𝕜 := ↑hA.eigenvectorUnitary
+hU : Uᴴ = star U
+hU' : U * star U = 1
+hc : c • 1 = U * c • 1 * Uᴴ
+i j : n
+⊢ ↑c * 1 i j = if i = j then ↑c else 0
+warning: QuantumInfo/ForMathlib/Matrix.lean:451:34: This simp argument is unused:
+  one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_apply, smul_ite, RCLike.real_smul_eq_coe_mul, mul_one, smul_zero, diagonal,
+    Function.comp_apply, of_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:451:45: This simp argument is unused:
+  smul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_apply, one_apply, RCLike.real_smul_eq_coe_mul, mul_one, smul_zero, diagonal,
+    Function.comp_apply, of_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:451:84: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_apply, one_apply, smul_ite, RCLike.real_smul_eq_coe_mul, smul_zero, diagonal,
+    Function.comp_apply, of_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:451:93: This simp argument is unused:
+  smul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.smul_apply, one_apply, smul_ite, RCLike.real_smul_eq_coe_mul, mul_one, diagonal,
+    Function.comp_apply, of_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: QuantumInfo/ForMathlib/Matrix.lean:621:40: Type mismatch
+  Finset.sum_comm
+has type
+  ∑ x ∈ ?m.63, ∑ y ∈ ?m.64, ?m.65 x y = ∑ y ∈ ?m.64, ∑ x ∈ ?m.63, ?m.65 x y
+but is expected to have type
+  ∑ x, ∑ x_1, ∑ x_2, M (x✝¹, x) (x_1, x_2) * (A x_1 x✝¹ * 1 (x_1, x_2).2 (x✝¹, x).2) =
+    ∑ x, ∑ i, M (x✝¹, i) (x, i) * A x x✝¹
+warning: QuantumInfo/ForMathlib/Matrix.lean:619:65: This simp argument is unused:
+  one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [trace, Matrix.mul_apply, kroneckerMap_apply, traceRight, Fintype.sum_prod_type, Finset.sum_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: QuantumInfo/ForMathlib/Matrix.lean:634:40: Type mismatch
+  Finset.sum_comm
+has type
+  ∑ x ∈ ?m.71, ∑ y ∈ ?m.72, ?m.73 x y = Finset.sum.{?u.129, ?u.128} ?m.72 fun y => ∑ x ∈ ?m.71, ?m.73 x y
+but is expected to have type
+  ∑ x, ∑ x_1, ∑ x_2, M (x, x✝¹) (x_1, x_2) * (1 (x_1, x_2).1 (x, x✝¹).1 * B x_2 x✝¹) =
+    Finset.sum.{u_4, u_3} Finset.univ fun x => ∑ i, M (i, x✝¹) (i, x) * B x x✝¹
+warning: QuantumInfo/ForMathlib/Matrix.lean:631:64: This simp argument is unused:
+  one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [trace, Matrix.mul_apply, kroneckerMap_apply, traceLeft, Fintype.sum_prod_type, Finset.sum_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:646:12: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+warning: QuantumInfo/ForMathlib/Matrix.lean:656:12: `Finset.sum_nonneg'` has been deprecated: Use `Finset.sum_nonneg` instead
+
+Note: The updated constant has a different type:
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ i ∈ s, 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+instead of
+  ∀ {ι : Type u_1} {N : Type u_5} [inst : AddCommMonoid N] [inst_1 : Preorder N] {f : ι → N} {s : Finset ι}
+    [AddLeftMono N], (∀ (i : ι), 0 ≤ f i) → 0 ≤ ∑ i ∈ s, f i
+warning: QuantumInfo/ForMathlib/Matrix.lean:708:32: This simp argument is unused:
+  smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mulVec, dotProduct, mul_assoc, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:851:11: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: QuantumInfo/ForMathlib/Matrix.lean:851:36: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+warning: QuantumInfo/ForMathlib/Matrix.lean:1007:30: This simp argument is unused:
+  sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [map_mul, smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1007:41: This simp argument is unused:
+  smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [map_mul, sub_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1007:53: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [map_mul, sub_apply, smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1010:44: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1023:95: This simp argument is unused:
+  sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [map_mul, isUnit_iff_ne_zero, ne_eq, not_false_eq_true, nonsing_inv_mul, smul_apply,
+    smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1024:10: This simp argument is unused:
+  smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [map_mul, isUnit_iff_ne_zero, ne_eq, not_false_eq_true, nonsing_inv_mul, sub_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1024:22: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [map_mul, isUnit_iff_ne_zero, ne_eq, not_false_eq_true, nonsing_inv_mul, sub_apply, smul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1046:89: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1046:89: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1201:82: This simp argument is unused:
+  sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [ge_iff_le, dotProduct, Pi.star_apply, RCLike.star_def, mulVec, smul_apply, Complex.real_smul,
+    conjTranspose_apply, star_sum, star_mul', RingHomCompTriple.comp_apply, RingHom.id_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1202:6: This simp argument is unused:
+  smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [ge_iff_le, dotProduct, Pi.star_apply, RCLike.star_def, mulVec, sub_apply, Complex.real_smul,
+    conjTranspose_apply, star_sum, star_mul', RingHomCompTriple.comp_apply, RingHom.id_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1202:18: This simp argument is unused:
+  Complex.real_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all only [ge_iff_le, dotProduct, Pi.star_apply, RCLike.star_def, mulVec, sub_apply, smul_apply,
+    conjTranspose_apply, star_sum, star_mul', RingHomCompTriple.comp_apply, RingHom.id_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1224:10: Unused tactic linter: `(funext z; exact starRingEnd_apply z)` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1224:21: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1245:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: QuantumInfo/ForMathlib/Matrix.lean:1322:48: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Algebra.algebraMap_eq_smul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1311:8: Unused tactic linter: `change
+  (star v ⬝ᵥ (A.mulVec v)) =
+    ∑ i,
+      (hA.eigenvalues i) * (star (hA.eigenvectorBasis i) ⬝ᵥ v) *
+        (star v ⬝ᵥ (hA.eigenvectorBasis i))` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: QuantumInfo/ForMathlib/Matrix.lean:1429:4: Unused tactic linter: `all_goals try rfl` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Some required targets logged failures:
+- QuantumInfo.ForMathlib.Matrix
+error: build failed

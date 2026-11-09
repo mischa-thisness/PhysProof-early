@@ -1,0 +1,14 @@
+{
+  "reviewer": "Codex /root/upgrade_recovery_audit",
+  "transport": "Review outcomes delivered by coordinator /root in collaboration messages before commit.",
+  "accepted": true,
+  "source_sha256": {
+    "QuantumInfo/ForMathlib/Matrix.lean": "57b4a8e5ec7b8c8f674c142a7347f8964ae0080aaa1a9a142e426b7ba522f5f3",
+    "QuantumInfo/ForMathlib/Unitary.lean": "ff142912734cd39a0202c447c9e7159eec68aeda55ef33a98f31d9062f6b52e4",
+    "QuantumInfo/Finite/Entropy/SSA.lean": "ef63c6d8a577a59b44b02a44d4dd1ef784e5da411430e301811b5eb6e1edc017"
+  },
+  "findings": [
+    "Matrix and Unitary: exact lemma qualifications preserve headers, data, guards, options and trust.",
+    "SSA: reindex by (prodAssoc).symm uses its inverse, the forward prodAssoc; the explicit coefficient indices and continuity proof are correct. Whole file equals baseline except that proof hunk."
+  ]
+}

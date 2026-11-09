@@ -1,0 +1,14 @@
+Carry quantum entropy through Lean 4.36 RC2
+
+Pin Lean 4.36.0-rc2 and Mathlib 9d581dfff2e41de989072ea63abf3daf69311520.
+Qualify protected matrix evaluation lemmas and endomorphism composition in
+existing proofs. Make the continuity of state reindexing explicit coefficient
+by coefficient, preserving the same product-association map.
+
+The wrapper build of QuantumInfo, ClassicalInfo and StatMech passes all
+18,320 jobs. Mathematical statements, executable definitions, options and
+attributes are unchanged; the inherited 62 sorry tokens and one axiom remain.
+This is ordinary compilation evidence, not external-kernel certification.
+
+Independent review: Codex upgrade recovery audit, delivered via coordinator,
+accepted exact Matrix, Unitary and SSA source hashes before this commit.

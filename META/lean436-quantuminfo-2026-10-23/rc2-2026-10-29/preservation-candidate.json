@@ -1,0 +1,88 @@
+{
+  "base": "abd2e3686654ea4790e44209f53e0404e7414c1e",
+  "changed_mathematical_files": [
+    {
+      "path": "QuantumInfo/ForMathlib/Matrix.lean",
+      "namespace_qualification_only": true,
+      "source_sha256": "57b4a8e5ec7b8c8f674c142a7347f8964ae0080aaa1a9a142e426b7ba522f5f3",
+      "baseline_sha256": "a3c06bb4a7580faa038bc39f94116c18a9ce06bc1cd5e9c02c7009429c074fdb"
+    },
+    {
+      "path": "QuantumInfo/ForMathlib/Unitary.lean",
+      "namespace_qualification_only": true,
+      "source_sha256": "ff142912734cd39a0202c447c9e7159eec68aeda55ef33a98f31d9062f6b52e4",
+      "baseline_sha256": "f5fe0d7a6c24a22c0ae4e4451d98ee0b3810b538a069e52b9e35f47bc5a9ebd7"
+    }
+  ],
+  "unchanged_mathematical_files": 80,
+  "total_mathematical_files": 82,
+  "token_census": {
+    "sorry": 62,
+    "axiom": 1,
+    "native_decide": 0,
+    "unsafe": 13,
+    "implemented_by": 0,
+    "extern": 0
+  },
+  "theorem_statements_preserved": true,
+  "executable_definitions_preserved": true,
+  "options_and_attributes_preserved": true,
+  "new_admissions": 0,
+  "validation_method": "Exact full-file equality after only namespace qualifier normalization and whitespace normalization; every original code token retained otherwise. Review exact Git diff as companion.",
+  "dependencies": [
+    {
+      "name": "mathlib",
+      "revision": "9d581dfff2e41de989072ea63abf3daf69311520",
+      "clean": true,
+      "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/mathlib"
+    },
+    {
+      "name": "plausible",
+      "revision": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+      "clean": true,
+      "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/plausible"
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+      "clean": true,
+      "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/LeanSearchClient"
+    },
+    {
+      "name": "importGraph",
+      "revision": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+      "clean": true,
+      "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/importGraph"
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+      "clean": true,
+      "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/proofwidgets"
+    },
+    {
+      "name": "aesop",
+      "revision": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+      "clean": true,
+      "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/aesop"
+    },
+    {
+      "name": "Qq",
+      "revision": "b0256621cb88178e9ad932a53633077b3029e621",
+      "clean": true,
+      "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Qq"
+    },
+    {
+      "name": "batteries",
+      "revision": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+      "clean": true,
+      "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/batteries"
+    },
+    {
+      "name": "Cli",
+      "revision": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b",
+      "clean": true,
+      "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Cli"
+    }
+  ]
+}

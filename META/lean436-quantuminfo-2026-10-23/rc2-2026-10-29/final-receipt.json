@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "status": "all_registered_libraries_compile_on_rc2",
+  "recorded_at": "2026-10-30T01:23:28.646648+00:00",
+  "author": "Codex QuantumInfo RC2 migration worker",
+  "investigation": "lean436-rc2-quantuminfo-2026-10-29",
+  "owned_outer_task": "lean436-quantuminfo-2026-10-23",
+  "outer_worktree": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof",
+  "outer_branch": "codex/lean436-quantuminfo-2026-10-23",
+  "outer_predecessor": "11e049bcb8df5d1ee818a4de83f5a31036ae9f5b",
+  "dependency": {
+    "base": "abd2e3686654ea4790e44209f53e0404e7414c1e",
+    "revision": "9eed7dc0387f29f24f6f746163d4d9613de0c680",
+    "signature": "G",
+    "clean": true,
+    "branch": "codex/lean436-rc2-2026-10-29",
+    "public_repository": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo",
+    "public_readback_matches": true,
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "mathlib": "9d581dfff2e41de989072ea63abf3daf69311520",
+    "transitive_packages": [
+      {
+        "name": "mathlib",
+        "revision": "9d581dfff2e41de989072ea63abf3daf69311520",
+        "clean": true
+      },
+      {
+        "name": "plausible",
+        "revision": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+        "clean": true
+      },
+      {
+        "name": "LeanSearchClient",
+        "revision": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+        "clean": true
+      },
+      {
+        "name": "importGraph",
+        "revision": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+        "clean": true
+      },
+      {
+        "name": "proofwidgets",
+        "revision": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+        "clean": true
+      },
+      {
+        "name": "aesop",
+        "revision": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+        "clean": true
+      },
+      {
+        "name": "Qq",
+        "revision": "b0256621cb88178e9ad932a53633077b3029e621",
+        "clean": true
+      },
+      {
+        "name": "batteries",
+        "revision": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+        "clean": true
+      },
+      {
+        "name": "Cli",
+        "revision": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b",
+        "clean": true
+      }
+    ]
+  },
+  "build": {
+    "command": [
+      "bash",
+      "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/scripts/lake-build.sh",
+      "QuantumInfo",
+      "ClassicalInfo",
+      "StatMech"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo",
+    "exit_code": 0,
+    "jobs": 18320,
+    "elapsed_seconds": 30.999,
+    "inputs_unchanged": true,
+    "source_hash_count": 85,
+    "all_built_source_hashes_match_final_commit": true,
+    "receipt": "build07-all-libraries.json",
+    "log": "build07-all-libraries.log",
+    "log_sha256": "de35d7c5ce8f1aa0a4bfffcb937a73bc31282e8536c311ec3af0b66189e837ab",
+    "evidence_grade": "Ordinary local compilation of all three registered library targets using official Mathlib cache; not a clean bootstrap, environment replay or strict external-kernel certificate."
+  },
+  "preservation": {
+    "base": "abd2e3686654ea4790e44209f53e0404e7414c1e",
+    "changed_mathematical_files": [
+      {
+        "path": "QuantumInfo/ForMathlib/Matrix.lean",
+        "namespace_qualification_only": true,
+        "source_sha256": "57b4a8e5ec7b8c8f674c142a7347f8964ae0080aaa1a9a142e426b7ba522f5f3",
+        "baseline_sha256": "a3c06bb4a7580faa038bc39f94116c18a9ce06bc1cd5e9c02c7009429c074fdb"
+      },
+      {
+        "path": "QuantumInfo/ForMathlib/Unitary.lean",
+        "namespace_qualification_only": true,
+        "source_sha256": "ff142912734cd39a0202c447c9e7159eec68aeda55ef33a98f31d9062f6b52e4",
+        "baseline_sha256": "f5fe0d7a6c24a22c0ae4e4451d98ee0b3810b538a069e52b9e35f47bc5a9ebd7"
+      },
+      {
+        "path": "QuantumInfo/Finite/Entropy/SSA.lean",
+        "one_proof_tactic_replaced_with_coefficientwise_continuity": true,
+        "source_sha256": "ef63c6d8a577a59b44b02a44d4dd1ef784e5da411430e301811b5eb6e1edc017",
+        "baseline_sha256": "f66a678d82fabf2dd34fc962660588fe7fc5fe05759bb16be2205e68dca1283a"
+      }
+    ],
+    "unchanged_mathematical_files": 79,
+    "total_mathematical_files": 82,
+    "token_census": {
+      "sorry": 62,
+      "axiom": 1,
+      "native_decide": 0,
+      "unsafe": 13,
+      "implemented_by": 0,
+      "extern": 0
+    },
+    "theorem_statements_preserved": true,
+    "executable_definitions_preserved": true,
+    "options_and_attributes_preserved": true,
+    "new_admissions": 0,
+    "validation_method": "Matrix and Unitary: exact full-file equality after only namespace qualifier and whitespace normalization, with exact Git diff reviewed. SSA: reverting the single three-line explicit proof fragment to its original fun_prop line reproduces the entire original file byte-for-byte. No declaration headers, computational definitions, attributes, options, or trust tokens changed.",
+    "dependencies": [
+      {
+        "name": "mathlib",
+        "revision": "9d581dfff2e41de989072ea63abf3daf69311520",
+        "clean": true,
+        "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/mathlib"
+      },
+      {
+        "name": "plausible",
+        "revision": "129d1ba9a16bc0660f46c79e9fb041ef5d5d80de",
+        "clean": true,
+        "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/plausible"
+      },
+      {
+        "name": "LeanSearchClient",
+        "revision": "c61286b7b63cbfd563b28e11e81d0a18233a044a",
+        "clean": true,
+        "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/LeanSearchClient"
+      },
+      {
+        "name": "importGraph",
+        "revision": "b8cc5dd0a36233b88a6ed5a7dbf1207d09338c60",
+        "clean": true,
+        "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/importGraph"
+      },
+      {
+        "name": "proofwidgets",
+        "revision": "16259c0d07d61ee37d999d05b5cf96338b8daa11",
+        "clean": true,
+        "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/proofwidgets"
+      },
+      {
+        "name": "aesop",
+        "revision": "7d11bfa88558f8d3d90afdf6bd877ed70001498d",
+        "clean": true,
+        "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/aesop"
+      },
+      {
+        "name": "Qq",
+        "revision": "b0256621cb88178e9ad932a53633077b3029e621",
+        "clean": true,
+        "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Qq"
+      },
+      {
+        "name": "batteries",
+        "revision": "d4c39b228d4a06f3b00748c2c445a7b9f056a6e3",
+        "clean": true,
+        "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/batteries"
+      },
+      {
+        "name": "Cli",
+        "revision": "c09cb1e4f1e6e1c231a1175a12b681b075054a1b",
+        "clean": true,
+        "private_path": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake/packages/Cli"
+      }
+    ]
+  },
+  "independent_review": "independent-review.json",
+  "historical_attempts": [
+    "build01-all-libraries",
+    "build02-matrix",
+    "build03-all-libraries",
+    "build04-all-libraries",
+    "build05-all-libraries",
+    "build06-ssa"
+  ],
+  "transport_notes": [
+    "HTTPS push returned HTTP403 without changing remote.",
+    "SSH push succeeded; subsequent credential-free HTTPS exact-ref readback matched."
+  ],
+  "remaining_for_parent": [
+    "Pin new public dependency SHA in the RC2 PhysProof branch.",
+    "Validate PhysProof downstream modules and final full project; this receipt certifies no PhysProof build.",
+    "Re-run selected strict certification under RC2 if desired; RC1 certificates remain RC1 evidence."
+  ],
+  "scope_limits": [
+    "Outer root pins and canonical checkout were not changed.",
+    "No fabricated session, lifecycle, dashboard emission, integration or deployment.",
+    "Existing dependency admissions and axiom are retained; compilation is not a proof of all library claims."
+  ]
+}
