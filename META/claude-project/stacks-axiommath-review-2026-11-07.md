@@ -423,8 +423,12 @@ Facts I checked that bear on integrating it:
   - `sorry_count`: 40, with a note that 32 are permanent by design (the schema has no category
     for that);
   - `axioms`: the standard three, `sorryAx`, 101 named project axioms and 34 `native_decide`
-    auxiliaries, each count with its scope string;
-  - Clay Yang-Mills as `relationship: other`, because its existence is an axiom;
+    auxiliaries, each count with its scope string (101 at `ef1273f89`; 96 after the five G₂/E₈
+    retirements of 2026-11-07, which the generator reads live);
+  - Clay Yang-Mills as `relationship: other`, because a nontrivial Wightman theory with a
+    positive mass gap and the classical limit is assumed whole by the axiom
+    `constructive_yang_mills_existence_axiom` (corrected 2026-11-09: an earlier version said
+    only its existence was an axiom);
   - three seats plus the loop under `automation`;
   - `review.status`: "agent-reviewed" or "self-assessed";
   - `main_results` with measured axiom closures (Stacks omits this field).

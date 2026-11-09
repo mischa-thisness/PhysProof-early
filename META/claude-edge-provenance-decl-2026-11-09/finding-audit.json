@@ -1,0 +1,2672 @@
+{
+ "classes": {
+  "comment-only mention": 68,
+  "no mention at all": 62,
+  "code-mention (check by hand)": 4
+ },
+ "rows": [
+  {
+   "edge": [
+    "su2_irreps",
+    "representations"
+   ],
+   "A": "PhysProof.Algebra.LieGroup.SU2Irreps",
+   "B": "PhysProof.Algebra.LieGroup.Representations",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder",
+    "trivial"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "wightman",
+    "ovd"
+   ],
+   "A": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+   "B": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "adjoint",
+    "wightmanFunction"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "refl_pos",
+    "gaussian"
+   ],
+   "A": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+   "B": "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "perron_frobenius",
+    "hilbert_schmidt"
+   ],
+   "A": "PhysProof.Analysis.PerronFrobenius",
+   "B": "PhysProof.Analysis.HilbertSchmidt",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pvm_bridge",
+    "spectral_measure"
+   ],
+   "A": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+   "B": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "scalarMeasure"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "spectral_thm",
+    "pvm_bridge"
+   ],
+   "A": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+   "B": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+   "class": "comment-only mention",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "boundedTransform"
+   ],
+   "B_instances": [
+    "PhysProof.instCStarAlgebraContinuousLinearMapComplexId_physProof",
+    "PhysProof.instPartialOrderCLM",
+    "PhysProof.instStarOrderedRingCLM"
+   ]
+  },
+  {
+   "edge": [
+    "continuous_multiplication_l2",
+    "diagonal_spectrum_hb"
+   ],
+   "A": "PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2",
+   "B": "PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "mulLp_spectrum",
+    "mulLp_spectrum_subset",
+    "notIsUnit_of_apply_eq_zero"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "spectral_measure",
+    "spectrum"
+   ],
+   "A": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+   "B": "PhysProof.Analysis.UnboundedOperator.Spectrum",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "spectrum"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pvm_povm_bridge",
+    "spectral_measure"
+   ],
+   "A": "PhysProof.Bridge.QuantumInfoBridge",
+   "B": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "ProjectionValuedMeasure",
+    "pvmBorelOp"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "algorithmic_probability",
+    "kolmogorov_complexity"
+   ],
+   "A": "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
+   "B": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "awareness_a4_invariance",
+    "awareness_capstone"
+   ],
+   "A": "PhysProof.Foundations.Awareness.A4Invariance",
+   "B": "PhysProof.Foundations.Awareness.PhysProof",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "cmc_awareness_bridge",
+    "awareness_core"
+   ],
+   "A": "PhysProof.Foundations.Cognition.AwarenessBridge",
+   "B": "PhysProof.Foundations.Awareness.Core",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "AlphabetizationClosure",
+    "EmpiricallyAnchored",
+    "HonestlyClassifies",
+    "ThermodynamicGrounding"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "cmc_cognitive_cycle",
+    "common_model_graph"
+   ],
+   "A": "PhysProof.Foundations.Cognition.CognitiveCycle",
+   "B": "PhysProof.Foundations.Cognition.CommonModel",
+   "class": "code-mention (check by hand)",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [
+    "all_length",
+    "mem_all"
+   ],
+   "comment_mentions": [],
+   "B_instances": [
+    "PhysProof.Cognition.Architecture.instDecidableIsHub",
+    "PhysProof.Cognition.Architecture.instDecidableRelaysThrough"
+   ]
+  },
+  {
+   "edge": [
+    "finite_dim_spectral",
+    "certified_approx"
+   ],
+   "A": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+   "B": "PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "prediction_equiv",
+    "certified_approx"
+   ],
+   "A": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+   "B": "PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": false,
+   "code_mentions": [],
+   "comment_mentions": [
+    "CertifiedApprox"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "neural_approx",
+    "certified_approx"
+   ],
+   "A": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+   "B": "PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "CertifiedApprox",
+    "certify"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "prediction_equiv",
+    "neural_approx"
+   ],
+   "A": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+   "B": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "gap_corr_frames",
+    "gap_corr_computation"
+   ],
+   "A": "PhysProof.Foundations.ItFromBit.GapCorrectnessFrames",
+   "B": "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "gap_corr_structure_native",
+    "gap_corr_frames"
+   ],
+   "A": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative",
+   "B": "PhysProof.Foundations.ItFromBit.GapCorrectnessFrames",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "register_machine",
+    "bf_syntax"
+   ],
+   "A": "PhysProof.Foundations.ItFromBit.RegisterMachine",
+   "B": "PhysProof.Foundations.ItFromBit.Brainfuck",
+   "class": "comment-only mention",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "current"
+   ],
+   "B_instances": [
+    "PhysProof.instDecidableEqBFInstruction",
+    "PhysProof.instInhabitedBFState",
+    "PhysProof.instrListToString"
+   ]
+  },
+  {
+   "edge": [
+    "revelephant_bridge",
+    "revelephant_taxonomy"
+   ],
+   "A": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+   "B": "PhysProof.Foundations.Metatheory.RevElephantTaxonomy",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "compression_intelligence",
+    "kolmogorov_complexity"
+   ],
+   "A": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+   "B": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "K_not_computable"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "compression_intelligence",
+    "algorithmic_probability"
+   ],
+   "A": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+   "B": "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "ComputableMeasure",
+    "KraftInequalityHolds",
+    "solomonoff_dominance"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "metatheory_soundness",
+    "metatheory_lean4lean_adapter"
+   ],
+   "A": "PhysProof.Foundations.Metatheory.Soundness",
+   "B": "PhysProof.Foundations.Metatheory.Lean4LeanAdapter",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "AgreesWithLean4Lean",
+    "CtxClosed",
+    "OnCtx",
+    "WFEnv",
+    "closedN'_through_adapter",
+    "isType_through_adapter"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "live_import_hollow",
+    "sheaf_of_sorries"
+   ],
+   "A": "PhysProof.Foundations.Metatheory.LiveImportHollow",
+   "B": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+   "class": "comment-only mention",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "H1CechBlocked",
+    "H1_cech_blocked_unconditional"
+   ],
+   "B_instances": [
+    "PhysProof.Metatheory.SheafOfSorries.instDecidableEqModule"
+   ]
+  },
+  {
+   "edge": [
+    "sheaf_of_sorries",
+    "revelephant_taxonomy"
+   ],
+   "A": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+   "B": "PhysProof.Foundations.Metatheory.RevElephantTaxonomy",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "blocked_exhibit",
+    "cornucopia_exhibit"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "metatheory_soundness",
+    "bf_turing_complete"
+   ],
+   "A": "PhysProof.Foundations.Metatheory.Soundness",
+   "B": "PhysProof.Foundations.ItFromBit.TuringComplete",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "brainfuck_simulates_register_machine_from_zero",
+    "rmInitialState"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "tao_icm_compiled",
+    "honest_gaps"
+   ],
+   "A": "PhysProof.Foundations.Metatheory.TaoICM",
+   "B": "PhysProof.Foundations.Metatheory.HonestGaps",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "is_implies_ought_gap"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "tao_math2_compiled",
+    "tao_icm_compiled"
+   ],
+   "A": "PhysProof.Foundations.Metatheory.TaoMath2",
+   "B": "PhysProof.Foundations.Metatheory.TaoICM",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "Verdict"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "tao_math2_compiled",
+    "honest_gaps"
+   ],
+   "A": "PhysProof.Foundations.Metatheory.TaoMath2",
+   "B": "PhysProof.Foundations.Metatheory.HonestGaps",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": false,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "theophyseval_gemini_compiled",
+    "verification_asymmetry"
+   ],
+   "A": "PhysProof.Foundations.Metatheory.TheoPhysEvalGemini",
+   "B": "PhysProof.Foundations.Interpretability.VerificationAsymmetry",
+   "class": "comment-only mention",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "verification_asymmetry"
+   ],
+   "B_instances": [
+    "PhysProof.Interpretability.instDecidableFuelBoundedAgree"
+   ]
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "benincasa_dowker"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "cdt"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "classical_sequential_growth",
+    "causal_set"
+   ],
+   "A": "PhysProof.Foundations.Pregeometry.ClassicalSequentialGrowth",
+   "B": "PhysProof.Foundations.Pregeometry.CausalSet",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": true,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "classical_sequential_growth"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Foundations.Pregeometry.ClassicalSequentialGrowth",
+   "class": "comment-only mention",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder"
+   ],
+   "B_instances": [
+    "PhysProof.Pregeometry.instDecidableRelFinSizeChainLabeledCausetOrder"
+   ]
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "dimensional_emergence"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Foundations.Pregeometry.DimensionalEmergence",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "spinfoam_model",
+    "regge_calculus"
+   ],
+   "A": "PhysProof.Foundations.Pregeometry.SpinfoamModel",
+   "B": "PhysProof.Foundations.Pregeometry.ReggeCalculus",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": true,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "regge_calculus"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Foundations.Pregeometry.ReggeCalculus",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": true,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "spinfoam_model",
+    "spin_network"
+   ],
+   "A": "PhysProof.Foundations.Pregeometry.SpinfoamModel",
+   "B": "PhysProof.Foundations.Pregeometry.SpinNetwork",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": true,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "SpinNetwork",
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "spin_network"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Foundations.Pregeometry.SpinNetwork",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": true,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "spinfoam_model"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Foundations.Pregeometry.SpinfoamModel",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": true,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "sprinkling"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Foundations.Pregeometry.Sprinkling",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": true,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "holographic_entropy",
+    "tensor_network"
+   ],
+   "A": "PhysProof.Targets.HolographicEntropy",
+   "B": "PhysProof.Foundations.Pregeometry.TensorNetwork",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "tensor_network"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Foundations.Pregeometry.TensorNetwork",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "TensorNetwork",
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "born_rule_from_bits",
+    "hilbert_qm"
+   ],
+   "A": "PhysProof.Foundations.Probability.BornRuleFromBits",
+   "B": "PhysProof.Physics.Quantum.HilbertSpaceQM",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "expectationValue"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "qd_causal_records",
+    "qd_objectivity_bound"
+   ],
+   "A": "PhysProof.Foundations.QuantumDarwinism.CausalRecords",
+   "B": "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "objectivity_finite_in_bounded_region"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "classical_broadcast",
+    "qd_objectivity_sharpness"
+   ],
+   "A": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast",
+   "B": "PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "bellPair_not_classical",
+    "redundancy_le_of_capacity_classical"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "qd_density_operator",
+    "hilbert_qm"
+   ],
+   "A": "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+   "B": "PhysProof.Physics.Quantum.HilbertSpaceQM",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "qd_einselection",
+    "qd_density_operator"
+   ],
+   "A": "PhysProof.Foundations.QuantumDarwinism.Einselection",
+   "B": "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "qd_diagonal_entropy",
+    "classical_broadcast"
+   ],
+   "A": "PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy",
+   "B": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "casBroadcastSetup",
+    "casBroadcast_minSufficientFraction",
+    "casBroadcast_plateau",
+    "casBroadcast_redundancy"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "qd_redundancy",
+    "qd_einselection"
+   ],
+   "A": "PhysProof.Foundations.QuantumDarwinism.Redundancy",
+   "B": "PhysProof.Foundations.QuantumDarwinism.Einselection",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "qd_spectrum_broadcast",
+    "qd_einselection"
+   ],
+   "A": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast",
+   "B": "PhysProof.Foundations.QuantumDarwinism.Einselection",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": false,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "finite_quantum_projective_discord",
+    "spectrum_broadcast_conditional_independence"
+   ],
+   "A": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord",
+   "B": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastConditionalIndependence",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "qd_synergy_broadcast",
+    "classical_broadcast"
+   ],
+   "A": "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast",
+   "B": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "casBroadcastSetup",
+    "casBroadcast_arakiLieb",
+    "casBroadcast_holevo",
+    "casBroadcast_minSufficientFraction",
+    "casBroadcast_plateau",
+    "casBroadcast_redundancy"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "bracket_extraction",
+    "second_order_transport"
+   ],
+   "A": "PhysProof.Geometry.FiberBundle.BracketExtraction",
+   "B": "PhysProof.Geometry.FiberBundle.SecondOrderTransport",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "secondOrder_model_collapses"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "cross_chart_lift",
+    "horizontal_lift_picard"
+   ],
+   "A": "PhysProof.Geometry.FiberBundle.CrossChartLift",
+   "B": "PhysProof.Geometry.FiberBundle.HorizontalLiftPicard",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "exists_hasDerivWithinAt_Icc_of_windows"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "holonomy_rate_sharp",
+    "holonomy_identification"
+   ],
+   "A": "PhysProof.Geometry.FiberBundle.HolonomyRateSharp",
+   "B": "PhysProof.Geometry.FiberBundle.HolonomyIdentification",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "areaConst",
+    "norm_rectHolonomy_sub_area_le"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "ym_mass_gap",
+    "ym_equations"
+   ],
+   "A": "PhysProof.Targets.YangMillsMassGap",
+   "B": "PhysProof.Physics.Classical.YangMillsClassical",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "band_gap",
+    "bloch_theory"
+   ],
+   "A": "PhysProof.Physics.CondensedMatter.BandGap",
+   "B": "PhysProof.Physics.CondensedMatter.BlochTheory",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "tight_binding",
+    "crystal_lattice"
+   ],
+   "A": "PhysProof.Physics.CondensedMatter.TightBinding",
+   "B": "PhysProof.Physics.CondensedMatter.CrystalLattice",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "torsional_energy",
+    "torsional_finite_motion"
+   ],
+   "A": "PhysProof.Physics.CondensedMatter.TorsionalEnergy",
+   "B": "PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "cyclic_universe_commensurability_origin",
+    "cyclic_universe_periodicity"
+   ],
+   "A": "PhysProof.Physics.Cosmology.CyclicUniverse.CommensurabilityOrigin",
+   "B": "PhysProof.Physics.Cosmology.CyclicUniverse.Periodicity",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "no_period_of_irrational"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "cyclic_universe_desitter_constraints",
+    "cyclic_universe_spectrum"
+   ],
+   "A": "PhysProof.Physics.Cosmology.CyclicUniverse.DeSitterConstraints",
+   "B": "PhysProof.Physics.Cosmology.CyclicUniverse.Spectrum",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "cyclic_universe_fine_tuning",
+    "cyclic_universe_bb_bound"
+   ],
+   "A": "PhysProof.Physics.Cosmology.CyclicUniverse.FineTuning",
+   "B": "PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannBrainBound",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "gut_anomaly",
+    "gut_georgi_glashow"
+   ],
+   "A": "PhysProof.Physics.GUT.AnomalyCancellation",
+   "B": "PhysProof.Physics.GUT.GeorgiGlashow",
+   "class": "no mention at all",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": [
+    "PhysProof.instCompactSpaceSU5",
+    "PhysProof.instConnectedSpaceSU5",
+    "PhysProof.instIsTopologicalGroupSU5",
+    "PhysProof.instSimplyConnectedSpaceSU5"
+   ]
+  },
+  {
+   "edge": [
+    "gut_anomaly",
+    "representations"
+   ],
+   "A": "PhysProof.Physics.GUT.AnomalyCancellation",
+   "B": "PhysProof.Algebra.LieGroup.Representations",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "grand_unification",
+    "gut_coupling"
+   ],
+   "A": "PhysProof.Targets.GrandUnification",
+   "B": "PhysProof.Physics.GUT.CouplingUnification",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "electroweak_higgs_mechanism",
+    "gut_symmetry_breaking"
+   ],
+   "A": "PhysProof.Physics.GUT.ElectroweakHiggs",
+   "B": "PhysProof.Physics.GUT.SymmetryBreaking",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "gut_pati_salam",
+    "matrix_lie"
+   ],
+   "A": "PhysProof.Physics.GUT.PatiSalam",
+   "B": "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+   "class": "no mention at all",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": false,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": [
+    "PhysProof.SpecialUnitaryGroup.instCompactSpace",
+    "PhysProof.SpecialUnitaryGroup.instGroup",
+    "PhysProof.SpecialUnitaryGroup.instTopologicalSpace"
+   ]
+  },
+  {
+   "edge": [
+    "gut_pati_salam",
+    "compact_simple"
+   ],
+   "A": "PhysProof.Physics.GUT.PatiSalam",
+   "B": "PhysProof.Algebra.LieGroup.CompactSimple",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "sm_gauge_group",
+    "matrix_lie"
+   ],
+   "A": "PhysProof.Physics.GUT.StandardModelGroup",
+   "B": "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+   "class": "no mention at all",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": [
+    "PhysProof.SpecialUnitaryGroup.instCompactSpace",
+    "PhysProof.SpecialUnitaryGroup.instGroup",
+    "PhysProof.SpecialUnitaryGroup.instTopologicalSpace"
+   ]
+  },
+  {
+   "edge": [
+    "sm_gauge_group",
+    "compact_simple"
+   ],
+   "A": "PhysProof.Physics.GUT.StandardModelGroup",
+   "B": "PhysProof.Algebra.LieGroup.CompactSimple",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "causal_complement_bridge",
+    "causal_mixin"
+   ],
+   "A": "PhysProof.Physics.QFT.Axioms.CausalComplementBridge",
+   "B": "PhysProof.Physics.QFT.Axioms.CausalMixin",
+   "class": "comment-only mention",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "spacelikeSeparatedRegions_nonvacuous"
+   ],
+   "B_instances": [
+    "PhysProof.HasCausalOrder.instSubtype",
+    "PhysProof.LCQFT.instCausalOrderOnMinkowskiGlobHyp",
+    "PhysProof.LCQFT.instCausalOrderOnMinkowskiRegion"
+   ]
+  },
+  {
+   "edge": [
+    "lcqft",
+    "haag_kastler"
+   ],
+   "A": "PhysProof.Physics.QFT.Axioms.LCQFT",
+   "B": "PhysProof.Physics.QFT.Axioms.HaagKastler",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": true,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "HKTheory",
+    "locality"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "lcqft"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Physics.QFT.Axioms.LCQFT",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "GlobHypSpacetime",
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "cluster_expansion",
+    "wilson"
+   ],
+   "A": "PhysProof.Physics.QFT.Constructive.ClusterExpansion",
+   "B": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "continuum",
+    "lattice_gap"
+   ],
+   "A": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+   "B": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": false,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "lattice_limit",
+    "lattice"
+   ],
+   "A": "PhysProof.Physics.QFT.Constructive.LatticeLimit",
+   "B": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "LatticeMassGap"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "lattice_limit",
+    "continuum"
+   ],
+   "A": "PhysProof.Physics.QFT.Constructive.LatticeLimit",
+   "B": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "thermo_limit",
+    "cluster_expansion"
+   ],
+   "A": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "B": "PhysProof.Physics.QFT.Constructive.ClusterExpansion",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "poisson_minkowski_count_concentration",
+    "poisson_minkowski_embedding_boundary"
+   ],
+   "A": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration",
+   "B": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "poisson_minkowski_locally_finite",
+    "poisson_minkowski_covariance"
+   ],
+   "A": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLocallyFinite",
+   "B": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCovariance",
+   "class": "code-mention (check by hand)",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [
+    "Spacetime"
+   ],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "aharonov_bohm_local_measurement",
+    "aharonov_bohm_phase_channel"
+   ],
+   "A": "PhysProof.Physics.Quantum.AharonovBohmLocalMeasurement",
+   "B": "PhysProof.Physics.Quantum.AharonovBohmPhaseChannel",
+   "class": "code-mention (check by hand)",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [
+    "recordChannel"
+   ],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "bekenstein_bound",
+    "phys_constants"
+   ],
+   "A": "PhysProof.Physics.Quantum.BekensteinBound",
+   "B": "PhysProof.Foundations.PhysicalConstants",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": false,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "binary_readout_channel",
+    "repeated_measurement_witness"
+   ],
+   "A": "PhysProof.Physics.Quantum.BinaryReadoutChannel",
+   "B": "PhysProof.Physics.Quantum.RepeatedMeasurementWitness",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "branching_state_fidelity",
+    "ghz_bipartition_map"
+   ],
+   "A": "PhysProof.Physics.Quantum.BranchingStateFidelity",
+   "B": "PhysProof.Physics.Quantum.GHZBipartitionMap",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "branches"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "finite_ensemble_witness",
+    "branching_state_cuts"
+   ],
+   "A": "PhysProof.Physics.Quantum.FiniteEnsembleWitness",
+   "B": "PhysProof.Physics.Quantum.BranchingStateCuts",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "overlap"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "finite_metrology_estimator",
+    "metrology_detection_channel"
+   ],
+   "A": "PhysProof.Physics.Quantum.FiniteMetrologyEstimator",
+   "B": "PhysProof.Physics.Quantum.MetrologyDetectionChannel",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "harmonic_osc",
+    "hilbert_qm"
+   ],
+   "A": "PhysProof.Physics.Quantum.HarmonicOscillator",
+   "B": "PhysProof.Physics.Quantum.HilbertSpaceQM",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "jacobson_derivation",
+    "bekenstein_bound"
+   ],
+   "A": "PhysProof.Physics.Quantum.JacobsonDerivation",
+   "B": "PhysProof.Physics.Quantum.BekensteinBound",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "page_wootters_two_time_instrument",
+    "page_wootters_clock_povm"
+   ],
+   "A": "PhysProof.Physics.Quantum.PageWoottersTwoTimeInstrument",
+   "B": "PhysProof.Physics.Quantum.PageWoottersClockPOVM",
+   "class": "code-mention (check by hand)",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [
+    "conditional"
+   ],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "repeated_measurement_witness",
+    "finite_ensemble_witness"
+   ],
+   "A": "PhysProof.Physics.Quantum.RepeatedMeasurementWitness",
+   "B": "PhysProof.Physics.Quantum.FiniteEnsembleWitness",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "witness"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "wheeler_dewitt",
+    "schrodinger"
+   ],
+   "A": "PhysProof.Physics.Quantum.WheelerDeWitt",
+   "B": "PhysProof.Physics.Quantum.SchrodingerEquation",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "wheeler_dewitt"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Physics.Quantum.WheelerDeWitt",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "capstone_vacuity_audit",
+    "assert_not_vacuous"
+   ],
+   "A": "PhysProof.Targets.CapstoneVacuityAudit",
+   "B": "PhysProof.Util.AssertNotVacuous",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "constructive_proof_chain",
+    "wilson"
+   ],
+   "A": "PhysProof.Targets.ConstructiveProofChain",
+   "B": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "wilsonAction_gauge_invariant"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "constructive_proof_chain",
+    "cluster_expansion"
+   ],
+   "A": "PhysProof.Targets.ConstructiveProofChain",
+   "B": "PhysProof.Physics.QFT.Constructive.ClusterExpansion",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "cluster_expansion_convergence",
+    "kpMargin",
+    "pressure"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "constructive_proof_chain",
+    "renormalization_group"
+   ],
+   "A": "PhysProof.Targets.ConstructiveProofChain",
+   "B": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "constructive_proof_chain",
+    "thermo_limit"
+   ],
+   "A": "PhysProof.Targets.ConstructiveProofChain",
+   "B": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "kernel",
+    "thermodynamic_limit_preserves_gap"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "constructive_proof_chain",
+    "continuum"
+   ],
+   "A": "PhysProof.Targets.ConstructiveProofChain",
+   "B": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "constructive_proof_chain",
+    "wick_rotation"
+   ],
+   "A": "PhysProof.Targets.ConstructiveProofChain",
+   "B": "PhysProof.Physics.QFT.Constructive.WickRotation",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "wick_rotation_wightman_to_schwinger"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "constructive_proof_chain",
+    "os_recon"
+   ],
+   "A": "PhysProof.Targets.ConstructiveProofChain",
+   "B": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "constructive_proof_chain",
+    "yangmills_2d"
+   ],
+   "A": "PhysProof.Targets.ConstructiveProofChain",
+   "B": "PhysProof.Physics.QFT.TwoDimensional.YangMills2D",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "massGap_2D_SU2_eq",
+    "massGap_2D_SUN_linear_in_N",
+    "massGap_2D_SUN_pos"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "digital_physics",
+    "adjoint"
+   ],
+   "A": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "B": "PhysProof.Analysis.UnboundedOperator.Adjoint",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": false,
+   "code_mentions": [],
+   "comment_mentions": [
+    "adjoint"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "digital_physics",
+    "bf_turing_complete"
+   ],
+   "A": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "B": "PhysProof.Foundations.ItFromBit.TuringComplete",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "digital_physics",
+    "phys_constants"
+   ],
+   "A": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "B": "PhysProof.Foundations.PhysicalConstants",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "NaturalUnits"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "digital_physics",
+    "spectral_measure"
+   ],
+   "A": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "B": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "digital_physics",
+    "spectrum"
+   ],
+   "A": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "B": "PhysProof.Analysis.UnboundedOperator.Spectrum",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": false,
+   "code_mentions": [],
+   "comment_mentions": [
+    "spectrum"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "digital_physics",
+    "unbounded_basic"
+   ],
+   "A": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "B": "PhysProof.Analysis.UnboundedOperator.Basic",
+   "class": "no mention at all",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": false,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": [
+    "PhysProof.UnboundedOperator.instCoeFunForallSubtypeMemSubmoduleComplexDomain"
+   ]
+  },
+  {
+   "edge": [
+    "digital_physics",
+    "units"
+   ],
+   "A": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "B": "PhysProof.Foundations.Units",
+   "class": "comment-only mention",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": true,
+   "direct_import": false,
+   "code_mentions": [],
+   "comment_mentions": [
+    "action",
+    "energy",
+    "force"
+   ],
+   "B_instances": [
+    "PhysProof.Quantity.instAdd",
+    "PhysProof.Quantity.instNeg",
+    "PhysProof.Quantity.instSMulReal",
+    "PhysProof.Quantity.instSub"
+   ]
+  },
+  {
+   "edge": [
+    "neural_verification",
+    "digital_physics"
+   ],
+   "A": "PhysProof.Targets.NeuralVerification",
+   "B": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "kernel_simulable_by_bf"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "holographic_entropy",
+    "bekenstein_bound"
+   ],
+   "A": "PhysProof.Targets.HolographicEntropy",
+   "B": "PhysProof.Physics.Quantum.BekensteinBound",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "holographic_entropy"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Targets.HolographicEntropy",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "placeholder"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "bell_theorem"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Physics.Quantum.BellTheorem",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": true,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": false,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "pregeometry_target",
+    "digital_physics"
+   ],
+   "A": "PhysProof.Targets.PregeometryTarget",
+   "B": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "gap_undecidability",
+    "bf_turing_complete"
+   ],
+   "A": "PhysProof.Targets.SpectralGapUndecidability",
+   "B": "PhysProof.Foundations.ItFromBit.TuringComplete",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "co_vibration_test",
+    "testable_prediction"
+   ],
+   "A": "PhysProof.Validation.COVibrationTest",
+   "B": "PhysProof.Validation.TestablePrediction",
+   "class": "no mention at all",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": [
+    "PhysProof.instTestablePredictionToyExperiment"
+   ]
+  },
+  {
+   "edge": [
+    "cognitive_architecture_test",
+    "common_model_graph"
+   ],
+   "A": "PhysProof.Validation.CognitiveArchitectureTest",
+   "B": "PhysProof.Foundations.Cognition.CommonModel",
+   "class": "comment-only mention",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": true,
+   "direct_import": false,
+   "code_mentions": [],
+   "comment_mentions": [
+    "Architecture"
+   ],
+   "B_instances": [
+    "PhysProof.Cognition.Architecture.instDecidableIsHub",
+    "PhysProof.Cognition.Architecture.instDecidableRelaysThrough"
+   ]
+  },
+  {
+   "edge": [
+    "empirical_discharge",
+    "testable_prediction"
+   ],
+   "A": "PhysProof.Validation.EmpiricalDischarge",
+   "B": "PhysProof.Validation.TestablePrediction",
+   "class": "comment-only mention",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "TestablePrediction"
+   ],
+   "B_instances": [
+    "PhysProof.instTestablePredictionToyExperiment"
+   ]
+  },
+  {
+   "edge": [
+    "exposition_channel_test",
+    "testable_prediction"
+   ],
+   "A": "PhysProof.Validation.ExpositionChannelTest",
+   "B": "PhysProof.Validation.TestablePrediction",
+   "class": "no mention at all",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": [
+    "PhysProof.instTestablePredictionToyExperiment"
+   ]
+  },
+  {
+   "edge": [
+    "bekenstein_test",
+    "falsifiability"
+   ],
+   "A": "PhysProof.Validation.QuantumGravity.BekensteinTest",
+   "B": "PhysProof.Validation.Falsifiability",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "qd_darwinism_test",
+    "falsifiability"
+   ],
+   "A": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
+   "B": "PhysProof.Validation.Falsifiability",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "theophyseval_gemini_test",
+    "testable_prediction"
+   ],
+   "A": "PhysProof.Validation.TheoPhysEvalGeminiTest",
+   "B": "PhysProof.Validation.TestablePrediction",
+   "class": "no mention at all",
+   "B_inst_named_decls": true,
+   "B_instance_keyword": true,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": true,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": [
+    "PhysProof.instTestablePredictionToyExperiment"
+   ]
+  },
+  {
+   "edge": [
+    "wheeler_architecture",
+    "wheeler_basic"
+   ],
+   "A": "PhysProof.Wheeler.Architecture",
+   "B": "PhysProof.Wheeler.Basic",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "wheeler_catalogue",
+    "wheeler_inforeduction"
+   ],
+   "A": "PhysProof.Wheeler.Catalogue",
+   "B": "PhysProof.Wheeler.InformationReduction",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "infoComputation_bijective",
+    "info_computation_card",
+    "nand_functional_completeness"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "wheeler_catalogue",
+    "wheeler_discreteness"
+   ],
+   "A": "PhysProof.Wheeler.Catalogue",
+   "B": "PhysProof.Wheeler.Discreteness",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "ca_evolve_globalRule_comm",
+    "digital_approximates_analogue",
+    "finitism_eventual_periodicity",
+    "finitism_periodic_of_bijective"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "wheeler_catalogue",
+    "wheeler_reversibility"
+   ],
+   "A": "PhysProof.Wheeler.Catalogue",
+   "B": "PhysProof.Wheeler.Reversibility",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "asyncStep_eq_of_ne",
+    "finite_reversible_trichotomy",
+    "funRel_deterministic"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "wheeler_catalogue",
+    "wheeler_thermodynamics"
+   ],
+   "A": "PhysProof.Wheeler.Catalogue",
+   "B": "PhysProof.Wheeler.Thermodynamics",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "wheeler_finite_energy_bounds_orthogonalization_time"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "wheeler_catalogue",
+    "wheeler_simulation"
+   ],
+   "A": "PhysProof.Wheeler.Catalogue",
+   "B": "PhysProof.Wheeler.Simulation",
+   "class": "comment-only mention",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": false,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [
+    "Programmable",
+    "ProgrammaticProjection",
+    "SelfModel",
+    "simulation_exists_injective_encoding",
+    "simulation_preserves_orbits"
+   ],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "wheeler_discreteness",
+    "wheeler_basic"
+   ],
+   "A": "PhysProof.Wheeler.Discreteness",
+   "B": "PhysProof.Wheeler.Basic",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "wheeler_inforeduction",
+    "wheeler_basic"
+   ],
+   "A": "PhysProof.Wheeler.InformationReduction",
+   "B": "PhysProof.Wheeler.Basic",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "wheeler_reversibility",
+    "wheeler_basic"
+   ],
+   "A": "PhysProof.Wheeler.Reversibility",
+   "B": "PhysProof.Wheeler.Basic",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "wheeler_simulation",
+    "wheeler_basic"
+   ],
+   "A": "PhysProof.Wheeler.Simulation",
+   "B": "PhysProof.Wheeler.Basic",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  },
+  {
+   "edge": [
+    "wheeler_thermodynamics",
+    "wheeler_basic"
+   ],
+   "A": "PhysProof.Wheeler.Thermodynamics",
+   "B": "PhysProof.Wheeler.Basic",
+   "class": "no mention at all",
+   "B_inst_named_decls": false,
+   "B_instance_keyword": false,
+   "B_attribute_instance": false,
+   "B_declares_any_instance": false,
+   "B_deriving": true,
+   "direct_import": true,
+   "code_mentions": [],
+   "comment_mentions": [],
+   "B_instances": []
+  }
+ ],
+ "inst_named_heuristic": 17,
+ "instance_any_source": 43,
+ "no_instance_but_deriving": 12
+}

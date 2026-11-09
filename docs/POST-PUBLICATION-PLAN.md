@@ -21,9 +21,13 @@ After a paper lands:
 5. **Re-announce** the revision; close the cycle.
 
 The whole loop is ~2 weeks per paper if feedback is light, longer
-if substantive. The dashboard's `/cite/{sha}` endpoint (EW-12)
-makes the pre-revision commit a citation-stable anchor independent
-of arXiv version-state.
+if substantive. The dashboard's `/cite/{sha}` endpoint (EW-12) was
+built in session 469 (b287a714e, 2026-05-25) and removed on
+2026-06-02 (b1b89df61). The live route now returns 404 (checked
+2026-11-07 and 2026-11-09), and `dashboard/src` has no such route.
+Until one returns, the pre-revision commit on the public SourceHut
+mirror (`git.sr.ht/~thisness-us/PhysProof-alpha/commit/<sha>`) is
+the citation-stable anchor independent of arXiv version-state.
 
 ## Currently-pending publications
 
@@ -75,7 +79,7 @@ We've deposited a new paper from the PhysProof project on arXiv:
 
 The Lean anchors are at <path>; the paper compiles against PhysProof
 tip-of-main (commit <sha>; citation-stable at
-physproof.thisness.us/cite/<sha>).
+git.sr.ht/~thisness-us/PhysProof-alpha/commit/<sha>).
 
 We welcome corrections, especially on the <load-bearing-axiom-or-claim>
 which we've classified as <category> per docs/EFFORT-PROTOCOL.md.
@@ -181,7 +185,8 @@ For each published paper, the post-publication ledger captures:
 - arXiv version count — should stay at v1 unless cite-worthy
   corrections land.
 - Zulip thread depth — proxies for community engagement.
-- Dashboard `/cite/{sha}` hit count — proxies for citation use.
+- Dashboard `/cite/{sha}` hit count, if that route returns (it was
+  removed on 2026-06-02) — proxies for citation use.
 - Substantive feedback items routed to `Papers/<paper>/feedback.md`.
 
 Cadence: capture monthly for the first quarter, quarterly thereafter.
