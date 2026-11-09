@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "task": "lean436-qi-limsupinf-2026-10-23",
+  "owner": "Codex QuantumInfo LimSupInf helper",
+  "recorded_at": "2026-10-24T00:00:06.747876+00:00",
+  "session": null,
+  "umbrella_dependency": "lean436-quantuminfo-2026-10-23",
+  "handoff": "Coordinator explicitly assigned this one frozen file, main QI worker confirmed handoff; latest signed pushed checkpoint 766a18dbcdf72f21eb965c1308e311070f4cb238 authorized as base. All other QI files remain with main worker.",
+  "dependency_repository": "git@git.sr.ht:~thisness-us/Lean-QuantumInfo",
+  "dependency_branch": "codex/lean436-limsupinf",
+  "base": "766a18dbcdf72f21eb965c1308e311070f4cb238",
+  "dependency_commit": "b73b6cd301c8ebf64c89427898cd215d83d3a9ee",
+  "signature": "G",
+  "dependency_worktree": "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/qi-limsupinf",
+  "scope": [
+    "QuantumInfo/ForMathlib/LimSupInf.lean"
+  ],
+  "claim_scopes": [
+    ".lake/qi-limsupinf/QuantumInfo/ForMathlib/LimSupInf.lean",
+    "META/lean436-qi-limsupinf-2026-10-23"
+  ],
+  "validation": {
+    "target": "QuantumInfo.ForMathlib.LimSupInf",
+    "wrapper": "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/scripts/lake-build.sh",
+    "wrapper_sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+    "cwd": "/home/mischa/.codex/worktrees/lean436-kernel-verification/PhysProof/.lake/qi-limsupinf",
+    "environment": {
+      "LAKE_NO_EMIT": "1",
+      "LAKE_QUIET": "1",
+      "LEAN_NUM_THREADS": "2",
+      "PHYSPROOF_AGENT": "Codex QuantumInfo LimSupInf helper",
+      "PHYSPROOF_INVESTIGATION_ID": "lean436-qi-limsupinf-2026-10-23"
+    },
+    "fresh_before_exit": 1,
+    "after_exit": 0,
+    "jobs": 3449,
+    "before_log_sha256": "01fe722b1e4eec18bed69582f7cde9e1b381fe24397981f22479df9524e24d10",
+    "after_log_sha256": "4c1d933310cbe2423285731777ce09767b12b7ad3e0b4fe52b55bdef7cb401b0",
+    "limits": "Targeted local cached build, not clean build or independent kernel certification. Deprecation and legacy-module warnings remain."
+  },
+  "source_sha256": "929ee87b4bc820d588f90c63ba6bf3fcc03ec9c08a517ac44604c07a073ef657",
+  "source_change_check": "Exact equality after replacing only the two occurrences of fun _ _ => zero_le _ with fun _ _ => zero_le",
+  "declaration_names": [
+    "exists_strictMono_seq_le",
+    "exists_seq_bound",
+    "exists_liminf_zero_of_forall_liminf_le",
+    "exists_liminf_zero_of_forall_liminf_le_with_UB",
+    "exists_limsup_zero_of_forall_limsup_le",
+    "tendsto_of_block_sequence",
+    "exists_increasing_sequence_with_property",
+    "liminf_le_of_block_sequence_witnesses",
+    "limsup_le_of_block_sequence_bound",
+    "exists_liminf_zero_of_forall_liminf_limsup_le_with_UB",
+    "extracted_limsup_inequality",
+    "_root_.Filter.tendsto_sub_atTop_iff_nat",
+    "_root_.ENNReal.tendsto_sub_const_nhds_zero_iff"
+  ],
+  "statements_options_admissions_preserved": true,
+  "lean_toolchain": "leanprover/lean4:v4.36.0-rc1",
+  "manifest_sha256": "2bcfc20009800d1c819b2df28e7c250d337f110cb524cc37d198d6c40e89d3d1",
+  "cache_copy": {
+    "source": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake",
+    "method": "cp -a --reflink=always",
+    "source_writes": false,
+    "representative_mathlib_file_inode_distinct": true,
+    "symlink_audit": "Only batteries/docs/README.md; no dependency/build-output directory symlinks"
+  },
+  "mathlib_commit": "625d8914199bc567cca9b91f90e8e5afafa5ae51"
+}
