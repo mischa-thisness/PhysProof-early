@@ -1,13 +1,14 @@
 /-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Dedicated to the public domain under CC0 1.0 Universal (see LICENSE),
+with third-party Apache-2.0 exceptions recorded in NOTICE.md.
 
-Ported from AxiomMath/Stacks (`https://github.com/AxiomMath/Stacks`, Apache-2.0 license)
-at commit `f8e70c5dd04bfabcb423d5e325461f527c85a5d6`:
-- `StacksCore/Algebra/Homology/HomologicalBicomplex.lean` (Stacks Tags 012Y, 0G6B, 0G6A)
-- `StacksCore/Algebra/Homology/SpectralSequence/Basic.lean` (Stacks Tag 011N)
-- `StacksCore/CategoryTheory/Subobject/Limits.lean` (Subobject image composition lemmas)
-- `StacksCore/Algebra/Homology/ExactCouple.lean` (Stacks Tags 011Q, 011R)
+Ported from AxiomMath/Stacks (Copyright (c) 2026 Axiom Math, Apache-2.0 license)
+at commits `f8e70c5dd04bfabcb423d5e325461f527c85a5d6` and
+`5ed82d14634e8d9576bb844c7bd4e3da66d450e7`:
+- `StacksCore/Algebra/Homology/HomologicalBicomplex.lean` (Tags 012Y, 0G6B, 0G6A; byte-identical)
+- `StacksCore/Algebra/Homology/SpectralSequence/Basic.lean` (Tag 011N; byte-identical)
+- `StacksCore/CategoryTheory/Subobject/Limits.lean` (Subobject image lemmas; Lean v4.36.0-rc2)
+- `StacksCore/Algebra/Homology/ExactCouple.lean` (Tags 011Q, 011R; adapted to Lean v4.36.0-rc2)
 -/
 
 /- @dashboard
@@ -105,7 +106,7 @@ ONLINE: The Stacks Project Authors, "The Stacks Project, Chapter 12: Homological
   "Tags 012Y (Double complexes), 011N (Spectral sequences), 011Q (Exact couples), 011R (Derived)"
 
 PAPER: Massey, "Exact Couples in Algebraic Topology (Parts I and II)", Ann. of Math. 56 (1952)
-  doi: 10.2307/1969795
+  doi: 10.2307/1969805
   "Foundational construction of the derived exact couple and its associated spectral sequence"
 -/
 
@@ -318,16 +319,11 @@ section SubobjectHelpers
 
 variable {C : Type*} [Category* C] {X Y : C}
 
-@[phys_tier core]
-lemma subobject_exists_mk_eq_imageSubobject [HasImages C] {A : C} (g : A ⟶ X) [Mono g]
-    (f : X ⟶ Y) : (Subobject.exists f).obj (Subobject.mk g) = imageSubobject (g ≫ f) := by
-  rfl
-
 /-- `f(X)`, the image of the top subobject under `Subobject.exists f`, is `imageSubobject f`. -/
 @[phys_tier core]
 lemma subobject_exists_obj_top [HasImages C] (f : X ⟶ Y) :
     (Subobject.exists f).obj ⊤ = imageSubobject f := by
-  rw [← Subobject.mk_eq_top_of_isIso (𝟙 X), subobject_exists_mk_eq_imageSubobject, Category.id_comp]
+  rw [← Subobject.mk_eq_top_of_isIso (𝟙 X), Subobject.exists_mk_eq_imageSubobject, Category.id_comp]
 
 /-- `Im(x ≫ φ) = φ(Im x)`. -/
 @[phys_tier core]
@@ -335,13 +331,6 @@ lemma subobject_imageSubobject_comp_eq_exists [HasImages C] [HasPullbacks C] {Z 
     (x : X ⟶ Y) (φ : Y ⟶ Z) :
     imageSubobject (x ≫ φ) = (Subobject.exists φ).obj (imageSubobject x) := by
   rw [← subobject_exists_obj_top, Subobject.exists_comp, subobject_exists_obj_top]
-
-/-- `h⁻¹(Ker f) = Ker (h ≫ f)`, as subobjects of the source of `h`. -/
-@[phys_tier core]
-lemma subobject_pullback_kernelSubobject [HasZeroMorphisms C] (f : X ⟶ Y) [HasKernel f] {W : C}
-    (h : W ⟶ X) [HasPullbacks C] [HasKernel (h ≫ f)] :
-    (Subobject.pullback h).obj (kernelSubobject f) = kernelSubobject (h ≫ f) :=
-  Subobject.pullback_kernelSubobject f h
 
 end SubobjectHelpers
 
@@ -577,7 +566,7 @@ lemma factorThruImage_g' :
   lit_ref STACKS "011R" "(1) Ker d = f⁻¹(Ker g)"]
 lemma kernelSubobject_d_eq_pullback_kernelSubobject :
     kernelSubobject X.d = (Subobject.pullback X.f).obj (kernelSubobject X.g) := by
-  rw [subobject_pullback_kernelSubobject, d_def]
+  rw [Subobject.pullback_kernelSubobject, d_def]
 
 /-- **Stacks 011R (1).** `Ker d = f⁻¹(Im α)`, as subobjects of `E`. -/
 @[phys_tier core "Ker d = f⁻¹(Im α)",

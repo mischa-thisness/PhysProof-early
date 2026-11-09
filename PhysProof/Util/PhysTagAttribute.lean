@@ -1,11 +1,12 @@
 /-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Dedicated to the public domain under CC0 1.0 Universal (see LICENSE),
+with third-party Apache-2.0 exceptions recorded in NOTICE.md.
 
-Portions adapted from AxiomMath/Stacks:
+Portions adapted from AxiomMath/Stacks (Copyright (c) 2026 Axiom Math, Apache-2.0):
 - `StacksCore/Tactic/StacksAttribute.lean`
 - `StacksCore/Tactic/EgaSgaAttribute.lean`
-at commit `f8e70c5dd04bfabcb423d5e325461f527c85a5d6` (Apache-2.0 license).
+at commits `f8e70c5dd04bfabcb423d5e325461f527c85a5d6` and
+`5ed82d14634e8d9576bb844c7bd4e3da66d450e7` (both files byte-identical across those commits).
 -/
 
 /- @dashboard
@@ -82,7 +83,7 @@ BOOK: Glimm & Jaffe, "Quantum Physics: A Functional Integral Point of View", 2nd
   "Reference for Euclidean correlator positivity and reflection positivity locators"
 -/
 
-import Lean
+import Lean.Elab.Command
 import Lean.Util.CollectAxioms
 import PhysProof.Util.AssertPureKernel
 
@@ -190,17 +191,15 @@ def nonStandardAxioms (decl : Name) : CoreM (List Name) := do
   let standard : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   return axs.toList.filter (fun a => !standard.contains a)
 
-/-- Classify any declaration into `Tier.core` or `Tier.frontier`:
-if `decl` carries an explicit `@[phys_tier]` entry, return that tier;
-otherwise return `.core` iff `nonStandardAxioms decl` is empty. -/
-def classifyDeclTier (decl : Name) : CoreM Tier := do
-  let env ← getEnv
-  if let some entry := (allTierEntries env).find? (·.declName == decl) then
-    return entry.tier
-  let extra ← nonStandardAxioms decl
-  return if extra.isEmpty then .core else .frontier
+/-- Look up the explicit `@[phys_tier]` classification of `decl` in `env`, if any.
+Untagged declarations return `none` rather than defaulting to `core`, keeping explicit
+tier annotations distinct from unclassified declarations and from semantic review. -/
+def findDeclTier? (env : Environment) (decl : Name) : Option Tier :=
+  ((allTierEntries env).find? (·.declName == decl)).map (·.tier)
 
-/-- Record a tier classification on `decl` and append a docstring line when mutable. -/
+/-- Record a tier classification on `decl`. When `checkKernelNow` is true and the tier is
+`core`, verifies via `Lean.collectAxioms` that `decl` depends only on `propext`,
+`Classical.choice`, and `Quot.sound` (an axiom-closure check, not a semantic review). -/
 def addTier (decl : Name) (tierStr note : String) (checkKernelNow : Bool := false) :
     CoreM Unit := do
   let tier ← match Tier.parse tierStr with
@@ -213,12 +212,6 @@ def addTier (decl : Name) (tierStr note : String) (checkKernelNow : Bool := fals
       throwError m!"@[phys_tier core] rejected '{decl}': declaration depends on non-standard \
         axiom(s) {extra} (Core tier requires pure-kernel: \
         propext, Classical.choice, Quot.sound only)."
-  let rendered := s!"[PhysProof Tier: {tier.asString}]{commentSuffix note}"
-  let oldDoc := (← findDocString? (← getEnv) decl).getD ""
-  try
-    addDocStringCore decl <|
-      "\n\n".intercalate ([oldDoc, rendered].filter (· != ""))
-  catch _ => pure ()
   let env ← getEnv
   if (allTierEntries env).any (fun e => e.declName == decl) then
     logWarning m!"'{decl}' already carries a @[phys_tier] classification; skipping duplicate."
@@ -226,20 +219,22 @@ def addTier (decl : Name) (tierStr note : String) (checkKernelNow : Bool := fals
     modifyEnv (tierExt.addEntry · { declName := decl, tier, note })
 
 /-- `@[phys_tier core]` or `@[phys_tier frontier "layer 7"]`: record whether a declaration
-belongs to the reusable `Core` tier or the research `Frontier` tier. -/
+belongs to the reusable `Core` tier or the research `Frontier` tier. Applied after compilation
+so `@[phys_tier core]` immediately checks transitive axiom closure. -/
 syntax (name := physTierAttr) "phys_tier " ident (ppSpace str)? : attr
 
 initialize
   registerBuiltinAttribute {
     name := `physTierAttr
     descr := "Classify a PhysProof declaration into the Core or Frontier tier."
-    add := fun decl stx _ => do
+    add := fun decl stx kind => do
+      unless kind == AttributeKind.global do throwError "this attribute must be global"
       let (tierId, note) ← match stx with
         | `(attr| phys_tier $t:ident $[$c]?) =>
           pure (t.getId.toString, (c.map (·.getString)).getD "")
         | _ => throwUnsupportedSyntax
-      addTier decl tierId note false
-    applicationTime := .beforeElaboration
+      addTier decl tierId note true
+    applicationTime := .afterCompilation
   }
 
 /-- `add_to_phys_tier core "clause" decl` attaches a tier classification to an existing
@@ -310,19 +305,12 @@ def validateTagString (raw : String) : Except String String := do
     throw s!"tag '{raw}' must consist only of ASCII letters and digits"
   return t
 
-/-- Validate and record a tag on `decl`, appending `[PhysProof Tag XXXX]` to its docstring
-when the docstring is still mutable. -/
+/-- Validate and record a tag on `decl`. -/
 def addTag (decl : Name) (rawTag comment : String) : CoreM Unit := do
   let tag ← match validateTagString rawTag with
     | .ok t => pure t
     | .error e => throwError e
   validateCommentLength comment
-  let rendered := s!"[PhysProof Tag {tag}]{commentSuffix comment}"
-  let oldDoc := (← findDocString? (← getEnv) decl).getD ""
-  try
-    addDocStringCore decl <|
-      "\n\n".intercalate ([oldDoc, rendered].filter (· != ""))
-  catch _ => pure ()
   let env ← getEnv
   if (allTags env).any (fun r => r.declName == decl && r.tag == tag) then
     logWarning m!"'{decl}' already carries tag '{tag}'; skipping duplicate."
@@ -347,7 +335,8 @@ initialize
   registerBuiltinAttribute {
     name := `physTagAttr
     descr := "Attach a 4-character alphanumeric PhysProof/Stacks tag to a declaration."
-    add := fun decl stx _ => do
+    add := fun decl stx kind => do
+      unless kind == AttributeKind.global do throwError "this attribute must be global"
       let (tok, comment) ← match stx with
         | `(attr| phys_tag $t:physTagToken $[$c]?) =>
           pure (t, (c.map (·.getString)).getD "")
@@ -552,15 +541,10 @@ def addLitRef (decl : Name) (workRaw locator comment : String) : CoreM Unit := d
     | .ok w => pure w
     | .error e => throwError e
   let normLoc := normalizeSpaces locator
-  let rendered ← match renderLitLocator work normLoc with
-    | .ok r => pure r
-    | .error e => throwError e
+  match renderLitLocator work normLoc with
+  | .ok _ => pure ()
+  | .error e => throwError e
   validateCommentLength comment
-  let oldDoc := (← findDocString? (← getEnv) decl).getD ""
-  try
-    addDocStringCore decl <|
-      "\n\n".intercalate ([oldDoc, rendered ++ commentSuffix comment].filter (· != ""))
-  catch _ => pure ()
   let env ← getEnv
   if (allLitRefs env).any (fun r =>
       r.declName == decl && r.work == work && r.locator == normLoc) then
@@ -576,7 +560,8 @@ initialize
   registerBuiltinAttribute {
     name := `litRefAttr
     descr := "Record a structured literature citation on a declaration."
-    add := fun decl stx _ => do
+    add := fun decl stx kind => do
+      unless kind == AttributeKind.global do throwError "this attribute must be global"
       let (workId, loc, comment) ← match stx with
         | `(attr| lit_ref $w:ident $r:str $[$c]?) =>
           pure (w.getId.toString, r.getString, (c.map (·.getString)).getD "")

@@ -1,0 +1,211 @@
+✔ [0/463] Ran PhysProof:extraDep
+ℹ [1/463] Replayed PhysProof.Util.AssertPureKernel
+⚠ [2794/2801] Built PhysProof.Linter (962ms)
+warning: PhysProof/Linter.lean: imports `Mathlib.Tactic.Linter.Lint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/PhysProof/Linter.lean -o /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/lib/lean/PhysProof/Linter.olean -i /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/lib/lean/PhysProof/Linter.ilean -c /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/ir/PhysProof/Linter.c --setup /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/ir/PhysProof/Linter.setup.json --json
+⚠ [2795/2801] Ran PhysProof.Linter:irArts
+warning: PhysProof/Linter.lean: imports `Mathlib.Tactic.Linter.Lint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2796/2801] Built PhysProof.Util.PhysTagAttribute (1.2s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/PhysProof/Util/PhysTagAttribute.lean -o /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/lib/lean/PhysProof/Util/PhysTagAttribute.olean -i /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/lib/lean/PhysProof/Util/PhysTagAttribute.ilean -c /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/ir/PhysProof/Util/PhysTagAttribute.c --setup /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/ir/PhysProof/Util/PhysTagAttribute.setup.json --json
+✔ [2797/2801] Ran PhysProof.Util.PhysTagAttribute:irArts
+⚠ [2798/2801] Built PhysProof.Topology.StacksCoreCover (1.1s)
+warning: PhysProof/Topology/StacksCoreCover.lean: imports `Mathlib.Topology.ShrinkingLemma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Topology/StacksCoreCover.lean: imports `Mathlib.Topology.Bases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Topology/StacksCoreCover.lean: imports `Mathlib.Topology.Compactness.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Topology/StacksCoreCover.lean: imports `Mathlib.Topology.Compactness.LocallyCompact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Topology/StacksCoreCover.lean: imports `Mathlib.Topology.LocallyFinite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Topology/StacksCoreCover.lean: imports `Mathlib.Topology.Separation.DisjointCover` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/PhysProof/Topology/StacksCoreCover.lean -o /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/lib/lean/PhysProof/Topology/StacksCoreCover.olean -i /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/lib/lean/PhysProof/Topology/StacksCoreCover.ilean -c /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/ir/PhysProof/Topology/StacksCoreCover.c --setup /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/ir/PhysProof/Topology/StacksCoreCover.setup.json --json
+info: PhysProof/Topology/StacksCoreCover.lean:256:0: @relatively_compact_refinement : ∀ {X : Type u_1} [inst : TopologicalSpace X] [T2Space X] [CompactSpace X]
+  {I : Type u_2} (U : I → Set X),
+  (∀ (i : I), IsOpen (U i)) →
+    ⋃ i, U i = univ → ∃ V, (∀ (i : I), IsOpen (V i)) ∧ ⋃ i, V i = univ ∧ ∀ (i : I), closure (V i) ⊆ U i
+info: PhysProof/Topology/StacksCoreCover.lean:257:0: @refine_open_cover_by_basis : ∀ {X : Type u_1} [inst : TopologicalSpace X] {ℬ : Set (Set X)},
+  TopologicalSpace.IsTopologicalBasis ℬ →
+    ∀ {U : Set X} {I : Type u_2} (𝓤 : I → Set X),
+      (∀ (i : I), IsOpen (𝓤 i)) → U = ⋃ i, 𝓤 i → ∃ V ⊆ ℬ, ⋃₀ V = U ∧ ∀ v ∈ V, ∃ i, v ⊆ 𝓤 i
+info: PhysProof/Topology/StacksCoreCover.lean:258:0: @isTopologicalBasis_generateFrom : ∀ {X : Type u_1} {B : Set (Set X)},
+  ⋃₀ B = univ →
+    (∀ B₁ ∈ B, ∀ B₂ ∈ B, ∀ x ∈ B₁ ∩ B₂, ∃ B₃ ∈ B, x ∈ B₃ ∧ B₃ ⊆ B₁ ∩ B₂) → TopologicalSpace.IsTopologicalBasis B
+info: PhysProof/Topology/StacksCoreCover.lean:259:0: @IsOpenMap.hasBasis_nhds_isOpen_isCompact : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f : X → Y},
+  IsOpenMap f →
+    Continuous f →
+      Function.Surjective f →
+        (∀ (x : X), (nhds x).HasBasis (fun U ↦ IsOpen U ∧ IsCompact U ∧ x ∈ U) id) →
+          ∀ (y : Y), (nhds y).HasBasis (fun V ↦ IsOpen V ∧ IsCompact V ∧ y ∈ V) id
+info: PhysProof/Topology/StacksCoreCover.lean:260:0: [core] (shrinking lemma): PhysProof.Topology.StacksCoreCover.relatively_compact_refinement
+[core] (basis refines cover): PhysProof.Topology.StacksCoreCover.refine_open_cover_by_basis
+[core] (basis from collection): PhysProof.Topology.StacksCoreCover.isTopologicalBasis_generateFrom
+[core] (compact-open nhds push): PhysProof.Topology.StacksCoreCover.IsOpenMap.hasBasis_nhds_isOpen_isCompact
+info: PhysProof/Topology/StacksCoreCover.lean:261:0: Tag 09UV (closure V_i ⊆ U_i): PhysProof.Topology.StacksCoreCover.relatively_compact_refinement
+Tag 004Q (basis cover refinement): PhysProof.Topology.StacksCoreCover.refine_open_cover_by_basis
+Tag 0D5P (existence): PhysProof.Topology.StacksCoreCover.isTopologicalBasis_generateFrom
+Tag 0D5P (uniqueness): TopologicalSpace.IsTopologicalBasis.eq_generateFrom
+Tag 0068 (locally quasi-compact): LocallyCompactSpace
+Tag 005N (tube lemma): generalized_tube_lemma
+Tag 08ZZ (disjoint clopen cover): TopologicalSpace.IsOpenCover.exists_finite_nonempty_disjoint_clopen_cover
+Tag 0BDS (locally finite family): LocallyFinite
+Tag 005D (finite intersection): CompactSpace.iInter_nonempty
+info: PhysProof/Topology/StacksCoreCover.lean:262:0: STACKS 09UV (closure V_i ⊆ U_i): PhysProof.Topology.StacksCoreCover.relatively_compact_refinement
+STACKS 004Q (basis cover refinement): PhysProof.Topology.StacksCoreCover.refine_open_cover_by_basis
+STACKS 0D5P (existence): PhysProof.Topology.StacksCoreCover.isTopologicalBasis_generateFrom
+STACKS 0D5P (uniqueness): TopologicalSpace.IsTopologicalBasis.eq_generateFrom
+STACKS 0068 (locally quasi-compact): LocallyCompactSpace
+STACKS 005N (tube lemma): generalized_tube_lemma
+STACKS 08ZZ (disjoint clopen cover): TopologicalSpace.IsOpenCover.exists_finite_nonempty_disjoint_clopen_cover
+STACKS 0BDS (locally finite family): LocallyFinite
+STACKS 005D (finite intersection): CompactSpace.iInter_nonempty
+info: PhysProof/Topology/StacksCoreCover.lean:274:0: -- Found 0 errors in 4 declarations (plus 4 automatically generated ones) in the current file with 5 linters
+
+
+-- All linting checks passed!
+⚠ [2799/2801] Ran PhysProof.Topology.StacksCoreCover:irArts
+warning: PhysProof/Topology/StacksCoreCover.lean: imports `Mathlib.Topology.ShrinkingLemma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Topology/StacksCoreCover.lean: imports `Mathlib.Topology.Bases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Topology/StacksCoreCover.lean: imports `Mathlib.Topology.Compactness.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Topology/StacksCoreCover.lean: imports `Mathlib.Topology.Compactness.LocallyCompact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Topology/StacksCoreCover.lean: imports `Mathlib.Topology.LocallyFinite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/Topology/StacksCoreCover.lean: imports `Mathlib.Topology.Separation.DisjointCover` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2800/2801] Built PhysProof.CategoryTheory.StacksCoreSpectralSequence (3.2s)
+warning: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean: imports `Mathlib.Algebra.Homology.HomologicalBicomplex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean: imports `Mathlib.Algebra.Homology.SpectralSequence.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean: imports `Mathlib.CategoryTheory.Abelian.Exact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean: imports `Mathlib.CategoryTheory.Abelian.Refinements` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean: imports `Mathlib.CategoryTheory.Balanced` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean: imports `Mathlib.CategoryTheory.Subobject.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean -o /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/lib/lean/PhysProof/CategoryTheory/StacksCoreSpectralSequence.olean -i /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/lib/lean/PhysProof/CategoryTheory/StacksCoreSpectralSequence.ilean -c /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/ir/PhysProof/CategoryTheory/StacksCoreSpectralSequence.c --setup /home/mischa/projects/PhysProof/.worktrees/gemini-stacks-modeling-2026-11-07/.lake/build/ir/PhysProof/CategoryTheory/StacksCoreSpectralSequence.setup.json --json
+info: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean:827:0: DoubleComplex.equivHomologicalComplex₂ : (C : Type u_2) →
+  [inst : Category.{u_1, u_2} C] → [inst_1 : HasZeroMorphisms C] → DoubleComplex C ≃ HomologicalComplex₂ C (up ℤ) (up ℤ)
+info: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean:828:0: @Ungraded.homologyIso : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] →
+    [inst_1 : Abelian C] →
+      {r₀ : ℤ} →
+        (E : Ungraded C r₀) →
+          (r : ℤ) → (hr : autoParam (r₀ ≤ r) Ungraded.homologyIso._auto_1) → (E.page r hr).homology () ≅ E.X (r + 1) ⋯
+info: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean:829:0: @ExactCouple.derived : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → [inst_1 : Abelian C] → ExactCouple C → ExactCouple C
+info: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean:830:0: @ExactCouple.derivedFunctor : {C : Type u_2} →
+  [inst : Category.{u_1, u_2} C] → [inst_1 : Abelian C] → ExactCouple C ⥤ ExactCouple C
+info: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean:831:0: [core] (double complex): PhysProof.CategoryTheory.StacksCoreSpectralSequence.DoubleComplex
+[core] (to bicomplex): PhysProof.CategoryTheory.StacksCoreSpectralSequence.DoubleComplex.toHomologicalComplex₂
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.DoubleComplex.toHomologicalComplex₂_X_X
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.DoubleComplex.toHomologicalComplex₂_X_d
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.DoubleComplex.toHomologicalComplex₂_d_f
+[core] (from bicomplex): PhysProof.CategoryTheory.StacksCoreSpectralSequence.toDoubleComplex
+[core] (bicomplex equivalence): PhysProof.CategoryTheory.StacksCoreSpectralSequence.DoubleComplex.equivHomologicalComplex₂
+[core] (ungraded spec seq): PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded.X
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded.d
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded.d_comp_d
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded.homologyIso
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded.Hom.f
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded.Hom.d_f
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded.Hom.homologyMap_comm
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.subobject_exists_obj_top
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.subobject_imageSubobject_comp_eq_exists
+[core] (exact couple): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple
+[core] (exact couple hom): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.instCategory
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.hom_ext
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.d
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.d_def
+[core] (d ∘ d = 0): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.d_comp_d
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.g_d
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.d_f
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.dComplex
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.dComplex_f
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.dComplex_g
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.iCycles_f_g
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.iCycles_d
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.d_pOpcycles
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.α'
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.α'_ι
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.factorThruImage_α'
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.f_factorThruImage
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.iCycles_f_comp_cokernelπ
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.f'
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.homologyπ_f'_ι
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.liftCycles_homologyπ_f'_ι
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.g_dComplex_g
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.f_liftCycles_g_homologyπ
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.kernelι_comp_liftCycles_homologyπ
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.g'
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.factorThruImage_g'
+[core] (Ker d = f⁻¹(Ker g)): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.kernelSubobject_d_eq_pullback_kernelSubobject
+[core] (Ker d = f⁻¹(Im α)): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.kernelSubobject_d_eq_pullback_imageSubobject
+[core] (Im d = g(Im f)): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.imageSubobject_d_eq_exists_imageSubobject
+[core] (Im d = g(Ker α)): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.imageSubobject_d_eq_exists_kernelSubobject
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.α'_g'
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.g'_f'
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.f'_α'
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.exact_α'
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.exact_g'
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.exact_f'
+[core] (derived exact couple): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.derived
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.comm_d
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.dHom
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.image_ι_tA_cokernelπ
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.tA'
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.tA'_ι
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.factorThruImage_tA'
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.tE'
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.derived
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.derived_tA
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.derived_tE
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.tA'_id
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.tA'_comp
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.dHom_id
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom.dHom_comp
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.derived_id
+[core]: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.derived_comp
+[core] (derived couple functor): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.derivedFunctor
+info: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean:832:0: Tag 012Y (complex of complexes): HomologicalComplex₂
+Tag 012Y (rule (1) d₁ ∘ d₁ = 0): HomologicalComplex₂.d_f_comp_d_f
+Tag 012Y (rule (3) squares commute): HomologicalComplex₂.d_comm
+Tag 0G6B (outer index p): HomologicalComplex₂
+Tag 0G6A (outer index q flip): HomologicalComplex₂.flip
+Tag 012Y (double complex structure): PhysProof.CategoryTheory.StacksCoreSpectralSequence.DoubleComplex
+Tag 012Y (bijection with bicomplex): PhysProof.CategoryTheory.StacksCoreSpectralSequence.DoubleComplex.equivHomologicalComplex₂
+Tag 011N (1) spectral sequence: CategoryTheory.SpectralSequence
+Tag 011N (2) morphism of pages: CategoryTheory.SpectralSequence.Hom
+Tag 011N (1) ungraded case: PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded
+Tag 011Q (1) exact couple: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple
+Tag 011Q (2) morphism (t_A, t_E): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom
+Tag 011R (d ∘ d = 0 for d = g ∘ f): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.d_comp_d
+Tag 011R (1) Ker d = f⁻¹(Ker g): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.kernelSubobject_d_eq_pullback_kernelSubobject
+Tag 011R (1) Ker d = f⁻¹(Im α): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.kernelSubobject_d_eq_pullback_imageSubobject
+Tag 011R (2) Im d = g(Im f): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.imageSubobject_d_eq_exists_imageSubobject
+Tag 011R (2) Im d = g(Ker α): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.imageSubobject_d_eq_exists_kernelSubobject
+Tag 011R (3) derived couple: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.derived
+info: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean:833:0: STACKS 012Y (complex of complexes): HomologicalComplex₂
+STACKS 012Y (rule (1) d₁ ∘ d₁ = 0): HomologicalComplex₂.d_f_comp_d_f
+STACKS 012Y (rule (3) squares commute): HomologicalComplex₂.d_comm
+STACKS 0G6B (outer index p): HomologicalComplex₂
+STACKS 0G6A (outer index q flip): HomologicalComplex₂.flip
+STACKS 012Y (double complex structure): PhysProof.CategoryTheory.StacksCoreSpectralSequence.DoubleComplex
+SGA 4 XVII 0.4 (case |I| = 2): PhysProof.CategoryTheory.StacksCoreSpectralSequence.DoubleComplex
+STACKS 012Y (bijection with bicomplex): PhysProof.CategoryTheory.StacksCoreSpectralSequence.DoubleComplex.equivHomologicalComplex₂
+STACKS 011N (1) spectral sequence: CategoryTheory.SpectralSequence
+STACKS 011N (2) morphism of pages: CategoryTheory.SpectralSequence.Hom
+STACKS 011N (1) ungraded case: PhysProof.CategoryTheory.StacksCoreSpectralSequence.Ungraded
+STACKS 011Q (1) exact couple: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple
+STACKS 011Q (2) morphism (t_A, t_E): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.Hom
+STACKS 011R (d ∘ d = 0 for d = g ∘ f): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.d_comp_d
+STACKS 011R (1) Ker d = f⁻¹(Ker g): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.kernelSubobject_d_eq_pullback_kernelSubobject
+STACKS 011R (1) Ker d = f⁻¹(Im α): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.kernelSubobject_d_eq_pullback_imageSubobject
+STACKS 011R (2) Im d = g(Im f): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.imageSubobject_d_eq_exists_imageSubobject
+STACKS 011R (2) Im d = g(Ker α): PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.imageSubobject_d_eq_exists_kernelSubobject
+STACKS 011R (3) derived couple: PhysProof.CategoryTheory.StacksCoreSpectralSequence.ExactCouple.derived
+info: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean:837:0: -- Found 0 errors in 149 declarations (plus 111 automatically generated ones) in the current file with 5 linters
+
+
+-- All linting checks passed!
+⚠ [2801/2801] Ran PhysProof.CategoryTheory.StacksCoreSpectralSequence:irArts
+warning: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean: imports `Mathlib.Algebra.Homology.HomologicalBicomplex` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean: imports `Mathlib.Algebra.Homology.SpectralSequence.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean: imports `Mathlib.CategoryTheory.Abelian.Exact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean: imports `Mathlib.CategoryTheory.Abelian.Refinements` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean: imports `Mathlib.CategoryTheory.Balanced` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean: imports `Mathlib.CategoryTheory.Subobject.Limits` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2801 jobs).

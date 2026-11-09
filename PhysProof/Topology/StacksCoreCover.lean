@@ -1,9 +1,10 @@
 /-
-Copyright (c) 2026 PhysProof Contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
+Dedicated to the public domain under CC0 1.0 Universal (see LICENSE),
+with third-party Apache-2.0 exceptions recorded in NOTICE.md.
 
-Ported from AxiomMath/Stacks (`https://github.com/AxiomMath/Stacks`, Apache-2.0 license)
-at commit `f8e70c5dd04bfabcb423d5e325461f527c85a5d6`:
+Ported from AxiomMath/Stacks (Copyright (c) 2026 Axiom Math, Apache-2.0 license)
+at commits `f8e70c5dd04bfabcb423d5e325461f527c85a5d6` and
+`5ed82d14634e8d9576bb844c7bd4e3da66d450e7` (all eight files byte-identical across those commits):
 - `StacksCore/Topology/Compact/ShrinkCover.lean` (Stacks Tag 09UV)
 - `StacksCore/Topology/Bases/RefineCover.lean` (Stacks Tag 004Q)
 - `StacksCore/Topology/Bases/OfCollection.lean` (Stacks Tag 0D5P)
@@ -12,19 +13,17 @@ at commit `f8e70c5dd04bfabcb423d5e325461f527c85a5d6`:
 - `StacksCore/Topology/Profinite/ClopenRefinement.lean` (Stacks Tag 08ZZ)
 - `StacksCore/Topology/Stratification/LocallyFiniteFamily.lean` (Stacks Tag 0BDS)
 - `StacksCore/Topology/Compact/FiniteIntersection.lean` (Stacks Tag 005D)
-and modeled on `StacksFrontier/AlgebraicGeometry/Artin/ContractionRepresentsErratum.lean`
-(Stacks Tag 0GHB conjoined erratum pattern).
 -/
 
 /- @dashboard
 id: stacks_core_cover
-label: StacksCore Open-Cover Shrinking, Basis Refinement & Erratum Pattern
+label: StacksCore Open-Cover Shrinking & Basis Refinement
 phase: 1
 difficulty: medium
 blocks:
 blockedBy: phys_tag_attribute, assert_pure_kernel
 desc: Pure-kernel port of AxiomMath/Stacks StacksCore topology cover/refinement lemmas
-  (Tags 09UV, 004Q, 0D5P, 0068, 005N, 08ZZ, 0BDS, 005D) and Tag 0GHB conjoined erratum.
+  (Tags 09UV, 004Q, 0D5P, 0068, 005N, 08ZZ, 0BDS, 005D).
 relevance: Supplies index-preserving open-cover shrinking (closure (V i) ⊆ U i), basis
   cover refinement, and locally compact open neighbourhood pushforwards for Layer 7.
 ref: PhysProof/CategoryTheory/CechSetCohomology.lean, PhysProof/Util/PhysTagAttribute.lean
@@ -36,7 +35,7 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
-# StacksCore Open-Cover Shrinking, Basis Refinement & Erratum Pattern
+# StacksCore Open-Cover Shrinking & Basis Refinement
 
 Pure-kernel topological cover and refinement infrastructure ported from
 `AxiomMath/Stacks` (`StacksCore/Topology/*`) to Lean `v4.36.0-rc2`, tagged with
@@ -59,15 +58,15 @@ library into PhysProof on Lean `v4.36.0-rc2` under the Apache-2.0 license:
 3. **Stacks 0D5P (`isTopologicalBasis_generateFrom`):** a covering family closed
    under local pairwise intersection refinement forms a topological basis for
    `TopologicalSpace.generateFrom B`.
-4. **Stacks 0068 (`IsOpenMap.hasBasis_nhds_isOpen_isCompact`):** a continuous open
-   surjection pushes forward a fundamental system of compact open neighbourhoods.
+4. **Stacks 0068 (`LocallyCompactSpace`) and `IsOpenMap.hasBasis_nhds_isOpen_isCompact`:**
+   registers `LocallyCompactSpace` on Tag 0068 and proves the companion lemma that a
+   continuous open surjection pushes forward a fundamental system of compact open
+   neighbourhoods.
 5. **Stacks 005N, 08ZZ, 0BDS, 005D:** cross-reference registrations connecting
    Mathlib's `generalized_tube_lemma`, `exists_finite_nonempty_disjoint_clopen_cover`,
    `LocallyFinite`, and `CompactSpace.iInter_nonempty` to their canonical Stacks tags.
-Finally, `PhysProof.Tag.Examples.unbounded_correlator_positivity_erratum`
-demonstrates the Stacks Tag 0GHB conjoined erratum pattern (`Repaired ∧ ¬Literal`)
-for discrete Euclidean correlator positivity. Every declaration in this file is
-verified pure-kernel (`verify_phys_tier_core` and `assert_pure_kernel`).
+Every declaration in this file is verified pure-kernel (`verify_phys_tier_core` and
+`assert_pure_kernel`).
 -/
 
 /- PLAIN
@@ -101,10 +100,6 @@ CODE: Axiom Math, "Stacks Project in Lean — StacksCore/Topology" (2026)
 ONLINE: The Stacks Project Authors, "The Stacks Project, Chapter 5: Topology" (2026)
   url: https://stacks.math.columbia.edu/browse
   "Tags 09UV, 004Q, 0D5P, 0068, 005N, 08ZZ, 0BDS, 005D"
-
-BOOK: Glimm & Jaffe, "Quantum Physics: A Functional Integral Point of View", Springer (1987)
-  doi: 10.1007/978-1-4612-4728-9
-  "Weighted Euclidean correlator positivity and reflection-positivity quadratic form bounds"
 -/
 
 import Mathlib.Topology.ShrinkingLemma
@@ -116,7 +111,7 @@ import Mathlib.Topology.Separation.DisjointCover
 import PhysProof.Util.PhysTagAttribute
 import PhysProof.Linter
 
-/-! # Open-Cover Shrinking, Basis Refinement, and Erratum Witness (`StacksCore/Topology` Port)
+/-! # Open-Cover Shrinking and Basis Refinement (`StacksCore/Topology` Port)
 
 This module ports self-contained topological cover and basis refinement results from
 `AxiomMath/Stacks` (`StacksCore/Topology/*`) to Lean `v4.36.0-rc2` and registers them
@@ -213,14 +208,13 @@ add_to_lit_ref STACKS "0D5P" "uniqueness" TopologicalSpace.IsTopologicalBasis.eq
 add_to_phys_tag "0068" "locally quasi-compact" LocallyCompactSpace
 add_to_lit_ref STACKS "0068" "locally quasi-compact" LocallyCompactSpace
 
-/-- **Stacks 0068.** A continuous open surjection carries a fundamental system of quasi-compact
-open neighbourhoods to one: the image of such a neighbourhood of a preimage of `y` is open because
+/-- A continuous open surjection carries a fundamental system of quasi-compact open
+neighbourhoods to one: the image of such a neighbourhood of a preimage of `y` is open because
 the map is open, quasi-compact because it is continuous, and contains `y`.
 
-Ported from `StacksCore/Topology/Compact/LocallyQuasiCompact.lean` (Apache-2.0). -/
-@[phys_tier core "compact-open nhds push",
-  phys_tag "0068" "open surjection nhds",
-  lit_ref STACKS "0068" "open surjection nhds"]
+Ported from `StacksCore/Topology/Compact/LocallyQuasiCompact.lean` (Apache-2.0; untagged
+companion lemma in the file for Stacks 0068). -/
+@[phys_tier core "compact-open nhds push"]
 theorem IsOpenMap.hasBasis_nhds_isOpen_isCompact {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} (hopen : IsOpenMap f) (hcont : Continuous f)
     (hsurj : Function.Surjective f)
@@ -253,6 +247,7 @@ add_to_phys_tag "005D" "finite intersection" CompactSpace.iInter_nonempty
 add_to_lit_ref STACKS "005D" "finite intersection" CompactSpace.iInter_nonempty
 
 -- Pure-kernel and concrete instantiation checks
+verify_phys_tier_core
 assert_pure_kernel relatively_compact_refinement
 assert_pure_kernel refine_open_cover_by_basis
 assert_pure_kernel isTopologicalBasis_generateFrom
@@ -262,6 +257,9 @@ assert_pure_kernel IsOpenMap.hasBasis_nhds_isOpen_isCompact
 #check @refine_open_cover_by_basis
 #check @isTopologicalBasis_generateFrom
 #check @IsOpenMap.hasBasis_nhds_isOpen_isCompact
+#phys_tiers?
+#phys_tags?
+#lit_refs?
 
 /-- Concrete instantiation of `relatively_compact_refinement` on `Unit` with the trivial
 one-chart cover `fun (_ : Unit) => Set.univ`. -/
@@ -272,79 +270,5 @@ example :
     (fun _ => isOpen_univ) (iUnion_const Set.univ)
 
 end PhysProof.Topology.StacksCoreCover
-
-/-! ## 5. Conjoined Erratum Pattern (`RepairedStatement ∧ ¬LiteralStatement`, Stacks Tag 0GHB)
-
-Modeled on `StacksFrontier/AlgebraicGeometry/Artin/ContractionRepresentsErratum.lean`
-(`@[stacks 0GHB "erratum: ..."]`): when a literal textbook or paper statement omits a
-load-bearing hypothesis (such as weight nonnegativity in a discrete Euclidean correlator
-positivity sum), we formalize:
-1. `RepairedCorrelatorPositivity`: the true statement with the missing hypothesis (`0 ≤ w`),
-2. `LiteralCorrelatorPositivity`: the literal statement without the hypothesis, and
-3. `unbounded_correlator_positivity_erratum`: the conjunction
-   `RepairedCorrelatorPositivity ∧ ¬LiteralCorrelatorPositivity`,
-proving both the repaired theorem and the counterexample to the literal text in a single
-pure-kernel theorem.
--/
-
-namespace PhysProof.Tag.Examples
-
-/-- **Repaired statement:** For any two-point integer observable `f : Fin 2 → ℤ` and
-nonnegative spectral/reflection weights `w : Fin 2 → ℤ` satisfying `∀ i, 0 ≤ w i`,
-the weighted quadratic correlator `w 0 * (f 0 * f 0) + w 1 * (f 1 * f 1)` is nonnegative. -/
-@[phys_tier core "repaired statement"]
-def RepairedCorrelatorPositivity : Prop :=
-  ∀ (w f : Fin 2 → ℤ), (∀ i, 0 ≤ w i) → 0 ≤ w 0 * (f 0 * f 0) + w 1 * (f 1 * f 1)
-
-/-- **Literal (unrepaired) statement:** The naïve claim that
-`w 0 * (f 0 * f 0) + w 1 * (f 1 * f 1) ≥ 0` for arbitrary weights `w : Fin 2 → ℤ`
-without the nonnegativity hypothesis `∀ i, 0 ≤ w i`. -/
-@[phys_tier core "literal statement"]
-def LiteralCorrelatorPositivity : Prop :=
-  ∀ (w f : Fin 2 → ℤ), 0 ≤ w 0 * (f 0 * f 0) + w 1 * (f 1 * f 1)
-
-/-- Proof of the repaired positivity bound under `∀ i, 0 ≤ w i`. -/
-@[phys_tier core "repaired half"]
-theorem repairedCorrelatorPositivity_holds : RepairedCorrelatorPositivity := by
-  intro w f hw
-  have hsq (x : ℤ) : 0 ≤ x * x := by
-    rcases le_total 0 x with hx | hx
-    · exact Int.mul_nonneg hx hx
-    · exact Int.mul_nonneg_of_nonpos_of_nonpos hx hx
-  have h0 : 0 ≤ w 0 * (f 0 * f 0) := Int.mul_nonneg (hw 0) (hsq (f 0))
-  have h1 : 0 ≤ w 1 * (f 1 * f 1) := Int.mul_nonneg (hw 1) (hsq (f 1))
-  exact Int.add_nonneg h0 h1
-
-/-- Refutation of the literal positivity claim by the explicit counterexample
-`w = fun _ => -1`, `f = fun _ => 1`. -/
-@[phys_tier core "counterexample half"]
-theorem not_literalCorrelatorPositivity : ¬LiteralCorrelatorPositivity := by
-  intro hlit
-  have h := hlit (fun _ => -1) (fun _ => 1)
-  omega
-
-/-- **PhysProof Tag YM01 (Stacks 0GHB-style conjoined erratum).**
-Conjoins the repaired Euclidean correlator positivity theorem (`RepairedCorrelatorPositivity`)
-with the negation of the literal unguarded statement (`¬LiteralCorrelatorPositivity`),
-mechanically certifying both that the repaired theorem holds and that the omitted `0 ≤ w i`
-hypothesis is strictly necessary. -/
-@[phys_tier core "erratum conjunction",
-  phys_tag YM01 "erratum: needs w ≥ 0",
-  lit_ref GJ "6.1.2" "erratum: needs w ≥ 0",
-  lit_ref EGA "IV 5.8.6" "(i)",
-  lit_ref SGA "4 IV 4.9.4" "(ii)"]
-theorem unbounded_correlator_positivity_erratum :
-    RepairedCorrelatorPositivity ∧ ¬LiteralCorrelatorPositivity :=
-  ⟨repairedCorrelatorPositivity_holds, not_literalCorrelatorPositivity⟩
-
-verify_phys_tier_core
-assert_pure_kernel unbounded_correlator_positivity_erratum
-
-#check unbounded_correlator_positivity_erratum
-#phys_tiers?
-#phys_tags?
-#lit_refs?
-
-end PhysProof.Tag.Examples
 
 #lint only vacuousDecl sorryInDef barePropField universeBumpWitness unusedPhysicsHyp

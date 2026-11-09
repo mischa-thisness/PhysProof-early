@@ -1,9 +1,12 @@
 {
   "task_id": "gemini-stacks-modeling-2026-11-07",
+  "companion_task_id": "gemini-stacks-notice-2026-11-09",
   "branch": "gemini/stacks-modeling-2026-11-07",
   "base_commit": "ef1273f8925a327a336a40fbf26621847334c5a2",
+  "previous_submitted_head": "ebca18b57754948d5bb9f5fbbc8db743aa6506d5",
   "owner": "Gemini 4 Argon (Antigravity worker)",
   "owned_paths": [
+    "NOTICE.md",
     "formalization.yaml",
     "PhysProof/Util/PhysTagAttribute.lean",
     "PhysProof/Linter.lean",
@@ -11,13 +14,29 @@
     "PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean",
     "META/gemini-stacks-modeling-2026-11-07"
   ],
+  "schema_validation": {
+    "schema": "https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json (v0.4)",
+    "validator": "/home/mischa/projects/PhysProof-scratch/claude-loop-2026-11-07/integration-review/gemini-stacks-rerun/validate.py",
+    "errors": 0
+  },
   "validation": {
     "command": "LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Util.PhysTagAttribute PhysProof.Linter PhysProof.Topology.StacksCoreCover PhysProof.CategoryTheory.StacksCoreSpectralSequence",
+    "raw_log_path": "META/gemini-stacks-modeling-2026-11-07/build.log",
+    "source_hashes_path": "META/gemini-stacks-modeling-2026-11-07/source-hashes.json",
     "exit_code": 0,
     "jobs_completed": 2801,
+    "built_targets": [
+      "PhysProof.Linter",
+      "PhysProof.Util.PhysTagAttribute",
+      "PhysProof.Topology.StacksCoreCover",
+      "PhysProof.CategoryTheory.StacksCoreSpectralSequence"
+    ],
     "sorry_count": 0,
     "custom_axiom_count": 0,
-    "verify_phys_tier_core": "passed",
+    "verify_phys_tier_core": {
+      "PhysProof.Topology.StacksCoreCover": "passed (4 Core declarations)",
+      "PhysProof.CategoryTheory.StacksCoreSpectralSequence": "passed (73 Core declarations)"
+    },
     "assert_pure_kernel": "passed",
     "linters": [
       "vacuousDecl",
