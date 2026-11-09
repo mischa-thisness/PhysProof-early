@@ -1,0 +1,39 @@
+{
+  "baseline": "e8d7ddfc3e673b7d538f46b2b0af9f35fdf63900",
+  "files": {
+    "QuantumInfo/Finite/ResourceTheory/FreeState.lean": {
+      "original_header_count": 41,
+      "raw_changed_headers": {
+        "IsFree.mix": {
+          "before": "theorem IsFree.mix {ι : Type*} [FreeStateTheory ι] {i : ι} {σ₁ σ₂ : MState (H i)} (hσ₁ : IsFree σ₁) (hσ₂ : IsFree σ₂) (p : Prob) : IsFree (p [σ₁ ↔ σ₂])",
+          "after": "theorem IsFree.mix {ι : Type*} [FreeStateTheory ι] {i : ι} {σ₁ σ₂ : MState (H i)} (hσ₁ : σ₁ ∈ IsFree) (hσ₂ : σ₂ ∈ IsFree) (p : Prob) : (p [σ₁ ↔ σ₂]) ∈ IsFree"
+        },
+        "_root_.FreeStateTheory.IsFree.npow": {
+          "before": "theorem _root_.FreeStateTheory.IsFree.npow {i : ι} {ρ : MState (H i)} (hρ : IsFree ρ) (n : ℕ) : IsFree (ρ ⊗ᵣ^[n])",
+          "after": "theorem _root_.FreeStateTheory.IsFree.npow {i : ι} {ρ : MState (H i)} (hρ : ρ ∈ IsFree) (n : ℕ) : (ρ ⊗ᵣ^[n]) ∈ IsFree"
+        }
+      },
+      "headers_preserved_after_Set_membership_normalization": true,
+      "added_declarations": [
+        "relativeEntResource_real_subadditive"
+      ],
+      "options": [
+        "set_option backward.isDefEq.respectTransparency false"
+      ],
+      "sorry_tokens": 0,
+      "source_sha256": "f3024b13cd111721d2bcf6b0f196f508f0aad54c5c6ff272273469ad9d438d70"
+    },
+    "QuantumInfo/Finite/ResourceTheory/HypothesisTesting.lean": {
+      "original_header_count": 19,
+      "raw_changed_headers": {},
+      "headers_preserved_after_Set_membership_normalization": true,
+      "added_declarations": [],
+      "options": [
+        "set_option backward.isDefEq.respectTransparency false"
+      ],
+      "sorry_tokens": 0,
+      "source_sha256": "43544ba1b040eb01b0f65a1d3e0eaf644e42b93043828cf960785b4b1808219b"
+    }
+  },
+  "manual_review": "FreeState class premises and IsAsymptoticallyNongenerating body receive only equivalent Set membership syntax. RegularizedRelativeEntResource uses the same real-valued sequence and limit, with explicit coercion from generic NNReal subadditivity; added helper proves that coercion. No admissions, axioms, weakening, or new options."
+}

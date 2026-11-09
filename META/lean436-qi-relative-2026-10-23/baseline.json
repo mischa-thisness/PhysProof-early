@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-10-23T23:56:39.752994+00:00",
+  "repository": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo",
+  "checkpoint": "9ed88234ffee3f5e19d1146fdfe5645e0b8e3ce7",
+  "checkpoint_signature": "G: verified locally",
+  "branch": "codex/lean436-relative",
+  "physproof_base": "fb322cc2f86a5745e4ace403d9d28f1e49416bb3",
+  "scope": "QuantumInfo/Finite/Entropy/Relative.lean",
+  "source_sha256": "3ca8a819a75157b02dea057133a3fa9743325bae852d9081c54462c70bd36fa0",
+  "existing_admissions": [
+    "qRelativeEnt_joint_convexity",
+    "qMutualInfo_as_qRelativeEnt"
+  ],
+  "options": [
+    "set_option backward.isDefEq.respectTransparency false",
+    "set_option maxHeartbeats 800000 in",
+    "set_option maxHeartbeats 800000 in"
+  ],
+  "handoff": "Explicit /root and umbrella QI worker handoff; parent QI worker retains all other dependency source ownership. Shared registry helper task depends on lean436-quantuminfo-2026-10-23.",
+  "cache_copy": {
+    "from": "/home/mischa/.codex/worktrees/lean436-quantuminfo/PhysProof/.lake/packages/quantumInfo/.lake",
+    "method": "private cp --reflink=auto -a of build and packages; no shared writable symlinks"
+  },
+  "initial_build": {
+    "cwd": "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/qi-relative",
+    "command": [
+      "bash",
+      "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/scripts/lake-build.sh",
+      "QuantumInfo.Finite.Entropy.Relative"
+    ],
+    "env": {
+      "PHYSPROOF_AGENT": "codex-trust-audit",
+      "PHYSPROOF_INVESTIGATION_ID": "lean436-qi-relative-2026-10-23",
+      "LAKE_NO_EMIT": "1",
+      "LAKE_QUIET": "1",
+      "LEAN_NUM_THREADS": "2",
+      "LAKE_BUILD_LOG": "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/META/lean436-qi-relative-2026-10-23/build01-relative.log"
+    },
+    "exit": 1,
+    "failed_prerequisite": "QuantumInfo.Finite.CPTPMap.MatrixMap:61:92",
+    "relative_elaborated": false
+  }
+}

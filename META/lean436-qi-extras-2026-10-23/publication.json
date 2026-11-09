@@ -1,0 +1,29 @@
+{
+  "commit": "191725b7fe179a1f75c9524912cff02ca951de10",
+  "signature": "G",
+  "repository": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo",
+  "branch": "codex/lean436-qi-extras",
+  "public_readback": "191725b7fe179a1f75c9524912cff02ca951de10\trefs/heads/codex/lean436-qi-extras",
+  "base": "e8d7ddfc3e673b7d538f46b2b0af9f35fdf63900",
+  "time": "2026-10-24T00:22:22.073728+00:00",
+  "lean": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean",
+  "lean_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "toolchain": "leanprover/lean4:v4.36.0-rc1",
+  "mathlib_head": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "cwd": "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/qi-relative",
+  "command": [
+    "bash",
+    "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/scripts/lake-build.sh",
+    "QuantumInfo.Finite.ResourceTheory.FreeState",
+    "QuantumInfo.Finite.ResourceTheory.HypothesisTesting"
+  ],
+  "env": {
+    "PHYSPROOF_AGENT": "codex-trust-audit",
+    "PHYSPROOF_INVESTIGATION_ID": "lean436-qi-extras-2026-10-23",
+    "LAKE_NO_EMIT": "1",
+    "LAKE_QUIET": "1",
+    "LEAN_NUM_THREADS": "2"
+  },
+  "normal_hooks": "gitleaks passed; signed commit; no bypass",
+  "clean_dependency_worktree": true
+}

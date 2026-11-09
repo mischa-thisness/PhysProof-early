@@ -1,0 +1,21 @@
+{
+  "cwd": "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/.lake/qi-relative",
+  "toolchain": "leanprover/lean4:v4.36.0-rc1",
+  "lean_binary": "/home/mischa/.elan/toolchains/leanprover--lean4---v4.36.0-rc1/bin/lean",
+  "lean_binary_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+  "mathlib_head": "625d8914199bc567cca9b91f90e8e5afafa5ae51",
+  "dependency_base": "2b9906ee0242a1bb9d83829c81b7b9cd7de8a39a",
+  "source_scope": "QuantumInfo/Finite/Entropy/Relative.lean",
+  "build_command": [
+    "bash",
+    "/home/mischa/.codex/worktrees/lean436-trust-audit/PhysProof/scripts/lake-build.sh",
+    "QuantumInfo.Finite.Entropy.Relative"
+  ],
+  "environment": {
+    "PHYSPROOF_AGENT": "codex-trust-audit",
+    "PHYSPROOF_INVESTIGATION_ID": "lean436-qi-relative-2026-10-23",
+    "LAKE_NO_EMIT": "1",
+    "LAKE_QUIET": "1",
+    "LEAN_NUM_THREADS": "2"
+  }
+}
