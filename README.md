@@ -460,8 +460,8 @@ A total of <!-- AUTO-STATE:session -->1060<!-- /AUTO-STATE:session --> sessions 
 
 **Additional workflow commands:**
 
-- **`make superend MSG="..."`** — comprehensive close-out: full integrity audit, difficulty recalibration from journal evidence, AI narrative regeneration, blueprint refresh, dashboard deploy + health check, final pass/fail checklist.
-- **`make supersession`** — comprehensive session start: full session + difficulty calibration + guard generation + dashboard regeneration (narratives, diagrams, metrics) + blueprint rebuild.
+- **`make superend MSG="..."`** — comprehensive close-out: full integrity audit, difficulty recalibration from journal evidence, AI narrative regeneration, dashboard deploy + health check, final pass/fail checklist.
+- **`make supersession`** — comprehensive session start: full session + difficulty calibration + guard generation + dashboard regeneration (narratives, diagrams, metrics).
 - **`make status`** — 2-second project overview: branch, build freshness, sorry counts, journal age, worktree count, dashboard sync age.
 - **`make quick MSG="..."`** — minimal cycle for small fixes: build + scan + commit + push (~30s).
 - **`make backfill`** — parse journal history and enrich `.sorry-db` with strategy descriptions, attempt counts, and outcome notes.
