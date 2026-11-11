@@ -2,8 +2,10 @@
 """Classify tracked root state without deleting or relocating research records."""
 from __future__ import annotations
 import argparse
+import fnmatch
 import hashlib
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -12,9 +14,13 @@ ROOT = Path(__file__).resolve().parent.parent
 # Historical logs, admissions and decision records are deliberately absent.
 LOCAL = {
     ".auto-emit-state.json", ".build-clean-stamp", ".daemon-registry.json",
-    ".emit-stats-done", ".last-build-emit", ".lean4checker-stamp",
+    ".emit-stats-done", ".last-build-emit", ".last-build-output", ".lean4checker-stamp",
     ".push-inverter.lock", ".sysmetrics.lock", ".file-confidence.prev-briefing.json",
     ".proof-kind-summary.prev.json", ".sorry-db.prev-briefing", ".trust-factors.prev.json",
+}
+# Curated root log files intentionally retained in git (see .gitignore).
+RESEARCH_STATE = {
+    ".session-loop-stops.log",
 }
 CONFIG = {".build.yml", ".gitignore", ".gitleaks.toml", ".gitleaksignore", ".env.example"}
 # These reports are derived, but their legacy paths are dashboard/lifecycle APIs.
@@ -61,7 +67,16 @@ def classify(path):
         return "configuration"
     if path in REPORTS:
         return "report"
+    if path in RESEARCH_STATE:
+        return "research-state"
     if path.startswith(".") and "/" not in path:
+        if (
+            path == ".last-build-output"
+            or fnmatch.fnmatchcase(path, ".build-*.log")
+            or re.match(r"^\.s[0-9]*-build.*\.log$", path)
+            or fnmatch.fnmatchcase(path, ".*.log")
+        ):
+            return "local"
         # Curated registries and mixed generated/authored databases are retained.
         # New unknown files never become disposable through a suffix heuristic.
         return "research-state"

@@ -733,6 +733,68 @@ class Ownership(unittest.TestCase):
             self.a.operation("submit", "one", row["token"], evidence=[receipt])
         self.assertTrue((self.a.directory / "registry.json").read_bytes() == before)
 
+    def test_cli_status_slimming_flags_and_released_history_omission(self):
+        closed = self.claim(task="closed-one", path="proof/Closed.lean")
+        self.a.operation("release", "closed-one", closed["token"])
+        active = self.claim(task="active-one", path="proof/Active.lean")
+        self.assertTrue(active["token"])
+
+        def by_task(payload):
+            return {row["task"]: row for row in payload["tasks"]}
+
+        # Python API preserves full history on released tasks.
+        py_map = by_task(self.a.status())
+        self.assertIn("history", py_map["closed-one"])
+        self.assertIn("history", py_map["active-one"])
+
+        # Default CLI status omits history on released tasks while keeping all task keys.
+        default_map = by_task(json.loads(self.cli("status").stdout))
+        self.assertEqual(set(default_map), {"closed-one", "active-one"})
+        self.assertNotIn("history", default_map["closed-one"])
+        self.assertIn("history", default_map["active-one"])
+
+        # --full restores history on closed tasks.
+        full_map = by_task(json.loads(self.cli("status", "--full").stdout))
+        self.assertIn("history", full_map["closed-one"])
+
+        # --active filters out closed (released/integrated) tasks.
+        active_map = by_task(json.loads(self.cli("status", "--active").stdout))
+        self.assertEqual(set(active_map), {"active-one"})
+
+        # --task selects a single task (with full history unless --compact).
+        single_map = by_task(json.loads(self.cli("status", "--task", "closed-one").stdout))
+        self.assertEqual(set(single_map), {"closed-one"})
+        self.assertIn("history", single_map["closed-one"])
+
+        # --compact stays under 5 KB and includes summary counts without history.
+        compact_raw = self.cli("status", "--compact").stdout
+        self.assertLess(len(compact_raw.encode("utf-8")), 5000)
+        compact_out = json.loads(compact_raw)
+        self.assertEqual(compact_out["summary"]["released"], 1)
+        self.assertEqual(compact_out["summary"]["active"], 1)
+        compact_map = by_task(compact_out)
+        self.assertEqual(set(compact_map), {"active-one"})
+        self.assertNotIn("history", compact_map["active-one"])
+
+    def test_cli_claim_refuses_seat_owner_on_primary_main_checkout(self):
+        head = self.run_git("rev-parse", "HEAD")
+        refused = self.cli(
+            "claim", "--task", "gemini-main-test-2026-11-11",
+            "--owner", "Gemini 4 Argon (Antigravity worker)",
+            "--base", head, "--scope", "proof/MainRefused.lean",
+        )
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("main", json.loads(refused.stdout)["error"])
+
+        allowed_env = dict(self.env, PHYSPROOF_ALLOW_MAIN_CLAIM="1")
+        allowed = self.cli(
+            "claim", "--task", "gemini-main-override-2026-11-11",
+            "--owner", "Gemini 4 Argon (Antigravity worker)",
+            "--base", head, "--scope", "proof/MainOverride.lean",
+            env=allowed_env,
+        )
+        self.assertEqual(allowed.returncode, 0, allowed.stdout + allowed.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

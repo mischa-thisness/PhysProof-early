@@ -385,6 +385,7 @@ if [ "$ACTION" != "budget" ]; then
         log_stop_reason "loop_lock_contended" "another session-loop.sh action holds the lock; exiting 0 cleanly"
         exit 0
     fi
+    export PHYSPROOF_LOOP_ACTIVE=1
 fi
 
 case "$ACTION" in
@@ -675,7 +676,13 @@ PROTOCOL
         # latest session SVG has overlaps or sub-floor fonts. Hand-fixing
         # the SVG before resume is the cost; over-the-shoulder review of
         # past sessions has been the actual cost.
-        SVG_GATE_LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+        # Avoid `ls -t JOURNAL/session-*.md | head -1` under `set -o pipefail`:
+        # once JOURNAL/ exceeds one pipe buffer, `head -1` closes stdin early,
+        # `ls` exits 141 (SIGPIPE), and the fallback silently breaks or skips
+        # the SVG layout/smoke gate.
+        SVG_GATE_LATEST_J=$(python3 -c 'import glob, os
+fs = glob.glob("JOURNAL/session-*.md")
+print(max(fs, key=lambda p: (os.path.getmtime(p), p)) if fs else "")' 2>/dev/null || echo "")
         if [ -n "$SVG_GATE_LATEST_J" ]; then
             SVG_GATE_LATEST_SVG="${SVG_GATE_LATEST_J%.md}.svg"
             # s613 audit: sessions 610-611 cycled with no paired SVG because
@@ -695,8 +702,9 @@ PROTOCOL
                 # two always-blocking even without --strict). The twin / sketch /
                 # contrast gates are opt-in via SVG_STRICT_FLAGS. Scoped to the
                 # single latest SVG, so prior sessions are grandfathered.
-                SVG_SMOKE_OUT=$(python3 scripts/smoke-session-svg.py --strict ${SVG_STRICT_FLAGS:-} "$SVG_GATE_LATEST_SVG" 2>&1)
-                if [ $? -ne 0 ]; then
+                SVG_SMOKE_RC=0
+                SVG_SMOKE_OUT=$(python3 scripts/smoke-session-svg.py --strict ${SVG_STRICT_FLAGS:-} "$SVG_GATE_LATEST_SVG" 2>&1) || SVG_SMOKE_RC=$?
+                if [ "$SVG_SMOKE_RC" -ne 0 ]; then
                     if grep -q 'UNSAFE-ANIMATION' <<< "$SVG_SMOKE_OUT"; then
                         SVG_STOP_REASON="svg_unsafe_anim"
                         SVG_STOP_MSG="unsafe/non-declarative animation (renders broken)"

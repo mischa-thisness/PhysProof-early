@@ -38,6 +38,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _atomic_json import write_json  # noqa: E402
+from _lean_comments import strip_comments_and_strings  # noqa: E402
 from _lean_decl_re import DECL_PREFIX, decl_re  # noqa: E402
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -76,47 +78,69 @@ def extract_theorems(filepath):
     except (OSError, UnicodeDecodeError):
         return []
 
+def _find_top_level_assign(text: str) -> int:
+    """Return index of first top-level `:=` outside `()`, `{}`, `[]`, `⟨⟩`, or -1."""
+    depth = 0
+    i = 0
+    n = len(text)
+    while i < n:
+        c = text[i]
+        if c in "({[\u27e8":
+            depth += 1
+        elif c in ")}]\u27e9":
+            depth = max(0, depth - 1)
+        elif depth == 0 and c == ":" and i + 1 < n and text[i + 1] == "=":
+            return i
+        i += 1
+    return -1
+
+
+def _unclosed_bracket_depth(text: str) -> int:
+    depth = 0
+    for c in text:
+        if c in "({[\u27e8":
+            depth += 1
+        elif c in ")}]\u27e9":
+            depth = max(0, depth - 1)
+    return depth
+
+
+_STOP_DECL_RE = re.compile(
+    r"^[ \t]*"
+    + DECL_PREFIX
+    + r"(theorem|def|noncomputable|instance|lemma|class|structure|"
+    r"axiom\b|abbrev\b|opaque\b|inductive\b|example\b|"
+    r"namespace|section|end\b|#check|#print|#eval|#guard|"
+    r"assert_no_sorry|assert_not_vacuous|open\s(?![^\n]*\bin\b)|/-!)"
+)
+
+_HYP_IDENT_RE = re.compile(
+    r"^[A-Za-z_\u0391-\u03C9\u1f00-\u1fff]"
+    r"[A-Za-z0-9_'\u00b7\u2070-\u209f\u0391-\u03C9\u1f00-\u1fff!?]*$"
+)
+
+
+def extract_theorems(filepath):
+    """Extract theorem declarations from a Lean file.
+
+    Returns list of dicts with keys:
+      name, line, hypotheses, conclusion_text, proof_body, signature_text
+    """
+    try:
+        with open(filepath, "r", encoding="utf-8") as fh:
+            content = fh.read()
+    except (OSError, UnicodeDecodeError):
+        return []
+
+    clean_content = strip_comments_and_strings(content)
     lines = content.split("\n")
+    clean_lines = clean_content.split("\n")
     theorems = []
 
-    # Track block comment nesting to skip `theorem` inside /- ... -/
-    comment_depth = 0
-
     i = 0
-    while i < len(lines):
-        line = lines[i]
-
-        # Update block comment depth (handles nested /- /- ... -/ -/)
-        j_scan = 0
-        while j_scan < len(line) - 1:
-            if line[j_scan:j_scan+2] == "/-":
-                comment_depth += 1
-                j_scan += 2
-            elif line[j_scan:j_scan+2] == "-/":
-                comment_depth = max(0, comment_depth - 1)
-                j_scan += 2
-            else:
-                j_scan += 1
-
-        # Skip lines inside block comments
-        if comment_depth > 0:
-            i += 1
-            continue
-
-        # Skip line comments
-        stripped_for_comment = line.lstrip()
-        if stripped_for_comment.startswith("--"):
-            i += 1
-            continue
-
-        # Match theorem declaration start. Allow dots in the name so that
-        # namespaced/dotted decls (e.g. `MyClass.exists_pos_gap`) are reported
-        # under their full identifier; otherwise the truncated prefix fails to
-        # match `decl_name` in `.sorry-db` and inflates the silent count.
-        # Canonical regex from _lean_decl_re: also covers `lemma`, `private`/
-        # other modifiers, and same-line @[…] attributes — the old in-file
-        # copy skipped every lemma and private theorem.
-        m = THEOREM_DECL_RE.match(line)
+    while i < len(clean_lines):
+        cline = clean_lines[i]
+        m = THEOREM_DECL_RE.match(cline)
         if not m:
             i += 1
             continue
@@ -157,80 +181,71 @@ def extract_theorems(filepath):
             break
         preceding_doc = "\n".join(reversed(preceding_doc_lines))
 
-        # Accumulate the full declaration up to and including `:=`
-        decl_lines = [line]
+        # Accumulate declaration lines until top-level `:=` (ignoring `:=`
+        # inside `(x : Nat := 0)` default-value binders and comments/strings).
+        clean_decl_lines = [cline]
+        raw_decl_lines = [lines[i]]
         j = i + 1
-        found_assign = ":=" in re.sub(r"--.*$", "", line)
-        while j < len(lines) and not found_assign:
-            decl_lines.append(lines[j])
-            if ":=" in re.sub(r"--.*$", "", lines[j]):
-                found_assign = True
+        assign_idx = _find_top_level_assign(cline)
+        while j < len(clean_lines) and j < i + 250 and assign_idx < 0:
+            if _STOP_DECL_RE.match(clean_lines[j]) or _STOP_DECL_RE.match(lines[j]):
+                break
+            clean_decl_lines.append(clean_lines[j])
+            raw_decl_lines.append(lines[j])
+            assign_idx = _find_top_level_assign("\n".join(clean_decl_lines))
             j += 1
 
-        if not found_assign:
+        if assign_idx < 0:
             i = j
             continue
 
-        # Split declaration at `:=` to get signature vs proof
-        decl_text = "\n".join(decl_lines)
-        assign_idx = decl_text.rfind(":=")
-        signature_text = decl_text[:assign_idx]
-        proof_start_text = decl_text[assign_idx + 2:].strip()
+        clean_decl_text = "\n".join(clean_decl_lines)
+        raw_decl_text = "\n".join(raw_decl_lines)
+        clean_signature_text = clean_decl_text[:assign_idx]
+        raw_signature_text = raw_decl_text[:assign_idx]
+        proof_start_clean = clean_decl_text[assign_idx + 2:].strip()
+        proof_start_raw = raw_decl_text[assign_idx + 2:].strip()
 
-        # Collect proof body lines
-        proof_lines = []
-        if proof_start_text:
-            proof_lines.append(proof_start_text)
+        # Collect proof body lines (both clean and raw-with-comments)
+        clean_proof_lines = [proof_start_clean] if proof_start_clean else []
+        raw_proof_lines = [proof_start_raw] if proof_start_raw else []
 
         k = j
-        while k < len(lines):
-            pline = lines[k]
-            pstripped = pline.strip()
+        while k < len(clean_lines):
+            cpline = clean_lines[k]
+            rpline = lines[k]
+            cpstripped = cpline.strip()
+            rpstripped = rpline.strip()
 
-            # Stop at top-level declarations (DECL_PREFIX tolerates @[…]
-            # attributes and private/protected/… modifiers, so a following
-            # `private theorem` ends this proof body instead of bleeding in)
-            if re.match(
-                DECL_PREFIX +
-                r'(theorem|def|noncomputable|instance|lemma|class|structure|'
-                r'axiom\b|abbrev\b|opaque\b|inductive\b|'
-                r'namespace|section|end\s|#check|#print|#eval|'
-                r'assert_no_sorry|open\s(?![^\n]*\bin\b)|/-!)',
-                pstripped,
-            ):
+            # Stop at top-level declarations (raw `/-!` check + clean decl check)
+            if _STOP_DECL_RE.match(cpline) or rpstripped.startswith("/-!"):
                 break
 
-            # Stop at blank line for term-mode proofs
-            if pstripped == "" and proof_lines:
-                first_proof = proof_lines[0].strip() if proof_lines else ""
-                if not first_proof.startswith("by"):
+            # Stop at blank line for term-mode proofs ONLY when brackets are closed
+            if rpstripped == "" and clean_proof_lines:
+                joined_so_far = "\n".join(clean_proof_lines).strip()
+                if not joined_so_far.startswith("by") and _unclosed_bracket_depth(joined_so_far) == 0:
                     break
-                # For `by` blocks allow one blank line but stop at double
-                if k + 1 < len(lines) and lines[k + 1].strip() == "":
-                    break
+                if joined_so_far.startswith("by"):
+                    if k + 1 < len(lines) and lines[k + 1].strip() == "":
+                        break
 
-            if pstripped:
-                proof_lines.append(pstripped)
-            elif proof_lines:
-                proof_lines.append("")
+            if cpstripped:
+                clean_proof_lines.append(cpstripped)
+            elif clean_proof_lines:
+                clean_proof_lines.append("")
+            if rpstripped:
+                raw_proof_lines.append(rpstripped)
+            elif raw_proof_lines:
+                raw_proof_lines.append("")
 
             k += 1
 
-        proof_body_full = "\n".join(proof_lines).strip()
-
-        # Strip trailing comments for classification (need the clean term)
-        clean_proof_lines = []
-        for pl in proof_body_full.split("\n"):
-            ps = pl.strip()
-            if ps.startswith("--") and not clean_proof_lines:
-                continue
-            if ps.startswith("--") and clean_proof_lines:
-                break
-            clean_proof_lines.append(ps)
         proof_body_clean = "\n".join(clean_proof_lines).strip()
+        proof_body_full = "\n".join(raw_proof_lines).strip()
 
-        hyp_names = extract_hypothesis_names(signature_text, thm_name)
-        conclusion = extract_conclusion(signature_text)
+        hyp_names = extract_hypothesis_names(clean_signature_text, thm_name)
+        conclusion = extract_conclusion(clean_signature_text)
 
         theorems.append({
             "name": thm_name,
@@ -240,7 +255,7 @@ def extract_theorems(filepath):
             "conclusion_text": conclusion,
             "proof_body": proof_body_clean,
             "proof_body_with_comments": proof_body_full,
-            "signature_text": signature_text.strip(),
+            "signature_text": raw_signature_text.strip(),
             "preceding_doc": preceding_doc,
         })
 
@@ -250,7 +265,7 @@ def extract_theorems(filepath):
 
 
 def extract_hypothesis_names(signature, thm_name):
-    """Extract hypothesis parameter names from a theorem signature."""
+    """Extract hypothesis parameter names from a comment-stripped theorem signature."""
     names = []
     sig = signature
     m = re.search(
@@ -259,12 +274,71 @@ def extract_hypothesis_names(signature, thm_name):
     if m:
         sig = sig[m.end():]
 
-    for m in re.finditer(r'[(\[{]\s*([\w_]+(?:\s+[\w_]+)*)\s*:', sig):
-        name_str = m.group(1).strip()
-        for n in name_str.split():
-            n = n.strip()
-            if n and n not in ("theorem", "protected", "def", "lemma"):
-                names.append(n)
+    # Strip conclusion (everything from the last top-level `:` onward)
+    depth = 0
+    last_colon = -1
+    idx = 0
+    while idx < len(sig):
+        ch = sig[idx]
+        if ch in "({[\u27e8":
+            depth += 1
+        elif ch in ")}]\u27e9":
+            depth = max(0, depth - 1)
+        elif ch == ":" and depth == 0:
+            if idx + 1 < len(sig) and sig[idx + 1] in ":=":
+                idx += 2
+                continue
+            last_colon = idx
+        idx += 1
+    if last_colon >= 0:
+        sig = sig[:last_colon]
+
+    # Walk top-level binder groups `(...)`, `{...}`, `[...]` so nested types
+    # and default values `(x : Nat := 0)` never pollute binder name extraction.
+    bdepth = 0
+    buf = []
+    for ch in sig:
+        if ch in "({[":
+            if bdepth == 0:
+                buf = []
+            else:
+                buf.append(ch)
+            bdepth += 1
+        elif ch in ")}]":
+            bdepth = max(0, bdepth - 1)
+            if bdepth == 0:
+                inner = "".join(buf).strip()
+                # Find first top-level `:` (not `:=` or `::`) inside binder
+                inner_depth = 0
+                colon_pos = -1
+                bi = 0
+                while bi < len(inner):
+                    bc = inner[bi]
+                    if bc in "({[\u27e8":
+                        inner_depth += 1
+                    elif bc in ")}]\u27e9":
+                        inner_depth = max(0, inner_depth - 1)
+                    elif bc == ":" and inner_depth == 0:
+                        if bi + 1 < len(inner) and inner[bi + 1] in ":=":
+                            break
+                        colon_pos = bi
+                        break
+                    bi += 1
+                if colon_pos >= 0:
+                    name_part = inner[:colon_pos].strip()
+                    for tok in name_part.split():
+                        tok = tok.strip()
+                        if (
+                            tok
+                            and not tok.startswith("_")
+                            and tok not in ("theorem", "protected", "def", "lemma", "noncomputable")
+                            and _HYP_IDENT_RE.match(tok)
+                        ):
+                            names.append(tok)
+            else:
+                buf.append(ch)
+        elif bdepth > 0:
+            buf.append(ch)
 
     return names
 
@@ -359,17 +433,17 @@ def check_anonymous_constructor(proof, hyp_names):
     """Check if proof is an anonymous constructor using hypothesis names.
 
     Pattern: <name1, name2, name3, ...>
-    Possibly nested: <name1, inst1, inst2, name2, <D, hD, hgap>>
+    Possibly multi-line or nested: <name1,\n  name2,\n  <D, hD, hgap>>
 
     Requires >= 50% of elements to be hypothesis names AND >= 2 such refs.
     """
-    first_line = proof.split("\n")[0].strip()
+    collapsed = re.sub(r"\s+", " ", proof).strip()
 
     # Must start with angle bracket (Unicode or ASCII)
-    if not (first_line.startswith("\u27e8") or first_line.startswith("<")):
+    if not (collapsed.startswith("\u27e8") or collapsed.startswith("<")):
         return None
 
-    ctor_content = extract_angle_bracket_content(first_line)
+    ctor_content = extract_angle_bracket_content(collapsed)
     if not ctor_content:
         return None
 
@@ -443,13 +517,13 @@ def check_termmode_forwarding(proof, hyp_names, conclusion):
     if not re.search(r'\u2203|\bexists\b|\bExists\b', conclusion):
         return None
 
-    # Proof must be single-line, term-mode (no `by`)
-    if "\n" in proof or proof.startswith("by"):
+    # Proof must be term-mode (no `by`)
+    if proof.lstrip().startswith("by"):
         return None
 
-    # Remove comments
-    proof_clean = re.sub(r'--.*$', '', proof).strip()
-    if not proof_clean or len(proof_clean) > 200:
+    # Collapse whitespace across lines (comments already stripped)
+    proof_clean = re.sub(r'\s+', ' ', re.sub(r'--.*$', '', proof, flags=re.MULTILINE)).strip()
+    if not proof_clean or len(proof_clean) > 200 or ";" in proof_clean:
         return None
 
     # Split into tokens
@@ -609,6 +683,43 @@ def load_allowlist():
 # Main
 # ============================================================
 
+def run_self_test() -> int:
+    """Run isolated regression self-tests in a temporary directory."""
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as td:
+        sample = os.path.join(td, "Sample.lean")
+        with open(sample, "w", encoding="utf-8") as fh:
+            fh.write(
+                """
+-- 1. Multi-line anonymous constructor + default binder + block comment in header + primed/subscripted hyps
+theorem multiline_cond
+    (cfg : Nat := 0)
+    /- block comment with := and (fake : A) inside header -/
+    (a : Nat) (h' : a = a) (h₁ : a = a) :
+    ∃ x, x = x ∧ x = x :=
+  ⟨a,
+   h',
+   h₁⟩
+
+-- 2. Genuine proof (must NOT be flagged)
+theorem genuine_thm (a : Nat) (h' : a = 0) : a + 0 = 0 := by
+  omega
+"""
+            )
+        thms = extract_theorems(sample)
+        by_name = {t["name"]: classify_theorem(t) for t in thms}
+        assert by_name.get("multiline_cond", (None, None))[0] == "CONDITIONAL-FORM", (
+            f"expected CONDITIONAL-FORM for multiline_cond, got {by_name.get('multiline_cond')}"
+        )
+        assert by_name.get("genuine_thm", (None, None))[0] is None, (
+            f"unexpected flag on genuine_thm: {by_name.get('genuine_thm')}"
+        )
+
+    print("detect-conditional-form.py --self-test: OK")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Detect conditional-form tautologies in PhysProof"
@@ -617,6 +728,8 @@ def main():
                         help="JSON output only (no stderr)")
     parser.add_argument("--summary", action="store_true",
                         help="Summary counts only")
+    parser.add_argument("--self-test", action="store_true",
+                        help="Run built-in regression self-tests and exit")
     parser.add_argument("--gate", action="store_true",
                         help="Exit 1 when UNDISCLOSED done-counted "
                              "conditional-form/tautological theorems exist — "
@@ -629,6 +742,9 @@ def main():
                              "production report file; use for adversarial "
                              "self-test against tests/honesty-fraud-corpus/)")
     args = parser.parse_args()
+
+    if args.self_test:
+        return run_self_test()
 
     scan_root = args.root if args.root else LEAN_DIR
     skip_report_write = args.root is not None
@@ -704,8 +820,7 @@ def main():
     }
 
     if not skip_report_write:
-        with open(REPORT_PATH, "w") as fh:
-            json.dump(report, fh, indent=2)
+        write_json(REPORT_PATH, report, indent=2)
 
     # Gate mode: nonzero exit on done-counted findings; fail CLOSED when the
     # scan saw nothing (a missing/unreadable tree must not pass a gate).

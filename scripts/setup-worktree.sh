@@ -6,9 +6,28 @@
 # re-downloading or re-compiling Mathlib.
 #
 # Usage (from worktree root):
-#   bash scripts/setup-worktree.sh
+#   bash scripts/setup-worktree.sh [--no-lake]
 
 set -euo pipefail
+
+COPY_LAKE=true
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --no-lake)
+            COPY_LAKE=false
+            shift
+            ;;
+        -h|--help)
+            echo "Usage: bash scripts/setup-worktree.sh [--no-lake]"
+            exit 0
+            ;;
+        *)
+            echo "ERROR: unknown setup-worktree.sh option: $1" >&2
+            echo "Usage: bash scripts/setup-worktree.sh [--no-lake]" >&2
+            exit 2
+            ;;
+    esac
+done
 
 # A worker needs its own writable build state. This includes dangling links:
 # they must not turn into a copy destination outside the worker's checkout.
@@ -32,8 +51,24 @@ echo "Setting up worktree for parallel proof work..."
 echo "  Main repo: $MAIN_ROOT"
 echo "  Worktree:  $(pwd)"
 
-# Copy .lake using btrfs reflink (near-instant, copy-on-write)
-if [ -d "$MAIN_ROOT/.lake" ] && [ ! -d .lake ]; then
+# Verify git hooks path resolves to .githooks so pre-commit and pre-push gates run
+HOOKS_CFG=$(git config --get core.hooksPath 2>/dev/null || true)
+EXPECTED_HOOKS=$(realpath .githooks 2>/dev/null || echo "")
+MAIN_HOOKS=$(realpath "$MAIN_ROOT/.githooks" 2>/dev/null || echo "")
+RESOLVED_HOOKS=""
+if [ -n "$HOOKS_CFG" ]; then
+    RESOLVED_HOOKS=$(realpath "$HOOKS_CFG" 2>/dev/null || echo "$HOOKS_CFG")
+fi
+if [ "$HOOKS_CFG" != ".githooks" ] && [ -z "$RESOLVED_HOOKS" -o \( "$RESOLVED_HOOKS" != "$EXPECTED_HOOKS" -a "$RESOLVED_HOOKS" != "$MAIN_HOOKS" \) ]; then
+    echo "  ⚠ git core.hooksPath is '${HOOKS_CFG:-<unset>}' (expected .githooks); configuring core.hooksPath=.githooks" >&2
+    git config core.hooksPath .githooks
+fi
+echo "  ✅ git hooks active ($(git config --get core.hooksPath))"
+
+# Copy .lake using btrfs reflink (near-instant, copy-on-write) unless --no-lake
+if ! $COPY_LAKE; then
+    echo "  ⏭ Skipping .lake copy (--no-lake)"
+elif [ -d "$MAIN_ROOT/.lake" ] && [ ! -d .lake ]; then
     if [ "$(uname -s)" = "Darwin" ]; then
         # macOS: BSD cp has no --reflink; -c uses clonefile(2) (APFS CoW,
         # near-instant, falls back to a real copy across volumes). s902.
