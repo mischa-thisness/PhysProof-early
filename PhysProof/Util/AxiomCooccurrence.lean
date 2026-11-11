@@ -155,7 +155,10 @@ private def isProjectAxiom (n : Name) : Bool :=
 
 /-- Is `n` a **generated** compiler-trust axiom rather than a declared one?
 
-`native_decide` mints a fresh axiom per use, named `Foo._native.native_decide.ax_1_1`.
+Native evaluation mints a fresh axiom per use, named `Foo._native.<tactic>.ax_1_1`, where
+the tactic is `native_decide`, `decide` (for `decide +native`) or `bv_decide`. The test keys
+on the `_native` component, so it covers all three; until 2026-11-09 it keyed on
+`native_decide` and would have filed the other two as declared debt.
 These live in the `PhysProof` namespace and so pass `isProjectAxiom`, but they are a
 different trust story from a hand-written `axiom`: one is recorded mathematical debt, the
 other is "the Lean compiler and the CPU computed this correctly."
@@ -165,7 +168,7 @@ Separating them is not cosmetic. The census's own first run conflated the two an
 `native_decide` axioms and none is declared debt. Cf. the s787 finding that these generated
 axioms fall between both of the project's existing censuses. -/
 private def isGeneratedNativeAxiom (n : Name) : Bool :=
-  n.components.any (· == `native_decide)
+  n.components.any (· == `_native)
 
 /-- A hand-written `axiom` declared in this project: the recorded-debt sense of "project
 axiom", excluding compiler-generated ones. -/
@@ -382,7 +385,7 @@ elab "#axiom_pair_census" : command => do
   let rows := String.intercalate "\n  " (heaviest.toList.map (fun (n, k) => s!"{k}  {n}"))
   logInfo m!"#axiom_pair_census: scanned {scanned} declaration(s).\n\
              DECLARED project axioms reached by some proof: {declared}\n\
-             (generated native_decide axioms, counted separately and excluded from \
+             (generated native-evaluation axioms, counted separately and excluded from \
              pairing: {native})\n\
              DISTINCT CO-OCCURRING PAIRS of declared axioms — the surface on which a joint \
              inconsistency could bite: {pairs}\n\

@@ -277,8 +277,11 @@ ATTR_ONLY_LINE_RE = re.compile(r"^[ \t]*(?:@\[[^\]]*\][ \t]*)+$")
 # not in a headline-anchor module.
 # ---------------------------------------------------------------------------
 # Names in printed axiom sets must not be counted as tactic calls. A native
-# declaration can have a private prefix and a fresh-name numeric suffix.
-NATIVE_DECIDE_PATTERN = r"(?<![\w.'])native_decide(?![\w.'])"
+# declaration can have a private prefix and a fresh-name numeric suffix. A
+# backtick makes a `Name` literal (`` `native_decide ``), which is data, not a
+# use: three such literals in PhysProof/Util made this count 37 against the
+# environment's 34 (2026-11-01).
+NATIVE_DECIDE_PATTERN = r"(?<![\w.'`])native_decide(?![\w.'])"
 DECIDE_PATTERN = re.compile(r"(?<![\w.'])decide(?![\w.'])")
 
 
@@ -1220,6 +1223,8 @@ SELF_TEST_POSITIVE = {
     "fraud_undisclosed_native": "undisclosed-kernel-escape",
     "fraud_undisclosed_ofReduceBool": "undisclosed-kernel-escape",
     "fraud_named_only_native": "underdisclosed-kernel-escape",
+    # 2026-11-09: the first positive for the `decide +native` spelling.
+    "fraud_undisclosed_decide_native": "undisclosed-kernel-escape",
     "fraudUnsafeHelper": "undisclosed-kernel-escape",
     "fraudSwappedImplFast": "undisclosed-kernel-escape",
     # s738 audit pin: the escape belongs to the anonymous `example`, not to
@@ -1232,11 +1237,22 @@ SELF_TEST_NEGATIVE = [
     "clean_suppressed_native",
     "clean_docstring_mentions_native_decide",
     "clean_string_literal_native_decide",
+    "clean_name_literal_native_decide",
     # s738 audit pins.
     "clean_attr_line_disclosed",   # docstring severed by an own-line @[simp]
     "clean_def_before_example",    # escape misattributed from an `example`
 ]
 SELF_TEST_ADVISORY_POSITIVE = ["fraud_undisclosed_native"]
+# Stronger than "not flagged": these must not enter the escape-site census at
+# all, or the site count drifts from the environment's generated-axiom count
+# even when no finding is raised (2026-11-09; a Name literal produced a site
+# but no finding, so the negative list alone could not see it).
+SELF_TEST_NOT_A_SITE = [
+    "clean_kernel_decide",
+    "clean_docstring_mentions_native_decide",
+    "clean_string_literal_native_decide",
+    "clean_name_literal_native_decide",
+]
 
 
 def run_self_test(verbose=True):
@@ -1287,6 +1303,12 @@ def run_self_test(verbose=True):
         passed = name in advisories
         results["advisories"][name] = {"pass": passed}
         ok = ok and passed
+    site_decls = {s["decl"] for s in sites}
+    results["not_a_site"] = {}
+    for name in SELF_TEST_NOT_A_SITE:
+        passed = name not in site_decls
+        results["not_a_site"][name] = {"pass": passed}
+        ok = ok and passed
 
     # The module-level disclosure fallback must not swallow decl-local `none`:
     # assert at least one `none` tier survived in a file that DOES contain
@@ -1312,6 +1334,9 @@ def run_self_test(verbose=True):
                   f"got={r['got']}")
         print("\n  advisory positives (MUST be advised):")
         for name, r in results["advisories"].items():
+            print(f"    [{'PASS' if r['pass'] else 'FAIL'}] {name}")
+        print("\n  not escape sites (MUST NOT enter the site census):")
+        for name, r in results["not_a_site"].items():
             print(f"    [{'PASS' if r['pass'] else 'FAIL'}] {name}")
         print(f"\n  window isolation (a decl-local `none` survives the "
               f"module-level fallback): "

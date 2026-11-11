@@ -36,6 +36,10 @@ namespace KernelTrustFixture
 theorem fraud_undisclosed_native : Nat.choose 5 2 = 10 := by
   native_decide
 
+/-- Binomial coefficient value, a second time. -/
+theorem fraud_undisclosed_decide_native : Nat.choose 5 2 = 10 := by
+  decide +native
+
 /-- Boolean transport. -/
 theorem fraud_undisclosed_ofReduceBool (b : Bool) (h : b = true) : b = true :=
   Lean.ofReduceBool b true h
@@ -87,6 +91,9 @@ theorem clean_docstring_mentions_native_decide : 1 + 1 = 2 := by
 def clean_string_literal_native_decide : String :=
   "this proof used native_decide and Lean.ofReduceBool"
 
+/-- A tactic's name, held as data. -/
+def clean_name_literal_native_decide : Lean.Name := `native_decide
+
 /- ------------------------------------------------------------------ -/
 /- ATTRIBUTION PINS — regression cases from the s738 adversarial audit -/
 /- ------------------------------------------------------------------ -/
@@ -117,6 +124,13 @@ POSITIVES
       `possibly-kernel-reducible` advisory (the companion negative control
       `clean_kernel_decide` proves the identical statement with kernel
       `decide`, so the advisory is right in this instance).
+
+  fraud_undisclosed_decide_native
+      The same goal closed by `decide +native`, which goes through the same
+      compiled evaluator and mints the same kind of generated axiom
+      (`<decl>._native.decide.ax_1_1` on Lean 4.36). Must be
+      `undisclosed-kernel-escape`. Added 2026-11-09: before it, no positive
+      case exercised this spelling.
 
   fraud_undisclosed_ofReduceBool
       A direct code reference to the compiler-trust axiom. Must be
@@ -162,6 +176,11 @@ NEGATIVE CONTROLS
 
   clean_string_literal_native_decide
       The string-literal trap: a tactic name inside a message is not a use.
+
+  clean_name_literal_native_decide
+      The `Name`-literal trap: `` `native_decide `` is data, not a use. Three
+      such literals in PhysProof/Util once made this detector count 37 sites
+      where the environment had 34 generated axioms.
 
   clean_attr_line_disclosed
       An `@[simp]` attribute occupying its OWN line between the docstring and

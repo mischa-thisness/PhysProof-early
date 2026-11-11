@@ -63,7 +63,10 @@ discharged by `native_decide` (the COMPILED evaluator, which adds one generated
 axiom per use). That history is left exactly as written, because it is true
 history and rewriting it would be the same defect this pass exists to fix.
 
-Current state: All 12 sites in this file keep `native_decide`. Kernel reduction
+Current state (2026-11-09): 7 sites in this file keep `native_decide`. Session 904
+converted four of the twelve described below to kernel `decide`, and on 2026-11-09
+`phase6_output_verified` moved to `decide +kernel` (about 40 ms). The measurement
+that follows is s787's and was taken over all twelve. Kernel reduction
 WAS attempted in s787 and measured as impractical HERE specifically: the module
 ran past 34 minutes without completing, against this file's own recorded
 2,023,680-case check and its ~25-minute `native_decide` pass. This is the
@@ -962,12 +965,17 @@ def phase6_output_check : Bool :=
 
     Construction-tautology disclosure: the statement's only symbol is the
     Bool check defined immediately above, so this is a kernel-checked
-    computation over our own artifact — `native_decide` runs the exhaustive
-    clean-vs-dirty-background BF-interpreter enumeration that the definition
-    encodes. The content is that finite run, not a stipulation and not a
-    general theorem; the general extraction happens in the lemmas below. -/
+    computation over our own artifact — `decide +kernel` has the kernel run
+    the exhaustive clean-vs-dirty-background BF-interpreter enumeration that
+    the definition encodes. The content is that finite run, not a stipulation
+    and not a general theorem; the general extraction happens in the lemmas
+    below.
+
+    Trust base, 2026-11-09: this was `native_decide`, so until then the
+    sentence above called a compiled run kernel-checked. The kernel closes
+    it in about 40 ms (measured 2026-10-31) with the standard axioms only. -/
 theorem phase6_output_verified : phase6_output_check = true := by
-  native_decide
+  decide +kernel
 
 /-- End-to-end check: for all 256 byte0, running the full program on
 a DIFFERENT nonzero tail (last byte = 1) gives the same output as

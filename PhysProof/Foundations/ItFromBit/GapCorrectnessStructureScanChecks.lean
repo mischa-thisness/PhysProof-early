@@ -5,7 +5,7 @@ phase: 0
 difficulty: hard
 blocks: gap_corr_structure
 blockedBy: gap_corr_structure_native
-desc: 25 native_decide checks on the Brainfuck scan-body (cell10, full state, tape, wide tape across (c8, c9) cases) plus extraction theorems and loop infrastructure.
+desc: Exhaustive checks on the Brainfuck scan-body (cell10, full state, tape, wide tape across (c8, c9) cases), 18 of them still by native_decide, plus extraction theorems and loop infrastructure.
 relevance: Final compile-cost shard. Exhaustively verifies the scan-body's effect on all tape cells over all (c8, c9) configurations, then packages the verification as reusable extraction theorems.
 ref: GapDetector.lean lines 484-504
 integrity: 100
@@ -64,7 +64,10 @@ discharged by `native_decide` (the COMPILED evaluator, which adds one generated
 axiom per use). That history is left exactly as written, because it is true
 history and rewriting it would be the same defect this pass exists to fix.
 
-Current state: All 23 sites in this file keep `native_decide`. Kernel reduction
+Current state (2026-11-09): 18 sites in this file keep `native_decide`. Session 904
+converted four of the twenty-three described below to kernel `decide`, and on
+2026-11-09 `phase6_on_scanResult_verified` moved to `decide +kernel` (about 15 ms).
+The measurement that follows is s787's and was taken over all twenty-three. Kernel reduction
 WAS attempted in s787 and measured as impractical HERE specifically: the module
 ran past 37 minutes without completing, against this file's own recorded
 ~16-minute `native_decide` pass. Retained deliberately, with that measurement,
@@ -999,13 +1002,17 @@ def phase6_on_scanResult_check : Bool :=
 
     Construction-tautology disclosure: the statement's only symbol is the
     Bool check defined immediately above, so this is a kernel-checked
-    computation over our own artifact — `native_decide` runs the four-case
-    BF-interpreter enumeration that the definition encodes. The content is
-    that exhaustive run (not a stipulation, and not a general theorem); the
-    general statement is extracted from it in `phase6_output_on_scanResult`
-    below. -/
+    computation over our own artifact — `decide +kernel` has the kernel run
+    the four-case BF-interpreter enumeration that the definition encodes. The
+    content is that exhaustive run (not a stipulation, and not a general
+    theorem); the general statement is extracted from it in
+    `phase6_output_on_scanResult` below.
+
+    Trust base, 2026-11-09: this was `native_decide`, so until then the
+    sentence above called a compiled run kernel-checked. The kernel closes
+    it in about 15 ms (measured 2026-10-31) with the standard axioms only. -/
 theorem phase6_on_scanResult_verified : phase6_on_scanResult_check = true := by
-  native_decide
+  decide +kernel
 
 /-- Extract: running phase6 on mkBitmapScanState c8 c9 1 0 [] produces
 outputBuf = [if c8 != 0 && c9 != 0 then 1 else 0]. -/

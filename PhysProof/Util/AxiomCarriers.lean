@@ -182,8 +182,10 @@ private def generatedLeafNames : List Name :=
 /-- Is `n` a compiler-generated artefact rather than something a person wrote?
 
 Four families are excluded from the reported carrier set: Lean's own internal
-details (`_proof_1`, `.eq_1`, `.match_1`, …), the per-use axioms `native_decide`
-mints, the structure/inductive boilerplate listed in `generatedLeafNames`, and
+details (`_proof_1`, `.eq_1`, `.match_1`, …), the per-use axioms that native
+evaluation mints (`native_decide`, `decide +native` and `bv_decide` all name theirs
+`<decl>._native.<tactic>.ax…`; this matched only the `native_decide` component until
+2026-11-09), the structure/inductive boilerplate listed in `generatedLeafNames`, and
 field projections. All appear and disappear as a side effect of unrelated edits,
 so including them in a *pinned* list would make the pin rot for reasons that
 have nothing to do with the axiom it is guarding — and, per the note above,
@@ -220,7 +222,7 @@ the environment knows. -/
 private def isGeneratedName (env : Environment) (n : Name) : Bool :=
   let u := privateToUserName n
   u.isInternalDetail
-    || u.components.any (· == `native_decide)
+    || u.components.any (· == `_native)
     || (match u.components.reverse with
         | leaf :: _ => generatedLeafNames.contains leaf
         | [] => false)
@@ -282,7 +284,7 @@ private def carrierCensus : CommandElabM (Nat × Array (Name × Nat)) := do
     if isReportableCarrier env n then
       let axs ← collectAxioms n
       for a in axs do
-        if isProjectName a && !(a.components.any (· == `native_decide)) then
+        if isProjectName a && !(a.components.any (· == `_native)) then
           counts := counts.insert a ((counts.getD a 0) + 1)
   let arr := counts.toList.toArray
   return (names.size, arr.qsort (fun a b => a.2 > b.2))

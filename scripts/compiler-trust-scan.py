@@ -11,9 +11,13 @@ substitution does not show up in `#print axioms`
 The native result itself DOES appear in the axiom closure: Lean 4.36 uses
 generated per-use `<declaration>._native.<tactic>.ax...` axioms; older Lean
 used `Lean.ofReduceBool`. This scanner's `native_decide_uses` is a lexical
-count of that spelling only. The companion `detect-kernel-trust-extension.py`
+count of that spelling only, as a tactic call (comments, strings and `Name`
+literals excluded). The companion `detect-kernel-trust-extension.py`
 covers `decide +native`, `bv_decide` and generated-axiom references. Neither
 source scan establishes a theorem's compiled transitive axiom dependencies.
+The authoritative count is the environment's: the generated `_native` axioms
+in `.axiom-closure-census.json`, whose table-free cross-check also audits
+the per-declaration closures.
 
 Why this replaced the shell version (session 853)
 -------------------------------------------------
@@ -80,7 +84,13 @@ ATTR_INLINE_RE = re.compile(r"@\[\s*([a-zA-Z_]+)[^\]]*\]")
 # right, which is the off-by-one signature of a leading `\s*`.
 ATTR_STANDALONE_RE = re.compile(r"^[ \t]*attribute\s*\[\s*([a-zA-Z_]+)[^\]]*\]", re.MULTILINE)
 TRUST_ATTRS = {"csimp", "implemented_by", "extern"}
-NATIVE_DECIDE_RE = re.compile(r"\bnative_decide\b")
+# A tactic call, not a `Name` literal (`` `native_decide ``) or a dotted
+# generated-axiom name; string literals are blanked before this runs. Until
+# 2026-11-09 this was a bare word match, which counted three Name literals and
+# one string literal in PhysProof/Util and reported 38 where the environment
+# had 34 generated axioms.
+NATIVE_DECIDE_RE = re.compile(r"(?<![\w.'`])native_decide(?![\w.'])")
+STRING_RE = re.compile(r'"(?:[^"\\\n]|\\[\s\S])*"')  # escapes include `\`-newline gaps
 
 
 def read(path):
@@ -141,7 +151,7 @@ def scan(root: str):
                         "line": line,
                         "text": raw.split("\n")[line - 1].strip()[:160],
                     })
-            for m in NATIVE_DECIDE_RE.finditer(code):
+            for m in NATIVE_DECIDE_RE.finditer(STRING_RE.sub(_blank_keep_lines, code)):
                 native.append({"file": rel, "line": code[: m.start()].count("\n") + 1})
     sites.sort(key=lambda s: (s["file"], s["line"]))
     return sites, native
@@ -229,6 +239,20 @@ def self_test() -> int:
         sites_b, _ = scan(prose_only)
         if bool(sites) == bool(sites_b):
             fails.append("ARMS DID NOT SEPARATE: fraud and prose-only corpora agreed")
+        # native count (2026-11-09): one real tactic call counts; a Name
+        # literal, a string literal (including a `\`-newline gap) and a
+        # generated-axiom name do not.
+        native_dir = os.path.join(tmp, "native")
+        os.makedirs(native_dir)
+        with open(os.path.join(native_dir, "Native.lean"), "w") as f:
+            f.write("namespace Fx\ntheorem t : 2 + 2 = 4 := by native_decide\n"
+                    "def n : Lean.Name := `native_decide\n"
+                    "def m : String := \"a native_decide \\\n  native_decide\"\n"
+                    "#check t._native.native_decide.ax_1_1\nend Fx\n")
+        _, native_uses = scan(native_dir)
+        if len(native_uses) != 1:
+            fails.append(f"NATIVE COUNT: expected 1 tactic use, counted {len(native_uses)} "
+                         "(Name literals, strings and generated-axiom names must not count)")
         # registry must silence, and only with a reason
         reg = {(sites[0]["file"], sites[0]["attr"], sites[0]["text"].split()[0]): {"reason": "x"}}
         if len(unregistered(sites, reg)) >= len(sites):
@@ -241,9 +265,10 @@ def self_test() -> int:
         for f in fails:
             print(f"  ✗ {f}")
         return 1
-    print("compiler-trust self-test PASSED (6 assertions: 2 positive controls "
+    print("compiler-trust self-test PASSED (7 assertions: 2 positive controls "
           "incl. the standalone-syntax blind spot, 1 prose-decoy negative "
-          "control, 1 line-number pin, 1 separation check, 1 registry check)")
+          "control, 1 line-number pin, 1 separation check, 1 native-count check, "
+          "1 registry check)")
     return 0
 
 
