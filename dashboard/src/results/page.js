@@ -1,9 +1,19 @@
 import { escapeHtml } from '../lib/http.js';
 import { clusterHtml, CLUSTER_JS } from './cluster.js';
+import { RESULT_GLYPHS } from './glyphs.js';
 import { RESULTS_CSS } from './style.js';
 import { RESULTS_JS } from './runtime.js';
 
 const esc = escapeHtml;
+function glyphFor(decl) {
+  return Object.prototype.hasOwnProperty.call(RESULT_GLYPHS, decl) ? RESULT_GLYPHS[decl] : '';
+}
+const SCALE_NAV_HTML = '<nav class="pp-scale-switcher result-scale-bar" aria-label="Observatory scale">'
+  + '<a href="/">Architecture</a>'
+  + '<a href="/atlas">2D Atlas</a>'
+  + '<a href="/argon">3D Cosmos</a>'
+  + '<a href="/results" class="is-active" aria-current="page">Results</a>'
+  + '<a href="/labs">Labs</a></nav>';
 export const resultHref = name => '/results?declaration=' + encodeURIComponent(name);
 export const atlasHref = name => '/atlas?focus=' + encodeURIComponent('d:' + name);
 export const sourceHref = (revision, file, line) => 'https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/'
@@ -27,17 +37,19 @@ function shell(title, description, body, scripts = '', canonicalPath = '/results
     + '<title>' + esc(title) + ' · PhysProof</title><style>' + RESULTS_CSS + '</style></head>'
     + '<body class="result-library"><a class="result-skip" href="#result-main">Skip to content</a>' + body
     + '<footer class="result-footer"><a href="/results">Results</a><span>Read the claim. Follow the evidence.</span>'
-    + '<a href="/atlas">Proof Atlas</a><a href="/validation">Validation</a></footer>'
+    + '<a href="/atlas">Proof Atlas</a><a href="/argon">3D Cosmos</a><a href="/labs">Labs</a><a href="/validation">Validation</a></footer>'
     + '<script>' + RESULTS_JS + '</script>' + scripts + '</body></html>';
 }
 
 function card(result, featured, hidden = false) {
   const href = resultHref(result.declaration);
+  const glyph = glyphFor(result.declaration);
   return '<article class="result-card' + (featured ? ' result-featured' : '') + '" data-result-card'
     + ' data-search="' + esc([result.title, result.summary, result.domain, label(result.role), result.declaration].join(' ').toLowerCase())
     + '" data-domain="' + esc(result.domain) + '"' + (hidden ? ' hidden' : '') + '>'
     + '<div class="result-card-meta"><span>' + esc(result.domain) + '</span><span>' + esc(label(result.role)) + '</span></div>'
     + '<h2><a href="' + esc(href) + '">' + esc(result.title) + '<span aria-hidden="true"> ↗</span></a></h2>'
+    + (glyph ? '<div class="result-glyph" aria-hidden="true">' + glyph + '</div>' : '')
     + '<p>' + esc(result.summary) + '</p>'
     + (featured ? '<div class="result-preview" aria-hidden="true"><div class="result-mini-grid">'
       + Array.from({ length: 9 }, (_, n) => '<span class="' + ([0, 1, 4, 5].includes(n) ? 'active' : '') + '"></span>').join('')
@@ -55,6 +67,7 @@ function indexPage(catalogue, params) {
     && (!domain || r.domain === domain);
   const count = results.filter(matches).length;
   const body = '<main id="result-main" class="result-index" tabindex="-1">'
+    + SCALE_NAV_HTML
     + '<header class="result-intro"><p class="result-eyebrow">The PhysProof library</p>'
     + '<h1>Start with a question.</h1><p class="result-deck">Explore what the mathematics says, which assumptions it needs, '
     + 'and what evidence supports it.</p><p class="result-intro-note">' + results.length
@@ -109,12 +122,16 @@ function detailPage(catalogue, result) {
       empiricalLinks ? '<ul class="result-empirical-links">' + empiricalLinks + '</ul>' : '')
     + evidenceSection('workflow', 'Where the work stands', result.workflow);
   const siblings = [catalogue.results[index - 1], catalogue.results[index + 1]];
+  const detailGlyph = glyphFor(result.declaration);
   const body = '<main id="result-main" class="result-detail" tabindex="-1">'
+    + SCALE_NAV_HTML
     + '<nav class="result-breadcrumb" aria-label="Breadcrumb"><a href="/results">All results</a><span aria-hidden="true"> / </span>'
     + '<span>' + esc(result.domain) + '</span></nav>'
-    + '<header class="result-title"><p class="result-eyebrow">' + esc(label(result.role)) + '</p><h1>' + esc(result.title) + '</h1>'
+    + '<header class="result-title"><div class="result-title-row"><div><p class="result-eyebrow">' + esc(label(result.role)) + '</p><h1>' + esc(result.title) + '</h1>'
     + '<p class="result-deck">' + esc(result.summary) + '</p><p class="result-byline">Reading note by '
-    + esc(catalogue.author) + ' · ' + esc(catalogue.authoredAt) + '</p></header>'
+    + esc(catalogue.author) + ' · ' + esc(catalogue.authoredAt) + '</p></div>'
+    + (detailGlyph ? '<div class="result-detail-glyph" aria-hidden="true">' + detailGlyph + '</div>' : '')
+    + '</div></header>'
     + '<div class="result-layout"><aside class="result-contents"><nav aria-label="On this page"><p>On this page</p>'
     + (result.interactive === 'cluster' ? '<a href="#cluster-explorer">Try the example</a>' : '')
     + '<a href="#role">The claim</a><a href="#scope">Assumptions & scope</a><a href="#machine">Machine evidence</a>'
