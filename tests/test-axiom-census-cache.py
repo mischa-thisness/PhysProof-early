@@ -355,7 +355,7 @@ class CachePairTests(unittest.TestCase):
                 "CENSUS_START\nSCANNED\t2\nPURE\t1\n"
                 "PURE_NAME\tbells_theorem\tPhysProof.Foundations.Bell\n"
                 "ExistingNamespace.extension\tPhysProof.Extensions\tsorryAx\n"
-                "TABLE_CHECK\t5\t1\t2\t\t\t\t0\nCENSUS_END\n"))
+                "TABLE_CHECK\t5\t1\t2\t\t\t\t0\t0\t0\t0\nCENSUS_END\n"))
 
         with patch.object(census_tool.subprocess, "run", side_effect=lean_output):
             result = census_tool.run_query(30)

@@ -116,12 +116,17 @@ class Controls(unittest.TestCase):
         self.assertIn('while h : idx + 1 < arr.size do', mutant)
         moved = live.replace('while h : idx < arr.size do', 'while h : idx < arr.size ∧ True do')
         self.assertIsNone(c.mutate_skip_last(moved))
-        refused = {'receipt': {'exit_code': 1, 'timed_out': False}, 'log': 'error: ' + c.ACK_REFUSAL}
-        clean = {'receipt': {'exit_code': 0, 'timed_out': False}, 'log': 'CLEAN'}
-        other = {'receipt': {'exit_code': 1, 'timed_out': False}, 'log': 'error: kernel crashed'}
-        hung = {'receipt': {'exit_code': None, 'timed_out': True}, 'log': c.ACK_REFUSAL}
-        self.assertTrue(c.assess_ack_mutant([refused, refused]))
-        for runs in ([refused, clean], [other], [hung], []):
+        def run(workers, exit_code, log, effective=None, timed_out=False):
+            return {'workers': workers, 'effective_workers': int(workers) if effective is None else effective,
+                    'receipt': {'exit_code': exit_code, 'timed_out': timed_out}, 'log': log}
+        refusal = 'error: ' + c.ACK_REFUSAL
+        good = [run('1', 1, refusal), run('2', 1, refusal)]
+        self.assertTrue(c.assess_ack_mutant(good))
+        for runs in ([run('1', 1, refusal), run('2', 0, 'CLEAN')],          # one loop acknowledges a skip
+                     [run('1', 1, 'error: kernel crashed'), run('2', 1, refusal)],  # refused for another reason
+                     [run('1', None, refusal, timed_out=True), run('2', 1, refusal)],
+                     [run('1', 1, refusal, effective=2), run('2', 1, refusal)],     # the one-worker loop never ran
+                     [run('2', 1, refusal)], []):
             self.assertFalse(c.assess_ack_mutant(runs))
 
     def test_table_drop_requires_every_carrier_accounted_for(self):
@@ -131,6 +136,7 @@ class Controls(unittest.TestCase):
             check = {'method': c.census.TABLE_CHECK_METHOD, 'nodes': 2, 'seeds': 2,
                      'compared': 2, 'foreign_axioms': [], 'upstream_sorry': [],
                      'upstream_imports_outside': [], 'unprintable_names': 0,
+                     'unattributed_constants': 0, 'modules_without_axiom_table': 0,
                      'mismatches': mismatches}
             check.update(extra)
             return {'scanned': 2, 'impure': impure, 'table_check': check}

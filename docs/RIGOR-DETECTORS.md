@@ -764,10 +764,19 @@ scanned declaration's non-standard axioms with the table's answer
 (`table_check` in the census). A missing, partial or disagreeing check makes
 the census not current, so every consumer shows unknown counts instead of
 trusting a guard that may have passed wrongly. On 2026-11-09 the check found
-0 disagreements over 69,731 declarations. The query takes about 85 s, against
+0 disagreements over 69,731 declarations. The query takes about 88 s, against
 23 s without the check; most of the difference is the upstream `sorryAx` scan
 described below. Only an importing module is exposed: a guard in the module
 that defines the structure is not fooled.
+
+No imported code runs in the census process. It imports with environment
+extensions unloaded and initializers disabled, reads the per-module axiom
+tables straight from the module data, and answers each declaration with a copy
+of Lean's own `CollectAxioms.collect` over those tables. On the live tree that
+copy gives the same answer as Lean's `collectAxioms` for all 69,731
+declarations. Each constant is attributed to the first module whose own
+constant list declares it, not by `getModuleIdxFor?`, which also answers for
+compiler-internal names (`_redArg`, `_boxed`) an earlier module registered.
 
 The walk leaves upstream libraries (`Init`, `Lean`, `Mathlib`, `Batteries`
 and the other roots listed in the query) out of its graph. That is sound only
@@ -784,6 +793,21 @@ These four came from an adversarial review of the first version (method
 `Mathlib.Evil`, a `sorry` in a fake `Batteries` module, and a forged
 `TABLE_CHECK` row. Each probe gave a clean census under v1 and is refused
 under v2.
+
+A second review of v2, with three lenses and two skeptics per finding, built
+five more. Two of them are closed by the paragraph above. The first was an
+`initialize` block in a project module that rewrote, filtered or replaced the
+query's output, which loading extensions had required running. The second was a
+project declaration named like an `Init` compiler-internal name, which was
+attributed to `Init` and never scanned. Further hardening came from the same
+review: the parser splits on `\n` alone, refuses anything after the one census
+block, and checks a printed mismatch count. Names holding any character Python
+treats as a line break, or a comma, are counted instead of printed. The check
+also refuses a project module that carries no axiom table and a constant that
+no module declares. On those probes, v3 refuses every forgery and hiding
+attempt. The one probe it accepts is the `initialize` that forged a clean
+block: under v3 that code never runs, so the census reports the theorem's
+axiom.
 
 **`debug.skipKernelTC` leaves no trace.** A declaration added under it never
 reaches the kernel, and `#print axioms` reports nothing. Only replay sees it.
@@ -806,12 +830,22 @@ so they are not part of `make test` or `make integrity`:
 | `replay_rejects_bypass` | `tests/compiled-honesty/KernelBypass.lean` builds and its `assert_pure_kernel` passes (the known blind spot), and the real `envcheck.sh` rejects it with the kernel's own message |
 | `replay_clean` | a clean package replays CLEAN |
 | `replay_ack_detects_skip` | the real adapter, mutated so each replay loop skips its last module, is refused on its acknowledgements at one and at two workers; an adapter that acknowledges its input list instead reads CLEAN and fails this |
+
 | `table_drop_accounted` | at least one planted drop is reproduced; every planted carrier in `TableDrop.lean` / `TableDropUse.lean` is either reported by the table or caught by the census; no mismatch shows the walk missing something the table has, or names anything outside the fixture; and the census refuses for the disagreement and for nothing else |
 
-Each control was shown to fail on its own planted fault, with the other three
-still passing: the census comparison silenced (`table_drop_accounted`), the
-bypass made well-typed so replay accepts it (`replay_rejects_bypass`), and the
-adapter reverted to its pre-2026-11-09 version (`replay_ack_detects_skip`).
+Every replay control runs once with `ENVCHECK_WORKERS=1` and once with `2`, and
+each run must report, in its coverage receipt, the count it was given.
+`ENVCHECK_WORKERS` is what `envcheck.sh` reads; it sets the adapter's own
+variable itself. Until the second review the controls passed the adapter's
+variable, which `envcheck.sh` overwrote, so every run used the Linux default of
+two workers and the one-worker loop was never tested.
+
+Each control was shown to fail on its own planted fault, with the others still
+passing: the census comparison silenced (`table_drop_accounted`), the bypass
+made well-typed so replay accepts it (`replay_rejects_bypass`), and the adapter
+reverted to its pre-2026-11-09 version (`replay_ack_detects_skip`). A fourth
+fault, a one-worker loop that swallows kernel errors and acknowledges its
+input list, fails both `replay_ack_detects_skip` and `replay_rejects_bypass`.
 On rc2 the fixture reproduces 3 planted drops (`s11`, `s17`, `s22`); none of
 the 48 `sorry` carriers drops. If a toolchain stops dropping them,
 `table_drop_accounted` fails rather than passing with nothing to catch, and

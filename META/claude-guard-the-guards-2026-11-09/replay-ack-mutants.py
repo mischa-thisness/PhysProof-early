@@ -21,15 +21,24 @@ try:
         for mutant in (False, True):
             for workers in ('1', '2'):
                 target.write_text(mutate(src, label == 'old') if mutant else src)
-                env = dict(os.environ, PHYSPROOF_ENVCHECK_WORKERS=workers)
+                # ENVCHECK_WORKERS is what envcheck.sh reads; it sets the adapter's
+                # PHYSPROOF_ENVCHECK_WORKERS itself, overwriting a caller's value.
+                env = dict(os.environ, ENVCHECK_WORKERS=workers)
+                receipt = pkg / '.lake' / 'envcheck-coverage.json'
+                receipt.unlink(missing_ok=True)
                 p = subprocess.run(['bash', 'scripts/envcheck.sh', '--force'], cwd=pkg, env=env,
                                    capture_output=True, text=True, timeout=600)
                 text = p.stdout + p.stderr
                 verdict = 'CLEAN' if 'CLEAN' in text and p.returncode == 0 else 'FAILED'
                 why = re.search(r'error: (.*)', text)
+                try:
+                    effective = json.loads(receipt.read_text()).get('workers')
+                except (OSError, ValueError):
+                    effective = None
                 rows.append({'adapter': label, 'mutant_skips_last_module': mutant, 'workers': workers,
+                             'effective_workers': effective,
                              'exit': p.returncode, 'verdict': verdict, 'error': why.group(1) if why else None})
                 print(json.dumps(rows[-1]))
 finally:
     target.write_text(backup)
-(here / 'ack-mutants.json').write_text(json.dumps(rows, indent=1) + '\n')
+(here / 'ack-mutants-v3.json').write_text(json.dumps(rows, indent=1) + '\n')

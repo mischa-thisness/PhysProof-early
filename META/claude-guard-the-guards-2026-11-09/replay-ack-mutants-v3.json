@@ -1,0 +1,74 @@
+[
+ {
+  "adapter": "old",
+  "mutant_skips_last_module": false,
+  "workers": "1",
+  "effective_workers": 1,
+  "exit": 0,
+  "verdict": "CLEAN",
+  "error": null
+ },
+ {
+  "adapter": "old",
+  "mutant_skips_last_module": false,
+  "workers": "2",
+  "effective_workers": 2,
+  "exit": 0,
+  "verdict": "CLEAN",
+  "error": null
+ },
+ {
+  "adapter": "old",
+  "mutant_skips_last_module": true,
+  "workers": "1",
+  "effective_workers": 1,
+  "exit": 0,
+  "verdict": "CLEAN",
+  "error": null
+ },
+ {
+  "adapter": "old",
+  "mutant_skips_last_module": true,
+  "workers": "2",
+  "effective_workers": 2,
+  "exit": 0,
+  "verdict": "CLEAN",
+  "error": null
+ },
+ {
+  "adapter": "new",
+  "mutant_skips_last_module": false,
+  "workers": "1",
+  "effective_workers": 1,
+  "exit": 0,
+  "verdict": "CLEAN",
+  "error": null
+ },
+ {
+  "adapter": "new",
+  "mutant_skips_last_module": false,
+  "workers": "2",
+  "effective_workers": 2,
+  "exit": 0,
+  "verdict": "CLEAN",
+  "error": null
+ },
+ {
+  "adapter": "new",
+  "mutant_skips_last_module": true,
+  "workers": "1",
+  "effective_workers": 1,
+  "exit": 1,
+  "verdict": "FAILED",
+  "error": "replay acknowledgements did not match the exact module census"
+ },
+ {
+  "adapter": "new",
+  "mutant_skips_last_module": true,
+  "workers": "2",
+  "effective_workers": 2,
+  "exit": 1,
+  "verdict": "FAILED",
+  "error": "replay acknowledgements did not match the exact module census"
+ }
+]

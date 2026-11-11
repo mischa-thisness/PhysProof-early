@@ -89,6 +89,54 @@ planted faults each fail exactly their own control, and the other three controls
 
 The v1 evidence above (9 "drops", three controls) is kept as it was measured.
 
+## Second review and v3
+
+A second review of v2 used three lenses (walk soundness, the text channel and parser, the
+controls), and each finding went to two skeptics told to refute it
+([adversarial-review-2.json](adversarial-review-2.json)). Five findings survived, all
+reproduced by both skeptics:
+
+- **WS-1.** A project declaration named like an `Init` compiler-internal name (`Array.partition._redArg`)
+  was attributed to `Init` by `getModuleIdxFor?`, so it was never scanned and never walked.
+  A dropped carrier behind it passed the census as clean.
+- **WS-2 and R1.** Loading extensions requires running imported initializers, so a project
+  `initialize` could print a forged block, filter `TABLE_MISMATCH` lines out of stdout, or
+  print a block and exit 0.
+- **C1.** The controls passed `PHYSPROOF_ENVCHECK_WORKERS`, which `envcheck.sh` overwrites
+  from `ENVCHECK_WORKERS`, so every replay ran at the Linux default of two workers. A
+  one-worker loop that swallowed kernel errors passed every control.
+- **C2.** As a result, the claims above and the v1 matrix in
+  [replay-ack-mutants.json](replay-ack-mutants.json) say "workers 1" for runs that used two.
+  That file is kept as measured, and it is wrong on that point.
+
+Two cosmetic findings were also fixed: `str.splitlines()` splits on more characters than the
+query banned, and a missing upstream list read as clean.
+
+v3 (`kernel-reverse-walk-v3`) runs no imported code. It imports with extensions unloaded and
+initializers disabled. It reads the axiom tables from the module data and answers each
+declaration with a copy of Lean's `CollectAxioms.collect`. Constants are attributed through
+each module's own constant list. On the live tree the copy matches Lean's `collectAxioms`
+for all 69,731 declarations, pure and impure alike, and the query takes 88 s
+([review-probes-v3.json](review-probes-v3.json)).
+
+Every forgery and hiding probe from the second review is refused. The `initialize` probe
+that forged a clean block is accepted, but truthfully: its code no longer runs, so the
+census reports the theorem's axiom.
+
+The controls now pass `ENVCHECK_WORKERS` and check the count each coverage receipt reports.
+Every replay control runs at 1 and at 2 workers
+([compiled-honesty-runs-v3.json](compiled-honesty-runs-v3.json)). The real run passes all
+4 trust controls, with effective workers 1 and 2. Four planted faults fail their controls:
+
+- census comparison silenced: `table_drop_accounted` fails;
+- bypass made well-typed: `replay_rejects_bypass` fails;
+- adapter reverted: `replay_ack_detects_skip` fails;
+- one-worker loop dishonest: `replay_ack_detects_skip` and `replay_rejects_bypass` fail.
+
+The corrected acknowledgement matrix ([replay-ack-mutants-v3.json](replay-ack-mutants-v3.json))
+reports effective workers 1 and 2. With the skip-last mutant, the old adapter reads CLEAN at
+both, and the new adapter fails at both.
+
 ## For the integrator
 
 The census script's bytes are part of the instrument binding, so after the merge the committed

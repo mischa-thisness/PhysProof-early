@@ -27,7 +27,9 @@ guard. `KernelBypass.lean` adds a theorem under `debug.skipKernelTC`: its build
 and its `assert_pure_kernel` pass, and the real `envcheck.sh` replay must
 reject it with the kernel's message, while a clean package must replay CLEAN.
 A copy of the replay adapter mutated to skip its last module must be refused
-on its acknowledgements. `TableDrop.lean` and `TableDropUse.lean` plant
+on its acknowledgements. Each replay control runs with `ENVCHECK_WORKERS=1` and
+`2`, so both adapter loops are exercised, and checks the worker count its
+coverage receipt reports. `TableDrop.lean` and `TableDropUse.lean` plant
 structures whose field types reach `sorry` or a test axiom; Lean's stored
 axiom tables drop some of them in an importer (leanprover/lean4#15226; on rc2,
 `s11`, `s17` and `s22`). The census's table-free cross-check must catch every

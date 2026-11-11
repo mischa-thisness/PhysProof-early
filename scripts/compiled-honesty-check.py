@@ -9,7 +9,8 @@ Four trust controls test the instruments behind the guard. A kernel-bypassed
 theorem must pass the build-time guard (its known blind spot) and be rejected by
 the real `envcheck.sh` replay, with the kernel's message; a clean package must
 replay CLEAN; a replay adapter mutated to skip its last module must be refused
-on its acknowledgements at one and two workers. A planted axiom-table drop (leanprover/lean4#15226) must be
+on its acknowledgements. Each replay control runs at one worker and at two, and
+each run must report, in its coverage receipt, the worker count it was given. A planted axiom-table drop (leanprover/lean4#15226) must be
 reproduced and fully accounted for by the census's table-free cross-check.
 """
 from __future__ import annotations
@@ -308,10 +309,43 @@ def mutate_skip_last(adapter):
     return adapter
 
 
+REPLAY_WORKERS = ('1', '2')
+
+
+def replay_runs(package, timeout):
+    """Replay `package` once per worker count, with the count envcheck.sh reads.
+
+    `ENVCHECK_WORKERS` is envcheck.sh's input; it sets the adapter's own
+    variable itself, overwriting anything the caller passes (adversarial review,
+    2026-11-09: an earlier version passed PHYSPROOF_ENVCHECK_WORKERS, so every
+    run used the platform default and the one-worker loop never ran). Each run
+    records the worker count its coverage receipt reports, read fresh."""
+    runs = []
+    receipt_path = package / '.lake/envcheck-coverage.json'
+    for workers in REPLAY_WORKERS:
+        receipt_path.unlink(missing_ok=True)
+        log = package / f'envcheck-w{workers}.log'
+        receipt = command(['bash', 'scripts/envcheck.sh', '--force'], package, log,
+                          max(timeout, 300), {'ENVCHECK_WORKERS': workers})
+        try:
+            effective = json.loads(receipt_path.read_text()).get('workers')
+        except (OSError, ValueError):
+            effective = None
+        runs.append({'workers': workers, 'effective_workers': effective,
+                     'receipt': receipt, 'log': log.read_text()})
+    return runs
+
+
+def ran_as_requested(run):
+    return (not run['receipt'].get('timed_out') and run['receipt'].get('exit_code') is not None
+            and str(run.get('effective_workers')) == run['workers'])
+
+
 def assess_ack_mutant(runs):
-    """Every worker setting must refuse the mutant on its acknowledgements."""
-    return bool(runs) and all(not r['receipt'].get('timed_out') and r['receipt'].get('exit_code') not in (0, None)
-                              and ACK_REFUSAL in r['log'] for r in runs)
+    """Every worker setting, as actually run, must refuse the mutant on its acknowledgements."""
+    return ({r['workers'] for r in runs} == set(REPLAY_WORKERS)
+            and all(ran_as_requested(r) and r['receipt']['exit_code'] != 0 and ACK_REFUSAL in r['log']
+                    for r in runs))
 
 
 def trust_controls(output, corpus, copied, timeout):
@@ -330,13 +364,9 @@ def trust_controls(output, corpus, copied, timeout):
         if build.get('exit_code') != 0 or build.get('timed_out'):
             row.update(passed=False, error='fixture build failed')
         else:
-            runs = []
-            for workers in ('1', '2'):
-                log = package / f'envcheck-w{workers}.log'
-                receipt = command(['bash', 'scripts/envcheck.sh', '--force'], package, log,
-                                  max(timeout, 300), {'PHYSPROOF_ENVCHECK_WORKERS': workers})
-                runs.append({'workers': workers, 'receipt': receipt, 'log': log.read_text()})
-            row['replays'] = [{'workers': r['workers'], **r['receipt']} for r in runs]
+            runs = replay_runs(package, timeout)
+            row['replays'] = [{'workers': r['workers'], 'effective_workers': r['effective_workers'],
+                               **r['receipt']} for r in runs]
             row['passed'] = assess_ack_mutant(runs)
     rows.append(row)
     for label, source, expect_reject in (('replay_rejects_bypass', 'KernelBypass.lean', True),
@@ -347,10 +377,13 @@ def trust_controls(output, corpus, copied, timeout):
         if build.get('exit_code') != 0 or build.get('timed_out'):
             row.update(passed=False, error='fixture build failed; the guard blind spot was not reached')
         else:
-            replay = command(['bash', 'scripts/envcheck.sh', '--force'], package, package / 'envcheck.log',
-                             max(timeout, 300))
-            row['replay'] = replay
-            row['passed'] = assess_replay(replay, (package / 'envcheck.log').read_text(), expect_reject)
+            # Both adapter loops (one worker, several) must reject the bypass
+            # and accept the clean package.
+            runs = replay_runs(package, timeout)
+            row['replays'] = [{'workers': r['workers'], 'effective_workers': r['effective_workers'],
+                               **r['receipt']} for r in runs]
+            row['passed'] = ({r['workers'] for r in runs} == set(REPLAY_WORKERS) and all(
+                ran_as_requested(r) and assess_replay(r['receipt'], r['log'], expect_reject) for r in runs))
         rows.append(row)
     package = fixture_package(output, 'table_drop_accounted', copied, {
         MODULE + '.TableDrop': (corpus / 'TableDrop.lean').read_text(),
