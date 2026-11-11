@@ -70,7 +70,12 @@ async function main() {
   try {
     // Wrangler serves dist/index.js. Build this checkout first so the test
     // cannot accidentally exercise an older ignored bundle after integration.
-    execFileSync(process.execPath, ['esbuild.config.mjs'], { cwd: path.join(root, 'dashboard'), stdio: 'pipe' });
+    // SKIP_PREBUILD=1 bundles the checked-in sources without the prebuild
+    // regeneration, which rewrote tracked data files (the glossary and
+    // unified-validation.json) on every `make test`. The bundle is never
+    // deployed: deploy-dashboard.sh refuses a SKIP_PREBUILD build.
+    execFileSync(process.execPath, ['esbuild.config.mjs'], { cwd: path.join(root, 'dashboard'), stdio: 'pipe',
+      env: { ...process.env, SKIP_PREBUILD: '1' } });
     worker = spawn(process.execPath, [path.join(root, 'dashboard/node_modules/wrangler/bin/wrangler.js'), 'dev', '--port', port], { cwd: path.join(root, 'dashboard'), stdio: 'ignore', detached: true });
     await ready();
     const launch = { headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--use-gl=swiftshader'] };

@@ -10,6 +10,9 @@ import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts/dashboard-freshness'))
+# sandbox.py imports _input_fingerprint from scripts/; its other callers put
+# that directory on the path, and this test did not, so it failed when run alone.
+sys.path.insert(1, str(ROOT / 'scripts'))
 from sandbox import Sandbox
 
 manifest = json.loads((ROOT / 'scripts/dashboard-freshness/manifest.json').read_text())

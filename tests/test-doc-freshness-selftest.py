@@ -83,7 +83,10 @@ class FreshnessSelfTests(unittest.TestCase):
         spec.loader.exec_module(uds)
         self.assertEqual(uds.render_proof_kinds(), '7')
         self.assertEqual(uds.render_briefing_sections(), '64')
-        self.assertEqual(uds.render_papers(), '23')
+        # The live companion-paper route count (PP_PAPERS plus runtime pushes).
+        # 24 since the cluster-area-law paper (2026-11-06); bump it when a
+        # companion route is added or removed.
+        self.assertEqual(uds.render_papers(), '24')
         with tempfile.TemporaryDirectory() as tmp:
             doc = Path(tmp) / 'sample.md'
             original = '<!-- AUTO-STATE:proof-kinds -->6<!-- /AUTO-STATE:proof-kinds -->\n'

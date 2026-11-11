@@ -9,7 +9,7 @@
 # became 22/100). This fixture replays that sequence against a COPY of the
 # compliance DB and a synthetic activity log, via the --db / --activity-log
 # seams, and asserts:
-#   1  first record of session 999 (13 manual events)      -> written
+#   1  first record of session 9999999 (13 manual events)      -> written
 #   2  second record, window with ZERO manual activity     -> KEPT, one line
 #   3  second record, window with 2 manual events (< 13)   -> KEPT, one line
 #   4  --force-record on that 2-event window               -> replaced
@@ -31,6 +31,14 @@ DB="$WORK/emission-compliance.json"
 LOG="$WORK/activity.log"
 if [ -f "$REAL_DB" ]; then cp "$REAL_DB" "$DB"; else echo '{"sessions": [], "updated": null}' > "$DB"; fi
 REAL_DB_SUM=$(shasum "$REAL_DB" 2>/dev/null | cut -d' ' -f1 || true)
+# The fixture sessions must not exist in the copied DB, or step 1 would find a
+# prior record and keep it. 999 and 998 were used until 2026-11-09 and passed
+# only because the real DB's 50-session window had moved past them.
+python3 - "$DB" <<'PY' || { echo "  FAIL fixture session numbers collide with real records"; exit 1; }
+import json, sys
+used = {s.get('session') for s in json.load(open(sys.argv[1])).get('sessions', [])}
+sys.exit(1 if used & {9999999, 9999998} else 0)
+PY
 
 PASS=0
 FAIL=0
@@ -57,7 +65,7 @@ EOF
 
 # ── the session's TRUE window: session_start, 13 manual events, session_end ──
 cat > "$LOG" <<'EOF'
-[10:00:00] session_start | session_999 | session 999 starting
+[10:00:00] session_start | session_9999999 | session 9999999 starting
 [10:01:00] context | ctx | 12% used
 [10:02:00] strategy | t1 | plan: this is a long message carrying the reasoning so that it counts as a rich event for the richness term of the score, well over one hundred and twenty characters
 [10:03:00] discovery | t1 | found: this is a long message carrying the reasoning so that it counts as a rich event for the richness term of the score, well over one hundred and twenty characters || like finding a coin
@@ -73,54 +81,54 @@ cat > "$LOG" <<'EOF'
 [10:13:00] pattern | t6 | recurring
 [10:14:00] stuck | t7 | blocked
 [10:15:00] figure | svg | <svg></svg>
-[10:30:00] session_end | 999 | 3 proved
+[10:30:00] session_end | 9999999 | 3 proved
 EOF
 
 echo "Step 1: first close-out records the true window"
-OUT=$(run --record 999 --summary)
+OUT=$(run --record 9999999 --summary)
 printf '%s\n' "$OUT" | sed 's/^/    | /'
 ok "summary carries window provenance" contains "$OUT" 'window since session_start at 10:00'
-ACT1=$(db_field 999 manual_activity); SCORE1=$(db_field 999 score)
+ACT1=$(db_field 9999999 manual_activity); SCORE1=$(db_field 9999999 score)
 ok "record written with 13 manual events (got $ACT1)" [ "$ACT1" = "13" ]
-ok "record stores window_since" [ "$(db_field 999 window_since)" = "session_start at 10:00, past session_end at 10:30" ]
+ok "record stores window_since" [ "$(db_field 9999999 window_since)" = "session_start at 10:00, past session_end at 10:30" ]
 
 echo "Step 2: a second close-out measures an EMPTY post-close-out window"
 cat >> "$LOG" <<'EOF'
-[10:35:00] session_start | session_999 | briefing ingested — session 999 active
+[10:35:00] session_start | session_9999999 | briefing ingested — session 9999999 active
 [10:36:00] context | ctx | 14% used
 [10:37:00] pipeline_step | phase_d | end: pushed
 EOF
-OUT=$(run --record 999 --summary); RC=$?
+OUT=$(run --record 9999999 --summary); RC=$?
 printf '%s\n' "$OUT" | sed 's/^/    | /'
 ok "exit 0" [ "$RC" -eq 0 ]
-ok "says the record was KEPT" contains "$OUT" 'record for session 999 KEPT'
+ok "says the record was KEPT" contains "$OUT" 'record for session 9999999 KEPT'
 ok "names both windows' start times" contains "$OUT" 'window since session_start at 10:00, past session_end at 10:30'
 ok "names the incoming window too" contains "$OUT" "this run's 0/100 (0 activity, window since session_start at 10:35"
-ok "DB still holds the true record (manual_activity=$ACT1, score=$SCORE1)" [ "$(db_field 999 manual_activity)" = "$ACT1" ]
-ok "DB score unchanged" [ "$(db_field 999 score)" = "$SCORE1" ]
+ok "DB still holds the true record (manual_activity=$ACT1, score=$SCORE1)" [ "$(db_field 9999999 manual_activity)" = "$ACT1" ]
+ok "DB score unchanged" [ "$(db_field 9999999 score)" = "$SCORE1" ]
 
 echo "Step 3: a later window with SOME activity (2 < 13) is still outranked"
 cat >> "$LOG" <<'EOF'
 [10:40:00] strategy | t9 | post-close-out tidy
 [10:41:00] insight | t9 | post-close-out thought
 EOF
-OUT=$(run --record 999 --summary)
+OUT=$(run --record 9999999 --summary)
 printf '%s\n' "$OUT" | sed 's/^/    | /'
-ok "KEPT again" contains "$OUT" 'record for session 999 KEPT'
+ok "KEPT again" contains "$OUT" 'record for session 9999999 KEPT'
 ok "incoming window reported as 2 activity" contains "$OUT" '(2 activity, window since session_start at 10:35)'
-ok "DB manual_activity still $ACT1" [ "$(db_field 999 manual_activity)" = "$ACT1" ]
+ok "DB manual_activity still $ACT1" [ "$(db_field 9999999 manual_activity)" = "$ACT1" ]
 
 echo "Step 4: --force-record replaces it"
-OUT=$(run --record 999 --force-record)
+OUT=$(run --record 9999999 --force-record)
 printf '%s\n' "$OUT" | head -3 | sed 's/^/    | /'
-ok "says written" contains "$OUT" 'record for session 999 written (window since session_start at 10:35)'
-ok "DB now holds the forced 2-activity window" [ "$(db_field 999 manual_activity)" = "2" ]
-ok "DB window_since updated" [ "$(db_field 999 window_since)" = "session_start at 10:35" ]
+ok "says written" contains "$OUT" 'record for session 9999999 written (window since session_start at 10:35)'
+ok "DB now holds the forced 2-activity window" [ "$(db_field 9999999 manual_activity)" = "2" ]
+ok "DB window_since updated" [ "$(db_field 9999999 window_since)" = "session_start at 10:35" ]
 ok "report score line carries provenance" contains "$OUT" 'window since session_start at 10:35'
 
 echo "Step 5: a window running past session_end is labelled as such"
 cat >> "$LOG" <<'EOF'
-[10:50:00] session_end | 999 | second close-out
+[10:50:00] session_end | 9999999 | second close-out
 [10:51:00] strategy | t10 | after the second close-out
 EOF
 OUT=$(run --summary)
@@ -129,11 +137,11 @@ ok "label names the session_end the window ran past" contains "$OUT" 'window sin
 
 echo "Step 6: an empty-activity window with NO prior record is still written (nothing to keep)"
 cat > "$LOG" <<'EOF'
-[12:00:00] session_start | session_998 | session 998 starting
+[12:00:00] session_start | session_9999998 | session 9999998 starting
 [12:01:00] context | ctx | 1% used
 EOF
-OUT=$(run --record 998 --summary)
-ok "written" [ "$(db_field 998 manual_activity)" = "0" ]
+OUT=$(run --record 9999998 --summary)
+ok "written" [ "$(db_field 9999998 manual_activity)" = "0" ]
 
 echo "Guard: the real DB was never touched"
 ok "real .emission-compliance.json checksum unchanged" [ "$(shasum "$REAL_DB" 2>/dev/null | cut -d' ' -f1 || true)" = "$REAL_DB_SUM" ]
