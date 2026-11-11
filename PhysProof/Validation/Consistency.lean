@@ -83,6 +83,7 @@ TEXTBOOK: Bevington & Robinson, "Data Reduction and Error Analysis for the Physi
 -/
 
 import PhysProof.Validation.Measurement
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -723,16 +724,6 @@ theorem consistency_w32_quintuple_minus_sextuple_matches_derived :
 #check @consistency_w28_quadruple_minus_quintuple_disjoint_matches_derived
 #check @consistency_w32_five_sixths_blend_matches_derived
 #check @consistency_w32_quintuple_minus_sextuple_matches_derived
-
-local elab "assert_pure_kernel " n:ident : command => do
-  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
-  let axs ← Lean.collectAxioms name
-  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let extra := axs.toList.filter (fun a => !standard.contains a)
-  if !extra.isEmpty then
-    Lean.throwError
-      "assert_pure_kernel failed: '{name}' depends on non-standard axiom(s) \
-       {extra} (only propext, Classical.choice, Quot.sound are allowed)."
 
 assert_pure_kernel consistency_additive_propagation_matches_derived
 assert_pure_kernel consistency_disjoint_gap_matches_derived

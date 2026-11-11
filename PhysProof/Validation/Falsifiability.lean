@@ -88,6 +88,7 @@ TEXTBOOK: Lakatos, "The Methodology of Scientific Research Programmes", Cambridg
 -/
 
 import PhysProof.Validation.Consistency
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -556,16 +557,6 @@ theorem falsifiability_w32_neg_fifth_toy_matches_derived :
 #check @falsifiability_w28_negative_quarter_scaled_toy_underflow_matches_derived
 #check @falsifiability_w32_sixth_scaled_toy_matches_derived
 #check @falsifiability_w32_neg_fifth_toy_matches_derived
-
-local elab "assert_pure_kernel " n:ident : command => do
-  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
-  let axs ← Lean.collectAxioms name
-  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let extra := axs.toList.filter (fun a => !standard.contains a)
-  if !extra.isEmpty then
-    Lean.throwError
-      "assert_pure_kernel failed: '{name}' depends on non-standard axiom(s) \
-       {extra} (only propext, Classical.choice, Quot.sound are allowed)."
 
 assert_pure_kernel falsifiability_upper_overflow_matches_derived
 assert_pure_kernel falsifiability_lower_underflow_matches_derived

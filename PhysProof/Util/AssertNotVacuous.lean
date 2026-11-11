@@ -72,6 +72,7 @@ REFERENCE: scripts/detect-vacuous.py (PhysProof offline vacuity scanner)
 -/
 
 import Lean.Elab.Command
+import PhysProof.Linter
 
 open Lean Meta Elab Command
 
@@ -177,12 +178,15 @@ section AssertNotVacuousTests
 
 /-- A genuinely vacuous existential — the command must reject this. -/
 -- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)
+@[nolint vacuousDecl]
 private theorem _anv_vacuous_exists : ∃ _ : Nat, True := ⟨0, trivial⟩
 /-- A genuinely vacuous conclusion — the command must reject this. -/
 -- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)
+@[nolint vacuousDecl]
 private theorem _anv_vacuous_true (n : Nat) : True := trivial
 /-- Nested vacuous existential. -/
 -- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)
+@[nolint vacuousDecl]
 private theorem _anv_vacuous_nested : ∃ _ : Nat, ∃ _ : Nat, True := ⟨0, 0, trivial⟩
 /-- Reflexive `=` (s579 `n = n` class) — the command must reject this. -/
 -- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)

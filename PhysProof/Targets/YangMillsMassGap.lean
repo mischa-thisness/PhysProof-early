@@ -197,7 +197,12 @@ breaks: the staircase suggests a whole ladder of evenly spaced steps, but the th
 </svg>
 -/
 
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import PhysProof.Physics.QFT.Axioms.Reconstruction

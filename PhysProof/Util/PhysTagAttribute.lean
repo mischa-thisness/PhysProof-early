@@ -559,7 +559,9 @@ def addLitRef (decl : Name) (workRaw locator comment : String) : CoreM Unit := d
   let work ← match LitWork.parse workRaw with
     | .ok w => pure w
     | .error e => throwError e
-  let normLoc := normalizeSpaces locator
+  let normLoc := match work with
+    | .stacks => (normalizeSpaces locator.trimAscii.toString).toUpper
+    | _ => normalizeSpaces locator
   match renderLitLocator work normLoc with
   | .ok _ => pure ()
   | .error e => throwError e
@@ -626,6 +628,8 @@ elab "#lit_refs?" : command => do
 #guard (renderLitLocator .ega "IV 5.8.6").toOption == some "EGA IV₂, §5, (5.8.6)"
 #guard (renderLitLocator .sga "4 IV 4.9.4").toOption == some "SGA 4, Exp. IV, (4.9.4)"
 #guard (renderLitLocator .ega "IV 99.1").isOk == false
+#guard (renderLitLocator .stacks "09uv").toOption ==
+  some "[Stacks Project, Tag 09UV](https://stacks.math.columbia.edu/tag/09UV)"
 
 -- Negative compile-time test: `addTier` with `kernel_pure` rejects non-standard axioms
 run_elab do
