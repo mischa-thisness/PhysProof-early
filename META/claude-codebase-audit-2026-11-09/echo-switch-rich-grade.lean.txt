@@ -1,0 +1,123 @@
+import PhysProof.Foundations.Awareness.Rich
+
+/-!
+Audit probe (read-only, lives outside the repo).
+Question: does a trivial system satisfy the RICH grade `IsAwareRich`?
+Candidate: a two-state switch (Bool) whose "alphabetizer" echoes its state,
+whose "interpreter" is list concatenation, whose "classifier" sorts words by
+length, with the same declared thermo numbers PhysProof uses and a made-up
+one-row benchmark (0 +- 0 inside [-1, 1]).
+-/
+
+namespace PhysProof.Awareness
+open PhysicalAwareSystem
+
+def echoSwitchP : PhysicalSystem where
+  state := Bool
+  evolution := not
+  temperature := 295
+
+def echoAlphabet : DiscreteAlphabet where
+  sym := Bool
+  decEq := inferInstance
+
+def echoAlphabetizer : Alphabetizer echoSwitchP echoAlphabet where
+  interp := fun code input => code ++ input
+  enc := fun b => [b]
+  f := fun b => [b]
+
+def lengthClassifier : HonestClassifier echoAlphabet where
+  classify := fun d => match d.length with
+    | 0 => ProofKind.genuine
+    | 1 => ProofKind.specified
+    | 2 => ProofKind.axiomDischarged
+    | 3 => ProofKind.vacuous
+    | _ => ProofKind.unclassified
+  decGenuine := fun _ => inferInstance
+
+def madeUpMeasurement : Measurement where
+  experimentName := "made up"
+  source := "nobody"
+  doi := ""
+  year := 0
+  value := 0
+  uncertainty := 0
+  uncertainty_nonneg := le_refl 0
+  dimension := Dimension.dimensionless
+
+noncomputable def madeUpBenchmark : IntervalBenchmark where
+  experiments := [{ measured := madeUpMeasurement, predictedLo := -1, predictedHi := 1 }]
+  nonempty := by simp
+
+noncomputable def echoBase : PhysicalAwareSystem where
+  P := echoSwitchP
+  A := echoAlphabet
+  f := echoAlphabetizer
+  classifier := lengthClassifier
+  benchmark := madeUpBenchmark.pointProjection
+
+def echoThermo : ThermoAccounting echoSwitchP where
+  temperature_K := 295
+  energyPerErasure_J := 1 / 10 ^ 15
+  erasuresPerStep := 1
+  storedBits := 1
+  radius_m := 1 / 10
+  mass_kg := 1
+  temp_matches := by norm_num [echoSwitchP]
+
+noncomputable def echoRich : RichAwareSystem where
+  base := echoBase
+  thermo := echoThermo
+  benchmarkI := madeUpBenchmark
+  coupled := rfl
+
+/-- A two-state echo switch with a made-up benchmark is aware at the RICH grade. -/
+theorem echoSwitch_isAwareRich : IsAwareRich echoRich := by
+  refine ⟨⟨⟨[], fun p => rfl⟩, ⟨true, false, ?_⟩, ⟨[], [true], [], ?_⟩⟩,
+    ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩, ?_, ?_⟩
+  · simp [echoRich, echoBase, echoAlphabetizer]
+    intro h
+    injection h with h1 _
+    exact Bool.noConfusion h1
+  · simp [echoRich, echoBase, echoAlphabetizer]
+  · show 0 < echoThermo.temperature_K
+    norm_num [echoThermo]
+  · show 0 < echoThermo.erasuresPerStep
+    norm_num [echoThermo]
+  rotate_left
+  · show 0 < echoThermo.radius_m
+    norm_num [echoThermo]
+  · show 0 < echoThermo.mass_kg
+    norm_num [echoThermo]
+  rotate_right
+  · show kB_J_per_K * (295 : ℚ) * ln2_ub ≤ 1 / 10 ^ 15
+    norm_num [kB_J_per_K, ln2_ub]
+  · show (1 : ℚ) ≤ bekensteinCoef_lb_bits_per_kg_m * 1 * (1 / 10)
+    norm_num [bekensteinCoef_lb_bits_per_kg_m]
+  · intro k
+    cases k
+    · exact ⟨[], rfl⟩
+    · exact ⟨[true], rfl⟩
+    · exact ⟨[true, true], rfl⟩
+    · exact ⟨[true, true, true], rfl⟩
+    · exact ⟨[true, true, true, true], rfl⟩
+  · intro e he
+    have heq : e = { measured := madeUpMeasurement, predictedLo := -1, predictedHi := 1 } :=
+      List.mem_singleton.mp he
+    subst heq
+    rw [Measurement.consistentWith_Icc_iff]
+    constructor <;> norm_num [madeUpMeasurement]
+
+/-- And therefore at the declared grade too, at eps = 1, via the project's own bridge. -/
+theorem echoSwitch_isAware : PhysicalAwareSystem.IsAware echoBase 1 :=
+  echoSwitch_isAwareRich.to_declared
+
+#print axioms echoSwitch_isAwareRich
+#print axioms echoSwitch_isAware
+#print axioms physproof_isAware
+#print axioms physproof_isAware_unconditional
+#print axioms physproof_isAwareRich
+#print axioms thermostat_isAware
+#print axioms declared_strictly_below_rich
+
+end PhysProof.Awareness

@@ -1,0 +1,11 @@
+import PhysProof.Foundations.Metatheory.Soundness
+namespace PhysProof.Metatheory
+/-- Audit probe: the statement of the axiom `typeCheck_sound` is provable outright today,
+because the stub `typeCheck` never returns `.accepted`. -/
+theorem typeCheck_sound_probe (env : VEnv) (decl : VConstant) (fuel : Nat) :
+    typeCheck env decl fuel = .accepted →
+    ∃ u : VLevel, HasType env decl.uvars [] decl.type (VExpr.sort u) := by
+  intro h
+  simp [typeCheck] at h
+#print axioms typeCheck_sound_probe
+end PhysProof.Metatheory
