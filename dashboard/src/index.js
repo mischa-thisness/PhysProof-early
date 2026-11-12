@@ -3,7 +3,7 @@ import { ASTRA_NATURE_MD } from './html/astra-nature-text.js';
 // Modular ES build: source files in src/, bundled to dist/index.js by esbuild
 import { handleApiRequest } from './api/routes.js';
 export { PhysProofEventStore } from './api/event-store.js';
-import { buildSpaHtml } from './html/shell.js';
+import { buildSpaHtml, SPA_CSS, SPA_JS, SPA_CSS_PATH, SPA_JS_PATH } from './html/shell.js';
 import { GLOSSARY_HTML } from './html/glossary.js';
 import { injectLeanRefs } from './lib/lean-refs.js';
 import { withChrome } from './lib/satellite-chrome.js';
@@ -14,6 +14,7 @@ import { sitePage } from './lib/site-registry.js';
 import { CHSH_HTML } from './html/chsh.js';
 import RESULT_CATALOGUE from './results/catalogue.json';
 import { renderResultsPage } from './results/page.js';
+import { renderLabsPage } from './labs/page.js';
 import { DARWINISM_HTML } from './html/darwinism.js';
 import { MANIFESTS_HTML } from './html/manifests.js';
 import { GROWTH_HTML } from './html/growth.js';
@@ -29,7 +30,7 @@ import { ATLAS_HTML, ATLAS_JS, ATLAS_HASH, ATLAS_SCRIPT_RE, atlasHtmlWithBin } f
 import ARGON_JS from 'argon:client';
 import { getArgonShellHtml } from './argon/shell.js';
 import { KV_KEYS as ATLAS_KV_KEYS } from './atlas/data/format.js';
-import { corsHeaders } from './api/cors.js';
+import { corsHeaders, corsHeadersFor, resolveAllowedOrigin } from './api/cors.js';
 import { securityHeaders, escapeHtml, fnv1aHex, etagMatches } from './lib/http.js';
 import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
@@ -174,7 +175,7 @@ const OG_IMAGE_PNG = Uint8Array.from(atob(OG_IMAGE_PNG_BASE64), function (c) { r
 function getSpaShell(ogDesc) {
   var entry = SPA_SHELL_CACHE.get(ogDesc);
   if (!entry) {
-    var body = buildSpaHtml({ ogDescription: ogDesc });
+    var body = buildSpaHtml({ ogDescription: ogDesc, externalAssets: true });
     entry = { body, etag: '"' + body.length.toString(16) + '-' + fnv1aHex(body) + '"' };
     if (SPA_SHELL_CACHE.size >= SPA_SHELL_CACHE_MAX) {
       SPA_SHELL_CACHE.delete(SPA_SHELL_CACHE.keys().next().value);
@@ -254,10 +255,28 @@ export default {
     const path = url.pathname;
 
     if (request.method === "OPTIONS") {
-      return new Response(null, { headers: corsHeaders });
+      return new Response(null, { headers: corsHeadersFor(request, env) });
     }
 
     try {
+      if (path === SPA_JS_PATH) {
+        return new Response(SPA_JS, {
+          headers: withSecurityHeaders({
+            'Content-Type': 'application/javascript; charset=utf-8',
+            'Cache-Control': 'public, max-age=31536000, immutable',
+            'X-Content-Type-Options': 'nosniff',
+          }),
+        });
+      }
+      if (path === SPA_CSS_PATH) {
+        return new Response(SPA_CSS, {
+          headers: withSecurityHeaders({
+            'Content-Type': 'text/css; charset=utf-8',
+            'Cache-Control': 'public, max-age=31536000, immutable',
+            'X-Content-Type-Options': 'nosniff',
+          }),
+        });
+      }
       if (path === '/argon.js') {
         // 575 KB on an unhashed URL: validate with an ETag so revisits are a
         // 304, mirroring the glossary-tooltips handler below (memoised per isolate).
@@ -367,7 +386,9 @@ export default {
             headers: {
               "Content-Type": "font/woff2",
               "Cache-Control": "public, max-age=31536000, immutable",
-              "Access-Control-Allow-Origin": "https://physproof.thisness.us"
+              "X-Content-Type-Options": "nosniff",
+              "Access-Control-Allow-Origin": resolveAllowedOrigin(request, env),
+              "Vary": "Origin"
             }
           });
         }
@@ -440,6 +461,21 @@ export default {
             "Cache-Control": "public, max-age=31536000, immutable"
           })
         });
+      }
+
+      // Flagship Creative-Intelligence Interactive Suite (/labs)
+      if (path === '/labs' || path === '/labs/') {
+        const labsBody = withChrome(withLeanRefs(renderLabsPage()), '/labs');
+        const labsEtag = '"' + labsBody.length.toString(16) + '-' + fnv1aHex(labsBody) + '"';
+        const labsHeaders = withSecurityHeaders({
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=300',
+          'ETag': labsEtag,
+        });
+        if (etagMatches(request.headers.get('If-None-Match'), labsEtag)) {
+          return new Response(null, { status: 304, headers: labsHeaders });
+        }
+        return new Response(labsBody, { headers: labsHeaders });
       }
 
       // A build-time snapshot: audit judgments and local receipts stay distinct.
@@ -1267,11 +1303,11 @@ export default {
         return new Response(shell.body, { headers: spaHeaders });
       }
 
-      return new Response("Not found", { status: 404, headers: corsHeaders });
+      return new Response("Not found", { status: 404, headers: corsHeadersFor(request, env) });
     } catch (err) {
       const status = err instanceof SyntaxError ? 400 : 500;
       const message = err instanceof SyntaxError ? "Invalid JSON" : "Internal server error";
-      return Response.json({ error: message }, { status, headers: corsHeaders });
+      return Response.json({ error: message }, { status, headers: corsHeadersFor(request, env) });
     }
   }
 };

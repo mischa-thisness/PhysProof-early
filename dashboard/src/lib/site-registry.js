@@ -50,7 +50,11 @@ export const SITE_PAGES = [
   },
   // ---- interactive explorers + reference (satellite chrome, P0) ----------
   {
-    href: '/explain/spectral-gap', label: 'Spectral gap explainer', section: 'explore', darkOnly: true, ownChrome: true,
+    href: '/labs', label: 'Interactive Labs', section: 'explore',
+    thesis: 'Three live mathematical laboratories: kernel-proved counterfactual hypothesis switches, the 11-module Cech H1 hollow-triangle nerve, and the exposition-friction & proof-economy simulator.',
+  },
+  {
+    href: '/explain/spectral-gap', label: 'Spectral gap explainer', section: 'explore', ownChrome: true,
     thesis: 'Identical finite windows, different infinite tails: explore the bounds needed to certify a gap, from intuition to postgraduate mathematics. Proposed formalization, with links to proved foundations.',
   },
   {
@@ -60,7 +64,7 @@ export const SITE_PAGES = [
     thesis: 'Drag four measurement angles and watch S move between the classical ceiling at 2 and the Tsirelson bound at 2√2.',
   },
   {
-    href: '/darwinism', label: 'Quantum Darwinism explorer', section: 'explore', darkOnly: true,
+    href: '/darwinism', label: 'Quantum Darwinism explorer', section: 'explore',
     thesis: 'The redundancy plateau, live: a simulator whose closed forms are graded against kernel-checked theorems at every page load.',
   },
   {

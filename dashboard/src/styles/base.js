@@ -705,12 +705,12 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .event-focused { outline: 1px solid var(--amber); outline-offset: -1px; background: color-mix(in srgb, var(--amber) 4%, transparent) !important; }
 .event-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
 .event-icon { width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; }
-.event-type { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
-.event-target { font-size: 11px; color: var(--text); font-weight: 500; }
-.event-time { font-size: 9px; color: var(--text3); margin-left: auto; white-space: nowrap; }
-.event-message { font-size: 11px; color: var(--text2); line-height: 1.5; padding-left: 26px; }
-.event-code { font-size: 10px; color: var(--cyan); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; margin: 6px 0 0 26px; white-space: pre-wrap; word-break: break-all; max-height: 120px; overflow-y: auto; }
-.event-branch { font-size: 8px; color: var(--text3); padding-left: 26px; margin-top: 2px; }
+.event-type { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.event-target { font-size: 12px; color: var(--text); font-weight: 500; }
+.event-time { font-size: 11px; color: var(--text3); margin-left: auto; white-space: nowrap; }
+.event-message { font-size: 12px; color: var(--text2); line-height: 1.5; padding-left: 26px; }
+.event-code { font-size: 11px; color: var(--cyan); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; margin: 6px 0 0 26px; white-space: pre-wrap; word-break: break-all; max-height: 120px; overflow-y: auto; }
+.event-branch { font-size: 11px; color: var(--text3); padding-left: 26px; margin-top: 2px; }
 
 .ev-attempt .event-icon { background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--blue); }
 .ev-error .event-icon { background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
@@ -723,9 +723,9 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .ev-build .event-icon { background: color-mix(in srgb, var(--gray) 12%, transparent); color: var(--text2); }
 .ev-lakebuild .event-icon { background: color-mix(in srgb, var(--cyan) 12%, transparent); color: var(--cyan); }
 .ev-lakebuild { border-left: 2px solid color-mix(in srgb, var(--cyan) 40%, transparent); }
-.ev-lakebuild .event-code { max-height: 200px; font-size: 9px; border-color: color-mix(in srgb, var(--cyan) 20%, transparent); }
-.ev-lakebuild-raw { opacity: 0.7; }
-.ev-lakebuild-raw:hover { opacity: 1; }
+.ev-lakebuild .event-code { max-height: 200px; font-size: 11px; border-color: color-mix(in srgb, var(--cyan) 20%, transparent); }
+.ev-lakebuild-raw { color: var(--text3); }
+.ev-lakebuild-raw:hover { color: var(--text2); }
 .ev-session_start .event-icon { background: color-mix(in srgb, var(--purple) 12%, transparent); color: var(--purple); }
 .ev-session_end .event-icon { background: color-mix(in srgb, var(--green) 12%, transparent); color: var(--green); }
 .ev-note .event-icon { background: color-mix(in srgb, var(--gray) 12%, transparent); color: var(--text3); }
@@ -767,17 +767,17 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .ev-hypothesis .event-icon { background: color-mix(in srgb, var(--warning-text) 12%, transparent); color: var(--warning-text); }
 /* figure = decoration: muted, no left accent, so it never competes with cognition */
 .ev-figure .event-icon { background: color-mix(in srgb, var(--text3) 12%, transparent); color: var(--text3); }
-.ev-figure .event-type { opacity: 0.6; }
+.ev-figure .event-type { color: var(--text3); }
 /* lifecycle scaffolding reads as muted telemetry, not low-priority cognition */
 .ev-pipeline_step .event-icon, .ev-briefing .event-icon { background: color-mix(in srgb, var(--text3) 10%, transparent); color: var(--text3); }
 
 /* Feed lens toggle (Cognition / All / Build) — session 614 */
 .feed-lens { display: inline-flex; gap: 4px; align-items: center; margin-left: 6px; }
-.feed-lens-pill { font: inherit; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text3); background: transparent; border: 1px solid color-mix(in srgb, var(--text3) 30%, transparent); border-radius: 999px; padding: 1px 8px; cursor: pointer; transition: color .12s, border-color .12s, background .12s; }
+.feed-lens-pill { font: inherit; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text3); background: transparent; border: 1px solid color-mix(in srgb, var(--text3) 30%, transparent); border-radius: 999px; padding: 1px 8px; cursor: pointer; transition: color .12s, border-color .12s, background .12s; }
 .feed-lens-pill:hover { color: var(--text2); border-color: color-mix(in srgb, var(--text2) 50%, transparent); }
 .feed-lens-pill.active { color: var(--amber); border-color: var(--amber); background: color-mix(in srgb, var(--amber) 10%, transparent); }
 .event-proved-meta { display: flex; gap: 6px; flex-wrap: wrap; padding-left: 26px; margin-top: 3px; }
-.ev-meta-chip { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; border: 1px solid; border-radius: 3px; padding: 0 5px; opacity: 0.85; }
+.ev-meta-chip { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; border: 1px solid; border-radius: 3px; padding: 0 5px; }
 .ev-error .event-message { color: var(--error-msg); }
 .ev-context .event-icon { background: color-mix(in srgb, var(--cyan) 12%, transparent); color: var(--cyan); }
 .ev-sysmetrics .event-icon { background: color-mix(in srgb, var(--text3) 12%, transparent); color: var(--text3); }
@@ -790,16 +790,16 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .ev-eureka-card { border-left: 4px solid #FFD700; background: color-mix(in srgb, #FFD700 5%, transparent); }
 .ev-eureka-card .event-message { font-style: italic; }
 .ev-goal_state { border-left: 2px solid var(--cyan); }
-.hypothesis-badge { display: inline-block; background: color-mix(in srgb, var(--warning-text) 13%, transparent); color: var(--warning-text); border: 1px solid color-mix(in srgb, var(--warning-text) 27%, transparent); border-radius: 3px; padding: 0 5px; font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 6px 2px 0; vertical-align: middle; }
+.hypothesis-badge { display: inline-block; background: color-mix(in srgb, var(--warning-text) 13%, transparent); color: var(--warning-text); border: 1px solid color-mix(in srgb, var(--warning-text) 27%, transparent); border-radius: 3px; padding: 0 5px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 6px 2px 0; vertical-align: middle; }
 
 /* === Tier-3 render polish (audit items 14/15/16) === */
 /* Item 14: depth-aware teaching card for explain events */
 .explain-card { display: flex; flex-direction: column; gap: 5px; }
 .explain-layer { display: flex; align-items: baseline; gap: 8px; padding: 4px 8px 4px 9px; border-left: 2px solid var(--cyan); border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--bg2) 55%, transparent); }
-.explain-level-tag { flex: 0 0 auto; font-size: 7.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border: 1px solid; border-radius: 3px; padding: 0 5px; opacity: 0.9; }
-.explain-layer-body { font-size: 11px; color: var(--text2); line-height: 1.5; }
+.explain-level-tag { flex: 0 0 auto; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border: 1px solid; border-radius: 3px; padding: 0 5px; }
+.explain-layer-body { font-size: 12px; color: var(--text2); line-height: 1.5; }
 /* Item 16: collapsed-connection "×N" badge */
-.ev-dup-badge { font-size: 8px; font-weight: 700; color: var(--ev-translation); border: 1px solid color-mix(in srgb, var(--ev-translation) 45%, transparent); background: color-mix(in srgb, var(--ev-translation) 10%, transparent); border-radius: 3px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+.ev-dup-badge { font-size: 11px; font-weight: 700; color: var(--ev-translation); border: 1px solid color-mix(in srgb, var(--ev-translation) 45%, transparent); background: color-mix(in srgb, var(--ev-translation) 10%, transparent); border-radius: 3px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
 /* Item 15 (s739): the hardest open target, folded into the header "the work" pill.
    Was a ~110px pinned card at the top of the /live feed; it restated what that
    pill's modal already shows, so it now rides along as a chip inside the pill —
@@ -808,20 +808,20 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
    so it truncates predictably regardless of the surrounding pill widths. */
 .hardnow-chip { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; margin-left: 1px; }
 .hardnow-chip:empty { display: none; }
-.hardnow-sep { color: var(--text3); opacity: 0.4; font-size: 10px; user-select: none; }
-.hardnow-decl { font-family: var(--font-mono); font-size: 10px; max-width: 26ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hardnow-stars { font-size: 8px; letter-spacing: -0.5px; opacity: 0.85; white-space: nowrap; }
+.hardnow-sep { color: var(--text3); font-size: 11px; user-select: none; }
+.hardnow-decl { font-family: var(--font-mono); font-size: 11px; max-width: 26ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hardnow-stars { font-size: 11px; letter-spacing: -0.5px; white-space: nowrap; }
 /* The attempt count carries its own multiplication sign from the JS side — a CSS
    content: escape would need a backslash, which this template literal eats. */
-.hardnow-att { font-size: 8px; color: var(--text3); white-space: nowrap; }
-.hardnow-more { font-size: 8px; color: var(--text3); opacity: 0.75; white-space: nowrap; }
+.hardnow-att { font-size: 11px; color: var(--text3); white-space: nowrap; }
+.hardnow-more { font-size: 11px; color: var(--text3); white-space: nowrap; }
 /* Item 15: per-target reasoning threads */
 .thread { border-left: 2px solid color-mix(in srgb, var(--ev-pivot) 45%, transparent); border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--bg2) 35%, transparent); margin: 2px 0; }
 .thread-bar { display: flex; align-items: center; gap: 7px; padding: 4px 8px; cursor: pointer; user-select: none; }
 .thread-bar:hover { background: color-mix(in srgb, var(--ev-pivot) 7%, transparent); }
-.thread-chevron { font-size: 8px; color: var(--ev-pivot); flex: 0 0 auto; }
-.thread-label { font-size: 9.5px; font-family: var(--font-mono); color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.thread-count { font-size: 8px; color: var(--text3); margin-left: auto; white-space: nowrap; }
+.thread-chevron { font-size: 11px; color: var(--ev-pivot); flex: 0 0 auto; }
+.thread-label { font-size: 11px; font-family: var(--font-mono); color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thread-count { font-size: 11px; color: var(--text3); margin-left: auto; white-space: nowrap; }
 .thread-head .event { border-left: none; }
 .thread-rest { display: none; }
 .thread.open .thread-rest { display: block; }
@@ -829,8 +829,8 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 /* === Gauge Shared === */
 .gauge-group { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .gauge-group-bar { flex: 1 1 0; min-width: 80px; }
-.gauge-reset { font-weight: 400; font-size: 8px; color: var(--text3); letter-spacing: 0; text-transform: none; white-space: nowrap; }
-.gauge-age { font-weight: 400; font-size: 8px; color: var(--text3); letter-spacing: 0; white-space: nowrap; }
+.gauge-reset { font-weight: 400; font-size: 11px; color: var(--text3); letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.gauge-age { font-weight: 400; font-size: 11px; color: var(--text3); letter-spacing: 0; white-space: nowrap; }
 .gauge-stale { opacity: 0.5; }
 .context-meter-fill { height: 100%; border-radius: 2px; transition: width .5s ease, background .5s ease; }
 
@@ -1322,45 +1322,45 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .hst-step-n { font-size: 8.5px; font-weight: 700; letter-spacing: 0.09em; color: var(--cyan); text-transform: uppercase; }
 .hst-step-t { font-size: 10.5px; font-weight: 700; color: var(--text); margin-top: 4px; }
 .hst-step-c { font-size: 9px; color: var(--green); margin-top: 5px; word-break: break-word; line-height: 1.4; }
-.hst-step-d { font-size: 9.5px; color: var(--text3); line-height: 1.55; margin-top: 6px; }
+.hst-step-d { font-size: 11px; color: var(--text3); line-height: 1.55; margin-top: 6px; }
 .hst-step-d code { color: var(--green); }
 .hst-stack { display: grid; }
 .hst-layer { border: 1px solid var(--border); border-radius: 5px; padding: 9px 13px 10px; background: var(--bg2); }
 .hst-layer-you { border-color: color-mix(in srgb, var(--green) 55%, transparent); background: color-mix(in srgb, var(--green) 8%, transparent); }
-.hst-layer-t { font-size: 10.5px; font-weight: 700; color: var(--text); }
-.hst-layer-d { font-size: 9.5px; color: var(--text3); margin-top: 4px; line-height: 1.55; }
+.hst-layer-t { font-size: 12px; font-weight: 700; color: var(--text); }
+.hst-layer-d { font-size: 11px; color: var(--text3); margin-top: 4px; line-height: 1.55; }
 .hst-layer-d code { color: var(--green); }
-.hst-here { font-size: 8px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 50%, transparent); border-radius: 9px; padding: 1px 7px; margin-left: 5px; vertical-align: 1px; }
-.hst-up { font-size: 9px; color: var(--text3); text-align: center; padding: 5px 0; letter-spacing: 0.06em; }
+.hst-here { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 50%, transparent); border-radius: 9px; padding: 1px 7px; margin-left: 5px; vertical-align: 1px; }
+.hst-up { font-size: 11px; color: var(--text3); text-align: center; padding: 5px 0; letter-spacing: 0.06em; }
 .hst-limits { border: 1px solid color-mix(in srgb, var(--amber) 38%, transparent); border-left: 3px solid var(--amber); border-radius: 0 5px 5px 0; background: color-mix(in srgb, var(--amber) 5%, transparent); padding: 12px 15px 13px; }
-.hst-limits li { font-size: 10.5px; line-height: 1.65; color: var(--text2); margin: 0 0 7px 16px; }
+.hst-limits li { font-size: 12px; line-height: 1.65; color: var(--text2); margin: 0 0 7px 16px; }
 .hst-limits li:last-child { margin-bottom: 0; }
 .hst-limits strong { color: var(--text); }
-.hst-limits code { color: var(--green); background: var(--bg2); padding: 1px 5px; border-radius: 3px; font-size: 10px; }
+.hst-limits code { color: var(--green); background: var(--bg2); padding: 1px 5px; border-radius: 3px; font-size: 11px; }
 .hst-led { border: 1px solid var(--border); border-radius: 6px; padding: 11px 14px 12px; margin-bottom: 8px; background: var(--bg2); }
 .hst-led-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
-.hst-led-name { font-size: 11.5px; font-weight: 700; color: var(--text); }
-.hst-led-cnt { font-size: 9px; color: var(--text3); margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.hst-chip { font-size: 8px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid; border-radius: 9px; padding: 1px 7px; }
+.hst-led-name { font-size: 12px; font-weight: 700; color: var(--text); }
+.hst-led-cnt { font-size: 11px; color: var(--text3); margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hst-chip { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid; border-radius: 9px; padding: 1px 7px; }
 .hst-bar { display: flex; height: 7px; border-radius: 4px; overflow: hidden; margin: 8px 0 7px; background: color-mix(in srgb, var(--text3) 15%, transparent); }
 .hst-bar span { display: block; height: 100%; }
-.hst-ask { font-size: 10.5px; color: var(--text2); line-height: 1.55; }
-.hst-code { font-size: 10px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-left: 2px solid var(--green); border-radius: 4px; padding: 8px 10px; margin: 8px 0; line-height: 1.65; overflow-x: auto; white-space: nowrap; }
-.hst-why { font-size: 10px; color: var(--text3); line-height: 1.65; }
+.hst-ask { font-size: 12px; color: var(--text2); line-height: 1.55; }
+.hst-code { font-size: 11px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-left: 2px solid var(--green); border-radius: 4px; padding: 8px 10px; margin: 8px 0; line-height: 1.65; overflow-x: auto; white-space: nowrap; }
+.hst-why { font-size: 11px; color: var(--text3); line-height: 1.65; }
 .hst-why code { color: var(--green); }
 .hst-why strong { color: var(--text2); }
 .hst-why em { color: var(--text2); font-style: normal; border-bottom: 1px dotted color-mix(in srgb, var(--text3) 55%, transparent); }
 .hst-det { margin-top: 9px; }
-.hst-det > summary { font-size: 9.5px; color: var(--text3); cursor: pointer; list-style: none; line-height: 1.5; }
+.hst-det > summary { font-size: 11px; color: var(--text3); cursor: pointer; list-style: none; line-height: 1.5; }
 .hst-det > summary::-webkit-details-marker { display: none; }
 .hst-det > summary::before { content: "+"; display: inline-block; width: 12px; color: var(--text2); font-weight: 700; }
 .hst-det[open] > summary::before { content: "-"; }
 .hst-det > summary:hover { color: var(--text2); }
 .hst-det > summary code { color: var(--text3); }
 .hst-fix { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-.hst-fix span { font-size: 9px; border: 1px solid; border-radius: 3px; padding: 1px 6px; line-height: 1.6; }
-.rg-gap { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 2px; }
-.rg-gap th { text-align: left; font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text3); font-weight: 700; padding: 0 10px 6px 0; border-bottom: 1px solid var(--border); }
+.hst-fix span { font-size: 11px; border: 1px solid; border-radius: 3px; padding: 1px 6px; line-height: 1.6; }
+.rg-gap { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 2px; }
+.rg-gap th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text3); font-weight: 700; padding: 0 10px 6px 0; border-bottom: 1px solid var(--border); }
 .rg-gap th em { font-style: normal; color: var(--text2); }
 .rg-gap td { padding: 7px 10px 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--border) 45%, transparent); line-height: 1.5; vertical-align: top; }
 .rg-gap td:first-child { color: var(--text); width: 44%; }

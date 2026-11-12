@@ -30,6 +30,8 @@
 // Series palette validated (dataviz six checks, dark surface): quantum
 // #8b6fe0, classical #26a0b8 — CVD dE 9.6, normal 17.9, contrast >= 3:1.
 // Pure client-side; no new deps; KaTeX from the same jsDelivr pins as /chsh.
+import { THEME_CSS } from '../styles/theme.js';
+
 export const DARWINISM_HTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,17 +40,18 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
 <title>Quantum Darwinism — watch objectivity emerge — PhysProof</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
 <style>
+${THEME_CSS}
   :root {
-    --bg: #0c0d12; --bg2: #15161d; --bg3: #1b1d27;
-    --fg: #e6e6e6; --fg-dim: #aaa; --fg-mute: #777;
-    --accent: #a28de8; --accent2: #7ad7f0;
-    --rule: #2a2b35;
-    --ok: #6dd58c; --warn: #e2b06c; --bad: #e26c7a;
-    --q: #8b6fe0; --c: #26a0b8;
+    --bg2-card: var(--bg1, #15161d); --bg3-card: var(--bg2, #1b1d27);
+    --fg: var(--text, #e6e6e6); --fg-dim: var(--text2, #aaa); --fg-mute: var(--text3, #777);
+    --accent2: var(--blue, #7ad7f0);
+    --rule: var(--border, #2a2b35);
+    --ok: var(--green, #6dd58c); --warn: var(--amber, #e2b06c); --bad: var(--red, #e26c7a);
+    --q: var(--purple, #8b6fe0); --c: var(--cyan, #26a0b8);
   }
-  html { background: var(--bg); color: var(--fg); }
+  html { background: var(--bg, #0c0d12); color: var(--fg); }
   body {
-    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+    font-family: var(--font-ui, 'Source Sans 3', system-ui, sans-serif);
     max-width: 820px; margin: 0 auto; padding: 2.4rem 1.2rem 6rem;
     line-height: 1.68; font-size: 14px;
   }
@@ -56,7 +59,7 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
   a:hover { color: var(--accent2); border-bottom-color: var(--accent2); }
   .back { display: inline-block; margin-bottom: 1.4rem; font-size: 12px; color: var(--fg-dim); border-bottom: 1px dotted var(--fg-dim); }
   .back:hover { color: var(--accent); border-bottom-color: var(--accent); }
-  h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.3rem; color: #fff; }
+  h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.3rem; color: var(--heading-color, var(--fg)); }
   .hook { color: var(--fg-dim); font-size: 13px; max-width: 740px; margin: 0 0 2rem; line-height: 1.65; }
   .hook strong { color: var(--fg); font-weight: 600; }
   h2 {
@@ -64,7 +67,7 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
     text-transform: uppercase; margin: 2rem 0 0.6rem; padding-bottom: 0.3rem;
     border-bottom: 1px solid var(--rule);
   }
-  code { font-family: inherit; background: var(--bg3); padding: 0.08em 0.4em; border-radius: 2px; font-size: 0.92em; color: var(--accent2); }
+  code { font-family: var(--font-mono, 'JetBrains Mono', monospace); background: var(--bg3-card); padding: 0.08em 0.4em; border-radius: 2px; font-size: 0.92em; color: var(--accent2); }
   .katex { font-size: 1em !important; }
 
   /* mode toggle */
@@ -562,22 +565,22 @@ record ensemble (Zwolak–Zurek $I = \\chi + D$).</p>
     // grid + y axis
     var gv = [0, 0.5, 1, 1.5, 2];
     gv.forEach(function(v) {
-      svg.appendChild(el("line", { x1: M.l, y1: yPix(v), x2: W - M.r, y2: yPix(v), stroke: "#22242e", "stroke-width": 1 }));
-      svg.appendChild(el("text", { x: M.l - 8, y: yPix(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#777" }, v.toFixed(1)));
+      svg.appendChild(el("line", { x1: M.l, y1: yPix(v), x2: W - M.r, y2: yPix(v), stroke: "var(--border)", "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: M.l - 8, y: yPix(v) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--text3)" }, v.toFixed(1)));
     });
     // x axis ticks
     [0, 0.25, 0.5, 0.75, 1].forEach(function(f) {
-      svg.appendChild(el("line", { x1: xPix(f), y1: H - M.b, x2: xPix(f), y2: H - M.b + 5, stroke: "#555", "stroke-width": 1 }));
-      svg.appendChild(el("text", { x: xPix(f), y: H - M.b + 18, "text-anchor": "middle", "font-size": 11, fill: "#777" }, f.toFixed(2)));
+      svg.appendChild(el("line", { x1: xPix(f), y1: H - M.b, x2: xPix(f), y2: H - M.b + 5, stroke: "var(--border2, #555)", "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: xPix(f), y: H - M.b + 18, "text-anchor": "middle", "font-size": 11, fill: "var(--text3)" }, f.toFixed(2)));
     });
-    svg.appendChild(el("text", { x: (M.l + W - M.r) / 2, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: "#999" }, "fragment fraction f = m / N"));
-    svg.appendChild(el("text", { x: 14, y: (M.t + H - M.b) / 2, "text-anchor": "middle", "font-size": 11, fill: "#999", transform: "rotate(-90 14 " + ((M.t + H - M.b) / 2) + ")" }, "I(S:F) / S(ρ_S)"));
+    svg.appendChild(el("text", { x: (M.l + W - M.r) / 2, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: "var(--text2)" }, "fragment fraction f = m / N"));
+    svg.appendChild(el("text", { x: 14, y: (M.t + H - M.b) / 2, "text-anchor": "middle", "font-size": 11, fill: "var(--text2)", transform: "rotate(-90 14 " + ((M.t + H - M.b) / 2) + ")" }, "I(S:F) / S(ρ_S)"));
 
     // reference lines: classical plateau (1), quantum ceiling (2), threshold (1-δ)
-    svg.appendChild(polyline([[M.l, yPix(1)], [W - M.r, yPix(1)]], "#6dd58c", 1.4, "5 5"));
-    svg.appendChild(polyline([[M.l, yPix(2)], [W - M.r, yPix(2)]], "#e2b06c", 1.4, "5 5"));
-    svg.appendChild(polyline([[M.l, yPix(1 - p.d)], [W - M.r, yPix(1 - p.d)]], "#555", 1, "2 4"));
-    svg.appendChild(el("text", { x: W - M.r - 3, y: yPix(1 - p.d) - 5, "text-anchor": "end", "font-size": 10, fill: "#777" }, "threshold (1−δ) = " + (1 - p.d).toFixed(2)));
+    svg.appendChild(polyline([[M.l, yPix(1)], [W - M.r, yPix(1)]], "var(--green, #6dd58c)", 1.4, "5 5"));
+    svg.appendChild(polyline([[M.l, yPix(2)], [W - M.r, yPix(2)]], "var(--amber, #e2b06c)", 1.4, "5 5"));
+    svg.appendChild(polyline([[M.l, yPix(1 - p.d)], [W - M.r, yPix(1 - p.d)]], "var(--text3, #555)", 1, "2 4"));
+    svg.appendChild(el("text", { x: W - M.r - 3, y: yPix(1 - p.d) - 5, "text-anchor": "end", "font-size": 11, fill: "var(--text3)" }, "threshold (1−δ) = " + (1 - p.d).toFixed(2)));
 
     // series
     function seriesPts(arr) {
@@ -588,18 +591,18 @@ record ensemble (Zwolak–Zurek $I = \\chi + D$).</p>
     var showQ = mode !== "classical";
     var showC = mode !== "quantum";
     if (showC) {
-      svg.appendChild(polyline(seriesPts(cur.c), "#26a0b8", 2));
-      if (p.N <= 24) for (var mc = 0; mc <= p.N; mc++) svg.appendChild(el("circle", { cx: xPix(mc / p.N), cy: yPix(cur.c[mc]), r: 2.6, fill: "#26a0b8", stroke: "#0c0d12", "stroke-width": 1 }));
-      svg.appendChild(el("text", { x: W - M.r - 3, y: yPix(cur.c[p.N]) + 14, "text-anchor": "end", "font-size": 10.5, fill: "#26a0b8" }, "classical χ/S"));
+      svg.appendChild(polyline(seriesPts(cur.c), "var(--c, #26a0b8)", 2));
+      if (p.N <= 24) for (var mc = 0; mc <= p.N; mc++) svg.appendChild(el("circle", { cx: xPix(mc / p.N), cy: yPix(cur.c[mc]), r: 2.6, fill: "var(--c, #26a0b8)", stroke: "var(--bg1, #0c0d12)", "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: W - M.r - 3, y: yPix(cur.c[p.N]) + 14, "text-anchor": "end", "font-size": 11, fill: "var(--c, #26a0b8)" }, "classical χ/S"));
     }
     if (showQ) {
-      svg.appendChild(polyline(seriesPts(cur.q), "#8b6fe0", 2));
-      if (p.N <= 24) for (var mq = 0; mq <= p.N; mq++) svg.appendChild(el("circle", { cx: xPix(mq / p.N), cy: yPix(cur.q[mq]), r: 2.6, fill: "#8b6fe0", stroke: "#0c0d12", "stroke-width": 1 }));
-      svg.appendChild(el("text", { x: W - M.r - 3, y: yPix(cur.q[p.N]) - 7, "text-anchor": "end", "font-size": 10.5, fill: "#8b6fe0" }, "quantum I/S"));
+      svg.appendChild(polyline(seriesPts(cur.q), "var(--q, #8b6fe0)", 2));
+      if (p.N <= 24) for (var mq = 0; mq <= p.N; mq++) svg.appendChild(el("circle", { cx: xPix(mq / p.N), cy: yPix(cur.q[mq]), r: 2.6, fill: "var(--q, #8b6fe0)", stroke: "var(--bg1, #0c0d12)", "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: W - M.r - 3, y: yPix(cur.q[p.N]) - 7, "text-anchor": "end", "font-size": 11, fill: "var(--q, #8b6fe0)" }, "quantum I/S"));
       // 2025 superconducting full-environment marker (≈1.83·S; no stated uncertainty)
       var mx = xPix(1), my = yPix(1.83);
-      svg.appendChild(el("path", { d: "M " + mx + " " + (my - 5) + " L " + (mx + 5) + " " + my + " L " + mx + " " + (my + 5) + " L " + (mx - 5) + " " + my + " Z", fill: "none", stroke: "#e2b06c", "stroke-width": 1.5 }));
-      svg.appendChild(el("text", { x: mx - 9, y: my + 4, "text-anchor": "end", "font-size": 10, fill: "#e2b06c" }, "≈1.83 (2025 supercond., f=1)"));
+      svg.appendChild(el("path", { d: "M " + mx + " " + (my - 5) + " L " + (mx + 5) + " " + my + " L " + mx + " " + (my + 5) + " L " + (mx - 5) + " " + my + " Z", fill: "none", stroke: "var(--amber, #e2b06c)", "stroke-width": 1.5 }));
+      svg.appendChild(el("text", { x: mx - 9, y: my + 4, "text-anchor": "end", "font-size": 11, fill: "var(--amber, #e2b06c)" }, "≈1.83 (2025 supercond., f=1)"));
     }
 
     // hover layer
