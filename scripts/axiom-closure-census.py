@@ -15,10 +15,14 @@ The one primitive two honesty questions share, computed ONCE and cached:
     `genuine` to it. This census is the kernel-truth side of that join.
 
 Method (same harness as generate-guards.py's kernel-sorry query): a scratch
-Lean executable privately imports `PhysProof` and walks every constant declared by a module rooted
-at `PhysProof` (including global names and extensions of other namespaces;
-including private and generated internal constants), runs
-`Lean.collectAxioms`, and prints one TSV row
+Lean executable privately imports `PhysProof` and walks every constant attributed to a module
+rooted at `PhysProof`: the first module, in import order, whose own constant list
+declares it (including global names and extensions of other namespaces;
+including private and generated internal constants). A project re-declaration
+of a constant first declared upstream is not scanned; its body is checked by the
+table cross-check instead. It answers each with Lean's `collectAxioms`
+(reproduced over the tables read from module data, so no imported code runs),
+and prints one TSV row
 per declaration whose closure contains anything beyond the three kernel axioms
 (propext, Classical.choice, Quot.sound). Rows carry the declaring module so
 Python-side joins can disambiguate short names by file.
@@ -104,7 +108,7 @@ PUBLISH_REFUSED_EXIT = 4  # --publish-mode: "this tree cannot be measured"
 PUBLISH_TIMEOUT = 600     # --publish-mode default query bound (DESIGN §5.2)
 # Version of the table-free cross-check carried in `table_check`; a census
 # without it, or with any disagreement, is not current (leanprover/lean4#15226).
-TABLE_CHECK_METHOD = "kernel-reverse-walk-v3"
+TABLE_CHECK_METHOD = "kernel-reverse-walk-v4"
 
 QUERY = r'''import Lean
 
@@ -167,29 +171,48 @@ unsafe def main : IO Unit := do
   -- also declared outside the upstream roots is never treated as upstream.
   let mut declModMut : Std.HashMap Name Nat := {}
   let mut outsideMut : NameSet := {}
+  -- Every module that declares a name (realized lemmas can be declared by
+  -- several); used to check that each module's table speaks only for its own.
+  let mut declaredInMut : Std.HashMap Name (Array Nat) := {}
   for i in [0:env.header.moduleData.size] do
     let up := upstream.contains env.header.moduleNames[i]!.getRoot
     for n in env.header.moduleData[i]!.constNames do
       unless declModMut.contains n do declModMut := declModMut.insert n i
       unless up do outsideMut := outsideMut.insert n
+      declaredInMut := declaredInMut.alter n fun | some a => some (a.push i) | none => some #[i]
   let declMod := declModMut
   let declaredOutside := outsideMut
+  let declaredIn := declaredInMut
   -- The per-module axiom tables `collectAxioms` reads, taken from the module
   -- data, and Lean's lookup into them (`ExportedAxiomsState.find?`): the module
   -- `getModuleIdxFor?` names, then a binary search of its sorted table. A module
   -- outside the upstream roots that declares constants but carries no table
   -- would make the comparison below compare the walk with itself; it is counted.
+  -- Lean keeps the LAST record of an extension when a module carries several
+  -- (`setImportedEntries`), so the census reads the last too, and refuses a
+  -- module that carries more than one, or whose table speaks for a name the
+  -- module does not declare (third adversarial review, 2026-11-09: a build-time
+  -- `#eval` can push a second record). A module with no record counts only if
+  -- it declares a non-private constant; an all-private module exports nothing.
   let isAxiomTable : Name → Bool := fun n =>
     n.toString == "_private.Lean.Util.CollectAxioms.0.Lean.exportedAxiomsExt"
   let mut tblMut : Array (Array (Name × Array Name)) := #[]
   let mut tablesMissing := 0
+  let mut duplicateTables := 0
+  let mut foreignEntries := 0
   for i in [0:env.header.moduleData.size] do
     let d := env.header.moduleData[i]!
-    match d.entries.find? (isAxiomTable ·.1) with
-    | some (_, es) => tblMut := tblMut.push (unsafeCast es)
+    let records := d.entries.filter (isAxiomTable ·.1)
+    if records.size > 1 then duplicateTables := duplicateTables + 1
+    match records.back? with
+    | some (_, es) =>
+      let table : Array (Name × Array Name) := unsafeCast es
+      for (n, _) in table do
+        unless (declaredIn.getD n #[]).contains i do foreignEntries := foreignEntries + 1
+      tblMut := tblMut.push table
     | none =>
       tblMut := tblMut.push #[]
-      if d.constNames.size > 0 && !upstream.contains env.header.moduleNames[i]!.getRoot then
+      if d.constNames.any (fun n => !isPrivateName n) && !upstream.contains env.header.moduleNames[i]!.getRoot then
         tablesMissing := tablesMissing + 1
   let tbls := tblMut
   let extFind? : Name → Option (Array Name) := fun c =>
@@ -232,8 +255,12 @@ unsafe def main : IO Unit := do
     scanned.modify (· + 1)
     -- Exactly what `collectAxioms name` returns: a fresh state per declaration.
     let axioms := ((censusCollect privateEnv extFind? name).run {}).2.seen.find? name |>.getD #[]
+    -- Unsafe axioms (`lcProof`, reached through `unsafeCast`) are left out on
+    -- both sides: only unsafe declarations reach them, and the walk does not
+    -- seed them (third adversarial review, 2026-11-09: a false alarm).
+    let isUnsafeAxiom (a : Name) : Bool := (privateEnv.find? a).any (·.isUnsafe)
     let extra := axioms.filter fun a =>
-      !(a == ``propext || a == ``Classical.choice || a == ``Quot.sound)
+      !(a == ``propext || a == ``Classical.choice || a == ``Quot.sound) && !isUnsafeAxiom a
     tables.modify (·.insert name extra)
     unless printable name && printable modName && extra.all printable do
       unprintable.modify (· + 1)
@@ -266,27 +293,34 @@ unsafe def main : IO Unit := do
         unless upstream.contains imp.module.getRoot do
           unless breach.contains m do breach := breach.push m
   let refsSorry (e : Expr) : Bool := (e.find? (·.isConstOf ``sorryAx)).isSome
-  let mut rev : Std.HashMap Name (Array Name) := {}
-  let mut seeds : Array Name := #[``sorryAx]
+  let refsSorryCI (ci : ConstantInfo) : Bool := match ci with
+    | .defnInfo v => refsSorry v.type || refsSorry v.value
+    | .thmInfo v => refsSorry v.type || refsSorry v.value
+    | .opaqueInfo v => refsSorry v.type || refsSorry v.value
+    | _ => refsSorry ci.type
+  let isStandard (n : Name) : Bool := n == ``propext || n == ``Classical.choice || n == ``Quot.sound
+  -- The upstream checks read what each upstream-rooted module itself declares,
+  -- not the merged view: a project copy of an upstream name must not switch
+  -- them off (third adversarial review, 2026-11-09).
   let mut foreign : Array Name := #[]
   let mut upSorry : Array Name := #[]
+  for i in [0:env.header.moduleData.size] do
+    unless upstream.contains env.header.moduleNames[i]!.getRoot do continue
+    for ci in env.header.moduleData[i]!.constants do
+      let n := ci.name
+      if ci.isUnsafe || n == ``sorryAx then continue
+      if ci matches .axiomInfo _ then
+        unless isStandard n || foreign.contains n do foreign := foreign.push n
+      else if refsSorryCI ci then
+        unless upSorry.contains n do upSorry := upSorry.push n
+  let mut rev : Std.HashMap Name (Array Name) := {}
+  let mut seeds : Array Name := #[``sorryAx]
   let mut nodes := 0
   for (n, ci) in env.constants.map₁.toList do
     let root := (modOf n).getRoot
-    let standard := n == ``propext || n == ``Classical.choice || n == ``Quot.sound
-    if upstream.contains root && !declaredOutside.contains n then
-      if ci matches .axiomInfo _ && !ci.isUnsafe && !standard && n != ``sorryAx then
-        foreign := foreign.push n
-      else if !ci.isUnsafe && n != ``sorryAx then
-        let direct := match ci with
-          | .defnInfo v => refsSorry v.type || refsSorry v.value
-          | .thmInfo v => refsSorry v.type || refsSorry v.value
-          | .opaqueInfo v => refsSorry v.type || refsSorry v.value
-          | _ => refsSorry ci.type
-        if direct then upSorry := upSorry.push n
-      continue
+    if upstream.contains root && !declaredOutside.contains n then continue
     nodes := nodes + 1
-    if ci matches .axiomInfo _ && !standard then
+    if ci matches .axiomInfo _ && !isStandard n && !ci.isUnsafe then
       seeds := seeds.push n
     let deps := match ci with
       | .axiomInfo v => v.type.getUsedConstants
@@ -325,12 +359,51 @@ unsafe def main : IO Unit := do
         rows.modify (·.push s!"TABLE_MISMATCH\t{name}\t{csv missing}\t{csv surplus}")
         printedMismatches := printedMismatches + 1
       else unprintable.modify (· + 1)
+  -- A project module's own copy of a constant that the environment attributes
+  -- to another module (Lean accepts a re-declaration it subsumes) is not
+  -- scanned. Its own body is checked here instead: it must reach no
+  -- non-standard axiom (third adversarial review, 2026-11-09: a `sorry` proof
+  -- under a Mathlib theorem's name was neither scanned nor checked).
+  let seedSet := seeds.foldl (·.insert ·) ({} : NameSet)
+  let mut redeclared : Array Name := #[]
+  for i in [0:env.header.moduleData.size] do
+    unless env.header.moduleNames[i]!.getRoot == `PhysProof do continue
+    for ci in env.header.moduleData[i]!.constants do
+      -- Attributed to this module, or to another project module (a realized
+      -- lemma declared by several): scanned there.
+      if let some j := declMod.get? ci.name then
+        if j == i || env.header.moduleNames[j]!.getRoot == `PhysProof then continue
+      -- Attributed outside the project. If the environment holds this very
+      -- body, it is a walk node (declared outside the upstream roots) and its
+      -- walked closure says whether it is impure; otherwise its own body is
+      -- checked, dependency by dependency.
+      let same := match ci, env.find? ci.name with
+        | .thmInfo a, some (.thmInfo b) => a.type == b.type && a.value == b.value
+        | .defnInfo a, some (.defnInfo b) => a.type == b.type && a.value == b.value
+        | .opaqueInfo a, some (.opaqueInfo b) => a.type == b.type && a.value == b.value
+        | a, some b => a.type == b.type && a.isAxiom == b.isAxiom
+        | _, none => false
+      if same then
+        unless (walked.getD ci.name #[]).isEmpty || redeclared.contains ci.name do
+          redeclared := redeclared.push ci.name
+        continue
+      let deps := match ci with
+        | .axiomInfo v => #[ci.name] ++ v.type.getUsedConstants
+        | .defnInfo v => v.type.getUsedConstants ++ v.value.getUsedConstants
+        | .thmInfo v => v.type.getUsedConstants ++ v.value.getUsedConstants
+        | .opaqueInfo v => v.type.getUsedConstants ++ v.value.getUsedConstants
+        | .inductInfo v => v.type.getUsedConstants ++ v.ctors.toArray
+        | _ => ci.type.getUsedConstants
+      let impure := deps.any fun d =>
+        (seedSet.contains d && !isStandard d) || !(walked.getD d #[]).isEmpty ||
+          foreign.contains d || upSorry.contains d
+      if impure && !redeclared.contains ci.name then redeclared := redeclared.push ci.name
   -- Each list prints only its printable names; the rest join the count.
   let mut csvs : Array String := #[]
-  for xs in [foreign, upSorry, breach] do
+  for xs in [foreign, upSorry, breach, redeclared] do
     unprintable.modify (· + (xs.filter (!printable ·)).size)
     csvs := csvs.push (",".intercalate ((xs.filter printable).toList.map toString))
-  rows.modify (·.push s!"TABLE_CHECK\t{nodes}\t{seeds.size}\t{compared}\t{csvs[0]!}\t{csvs[1]!}\t{csvs[2]!}\t{← unprintable.get}\t{← unattributed.get}\t{printedMismatches}\t{tablesMissing}")
+  rows.modify (·.push s!"TABLE_CHECK\t{nodes}\t{seeds.size}\t{compared}\t{csvs[0]!}\t{csvs[1]!}\t{csvs[2]!}\t{← unprintable.get}\t{← unattributed.get}\t{printedMismatches}\t{tablesMissing}\t{duplicateTables}\t{foreignEntries}\t{csvs[3]!}")
   IO.println "CENSUS_START"
   IO.println s!"SCANNED\t{← scanned.get}"
   IO.println s!"PURE\t{← pure.get}"
@@ -583,7 +656,7 @@ def parse_query_output(stdout: str) -> dict:
                 raise ValueError("duplicate/malformed query module")
             modules.append(parts[1])
         elif parts[0] == "TABLE_CHECK":
-            if table_check is not None or len(parts) != 11:
+            if table_check is not None or len(parts) != 14:
                 raise ValueError("duplicate/malformed axiom-table check")
             csv = lambda field: sorted(a for a in field.split(",") if a)
             table_check = {"method": TABLE_CHECK_METHOD, "nodes": int(parts[1]),
@@ -594,7 +667,10 @@ def parse_query_output(stdout: str) -> dict:
                            "unprintable_names": int(parts[7]),
                            "unattributed_constants": int(parts[8]),
                            "printed_mismatches": int(parts[9]),
-                           "modules_without_axiom_table": int(parts[10])}
+                           "modules_without_axiom_table": int(parts[10]),
+                           "duplicate_axiom_tables": int(parts[11]),
+                           "foreign_table_entries": int(parts[12]),
+                           "redeclared_impure": csv(parts[13])}
         elif parts[0] == "TABLE_MISMATCH":
             if len(parts) != 4 or not parts[1] or parts[1] in {m["name"] for m in mismatches}:
                 raise ValueError("duplicate/malformed axiom-table mismatch")
@@ -775,8 +851,18 @@ def table_check_reasons(census) -> list[str]:
         reasons.append("axiom-table cross-check cannot see upstream axioms "
                        f"{check['foreign_axioms'][:3]}")
     if any(not isinstance(check.get(k), list) or not all(isinstance(a, str) and a for a in check[k])
-           for k in ("foreign_axioms", "upstream_sorry", "upstream_imports_outside")):
+           for k in ("foreign_axioms", "upstream_sorry", "upstream_imports_outside", "redeclared_impure")):
         reasons.append("axiom-table cross-check incomplete (an upstream list is missing or malformed)")
+    for key, what in (("duplicate_axiom_tables", "module(s) carry more than one axiom-table record, "
+                       "and Lean reads only the last"),
+                      ("foreign_table_entries", "axiom-table entr(y/ies) speak for a name the module "
+                       "does not declare")):
+        if type(check.get(key)) is not int or check[key] != 0:
+            reasons.append(f"{check.get(key)} {what}")
+    if check.get("redeclared_impure"):
+        reasons.append("project modules re-declare constants the environment attributes elsewhere, "
+                       "and their own bodies reach a non-standard axiom: "
+                       f"{check['redeclared_impure'][:3]}")
     if (type(check.get("modules_without_axiom_table")) is not int
             or check["modules_without_axiom_table"] != 0):
         reasons.append(f"{check.get('modules_without_axiom_table')} non-upstream module(s) carry no "
@@ -925,7 +1011,7 @@ def _hermetic_checks() -> list:
     good = ("CENSUS_START\nSCANNED\t4\nPURE\t2\n"
             "PURE_NAME\tPhysProof.a\tPhysProof.M\nPURE_NAME\tPhysProof.b\tPhysProof.N\n"
             "PhysProof.c\tPhysProof.M\tsorryAx\nPhysProof.d\tPhysProof.N\tPhysProof.ax\n"
-            "TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t0\t0\nCENSUS_END\n")
+            "TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t0\t0\t0\t0\t\nCENSUS_END\n")
     c = parse_query_output(good)
     if c["module_totals"] != {"PhysProof.M": {"pure": 1, "impure": 1},
                               "PhysProof.N": {"pure": 1, "impure": 1}}:
@@ -978,47 +1064,56 @@ def _hermetic_checks() -> list:
     # (h15)-(h21) the table-free cross-check (leanprover/lean4#15226). Each
     # refusal branch is planted; a clean complete check is the control.
     def with_check(check_row, extra=""):
-        return good.replace("TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t0\t0\n", extra + check_row)
+        return good.replace("TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t0\t0\t0\t0\t\n", extra + check_row)
     if table_check_reasons(c):
         fails.append(f"(h15) a clean, complete table check was refused: {table_check_reasons(c)}")
     if not table_check_reasons({"scanned": 4}):
         fails.append("(h16) a census without the table check was vouched for")
     dropped_ax = parse_query_output(with_check(
-        "TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t1\t0\n", "TABLE_MISMATCH\tPhysProof.a\tsorryAx\t\n"))
+        "TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t1\t0\t0\t0\t\n", "TABLE_MISMATCH\tPhysProof.a\tsorryAx\t\n"))
     if not any("disagree" in r for r in table_check_reasons(dropped_ax)):
         fails.append("(h17) a table that dropped sorryAx was accepted")
-    if not table_check_reasons(parse_query_output(with_check("TABLE_CHECK\t9\t2\t3\t\t\t\t0\t0\t0\t0\n"))):
+    if not table_check_reasons(parse_query_output(with_check("TABLE_CHECK\t9\t2\t3\t\t\t\t0\t0\t0\t0\t0\t0\t\n"))):
         fails.append("(h18) a table check that compared fewer declarations than scanned was accepted")
-    if not table_check_reasons(parse_query_output(with_check("TABLE_CHECK\t9\t2\t4\tMathlib.ax\t\t\t0\t0\t0\t0\n"))):
+    if not table_check_reasons(parse_query_output(with_check("TABLE_CHECK\t9\t2\t4\tMathlib.ax\t\t\t0\t0\t0\t0\t0\t0\t\n"))):
         fails.append("(h19) a table check blind to an upstream axiom was accepted")
     # (h22)-(h24) what the walk leaves unwalked must be shown to be empty
     # (adversarial review, 2026-11-09): sorry inside an upstream library, an
     # upstream-rooted module importing a module outside the upstream roots, and
     # a name that could split a row.
     for label, row in (("(h22) a sorry inside an upstream library",
-                        "TABLE_CHECK\t9\t2\t4\t\tBatteries.Opq\t\t0\t0\t0\t0\n"),
+                        "TABLE_CHECK\t9\t2\t4\t\tBatteries.Opq\t\t0\t0\t0\t0\t0\t0\t\n"),
                        ("(h23) an upstream-rooted module importing a project module",
-                        "TABLE_CHECK\t9\t2\t4\t\t\tMathlib.Evil\t0\t0\t0\t0\n"),
+                        "TABLE_CHECK\t9\t2\t4\t\t\tMathlib.Evil\t0\t0\t0\t0\t0\t0\t\n"),
                        ("(h24) an unprintable name",
-                        "TABLE_CHECK\t9\t2\t4\t\t\t\t1\t0\t0\t0\n")):
+                        "TABLE_CHECK\t9\t2\t4\t\t\t\t1\t0\t0\t0\t0\t0\t\n")):
         if not table_check_reasons(parse_query_output(with_check(row))):
             fails.append(f"{label} was accepted")
     # (h26)-(h30) v3 (second adversarial review, 2026-11-09): provenance, the
     # printed mismatch count, one block with nothing after it, strict lists.
-    if not table_check_reasons(parse_query_output(with_check("TABLE_CHECK\t9\t2\t4\t\t\t\t0\t3\t0\t0\n"))):
+    if not table_check_reasons(parse_query_output(with_check("TABLE_CHECK\t9\t2\t4\t\t\t\t0\t3\t0\t0\t0\t0\t\n"))):
         fails.append("(h26) constants with no declaring module were accepted")
-    if not table_check_reasons(parse_query_output(with_check("TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t0\t2\n"))):
+    if not table_check_reasons(parse_query_output(with_check("TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t0\t2\t0\t0\t\n"))):
         fails.append("(h31) project modules without an axiom table were accepted")
+    # (h32)-(h34) v4 (third adversarial review, 2026-11-09).
+    for label, row in (("(h32) a module with two axiom-table records",
+                        "TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t0\t0\t1\t0\t\n"),
+                       ("(h33) a table entry for a name its module does not declare",
+                        "TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t0\t0\t0\t3\t\n"),
+                       ("(h34) a project re-declaration whose own body uses sorry",
+                        "TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t0\t0\t0\t0\tMathlib.foo\n")):
+        if not table_check_reasons(parse_query_output(with_check(row))):
+            fails.append(f"{label} was accepted")
     loose = parse_query_output(good)
     loose["table_check"].pop("upstream_sorry")
     if not table_check_reasons(loose):
         fails.append("(h30) a table check without its upstream-sorry list was accepted")
     for label, text in (("(h27) a mismatch count that disagrees with the rows",
-                         with_check("TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t1\t0\n")),
+                         with_check("TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t1\t0\t0\t0\t\n")),
                         ("(h28) output after the census block", good + "PURE_NAME\tPhysProof.x\tPhysProof.M\n"),
                         ("(h29) a second census block", good + good),
                         ("(h20) duplicate table check",
-                         with_check("TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t0\t0\nTABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t0\t0\n")),
+                         with_check("TABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t0\t0\t0\t0\t\nTABLE_CHECK\t9\t2\t4\t\t\t\t0\t0\t0\t0\t0\t0\t\n")),
                         ("(h21) query output without its table check", with_check("")),
                         ("(h25) a v1 table check without the upstream fields",
                          with_check("TABLE_CHECK\t9\t2\t4\t\n"))):
@@ -1194,7 +1289,7 @@ def main() -> int:
               f"{anchor_global} censused; "
               f"module_totals over {len(mt)} modules sum to pure "
               f"{census['pure']} and scanned {census['scanned']}; "
-              f"hermetic fixtures h1-h31 pass")
+              f"hermetic fixtures h1-h34 pass")
         return 0
 
     if args.summary or True:

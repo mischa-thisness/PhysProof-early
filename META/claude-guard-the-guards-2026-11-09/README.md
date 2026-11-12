@@ -137,6 +137,54 @@ The corrected acknowledgement matrix ([replay-ack-mutants-v3.json](replay-ack-mu
 reports effective workers 1 and 2. With the skip-last mutant, the old adapter reads CLEAN at
 both, and the new adapter fails at both.
 
+## Third review and v4
+
+A third review of v3, by the same method, reproduced eight findings
+([adversarial-review-3.json](adversarial-review-3.json)). v4 (`kernel-reverse-walk-v4`) handles each:
+
+- **RF-1.** A build-time `#eval` could push a second axiom-table record. Lean reads the last record
+  and the census read the first. The census now reads the last, and refuses a module with more
+  than one record or a table entry for a name the module does not declare.
+- **RF-3 and AW-2.** A project module can re-declare an upstream theorem with a `sorry` or a project
+  axiom as its proof. It was attributed upstream and never scanned. Its own body is now checked
+  (`redeclared_impure`).
+- **AW-1.** A project copy of an upstream axiom switched off the foreign-axiom check. The upstream
+  checks now read each upstream module's own declarations.
+- **RF-2 and AW-3.** Two false alarms are gone: unsafe axioms (`lcProof`) on the table side, and
+  modules whose declarations are all private.
+- **CC-1.** The coverage receipt's worker count was only the wrapper's input. The adapter now
+  writes its own attestation (`.lake/envcheck-adapter-loop.json`): the count, the loop taken and
+  which worker started each module. The controls read that.
+- **CC-2.** At two workers only worker 1 ever met the planted bypass. The control now runs two
+  placements, and the attestation shows workers 0 and 1 each rejecting it.
+
+Results ([review-probes-v4.json](review-probes-v4.json),
+[compiled-honesty-runs-v4.json](compiled-honesty-runs-v4.json)):
+
+- Every attack probe that could be run is refused: 25 probe builds. Three more need a Mathlib
+  build path and were not rerun as built; their two rebuilt variants are among the 25.
+- The 8 accepted probes are the two false-alarm cases (unsafe axioms, all-private modules) and an
+  honest control.
+- On the live tree, v4 still matches Lean's `collectAxioms` for all 69,731 declarations. Every new
+  field is zero or empty, and the query takes 83 s.
+- The real control run passes. Four planted faults fail their controls:
+  - comparison silenced: `table_drop_accounted`;
+  - bypass well-typed: `replay_rejects_bypass`;
+  - one-worker loop dishonest: `replay_ack_detects_skip` and `replay_rejects_bypass`;
+  - adapter reverted to its pre-2026-11-09 version: all three replay controls, since it writes no
+    attestation.
+
+**Limit.** Code run at build time (`#eval`, `run_cmd`, or `initialize` doing IO) can rewrite any
+file the census reads. Reading build outputs cannot defend against that; review of metaprograms
+and kernel replay are the answer there.
+
+**Not reviewed a fourth time.** Mischa asked on 2026-11-12 to conserve usage, so v4's checks are the
+probes, mutants and tests above, not another independent round.
+
+Corrections to earlier sections: the test evidence has 88 lines, not 89, and
+`replay-ack-mutants.py` now writes `ack-mutants-v3.json`, the file committed here as
+`replay-ack-mutants-v3.json`.
+
 ## For the integrator
 
 The census script's bytes are part of the instrument binding, so after the merge the committed

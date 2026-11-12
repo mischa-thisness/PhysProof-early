@@ -764,9 +764,9 @@ scanned declaration's non-standard axioms with the table's answer
 (`table_check` in the census). A missing, partial or disagreeing check makes
 the census not current, so every consumer shows unknown counts instead of
 trusting a guard that may have passed wrongly. On 2026-11-09 the check found
-0 disagreements over 69,731 declarations. The query takes about 88 s, against
-23 s without the check; most of the difference is the upstream `sorryAx` scan
-described below. Only an importing module is exposed: a guard in the module
+0 disagreements over 69,731 declarations. The query takes about 90 s, against
+23 s for the first version of the check; most of the difference is the
+upstream `sorryAx` scan described below. Only an importing module is exposed: a guard in the module
 that defines the structure is not fooled.
 
 No imported code runs in the census process. It imports with environment
@@ -809,6 +809,26 @@ attempt. The one probe it accepts is the `initialize` that forged a clean
 block: under v3 that code never runs, so the census reports the theorem's
 axiom.
 
+A third review (v3, same method) built eight more probes, and v4
+(`kernel-reverse-walk-v4`) handles each:
+- A build-time `#eval` can add a second axiom-table record to a module. Lean
+  reads the last record and the census read the first. The census now reads the
+  last, and refuses a module with more than one record or a table entry for a
+  name the module does not declare.
+- A project module can re-declare an upstream theorem (Lean accepts a
+  re-declaration it subsumes), with a `sorry` or a project axiom as its proof.
+  It was attributed upstream and never scanned. Its own body is now checked and
+  refused if it reaches a non-standard axiom.
+- A project copy of an upstream axiom switched off the foreign-axiom check. The
+  upstream checks now read each upstream module's own declarations.
+- Two false alarms are gone: unsafe axioms (`lcProof`) on the table side, and
+  modules whose declarations are all private.
+
+Out of scope: arbitrary code run at build time (an `#eval`, `run_cmd` or
+`initialize` doing IO) can rewrite any artifact the census reads, including
+other modules' compiled files. No reading of build outputs survives that; the
+answer there is review of metaprograms and replay of the kernel environment.
+
 **`debug.skipKernelTC` leaves no trace.** A declaration added under it never
 reaches the kernel, and `#print axioms` reports nothing. Only replay sees it.
 
@@ -827,14 +847,16 @@ so they are not part of `make test` or `make integrity`:
 
 | Control | Requires |
 |---|---|
-| `replay_rejects_bypass` | `tests/compiled-honesty/KernelBypass.lean` builds and its `assert_pure_kernel` passes (the known blind spot), and the real `envcheck.sh` rejects it with the kernel's own message |
+| `replay_rejects_bypass` | `tests/compiled-honesty/KernelBypass.lean` builds and its `assert_pure_kernel` passes (the known blind spot), and the real `envcheck.sh` rejects it with the kernel's own message, in two placements, so that at two workers each worker's loop is the one that meets it |
 | `replay_clean` | a clean package replays CLEAN |
 | `replay_ack_detects_skip` | the real adapter, mutated so each replay loop skips its last module, is refused on its acknowledgements at one and at two workers; an adapter that acknowledges its input list instead reads CLEAN and fails this |
-
 | `table_drop_accounted` | at least one planted drop is reproduced; every planted carrier in `TableDrop.lean` / `TableDropUse.lean` is either reported by the table or caught by the census; no mismatch shows the walk missing something the table has, or names anything outside the fixture; and the census refuses for the disagreement and for nothing else |
 
-Every replay control runs once with `ENVCHECK_WORKERS=1` and once with `2`, and
-each run must report, in its coverage receipt, the count it was given.
+Every replay control runs once with `ENVCHECK_WORKERS=1` and once with `2`.
+The adapter writes its own attestation beside the module list
+(`.lake/envcheck-adapter-loop.json`): the count it parsed, the loop it took, and
+which worker started each module. Each run must attest the count it was given
+and the loop that count selects.
 `ENVCHECK_WORKERS` is what `envcheck.sh` reads; it sets the adapter's own
 variable itself. Until the second review the controls passed the adapter's
 variable, which `envcheck.sh` overwrote, so every run used the Linux default of

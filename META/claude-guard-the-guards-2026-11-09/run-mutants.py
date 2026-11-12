@@ -18,9 +18,9 @@ def m2(s):
 def m4(s):
     # The one-worker loop swallows kernel errors and acknowledges its input
     # list (second adversarial review, C1); the skip-last mutation still applies.
-    old = '      for arg in arr do\n        replayFromImports arg.toName\n        replayed := replayed.push arg'
+    old = '          replayFromImports arg.toName\n          replayed := replayed.push arg'
     assert s.count(old) == 1
-    return s.replace(old, '      for arg in arr do\n        replayFromImports arg.toName <|> pure ()\n      replayed := arr')
+    return s.replace(old, '          replayFromImports arg.toName <|> pure ()\n          replayed := arr')
 MUTANTS = [('M1-census-comparison-silenced', 'scripts/axiom-closure-census.py', m1),
            ('M2-bypass-well-typed', 'tests/compiled-honesty/KernelBypass.lean', m2),
            ('M3-adapter-reverted', 'scripts/EnvcheckCoverage.lean', lambda s: OLD_ADAPTER.read_text()),

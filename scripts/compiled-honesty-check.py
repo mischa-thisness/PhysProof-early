@@ -38,8 +38,7 @@ TRUST_CASES = {'replay_rejects_bypass', 'replay_clean', 'replay_ack_detects_skip
 # module. An honest adapter acknowledges only what it replayed, so envcheck.sh
 # must then refuse; an adapter that acknowledges its input list instead (the
 # version before 2026-11-09) reads CLEAN, and the control fails.
-ACK_MUTATIONS = (('      for arg in arr do\n        replayFromImports arg.toName',
-                  '      for arg in arr.pop do\n        replayFromImports arg.toName'),
+ACK_MUTATIONS = (('for arg in arr do\n          started.modify', 'for arg in arr.pop do\n          started.modify'),
                  ('while h : idx < arr.size do', 'while h : idx + 1 < arr.size do'))
 ACK_REFUSAL = 'replay acknowledgements did not match the exact module census'
 SEMANTIC_EXPECTATIONS = {'semantic_base': 'pass', 'changed_type': 'review_required',
@@ -321,24 +320,37 @@ def replay_runs(package, timeout):
     run used the platform default and the one-worker loop never ran). Each run
     records the worker count its coverage receipt reports, read fresh."""
     runs = []
-    receipt_path = package / '.lake/envcheck-coverage.json'
+    # The adapter's own attestation (third adversarial review, 2026-11-09): the
+    # coverage receipt's count is only the wrapper's input.
+    attestation = package / '.lake/envcheck-adapter-loop.json'
     for workers in REPLAY_WORKERS:
-        receipt_path.unlink(missing_ok=True)
+        attestation.unlink(missing_ok=True)
         log = package / f'envcheck-w{workers}.log'
         receipt = command(['bash', 'scripts/envcheck.sh', '--force'], package, log,
                           max(timeout, 300), {'ENVCHECK_WORKERS': workers})
         try:
-            effective = json.loads(receipt_path.read_text()).get('workers')
+            loop = json.loads(attestation.read_text())
         except (OSError, ValueError):
-            effective = None
-        runs.append({'workers': workers, 'effective_workers': effective,
+            loop = {}
+        runs.append({'workers': workers, 'effective_workers': loop.get('workers'),
+                     'branch': loop.get('branch'), 'started': loop.get('started'),
                      'receipt': receipt, 'log': log.read_text()})
     return runs
 
 
 def ran_as_requested(run):
+    """The adapter itself says it ran with the requested count, in the loop that count selects."""
     return (not run['receipt'].get('timed_out') and run['receipt'].get('exit_code') is not None
-            and str(run.get('effective_workers')) == run['workers'])
+            and str(run.get('effective_workers')) == run['workers']
+            and run.get('branch') == ('single' if run['workers'] == '1' else 'strided'))
+
+
+def bypass_worker(run):
+    """The worker the adapter says started the planted bypass module, or None."""
+    for row in run.get('started') or []:
+        if isinstance(row, dict) and row.get('module') == MODULE:
+            return row.get('worker')
+    return None
 
 
 def assess_ack_mutant(runs):
@@ -366,25 +378,40 @@ def trust_controls(output, corpus, copied, timeout):
         else:
             runs = replay_runs(package, timeout)
             row['replays'] = [{'workers': r['workers'], 'effective_workers': r['effective_workers'],
-                               **r['receipt']} for r in runs]
+                               'branch': r['branch'], **r['receipt']} for r in runs]
             row['passed'] = assess_ack_mutant(runs)
     rows.append(row)
-    for label, source, expect_reject in (('replay_rejects_bypass', 'KernelBypass.lean', True),
-                                         ('replay_clean', 'Clean.lean', False)):
-        package = fixture_package(output, label, copied, {MODULE: (corpus / source).read_text()})
+    # The bypass control runs in two packages: alone, and behind a clean module
+    # that sorts first. At two workers the planted module then lands on worker
+    # 1 in one and worker 0 in the other, so each worker's loop must reject it
+    # (third adversarial review, 2026-11-09: only worker 1 ever saw it).
+    placements = (('replay_rejects_bypass', {MODULE: (corpus / 'KernelBypass.lean').read_text()}, True),
+                  ('replay_rejects_bypass_padded',
+                   {'PhysProof.AaaPadding': 'theorem PhysProof.AaaPadding.padding : True := trivial\n',
+                    MODULE: (corpus / 'KernelBypass.lean').read_text()}, True),
+                  ('replay_clean', {MODULE: (corpus / 'Clean.lean').read_text()}, False))
+    sub = {}
+    for label, modules, expect_reject in placements:
+        package = fixture_package(output, label, copied, modules)
         build = command(['bash', 'scripts/lake-build.sh', 'PhysProof'], package, package / 'build.log', timeout)
-        row = {'case': label, 'build': build, 'expected_replay': 'reject' if expect_reject else 'clean'}
+        row = {'build': build, 'expected_replay': 'reject' if expect_reject else 'clean'}
         if build.get('exit_code') != 0 or build.get('timed_out'):
             row.update(passed=False, error='fixture build failed; the guard blind spot was not reached')
         else:
-            # Both adapter loops (one worker, several) must reject the bypass
-            # and accept the clean package.
             runs = replay_runs(package, timeout)
             row['replays'] = [{'workers': r['workers'], 'effective_workers': r['effective_workers'],
+                               'branch': r['branch'], 'bypass_worker': bypass_worker(r),
                                **r['receipt']} for r in runs]
             row['passed'] = ({r['workers'] for r in runs} == set(REPLAY_WORKERS) and all(
                 ran_as_requested(r) and assess_replay(r['receipt'], r['log'], expect_reject) for r in runs))
-        rows.append(row)
+        sub[label] = row
+    bypass_rows = [sub['replay_rejects_bypass'], sub['replay_rejects_bypass_padded']]
+    residues = {rep['bypass_worker'] for row in bypass_rows for rep in row.get('replays', [])
+                if rep['workers'] == '2'}
+    rows.append({'case': 'replay_rejects_bypass', 'placements': bypass_rows,
+                 'bypass_workers_at_2': sorted(w for w in residues if w is not None),
+                 'passed': all(r.get('passed') for r in bypass_rows) and residues == {0, 1}})
+    rows.append({'case': 'replay_clean', **sub['replay_clean']})
     package = fixture_package(output, 'table_drop_accounted', copied, {
         MODULE + '.TableDrop': (corpus / 'TableDrop.lean').read_text(),
         MODULE + '.TableDropUse': (corpus / 'TableDropUse.lean').read_text()})

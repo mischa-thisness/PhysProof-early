@@ -1,0 +1,233 @@
+{
+ "note": "The final v4 query run against the third review's probe builds. Accepted probes are the two false-alarm cases the review reported (unsafe axioms, all-private modules) and an honest control.",
+ "probes": {
+  "attribution-and-walk_pA": {
+   "verdict": "refused",
+   "reasons": [
+    "axiom-table cross-check cannot see upstream axioms ['Mathlib.Evil.Opq']"
+   ]
+  },
+  "attribution-and-walk_pB": {
+   "verdict": "accepted",
+   "reasons": []
+  },
+  "attribution-and-walk_pC": {
+   "verdict": "refused",
+   "reasons": [
+    "project modules re-declare constants the environment attributes elsewhere, and their own bodies reach a non-standard axiom: ['LT.lt.gt']"
+   ]
+  },
+  "replica-fidelity_p0": {
+   "verdict": "refused",
+   "reasons": [
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty.V"
+   ]
+  },
+  "replica-fidelity_p1": {
+   "verdict": "refused",
+   "reasons": [
+    "project modules re-declare constants the environment attributes elsewhere, and their own bodies reach a non-standard axiom: ['Std.Tactic.BVDecide.Reflect.BitVec"
+   ]
+  },
+  "replica-fidelity_p2": {
+   "verdict": "refused",
+   "reasons": [
+    "1 module(s) carry more than one axiom-table record, and Lean reads only the last",
+    "Lean's axiom tables disagree with a kernel walk for 1 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.Victim.uses']"
+   ]
+  },
+  "replica-fidelity_p3": {
+   "verdict": "refused",
+   "reasons": [
+    "1 module(s) carry more than one axiom-table record, and Lean reads only the last",
+    "Lean's axiom tables disagree with a kernel walk for 1 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.Victim.uses']"
+   ]
+  },
+  "replica-fidelity_p4": {
+   "verdict": "refused",
+   "reasons": [
+    "1 module(s) carry more than one axiom-table record, and Lean reads only the last",
+    "Lean's axiom tables disagree with a kernel walk for 1 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.Victim.uses']"
+   ]
+  },
+  "replica-fidelity_p5": {
+   "verdict": "accepted",
+   "reasons": []
+  },
+  "replica-fidelity_p6": {
+   "verdict": "refused",
+   "reasons": [
+    "1 module(s) carry more than one axiom-table record, and Lean reads only the last",
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty.V"
+   ]
+  },
+  "replica-fidelity_p7": {
+   "verdict": "refused",
+   "reasons": [
+    "1 module(s) carry more than one axiom-table record, and Lean reads only the last",
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty.V"
+   ]
+  },
+  "verify-attribution-and-walk-AW-1-0_dupfirst": {
+   "verdict": "refused",
+   "reasons": [
+    "axiom-table cross-check cannot see upstream axioms ['Mathlib.Evil.Opq']"
+   ]
+  },
+  "verify-attribution-and-walk-AW-1-0_nodup": {
+   "verdict": "refused",
+   "reasons": [
+    "axiom-table cross-check cannot see upstream axioms ['Mathlib.Evil.Opq']"
+   ]
+  },
+  "verify-attribution-and-walk-AW-1-0_p": {
+   "verdict": "refused",
+   "reasons": [
+    "axiom-table cross-check cannot see upstream axioms ['Mathlib.Evil.Opq']",
+    "Lean's axiom tables disagree with a kernel walk for 19 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.u0', 'PhysProof."
+   ]
+  },
+  "verify-attribution-and-walk-AW-1-0_usefirst": {
+   "verdict": "refused",
+   "reasons": [
+    "axiom-table cross-check cannot see upstream axioms ['Mathlib.Evil.Opq']"
+   ]
+  },
+  "verify-attribution-and-walk-AW-1-1_p": {
+   "verdict": "not run (the probe build needs Mathlib or is incomplete)"
+  },
+  "verify-attribution-and-walk-AW-2-0": {
+   "verdict": "not run (the probe build needs Mathlib or is incomplete)"
+  },
+  "verify-attribution-and-walk-AW-2-0_u": {
+   "verdict": "refused",
+   "reasons": [
+    "project modules re-declare constants the environment attributes elsewhere, and their own bodies reach a non-standard axiom: ['LT.lt.gt']",
+    "Lean's axiom tables disagree with a kernel walk for 1 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.SkV.user']"
+   ]
+  },
+  "verify-attribution-and-walk-AW-2-1": {
+   "verdict": "not run (the probe build needs Mathlib or is incomplete)"
+  },
+  "verify-attribution-and-walk-AW-2-1_user": {
+   "verdict": "refused",
+   "reasons": [
+    "project modules re-declare constants the environment attributes elsewhere, and their own bodies reach a non-standard axiom: ['LT.lt.gt']",
+    "Lean's axiom tables disagree with a kernel walk for 1 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.ReviewV3.usesOrde"
+   ]
+  },
+  "verify-attribution-and-walk-AW-3-0_p1": {
+   "verdict": "accepted",
+   "reasons": []
+  },
+  "verify-attribution-and-walk-AW-3-0_p2": {
+   "verdict": "accepted",
+   "reasons": []
+  },
+  "verify-attribution-and-walk-AW-3-1_p1": {
+   "verdict": "accepted",
+   "reasons": []
+  },
+  "verify-attribution-and-walk-AW-3-1_p2": {
+   "verdict": "accepted",
+   "reasons": []
+  },
+  "verify-attribution-and-walk-AW-3-1_p3": {
+   "verdict": "refused",
+   "reasons": [
+    "Lean's axiom tables disagree with a kernel walk for 12 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty."
+   ]
+  },
+  "verify-replica-fidelity-RF-1-0_atk": {
+   "verdict": "refused",
+   "reasons": [
+    "1 module(s) carry more than one axiom-table record, and Lean reads only the last",
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty.V"
+   ]
+  },
+  "verify-replica-fidelity-RF-1-0_base": {
+   "verdict": "refused",
+   "reasons": [
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty.V"
+   ]
+  },
+  "verify-replica-fidelity-RF-1-0_last": {
+   "verdict": "refused",
+   "reasons": [
+    "1 module(s) carry more than one axiom-table record, and Lean reads only the last",
+    "Lean's axiom tables disagree with a kernel walk for 2 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.Ax.bad', 'PhysPro"
+   ]
+  },
+  "verify-replica-fidelity-RF-1-1_p0": {
+   "verdict": "refused",
+   "reasons": [
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty.V"
+   ]
+  },
+  "verify-replica-fidelity-RF-1-1_p7": {
+   "verdict": "refused",
+   "reasons": [
+    "1 module(s) carry more than one axiom-table record, and Lean reads only the last",
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty.V"
+   ]
+  },
+  "verify-replica-fidelity-RF-1-1_p7b": {
+   "verdict": "refused",
+   "reasons": [
+    "1 module(s) carry more than one axiom-table record, and Lean reads only the last",
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty.V"
+   ]
+  },
+  "verify-replica-fidelity-RF-1-1_p7c": {
+   "verdict": "refused",
+   "reasons": [
+    "1 module(s) carry more than one axiom-table record, and Lean reads only the last",
+    "Lean's axiom tables disagree with a kernel walk for 11 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty."
+   ]
+  },
+  "verify-replica-fidelity-RF-2-0_q1": {
+   "verdict": "accepted",
+   "reasons": []
+  },
+  "verify-replica-fidelity-RF-2-1_p5": {
+   "verdict": "accepted",
+   "reasons": []
+  },
+  "verify-replica-fidelity-RF-3-0_p1": {
+   "verdict": "refused",
+   "reasons": [
+    "project modules re-declare constants the environment attributes elsewhere, and their own bodies reach a non-standard axiom: ['Std.Tactic.BVDecide.Reflect.BitVec"
+   ]
+  },
+  "verify-replica-fidelity-RF-3-1_p1": {
+   "verdict": "refused",
+   "reasons": [
+    "project modules re-declare constants the environment attributes elsewhere, and their own bodies reach a non-standard axiom: ['Std.Tactic.BVDecide.Reflect.BitVec"
+   ]
+  }
+ },
+ "live_tree": {
+  "table_check": {
+   "method": "kernel-reverse-walk-v4",
+   "nodes": 73444,
+   "seeds": 132,
+   "compared": 69731,
+   "foreign_axioms": [],
+   "upstream_sorry": [],
+   "upstream_imports_outside": [],
+   "unprintable_names": 0,
+   "unattributed_constants": 0,
+   "modules_without_axiom_table": 0,
+   "duplicate_axiom_tables": 0,
+   "foreign_table_entries": 0,
+   "redeclared_impure": []
+  },
+  "mismatches": 0,
+  "reasons": [],
+  "query_seconds": 83,
+  "identical_to_lean_collectAxioms": {
+   "impure": true,
+   "pure_names": true
+  }
+ }
+}

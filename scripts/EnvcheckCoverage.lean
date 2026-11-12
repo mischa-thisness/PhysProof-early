@@ -83,10 +83,25 @@ unsafe def envcheckAction : IO Unit := do
     -- (worker-task output escapes `lean --json` capture). Printing the input
     -- list instead would let a loop that skipped a module read as complete.
     let mut replayed : Array String := #[]
+    -- The adapter attests which loop it ran and which worker started each
+    -- module, in a file beside the module list, written whether the replay
+    -- succeeds or fails. The envcheck receipt's worker count is the wrapper's
+    -- input, which says nothing about the loop actually taken (third
+    -- adversarial review, 2026-11-09).
+    let started ← IO.mkRef (#[] : Array (String × Nat))
+    let attestPath := (System.FilePath.mk listPath).parent.getD "." / "envcheck-adapter-loop.json"
+    let attest (branch : String) : IO Unit := do
+      let rows := (← started.get).map fun (m, w) =>
+        Json.mkObj [("module", toJson m), ("worker", toJson w)]
+      IO.FS.writeFile attestPath <| Json.compress <| Json.mkObj
+        [("workers", toJson numWorkers), ("branch", toJson branch), ("started", Json.arr rows)]
     if numWorkers == 1 then
-      for arg in arr do
-        replayFromImports arg.toName
-        replayed := replayed.push arg
+      try
+        for arg in arr do
+          started.modify (·.push (arg, 0))
+          replayFromImports arg.toName
+          replayed := replayed.push arg
+      finally attest "single"
     else
       let mut workers : Array (Task (Except IO.Error (Array String))) := #[]
       for w in [0:numWorkers] do
@@ -94,15 +109,19 @@ unsafe def envcheckAction : IO Unit := do
           let mut idx := w
           let mut done : Array String := #[]
           while h : idx < arr.size do
+            started.modify (·.push (arr[idx], w))
             replayFromImports arr[idx].toName
             done := done.push arr[idx]
             idx := idx + numWorkers
           return done
         workers := workers.push t
+      let mut failure : Option IO.Error := none
       for w in workers do
         match w.get with
         | .ok done => replayed := replayed ++ done
-        | .error e => throw e
+        | .error e => if failure.isNone then failure := some e
+      attest "strided"
+      if let some e := failure then throw e
     for name in replayed.qsort (· < ·) do
       IO.println <| Json.compress <| Json.mkObj [("replayed", toJson name)]
   | _ => throw <| IO.userError s!"unsupported envcheck action: {action}"

@@ -116,8 +116,9 @@ class Controls(unittest.TestCase):
         self.assertIn('while h : idx + 1 < arr.size do', mutant)
         moved = live.replace('while h : idx < arr.size do', 'while h : idx < arr.size ∧ True do')
         self.assertIsNone(c.mutate_skip_last(moved))
-        def run(workers, exit_code, log, effective=None, timed_out=False):
+        def run(workers, exit_code, log, effective=None, timed_out=False, branch=None):
             return {'workers': workers, 'effective_workers': int(workers) if effective is None else effective,
+                    'branch': branch or ('single' if workers == '1' else 'strided'),
                     'receipt': {'exit_code': exit_code, 'timed_out': timed_out}, 'log': log}
         refusal = 'error: ' + c.ACK_REFUSAL
         good = [run('1', 1, refusal), run('2', 1, refusal)]
@@ -126,8 +127,15 @@ class Controls(unittest.TestCase):
                      [run('1', 1, 'error: kernel crashed'), run('2', 1, refusal)],  # refused for another reason
                      [run('1', None, refusal, timed_out=True), run('2', 1, refusal)],
                      [run('1', 1, refusal, effective=2), run('2', 1, refusal)],     # the one-worker loop never ran
+                     [run('1', 1, refusal, branch='strided'), run('2', 1, refusal)],  # adapter took the other loop
                      [run('2', 1, refusal)], []):
             self.assertFalse(c.assess_ack_mutant(runs))
+
+    def test_bypass_worker_comes_from_the_adapter_attestation(self):
+        started = [{'module': 'PhysProof', 'worker': 0}, {'module': c.MODULE, 'worker': 1}]
+        self.assertEqual(c.bypass_worker({'started': started}), 1)
+        self.assertIsNone(c.bypass_worker({'started': [{'module': 'PhysProof', 'worker': 0}]}))
+        self.assertIsNone(c.bypass_worker({}))
 
     def test_table_drop_requires_every_carrier_accounted_for(self):
         t0, s0, opq = c.PREFIX + 't0', c.PREFIX + 's0', c.PREFIX + 'Opq'
@@ -137,6 +145,7 @@ class Controls(unittest.TestCase):
                      'compared': 2, 'foreign_axioms': [], 'upstream_sorry': [],
                      'upstream_imports_outside': [], 'unprintable_names': 0,
                      'unattributed_constants': 0, 'modules_without_axiom_table': 0,
+                     'duplicate_axiom_tables': 0, 'foreign_table_entries': 0, 'redeclared_impure': [],
                      'mismatches': mismatches}
             check.update(extra)
             return {'scanned': 2, 'impure': impure, 'table_check': check}
