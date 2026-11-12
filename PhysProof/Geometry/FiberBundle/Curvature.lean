@@ -98,7 +98,11 @@ breaks: The compass-loop picture is the right idea of curvature, but the file's 
 </svg>
 -/
 
-import Mathlib
+import Mathlib.Algebra.Lie.OfAssociative
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Linter

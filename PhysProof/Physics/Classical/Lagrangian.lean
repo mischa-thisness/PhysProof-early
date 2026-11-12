@@ -129,7 +129,8 @@ carry full proofs verified by assert_no_sorry guards, totaling over 800 lines of
 that required building calculus-of-variations infrastructure absent from Mathlib.
 -/
 
-import Mathlib
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import PhysProof.Foundations.Units
 import Mathlib.Util.AssertNoSorry
 

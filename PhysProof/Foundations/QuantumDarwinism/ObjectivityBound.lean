@@ -90,7 +90,6 @@ state is pure) and treats "earshot" fragments as disjoint by fiat, which is
 exactly the antichain/disjointness structure the formal redundancy encodes.
 -/
 
-import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.Redundancy
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast
 import PhysProof.Physics.Quantum.BekensteinBound
