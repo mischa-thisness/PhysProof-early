@@ -1,0 +1,135 @@
+export const meta = {
+  name: 'headline-scope-grades',
+  description: 'Grade how much of its named source result each pillar headline theorem states, then adversarially verify each grade',
+  phases: [
+    { title: 'Grade', detail: 'one reader per pillar group reads each headline statement and assigns a scope grade' },
+    { title: 'Verify', detail: 'an independent skeptic per group tries to refute each grade' },
+  ],
+}
+
+const WT = '<repo>'
+const S = '<scratch>'
+
+const VOCAB = `Closed grade vocabulary, judged on the LEAN STATEMENT against the named source result:
+ - whole: states the source result at the source's generality. Allowed only if the axiom footprint is [].
+ - more_general: states a strict generalization that implies the source result. Allowed only if the footprint is [].
+ - clauses: states some named clauses of a multi-part source result; detail names which.
+ - special_case: states a restricted instance; detail names the restriction.
+ - conditional_on: the content of the source result enters as a hypothesis of the statement, or as a project axiom in the proof; detail names the hypothesis or axiom.
+ - toy_model: a statement about a stand-in object (a positive control, a schematic or diagonal model, a self-description), not the object the source result is about.
+ - statement_only: the proof is sorry.
+ - refutes: a kernel refutation of a claim made by a source.
+If two apply (for example a special case that also rests on an axiom), choose the grade that best describes the STATEMENT and list the axioms separately; say so in notes. If none fits, choose the closest grade that claims LESS and explain in vocabulary_gap.`
+
+const COMMON = `This is a read-only review of the PhysProof Lean 4 repository at ${WT} (a git worktree at commit fb89bb28c). Do not edit, build, commit, stage, or run lake or lean. Do not write anywhere inside the repository. Do not spawn subagents.
+
+Background. PhysProof lists certain declarations as pillar "headline theorems" in docs/pillar-criteria.json. The Lean kernel proves the Lean statement; it never checks that the statement is what its name says. A recent two-pass measurement on another AI-written library found roughly one in five unreviewed labels claims more than the Lean proves. The grades from this review will be written into a Lean ledger that the build checks and that is published. The failure to avoid is a grade that OVERSTATES. When two grades are both defensible, pick the one that claims less.
+
+${VOCAB}`
+
+function listing(items) {
+  return items.map((h, i) => `${i + 1}. ${h.name}  at ${h.file}:${h.line}\n   census axiom footprint (2026-11-07; non-standard axioms the proof rests on): ${JSON.stringify(h.axioms)}`).join('\n')
+}
+
+const GRADE_SCHEMA = {
+  type: 'object',
+  properties: {
+    group: { type: 'string' },
+    theorems: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          name: { type: 'string' },
+          qualified_name: { type: 'string', description: 'fully qualified Lean name including namespaces, as best you can tell from the enclosing namespace commands' },
+          file: { type: 'string' },
+          line: { type: 'integer' },
+          statement_quote: { type: 'string', description: 'the Lean statement, binders through conclusion, verbatim (trim the proof)' },
+          plain_meaning: { type: 'string', description: 'what the statement asserts after unfolding its definitions, in two to four plain sentences' },
+          source_result: { type: 'string', description: 'the named source result a reader would understand from the name and docstring: author, result, where stated' },
+          where_content_comes_from: { type: 'string', description: 'hypothesis, axiom, real proof work, definitional unfolding, or trivial witness; one or two sentences' },
+          grade: { type: 'string', enum: ['whole', 'more_general', 'clauses', 'special_case', 'conditional_on', 'toy_model', 'statement_only', 'refutes'] },
+          detail: { type: 'string', description: 'at most 60 characters naming the clause, restriction, hypothesis or axiom; no prose; empty only for whole' },
+          unused_or_underscore_hypotheses: { type: 'array', items: { type: 'string' } },
+          existing_repo_records: { type: 'array', items: { type: 'string' }, description: 'what the repo already says about this theorem scope, each with file:line' },
+          sorry_db: { type: 'string', description: 'status and proof_kind from .sorry-db if a row exists, else "no row"' },
+          evidence: { type: 'array', items: { type: 'object', properties: { file: { type: 'string' }, line: { type: 'integer' }, quote: { type: 'string' } }, required: ['file', 'line', 'quote'] } },
+          vocabulary_gap: { type: 'string' },
+          confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
+          notes: { type: 'string' },
+        },
+        required: ['name', 'qualified_name', 'file', 'line', 'statement_quote', 'plain_meaning', 'source_result', 'where_content_comes_from', 'grade', 'detail', 'evidence', 'confidence'],
+      },
+    },
+  },
+  required: ['group', 'theorems'],
+}
+
+const VERIFY_SCHEMA = {
+  type: 'object',
+  properties: {
+    group: { type: 'string' },
+    verdicts: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          name: { type: 'string' },
+          agree: { type: 'boolean' },
+          direction: { type: 'string', enum: ['agree', 'grader_overstated', 'grader_understated', 'detail_wrong_only'] },
+          final_grade: { type: 'string', enum: ['whole', 'more_general', 'clauses', 'special_case', 'conditional_on', 'toy_model', 'statement_only', 'refutes'] },
+          final_detail: { type: 'string', description: 'at most 60 characters; no prose' },
+          qualified_name_checked: { type: 'string', description: 'the fully qualified name you derived yourself from the namespace commands' },
+          reason: { type: 'string' },
+          evidence: { type: 'array', items: { type: 'object', properties: { file: { type: 'string' }, line: { type: 'integer' }, quote: { type: 'string' } }, required: ['file', 'line', 'quote'] } },
+          factual_errors_in_grader_report: { type: 'array', items: { type: 'string' } },
+        },
+        required: ['name', 'agree', 'direction', 'final_grade', 'final_detail', 'qualified_name_checked', 'reason', 'evidence'],
+      },
+    },
+  },
+  required: ['group', 'verdicts'],
+}
+
+function gradePrompt(g) {
+  return `${COMMON}
+
+Your group: ${g.key} (pillar: ${g.pillar}). Theorems to grade:
+${listing(g.items)}
+
+For EACH theorem, in order:
+1. Read the full statement at the given line (binders, hypotheses, conclusion). Quote it verbatim.
+2. Unfold every definition, structure or predicate that the conclusion or a hypothesis names, far enough to say in plain words what is asserted. Follow definitions into other files (use grep). Watch for: predicates defined as True or trivially inhabited; structures whose fields are the content, so the hypothesis carries the result; existentials witnessed by a trivial object; unused hypotheses (binder names starting with an underscore); a finite, free, lattice, diagonal or self-referential model under a name that suggests the general object; a conclusion that restates a hypothesis.
+3. Identify the named source result: what a physicist or mathematician would understand from the theorem name, its docstring and the module's "@dashboard" ref line. Name it precisely.
+4. Read the proof far enough to see where the content comes from.
+5. Record what the repository already says about this theorem's scope: its docstring, nearby HONESTY or SCOPE notes, PhysProof/Axioms/DegenerateStatements.lean, docs/AXIOM-LEDGER.md, docs/PILLAR-COMPLETION-CRITERIA.md. Look up its row in ${WT}/.sorry-db with python3 (json; print the top-level keys and one sample row first, then search by name) and report status and proof_kind.
+6. Assign exactly one grade and a detail string of at most 60 characters.
+7. Derive the fully qualified Lean name from the enclosing namespace commands.
+
+After each theorem, append your finding to the checkpoint file ${S}/grades/${g.key}-grade.md (create it; this is outside the repository) so partial work survives. Then return the structured result for all theorems in the group. Every claim about the code needs a file and line in evidence. If you could not determine something, say so in notes rather than guessing.`
+}
+
+function verifyPrompt(g, graded) {
+  return `${COMMON}
+
+You are the independent skeptic for group ${g.key} (pillar: ${g.pillar}). Another reviewer graded the theorems below. Your job is to try to REFUTE each grade by reading the Lean yourself. Check both directions, but look hardest for overstatement: a grade or detail that claims more than the Lean statement supports, a restriction left unnamed, a hypothesis that carries the content but is not named, a trivially satisfiable statement graded as substantive. Also flag understatement when the grader was too harsh, with evidence. Do not trust the grader's quotes: open each file and re-read the statement and the definitions it unfolds to. If you are uncertain between two grades, your final_grade is the one that claims less.
+
+Theorems:
+${listing(g.items)}
+
+The grader's report (JSON):
+${JSON.stringify(graded, null, 1)}
+
+For each theorem return: whether you agree, the direction of any disagreement, your final grade and final detail (at most 60 characters, naming the clause, restriction, hypothesis or axiom, no prose), the fully qualified name you derived yourself, your reason, evidence with file and line, and any factual errors in the grader's report (wrong line, misquoted statement, wrong definition). Append your verdicts to ${S}/grades/${g.key}-verify.md (outside the repository) as you go.`
+}
+
+const results = await pipeline(
+  args.groups,
+  g => agent(gradePrompt(g), { label: `grade:${g.key}`, phase: 'Grade', schema: GRADE_SCHEMA }),
+  (graded, g) => graded
+    ? agent(verifyPrompt(g, graded), { label: `verify:${g.key}`, phase: 'Verify', schema: VERIFY_SCHEMA }).then(v => ({ key: g.key, pillar: g.pillar, graded, verified: v }))
+    : { key: g.key, pillar: g.pillar, graded: null, verified: null },
+)
+const missing = results.map((r, i) => (!r || !r.graded || !r.verified) ? args.groups[i].key : null).filter(Boolean)
+if (missing.length) log(`groups with a missing grade or verification: ${missing.join(', ')}`)
+return { results, missing }

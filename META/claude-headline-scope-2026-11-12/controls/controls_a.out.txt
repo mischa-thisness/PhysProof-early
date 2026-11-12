@@ -1,0 +1,40 @@
+controls_a.lean:9:8: warning: declaration uses `sorry`
+[t] CtlA.pure_thm: whole; axioms []
+[t] CtlA.uses_pub: conditional_on "pubAx"; axioms ["CtlA.pubAx"]
+[t] CtlA.uses_both: special_case "n = 1"; axioms ["CtlA.privAx", "CtlA.pubAx"]
+[t] CtlA.uses_sorry: statement_only; axioms ["sorryAx"]
+controls_a.lean:25:0: error: headline_scope failed: the axiom footprint of 'CtlA.uses_pub' is not the one written.
+  kernel closure (non-standard axioms): ["CtlA.pubAx"]
+  written in the ledger line:           []
+  in the closure but not written:       ["CtlA.pubAx"]
+  written but not in the closure:       []
+Update the line, and re-read its grade: a changed footprint can change what the theorem is conditional on.
+controls_a.lean:26:0: error: headline_scope failed: the axiom footprint of 'CtlA.pure_thm' is not the one written.
+  kernel closure (non-standard axioms): []
+  written in the ledger line:           ["CtlA.pubAx"]
+  in the closure but not written:       []
+  written but not in the closure:       ["CtlA.pubAx"]
+Update the line, and re-read its grade: a changed footprint can change what the theorem is conditional on.
+controls_a.lean:27:0: error: headline_scope failed: the axiom footprint of 'CtlA.uses_native' is not the one written.
+  kernel closure (non-standard axioms): ["CtlA.uses_native._native.native_decide.ax_1_1"]
+  written in the ledger line:           []
+  in the closure but not written:       ["CtlA.uses_native._native.native_decide.ax_1_1"]
+  written but not in the closure:       []
+Update the line, and re-read its grade: a changed footprint can change what the theorem is conditional on.
+controls_a.lean:28:0: error: headline_scope failed: the axiom footprint of 'CtlA.uses_native' is not the one written.
+  kernel closure (non-standard axioms): ["CtlA.uses_native._native.native_decide.ax_1_1"]
+  written in the ledger line:           ["Lean.ofReduceBool", "Lean.trustCompiler"]
+  in the closure but not written:       ["CtlA.uses_native._native.native_decide.ax_1_1"]
+  written but not in the closure:       ["Lean.ofReduceBool", "Lean.trustCompiler"]
+Update the line, and re-read its grade: a changed footprint can change what the theorem is conditional on.
+controls_a.lean:29:0: error: headline_scope failed: 'CtlA.pure_thm' is graded 'statement_only', but its closure does not contain sorryAx
+controls_a.lean:30:0: error: headline_scope 'CtlA.pure_thm': grade 'special_case' needs a detail string naming the clause, restriction, hypothesis, axiom or stand-in object
+controls_a.lean:31:0: error: headline_scope 'CtlA.pure_thm': this declaration already has a ledger line; a declaration gets exactly one
+controls_a.lean:32:15: error(lean.unknownIdentifier): Unknown constant `CtlA.no_such`
+controls_a.lean:33:72: error: unknown grade 'bogus' (expected whole, more_general, clauses, special_case, conditional_on, toy_model, statement_only or refutes)
+controls_a.lean:34:0: error: headline_scope: missing (source := "…")
+controls_a.lean:35:0: error: headline_scope: missing (axioms := […]); write (axioms := []) for a declaration that rests only on propext, Classical.choice and Quot.sound
+controls_a.lean:36:0: error: headline_scope 'CtlA.uses_both': the detail "0123456789012345678901234567890123456789012345678901234567890" is 61 characters; name the clause, restriction, hypothesis or axiom in at most 60
+controls_a.lean:37:0: error: headline_scope 'CtlA.uses_both': axiom "CtlA.pubAx" is listed twice
+controls_a.lean:38:47: error: headline_scope: cannot read argument 'colour' (expected pillar := "…", source := "…", grade := <grade> "detail", axioms := ["…", …])
+controls_a.lean:39:0: error: assert_headline_scope_count failed: 4 headline_scope line(s) are visible, not 5

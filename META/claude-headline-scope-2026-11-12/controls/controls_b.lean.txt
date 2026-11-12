@@ -1,0 +1,13 @@
+import PhysProof.Util.HeadlineScope
+namespace CtlB
+axiom pubAx : (1 : Nat) = 1
+theorem uses_pub : (1 : Nat) = 1 := pubAx
+end CtlB
+headline_scope CtlB.uses_pub (pillar := "t") (source := "S") (grade := whole) (axioms := ["CtlB.pubAx"])
+headline_scope CtlB.uses_pub (pillar := "t") (source := "S") (grade := more_general) (axioms := ["CtlB.pubAx"])
+/--
+error: headline_scope failed: 'CtlB.uses_pub' is graded 'whole', which claims the full source result, but its proof rests on ["CtlB.pubAx"]. Grade it 'conditional_on' and name what it is conditional on.
+-/
+#guard_msgs (whitespace := lax) in
+headline_scope CtlB.uses_pub (pillar := "t") (source := "S") (grade := whole) (axioms := ["CtlB.pubAx"])
+assert_headline_scope_count 0

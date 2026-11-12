@@ -1,0 +1,55 @@
+import PhysProof.Util.HeadlineScope
+import PhysProof.Foundations.Awareness.PhysProof
+import PhysProof.Foundations.ItFromBit.ItFromBit
+import PhysProof.Targets.DigitalPhysicsBootstrap
+import PhysProof.Foundations.ItFromBit.GapCorrectness
+import PhysProof.Targets.YangMillsMassGap
+import PhysProof.Physics.QFT.Constructive.ContinuumLimit
+import PhysProof.Physics.QFT.Axioms.Reconstruction
+import PhysProof.Analysis.UnboundedOperator.StonesTheorem
+import PhysProof.Physics.QFT.Constructive.TransferMatrix
+import PhysProof.Physics.QFT.Axioms.CPTTheorem
+import PhysProof.Physics.GUT.AnomalyCancellation
+import PhysProof.Targets.GrandUnification
+import PhysProof.Targets.RiemannHypothesis
+import PhysProof.Physics.Cosmology.CyclicUniverse.Periodicity
+import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy
+import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannBrainBound
+
+open Lean Elab Command in
+elab "#fp " n:ident : command => do
+  let env ← getEnv
+  let short := n.getId
+  let hits := env.constants.fold (init := #[]) fun acc c _ =>
+    if c.components.getLast? == short.components.getLast? && !c.isInternal then acc.push c else acc
+  for d in hits do
+    let fp ← liftCoreM <| PhysProof.HeadlineScope.footprint d
+    logInfo m!"{d} :: {PhysProof.HeadlineScope.renderAxioms fp}"
+  if hits.isEmpty then logInfo m!"NOT FOUND {short}"
+
+#fp physproof_isAware
+#fp physproof_isAware_unconditional
+#fp it_from_bit
+#fp kernel_simulable_by_bf
+#fp gapDetectorUnary_correct
+#fp yang_mills_existence_and_mass_gap
+#fp yang_mills_existence_and_mass_gap_unconditional
+#fp yang_mills_3d_mass_gap_unconditional
+#fp yang_mills_continuum_limit_unconditional
+#fp OS_reconstruction_unconditional
+#fp stones_theorem_unconditional
+#fp transferMatrix_positive_unconditional
+#fp cpt_theorem_unconditional
+#fp anomaly_cancels_su5
+#fp gravitational_anomaly_cancels
+#fp grand_unified_proof_su5_unconditional
+#fp grand_unified_proof_spin10_unconditional
+#fp mass_gap_universality_unconditional
+#fp grand_unified_bootstrap_unconditional
+#fp berryKeatingConjecture
+#fp berryKeatingConjecture_unconditional
+#fp psi_periodic
+#fp no_period_of_irrational
+#fp SQB_periodic
+#fp quantum_cyclic_universe_periodic_and_BB_safe
+#fp bb_window_nonempty
