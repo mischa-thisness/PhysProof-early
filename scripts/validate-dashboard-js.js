@@ -414,6 +414,41 @@ async function checkTemplateExports() {
   console.log(`  Template exports: ${css} stylesheets, ${js} script fragments, and ${htmlPages} HTML templates OK across ${modules} modules`);
 }
 
+// Check 10: Typography floor gate (DESIGN.md 11px / 0.6875rem minimum).
+// Guards swept stylesheet modules against sub-11px CSS font-size or font
+// shorthand regressions while ignoring attribute selectors like [style*="9px"].
+function checkTypographyFloor() {
+  const targets = [
+    path.join(srcDir, 'styles', 'base.js'),
+    path.join(srcDir, 'styles', 'design-system.js'),
+    path.join(srcDir, 'results', 'style.js'),
+  ];
+  const fsRe = /(?:^|[;{])\s*font-size\s*:\s*(?<![0-9.])(?:0|[0-9](?:\.[0-9]+)?|10(?:\.[0-9]+)?)px\b/;
+  const fnRe = /(?:^|[;{])\s*font\s*:[^;}]*?(?<![0-9.])(?:0|[0-9](?:\.[0-9]+)?|10(?:\.[0-9]+)?)px\b/;
+  let violations = 0;
+  for (const file of targets) {
+    if (!fs.existsSync(file)) continue;
+    const rel = path.relative(process.cwd(), file);
+    const raw = fs.readFileSync(file, 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
+    const lines = raw.split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (/^\s*\/\//.test(line)) continue;
+      const cleaned = line.replace(/\[style\*=[^\]]+\]/g, '');
+      const hit = cleaned.match(fsRe) || cleaned.match(fnRe);
+      if (hit) {
+        console.error(`FAIL [font-floor] ${rel}:${i + 1} sub-11px declaration (${hit[0].trim()})`);
+        violations++;
+      }
+    }
+  }
+  errors += violations;
+  if (violations === 0) {
+    console.log(`  Typography floor: ${targets.length} core stylesheets >= 11px OK`);
+  }
+}
+
 // Optional: the built worker must not carry the comment-eats-code pattern.
 function checkBuiltWorker() {
   if (!fs.existsSync(distFile)) {
@@ -440,6 +475,7 @@ function checkBuiltWorker() {
 (async () => {
   await checkServedSpaScripts();
   await checkTemplateExports();
+  checkTypographyFloor();
   checkBuiltWorker();
   if (errors === 0) {
     if (inconclusiveChecks.length) {

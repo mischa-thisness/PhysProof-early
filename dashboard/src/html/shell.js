@@ -113,6 +113,7 @@ const HTML_BODY = `
           <h3>Global &amp; Search</h3>
           <div class="shortcut-hud-row"><span>Command palette &amp; search</span><span class="shortcut-kbd">Ctrl/Cmd + K</span></div>
           <div class="shortcut-hud-row"><span>Quick search focus</span><span class="shortcut-kbd">/</span></div>
+          <div class="shortcut-hud-row"><span>4-axis Epistemic X-Ray</span><span class="shortcut-kbd">x</span></div>
           <div class="shortcut-hud-row"><span>Keyboard shortcut HUD</span><span class="shortcut-kbd">?</span></div>
           <div class="shortcut-hud-row"><span>Close top modal / drawer</span><span class="shortcut-kbd">Esc</span></div>
         </div>

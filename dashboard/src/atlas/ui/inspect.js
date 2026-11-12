@@ -265,6 +265,26 @@ export function createInspect(root, atlas, opts) {
     if (nd && nd.carriers) kv('carriers', String(nd.carriers) + ' statements rest on this axiom');
     if (S.KIND[i] === KIND.axiom) { const b = el('button', 'a-more', 'light everything resting on this assumption'); b.type = 'button'; b.addEventListener('click', () => app.flood && app.flood(i)); kv('reach', b); }
     s4.appendChild(dl);
+    // 4-Axis Epistemic X-Ray breakdown (TCB · Kind · Witness · Tension)
+    const xPrism = el('div', 'a-xray-prism');
+    const tcbAxis = (st === STATUS.SORRY_OPEN || st === STATUS.SORRY_PERMANENT || st === STATUS.SORRY_TAINTED || trust === TRUST.SORRY)
+      ? 'sorryAx'
+      : (st === STATUS.AXIOM || st === STATUS.CARRIES_AXIOM || st === STATUS.AXIOM_DISCHARGED)
+        ? 'User Axiom'
+        : (st === STATUS.COMPILER_TRUSTED || trust === TRUST.COMPILER_TRUSTED)
+          ? 'native_decide'
+          : 'Pure Kernel';
+    const witAxis = empRole
+      ? (EMP_ROLE_NAMES[empRole] || 'empirical').replace(/_/g, ' ')
+      : ((flags & FLAG.CONDITIONAL_FORM) ? 'conditional-spec' : 'deductive');
+    const tenAxis = marks.length ? marks.join(' · ') : 'clean';
+    for (const [axName, axVal] of [['TCB', tcbAxis], ['Kind', kindName(i)], ['Witness', witAxis], ['Tension', tenAxis]]) {
+      const cell = el('div', 'a-xray-cell');
+      cell.appendChild(el('span', 'a-xray-k', axName));
+      cell.appendChild(el('strong', 'a-xray-v', axVal));
+      xPrism.appendChild(cell);
+    }
+    s4.appendChild(xPrism);
     body.appendChild(s4);
     // ---- the third channel: how this statement touches the world (only when the atlas carries the layer)
     if (empRole) {
@@ -448,6 +468,22 @@ export function createInspect(root, atlas, opts) {
     let outMods = 0; for (let j = S.MEOF[m]; j < S.MEOF[m + 1]; j++) outMods++;
     tkv('imports (by use)', outMods + ' files');
     s2.appendChild(tdl);
+    let mPure = 0, mCompiler = 0, mAxiom = 0, mSorry = 0;
+    for (let i = S.MOFF[m]; i < S.MOFF[m + 1]; i++) {
+      const stI = S.STAT[i], trI = S.TRST[i];
+      if (stI === STATUS.SORRY_OPEN || stI === STATUS.SORRY_PERMANENT || stI === STATUS.SORRY_TAINTED || trI === TRUST.SORRY) mSorry++;
+      else if (stI === STATUS.AXIOM || stI === STATUS.CARRIES_AXIOM || stI === STATUS.AXIOM_DISCHARGED) mAxiom++;
+      else if (stI === STATUS.COMPILER_TRUSTED || trI === TRUST.COMPILER_TRUSTED) mCompiler++;
+      else if (stI === STATUS.KERNEL_PURE) mPure++;
+    }
+    const mPrism = el('div', 'a-xray-prism');
+    for (const [kLbl, vVal] of [['Pure Kernel', String(mPure)], ['native_decide', String(mCompiler)], ['User Axiom', String(mAxiom)], ['sorryAx', String(mSorry)]]) {
+      const cell = el('div', 'a-xray-cell');
+      cell.appendChild(el('span', 'a-xray-k', kLbl));
+      cell.appendChild(el('strong', 'a-xray-v', vVal));
+      mPrism.appendChild(cell);
+    }
+    s2.appendChild(mPrism);
     body.appendChild(s2);
     // top decls
     const decls = []; for (let i = S.MOFF[m]; i < S.MOFF[m + 1]; i++) decls.push(i);
@@ -471,7 +507,8 @@ export function createInspect(root, atlas, opts) {
     const s0 = sec('What it is'); s0.appendChild(el('div', 'a-plain', atlas.regionGloss(r))); body.appendChild(s0);
     const tal = new Map(); let n = 0, th = 0, pure = 0;
     for (let i = 0; i < atlas.nDecl; i++) if (S.REGN[i] === r) { n++; tal.set(S.STAT[i], (tal.get(S.STAT[i]) || 0) + 1); if (S.KIND[i] === KIND.theorem || S.KIND[i] === KIND.lemma) { th++; if (S.STAT[i] === STATUS.KERNEL_PURE) pure++; } }
-    const s1 = sec('Honesty tally (' + n + ' declarations · ' + th + ' theorems · ' + (th ? Math.round(100 * pure / th) : 0) + '% of theorems kernel-pure)');
+    const purePct = th ? (pure === th ? '100' : (Math.floor(1000 * pure / th) / 10).toFixed(1)) : '0';
+    const s1 = sec('Honesty tally (' + n + ' declarations · ' + th + ' theorems · ' + purePct + '% of theorems kernel-pure)');
     const box = el('div', 'a-badges');
     for (const [stIdx, c] of Array.from(tal.entries()).sort((a, b) => b[1] - a[1])) box.appendChild(pill(c + ' ' + (names === 'lean' ? STATUS_NAMES[stIdx].toLowerCase().replace(/_/g, ' ') : STATUS_PLAIN[STATUS_NAMES[stIdx]]), statusCss(pal, stIdx, 0)));
     s1.appendChild(box); body.appendChild(s1);
