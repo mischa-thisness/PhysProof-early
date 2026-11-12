@@ -1,16 +1,16 @@
 {
-  "generated": "2026-10-31T21:29:59.044975+00:00",
+  "generated": "2026-11-12T03:42:07.309955+00:00",
   "module": "PhysProof/Validation/Omnibus.lean",
-  "registered_predictions": 249,
+  "registered_predictions": 250,
   "registered_refutations": 88,
-  "registered_band_claims": 60,
+  "registered_band_claims": 61,
   "skipped_predictions": [],
-  "experiments_total": 365,
-  "experiments_covered": 261,
-  "experiments_uncovered": 104,
-  "coverage_pct": 71.5,
+  "experiments_total": 373,
+  "experiments_covered": 263,
+  "experiments_uncovered": 110,
+  "coverage_pct": 70.5,
   "uncovered_by_reason": {
-    "no TestablePrediction instance": 100,
+    "no TestablePrediction instance": 106,
     "refutation-only": 4
   },
   "uncovered": [
@@ -330,6 +330,36 @@
       "reason": "no TestablePrediction instance"
     },
     {
+      "lean_def": "stacksFidelity_core_lines",
+      "source_file": "StacksLabelFidelityTest.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "stacksFidelity_frontier_lines",
+      "source_file": "StacksLabelFidelityTest.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "stacksFidelity_sample_total",
+      "source_file": "StacksLabelFidelityTest.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "stacksFidelity_frontier_sample",
+      "source_file": "StacksLabelFidelityTest.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "stacksFidelity_core_sample",
+      "source_file": "StacksLabelFidelityTest.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "stacksFidelity_core_overstated_either",
+      "source_file": "StacksLabelFidelityTest.lean",
+      "reason": "no TestablePrediction instance"
+    },
+    {
       "lean_def": "theophyseval_total_problems",
       "source_file": "TheoPhysEvalGeminiTest.lean",
       "reason": "no TestablePrediction instance"
@@ -615,6 +645,7 @@
     "PhysProof/Validation/QuantumSpeedLimitTest.lean",
     "PhysProof/Validation/SATHardnessTest.lean",
     "PhysProof/Validation/SolarComputeTest.lean",
+    "PhysProof/Validation/StacksLabelFidelityTest.lean",
     "PhysProof/Validation/UltimateLaptopTest.lean",
     "PhysProof/Validation/VericodingTest.lean"
   ],
@@ -2293,6 +2324,13 @@
       "measurement": "biosphere_neuronal_rate_measurement"
     },
     {
+      "theorem": "stacksFidelity_label_overstatement_consistent",
+      "alpha": "StacksLabelOverstatementExperiment",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "line": 510,
+      "measurement": "stacksFidelity_frontier_overstated_agreed"
+    },
+    {
       "theorem": "apple_m4_max_consistent_with_lloyd_ceiling",
       "alpha": "Apple_M4_Max_BelowLloydCeiling",
       "file": "PhysProof/Validation/UltimateLaptopTest.lean",
@@ -3549,6 +3587,14 @@
       "module": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
       "line": 548
+    },
+    {
+      "theorem": "stacksFidelity_either_in_band",
+      "measurement": "stacksFidelity_frontier_overstated_either",
+      "bound": "(Set.Icc 2 12)",
+      "module": "PhysProof.Validation.StacksLabelFidelityTest",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "line": 517
     }
   ]
 }

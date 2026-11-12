@@ -1030,6 +1030,7 @@ import PhysProof.Foundations.InformationTheory.BayesLearnerProgress
 import PhysProof.Foundations.Metatheory.SchmidhuberCompiled
 import PhysProof.Foundations.Metatheory.TheoPhysEvalGemini
 import PhysProof.Validation.TheoPhysEvalClaudeTest
+import PhysProof.Validation.StacksLabelFidelityTest
 import PhysProof.Interactive.Explore
 import PhysProof.Algebra.LieGroup.EuclideanSpinConjugation
 import PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts
