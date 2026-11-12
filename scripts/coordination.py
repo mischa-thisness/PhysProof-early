@@ -122,6 +122,21 @@ def timestamp():
     return datetime.now(timezone.utc).isoformat()
 
 
+def parse_iso_timestamp(raw):
+    if not isinstance(raw, str) or not raw.strip():
+        raise CoordinationError("Invalid timestamp in coordination record; preserve it and investigate")
+    txt = raw.strip()
+    if txt.endswith("Z"):
+        txt = txt[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(txt)
+    except ValueError as exc:
+        raise CoordinationError(f"Invalid ISO timestamp {raw!r}; preserve it and investigate") from exc
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.timestamp()
+
+
 def canonical_paths(root, paths):
     for path in paths:
         resolved = (root / path).resolve()
@@ -240,7 +255,45 @@ def validate_disposition(event):
                 raise CoordinationError("Invalid recovery evidence; preserve it and investigate")
 
 
-def validate(db):
+def validate_archived_row(row):
+    if (not isinstance(row, dict) or "token" in row or
+            not isinstance(row.get("task"), str) or not row["task"].strip() or
+            row.get("state") != "released" or
+            not isinstance(row.get("scopes"), list) or not row["scopes"] or
+            type(row.get("expires_at")) not in (int, float) or
+            not math.isfinite(row["expires_at"]) or
+            not all(isinstance(row.get(k), str) and row[k] for k in
+                    ("owner", "worktree", "base", "branch", "created_at", "heartbeat_at")) or
+            not isinstance(row.get("history"), list) or
+            not isinstance(row.get("evidence"), list) or
+            not isinstance(row.get("dependencies"), list) or
+            (row.get("session_id") is not None and not isinstance(row["session_id"], str))):
+        raise CoordinationError("Invalid archived task record; preserve it and investigate")
+    if (not Path(row["worktree"]).is_absolute() or
+            not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", row["base"])):
+        raise CoordinationError("Invalid archived task worktree/base; preserve it and investigate")
+    for item in row["scopes"]:
+        if scope(item) != item:
+            raise CoordinationError("Noncanonical scope in archived registry")
+    for event in row["history"]:
+        if (not isinstance(event, dict) or
+                event.get("action") not in ("renew", "release", "handoff", "submit") or
+                not all(isinstance(event.get(k), str) and event[k]
+                        for k in ("at", "owner", "worktree"))):
+            raise CoordinationError("Invalid archived task history; preserve it and investigate")
+        if "disposition" in event:
+            validate_disposition(event)
+    if "disposition" in row:
+        if (row["disposition"] not in ("integrated", "recovered") or
+                not row["history"] or
+                row["history"][-1].get("disposition") != row["disposition"] or
+                not isinstance(row.get("released_at"), str) or not row["released_at"]):
+            raise CoordinationError("Invalid archived terminal disposition; preserve it and investigate")
+    elif any("disposition" in event for event in row["history"]):
+        raise CoordinationError("Missing archived terminal disposition; preserve it and investigate")
+
+
+def validate(db, archived_tasks=()):
     if (not isinstance(db, dict) or type(db.get("schema_version")) is not int or
             db["schema_version"] != 1 or not isinstance(db.get("tasks"), dict)):
         raise CoordinationError("Invalid coordination registry; preserve it and investigate")
@@ -267,7 +320,7 @@ def validate(db):
             if scope(item) != item:
                 raise CoordinationError("Noncanonical scope in registry")
         for dep in row["dependencies"]:
-            if not isinstance(dep, str) or dep not in db["tasks"] or dep == key:
+            if not isinstance(dep, str) or (dep not in db["tasks"] and dep not in archived_tasks) or dep == key:
                 raise CoordinationError("Invalid task dependency; preserve it and investigate")
         for event in row["history"]:
             if (not isinstance(event, dict) or
@@ -328,6 +381,30 @@ class Registry:
         self.lock_timeout = float(lock_timeout)
         self.root, self.common = identity(cwd)
         self.directory = self.common / "physproof-coordination"
+        self.archive_path = self.directory / "archive.jsonl"
+        self._archived_in_txn: dict[str, dict] = {}
+
+    def _read_archive_unlocked(self) -> dict[str, dict]:
+        if not self.archive_path.exists():
+            return {}
+        try:
+            raw_lines = self.archive_path.read_text(encoding="utf-8").splitlines()
+        except OSError as exc:
+            raise CoordinationError(f"Cannot read coordination archive: {exc}") from exc
+        archived: dict[str, dict] = {}
+        for line_no, line in enumerate(raw_lines, start=1):
+            txt = line.strip()
+            if not txt:
+                continue
+            try:
+                row = json.loads(txt, object_pairs_hook=unique_object)
+            except ValueError as exc:
+                raise CoordinationError(f"Cannot parse archive.jsonl line {line_no}: {exc}") from exc
+            validate_archived_row(row)
+            tid = row["task"]
+            if tid not in archived:
+                archived[tid] = row
+        return archived
 
     @contextmanager
     def transaction(self, write=True):
@@ -351,26 +428,34 @@ class Registry:
                       if path.exists() else {"schema_version": 1, "tasks": {}})
             except (ValueError, OSError) as exc:
                 raise CoordinationError(f"Cannot read registry: {exc}") from exc
-            validate(db)
-            yield db
-            if write:
-                validate(db)
-                name = None
-                try:
-                    with tempfile.NamedTemporaryFile(mode="w", dir=self.directory, delete=False) as tmp:
-                        name = tmp.name
-                        json.dump(db, tmp, indent=2, sort_keys=True)
-                        tmp.write("\n")
-                        tmp.flush()
-                        os.fsync(tmp.fileno())
-                    os.replace(name, path)
-                finally:
-                    if name and os.path.exists(name):
-                        os.unlink(name)
+            self._archived_in_txn = self._read_archive_unlocked()
+            try:
+                validate(db, archived_tasks=self._archived_in_txn)
+                yield db
+                if write:
+                    validate(db, archived_tasks=self._archived_in_txn)
+                    name = None
+                    try:
+                        with tempfile.NamedTemporaryFile(mode="w", dir=self.directory, delete=False) as tmp:
+                            name = tmp.name
+                            json.dump(db, tmp, indent=2, sort_keys=True)
+                            tmp.write("\n")
+                            tmp.flush()
+                            os.fsync(tmp.fileno())
+                        os.replace(name, path)
+                    finally:
+                        if name and os.path.exists(name):
+                            os.unlink(name)
+            finally:
+                self._archived_in_txn = {}
 
     def owner_location(self, db, task):
         row = db["tasks"].get(task)
         if not row:
+            arch = self._archived_in_txn.get(task)
+            if arch:
+                detail = f" ({arch['disposition']})" if "disposition" in arch else ""
+                raise CoordinationError(f"Task has been released{detail}")
             raise CoordinationError("Unknown task")
         if row["state"] == "released":
             detail = f" ({row['disposition']})" if "disposition" in row else ""
@@ -386,6 +471,10 @@ class Registry:
     def owned(self, db, task, token, fresh=False):
         row = db["tasks"].get(task)
         if not row:
+            arch = self._archived_in_txn.get(task)
+            if arch:
+                detail = f" ({arch['disposition']})" if "disposition" in arch else ""
+                raise CoordinationError(f"Task has been released{detail}")
             raise CoordinationError("Unknown task")
         if row["state"] == "released":
             detail = f" ({row['disposition']})" if "disposition" in row else ""
@@ -444,8 +533,10 @@ class Registry:
         with self.transaction() as db:
             if task in db["tasks"]:
                 raise CoordinationError("Task id already exists; renew it or use a new id")
+            if task in self._archived_in_txn:
+                raise CoordinationError("Task ID already exists in archived registry; task IDs are never reused")
             for dep in dependencies:
-                if dep not in db["tasks"]:
+                if dep not in db["tasks"] and dep not in self._archived_in_txn:
                     raise CoordinationError(f"Unknown dependency: {dep}")
             for row in db["tasks"].values():
                 if row["state"] != "released" and any(overlaps(a, b) for a in paths for b in row["scopes"]):
@@ -511,14 +602,87 @@ class Registry:
             row["history"].append(event)
             return dict(row)
 
-    def status(self):
+    def status(self, *, include_archived=False):
         with self.transaction(write=False) as db:
             rows = []
+            if include_archived:
+                for tid, arch_row in self._archived_in_txn.items():
+                    if tid in db["tasks"]:
+                        continue
+                    row = {k: v for k, v in arch_row.items() if k != "token"}
+                    row["stale"] = False
+                    rows.append(row)
             for value in db["tasks"].values():
                 row = {k: v for k, v in value.items() if k != "token"}
                 row["stale"] = row["state"] != "released" and row["expires_at"] <= time.time()
                 rows.append(row)
             return {"schema_version": 1, "shared_directory": str(self.directory), "tasks": rows}
+
+    def archive(self, older_than_days=7.0, dry_run=False):
+        """Move released tasks older than `older_than_days` out of registry.json into
+        append-only archive.jsonl under registry.lock (secret-free, deduplicated,
+        fsynced BEFORE registry.json rewrite)."""
+        if (type(older_than_days) not in (int, float) or
+                not math.isfinite(older_than_days) or older_than_days < 0):
+            raise CoordinationError("older-than-days must be a finite non-negative number")
+        cutoff_seconds = float(older_than_days) * 86400.0
+        with self.transaction(write=not dry_run) as db:
+            now = time.time()
+            candidates: list[tuple[str, dict]] = []
+            for tid, row in db["tasks"].items():
+                if row["state"] != "released":
+                    continue
+                ref_ts = row.get("released_at") or row.get("heartbeat_at") or row["created_at"]
+                if (now - parse_iso_timestamp(ref_ts)) >= cutoff_seconds:
+                    clean = {k: v for k, v in row.items() if k != "token"}
+                    validate_archived_row(clean)
+                    candidates.append((tid, clean))
+
+            new_records = [clean for tid, clean in candidates if tid not in self._archived_in_txn]
+            dedup_count = len(candidates) - len(new_records)
+
+            if not dry_run and candidates:
+                if new_records:
+                    payload = "".join(
+                        json.dumps(rec, sort_keys=True) + "\n" for rec in new_records
+                    ).encode("utf-8")
+                    fd = os.open(
+                        self.archive_path,
+                        os.O_WRONLY | os.O_CREAT | os.O_APPEND,
+                        0o600,
+                    )
+                    try:
+                        with os.fdopen(fd, "wb") as af:
+                            af.write(payload)
+                            af.flush()
+                            os.fsync(af.fileno())
+                    except BaseException:
+                        raise
+                    dir_fd = os.open(self.directory, os.O_RDONLY)
+                    try:
+                        os.fsync(dir_fd)
+                    finally:
+                        os.close(dir_fd)
+                    for rec in new_records:
+                        self._archived_in_txn[rec["task"]] = rec
+                for tid, _ in candidates:
+                    db["tasks"].pop(tid, None)
+                remaining = len(db["tasks"])
+                total_archived = len(self._archived_in_txn)
+            else:
+                remaining = len(db["tasks"]) - len(candidates)
+                total_archived = len(self._archived_in_txn) + len(new_records)
+
+            return {
+                "mode": "dry-run" if dry_run else "apply",
+                "older_than_days": float(older_than_days),
+                "archive_path": str(self.archive_path),
+                "archived_count": len(candidates),
+                "archived_tasks": [tid for tid, _ in candidates],
+                "deduplicated_existing": dedup_count,
+                "remaining_tasks": remaining,
+                "total_archived_tasks": total_archived,
+            }
 
     def disposition(self, command, task, authorization, reason=None, evidence=()):
         """End a claim by an explicitly declared integrator, without its token.
@@ -540,6 +704,10 @@ class Registry:
         with self.transaction() as db:
             row = db["tasks"].get(task)
             if not row:
+                arch = self._archived_in_txn.get(task)
+                if arch:
+                    detail = f" ({arch['disposition']})" if "disposition" in arch else ""
+                    raise CoordinationError(f"Task has already been released{detail}")
                 raise CoordinationError("Unknown task")
             if row["state"] == "released":
                 detail = f" ({row['disposition']})" if "disposition" in row else ""
@@ -635,7 +803,14 @@ def main():
     p_status.add_argument("--compact", action="store_true",
                           help="Emit summary counts + non-closed tasks without history")
     p_status.add_argument("--full", action="store_true",
-                          help="Include multi-event history arrays on closed (released/integrated) tasks")
+                          help="Include multi-event history arrays and archived closed tasks")
+    p_status.add_argument("--include-archived", action="store_true",
+                          help="Include archived closed tasks from archive.jsonl")
+    p_archive = sub.add_parser("archive")
+    p_archive.add_argument("--older-than-days", type=float, default=7.0,
+                           help="Archive released tasks older than N days (default: 7.0)")
+    p_archive.add_argument("--dry-run", action="store_true",
+                           help="Report eligible released tasks without mutating archive.jsonl or registry.json")
     p = sub.add_parser("claim")
     p.add_argument("--task", required=True)
     p.add_argument("--owner", required=True)
@@ -677,12 +852,18 @@ def main():
     try:
         registry = Registry(args.root, lock_timeout=args.lock_timeout)
         if args.command == "status":
+            include_archived = bool(args.include_archived or args.full or args.task)
             result = format_cli_status(
-                registry.status(),
+                registry.status(include_archived=include_archived),
                 active_only=args.active,
                 task_ids=args.task,
                 compact=args.compact,
                 full=args.full,
+            )
+        elif args.command == "archive":
+            result = registry.archive(
+                older_than_days=args.older_than_days,
+                dry_run=args.dry_run,
             )
         elif args.command == "claim":
             disallow_main = bool(

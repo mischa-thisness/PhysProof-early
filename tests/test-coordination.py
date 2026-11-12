@@ -795,6 +795,83 @@ class Ownership(unittest.TestCase):
         )
         self.assertEqual(allowed.returncode, 0, allowed.stdout + allowed.stderr)
 
+    def test_archive_rotates_old_released_tasks_secret_free_and_blocks_id_reuse(self):
+        from datetime import datetime, timedelta, timezone
+
+        old_row = self.claim(task="old-closed", path="proof/OldClosed.lean")
+        old_token = old_row["token"]
+        self.a.operation("release", "old-closed", old_token)
+
+        recent_row = self.claim(task="recent-closed", path="proof/RecentClosed.lean")
+        self.a.operation("release", "recent-closed", recent_row["token"])
+
+        live_row = self.a.claim("live-active", "Codex", ["proof/LiveActive.lean"], dependencies=["old-closed"])
+        self.assertTrue(live_row["token"])
+
+        # Backdate `old-closed` released_at to 10 days ago inside the sandbox registry.
+        reg_path = self.a.directory / "registry.json"
+        db = json.loads(reg_path.read_text())
+        ten_days_ago = (datetime.now(timezone.utc) - timedelta(days=10)).isoformat()
+        db["tasks"]["old-closed"]["released_at"] = ten_days_ago
+        reg_path.write_text(json.dumps(db, indent=2) + "\n")
+
+        # 1) --dry-run reports 1 eligible task and writes nothing.
+        dry = json.loads(self.cli("archive", "--older-than-days", "7", "--dry-run").stdout)
+        self.assertEqual(dry["mode"], "dry-run")
+        self.assertEqual(dry["archived_tasks"], ["old-closed"])
+        self.assertFalse((self.a.directory / "archive.jsonl").exists())
+
+        # 2) Apply archive rotation: moves `old-closed` to archive.jsonl without token.
+        applied = json.loads(self.cli("archive", "--older-than-days", "7").stdout)
+        self.assertEqual(applied["mode"], "apply")
+        self.assertEqual(applied["archived_tasks"], ["old-closed"])
+        self.assertEqual(applied["remaining_tasks"], 2)
+
+        arch_path = self.a.directory / "archive.jsonl"
+        arch_raw = arch_path.read_text(encoding="utf-8")
+        self.assertNotIn(old_token, arch_raw)
+        arch_lines = [json.loads(ln) for ln in arch_raw.splitlines() if ln.strip()]
+        self.assertEqual(len(arch_lines), 1)
+        self.assertNotIn("token", arch_lines[0])
+        self.assertEqual(arch_lines[0]["task"], "old-closed")
+
+        # 3) Default status omits archived tasks; --include-archived, --full, and --task include them!
+        default_ids = {r["task"] for r in json.loads(self.cli("status").stdout)["tasks"]}
+        self.assertEqual(default_ids, {"recent-closed", "live-active"})
+
+        inc_ids = {r["task"] for r in json.loads(self.cli("status", "--include-archived").stdout)["tasks"]}
+        self.assertEqual(inc_ids, {"old-closed", "recent-closed", "live-active"})
+
+        full_map = {r["task"]: r for r in json.loads(self.cli("status", "--full").stdout)["tasks"]}
+        self.assertEqual(set(full_map), {"old-closed", "recent-closed", "live-active"})
+        self.assertIn("history", full_map["old-closed"])
+
+        task_map = {r["task"]: r for r in json.loads(self.cli("status", "--task", "old-closed").stdout)["tasks"]}
+        self.assertEqual(set(task_map), {"old-closed"})
+        self.assertIn("history", task_map["old-closed"])
+
+        # 4) Reusing an archived task ID in `claim` or `disposition` is refused!
+        with self.assertRaisesRegex(c.CoordinationError, "Task ID already exists in archived registry"):
+            self.claim(task="old-closed", path="proof/ReuseAttempt.lean")
+
+        receipt = "META/recover-note.md"
+        (self.root / "META").mkdir(exist_ok=True)
+        (self.root / receipt).write_text("note\n")
+        integ_env = dict(self.env, PHYSPROOF_COORDINATION_ROLE="integrator", PHYSPROOF_AGENT="Integrator")
+        disp = self.cli(
+            "recover", "--task", "old-closed",
+            "--authorization", "Mischa test",
+            "--reason", "already archived",
+            "--evidence", receipt,
+            env=integ_env,
+        )
+        self.assertNotEqual(disp.returncode, 0)
+        self.assertIn("Task has already been released", json.loads(disp.stdout)["error"])
+
+        # 5) Claiming a new task depending on an archived task succeeds cleanly.
+        dep_child = self.a.claim("child-of-archived", "Codex", ["proof/Child.lean"], dependencies=["old-closed"])
+        self.assertEqual(dep_child["dependencies"], ["old-closed"])
+
 
 if __name__ == "__main__":
     unittest.main()

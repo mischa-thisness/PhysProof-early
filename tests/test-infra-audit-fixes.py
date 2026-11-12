@@ -212,6 +212,49 @@ class CoordinationAndWorktreeToolsTests(unittest.TestCase):
             self.assertNotIn("history", by_id["closed-000"])
             self.assertIn("history", by_id["active-1"])
 
+            # Verify `archive` rotation moves >7d closed tasks into secret-free archive.jsonl,
+            # deduplicates on crash-recovery re-runs, and cuts default status to < 2 KB!
+            from datetime import datetime, timedelta, timezone
+
+            reg_file = repo / ".git/physproof-coordination/registry.json"
+            raw_db = json.loads(reg_file.read_text(encoding="utf-8"))
+            sample_secret = raw_db["tasks"]["closed-000"]["token"]
+            old_iso = (datetime.now(timezone.utc) - timedelta(days=9)).isoformat()
+            for i in range(60):
+                raw_db["tasks"][f"closed-{i:03d}"]["released_at"] = old_iso
+            reg_file.write_text(json.dumps(raw_db, indent=2) + "\n", encoding="utf-8")
+
+            # Pre-seed closed-000 in archive.jsonl to test crash-recovery deduplication.
+            seed_row = {k: v for k, v in raw_db["tasks"]["closed-000"].items() if k != "token"}
+            arch_file = repo / ".git/physproof-coordination/archive.jsonl"
+            arch_file.write_text(json.dumps(seed_row, sort_keys=True) + "\n", encoding="utf-8")
+
+            arch_out = json.loads(
+                subprocess.run(
+                    [sys.executable, str(ROOT / "scripts/coordination.py"), "--root", str(repo), "archive"],
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                ).stdout
+            )
+            self.assertEqual(arch_out["archived_count"], 60)
+            self.assertEqual(arch_out["deduplicated_existing"], 1)
+            self.assertEqual(arch_out["remaining_tasks"], 1)
+            self.assertEqual(arch_out["total_archived_tasks"], 60)
+
+            arch_text = arch_file.read_text(encoding="utf-8")
+            self.assertNotIn(sample_secret, arch_text)
+            self.assertEqual(len([ln for ln in arch_text.splitlines() if ln.strip()]), 60)
+
+            post_default = run_status()
+            self.assertLess(len(post_default.encode("utf-8")), 2000)
+            post_full = json.loads(run_status("--full"))
+            self.assertEqual(len(post_full["tasks"]), 61)
+            post_single = json.loads(run_status("--task", "closed-000"))
+            self.assertEqual(len(post_single["tasks"]), 1)
+            self.assertIn("history", post_single["tasks"][0])
+
     def test_pre_push_pland_gate_blocks_workers_and_allows_integrator_or_loop(self):
         hook = ROOT / ".githooks/pre-push"
         with tempfile.TemporaryDirectory(prefix="physproof-pland-") as td:
