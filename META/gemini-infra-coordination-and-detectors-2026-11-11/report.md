@@ -119,3 +119,28 @@ All write/lock/coordination/detector tests were executed inside isolated `tempfi
   - default (`status`): `69,457 bytes`
   - `--active`: `1,732 bytes` (`< 5 KB`)
   - `--compact`: `1,821 bytes` (`< 5 KB`)
+
+---
+
+## Follow-up (2026-11-12, Wave 2A — Registry Archive Rotation)
+
+- **Agent:** `Gemini 4 Carbon (Antigravity worker)`
+- **Predecessor Commit:** `12b7a444d676ba7687c356e2bb51f0706783d0ee`
+- **Modified Owned Files:**
+  - `scripts/coordination.py`
+  - `scripts/prune-worktree-lakes.py`
+  - `tests/test-coordination.py`
+  - `tests/test-infra-audit-fixes.py`
+  - `META/gemini-infra-coordination-and-detectors-2026-11-11/report.md`
+
+### Changes
+- Added `python3 scripts/coordination.py archive [--older-than-days 7] [--dry-run]` under `registry.lock`, rotating `state == "released"` tasks older than `older_than_days` (via `released_at` or `heartbeat_at` fallback) out of `registry.json` into append-only `.git/physproof-coordination/archive.jsonl`.
+- Enforced secret-free archival (stripping `"token"` and validating `"token" not in row`), deduplication by `task` ID across crash-recovery re-runs, and write-ahead `fsync` of `archive.jsonl` (plus parent directory `fsync`) *before* atomic `os.replace` of `registry.json`.
+- Added `--include-archived` to `coordination.py status`, and wired `status --full`, `status --task <id>`, and `prune-worktree-lakes.py` (`reg.status(include_archived=True)`) to transparently include archived rows so zero audit history is ever lost while default `status` shrinks to `< 2 KB` once >7-day closed tasks are rotated.
+- Checked `archive.jsonl` inside `claim`, `disposition`, `owner_location`, `owned`, and `validate` so archived `task` IDs can never be reused (`Task ID already exists in archived registry` / `Task has already been released`) while downstream `--dependency <archived_task>` references remain valid.
+
+### Validation
+- `python3 tests/test-coordination.py`: **PASS** (`Ran 45 tests in 3.868s — OK`)
+- `python3 tests/test-coordination-cleanup.py`: **PASS** (`Ran 1 test in 0.142s — OK`)
+- `python3 tests/test-coordination-dispositions.py`: **PASS** (`Ran 31 tests in 1.772s — OK`)
+- `python3 tests/test-infra-audit-fixes.py`: **PASS** (`Ran 17 tests in 4.521s — OK`)

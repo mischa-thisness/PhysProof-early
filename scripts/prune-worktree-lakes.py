@@ -174,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
     repo_root = Path(args.root).resolve()
     reg = coord.Registry(repo_root)
     primary_root = (reg.common.parent).resolve()
-    status = reg.status()
+    status = reg.status(include_archived=True)
 
     tasks_by_worktree: dict[Path, list[dict]] = {}
     for row in status["tasks"]:
