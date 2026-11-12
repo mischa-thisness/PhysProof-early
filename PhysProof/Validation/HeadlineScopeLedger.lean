@@ -234,7 +234,7 @@ headline_scope PhysProof.OS_reconstruction_unconditional
   (source := "Osterwalder and Schrader, Commun. Math. Phys. 42 (1975): Schwinger functions \
     satisfying the OS axioms are those of a Wightman theory reconstructed from them.")
   (grade := toy_model "free scalar field witness; _os unused, no Schwinger link")
-  (axioms := ["PhysProof.freeScalarField_locality_axiom"])
+  (axioms := [])
 
 headline_scope PhysProof.stones_theorem_unconditional
   (pillar := "yang-mills")

@@ -12,10 +12,10 @@ nonzero positive-particle state. A nonzero mass-shell restriction supplies the
 latter without a spectral premise. Uniqueness of the Borel spectral measure
 then transfers the gap to the actual Hamiltonian of `freeScalarField`.
 
-The raw PVM result uses only the standard logical axioms. The full Wightman
-model in the public conclusion retains its existing locality axiom. The
-statement proves a positive gap, not threshold sharpness or the complete
-spectrum. The older conditional theorem in ScalarField is preserved.
+Both the raw PVM result and the full Wightman model `freeScalarField` in the
+public conclusion now use only Lean's standard logical axioms (`0` custom
+axioms). The statement proves a positive gap, not threshold sharpness or the
+complete spectrum. The older conditional theorem in ScalarField is preserved.
 -/
 
 noncomputable section
@@ -50,9 +50,9 @@ theorem constructedEnergy_hasGap_mass (m : ℝ) (hm : 0 < m) :
   apply hasGap_of_le _ hm _ (constructedEnergy_hasGap m hm)
   nlinarith [Real.pi_gt_three]
 
-/-- The actual massive scalar Wightman model has a mass gap without any
-spectral premise. The remaining locality axiom belongs to the model's type;
-no locality or gap premise is used to construct its energy spectral measure. -/
+/-- The actual massive scalar Wightman model has a mass gap in the pure Lean
+kernel (`[propext, Classical.choice, Quot.sound]`), without any spectral
+premise or custom axiom. -/
 theorem freeScalarField_massGap_unconditional (m : ℝ) (hm : 0 < m) :
     (freeScalarField m hm).hasMassGap m := by
   let qft := freeScalarField m hm
@@ -86,8 +86,7 @@ assert_pure_kernel constructedEnergy_hasGap
 assert_pure_kernel constructedEnergy_hasGap_mass
 assert_pure_kernel hasGap_of_le
 assert_no_sorry freeScalarField_massGap_unconditional
-assert_uses_axiom_matching freeScalarField_massGap_unconditional uses
-  "PhysProof.freeScalarField_locality_axiom"
+assert_pure_kernel freeScalarField_massGap_unconditional
 #print axioms constructedEnergy_hasGap
 #print axioms constructedEnergy_hasGap_mass
 #print axioms freeScalarField_massGap_unconditional

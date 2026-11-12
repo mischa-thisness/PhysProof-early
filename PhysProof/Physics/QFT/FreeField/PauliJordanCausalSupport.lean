@@ -11,9 +11,10 @@ imaginary mass-shell inner-product identity needed for free-field locality.
 
 No compact-support restriction or density/tail premise is added to these
 endpoints. The finite-propagation theorem, reflection bridge and actual
-Lorentz-coordinate calculation supply the support argument. The original
-ScalarField module and its locality axiom remain unchanged; retiring that axiom
-requires a separately coordinated acyclic import assembly.
+Lorentz-coordinate calculation supply the support argument. Because the
+Pauli–Jordan chain imports only the acyclic mass-shell base `ScalarMassShell`,
+`ScalarField` imports this module and discharges spacelike locality directly
+from `im_massShell_inner_eq_zero_of_spacelike` in the pure kernel.
 -/
 
 noncomputable section

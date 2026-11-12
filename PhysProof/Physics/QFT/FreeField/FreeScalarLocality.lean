@@ -1,4 +1,5 @@
 import PhysProof.Physics.QFT.FreeField.PauliJordanCausalSupport
+import PhysProof.Physics.QFT.FreeField.ScalarField
 
 /-!
 # Constructed free-scalar operator locality
@@ -7,9 +8,10 @@ Compose the actual Pauli–Jordan support theorem with the finite-particle CCR
 criterion. The statement below reproduces the complete operator-locality
 specification, including both `Unit` labels and the finite-particle domain.
 
-The older private locality axiom is still declared in `ScalarField.lean`.
-Removing it requires an acyclic extraction of the mass-shell layer; this leaf
-proves the exact statement without using that axiom and changes no predecessor.
+With the acyclic extraction of `ScalarMassShell`, `ScalarField.lean` now proves
+spacelike locality directly in the pure Lean kernel and retires the former
+private locality axiom; this module preserves the public standalone theorem
+`freeScalarField_locality_constructed` and the compact-support bump control.
 -/
 
 noncomputable section

@@ -1,4 +1,4 @@
-import PhysProof.Physics.QFT.FreeField.ScalarField
+import PhysProof.Physics.QFT.FreeField.ScalarMassShell
 import Mathlib.Analysis.Fourier.Convolution
 import Mathlib.MeasureTheory.Function.L2Space
 import PhysProof.Util.AssertPureKernel
