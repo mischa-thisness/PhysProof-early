@@ -379,9 +379,13 @@ _utc_now() {
 UNIVERSE_FILE=$(umask 077 && mktemp /tmp/physproof-universe-XXXXXX)
 CLEANUP_FILES="$CLEANUP_FILES $UNIVERSE_FILE"
 REFRESH_STARTED_AT=$(_utc_now)
-REFRESH_HELPER_FLAG="--if-needed"
-if [ "${FORCE_METRICS_REFRESH:-0}" = "1" ]; then
-    REFRESH_HELPER_FLAG="--force-refresh"
+# Refresh by default. The --if-needed receipt digest does not yet cover every
+# generator input (.refuted-axioms.json, .conditional-form-allowlist.json,
+# .axiom-closure-pure.json, the Lean build state), so a receipt hit could ship
+# stale metrics. Opt in with METRICS_REFRESH_IF_NEEDED=1 until it does.
+REFRESH_HELPER_FLAG="--force-refresh"
+if [ "${METRICS_REFRESH_IF_NEEDED:-0}" = "1" ] && [ "${FORCE_METRICS_REFRESH:-0}" != "1" ]; then
+    REFRESH_HELPER_FLAG="--if-needed"
 fi
 bash scripts/refresh-dashboard-metrics.sh "$UNIVERSE_FILE" "$REFRESH_HELPER_FLAG" 9>&-
 REFRESH_FINISHED_AT=$(_utc_now)

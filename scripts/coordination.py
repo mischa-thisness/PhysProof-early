@@ -618,7 +618,7 @@ class Registry:
                 rows.append(row)
             return {"schema_version": 1, "shared_directory": str(self.directory), "tasks": rows}
 
-    def archive(self, older_than_days=7.0, dry_run=False):
+    def archive(self, older_than_days=7.0, dry_run=False, allow_live_dependencies=False):
         """Move released tasks older than `older_than_days` out of registry.json into
         append-only archive.jsonl under registry.lock (secret-free, deduplicated,
         fsynced BEFORE registry.json rewrite)."""
@@ -637,6 +637,26 @@ class Registry:
                     clean = {k: v for k, v in row.items() if k != "token"}
                     validate_archived_row(clean)
                     candidates.append((tid, clean))
+
+            # A remaining row may list an archive candidate as a dependency. The
+            # archive-aware validate() accepts that, but every checkout that still
+            # carries the older coordination.py validates dependencies against
+            # registry.json alone and then rejects the WHOLE registry, for every
+            # command. Refuse unless the caller says every such checkout is updated.
+            candidate_ids = {tid for tid, _ in candidates}
+            live_dependency_tasks = sorted({
+                dep
+                for tid, row in db["tasks"].items() if tid not in candidate_ids
+                for dep in row["dependencies"] if dep in candidate_ids
+            })
+            if live_dependency_tasks and not dry_run and not allow_live_dependencies:
+                raise CoordinationError(
+                    f"archive would move {len(live_dependency_tasks)} released task(s) that "
+                    "remaining rows still list as dependencies; a checkout with the older "
+                    "coordination.py then rejects the whole registry. Run --dry-run to list "
+                    "them, and pass --allow-live-dependencies only once every checkout with a "
+                    "live claim carries the archive-aware script"
+                )
 
             new_records = [clean for tid, clean in candidates if tid not in self._archived_in_txn]
             dedup_count = len(candidates) - len(new_records)
@@ -679,6 +699,7 @@ class Registry:
                 "archive_path": str(self.archive_path),
                 "archived_count": len(candidates),
                 "archived_tasks": [tid for tid, _ in candidates],
+                "live_dependency_tasks": live_dependency_tasks,
                 "deduplicated_existing": dedup_count,
                 "remaining_tasks": remaining,
                 "total_archived_tasks": total_archived,
@@ -811,6 +832,10 @@ def main():
                            help="Archive released tasks older than N days (default: 7.0)")
     p_archive.add_argument("--dry-run", action="store_true",
                            help="Report eligible released tasks without mutating archive.jsonl or registry.json")
+    p_archive.add_argument("--allow-live-dependencies", action="store_true",
+                           help="Archive even when remaining rows depend on an archived task. "
+                                "Older coordination.py checkouts then reject the registry; use "
+                                "only once every checkout with a live claim is archive-aware")
     p = sub.add_parser("claim")
     p.add_argument("--task", required=True)
     p.add_argument("--owner", required=True)
@@ -864,6 +889,7 @@ def main():
             result = registry.archive(
                 older_than_days=args.older_than_days,
                 dry_run=args.dry_run,
+                allow_live_dependencies=args.allow_live_dependencies,
             )
         elif args.command == "claim":
             disallow_main = bool(

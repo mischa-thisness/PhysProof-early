@@ -821,8 +821,20 @@ class Ownership(unittest.TestCase):
         self.assertEqual(dry["archived_tasks"], ["old-closed"])
         self.assertFalse((self.a.directory / "archive.jsonl").exists())
 
+        self.assertEqual(dry["live_dependency_tasks"], ["old-closed"])
+
+        # 1b) `live-active` depends on `old-closed`. Applying without the explicit
+        # flag is refused and writes nothing: an older coordination.py would then
+        # reject the whole registry.
+        refused = self.cli("archive", "--older-than-days", "7")
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("allow-live-dependencies", refused.stdout + refused.stderr)
+        self.assertFalse((self.a.directory / "archive.jsonl").exists())
+        self.assertIn("old-closed", json.loads(reg_path.read_text())["tasks"])
+
         # 2) Apply archive rotation: moves `old-closed` to archive.jsonl without token.
-        applied = json.loads(self.cli("archive", "--older-than-days", "7").stdout)
+        applied = json.loads(
+            self.cli("archive", "--older-than-days", "7", "--allow-live-dependencies").stdout)
         self.assertEqual(applied["mode"], "apply")
         self.assertEqual(applied["archived_tasks"], ["old-closed"])
         self.assertEqual(applied["remaining_tasks"], 2)

@@ -1768,7 +1768,10 @@ rm -f "$TMPDIR_END/dashboard-sync.nonce"
 PID_DASH=$!
 
 (
-    bash scripts/sync-sourcehut.sh 2>&1
+    # Same role as the origin push above: the P-land pre-push hook refuses a
+    # push to refs/heads/main on ANY remote without it, so the mirror would
+    # silently stop following main.
+    PHYSPROOF_COORDINATION_ROLE="${PHYSPROOF_COORDINATION_ROLE:-integrator}" bash scripts/sync-sourcehut.sh 2>&1
 ) > "$TMPDIR_END/sourcehut-sync" &
 PID_SRHT=$!
 

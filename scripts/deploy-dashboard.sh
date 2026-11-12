@@ -103,9 +103,13 @@ worker_ordering_check "before the build"
 # any code. A previous atlas is not evidence for the current Lean checkout.
 ATLAS_DIR="$PROJECT_DIR/.proof-atlas"
 ATLAS_METRICS_FILE=$(umask 077 && mktemp /tmp/atlas-metrics-XXXXXX)
-ATLAS_REFRESH_FLAG="--if-needed"
-if [ "${FORCE_METRICS_REFRESH:-0}" = "1" ]; then
-    ATLAS_REFRESH_FLAG="--force-refresh"
+# Refresh by default. The --if-needed receipt digest does not yet cover every
+# generator input (.refuted-axioms.json, .conditional-form-allowlist.json,
+# .axiom-closure-pure.json, the Lean build state), so a receipt hit could ship
+# stale metrics. Opt in with METRICS_REFRESH_IF_NEEDED=1 until it does.
+ATLAS_REFRESH_FLAG="--force-refresh"
+if [ "${METRICS_REFRESH_IF_NEEDED:-0}" = "1" ] && [ "${FORCE_METRICS_REFRESH:-0}" != "1" ]; then
+    ATLAS_REFRESH_FLAG="--if-needed"
 fi
 if ! bash "$PROJECT_DIR/scripts/refresh-dashboard-metrics.sh" "$ATLAS_METRICS_FILE" "$ATLAS_REFRESH_FLAG"; then
     rm -f "$ATLAS_METRICS_FILE"
