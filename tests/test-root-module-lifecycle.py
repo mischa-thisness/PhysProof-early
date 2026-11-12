@@ -641,6 +641,8 @@ class AtlasStageOneRootModule(unittest.TestCase):
                 self.assertEqual(files, ["PhysProof.lean", "PhysProof/A.lean"])
                 before = self.atlas.compute_inputs_sha(files, ilean_of, [])
                 stamp(root / "PhysProof.lean", 20)
+                self.assertEqual(before, self.atlas.compute_inputs_sha(files, ilean_of, []))
+                (root / "PhysProof.lean").write_text("import PhysProof.A\n")
                 self.assertNotEqual(before, self.atlas.compute_inputs_sha(files, ilean_of, []))
 
 
