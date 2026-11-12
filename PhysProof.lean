@@ -596,6 +596,7 @@ import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import PhysProof.Physics.QFT.Axioms.OSTheoryCollapse
 import PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions
 import PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls
+import PhysProof.Physics.QFT.Axioms.SchwartzOSTheory
 import PhysProof.Physics.QFT.Axioms.HaagKastler
 import PhysProof.Physics.QFT.Axioms.Reconstruction
 -- Physics: QFT Constructive Methods & Renormalization

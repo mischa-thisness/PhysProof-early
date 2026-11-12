@@ -1016,18 +1016,30 @@ JS_TMP=$(mktemp /tmp/deploy-js-check-XXXXXX)
 # empty after a transient edge failure), making the graceful LAYER2_OK=false
 # branch below dead code — and a plain `$?` check after it never runs.
 JS_EXTRACT_RC=0
+EXT_JS_PATH=""
 python3 -c "
 import re, sys
 with open('/dev/stdin') as f:
     html = f.read()
 scripts = re.findall(r'<script>(.*?)</script>', html, re.DOTALL)
-# Find the main script (largest one)
 main = max(scripts, key=len) if scripts else ''
-if len(main) < 1000:
-    print('ERROR: No substantial inline script found', file=sys.stderr)
-    sys.exit(1)
-sys.stdout.write(main)
-" <<< "$PROD_HTML" > "$JS_TMP" 2>/dev/null || JS_EXTRACT_RC=$?
+if len(main) >= 1000:
+    sys.stdout.write(main)
+    sys.exit(0)
+ext = re.findall(r'<script[^>]+src=\"(/assets/app\.[0-9a-f]+\.js)\"', html)
+if ext:
+    print('EXTERNAL:' + ext[0], file=sys.stderr)
+    sys.exit(2)
+print('ERROR: No substantial inline or hashed /assets/app.*.js script found', file=sys.stderr)
+sys.exit(1)
+" <<< "$PROD_HTML" > "$JS_TMP" 2>"${JS_TMP}.err" || JS_EXTRACT_RC=$?
+if [ "$JS_EXTRACT_RC" -eq 2 ]; then
+    EXT_JS_PATH=$(sed -n 's/^EXTERNAL://p' "${JS_TMP}.err" | head -1)
+    if [ -n "$EXT_JS_PATH" ] && curl -sf --max-time 15 "https://${DOMAIN}${EXT_JS_PATH}" > "$JS_TMP" 2>/dev/null && [ -s "$JS_TMP" ]; then
+        JS_EXTRACT_RC=0
+    fi
+fi
+rm -f "${JS_TMP}.err"
 
 # An extraction failure means the syntax check did not run. It does not gate
 # (an empty page after an edge flake is Layer 1's and Layer 3's to judge), but
