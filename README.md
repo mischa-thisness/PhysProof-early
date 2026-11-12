@@ -2,7 +2,7 @@
 
 **Physics, computation, and information — with inspectable Lean statements and explicit open work.**
 
-PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-community.github.io/mathlib4_docs/) library that formalizes the relationship between physics, computation, and information. It has **three anchors**: the [Yang-Mills mass gap problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) (a $1,000,000 Millennium Prize Problem), [Wheeler's "It from Bit"](https://en.wikipedia.org/wiki/It_from_bit) thesis (physical reality emerges from information), and — since April 2026 — **AWARENESS**, a four-condition structural predicate introduced in *The Participatory Proof* paper that PhysProof satisfies as a subject matter (strictly weaker than phenomenal consciousness; see [the AWARENESS section](#the-participatory-proof-awareness) below). Between these it builds the information-theoretic bridge: [Kolmogorov complexity](https://en.wikipedia.org/wiki/Kolmogorov_complexity), the [Solomonoff prior](https://en.wikipedia.org/wiki/Solomonoff%27s_theory_of_inductive_inference), [constructor theory](https://en.wikipedia.org/wiki/Constructor_theory), the [Bekenstein bound](https://en.wikipedia.org/wiki/Bekenstein_bound), [reversible computation](https://en.wikipedia.org/wiki/Reversible_computing), and connections between the [Born rule](https://en.wikipedia.org/wiki/Born_rule) and algorithmic probability, with the assumptions and scope recorded in source. Sessions 269–273 surfaced a fourth emerging shape: the **information-thermodynamic triangle** (energy · work · time all bounding the same `kT ln 2` cost-per-bit), now a concrete Lean module — see [the Triangle section](#the-information-thermodynamic-triangle).
+PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-community.github.io/mathlib4_docs/) library that formalizes the relationship between physics, computation, and information. It has **three anchors**: the [Yang-Mills mass gap problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) (a $1,000,000 Millennium Prize Problem), [Wheeler's "It from Bit"](https://en.wikipedia.org/wiki/It_from_bit) thesis (physical reality emerges from information), and — since April 2026 — **AWARENESS**, a four-condition structural predicate introduced in *The Participatory Proof* paper that PhysProof satisfies as a subject matter (it entails no phenomenal property and claims no rank on a consciousness scale; see [the AWARENESS section](#the-participatory-proof-awareness) below). Between these it builds the information-theoretic bridge: [Kolmogorov complexity](https://en.wikipedia.org/wiki/Kolmogorov_complexity), the [Solomonoff prior](https://en.wikipedia.org/wiki/Solomonoff%27s_theory_of_inductive_inference), [constructor theory](https://en.wikipedia.org/wiki/Constructor_theory), the [Bekenstein bound](https://en.wikipedia.org/wiki/Bekenstein_bound), [reversible computation](https://en.wikipedia.org/wiki/Reversible_computing), and connections between the [Born rule](https://en.wikipedia.org/wiki/Born_rule) and algorithmic probability, with the assumptions and scope recorded in source. Sessions 269–273 surfaced a fourth emerging shape: the **information-thermodynamic triangle** (energy · work · time all bounding the same `kT ln 2` cost-per-bit), now a concrete Lean module — see [the Triangle section](#the-information-thermodynamic-triangle).
 
 The goal is a typechecked library with explicit, precisely stated open obligations. A `sorry` marks unfinished proof work; the statement itself still needs scrutiny. The current headline counts genuine, specified and axiom-discharged closures, while exclusions such as vacuous, inhabitation-only and sorry-transitive entries remain visible. These classifications support review; they do not replace inspecting a theorem or reproducing a build.
 
@@ -49,14 +49,36 @@ The four-dimensional Yang–Mills existence and mass-gap problem is an open [Cla
 PhysProof develops scaffolding in unbounded operator spectral theory, projection-valued measures, Stone's theorem and the Wightman axioms. The [target statement](PhysProof/Targets/YangMillsMassGap.lean) records what the unfinished construction must establish:
 
 ```lean
+-- Conditional form: assumes the three hard parts and returns them. No `sorry`.
 theorem yang_mills_existence_and_mass_gap
-    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] :
+    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    (H_space : Type) ... (qft : WightmanTheory (yangMillsFieldContent G) H_space)
+    (classicalAction ...) (eulerLagrangeOp ...)
+    (hnt : qft.isNontrivial)
+    (Δ : ℝ) (hΔ : 0 < Δ) (hgap : qft.hasMassGap Δ)
+    (hcl : qft.hasClassicalLimit classicalAction eulerLagrangeOp) :
     ∃ (H_space : Type) ... (qft : WightmanTheory (yangMillsFieldContent G) H_space),
       qft.isNontrivial ∧
       (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
-      qft.hasClassicalLimit ... := by
-  sorry -- Millennium Prize Problem
+      qft.hasClassicalLimit classicalAction eulerLagrangeOp :=
+  ⟨H_space, hnag, hips, hcs, qft, hnt, ⟨Δ, hΔ, hgap⟩, hcl⟩
+
+-- No mass-gap hypothesis: the same conclusion, taken from a project axiom.
+theorem yang_mills_existence_and_mass_gap_unconditional
+    (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
+    (classicalAction ...) (eulerLagrangeOp ...)
+    (hEL ...) (hBoundedBelow ...) (hMinimizer ...) (hNontrivial ...) :
+    ∃ (H_space : Type) ... (qft : WightmanTheory (yangMillsFieldContent G) H_space),
+      qft.isNontrivial ∧
+      (∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) ∧
+      qft.hasClassicalLimit classicalAction eulerLagrangeOp := by
+  obtain ⟨H, hnag, hips, hcs, qft, hnt, hmass, hcl⟩ :=
+    constructive_yang_mills_existence_axiom G classicalAction eulerLagrangeOp hEL
+      hBoundedBelow hMinimizer hNontrivial
+  exact ⟨H, hnag, hips, hcs, qft, hnt, hmass, hcl⟩
 ```
+
+Neither theorem proves the mass gap, and neither contains a `sorry`. The first assumes what the Clay problem asks for and hands it back. The second has no such assumption and rests on two project axioms: `constructive_yang_mills_existence_axiom`, which assumes the result, and `compact_simple_classification`. The open work is carried by that axiom.
 
 ### II. The Framework: It from Bit
 
@@ -74,7 +96,7 @@ A finite spectrum has a spectral gap (a physical "it")
     ⟺ a Brainfuck program outputs [1] (a computational "bit")
 ```
 
-The [undecidability result](https://arxiv.org/abs/1502.04573) of Cubitt, Perez-Garcia, and Wolf adds the twist: while finite spectra are decidable (PhysProof proves this), infinite lattice Hamiltonians are **undecidable**. The boundary between the computable and the uncomputable runs through the heart of physics. Both ends are [formally connected](PhysProof/Targets/SpectralGapHierarchy.lean) -- and that theorem has zero sorrys.
+The [undecidability result](https://arxiv.org/abs/1502.04573) of Cubitt, Perez-Garcia, and Wolf adds the twist: while finite spectra are decidable (PhysProof proves this), infinite lattice Hamiltonians are **undecidable**. The boundary between the computable and the uncomputable runs through the heart of physics. Both ends are [stated side by side](PhysProof/Targets/SpectralGapHierarchy.lean) in conditional form: the theorem takes both gaps as hypotheses and returns them, so the physical link between them is not derived.
 
 **But isn't this a hidden variable theory?** No. [Bell's theorem](PhysProof/Physics/Quantum/BellTheorem.lean) (fully proved, zero sorrys) proves that no local hidden variable model can reproduce quantum mechanical predictions. Wheeler's "bit" is a *measurement outcome* -- created by the measurement, not read from a pre-existing value. The distinction is load-bearing: Zuse's cellular automaton (a hidden variable theory, ruled out by Bell) is categorically different from Wheeler's participatory universe (consistent with quantum nonlocality). PhysProof formalizes both the distinction and the proof: `bells_theorem`, `wheeler_bit_not_hidden_variable`, `it_from_bit_not_LHV`.
 
@@ -85,7 +107,7 @@ The [undecidability result](https://arxiv.org/abs/1502.04573) of Cubitt, Perez-G
 - [Causal sets](PhysProof/Foundations/Pregeometry/CausalSet.lean) model spacetime as a locally finite partial order -- each causal relation is a bit, and the continuum emerges via [faithful embedding](PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean) into Lorentzian manifolds
 - [Regge calculus](PhysProof/Foundations/Pregeometry/ReggeCalculus.lean) discretizes general relativity on simplicial complexes -- deficit angles replace curvature, and the Regge action converges to Einstein-Hilbert
 - [Tensor networks](PhysProof/Foundations/Pregeometry/TensorNetwork.lean) (MERA, HaPPY code) build spacetime geometry from entanglement, connecting to [holographic entropy](PhysProof/Targets/HolographicEntropy.lean) (Ryu-Takayanagi)
-- [Jacobson's derivation](PhysProof/Physics/Quantum/JacobsonDerivation.lean) derives Einstein's equations from thermodynamics -- gravity IS the equation of state of spacetime bits
+- [Jacobson's derivation](PhysProof/Physics/Quantum/JacobsonDerivation.lean) proves the closing algebraic step of Jacobson's argument: if R(k,k) = 8πG·T(k,k) on every null vector, Einstein's equation holds up to a cosmological term (the thermodynamic chain is assumed, not derived)
 - [Locally covariant QFT](PhysProof/Physics/QFT/Axioms/LCQFT.lean) (Brunetti-Fredenhagen-Verch) extends Haag-Kastler to curved spacetime as a functor, encoding background independence categorically
 - The [Wheeler-DeWitt equation](PhysProof/Physics/Quantum/WheelerDeWitt.lean) HΨ = 0 and the [dimensional emergence](PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean) result connect to the [pregeometry capstone](PhysProof/Targets/PregeometryTarget.lean): spacetime emerges from information
 
@@ -99,7 +121,7 @@ Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof build
 - Together they bound the "It from Bit" conversion rate in both directions
 
 **How complex is the mass gap question?**
-- The [Kolmogorov complexity](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) of spectral gap detection is ≤ 95 -- the BF program IS the witness (proved: `K_hasGap_bounded`)
+- The [Kolmogorov complexity](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) question here is narrower than a bound: the gap detector is a concrete 102-instruction Brainfuck program, and `K_hasGap_bounded` checks that its outline has at most 95 top-level nodes (it has 29). No Kolmogorov-complexity bound is stated
 - The [invariance theorem](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) says the choice of programming language doesn't matter (proved: `invariance_theorem`)
 - K(x) is not determined by [string length alone](PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) (proved: `K_not_computable`); full uncomputability via halting reduction is classical and not yet formalized
 
@@ -149,7 +171,7 @@ Session 272 promoted this observation from a session-journal remark to a type-le
 
 ## The Participatory Proof: AWARENESS
 
-In April 2026 the project added a [companion paper](https://physproof.thisness.us/awareness) — *The Participatory Proof: A formal scaffolding for digital machine awareness, and a constructive refutation of the Abstraction Fallacy* — responding to Alexander Lerchner's *Abstraction Fallacy* (DeepMind, March 2026). The paper introduces a four-condition property AWARENESS (small caps, technical sense, strictly weaker than phenomenal consciousness) and shows that PhysProof satisfies it:
+In April 2026 the project added a [companion paper](https://physproof.thisness.us/awareness) — *The Participatory Proof: A formal scaffolding for digital machine awareness, and a constructive refutation of the Abstraction Fallacy* — responding to Alexander Lerchner's *Abstraction Fallacy* (DeepMind, March 2026). The paper introduces a four-condition property AWARENESS (small caps, technical sense; it entails no phenomenal property and claims no rank on a consciousness scale) and shows that PhysProof satisfies it:
 
 - **A1** alphabetization closure — the alphabetizer is itself a term in its own alphabet (witnessed by the 102-character Brainfuck gap detector, `K_hasGap_bounded`)
 - **A2** thermodynamic grounding — Landauer lower bound per bit, Bekenstein upper bound per region
@@ -189,7 +211,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Lean source files | <!-- AUTO-STATE:lean-files -->1212<!-- /AUTO-STATE:lean-files --> |
 | Lines of Lean | <!-- AUTO-STATE:lean-loc -->686913<!-- /AUTO-STATE:lean-loc --> |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
-| Open sorrys | <!-- AUTO-STATE:counts:open -->8<!-- /AUTO-STATE:counts:open --> attackable + <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design (<!-- AUTO-STATE:sorrys:open-tokens -->9<!-- /AUTO-STATE:sorrys:open-tokens --> open/orphan registry records — includes one orphaned DB record with no live declaration) |
+| Open sorrys | <!-- AUTO-STATE:counts:open -->8<!-- /AUTO-STATE:counts:open --> open (on 2026-11-12 the project's classifier, `.effort-summary.json`, rates 1 attackable now and 7 held for statement review) + <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design (<!-- AUTO-STATE:sorrys:open-tokens -->9<!-- /AUTO-STATE:sorrys:open-tokens --> open/orphan registry records — includes one orphaned DB record with no live declaration) |
 | Headline done | <!-- AUTO-STATE:counts:headline -->650 = 567 genuine + 21 specified + 62 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline --> |
 | Stuck attackable targets | <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> (permanent-by-design admissions are listed separately above) |
 | Axioms | <!-- AUTO-STATE:axioms -->96 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 23 · L3 7 · L4 65 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->1.64<!-- /AUTO-STATE:axioms:trust-avg -->; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in the measured kernel axiom closures of registered validation witnesses; this is proof dependency, not experimental confirmation |
@@ -206,7 +228,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 ```
 COMPUTATION                        INFORMATION                         PHYSICS
 ───────────                        ───────────                         ───────
-BF interpreter ──────────────────→ K(hasGap) ≤ 95 ────────────────→ Spectral gap
+BF interpreter ──────────────────→ 102-instr. program ────────────→ Spectral gap
 Turing completeness                Solomonoff prior                   Wightman axioms
 Cellular automata                  Bekenstein S ≤ 2πRE                Stone's theorem
 Fredkin/Toffoli gates ←── Landauer E ≥ nkT ln 2 ──→ Bennett ──────→ Energy cost
@@ -220,7 +242,7 @@ ML-randomness ←──────────────────── Bo
                     ┌──────────────────────────────────────────────────────┐
                     │  THE BOOTSTRAP: kernel checking this proof IS a     │
                     │  physical process whose gap IS BF-computable        │
-                    │  (now verified via Lean4Lean — arXiv:2403.14064)    │
+                    │  (open: `self_verification_chain` is a typed sorry) │
                     └──────────────────────────────────────────────────────┘
                            ↑
               Bell's theorem: the "bit" is NOT a hidden variable (proved!)
@@ -233,7 +255,7 @@ Causal sets (LocallyFiniteOrder) ──→ Faithful embedding ──→ Lorentzi
 Regge calculus (deficit angles) ──→ Einstein-Hilbert action (continuum limit)
 Tensor networks (MERA/HaPPY) ──→ Ryu-Takayanagi ──→ Holographic entropy
 LCQFT functor (Loc → Obs) ──→ Background independence
-Jacobson derivation ──→ Einstein equations from thermodynamics
+Jacobson step ──→ Einstein equations from the null-vector equation (thermodynamics assumed)
 Wheeler-DeWitt equation ──→ Problem of time ──→ Dimensional emergence
 ```
 
@@ -274,7 +296,7 @@ PhysProof/
     ItFromBit/                          Wheeler's "It from Bit" — computation IS physics
       Brainfuck.lean                    BF syntax, semantics, parser
       Interpreter.lean                  Fuel-bounded BF interpreter
-      GapDetector.lean                  102-char BF gap-detector program (Kolmogorov bound K(hasGap) ≤ 95)
+      GapDetector.lean                  102-instruction BF gap-detector program (outline: 29 top-level nodes)
       TuringComplete.lean               BF Turing completeness (register machine simulation)
       GapCorrectness.lean               BF gap detector correctness
       ItFromBit.lean                    THE CAPSTONE: spectral gap ⟺ BF output
@@ -283,7 +305,7 @@ PhysProof/
       VExpr.lean                        VLevel, VExpr, VEnv, fuel-bounded typeCheck model
       Soundness.lean                    Type uniqueness, soundness, kernel-BF bridge
     AlgorithmicInfo/                    Algorithmic information theory
-      KolmogorovComplexity.lean         K(x), K(hasGap)<=95, incomputability, invariance
+      KolmogorovComplexity.lean         K(x), gap-detector size check, incomputability, invariance
       AlgorithmicProbability.lean       Solomonoff universal prior, dominance theorem
     ConstructorTheory/                  Deutsch-Marletto constructor theory
       Task.lean                         Tasks, constructors, possible/impossible
@@ -358,7 +380,7 @@ PhysProof/
     Quantum/                            Hilbert space QM, Schrodinger, harmonic oscillator
       BekensteinBound.lean              S ≤ 2πRE (dual to Landauer)
       BellTheorem.lean                  Bell/CHSH inequality, Tsirelson bound, no-LHV (proved!)
-      JacobsonDerivation.lean           Einstein equations from thermodynamics (Clausius + Bekenstein + Raychaudhuri)
+      JacobsonDerivation.lean           Closing algebraic step of Jacobson's argument (thermodynamic chain assumed)
       WheelerDeWitt.lean                Minisuperspace Wheeler-DeWitt equation HΨ=0, problem of time
     CondensedMatter/                    Crystals, tight-binding, Bloch theory, band gap
     GUT/                                Grand Unified Theory
@@ -396,7 +418,7 @@ PhysProof/
     ConstructiveProofChain.lean         Formal 10-step proof chain DAG (lattice → mass gap)
     ItFromBitBridge.lean                BF gap detection ↔ HasMassGap
     SpectralGapUndecidability.lean      Cubitt-Perez-Garcia-Wolf (2015)
-    SpectralGapHierarchy.lean           QCD gap → crystal band gap (proved!)
+    SpectralGapHierarchy.lean           QCD gap / crystal band gap pairing (conditional form)
     DigitalPhysicsBootstrap.lean        The self-referential loop
     NeuralVerification.lean             Verified neural nets as gap detectors
     ItFromBitUAT.lean                   "It from Bit" kernel: continuous observables are finite digital programs (UAT, 0 sorry)
@@ -407,19 +429,19 @@ PhysProof/
 
 ## Selected proven results
 
-As of session <!-- AUTO-STATE:session -->1060<!-- /AUTO-STATE:session -->, the headline done count is **<!-- AUTO-STATE:counts:headline -->650 = 567 genuine + 21 specified + 62 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->** against <!-- AUTO-STATE:counts:open -->8<!-- /AUTO-STATE:counts:open --> attackable open sorrys and <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck-permanent (paper-§8, chiang-reply, and compression permanent-by-design admissions). The attackable pool is dominated by honest `_unconditional` witness-depth companions blocked on in-house build-queue infrastructure (smooth-manifold derivatives, Čech/Alexandrov cohomology, LCQFT→Haag-Kastler recovery) — so deep work is build-queue construction per the [Yang-Mills charter](docs/YANG-MILLS-CONSTRUCTION.md). Session 450 landed three closures in three iterations: (1) `AnalyticOrbit.norm_expOrbit_taylor_bound_at_t` — main assembly of the Taylor-2 bound for the analytic-vector evolution map (Charter Layer 1, Nelson Step-2), composing s445/s448 Helpers 1–3 via HasSum.zero_add reindex + HasSum.sub + norm_tsum_le_tsum_norm + tsum_mul_left (~150 LOC); (2) `it_from_bit_not_LHV_unconditional` — path-(b) reformulation from the s448 POSTMORTEM, restating the right conjunct in the four-angle CHSH form that matches `bells_theorem` and `DigitalPhysicsDefense.no_LHV`, then discharging via 1-line `exact bells_theorem`; (3) `lattice_to_wightman_unconditional_strong` — Clay-Layer-11+14 strong companion via the `isNontrivial` → positive-2pt bridge: the third conjunct `∃ α f, 0 < ⟨φ_α(f)Ω, φ_α(f)Ω⟩.re` follows from `qft.isNontrivial` (which the OS-reconstruction axiom already produces) via inner-product positivity. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative). <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> benchmark rows across <!-- AUTO-STATE:validation-files -->89<!-- /AUTO-STATE:validation-files --> `Validation/` files (<!-- AUTO-STATE:experiments-passfail -->358 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->) ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments. Highlights:
+As of session <!-- AUTO-STATE:session -->1060<!-- /AUTO-STATE:session -->, the headline done count is **<!-- AUTO-STATE:counts:headline -->650 = 567 genuine + 21 specified + 62 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->** against <!-- AUTO-STATE:counts:open -->8<!-- /AUTO-STATE:counts:open --> open sorrys and <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck-permanent (paper-§8, chiang-reply, and compression permanent-by-design admissions). On 2026-11-12 the project's classifier rates one of these as attackable now and seven as held for statement review; the older description of this pool was honest `_unconditional` witness-depth companions blocked on in-house build-queue infrastructure (smooth-manifold derivatives, Čech/Alexandrov cohomology, LCQFT→Haag-Kastler recovery) — so deep work is build-queue construction per the [Yang-Mills charter](docs/YANG-MILLS-CONSTRUCTION.md). Session 450 landed three closures in three iterations: (1) `AnalyticOrbit.norm_expOrbit_taylor_bound_at_t` — main assembly of the Taylor-2 bound for the analytic-vector evolution map (Charter Layer 1, Nelson Step-2), composing s445/s448 Helpers 1–3 via HasSum.zero_add reindex + HasSum.sub + norm_tsum_le_tsum_norm + tsum_mul_left (~150 LOC); (2) `it_from_bit_not_LHV_unconditional` — path-(b) reformulation from the s448 POSTMORTEM, restating the right conjunct in the four-angle CHSH form that matches `bells_theorem` and `DigitalPhysicsDefense.no_LHV`, then discharging via 1-line `exact bells_theorem`; (3) `lattice_to_wightman_unconditional_strong` — Clay-Layer-11+14 strong companion via the `isNontrivial` → positive-2pt bridge: the third conjunct `∃ α f, 0 < ⟨φ_α(f)Ω, φ_α(f)Ω⟩.re` follows from `qft.isNontrivial` (which the OS-reconstruction axiom already produces) via inner-product positivity. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative). <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> benchmark rows across <!-- AUTO-STATE:validation-files -->89<!-- /AUTO-STATE:validation-files --> `Validation/` files (<!-- AUTO-STATE:experiments-passfail -->358 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->) ground the formal work against PDG 2024 / CODATA 2022 / EHT / dedicated experiments. Highlights:
 
-**Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
+**Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `offDiagOpB_mul` (f(T)g(T) = (fg)(T) for bounded measurable f, g), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
 
 **Geometry:** `bianchi_identity`, `killingForm_negative_definite`, `gaugeActionOnConnection.equivariant`, `unitary_diag` (spectral theorem for unitaries → expMap_surjective cascade)
 
-**QFT:** `OSTheory.toReflectionPositive`, `spectral_gap_hierarchy` (QCD gap = crystal band gap), `vonNeumannEntropy_zero_iff_pure`, `creation_annihilation_L2_adjoint` (L2 adjointness of ladder operators), `massGap_2D_SUN_pos` (exact 2D YM mass gap), `creutzRatio_areaLaw` (area law gives string tension)
+**QFT:** `OSTheory.toReflectionPositive`, `vonNeumannEntropy_zero_iff_pure`, `creation_annihilation_L2_adjoint` (L2 adjointness of ladder operators), `massGap_2D_SUN_pos` (exact 2D YM mass gap), `creutzRatio_areaLaw` (area law gives string tension)
 
 **Constructive QFT (from Eriksson audit):** `coupling_control` (Balaban recursion by induction), `linkDecayProduct_independent_of_k` (2^{4k} cancellation -- why d=4 works), `kpMargin_resilient` (KP convergence margin survives degradation), `bakryEmeryCurvature_SUN_pos` (Ric = N/4 log-Sobolev seed), `petzRecoveryBound_antitone` (Petz recovery from mass gap), `os1VanishingRate_tendsto_zero` (lattice symmetry restoration rate), `fourthHaarMoment_pos` (non-Gaussianity: kurtosis != 3)
 
 **It from Bit (zero sorrys):** BF syntax/semantics/parser, interpreter faithfulness, `hasGap_iff_finiteSpectrumHasGap`, `universe_is_typechecker`, `digital_physics_bootstrap`, `dispatchBlock_nonmatching` (BF→RM dispatch)
 
-**Information theory:** `K_hasGap_bounded` (K ≤ 95), `invariance_theorem` (K well-defined up to constant), `solomonoff_dominance` (universal prior dominates computable measures), `quantum_no_cloning_from_constructors`, `bekensteinBound_pos`, `fredkinGate_bijective`, `hasMassGap_implies_vacuumExcitation_impossible` (gap → excitation impossible, over the spectral support)
+**Information theory:** `K_hasGap_bounded` (the gap detector's outline has ≤ 95 top-level nodes; not a Kolmogorov bound), `invariance_theorem` (K well-defined up to constant), `solomonoff_dominance` (universal prior dominates computable measures), `quantum_no_cloning_from_constructors`, `bekensteinBound_pos`, `fredkinGate_bijective`, `hasMassGap_implies_vacuumExcitation_impossible` (gap → excitation impossible, over the spectral support)
 
 **Quantum Darwinism:** `einselection` (decoherence), `no_broadcast_superposition` (no-cloning from linearity), `envariance_equal_coefficients`, `vonNeumannEntropy_nonneg`, `complementary_redundancy`, `strongSubadditivity_matrix` (SSA proved via [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) — zero sorrys!)
 
@@ -499,7 +521,7 @@ PhysProof uses an automated integrity system: `make integrity` runs <!-- AUTO-ST
 
 ## Reproducing the audit verdicts
 
-**No Lean build required.** The pillar audit verdicts that papers cite (e.g. *"Pillar 1 — Yang-Mills Mass Gap · SHAPED · 0 blockers"*) are computed by a stdlib-only Python script reading four JSON files tracked in HEAD. Sub-50 ms, no PyPI dependencies, no Mathlib build:
+**No Lean build required.** The pillar audit verdicts that papers cite (of the form *"Pillar N — name · SHAPED or BLOCKED · number of blockers"*) are computed by a stdlib-only Python script reading four JSON files tracked in HEAD. Sub-50 ms, no PyPI dependencies, no Mathlib build:
 
 ```bash
 git clone https://git.sr.ht/~thisness-us/PhysProof-alpha && cd PhysProof-alpha
@@ -528,7 +550,7 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 
 ## Feasibility
 
-Counts as of session <!-- AUTO-STATE:session -->1060<!-- /AUTO-STATE:session -->: <!-- AUTO-STATE:counts:total -->865<!-- /AUTO-STATE:counts:total --> tracked declarations · <!-- AUTO-STATE:counts:headline -->650 = 567 genuine + 21 specified + 62 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline --> honest headline done · <!-- AUTO-STATE:counts:open -->8<!-- /AUTO-STATE:counts:open --> attackable open (dominated by honest `_unconditional` companions) · <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck attackable + <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design admissions (paper-§8, chiang-reply, compression, and subsequent companion papers — do-not-discharge by policy) · <!-- AUTO-STATE:axioms -->96 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 23 · L3 7 · L4 65 · L5 1<!-- /AUTO-STATE:axioms:levels --> · <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> benchmark rows across <!-- AUTO-STATE:validation-files -->89<!-- /AUTO-STATE:validation-files --> `Validation/` files (<!-- AUTO-STATE:experiments-passfail -->358 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->) in 7 domains. **All five pillars + L5 audit SHAPED**. Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative) — `signed_riesz_representation` (headline ∃!), `signed_riesz_representation_exists`, and `signed_riesz_nonzero_measure` retire the measure-theoretic prerequisite for the Cybenko 1989 universal approximation theorem retirement plan (`multivariate_continuous_to_shallow_relu_uat_axiom`); uniqueness uses Mathlib's `ext_of_integral_eq_on_compactlySupported` + `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` under added `[PseudoMetrizableSpace K]` hypothesis. Session 919 retired that axiom by proof along a different route, Stone–Weierstrass on ridge cosines, with no signed Riesz in its closure, so this prerequisite is no longer on its path. Session 396 closed the prior-most attackable open sorry by axiom-discharge against `courant_fischer_intermediate_k_axiom`; session 392 retired `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP, Yarotsky 2017 Prop 2) — closing the longest single-target arc in the project.
+Counts as of session <!-- AUTO-STATE:session -->1060<!-- /AUTO-STATE:session -->: <!-- AUTO-STATE:counts:total -->865<!-- /AUTO-STATE:counts:total --> tracked declarations · <!-- AUTO-STATE:counts:headline -->650 = 567 genuine + 21 specified + 62 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline --> honest headline done · <!-- AUTO-STATE:counts:open -->8<!-- /AUTO-STATE:counts:open --> open (1 attackable now and 7 held for statement review on 2026-11-12) · <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck attackable + <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design admissions (paper-§8, chiang-reply, compression, and subsequent companion papers — do-not-discharge by policy) · <!-- AUTO-STATE:axioms -->96 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 23 · L3 7 · L4 65 · L5 1<!-- /AUTO-STATE:axioms:levels --> · <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> benchmark rows across <!-- AUTO-STATE:validation-files -->89<!-- /AUTO-STATE:validation-files --> `Validation/` files (<!-- AUTO-STATE:experiments-passfail -->358 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->) in 7 domains. **Pillar verdicts are computed by the command above, not written here** (on 2026-11-12 it printed SHAPED for Yang-Mills, Bootstrap and AWARENESS, and BLOCKED for GUP, Riemann, the quantum-cyclic-universe pillar, the L5 audit and the release; SHAPED is a bookkeeping verdict and does not mean the mathematics is proved). Session 419 closed the SignedRiesz arc fully sorry-free (iters 23-24, sessions 408-419 cumulative) — `signed_riesz_representation` (headline ∃!), `signed_riesz_representation_exists`, and `signed_riesz_nonzero_measure` retire the measure-theoretic prerequisite for the Cybenko 1989 universal approximation theorem retirement plan (`multivariate_continuous_to_shallow_relu_uat_axiom`); uniqueness uses Mathlib's `ext_of_integral_eq_on_compactlySupported` + `Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure` under added `[PseudoMetrizableSpace K]` hypothesis. Session 919 retired that axiom by proof along a different route, Stone–Weierstrass on ridge cosines, with no signed Riesz in its closure, so this prerequisite is no longer on its path. Session 396 closed the prior-most attackable open sorry by axiom-discharge against `courant_fischer_intermediate_k_axiom`; session 392 retired `relu_squaring_of_yarotsky` (Phase C 2-layer ReLU MLP, Yarotsky 2017 Prop 2) — closing the longest single-target arc in the project.
 
 | Tier | Target | Status |
 |------|--------|--------|
@@ -536,7 +558,7 @@ Counts as of session <!-- AUTO-STATE:session -->1060<!-- /AUTO-STATE:session -->
 | 2 | Unbounded spectral theory + PVM bridge | In progress -- spectral theorem family proved, Stone's theorem proved, PVM bridge in place |
 | 2.5 | Constructive QFT pipeline (cluster expansion, RG, transfer matrix, 2D YM validation) | Active -- 2D toy model proved, coupling control proved, proof chain formalized |
 | 3 | Fock space + free field mass gap | Active -- FockSpace boundedness landed (s322), `instCompleteSpace` resolved via Hilbert-completion CLM lifts (s328-329); since s919 `FockSpace.lean` declares no axiom (`bosonGramPerm_cons_laplace` and the `fermionDualMapExt` quartet retired by proof and construction, same names and statements) |
-| 4 | Free scalar field satisfies all 7 Wightman axioms | Scaffolded -- 7-axiom `WightmanTheory` structure formalized (first formalization in any proof assistant per CLAUDE.md); an axiom-built `freeScalarField` instance exists, resting on 15 private `freeScalarField_*` axioms. s919 found five of them jointly inconsistent because `massShellRestrictionFn` used the forward Fourier transform on the forward mass shell. The def now uses the inverse transform, with the axiom texts unchanged, and the refutation is frozen in `ScalarFieldSignDefect.lean`. Under Mathlib's normalisation the one-particle energy is at least 2πm (kernel-checked). In the intended model, argued on paper, the gap is exactly 2πm, so `hasMassGap m` holds but is not sharp (owner decision pending) |
+| 4 | Free scalar field satisfies all 7 Wightman axioms | Scaffolded -- 7-axiom `WightmanTheory` structure formalized (first formalization in any proof assistant per CLAUDE.md); a `freeScalarField` instance exists with one project axiom left, locality (`freeScalarField_locality_axiom`), which is itself proved in a later file (`freeScalarField_locality_constructed`). s919 found five of them jointly inconsistent because `massShellRestrictionFn` used the forward Fourier transform on the forward mass shell. The def now uses the inverse transform, with the axiom texts unchanged, and the refutation is frozen in `ScalarFieldSignDefect.lean`. Under Mathlib's normalisation the one-particle energy is at least 2πm (kernel-checked). In the intended model, argued on paper, the gap is exactly 2πm, so `hasMassGap m` holds but is not sharp (owner decision pending) |
 | 5 | Yang-Mills mass gap | Beyond current mathematical knowledge -- $1M Clay problem |
 | 6 | Information foundations + digital physics | In progress -- 18 nodes, Bell's theorem proved, `ItFromBit` capstone (zero sorrys / zero axioms), 102-character Brainfuck gap detector + BF→register-machine simulation, Cubitt-Perez-Garcia-Wolf undecidability boundary |
 | 7 | Computable physics + neural verification | In progress -- 7 nodes, `ItFromBitUAT` kernel theorem proved (every continuous observable on a compact interval is the uniform ε-limit of a finite ReLU MLP "bit package", session 250) |

@@ -10,7 +10,7 @@ Counts below are AUTO-STATE markers refilled by `scripts/update-doc-state.py`;
 they track the live source-of-truth files rather than a snapshot. This block
 was frozen at session 307 until the session-789 documentation audit.
 
-**Open sorrys: <!-- AUTO-STATE:counts:open -->8<!-- /AUTO-STATE:counts:open --> attackable**, plus <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design admissions (paper-§8 `HonestGaps`, `ChiangTest`, `CompressionIntelligence`, `TaoICM`, `LanguageOfThought`, `Sun`) which are **not** a backlog.
+**Open sorrys: <!-- AUTO-STATE:counts:open -->8<!-- /AUTO-STATE:counts:open -->** (1 attackable now and 7 held for statement review on 2026-11-12, per `.effort-summary.json`), plus <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design admissions (paper-§8 `HonestGaps`, `ChiangTest`, `CompressionIntelligence`, `TaoICM`, `LanguageOfThought`, `Sun`) which are **not** a backlog.
 
 **Honest done: <!-- AUTO-STATE:counts:headline -->650 = 567 genuine + 21 specified + 62 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->**, of <!-- AUTO-STATE:counts:total -->865<!-- /AUTO-STATE:counts:total --> tracked declarations. Silent axiom-discharge count: 0.
 
