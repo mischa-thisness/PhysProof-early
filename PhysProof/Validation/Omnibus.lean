@@ -154,9 +154,6 @@ import PhysProof.Util.AssertPureKernel
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option linter.style.longLine false
--- Trust-free (docs/AXIOM-LEDGER.md §3): deep `And` nesting and long list
--- literals need elaborator depth, not axioms.
-set_option maxRecDepth 32768
 
 /-!
 # PhysProof.Validation.Omnibus — GENERATED, do not edit by hand
@@ -212,9 +209,9 @@ noncomputable def validationChunk0 : List ValidatedPrediction :=
     { Experiment := QHETest, consistent := qheTest_consistent },
     -- PhysProof/Validation/CondensedMatter/CasimirQHETest.lean:339
     { Experiment := QHEAlphaInverseTest, consistent := qheAlphaInverseTest_consistent },
-    -- PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean:377
+    -- PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean:378
     { Experiment := JosephsonKJTest, consistent := josephsonKJTest_consistent },
-    -- PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean:386
+    -- PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean:387
     { Experiment := VonKlitzingRKTest, consistent := vonKlitzingRKTest_consistent },
     -- PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean:517
     { Experiment := Helium4LambdaTest, consistent := helium4_lambda_consistent },
@@ -232,21 +229,21 @@ noncomputable def validationChunk0 : List ValidatedPrediction :=
     { Experiment := Dolev2008FQHETest, consistent := dolev2008FQHETest_consistent },
     -- PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:362
     { Experiment := Laughlin1983FQHETest, consistent := laughlin1983FQHETest_consistent },
-    -- PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean:363
+    -- PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean:364
     { Experiment := GrapheneRxyNu2Test, consistent := graphene_rxy_nu2_consistent },
-    -- PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean:372
+    -- PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean:373
     { Experiment := GrapheneRxyNu6Test, consistent := graphene_rxy_nu6_consistent },
-    -- PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean:379
+    -- PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean:380
     { Experiment := GrapheneRxyNu10Test, consistent := graphene_rxy_nu10_consistent },
-    -- PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean:386
+    -- PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean:387
     { Experiment := GrapheneBerryPhaseTest, consistent := graphene_berry_phase_consistent },
-    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:572
+    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:573
     { Experiment := JosephsonCgpmTest, consistent := josephsonCgpmTest_consistent },
-    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:644
+    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:645
     { Experiment := JosephsonSi2019Test, consistent := josephsonSi2019Test_consistent },
-    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:656
+    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:657
     { Experiment := FluxQuantumDeaverFairbankTest, consistent := fluxQuantumDeaverFairbankTest_consistent },
-    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:665
+    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:666
     { Experiment := ShapiroStep10GHzTest, consistent := shapiroStep10GHzTest_consistent },
     -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:421
     { Experiment := BCSGapRatioTest, consistent := bcsGapRatioTest_consistent },
@@ -262,22 +259,22 @@ noncomputable def validationChunk0 : List ValidatedPrediction :=
     { Experiment := BBNDeuteriumPredictedTest, consistent := bbnDeuteriumPredictedTest_consistent },
     -- PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean:396
     { Experiment := BBNHelium4Test, consistent := bbnHelium4Test_consistent },
-    -- PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean:342
+    -- PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean:343
     { Experiment := EHTM872019Test, consistent := ehtM872019Test_consistent },
-    -- PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean:350
+    -- PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean:351
     { Experiment := EHTSgrA2022Test, consistent := ehtSgrA2022Test_consistent },
-    -- PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean:356
+    -- PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean:357
     { Experiment := KerrShadowCoefficientTest, consistent := kerrShadowCoefficientTest_consistent },
-    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:356
+    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:357
     { Experiment := M87ShadowTest, consistent := m87ShadowTest_consistent },
-    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:374
+    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:375
     { Experiment := SgrAShadowTest, consistent := sgrAShadowTest_consistent }
   ]
 
 /-- Registry chunk 1 (generated; entries 40–79). -/
 noncomputable def validationChunk1 : List ValidatedPrediction :=
   [
-    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:390
+    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:391
     { Experiment := M87MassTest, consistent := m87MassTest_consistent_with_estimate_bracket },
     -- PhysProof/Validation/CosmologyGravity/CMBTest.lean:347
     { Experiment := CMBTemperatureTest, consistent := cmbTemperatureTest_consistent },
@@ -345,9 +342,9 @@ noncomputable def validationChunk1 : List ValidatedPrediction :=
     { Experiment := HulseTaylorTest, consistent := hulseTaylorTest_consistent },
     -- PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean:331
     { Experiment := GWSpeedTest, consistent := gwSpeedTest_consistent },
-    -- PhysProof/Validation/DigitalTest.lean:192
+    -- PhysProof/Validation/DigitalTest.lean:193
     { Experiment := PlanckLengthTest, consistent := planckLengthTest_consistent },
-    -- PhysProof/Validation/DigitalTest.lean:216
+    -- PhysProof/Validation/DigitalTest.lean:217
     { Experiment := HolographicNoiseTest, consistent := holometer_consistency },
     -- PhysProof/Validation/HeisenbergMetrologyTest.lean:439
     { Experiment := HeisenbergSQLRatioN4Test, consistent := heisenbergSQLRatioN4Test_consistent },
@@ -368,11 +365,11 @@ noncomputable def validationChunk2 : List ValidatedPrediction :=
     { Experiment := KoskiSETDemonTest, consistent := koskiSETDemonTest_consistent },
     -- PhysProof/Validation/InformationEngineTest.lean:380
     { Experiment := SzilardCeilingTest, consistent := szilardCeilingTest_consistent },
-    -- PhysProof/Validation/InformationTheoryBenchmarksTest.lean:349
+    -- PhysProof/Validation/InformationTheoryBenchmarksTest.lean:350
     { Experiment := ShannonHartleyV92Test, consistent := shannonHartleyV92Test_consistent },
-    -- PhysProof/Validation/InformationTheoryBenchmarksTest.lean:357
+    -- PhysProof/Validation/InformationTheoryBenchmarksTest.lean:358
     { Experiment := HolevoQubitTest, consistent := holevoQubitTest_consistent },
-    -- PhysProof/Validation/InformationTheoryBenchmarksTest.lean:363
+    -- PhysProof/Validation/InformationTheoryBenchmarksTest.lean:364
     { Experiment := MiciusQKDTest, consistent := miciusQKDTest_consistent },
     -- PhysProof/Validation/LandauerLadderTest.lean:475
     { Experiment := LandauerHong2016Test, consistent := landauerHong2016Test_consistent },
@@ -426,9 +423,9 @@ noncomputable def validationChunk2 : List ValidatedPrediction :=
     { Experiment := AlphaAntihydrogenTest, consistent := alphaTest_consistent },
     -- PhysProof/Validation/ParticlePhysics/CPTTest.lean:231
     { Experiment := KaonCPTMassTest, consistent := kaonCPTTest_consistent },
-    -- PhysProof/Validation/ParticlePhysics/CPViolationTest.lean:369
+    -- PhysProof/Validation/ParticlePhysics/CPViolationTest.lean:370
     { Experiment := CKMUnitarityTest, consistent := ckmUnitarityTest_consistent },
-    -- PhysProof/Validation/ParticlePhysics/CPViolationTest.lean:392
+    -- PhysProof/Validation/ParticlePhysics/CPViolationTest.lean:393
     { Experiment := JarlskogCPTest, consistent := jarlskogCPTest_consistent },
     -- PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean:415
     { Experiment := NeutronChargeTest, consistent := neutronChargeTest_consistent },
@@ -455,9 +452,9 @@ noncomputable def validationChunk3 : List ValidatedPrediction :=
     { Experiment := PionMassTest, consistent := pionMassTest_consistent },
     -- PhysProof/Validation/ParticlePhysics/GlueballTest.lean:429
     { Experiment := StringTensionTest, consistent := stringTensionTest_consistent },
-    -- PhysProof/Validation/ParticlePhysics/HiggsTest.lean:204
+    -- PhysProof/Validation/ParticlePhysics/HiggsTest.lean:205
     { Experiment := HiggsMassTest, consistent := higgsMassTest_consistent },
-    -- PhysProof/Validation/ParticlePhysics/HiggsTest.lean:278
+    -- PhysProof/Validation/ParticlePhysics/HiggsTest.lean:279
     { Experiment := HiggsVEVTest, consistent := higgsVEVTest_consistent },
     -- PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:423
     { Experiment := HydrogenLadderRatioTest, consistent := hydrogenLadderRatioTest_consistent },
@@ -505,7 +502,7 @@ noncomputable def validationChunk3 : List ValidatedPrediction :=
     { Experiment := CharmQuarkMassTest, consistent := charmQuarkMassTest_consistent },
     -- PhysProof/Validation/ParticlePhysics/SpectralTest.lean:472
     { Experiment := Hydrogen1S2STest, consistent := hydrogen1S2STest_consistent },
-    -- PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean:417
+    -- PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean:418
     { Experiment := TopQuarkMassTest, consistent := topQuarkMassTest_consistent },
     -- PhysProof/Validation/ParticlePhysics/WBosonTest.lean:232
     { Experiment := WBosonMassTest, consistent := wBosonMassTest_consistent },
@@ -556,13 +553,13 @@ noncomputable def validationChunk4 : List ValidatedPrediction :=
     { Experiment := SgrABekensteinTest, consistent := sgrABekensteinTest_consistent },
     -- PhysProof/Validation/QuantumGravity/BekensteinTest.lean:451
     { Experiment := M87BekensteinTest, consistent := m87BekensteinTest_consistent },
-    -- PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean:328
+    -- PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean:329
     { Experiment := BD2DCoeffC0Test, consistent := bd2DCoeffC0Test_consistent },
-    -- PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean:336
+    -- PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean:337
     { Experiment := BD2DCoeffC1Test, consistent := bd2DCoeffC1Test_consistent },
-    -- PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean:342
+    -- PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean:343
     { Experiment := BD2DCoeffC2Test, consistent := bd2DCoeffC2Test_consistent },
-    -- PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean:348
+    -- PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean:349
     { Experiment := BD2DChainActionTest, consistent := bd2DChainActionTest_consistent },
     -- PhysProof/Validation/QuantumGravity/GravEntanglementTest.lean:286
     { Experiment := BMVDetectabilityTest, consistent := bmvDetectabilityTest_consistent },
@@ -576,15 +573,15 @@ noncomputable def validationChunk4 : List ValidatedPrediction :=
     { Experiment := GravitonMassTest, consistent := gravitonMassTest_consistent },
     -- PhysProof/Validation/QuantumGravity/GravitonDispersionTest.lean:341
     { Experiment := AnalogHawkingTest, consistent := analogHawkingTest_consistent },
-    -- PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean:269
+    -- PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean:270
     { Experiment := ImmirziDreyer2003Test, consistent := immirziDreyer2003Test_consistent },
-    -- PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean:277
+    -- PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean:278
     { Experiment := ImmirziMeissner2004Test, consistent := immirziMeissner2004Test_consistent },
-    -- PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean:268
+    -- PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean:269
     { Experiment := LQCCriticalDensityTest, consistent := lqcCriticalDensityTest_consistent },
-    -- PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean:276
+    -- PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean:277
     { Experiment := LQCAreaGapTest, consistent := lqcAreaGapTest_consistent },
-    -- PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean:282
+    -- PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean:283
     { Experiment := LQCBounceIdentityTest, consistent := lqcBounceIdentityTest_consistent },
     -- PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean:399
     { Experiment := EQGLowerBoundTest, consistent := eqgLowerBoundTest_consistent },
@@ -659,11 +656,11 @@ noncomputable def validationChunk5 : List ValidatedPrediction :=
     { Experiment := MerminGHZQMIdealTest, consistent := merminGHZQMIdealTest_consistent },
     -- PhysProof/Validation/QuantumInfo/MerminGHZTest.lean:535
     { Experiment := MerminGHZLHVCeilingTest, consistent := merminGHZLHVCeilingTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:372
+    -- PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:373
     { Experiment := GroverThreeQubitTest, consistent := groverThreeQubitTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:380
+    -- PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:381
     { Experiment := HeisenbergScalingTest, consistent := heisenbergScalingTest_consistent },
-    -- PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:409
+    -- PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:410
     { Experiment := MagicStateFidelityTest, consistent := magicStateFidelityTest_consistent },
     -- PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean:276
     { Experiment := QDPhotonicObjectivityTestA, consistent := qdPhotonicObjectivityTestA_consistent },
@@ -710,9 +707,9 @@ noncomputable def validationChunk6 : List ValidatedPrediction :=
     { Experiment := Lloyd_Ceiling_PrintedBand, consistent := lloyd_printed_value_consistent_with_own_band },
     -- PhysProof/Validation/VericodingTest.lean:1728
     { Experiment := SpecFailureExperiment, consistent := spec_failure_consistent },
-    -- PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean:393
+    -- PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean:394
     { Experiment := BCSRatioTinTest, consistent := bcsRatioTinTest_consistent },
-    -- PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean:398
+    -- PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean:399
     { Experiment := BCSRatioAluminumTest, consistent := bcsRatioAluminumTest_consistent },
     -- PhysProof/Validation/QuantumGravity/BoussoBoundTest.lean:428
     { Experiment := UniverseEntropyEganLineweaverTest, consistent := universeEntropyEganLineweaverTest_consistent },
@@ -733,23 +730,23 @@ noncomputable def validationRegistry : List ValidatedPrediction :=
     `Validation/`, 88 entries. -/
 noncomputable def refutationRegistry : List RefutedBound :=
   [
-    -- PhysProof/Validation/COVibrationTest.lean:182
+    -- PhysProof/Validation/COVibrationTest.lean:183
     { datum := co_vibrational_spacing_ratio, rivalBand := (Set.Icc (999 / 1000 : ℝ) (1001 / 1000)), refuted := co_spacing_ratio_not_consistent_with_harmonic },
     -- PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:268
     { datum := depicciotto_1997_fqhe_quasiparticle_charge_third, rivalBand := ((Set.Icc (25/100 : ℝ) (40/100))ᶜ), refuted := fqhe_outside_laughlin_band_falsified },
     -- PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean:369
     { datum := depicciotto_1997_fqhe_quasiparticle_charge_third, rivalBand := (Set.Ici (1/2 : ℝ)), refuted := fqhe_half_charge_falsified },
-    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:526
+    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:527
     { datum := josephson_cgpm_1988, rivalBand := (Set.Icc (0 : ℝ) 0), refuted := josephson_excludes_zero },
-    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:549
+    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:550
     { datum := josephson_cgpm_1988, rivalBand := (Set.Icc (0 : ℝ) 1), refuted := josephson_cgpm_disjoint_from_classical },
     -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:378
     { datum := ybco_critical_temp, rivalBand := (Set.Icc (0 : ℝ) 40), refuted := ybco_exceeds_bcs_limit_violates },
     -- PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean:423
     { datum := bbn_lithium7_observed, rivalBand := (Set.Icc (537 / 100 : ℝ) (587 / 100)), refuted := bbn_lithium7_not_consistent_with_sbbn_band },
-    -- PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean:413
+    -- PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean:414
     { datum := eht_m87_2019_ring_diameter_uas, rivalBand := (Set.Ici (100 : ℝ)), refuted := m87_hyper_diameter_falsified },
-    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:323
+    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:324
     { datum := m87_shadow_diameter, rivalBand := (Set.Icc (0 : ℝ) 10), refuted := modified_gravity_no_shadow_violates },
     -- PhysProof/Validation/CosmologyGravity/CMBTest.lean:296
     { datum := hubble_planck, rivalBand := (Set.Icc 69 71), refuted := compromise_h0_inconsistent_with_planck },
@@ -763,7 +760,7 @@ noncomputable def refutationRegistry : List RefutedBound :=
     { datum := cow_neutron_phase_ratio, rivalBand := (Set.Icc 0 (95 / 100)), refuted := cow_neutron_phase_ep_deficit_falsified },
     -- PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean:337
     { datum := gw_speed_ratio, rivalBand := (Set.Icc 0 (9 / 10)), refuted := slow_gravity_falsified },
-    -- PhysProof/Validation/DigitalTest.lean:332
+    -- PhysProof/Validation/DigitalTest.lean:333
     { datum := hogan_holographic_noise_prediction, rivalBand := (Set.Icc (-1 : ℝ) 1), refuted := hogan_prediction_not_consistent_with_null_band },
     -- PhysProof/Validation/HeisenbergMetrologyTest.lean:550
     { datum := nagata_phase_sensitivity_multiple, rivalBand := (Set.Ici (4 : ℝ)), refuted := supra_heisenberg_falsified },
@@ -771,9 +768,9 @@ noncomputable def refutationRegistry : List RefutedBound :=
     { datum := nagata_four_photon_visibility, rivalBand := (Set.Ici (99 / 100 : ℝ)), refuted := perfect_visibility_falsified },
     -- PhysProof/Validation/InformationEngineTest.lean:445
     { datum := toyabe_info_engine_work_ratio, rivalBand := (Set.Ici (8/10 : ℝ)), refuted := toyabe_trans_szilard_extraction_falsified },
-    -- PhysProof/Validation/InformationTheoryBenchmarksTest.lean:369
+    -- PhysProof/Validation/InformationTheoryBenchmarksTest.lean:370
     { datum := holevo_qubit_bound, rivalBand := (Set.Icc (0 : ℝ) (1 / 2)), refuted := holevo_sub_capacity_falsified },
-    -- PhysProof/Validation/InformationTheoryBenchmarksTest.lean:407
+    -- PhysProof/Validation/InformationTheoryBenchmarksTest.lean:408
     { datum := holevo_superluminal_claim, rivalBand := (TestablePrediction.theoreticalBound (alpha := HolevoQubitTest)), refuted := holevo_superluminal_rate_falsified },
     -- PhysProof/Validation/LandauerLadderTest.lean:604
     { datum := landauer_hong2016_nanomagnet, rivalBand := (Set.Iio (1 : ℝ)), refuted := landauer_hong2016_not_sub_landauer },
@@ -806,7 +803,7 @@ noncomputable def refutationRegistry : List RefutedBound :=
     { datum := giustina_chsh, rivalBand := (Set.Icc 0 2), refuted := giustina_falsifies_lhv },
     -- PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean:314
     { datum := storz_chsh, rivalBand := (Set.Icc 0 2), refuted := storz_falsifies_lhv },
-    -- PhysProof/Validation/ParticlePhysics/CPViolationTest.lean:336
+    -- PhysProof/Validation/ParticlePhysics/CPViolationTest.lean:337
     { datum := jarlskog_invariant, rivalBand := (Set.Icc (0 : ℝ) (1 / 10000000)), refuted := cp_conserving_falsified },
     -- PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean:547
     { datum := ckm_row1_direct_sum, rivalBand := (Set.Icc 1 1), refuted := ckm_direct_row1_not_consistent_with_unitarity },
@@ -850,7 +847,7 @@ noncomputable def refutationRegistry : List RefutedBound :=
     { datum := neutrino_generations_lep, rivalBand := (Set.Icc (39/10) (41/10)), refuted := not_four_generations },
     -- PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean:384
     { datum := up_quark_mass, rivalBand := (Set.Icc (-1/10 : ℝ) (1/10)), refuted := massless_up_quark_falsified },
-    -- PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean:388
+    -- PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean:389
     { datum := top_mass_world, rivalBand := (Set.Icc (0 : ℝ) 100), refuted := technicolor_light_top_violates },
     -- PhysProof/Validation/ParticlePhysics/WBosonTest.lean:249
     { datum := w_boson_mass_cms, rivalBand := (Set.Icc (8042/100) (8045/100)), refuted := cdf_anomaly_inconsistent },
@@ -860,7 +857,7 @@ noncomputable def refutationRegistry : List RefutedBound :=
     { datum := lamas_linares_photon_cloning_fidelity, rivalBand := (Set.Ici (95 / 100 : ℝ)), refuted := perfect_cloning_falsified },
     -- PhysProof/Validation/QuantumCloningTest.lean:568
     { datum := lamas_linares_photon_cloning_fidelity, rivalBand := (Set.Ici (96 / 100 : ℝ)), refuted := supra_buzek_hillery_falsified },
-    -- PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean:288
+    -- PhysProof/Validation/QuantumGravity/LoopQuantumCosmologyBounceTest.lean:289
     { datum := lqc_critical_density_ratio, rivalBand := (Set.Ici (1 : ℝ)), refuted := lqc_transplanckian_bounce_falsified },
     -- PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean:127
     { datum := aharonov_bohm_phase_ratio, rivalBand := (Set.Icc 0 (1 / 2)), refuted := aharonov_bohm_no_effect_falsified },
@@ -894,7 +891,7 @@ noncomputable def refutationRegistry : List RefutedBound :=
     { datum := hamel2014_mermin, rivalBand := (Set.Iic 2), refuted := hamel2014_mermin_refutes_classical },
     -- PhysProof/Validation/QuantumInfo/MerminGHZTest.lean:251
     { datum := mermin_ghz_pan_2000, rivalBand := (Set.Icc (0 : ℝ) 2), refuted := lhv_interval_falsified },
-    -- PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:449
+    -- PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:450
     { datum := grover_3qubit_iterations, rivalBand := (Set.Icc (0 : ℝ) 1), refuted := grover_sub_optimal_iterations_falsified },
     -- PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:343
     { datum := barreiro_2008_sdc_capacity, rivalBand := (Set.Ici (21/10 : ℝ)), refuted := trans_quantum_sdc_rate_falsified },
@@ -929,15 +926,15 @@ noncomputable def bandRegistry : List BandClaim :=
   [
     -- PhysProof/Validation/AwarenessTest.lean:470
     { datum := awareness_A2_temperature, band := (Set.Ioc 0 500), holds := awarenessA2Test_consistent_paper_bound },
-    -- PhysProof/Validation/COVibrationTest.lean:207
+    -- PhysProof/Validation/COVibrationTest.lean:208
     { datum := co_vibrational_spacing_ratio, band := (Set.Icc (985 / 1000 : ℝ) (99 / 100)), holds := co_spacing_ratio_within_anharmonic_band },
     -- PhysProof/Validation/CondensedMatter/CasimirQHETest.lean:246
     { datum := casimir_force_decca, band := (Set.Icc (99/100) (101/100)), holds := casimir_matches_qft },
-    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:270
+    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:271
     { datum := josephson_cgpm_1988, band := (Set.Icc (4835977 / 10 : ℝ) (4835981 / 10)), holds := josephson_cgpm_consistent_with_exact },
-    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:378
+    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:379
     { datum := flux_quantum_deaver_fairbank, band := (Set.Icc (204 / 100 : ℝ) (210 / 100)), holds := flux_quantum_matches_h_over_2e },
-    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:440
+    -- PhysProof/Validation/CondensedMatter/JosephsonTest.lean:441
     { datum := shapiro_step_10ghz, band := (Set.Icc (202 / 10 : ℝ) (212 / 10)), holds := shapiro_step_confirms_josephson_relation },
     -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:253
     { datum := bcs_gap_ratio, band := (Set.Icc (350/100 : ℝ) (356/100)), holds := bcs_gap_ratio_consistent },
@@ -947,11 +944,11 @@ noncomputable def bandRegistry : List BandClaim :=
     { datum := nb_critical_temp, band := (Set.Icc (9 : ℝ) 10), holds := nb_is_conventional },
     -- PhysProof/Validation/CondensedMatter/SuperconductorTest.lean:362
     { datum := ybco_critical_temp, band := (Set.Icc (85 : ℝ) 100), holds := ybco_critical_temp_consistent },
-    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:203
+    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:204
     { datum := m87_shadow_diameter, band := (Set.Icc (38 : ℝ) 46), holds := m87_shadow_consistent_with_gr },
-    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:216
+    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:217
     { datum := m87_bh_mass, band := (Set.Icc (4 : ℝ) 10), holds := m87_bh_mass_consistent_with_estimate_bracket },
-    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:242
+    -- PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean:243
     { datum := sgra_shadow_diameter, band := (Set.Icc (47 : ℝ) 56), holds := sgra_shadow_consistent_with_gr },
     -- PhysProof/Validation/FundamentalConstantsTest.lean:344
     { datum := alpha_inverse_codata2022, band := (Set.Icc (13703/100) (13704/100)), holds := alpha_inverse_2022_consistent },
@@ -1061,6 +1058,319 @@ theorem refutationRegistry_length : refutationRegistry.length = 88 := by
 
 theorem bandRegistry_length : bandRegistry.length = 61 := by
   simp only [bandRegistry, List.length_cons, List.length_nil]
+
+private theorem validation_omnibus_step0 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := AwarenessA1Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA2Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA3Test) ∧
+    TestablePrediction.isConsistent (alpha := AwarenessA4Test) ∧
+    TestablePrediction.isConsistent (alpha := CMCPreferenceExperiment) ∧
+    TestablePrediction.isConsistent (alpha := CollectiveSparseCodeTest) ∧
+    TestablePrediction.isConsistent (alpha := CasimirEffectTest) ∧
+    TestablePrediction.isConsistent (alpha := CasimirLamoreauxTest) ∧
+    TestablePrediction.isConsistent (alpha := QHETest) ∧
+    TestablePrediction.isConsistent (alpha := QHEAlphaInverseTest) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonKJTest) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzingRKTest) ∧
+    TestablePrediction.isConsistent (alpha := Helium4LambdaTest) ∧
+    TestablePrediction.isConsistent (alpha := VonKlitzing1980Test) ∧
+    TestablePrediction.isConsistent (alpha := DebyeCopperTest) ∧
+    TestablePrediction.isConsistent (alpha := BKTUniversalJumpTest) ∧
+    R :=
+  ⟨awarenessA1Test_consistent, awarenessA2Test_consistent, awarenessA3Test_consistent, awarenessA4Test_consistent, cmc_preference_consistent, collectiveSparseCodeTest_consistent, casimirEffectTest_consistent, casimirLamoreauxTest_consistent, qheTest_consistent, qheAlphaInverseTest_consistent, josephsonKJTest_consistent, vonKlitzingRKTest_consistent, helium4_lambda_consistent, von_klitzing_1980_consistent, debye_copper_consistent, bkt_universal_jump_consistent, hR⟩
+
+private theorem validation_omnibus_step1 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := AluminumCoherenceTest) ∧
+    TestablePrediction.isConsistent (alpha := DePicciotto1997FQHETest) ∧
+    TestablePrediction.isConsistent (alpha := Dolev2008FQHETest) ∧
+    TestablePrediction.isConsistent (alpha := Laughlin1983FQHETest) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu2Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu6Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneRxyNu10Test) ∧
+    TestablePrediction.isConsistent (alpha := GrapheneBerryPhaseTest) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonCgpmTest) ∧
+    TestablePrediction.isConsistent (alpha := JosephsonSi2019Test) ∧
+    TestablePrediction.isConsistent (alpha := FluxQuantumDeaverFairbankTest) ∧
+    TestablePrediction.isConsistent (alpha := ShapiroStep10GHzTest) ∧
+    TestablePrediction.isConsistent (alpha := BCSGapRatioTest) ∧
+    TestablePrediction.isConsistent (alpha := NbCriticalTempTest) ∧
+    TestablePrediction.isConsistent (alpha := LondonPenetrationAlTest) ∧
+    TestablePrediction.isConsistent (alpha := YBCOCriticalTempTest) ∧
+    R :=
+  ⟨aluminum_coherence_consistent, dePicciotto1997FQHETest_consistent, dolev2008FQHETest_consistent, laughlin1983FQHETest_consistent, graphene_rxy_nu2_consistent, graphene_rxy_nu6_consistent, graphene_rxy_nu10_consistent, graphene_berry_phase_consistent, josephsonCgpmTest_consistent, josephsonSi2019Test_consistent, fluxQuantumDeaverFairbankTest_consistent, shapiroStep10GHzTest_consistent, bcsGapRatioTest_consistent, nbCriticalTempTest_consistent, londonPenetrationAlTest_consistent, ybcoCriticalTempTest_consistent, hR⟩
+
+private theorem validation_omnibus_step2 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumTest) ∧
+    TestablePrediction.isConsistent (alpha := BBNDeuteriumPredictedTest) ∧
+    TestablePrediction.isConsistent (alpha := BBNHelium4Test) ∧
+    TestablePrediction.isConsistent (alpha := EHTM872019Test) ∧
+    TestablePrediction.isConsistent (alpha := EHTSgrA2022Test) ∧
+    TestablePrediction.isConsistent (alpha := KerrShadowCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := M87ShadowTest) ∧
+    TestablePrediction.isConsistent (alpha := SgrAShadowTest) ∧
+    TestablePrediction.isConsistent (alpha := M87MassTest) ∧
+    TestablePrediction.isConsistent (alpha := CMBTemperatureTest) ∧
+    TestablePrediction.isConsistent (alpha := HubblePlanckTest) ∧
+    TestablePrediction.isConsistent (alpha := DarkEnergyTest) ∧
+    TestablePrediction.isConsistent (alpha := HubbleShoesTest) ∧
+    TestablePrediction.isConsistent (alpha := MercuryPerihelionTest) ∧
+    TestablePrediction.isConsistent (alpha := NANOGravGWBTest) ∧
+    TestablePrediction.isConsistent (alpha := GW170817ChirpMassTest) ∧
+    R :=
+  ⟨bbnDeuteriumTest_consistent, bbnDeuteriumPredictedTest_consistent, bbnHelium4Test_consistent, ehtM872019Test_consistent, ehtSgrA2022Test_consistent, kerrShadowCoefficientTest_consistent, m87ShadowTest_consistent, sgrAShadowTest_consistent, m87MassTest_consistent_with_estimate_bracket, cmbTemperatureTest_consistent, hubblePlanckTest_consistent, darkEnergyTest_consistent, hubbleShoesTest_consistent, mercuryPerihelionTest_consistent, nanoGravGWBTest_consistent, gw170817ChirpMassTest_consistent, hR⟩
+
+private theorem validation_omnibus_step3 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := DeSitterEntropyTest) ∧
+    TestablePrediction.isConsistent (alpha := DeSitterTemperatureTest) ∧
+    TestablePrediction.isConsistent (alpha := UniverseEntropyTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114SecondaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaTau220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114DeltaF221Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114IMRMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114IMRSpinTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114F220Test) ∧
+    TestablePrediction.isConsistent (alpha := GW250114Tau220Test) ∧
+    TestablePrediction.isConsistent (alpha := GravitySpeedTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914FinalMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914PrimaryMassTest) ∧
+    TestablePrediction.isConsistent (alpha := GW150914SecondaryMassTest) ∧
+    R :=
+  ⟨deSitterEntropyTest_consistent, deSitterTemperatureTest_consistent, universeEntropyTest_consistent, gw250114PrimaryMassTest_consistent, gw250114SecondaryMassTest_consistent, gw250114DeltaF220Test_consistent, gw250114DeltaTau220Test_consistent, gw250114DeltaF221Test_consistent, gw250114IMRMassTest_consistent, gw250114IMRSpinTest_consistent, gw250114F220Test_consistent, gw250114Tau220Test_consistent, gravitySpeedTest_consistent, gw150914FinalMassTest_consistent, gw150914PrimaryMassTest_consistent, gw150914SecondaryMassTest_consistent, hR⟩
+
+private theorem validation_omnibus_step4 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := GW150914EnergyRadiatedTest) ∧
+    TestablePrediction.isConsistent (alpha := LigoBBHCountTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114InitialAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := GW250114FinalAreaTest) ∧
+    TestablePrediction.isConsistent (alpha := Holography.HawkingRadiatedEnergyTest) ∧
+    TestablePrediction.isConsistent (alpha := CowNeutronPhaseTest) ∧
+    TestablePrediction.isConsistent (alpha := PPNGammaTest) ∧
+    TestablePrediction.isConsistent (alpha := PPNBetaTest) ∧
+    TestablePrediction.isConsistent (alpha := HulseTaylorTest) ∧
+    TestablePrediction.isConsistent (alpha := GWSpeedTest) ∧
+    TestablePrediction.isConsistent (alpha := PlanckLengthTest) ∧
+    TestablePrediction.isConsistent (alpha := HolographicNoiseTest) ∧
+    TestablePrediction.isConsistent (alpha := HeisenbergSQLRatioN4Test) ∧
+    TestablePrediction.isConsistent (alpha := HeisenbergSQLRatioN3Test) ∧
+    TestablePrediction.isConsistent (alpha := NagataVisibilityTest) ∧
+    TestablePrediction.isConsistent (alpha := NagataSensitivityTest) ∧
+    R :=
+  ⟨gw150914EnergyRadiatedTest_consistent, ligoBBHCountTest_consistent, gw250114InitialAreaTest_consistent, gw250114FinalAreaTest_consistent, Holography.hawkingRadiatedEnergyTest_consistent, cowNeutronPhaseTest_consistent, ppnGammaTest_consistent, ppnBetaTest_consistent, hulseTaylorTest_consistent, gwSpeedTest_consistent, planckLengthTest_consistent, holometer_consistency, heisenbergSQLRatioN4Test_consistent, heisenbergSQLRatioN3Test_consistent, nagataVisibilityTest_consistent, nagataSensitivityTest_consistent, hR⟩
+
+private theorem validation_omnibus_step5 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := ToyabeInfoEngineTest) ∧
+    TestablePrediction.isConsistent (alpha := KoskiSETDemonTest) ∧
+    TestablePrediction.isConsistent (alpha := SzilardCeilingTest) ∧
+    TestablePrediction.isConsistent (alpha := ShannonHartleyV92Test) ∧
+    TestablePrediction.isConsistent (alpha := HolevoQubitTest) ∧
+    TestablePrediction.isConsistent (alpha := MiciusQKDTest) ∧
+    TestablePrediction.isConsistent (alpha := LandauerHong2016Test) ∧
+    TestablePrediction.isConsistent (alpha := LandauerJun2014AsymptoticTest) ∧
+    TestablePrediction.isConsistent (alpha := LandauerGaudenzi2018Test) ∧
+    TestablePrediction.isConsistent (alpha := LandauerTest) ∧
+    TestablePrediction.isConsistent (alpha := LandauerBerutTest) ∧
+    TestablePrediction.isConsistent (alpha := AphasicInductionExperiment) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014ExternalVisibilityTest) ∧
+    TestablePrediction.isConsistent (alpha := Moreva2014InternalStationarityTest) ∧
+    TestablePrediction.isConsistent (alpha := PageWoottersQMCeilingTest) ∧
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) ∧
+    R :=
+  ⟨toyabeInfoEngineTest_consistent, koskiSETDemonTest_consistent, szilardCeilingTest_consistent, shannonHartleyV92Test_consistent, holevoQubitTest_consistent, miciusQKDTest_consistent, landauerHong2016Test_consistent, landauerJun2014AsymptoticTest_consistent, landauerGaudenzi2018Test_consistent, landauerTest_consistent, landauerBerutTest_consistent, aphasic_induction_consistent, moreva2014ExternalVisibilityTest_consistent, moreva2014InternalStationarityTest_consistent, pageWoottersQMCeilingTest_consistent, asymptoticFreedomTest_consistent, hR⟩
+
+private theorem validation_omnibus_step6 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := AlphaSTauTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaS1TeVTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha1InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha2InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := Alpha3InvMZTest) ∧
+    TestablePrediction.isConsistent (alpha := HensenBellTest) ∧
+    TestablePrediction.isConsistent (alpha := AspectBellTest) ∧
+    TestablePrediction.isConsistent (alpha := GiustinaBellTest) ∧
+    TestablePrediction.isConsistent (alpha := ShalmBellTest) ∧
+    TestablePrediction.isConsistent (alpha := HensenCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := ShalmCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := GiustinaCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := StorzCHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := BaseQMRatioTest) ∧
+    TestablePrediction.isConsistent (alpha := AlphaAntihydrogenTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonCPTMassTest) ∧
+    R :=
+  ⟨alphaSTauTest_consistent, alphaS1TeVTest_consistent, alpha1InvMZTest_consistent, alpha2InvMZTest_consistent, alpha3InvMZTest_consistent, hensenBellTest_consistent, aspectBellTest_consistent, giustinaBellTest_consistent, shalmBellTest_consistent, hensenCHSHTest_consistent, shalmCHSHTest_consistent, giustinaCHSHTest_consistent, storzCHSHTest_consistent, baseTest_consistent, alphaTest_consistent, kaonCPTTest_consistent, hR⟩
+
+private theorem validation_omnibus_step7 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := CKMUnitarityTest) ∧
+    TestablePrediction.isConsistent (alpha := JarlskogCPTest) ∧
+    TestablePrediction.isConsistent (alpha := NeutronChargeTest) ∧
+    TestablePrediction.isConsistent (alpha := MatterNeutralityTest) ∧
+    TestablePrediction.isConsistent (alpha := CKMDirectRow1Test) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoCountCorrectedTest) ∧
+    TestablePrediction.isConsistent (alpha := ElectronGMinus2Test) ∧
+    TestablePrediction.isConsistent (alpha := ProtonStabilityTest) ∧
+    TestablePrediction.isConsistent (alpha := WeakMixingAngleTest) ∧
+    TestablePrediction.isConsistent (alpha := GlueballMassGapTest) ∧
+    TestablePrediction.isConsistent (alpha := PionMassTest) ∧
+    TestablePrediction.isConsistent (alpha := StringTensionTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HiggsVEVTest) ∧
+    TestablePrediction.isConsistent (alpha := HydrogenLadderRatioTest) ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S3SReducedMassTest) ∧
+    R :=
+  ⟨ckmUnitarityTest_consistent, jarlskogCPTest_consistent, neutronChargeTest_consistent, matterNeutralityTest_consistent, ckmDirectRow1Test_consistent, neutrinoCountCorrectedTest_consistent, electronGMinus2Test_consistent, protonStabilityTest_consistent, weakMixingAngleTest_consistent, glueballMassGapTest_consistent, pionMassTest_consistent, stringTensionTest_consistent, higgsMassTest_consistent, higgsVEVTest_consistent, hydrogenLadderRatioTest_consistent, hydrogen1S3SReducedMassTest_consistent, hR⟩
+
+private theorem validation_omnibus_step8 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := HydrogenLamb1STest) ∧
+    TestablePrediction.isConsistent (alpha := MuoniumReducedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PositroniumBohrTest) ∧
+    TestablePrediction.isConsistent (alpha := LymanAlphaReducedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BalmerAlphaReducedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := HydrogenIonizationReducedMassTest) ∧
+    TestablePrediction.isConsistent (alpha := LambShiftTest) ∧
+    TestablePrediction.isConsistent (alpha := LambShiftQedPredictionTest) ∧
+    TestablePrediction.isConsistent (alpha := MuonGMinus2Test) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoGenerationTest) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoKatrinSeesawTest) ∧
+    TestablePrediction.isConsistent (alpha := NeutrinoDeltaM21SolarTest) ∧
+    TestablePrediction.isConsistent (alpha := MassGapScaleTest) ∧
+    TestablePrediction.isConsistent (alpha := Su3DimensionTest) ∧
+    TestablePrediction.isConsistent (alpha := StrongCouplingMZTest) ∧
+    TestablePrediction.isConsistent (alpha := UpQuarkMassTest) ∧
+    R :=
+  ⟨hydrogenLamb1STest_consistent, muoniumReducedMassTest_consistent, positroniumBohrTest_consistent, lymanAlphaReducedMassTest_consistent, balmerAlphaReducedMassTest_consistent, hydrogenIonizationReducedMassTest_consistent, lambShiftTest_consistent, lambShiftQedPredictionTest_consistent, muonGMinus2Test_consistent, neutrinoGenerationTest_consistent, neutrinoKatrinSeesawTest_consistent, neutrinoDeltaM21SolarTest_consistent, proton_mass_supports_gap, su3_dimension_matches_gauge_algebra, strongCouplingMZTest_consistent, upQuarkMassTest_consistent, hR⟩
+
+private theorem validation_omnibus_step9 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := BottomQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := DownQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := StrangeQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := CharmQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) ∧
+    TestablePrediction.isConsistent (alpha := TopQuarkMassTest) ∧
+    TestablePrediction.isConsistent (alpha := WBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZooZBosonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ZBosonWidthTest) ∧
+    TestablePrediction.isConsistent (alpha := ElectronMassTest) ∧
+    TestablePrediction.isConsistent (alpha := MuonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := TauMassTest) ∧
+    TestablePrediction.isConsistent (alpha := ProtonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := NeutronMassTest) ∧
+    TestablePrediction.isConsistent (alpha := PionChargedMassTest) ∧
+    R :=
+  ⟨bottomQuarkMassTest_consistent, downQuarkMassTest_consistent, strangeQuarkMassTest_consistent, charmQuarkMassTest_consistent, hydrogen1S2STest_consistent, topQuarkMassTest_consistent, wBosonMassTest_consistent, zBosonMassTest_consistent, zooZBosonMassTest_consistent, zBosonWidthTest_consistent, electronMassTest_consistent, muonMassTest_consistent, tauMassTest_consistent, protonMassTest_consistent, neutronMassTest_consistent, pionChargedMassTest_consistent, hR⟩
+
+private theorem validation_omnibus_step10 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := PionNeutralMassTest) ∧
+    TestablePrediction.isConsistent (alpha := KaonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := JpsiMassTest) ∧
+    TestablePrediction.isConsistent (alpha := UpsilonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := NeutronLifetimeTest) ∧
+    TestablePrediction.isConsistent (alpha := MuonLifetimeTest) ∧
+    TestablePrediction.isConsistent (alpha := BuzekHilleryCeilingTest) ∧
+    TestablePrediction.isConsistent (alpha := LamasLinaresCloningTest) ∧
+    TestablePrediction.isConsistent (alpha := CumminsNMRCloningTest) ∧
+    TestablePrediction.isConsistent (alpha := SciarrinoPhaseCovariantTest) ∧
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) ∧
+    TestablePrediction.isConsistent (alpha := M87BekensteinTest) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC0Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC1Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DCoeffC2Test) ∧
+    TestablePrediction.isConsistent (alpha := BD2DChainActionTest) ∧
+    R :=
+  ⟨pionNeutralMassTest_consistent, kaonMassTest_consistent, jpsiMassTest_consistent, upsilonMassTest_consistent, neutronLifetimeTest_consistent, muonLifetimeTest_consistent, buzekHilleryCeilingTest_consistent, lamasLinaresCloningTest_consistent, cumminsNMRCloningTest_consistent, sciarrinoPhaseCovariantTest_consistent, sgrABekensteinTest_consistent, m87BekensteinTest_consistent, bd2DCoeffC0Test_consistent, bd2DCoeffC1Test_consistent, bd2DCoeffC2Test_consistent, bd2DChainActionTest_consistent, hR⟩
+
+private theorem validation_omnibus_step11 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := BMVDetectabilityTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVTestMassTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVSeparationTest) ∧
+    TestablePrediction.isConsistent (alpha := BMVCoherenceTimeTest) ∧
+    TestablePrediction.isConsistent (alpha := GravitonMassTest) ∧
+    TestablePrediction.isConsistent (alpha := AnalogHawkingTest) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziDreyer2003Test) ∧
+    TestablePrediction.isConsistent (alpha := ImmirziMeissner2004Test) ∧
+    TestablePrediction.isConsistent (alpha := LQCCriticalDensityTest) ∧
+    TestablePrediction.isConsistent (alpha := LQCAreaGapTest) ∧
+    TestablePrediction.isConsistent (alpha := LQCBounceIdentityTest) ∧
+    TestablePrediction.isConsistent (alpha := EQGLowerBoundTest) ∧
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyTest) ∧
+    TestablePrediction.isConsistent (alpha := GRBPhotonEnergyHighTest) ∧
+    TestablePrediction.isConsistent (alpha := GRBTimeLagBoundTest) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim5Test) ∧
+    R :=
+  ⟨bmvDetectabilityTest_consistent, bmvTestMassTest_consistent, bmvSeparationTest_consistent, bmvCoherenceTimeTest_consistent, gravitonMassTest_consistent, analogHawkingTest_consistent, immirziDreyer2003Test_consistent, immirziMeissner2004Test_consistent, lqcCriticalDensityTest_consistent, lqcAreaGapTest_consistent, lqcBounceIdentityTest_consistent, eqgLowerBoundTest_consistent, grbPhotonEnergyTest_consistent, grbPhotonEnergyHighTest_consistent, grbTimeLagBoundTest_consistent, mmRatioDim5Test_consistent, hR⟩
+
+private theorem validation_omnibus_step12 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := MMRatioDim6Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim7Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim2Test) ∧
+    TestablePrediction.isConsistent (alpha := MMRatioDim4Test) ∧
+    TestablePrediction.isConsistent (alpha := MMDimInferredTest) ∧
+    TestablePrediction.isConsistent (alpha := LQGMinSpinTest) ∧
+    TestablePrediction.isConsistent (alpha := LQGSpinHalfCasimirTest) ∧
+    TestablePrediction.isConsistent (alpha := LQGBarberoImmirziTest) ∧
+    TestablePrediction.isConsistent (alpha := AharonovBohmTest) ∧
+    TestablePrediction.isConsistent (alpha := Somaschi2016AntibunchingTest) ∧
+    TestablePrediction.isConsistent (alpha := Rosenfeld2017CHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := Weihs1998CHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := Nadlinger2022CHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := Hensen2016CHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := Zhang2022CHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := BBT2018ETHCHSHTest) ∧
+    R :=
+  ⟨mmRatioDim6Test_consistent, mmRatioDim7Test_consistent, mmRatioDim2Test_consistent, mmRatioDim4Test_consistent, mmDimInferredTest_consistent, lqgMinSpinTest_consistent, lqgSpinHalfCasimirTest_consistent, lqgBarberoImmirziTest_consistent, aharonovBohmTest_consistent, somaschi2016AntibunchingTest_consistent, rosenfeld2017CHSHTest_consistent, weihs1998CHSHTest_consistent, nadlinger2022CHSHTest_consistent, hensen2016CHSHTest_consistent, zhang2022CHSHTest_consistent, bbt2018ETHCHSHTest_consistent, hR⟩
+
+private theorem validation_omnibus_step13 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := Matsukevich2008CHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := Ansmann2009CHSHTest) ∧
+    TestablePrediction.isConsistent (alpha := HBTThermalTest) ∧
+    TestablePrediction.isConsistent (alpha := HBTCoherentTest) ∧
+    TestablePrediction.isConsistent (alpha := Beveratos2002NVTest) ∧
+    TestablePrediction.isConsistent (alpha := HOMDipTest) ∧
+    TestablePrediction.isConsistent (alpha := HOMDipModernTest) ∧
+    TestablePrediction.isConsistent (alpha := HOMClassicalCeilingTest) ∧
+    TestablePrediction.isConsistent (alpha := Erven2014MerminTest) ∧
+    TestablePrediction.isConsistent (alpha := Hamel2014MerminTest) ∧
+    TestablePrediction.isConsistent (alpha := MerminGHZTest) ∧
+    TestablePrediction.isConsistent (alpha := MerminGHZQMIdealTest) ∧
+    TestablePrediction.isConsistent (alpha := MerminGHZLHVCeilingTest) ∧
+    TestablePrediction.isConsistent (alpha := GroverThreeQubitTest) ∧
+    TestablePrediction.isConsistent (alpha := HeisenbergScalingTest) ∧
+    TestablePrediction.isConsistent (alpha := MagicStateFidelityTest) ∧
+    R :=
+  ⟨matsukevich2008CHSHTest_consistent, ansmann2009CHSHTest_consistent, hbtThermalTest_consistent, hbtCoherentTest_consistent, beveratos2002NVTest_consistent, homDipTest_consistent, homDipModernTest_consistent, homClassicalCeilingTest_consistent, erven2014MerminTest_consistent, hamel2014MerminTest_consistent, merminGHZTest_consistent, merminGHZQMIdealTest_consistent, merminGHZLHVCeilingTest_consistent, groverThreeQubitTest_consistent, heisenbergScalingTest_consistent, magicStateFidelityTest_consistent, hR⟩
+
+private theorem validation_omnibus_step14 {R : Prop} (hR : R) :
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestA) ∧
+    TestablePrediction.isConsistent (alpha := QDPhotonicObjectivityTestB) ∧
+    TestablePrediction.isConsistent (alpha := SorkinKautenTest) ∧
+    TestablePrediction.isConsistent (alpha := SorkinSinhaTest) ∧
+    TestablePrediction.isConsistent (alpha := Barreiro2008SDCTest) ∧
+    TestablePrediction.isConsistent (alpha := SDCLinearOpticsBoundTest) ∧
+    TestablePrediction.isConsistent (alpha := SDCQuantumMaxTest) ∧
+    TestablePrediction.isConsistent (alpha := Williams2017CapacityTest) ∧
+    TestablePrediction.isConsistent (alpha := TeleportationTest) ∧
+    TestablePrediction.isConsistent (alpha := SycamoreXebTest) ∧
+    TestablePrediction.isConsistent (alpha := MandelstamTammCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := MargolusLevitinCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := LloydComputationCoefficientTest) ∧
+    TestablePrediction.isConsistent (alpha := Sat3FirstMomentN60Test) ∧
+    TestablePrediction.isConsistent (alpha := Biosphere_Below_Sun_Compute_Ceiling) ∧
+    TestablePrediction.isConsistent (alpha := StacksLabelOverstatementExperiment) ∧
+    R :=
+  ⟨qdPhotonicObjectivityTestA_consistent, qdPhotonicObjectivityTestB_consistent, sorkinKautenTest_consistent, sorkinSinhaTest_consistent, barreiro2008SDCTest_consistent, sdcLinearOpticsBoundTest_consistent, sdcQuantumMaxTest_consistent, williams2017CapacityTest_consistent, teleportationTest_consistent, sycamoreXebTest_consistent, mandelstamTammCoefficientTest_consistent, margolusLevitinCoefficientTest_consistent, lloydComputationCoefficientTest_consistent, sat3FirstMomentN60Test_consistent, biosphere_consistent_below_sun_ceiling, stacksFidelity_label_overstatement_consistent, hR⟩
+
+private theorem validation_omnibus_step15 :
+    TestablePrediction.isConsistent (alpha := Apple_M4_Max_BelowLloydCeiling) ∧
+    TestablePrediction.isConsistent (alpha := Commodity_2003_BelowLloydCeiling) ∧
+    TestablePrediction.isConsistent (alpha := Lloyd_Ceiling_PrintedBand) ∧
+    TestablePrediction.isConsistent (alpha := SpecFailureExperiment) ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioTinTest) ∧
+    TestablePrediction.isConsistent (alpha := BCSRatioAluminumTest) ∧
+    TestablePrediction.isConsistent (alpha := UniverseEntropyEganLineweaverTest) ∧
+    TestablePrediction.isConsistent (alpha := CosmicHorizonBoussoBoundTest) ∧
+    TestablePrediction.isConsistent (alpha := SmbhEntropyDominanceTest) ∧
+    TestablePrediction.isConsistent (alpha := SchwarzschildBoussoSaturationTest) :=
+  ⟨apple_m4_max_consistent_with_lloyd_ceiling, commodity_2003_consistent_with_lloyd_ceiling, lloyd_printed_value_consistent_with_own_band, spec_failure_consistent, bcsRatioTinTest_consistent, bcsRatioAluminumTest_consistent, universeEntropyEganLineweaverTest_consistent, cosmicHorizonBoussoBoundTest_consistent, smbhEntropyDominanceTest_consistent, schwarzschildBoussoSaturationTest_consistent⟩
 
 /-- **THE OMNIBUS (explicit form).** The conjunction of every registered
     consistency statement, written out so the type itself names each claim; the
@@ -1317,7 +1627,22 @@ theorem validation_omnibus_conj :
     TestablePrediction.isConsistent (alpha := CosmicHorizonBoussoBoundTest) ∧
     TestablePrediction.isConsistent (alpha := SmbhEntropyDominanceTest) ∧
     TestablePrediction.isConsistent (alpha := SchwarzschildBoussoSaturationTest) :=
-  ⟨awarenessA1Test_consistent, awarenessA2Test_consistent, awarenessA3Test_consistent, awarenessA4Test_consistent, cmc_preference_consistent, collectiveSparseCodeTest_consistent, casimirEffectTest_consistent, casimirLamoreauxTest_consistent, qheTest_consistent, qheAlphaInverseTest_consistent, josephsonKJTest_consistent, vonKlitzingRKTest_consistent, helium4_lambda_consistent, von_klitzing_1980_consistent, debye_copper_consistent, bkt_universal_jump_consistent, aluminum_coherence_consistent, dePicciotto1997FQHETest_consistent, dolev2008FQHETest_consistent, laughlin1983FQHETest_consistent, graphene_rxy_nu2_consistent, graphene_rxy_nu6_consistent, graphene_rxy_nu10_consistent, graphene_berry_phase_consistent, josephsonCgpmTest_consistent, josephsonSi2019Test_consistent, fluxQuantumDeaverFairbankTest_consistent, shapiroStep10GHzTest_consistent, bcsGapRatioTest_consistent, nbCriticalTempTest_consistent, londonPenetrationAlTest_consistent, ybcoCriticalTempTest_consistent, bbnDeuteriumTest_consistent, bbnDeuteriumPredictedTest_consistent, bbnHelium4Test_consistent, ehtM872019Test_consistent, ehtSgrA2022Test_consistent, kerrShadowCoefficientTest_consistent, m87ShadowTest_consistent, sgrAShadowTest_consistent, m87MassTest_consistent_with_estimate_bracket, cmbTemperatureTest_consistent, hubblePlanckTest_consistent, darkEnergyTest_consistent, hubbleShoesTest_consistent, mercuryPerihelionTest_consistent, nanoGravGWBTest_consistent, gw170817ChirpMassTest_consistent, deSitterEntropyTest_consistent, deSitterTemperatureTest_consistent, universeEntropyTest_consistent, gw250114PrimaryMassTest_consistent, gw250114SecondaryMassTest_consistent, gw250114DeltaF220Test_consistent, gw250114DeltaTau220Test_consistent, gw250114DeltaF221Test_consistent, gw250114IMRMassTest_consistent, gw250114IMRSpinTest_consistent, gw250114F220Test_consistent, gw250114Tau220Test_consistent, gravitySpeedTest_consistent, gw150914FinalMassTest_consistent, gw150914PrimaryMassTest_consistent, gw150914SecondaryMassTest_consistent, gw150914EnergyRadiatedTest_consistent, ligoBBHCountTest_consistent, gw250114InitialAreaTest_consistent, gw250114FinalAreaTest_consistent, Holography.hawkingRadiatedEnergyTest_consistent, cowNeutronPhaseTest_consistent, ppnGammaTest_consistent, ppnBetaTest_consistent, hulseTaylorTest_consistent, gwSpeedTest_consistent, planckLengthTest_consistent, holometer_consistency, heisenbergSQLRatioN4Test_consistent, heisenbergSQLRatioN3Test_consistent, nagataVisibilityTest_consistent, nagataSensitivityTest_consistent, toyabeInfoEngineTest_consistent, koskiSETDemonTest_consistent, szilardCeilingTest_consistent, shannonHartleyV92Test_consistent, holevoQubitTest_consistent, miciusQKDTest_consistent, landauerHong2016Test_consistent, landauerJun2014AsymptoticTest_consistent, landauerGaudenzi2018Test_consistent, landauerTest_consistent, landauerBerutTest_consistent, aphasic_induction_consistent, moreva2014ExternalVisibilityTest_consistent, moreva2014InternalStationarityTest_consistent, pageWoottersQMCeilingTest_consistent, asymptoticFreedomTest_consistent, alphaSTauTest_consistent, alphaS1TeVTest_consistent, alpha1InvMZTest_consistent, alpha2InvMZTest_consistent, alpha3InvMZTest_consistent, hensenBellTest_consistent, aspectBellTest_consistent, giustinaBellTest_consistent, shalmBellTest_consistent, hensenCHSHTest_consistent, shalmCHSHTest_consistent, giustinaCHSHTest_consistent, storzCHSHTest_consistent, baseTest_consistent, alphaTest_consistent, kaonCPTTest_consistent, ckmUnitarityTest_consistent, jarlskogCPTest_consistent, neutronChargeTest_consistent, matterNeutralityTest_consistent, ckmDirectRow1Test_consistent, neutrinoCountCorrectedTest_consistent, electronGMinus2Test_consistent, protonStabilityTest_consistent, weakMixingAngleTest_consistent, glueballMassGapTest_consistent, pionMassTest_consistent, stringTensionTest_consistent, higgsMassTest_consistent, higgsVEVTest_consistent, hydrogenLadderRatioTest_consistent, hydrogen1S3SReducedMassTest_consistent, hydrogenLamb1STest_consistent, muoniumReducedMassTest_consistent, positroniumBohrTest_consistent, lymanAlphaReducedMassTest_consistent, balmerAlphaReducedMassTest_consistent, hydrogenIonizationReducedMassTest_consistent, lambShiftTest_consistent, lambShiftQedPredictionTest_consistent, muonGMinus2Test_consistent, neutrinoGenerationTest_consistent, neutrinoKatrinSeesawTest_consistent, neutrinoDeltaM21SolarTest_consistent, proton_mass_supports_gap, su3_dimension_matches_gauge_algebra, strongCouplingMZTest_consistent, upQuarkMassTest_consistent, bottomQuarkMassTest_consistent, downQuarkMassTest_consistent, strangeQuarkMassTest_consistent, charmQuarkMassTest_consistent, hydrogen1S2STest_consistent, topQuarkMassTest_consistent, wBosonMassTest_consistent, zBosonMassTest_consistent, zooZBosonMassTest_consistent, zBosonWidthTest_consistent, electronMassTest_consistent, muonMassTest_consistent, tauMassTest_consistent, protonMassTest_consistent, neutronMassTest_consistent, pionChargedMassTest_consistent, pionNeutralMassTest_consistent, kaonMassTest_consistent, jpsiMassTest_consistent, upsilonMassTest_consistent, neutronLifetimeTest_consistent, muonLifetimeTest_consistent, buzekHilleryCeilingTest_consistent, lamasLinaresCloningTest_consistent, cumminsNMRCloningTest_consistent, sciarrinoPhaseCovariantTest_consistent, sgrABekensteinTest_consistent, m87BekensteinTest_consistent, bd2DCoeffC0Test_consistent, bd2DCoeffC1Test_consistent, bd2DCoeffC2Test_consistent, bd2DChainActionTest_consistent, bmvDetectabilityTest_consistent, bmvTestMassTest_consistent, bmvSeparationTest_consistent, bmvCoherenceTimeTest_consistent, gravitonMassTest_consistent, analogHawkingTest_consistent, immirziDreyer2003Test_consistent, immirziMeissner2004Test_consistent, lqcCriticalDensityTest_consistent, lqcAreaGapTest_consistent, lqcBounceIdentityTest_consistent, eqgLowerBoundTest_consistent, grbPhotonEnergyTest_consistent, grbPhotonEnergyHighTest_consistent, grbTimeLagBoundTest_consistent, mmRatioDim5Test_consistent, mmRatioDim6Test_consistent, mmRatioDim7Test_consistent, mmRatioDim2Test_consistent, mmRatioDim4Test_consistent, mmDimInferredTest_consistent, lqgMinSpinTest_consistent, lqgSpinHalfCasimirTest_consistent, lqgBarberoImmirziTest_consistent, aharonovBohmTest_consistent, somaschi2016AntibunchingTest_consistent, rosenfeld2017CHSHTest_consistent, weihs1998CHSHTest_consistent, nadlinger2022CHSHTest_consistent, hensen2016CHSHTest_consistent, zhang2022CHSHTest_consistent, bbt2018ETHCHSHTest_consistent, matsukevich2008CHSHTest_consistent, ansmann2009CHSHTest_consistent, hbtThermalTest_consistent, hbtCoherentTest_consistent, beveratos2002NVTest_consistent, homDipTest_consistent, homDipModernTest_consistent, homClassicalCeilingTest_consistent, erven2014MerminTest_consistent, hamel2014MerminTest_consistent, merminGHZTest_consistent, merminGHZQMIdealTest_consistent, merminGHZLHVCeilingTest_consistent, groverThreeQubitTest_consistent, heisenbergScalingTest_consistent, magicStateFidelityTest_consistent, qdPhotonicObjectivityTestA_consistent, qdPhotonicObjectivityTestB_consistent, sorkinKautenTest_consistent, sorkinSinhaTest_consistent, barreiro2008SDCTest_consistent, sdcLinearOpticsBoundTest_consistent, sdcQuantumMaxTest_consistent, williams2017CapacityTest_consistent, teleportationTest_consistent, sycamoreXebTest_consistent, mandelstamTammCoefficientTest_consistent, margolusLevitinCoefficientTest_consistent, lloydComputationCoefficientTest_consistent, sat3FirstMomentN60Test_consistent, biosphere_consistent_below_sun_ceiling, stacksFidelity_label_overstatement_consistent, apple_m4_max_consistent_with_lloyd_ceiling, commodity_2003_consistent_with_lloyd_ceiling, lloyd_printed_value_consistent_with_own_band, spec_failure_consistent, bcsRatioTinTest_consistent, bcsRatioAluminumTest_consistent, universeEntropyEganLineweaverTest_consistent, cosmicHorizonBoussoBoundTest_consistent, smbhEntropyDominanceTest_consistent, schwarzschildBoussoSaturationTest_consistent⟩
+  validation_omnibus_step0 <|
+  validation_omnibus_step1 <|
+  validation_omnibus_step2 <|
+  validation_omnibus_step3 <|
+  validation_omnibus_step4 <|
+  validation_omnibus_step5 <|
+  validation_omnibus_step6 <|
+  validation_omnibus_step7 <|
+  validation_omnibus_step8 <|
+  validation_omnibus_step9 <|
+  validation_omnibus_step10 <|
+  validation_omnibus_step11 <|
+  validation_omnibus_step12 <|
+  validation_omnibus_step13 <|
+  validation_omnibus_step14 <|
+  validation_omnibus_step15
 
 /-- **THE OMNIBUS (registry form).** Every registered prediction is consistent. -/
 theorem validation_omnibus :

@@ -279,6 +279,7 @@ import PhysProof.Geometry.FiberBundle.CrossChartLift
 import PhysProof.Geometry.FiberBundle.BundleHorizontalLift
 import PhysProof.Geometry.FiberBundle.HorizontalVelocity
 import PhysProof.Geometry.FiberBundle.ParallelTransportAlong
+import PhysProof.Geometry.FiberBundle.SmoothHorizontalLift
 import PhysProof.Geometry.FiberBundle.ConnectionKernelAudit
 import PhysProof.Geometry.FiberBundle.Curvature
 import PhysProof.Geometry.FiberBundle.KillingForm
@@ -595,12 +596,15 @@ import PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect
 -- Physics: QFT Axiomatic Frameworks
 import PhysProof.Physics.QFT.Axioms.PoincareGroup
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
+import PhysProof.Physics.QFT.Axioms.TemperedWightman
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import PhysProof.Physics.QFT.Axioms.OSTheoryCollapse
 import PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions
 import PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls
 import PhysProof.Physics.QFT.Axioms.SchwartzOSTheory
+import PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl
 import PhysProof.Physics.QFT.Axioms.HaagKastler
+import PhysProof.Physics.QFT.Axioms.HaagKastlerAlgebra
 import PhysProof.Physics.QFT.Axioms.Reconstruction
 -- Physics: QFT Constructive Methods & Renormalization
 import PhysProof.Physics.QFT.Renormalization.EpsteinGlaser
@@ -906,6 +910,7 @@ import PhysProof.Mathlib.LpSeparable
 -- Axiom Layer (Mathlib debt tracking)
 import PhysProof.Axioms.MathLibDebt
 import PhysProof.Axioms.DegenerateStatements
+import PhysProof.Axioms.LiveAxiomInventory
 
 -- Cross-Project Bridge
 import PhysProof.Bridge.QuantumInfoBridge
