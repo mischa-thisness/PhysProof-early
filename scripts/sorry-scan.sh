@@ -111,7 +111,8 @@ def extract_dashboard_nodes(filepath, content):
 # ── sorry scanner ──
 
 DECL_RE = re.compile(
-    r'^(?:(?:private|protected|unsafe|partial|noncomputable)\s+)*'
+    r'^[ \t]*(?:@\[[^\]]*\][ \t]*)*'
+    r'(?:(?:private|protected|unsafe|partial|noncomputable|scoped|local)[ \t]+)*'
     r'(theorem|def|opaque|abbrev|lemma|instance|structure|class)\s+'
     r'([A-Za-z_\u0391-\u03C9]'                     # first char: letter or Greek
     r'[A-Za-z0-9_.:\'\u00b7\u2070-\u209f\u0391-\u03C9]*)',  # rest: + superscript/subscript + Greek
@@ -213,7 +214,8 @@ def _strip_block_comments(src: str) -> str:
 # undercount renders an axiom-carrying module as clean. Same shape as AXIOM_RE
 # below, which is defined after this loop runs and so cannot be reused here.
 _NODE_AXIOM_RE = re.compile(
-    r'^\s*(?:(?:private|protected|noncomputable|scoped|local)\s+)*axiom\s+',
+    r'^[ \t]*(?:@\[[^\]]*\][ \t]*)*'
+    r'(?:(?:private|protected|unsafe|partial|noncomputable|scoped|local)[ \t]+)*axiom\s+',
     re.MULTILINE)
 
 # `axiom <name>` also occurs at line-start INSIDE Lean string literals — e.g.
@@ -252,7 +254,12 @@ for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=
 
     # Find all declarations with their line numbers
     # Also detect anonymous instances: "instance : Foo" or "instance (args) : Foo"
-    ANON_INST_RE = re.compile(r'^instance\s+(?=[:({\[])', re.MULTILINE)
+    ANON_INST_RE = re.compile(
+        r'^[ \t]*(?:@\[[^\]]*\][ \t]*)*'
+        r'(?:(?:private|protected|unsafe|partial|noncomputable|scoped|local)[ \t]+)*'
+        r'instance\s+(?=[:({\[])',
+        re.MULTILINE,
+    )
 
     decls = []
     for m in DECL_RE.finditer(scan_content):
@@ -530,6 +537,27 @@ for (old_file, old_name), old_entry in old_db.items():
 
 # Re-derive line numbers for done entries from current source files
 file_content_cache = {}
+stripped_content_cache = {}
+
+
+def _get_stripped_content(fp):
+    if fp not in stripped_content_cache:
+        if fp not in file_content_cache:
+            try:
+                with open(fp) as _f:
+                    file_content_cache[fp] = _f.read()
+            except OSError:
+                file_content_cache[fp] = ''
+        stripped_content_cache[fp] = _strip_block_comments(file_content_cache[fp])
+    return stripped_content_cache[fp]
+
+
+ANON_INST_RE2 = re.compile(
+    r'^[ \t]*(?:@\[[^\]]*\][ \t]*)*'
+    r'(?:(?:private|protected|unsafe|partial|noncomputable|scoped|local)[ \t]+)*'
+    r'instance\s+(?=[:({\[])',
+    re.MULTILINE,
+)
 for entry in entries:
     if entry.get('status') != 'done':
         continue
@@ -537,23 +565,19 @@ for entry in entries:
     decl_name = entry.get('decl_name', '')
     if not filepath or not decl_name or not os.path.exists(filepath):
         continue
-    if filepath not in file_content_cache:
-        with open(filepath) as f:
-            file_content_cache[filepath] = f.read()
-    content = file_content_cache[filepath]
-    for m in DECL_RE.finditer(content):
+    scan_c = _get_stripped_content(filepath)
+    for m in DECL_RE.finditer(scan_c):
         if m.group(2) == decl_name:
-            entry['line'] = content[:m.start()].count('\n') + 1
+            entry['line'] = scan_c[:m.start()].count('\n') + 1
             break
     else:
         # Also check anonymous instances by type name
         if decl_name.startswith('inst_'):
             type_part = decl_name[5:]
-            ANON_INST_RE2 = re.compile(r'^instance\s+(?=[:({\[])', re.MULTILINE)
-            for m in ANON_INST_RE2.finditer(content):
-                rest = content[m.end():m.end()+300]
+            for m in ANON_INST_RE2.finditer(scan_c):
+                rest = scan_c[m.end():m.end()+300]
                 if type_part.replace('_', ' ') in rest[:100] or type_part in rest[:100]:
-                    entry['line'] = content[:m.start()].count('\n') + 1
+                    entry['line'] = scan_c[:m.start()].count('\n') + 1
                     break
 
 # Sort by file then line
@@ -595,7 +619,8 @@ total_sorry_tokens = sum(s.get('sorry_count', 1) for s in open_entries)
 # would surface here as a vanished SPIKE — so a sudden census shift is itself the
 # anti-laundering signal (see the census-delta warning at write time below).
 AXIOM_RE = re.compile(
-    r'^\s*(?:(?:private|protected|noncomputable|scoped|local)\s+)*axiom\s+'
+    r'^[ \t]*(?:@\[[^\]]*\][ \t]*)*'
+    r'(?:(?:private|protected|unsafe|partial|noncomputable|scoped|local)[ \t]+)*axiom\s+'
     r'([A-Za-z_Α-ω][A-Za-z0-9_.:\'·⁰-₟Α-ω]*)',
     re.MULTILINE)
 
@@ -609,17 +634,11 @@ _file_decls_cache = {}   # fp -> (set of normalized decl names, set of axiom nam
 
 def _file_decl_sets(fp):
     if fp not in _file_decls_cache:
-        content = file_content_cache.get(fp)
-        if content is None:
-            try:
-                with open(fp) as _f:
-                    content = _f.read()
-            except OSError:
-                content = ''
-            file_content_cache[fp] = content
+        scan_c = _get_stripped_content(fp)
+        scan_no_str = _strip_string_literals(scan_c)
         _file_decls_cache[fp] = (
-            {_norm_decl(m.group(2)) for m in DECL_RE.finditer(content)},
-            {_norm_decl(m.group(1)) for m in AXIOM_RE.finditer(content)},
+            {_norm_decl(m.group(2)) for m in DECL_RE.finditer(scan_c)},
+            {_norm_decl(m.group(1)) for m in AXIOM_RE.finditer(scan_no_str)},
         )
     return _file_decls_cache[fp]
 
@@ -636,8 +655,8 @@ for entry in done_entries:
         # Anonymous instance: verified by type-name proximity (mirrors the
         # re-derive loop's heuristic), never by exact-name match.
         type_part = re.sub(r'_L\d+$', '', dn[5:])
-        content = file_content_cache.get(fp) or _file_decl_sets(fp) and file_content_cache.get(fp, '')
-        bucket = 'present' if (type_part.replace('_', ' ') in content or type_part in content) else 'vanished'
+        scan_c = _get_stripped_content(fp)
+        bucket = 'present' if (type_part.replace('_', ' ') in scan_c or type_part in scan_c) else 'vanished'
     else:
         decl_set, axiom_set = _file_decl_sets(fp)
         ndn = _norm_decl(dn)

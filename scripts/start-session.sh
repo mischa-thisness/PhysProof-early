@@ -467,83 +467,86 @@ if ! $WARM_START; then
 #     audit.out; a non-allowlisted orphan prints a `!!` line the summary
 #     classifies CRITICAL.
 (
-    bash scripts/audit-scan.sh --stats 2>"$TMPDIR_SESSION/audit-errors" || true
+    audit_rc=0
+    bash scripts/audit-scan.sh --stats 2>"$TMPDIR_SESSION/audit-errors" || audit_rc=$?
     echo ""
     if ! bash scripts/check-orphans.sh 2>>"$TMPDIR_SESSION/audit-errors"; then
         echo "!! ORPHANED MODULES: unreachable from PhysProof.lean — their guards never run in a full build (make orphan-check)"
+        audit_rc=1
     fi
+    exit "$audit_rc"
 ) > "$TMPDIR_SESSION/audit.out" &
 PID_AUDIT=$!
 
 # 4b. Vacuous scan
 (
-    python3 scripts/detect-vacuous.py --summary 2>/dev/null || echo "(vacuous scan failed)"
+    python3 scripts/detect-vacuous.py --summary 2>/dev/null || { rc=$?; echo "(vacuous scan failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/vacuous.out" &
 PID_VACUOUS=$!
 
 # 4d. Axiom contagion (sorry'd defs used as values downstream)
 (
-    python3 scripts/axiom-contagion.py --summary 2>/dev/null || echo "(contagion check failed)"
+    python3 scripts/axiom-contagion.py --summary 2>/dev/null || { rc=$?; echo "(contagion check failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/contagion.out" &
 PID_CONTAGION=$!
 
 # 4e. Dependency graph validation (cycles, dangling refs, transitive blocks)
 (
-    python3 scripts/validate-deps.py --summary 2>/dev/null || echo "(dep validation failed)"
+    python3 scripts/validate-deps.py --summary 2>/dev/null || { rc=$?; echo "(dep validation failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/deps.out" &
 PID_DEPS=$!
 
 # 4f. Type signature drift (compare against previous session's snapshot)
 (
-    python3 scripts/signature-registry.py --summary 2>/dev/null || echo "(signature check failed)"
+    python3 scripts/signature-registry.py --summary 2>/dev/null || { rc=$?; echo "(signature check failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/sig-drift.out" &
 PID_SIG_DRIFT=$!
 
 # 4g. Sorry documentation + noncomputable creep audit
 (
-    python3 scripts/sorry-doc-audit.py --summary 2>/dev/null || echo "(sorry doc audit failed)"
+    python3 scripts/sorry-doc-audit.py --summary 2>/dev/null || { rc=$?; echo "(sorry doc audit failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/sorry-docs.out" &
 PID_SORRY_DOCS=$!
 
 # 4h. @[csimp] / compiler trust scan
 (
-    bash scripts/csimp-scan.sh --summary 2>/dev/null || echo "(csimp scan failed)"
+    bash scripts/csimp-scan.sh --summary 2>/dev/null || { rc=$?; echo "(csimp scan failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/csimp.out" &
 PID_CSIMP=$!
 
 # 4j. Import hygiene
 (
-    bash scripts/check-imports.sh --summary 2>/dev/null || echo "(import check failed)"
+    bash scripts/check-imports.sh --summary 2>/dev/null || { rc=$?; echo "(import check failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/imports.out" &
 PID_IMPORTS=$!
 
 # 4k. Noncomputable audit (layer analysis + constructive opportunities)
 (
-    python3 scripts/noncomputable-audit.py --summary 2>/dev/null || echo "(noncomputable audit failed)"
+    python3 scripts/noncomputable-audit.py --summary 2>/dev/null || { rc=$?; echo "(noncomputable audit failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/noncomputable.out" &
 PID_NONCOMPUTABLE=$!
 
 # 4l. Structure field audit (True placeholder fields in structures)
 (
-    python3 scripts/structure-field-audit.py --summary 2>/dev/null || echo "(structure field audit failed)"
+    python3 scripts/structure-field-audit.py --summary 2>/dev/null || { rc=$?; echo "(structure field audit failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/struct-fields.out" &
 PID_STRUCT_FIELDS=$!
 
 # 4m. Tautology audit (proofs that prove nothing meaningful)
 (
-    python3 scripts/tautology-audit.py --summary 2>/dev/null || echo "(tautology audit failed)"
+    python3 scripts/tautology-audit.py --summary 2>/dev/null || { rc=$?; echo "(tautology audit failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/tautologies.out" &
 PID_TAUTOLOGIES=$!
 
 # 4n. Instance sorry audit (sorry'd typeclass instances — silent contagion)
 (
-    python3 scripts/instance-sorry-audit.py --summary 2>/dev/null || echo "(instance sorry audit failed)"
+    python3 scripts/instance-sorry-audit.py --summary 2>/dev/null || { rc=$?; echo "(instance sorry audit failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/instance-sorrys.out" &
 PID_INSTANCE_SORRYS=$!
 
 # 4o. Vacuous axiom audit (bare Prop fields in structures — no mathematical content)
 (
-    python3 scripts/vacuous-axiom-audit.py --summary 2>/dev/null || echo "(vacuous axiom audit failed)"
+    python3 scripts/vacuous-axiom-audit.py --summary 2>/dev/null || { rc=$?; echo "(vacuous axiom audit failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/vacuous-axioms.out" &
 PID_VACUOUS_AXIOMS=$!
 
@@ -553,116 +556,118 @@ PID_VACUOUS_AXIOMS=$!
 # briefing's In-house build-queue inventory section reads stale gaps.
 # Wired into wave 1 in s403 audit.
 (
-    python3 scripts/mathlib-gaps.py --json 2>/dev/null > /dev/null || echo "(mathlib-gaps refresh failed)"
+    python3 scripts/mathlib-gaps.py --json 2>/dev/null > /dev/null || { rc=$?; echo "(mathlib-gaps refresh failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/mathlib-gaps.out" &
 PID_MATHLIB_GAPS=$!
 
 # 4p. Citation lint (sorry REFERENCE documentation coverage)
 (
-    bash scripts/citation-lint.sh --summary 2>/dev/null || echo "(citation lint failed)"
+    bash scripts/citation-lint.sh --summary 2>/dev/null || { rc=$?; echo "(citation lint failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/citation-lint.out" &
 PID_CITATION_LINT=$!
 
 # 4q. Dashboard YAML lint (validate @dashboard headers)
 (
-    bash scripts/dashboard-yaml-lint.sh --summary 2>/dev/null || echo "(dashboard yaml lint failed)"
+    bash scripts/dashboard-yaml-lint.sh --summary 2>/dev/null || { rc=$?; echo "(dashboard yaml lint failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/dashboard-yaml-lint.out" &
 PID_DASHBOARD_YAML=$!
 
 # 4r. Proof chain lint (verify DAG matches sorry-db)
 (
-    python3 scripts/proof-chain-lint.py --summary 2>/dev/null || echo "(proof chain lint failed)"
+    python3 scripts/proof-chain-lint.py --summary 2>/dev/null || { rc=$?; echo "(proof chain lint failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/proof-chain-lint.out" &
 PID_PROOF_CHAIN=$!
 
 # 4s. @[nolint] suppression audit (detect new suppressions)
 (
-    bash scripts/nolint-audit.sh --check 2>/dev/null || echo "(nolint audit failed)"
+    bash scripts/nolint-audit.sh --check 2>/dev/null || { rc=$?; echo "(nolint audit failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/nolint-audit.out" &
 PID_NOLINT=$!
 
 # 4i. #lint (Wave 3 — slowest check, start early so it overlaps everything)
 (
-    bash scripts/run-lint.sh --summary 2>/dev/null || echo "(lint check failed)"
+    bash scripts/run-lint.sh --summary 2>/dev/null || { rc=$?; echo "(lint check failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/lint.out" &
 PID_LINT=$!
 fi  # end of: if ! $WARM_START (integrity checks)
 
 # 5. Top targets (9) — runs in both cold and warm modes
 (
-    python3 scripts/next-target.py --top 9 2>/dev/null || echo "(run sorry-scan first)"
+    python3 scripts/next-target.py --top 9 2>/dev/null || { rc=$?; echo "(run sorry-scan first)"; exit $rc; }
 ) > "$TMPDIR_SESSION/targets.md" &
 PID_TARGETS=$!
 
 # 5b. Per-target knowledge bundles (accumulated learning from 186+ sessions)
 (
-    python3 scripts/target-knowledge.py --top 9 2>/dev/null || echo "(target knowledge unavailable)"
+    python3 scripts/target-knowledge.py --top 9 2>/dev/null || { rc=$?; echo "(target knowledge unavailable)"; exit $rc; }
 ) > "$TMPDIR_SESSION/target-knowledge.md" &
 PID_KNOWLEDGE=$!
 
 # 5c. Reclassify unblocked sorrys (resolve done blockers)
 (
-    python3 scripts/reclassify-unblocked.py --summary 2>/dev/null || echo "(reclassify unavailable)"
+    python3 scripts/reclassify-unblocked.py --summary 2>/dev/null || { rc=$?; echo "(reclassify unavailable)"; exit $rc; }
 ) > "$TMPDIR_SESSION/reclassify.out" &
 PID_RECLASSIFY=$!
 
 # 5d. Statement triage (vacuity, contagion, false patterns — from session 192 innovation)
 (
-    python3 scripts/triage-statements.py --summary 2>/dev/null || echo "(triage unavailable)"
+    python3 scripts/triage-statements.py --summary 2>/dev/null || { rc=$?; echo "(triage unavailable)"; exit $rc; }
 ) > "$TMPDIR_SESSION/triage.out" &
 PID_TRIAGE=$!
 
 # 5e. Proof sketch progress (near-complete partial proofs)
 (
-    python3 scripts/extract-sketches.py --near-complete --summary 2>/dev/null || echo "(sketches unavailable)"
+    python3 scripts/extract-sketches.py --near-complete --summary 2>/dev/null || { rc=$?; echo "(sketches unavailable)"; exit $rc; }
 ) > "$TMPDIR_SESSION/sketches.out" &
 PID_SKETCHES=$!
 
 # 5f. Contagion-aware priority ranking (integrates triage + sketches + contagion)
 (
-    python3 scripts/contagion-priority.py --top 10 2>/dev/null || echo "(priority ranking unavailable)"
+    python3 scripts/contagion-priority.py --top 10 2>/dev/null || { rc=$?; echo "(priority ranking unavailable)"; exit $rc; }
 ) > "$TMPDIR_SESSION/priority.out" &
 PID_PRIORITY=$!
 
 # 5g. Axiom stratification (trust level distribution — session 213)
 (
-    python3 scripts/axiom-stratification.py 2>&1 | tail -20 || echo "(stratification unavailable)"
+    strat_out=$(python3 scripts/axiom-stratification.py 2>&1) || { rc=$?; echo "(stratification unavailable)"; exit $rc; }
+    printf '%s\n' "$strat_out" | tail -20
 ) > "$TMPDIR_SESSION/stratification.out" &
 PID_STRATIFICATION=$!
 
 # 5h. Conditional-form detection (tautological "done" inflation — session 213)
 (
-    python3 scripts/detect-conditional-form.py --summary 2>&1 | grep -E "SUMMARY|WARNING|Report:" || echo "(conditional-form unavailable)"
+    cond_out=$(python3 scripts/detect-conditional-form.py --summary 2>&1) || { rc=$?; echo "(conditional-form unavailable)"; exit $rc; }
+    printf '%s\n' "$cond_out" | grep -E "SUMMARY|WARNING|Report:" || true
 ) > "$TMPDIR_SESSION/conditional-form.out" &
 PID_CONDITIONAL=$!
 
 # 5i. Axiom-experiment dependency matrix (which experiments validate which axioms — session 213)
 (
-    python3 scripts/axiom-dependency-matrix.py --summary 2>&1 || echo "(axiom matrix unavailable)"
+    python3 scripts/axiom-dependency-matrix.py --summary 2>&1 || { rc=$?; echo "(axiom matrix unavailable)"; exit $rc; }
 ) > "$TMPDIR_SESSION/axiom-matrix.out" &
 PID_AXIOM_MATRIX=$!
 
 # 5j. Experiment benchmark stats (empirical coverage snapshot — session 213)
 (
-    python3 scripts/extract-experiment-benchmark.py --stats 2>&1 || echo "(benchmark unavailable)"
+    python3 scripts/extract-experiment-benchmark.py --stats 2>&1 || { rc=$?; echo "(benchmark unavailable)"; exit $rc; }
 ) > "$TMPDIR_SESSION/benchmark.out" &
 PID_BENCHMARK=$!
 
 # 5k. Unused-hypothesis scan (session 247 — cosmetic binder detection)
 (
-    python3 scripts/detect-unused-hypothesis.py --summary 2>&1 || echo "(unused-hypothesis unavailable)"
+    python3 scripts/detect-unused-hypothesis.py --summary 2>&1 || { rc=$?; echo "(unused-hypothesis unavailable)"; exit $rc; }
 ) > "$TMPDIR_SESSION/unused-hyp.out" &
 PID_UNUSED_HYP=$!
 
 # 5l. Axiom-discharge scan (session 247 — "proof is an axiom invocation")
 (
-    python3 scripts/detect-axiom-discharge.py --summary 2>&1 || echo "(axiom-discharge unavailable)"
+    python3 scripts/detect-axiom-discharge.py --summary 2>&1 || { rc=$?; echo "(axiom-discharge unavailable)"; exit $rc; }
 ) > "$TMPDIR_SESSION/axiom-discharge.out" &
 PID_AXIOM_DISCHARGE=$!
 
 # 5m. Exfalso-vacuous scan (session 247 — False→anything)
 (
-    python3 scripts/detect-exfalso-vacuous.py --summary 2>&1 || echo "(exfalso unavailable)"
+    python3 scripts/detect-exfalso-vacuous.py --summary 2>&1 || { rc=$?; echo "(exfalso unavailable)"; exit $rc; }
 ) > "$TMPDIR_SESSION/exfalso.out" &
 PID_EXFALSO=$!
 
@@ -675,9 +680,11 @@ PID_EXFALSO=$!
 # on .lean mtimes, ~11 s cold), then the classifier, then the scorer that
 # consumes both. Report files only; fail-soft.
 (
+    pk_rc=0
     python3 scripts/axiom-closure-census.py > /dev/null 2>&1 || echo "(axiom-closure census unavailable — sorry_transitive/warrant_empty read a stale census)"
-    python3 scripts/classify-proof-kind.py --markdown 2>&1 || echo "(proof-kind classifier unavailable)"
+    python3 scripts/classify-proof-kind.py --markdown 2>&1 || { pk_rc=$?; echo "(proof-kind classifier unavailable)"; }
     python3 scripts/trust-factor.py > /dev/null 2>&1 || echo "(trust-factor unavailable — .trust-factors.json not refreshed)"
+    exit "$pk_rc"
 ) > "$TMPDIR_SESSION/proof-kind.md" &
 PID_PROOF_KIND=$!
 
@@ -708,14 +715,14 @@ PID_GIT=$!
 
 # 7. Hypothesis annotations (fetch phys tag only, retag after ingestion)
 (
-    python3 scripts/fetch-hypothesis-docs.py --emit "$SESSION_ID" 2>"$TMPDIR_SESSION/hypothesis-errors" || echo ""
+    python3 scripts/fetch-hypothesis-docs.py --emit "$SESSION_ID" 2>"$TMPDIR_SESSION/hypothesis-errors" || { rc=$?; echo ""; exit $rc; }
 ) > "$TMPDIR_SESSION/hypothesis.md" &
 PID_HYPOTHESIS=$!
 
 # 7b. Sync annotations to dashboard sidebar (session 356 — native sidebar
 # replaced the iframe-embed). Fast, idempotent, non-blocking.
 (
-    python3 scripts/sync-annotations.py 2>"$TMPDIR_SESSION/sync-annotations-errors" >/dev/null || echo ""
+    python3 scripts/sync-annotations.py 2>"$TMPDIR_SESSION/sync-annotations-errors" >/dev/null || { rc=$?; echo ""; exit $rc; }
 ) &
 PID_ANNOTATIONS_SYNC=$!
 
@@ -724,7 +731,7 @@ PID_ANNOTATIONS_SYNC=$!
 # regenerates in-process to dodge the parallel-write race; this TMPDIR write
 # is a fallback used by s_open_questions when the cached hist is large enough.
 (
-    python3 scripts/synthesize-history.py --recent 10 --no-archive 2>/dev/null || echo "(history synthesis failed)"
+    python3 scripts/synthesize-history.py --recent 10 --no-archive 2>/dev/null || { rc=$?; echo "(history synthesis failed)"; exit $rc; }
 ) > "$TMPDIR_SESSION/history.md" &
 PID_HISTORY=$!
 
@@ -767,19 +774,19 @@ fi  # end of: if ! $WARM_START (wave 1 wait)
 
 # Steps 5-8 data gathering (runs in both cold and warm modes)
 wait $PID_TARGETS     || { echo "   (targets failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
-wait $PID_KNOWLEDGE   || echo "   (target knowledge failed)"
-wait $PID_RECLASSIFY  || echo "   (reclassify failed)"
-wait $PID_TRIAGE      || echo "   (triage failed)"
-wait $PID_SKETCHES    || echo "   (sketches failed)"
-wait $PID_PRIORITY    || echo "   (priority failed)"
-wait $PID_STRATIFICATION || echo "   (stratification failed)"
-wait $PID_CONDITIONAL || echo "   (conditional-form failed)"
-wait $PID_AXIOM_MATRIX || echo "   (axiom matrix failed)"
-wait $PID_BENCHMARK   || echo "   (benchmark failed)"
-wait $PID_UNUSED_HYP  || echo "   (unused-hypothesis failed)"
-wait $PID_AXIOM_DISCHARGE || echo "   (axiom-discharge failed)"
-wait $PID_EXFALSO     || echo "   (exfalso failed)"
-wait $PID_PROOF_KIND  || echo "   (proof-kind failed)"
+wait $PID_KNOWLEDGE   || { echo "   (target knowledge failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_RECLASSIFY  || { echo "   (reclassify failed)";  PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_TRIAGE      || { echo "   (triage failed)";      PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_SKETCHES    || { echo "   (sketches failed)";    PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_PRIORITY    || { echo "   (priority failed)";    PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_STRATIFICATION || { echo "   (stratification failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_CONDITIONAL || { echo "   (conditional-form failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_AXIOM_MATRIX || { echo "   (axiom matrix failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_BENCHMARK   || { echo "   (benchmark failed)";   PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_UNUSED_HYP  || { echo "   (unused-hypothesis failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_AXIOM_DISCHARGE || { echo "   (axiom-discharge failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_EXFALSO     || { echo "   (exfalso failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_PROOF_KIND  || { echo "   (proof-kind failed)";  PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
 # Emit honesty events to the live feed (counts + deltas + alarms)
 bash scripts/emit-honesty-events.sh "$SESSION_NUM" 2>/dev/null || true
@@ -871,13 +878,13 @@ for name, filepath in milestones:
         results.append(f'- \`{name}\`: (check failed: {e})')
 
 print('\n'.join(results))
-" 2>/dev/null || echo "(axiom trace check failed)"
+" 2>/dev/null || { rc=$?; echo "(axiom trace check failed)"; exit $rc; }
     ) > "$TMPDIR_SESSION/axiom-trace.out" &
     PID_AXIOM_TRACE=$!
 
     # 4k. Full axiom audit
     (
-        bash scripts/axiom-audit.sh --summary 2>/dev/null || echo "(axiom audit failed)"
+        bash scripts/axiom-audit.sh --summary 2>/dev/null || { rc=$?; echo "(axiom audit failed)"; exit $rc; }
     ) > "$TMPDIR_SESSION/axiom-audit.out" &
     PID_AXIOM_AUDIT=$!
 
@@ -893,13 +900,13 @@ print('\n'.join(results))
     # .envcheck-result for the next reader. It reports which of those it did,
     # so a deferred verdict can never read as a fresh CLEAN.
     (
-        bash scripts/envcheck.sh --summary --async 2>/dev/null || echo "(envcheck failed or not installed)"
+        bash scripts/envcheck.sh --summary --async 2>/dev/null || { rc=$?; echo "(envcheck failed or not installed)"; exit $rc; }
     ) > "$TMPDIR_SESSION/envcheck.out" &
     PID_ENVCHECK=$!
 
     # 4m. Proof term metrics
     (
-        bash scripts/proof-metrics.sh --summary 2>/dev/null || echo "(proof metrics failed)"
+        bash scripts/proof-metrics.sh --summary 2>/dev/null || { rc=$?; echo "(proof metrics failed)"; exit $rc; }
     ) > "$TMPDIR_SESSION/proof-metrics.out" &
     PID_PROOF_METRICS=$!
 

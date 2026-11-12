@@ -24,6 +24,7 @@ AGENT="${PHYSPROOF_AGENT:-unknown}"
 WORKERS="${ENVCHECK_WORKERS:-1}"
 JOB_TIMEOUT=1800
 WAIT_TIMEOUT=1800
+NO_WAIT=false
 RECEIPT_PATH=""
 
 while [ $# -gt 0 ]; do
@@ -52,6 +53,11 @@ while [ $# -gt 0 ]; do
             WAIT_TIMEOUT="${2:-}"
             shift 2
             ;;
+        --no-wait)
+            NO_WAIT=true
+            WAIT_TIMEOUT=0
+            shift
+            ;;
         --receipt)
             RECEIPT_PATH="${2:-}"
             shift 2
@@ -69,7 +75,6 @@ done
 
 COMMON_DIR=$(git rev-parse --git-common-dir 2>/dev/null || echo ".git")
 COORD_DIR="${PHYSPROOF_HEAVY_LOCK_DIR:-$COMMON_DIR/physproof-coordination}"
-mkdir -p "$COORD_DIR"
 LOCK_FILE="$COORD_DIR/heavy-job.lock"
 HOLDER_FILE="$COORD_DIR/heavy-job.holder.json"
 
@@ -191,6 +196,24 @@ fi
 WORKTREE=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
 HEAD_SHA=$(git rev-parse HEAD 2>/dev/null || echo "unknown")
 
+PASSTHROUGH_REASON=""
+if [ "${PHYSPROOF_SKIP_HEAVY_GUARD:-}" = "1" ]; then
+    PASSTHROUGH_REASON="skip_env"
+elif [ "${PHYSPROOF_HEAVY_JOB_HELD:-}" = "1" ]; then
+    PASSTHROUGH_REASON="reentrant_held"
+fi
+
+if [ -n "$PASSTHROUGH_REASON" ] && [ -z "$RECEIPT_PATH" ] && [ "$JOB_TIMEOUT" = "0" ]; then
+    ENVCHECK_WORKERS="$WORKERS" PHYSPROOF_ENVCHECK_WORKERS="$WORKERS" exec "$@"
+fi
+
+if [ -z "$PASSTHROUGH_REASON" ]; then
+    mkdir -p "$COORD_DIR"
+fi
+
+export PHYSPROOF_HEAVY_INTERNAL_NO_WAIT=$($NO_WAIT && echo 1 || echo 0)
+export PHYSPROOF_HEAVY_INTERNAL_PASSTHROUGH="$PASSTHROUGH_REASON"
+
 exec python3 - "$LOCK_FILE" "$HOLDER_FILE" "$SEAT" "$AGENT" "$TASK" "$WORKTREE" "$HEAD_SHA" \
     "$WORKERS" "$JOB_TIMEOUT" "$WAIT_TIMEOUT" "$RECEIPT_PATH" "$@" <<'PY'
 import ctypes
@@ -223,6 +246,8 @@ import time
 configured_workers = int(workers_s)
 job_timeout = int(timeout_s)
 wait_timeout = int(wait_timeout_s)
+no_wait = os.environ.pop("PHYSPROOF_HEAVY_INTERNAL_NO_WAIT", "0") == "1"
+passthrough_reason = os.environ.pop("PHYSPROOF_HEAVY_INTERNAL_PASSTHROUGH", "")
 self_pid = os.getpid()
 cleanup_grace_seconds = float(os.environ.get("PHYSPROOF_HEAVY_CLEANUP_GRACE_SEC", "0.25"))
 cleanup_kill_wait_seconds = float(os.environ.get("PHYSPROOF_HEAVY_CLEANUP_WAIT_SEC", "5.0"))
@@ -460,12 +485,12 @@ def check_holder_residuals():
 
 queued_at = iso_now()
 t_queue_start = time.monotonic()
-lock_fd = os.open(lock_file, os.O_CREAT | os.O_RDWR | getattr(os, "O_CLOEXEC", 0), 0o600)
+lock_fd = None if passthrough_reason else os.open(lock_file, os.O_CREAT | os.O_RDWR | getattr(os, "O_CLOEXEC", 0), 0o600)
 contended = False
 prior_holder = None
-deadline = t_queue_start + wait_timeout if wait_timeout > 0 else None
+deadline = t_queue_start if no_wait else (t_queue_start + wait_timeout if wait_timeout > 0 else None)
 
-while True:
+while not passthrough_reason:
     if received_sig is not None:
         queue_wait = round(time.monotonic() - t_queue_start, 3)
         code = 128 + int(received_sig)
@@ -581,10 +606,11 @@ holder_payload = {
     "started_at": started_at,
     "residual_pids": [],
 }
-try:
-    Path(holder_file).write_text(json.dumps(holder_payload, indent=2) + "\n")
-except Exception:
-    pass
+if not passthrough_reason:
+    try:
+        Path(holder_file).write_text(json.dumps(holder_payload, indent=2) + "\n")
+    except Exception:
+        pass
 
 timed_out = False
 startup_error = None
@@ -601,6 +627,8 @@ try:
         "ENVCHECK_WORKERS": str(configured_workers),
         "PHYSPROOF_ENVCHECK_WORKERS": str(configured_workers),
     }
+    if passthrough_reason != "skip_env":
+        env["PHYSPROOF_HEAVY_JOB_HELD"] = "1"
     try:
         proc = subprocess.Popen(
             cmd,
@@ -610,10 +638,11 @@ try:
         )
         pgid = proc.pid
         holder_payload["job_pgid"] = pgid
-        try:
-            Path(holder_file).write_text(json.dumps(holder_payload, indent=2) + "\n")
-        except Exception:
-            pass
+        if not passthrough_reason:
+            try:
+                Path(holder_file).write_text(json.dumps(holder_payload, indent=2) + "\n")
+            except Exception:
+                pass
     except OSError as exc:
         startup_error = f"{type(exc).__name__}: {exc}"
         status = "startup_failed"
@@ -687,27 +716,30 @@ finally:
         "residual_pids": residual_pids,
         "proc_discovery_errors": proc_discovery_errors,
     }
+    if passthrough_reason:
+        receipt["passthrough_reason"] = passthrough_reason
     try:
         write_receipt(receipt)
     finally:
-        if cleanup_complete:
+        if not passthrough_reason and lock_fd is not None:
+            if cleanup_complete:
+                try:
+                    if Path(holder_file).is_file():
+                        Path(holder_file).unlink()
+                except Exception:
+                    pass
+            else:
+                holder_payload["state"] = "residual_descendants"
+                holder_payload["residual_pids"] = residual_pids
+                holder_payload["finished_at"] = finished_at
+                try:
+                    Path(holder_file).write_text(json.dumps(holder_payload, indent=2) + "\n")
+                except Exception:
+                    pass
             try:
-                if Path(holder_file).is_file():
-                    Path(holder_file).unlink()
-            except Exception:
-                pass
-        else:
-            holder_payload["state"] = "residual_descendants"
-            holder_payload["residual_pids"] = residual_pids
-            holder_payload["finished_at"] = finished_at
-            try:
-                Path(holder_file).write_text(json.dumps(holder_payload, indent=2) + "\n")
-            except Exception:
-                pass
-        try:
-            fcntl.flock(lock_fd, fcntl.LOCK_UN)
-        finally:
-            os.close(lock_fd)
+                fcntl.flock(lock_fd, fcntl.LOCK_UN)
+            finally:
+                os.close(lock_fd)
 
 sys.exit(exit_code)
 PY

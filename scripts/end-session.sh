@@ -58,6 +58,7 @@ fi
 MSG=${1:-"session update"}
 START_TIME=$(date +%s)
 PHASE_FAILURES=0
+PARALLEL_FAILURES=0
 # Default SID so the summary block doesn't trip `set -u` when Phase E
 # is skipped (vacuous-guard or phantom-guard). Real value is set in
 # Phase E around line 1165; this stays "?" only when Phase E never ran.
@@ -281,11 +282,11 @@ if $SKIP_REDUNDANT; then
     PID_STRUCT_FIELDS=$!
 else
 (
-    python3 scripts/structure-field-audit.py --json 2>/dev/null | python3 -c "
+    sf_raw=$(python3 scripts/structure-field-audit.py --json 2>/dev/null) || { rc=$?; echo "0"; exit $rc; }
+    printf '%s' "$sf_raw" | python3 -c "
 import json, sys
-try: print(json.load(sys.stdin).get('total', 0))
-except: print(0)
-" 2>/dev/null || echo "0"
+print(json.load(sys.stdin).get('total', 0))
+" 2>/dev/null || { rc=$?; echo "0"; exit $rc; }
 ) > "$TMPDIR_END/struct-fields-count" &
 PID_STRUCT_FIELDS=$!
 fi
@@ -296,7 +297,7 @@ if $SKIP_REDUNDANT; then
     PID_INSTANCE_SORRYS=$!
 else
 (
-    python3 scripts/instance-sorry-audit.py --summary 2>/dev/null || echo "(instance sorry audit failed)"
+    python3 scripts/instance-sorry-audit.py --summary 2>/dev/null || { rc=$?; echo "(instance sorry audit failed)"; exit $rc; }
 ) > "$TMPDIR_END/instance-sorrys" &
 PID_INSTANCE_SORRYS=$!
 fi
@@ -307,13 +308,12 @@ if $SKIP_REDUNDANT; then
     PID_TAUTOLOGIES=$!
 else
 (
-    python3 scripts/tautology-audit.py --json 2>/dev/null | python3 -c "
+    ta_raw=$(python3 scripts/tautology-audit.py --json 2>/dev/null) || { rc=$?; echo "0|0"; exit $rc; }
+    printf '%s' "$ta_raw" | python3 -c "
 import json, sys
-try:
-    d = json.load(sys.stdin)
-    print(f\"{d.get('total', 0)}|{len(d.get('false_done', []))}\")
-except: print('0|0')
-" 2>/dev/null || echo "0|0"
+d = json.load(sys.stdin)
+print(f\"{d.get('total', 0)}|{len(d.get('false_done', []))}\")
+" 2>/dev/null || { rc=$?; echo "0|0"; exit $rc; }
 ) > "$TMPDIR_END/tautology-stats" &
 PID_TAUTOLOGIES=$!
 fi
@@ -324,14 +324,13 @@ if $SKIP_REDUNDANT; then
     PID_VACUOUS_AXIOMS=$!
 else
 (
-    python3 scripts/vacuous-axiom-audit.py --summary 2>/dev/null | python3 -c "
-import sys
+    va_raw=$(python3 scripts/vacuous-axiom-audit.py --summary 2>/dev/null) || { rc=$?; echo "0"; exit $rc; }
+    printf '%s\n' "$va_raw" | python3 -c "
+import re, sys
 line = sys.stdin.read().strip()
-# Extract count of bare Prop fields
-import re
 m = re.search(r'(\d+) bare Prop fields', line)
 print(m.group(1) if m else '0')
-" 2>/dev/null || echo "0"
+" 2>/dev/null || { rc=$?; echo "0"; exit $rc; }
 ) > "$TMPDIR_END/vacuous-axioms-count" &
 PID_VACUOUS_AXIOMS=$!
 fi
@@ -342,23 +341,23 @@ if $SKIP_REDUNDANT; then
     PID_NOLINT=$!
 else
 (
-    bash scripts/nolint-audit.sh --check 2>/dev/null || echo "(nolint audit failed)"
+    bash scripts/nolint-audit.sh --check 2>/dev/null || { rc=$?; echo "(nolint audit failed)"; exit $rc; }
 ) > "$TMPDIR_END/nolint-audit" &
 PID_NOLINT=$!
 fi
 
-# Wait for Phase A — core integrity steps count failures; non-critical steps just warn
-wait $PID_SORRY      || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: sorry scan failed"; head -3 "$TMPDIR_END/sorry-scan-errors" 2>/dev/null | sed 's/^/    /' || true; }
-wait $PID_REFS       || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: reference scan failed"; }
-wait $PID_VACUOUS    || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: vacuous check failed"; }
-wait $PID_SIG_DRIFT  || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: signature drift failed"; }
-wait $PID_CONTAGION  || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: contagion check failed"; }
-wait $PID_BRIDGE     || echo "  (journal bridge failed)"
-wait $PID_STRUCT_FIELDS || echo "  (structure field audit failed)"
-wait $PID_INSTANCE_SORRYS || echo "  (instance sorry audit failed)"
-wait $PID_TAUTOLOGIES || echo "  (tautology audit failed)"
-wait $PID_VACUOUS_AXIOMS || echo "  (vacuous axiom audit failed)"
-wait $PID_NOLINT         || echo "  (nolint audit failed)"
+# Wait for Phase A — core integrity steps count PHASE_FAILURES; non-critical steps count PARALLEL_FAILURES
+wait $PID_SORRY      || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); echo "  WARN: sorry scan failed"; head -3 "$TMPDIR_END/sorry-scan-errors" 2>/dev/null | sed 's/^/    /' || true; }
+wait $PID_REFS       || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); echo "  WARN: reference scan failed"; }
+wait $PID_VACUOUS    || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); echo "  WARN: vacuous check failed"; }
+wait $PID_SIG_DRIFT  || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); echo "  WARN: signature drift failed"; }
+wait $PID_CONTAGION  || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); echo "  WARN: contagion check failed"; }
+wait $PID_BRIDGE     || { PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); echo "  (journal bridge failed)"; }
+wait $PID_STRUCT_FIELDS || { PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); echo "  (structure field audit failed)"; }
+wait $PID_INSTANCE_SORRYS || { PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); echo "  (instance sorry audit failed)"; }
+wait $PID_TAUTOLOGIES || { PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); echo "  (tautology audit failed)"; }
+wait $PID_VACUOUS_AXIOMS || { PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); echo "  (vacuous axiom audit failed)"; }
+wait $PID_NOLINT         || { PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); echo "  (nolint audit failed)"; }
 
 # A failed producer cannot authorize committing or publishing stale reports.
 # Wait for all children above, then stop before learning/cleanup/publication.
@@ -433,22 +432,24 @@ echo "  Honesty audit (session 247):"
 (
     python3 scripts/detect-axiom-discharge.py --json > /dev/null 2>&1 \
         && echo "    Axiom-discharge: updated .axiom-discharge-report.json" \
-        || echo "    (axiom-discharge unavailable)"
+        || { rc=$?; echo "    (axiom-discharge unavailable)"; exit $rc; }
 ) > "$TMPDIR_END/honesty-axd" &
 PID_HON_AXD=$!
 (
     python3 scripts/detect-exfalso-vacuous.py --json > /dev/null 2>&1 \
         && echo "    Exfalso-vacuous: updated .exfalso-vacuous-report.json" \
-        || echo "    (exfalso-vacuous unavailable)"
+        || { rc=$?; echo "    (exfalso-vacuous unavailable)"; exit $rc; }
 ) > "$TMPDIR_END/honesty-exf" &
 PID_HON_EXF=$!
 (
     python3 scripts/detect-unused-hypothesis.py --json > /dev/null 2>&1 \
         && echo "    Unused-hypothesis: updated .unused-hypothesis-report.json" \
-        || echo "    (unused-hypothesis unavailable)"
+        || { rc=$?; echo "    (unused-hypothesis unavailable)"; exit $rc; }
 ) > "$TMPDIR_END/honesty-uh" &
 PID_HON_UH=$!
-wait $PID_HON_AXD $PID_HON_EXF $PID_HON_UH 2>/dev/null || true
+wait $PID_HON_AXD 2>/dev/null || PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1))
+wait $PID_HON_EXF 2>/dev/null || PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1))
+wait $PID_HON_UH  2>/dev/null || PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1))
 cat "$TMPDIR_END/honesty-axd" "$TMPDIR_END/honesty-exf" "$TMPDIR_END/honesty-uh" 2>/dev/null || true
 # Classifier runs LAST — consumes the 3 reports above to produce .proof-kind-summary.json
 # s911: refresh the kernel census first (the classifier's sorry_transitive and
@@ -911,18 +912,31 @@ if [ -n "$PROCEXP_OUT" ]; then
     echo "$PROCEXP_OUT" | sed 's/^/      /'
 fi
 
-# Store vacuous count in .sorry-db for next session's baseline
+# Store vacuous count in .sorry-db for next session's baseline (flock + atomic os.replace)
 python3 -c "
-import json
+import fcntl, json, os, tempfile
 try:
-    with open('.sorry-db') as f:
-        db = json.load(f)
-    if 'meta' not in db:
-        db['meta'] = {}
-    db['meta']['vacuous_count'] = $AFTER_VACUOUS
-    with open('.sorry-db', 'w') as f:
-        json.dump(db, f, indent=2)
-except: pass
+    with open('.sorry-db.lock', 'w') as lock_fh:
+        fcntl.flock(lock_fh, fcntl.LOCK_EX)
+        with open('.sorry-db', encoding='utf-8') as f:
+            db = json.load(f)
+        if 'meta' not in db or not isinstance(db['meta'], dict):
+            db['meta'] = {}
+        db['meta']['vacuous_count'] = $AFTER_VACUOUS
+        fd, tmp_path = tempfile.mkstemp(dir='.', prefix='.sorry-db.', suffix='.tmp')
+        try:
+            with os.fdopen(fd, 'w', encoding='utf-8') as out_fh:
+                json.dump(db, out_fh, indent=2)
+                out_fh.write('\n')
+            os.replace(tmp_path, '.sorry-db')
+        except Exception:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+            raise
+except Exception:
+    pass
 " 2>/dev/null || true
 
 # ══════════════════════════════════════════════════════════════════════
@@ -931,6 +945,15 @@ except: pass
 # Generate guards, update docs, validate journal quality.
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase B: Documentation + artifacts..."
+
+# 7. Sorry regression guards — run and wait BEFORE deriving build status so
+# any newly inserted `assert_no_sorry` guard mtimes on .lean files are seen
+# equally by both CLAUDE.md (update-claude-context.sh) and push-dashboard.sh.
+(
+    python3 scripts/generate-guards.py 2>&1
+) > "$TMPDIR_END/guard-output" &
+PID_GUARDS=$!
+wait $PID_GUARDS || { echo "  (guard generation failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
 # Derive the build status instead of asserting it (audit 2026-06-10):
 # make end never runs lake, so BUILD_STATUS=clean was a fabrication that
@@ -955,12 +978,6 @@ else
 fi
 echo "  Build status (derived from .build-clean-stamp): $DERIVED_BUILD_STATUS"
 
-# 7. Sorry regression guards
-(
-    python3 scripts/generate-guards.py 2>&1
-) > "$TMPDIR_END/guard-output" &
-PID_GUARDS=$!
-
 # 8. Update CLAUDE.md + README.md
 (
     BUILD_STATUS="$CLAUDE_BUILD_STATUS" bash scripts/update-claude-context.sh 2>&1
@@ -981,12 +998,14 @@ PID_CLAUDE=$!
     # glossary.js is appended here and NOT in doc-freshness-guard.sh: the
     # pre-commit hook runs check-dashboard-build.sh before that guard, so
     # rewriting a dashboard source there would land after its own validation.
-    python3 scripts/update-doc-state.py 2>&1 || echo "(doc-state update failed)"
+    ds_rc=0
+    python3 scripts/update-doc-state.py 2>&1 || { ds_rc=$?; echo "(doc-state update failed)"; }
     python3 scripts/update-doc-state.py dashboard/src/html/glossary.js 2>&1 || true
     echo ""
     python3 scripts/check-doc-staleness.py --summary 2>&1 || true
     echo ""
     python3 scripts/check-doc-freshness.py 2>&1 | grep -v ": fresh$" || true
+    exit "$ds_rc"
 ) > "$TMPDIR_END/doc-state" &
 PID_DOC_STATE=$!
 
@@ -1003,14 +1022,14 @@ python3 scripts/sync-briefing-doc.py --write 2>/dev/null || echo "  (briefing-do
     if [ -z "$LATEST" ]; then
         echo "NO_JOURNAL"
     else
-        python3 scripts/session_helpers.py validate-journal "$LATEST" 2>/dev/null || echo "(journal check failed)"
+        python3 scripts/session_helpers.py validate-journal "$LATEST" 2>/dev/null || { rc=$?; echo "(journal check failed)"; exit $rc; }
     fi
 ) > "$TMPDIR_END/journal-check" &
 PID_JOURNAL=$!
 
 # 10. Sorry documentation coverage
 (
-    python3 scripts/sorry-doc-audit.py --summary 2>/dev/null || echo "(sorry doc audit failed)"
+    python3 scripts/sorry-doc-audit.py --summary 2>/dev/null || { rc=$?; echo "(sorry doc audit failed)"; exit $rc; }
 ) > "$TMPDIR_END/sorry-docs" &
 PID_SORRY_DOCS=$!
 
@@ -1029,7 +1048,7 @@ PID_JOURNAL_QUALITY=$!
     # $'919\n0'; argparse rejected it, stderr went to /dev/null, and no
     # compliance row was recorded from s913 on (verify-publish-paths S7).
     SID_NUM="$CURRENT_SID"
-    python3 scripts/emission-compliance.py --record "$SID_NUM" --summary 2>&1 || echo "(compliance recording failed)"
+    python3 scripts/emission-compliance.py --record "$SID_NUM" --summary 2>&1 || { rc=$?; echo "(compliance recording failed)"; exit $rc; }
 ) > "$TMPDIR_END/compliance" &
 PID_COMPLIANCE=$!
 
@@ -1037,13 +1056,12 @@ PID_COMPLIANCE=$!
 bash scripts/nolint-audit.sh --snapshot 2>/dev/null || true
 
 # Wait for Phase B
-wait $PID_GUARDS    || echo "  (guard generation failed)"
-wait $PID_CLAUDE    || echo "  (CLAUDE.md update failed)"
-wait $PID_DOC_STATE || echo "  (doc-state refill failed)"
-wait $PID_JOURNAL   || echo "  (journal check failed)"
-wait $PID_SORRY_DOCS || echo "  (sorry docs failed)"
-wait $PID_JOURNAL_QUALITY || echo "  (journal quality scoring failed)"
-wait $PID_COMPLIANCE || echo "  (compliance recording failed)"
+wait $PID_CLAUDE    || { echo "  (CLAUDE.md update failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_DOC_STATE || { echo "  (doc-state refill failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_JOURNAL   || { echo "  (journal check failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_SORRY_DOCS || { echo "  (sorry docs failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_JOURNAL_QUALITY || { echo "  (journal quality scoring failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_COMPLIANCE || { echo "  (compliance recording failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
 # Surface any doc-staleness / doc-freshness drift (informational, non-blocking)
 DOC_STATE_OUT=$(cat "$TMPDIR_END/doc-state" 2>/dev/null || echo "")
@@ -1585,6 +1603,11 @@ elif [ "${VACUOUS_DETECTED:-0}" -eq 1 ]; then
     COMMIT_OK=0
     rm -f .session-loop-yield 2>/dev/null || true
 else
+    # Refresh dashboard metrics BEFORE git_add_tracked + git commit so tracked
+    # report stores are committed in Phase D and Phase E's push-dashboard.sh
+    # hits the fresh content-addressed receipt without dirtying the tree after commit.
+    bash scripts/refresh-dashboard-metrics.sh "$TMPDIR_END/universe-metrics.json" --if-needed >/dev/null \
+        || echo "  WARN: pre-commit dashboard metrics refresh failed" >&2
     git_add_tracked
     # ── Staged-index (foreign work) guard — see PRE_STAGED snapshot above ──
     # Answers the s575 incident and its 2026-06-10 recurrence: never sweep
@@ -1694,7 +1717,7 @@ fi
 # a failed push didn't deliver.
 PUSH_OK=0
 if [ "$COMMIT_OK" -eq 1 ]; then
-    if git push origin main 2>&1; then
+    if PHYSPROOF_COORDINATION_ROLE="${PHYSPROOF_COORDINATION_ROLE:-integrator}" git push origin main 2>&1; then
         echo "  Forgejo: pushed ($(git rev-parse --short HEAD))"
         emit_pipeline "phase_d" "end: pushed $(git rev-parse --short HEAD) to Forgejo"
         PUSH_OK=1

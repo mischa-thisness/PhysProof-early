@@ -235,6 +235,7 @@ docs/papers/*.pdf
 # `.session-run.log` -- neither has three digits after `.s`. Verified by
 # matching the pattern against the live directory before committing.
 .s[0-9][0-9][0-9]*-*.log
+.s[0-9]*-build*.log
 .envcheck-cache-test.*
 # Proof Atlas offline render harness output (tests/atlas-render.mjs)
 .atlas-render-out/

@@ -26,6 +26,7 @@ Usage:
   that are more than 7 days behind (old merge and recovery trees).
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 import datetime as dt
 import json
@@ -35,6 +36,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import threading
 from urllib.parse import unquote, urlsplit
 import urllib.request
 
@@ -74,20 +76,28 @@ def worktrees(repo):
     return rows
 
 
-def newest_journal(path):
+_JOURNAL_CACHE_LOCK = threading.Lock()
+_JOURNAL_CACHE = {}
+
+
+def _scan_journal_dir(path):
     best = None
+    journal_dir = Path(path) / "JOURNAL"
     try:
-        for name in os.listdir(Path(path) / "JOURNAL"):
-            m = JOURNAL_RE.match(name)
-            if m and (best is None or int(m.group(1)) > best):
-                best = int(m.group(1))
+        with os.scandir(journal_dir) as it:
+            for entry in it:
+                m = JOURNAL_RE.match(entry.name)
+                if m:
+                    num = int(m.group(1))
+                    if best is None or num > best:
+                        best = num
     except OSError:
         return None, None
     if best is None:
         return None, None
     author = None
     try:
-        with open(Path(path) / "JOURNAL" / f"session-{best:03d}.md") as f:
+        with open(journal_dir / f"session-{best:03d}.md") as f:
             for _, line in zip(range(40), f):
                 m = re.search(r"\bAuthor:\s*\**\s*([^*\n]+)", line)
                 if m:
@@ -96,6 +106,23 @@ def newest_journal(path):
     except OSError:
         pass
     return best, author
+
+
+def newest_journal(path, *, status=None):
+    journal_dirty = status is None or any("JOURNAL/" in line or line.endswith(" JOURNAL")
+                                          for line in status.splitlines())
+    if not journal_dirty:
+        tree_oid = git("rev-parse", "--verify", "-q", "HEAD:JOURNAL", cwd=path)
+        if tree_oid:
+            with _JOURNAL_CACHE_LOCK:
+                cached = _JOURNAL_CACHE.get(tree_oid)
+            if cached is not None:
+                return cached
+            res = _scan_journal_dir(path)
+            with _JOURNAL_CACHE_LOCK:
+                _JOURNAL_CACHE[tree_oid] = res
+            return res
+    return _scan_journal_dir(path)
 
 
 def process_table():
@@ -289,7 +316,7 @@ def describe(wt, procs, now):
     # .session-number is tracked, so every checkout made from the same commit
     # holds the same value. Only a changed or untracked file is a local claim.
     row["session_claimed"] = bool(git("status", "--porcelain", "--", ".session-number", cwd=path))
-    row["newest_journal"], row["journal_author"] = newest_journal(path)
+    row["newest_journal"], row["journal_author"] = newest_journal(path, status=status)
     p = procs.get(str(Path(path).resolve()), {"agents": [], "processes": []})
     row["agents"], row["processes"] = p["agents"], p["processes"]
     return row
@@ -338,7 +365,11 @@ def main():
     wts = worktrees(repo)
     table = process_table()
     procs = processes([w["path"] for w in wts if os.path.isdir(w["path"])], table)
-    rows = [describe(w, procs, now) for w in wts]
+    if len(wts) > 1:
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            rows = list(pool.map(lambda w: describe(w, procs, now), wts))
+    else:
+        rows = [describe(w, procs, now) for w in wts]
     for row in rows:
         row["primary"] = row["path"] == primary
     heads = {ref: git("rev-parse", "--short=9", ref, cwd=repo)

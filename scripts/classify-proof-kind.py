@@ -172,6 +172,89 @@ def _vac_meaning(sets) -> str:
     return "Exfalso on a false hypothesis, or a tagged tautology / True-conclusion"
 
 
+def _norm_rel_file(path) -> str:
+    """Normalize a repo-relative Lean path (`./PhysProof/A.lean` -> `PhysProof/A.lean`)."""
+    if not path or not isinstance(path, str):
+        return ""
+    p = path.strip().replace("\\", "/")
+    while p.startswith("./"):
+        p = p[2:]
+    if os.path.isabs(p):
+        try:
+            rel = os.path.relpath(p, PROJECT_DIR).replace("\\", "/")
+            if not rel.startswith(".."):
+                p = rel
+        except ValueError:
+            pass
+    return os.path.normpath(p).replace("\\", "/") if p else ""
+
+
+def _file_of_module(mod) -> str:
+    """`PhysProof.A.B` -> `PhysProof/A/B.lean`."""
+    if not mod or not isinstance(mod, str):
+        return ""
+    m = mod.strip()
+    if not m:
+        return ""
+    return _norm_rel_file(m.replace(".", "/") + ".lean")
+
+
+class _ScopedMatcher:
+    """Matches `(normalized_rel_file, short_name)` pairs when `file` is available
+    on both sides, falling back to bare `short_name` only when a legacy report
+    row (or `.sorry-db` entry) lacks `file`."""
+
+    def __init__(self):
+        self.pairs = set()       # {(norm_rel_file, short_name)}
+        self.bare = set()        # {short_name} for legacy rows without file/module
+        self.all_names = set()   # union of short_names
+
+    def add(self, name, file_path="", module=""):
+        if not name:
+            return
+        short = str(name).strip().split()[-1]
+        if not short:
+            return
+        self.all_names.add(short)
+        norm_f = _norm_rel_file(file_path) or _file_of_module(module)
+        if norm_f:
+            self.pairs.add((norm_f, short))
+        else:
+            self.bare.add(short)
+
+    def matches(self, name, entry_file="") -> bool:
+        if not name:
+            return False
+        short = str(name).strip().split()[-1]
+        if not short:
+            return False
+        if short in self.bare:
+            return True
+        norm_f = _norm_rel_file(entry_file)
+        if norm_f:
+            return (norm_f, short) in self.pairs
+        return any(n == short for _, n in self.pairs)
+
+
+def _warrant_empty_matcher() -> _ScopedMatcher:
+    """Scoped `(file, short_name)` matcher for transitive refuted-axiom carriers."""
+    matcher = _ScopedMatcher()
+    sys.path.insert(0, os.path.join(PROJECT_DIR, "scripts"))
+    from _warrant_lib import carrier_map
+    registry = load_json(REFUTED_AXIOMS_PATH, {"axioms": []})
+    try:
+        census = load_json(AXIOM_CENSUS_PATH, {})
+    except (OSError, ValueError):
+        census = {}
+    if not isinstance(census, dict):
+        return matcher
+    for decl, info in carrier_map(registry, census).items():
+        if info.get("is_refutation_artifact"):
+            continue
+        matcher.add(decl.split(".")[-1], module=info.get("module") or "")
+    return matcher
+
+
 def _warrant_empty_names():
     """Short (unqualified) decl names whose transitive axiom closure carries a
     registry-refuted axiom — computed from the PRIMITIVE inputs (registry ×
@@ -179,22 +262,27 @@ def _warrant_empty_names():
     as detect-warrant-empty.py; single source, s888). Empty registry or
     missing census ⇒ empty set (never a crash; the bucket simply stays empty,
     which is the report-form degradation the detector uses too)."""
-    sys.path.insert(0, os.path.join(PROJECT_DIR, "scripts"))
-    from _warrant_lib import actionable_short_names
-    registry = load_json(REFUTED_AXIOMS_PATH, {"axioms": []})
-    try:
-        census = load_json(AXIOM_CENSUS_PATH, {})
-    except (OSError, ValueError):
-        census = {}
-    return actionable_short_names(registry, census)
+    return set(_warrant_empty_matcher().all_names)
+
+
+def _inhabitation_only_matcher() -> _ScopedMatcher:
+    """Scoped `(file, short_name)` matcher from `.inhabitation-only.json`."""
+    matcher = _ScopedMatcher()
+    reg = load_json(INHABITATION_ONLY_PATH, {"entries": []})
+    for e in reg.get("entries", []):
+        if isinstance(e, dict) and e.get("name"):
+            matcher.add(
+                str(e.get("name", "")).strip(),
+                file_path=e.get("file", ""),
+                module=e.get("module", ""),
+            )
+    return matcher
 
 
 def _inhabitation_only_names():
     """Short decl names from the curated .inhabitation-only.json registry
     (s858 Bucket-C triage, approved s888 via D3)."""
-    reg = load_json(INHABITATION_ONLY_PATH, {"entries": []})
-    return {str(e.get("name", "")).strip()
-            for e in reg.get("entries", []) if e.get("name")}
+    return set(_inhabitation_only_matcher().all_names)
 
 
 def _sorry_transitive_names():
@@ -297,27 +385,27 @@ def build_classifier():
     conditional = load_json(CONDITIONAL_REPORT, {"conditional_form": []})
     axiom_disc = load_json(AXIOM_DISCHARGE_REPORT, {"findings": []})
     exfalso = load_json(EXFALSO_REPORT, {"findings": []})
-    warrant_empty = _warrant_empty_names()
-    inhabitation_only = _inhabitation_only_names()
+    warrant_empty_m = _warrant_empty_matcher()
+    inhabitation_only_m = _inhabitation_only_matcher()
     sorry_transitive = _sorry_transitive_names()
 
-    specified = {e["name"] for e in conditional.get("conditional_form", [])}
-    specified |= {e["name"] for e in conditional.get("tautological", [])}
-    # Headline-inflating subset: only theorems the detector says are counted
-    # toward the .sorry-db `done` total. Projection helpers that match the
-    # conditional-form pattern but are not tracked as sorrys (e.g. dotted
-    # `.exists_pos_gap` packagers consumed by capstones elsewhere) belong in
-    # the wider `specified` set for classification but not in the silent-fraud
-    # check below.
-    specified_headline = {
-        e["name"] for e in conditional.get("conditional_form", [])
-        if e.get("counted_as_done")
-    }
-    specified_headline |= {
-        e["name"] for e in conditional.get("tautological", [])
-        if e.get("counted_as_done")
-    }
-    axiom_discharged = {e["theorem"] for e in axiom_disc.get("findings", [])}
+    specified_m = _ScopedMatcher()
+    specified_headline_m = _ScopedMatcher()
+    for e in conditional.get("conditional_form", []) + conditional.get("tautological", []):
+        if not isinstance(e, dict) or not e.get("name"):
+            continue
+        specified_m.add(e["name"], file_path=e.get("file", ""), module=e.get("module", ""))
+        if e.get("counted_as_done"):
+            specified_headline_m.add(
+                e["name"], file_path=e.get("file", ""), module=e.get("module", "")
+            )
+
+    axiom_discharged_m = _ScopedMatcher()
+    for e in axiom_disc.get("findings", []):
+        if isinstance(e, dict) and e.get("theorem"):
+            axiom_discharged_m.add(
+                e["theorem"], file_path=e.get("file", ""), module=e.get("module", "")
+            )
     # Conclusion-defeq-to-axiom findings (s797, Bundle B of the 2026-08-06
     # audit execution): HIGH-severity obtain-rebuild / axiom-chain /
     # transitive shapes are axiom discharge that dodges the first-token
@@ -326,20 +414,23 @@ def build_classifier():
     # axiom"). Medium (axiom_branch) findings are report-only pending
     # their own decision.
     concl_defeq = load_json(CONCLUSION_DEFEQ_REPORT, {"findings": []})
-    axiom_discharged |= {
-        e["theorem"] for e in concl_defeq.get("findings", [])
-        if e.get("severity") == "high"
-    }
+    for e in concl_defeq.get("findings", []):
+        if isinstance(e, dict) and e.get("severity") == "high" and e.get("theorem"):
+            axiom_discharged_m.add(
+                e["theorem"], file_path=e.get("file", ""), module=e.get("module", "")
+            )
 
     # Contradictory-axiom carriers (prop-2026-08-05-002, approved 2026-08-06,
     # option (b)): the names listed in PhysProof.lean's
     # `assert_axiom_cooccurrence_confined` guard are proved from a jointly-
     # inconsistent axiom pair — sorry-free, non-conditional, non-discharged,
-    # and warrant-empty. Classified vacuous with their own source tag. The
-    # guard is two-sided, so when the pair is repaired the list MUST empty
-    # (the build fails otherwise) and this bucket empties with it — the
-    # approved option-(a) transition happens mechanically.
-    contradictory = set()
+    # and warrant-empty. Classified vacuous with their own source tag.
+    contradictory_m = _ScopedMatcher()
+    try:
+        census_for_contra = load_json(AXIOM_CENSUS_PATH, {})
+    except (OSError, ValueError):
+        census_for_contra = {}
+    census_impure = census_for_contra.get("impure") if isinstance(census_for_contra, dict) else None
     try:
         with open(ROOT_LEAN, encoding="utf-8") as fh:
             root_src = fh.read()
@@ -348,20 +439,42 @@ def build_classifier():
             r"((?:\s*[\w.]+)+)", root_src)
         if m:
             for full in m.group(2).split():
-                contradictory.add(full.split(".")[-1])
+                parts = full.split(".")
+                short = parts[-1]
+                file_cand = ""
+                for k in range(len(parts) - 1, 0, -1):
+                    cand = _file_of_module(".".join(parts[:k]))
+                    if cand and os.path.exists(os.path.join(PROJECT_DIR, cand)):
+                        file_cand = cand
+                        break
+                if not file_cand and isinstance(census_impure, dict):
+                    if full in census_impure and isinstance(census_impure[full], dict):
+                        file_cand = _file_of_module(census_impure[full].get("module"))
+                    else:
+                        mods = {
+                            rec.get("module")
+                            for d, rec in census_impure.items()
+                            if isinstance(rec, dict)
+                            and d.split(".")[-1] == short
+                            and rec.get("module")
+                        }
+                        if len(mods) == 1:
+                            file_cand = _file_of_module(next(iter(mods)))
+                contradictory_m.add(short, file_path=file_cand)
     except OSError:
         pass
+
     # Vacuous has TWO sources and they mean different things (s747 fix): a
     # high-severity exfalso finding, OR a `vacuous` flag carried on the
-    # .sorry-db entry itself (detect-vacuous.py's True-conclusion pattern, or a
-    # hand-tagged tautology such as `gluonRep_dim`, a disclosed definitional
-    # `rfl`). Both belong in the bucket; reporting the whole bucket as
-    # "exfalso" mislabels the tagged ones, which is how the count came to be
-    # read as an exfalso finding it never was.
-    vacuous = {e["name"] for e in exfalso.get("findings", []) if e.get("severity") == "high"}
+    # .sorry-db entry itself.
+    vacuous_m = _ScopedMatcher()
+    for e in exfalso.get("findings", []):
+        if isinstance(e, dict) and e.get("severity") == "high" and e.get("name"):
+            vacuous_m.add(e["name"], file_path=e.get("file", ""), module=e.get("module", ""))
 
     vacuous_by_source = {"exfalso": set(), "tagged": set(),
                          "contradictory_axioms": set()}
+    vacuous_source_by_identity = {}
 
     def classify(entry):
         name = entry.get("decl_name") or entry.get("name", "")
@@ -377,51 +490,56 @@ def build_classifier():
         prov = entry.get("provenance")
         if prov is not None and prov not in ("present", "unverifiable"):
             return "stale"
-        if name in contradictory:
-            vacuous_by_source["contradictory_axioms"].add(name)
+        entry_file = entry.get("file") or ""
+        norm_entry_file = _norm_rel_file(entry_file)
+        base = name.split()[-1] if name else name  # strip 'theorem '/'def ' prefix
+        if contradictory_m.matches(base, entry_file):
+            vacuous_by_source["contradictory_axioms"].add(
+                f"{norm_entry_file}:{name}" if norm_entry_file else name
+            )
+            vacuous_source_by_identity[(norm_entry_file, name)] = "contradictory_axioms"
             return "vacuous"
-        if name in vacuous:
-            vacuous_by_source["exfalso"].add(name)
+        if vacuous_m.matches(base, entry_file):
+            vacuous_by_source["exfalso"].add(
+                f"{norm_entry_file}:{name}" if norm_entry_file else name
+            )
+            vacuous_source_by_identity[(norm_entry_file, name)] = "exfalso"
             return "vacuous"
         # Existing `vacuous` tag from detect-vacuous.py or a hand-tagged
         # disclosed tautology.
         if entry.get("vacuous"):
-            vacuous_by_source["tagged"].add(name)
+            vacuous_by_source["tagged"].add(
+                f"{norm_entry_file}:{name}" if norm_entry_file else name
+            )
+            vacuous_source_by_identity[(norm_entry_file, name)] = "tagged"
             return "vacuous"
-        if name in specified:
+        if specified_m.matches(base, entry_file):
             return "specified"
-        if name in axiom_discharged:
+        if axiom_discharged_m.matches(base, entry_file):
             return "axiom_discharged"
         # s888 (D3, prop-2026-08-26-001): the two buckets that refine what
-        # would otherwise be `genuine`. Checked AFTER the form buckets so the
-        # landing moves exactly the measured headline-genuine members (a
-        # carrier that is already specified/axiom_discharged keeps its form
-        # verdict — the form bucket already excludes it from honest "proved").
-        # warrant_empty outranks inhabitation_only: a kernel refutation is
-        # stronger evidence than a weak witness.
-        base = name.split()[-1] if name else name  # strip 'theorem '/'def ' prefix
-        # sorry_transitive outranks both: warrant-empty and inhabitation-only
-        # describe a COMPLETE proof whose warrant or witness is bad, whereas
-        # `sorryAx` in the closure means the proof is not finished at all.
-        # Checked first so a declaration that is both is reported by the
-        # stronger defect (2026-09-07).
-        if (_module_of_file(entry.get("file")), base) in sorry_transitive:
+        # would otherwise be `genuine`.
+        if (_module_of_file(norm_entry_file or entry_file), base) in sorry_transitive:
             return "sorry_transitive"
-        if base in warrant_empty:
+        if warrant_empty_m.matches(base, entry_file):
             return "warrant_empty"
-        if base in inhabitation_only:
+        if inhabitation_only_m.matches(base, entry_file):
             return "inhabitation_only"
         return "genuine"
 
     return classify, {
-        "specified_set": specified,
-        "specified_headline_set": specified_headline,
-        "axiom_discharged_set": axiom_discharged,
-        "vacuous_set": vacuous,
+        "specified_set": set(specified_m.all_names),
+        "specified_headline_set": set(specified_headline_m.all_names),
+        "axiom_discharged_set": set(axiom_discharged_m.all_names),
+        "vacuous_set": set(vacuous_m.all_names),
         "vacuous_by_source": vacuous_by_source,
-        "warrant_empty_set": warrant_empty,
-        "inhabitation_only_set": inhabitation_only,
+        "vacuous_source_by_identity": vacuous_source_by_identity,
+        "warrant_empty_set": set(warrant_empty_m.all_names),
+        "inhabitation_only_set": set(inhabitation_only_m.all_names),
         "sorry_transitive_set": sorry_transitive,
+        "specified_headline_matcher": specified_headline_m,
+        "axiom_discharged_matcher": axiom_discharged_m,
+        "vacuous_matcher": vacuous_m,
     }
 
 
@@ -434,7 +552,7 @@ def main():
                     help="emit briefing-style markdown block")
     args = ap.parse_args()
 
-    detector_failures = ensure_fresh_reports()
+    detector_failures = [] if args.no_write else ensure_fresh_reports()
     # Fail loud when a detector crashed AND its report file is absent —
     # load_json's empty default would classify every done theorem as
     # 'genuine', silently inflating the honest count.
@@ -499,13 +617,42 @@ def main():
     # Silent findings: theorems that are axiom-discharged / conditional-form / vacuous
     # but are NOT in .sorry-db at all. These don't count toward the "done" count,
     # but they DO appear in headline theorem counts elsewhere.
-    sorry_db_names = {e.get("decl_name") or e.get("name", "") for e in db.get("sorrys", [])}
+    sorry_db_names = set()
+    sorry_db_pairs = set()
+    sorry_db_bare_only = set()
+    for e in db.get("sorrys", []):
+        raw_n = e.get("decl_name") or e.get("name", "")
+        short_n = raw_n.split()[-1] if raw_n else ""
+        if not short_n:
+            continue
+        sorry_db_names.add(short_n)
+        sorry_db_names.add(raw_n)
+        nf = _norm_rel_file(e.get("file") or "")
+        if nf:
+            sorry_db_pairs.add((nf, short_n))
+        else:
+            sorry_db_bare_only.add(short_n)
+
+    def _collect_silent(matcher_key, fallback_key):
+        matcher = sets.get(matcher_key)
+        if matcher is None:
+            return [n for n in sets.get(fallback_key, ()) if n not in sorry_db_names]
+        out = []
+        for f, n in sorted(matcher.pairs):
+            if (f, n) in sorry_db_pairs or n in sorry_db_bare_only:
+                continue
+            out.append(f"{f}:{n}" if n in sorry_db_names else n)
+        for n in sorted(matcher.bare):
+            if n not in sorry_db_names:
+                out.append(n)
+        return out
+
     # Silent = headline-inflating but not tracked. Helper lemmas flagged by the
     # detector but never counted toward the .sorry-db `done` total are not
     # fraud and don't belong in the silent set.
-    silent_specified = [n for n in sets["specified_headline_set"] if n not in sorry_db_names]
-    silent_axiom_disc = [n for n in sets["axiom_discharged_set"] if n not in sorry_db_names]
-    silent_vacuous = [n for n in sets["vacuous_set"] if n not in sorry_db_names]
+    silent_specified = _collect_silent("specified_headline_matcher", "specified_headline_set")
+    silent_axiom_disc = _collect_silent("axiom_discharged_matcher", "axiom_discharged_set")
+    silent_vacuous = _collect_silent("vacuous_matcher", "vacuous_set")
 
     # s751 — per-entry vacuous detail, so consumers can distinguish a DISCLOSED
     # tautology from an undisclosed one. The bucket has always had two very
@@ -589,15 +736,20 @@ def main():
     # where this classifier reads them from in the first place. Changes no
     # count and no classification; only what the detail field admits.
     _contradictory_names = set(_by_src.get("contradictory_axioms", ()))
+    _source_by_identity = sets.get("vacuous_source_by_identity") or {}
     vacuous_detail = []
     for entry in db.get("sorrys", []):
         if entry.get("proof_kind") != "vacuous":
             continue
         vname = entry.get("decl_name") or entry.get("name", "?")
+        vfile = _norm_rel_file(entry.get("file") or "")
         vtags = set(entry.get("tags") or [])
-        if vname in _exfalso_names:
+        ident_source = _source_by_identity.get((vfile, vname))
+        if ident_source:
+            source = ident_source
+        elif vname in _exfalso_names or f"{vfile}:{vname}" in _exfalso_names:
             source = "exfalso"
-        elif vname in _contradictory_names:
+        elif vname in _contradictory_names or f"{vfile}:{vname}" in _contradictory_names:
             source = "contradictory_axioms"
         else:
             source = "tagged"
@@ -786,10 +938,9 @@ def main():
         db["stats"]["done_proof_form_raw"] = proof_form_headline
         db["stats"]["done_evidence_status"] = summary["evidence_status"]
 
-    from _atomic_json import write_json
-    write_json(SUMMARY_PATH, summary, indent=2)
-
     if not args.no_write:
+        from _atomic_json import write_json
+        write_json(SUMMARY_PATH, summary, indent=2)
         write_json(SORRY_DB, db, indent=2)
 
     total = summary["total_declarations"]

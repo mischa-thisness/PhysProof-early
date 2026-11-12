@@ -733,6 +733,145 @@ class Ownership(unittest.TestCase):
             self.a.operation("submit", "one", row["token"], evidence=[receipt])
         self.assertTrue((self.a.directory / "registry.json").read_bytes() == before)
 
+    def test_cli_status_slimming_flags_and_released_history_omission(self):
+        closed = self.claim(task="closed-one", path="proof/Closed.lean")
+        self.a.operation("release", "closed-one", closed["token"])
+        active = self.claim(task="active-one", path="proof/Active.lean")
+        self.assertTrue(active["token"])
+
+        def by_task(payload):
+            return {row["task"]: row for row in payload["tasks"]}
+
+        # Python API preserves full history on released tasks.
+        py_map = by_task(self.a.status())
+        self.assertIn("history", py_map["closed-one"])
+        self.assertIn("history", py_map["active-one"])
+
+        # Default CLI status omits history on released tasks while keeping all task keys.
+        default_map = by_task(json.loads(self.cli("status").stdout))
+        self.assertEqual(set(default_map), {"closed-one", "active-one"})
+        self.assertNotIn("history", default_map["closed-one"])
+        self.assertIn("history", default_map["active-one"])
+
+        # --full restores history on closed tasks.
+        full_map = by_task(json.loads(self.cli("status", "--full").stdout))
+        self.assertIn("history", full_map["closed-one"])
+
+        # --active filters out closed (released/integrated) tasks.
+        active_map = by_task(json.loads(self.cli("status", "--active").stdout))
+        self.assertEqual(set(active_map), {"active-one"})
+
+        # --task selects a single task (with full history unless --compact).
+        single_map = by_task(json.loads(self.cli("status", "--task", "closed-one").stdout))
+        self.assertEqual(set(single_map), {"closed-one"})
+        self.assertIn("history", single_map["closed-one"])
+
+        # --compact stays under 5 KB and includes summary counts without history.
+        compact_raw = self.cli("status", "--compact").stdout
+        self.assertLess(len(compact_raw.encode("utf-8")), 5000)
+        compact_out = json.loads(compact_raw)
+        self.assertEqual(compact_out["summary"]["released"], 1)
+        self.assertEqual(compact_out["summary"]["active"], 1)
+        compact_map = by_task(compact_out)
+        self.assertEqual(set(compact_map), {"active-one"})
+        self.assertNotIn("history", compact_map["active-one"])
+
+    def test_cli_claim_refuses_seat_owner_on_primary_main_checkout(self):
+        head = self.run_git("rev-parse", "HEAD")
+        refused = self.cli(
+            "claim", "--task", "gemini-main-test-2026-11-11",
+            "--owner", "Gemini 4 Argon (Antigravity worker)",
+            "--base", head, "--scope", "proof/MainRefused.lean",
+        )
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("main", json.loads(refused.stdout)["error"])
+
+        allowed_env = dict(self.env, PHYSPROOF_ALLOW_MAIN_CLAIM="1")
+        allowed = self.cli(
+            "claim", "--task", "gemini-main-override-2026-11-11",
+            "--owner", "Gemini 4 Argon (Antigravity worker)",
+            "--base", head, "--scope", "proof/MainOverride.lean",
+            env=allowed_env,
+        )
+        self.assertEqual(allowed.returncode, 0, allowed.stdout + allowed.stderr)
+
+    def test_archive_rotates_old_released_tasks_secret_free_and_blocks_id_reuse(self):
+        from datetime import datetime, timedelta, timezone
+
+        old_row = self.claim(task="old-closed", path="proof/OldClosed.lean")
+        old_token = old_row["token"]
+        self.a.operation("release", "old-closed", old_token)
+
+        recent_row = self.claim(task="recent-closed", path="proof/RecentClosed.lean")
+        self.a.operation("release", "recent-closed", recent_row["token"])
+
+        live_row = self.a.claim("live-active", "Codex", ["proof/LiveActive.lean"], dependencies=["old-closed"])
+        self.assertTrue(live_row["token"])
+
+        # Backdate `old-closed` released_at to 10 days ago inside the sandbox registry.
+        reg_path = self.a.directory / "registry.json"
+        db = json.loads(reg_path.read_text())
+        ten_days_ago = (datetime.now(timezone.utc) - timedelta(days=10)).isoformat()
+        db["tasks"]["old-closed"]["released_at"] = ten_days_ago
+        reg_path.write_text(json.dumps(db, indent=2) + "\n")
+
+        # 1) --dry-run reports 1 eligible task and writes nothing.
+        dry = json.loads(self.cli("archive", "--older-than-days", "7", "--dry-run").stdout)
+        self.assertEqual(dry["mode"], "dry-run")
+        self.assertEqual(dry["archived_tasks"], ["old-closed"])
+        self.assertFalse((self.a.directory / "archive.jsonl").exists())
+
+        # 2) Apply archive rotation: moves `old-closed` to archive.jsonl without token.
+        applied = json.loads(self.cli("archive", "--older-than-days", "7").stdout)
+        self.assertEqual(applied["mode"], "apply")
+        self.assertEqual(applied["archived_tasks"], ["old-closed"])
+        self.assertEqual(applied["remaining_tasks"], 2)
+
+        arch_path = self.a.directory / "archive.jsonl"
+        arch_raw = arch_path.read_text(encoding="utf-8")
+        self.assertNotIn(old_token, arch_raw)
+        arch_lines = [json.loads(ln) for ln in arch_raw.splitlines() if ln.strip()]
+        self.assertEqual(len(arch_lines), 1)
+        self.assertNotIn("token", arch_lines[0])
+        self.assertEqual(arch_lines[0]["task"], "old-closed")
+
+        # 3) Default status omits archived tasks; --include-archived, --full, and --task include them!
+        default_ids = {r["task"] for r in json.loads(self.cli("status").stdout)["tasks"]}
+        self.assertEqual(default_ids, {"recent-closed", "live-active"})
+
+        inc_ids = {r["task"] for r in json.loads(self.cli("status", "--include-archived").stdout)["tasks"]}
+        self.assertEqual(inc_ids, {"old-closed", "recent-closed", "live-active"})
+
+        full_map = {r["task"]: r for r in json.loads(self.cli("status", "--full").stdout)["tasks"]}
+        self.assertEqual(set(full_map), {"old-closed", "recent-closed", "live-active"})
+        self.assertIn("history", full_map["old-closed"])
+
+        task_map = {r["task"]: r for r in json.loads(self.cli("status", "--task", "old-closed").stdout)["tasks"]}
+        self.assertEqual(set(task_map), {"old-closed"})
+        self.assertIn("history", task_map["old-closed"])
+
+        # 4) Reusing an archived task ID in `claim` or `disposition` is refused!
+        with self.assertRaisesRegex(c.CoordinationError, "Task ID already exists in archived registry"):
+            self.claim(task="old-closed", path="proof/ReuseAttempt.lean")
+
+        receipt = "META/recover-note.md"
+        (self.root / "META").mkdir(exist_ok=True)
+        (self.root / receipt).write_text("note\n")
+        integ_env = dict(self.env, PHYSPROOF_COORDINATION_ROLE="integrator", PHYSPROOF_AGENT="Integrator")
+        disp = self.cli(
+            "recover", "--task", "old-closed",
+            "--authorization", "Mischa test",
+            "--reason", "already archived",
+            "--evidence", receipt,
+            env=integ_env,
+        )
+        self.assertNotEqual(disp.returncode, 0)
+        self.assertIn("Task has already been released", json.loads(disp.stdout)["error"])
+
+        # 5) Claiming a new task depending on an archived task succeeds cleanly.
+        dep_child = self.a.claim("child-of-archived", "Codex", ["proof/Child.lean"], dependencies=["old-closed"])
+        self.assertEqual(dep_child["dependencies"], ["old-closed"])
+
 
 if __name__ == "__main__":
     unittest.main()

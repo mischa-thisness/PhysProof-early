@@ -42,6 +42,12 @@ import os
 import re
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _atomic_json import write_json  # noqa: E402
+from _lean_comments import strip_comments_and_strings  # noqa: E402
+from _lean_decl_re import DECL_PREFIX, decl_re  # noqa: E402
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEAN_DIR = os.path.join(PROJECT_DIR, "PhysProof")
@@ -53,8 +59,34 @@ TRIVIAL_PROOF_PREFIXES = (
     "by simp", "by norm_num", "by ring", "by omega", "by positivity",
 )
 
-# Identifier = word chars + Greek letters + Unicode letters already used in project
-IDENT_RE = re.compile(r"[A-Za-z_Ͱ-Ͽἀ-῿][\wͰ-Ͽἀ-῿']*")
+# Identifier = word chars + Greek letters + subscripts/superscripts + primes
+IDENT_RE = re.compile(r"[A-Za-z_Ͱ-Ͽἀ-῿][\wͰ-Ͽἀ-῿\u2070-\u209f']*")
+
+THEOREM_DECL_RE = decl_re("theorem", "lemma")
+STOP_DECL_RE = re.compile(
+    r"^[ \t]*"
+    + DECL_PREFIX
+    + r"(?:theorem|lemma|def|abbrev|axiom|instance|class|structure|inductive|"
+    r"opaque|example|namespace|section|end\b|assert_no_sorry|assert_not_vacuous|"
+    r"#check|#eval|#print|#guard|/-!)\b"
+)
+
+
+def _find_top_level_assign(text: str) -> int:
+    """Return index of first top-level `:=` outside `()`, `{}`, `[]`, `⟨⟩`, or -1."""
+    depth = 0
+    i = 0
+    n = len(text)
+    while i < n:
+        c = text[i]
+        if c in "({[\u27e8":
+            depth += 1
+        elif c in ")}]\u27e9":
+            depth = max(0, depth - 1)
+        elif depth == 0 and c == ":" and i + 1 < n and text[i + 1] == "=":
+            return i
+        i += 1
+    return -1
 
 
 def find_lean_files(root):
@@ -99,10 +131,9 @@ def extract_theorems(filepath):
     except (OSError, UnicodeDecodeError):
         return
 
-    clean = strip_block_comments(content)
-    clean = re.sub(r"--.*$", "", clean, flags=re.MULTILINE)
+    clean = strip_comments_and_strings(content)
     lines = clean.split("\n")
-    # strip_block_comments preserves line numbering, so the raw source indexes
+    # strip_comments_and_strings preserves line numbering, so the raw source indexes
     # identically. Authors record a deliberate unused hypothesis in prose — in
     # the docstring or an in-body NOTE — and analysis runs on the comment-free
     # text, so that prose was invisible and every documented case was reported
@@ -112,43 +143,42 @@ def extract_theorems(filepath):
     i = 0
     while i < len(lines):
         line = lines[i]
-        m = re.match(r"^\s*(theorem|lemma)\s+(\S+)", line)
+        m = THEOREM_DECL_RE.match(line)
         if not m:
             i += 1
             continue
-        name = m.group(2)
+        name = m.group("name")
         thm_line = i + 1
 
-        # Collect signature through first `:=`
+        # Collect signature through first top-level `:=` (ignoring default binder `:=`)
         sig_parts = [line]
         j = i + 1
-        combined = line
-        while ":=" not in combined and j < len(lines) and j < i + 200:
+        assign_idx = _find_top_level_assign(line)
+        while assign_idx < 0 and j < len(lines) and j < i + 250:
+            if STOP_DECL_RE.match(lines[j]) or raw_lines[j].strip().startswith("/-!"):
+                break
             sig_parts.append(lines[j])
-            combined = "\n".join(sig_parts)
+            assign_idx = _find_top_level_assign("\n".join(sig_parts))
             j += 1
-        if ":=" not in combined:
+        if assign_idx < 0:
             i = j
             continue
 
-        sig_text, _, body_start = combined.partition(":=")
+        combined = "\n".join(sig_parts)
+        sig_text = combined[:assign_idx]
+        body_start = combined[assign_idx + 2:]
 
-        # Collect proof body until a blank line + next top-level decl,
-        # or end of file.
+        # Collect proof body until next declaration (including `private`,
+        # `protected`, `noncomputable`, and `@[...]` declarations!) or EOF.
         body_parts = [body_start]
         k = j
         while k < len(lines) and k < j + 500:
             cur = lines[k]
-            stripped = cur.strip()
-            if re.match(r"^(theorem|lemma|def|noncomputable|instance|class|structure|namespace|end\s|assert_no_sorry|#check|#eval|#print)\b", stripped):
+            if STOP_DECL_RE.match(cur) or raw_lines[k].strip().startswith("/-!"):
                 break
             # `open X in` is a legal construct INSIDE a proof body and is
-            # indented; only a column-0 `open` starts a new top-level scope.
-            # Matching the indented form truncated the proof body of 61
-            # theorems library-wide, after which every hypothesis looked
-            # unused and the confidence flag was computed from the empty
-            # remainder. Test on the raw line so indentation survives.
-            if re.match(r"^open\s", cur):
+            # indented; only a column-0 `open` without `in` starts a new scope.
+            if re.match(r"^open\s(?![^\n]*\bin\b)", cur):
                 break
             body_parts.append(cur)
             k += 1
@@ -213,11 +243,27 @@ def extract_explicit_hypotheses(signature, thm_name):
 
 
 def _parse_binder_names(inner):
-    """Parse `name1 name2 : Type` → ['name1', 'name2']."""
+    """Parse `name1 name2 : Type` → ['name1', 'name2'] (skipping `(x := val)` without type)."""
     inner = inner.strip()
-    if ":" not in inner:
+    # Find first top-level `:` (not `:=` or `::`)
+    depth = 0
+    colon_idx = -1
+    i = 0
+    while i < len(inner):
+        ch = inner[i]
+        if ch in "({[\u27e8":
+            depth += 1
+        elif ch in ")}]\u27e9":
+            depth = max(0, depth - 1)
+        elif ch == ":" and depth == 0:
+            if i + 1 < len(inner) and inner[i + 1] in ":=":
+                return []
+            colon_idx = i
+            break
+        i += 1
+    if colon_idx < 0:
         return []
-    name_part, _, _rest = inner.partition(":")
+    name_part = inner[:colon_idx]
     names = []
     for tok in name_part.split():
         tok = tok.strip()
@@ -394,15 +440,56 @@ def scan_all(scan_root=None):
     return findings
 
 
+def run_self_test() -> int:
+    """Run isolated regression self-tests in a temporary directory."""
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as td:
+        sample = os.path.join(td, "Sample.lean")
+        with open(sample, "w", encoding="utf-8") as fh:
+            fh.write(
+                """
+axiom closed_goal : 1 = 1
+
+-- Public theorem ignores `h_unused`; immediately followed by `private theorem`
+-- that DOES use a binder named `h_unused`! Old scanner concatenated the private
+-- theorem onto `pub_thm`'s body and missed `pub_thm` completely.
+theorem pub_thm (h_unused : 2 = 2) : 1 = 1 := by
+  exact closed_goal
+
+private theorem priv_helper (h_unused : 2 = 2) : 2 = 2 := by
+  exact h_unused
+
+@[simp] private lemma attr_priv_unused (h_cosmetic : 3 = 3) : 1 = 1 := by
+  exact closed_goal
+"""
+            )
+        res = scan_all(scan_root=td)
+        by_name = {r["name"]: r["unused"] for r in res}
+        assert by_name.get("pub_thm") == ["h_unused"], f"missed pub_thm: {by_name}"
+        assert "priv_helper" not in by_name, f"false positive on priv_helper: {by_name}"
+        assert by_name.get("attr_priv_unused") == ["h_cosmetic"], (
+            f"missed @[simp] private lemma: {by_name}"
+        )
+
+    print("detect-unused-hypothesis.py --self-test: OK")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--self-test", action="store_true",
+                    help="Run built-in regression self-tests and exit")
     ap.add_argument("--root", type=str, default=None,
                     help="Override Lean source root (skips writing the "
                          "production report file; use for adversarial "
                          "self-test against tests/honesty-fraud-corpus/)")
     args = ap.parse_args()
+
+    if args.self_test:
+        return run_self_test()
 
     skip_report_write = args.root is not None
     findings = scan_all(scan_root=args.root)
@@ -430,8 +517,7 @@ def main():
         },
     }
     if not skip_report_write:
-        with open(REPORT_PATH, "w") as fh:
-            json.dump(report, fh, indent=2)
+        write_json(REPORT_PATH, report, indent=2)
 
     if args.json:
         print(json.dumps(report, indent=2))
@@ -461,4 +547,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main() or 0)
