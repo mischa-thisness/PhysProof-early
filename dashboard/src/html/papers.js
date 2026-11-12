@@ -1,40 +1,31 @@
 import { PAPER_GUIDES, PAPER_TOPICS, READING_PATHS } from '../lib/reading-guide.js';
+import { SITE_PAGES } from '../lib/site-registry.js';
+
+const REGISTRY_PAPERS = SITE_PAGES
+  .filter(p => p.section === 'paper')
+  .map(p => ({ href: p.href, label: p.label, date: p.date || '', tip: p.thesis || '' }));
+const REGISTRY_PILLARS = SITE_PAGES
+  .filter(p => p.section === 'pillar')
+  .map(p => ({ href: p.href, label: p.label, date: p.date || '', tip: p.thesis || '' }));
 
 export const PAPERS_JS = 'var PAPER_GUIDES=' + JSON.stringify(PAPER_GUIDES) + ';\n'
   + 'var PAPER_TOPICS=' + JSON.stringify(PAPER_TOPICS) + ';\n'
-  + 'var READING_PATHS=' + JSON.stringify(READING_PATHS) + ';\n' + String.raw`
-function _ensureTheoPhysEvalPaper() {
-  if (typeof PP_PAPERS !== 'undefined' && Array.isArray(PP_PAPERS) && !PP_PAPERS.some(function(p) { return p.href === '/theophyseval-gemini-4-argon'; })) {
-    PP_PAPERS.push({
-      href: '/theophyseval-gemini-4-argon',
-      label: 'TheoPhysEval, Compiled (Gemini 4 Argon)',
-      date: 'October 2026 \u00b7 V1.0',
-      tip: 'Chandra et al. (2026) TheoPhysEval audited across 60 primary sources, evaluated locally by Gemini 4 Argon at 396/400 points (99.00%, 49/50 full solves), and compiled into twenty Lean 4 claims with zero sorrys'
-    });
+  + 'var READING_PATHS=' + JSON.stringify(READING_PATHS) + ';\n'
+  + 'var REGISTRY_PAPERS=' + JSON.stringify(REGISTRY_PAPERS) + ';\n'
+  + 'var REGISTRY_PILLARS=' + JSON.stringify(REGISTRY_PILLARS) + ';\n' + String.raw`
+function _syncRegistryPapers() {
+  if (typeof PP_PAPERS !== 'undefined' && Array.isArray(PP_PAPERS)) {
+    PP_PAPERS.length = 0;
+    REGISTRY_PAPERS.forEach(function(p) { PP_PAPERS.push(p); });
+  }
+  if (typeof PP_PILLARS !== 'undefined' && Array.isArray(PP_PILLARS)) {
+    PP_PILLARS.length = 0;
+    REGISTRY_PILLARS.forEach(function(p) { PP_PILLARS.push(p); });
   }
 }
-if (typeof Promise !== 'undefined') Promise.resolve().then(_ensureTheoPhysEvalPaper);
-function _ensureTheoPhysEvalGPT6Paper() {
-  if (typeof PP_PAPERS !== 'undefined' && Array.isArray(PP_PAPERS) && !PP_PAPERS.some(function(p) { return p.href === '/theophyseval-gpt6'; })) {
-    PP_PAPERS.push({"href": "/theophyseval-gpt6", "label": "TheoPhysEval: a local audit (GPT-6-Astra)", "date": "October 2026 \u00b7 Local audit", "tip": "Eight audit-assisted local calculations, a source audit, and Lean certificates distinguish numerical evidence from formal guarantees."});
-  }
-}
-if (typeof Promise !== 'undefined') Promise.resolve().then(_ensureTheoPhysEvalGPT6Paper);
-function _ensureClusterAreaLawPaper() {
-  if (typeof PP_PAPERS !== 'undefined' && Array.isArray(PP_PAPERS) && !PP_PAPERS.some(function(p) { return p.href === '/cluster-area-law'; })) {
-    PP_PAPERS.push({
-      href: '/cluster-area-law',
-      label: 'The Four-Key Vault on the 3\u00d73 Lattice',
-      date: 'November 2026 \u00b7 V1.0',
-      tip: 'Six sessions on the 3\u00d73 lattice (s1054\u2013s1059, +11,216 net Lean lines, 283 new pure-kernel-guarded declarations, 108 inline examples): the two minimal 3-site recovery keys (FGH, FGK) for the 9-qubit cluster code, 2\u00d72 supported-operator code compression, zero regional entropy for unique ground states of computational-basis diagonal operators (no spectral gap used), and the Boolean perturbation calculus of lattice entanglement'
-    });
-  }
-}
-if (typeof Promise !== 'undefined') Promise.resolve().then(_ensureClusterAreaLawPaper);
+if (typeof Promise !== 'undefined') Promise.resolve().then(_syncRegistryPapers);
 function renderPapersView() {
-  _ensureTheoPhysEvalPaper();
-  _ensureTheoPhysEvalGPT6Paper();
-  _ensureClusterAreaLawPaper();
+  _syncRegistryPapers();
   function card(p, kind) {
     var guide = PAPER_GUIDES[p.href];
     return '<a href="' + p.href + '" class="pp-paper-card"' + (guide ? ' data-paper="' + p.href + '"' : '') + '>'

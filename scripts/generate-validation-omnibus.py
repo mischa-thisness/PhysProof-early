@@ -426,9 +426,6 @@ def render_lean(scanned: dict, cov: dict) -> str:
     lines.append("set_option autoImplicit false")
     lines.append("set_option relaxedAutoImplicit false")
     lines.append("set_option linter.style.longLine false")
-    lines.append("-- Trust-free (docs/AXIOM-LEDGER.md §3): deep `And` nesting and long list")
-    lines.append("-- literals need elaborator depth, not axioms.")
-    lines.append("set_option maxRecDepth 32768")
     lines.append("")
     lines.append("/-!")
     lines.append("# PhysProof.Validation.Omnibus — GENERATED, do not edit by hand")
@@ -522,6 +519,27 @@ def render_lean(scanned: dict, cov: dict) -> str:
     lines.append(f"theorem bandRegistry_length : bandRegistry.length = {len(bands)} := by")
     lines.append("  simp only [bandRegistry, List.length_cons, List.length_nil]")
     lines.append("")
+    STEP = 16
+    step_chunks = [preds[i:i + STEP] for i in range(0, len(preds), STEP)]
+    if len(step_chunks) > 1:
+        for si, schunk in enumerate(step_chunks):
+            is_last = (si == len(step_chunks) - 1)
+            if not is_last:
+                lines.append(f"private theorem validation_omnibus_step{si} {{R : Prop}} (hR : R) :")
+                for p in schunk:
+                    lines.append(f"    TestablePrediction.isConsistent (alpha := {p['alpha']}) ∧")
+                lines.append("    R :=")
+                lines.append("  ⟨" + ", ".join([p["theorem"] for p in schunk] + ["hR"]) + "⟩")
+            else:
+                lines.append(f"private theorem validation_omnibus_step{si} :")
+                for i, p in enumerate(schunk):
+                    sep = " ∧" if i < len(schunk) - 1 else " :="
+                    lines.append(f"    TestablePrediction.isConsistent (alpha := {p['alpha']}){sep}")
+                if len(schunk) == 1:
+                    lines.append("  " + schunk[0]["theorem"])
+                else:
+                    lines.append("  ⟨" + ", ".join(p["theorem"] for p in schunk) + "⟩")
+            lines.append("")
     lines.append("/-- **THE OMNIBUS (explicit form).** The conjunction of every registered")
     lines.append("    consistency statement, written out so the type itself names each claim; the")
     lines.append("    proof is the tuple of the registered theorems. Aggregation, not derivation:")
@@ -530,7 +548,12 @@ def render_lean(scanned: dict, cov: dict) -> str:
     for i, p in enumerate(preds):
         sep = " ∧" if i < len(preds) - 1 else " :="
         lines.append(f"    TestablePrediction.isConsistent (alpha := {p['alpha']}){sep}")
-    lines.append("  ⟨" + ", ".join(p["theorem"] for p in preds) + "⟩")
+    if len(step_chunks) > 1:
+        for si in range(len(step_chunks)):
+            suffix = " <|" if si < len(step_chunks) - 1 else ""
+            lines.append(f"  validation_omnibus_step{si}{suffix}")
+    else:
+        lines.append("  ⟨" + ", ".join(p["theorem"] for p in preds) + "⟩")
     lines.append("")
     lines.append("/-- **THE OMNIBUS (registry form).** Every registered prediction is consistent. -/")
     lines.append("theorem validation_omnibus :")

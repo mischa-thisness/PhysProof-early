@@ -548,6 +548,7 @@ const BODY = String.raw`
   <header id="atlas-bar" role="banner">
     <a class="a-back" href="/" title="Back to the PhysProof dashboard">&larr; PhysProof</a>
     <div class="a-identity"><h1 class="a-title">Proof Atlas</h1><p class="a-subtitle">A map of what follows from what.</p></div>
+    <nav class="pp-scale-switcher a-desktop-only" aria-label="Observatory scale"><a href="/">Architecture</a><a href="/atlas" class="is-active" aria-current="page">2D Atlas</a><a href="/argon">3D Cosmos</a><a href="/results">Results</a><a href="/labs">Labs</a></nav>
     <div id="atlas-search-wrap">
       <input id="atlas-search" type="search" role="combobox" aria-autocomplete="list" placeholder="Find a region, file or statement…  /" autocomplete="off" spellcheck="false" aria-label="Search regions, declarations and modules" aria-expanded="false" aria-controls="atlas-search-results">
       <div id="atlas-search-results" role="listbox" hidden></div>

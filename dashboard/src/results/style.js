@@ -39,6 +39,15 @@ export const RESULTS_CSS = String.raw`
 .result-card-foot>a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;font-size:14px}
 .result-card-foot>span{color:var(--text2)}
 .result-preview{display:flex;align-items:center;gap:22px;margin:10px 0 12px;font-size:15px;color:var(--text2)}
+.result-glyph{width:76px;height:76px;margin:0 0 16px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--cyan);display:flex;align-items:center;justify-content:center}
+.result-glyph svg,.result-detail-glyph svg{width:100%;height:100%;display:block}
+.result-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.result-detail-glyph{width:92px;height:92px;padding:10px;border:1px solid var(--border2);border-radius:10px;background:var(--bg1);color:var(--cyan);flex-shrink:0}
+.result-scale-bar{display:inline-flex;align-items:center;gap:4px;padding:3px 4px;margin:0 0 22px;border:1px solid var(--border);border-radius:999px;background:var(--bg1);font:600 12px/1.2 var(--font-ui);flex-wrap:wrap}
+.result-scale-bar a{color:var(--text2);text-decoration:none;padding:5px 10px;border-radius:999px;min-height:32px;display:inline-flex;align-items:center}
+.result-scale-bar a:hover{color:var(--heading-color);background:var(--bg2)}
+.result-scale-bar a.is-active{color:var(--cyan);background:var(--bg2);font-weight:700}
+.pp-sat-mast ~ main .result-scale-bar{display:none}
 .result-mini-grid{display:grid;grid-template-columns:repeat(3,15px);gap:7px;transform:rotate(-8deg);padding:6px}
 .result-mini-grid span{width:15px;height:15px;border:1px solid var(--border3);border-radius:3px}
 .result-mini-grid .active{background:var(--cyan);border-color:var(--cyan)}
