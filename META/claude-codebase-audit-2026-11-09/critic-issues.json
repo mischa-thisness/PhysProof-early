@@ -1,0 +1,590 @@
+{
+ "reader": {
+  "key": "reader",
+  "checked": 22,
+  "verdict": "The findings I spot-checked hold (A1, A3, A6, A7, A9, A10, A11 in source or live; the B2 probe re-ran clean on three axioms), but the report is not ready to act on: one sentence about the README outline is wrong, the method arithmetic does not add up, the menu bundles decisions and under-labels levels, about half of what was asked for (bug fixes, most legibility items) has no menu number, and 'false today' is applied more broadly than the evidence supports. Full list also written to /home/mischa/projects/PhysProof-scratch/claude-codebase-audit-2026-11-09/critic/reader.json.",
+  "issues": [
+   {
+    "where": "F, README bullet (lines 217-219), and menu item 1",
+    "severity": "wrong",
+    "problem": "The report says the proposed README outline keeps every AUTO-STATE marker. The outline itself says it drops five markers from the README and needs three new ones. It also cuts the README from 553 lines to about 150 and moves the Bootstrap and Triangle sections, the diagram, the results list and all session history into other files. '39-line outline' reads as a small change; it is the largest edit in item 1.",
+    "evidence": "Report: \"The auditor's 39-line replacement outline is `proposed-readme-outline.md`. It keeps every AUTO-STATE marker\". Outline: \"Target about 150 lines (today 553 lines, 7,301 words)\" and \"Dropped from the README only: axioms:trust-avg (a per-node average, not an axiom average), axioms:coverage-pct, dashboard-nodes, heartbeats, briefing-sections\" and \"New: open-list, pillars, tree\".",
+    "suggested_text": "The auditor's outline is `proposed-readme-outline.md`. It cuts the README from 553 lines to about 150. Sixteen of the generated-number markers stay, five leave the README (trust average, coverage percent, dashboard nodes, heartbeats, briefing sections) and three new ones would have to be added to the generator. The Bootstrap and Triangle sections, the architecture diagram, the results list and the session history move to other docs; nothing is deleted."
+   },
+   {
+    "where": "Menu item 1 (line 36)",
+    "severity": "unclear",
+    "problem": "Three decisions in one row. (a) Correct twelve sentences in place. (b) Rebuild the README on a new outline, which moves the owner's own essay sections out. (c) Change the live dashboard (link preview, Phase 5 band), which needs a deploy by the integrator. The owner may want (a) and (c) without (b). The level is also under-stated: A9 (9 open to 8 open), A12 (8 attackable to 1 ready, 7 held) and the A2 tick change public counts, which the report's own key puts at level 3; several of the underlying findings are marked L3 (lean-sorries-08, dash-worker-api-02, lean-sorries-02, dash-numbers-truth-04, dash-numbers-truth-01), while sibling findings on the same surfaces say L2, so the audit itself is not settled on this. A12 also appears again in item 5, so '1y 5n' is ambiguous.",
+    "evidence": "\"| 1 | **Correct the front door** | The twelve false public statements in section A fixed, the README rebuilt on the supplied outline, link previews and the home band telling the truth. No Lean changes. | 1 to 2 sessions | 1 and 2 |\"",
+    "suggested_text": "1a. Correct the twelve statements in section A where they stand (README words, link preview, Phase 5 band). No Lean changes. Level 1 for README words; level 3 for A2, A9 and A12 because they change a published count or tick. Half a session, then one deploy by the integrator. 1b. Rebuild the README on the outline (553 lines to about 150; Bootstrap, Triangle, diagram and history move to other docs). Level 2. One session. Remove the '8 attackable' change from item 5 so it is decided once."
+   },
+   {
+    "where": "Section A and menu item 1",
+    "severity": "unclear",
+    "problem": "No row says what the corrected sentence would be. The owner is asked to approve twelve public corrections without seeing one of them. In a project where a wrong public correction is the worst outcome this is the first thing he will ask. findings.json has a 'fix' field for each, but the report does not point to the ids.",
+    "evidence": "Section A columns are \"What the public sees | What the source says | Where\"; item 1 says only \"fixed\".",
+    "suggested_text": "Add a fourth column 'Proposed wording' (one line each), or a short table after A with the finding id and the replacement sentence. Example for A7: 'SpectralGapHierarchy.lean: states the QCD gap and the band gap as two cases of one definition. The link between them is not derived.'"
+   },
+   {
+    "where": "A2 and A3 (lines 60-61)",
+    "severity": "unfair",
+    "problem": "Both rows use the Yang-Mills BLOCKED verdict as the truth the public text departs from. The audit's own re-checked finding dash-numbers-truth-02 says that BLOCKED verdict has a false printed reason: the one blocker is a ledger entry that was closed in October because the work was proved in-house, and the script mislabels 'closed' as 'drafted'. The report never mentions this. If someone corrects the Yang-Mills paper or the home band to 'BLOCKED' (the fix text for A2 proposes showing 'pillar: BLOCKED'), that correction would itself be wrong once the stale row is retired. 'All five pillars SHAPED' is still false (GUP, Riemann and the L5 check are BLOCKED), so the row stands, but the Yang-Mills part needs the caveat. SHAPED is also never explained.",
+    "evidence": "Report A2: \"the project's own audit prints BLOCKED for this pillar\". findings.json dash-numbers-truth-02 (status rechecked): \"The one blocker that keeps the Yang-Mills pillar BLOCKED is a ledger entry marked 'closed' (proved in-house); the audit script reports it as 'drafted ... not yet filed'\". I ran the command: \"Verdict: BLOCKED (1 blocker(s)) ... spectral_theorem_bounded_self_adjoint — drafted in ledger but not yet filed\".",
+    "suggested_text": "A3, second column: 'The command prints BLOCKED for Yang-Mills, GUP, Riemann and the release. SHAPED is a bookkeeping verdict (the pillar's exit list is met); it does not mean the mathematics is proved. Note: the single Yang-Mills blocker is a stale ledger row for work that was finished in-house in October, so the Yang-Mills verdict needs your decision before any page is changed to say BLOCKED.'"
+   },
+   {
+    "where": "Short answer, paragraph 1 (lines 11-13)",
+    "severity": "overstated",
+    "problem": "The report's own findings list generated numbers that are wrong: the link preview '9 open' is computed by code (A9), 'Ready: 8, Blocked: 0' is in CLAUDE.md's generated block (A12), the Atlas '100%' is computed (rounding), the phase chart counts 32 permanent items as open, and item 5 says the generated '567 genuine' includes theorems that should not be there and leaves out eleven that should. So 'right everywhere I looked' and the clean split 'numbers right, hand-written sentences wrong' do not hold.",
+    "evidence": "\"The generated numbers are right everywhere I looked: 96 axioms, 40 sorry tokens (8 open and 32 permanent), 650 headline closures, 365 benchmark rows.\" and \"The problems are in the hand-written sentences beside those numbers.\"",
+    "suggested_text": "The four headline counts match the source: 96 axioms, 40 sorry tokens (8 open and 32 permanent), 650 headline closures, 365 benchmark rows. Most problems are in hand-written sentences beside those numbers. A few are in generated text (the link preview, the 'Ready: 8' line, an Atlas percentage), and item 5 asks whether some entries inside the 650 are classified correctly."
+   },
+   {
+    "where": "Short answer, paragraph 2 (lines 17-19), and the heading of section A",
+    "severity": "wrong",
+    "problem": "'Each one says more than the Lean source does' contradicts the table. A11 says less (the report itself writes 'This understates your own progress'). A1 shows a `sorry` the source does not have, so the README presents the problem as more open than the file does. A9 shows one open item too many. A10 and A12 are stale labels. Seven of the twelve are overclaims (A2 to A8); the other five are stale or understate.",
+    "evidence": "\"Twelve public statements are false today, most of them in the README and on the home page, and each one says more than the Lean source does.\" against A11: \"It rests on one. This understates your own progress.\"",
+    "suggested_text": "Twelve public statements do not match the source today. Seven claim more than the Lean proves (A2 to A8). Five are out of date or understate (A1, A9, A10, A11, A12). Most are in the README's summary blocks and on the home page."
+   },
+   {
+    "where": "Section A heading and short answer (tone)",
+    "severity": "unfair",
+    "problem": "The label 'false' is applied to all twelve without the context that makes it fair. In at least eight rows the project already states the truth somewhere the report itself cites: the Lean header or docstring (A1, A4, A7, A10), the README's own prose (A6), the README table that discloses the orphan record (A9, line 192), the header pill (A3, 2/6) and the classifier (A12). The sentence that says the README body 'was carefully corrected' and only three summary blocks lag is in section F, 160 lines after the headline. A reader who stops after the short answer leaves with 'twelve false statements', not 'twelve summary lines that were not updated after the source was corrected'.",
+    "evidence": "Heading: \"A. Public statements that are false today\". Section F: \"The body was carefully corrected, but its three summary blocks (diagram, source tree, results list) repeat the withdrawn claims.\" findings-index: \"The capstone Lean files are mostly honest in place\".",
+    "suggested_text": "Heading: 'A. Public statements that no longer match the source'. Add under it: 'In most rows the project already says the correct thing in the Lean file or in the README body. What is wrong is a summary line that was not updated when the source was corrected. The last column says which.' Then add a short 'Kind' column: overclaim, out of date, or understates."
+   },
+   {
+    "where": "Short answer, paragraph 3 (lines 22-26)",
+    "severity": "unfair",
+    "problem": "'Eighty-three proposals sit at approved with no done state' reads as eighty-three approved proposals left undone. The finding says the queue cannot record completion, and several were carried out (the project's own files call prop-2026-08-08-006 'approved and executed s856'; its status is still 'approved'). The same applies to the September audit: 'no record of what landed' is true, but some of it did land, which section D itself credits ('no `implemented_by` left on the Brainfuck chain').",
+    "evidence": "\"Eighty-three proposals sit at \"approved\" with no \"done\" state.\" and \"A September audit of 2,255 findings was approved for integration and has no record of what landed.\"",
+    "suggested_text": "Eighty-three proposals are marked 'approved'. Many were carried out, but the queue has no 'done' state, so nobody can say which. The September audit of 2,255 findings was approved for integration; some of it landed, but there is no list of what did."
+   },
+   {
+    "where": "How this was checked (lines 260-266)",
+    "severity": "wrong",
+    "problem": "The numbers do not add up as written: 18 + 80 + 167 = 265, not 259. Six of the 80 are among the skeptics' 18, so '80 more' is wrong. The paragraph also hides that 17 of the 80 were only partly reproduced.",
+    "evidence": "\"stopped that pass after 18 findings (9 confirmed, 9 corrected) ... I re-opened the evidence for 80 more findings myself ... The remaining 167 findings are single-source\". findings.json status counts: 12 skeptic only, 6 skeptic and owner, 74 owner only (80 owner in all: 63 'rechecked', 17 'rechecked-partly'), 167 single-source.",
+    "suggested_text": "The weekly usage limit stopped that pass after 18 findings, all in three of the 27 areas. When the limit reset I re-opened 80 findings myself (6 of them among those 18): 63 I reproduced in full and 17 in part. That leaves 92 findings with a second look and 167 with none."
+   },
+   {
+    "where": "How this was checked (lines 264-265) and the first line of section A (line 55)",
+    "severity": "overstated",
+    "problem": "'Everything in the menu and in sections A and B is from that re-checked set' is not true. Item 4 rests on two single-source findings (dash-legibility-home-03 and -04). Item 10 rests on two single-source findings (docs-newcomer-path-03 and -06). Items 5, 7, 8 and 9 rest partly on findings marked 'partly' (for item 5 the 'vanished' label and the count of eleven were not re-read; for item 7 the import-order argument was not re-derived). In section A, 'Every row was re-opened and reproduced on 2026-11-11' does not hold for A7, which has only a skeptic verdict and no re-check note. The skeptic also corrected the reading of README line 77 (it refers to a different theorem), yet A7 still cites line 77.",
+    "evidence": "\"Everything in the menu and in sections A and B is from that re-checked set.\" and \"Every row was re-opened and reproduced on 2026-11-11.\" findings.json lean-targets-02: status 'agent-confirmed', recheck None, note \"README line 77 sits in the decidable/undecidable paragraph, so 'both ends ... that theorem' most naturally means `hierarchy_meets_undecidability`\".",
+    "suggested_text": "Sections A and B are re-checked: eleven rows of A by me on 2026-11-11 and A7 by a skeptic. In the menu, items 1, 2, 3, 6 and 11 rest on re-checked findings. Items 5, 7, 8 and 9 rest on findings I reproduced only in part; the notes say which part. Items 4 and 10 rest on one auditor's report and should be confirmed before work starts. In A7, cite lines 399 and 416 only."
+   },
+   {
+    "where": "How this was checked (lines 261-263)",
+    "severity": "unclear",
+    "problem": "Three things a reader cannot work out. (1) What 'corrected' means and what it implies: half of the skeptic-checked findings needed a correction, so the reader should expect something similar among the 167 unchecked ones; the report does not say so. (2) 'One area, repository hygiene, never ran' does not say what never ran (an auditor or a skeptic); the findings file has 27 areas and one is called lean-hygiene with nine findings. (3) 'Skeptic' and 'single-source' are defined here, at line 261, but used from line 40 on.",
+    "evidence": "\"The weekly usage limit stopped that pass after 18 findings (9 confirmed, 9 corrected), and one area, repository hygiene, never ran.\"",
+    "suggested_text": "A second agent (a 'skeptic') was meant to re-check every finding. It finished 18 before the weekly usage limit stopped it. It confirmed 9 as written and corrected a detail in the other 9; in each of those the main point held. Expect a similar share of the 167 unchecked findings to need a correction in some detail. [Then say plainly what did not run for repository hygiene.]"
+   },
+   {
+    "where": "Sections C, E and F (which bullets are re-checked)",
+    "severity": "unclear",
+    "problem": "'Re-checked unless marked' is said only in section D. In C, E and F several unmarked bullets are single-source: E legibility 1 (first screen never says what PhysProof is), E legibility 3 (/progress), C.2 (welcome card, four meanings of a/b in the header), C.7 (verify one theorem), F (CLAUDE.md generated block), and both 'Solid, per the auditors' lists. The reader cannot tell them from the re-checked ones.",
+    "evidence": "D: \"What needs attention, re-checked unless marked:\". E has no such line; findings.json gives dash-legibility-home-04, dash-legibility-home-03, dash-legibility-pages-07, docs-newcomer-path-06 and docs-contract-04 the status 'single-source'.",
+    "suggested_text": "Put one line at the top of C, E, F and G: 'Re-checked by me unless the bullet ends with (one auditor).' Then tag those bullets. For the 'Solid' lists write: 'Solid, according to the auditors (not re-checked):'."
+   },
+   {
+    "where": "Menu item 2 (line 37) and B1 (lines 81-90)",
+    "severity": "unclear",
+    "problem": "The row bundles three things and leaves the main question open. (a) Publish the outcome of the test as promised. (b) State a sharper test, designed after the 2026 values are known; that is a new test, not the pre-registered one, and must be labelled so. (c) A commitments tracker, which section C calls 'part of item 2' but the row does not mention. The report never says whether the promised test passed or failed (as written it passes, because the windows are wide). The claim that two quantities moved comes from the September audit; the finding says 'I did not re-fetch PDG', so the values must be fetched before anything is published. 'Overdue' is also strong for a promise with no date.",
+    "evidence": "\"| 2 | **Publish the PDG 2026 result** | The outcome the awareness paper promised, stated in a form that could have failed. | 1 session | 3 (paper) |\"; C.3: \"A commitments tracker (part of item 2).\"; finding lean-foundations-world-01: \"(I did not re-fetch PDG; this is the project's own audit speaking)\".",
+    "suggested_text": "2a. Publish the PDG 2026 outcome the paper promised: one row per affected record with old value, new value and pass or fail. As promised, the test passes, and the note says the windows were too wide for it to fail. 2b. Add, clearly marked as written after the fact, a sharper check (new value inside the old one-sigma range). The September audit says two records fall outside; I have not re-fetched the PDG values and would do that first. 2c. A small tracked list of dated public promises, so the next one is noticed. Level 3 for the paper text, level 2 for the list."
+   },
+   {
+    "where": "C.1 (lines 110-111) and the recommendation for item 3",
+    "severity": "overstated",
+    "problem": "The checker as described has three rules: a named declaration does not exist, something called proved carries a project axiom, a hand-written number sits beside a generated one. Those rules catch A5 and probably A11. They do not catch A1 (the name `yang_mills_existence_and_mass_gap` exists at line 283; only the shown statement differs), A4 (`K_hasGap_bounded` exists and is proved; the README misreads it) or A7 (`spectral_gap_hierarchy` exists and uses only the three axioms; it returns its hypotheses). A3 and A6 are caught only if someone writes those claims into the list by hand. The case for item 3 ('what stops item 1 from rotting again') rests on this sentence.",
+    "evidence": "\"It would have caught A1, A3, A4, A5, A6, A7 and A11.\" Source: `theorem yang_mills_existence_and_mass_gap` at YangMillsMassGap.lean:283; SpectralGapHierarchy.lean:261-280 ends `⟨hgap_qcd, hgap_band⟩`.",
+    "suggested_text": "By itself the checker would have caught A5 and A11. It catches A1, A3, A4, A6 and A7 only once each claim is entered in the list with the status the Lean really supports, for example 'returns its hypotheses'. That first list is hand work and is the main cost of this item."
+   },
+   {
+    "where": "Menu item 4 (line 39) and C.2 (lines 113-117)",
+    "severity": "unclear",
+    "problem": "The row lists four status words; C.1 lists five; C.2 calls it 'the same five-word status vocabulary'. C.2 also says the new vocabulary would replace the header's a/b numbers, which the row does not mention; changing how the header presents the honest count is close to the honest-count taxonomy (level 3), not plainly level 2. No draft of the three sentences is given, so the owner cannot judge the band. The evidence for the item is single-source.",
+    "evidence": "Row: \"Proved, assumed, open and admitted in one vocabulary\". C.1: \"proved on Lean's three axioms, proved assuming named axioms, stated only, open, or admitted\". C.2: \"The same five-word status vocabulary would replace the four different meanings that \"a/b\" carries in the header\".",
+    "suggested_text": "4a. Three fixed sentences above the graph, for example: 'PhysProof is a Lean library on physics, computation and information. 650 tracked results are closed in Lean: 567 proved outright and 83 conditional or resting on project axioms. 96 statements are assumed as axioms. The Yang-Mills mass gap is not proved; 8 proofs are open and 32 gaps are declared permanent.' Level 2. 4b. Relabel the header numbers with the same words (for example '8 open, 1 ready now' instead of '1/8 the work'). Level 3, because it changes how the count is presented. Name the status words once and use the same list in items 3 and 4."
+   },
+   {
+    "where": "Menu item 5 (line 40)",
+    "severity": "unclear",
+    "problem": "Three decisions in one 36-word row, and no numbers. (a) Move self-described empty theorems out of 'genuine': the skeptics say a criterion must be chosen first, and under the existing criterion the Targets drop is 6, not 8. One of the twelve is a definition, and one would move to 'specified', not out of the headline. The headline 650 would fall too (to about 639), which contradicts the short answer's '650 ... right'. (b) Bring back the Hille-Yosida records (about +11; the 'vanished' label and the count were not re-read). (c) Relabel '8 attackable'. 'Skeptics' and 'held' are used before they are explained.",
+    "evidence": "\"Theorems that their own docstrings call empty leave \"genuine\" (twelve confirmed by skeptics, six more reported); the proved Hille-Yosida theorems the registry calls \"vanished\" come back in; \"8 attackable\" becomes \"8 open, 1 ready, 7 held\".\" Skeptic note on lean-targets-03: \"So '567 → 559' needs a criterion decision first; on the registry as written the drop is 6.\"",
+    "suggested_text": "5a. Reclassify theorems whose own docstrings say they carry no content. Using the rule the project already has, twelve move (confirmed by a second agent); 'genuine' goes from 567 to about 555 and the headline from 650 to about 639. Six more are reported and unchecked. 5b. Restore proved theorems the tracking database wrongly marks as vanished, starting with Hille-Yosida (about +11, to be recounted). 5c. Replace '8 attackable' with '8 open: 1 ready, 7 waiting for the statement to be repaired'. Each is level 3. They can be answered separately."
+   },
+   {
+    "where": "Menu item 7 (line 42) and D, third bullet (lines 157-160)",
+    "severity": "overstated",
+    "problem": "'Only import order keeps the axiom declared' and '1 session' are stated flat. The skeptic's correction says the retirement is more than a file move and that the plan calls its own assembly 'not a separately compiled replacement receipt'; the author's re-check note says the import-order argument was not re-derived; and nothing was built for this audit. The headline also leans on `hasMassGap`, where the README says an owner decision is pending and the project state lists an open decision on hasMassGap. The row does not say how item 7 relates to that decision.",
+    "evidence": "\"Only import order keeps the axiom declared.\" and row 7: \"A written plan already exists. | 1 session\". findings.json lean-qft-fields-04: status 'rechecked-partly+agent-partly'; skeptic: \"The retirement is more than one file move\"; recheck note: \"the import-order argument was not re-derived\". README.md:539: \"`hasMassGap m` holds but is not sharp (owner decision pending)\".",
+    "suggested_text": "7. Retire the free field's last axiom. The proof of the assumed statement already exists in a later file; a second agent confirmed it fits. The work is a refactor of ScalarField.lean following a written plan that has not yet been compiled end to end, so allow one to two sessions. The axiom count would go from 96 to 95. This does not settle your pending decision on the sharpness of `hasMassGap`; it only removes the axiom underneath."
+   },
+   {
+    "where": "Menu item 8 (line 43) and C.4 (lines 121-124)",
+    "severity": "unclear",
+    "problem": "'2 and 3' does not say which part is which. 'Tightness figure' and 'review trails' are not explained. 'Template reviews no longer counted as reviews' changes a public number (the page's 365 reviewed would become about 302 per the finding) and is the level-3 part.",
+    "evidence": "\"Each row labelled lab measurement, theory value, self-measurement or control, with a tightness figure; template reviews no longer counted as reviews. | 1 to 2 sessions | 2 and 3\" and \"Twenty-six of the 91 review trails share one identical sentence and cover 63 rows.\"",
+    "suggested_text": "8a. Label each validation row by kind (lab measurement, theory value, the project measuring itself, or deliberate control) and show how far the accepted window is from the measured value, in units of the measurement's uncertainty. Level 2. 8b. Stop counting copy-pasted review text as a review. The page says all 365 rows were reviewed; 26 of the 91 written reviews are one template and cover 63 rows, so the count would fall to about 302. Level 3."
+   },
+   {
+    "where": "Menu item 9 (line 44)",
+    "severity": "unclear",
+    "problem": "Three deliverables in one row, level and size both doubtful. Adding a 'done' state changes the proposal lifecycle written in AUTONOMY.md; the audit's own finding says that edit is level 3. The size does not say whether it covers only building the ledger and the 'done' field or also filling them in (2,255 September findings and 83 approved proposals to check against the tree).",
+    "evidence": "\"| 9 | **Close the loop for you** | One page of only the decisions that need you, a \"done\" state for proposals, and a ledger for the September audit. | 1 to 2 sessions | 2 |\". Finding docs-contract-09: \"the one-line addition to AUTONOMY.md's lifecycle list is level 3\".",
+    "suggested_text": "9a. One page listing only the decisions that wait on you, oldest first, answerable by number. Level 2. 9b. A 'done' state for proposals, and a first pass marking which of the 83 approved ones were carried out. Level 2 for the tool; level 3 for the one-line change to AUTONOMY.md. 9c. A list for the September audit saying, per finding, applied or still present. One to two sessions builds all three; filling 9c for all 2,255 findings is more and I would start with the critical and major ones."
+   },
+   {
+    "where": "Menu item 10 (line 45)",
+    "severity": "unclear",
+    "problem": "The row says two choices are the owner's but does not name them, so he cannot answer from the row. From the findings they are: which public contact channel (and whether outside contributions are accepted), and how to get a hosted clean-checkout build (pay for SourceHut builds, use a free runner, or say 'local receipts only'). Two of the three parts rest on single-source findings.",
+    "evidence": "\"A light \"verify one theorem\" command, a published receipt, and one contact channel. | 1 session, plus two choices that are yours | 2, and 4 for the choices\"",
+    "suggested_text": "10. A way for outsiders to check and to answer back: a command that builds and checks one theorem, and a published record of one clean build. Two choices are yours (level 4). Choice A: the contact channel (a SourceHut mailing list, a tracker, or one e-mail address) and whether you accept outside patches. Choice B: where the independent build runs (paid SourceHut builds, a free runner, or none, with the README saying so)."
+   },
+   {
+    "where": "Menu as a whole, against sections C, D, E and G",
+    "severity": "unclear",
+    "problem": "Many proposals in the body have no menu number, so the owner cannot say yes or no to them. Bug fixes were one of the four things asked for, and no row covers the dashboard bugs in section E (Argon drops 3,734 declarations, the missing `await`, the 404s and the dead /in-verse-elephant link, the wrong chart caption) or the Lean one (coupling applied twice). Legibility items 3 to 7 in E have no row either. Nor do: making `typeCheck_sound` a theorem (level 3 by the report's own key, since the axiom count changes), the classical Yang-Mills docstring warning (level 1) and restatement (level 3), features 6 and 8 in C, the licence headers (level 4) and the repository weight (level 4). The report also never says what will simply be done at level 1 without waiting.",
+    "evidence": "C.6 \"Two-sided witnesses for headline predicates.\" and C.8 \"A generated module map.\" carry no item number, unlike C.1 to C.5 and C.7. D: \"Making it a theorem removes one axiom now\". E \"Bugs:\" has five bullets and no item reference.",
+    "suggested_text": "Add rows. 12. Dashboard bug bundle (Argon limit, missing await, 404 page and redirects, chart caption). Level 2, one session. 13. Page legibility bundle (/progress summary first, /validation first row, /paper-manifests in light theme, /growth date, paper section numbers). Levels 1 to 3. 14. Lean repairs: make `typeCheck_sound` a theorem (axioms 96 to 95, level 3); warn in the two classical Yang-Mills docstrings now (level 1) and queue the restatement (level 3). 15. Two licence and repository-size decisions that only you can take (level 4). Then one line: 'Level 1 text fixes I will make without waiting: [list].'"
+   },
+   {
+    "where": "Recommendation (lines 48-51) against the short answer and section C",
+    "severity": "unclear",
+    "problem": "The diagnosis is that the project finds problems faster than it closes them, and that the most valuable features 'close loops, not the ones that find more'. The recommendation then puts the claims check (a new finder) in the first group and the loop-closing item 9 in the second. Section C is headed 'in order' but its order (3, 4, part of 2, 8, 9, unnumbered, 10, unnumbered) differs from the recommendation (1, 2, 3, then 4 and 9). Items 8, 10 and 11 get no recommendation at all, and no total cost is given.",
+    "evidence": "\"So the most valuable features are the ones that close loops, not the ones that find more.\" and \"**My recommendation: say yes to 1, 2 and 3 now, then 4 and 9.**\"",
+    "suggested_text": "My recommendation: yes to 1, 2 and 9 now, then 3 and 4. Item 1 fixes what the world sees first. Item 2 has an outside clock. Item 9 is the loop-closer: without it this audit joins the September one. Item 3 then keeps item 1 fixed. Items 8, 10 and 11 are useful and not urgent. Items 5, 6 and 7 are yours to weigh because they move public numbers or a paper. All eleven together are about 11 to 16 sessions."
+   },
+   {
+    "where": "Menu intro (lines 30-32) and every row",
+    "severity": "unclear",
+    "problem": "The level key leaves out level 4, which row 10 uses. 'Can simply be done' for level 2 comes from the owner's August blanket authorisation for tooling (DIRECTIVES.md, session 837), not from AUTONOMY.md, where level 2 means file a proposal. No row says who would do the work (this worker, the integrator, another seat) or whether a deploy is needed, and the menu does not say which rows overlap the three Gemini branches mentioned in the limits (for example item 11's worker-commit fix and the 'lighter worktree setup').",
+    "evidence": "\"Levels are the AUTONOMY levels: 1 and 2 can simply be done, 3 needs your yes because it changes a Lean statement, a public count or a paper.\" and limits: \"Three Gemini branches ... already touch some of this ... a lighter worktree setup\".",
+    "suggested_text": "Level says how much of your say the contract asks for. 1 and 2: an agent may do it and report (level 2 under your August blanket for tooling). 3: needs your yes, because it changes a Lean statement, a public count or a paper. 4: only you can do it (outside contact, money, licence). Unless a row says otherwise, I would do the work on a worker branch and the integrator would merge and deploy. Rows marked * overlap a Gemini branch waiting for integration."
+   },
+   {
+    "where": "Top of the report (before the menu)",
+    "severity": "unclear",
+    "problem": "Working words are used long before they are explained, or never: 'skeptics' (line 40, explained at 261), 'the auditors' (line 141, explained at 260), 'single-source' (line 165, explained at 265), 'kernel-checked' and 'kernel-pure' (never), 'held' (line 40, explained at line 70 and used with another meaning at line 290), 'admissions', 'permanent' and 'admitted' for the same 32 items, 'front door' (never defined), and 'band' for both the existing Phase 5 strip and the proposed new strip.",
+    "evidence": "Line 40: \"twelve confirmed by skeptics\"; line 74: \"100% of theorems kernel-pure\"; line 94: \"I kernel-checked a counterexample\"; line 36: \"the home band telling the truth\" against line 39: \"A plain \"what is true today\" band\".",
+    "suggested_text": "Add after the first paragraph: 'Words used here. Auditor: one of 27 agents that each read one area. Skeptic: a second agent that re-checked a finding. One auditor only: reported with file and line, not re-checked. Lean-checked: Lean's proof checker accepted it. Lean's three axioms: the standard ones every Mathlib proof uses. Permanent gap: one of the 32 unproved statements the project has declared it will not close. Front door: the README, the home page and the link preview.' Then use one word per thing; call the existing strip 'the Phase 5 strip' and the new one 'the status band'."
+   },
+   {
+    "where": "B2, last sentence (line 102)",
+    "severity": "unclear",
+    "problem": "'A1 to A4' here means the four awareness conditions. The reader has just read rows A1 to A12 of section A, so it reads as 'no change to the first four false statements'.",
+    "evidence": "\"I am not proposing any change to `IsAware` or A1 to A4.\"",
+    "suggested_text": "I am not proposing any change to `IsAware` or to the paper's four conditions. (Or relabel the rows of section A as S1 to S12.)"
+   },
+   {
+    "where": "A1 (line 59)",
+    "severity": "unclear",
+    "problem": "'No such theorem' is not accurate: a theorem with that exact name exists at line 283. What does not exist is the statement the README shows. The row also does not say that the README's version errs on the cautious side (it shows the problem as open), or that the Lean file's own header explains the real form. Too much is packed into the last sentence.",
+    "evidence": "\"No such theorem. The real one takes non-triviality, the gap and the classical limit as hypotheses and hands them back. Its companion without those hypotheses rests on the axiom `constructive_yang_mills_existence_axiom`.\" Source line 283: `theorem yang_mills_existence_and_mass_gap`.",
+    "suggested_text": "The theorem of that name is different from the one shown. The real one assumes the three hard parts (non-triviality, the gap, the classical limit) and returns them, so it proves nothing about Yang-Mills. A second theorem states the full claim and rests on one project axiom. Neither contains `sorry`. The README's picture is cautious but not what the file says; the file's own header explains this."
+   },
+   {
+    "where": "A4, A6 and A9 (lines 62, 64, 67)",
+    "severity": "unclear",
+    "problem": "Three cells a non-specialist would not follow: 'counts 29 top-level syntax nodes ... cannot witness 95', 'does not discharge it', 'a dead registry stub'. In A4, 'approved in August ... never carried out' also leaves open whether item 1 (which says 'No Lean changes') carries out that approved Lean change.",
+    "evidence": "A4: \"The theorem counts 29 top-level syntax nodes. The program is 102 instructions, so it cannot witness 95.\" A6: \"Lean4Lean does not discharge it\". A9: \"The ninth is a dead registry stub.\"",
+    "suggested_text": "A4: 'The Lean theorem only says the program's outline has at most 95 parts (it has 29). It says nothing about Kolmogorov complexity. The program itself is 102 instructions long, more than 95. You approved a corrected Lean statement in August (prop-2026-07-30-001); it has not been done, and item 1 would change only the README words.' A6: 'The README's own text 87 lines earlier says the Lean4Lean reference does not prove this step, and the Lean statement for it is still unproved.' A9: 'The header says 8 open. The ninth is a leftover database record with no theorem behind it. The preview also leaves out the 32 permanent gaps.'"
+   },
+   {
+    "where": "\"Two more on the site\" (lines 74-77)",
+    "severity": "unclear",
+    "problem": "'Kernel-pure' is not explained, and '1701/1703' is given without the percentage that makes the point.",
+    "evidence": "\"The Atlas prints \"100% of theorems kernel-pure\" for regions where one or two are not, because it rounds 1701/1703 up\"",
+    "suggested_text": "The Atlas prints '100% of theorems kernel-pure' (meaning they use only Lean's three standard axioms) for regions where one or two theorems use more. It rounds 1,701 of 1,703, which is 99.9%, up to 100%."
+   },
+   {
+    "where": "B2 (lines 92-102) and menu item 6 (line 41)",
+    "severity": "unclear",
+    "problem": "The finding is sound (I re-ran the probe: exit 0, three axioms) and the paper is quoted fairly. Three sentences are hard for a non-specialist: the 36-word counterexample sentence, 'excludes one constant-map system', and 'the content of its fields, which the predicate does not test'. In row 6, 'the rich grade's real boundary' and 'Paper: yours' do not say what would change or who writes it.",
+    "evidence": "\"The existing theorem `thermostat_not_isAwareRich` is true, but it excludes one constant-map system, not trivial systems in general. What separates PhysProof's witness from the switch is the content of its fields, which the predicate does not test.\" Row 6: \"The rich grade's real boundary stated as a theorem beside `thermostat_isAware`, and the paper sentence reworded. | Lean: small. Paper: yours\"",
+    "suggested_text": "B2: 'The existing theorem `thermostat_not_isAwareRich` is true, but it only rules out a thermostat whose outputs never change. It does not rule out simple systems in general. The definition checks that a system has the right kinds of parts. It does not check that the program and the measurements inside them are real. That is the only difference between PhysProof and the switch, and the definition cannot see it.' Row 6: 'A new Lean theorem recording that a one-bit switch passes the rich grade (level 1, small), and one sentence of the awareness paper changed from \"no trivial system passes\" to what is true (level 3; I draft, you approve the wording).'"
+   },
+   {
+    "where": "C.6 (lines 128-130)",
+    "severity": "unclear",
+    "problem": "'Two-sided witnesses for headline predicates' and '`def ... : Prop`' are Lean jargon. 'The classical Yang-Mills finding in section D' sends the reader forward to something not yet read.",
+    "evidence": "\"**Two-sided witnesses for headline predicates.** For each headline `def ... : Prop`, a registered example that satisfies it and one that fails it, both checked by the build.\"",
+    "suggested_text": "**Two checked examples for every headline definition.** For each important definition, keep one example that meets it and one that fails it, and have the build check both. A definition that nothing can fail, or that only a trivial thing can meet, would then show up at once. This would have caught the echo switch (B2) and the classical Yang-Mills problem described in section D."
+   },
+   {
+    "where": "D, first and last bullets and 'Stale claims' (lines 147-152, 168-176)",
+    "severity": "unclear",
+    "problem": "The densest passage in the report. 'Demands equivariance for every bracket function, not the Lie bracket in use', 'bind an arbitrary instance', 'cannot both be proved as typed', 'applies β twice', 'at the scalar index', 'have no consumer' will not be understood on first reading. The first bullet also does two jobs (states the defect, and gives two instructions at two levels).",
+    "evidence": "\"`AdjointRep` demands equivariance for every bracket function, not the Lie bracket in use ... The two headline theorems (`:426`, `:535`) still bind an arbitrary instance.\" and \"Reported, not re-run: the OS-reconstruction axiom at the scalar index follows from the free field; twelve axioms have no consumer; `ssh_has_band_gap` also holds where the gap closes.\"",
+    "suggested_text": "Classical Yang-Mills: 'The definition `AdjointRep` asks for more than any real example can give, so the only thing that meets it is the action that does nothing. The same file proves this (`AdjointRep.eq_trivial`). The two headline gauge-invariance theorems are therefore true only in that empty case. Proposal: say so in their docstrings now (level 1), and queue a corrected definition (level 3).' Stale claims: 'although the project has shown that this statement and its partner cannot both be true as written'; 'the lattice formula multiplies by the coupling β twice where the physics has it once'. Last bullet: 'From one auditor, not re-checked: one project axiom (OS reconstruction, in the scalar case) already follows from the free field; twelve axioms are never used by any theorem; `ssh_has_band_gap` is also true where the physical gap closes, so it does not test what its name says.'"
+   },
+   {
+    "where": "E, Bugs (lines 200-205) and C.5 (line 125)",
+    "severity": "unclear",
+    "problem": "Developer terms without a gloss: 'bodies', 'a missing `await` ... bypass the Worker's error handler', 'the continuity store'. 'Any page with a trailing slash returns 404' is also wider than the finding, which says every non-paper page.",
+    "evidence": "\"Its cap is 32,768 bodies\"; \"A missing `await` (`dashboard/src/index.js:311`) lets API errors bypass the Worker's error handler.\"; \"Any page with a trailing slash returns 404.\"; \"The continuity store holds 467 records\". Finding dash-legibility-pages-05: \"every non-paper page 404s with a trailing slash\".",
+    "suggested_text": "'Argon, the 3-D atlas, can draw at most 32,768 objects. The library now has 35,676 declarations, so the last 3,734 are silently left out.' 'One missing keyword in the site's server code means that when a data request fails, the visitor gets Cloudflare's raw error page and not the site's own message.' 'Every page except the papers returns 404 when the address ends in a slash.' 'The hand-over folder (JOURNAL/continuity) holds 467 records.'"
+   },
+   {
+    "where": "Limits, third bullet (lines 273-275)",
+    "severity": "unclear",
+    "problem": "This is the only mention of /honest-history in the report. The reader does not know what the page claims, what the auditor found, or what 'Mac-seat records' are, so the warning 'Recount before changing that page' has nothing to attach to.",
+    "evidence": "\"One recount disagrees with its auditor: on `/honest-history` the stored history does hold four Mac-seat records that distort the series, but my count of decreases does not match the auditor's.\"",
+    "suggested_text": "One finding I could not reproduce exactly. The page /honest-history counts 10 moments when the honest count went down. An auditor says 4 of these are artefacts of records from the second machine being mixed into the series. The four mixed-in records are there, but my count of decreases (12 with them, 10 without) differs from the auditor's (10 and 8). Nobody should change that page until the count is redone."
+   },
+   {
+    "where": "Menu item 7 (line 42), wording",
+    "severity": "nit",
+    "problem": "'In the library' sits between 'mass gap' and 'that rests', so the sentence can be read as the first such theory anywhere.",
+    "evidence": "\"The first Wightman theory with a mass gap in the library that rests only on Lean's three axioms.\"",
+    "suggested_text": "The free scalar field would become the library's first complete quantum field theory with a mass gap that uses no project axiom."
+   },
+   {
+    "where": "Whole report, style",
+    "severity": "nit",
+    "problem": "No em-dashes and no arrow chains. Sentences over 35 words: row 5 (36), B1 first sentence (38), B2 counterexample sentence (36), C.1 second and third sentences (38 each), D 'Solid' line (40), G hook sentence (36). Fragments: 'Lean: small. Paper: yours' (row 6), 'Solid, in the auditors' words and mine: ...' (D), 'Solid, per the auditors: ...' (E), 'The Phase 5 band (A2) and the link preview (A9).' (E.2), '7,301 words.' (F), the four 'Reported, not re-run: ...' bullets. Small number mismatches with the evidence file: 218 standard deviations here, 217 in the finding title (217.75 exactly); META 2.4 GB here, 2.3 GB in the finding title; CLAUDE.md's block also lists sessions 396 and 394.",
+    "evidence": "D: \"Solid, in the auditors' words and mine: no orphan modules, no `unsafe`, no `implemented_by` left on the Brainfuck chain, the 96-axiom count exact, the spectral theorem and Stone stated for genuinely unbounded operators, the free field a real Wightman theory.\"",
+    "suggested_text": "Split each long sentence at its colon or semicolon. For D: 'These parts are solid, according to the auditors. There are no unused modules and no unsafe shortcuts left in the Brainfuck interpreter proofs. The count of 96 axioms is exact. The spectral theorem and Stone's theorem are stated for unbounded operators, as they should be. The free field is a real Wightman theory.'"
+   },
+   {
+    "where": "Whole report: what the owner will ask next",
+    "severity": "unclear",
+    "problem": "The four requests are covered unevenly. Features: delivered (section C). Documentation and README: delivered (section F, item 1), with the error noted above. Bug fixes: listed in D, E and G but not offered in the menu. Dashboard legibility: seven items listed, two reach the menu, and no draft of the proposed band text is shown. Questions the report does not answer: What exactly would each corrected sentence say? Did the PDG test pass or fail? What do 567 and 650 become under item 5? Who does each item, and does it need a deploy? Which items overlap the three Gemini branches or decisions already waiting on me (for example the hasMassGap decision and item 7)? How far should I trust the 167 unchecked findings, given half of the checked sample needed a correction? What will you do at level 1 without waiting for me? What is the total cost?",
+    "evidence": "Section E lists \"Legibility, most important first\" (7 items) and \"Bugs\" (5 bullets); the menu has rows only for E.1 (item 4) and E.2 (item 1).",
+    "suggested_text": "Add a short closing section 'Questions you may have' that answers these eight in one or two lines each, and add the bug and legibility rows proposed above."
+   }
+  ]
+ },
+ "facts-AB": {
+  "key": "facts-AB",
+  "checked": 78,
+  "issues": [
+   {
+    "where": "The short answer, paragraph 1: 'The generated numbers are right everywhere I looked'",
+    "severity": "wrong",
+    "problem": "Two of the report's own section A rows are generated numbers that are wrong: the link preview's '9 open' (A9) and 'Ready: 8 / Blocked: 0' (A12). The sentence contradicts them.",
+    "evidence": "dashboard/src/index.js:1251 'var open = proofStats.total' (generated og text, live today: '650 proofs done, 9 open'); .sorry-db stats: 'ready': 8, 'blocked': 0 while .effort-summary.json counts: 'total_attackable': 1; CLAUDE.md:34 'Ready: 8' sits in the generated state block; README.md:192 wraps the 8 in AUTO-STATE markers.",
+    "suggested_text": "The generated totals are right where I checked them: 96 axioms, 40 sorry tokens (8 open and 32 permanent), 650 headline closures, 365 benchmark rows. Two generated lines are not: the link preview's \"9 open\" (A9) and \"Ready: 8\" (A12)."
+   },
+   {
+    "where": "The short answer, paragraph 2: 'each one says more than the Lean source does'",
+    "severity": "wrong",
+    "problem": "A11 says less than the source (the report itself writes 'This understates your own progress'), and A3, A9 and A12 are measured against a script and two registries, not against Lean source. The paragraph also says twelve while section A lists fourteen of the same kind.",
+    "evidence": "Report line 69 (A11): 'It rests on one. This understates your own progress.' Report lines 72-77: 'Two more on the site, same kind'.",
+    "suggested_text": "Twelve public statements are false today (fourteen with two Atlas labels), most of them in the README and on the home page. All but one say more than the source supports; A11 says less."
+   },
+   {
+    "where": "The short answer, paragraph 3: 'A September audit of 2,255 findings was approved for integration and has no record of what landed.'",
+    "severity": "overstated",
+    "problem": "The audit had 2,365 findings, 2,255 of them actionable. And there is a partial record: journals 903 to 905 record Batch 1 items landing. What is missing is a ledger by finding id, and the annotated recommendation list that the integration prompt's own 'definition of done' requires.",
+    "evidence": "META/audit-2026-09-03/INTEGRATION-PROMPT.md:33 '2,365 findings, of which **2,255 are actionable**'; :228 'list is annotated with what landed and where' (not done); JOURNAL/session-903.md:9-10 'It had landed the first two items of Batch 1 ... in commit `d00cc333b`'; JOURNAL/session-904.md:473 'S4 + S7 + S8 + census batch 1'. The backing finding's own recheck note says only 'the folder holds no disposition ledger'.",
+    "suggested_text": "A September audit with 2,255 actionable findings was approved for integration. Journals 903 to 905 record the first batch landing; after that nothing says which findings were applied, and the audit's own list was never annotated."
+   },
+   {
+    "where": "The short answer, paragraph 3: 'Eighty-three proposals sit at \"approved\" with no \"done\" state.'",
+    "severity": "unclear",
+    "problem": "The count is right (83 of 153), but the sentence reads as 83 approved proposals not carried out. Some were carried out; the file simply has no status for it.",
+    "evidence": ".proposals.json statuses: approved 83, expired 51, withdrawn 15, rejected 3, open 1. prop-2026-08-08-006 has status 'approved' and resolution_note 'APPROVED AND EXECUTED s856 ...'.",
+    "suggested_text": "The proposal file has no \"done\" state: 83 proposals read \"approved\" whether or not they were carried out, so nobody can list the ones still waiting."
+   },
+   {
+    "where": "The short answer, paragraph 3 ('One of them, approved in August, would fix a README claim that is still wrong') and A4 ('The fix was approved in August ... and never carried out')",
+    "severity": "overstated",
+    "problem": "prop-2026-07-30-001 retargets the Lean theorem, one consumer and three Awareness docstrings. It does not mention the README. Carrying it out would leave the five README lines and the bundled data row still saying 95.",
+    "evidence": ".proposals.json prop-2026-07-30-001, title 'Retarget K_hasGap_bounded to the flat 102-instruction measure', rationale '...restate as gapDetectorUnaryStr.length = 102 (or <= 102) and update the one conjunction consumer K_hasGap_witnesses_it_from_bit plus the three Awareness docstring cross-references'; status approved, resolved_at 2026-08-07.",
+    "suggested_text": "One of them, approved in August, would correct the theorem behind a README claim that is still wrong; the README lines need their own edit. (A4:) The Lean-side fix was approved in August (prop-2026-07-30-001) and never carried out; it does not cover the README or the dashboard data."
+   },
+   {
+    "where": "The short answer, paragraph 1: backbone sentence listing 'the free scalar field' among things that rest 'on Lean's three axioms where it says it does'",
+    "severity": "unclear",
+    "problem": "A reader takes this as 'the free scalar field rests on Lean's three axioms'. It rests on those three plus one project axiom, which is the subject of A11 and item 7. The other items in the list that I probed do check out.",
+    "evidence": "Probe run today (/home/mischa/projects/PhysProof-scratch/claude-codebase-audit-2026-11-09/critic/backbone.out): hille_yosida, lumer_phillips, stones_theorem_unconditional, hasGap_iff_finiteSpectrumHasGap, it_from_bit, bells_theorem: [propext, Classical.choice, Quot.sound]; freeScalarField and freeScalarField_massGap_unconditional: those three plus PhysProof.freeScalarField_locality_axiom.",
+    "suggested_text": "The mathematical backbone (unbounded operators, the spectral theorem, Stone, Hille-Yosida, Bell, the It-from-Bit equivalence) is stated the standard way and rests on Lean's three axioms. The free scalar field is a real Wightman theory with one project axiom left (A11, item 7)."
+   },
+   {
+    "where": "What I am asking you to decide, intro: 'Levels are the AUTONOMY levels: 1 and 2 can simply be done'",
+    "severity": "overstated",
+    "problem": "AUTONOMY.md Level 2 is 'Auto-propose': execute only if a level-1-compatible alternative exists, otherwise write a proposal and wait. It is not 'simply done'. Also, AUTONOMY.md gates only Papers/awareness and Papers/in-verse-elephant by name at Level 3, not every paper.",
+    "evidence": "AUTONOMY.md:63-65 '### Level 2 — Auto-propose / Execute **only if** there is a level-1-compatible alternative, otherwise write a proposal and wait.'; AUTONOMY.md Level 3 list: 'Modify files in `Papers/awareness/` or `Papers/in-verse-elephant/` beyond typo fixes'.",
+    "suggested_text": "Levels are the AUTONOMY levels: 1 can simply be done; 2 normally goes through a proposal, and your yes here is that approval; 3 always needs your yes because it changes a Lean statement, a public count or a gated paper."
+   },
+   {
+    "where": "What I am asking you to decide, row 1 ('The twelve false public statements in section A fixed ... Level 1 and 2')",
+    "severity": "unclear",
+    "problem": "By the report's own rule two of the twelve are not level 1 or 2: A12 changes a published count and is also listed in item 5 at level 3, and half of A3 is a line in a published paper. A yes to item 1 would silently cover them.",
+    "evidence": "Report line 40 (item 5): '\"8 attackable\" becomes \"8 open, 1 ready, 7 held\" ... 3 (count)'; Papers/yang-mills/index.html:1363 'Verdict: SHAPED (0 blocker(s))'; report lines 30-32 '3 needs your yes because it changes a Lean statement, a public count or a paper'.",
+    "suggested_text": "The false public statements in section A fixed (A12 moves with item 5; the Yang-Mills paper's SHAPED line in A3 is a paper edit and needs your explicit yes), the README rebuilt on the supplied outline, link previews and the home band telling the truth. No Lean changes."
+   },
+   {
+    "where": "What I am asking you to decide, row 7 ('Retire the free field's last axiom ... 1 session')",
+    "severity": "overstated",
+    "problem": "The skeptic who checked this finding wrote that the retirement is more than one file move and should be re-measured before pricing it at one session. The plan's replacement has not been compiled, 'first' was checked only by a grep, and the owner's own re-check did not re-derive the import-order argument. The row states the size and the outcome flatly.",
+    "evidence": "findings.json lean-qft-fields-04 (status rechecked-partly+agent-partly), agent_verdict: 'The retirement is more than one file move: the plan moves five blocks of ScalarField.lean into a new MassShellRestriction.lean ... the move needs re-measuring before pricing it at one session ... \"First of its kind in the repository\" was not verified beyond a grep'; recheck note: 'the import-order argument was not re-derived'. META/free-scalar-locality-2026-10-23/extraction-plan.md:4 'No extraction has been performed in this task.'",
+    "suggested_text": "What you get: if the planned file split compiles, the free scalar field (a Wightman theory with a mass gap) rests only on Lean's three axioms. A written plan exists; it has not been tried. Size: 1 session by the auditor's estimate; the skeptic says re-measure first."
+   },
+   {
+    "where": "What I am asking you to decide, row 5 ('twelve confirmed by skeptics, six more reported')",
+    "severity": "nit",
+    "problem": "Both skeptic verdicts were 'partly', not 'confirmed': they agreed on twelve clear cases (six in Targets, six in the QFT axioms) and said the exact drop needs a criterion decision. One of the twelve is a def, and one (freeScalarField_massGap) would move to 'specified', which stays inside the 650. The 'vanished' half of the row checks out.",
+    "evidence": "findings.json lean-targets-03 agent_verdict 'verdict': 'partly' ... 'on the registry as written the drop is 6'; lean-qft-fields-03 'verdict': 'partly' ... 'Six are clear cases: five hold for every input ... and one is conditional (freeScalarField_massGap)' ... 'leaves the headline at 645'. Verified today: .sorry-db has 11 records at Semigroup.lean lines 1066-3700 with provenance 'vanished'; that file has 1,160 lines; hille_yosida is at HilleYosida.lean:2739.",
+    "suggested_text": "Theorems that their own docstrings call empty or conditional leave \"genuine\" (twelve clear cases agreed by two skeptics, six more reported by one auditor; the exact drop needs your criterion)."
+   },
+   {
+    "where": "Section A, A1, 'What the source says'",
+    "severity": "wrong",
+    "problem": "'Rests on the axiom constructive_yang_mills_existence_axiom' leaves out the second project axiom, compact_simple_classification, which both theorems carry. Your integrator corrected this same omission on the Yang-Mills result page two days ago. 'No such theorem' is also loose: a theorem of that name exists, in a different form and with no sorry.",
+    "evidence": "Probe run today (/home/mischa/projects/PhysProof-scratch/claude-codebase-audit-2026-11-09/critic/ymax.out): 'PhysProof.yang_mills_existence_and_mass_gap' depends on [propext, Classical.choice, PhysProof.compact_simple_classification, Quot.sound]; '..._unconditional' adds PhysProof.constructive_yang_mills_existence_axiom. META/claude-integration-2026-11-09b/README.md:28 'The Yang–Mills page left out its second axiom, compact_simple_classification'.",
+    "suggested_text": "A theorem of that name exists, but not in that form and with no sorry. The real one takes the theory, non-triviality, the gap and the classical limit as hypotheses and hands them back. Its companion without those hypotheses rests on two project axioms: `constructive_yang_mills_existence_axiom`, which assumes the result, and `compact_simple_classification`."
+   },
+   {
+    "where": "Section A, A2, 'What the source says'",
+    "severity": "unfair",
+    "problem": "Two things are left out. (1) The band does carry caveats: a hover text on the count and a small grey sentence at the top of the graph; the finding behind this row lists both. (2) 'The project's own audit prints BLOCKED' is placed next to 'the mass gap is not proved', but the audit's one blocker is an unfiled Mathlib pull-request record, not the mass gap, and the pillar criteria put the Clay axiom out of scope.",
+    "evidence": "dashboard/src/html/client-app.js:8472 '// Mapped record status, never a phase-completion certificate'; :8592 '<title>Mapped records marked done; not completion of the physics</title>'. findings.json dash-legibility-home-01: 'The only caveats are a hover tooltip on the count and a 10px grey sentence at the very top of the graph'. release-audit output today: 'Blockers: [mathlib_pr] spectral_theorem_bounded_self_adjoint — drafted in ledger but not yet filed'; docs/pillar-criteria.json:138 out_of_scope 'constructive_yang_mills_existence_axiom (the Clay Millennium itself ...)'. The 10/10 itself checks out: .sorry-db stats phases['5'] = done 10, open 0.",
+    "suggested_text": "The tick counts ten tracked records as closed; it says nothing about the mass gap, which is not proved. The only caveats are a hover text on the count (\"not completion of the physics\") and a small grey line far above the band. The prize is in dollars."
+   },
+   {
+    "where": "Section A, A3, 'What the source says'",
+    "severity": "unfair",
+    "problem": "True as far as it goes, but the report's own re-checked finding dash-numbers-truth-02 shows the single Yang-Mills blocker is a ledger entry that another ledger marked closed on 2026-10-04. So the script's BLOCKED is itself stale, and changing the README to 'BLOCKED' would also be wrong. The owner needs that to choose the fix.",
+    "evidence": ".mathlib-contributions.json entries/1: name 'spectral_theorem_bounded_self_adjoint', status 'closed', update 2026-10-04 's914: historical PENDING-DRAFT record closed; no upstream PR was filed. The linked Stone axiom is now a theore[m]'; docs/pillar-criteria.json:131-134 still lists it as kind 'mathlib_pr'. Run today: '--pillar yang-mills' prints 'Verdict: BLOCKED (1 blocker(s))'; '--version 4.0.0' prints 'Verdict: BLOCKED' with yang-mills, gup, riemann, quantum-cyclic-universe, L5 audit and mathlib upstream all [BLOCK]; live GET /yang-mills today, line 1772: 'Verdict: SHAPED (0 blocker(s))'.",
+    "suggested_text": "The command the README gives prints \"Verdict: BLOCKED (1 blocker(s))\" for Yang-Mills and BLOCKED for the release. The one Yang-Mills blocker is an unfiled Mathlib pull-request record that another ledger closed in October, so the script is stale too: fix the criteria file first, then make the README and the paper quote what the command prints."
+   },
+   {
+    "where": "Section A, A4, 'What the public sees' ('and the home page data')",
+    "severity": "unfair",
+    "problem": "The dashboard's own Phase 0 card already states the correct fact. The stale claim on the site is one row of bundled experiment data, which says the program 'has ≤95 characters'. The row reads as if the home page simply repeats the README.",
+    "evidence": "dashboard/src/html/client-app.js:829 'K_hasGap_bounded computes its top-level AST length: 29 nodes, which is at most 95. It does not state a Kolmogorov-complexity bound.'; dashboard/src/lib/bundled-data.js:121 \"status: 'proved', note: 'PROVED IN LEAN. The BF gap detector program has ≤95 characters.'\" (the program is 102). README lines 102, 209, 277, 286, 422 and KolmogorovComplexity.lean:243 all check out.",
+    "suggested_text": "README, five times: \"K(hasGap) ≤ 95\", twice with \"proved\". One row of the dashboard's bundled data says the same (\"PROVED IN LEAN ... ≤95 characters\"), although the dashboard's own Phase 0 card states it correctly."
+   },
+   {
+    "where": "Section A, A5, 'What the source says' ('It was never proved.')",
+    "severity": "unfair",
+    "problem": "The name is dead, but the fact the README states, f(T)g(T) = (fg)(T), is proved in the library under another name for bounded measurable functions. The finding behind this row says so. As written, the owner would delete a true result instead of renaming it.",
+    "evidence": "PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:1768 'theorem offDiagOpB_mul ... (offDiagOpB E f hmf hbf).comp (offDiagOpB E g hmg hbg) = offDiagOpB E (fun t => g t * f t) hmp hbp'; probe today: 'PhysProof.BorelPVM.offDiagOpB_mul' depends on [propext, Classical.choice, Quot.sound]. findings.json lean-analysis-03: 'Multiplicativity is in fact proved under other names (offDiagOpB_mul at Borel grade)'.",
+    "suggested_text": "That name was deleted in session 194 because its right-hand side was a placeholder. The fact itself is proved under another name, `offDiagOpB_mul` (`BorelGradeCalculus.lean:1768`), for bounded measurable functions. Swap the name; do not drop the result."
+   },
+   {
+    "where": "Section A, first line: 'Every row was re-opened and reproduced on 2026-11-11.'",
+    "severity": "overstated",
+    "problem": "findings.json has no re-check entry for A7: its finding is status 'agent-confirmed' with recheck empty. For the first Atlas bullet the re-check covers only the rounding line, not the 1701/1703 count. (I reproduced A7 myself today, so its content stands.)",
+    "evidence": "findings.json lean-targets-02: status 'agent-confirmed', 'recheck': None. dash-atlas-argon-01 recheck note: 'atlas/ui/inspect.js:474 uses Math.round(100 * pure / th)' only.",
+    "suggested_text": "Every row was re-opened and reproduced on 2026-11-11, except A7, which a skeptic reproduced. (Or add a re-check entry for lean-targets-02: README.md:77, :399, :416 against SpectralGapHierarchy.lean:261-280.)"
+   },
+   {
+    "where": "Section A, A7",
+    "severity": "nit",
+    "problem": "The quoted README text is a splice of two lines: line 399 has '→' and '(proved!)', line 416 has '=' and no '(proved!)'. The row also does not mention the companion theorem the owner will be pointed to; its own docstring says its conclusion holds without the QCD hypothesis.",
+    "evidence": "README.md:399 'SpectralGapHierarchy.lean           QCD gap → crystal band gap (proved!)'; README.md:416 '`spectral_gap_hierarchy` (QCD gap = crystal band gap)'; PhysProof/Targets/SpectralGapHierarchy.lean:333 spectral_gap_hierarchy_unconditional, docstring :292-293 'The conclusion does not mention `Δ_qcd` and holds without the hypothesis'.",
+    "suggested_text": "README: \"QCD gap → crystal band gap (proved!)\" and, under proven results, `spectral_gap_hierarchy` \"(QCD gap = crystal band gap)\". | The theorem takes both gaps as hypotheses and returns them. Its `_unconditional` companion builds a two-site toy crystal and, by its own docstring, holds without the QCD hypothesis."
+   },
+   {
+    "where": "Section A, A8, 'What the source says'",
+    "severity": "unfair",
+    "problem": "The one-line summary makes the theorem sound like A7 (hypothesis handed back). It is not: from the null-vector equation the file proves the full tensor equation up to a free constant, a real proof of about 250 lines. The file's own plain-language block also admits the thermodynamic chain is assumed. Both points are in the finding and dropped here.",
+    "evidence": "PhysProof/Physics/Quantum/JacobsonDerivation.lean:304 'theorem null_determines_tensor'; :618-624 conclusion '∃ f : ℝ, ∀ u v ..., data.ricci.toFun u v = 8 * Real.pi * data.G_newton * data.stressEnergy.toFun u v + f * minkowskiMetric.toFun u v'; :41 (PLAIN 'breaks') 'the assumed Clausius/Unruh/Bekenstein thermodynamic chain (the hypothesis, not a derived fact)'. findings.json lean-physics-other-01: 'what is kernel-checked is the last algebraic step of Jacobson's argument'. The stated facts check out: :586-588 is R(k,k) = 8πG T(k,k) on null k, and the file defines no temperature, entropy or horizon.",
+    "suggested_text": "The hypothesis is already Einstein's equation on null vectors. From there the file proves the last algebraic step (the equation for all vectors, up to a free cosmological term), which is real work. No temperature, entropy or horizon is defined, and the file's own plain-language note says the thermodynamic chain is assumed."
+   },
+   {
+    "where": "Section A, A9, 'What the public sees' ('Every shared link')",
+    "severity": "overstated",
+    "problem": "Only the home page and twelve other app routes carry this preview. Paper pages have their own. The README also already discloses the orphan record next to its count.",
+    "evidence": "dashboard/src/index.js:1240-1245 SPA_ROUTES = '/', '/index.html', '/live', '/classic', '/sorrys', '/awareness/live', '/falsifiers', '/lessons', '/honest-history', '/axiom-simulator', '/papers', '/progress', '/roadmap'. Live GET /yang-mills today: og:description 'The pillar paper: the 10-step constructive chain, the lattice and Euclidean strategies, and what remains open.' Live GET / today: '650 proofs done, 9 open — Formalizing Yang-Mills from first principles.' README.md:192 '9 open/orphan registry records — includes one orphaned DB record with no live declaration'.",
+    "suggested_text": "Shared links to the home page and twelve other app pages (/live, /sorrys, /papers, /progress, /roadmap and others): \"650 proofs done, 9 open\""
+   },
+   {
+    "where": "Section A, A12, 'What the source says' (and item 5's '1 ready, 7 held')",
+    "severity": "overstated",
+    "problem": "The classifier's words are 'attackable' (1) and 'statement_finding' (7). Five of the seven are tagged only 'likely-bug', so 'the statement itself needs repair' is firmer than the classifier. 'Ready' is also the name of the generated field that currently says 8, so reusing it for the 1 will confuse.",
+    "evidence": ".effort-summary.json counts: total_open 8, total_attackable 1, total_orphaned 1; seven open targets have class 'statement_finding'; tags: five are ['likely-bug'] only, two include 'statement-bug' (uv_stability, latticeGapSurvivesContinuumLimit_unconditional). .sorry-db stats 'ready': 8.",
+    "suggested_text": "Your own classifier says 1 is attackable and 7 are statement findings (two tagged statement-bug, five likely-bug): held until the statement is reviewed. (Item 5: \"8 open: 1 attackable, 7 held for statement review\".)"
+   },
+   {
+    "where": "Section B, B1: 'There is a second problem: the test could not have failed.'",
+    "severity": "overstated",
+    "problem": "This is true of the nine-entry A4 benchmark, and the report shows one window without saying it is the tightest. The README promise is wider: a pass or fail 'within declared tolerance' for every revised Validation file. The report did not check those other tolerances, and its next sentence cites a bottom-quark record that is not among the nine.",
+    "evidence": "I recomputed all nine windows in PhysProof/Foundations/Awareness/Empirical.lean:182-191 against the stored values: weak mixing angle (0.24 - 0.23129)/0.00004 = 218 sigma is the tightest; Z mass (91.1880 - 88)/0.0020 = 1,594; Rydberg about 36,000; the other six are above 190,000. README.md:166 'For every `Validation/*.lean` file whose experiment is revised by that release, PhysProof commits to publish the delta, the outcome (pass / fail within declared tolerance)'.",
+    "suggested_text": "There is a second problem: on the nine-entry A4 benchmark the test could not have failed. The tightest of the nine windows is the weak mixing angle's, [0.22, 0.24] against 0.23129 ± 0.00004, about 218 standard deviations from the nearest edge; the other eight are wider still. (The promise also covers every revised Validation file; I did not check those tolerances.)"
+   },
+   {
+    "where": "Section B, B1: 'No outcome exists anywhere in the tree.'",
+    "severity": "nit",
+    "problem": "No pass or fail outcome is published, which is the point. But the tree is not silent on the 2026 edition: one record (the Fermi constant) was refreshed to the 2025-update / 2026 value in session 726 and its docstring records the digit change. One clause would stop the sentence being contradicted. I could not check 'I confirmed it on PDG's site' (outside my network limit).",
+    "evidence": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean:361-370 'Measured Fermi constant G_F = 1.1663785(6)×10⁻⁵ GeV⁻² — the PDG 2025-update / PDG 2026 constants-table ... PDG table digit history: 2020 → …87 · 2022/2024 → …88 · 2025-revision/2026 → …85'; TopQuarkTest.lean:378 'CITED: PDG 2026 (G_F)'. No file states a held-out outcome (grep for 'PDG 2026' across PhysProof/, Papers/awareness/, docs/, .proposals.json, JOURNAL/continuity). META/audit-papers-source-2026-09-05.md:202 quote checks out.",
+    "suggested_text": "No pass or fail outcome is published anywhere in the tree. The only trace of the 2026 edition is one refreshed value, the Fermi constant in `HiggsTest.lean`."
+   },
+   {
+    "where": "Section B, B2 (whole paragraph)",
+    "severity": "unfair",
+    "problem": "The paragraph does not say that the Lean file and the paper already concede this weakness in general terms. The Lean docstring says the rich grade excludes only the canonical constant models, and the paper lists the Putnam re-modelling gap as open and says sham benchmarks can pass A4. What is new is narrower: a concrete, kernel-checked trivial system at the full rich grade, and its clash with one paper sentence. Without that, the owner may think the paper hid the gap.",
+    "evidence": "PhysProof/Foundations/Awareness/RichWitness.lean:205-207 '**Honest scope**: this excludes the *canonical constant models*, not every adversarial re-encoding — the paper §8.1 Putnam/Goodhart concession stands unchanged.' Papers/awareness/main.tex:305 'What remains open after session 706, stated up front ...: ... the Putnam-adversarial re-modeling gap'; :444 'Adversarial Goodhart ... remains a genuine hole: a system deliberately designed to pass exactly PDG 2024 could add sham benchmarks with crafted agreement'. The sentence that clashes: main.tex:216 'where it is not (no rich extension of the thermostat exists ...). The name ``awareness'' is defended only at the rich grade'. Probe re-run today (/home/mischa/projects/PhysProof-scratch/claude-codebase-audit-2026-11-09/critic/echoswitch.out): echoSwitch_isAwareRich depends on [propext, Classical.choice, Quot.sound], exit 0.",
+    "suggested_text": "Add after \"Lean's three axioms.\": The Lean file and the paper already concede the general point: `RichWitness.lean:205` says the rich grade excludes only the canonical constant models, and the paper lists the Putnam re-modelling gap and sham benchmarks as open holes. What is new is a concrete example that needs no cleverness, and it sits badly with one sentence (`main.tex:216`): that satisfaction is not cheap at the rich grade and that the name is defended there. Then replace the thermostat sentence with: The rich grade excludes constant-map systems, not trivial systems in general."
+   },
+   {
+    "where": "Section B, B2: 'with your thermodynamic numbers copied'",
+    "severity": "nit",
+    "problem": "Five of the six numbers are copied; stored bits is 1 in the probe and 10^12 in PhysProof's own dossier.",
+    "evidence": "META/claude-codebase-audit-2026-11-09/echo-switch-rich-grade.lean.txt 'storedBits := 1'; PhysProof/Foundations/Awareness/Thermo.lean:231-237 bfThermo 'storedBits := 10 ^ 12' (temperature 295, energy 1/10^15, erasures 1, radius 1/10, mass 1 are the same).",
+    "suggested_text": "with your thermodynamic numbers copied (stored bits set to 1)"
+   }
+  ],
+  "verdict": "The title block, short answer, menu, A and B can go to the owner once these 24 issues are fixed: every cited file, line, quote and command reproduced and the echo-switch probe re-ran clean (three axioms, exit 0), but A1 omits the second Yang-Mills axiom, two short-answer sentences contradict the report's own rows, and A2, A3, A4, A5, A8 and B2 leave out disclosures or proved facts that change what the owner should do; not checked by me: the PDG site, the deployed commit, and the live rendering of the Phase 5 band (verified from source and registry only). Issues file: /home/mischa/projects/PhysProof-scratch/claude-codebase-audit-2026-11-09/critic/facts-AB.json"
+ },
+ "facts-CG": {
+  "key": "facts-CG",
+  "checked": 104,
+  "issues": [
+   {
+    "where": "D, bullet 'An axiom that is provable today' (typeCheck_sound)",
+    "severity": "unfair",
+    "problem": "Presented as a new finding with a proposal to make it a theorem. The source already says exactly this, holds its own kernel-checked witness, and records that keeping it as an axiom was an owner decision in session 919 (one of nine registered 'degenerate statement' axioms, 'no count moves'). The proposal asks Mischa to reverse a recorded decision without saying so.",
+    "evidence": "PhysProof/Foundations/Metatheory/Soundness.lean:325-335 'DEGENERATE STATEMENT (s919) ... the statement is provable without this axiom ... Kernel-checked witness: `typeCheck_sound_free` ... Kept as an axiom deliberately (owner decision, s919) pending a restatement'. PhysProof/Axioms/DegenerateStatements.lean:72 lists \"typeCheck_sound\" under 'Owner decision (s919): KEEP these as axioms, relabelled'. JOURNAL/continuity/9733795e-f1fc-4c3a-83f5-14718f3b7962.json: 'the nine degenerate axioms are kept'. findings.json lean-foundations-info-07 'overlap' cites only the older s253 note and missed the s919 banner.",
+    "suggested_text": "**An axiom you chose to keep, with a cost worth a second look.** `typeCheck_sound` is one of the nine axioms session 919 registered as degenerate: the checker is a stub that never accepts, so the statement is provable in one line (the tree already holds the witness `typeCheck_sound_free`; I re-ran it, `typecheck-sound.lean.txt`). You decided then to keep all nine as labelled axioms pending restatement. One argument for revisiting this one: as a theorem, the build would break on the day a real checker replaces the stub; as an axiom, it silently becomes a real assumption. Your call (level 3, reverses the s919 decision for this axiom)."
+   },
+   {
+    "where": "F, bullet 'README'",
+    "severity": "wrong",
+    "problem": "'It keeps every AUTO-STATE marker' is false: the outline itself lists five markers it drops from the README. Two smaller slips in the same bullet: the outline file is 40 lines, not 39, and the first `git clone` is at README.md:505, about 6,165 words in (the Building block at :515 is the one at about 6,230).",
+    "evidence": "META/claude-codebase-audit-2026-11-09/proposed-readme-outline.md:37-40 'AUTO-STATE markers kept: [16 names]. New: open-list, pillars, tree. Dropped from the README only: axioms:trust-avg ..., axioms:coverage-pct, dashboard-nodes, heartbeats, briefing-sections.' `wc -l` on the outline = 40. `grep -n 'git clone' README.md` = lines 505 and 515.",
+    "suggested_text": "The auditor's replacement outline is `proposed-readme-outline.md`. It keeps 16 of the AUTO-STATE markers, adds three, drops five from the README only (trust average, coverage percentage, dashboard nodes, heartbeats, briefing sections), and puts \"what is true today\" and \"check it yourself\" on the first screen."
+   },
+   {
+    "where": "E, Bugs, third bullet ('Any page with a trailing slash returns 404')",
+    "severity": "wrong",
+    "problem": "False as written. Paper routes and the Atlas accept a trailing slash; only the other pages return the bare 404. The nine-byte 404 and the /in-verse-elephant claim are correct.",
+    "evidence": "Live GETs on 2026-11-11: /yang-mills/ 200, /in-verse/ 200, /awareness/ 200, /atlas/ 200; /validation/ 404 (9 bytes 'Not found'), /results/ 404, /progress/ 404. findings.json dash-legibility-pages-05: 'Paper routes accept a trailing slash; /results/, /validation/, /glossary/ ... all return that bare 404'.",
+    "suggested_text": "A 404 is nine bytes of plain text. Paper pages accept a trailing slash, but `/validation/`, `/results/`, `/progress/` and the other non-paper pages return that 404."
+   },
+   {
+    "where": "How this was checked, first paragraph ('80 more findings', 'remaining 167')",
+    "severity": "wrong",
+    "problem": "The numbers do not add up as written: 18 + 80 + 167 = 265, not 259. findings.json has 80 findings with a re-check note, but 6 of them are among the skeptics' 18, so 74 more were re-opened. Also 17 of the 80 are marked 'rechecked-partly' (core reproduced, a part not re-derived), which the paragraph does not say.",
+    "evidence": "findings.json status counts: single-source 167, rechecked 58, rechecked-partly 16, agent-partly 7, agent-confirmed 5, rechecked+agent-confirmed 4, rechecked+agent-partly 1, rechecked-partly+agent-partly 1 (total 259; 80 carry 'recheck', 18 carry 'agent_verdict', 6 carry both).",
+    "suggested_text": "When the limit reset I re-opened the evidence for 80 findings myself (6 of them among the skeptics' 18), with direct commands and two kernel probes. For 17 of the 80 I reproduced the core and left a part un-derived; the notes say which part. That leaves 167 single-source findings: one auditor, exact evidence, not independently re-checked."
+   },
+   {
+    "where": "E, Bugs, first bullet ('Argon silently drops the end of the library')",
+    "severity": "overstated",
+    "problem": "Not silent: when the cap bites, the header pill prints 'N of M drawn' and the ledger drawer adds 'N DRAWN'. The finding itself calls this 'the only disclosure'. The numbers (32,768 cap, 35,676 live declarations) are right.",
+    "evidence": "dashboard/src/argon/decode.js:391-395 `sub: capped ? `${fmtNum(m.drawnDecl)} of ${fmtNum(m.atlasCount)} drawn``; dashboard/src/argon/app.js:1687-1688 ' · N DRAWN'. findings.json dash-atlas-argon-03: 'The only disclosure is a small sub-label 31,942 of 35,676 drawn'. Live /api/atlas/manifest/v2 counts.decls = 35676.",
+    "suggested_text": "**Argon drops the end of the library, with only a small \"31,942 of 35,676 drawn\" label to say so.** Its cap is 32,768 bodies (`dashboard/src/argon/wasm-kernel.js:5`); the live atlas has 35,676 declarations. The auditor reports the cut removes the whole Awareness region and all 32 permanent sorries."
+   },
+   {
+    "where": "C, feature 1 ('It would have caught A1, A3, A4, A5, A6, A7 and A11')",
+    "severity": "overstated",
+    "problem": "The checker is described with three rules (names a missing declaration; calls proved something that carries a project axiom; hand-written number beside a generated one). Those catch A1 and A5 (missing declarations) and plausibly A6 and A11. They do not catch A4 or A7, where the named theorem exists, is proved and carries no project axiom but says less than the prose, nor A3, which is a verdict string from a script.",
+    "evidence": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:243-250 `theorem K_hasGap_bounded : gapDetectorLength ≤ 95 := by ... decide` with comment 'the trace is now empty'. PhysProof/Targets/SpectralGapHierarchy.lean:261 `theorem spectral_gap_hierarchy` exists and is proved. findings.json docs-readme-13 claims only 'would have caught findings 01, 03 and 06'.",
+    "suggested_text": "It would have caught A1 and A5 outright (names that do not exist), and A6 and A11 once those claims are listed with their status. A3, A4 and A7 need one more rule each: run the cited command and compare, and record once, by hand, what each named theorem actually states."
+   },
+   {
+    "where": "How this was checked, first paragraph ('Everything in the menu and in sections A and B is from that re-checked set')",
+    "severity": "overstated",
+    "problem": "Menu items 4 and 10 rest on findings that findings.json marks single-source: the welcome card and the 'a/b' header reading, 'no light way to check one theorem' and 'no way to report an error'. Item 5 includes six single-source theorems (it does say 'reported'). I spot-checked two of the single-source facts and they hold, so the fix is this sentence, not the menu.",
+    "evidence": "findings.json statuses: dash-legibility-home-03 single-source, dash-legibility-home-04 single-source, docs-newcomer-path-03 single-source, docs-newcomer-path-06 single-source, lean-qft-constructive-01 single-source. Spot checks: dashboard/src/html/client-app.js:6354-6379 stores the welcome dismissal in localStorage; :7096 'the work' pill label.",
+    "suggested_text": "Sections A and B and menu items 1, 2, 3, 6, 7, 8, 9 and 11 are from that re-checked set. Items 4 and 10, and six of the theorems in item 5, rest on single-source findings."
+   },
+   {
+    "where": "G, bullet 'Workers cannot commit dashboard changes'",
+    "severity": "overstated",
+    "problem": "They can, with a bypass variable that the script documents and labels 'NOT recommended'. The real finding is that the only way through is a bypass and that no worker-facing doc says so.",
+    "evidence": "scripts/check-dashboard-build.sh:14 '# Bypass (only for a genuinely intentional WIP commit): SKIP_DASHBOARD_CHECK=1.' and :18 `[ \"${SKIP_DASHBOARD_CHECK:-0}\" = \"1\" ] && exit 0`; docs/SESSION-PROTOCOL.md:434 lists the variable. findings.json tool-tests-ci-01 title: 'cannot commit dashboard changes or a merge of main without bypassing a hook the docs say not to bypass'.",
+    "suggested_text": "**Workers can commit dashboard changes only by bypassing the gate.** The pre-commit gate runs the full dashboard build (`scripts/check-dashboard-build.sh:46`); a worker worktree has no `node_modules` and the setup script does not provide them, so the commit is blocked unless the worker sets `SKIP_DASHBOARD_CHECK=1`, which the script calls not recommended."
+   },
+   {
+    "where": "D, bullet 'The free scalar field's last axiom is already a theorem'",
+    "severity": "overstated",
+    "problem": "The bullet sits under 're-checked unless marked', but the re-check note says the import-order argument was not re-derived, and the skeptic's verdict was 'partly': the retirement is more than a move (five blocks into a new file, imports re-pointed) and the plan's line numbers are from an older commit, so the 'one session' price in item 7 needs re-measuring. The theorem and axiom line references are right.",
+    "evidence": "findings.json lean-qft-fields-04 recheck note: 'the import-order argument was not re-derived'; agent_verdict: 'The retirement is more than one file move ... the move needs re-measuring before pricing it at one session'. PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean:10-12: 'Removing it requires an acyclic extraction of the mass-shell layer'.",
+    "suggested_text": "`freeScalarField_locality_constructed` (`FreeScalarLocality.lean:21`) proves what `freeScalarField_locality_axiom` assumes; a skeptic's probe confirmed it on Lean's three axioms. The axiom stays declared because the proof sits downstream of `ScalarField.lean`; retiring it means moving the mass-shell layer into its own file. The plan is in `META/free-scalar-locality-2026-10-23/`; its line numbers are a month old, so re-measure before pricing it. This is item 7."
+   },
+   {
+    "where": "C, feature 6 ('B2 and the classical Yang-Mills finding in section D are what this would have caught')",
+    "severity": "overstated",
+    "problem": "The classical Yang-Mills defect was already caught, by the project's own witness census in session 905, and is recorded in the file as two kernel theorems and a docstring saying every theorem that binds an `AdjointRep` is about the trivial representation alone. What is open is the two headline docstrings and a repair item, which a witness registry alone would not add.",
+    "evidence": "PhysProof/Physics/Classical/YangMillsClassical.lean:332-344 'Inhabitation guard (session 905) ... It is also the ONLY inhabitant ... Every theorem in this file binding `(Ad : AdjointRep G gAlg)` is therefore a theorem about the trivial representation alone. Named def rather than example so the witness census sees a producer.'",
+    "suggested_text": "B2 is what this would have caught. The classical Yang-Mills finding in section D shows the other half: your witness census did catch it in session 905, but nothing made the headline docstrings or a repair item follow. A registered failing example per headline predicate would make that step part of the build."
+   },
+   {
+    "where": "G, first bullet (the build hook)",
+    "severity": "overstated",
+    "problem": "The hook triggers on any command containing the phrase, but it posts an event only when that command's output also contains a Lean error line or a success sentence; a plain search usually prints neither. And per the finding the event is stamped with the main checkout's commit and session, which is the harmful part; 'emits from whatever checkout the session sits in' does not say that.",
+    "evidence": ".claude/hooks/auto-emit-build.sh:32 `[ -z \"$combined\" ] && exit 0`, :35 error-line grep, :45 `grep -qE 'Build completed successfully|targets are up to date'`; the only emit calls are at :44 and :52. findings.json tool-makefile-scripts-01: 'A grep, cat, git log or echo that mentions the phrase and prints a matching line therefore publishes a false clean or N error(s) build event. emit.sh redirects any worktree to the main checkout, so the event carries main's commit hash and branch'.",
+    "suggested_text": "`.claude/hooks/auto-emit-build.sh:18-21` triggers on any shell command whose text contains the build phrase, even a search. If that command's output happens to contain a success sentence or a Lean error line, it posts a \"clean\" or \"N errors\" build event, stamped with the main checkout's commit and session. The build wrapper already emits for real builds, so the hook can be deleted."
+   },
+   {
+    "where": "G, bullet 'Licence headers'",
+    "severity": "unfair",
+    "problem": "Two things are left out. NOTICE.md already records this exact contradiction as an open owner decision; what is new is the growth from 40 files to 183. And the two numbers read as separate sets, but every one of the 155 Apache files is also among the 183. The finding also lists four files whose Apache header is correct (third-party code).",
+    "evidence": "NOTICE.md:63-69: '40 Lean files carry per-file copyright headers that contradict the repo-wide CC0 dedication ... Choosing a uniform header policy is a license decision and therefore user-only'. grep under PhysProof/: 'All rights reserved' in 183 files; 'Apache 2.0 license as described in the file LICENSE' in 155 files; both phrases in 155. findings.json docs-newcomer-path-11 names SchurHadamard.lean and three Minlos ports as genuine Apache files.",
+    "suggested_text": "**Licence headers.** 183 Lean files say \"All rights reserved\", and 155 of those also cite an Apache licence \"in the file LICENSE\"; `LICENSE` is CC0. `NOTICE.md` already lists this as your open decision but gives the count as 40 (June); the auditor reports most of the 183 were added in October and November and that four are real third-party Apache files."
+   },
+   {
+    "where": "D, 'Stale claims inside Lean files', first sentence (horizontalLift_unique)",
+    "severity": "unfair",
+    "problem": "True for the docstring, but the comment directly under the proof already carries the correction (dated 2026-10-06) and tells agents not to attack the statement as typed. Only the docstring is stale; the sentence reads as if the file does not know.",
+    "evidence": "PhysProof/Geometry/FiberBundle/Connection.lean:1643-1650: '-- s920 correction (2026-10-06): ... As typed it is choice-dependent ... and jointly unsatisfiable with `horizontalLift_exists_unconditional` ... Do not attack it further as typed; see decision `s920-horizontal-lift-restatement`.' Docstring quote confirmed at :1617.",
+    "suggested_text": "`horizontalLift_unique`'s docstring still says \"unique solution by Picard-Lindelöf\" (`Connection.lean:1617`); the comment under its own proof (`:1643`) already says the pair cannot both be proved as typed. The docstring is what a reader sees first."
+   },
+   {
+    "where": "F, bullet 'CLAUDE.md's generated block'",
+    "severity": "unfair",
+    "problem": "The list also holds sessions 396 and 394, and CLAUDE.md already warns about it: the block is headed 'Closures extracted from historical journals', the intro says the list 'can omit newer work', and the cut is labelled '(truncated — see the journal)'. The finding behind this bullet is single-source in findings.json and the bullet is not marked so (the facts do check out against the file).",
+    "evidence": "CLAUDE.md:15 'Its journal-derived closure list can omit newer work and does not establish present theorem status'; CLAUDE.md:39-50 lists sessions 905, 905, 904, 904, 649, 649, 450, 450, 450, 396, 394, 394; CLAUDE.md:60 '…(truncated — see the journal)'. findings.json docs-contract-04 status: single-source.",
+    "suggested_text": "**CLAUDE.md's generated block** says its closure list can omit newer work, and it does: the twelve entries are from sessions 905, 904, 649, 450, 396 and 394. The auditor reports the script matches a journal line shape no session has used since 905. \"Next Priority\" is cut after 2 of 6 items, and the two kept ones point at labels (D1, D2, D13) the reader cannot see."
+   },
+   {
+    "where": "How this was checked, first paragraph ('one area, repository hygiene, never ran')",
+    "severity": "unclear",
+    "problem": "A reader cannot tell what never ran. findings.json has 27 units including `lean-hygiene` with 9 findings (5 re-checked; section G quotes them: META weight, the 22,798-line file, hosted CI). And the skeptic pass did not miss one area: it reached only 3 of the 27.",
+    "evidence": "findings.json: 27 distinct 'unit' values; 'agent_verdict' is present only in units lean-targets (8), lean-qft-fields (8) and lean-qft-constructive (2); unit lean-hygiene has 9 findings.",
+    "suggested_text": "Independent skeptics were to re-check every finding. **The weekly usage limit stopped that pass after 18 findings in three of the 27 areas** (9 confirmed, 9 corrected). [If a 28th auditor was planned and never ran, name it here and say what it would have covered that `lean-hygiene` did not.]"
+   },
+   {
+    "where": "F, bullet 'Project instructions'",
+    "severity": "unclear",
+    "problem": "'The text this thread received' gives the owner nothing to open. The text is a tracked file and the three quoted points are in it.",
+    "evidence": "META/claude-project/PROJECT-INSTRUCTIONS.md:13 'Read `CLAUDE.md`, `AUTONOMY.md`, `DIRECTIVES.md` ..., `PROTOCOLS.md`, `OPERATIONS.md`, and `docs/*.md`. This is the session contract'; :28 '`make session` (start + briefing) · `make end MSG=\"…\"` ... · `make integrity` (47 checks)'. README.md:200 says 49.",
+    "suggested_text": "**Project instructions.** `META/claude-project/PROJECT-INSTRUCTIONS.md` (the text pasted into the claude.ai Project) still says to read every `docs/*.md` (`:13`), lists `make session` and `make end` as entry points and says 47 checks (`:28`; there are 49)."
+   },
+   {
+    "where": "How this was checked, Limits, second bullet ('the 59 `Grid*` files')",
+    "severity": "unclear",
+    "problem": "There are 96 `Grid*` Lean files: 59 in `Targets/` and 37 in `Physics/Quantum/`. The bullet does not say which 59, or whether the other 37 were read.",
+    "evidence": "`git ls-files 'PhysProof/*.lean' | grep '/Grid[^/]*\\.lean$'` gives 96: 59 under PhysProof/Targets, 37 under PhysProof/Physics/Quantum.",
+    "suggested_text": "... and the 59 `Targets/Grid*` files were sampled, not read. [Add whether the 37 `Physics/Quantum/Grid*` files were read or sampled.]"
+   },
+   {
+    "where": "D, bullet 'Theorems counted \"genuine\" that their own docstrings call empty'",
+    "severity": "nit",
+    "problem": "'Two skeptics confirmed the pattern' is fair, but both verdicts were 'partly': each trimmed its auditor's list (8 to 6 in Targets, 9 to 6 clear cases in the QFT files), which is where the menu's 'twelve' comes from. 'The QFT axioms' is also a loose name for the area (LCQFT, Epstein-Glaser and ScalarField files).",
+    "evidence": "findings.json lean-targets-03 agent_verdict.verdict 'partly' ('fits five directly ... and pregeometry_thesis_unconditional by composition. It does not fit bousso ... or yang_mills_lattice_mass_gap'); lean-qft-fields-03 agent_verdict.verdict 'partly' ('Six are clear cases').",
+    "suggested_text": "Two skeptics confirmed the pattern and trimmed the lists: 12 of the 17 named theorems in `Targets/` and the QFT field files fit the registry's own definition. A third area (six more) is single-source."
+   },
+   {
+    "where": "E, Legibility item 5 (/paper-manifests), and the 'Reported, not re-run' lines in E and G",
+    "severity": "nit",
+    "problem": "(a) `site-registry.js:75` is the /growth entry; :79 is /paper-manifests. The finding covers both pages and only /paper-manifests was screenshotted. (b) 'Node cards show Axiom 100%' is listed as reported-only, but findings.json marks it rechecked-partly (the scoring rule was re-read, the live bars were not). (c) '49 of 177 test files are run by nothing' has a second auditor who counted 40 of 175.",
+    "evidence": "dashboard/src/lib/site-registry.js:75 `href: '/growth'`, :79 `href: '/paper-manifests'`; findings.json dash-legibility-pages-02 recheck: '/growth was not screenshotted'; lean-qft-constructive-03 status rechecked-partly; tool-makefile-scripts-02 '40 of 175' against tool-tests-ci-03 '49 of 177'.",
+    "suggested_text": "(a) `/paper-manifests` is unreadable in the light theme: white title, near-invisible numbers (screenshot `paper-manifests-light.png`; `site-registry.js:79` has no dark-only flag, and the auditor reports the same for `/growth`, `:75`). (c) Reported, not re-run: 40 to 49 of about 176 test files are run by nothing (two auditors, two counts)."
+   },
+   {
+    "where": "E, 'Solid, per the auditors' ('write routes are protected')",
+    "severity": "nit",
+    "problem": "The evidence folder holds two single-source findings that qualify this and are mentioned nowhere in the report: a malformed authenticated POST can take the dashboard down, and the public /api/analytics route lets an anonymous visitor trigger KV writes and upstream API calls with no rate limit.",
+    "evidence": "findings.json dash-worker-api-06 (single-source) and dash-worker-api-07 (single-source): 'GET /api/analytics needs no key ... a miss on any of them runs 2 or 3 GraphQL requests with CF_ANALYTICS_TOKEN and one KV put ... No rate limit applies'.",
+    "suggested_text": "... write routes need a key (two single-source findings in the index qualify this: unvalidated bodies on two write routes and an unthrottled public analytics route) ..."
+   },
+   {
+    "where": "G, bullet 'The session briefing is 200,923 bytes'",
+    "severity": "nit",
+    "problem": "The quoted guide sentence does not limit the briefing's size, so the contrast is weaker than it reads. The same guide gives the mismatch directly: a typical size of about 80 KB.",
+    "evidence": "docs/BRIEFING-SYSTEM.md:34-36 'the first 10KB of the briefing (the BRIEF layer) now contains the entire strategic load-bearing signal. If Claude reads only those 10KB, it gets 80% of what it needs'; docs/BRIEFING-SYSTEM.md:539 '| Size typical | ... | **~80 KB**'. Main checkout .session-briefing.md = 200,923 bytes.",
+    "suggested_text": "**The session briefing is 200,923 bytes**, about 50,000 tokens at every session start. Its guide gives a typical size of about 80 KB and says the first 10 KB carry the signal (`docs/BRIEFING-SYSTEM.md:34`, `:539`)."
+   }
+  ],
+  "verdict": "Sections C to G, the method section and the file list can go to the owner once the three false sentences (README outline \"keeps every AUTO-STATE marker\", \"any page with a trailing slash returns 404\", the 18 + 80 + 167 arithmetic) and the typeCheck_sound bullet (which omits the owner's own s919 decision to keep that axiom) are fixed; the other 17 issues are wording and disclosure repairs, and every other file:line reference, count and quote I opened (about 100) matched the tree at 768f3ac68 or the live site."
+ }
+}
