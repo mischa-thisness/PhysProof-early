@@ -358,7 +358,21 @@ async function checkServedSpaScripts() {
     console.error('  ERROR: rendered SPA has no inline script to parse; the scan looks broken');
     errors++;
   } else {
-    console.log(`  SPA inline scripts: V8 syntax OK (${parsed} scripts, ${chars.toLocaleString()} chars)`);
+    // Mirror scripts/deploy-dashboard.sh Layer 2 exact regex: <script>(.*?)</script>
+    const bareScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+    const mainScript = bareScripts.reduce((best, cur) => (cur.length > best.length ? cur : best), '');
+    if (mainScript.length < 50000) {
+      console.error(`  ERROR: deploy-dashboard.sh Layer 2 check would fail or only parse helper script: largest bare <script>...</script> is ${mainScript.length} chars (< 50,000)`);
+      errors++;
+    } else {
+      try {
+        new vm.Script(mainScript, { filename: 'spa-deploy-layer2-main.js' });
+        console.log(`  SPA inline scripts: V8 syntax OK (${parsed} scripts, ${chars.toLocaleString()} chars; Layer 2 main inline script ${mainScript.length.toLocaleString()} chars)`);
+      } catch (e) {
+        console.error(`  ERROR: deploy-dashboard.sh Layer 2 main inline <script> fails V8 parse: ${e.message}`);
+        errors++;
+      }
+    }
   }
 }
 

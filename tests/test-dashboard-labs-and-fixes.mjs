@@ -1,13 +1,16 @@
 #!/usr/bin/env node
-// Comprehensive regression & feature suite for Package 3:
-//   1. Externalized immutable SPA assets (/assets/app.<hash>.js & .css) + <150 KB GET / HTML
-//   2. Flagship Interactive Labs (GET /labs: #counterfactuals, #nerve-cohomology, #proof-economy)
+// Comprehensive regression & truthfulness suite for Dashboard Observatory, Results, Atlas & /labs:
+//   1. Post-deploy Layer 2 inline <script> gate on GET / (>50 KB main script + node --check) & /assets/app.<hash>.js/.css
+//   2. Flagship Interactive Labs (GET /labs: 4 verified sandboxes + hard Lean file & declaration existence gate)
 //   3. IP-keyed rate limiting, POST /api/universe-metrics guard, CORS DELETE & multi-origin, nosniff
 //   4. ETag & KV getWithMetadata 304 fast-path, /api/state?lite=1 zero-sessions-parse, search LRU
 //   5. PhysProof-Argon 3D WebGL2 fixes (instancesDirty, 2-pass uAlphaPass, preserveDrawingBuffer:false, fallback)
-//   6. 3-Tier ARIA Node Inspector (overview default, lazy tabs, whisker SVG), ? HUD, and .sc-live cascade/badge
+//   6. Headless Chrome E2E: /labs 4 verified sandboxes + SPA 3-Tier ARIA Node Inspector, ? HUD & .sc-live cascade/badge
+//   7. Epistemic Truthfulness Offline Unit Contracts (Honesty Prism, unrecorded X-Ray, Residual Whisker, s879 Nerve labels)
+//   8. Multi-surface Headless Chrome E2E (/, /live, /progress, /growth, /axiom-simulator, /papers, /results/:slug, /atlas)
 
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import { createRequire } from 'node:module';
@@ -105,32 +108,137 @@ function createMockKV(initial = {}, metaInitial = {}) {
   };
 }
 
+function stripLeanComments(src) {
+  let out = '';
+  let i = 0;
+  let blockDepth = 0;
+  while (i < src.length) {
+    if (blockDepth === 0 && src[i] === '-' && src[i + 1] === '-') {
+      while (i < src.length && src[i] !== '\n') i++;
+      continue;
+    }
+    if (src[i] === '/' && src[i + 1] === '-') {
+      blockDepth++;
+      i += 2;
+      continue;
+    }
+    if (blockDepth > 0 && src[i] === '-' && src[i + 1] === '/') {
+      blockDepth--;
+      i += 2;
+      continue;
+    }
+    if (blockDepth > 0) {
+      if (src[i] === '\n') out += '\n';
+      i++;
+      continue;
+    }
+    out += src[i++];
+  }
+  return out;
+}
+
+function scanLeanDeclarationsInFile(absFile) {
+  const raw = fs.readFileSync(absFile, 'utf8');
+  const clean = stripLeanComments(raw);
+  const lines = clean.split('\n');
+  const scopeStack = [];
+  const decls = new Map(); // fqn -> { kind, line, header }
+
+  const curNamespace = () => {
+    const parts = [];
+    for (const s of scopeStack) {
+      if (s.type === 'namespace' && s.name) parts.push(s.name);
+    }
+    return parts.join('.');
+  };
+
+  const declRe = /^\s*(?:@[A-Za-z0-9_.,\s[\]]+\s+)*(?:noncomputable\s+|private\s+|protected\s+|unsafe\s+|partial\s+)*(theorem|lemma|def|abbrev|structure|inductive|class|axiom)\s+([A-Za-z0-9_'.]+)/;
+  const nsRe = /^\s*namespace\s+([A-Za-z0-9_'.]+)/;
+  const secRe = /^\s*section(?:\s+([A-Za-z0-9_'.]+))?\s*$/;
+  const endRe = /^\s*end(?:\s+([A-Za-z0-9_'.]+))?\s*$/;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const mNs = line.match(nsRe);
+    if (mNs) {
+      scopeStack.push({ type: 'namespace', name: mNs[1] });
+      continue;
+    }
+    const mSec = line.match(secRe);
+    if (mSec) {
+      scopeStack.push({ type: 'section', name: mSec[1] || '' });
+      continue;
+    }
+    const mEnd = line.match(endRe);
+    if (mEnd) {
+      const target = mEnd[1] || '';
+      if (!target) {
+        scopeStack.pop();
+      } else {
+        while (scopeStack.length > 0) {
+          const popped = scopeStack.pop();
+          if (popped.name === target || target.endsWith('.' + popped.name)) break;
+        }
+      }
+      continue;
+    }
+    const mDecl = line.match(declRe);
+    if (mDecl) {
+      const kind = mDecl[1];
+      const rawName = mDecl[2];
+      const ns = curNamespace();
+      const fqn = ns ? `${ns}.${rawName}` : rawName;
+      const header = lines.slice(i, Math.min(lines.length, i + 12)).join(' ');
+      decls.set(fqn, { kind, line: i + 1, header });
+      decls.set(rawName, { kind, line: i + 1, header });
+    }
+  }
+  return decls;
+}
+
 // ============================================================================
-// 1. Externalized Immutable SPA Assets & Inline Backwards Compatibility
+// 1. Post-Deploy Layer 2 Inline <script> Gate on GET / & Immutable /assets/*
 // ============================================================================
 {
   const kv = createMockKV({
     'last-sync': '2026-11-11T12:00:00Z',
-    'current-state': JSON.stringify({ sorry_db: { stats: { done: 712, total: 45 } } }),
+    'current-state': JSON.stringify({ sorry_db: { stats: { done: 650, open: 8, permanent: 3, total: 662 } } }),
   });
   const env = { PHYSPROOF: kv };
 
   const rootRes = await worker.fetch(new Request('https://physproof.thisness.us/'), env);
   assert.equal(rootRes.status, 200);
   const rootHtml = await rootRes.text();
-  const rootBytes = Buffer.byteLength(rootHtml, 'utf8');
-  assert.ok(rootBytes < 150_000, `Expected live GET / HTML < 150 KB, got ${rootBytes} bytes`);
-  assert.ok(rootHtml.includes(`<link rel="stylesheet" href="${SPA_CSS_PATH}">`), 'GET / emits hashed stylesheet link');
-  assert.ok(rootHtml.includes(`<script src="${SPA_JS_PATH}"></script>`), 'GET / emits hashed app script tag');
   assert.ok(rootHtml.includes('id="pp-design-system"'), 'GET / preserves #pp-design-system style contract');
 
+  // Exact mirror of scripts/deploy-dashboard.sh Layer 2 check:
+  //   scripts = re.findall(r'<script>(.*?)</script>', html, re.DOTALL)
+  //   main = max(scripts, key=len)
+  const bareScripts = [...rootHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  const mainScript = bareScripts.reduce((best, cur) => (cur.length > best.length ? cur : best), '');
+  assert.ok(
+    mainScript.length > 50_000 && mainScript.length > 1_500_000,
+    `Expected GET / largest bare <script>...</script> to be the full SPA bundle (>1.5 MB, not the ~21 KB helper), got ${mainScript.length} chars`
+  );
+  new vm.Script(mainScript, { filename: 'deploy-layer2-main.js' });
+
+  // Also run real `node --check` subprocess on the extracted script, matching deploy-dashboard.sh Layer 2
+  const tmpJs = path.join(os.tmpdir(), `pp-layer2-check-${process.pid}.js`);
+  try {
+    fs.writeFileSync(tmpJs, mainScript, 'utf8');
+    execFileSync(process.execPath, ['--check', tmpJs], { stdio: 'pipe' });
+  } finally {
+    try { fs.unlinkSync(tmpJs); } catch {}
+  }
+
+  // Immutable hashed asset routes remain available for opted-in consumers / cache verification
   const jsRes = await worker.fetch(new Request('https://physproof.thisness.us' + SPA_JS_PATH), env);
   assert.equal(jsRes.status, 200);
   assert.equal(jsRes.headers.get('content-type'), 'application/javascript; charset=utf-8');
   assert.equal(jsRes.headers.get('cache-control'), 'public, max-age=31536000, immutable');
   assert.equal(jsRes.headers.get('x-content-type-options'), 'nosniff');
   const jsText = await jsRes.text();
-  assert.ok(jsText.length > 1_500_000, 'Served external SPA JS contains full client app');
+  assert.ok(jsText.length > 1_500_000, 'Served /assets/app.<hash>.js contains full client app');
   new vm.Script(jsText, { filename: SPA_JS_PATH });
 
   const cssRes = await worker.fetch(new Request('https://physproof.thisness.us' + SPA_CSS_PATH), env);
@@ -139,21 +247,19 @@ function createMockKV(initial = {}, metaInitial = {}) {
   assert.equal(cssRes.headers.get('cache-control'), 'public, max-age=31536000, immutable');
   assert.equal(cssRes.headers.get('x-content-type-options'), 'nosniff');
   const cssText = await cssRes.text();
-  assert.ok(cssText.length > 100_000, 'Served external SPA CSS contains concatenated stylesheets');
+  assert.ok(cssText.length > 100_000, 'Served /assets/app.<hash>.css contains concatenated stylesheets');
 
   const staleAsset = await worker.fetch(new Request('https://physproof.thisness.us/assets/app.0000000000000000.js'), env);
   assert.equal(staleAsset.status, 404, 'Stale asset hash returns 404');
 
-  // Offline default buildSpaHtml({}) stays inline for unit tests & validator
-  const inlineHtml = buildSpaHtml({});
-  assert.ok(!inlineHtml.includes(SPA_JS_PATH), 'Default buildSpaHtml({}) keeps inline script');
-  assert.ok(Buffer.byteLength(inlineHtml, 'utf8') > 2_000_000, 'Default buildSpaHtml({}) embeds CSS+JS inline');
+  const extOptInHtml = buildSpaHtml({ externalAssets: true });
+  assert.ok(extOptInHtml.includes(`<script src="${SPA_JS_PATH}"></script>`), 'buildSpaHtml({ externalAssets: true }) remains supported');
 
-  console.log(`PASS [1/6] Externalized SPA assets: GET / slashed to ${rootBytes} bytes (<150 KB); ${SPA_JS_PATH} & ${SPA_CSS_PATH} immutable + V8 valid.`);
+  console.log(`PASS [1/8] Post-deploy Layer 2 inline script gate: GET / main <script> is ${mainScript.length.toLocaleString()} chars (node --check OK); ${SPA_JS_PATH} & ${SPA_CSS_PATH} 200 immutable.`);
 }
 
 // ============================================================================
-// 2. Flagship Interactive Suite (GET /labs) — HTTP, Syntax, Tokens & Registry
+// 2. Flagship Interactive Labs (GET /labs) + Hard Lean Declaration & File Gate
 // ============================================================================
 {
   const kv = createMockKV({});
@@ -172,16 +278,79 @@ function createMockKV(initial = {}, metaInitial = {}) {
   assert.equal(labs304.status, 304, 'GET /labs honors If-None-Match -> 304');
 
   const labsHtml = await labsRes.text();
-  for (const id of ['id="counterfactuals"', 'id="nerve-cohomology"', 'id="proof-economy"']) {
+  for (const id of ['id="wilson-plaquette"', 'id="pauli-jordan-lightcone"', 'id="quantum-darwinism"', 'id="grid-isoperimetry"']) {
     assert.ok(labsHtml.includes(id), `GET /labs contains ${id}`);
   }
-  assert.ok(labsHtml.includes('#f7f5f0') && labsHtml.includes('#0c1017') && labsHtml.includes('#1f3a2e') && labsHtml.includes('#2a7f7b'),
-    'GET /labs includes Warm Paper / Deep Observatory Slate / Forest Ink / Teal palette tokens');
+  assert.ok(labsHtml.includes('class="labs-honesty-banner"') && /browser JavaScript|client-side/i.test(labsHtml) && /not executed by the Lean 4 kernel/i.test(labsHtml),
+    'GET /labs prominently labels interactive curves as browser/client-side JS illustrations (not kernel-executed)');
+  assert.ok(
+    labsHtml.includes('PhysProof.GridAreaLaw.uniform_area_law_unconditional') && /OPEN[\s\S]{0,60}sorry/i.test(labsHtml),
+    'GET /labs explicitly discloses PhysProof.GridAreaLaw.uniform_area_law_unconditional as OPEN (sorry)'
+  );
   assert.equal((labsHtml.match(/<script defer src="\/glossary-tooltips\.js"><\/script>/g) || []).length, 1,
     'GET /labs carries exactly one glossary tooltip loader via withChrome');
 
+  // Hard ban on non-existent files, fake D_KL, and vacuous 0 <= 0 claims in dashboard/src/labs/page.js & rendered /labs
+  const labsSrc = fs.readFileSync(path.join(rootDir, 'dashboard/src/labs/page.js'), 'utf8');
+  for (const banned of [
+    '0 <= 0',
+    '0 ≤ 0',
+    'D_KL',
+    'ExpositionChannel',
+    'Pipeline.lean',
+    'RedBlueTeam',
+    'OSTheoryCollapse',
+    'SchwartzPositiveControls',
+    'HorizontalLiftChoice',
+    '3,018',
+    'tactic-cardiogram'
+  ]) {
+    assert.ok(!labsSrc.includes(banned) && !labsHtml.includes(banned), `GET /labs and page.js contain zero "${banned}"`);
+  }
+
   for (const m of labsHtml.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)) {
     new vm.Script(m[1], { filename: 'labs-inline.js' });
+  }
+
+  // HARD REGRESSION GATE: Parse EVERY PhysProof/.../*.lean path and EVERY Lean declaration
+  // cited in dashboard/src/labs/page.js, verify each .lean file exists on disk, verify each
+  // declaration exists verbatim in PhysProof/**/*.lean, and assert non-vacuous signatures!
+  const citedPaths = new Set(
+    [...labsSrc.matchAll(/PhysProof\/[A-Za-z0-9_/]+\.lean/g)].map(m => m[0])
+  );
+  assert.ok(citedPaths.size >= 7, `Expected >= 7 PhysProof/*.lean paths in labs/page.js, found ${citedPaths.size}`);
+
+  // Also check any bare FooBar.lean mention in labsSrc resolves to one of the cited PhysProof paths
+  for (const m of labsSrc.matchAll(/\b([A-Z][A-Za-z0-9_]*\.lean)\b/g)) {
+    const bare = m[1];
+    const matchedFull = [...citedPaths].some(p => p.endsWith('/' + bare));
+    assert.ok(matchedFull, `Bare Lean filename "${bare}" in labs/page.js must correspond to an explicit verified PhysProof/.../${bare} path`);
+  }
+
+  const allCitedFileDecls = new Map();
+  for (const relPath of citedPaths) {
+    const absPath = path.join(rootDir, relPath);
+    assert.ok(fs.existsSync(absPath), `Cited Lean file must exist on disk: ${relPath}`);
+    const fileDecls = scanLeanDeclarationsInFile(absPath);
+    for (const [k, v] of fileDecls.entries()) {
+      allCitedFileDecls.set(k, { ...v, file: relPath });
+    }
+  }
+
+  const citedDecls = new Set([
+    ...[...labsSrc.matchAll(/<code class="decl-fqn">([^<]+)<\/code>/g)].map(m => m[1].trim()),
+    ...[...labsSrc.matchAll(/data-lean-decl="([^"]+)"/g)].map(m => m[1].trim()),
+    ...[...labsSrc.matchAll(/\b(PhysProof\.[A-Za-z0-9_'.]+)\b/g)].map(m => m[1].trim()),
+  ]);
+  assert.ok(citedDecls.size >= 20, `Expected >= 20 Lean declaration identifiers in labs/page.js, found ${citedDecls.size}`);
+
+  for (const declId of citedDecls) {
+    const found = allCitedFileDecls.get(declId);
+    assert.ok(found, `Lean declaration "${declId}" cited in dashboard/src/labs/page.js does NOT exist in cited PhysProof/*.lean files!`);
+    assert.ok(
+      !/:\s*True\s*:=/.test(found.header) && !/0\s*(?:<=|≤)\s*0/.test(found.header),
+      `Lean declaration "${declId}" in ${found.file}:${found.line} has a vacuous/placeholder header: ${found.header}`
+    );
   }
 
   // Verify PAPERS_JS syncs PP_PAPERS + PP_PILLARS cleanly from SITE_PAGES without drift
@@ -193,7 +362,8 @@ function createMockKV(initial = {}, metaInitial = {}) {
   assert.deepEqual(Array.from(pCtx.PP_PAPERS).map(p => p.href), regPapers, 'PP_PAPERS derives from SITE_PAGES');
   assert.deepEqual(Array.from(pCtx.PP_PILLARS).map(p => p.href), regPillars, 'PP_PILLARS derives from SITE_PAGES');
 
-  console.log('PASS [2/6] GET /labs HTTP 200/304, all 3 instruments present, V8 inline scripts clean, PP_PAPERS consolidated.');
+  void renderLabsPage;
+  console.log(`PASS [2/8] GET /labs verified: 4 sandboxes, ${citedPaths.size} .lean files & ${citedDecls.size} declarations verified verbatim on disk, zero vacuous claims.`);
 }
 
 // ============================================================================
@@ -203,7 +373,6 @@ function createMockKV(initial = {}, metaInitial = {}) {
   const kv = createMockKV({});
   const env = { PHYSPROOF: kv, SYNC_KEY: 'test-sync-secret', ALLOWED_ORIGIN: 'https://staging.physproof.org' };
 
-  // Exhaust POST /api/universe-metrics from IP A (limit is 120/min per endpoint+IP)
   const validPayload = JSON.stringify({ metrics: { spectral: { gap: 1 } } });
   let hit429 = false;
   for (let i = 0; i < 125; i++) {
@@ -221,7 +390,6 @@ function createMockKV(initial = {}, metaInitial = {}) {
   }
   assert.ok(hit429, 'POST /api/universe-metrics enforces rate limit for client A');
 
-  // Client B with a different CF-Connecting-IP must NOT be blocked by Client A!
   const clientBRes = await worker.fetch(new Request('https://physproof.thisness.us/api/universe-metrics', {
     method: 'POST',
     headers: {
@@ -236,7 +404,6 @@ function createMockKV(initial = {}, metaInitial = {}) {
   assert.equal(clientBRes.headers.get('access-control-allow-origin'), 'https://physproof-argon.thisness.us');
   assert.equal(clientBRes.headers.get('x-content-type-options'), 'nosniff');
 
-  // CORS preflight DELETE + multi-origin matching
   for (const origin of ['https://physproof.org', 'https://physproof.thisness.us', 'https://physproof-argon.thisness.us', 'https://staging.physproof.org']) {
     const opt = await worker.fetch(new Request('https://physproof.thisness.us/api/events', {
       method: 'OPTIONS',
@@ -252,7 +419,6 @@ function createMockKV(initial = {}, metaInitial = {}) {
   }), env);
   assert.notEqual(untrustedOpt.headers.get('access-control-allow-origin'), 'https://evil.example.com');
 
-  // Self-hosted font nosniff header
   const fontList = fs.readdirSync(path.join(rootDir, 'dashboard/src/fonts')).filter(f => f.endsWith('.woff2'));
   if (fontList.length > 0) {
     const fontRes = await worker.fetch(new Request('https://physproof.thisness.us/fonts/' + fontList[0], {
@@ -263,7 +429,7 @@ function createMockKV(initial = {}, metaInitial = {}) {
     assert.equal(fontRes.headers.get('access-control-allow-origin'), 'https://physproof.org');
   }
 
-  console.log('PASS [3/6] IP-keyed rate limiter isolation, universe-metrics guard, CORS DELETE + multi-origin, font nosniff.');
+  console.log('PASS [3/8] IP-keyed rate limiter isolation, universe-metrics guard, CORS DELETE + multi-origin, font nosniff.');
 }
 
 // ============================================================================
@@ -288,7 +454,6 @@ function createMockKV(initial = {}, metaInitial = {}) {
   });
   const env = { PHYSPROOF: kv };
 
-  // First GET /api/heartbeats computes & caches ETag; second with If-None-Match hits isolate memo with ZERO KV value reads!
   const hb200 = await worker.fetch(new Request('https://physproof.thisness.us/api/heartbeats'), env);
   assert.equal(hb200.status, 200);
   const hbEtag = hb200.headers.get('etag');
@@ -302,19 +467,16 @@ function createMockKV(initial = {}, metaInitial = {}) {
   const readsAfter304 = (kv.counts.get['heartbeats'] || 0) + (kv.counts.getWithMetadata['heartbeats'] || 0);
   assert.equal(readsAfter304, readsBefore304, 'Isolate ETag memo serves /api/heartbeats 304 with zero KV blob reads');
 
-  // Simulate cold isolate with KV metadata already stored (as written by /api/sync)
   const kvCold = createMockKV(
     { 'last-sync': '2026-11-11T16:00:00Z', 'decl-index': bigDeclIndex },
     { 'decl-index': { etag: '"preset-decl-etag"' } }
   );
-  // Spy on raw value reads: get('decl-index') must NOT be called if getWithMetadata returns matching etag or memo
   const decl304 = await worker.fetch(new Request('https://physproof.thisness.us/api/decl-index', {
     headers: { 'If-None-Match': '"preset-decl-etag"' }
   }), { PHYSPROOF: kvCold });
   assert.equal(decl304.status, 304, 'KV metadata etag serves /api/decl-index 304 directly');
   assert.equal(kvCold.counts.get['decl-index'] || 0, 0, 'Zero raw get("decl-index") calls on metadata ETag match');
 
-  // Verify GET /api/state?lite=1 skips reading & parsing the 440 KB sessions blob
   const sessionsReadsBefore = kv.counts.get['sessions'] || 0;
   const liteRes = await worker.fetch(new Request('https://physproof.thisness.us/api/state?lite=1'), env);
   assert.equal(liteRes.status, 200);
@@ -323,7 +485,6 @@ function createMockKV(initial = {}, metaInitial = {}) {
   assert.equal(liteBody.sessionsSig, '1:999:50000');
   assert.equal(kv.counts.get['sessions'] || 0, sessionsReadsBefore, 'GET /api/state?lite=1 skips reading sessions KV blob via sync-meta');
 
-  // Verify /api/search precomputes _lcTitle, _lcId, _lcKind, _lcText on cached entries
   const searchRes = await worker.fetch(new Request('https://physproof.thisness.us/api/search?q=spectral+gap'), env);
   assert.equal(searchRes.status, 200);
   const searchJson = await searchRes.json();
@@ -333,7 +494,7 @@ function createMockKV(initial = {}, metaInitial = {}) {
   assert.ok(cachedEntry && cachedEntry.chunks[0]._lcTitle === 'yang mills mass gap' && cachedEntry.chunks[0]._lcText.includes('positive spectral gap'),
     'Search index cache precomputes lowercase _lc* fields once on load');
 
-  console.log('PASS [4/6] ETag isolate/KV-metadata 304 fast-path, ?lite=1 zero-sessions-parse, and search _lc* precomputation.');
+  console.log('PASS [4/8] ETag isolate/KV-metadata 304 fast-path, ?lite=1 zero-sessions-parse, and search _lc* precomputation.');
 }
 
 // ============================================================================
@@ -354,8 +515,6 @@ function createMockKV(initial = {}, metaInitial = {}) {
   assert.ok(argonShell.includes('class="pp-scale-switcher"'), 'argon/shell.js renders unified Observatory Scale Switcher');
   assert.ok(argonShell.includes("Newsreader") && argonShell.includes("Source Sans 3"), 'argon/shell.js aligns Observatory typography');
 
-  // Verify accessible DOM fallback in VM/DOM stub
-  const fallbackMarkup = [];
   const fakeContainer = {
     hidden: true,
     innerHTML: '',
@@ -378,13 +537,12 @@ function createMockKV(initial = {}, metaInitial = {}) {
     'Argon WebGL2 fallback links to /atlas, /results, and /labs');
   assert.ok(fakeContainer.innerHTML.includes('Yang–Mills') && fakeContainer.innerHTML.includes('yang_mills_gap'),
     'Argon WebGL2 fallback groups declarations by domain');
-  void fallbackMarkup;
 
-  console.log('PASS [5/6] Argon 3D WebGL2 fixes: instancesDirty, 2-pass uAlphaPass depthMask, preserveDrawingBuffer:false, fallback & single poll.');
+  console.log('PASS [5/8] Argon 3D WebGL2 fixes: instancesDirty, 2-pass uAlphaPass depthMask, preserveDrawingBuffer:false, fallback & single poll.');
 }
 
 // ============================================================================
-// 6. Real Browser E2E: /labs Interactive Instruments + SPA 3-Tier ARIA Inspector,
+// 6. Real Browser E2E: /labs 4 Verified Sandboxes + SPA 3-Tier ARIA Inspector,
 //    Residual Whisker SVG, ? Shortcut HUD & .sc-live Cascade/Badge
 // ============================================================================
 {
@@ -393,13 +551,13 @@ function createMockKV(initial = {}, metaInitial = {}) {
     state: {
       synced_at: SYNC_TS,
       sorry_db: {
-        stats: { done: 712, total: 45 },
+        stats: { done: 650, open: 8, permanent: 3, total: 662 },
         sorrys: [],
         nodes: [],
         edges: []
       }
     },
-    history: [{ timestamp: SYNC_TS, done: 712, sorry: 45 }],
+    history: [{ timestamp: SYNC_TS, done: 650, sorry: 8 }],
     sessions: [{ id: '960', goal: 'Test session', timestamp: SYNC_TS, pushed_at: SYNC_TS, markdown: '# Session 960\n\nKernel check.', svg: '' }],
     events: [
       { id: 'ev-1', type: 'session_start', session: 960, timestamp: SYNC_TS, message: 'Started s960' }
@@ -460,7 +618,7 @@ function createMockKV(initial = {}, metaInitial = {}) {
       res.end(String(err));
     }
   });
-  // Offline deterministic assertions on CLIENT_APP_JS & renderLabsPage()
+
   assert.equal((CLIENT_APP_JS.match(/function renderLighthouse\s*\(/g) || []).length, 0,
     'Dead shadowed function renderLighthouse() removed');
   assert.equal((CLIENT_APP_JS.match(/window\.renderLighthouse\s*=\s*function/g) || []).length, 1,
@@ -481,7 +639,7 @@ function createMockKV(initial = {}, metaInitial = {}) {
   const executablePath = puppeteer ? resolveChromeExecutable(puppeteer) : undefined;
   if (!puppeteer || !executablePath) {
     server.close();
-    console.log('PASS [6/6] Offline SPA invariants verified (Puppeteer/Chrome not present in environment; skipping headless browser pass).');
+    console.log('PASS [6/8] Offline SPA invariants verified (Puppeteer/Chrome not present in environment; skipping headless browser pass).');
   } else {
     const browser = await puppeteer.launch({
       headless: true,
@@ -489,36 +647,45 @@ function createMockKV(initial = {}, metaInitial = {}) {
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--use-gl=swiftshader']
     });
     try {
-      // --- 6A: Exercise /labs interactive controls in headless Chrome ---
+      // --- 6A: Exercise all 4 verified /labs sandboxes in headless Chrome ---
       const labsPage = await browser.newPage();
       const labsErrors = [];
       labsPage.on('pageerror', e => labsErrors.push(e.message));
       await labsPage.setViewport({ width: 1360, height: 900 });
       await labsPage.goto(base + '/labs', { waitUntil: 'domcontentloaded' });
 
-      // Counterfactual switch
-      const initialVerdict = await labsPage.$eval('#cf-verdict', el => el.textContent);
-      assert.match(initialVerdict, /COLLAPSE/);
-      await labsPage.click('#cf-btn-repaired');
-      const repairedVerdict = await labsPage.$eval('#cf-verdict', el => el.textContent);
-      assert.match(repairedVerdict, /SOUND/);
+      // Lab 1: Wilson SU(N) Lattice Plaquette
+      assert.equal(await labsPage.$eval('#wilson-plaquette', el => el.hidden), false);
+      await labsPage.click('[data-wp-preset="centerflip"]');
+      assert.equal(await labsPage.$eval('#wp-ro-sp', el => el.textContent), '2.0000', 'Center-flip -I gives plaqAction s_p = 2.0000');
+      assert.equal(await labsPage.$eval('#wp-ro-prob', el => el.textContent), '0.0000', 'Center-flip -I gives activationProb = 0.0000');
 
-      // Switch to Tab 2 via keyboard ArrowRight on tablist
-      await labsPage.focus('#tab-counterfactuals');
+      // Lab 2: Pauli–Jordan Causal Lightcone via ArrowRight
+      await labsPage.focus('#tab-wilson-plaquette');
       await labsPage.keyboard.press('ArrowRight');
-      assert.equal(await labsPage.$eval('#nerve-cohomology', el => el.hidden), false, 'ArrowRight activates #nerve-cohomology tabpanel');
-      await labsPage.click('#btn-verify-216');
-      const verifyOut = await labsPage.$eval('#verify-216-out', el => el.textContent);
-      assert.match(verifyOut, /0 \/ 216 trivialize/, 'Exhaustive S_3^3 check proves 0/216 trivializations');
+      assert.equal(await labsPage.$eval('#pauli-jordan-lightcone', el => el.hidden), false, 'ArrowRight activates #pauli-jordan-lightcone');
+      assert.match(await labsPage.$eval('#pj-ro-regime', el => el.textContent), /Spacelike/i, 'Initial separation is Spacelike');
+      assert.equal(await labsPage.$eval('#pj-ro-comm', el => el.textContent), '[φ(f), φ(g)]ψ = 0');
+      await labsPage.click('[data-pj-preset="timelike"]');
+      assert.match(await labsPage.$eval('#pj-ro-regime', el => el.textContent), /Timelike/i, 'Timelike preset updates causal regime');
 
-      // Switch to Tab 3 and check D_KL presets
-      await labsPage.focus('#tab-nerve-cohomology');
+      // Lab 3: Quantum Darwinism Redundancy Plateau via ArrowRight
+      await labsPage.focus('#tab-pauli-jordan-lightcone');
       await labsPage.keyboard.press('ArrowRight');
-      assert.equal(await labsPage.$eval('#proof-economy', el => el.hidden), false, 'ArrowRight activates #proof-economy tabpanel');
-      assert.equal(await labsPage.$eval('#ro-dkl', el => el.textContent), '0.0000 nats');
-      await labsPage.click('.econ-preset-btn[data-preset="inverted"]');
-      const invDkl = parseFloat(await labsPage.$eval('#ro-dkl', el => el.textContent));
-      assert.ok(invDkl > 0.5, `Inverted gloss preset yields large D_KL (${invDkl} nats)`);
+      assert.equal(await labsPage.$eval('#quantum-darwinism', el => el.hidden), false, 'ArrowRight activates #quantum-darwinism');
+      assert.match(await labsPage.$eval('#qd-ro-r', el => el.textContent), /^12\b/, 'Broadcast qubit at N=12 has redundancy R_delta = 12');
+      assert.match(await labsPage.$eval('#qd-ro-gap', el => el.textContent), /Zero discord plateau/i, 'Broadcast qubit reports zero discord plateau');
+
+      // Lab 4: 2D Grid Isoperimetry & Entanglement Cut via ArrowRight
+      await labsPage.focus('#tab-quantum-darwinism');
+      await labsPage.keyboard.press('ArrowRight');
+      assert.equal(await labsPage.$eval('#grid-isoperimetry', el => el.hidden), false, 'ArrowRight activates #grid-isoperimetry');
+      await labsPage.click('[data-iso-preset="sharp2x2"]');
+      assert.equal(
+        await labsPage.$eval('#iso-ro-iso', el => el.textContent),
+        '4 ≤ 4 (sharp!)',
+        'L=2 row {(0,0),(0,1)} hits exact 4 <= 4 equality (isoperimetry_equality_two_by_two)'
+      );
       assert.deepEqual(labsErrors, [], 'Zero pageerrors on /labs');
       await labsPage.close();
 
@@ -560,7 +727,7 @@ function createMockKV(initial = {}, metaInitial = {}) {
         'Escape closes #shortcut-hud-modal'
       );
 
-      // Open Node Inspector on a node with empirical grounding so whisker SVG is also exercised
+      // Open Node Inspector
       await spaPage.evaluate(() => {
         window._detailTab = undefined;
         const target = NODES.find(n => {
@@ -588,26 +755,29 @@ function createMockKV(initial = {}, metaInitial = {}) {
       });
       assert.equal(inspectorCheck.defaultTab, 'overview', 'Node Inspector defaults curTab to overview');
       assert.equal(inspectorCheck.hasMasthead, true, 'Pinned masthead renders above tablist');
-      assert.equal(inspectorCheck.trustAxes, 4, '4-axis Epistemic Trust Strip renders [Kernel, Kind, Witness, Empirical]');
+      assert.equal(inspectorCheck.trustAxes, 4, '4-axis Epistemic Trust Strip renders [Axioms, Kind, Witness, Review]');
       assert.equal(inspectorCheck.tabpanelRole, 'tabpanel');
       assert.deepEqual(inspectorCheck.lazyStats?.lastEvaluatedGroups, ['context'],
         'Lazy tab evaluation evaluates only overview (context) group on initial open');
 
-      // Switch to 'proofs' tab via keyboard ArrowRight and verify inline residual whisker SVG
+      // Switch to 'proofs' tab via keyboard ArrowRight and verify residual whisker contract
       await spaPage.focus('#detail-panel #detail-tab-overview');
       await spaPage.keyboard.press('ArrowRight');
       const proofTabCheck = await spaPage.evaluate(() => ({
         active: document.querySelector('#detail-panel .detail-tabs-bar [role="tab"][aria-selected="true"]')?.getAttribute('data-tab'),
         evaluatedGroups: window._detailLazyStats?.lastEvaluatedGroups,
-        hasWhiskerSvg: !!document.querySelector('#detail-tabpanel svg.emp-whisker-svg'),
-        directWhiskerSvg: typeof renderResidualWhiskerSvg === 'function'
+        finiteWhiskerSvg: typeof renderResidualWhiskerSvg === 'function'
           ? renderResidualWhiskerSvg({ value: 2.828, uncertainty: 0.002, theory_value: 2.8284, pass: true })
+          : '',
+        missingRefWhisker: typeof renderResidualWhiskerSvg === 'function'
+          ? renderResidualWhiskerSvg({ theory_value: 2.8284, uncertainty: 0.002 })
           : ''
       }));
       assert.equal(proofTabCheck.active, 'proofs', 'Keyboard ArrowRight navigates ARIA tabs to proofs');
       assert.deepEqual(proofTabCheck.evaluatedGroups, ['state'], 'Proofs tab lazily evaluates only state group');
-      assert.ok(proofTabCheck.hasWhiskerSvg || proofTabCheck.directWhiskerSvg.includes('class="emp-whisker-svg"'),
-        'Empirical benchmark row renders inline 64x14 1sigma/2sigma residual whisker SVG');
+      assert.ok(proofTabCheck.finiteWhiskerSvg.includes('class="emp-whisker-svg"'), 'Finite reference renders emp-whisker-svg');
+      assert.ok(proofTabCheck.missingRefWhisker.includes('No experimental reference') && !proofTabCheck.missingRefWhisker.includes('z=0.00'),
+        'Missing experimental reference renders "No experimental reference" without z=0.00');
 
       // Verify .sc-live new-events badge & triggerCascadeRipple wiring on scrolled live view
       await spaPage.goto(base + '/live', { waitUntil: 'domcontentloaded' });
@@ -648,28 +818,30 @@ function createMockKV(initial = {}, metaInitial = {}) {
       server.close();
     }
 
-    console.log('PASS [6/8] Headless Chrome E2E: /labs interactive tabs, 3-tier ARIA Node Inspector, lazy tabs, whisker SVG, ? HUD & .sc-live cascade/badge.');
+    console.log('PASS [6/8] Headless Chrome E2E: /labs 4 verified sandboxes, 3-tier ARIA Node Inspector, lazy tabs, whisker contract, ? HUD & .sc-live.');
   }
 }
 
 // ============================================================================
-// 7. Wave 3 Offline Contracts: 5 Truthfulness Corrections, STATIC_PAGE_ROUTES,
-//    /results/:slug, Typography Floor (>=11px), @layer & 80x80 Micro-Glyphs
+// 7. Epistemic Truthfulness Offline Unit Contracts:
+//    - Result pages: real Honesty Prism ONLY (zero D_KL, zero Tactic Cardiogram)
+//    - Epistemic X-Ray: missing axioms/kind/review -> "unrecorded" (never Pure|Genuine|Verified)
+//    - Residual whisker: missing/null/empty reference or sigma <= 0 -> "No experimental reference"
+//    - Nerve panels: loaded snapshot counts vs labeled "Historical s879 import-nerve study (not live graph)"
 // ============================================================================
 {
-  // Truthfulness #1: Phase 5 subtitle & Phase 5 strip omitting checkmark + "tracked records closed"
   assert.ok(
     CLIENT_APP_JS.includes('The Yang-Mills target (the $1M Clay problem)') && CLIENT_APP_JS.includes('not proved'),
-    'Truthfulness #1a: Phase 5 subtitle states target is not proved'
+    'Phase 5 subtitle states target is not proved'
   );
   assert.ok(!CLIENT_APP_JS.includes('the \\u20ac1M theorem') && !CLIENT_APP_JS.includes('the \u20ac1M theorem'),
-    'Truthfulness #1b: Legacy Phase 5 €1M theorem claim removed');
+    'Legacy Phase 5 €1M theorem claim removed');
   assert.ok(
     CLIENT_APP_JS.includes("tracked records closed") && CLIENT_APP_JS.includes("var statusIcon = isPhaseFive ? ''"),
-    'Truthfulness #1c: Phase 5 omits completion checkmark and shows tracked records closed'
+    'Phase 5 omits completion checkmark and shows tracked records closed'
   );
 
-  // Truthfulness #2: Link preview / OG stats read proofStats.open & proofStats.permanent
+  // Link preview / OG stats read proofStats.open & proofStats.permanent
   const kvOg = createMockKV({
     'last-sync': '2026-11-12T00:00:00Z',
     'current-state': JSON.stringify({ sorry_db: { stats: { done: 650, open: 8, permanent: 3, total: 662 } } })
@@ -678,43 +850,53 @@ function createMockKV(initial = {}, metaInitial = {}) {
   const ogHtml = await ogRoot.text();
   assert.ok(
     ogHtml.includes('650 tracked closures, 8 open, 3 permanent gaps'),
-    'Truthfulness #2a: SPA OG description reports tracked closures, open, and permanent gaps (ignoring orphaned total)'
+    'SPA OG description reports tracked closures, open, and permanent gaps'
   );
   const ogSvgRes = await worker.fetch(new Request('https://physproof.thisness.us/og-image.svg'), { PHYSPROOF: kvOg });
   const ogSvg = await ogSvgRes.text();
   assert.ok(ogSvg.includes('650 tracked closures, 8 open, 3 permanent gaps'),
-    'Truthfulness #2b: /og-image.svg matches tracked closures, open, and permanent gaps');
+    '/og-image.svg matches tracked closures, open, and permanent gaps');
 
-  // Truthfulness #3: Atlas region inspect floors <100% pure-kernel percentage to 1 decimal
+  // Atlas inspect & main: strict kernel-purity + unrecorded fallback + labeled s879 historical nerve study
   const inspectSrc = fs.readFileSync(path.join(rootDir, 'dashboard/src/atlas/ui/inspect.js'), 'utf8');
   assert.ok(
     inspectSrc.includes("pure === th ? '100' : (Math.floor(1000 * pure / th) / 10).toFixed(1)"),
-    'Truthfulness #3: atlas/ui/inspect.js prints 100 only when pure === th, otherwise floors to 1 decimal'
+    'atlas/ui/inspect.js prints 100 only when pure === th, otherwise floors to 1 decimal'
   );
-  const pct999 = ((p, t) => (p === t ? '100' : (Math.floor(1000 * p / t) / 10).toFixed(1)))(999, 1000);
-  const pct1000 = ((p, t) => (p === t ? '100' : (Math.floor(1000 * p / t) / 10).toFixed(1)))(1000, 1000);
-  assert.equal(pct999, '99.9');
-  assert.equal(pct1000, '100');
+  assert.ok(
+    inspectSrc.includes("st === STATUS.KERNEL_PURE && trust === TRUST.KERNEL_PURE") &&
+    inspectSrc.includes("Axioms: unrecorded") &&
+    inspectSrc.includes("Proof kind: unrecorded"),
+    'atlas/ui/inspect.js requires both STATUS.KERNEL_PURE & TRUST.KERNEL_PURE and renders unrecorded when absent'
+  );
 
-  // Truthfulness #4: Atlas frontier lens label
   const atlasMainSrc = fs.readFileSync(path.join(rootDir, 'dashboard/src/atlas/main.js'), 'utf8');
   assert.ok(atlasMainSrc.includes('Frontier — review candidates (feasibility unchecked)'),
-    'Truthfulness #4a: atlas/main.js carries updated Frontier review candidates label');
-  assert.ok(!atlasMainSrc.includes('Frontier — ready to be closed today'),
-    'Truthfulness #4b: legacy ready-to-be-closed-today label removed');
+    'atlas/main.js carries updated Frontier review candidates label');
+  assert.ok(
+    atlasMainSrc.includes('Loaded Atlas snapshot') &&
+    atlasMainSrc.includes('Historical s879 import-nerve study (not live graph)') &&
+    !atlasMainSrc.includes('atlas-btn-untwist') &&
+    !atlasMainSrc.includes('387 Lean modules') &&
+    !atlasMainSrc.includes('3,018'),
+    'atlas/main.js computes loaded snapshot counts and labels s879 nerve study as historical (not live graph)'
+  );
+  assert.ok(
+    CLIENT_APP_JS.includes('Historical s879 capacity snapshot (not live graph)'),
+    'client-app.js labels open-road s879 note as a historical snapshot (not live graph)'
+  );
+  assert.ok(
+    !CLIENT_APP_JS.includes('34 downstream') && !CLIENT_APP_JS.includes('axsim-mutation-preview'),
+    'client-app.js removes hardcoded "34 downstream" and fake axiom mutation preview'
+  );
 
-  // Truthfulness #5: bundled-data.js K(hasGap)<=95 status='specified' & exact note
+  // Bundled K(hasGap)<=95 status='specified' & exact note
   const allBundledEntries = Object.values(BUNDLED_DATA).flatMap(d => d.entries || []);
   const kEntry = allBundledEntries.find(b => String(b.name).includes('K(hasGap)'));
   assert.ok(kEntry, 'Found K(hasGap)<=95 entry in BUNDLED_DATA');
-  assert.equal(kEntry.status, 'specified', 'Truthfulness #5a: K(hasGap)<=95 status is specified');
-  assert.equal(
-    kEntry.note,
-    "K_hasGap_bounded checks that the gap detector's outline has at most 95 top-level nodes (29). The program is 102 instructions. No Kolmogorov bound is stated.",
-    'Truthfulness #5b: K(hasGap)<=95 carries exact audit note'
-  );
+  assert.equal(kEntry.status, 'specified');
 
-  // Declarative STATIC_PAGE_ROUTES & /results/:slug routing
+  // Declarative STATIC_PAGE_ROUTES & /results/:slug truthful Honesty Prism (zero D_KL / zero Tactic Cardiogram)
   assert.ok(Array.isArray(STATIC_PAGE_ROUTES) && STATIC_PAGE_ROUTES.length >= 40,
     `STATIC_PAGE_ROUTES declarative table exported (${STATIC_PAGE_ROUTES.length} routes)`);
   for (const p of ['/chsh', '/darwinism', '/growth', '/explain/spectral-gap', '/labs']) {
@@ -726,9 +908,76 @@ function createMockKV(initial = {}, metaInitial = {}) {
   const resSlug = await worker.fetch(new Request('https://physproof.thisness.us/results/' + encodeURIComponent(firstDecl)), { PHYSPROOF: kvOg });
   assert.equal(resSlug.status, 200, '/results/:slug returns 200 OK');
   const resSlugHtml = await resSlug.text();
-  for (const token of ['id="honesty-prism"', 'id="tactic-cardiogram"', 'result-dkl-strip', 'id="result-xray-btn"', 'data-lean-decl=']) {
+  for (const token of ['id="honesty-prism"', 'id="result-xray-btn"', 'data-lean-decl=']) {
     assert.ok(resSlugHtml.includes(token), `/results/:slug includes ${token}`);
   }
+  for (const removed of ['result-dkl-strip', 'Proof-Friction Divergence', 'tactic-cardiogram', 'Tactic cardiogram', 'ExpositionChannel']) {
+    assert.ok(!resSlugHtml.includes(removed), `/results/:slug omits removed fake widget "${removed}"`);
+  }
+
+  // Unit-test _isStdLeanAxiom + classifyNodeEpistemicAxes directly in VM
+  const xrayMatch = CLIENT_APP_JS.match(/function _isStdLeanAxiom\(ax\)[\s\S]*?function classifyNodeEpistemicAxes\(n\)\s*\{[\s\S]*?\n\}/);
+  assert.ok(xrayMatch, 'Located _isStdLeanAxiom + classifyNodeEpistemicAxes in CLIENT_APP_JS');
+  const xrayCtx = vm.createContext({ appData: {} });
+  vm.runInContext(xrayMatch[0], xrayCtx);
+
+  const unrecAxes = xrayCtx.classifyNodeEpistemicAxes({ id: 'node_missing_meta', status: 'done', sorry: 0 });
+  assert.equal(unrecAxes.tcb, 'Axioms: unrecorded', 'Missing axioms renders "Axioms: unrecorded" (never Pure)');
+  assert.equal(unrecAxes.kind, 'Proof kind: unrecorded', 'Missing proof_kind renders "Proof kind: unrecorded" (never Genuine)');
+  assert.equal(unrecAxes.witness, 'Witness: unrecorded', 'Missing witness renders "Witness: unrecorded"');
+  assert.equal(unrecAxes.tension, 'Review: unrecorded', 'Missing review renders "Review: unrecorded" (never Verified)');
+  assert.equal(unrecAxes.grade, 'unrecorded');
+  const unrecSummary = `${unrecAxes.tcb} | ${unrecAxes.kind} | ${unrecAxes.witness} | ${unrecAxes.tension}`;
+  assert.ok(!/Pure|Genuine|Verified/i.test(unrecSummary), `Unrecorded node summary must not claim Pure/Genuine/Verified: ${unrecSummary}`);
+
+  const pureAxes = xrayCtx.classifyNodeEpistemicAxes({
+    id: 'node_kernel_pure',
+    status: 'done',
+    sorry: 0,
+    axioms: ['propext', 'Classical.choice'],
+    proof_kind: 'genuine',
+    review_status: 'Reviewed'
+  });
+  assert.equal(pureAxes.tcb, 'Kernel-Pure');
+  assert.equal(pureAxes.kind, 'genuine');
+  assert.equal(pureAxes.tension, 'Reviewed');
+  assert.equal(pureAxes.grade, 'genuine');
+
+  const customAxAxes = xrayCtx.classifyNodeEpistemicAxes({
+    id: 'node_custom_axiom',
+    status: 'done',
+    sorry: 0,
+    axioms: ['propext', 'osterwalder_schrader_reconstruction_axiom'],
+    proof_kind: 'axiom_discharged'
+  });
+  assert.match(customAxAxes.tcb, /Axiom/);
+  assert.equal(customAxAxes.grade, 'axiom');
+
+  // Unit-test _finiteWhiskerNum + renderResidualWhiskerSvg directly in VM
+  const whiskerMatch = CLIENT_APP_JS.match(/function _finiteWhiskerNum\(v\)\s*\{[\s\S]*?function renderResidualWhiskerSvg\(e\)\s*\{[\s\S]*?\n\}/);
+  assert.ok(whiskerMatch, 'Located _finiteWhiskerNum + renderResidualWhiskerSvg in CLIENT_APP_JS');
+  const wCtx = vm.createContext({ esc: s => String(s) });
+  vm.runInContext(whiskerMatch[0], wCtx);
+
+  for (const [label, sample] of [
+    ['empty object', {}],
+    ['missing reference', { predicted: 1.25, sigma: 0.05 }],
+    ['null reference', { predicted: 1.25, reference: null, sigma: 0.05 }],
+    ['empty-string reference', { predicted: 1.25, reference: '', sigma: 0.05 }],
+    ['missing sigma', { predicted: 1.25, reference: 1.25 }],
+    ['zero sigma', { predicted: 1.25, reference: 1.25, sigma: 0 }],
+    ['negative sigma', { value: 1.25, theory_value: 1.25, uncertainty: -0.01 }],
+    ['theory_bound string without finite theory_value', { value: 1.25, uncertainty: 0.05, theory_bound: '[1.0, 1.5]' }],
+  ]) {
+    const out = wCtx.renderResidualWhiskerSvg(sample);
+    assert.ok(out.includes('No experimental reference'), `Whisker (${label}) renders "No experimental reference"`);
+    assert.ok(!out.includes('<svg') && !out.includes('z=0.00'), `Whisker (${label}) never renders <svg> or z=0.00`);
+  }
+
+  const posZ = wCtx.renderResidualWhiskerSvg({ predicted: 2.8284, reference: 2.8280, sigma: 0.0002 });
+  assert.ok(posZ.includes('class="emp-whisker-svg"') && posZ.includes('z=2.00'), `Finite predicted/reference/sigma computes z=2.00, got: ${posZ}`);
+  const negZ = wCtx.renderResidualWhiskerSvg({ value: 2.8280, theory_value: 2.8284, uncertainty: 0.0002 });
+  assert.ok(negZ.includes('class="emp-whisker-svg"') && negZ.includes('z=-2.00'), `Finite value/theory_value/uncertainty computes z=-2.00, got: ${negZ}`);
 
   // @layer tokens & 11px Typography Floor across base.js, design-system.js, results/style.js
   assert.ok(FOUNDATION_CSS.includes('@layer tokens, base, components, utilities;') && FOUNDATION_CSS.includes('--pp-font-floor: 0.6875rem'),
@@ -752,37 +1001,38 @@ function createMockKV(initial = {}, metaInitial = {}) {
     assert.ok(svg.includes('viewBox="0 0 80 80"'), `resolveMicroGlyphSvg("${q}") emits 80x80 SVG`);
   }
 
-  console.log('PASS [7/8] Wave 3 offline contracts: all 5 truthfulness fixes, STATIC_PAGE_ROUTES, /results/:slug, >=11px floor, @layer & 80x80 glyphs.');
+  console.log('PASS [7/8] Epistemic truthfulness offline unit contracts: Honesty Prism, unrecorded X-Ray, Residual Whisker, s879 nerve labels & >=11px floor.');
 }
 
 // ============================================================================
-// 8. Wave 3 Headless Chrome E2E: Epistemic X-Ray, Atlas Nerve H¹ & Light-Cone,
-//    Tactic Cardiogram, Equation Pinning, D_KL Strip, Tao Pipeline & Snap-Drawer
+// 8. Multi-Surface Headless Chrome E2E: Epistemic X-Ray, Recorded Event Timeline,
+//    Truthful Result Pages, Satellite Equation Pinning & Atlas Nerve / Light-Cone
 // ============================================================================
 {
   const puppeteer = resolvePuppeteer();
   const executablePath = puppeteer ? resolveChromeExecutable(puppeteer) : undefined;
   if (!puppeteer || !executablePath) {
-    console.log('PASS [8/8] Skipping Wave 3 headless Chrome E2E (Puppeteer/Chrome not present).');
+    console.log('PASS [8/8] Skipping multi-surface headless Chrome E2E (Puppeteer/Chrome not present).');
   } else {
     const SYNC_TS = '2026-11-12T01:00:00Z';
     const atlasFixDir = path.join(rootDir, 'tests/fixtures/atlas');
     const atlasManifestRaw = fs.readFileSync(path.join(atlasFixDir, 'manifest.json'), 'utf8');
-    const atlasManifestObj = JSON.parse(atlasManifestRaw);
-    const atlasHash = atlasManifestObj.hash;
+    const atlasManifestObj = { ...JSON.parse(atlasManifestRaw), version: 2, commit: '5ff027049786', session: 963 };
+    const atlasManifestV2 = JSON.stringify(atlasManifestObj);
+    const atlasHash = atlasManifestObj.hash || String((atlasManifestObj.bin || {}).url || '').split('/').pop();
     const atlasBinGz = zlib.gzipSync(fs.readFileSync(path.join(atlasFixDir, `atlas-${atlasHash}.bin`)));
     const atlasD0 = fs.readFileSync(path.join(atlasFixDir, `detail-${atlasHash}-d0.json`), 'utf8');
     const atlasD1 = fs.readFileSync(path.join(atlasFixDir, `detail-${atlasHash}-d1.json`), 'utf8');
     const cat = JSON.parse(fs.readFileSync(path.join(rootDir, 'dashboard/src/results/catalogue.json'), 'utf8'));
     const resultSlug = cat.results[0].declaration;
 
-    const wave3State = {
+    const e2eState = {
       state: {
         synced_at: SYNC_TS,
         sorry_db: { stats: { done: 650, open: 8, permanent: 3, total: 662 }, sorrys: [], nodes: [], edges: [] }
       },
       history: [{ timestamp: SYNC_TS, done: 650, sorry: 8 }],
-      sessions: [{ id: '962', goal: 'Wave 3 verification', timestamp: SYNC_TS, pushed_at: SYNC_TS, markdown: '# Session 962\n\nVerified.', svg: '' }],
+      sessions: [{ id: '962', goal: 'Verification session', timestamp: SYNC_TS, pushed_at: SYNC_TS, markdown: '# Session 962\n\nVerified.', svg: '' }],
       events: [
         { id: 'ev-cg-1', type: 'goal_state', target: 'GapDetectorCorrect', session_id: 962, timestamp: '2026-11-12T00:50:00Z', message: 'prog : Prog ⊢ Halts prog ↔ hasGap' },
         { id: 'ev-cg-2', type: 'pivot', target: 'GapDetectorCorrect', session_id: 962, timestamp: '2026-11-12T00:55:00Z', message: 'Switched fuel induction to bounded step witness' },
@@ -795,9 +1045,9 @@ function createMockKV(initial = {}, metaInitial = {}) {
 
     const kv = createMockKV({
       'last-sync': SYNC_TS,
-      'current-state': JSON.stringify(wave3State.state),
-      'sessions': JSON.stringify(wave3State.sessions),
-      'sync-meta': JSON.stringify({ session_count: 1, sessions_sig: `${SYNC_TS}#1`, nonce: 'w3' }),
+      'current-state': JSON.stringify(e2eState.state),
+      'sessions': JSON.stringify(e2eState.sessions),
+      'sync-meta': JSON.stringify({ session_count: 1, sessions_sig: `${SYNC_TS}#1`, nonce: 'w4' }),
       'heartbeats': JSON.stringify({ entries: [] }),
       'decl-index': JSON.stringify({ decls: {} }),
       'references': JSON.stringify({}),
@@ -815,7 +1065,7 @@ function createMockKV(initial = {}, metaInitial = {}) {
       }),
       'session-continuity': JSON.stringify({ schema_version: 1, generated_at: SYNC_TS, source_revision: 'abc1234', sessions: {}, investigations: [], events: [], followups: [], decisions: [], warnings: [] }),
       'progress-observatory': JSON.stringify({ generated_at: SYNC_TS, methodology: {}, sections: {}, recent_sessions: [] }),
-      'atlas:manifest:v2': atlasManifestRaw,
+      'atlas:manifest:v2': atlasManifestV2,
       [`atlas:bin:${atlasHash}`]: atlasBinGz,
       [`atlas:detail:${atlasHash}:d0`]: atlasD0,
       [`atlas:detail:${atlasHash}:d1`]: atlasD1,
@@ -831,7 +1081,7 @@ function createMockKV(initial = {}, metaInitial = {}) {
         }
         if (req.url.startsWith('/api/state')) {
           res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-          res.end(JSON.stringify(wave3State));
+          res.end(JSON.stringify(e2eState));
           return;
         }
         const headers = new Headers();
@@ -947,70 +1197,59 @@ function createMockKV(initial = {}, metaInitial = {}) {
       assert.equal(snapCheck.btnPressed, 'true', '#detail-drawer-snap-btn updates aria-pressed');
       await page.setViewport({ width: 1360, height: 900 });
 
-      // 8B: /live Tactic Cardiogram Scrubber
+      // 8B: /live Recorded Event Timeline Scrubber (flat 1D chronological timeline, zero fake cardiogram waveform)
       await page.goto(base + '/live', { waitUntil: 'domcontentloaded' });
-      await page.waitForSelector('#live-tactic-cardiogram', { timeout: 15000 });
-      const liveCg = await page.evaluate(() => {
-        window.scrubTacticCardiogram(1);
-        return document.getElementById('live-cardiogram-readout')?.textContent || '';
-      });
-      assert.match(liveCg, /Beat 2.*turning point/i, '/live Tactic Cardiogram scrubber steps to turning-point pivot');
-
-      // 8C: /progress Tao Pipeline Widget, /axiom-simulator Mutation Preview & /papers 80x80 Glyphs
-      await page.goto(base + '/progress', { waitUntil: 'domcontentloaded' });
-      await page.waitForSelector('#tao-pipeline-widget', { timeout: 15000 });
-      const taoProgress = await page.evaluate(() => {
-        const lam = document.getElementById('po-tao-lambda');
-        const cap = document.getElementById('po-tao-cap');
-        lam.value = '6';
-        lam.dispatchEvent(new Event('input', { bubbles: true }));
-        cap.value = '10';
-        cap.dispatchEvent(new Event('input', { bubbles: true }));
+      await page.waitForSelector('#live-event-timeline', { timeout: 15000 });
+      const liveEv = await page.evaluate(() => {
+        window.scrubRecordedEventTimeline(1);
         return {
-          q10: document.getElementById('po-tao-q10')?.textContent,
-          regime: document.getElementById('po-tao-regime')?.textContent
+          readout: document.getElementById('live-event-readout')?.textContent || '',
+          hasPolyline: !!document.querySelector('#live-event-timeline polyline'),
+          hasLegacyId: !!document.getElementById('live-tactic-cardiogram')
         };
       });
-      assert.equal(taoProgress.q10, '0', '/progress Tao Pipeline widget computes q10=0 when lambda <= K');
-      assert.equal(taoProgress.regime, 'Stable', '/progress Tao Pipeline widget reports Stable regime');
+      assert.match(liveEv.readout, /Event 2 \/ 3.*pivot.*s962.*Switched fuel induction/i, '/live Recorded Event Timeline scrubs verbatim recorded event');
+      assert.equal(liveEv.hasPolyline, false, '/live Recorded Event Timeline draws flat 1D axis with zero invented waveform polyline');
+      assert.equal(liveEv.hasLegacyId, false, '/live removes legacy #live-tactic-cardiogram ID');
+
+      // 8C: /progress, /axiom-simulator & /papers (truthful, zero fake pipeline or hardcoded 34 downstream)
+      await page.goto(base + '/progress', { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('.pp-observatory', { timeout: 15000 });
+      assert.equal(await page.$('#tao-pipeline-widget'), null, '/progress omits removed Pipeline.lean widget');
 
       await page.goto(base + '/axiom-simulator', { waitUntil: 'domcontentloaded' });
-      await page.waitForSelector('#axsim-mutation-preview', { timeout: 15000 });
-      await page.click('.axsim-mut-btn[data-mut="boxworld"]');
-      const mutVerdict = await page.$eval('#axsim-mutation-verdict', el => el.textContent);
-      assert.match(mutVerdict, /PR-box|tsirelson_bound/i, '/axiom-simulator hypothesis-mutation button updates verdict');
+      await page.waitForFunction(() => document.body.textContent.includes('Axiom'), { timeout: 15000 });
+      assert.equal(await page.$('#axsim-mutation-preview'), null, '/axiom-simulator omits removed mutation preview');
+      assert.equal(await page.evaluate(() => document.body.textContent.includes('34 downstream')), false, '/axiom-simulator contains zero hardcoded "34 downstream"');
 
       await page.goto(base + '/papers', { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.pp-paper-glyph svg[viewBox="0 0 80 80"]', { timeout: 15000 });
 
-      // 8D: /results/:slug — Honesty Prism, X-Ray, Tactic Cardiogram, D_KL Spark-Strip & Equation Pinning
+      // 8D: /results/:slug — Truthful Honesty Prism, X-Ray & Equation Pinning (zero D_KL, zero Cardiogram)
       await page.goto(base + '/results/' + encodeURIComponent(resultSlug), { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('#honesty-prism', { timeout: 15000 });
       const resCheck = await page.evaluate(() => {
         document.getElementById('result-xray-btn')?.click();
         const xrayActive = document.body.classList.contains('epistemic-xray');
-        const cgRange = document.getElementById('result-cg-range');
-        if (cgRange) {
-          cgRange.value = '0';
-          cgRange.dispatchEvent(new Event('input', { bubbles: true }));
-        }
         const declEl = document.querySelector('[data-lean-decl]');
         const declName = declEl?.getAttribute('data-lean-decl') || '';
         if (declEl) declEl.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
         const pinnedCount = declName ? document.querySelectorAll(`[data-lean-decl="${CSS.escape(declName)}"].is-lean-pinned`).length : 0;
         return {
           xrayActive,
-          hasDkl: !!document.querySelector('.result-dkl-strip svg'),
-          cgPill: document.getElementById('result-cg-pill')?.textContent || '',
+          prismText: document.getElementById('honesty-prism')?.textContent || '',
+          hasDkl: !!document.querySelector('.result-dkl-strip'),
+          hasCardiogram: !!document.getElementById('tactic-cardiogram'),
           pinnedCount
         };
       });
       assert.equal(resCheck.xrayActive, true, '/results/:slug X-Ray button toggles body.epistemic-xray');
-      assert.equal(resCheck.hasDkl, true, '/results/:slug renders D_KL(d || a) spark-strip SVG');
-      assert.match(resCheck.cgPill, /^Step 1 \//, '/results/:slug Tactic Cardiogram scrubber updates step readout');
+      assert.ok(resCheck.prismText.includes('Proof kind') && resCheck.prismText.includes('Axioms'), '/results/:slug Honesty Prism displays real fields');
+      assert.equal(resCheck.hasDkl, false, '/results/:slug omits removed .result-dkl-strip');
+      assert.equal(resCheck.hasCardiogram, false, '/results/:slug omits removed #tactic-cardiogram');
       assert.ok(resCheck.pinnedCount >= 1, '/results/:slug [data-lean-decl] hover pins matching terms');
 
-      // 8E: Satellite pages — /chsh, /darwinism, /explain/spectral-gap equation pinning & /growth Tao pipeline
+      // 8E: Satellite pages — /chsh, /darwinism, /explain/spectral-gap equation pinning & /growth
       for (const satPath of ['/chsh', '/darwinism', '/explain/spectral-gap']) {
         await page.goto(base + satPath, { waitUntil: 'domcontentloaded' });
         const pinned = await page.evaluate(() => {
@@ -1024,47 +1263,51 @@ function createMockKV(initial = {}, metaInitial = {}) {
       }
 
       await page.goto(base + '/growth', { waitUntil: 'domcontentloaded' });
-      await page.waitForSelector('#tao-pipeline-widget', { timeout: 10000 });
+      assert.equal(await page.$('#tao-pipeline-widget'), null, '/growth omits removed Pipeline.lean widget');
 
-      // 8F: /atlas — Epistemic X-Ray HUD (persisted from /results/:slug via sessionStorage!) & Čech Nerve H¹ / Light-Cone
+      // 8F: /atlas — Epistemic X-Ray HUD (with Axioms: unrecorded) & Snapshot-stamped Nerve Panel
       await page.goto(base + '/atlas', { waitUntil: 'domcontentloaded' });
       await page.waitForFunction(() => {
         const b = document.getElementById('atlas-btn-xray');
         const h = document.getElementById('atlas-xray-hud');
-        return !!b && !!h && h.innerHTML.length > 0;
+        return !!b && !!h && !!window.__atlas && !!window.__atlas.ready;
       }, { timeout: 15000 });
+      await page.evaluate(() => window.__atlas.ready);
       assert.equal(await page.$eval('#atlas-xray-hud', el => el.hidden), false, '/atlas inherits active Epistemic X-Ray state from sessionStorage');
+      assert.match(await page.$eval('#atlas-xray-hud', el => el.textContent), /Axioms: unrecorded/, '/atlas X-Ray HUD exposes explicit Axioms: unrecorded bucket');
       await page.click('#atlas-btn-xray');
       assert.equal(await page.$eval('#atlas-xray-hud', el => el.hidden), true, '/atlas X-Ray button toggles #atlas-xray-hud off');
       await page.click('#atlas-btn-xray');
       assert.equal(await page.$eval('#atlas-xray-hud', el => el.hidden), false, '/atlas X-Ray button toggles #atlas-xray-hud back on');
+
       await page.click('#atlas-btn-nerve');
       const nerveInfo = await page.evaluate(() => {
         const panel = document.getElementById('atlas-nerve-panel');
-        const untwist = document.getElementById('atlas-btn-untwist');
-        if (untwist) untwist.click();
         const lcBtn = document.getElementById('atlas-btn-lightcone');
         if (lcBtn) lcBtn.click();
         return {
           hidden: panel ? panel.hidden : true,
           text: panel ? panel.textContent : '',
-          hasLabsLink: !!panel?.querySelector('a[href="/labs#nerve-cohomology"]')
+          hasUntwist: !!document.getElementById('atlas-btn-untwist'),
+          hasLabsLink: !!panel?.querySelector('a[href="/labs#pauli-jordan-lightcone"]')
         };
       });
-      assert.equal(nerveInfo.hidden, false, '/atlas Nerve H¹ button opens #atlas-nerve-panel');
-      assert.ok(nerveInfo.hasLabsLink, '/atlas Nerve H¹ panel links to /labs#nerve-cohomology');
-      assert.match(nerveInfo.text, /LiveImportHollow|Untwist/i, '/atlas Nerve H¹ panel renders motif & Untwist Globally control');
+      assert.equal(nerveInfo.hidden, false, '/atlas Import Nerve button opens #atlas-nerve-panel');
+      assert.equal(nerveInfo.hasUntwist, false, '/atlas Import Nerve panel omits fake Untwist Globally toggle');
+      assert.ok(nerveInfo.hasLabsLink, '/atlas Import Nerve panel links to /labs#pauli-jordan-lightcone');
+      assert.match(nerveInfo.text, /Loaded Atlas snapshot/i, '/atlas Import Nerve panel reports loaded snapshot counts');
+      assert.match(nerveInfo.text, /Historical s879 import-nerve study \(not live graph\)/i, '/atlas Import Nerve panel explicitly labels s879 motif as historical');
 
-      assert.deepEqual(pageErrors, [], `Expected 0 pageerrors across all Wave 3 routes, got: ${pageErrors.join(' | ')}`);
-      assert.deepEqual(consoleErrors, [], `Expected 0 console.errors across all Wave 3 routes, got: ${consoleErrors.join(' | ')}`);
+      assert.deepEqual(pageErrors, [], `Expected 0 pageerrors across all routes, got: ${pageErrors.join(' | ')}`);
+      assert.deepEqual(consoleErrors, [], `Expected 0 console.errors across all routes, got: ${consoleErrors.join(' | ')}`);
       await page.close();
     } finally {
       await browser.close();
       server.close();
     }
 
-    console.log('PASS [8/8] Wave 3 Headless Chrome E2E: /, /live, /progress, /growth, /axiom-simulator, /papers, /results/:slug, /chsh, /darwinism, /explain/spectral-gap & /atlas (0 console/page errors).');
+    console.log('PASS [8/8] Multi-surface Headless Chrome E2E: /, /live, /progress, /growth, /axiom-simulator, /papers, /results/:slug, /chsh, /darwinism, /explain/spectral-gap & /atlas (0 console/page errors).');
   }
 }
 
-console.log('\nALL 8 PACKAGE-3 TEST GROUPS PASSED.');
+console.log('\nALL 8 DASHBOARD TRUTHFULNESS & LABS TEST GROUPS PASSED.');

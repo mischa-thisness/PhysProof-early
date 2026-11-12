@@ -111,11 +111,10 @@ function boot() {
   const setStatus = (msg, isError) => { if (!els.status) return; els.status.textContent = msg || ''; els.status.classList.toggle('is-error', !!isError); };
   const say = (msg) => { if (els.sr) { els.sr.textContent = ''; setTimeout(() => { els.sr.textContent = msg; }, 30); } };
 
-  // ---- Epistemic X-Ray & Nerve H¹ / Light-Cone hooks (available before & during WebGL2)
+  // ---- Epistemic X-Ray & Module Graph / Light-Cone hooks (available before & during WebGL2)
   let stageMaskHook = null;
   let focusModuleHook = null;
   let lightConeActive = false;
-  let nerveUntwisted = false;
   let updateLightConeReadout = () => {};
 
   function readSavedXray() {
@@ -150,14 +149,15 @@ function boot() {
 
   function buildXrayAndNervePanels(atlas) {
     const S = atlas ? atlas.S : null;
-    let cPure = 0, cCompiler = 0, cAxiom = 0, cSorry = 0, cTension = 0;
+    let cPure = 0, cCompiler = 0, cAxiom = 0, cSorry = 0, cUnrecorded = 0, cTension = 0;
     if (atlas && S) {
       for (let i = 0; i < atlas.nDecl; i++) {
         const st = S.STAT[i], tr = S.TRST[i], fl = S.FLAG[i];
         if (st === STATUS.SORRY_OPEN || st === STATUS.SORRY_PERMANENT || st === STATUS.SORRY_TAINTED || tr === TRUST.SORRY) cSorry++;
-        else if (st === STATUS.AXIOM || st === STATUS.CARRIES_AXIOM || st === STATUS.AXIOM_DISCHARGED) cAxiom++;
+        else if (st === STATUS.AXIOM || st === STATUS.CARRIES_AXIOM || st === STATUS.AXIOM_DISCHARGED || (tr >= 1 && tr <= 4)) cAxiom++;
         else if (st === STATUS.COMPILER_TRUSTED || tr === TRUST.COMPILER_TRUSTED) cCompiler++;
-        else if (st === STATUS.KERNEL_PURE) cPure++;
+        else if (st === STATUS.KERNEL_PURE && tr === TRUST.KERNEL_PURE) cPure++;
+        else cUnrecorded++;
         if (fl & (FLAG.CONDITIONAL_FORM | FLAG.AXIOM_DISCHARGED | FLAG.EXFALSO_VACUOUS | FLAG.UNUSED_HYP)) cTension++;
       }
     }
@@ -165,18 +165,18 @@ function boot() {
       els.xrayHud.innerHTML = ''
         + '<div class="a-panel-head"><h3>4-Axis Epistemic X-Ray</h3><button class="a-x" type="button" aria-label="Close X-Ray HUD">&times;</button></div>'
         + '<div class="a-panel-body">'
-        + '<div style="color:var(--text2);font-size:11px">Orthogonal honesty decomposition across ' + (atlas ? atlas.nDecl.toLocaleString() : 'all') + ' declarations (shortcut <kbd>X</kbd>):</div>'
+        + '<div style="color:var(--text2);font-size:11px">Measured census breakdown across ' + (atlas ? atlas.nDecl.toLocaleString() : '0') + ' declarations (shortcut <kbd>X</kbd>):</div>'
         + '<div class="a-xray-grid">'
-        + '<button type="button" class="a-xray-stat" data-xray-filter="pure"><span>Pure Kernel</span><strong>' + cPure.toLocaleString() + '</strong></button>'
+        + '<button type="button" class="a-xray-stat" data-xray-filter="pure"><span>Kernel-Pure</span><strong>' + cPure.toLocaleString() + '</strong></button>'
         + '<button type="button" class="a-xray-stat" data-xray-filter="compiler"><span>native_decide</span><strong>' + cCompiler.toLocaleString() + '</strong></button>'
         + '<button type="button" class="a-xray-stat" data-xray-filter="axiom"><span>User Axiom</span><strong>' + cAxiom.toLocaleString() + '</strong></button>'
         + '<button type="button" class="a-xray-stat" data-xray-filter="sorry"><span>sorryAx</span><strong>' + cSorry.toLocaleString() + '</strong></button>'
         + '</div>'
         + '<div class="a-xray-axes">'
-        + '<div><strong>Axis 1 · TCB:</strong> Pure Kernel vs LeanReduce (<code>native_decide</code>) vs User Axiom vs <code>sorryAx</code></div>'
-        + '<div><strong>Axis 2 · Kind:</strong> Theorem/Lemma vs Definition/Structure vs Instance</div>'
-        + '<div><strong>Axis 3 · Witness:</strong> Deductive proof vs Empirical band vs Conditional spec</div>'
-        + '<div><strong>Axis 4 · Tension:</strong> ' + cTension.toLocaleString() + ' detector-flagged declarations (<code>cf · ad · ev · uh</code>)</div>'
+        + '<div><strong>Unrecorded / non-theorem declarations:</strong> ' + cUnrecorded.toLocaleString() + ' (shown as <code>Axioms: unrecorded</code> when uncensused)</div>'
+        + '<div><strong>Axis 1 · TCB:</strong> Kernel-Pure (measured 0 project axioms) vs <code>native_decide</code> vs User Axiom vs <code>sorryAx</code> vs Unrecorded</div>'
+        + '<div><strong>Axis 2 · Proof kind:</strong> Explicit recorded kind only (otherwise <code>Proof kind: unrecorded</code>)</div>'
+        + '<div><strong>Axis 3–4 · Witness &amp; Flags:</strong> Empirical role &amp; ' + cTension.toLocaleString() + ' detector-flagged declarations (<code>cf · ad · ev · uh</code>)</div>'
         + '</div></div>';
       const closeBtn = els.xrayHud.querySelector('.a-x');
       if (closeBtn) closeBtn.addEventListener('click', () => toggleXray(false));
@@ -191,9 +191,9 @@ function boot() {
           const m = new Uint8Array(atlas.N);
           for (let i = 0; i < atlas.nDecl; i++) {
             const st = S.STAT[i], tr = S.TRST[i];
-            const hit = mode === 'pure' ? st === STATUS.KERNEL_PURE
+            const hit = mode === 'pure' ? (st === STATUS.KERNEL_PURE && tr === TRUST.KERNEL_PURE)
               : mode === 'compiler' ? (st === STATUS.COMPILER_TRUSTED || tr === TRUST.COMPILER_TRUSTED)
-              : mode === 'axiom' ? (st === STATUS.AXIOM || st === STATUS.CARRIES_AXIOM || st === STATUS.AXIOM_DISCHARGED)
+              : mode === 'axiom' ? (st === STATUS.AXIOM || st === STATUS.CARRIES_AXIOM || st === STATUS.AXIOM_DISCHARGED || (tr >= 1 && tr <= 4))
               : (st === STATUS.SORRY_OPEN || st === STATUS.SORRY_PERMANENT || st === STATUS.SORRY_TAINTED || tr === TRUST.SORRY);
             if (hit) m[i] = 255;
           }
@@ -204,49 +204,47 @@ function boot() {
     if (els.nervePanel) {
       const motifSeeds = ['Cylindrical', 'InformationMedium', 'Discreteness', 'Linter', 'AssertPureKernel', 'Brainfuck'];
       const matchedModules = [];
-      if (atlas) {
+      let loadedModCount = 0;
+      let loadedModEdges = 0;
+      let snapshotStamp = 'Atlas snapshot not loaded';
+      if (atlas && S) {
+        loadedModCount = atlas.M || 0;
+        loadedModEdges = S.MEOF ? (S.MEOF[loadedModCount] || 0) : 0;
+        const mf = atlas.manifest || {};
+        const rev = mf.commit ? String(mf.commit).slice(0, 10) : (mf.hash ? String(mf.hash).slice(0, 10) : 'snapshot');
+        const sess = mf.session ? ('s' + mf.session + ' · ') : '';
+        snapshotStamp = 'Loaded Atlas snapshot (' + sess + rev + '): ' + loadedModCount.toLocaleString() + ' modules · ' + loadedModEdges.toLocaleString() + ' recorded module-use edges';
         for (const seed of motifSeeds) {
           let found = -1;
           for (let m = 0; m < atlas.M; m++) {
-            const mn = atlas.moduleName(m), mf = atlas.moduleFile(m);
-            if (mn.endsWith('.' + seed) || mf.endsWith('/' + seed + '.lean') || mn.includes(seed)) { found = m; break; }
+            const mn = atlas.moduleName(m), mfile = atlas.moduleFile(m);
+            if (mn.endsWith('.' + seed) || mfile.endsWith('/' + seed + '.lean') || mn.includes(seed)) { found = m; break; }
           }
           matchedModules.push({ seed, modIdx: found });
         }
       } else {
         for (const seed of motifSeeds) matchedModules.push({ seed, modIdx: -1 });
       }
-      const renderNerveSvg = (untwisted) => ''
-        + '<svg class="a-nerve-svg" viewBox="0 0 88 80" role="img" aria-label="Čech nerve H1 motif">'
-        + (untwisted ? '<polygon points="44,12 16,64 72,64" fill="rgba(52,211,153,0.24)" stroke="#34d399" stroke-width="1.5"/>' : '<polygon points="44,12 16,64 72,64" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 2"/>')
-        + '<circle cx="44" cy="12" r="5" fill="' + (untwisted ? '#34d399' : '#38bdf8') + '"/>'
-        + '<circle cx="16" cy="64" r="5" fill="' + (untwisted ? '#34d399' : '#f59e0b') + '"/>'
-        + '<circle cx="72" cy="64" r="5" fill="' + (untwisted ? '#34d399' : '#a78bfa') + '"/>'
-        + '<text x="44" y="47" text-anchor="middle" fill="' + (untwisted ? '#34d399' : '#fbbf24') + '" font-size="11" font-weight="700">' + (untwisted ? 'H¹=0' : 'H¹=1') + '</text>'
-        + '</svg>';
       els.nervePanel.innerHTML = ''
-        + '<div class="a-panel-head"><h3>Čech Nerve H¹ &amp; Light-Cone</h3><button class="a-x" type="button" aria-label="Close Nerve H¹ panel">&times;</button></div>'
+        + '<div class="a-panel-head"><h3>Module Graph &amp; Light-Cone</h3><button class="a-x" type="button" aria-label="Close Module Graph &amp; Light-Cone panel">&times;</button></div>'
         + '<div class="a-panel-body">'
-        + '<div class="a-nerve-row">'
-        + '<div id="atlas-nerve-svg-slot">' + renderNerveSvg(false) + '</div>'
-        + '<div style="flex:1 1 auto;min-width:0">'
-        + '<strong style="display:block;color:var(--heading-color)">LiveImportHollow (11-vertex cycle)</strong>'
-        + '<div id="atlas-nerve-status" style="color:var(--text2);font-size:11px;margin-top:2px">Non-trivial 1-cocycle dim H¹ = 1: pairwise hubs intersect without a global 3-way witness simplex.</div>'
-        + '</div></div>'
+        + '<div style="font-size:11px;color:var(--heading-color);font-weight:600">' + snapshotStamp + '</div>'
+        + '<div style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg2)">'
+        + '<strong style="display:block;color:var(--amber);font-size:11px;text-transform:uppercase;letter-spacing:0.04em">Historical s879 import-nerve study (not live graph)</strong>'
+        + '<div id="atlas-nerve-status" style="color:var(--text2);font-size:11px;margin-top:3px">Static s879 record (<code>LiveImportHollow.lean</code>): 6 hub modules whose s879 import nerve had a hollow 1-cycle. Nerve cohomology is not recomputed on the current graph; chips below locate matching module names in the loaded snapshot if present.</div>'
         + '<div class="a-nerve-chips">'
-        + matchedModules.map((it) => '<button type="button" class="a-nerve-chip" data-nerve-mod="' + it.modIdx + '">' + it.seed + '</button>').join('')
+        + matchedModules.map((it) => '<button type="button" class="a-nerve-chip" data-nerve-mod="' + it.modIdx + '"' + (it.modIdx < 0 ? ' disabled' : '') + '>' + it.seed + '</button>').join('')
         + '</div>'
         + '<div class="a-actions">'
-        + '<button type="button" class="a-btn a-small" id="atlas-btn-nerve-light">Highlight H¹ Motif</button>'
-        + '<button type="button" class="a-btn a-small" id="atlas-btn-untwist">Untwist Globally</button>'
-        + '<a class="a-btn a-small" href="/labs#nerve-cohomology">Nerve Lab ↗</a>'
-        + '</div>'
+        + '<button type="button" class="a-btn a-small" id="atlas-btn-nerve-light">Locate Historical Seeds</button>'
+        + '<a class="a-btn a-small" href="/labs#pauli-jordan-lightcone">Causal Lightcone Lab ↗</a>'
+        + '</div></div>'
         + '<div class="a-lc-box">'
         + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'
-        + '<strong style="color:var(--heading-color)">Dependency Light-Cone</strong>'
+        + '<strong style="color:var(--heading-color)">Dependency Light-Cone (Loaded Snapshot)</strong>'
         + '<button type="button" class="a-btn a-small" id="atlas-btn-lightcone" aria-pressed="false">Bilateral Cone</button>'
         + '</div>'
-        + '<div id="atlas-lightcone-readout" style="margin-top:6px;color:var(--text2);font-size:11px">Select any declaration on the map to inspect its upstream premise cone, downstream unlock cone, and Pure-Kernel vs Axiom-Conditioned delta.</div>'
+        + '<div id="atlas-lightcone-readout" style="margin-top:6px;color:var(--text2);font-size:11px">Select any declaration on the map to inspect its upstream premise cone, downstream unlock cone, and Kernel-Pure vs Conditioned count in the loaded snapshot.</div>'
         + '</div></div>';
       const closeNerve = els.nervePanel.querySelector('.a-x');
       if (closeNerve) closeNerve.addEventListener('click', () => { els.nervePanel.hidden = true; if (els.btnNerve) els.btnNerve.setAttribute('aria-pressed', 'false'); });
@@ -269,22 +267,6 @@ function boot() {
       });
       const btnLight = $('atlas-btn-nerve-light');
       if (btnLight) btnLight.addEventListener('click', lightMotif);
-      const btnUntwist = $('atlas-btn-untwist');
-      if (btnUntwist) {
-        btnUntwist.addEventListener('click', () => {
-          nerveUntwisted = !nerveUntwisted;
-          const svgSlot = $('atlas-nerve-svg-slot');
-          const stSlot = $('atlas-nerve-status');
-          if (svgSlot) svgSlot.innerHTML = renderNerveSvg(nerveUntwisted);
-          if (stSlot) {
-            stSlot.textContent = nerveUntwisted
-              ? 'Untwisted globally (dim H¹: 1 → 0): 2-simplex filled via shared Cylindrical ∩ InformationMedium ∩ Discreteness interface witness.'
-              : 'Non-trivial 1-cocycle dim H¹ = 1: pairwise hubs intersect without a global 3-way witness simplex.';
-          }
-          btnUntwist.textContent = nerveUntwisted ? 'Restore Hollow H¹' : 'Untwist Globally';
-          lightMotif();
-        });
-      }
       const btnLc = $('atlas-btn-lightcone');
       if (btnLc) {
         btnLc.addEventListener('click', () => {
@@ -836,20 +818,21 @@ function boot() {
       const ro = $('atlas-lightcone-readout');
       if (!ro) return;
       if (sel.kind !== 'd' || sel.idx < 0) {
-        ro.textContent = 'Select any declaration on the map to inspect its upstream premise cone, downstream unlock cone, and Pure-Kernel vs Axiom-Conditioned delta.';
+        ro.textContent = 'Select any declaration on the map to inspect its upstream premise cone, downstream unlock cone, and Kernel-Pure vs Conditioned count in the loaded snapshot.';
         return;
       }
       const idx = sel.idx;
       const upCone = ancestry(atlas, idx);
       const downCone = descendants(atlas, idx);
       const combined = new Uint8Array(atlas.N);
-      let conePure = 0, coneConditioned = 0;
+      let conePure = 0, coneConditioned = 0, coneUnrecorded = 0;
       for (let k = 0; k < atlas.nDecl; k++) {
         if (upCone.mask[k] || downCone.mask[k]) {
           combined[k] = Math.max(upCone.mask[k], downCone.mask[k]);
           const stK = S.STAT[k], trK = S.TRST[k];
-          if (stK === STATUS.KERNEL_PURE) conePure++;
-          else if (stK === STATUS.AXIOM || stK === STATUS.CARRIES_AXIOM || stK === STATUS.AXIOM_DISCHARGED || stK === STATUS.SORRY_OPEN || stK === STATUS.SORRY_PERMANENT || stK === STATUS.SORRY_TAINTED || trK === TRUST.SORRY) coneConditioned++;
+          if (stK === STATUS.KERNEL_PURE && trK === TRUST.KERNEL_PURE) conePure++;
+          else if (stK === STATUS.AXIOM || stK === STATUS.CARRIES_AXIOM || stK === STATUS.AXIOM_DISCHARGED || (trK >= 1 && trK <= 4) || stK === STATUS.SORRY_OPEN || stK === STATUS.SORRY_PERMANENT || stK === STATUS.SORRY_TAINTED || trK === TRUST.SORRY) coneConditioned++;
+          else coneUnrecorded++;
         }
       }
       for (let k = atlas.nDecl; k < atlas.N; k++) {
@@ -858,13 +841,12 @@ function boot() {
       if (lightConeActive) { setMask(combined); renderer.requestFrame(); }
       const upN = Math.max(0, upCone.count - 1);
       const downN = Math.max(0, downCone.count - 1);
-      const delta = conePure - coneConditioned;
       ro.innerHTML = ''
         + '<div style="color:var(--heading-color);font-weight:700">' + shortDeclName(atlas.name(idx)) + '</div>'
         + '<div class="a-lc-grid">'
         + '<div class="a-lc-metric"><span>Upstream</span><strong>' + upN.toLocaleString() + '</strong><span>premises</span></div>'
         + '<div class="a-lc-metric"><span>Downstream</span><strong>' + downN.toLocaleString() + '</strong><span>unlocks</span></div>'
-        + '<div class="a-lc-metric"><span>Pure − Cond</span><strong>' + (delta >= 0 ? '+' : '') + delta.toLocaleString() + '</strong><span>' + conePure + ' vs ' + coneConditioned + '</span></div>'
+        + '<div class="a-lc-metric"><span>Kernel-Pure / Cond</span><strong>' + conePure.toLocaleString() + ' / ' + coneConditioned.toLocaleString() + '</strong><span>' + (coneUnrecorded ? coneUnrecorded.toLocaleString() + ' unrecorded' : '0 unrecorded') + '</span></div>'
         + '</div>';
     };
     function clearSelection(opts) {

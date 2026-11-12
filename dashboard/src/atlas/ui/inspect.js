@@ -261,24 +261,35 @@ export function createInspect(root, atlas, opts) {
         box.appendChild(li);
       }
       kv('axiom closure', box);
-    } else if (nd && Array.isArray(nd.closure)) kv('axiom closure', st === STATUS.KERNEL_PURE ? 'no extra axioms recorded' : 'none recorded');
+    } else if (nd && Array.isArray(nd.closure)) {
+      kv('axiom closure', (st === STATUS.KERNEL_PURE && trust === TRUST.KERNEL_PURE) ? '0 project axioms recorded' : 'none recorded');
+    } else {
+      kv('axiom closure', (st === STATUS.KERNEL_PURE && trust === TRUST.KERNEL_PURE) ? '0 project axioms (census)' : 'Axioms: unrecorded');
+    }
     if (nd && nd.carriers) kv('carriers', String(nd.carriers) + ' statements rest on this axiom');
     if (S.KIND[i] === KIND.axiom) { const b = el('button', 'a-more', 'light everything resting on this assumption'); b.type = 'button'; b.addEventListener('click', () => app.flood && app.flood(i)); kv('reach', b); }
     s4.appendChild(dl);
-    // 4-Axis Epistemic X-Ray breakdown (TCB · Kind · Witness · Tension)
+    // 4-Axis Epistemic X-Ray breakdown (TCB · Proof kind · Witness · Flags)
+    const STD_LEAN_AXIOMS = new Set(['propext', 'Classical.choice', 'Quot.sound']);
+    const hasExplicitPureClosure = !!(nd && Array.isArray(nd.closure) && nd.closure.every((ax) => STD_LEAN_AXIOMS.has(String(ax))));
     const xPrism = el('div', 'a-xray-prism');
     const tcbAxis = (st === STATUS.SORRY_OPEN || st === STATUS.SORRY_PERMANENT || st === STATUS.SORRY_TAINTED || trust === TRUST.SORRY)
       ? 'sorryAx'
-      : (st === STATUS.AXIOM || st === STATUS.CARRIES_AXIOM || st === STATUS.AXIOM_DISCHARGED)
+      : (st === STATUS.AXIOM || st === STATUS.CARRIES_AXIOM || st === STATUS.AXIOM_DISCHARGED || (trust >= 1 && trust <= 4))
         ? 'User Axiom'
         : (st === STATUS.COMPILER_TRUSTED || trust === TRUST.COMPILER_TRUSTED)
           ? 'native_decide'
-          : 'Pure Kernel';
+          : ((st === STATUS.KERNEL_PURE && trust === TRUST.KERNEL_PURE) || hasExplicitPureClosure)
+            ? 'Kernel-Pure'
+            : 'Axioms: unrecorded';
+    const recordedProofKind = (nd && nd.sorry && typeof nd.sorry.kind === 'string' && nd.sorry.kind.trim())
+      ? nd.sorry.kind.trim()
+      : ((nd && typeof nd.proof_kind === 'string' && nd.proof_kind.trim()) ? nd.proof_kind.trim() : 'Proof kind: unrecorded');
     const witAxis = empRole
       ? (EMP_ROLE_NAMES[empRole] || 'empirical').replace(/_/g, ' ')
-      : ((flags & FLAG.CONDITIONAL_FORM) ? 'conditional-spec' : 'deductive');
-    const tenAxis = marks.length ? marks.join(' · ') : 'clean';
-    for (const [axName, axVal] of [['TCB', tcbAxis], ['Kind', kindName(i)], ['Witness', witAxis], ['Tension', tenAxis]]) {
+      : ((flags & FLAG.CONDITIONAL_FORM) ? 'conditional-spec' : 'Witness: unrecorded');
+    const tenAxis = marks.length ? marks.join(' · ') : '0 detector flags';
+    for (const [axName, axVal] of [['TCB', tcbAxis], ['Proof kind', recordedProofKind], ['Witness', witAxis], ['Flags', tenAxis]]) {
       const cell = el('div', 'a-xray-cell');
       cell.appendChild(el('span', 'a-xray-k', axName));
       cell.appendChild(el('strong', 'a-xray-v', axVal));
@@ -468,16 +479,17 @@ export function createInspect(root, atlas, opts) {
     let outMods = 0; for (let j = S.MEOF[m]; j < S.MEOF[m + 1]; j++) outMods++;
     tkv('imports (by use)', outMods + ' files');
     s2.appendChild(tdl);
-    let mPure = 0, mCompiler = 0, mAxiom = 0, mSorry = 0;
+    let mPure = 0, mCompiler = 0, mAxiom = 0, mSorry = 0, mUnrecorded = 0;
     for (let i = S.MOFF[m]; i < S.MOFF[m + 1]; i++) {
       const stI = S.STAT[i], trI = S.TRST[i];
       if (stI === STATUS.SORRY_OPEN || stI === STATUS.SORRY_PERMANENT || stI === STATUS.SORRY_TAINTED || trI === TRUST.SORRY) mSorry++;
-      else if (stI === STATUS.AXIOM || stI === STATUS.CARRIES_AXIOM || stI === STATUS.AXIOM_DISCHARGED) mAxiom++;
+      else if (stI === STATUS.AXIOM || stI === STATUS.CARRIES_AXIOM || stI === STATUS.AXIOM_DISCHARGED || (trI >= 1 && trI <= 4)) mAxiom++;
       else if (stI === STATUS.COMPILER_TRUSTED || trI === TRUST.COMPILER_TRUSTED) mCompiler++;
-      else if (stI === STATUS.KERNEL_PURE) mPure++;
+      else if (stI === STATUS.KERNEL_PURE && trI === TRUST.KERNEL_PURE) mPure++;
+      else mUnrecorded++;
     }
     const mPrism = el('div', 'a-xray-prism');
-    for (const [kLbl, vVal] of [['Pure Kernel', String(mPure)], ['native_decide', String(mCompiler)], ['User Axiom', String(mAxiom)], ['sorryAx', String(mSorry)]]) {
+    for (const [kLbl, vVal] of [['Kernel-Pure', String(mPure)], ['native_decide', String(mCompiler)], ['User Axiom', String(mAxiom)], ['sorryAx / Unrec', mSorry + ' / ' + mUnrecorded]]) {
       const cell = el('div', 'a-xray-cell');
       cell.appendChild(el('span', 'a-xray-k', kLbl));
       cell.appendChild(el('strong', 'a-xray-v', vVal));

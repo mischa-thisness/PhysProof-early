@@ -51,7 +51,7 @@ export const SITE_PAGES = [
   // ---- interactive explorers + reference (satellite chrome, P0) ----------
   {
     href: '/labs', label: 'Interactive Labs', section: 'explore',
-    thesis: 'Three live mathematical laboratories: kernel-proved counterfactual hypothesis switches, the 11-module Cech H1 hollow-triangle nerve, and the exposition-friction & proof-economy simulator.',
+    thesis: 'Four client-side analytical and numerical sandboxes anchored to verified Lean 4 declarations: Wilson plaquette bounds, Pauli–Jordan causal support, Quantum Darwinism redundancy, and 2D grid isoperimetry.',
   },
   {
     href: '/explain/spectral-gap', label: 'Spectral gap explainer', section: 'explore', ownChrome: true,

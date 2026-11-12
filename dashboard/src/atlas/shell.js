@@ -597,7 +597,7 @@ const BODY = String.raw`
       <button class="a-btn a-primary" id="atlas-btn-explore" aria-pressed="false" aria-controls="atlas-explorer">Explore</button>
       <div class="a-menu-wrap"><button class="a-btn" id="atlas-btn-lens" aria-haspopup="menu" aria-expanded="false" title="Choose what the colours show">Honesty ⌄</button></div>
       <button class="a-btn" id="atlas-btn-xray" aria-pressed="false" aria-controls="atlas-xray-hud" title="Toggle 4-Axis Epistemic X-Ray overlay (X)">X-Ray</button>
-      <button class="a-btn" id="atlas-btn-nerve" aria-pressed="false" aria-controls="atlas-nerve-panel" title="Čech Nerve H¹ hollow-triangle motif &amp; dependency light-cone">Nerve H¹</button>
+      <button class="a-btn" id="atlas-btn-nerve" aria-pressed="false" aria-controls="atlas-nerve-panel" title="Loaded snapshot module count, dependency light-cone, and historical s879 import-nerve study">Light-Cone</button>
       <button class="a-btn" id="atlas-btn-book" aria-pressed="false" title="Read the companion chapters beside the map">Read</button>
       <button class="a-btn a-desktop-only" id="atlas-btn-tour-quick" aria-pressed="false" title="Start a guided pathway tour across the proof">Tours</button>
       <button class="a-btn a-desktop-only" id="atlas-btn-time-quick" aria-pressed="false" title="Scrub session history time-lapse (T)">Time-lapse</button>
@@ -654,7 +654,7 @@ const BODY = String.raw`
     </div>
     <aside id="atlas-inspect" class="a-panel" aria-label="Inspect" hidden></aside>
     <aside id="atlas-xray-hud" class="a-panel" aria-label="4-Axis Epistemic X-Ray HUD" hidden></aside>
-    <section id="atlas-nerve-panel" class="a-panel" aria-label="Čech Nerve H¹ and Dependency Light-Cone" hidden></section>
+    <section id="atlas-nerve-panel" class="a-panel" aria-label="Module Graph, Dependency Light-Cone, and Historical s879 Study" hidden></section>
     <aside id="atlas-validation" aria-label="Unified validation trails" hidden></aside>
     <section id="atlas-guide" class="a-panel" aria-label="Guide" hidden></section>
     <section id="atlas-legend" class="a-panel" aria-label="Legend" hidden></section>

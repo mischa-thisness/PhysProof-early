@@ -1577,7 +1577,7 @@ var NAMED_PATHWAYS = [
   {
     id: "open-road",
     label: "The Open Road",
-    description: "COMPUTED, not curated: the dependency chain to the mass gap carrying the most remaining honest work (7 of these 11 rest on axioms or sorrys) — scripts/graph-capacity.py, s879.",
+    description: "Historical s879 capacity snapshot (not live graph): dependency chain to the mass gap recorded by scripts/graph-capacity.py at s879 (7 of those 11 rested on axioms or sorrys in s879).",
     color: "var(--amber)",
     steps: ["pvm_integration", "pvm_bridge", "spectral_thm", "stones_thm", "ovd", "wightman", "wick_rotation", "os_recon", "continuum", "lattice_limit", "ym_mass_gap"]
   },
@@ -5260,7 +5260,7 @@ var PP_MORE_GROUPS = [
 ];
 var PP_MORE_ROUTES = [
   { href: '/results', label: 'Research results', group: 'physics', desc: 'Scientific questions, exact statements, assumptions and separate evidence' },
-  { href: '/labs', label: 'Interactive Labs', external: true, group: 'physics', desc: 'Counterfactual hypothesis switches, live Cech H1 hollow-triangle nerve, and proof-economy simulator' },
+  { href: '/labs', label: 'Interactive Labs', external: true, group: 'physics', desc: 'Client-side analytical sandboxes anchored to verified Lean declarations: Wilson plaquettes, Pauli-Jordan lightcone, Quantum Darwinism, and 2D grid isoperimetry' },
   { href: '/argon', label: '3D Cosmos (Argon)', external: true, group: 'physics', desc: 'Interactive 3D WebGL2 constellation of the proof library' },
   { href: '/validation', label: 'Unified Validation', group: 'honesty', desc: 'One theorem, the experimental constellation, and reviewed derivation trails into the Atlas' },
   { href: '/openai-math', label: 'OpenAI math sidequest', group: 'honesty', desc: 'Pinned family audit, integration queue, scope gaps and dated build receipts' },
@@ -6017,32 +6017,30 @@ function parseExperimentBlock(bodyText) {
   return experiments;
 }
 
+function _finiteWhiskerNum(v) {
+  if (v === null || v === undefined || typeof v === 'boolean') return NaN;
+  if (typeof v === 'string' && v.trim() === '') return NaN;
+  var num = Number(v);
+  return isFinite(num) ? num : NaN;
+}
+
 function renderResidualWhiskerSvg(e) {
-  var val = e && e.value != null ? Number(e.value) : NaN;
-  var unc = e && e.uncertainty != null ? Math.abs(Number(e.uncertainty)) : NaN;
-  var z = 0;
-  if (isFinite(val) && isFinite(unc) && unc > 0) {
-    var refNum = NaN;
-    if (e.theory_value != null) refNum = Number(e.theory_value);
-    else if (typeof e.theory_bound === 'string') {
-      var m = e.theory_bound.match(/[-+]?\\d+(?:\\.\\d+)?(?:[eE][-+]?\\d+)?/);
-      if (m) refNum = Number(m[0]);
-    }
-    if (isFinite(refNum) && Math.abs(val - refNum) <= 5 * unc) {
-      z = (val - refNum) / unc;
-    } else if (e.pass === false || e.status === 'fail') {
-      z = 2.15;
-    } else {
-      z = 0;
-    }
-  } else if (e && (e.pass === false || e.status === 'fail')) {
-    z = 2.15;
+  var noRefHtml = '<span class="emp-no-ref" style="font-size:11px;color:var(--text3);white-space:nowrap">No experimental reference</span>';
+  if (!e || typeof e !== 'object') return noRefHtml;
+  var hasExplicitPred = e.predicted !== undefined;
+  var pred = hasExplicitPred ? _finiteWhiskerNum(e.predicted) : _finiteWhiskerNum(e.theory_value);
+  var ref = hasExplicitPred
+    ? _finiteWhiskerNum(e.reference !== undefined ? e.reference : (e.experimental !== undefined ? e.experimental : e.measured))
+    : _finiteWhiskerNum(e.reference !== undefined ? e.reference : (e.experimental !== undefined ? e.experimental : (e.measured !== undefined ? e.measured : e.value)));
+  var sig = e.sigma !== undefined ? _finiteWhiskerNum(e.sigma) : _finiteWhiskerNum(e.uncertainty);
+  if (!isFinite(pred) || !isFinite(ref) || !isFinite(sig) || sig <= 0) {
+    return noRefHtml;
   }
-  if (z < -2.3) z = -2.3;
-  if (z > 2.3) z = 2.3;
-  var cx = (32 + z * 11).toFixed(1);
+  var z = hasExplicitPred ? ((pred - ref) / sig) : ((ref - pred) / sig);
+  var clampedZ = z < -2.3 ? -2.3 : (z > 2.3 ? 2.3 : z);
+  var cx = (32 + clampedZ * 11).toFixed(1);
   var dotColor = Math.abs(z) <= 1.05 ? 'var(--green)' : (Math.abs(z) <= 2.0 ? 'var(--cyan)' : 'var(--amber)');
-  var label = isFinite(unc) && unc > 0 ? ('1-sigma / 2-sigma residual whisker (z=' + z.toFixed(2) + ')') : '1-sigma / 2-sigma benchmark alignment indicator';
+  var label = '1-sigma / 2-sigma residual whisker (z=' + z.toFixed(2) + ')';
   return '<svg class="emp-whisker-svg" width="64" height="14" viewBox="0 0 64 14" role="img" aria-label="' + esc(label) + '">'
     + '<line x1="6" y1="7" x2="58" y2="7" stroke="var(--border2)" stroke-width="1.2" stroke-linecap="round"/>'
     + '<line x1="10" y1="4.5" x2="10" y2="9.5" stroke="var(--border2)" stroke-width="1"/>'
@@ -7743,23 +7741,68 @@ function renderDetailInDrawer(panelIsCurrent) {
   }
 }
 
+function _isStdLeanAxiom(ax) {
+  return ax === 'propext' || ax === 'Classical.choice' || ax === 'Quot.sound';
+}
+
 function classifyNodeEpistemicAxes(n) {
-  var trust = (typeof _intelTrust === 'function') ? _intelTrust(n.id) : null;
-  var fc = (typeof _intelFileConfidence === 'function') ? _intelFileConfidence(n.file) : null;
-  if (n.sorry > 0 || n.status === 'open' || n.status === 'stuck' || n.status === 'planned') {
-    return { grade: 'open', tcb: 'sorryAx', kind: 'Open', witness: 'Pending', tension: n.milestone ? 'Target' : 'Frontier' };
+  if (!n || typeof n !== 'object') {
+    return { grade: 'unrecorded', tcb: 'Axioms: unrecorded', kind: 'Proof kind: unrecorded', witness: 'Witness: unrecorded', tension: 'Review: unrecorded' };
   }
-  if (n.tainted) {
-    return { grade: 'axiom', tcb: 'Tainted', kind: 'Contagion', witness: 'Upstream', tension: 'Scoped' };
-  }
-  if ((n.axiom_count && n.axiom_count > 0) || (trust && trust.trust_level >= 2)) {
+  var trust = (typeof _intelTrust === 'function' && n.id) ? _intelTrust(n.id) : null;
+  var rawKind = (typeof n.proof_kind === 'string' && n.proof_kind.trim())
+    ? n.proof_kind.trim()
+    : ((typeof n.proofKind === 'string' && n.proofKind.trim()) ? n.proofKind.trim() : '');
+  var kind = rawKind ? rawKind : 'Proof kind: unrecorded';
+  var witness = (typeof n.witness_level === 'string' && n.witness_level.trim())
+    ? n.witness_level.trim()
+    : ((typeof nodeHasGrounding === 'function' && nodeHasGrounding(n)) ? 'Empirical row' : 'Witness: unrecorded');
+  var tension = (typeof n.review_status === 'string' && n.review_status.trim())
+    ? n.review_status.trim()
+    : ((typeof n.semantic_review === 'string' && n.semantic_review.trim())
+      ? n.semantic_review.trim()
+      : (n.verified === true ? 'Reviewed' : (n.milestone ? 'Milestone' : 'Review: unrecorded')));
+
+  var tcb = 'Axioms: unrecorded';
+  if (Array.isArray(n.axioms)) {
+    if (n.axioms.some(function(a) { return a === 'sorryAx'; })) {
+      tcb = 'sorryAx';
+    } else if (n.axioms.every(_isStdLeanAxiom)) {
+      tcb = 'Kernel-Pure';
+    } else {
+      var extraCount = n.axioms.filter(function(a) { return !_isStdLeanAxiom(a); }).length;
+      tcb = 'Axiom (' + extraCount + ')';
+    }
+  } else if (n.axiomClosureMeasured === true && Array.isArray(n.customAxioms)) {
+    tcb = n.customAxioms.length === 0 ? 'Kernel-Pure' : ('Axiom (' + n.customAxioms.length + ')');
+  } else if (trust && trust.axiom_closure_measured === true && Array.isArray(trust.axioms)) {
+    if (trust.axioms.some(function(a) { return a === 'sorryAx'; })) {
+      tcb = 'sorryAx';
+    } else if (trust.axioms.every(_isStdLeanAxiom)) {
+      tcb = 'Kernel-Pure';
+    } else {
+      tcb = 'Axiom L' + (trust.trust_level || 3);
+    }
+  } else if (n.sorry > 0 || n.status === 'open' || n.status === 'stuck') {
+    tcb = 'sorryAx';
+  } else if (n.status === 'planned') {
+    tcb = 'Planned';
+  } else if (n.tainted) {
+    tcb = 'Tainted';
+  } else if ((n.axiom_count && n.axiom_count > 0) || (trust && trust.trust_level >= 2)) {
     var tl = (trust && trust.trust_level) ? trust.trust_level : 3;
-    return { grade: 'axiom', tcb: 'Axiom L' + tl, kind: 'Conditioned', witness: 'Declared', tension: n.milestone ? 'Load-bearing' : 'Derived' };
+    tcb = 'Axiom L' + tl;
   }
-  if (fc && fc.axes && fc.axes.honest_count && (fc.axes.honest_count.specified || 0) > (fc.axes.honest_count.genuine || 0)) {
-    return { grade: 'specified', tcb: 'Pure', kind: 'Specified', witness: 'Hypothesis', tension: 'Packaged' };
-  }
-  return { grade: 'genuine', tcb: 'Pure', kind: 'Genuine', witness: nodeHasGrounding(n) ? 'Grounded' : 'Constructed', tension: n.milestone ? 'Load-bearing' : 'Verified' };
+
+  var grade = 'unrecorded';
+  if (tcb === 'sorryAx') grade = 'open';
+  else if (tcb === 'Planned') grade = 'planned';
+  else if (tcb === 'Tainted' || tcb.indexOf('Axiom ') === 0) grade = 'axiom';
+  else if (rawKind === 'specified' || rawKind === 'conditional') grade = 'specified';
+  else if (tcb === 'Kernel-Pure' && rawKind === 'genuine') grade = 'genuine';
+  else if (tcb === 'Kernel-Pure') grade = 'pure';
+
+  return { grade: grade, tcb: tcb, kind: kind, witness: witness, tension: tension };
 }
 
 function syncEpistemicXrayState() {
@@ -7781,10 +7824,10 @@ function syncEpistemicXrayState() {
       leg.setAttribute('aria-label', '4-Axis Epistemic X-Ray Legend');
       leg.innerHTML = '<div class="xray-leg-head"><strong>4-Axis Epistemic X-Ray</strong><span>Shortcut: <kbd>x</kbd></span><button type="button" class="xray-leg-close" onclick="toggleEpistemicXray()" aria-label="Turn off Epistemic X-Ray">&times;</button></div>'
         + '<div class="xray-leg-axes">'
-        + '<span class="xray-leg-item is-genuine"><i></i><strong>1. TCB:</strong> Pure Kernel vs Axiom/sorryAx</span>'
-        + '<span class="xray-leg-item is-specified"><i></i><strong>2. Kind:</strong> Genuine vs Specified (dimmed)</span>'
-        + '<span class="xray-leg-item is-axiom"><i></i><strong>3. Witness:</strong> Constructed/Grounded vs Declared (dimmed)</span>'
-        + '<span class="xray-leg-item is-open"><i></i><strong>4. Tension:</strong> Load-bearing vs Packaged</span>'
+        + '<span class="xray-leg-item is-genuine"><i></i><strong>1. TCB:</strong> Kernel-Pure vs Axiom/sorryAx vs Axioms: unrecorded</span>'
+        + '<span class="xray-leg-item is-specified"><i></i><strong>2. Proof kind:</strong> Explicit kind vs Proof kind: unrecorded</span>'
+        + '<span class="xray-leg-item is-axiom"><i></i><strong>3. Witness:</strong> Explicit witness/empirical row vs unrecorded</span>'
+        + '<span class="xray-leg-item is-open"><i></i><strong>4. Review:</strong> Explicit review/milestone vs Review: unrecorded</span>'
         + '</div>';
       document.body.appendChild(leg);
     }
@@ -9707,7 +9750,11 @@ function _renderGraphInner(graphEl) {
     }
 
     // 4-Axis Epistemic X-Ray Prism badge (hidden until body.epistemic-xray is toggled)
-    var _xpCol = _ep.grade === 'genuine' ? 'var(--green)' : _ep.grade === 'specified' ? 'var(--amber)' : _ep.grade === 'axiom' ? 'var(--purple)' : 'var(--red)';
+    var _xpCol = (_ep.grade === 'genuine' || _ep.grade === 'pure') ? 'var(--green)'
+      : _ep.grade === 'specified' ? 'var(--amber)'
+      : _ep.grade === 'axiom' ? 'var(--purple)'
+      : _ep.grade === 'open' ? 'var(--red)'
+      : 'var(--text2)';
     var _xpLabel = _ep.tcb + ' | ' + _ep.kind + ' | ' + _ep.witness + ' | ' + _ep.tension;
     var _xpW = Math.min(nw - 4, Math.max(76, _xpLabel.length * 4.1 + 10));
     svg += '<g class="xray-prism-badge" transform="translate('+(px - nw/2 + 2)+','+(py - nh/2 - 12)+')">'
@@ -11956,16 +12003,21 @@ function sec_epistemic_trust_strip(ctx) {
   var n = ctx.n;
   if (!n) return '';
   var kText = '', kColor = 'var(--text2)';
-  if (n.status === 'done' && n.sorry === 0 && !n.axiom_count) {
-    kText = '0 local sorry'; kColor = 'var(--green)';
+  var hasPureAxioms = Array.isArray(n.axioms) && n.axioms.every(_isStdLeanAxiom) && !n.sorry;
+  if (hasPureAxioms) {
+    kText = 'Kernel-Pure'; kColor = 'var(--green)';
+  } else if (n.status === 'done' && n.sorry === 0 && !n.axiom_count) {
+    kText = '0 local sorry · Axioms: unrecorded'; kColor = 'var(--text2)';
   } else if (n.sorry === 0 && n.axiom_count > 0) {
     kText = n.axiom_count + ' axiom' + (n.axiom_count !== 1 ? 's' : ''); kColor = 'var(--amber)';
   } else {
     kText = (n.sorry || 0) + ' sorry' + (n.sorry !== 1 ? 's' : ''); kColor = n.sorry > 0 ? 'var(--amber)' : 'var(--text2)';
   }
-  var kindVal = ctx.primaryKind || n.status || 'module';
+  var kindVal = (typeof n.proof_kind === 'string' && n.proof_kind.trim())
+    ? n.proof_kind.trim()
+    : ((typeof n.proofKind === 'string' && n.proofKind.trim()) ? n.proofKind.trim() : 'Proof kind: unrecorded');
   var kindColor = ctx.primaryKind === 'theorem' ? 'var(--cyan)' : ctx.primaryKind === 'def' ? 'var(--purple)' : 'var(--text2)';
-  var wText = 'statement ok', wColor = 'var(--green)';
+  var wText = 'unrecorded', wColor = 'var(--text3)';
   if (!ctx.nodeStmtOk) {
     wText = 'stmt broken'; wColor = 'var(--red)';
   } else if (ctx.condWarnings && ctx.condWarnings.length > 0) {
@@ -11976,12 +12028,12 @@ function sec_epistemic_trust_strip(ctx) {
     wText = ctx.fc.overall + '/100'; wColor = ctx.fc.overall >= 75 ? 'var(--green)' : 'var(--amber)';
   }
   var empN = (ctx.grounding ? ctx.grounding.length : 0) + (ctx.bodyExperiments ? ctx.bodyExperiments.length : 0);
-  var empText = empN > 0 ? (empN + ' benchmark' + (empN !== 1 ? 's' : '')) : 'pure math';
+  var empText = empN > 0 ? (empN + ' benchmark' + (empN !== 1 ? 's' : '')) : 'no empirical row';
   var empColor = empN > 0 ? 'var(--cyan)' : 'var(--text3)';
   return '<div class="epistemic-trust-strip" role="group" aria-label="4-axis epistemic trust">'
-    + '<div class="epistemic-pill" title="Kernel verification status"><span class="epistemic-pill-axis">Kernel</span><span class="epistemic-pill-val" style="color:' + kColor + '">' + esc(kText) + '</span></div>'
-    + '<div class="epistemic-pill" title="Primary declaration kind"><span class="epistemic-pill-axis">Kind</span><span class="epistemic-pill-val" style="color:' + kindColor + '">' + esc(kindVal) + '</span></div>'
-    + '<div class="epistemic-pill" title="Statement &amp; witness grade"><span class="epistemic-pill-axis">Witness</span><span class="epistemic-pill-val" style="color:' + wColor + '">' + esc(wText) + '</span></div>'
+    + '<div class="epistemic-pill" title="Kernel &amp; axiom status"><span class="epistemic-pill-axis">Kernel</span><span class="epistemic-pill-val" style="color:' + kColor + '">' + esc(kText) + '</span></div>'
+    + '<div class="epistemic-pill" title="Recorded declaration or proof kind"><span class="epistemic-pill-axis">Kind</span><span class="epistemic-pill-val" style="color:' + kindColor + '">' + esc(kindVal) + '</span></div>'
+    + '<div class="epistemic-pill" title="Statement &amp; witness status"><span class="epistemic-pill-axis">Witness</span><span class="epistemic-pill-val" style="color:' + wColor + '">' + esc(wText) + '</span></div>'
     + '<div class="epistemic-pill" title="Empirical benchmark coupling"><span class="epistemic-pill-axis">Empirical</span><span class="epistemic-pill-val" style="color:' + empColor + '">' + esc(empText) + '</span></div>'
     + '</div>';
 }
@@ -15717,7 +15769,7 @@ function renderLiveView() {
     + '<div id="session-elapsed-vitals" style="display:contents">' + renderSessionElapsedVitals() + '</div>'
     + '<div style="font-size:11px;color:var(--text3);white-space:nowrap;margin-left:auto">last ' + evts.length + ' events</div>'
     + '</div>'
-    + renderTacticCardiogram(events)
+    + renderRecordedEventTimeline(events)
     + renderInverterWidget()
     + renderSysmetricsWidget()
     + '<button type="button" id="new-events-badge" role="status" aria-live="polite" aria-atomic="true" style="display:none;position:sticky;top:0;z-index:2;width:100%;border:none;border-bottom:1px solid var(--green);text-align:center;padding:5px 8px;cursor:pointer;font-size:11px;font-weight:600;color:var(--green);background:color-mix(in srgb, var(--green) 8%, var(--bg1));font-family:inherit" onclick="flushNewEventsBadge(this)"></button>'
@@ -15792,7 +15844,7 @@ function renderLiveView() {
 //   /lessons          — extracted insights from session journals (F10)
 //   /honest-history   — honest-count time-series (F6)
 
-function _buildCardiogramBeats(evts) {
+function _buildRecordedEventItems(evts) {
   var ALLOWED = { goal_state: 1, tactic_progress: 1, strategy: 1, discovery: 1, insight: 1, pivot: 1, counterexample: 1, stuck: 1, proved: 1, milestone: 1 };
   var raw = (evts || []).filter(function(e) { return e && ALLOWED[e.type]; }).slice();
   raw.sort(function(a, b) { return String(a.timestamp || '').localeCompare(String(b.timestamp || '')); });
@@ -15804,69 +15856,69 @@ function _buildCardiogramBeats(evts) {
     var tp = e.type || 'event';
     var isPivot = tp === 'pivot' || tp === 'stuck' || tp === 'counterexample';
     var isProved = tp === 'proved' || tp === 'milestone';
-    var heightVal = isProved ? 0.88 : isPivot ? 0.22 : (tp === 'discovery' || tp === 'insight') ? 0.72 : (tp === 'strategy' || tp === 'goal_state') ? 0.54 : 0.44;
-    var msg = String(e.message || e.target || 'Recorded step').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim();
-    var goalLine = msg.indexOf('\\u22a2') >= 0 ? msg : ((e.target ? e.target + ' \\u22a2 ' : 'Context \\u22a2 ') + msg.slice(0, 140));
-    return { idx: i, type: tp, isPivot: isPivot, isProved: isProved, yNorm: heightVal, target: String(e.target || 'session'), goal: goalLine, session: e.session_id || e._scSession || '' };
+    var msg = String(e.message || 'unrecorded').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim();
+    return {
+      idx: i,
+      type: tp,
+      isPivot: isPivot,
+      isProved: isProved,
+      target: String(e.target || 'unrecorded'),
+      message: msg.slice(0, 180),
+      session: e.session_id || e.session || e._scSession || ''
+    };
   });
 }
 
-window.scrubTacticCardiogram = function(val) {
-  var beats = window._liveCardiogramBeats || [];
+window.scrubRecordedEventTimeline = function(val) {
+  var beats = window._liveRecordedEventItems || [];
   if (!beats.length) return;
   var idx = Math.max(0, Math.min(beats.length - 1, Number(val) || 0));
   var b = beats[idx];
-  var input = document.getElementById('live-cardiogram-scrubber');
+  var input = document.getElementById('live-event-scrubber');
   if (input && Number(input.value) !== idx) input.value = String(idx);
-  var readout = document.getElementById('live-cardiogram-readout');
+  var readout = document.getElementById('live-event-readout');
   if (readout) {
     var badgeCol = b.isProved ? 'var(--green)' : b.isPivot ? 'var(--coral)' : 'var(--cyan)';
-    readout.innerHTML = '<div class="tc-meta"><span>Beat ' + (idx + 1) + ' / ' + beats.length + '</span>'
-      + '<span class="tc-type" style="color:' + badgeCol + ';border-color:' + badgeCol + '">' + esc(b.type) + (b.isPivot ? ' \u00b7 turning point' : '') + '</span>'
+    readout.innerHTML = '<div class="tc-meta"><span>Event ' + (idx + 1) + ' / ' + beats.length + '</span>'
+      + '<span class="tc-type" style="color:' + badgeCol + ';border-color:' + badgeCol + '">' + esc(b.type) + '</span>'
       + (b.session ? '<span>s' + esc(String(b.session)) + '</span>' : '')
       + '<code>' + esc(b.target) + '</code></div>'
-      + '<div class="tc-goal">' + esc(b.goal) + '</div>';
+      + '<div class="tc-goal">' + esc(b.message) + '</div>';
   }
-  document.querySelectorAll('#live-tactic-cardiogram [data-beat-idx]').forEach(function(pt) {
+  document.querySelectorAll('#live-event-timeline [data-beat-idx]').forEach(function(pt) {
     var on = Number(pt.getAttribute('data-beat-idx')) === idx;
     pt.setAttribute('r', on ? '5.5' : (pt.getAttribute('data-base-r') || '3.5'));
     pt.style.strokeWidth = on ? '2.2' : '1.2';
   });
 };
 
-function renderTacticCardiogram(evts) {
-  var beats = _buildCardiogramBeats(evts);
-  window._liveCardiogramBeats = beats;
+function renderRecordedEventTimeline(evts) {
+  var beats = _buildRecordedEventItems(evts);
+  window._liveRecordedEventItems = beats;
   if (!beats.length) {
-    return '<section class="tactic-cardiogram" id="live-tactic-cardiogram" aria-label="Live Tactic Cardiogram"><div class="tc-head"><strong>Tactic Cardiogram</strong><span class="tc-sub">No cognitive or tactic beats in current selection</span></div></section>';
+    return '<section class="recorded-event-strip" id="live-event-timeline" aria-label="Recorded Event Timeline"><div class="tc-head"><strong>Recorded Event Timeline</strong><span class="tc-sub">No recorded events in current selection</span></div></section>';
   }
-  var W = 620, H = 68, padX = 20, padY = 12;
+  var W = 620, H = 44, padX = 20, midY = 22;
   var n = beats.length;
-  var pts = [];
   var markers = '';
-  var pivots = 0;
   beats.forEach(function(b, i) {
-    if (b.isPivot) pivots++;
     var x = n === 1 ? W / 2 : padX + (i / (n - 1)) * (W - 2 * padX);
-    var y = H - padY - b.yNorm * (H - 2 * padY);
-    pts.push(x.toFixed(1) + ',' + y.toFixed(1));
     var col = b.isProved ? 'var(--green)' : b.isPivot ? 'var(--coral)' : 'var(--cyan)';
     var r = (i === n - 1) ? '5.5' : (b.isPivot || b.isProved ? '4.2' : '3.2');
-    markers += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" data-base-r="' + (b.isPivot || b.isProved ? '4.2' : '3.2') + '" data-beat-idx="' + i + '" fill="' + col + '" stroke="var(--bg1)" stroke-width="' + (i === n - 1 ? '2.2' : '1.2') + '" style="cursor:pointer" onclick="scrubTacticCardiogram(' + i + ')"><title>' + esc(b.type + ': ' + b.target) + '</title></circle>';
+    markers += '<circle cx="' + x.toFixed(1) + '" cy="' + midY + '" r="' + r + '" data-base-r="' + (b.isPivot || b.isProved ? '4.2' : '3.2') + '" data-beat-idx="' + i + '" fill="' + col + '" stroke="var(--bg1)" stroke-width="' + (i === n - 1 ? '2.2' : '1.2') + '" style="cursor:pointer" onclick="scrubRecordedEventTimeline(' + i + ')"><title>' + esc(b.type + ': ' + b.target) + '</title></circle>';
   });
   var last = beats[n - 1];
   var lastCol = last.isProved ? 'var(--green)' : last.isPivot ? 'var(--coral)' : 'var(--cyan)';
-  return '<section class="tactic-cardiogram" id="live-tactic-cardiogram" aria-label="Live Tactic Cardiogram Scrubber">'
-    + '<div class="tc-head"><strong>Tactic Cardiogram</strong><span class="tc-sub">' + n + ' cognitive beats \u00b7 ' + pivots + ' pivot' + (pivots === 1 ? '' : 's') + ' \u00b7 drag or click to scrub Hypotheses \u22a2 Goal</span></div>'
-    + '<svg class="tc-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cognitive and tactic trajectory waveform">'
-    + '<line x1="' + padX + '" y1="' + (H - padY) + '" x2="' + (W - padX) + '" y2="' + (H - padY) + '" stroke="var(--border)" stroke-dasharray="3 3"/>'
-    + (n > 1 ? '<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--cyan)" stroke-width="1.8" stroke-linejoin="round"/>' : '')
+  return '<section class="recorded-event-strip" id="live-event-timeline" aria-label="Recorded Event Timeline Scrubber">'
+    + '<div class="tc-head"><strong>Recorded Event Timeline</strong><span class="tc-sub">' + n + ' recorded event' + (n === 1 ? '' : 's') + ' (chronological order)</span></div>'
+    + '<svg class="tc-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Chronological recorded event markers">'
+    + '<line x1="' + padX + '" y1="' + midY + '" x2="' + (W - padX) + '" y2="' + midY + '" stroke="var(--border)" stroke-width="1.4"/>'
     + markers
     + '</svg>'
-    + '<input type="range" class="tc-scrubber" id="live-cardiogram-scrubber" min="0" max="' + (n - 1) + '" step="1" value="' + (n - 1) + '" aria-label="Scrub cognitive tactic beats" oninput="scrubTacticCardiogram(this.value)">'
-    + '<div class="tc-readout" id="live-cardiogram-readout">'
-    + '<div class="tc-meta"><span>Beat ' + n + ' / ' + n + '</span><span class="tc-type" style="color:' + lastCol + ';border-color:' + lastCol + '">' + esc(last.type) + (last.isPivot ? ' \u00b7 turning point' : '') + '</span>' + (last.session ? '<span>s' + esc(String(last.session)) + '</span>' : '') + '<code>' + esc(last.target) + '</code></div>'
-    + '<div class="tc-goal">' + esc(last.goal) + '</div>'
+    + '<input type="range" class="tc-scrubber" id="live-event-scrubber" min="0" max="' + (n - 1) + '" step="1" value="' + (n - 1) + '" aria-label="Scrub recorded session events" oninput="scrubRecordedEventTimeline(this.value)">'
+    + '<div class="tc-readout" id="live-event-readout">'
+    + '<div class="tc-meta"><span>Event ' + n + ' / ' + n + '</span><span class="tc-type" style="color:' + lastCol + ';border-color:' + lastCol + '">' + esc(last.type) + '</span>' + (last.session ? '<span>s' + esc(String(last.session)) + '</span>' : '') + '<code>' + esc(last.target) + '</code></div>'
+    + '<div class="tc-goal">' + esc(last.message) + '</div>'
     + '</div>'
     + '</section>';
 }
@@ -16823,20 +16875,9 @@ function renderAxiomSimulatorView() {
     + '<button type="button" class="ax-preset-btn" data-preset="l4" style="font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--amber);background:color-mix(in srgb,var(--amber) 10%,transparent);color:var(--amber);cursor:pointer">\\u26a1 Extended Physics (L4)</button>'
     + '<button type="button" class="ax-preset-btn" data-preset="top5" style="font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--purple);background:color-mix(in srgb,var(--purple) 10%,transparent);color:var(--purple);cursor:pointer">\\u26a1 Top 5 Bottlenecks</button>'
     + '<button type="button" class="ax-preset-btn" data-preset="all" style="font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--green);background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--green);cursor:pointer">\\u26a1 All Tracked</button>'
-    + '<a href="/labs#counterfactuals" style="font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);text-decoration:none;margin-left:auto;font-weight:600">Interactive Counterfactual Lab (/labs) &#8599;</a>'
+    + '<a href="/labs" style="font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);text-decoration:none;margin-left:auto;font-weight:600">Interactive Physics Labs (/labs) &#8599;</a>'
     + '</div>';
-  var mutationPreviewHtml = '<section class="axsim-mutation-card" id="axsim-mutation-preview" aria-label="Counterfactual Hypothesis-Mutation Preview">'
-    + '<div class="axsim-mut-head"><div><strong>Counterfactual Hypothesis-Mutation Preview</strong><span>Test what breaks when a load-bearing physical or mathematical hypothesis is mutated</span></div>'
-    + '<a href="/labs#counterfactuals" class="axsim-labs-cta">Open Full Counterfactual Lab (/labs#counterfactuals) &#8599;</a></div>'
-    + '<div class="axsim-mut-btns" role="group" aria-label="Hypothesis mutations">'
-    + '<button type="button" class="axsim-mut-btn is-active" data-mut="compact" aria-pressed="true">Drop Compactness (G = R)</button>'
-    + '<button type="button" class="axsim-mut-btn" data-mut="dim2" aria-pressed="false">Switch Spacetime d=4 \u2192 d=2</button>'
-    + '<button type="button" class="axsim-mut-btn" data-mut="boxworld" aria-pressed="false">Relax Tsirelson 2\u221a2 \u2192 4 (PR-Box)</button>'
-    + '<button type="button" class="axsim-mut-btn" data-mut="nonrp" aria-pressed="false">Drop OS Reflection Positivity</button>'
-    + '</div>'
-    + '<div class="axsim-mut-verdict" id="axsim-mutation-verdict"><strong>Collapse:</strong> Haar normalization fails on non-compact gauge orbits; Peter-Weyl character expansion diverges and 34 downstream lattice/gauge theorems lose normalized measure.</div>'
-    + '</section>';
-  var html = ledgerReceipt('Dependency census generated', intelData.axiom_carriers_meta && intelData.axiom_carriers_meta.generated) + '<p class="ledger-receipt">' + (complete ? 'All loaded dependent lists match their declared sizes and cite collectAxioms.' : 'Some dependent lists lack completeness evidence; zero-remaining results are withheld.') + ' A new proof can introduce different dependencies. Any discharge requires rebuilding and checking a fresh kernel closure.</p>' + mutationPreviewHtml + '<div class="ledger-controls"><label>Find an axiom<input id="ax-search" type="search" placeholder="Name or trust level" value="' + esc(window._axSimQuery || '') + '"></label><button id="ax-reset" type="button">Clear selections</button></div>' + presetsHtml + '<p id="ax-filter-count" role="status"></p><div id="axsim-whatif" aria-live="polite"></div>'
+  var html = ledgerReceipt('Dependency census generated', intelData.axiom_carriers_meta && intelData.axiom_carriers_meta.generated) + '<p class="ledger-receipt">' + (complete ? 'All loaded dependent lists match their declared sizes and cite collectAxioms.' : 'Some dependent lists lack completeness evidence; zero-remaining results are withheld.') + ' A new proof can introduce different dependencies. Any discharge requires rebuilding and checking a fresh kernel closure.</p><div class="ledger-controls"><label>Find an axiom<input id="ax-search" type="search" placeholder="Name or trust level" value="' + esc(window._axSimQuery || '') + '"></label><button id="ax-reset" type="button">Clear selections</button></div>' + presetsHtml + '<p id="ax-filter-count" role="status"></p><div id="axsim-whatif" aria-live="polite"></div>'
     + '<div class="axsim-grid" style="display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start">'
     + '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;max-height:70vh;overflow-y:auto">'
     + '<div style="padding:8px 12px;border-bottom:1px solid var(--border);background:var(--bg1);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
@@ -16857,24 +16898,6 @@ function renderAxiomSimulatorView() {
   }
   document.getElementById('ax-search').oninput = function(e){window._axSimQuery=e.target.value;filterAxioms();};
   document.getElementById('ax-reset').onclick = function(){Object.keys(picks).forEach(function(k){delete picks[k];});document.querySelectorAll('.ax-pick').forEach(function(c){c.checked=false;});_axSimRecompute();};
-  var MUT_VERDICTS = {
-    compact: '<strong>Collapse:</strong> Haar normalization fails on non-compact gauge orbits; Peter-Weyl character expansion diverges and 34 downstream lattice/gauge theorems lose normalized measure.',
-    dim2: '<strong>Trivialization:</strong> In d = 2, plaquette variables decouple under axial gauge; area law reduces to 1D transfer-matrix eigenvalue powers, bypassing the 4D constructive renormalization barrier.',
-    boxworld: '<strong>Collapse:</strong> Allowing PR-box correlations S = 4 violates BellTheorem.tsirelson_bound (2\u221a2) and trivializes communication complexity, breaking quantum Hilbert-space inner-product positivity.',
-    nonrp: '<strong>Collapse:</strong> Without Osterwalder-Schrader reflection positivity, the Euclidean-to-Minkowski GNS quotient acquires negative-norm ghost states and fails self-adjointness.'
-  };
-  document.querySelectorAll('.axsim-mut-btn').forEach(function(mb) {
-    mb.addEventListener('click', function() {
-      var key = mb.getAttribute('data-mut') || 'compact';
-      document.querySelectorAll('.axsim-mut-btn').forEach(function(b) {
-        var on = b === mb;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', String(on));
-      });
-      var v = document.getElementById('axsim-mutation-verdict');
-      if (v && MUT_VERDICTS[key]) v.innerHTML = MUT_VERDICTS[key];
-    });
-  });
   document.querySelectorAll('.ax-preset-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
       var preset = btn.getAttribute('data-preset');

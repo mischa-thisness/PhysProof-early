@@ -701,7 +701,7 @@ body.stickbug-active .pp-header-nav .stickbug-speech { display:inline-flex!impor
 .shortcut-hud-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 0; border-bottom:1px solid var(--border); font:12.5px/1.35 var(--font-ui); color:var(--text2); }
 .shortcut-kbd { display:inline-flex; align-items:center; gap:3px; padding:2px 6px; border:1px solid var(--border2); border-radius:4px; background:var(--bg2); color:var(--heading-color); font:600 11px/1.2 var(--font-mono); }
 
-/* Wave 3: 4-Axis Epistemic X-Ray, Tactic Cardiogram, Micro-Glyphs & Axiom Mutation */
+/* Epistemic X-Ray, Recorded Event Timeline & Micro-Glyphs */
 .pp-xray-btn { font:600 12px/1.15 var(--font-mono)!important; padding:5px 9px!important; letter-spacing:.03em; }
 .pp-xray-btn.is-active,.pp-xray-btn[aria-pressed="true"] { color:var(--cyan)!important; border-color:var(--cyan)!important; background:color-mix(in srgb,var(--cyan) 12%,var(--bg1))!important; box-shadow:0 0 0 1px color-mix(in srgb,var(--cyan) 30%,transparent); }
 .xray-prism-badge { display:none; pointer-events:none; }
@@ -728,10 +728,10 @@ body.epistemic-xray .graph-node-group[data-epistemic-grade="genuine"] { filter:d
 .xray-leg-item.is-open i { background:var(--red); }
 @media (max-width:599px) { .epistemic-xray-legend { bottom:calc(var(--tabbar-h,52px) + 8px); left:8px; right:8px; max-width:none; } }
 
-.tactic-cardiogram { padding:10px 14px; border-bottom:1px solid var(--border); background:linear-gradient(180deg,color-mix(in srgb,var(--cyan) 4%,var(--bg1)),var(--bg1)); display:flex; flex-direction:column; gap:6px; }
+.recorded-event-strip { padding:10px 14px; border-bottom:1px solid var(--border); background:linear-gradient(180deg,color-mix(in srgb,var(--cyan) 4%,var(--bg1)),var(--bg1)); display:flex; flex-direction:column; gap:6px; }
 .tc-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--heading-color); }
 .tc-sub { font-size:11px; color:var(--text3); font-family:var(--font-mono); }
-.tc-svg { width:100%; height:68px; display:block; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg); }
+.tc-svg { width:100%; height:44px; display:block; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg); }
 .tc-scrubber { width:100%; margin:2px 0; cursor:pointer; }
 .tc-readout { padding:6px 10px; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg2); display:flex; flex-direction:column; gap:4px; }
 .tc-meta { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font:600 11px/1.25 var(--font-mono); color:var(--text2); }
@@ -744,18 +744,6 @@ body.epistemic-xray .graph-node-group[data-epistemic-grade="genuine"] { filter:d
 .cmdk-glyph svg { width:100%; height:100%; display:block; }
 .detail-masthead-glyph { flex:0 0 26px; width:26px; height:26px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--border); border-radius:5px; background:var(--bg2); padding:2px; color:var(--accent); }
 .detail-masthead-glyph svg { width:100%; height:100%; display:block; }
-
-.axsim-mutation-card { margin:12px 0 16px; padding:12px 14px; border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border2)); border-radius:var(--radius-md); background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 6%,var(--bg1)),var(--bg1)); display:flex; flex-direction:column; gap:10px; }
-.axsim-mut-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
-.axsim-mut-head strong { display:block; font-size:13px; color:var(--heading-color); }
-.axsim-mut-head span { display:block; font-size:11.5px; color:var(--text2); }
-.axsim-labs-cta { display:inline-flex; align-items:center; padding:5px 10px; border:1px solid var(--accent); border-radius:999px; background:var(--accent-soft); color:var(--accent); font:600 11.5px/1.2 var(--font-ui); text-decoration:none; white-space:nowrap; }
-.axsim-labs-cta:hover { background:color-mix(in srgb,var(--accent) 22%,var(--bg1)); }
-.axsim-mut-btns { display:flex; flex-wrap:wrap; gap:6px; }
-.axsim-mut-btn { padding:5px 10px; border:1px solid var(--border2); border-radius:var(--radius-sm); background:var(--bg2); color:var(--text2); font:600 11.5px/1.25 var(--font-ui); cursor:pointer; }
-.axsim-mut-btn:hover { color:var(--heading-color); border-color:var(--accent); }
-.axsim-mut-btn.is-active,.axsim-mut-btn[aria-pressed="true"] { color:var(--amber); border-color:var(--amber); background:color-mix(in srgb,var(--amber) 12%,var(--bg2)); }
-.axsim-mut-verdict { padding:8px 10px; border-left:3px solid var(--amber); border-radius:var(--radius-sm); background:var(--bg2); font-size:12px; line-height:1.45; color:var(--text); }
 
 
 `;

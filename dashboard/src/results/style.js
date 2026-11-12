@@ -109,22 +109,6 @@ body.epistemic-xray .result-honesty-prism{border-color:var(--cyan);box-shadow:0 
 .prism-axis-k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan)}
 .prism-axis-v{font-size:13px;color:var(--heading-color);line-height:1.3}
 .prism-tooltip{margin:12px 0 0!important;padding:10px 12px;border-radius:6px;background:var(--bg2);font-size:13px;line-height:1.5;color:var(--text2)}
-.result-dkl-strip,.result-cardiogram{margin:0 0 34px;padding:18px 20px;border:1px solid var(--border);border-radius:8px;background:var(--bg1)}
-.dkl-head,.cg-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.dkl-head h3,.cg-head h3{margin:4px 0 0;font-size:18px}
-.dkl-lab-link{font-size:13px;font-weight:600;min-height:34px;display:inline-flex;align-items:center}
-.dkl-svg,.cg-svg{display:block;width:100%;height:auto;margin:6px 0}
-.dkl-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--text2)}
-.dkl-legend span{display:inline-flex;align-items:center;gap:6px}
-.dkl-dot-d,.dkl-dot-a{width:10px;height:10px;border-radius:50%;display:inline-block}
-.dkl-dot-d{background:#38bdf8}
-.dkl-dot-a{background:#f59e0b}
-.cg-step-pill{font-size:12px;font-family:var(--font-mono);padding:3px 9px;border-radius:999px;border:1px solid var(--border2);color:var(--cyan)}
-.cg-node{fill:var(--bg1);stroke:var(--cyan);stroke-width:2;cursor:pointer}
-.cg-node.is-pivot{stroke:var(--amber)}
-.cg-node.is-active{fill:var(--cyan);r:6px}
-.cardiogram-range{width:100%;min-height:32px!important;padding:0!important;border:0!important;background:transparent!important;accent-color:var(--cyan)}
-.cardiogram-readout{margin-top:8px;padding:10px 12px;border-radius:6px;background:var(--bg2);font-size:13px;line-height:1.5}
 .result-equation-pinbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
 .result-equation-pinbar>span{font-size:12px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
 .lean-term-chip{display:inline-flex;align-items:center;gap:8px;min-height:36px!important;padding:5px 10px!important;border-radius:999px!important;font-size:12px!important;background:var(--bg2)!important}

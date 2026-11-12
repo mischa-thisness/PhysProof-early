@@ -37,37 +37,6 @@ export const RESULTS_JS = String.raw`
       });
     }
 
-    // Tactic Cardiogram Scrubber
-    var cgDataEl=document.getElementById('result-cardiogram-data');
-    var cgRange=document.getElementById('result-cg-range');
-    var cgReadout=document.getElementById('result-cg-readout');
-    var cgPill=document.getElementById('result-cg-pill');
-    if(cgDataEl&&cgRange&&cgReadout){
-      var cgSteps=[];
-      try{cgSteps=JSON.parse(cgDataEl.textContent)||[];}catch(_){}
-      var cgNodes=Array.from(document.querySelectorAll('.cg-node'));
-      var setCgStep=function(idx){
-        var i=Math.max(0,Math.min(cgSteps.length-1,Number(idx)||0));
-        var st=cgSteps[i];
-        if(!st)return;
-        cgRange.value=String(i);
-        if(cgPill)cgPill.textContent='Step '+(i+1)+' / '+cgSteps.length+(st.pivot?' · Pivot':'');
-        cgNodes.forEach(function(n,k){n.classList.toggle('is-active',k===i);});
-        cgReadout.textContent='';
-        var strong=document.createElement('strong');
-        strong.textContent=st.phase+': ';
-        var code=document.createElement('code');
-        code.textContent=st.hyp+' \u22a2 '+st.goal;
-        cgReadout.appendChild(strong);
-        cgReadout.appendChild(code);
-        if(st.decl)pinLeanDecl(st.decl);
-      };
-      cgRange.addEventListener('input',function(){setCgStep(cgRange.value);});
-      cgNodes.forEach(function(node){
-        node.addEventListener('click',function(){setCgStep(node.getAttribute('data-cg-step'));});
-      });
-    }
-
     // Bidirectional Equation-to-Kernel Term Pinning ([data-lean-decl])
     function pinLeanDecl(decl){
       document.querySelectorAll('[data-lean-decl]').forEach(function(el){

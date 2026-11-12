@@ -175,7 +175,10 @@ const OG_IMAGE_PNG = Uint8Array.from(atob(OG_IMAGE_PNG_BASE64), function (c) { r
 function getSpaShell(ogDesc) {
   var entry = SPA_SHELL_CACHE.get(ogDesc);
   if (!entry) {
-    var body = buildSpaHtml({ ogDescription: ogDesc, externalAssets: true });
+    // Serve inline <script> on GET / so scripts/deploy-dashboard.sh Layer 2
+    // extracts the main inline <script> (>=1000 chars) and runs V8 syntax check,
+    // while /assets/app.<hash>.js and .css routes remain served alongside.
+    var body = buildSpaHtml({ ogDescription: ogDesc });
     entry = { body, etag: '"' + body.length.toString(16) + '-' + fnv1aHex(body) + '"' };
     if (SPA_SHELL_CACHE.size >= SPA_SHELL_CACHE_MAX) {
       SPA_SHELL_CACHE.delete(SPA_SHELL_CACHE.keys().next().value);
