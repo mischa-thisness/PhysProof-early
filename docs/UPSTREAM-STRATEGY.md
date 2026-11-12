@@ -113,6 +113,7 @@ accelerants, not load-bearing dependencies.
 | Mathlib missing (charter-named) | in-house at the charter's named file + LOC |
 | Mathlib missing (not charter-named) | propose charter addition before in-house work begins |
 | Non-Mathlib upstreams (Lean4Lean, Aesop, Plausible) | rely on; no in-house equivalents planned |
+| AI-drafted peer libraries (openai/math, AxiomMath/Stacks) | cite and link freely; port single files under the port discipline below; no Lake dependency without a level-2 proposal and Mischa's decision |
 | Mischa-side tooling (Hypothesis Selection, dashboard) | in-house, not upstream candidates |
 
 The "propose charter addition" row is the one place the charter is
@@ -120,6 +121,44 @@ not yet exhaustive. The 15-layer build queue covers the YM critical
 path; non-YM work (Riemann pillar, GUP pillar, AWARENESS extensions)
 may need new layers added when their axioms exceed the current
 queue's scope.
+
+### AI-drafted peer libraries (added 2026-11-12)
+
+This row records practice that already exists. It was written by a Claude
+worker under Mischa's 2026-11-12 "resume all threads, make best decisions";
+the decision record is
+`META/claude-project/stacks-integration-decision-2026-11-12.md`, and Mischa
+can reverse it.
+
+Two large AI-drafted Lean libraries have been reviewed: OpenAI's `openai/math`
+(2026-10-06) and Axiom Math's Stacks (2026-11-07). Each time PhysProof ported
+a few files and added no dependency. The rule those two rounds followed:
+
+- **The unit of trust is the declaration, not the upstream's tier.**
+  `openai/math` marks its own review `unchecked`. Stacks has a human-reviewed
+  tier (StacksCore) and an unreviewed one (StacksFrontier). In both cases
+  PhysProof reads the statement, and every definition it uses, before a
+  declaration is ported or relied on. A second, independent review of a
+  32-declaration Stacks sample is recorded in
+  `PhysProof/Validation/StacksLabelFidelityTest.lean`; it measures how often
+  a tag label claims more than its declaration proves.
+- **Port discipline.** A ported file carries a header naming the source
+  repository and commit, and its licence. It is recorded in a notice: a row
+  in the root `NOTICE.md` for the Stacks ports, and a per-directory
+  `NOTICE.md` with a hash-pinned source manifest for the `openai/math` ports
+  (which have no root row yet). Its headline results carry
+  `assert_pure_kernel`, and it uses no `native_decide`. No upstream build
+  file is run. How ported files are
+  licensed inside a CC0 repository remains Mischa's decision (`NOTICE.md`).
+- **No dependency by default.** A Lake dependency on such a library is a
+  level-2 proposal (`AUTONOMY.md`), and matching its toolchain would be a
+  level-3 pin change. The conditions under which a Stacks dependency would
+  be worth reopening are listed in
+  `META/claude-project/stacks-integration-independent-2026-11-07.md`
+  (section 4, Layer D).
+- **Counts stay PhysProof's.** A ported or cited result is named as the
+  upstream's. It enters PhysProof's counts only through the same scanners as
+  any other file under `PhysProof/`.
 
 ## What was historical
 

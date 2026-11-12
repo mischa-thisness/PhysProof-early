@@ -1,0 +1,4 @@
+AxiomMath/Stacks @ 5ed82d14634e8d9576bb844c7bd4e3da66d450e7, measured 2026-11-12
+command: for t in StacksCore StacksFrontier; do find $t -name "*.lean" -type f | wc -l; find $t -name "*.lean" -type f -print0 | xargs -0 cat | wc -l; done
+StacksCore files=445 lines=37374
+StacksFrontier files=62527 lines=18018675
