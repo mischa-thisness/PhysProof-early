@@ -1,5 +1,6 @@
 import { PAPER_GUIDES, PAPER_TOPICS, READING_PATHS } from '../lib/reading-guide.js';
 import { SITE_PAGES } from '../lib/site-registry.js';
+import { GLYPH_LOOKUP_JS } from '../results/glyphs.js';
 
 const REGISTRY_PAPERS = SITE_PAGES
   .filter(p => p.section === 'paper')
@@ -8,7 +9,8 @@ const REGISTRY_PILLARS = SITE_PAGES
   .filter(p => p.section === 'pillar')
   .map(p => ({ href: p.href, label: p.label, date: p.date || '', tip: p.thesis || '' }));
 
-export const PAPERS_JS = 'var PAPER_GUIDES=' + JSON.stringify(PAPER_GUIDES) + ';\n'
+export const PAPERS_JS = GLYPH_LOOKUP_JS + '\n'
+  + 'var PAPER_GUIDES=' + JSON.stringify(PAPER_GUIDES) + ';\n'
   + 'var PAPER_TOPICS=' + JSON.stringify(PAPER_TOPICS) + ';\n'
   + 'var READING_PATHS=' + JSON.stringify(READING_PATHS) + ';\n'
   + 'var REGISTRY_PAPERS=' + JSON.stringify(REGISTRY_PAPERS) + ';\n'
@@ -28,9 +30,15 @@ function renderPapersView() {
   _syncRegistryPapers();
   function card(p, kind) {
     var guide = PAPER_GUIDES[p.href];
+    var glyph = typeof resolveMicroGlyphSvg === 'function' ? resolveMicroGlyphSvg(p.href + ' ' + p.label, guide ? guide.topics.join(' ') : (p.tip || '')) : '';
     return '<a href="' + p.href + '" class="pp-paper-card"' + (guide ? ' data-paper="' + p.href + '"' : '') + '>'
+      + '<div class="pp-paper-card-top" style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">'
+      + '<div style="min-width:0;flex:1">'
       + (p.date ? '<div class="pp-paper-date">' + p.date + '</div>' : '')
       + '<h3 class="pp-paper-name">' + esc(p.label) + '</h3>'
+      + '</div>'
+      + (glyph ? '<span class="pp-paper-glyph" aria-hidden="true">' + glyph + '</span>' : '')
+      + '</div>'
       + '<div class="pp-paper-thesis">' + esc(guide ? guide.contribution : (p.tip || '')) + '</div>'
       + (guide ? '<p class="pp-paper-scope"><strong>Scope</strong> ' + esc(guide.limit) + '</p><div class="pp-paper-topics">' + guide.topics.map(function(t) { return '<span>' + esc(PAPER_TOPICS[t]) + '</span>'; }).join('') + '</div>' : '')
       + '<div class="pp-paper-kind">' + kind + '<span aria-hidden="true">Read ↗</span></div></a>';

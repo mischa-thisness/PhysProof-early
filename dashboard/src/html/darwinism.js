@@ -238,6 +238,8 @@ ${THEME_CSS}
     .slider-row .lbl { grid-column: 1 / -1; }
     .read-card .v { font-size: 17px; }
   }
+  [data-lean-decl] { transition: box-shadow 0.14s, outline-color 0.14s, background 0.14s; border-radius: 3px; cursor: pointer; }
+  [data-lean-decl].is-lean-pinned { outline: 2px solid var(--c, #26a0b8); outline-offset: 2px; background: color-mix(in srgb, var(--c, #26a0b8) 15%, transparent); box-shadow: 0 0 0 3px rgba(38, 160, 184, 0.16); }
 </style>
 </head>
 <body>
@@ -315,7 +317,7 @@ fragments, so redundancy drops; the dashed gray threshold line on the chart move
   <button class="action" id="btn-fuzzy" type="button">fuzzy records (s=0.8)</button>
 </div>
 
-<h2>The plateau — I(S:F) / S(ρ_S) vs fragment fraction</h2>
+<h2>The plateau — <span data-lean-decl="broadcastQubit_plateau" tabindex="0">I(S:F) / S(ρ_S)</span> vs fragment fraction</h2>
 <div class="plain-note">Reading the chart: moving <strong>right</strong> = interviewing more
 messengers (the fraction f of all N you have captured). <strong>Height</strong> = how much of
 the secret they jointly reveal, in units of the whole secret. The green dashed shelf at
@@ -324,32 +326,32 @@ the secret they jointly reveal, in units of the whole secret. The green dashed s
 curve crosses the gray threshold line is what sets the redundancy readout below.</div>
 <div class="chart-card" id="chart-card">
   <div class="legend" id="dw-legend" aria-hidden="true">
-    <span class="chip"><span class="swatch q"></span>quantum I(S:F)/S</span>
-    <span class="chip"><span class="swatch c"></span>classical χ(F)/S (Holevo)</span>
-    <span class="chip"><span class="swatch ref-cl"></span>plateau = 1</span>
-    <span class="chip"><span class="swatch ref-qc"></span>quantum ceiling = 2</span>
+    <span class="chip" data-lean-decl="broadcastQubit_plateau" tabindex="0"><span class="swatch q"></span>quantum I(S:F)/S</span>
+    <span class="chip" data-lean-decl="casBroadcast_ceiling_eq_S" tabindex="0"><span class="swatch c"></span>classical χ(F)/S (Holevo)</span>
+    <span class="chip" data-lean-decl="broadcastQubit_plateau" tabindex="0"><span class="swatch ref-cl"></span>plateau = 1</span>
+    <span class="chip" data-lean-decl="broadcastQubit_full_env_ceiling" tabindex="0"><span class="swatch ref-qc"></span>quantum ceiling = 2</span>
   </div>
   <svg class="plot" id="dw-plot" viewBox="0 0 720 380" role="img"
        aria-label="Mutual information over system entropy versus fragment fraction"></svg>
   <div id="dw-tip"></div>
 </div>
 <div class="read-grid">
-  <div class="read-card">
+  <div class="read-card" data-lean-decl="ghz_reduced_system" tabindex="0">
     <div class="k">system entropy S(ρ_S) — how much there is to know</div>
     <div class="v" id="ro-S">–</div>
     <div class="sub" id="ro-S-sub"></div>
   </div>
-  <div class="read-card">
+  <div class="read-card" data-lean-decl="broadcastQubit_strongQD" tabindex="0">
     <div class="k">min sufficient fraction (quantum)</div>
     <div class="v q" id="ro-msf-q">–</div>
     <div class="sub" id="ro-msf-q-sub"></div>
   </div>
-  <div class="read-card">
+  <div class="read-card" data-lean-decl="broadcastQubit_redundancy" tabindex="0">
     <div class="k">redundancy R<sub>δ</sub> (quantum)</div>
     <div class="v q" id="ro-R-q">–</div>
     <div class="sub">how many separate audiences could each learn the story independently</div>
   </div>
-  <div class="read-card">
+  <div class="read-card" data-lean-decl="casBroadcast_redundancy" tabindex="0">
     <div class="k">redundancy R<sub>δ</sub> (classical)</div>
     <div class="v c" id="ro-R-c">–</div>
     <div class="sub" id="ro-R-c-sub">extensive: R = N at s = 0</div>
@@ -387,11 +389,11 @@ point, a retina is not a qubit, and honesty about the mapping is the whole game 
 <table class="data" aria-label="Experimental anchors">
   <thead><tr><th>source</th><th>quantity</th><th>value</th><th>reading</th></tr></thead>
   <tbody>
-    <tr>
+    <tr data-lean-decl="QuantumDarwinismTest" tabindex="0">
       <td><a href="https://doi.org/10.1016/j.scib.2019.03.032" target="_blank" rel="noopener">Chen et al. 2019 (photonic, 1+5 qubits)</a></td>
       <td>branching-state fidelity (θ→A / θ→B)</td>
       <td class="num">0.859 ± 0.002 · 0.703 ± 0.004</td>
-      <td><span class="tier meas">MEASURED</span> encoded in <code>QuantumDarwinismTest.lean</code>; a state fidelity, NOT a point on this plot</td>
+      <td><span class="tier meas">MEASURED</span> encoded in <code data-lean-decl="QuantumDarwinismTest" tabindex="0">QuantumDarwinismTest.lean</code>; a state fidelity, NOT a point on this plot</td>
     </tr>
     <tr>
       <td><a href="https://doi.org/10.1126/sciadv.adx6857" target="_blank" rel="noopener">Touil et al. 2025 (superconducting)</a></td>
@@ -399,11 +401,11 @@ point, a retina is not a qubit, and honesty about the mapping is the whole game 
       <td class="num">≈ 1.83</td>
       <td><span class="tier meas">MEASURED</span> no stated uncertainty in the source — drawn as an unbarred marker at f = 1, cited in prose only in the Lean tree</td>
     </tr>
-    <tr>
+    <tr data-lean-decl="CollectiveComputationTest" tabindex="0">
       <td><a href="https://doi.org/10.1073/pnas.1203021109" target="_blank" rel="noopener">Daniels–Krakauer–Flack 2012 (macaque society)</a></td>
       <td>sparse-code predictive accuracy (1–3 of 47 agents vs shuffled null)</td>
       <td class="num">72 ± 8 % vs 30 ± 13 %</td>
-      <td><span class="tier meas">MEASURED</span> classical-CAS reading — a proposed instantiation, encoded with a falsifier in <code>CollectiveComputationTest.lean</code></td>
+      <td><span class="tier meas">MEASURED</span> classical-CAS reading — a proposed instantiation, encoded with a falsifier in <code data-lean-decl="CollectiveComputationTest" tabindex="0">CollectiveComputationTest.lean</code></td>
     </tr>
     <tr>
       <td><a href="https://doi.org/10.1016/j.neuron.2005.03.026" target="_blank" rel="noopener">Puchalla et al. 2005 (retina)</a></td>
@@ -429,19 +431,19 @@ point, a retina is not a qubit, and honesty about the mapping is the whole game 
   <ul>
     <li><span class="tier kernel">KERNEL-CHECKED</span> The N = 2, s = 0 instance and its
       laws are Lean theorems, typechecked sorry-free:
-      the plateau <code>broadcastQubit_plateau</code>, the 2S ceiling
-      <code>broadcastQubit_full_env_ceiling</code>, the redundancy value
-      <code>broadcastQubit_redundancy</code> (R_½ = 2), the
-      <code>StrongQuantumDarwinism</code> witness <code>broadcastQubit_strongQD</code> in
+      the plateau <code data-lean-decl="broadcastQubit_plateau" tabindex="0">broadcastQubit_plateau</code>, the 2S ceiling
+      <code data-lean-decl="broadcastQubit_full_env_ceiling" tabindex="0">broadcastQubit_full_env_ceiling</code>, the redundancy value
+      <code data-lean-decl="broadcastQubit_redundancy" tabindex="0">broadcastQubit_redundancy</code> (R_½ = 2), the
+      <code>StrongQuantumDarwinism</code> witness <code data-lean-decl="broadcastQubit_strongQD" tabindex="0">broadcastQubit_strongQD</code> in
       <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean" target="_blank" rel="noopener"><code>ObjectivityBound.lean</code></a>;
-      the circuit verification <code>ghz_reduced_system</code> — the actual
+      the circuit verification <code data-lean-decl="ghz_reduced_system" tabindex="0">ghz_reduced_system</code> — the actual
       (|000⟩+|111⟩)/√2 state built in-kernel and its partial trace proved equal to the
       declared ρ_S — in
       <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean" target="_blank" rel="noopener"><code>BroadcastCircuit.lean</code></a>;
       and the classical divide — plateau without ceiling
-      <code>casBroadcast_ceiling_eq_S</code>, no global purity
-      <code>casBroadcast_not_pure</code>, extensive redundancy
-      <code>casBroadcast_redundancy</code> (R = N) — in
+      <code data-lean-decl="casBroadcast_ceiling_eq_S" tabindex="0">casBroadcast_ceiling_eq_S</code>, no global purity
+      <code data-lean-decl="casBroadcast_not_pure" tabindex="0">casBroadcast_not_pure</code>, extensive redundancy
+      <code data-lean-decl="casBroadcast_redundancy" tabindex="0">casBroadcast_redundancy</code> (R = N) — in
       <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean" target="_blank" rel="noopener"><code>ClassicalBroadcast.lean</code></a>.
       The entropy profiles there are declared at the <em>oracle level</em> (given data
       satisfying nonnegativity + subadditivity), with ρ_S tied to a real state.
@@ -454,8 +456,8 @@ point, a retina is not a qubit, and honesty about the mapping is the whole game 
     </li>
     <li><span class="tier meas">MEASURED</span> The experimental anchors in the table — each
       with DOI, encoded in <code>Validation/</code> exactly when the source states an
-      uncertainty (<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean" target="_blank" rel="noopener"><code>QuantumDarwinismTest.lean</code></a>,
-      <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Validation/CollectiveComputationTest.lean" target="_blank" rel="noopener"><code>CollectiveComputationTest.lean</code></a>).
+      uncertainty (<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean" target="_blank" rel="noopener"><code data-lean-decl="QuantumDarwinismTest" tabindex="0">QuantumDarwinismTest.lean</code></a>,
+      <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Validation/CollectiveComputationTest.lean" target="_blank" rel="noopener"><code data-lean-decl="CollectiveComputationTest" tabindex="0">CollectiveComputationTest.lean</code></a>).
       The classical-CAS rows are a <em>proposed instantiation</em>: no peer-reviewed work
       applies quantum-Darwinist redundancy quantitatively to classical complex adaptive
       systems, and interacting/strategic agents break the broadcast assumptions this page
@@ -793,6 +795,26 @@ record ensemble (Zwolak–Zurek $I = \\chi + D$).</p>
 
   selfCheck();
   renderAll();
+
+  function setPinnedDecl(decl) {
+    var nodes = document.querySelectorAll("[data-lean-decl]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.toggle("is-lean-pinned", Boolean(decl) && nodes[i].getAttribute("data-lean-decl") === decl);
+    }
+  }
+  document.addEventListener("mouseover", function(e) {
+    var t = e.target && e.target.closest ? e.target.closest("[data-lean-decl]") : null;
+    if (t) setPinnedDecl(t.getAttribute("data-lean-decl"));
+  });
+  document.addEventListener("mouseout", function(e) {
+    var t = e.target && e.target.closest ? e.target.closest("[data-lean-decl]") : null;
+    if (t && (!e.relatedTarget || !t.contains(e.relatedTarget))) setPinnedDecl("");
+  });
+  document.addEventListener("focusin", function(e) {
+    var t = e.target && e.target.closest ? e.target.closest("[data-lean-decl]") : null;
+    if (t) setPinnedDecl(t.getAttribute("data-lean-decl"));
+  });
+  document.addEventListener("focusout", function() { setPinnedDecl(""); });
 
   document.addEventListener("DOMContentLoaded", function() {
     if (typeof renderMathInElement === "function") {

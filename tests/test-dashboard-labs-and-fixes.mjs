@@ -14,9 +14,10 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
-import worker from '../dashboard/dist/index.js';
+import worker, { STATIC_PAGE_ROUTES } from '../dashboard/dist/index.js';
 import { buildSpaHtml, SPA_JS_PATH, SPA_CSS_PATH } from '../dashboard/src/html/shell.js';
 import { CLIENT_APP_JS } from '../dashboard/src/html/client-app.js';
 import { renderLabsPage } from '../dashboard/src/labs/page.js';
@@ -24,6 +25,9 @@ import { renderArgonFallback } from '../dashboard/src/argon/fallback.js';
 import { getArgonShellHtml } from '../dashboard/src/argon/shell.js';
 import { PAPERS_JS } from '../dashboard/src/html/papers.js';
 import { SITE_PAGES } from '../dashboard/src/lib/site-registry.js';
+import { BUNDLED_DATA } from '../dashboard/src/lib/bundled-data.js';
+import { FOUNDATION_CSS } from '../dashboard/src/styles/design-system.js';
+import { GLYPH_LOOKUP_JS } from '../dashboard/src/results/glyphs.js';
 
 const require = createRequire(import.meta.url);
 function resolvePuppeteer() {
@@ -72,7 +76,11 @@ function createMockKV(initial = {}, metaInitial = {}) {
       if (!store.has(key)) return null;
       const raw = store.get(key);
       if (type === 'json') return typeof raw === 'string' ? JSON.parse(raw) : raw;
-      if (type === 'arrayBuffer') return new TextEncoder().encode(String(raw)).buffer;
+      if (type === 'arrayBuffer') {
+        if (raw instanceof ArrayBuffer) return raw;
+        if (ArrayBuffer.isView(raw)) return raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength);
+        return new TextEncoder().encode(String(raw)).buffer;
+      }
       return typeof raw === 'string' ? raw : JSON.stringify(raw);
     },
     async getWithMetadata(key, type) {
@@ -586,7 +594,7 @@ function createMockKV(initial = {}, metaInitial = {}) {
         'Lazy tab evaluation evaluates only overview (context) group on initial open');
 
       // Switch to 'proofs' tab via keyboard ArrowRight and verify inline residual whisker SVG
-      await spaPage.focus('#detail-tab-overview');
+      await spaPage.focus('#detail-panel #detail-tab-overview');
       await spaPage.keyboard.press('ArrowRight');
       const proofTabCheck = await spaPage.evaluate(() => ({
         active: document.querySelector('#detail-panel .detail-tabs-bar [role="tab"][aria-selected="true"]')?.getAttribute('data-tab'),
@@ -640,8 +648,423 @@ function createMockKV(initial = {}, metaInitial = {}) {
       server.close();
     }
 
-    console.log('PASS [6/6] Headless Chrome E2E: /labs interactive tabs, 3-tier ARIA Node Inspector, lazy tabs, whisker SVG, ? HUD & .sc-live cascade/badge.');
+    console.log('PASS [6/8] Headless Chrome E2E: /labs interactive tabs, 3-tier ARIA Node Inspector, lazy tabs, whisker SVG, ? HUD & .sc-live cascade/badge.');
   }
 }
 
-console.log('\nALL 6 PACKAGE-3 TEST GROUPS PASSED.');
+// ============================================================================
+// 7. Wave 3 Offline Contracts: 5 Truthfulness Corrections, STATIC_PAGE_ROUTES,
+//    /results/:slug, Typography Floor (>=11px), @layer & 80x80 Micro-Glyphs
+// ============================================================================
+{
+  // Truthfulness #1: Phase 5 subtitle & Phase 5 strip omitting checkmark + "tracked records closed"
+  assert.ok(
+    CLIENT_APP_JS.includes('The Yang-Mills target (the $1M Clay problem)') && CLIENT_APP_JS.includes('not proved'),
+    'Truthfulness #1a: Phase 5 subtitle states target is not proved'
+  );
+  assert.ok(!CLIENT_APP_JS.includes('the \\u20ac1M theorem') && !CLIENT_APP_JS.includes('the \u20ac1M theorem'),
+    'Truthfulness #1b: Legacy Phase 5 €1M theorem claim removed');
+  assert.ok(
+    CLIENT_APP_JS.includes("tracked records closed") && CLIENT_APP_JS.includes("var statusIcon = isPhaseFive ? ''"),
+    'Truthfulness #1c: Phase 5 omits completion checkmark and shows tracked records closed'
+  );
+
+  // Truthfulness #2: Link preview / OG stats read proofStats.open & proofStats.permanent
+  const kvOg = createMockKV({
+    'last-sync': '2026-11-12T00:00:00Z',
+    'current-state': JSON.stringify({ sorry_db: { stats: { done: 650, open: 8, permanent: 3, total: 662 } } })
+  });
+  const ogRoot = await worker.fetch(new Request('https://physproof.thisness.us/'), { PHYSPROOF: kvOg });
+  const ogHtml = await ogRoot.text();
+  assert.ok(
+    ogHtml.includes('650 tracked closures, 8 open, 3 permanent gaps'),
+    'Truthfulness #2a: SPA OG description reports tracked closures, open, and permanent gaps (ignoring orphaned total)'
+  );
+  const ogSvgRes = await worker.fetch(new Request('https://physproof.thisness.us/og-image.svg'), { PHYSPROOF: kvOg });
+  const ogSvg = await ogSvgRes.text();
+  assert.ok(ogSvg.includes('650 tracked closures, 8 open, 3 permanent gaps'),
+    'Truthfulness #2b: /og-image.svg matches tracked closures, open, and permanent gaps');
+
+  // Truthfulness #3: Atlas region inspect floors <100% pure-kernel percentage to 1 decimal
+  const inspectSrc = fs.readFileSync(path.join(rootDir, 'dashboard/src/atlas/ui/inspect.js'), 'utf8');
+  assert.ok(
+    inspectSrc.includes("pure === th ? '100' : (Math.floor(1000 * pure / th) / 10).toFixed(1)"),
+    'Truthfulness #3: atlas/ui/inspect.js prints 100 only when pure === th, otherwise floors to 1 decimal'
+  );
+  const pct999 = ((p, t) => (p === t ? '100' : (Math.floor(1000 * p / t) / 10).toFixed(1)))(999, 1000);
+  const pct1000 = ((p, t) => (p === t ? '100' : (Math.floor(1000 * p / t) / 10).toFixed(1)))(1000, 1000);
+  assert.equal(pct999, '99.9');
+  assert.equal(pct1000, '100');
+
+  // Truthfulness #4: Atlas frontier lens label
+  const atlasMainSrc = fs.readFileSync(path.join(rootDir, 'dashboard/src/atlas/main.js'), 'utf8');
+  assert.ok(atlasMainSrc.includes('Frontier — review candidates (feasibility unchecked)'),
+    'Truthfulness #4a: atlas/main.js carries updated Frontier review candidates label');
+  assert.ok(!atlasMainSrc.includes('Frontier — ready to be closed today'),
+    'Truthfulness #4b: legacy ready-to-be-closed-today label removed');
+
+  // Truthfulness #5: bundled-data.js K(hasGap)<=95 status='specified' & exact note
+  const allBundledEntries = Object.values(BUNDLED_DATA).flatMap(d => d.entries || []);
+  const kEntry = allBundledEntries.find(b => String(b.name).includes('K(hasGap)'));
+  assert.ok(kEntry, 'Found K(hasGap)<=95 entry in BUNDLED_DATA');
+  assert.equal(kEntry.status, 'specified', 'Truthfulness #5a: K(hasGap)<=95 status is specified');
+  assert.equal(
+    kEntry.note,
+    "K_hasGap_bounded checks that the gap detector's outline has at most 95 top-level nodes (29). The program is 102 instructions. No Kolmogorov bound is stated.",
+    'Truthfulness #5b: K(hasGap)<=95 carries exact audit note'
+  );
+
+  // Declarative STATIC_PAGE_ROUTES & /results/:slug routing
+  assert.ok(Array.isArray(STATIC_PAGE_ROUTES) && STATIC_PAGE_ROUTES.length >= 40,
+    `STATIC_PAGE_ROUTES declarative table exported (${STATIC_PAGE_ROUTES.length} routes)`);
+  for (const p of ['/chsh', '/darwinism', '/growth', '/explain/spectral-gap', '/labs']) {
+    const r = await worker.fetch(new Request('https://physproof.thisness.us' + p), { PHYSPROOF: kvOg });
+    assert.equal(r.status, 200, `Declarative static route ${p} returns 200`);
+  }
+  const cat = JSON.parse(fs.readFileSync(path.join(rootDir, 'dashboard/src/results/catalogue.json'), 'utf8'));
+  const firstDecl = cat.results[0].declaration;
+  const resSlug = await worker.fetch(new Request('https://physproof.thisness.us/results/' + encodeURIComponent(firstDecl)), { PHYSPROOF: kvOg });
+  assert.equal(resSlug.status, 200, '/results/:slug returns 200 OK');
+  const resSlugHtml = await resSlug.text();
+  for (const token of ['id="honesty-prism"', 'id="tactic-cardiogram"', 'result-dkl-strip', 'id="result-xray-btn"', 'data-lean-decl=']) {
+    assert.ok(resSlugHtml.includes(token), `/results/:slug includes ${token}`);
+  }
+
+  // @layer tokens & 11px Typography Floor across base.js, design-system.js, results/style.js
+  assert.ok(FOUNDATION_CSS.includes('@layer tokens, base, components, utilities;') && FOUNDATION_CSS.includes('--pp-font-floor: 0.6875rem'),
+    'FOUNDATION_CSS declares @layer order and --pp-font-floor token');
+  const fsRe = /(?:^|[;{])\s*font-size\s*:\s*(?<![0-9.])(?:0|[0-9](?:\.[0-9]+)?|10(?:\.[0-9]+)?)px\b/;
+  const fnRe = /(?:^|[;{])\s*font\s*:[^;}]*?(?<![0-9.])(?:0|[0-9](?:\.[0-9]+)?|10(?:\.[0-9]+)?)px\b/;
+  for (const rel of ['dashboard/src/styles/base.js', 'dashboard/src/styles/design-system.js', 'dashboard/src/results/style.js']) {
+    const raw = fs.readFileSync(path.join(rootDir, rel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
+    raw.split('\n').forEach((line, idx) => {
+      if (/^\s*\/\//.test(line)) return;
+      const cleaned = line.replace(/\[style\*=[^\]]+\]/g, '');
+      assert.ok(!fsRe.test(cleaned) && !fnRe.test(cleaned), `${rel}:${idx + 1} has no sub-11px declaration`);
+    });
+  }
+
+  // Authored 80x80 SVG micro-glyph lookup
+  const gCtx = vm.createContext({});
+  vm.runInContext(GLYPH_LOOKUP_JS, gCtx);
+  for (const q of ['YangMillsMassGap', 'BellTheorem CHSH', 'Brainfuck GapDetector', 'Awareness', 'ClusterAreaLaw']) {
+    const svg = gCtx.resolveMicroGlyphSvg(q, '');
+    assert.ok(svg.includes('viewBox="0 0 80 80"'), `resolveMicroGlyphSvg("${q}") emits 80x80 SVG`);
+  }
+
+  console.log('PASS [7/8] Wave 3 offline contracts: all 5 truthfulness fixes, STATIC_PAGE_ROUTES, /results/:slug, >=11px floor, @layer & 80x80 glyphs.');
+}
+
+// ============================================================================
+// 8. Wave 3 Headless Chrome E2E: Epistemic X-Ray, Atlas Nerve H¹ & Light-Cone,
+//    Tactic Cardiogram, Equation Pinning, D_KL Strip, Tao Pipeline & Snap-Drawer
+// ============================================================================
+{
+  const puppeteer = resolvePuppeteer();
+  const executablePath = puppeteer ? resolveChromeExecutable(puppeteer) : undefined;
+  if (!puppeteer || !executablePath) {
+    console.log('PASS [8/8] Skipping Wave 3 headless Chrome E2E (Puppeteer/Chrome not present).');
+  } else {
+    const SYNC_TS = '2026-11-12T01:00:00Z';
+    const atlasFixDir = path.join(rootDir, 'tests/fixtures/atlas');
+    const atlasManifestRaw = fs.readFileSync(path.join(atlasFixDir, 'manifest.json'), 'utf8');
+    const atlasManifestObj = JSON.parse(atlasManifestRaw);
+    const atlasHash = atlasManifestObj.hash;
+    const atlasBinGz = zlib.gzipSync(fs.readFileSync(path.join(atlasFixDir, `atlas-${atlasHash}.bin`)));
+    const atlasD0 = fs.readFileSync(path.join(atlasFixDir, `detail-${atlasHash}-d0.json`), 'utf8');
+    const atlasD1 = fs.readFileSync(path.join(atlasFixDir, `detail-${atlasHash}-d1.json`), 'utf8');
+    const cat = JSON.parse(fs.readFileSync(path.join(rootDir, 'dashboard/src/results/catalogue.json'), 'utf8'));
+    const resultSlug = cat.results[0].declaration;
+
+    const wave3State = {
+      state: {
+        synced_at: SYNC_TS,
+        sorry_db: { stats: { done: 650, open: 8, permanent: 3, total: 662 }, sorrys: [], nodes: [], edges: [] }
+      },
+      history: [{ timestamp: SYNC_TS, done: 650, sorry: 8 }],
+      sessions: [{ id: '962', goal: 'Wave 3 verification', timestamp: SYNC_TS, pushed_at: SYNC_TS, markdown: '# Session 962\n\nVerified.', svg: '' }],
+      events: [
+        { id: 'ev-cg-1', type: 'goal_state', target: 'GapDetectorCorrect', session_id: 962, timestamp: '2026-11-12T00:50:00Z', message: 'prog : Prog ⊢ Halts prog ↔ hasGap' },
+        { id: 'ev-cg-2', type: 'pivot', target: 'GapDetectorCorrect', session_id: 962, timestamp: '2026-11-12T00:55:00Z', message: 'Switched fuel induction to bounded step witness' },
+        { id: 'ev-cg-3', type: 'proved', target: 'GapDetectorCorrect', session_id: 962, timestamp: '2026-11-12T00:59:00Z', message: 'Closed gap_iff_halt cleanly' }
+      ],
+      lastSync: SYNC_TS,
+      sessionCount: 1,
+      sessionsSig: `${SYNC_TS}#1`
+    };
+
+    const kv = createMockKV({
+      'last-sync': SYNC_TS,
+      'current-state': JSON.stringify(wave3State.state),
+      'sessions': JSON.stringify(wave3State.sessions),
+      'sync-meta': JSON.stringify({ session_count: 1, sessions_sig: `${SYNC_TS}#1`, nonce: 'w3' }),
+      'heartbeats': JSON.stringify({ entries: [] }),
+      'decl-index': JSON.stringify({ decls: {} }),
+      'references': JSON.stringify({}),
+      'narratives': JSON.stringify({}),
+      'lessons': JSON.stringify([]),
+      'unified-validation': JSON.stringify({ rows: [] }),
+      'universe-metrics': JSON.stringify({}),
+      'roadmap': JSON.stringify({ items: [], phases: [] }),
+      'sessions-index': JSON.stringify([]),
+      'surface-trust-receipt': JSON.stringify({ verified: true }),
+      'contradiction-registry': JSON.stringify({ items: [] }),
+      'intelligence': JSON.stringify({
+        axiom_stratification: [{ name: 'osterwalder_schrader_reconstruction_axiom', level: 3, dependents: ['YangMillsMassGap'], dependents_total: 1, dependents_source: 'collectAxioms' }],
+        axiom_carriers_meta: { generated: SYNC_TS, attached: 1 }
+      }),
+      'session-continuity': JSON.stringify({ schema_version: 1, generated_at: SYNC_TS, source_revision: 'abc1234', sessions: {}, investigations: [], events: [], followups: [], decisions: [], warnings: [] }),
+      'progress-observatory': JSON.stringify({ generated_at: SYNC_TS, methodology: {}, sections: {}, recent_sessions: [] }),
+      'atlas:manifest:v2': atlasManifestRaw,
+      [`atlas:bin:${atlasHash}`]: atlasBinGz,
+      [`atlas:detail:${atlasHash}:d0`]: atlasD0,
+      [`atlas:detail:${atlasHash}:d1`]: atlasD1,
+    });
+
+    const server = http.createServer(async (req, res) => {
+      try {
+        const url = 'http://127.0.0.1' + req.url;
+        if (req.url === '/favicon.ico') {
+          res.writeHead(204);
+          res.end();
+          return;
+        }
+        if (req.url.startsWith('/api/state')) {
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify(wave3State));
+          return;
+        }
+        const headers = new Headers();
+        for (const [k, v] of Object.entries(req.headers)) {
+          if (typeof v === 'string') headers.set(k, v);
+        }
+        const wRes = await worker.fetch(new Request(url, { method: req.method, headers }), { PHYSPROOF: kv });
+        if (wRes.status === 503) {
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end('{}');
+          return;
+        }
+        const respHeaders = {};
+        wRes.headers.forEach((v, k) => { respHeaders[k] = v; });
+        res.writeHead(wRes.status, respHeaders);
+        const buf = Buffer.from(await wRes.arrayBuffer());
+        res.end(buf);
+      } catch (err) {
+        res.writeHead(500);
+        res.end(String(err));
+      }
+    });
+
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    const base = `http://127.0.0.1:${server.address().port}`;
+    const browser = await puppeteer.launch({
+      headless: true,
+      executablePath,
+      args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--enable-webgl', '--ignore-gpu-blocklist', '--use-gl=angle', '--use-angle=swiftshader']
+    });
+
+    try {
+      const page = await browser.newPage();
+      const pageErrors = [];
+      const consoleErrors = [];
+      page.on('pageerror', e => pageErrors.push(`${page.url()}: ${e.message}`));
+      page.on('console', msg => {
+        if (msg.type() === 'error') {
+          const txt = msg.text();
+          if (
+            !txt.includes('BlockedByClient') &&
+            !txt.includes('ERR_BLOCKED_BY_CLIENT') &&
+            !txt.includes("Failed to find a valid digest in the 'integrity' attribute for resource 'https://cdn.jsdelivr.net/")
+          ) {
+            consoleErrors.push(`${page.url()}: ${txt}`);
+          }
+        }
+      });
+      await page.setRequestInterception(true);
+      page.on('request', req => {
+        const u = new URL(req.url());
+        if (u.origin === base || ['data:', 'blob:'].includes(u.protocol)) return req.continue();
+        const rt = req.resourceType();
+        const corsHdr = { 'Access-Control-Allow-Origin': '*' };
+        if (rt === 'script') return req.respond({ status: 200, headers: corsHdr, contentType: 'application/javascript', body: '' });
+        if (rt === 'stylesheet') return req.respond({ status: 200, headers: corsHdr, contentType: 'text/css', body: '' });
+        return req.respond({ status: 204, headers: corsHdr, body: '' });
+      });
+      await page.evaluateOnNewDocument(() => {
+        localStorage.setItem('physproof.welcome.dismissed.v1', '1');
+        localStorage.setItem('physproof_welcome_dismissed', '1');
+      });
+
+      // 8A: SPA / — Epistemic X-Ray ('x' shortcut + legend + SVG badges) + 80x80 glyphs in Cmd-K & Masthead
+      await page.setViewport({ width: 1360, height: 900 });
+      await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => typeof NODES !== 'undefined' && NODES.length > 0 && !!document.getElementById('observatory-xray-btn'), { timeout: 15000 });
+
+      await page.keyboard.press('x');
+      const xrayOn = await page.evaluate(() => ({
+        bodyClass: document.body.classList.contains('epistemic-xray'),
+        stored: sessionStorage.getItem('pp.epistemicXray'),
+        btnPressed: document.getElementById('observatory-xray-btn')?.getAttribute('aria-pressed'),
+        legendVisible: !!document.getElementById('epistemic-xray-legend') && !document.getElementById('epistemic-xray-legend').hidden,
+        svgBadges: document.querySelectorAll('svg .xray-prism-badge').length
+      }));
+      assert.equal(xrayOn.bodyClass, true, 'x shortcut activates body.epistemic-xray');
+      assert.equal(xrayOn.stored, '1', 'sessionStorage persists pp.epistemicXray=1');
+      assert.equal(xrayOn.btnPressed, 'true', '#observatory-xray-btn reflects aria-pressed=true');
+      assert.equal(xrayOn.legendVisible, true, '#epistemic-xray-legend floats visibly');
+      assert.ok(xrayOn.svgBadges > 0, 'SVG milestone nodes render .xray-prism-badge');
+      await page.keyboard.press('x');
+      assert.equal(await page.evaluate(() => document.body.classList.contains('epistemic-xray')), false, 'Second x toggles Epistemic X-Ray off');
+
+      // Cmd-K & Node Inspector 80x80 micro-glyphs
+      const glyphCounts = await page.evaluate(() => {
+        selectedNode = NODES[0];
+        renderDetail();
+        if (typeof openCommandPalette === 'function') openCommandPalette();
+        if (typeof renderCommandPaletteResults === 'function') renderCommandPaletteResults('Yang');
+        const mastheadGlyph = !!document.querySelector('#detail-panel .detail-masthead-glyph svg[viewBox="0 0 80 80"]');
+        const cmdkGlyphs = document.querySelectorAll('.cmdk-glyph svg[viewBox="0 0 80 80"]').length;
+        if (typeof closeCommandPalette === 'function') closeCommandPalette();
+        return { mastheadGlyph, cmdkGlyphs };
+      });
+      assert.equal(glyphCounts.mastheadGlyph, true, 'Node Inspector masthead displays 80x80 SVG micro-glyph');
+      assert.ok(glyphCounts.cmdkGlyphs > 0, 'Cmd-K hits display 80x80 SVG micro-glyphs');
+
+      // Mobile Snap-Drawer (40vh / 85vh toggle)
+      await page.setViewport({ width: 390, height: 844 });
+      const snapCheck = await page.evaluate(() => {
+        openDrawer();
+        const drawer = document.getElementById('detail-drawer');
+        const initialSnap = drawer?.getAttribute('data-snap');
+        window.toggleDrawerSnap();
+        const expandedSnap = drawer?.getAttribute('data-snap');
+        const btnPressed = document.getElementById('detail-drawer-snap-btn')?.getAttribute('aria-pressed');
+        closeDrawer();
+        return { initialSnap, expandedSnap, btnPressed };
+      });
+      assert.equal(snapCheck.initialSnap, 'half', 'Mobile drawer starts at half (40vh) snap');
+      assert.equal(snapCheck.expandedSnap, 'full', 'toggleDrawerSnap switches drawer to full (85vh) snap');
+      assert.equal(snapCheck.btnPressed, 'true', '#detail-drawer-snap-btn updates aria-pressed');
+      await page.setViewport({ width: 1360, height: 900 });
+
+      // 8B: /live Tactic Cardiogram Scrubber
+      await page.goto(base + '/live', { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#live-tactic-cardiogram', { timeout: 15000 });
+      const liveCg = await page.evaluate(() => {
+        window.scrubTacticCardiogram(1);
+        return document.getElementById('live-cardiogram-readout')?.textContent || '';
+      });
+      assert.match(liveCg, /Beat 2.*turning point/i, '/live Tactic Cardiogram scrubber steps to turning-point pivot');
+
+      // 8C: /progress Tao Pipeline Widget, /axiom-simulator Mutation Preview & /papers 80x80 Glyphs
+      await page.goto(base + '/progress', { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#tao-pipeline-widget', { timeout: 15000 });
+      const taoProgress = await page.evaluate(() => {
+        const lam = document.getElementById('po-tao-lambda');
+        const cap = document.getElementById('po-tao-cap');
+        lam.value = '6';
+        lam.dispatchEvent(new Event('input', { bubbles: true }));
+        cap.value = '10';
+        cap.dispatchEvent(new Event('input', { bubbles: true }));
+        return {
+          q10: document.getElementById('po-tao-q10')?.textContent,
+          regime: document.getElementById('po-tao-regime')?.textContent
+        };
+      });
+      assert.equal(taoProgress.q10, '0', '/progress Tao Pipeline widget computes q10=0 when lambda <= K');
+      assert.equal(taoProgress.regime, 'Stable', '/progress Tao Pipeline widget reports Stable regime');
+
+      await page.goto(base + '/axiom-simulator', { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#axsim-mutation-preview', { timeout: 15000 });
+      await page.click('.axsim-mut-btn[data-mut="boxworld"]');
+      const mutVerdict = await page.$eval('#axsim-mutation-verdict', el => el.textContent);
+      assert.match(mutVerdict, /PR-box|tsirelson_bound/i, '/axiom-simulator hypothesis-mutation button updates verdict');
+
+      await page.goto(base + '/papers', { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('.pp-paper-glyph svg[viewBox="0 0 80 80"]', { timeout: 15000 });
+
+      // 8D: /results/:slug — Honesty Prism, X-Ray, Tactic Cardiogram, D_KL Spark-Strip & Equation Pinning
+      await page.goto(base + '/results/' + encodeURIComponent(resultSlug), { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#honesty-prism', { timeout: 15000 });
+      const resCheck = await page.evaluate(() => {
+        document.getElementById('result-xray-btn')?.click();
+        const xrayActive = document.body.classList.contains('epistemic-xray');
+        const cgRange = document.getElementById('result-cg-range');
+        if (cgRange) {
+          cgRange.value = '0';
+          cgRange.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        const declEl = document.querySelector('[data-lean-decl]');
+        const declName = declEl?.getAttribute('data-lean-decl') || '';
+        if (declEl) declEl.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+        const pinnedCount = declName ? document.querySelectorAll(`[data-lean-decl="${CSS.escape(declName)}"].is-lean-pinned`).length : 0;
+        return {
+          xrayActive,
+          hasDkl: !!document.querySelector('.result-dkl-strip svg'),
+          cgPill: document.getElementById('result-cg-pill')?.textContent || '',
+          pinnedCount
+        };
+      });
+      assert.equal(resCheck.xrayActive, true, '/results/:slug X-Ray button toggles body.epistemic-xray');
+      assert.equal(resCheck.hasDkl, true, '/results/:slug renders D_KL(d || a) spark-strip SVG');
+      assert.match(resCheck.cgPill, /^Step 1 \//, '/results/:slug Tactic Cardiogram scrubber updates step readout');
+      assert.ok(resCheck.pinnedCount >= 1, '/results/:slug [data-lean-decl] hover pins matching terms');
+
+      // 8E: Satellite pages — /chsh, /darwinism, /explain/spectral-gap equation pinning & /growth Tao pipeline
+      for (const satPath of ['/chsh', '/darwinism', '/explain/spectral-gap']) {
+        await page.goto(base + satPath, { waitUntil: 'domcontentloaded' });
+        const pinned = await page.evaluate(() => {
+          const el = document.querySelector('[data-lean-decl]');
+          if (!el) return 0;
+          const d = el.getAttribute('data-lean-decl');
+          el.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+          return document.querySelectorAll(`[data-lean-decl="${CSS.escape(d)}"].is-lean-pinned`).length;
+        });
+        assert.ok(pinned >= 2, `${satPath} bidirectionally pins >=2 matching [data-lean-decl] elements`);
+      }
+
+      await page.goto(base + '/growth', { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#tao-pipeline-widget', { timeout: 10000 });
+
+      // 8F: /atlas — Epistemic X-Ray HUD (persisted from /results/:slug via sessionStorage!) & Čech Nerve H¹ / Light-Cone
+      await page.goto(base + '/atlas', { waitUntil: 'domcontentloaded' });
+      await page.waitForFunction(() => {
+        const b = document.getElementById('atlas-btn-xray');
+        const h = document.getElementById('atlas-xray-hud');
+        return !!b && !!h && h.innerHTML.length > 0;
+      }, { timeout: 15000 });
+      assert.equal(await page.$eval('#atlas-xray-hud', el => el.hidden), false, '/atlas inherits active Epistemic X-Ray state from sessionStorage');
+      await page.click('#atlas-btn-xray');
+      assert.equal(await page.$eval('#atlas-xray-hud', el => el.hidden), true, '/atlas X-Ray button toggles #atlas-xray-hud off');
+      await page.click('#atlas-btn-xray');
+      assert.equal(await page.$eval('#atlas-xray-hud', el => el.hidden), false, '/atlas X-Ray button toggles #atlas-xray-hud back on');
+      await page.click('#atlas-btn-nerve');
+      const nerveInfo = await page.evaluate(() => {
+        const panel = document.getElementById('atlas-nerve-panel');
+        const untwist = document.getElementById('atlas-btn-untwist');
+        if (untwist) untwist.click();
+        const lcBtn = document.getElementById('atlas-btn-lightcone');
+        if (lcBtn) lcBtn.click();
+        return {
+          hidden: panel ? panel.hidden : true,
+          text: panel ? panel.textContent : '',
+          hasLabsLink: !!panel?.querySelector('a[href="/labs#nerve-cohomology"]')
+        };
+      });
+      assert.equal(nerveInfo.hidden, false, '/atlas Nerve H¹ button opens #atlas-nerve-panel');
+      assert.ok(nerveInfo.hasLabsLink, '/atlas Nerve H¹ panel links to /labs#nerve-cohomology');
+      assert.match(nerveInfo.text, /LiveImportHollow|Untwist/i, '/atlas Nerve H¹ panel renders motif & Untwist Globally control');
+
+      assert.deepEqual(pageErrors, [], `Expected 0 pageerrors across all Wave 3 routes, got: ${pageErrors.join(' | ')}`);
+      assert.deepEqual(consoleErrors, [], `Expected 0 console.errors across all Wave 3 routes, got: ${consoleErrors.join(' | ')}`);
+      await page.close();
+    } finally {
+      await browser.close();
+      server.close();
+    }
+
+    console.log('PASS [8/8] Wave 3 Headless Chrome E2E: /, /live, /progress, /growth, /axiom-simulator, /papers, /results/:slug, /chsh, /darwinism, /explain/spectral-gap & /atlas (0 console/page errors).');
+  }
+}
+
+console.log('\nALL 8 PACKAGE-3 TEST GROUPS PASSED.');

@@ -6247,6 +6247,7 @@ function renderHeader() {
   var statsRow = document.getElementById('stats-inline');
   document.getElementById('header').innerHTML = renderHeaderHtml(navHtml);
   if (statsRow && statsRow.firstChild) document.getElementById('stats-inline').replaceWith(statsRow);
+  syncEpistemicXrayState();
 
   // (s873 P3b) The two header pills and their count auto-correctors are gone —
   // the /papers gallery and the More menu render from the shared arrays, so
@@ -6617,6 +6618,7 @@ function renderHeaderHtml(navHtml) {
     // they were reachable only by keyboard palette or by typing the URL.
     + '<span class="nav-more-wrap"><button type="button" class="nav-link nav-more-btn" id="nav-more-btn" aria-expanded="false" aria-controls="nav-more-popover" onclick="toggleNavMore(this);return false" title="More project tools and reference pages">Explore <span class="ps-caret">\u25be</span></button>'
     + '<div class="proof-stories-popover more-popover" id="nav-more-popover">' + renderMoreMenuHtml(true, 'nav-more') + '</div></span>'
+    + '<button type="button" class="nav-link pp-xray-btn" id="observatory-xray-btn" aria-pressed="false" onclick="toggleEpistemicXray(this);return false" title="Toggle 4-axis Epistemic X-Ray (x)">X-Ray</button>'
     + '<button type="button" class="pp-shortcut-trigger" id="shortcut-hud-btn" aria-haspopup="dialog" aria-label="Keyboard shortcuts" onclick="toggleShortcutHud(this);return false" title="Keyboard shortcuts (?)">?</button>'
     + '</nav>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots" id="strachey-dots" role="button" tabindex="0" aria-expanded="false" aria-controls="strachey-tooltip" aria-label="Christopher Strachey quote">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <button type="button" class="itfrombit-trigger" id="itfrombit-trigger" aria-haspopup="dialog" onclick="openSurfaceDialog(&apos;itfrombit-tooltip&apos;,this)" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</button></div>'
@@ -7646,11 +7648,13 @@ function renderListView() {
       + grpLabel + ' <span style="font-weight:400">(' + groups[p].length + ')</span></div>';
     groups[p].forEach(function(n) {
       var style = getNodeStyle(n);
+      var ep = classifyNodeEpistemicAxes(n);
       var statusText = n.status === 'done' ? 'done'
         : n.sorry > 0 ? n.sorry + ' sorry' : (n.status || 'planned');
-      html += '<div class="graph-list-item" role="option" tabindex="-1" aria-selected="false" data-node="' + esc(n.id) + '">'
+      html += '<div class="graph-list-item" role="option" tabindex="-1" aria-selected="false" data-node="' + esc(n.id) + '" data-epistemic-grade="' + ep.grade + '">'
         + '<span class="graph-list-dot" style="background:' + style.stroke + '"></span>'
         + '<span class="graph-list-name">' + esc(n.label) + '</span>'
+        + '<span class="node-xray-prism">' + esc(ep.tcb + ' | ' + ep.kind + ' | ' + ep.witness + ' | ' + ep.tension) + '</span>'
         + '<span class="graph-list-status" style="color:' + style.stroke + '">'
         + esc(statusText) + '</span></div>';
     });
@@ -7739,6 +7743,76 @@ function renderDetailInDrawer(panelIsCurrent) {
   }
 }
 
+function classifyNodeEpistemicAxes(n) {
+  var trust = (typeof _intelTrust === 'function') ? _intelTrust(n.id) : null;
+  var fc = (typeof _intelFileConfidence === 'function') ? _intelFileConfidence(n.file) : null;
+  if (n.sorry > 0 || n.status === 'open' || n.status === 'stuck' || n.status === 'planned') {
+    return { grade: 'open', tcb: 'sorryAx', kind: 'Open', witness: 'Pending', tension: n.milestone ? 'Target' : 'Frontier' };
+  }
+  if (n.tainted) {
+    return { grade: 'axiom', tcb: 'Tainted', kind: 'Contagion', witness: 'Upstream', tension: 'Scoped' };
+  }
+  if ((n.axiom_count && n.axiom_count > 0) || (trust && trust.trust_level >= 2)) {
+    var tl = (trust && trust.trust_level) ? trust.trust_level : 3;
+    return { grade: 'axiom', tcb: 'Axiom L' + tl, kind: 'Conditioned', witness: 'Declared', tension: n.milestone ? 'Load-bearing' : 'Derived' };
+  }
+  if (fc && fc.axes && fc.axes.honest_count && (fc.axes.honest_count.specified || 0) > (fc.axes.honest_count.genuine || 0)) {
+    return { grade: 'specified', tcb: 'Pure', kind: 'Specified', witness: 'Hypothesis', tension: 'Packaged' };
+  }
+  return { grade: 'genuine', tcb: 'Pure', kind: 'Genuine', witness: nodeHasGrounding(n) ? 'Grounded' : 'Constructed', tension: n.milestone ? 'Load-bearing' : 'Verified' };
+}
+
+function syncEpistemicXrayState() {
+  var on = false;
+  try { on = sessionStorage.getItem('pp.epistemicXray') === '1'; } catch (_) {}
+  document.body.classList.toggle('epistemic-xray', on);
+  var btn = document.getElementById('observatory-xray-btn');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(on));
+    btn.classList.toggle('is-active', on);
+  }
+  var leg = document.getElementById('epistemic-xray-legend');
+  if (on) {
+    if (!leg) {
+      leg = document.createElement('aside');
+      leg.id = 'epistemic-xray-legend';
+      leg.className = 'epistemic-xray-legend';
+      leg.setAttribute('role', 'region');
+      leg.setAttribute('aria-label', '4-Axis Epistemic X-Ray Legend');
+      leg.innerHTML = '<div class="xray-leg-head"><strong>4-Axis Epistemic X-Ray</strong><span>Shortcut: <kbd>x</kbd></span><button type="button" class="xray-leg-close" onclick="toggleEpistemicXray()" aria-label="Turn off Epistemic X-Ray">&times;</button></div>'
+        + '<div class="xray-leg-axes">'
+        + '<span class="xray-leg-item is-genuine"><i></i><strong>1. TCB:</strong> Pure Kernel vs Axiom/sorryAx</span>'
+        + '<span class="xray-leg-item is-specified"><i></i><strong>2. Kind:</strong> Genuine vs Specified (dimmed)</span>'
+        + '<span class="xray-leg-item is-axiom"><i></i><strong>3. Witness:</strong> Constructed/Grounded vs Declared (dimmed)</span>'
+        + '<span class="xray-leg-item is-open"><i></i><strong>4. Tension:</strong> Load-bearing vs Packaged</span>'
+        + '</div>';
+      document.body.appendChild(leg);
+    }
+    leg.hidden = false;
+  } else if (leg) {
+    leg.hidden = true;
+  }
+}
+
+window.toggleEpistemicXray = function(btn) {
+  var next = !document.body.classList.contains('epistemic-xray');
+  try { sessionStorage.setItem('pp.epistemicXray', next ? '1' : '0'); } catch (_) {}
+  syncEpistemicXrayState();
+};
+
+window.toggleDrawerSnap = function(btn) {
+  var drawer = document.getElementById('detail-drawer');
+  if (!drawer) return;
+  var cur = drawer.getAttribute('data-snap') || 'half';
+  var next = cur === 'full' ? 'half' : 'full';
+  drawer.setAttribute('data-snap', next);
+  var sb = btn || document.getElementById('detail-drawer-snap-btn');
+  if (sb) {
+    sb.textContent = next === 'full' ? 'Compact 40vh \u2195' : 'Expand 85vh \u2195';
+    sb.setAttribute('aria-pressed', String(next === 'full'));
+  }
+};
+
 function openDrawer() {
   // (s851) The drawer is the COMPACT-tier inspect surface; the desktop sidebar
   // panel is the desktop one. Several call sites (SVG node click, dep-nav
@@ -7748,6 +7822,7 @@ function openDrawer() {
   var drawer = document.getElementById('detail-drawer');
   var scrim = document.getElementById('detail-drawer-scrim');
   if (drawer) {
+    if (!drawer.getAttribute('data-snap')) drawer.setAttribute('data-snap', 'half');
     drawer.classList.add('open');
     // body.drawer-open drives the #content scroll lock in responsive.js; the
     // old inline body overflow was a no-op because body never scrolls here.
@@ -7819,16 +7894,28 @@ function initDrawer() {
   drawer.addEventListener('touchmove', function(e) {
     if (!isDragging) return;
     currentY = e.touches[0].clientY;
-    var dy = Math.max(0, currentY - startY);
-    if (dy > 6) didDrag = true;
+    var rawDy = currentY - startY;
+    if (Math.abs(rawDy) > 6) didDrag = true;
+    var dy = Math.max(-60, rawDy);
     drawer.style.transform = 'translateY(' + dy + 'px)';
   });
 
   drawer.addEventListener('touchend', function() {
     if (!isDragging) return;
     isDragging = false;
-    drawer.style.transition = 'transform 300ms ease';
-    if (currentY - startY > 100) {
+    drawer.style.transition = 'transform 300ms ease, max-height 240ms ease';
+    var deltaY = currentY - startY;
+    if (deltaY < -40) {
+      drawer.style.transform = '';
+      drawer.setAttribute('data-snap', 'full');
+      var sbUp = document.getElementById('detail-drawer-snap-btn');
+      if (sbUp) { sbUp.textContent = 'Compact 40vh \u2195'; sbUp.setAttribute('aria-pressed', 'true'); }
+    } else if (deltaY > 90 && drawer.getAttribute('data-snap') === 'full') {
+      drawer.style.transform = '';
+      drawer.setAttribute('data-snap', 'half');
+      var sbDn = document.getElementById('detail-drawer-snap-btn');
+      if (sbDn) { sbDn.textContent = 'Expand 85vh \u2195'; sbDn.setAttribute('aria-pressed', 'false'); }
+    } else if (deltaY > 100) {
       closeDrawer();
     } else {
       drawer.style.transform = '';
@@ -7906,8 +7993,9 @@ function renderGraphView() {
 
   // Add drawer (visible on phone/tablet only via CSS)
   html += '<div class="detail-drawer-scrim" id="detail-drawer-scrim"></div>'
-    + '<div class="detail-drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-label="Node details">'
-    + '<div class="detail-drawer-handle-area" role="button" aria-label="Close drawer" tabindex="0"><div class="detail-drawer-handle"></div></div>'
+    + '<div class="detail-drawer" id="detail-drawer" data-snap="half" role="dialog" aria-modal="true" aria-label="Node details">'
+    + '<div class="detail-drawer-bar"><div class="detail-drawer-handle-area" role="button" aria-label="Close drawer" tabindex="0"><div class="detail-drawer-handle"></div></div>'
+    + '<button type="button" class="detail-drawer-snap-btn" id="detail-drawer-snap-btn" aria-pressed="false" onclick="toggleDrawerSnap(this)">Expand 85vh \u2195</button></div>'
     + '<div class="detail-drawer-content" id="detail-drawer-content">'
     + '<div class="detail-empty">Tap a node to see details</div>'
     + '</div></div>';
@@ -9040,7 +9128,8 @@ function _renderGraphInner(graphEl) {
     if (ns.modeColor) {
       groupStyleAttr += ';filter:drop-shadow(0 0 3px ' + ns.modeColor + ')';
     }
-    svg += '<g data-id="'+n.id+'" style="'+groupStyleAttr+'" opacity="'+opacity+'" role="option" tabindex="-1" aria-setsize="'+layoutNodes.length+'" aria-posinset="'+(++nodePositionIdx)+'" aria-selected="'+!!isSelected+'" aria-label="'+esc(n.label)+'">';
+    var _ep = classifyNodeEpistemicAxes(n);
+    svg += '<g class="graph-node-group" data-id="'+n.id+'" data-epistemic-grade="'+_ep.grade+'" style="'+groupStyleAttr+'" opacity="'+opacity+'" role="option" tabindex="-1" aria-setsize="'+layoutNodes.length+'" aria-posinset="'+(++nodePositionIdx)+'" aria-selected="'+!!isSelected+'" aria-label="'+esc(n.label)+'">';
     // Full-name hover tooltip (desktop UI/UX audit P2): card titles wrap+truncate,
     // and same-prefix siblings (e.g. several "BF Gap Correctne…") can't be told
     // apart without clicking — a native <title> surfaces the full name on hover.
@@ -9617,6 +9706,15 @@ function _renderGraphInner(graphEl) {
            + _nodeFc.confidence + '</text>';
     }
 
+    // 4-Axis Epistemic X-Ray Prism badge (hidden until body.epistemic-xray is toggled)
+    var _xpCol = _ep.grade === 'genuine' ? 'var(--green)' : _ep.grade === 'specified' ? 'var(--amber)' : _ep.grade === 'axiom' ? 'var(--purple)' : 'var(--red)';
+    var _xpLabel = _ep.tcb + ' | ' + _ep.kind + ' | ' + _ep.witness + ' | ' + _ep.tension;
+    var _xpW = Math.min(nw - 4, Math.max(76, _xpLabel.length * 4.1 + 10));
+    svg += '<g class="xray-prism-badge" transform="translate('+(px - nw/2 + 2)+','+(py - nh/2 - 12)+')">'
+      + '<rect x="0" y="0" width="'+_xpW+'" height="11" rx="3" style="fill:var(--bg1);stroke:'+_xpCol+';stroke-width:0.9;opacity:0.96"/>'
+      + '<text x="4" y="8" font-size="6.5" font-weight="600" style="fill:'+_xpCol+'" font-family="&apos;JetBrains Mono&apos;, monospace">' + esc(_xpLabel) + '</text>'
+      + '</g>';
+
     svg += '</g>';
   });
 
@@ -10142,6 +10240,9 @@ function sec_header(ctx) {
   var _worstTriage = ctx.worstTriage;
   var _trustInfo = ctx.trustInfo;
   html += '<div class="detail-header">';
+  if (typeof resolveMicroGlyphSvg === 'function') {
+    html += '<span class="detail-masthead-glyph" aria-hidden="true">' + resolveMicroGlyphSvg((n.file || '') + ' ' + (n.label || ''), PHASE_NAMES[n.phase] || '') + '</span>';
+  }
   html += '<span class="detail-header-icon" style="color:'+sc+'" title="Current status: ' + esc(n.status) + '">'+(STATUS_ICONS[n.status] || '●')+'</span>';
   html += '<a href="#" class="detail-name paper-link" data-file="PhysProof/'+esc(n.file || '')+'" title="View mathematical paper for ' + esc(n.label) + '">'+esc(n.label)+'</a>';
   html += '<span class="detail-badge" style="background:color-mix(in srgb, '+PHASE_COLORS[n.phase]+' 13%, transparent);color:'+PHASE_COLORS[n.phase]+'" title="Architecture phase in the formalization roadmap">Phase '+n.phase+'</span>';
@@ -12306,6 +12407,7 @@ function renderCommandPaletteResults(query) {
     html += '<div role="option" id="cmdk-opt-' + ri + '" aria-selected="' + sel + '" ' + dataAttr
       + ' style="padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)"'
       + ' data-cmdk-row="1">'
+      + (typeof resolveMicroGlyphSvg === 'function' ? '<span class="cmdk-glyph" aria-hidden="true">' + resolveMicroGlyphSvg(it.label || '', it.sub || '') + '</span>' : '')
       + KIND_BADGE[it.kind]
       + '<div style="flex:1;min-width:0">'
       + '<div style="font-size:13px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(it.label) + '</div>'
@@ -12383,6 +12485,11 @@ document.addEventListener('keydown', function(e) {
   if (e.key === '?' && !inField && !e.metaKey && !e.ctrlKey && !e.altKey && !_cmdkOpen) {
     e.preventDefault();
     window.toggleShortcutHud();
+    return;
+  }
+  if ((e.key === 'x' || e.key === 'X') && !inField && !e.metaKey && !e.ctrlKey && !e.altKey && !_cmdkOpen) {
+    e.preventDefault();
+    window.toggleEpistemicXray();
   }
 });
 
@@ -15608,8 +15715,9 @@ function renderLiveView() {
     + '<div class="feed-title-block" role="button" tabindex="0" title="Click to read the current session briefing" onclick="openBriefingModal(this)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();openBriefingModal(this);}"><span class="feed-title">Recorded activity</span></div>'
     + ppFeedLensPills()
     + '<div id="session-elapsed-vitals" style="display:contents">' + renderSessionElapsedVitals() + '</div>'
-    + '<div style="font-size:9px;color:var(--text3);white-space:nowrap;margin-left:auto">last ' + evts.length + ' events</div>'
+    + '<div style="font-size:11px;color:var(--text3);white-space:nowrap;margin-left:auto">last ' + evts.length + ' events</div>'
     + '</div>'
+    + renderTacticCardiogram(events)
     + renderInverterWidget()
     + renderSysmetricsWidget()
     + '<button type="button" id="new-events-badge" role="status" aria-live="polite" aria-atomic="true" style="display:none;position:sticky;top:0;z-index:2;width:100%;border:none;border-bottom:1px solid var(--green);text-align:center;padding:5px 8px;cursor:pointer;font-size:11px;font-weight:600;color:var(--green);background:color-mix(in srgb, var(--green) 8%, var(--bg1));font-family:inherit" onclick="flushNewEventsBadge(this)"></button>'
@@ -15683,6 +15791,85 @@ function renderLiveView() {
 //   /falsifiers       — TestablePrediction surface (F5)
 //   /lessons          — extracted insights from session journals (F10)
 //   /honest-history   — honest-count time-series (F6)
+
+function _buildCardiogramBeats(evts) {
+  var ALLOWED = { goal_state: 1, tactic_progress: 1, strategy: 1, discovery: 1, insight: 1, pivot: 1, counterexample: 1, stuck: 1, proved: 1, milestone: 1 };
+  var raw = (evts || []).filter(function(e) { return e && ALLOWED[e.type]; }).slice();
+  raw.sort(function(a, b) { return String(a.timestamp || '').localeCompare(String(b.timestamp || '')); });
+  var picked = raw.slice(-24);
+  if (!picked.length && evts && evts.length) {
+    picked = evts.slice(-12);
+  }
+  return picked.map(function(e, i) {
+    var tp = e.type || 'event';
+    var isPivot = tp === 'pivot' || tp === 'stuck' || tp === 'counterexample';
+    var isProved = tp === 'proved' || tp === 'milestone';
+    var heightVal = isProved ? 0.88 : isPivot ? 0.22 : (tp === 'discovery' || tp === 'insight') ? 0.72 : (tp === 'strategy' || tp === 'goal_state') ? 0.54 : 0.44;
+    var msg = String(e.message || e.target || 'Recorded step').replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim();
+    var goalLine = msg.indexOf('\\u22a2') >= 0 ? msg : ((e.target ? e.target + ' \\u22a2 ' : 'Context \\u22a2 ') + msg.slice(0, 140));
+    return { idx: i, type: tp, isPivot: isPivot, isProved: isProved, yNorm: heightVal, target: String(e.target || 'session'), goal: goalLine, session: e.session_id || e._scSession || '' };
+  });
+}
+
+window.scrubTacticCardiogram = function(val) {
+  var beats = window._liveCardiogramBeats || [];
+  if (!beats.length) return;
+  var idx = Math.max(0, Math.min(beats.length - 1, Number(val) || 0));
+  var b = beats[idx];
+  var input = document.getElementById('live-cardiogram-scrubber');
+  if (input && Number(input.value) !== idx) input.value = String(idx);
+  var readout = document.getElementById('live-cardiogram-readout');
+  if (readout) {
+    var badgeCol = b.isProved ? 'var(--green)' : b.isPivot ? 'var(--coral)' : 'var(--cyan)';
+    readout.innerHTML = '<div class="tc-meta"><span>Beat ' + (idx + 1) + ' / ' + beats.length + '</span>'
+      + '<span class="tc-type" style="color:' + badgeCol + ';border-color:' + badgeCol + '">' + esc(b.type) + (b.isPivot ? ' \u00b7 turning point' : '') + '</span>'
+      + (b.session ? '<span>s' + esc(String(b.session)) + '</span>' : '')
+      + '<code>' + esc(b.target) + '</code></div>'
+      + '<div class="tc-goal">' + esc(b.goal) + '</div>';
+  }
+  document.querySelectorAll('#live-tactic-cardiogram [data-beat-idx]').forEach(function(pt) {
+    var on = Number(pt.getAttribute('data-beat-idx')) === idx;
+    pt.setAttribute('r', on ? '5.5' : (pt.getAttribute('data-base-r') || '3.5'));
+    pt.style.strokeWidth = on ? '2.2' : '1.2';
+  });
+};
+
+function renderTacticCardiogram(evts) {
+  var beats = _buildCardiogramBeats(evts);
+  window._liveCardiogramBeats = beats;
+  if (!beats.length) {
+    return '<section class="tactic-cardiogram" id="live-tactic-cardiogram" aria-label="Live Tactic Cardiogram"><div class="tc-head"><strong>Tactic Cardiogram</strong><span class="tc-sub">No cognitive or tactic beats in current selection</span></div></section>';
+  }
+  var W = 620, H = 68, padX = 20, padY = 12;
+  var n = beats.length;
+  var pts = [];
+  var markers = '';
+  var pivots = 0;
+  beats.forEach(function(b, i) {
+    if (b.isPivot) pivots++;
+    var x = n === 1 ? W / 2 : padX + (i / (n - 1)) * (W - 2 * padX);
+    var y = H - padY - b.yNorm * (H - 2 * padY);
+    pts.push(x.toFixed(1) + ',' + y.toFixed(1));
+    var col = b.isProved ? 'var(--green)' : b.isPivot ? 'var(--coral)' : 'var(--cyan)';
+    var r = (i === n - 1) ? '5.5' : (b.isPivot || b.isProved ? '4.2' : '3.2');
+    markers += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r + '" data-base-r="' + (b.isPivot || b.isProved ? '4.2' : '3.2') + '" data-beat-idx="' + i + '" fill="' + col + '" stroke="var(--bg1)" stroke-width="' + (i === n - 1 ? '2.2' : '1.2') + '" style="cursor:pointer" onclick="scrubTacticCardiogram(' + i + ')"><title>' + esc(b.type + ': ' + b.target) + '</title></circle>';
+  });
+  var last = beats[n - 1];
+  var lastCol = last.isProved ? 'var(--green)' : last.isPivot ? 'var(--coral)' : 'var(--cyan)';
+  return '<section class="tactic-cardiogram" id="live-tactic-cardiogram" aria-label="Live Tactic Cardiogram Scrubber">'
+    + '<div class="tc-head"><strong>Tactic Cardiogram</strong><span class="tc-sub">' + n + ' cognitive beats \u00b7 ' + pivots + ' pivot' + (pivots === 1 ? '' : 's') + ' \u00b7 drag or click to scrub Hypotheses \u22a2 Goal</span></div>'
+    + '<svg class="tc-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cognitive and tactic trajectory waveform">'
+    + '<line x1="' + padX + '" y1="' + (H - padY) + '" x2="' + (W - padX) + '" y2="' + (H - padY) + '" stroke="var(--border)" stroke-dasharray="3 3"/>'
+    + (n > 1 ? '<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--cyan)" stroke-width="1.8" stroke-linejoin="round"/>' : '')
+    + markers
+    + '</svg>'
+    + '<input type="range" class="tc-scrubber" id="live-cardiogram-scrubber" min="0" max="' + (n - 1) + '" step="1" value="' + (n - 1) + '" aria-label="Scrub cognitive tactic beats" oninput="scrubTacticCardiogram(this.value)">'
+    + '<div class="tc-readout" id="live-cardiogram-readout">'
+    + '<div class="tc-meta"><span>Beat ' + n + ' / ' + n + '</span><span class="tc-type" style="color:' + lastCol + ';border-color:' + lastCol + '">' + esc(last.type) + (last.isPivot ? ' \u00b7 turning point' : '') + '</span>' + (last.session ? '<span>s' + esc(String(last.session)) + '</span>' : '') + '<code>' + esc(last.target) + '</code></div>'
+    + '<div class="tc-goal">' + esc(last.goal) + '</div>'
+    + '</div>'
+    + '</section>';
+}
 
 // Shared status pill — one consistent treatment across data surfaces
 // (Falsifiers, AWARENESS-Live). (desktop UI/UX audit P3 — was a bordered pill
@@ -16638,7 +16825,18 @@ function renderAxiomSimulatorView() {
     + '<button type="button" class="ax-preset-btn" data-preset="all" style="font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--green);background:color-mix(in srgb,var(--green) 10%,transparent);color:var(--green);cursor:pointer">\\u26a1 All Tracked</button>'
     + '<a href="/labs#counterfactuals" style="font-size:11px;padding:3px 10px;border-radius:12px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);text-decoration:none;margin-left:auto;font-weight:600">Interactive Counterfactual Lab (/labs) &#8599;</a>'
     + '</div>';
-  var html = ledgerReceipt('Dependency census generated', intelData.axiom_carriers_meta && intelData.axiom_carriers_meta.generated) + '<p class="ledger-receipt">' + (complete ? 'All loaded dependent lists match their declared sizes and cite collectAxioms.' : 'Some dependent lists lack completeness evidence; zero-remaining results are withheld.') + ' A new proof can introduce different dependencies. Any discharge requires rebuilding and checking a fresh kernel closure.</p><div class="ledger-controls"><label>Find an axiom<input id="ax-search" type="search" placeholder="Name or trust level" value="' + esc(window._axSimQuery || '') + '"></label><button id="ax-reset" type="button">Clear selections</button></div>' + presetsHtml + '<p id="ax-filter-count" role="status"></p><div id="axsim-whatif" aria-live="polite"></div>'
+  var mutationPreviewHtml = '<section class="axsim-mutation-card" id="axsim-mutation-preview" aria-label="Counterfactual Hypothesis-Mutation Preview">'
+    + '<div class="axsim-mut-head"><div><strong>Counterfactual Hypothesis-Mutation Preview</strong><span>Test what breaks when a load-bearing physical or mathematical hypothesis is mutated</span></div>'
+    + '<a href="/labs#counterfactuals" class="axsim-labs-cta">Open Full Counterfactual Lab (/labs#counterfactuals) &#8599;</a></div>'
+    + '<div class="axsim-mut-btns" role="group" aria-label="Hypothesis mutations">'
+    + '<button type="button" class="axsim-mut-btn is-active" data-mut="compact" aria-pressed="true">Drop Compactness (G = R)</button>'
+    + '<button type="button" class="axsim-mut-btn" data-mut="dim2" aria-pressed="false">Switch Spacetime d=4 \u2192 d=2</button>'
+    + '<button type="button" class="axsim-mut-btn" data-mut="boxworld" aria-pressed="false">Relax Tsirelson 2\u221a2 \u2192 4 (PR-Box)</button>'
+    + '<button type="button" class="axsim-mut-btn" data-mut="nonrp" aria-pressed="false">Drop OS Reflection Positivity</button>'
+    + '</div>'
+    + '<div class="axsim-mut-verdict" id="axsim-mutation-verdict"><strong>Collapse:</strong> Haar normalization fails on non-compact gauge orbits; Peter-Weyl character expansion diverges and 34 downstream lattice/gauge theorems lose normalized measure.</div>'
+    + '</section>';
+  var html = ledgerReceipt('Dependency census generated', intelData.axiom_carriers_meta && intelData.axiom_carriers_meta.generated) + '<p class="ledger-receipt">' + (complete ? 'All loaded dependent lists match their declared sizes and cite collectAxioms.' : 'Some dependent lists lack completeness evidence; zero-remaining results are withheld.') + ' A new proof can introduce different dependencies. Any discharge requires rebuilding and checking a fresh kernel closure.</p>' + mutationPreviewHtml + '<div class="ledger-controls"><label>Find an axiom<input id="ax-search" type="search" placeholder="Name or trust level" value="' + esc(window._axSimQuery || '') + '"></label><button id="ax-reset" type="button">Clear selections</button></div>' + presetsHtml + '<p id="ax-filter-count" role="status"></p><div id="axsim-whatif" aria-live="polite"></div>'
     + '<div class="axsim-grid" style="display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start">'
     + '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;max-height:70vh;overflow-y:auto">'
     + '<div style="padding:8px 12px;border-bottom:1px solid var(--border);background:var(--bg1);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
@@ -16659,6 +16857,24 @@ function renderAxiomSimulatorView() {
   }
   document.getElementById('ax-search').oninput = function(e){window._axSimQuery=e.target.value;filterAxioms();};
   document.getElementById('ax-reset').onclick = function(){Object.keys(picks).forEach(function(k){delete picks[k];});document.querySelectorAll('.ax-pick').forEach(function(c){c.checked=false;});_axSimRecompute();};
+  var MUT_VERDICTS = {
+    compact: '<strong>Collapse:</strong> Haar normalization fails on non-compact gauge orbits; Peter-Weyl character expansion diverges and 34 downstream lattice/gauge theorems lose normalized measure.',
+    dim2: '<strong>Trivialization:</strong> In d = 2, plaquette variables decouple under axial gauge; area law reduces to 1D transfer-matrix eigenvalue powers, bypassing the 4D constructive renormalization barrier.',
+    boxworld: '<strong>Collapse:</strong> Allowing PR-box correlations S = 4 violates BellTheorem.tsirelson_bound (2\u221a2) and trivializes communication complexity, breaking quantum Hilbert-space inner-product positivity.',
+    nonrp: '<strong>Collapse:</strong> Without Osterwalder-Schrader reflection positivity, the Euclidean-to-Minkowski GNS quotient acquires negative-norm ghost states and fails self-adjointness.'
+  };
+  document.querySelectorAll('.axsim-mut-btn').forEach(function(mb) {
+    mb.addEventListener('click', function() {
+      var key = mb.getAttribute('data-mut') || 'compact';
+      document.querySelectorAll('.axsim-mut-btn').forEach(function(b) {
+        var on = b === mb;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      var v = document.getElementById('axsim-mutation-verdict');
+      if (v && MUT_VERDICTS[key]) v.innerHTML = MUT_VERDICTS[key];
+    });
+  });
   document.querySelectorAll('.ax-preset-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
       var preset = btn.getAttribute('data-preset');

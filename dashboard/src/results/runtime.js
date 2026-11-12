@@ -1,7 +1,87 @@
 export const RESULTS_JS = String.raw`
 (function(){
   'use strict';
+  function syncXray(force){
+    var on=force===undefined?!document.body.classList.contains('epistemic-xray'):!!force;
+    document.body.classList.toggle('epistemic-xray',on);
+    try{sessionStorage.setItem('pp.epistemicXray',on?'1':'0');}catch(_){}
+    var btn=document.getElementById('result-xray-btn');
+    if(btn)btn.setAttribute('aria-pressed',on?'true':'false');
+    return on;
+  }
   function init(){
+    var savedXray=false;
+    try{savedXray=sessionStorage.getItem('pp.epistemicXray')==='1';}catch(_){}
+    if(savedXray)syncXray(true);
+    var xrayBtn=document.getElementById('result-xray-btn');
+    if(xrayBtn){xrayBtn.addEventListener('click',function(){syncXray();});}
+    document.addEventListener('keydown',function(e){
+      if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;
+      var ae=document.activeElement;
+      if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.tagName==='SELECT'||ae.isContentEditable))return;
+      if(e.key==='x'||e.key==='X')syncXray();
+    });
+
+    // Interactive 4-Axis Honesty Prism tooltips
+    var prismTip=document.getElementById('result-prism-tooltip');
+    var prismChips=Array.from(document.querySelectorAll('.prism-axis-chip'));
+    if(prismTip&&prismChips.length){
+      var activatePrism=function(chip){
+        prismChips.forEach(function(c){c.classList.toggle('is-active',c===chip);});
+        prismTip.textContent=chip.getAttribute('data-prism-tip')||'';
+      };
+      prismChips.forEach(function(chip){
+        chip.addEventListener('mouseenter',function(){activatePrism(chip);});
+        chip.addEventListener('focus',function(){activatePrism(chip);});
+        chip.addEventListener('click',function(){activatePrism(chip);});
+      });
+    }
+
+    // Tactic Cardiogram Scrubber
+    var cgDataEl=document.getElementById('result-cardiogram-data');
+    var cgRange=document.getElementById('result-cg-range');
+    var cgReadout=document.getElementById('result-cg-readout');
+    var cgPill=document.getElementById('result-cg-pill');
+    if(cgDataEl&&cgRange&&cgReadout){
+      var cgSteps=[];
+      try{cgSteps=JSON.parse(cgDataEl.textContent)||[];}catch(_){}
+      var cgNodes=Array.from(document.querySelectorAll('.cg-node'));
+      var setCgStep=function(idx){
+        var i=Math.max(0,Math.min(cgSteps.length-1,Number(idx)||0));
+        var st=cgSteps[i];
+        if(!st)return;
+        cgRange.value=String(i);
+        if(cgPill)cgPill.textContent='Step '+(i+1)+' / '+cgSteps.length+(st.pivot?' · Pivot':'');
+        cgNodes.forEach(function(n,k){n.classList.toggle('is-active',k===i);});
+        cgReadout.textContent='';
+        var strong=document.createElement('strong');
+        strong.textContent=st.phase+': ';
+        var code=document.createElement('code');
+        code.textContent=st.hyp+' \u22a2 '+st.goal;
+        cgReadout.appendChild(strong);
+        cgReadout.appendChild(code);
+        if(st.decl)pinLeanDecl(st.decl);
+      };
+      cgRange.addEventListener('input',function(){setCgStep(cgRange.value);});
+      cgNodes.forEach(function(node){
+        node.addEventListener('click',function(){setCgStep(node.getAttribute('data-cg-step'));});
+      });
+    }
+
+    // Bidirectional Equation-to-Kernel Term Pinning ([data-lean-decl])
+    function pinLeanDecl(decl){
+      document.querySelectorAll('[data-lean-decl]').forEach(function(el){
+        el.classList.toggle('is-lean-pinned',!!decl&&el.getAttribute('data-lean-decl')===decl);
+      });
+    }
+    document.querySelectorAll('[data-lean-decl]').forEach(function(el){
+      var d=el.getAttribute('data-lean-decl');
+      el.addEventListener('mouseenter',function(){pinLeanDecl(d);});
+      el.addEventListener('mouseleave',function(){pinLeanDecl('');});
+      el.addEventListener('focusin',function(){pinLeanDecl(d);});
+      el.addEventListener('focusout',function(){pinLeanDecl('');});
+    });
+
     var form=document.querySelector('.result-filters');
     if(form){
       var search=document.getElementById('result-search');
