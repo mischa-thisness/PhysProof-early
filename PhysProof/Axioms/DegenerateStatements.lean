@@ -5,7 +5,7 @@ phase: 0
 difficulty: easy
 blocks:
 blockedBy:
-desc: Register of the nine project axioms whose statements are provable as typed (s919 axiom soundness sweep). A label, not a level.
+desc: Register of the eleven project axioms whose statements are provable as typed (nine from the s919 axiom soundness sweep, two registered 2026-11-12). A label, not a level.
 relevance: Lists the axioms kept by owner decision with a DEGENERATE STATEMENT banner, pending restatement. Read by scripts/axiom-stratification.py for its degenerate_statement flag.
 diffRationale: Pure tracking, split from MathLibDebt.lean in s919 (see the module docstring). 0 sorrys, 0 axioms.
 ref: META/s919-scope/axiom-sweep/DIGEST.md; META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md
@@ -14,7 +14,7 @@ links:
 ---
 # Degenerate-statement register
 
-Nine axioms whose statements, as typed, are provable without them.
+Eleven axioms whose statements, as typed, are provable without them.
 -/
 
 /- NARRATIVE
@@ -32,9 +32,9 @@ so it cannot trigger that defect.
 -/
 
 /- PLAIN
-Think of a library shelf of **labelled jars** where nine labels promise a rare spice but the jar
+Think of a library shelf of **labelled jars** where eleven labels promise a rare spice but the jar
 holds only salt: the salt is real, and the jar is not empty, yet the label says more than the
-contents. This file is the list of those nine jars, kept on the shelf with a sticker saying
+contents. This file is the list of those eleven jars, kept on the shelf with a sticker saying
 "label oversells contents" until someone refills them with what the label names.
 confidence: 72
 breaks: The jars hold provable statements, not nothing, and "refilling" means restating the axiom so it carries its intended content, which may then be unprovable or even false; the list itself changes no level or count.
@@ -88,6 +88,14 @@ def degenerateStatementItems : List String :=
     "mathlib_debt_limit_temperedness",
       -- Same collapse as the cluster-decomposition axiom.
       -- META/s919-scope/axiom-sweep/qft-axioms/ThermoLimitCollapse.lean
+    -- Haag-Kastler bridge (registered 2026-11-12, hasMassGap review)
+    "borchers_wightman_hk_net",
+      -- Data axiom of an inhabited type; the one-point net inhabits it and ties nothing to qft.
+      -- META/s919-scope/axiom-sweep/qft-axioms/HKTrivialNet.lean
+    "borchers_wightman_hk_gap_transfer",
+      -- Joint model with the one-point net (hk_pair_satisfiable); intended reading refuted for
+      -- the free field (TubeDensity.free_scalar_not_hasMassGap).
+      -- META/s919-scope/axiom-sweep/qft-axioms/HKTrivialNet.lean
   ]
 
 /-- Number of axioms carrying the s919 degenerate-statement label. -/
@@ -95,4 +103,4 @@ def degenerateStatementCount : Nat := degenerateStatementItems.length
 
 end PhysProof.Axioms
 
-example : PhysProof.Axioms.degenerateStatementCount = 9 := rfl
+example : PhysProof.Axioms.degenerateStatementCount = 11 := rfl

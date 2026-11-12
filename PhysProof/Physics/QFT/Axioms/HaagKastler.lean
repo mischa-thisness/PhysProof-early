@@ -806,6 +806,13 @@ The exponential decay formulation avoids needing to construct the GNS
 Hilbert space and Hamiltonian explicitly, making it more natural in the
 algebraic framework.
 
+**Known defect (review 2026-11).** This predicate fails on the free massive scalar net at every
+`Δ` (`TubeDensity.free_scalar_not_hasMassGap`, pure kernel). A thin timelike tube receding in time
+stays spacelike to a fixed box while their invariant interval grows, yet the tube's causal envelope
+keeps containing a region with nonzero covariance, so no uniform `C` exists. Pairwise distance does
+not supply the time-commutation interval Fredenhagen's theorem needs. The definition is kept
+unchanged as the refuted statement; see `META/claude-project/hasmassgap-vacuity-2026-11-01.md`.
+
 Reference: Haag, *Local Quantum Physics*, Ch. V;
 Fredenhagen, "A remark on the cluster theorem", *Commun. Math. Phys.* 97 (1985) 461–463. -/
 def HKTheory.hasMassGap (hk : HKTheory) (Δ : ℝ) : Prop :=
@@ -1114,7 +1121,13 @@ Cf. the session-250 template at `transferMatrix_spectral_square_root_exists`
 (NeuralApproximation.lean) + `stones_theorem_bijection_nontrivial_axiom`
 (StonesTheorem.lean). -/
 
-/-- **Mathlib-debt axiom (session 250):** The Borchers construction assigns
+/-- **DEGENERATE STATEMENT (s919).** As typed this is a data axiom of an inhabited type: the
+    one-point net (`trivHK`, `META/s919-scope/axiom-sweep/qft-axioms/HKTrivialNet.lean`) inhabits
+    it, and nothing ties the returned net to `qft`. The s919 sweep found this; registered 2026-11-12
+    after the hasMassGap review (`META/claude-project/hasmassgap-vacuity-2026-11-01.md`, Yes 1).
+    Kept as an axiom pending the owner's Yes 2 decision.
+
+    **Mathlib-debt axiom (session 250):** The Borchers construction assigns
     a Haag-Kastler local-algebra theory to each Wightman QFT.
 
     Classical result of H.-J. Borchers, *Nuovo Cimento* 24 (1962) 214-236.
@@ -1209,7 +1222,14 @@ def BorchersWightmanHKNetProperty
     (qft : WightmanTheory FI H) : Prop :=
   ∃ hk : HKTheory.{u, u}, ∀ Δ : ℝ, qft.hasMassGap Δ → hk.hasMassGap Δ
 
-/-- **Mathlib-debt axiom (session 250):** The Borchers construction preserves
+/-- **DEGENERATE STATEMENT (s919).** Jointly with `borchers_wightman_hk_net` it is satisfied by the
+    one-point net (`hk_pair_satisfiable`, `META/s919-scope/axiom-sweep/qft-axioms/HKTrivialNet.lean`),
+    so it constrains nothing. Its intended reading, gap transfer to a Borchers net, is false for the
+    free field: `TubeDensity.free_scalar_not_hasMassGap` refutes `hasMassGap` on the actual free net.
+    Registered 2026-11-12 (`META/claude-project/hasmassgap-vacuity-2026-11-01.md`, Yes 1). Kept as an
+    axiom pending the owner's Yes 2 decision.
+
+    **Mathlib-debt axiom (session 250):** The Borchers construction preserves
     the mass gap — any Wightman mass gap `Δ > 0` transfers to an AQFT
     mass gap (exponential clustering) for the constructed net.
 
