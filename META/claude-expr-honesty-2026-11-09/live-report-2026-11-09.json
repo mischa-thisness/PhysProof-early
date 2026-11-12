@@ -1,0 +1,1133 @@
+{
+ "generated": "2026-11-11T22:46:58Z",
+ "kind": "expr-honesty-report",
+ "report_only": true,
+ "scanner_sha256": "4f7cb8c554d77b60525a24e9dbb7724ef610e371a71ae190b737eea897f504ba",
+ "summary": {
+  "kind": "SUMMARY",
+  "candidates": 36637,
+  "prop": 26969,
+  "cf": 65,
+  "exf": 1,
+  "stmt": 37,
+  "errors": 0,
+  "fuel_exhausted": 8,
+  "cf_unknown": 0,
+  "stmt_unknown": 6,
+  "ms": 169242
+ },
+ "hits": [
+  {
+   "name": "PhysProof.Constructive.transferMatrix_squareRoot_zero_case",
+   "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+   "tier": "REPACK",
+   "detail": "leaves=[hT_zero] ctors=[Exists.intro] closed=0 concl-head=PhysProof.Constructive.TransferMatrixSquareRootProperty",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.yang_mills_3d_mass_gap",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "tier": "REPACK",
+   "detail": "leaves=[hcs, hnt, h\u0394, hgap] ctors=[Exists.intro, And.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.FiniteMatrixGap.hasBottomGap_iff",
+   "module": "PhysProof.Foundations.ComputableAnalysis.FiniteMatrixGap",
+   "tier": "DESTRUCT",
+   "detail": "leaves=[h, hn, hA] ctors=[Iff.intro, Exists.intro] closed=0 concl-head=Iff",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.UnitaryBundleLift.QuaternionBase.IsHorizontal.onDomain",
+   "module": "PhysProof.Geometry.FiberBundle.NormedBaseBundle",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.UnitaryBundleLift.QuaternionBase.IsHorizontal.onDomain",
+   "module": "PhysProof.Geometry.FiberBundle.NormedBaseBundle",
+   "tier": "IDENTITY",
+   "detail": "leaves=[hg] ctors=[] closed=0 concl-match=default-defeq concl-head=PhysProof.UnitaryBundleLift.QuaternionBase.IsHorizontal",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.Constructive.LimitKernelWeakStarProperty.bound_pos",
+   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "tier": "STMT-IDENTITY",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.Constructive.LimitKernelWeakStarProperty.bound_pos",
+   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "tier": "IDENTITY",
+   "detail": "leaves=[hCinf] ctors=[] closed=0 concl-match=syntactic concl-head=LT.lt",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.HorizontalLiftOdeUniquenessProperty.pointwise_eq",
+   "module": "PhysProof.Geometry.FiberBundle.Connection",
+   "tier": "IDENTITY",
+   "detail": "leaves=[h] eta-suffix=8 concl-match=eta concl-head=Eq",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.stones_theorem",
+   "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.stones_theorem",
+   "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+   "tier": "REPACK",
+   "detail": "leaves=[h_reverse_sa, h_forward_gen] ctors=[Exists.intro, And.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.HasMassGap.gap_pos",
+   "module": "PhysProof.Analysis.SpectralGap.CorrelationDecay",
+   "tier": "PROJ",
+   "detail": "leaves=[hgap] ctors=[] closed=0 concl-head=LT.lt",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.os_reconstruction_with_mass_gap",
+   "module": "PhysProof.Targets.MassGapFromOS",
+   "tier": "REPACK",
+   "detail": "leaves=[hcs, hnt, h\u0394', hgap'] ctors=[Exists.intro, And.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.spectral_gap_halting_reduction",
+   "module": "PhysProof.Targets.SpectralGapUndecidability",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.spectral_gap_halting_reduction",
+   "module": "PhysProof.Targets.SpectralGapUndecidability",
+   "tier": "REPACK",
+   "detail": "leaves=[h_comp, h_halting] ctors=[Exists.intro, And.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.Awareness.A1Rich.toClosure",
+   "module": "PhysProof.Foundations.Awareness.RichWitness",
+   "tier": "PROJ",
+   "detail": "leaves=[h] ctors=[] closed=0 concl-head=PhysProof.Awareness.PhysicalAwareSystem.AlphabetizationClosure",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.lattice_to_wightman",
+   "module": "PhysProof.Targets.MassGapFromLattice",
+   "tier": "REPACK",
+   "detail": "leaves=[hcs, hnt, h\u0394, hgap] ctors=[Exists.intro, And.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.UnitaryBundleLift.restTransport_mem_subgroup",
+   "module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.UnitaryBundleLift.restTransport_mem_subgroup",
+   "module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+   "tier": "IDENTITY",
+   "detail": "leaves=[hu] ctors=[] closed=0 concl-match=default-defeq concl-head=Membership.mem",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.Pregeometry.isLink_interval_card",
+   "module": "PhysProof.Foundations.Pregeometry.CausalSet",
+   "tier": "PROJ",
+   "detail": "leaves=[h] ctors=[] closed=0 concl-head=Eq",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.universal_approximation_certified",
+   "module": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.universal_approximation_certified",
+   "module": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+   "tier": "REPACK",
+   "detail": "leaves=[h\u03b5_bound] ctors=[Exists.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.OSTheory.hasMassGap_of_hasMassGapWithConstant",
+   "module": "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader",
+   "tier": "DESTRUCT",
+   "detail": "leaves=[h\u0394, derivedData, hrep, hdec] ctors=[And.intro, Exists.intro] closed=0 concl-head=PhysProof.OSTheory.hasMassGap",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.UnboundedOperator.uniformAnalyticVectorSet_smul_mem",
+   "module": "PhysProof.Analysis.UnboundedOperator.AnalyticVector",
+   "tier": "DESTRUCT",
+   "detail": "leaves=[ho] ctors=[Exists.intro] closed=0 concl-head=Membership.mem",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.GaussianCharFunctionHolds.of_charFun_eq",
+   "module": "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.GaussianCharFunctionHolds.of_charFun_eq",
+   "module": "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
+   "tier": "IDENTITY",
+   "detail": "leaves=[h] ctors=[] closed=0 concl-match=default-defeq concl-head=PhysProof.GaussianCharFunctionHolds",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.Metatheory.RevElephant.formula_to_is_closure_via_A4",
+   "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+   "tier": "IDENTITY",
+   "detail": "leaves=[hA4] eta-suffix=2 concl-match=eta concl-head=LE.le",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.wightman_to_haagKastler",
+   "module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.wightman_to_haagKastler",
+   "module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
+   "tier": "REPACK",
+   "detail": "leaves=[h_gap] ctors=[Exists.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.bargmann_hall_wightman_extension_axiom",
+   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+   "tier": "REPACK",
+   "detail": "leaves=[_hForwardTube] ctors=[And.intro, Exists.intro] closed=1 concl-head=PhysProof.BargmannHallWightmanProperty",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.CookLevin.BoundedExpr.Layout.Ready.flag",
+   "module": "PhysProof.Foundations.Complexity.CookLevin.ExprCompiler",
+   "tier": "PROJ",
+   "detail": "leaves=[h, h, h] ctors=[PhysProof.CookLevin.BoundedExpr.Layout.Ready.mk] closed=0 concl-head=PhysProof.CookLevin.BoundedExpr.Layout.Ready",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.bekenstein_bounds_finiteSpectrum",
+   "module": "PhysProof.Physics.Quantum.BekensteinBound",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.bekenstein_bounds_finiteSpectrum",
+   "module": "PhysProof.Physics.Quantum.BekensteinBound",
+   "tier": "IDENTITY",
+   "detail": "leaves=[a._@._internal._hyg.0] ctors=[] closed=0 concl-match=default-defeq concl-head=LE.le",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.CookLevin.original_inNP_has_framed_exact_verifier",
+   "module": "PhysProof.Foundations.Complexity.CookLevin.FramingMachine",
+   "tier": "DESTRUCT",
+   "detail": "leaves=[hV] ctors=[Exists.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.Constructive.LimitKernelWeakStarProperty.exists_kernel_with_gap",
+   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.HorizontalLiftOdeUniquenessProperty.unique_at",
+   "module": "PhysProof.Geometry.FiberBundle.Connection",
+   "tier": "IDENTITY",
+   "detail": "leaves=[h] eta-suffix=8 concl-match=eta concl-head=Eq",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.UnboundedOperator.UniformAnalyticVector.toAnalyticVector",
+   "module": "PhysProof.Analysis.UnboundedOperator.AnalyticVector",
+   "tier": "DESTRUCT",
+   "detail": "leaves=[derivedData] ctors=[Nonempty.intro] closed=0 concl-head=PhysProof.UnboundedOperator.AnalyticVector",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.neural_yangmills_gap_bound",
+   "module": "PhysProof.Targets.NeuralVerification",
+   "tier": "STMT-DESTRUCT",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.neural_yangmills_gap_bound",
+   "module": "PhysProof.Targets.NeuralVerification",
+   "tier": "DESTRUCT",
+   "detail": "leaves=[derivedData, hgap] ctors=[Exists.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.PlaneColoring.SevenLattice.colorFin_injective_value",
+   "module": "PhysProof.Combinatorics.PlaneColoring.Lattice",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.PlaneColoring.SevenLattice.colorFin_injective_value",
+   "module": "PhysProof.Combinatorics.PlaneColoring.Lattice",
+   "tier": "IDENTITY",
+   "detail": "leaves=[h] ctors=[] closed=0 concl-match=default-defeq concl-head=Eq",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.UnitaryBundleLift.isTransport_of_isRestTransport",
+   "module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+   "tier": "DESTRUCT",
+   "detail": "leaves=[derivedData, derivedData, derivedData, derivedData, hT, hC, hanti, hg0, hgT, hg] ctors=[Exists.intro, And.intro] closed=0 concl-head=PhysProof.UnitaryBundleLift.IsTransport",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.OSSchwartz.time_nonneg_spaceReflectSpacetime",
+   "module": "PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.BargmannHallWightmanProperty.forwardTube",
+   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+   "tier": "PROJ",
+   "detail": "leaves=[h] ctors=[] closed=0 concl-head=PhysProof.WightmanForwardTubeProperty",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.Metatheory.RevElephant.syntax_to_semantics_closure_via_A1",
+   "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.Metatheory.RevElephant.syntax_to_semantics_closure_via_A1",
+   "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+   "tier": "IDENTITY",
+   "detail": "leaves=[hA1] ctors=[] closed=0 concl-match=default-defeq concl-head=Exists",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.Constructive.LimitKernelWeakStarProperty.gap_pos",
+   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "tier": "STMT-IDENTITY",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.Constructive.LimitKernelWeakStarProperty.gap_pos",
+   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+   "tier": "IDENTITY",
+   "detail": "leaves=[h\u0394\u2080] ctors=[] closed=0 concl-match=syntactic concl-head=LT.lt",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.freeScalarField_massGap",
+   "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+   "tier": "REPACK",
+   "detail": "leaves=[hm, h_vanish_below_gap, h_nonzero_above_gap] ctors=[And.intro] closed=0 concl-head=PhysProof.WightmanTheory.hasMassGap",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "genuine"
+   }
+  },
+  {
+   "name": "PhysProof.Metatheory.RevElephant.state_to_measurement_closure_via_A2_A3",
+   "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.Metatheory.RevElephant.state_to_measurement_closure_via_A2_A3",
+   "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+   "tier": "REPACK",
+   "detail": "leaves=[hA2, hA3] ctors=[And.intro] closed=0 concl-head=And",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.UnitaryBundleLift.isTransport_endpoint",
+   "module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+   "tier": "REPACK",
+   "detail": "leaves=[hT, hC, hanti, hg0, hg] ctors=[Exists.intro, And.intro] closed=1 concl-head=PhysProof.UnitaryBundleLift.IsTransport",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.RiemannHypothesis.berryKeatingConjecture",
+   "module": "PhysProof.Targets.RiemannHypothesis",
+   "tier": "REPACK",
+   "detail": "leaves=[hcs] ctors=[Exists.intro, Nonempty.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.Pregeometry.IsLink.lt",
+   "module": "PhysProof.Foundations.Pregeometry.CausalSet",
+   "tier": "PROJ",
+   "detail": "leaves=[h] ctors=[] closed=0 concl-head=LT.lt",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.mlrandom_implies_incompressible",
+   "module": "PhysProof.Foundations.Probability.MartinLofRandomness",
+   "src": "DERIVED",
+   "spine": true,
+   "how": "absurd",
+   "uses": "hrand,s",
+   "check": "EXF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.atoms_form_crystals",
+   "module": "PhysProof.Targets.SpectralGapHierarchy",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.atoms_form_crystals",
+   "module": "PhysProof.Targets.SpectralGapHierarchy",
+   "tier": "REPACK",
+   "detail": "leaves=[_hgap] ctors=[Exists.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.Topology.StacksCoreCover.isTopologicalBasis_generateFrom",
+   "module": "PhysProof.Topology.StacksCoreCover",
+   "tier": "REPACK",
+   "detail": "leaves=[hinter, hcov] ctors=[TopologicalSpace.IsTopologicalBasis.mk] closed=1 concl-head=TopologicalSpace.IsTopologicalBasis",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.CubittPerezWolfEncodingProperty.toExistential",
+   "module": "PhysProof.Targets.SpectralGapUndecidability",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.neural_simulation_thesis",
+   "module": "PhysProof.Targets.NeuralVerification",
+   "tier": "STMT-IDENTITY",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.neural_simulation_thesis",
+   "module": "PhysProof.Targets.NeuralVerification",
+   "tier": "DESTRUCT",
+   "detail": "leaves=[derivedData, derivedData, derivedData, h._@.PhysProof.Targets.NeuralVerification.3143409572._hygCtx._hyg.211] ctors=[Exists.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.cpt_implies_equal_masses",
+   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.cpt_implies_equal_masses",
+   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+   "tier": "REPACK",
+   "detail": "leaves=[h_intertwine] ctors=[Exists.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.Constructive.transferMatrix_positive",
+   "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.Constructive.transferMatrix_positive",
+   "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+   "tier": "REPACK",
+   "detail": "leaves=[h_factor] ctors=[Exists.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.bekenstein_constrains_spectrum",
+   "module": "PhysProof.Physics.Quantum.BekensteinBound",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.bekenstein_constrains_spectrum",
+   "module": "PhysProof.Physics.Quantum.BekensteinBound",
+   "tier": "IDENTITY",
+   "detail": "leaves=[hn] ctors=[] closed=0 concl-match=default-defeq concl-head=LT.lt",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.UnitaryBundleLift.isTransport_iff_exists_isTransportOn",
+   "module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+   "tier": "DESTRUCT",
+   "detail": "leaves=[derivedData, hT, derivedData, derivedData, derivedData, hC, hanti, hg0, hgT, hg, derivedData, derivedData, derivedData, derivedData, hT, hC, hanti, hg0, hgT, hg] ctors=[Iff.intro, Exists.intro, And.intro] closed=0 concl-head=Iff",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.OS_massGap_implies_Wightman_massGap",
+   "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.OS_massGap_implies_Wightman_massGap",
+   "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "tier": "REPACK",
+   "detail": "leaves=[hcs, hgap] ctors=[Exists.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.spectral_gap_hierarchy",
+   "module": "PhysProof.Targets.SpectralGapHierarchy",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.spectral_gap_hierarchy",
+   "module": "PhysProof.Targets.SpectralGapHierarchy",
+   "tier": "REPACK",
+   "detail": "leaves=[hgap_qcd, hgap_band] ctors=[And.intro] closed=0 concl-head=And",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.toExistential",
+   "module": "PhysProof.Targets.RiemannHypothesis",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.toExistential",
+   "module": "PhysProof.Targets.RiemannHypothesis",
+   "tier": "IDENTITY",
+   "detail": "leaves=[h] ctors=[] closed=0 concl-match=default-defeq concl-head=Exists",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.Constructive.yang_mills_continuum_limit",
+   "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+   "tier": "REPACK",
+   "detail": "leaves=[h\u0394, hgap_pos, hgap_tendsto] ctors=[Exists.intro, And.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.KraftInequalityHolds.of_summable_le_one",
+   "module": "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.KraftInequalityHolds.of_summable_le_one",
+   "module": "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
+   "tier": "IDENTITY",
+   "detail": "leaves=[h] ctors=[] closed=0 concl-match=default-defeq concl-head=PhysProof.KraftInequalityHolds",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.HasMassGap.excited_states_exist",
+   "module": "PhysProof.Analysis.SpectralGap.CorrelationDecay",
+   "tier": "PROJ",
+   "detail": "leaves=[hgap] ctors=[] closed=0 concl-head=Not",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.WilsonActivatedConnectivity.connected_iff_cluster_inter",
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity",
+   "tier": "DESTRUCT",
+   "detail": "leaves=[derivedData, derivedData, he, hef, hf, derivedData, he, derivedData, hf, hef] ctors=[Iff.intro, Exists.intro, And.intro] closed=0 concl-head=Iff",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.OS_reconstruction",
+   "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.OS_reconstruction",
+   "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "tier": "REPACK",
+   "detail": "leaves=[hcs, hnt] ctors=[Exists.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.lattice_massGap_uniform",
+   "module": "PhysProof.Targets.MassGapFromLattice",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "genuine"
+   }
+  },
+  {
+   "name": "PhysProof.lattice_massGap_uniform",
+   "module": "PhysProof.Targets.MassGapFromLattice",
+   "tier": "REPACK",
+   "detail": "leaves=[h\u0394\u2080, hbound] ctors=[Exists.intro, And.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "genuine"
+   }
+  },
+  {
+   "name": "PhysProof.yang_mills_existence_and_mass_gap",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "tier": "REPACK",
+   "detail": "leaves=[hcs, hnt, h\u0394, hgap, hcl] ctors=[Exists.intro, And.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.Metatheory.GlobalWorkspace.a1_report_medium_is_thought_medium",
+   "module": "PhysProof.Foundations.Metatheory.GlobalWorkspace",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.Metatheory.GlobalWorkspace.a1_report_medium_is_thought_medium",
+   "module": "PhysProof.Foundations.Metatheory.GlobalWorkspace",
+   "tier": "IDENTITY",
+   "detail": "leaves=[h] ctors=[] closed=0 concl-match=default-defeq concl-head=Exists",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.hydrogen_hamiltonian_selfadjoint",
+   "module": "PhysProof.Physics.Quantum.SchrodingerEquation",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.hydrogen_hamiltonian_selfadjoint",
+   "module": "PhysProof.Physics.Quantum.SchrodingerEquation",
+   "tier": "REPACK",
+   "detail": "leaves=[hcs, hT] ctors=[Exists.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.nonempty_operator",
+   "module": "PhysProof.Targets.RiemannHypothesis",
+   "tier": "DESTRUCT",
+   "detail": "leaves=[derivedData, derivedData, derivedData, hcs, derivedData] ctors=[Exists.intro, Nonempty.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.GaussianCharFunctionHolds.placeholder",
+   "module": "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.ProofEconomy.ProvableWithin.provable",
+   "module": "PhysProof.Foundations.ProofEconomy.Frontier",
+   "tier": "DESTRUCT",
+   "detail": "leaves=[derivedData, right._@.PhysProof.Foundations.ProofEconomy.Frontier.1560463510._hygCtx._hyg.46] ctors=[Exists.intro] closed=0 concl-head=PhysProof.ProofEconomy.Provable",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.spacelikeSeparated_symm",
+   "module": "PhysProof.Physics.QFT.Axioms.CausalStructure",
+   "tier": "PROJ",
+   "detail": "leaves=[h, h] ctors=[And.intro] closed=0 concl-head=PhysProof.SpacelikeSeparated",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.bmv_witness_requires_locc",
+   "module": "PhysProof.Validation.QuantumGravity.GravEntanglementTest",
+   "tier": "IDENTITY",
+   "detail": "leaves=[hInference] eta-suffix=2 concl-match=eta concl-head=other",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.ConstructorTheory.spectralEnergies_no_gap",
+   "module": "PhysProof.Foundations.ConstructorTheory.MassGapAsImpossibility",
+   "tier": "STMT-DEFEQ",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.ConstructorTheory.spectralEnergies_no_gap",
+   "module": "PhysProof.Foundations.ConstructorTheory.MassGapAsImpossibility",
+   "tier": "IDENTITY",
+   "detail": "leaves=[a._@._internal._hyg.0] ctors=[] closed=0 concl-match=default-defeq concl-head=Not",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.OSReconstructionWithMassGapProperty.gap_pos",
+   "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "tier": "STMT-IDENTITY",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.OSReconstructionWithMassGapProperty.gap_pos",
+   "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "tier": "IDENTITY",
+   "detail": "leaves=[h\u0394] ctors=[] closed=0 concl-match=syntactic concl-head=LT.lt",
+   "check": "CF",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.Wheeler.simulation_exists_injective_encoding",
+   "module": "PhysProof.Wheeler.Simulation",
+   "tier": "STMT-DESTRUCT",
+   "check": "STMT",
+   "ledger": null
+  },
+  {
+   "name": "PhysProof.selfDual_is_yangMills",
+   "module": "PhysProof.Geometry.FiberBundle.Curvature",
+   "tier": "STMT-DEFEQ-UNUSED",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "genuine"
+   }
+  },
+  {
+   "name": "PhysProof.neural_extends_bf_gap_detection",
+   "module": "PhysProof.Targets.NeuralVerification",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.neural_extends_bf_gap_detection",
+   "module": "PhysProof.Targets.NeuralVerification",
+   "tier": "REPACK",
+   "detail": "leaves=[h_approx] ctors=[Exists.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.cpt_theorem",
+   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+   "tier": "STMT-REPACK",
+   "check": "STMT",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.cpt_theorem",
+   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+   "tier": "REPACK",
+   "detail": "leaves=[h_vac, h_dom, h_intertwine] ctors=[Exists.intro, And.intro] closed=0 concl-head=Exists",
+   "check": "CF",
+   "ledger": {
+    "status": "done",
+    "proof_kind": "specified"
+   }
+  },
+  {
+   "name": "PhysProof.confinement_implies_stable_hadrons",
+   "module": "PhysProof.Targets.SpectralGapHierarchy",
+   "tier": "PROJ",
+   "detail": "leaves=[hgap] ctors=[] closed=0 concl-head=LT.lt",
+   "check": "CF",
+   "ledger": null
+  }
+ ],
+ "unknown": [
+  {
+   "check": "FUEL",
+   "name": "PhysProof.dispatchBlock_matching_decBranch",
+   "module": "PhysProof.Foundations.ItFromBit.TuringComplete"
+  },
+  {
+   "check": "STMT_UNKNOWN",
+   "name": "PhysProof.SpecialUnitaryGroup.SU2.exists_unit_axis_angle_of_norm_eq_one",
+   "module": "PhysProof.Algebra.LieGroup.SU2Sphere"
+  },
+  {
+   "check": "STMT_UNKNOWN",
+   "name": "PhysProof.WilsonFullPlaquetteSign.fullPlaquetteReading_pos",
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign"
+  },
+  {
+   "check": "FUEL",
+   "name": "PhysProof.Complexity.Quantum.toffoli_paintThree_basis",
+   "module": "PhysProof.Foundations.Complexity.QMAToffoli"
+  },
+  {
+   "check": "STMT_UNKNOWN",
+   "name": "PhysProof.pvmRepresentsC_congr_pvm",
+   "module": "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit"
+  },
+  {
+   "check": "FUEL",
+   "name": "PhysProof.SpecialUnitaryExteriorSquareSurjective.pencil_det",
+   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSurjective"
+  },
+  {
+   "check": "STMT_UNKNOWN",
+   "name": "PhysProof.GridQuantumState.UniqueGround.conjugate",
+   "module": "PhysProof.Physics.Quantum.GridUnitaryGround"
+  },
+  {
+   "check": "STMT_UNKNOWN",
+   "name": "PhysProof.WilsonFullPlaquetteSign.fullPlaquetteReading_neg",
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonFullPlaquetteSign"
+  },
+  {
+   "check": "FUEL",
+   "name": "PhysProof.SpecialUnitaryExteriorSquareAction.compound_mul",
+   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareAction"
+  },
+  {
+   "check": "FUEL",
+   "name": "PhysProof.SpecialUnitaryExteriorSquareAction.compound_pairing",
+   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareAction"
+  },
+  {
+   "check": "FUEL",
+   "name": "PhysProof.SpecialUnitaryExteriorSquareSurjective.polynomialRotation_halfAngle",
+   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSurjective"
+  },
+  {
+   "check": "STMT_UNKNOWN",
+   "name": "PhysProof.GridQuantumState.FullSystemGap.conjugate",
+   "module": "PhysProof.Physics.Quantum.GridUnitaryGround"
+  },
+  {
+   "check": "FUEL",
+   "name": "PhysProof.WilsonLatticeSeparation.cyclicDist_triangle",
+   "module": "PhysProof.Physics.QFT.Constructive.WilsonLatticeSeparation"
+  },
+  {
+   "check": "FUEL",
+   "name": "PhysProof.SpecialOrthogonalGroup.surj_of_trace_pos",
+   "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup"
+  }
+ ],
+ "placeholder_trivial": {
+  "attached": [
+   {
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "line": 405,
+    "decl_line": 415,
+    "kind": "theorem",
+    "name": "CurvatureForm.is_horizontal",
+    "ledger": {
+     "status": "done",
+     "proof_kind": "genuine"
+    },
+    "also_flagged_by_scan": false
+   },
+   {
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "line": 586,
+    "decl_line": 601,
+    "kind": "theorem",
+    "name": "bianchi_identity_bundle",
+    "ledger": {
+     "status": "done",
+     "proof_kind": "genuine"
+    },
+    "also_flagged_by_scan": false
+   },
+   {
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "line": 753,
+    "decl_line": 768,
+    "kind": "theorem",
+    "name": "selfDual_is_yangMills",
+    "ledger": {
+     "status": "done",
+     "proof_kind": "genuine"
+    },
+    "also_flagged_by_scan": true
+   },
+   {
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "line": 762,
+    "decl_line": 768,
+    "kind": "theorem",
+    "name": "selfDual_is_yangMills",
+    "ledger": {
+     "status": "done",
+     "proof_kind": "genuine"
+    },
+    "also_flagged_by_scan": true
+   },
+   {
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "line": 785,
+    "decl_line": 799,
+    "kind": "theorem",
+    "name": "antiSelfDual_is_yangMills",
+    "ledger": null,
+    "also_flagged_by_scan": false
+   },
+   {
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "line": 795,
+    "decl_line": 799,
+    "kind": "theorem",
+    "name": "antiSelfDual_is_yangMills",
+    "ledger": null,
+    "also_flagged_by_scan": false
+   },
+   {
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "line": 817,
+    "decl_line": 829,
+    "kind": "theorem",
+    "name": "yangMillsAction_nonneg",
+    "ledger": null,
+    "also_flagged_by_scan": false
+   },
+   {
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "line": 825,
+    "decl_line": 829,
+    "kind": "theorem",
+    "name": "yangMillsAction_nonneg",
+    "ledger": null,
+    "also_flagged_by_scan": false
+   },
+   {
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "line": 893,
+    "decl_line": 921,
+    "kind": "theorem",
+    "name": "yangMills_topological_bound",
+    "ledger": {
+     "status": "done",
+     "proof_kind": "genuine"
+    },
+    "also_flagged_by_scan": false
+   },
+   {
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "line": 914,
+    "decl_line": 921,
+    "kind": "theorem",
+    "name": "yangMills_topological_bound",
+    "ledger": {
+     "status": "done",
+     "proof_kind": "genuine"
+    },
+    "also_flagged_by_scan": false
+   }
+  ],
+  "unattached": [
+   {
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "line": 74
+   },
+   {
+    "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+    "line": 76
+   }
+  ]
+ },
+ "done_genuine_flagged": [
+  "PhysProof.freeScalarField_massGap",
+  "PhysProof.lattice_massGap_uniform",
+  "PhysProof.selfDual_is_yangMills"
+ ],
+ "done_genuine_placeholder_tagged": [
+  "PhysProof/Geometry/FiberBundle/Curvature.lean:CurvatureForm.is_horizontal",
+  "PhysProof/Geometry/FiberBundle/Curvature.lean:bianchi_identity_bundle",
+  "PhysProof/Geometry/FiberBundle/Curvature.lean:selfDual_is_yangMills",
+  "PhysProof/Geometry/FiberBundle/Curvature.lean:yangMills_topological_bound"
+ ],
+ "receipt": {
+  "exit_code": 0,
+  "seconds": 175.6
+ }
+}

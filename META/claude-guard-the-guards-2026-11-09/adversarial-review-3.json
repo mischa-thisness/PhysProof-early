@@ -1,0 +1,227 @@
+{
+ "note": "Third adversarial review (2026-11-09) of commit 22702f92e: three lenses, each finding checked by two skeptics told to refute it. Condensed.",
+ "findings": [
+  {
+   "id": "RF-1",
+   "title": "A module can carry two axiom-table records: the census reads the first, Lean reads the last, so one safe `#eval` in any PhysProof file blinds the #15226 check while importing guards are fooled",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "scripts/axiom-closure-census.py:182-195 (isAxiomTable + `d.entries.find?` takes the FIRST matching record; tablesMissing only tests for absence) @22702f92e",
+   "scenario": "rc2 setImportedEntries (Lean/Environment.lean ~2273) `set!`s importedEntries[modIdx] for EVERY record whose name matches, so the LAST record wins. computeExtEntries writes one record per object in persistentEnvExtensionsRef, which is `public` and can be modified from plain IO. Probe p7 is the verbatim TableDrop.lean plus `import Lean` and one trailing `#eval show IO Unit from do` that prepends `{ real with exportEntriesFn := fun env s => .uniform ((real.exportEntriesFn env s).private.extract 0 1) }` to the registry. It uses only safe code: no unsafe, no initialize, no helper module, and it adds no constants (SCANNED 842, as in the baseline). TableDrop.olean then holds record 1 (1 entry, V12.mk) and record 2 (the real 818-entry table). The census reads the one-entry record and finds no entry for the dropped names. Its replica walks their bodies, so it compares the walk with itself. Result: 0 TABLE_MISMATCH, TABLE_CHECK `842 2 842 \u2026 0 0 0 0`, table_check_reasons [], module_totals_violations [], modules_without_axiom_table 0. Lean's real collectAxioms (truth.lean, extensions loaded) and an importing build-time guard (p7/src/PhysProof/Guard.lean, run_cmd collectAxioms) still read the real table: `guard sees axioms of s11: []`, s12: [Opq]. compare.py diffs census vs Lean on exactly the 9 #15226 drops; the unmodified baseline p0 refuses with those 9 mismatches. Variant p4 has the opposite order: a forged record LAST with every axiom list emptied, pushed by `#eval Tools.Helpers.push`. The importing guard passes `uses : 1 = 2 := bad.elim` with [] while the census is accepted and reports uses \u2192 [bad]. The census rows themselves stay correct. What fails is the documented guarantee that a guard which may have passed wrongly makes the census not current, and the claim that the copy gives Lean's answer. Source scanners do not flag `#eval`: PhysProof has 58 `#eval` lines and lei-audit credits them.",
+   "suggested_fix": "In the QUERY, match the record name structurally and count the matches per module. Refuse (a new TABLE_CHECK field) when any module carries more than one record. Read the LAST record so the census mirrors setImportedEntries. Stronger: for every non-upstream, non-`module` file, require the table's entry names to equal that module's constNames exactly. Honest non-module oleans satisfy this (818+24=842 here), and it also refuses dummy, partial or foreign-name tables.",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "RF-2",
+   "title": "Any `unsafe def` that uses unsafeCast makes the census refuse with a false #15226 alarm: the replica and Lean report lcProof, but the walk never seeds upstream unsafe axioms",
+   "severity": "false-report",
+   "status": "CONFIRMED",
+   "file_line": "scripts/axiom-closure-census.py:277-288 (an upstream unsafe axiom is neither foreign nor a seed, then `continue`) vs :235 (`extra` keeps lcProof) @22702f92e",
+   "scenario": "Probe p5 is one PhysProof module containing `unsafe def castNat (n : Nat) : Int := unsafeCast n`. unsafeCast's body uses the unsafe Init.Prelude axiom lcProof. Lean's collectAxioms and the census replica both give [lcProof] (no DIFF against truth). In the walk, lcProof is an upstream unsafe axiom, so it is neither a seed nor a node, and walked[castNat] = []. The query prints `TABLE_MISMATCH PhysProof.U.castNat <empty> lcProof`, and table_check_reasons returns \"Lean's axiom tables disagree with a kernel walk for 1 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226)\". The census is then non-current, and every consumer shows unknown counts. partial def (`_unsafe_rec`), ptrAddrUnsafe and implemented_by wrappers stay pure. p2 shows the same for the tamper helpers. Latent: git grep finds no unsafe def in PhysProof at 22702f92e, but the first metaprogramming helper using unsafeCast (PhysProof/Util is the natural home) turns the census off permanently with a false diagnosis.",
+   "suggested_fix": "Exclude unsafe axioms (ConstantInfo.isUnsafe) from both sides of the comparison. Only unsafe declarations can reach them, and the kernel never accepts a safe declaration that does. Alternatively, skip unsafe scanned declarations in the comparison. Seeding lcProof alone is not enough, because the path runs through upstream unsafeCast, which is not a graph node.",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "RF-3",
+   "title": "A PhysProof declaration that re-declares an earlier upstream theorem (allowed by subsumesInfo) is attributed upstream and never scanned, even when the kernel holds the project body",
+   "severity": "false-report",
+   "status": "CONFIRMED",
+   "file_line": "scripts/axiom-closure-census.py:173 (declMod = first declaring module) and :229 (`unless modName.getRoot == `PhysProof do return`) @22702f92e",
+   "scenario": "rc2 finalizeImport accepts a theorem declared by two modules with the same name, type and `all` (subsumesInfo thm/thm). It keeps the LAST cinfo in the kernel map and the FIRST module in const2ModIdx. Probe p1: PhysProof.Dup does not import Std. It declares `axiom PhysProof.Dup.cheat : False` and `theorem Std.Tactic.BVDecide.Reflect.BitVec.not_congr \u2026 := PhysProof.Dup.cheat.elim`, the same statement as Std's. The root imports Std.Tactic.BVDecide.Reflect first. The kernel map holds the project body (kval.lean: its value uses PhysProof.Dup.cheat), and declMod names Std, so the census never scans it. The census reports SCANNED 2, carriers[cheat] = [cheat], module_totals Dup = 1 although the module declares 2, and reasons []. Lean's collectAxioms on not_congr also says [], because it reads Std's table. The walk keeps it as a node (declaredOutside) with walked = [cheat], but never compares it. On the live tree (dupscan.lean, main oleans), 12 PhysProof-declared constants are hidden this way, all realized `eq_1`/`congr_simp` lemmas (e.g. Matrix.diag.eq_1, Complex.slitPlane.eq_1 from JosephsonTwoMode). No false statement is certified, because the statement is proved upstream. What is false is the coverage claim (\"every constant declared by a module rooted at PhysProof\"), along with the per-module counts and the axiom carriers.",
+   "suggested_fix": "Scope the scan by 'declared by ANY PhysProof module's constNames', not by the first declaring module. The replica, which uses getModuleIdxFor? like Lean, and the walk, which reads the kernel body, then disagree on p1 and the census refuses. The 12 live realized lemmas agree (standard axioms only). Or report such names in a separate count.",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "AW-1",
+   "title": "A project copy of an upstream-rooted module's axiom switches off the foreign-axiom check, and a #15226 drop inside that module then passes the census clean",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "scripts/axiom-closure-census.py:168-176 (declaredOutside), :277 (`upstream.contains root && !declaredOutside.contains n`) @22702f92e; docs/RIGOR-DETECTORS.md:784 ('each of which refuses the census')",
+   "scenario": "`Mathlib.Evil` is under an upstream root, imports only Init, and has no sorry. It declares `axiom Opq : False` plus V0..V23 with `x : Opq = Opq` (the TableDrop pattern). `PhysProof.Dup` does not import Mathlib.Evil and declares `axiom Mathlib.Evil.Opq : False` with the same name and type. Lean's subsumesInfo accepts duplicate axioms whose type is a proposition. `PhysProof.Use` imports Mathlib.Evil and states `theorem u_k (v : Mathlib.Evil.V_k) : v = v := rfl` for the dropped k (5, 6, 10, 15, 20 in this build). Because Opq is also in a non-upstream module's constNames, v3 makes it a walk node and skips the foreign check. V_k, V_k.mk and s_k stay unwalked upstream nodes, so the walk cannot reach Opq, and Mathlib.Evil's table dropped it. With Dup imported first, the output is SCANNED 6, PURE 5, TABLE_CHECK `6 2 6` with every list empty and every count 0. parse_query_output, table_check_reasons and module_totals_violations all return []. With Use imported first it is the same, and the project's `axiom Mathlib.Evil.Opq` is not scanned at all (SCANNED 5, impure {}), so the census holds no trace of it. Truth: a table-free DFS gives [Mathlib.Evil.Opq] for every u_k, and `#print axioms PhysProof.u5` in an importer says it depends on no axioms. Control without PhysProof.Dup: foreign_axioms [Mathlib.Evil.Opq], refused. v2 refused the Use-first order (foreign) and accepted Dup-first; v3 accepts both. The breach check never fires, because nothing crosses the boundary by import: the axiom is redeclared instead. The threat model is the same as the first review's F1.",
+   "suggested_fix": "Run the foreign-axiom and upstream-sorry checks over each upstream-rooted module's own moduleData.constants, which is what that module declares, not over the env's merged first-wins view. Do this regardless of declaredOutside. Alternatively, refuse when any axiom is declared both by an upstream-rooted module and by a module outside the roots.",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "AW-2",
+   "title": "A project theorem proved by `sorry` under a real Mathlib name is neither scanned nor sorry-checked (regression from v2)",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "scripts/axiom-closure-census.py:168-176 (first-wins declMod), :224-229 (scan scope), :277 (declaredOutside exempts from the upSorry scan) @22702f92e",
+   "scenario": "`PhysProof.ReviewV3.SorryDup` does not import Mathlib.Order.Basic. It declares `universe u_2  theorem LT.lt.gt {\u03b1 : Type u_2} [LT \u03b1] {a b : \u03b1} : a < b \u2192 b > a := sorry`, Mathlib's own name and statement, as a back-ported lemma might. `PhysProof.ReviewV3.UsesOrder` imports Mathlib.Order.Basic, and the root imports both. Lean accepts the duplicate (thm/thm with the same `all`) and the env keeps the last copy: the project's sorry proof (table-free DFS: LT.lt.gt -> [sorryAx]). declMod names Mathlib.Order.Basic, so the constant is not scanned. Because a PhysProof module also declares it, v3 makes it a walk node and skips the upstream-sorry scan, but never compares it. v3 output: SCANNED 2 (LT.lt.gt absent from every row), TABLE_CHECK `3 1 2` clean, table_check_reasons [], so the census is accepted. v2 on the same build refused it with upstream_sorry [LT.lt.gt]. `#print axioms LT.lt.gt` in an importer says it depends on no axioms; in its own module it says [sorryAx]. No fake upstream module is needed. On the live build, 11 such upstream-first duplicates already exist (generated eq_1/congr_simp), all sorry-free. If a scanned project user imports Mathlib's copy and uses it, the census refuses, but it blames a #15226 table drop although no table dropped anything.",
+   "suggested_fix": "Scope the scan by 'some PhysProof module's constNames holds it', not by first-wins attribution, and read that module's own copy from moduleData[i].constants. Alternatively, refuse when a PhysProof module declares a constant attributed elsewhere, except realized equation and congr lemmas (12 on the live tree). Keep the upstream sorry and foreign scans for constants that are also declared outside the roots.",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "AW-3",
+   "title": "A module-system project file whose declarations are all private makes the census refuse as 'no axiom table'",
+   "severity": "false-report",
+   "status": "CONFIRMED",
+   "file_line": "scripts/axiom-closure-census.py:186-193 (tablesMissing), :780-783 (refusal text) @22702f92e",
+   "scenario": "A `module` file under PhysProof whose declarations are all private (no `public`), e.g. `theorem PhysProof.privOnly_helper : 2 + 2 = 4 := rfl` and `def PhysProof.privOnly_def : Nat := 4`. Lean computes exportedAxiomsExt entries only for exported names, and computeExtEntries' filterNonEmpty drops the empty table, so the module has no table entry. The query counts it: TABLE_CHECK `... 0 0 0 1`. table_check_reasons then returns '1 non-upstream module(s) carry no axiom table, so the cross-check would compare the walk with itself', and the census is not current. A sibling module-system file with one public theorem passes, although its private constants are just as table-less, and Lean's own collectAxioms walks private bodies directly in both cases. A non-module file with only private declarations does get a table and passes. The defect is latent: no PhysProof file uses the module system on the live build (0 `.olean.private`). Mathlib already does, though, so the first all-private module file added to PhysProof will turn every census consumer to 'unknown', with a wrong reason.",
+   "suggested_fix": "Count a module as missing its table only when it has exported constants (or the table entry is absent while some constant in its exported part exists). Alternatively, check that the ext entry name is found in at least one module that is known to carry it, which keeps the 'tables unreadable' protection without penalising all-private modules.",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "CC-1",
+   "title": "The coverage receipt's worker count comes from the wrapper's input, not from the adapter, so nothing shows which replay loop ran",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "scripts/envcheck.sh:586,599 (receipt 'workers' = argv ENVCHECK_WORKERS, saved before the adapter's replay runs); scripts/compiled-honesty-check.py:331,339 (effective_workers read back from that field); scripts/EnvcheckCoverage.lean:76-86 (the adapter picks its loop from PHYSPROOF_ENVCHECK_WORKERS, default \"1\") @22702f92e",
+   "scenario": "`effective_workers` is the wrapper's own copy of `$ENVCHECK_WORKERS`. The wrapper writes it into `.lake/envcheck-coverage.json` before the adapter starts its replay. It catches the original C1 mistake (the wrong variable at the shell layer), but nothing checks the next step: which loop the adapter actually chose.\n\nM6 (tree-M6): envcheck.sh's `helper_env` no longer passes `PHYSPROOF_ENVCHECK_WORKERS`, so the adapter falls back to its default of 1, and the strided loop is changed to swallow kernel errors (`try replayFromImports ... catch _ => pure ()`). compiled-honesty-check.py still passes all four trust controls. The receipts report effective_workers 1 and 2. `replay_rejects_bypass` at w=2 exits 1 with the kernel message, which shows the one-worker loop ran: control mutant M7 (the swallow alone) makes the strided loop accept the bypass at w=2 with exit 0.\n\nM5 (tree-M5): the M7 swallow plus loop choice keyed to input size (`if numWorkers == 1 || arr.size \u2264 8 then`). All four trust controls pass, with effective workers 1 and 2. The fixture has 3 modules, so the w=2 runs take the one-worker loop. On a production-shaped package (m5-prod: the bypass fixture plus 7 trivial modules, 10 modules in all), the default `ENVCHECK_WORKERS=2` then reports 'Environment replay: CLEAN', exit 0, with receipt workers 2 and completed true, even though a debug.skipKernelTC theorem is present. w=1 rejects it.\n\nThis makes the following claims unproven by the instrument: \"so both adapter loops are exercised\" (tests/compiled-honesty/README.md:31), \"with effective workers 1 and 2\" (META README:129,137), and the RIGOR/docstring claim that the receipt count closes C1.",
+   "suggested_fix": "Make the adapter attest its loop. It should print one row with the parsed numWorkers and the branch it took, and tag each ack with its worker index. The wrapper should require that row to equal the requested count, store it in the receipt as the effective count, and refuse when the acks do not come from exactly numWorkers distinct workers. Read that adapter-reported value in replay_runs instead of the wrapper's echo. Also run the controls on a fixture larger than any plausible size threshold, or forbid loop selection by anything other than the count.",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "CC-2",
+   "title": "In the 2-worker bypass control, only worker 1 ever replays the ill-typed module",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "scripts/compiled-honesty-check.py:372-386 (replay_rejects_bypass: single fixed fixture shape); tests/compiled-honesty/KernelBypass.lean (the only ill-typed module, which sorts to index 1 of 3) @22702f92e",
+   "scenario": "The bypass package always holds three modules: PhysProof, PhysProof.CompiledHonesty and PhysProof.Util.AssertPureKernel. The ill-typed one, PhysProof.CompiledHonesty, sits at sorted index 1. With any worker count of 2 or more it lands on worker 1, as that worker's only module. Whether worker 0, or any later iteration of a worker, propagates a kernel failure is never tested.\n\nM8 (tree-M8): only worker 0 swallows kernel errors (`if w == 0 then (try replayFromImports ... catch _ => pure ()) else replayFromImports ...`). All four trust controls pass, with effective workers 1 and 2.\n\nAdding one module that sorts before the bypass (m8-prod: PhysProof.A, 4 modules) moves the bypass to index 2, which is worker 0 at two workers. `ENVCHECK_WORKERS=2 envcheck.sh --force` then reports CLEAN, exit 0, receipt completed true. The production tree has about 1,061 modules and runs at 2 workers by default on Linux, so roughly half of them would go through the untested worker.",
+   "suggested_fix": "Run the bypass control at several positions, so that at each tested worker count every worker residue (index mod n), and not only a worker's first iteration, replays an ill-typed module in at least one run. For example, use one package per placement, padded with clean modules that sort before and after the bypass. Alternatively, have the adapter report per-module results with worker indices, and require the failing module's worker to vary across runs.",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  }
+ ],
+ "cosmetic": [
+  {
+   "id": "AW-4",
+   "title": "Docstring still says every PhysProof-declared constant is scanned; 12 live ones are not",
+   "file_line": "scripts/axiom-closure-census.py:17-21 (module docstring) @22702f92e",
+   "suggested_fix": "State the first-wins rule in the docstring and in RIGOR-DETECTORS, or adopt the AW-2 fix so the statement becomes true."
+  },
+  {
+   "id": "CC-3",
+   "title": "A blank line added in this commit splits the RIGOR-DETECTORS controls table; the table_drop_accounted row renders as a paragraph",
+   "file_line": "docs/RIGOR-DETECTORS.md:833-834 @22702f92e",
+   "suggested_fix": "Delete the blank line at docs/RIGOR-DETECTORS.md:833."
+  },
+  {
+   "id": "CC-4",
+   "title": "RIGOR timing claim mislabels the 23 s figure as 'without the check'; it was the v1 query, which included the check",
+   "file_line": "docs/RIGOR-DETECTORS.md:767-768 @22702f92e",
+   "suggested_fix": "Change the sentence to \"about 88 s, against 23 s for the first version of the check (v1) and about 20 s for the census before the check\", or re-measure the no-check baseline at the same commit."
+  },
+  {
+   "id": "CC-5",
+   "title": "README says the test suite has 89 lines; the recorded evidence has 88",
+   "file_line": "META/claude-guard-the-guards-2026-11-09/README.md:46 @22702f92e",
+   "suggested_fix": "Change the README to 88 lines, or note that the 89th, rigor-selftest, now runs inside honesty-self-test."
+  },
+  {
+   "id": "CC-6",
+   "title": "The committed mutant-matrix script does not produce the committed file it is cited for",
+   "file_line": "META/claude-guard-the-guards-2026-11-09/replay-ack-mutants.py (last line) and README.md:136 @22702f92e",
+   "suggested_fix": "Write to replay-ack-mutants-v3.json. Assert that each mutation string occurs exactly once, as mutate_skip_last does, and record a hash of each mutated source in every row."
+  }
+ ],
+ "attacks_that_failed": {
+  "replica-fidelity": [
+   "Baseline fidelity: on p0 (verbatim TableDrop + TableDropUse) the census replica equals Lean's own collectAxioms (extensions loaded) on all 842 declarations, including the 9 #15226 drops, and the walk flags all 9.",
+   "Live tree (main oleans, run-main.sh): the census replica equals Lean's collectAxioms on all 69,731 scanned declarations, with 0 TABLE_MISMATCH and reasons []. The docs' 'same answer for all 69,731' claim reproduces independently.",
+   "Name match by toString (tostr.lean): Name.toString escapes every non-identifier component (a string component '0' prints as \u00ab0\u00bb, atomic or split names print with \u00ab\u2026\u00bb), so only the real structured name prints the target string. A properly registered extension cannot collide with it by name.",
+   "Replacing the single real record (in place) with a wiped table: census and Lean read the same record, and the table-free walk refuses each scanned name the table under-reports.",
+   "A single unsorted or dummy record: census and Lean both miss in binSearch and both walk bodies, so importing guards become correct; nothing is hidden. Only TWO records split the views (RF-1).",
+   "Name.quickLt: the binSearch comparator equals the export qsort comparator; quickCmp is .eq only for equal names.",
+   "env.find? on privateEnv vs env.checked.get.find?: identical after import (map2 and asyncConsts empty, find? never realizes); confirmed by the 842/842 and 69,731/69,731 equalities.",
+   "extFind? uses env.getModuleIdxFor? exactly as ExportedAxiomsState.find? does (IR extraConstNames included), so the per-constant table choice matches Lean. Forged entries reached through an IR-name module are caught by the table-free walk for scanned names.",
+   ".private import level and module parts: PhysProof has no `module` files, so only the exported part exists, isModule=false and setExporting is a no-op. A per-level split of exportEntriesFn could matter only for module-system importers; not built.",
+   "PhysProof-vs-PhysProof duplicate theorems with different axiom sets: the replica (first module's table) and the walk (last body) disagree and the census refuses in both import orders.",
+   "Upstream-rooted fake module (Mathlib.Evil) with a forged table but no outside imports: its constants can carry no non-standard content without tripping the foreign or upstream-sorry checks; a forged entry for a project name is caught by the walk."
+  ],
+  "attribution-and-walk": [
+   "Silent scope change on the live tree: v2 attribution (getModuleIdxFor?) and v3 declMod scan the identical 69,731 names, with 0 attribution differences over 876,700 constants (live-scope.txt). The extra 11 walk nodes (73,444 vs 73,433) are exactly the upstream-first duplicates that PhysProof also declares.",
+   "Constants in env but in no constNames: impossible. finalizeImport keys env constants by each module's constNames, so unattributed_constants is 0 by construction. It is a dead check, but it produces no wrong result.",
+   "Non-module file with only private declarations: Lean writes a table and the census passes (pB/out-nonmodule.txt).",
+   "thm/thm duplicates whose copies differ (project-first vs upstream, or two project modules): the table reads the first copy and the walk the env's last copy, so they mismatch and the census refuses. This fails closed, although the diagnosis names #15226 (pC/out-v3-with-user.txt).",
+   "thm/axiom duplicate (a project axiom copying a Mathlib theorem): the env always keeps the theorem, users' tables list the axiom, and the walk has no seed, so a surplus mismatch makes the census refuse.",
+   "Defs and inductives cannot be duplicated across modules (throwAlreadyImported), so the duplicate route is limited to theorems and proposition-typed axioms.",
+   "Forged or second entries named like exportedAxiomsExt (fake tables): they can change only censusCollect's answers, which the independent walk checks; a missing real table is counted.",
+   "IR-name attribution (WS-1) under v3: declMod reads constNames only. extFind? may still name the IR module, but it finds no entry there and walks the body, so table and walk agree (reasoned; consistent with the v3 evidence refusing the WS-1 probes).",
+   "Breach check via imports: complete for import paths. The only bypass found is redeclaration (AW-1), not import.",
+   "Upstream root list via getRoot: on the live build no non-upstream package ships a module under an upstream root (quantumInfo has ClassicalInfo and QuantumInfo only), and no project-controlled module carries an upstream root."
+  ],
+  "controls-and-claims": [
+   "Stale receipt: replay_runs unlinks .lake/envcheck-coverage.json before each run. Any envcheck.sh exit before the Python wrapper (cache hit, which --force prevents; lock-wait adoption; legacy checker; install failure) leaves no receipt, so effective_workers is None and ran_as_requested fails closed.",
+   "Forged or foreign receipt from a timed-out earlier run: GNU timeout's own process group survives killpg, but it inherits the flock fd. The next run waits or is killed at 300 s, or adopts the orphan's verdict with that run's workers value, which then mismatches the requested count. Fails closed (reasoned, not run).",
+   "ACK_MUTATIONS against the current adapter: each string matches exactly once. `idx + 1 < arr.size` drops exactly index size-1 for every stride. Both mutations also apply to the pre-2026-11-09 adapter, so M3 is a real test. Baseline run: replay_ack_detects_skip is refused at w=1 and w=2 with the acknowledgement message.",
+   "Adapter that skips replay entirely but acks honestly: replay_clean alone cannot see it, but replay_rejects_bypass at both counts fails it. Escapes only when keyed to worker index or input size (CC-1, CC-2).",
+   "M7 (strided loop swallows kernel errors, no gating): replay_rejects_bypass fails at w=2 (exit 0). The v3 control does reach the strided loop in the real plumbing.",
+   "assess_ack_mutant passing on a refusal caused by something other than the skip: replay_clean, with the same Clean.lean and the unmutated adapter, would fail on any baseline acknowledgement mismatch, so the refusal is attributable to the mutant.",
+   "table_drop_accounted: the census check silenced, a walk equal to the table, union-printed impure rows, and missing constructor edges each fail through the planted ground truth: 'neither', 'both' or surplus (reasoned from assess_table_drop). A walk that over-reports on fixture names passes the control but would refuse every real census, which fails closed; the live tree shows 0 mismatches.",
+   "Claims verified true by re-running at 22702f92e (baseline run-baseline: passed, 42 s): exactly 3 planted drops (s11, s17, s22), no t/c sorry-carrier drop, plus 6 unplanted V/ctorIdx mismatches accepted as fixture-internal.",
+   "Claims verified true against the recorded evidence: the v1, v2 and v3 mutant matrices match the README and RIGOR text; adversarial-review-2.json has 5 findings, each reproduced by both skeptics, plus 2 cosmetic; 88 s matches review-probes-v3.json; Mathlib 9d581dff matches lake-manifest; rigor-selftest has 12 detectors; the parser now splits on \\n, allows one block and checks the printed mismatch count (code read)."
+  ]
+ }
+}

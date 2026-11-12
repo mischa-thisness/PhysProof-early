@@ -1,0 +1,72 @@
+{
+ "cf_strict_should_caught": [
+  "e10_rfl_cast",
+  "e2_beta",
+  "e8_helper",
+  "f02_eta_two",
+  "f05_prop_structure",
+  "f06_or_weaken",
+  "f09_swap_args",
+  "f10_alpha_exists",
+  "f12_pointwise",
+  "f14_fact_inst",
+  "f15_first",
+  "f16_simpa",
+  "f17_constructor_assumption",
+  "f19_subset_defeq",
+  "f20_comp_id_defeq"
+ ],
+ "cf_strict_control_flagged": [
+  "g09_modus_ponens"
+ ],
+ "cf_should_caught": [
+  "e10_rfl_cast",
+  "e2_beta",
+  "e6_obtain_repack",
+  "e8_helper",
+  "f01_proj_eta",
+  "f02_eta_two",
+  "f05_prop_structure",
+  "f06_or_weaken",
+  "f09_swap_args",
+  "f10_alpha_exists",
+  "f11_term_destructure",
+  "f12_pointwise",
+  "f13_nonempty_destructure",
+  "f14_fact_inst",
+  "f15_first",
+  "f16_simpa",
+  "f17_constructor_assumption",
+  "f19_subset_defeq",
+  "f20_comp_id_defeq"
+ ],
+ "cf_should_missed": [
+  "e1_bycontra_detour",
+  "e4_proj_of_ctor",
+  "e8_laundered",
+  "e9_exists_elim",
+  "f04_subtype_witness"
+ ],
+ "cf_control_flagged": [
+  "g05_proj_lemma",
+  "g09_modus_ponens"
+ ],
+ "exf_should_caught": [
+  "v10_hyp_pair_deep",
+  "v11_exfalso_linarith_style",
+  "v1_have_simp",
+  "v2_absurd_omega",
+  "v4_absurd_app",
+  "v5_contradiction_false",
+  "v6_helper",
+  "v7_not_true",
+  "v8_ne_self",
+  "v9_vacuous_member"
+ ],
+ "exf_should_missed": [
+  "v3_rcases_eq",
+  "v6_laundered"
+ ],
+ "exf_control_flagged": [],
+ "unknown": []
+}

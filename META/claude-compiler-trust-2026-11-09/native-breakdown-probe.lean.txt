@@ -1,0 +1,14 @@
+import PhysProof.Foundations.ItFromBit.GapCorrectness
+open Lean Elab Command in
+elab "#native_breakdown " id:ident : command => do
+  let env ← getEnv
+  let axs ← liftCoreM <| Lean.collectAxioms id.getId
+  let natives := axs.filter (fun a => a.components.any (· == `_native))
+  let mut by_mod : Std.HashMap Name Nat := {}
+  for a in natives do
+    let m := match env.getModuleIdxFor? a with
+      | some i => env.header.moduleNames[i.toNat]!
+      | none => `none
+    by_mod := by_mod.insert m (by_mod.getD m 0 + 1)
+  logInfo m!"{id.getId}: {natives.size} native; {by_mod.toList}; parents {natives.toList.map (fun a => (a.components.takeWhile (· != `_native)).getLast!)}"
+#native_breakdown PhysProof.gapDetectorBitmap_correct

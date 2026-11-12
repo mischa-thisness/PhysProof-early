@@ -138,6 +138,7 @@ REFERENCE: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean § weighted_
 
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
+import PhysProof.Util.AssertNativeCount
 
 open Lean Elab Command
 
@@ -182,8 +183,10 @@ private def generatedLeafNames : List Name :=
 /-- Is `n` a compiler-generated artefact rather than something a person wrote?
 
 Four families are excluded from the reported carrier set: Lean's own internal
-details (`_proof_1`, `.eq_1`, `.match_1`, …), the per-use axioms `native_decide`
-mints, the structure/inductive boilerplate listed in `generatedLeafNames`, and
+details (`_proof_1`, `.eq_1`, `.match_1`, …), the per-use axioms that native
+evaluation mints (`native_decide`, `decide +native` and `bv_decide` all name theirs
+`<decl>._native.<tactic>.ax…`, which `isInternalDetail` already covers), the
+structure/inductive boilerplate listed in `generatedLeafNames`, and
 field projections. All appear and disappear as a side effect of unrelated edits,
 so including them in a *pinned* list would make the pin rot for reasons that
 have nothing to do with the axiom it is guarding — and, per the note above,
@@ -220,7 +223,7 @@ the environment knows. -/
 private def isGeneratedName (env : Environment) (n : Name) : Bool :=
   let u := privateToUserName n
   u.isInternalDetail
-    || u.components.any (· == `native_decide)
+    || u.components.any (· == `_native)
     || (match u.components.reverse with
         | leaf :: _ => generatedLeafNames.contains leaf
         | [] => false)
@@ -282,7 +285,11 @@ private def carrierCensus : CommandElabM (Nat × Array (Name × Nat)) := do
     if isReportableCarrier env n then
       let axs ← collectAxioms n
       for a in axs do
-        if isProjectName a && !(a.components.any (· == `native_decide)) then
+        -- A generated native axiom is compiler trust, not declared debt. Until
+        -- 2026-11-09 this keyed on the `native_decide` component alone, which
+        -- missed `decide +native` and exempted any hand-written axiom whose
+        -- name carried it; the shared test checks name and type.
+        if isProjectName a && !PhysProof.NativeCount.isGeneratedNativeAxiom env a then
           counts := counts.insert a ((counts.getD a 0) + 1)
   let arr := counts.toList.toArray
   return (names.size, arr.qsort (fun a b => a.2 > b.2))

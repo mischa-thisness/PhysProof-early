@@ -1,0 +1,6 @@
+import PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks
+set_option maxRecDepth 100000
+open PhysProof in
+example : phase6_on_scanResult_check = true := by decide +kernel
+open PhysProof in
+example : phase6_output_check = true := by decide +kernel

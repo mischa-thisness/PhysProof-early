@@ -1,0 +1,142 @@
+{
+ "ch1": {
+  "mutation": null,
+  "passed": true,
+  "cases": {
+   "clean": true,
+   "sorry": true,
+   "custom_axiom": true,
+   "native": true,
+   "conditional": true,
+   "semantic_base": true,
+   "changed_type": true,
+   "changed_definition": true,
+   "missing_companion": true
+  },
+  "semantic_controls": {
+   "semantic_base": true,
+   "changed_type": true,
+   "changed_definition": true,
+   "missing_companion": true,
+   "pure_logic_boundary": true
+  },
+  "trust_controls": [
+   {
+    "case": "replay_rejects_bypass",
+    "passed": true,
+    "expected_replay": "reject",
+    "drops_caught": null,
+    "drop_reproduced": null,
+    "replay_exit": 1
+   },
+   {
+    "case": "replay_clean",
+    "passed": true,
+    "expected_replay": "clean",
+    "drops_caught": null,
+    "drop_reproduced": null,
+    "replay_exit": 0
+   },
+   {
+    "case": "table_drop_accounted",
+    "passed": true,
+    "expected_replay": null,
+    "drops_caught": 9,
+    "drop_reproduced": true
+   }
+  ]
+ },
+ "ch-mut1": {
+  "mutation": "census table cross-check disabled in a copy of the census script",
+  "passed": false,
+  "cases": {
+   "clean": true,
+   "sorry": true,
+   "custom_axiom": true,
+   "native": true,
+   "conditional": true,
+   "semantic_base": true,
+   "changed_type": true,
+   "changed_definition": true,
+   "missing_companion": true
+  },
+  "semantic_controls": {
+   "semantic_base": true,
+   "changed_type": true,
+   "changed_definition": true,
+   "missing_companion": true,
+   "pure_logic_boundary": true
+  },
+  "trust_controls": [
+   {
+    "case": "replay_rejects_bypass",
+    "passed": true,
+    "expected_replay": "reject",
+    "drops_caught": null,
+    "drop_reproduced": null,
+    "replay_exit": 1
+   },
+   {
+    "case": "replay_clean",
+    "passed": true,
+    "expected_replay": "clean",
+    "drops_caught": null,
+    "drop_reproduced": null,
+    "replay_exit": 0
+   },
+   {
+    "case": "table_drop_accounted",
+    "passed": false,
+    "expected_replay": null,
+    "drops_caught": 0,
+    "drop_reproduced": false
+   }
+  ]
+ },
+ "ch-mut2": {
+  "mutation": "planted debug.skipKernelTC declaration removed from KernelBypass.lean",
+  "passed": false,
+  "cases": {
+   "clean": true,
+   "sorry": true,
+   "custom_axiom": true,
+   "native": true,
+   "conditional": true,
+   "semantic_base": true,
+   "changed_type": true,
+   "changed_definition": true,
+   "missing_companion": true
+  },
+  "semantic_controls": {
+   "semantic_base": true,
+   "changed_type": true,
+   "changed_definition": true,
+   "missing_companion": true,
+   "pure_logic_boundary": true
+  },
+  "trust_controls": [
+   {
+    "case": "replay_rejects_bypass",
+    "passed": false,
+    "expected_replay": "reject",
+    "drops_caught": null,
+    "drop_reproduced": null
+   },
+   {
+    "case": "replay_clean",
+    "passed": true,
+    "expected_replay": "clean",
+    "drops_caught": null,
+    "drop_reproduced": null,
+    "replay_exit": 0
+   },
+   {
+    "case": "table_drop_accounted",
+    "passed": true,
+    "expected_replay": null,
+    "drops_caught": 9,
+    "drop_reproduced": true
+   }
+  ]
+ }
+}

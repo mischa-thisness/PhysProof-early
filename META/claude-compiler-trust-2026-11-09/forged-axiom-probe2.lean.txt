@@ -1,0 +1,9 @@
+import PhysProof.Util.AssertNativeCount
+open Lean Elab Command
+-- No `axiom` keyword in source: a metaprogram adds an axiom under a generated-looking name.
+run_cmd liftCoreM <| addDecl <| .axiomDecl {
+  name := `PhysProof.Evil.t._native.native_decide.ax_1_1, levelParams := [],
+  type := mkConst ``False, isUnsafe := false }
+theorem PhysProof.Evil.t : (1 : Nat) = 2 := (PhysProof.Evil.t._native.native_decide.ax_1_1).elim
+#print axioms PhysProof.Evil.t
+assert_native_axiom_count PhysProof.Evil.t = 1

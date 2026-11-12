@@ -743,3 +743,140 @@ branch and on its parked sibling (see `META/honesty-loose-ends-2026-10-26/`).
    - Should the four detectors gate on kernel results once those exist?
    - Should `lattice_massGap_uniform` move to `specified` now, by a ledger
      edit, before any detector change?
+
+---
+
+## 2026-11-09 addition — guarding the guards
+
+The kernel guards (`assert_pure_kernel` and the axiom census) carry the
+weight that the source scanners cannot. The 2026-11-01 study
+([proposal](../META/claude-project/honesty-validation-lean436-2026-11-01.md))
+found two ways for them to pass on something they should refuse. Both are
+now covered by checks that have been shown able to fail.
+
+**Lean's stored axiom tables can drop an axiom** (leanprover/lean4#15226,
+present since v4.30.0, still in v4.36.0-rc2). An importing module's
+`collectAxioms`, and so `#print axioms` and `assert_pure_kernel`, can omit a
+`sorry` or project axiom reached only through an imported structure's field
+type. `scripts/axiom-closure-census.py` now walks the kernel constants
+itself, with the edges of `CollectAxioms.collect`, and compares every
+scanned declaration's non-standard axioms with the table's answer
+(`table_check` in the census). A missing, partial or disagreeing check makes
+the census not current, so every consumer shows unknown counts instead of
+trusting a guard that may have passed wrongly. On 2026-11-09 the check found
+0 disagreements over 69,731 declarations. The query takes about 90 s, against
+23 s for the first version of the check; most of the difference is the
+upstream `sorryAx` scan described below. Only an importing module is exposed: a guard in the module
+that defines the structure is not fooled.
+
+No imported code runs in the census process. It imports with environment
+extensions unloaded and initializers disabled, reads the per-module axiom
+tables straight from the module data, and answers each declaration with a copy
+of Lean's own `CollectAxioms.collect` over those tables. On the live tree that
+copy gives the same answer as Lean's `collectAxioms` for all 69,731
+declarations. Each constant is attributed to the first module whose own
+constant list declares it, not by `getModuleIdxFor?`, which also answers for
+compiler-internal names (`_redArg`, `_boxed`) an earlier module registered.
+
+The walk leaves upstream libraries (`Init`, `Lean`, `Mathlib`, `Batteries`
+and the other roots listed in the query) out of its graph. That is sound only
+while nothing non-standard can sit inside them, so instead of walking them
+the query checks three things, each of which refuses the census: an upstream
+axiom other than the standard three and `sorryAx`; an upstream constant that
+uses `sorryAx` itself; and an upstream-rooted module that imports a module
+outside those roots, which is what a project file compiled under a name such
+as `Mathlib.Evil` would look like. A name whose printed form holds a tab,
+newline or carriage return (a `«…»` identifier can) is never printed, since
+it could split or forge a query row; it is counted, and any count refuses.
+These four came from an adversarial review of the first version (method
+`kernel-reverse-walk-v1`), which built a probe for each: a module named
+`Mathlib.Evil`, a `sorry` in a fake `Batteries` module, and a forged
+`TABLE_CHECK` row. Each probe gave a clean census under v1 and is refused
+under v2.
+
+A second review of v2, with three lenses and two skeptics per finding, built
+five more. Two of them are closed by the paragraph above. The first was an
+`initialize` block in a project module that rewrote, filtered or replaced the
+query's output, which loading extensions had required running. The second was a
+project declaration named like an `Init` compiler-internal name, which was
+attributed to `Init` and never scanned. Further hardening came from the same
+review: the parser splits on `\n` alone, refuses anything after the one census
+block, and checks a printed mismatch count. Names holding any character Python
+treats as a line break, or a comma, are counted instead of printed. The check
+also refuses a project module that carries no axiom table and a constant that
+no module declares. On those probes, v3 refuses every forgery and hiding
+attempt. The one probe it accepts is the `initialize` that forged a clean
+block: under v3 that code never runs, so the census reports the theorem's
+axiom.
+
+A third review (v3, same method) built eight more probes, and v4
+(`kernel-reverse-walk-v4`) handles each:
+- A build-time `#eval` can add a second axiom-table record to a module. Lean
+  reads the last record and the census read the first. The census now reads the
+  last, and refuses a module with more than one record or a table entry for a
+  name the module does not declare.
+- A project module can re-declare an upstream theorem (Lean accepts a
+  re-declaration it subsumes), with a `sorry` or a project axiom as its proof.
+  It was attributed upstream and never scanned. Its own body is now checked and
+  refused if it reaches a non-standard axiom.
+- A project copy of an upstream axiom switched off the foreign-axiom check. The
+  upstream checks now read each upstream module's own declarations.
+- Two false alarms are gone: unsafe axioms (`lcProof`) on the table side, and
+  modules whose declarations are all private.
+
+Out of scope: arbitrary code run at build time (an `#eval`, `run_cmd` or
+`initialize` doing IO) can rewrite any artifact the census reads, including
+other modules' compiled files. No reading of build outputs survives that; the
+answer there is review of metaprograms and replay of the kernel environment.
+
+**`debug.skipKernelTC` leaves no trace.** A declaration added under it never
+reaches the kernel, and `#print axioms` reports nothing. Only replay sees it.
+
+**Replay's own census could not fail.** `scripts/EnvcheckCoverage.lean`
+printed an acknowledgement for every module in its input list after the
+workers finished, so a loop that skipped modules still read as complete. It
+now acknowledges only modules whose `replayFromImports` returned, collected
+from each worker. With a planted skip-the-last-module mutant, the old adapter
+reported CLEAN and the new one fails with "acknowledgements did not match".
+
+**Controls.** `scripts/compiled-honesty-check.py` gained four trust
+controls. They run wherever that script runs: `make proof-evidence-prepare`
+(through `verify-checkout.py --proof-evidence`) and
+`scripts/test-honesty-detectors.py --compiled`. They need real Lean builds,
+so they are not part of `make test` or `make integrity`:
+
+| Control | Requires |
+|---|---|
+| `replay_rejects_bypass` | `tests/compiled-honesty/KernelBypass.lean` builds and its `assert_pure_kernel` passes (the known blind spot), and the real `envcheck.sh` rejects it with the kernel's own message, in two placements, so that at two workers each worker's loop is the one that meets it |
+| `replay_clean` | a clean package replays CLEAN |
+| `replay_ack_detects_skip` | the real adapter, mutated so each replay loop skips its last module, is refused on its acknowledgements at one and at two workers; an adapter that acknowledges its input list instead reads CLEAN and fails this |
+| `table_drop_accounted` | at least one planted drop is reproduced; every planted carrier in `TableDrop.lean` / `TableDropUse.lean` is either reported by the table or caught by the census; no mismatch shows the walk missing something the table has, or names anything outside the fixture; and the census refuses for the disagreement and for nothing else |
+
+Every replay control runs once with `ENVCHECK_WORKERS=1` and once with `2`.
+The adapter writes its own attestation beside the module list
+(`.lake/envcheck-adapter-loop.json`): the count it parsed, the loop it took, and
+which worker started each module. Each run must attest the count it was given
+and the loop that count selects.
+`ENVCHECK_WORKERS` is what `envcheck.sh` reads; it sets the adapter's own
+variable itself. Until the second review the controls passed the adapter's
+variable, which `envcheck.sh` overwrote, so every run used the Linux default of
+two workers and the one-worker loop was never tested.
+
+Each control was shown to fail on its own planted fault, with the others still
+passing: the census comparison silenced (`table_drop_accounted`), the bypass
+made well-typed so replay accepts it (`replay_rejects_bypass`), and the adapter
+reverted to its pre-2026-11-09 version (`replay_ack_detects_skip`). A fourth
+fault, a one-worker loop that swallows kernel errors and acknowledges its
+input list, fails both `replay_ack_detects_skip` and `replay_rejects_bypass`.
+On rc2 the fixture reproduces 3 planted drops (`s11`, `s17`, `s22`); none of
+the 48 `sorry` carriers drops. If a toolchain stops dropping them,
+`table_drop_accounted` fails rather than passing with nothing to catch, and
+the fixture must be re-planted or the control retired.
+
+`make honesty-self-test` (already in `INTEGRITY_CHECKS`) now also runs the
+twelve rigor-detector fixtures, which previously ran only inside `make test`.
+
+Not covered: a bypass in a module that replay does not replay (imports are
+trusted; only the export path rechecks them), and a drop inside an upstream
+library that involves only upstream constants and standard axioms, which by
+the checks above can carry nothing non-standard.

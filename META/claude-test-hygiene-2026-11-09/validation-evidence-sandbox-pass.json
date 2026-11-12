@@ -1,0 +1,15 @@
+{
+ "result": "PASS",
+ "checks": [
+  "Lean/network shims still exit97",
+  "matrix fresh producer succeeds",
+  "roadmap fresh producer succeeds",
+  "measured fields match",
+  "source stores unchanged"
+ ],
+ "sandbox": {
+  "copy_mode": "reflink",
+  "confinement": "bwrap",
+  "entries": 765
+ }
+}

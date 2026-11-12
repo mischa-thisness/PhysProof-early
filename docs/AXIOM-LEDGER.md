@@ -336,6 +336,18 @@ standard three.
 The threshold sits between roughly **10³ and 10⁶ total interpreter steps**. Both
 sides of it were previously covered by one sentence.
 
+**Update, 2026-11-09.** Ten more of the 42 have since moved to the kernel. Session
+904 converted eight, four each in `GapCorrectnessStructureNative` and
+`GapCorrectnessStructureScanChecks`. On 2026-11-09, `phase6_output_verified` and
+`phase6_on_scanResult_verified` moved to `decide +kernel`. They take about 40 ms and
+15 ms (measured 2026-10-31), and before the change their own docstrings called
+the compiled run kernel-checked. 32 sites remain: 2 in `GapCorrectnessComputation`,
+5 in `GapCorrectnessFrames`, 7 in `GapCorrectnessStructureNative` and 18 in
+`GapCorrectnessStructureScanChecks`. The environment holds the same 32 generated
+axioms. `gapDetectorBitmap_correct` rests on 17 of them (2 / 1 / 14 by module, 23
+at session 905), and `assert_native_axiom_count` in `FuelBoundedAgreeBF.lean` pins
+that number, so the build fails if it drifts.
+
 The practical lesson is that the cost was never "the kernel is slow at BF." Two
 sites carried the entire 20-minute build; with them reverted the same module
 compiles in **7 seconds**. A blanket justification covering all 24 sites in that

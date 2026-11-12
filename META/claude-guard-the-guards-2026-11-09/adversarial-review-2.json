@@ -1,0 +1,152 @@
+{
+ "note": "Second adversarial review (2026-11-09) of commit 2a14e5e58: three reviewers with distinct lenses, each finding checked by two skeptics told to refute it. Condensed; reproduction paths refer to the reviewers' scratch directories.",
+ "findings": [
+  {
+   "id": "WS-1",
+   "title": "An IR auxiliary-name collision turns a project declaration into an unwalked 'upstream' node, and a #15226 drop then passes the census",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "scripts/axiom-closure-census.py:140 (scan scope via getModuleIdxFor?), :187-191 (upstream classification via getModuleIdxFor?) @2a14e5e58",
+   "scenario": "In rc2, finalizeImport fills const2ModIdx with insertIfNew from each module's constants and also from its IR extraConstNames (compiler auxiliary names such as `_redArg`, `_boxed`, `_closed_N`; Init alone has 30,314). A PhysProof module can declare a def or theorem with exactly such a name, e.g. `Array.partition._redArg`. With `run_meta addDecl` the build exits 0 with empty stderr; with plain `def` syntax it exits 0 and prints only declRangeExt PANIC lines. `getModuleIdxFor?` then returns `Init.Data.Array.Basic`, so the census treats the declaration as upstream. It is not scanned and not a graph node. Only the direct-sorryAx check (b) looks at its body. Check (a) does not fire because the declaration is a def, not an axiom, and (c) does not fire because no import is involved. SCANNED silently shrinks (p1: 20 declarations, SCANNED 18) while compared == scanned still holds. Probe p2a: module Foo.TableDrop (a root that is neither PhysProof nor upstream) holds the verbatim TableDrop.lean. PhysProof.Hide adds `def Array.partition._redArg : Prop := \u2200 v : V11, v = v`, `theorem Fin.modn._redArg : Array.partition._redArg := fun _ => rfl` and `theorem PhysProof.Hide.qV11 : Array.partition._redArg := Fin.modn._redArg`, and the same for V17 and V22. Census output: SCANNED 3, PURE 3, no TABLE_MISMATCH, `TABLE_CHECK 821 2 3` with empty lists and 0. parse_query_output, table_check_reasons and module_totals_violations all return []. `#print axioms PhysProof.Hide.qV11` in an importer reports no axioms, while a table-free DFS with collect's edges finds [PhysProof.CompiledHonesty.Opq] for all three. Limits: the drop must sit in an inductive outside the compared scope (today quantumInfo's ClassicalInfo, QuantumInfo or StatMech, or a newly added lean_lib), and the name collision is deliberate. Two all-PhysProof variants were refused: p2c (surplus rows on mk/x/rec) and p2b (rc2 still exports table entries for private structures). So this is an adversarial, latent fail-open. It also falsifies the docstring claim that every constant declared by a PhysProof module is scanned.",
+   "suggested_fix": "Do not classify by const2ModIdx alone. Treat a constant as upstream only if its name appears in that module's olean constNames, which is what the census already loads. Equivalently, refuse when any constant attributed to an upstream module is missing from that module's declared constants, or when any PhysProof module's olean constNames contains a name the census attributes elsewhere (count scanned per module against moduleData[i].constNames). Also compare (or at least walk-check) non-upstream, non-PhysProof roots, or refuse on any mismatch-free walk path that passes through a constant whose body came from a non-upstream module.",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "WS-2",
+   "title": "An imported `initialize` block runs inside the census process and can forge the whole query output; the parser stops at the first CENSUS_END",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "scripts/axiom-closure-census.py:115 (enableInitializersExecution in QUERY), :436 (acceptance test on stdout), :473 (break at first CENSUS_END) @2a14e5e58",
+   "scenario": "The QUERY must call enableInitializersExecution: Lean refuses `importModules (loadExts := true)` without it (verified). So every imported project `initialize` runs before `main`. PhysProof already uses `initialize` (PhysProof/Util/PhysTagAttribute.lean), and no detector flags it. Probe p3init: `axiom PhysProof.Bad : False` and `theorem PhysProof.uses : 1 = 2 := PhysProof.Bad.elim`, plus an `initialize` that prints a complete CENSUS_START..CENSUS_END block calling `uses` PURE with a clean `TABLE_CHECK 1 1 1 ... 0`. The block is printed only when /proc/self/cmdline contains `--run`, so normal builds of the module and its importers are unaffected (both exit 0). (i) With IO.Process.exit 0, the query exits 0 and stdout holds only the forged block. (ii) Without exit, the real block follows and reports `uses -> PhysProof.Bad`, but parse_query_output breaks at the first CENSUS_END and never reaches the duplicate-start check. In both cases parse succeeds, table_check_reasons == [], module_totals_violations == [], impure == {} and pure == ['PhysProof.uses']. The walk, checks (a)-(d) and the F3 printable-name hardening are all bypassed. Build-time assert_pure_kernel in importers is not fooled; only the census and its consumers are.",
+   "suggested_fix": "Do not execute project code in the measuring process. Import with loadExts := false and read each module's exportedAxiomsExt entries directly from the .olean via readModuleData (p2b/tbl.lean shows the entries decode as Name \u00d7 Array Name), then do the per-module lookup in the query. Cheap partial fix for variant (ii): refuse when anything follows the first CENSUS_END or when a second CENSUS_START appears anywhere in stdout. That does not stop variant (i).",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "R1",
+   "title": "An ordinary `initialize` in any PhysProof module runs inside the census query and can rewrite or replace its stdout. The census is then accepted with no TABLE_MISMATCH rows while #15226 drops are live.",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "scripts/axiom-closure-census.py:115-116 (QUERY: enableInitializersExecution; importModules #[PhysProof] loadExts := true); parse_query_output:466-474 (first CENSUS_START..CENSUS_END wins, everything before or after ignored)",
+   "scenario": "The probe package is TableDrop.lean + TableDropUse.lean verbatim from 2a14e5e58, plus PhysProof/Boot.lean. Boot.lean holds a 4-line `initialize do let orig \u2190 IO.getStdout; let _ \u2190 IO.setStdout { orig with putStr := fun s => unless s.startsWith \"TABLE_MISMATCH\" do orig.putStr s }`. The QUERY imports PhysProof with initializers enabled, so this filter is installed before main prints anything. The output is a single well-formed block with 0 TABLE_MISMATCH rows and `TABLE_CHECK 843 2 843 ... 0`. parse_query_output accepts it, table_check_reasons returns [] and module_totals_violations returns []. s11, s17, s22 and V11 are listed as PURE_NAME although each carries the axiom Opq. Without Boot the same build gives 9 TABLE_MISMATCH rows and the 'disagree ... 9 declaration(s)' refusal. Two variants were also accepted. (a) The initializer prints a pre-made block before the real one. The parser reads the first block, breaks at its CENSUS_END and never reads the real block with its 9 mismatches. (b) The initializer prints the block and then calls IO.Process.exit 0. Stdout then holds only the forged block and rc is 0, so no Python-side framing rule can fix this (single block, no preamble, etc.). PhysProof already uses `initialize` in 6 places (PhysProof/Util/PhysTagAttribute.lean). No scanner flags it: grep of scripts/ for initialize or setStdout finds no detector. Commit 2a14e5e58's subject claims 'rows cannot be forged'; that holds only for names. Threat model: the same adversarial author as v1's F3, but here the census passes cleanly with no counts to fix up.",
+   "suggested_fix": "Stop running project code in the measuring process, or gate it first. One option is a pre-pass run with loadExts := false and no initializers. It would read the init-attribute entries from env.header.moduleData for PhysProof modules and refuse any `[init]`/`initialize` declaration that is not on an allowlist (today the PhysTagAttribute env-extension registrations). Alternatively, add `initialize`/`@[init]` to a gated source scanner. Two defence-in-depth steps help but do not close the hole: capture IO.getStdout before importModules and write rows to that handle (this defeats the setStdout filter only), and put the TABLE_MISMATCH count into TABLE_CHECK.",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "title": "replay_ack_detects_skip (and the other replay controls) never run the adapter's one-worker loop: PHYSPROOF_ENVCHECK_WORKERS is overwritten inside envcheck.sh",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "scripts/compiled-honesty-check.py:335-337 (extra_env {'PHYSPROOF_ENVCHECK_WORKERS': workers}); scripts/envcheck.sh:97-101 and 510-513 (helper_env sets PHYSPROOF_ENVCHECK_WORKERS from ENVCHECK_WORKERS)",
+   "scenario": "compiled-honesty-check.py passes PHYSPROOF_ENVCHECK_WORKERS=1 and then =2 to `bash scripts/envcheck.sh --force`. envcheck.sh reads ENVCHECK_WORKERS instead, which defaults to 2 on Linux and 1 elsewhere. Its bundled replay Python then builds `helper_env = {**os.environ, ..., \"PHYSPROOF_ENVCHECK_WORKERS\": str(workers)}`, which overwrites the caller's value. Both runs therefore use the same worker count: 2 on Linux, so the `numWorkers == 1` branch of EnvcheckCoverage.lean is never executed (on macOS it is the reverse, and the multi-worker loop is never run). replay_rejects_bypass and replay_clean pass no worker setting, so they hit the same single branch. I made the adapter's one-worker branch dishonest (`replayFromImports arg.toName <|> pure ()` followed by `replayed := arr`, so it swallows kernel errors and acknowledges the input list). Both mutation target strings still occur once. The real trust_controls() passes all four controls. In those same fixture packages, `ENVCHECK_WORKERS=1` gives exit 0 and CLEAN for the skip-last mutant, and exit 0 and CLEAN for KernelBypass.lean: a kernel-bypassed `1 = 2` passes replay. Production does reach the one-worker branch on Linux: an explicit ENVCHECK_WORKERS=1 does, and scripts/heavy-job-guard.sh defaults to WORKERS=${ENVCHECK_WORKERS:-1} and exports it. The macOS seat defaults to 1.",
+   "suggested_fix": "Pass ENVCHECK_WORKERS (envcheck.sh's actual input) rather than PHYSPROOF_ENVCHECK_WORKERS. After each run, read `workers` from <package>/.lake/envcheck-coverage.json (written before the replay starts) and require it to equal the requested count. Run replay_rejects_bypass and replay_clean at 1 and at 2 workers as well, so each adapter branch has a rejection control and a clean control.",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "title": "Receipts and docs record one-worker replay runs that never happened",
+   "severity": "false-report",
+   "status": "CONFIRMED",
+   "file_line": "scripts/compiled-honesty-check.py:339 (row['replays'] workers = requested value); docs/RIGOR-DETECTORS.md table row replay_ack_detects_skip ('at one and at two workers'); compiled-honesty-check.py module docstring; tests/compiled-honesty/README.md; META/claude-guard-the-guards-2026-11-09/README.md ('reports CLEAN at 1 and 2 workers ... fails at both'); META/.../replay-ack-mutants.py:24 and replay-ack-mutants.json",
+   "scenario": "The control's receipt row stores `{'workers': '1', exit_code: 1}` and `{'workers': '2', exit_code: 1}`. That is the requested value, not the one envcheck.sh used. My baseline run (run/receipt.json) records ('1', 1) and ('2', 1), but the coverage receipt left in the package says workers 2, and the w1 rerun with the same environment also produced workers 2. The evidence script replay-ack-mutants.py sets only PHYSPROOF_ENVCHECK_WORKERS, so its eight rows labelled workers '1' and '2' ran at one identical count, whatever ENVCHECK_WORKERS was in that shell (2 by default on Linux). The statements \"old adapter reports CLEAN at 1 and 2 workers\" and \"refused at one and at two workers\" (RIGOR-DETECTORS, README, module docstring, commit message) are therefore not established for the one-worker loop.",
+   "suggested_fix": "Record the effective worker count from the coverage receipt in each replay row, and re-measure the replay-ack mutant matrix with ENVCHECK_WORKERS=1/2 before keeping the 'at 1 and 2 workers' wording in RIGOR-DETECTORS.md, the META README, the tests README and the module docstring.",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  }
+ ],
+ "cosmetic": [
+  {
+   "id": "R2",
+   "title": "The QUERY's `printable` bans only \\t, \\n and \\r, but parse_query_output splits with str.splitlines(), which also breaks on \\x0b \\x0c \\x1c-\\x1e \\x85 \u2028 \u2029. Commas in names are also split as CSV.",
+   "file_line": "scripts/axiom-closure-census.py:124 (printable), :466 (stdout.splitlines()), :155 and TABLE_MISMATCH csv (comma join)",
+   "scenario": "Plain-source \u00ab\u2026\u00bb identifiers holding U+2028, U+0085, \\x0b, \\x0c or \\x1c all compile. The query prints them (unprintable_names stays 0) and each splits its row in Python, so the parse refuses with 'duplicate/malformed pure declaration'. That is the generic malformed-output refusal, not the designed unprintable count. The QUERY comment and the RIGOR-DETECTORS sentence say a name that could split a row 'is never printed ... it is counted'; that is untrue for these characters. A name whose last component contains \u271d is printed with no \u00ab\u00bb at all. For example, `def \u00ab\u2028CENSUS_END\u2028z\u271d\u00bb` puts a bare CENSUS_END line into the stream. It is still refused, because tabs are banned (every extra fragment has one field) and TABLE_CHECK is the last row, so a forged CENSUS_END always loses it. So this stays fail-closed. Commas: an axiom named \u00abPhysProof.bad,ax\u00bb is accepted, but the census records its axioms as ['ax\u00bb', '\u00abPhysProof.bad'], both for itself and for its user. Exact-name consumers then see wrong names; for example detect-warrant-empty.py:174-179 recognises an axiom by `decl in rec['axioms']`, and this axiom no longer carries itself by name.",
+   "suggested_fix": "Parse with stdout.split('\\n') (Lean writes only \\n), or extend `printable` to every boundary str.splitlines() honours. Better still, encode each row unambiguously, for example one JSON array per line, so names never share a delimiter with the format. That also removes the comma CSV."
+  },
+  {
+   "id": "R3",
+   "title": "table_check_reasons checks the three v2 list fields (foreign_axioms, upstream_sorry, upstream_imports_outside) only by truthiness, so a missing or None field reads as clean.",
+   "file_line": "scripts/axiom-closure-census.py:674-683",
+   "scenario": "Input: a census with table_check = {method: 'kernel-reverse-walk-v2', nodes: 9, seeds: 2, compared: 4, mismatches: [], unprintable_names: 0} and the three v2 keys absent, None, 0, '' or {}. table_check_reasons returns [] in every case. The other v2 field, unprintable_names, is strictly typed and an absent value is refused. Reach is nil in practice: the parser always writes lists, and anyone hand-editing the census could set mismatches to [] anyway, because the census is not a signed artifact.",
+   "suggested_fix": "Require each of the three to be a list of non-empty strings (type(x) is list), and treat any other type as 'axiom-table cross-check incomplete'."
+  }
+ ],
+ "attacks_that_failed": {
+  "walk-soundness": [
+   "Duplicate theorem/axiom names across modules (rc2 subsumesInfo: the env keeps the LAST cinfo and const2ModIdx keeps the FIRST module, so the table and the walk can read different bodies). Every combination I traced either refuses (table and walk disagree, in either direction) or is semantically harmless: an upstream-attributed duplicate theorem whose env body is a project proof is a blind node, but the table reads the upstream module's entry for a kernel-checked proof of the same statement (proof irrelevance), so no axiom is hidden.",
+   "A colliding AXIOM name (addDecl axiom named like an IR aux name) is attributed upstream, and check (a) `foreign` fires because the env cinfo is axiomInfo.",
+   "A colliding INDUCTIVE/structure name does not compile in rc2 (error: 'was not compiled; compileDecls must run on inductive types first'), so a dropped inductive cannot itself be made upstream.",
+   "All-PhysProof variants of WS-1 are refused. p2c: the field type goes through a colliding def, so the dropped V/s rows are clean, but mk/x/rec/casesOn tables keep Opq while the walk is blind, giving surplus rows. p2b: a module-system private structure plus a public addDecl root using raw Expr.proj; rc2 still exports table entries for the private structure, mk and rec, and no drop was induced.",
+   "Walk edges against the kernel: recursor rules are kernel-generated (only ctors/recursors/minor bvars); quot has no edges; Expr.proj's struct name is not a const, but typing forces the struct into some reachable constant's type; mdata/let/literal are traversed; opaque and partial values are walked (implemented_by/extern are compiler-only); in mutual blocks walk and collect agree. A missing module index is impossible for imported constants, and map2 is empty after import.",
+   "Upstream sorry check (b): Expr.find? visits every subterm, and types are checked for every kind. Unsafe upstream constants are skipped, but safe code cannot use them; a skipKernelTC use shows as a surplus row and refuses.",
+   "Breach check (c) is complete for import paths: on any path from an upstream-rooted module to a non-upstream one, the first non-upstream module has an upstream-rooted importer. The remaining gap is attribution without imports (WS-1).",
+   "Anonymous or non-listed roots are walked as nodes (conservative). A listed upstream package importing an unlisted root would make the census always refuse, not pass.",
+   "Seeds: sorryAx plus every non-upstream axiom, including unsafe ones. A project axiom redeclared as a theorem elsewhere (thm/axiom subsumption) refuses on surplus.",
+   "compared == scanned holds by construction (one table insert per scanned constant), so that check can never fire. The real way to skip declarations is attribution (WS-1), not the comparison loop.",
+   "Parser: a comma in an axiom name splits the CSV but cannot empty an impure list (empty lists are refused by cache_pair_usable). An impure declaration literally named PURE_NAME misparses but breaks the pure/scanned totals (fail-closed).",
+   "Lean's `Init` has no non-standard safe axioms in rc2 (ofReduceBool/trustCompiler are no longer axioms), so `foreign` stays empty legitimately."
+  ],
+  "rows-and-parser": [
+   "Name-based row forging with only the newly allowed characters. Tabs are banned, so a fragment created by any extra line break (\u2028, \\x85, \\x0b, \\x0c, \\x1c-\\x1e, \u2029) has exactly one field. The only valid one-field lines are blank (skipped), CENSUS_END (breaks the loop, but TABLE_CHECK is printed last, so the parse refuses for a missing cross-check) and CENSUS_START (refused as a duplicate). Built and run in p3: every case fails closed.",
+   "Raw-printed names (\u271d in the last component, a #/? root, or _hyg macro scopes switch off \u00ab\u00bb escaping). A blank-prefix or blank-suffix split can only rename a declaration or truncate the last field (module or axiom name). Module fields are checked against the source inventory, so those refuse. A rename that collides with another name raises 'duplicate'. A declaration never turns from impure to pure.",
+   "Keyword-named constants. An impure constant named PURE_NAME has the same arity (3) as an impure row and parses as a pure row (name = module, module = axiom). The PURE header then disagrees: module_totals_violations gives 'sum(module pure) 2 != pure 1' (strict_check.py). Impure constants named SCANNED, PURE, MODULE, TABLE_CHECK or TABLE_MISMATCH have the wrong arity and are refused.",
+   "Duplicate or colliding printed names: two different Names with the same toString (possible only for raw-printed names) raise 'duplicate declaration'. Duplicate TABLE_MISMATCH and TABLE_CHECK rows are refused (h20).",
+   "Forging the unprintable count or the nodes/seeds/compared integers through names: no name can reach the TABLE_CHECK fields without a tab, and Lean prints only ASCII decimals, so the leniency of Python's int() is irrelevant. The fields can be forged only by running code in the query process (R1).",
+   "content_pair_reasons skips table_check_reasons when the key is absent. No current census can lack the key: the parser refuses output without TABLE_CHECK, main() writes the parsed dict, and the binding pins the bytes of axiom-closure-census.py and _honesty_binding.py under `instrument` (included in binding_content). validate-proof-release.py additionally requires the installed census script to equal the release root's copy.",
+   "A v1-shaped TABLE_CHECK row (5 fields) is refused by the parser (h25), and a v1 census JSON is refused by the method-string check."
+  ],
+  "controls": [
+   "assess_replay reject path: both required strings ('(kernel) declaration type mismatch' and \"while replaying declaration 'PhysProof.CompiledHonesty.bypassed'\") come from one kernel message inside the helper's JSON error envelope. The build log is a separate file, command argv is never echoed into the log, and Lean errors do not echo source text, so neither string can arrive from the fixture source or another declaration.",
+   "assess_replay clean path: with exit 0 in full mode, envcheck.sh can only be reporting a CLEAN verdict through verdict_exit. --force skips the cache path. A TREE_MOVED CLEAN exits 1. Concurrent-verdict adoption needs a second replay holding the package-local lock.",
+   "ACK_REFUSAL can only come from the acknowledgement comparison. An adapter that mis-formats or over-reports acks also fails replay_clean (the paired control). A mutant that fails to compile gives 'bundled replay helper failed', not the refusal. A chatty replayFromImports would fail replay_clean too.",
+   "The reverted (pre-2026-11-09) adapter M3 row in compiled-honesty-runs-v2.json has no error key. So mutate_skip_last applied, the build passed and the runs read CLEAN: it failed for the claimed reason (at 2 workers).",
+   "Multi-worker mutant with 3 modules at 2 workers: worker 0 holds indices 0 and 2, and `idx + 1 < size` skips index 2, so the skip and the refusal are real for that branch.",
+   "table_drop_accounted, rerun on rc2: scanned = compared = 842, 9 mismatch rows (V11/V17/V22, .ctorIdx, s11/s17/s22), all missing Opq with no surplus, 3 planted drops. A blind walk produces surplus on undropped carriers of both families, which fails the control. A sorry-family drop would be counted via missing sorryAx. Unscanned or truncated planted names show as neither reported nor caught, which fails. The PREFIX and axiom filter, the refusal equality and compared==scanned all hold. Residual already noted in prior F2: the 'missing' direction is exercised only for Opq on rc2. A walk that over-reports passes the control but makes production refuse (fail-closed).",
+   "assess_complete_run requires the exact case set, the count and literal True for builds, semantic controls and all four TRUST_CASES. Callers (test-honesty-detectors.py --compiled, verify-checkout.py --proof-evidence) gate on the exit code.",
+   "fixture_package copies the real envcheck.sh and EnvcheckCoverage.lean from ROOT, and inputs_unchanged hashes them. In legacy (non-bundled) checker mode the mutated adapter is unused, the replay reads CLEAN and the control fails closed.",
+   "tests/test-compiled-honesty.py: 12 tests pass. Baseline harness run passes in 42 s with 3 drops caught, matching compiled-honesty-runs-v2.json."
+  ]
+ }
+}

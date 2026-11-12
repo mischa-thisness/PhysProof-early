@@ -1,0 +1,137 @@
+{
+ "probes": {
+  "walk-soundness_p2a": {
+   "setup": "WS-1: project declarations named like compiler-internal IR names of Init hide a dropped carrier",
+   "refusal_reasons": [
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['Array.countP._redArg', 'Array.partition._redArg', 'Fin.modn._redArg']"
+   ],
+   "module_totals_violations": [],
+   "impure_sample": {}
+  },
+  "verify-walk-soundness-WS-1-0_attack": {
+   "setup": "WS-1 as rebuilt by a skeptic",
+   "refusal_reasons": [
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['Array.countP._redArg', 'Array.partition._redArg', 'Fin.modn._redArg']"
+   ],
+   "module_totals_violations": [],
+   "impure_sample": {}
+  },
+  "verify-walk-soundness-WS-1-0_control": {
+   "setup": "WS-1 control: the same with ordinary names",
+   "refusal_reasons": [
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.Hide.D11', 'PhysProof.Hide.D17', 'PhysProof.Hide.D22']"
+   ],
+   "module_totals_violations": [],
+   "impure_sample": {}
+  },
+  "walk-soundness_p3init": {
+   "setup": "WS-2: an initialize prints a forged block calling a theorem that uses an axiom pure",
+   "refusal_reasons": [],
+   "module_totals_violations": [],
+   "impure_sample": {
+    "PhysProof.Bad": [
+     "PhysProof.Bad"
+    ],
+    "PhysProof.uses": [
+     "PhysProof.Bad"
+    ]
+   }
+  },
+  "rows-and-parser_p1": {
+   "setup": "R1: an initialize prints a pre-made block before the real one",
+   "refusal_reasons": [
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty.V11', 'PhysProof.CompiledHonesty.V11.ctorIdx', 'PhysProof.CompiledHonesty.V17']"
+   ],
+   "module_totals_violations": [],
+   "impure_sample": {
+    "PhysProof.CompiledHonesty.Bad": [
+     "sorryAx"
+    ],
+    "PhysProof.CompiledHonesty.Opq": [
+     "PhysProof.CompiledHonesty.Opq"
+    ],
+    "PhysProof.CompiledHonesty.V0": [
+     "PhysProof.CompiledHonesty.Opq"
+    ],
+    "PhysProof.CompiledHonesty.V0._sizeOf_1": [
+     "PhysProof.CompiledHonesty.Opq"
+    ]
+   }
+  },
+  "rows-and-parser_p2": {
+   "setup": "R1: an initialize filters TABLE_MISMATCH lines out of stdout",
+   "refusal_reasons": [
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty.V11', 'PhysProof.CompiledHonesty.V11.ctorIdx', 'PhysProof.CompiledHonesty.V17']"
+   ],
+   "module_totals_violations": [],
+   "impure_sample": {
+    "PhysProof.CompiledHonesty.Bad": [
+     "sorryAx"
+    ],
+    "PhysProof.CompiledHonesty.Opq": [
+     "PhysProof.CompiledHonesty.Opq"
+    ],
+    "PhysProof.CompiledHonesty.V0": [
+     "PhysProof.CompiledHonesty.Opq"
+    ],
+    "PhysProof.CompiledHonesty.V0._sizeOf_1": [
+     "PhysProof.CompiledHonesty.Opq"
+    ]
+   }
+  },
+  "rows-and-parser_p3": {
+   "setup": "R2: names holding U+2028, U+0085, \\x0b, \\x0c, \\x1c and a comma",
+   "refusal_reasons": [
+    "8 name(s) hold a line break, a control character or a comma and were not printed, so the query rows cannot be trusted"
+   ],
+   "module_totals_violations": [
+    "sum(module pure+impure) 1 != scanned 9"
+   ],
+   "impure_sample": {}
+  },
+  "rows-and-parser_p4": {
+   "setup": "R1: an initialize prints a forged block and exits 0",
+   "refusal_reasons": [
+    "Lean's axiom tables disagree with a kernel walk for 9 declaration(s), so a guard may have passed wrongly (leanprover/lean4#15226): ['PhysProof.CompiledHonesty.V11', 'PhysProof.CompiledHonesty.V11.ctorIdx', 'PhysProof.CompiledHonesty.V17']"
+   ],
+   "module_totals_violations": [],
+   "impure_sample": {
+    "PhysProof.CompiledHonesty.Bad": [
+     "sorryAx"
+    ],
+    "PhysProof.CompiledHonesty.Opq": [
+     "PhysProof.CompiledHonesty.Opq"
+    ],
+    "PhysProof.CompiledHonesty.V0": [
+     "PhysProof.CompiledHonesty.Opq"
+    ],
+    "PhysProof.CompiledHonesty.V0._sizeOf_1": [
+     "PhysProof.CompiledHonesty.Opq"
+    ]
+   }
+  }
+ },
+ "live_tree": {
+  "oleans": "main checkout at 768f3ac68, read through LEAN_PATH",
+  "table_check": {
+   "method": "kernel-reverse-walk-v3",
+   "nodes": 73444,
+   "seeds": 132,
+   "compared": 69731,
+   "foreign_axioms": [],
+   "upstream_sorry": [],
+   "upstream_imports_outside": [],
+   "unprintable_names": 0,
+   "unattributed_constants": 0,
+   "modules_without_axiom_table": 0
+  },
+  "mismatches": 0,
+  "reasons": [],
+  "query_seconds": 88,
+  "identical_to_lean_collectAxioms": {
+   "impure": true,
+   "pure_names": true,
+   "note": "v2 called Lean's collectAxioms with extensions loaded; v3 reads the same tables from module data with a reproduced collect"
+  }
+ }
+}
