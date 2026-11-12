@@ -389,11 +389,11 @@ point, a retina is not a qubit, and honesty about the mapping is the whole game 
 <table class="data" aria-label="Experimental anchors">
   <thead><tr><th>source</th><th>quantity</th><th>value</th><th>reading</th></tr></thead>
   <tbody>
-    <tr data-lean-decl="QuantumDarwinismTest" tabindex="0">
+    <tr data-lean-decl="qdPhotonicObjectivityTestA_consistent" tabindex="0">
       <td><a href="https://doi.org/10.1016/j.scib.2019.03.032" target="_blank" rel="noopener">Chen et al. 2019 (photonic, 1+5 qubits)</a></td>
       <td>branching-state fidelity (θ→A / θ→B)</td>
       <td class="num">0.859 ± 0.002 · 0.703 ± 0.004</td>
-      <td><span class="tier meas">MEASURED</span> encoded in <code data-lean-decl="QuantumDarwinismTest" tabindex="0">QuantumDarwinismTest.lean</code>; a state fidelity, NOT a point on this plot</td>
+      <td><span class="tier meas">MEASURED</span> encoded in <code data-lean-decl="qdPhotonicObjectivityTestA_consistent" tabindex="0">QuantumDarwinismTest.lean</code>; a state fidelity, NOT a point on this plot</td>
     </tr>
     <tr>
       <td><a href="https://doi.org/10.1126/sciadv.adx6857" target="_blank" rel="noopener">Touil et al. 2025 (superconducting)</a></td>
@@ -401,11 +401,11 @@ point, a retina is not a qubit, and honesty about the mapping is the whole game 
       <td class="num">≈ 1.83</td>
       <td><span class="tier meas">MEASURED</span> no stated uncertainty in the source — drawn as an unbarred marker at f = 1, cited in prose only in the Lean tree</td>
     </tr>
-    <tr data-lean-decl="CollectiveComputationTest" tabindex="0">
+    <tr data-lean-decl="collectiveSparseCodeTest_consistent" tabindex="0">
       <td><a href="https://doi.org/10.1073/pnas.1203021109" target="_blank" rel="noopener">Daniels–Krakauer–Flack 2012 (macaque society)</a></td>
       <td>sparse-code predictive accuracy (1–3 of 47 agents vs shuffled null)</td>
       <td class="num">72 ± 8 % vs 30 ± 13 %</td>
-      <td><span class="tier meas">MEASURED</span> classical-CAS reading — a proposed instantiation, encoded with a falsifier in <code data-lean-decl="CollectiveComputationTest" tabindex="0">CollectiveComputationTest.lean</code></td>
+      <td><span class="tier meas">MEASURED</span> classical-CAS reading — a proposed instantiation, encoded with a falsifier in <code data-lean-decl="collectiveSparseCodeTest_consistent" tabindex="0">CollectiveComputationTest.lean</code></td>
     </tr>
     <tr>
       <td><a href="https://doi.org/10.1016/j.neuron.2005.03.026" target="_blank" rel="noopener">Puchalla et al. 2005 (retina)</a></td>
@@ -456,8 +456,8 @@ point, a retina is not a qubit, and honesty about the mapping is the whole game 
     </li>
     <li><span class="tier meas">MEASURED</span> The experimental anchors in the table — each
       with DOI, encoded in <code>Validation/</code> exactly when the source states an
-      uncertainty (<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean" target="_blank" rel="noopener"><code data-lean-decl="QuantumDarwinismTest" tabindex="0">QuantumDarwinismTest.lean</code></a>,
-      <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Validation/CollectiveComputationTest.lean" target="_blank" rel="noopener"><code data-lean-decl="CollectiveComputationTest" tabindex="0">CollectiveComputationTest.lean</code></a>).
+      uncertainty (<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean" target="_blank" rel="noopener"><code data-lean-decl="qdPhotonicObjectivityTestA_consistent" tabindex="0">QuantumDarwinismTest.lean</code></a>,
+      <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Validation/CollectiveComputationTest.lean" target="_blank" rel="noopener"><code data-lean-decl="collectiveSparseCodeTest_consistent" tabindex="0">CollectiveComputationTest.lean</code></a>).
       The classical-CAS rows are a <em>proposed instantiation</em>: no peer-reviewed work
       applies quantum-Darwinist redundancy quantitatively to classical complex adaptive
       systems, and interacting/strategic agents break the broadcast assumptions this page

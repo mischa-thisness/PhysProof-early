@@ -269,7 +269,7 @@ export const CHSH_HTML = `<!DOCTYPE html>
 <div class="trust-row" aria-label="Provenance of everything on this page">
   <div><span class="tchip kernel">KERNEL-CHECKED</span><span>the three bounds — <code data-lean-decl="chsh_inequality" tabindex="0">chsh_inequality</code>, <code data-lean-decl="tsirelson_bound" tabindex="0">tsirelson_bound</code>, <code data-lean-decl="quantum_violates_chsh" tabindex="0">quantum_violates_chsh</code> — sorry-free in <code>PhysProof/Physics/Quantum/BellTheorem.lean</code></span></div>
   <div><span class="tchip closed">CLOSED FORM</span><span>everything the sliders show — two textbook correlation formulas evaluated live, no simulation, no fit</span></div>
-  <div><span class="tchip measured">MEASURED</span><span>Storz 2023, <span data-lean-decl="CHSHLoopholeFreeTest" tabindex="0">S = 2.0747 ± 0.0033</span> (Nature 617, 265) — encoded in <code data-lean-decl="CHSHLoopholeFreeTest" tabindex="0">PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean</code></span></div>
+  <div><span class="tchip measured">MEASURED</span><span>Storz 2023, <span data-lean-decl="storz_falsifies_lhv" tabindex="0">S = 2.0747 ± 0.0033</span> (Nature 617, 265) — encoded in <code data-lean-decl="storz_falsifies_lhv" tabindex="0">PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean</code></span></div>
 </div>
 
 <h2>Model</h2>
@@ -400,7 +400,7 @@ export const CHSH_HTML = `<!DOCTYPE html>
       (each name resolves live in the source viewer — line numbers drift, the resolver does not)
     </li>
     <li>Experiments in Lean ·
-      <code data-lean-decl="CHSHLoopholeFreeTest" tabindex="0">PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean</code>
+      <code data-lean-decl="storz_falsifies_lhv" tabindex="0">PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean</code>
       — Hensen, Shalm, Giustina 2015 + Storz 2023 as TestablePredictions, with all four 1σ upper edges proved below 2√2
     </li>
     <li>Glossary ·

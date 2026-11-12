@@ -2,7 +2,6 @@
 export const DEFAULT_ALLOWED_ORIGIN = "https://physproof.thisness.us";
 
 export const ALLOWED_ORIGINS = new Set([
-  "https://physproof.org",
   "https://physproof.thisness.us",
   "https://physproof-argon.thisness.us",
 ]);

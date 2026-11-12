@@ -1,17 +1,52 @@
-# Verification Receipt — Dashboard Observatory, Epistemic Truthfulness & Interactive Labs (Waves 1–4)
+# Verification Receipt — Dashboard Observatory, Epistemic Truthfulness & Interactive Labs (Waves 1–5)
 
 - **Task ID**: `gemini-dashboard-observatory-and-labs-2026-11-11`
 - **Branch**: `gemini/dashboard-observatory-and-labs-2026-11-11`
 - **Base Commit SHA**: `768f3ac68f540e4a1e661089ef08c4b6b6687fe3`
-- **Prior Branch Commits**: `7d8d9fe91eb1122daab72c06be648f47c02bfd19` (Waves 1–2), `5ff027049786833d50083869682e9a5f3c114111` (Wave 3)
+- **Prior Branch Commits**:
+  - `7d8d9fe91eb1122daab72c06be648f47c02bfd19` (Waves 1–2)
+  - `5ff027049786833d50083869682e9a5f3c114111` (Wave 3)
+  - `1dbccc1ba8124ba14f5e680efee29b86d8a4876c` (Wave 4 epistemic truthfulness & deploy-gate remediation)
 - **Seat / Owner**: `Gemini 4 Carbon (Antigravity worker)`
-- **Date**: `2026-11-11` (Wave 4 epistemic truthfulness & deploy-gate remediation: `2026-11-12`)
+- **Date**: `2026-11-11` (Waves 4–5 remediation & minor-finding polish: `2026-11-12`)
 
 ---
 
-## 1. Wave 4 Epistemic Truthfulness & Post-Deploy Gate Remediation (`2026-11-12`)
+## 1. Wave 5 Minor-Finding Polish (`2026-11-12`, on top of `1dbccc1ba812`)
 
-Remediates all findings from Integrator Review `daca4c5e4ba9972119a041e46a8eaeafb8a28a7e` and `221e73044` (`META/claude-integration-2026-11-12b/README.md`) in a clean forward commit on top of `5ff027049786833d50083869682e9a5f3c114111`:
+Closes all 7 remaining minor findings from `META/claude-integration-2026-11-12b/review-result.json` (`[2].review.findings[8..13]`, `overstatements[4..5]`, and `[5].review.findings[5]`) plus `renderLiveView` isolated-VM compatibility for `tests/session-vitals-ui.mjs`:
+
+1. **Satellite `[data-lean-decl]` Pins Verified Against Disk (`dashboard/src/html/spectral-gap.html`, `dashboard/src/html/chsh.js`, `dashboard/src/html/darwinism.js`, `tests/test-dashboard-labs-and-fixes.mjs`)**:
+   - Removed the three absent `BorelSpectralSupport.*` `data-lean-decl` attributes from unformalized proposed-idea elements in `dashboard/src/html/spectral-gap.html` and repointed `spectral-gap.html`'s proved foundation links, `Plot A`, and `.lean-pin-chips` exclusively to verified declarations on disk in `PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean` (`PhysProof.BorelPVM.proj_Ioo_eq_zero_of_off_spectrum`, `PhysProof.BorelPVM.local_proj_zero_of_resolvent`, `PhysProof.SpectralMeasure.proj_eq_zero_of_off_spectrum`) and `PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean` (`PhysProof.UnboundedOperator.diagPVM_hasMassGap`).
+   - Also repointed module-stem `data-lean-decl` attributes in `dashboard/src/html/chsh.js` and `dashboard/src/html/darwinism.js` to verified theorem identifiers on disk (`storz_falsifies_lhv` in `PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean`, `qdPhotonicObjectivityTestA_consistent` in `PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean`, and `collectiveSparseCodeTest_consistent` in `PhysProof/Validation/CollectiveComputationTest.lean`).
+   - Added a hard regression check in `tests/test-dashboard-labs-and-fixes.mjs` (Group 2) scanning every `data-lean-decl="..."` attribute across `spectral-gap.html`, `chsh.js`, and `darwinism.js` against the full `PhysProof/**/*.lean` declaration index.
+
+2. **CORS Allowlist Cleanup (`dashboard/src/api/cors.js`)**:
+   - Removed `"https://physproof.org"` from `ALLOWED_ORIGINS` (leaving `"https://physproof.thisness.us"`, `"http://localhost:8787"`, and `"http://127.0.0.1:8787"`, with `env.ALLOWED_ORIGIN` supporting custom runtime origins), and added an explicit rejection assertion for `Origin: https://physproof.org` in `tests/test-dashboard-labs-and-fixes.mjs` (Group 3).
+
+3. **Pinned Puppeteer Resolution & Honest `SKIP [browser]` Reporting (`tests/test-dashboard-labs-and-fixes.mjs`)**:
+   - Removed unpinned `~/.npm/_npx/*/node_modules/puppeteer` directory scanning; Puppeteer now resolves strictly from pinned project paths (`tests/node_modules/puppeteer`, `dashboard/node_modules/puppeteer`) or an explicit `process.env.PUPPETEER_MODULE_PATH` opt-in.
+   - When Puppeteer/Chrome is unavailable, Groups 6 and 8 emit `SKIP [browser]` (never `PASS`) and the summary explicitly reports `6/8 executed; 2 browser group(s) SKIP [browser]`.
+
+4. **Build-Time `SPA_JS_HASH` & `SPA_CSS_HASH` Injection (`dashboard/esbuild.config.mjs`, `dashboard/src/html/shell.js`, `dashboard/src/lib/http.js`)**:
+   - Precomputes `BUILD_SPA_CSS_HASH` and `BUILD_SPA_JS_HASH` via `node:crypto` in `dashboard/esbuild.config.mjs` and injects them via `define: { __BUILD_SPA_CSS_HASH__, __BUILD_SPA_JS_HASH__ }`.
+   - `dashboard/src/html/shell.js` falls back to `sha256Hex(...)` only when `typeof __BUILD_SPA_JS_HASH__ === 'undefined'` (raw unbundled Node unit tests), and `dashboard/src/lib/http.js` lazy-initializes `SHA256_K` inside `sha256Hex` so esbuild completely tree-shakes both `sha256Hex` and `SHA256_K` out of `dashboard/dist/index.js` — eliminating the cold-start pure-JS SHA-256 pass on Cloudflare Worker isolates.
+
+5. **60-Second Max-Age Cap on `_routeEtagMemo` (`dashboard/src/api/routes.js`)**:
+   - Added `ROUTE_ETAG_MEMO_MAX_AGE_MS = 60_000`, stamped `recordedAt: Date.now()` in `rememberRouteEtag`, and routed all 4 `_routeEtagMemo` lookup sites (`serveRevalidatedKvJson` and `/api/decl-index`) through `getFreshRouteEtagMemo(key, stamp)` (`Date.now() - memo.recordedAt < 60_000`) so KV eventual consistency between `last-sync` and a payload key can never pin a stale ETag beyond KV `cacheTtl`. Verified with deterministic clock-advancement unit tests in `tests/test-dashboard-labs-and-fixes.mjs` (Group 4).
+
+6. **`responsive.js` `>= 11px` Typography Floor (`dashboard/src/styles/responsive.js`, `scripts/validate-dashboard-js.js`)**:
+   - Raised `.nav-more-btn .ps-caret` at `dashboard/src/styles/responsive.js:274` from `font-size: 8px` to `font-size: 11px`, and added `dashboard/src/styles/responsive.js` to `checkTypographyFloor()` in `scripts/validate-dashboard-js.js` (`Typography floor: 4 core stylesheets >= 11px OK`) as well as Group 7 in `tests/test-dashboard-labs-and-fixes.mjs`.
+
+7. **`GridIsoperimetry` Sharded Module Layout Note (`dashboard/src/html/research-explainers.js`)**:
+   - Updated `PP_RESEARCH_EXPLAINERS[2].sources[0].label` to `'Complement-cut mutual information and geometry (GridIsoperimetry.lean; Core.lean when sharded, with sections 45–48 in PerturbationStability.lean and 49–52 in AbsorptionAndTests.lean)'` while keeping `path: 'PhysProof/Targets/GridIsoperimetry.lean'` valid on disk and preserving `tests/research-explainers.mjs` word-count, plain-language, and theorem-match invariants.
+
+8. **Isolated-VM Guard in `renderLiveView` (`dashboard/src/html/client-app.js`)**:
+   - Guarded `renderRecordedEventTimeline` and `ppRenderEventStream` inside `renderLiveView` so `tests/session-vitals-ui.mjs` (`15/15` isolated-VM checks) passes cleanly alongside all 19 core dashboard and Atlas suites.
+
+---
+
+## 2. Wave 4 Epistemic Truthfulness & Post-Deploy Gate Remediation (`1dbccc1ba812`)
 
 1. **Finding 1 Fixed — `/labs` (`dashboard/src/labs/page.js`) + Removal of Unverified Pipeline Widgets (`dashboard/src/html/growth.js`, `dashboard/src/html/progress.js`)**:
    - Removed all unverified/non-existent Lean file and declaration citations and removed all vacuous `0 <= 0` claims across `dashboard/src/labs/page.js`, `dashboard/src/html/growth.js`, and `dashboard/src/html/progress.js`.
@@ -20,63 +55,43 @@ Remediates all findings from Integrator Review `daca4c5e4ba9972119a041e46a8eaeaf
      - **Lab 02 (`#pauli-jordan-lightcone`)**: Anchored to `PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean` (`PhysProof.PauliJordan.lorentzSquare_coordinates`, `PhysProof.PauliJordan.timeKernel_eq_zero_of_closedBall`, `PhysProof.PauliJordan.distribution_eq_zero_of_spacelike`, `PhysProof.PauliJordan.im_massShell_inner_eq_zero_of_spacelike`) and `PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean` (`PhysProof.freeScalarField_locality_constructed`, `PhysProof.freeScalarField_locality_compact_control`), with explicit scope note citing `PhysProof/Physics/QFT/FreeField/ScalarField.lean`.
      - **Lab 03 (`#quantum-darwinism`)**: Anchored to `PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean` (`PhysProof.QuantumDarwinism.redundancy_le_of_capacity`, `PhysProof.QuantumDarwinism.objectivity_finite_in_bounded_region`, `PhysProof.QuantumDarwinism.broadcastQubit_plateau`, `PhysProof.QuantumDarwinism.broadcastQubit_full_env_ceiling`, `PhysProof.QuantumDarwinism.broadcastQubit_redundancy`), `PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean` (`PhysProof.QuantumDarwinism.redundancy_le_of_capacity_classical`, `PhysProof.QuantumDarwinism.bellPair_saturates_capacity`, `PhysProof.QuantumDarwinism.capacity_constant_lt_two_fails`), and `PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean` (`PhysProof.QuantumDarwinism.SpectrumBroadcastStructure`, `PhysProof.QuantumDarwinism.quantumDiscord_nonneg`, `PhysProof.QuantumDarwinism.sbs_characterization`).
      - **Lab 04 (`#grid-isoperimetry`)**: Anchored to `PhysProof/Physics/Quantum/GridEntropy.lean` (`PhysProof.GridQuantumState.vonNeumannEntropy_le_volume`, `PhysProof.GridQuantumState.vonNeumannEntropy_le_compl_volume`), `PhysProof/Targets/GridIsoperimetry.lean` (`PhysProof.GridAreaLaw.two_mul_min_card_le_boundary_sq`, `PhysProof.GridAreaLaw.vonNeumannEntropy_le_half_log_boundary_sq`, `PhysProof.GridAreaLaw.eq_empty_or_eq_univ_of_boundary_eq_zero`, `PhysProof.GridAreaLaw.isoperimetry_equality_two_by_two`), and `PhysProof/Targets/GridAreaLaw.lean` (`PhysProof.GridAreaLaw.corner_boundary`, `PhysProof.GridAreaLaw.UniformAreaLaw`), explicitly and prominently disclosing that `PhysProof.GridAreaLaw.uniform_area_law_unconditional` remains **OPEN (`sorry`)**.
-   - Added a hard regression gate in `tests/test-dashboard-labs-and-fixes.mjs` (Group 2) that parses every `PhysProof/.../*.lean` path and Lean declaration cited in `dashboard/src/labs/page.js` (`12` files, `38` declarations), verifies every file and declaration exists verbatim on disk after stripping Lean comments and tracking `namespace`/`section`/`end`, and asserts zero vacuous `0 <= 0` or `: True :=` headers.
+   - Added a hard regression gate in `tests/test-dashboard-labs-and-fixes.mjs` (Group 2) verifying all `12` `.lean` files and `38` declarations on disk and asserting zero vacuous headers.
 
 2. **Finding 2 Fixed — Result Pages & `/live` Remove Fabricated `D_KL` Divergence & Tactic Cardiogram (`dashboard/src/results/page.js`, `runtime.js`, `style.js`, `dashboard/src/html/client-app.js`, `dashboard/src/styles/design-system.js`)**:
-   - Completely removed `buildDklSparkStripHtml` (string-length ratio masquerading as KL divergence) and completely removed `buildCardiogramData` / `buildCardiogramHtml` (`#tactic-cardiogram`) from `/results/:slug`.
-   - Rewrote `buildHonestyPrismHtml(result)` (`#honesty-prism`) on `/results/:slug` to display only real fields present in `dashboard/src/results/catalogue.json` (`Proof kind`, `Axioms`, `Status & review`, `Decls & refs`), rendering `'unrecorded'` whenever a field is absent or `'not_recorded'`.
-   - Replaced `/live`'s invented waveform polyline and forged turnstile in `client-app.js` with a flat 1D chronological `Recorded Event Timeline` (`#live-event-timeline`, `renderRecordedEventTimeline`, `scrubRecordedEventTimeline`) displaying only verbatim recorded event `type`, `session`, `target`, and `message`.
+   - Removed `buildDklSparkStripHtml` and `buildCardiogramData` / `buildCardiogramHtml` (`#tactic-cardiogram`) from `/results/:slug`, rewriting `buildHonestyPrismHtml(result)` (`#honesty-prism`) around real `catalogue.json` fields (`Proof kind`, `Axioms`, `Status & review`, `Decls & refs`) with `'unrecorded'` fallbacks.
+   - Replaced `/live`'s invented waveform polyline and forged turnstile with a 1D chronological `Recorded Event Timeline` (`#live-event-timeline`, `renderRecordedEventTimeline`, `scrubRecordedEventTimeline`).
 
 3. **Finding 3 Fixed — Epistemic X-Ray Unrecorded Fallbacks & Removal of Hardcoded `"34 downstream"` (`dashboard/src/html/client-app.js`, `dashboard/src/atlas/ui/inspect.js`, `dashboard/src/atlas/main.js`)**:
-   - Never defaults missing `axioms`, missing `proof_kind`, or missing review/trust metadata to `"Pure"`, `"Genuine"`, or `"Verified"`.
-   - Labels a node `"Kernel-Pure"` ONLY when an explicit measured axiom array (`Array.isArray(n.axioms)` containing only standard Lean axioms `propext`, `Classical.choice`, `Quot.sound`, or measured zero custom axioms / `STATUS.KERNEL_PURE && TRUST.KERNEL_PURE` in Atlas) is present; otherwise renders `"Axioms: unrecorded"` (with `grade: 'unrecorded'`).
-   - Renders `proof_kind` ONLY when explicitly a non-empty string; otherwise renders `"Proof kind: unrecorded"`. Renders `"Witness: unrecorded"` and `"Review: unrecorded"` when absent.
-   - Removed the hardcoded `"34 downstream lattice/gauge theorems"` mutation card from `/axiom-simulator` in `dashboard/src/html/client-app.js`.
+   - Never defaults missing `axioms`, `proof_kind`, or review/trust metadata to `"Pure"`, `"Genuine"`, or `"Verified"`, rendering `"Axioms: unrecorded"`, `"Proof kind: unrecorded"`, `"Witness: unrecorded"`, and `"Review: unrecorded"` when absent. Removed the hardcoded `"34 downstream lattice/gauge theorems"` card from `/axiom-simulator`.
 
 4. **Finding 4 Fixed — Residual Whisker Strict Finite Reference & Uncertainty Gate (`dashboard/src/html/client-app.js`)**:
-   - Rewrote `renderResidualWhiskerSvg(e)` with `_finiteWhiskerNum(v)` so whenever `reference` / `experimental` / `measured` / `value` is `null`, `undefined`, `""`, or non-finite, OR `sigma` / `uncertainty` is missing or `<= 0`, OR `predicted` / `theory_value` is missing/non-finite (never scraping regex numbers out of `theory_bound`), it renders `<span class="emp-no-ref">No experimental reference</span>` and NEVER computes `0` or renders `z=0.00`.
+   - Renders `<span class="emp-no-ref">No experimental reference</span>` (never `0` or `z=0.00`) whenever reference, uncertainty (`> 0`), or `predicted`/`theory_value` is absent or non-finite.
 
 5. **Finding 5 Fixed — Snapshot-Stamped Module Counts & Historical `s879` Nerve Labeling (`dashboard/src/atlas/main.js`, `dashboard/src/atlas/shell.js`, `dashboard/src/html/client-app.js`)**:
-   - Removed hardcoded `s879` graph counts (`387` modules, `3,018` hollow triangles) and removed the fake `"Untwist Globally"` toggle from `/atlas`.
-   - `#atlas-nerve-panel` now computes loaded module and module-edge counts directly from `atlas.M` and `S.MEOF` stamped with the loaded snapshot's session/commit, and labels the 6 `PhysProof/Foundations/Metatheory/LiveImportHollow.lean` seed chips prominently as `"Historical s879 import-nerve study (not live graph)"`.
-   - Prefixed `open-road` in `dashboard/src/html/client-app.js` with `"Historical s879 capacity snapshot (not live graph): ..."`.
+   - Removed hardcoded `s879` counts (`387` modules, `3,018` hollow triangles) and `"Untwist Globally"` from `/atlas`; computed module/edge counts from `atlas.M` and `S.MEOF` with snapshot stamps and labeled `PhysProof/Foundations/Metatheory/LiveImportHollow.lean` seed chips and `open-road` explicitly as `"Historical s879 ..."`.
 
 6. **Finding 6 Fixed — Post-Deploy Layer 2 Inline `<script>` Gate (`dashboard/src/index.js`, `scripts/validate-dashboard-js.js`)**:
-   - Restored inline `<script>\n${SPA_JS}\n</script>` on `GET /` (`buildSpaHtml({ ogDescription: ogDesc })` in `dashboard/src/index.js`) while keeping `/assets/app.<hash>.js` and `/assets/app.<hash>.css` active.
-   - Because `GET /` also carries a ~21 KB inline helper `<script>`, `re.findall(r'<script>(.*?)</script>', html, re.DOTALL)` + `max(scripts, key=len)` in `scripts/deploy-dashboard.sh` Layer 2 now selects the full `2,038,197`-char main `SPA_JS` bundle (`> 50,000` chars) and validates 100% of the live client bundle via `node --check`. Enforced `mainScript.length >= 50000` + V8 parse in `scripts/validate-dashboard-js.js` and `node --check` subprocess verification in `tests/test-dashboard-labs-and-fixes.mjs`.
+   - Restored inline `<script>\n${SPA_JS}\n</script>` on `GET /` (`2,038,481` chars) while preserving `/assets/app.<hash>.js` and `/assets/app.<hash>.css`, and enforced `mainScript.length >= 50000` + `node --check` validation.
 
 ---
 
-## 2. Quantitative Bundle & Verification Measurements (Final Wave 4 Build)
+## 3. Quantitative Bundle & Verification Measurements (Final Wave 5 Build)
 
 | Metric | Value | Notes |
 | :--- | ---: | :--- |
-| **Worker bundle (`dashboard/dist/index.js`)** | **`18,531,737` bytes (`18.53 MB`)** | `-287,528` bytes vs `768f3ac68f54` (`18,819,265` bytes) via glossary palette projection |
-| **`GET /` Layer 2 main inline `<script>`** | **`2,038,197` chars** | Validated by `vm.Script` and `node --check` (`> 50,000` char gate) |
+| **Worker bundle (`dashboard/dist/index.js`)** | **`18,530,445` bytes (`18.53 MB`)** | `-288,820` bytes vs `768f3ac68f54` (`18,819,265` bytes); `sha256Hex` + `SHA256_K` tree-shaken out |
+| **`GET /` Layer 2 main inline `<script>`** | **`2,038,481` chars** | Validated by `vm.Script` and `node --check` (`> 50,000` char gate; `4` scripts totaling `2,066,480` chars) |
 | **2D Atlas client (`dashboard/dist/atlas/atlas.js`)** | **`262,299` bytes (`dc70eef2d76e`)** | Epistemic X-Ray HUD (`Axioms: unrecorded` bucket) + snapshot-stamped Light-Cone |
 | **3D Argon client (`dashboard/dist/argon/argon.js`)** | **`601,312` bytes (`59f7c7e47e42`)** | `instancesDirty`, 2-pass `uAlphaPass`, `preserveDrawingBuffer: false`, accessible fallback |
-| **Immutable SPA JS (`/assets/app.340538ff3c648fe0.js`)** | **`2,044,077` bytes** | `200 OK`, `max-age=31536000, immutable`, `nosniff` |
-| **Immutable SPA CSS (`/assets/app.3e852ccc161c49bb.css`)** | **`239,396` bytes** | `200 OK`, `max-age=31536000, immutable`, `nosniff` |
+| **Immutable SPA JS (`/assets/app.824de305ad3d9d7a.js`)** | **`2,044,365` bytes** | Build-time `node:crypto` hashed; `200 OK`, `max-age=31536000, immutable`, `nosniff` |
+| **Immutable SPA CSS (`/assets/app.d6beba5f69d890fb.css`)** | **`239,397` bytes** | Build-time `node:crypto` hashed; `200 OK`, `max-age=31536000, immutable`, `nosniff` |
 | **`GET /labs` HTML (`12` `.lean` files, `38` decls)** | **`107,078` bytes** | 100% of cited `.lean` files and Lean declarations verified on disk |
 
 ---
 
-## 3. Preserved Waves 1–3 Infrastructure & Truthfulness Fixes
+## 4. Owned Paths Changed / Created vs `768f3ac68f54` (`38` Files)
 
-- **Worker & SPA Performance/Security (`dashboard/package.json`, `esbuild.config.mjs`, `api/routes.js`, `api/cors.js`, `lib/http.js`, `lib/glossary-palette.js`)**: `"type": "module"`, glossary palette projection, isolate ETag + KV metadata `304` fast-paths, `/api/state?lite=1` zero-sessions-parse, 32 MiB search `_lc*` LRU, IP-keyed rate limiting, `POST /api/universe-metrics` guard, CORS `DELETE` + multi-origin support, and `nosniff` headers.
-- **SPA Bug Fixes, ARIA Node Inspector, Typography Floor & Micro-Glyphs (`client-app.js`, `papers.js`, `results/glyphs.js`, `styles/*.js`)**: Removed shadowed `renderLighthouse`, unified culling-safe `triggerCascadeRipple`, restored `.sc-live` incremental badges/ripples, consolidated `PP_PAPERS`/`PP_PILLARS` from `SITE_PAGES`, defaulted 3-tier ARIA Node Inspector to `overview`, added mobile `40vh`/`85vh` snap-drawer, added `80×80` SVG micro-glyphs, added `[data-lean-decl]` equation-to-declaration hover/focus pinning on `/results/:slug`, `/chsh`, `/darwinism`, and `/explain/spectral-gap`, and enforced the `>= 11px` CSS typography floor (`Check 10`).
-- **Five Audit Truthfulness Corrections Preserved**:
-  1. Phase 5 subtitle (`"The Yang-Mills target (the $1M Clay problem) — not proved"`) and strip (`"tracked records closed"`, no completion checkmark).
-  2. Link preview / OpenGraph stats (`done + " tracked closures, " + open + " open, " + permanent + " permanent gaps"`).
-  3. Atlas region pure-kernel percentage floored below 100% (`pure === th ? '100' : (Math.floor(1000 * pure / th) / 10).toFixed(1)`).
-  4. Atlas frontier lens label (`"Frontier — review candidates (feasibility unchecked)"`).
-  5. Bundled `K(hasGap)≤95` entry marked `status: 'specified'` with audit note on `K_hasGap_bounded`.
-
----
-
-## 4. Owned Paths Changed / Created vs `768f3ac68f54` (`37` Files)
-
-### Modified (`31` files)
+### Modified (`32` files)
 - `dashboard/esbuild.config.mjs`
 - `dashboard/package.json`
 - `dashboard/src/api/cors.js`
@@ -94,10 +109,10 @@ Remediates all findings from Integrator Review `daca4c5e4ba9972119a041e46a8eaeaf
 - `dashboard/src/html/growth.js`
 - `dashboard/src/html/papers.js`
 - `dashboard/src/html/progress.js`
+- `dashboard/src/html/research-explainers.js`
 - `dashboard/src/html/shell.js`
 - `dashboard/src/html/spectral-gap.html`
 - `dashboard/src/index.js`
-- `dashboard/src/labs/page.js`
 - `dashboard/src/lib/bundled-data.js`
 - `dashboard/src/lib/http.js`
 - `dashboard/src/lib/satellite-chrome.js`
@@ -109,8 +124,6 @@ Remediates all findings from Integrator Review `daca4c5e4ba9972119a041e46a8eaeaf
 - `dashboard/src/styles/design-system.js`
 - `dashboard/src/styles/responsive.js`
 - `scripts/validate-dashboard-js.js`
-
-*(Note: `dashboard/src/labs/page.js` is listed among Created below relative to `768f3ac68f54`: `31` modified + `6` created = `37` total files.)*
 
 ### Created (`6` files)
 - `META/gemini-dashboard-observatory-and-labs-2026-11-11/report.md`
@@ -128,7 +141,7 @@ Remediates all findings from Integrator Review `daca4c5e4ba9972119a041e46a8eaeaf
 
 ## 5. Validation Commands & Recorded Outputs
 
-### Build & Pre-Deploy Validator (Including Layer 2 `>= 50,000` Char Inline Script Gate & Check 10 Typography Floor)
+### Build & Pre-Deploy Validator (Including Layer 2 `>= 50,000` Char Inline Script Gate & 4-Stylesheet Typography Floor)
 ```sh
 (cd dashboard && npm run build)
 git checkout -- dashboard/src/data/unified-validation.json dashboard/src/html/glossary.js docs/generated/dashboard-glossary.md
@@ -150,36 +163,45 @@ argon client: dist/argon/argon.js (601312 chars, hash 59f7c7e47e42)
   Source checks (manifests.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
   Source checks (labs/page.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
   esbuild config: minify is true
-  SPA inline scripts: V8 syntax OK (4 scripts, 2,066,196 chars; Layer 2 main inline script 2,038,197 chars)
+  SPA inline scripts: V8 syntax OK (4 scripts, 2,066,480 chars; Layer 2 main inline script 2,038,481 chars)
   Template exports: 23 stylesheets, 15 script fragments, and 5 HTML templates OK across 31 modules
-  Typography floor: 3 core stylesheets >= 11px OK
+  Typography floor: 4 core stylesheets >= 11px OK
   Build output: no known bad patterns
   ✅ All pre-deploy validation checks passed
 ```
 
-### Full 8-Group Truthfulness, Declaration-Existence & Headless Chrome E2E Suite
+### Pinned Offline Run (`SKIP [browser]` Without Unpinned Cache Scanning) & Opt-In Headless Chrome E2E (`8/8 PASS`)
 ```sh
 node tests/test-dashboard-labs-and-fixes.mjs
+PUPPETEER_MODULE_PATH=/path/to/puppeteer node tests/test-dashboard-labs-and-fixes.mjs
 ```
-Output:
+Output (offline pinned default):
 ```text
-PASS [1/8] Post-deploy Layer 2 inline script gate: GET / main <script> is 2,038,197 chars (node --check OK); /assets/app.340538ff3c648fe0.js & /assets/app.3e852ccc161c49bb.css 200 immutable.
+PASS [1/8] Post-deploy Layer 2 inline script gate: GET / main <script> is 2,038,481 chars (node --check OK); /assets/app.824de305ad3d9d7a.js & /assets/app.d6beba5f69d890fb.css 200 immutable (build-time hashed).
 PASS [2/8] GET /labs verified: 4 sandboxes, 12 .lean files & 38 declarations verified verbatim on disk, zero vacuous claims.
 PASS [3/8] IP-keyed rate limiter isolation, universe-metrics guard, CORS DELETE + multi-origin, font nosniff.
 PASS [4/8] ETag isolate/KV-metadata 304 fast-path, ?lite=1 zero-sessions-parse, and search _lc* precomputation.
 PASS [5/8] Argon 3D WebGL2 fixes: instancesDirty, 2-pass uAlphaPass depthMask, preserveDrawingBuffer:false, fallback & single poll.
-PASS [6/8] Headless Chrome E2E: /labs 4 verified sandboxes, 3-tier ARIA Node Inspector, lazy tabs, whisker contract, ? HUD & .sc-live.
+SKIP [browser] [6/8] Headless Chrome E2E skipped (pinned Puppeteer/Chrome unavailable in tests/node_modules or dashboard/node_modules; offline SPA invariants verified).
 PASS [7/8] Epistemic truthfulness offline unit contracts: Honesty Prism, unrecorded X-Ray, Residual Whisker, s879 nerve labels & >=11px floor.
+SKIP [browser] [8/8] Multi-surface Headless Chrome E2E skipped (pinned Puppeteer/Chrome unavailable in tests/node_modules or dashboard/node_modules).
+
+DASHBOARD TRUTHFULNESS & LABS OFFLINE GROUPS PASSED (6/8 executed; 2 browser group(s) SKIP [browser]).
+```
+Output (with `PUPPETEER_MODULE_PATH`):
+```text
+PASS [6/8] Headless Chrome E2E: /labs 4 verified sandboxes, 3-tier ARIA Node Inspector, lazy tabs, whisker contract, ? HUD & .sc-live.
 PASS [8/8] Multi-surface Headless Chrome E2E: /, /live, /progress, /growth, /axiom-simulator, /papers, /results/:slug, /chsh, /darwinism, /explain/spectral-gap & /atlas (0 console/page errors).
 
 ALL 8 DASHBOARD TRUTHFULNESS & LABS TEST GROUPS PASSED.
 ```
 
-### Existing Dashboard & Atlas Regression Suites Verified Passing (`19 / 19` Suites, Zero Regressions)
+### Existing Dashboard & Atlas Regression Suites Verified Passing (`20 / 20` Suites + `research-explainers` Offline Checks)
 - `tests/result-pages.mjs` (9 groups, 10 results, 512 regions)
 - `tests/live-graph-truthfulness.mjs` (19 regressions)
 - `tests/papers-reading-contract.mjs` (29 research routes, 145 emitted scripts)
 - `tests/spa-client-regressions.mjs` (5 groups)
+- `tests/session-vitals-ui.mjs` (15 checks)
 - `tests/dashboard-surfaces.mjs`
 - `tests/dashboard-etag-revalidation.mjs` (10 cases)
 - `tests/dashboard-api-headers.mjs`

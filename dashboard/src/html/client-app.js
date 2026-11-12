@@ -15769,13 +15769,13 @@ function renderLiveView() {
     + '<div id="session-elapsed-vitals" style="display:contents">' + renderSessionElapsedVitals() + '</div>'
     + '<div style="font-size:11px;color:var(--text3);white-space:nowrap;margin-left:auto">last ' + evts.length + ' events</div>'
     + '</div>'
-    + renderRecordedEventTimeline(events)
+    + (typeof renderRecordedEventTimeline === 'function' ? renderRecordedEventTimeline(events) : '')
     + renderInverterWidget()
     + renderSysmetricsWidget()
     + '<button type="button" id="new-events-badge" role="status" aria-live="polite" aria-atomic="true" style="display:none;position:sticky;top:0;z-index:2;width:100%;border:none;border-bottom:1px solid var(--green);text-align:center;padding:5px 8px;cursor:pointer;font-size:11px;font-weight:600;color:var(--green);background:color-mix(in srgb, var(--green) 8%, var(--bg1));font-family:inherit" onclick="flushNewEventsBadge(this)"></button>'
     + '<div id="event-list" role="log" aria-label="Recorded activity for selected sessions" aria-live="polite" aria-relevant="additions">'
     + (evts.length === 0 ? '<div class="sc-panel-empty">No activity matches this selection and lens in the available records.</div>' : '')
-    + ppRenderEventStream(evts.slice(0, 1000))
+    + (typeof ppRenderEventStream === 'function' ? ppRenderEventStream(evts.slice(0, 1000)) : scRenderEventGroups(evts.slice(0, 1000)))
     + '</div>'
     + '</div>';
 

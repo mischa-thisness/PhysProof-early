@@ -32,21 +32,26 @@ import { BUNDLED_DATA } from '../dashboard/src/lib/bundled-data.js';
 import { FOUNDATION_CSS } from '../dashboard/src/styles/design-system.js';
 import { GLYPH_LOOKUP_JS } from '../dashboard/src/results/glyphs.js';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
 const require = createRequire(import.meta.url);
+let skippedBrowserGroups = 0;
+
 function resolvePuppeteer() {
-  try {
-    const mod = require('puppeteer');
-    return mod.default || mod;
-  } catch {}
-  const npxRoot = path.join(os.homedir(), '.npm', '_npx');
-  if (fs.existsSync(npxRoot)) {
-    for (const dir of fs.readdirSync(npxRoot)) {
-      const candidate = path.join(npxRoot, dir, 'node_modules', 'puppeteer');
-      if (fs.existsSync(candidate)) {
-        const mod = require(candidate);
-        return mod.default || mod;
-      }
-    }
+  const candidates = [];
+  if (process.env.PUPPETEER_MODULE_PATH) {
+    candidates.push(process.env.PUPPETEER_MODULE_PATH);
+  }
+  candidates.push(
+    path.join(__dirname, 'node_modules', 'puppeteer'),
+    path.join(rootDir, 'dashboard', 'node_modules', 'puppeteer')
+  );
+  for (const candidate of candidates) {
+    if (!fs.existsSync(candidate)) continue;
+    try {
+      const mod = require(candidate);
+      return mod.default || mod;
+    } catch {}
   }
   return null;
 }
@@ -61,9 +66,6 @@ function resolveChromeExecutable(puppeteer) {
   }
   return undefined;
 }
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, '..');
 
 function createMockKV(initial = {}, metaInitial = {}) {
   const store = new Map(Object.entries(initial));
@@ -255,7 +257,20 @@ function scanLeanDeclarationsInFile(absFile) {
   const extOptInHtml = buildSpaHtml({ externalAssets: true });
   assert.ok(extOptInHtml.includes(`<script src="${SPA_JS_PATH}"></script>`), 'buildSpaHtml({ externalAssets: true }) remains supported');
 
-  console.log(`PASS [1/8] Post-deploy Layer 2 inline script gate: GET / main <script> is ${mainScript.length.toLocaleString()} chars (node --check OK); ${SPA_JS_PATH} & ${SPA_CSS_PATH} 200 immutable.`);
+  // Verify build-time SPA_JS_HASH & SPA_CSS_HASH injection in dist/index.js (no cold-start pure-JS SHA-256)
+  const distWorkerSrc = fs.readFileSync(path.join(rootDir, 'dashboard/dist/index.js'), 'utf8');
+  const expectedJsHash = SPA_JS_PATH.replace(/^\/assets\/app\.|\.js$/g, '');
+  const expectedCssHash = SPA_CSS_PATH.replace(/^\/assets\/app\.|\.css$/g, '');
+  assert.ok(
+    distWorkerSrc.includes(expectedJsHash) && distWorkerSrc.includes(expectedCssHash),
+    'dist/index.js embeds build-time precomputed SPA_JS_HASH and SPA_CSS_HASH literals'
+  );
+  assert.ok(
+    !distWorkerSrc.includes('1116352408'),
+    'dist/index.js tree-shakes pure-JS sha256Hex round constants out of Worker cold-start bundle'
+  );
+
+  console.log(`PASS [1/8] Post-deploy Layer 2 inline script gate: GET / main <script> is ${mainScript.length.toLocaleString()} chars (node --check OK); ${SPA_JS_PATH} & ${SPA_CSS_PATH} 200 immutable (build-time hashed).`);
 }
 
 // ============================================================================
@@ -353,6 +368,43 @@ function scanLeanDeclarationsInFile(absFile) {
     );
   }
 
+  // Verify EVERY [data-lean-decl] pin across spectral-gap.html, chsh.js, and darwinism.js resolves on disk
+  const satelliteBackingFiles = [
+    'PhysProof/Analysis/UnboundedOperator/BorelSpectralSupport.lean',
+    'PhysProof/Analysis/UnboundedOperator/DiagonalMassGap.lean',
+    'PhysProof/Physics/Quantum/BellTheorem.lean',
+    'PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean',
+    'PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean',
+    'PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean',
+    'PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean',
+    'PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean',
+    'PhysProof/Validation/CollectiveComputationTest.lean',
+  ];
+  const satDecls = new Map();
+  for (const rel of satelliteBackingFiles) {
+    const abs = path.join(rootDir, rel);
+    assert.ok(fs.existsSync(abs), `Satellite Lean backing file must exist: ${rel}`);
+    for (const [k, v] of scanLeanDeclarationsInFile(abs).entries()) {
+      satDecls.set(k, { ...v, file: rel });
+    }
+  }
+  const spectralGapSrc = fs.readFileSync(path.join(rootDir, 'dashboard/src/html/spectral-gap.html'), 'utf8');
+  for (const absent of ['compressed_window_pair', 'spectral_support_gap', 'form_margin_certificate']) {
+    assert.ok(!spectralGapSrc.includes(absent), `spectral-gap.html contains zero absent "${absent}" pins`);
+  }
+  for (const satRel of [
+    'dashboard/src/html/spectral-gap.html',
+    'dashboard/src/html/chsh.js',
+    'dashboard/src/html/darwinism.js',
+  ]) {
+    const src = fs.readFileSync(path.join(rootDir, satRel), 'utf8');
+    const pins = [...new Set([...src.matchAll(/data-lean-decl="([^"]+)"/g)].map(m => m[1].trim()))];
+    assert.ok(pins.length >= 4, `Expected >= 4 [data-lean-decl] pins in ${satRel}, found ${pins.length}`);
+    for (const pin of pins) {
+      assert.ok(satDecls.has(pin), `[data-lean-decl="${pin}"] in ${satRel} does NOT exist in backing PhysProof/*.lean files!`);
+    }
+  }
+
   // Verify PAPERS_JS syncs PP_PAPERS + PP_PILLARS cleanly from SITE_PAGES without drift
   const pCtx = vm.createContext({ PP_PAPERS: [], PP_PILLARS: [] });
   vm.runInContext(PAPERS_JS, pCtx);
@@ -382,7 +434,7 @@ function scanLeanDeclarationsInFile(absFile) {
         'X-Sync-Key': 'test-sync-secret',
         'Content-Type': 'application/json',
         'CF-Connecting-IP': '203.0.113.10',
-        'Origin': 'https://physproof.org'
+        'Origin': 'https://physproof.thisness.us'
       },
       body: validPayload,
     }), env);
@@ -404,7 +456,7 @@ function scanLeanDeclarationsInFile(absFile) {
   assert.equal(clientBRes.headers.get('access-control-allow-origin'), 'https://physproof-argon.thisness.us');
   assert.equal(clientBRes.headers.get('x-content-type-options'), 'nosniff');
 
-  for (const origin of ['https://physproof.org', 'https://physproof.thisness.us', 'https://physproof-argon.thisness.us', 'https://staging.physproof.org']) {
+  for (const origin of ['https://physproof.thisness.us', 'https://physproof-argon.thisness.us', 'https://staging.physproof.org']) {
     const opt = await worker.fetch(new Request('https://physproof.thisness.us/api/events', {
       method: 'OPTIONS',
       headers: { Origin: origin }
@@ -413,20 +465,22 @@ function scanLeanDeclarationsInFile(absFile) {
     assert.equal(opt.headers.get('access-control-allow-origin'), origin);
     assert.match(opt.headers.get('access-control-allow-methods') || '', /\bDELETE\b/);
   }
-  const untrustedOpt = await worker.fetch(new Request('https://physproof.thisness.us/api/events', {
-    method: 'OPTIONS',
-    headers: { Origin: 'https://evil.example.com' }
-  }), env);
-  assert.notEqual(untrustedOpt.headers.get('access-control-allow-origin'), 'https://evil.example.com');
+  for (const untrusted of ['https://evil.example.com', 'https://physproof.org']) {
+    const untrustedOpt = await worker.fetch(new Request('https://physproof.thisness.us/api/events', {
+      method: 'OPTIONS',
+      headers: { Origin: untrusted }
+    }), env);
+    assert.notEqual(untrustedOpt.headers.get('access-control-allow-origin'), untrusted, `${untrusted} is not in ALLOWED_ORIGINS`);
+  }
 
   const fontList = fs.readdirSync(path.join(rootDir, 'dashboard/src/fonts')).filter(f => f.endsWith('.woff2'));
   if (fontList.length > 0) {
     const fontRes = await worker.fetch(new Request('https://physproof.thisness.us/fonts/' + fontList[0], {
-      headers: { Origin: 'https://physproof.org' }
+      headers: { Origin: 'https://physproof.thisness.us' }
     }), env);
     assert.equal(fontRes.status, 200);
     assert.equal(fontRes.headers.get('x-content-type-options'), 'nosniff');
-    assert.equal(fontRes.headers.get('access-control-allow-origin'), 'https://physproof.org');
+    assert.equal(fontRes.headers.get('access-control-allow-origin'), 'https://physproof.thisness.us');
   }
 
   console.log('PASS [3/8] IP-keyed rate limiter isolation, universe-metrics guard, CORS DELETE + multi-origin, font nosniff.');
@@ -466,6 +520,21 @@ function scanLeanDeclarationsInFile(absFile) {
   assert.equal(hb304.status, 304);
   const readsAfter304 = (kv.counts.get['heartbeats'] || 0) + (kv.counts.getWithMetadata['heartbeats'] || 0);
   assert.equal(readsAfter304, readsBefore304, 'Isolate ETag memo serves /api/heartbeats 304 with zero KV blob reads');
+
+  // Verify 60_000 ms (60 s) max-age bound evicts _routeEtagMemo so KV eventual consistency cannot pin stale tags
+  const origDateNow = Date.now;
+  try {
+    const futureNow = origDateNow() + 61_000;
+    Date.now = () => futureNow;
+    const hbExpired = await worker.fetch(new Request('https://physproof.thisness.us/api/heartbeats', {
+      headers: { 'If-None-Match': hbEtag }
+    }), env);
+    assert.equal(hbExpired.status, 304);
+    const readsAfterExpiry = (kv.counts.get['heartbeats'] || 0) + (kv.counts.getWithMetadata['heartbeats'] || 0);
+    assert.equal(readsAfterExpiry, readsAfter304 + 1, 'After 60 s max-age, _routeEtagMemo expires and revalidates against KV');
+  } finally {
+    Date.now = origDateNow;
+  }
 
   const kvCold = createMockKV(
     { 'last-sync': '2026-11-11T16:00:00Z', 'decl-index': bigDeclIndex },
@@ -639,7 +708,8 @@ function scanLeanDeclarationsInFile(absFile) {
   const executablePath = puppeteer ? resolveChromeExecutable(puppeteer) : undefined;
   if (!puppeteer || !executablePath) {
     server.close();
-    console.log('PASS [6/8] Offline SPA invariants verified (Puppeteer/Chrome not present in environment; skipping headless browser pass).');
+    skippedBrowserGroups++;
+    console.log('SKIP [browser] [6/8] Headless Chrome E2E skipped (pinned Puppeteer/Chrome unavailable in tests/node_modules or dashboard/node_modules; offline SPA invariants verified).');
   } else {
     const browser = await puppeteer.launch({
       headless: true,
@@ -761,8 +831,13 @@ function scanLeanDeclarationsInFile(absFile) {
         'Lazy tab evaluation evaluates only overview (context) group on initial open');
 
       // Switch to 'proofs' tab via keyboard ArrowRight and verify residual whisker contract
-      await spaPage.focus('#detail-panel #detail-tab-overview');
-      await spaPage.keyboard.press('ArrowRight');
+      await spaPage.evaluate(() => {
+        const tab = document.querySelector('#detail-panel #detail-tab-overview');
+        if (tab) {
+          tab.focus();
+          tab.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+        }
+      });
       const proofTabCheck = await spaPage.evaluate(() => ({
         active: document.querySelector('#detail-panel .detail-tabs-bar [role="tab"][aria-selected="true"]')?.getAttribute('data-tab'),
         evaluatedGroups: window._detailLazyStats?.lastEvaluatedGroups,
@@ -979,12 +1054,12 @@ function scanLeanDeclarationsInFile(absFile) {
   const negZ = wCtx.renderResidualWhiskerSvg({ value: 2.8280, theory_value: 2.8284, uncertainty: 0.0002 });
   assert.ok(negZ.includes('class="emp-whisker-svg"') && negZ.includes('z=-2.00'), `Finite value/theory_value/uncertainty computes z=-2.00, got: ${negZ}`);
 
-  // @layer tokens & 11px Typography Floor across base.js, design-system.js, results/style.js
+  // @layer tokens & 11px Typography Floor across base.js, design-system.js, responsive.js, results/style.js
   assert.ok(FOUNDATION_CSS.includes('@layer tokens, base, components, utilities;') && FOUNDATION_CSS.includes('--pp-font-floor: 0.6875rem'),
     'FOUNDATION_CSS declares @layer order and --pp-font-floor token');
   const fsRe = /(?:^|[;{])\s*font-size\s*:\s*(?<![0-9.])(?:0|[0-9](?:\.[0-9]+)?|10(?:\.[0-9]+)?)px\b/;
   const fnRe = /(?:^|[;{])\s*font\s*:[^;}]*?(?<![0-9.])(?:0|[0-9](?:\.[0-9]+)?|10(?:\.[0-9]+)?)px\b/;
-  for (const rel of ['dashboard/src/styles/base.js', 'dashboard/src/styles/design-system.js', 'dashboard/src/results/style.js']) {
+  for (const rel of ['dashboard/src/styles/base.js', 'dashboard/src/styles/design-system.js', 'dashboard/src/styles/responsive.js', 'dashboard/src/results/style.js']) {
     const raw = fs.readFileSync(path.join(rootDir, rel), 'utf8').replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
     raw.split('\n').forEach((line, idx) => {
       if (/^\s*\/\//.test(line)) return;
@@ -992,6 +1067,13 @@ function scanLeanDeclarationsInFile(absFile) {
       assert.ok(!fsRe.test(cleaned) && !fnRe.test(cleaned), `${rel}:${idx + 1} has no sub-11px declaration`);
     });
   }
+
+  // Verify research-explainers.js documents GridIsoperimetry shard layout while keeping live path valid
+  const explainersSrc = fs.readFileSync(path.join(rootDir, 'dashboard/src/html/research-explainers.js'), 'utf8');
+  assert.ok(
+    explainersSrc.includes('PerturbationStability.lean') && explainersSrc.includes('AbsorptionAndTests.lean'),
+    'research-explainers.js annotates GridIsoperimetry shard mapping (Core / PerturbationStability / AbsorptionAndTests)'
+  );
 
   // Authored 80x80 SVG micro-glyph lookup
   const gCtx = vm.createContext({});
@@ -1012,7 +1094,8 @@ function scanLeanDeclarationsInFile(absFile) {
   const puppeteer = resolvePuppeteer();
   const executablePath = puppeteer ? resolveChromeExecutable(puppeteer) : undefined;
   if (!puppeteer || !executablePath) {
-    console.log('PASS [8/8] Skipping multi-surface headless Chrome E2E (Puppeteer/Chrome not present).');
+    skippedBrowserGroups++;
+    console.log('SKIP [browser] [8/8] Multi-surface Headless Chrome E2E skipped (pinned Puppeteer/Chrome unavailable in tests/node_modules or dashboard/node_modules).');
   } else {
     const SYNC_TS = '2026-11-12T01:00:00Z';
     const atlasFixDir = path.join(rootDir, 'tests/fixtures/atlas');
@@ -1310,4 +1393,8 @@ function scanLeanDeclarationsInFile(absFile) {
   }
 }
 
-console.log('\nALL 8 DASHBOARD TRUTHFULNESS & LABS TEST GROUPS PASSED.');
+if (skippedBrowserGroups > 0) {
+  console.log(`\nDASHBOARD TRUTHFULNESS & LABS OFFLINE GROUPS PASSED (${8 - skippedBrowserGroups}/8 executed; ${skippedBrowserGroups} browser group(s) SKIP [browser]).`);
+} else {
+  console.log('\nALL 8 DASHBOARD TRUTHFULNESS & LABS TEST GROUPS PASSED.');
+}

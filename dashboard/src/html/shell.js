@@ -35,8 +35,12 @@ export const SPA_CSS = THEME_CSS + '\n'
   + ANALYTICS_VIEW_CSS;
 
 export const SPA_JS = CLIENT_APP_JS;
-export const SPA_CSS_HASH = sha256Hex(SPA_CSS).slice(0, 16);
-export const SPA_JS_HASH = sha256Hex(SPA_JS).slice(0, 16);
+export const SPA_CSS_HASH = typeof __BUILD_SPA_CSS_HASH__ !== 'undefined'
+  ? __BUILD_SPA_CSS_HASH__
+  : sha256Hex(SPA_CSS).slice(0, 16);
+export const SPA_JS_HASH = typeof __BUILD_SPA_JS_HASH__ !== 'undefined'
+  ? __BUILD_SPA_JS_HASH__
+  : sha256Hex(SPA_JS).slice(0, 16);
 export const SPA_CSS_PATH = '/assets/app.' + SPA_CSS_HASH + '.css';
 export const SPA_JS_PATH = '/assets/app.' + SPA_JS_HASH + '.js';
 

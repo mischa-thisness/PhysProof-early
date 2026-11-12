@@ -62,6 +62,7 @@ var apiHeaders = { ...corsHeaders, "Cache-Control": "no-cache, no-store", "X-Con
 // parsing while never serving stale tags after any KV mutation.
 var _kvWriteSeq = 0;
 var _routeEtagMemo = new Map();
+var ROUTE_ETAG_MEMO_MAX_AGE_MS = 60_000;
 var _paperRenderMemo = new Map();
 var _sessionsLiteMemo = { sync: null, activity: null, writeSeq: -1, sessionCount: 0, sessionsSig: "" };
 
@@ -70,7 +71,17 @@ function rememberRouteEtag(key, stamp, etag) {
   if (_routeEtagMemo.size >= 64 && !_routeEtagMemo.has(key)) {
     _routeEtagMemo.delete(_routeEtagMemo.keys().next().value);
   }
-  _routeEtagMemo.set(key, { stamp, writeSeq: _kvWriteSeq, etag });
+  _routeEtagMemo.set(key, { stamp, writeSeq: _kvWriteSeq, etag, recordedAt: Date.now() });
+}
+
+function getFreshRouteEtagMemo(key, stamp) {
+  const memo = _routeEtagMemo.get(key);
+  if (!memo) return null;
+  if (memo.stamp !== stamp || memo.writeSeq !== _kvWriteSeq || !(Date.now() - memo.recordedAt < ROUTE_ETAG_MEMO_MAX_AGE_MS)) {
+    _routeEtagMemo.delete(key);
+    return null;
+  }
+  return memo;
 }
 
 function buildStrongEtag(prefix, body) {
@@ -92,8 +103,8 @@ async function kvGetTextWithMeta(env, key) {
 async function serveRevalidatedKvJson(request, env, { key, prefix, fallbackJson, stamp, headers }) {
   const inm = request.headers.get("If-None-Match");
   if (inm && stamp) {
-    const memo = _routeEtagMemo.get(key);
-    if (memo && memo.stamp === stamp && memo.writeSeq === _kvWriteSeq && etagMatches(inm, memo.etag)) {
+    const memo = getFreshRouteEtagMemo(key, stamp);
+    if (memo && etagMatches(inm, memo.etag)) {
       return new Response(null, { status: 304, headers: { ...headers, "ETag": memo.etag } });
     }
   }
@@ -113,8 +124,8 @@ async function serveRevalidatedKvJson(request, env, { key, prefix, fallbackJson,
   const body = value || fallbackJson;
   let etag = (metadata && typeof metadata.etag === "string" && value !== null) ? metadata.etag : null;
   if (!etag && stamp && value !== null) {
-    const memo = _routeEtagMemo.get(key);
-    if (memo && memo.stamp === stamp && memo.writeSeq === _kvWriteSeq) etag = memo.etag;
+    const memo = getFreshRouteEtagMemo(key, stamp);
+    if (memo) etag = memo.etag;
   }
   if (!etag) etag = buildStrongEtag(prefix, body);
   if (stamp && value !== null) rememberRouteEtag(key, stamp, etag);
@@ -1516,8 +1527,8 @@ export async function handleApiRequest(request, env, path, url) {
         };
         const inm = request.headers.get("If-None-Match");
         if (inm && stamp) {
-          const memo = _routeEtagMemo.get("decl-index");
-          if (memo && memo.stamp === stamp && memo.writeSeq === _kvWriteSeq && etagMatches(inm, memo.etag)) {
+          const memo = getFreshRouteEtagMemo("decl-index", stamp);
+          if (memo && etagMatches(inm, memo.etag)) {
             return new Response(null, { status: 304, headers: { ...diHeaders, "ETag": memo.etag } });
           }
         }
@@ -1525,8 +1536,8 @@ export async function handleApiRequest(request, env, path, url) {
         if (!idx) return new Response("Index not built", { status: 404, headers: apiHeaders });
         let etag = (metadata && typeof metadata.etag === "string") ? metadata.etag : null;
         if (!etag && stamp) {
-          const memo = _routeEtagMemo.get("decl-index");
-          if (memo && memo.stamp === stamp && memo.writeSeq === _kvWriteSeq) etag = memo.etag;
+          const memo = getFreshRouteEtagMemo("decl-index", stamp);
+          if (memo) etag = memo.etag;
         }
         if (!etag) etag = buildStrongEtag("di", idx);
         if (stamp) rememberRouteEtag("decl-index", stamp, etag);

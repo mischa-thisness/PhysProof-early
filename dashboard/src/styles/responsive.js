@@ -271,7 +271,7 @@ export const RESPONSIVE_CSS = String.raw`
 /* ===================================================================== */
 .nav-more-wrap { position: relative; display: inline-flex; }
 .nav-more-btn { font-family: inherit; gap: 4px; }
-.nav-more-btn .ps-caret { font-size: 8px; transition: transform .15s ease; }
+.nav-more-btn .ps-caret { font-size: 11px; transition: transform .15s ease; }
 .nav-more-btn[aria-expanded="true"] .ps-caret { transform: rotate(180deg); }
 .more-popover { min-width: 240px; max-width: min(360px, calc(100vw - 16px)); }
 .more-section + .more-section { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 4px; }

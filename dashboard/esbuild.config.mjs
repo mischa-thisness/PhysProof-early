@@ -141,6 +141,16 @@ function bundledRoadmap() {
 }
 const BUNDLED_ROADMAP = bundledRoadmap();
 
+// Precompute SPA_CSS_HASH and SPA_JS_HASH via node:crypto at build time so the
+// Cloudflare Worker never runs pure-JS SHA-256 over ~2.3 MB on isolate cold start.
+globalThis.__BUILD_SPA_CSS_HASH__ = '';
+globalThis.__BUILD_SPA_JS_HASH__ = '';
+const { SPA_CSS, SPA_JS } = await import('./src/html/shell.js');
+delete globalThis.__BUILD_SPA_CSS_HASH__;
+delete globalThis.__BUILD_SPA_JS_HASH__;
+const BUILD_SPA_CSS_HASH = createHash('sha256').update(SPA_CSS, 'utf8').digest('hex').slice(0, 16);
+const BUILD_SPA_JS_HASH = createHash('sha256').update(SPA_JS, 'utf8').digest('hex').slice(0, 16);
+
 // ---------------------------------------------------------------------------
 // Stage 2 — the Worker (unchanged apart from the plugin and the roadmap define).
 // ---------------------------------------------------------------------------
@@ -153,7 +163,11 @@ await build({
   target: 'es2022',
   loader: { '.woff2': 'binary', '.html': 'text', '.md': 'text', '.bib': 'text', '.tex': 'text', '.pdf': 'binary', '.zip': 'binary' },
   plugins: [atlasVirtualModules],
-  define: { __PP_BUNDLED_ROADMAP__: JSON.stringify(BUNDLED_ROADMAP) },
+  define: {
+    __PP_BUNDLED_ROADMAP__: JSON.stringify(BUNDLED_ROADMAP),
+    __BUILD_SPA_CSS_HASH__: JSON.stringify(BUILD_SPA_CSS_HASH),
+    __BUILD_SPA_JS_HASH__: JSON.stringify(BUILD_SPA_JS_HASH),
+  },
   // CRITICAL: minify MUST be true. Changing to false breaks the build output
   // format and causes blank pages in production (Session 163 incident).
   // validate-dashboard-js.js enforces this as a pre-deploy gate.

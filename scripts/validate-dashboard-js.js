@@ -435,6 +435,7 @@ function checkTypographyFloor() {
   const targets = [
     path.join(srcDir, 'styles', 'base.js'),
     path.join(srcDir, 'styles', 'design-system.js'),
+    path.join(srcDir, 'styles', 'responsive.js'),
     path.join(srcDir, 'results', 'style.js'),
   ];
   const fsRe = /(?:^|[;{])\s*font-size\s*:\s*(?<![0-9.])(?:0|[0-9](?:\.[0-9]+)?|10(?:\.[0-9]+)?)px\b/;
