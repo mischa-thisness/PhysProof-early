@@ -30,7 +30,12 @@ fi
 # "integer expression expected" (same fix as lake-build.sh lines ~131-138).
 ERRORS=$(echo "$OUTPUT" | grep -c "error:" 2>/dev/null || true)
 WARNINGS=$(echo "$OUTPUT" | grep -c "warning:" 2>/dev/null || true)
-SORRY_WARNS=$(echo "$OUTPUT" | grep -c "uses 'sorry'" 2>/dev/null || true)
+# Lean prints this warning with backticks (declaration uses `sorry`); older
+# toolchains used straight quotes. The straight-quote-only pattern matched
+# nothing, so a module that uses sorry was reported as "0 sorry's". Match
+# either quote. scripts/brute-prove.py carries the same fix (s901).
+SORRY_WARN_RE='declaration uses [`'\'']sorry[`'\'']'
+SORRY_WARNS=$(echo "$OUTPUT" | grep -c "$SORRY_WARN_RE" 2>/dev/null || true)
 ERRORS=${ERRORS:-0}
 WARNINGS=${WARNINGS:-0}
 SORRY_WARNS=${SORRY_WARNS:-0}
