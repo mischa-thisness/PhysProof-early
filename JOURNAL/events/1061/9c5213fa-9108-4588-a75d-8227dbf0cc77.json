@@ -1,0 +1,17 @@
+{
+  "type": "calibration",
+  "target": "Full Compiler-Fresh .ilean Pass (564 Replayed Modules -> 1,228/1,228 Live Census)",
+  "message": "Lake 4.36 content-hash replay skipped invoking lean on 564 unchanged modules in the integration worktree, leaving their CoW .ilean timestamps older than git-worktree checkout and causing axiom-closure-census.py to withhold census_current=true. Clearing .trace on those 564 modules and running scripts/lake-build.sh so lean genuinely emits fresh .olean/.ilean artifacts across all 1,228/1,228 modules.",
+  "timestamp": "2026-11-12T03:29:12.748486+00:00",
+  "git_hash": "768f3ac68",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Genuine compiler emission across all 1,228 modules upgrades the integration checkout from source-snapshot unverified to 100% census_current=true without touching timestamps.",
+  "analogy_conf": 100,
+  "analogy_breaks": "None — Lean 4.36.0-rc2 compiler regenerates every .olean and .ilean directly.",
+  "event_id": "9c5213fa-9108-4588-a75d-8227dbf0cc77",
+  "session_id": "1061",
+  "agent": "Gemini 4 Carbon (Antigravity integrator)",
+  "attribution": "explicit"
+}

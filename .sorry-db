@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T00:06:12.835105",
+  "generated": "2026-11-09T15:44:23.236105",
   "stats": {
     "total": 9,
     "open": 8,
@@ -47670,6 +47670,55 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean",
+      "body": "# StacksCore Double Complexes, Spectral Sequences & Derived Exact Couples\n\nPure-kernel port of `AxiomMath/Stacks` (`StacksCore/Algebra/Homology/*`) to\nLean `v4.36.0-rc2`, providing `DoubleComplex \u2243 HomologicalComplex\u2082`, ungraded\nspectral sequences (`Stacks 011N`), and exact couples with their derived-couple\nendofunctor (`Stacks 011Q`, `011R`).",
+      "id": "stacks_core_spectral_sequence",
+      "label": "StacksCore Double Complexes, Spectral Sequences & Derived Exact Couples",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "phys_tag_attribute",
+        "assert_pure_kernel"
+      ],
+      "desc": "Pure-kernel port of AxiomMath/Stacks StacksCore homological algebra bricks",
+      "relevance": "Complements PhysProof's CechSetCohomology and SheafOfSorries with abelian",
+      "ref": "PhysProof/CategoryTheory/CechSetCohomology.lean, PhysProof/Util/PhysTagAttribute.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Stacks Project, Tag 012Y: Double complexes",
+          "url": "https://stacks.math.columbia.edu/tag/012Y",
+          "type": "doc"
+        },
+        {
+          "title": "Stacks Project, Tag 011N: Spectral sequences",
+          "url": "https://stacks.math.columbia.edu/tag/011N",
+          "type": "doc"
+        },
+        {
+          "title": "Stacks Project, Tag 011Q: Exact couples",
+          "url": "https://stacks.math.columbia.edu/tag/011Q",
+          "type": "doc"
+        },
+        {
+          "title": "Stacks Project, Tag 011R: Derived exact couple",
+          "url": "https://stacks.math.columbia.edu/tag/011R",
+          "type": "doc"
+        },
+        {
+          "title": "Axiom Math 2026: Stacks Project in Lean",
+          "url": "https://github.com/AxiomMath/Stacks",
+          "type": "code"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
       "id": "moser_spindle",
       "label": "Moser Spindle (chromatic number of the plane, lower bound)",
@@ -63957,6 +64006,45 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Topology/StacksCoreCover.lean",
+      "body": "# StacksCore Open-Cover Shrinking & Basis Refinement\n\nPure-kernel topological cover and refinement infrastructure ported from\n`AxiomMath/Stacks` (`StacksCore/Topology/*`) to Lean `v4.36.0-rc2`, tagged with\n`@[phys_tier kernel_pure]` and `@[lit_ref]`.",
+      "id": "stacks_core_cover",
+      "label": "StacksCore Open-Cover Shrinking & Basis Refinement",
+      "phase": 1,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "phys_tag_attribute",
+        "assert_pure_kernel"
+      ],
+      "desc": "Pure-kernel port of AxiomMath/Stacks StacksCore topology cover/refinement lemmas",
+      "relevance": "Supplies index-preserving open-cover shrinking (closure (V i) \u2286 U i), basis",
+      "ref": "PhysProof/CategoryTheory/CechSetCohomology.lean, PhysProof/Util/PhysTagAttribute.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Stacks Project, Tag 09UV: Shrinking an open cover",
+          "url": "https://stacks.math.columbia.edu/tag/09UV",
+          "type": "doc"
+        },
+        {
+          "title": "Stacks Project, Tag 004Q: Refining a cover by a basis",
+          "url": "https://stacks.math.columbia.edu/tag/004Q",
+          "type": "doc"
+        },
+        {
+          "title": "Axiom Math 2026: Stacks Project in Lean",
+          "url": "https://github.com/AxiomMath/Stacks",
+          "type": "code"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Util/AssertNotAxiom.lean",
       "body": "# assert_not_axiom\n\nA build-gated command asserting a declaration is free of a named axiom.",
       "id": "assert_not_axiom",
@@ -64080,6 +64168,37 @@
           "title": "de Moura & Ullrich, The Lean 4 Theorem Prover and Programming Language, CADE 28 (2021)",
           "url": "https://doi.org/10.1007/978-3-030-79876-5_37",
           "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Util/PhysTagAttribute.lean",
+      "body": "# Elaborator Tag, Literature & Tier Attributes\n\nCompile-time environment extensions for `kernel_pure` vs. `frontier` tier exposure,\nprefixed PhysProof tags (`@[phys_tag \"PP-xxxx\"]`), and structured literature\ncitations (`@[lit_ref]`).",
+      "id": "phys_tag_attribute",
+      "label": "Elaborator Tag, Literature & Tier Attributes",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [],
+      "desc": "Compile-time elaborator attributes @[phys_tier], @[phys_tag], and @[lit_ref] with PersistentEnvExtension tracking, 24-char clause validation, and kernel_pure tier verification.",
+      "relevance": "Exposes kernel_pure vs. frontier tiers inside PhysProof's single library and provides Lean environment extensions validated during elaboration.",
+      "ref": "PhysProof/Util/AssertPureKernel.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Axiom Math 2026: The Stacks Project Formalized",
+          "url": "https://stacks.axiommath.ai/",
+          "type": "code"
+        },
+        {
+          "title": "Stacks Project: Tags and Cross-References",
+          "url": "https://stacks.math.columbia.edu/tags",
+          "type": "doc"
         }
       ],
       "axiom_count": 0,

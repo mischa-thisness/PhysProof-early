@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T07:08:22.973124+00:00",
+  "generated": "2026-11-09T22:45:17.827509+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -267,6 +267,7 @@
     "PhysProof.Axioms.MathLibDebt",
     "PhysProof.Bridge.QuantumInfoBridge",
     "PhysProof.CategoryTheory.CechSetCohomology",
+    "PhysProof.CategoryTheory.StacksCoreSpectralSequence",
     "PhysProof.Combinatorics.MoserSpindle",
     "PhysProof.Combinatorics.PlaneColoring.Assembly",
     "PhysProof.Combinatorics.PlaneColoring.Basic",
@@ -1058,12 +1059,14 @@
     "PhysProof.Targets.YangMillsMassGap",
     "PhysProof.Topology.PresentationVanKampen",
     "PhysProof.Topology.SphereCover",
+    "PhysProof.Topology.StacksCoreCover",
     "PhysProof.Topology.TwoChartSimplyConnected",
     "PhysProof.Util.AssertNotAxiom",
     "PhysProof.Util.AssertNotVacuous",
     "PhysProof.Util.AssertPureKernel",
     "PhysProof.Util.AxiomCarriers",
     "PhysProof.Util.AxiomCooccurrence",
+    "PhysProof.Util.PhysTagAttribute",
     "PhysProof.Validation.AwarenessTest",
     "PhysProof.Validation.COVibrationTest",
     "PhysProof.Validation.CognitiveArchitectureTest",
@@ -2975,6 +2978,14 @@
     {
       "from": "PhysProof.CategoryTheory.CechSetCohomology",
       "to": "PhysProof.Foundations.Awareness.Core"
+    },
+    {
+      "from": "PhysProof.CategoryTheory.StacksCoreSpectralSequence",
+      "to": "PhysProof.Util.PhysTagAttribute"
+    },
+    {
+      "from": "PhysProof.CategoryTheory.StacksCoreSpectralSequence",
+      "to": "PhysProof.Linter"
     },
     {
       "from": "PhysProof.Combinatorics.MoserSpindle",
@@ -9197,6 +9208,14 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Topology.StacksCoreCover",
+      "to": "PhysProof.Util.PhysTagAttribute"
+    },
+    {
+      "from": "PhysProof.Topology.StacksCoreCover",
+      "to": "PhysProof.Linter"
+    },
+    {
       "from": "PhysProof.Topology.TwoChartSimplyConnected",
       "to": "PhysProof.Topology.PresentationVanKampen"
     },
@@ -9206,6 +9225,10 @@
     },
     {
       "from": "PhysProof.Topology.TwoChartSimplyConnected",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Util.PhysTagAttribute",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -11182,21 +11205,21 @@
     }
   ],
   "stats": {
-    "node_count": 1212,
-    "edge_count": 2491,
-    "external_count": 611,
-    "total_bytes": 36352388,
-    "avg_bytes_per_module": 29993.7,
-    "root_count": 194,
+    "node_count": 1215,
+    "edge_count": 2496,
+    "external_count": 622,
+    "total_bytes": 36442678,
+    "avg_bytes_per_module": 29994.0,
+    "root_count": 196,
     "leaf_count": 58,
-    "max_fan_in": 375,
+    "max_fan_in": 376,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 101,
       "Analysis": 160,
       "Axioms": 2,
       "Bridge": 1,
-      "CategoryTheory": 1,
+      "CategoryTheory": 2,
       "Combinatorics": 10,
       "Computable": 2,
       "Foundations": 273,
@@ -11206,8 +11229,8 @@
       "Mathlib": 8,
       "Physics": 360,
       "Targets": 76,
-      "Topology": 3,
-      "Util": 5,
+      "Topology": 4,
+      "Util": 6,
       "Validation": 142,
       "Wheeler": 8
     },
@@ -11376,7 +11399,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        375
+        376
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -11384,7 +11407,7 @@
       ],
       [
         "PhysProof.Linter",
-        62
+        64
       ],
       [
         "PhysProof.Validation.Falsifiability",
@@ -11564,6 +11587,7 @@
     "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
     "PhysProof.Axioms.DegenerateStatements",
     "PhysProof.Bridge.QuantumInfoBridge",
+    "PhysProof.CategoryTheory.StacksCoreSpectralSequence",
     "PhysProof.Combinatorics.PlaneColoring.Bounds",
     "PhysProof.Computable.HydrogenDiracEnclosure",
     "PhysProof.Foundations.Awareness.FixedPoint",
@@ -11704,6 +11728,7 @@
     "PhysProof.Targets.LatticeGapStatementAuditTargets",
     "PhysProof.Targets.PregeometryTarget",
     "PhysProof.Targets.SpectralGapHierarchy",
+    "PhysProof.Topology.StacksCoreCover",
     "PhysProof.Util.AxiomCarriers",
     "PhysProof.Util.AxiomCooccurrence",
     "PhysProof.Validation.CondensedMatter.CasimirCalibrationBridge",

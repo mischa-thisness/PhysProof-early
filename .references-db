@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T00:05:56.390736",
+  "generated": "2026-11-09T15:45:26.204228",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -3589,6 +3589,29 @@
         "confidence": 78,
         "breaks": "The analogy shows degree 0 and 1 faithfully but hides that our \"relabelings\" are constant per district-pair rather than varying street-by-street, and degree 2 (the triple-overlap obstruction) has no everyday stitching counterpart in the district-map picture \u2014 its nontrivial example (four districts arranged as a hollow tetrahedron whose global twist cannot be undone) is checked in the kernel but the map analogy genuinely runs out there.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"40\" cy=\"16\" r=\"7\" stroke=\"var(--green)\"/>\n  <circle cx=\"22\" cy=\"52\" r=\"7\" stroke=\"var(--green)\"/>\n  <circle cx=\"58\" cy=\"52\" r=\"7\" stroke=\"var(--green)\"/>\n  <line x1=\"35\" y1=\"22\" x2=\"27\" y2=\"46\" stroke=\"var(--text2)\"/>\n  <line x1=\"45\" y1=\"22\" x2=\"53\" y2=\"46\" stroke=\"var(--text2)\"/>\n  <line x1=\"29\" y1=\"54\" x2=\"51\" y2=\"54\" stroke=\"var(--text2)\"/>\n  <path d=\"M36 34 L42 40 M42 34 L36 40\" stroke=\"var(--red)\" stroke-width=\"2\"/>\n  <circle cx=\"40\" cy=\"42\" r=\"26\" stroke=\"var(--amber)\" stroke-dasharray=\"3 4\"/>\n</svg>"
+      }
+    },
+    "PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Massey, \"Exact Couples in Algebraic Topology (Parts I and II)\", Ann. of Math. 56 (1952)",
+          "url": null,
+          "doi": "10.2307/1969805",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Foundational construction of the derived exact couple and its associated spectral sequence",
+          "urls": []
+        }
+      ],
+      "narrative": "In both mathematical physics (BRST\u2013anti-BRST gauge bicomplexes, \u010cech-de Rham\ndouble complexes) and PhysProof's metatheoretic sheaf of local-to-global proof\nobstructions (`SheafOfSorries.lean`, `CechSetCohomology.lean`), spectral\nsequences arise either from a double complex or from Massey's exact couple\ntriangle `A \u2192\u03b1 A \u2192g E \u2192f A`. This module ports the core homological algebra\nbricks from Axiom Math's `StacksCore/Algebra/Homology` library into PhysProof on\nLean `v4.36.0-rc2` under the Apache-2.0 license:\n1. **Stacks 012Y (`DoubleComplex` & `DoubleComplex.equivHomologicalComplex\u2082`):**\n   defines a `\u2124 \u00d7 \u2124`-graded double complex `(X p q, d\u2081, d\u2082)` with `d\u2081 \u2218 d\u2081 = 0`,\n   `d\u2082 \u2218 d\u2082 = 0`, and commuting squares `d\u2082 \u2218 d\u2081 = d\u2081 \u2218 d\u2082`, and constructs the\n   explicit bijection with Mathlib's complex-of-complexes\n   `HomologicalComplex\u2082 C (up \u2124) (up \u2124)`.\n2. **Stacks 011N (`Ungraded` Spectral Sequences):** specializes Mathlib's\n   `CategoryTheory.SpectralSequence` to the ungraded shape `ComplexShape.refl Unit`,\n   providing `(E_r, d_r)` with `d_r \u2218 d_r = 0`, `homologyIso : H(E_r) \u2245 E_{r+1}`,\n   and functorial page transition compatibility `Hom.homologyMap_comm`.\n3. **Stacks 011Q & 011R (`ExactCouple`, `derived`, `derivedFunctor`):** formalizes\n   exact couples `(A, E, \u03b1, f, g)` in an arbitrary abelian category `C`, proves\n   the subobject identities `Ker d = f\u207b\u00b9(Ker g) = f\u207b\u00b9(Im \u03b1)` and\n   `Im d = g(Im f) = g(Ker \u03b1)` for `d = g \u2218 f`, constructs the derived exact\n   couple `(Im \u03b1, Ker d / Im d, \u03b1', f', g')` using Mathlib's diagram-chase\n   refinements (`ShortComplex.exact_iff_exact_up_to_refinements`) without\n   pseudoelements, and packages derivation into the endofunctor\n   `derivedFunctor : ExactCouple C \u2964 ExactCouple C`.\nEvery declaration in this module except the private helper\n`factorThruImage_comp_eq_of_comp_\u03b9` and generated `simps`/`reassoc` lemmas is tagged\n`@[phys_tier kernel_pure]` and verified\npure-kernel by `verify_phys_tier_kernel_pure` and `assert_pure_kernel`.",
+      "plain": {
+        "text": "Picture a two-way ledger grid (**DoubleComplex**) where every row step and every\ncolumn step square to zero, alongside a three-corner gear triangle `A \u2192 A \u2192 E \u2192 A`\n(**ExactCouple**) where the output of each gear is the exact dead-zone of the next.\nTurning the crank once on the gear triangle compresses `A` to its image `Im \u03b1` and\nreplaces `E` by the surviving cohomology `Ker d / Im d`, producing a brand-new exact\ngear triangle (**derived**)\u2014the engine that generates page after page of a spectral\nsequence.\n\n  (`exact_\u03b1'`, `exact_g'`, `exact_f'`) is proved in an arbitrary abelian category\n  via epimorphic refinements (`exact_up_to_refinements`) rather than elements.",
+        "confidence": 88,
+        "breaks": "The gear metaphor does not show that exactness of the derived couple",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"\n  stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"24\" cy=\"24\" r=\"6\" stroke=\"var(--green)\"/>\n  <circle cx=\"56\" cy=\"24\" r=\"6\" stroke=\"var(--green)\"/>\n  <circle cx=\"40\" cy=\"56\" r=\"7\" stroke=\"var(--amber)\"/>\n  <line x1=\"30\" y1=\"24\" x2=\"50\" y2=\"24\" stroke=\"var(--green)\"/>\n  <polyline points=\"46,21 50,24 46,27\" stroke=\"var(--green)\"/>\n  <line x1=\"53\" y1=\"30\" x2=\"44\" y2=\"50\" stroke=\"var(--text2)\"/>\n  <polyline points=\"43,45 44,50 48,47\" stroke=\"var(--text2)\"/>\n  <line x1=\"36\" y1=\"50\" x2=\"27\" y2=\"30\" stroke=\"var(--text2)\"/>\n  <polyline points=\"26,35 27,30 31,33\" stroke=\"var(--text2)\"/>\n</svg>"
       }
     },
     "PhysProof/Combinatorics/MoserSpindle.lean": {
@@ -19479,6 +19502,15 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"10\" y1=\"68\" x2=\"70\" y2=\"68\" stroke=\"var(--text2)\"/>\n  <line x1=\"22\" y1=\"44\" x2=\"62\" y2=\"44\" stroke=\"var(--green)\" stroke-width=\"2.6\"/>\n  <line x1=\"26\" y1=\"32\" x2=\"58\" y2=\"32\" stroke=\"var(--text2)\"/>\n  <line x1=\"26\" y1=\"23\" x2=\"58\" y2=\"23\" stroke=\"var(--text2)\"/>\n  <g stroke=\"var(--green)\">\n    <line x1=\"14\" y1=\"67\" x2=\"14\" y2=\"45\"/>\n    <path d=\"M11 49 l3 -4 l3 4\"/>\n    <path d=\"M11 63 l3 4 l3 -4\"/>\n  </g>\n</svg>"
       }
     },
+    "PhysProof/Topology/StacksCoreCover.lean": {
+      "narrative": "Constructive gauge theory and principal bundle trivializations (Yang-Mills\nCharter Layer 7) repeatedly require refining or shrinking an open cover without\nlosing track of its index set or local compactness. This module ports four\nhuman-reviewed topological results from Axiom Math's `StacksCore/Topology`\nlibrary, and registers four Mathlib declarations under their Stacks tags, into PhysProof\non Lean `v4.36.0-rc2` under the Apache-2.0 license:\n1. **Stacks 09UV (`relatively_compact_refinement`):** every open cover `U : I \u2192 Set X`\n   of a compact Hausdorff space admits an open cover `V : I \u2192 Set X` with the\n   *same index set* `I` such that `closure (V i) \u2286 U i` for every `i`, proved by\n   extracting a finite subcover, replacing off-subcover charts by `\u2205` to make the\n   cover point-finite, and applying the shrinking lemma.\n2. **Stacks 004Q (`refine_open_cover_by_basis`):** any open cover `\ud835\udce4 : I \u2192 Set X`\n   of an open subset `U` is refined by the basis elements contained in some `\ud835\udce4 i`.\n3. **Stacks 0D5P (`isTopologicalBasis_generateFrom`):** a covering family closed\n   under local pairwise intersection refinement forms a topological basis for\n   `TopologicalSpace.generateFrom B`.\n4. **Stacks 0068 (`LocallyCompactSpace`) and `IsOpenMap.hasBasis_nhds_isOpen_isCompact`:**\n   registers `LocallyCompactSpace` on Tag 0068 and proves the companion lemma that a\n   continuous open surjection pushes forward a fundamental system of compact open\n   neighbourhoods.\n5. **Stacks 005N, 08ZZ, 0BDS, 005D:** cross-reference registrations connecting\n   Mathlib's `generalized_tube_lemma`, `exists_finite_nonempty_disjoint_clopen_cover`,\n   `LocallyFinite`, and `CompactSpace.iInter_nonempty` to their canonical Stacks tags.\nEvery declaration in this file is verified pure-kernel (`verify_phys_tier_kernel_pure` and\n`assert_pure_kernel`).",
+      "plain": {
+        "text": "When patching together local coordinate charts on a curved space, two things can go\nwrong at the seams: a chart's boundary can touch the edge where its coordinates blow\nup, or the charts can be too coarse to fit a standard grid. The **shrinking lemma**\n(Stacks 09UV) pulls every chart slightly inward so its closed boundary sits safely\ninside the original chart without changing the chart labels, while **basis refinement**\n(Stacks 004Q) replaces arbitrary open patches with standard grid blocks that still\ncover the whole space.\n\n  09UV starts with an arbitrary index type `I` and uses compactness to zero out all\n  but finitely many indices before applying the point-finite shrinking lemma.",
+        "confidence": 90,
+        "breaks": "The seam-shrinking picture shows finite patches on a surface, whereas Stacks",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"\n  stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"32\" cy=\"40\" r=\"22\" stroke=\"var(--text2)\" stroke-dasharray=\"3 3\"/>\n  <circle cx=\"32\" cy=\"40\" r=\"16\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <circle cx=\"50\" cy=\"40\" r=\"20\" stroke=\"var(--text2)\" stroke-dasharray=\"3 3\"/>\n  <circle cx=\"50\" cy=\"40\" r=\"14\" stroke=\"var(--amber)\" stroke-width=\"2\"/>\n  <line x1=\"21\" y1=\"22\" x2=\"25\" y2=\"27\" stroke=\"var(--green)\"/>\n  <line x1=\"59\" y1=\"23\" x2=\"55\" y2=\"28\" stroke=\"var(--amber)\"/>\n</svg>"
+      }
+    },
     "PhysProof/Util/AssertNotAxiom.lean": {
       "references": [
         {
@@ -19586,6 +19618,15 @@
         "confidence": 88,
         "breaks": "The metaphor's \"explosion\" is a derivation of `False`, which is silent",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"20\" cy=\"12\" r=\"3.4\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"12\" r=\"3.4\" stroke=\"var(--text2)\"/>\n  <circle cx=\"60\" cy=\"12\" r=\"3.4\" stroke=\"var(--text2)\"/>\n  <line x1=\"19\" y1=\"15.2\" x2=\"15\" y2=\"40\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"15.4\" x2=\"40\" y2=\"40\" stroke=\"var(--green)\"/>\n  <line x1=\"59.2\" y1=\"15.2\" x2=\"52\" y2=\"38\" stroke=\"var(--red)\" stroke-width=\"2.4\"/>\n  <line x1=\"61\" y1=\"15.2\" x2=\"68\" y2=\"38\" stroke=\"var(--red)\" stroke-width=\"2.4\"/>\n  <circle cx=\"14\" cy=\"46\" r=\"5\" stroke=\"var(--green)\"/>\n  <text x=\"14\" y=\"49.5\" font-size=\"7\" text-anchor=\"middle\" fill=\"var(--green)\" stroke=\"none\">A</text>\n  <circle cx=\"50\" cy=\"46\" r=\"5\" stroke=\"var(--red)\"/>\n  <text x=\"50\" y=\"49.5\" font-size=\"7\" text-anchor=\"middle\" fill=\"var(--red)\" stroke=\"none\">A</text>\n  <circle cx=\"70\" cy=\"46\" r=\"5\" stroke=\"var(--red)\"/>\n  <text x=\"70\" y=\"49.5\" font-size=\"7\" text-anchor=\"middle\" fill=\"var(--red)\" stroke=\"none\">B</text>\n  <circle cx=\"40\" cy=\"46\" r=\"5\" stroke=\"var(--green)\"/>\n  <text x=\"40\" y=\"49.5\" font-size=\"7\" text-anchor=\"middle\" fill=\"var(--green)\" stroke=\"none\">B</text>\n  <polyline points=\"10,62 14,66 20,57\" stroke=\"var(--green)\"/>\n  <polyline points=\"36,62 40,66 46,57\" stroke=\"var(--green)\"/>\n  <circle cx=\"60\" cy=\"64\" r=\"6.5\" stroke=\"var(--red)\" stroke-width=\"2.4\"/>\n  <line x1=\"55.4\" y1=\"59.4\" x2=\"64.6\" y2=\"68.6\" stroke=\"var(--red)\" stroke-width=\"2.4\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Util/PhysTagAttribute.lean": {
+      "narrative": "This module adapts the elaborator-level cross-reference and tier machinery of\nAxiom Math's Stacks Project in Lean into PhysProof while keeping a single Lean\nlibrary. Rather than splitting the repository into separate Lake packages that\nwould duplicate compilation, PhysProof exposes the `kernel_pure` versus `frontier`\ndistinction directly in the Lean environment via `@[phys_tier kernel_pure]` and\n`@[phys_tier frontier]` (`tierExt`), alongside `verify_phys_tier_kernel_pure`,\nwhich checks via `Lean.collectAxioms` that every `kernel_pure`-tagged declaration\nin the current module rests solely on Lean's three standard axioms (`propext`,\n`Classical.choice`, `Quot.sound`). Second, `@[phys_tag]` (`tagExt`) validates\n`PP-xxxx` tags (distinct from 4-character Stacks tags) and `@[lit_ref]`\n(`litRefExt`) records structured literature locators (`STACKS`, `EGA`, `SGA`,\n`YM`, `GJ`, `OS`, `SW`, `ITFROMBIT`, `AWARENESS`, `ELEPHANT`) at compile time,\nenforcing the 24-character clause-marker discipline from\n`StacksCore/Tactic/EgaSgaAttribute.lean` so optional comments name the exact\nclause realized (`\"(ii)\"`, `\"affine case\"`) rather than free-form prose.",
+      "plain": {
+        "text": "Think of a museum catalog where every artifact can carry three tamper-proof metal plates stamped at the foundry: whether its proof rests solely on Lean's standard kernel axioms (**kernel_pure**) or sits on the open research frontier (**frontier**), a prefixed catalog code (**phys_tag** `PP-xxxx`), and the exact book, chapter, and clause it realizes (**lit_ref**). Because the stamping machine is built into the Lean compiler itself, a malformed catalog code, a sprawling note where a short clause number belongs, or a non-standard axiom sneaking into a `kernel_pure` declaration stops compilation immediately.",
+        "confidence": 85,
+        "breaks": "The metal-plate image does not show that the annotations live inside serialized Lean PersistentEnvExtensions queryable across imports, nor that `kernel_pure` checks axiom closure (`Lean.collectAxioms`) rather than human semantic review.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"10\" y=\"14\" width=\"26\" height=\"52\" rx=\"3\" stroke=\"var(--green)\"/>\n  <line x1=\"15\" y1=\"24\" x2=\"31\" y2=\"24\" stroke=\"var(--green)\"/>\n  <line x1=\"15\" y1=\"32\" x2=\"27\" y2=\"32\" stroke=\"var(--text2)\"/>\n  <circle cx=\"23\" cy=\"50\" r=\"6\" stroke=\"var(--green)\"/>\n  <polyline points=\"20,50 22.2,52.4 26.5,47.5\" stroke=\"var(--green)\"/>\n  <rect x=\"44\" y=\"14\" width=\"26\" height=\"52\" rx=\"3\" stroke=\"var(--amber)\"/>\n  <line x1=\"49\" y1=\"24\" x2=\"65\" y2=\"24\" stroke=\"var(--amber)\"/>\n  <line x1=\"49\" y1=\"32\" x2=\"61\" y2=\"32\" stroke=\"var(--text2)\"/>\n  <polygon points=\"57,43 64,56 50,56\" stroke=\"var(--amber)\"/>\n  <line x1=\"36\" y1=\"40\" x2=\"44\" y2=\"40\" stroke=\"var(--text2)\" stroke-dasharray=\"2 2\"/>\n</svg>"
       }
     },
     "PhysProof/Validation/AwarenessTest.lean": {
@@ -25608,12 +25649,12 @@
     }
   },
   "stats": {
-    "files_with_references": 312,
-    "files_with_narratives": 400,
-    "files_with_plain": 556,
-    "total_entries": 1458,
+    "files_with_references": 313,
+    "files_with_narratives": 403,
+    "files_with_plain": 559,
+    "total_entries": 1459,
     "by_type": {
-      "PAPER": 1236,
+      "PAPER": 1237,
       "TEXTBOOK": 212,
       "EXPERIMENT": 3,
       "OPEN": 7

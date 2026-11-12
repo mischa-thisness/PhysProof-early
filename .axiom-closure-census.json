@@ -1,9 +1,9 @@
 {
  "query_scope": "declaring-module-v2-all-constants",
- "generated": "2026-11-07T07:08:43.933174+00:00",
- "lean_max_mtime": 1794034060.0643008,
- "scanned": 69216,
- "pure": 68571,
+ "generated": "2026-11-09T21:33:10.085186+00:00",
+ "lean_max_mtime": 1794259268.5834694,
+ "scanned": 69731,
+ "pure": 69086,
  "impure_count": 645,
  "coverage": {
   "query_scope": "declaring-module-v2-all-constants",
@@ -274,6 +274,7 @@
    "PhysProof.Axioms.MathLibDebt",
    "PhysProof.Bridge.QuantumInfoBridge",
    "PhysProof.CategoryTheory.CechSetCohomology",
+   "PhysProof.CategoryTheory.StacksCoreSpectralSequence",
    "PhysProof.Combinatorics.MoserSpindle",
    "PhysProof.Combinatorics.PlaneColoring.Assembly",
    "PhysProof.Combinatorics.PlaneColoring.Basic",
@@ -1065,12 +1066,14 @@
    "PhysProof.Targets.YangMillsMassGap",
    "PhysProof.Topology.PresentationVanKampen",
    "PhysProof.Topology.SphereCover",
+   "PhysProof.Topology.StacksCoreCover",
    "PhysProof.Topology.TwoChartSimplyConnected",
    "PhysProof.Util.AssertNotAxiom",
    "PhysProof.Util.AssertNotVacuous",
    "PhysProof.Util.AssertPureKernel",
    "PhysProof.Util.AxiomCarriers",
    "PhysProof.Util.AxiomCooccurrence",
+   "PhysProof.Util.PhysTagAttribute",
    "PhysProof.Validation.AwarenessTest",
    "PhysProof.Validation.COVibrationTest",
    "PhysProof.Validation.CognitiveArchitectureTest",
@@ -1222,7 +1225,7 @@
    "PhysProof.Wheeler.Simulation",
    "PhysProof.Wheeler.Thermodynamics"
   ],
-  "declarations": 69216,
+  "declarations": 69731,
   "complete": true
  },
  "impure": {
@@ -8081,6 +8084,10 @@
    "pure": 99,
    "impure": 0
   },
+  "PhysProof.CategoryTheory.StacksCoreSpectralSequence": {
+   "pure": 259,
+   "impure": 0
+  },
   "PhysProof.Combinatorics.MoserSpindle": {
    "pure": 47,
    "impure": 0
@@ -9446,7 +9453,7 @@
    "impure": 0
   },
   "PhysProof.Linter": {
-   "pure": 24,
+   "pure": 32,
    "impure": 0
   },
   "PhysProof.Mathlib.HilbertTensorProduct": {
@@ -11221,6 +11228,10 @@
    "pure": 40,
    "impure": 0
   },
+  "PhysProof.Topology.StacksCoreCover": {
+   "pure": 8,
+   "impure": 0
+  },
   "PhysProof.Topology.TwoChartSimplyConnected": {
    "pure": 29,
    "impure": 0
@@ -11243,6 +11254,10 @@
   },
   "PhysProof.Util.AxiomCooccurrence": {
    "pure": 18,
+   "impure": 0
+  },
+  "PhysProof.Util.PhysTagAttribute": {
+   "pure": 240,
    "impure": 0
   },
   "PhysProof.Validation.AwarenessTest": {
@@ -11846,8 +11861,8 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1794034247.5585623,
+ "olean_max_mtime": 1794259906.855209,
  "binding_storage": "pure-sibling-v1",
- "binding_sha256": "bb4de00e78ebbd6e4c671645ccce4ad830e7426aaf22ae006460a1a89203833c",
- "census_id": "28a436a15733c94bdfd3d87c25aaae328304484a91615d4b4cd306e82215e833"
+ "binding_sha256": "b4a9d0b2a6941bf4daf7e153c8a737cfb0b2f0465e9205bd6b67d2e225ed06ad",
+ "census_id": "2337c2c53c2c49dbc32366a095062d57c8a23f6f6f27b6379b3bd74b137c9fbc"
 }

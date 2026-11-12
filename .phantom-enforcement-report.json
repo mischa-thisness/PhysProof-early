@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T01:18:01.413558+00:00",
+  "generated": "2026-11-09T21:34:31.428882+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -220,6 +220,20 @@
       "line": 43,
       "claim_phrase": "at compile time",
       "claim_excerpt": "at the contract still **says something** \u2014 stamping the ones whose terms are intact and rejecting any one quietly blanked down to \"I promise that something exists.\" This file runs exactly that check, at compile time, on the project's four headline results: it fails the whole build if any of their conclusions has been s",
+      "backing_type": null,
+      "backing_type_site": null,
+      "backing_kind": null,
+      "backing_body": null,
+      "why": "no type defined in this repo could be matched to the claim; as written it is unverifiable",
+      "hedged": false
+    },
+    {
+      "severity": "medium",
+      "kind": "claim_without_resolvable_type",
+      "file": "PhysProof/Util/PhysTagAttribute.lean",
+      "line": 37,
+      "claim_phrase": "at compile time",
+      "claim_excerpt": "gs (distinct from 4-character Stacks tags) and `@[lit_ref]` (`litRefExt`) records structured literature locators (`STACKS`, `EGA`, `SGA`, `YM`, `GJ`, `OS`, `SW`, `ITFROMBIT`, `AWARENESS`, `ELEPHANT`) at compile time, enforcing the 24-character clause-marker discipline from `StacksCore/Tactic/EgaSgaAttribute.lean` so op",
       "backing_type": null,
       "backing_type_site": null,
       "backing_kind": null,
@@ -704,17 +718,17 @@
     }
   ],
   "stats": {
-    "files_scanned": 1201,
-    "type_formers_found": 751,
+    "files_scanned": 1215,
+    "type_formers_found": 769,
     "decorative_type_formers": 8,
-    "enforcement_claims_found": 29,
+    "enforcement_claims_found": 30,
     "claims_corroborated_by_rigid_type": 10,
-    "claims_unresolvable": 19,
-    "parse_failures": 223,
+    "claims_unresolvable": 20,
+    "parse_failures": 233,
     "parse_failures_typelike": 8,
     "critical": 0,
     "high": 1,
-    "medium": 19,
+    "medium": 20,
     "informational": 17
   }
 }

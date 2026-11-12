@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T01:18:11.551032+00:00",
+  "generated": "2026-11-09T21:34:39.391151+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -2329,7 +2329,7 @@
           "bracket": "(",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -2355,65 +2355,6 @@
         }
       ],
       "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianM"
-    },
-    {
-      "name": "PhysProof.LCQFT.relative_cauchy_evolution_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 667,
-      "kind": "theorem",
-      "tier": "premise_currently_unsuppliable",
-      "severity": "medium",
-      "proof_state": "closed",
-      "sorry_db_status": "done",
-      "premises_in_repo": 4,
-      "unsuppliable": [
-        "PhysProof.LCQFT.IsCauchyMorphism"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.LCQFT.LocCovQFTTheory",
-          "base": "LocCovQFTTheory",
-          "bracket": "(",
-          "binder": "A : LocCovQFTTheory",
-          "state": "supplied",
-          "producer_count": 2,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:394",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.LCQFT.GlobHypSpacetime",
-          "base": "GlobHypSpacetime",
-          "bracket": "(",
-          "binder": "M N : GlobHypSpacetime",
-          "state": "supplied",
-          "producer_count": 5,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:151",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.LCQFT.LocMorphism",
-          "base": "LocMorphism",
-          "bracket": "(",
-          "binder": "f : LocMorphism M N",
-          "state": "supplied",
-          "producer_count": 8,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:202",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.LCQFT.IsCauchyMorphism",
-          "base": "IsCauchyMorphism",
-          "bracket": "(",
-          "binder": "hf : IsCauchyMorphism M N f",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:383",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(A : LocCovQFTTheory) (M N : GlobHypSpacetime) (f : LocMorphism M N) (hf : IsCauchyMorphism M N f) : \u2200 (b : A.algebra N), \u2203 (a : A.algebra M), A.push f a = b := by"
     },
     {
       "name": "PhysProof.it_from_bit_bridge",
@@ -2585,7 +2526,7 @@
           "bracket": "[",
           "binder": "CompactSimpleLieGroup G",
           "state": "supplied",
-          "producer_count": 21,
+          "producer_count": 23,
           "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:237",
           "defined_kind": "class"
         },
@@ -2655,7 +2596,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle PUnit.{1} P P",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -2715,7 +2656,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -3906,7 +3847,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle PUnit.{1} P P",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -3955,7 +3896,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4004,7 +3945,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4053,7 +3994,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4102,7 +4043,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4151,7 +4092,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4200,7 +4141,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4249,7 +4190,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4298,7 +4239,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4347,7 +4288,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4396,7 +4337,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4445,7 +4386,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4494,7 +4435,7 @@
           "bracket": "(",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4599,6 +4540,45 @@
         }
       ],
       "signature_preview": "{H_space : Type*} [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (H_crystal : UnboundedOperator H_space) (hsa : H_crystal.IsSelfAdjoint) (E : SpectralMeasure H_crystal hsa) (\u0394 : \u211d) (hg"
+    },
+    {
+      "name": "PhysProof.LCQFT.traceCon_of_rel",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean",
+      "line": 554,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.LCQFT.traceRel"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.LCQFT.CausalGlobHyp",
+          "base": "CausalGlobHyp",
+          "bracket": "(",
+          "binder": "M : CausalGlobHyp",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean:244",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.LCQFT.traceRel",
+          "base": "traceRel",
+          "bracket": "(",
+          "binder": "h : traceRel M u v",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean:544",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(M : CausalGlobHyp) {u v : FreeMonoid M.carrier} (h : traceRel M u v) : traceCon M u v := Con.conGen_le.1 le_rfl u v h"
     },
     {
       "name": "PhysProof.WightmanTheory.isNonGaussian_implies_field_nonzero",
@@ -4976,7 +4956,7 @@
           "bracket": "[",
           "binder": "CompactSimpleLieGroup G",
           "state": "supplied",
-          "producer_count": 21,
+          "producer_count": 23,
           "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:237",
           "defined_kind": "class"
         },
@@ -6093,11 +6073,11 @@
       "is_opaque_prop": false
     },
     {
-      "symbol": "PhysProof.LCQFT.IsCauchyMorphism",
-      "base": "IsCauchyMorphism",
+      "symbol": "PhysProof.LCQFT.traceRel",
+      "base": "traceRel",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:383",
+      "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean:544",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -6204,29 +6184,29 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 335,
-    "total_occurrences": 18989,
+    "distinct_symbols": 341,
+    "total_occurrences": 19114,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Finset",
-        3315
+        3333
       ],
       [
         "Fin",
-        1582
+        1594
       ],
       [
         "List",
-        1074
+        1091
       ],
       [
         "Set",
-        985
+        1001
       ],
       [
         "Measurable",
-        582
+        585
       ],
       [
         "Matrix",
@@ -6238,7 +6218,7 @@
       ],
       [
         "Fintype",
-        486
+        489
       ],
       [
         "h",
@@ -6250,15 +6230,15 @@
       ],
       [
         "NormedAddCommGroup",
-        378
+        379
+      ],
+      [
+        "Nat",
+        364
       ],
       [
         "EuclideanSpace",
         357
-      ],
-      [
-        "Nat",
-        346
       ],
       [
         "InnerProductSpace",
@@ -6266,39 +6246,39 @@
       ],
       [
         "Measure",
-        328
+        330
+      ],
+      [
+        "\u03b9",
+        320
       ],
       [
         "DecidableEq",
         310
       ],
       [
-        "\u03b9",
-        299
-      ],
-      [
         "TopologicalSpace",
-        259
+        264
       ],
       [
         "CompleteSpace",
-        239
+        261
       ],
       [
         "ProbDistribution",
         211
       ],
       [
-        "Continuous",
-        197
+        "NeZero",
+        200
       ],
       [
-        "NeZero",
-        197
+        "Continuous",
+        199
       ],
       [
         "Bool",
-        188
+        192
       ],
       [
         "Disjoint",
@@ -6310,7 +6290,11 @@
       ],
       [
         "\u03b1",
-        129
+        133
+      ],
+      [
+        "P",
+        124
       ],
       [
         "Option",
@@ -6318,21 +6302,17 @@
       ],
       [
         "IsProbabilityMeasure",
-        121
+        122
       ],
       [
-        "P",
+        "UInt8",
         114
-      ],
-      [
-        "Integrable",
-        109
       ]
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 262,
-    "total_occurrences": 9526,
+    "distinct_symbols": 266,
+    "total_occurrences": 9766,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -6345,7 +6325,7 @@
       ],
       [
         "E",
-        523
+        551
       ],
       [
         "L",
@@ -6357,11 +6337,11 @@
       ],
       [
         "Site",
-        252
+        260
       ],
       [
         "ConfigSpace",
-        222
+        233
       ],
       [
         "BoseFockSpace",
@@ -6373,7 +6353,7 @@
       ],
       [
         "MinkowskiSpace",
-        175
+        184
       ],
       [
         "regionAlgebra",
@@ -6385,7 +6365,7 @@
       ],
       [
         "Group",
-        141
+        142
       ],
       [
         "Operator",
@@ -6400,27 +6380,31 @@
         140
       ],
       [
+        "F",
+        126
+      ],
+      [
         "Edge",
         110
       ],
       [
-        "F",
-        104
-      ],
-      [
         "C",
-        98
+        101
       ],
       [
         "SpinLabel",
         94
       ],
       [
-        "Stmt",
+        "TorusPlaq",
+        91
+      ],
+      [
+        "unitary",
         90
       ],
       [
-        "TorusPlaq",
+        "Stmt",
         90
       ],
       [
@@ -6429,7 +6413,11 @@
       ],
       [
         "GaugeGroup",
-        84
+        86
+      ],
+      [
+        "X",
+        85
       ],
       [
         "Vec",
@@ -6446,14 +6434,6 @@
       [
         "Spacetime",
         75
-      ],
-      [
-        "ScalarFockSpace",
-        70
-      ],
-      [
-        "Op",
-        70
       ]
     ]
   },
@@ -6514,15 +6494,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 1201,
-    "declarations_parsed": 37515,
-    "prop_valued_defs": 152,
-    "prop_def_unfoldings": 182,
-    "definition_sites": 7533,
-    "producer_symbols": 2011,
-    "theorems_with_premises": 15330,
+    "files_scanned": 1215,
+    "declarations_parsed": 38093,
+    "prop_valued_defs": 158,
+    "prop_def_unfoldings": 189,
+    "definition_sites": 7686,
+    "producer_symbols": 2057,
+    "theorems_with_premises": 15535,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 9526,
+    "data_alias_premises_skipped": 9766,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
     "findings_total": 149,

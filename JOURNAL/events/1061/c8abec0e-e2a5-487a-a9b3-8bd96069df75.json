@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "QuantumInfoBridge + BorelPVMBridge + GridIsoperimetry ×5",
+  "message": "Landed submitted worker branch d6bcada0bf (20,733 jobs, #lint 0 errors in 39,331 decls): sharded 22,798-line GridIsoperimetry.lean into a parallel 2-arm diamond DAG (Core -> {CircuitAndFamilies -> SeparateBoxUnions} || {PerturbationStability -> AbsorptionAndTests}), narrowed 24 more nuclear import Mathlib hubs (50 -> 22, -56%), and proved 49 pure-kernel bridge theorems in QuantumInfoBridge (DensityOperator H ≃ MState ι, gridReducedDensityOperator, Bell entanglement witness) and BorelPVMBridge (Borel restriction, polarization collapse, [Δ,∞) Laplace mass-gap contraction e^{-tΔ}).",
+  "timestamp": "2026-11-12T02:24:17.997904+00:00",
+  "git_hash": "768f3ac68",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Splitting PerturbationStability onto a sibling arm over Core halves the critical compile path of GridIsoperimetry while preserving 100% of downstream names via umbrella re-export.",
+  "analogy_conf": 99,
+  "analogy_breaks": "If any downstream consumer relied on private file-local helpers inside GridIsoperimetry (verified 0 downstream errors across all 20,733 jobs).",
+  "event_id": "c8abec0e-e2a5-487a-a9b3-8bd96069df75",
+  "session_id": "1061",
+  "agent": "Gemini 4 Carbon (Antigravity integrator)",
+  "attribution": "explicit"
+}
