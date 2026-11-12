@@ -313,6 +313,7 @@ import PhysProof.Analysis.SpectralTheory.BoundedTransformLift
 import PhysProof.Analysis.SpectralTheory.SpectralUniqueness
 import PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
 import PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport
+import PhysProof.Analysis.UnboundedOperator.BorelPVMBridge
 import PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration
 import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
 
@@ -418,6 +419,7 @@ import PhysProof.Physics.Quantum.GridLocalExpectations
 import PhysProof.Physics.Quantum.GridVariational
 import PhysProof.Physics.Quantum.GridOrthogonalGapStability
 import PhysProof.Physics.Quantum.GridOrthogonalGapFidelity
+import PhysProof.Physics.Quantum.QuantumInfoBridge
 import PhysProof.Targets.GridAreaLaw
 import PhysProof.Targets.GridCircuitBoundary
 import PhysProof.Targets.GridHalfCut
