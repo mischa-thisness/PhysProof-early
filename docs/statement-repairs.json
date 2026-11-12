@@ -48,6 +48,31 @@
           "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean"
         }
       ]
+    },
+    {
+      "id": "hk-mass-gap",
+      "priority": 3,
+      "decision_id": "s1060-hasmassgap-yes1-yes2",
+      "status": "yes1-landing",
+      "problem": "HKTheory.hasMassGap bounds vacuum correlations by the pairwise invariant interval of the regions as given. The free massive scalar net fails it at every rate (free_scalar_not_hasMassGap), so the intended reading of borchers_wightman_hk_gap_transfer is false for the free field. As typed, the axiom pair is consistent only through a one-point net.",
+      "next_step": "Yes 1 (approved by Mischa 2026-11-12): land the refutation (this module), then Fredenhagen's theorem, the commutation predicate and the Wightman realization tie under their own names, the defect note on hasMassGap, the s919 degenerate label on the axiom pair, and the removal of wightman_to_haagKastler_unconditional from the Pillar 1 headline list. Yes 2 (deleting the two axioms) is asked separately once Yes 1 is green. See META/claude-project/hasmassgap-vacuity-2026-11-01.md, section 6.",
+      "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.Refutation",
+      "guards": [
+        "assert_pure_kernel free_scalar_not_hasMassGap",
+        "assert_pure_kernel oneParticleTubeDensity"
+      ],
+      "evidence_limit": "The refutation is pure-kernel on the actual free net. The truth of hasCausallyCompleteMassGap on that net, and of a distance form on double cones, remains open; nothing here asserts either.",
+      "plan": "META/claude-project/hasmassgap-vacuity-2026-11-01.md",
+      "affected_targets": [
+        {
+          "name": "borchers_wightman_hk_gap_transfer",
+          "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+        },
+        {
+          "name": "wightman_to_haagKastler_unconditional",
+          "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+        }
+      ]
     }
   ]
 }
