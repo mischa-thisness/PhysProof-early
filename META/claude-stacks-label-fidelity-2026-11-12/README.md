@@ -16,6 +16,7 @@ Claude Code worker (Fable 5.2). Task `claude-stacks-label-fidelity-2026-11-12`, 
 | `tools/extract_tags.py` | Extractor for those passages |
 | `stacks-tier-sizes.txt` | The line-count command and its output |
 | `build-receipt.txt` | Targeted wrapper build: exit 0 |
+| `phantom-axiom-check.json` | Read-only run of the current and the rewritten axiom-discharge scanner on the same tree: 54 against 53 findings, the one difference being the phantom `contagion.` axiom |
 
 The first pass, the sample and the sampler are in `META/claude-project/stacks-integration-independent-2026-11-07/`.
 

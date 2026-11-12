@@ -1,0 +1,26 @@
+{
+ "tree": "PhysProof at 2224041f4 (source identical to main 768f3ac68 apart from the new Validation file)",
+ "old_scanner": "scripts/detect-axiom-discharge.py at 768f3ac68",
+ "new_scanner": "scripts/detect-axiom-discharge.py, _lean_comments.py, _lean_decl_re.py at gemini/infra-coordination-and-detectors-2026-11-11 454cc43f9",
+ "mode": "--root PhysProof --json (no report written)",
+ "old_findings": 54,
+ "new_findings": 53,
+ "old_total_axioms": 99,
+ "new_total_axioms": 96,
+ "no_longer_flagged": [
+  {
+   "file": "Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
+   "theorem": "classical_counts_with_background_floor",
+   "old_axiom": "contagion.",
+   "old_axiom_location": "PhysProof/Linter.lean:229",
+   "sorry_db": [
+    [
+     "done",
+     "axiom_discharged"
+    ]
+   ]
+  }
+ ],
+ "newly_flagged": [],
+ "common_findings": 53
+}

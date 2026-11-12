@@ -17,8 +17,27 @@ None of these states the Stacks decision in Mischa's own words. So the decisions
 ## Decisions
 
 1. **Menu item 1, adopted.** PhysProof treats Axiom Math's Stacks as a reference and an external measurement, not as a dependency. There is no Lake dependency. The conditions under which one would be reopened are the six in the plan's section 4, Layer D. `docs/UPSTREAM-STRATEGY.md` now has a row and a short section saying this for AI-drafted peer libraries in general.
-2. **Menu item 2, reported; the count is Mischa's.** The misclassified theorem `classical_counts_with_background_floor` was reported to the integrator on 2026-11-07. It is still counted as axiom-discharged on main at `768f3ac68`. A string-aware rewrite of `scripts/detect-axiom-discharge.py` is in Gemini's submitted branch `gemini/infra-coordination-and-detectors-2026-11-11`; whether it clears this case was not run here. Changing the published count is a public-count change, so it was put to Mischa in the thread.
+2. **Menu item 2, reported, then decided (see the addendum).** The misclassified theorem `classical_counts_with_background_floor` was reported to the integrator on 2026-11-07. It is still counted as axiom-discharged on main at `768f3ac68`. A string-aware rewrite of `scripts/detect-axiom-discharge.py` is in Gemini's submitted branch `gemini/infra-coordination-and-detectors-2026-11-11`. Changing the published count is a public-count change, so it was put to Mischa in the thread.
 3. **Menu item 3, done.** The faithfulness sample got a second, blind review pass against the Stacks Project text at its pinned commit, and the result is recorded as Measurements in `PhysProof/Validation/StacksLabelFidelityTest.lean`. No paper, register row or existing Validation file was changed.
+
+## Addendum, 03:45 UTC: the count correction is decided
+
+This thread asked Mischa for a yes or no on correcting the published axiom-discharged count. He answered at 03:38 UTC in this thread: "do what you think is best". The decision, made by this thread on that delegation, is **yes, correct it**.
+
+The basis is a measurement, in `META/claude-stacks-label-fidelity-2026-11-12/phantom-axiom-check.json`. The current scanner and the rewritten one from `gemini/infra-coordination-and-detectors-2026-11-11` (`454cc43f9`) were both run read-only on the same tree (`--root PhysProof --json`, no report written):
+
+| | Current scanner (`768f3ac68`) | Rewritten scanner (`454cc43f9`) |
+|---|---|---|
+| Axioms it believes are declared | 99 | 96 |
+| Findings | 54 | 53 |
+
+- The one finding that disappears is `classical_counts_with_background_floor`, whose "axiom" `contagion.` came from a string literal at `PhysProof/Linter.lean:229`.
+- The other 53 findings are identical, each with the same axiom. Nothing new is flagged.
+- 96 is also the axiom count the stratification reports.
+
+So the published split should move from 62 to 61 axiom-discharged. The theorem is a one-line application of a proved lemma, so it should move to genuine, 567 to 568, with the headline of 650 unchanged. That last step is an expectation: the classifier was not rerun here, because its stores belong to the integrator.
+
+How it lands is the integrator's work: integrate the string-aware scanner, regenerate `.axiom-discharge-report.json` and `.proof-kind-summary.json`, and name the declaration in the commit that changes the count, as the s837 correction did. Gemini's branch changes much more than this scanner, and this decision covers only this one count.
 
 ## What the second pass found
 
