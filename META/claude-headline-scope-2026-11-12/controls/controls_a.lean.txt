@@ -1,0 +1,39 @@
+import PhysProof.Util.HeadlineScope
+
+namespace CtlA
+axiom pubAx : (1 : Nat) = 1
+private axiom privAx : (2 : Nat) = 2
+theorem pure_thm : (0 : Nat) = 0 := rfl
+theorem uses_pub : (1 : Nat) = 1 := pubAx
+theorem uses_both : (1 : Nat) = 1 ∧ (2 : Nat) = 2 := ⟨pubAx, privAx⟩
+theorem uses_sorry : (3 : Nat) = 4 := sorry
+theorem uses_native : (10 : Nat) < 20 := by native_decide
+end CtlA
+
+-- positive controls
+headline_scope CtlA.pure_thm (pillar := "t") (source := "S") (grade := whole) (axioms := [])
+headline_scope CtlA.uses_pub (pillar := "t") (source := "S") (grade := conditional_on "pubAx")
+  (axioms := ["CtlA.pubAx"])
+headline_scope CtlA.uses_both (pillar := "t") (source := "S") (grade := special_case "n = 1")
+  (axioms := ["CtlA.privAx", "CtlA.pubAx"])
+headline_scope CtlA.uses_sorry (pillar := "t") (source := "S") (grade := statement_only)
+  (axioms := ["sorryAx"])
+#headline_scopes
+assert_headline_scope_count 4
+
+-- negative controls: each must be an error
+headline_scope CtlA.uses_pub (pillar := "t") (source := "S") (grade := conditional_on "x") (axioms := [])
+headline_scope CtlA.pure_thm (pillar := "t") (source := "S") (grade := whole) (axioms := ["CtlA.pubAx"])
+headline_scope CtlA.uses_native (pillar := "t") (source := "S") (grade := whole) (axioms := [])
+headline_scope CtlA.uses_native (pillar := "t") (source := "S") (grade := whole) (axioms := ["Lean.ofReduceBool", "Lean.trustCompiler"])
+headline_scope CtlA.pure_thm (pillar := "t") (source := "S") (grade := statement_only) (axioms := [])
+headline_scope CtlA.pure_thm (pillar := "t") (source := "S") (grade := special_case) (axioms := [])
+headline_scope CtlA.pure_thm (pillar := "t") (source := "S") (grade := whole) (axioms := [])
+headline_scope CtlA.no_such (pillar := "t") (source := "S") (grade := whole) (axioms := [])
+headline_scope CtlA.uses_both (pillar := "t") (source := "S") (grade := bogus) (axioms := [])
+headline_scope CtlA.uses_both (pillar := "t") (grade := whole) (axioms := [])
+headline_scope CtlA.uses_both (pillar := "t") (source := "S") (grade := whole)
+headline_scope CtlA.uses_both (pillar := "t") (source := "S") (grade := special_case "0123456789012345678901234567890123456789012345678901234567890") (axioms := ["CtlA.privAx", "CtlA.pubAx"])
+headline_scope CtlA.uses_both (pillar := "t") (source := "S") (grade := special_case "x") (axioms := ["CtlA.pubAx", "CtlA.pubAx", "CtlA.privAx"])
+headline_scope CtlA.uses_both (pillar := "t") (colour := "S") (grade := special_case "x") (axioms := [])
+assert_headline_scope_count 5

@@ -1,0 +1,1590 @@
+{
+ "awareness": {
+  "group": "awareness",
+  "verdicts": [
+   {
+    "name": "physproof_isAware",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "stub physproofSystem: Unit state, const [] maps, 0-vs-0 row",
+    "qualified_name_checked": "PhysProof.Awareness.physproof_isAware",
+    "reason": "I re-read the statement and every definition it unfolds to, and could not refute toy_model. The statement at PhysProof.lean:403-404 has no binders and no hypotheses: `PhysicalAwareSystem.IsAware physproofSystem 0.03`. On the concrete record it reduces to four trivial facts: `[] = []` over a `Unit` state (all three alphabetizer maps are constant `[]`), `0 < 295`, a two-case classifier sending `[]` to `.genuine`, and `|0 - 0| <= 0.03 * 1` for one placeholder entry. The source result (Theorem 5.6, Papers/awareness/index.html:457) is about the operating repository S_PP = (P_silicon, A_Lean, f_detector, T_classify, B_PDG+CODATA); none of those components is a Lean term in `physproofSystem`, so the Lean object is a stand-in self-description. `whole` would overstate: the paper's Definition 4.1 (index.html:291-298) asks for Landauer and Bekenstein bounds in A2, classification of every derivation published per build in A3, and a computable f/enc in A1, while the Lean predicate has A2 = `0 < S.P.temperature` only, A3 = one `.genuine` verdict exists, and A1 with `interp` an unconstrained structure field (Core.lean:103; the grader named the A2 and A3 gaps but not this one). `special_case` would also overstate, because the repository is not an instance of the stub. The repo itself proves the same predicate at the same budget for a two-state thermostat by the same four moves (Rich.lean:251-262) and proves the stub fails the rich A1 (RichWitness.lean:241-242). The grader's detail is accurate on all three named features and is 59 characters. Footprint [] is consistent with the in-file `assert_pure_kernel` guard at :488; I did not build or run `#print axioms`. Verdicts appended to <scratch>/grades/awareness-verify.md.",
+    "evidence": [
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 403,
+      "quote": "theorem physproof_isAware :\n    PhysicalAwareSystem.IsAware physproofSystem 0.03 :="
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 80,
+      "quote": "namespace PhysProof.Awareness"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 88,
+      "quote": "def siliconSubstrate : PhysicalSystem where\n  state       := Unit\n  evolution   := id\n  temperature := 295"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 107,
+      "quote": "def detectorAlphabetizer : Alphabetizer siliconSubstrate leanCharAlphabet where\n  interp := fun _code _input => []\n  enc    := fun _ => []\n  f      := fun _ => []"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 125,
+      "quote": "classify   := fun d => match d with\n    | []      => ProofKind.genuine\n    | _ :: _  => ProofKind.unclassified"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 135,
+      "quote": "def pdgCodataBenchmarkMinimal : EmpiricalBenchmark where\n  experiments :=\n    [{ predicted := 0, measured := 0, errorBound := 1 }]"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/Core.lean",
+      "line": 249,
+      "quote": "def IsAware (ε : ℝ) : Prop :=\n  AlphabetizationClosure S ∧\n  ThermodynamicGrounding S ∧\n  HonestlyClassifies S ∧\n  EmpiricallyAnchored S ε"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/Core.lean",
+      "line": 173,
+      "quote": "def AlphabetizationClosure : Prop :=\n  ∃ code : List S.A.sym, ∀ p : S.P.state,\n    S.f.interp code (S.f.enc p) = S.f.f p"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/Core.lean",
+      "line": 103,
+      "quote": "interp : List A.sym → List A.sym → List A.sym"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/Core.lean",
+      "line": 190,
+      "quote": "def ThermodynamicGrounding : Prop :=\n  0 < S.P.temperature"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/Core.lean",
+      "line": 209,
+      "quote": "def HonestlyClassifies : Prop :=\n  ∃ d : List S.A.sym, S.classifier.classify d = ProofKind.genuine"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/Core.lean",
+      "line": 233,
+      "quote": "def EmpiricallyAnchored (ε : ℝ) : Prop :=\n  ∀ e ∈ S.benchmark.experiments, |e.predicted - e.measured| ≤ ε * e.errorBound"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/Rich.lean",
+      "line": 251,
+      "quote": "theorem thermostat_isAware :\n    PhysicalAwareSystem.IsAware thermostatSystem 0.03 := by"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+      "line": 241,
+      "quote": "theorem stub_fails_A1Rich : ¬ A1Rich physproofSystem :="
+     },
+     {
+      "file": "Papers/awareness/index.html",
+      "line": 294,
+      "quote": "Every symbol transition $a \\to a'$ in $f(p \\to p')$ dissipates energy bounded below by the Landauer limit $k_B T \\ln 2$ per irreversible bit"
+     },
+     {
+      "file": "Papers/awareness/index.html",
+      "line": 457,
+      "quote": "(PhysProof satisfies PAS — declared grade).</span>  At commit <code>ba817cd4</code>, the PhysProof repository"
+     }
+    ],
+    "factual_errors_in_grader_report": [
+     "Evidence item labelled PhysProof.lean:124 quotes text that starts at line 125 (`classify := fun d => match d with`); line 124 is the `def classifyProofKindClassifier` header. Off by one, no effect on the grade.",
+     "source_result attributes \"at error budget 0.03\" to the Theorem 5.6 box at Papers/awareness/index.html:457; that box states no budget. The 0.03 comes from the Lean docstring (PhysProof.lean:386-387) and paper lines 464 and 468. No effect on the grade."
+    ]
+   },
+   {
+    "name": "physproof_isAware_unconditional",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "stub physproofSystem; same Prop as physproof_isAware",
+    "qualified_name_checked": "PhysProof.Awareness.physproof_isAware_unconditional",
+    "reason": "I could not refute toy_model. The statement at PhysProof.lean:440-441 is token-for-token the proposition at :404, in the same namespace block (opened :80, closed :465): `PhysicalAwareSystem.IsAware physproofSystem 0.03`, no binders, no hypotheses. The proof at :442-463 is inline and trivial: `refine ⟨[], ?_⟩; intro p; rfl`, `norm_num` on `0 < 295`, `exact ⟨[], rfl⟩`, and `List.mem_singleton.mp` plus arithmetic on the 0-vs-0 entry. \"Unconditional\" changes nothing in the statement; it only records that no project axiom is used, which since s340 is also true of the theorem at :403. The object is the same stub stand-in (Unit state, constant `[]` maps, one 0-vs-0 benchmark entry), and the predicate is the same weak encoding (A2 = `0 < T`, A3 = one genuine verdict exists, A1 with unconstrained `interp`), so `whole` and `special_case` would both overstate for the same reasons as theorem 1. The paper's own figure caption (index.html:605) says the unconditional statement at the intended witness level remains open. The grader's detail is accurate and correctly warns that the two Pillar 5 headline rows are one proposition proved twice. I confirmed the record defect the grader reported: docs/WITNESS-DEPTH.md:83-84 describes this theorem as an existential, and the Lean statement is not one. The .sorry-db row matches the grader's description (done, proof_kind genuine, proof_form_kind genuine, provenance present, proof_evidence_status unverified). Use sites in Separation.lean and Markers.lean use it as an inhabitant of `IsAware` for the non-entailment results; AwarenessTest.lean:410 and :549 also use it (the grader did not list those two), and both restate the same stub proposition. Footprint [] is consistent with the in-file guards at :470 and :489; I did not build or run `#print axioms`.",
+    "evidence": [
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 440,
+      "quote": "theorem physproof_isAware_unconditional :\n    PhysicalAwareSystem.IsAware physproofSystem 0.03 := by"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 404,
+      "quote": "PhysicalAwareSystem.IsAware physproofSystem 0.03 :="
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 446,
+      "quote": "refine ⟨[], ?_⟩\n    intro p\n    rfl"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 450,
+      "quote": "show (0 : ℝ) < (295 : ℝ)\n    norm_num"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 454,
+      "quote": "exact ⟨[], rfl⟩"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 459,
+      "quote": "have heq : e = ({ predicted := 0, measured := 0, errorBound := 1 } :\n        BenchmarkExperiment) := List.mem_singleton.mp he"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 141,
+      "quote": "def physproofSystem : PhysicalAwareSystem where\n  P          := siliconSubstrate\n  A          := leanCharAlphabet\n  f          := detectorAlphabetizer\n  classifier := classifyProofKindClassifier\n  benchmark  := pdgCodataBenchmarkMinimal"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/PhysProof.lean",
+      "line": 465,
+      "quote": "end PhysProof.Awareness"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/Core.lean",
+      "line": 249,
+      "quote": "def IsAware (ε : ℝ) : Prop :=\n  AlphabetizationClosure S ∧\n  ThermodynamicGrounding S ∧\n  HonestlyClassifies S ∧\n  EmpiricallyAnchored S ε"
+     },
+     {
+      "file": "Papers/awareness/index.html",
+      "line": 605,
+      "quote": "the red-dashed node is the unconditional AWARENESS statement at the <em>intended witness level</em>, which remains open by design"
+     },
+     {
+      "file": "docs/WITNESS-DEPTH.md",
+      "line": 83,
+      "quote": "sorry-free (`assert_no_sorry`). States\n  `∃ system : PhysicalAwareSystem, IsAware ε system` without any axiom"
+     },
+     {
+      "file": "PhysProof/Foundations/Awareness/Separation.lean",
+      "line": 137,
+      "quote": "have h := hall ⟨physproofSystem, false⟩ physproof_isAware_unconditional"
+     },
+     {
+      "file": "PhysProof/Validation/AwarenessTest.lean",
+      "line": 549,
+      "quote": "Awareness.physproof_isAware_unconditional"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   }
+  ]
+ },
+ "riemann": {
+  "group": "riemann",
+  "verdicts": [
+   {
+    "name": "berryKeatingConjecture",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "restates hypothesis bk; forward-inclusion-only structure",
+    "qualified_name_checked": "PhysProof.RiemannHypothesis.berryKeatingConjecture",
+    "reason": "Re-read from source. Binders are (H : Type) with the three Hilbert-space instances and (bk : BerryKeatingOperator H); the conclusion is the existential closure of exactly those binders, and the proof term is the anonymous constructor over them. So the theorem is P -> exists P and does no mathematics. The structure BerryKeatingOperator has one zeta-facing field, zerosAreEigenvalues, a one-directional inclusion of Im z (z any riemannZeta zero with 0 < Re z < 1) into the point spectrum; there is no converse field, no tie to H = xp, and no constraint on Re z. I checked the definitions it unfolds to (pointSpectrum, IsSelfAdjoint, SpectralMeasure, ProjectionValuedMeasure, NontrivialZetaZero): they are genuine, so the structure is weak by omission, not degenerate. Attempts to refute the grade: (a) conditional_on would overstate, because the hypothesis type is inhabited outright by diagonalBerryKeatingOperator, so the hypothesis does not carry the content of the source (an open conjecture: iff plus a quantization of H = xp), and a ledger row 'conditional on bk' beside theorem 2's axiom-free discharge of that type would read as the conjecture proved; (b) clauses or special_case do not apply since nothing is proved beyond repackaging; (c) no applicable grade claims less than toy_model. The repo's own records call this 'conditional form' (.conditional-form-report.json:167), which is a statement about proof shape, not about source content; I do not treat that as evidence of understatement. The detail names the hypothesis and the one-directionality and fits in 56 characters. The untracked files PhysProof/Util/HeadlineScope.lean and scripts/headline-scope-check.py in the worktree are not mine; I wrote only the scratch checkpoint outside the repository.",
+    "evidence": [
+     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 340,
+      "quote": "(bk : BerryKeatingOperator H) :"
+     },
+     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 341,
+      "quote": "∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)\n      (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) :="
+     },
+     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 343,
+      "quote": "⟨H, hnag, hips, hcs, ⟨bk⟩⟩"
+     },
+     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 293,
+      "quote": "zerosAreEigenvalues : ∀ (z : NontrivialZetaZero),\n    (↑z.val.im : ℂ) ∈ op.pointSpectrum"
+     },
+     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 186,
+      "quote": "namespace PhysProof.RiemannHypothesis"
+     },
+     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 710,
+      "quote": "noncomputable def diagonalBerryKeatingOperator :\n    BerryKeatingOperator UnboundedOperator.DiagH where"
+     },
+     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 314,
+      "quote": "Consequently the conclusion\n`∃ H, Nonempty (BerryKeatingOperator H)` is unconditionally provable"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
+      "line": 219,
+      "quote": "def pointSpectrum (T : UnboundedOperator H) : Set ℂ :=\n  { z : ℂ | ∃ (x : T.domain), x ≠ 0 ∧ T.shiftByScalar z x = 0 }"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/Basic.lean",
+      "line": 167,
+      "quote": "structure UnboundedOperator (H : Type*) [NormedAddCommGroup H]"
+     }
+    ],
+    "factual_errors_in_grader_report": [
+     "Minor imprecision only: plain_meaning says 'self-adjoint unbounded operator'; the type UnboundedOperator (Basic.lean:167) is a densely defined linear operator and nothing in the statement forces it to be unbounded. All cited line numbers and quotes verified correct."
+    ]
+   },
+   {
+    "name": "berryKeatingConjecture_unconditional",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "diagonal model; zeros in eigenvalues, no converse, no H=xp",
+    "qualified_name_checked": "PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional",
+    "reason": "Re-read from source. The statement is the bare five-binder existential 'some complex Hilbert space (in Type) carries a BerryKeatingOperator', with no hypotheses; the proof is berryKeatingOperator_exists_diagonal, whose witness is diagOpMax over a Classical.choose enumeration covering Complex.im '' riemannZetaZeros on l2(N, C). Mathlib's riemannZetaZeros is the full preimage of {0}, so trivial-zero ordinates are in the enumeration and the range may exceed the ordinate set. I verified off the pointed path that the content is a countability fact: exists_selfAdjoint_pointSpectrum_superset proves the same self-adjoint-plus-inclusion statement for any countable set of reals, and the only zeta input is isDiscrete_riemannZetaZeros. Attempts to refute the grade: (a) clauses is the nearest stronger grade, since the Lean inclusion does imply the forward direction of the informal iff; but with the operator existentially quantified and the converse and H = xp dropped, that 'clause' holds for trivial reasons, and publishing it as a clause of an open conjecture overstates; (b) whole and more_general are excluded because the statement is strictly weaker than the source; (c) special_case does not apply, it is not a restricted instance. toy_model claims least and matches the vocabulary gloss ('a schematic or diagonal model'); the in-file docstring says the same ('This is not the Berry-Keating conjecture'). I agree with the grade. I tightened the detail: the grader's 'zeros in point spectrum only' is accurate as intended, but 'only' can be misread as the converse direction (point spectrum consists of zeros only), which is precisely what the statement does not assert; the final detail names 'no converse' explicitly (58 characters). The grader's detail is acceptable if the ledger keeps it. Census footprint [] is corroborated in source by assert_pure_kernel at :1229; I did not build or run it.",
+    "evidence": [
+     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 999,
+      "quote": "theorem berryKeatingConjecture_unconditional :\n    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)\n      (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) :=\n  berryKeatingOperator_exists_diagonal"
+     },
+     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 739,
+      "quote": "⟨UnboundedOperator.DiagH, inferInstance, inferInstance, inferInstance,\n    ⟨diagonalBerryKeatingOperator⟩⟩"
+     },
+     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 712,
+      "quote": "op := UnboundedOperator.zetaDiagonalOperator"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean",
+      "line": 208,
+      "quote": "noncomputable def zetaDiagonalOperator : UnboundedOperator DiagH :=\n  diagOpMax zetaOrdinateEnum"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean",
+      "line": 185,
+      "quote": "noncomputable def zetaOrdinateEnum : ℕ → ℝ :=\n  Classical.choose\n    (Set.countable_iff_exists_subset_range.mp countable_im_riemannZetaZeros)"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean",
+      "line": 153,
+      "quote": "theorem exists_selfAdjoint_pointSpectrum_superset (S : Set ℝ)\n    (hS : S.Countable) :\n    ∃ T : UnboundedOperator DiagH, T.IsSelfAdjoint ∧\n      ∀ t ∈ S, (t : ℂ) ∈ T.pointSpectrum"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean",
+      "line": 166,
+      "quote": "theorem countable_riemannZetaZeros : riemannZetaZeros.Countable :=\n  (HereditarilyLindelofSpace.isLindelof riemannZetaZeros).countable_of_isDiscrete\n    isDiscrete_riemannZetaZeros"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+      "line": 107,
+      "quote": "abbrev DiagH : Type := lp (fun _ : ℕ => ℂ) 2"
+     },
+     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 982,
+      "quote": "**This is not the Berry-Keating conjecture** (s711 correction). The\n    structure is one-directional (zeros → eigenvalues, no converse, no\n    naturality)"
+     },
+     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 1229,
+      "quote": "assert_pure_kernel berryKeatingConjecture_unconditional"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+      "line": 445,
+      "quote": "theorem diagOpMax_lam_mem_pointSpectrum (lam : ℕ → ℝ) (k : ℕ) :\n    (lam k : ℂ) ∈ (diagOpMax lam).pointSpectrum := by"
+     }
+    ],
+    "factual_errors_in_grader_report": [
+     "Notes claim none of DiagonalPointSpectrum, DiagonalOperatorMaximal, DiagonalRepresents, DiagonalPVMOnHilbertBasis 'contains a sorry token'. The word occurs in comments and docstrings of the last three (DiagonalOperatorMaximal.lean:22, :387; DiagonalRepresents.lean:72, :529, :531; DiagonalPVMOnHilbertBasis.lean:43, :82, :503), each time as 'sorry-free' or 'no sorry'. No proof-level sorry found, so the substance holds; the literal claim is imprecise.",
+     "The listed proof path omits DiagonalOperatorSpectrum.lean, where diagOpMax_isSelfAdjoint (:368), diagOpMax_lam_mem_pointSpectrum (:445) and closure_diagOp_eq_diagOpMax (:346) live; that file also has only comment occurrences of the word (:55, :744). Does not affect the grade.",
+     "plain_meaning says 'self-adjoint unbounded operator'; the type is a densely defined operator and the statement does not assert unboundedness. All cited line numbers and quotes verified correct; the stale records flagged (.sorry-db:41827-41828 and tags, .witness-depth-report.json:361-365, LUCID-700-DONE.md:275) were re-checked and are as described."
+    ]
+   }
+  ]
+ },
+ "bootstrap": {
+  "group": "bootstrap",
+  "verdicts": [
+   {
+    "name": "it_from_bit",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "List Nat stand-in spectrum; gap = 0 in, 1 out, some e >= 2",
+    "qualified_name_checked": "PhysProof.it_from_bit",
+    "reason": "Re-read the statement and unfolded every definition. FiniteSpectrum is List Nat; with the existential over the width, FiniteSpectrumHasGap is exactly: 0 in the list, 1 not in the list, some entry >= 2 (checked both directions by hand; it is the three-flag function gapDetectorDirect, proved equal to hasGap). The existential keeps no width information beyond 2. The right side is one closed BF program run on a Lean-computed presence/absence vector (encodeUnary), not on the list itself. The equivalence is not vacuous ([0,5,6] true, [0,1,2] false, kernel-checked examples) and the fuel hypothesis is only a resource bound. The named source is Wheeler's thesis, which is not a theorem about integer lists, and the docstring itself calls the object a toy model, so special_case would claim more; toy_model is the lowest grade that applies to a proved statement, so the grade cannot overstate. The detail string names the stand-in and the predicate accurately (58 characters). Footprint [] is consistent with the assert_pure_kernel guard on this declaration.",
+    "evidence": [
+     {
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "line": 322,
+      "quote": "theorem it_from_bit (spec : FiniteSpectrum) (fuel : Nat)"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "line": 324,
+      "quote": "(∃ Δ : Nat, FiniteSpectrumHasGap spec Δ) ↔"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "line": 154,
+      "quote": "0 ∈ spec ∧ Δ ≥ 2 ∧ (∀ e ∈ spec, e = 0 ∨ Δ ≤ e) ∧ (∃ e ∈ spec, Δ ≤ e)"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+      "line": 181,
+      "quote": "abbrev FiniteSpectrum := List Nat"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 213,
+      "quote": "spec.contains 0 && !(spec.contains 1) && spec.any (· ≥ 2)"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "line": 240,
+      "quote": "refine ⟨2, h0, Nat.le_refl 2, ?_, ?_⟩"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+      "line": 223,
+      "quote": "def encodeUnary (spec : FiniteSpectrum) : List UInt8 :="
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "line": 301,
+      "quote": "a toy model of a physical system's energy levels — has a spectral gap"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "line": 12,
+      "quote": "ref: Wheeler (1990), \"Information, Physics, Quantum: The Search for Links\""
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "line": 365,
+      "quote": "assert_pure_kernel it_from_bit"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "line": 138,
+      "quote": "namespace PhysProof"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "kernel_simulable_by_bf",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "free decision bit; List-of-tags kernel; constant BF witness",
+    "qualified_name_checked": "PhysProof.kernel_simulable_by_bf",
+    "reason": "Re-read the statement and its definitions. KernelReduction is a five-constructor enum with no payload, KernelComputation is a list of those tags, steps is the list length, KernelDecision is accept/reject. The statement has no term, environment, typing judgment, typeCheck function or any relation between the decision and the computation: decision is a free bit, and computation enters only as a lower bound on an existentially chosen fuel, which any halting program meets by fuel monotonicity. The statement is satisfied by 'BF can print 0 or 1', and the proof does exactly that with [increment, output] / [output] and kernel decide. This is the trivially-satisfiable case the brief asks about; toy_model is the lowest grade that applies to a proved statement, so the grade does not overstate, and the detail carries the triviality (59 characters, accurate). I would add one thing the grader left blank: the vocabulary has no grade for 'no simulation relation in the statement', so vocabulary_gap should say so. Two repo records that say more than the Lean and that the grader did not list: the docstring heading says 'at any fuel level bounded below by' the step count while the statement is existential in fuel, and Papers/bootstrap/index.html:923 calls the reject witness 'the empty program' while the Lean witness is [BFInstruction.output]. The stale native_decide prose the grader reported is confirmed; the proof uses by decide, consistent with footprint []. Only assert_no_sorry guards the declaration.",
+    "evidence": [
+     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 408,
+      "quote": "theorem kernel_simulable_by_bf"
+     },
+     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 411,
+      "quote": "∃ (prog : List BFInstruction) (inp : List UInt8) (fuel : ℕ),"
+     },
+     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 412,
+      "quote": "fuel ≥ computation.steps ∧"
+     },
+     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 414,
+      "quote": "some [if decision = .accept then 1 else 0] := by"
+     },
+     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 334,
+      "quote": "abbrev KernelComputation := List KernelReduction"
+     },
+     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 337,
+      "quote": "def KernelComputation.steps (c : KernelComputation) : ℕ := c.length"
+     },
+     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 347,
+      "quote": "inductive KernelDecision where"
+     },
+     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 417,
+      "quote": "refine ⟨[BFInstruction.increment, BFInstruction.output], [],"
+     },
+     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 423,
+      "quote": "refine ⟨[BFInstruction.output], [],"
+     },
+     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 380,
+      "quote": "work).** The current proof constructs a *constant* BF program (a single"
+     },
+     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 359,
+      "quote": "/-- **Theorem: Brainfuck computes both kernel-decision bits, at any fuel"
+     },
+     {
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 71,
+      "quote": "depends on the decision bit alone and ignores the computation (as its own"
+     },
+     {
+      "file": "docs/STRATEGY.md",
+      "line": 162,
+      "quote": "holdouts both closed — `kernel_simulable_by_bf` (Gödel-encoding the Lean"
+     },
+     {
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 238,
+      "quote": "namespace PhysProof"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "gapDetectorUnary_correct",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "BF program meets Bool spec hasGap on List Nat; no operator",
+    "qualified_name_checked": "PhysProof.gapDetectorUnary_correct",
+    "reason": "Re-read the statement and unfolded hasGap, encodeUnary, bfRunOnInput and the program. The statement holds for every list of naturals with an explicit fuel bound and an exact one-byte output; the only hypothesis is the fuel bound, which is used; there is no bound on entries. hasGap is true iff 0 is present, 1 is absent and some entry is >= 2 (proved equal to the three-flag function at GapCorrectness.lean:227). Two readings of the source result are both defensible. Read as the file's own claim, 'the unary BF program computes hasGap' (dashboard desc and ref, module doc line 77), the statement is complete and whole would be allowed with footprint []. Read as 'the spectral-gap detector is correct' (module doc lines 83-86, NARRATIVE line 153, and its role as a headline of the It-from-Bit pillar), the object is List Nat with a unit-grid predicate (hasGap [0,1,5] is false, hasGap [3,7] is false), a stand-in for a spectrum. With two defensible grades the rule is to take the one that claims less, so toy_model stands and I do not flag understatement; which reading the ledger row should speak to is an owner decision, as the grader said. The detail is accurate (58 characters). Source cross-check of the footprint: the unary chain (bfGap_empty, bfGap_single, bfGap_on_bytes, scanAndOutput_output) lives in GapCorrectnessComputation.lean, which imports only GapDetector and Mathlib, and that file's two remaining native_decide sites are the private bitmap lemmas after the unary chain, consistent with []. No assert_pure_kernel names this theorem; purity is inherited from the guard on it_from_bit.",
+    "evidence": [
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 336,
+      "quote": "theorem gapDetectorUnary_correct (spec : FiniteSpectrum) (fuel : Nat)"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 337,
+      "quote": "(hfuel : (encodeUnary spec).length * 25 + 1200 ≤ fuel) :"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 339,
+      "quote": "some [if hasGap spec then 1 else 0] := by"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+      "line": 203,
+      "quote": "def hasGap (spec : FiniteSpectrum) : Bool :="
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+      "line": 209,
+      "quote": "| true, true, some m => m > 1"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 227,
+      "quote": "theorem gapDetectorDirect_eq_hasGap (spec : FiniteSpectrum) :"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 77,
+      "quote": "* `PhysProof.gapDetectorUnary_correct` -- the unary BF program computes `hasGap`"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 11,
+      "quote": "ref: Standard program verification technique"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 84,
+      "quote": "they ensure that the BF program faithfully detects the same spectral gap"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
+      "line": 183,
+      "quote": "def bfRunOnInput (prog : List BFInstruction) (inp : List UInt8) (fuel : Nat) :"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 63,
+      "quote": "import PhysProof.Foundations.ItFromBit.GapDetector"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 619,
+      "quote": "theorem bfGap_on_bytes (b0 b1 : UInt8) (rest : List UInt8)"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 674,
+      "quote": "assert_no_sorry gapDetectorUnary_correct"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+      "line": 158,
+      "quote": "namespace PhysProof"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   }
+  ]
+ },
+ "ym-qft": {
+  "group": "ym-qft",
+  "verdicts": [
+   {
+    "name": "OS_reconstruction_unconditional",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "free scalar field witness; _os unused, no Schwinger link",
+    "qualified_name_checked": "PhysProof.OS_reconstruction_unconditional",
+    "reason": "Statement re-read at Reconstruction.lean:1569-1572: for any `_os : OSTheory` there exist a Hilbert space and a `WightmanTheory Unit` with `isNontrivial`. `_os` occurs in neither the conclusion nor the proof. `isNontrivial` (WightmanAxioms.lean:799-806) only says some field applied to the vacuum is not a multiple of the vacuum; no Schwinger function or continuation appears. The proof is the free scalar field at mass 1 with `freeScalarField_isWightman`, which proves only nontriviality; its `locality` field comes from the private axiom `freeScalarField_locality_axiom`, matching the census footprint. `OSTheory_eq_trivial` shows the binder ranges over a single object anyway. conditional_on would overstate (the locality axiom is not where reconstruction content would enter), and clauses or special_case would overstate (existence of some nontrivial Wightman theory is neither a clause nor an instance of the reconstruction theorem). toy_model is the lowest grade that is true; statement_only is false because the proof is not sorry. The axiom is listed in the footprint, not in the detail.",
+    "evidence": [
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1569,
+      "quote": "theorem OS_reconstruction_unconditional (_os : OSTheory) :"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1576,
+      "quote": "refine ⟨ScalarFockSpace 1 one_pos, inferInstance, inferInstance, inferInstance,"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1559,
+      "quote": "**This is the pure existence (inhabitation) form, not the actual"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 799,
+      "quote": "def WightmanTheory.isNontrivial {FI : Type*} [Fintype FI] [DecidableEq FI]"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 2549,
+      "quote": "theorem freeScalarField_isWightman (m : ℝ) (hm : 0 < m) :"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 2316,
+      "quote": "private axiom freeScalarField_locality_axiom (m : ℝ) (hm : 0 < m) :"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 219,
+      "quote": "theorem OSTheory_eq_trivial (os : OSTheory) : os = trivialOSTheory := by"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "stones_theorem_unconditional",
+    "agree": false,
+    "direction": "grader_overstated",
+    "final_grade": "clauses",
+    "final_detail": "generator bijection; U(t)=e^{itA} formula not stated",
+    "qualified_name_checked": "PhysProof.stones_theorem_unconditional",
+    "reason": "The statement (StonesTheorem.lean:4864-4870) is `∃ Φ : {A // A.IsSelfAdjoint} ≃ StronglyContUnitaryGroup H, (∀ G, (Φ.symm G).val.IsSelfAdjoint) ∧ (∀ A, (Φ A).generator = A.val)`. I unfolded UnitaryOp, StronglyContUnitaryGroup, generator, UnboundedOperator, IsSelfAdjoint and adjointDomain; none is degenerate, and the statement forces that G ↦ G.generator is a bijection from strongly continuous unitary groups onto self-adjoint operators (self-adjoint generator, existence, uniqueness). That is real content and the proof is not in question (no axiom or sorry term in the file by grep; root guard at PhysProof.lean:1578; census footprint [] taken as given, not re-measured). The overstatement is in scope only: the headline contains no functional calculus and no spectral measure, so it does not say the group of A is e^{itA} = ∫ e^{itλ} dE_A(λ). That formula is the hidden witness (`stonesEquivB_apply`, rfl) and `BorelPVM.generator_stoneGroupB`, which are separate declarations. The sources the repo names put the formula in the statement: Reed-Simon VIII.8 says U(t) = e^{itA} with the functional-calculus exponential of VIII.7, Stone 1932 states the spectral-integral representation, and the dashboard header reads 'U(t) = e^{-iHt}' with 'ref: Reed & Simon Vol. I, Thm VIII.7'. Getting from the headline to that form needs VIII.7 for the spectral exponential, a theorem with its own proof, not a definitional unfolding. So `whole` is defensible only if the source is read as the generator-form correspondence, and `clauses` is defensible against the cited exponential form; the grader said so in notes and kept `whole` at medium confidence. Under the tie rule the lower claim wins. If the ledger's source string is changed to name the generator form only, `whole` would be right and this downgrade should be dropped.",
+    "evidence": [
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 4864,
+      "quote": "theorem stones_theorem_unconditional :"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 4870,
+      "quote": "(Φ A).generator = A.val) := by"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 3689,
+      "quote": "stonesEquivB A = BorelPVM.stoneGroupB (stoneSpectralPVMB A) := rfl"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 9,
+      "quote": "desc: Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 16,
+      "quote": "ref: Reed & Simon Vol. I, Thm VIII.7"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 3427,
+      "quote": "theorem generator_stoneGroupB (E : BorelPVM H) :"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 297,
+      "quote": "carrier := { x : H | ∃ (y : H), Filter.Tendsto"
+     },
+     {
+      "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "line": 327,
+      "quote": "(T.domain : Set H) = (T.adjointDomain : Set H) ∧"
+     },
+     {
+      "file": "PhysProof.lean",
+      "line": 1578,
+      "quote": "assert_pure_kernel PhysProof.stones_theorem_unconditional"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "transferMatrix_positive_unconditional",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "bare-function A with T=A∘A; no L2, adjoint or positivity",
+    "qualified_name_checked": "PhysProof.Constructive.transferMatrix_positive_unconditional",
+    "reason": "Statement re-read at TransferMatrix.lean:801-807: for every L, β > 0, every measure μ on G and every real function `temporalAction`, there is a function A on `SpatialLatticeHilbert d L G` with `transferMatrix … ψ = A (A ψ)`. `SpatialLatticeHilbert` (:137-139) is the plain function type `(Fin N → G) → ℂ` with no L², inner product or norm. `transferMatrix` (:175-199) is a Bochner integral against the product of an arbitrary μ (not required to be Haar) with an arbitrary action (not the Wilson action). A is not required to be linear, bounded, self-adjoint or positive, so the word 'positive' in the name has no counterpart in the statement. The N ≥ 1 branch is `exact transferMatrix_spectral_square_root_exists …`, an axiom whose conclusion is the same existential and which the repo registers as a degenerate statement; I checked the homogeneity argument on paper and find it credible, but did not run the META probe. conditional_on would overstate because the axiom carries no positivity content either; clauses and special_case would overstate because no clause of 'T is a positive self-adjoint operator on L²' is stated. toy_model (schematic object under the source's name) is the lowest true grade. The axiom is listed in the footprint, not in the detail.",
+    "evidence": [
+     {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 801,
+      "quote": "theorem transferMatrix_positive_unconditional (L : ℕ) (β : ℝ) (_hβ : 0 < β)"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 807,
+      "quote": "transferMatrix G d L β μ temporalAction ψ = A (A ψ) := by"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 139,
+      "quote": "(Fin ((d - 1) * L ^ (d - 1)) → G) → ℂ"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 591,
+      "quote": "axiom transferMatrix_spectral_square_root_exists"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 583,
+      "quote": "/-- **DEGENERATE STATEMENT (s919).** Provable as stated, with no spectral theory: the"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 877,
+      "quote": "exact transferMatrix_spectral_square_root_exists d G L β _hβ hL hd μ temporalAction"
+     },
+     {
+      "file": "PhysProof/Axioms/DegenerateStatements.lean",
+      "line": 77,
+      "quote": "-- The square root is a bare function; every ℂ-homogeneous self-map has one."
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "cpt_theorem_unconditional",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "conditional_on",
+    "final_detail": "wightman_reconstruction_antiunitary_axiom; no field law",
+    "qualified_name_checked": "PhysProof.cpt_theorem_unconditional",
+    "reason": "Statement re-read at CPTTheorem.lean:1640-1648: for every WightmanTheory there is a `CPTOperator` Θ (a bare antilinear map with ⟨Θx,Θy⟩ = ⟨y,x⟩ and Θ² = id) that fixes the vacuum, maps the common domain into itself and satisfies Θ U(a,1) v = U(−a,1) Θ v on the domain. `qft.fieldMap` does not occur, so the law Θ φ(f) Θ⁻¹ = φ(f^CPT) is absent, and the intertwining covers translations only. The proof destructures `jost_cpt_theorem`, which ends `exact hD.2` with `hD := wightman_reconstruction_antiunitary_axiom qft hC`; the axiom's conclusion `WightmanReconstructionAntiunitaryProperty` has this theorem's conclusion as its second conjunct, token for token. The forward-tube axiom only feeds the hypothesis. Two grades are defensible: `clauses` (vacuum, domain, translation law; field law absent) describes the statement, and `conditional_on` describes how the whole conclusion arrives. The grader's detail names both the axiom and the missing clause, so nothing is left unnamed, and under the tie rule I keep the lower claim. The line must not be read as 'the CPT theorem modulo one axiom': with the axiom proved, the statement still would not be the CPT theorem. If the ledger grades strictly on the statement and leaves axioms to the footprint field, the accurate alternative is clauses with detail 'vacuum, domain, translation law; no field law'. toy_model is not accurate: the statement is about the real WightmanTheory structure and is not known to be provable without the axiom. Separate repo record that overstates: the docstring at :1616 calls this 'the honest statement of the Streater-Wightman CPT theorem'.",
+    "evidence": [
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1640,
+      "quote": "theorem cpt_theorem_unconditional {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1647,
+      "quote": "Θ.toFun (qft.poincareRep (a, 1) v) ="
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 283,
+      "quote": "structure CPTOperator (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] where"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1652,
+      "quote": "obtain ⟨Θ, hvac, hdom, hint⟩ := jost_cpt_theorem qft"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1576,
+      "quote": "exact hD.2"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1294,
+      "quote": "axiom wightman_reconstruction_antiunitary_axiom"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1218,
+      "quote": "def WightmanReconstructionAntiunitaryProperty"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 805,
+      "quote": "axiom wightman_forward_tube_analyticity_axiom"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1616,
+      "quote": "is the honest statement of the Streater-Wightman CPT theorem — no"
+     },
+     {
+      "file": "META/s919-scope/axiom-sweep/qft-axioms/NOTES.md",
+      "line": 77,
+      "quote": "Θ D ⊆ D ∧ ∀ a v∈D, Θ U(a,1) v = U(−a,1) Θ v`. No field operator appears: the CPT content"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   }
+  ]
+ },
+ "qcu": {
+  "group": "qcu",
+  "verdicts": [
+   {
+    "name": "psi_periodic",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "clauses",
+    "final_detail": "2pi/omega is a period; least (fundamental) period unstated",
+    "qualified_name_checked": "PhysProof.CyclicUniverse.psi_periodic",
+    "reason": "Re-read statement and definitions. psi is the closed form alpha_k*exp(-i E_k t); period w = 2pi/w; Commensurable E w = 0<w and every E_k in Z*w, with no coprimality. The statement says psi(t + 2pi/w) = psi(t) for all t, nothing about minimality. Refutation attempts: (a) whole/more_general is defensible only if CDD's 'period T_*' means 'a period'; CDD impose coprime p_k (repo audit pdftotext reading, and my own summarising fetch of arXiv HTML v1), which is what makes T_* least, and the Lean docstrings call it 'the fundamental period'. The statement cannot give minimality (E=2, w=1 has period pi). Tie-break rule gives clauses. (b) special_case: no restriction found; finite D and shifted energies are the source's own setting. (c) toy_model: psi has no operator behind it, but it is the source's eq. (3) in coordinates. (d) not vacuous: Commensurable is satisfiable. Footprint [] corroborated by the 2026-11-07 census (0 impure in the module); not re-measured. Source read only through a summarising fetch tool, not the PDF.",
+    "evidence": [
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 100,
+      "quote": "theorem psi_periodic (α : Fin D → ℂ) {E : Fin D → ℝ} {ω : ℝ}"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 102,
+      "quote": "psi α E (t + period ω) = psi α E t := by"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "line": 116,
+      "quote": "0 < ω ∧ ∀ k, ∃ p : ℤ, E k = (p : ℝ) * ω"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "line": 109,
+      "quote": "noncomputable def period (ω : ℝ) : ℝ := 2 * Real.pi / ω"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "line": 105,
+      "quote": "fun k => α k * Complex.exp ((↑(-(E k) * t) : ℂ) * Complex.I)"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 98,
+      "quote": "evolved state returns to itself after the fundamental period `T_* = 2π/ω`:"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 72,
+      "quote": "namespace CyclicUniverse"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "no_period_of_irrational",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "clauses",
+    "final_detail": "no exact vector return; recurrence, genericity unstated",
+    "qualified_name_checked": "PhysProof.CyclicUniverse.no_period_of_irrational",
+    "reason": "Re-read statement: with alpha_j, alpha_k nonzero, E_j nonzero, E_k/E_j irrational and T nonzero, psi T = psi 0 is impossible. The hypothesis is return at one time, as equality of coordinate vectors; the proof is real (integer winding numbers, cross-multiplication). Refutation attempts: (a) whole: the 'never exactly returns' half of CDD's unproved remark is stated, under a weaker hypothesis (one irrational ratio, two populated modes); density on the torus, recurrence and the genericity the docstring names are not stated. Clauses claims less. (b) special_case on vector versus ray: vector non-return is a weaker conclusion, not a restricted instance; under CDD's assumptions (shifted energies, all amplitudes nonzero) ray return forces vector return, so the Lean implies the source clause. Outside that (unpopulated zero-energy mode, raw spectrum) the theorem fires while the ray returns; the word 'vector' in the detail carries this. (c) not vacuous: D=2, alpha=(1,1), E=(1,sqrt 2) satisfies the hypotheses other than hper. Observation only: hEj is consumed by the proof but logically implied by hirr (x/0 = 0 in Lean). No converse arrow and no up-to-phase layer exist in the subtree at this commit (grep).",
+    "evidence": [
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 184,
+      "quote": "theorem no_period_of_irrational (α : Fin D → ℂ) (E : Fin D → ℝ) (j k : Fin D)"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 186,
+      "quote": "(hirr : Irrational (E k / E j)) {T : ℝ} (hT : T ≠ 0)"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 187,
+      "quote": "(hper : psi α E T = psi α E 0) : False := by"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 183,
+      "quote": "statement that generic spectra give recurrence, never exact periodicity. -/"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+      "line": 155,
+      "quote": "∃ q : ℚ, E k / E j = (q : ℝ) := by"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/CommensurabilityOrigin.lean",
+      "line": 115,
+      "quote": "`no_period_of_irrational` this closes the dichotomy: exact periodicity ⟺ rational ratios. -/"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "SQB_periodic",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "clauses",
+    "final_detail": "S_QB(t+T*)=S_QB(t) only; no excursion or minimum asserted",
+    "qualified_name_checked": "PhysProof.CyclicUniverse.SQB_periodic",
+    "reason": "Re-read statement and unfolded Coarsegraining (m Hermitian matrices summing to 1, free dim : Fin m -> Nat, no idempotency), pa (real part of the quadratic form on psi) and SQB (sum of pa * log dim). The statement is the identity SQB(t + 2pi/w) = SQB(t) under Commensurable; the proof rewrites with psi_periodic and uses neither structure field. Refutation attempts: (a) whole/more_general: the identity holds over a superset of the paper's coarse-grainings, but the label is the low-entropy excursion recurring once per cycle (paper Fig. 1; my source fetch reports S_QB periodicity is never written as an equation). The identity holds equally for constant S_QB (trivialCoarsegraining) and S_QB identically 0 (fineCoarsegraining), and T_* is not shown least. Clauses claims less. (b) toy_model: rejected, genuine projector decompositions with dim = rank are instances, so the statement is about the source's object. (c) the grader's negative-S_QB claim checks by hand: M = (2*1, -1), dim = (1, 2) gives S_QB = -|alpha|^2 log 2.",
+    "evidence": [
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 270,
+      "quote": "theorem SQB_periodic (C : Coarsegraining D m) (α : Fin D → ℂ) {E : Fin D → ℝ} {ω : ℝ}"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 272,
+      "quote": "SQB C α E (t + period ω) = SQB C α E t := by"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 201,
+      "quote": "∑ a, pa C α E a t * Real.log (C.dim a)"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 110,
+      "quote": "dim : Fin m → ℕ"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 265,
+      "quote": "rw [psi_periodic α h t]"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 269,
+      "quote": "one and the same low-entropy excursion (the crunch/bounce/bang) recurs every cycle. -/"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannEntropy.lean",
+      "line": 126,
+      "quote": "matrix and `dim = D`. **Degenerate**: there is no partition at all, so `S_QB = ‖α‖² log D`"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "quantum_cyclic_universe_periodic_and_BB_safe",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "clauses",
+    "final_detail": "psi, S_QB T*-periodic; 0<T*; BB-safety not stated",
+    "qualified_name_checked": "PhysProof.CyclicUniverse.quantum_cyclic_universe_periodic_and_BB_safe",
+    "reason": "Re-read statement: under Commensurable, a four-way conjunction of psi periodicity, the S_QB identity, 0 < period w, and the closed inequality 10^10 < exp(10^66). The fourth conjunct mentions no binder and is discharged by the nullary bb_window_nonempty; the third restates 0 < w. Nothing states N_BB < N_OO at this model's period: bbCount and bb_safe_of_period_lt exist in FineTuning.lean with free real parameters and are never composed with period w. Refutation attempts: (a) whole: excluded, the BB half of the name and of CDD eq. (26)-(28) is absent. (b) conditional_on: Commensurable is the source's own premise, not its conclusion. (c) toy_model for the whole statement: too harsh, conjuncts 1-2 are genuine clauses (with the caveats of psi_periodic and SQB_periodic: a period, not shown least; identity only). Grade agrees. I tightened the detail: the grader's 'S_QB recurrence' is accurate but can be read as the excursion recurring, which the identity alone does not give.",
+    "evidence": [
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "line": 121,
+      "quote": "theorem quantum_cyclic_universe_periodic_and_BB_safe"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "line": 123,
+      "quote": "(hcomm : Commensurable E ω) :"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "line": 125,
+      "quote": "(∀ t, SQB C α E (t + period ω) = SQB C α E t) ∧"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "line": 127,
+      "quote": "((10 : ℝ) ^ 10 < Real.exp ((10 : ℝ) ^ 66)) := by"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "line": 132,
+      "quote": "bb_window_nonempty⟩"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "line": 120,
+      "quote": "Every conjunct is derived; the only input is the paper's fine-tuning premise. -/"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+      "line": 128,
+      "quote": "theorem bb_safe_of_period_lt {Γ V Noo T : ℝ} (hΓ : 0 < Γ) (hV : 0 < V)"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "bb_window_nonempty",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "bare numerals 10^10 < e^(10^66); no period, rate or units",
+    "qualified_name_checked": "PhysProof.CyclicUniverse.bb_window_nonempty",
+    "reason": "Re-read statement: a closed real inequality with no binders, proved by Real.add_one_lt_exp at 10^66, a power comparison and linarith. No period, omega, fluctuation rate, observer count or unit appears; the lower endpoint's 'years' exists only in the docstring. Refutation attempts: (a) clauses ('endpoint ordering of eq. 29'): CDD eq. (28)-(29) constrain T_* and the Boltzmann-Brain count, neither of which is in the statement, and the ordering of the endpoints is not a result the source states; clauses would claim more. (b) understatement check: the name is literally true of the statement, but the docstring and the validation layer present it as the kernel-checked BB window ('formally certified'); toy_model is the lowest grade available for a proved statement and the tie-break rule selects it. The grader's vocabulary_gap note (a closed arithmetic check on transcribed literals fits no grade exactly) stands.",
+    "evidence": [
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "line": 101,
+      "quote": "theorem bb_window_nonempty : (10 : ℝ) ^ 10 < Real.exp ((10 : ℝ) ^ 66) := by"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "line": 103,
+      "quote": "have hexp : (10 : ℝ) ^ 66 + 1 < Real.exp ((10 : ℝ) ^ 66) := Real.add_one_lt_exp hx"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/BoltzmannBrainBound.lean",
+      "line": 98,
+      "quote": "phenomenologically acceptable period genuinely exists in the interval"
+     },
+     {
+      "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+      "line": 215,
+      "quote": "(`CyclicUniverse.bb_window_nonempty`, a kernel-checked theorem). The phenomenological"
+     },
+     {
+      "file": "PhysProof/Physics/Cosmology/CyclicUniverse/FineTuning.lean",
+      "line": 112,
+      "quote": "def bbCount (Γ T V : ℝ) : ℝ := Γ * T * V"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   }
+  ]
+ },
+ "ym-targets": {
+  "group": "ym-targets",
+  "verdicts": [
+   {
+    "name": "yang_mills_existence_and_mass_gap",
+    "agree": false,
+    "direction": "grader_overstated",
+    "final_grade": "toy_model",
+    "final_detail": "hyps qft,hnt,hgap,hcl restated; arbitrary action, no YM tie",
+    "qualified_name_checked": "PhysProof.yang_mills_existence_and_mass_gap",
+    "reason": "The grader's reading of the Lean is correct: the statement is A -> A and the proof (line 309) hands the hypotheses back. I disagree with the grade keyword only. conditional_on is defined as 'the content of the source result enters as a hypothesis'. The hypothesis package is not the Clay content, so the ledger line 'conditional_on qft, hnt, hgap, hcl' would tell a reader that the conclusion is the Clay statement. It is not: (1) classicalAction is an arbitrary functional of one real scalar field (line 291); (2) G enters only through Fin 4 x Fin (lieDim G), and lieDim is Classical.choose over HasDynkinType, whose body never mentions G (CompactSimple.lean:785-795, 877-879; repo probe META/s918-scope/ym-closure-audit/scope_liedim.lean records lieDim G = lieDim H by rfl); (3) WightmanTheory (WightmanAxioms.lean:466-743, all 23 fields read by me) has no hermiticity, no cyclicity, and no linearity or continuity of fieldMap in the test function; (4) the repo's own s919 audit (META/s919-scope/axiom-sweep/qft-axioms/NOTES.md section 9 and ClayInputsDecorative.lean) records that one nontrivial gapped theory with vanishing diagonal two-point function meets this conclusion for every admissible action, with the creation-only free field as the argued witness. I reached the same reading on paper before finding that file; neither I nor this review compiled it. So discharging the hypotheses would yield some nontrivial gapped Wightman-type theory on a group-independent index type, not a quantum Yang-Mills theory. The grader's own vocabulary_gap concedes toy_model claims less about statement fidelity, and the task rule is to take the grade that claims less. It also makes the group consistent: theorem 3, which the grader graded toy_model, has this theorem's conclusion minus the classical-limit clause. The detail keeps the fact that the hypotheses are restated, so toy_model does not suggest anything was proved about the stand-in. Axioms listed separately: PhysProof.compact_simple_classification (index type only; registered degenerate). Two grades apply (conditional_on by shape, toy_model by object); I chose the one describing what the statement is about.",
+    "evidence": [
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 309,
+      "quote": "⟨H_space, hnag, hips, hcs, qft, hnt, ⟨Δ, hΔ, hgap⟩, hcl⟩"
+     },
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 291,
+      "quote": "(classicalAction : (MinkowskiSpace → ℝ) → ℝ)"
+     },
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 228,
+      "quote": "Fin 4 × Fin (lieDim G)"
+     },
+     {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 879,
+      "quote": "(Classical.choose (compact_simple_classification G)).dim"
+     },
+     {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 790,
+      "quote": "∃ (Φ : RootSystem (EuclideanSpace ℝ (Fin τ.rank))),"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 657,
+      "quote": "fieldMap : FieldIndex → SchwartzSpace4 → (commonDomain →ₗ[ℂ] commonDomain)"
+     },
+     {
+      "file": "META/s918-scope/ym-closure-audit/scope_liedim.lean",
+      "line": 10,
+      "quote": "lieDim G = lieDim H := by"
+     },
+     {
+      "file": "META/s919-scope/axiom-sweep/qft-axioms/ClayInputsDecorative.lean",
+      "line": 16,
+      "quote": "`WightmanTheory` has no hermiticity field (`φ(f)* ⊇ φ(f̄)`), so the vanishing is"
+     },
+     {
+      "file": "META/s919-scope/axiom-sweep/qft-axioms/NOTES.md",
+      "line": 133,
+      "quote": "- So the axiom does not say what its name says: no Yang–Mills, no action, no EL operator survives."
+     }
+    ],
+    "factual_errors_in_grader_report": [
+     "README.md:79 is a code fence; the sentence 'The first assumes what the Clay problem asks for and hands it back.' is at README.md:81.",
+     "Omission, not an error: the s919 audit records (META/s919-scope/axiom-sweep/qft-axioms/NOTES.md section 9, ClayInputsDecorative.lean) and the s918 lieDim probe are not listed among existing repo records.",
+     "Omission, not an error: stale in-file record at YangMillsMassGap.lean:966, '@audit ... axioms:propext,Quot.sound,Classical.choice,sorryAx' above '#print axioms yang_mills_existence_and_mass_gap'; the census footprint has no sorryAx."
+    ]
+   },
+   {
+    "name": "yang_mills_existence_and_mass_gap_unconditional",
+    "agree": false,
+    "direction": "grader_overstated",
+    "final_grade": "toy_model",
+    "final_detail": "= constructive_yang_mills_existence_axiom; arbitrary action",
+    "qualified_name_checked": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+    "reason": "The grader's reading of the Lean is correct: the theorem (552-569) is the axiom (492-509) binder for binder and the proof (574-583) destructures and rebuilds the axiom's tuple. I disagree with the keyword. The task rule for two applicable grades is to grade the STATEMENT and list axioms separately; conditional_on arises here only from the axiom in the proof. The statement alone says: for every compact simple G and every admissible functional S of one real scalar field with a Schwartz-preserving first-variation operator D, some nontrivial gapped WightmanTheory on Fin 4 x Fin (lieDim G) exists whose diagonal two-point function vanishes on D f. Three of the four hasClassicalLimit conjuncts (WightmanAxioms.lean:1054-1059) are hypotheses 558-561 verbatim. That is a stand-in, not quantum Yang-Mills: arbitrary scalar action, group-independent lieDim, and a WightmanTheory with no hermiticity, cyclicity or linearity in the test function. conditional_on with detail '(= statement)' would publish the axiom as the Clay result restated, and the axiom is not the Clay result: the repo's s919 audit (NOTES.md section 9) records that the action, the Euler-Lagrange operator and the gauge group are decorative and concludes 'the axiom does not say what its name says', with the creation-only free field as the argued witness for every admissible action. I did not compile that probe. Every in-tree call passes the constant action 1 with the zero operator (GrandUnification.lean:673-675, 720-722, 768-771, 775-777, 781-783, 852-855). The grader named toy_model as the alternative that claims less and said theorem 1 should move with it; I move both. Axioms listed separately: PhysProof.constructive_yang_mills_existence_axiom (the whole statement) and PhysProof.compact_simple_classification (index type only). Two grades apply; the detail names the axiom so the ledger still shows nothing is proved.",
+    "evidence": [
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 492,
+      "quote": "axiom constructive_yang_mills_existence_axiom"
+     },
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 575,
+      "quote": "constructive_yang_mills_existence_axiom G classicalAction eulerLagrangeOp hEL"
+     },
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 583,
+      "quote": "exact ⟨H, hnag, hips, hcs, qft, hnt, hmass, hcl⟩"
+     },
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 558,
+      "quote": "(hBoundedBelow : ∃ C : ℝ, ∀ φ : MinkowskiSpace → ℝ, classicalAction φ ≥ C)"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 1054,
+      "quote": "(∃ (C : ℝ), ∀ φ : MinkowskiSpace → ℝ, classicalAction φ ≥ C) ∧"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 984,
+      "quote": "(qft.fieldMap i Df (qft.fieldMap i g vac) : H) = 0"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 674,
+      "quote": "SU5 (fun _ => 1) (fun _ _ => 0) (isEulerLagrangeOpOf_const 1)"
+     },
+     {
+      "file": "META/s919-scope/axiom-sweep/qft-axioms/NOTES.md",
+      "line": 133,
+      "quote": "- So the axiom does not say what its name says: no Yang–Mills, no action, no EL operator survives."
+     },
+     {
+      "file": "META/s919-scope/axiom-sweep/qft-axioms/NOTES.md",
+      "line": 128,
+      "quote": "- Why TRUE (so not refuted): `WightmanTheory` has no hermiticity field. The creation-only free field"
+     }
+    ],
+    "factual_errors_in_grader_report": [
+     "README.md:79 is a code fence; the quoted sentence about the two project axioms is at README.md:81.",
+     "Omission, not an error: the grader wrote it could not assess consistency of the axiom at non-constant actions; META/s919-scope/axiom-sweep/qft-axioms/NOTES.md section 9 already argues the axiom is true for every admissible action via a creation-only free field, which is the strongest existing record that the axiom carries no Yang-Mills content."
+    ]
+   },
+   {
+    "name": "yang_mills_3d_mass_gap_unconditional",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "4D WightmanTheory from trivialOSTheory via axiom; not 3D YM",
+    "qualified_name_checked": "PhysProof.yang_mills_3d_mass_gap_unconditional",
+    "reason": "I tried conditional_on and it claims more on both halves. The statement (799-808) is: some nontrivial WightmanTheory on Fin 4 x Fin (lieDim G) with a spectral gap exists. Nothing is three-dimensional (SchwartzSpace4, energyMomentumOp indexed by Fin 4, MinkowskiSpace := Fin 4 -> R) and nothing refers to an action or gauge structure. The proof feeds trivialOSTheory and gap 1 to os_reconstruction_with_mass_gap_and_nontriviality_axiom and discards the tie as _htie. In-tree OSTheory_eq_trivial shows every OSTheory equals trivialOSTheory, so the axiom's OS input ranges over one object; the repo's s919 audit records the axiom as equivalent to 'for every gap, some nontrivial gapped WightmanTheory over FI exists' with nothing of Osterwalder-Schrader used. So the source result's content enters neither as hypothesis nor as axiom, and toy_model is the lowest grade that is true (statement_only is false, the proof is not sorry). Nothing is proved about the stand-in either; the detail says the existence comes from the axiom. Axioms listed separately: PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom, PhysProof.compact_simple_classification. I repeated the Crossref lookup for the DOI at line 148: it is Magnen, Rivasseau, Seneor, 'Construction of YM_4 with an infrared cutoff', CMP 155 (1993) 325-383, a four-dimensional paper, so the ledger's source field should not record 'MRS 1993, 3D mass gap' as an established theorem.",
+    "evidence": [
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 808,
+      "quote": "∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ := by"
+     },
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 814,
+      "quote": "set os : OSTheory := trivialOSTheory with hos_def"
+     },
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 833,
+      "quote": "obtain ⟨H, hnag, hips, hcs, qft, hnt, hgap_w, _htie⟩ :="
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1869,
+      "quote": "axiom os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 546,
+      "quote": "energyMomentumOp : Fin 4 → UnboundedOperator H"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+      "line": 124,
+      "quote": "abbrev MinkowskiSpace := Fin 4 → ℝ"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 219,
+      "quote": "theorem OSTheory_eq_trivial (os : OSTheory) : os = trivialOSTheory := by"
+     },
+     {
+      "file": "META/s919-scope/axiom-sweep/qft-axioms/NOTES.md",
+      "line": 105,
+      "quote": "`os_reconstruction_axiom_iff_existence FI`: the axiom (at fixed FI) ⇔"
+     },
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 148,
+      "quote": "doi: 10.1007/BF02097397"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "yang_mills_continuum_limit_unconditional",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "equivalent to exists D, 0 < D; no YM object; _G unused",
+    "qualified_name_checked": "PhysProof.Constructive.yang_mills_continuum_limit_unconditional",
+    "reason": "The statement (383-385) is: there is a real number satisfying ContinuumMassGap. ContinuumMassGap (287-293) is positivity plus an existentially quantified, untied gap function, and the in-file theorem continuumMassGap_iff_pos (435-440) proves it equivalent to 0 < Delta. The group binder _G never appears in the conclusion; no lattice, action, transfer matrix or Schwinger function appears. The proof is the constant 1. No named clause or restricted instance of the continuum-limit result is stated, so clauses and special_case would overstate; conditional_on does not apply (no hypothesis, footprint []); statement_only is false. toy_model is the lowest true grade. The empty footprint and the assert_pure_kernel guard describe the proof and say nothing about content. I keep the grader's grade and tighten the detail: 'arbitrary gap function' can be misread as a universal quantifier, while the Lean has an existential, so the detail states the equivalence directly.",
+    "evidence": [
+     {
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 384,
+      "quote": "(_G : Type*) [Group _G] [TopologicalSpace _G] [CompactSpace _G] :"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 385,
+      "quote": "∃ (Δ' : ℝ), ContinuumMassGap Δ' := by"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 289,
+      "quote": "∃ (gapAtSpacing : ℝ → ℝ),"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 387,
+      "quote": "refine ⟨1, one_pos, fun _ => 1, fun _ _ => one_pos, ?_⟩"
+     },
+     {
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 436,
+      "quote": "ContinuumMassGap Delta ↔ 0 < Delta := by"
+     }
+    ],
+    "factual_errors_in_grader_report": [
+     "Omission, not an error: the .sorry-db description for this theorem is also stale and overstated ('UNCONDITIONAL Yang-Mills continuum limit ... there exists a continuum Yang-Mills mass gap'); the grader flagged the stale description only for the 3D theorem."
+    ]
+   }
+  ]
+ },
+ "gup": {
+  "group": "gup",
+  "verdicts": [
+   {
+    "name": "anomaly_cancels_su5",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "sum of recorded integers -1 and 5-4; no representation",
+    "qualified_name_checked": "PhysProof.anomaly_cancels_su5",
+    "reason": "Statement is `anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0`. AnomalyCoefficient is a one-field wrapper around an integer, anomaly_antifundamental is defined as -1 and anomaly_antisymmetric N as N - 4, so the statement is -1 + (5 - 4) = 0 in the integers, closed by simp. No representation, generator, trace or d-symbol occurs. The docstring itself calls it a construction tautology. Nothing lower fits (the proof is not sorry); special_case or whole would need the 5bar and 10 as representations, which the file has only for Spin(10) (lines 335-344). Namespace: `namespace PhysProof` at line 151, closed at 424, nothing nested before line 239.",
+    "evidence": [
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 240,
+      "quote": "anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0 := by"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 181,
+      "quote": "value : ℤ"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 190,
+      "quote": "def anomaly_antifundamental : AnomalyCoefficient := ⟨-1⟩"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 197,
+      "quote": "def anomaly_antisymmetric (N : ℕ) : AnomalyCoefficient := ⟨(N : ℤ) - 4⟩"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 241,
+      "quote": "simp [anomaly_antifundamental, anomaly_antisymmetric]"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 231,
+      "quote": "Construction-tautology disclosure: definitional arithmetic over this"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 151,
+      "quote": "namespace PhysProof"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "gravitational_anomaly_cancels",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "bare rational numerals; no hypercharge def, no anomaly",
+    "qualified_name_checked": "PhysProof.gravitational_anomaly_cancels",
+    "reason": "Statement is six rational numeral terms summing to 0 (1 + 2 - 1 - 1 - 1 + 0), closed by norm_num. It references no definition at all: not hypercharge, colorDim, weakIsospinDim or SMFieldType. The primed sibling at line 295 is the one stated over the hypercharge table, and the module header (lines 64-65) points at the primed one, while the Main definitions line 71 labels this unprimed headline 'Tr(Y) = 0 for SM hypercharges' (an overclaiming record the grader did not list). toy_model is the lowest applicable grade and is if anything generous, since there is no stand-in object. The grader's chirality remark is arithmetically correct. Namespace as for theorem 1.",
+    "evidence": [
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 284,
+      "quote": "theorem gravitational_anomaly_cancels :"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 285,
+      "quote": "(3 * 2 * (1 : ℚ) / 6) +"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 290,
+      "quote": "(1 * 1 * (0 : ℚ)) = 0 := by norm_num"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 295,
+      "quote": "theorem gravitational_anomaly_cancels' :"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 65,
+      "quote": "in `gravitational_anomaly_cancels'`."
+     },
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 71,
+      "quote": "* `gravitational_anomaly_cancels` — Tr(Y) = 0 for SM hypercharges"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "grand_unified_proof_su5_unconditional",
+    "agree": false,
+    "direction": "detail_wrong_only",
+    "final_grade": "toy_model",
+    "final_detail": "mass gap stand-in via YM axiom; clause 4 = hypothesis f",
+    "qualified_name_checked": "PhysProof.grand_unified_proof_su5_unconditional",
+    "reason": "Grade agreed; detail amended. The theorem named 'unconditional' takes hypotheses (v, hv, f : StandardModelGaugeGroup ≃* vevStabilizer v hv) and hands them back as clause 4 (`⟨v, hv, ⟨f⟩⟩`). The grader's detail names only the mass-gap clause and leaves this content-carrying hypothesis unnamed; the theorem's docstring does not disclose it either ('WITHOUT the mass-gap hypothesis' only). f is dischargeable in-tree by stabilizer_is_standard_model (same type, census-pure) but the theorem does not use it. Clause 3 is some nontrivial gapped WightmanTheory over Fin 4 × Fin (lieDim SU5); lieDim is Classical.choose on compact_simple_classification, and HasDynkinType's body has no G in it, so the index is group-independent (read, not compiled). The proof calls the YM axiom wrapper at the constant action 1 with the zero operator and discards the classical-limit output, so nothing ties the theory to Yang-Mills. Clause 2 is the table arithmetic of theorem 1, clause 5 is 25 - 1 = 24. Clause 1 is a real, axiom-free embedding theorem (inclSM_quotient_injective). conditional_on (hypothesis f; YM axiom) is also defensible but would overstate the statement: discharging both still gives a table identity and a generic gapped Wightman QFT, not the Georgi-Glashow package with the SU(5) Yang-Mills gap. toy_model claims less and is kept; it understates clause 1, which is the safe direction. Axioms listed separately: PhysProof.compact_simple_classification, PhysProof.constructive_yang_mills_existence_axiom. Namespace: `namespace PhysProof` at GrandUnification.lean:129, closed at 873, nothing nested.",
+    "evidence": [
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 647,
+      "quote": "(f : StandardModelGaugeGroup ≃* (vevStabilizer v hv)) :"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 663,
+      "quote": "Nonempty (StandardModelGaugeGroup ≃* (vevStabilizer v' hv'))) ∧"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 680,
+      "quote": "⟨v, hv, ⟨f⟩⟩,"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 637,
+      "quote": "The SU(5) grand unified theorem stated WITHOUT the mass-gap"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 622,
+      "quote": "StandardModelGaugeGroup ≃* (vevStabilizer v hv) :="
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 658,
+      "quote": "(qft : WightmanTheory (yangMillsFieldContent SU5) H_space),"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 672,
+      "quote": "have ⟨H, hnag, hips, hcs, qft, hnt, ⟨Δ, hΔ, hgap⟩, _⟩ :="
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 674,
+      "quote": "SU5 (fun _ => 1) (fun _ _ => 0) (isEulerLagrangeOpOf_const 1)"
+     },
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 228,
+      "quote": "Fin 4 × Fin (lieDim G)"
+     },
+     {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 879,
+      "quote": "(Classical.choose (compact_simple_classification G)).dim"
+     },
+     {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 790,
+      "quote": "∃ (Φ : RootSystem (EuclideanSpace ℝ (Fin τ.rank))),"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 493,
+      "quote": "Function.Injective (QuotientGroup.lift SMKernel inclSM smKernel_le_inclSM_ker) := by"
+     },
+     {
+      "file": "META/s919-scope/axiom-sweep/DIGEST.md",
+      "line": 661,
+      "quote": "The axiom therefore asserts no Yang–Mills content."
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "grand_unified_proof_spin10_unconditional",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "mass gap stand-in via YM axiom; BH square of bare homs",
+    "qualified_name_checked": "PhysProof.grand_unified_proof_spin10_unconditional",
+    "reason": "No hypotheses; five clauses. Clause 1 is an equation between composites whose outer maps are axioms of bare homomorphism type (SU5 →* Spin10, PatiSalamGroup →* Spin10) and which is itself the private axiom baez_huerta_commutative_axiom; the trivial pair satisfies it, so the three axioms together assert no embedding (the file says so at Spin10Model.lean:320-326). Clauses 2 and 5 are numeral identities. Clause 4 is the same group-independent Wightman stand-in via the YM axiom at a constant action with the classical-limit output discarded. Clause 3 (Spin10SpinorAnomalyFreeHolds) is real and pure-kernel: finrank 16, irreducible, symmetrized cubic trace zero on so(10,ℝ), and the capstone proof uses anomaly_cancels_spin10_spinor. conditional_on (four project axioms) is defensible, but it would suggest the axioms being true gives the Spin(10) package; they would not. toy_model claims less and is kept; it understates clause 3. Axioms listed separately: compact_simple_classification, constructive_yang_mills_existence_axiom, inclPS_Spin10, inclSU5_Spin10, baez_huerta_commutative_axiom (private). Namespace as for theorem 3.",
+    "evidence": [
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 701,
+      "quote": "(inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) ∧"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 282,
+      "quote": "axiom inclSU5_Spin10 : SU5 →* Spin10"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 305,
+      "quote": "axiom inclPS_Spin10 : PatiSalamGroup →* Spin10"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 363,
+      "quote": "private axiom baez_huerta_commutative_axiom :"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 322,
+      "quote": "STATEMENT banners), and the trivial pair `1, 1` satisfies the equation, which is how the"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 703,
+      "quote": "(2 ^ (10 / 2 - 1) = 16) ∧"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 717,
+      "quote": "(10 + 5 + 1 = 16) := by"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 713,
+      "quote": "(qft : WightmanTheory (yangMillsFieldContent Spin10) H_space),"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 721,
+      "quote": "Spin10 (fun _ => 1) (fun _ _ => 0) (isEulerLagrangeOpOf_const 1)"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 726,
+      "quote": "anomaly_cancels_spin10_spinor,"
+     },
+     {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "line": 349,
+      "quote": "theorem anomaly_cancels_spin10_spinor : Spin10SpinorAnomalyFreeHolds := by"
+     },
+     {
+      "file": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+      "line": 28,
+      "quote": "abbrev So10 := LieAlgebra.Orthogonal.so (Fin 10) ℝ"
+     }
+    ],
+    "factual_errors_in_grader_report": [
+     "Minor line imprecision only: the Spin10Model.lean scope notes cited as :316-325 and :373-379 begin at :320 and :376.",
+     "Omission, not an error: the stale 'named build-queue axiom Spin10SpinorAnomalyFreeHolds.placeholder' wording also stands in the NARRATIVE at GrandUnification.lean:78, beside the cited :69-71 and :704-706."
+    ]
+   },
+   {
+    "name": "mass_gap_universality_unconditional",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "any gapped Wightman QFT, G-independent index; YM axiom",
+    "qualified_name_checked": "PhysProof.mass_gap_universality_unconditional",
+    "reason": "Three existentials of one shape at G = SU(3), SU5, Spin10, each the output of the eta-expanded YM axiom at a constant action with the classical-limit component dropped. G enters only through Fin (lieDim G). Reading the definitions: HasDynkinType's body has no G, so the type of compact_simple_classification G unfolds to one proposition for every G and, by proof irrelevance, lieDim is definitionally one number; the theorem is P ∧ P ∧ P for a single P (read, not compiled; the repo records the same). Nothing in the statement identifies the theory as Yang-Mills, and the label 'universality' is three instances, not a quantifier over G (the ∀G form is the conditional sibling's hypothesis). conditional_on names the provenance exactly, but would present the statement as the Jaffe-Witten result at three groups; toy_model claims less and describes the statement, so it is kept. Cross-group note: the ym-targets grader graded the parent yang_mills_existence_and_mass_gap_unconditional as conditional_on; this row does not sit above it, but the two rows apply different rules and should be harmonized (toy_model for both under the grade-the-statement rule). Axioms listed separately: compact_simple_classification, constructive_yang_mills_existence_axiom. Namespace as for theorem 3.",
+    "evidence": [
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 743,
+      "quote": "theorem mass_gap_universality_unconditional :"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 753,
+      "quote": "(qft5 : WightmanTheory (yangMillsFieldContent SU5) H5),"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 758,
+      "quote": "(qft10 : WightmanTheory (yangMillsFieldContent Spin10) H10),"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 776,
+      "quote": "SU5 (fun _ => 1) (fun _ _ => 0) (isEulerLagrangeOpOf_const 1)"
+     },
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 228,
+      "quote": "Fin 4 × Fin (lieDim G)"
+     },
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 492,
+      "quote": "axiom constructive_yang_mills_existence_axiom"
+     },
+     {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 785,
+      "quote": "def HasDynkinType (G : Type*) [TopologicalSpace G] [Group G]"
+     },
+     {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 790,
+      "quote": "∃ (Φ : RootSystem (EuclideanSpace ℝ (Fin τ.rank))),"
+     },
+     {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 879,
+      "quote": "(Classical.choose (compact_simple_classification G)).dim"
+     },
+     {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 865,
+      "quote": "the SAME for SU(2), SU(3) and E₈ alike. The intended per-group values"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 482,
+      "quote": "(∀ G : Type, ∀ [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G],"
+     },
+     {
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 794,
+      "quote": "the trivial OS theory `trivialOSTheory` into the axiom"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   },
+   {
+    "name": "grand_unified_bootstrap_unconditional",
+    "agree": true,
+    "direction": "agree",
+    "final_grade": "toy_model",
+    "final_detail": "conj 4 floor witness; conj 1 YM-axiom stand-in; toy gap",
+    "qualified_name_checked": "PhysProof.grand_unified_bootstrap_unconditional",
+    "reason": "No hypotheses; four unrelated conjuncts. Clause 4 is an existential over five reals witnessed at R = E = G = 1, S = A = 0, which the docstring itself flags as vacuous. Clause 3 is it_from_bit, a correct pure theorem about FiniteSpectrum := List Nat with a gap predicate on naturals (0 present, Δ ≥ 2, nothing strictly between), which the source file calls a toy model. Clause 2 is the table arithmetic of theorem 1. Clause 1 is the SU(3) instance of the group-independent Wightman stand-in via the YM axiom, labelled 'QCD confinement' in the comment. The statement is a plain conjunction and asserts no relation among the layers, so the bootstrap in the name is not stated; there is no literature source result. toy_model fits every clause and nothing lower applies. Axioms listed separately: compact_simple_classification, constructive_yang_mills_existence_axiom. Namespace as for theorem 3.",
+    "evidence": [
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 846,
+      "quote": "(∃ (R E S A G : ℝ), 0 < R ∧ 0 < E ∧ 0 < G ∧"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 847,
+      "quote": "0 ≤ S ∧ 0 ≤ A ∧ S ≤ A / (4 * G)) := by"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 860,
+      "quote": "refine ⟨1, 1, 0, 0, 1, one_pos, one_pos, one_pos, le_refl _, le_refl _, ?_⟩"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 806,
+      "quote": "⚠ VACUITY (flagged s647, conjunct 4 only): the Bekenstein-shape"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 832,
+      "quote": "(anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) ∧"
+     },
+     {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 853,
+      "quote": "(↥(Matrix.specialUnitaryGroup (Fin 3) ℂ)) (fun _ => 1)"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "line": 154,
+      "quote": "0 ∈ spec ∧ Δ ≥ 2 ∧ (∀ e ∈ spec, e = 0 ∨ Δ ≤ e) ∧ (∃ e ∈ spec, Δ ≤ e)"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+      "line": 181,
+      "quote": "abbrev FiniteSpectrum := List Nat"
+     },
+     {
+      "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
+      "line": 301,
+      "quote": "a toy model of a physical system's energy levels — has a spectral gap"
+     }
+    ],
+    "factual_errors_in_grader_report": []
+   }
+  ]
+ }
+}

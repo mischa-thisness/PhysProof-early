@@ -1,0 +1,350 @@
+[
+ {
+  "qualified": "PhysProof.Awareness.physproof_isAware",
+  "short": "physproof_isAware",
+  "axioms": [],
+  "sorry_db": null
+ },
+ {
+  "qualified": "PhysProof.Awareness.physproof_isAware_unconditional",
+  "short": "physproof_isAware_unconditional",
+  "axioms": [],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "genuine",
+   "proof_form_kind": "genuine",
+   "tags": [],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.it_from_bit",
+  "short": "it_from_bit",
+  "axioms": [],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "genuine",
+   "proof_form_kind": "genuine",
+   "tags": [],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.kernel_simulable_by_bf",
+  "short": "kernel_simulable_by_bf",
+  "axioms": [],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "genuine",
+   "proof_form_kind": "genuine",
+   "tags": [],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.gapDetectorUnary_correct",
+  "short": "gapDetectorUnary_correct",
+  "axioms": [],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "genuine",
+   "proof_form_kind": "genuine",
+   "tags": [],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.yang_mills_existence_and_mass_gap",
+  "short": "yang_mills_existence_and_mass_gap",
+  "axioms": [
+   "PhysProof.compact_simple_classification"
+  ],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "specified",
+   "proof_form_kind": "specified",
+   "tags": [],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+  "short": "yang_mills_existence_and_mass_gap_unconditional",
+  "axioms": [
+   "PhysProof.compact_simple_classification",
+   "PhysProof.constructive_yang_mills_existence_axiom"
+  ],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "axiom_discharged",
+   "proof_form_kind": "axiom_discharged",
+   "tags": [
+    "millennium-prize",
+    "capstone",
+    "honest-unconditional"
+   ],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.yang_mills_3d_mass_gap_unconditional",
+  "short": "yang_mills_3d_mass_gap_unconditional",
+  "axioms": [
+   "PhysProof.compact_simple_classification",
+   "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+  ],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "axiom_discharged",
+   "proof_form_kind": "axiom_discharged",
+   "tags": [
+    "capstone",
+    "honest-unconditional"
+   ],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.Constructive.yang_mills_continuum_limit_unconditional",
+  "short": "yang_mills_continuum_limit_unconditional",
+  "axioms": [],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "inhabitation_only",
+   "proof_form_kind": "inhabitation_only",
+   "tags": [
+    "millennium-prize",
+    "capstone",
+    "honest-unconditional",
+    "statement-bug"
+   ],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.OS_reconstruction_unconditional",
+  "short": "OS_reconstruction_unconditional",
+  "axioms": [
+   "PhysProof.freeScalarField_locality_axiom"
+  ],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "genuine",
+   "proof_form_kind": "genuine",
+   "tags": [
+    "capstone",
+    "honest-unconditional"
+   ],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.stones_theorem_unconditional",
+  "short": "stones_theorem_unconditional",
+  "axioms": [],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "genuine",
+   "proof_form_kind": "genuine",
+   "tags": [
+    "capstone",
+    "honest-unconditional"
+   ],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.Constructive.transferMatrix_positive_unconditional",
+  "short": "transferMatrix_positive_unconditional",
+  "axioms": [
+   "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+  ],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "genuine",
+   "proof_form_kind": "genuine",
+   "tags": [
+    "capstone",
+    "honest-unconditional"
+   ],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.cpt_theorem_unconditional",
+  "short": "cpt_theorem_unconditional",
+  "axioms": [
+   "PhysProof.wightman_forward_tube_analyticity_axiom",
+   "PhysProof.wightman_reconstruction_antiunitary_axiom"
+  ],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "axiom_discharged",
+   "proof_form_kind": "axiom_discharged",
+   "tags": [
+    "capstone",
+    "honest-unconditional"
+   ],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.anomaly_cancels_su5",
+  "short": "anomaly_cancels_su5",
+  "axioms": [],
+  "sorry_db": null
+ },
+ {
+  "qualified": "PhysProof.gravitational_anomaly_cancels",
+  "short": "gravitational_anomaly_cancels",
+  "axioms": [],
+  "sorry_db": null
+ },
+ {
+  "qualified": "PhysProof.grand_unified_proof_su5_unconditional",
+  "short": "grand_unified_proof_su5_unconditional",
+  "axioms": [
+   "PhysProof.compact_simple_classification",
+   "PhysProof.constructive_yang_mills_existence_axiom"
+  ],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "genuine",
+   "proof_form_kind": "genuine",
+   "tags": [
+    "honest-unconditional"
+   ],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.grand_unified_proof_spin10_unconditional",
+  "short": "grand_unified_proof_spin10_unconditional",
+  "axioms": [
+   "PhysProof.baez_huerta_commutative_axiom",
+   "PhysProof.compact_simple_classification",
+   "PhysProof.constructive_yang_mills_existence_axiom",
+   "PhysProof.inclPS_Spin10",
+   "PhysProof.inclSU5_Spin10"
+  ],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "genuine",
+   "proof_form_kind": "genuine",
+   "tags": [
+    "honest-unconditional"
+   ],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.mass_gap_universality_unconditional",
+  "short": "mass_gap_universality_unconditional",
+  "axioms": [
+   "PhysProof.compact_simple_classification",
+   "PhysProof.constructive_yang_mills_existence_axiom"
+  ],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "genuine",
+   "proof_form_kind": "genuine",
+   "tags": [
+    "honest-unconditional"
+   ],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.grand_unified_bootstrap_unconditional",
+  "short": "grand_unified_bootstrap_unconditional",
+  "axioms": [
+   "PhysProof.compact_simple_classification",
+   "PhysProof.constructive_yang_mills_existence_axiom"
+  ],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "genuine",
+   "proof_form_kind": "genuine",
+   "tags": [
+    "honest-unconditional"
+   ],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.RiemannHypothesis.berryKeatingConjecture",
+  "short": "berryKeatingConjecture",
+  "axioms": [],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "specified",
+   "proof_form_kind": "specified",
+   "tags": [],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional",
+  "short": "berryKeatingConjecture_unconditional",
+  "axioms": [],
+  "sorry_db": {
+   "status": "done",
+   "proof_kind": "genuine",
+   "proof_form_kind": "genuine",
+   "tags": [
+    "millennium-prize",
+    "capstone",
+    "honest-unconditional"
+   ],
+   "extra": null,
+   "evid": "unverified"
+  }
+ },
+ {
+  "qualified": "PhysProof.CyclicUniverse.psi_periodic",
+  "short": "psi_periodic",
+  "axioms": [],
+  "sorry_db": null
+ },
+ {
+  "qualified": "PhysProof.CyclicUniverse.no_period_of_irrational",
+  "short": "no_period_of_irrational",
+  "axioms": [],
+  "sorry_db": null
+ },
+ {
+  "qualified": "PhysProof.CyclicUniverse.SQB_periodic",
+  "short": "SQB_periodic",
+  "axioms": [],
+  "sorry_db": null
+ },
+ {
+  "qualified": "PhysProof.CyclicUniverse.quantum_cyclic_universe_periodic_and_BB_safe",
+  "short": "quantum_cyclic_universe_periodic_and_BB_safe",
+  "axioms": [],
+  "sorry_db": null
+ },
+ {
+  "qualified": "PhysProof.CyclicUniverse.bb_window_nonempty",
+  "short": "bb_window_nonempty",
+  "axioms": [],
+  "sorry_db": null
+ }
+]

@@ -1,0 +1,316 @@
+{
+ "entries": 26,
+ "controls": 3,
+ "headline_theorems_in_criteria": 26,
+ "sorry_db_rows_joined": 18,
+ "entries_with_empty_axiom_list": 16,
+ "entries_with_axioms": 10,
+ "grades": {
+  "clauses": 5,
+  "conditional_on": 1,
+  "toy_model": 20
+ },
+ "findings": [],
+ "info": [
+  {
+   "check": "I1",
+   "name": "PhysProof.OS_reconstruction_unconditional",
+   "note": "proof kind 'genuine' (a proof-form verdict) with 1 non-standard axiom(s) in the kernel closure",
+   "axioms": [
+    "PhysProof.freeScalarField_locality_axiom"
+   ]
+  },
+  {
+   "check": "I1",
+   "name": "PhysProof.Constructive.transferMatrix_positive_unconditional",
+   "note": "proof kind 'genuine' (a proof-form verdict) with 1 non-standard axiom(s) in the kernel closure",
+   "axioms": [
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+   ]
+  },
+  {
+   "check": "I1",
+   "name": "PhysProof.grand_unified_proof_su5_unconditional",
+   "note": "proof kind 'genuine' (a proof-form verdict) with 2 non-standard axiom(s) in the kernel closure",
+   "axioms": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  },
+  {
+   "check": "I1",
+   "name": "PhysProof.grand_unified_proof_spin10_unconditional",
+   "note": "proof kind 'genuine' (a proof-form verdict) with 5 non-standard axiom(s) in the kernel closure",
+   "axioms": [
+    "PhysProof.baez_huerta_commutative_axiom",
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom",
+    "PhysProof.inclPS_Spin10",
+    "PhysProof.inclSU5_Spin10"
+   ]
+  },
+  {
+   "check": "I1",
+   "name": "PhysProof.mass_gap_universality_unconditional",
+   "note": "proof kind 'genuine' (a proof-form verdict) with 2 non-standard axiom(s) in the kernel closure",
+   "axioms": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  },
+  {
+   "check": "I1",
+   "name": "PhysProof.grand_unified_bootstrap_unconditional",
+   "note": "proof kind 'genuine' (a proof-form verdict) with 2 non-standard axiom(s) in the kernel closure",
+   "axioms": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "name": "PhysProof.yang_mills_existence_and_mass_gap",
+   "pillar": "yang-mills",
+   "grade": "toy_model",
+   "detail": "hyps qft,hnt,hgap,hcl restated; arbitrary action, no YM tie",
+   "axioms": [
+    "PhysProof.compact_simple_classification"
+   ],
+   "proof_kind": "specified"
+  },
+  {
+   "name": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
+   "pillar": "yang-mills",
+   "grade": "toy_model",
+   "detail": "= constructive_yang_mills_existence_axiom; arbitrary action",
+   "axioms": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "proof_kind": "axiom_discharged"
+  },
+  {
+   "name": "PhysProof.yang_mills_3d_mass_gap_unconditional",
+   "pillar": "yang-mills",
+   "grade": "toy_model",
+   "detail": "4D WightmanTheory from trivialOSTheory via axiom; not 3D YM",
+   "axioms": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "proof_kind": "axiom_discharged"
+  },
+  {
+   "name": "PhysProof.Constructive.yang_mills_continuum_limit_unconditional",
+   "pillar": "yang-mills",
+   "grade": "toy_model",
+   "detail": "equivalent to exists D, 0 < D; no YM object; _G unused",
+   "axioms": [],
+   "proof_kind": "inhabitation_only"
+  },
+  {
+   "name": "PhysProof.OS_reconstruction_unconditional",
+   "pillar": "yang-mills",
+   "grade": "toy_model",
+   "detail": "free scalar field witness; _os unused, no Schwinger link",
+   "axioms": [
+    "PhysProof.freeScalarField_locality_axiom"
+   ],
+   "proof_kind": "genuine"
+  },
+  {
+   "name": "PhysProof.stones_theorem_unconditional",
+   "pillar": "yang-mills",
+   "grade": "clauses",
+   "detail": "generator bijection; U(t)=e^{itA} formula not stated",
+   "axioms": [],
+   "proof_kind": "genuine"
+  },
+  {
+   "name": "PhysProof.Constructive.transferMatrix_positive_unconditional",
+   "pillar": "yang-mills",
+   "grade": "toy_model",
+   "detail": "bare-function A with T=A∘A; no L2, adjoint or positivity",
+   "axioms": [
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+   ],
+   "proof_kind": "genuine"
+  },
+  {
+   "name": "PhysProof.cpt_theorem_unconditional",
+   "pillar": "yang-mills",
+   "grade": "conditional_on",
+   "detail": "wightman_reconstruction_antiunitary_axiom; no field law",
+   "axioms": [
+    "PhysProof.wightman_forward_tube_analyticity_axiom",
+    "PhysProof.wightman_reconstruction_antiunitary_axiom"
+   ],
+   "proof_kind": "axiom_discharged"
+  },
+  {
+   "name": "PhysProof.anomaly_cancels_su5",
+   "pillar": "gup",
+   "grade": "toy_model",
+   "detail": "sum of recorded integers -1 and 5-4; no representation",
+   "axioms": [],
+   "proof_kind": null
+  },
+  {
+   "name": "PhysProof.gravitational_anomaly_cancels",
+   "pillar": "gup",
+   "grade": "toy_model",
+   "detail": "bare rational numerals; no hypercharge def, no anomaly",
+   "axioms": [],
+   "proof_kind": null
+  },
+  {
+   "name": "PhysProof.grand_unified_proof_su5_unconditional",
+   "pillar": "gup",
+   "grade": "toy_model",
+   "detail": "mass gap stand-in via YM axiom; clause 4 = hypothesis f",
+   "axioms": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "proof_kind": "genuine"
+  },
+  {
+   "name": "PhysProof.grand_unified_proof_spin10_unconditional",
+   "pillar": "gup",
+   "grade": "toy_model",
+   "detail": "mass gap stand-in via YM axiom; BH square of bare homs",
+   "axioms": [
+    "PhysProof.baez_huerta_commutative_axiom",
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom",
+    "PhysProof.inclPS_Spin10",
+    "PhysProof.inclSU5_Spin10"
+   ],
+   "proof_kind": "genuine"
+  },
+  {
+   "name": "PhysProof.mass_gap_universality_unconditional",
+   "pillar": "gup",
+   "grade": "toy_model",
+   "detail": "any gapped Wightman QFT, G-independent index; YM axiom",
+   "axioms": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "proof_kind": "genuine"
+  },
+  {
+   "name": "PhysProof.grand_unified_bootstrap_unconditional",
+   "pillar": "gup",
+   "grade": "toy_model",
+   "detail": "conj 4 floor witness; conj 1 YM-axiom stand-in; toy gap",
+   "axioms": [
+    "PhysProof.compact_simple_classification",
+    "PhysProof.constructive_yang_mills_existence_axiom"
+   ],
+   "proof_kind": "genuine"
+  },
+  {
+   "name": "PhysProof.it_from_bit",
+   "pillar": "bootstrap",
+   "grade": "toy_model",
+   "detail": "List Nat stand-in spectrum; gap = 0 in, 1 out, some e >= 2",
+   "axioms": [],
+   "proof_kind": "genuine"
+  },
+  {
+   "name": "PhysProof.kernel_simulable_by_bf",
+   "pillar": "bootstrap",
+   "grade": "toy_model",
+   "detail": "free decision bit; List-of-tags kernel; constant BF witness",
+   "axioms": [],
+   "proof_kind": "genuine"
+  },
+  {
+   "name": "PhysProof.gapDetectorUnary_correct",
+   "pillar": "bootstrap",
+   "grade": "toy_model",
+   "detail": "BF program meets Bool spec hasGap on List Nat; no operator",
+   "axioms": [],
+   "proof_kind": "genuine"
+  },
+  {
+   "name": "PhysProof.RiemannHypothesis.berryKeatingConjecture",
+   "pillar": "riemann",
+   "grade": "toy_model",
+   "detail": "restates hypothesis bk; forward-inclusion-only structure",
+   "axioms": [],
+   "proof_kind": "specified"
+  },
+  {
+   "name": "PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional",
+   "pillar": "riemann",
+   "grade": "toy_model",
+   "detail": "diagonal model; zeros in eigenvalues, no converse, no H=xp",
+   "axioms": [],
+   "proof_kind": "genuine"
+  },
+  {
+   "name": "PhysProof.Awareness.physproof_isAware",
+   "pillar": "awareness",
+   "grade": "toy_model",
+   "detail": "stub physproofSystem: Unit state, const [] maps, 0-vs-0 row",
+   "axioms": [],
+   "proof_kind": null
+  },
+  {
+   "name": "PhysProof.Awareness.physproof_isAware_unconditional",
+   "pillar": "awareness",
+   "grade": "toy_model",
+   "detail": "stub physproofSystem; same Prop as physproof_isAware",
+   "axioms": [],
+   "proof_kind": "genuine"
+  },
+  {
+   "name": "PhysProof.CyclicUniverse.psi_periodic",
+   "pillar": "quantum-cyclic-universe",
+   "grade": "clauses",
+   "detail": "2pi/omega is a period; least (fundamental) period unstated",
+   "axioms": [],
+   "proof_kind": null
+  },
+  {
+   "name": "PhysProof.CyclicUniverse.no_period_of_irrational",
+   "pillar": "quantum-cyclic-universe",
+   "grade": "clauses",
+   "detail": "no exact vector return; recurrence, genericity unstated",
+   "axioms": [],
+   "proof_kind": null
+  },
+  {
+   "name": "PhysProof.CyclicUniverse.SQB_periodic",
+   "pillar": "quantum-cyclic-universe",
+   "grade": "clauses",
+   "detail": "S_QB(t+T*)=S_QB(t) only; no excursion or minimum asserted",
+   "axioms": [],
+   "proof_kind": null
+  },
+  {
+   "name": "PhysProof.CyclicUniverse.quantum_cyclic_universe_periodic_and_BB_safe",
+   "pillar": "quantum-cyclic-universe",
+   "grade": "clauses",
+   "detail": "psi, S_QB T*-periodic; 0<T*; BB-safety not stated",
+   "axioms": [],
+   "proof_kind": null
+  },
+  {
+   "name": "PhysProof.CyclicUniverse.bb_window_nonempty",
+   "pillar": "quantum-cyclic-universe",
+   "grade": "toy_model",
+   "detail": "bare numerals 10^10 < e^(10^66); no period, rate or units",
+   "axioms": [],
+   "proof_kind": null
+  }
+ ],
+ "inputs": {
+  "ledger": "PhysProof/Axioms/HeadlineScopeLedger.lean",
+  "criteria": "docs/pillar-criteria.json",
+  "sorry_db": ".sorry-db"
+ }
+}
