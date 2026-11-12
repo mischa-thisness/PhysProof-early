@@ -523,18 +523,22 @@ def module_selected(mod, prefixes):
     return False
 
 
+def _file_content_sha256(path):
+    with open(path, "rb") as fh:
+        return hashlib.file_digest(fh, "sha256").hexdigest()
+
+
 def compute_inputs_sha(files, ilean_of, extra_bytes):
-    """Cache key: ilean sizes+mtimes, lean sizes+mtimes, script version, regions JSON, DBs minus `generated`."""
+    """Cache key: ilean content SHA-256, lean content SHA-256, script version, regions JSON, DBs minus `generated`."""
     h = hashlib.sha256()
     h.update(("build-proof-atlas " + __version__ + " contract " + str(AF.VERSION) + "\n").encode())
     for rel in files:
         h.update(rel.encode())
         for p in (os.path.join(ROOT, rel), ilean_of(rel)):
             try:
-                st = os.stat(p)
-                h.update(("%d:%d" % (st.st_size, st.st_mtime_ns)).encode())
-            except OSError:
-                h.update(b"missing")
+                h.update(b":" + _file_content_sha256(p).encode())
+            except (OSError, ValueError):
+                h.update(b":missing")
         h.update(b"\n")
     gen_re = re.compile(rb'"generated(?:_at)?":\s*"[^"]*"')
     for key in sorted(INPUT_FILES):
@@ -3621,6 +3625,52 @@ def threshold_warnings(A):
     return w
 
 
+def check_inputs_sha_content_addressed():
+    import tempfile
+    global ROOT, INPUT_FILES
+    saved_root, saved_inputs = ROOT, INPUT_FILES
+    fails = []
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            ROOT = td
+            INPUT_FILES = {}
+            lean_dir = os.path.join(td, "PhysProof")
+            os.makedirs(lean_dir, exist_ok=True)
+            lean_p = os.path.join(lean_dir, "M.lean")
+            ilean_p = os.path.join(td, "M.ilean")
+            with open(lean_p, "wb") as fh:
+                fh.write(b"theorem m : True := trivial\n")
+            with open(ilean_p, "wb") as fh:
+                fh.write(b'{"module":"PhysProof.M"}\n')
+            ilean_of = lambda _rel: ilean_p  # noqa: E731
+            sha0 = compute_inputs_sha(["PhysProof/M.lean"], ilean_of, [b"extra"])
+            st_l = os.stat(lean_p)
+            st_i = os.stat(ilean_p)
+            os.utime(lean_p, ns=(st_l.st_atime_ns, st_l.st_mtime_ns + 10_000_000_000))
+            os.utime(ilean_p, ns=(st_i.st_atime_ns, st_i.st_mtime_ns + 10_000_000_000))
+            if compute_inputs_sha(["PhysProof/M.lean"], ilean_of, [b"extra"]) != sha0:
+                fails.append("compute_inputs_sha shifted under os.utime on .lean/.ilean")
+            with open(lean_p, "wb") as fh:
+                fh.write(b"theorem m : True := triviaL\n")
+            os.utime(lean_p, ns=(st_l.st_atime_ns, st_l.st_mtime_ns))
+            sha1 = compute_inputs_sha(["PhysProof/M.lean"], ilean_of, [b"extra"])
+            if sha1 == sha0:
+                fails.append("compute_inputs_sha ignored a 1-byte .lean edit")
+            with open(ilean_p, "wb") as fh:
+                fh.write(b'{"module":"PhysProof.N"}\n')
+            os.utime(ilean_p, ns=(st_i.st_atime_ns, st_i.st_mtime_ns))
+            sha2 = compute_inputs_sha(["PhysProof/M.lean"], ilean_of, [b"extra"])
+            if sha2 == sha1:
+                fails.append("compute_inputs_sha ignored a 1-byte .ilean edit")
+            os.unlink(ilean_p)
+            sha3 = compute_inputs_sha(["PhysProof/M.lean"], ilean_of, [b"extra"])
+            if sha3 == sha2:
+                fails.append("compute_inputs_sha ignored a missing .ilean")
+    finally:
+        ROOT, INPUT_FILES = saved_root, saved_inputs
+    return fails
+
+
 def self_test(args):
     # the subset atlas lands in <out>/self-test (gitignored with .proof-atlas/), or $ATLAS_SELFTEST_DIR
     tmp = os.environ.get("ATLAS_SELFTEST_DIR") or os.path.join(args.out, "self-test")
@@ -3632,6 +3682,7 @@ def self_test(args):
     log("self-test: building 2-module subset into %s" % tmp)
     A = run_pipeline(args)
     fails = check_invariants(A)
+    fails.extend(check_inputs_sha_content_addressed())
     # determinism: rebuild and compare hashes
     h1 = A.manifest["hash"]
     args2 = argparse.Namespace(**vars(args))
@@ -3673,6 +3724,8 @@ def main(argv=None):
     ap.add_argument("--force", action="store_true", help="ignore the inputs.sha cache")
     ap.add_argument("--allow-stale", action="store_true", help="stale/missing ileans -> decl-index-only nodes")
     ap.add_argument("--self-test", action="store_true", help="build a 2-module subset and assert invariants")
+    ap.add_argument("--self-test-inputs-sha", action="store_true",
+                    help="verify compute_inputs_sha utime-invariance and 1-byte sensitivity in an isolated tempdir")
     ap.add_argument("--modules-prefix", default=None, help="comma-separated module prefixes to restrict to")
     ap.add_argument("--stars", type=int, default=None, help="bedrock star count (default: atlas-regions.json)")
     ap.add_argument("--no-numpy", action="store_true", help="force the pure-Python layout path")
@@ -3681,6 +3734,14 @@ def main(argv=None):
     args.modules_prefix = [p.strip() for p in args.modules_prefix.split(",") if p.strip()] if args.modules_prefix else []
     if not os.path.isabs(args.out):
         args.out = os.path.join(ROOT, args.out)
+    if args.self_test_inputs_sha:
+        fails = check_inputs_sha_content_addressed()
+        if fails:
+            for f in fails:
+                print("SELF-TEST FAIL: " + f, file=sys.stderr)
+            return 1
+        print("build-proof-atlas inputs_sha self-test PASS (4 checks)")
+        return 0
     if args.self_test:
         return self_test(args)
     A = run_pipeline(args)
