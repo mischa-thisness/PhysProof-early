@@ -188,7 +188,7 @@ Bleecker's Theorem 3.3.1. The entire file is now sorry-free, completing the clas
 foundation required before quantization toward the Jaffe-Witten millennium prize problem.
 -/
 
-import Mathlib
+import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import PhysProof.Foundations.Convention
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel

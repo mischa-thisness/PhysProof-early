@@ -99,7 +99,6 @@ that the Bell witness violates the Holevo premise, not a no-broadcasting
 theorem.
 -/
 
-import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.ObjectivityBound
 import PhysProof.Util.AssertPureKernel
 

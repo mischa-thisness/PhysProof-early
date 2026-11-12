@@ -73,7 +73,9 @@ breaks: The up/down picture understates that the choice is between two metric si
 </svg>
 -/
 
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Tactic
 
 /- REFERENCES
 TEXTBOOK: Peskin & Schroeder, An Introduction to Quantum Field Theory (1995)

@@ -144,7 +144,6 @@ the most complete formally verified treatments of Noether's theorem in any proof
 assistant.
 -/
 
-import Mathlib
 import PhysProof.Physics.Classical.Lagrangian
 import PhysProof.Physics.Classical.Hamiltonian
 import Mathlib.Util.AssertNoSorry

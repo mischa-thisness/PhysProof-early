@@ -115,7 +115,6 @@ breaks: The marbles show pairings, weights, and a cancellable swap, but hide tha
 </svg>
 -/
 
-import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
 import PhysProof.Foundations.QuantumDarwinism.Einselection
 import Mathlib.Util.AssertNoSorry

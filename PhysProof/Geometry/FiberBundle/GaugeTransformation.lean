@@ -70,7 +70,7 @@ breaks: The rotation picture hides that the gauge group is an infinite-dimension
 </svg>
 -/
 
-import Mathlib
+import Mathlib.Algebra.Order.Star.Rat
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Geometry.FiberBundle.Curvature

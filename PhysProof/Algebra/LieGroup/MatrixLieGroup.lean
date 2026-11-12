@@ -122,7 +122,25 @@ PAPER: Hall, Lie Groups, Lie Algebras, and Representations, Theorem 1.17
   doi: 10.1007/978-0-387-21554-9_7
 -/
 
-import Mathlib
+import Mathlib.Algebra.Module.StablyFree.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import Mathlib.Analysis.InnerProductSpace.JointEigenspace
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+import Mathlib.Data.Fin.Tuple.Embedding
+import Mathlib.LinearAlgebra.Matrix.Permutation
+import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.RingTheory.Coalgebra.IsFrobenius
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.HopfAlgebra.Basic
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Topology.Compactness.DeltaGeneratedSpace
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected
 

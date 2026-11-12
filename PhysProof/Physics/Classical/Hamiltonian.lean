@@ -151,7 +151,10 @@ seven declarations carry full proofs verified by assert_no_sorry guards, with no
 gaps remaining.
 -/
 
-import Mathlib
+import Mathlib.Analysis.Convex.Continuous
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.TotallySplit
 import PhysProof.Physics.Classical.Lagrangian
 import Mathlib.Util.AssertNoSorry
 

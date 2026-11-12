@@ -85,7 +85,6 @@ breaks: Paint-on-wall hides the representation twist rho(g) behind the word 'equ
 </svg>
 -/
 
-import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Geometry.FiberBundle.Connection
 import Mathlib.Util.AssertNoSorry
