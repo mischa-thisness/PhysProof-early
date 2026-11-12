@@ -90,16 +90,9 @@ mkdirSync('dist/argon', { recursive: true });
 writeFileSync('dist/argon/argon.js', ARGON_JS);
 writeFileSync('dist/argon/argon.hash', ARGON_HASH + '\n');
 
-const { PALETTE_GLOSSARY_JSON } = await import('./src/lib/glossary-palette.js');
-
 const atlasVirtualModules = {
   name: 'atlas-virtual-modules',
   setup(b) {
-    b.onResolve({ filter: /\/glossary-palette\.js$/ }, () => ({ path: 'glossary:palette', namespace: 'glossary-palette-virtual' }));
-    b.onLoad({ filter: /.*/, namespace: 'glossary-palette-virtual' }, () => ({
-      contents: 'export const PALETTE_GLOSSARY_JSON = ' + JSON.stringify(PALETTE_GLOSSARY_JSON) + ';\n',
-      loader: 'js',
-    }));
     b.onResolve({ filter: /^argon:client$/ }, (args) => ({ path: args.path, namespace: 'argon-virtual' }));
     b.onLoad({ filter: /.*/, namespace: 'argon-virtual' }, () => ({ contents: ARGON_JS, loader: 'text' }));
     b.onResolve({ filter: /^glossary:client$/ }, (args) => ({ path: args.path, namespace: 'glossary-virtual' }));

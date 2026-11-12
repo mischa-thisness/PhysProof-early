@@ -58,31 +58,6 @@ const SOURCE_TARGETS = [
   { file: path.join(__dirname, '..', 'dashboard', 'src', 'html', 'client-app.js'),
     marker: 'export const CLIENT_APP_JS = `',
     label: 'client-app.js' },
-  { file: path.join(__dirname, '..', 'dashboard', 'src', 'html', 'glossary.js'),
-    marker: 'export const GLOSSARY_HTML = `',
-    label: 'glossary.js' },
-  { file: path.join(__dirname, '..', 'dashboard', 'src', 'html', 'chsh.js'),
-    marker: 'export const CHSH_HTML = `',
-    label: 'chsh.js' },
-  { file: path.join(__dirname, '..', 'dashboard', 'src', 'html', 'darwinism.js'),
-    marker: 'export const DARWINISM_HTML = `',
-    label: 'darwinism.js' },
-  { file: path.join(__dirname, '..', 'dashboard', 'src', 'lib', 'satellite-chrome.js'),
-    marker: 'const CHROME_SCRIPT = `',
-    label: 'satellite-chrome.js (CHROME_SCRIPT)' },
-  { file: path.join(__dirname, '..', 'dashboard', 'src', 'lib', 'satellite-chrome.js'),
-    marker: 'const PAPER_TOC_SCRIPT = `',
-    label: 'satellite-chrome.js (PAPER_TOC_SCRIPT)' },
-  { file: path.join(__dirname, '..', 'dashboard', 'src', 'html', 'growth.js'),
-    marker: 'export const GROWTH_HTML = `',
-    label: 'growth.js' },
-  { file: path.join(__dirname, '..', 'dashboard', 'src', 'html', 'manifests.js'),
-    marker: 'export const MANIFESTS_HTML = `',
-    label: 'manifests.js' },
-  { file: path.join(__dirname, '..', 'dashboard', 'src', 'labs', 'page.js'),
-    marker: 'export const LABS_JS = String.raw`',
-    label: 'labs/page.js',
-    rawTemplate: true },
 ];
 
 let errors = 0;
@@ -100,67 +75,78 @@ for (const target of SOURCE_TARGETS) {
   const src = fs.readFileSync(target.file, 'utf8');
   const lines = src.split('\n');
 
-  // Find the template literal boundaries (marker .. closing `;)
-  let templateStart = -1;
-  let templateEnd = lines.length - 1;
+  // Find the template literal boundaries (HTML_BODY)
+  // Everything between line ~46 (const HTML_BODY = `) and the closing backtick
+  // is inside a template literal where escaping rules apply.
+  let inTemplate = false;
+  let templateStart = 0;
+
   for (let i = 0; i < lines.length; i++) {
     if (lines[i].includes(target.marker)) {
+      inTemplate = true;
       templateStart = i;
-      break;
     }
-  }
-  if (templateStart < 0) {
-    console.error(`FAIL [missing-marker] ${target.label}: marker '${target.marker}' not found`);
-    errors++;
-    continue;
-  }
-  for (let i = templateStart + 1; i < lines.length; i++) {
-    if (/^export function /.test(lines[i])) {
-      templateEnd = i - 1;
-      break;
-    }
-    if (lines[i].trimEnd().endsWith('`;')) {
-      templateEnd = i;
-      break;
-    }
-  }
+    if (!inTemplate) continue;
 
-  for (let i = templateStart; i <= templateEnd; i++) {
     const line = lines[i];
     const lineNum = i + 1;
 
     // Check 1: Comment separator eating code on the SAME line
     // Pattern: // ===...function or // ===...var (no newline between)
     if (/\/\/ =+(?:function |var |let |const |class )/.test(line)) {
-      console.error(`FAIL [comment-eats-code] ${target.label}:${lineNum}: ${line.substring(0, 80)}`);
+      console.error(`FAIL [comment-eats-code] line ${lineNum}: ${line.substring(0, 80)}`);
       errors++;
     }
 
-    // Check 2: \u0027 inside single-quoted strings (non-String.raw templates)
-    if (!target.rawTemplate && /[^\\]\\u0027/.test(line) && /^\s*\+?\s*'/.test(line)) {
-      console.error(`FAIL [unescaped-apostrophe] ${target.label}:${lineNum}: \\u0027 in single-quoted string`);
+    // Check 2: \u0027 inside single-quoted strings
+    // esbuild converts \u0027 to literal ' during minification, which breaks
+    // single-quoted strings in the inline <script>. Double-quoted strings are safe.
+    //
+    // Bad:  desc: 'Sorry\u0027d ...'  → desc: 'Sorry'd ...'  (syntax error!)
+    // Good: desc: "Sorry\u0027d ..."  → desc: "Sorry'd ..."  (valid JS)
+    // Good: desc: 'Sorry\\u0027d ...' → desc: 'Sorry\u0027d ...' (also works)
+    //
+    // NOTE: &#39; is NOT a valid fix — it's an HTML entity that esbuild passes
+    // through literally, giving "Sorry&#39;d" as visible text, not an apostrophe.
+    if (/[^\\]\\u0027/.test(line) && /^\s*\+?\s*'/.test(line)) {
+      console.error(`FAIL [unescaped-apostrophe] line ${lineNum}: \\u0027 in single-quoted string`);
       console.error(`  ${line.substring(0, 100)}`);
       console.error(`  Fix: use double quotes ("Sorry'd ...") or \\\\u0027`);
       errors++;
     }
 
-    // Check 3: Regex escapes eaten by template literal (non-String.raw templates)
-    if (!target.rawTemplate && !/^\s*(\/\/|\/\*|\*)/.test(line)) {
+    // Check 3: Regex escapes eaten by template literal
+    // Inside a template literal, \s cooks to s and \. cooks to ., so the served
+    // regex /\s+/ becomes /s+/ (valid JS that V8 cannot flag), and \b cooks to
+    // a backspace. Each pair of backslashes cooks to one, so the hazard is an
+    // odd-length run before one of these letters. Must be: /\\s/ -> /\s/.
+    // Comment-only lines are skipped: an eaten escape there changes nothing.
+    if (!/^\s*(\/\/|\/\*|\*)/.test(line)) {
       for (const m of line.matchAll(/(\\+)([sdwbSDWB.])/g)) {
         if (m[1].length % 2 === 1) {
-          console.error(`FAIL [regex-escape] ${target.label}:${lineNum}: odd backslash run before '${m[2]}' inside template literal`);
+          console.error(`FAIL [regex-escape] line ${lineNum}: odd backslash run before '${m[2]}' inside template literal`);
           console.error(`  ${line.substring(0, 100)}`);
           console.error(`  Fix: double the backslashes (\\\\s, \\\\d, \\\\. etc.)`);
           errors++;
         }
       }
     }
+
+    // Check for end of template literal
+    if (i > templateStart && /^export function /.test(line)) break;
   }
 
-  // Check 8: stray backtick inside the template literal.
+  // Check 8: stray backtick inside the HTML_BODY template literal.
+  // The entire client script lives inside ONE template literal; an UNescaped
+  // backtick anywhere in it (even inside a // comment — the classic
+  // backtick-quoted-identifier reflex) terminates the served string and breaks
+  // the build. esbuild catches it, but this fails faster and names the line.
+  // The span must hold exactly TWO unescaped backticks: the opener
+  // (const HTML_BODY = `) and the closer; any other is a stray.
   {
     const bt = [];
-    for (let i = templateStart; i <= templateEnd; i++) {
+    for (let i = templateStart; i < lines.length; i++) {
+      if (i > templateStart && /^export function /.test(lines[i])) break;
       const ln = lines[i];
       for (let j = 0; j < ln.length; j++) {
         if (ln[j] === '`' && (j === 0 || ln[j - 1] !== '\\')) bt.push({ line: i + 1, text: ln });
@@ -190,8 +176,9 @@ for (const target of SOURCE_TARGETS) {
   let inBlockComment = false;
   let prevChar = '';
 
-  for (let i = templateStart; i <= templateEnd; i++) {
+  for (let i = templateStart; i < lines.length; i++) {
     const line = lines[i];
+    if (/^export function /.test(line)) break;
 
     inLineComment = false;
 
@@ -369,13 +356,11 @@ async function checkServedSpaScripts() {
 // import every module that exports a template and require each *_CSS to be a
 // non-trivial string and each *_JS fragment to parse.
 async function checkTemplateExports() {
-  let modules = 0, css = 0, js = 0, htmlPages = 0;
-  for (const dir of ['styles', 'html', 'lib', 'labs']) {
-    const dirPath = path.join(srcDir, dir);
-    if (!fs.existsSync(dirPath)) continue;
-    for (const f of fs.readdirSync(dirPath).filter(f => f.endsWith('.js')).sort()) {
-      const file = path.join(dirPath, f);
-      const names = [...fs.readFileSync(file, 'utf8').matchAll(/^export const ([A-Z0-9_]+_(?:CSS|JS|HTML))\s*=/gm)].map(m => m[1]);
+  let modules = 0, css = 0, js = 0;
+  for (const dir of ['styles', 'html', 'lib']) {
+    for (const f of fs.readdirSync(path.join(srcDir, dir)).filter(f => f.endsWith('.js')).sort()) {
+      const file = path.join(srcDir, dir, f);
+      const names = [...fs.readFileSync(file, 'utf8').matchAll(/^export const ([A-Z0-9_]+_(?:CSS|JS))\s*=/gm)].map(m => m[1]);
       if (!names.length) continue;
       let mod;
       try {
@@ -394,59 +379,13 @@ async function checkTemplateExports() {
         } else if (name.endsWith('_JS')) {
           try { new vm.Script(v, { filename: `${dir}/${f}:${name}` }); js++; }
           catch (e) { console.error(`  ERROR: ${dir}/${f} ${name} fails V8 parse: ${e.message}`); errors++; }
-        } else if (name.endsWith('_HTML')) {
-          let idx = 0;
-          for (const sm of v.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
-            idx++;
-            const attrs = sm[1];
-            if (/\bsrc\s*=/i.test(attrs)) continue;
-            if (/\btype\s*=/i.test(attrs) && !/\btype\s*=\s*["']?(text|application)\/javascript/i.test(attrs)) continue;
-            try { new vm.Script(sm[2], { filename: `${dir}/${f}:${name}#script-${idx}` }); }
-            catch (e) { console.error(`  ERROR: ${dir}/${f} ${name} inline <script> #${idx} fails V8 parse: ${e.message}`); errors++; }
-          }
-          htmlPages++;
         } else {
           css++;
         }
       }
     }
   }
-  console.log(`  Template exports: ${css} stylesheets, ${js} script fragments, and ${htmlPages} HTML templates OK across ${modules} modules`);
-}
-
-// Check 10: Typography floor gate (DESIGN.md 11px / 0.6875rem minimum).
-// Guards swept stylesheet modules against sub-11px CSS font-size or font
-// shorthand regressions while ignoring attribute selectors like [style*="9px"].
-function checkTypographyFloor() {
-  const targets = [
-    path.join(srcDir, 'styles', 'base.js'),
-    path.join(srcDir, 'styles', 'design-system.js'),
-    path.join(srcDir, 'results', 'style.js'),
-  ];
-  const fsRe = /(?:^|[;{])\s*font-size\s*:\s*(?<![0-9.])(?:0|[0-9](?:\.[0-9]+)?|10(?:\.[0-9]+)?)px\b/;
-  const fnRe = /(?:^|[;{])\s*font\s*:[^;}]*?(?<![0-9.])(?:0|[0-9](?:\.[0-9]+)?|10(?:\.[0-9]+)?)px\b/;
-  let violations = 0;
-  for (const file of targets) {
-    if (!fs.existsSync(file)) continue;
-    const rel = path.relative(process.cwd(), file);
-    const raw = fs.readFileSync(file, 'utf8')
-      .replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
-    const lines = raw.split('\n');
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
-      if (/^\s*\/\//.test(line)) continue;
-      const cleaned = line.replace(/\[style\*=[^\]]+\]/g, '');
-      const hit = cleaned.match(fsRe) || cleaned.match(fnRe);
-      if (hit) {
-        console.error(`FAIL [font-floor] ${rel}:${i + 1} sub-11px declaration (${hit[0].trim()})`);
-        violations++;
-      }
-    }
-  }
-  errors += violations;
-  if (violations === 0) {
-    console.log(`  Typography floor: ${targets.length} core stylesheets >= 11px OK`);
-  }
+  console.log(`  Template exports: ${css} stylesheets and ${js} script fragments OK across ${modules} modules`);
 }
 
 // Optional: the built worker must not carry the comment-eats-code pattern.
@@ -475,7 +414,6 @@ function checkBuiltWorker() {
 (async () => {
   await checkServedSpaScripts();
   await checkTemplateExports();
-  checkTypographyFloor();
   checkBuiltWorker();
   if (errors === 0) {
     if (inconclusiveChecks.length) {

@@ -1,7 +1,7 @@
 import { withGlossaryTooltips } from '../lib/glossary-tooltips.js';
 import { analyticsResponse } from './analytics.js';
 // All API route handlers
-import { corsHeaders, corsHeadersFor, checkAuth } from './cors.js';
+import { corsHeaders, checkAuth } from './cors.js';
 import { defaultState } from '../lib/constants.js';
 import { handleAtlasApi } from './atlas.js';
 import { securityHeaders, escapeHtml, fnv1aHex, etagMatches } from '../lib/http.js';
@@ -55,71 +55,7 @@ var COGNITIVE_API_TYPES = new Set([
 ]);
 var BUILD_API_TYPES = new Set(["build", "lakebuild", "error", "pipeline_step"]);
 
-var apiHeaders = { ...corsHeaders, "Cache-Control": "no-cache, no-store", "X-Content-Type-Options": "nosniff" };
-
-// Per-isolate ETag & metadata memos keyed by lastSync / summary stamps so
-// conditional 304 revalidations and lite polls skip multi-MB hashing and JSON
-// parsing while never serving stale tags after any KV mutation.
-var _kvWriteSeq = 0;
-var _routeEtagMemo = new Map();
-var _paperRenderMemo = new Map();
-var _sessionsLiteMemo = { sync: null, activity: null, writeSeq: -1, sessionCount: 0, sessionsSig: "" };
-
-function rememberRouteEtag(key, stamp, etag) {
-  if (!stamp || !etag) return;
-  if (_routeEtagMemo.size >= 64 && !_routeEtagMemo.has(key)) {
-    _routeEtagMemo.delete(_routeEtagMemo.keys().next().value);
-  }
-  _routeEtagMemo.set(key, { stamp, writeSeq: _kvWriteSeq, etag });
-}
-
-function buildStrongEtag(prefix, body) {
-  return '"' + prefix + body.length + '-' + fnv1aHex(body) + '"';
-}
-
-async function kvGetTextWithMeta(env, key) {
-  if (env && env.PHYSPROOF && typeof env.PHYSPROOF.getWithMetadata === "function") {
-    const res = await env.PHYSPROOF.getWithMetadata(key, "text");
-    return {
-      value: res && res.value !== undefined ? res.value : null,
-      metadata: res && res.metadata && typeof res.metadata === "object" ? res.metadata : null,
-    };
-  }
-  const value = await env.PHYSPROOF.get(key, "text");
-  return { value, metadata: null };
-}
-
-async function serveRevalidatedKvJson(request, env, { key, prefix, fallbackJson, stamp, headers }) {
-  const inm = request.headers.get("If-None-Match");
-  if (inm && stamp) {
-    const memo = _routeEtagMemo.get(key);
-    if (memo && memo.stamp === stamp && memo.writeSeq === _kvWriteSeq && etagMatches(inm, memo.etag)) {
-      return new Response(null, { status: 304, headers: { ...headers, "ETag": memo.etag } });
-    }
-  }
-  if (inm && env && env.PHYSPROOF && typeof env.PHYSPROOF.getWithMetadata === "function") {
-    const { value, metadata } = await kvGetTextWithMeta(env, key);
-    if (metadata && typeof metadata.etag === "string" && value !== null) {
-      if (stamp) rememberRouteEtag(key, stamp, metadata.etag);
-      return revalidated(request, value, { ...headers, "ETag": metadata.etag });
-    }
-    const body = value || fallbackJson;
-    const etag = (metadata && typeof metadata.etag === "string" && value !== null)
-      ? metadata.etag : buildStrongEtag(prefix, body);
-    if (stamp && value !== null) rememberRouteEtag(key, stamp, etag);
-    return revalidated(request, body, { ...headers, "ETag": etag });
-  }
-  const { value, metadata } = await kvGetTextWithMeta(env, key);
-  const body = value || fallbackJson;
-  let etag = (metadata && typeof metadata.etag === "string" && value !== null) ? metadata.etag : null;
-  if (!etag && stamp && value !== null) {
-    const memo = _routeEtagMemo.get(key);
-    if (memo && memo.stamp === stamp && memo.writeSeq === _kvWriteSeq) etag = memo.etag;
-  }
-  if (!etag) etag = buildStrongEtag(prefix, body);
-  if (stamp && value !== null) rememberRouteEtag(key, stamp, etag);
-  return revalidated(request, body, { ...headers, "ETag": etag });
-}
+var apiHeaders = { ...corsHeaders, "Cache-Control": "no-cache, no-store" };
 
 // s920 (W2): the header pill's heartbeats summary, {count, svg_count,
 // latest_label, generated}: the same shape and rule as the
@@ -319,61 +255,35 @@ function supportedContinuity(report) {
 var cachedHeaders = {
   ...corsHeaders,
   "Cache-Control": "public, max-age=10, stale-while-revalidate=60",
-  "Vary": "Accept-Encoding, Origin",
-  "X-Content-Type-Options": "nosniff"
+  "Vary": "Accept-Encoding"
 };
 
-// Simple in-memory rate limiter: 120 requests per minute per endpoint+IP.
+// Simple in-memory rate limiter: 120 requests per minute per endpoint.
 // Raised from 30 to handle parallel sessions (6 agents * sysmetrics + manual emits).
-// Uses a Map of `${endpoint}:${ip}` -> timestamps[]. Entries older than 60s are
-// pruned on each check, and empty buckets are evicted so _rateBuckets stays bounded.
+// Uses a Map of endpoint -> { timestamps[] }. Entries older than 60s are pruned on each check.
+// NOTE: the Map is module-level state in a Cloudflare Worker, so the limit is
+// PER ISOLATE — each PoP (and each isolate under load) keeps its own buckets,
+// and they reset on isolate eviction. The effective global cap is therefore
+// 120/min × (number of live isolates); this is accepted as a best-effort
+// brake on accidental client loops, not a hard quota — KV write limits are
+// the real backstop. A strict global limit would need a Durable Object or a
+// per-endpoint KV timestamp.
 var _rateBuckets = new Map();
-var _rateLastSweep = 0;
-function extractClientIp(request) {
-  if (!request || !request.headers || typeof request.headers.get !== "function") return "anon";
-  const cfIp = request.headers.get("CF-Connecting-IP");
-  if (cfIp && cfIp.trim()) return cfIp.trim().slice(0, 64);
-  const xff = request.headers.get("X-Forwarded-For");
-  if (xff && xff.trim()) return xff.split(",")[0].trim().slice(0, 64) || "anon";
-  return "anon";
-}
-function checkRateLimit(endpoint, request, respHeaders) {
+function checkRateLimit(endpoint) {
   var now = Date.now();
   var cutoff = now - 60000;
-  if (now - _rateLastSweep >= 60000 || _rateBuckets.size > 512) {
-    _rateLastSweep = now;
-    for (const [k, arr] of _rateBuckets.entries()) {
-      while (arr.length > 0 && arr[0] < cutoff) arr.shift();
-      if (arr.length === 0) _rateBuckets.delete(k);
-    }
-  }
-  var key = endpoint + ":" + extractClientIp(request);
-  var bucket = _rateBuckets.get(key);
-  if (bucket) {
-    while (bucket.length > 0 && bucket[0] < cutoff) bucket.shift();
-    if (bucket.length === 0) _rateBuckets.delete(key);
-  }
-  if (!bucket || !_rateBuckets.has(key)) {
-    bucket = [];
-    if (_rateBuckets.size >= 2048) _rateBuckets.delete(_rateBuckets.keys().next().value);
-    _rateBuckets.set(key, bucket);
-  }
+  var bucket = _rateBuckets.get(endpoint);
+  if (!bucket) { bucket = []; _rateBuckets.set(endpoint, bucket); }
+  // Prune old entries
+  while (bucket.length > 0 && bucket[0] < cutoff) bucket.shift();
   if (bucket.length >= 120) {
-    return Response.json({ error: "Rate limit exceeded" }, { status: 429, headers: respHeaders || apiHeaders });
+    return Response.json({ error: "Rate limit exceeded" }, { status: 429, headers: apiHeaders });
   }
   bucket.push(now);
   return null;
 }
 
 export async function handleApiRequest(request, env, path, url) {
-      const reqCors = corsHeadersFor(request, env);
-      const apiHeaders = { ...reqCors, "Cache-Control": "no-cache, no-store", "X-Content-Type-Options": "nosniff" };
-      const cachedHeaders = {
-        ...reqCors,
-        "Cache-Control": "public, max-age=10, stale-while-revalidate=60",
-        "Vary": "Accept-Encoding, Origin",
-        "X-Content-Type-Options": "nosniff",
-      };
       if (path === "/api/session-continuity" && request.method === "GET") {
         let report;
         try { report = await env.PHYSPROOF.get("session-continuity", "json"); } catch { report = null; }
@@ -490,57 +400,13 @@ export async function handleApiRequest(request, env, path, url) {
         if (lite) {
           // Lite body: only the fast-changing data + a sessions signature so the
           // client can detect a new session push and trigger a full refetch.
-          // When lastSync / kvLastActivity match the isolate memo (or KV metadata
-          // / sync-meta carries sessionCount + sessionsSig), skip reading and
-          // JSON.parse-ing the 440 KB sessions array on every poll!
-          const safeEvents = eventSnapshot?.events || [];
-          const hasStamps = Boolean(lastSync || kvLastActivity);
-          let sessionCount = 0;
-          let sessionsSig = "";
-          let haveSessionsMeta = false;
-          if (hasStamps && _sessionsLiteMemo.writeSeq === _kvWriteSeq
-              && _sessionsLiteMemo.sync === String(lastSync || "")
-              && _sessionsLiteMemo.activity === String(kvLastActivity || "")) {
-            sessionCount = _sessionsLiteMemo.sessionCount;
-            sessionsSig = _sessionsLiteMemo.sessionsSig;
-            haveSessionsMeta = true;
-          }
-          if (!haveSessionsMeta && env && env.PHYSPROOF && typeof env.PHYSPROOF.getWithMetadata === "function") {
-            const smMetaRes = await env.PHYSPROOF.getWithMetadata("sessions", "stream");
-            if (smMetaRes && smMetaRes.value && typeof smMetaRes.value.cancel === "function") {
-              try { await smMetaRes.value.cancel(); } catch { /* ignore */ }
-            }
-            const md = smMetaRes && smMetaRes.metadata;
-            if (md && typeof md.sessionCount === "number" && typeof md.sessionsSig === "string") {
-              sessionCount = md.sessionCount;
-              sessionsSig = md.sessionsSig;
-              haveSessionsMeta = true;
-            }
-          }
-          if (!haveSessionsMeta) {
-            const syncMeta = hasStamps ? await readSyncMeta(env) : null;
-            if (syncMeta && typeof syncMeta.session_count === "number" && typeof syncMeta.sessions_sig === "string"
-                && String(syncMeta.last_activity || "") === String(kvLastActivity || "")) {
-              sessionCount = syncMeta.session_count;
-              sessionsSig = syncMeta.sessions_sig;
-              haveSessionsMeta = true;
-            }
-          }
-          if (!haveSessionsMeta) {
-            const sm = (await env.PHYSPROOF.get("sessions", "json")) || [];
-            const lastSess = sm.length ? sm[sm.length - 1] : null;
-            sessionCount = sm.length;
-            sessionsSig = lastSess ? String(lastSess.pushed_at || lastSess.timestamp || "") + "#" + sm.length : "";
-          }
-          if (hasStamps) {
-            _sessionsLiteMemo = {
-              sync: String(lastSync || ""),
-              activity: String(kvLastActivity || ""),
-              writeSeq: _kvWriteSeq,
-              sessionCount,
-              sessionsSig,
-            };
-          }
+          const [events, sessionsMeta] = await Promise.all([
+            Promise.resolve(eventSnapshot?.events || null),
+            env.PHYSPROOF.get("sessions", "json"),
+          ]);
+          const safeEvents = events || [];
+          const sm = sessionsMeta || [];
+          const lastSess = sm.length ? sm[sm.length - 1] : null;
           return Response.json({
             lite: true,
             events: safeEvents.slice(-EVENTS_TAIL),
@@ -551,8 +417,8 @@ export async function handleApiRequest(request, env, path, url) {
             sysmetrics: sysmetrics || null,
             sessionVitals: sessionVitals || null,
             inverter: inverterState || null,
-            sessionCount,
-            sessionsSig,
+            sessionCount: sm.length,
+            sessionsSig: lastSess ? String(lastSess.pushed_at || lastSess.timestamp || '') + '#' + sm.length : '',
           }, { headers: { ...cachedHeaders, "ETag": etag } });
         }
         const fetches = [
@@ -569,21 +435,11 @@ export async function handleApiRequest(request, env, path, url) {
         const safeHistory = history || [];
         const safeEvents = events || [];
         const lastSess = safeSessions.length ? safeSessions[safeSessions.length - 1] : null;
-        const computedSessionsSig = lastSess ? String(lastSess.pushed_at || lastSess.timestamp || '') + '#' + safeSessions.length : '';
-        if (wantSessions && (lastSync || kvLastActivity)) {
-          _sessionsLiteMemo = {
-            sync: String(lastSync || ""),
-            activity: String(kvLastActivity || ""),
-            writeSeq: _kvWriteSeq,
-            sessionCount: safeSessions.length,
-            sessionsSig: computedSessionsSig,
-          };
-        }
         return Response.json({
           state: state || defaultState(),
           sessions: safeSessions.slice(-30),
           sessionCount: safeSessions.length,
-          sessionsSig: computedSessionsSig,
+          sessionsSig: lastSess ? String(lastSess.pushed_at || lastSess.timestamp || '') + '#' + safeSessions.length : '',
           history: safeHistory.slice(-100),
           events: safeEvents.slice(-EVENTS_TAIL),
           lastSync,
@@ -607,17 +463,13 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/universe-metrics" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const rlErr = checkRateLimit("/api/universe-metrics", request, apiHeaders);
-        if (rlErr) return rlErr;
         const body = await request.text();
         if (body.length > 512 * 1024) return Response.json({ error: "Request too large" }, { status: 413, headers: apiHeaders });
         await env.PHYSPROOF.put("universe-metrics", body);
         // universe-metrics is served by /api/state, whose ETag derives from
         // last-sync + last-activity — bump it so conditional requests don't
         // keep 304ing on the stale value (audit 2026-06-10).
-        const actTs = new Date().toISOString();
-        await env.PHYSPROOF.put("last-activity", actTs);
-        _kvWriteSeq++;
+        await env.PHYSPROOF.put("last-activity", new Date().toISOString());
         return Response.json({ ok: true }, { headers: apiHeaders });
       }
 
@@ -629,7 +481,7 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/event" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const rlErr = checkRateLimit("/api/event", request, apiHeaders);
+        const rlErr = checkRateLimit("/api/event");
         if (rlErr) return rlErr;
         const eventBody = await request.text();
         if (eventBody.length > 100 * 1024) {
@@ -778,19 +630,14 @@ export async function handleApiRequest(request, env, path, url) {
       // use revalidated, as no-store did, but an unchanged copy is now a 304.
       if (path === "/api/references" || path === "/api/narratives") {
         const refs = path === "/api/references";
-        const lastSync = await env.PHYSPROOF.get("last-sync");
-        return serveRevalidatedKvJson(request, env, {
-          key: refs ? "references" : "narratives",
-          prefix: refs ? "rf" : "nr",
-          fallbackJson: JSON.stringify(refs ? { sources: [] } : { files: {} }),
-          stamp: typeof lastSync === "string" && lastSync ? lastSync : null,
-          headers: {
-            ...reqCors,
-            "Cache-Control": "no-cache",
-            "Vary": "Accept-Encoding, Origin",
-            "Content-Type": "application/json",
-            "X-Content-Type-Options": "nosniff",
-          },
+        const text = await env.PHYSPROOF.get(refs ? "references" : "narratives", "text");
+        const body = text || JSON.stringify(refs ? { sources: [] } : { files: {} });
+        return revalidated(request, body, {
+          ...corsHeaders,
+          "Cache-Control": "no-cache",
+          "Vary": "Accept-Encoding",
+          "ETag": '"' + (refs ? 'rf' : 'nr') + body.length + '-' + fnv1aHex(body) + '"',
+          "Content-Type": "application/json",
         });
       }
 
@@ -828,7 +675,7 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/heartbeats" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const rlErr = checkRateLimit("/api/heartbeats", request, apiHeaders);
+        const rlErr = checkRateLimit("/api/heartbeats");
         if (rlErr) return rlErr;
         const rawBody = await request.text();
         if (rawBody.length > 16 * 1024 * 1024) {
@@ -842,12 +689,9 @@ export async function handleApiRequest(request, env, path, url) {
         let hbParsed = null;
         try { hbParsed = JSON.parse(rawBody); } catch { hbParsed = null; }
         const hbSummary = heartbeatsSummaryFrom(hbParsed);
-        const hbEtag = buildStrongEtag("hb", rawBody);
-        const hbWrites = [env.PHYSPROOF.put("heartbeats", rawBody, { metadata: { etag: hbEtag } })];
+        const hbWrites = [env.PHYSPROOF.put("heartbeats", rawBody)];
         if (hbSummary) hbWrites.push(env.PHYSPROOF.put("heartbeats-summary", JSON.stringify(hbSummary)));
         await Promise.all(hbWrites);
-        _kvWriteSeq++;
-        if (hbSummary) rememberRouteEtag("heartbeats", JSON.stringify(hbSummary), hbEtag);
         return Response.json({ ok: true, bytes: rawBody.length, summary: hbSummary }, { headers: apiHeaders });
       }
 
@@ -855,48 +699,40 @@ export async function handleApiRequest(request, env, path, url) {
         // Heartbeats change ~hourly, so real caching is safe (audit 2026-06-10:
         // no-cache,no-store re-shipped ~540 KB gz on every fetch). Serve the
         // stored text verbatim — skips the worker's ~1.6 MB parse/re-stringify
-        // — with a content-derived ETag memoized via getWithMetadata + summary stamp.
-        const [hbSummary, lastSync] = await Promise.all([
-          readHeartbeatsSummary(env),
-          env.PHYSPROOF.get("last-sync"),
-        ]);
-        const hbStamp = hbSummary ? JSON.stringify(hbSummary) : (typeof lastSync === "string" && lastSync ? lastSync : null);
-        return serveRevalidatedKvJson(request, env, {
-          key: "heartbeats",
-          prefix: "hb",
-          fallbackJson: JSON.stringify({ entries: [], count: 0, latest: null, latest_label: null, generated: "" }),
-          stamp: hbStamp,
-          headers: {
-            ...reqCors,
-            "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
-            "Vary": "Accept-Encoding, Origin",
-            "Content-Type": "application/json",
-            "X-Content-Type-Options": "nosniff",
-          },
+        // — with a content-derived ETag; max-age 300 s + the client's own 60 s
+        // TTL keeps a fresh heartbeat visible well inside its hourly cadence.
+        const hbText = await env.PHYSPROOF.get("heartbeats", "text");
+        const hbBody = hbText || JSON.stringify({ entries: [], count: 0, latest: null, latest_label: null, generated: "" });
+        return revalidated(request, hbBody, {
+          ...corsHeaders,
+          "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
+          "Vary": "Accept-Encoding",
+          "ETag": '"hb' + hbBody.length + '-' + fnv1aHex(hbBody) + '"',
+          "Content-Type": "application/json",
         });
       }
 
       if (path === "/api/lessons") {
-        const lastSync = await env.PHYSPROOF.get("last-sync");
-        return serveRevalidatedKvJson(request, env, {
-          key: "lessons-index",
-          prefix: "ls",
-          fallbackJson: JSON.stringify({ entries: [], count: 0, generated: "" }),
-          stamp: typeof lastSync === "string" && lastSync ? lastSync : null,
-          headers: {
-            ...reqCors,
-            "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
-            "Vary": "Accept-Encoding, Origin",
-            "Content-Type": "application/json",
-            "X-Content-Type-Options": "nosniff",
-          },
+        // s873 (MORE-audit H): the durable lessons index — per-session journal
+        // insights ("What worked" / "Formalization insights" / "Proof patterns
+        // discovered"), written by /api/sync from .strategy-index.json. Same
+        // serve-stored-text-verbatim + ETag shape as /api/heartbeats above:
+        // the store changes once per session, so real caching is safe.
+        const lsText = await env.PHYSPROOF.get("lessons-index", "text");
+        const lsBody = lsText || JSON.stringify({ entries: [], count: 0, generated: "" });
+        return revalidated(request, lsBody, {
+          ...corsHeaders,
+          "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
+          "Vary": "Accept-Encoding",
+          "ETag": '"ls' + lsBody.length + '-' + fnv1aHex(lsBody) + '"',
+          "Content-Type": "application/json",
         });
       }
 
       if (path === "/api/annotations" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const limited = checkRateLimit("/api/annotations:POST", request, apiHeaders);
+        const limited = checkRateLimit("/api/annotations:POST");
         if (limited) return limited;
         // Size cap (audit 2026-06-10): like the sibling write routes, reject
         // oversized pushes with a clear 413 instead of buffering the whole
@@ -964,7 +800,7 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/sync" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const rlErr = checkRateLimit("/api/sync", request, apiHeaders);
+        const rlErr = checkRateLimit("/api/sync");
         if (rlErr) return rlErr;
         const rawBody = await request.text();
         // 2026-07-26: 8 MiB → 16 MiB, mirroring the same raise in
@@ -1043,10 +879,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.claude_md) kvWrites.push(env.PHYSPROOF.put("claude-md", body.claude_md));
         if (body.claude_nature) kvWrites.push(env.PHYSPROOF.put("claude-nature", body.claude_nature));
         if (body.claude_nature_meta) kvWrites.push(env.PHYSPROOF.put("claude-nature-meta", JSON.stringify(body.claude_nature_meta)));
-        if (body.heartbeats) {
-          const hbJson = JSON.stringify(body.heartbeats);
-          kvWrites.push(env.PHYSPROOF.put("heartbeats", hbJson, { metadata: { etag: buildStrongEtag("hb", hbJson) } }));
-        }
+        if (body.heartbeats) kvWrites.push(env.PHYSPROOF.put("heartbeats", JSON.stringify(body.heartbeats)));
         if (body.readme) kvWrites.push(env.PHYSPROOF.put("readme", body.readme));
         if (body.fun100) kvWrites.push(env.PHYSPROOF.put("fun100-done", body.fun100));
         if (body.crazy200) kvWrites.push(env.PHYSPROOF.put("crazy200-done", body.crazy200));
@@ -1063,14 +896,8 @@ export async function handleApiRequest(request, env, path, url) {
         }
         if (body.statement_audit) kvWrites.push(env.PHYSPROOF.put("statement-audit", body.statement_audit));
         if (body.formalization_telescope) kvWrites.push(env.PHYSPROOF.put("formalization-telescope", body.formalization_telescope));
-        if (body.references) {
-          const rfJson = JSON.stringify(body.references);
-          kvWrites.push(env.PHYSPROOF.put("references", rfJson, { metadata: { etag: buildStrongEtag("rf", rfJson) } }));
-        }
-        if (body.narratives) {
-          const nrJson = JSON.stringify(body.narratives);
-          kvWrites.push(env.PHYSPROOF.put("narratives", nrJson, { metadata: { etag: buildStrongEtag("nr", nrJson) } }));
-        }
+        if (body.references) kvWrites.push(env.PHYSPROOF.put("references", JSON.stringify(body.references)));
+        if (body.narratives) kvWrites.push(env.PHYSPROOF.put("narratives", JSON.stringify(body.narratives)));
         if (body.mathlib_imports) kvWrites.push(env.PHYSPROOF.put("mathlib-imports", JSON.stringify(body.mathlib_imports)));
         if (body.lean_file_index) kvWrites.push(env.PHYSPROOF.put("lean-file-index", JSON.stringify(body.lean_file_index)));
         if (body.intelligence) kvWrites.push(env.PHYSPROOF.put("intelligence", JSON.stringify(body.intelligence)));
@@ -1093,10 +920,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.universe_metrics) kvWrites.push(env.PHYSPROOF.put("universe-metrics", JSON.stringify(body.universe_metrics)));
         // s873 (MORE-audit H): durable lessons store — journal insights from
         // .strategy-index.json, its own key so /api/intelligence stays lean.
-        if (body.lessons_index) {
-          const lsJson = JSON.stringify(body.lessons_index);
-          kvWrites.push(env.PHYSPROOF.put("lessons-index", lsJson, { metadata: { etag: buildStrongEtag("ls", lsJson) } }));
-        }
+        if (body.lessons_index) kvWrites.push(env.PHYSPROOF.put("lessons-index", JSON.stringify(body.lessons_index)));
         if (body.briefing) {
           kvWrites.push(env.PHYSPROOF.put("session-briefing", body.briefing));
           kvWrites.push(env.PHYSPROOF.put("session-briefing-meta", JSON.stringify({
@@ -1148,7 +972,6 @@ export async function handleApiRequest(request, env, path, url) {
         // in GET /api/state bounds how long that can sit behind a 304, and the
         // SPA refetches a full body whose stamps disagree (fetchData).
         await env.PHYSPROOF.put("last-sync", syncedAt);
-        _kvWriteSeq++;
         if (failure) {
           // Reported after the stamp, so a failed sync still rotates the ETag.
           // Not a 200: the pusher records no publication and retries, and the
@@ -1166,7 +989,7 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/session" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const rlErr = checkRateLimit("/api/session", request, apiHeaders);
+        const rlErr = checkRateLimit("/api/session");
         if (rlErr) return rlErr;
         const rawBody = await request.text();
         if (rawBody.length > 2 * 1024 * 1024) {
@@ -1224,13 +1047,7 @@ export async function handleApiRequest(request, env, path, url) {
           if (na !== nb) return na - nb;
           return String(a.id).localeCompare(String(b.id));
         });
-        const cappedSessions = sessions.slice(-100);
-        const lastCapped = cappedSessions.length ? cappedSessions[cappedSessions.length - 1] : null;
-        const sessMeta = {
-          sessionCount: cappedSessions.length,
-          sessionsSig: lastCapped ? String(lastCapped.pushed_at || lastCapped.timestamp || "") + "#" + cappedSessions.length : "",
-        };
-        await env.PHYSPROOF.put("sessions", JSON.stringify(cappedSessions), { metadata: sessMeta });
+        await env.PHYSPROOF.put("sessions", JSON.stringify(sessions.slice(-100)));
         // Per-session keys (s577): in addition to the capped blob above (which
         // feeds /api/state's last-30), write each session to its own
         // `session:<id>` key so the full, uncapped history is browsable via
@@ -1256,9 +1073,7 @@ export async function handleApiRequest(request, env, path, url) {
         // sessions are served by /api/state, whose ETag derives from last-sync
         // + last-activity — bump it so conditional requests see the new
         // journal instead of 304ing on stale data (audit 2026-06-10).
-        const actTs = new Date().toISOString();
-        await env.PHYSPROOF.put("last-activity", actTs);
-        _kvWriteSeq++;
+        await env.PHYSPROOF.put("last-activity", new Date().toISOString());
         return Response.json({ ok: true, count: entries.length }, { headers: apiHeaders });
       }
 
@@ -1327,7 +1142,7 @@ export async function handleApiRequest(request, env, path, url) {
       if (path.startsWith("/api/session/") && request.method === "DELETE") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const rlErr = checkRateLimit("/api/session-delete", request, apiHeaders);
+        const rlErr = checkRateLimit("/api/session-delete");
         if (rlErr) return rlErr;
         const sid = path.replace("/api/session/", "");
         const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
@@ -1347,20 +1162,12 @@ export async function handleApiRequest(request, env, path, url) {
           }
           await env.PHYSPROOF.delete("session:" + sid);
           await env.PHYSPROOF.put("last-activity", new Date().toISOString());
-          _kvWriteSeq++;
           return Response.json({ ok: true, id: sid, removed: 1 }, { headers: apiHeaders });
         }
-        const lastFiltered = filtered.length ? filtered[filtered.length - 1] : null;
-        await env.PHYSPROOF.put("sessions", JSON.stringify(filtered), {
-          metadata: {
-            sessionCount: filtered.length,
-            sessionsSig: lastFiltered ? String(lastFiltered.pushed_at || lastFiltered.timestamp || "") + "#" + filtered.length : "",
-          },
-        });
+        await env.PHYSPROOF.put("sessions", JSON.stringify(filtered));
         await env.PHYSPROOF.delete("session:" + sid);  // s577: drop the per-key copy too
         // sessions feed /api/state — rotate its ETag (audit 2026-06-10).
         await env.PHYSPROOF.put("last-activity", new Date().toISOString());
-        _kvWriteSeq++;
         return Response.json({ ok: true, id: sid, removed: before - filtered.length }, { headers: apiHeaders });
       }
 
@@ -1372,7 +1179,7 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/claude-nature" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const rlErr = checkRateLimit("/api/claude-nature", request, apiHeaders);
+        const rlErr = checkRateLimit("/api/claude-nature");
         if (rlErr) return rlErr;
         const rawBody = await request.text();
         if (rawBody.length > 1 * 1024 * 1024) {
@@ -1507,30 +1314,19 @@ export async function handleApiRequest(request, env, path, url) {
       // (October 2026), fetched once on first use and cached client-side,
       // never in /api/state.
       if (path === "/api/decl-index") {
-        const lastSync = await env.PHYSPROOF.get("last-sync");
-        const stamp = typeof lastSync === "string" && lastSync ? lastSync : null;
-        const diHeaders = {
+        const idx = await env.PHYSPROOF.get("decl-index");
+        if (!idx) return new Response("Index not built", { status: 404, headers: apiHeaders });
+        // The content ETag lets a forced refresh (PPLeanRefs.refresh, cache
+        // 'no-cache') and every revisit after max-age come back as a 304.
+        // Hashing the index costs ~3 ms of CPU on every request, 304 or not;
+        // a hash written beside it at deploy (scripts/deploy-dashboard.sh)
+        // would remove that.
+        return revalidated(request, idx, {
           ...apiHeaders,
           "Content-Type": "application/json; charset=utf-8",
           "Cache-Control": "public, max-age=300",
-        };
-        const inm = request.headers.get("If-None-Match");
-        if (inm && stamp) {
-          const memo = _routeEtagMemo.get("decl-index");
-          if (memo && memo.stamp === stamp && memo.writeSeq === _kvWriteSeq && etagMatches(inm, memo.etag)) {
-            return new Response(null, { status: 304, headers: { ...diHeaders, "ETag": memo.etag } });
-          }
-        }
-        const { value: idx, metadata } = await kvGetTextWithMeta(env, "decl-index");
-        if (!idx) return new Response("Index not built", { status: 404, headers: apiHeaders });
-        let etag = (metadata && typeof metadata.etag === "string") ? metadata.etag : null;
-        if (!etag && stamp) {
-          const memo = _routeEtagMemo.get("decl-index");
-          if (memo && memo.stamp === stamp && memo.writeSeq === _kvWriteSeq) etag = memo.etag;
-        }
-        if (!etag) etag = buildStrongEtag("di", idx);
-        if (stamp) rememberRouteEtag("decl-index", stamp, etag);
-        return revalidated(request, idx, { ...diHeaders, "ETag": etag });
+          "ETag": '"di' + idx.length + '-' + fnv1aHex(idx) + '"',
+        });
       }
 
       if (path === "/api/paper") {
@@ -1539,40 +1335,16 @@ export async function handleApiRequest(request, env, path, url) {
         if (!paperPath(filePath)) {
           return new Response("Invalid path", { status: 400, headers: apiHeaders });
         }
-        const wantArchive = url.searchParams.get('archive') === '1';
-        const { report, synced } = await readPaperCurrentness(env);
+        const [{ report, synced }, content] = await Promise.all([
+          readPaperCurrentness(env), env.PHYSPROOF.get('paper:' + filePath),
+        ]);
         const row = report?.files[filePath];
-        const inm = request.headers.get('If-None-Match');
-        if (row && (wantArchive || (synced && row.status === 'current'))) {
-          const paperEtag = '"pp-' + (wantArchive ? 'ar-' : 'cu-') + row.paper_sha256.slice(0, 16) + '"';
-          const memoKey = filePath + '|' + (wantArchive ? '1' : '0') + '|' + row.paper_sha256;
-          if (inm && _paperRenderMemo.has(memoKey) && etagMatches(inm, paperEtag)) {
-            return new Response(null, { status: 304, headers: { ...apiHeaders, ...securityHeaders,
-              'Content-Type': 'text/html; charset=utf-8', 'ETag': paperEtag,
-              'X-Paper-Status': wantArchive ? 'archived' : 'current-inputs' } });
-          }
-        }
-        const { value: content, metadata: paperMeta } = await kvGetTextWithMeta(env, 'paper:' + filePath);
-        let actualSha = (paperMeta && typeof paperMeta.sha256 === 'string') ? paperMeta.sha256 : null;
-        if (!actualSha && content && row) {
-          const cached = _paperRenderMemo.get(filePath + '|sha|' + content.length);
-          if (cached && cached.sample === content.slice(0, 64) + content.slice(-64)) actualSha = cached.sha;
-          else {
-            actualSha = await paperContentHash(content);
-            if (_paperRenderMemo.size >= 32) _paperRenderMemo.delete(_paperRenderMemo.keys().next().value);
-            _paperRenderMemo.set(filePath + '|sha|' + content.length, { sample: content.slice(0, 64) + content.slice(-64), sha: actualSha });
-          }
-        }
-        const matches = !!content && !!row && actualSha === row.paper_sha256;
+        const matches = !!content && !!row && await paperContentHash(content) === row.paper_sha256;
         const current = matches && synced && row.status === 'current';
-        if (wantArchive && content && matches) {
-          const paperEtag = '"pp-ar-' + row.paper_sha256.slice(0, 16) + '"';
-          const memoKey = filePath + '|1|' + row.paper_sha256;
-          if (_paperRenderMemo.size >= 32 && !_paperRenderMemo.has(memoKey)) _paperRenderMemo.delete(_paperRenderMemo.keys().next().value);
-          _paperRenderMemo.set(memoKey, true);
-          const archHeaders = { ...apiHeaders, ...securityHeaders,
-            'Content-Type': 'text/html; charset=utf-8', 'ETag': paperEtag, 'X-Paper-Status': 'archived' };
-          if (etagMatches(inm, paperEtag)) return new Response(null, { status: 304, headers: archHeaders });
+        // Both HTML answers are documents a reader can open in a tab, so they
+        // carry the site security headers like every other HTML route; KaTeX
+        // (cdn.jsdelivr.net) and the inline scripts are within its CSP.
+        if (url.searchParams.get('archive') === '1' && content && matches) {
           const notice = '<aside role="note" style="padding:1rem;border:2px solid #b7791f">'
             + '<strong>Archived generated draft</strong><p>Generated ' + escapeHtml(row.generated_at || 'at an unrecorded date')
             + '. This retained text may contain obsolete claims or proof status; matching inputs is not scientific review.</p>'
@@ -1585,8 +1357,11 @@ export async function handleApiRequest(request, env, path, url) {
             + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>'
             + '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>'
             + '</head><body>' + notice + '<article>' + content + '</article>'
+            // Render the historical mathtools shorthand without altering stored
+            // HTML or prose. String.raw preserves the emitted JavaScript escapes.
             + String.raw`<script>window.addEventListener("DOMContentLoaded",function(){if(window.renderMathInElement)renderMathInElement(document.querySelector("article"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false,preProcess:function(math){return math.split("\\begin{psmallmatrix}").join("\\left(\\begin{smallmatrix}").split("\\end{psmallmatrix}").join("\\end{smallmatrix}\\right)");}});});</script></body></html>`;
-          return new Response(withGlossaryTooltips(page), { headers: archHeaders });
+          return new Response(withGlossaryTooltips(page), { headers: { ...apiHeaders, ...securityHeaders,
+            'Content-Type': 'text/html; charset=utf-8', 'X-Paper-Status': 'archived' } });
         }
         if (!current) {
           return Response.json({ error: 'No current generated paper is available', paper_status: row?.status || 'unverified',
@@ -1594,14 +1369,8 @@ export async function handleApiRequest(request, env, path, url) {
             generated_at: matches ? row.generated_at : null, archive_available: matches,
           }, { status: 404, headers: apiHeaders });
         }
-        const paperEtag = '"pp-cu-' + row.paper_sha256.slice(0, 16) + '"';
-        const memoKey = filePath + '|0|' + row.paper_sha256;
-        if (_paperRenderMemo.size >= 32 && !_paperRenderMemo.has(memoKey)) _paperRenderMemo.delete(_paperRenderMemo.keys().next().value);
-        _paperRenderMemo.set(memoKey, true);
-        const curHeaders = { ...apiHeaders, ...securityHeaders,
-          'Content-Type': 'text/html; charset=utf-8', 'ETag': paperEtag, 'X-Paper-Status': 'current-inputs' };
-        if (etagMatches(inm, paperEtag)) return new Response(null, { status: 304, headers: curHeaders });
-        return new Response(withGlossaryTooltips(content), { headers: curHeaders });
+        return new Response(withGlossaryTooltips(content), { headers: { ...apiHeaders, ...securityHeaders,
+          'Content-Type': 'text/html; charset=utf-8', 'X-Paper-Status': 'current-inputs' } });
       }
 
 
@@ -1644,7 +1413,7 @@ export async function handleApiRequest(request, env, path, url) {
 ${items}
   </channel>
 </rss>`;
-        return new Response(rss, { headers: { ...reqCors, "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=300", "X-Content-Type-Options": "nosniff" } });
+        return new Response(rss, { headers: { ...corsHeaders, "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=300" } });
       }
 
       // Heartbeats RSS feed — companion to /feed.xml (sessions). Serves the
@@ -1686,7 +1455,7 @@ ${items}
 ${items}
   </channel>
 </rss>`;
-        return new Response(rss, { headers: { ...reqCors, "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=300", "X-Content-Type-Options": "nosniff" } });
+        return new Response(rss, { headers: { ...corsHeaders, "Content-Type": "application/rss+xml; charset=utf-8", "Cache-Control": "public, max-age=300" } });
       }
 
       // === Reports API ===
@@ -1694,7 +1463,7 @@ ${items}
       if (path === "/api/reports" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const rlErr = checkRateLimit("/api/reports", request, apiHeaders);
+        const rlErr = checkRateLimit("/api/reports");
         if (rlErr) return rlErr;
         var reportsRawBody;
         try { reportsRawBody = await request.text(); } catch (e) {
@@ -1752,7 +1521,7 @@ ${items}
         const id = path.replace("/api/report/", "").replace(/[^a-z0-9]/g, "");
         const report = await env.PHYSPROOF.get("report:" + id, "json");
         if (!report) return new Response("Not found", { status: 404, headers: apiHeaders });
-        return Response.json(report, { headers: { ...reqCors, "Cache-Control": "public, max-age=300", "X-Content-Type-Options": "nosniff" } });
+        return Response.json(report, { headers: { ...corsHeaders, "Cache-Control": "public, max-age=300" } });
       }
 
       // === Diagram API ===
@@ -1760,7 +1529,7 @@ ${items}
       if (path === "/api/diagrams" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const rlErr = checkRateLimit("/api/diagrams", request, apiHeaders);
+        const rlErr = checkRateLimit("/api/diagrams");
         if (rlErr) return rlErr;
         var diagramsRawBody;
         try { diagramsRawBody = await request.text(); } catch (e) {
@@ -1796,7 +1565,7 @@ ${items}
         const name = path.replace("/api/diagram/", "").replace(/[^a-z0-9-]/g, "");
         const svg = await env.PHYSPROOF.get("diagram:" + name);
         if (!svg) return new Response("Not found", { status: 404, headers: apiHeaders });
-        return new Response(svg, { headers: { ...reqCors, "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600", "X-Content-Type-Options": "nosniff" } });
+        return new Response(svg, { headers: { ...corsHeaders, "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       }
 
       // === Search Index ===
@@ -1804,7 +1573,7 @@ ${items}
       if (path === "/api/search-index" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const rlErr = checkRateLimit("/api/search-index", request, apiHeaders);
+        const rlErr = checkRateLimit("/api/search-index");
         if (rlErr) return rlErr;
         var siRawBody;
         try { siRawBody = await request.text(); } catch (e) {
@@ -1854,7 +1623,7 @@ ${items}
       if (path === "/api/search-index-shard" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const rlErr = checkRateLimit("/api/search-index", request, apiHeaders);
+        const rlErr = checkRateLimit("/api/search-index");
         if (rlErr) return rlErr;
         var ssRawBody;
         try { ssRawBody = await request.text(); } catch (e) {
@@ -1934,75 +1703,17 @@ ${items}
         // → slice(0, NaN) → always-empty results.
         var limit = clampInt(url.searchParams.get("limit"), 15, 1, 50);
         if (!q) return Response.json({ results: [], message: "Empty query" }, { headers: apiHeaders });
-        const SEARCH_LRU_MAX_BYTES = 32 * 1024 * 1024;
-        function prepareSearchChunks(chunks) {
-          let bytes = 0;
-          for (let i = 0; i < chunks.length; i++) {
-            const c = chunks[i];
-            if (!c || typeof c !== "object") continue;
-            if (typeof c._lcText !== "string") {
-              c._lcTitle = String(c.name || c.title || "").toLowerCase();
-              c._lcId = String(c.file || c.id || "").toLowerCase();
-              c._lcKind = String(c.type || c.kind || "source").toLowerCase();
-              c._lcText = String(c.text || "").toLowerCase();
-            }
-            bytes += 96 + (c._lcTitle.length + c._lcId.length + c._lcKind.length + c._lcText.length) * 2;
-          }
-          return bytes;
-        }
-        function getSearchCache() {
-          let c = globalThis.__ppSearchIndexCache;
-          if (!c || !(c.lru instanceof Map)) {
-            c = globalThis.__ppSearchIndexCache = {
-              build: null,
-              index: null,
-              maxBytes: SEARCH_LRU_MAX_BYTES,
-              totalBytes: 0,
-              lru: new Map(),
-            };
-          }
-          return c;
-        }
-        function lruGetSearchBuild(cache, key) {
-          if (!cache.lru.has(key)) return null;
-          const entry = cache.lru.get(key);
-          cache.lru.delete(key);
-          cache.lru.set(key, entry);
-          cache.build = key;
-          cache.index = entry.chunks;
-          return entry.chunks;
-        }
-        function lruPutSearchBuild(cache, key, chunks, estBytes) {
-          if (cache.lru.has(key)) {
-            const old = cache.lru.get(key);
-            cache.totalBytes = Math.max(0, cache.totalBytes - old.bytes);
-            cache.lru.delete(key);
-          }
-          if (estBytes > cache.maxBytes) {
-            cache.lru.clear();
-            cache.totalBytes = 0;
-            cache.build = null;
-            cache.index = null;
-            return;
-          }
-          while (cache.lru.size > 0 && cache.totalBytes + estBytes > cache.maxBytes) {
-            const oldestKey = cache.lru.keys().next().value;
-            const oldest = cache.lru.get(oldestKey);
-            cache.lru.delete(oldestKey);
-            cache.totalBytes = Math.max(0, cache.totalBytes - oldest.bytes);
-          }
-          cache.lru.set(key, { chunks, bytes: estBytes });
-          cache.totalBytes += estBytes;
-          cache.build = key;
-          cache.index = chunks;
-        }
         // A sharded build (search-index-meta.shards) is read part by part and
-        // kept per isolate keyed by its build id under a 32 MB LRU ceiling; a
-        // legacy single-key index is cached under its updated stamp when small.
+        // kept per isolate keyed by its build id; a legacy single-key index is
+        // read as before. The cache only ever holds the build meta names, so a
+        // switch on upload is picked up on the next request.
         var index = null;
         const searchMeta = await env.PHYSPROOF.get("search-index-meta", "json");
-        const cache = getSearchCache();
         if (searchMeta && Number.isSafeInteger(searchMeta.shards) && typeof searchMeta.build === 'string') {
+          const cache = globalThis.__ppSearchIndexCache || (globalThis.__ppSearchIndexCache = { build: null, index: null });
+          // Read a generation's parts one at a time (one raw part in flight) and
+          // release the resident index before loading a different build, so an
+          // isolate never holds two parsed indexes at once.
           const readGeneration = async (gen) => {
             const parts = [];
             for (let p = 0; p < gen.shards; p++) {
@@ -2012,63 +1723,51 @@ ${items}
             }
             return [].concat.apply([], parts);
           };
-          index = lruGetSearchBuild(cache, searchMeta.build);
-          if (!index) {
+          if (cache.build === searchMeta.build && cache.index) {
+            index = cache.index;
+          } else {
+            cache.build = null; cache.index = null;
             let loaded = await readGeneration(searchMeta);
             let loadedBuild = searchMeta.build;
             if (!loaded && searchMeta.previous && typeof searchMeta.previous.build === 'string'
               && Number.isSafeInteger(searchMeta.previous.shards)) {
-              index = lruGetSearchBuild(cache, searchMeta.previous.build);
-              if (!index) {
-                loaded = await readGeneration(searchMeta.previous);
-                loadedBuild = searchMeta.previous.build;
-              }
+              // Propagation window: the new generation is not fully visible here yet.
+              loaded = await readGeneration(searchMeta.previous);
+              loadedBuild = searchMeta.previous.build;
             }
             if (loaded) {
-              const estBytes = prepareSearchChunks(loaded);
-              lruPutSearchBuild(cache, loadedBuild, loaded, estBytes);
               index = loaded;
+              cache.build = loadedBuild; cache.index = loaded;
             }
           }
         }
-        if (!index) {
-          const legacyKey = searchMeta && typeof searchMeta.updated === "string" ? "legacy:" + searchMeta.updated : null;
-          if (legacyKey) index = lruGetSearchBuild(cache, legacyKey);
-          if (!index) {
-            index = await env.PHYSPROOF.get("search-index", "json");
-            if (Array.isArray(index) && index.length) {
-              const estBytes = prepareSearchChunks(index);
-              if (legacyKey) lruPutSearchBuild(cache, legacyKey, index, estBytes);
-            }
-          }
-        }
+        if (!index) index = await env.PHYSPROOF.get("search-index", "json");
         if (!index || !index.length) {
           return Response.json({ results: [], message: "Search index not built yet" }, { headers: apiHeaders });
         }
-        // Ensure precomputed lowercase fields exist even if globalThis.__ppSearchIndexCache was seeded externally
-        if (index[0] && typeof index[0]._lcText !== "string") prepareSearchChunks(index);
         // Old indexes can outlive their paper inputs. Bind paper chunks to the
         // current sync and exact draft bytes; source chunks retain their route.
-        const papers = index.some(chunk => chunk._lcKind === 'paper' || chunk.type === 'paper') ? await readPaperCurrentness(env) : null;
+        const papers = index.some(chunk => chunk.type === 'paper') ? await readPaperCurrentness(env) : null;
         // Tokenize query into words
         var terms = q.split(/\s+/).filter(function(t) { return t.length > 1; });
         if (!terms.length) return Response.json({ results: [], message: "Query too short" }, { headers: apiHeaders });
-        // Score each chunk by term matches using precomputed _lcTitle / _lcId / _lcKind / _lcText
+        // Score each chunk by term matches
         var scored = [];
         for (var i = 0; i < index.length; i++) {
           var chunk = index[i];
-          if (chunk._lcKind === 'paper' || chunk.type === 'paper') {
+          if (chunk.type === 'paper') {
             const row = papers?.report?.files[chunk.file];
             if (!papers?.synced || row?.status !== 'current' || chunk.paper_sha256 !== row.paper_sha256) continue;
           }
-          var nameHay = chunk._lcTitle;
-          var fileHay = chunk._lcId;
-          var textHay = chunk._lcText;
+          var haystack = ((chunk.text || "") + " " + (chunk.name || "") + " " + (chunk.file || "")).toLowerCase();
           var hits = 0;
           var totalWeight = 0;
           for (var t = 0; t < terms.length; t++) {
             var term = terms[t];
             // Name match weighted 3x, file match 2x, text match 1x
+            var nameHay = (chunk.name || "").toLowerCase();
+            var fileHay = (chunk.file || "").toLowerCase();
+            var textHay = (chunk.text || "").toLowerCase();
             if (nameHay.includes(term)) { hits++; totalWeight += 3; }
             if (fileHay.includes(term)) { hits++; totalWeight += 2; }
             if (textHay.includes(term)) { hits++; totalWeight += 1; }

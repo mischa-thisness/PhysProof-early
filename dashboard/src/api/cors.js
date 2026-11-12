@@ -1,39 +1,9 @@
 // CORS headers and auth helper
-export const DEFAULT_ALLOWED_ORIGIN = "https://physproof.thisness.us";
-
-export const ALLOWED_ORIGINS = new Set([
-  "https://physproof.org",
-  "https://physproof.thisness.us",
-  "https://physproof-argon.thisness.us",
-]);
-
 export const corsHeaders = {
-  "Access-Control-Allow-Origin": DEFAULT_ALLOWED_ORIGIN,
-  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+  "Access-Control-Allow-Origin": "https://physproof.thisness.us",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, X-Sync-Key",
 };
-
-export function resolveAllowedOrigin(request, env) {
-  const reqOrigin = request && request.headers ? request.headers.get("Origin") : null;
-  const envOrigins = env && typeof env.ALLOWED_ORIGIN === "string"
-    ? env.ALLOWED_ORIGIN.split(",").map(s => s.trim()).filter(Boolean)
-    : [];
-  if (reqOrigin) {
-    if (ALLOWED_ORIGINS.has(reqOrigin) || envOrigins.includes(reqOrigin)) {
-      return reqOrigin;
-    }
-  }
-  return envOrigins[0] || DEFAULT_ALLOWED_ORIGIN;
-}
-
-export function corsHeadersFor(request, env) {
-  return {
-    "Access-Control-Allow-Origin": resolveAllowedOrigin(request, env),
-    "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, X-Sync-Key",
-    "Vary": "Origin",
-  };
-}
 
 // Constant-time string comparison. A plain !== short-circuits on the first
 // differing character, so its timing leaks prefix-match length — and this is
@@ -54,16 +24,15 @@ function timingSafeEqualStr(a, b) {
 }
 
 export function checkAuth(request, env) {
-  const hdrs = { ...corsHeadersFor(request, env), "X-Content-Type-Options": "nosniff" };
   if (!env.SYNC_KEY) {
     return Response.json(
       { error: "SYNC_KEY not configured -- set it via: wrangler secret put SYNC_KEY" },
-      { status: 500, headers: hdrs }
+      { status: 500, headers: corsHeaders }
     );
   }
   const key = request.headers.get("X-Sync-Key") || "";
   if (!timingSafeEqualStr(key, env.SYNC_KEY)) {
-    return Response.json({ error: "unauthorized" }, { status: 401, headers: hdrs });
+    return Response.json({ error: "unauthorized" }, { status: 401, headers: corsHeaders });
   }
   return null;
 }

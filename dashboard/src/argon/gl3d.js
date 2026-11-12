@@ -246,15 +246,10 @@ in vec4 v_meta;
 
 uniform vec3 u_camPos;
 uniform float u_time;
-uniform int uAlphaPass;
 
 out vec4 fragColor;
 
 void main() {
-  float vAlpha = v_color.a;
-  if (uAlphaPass == 1 && vAlpha < 0.92) discard;
-  if (uAlphaPass == 2 && vAlpha >= 0.92) discard;
-
   vec3 N = normalize(v_norm);
   vec3 V = normalize(u_camPos - v_worldPos);
   vec3 L1 = normalize(vec3(0.55, 0.82, 0.45));
@@ -329,17 +324,14 @@ void main() {
 `;
 
 export function createArgonGL3D(canvas, physicsKernel) {
-  if (!canvas || typeof canvas.getContext !== 'function') {
-    return null;
-  }
   const gl = canvas.getContext('webgl2', {
     antialias: true,
     alpha: false,
     powerPreference: 'high-performance',
-    preserveDrawingBuffer: false
+    preserveDrawingBuffer: true
   });
   if (!gl) {
-    return null;
+    throw new Error('WebGL2 is required for PhysProof-Argon 3D Cosmos.');
   }
 
   const bgProg = createProgram(gl, BG_VS, BG_FS);
@@ -406,8 +398,7 @@ export function createArgonGL3D(canvas, physicsKernel) {
     viewProj: gl.getUniformLocation(nodeProg, 'u_viewProj'),
     camPos: gl.getUniformLocation(nodeProg, 'u_camPos'),
     time: gl.getUniformLocation(nodeProg, 'u_time'),
-    globalScale: gl.getUniformLocation(nodeProg, 'u_globalScale'),
-    alphaPass: gl.getUniformLocation(nodeProg, 'uAlphaPass')
+    globalScale: gl.getUniformLocation(nodeProg, 'u_globalScale')
   };
   const lineUniforms = {
     viewProj: gl.getUniformLocation(lineProg, 'u_viewProj'),
@@ -453,44 +444,8 @@ export function createArgonGL3D(canvas, physicsKernel) {
   const layerTagArr = new Float32Array(MAX_BODIES);
 
   let bodyCount = 0;
-  let instancesDirty = true;
-  let uploadCount = 0;
-  let lastUploadedBytes = 0;
   let staticLineVertCount = 0; // Orbital rings + backbone edges
   let dynamicLineVertCount = 0; // Active selection / cascade / paper / live emission beams
-
-  function markInstancesDirty() {
-    instancesDirty = true;
-  }
-
-  function packInstances(n) {
-    const { posX, posY, posZ, radius, energy, visible } = physicsKernel.views;
-    let maxEnergy = 0;
-    for (let i = 0; i < n; i++) {
-      const b = i * 12;
-      const e = energy[i];
-      if (e > maxEnergy) maxEnergy = e;
-      instanceData[b + 0] = posX[i];
-      instanceData[b + 1] = posY[i];
-      instanceData[b + 2] = posZ[i];
-      instanceData[b + 3] = radius[i];
-      instanceData[b + 4] = colorR[i];
-      instanceData[b + 5] = colorG[i];
-      instanceData[b + 6] = colorB[i];
-      instanceData[b + 7] = visible[i];
-      instanceData[b + 8] = e;
-      instanceData[b + 9] = bodyTypeArr[i];
-      instanceData[b + 10] = highlightArr[i];
-      instanceData[b + 11] = layerTagArr[i];
-    }
-    const sub = instanceData.subarray(0, n * 12);
-    gl.bindBuffer(gl.ARRAY_BUFFER, instanceVbo);
-    gl.bufferSubData(gl.ARRAY_BUFFER, 0, sub);
-    uploadCount++;
-    lastUploadedBytes = sub.byteLength;
-    // Stay dirty while an energy pulse is actively decaying; otherwise go idle (0 bytes/sec).
-    instancesDirty = maxEnergy > 0.0005;
-  }
 
   function pushLineSegment(offsetVerts, x0, y0, z0, x1, y1, z1, r, g, b, a, t0 = 0, t1 = 1) {
     if (offsetVerts + 2 > MAX_LINE_VERTS) return offsetVerts;
@@ -726,7 +681,24 @@ export function createArgonGL3D(canvas, physicsKernel) {
       canvas.height = targetH;
     }
     updateCamera(dt);
+
+    const { posX, posY, posZ, radius, energy, visible } = physicsKernel.views;
     const n = bodyCount;
+    for (let i = 0; i < n; i++) {
+      const b = i * 12;
+      instanceData[b + 0] = posX[i];
+      instanceData[b + 1] = posY[i];
+      instanceData[b + 2] = posZ[i];
+      instanceData[b + 3] = radius[i];
+      instanceData[b + 4] = colorR[i];
+      instanceData[b + 5] = colorG[i];
+      instanceData[b + 6] = colorB[i];
+      instanceData[b + 7] = visible[i];
+      instanceData[b + 8] = energy[i];
+      instanceData[b + 9] = bodyTypeArr[i];
+      instanceData[b + 10] = highlightArr[i];
+      instanceData[b + 11] = layerTagArr[i];
+    }
 
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0.01, 0.014, 0.028, 1.0);
@@ -769,19 +741,9 @@ export function createArgonGL3D(canvas, physicsKernel) {
       gl.uniform1f(nodeUniforms.globalScale, camera.globalScale);
 
       gl.bindVertexArray(nodeVao);
-      if (instancesDirty) {
-        packInstances(n);
-      }
-      // Pass 3a: Opaque spheres (vAlpha >= 0.92) write depth normally
-      gl.depthMask(true);
-      gl.uniform1i(nodeUniforms.alphaPass, 1);
+      gl.bindBuffer(gl.ARRAY_BUFFER, instanceVbo);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, instanceData.subarray(0, n * 12));
       gl.drawArraysInstanced(gl.TRIANGLES, 0, sphereMesh.vertexCount, n);
-
-      // Pass 3b: Translucent / dimmed spheres (vAlpha < 0.92) test depth without punching holes
-      gl.depthMask(false);
-      gl.uniform1i(nodeUniforms.alphaPass, 2);
-      gl.drawArraysInstanced(gl.TRIANGLES, 0, sphereMesh.vertexCount, n);
-      gl.depthMask(true);
     }
 
     gl.bindVertexArray(null);
@@ -796,16 +758,8 @@ export function createArgonGL3D(canvas, physicsKernel) {
     bodyTypeArr,
     highlightArr,
     layerTagArr,
-    markInstancesDirty,
-    isInstancesDirty() {
-      return instancesDirty;
-    },
-    getUploadStats() {
-      return { uploadCount, lastUploadedBytes, instancesDirty };
-    },
     setBodyCount(n) {
       bodyCount = Math.min(n | 0, MAX_BODIES);
-      instancesDirty = true;
     },
     getBodyCount() {
       return bodyCount;

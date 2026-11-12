@@ -115,7 +115,7 @@ export function createInteract(o) {
     if (editable(document.activeElement)) { if (ev.key === 'Escape') { document.activeElement.blur(); app.escape(); } return; }
     // Native controls keep their Enter/Space/arrow/Tab behavior. In particular,
     // pressing Enter on a menu item must not also select the hovered node.
-    if (document.activeElement?.closest('button, a, summary, [role="menu"]') && ev.key !== 'Escape' && ev.key !== '/' && ev.key !== 'x' && ev.key !== 'X') return;
+    if (document.activeElement?.closest('button, a, summary, [role="menu"]') && ev.key !== 'Escape' && ev.key !== '/') return;
     const step = 60;
     switch (ev.key) {
       case 'ArrowLeft': if (app.tourActive && app.tourActive()) { app.tourStep(-1); } else if (ev.altKey) { app.jump('dep'); } else camera.panBy(step, 0); break;
@@ -143,7 +143,6 @@ export function createInteract(o) {
       case 'g': case 'G': app.toggleGuide(); break;
       case 'n': case 'N': app.toggleNames(); break;
       case 'p': case 'P': app.pulse(); break;
-      case 'x': case 'X': if (app.toggleXray) app.toggleXray(); break;
       default: return;
     }
     if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(ev.key)) ev.preventDefault();

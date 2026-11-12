@@ -249,8 +249,6 @@ export const CHSH_HTML = `<!DOCTYPE html>
     .slider-row .chip { grid-area: chip; margin-top: 4px; width: fit-content; }
     .s-big { font-size: 28px; }
   }
-  [data-lean-decl] { transition: box-shadow 0.14s, outline-color 0.14s, background 0.14s; border-radius: 3px; cursor: pointer; }
-  [data-lean-decl].is-lean-pinned { outline: 2px solid var(--accent2); outline-offset: 2px; background: color-mix(in srgb, var(--accent2) 15%, transparent); box-shadow: 0 0 0 3px rgba(122, 215, 240, 0.16); }
 </style>
 </head>
 <body>
@@ -267,9 +265,9 @@ export const CHSH_HTML = `<!DOCTYPE html>
 </p>
 
 <div class="trust-row" aria-label="Provenance of everything on this page">
-  <div><span class="tchip kernel">KERNEL-CHECKED</span><span>the three bounds — <code data-lean-decl="chsh_inequality" tabindex="0">chsh_inequality</code>, <code data-lean-decl="tsirelson_bound" tabindex="0">tsirelson_bound</code>, <code data-lean-decl="quantum_violates_chsh" tabindex="0">quantum_violates_chsh</code> — sorry-free in <code>PhysProof/Physics/Quantum/BellTheorem.lean</code></span></div>
+  <div><span class="tchip kernel">KERNEL-CHECKED</span><span>the three bounds — <code>chsh_inequality</code>, <code>tsirelson_bound</code>, <code>quantum_violates_chsh</code> — sorry-free in <code>PhysProof/Physics/Quantum/BellTheorem.lean</code></span></div>
   <div><span class="tchip closed">CLOSED FORM</span><span>everything the sliders show — two textbook correlation formulas evaluated live, no simulation, no fit</span></div>
-  <div><span class="tchip measured">MEASURED</span><span>Storz 2023, <span data-lean-decl="CHSHLoopholeFreeTest" tabindex="0">S = 2.0747 ± 0.0033</span> (Nature 617, 265) — encoded in <code data-lean-decl="CHSHLoopholeFreeTest" tabindex="0">PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean</code></span></div>
+  <div><span class="tchip measured">MEASURED</span><span>Storz 2023, S = 2.0747 ± 0.0033 (Nature 617, 265) — encoded in <code>PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean</code></span></div>
 </div>
 
 <h2>Model</h2>
@@ -338,21 +336,21 @@ export const CHSH_HTML = `<!DOCTYPE html>
 
 <h2>S</h2>
 <div class="s-card">
-  <div class="s-big" id="chsh-S" data-lean-decl="quantum_violates_chsh" tabindex="0" title="Lean: quantum_violates_chsh">2.828</div>
+  <div class="s-big" id="chsh-S">2.828</div>
   <div class="s-label" id="s-label">quantum, at Tsirelson bound</div>
   <div class="gauge-wrap" aria-hidden="true">
     <div class="gauge-track">
-      <div class="gauge-fill" id="gauge-fill" data-lean-decl="quantum_violates_chsh"></div>
+      <div class="gauge-fill" id="gauge-fill"></div>
     </div>
     <div class="gauge-ticks">
-      <span class="gauge-tick classical" style="left: 66.67%" data-lean-decl="chsh_inequality"><span class="tick-mark"></span>S = 2</span>
-      <span class="gauge-tick tsirelson" style="left: 94.28%" data-lean-decl="tsirelson_bound"><span class="tick-mark"></span>2√2</span>
+      <span class="gauge-tick classical" style="left: 66.67%"><span class="tick-mark"></span>S = 2</span>
+      <span class="gauge-tick tsirelson" style="left: 94.28%"><span class="tick-mark"></span>2√2</span>
       <span class="gauge-tick" style="left: 100%"><span class="tick-mark"></span>3</span>
     </div>
   </div>
   <div class="bounds">
-    <span class="bound-cl" data-lean-decl="chsh_inequality" tabindex="0">classical: |S| ≤ 2</span>
-    <span class="bound-ts" data-lean-decl="tsirelson_bound" tabindex="0">Tsirelson: |S| ≤ 2√2</span>
+    <span class="bound-cl">classical: |S| ≤ 2</span>
+    <span class="bound-ts">Tsirelson: |S| ≤ 2√2</span>
   </div>
 </div>
 
@@ -367,7 +365,7 @@ export const CHSH_HTML = `<!DOCTYPE html>
   </tbody>
 </table>
 <div class="s-formula">
-  <strong data-lean-decl="chsh_inequality" tabindex="0" title="Lean: chsh_inequality">S</strong> = |<span data-lean-decl="quantumCorrelation_singlet" tabindex="0" title="Lean: quantumCorrelation_singlet">⟨a₀ b₀⟩ + ⟨a₀ b₁⟩ + ⟨a₁ b₀⟩ − ⟨a₁ b₁⟩</span>|
+  <strong>S</strong> = |⟨a₀ b₀⟩ + ⟨a₀ b₁⟩ + ⟨a₁ b₀⟩ − ⟨a₁ b₁⟩|
 </div>
 <div class="s-calc" id="s-calc"></div>
 
@@ -383,9 +381,9 @@ export const CHSH_HTML = `<!DOCTYPE html>
     In PhysProof, all three bounds live in
     <code>PhysProof/Physics/Quantum/BellTheorem.lean</code> — <strong>sorry-free</strong>,
     typechecked by the Lean kernel. The classical ceiling is
-    <code data-lean-decl="chsh_inequality" tabindex="0">chsh_inequality</code>; the quantum violation at the angles above is
-    <code data-lean-decl="quantum_violates_chsh" tabindex="0">quantum_violates_chsh</code>; Tsirelson’s ceiling is
-    <code data-lean-decl="tsirelson_bound" tabindex="0">tsirelson_bound</code>. Every <a href="https://en.wikipedia.org/wiki/Bell_test_experiments" target="_blank" rel="noopener">loophole-free
+    <code>chsh_inequality</code>; the quantum violation at the angles above is
+    <code>quantum_violates_chsh</code>; Tsirelson’s ceiling is
+    <code>tsirelson_bound</code>. Every <a href="https://en.wikipedia.org/wiki/Bell_test_experiments" target="_blank" rel="noopener">loophole-free
     experiment</a> since Hensen 2015 measures <strong>S &gt; 2</strong>. That rules out
     any local hidden-variable account of <a href="/glossary#chsh" target="_blank">quantum correlations</a>
     — including, crucially, any reading of Wheeler’s “It from Bit”
@@ -395,12 +393,12 @@ export const CHSH_HTML = `<!DOCTYPE html>
   <ul>
     <li>Lean source ·
       <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Physics/Quantum/BellTheorem.lean" target="_blank" rel="noopener"><code>BellTheorem.lean</code></a>
-      — <code data-lean-decl="chsh_inequality" tabindex="0">chsh_inequality</code>, <code data-lean-decl="quantumCorrelation_singlet" tabindex="0">quantumCorrelation_singlet</code>,
-      <code data-lean-decl="quantum_violates_chsh" tabindex="0">quantum_violates_chsh</code>, <code data-lean-decl="tsirelson_bound" tabindex="0">tsirelson_bound</code>
+      — <code>chsh_inequality</code>, <code>quantumCorrelation_singlet</code>,
+      <code>quantum_violates_chsh</code>, <code>tsirelson_bound</code>
       (each name resolves live in the source viewer — line numbers drift, the resolver does not)
     </li>
     <li>Experiments in Lean ·
-      <code data-lean-decl="CHSHLoopholeFreeTest" tabindex="0">PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean</code>
+      <code>PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean</code>
       — Hensen, Shalm, Giustina 2015 + Storz 2023 as TestablePredictions, with all four 1σ upper edges proved below 2√2
     </li>
     <li>Glossary ·
@@ -703,27 +701,6 @@ export const CHSH_HTML = `<!DOCTYPE html>
   // initial render (sliders already carry the optimal defaults from markup)
   buildCurve();
   render();
-
-  // Bidirectional equation-to-kernel term pinning
-  function setPinnedDecl(decl) {
-    var nodes = document.querySelectorAll("[data-lean-decl]");
-    for (var i = 0; i < nodes.length; i++) {
-      nodes[i].classList.toggle("is-lean-pinned", Boolean(decl) && nodes[i].getAttribute("data-lean-decl") === decl);
-    }
-  }
-  document.addEventListener("mouseover", function(e) {
-    var t = e.target && e.target.closest ? e.target.closest("[data-lean-decl]") : null;
-    if (t) setPinnedDecl(t.getAttribute("data-lean-decl"));
-  });
-  document.addEventListener("mouseout", function(e) {
-    var t = e.target && e.target.closest ? e.target.closest("[data-lean-decl]") : null;
-    if (t && (!e.relatedTarget || !t.contains(e.relatedTarget))) setPinnedDecl("");
-  });
-  document.addEventListener("focusin", function(e) {
-    var t = e.target && e.target.closest ? e.target.closest("[data-lean-decl]") : null;
-    if (t) setPinnedDecl(t.getAttribute("data-lean-decl"));
-  });
-  document.addEventListener("focusout", function() { setPinnedDecl(""); });
 
   // KaTeX render for inline math in the footer/hook
   document.addEventListener("DOMContentLoaded", function() {

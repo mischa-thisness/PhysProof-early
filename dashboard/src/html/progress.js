@@ -109,18 +109,6 @@ export const PROGRESS_CSS = String.raw`
 .pp-observatory .po-method dd { margin:4px 0 0; }
 .pp-observatory-summary { color:var(--cyan); text-decoration:none; font-size:11px; display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px; min-height:32px; }
 .pp-observatory-summary:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
-.pp-observatory .tao-pipeline-card { background:var(--bg1); border:1px solid var(--border3); border-radius:8px; padding:18px 20px; margin:20px 0 12px; }
-.pp-observatory .tao-pipeline-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
-.pp-observatory .tao-pipeline-sliders { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:12px 0; }
-.pp-observatory .tao-slider-field label { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--text-bright); margin-bottom:4px; }
-.pp-observatory .tao-slider-field input[type="range"] { width:100%; accent-color:var(--cyan); }
-.pp-observatory .tao-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:12px 0; }
-.pp-observatory .tao-metric { border:1px solid var(--border); border-radius:6px; padding:10px 12px; background:var(--bg); }
-.pp-observatory .tao-metric strong { display:block; font-size:20px; font-weight:600; color:var(--heading-color); font-variant-numeric:tabular-nums; }
-.pp-observatory .tao-metric span { display:block; font-size:11px; color:var(--text2); margin-top:3px; }
-.pp-observatory .tao-chart { width:100%; height:auto; display:block; margin-top:8px; border-top:1px solid var(--border); padding-top:8px; }
-@media(max-width:850px) { .pp-observatory .tao-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(max-width:599px) { .pp-observatory .tao-pipeline-sliders { grid-template-columns:1fr; } }
 @media(max-width:850px) { .pp-observatory .po-jumps { grid-template-columns:repeat(3,minmax(0,1fr)); } .pp-observatory .po-jump:nth-child(4) { border-left:0; } .pp-observatory .po-jump:nth-child(n+4) { border-top:1px solid var(--border); } .pp-observatory .po-evidence { grid-template-columns:repeat(2,minmax(0,1fr)); } .pp-observatory .po-receipt:nth-child(3) { border-left:0; } .pp-observatory .po-receipt:nth-child(n+3) { border-top:1px solid var(--border3); } }
 @media(max-width:599px) { .pp-observatory { padding:20px 12px 70px; font-size:14px; } .pp-observatory .po-hero { display:block; } .pp-observatory .po-hero button { margin-top:8px; } .pp-observatory .po-grid { grid-template-columns:1fr; } .pp-observatory h2 { font-size:21px; } .pp-observatory .po-section { padding:27px 0; } .pp-observatory .po-section-head { flex-wrap:wrap; gap:10px; } .pp-observatory .po-section-head>.po-status { margin-left:40px; } .pp-observatory .po-card { padding:15px; } .pp-observatory .po-jump { min-height:111px; padding:13px 8px; } .pp-observatory .po-jump small { font-size:12px; } .pp-observatory .po-jump span { font-size:13px; } .pp-observatory .po-receipt { padding:12px; } .pp-observatory .po-scores { gap:8px; } .pp-observatory .po-score strong { font-size:25px; } .pp-observatory .po-score span { font-size:13px; } .pp-observatory .po-scope { grid-template-columns:1fr; } .pp-observatory .po-scope>div { padding:13px 0; } .pp-observatory .po-scope>div+div { padding:13px 0; border-left:0; border-top:1px solid var(--border); } .pp-observatory .po-ref { min-height:44px; padding:9px 0; } .pp-observatory .po-timeline { padding-left:15px; margin-left:3px; } .pp-observatory .po-timeline>li::before { left:-21px; } }
 @media(prefers-reduced-motion:reduce) { .pp-observatory,.pp-observatory * { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
@@ -136,7 +124,7 @@ export const PROGRESS_CSS = String.raw`
 // for the life of the tab, and the SPA poll forces a refetch whenever a push
 // rotates lastSync (client-app.js).
 export const PROGRESS_JS = String.raw`
-var PP_PROGRESS = { data:null, phase:'idle', error:null, promise:null, events:false, fetchedAt:0, tao:{lambda:12,cap:8} };
+var PP_PROGRESS = { data:null, phase:'idle', error:null, promise:null, events:false, fetchedAt:0 };
 var PP_PROGRESS_CSS = ${JSON.stringify(PROGRESS_CSS)};
 var PP_PROGRESS_SECTIONS = [
   ['dividends','Proof dividend','Compared milestones'],
@@ -341,44 +329,6 @@ function poSessionActivity(data) {
     return '<article><h3><a href="/live?session='+encodeURIComponent(poText(r.session_id))+'">Session '+poEsc(r.session_id)+' · '+poEsc(r.title)+'</a></h3><p>'+poEsc(r.outcome)+'</p><p class="po-freshness">'+poEsc(r.author)+' · Recorded '+poEsc(poDate(r.recorded_at))+(r.conflict?' · Conflicting accounts':r.evidence_valid===false?' · Evidence missing':'')+'</p></article>';
   }).join('')+updates+'</section>';
 }
-function poTaoPipelineBody(lambda,cap) {
-  var lam=Math.max(1,Math.min(24,Number(lambda)||12));
-  var kCap=Math.max(1,Math.min(18,Number(cap)||8));
-  var tSig=Math.max(1,Math.round(lam*0.35));
-  var q10=Math.max(0,10*(lam-kCap));
-  var screened=Math.min(kCap,tSig);
-  var unscreened=Math.min(kCap,lam)*(tSig/lam);
-  var gain=(screened/Math.max(0.1,unscreened)).toFixed(2)+'x';
-  var stable=lam<=kCap;
-  var bars='', maxB=Math.max(10,q10,lam);
-  for(var step=1;step<=10;step++) {
-    var qk=Math.max(0,step*(lam-kCap));
-    var bh=Math.max(2,Math.round((qk/maxB)*68));
-    var bx=28+(step-1)*46, by=84-bh;
-    bars+='<rect x="'+bx+'" y="'+by+'" width="28" height="'+bh+'" rx="3" fill="'+(stable?'var(--green)':'var(--amber)')+'" opacity="0.82"/>';
-    bars+='<text x="'+(bx+14)+'" y="99" text-anchor="middle" font-size="11" fill="var(--text2)">s'+step+'</text>';
-    bars+='<text x="'+(bx+14)+'" y="'+(by-4)+'" text-anchor="middle" font-size="11" fill="var(--text)">'+qk+'</text>';
-  }
-  return '<div class="tao-metrics">'
-    +'<div class="tao-metric"><strong id="po-tao-q10">'+q10+'</strong><span>10-session backlog q₁₀ ≥ max(0, 10(λ−K))</span></div>'
-    +'<div class="tao-metric"><strong id="po-tao-regime">'+(stable?'Stable':'+'+(lam-kCap)+'/step')+'</strong><span>'+(stable?'Queue clears each session (λ ≤ K)':'Supercritical backlog growth (λ > K)')+'</span></div>'
-    +'<div class="tao-metric"><strong id="po-tao-screened">'+screened+' / '+tSig+'</strong><span>Red/Blue screened signal min(K, t)</span></div>'
-    +'<div class="tao-metric"><strong id="po-tao-gain">'+gain+' ('+unscreened.toFixed(1)+')</strong><span>Triage gain vs unscreened random intake</span></div>'
-    +'</div>'
-    +'<svg class="tao-chart" viewBox="0 0 500 106" role="img" aria-label="Ten-session queue backlog lower bound q_k">'+bars+'</svg>';
-}
-function poTaoPipelineWidget() {
-  var st=PP_PROGRESS.tao||{lambda:12,cap:8};
-  return '<section class="tao-pipeline-card" id="tao-pipeline-widget" aria-labelledby="tao-pipeline-title">'
-    +'<div class="tao-pipeline-head"><div><p class="po-eyebrow" style="margin-bottom:4px">Proof-Economy Triage Model · Pipeline.lean &amp; RedBlueTeam.lean</p><h2 id="tao-pipeline-title" style="font-size:18px">Tao Pipeline &amp; Red/Blue Triage Simulator</h2><p class="po-muted" style="margin:4px 0 0">Interactive illustration of candidate proof generation rate λ against verification &amp; adversarial Red/Blue triage capacity K. <a href="/labs#proof-economy">Open full Proof-Economy Lab ↗</a></p></div>'+poBadge(st.lambda<=st.cap?'verified':'partial')+'</div>'
-    +'<div class="tao-pipeline-sliders">'
-    +'<div class="tao-slider-field"><label for="po-tao-lambda"><span>AI candidate rate λ (per session)</span><strong id="po-tao-lambda-val">'+st.lambda+'</strong></label><input type="range" id="po-tao-lambda" data-tao-slider="lambda" min="1" max="24" step="1" value="'+st.lambda+'"></div>'
-    +'<div class="tao-slider-field"><label for="po-tao-cap"><span>Verification &amp; Red/Blue capacity K</span><strong id="po-tao-cap-val">'+st.cap+'</strong></label><input type="range" id="po-tao-cap" data-tao-slider="cap" min="1" max="18" step="1" value="'+st.cap+'"></div>'
-    +'</div>'
-    +'<div id="tao-pipeline-body">'+poTaoPipelineBody(st.lambda,st.cap)+'</div>'
-    +'<p class="po-muted" style="margin:8px 0 0;font-size:12px">Kernel anchors: <code>PhysProof/Foundations/Metatheory/Pipeline.lean</code> (queue lower bound <code>q_k ≥ max(0, k(λ − μ))</code>) · <code>PhysProof/Foundations/Metatheory/RedBlueTeam.lean</code> (adversarial screening signal capture <code>min(K, t)</code>).</p>'
-    +'</section>';
-}
 function renderProgress(data) {
   if(arguments.length===0) data=PP_PROGRESS.data;
   var descriptions={
@@ -397,7 +347,7 @@ function renderProgress(data) {
   var method=data && data.methodology || {};
   var methodology='<details class="po-method" data-progress-detail="methodology"><summary>How to read these measurements</summary><dl>'+[['kernel_pure','Kernel-pure'],['comparison','Historical comparisons'],['reuse','Reuse'],['frontier','Frontier'],['coverage','Coverage']].map(function(pair){return '<dt>'+pair[1]+'</dt><dd>'+(pair[0]==='coverage'?poCoverage(method.coverage):poEsc(method[pair[0]]||'Methodology evidence not supplied.'))+'</dd>';}).join('')+'</dl></details>';
   var crossLinks='<nav class="po-cross-links" aria-label="Related observatory tools" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px;font-size:13px"><span class="po-muted">Companion surfaces:</span><a href="/honest-history">Count history ↗</a><span>·</span><a href="/axiom-simulator">Axiom simulator ↗</a><span>·</span><a href="/falsifiers">Empirical falsifiers ↗</a><span>·</span><a href="/sorrys">Open sorrys ↗</a><span>·</span><a href="/roadmap">Roadmap decisions ↗</a></nav>';
-  return '<div class="pp-observatory" id="progress-observatory" aria-busy="'+busy+'"><header class="po-hero"><div><p class="po-eyebrow">The work, made visible</p><h1>What changed in the proof?</h1><p class="po-intro">Fewer assumptions. Broader statements. Results used elsewhere. Progress also includes finding a route that cannot work.</p><p class="po-freshness">Snapshot updated <time datetime="'+poEsc(data && data.generated_at)+'">'+poEsc(poDate(data && data.generated_at))+'</time> · Checks for updates every minute.</p>'+crossLinks+'</div><button type="button" data-progress-refresh="true" data-progress-focus="refresh"'+(busy?' disabled':'')+'>'+(busy?'Loading…':PP_PROGRESS.error?'Retry evidence':'Refresh evidence')+'</button></header>'+banner+poSessionActivity(data)+jumps+poEvidence(data)+poTaoPipelineWidget()+sections+methodology+'<p class="po-method">Snapshot generated '+poEsc(poDate(data && data.generated_at))+'. Counts describe this published inventory, not all mathematical progress.</p></div>';
+  return '<div class="pp-observatory" id="progress-observatory" aria-busy="'+busy+'"><header class="po-hero"><div><p class="po-eyebrow">The work, made visible</p><h1>What changed in the proof?</h1><p class="po-intro">Fewer assumptions. Broader statements. Results used elsewhere. Progress also includes finding a route that cannot work.</p><p class="po-freshness">Snapshot updated <time datetime="'+poEsc(data && data.generated_at)+'">'+poEsc(poDate(data && data.generated_at))+'</time> · Checks for updates every minute.</p>'+crossLinks+'</div><button type="button" data-progress-refresh="true" data-progress-focus="refresh"'+(busy?' disabled':'')+'>'+(busy?'Loading…':PP_PROGRESS.error?'Retry evidence':'Refresh evidence')+'</button></header>'+banner+poSessionActivity(data)+jumps+poEvidence(data)+sections+methodology+'<p class="po-method">Snapshot generated '+poEsc(poDate(data && data.generated_at))+'. Counts describe this published inventory, not all mathematical progress.</p></div>';
 }
 function poInstallStyles() {
   if(document.getElementById('progress-observatory-style')) return;
@@ -420,16 +370,6 @@ function poUpdateMounted() {
 function poBindEvents() {
   if(PP_PROGRESS.events) return;
   PP_PROGRESS.events=true;
-  document.addEventListener('input',function(event){
-    var slider=event.target && event.target.getAttribute ? event.target.getAttribute('data-tao-slider') : null;
-    if(!slider) return;
-    if(!PP_PROGRESS.tao) PP_PROGRESS.tao={lambda:12,cap:8};
-    var val=Number(event.target.value);
-    if(slider==='lambda') { PP_PROGRESS.tao.lambda=val; var lv=document.getElementById('po-tao-lambda-val'); if(lv) lv.textContent=String(val); }
-    if(slider==='cap') { PP_PROGRESS.tao.cap=val; var cv=document.getElementById('po-tao-cap-val'); if(cv) cv.textContent=String(val); }
-    var body=document.getElementById('tao-pipeline-body');
-    if(body) body.innerHTML=poTaoPipelineBody(PP_PROGRESS.tao.lambda,PP_PROGRESS.tao.cap);
-  });
   document.addEventListener('click',function(event){
     if(event.defaultPrevented || event.button>0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     var target=event.target && event.target.closest ? event.target.closest('[data-progress-source],[data-progress-refresh],[data-progress-route]') : null;
