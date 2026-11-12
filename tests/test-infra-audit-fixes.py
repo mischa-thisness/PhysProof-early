@@ -10,6 +10,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -1061,6 +1062,566 @@ class RefreshReceiptAndRepoStateTests(unittest.TestCase):
             )
             self.assertEqual(bad_chk.returncode, 1)
             self.assertIn(".s999-build.log", bad_chk.stdout)
+
+
+class InputFingerprintHardeningTests(unittest.TestCase):
+    def setUp(self):
+        self.fp = load_module("input_fp_hardening_t", "scripts/_input_fingerprint.py")
+
+    def test_pathspec_roots_rejects_parent_traversal_and_preserves_dot_dirs(self):
+        for bad_globs, bad_files in (
+            (["../foo"], []),
+            (["./../foo"], []),
+            (["a/../b"], []),
+            ([".."], []),
+            (["*.lean", "../escape"], []),
+            ([], ["../secret"]),
+            ([], ["scripts/../../etc/passwd"]),
+            (["/abs/path"], []),
+        ):
+            with self.subTest(globs=bad_globs, files=bad_files):
+                with self.assertRaises(ValueError):
+                    self.fp._pathspec_roots(bad_globs, bad_files)
+
+        self.assertEqual(self.fp._pathspec_roots([".state/foo"], []), [".state"])
+        self.assertEqual(self.fp._pathspec_roots([".githooks/*"], []), [".githooks"])
+        self.assertEqual(self.fp._pathspec_roots(["./scripts/foo.py"], []), ["scripts"])
+        self.assertEqual(
+            self.fp._pathspec_roots(["./.state//a.json"], ["./scripts//bar.py", ".sorry-db"]),
+            [".sorry-db", ".state", "scripts"],
+        )
+        self.assertEqual(self.fp._pathspec_roots([], []), [])
+        self.assertIsNone(self.fp._pathspec_roots(["*.lean"], []))
+
+    def test_content_fingerprints_detect_assume_unchanged_and_skip_worktree_and_match_untracked(self):
+        with tempfile.TemporaryDirectory(prefix="physproof-fp-wt-") as td:
+            groot = Path(td) / "git_root"
+            proot = Path(td) / "plain_root"
+            init_git_repo(groot)
+
+            for base in (groot, proot):
+                (base / "PhysProof/Sub").mkdir(parents=True, exist_ok=True)
+                (base / "PhysProof/Sub/A.lean").write_text("theorem a : True := trivial\n", encoding="utf-8")
+                (base / "PhysProof.lean").write_text("import PhysProof.Sub.A\n", encoding="utf-8")
+                (base / "ROADMAP.md").write_text("# Roadmap\n", encoding="utf-8")
+                (base / "heartbeats.md").write_text("# Heartbeats\n", encoding="utf-8")
+
+            spec = {
+                "tag": "wt-test",
+                "globs": ["PhysProof/**/*.lean"],
+                "files": ["PhysProof.lean", "ROADMAP.md"],
+            }
+
+            # 1) Untracked git repo vs non-git directory: exact same bytes -> exact same digests.
+            cf_untracked = self.fp.content_fingerprint(spec, groot)
+            ct_untracked = self.fp.content_tree_fingerprint(groot)
+            self.assertEqual(cf_untracked, self.fp.content_fingerprint(spec, proot))
+            self.assertEqual(ct_untracked, self.fp.content_tree_fingerprint(proot))
+
+            # 2) Staging and committing without changing bytes preserves exact same digests.
+            git(groot, "add", ".")
+            self.assertEqual(self.fp.content_fingerprint(spec, groot), cf_untracked)
+            self.assertEqual(self.fp.content_tree_fingerprint(groot), ct_untracked)
+            git(groot, "commit", "-qm", "initial")
+            self.assertEqual(self.fp.content_fingerprint(spec, groot), cf_untracked)
+            self.assertEqual(self.fp.content_tree_fingerprint(groot), ct_untracked)
+
+            # 3) --assume-unchanged and --skip-worktree working-tree mutations MUST move digests
+            # even when mtime_ns is restored to the committed timestamp.
+            lean_file = groot / "PhysProof/Sub/A.lean"
+            orig_st = lean_file.stat()
+            for idx, flag in enumerate(("--assume-unchanged", "--skip-worktree")):
+                git(groot, "update-index", flag, "PhysProof/Sub/A.lean")
+                before_cf = self.fp.content_fingerprint(spec, groot)
+                before_ct = self.fp.content_tree_fingerprint(groot)
+                lean_file.write_text(f"theorem a : True := trivial -- mut {idx}\n", encoding="utf-8")
+                os.utime(lean_file, ns=(orig_st.st_atime_ns, orig_st.st_mtime_ns))
+                after_cf = self.fp.content_fingerprint(spec, groot)
+                after_ct = self.fp.content_tree_fingerprint(groot)
+                self.assertNotEqual(after_cf, before_cf, f"{flag} masked content_fingerprint")
+                self.assertNotEqual(after_ct, before_ct, f"{flag} masked content_tree_fingerprint")
+                git(groot, "update-index", "--no-" + flag[2:], "PhysProof/Sub/A.lean")
+
+            # 4) Deleting a tracked working-tree file without `git rm` moves content_tree_fingerprint
+            # cleanly without raising FileNotFoundError, and matches plain_root after same deletion.
+            (proot / "PhysProof/Sub/A.lean").unlink()
+            lean_file.unlink()
+            ct_after_del = self.fp.content_tree_fingerprint(groot)
+            self.assertNotEqual(ct_after_del, ct_untracked)
+            self.assertEqual(ct_after_del, self.fp.content_tree_fingerprint(proot))
+
+
+class AtlasStaleModuleCacheKeyTests(unittest.TestCase):
+    def test_atlas_cache_key_changes_with_stale_missing_and_allow_stale(self):
+        atlas = load_module("atlas_stale_key_t", "scripts/build-proof-atlas.py")
+        with tempfile.TemporaryDirectory(prefix="physproof-atlas-stale-") as td:
+            root = Path(td)
+            (root / "PhysProof").mkdir(parents=True)
+            (root / ".lake/build/lib/lean/PhysProof").mkdir(parents=True)
+            (root / "PhysProof.lean").write_text("import PhysProof.A\n", encoding="utf-8")
+            (root / "PhysProof/A.lean").write_text("theorem a : True := trivial\n", encoding="utf-8")
+            (root / ".lake/build/lib/lean/PhysProof.ilean").write_text('{"version":1}\n', encoding="utf-8")
+            (root / ".lake/build/lib/lean/PhysProof/A.ilean").write_text('{"version":1}\n', encoding="utf-8")
+
+            files = ["PhysProof.lean", "PhysProof/A.lean"]
+            ilean_of = lambda rel: str(root / ".lake/build/lib/lean" / (rel[:-5] + ".ilean"))  # noqa: E731
+
+            with patch.object(atlas, "ROOT", str(root)):
+                k_clean = atlas.compute_inputs_sha(files, ilean_of, [b"head"], stale=(), missing=(), allow_stale=False)
+                k_allow_clean = atlas.compute_inputs_sha(files, ilean_of, [b"head"], stale=(), missing=(), allow_stale=True)
+                k_stale_a = atlas.compute_inputs_sha(
+                    files, ilean_of, [b"head"], stale=["PhysProof/A.lean"], missing=(), allow_stale=True
+                )
+                k_stale_both = atlas.compute_inputs_sha(
+                    files, ilean_of, [b"head"], stale=["PhysProof/A.lean", "PhysProof.lean"], missing=(), allow_stale=True
+                )
+                k_missing_a = atlas.compute_inputs_sha(
+                    files, ilean_of, [b"head"], stale=(), missing=["PhysProof/A.lean"], allow_stale=True
+                )
+
+            keys = [k_clean, k_allow_clean, k_stale_a, k_stale_both, k_missing_a]
+            self.assertEqual(len(set(keys)), len(keys), "stale/missing/allow_stale states must produce distinct cache keys")
+
+    def test_degraded_allow_stale_cache_is_never_reused_by_clean_build(self):
+        atlas = load_module("atlas_degraded_reuse_t", "scripts/build-proof-atlas.py")
+        from types import SimpleNamespace
+
+        with tempfile.TemporaryDirectory(prefix="physproof-atlas-degraded-") as td:
+            root = Path(td)
+            out = root / ".proof-atlas"
+            out.mkdir(parents=True)
+            (root / "PhysProof").mkdir(parents=True)
+            (root / ".lake/build/lib/lean/PhysProof").mkdir(parents=True)
+            lean_root = root / "PhysProof.lean"
+            lean_a = root / "PhysProof/A.lean"
+            ilean_root = root / ".lake/build/lib/lean/PhysProof.ilean"
+            ilean_a = root / ".lake/build/lib/lean/PhysProof/A.ilean"
+            lean_root.write_text("import PhysProof.A\n", encoding="utf-8")
+            lean_a.write_text("theorem a : True := trivial\n", encoding="utf-8")
+            ilean_root.write_text('{"version":1}\n', encoding="utf-8")
+            ilean_a.write_text('{"version":1}\n', encoding="utf-8")
+            (root / ".decl-index.json").write_text("{}\n", encoding="utf-8")
+
+            # Make A.lean newer than A.ilean so stage1 sees stale=['PhysProof/A.lean'].
+            os.utime(ilean_root, (200, 200))
+            os.utime(lean_root, (100, 100))
+            os.utime(ilean_a, (100, 100))
+            os.utime(lean_a, (200, 200))
+            os.utime(root / ".decl-index.json", (300, 300))
+
+            fake_census = SimpleNamespace(
+                lean_max_mtime=lambda: 200.0,
+                load_cache=lambda: {"impure": {}},
+                load_pure=lambda: {"pure_names": []},
+                census_status=lambda c, p, root=None: {"current": True, "reasons": []},
+            )
+
+            with (
+                patch.object(atlas, "ROOT", str(root)),
+                patch.object(atlas, "ILEAN_ROOT", str(root / ".lake/build/lib/lean")),
+                patch.object(atlas, "lean_files", return_value=["PhysProof/A.lean"]),
+                patch.object(atlas, "import_script", return_value=fake_census),
+                patch.object(
+                    atlas.subprocess,
+                    "run",
+                    return_value=SimpleNamespace(returncode=0, stdout="deadbeef\n", stderr=""),
+                ),
+            ):
+                a_deg = SimpleNamespace(
+                    args=SimpleNamespace(modules_prefix=[], allow_stale=True, out=str(out), force=False, stars=2),
+                    report={},
+                    timer=SimpleNamespace(stage=lambda _: None),
+                )
+                atlas.stage1_freshness(a_deg)
+                self.assertEqual(a_deg.stale, ["PhysProof/A.lean"])
+                # Persist degraded cache artefacts.
+                (out / "inputs.sha").write_text(a_deg.inputs_sha + "\n", encoding="utf-8")
+                (out / "manifest.json").write_text('{"hash":"deg123"}\n', encoding="utf-8")
+                (out / "atlas-deg123.bin.gz").write_bytes(b"degraded-atlas-bytes")
+
+                # Simulate byte-identical .ilean rebuild bumping only A.ilean mtime -> stale == [].
+                os.utime(ilean_a, (250, 250))
+
+                a_clean = SimpleNamespace(
+                    args=SimpleNamespace(modules_prefix=[], allow_stale=False, out=str(out), force=False, stars=2),
+                    report={},
+                    timer=SimpleNamespace(stage=lambda _: None),
+                )
+                # Must NOT hit cache (SystemExit(0) would mean the degraded atlas was reused!).
+                atlas.stage1_freshness(a_clean)
+                self.assertEqual(a_clean.stale, [])
+                self.assertNotEqual(a_clean.inputs_sha, a_deg.inputs_sha)
+
+
+class RefreshReceiptDigestCompletenessTests(unittest.TestCase):
+    def test_refresh_if_needed_invalidates_on_root_registries_gitignored_pure_and_lean_build_state(self):
+        with tempfile.TemporaryDirectory(prefix="physproof-refresh-complete-") as td:
+            proj = Path(td) / "repo"
+            init_git_repo(proj)
+            (proj / "scripts").mkdir(parents=True)
+            (proj / "PhysProof").mkdir(parents=True)
+            (proj / "data").mkdir(parents=True)
+            (proj / ".lake/build/lib/lean/PhysProof").mkdir(parents=True)
+            shutil.copy2(ROOT / "scripts/refresh-dashboard-metrics.sh", proj / "scripts/refresh-dashboard-metrics.sh")
+
+            help_res = subprocess.run(
+                ["bash", "scripts/refresh-dashboard-metrics.sh", "--help"],
+                cwd=proj,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(help_res.returncode, 0, help_res.stderr)
+            self.assertIn("Usage:", help_res.stdout)
+
+            (proj / ".gitignore").write_text(
+                ".axiom-closure-pure.json\n.lake-build-stamp\n.lake/\n",
+                encoding="utf-8",
+            )
+
+            call_log = Path(td) / "calls.log"
+            call_log.write_text("", encoding="utf-8")
+
+            for step in RefreshReceiptAndRepoStateTests.STEPS:
+                target = proj / "scripts" / step
+                if step.endswith(".sh"):
+                    target.write_text(
+                        "#!/bin/bash\n"
+                        f'echo "{step}" >> "{call_log}"\n'
+                        'echo \'{"sorrys":[],"stats":{"done":1}}\' > .sorry-db\n',
+                        encoding="utf-8",
+                    )
+                elif step == "test-honesty-detectors.py":
+                    target.write_text(
+                        "#!/usr/bin/env python3\n"
+                        "import json, time\n"
+                        f'open({str(call_log)!r}, "a").write("{step}\\n")\n'
+                        'json.dump({"generated": str(time.time_ns()), "all_pass": True}, open(".honesty-self-test.json", "w"))\n',
+                        encoding="utf-8",
+                    )
+                elif step == "compute-universe-metrics.py":
+                    target.write_text(
+                        "#!/usr/bin/env python3\n"
+                        "import json, subprocess\n"
+                        f'open({str(call_log)!r}, "a").write("{step}\\n")\n'
+                        'head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()\n'
+                        'print(json.dumps({"kolmogorov": {"total_raw": 1}, "provenance": {"source_revision": head}}))\n',
+                        encoding="utf-8",
+                    )
+                else:
+                    store_map = {
+                        "classify-proof-kind.py": ".proof-kind-summary.json",
+                        "effort-check.py": ".effort-summary.json",
+                        "compute-trust-weighted.py": ".trust-weighted.json",
+                        "rigor-summary.py": ".rigor-suite.json",
+                        "build-progress-observatory.py": ".progress-observatory.json",
+                        "build-session-continuity.py": ".session-continuity.json",
+                        "extract-heartbeats.py": "heartbeats.json",
+                    }
+                    out_store = store_map.get(step)
+                    write_line = (
+                        f'json.dump({{"schema_version": 1, "ok": True}}, open({out_store!r}, "w"))\n'
+                        if out_store
+                        else ""
+                    )
+                    target.write_text(
+                        "#!/usr/bin/env python3\n"
+                        "import json\n"
+                        f'open({str(call_log)!r}, "a").write("{step}\\n")\n'
+                        f"{write_line}",
+                        encoding="utf-8",
+                    )
+                target.chmod(0o755)
+
+            (proj / "PhysProof/A.lean").write_text("theorem a : True := trivial\n", encoding="utf-8")
+            (proj / "PhysProof.lean").write_text("import PhysProof.A\n", encoding="utf-8")
+            (proj / "heartbeats.md").write_text("# Heartbeats\n", encoding="utf-8")
+            (proj / "ROADMAP.md").write_text("# Roadmap\n", encoding="utf-8")
+            (proj / ".session-number").write_text("1001\n", encoding="utf-8")
+            (proj / ".refuted-axioms.json").write_text('{"axioms":[]}\n', encoding="utf-8")
+            (proj / ".conditional-form-allowlist.json").write_text('{"allowlist":[]}\n', encoding="utf-8")
+            (proj / ".axiom-closure-census.json").write_text('{"impure":{}}\n', encoding="utf-8")
+            (proj / ".axiom-closure-pure.json").write_text('{"pure_names":[]}\n', encoding="utf-8")
+            (proj / ".degenerate-statements.json").write_text('{"items":[]}\n', encoding="utf-8")
+            (proj / ".proposals.json").write_text('{"proposals":[]}\n', encoding="utf-8")
+            (proj / ".roads.json").write_text('{"roads":[]}\n', encoding="utf-8")
+            (proj / ".kernel-sorry-db").write_text('{"sorrys":[]}\n', encoding="utf-8")
+            (proj / "data/sample.json").write_text('{"v":1}\n', encoding="utf-8")
+            (proj / ".lake-build-stamp").write_text("stamp-v1\n", encoding="utf-8")
+            (proj / ".lake/build/lib/lean/PhysProof/A.ilean").write_text('{"version":1}\n', encoding="utf-8")
+
+            git(proj, "add", ".")
+            git(proj, "commit", "-qm", "baseline")
+
+            out_json = Path(td) / "universe.json"
+
+            def run_if_needed() -> int:
+                before = len([ln for ln in call_log.read_text(encoding="utf-8").splitlines() if ln.strip()])
+                subprocess.run(
+                    ["bash", "scripts/refresh-dashboard-metrics.sh", str(out_json), "--if-needed"],
+                    cwd=proj,
+                    check=True,
+                )
+                after = len([ln for ln in call_log.read_text(encoding="utf-8").splitlines() if ln.strip()])
+                return after - before
+
+            # Initial run warms receipt; immediate repeat hits warm receipt (0 calls).
+            self.assertEqual(run_if_needed(), 26)
+            self.assertEqual(run_if_needed(), 0)
+
+            mutations = [
+                (".refuted-axioms.json", '{"axioms":["bad_ax"]}\n'),
+                (".conditional-form-allowlist.json", '{"allowlist":["foo"]}\n'),
+                (".axiom-closure-pure.json", '{"pure_names":["a"]}\n'),
+                (".axiom-closure-census.json", '{"impure":{"x":{}}}\n'),
+                (".degenerate-statements.json", '{"items":["d"]}\n'),
+                (".lake-build-stamp", "stamp-v2\n"),
+                (".lake/build/lib/lean/PhysProof/A.ilean", '{"version":1,"rebuilt":true}\n'),
+                (".proposals.json", '{"proposals":[{"id":"p1"}]}\n'),
+                (".roads.json", '{"roads":[{"id":"r1"}]}\n'),
+                (".kernel-sorry-db", '{"sorrys":["k1"]}\n'),
+                ("data/sample.json", '{"v":2}\n'),
+            ]
+            for rel_path, new_content in mutations:
+                with self.subTest(mutated=rel_path):
+                    (proj / rel_path).write_text(new_content, encoding="utf-8")
+                    self.assertEqual(run_if_needed(), 26, f"mutation to {rel_path} failed to invalidate receipt")
+                    self.assertEqual(run_if_needed(), 0, f"warm receipt after {rel_path} failed to hit")
+
+            # Also verify --assume-unchanged tracked .lean edit invalidates receipt!
+            git(proj, "update-index", "--assume-unchanged", "PhysProof/A.lean")
+            (proj / "PhysProof/A.lean").write_text("theorem a : 1 = 1 := rfl\n", encoding="utf-8")
+            self.assertEqual(run_if_needed(), 26, "--assume-unchanged edit failed to invalidate receipt")
+            self.assertEqual(run_if_needed(), 0)
+
+
+class DeployLayer2ExternalJsTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        deploy_src = (ROOT / "scripts/deploy-dashboard.sh").read_text(encoding="utf-8")
+        start = deploy_src.index("LAYER2_OK=true")
+        end_marker = 'rm -f "$JS_TMP"'
+        end = deploy_src.index(end_marker, start) + len(end_marker)
+        cls.layer2_snippet = deploy_src[start:end]
+
+    def _run_layer2(self, html: str, assets: dict[str, tuple[int, str]]) -> tuple[int, str, Path]:
+        td = Path(tempfile.mkdtemp(prefix="physproof-layer2-"))
+        self.addCleanup(shutil.rmtree, td, True)
+        bin_dir = td / "bin"
+        assets_dir = td / "assets_payload"
+        bin_dir.mkdir()
+        assets_dir.mkdir()
+        fetched_log = td / "fetched.log"
+        fetched_log.write_text("", encoding="utf-8")
+
+        routes_json = {}
+        for url_path, (status, content) in assets.items():
+            f = assets_dir / f"asset_{len(routes_json)}.js"
+            f.write_text(content, encoding="utf-8")
+            routes_json[url_path] = {"status": status, "file": str(f)}
+        (td / "routes.json").write_text(json.dumps(routes_json), encoding="utf-8")
+
+        stub_curl = bin_dir / "curl"
+        stub_curl.write_text(
+            "#!/usr/bin/env python3\n"
+            "import json, pathlib, sys\n"
+            "url = [a for a in sys.argv[1:] if a.startswith('https://')][-1]\n"
+            "path = '/' + url.split('://', 1)[1].split('/', 1)[1]\n"
+            f"open({str(fetched_log)!r}, 'a').write(path + '\\n')\n"
+            f"routes = json.loads(pathlib.Path({str(td / 'routes.json')!r}).read_text())\n"
+            "entry = routes.get(path)\n"
+            "if not entry or entry['status'] != 200:\n"
+            "    sys.exit(22)\n"
+            "sys.stdout.write(pathlib.Path(entry['file']).read_text())\n",
+            encoding="utf-8",
+        )
+        stub_curl.chmod(0o755)
+
+        html_file = td / "prod.html"
+        html_file.write_text(html, encoding="utf-8")
+
+        wrapper = (
+            "set -euo pipefail\n"
+            "DOMAIN=example.test\n"
+            "PROD_OK=true\n"
+            f'PROD_HTML=$(cat "{html_file}")\n'
+            + self.layer2_snippet
+            + '\necho "STATE:LAYER2_OK=${LAYER2_OK}:LAYER2_CHECKED=${LAYER2_CHECKED}:PROD_OK=${PROD_OK}"\n'
+        )
+        env = {
+            **os.environ,
+            "PATH": f"{bin_dir}:{os.environ.get('PATH', '/usr/bin:/bin')}",
+        }
+        res = subprocess.run(["bash", "-c", wrapper], capture_output=True, text=True, env=env, timeout=30)
+        return res.returncode, res.stdout + res.stderr, fetched_log
+
+    def test_valid_external_bundle_plus_25kb_inline_helper_fetches_and_passes(self):
+        inline_25kb = "var helper = 1;\n" * 1600  # > 25 KB valid inline helper script
+        ext_bundle = "function appMain() { return 42; }\n" * 100  # > 3 KB valid app bundle
+        html = (
+            f'<!DOCTYPE html><html><head><script type="application/json">{{"not":"js("}}</script></head>'
+            f'<body><script>{inline_25kb}</script>'
+            f'<script defer src="/assets/app.a1b2c3d4e5f6.js"></script></body></html>'
+        )
+        rc, out, fetched = self._run_layer2(html, {"/assets/app.a1b2c3d4e5f6.js": (200, ext_bundle)})
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(fetched.read_text(encoding="utf-8").splitlines(), ["/assets/app.a1b2c3d4e5f6.js"])
+        self.assertIn("✅ Layer 2 (JS syntax):", out)
+        self.assertIn("1 external /assets/*.js + 1 inline", out)
+        self.assertIn("STATE:LAYER2_OK=true:LAYER2_CHECKED=true:PROD_OK=true", out)
+
+    def test_broken_external_bundle_fails_closed_even_with_25kb_valid_inline_helper(self):
+        inline_25kb = "var helper = 1;\n" * 1600  # > 25 KB valid inline helper script
+        broken_ext = ("var ok = 1;\n" * 150) + "function broken( { return ;\n"
+        html = (
+            f"<!DOCTYPE html><html><body><script>{inline_25kb}</script>"
+            f'<script src="/assets/app.deadbeef0000.js" defer></script></body></html>'
+        )
+        rc, out, fetched = self._run_layer2(html, {"/assets/app.deadbeef0000.js": (200, broken_ext)})
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(fetched.read_text(encoding="utf-8").splitlines(), ["/assets/app.deadbeef0000.js"])
+        self.assertIn("❌ Layer 2 (JS syntax): FAIL:/assets/app.deadbeef0000.js:", out)
+        self.assertIn("STATE:LAYER2_OK=false:LAYER2_CHECKED=true:PROD_OK=false", out)
+
+    def test_missing_or_tiny_external_bundle_fails_closed(self):
+        inline_25kb = "var helper = 1;\n" * 1600
+        html = (
+            f"<!DOCTYPE html><html><body><script>{inline_25kb}</script>"
+            f'<script src="/assets/app.feedface1111.js"></script></body></html>'
+        )
+        # 404 fetch failure
+        rc404, out404, _ = self._run_layer2(html, {"/assets/app.feedface1111.js": (404, "Not found")})
+        self.assertEqual(rc404, 0, out404)
+        self.assertIn("❌ Layer 2 (JS syntax): Failed to fetch external bundle /assets/app.feedface1111.js", out404)
+        self.assertIn("STATE:LAYER2_OK=false:LAYER2_CHECKED=true:PROD_OK=false", out404)
+
+        # Truncated < 1000 byte app bundle
+        rc_tiny, out_tiny, _ = self._run_layer2(html, {"/assets/app.feedface1111.js": (200, "var tiny = 1;\n")})
+        self.assertEqual(rc_tiny, 0, out_tiny)
+        self.assertIn("app bundle too small", out_tiny)
+        self.assertIn("STATE:LAYER2_OK=false:LAYER2_CHECKED=true:PROD_OK=false", out_tiny)
+
+
+class OmnibusStepPathAndMakefileWiringTests(unittest.TestCase):
+    def test_omnibus_step_path_over_16_predictions_and_singleton_tail(self):
+        omnibus = load_module("omnibus_step_t", "scripts/generate-validation-omnibus.py")
+        cov = {"experiments_covered": 1, "experiments_total": 1, "experiments_uncovered": 0}
+        preds_35 = omnibus._synthetic_predictions(35)
+        lean_35 = omnibus.render_lean({"predictions": preds_35, "refutations": [], "bands": []}, cov)
+        self.assertIn("private theorem validation_omnibus_step0 {R : Prop} (hR : R) :", lean_35)
+        self.assertIn("private theorem validation_omnibus_step1 {R : Prop} (hR : R) :", lean_35)
+        self.assertIn("private theorem validation_omnibus_step2 :\n", lean_35)
+        self.assertNotIn("validation_omnibus_step3", lean_35)
+        self.assertIn(
+            "  validation_omnibus_step0 <|\n  validation_omnibus_step1 <|\n  validation_omnibus_step2\n",
+            lean_35,
+        )
+
+        preds_33 = omnibus._synthetic_predictions(33)
+        lean_33 = omnibus.render_lean({"predictions": preds_33, "refutations": [], "bands": []}, cov)
+        self.assertIn(
+            "private theorem validation_omnibus_step2 :\n"
+            "    TestablePrediction.isConsistent (alpha := SynthAlpha32) :=\n"
+            "  synth_consistent_32\n",
+            lean_33,
+        )
+        self.assertEqual(omnibus.self_test(), 0)
+
+    def test_makefile_wires_lean_linter_test_into_lint_self_test_and_test(self):
+        makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+        self.assertRegex(makefile, r"(?m)^\.PHONY:.*\blean-linter-test\b")
+        self.assertRegex(makefile, r"(?m)^\.PHONY:.*\blint-self-test\b")
+        self.assertIn(
+            "lean-linter-test:\n\t@LAKE_NO_EMIT=1 lake env lean tests/test-lean-linter-robustness.lean",
+            makefile,
+        )
+        self.assertRegex(makefile, r"(?m)^lint-self-test:.*\blean-linter-test\b")
+        # Verify `test:` invokes `lean-linter-test`.
+        test_idx = makefile.index("\ntest:")
+        next_target_idx = makefile.index("\ntest-proof-evidence:", test_idx)
+        test_block = makefile[test_idx:next_target_idx]
+        self.assertIn("lean-linter-test", test_block)
+
+
+class LiveAxiomInventoryDriftTests(unittest.TestCase):
+    def test_live_axiom_inventory_matches_in_tree_axioms_and_census(self):
+        import _lean_comments
+        import _ledger_lists
+
+        def extract_list(text: str, def_name: str) -> list[str]:
+            blk = _ledger_lists.list_block(text, def_name)
+            self.assertIsNotNone(blk, f"missing List String def {def_name}")
+            no_block = _lean_comments.strip_block_comments(blk)
+            no_line = "\n".join(ln.split("--")[0] for ln in no_block.splitlines())
+            return re.findall(r'"([^"\\]+)"', no_line)
+
+        mld_text = (ROOT / "PhysProof/Axioms/MathLibDebt.lean").read_text(encoding="utf-8")
+        lai_text = (ROOT / "PhysProof/Axioms/LiveAxiomInventory.lean").read_text(encoding="utf-8")
+
+        active_mld = extract_list(mld_text, "activeMathlibDebtItems")
+        frontier_all = extract_list(mld_text, "frontierResearchItems")
+        retired_fr = extract_list(lai_text, "retiredFrontierResearchItems")
+        unlisted = extract_list(lai_text, "unlistedLiveAxiomItems")
+        active_fr = [x for x in frontier_all if x not in set(retired_fr)]
+        all_live = active_mld + active_fr + unlisted
+
+        # 1) Nodup and pairwise disjointness across the three strata.
+        self.assertEqual(len(all_live), len(set(all_live)), "duplicate entry in allLiveAxiomItems")
+        self.assertTrue(set(active_mld).isdisjoint(active_fr))
+        self.assertTrue(set(active_mld).isdisjoint(unlisted))
+        self.assertTrue(set(active_fr).isdisjoint(unlisted))
+
+        # 2) Compare against live `axiom ` declarations across all PhysProof/**/*.lean files.
+        axiom_decl_re = re.compile(
+            r"(?:^|\n)[ \t]*(?:private[ \t]+|protected[ \t]+|noncomputable[ \t]+)*axiom[ \t]+([A-Za-z0-9_'.]+)"
+        )
+        scanned_axioms: list[str] = []
+        for lean_path in sorted((ROOT / "PhysProof").rglob("*.lean")):
+            stripped = _lean_comments.strip_comments_and_strings(lean_path.read_text(encoding="utf-8"))
+            for m in axiom_decl_re.finditer(stripped):
+                scanned_axioms.append(m.group(1))
+
+        self.assertEqual(
+            set(all_live),
+            set(scanned_axioms),
+            f"LiveAxiomInventory drift vs PhysProof/: "
+            f"only_in_inventory={sorted(set(all_live) - set(scanned_axioms))}, "
+            f"only_in_source={sorted(set(scanned_axioms) - set(all_live))}",
+        )
+        self.assertEqual(len(all_live), len(scanned_axioms))
+
+        # 3) Compare against project custom axioms in .axiom-closure-census.json.
+        census_path = ROOT / ".axiom-closure-census.json"
+        if census_path.is_file():
+            census = json.loads(census_path.read_text(encoding="utf-8"))
+            std_axioms = {
+                "propext",
+                "Classical.choice",
+                "Quot.sound",
+                "Lean.ofReduceBool",
+                "Lean.trustCompiler",
+                "sorryAx",
+            }
+            proj_carriers = {
+                k
+                for k in census.get("carriers", {})
+                if k not in std_axioms
+                and not k.startswith(("Mathlib.", "Lean.", "Classical.", "Quot."))
+                and "._native.native_decide." not in k
+            }
+            matched_inventory: set[str] = set()
+            unmatched_census: list[str] = []
+            for carrier in sorted(proj_carriers):
+                hits = [item for item in all_live if carrier == item or carrier.endswith("." + item)]
+                if hits:
+                    matched_inventory.update(hits)
+                else:
+                    unmatched_census.append(carrier)
+            self.assertEqual(unmatched_census, [], f"Census axioms missing from LiveAxiomInventory: {unmatched_census}")
+            self.assertEqual(
+                set(all_live),
+                matched_inventory,
+                f"LiveAxiomInventory entries absent from census carriers: {sorted(set(all_live) - matched_inventory)}",
+            )
 
 
 if __name__ == "__main__":

@@ -43,10 +43,11 @@ They say "these are the inputs this seat measured", never "this is the revision"
 
 Content-addressed companions (``content_fingerprint``, ``fingerprint`` with
 ``spec["mode"] == "content"``, and ``content_tree_fingerprint``) replace
-``(size, mtime_ns)`` with Git index blob OIDs (``git ls-files -s``) for clean
-tracked files and streaming SHA-256 (``hashlib.file_digest``) for modified or
-untracked files, making them invariant under ``os.utime``, ``cp --reflink``,
-and worktree checkout mtime shifts while moving on any 1-byte edit.
+``(size, mtime_ns)`` with streaming SHA-256 (``hashlib.file_digest``) read
+directly from working-tree disk bytes, making them invariant under ``os.utime``,
+``cp --reflink``, worktree checkout mtime shifts, and Git tracking state while
+moving on any 1-byte working-tree edit (including ``--assume-unchanged`` and
+``--skip-worktree`` files).
 
 CLI (for shell callers):
     python3 scripts/_input_fingerprint.py tree [ROOT]          # print metadata tree_fingerprint
@@ -63,6 +64,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 from functools import lru_cache
@@ -150,139 +152,206 @@ def _metadata_rows(root: Path, globs: Iterable[str], files: Iterable[str]) -> li
     return [_stat_row(root, paths[k]) for k in sorted(paths)]
 
 
-def _pathspec_roots(globs: Iterable[str], files: Iterable[str]) -> list[str] | None:
-    """Top-level path prefixes for scoping ``git ls-files`` / ``git diff``.
+def _normalize_rel_spec(raw: str) -> list[str]:
+    """Normalize a relative path/glob spec into path segments.
 
+    Strips leading ``./`` prefixes without mangling dot-prefixed directory or
+    file names (e.g. ``.state``, ``.githooks``), collapses redundant ``/``
+    separators, and raises ``ValueError`` on ``..`` traversal or leading ``/``.
+    """
+    s = str(raw).replace("\\", "/")
+    if s.startswith("/"):
+        raise ValueError(f"absolute pathspec not allowed: {raw!r}")
+    while s.startswith("./"):
+        s = s[2:]
+        while s.startswith("/"):
+            s = s[1:]
+    parts = [p for p in s.split("/") if p]
+    if ".." in parts:
+        raise ValueError(f"parent traversal '..' not allowed in pathspec: {raw!r}")
+    return [p for p in parts if p != "."]
+
+
+def _pathspec_roots(globs: Iterable[str], files: Iterable[str]) -> list[str] | None:
+    """Top-level path prefixes for scoping ``git ls-files``.
+
+    Raises ``ValueError`` if any pattern or file contains ``..`` or a leading ``/``.
     Returns ``[]`` when no file inputs were requested, ``None`` when a pattern
-    has a root-level wildcard or parent traversal (requiring an unscoped query),
+    has a root-level wildcard or targets ``.`` (requiring an unscoped query),
     or a sorted list of literal top-level pathspecs relative to ``root``.
     """
     roots: set[str] = set()
     saw_any = False
-    for pat in globs:
+    unscoped = False
+    for raw in (*globs, *files):
         saw_any = True
-        norm = Path(pat).as_posix().lstrip("./")
-        if not norm or norm.startswith(".."):
-            return None
-        first = norm.split("/", 1)[0]
+        parts = _normalize_rel_spec(raw)
+        if not parts:
+            unscoped = True
+            continue
+        first = parts[0]
         if any(ch in first for ch in "*?["):
-            return None
+            unscoped = True
+            continue
         roots.add(first)
-    for rel in files:
-        saw_any = True
-        norm = Path(rel).as_posix().lstrip("./")
-        if not norm or norm.startswith("..") or any(ch in norm.split("/", 1)[0] for ch in "*?["):
-            return None
-        roots.add(norm.split("/", 1)[0])
     if not saw_any:
         return []
+    if unscoped:
+        return None
     return sorted(roots)
 
 
-def _git_clean_blobs(root: Path, globs: Iterable[str], files: Iterable[str]) -> dict[str, str]:
-    """Map relative POSIX path -> Git index blob OID for clean tracked regular files."""
-    ps_roots = _pathspec_roots(globs, files)
-    if ps_roots == []:
+def _translate_glob_segment(seg: str) -> str:
+    """Translate a single non-``**`` glob segment to a regex fragment never matching ``/``."""
+    out: list[str] = []
+    i = 0
+    n = len(seg)
+    while i < n:
+        ch = seg[i]
+        if ch == "*":
+            out.append("[^/]*")
+            i += 1
+        elif ch == "?":
+            out.append("[^/]")
+            i += 1
+        elif ch == "[":
+            j = i + 1
+            if j < n and seg[j] in ("!", "^"):
+                j += 1
+            if j < n and seg[j] == "]":
+                j += 1
+            while j < n and seg[j] != "]":
+                j += 1
+            if j >= n:
+                out.append(re.escape("["))
+                i += 1
+            else:
+                inner = seg[i + 1 : j].replace("\\", "\\\\")
+                if inner.startswith("!"):
+                    inner = "^" + inner[1:]
+                out.append(f"(?!/)([{inner}])")
+                i = j + 1
+        else:
+            out.append(re.escape(ch))
+            i += 1
+    return "".join(out)
+
+
+def _compile_glob(pattern: str) -> re.Pattern[str]:
+    """Compile a relative POSIX glob pattern (supporting ``**``) into a full-path regex."""
+    raw_parts = _normalize_rel_spec(pattern)
+    parts: list[str] = []
+    for seg in raw_parts:
+        if seg == "**" and parts and parts[-1] == "**":
+            continue
+        parts.append(seg)
+    if not parts:
+        return re.compile(r"^$")
+    pieces: list[str] = ["^"]
+    for idx, seg in enumerate(parts):
+        is_last = idx == len(parts) - 1
+        if seg == "**":
+            pieces.append(".+" if is_last else "(?:[^/]+/)*")
+        else:
+            pieces.append(_translate_glob_segment(seg))
+            if not is_last:
+                pieces.append("/")
+    pieces.append("$")
+    return re.compile("".join(pieces))
+
+
+def _git_discover_glob_paths(root: Path, globs: list[str]) -> dict[str, Path] | None:
+    """Discover candidate paths via ``git ls-files --cached --others --exclude-standard``.
+
+    Used ONLY for path discovery when ``root`` itself is a Git checkout/worktree
+    root (never trusting Git index blob OIDs over working-tree disk bytes).
+    Deleted working-tree files that remain in the Git index are skipped cleanly
+    when absent from disk. Returns ``None`` if ``root`` is not a Git root or
+    ``git ls-files`` fails, allowing callers to fall back to ``_glob``.
+    """
+    if not globs:
         return {}
+    ps_roots = _pathspec_roots(globs, ())
+    if not (root / ".git").exists():
+        return None
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     env["GIT_OPTIONAL_LOCKS"] = "0"
-    tail = ("--", *ps_roots) if ps_roots is not None else ()
+    tail = ("--", *ps_roots) if ps_roots else ()
     try:
         ls = subprocess.run(
-            ["git", "-C", str(root), "ls-files", "-s", "-z", *tail],
+            ["git", "-C", str(root), "ls-files", "-z", "--cached", "--others",
+             "--exclude-standard", *tail],
             env=env,
             capture_output=True,
             timeout=30,
         )
-        if ls.returncode != 0 or not ls.stdout:
-            return {}
-        df = subprocess.run(
-            ["git", "-c", "core.fsmonitor=false", "-C", str(root),
-             "diff", "--relative", "--no-renames", "--name-only", "-z", *tail],
-            env=env,
-            capture_output=True,
-            timeout=30,
-        )
-        if df.returncode != 0:
-            return {}
+        if ls.returncode != 0:
+            return None
     except (OSError, subprocess.SubprocessError):
-        return {}
+        return None
 
-    dirty: set[str] = set()
-    for raw_name in df.stdout.split(b"\0"):
-        if raw_name:
-            try:
-                dirty.add(raw_name.decode("utf-8"))
-            except UnicodeDecodeError:
-                return {}
-
-    blobs: dict[str, str] = {}
-    unmerged: set[str] = set()
+    matchers = [_compile_glob(pat) for pat in globs]
+    paths: dict[str, Path] = {}
     for entry in ls.stdout.split(b"\0"):
         if not entry:
             continue
-        meta_bytes, sep, path_bytes = entry.partition(b"\t")
-        if not sep:
-            continue
         try:
-            meta = meta_bytes.decode("ascii").split()
-            rel = path_bytes.decode("utf-8")
+            rel = entry.decode("utf-8")
         except UnicodeDecodeError:
+            return None
+        if not any(m.match(rel) for m in matchers):
             continue
-        if len(meta) != 3:
+        candidate = root / rel
+        try:
+            if candidate.is_file():
+                paths[rel] = candidate
+        except OSError:
             continue
-        mode, oid, stage = meta
-        if stage != "0":
-            unmerged.add(rel)
-            blobs.pop(rel, None)
-            continue
-        if rel in dirty or rel in unmerged:
-            continue
-        if mode in ("100644", "100755"):
-            blobs[rel] = oid
-    return blobs
+    return paths
 
 
 def _stream_sha256(path: Path) -> str | None:
     try:
-        if path.is_symlink() or not path.is_file():
-            # Follow non-directory regular files; reject missing/directory paths.
-            if not path.is_file():
-                return None
+        if not path.is_file():
+            return None
         with path.open("rb") as fh:
             return hashlib.file_digest(fh, "sha256").hexdigest()
     except (OSError, ValueError):
         return None
 
 
-def _content_row(root: Path, path: Path, clean_blobs: dict[str, str]) -> list:
-    rel = _rel(root, path)
-    oid = clean_blobs.get(rel)
-    if oid is not None:
-        try:
-            if not path.is_symlink() and path.is_file():
-                return [rel, "git:" + oid]
-        except OSError:
-            return [rel, None]
+def _content_row(rel: str, path: Path) -> list:
     digest = _stream_sha256(path)
     if digest is None:
         return [rel, None]
     return [rel, "sha256:" + digest]
 
 
-def _content_rows(root: Path, globs: Iterable[str], files: Iterable[str]) -> list:
+def _content_rows(
+    root: Path,
+    globs: Iterable[str],
+    files: Iterable[str],
+    *,
+    git_discover: bool = False,
+) -> list:
     globs_list = list(globs)
     files_list = list(files)
-    paths: dict[str, Path] = {}
-    for pattern in globs_list:
-        for p in _glob(root, pattern):
-            paths[_rel(root, p)] = p
+    # Validate all globs and explicit file specs upfront (rejecting '..' and '/').
+    _pathspec_roots(globs_list, files_list)
+    discovered = _git_discover_glob_paths(root, globs_list) if git_discover else None
+    if discovered is not None:
+        paths: dict[str, Path] = dict(discovered)
+    else:
+        paths = {}
+        for pattern in globs_list:
+            for p in _glob(root, pattern):
+                paths[_rel(root, p)] = p
     for rel in files_list:
-        paths.setdefault(Path(rel).as_posix(), root / rel)
+        norm_rel = "/".join(_normalize_rel_spec(rel))
+        paths.setdefault(norm_rel, root / norm_rel)
     if not paths:
         return []
-    clean_blobs = _git_clean_blobs(root, globs_list, files_list)
-    return [_content_row(root, paths[k], clean_blobs) for k in sorted(paths)]
+    return [_content_row(k, paths[k]) for k in sorted(paths)]
 
 
 def store_digest(path: Path, project: Callable[[Any], Any] | None = None) -> str:
@@ -309,10 +378,11 @@ def content_fingerprint(spec: dict, root: str | os.PathLike | None = None) -> st
     """Content-addressed input fingerprint of ``spec`` under ``root``.
 
     Identical to ``fingerprint(spec, root)`` on JSON ``stores``, while hashing
-    ``globs`` and ``files`` by content (``git ls-files -s`` blob OIDs for clean
-    tracked regular files and streaming SHA-256 for modified or untracked files)
-    so mtime-only operations (``os.utime``, ``git checkout``, ``cp --reflink``)
-    preserve the digest and any 1-byte edit or missing explicit file moves it.
+    ``globs`` and ``files`` directly from working-tree disk bytes via streaming
+    SHA-256 (``sha256:<hex>``) so mtime-only operations (``os.utime``,
+    ``git checkout``, ``cp --reflink``) and Git tracking-state changes preserve
+    the digest while any 1-byte working-tree edit or missing explicit file
+    moves it.
     """
     base = Path(root if root is not None else spec.get("root", PROJECT_DIR)).resolve()
     h = hashlib.sha256()
@@ -328,7 +398,7 @@ def content_fingerprint(spec: dict, root: str | os.PathLike | None = None) -> st
             rel, project = entry, None
         else:
             rel, project = entry["path"], entry.get("project")
-        record(["store", Path(rel).as_posix(), store_digest(base / rel, project)])
+        record(["store", "/".join(_normalize_rel_spec(rel)), store_digest(base / rel, project)])
     return h.hexdigest()
 
 
@@ -383,13 +453,21 @@ def tree_fingerprint(root: str | os.PathLike = PROJECT_DIR) -> str:
 def content_tree_fingerprint(root: str | os.PathLike = PROJECT_DIR) -> str:
     """Content-addressed sha256 over the header-input tree under ``root``.
 
-    Covers the exact same path set as ``tree_fingerprint(root)``, replacing
-    ``[path, size, mtime_ns]`` with ``[path, "git:<oid>" | "sha256:<hex>" | null]``.
+    Covers the exact same path set as ``tree_fingerprint(root)``, using
+    ``git ls-files --cached --others --exclude-standard`` ONLY for path
+    discovery (never trusting cached index blob OIDs) and replacing
+    ``[path, size, mtime_ns]`` with ``[path, "sha256:<hex>" | null]`` read
+    directly from working-tree disk bytes.
     """
     base = Path(root).resolve()
     h = hashlib.sha256()
     h.update(canonical_json(["tree-fingerprint-content-v1"]).encode() + b"\n")
-    for row in _content_rows(base, TREE_GLOBS, (*TREE_FILES, *validation_build_inputs(base))):
+    for row in _content_rows(
+        base,
+        TREE_GLOBS,
+        (*TREE_FILES, *validation_build_inputs(base)),
+        git_discover=True,
+    ):
         h.update(canonical_json(row).encode() + b"\n")
     return h.hexdigest()
 
@@ -509,10 +587,53 @@ def _self_test() -> int:
         if c3 == c2 or c4 == c3:
             fails.append("(13) deleting or creating an explicit file did not move content_fingerprint")
 
+        # (14) _pathspec_roots preserves dot-prefixed dirs and rejects '..' traversal
+        if (
+            _pathspec_roots([".state/foo"], [".githooks/pre-commit", "./scripts/foo.py"])
+            != [".githooks", ".state", "scripts"]
+        ):
+            fails.append("(14a) _pathspec_roots mangled dot-prefixed or ./-prefixed paths")
+        for bad_pat in ("../foo", "./../foo", "a/../b", ".."):
+            try:
+                _pathspec_roots([bad_pat], [])
+                fails.append(f"(14b) _pathspec_roots failed to reject {bad_pat!r}")
+            except ValueError:
+                pass
+
+        # (15) --assume-unchanged and --skip-worktree edits & deletions move digests
+        subprocess.run(["git", "add", "."], cwd=groot, env=genv, check=True)
+        subprocess.run(["git", "commit", "-q", "-m", "sync"], cwd=groot, env=genv, check=True)
+        c_sync = content_fingerprint(cspec, groot)
+        ct_sync = content_tree_fingerprint(groot)
+        # Notice c_sync must equal c4 because committing does not change working-tree bytes!
+        if c_sync != c4:
+            fails.append("(15a) committing unchanged bytes shifted content_fingerprint")
+        for flag in ("--assume-unchanged", "--skip-worktree"):
+            subprocess.run(["git", "update-index", flag, "PhysProof/A/Tracked.lean"],
+                           cwd=groot, env=genv, check=True)
+            before_fc = content_fingerprint(cspec, groot)
+            before_fct = content_tree_fingerprint(groot)
+            tracked.write_text(f"theorem k : True := trivial -- {flag}\n")
+            os.utime(tracked, ns=(st_t.st_atime_ns, st_t.st_mtime_ns))
+            if (
+                content_fingerprint(cspec, groot) == before_fc
+                or content_tree_fingerprint(groot) == before_fct
+            ):
+                fails.append(f"(15b) {flag} masked working-tree edit")
+            no_flag = "--no-" + flag[2:]
+            subprocess.run(["git", "update-index", no_flag, "PhysProof/A/Tracked.lean"],
+                           cwd=groot, env=genv, check=True)
+        # Deleted tracked working-tree file handled cleanly without raising
+        pre_del_ct = content_tree_fingerprint(groot)
+        tracked.unlink()
+        post_del_ct = content_tree_fingerprint(groot)
+        if post_del_ct == pre_del_ct:
+            fails.append("(15c) deleting tracked working-tree file did not move content_tree_fingerprint")
+
     for f in fails:
         print("SELF-TEST FAIL " + f, file=sys.stderr)
     if not fails:
-        print("_input_fingerprint self-test PASS (13 checks)")
+        print("_input_fingerprint self-test PASS (15 checks)")
     return 1 if fails else 0
 
 

@@ -41,7 +41,7 @@ and the script prints which one ran.
 """
 from __future__ import annotations
 
-__version__ = "1.2.1"
+__version__ = "1.2.2"
 
 import argparse
 import bisect
@@ -528,8 +528,8 @@ def _file_content_sha256(path):
         return hashlib.file_digest(fh, "sha256").hexdigest()
 
 
-def compute_inputs_sha(files, ilean_of, extra_bytes):
-    """Cache key: ilean content SHA-256, lean content SHA-256, script version, regions JSON, DBs minus `generated`."""
+def compute_inputs_sha(files, ilean_of, extra_bytes, *, stale=(), missing=(), allow_stale=False):
+    """Cache key: ilean/lean content SHA-256, sorted stale/missing sets, allow_stale/degraded state, script version, regions JSON, DBs minus `generated`."""
     h = hashlib.sha256()
     h.update(("build-proof-atlas " + __version__ + " contract " + str(AF.VERSION) + "\n").encode())
     for rel in files:
@@ -540,6 +540,14 @@ def compute_inputs_sha(files, ilean_of, extra_bytes):
             except (OSError, ValueError):
                 h.update(b":missing")
         h.update(b"\n")
+    sorted_stale = sorted(set(stale))
+    sorted_missing = sorted(set(missing))
+    degraded = bool(sorted_stale or sorted_missing)
+    h.update((
+        "allow_stale=%d degraded=%d\nstale=%s\nmissing=%s\n"
+        % (1 if allow_stale else 0, 1 if degraded else 0,
+           ",".join(sorted_stale), ",".join(sorted_missing))
+    ).encode())
     gen_re = re.compile(rb'"generated(?:_at)?":\s*"[^"]*"')
     for key in sorted(INPUT_FILES):
         p = os.path.join(ROOT, INPUT_FILES[key])
@@ -664,7 +672,10 @@ def stage1_freshness(A):
         head = "?"
     A.report["stage1"]["gitHead"] = head
     extra = [head.encode(), ("prefix=%s stars=%s" % (",".join(args.modules_prefix or []), args.stars)).encode()]
-    sha = compute_inputs_sha(checked, ilean_of, extra)
+    sha = compute_inputs_sha(
+        checked, ilean_of, extra,
+        stale=stale, missing=missing, allow_stale=bool(args.allow_stale),
+    )
     A.inputs_sha = sha
     A.files = files
     A.ilean_of = ilean_of
