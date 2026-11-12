@@ -41,6 +41,12 @@ def strip_block_comments(src: str) -> str:
             depth = 1
             out.append('  ')
             i += 2
+            # Lean's lexer consumes the character after a top-level `/-`
+            # before it scans for nested comments (it has to look at it to
+            # tell `/--` and `/-!` apart), so `/-/--` opens ONE comment.
+            if i < n:
+                out.append('\n' if src[i] == '\n' else ' ')
+                i += 1
             continue
         if depth > 0:
             if i + 1 < n and src[i] == '/' and src[i + 1] == '-':
@@ -162,6 +168,11 @@ def strip_comments_and_strings(src: str) -> str:
             depth = 1
             out.append('  ')
             i += 2
+            # As in strip_block_comments: Lean consumes the character after a
+            # top-level `/-`, so `/-/--` opens one comment, not two.
+            if i < n:
+                out.append('\n' if src[i] == '\n' else ' ')
+                i += 1
             continue
         if c == '-' and nxt == '-':
             in_line = True

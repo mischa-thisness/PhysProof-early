@@ -1501,8 +1501,8 @@ theorem lattice_massGap_pos {G : Type*}
     ultraviolet stability), at which point the uniform floor becomes a real
     question again. **It is NOT to be counted as evidence for the mass gap**
     in any tally, dashboard, or paper. The statement is deliberately left
-    unchanged (a statement change is gated); its honest-count bucket remains
-    conditional-form (`⟨Δ₀, hΔ₀, hbound⟩` repackages the premise).
+    unchanged (a statement change is gated); its honest-count bucket is
+    conditional form (`⟨Δ₀, hΔ₀, hbound⟩` repackages the premise).
 
     **Historical intent (retained for the record).** The finite-lattice mass
     gap Delta(a) > 0 depends on the lattice spacing a. The millennium-prize

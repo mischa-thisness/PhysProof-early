@@ -105,13 +105,20 @@ def _unclosed_bracket_depth(text: str) -> int:
     return depth
 
 
+# A Lean character literal: a quote not glued to an identifier (so `h'` is
+# left alone), one character or one escape, and a closing quote.
+_CHAR_LITERAL_RE = re.compile(r"(?<![\w'])'(?:\\x[0-9A-Fa-f]{2}|\\u\{[0-9A-Fa-f]+\}|\\.|[^\\'\n])'")
+
 _STOP_DECL_RE = re.compile(
     r"^[ \t]*"
     + DECL_PREFIX
-    + r"(theorem|def|noncomputable|instance|lemma|class|structure|"
+    # Every keyword needs a word boundary: without it a header continuation
+    # line such as `classifyCharge x` or `default_value` reads as `class` /
+    # `def` and the theorem is dropped before its `:=` is found.
+    + r"(theorem\b|def\b|noncomputable\b|instance\b|lemma\b|class\b|structure\b|"
     r"axiom\b|abbrev\b|opaque\b|inductive\b|example\b|"
-    r"namespace|section|end\b|#check|#print|#eval|#guard|"
-    r"assert_no_sorry|assert_not_vacuous|open\s(?![^\n]*\bin\b)|/-!)"
+    r"namespace\b|section\b|end\b|#check|#print|#eval|#guard|"
+    r"assert_no_sorry\b|assert_not_vacuous\b|open\s(?![^\n]*\bin\b)|/-!)"
 )
 
 _HYP_IDENT_RE = re.compile(
@@ -133,6 +140,10 @@ def extract_theorems(filepath):
         return []
 
     clean_content = strip_comments_and_strings(content)
+    # Character literals such as `'['` are not strings, so the stripper keeps
+    # them; a bracket inside one would unbalance the depth count below and the
+    # header's `:=` would never be found. Mask them (same length).
+    clean_content = _CHAR_LITERAL_RE.sub(lambda m: " " * len(m.group(0)), clean_content)
     lines = content.split("\n")
     clean_lines = clean_content.split("\n")
     theorems = []
@@ -188,7 +199,10 @@ def extract_theorems(filepath):
         j = i + 1
         assign_idx = _find_top_level_assign(cline)
         while j < len(clean_lines) and j < i + 250 and assign_idx < 0:
-            if _STOP_DECL_RE.match(clean_lines[j]) or _STOP_DECL_RE.match(lines[j]):
+            # Comment-stripped line only. Testing the raw line too made a
+            # comment inside the header (`-- theorem + Jost points ...`) end
+            # the header, so the theorem was never scanned.
+            if _STOP_DECL_RE.match(clean_lines[j]):
                 break
             clean_decl_lines.append(clean_lines[j])
             raw_decl_lines.append(lines[j])
@@ -330,7 +344,10 @@ def extract_hypothesis_names(signature, thm_name):
                         tok = tok.strip()
                         if (
                             tok
-                            and not tok.startswith("_")
+                            # `_h` is a real hypothesis: the underscore only
+                            # silences the unused-variable linter. Only a bare
+                            # `_` cannot be referenced.
+                            and tok != "_"
                             and tok not in ("theorem", "protected", "def", "lemma", "noncomputable")
                             and _HYP_IDENT_RE.match(tok)
                         ):
@@ -705,6 +722,39 @@ theorem multiline_cond
 -- 2. Genuine proof (must NOT be flagged)
 theorem genuine_thm (a : Nat) (h' : a = 0) : a + 0 = 0 := by
   omega
+
+-- 3. Header holding a comment line that starts with a declaration keyword
+theorem header_comment_keyword
+    (a : Nat)
+    /- a block comment inside the header whose continuation lines start
+       theorem + Jost points (the CPTTheorem.lean shape)
+       structure + nontriviality (the Reconstruction.lean shape) -/
+    (h : a = a) :
+    ∃ x, x = x ∧ x = x :=
+  ⟨a, h, h⟩
+
+-- 4. Header continuation line that starts with an identifier whose prefix
+--    is a declaration keyword (`classify...`, `default...`)
+theorem header_keyword_prefix (a : Nat) (classifyThing : a = a) (h : a = a ∧
+    classifyThing = classifyThing) :
+    ∃ x, x = x ∧ x = x :=
+  ⟨a, classifyThing, classifyThing⟩
+
+-- 5. Underscore-prefixed hypothesis repackaged by the anonymous constructor
+theorem underscore_hyp (a : Nat) (_hgap : a = a) : ∃ x, x = x :=
+  ⟨a, _hgap⟩
+
+-- 6. A bracket inside a character literal in the header
+theorem char_literal_bracket (s : List Char) (h : ('[' :: s) = ('[' :: s)) (h' : s = s) :
+    ∃ x : List Char, x = x ∧ s = s :=
+  ⟨s, h', h'⟩
+
+/-/-- A doc comment whose opener has a stray slash-dash in front of it (the
+    VericodingTest.lean:1804 shape). Lean consumes the character after a
+    top-level opener, so this is ONE block comment and the theorem below is
+    compiled. -/
+theorem after_stray_opener (a : Nat) (h : a = a) : ∃ x, x = x :=
+  ⟨a, h⟩
 """
             )
         thms = extract_theorems(sample)
@@ -715,6 +765,12 @@ theorem genuine_thm (a : Nat) (h' : a = 0) : a + 0 = 0 := by
         assert by_name.get("genuine_thm", (None, None))[0] is None, (
             f"unexpected flag on genuine_thm: {by_name.get('genuine_thm')}"
         )
+        for nm in ("header_comment_keyword", "header_keyword_prefix", "underscore_hyp",
+                   "after_stray_opener", "char_literal_bracket"):
+            assert nm in by_name, f"{nm} was not extracted at all (header parser dropped it)"
+            assert by_name[nm][0] == "CONDITIONAL-FORM", (
+                f"expected CONDITIONAL-FORM for {nm}, got {by_name[nm]}"
+            )
 
     print("detect-conditional-form.py --self-test: OK")
     return 0
