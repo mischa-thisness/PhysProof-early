@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T01:18:13.097317+00:00",
+  "generated": "2026-11-12T05:42:50.615962+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
@@ -8,7 +8,7 @@
       "NON_DISCRIMINATING": 23,
       "UNFALSIFIABLE_BY_WIDTH": 2,
       "SELF_BANDED_TAUTOLOGY": 146,
-      "UNDEFINED_ZERO_WIDTH": 50,
+      "UNDEFINED_ZERO_WIDTH": 52,
       "NEGATED_CLAIM": 124,
       "HYPOTHESIS_POSITION": 39
     },
@@ -10413,7 +10413,7 @@
     {
       "name": "RefutedBound",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 189,
+      "line": 190,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "rivalBand",
@@ -10427,7 +10427,7 @@
     {
       "name": "BandClaim",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 921,
+      "line": 924,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "band",
@@ -10441,7 +10441,7 @@
     {
       "name": "refutation_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1323,
+      "line": 1329,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -10455,7 +10455,7 @@
     {
       "name": "band_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1328,
+      "line": 1334,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -23288,7 +23288,7 @@
     {
       "name": "RefutedBound",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 189,
+      "line": 190,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "rivalBand",
@@ -23302,7 +23302,7 @@
     {
       "name": "BandClaim",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 921,
+      "line": 924,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "band",
@@ -23316,7 +23316,7 @@
     {
       "name": "refutation_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1323,
+      "line": 1329,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -23330,7 +23330,7 @@
     {
       "name": "band_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1328,
+      "line": 1334,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -43579,6 +43579,89 @@
       "klass": "SELF_BANDED_TAUTOLOGY"
     },
     {
+      "name": "StacksLabelOverstatementExperiment",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "line": 508,
+      "site_kind": "theoreticalBound",
+      "measurement": "stacksFidelity_frontier_overstated_agreed",
+      "bound_raw": "Set.Icc 2 12",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "measurement_value": "5",
+      "measurement_uncertainty": "0",
+      "measurement_interval": [
+        "5",
+        "5"
+      ],
+      "bound": [
+        "2",
+        "12"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "10",
+      "measurement_width": "0",
+      "dist_to_lo": "3",
+      "dist_to_hi": "7",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": null,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": "both",
+      "klass": "UNDEFINED_ZERO_WIDTH",
+      "also_at": [
+        {
+          "name": "stacksFidelity_label_overstatement_consistent",
+          "line": 514,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "stacksFidelity_either_in_band",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "line": 521,
+      "site_kind": "consistentWith",
+      "measurement": "stacksFidelity_frontier_overstated_either",
+      "bound_raw": "Set.Icc 2 12",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "measurement_value": "6",
+      "measurement_uncertainty": "0",
+      "measurement_interval": [
+        "6",
+        "6"
+      ],
+      "bound": [
+        "2",
+        "12"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "10",
+      "measurement_width": "0",
+      "dist_to_lo": "4",
+      "dist_to_hi": "6",
+      "contained": true,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": null,
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": "both",
+      "klass": "UNDEFINED_ZERO_WIDTH"
+    },
+    {
       "name": "ToyExperiment",
       "file": "PhysProof/Validation/TestablePrediction.lean",
       "line": 193,
@@ -44623,12 +44706,12 @@
     }
   ],
   "stats": {
-    "files_scanned": 1201,
-    "measurements_indexed": 404,
-    "claims_total": 790,
-    "claims_parsed": 659,
+    "files_scanned": 1255,
+    "measurements_indexed": 412,
+    "claims_total": 792,
+    "claims_parsed": 661,
     "claims_unparsed": 131,
-    "coverage_pct": 83.42,
+    "coverage_pct": 83.46,
     "findings_count": 169,
     "suppressed_count": 6,
     "containment_violation_count": 0,

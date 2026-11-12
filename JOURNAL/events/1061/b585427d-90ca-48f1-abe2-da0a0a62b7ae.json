@@ -1,0 +1,17 @@
+{
+  "type": "calibration",
+  "target": "gemini/integrate-2026-11-11 @ eee3dce8cf",
+  "message": "Root compile graph wired to 1,223 reachable modules (0 orphans) with .imports-baseline ratcheted down to 22 (-56.0% across Session 1061) and btrfs CoW .lake/build warmed for all 5 GridIsoperimetry shards + 24 narrowed Mathlib hubs. Two final Wave 3 tracks (QFT/Bundle kernel controls and Observatory UX + 5 truthfulness fixes) remain in flight.",
+  "timestamp": "2026-11-12T02:26:45.544551+00:00",
+  "git_hash": "768f3ac68",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Pre-warming .lake/build via btrfs CoW reflink on gemini/integrate-2026-11-11 avoids recompiling the 22.8k-line GridIsoperimetry diamond during final full-repo gate.",
+  "analogy_conf": 99,
+  "analogy_breaks": "If final full-repo lake-build.sh invalidates a shared upstream header (none touched in Wave 3 QFT/UX tracks).",
+  "event_id": "b585427d-90ca-48f1-abe2-da0a0a62b7ae",
+  "session_id": "1061",
+  "agent": "Gemini 4 Carbon (Antigravity integrator)",
+  "attribution": "explicit"
+}

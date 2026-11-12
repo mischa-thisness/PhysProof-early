@@ -1,10 +1,26 @@
 {
  "query_scope": "declaring-module-v2-all-constants",
- "generated": "2026-11-07T07:08:43.933174+00:00",
- "lean_max_mtime": 1794034060.0643008,
- "scanned": 69216,
- "pure": 68571,
- "impure_count": 645,
+ "generated": "2026-11-12T05:41:36.579925+00:00",
+ "lean_max_mtime": 1794461885.9851794,
+ "table_check": {
+  "method": "kernel-reverse-walk-v4",
+  "nodes": 74880,
+  "seeds": 130,
+  "compared": 71167,
+  "foreign_axioms": [],
+  "upstream_sorry": [],
+  "upstream_imports_outside": [],
+  "unprintable_names": 0,
+  "unattributed_constants": 0,
+  "modules_without_axiom_table": 0,
+  "duplicate_axiom_tables": 0,
+  "foreign_table_entries": 0,
+  "redeclared_impure": [],
+  "mismatches": []
+ },
+ "scanned": 71167,
+ "pure": 70526,
+ "impure_count": 641,
  "coverage": {
   "query_scope": "declaring-module-v2-all-constants",
   "modules": [
@@ -274,6 +290,7 @@
    "PhysProof.Axioms.MathLibDebt",
    "PhysProof.Bridge.QuantumInfoBridge",
    "PhysProof.CategoryTheory.CechSetCohomology",
+   "PhysProof.CategoryTheory.StacksCoreSpectralSequence",
    "PhysProof.Combinatorics.MoserSpindle",
    "PhysProof.Combinatorics.PlaneColoring.Assembly",
    "PhysProof.Combinatorics.PlaneColoring.Basic",
@@ -870,6 +887,42 @@
    "PhysProof.Physics.QFT.FreeField.SegalFieldUnitaryGroup",
    "PhysProof.Physics.QFT.FreeField.SegalSmearingStrongContinuity",
    "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization",
+   "PhysProof.Physics.QFT.FreeField.TubeDensity.Defs",
+   "PhysProof.Physics.QFT.FreeField.TubeDensity.Density",
+   "PhysProof.Physics.QFT.FreeField.TubeDensity.ExpMoments",
+   "PhysProof.Physics.QFT.FreeField.TubeDensity.GaussianDecay",
+   "PhysProof.Physics.QFT.FreeField.TubeDensity.Lerch",
+   "PhysProof.Physics.QFT.FreeField.TubeDensity.Pieces",
+   "PhysProof.Physics.QFT.FreeField.TubeDensity.Reduction",
+   "PhysProof.Physics.QFT.FreeField.TubeDensity.Refutation",
+   "PhysProof.Physics.QFT.FreeField.TubeDensity.Transmutation",
+   "PhysProof.Physics.QFT.HKClustering.CollarRate",
+   "PhysProof.Physics.QFT.HKClustering.Commutation",
+   "PhysProof.Physics.QFT.HKClustering.FrameToy",
+   "PhysProof.Physics.QFT.HKClustering.Frames",
+   "PhysProof.Physics.QFT.HKClustering.Fredenhagen",
+   "PhysProof.Physics.QFT.HKClustering.FredenhagenBounded",
+   "PhysProof.Physics.QFT.HKClustering.FredenhagenControls",
+   "PhysProof.Physics.QFT.HKClustering.FredenhagenCore",
+   "PhysProof.Physics.QFT.HKClustering.FredenhagenFinal",
+   "PhysProof.Physics.QFT.HKClustering.FredenhagenFreeNet",
+   "PhysProof.Physics.QFT.HKClustering.FredenhagenNet",
+   "PhysProof.Physics.QFT.HKClustering.FredenhagenOperator",
+   "PhysProof.Physics.QFT.HKClustering.FredenhagenSharp",
+   "PhysProof.Physics.QFT.HKClustering.FreeRealizedNotHasMassGap",
+   "PhysProof.Physics.QFT.HKClustering.RealizedTransfer",
+   "PhysProof.Physics.QFT.HKClustering.Relations",
+   "PhysProof.Physics.QFT.HKClustering.Separation",
+   "PhysProof.Physics.QFT.HKClustering.WhiteNoise",
+   "PhysProof.Physics.QFT.HKClustering.WightmanBoundedCyclic",
+   "PhysProof.Physics.QFT.HKClustering.WightmanConverse",
+   "PhysProof.Physics.QFT.HKClustering.WightmanFredenhagen",
+   "PhysProof.Physics.QFT.HKClustering.WightmanFreeRealization",
+   "PhysProof.Physics.QFT.HKClustering.WightmanNondegeneracy",
+   "PhysProof.Physics.QFT.HKClustering.WightmanRealization",
+   "PhysProof.Physics.QFT.HKClustering.ZeroMomentumGeometry",
+   "PhysProof.Physics.QFT.HKClustering.ZeroMomentumTheory",
+   "PhysProof.Physics.QFT.HKClustering.ZeroMomentumVacuum",
    "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
    "PhysProof.Physics.QFT.TwoDimensional.YangMills2D",
    "PhysProof.Physics.Quantum.AharonovBohmInterference",
@@ -1065,12 +1118,16 @@
    "PhysProof.Targets.YangMillsMassGap",
    "PhysProof.Topology.PresentationVanKampen",
    "PhysProof.Topology.SphereCover",
+   "PhysProof.Topology.StacksCoreCover",
    "PhysProof.Topology.TwoChartSimplyConnected",
+   "PhysProof.Util.AssertNativeCount",
    "PhysProof.Util.AssertNotAxiom",
    "PhysProof.Util.AssertNotVacuous",
    "PhysProof.Util.AssertPureKernel",
    "PhysProof.Util.AxiomCarriers",
    "PhysProof.Util.AxiomCooccurrence",
+   "PhysProof.Util.HeadlineScope",
+   "PhysProof.Util.PhysTagAttribute",
    "PhysProof.Validation.AwarenessTest",
    "PhysProof.Validation.COVibrationTest",
    "PhysProof.Validation.CognitiveArchitectureTest",
@@ -1109,6 +1166,7 @@
    "PhysProof.Validation.ExpositionChannelTest",
    "PhysProof.Validation.Falsifiability",
    "PhysProof.Validation.FundamentalConstantsTest",
+   "PhysProof.Validation.HeadlineScopeLedger",
    "PhysProof.Validation.HeisenbergMetrologyTest",
    "PhysProof.Validation.InformationEngineTest",
    "PhysProof.Validation.InformationTheoryBenchmarksTest",
@@ -1201,6 +1259,7 @@
    "PhysProof.Validation.QuantumSpeedLimitTest",
    "PhysProof.Validation.SATHardnessTest",
    "PhysProof.Validation.SolarComputeTest",
+   "PhysProof.Validation.StacksLabelFidelityTest",
    "PhysProof.Validation.TestablePrediction",
    "PhysProof.Validation.TheoPhysEvalClaude.HiddenZero",
    "PhysProof.Validation.TheoPhysEvalClaude.PiSeries",
@@ -1222,7 +1281,7 @@
    "PhysProof.Wheeler.Simulation",
    "PhysProof.Wheeler.Thermodynamics"
   ],
-  "declarations": 69216,
+  "declarations": 71167,
   "complete": true
  },
  "impure": {
@@ -1701,7 +1760,6 @@
   "PhysProof.Interpretability.gapDetectorBitmap_meets_gapOracle": {
    "module": "PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF",
    "axioms": [
-    "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_fullTape_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_scanState_verified._native.native_decide.ax_1_1",
@@ -1724,7 +1782,6 @@
   "PhysProof.Interpretability.it_from_bit_bitmap_on_finset": {
    "module": "PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF",
    "axioms": [
-    "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_fullTape_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_scanState_verified._native.native_decide.ax_1_1",
@@ -1747,7 +1804,6 @@
   "PhysProof.Interpretability.it_from_bit_via_meets_bitmap": {
    "module": "PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF",
    "axioms": [
-    "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_fullTape_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_scanState_verified._native.native_decide.ax_1_1",
@@ -4058,6 +4114,12 @@
     "PhysProof.WickTwoPointCompatible.placeholder"
    ]
   },
+  "PhysProof.WightmanTie.freeWightman_eq": {
+   "module": "PhysProof.Physics.QFT.HKClustering.WightmanFreeRealization",
+   "axioms": [
+    "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+   ]
+  },
   "PhysProof.Wightman_massGap_implies_OS_massGap": {
    "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
    "axioms": [
@@ -4111,7 +4173,6 @@
   "PhysProof.bitmap_any_nonzero_tail_eq": {
    "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructure",
    "axioms": [
-    "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_fullTape_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_scanState_verified._native.native_decide.ax_1_1",
@@ -4146,7 +4207,6 @@
   "PhysProof.bitmap_nonzero_any_tail": {
    "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructure",
    "axioms": [
-    "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_fullTape_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_scanState_verified._native.native_decide.ax_1_1",
@@ -4369,7 +4429,6 @@
   "PhysProof.gapDetectorBitmap_correct": {
    "module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
    "axioms": [
-    "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_fullTape_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_scanState_verified._native.native_decide.ax_1_1",
@@ -4790,36 +4849,6 @@
     "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder"
    ]
   },
-  "PhysProof.phase6_on_scanResult_verified": {
-   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks",
-   "axioms": [
-    "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1"
-   ]
-  },
-  "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1": {
-   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks",
-   "axioms": [
-    "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1"
-   ]
-  },
-  "PhysProof.phase6_output_on_scanResult": {
-   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks",
-   "axioms": [
-    "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1"
-   ]
-  },
-  "PhysProof.phase6_output_verified": {
-   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative",
-   "axioms": [
-    "PhysProof.phase6_output_verified._native.native_decide.ax_1_1"
-   ]
-  },
-  "PhysProof.phase6_output_verified._native.native_decide.ax_1_1": {
-   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative",
-   "axioms": [
-    "PhysProof.phase6_output_verified._native.native_decide.ax_1_1"
-   ]
-  },
   "PhysProof.phases14_c8c9_expected_verified": {
    "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks",
    "axioms": [
@@ -5000,7 +5029,6 @@
   "PhysProof.scan_loop_full_invariance": {
    "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructure",
    "axioms": [
-    "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_fullTape_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_scanState_verified._native.native_decide.ax_1_1",
@@ -5037,7 +5065,6 @@
   "PhysProof.unary_bitmap_agree": {
    "module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
    "axioms": [
-    "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_fullTape_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_scanState_verified._native.native_decide.ax_1_1",
@@ -5247,7 +5274,6 @@
   "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructure.0.PhysProof.bitmap_nonzero_tail_eq_canonical": {
    "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructure",
    "axioms": [
-    "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_fullTape_verified._native.native_decide.ax_1_1",
     "PhysProof.phases14_scanState_verified._native.native_decide.ax_1_1",
@@ -6511,20 +6537,6 @@
    "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructure.0.PhysProof.bitmap_nonzero_tail_eq_canonical",
    "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative.0.PhysProof.bitmap_run_at_position"
   ],
-  "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1": [
-   "PhysProof.Interpretability.gapDetectorBitmap_meets_gapOracle",
-   "PhysProof.Interpretability.it_from_bit_bitmap_on_finset",
-   "PhysProof.Interpretability.it_from_bit_via_meets_bitmap",
-   "PhysProof.bitmap_any_nonzero_tail_eq",
-   "PhysProof.bitmap_nonzero_any_tail",
-   "PhysProof.gapDetectorBitmap_correct",
-   "PhysProof.phase6_on_scanResult_verified",
-   "PhysProof.phase6_on_scanResult_verified._native.native_decide.ax_1_1",
-   "PhysProof.phase6_output_on_scanResult",
-   "PhysProof.scan_loop_full_invariance",
-   "PhysProof.unary_bitmap_agree",
-   "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructure.0.PhysProof.bitmap_nonzero_tail_eq_canonical"
-  ],
   "PhysProof.phases14_c8c9_expected_verified._native.native_decide.ax_1_1": [
    "PhysProof.Interpretability.gapDetectorBitmap_meets_gapOracle",
    "PhysProof.Interpretability.it_from_bit_bitmap_on_finset",
@@ -6539,6 +6551,20 @@
    "PhysProof.unary_bitmap_agree",
    "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructure.0.PhysProof.bitmap_nonzero_tail_eq_canonical"
   ],
+  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": [
+   "PhysProof.OS_reconstruction_unconditional",
+   "PhysProof.WightmanTie.freeWightman_eq",
+   "PhysProof.freeScalarField",
+   "PhysProof.freeScalarField._proof_11",
+   "PhysProof.freeScalarField_isWightman",
+   "PhysProof.freeScalarField_isWightman.match_1_1",
+   "PhysProof.freeScalarField_massGap",
+   "PhysProof.freeScalarField_massGap_unconditional",
+   "PhysProof.freeScalarField_twoPoint",
+   "PhysProof.free_scalar_has_mass_gap",
+   "PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional",
+   "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
+  ],
   "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_zero_tail._native.native_decide.ax_1_1": [
    "PhysProof.Interpretability.gapDetectorBitmap_meets_gapOracle",
    "PhysProof.Interpretability.it_from_bit_bitmap_on_finset",
@@ -6551,19 +6577,6 @@
    "PhysProof.unary_bitmap_agree",
    "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_zero_tail",
    "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_zero_tail._native.native_decide.ax_1_1"
-  ],
-  "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom": [
-   "PhysProof.OS_reconstruction_unconditional",
-   "PhysProof.freeScalarField",
-   "PhysProof.freeScalarField._proof_11",
-   "PhysProof.freeScalarField_isWightman",
-   "PhysProof.freeScalarField_isWightman.match_1_1",
-   "PhysProof.freeScalarField_massGap",
-   "PhysProof.freeScalarField_massGap_unconditional",
-   "PhysProof.freeScalarField_twoPoint",
-   "PhysProof.free_scalar_has_mass_gap",
-   "PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional",
-   "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom"
   ],
   "PhysProof.Metatheory.IsDefEq": [
    "PhysProof.Metatheory.HasType",
@@ -6958,10 +6971,6 @@
   "PhysProof.WickTwoPointCompatible.placeholder": [
    "PhysProof.WickRotation.twoPointCompatible._default",
    "PhysProof.WickTwoPointCompatible.placeholder"
-  ],
-  "PhysProof.phase6_output_verified._native.native_decide.ax_1_1": [
-   "PhysProof.phase6_output_verified",
-   "PhysProof.phase6_output_verified._native.native_decide.ax_1_1"
   ],
   "PhysProof.phases14_fuel_verified._native.native_decide.ax_1_1": [
    "PhysProof.phases14_fuel_verified",
@@ -8081,6 +8090,10 @@
    "pure": 99,
    "impure": 0
   },
+  "PhysProof.CategoryTheory.StacksCoreSpectralSequence": {
+   "pure": 259,
+   "impure": 0
+  },
   "PhysProof.Combinatorics.MoserSpindle": {
    "pure": 47,
    "impure": 0
@@ -8746,12 +8759,12 @@
    "impure": 8
   },
   "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative": {
-   "pure": 95,
-   "impure": 17
+   "pure": 97,
+   "impure": 15
   },
   "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks": {
-   "pure": 76,
-   "impure": 49
+   "pure": 79,
+   "impure": 46
   },
   "PhysProof.Foundations.ItFromBit.GapDetector": {
    "pure": 34,
@@ -9446,7 +9459,7 @@
    "impure": 0
   },
   "PhysProof.Linter": {
-   "pure": 24,
+   "pure": 32,
    "impure": 0
   },
   "PhysProof.Mathlib.HilbertTensorProduct": {
@@ -10445,6 +10458,150 @@
    "pure": 60,
    "impure": 0
   },
+  "PhysProof.Physics.QFT.FreeField.TubeDensity.Defs": {
+   "pure": 4,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.TubeDensity.Density": {
+   "pure": 8,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.TubeDensity.ExpMoments": {
+   "pure": 1,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.TubeDensity.GaussianDecay": {
+   "pure": 3,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.TubeDensity.Lerch": {
+   "pure": 10,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.TubeDensity.Pieces": {
+   "pure": 6,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.TubeDensity.Reduction": {
+   "pure": 40,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.TubeDensity.Refutation": {
+   "pure": 5,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.FreeField.TubeDensity.Transmutation": {
+   "pure": 11,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.CollarRate": {
+   "pure": 138,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.Commutation": {
+   "pure": 22,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.FrameToy": {
+   "pure": 55,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.Frames": {
+   "pure": 16,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.Fredenhagen": {
+   "pure": 43,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.FredenhagenBounded": {
+   "pure": 22,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.FredenhagenControls": {
+   "pure": 41,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.FredenhagenCore": {
+   "pure": 54,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.FredenhagenFinal": {
+   "pure": 10,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.FredenhagenFreeNet": {
+   "pure": 10,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.FredenhagenNet": {
+   "pure": 67,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.FredenhagenOperator": {
+   "pure": 22,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.FredenhagenSharp": {
+   "pure": 7,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.FreeRealizedNotHasMassGap": {
+   "pure": 3,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.RealizedTransfer": {
+   "pure": 36,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.Relations": {
+   "pure": 60,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.Separation": {
+   "pure": 34,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.WhiteNoise": {
+   "pure": 136,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.WightmanBoundedCyclic": {
+   "pure": 16,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.WightmanConverse": {
+   "pure": 19,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.WightmanFredenhagen": {
+   "pure": 33,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.WightmanFreeRealization": {
+   "pure": 59,
+   "impure": 1
+  },
+  "PhysProof.Physics.QFT.HKClustering.WightmanNondegeneracy": {
+   "pure": 68,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.WightmanRealization": {
+   "pure": 70,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.ZeroMomentumGeometry": {
+   "pure": 47,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.ZeroMomentumTheory": {
+   "pure": 42,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.HKClustering.ZeroMomentumVacuum": {
+   "pure": 45,
+   "impure": 0
+  },
   "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser": {
    "pure": 8,
    "impure": 0
@@ -11221,8 +11378,16 @@
    "pure": 40,
    "impure": 0
   },
+  "PhysProof.Topology.StacksCoreCover": {
+   "pure": 8,
+   "impure": 0
+  },
   "PhysProof.Topology.TwoChartSimplyConnected": {
    "pure": 29,
+   "impure": 0
+  },
+  "PhysProof.Util.AssertNativeCount": {
+   "pure": 13,
    "impure": 0
   },
   "PhysProof.Util.AssertNotAxiom": {
@@ -11243,6 +11408,14 @@
   },
   "PhysProof.Util.AxiomCooccurrence": {
    "pure": 18,
+   "impure": 0
+  },
+  "PhysProof.Util.HeadlineScope": {
+   "pure": 114,
+   "impure": 0
+  },
+  "PhysProof.Util.PhysTagAttribute": {
+   "pure": 240,
    "impure": 0
   },
   "PhysProof.Validation.AwarenessTest": {
@@ -11765,6 +11938,10 @@
    "pure": 59,
    "impure": 0
   },
+  "PhysProof.Validation.StacksLabelFidelityTest": {
+   "pure": 45,
+   "impure": 0
+  },
   "PhysProof.Validation.TestablePrediction": {
    "pure": 28,
    "impure": 0
@@ -11846,8 +12023,8 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1794034247.5585623,
+ "olean_max_mtime": 1794461923.4953225,
  "binding_storage": "pure-sibling-v1",
- "binding_sha256": "bb4de00e78ebbd6e4c671645ccce4ad830e7426aaf22ae006460a1a89203833c",
- "census_id": "28a436a15733c94bdfd3d87c25aaae328304484a91615d4b4cd306e82215e833"
+ "binding_sha256": "27559f82584be593541f83815ca5d53a26ba62e25f69742ab873374b70f5bf16",
+ "census_id": "bef06c9bad8de5ffdd5e7f893266abaed3238ce2f6a85f38fbf8a6b02d04f442"
 }

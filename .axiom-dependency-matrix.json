@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T07:08:19.829453+00:00",
+  "generated": "2026-11-12T05:44:17.140216+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -476,7 +476,7 @@
     {
       "name": "PhysProof.borchers_wightman_hk_net",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1174,
+      "line": 1187,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -484,7 +484,7 @@
     {
       "name": "PhysProof.borchers_wightman_hk_gap_transfer",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1247,
+      "line": 1267,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -4617,6 +4617,90 @@
       "nonkernel_axiom_closure": null
     },
     {
+      "name": "stacksFidelity_core_lines",
+      "display_name": "AxiomMath/Stacks \u2014 lines of Lean in the human-reviewed tier (StacksCore)",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "stacksFidelity_frontier_lines",
+      "display_name": "AxiomMath/Stacks \u2014 lines of Lean in the unreviewed tier (StacksFrontier)",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "stacksFidelity_sample_total",
+      "display_name": "Stacks label review \u2014 sampled tagged declarations, both tiers",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "stacksFidelity_frontier_sample",
+      "display_name": "Stacks label review \u2014 sampled declarations in the unreviewed tier",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "stacksFidelity_core_sample",
+      "display_name": "Stacks label review \u2014 sampled declarations in the human-reviewed tier",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "stacksFidelity_frontier_overstated_agreed",
+      "display_name": "Stacks unreviewed tier \u2014 labels both review passes judged to overstate their scope",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "measured",
+      "witnesses": [
+        "PhysProof.stacksFidelity_label_overstatement_consistent"
+      ],
+      "nonkernel_axiom_closure": []
+    },
+    {
+      "name": "stacksFidelity_frontier_overstated_either",
+      "display_name": "Stacks unreviewed tier \u2014 labels at least one review pass judged to overstate their scope",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "measured",
+      "witnesses": [
+        "PhysProof.stacksFidelity_either_in_band"
+      ],
+      "nonkernel_axiom_closure": []
+    },
+    {
+      "name": "stacksFidelity_core_overstated_either",
+      "display_name": "Stacks human-reviewed tier \u2014 labels at least one review pass judged to overstate their scope",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
       "name": "theophyseval_total_problems",
       "display_name": "TheoPhysEval: total graduate-level theoretical physics problems across 11 themes",
       "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
@@ -5176,7 +5260,7 @@
   },
   "stats": {
     "total_axioms": 96,
-    "total_experiments": 365,
+    "total_experiments": 373,
     "axioms_with_experiment_coverage": 0,
     "coverage_pct": 0.0,
     "axioms_with_any_usage": 37,
@@ -5203,9 +5287,9 @@
     },
     "coverage_basis": "measured Lean axiom closures of registered validation witnesses; checked receipt reuse permitted",
     "coverage_scope": "registered witnesses only; proof dependence is not experimental confirmation",
-    "experiments_with_witness": 265,
-    "experiments_without_witness": 100,
-    "registered_witnesses_measured": 397,
+    "experiments_with_witness": 267,
+    "experiments_without_witness": 106,
+    "registered_witnesses_measured": 399,
     "evidence_status": "current"
   },
   "witness_nonkernel_axiom_closures": {
@@ -5557,6 +5641,8 @@
     "PhysProof.sorkinKautenTest_consistent": [],
     "PhysProof.sorkinSinhaTest_consistent": [],
     "PhysProof.spec_failure_consistent": [],
+    "PhysProof.stacksFidelity_either_in_band": [],
+    "PhysProof.stacksFidelity_label_overstatement_consistent": [],
     "PhysProof.storzCHSHTest_consistent": [],
     "PhysProof.storz_falsifies_lhv": [],
     "PhysProof.strangeQuarkMassTest_consistent": [],
@@ -5608,8 +5694,8 @@
     "PhysProof.zooZBosonMassTest_consistent": []
   },
   "measured_build": [
-    1794034060.0643008,
-    1794034247.5585623
+    1794461885.9851794,
+    1794461923.4953225
   ],
-  "inputs_fingerprint": "52ed649b99fc6f4711101c5345a5edd5337ebce8239d7c35ae7369d53ef5bfa1"
+  "inputs_fingerprint": "8743d80da741f23314a4eada95b0479247a2c41682b14cdc6ac47fb9ef898292"
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T01:18:03.889090+00:00",
+  "generated": "2026-11-12T05:42:45.106573+00:00",
   "root": "PhysProof",
   "thresholds": {
     "sigma": 1000.0,
@@ -317,6 +317,18 @@
       "measurement_site": "PhysProof/Validation/SATHardnessTest.lean:448",
       "detail": "paired measurement `sat3_sat_fraction_n60_a55` has `doi := \"\"` (source = 'sat3_source')",
       "falsifying_outcome": "A reading of 0.0075 \u00b1 0.0075 outside the declared bound would fire the falsifier \u2014 but with no DOI there is no external record to re-check the datum against, so the refutation is unauditable."
+    },
+    {
+      "check": "uncited-measurement",
+      "severity": "medium",
+      "name": "StacksLabelOverstatementExperiment",
+      "decl": "TestablePrediction StacksLabelOverstatementExperiment",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "line": 507,
+      "measurement": "stacksFidelity_frontier_overstated_agreed",
+      "measurement_site": "PhysProof/Validation/StacksLabelFidelityTest.lean:376",
+      "detail": "paired measurement `stacksFidelity_frontier_overstated_agreed` has `doi := \"\"` (source = 'PhysProof two-pass agent review (2026-11-07 and 2026-11-12) of AxiomMath/Stacks at 5ed82d14 against the Stacks Project at a5811b23; META/claude-stacks-label-fidelity-2026-11-12/two-pass-summary.json')",
+      "falsifying_outcome": "A reading of 5 \u00b1 0 outside the declared bound would fire the falsifier \u2014 but with no DOI there is no external record to re-check the datum against, so the refutation is unauditable."
     },
     {
       "check": "uncited-measurement",
@@ -732,22 +744,22 @@
     }
   ],
   "stats": {
-    "files_scanned": 1201,
-    "measurements_found": 405,
-    "instances_found": 245,
-    "instances_resolved": 245,
-    "instances_numeric": 241,
-    "theorems_scanned": 25784,
+    "files_scanned": 1255,
+    "measurements_found": 413,
+    "instances_found": 246,
+    "instances_resolved": 246,
+    "instances_numeric": 242,
+    "theorems_scanned": 26683,
     "stub_props": 50,
-    "findings_count": 31,
+    "findings_count": 32,
     "informational_count": 30,
     "critical": 0,
     "high": 2,
-    "medium": 26,
+    "medium": 27,
     "low": 3,
     "by_check": {
       "numeric-unreachable-bound": 1,
-      "uncited-measurement": 15,
+      "uncited-measurement": 16,
       "exact-datum-unreachable-bound": 5,
       "bound-edge-tied-to-own-measurement": 7,
       "untested-test-file": 3,

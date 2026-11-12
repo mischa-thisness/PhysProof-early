@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T01:18:11.551032+00:00",
+  "generated": "2026-11-12T05:42:49.669785+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -730,7 +730,7 @@
     {
       "name": "PhysProof.clustering_squared_bound",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1646,
+      "line": 1666,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -750,7 +750,7 @@
           "binder": "hclust : ExponentialClustering m \u03b7",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:1530",
+          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:1550",
           "defined_kind": "def"
         }
       ],
@@ -759,7 +759,7 @@
     {
       "name": "PhysProof.massGap_implies_clustering_implies_recovery",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1707,
+      "line": 1727,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -779,7 +779,7 @@
           "binder": "hclust : ExponentialClustering m \u03b7",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:1530",
+          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:1550",
           "defined_kind": "def"
         }
       ],
@@ -871,296 +871,6 @@
         }
       ],
       "signature_preview": "(\u03bd : Fin 4) (p : TorusPlaq 4 4) (hp : BoundaryPlaq \u03bd p) (i : Fin 4) : Boundary \u03bd (plaqTuple p i).1 := by rcases hp with \u27e8hd, hx\u27e9 have hd1 : p.2.1.1 \u2260 \u03bd := fun h => hd (Or.inl h) have hd2 : p.2.1.2 \u2260 \u03bd := fun h => hd (Or."
-    },
-    {
-      "name": "PhysProof.FreeScalarFiniteTubeCovarianceReduction.causallyCompleteBoundedCovarianceEstimate_of_boundedCovarianceEstimate",
-      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
-      "line": 140,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-          "base": "BoundedCovarianceEstimate",
-          "bracket": "(",
-          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) : CausallyCompleteBoundedCovarianceEstimate m hm \u0394 C := by intro O V hO hV A B hlocal d hd hsep exact hbounded O V hO hV A B hlocal d hd fun x hx y hy => hsep x ("
-    },
-    {
-      "name": "PhysProof.FreeScalarFiniteTubeCovarianceReduction.pointwise_weighted_norm_lower_bound_of_bounded_estimate",
-      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
-      "line": 305,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-          "base": "BoundedCovarianceEstimate",
-          "bracket": "(",
-          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (n : \u2115) : \u2016vacuumCovariance m hm A D\u2016 - 2 * \u2016(A : Op m hm)\u2016 * \u2016((Dn"
-    },
-    {
-      "name": "PhysProof.FreeScalarFiniteTubeCovarianceReduction.pointwise_exp_norm_lower_bound_of_bounded_estimate",
-      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
-      "line": 333,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-          "base": "BoundedCovarianceEstimate",
-          "bracket": "(",
-          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (n : \u2115) : (\u2016vacuumCovariance m hm A D\u2016 - 2 * \u2016(A : Op m hm)\u2016 * \u2016((D"
-    },
-    {
-      "name": "PhysProof.FreeScalarFiniteTubeCovarianceReduction.half_covariance_exp_norm_lower_bound_of_bounded_estimate",
-      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
-      "line": 365,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-          "base": "BoundedCovarianceEstimate",
-          "bracket": "(",
-          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (\u0394 C : \u211d) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (n : \u2115) (htol : 2 * \u2016(A : Op m hm)\u2016 * \u2016((Dn n : Op m hm) - D) (vacu"
-    },
-    {
-      "name": "PhysProof.FreeScalarFiniteTubeCovarianceReduction.eventually_exp_norm_lower_bound_of_bounded_estimate",
-      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
-      "line": 387,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-          "base": "BoundedCovarianceEstimate",
-          "bracket": "(",
-          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(A : regionAlgebra m hm box) (D : Op m hm) (Dn : \u2200 n : \u2115, regionAlgebra m hm (tubeSequence n)) (hne : vacuumCovariance m hm A D \u2260 0) (herror : Tendsto (fun n => \u2016((Dn n : Op m hm) - D) (vacuum (OneParticleSpace m hm))\u2016) "
-    },
-    {
-      "name": "PhysProof.FreeScalarTubeApproximationError.bestError_lower_bound_of_bounded_estimate",
-      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
-      "line": 172,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-          "base": "BoundedCovarianceEstimate",
-          "bracket": "(",
-          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(A : regionAlgebra m hm box) (D : Op m hm) (hA : 0 < \u2016(A : Op m hm)\u2016) (K : \u211d) (hK : 0 \u2264 K) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (n : \u2115) : (\u2016vacuumCovariance m hm A D\u2016 - C * \u2016(A : Op m hm"
-    },
-    {
-      "name": "PhysProof.FreeScalarTubeApproximationError.eventually_bestError_pos_of_weighted_budget",
-      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
-      "line": 200,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-          "base": "BoundedCovarianceEstimate",
-          "bracket": "(",
-          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(A : regionAlgebra m hm box) (D : Op m hm) (hne : vacuumCovariance m hm A D \u2260 0) (K : \u2115 \u2192 \u211d) (hK : \u2200 n, 0 \u2264 K n) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (hbudget : Tendsto (fun n => K n * R"
-    },
-    {
-      "name": "PhysProof.FreeScalarUniformCovarianceTransfer.uniform_covariance_of_bounded",
-      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
-      "line": 164,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-          "base": "BoundedCovarianceEstimate",
-          "bracket": "(",
-          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(m : \u211d) (hm : 0 < m) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (O V : Set MinkowskiSpace) (A : regionAlgebra m hm O) (B : regionAlgebra m hm V) (hlocal : V \u2286 causalComplement O) (d : \u211d) (hd :"
-    },
-    {
-      "name": "PhysProof.FreeScalarUniformCovarianceTransfer.public_uniform_covariance_of_bounded",
-      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
-      "line": 195,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-          "base": "BoundedCovarianceEstimate",
-          "bracket": "(",
-          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(m : \u211d) (hm : 0 < m) (\u0394 C : \u211d) (hC : 0 \u2264 C) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) (O V : Set MinkowskiSpace) (A : (theory m hm).net.algebra O) (B : (theory m hm).net.algebra V) (hlocal : V \u2286 causalComplement O)"
-    },
-    {
-      "name": "PhysProof.FreeScalarUniformCovarianceTransfer.hasMassGap_of_bounded_estimate",
-      "file": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
-      "line": 214,
-      "kind": "theorem",
-      "tier": "unreachable_theorem",
-      "severity": "high",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 1,
-      "unsuppliable": [
-        "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-          "base": "BoundedCovarianceEstimate",
-          "bracket": "(",
-          "binder": "hbounded : BoundedCovarianceEstimate m hm \u0394 C",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(m : \u211d) (hm : 0 < m) (\u0394 C : \u211d) (h\u0394 : 0 < \u0394) (hC : 0 < C) (hbounded : BoundedCovarianceEstimate m hm \u0394 C) : (theory m hm).hasMassGap \u0394 := by refine \u27e8h\u0394, 16 * C, mul_pos (by norm_num) hC, ?_\u27e9 exact fun O V A B hlocal d hd "
     },
     {
       "name": "PhysProof.CoulombDirac.finiteLaguerre_equation",
@@ -1838,7 +1548,7 @@
           "bracket": "(",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 37,
+          "producer_count": 38,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:167",
           "defined_kind": "structure"
         },
@@ -1927,7 +1637,7 @@
           "bracket": "(",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 37,
+          "producer_count": 38,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:167",
           "defined_kind": "structure"
         },
@@ -1986,7 +1696,7 @@
           "bracket": "(",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 37,
+          "producer_count": 38,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:167",
           "defined_kind": "structure"
         },
@@ -2329,7 +2039,7 @@
           "bracket": "(",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -2357,65 +2067,6 @@
       "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianM"
     },
     {
-      "name": "PhysProof.LCQFT.relative_cauchy_evolution_unconditional",
-      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 667,
-      "kind": "theorem",
-      "tier": "premise_currently_unsuppliable",
-      "severity": "medium",
-      "proof_state": "closed",
-      "sorry_db_status": "done",
-      "premises_in_repo": 4,
-      "unsuppliable": [
-        "PhysProof.LCQFT.IsCauchyMorphism"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.LCQFT.LocCovQFTTheory",
-          "base": "LocCovQFTTheory",
-          "bracket": "(",
-          "binder": "A : LocCovQFTTheory",
-          "state": "supplied",
-          "producer_count": 2,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:394",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.LCQFT.GlobHypSpacetime",
-          "base": "GlobHypSpacetime",
-          "bracket": "(",
-          "binder": "M N : GlobHypSpacetime",
-          "state": "supplied",
-          "producer_count": 5,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:151",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.LCQFT.LocMorphism",
-          "base": "LocMorphism",
-          "bracket": "(",
-          "binder": "f : LocMorphism M N",
-          "state": "supplied",
-          "producer_count": 8,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:202",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.LCQFT.IsCauchyMorphism",
-          "base": "IsCauchyMorphism",
-          "bracket": "(",
-          "binder": "hf : IsCauchyMorphism M N f",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:383",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(A : LocCovQFTTheory) (M N : GlobHypSpacetime) (f : LocMorphism M N) (hf : IsCauchyMorphism M N f) : \u2200 (b : A.algebra N), \u2203 (a : A.algebra M), A.push f a = b := by"
-    },
-    {
       "name": "PhysProof.it_from_bit_bridge",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
       "line": 277,
@@ -2437,7 +2088,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 37,
+          "producer_count": 38,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:167",
           "defined_kind": "structure"
         },
@@ -2516,7 +2167,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 37,
+          "producer_count": 38,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:167",
           "defined_kind": "structure"
         },
@@ -2585,7 +2236,7 @@
           "bracket": "[",
           "binder": "CompactSimpleLieGroup G",
           "state": "supplied",
-          "producer_count": 21,
+          "producer_count": 23,
           "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:237",
           "defined_kind": "class"
         },
@@ -2595,7 +2246,7 @@
           "bracket": "(",
           "binder": "qft : WightmanTheory (yangMillsFieldContent G) H_space",
           "state": "supplied",
-          "producer_count": 3,
+          "producer_count": 7,
           "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:466",
           "defined_kind": "structure"
         },
@@ -2605,8 +2256,8 @@
           "bracket": "(",
           "binder": "hgap : qft.hasMassGap \u0394",
           "state": "supplied",
-          "producer_count": 52,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:811",
+          "producer_count": 58,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:818",
           "defined_kind": "def"
         },
         {
@@ -2655,7 +2306,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle PUnit.{1} P P",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -2715,7 +2366,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -3262,7 +2913,7 @@
           "bracket": "{",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 37,
+          "producer_count": 38,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:167",
           "defined_kind": "structure"
         },
@@ -3301,7 +2952,7 @@
           "bracket": "(",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 37,
+          "producer_count": 38,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:167",
           "defined_kind": "structure"
         },
@@ -3360,7 +3011,7 @@
           "bracket": "{",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 37,
+          "producer_count": 38,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:167",
           "defined_kind": "structure"
         },
@@ -3906,7 +3557,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle PUnit.{1} P P",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -3955,7 +3606,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4004,7 +3655,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4053,7 +3704,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4102,7 +3753,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4151,7 +3802,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4200,7 +3851,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4249,7 +3900,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4298,7 +3949,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4347,7 +3998,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4396,7 +4047,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4445,7 +4096,7 @@
           "bracket": "{",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4494,7 +4145,7 @@
           "bracket": "(",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 6,
+          "producer_count": 7,
           "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:262",
           "defined_kind": "structure"
         },
@@ -4543,7 +4194,7 @@
           "bracket": "(",
           "binder": "H_crystal : UnboundedOperator H_space",
           "state": "supplied",
-          "producer_count": 37,
+          "producer_count": 38,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:167",
           "defined_kind": "structure"
         },
@@ -4601,6 +4252,45 @@
       "signature_preview": "{H_space : Type*} [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (H_crystal : UnboundedOperator H_space) (hsa : H_crystal.IsSelfAdjoint) (E : SpectralMeasure H_crystal hsa) (\u0394 : \u211d) (hg"
     },
     {
+      "name": "PhysProof.LCQFT.traceCon_of_rel",
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean",
+      "line": 554,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.LCQFT.traceRel"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.LCQFT.CausalGlobHyp",
+          "base": "CausalGlobHyp",
+          "bracket": "(",
+          "binder": "M : CausalGlobHyp",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean:244",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.LCQFT.traceRel",
+          "base": "traceRel",
+          "bracket": "(",
+          "binder": "h : traceRel M u v",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean:544",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(M : CausalGlobHyp) {u v : FreeMonoid M.carrier} (h : traceRel M u v) : traceCon M u v := Con.conGen_le.1 le_rfl u v h"
+    },
+    {
       "name": "PhysProof.WightmanTheory.isNonGaussian_implies_field_nonzero",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
       "line": 1276,
@@ -4622,7 +4312,7 @@
           "bracket": "(",
           "binder": "qft : WightmanTheory FI H",
           "state": "supplied",
-          "producer_count": 3,
+          "producer_count": 7,
           "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:466",
           "defined_kind": "structure"
         },
@@ -4700,7 +4390,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 37,
+          "producer_count": 38,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:167",
           "defined_kind": "structure"
         },
@@ -4720,7 +4410,7 @@
           "bracket": "(",
           "binder": "E : SpectralMeasureB T hsa",
           "state": "supplied",
-          "producer_count": 5,
+          "producer_count": 6,
           "defined_at": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean:127",
           "defined_kind": "structure"
         },
@@ -4779,7 +4469,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 37,
+          "producer_count": 38,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:167",
           "defined_kind": "structure"
         },
@@ -4848,7 +4538,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 37,
+          "producer_count": 38,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:167",
           "defined_kind": "structure"
         },
@@ -4868,7 +4558,7 @@
           "bracket": "(",
           "binder": "E : SpectralMeasureB T hsa",
           "state": "supplied",
-          "producer_count": 5,
+          "producer_count": 6,
           "defined_at": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean:127",
           "defined_kind": "structure"
         },
@@ -4917,7 +4607,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 37,
+          "producer_count": 38,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:167",
           "defined_kind": "structure"
         },
@@ -4976,7 +4666,7 @@
           "bracket": "[",
           "binder": "CompactSimpleLieGroup G",
           "state": "supplied",
-          "producer_count": 21,
+          "producer_count": 23,
           "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:237",
           "defined_kind": "class"
         },
@@ -4986,7 +4676,7 @@
           "bracket": "(",
           "binder": "qft : WightmanTheory (yangMillsFieldContent G) H_space",
           "state": "supplied",
-          "producer_count": 3,
+          "producer_count": 7,
           "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:466",
           "defined_kind": "structure"
         },
@@ -4996,8 +4686,8 @@
           "bracket": "(",
           "binder": "hgap : qft.hasMassGap \u0394",
           "state": "supplied",
-          "producer_count": 52,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:811",
+          "producer_count": 58,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:818",
           "defined_kind": "def"
         },
         {
@@ -5763,16 +5453,6 @@
       "is_opaque_prop": false
     },
     {
-      "symbol": "PhysProof.FreeScalarUniformCovarianceTransfer.BoundedCovarianceEstimate",
-      "base": "BoundedCovarianceEstimate",
-      "state": "unsuppliable",
-      "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean:152",
-      "consumer_count": 10,
-      "producer_count": 0,
-      "is_opaque_prop": false
-    },
-    {
       "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
       "base": "HorizontalLiftOdeExistenceProperty",
       "state": "unsuppliable",
@@ -5877,7 +5557,7 @@
       "base": "ExponentialClustering",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:1530",
+      "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:1550",
       "consumer_count": 2,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -6093,11 +5773,11 @@
       "is_opaque_prop": false
     },
     {
-      "symbol": "PhysProof.LCQFT.IsCauchyMorphism",
-      "base": "IsCauchyMorphism",
+      "symbol": "PhysProof.LCQFT.traceRel",
+      "base": "traceRel",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:383",
+      "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean:544",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -6204,33 +5884,33 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 335,
-    "total_occurrences": 18989,
+    "distinct_symbols": 338,
+    "total_occurrences": 19180,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
         "Finset",
-        3315
+        3336
       ],
       [
         "Fin",
-        1582
+        1605
       ],
       [
         "List",
-        1074
+        1093
       ],
       [
         "Set",
-        985
+        1050
       ],
       [
         "Measurable",
-        582
+        587
       ],
       [
         "Matrix",
-        558
+        559
       ],
       [
         "MState",
@@ -6238,51 +5918,51 @@
       ],
       [
         "Fintype",
-        486
+        489
       ],
       [
         "h",
-        432
+        437
       ],
       [
         "MeasurableSet",
-        429
+        432
       ],
       [
         "NormedAddCommGroup",
-        378
-      ],
-      [
-        "EuclideanSpace",
-        357
+        387
       ],
       [
         "Nat",
-        346
+        364
+      ],
+      [
+        "EuclideanSpace",
+        360
       ],
       [
         "InnerProductSpace",
-        340
+        348
       ],
       [
         "Measure",
-        328
+        335
+      ],
+      [
+        "\u03b9",
+        320
       ],
       [
         "DecidableEq",
         310
       ],
       [
-        "\u03b9",
-        299
+        "CompleteSpace",
+        267
       ],
       [
         "TopologicalSpace",
-        259
-      ],
-      [
-        "CompleteSpace",
-        239
+        264
       ],
       [
         "ProbDistribution",
@@ -6290,19 +5970,19 @@
       ],
       [
         "Continuous",
-        197
+        205
       ],
       [
         "NeZero",
-        197
+        200
       ],
       [
         "Bool",
-        188
+        192
       ],
       [
         "Disjoint",
-        181
+        183
       ],
       [
         "POVM",
@@ -6310,7 +5990,11 @@
       ],
       [
         "\u03b1",
-        129
+        134
+      ],
+      [
+        "P",
+        124
       ],
       [
         "Option",
@@ -6318,26 +6002,22 @@
       ],
       [
         "IsProbabilityMeasure",
-        121
-      ],
-      [
-        "P",
-        114
+        122
       ],
       [
         "Integrable",
-        109
+        115
       ]
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 262,
-    "total_occurrences": 9526,
+    "distinct_symbols": 273,
+    "total_occurrences": 10217,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1226
+        1285
       ],
       [
         "State",
@@ -6345,11 +6025,11 @@
       ],
       [
         "E",
-        523
+        559
       ],
       [
         "L",
-        374
+        395
       ],
       [
         "Configuration",
@@ -6357,35 +6037,35 @@
       ],
       [
         "Site",
-        252
+        260
       ],
       [
         "ConfigSpace",
-        222
-      ],
-      [
-        "BoseFockSpace",
-        198
+        233
       ],
       [
         "SchwartzSpace4",
-        196
+        216
       ],
       [
         "MinkowskiSpace",
-        175
+        205
+      ],
+      [
+        "BoseFockSpace",
+        199
       ],
       [
         "regionAlgebra",
-        174
+        187
       ],
       [
         "Space",
-        146
+        148
       ],
       [
         "Group",
-        141
+        142
       ],
       [
         "Operator",
@@ -6400,60 +6080,60 @@
         140
       ],
       [
+        "PoincareCover",
+        137
+      ],
+      [
+        "F",
+        126
+      ],
+      [
+        "X",
+        110
+      ],
+      [
         "Edge",
         110
       ],
       [
-        "F",
-        104
-      ],
-      [
         "C",
-        98
+        101
       ],
       [
         "SpinLabel",
         94
       ],
       [
+        "TorusPlaq",
+        91
+      ],
+      [
+        "globalAlgebra",
+        91
+      ],
+      [
+        "unitary",
+        90
+      ],
+      [
         "Stmt",
         90
       ],
       [
-        "TorusPlaq",
-        90
-      ],
-      [
-        "PoincareCover",
-        89
-      ],
-      [
         "GaugeGroup",
-        84
+        86
       ],
       [
         "Vec",
         81
       ],
       [
+        "OneParticleSpace",
+        80
+      ],
+      [
         "SpatialSchwartz",
         78
-      ],
-      [
-        "unitaryGroup",
-        75
-      ],
-      [
-        "Spacetime",
-        75
-      ],
-      [
-        "ScalarFockSpace",
-        70
-      ],
-      [
-        "Op",
-        70
       ]
     ]
   },
@@ -6514,29 +6194,29 @@
     ]
   },
   "stats": {
-    "files_scanned": 1201,
-    "declarations_parsed": 37515,
-    "prop_valued_defs": 152,
-    "prop_def_unfoldings": 182,
-    "definition_sites": 7533,
-    "producer_symbols": 2011,
-    "theorems_with_premises": 15330,
+    "files_scanned": 1255,
+    "declarations_parsed": 38827,
+    "prop_valued_defs": 162,
+    "prop_def_unfoldings": 193,
+    "definition_sites": 7830,
+    "producer_symbols": 2093,
+    "theorems_with_premises": 15885,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 9526,
+    "data_alias_premises_skipped": 10217,
     "placeholder_only_symbols": 50,
     "sorry_db_loaded": true,
-    "findings_total": 149,
+    "findings_total": 139,
     "by_tier": {
-      "unreachable_theorem": 60,
+      "unreachable_theorem": 50,
       "premise_currently_unsuppliable": 67,
       "instance_premise_no_instance": 22
     },
     "by_severity": {
-      "high": 60,
+      "high": 50,
       "medium": 67,
       "low": 22
     },
-    "closed_unreachable": 60,
+    "closed_unreachable": 50,
     "done_and_unreachable": 6
   }
 }

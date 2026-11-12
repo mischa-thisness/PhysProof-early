@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T07:07:01.778301+00:00",
+  "generated": "2026-11-12T05:50:11.886002+00:00",
   "conditional_form": [
     {
       "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
@@ -76,7 +76,7 @@
     {
       "name": "wightman_to_haagKastler",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1062,
+      "line": 1069,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: hk, h_gap",
       "self_annotated": true,
@@ -126,6 +126,15 @@
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: A, h_factor",
       "self_annotated": true,
       "counted_as_done": true
+    },
+    {
+      "name": "mem_shellVectors",
+      "file": "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean",
+      "line": 42,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/3 elements from hypotheses: f, hf, rfl",
+      "self_annotated": true,
+      "counted_as_done": false
     },
     {
       "name": "hydrogen_hamiltonian_selfadjoint",
@@ -258,8 +267,8 @@
     }
   ],
   "stats": {
-    "total_theorems": 26100,
-    "conditional_count": 24,
+    "total_theorems": 26704,
+    "conditional_count": 25,
     "tautological_count": 4,
     "done_counted": 21,
     "done_counted_undisclosed": 0,

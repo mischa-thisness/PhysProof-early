@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T01:17:49.618915+00:00",
+  "generated": "2026-11-12T05:42:37.409135+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -669,6 +669,28 @@
       "source": "~10\u00b2\u2076 ops/s \u00d7 k_B \u00b7 5772 K \u00b7 ln2 (Landauer 1961)"
     },
     {
+      "decl": "stacksFidelity_core_lines",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "line": 269,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "AxiomMath/Stacks StacksCore, lines of Lean",
+      "value": "37374",
+      "uncertainty": "0"
+    },
+    {
+      "decl": "stacksFidelity_frontier_lines",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "line": 283,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "AxiomMath/Stacks StacksFrontier, lines of Lean",
+      "value": "18018675",
+      "uncertainty": "0"
+    },
+    {
       "decl": "commodity_laptop_2003_ops_per_second",
       "file": "PhysProof/Validation/UltimateLaptopTest.lean",
       "line": 190,
@@ -1184,14 +1206,14 @@
     }
   ],
   "stats": {
-    "literal_field_sites": 411,
-    "literals_seen": 409,
-    "literal_sites_upper_bound": 411,
-    "records_parsed": 402,
+    "literal_field_sites": 419,
+    "literals_seen": 417,
+    "literal_sites_upper_bound": 419,
+    "records_parsed": 410,
     "records_skipped": 7,
-    "physics_records": 389,
+    "physics_records": 397,
     "toy_records_excluded": 13,
-    "parse_success_rate": 97.8,
+    "parse_success_rate": 97.9,
     "head_vs_field_site_gap": 2,
     "skip_reasons": {
       "derived combinator (uncertainty-propagation def)": 6,
@@ -1200,18 +1222,18 @@
     "unparsed_value_forms": [],
     "unparsed_uncertainty_forms": [],
     "suppressed_records": 18,
-    "zero_uncertainty_records": 110,
+    "zero_uncertainty_records": 118,
     "zero_uncertainty_buckets": {
-      "exact-count": 48,
+      "exact-count": 50,
       "unclassified": 11,
       "si-exact-2019": 3,
       "theoretical-value": 29,
-      "project-self-record": 14,
+      "project-self-record": 20,
       "proposal-design": 5
     },
     "value_quote_forms": {
       "decimal": 217,
-      "integer": 144,
+      "integer": 152,
       "exact-rational": 19,
       "compound": 11,
       "scientific": 11
@@ -1219,18 +1241,18 @@
     "sigfig_status": {
       "coherent": 255,
       "skipped: single-significant-digit integer reference value carries no decimal-place claim": 8,
-      "n/a (uncertainty is exactly 0)": 110,
+      "n/a (uncertainty is exactly 0)": 118,
       "skipped: value written as `compound` \u2014 no decimal resolution is defined for it": 11,
       "over-quoted": 3,
       "under-quoted": 1,
       "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 14
     },
-    "findings_total": 84,
+    "findings_total": 86,
     "findings_by_check": {
       "fake-exact-experimental": 3,
       "uncertainty-exceeds-value": 7,
       "sigfig-over-quoted": 1,
-      "empty-doi-on-cited-record": 42,
+      "empty-doi-on-cited-record": 44,
       "year-source-mismatch": 7,
       "stale-codata-edition": 5,
       "cross-source-tension": 4,
@@ -1240,7 +1262,7 @@
     "findings_by_severity": {
       "critical": 3,
       "high": 8,
-      "low": 49,
+      "low": 51,
       "informational": 24
     },
     "duplicate_cluster_count": 0

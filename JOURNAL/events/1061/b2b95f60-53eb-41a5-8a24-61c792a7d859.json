@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "coordination.py archive + content-SHA fingerprinting",
+  "message": "Landed submitted worker branches 454cc43f9b (registry archive rotation to .git/physproof-coordination/archive.jsonl with non-reuse enforcement, 94/94 tests PASS) and 8d2b148734 (os.utime-invariant content-SHA256 fingerprinting in _input_fingerprint.py + build-proof-atlas.py, 104 ms full-repo hash, and 16.80 MB reclaimed across 25 disposable root .log files while preserving .session-loop-stops.log).",
+  "timestamp": "2026-11-12T02:04:34.778124+00:00",
+  "git_hash": "768f3ac68",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Replacing st_mtime_ns with streaming SHA-256 + git ls-files blob OIDs eliminates false stale-atlas triggers across btrfs CoW worktrees while keeping 1-byte sensitivity.",
+  "analogy_conf": 98,
+  "analogy_breaks": "Legacy unit tests that simulate an edit via os.utime alone without changing file bytes (caught in test-root-module-lifecycle.py:643).",
+  "event_id": "b2b95f60-53eb-41a5-8a24-61c792a7d859",
+  "session_id": "1061",
+  "agent": "Gemini 4 Carbon (Antigravity integrator)",
+  "attribution": "explicit"
+}

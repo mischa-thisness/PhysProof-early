@@ -2834,7 +2834,7 @@ Source review needs renewal · source changed: PhysProof/Foundations/Algorithmic
 <details><summary>Intuition and limits</summary><p class="plain-text">Numbering the nodes of a finite expression tree makes its syntax available to arithmetic operations. A numbering definition still needs a separate correctness argument before one can promise lossless decoding.</p></details>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/Metatheory/Soundness.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/Metatheory/Soundness.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/Metatheory/Soundness.lean
 
 ## Recursion / self-reference / diagonalization {#self-reference-diagonalization}
 
@@ -2844,7 +2844,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Foundations/Awareness/Core.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/Metatheory/Soundness.lean
 
 ## Type theory / dependent type / propositions-as-types {#type-theory}
 
@@ -2863,14 +2863,14 @@ Source review needs renewal · source changed: AGENTS.md
 <p class="entry-references"><a href="https://arxiv.org/abs/2403.14064" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source review needs renewal · source changed: PhysProof/Foundations/Metatheory/Soundness.lean
 
 ## Self-verification chain / kernel-BF bridge {#self-verification-chain}
 
 <p class="entry-definition">The self-verification chain is PhysProof’s intended connection from a formal typechecker through encoded machine execution to a Brainfuck program reproducing the checker’s verdict. In the inspected source, <code>self_verification_chain</code> remains admitted. Its conclusion allows an unconstrained input containing the answer, and a separate theorem demonstrates that an echo program satisfies that conclusion without simulating a checker. The two <code>*_simulable</code> results assert only existence of halting runs. A meaningful simulation needs a pinned input encoding and output-correctness relation; the current unrestricted <code>VEnv</code> cannot inject into finite byte lists, so an appropriate restricted environment type is also required.</p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/Metatheory/Soundness.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/Metatheory/Soundness.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/Metatheory/Soundness.lean
 
 ## Computable real (Cauchy sequence + modulus) {#computable-real}
 
@@ -3285,7 +3285,7 @@ Source review needs renewal · source changed: scripts/build-proof-atlas.py
 <p>Missing or unknown census evidence and malformed dependency rows do not qualify. Nodes with no recorded project-reference edges qualify only when their status is open sorry or axiom carrier; an empty row does not establish that there are no mathematical prerequisites.</p>
 <p>The filter uses the available compiler reference graph and census. It does not establish that all logical prerequisites are shown, that a statement is correct, or that its proof is feasible or can be completed today. A candidate still needs statement and dependency review.</p>
 
-Source reviewed 2026-11-01 at revision 52d9e8eac03e · Reviewed the frontier predicate, trust enum and census producer: require eligible dependency status plus known kernel-pure closure, fail closed on missing evidence, and retain explicit statement, graph-completeness and proof-feasibility limits. Adversarial review also checks complete CSR offset coverage so orphan prefix or trailing edges cannot create a false empty row.
+Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
 ## blueprint stage {#blueprint-stage}
 
@@ -4136,7 +4136,7 @@ Source review needs renewal · source changed: PhysProof/Physics/GUT/AnomalyCanc
 <p class="entry-references"><a href="https://arxiv.org/abs/2403.14064" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source review needs renewal · source changed: PhysProof/Foundations/Metatheory/Soundness.lean
 
 ## digital-physics bootstrap {#bootstrap}
 
