@@ -112,21 +112,53 @@ namespace PhysProof.Linter
 
 open Lean Meta
 
-/-- Check if an expression reduces to `True` after whnf. -/
-private def isTrueExpr (e : Expr) : MetaM Bool := do
-  let e ← whnf e
-  return e.isConstOf ``True
+/-- Check whether `declName` belongs to `PhysProof.*`, unwrapping `_private` mangling
+so `private` theorems, definitions, and structures are linted alongside public ones. -/
+private def isPhysProofDecl (declName : Name) : Bool :=
+  ((Lean.privateToUserName? declName).getD declName).getRoot == `PhysProof
 
-/-- Inspect the existential body with its witness in the local context.
-Reducing a raw lambda body can panic when a match scrutinizes its bound variable. -/
-private def hasTrueExistsBody (ty : Expr) : MetaM Bool := do
-  if let some (_, pred) := ty.app2? ``Exists then
-    if pred.isLambda then
-      return ← lambdaTelescope pred fun _ body => isTrueExpr body
+/-- Check if an expression reduces to `True` (or a conjunction of `True`-equivalent
+propositions such as `True ∧ True`) after `whnf`. -/
+private partial def isTrueExpr (e : Expr) : MetaM Bool := do
+  if (← whnf e).isConstOf ``True then
+    return true
+  let er ← withReducible (whnf e)
+  if let some (lhs, rhs) := er.app2? ``And then
+    return (← isTrueExpr lhs) && (← isTrueExpr rhs)
   return false
 
+/-- Inspect an existential body (including nested existentials `∃ x y, True` and
+conjunctions of vacuous existentials/`True`) with each witness introduced into the local
+context. Reducing a raw lambda body can panic when a match scrutinizes its bound variable.
+When `forDef` is `true` (checking the RHS of a `Prop`-valued `def`), an existential
+`∃ _ : D, True` over a parameter-dependent type `D` that is not automatically `Nonempty`
+(e.g., `Nonempty (Constructor task)` written as an existential) is treated as a genuine
+inhabitation predicate rather than vacuous. -/
+private partial def hasTrueExistsBodyAux (forDef : Bool) (ty : Expr) : MetaM Bool := do
+  let tyr ← withReducible (whnf ty)
+  if let some (dom, pred) := tyr.app2? ``Exists then
+    if forDef && dom.hasFVar then
+      let nonempTy ← mkAppM ``Nonempty #[dom]
+      if (← synthInstance? nonempTy).isNone then
+        return false
+    let pred ← if pred.isLambda then pure pred else withReducible (whnf pred)
+    if pred.isLambda then
+      return ← lambdaTelescope pred fun _ body => do
+        if ← isTrueExpr body then return true
+        hasTrueExistsBodyAux forDef body
+  if let some (lhs, rhs) := tyr.app2? ``And then
+    let lhsVac ← do if ← isTrueExpr lhs then pure true else hasTrueExistsBodyAux forDef lhs
+    if lhsVac then
+      let rhsVac ← do if ← isTrueExpr rhs then pure true else hasTrueExistsBodyAux forDef rhs
+      return rhsVac
+  return false
+
+/-- Inspect an existential proposition for a `True` (or nested `∃ ..., True`) body. -/
+private def hasTrueExistsBody (ty : Expr) : MetaM Bool :=
+  hasTrueExistsBodyAux false ty
+
 -- Two-sided regression: real Boolean-dependent propositions must not crash or
--- be labelled vacuous, while both literal and reducible True bodies are detected.
+-- be labelled vacuous, while literal, reducible, nested, and conjunctive True bodies are detected.
 run_elab do
   let genuine ← Lean.Elab.Term.elabType
     (← `(∃ b : Bool, (if b then (1 : Nat) else 2) = 1))
@@ -135,6 +167,12 @@ run_elab do
   let emptyBody ← Lean.Elab.Term.elabType (← `(∃ _ : Nat, True))
   unless ← hasTrueExistsBody emptyBody do
     throwError "Literal True existential was missed"
+  let nestedBody ← Lean.Elab.Term.elabType (← `(∃ (_ : Nat) (_ : Nat), True))
+  unless ← hasTrueExistsBody nestedBody do
+    throwError "Nested True existential was missed"
+  let andTrue ← Lean.Elab.Term.elabType (← `(True ∧ True))
+  unless ← isTrueExpr andTrue do
+    throwError "Conjunction `True ∧ True` was missed"
   let reducibleBody ← Lean.Elab.Term.elabType (← `(∃ n : Nat, (fun _ : Nat => True) n))
   unless ← hasTrueExistsBody reducibleBody do
     throwError "Reducible True existential was missed"
@@ -151,19 +189,20 @@ private def isNolintedFieldProjection (declName : Name) : MetaM Bool := do
   return false
 
 /-- Check if a declaration has a vacuous conclusion.
-Only checks `PhysProof.*` declarations; skips auto-generated names. -/
+Only checks `PhysProof.*` declarations (including `private` ones); skips auto-generated names. -/
 private def checkVacuousConclusion (declName : Name) : MetaM (Option MessageData) := do
   -- Only check PhysProof declarations
-  unless declName.getRoot == `PhysProof do return none
+  unless isPhysProofDecl declName do return none
   -- Skip auto-generated declarations
   if ← Batteries.Tactic.Lint.isAutoDecl declName then return none
   -- Skip field projections of nolinted structures
   if ← isNolintedFieldProjection declName then return none
+  let env ← getEnv
   let info ← getConstInfo declName
-  -- Check Prop-typed declarations (theorems/lemmas)
+  -- Check Prop-typed declarations (theorems/lemmas/Prop axioms)
   if ← isProp info.type then
     return ← forallTelescopeReducing info.type fun _ ty => do
-      -- Check: conclusion is literally True
+      -- Check: conclusion is literally True (or True ∧ True)
       if ← isTrueExpr ty then
         return some m!"declaration has conclusion `True` — this proves nothing. \
           Use a real mathematical statement or mark as `sorry`."
@@ -173,17 +212,30 @@ private def checkVacuousConclusion (declName : Name) : MetaM (Option MessageData
           -- DIFFICULTY: trivial (false positive)
           -- STRATEGY: no proof needed
           -- REFERENCE: `scripts/sorry-doc-audit.py` regex false positive
-      -- Check: ∃ x, True
+      -- Check: ∃ x, True (including nested existentials)
       if ← hasTrueExistsBody ty then
         return some m!"existential with `True` body — witness exists trivially. \
           Strengthen the existential body to a real property."
       return none
+  -- Check Prop-returning definitions (`def Foo ... : Prop := True` or `∃ ..., True`),
+  -- excluding projections and constructors.
+  if let .defnInfo val := info then
+    if !env.isProjectionFn declName && !env.isConstructor declName then
+      let returnsProp ← forallTelescopeReducing val.type fun _ ty => do
+        pure (← withReducible (whnf ty)).isProp
+      if returnsProp then
+        return ← lambdaTelescope val.value fun _ body => do
+          if ← isTrueExpr body then
+            return some m!"Prop definition has body `True` — predicate holds vacuously."
+          if ← hasTrueExistsBodyAux true body then
+            return some m!"Prop definition has existential `True` body — predicate holds vacuously."
+          return none
   -- Check structures for True-typed fields
-  if isStructure (← getEnv) declName then
-    if let some structInfo := getStructureInfo? (← getEnv) declName then
+  if isStructure env declName then
+    if let some structInfo := getStructureInfo? env declName then
       for fieldName in structInfo.fieldNames do
         let fullName := declName ++ fieldName
-        if let some fieldInfo := (← getEnv).find? fullName then
+        if let some fieldInfo := env.find? fullName then
           let fieldConclusion ← forallTelescopeReducing fieldInfo.type fun _ ty => do
             isTrueExpr ty
           if fieldConclusion then
@@ -205,6 +257,34 @@ Use `@[nolint vacuousDecl]` to suppress for known exceptions. -/
   errorsFound := "VACUOUS DECLARATIONS FOUND. These declarations have conclusions \
     with no mathematical content."
 
+/-- True when `c` is an elaborator-abstracted auxiliary proof constant
+(`..._proof_k` or `...proof_k`, after unwrapping `_private` mangling). -/
+private def isAuxProofConst (c : Name) : Bool :=
+  match Lean.privateToUserName c with
+  | .str _ s => s.startsWith "_proof_" || s.startsWith "proof_"
+  | _ => false
+
+/-- Check whether `e` directly contains `sorryAx` or references an elaborator-abstracted
+auxiliary proof constant in `env` whose type or value (including nested auxiliary proofs)
+contains `sorryAx`. User-declared theorems are not traversed because open theorem proofs
+are already visible to the project scanner. -/
+private partial def exprOrAuxProofsHaveSorry (env : Environment) (e : Expr)
+    (visited : Std.HashSet Name := {}) : Bool :=
+  if e.hasSorry then
+    true
+  else
+    e.getUsedConstants.any fun c =>
+      if isAuxProofConst c && !visited.contains c then
+        match env.find? c with
+        | some ci =>
+          ci.type.hasSorry ||
+          (match ci.value? (allowOpaque := true) with
+           | some v => exprOrAuxProofsHaveSorry env v (visited.insert c)
+           | none => false)
+        | none => false
+      else
+        false
+
 /-- Check if a definition body contains `sorry`.
 
 Only flags `def`/`abbrev` (ConstantInfo.defnInfo) — not theorems. A `sorry` in a
@@ -212,12 +292,13 @@ theorem proof is honest (visible to sorry-counting), but a `sorry` in a definiti
 body creates silent axiom contagion: downstream code using the value inherits an
 invisible sorry dependency. -/
 private def checkSorryInDef (declName : Name) : MetaM (Option MessageData) := do
-  unless declName.getRoot == `PhysProof do return none
+  unless isPhysProofDecl declName do return none
   if ← Batteries.Tactic.Lint.isAutoDecl declName then return none
+  let env ← getEnv
   let info ← getConstInfo declName
   match info with
   | .defnInfo val =>
-    if val.value.hasSorry then
+    if exprOrAuxProofsHaveSorry env val.value then
       -- SORRY STATUS: N/A (occurrences of the word `sorry` in the
       --   diagnostic string below are error-message text, not `sorry`
       --   tokens. The audit regex matches the word inside string
@@ -284,7 +365,7 @@ this distinction explicitly. The tightened check catches only fields of
 the form `field : Prop` (no binders), which is the actual fraud pattern
 the linter was designed to catch. -/
 private def checkBarePropField (declName : Name) : MetaM (Option MessageData) := do
-  unless declName.getRoot == `PhysProof do return none
+  unless isPhysProofDecl declName do return none
   if ← Batteries.Tactic.Lint.isAutoDecl declName then return none
   let env ← getEnv
   unless isStructure env declName do return none
@@ -488,7 +569,7 @@ Use `@[nolint universeBumpWitness]` when a universe bump is genuinely intended. 
     witnesses (cf. Stacks Tag 0780). Verify that `T` is genuinely constrained or add \
     `@[nolint universeBumpWitness]`."
   test declName := do
-    unless declName.getRoot == `PhysProof do return none
+    unless isPhysProofDecl declName do return none
     if ← Batteries.Tactic.Lint.isAutoDecl declName then return none
     let info ← getConstInfo declName
     unless ← isProp info.type do return none
@@ -576,7 +657,7 @@ with `_` or add `@[nolint unusedPhysicsHyp]`. -/
     domain assumptions (cf. Stacks Tag 0780), or prefix intentionally unused \
     hypotheses with `_`."
   test declName := do
-    unless declName.getRoot == `PhysProof do return none
+    unless isPhysProofDecl declName do return none
     if ← Batteries.Tactic.Lint.isAutoDecl declName then return none
     let info ← getConstInfo declName
     match info with
