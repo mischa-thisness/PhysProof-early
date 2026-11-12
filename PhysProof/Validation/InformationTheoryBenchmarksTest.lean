@@ -211,6 +211,7 @@ PAPER: Roccia et al., "Multiparameter Approach to Quantum Phase Estimation with 
 
 import PhysProof.Validation.TestablePrediction
 import Mathlib.Analysis.SpecialFunctions.Log.Base
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -1300,15 +1301,6 @@ theorem infobench_w32_qkd_affine_matches_derived :
 #check infobench_w32_snr_eight_matches_derived
 #check infobench_w32_qkd_affine_matches_derived
 
-local elab "assert_pure_kernel " n:ident : command => do
-  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
-  let axs ← Lean.collectAxioms name
-  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let extra := axs.toList.filter (fun a => !standard.contains a)
-  if !extra.isEmpty then
-    Lean.throwError
-      "assert_pure_kernel failed: '{name}' depends on non-standard axiom(s) \
-       {extra} (only propext, Classical.choice, Quot.sound are allowed)."
 
 assert_pure_kernel shannon_ratio_matches_derived
 assert_pure_kernel infobench_holevo_qubit_ceiling_matches_derived

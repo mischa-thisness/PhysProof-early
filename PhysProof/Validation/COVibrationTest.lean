@@ -57,6 +57,7 @@ breaks: Calling the deficit "rungs crowding" hides that the model is not merely 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 import PhysProof.Physics.Quantum.HarmonicOscillator
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -746,15 +747,6 @@ theorem covib_w32_hot_band_shift_matches_derived :
 #check covib_w32_fifth_overtone_matches_derived
 #check covib_w32_hot_band_shift_matches_derived
 
-local elab "assert_pure_kernel " n:ident : command => do
-  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
-  let axs ← Lean.collectAxioms name
-  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let extra := axs.toList.filter (fun a => !standard.contains a)
-  if !extra.isEmpty then
-    Lean.throwError
-      "assert_pure_kernel failed: '{name}' depends on non-standard axiom(s) \
-       {extra} (only propext, Classical.choice, Quot.sound are allowed)."
 
 assert_pure_kernel co_harmonic_prediction_matches_derived
 assert_pure_kernel covib_dunham_ratio_matches_derived

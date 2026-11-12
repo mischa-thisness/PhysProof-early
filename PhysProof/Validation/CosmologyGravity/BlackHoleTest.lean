@@ -136,6 +136,7 @@ PAPER: EHT Collaboration, "First Sagittarius A* Event Horizon Telescope Results.
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -696,14 +697,6 @@ example : bh_w7_m87ThetaGFromMass (m87_bh_mass.value : ℝ) = (bh_val_m87_theta_
 #check bh_w7_photon_sphere_inferred_thetag_matches_derived
 #check bh_w7_mass_to_thetag_and_cross_scale_ratio_matches_derived
 
-open Lean Elab Command in
-local elab "assert_pure_kernel " id:ident : command => do
-  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
-  let axioms ← collectAxioms n
-  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let nonStd := axioms.filter fun a => !std.contains a
-  if !nonStd.isEmpty then
-    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
 
 /-! ## Session 990: M87* shadow-to-mass inversion and photon-sphere √3 lensing / Sgr A*–M87* separation derived bridges -/
 

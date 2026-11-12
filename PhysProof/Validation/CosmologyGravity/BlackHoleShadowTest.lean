@@ -207,6 +207,7 @@ PAPER: Psaltis et al., "Gravitational test beyond the first post-Newtonian order
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.CosmologyGravity.BlackHoleTest
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -884,14 +885,6 @@ example : bhshad_w7_kerrRingPrediction (sgra_theta_g : ℝ) /
 #check bhshad_w7_bardeen_impact_and_m87_scale_matches_derived
 #check bhshad_w7_sgra_thetag_sweep_and_nesting_matches_derived
 
-open Lean Elab Command in
-local elab "assert_pure_kernel " id:ident : command => do
-  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
-  let axioms ← collectAxioms n
-  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let nonStd := axioms.filter fun a => !std.contains a
-  if !nonStd.isEmpty then
-    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
 
 /-! ## Session 990: Fractional shadow deviation, unlensed horizon exclusion, and exact rational squared-shadow identity derived bridges -/
 

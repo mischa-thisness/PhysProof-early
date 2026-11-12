@@ -145,6 +145,7 @@ PAPER: Hornik 1991
 import PhysProof.Targets.NeuralVerification
 import Mathlib.Topology.ContinuousOn
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 namespace PhysProof
 
@@ -307,5 +308,15 @@ assert_no_sorry every_continuous_observable_is_digital
 -- s905 witness census: named inhabitation guard.
 assert_no_sorry digitalEncoding_nonempty
 assert_no_sorry reluDigitalEncoding_decode
+
+-- Pure-kernel flagship guards: all theorems in this module rest solely on
+-- Lean's three standard axioms {propext, Classical.choice, Quot.sound}.
+assert_pure_kernel DigitalEncoding.decode_continuous
+assert_pure_kernel reluDigitalEncoding_decode
+assert_pure_kernel digitalEncoding_nonempty
+assert_pure_kernel it_from_bit_uat
+assert_pure_kernel it_from_bit_uat_continuous
+assert_pure_kernel digitalApproximants_dense
+assert_pure_kernel every_continuous_observable_is_digital
 end PhysProof
 -- ============================================================
