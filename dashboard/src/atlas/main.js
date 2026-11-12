@@ -580,7 +580,7 @@ function boot() {
       if (lensMenu) { lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); return; }
       lensMenu = document.createElement('div'); lensMenu.className = 'a-menu'; lensMenu.setAttribute('role', 'menu');
       lensMenu.setAttribute('aria-label', 'Colour by');
-      const opts = [['purity', 'Honesty — proved from bedrock vs assumptions'], ['kind', 'Kind — theorems, definitions, instances, axioms'], ['region', 'Continent — which physics'], ['age', 'Age — session the file was born'], ['frontier', 'Frontier — ready to be closed today']];
+      const opts = [['purity', 'Honesty — proved from bedrock vs assumptions'], ['kind', 'Kind — theorems, definitions, instances, axioms'], ['region', 'Continent — which physics'], ['age', 'Age — session the file was born'], ['frontier', 'Frontier — review candidates (feasibility unchecked)']];
       if (atlas.hasEmpirical) opts.push(['empirical', 'Empirical — how tightly each statement was tested against data']);
       for (const [id, label] of opts) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', store.get().lens === id ? 'true' : 'false'); b.textContent = label; b.addEventListener('click', () => { store.set({ lens: id }); renderer.setLens(id); margin.setLens(id); guide.setLens(id); legend.setLens(id); lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); say('Lens: ' + label); }); lensMenu.appendChild(b); }
       els.btnLens.parentElement.appendChild(lensMenu); els.btnLens.setAttribute('aria-expanded', 'true');

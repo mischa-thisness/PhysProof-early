@@ -471,7 +471,8 @@ export function createInspect(root, atlas, opts) {
     const s0 = sec('What it is'); s0.appendChild(el('div', 'a-plain', atlas.regionGloss(r))); body.appendChild(s0);
     const tal = new Map(); let n = 0, th = 0, pure = 0;
     for (let i = 0; i < atlas.nDecl; i++) if (S.REGN[i] === r) { n++; tal.set(S.STAT[i], (tal.get(S.STAT[i]) || 0) + 1); if (S.KIND[i] === KIND.theorem || S.KIND[i] === KIND.lemma) { th++; if (S.STAT[i] === STATUS.KERNEL_PURE) pure++; } }
-    const s1 = sec('Honesty tally (' + n + ' declarations · ' + th + ' theorems · ' + (th ? Math.round(100 * pure / th) : 0) + '% of theorems kernel-pure)');
+    const purePct = th ? (pure === th ? '100' : (Math.floor(1000 * pure / th) / 10).toFixed(1)) : '0';
+    const s1 = sec('Honesty tally (' + n + ' declarations · ' + th + ' theorems · ' + purePct + '% of theorems kernel-pure)');
     const box = el('div', 'a-badges');
     for (const [stIdx, c] of Array.from(tal.entries()).sort((a, b) => b[1] - a[1])) box.appendChild(pill(c + ' ' + (names === 'lean' ? STATUS_NAMES[stIdx].toLowerCase().replace(/_/g, ' ') : STATUS_PLAIN[STATUS_NAMES[stIdx]]), statusCss(pal, stIdx, 0)));
     s1.appendChild(box); body.appendChild(s1);

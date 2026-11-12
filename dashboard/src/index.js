@@ -200,7 +200,12 @@ async function readProofStats(env) {
   }
   var state = await env.PHYSPROOF.get("current-state", "json");
   var s = state && state.sorry_db && state.sorry_db.stats ? state.sorry_db.stats : {};
-  var stats = { done: typeof s.done === 'number' ? s.done : 0, total: typeof s.total === 'number' ? s.total : 0 };
+  var stats = {
+    done: typeof s.done === 'number' ? s.done : 0,
+    open: typeof s.open === 'number' ? s.open : 0,
+    permanent: typeof s.permanent === 'number' ? s.permanent : 0,
+    total: typeof s.total === 'number' ? s.total : 0,
+  };
   proofStatsMemo = { lastSync: lastSync, at: now, stats: stats };
   return stats;
 }
@@ -327,11 +332,12 @@ export default {
       // Dynamic OG image source (stats from KV). Kept for in-app use and as
       // the design template for regenerating the static PNG above.
       if (path === "/og-image.svg") {
-        var done = 0, open = 0;
+        var done = 0, open = 0, permanent = 0;
         try {
           var proofStats = await readProofStats(env);
           done = proofStats.done;
-          open = proofStats.total;
+          open = proofStats.open;
+          permanent = proofStats.permanent || 0;
         } catch (e) { /* defaults remain 0 */ }
 
         var ogSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">'
@@ -345,10 +351,9 @@ export default {
           + '</g>'
           + '<text x="700" y="260" text-anchor="middle" fill="white" font-family="monospace" font-size="56" font-weight="bold">PhysProof</text>'
           + '<text x="700" y="320" text-anchor="middle" fill="#a0a0a0" font-family="monospace" font-size="26">Formal Physics in Lean4</text>'
-          + '<rect x="200" y="460" width="800" height="60" rx="8" fill="#1a1a1a"/>'
-          + '<text x="400" y="498" text-anchor="middle" fill="#1D9E75" font-family="monospace" font-size="28" font-weight="bold">' + done + ' proved</text>'
-          + '<text x="600" y="498" text-anchor="middle" fill="#555" font-family="monospace" font-size="28">|</text>'
-          + '<text x="800" y="498" text-anchor="middle" fill="#BA7517" font-family="monospace" font-size="28" font-weight="bold">' + open + ' open</text>'
+          + '<rect x="160" y="460" width="880" height="60" rx="8" fill="#1a1a1a"/>'
+          + '<text x="600" y="498" text-anchor="middle" fill="#1D9E75" font-family="monospace" font-size="22" font-weight="bold">'
+          + done + ' tracked closures, ' + open + ' open, ' + permanent + ' permanent gaps</text>'
           + '</svg>';
         return new Response(ogSvg, {
           headers: withSecurityHeaders({
@@ -1244,13 +1249,14 @@ export default {
         "/axiom-simulator", "/papers", "/progress", "/roadmap"
       ]);
       if (SPA_ROUTES.has(path)) {
-        var ogDesc = 'Formalizing Yang-Mills from first principles in Lean4.';
+        var ogDesc = "Formalizing Yang-Mills from first principles in Lean4.";
         try {
           var proofStats = await readProofStats(env);
           var done = proofStats.done;
-          var open = proofStats.total;
-          if (done > 0 || open > 0) {
-            ogDesc = done + ' proofs done, ' + open + ' open \u2014 Formalizing Yang-Mills from first principles.';
+          var open = proofStats.open;
+          var permanent = proofStats.permanent || 0;
+          if (done > 0 || open > 0 || permanent > 0) {
+            ogDesc = done + " tracked closures, " + open + " open, " + permanent + " permanent gaps \u2014 Formalizing Yang-Mills from first principles.";
           }
         } catch (e) { /* Use default description if KV read fails */ }
         var shell = getSpaShell(ogDesc);

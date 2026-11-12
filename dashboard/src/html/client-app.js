@@ -813,7 +813,7 @@ var PHASE_SUBTITLES = {
   2: "Fiber bundles, connections, curvature, gauge transformations, Hodge star",
   3: "Wightman axioms, Poincar\\u00e9 group, operator-valued distributions",
   4: "Lattice gauge theory, transfer matrix, cluster expansion, continuum limit",
-  5: "Yang-Mills existence and mass gap \\u2014 the \\u20ac1M theorem",
+  5: "The Yang-Mills target (the $1M Clay problem) \\u2014 not proved",
   6: "Causal sets, tensor networks, holography, LCQFT, Wheeler-DeWitt",
   7: "Computable reals, certified approximation, neural verification",
   8: "SM group, SU(5), Pati-Salam, Spin(10), anomaly cancellation",
@@ -8470,9 +8470,10 @@ function _renderGraphInner(graphEl) {
     var titleColor = isSimPhase ? 'var(--simulation-stripe-text)' : phC;
 
     // Mapped record status, never a phase-completion certificate
+    var isPhaseFive = (_lens === 'phase' && b.p === 5);
     var phaseStatus = ps.total > 0 && ps.done === ps.total ? 'all-recorded-done' : (ps.done > 0 ? 'some-recorded-done' : 'none-recorded-done');
-    var statusIcon = phaseStatus === 'all-recorded-done' ? '\\u2713' : phaseStatus === 'some-recorded-done' ? '\\u25C9' : '\\u25cb';
-    var statusColor = phaseStatus === 'all-recorded-done' ? 'var(--green)' : phaseStatus === 'some-recorded-done' ? phC : 'var(--text3)';
+    var statusIcon = isPhaseFive ? '' : (phaseStatus === 'all-recorded-done' ? '\\u2713' : phaseStatus === 'some-recorded-done' ? '\\u25C9' : '\\u25cb');
+    var statusColor = isPhaseFive ? phC : (phaseStatus === 'all-recorded-done' ? 'var(--green)' : phaseStatus === 'some-recorded-done' ? phC : 'var(--text3)');
 
     // Compute band-level metrics (scoped to current lens)
     var phHawking = 0, phConfined = 0, phGrounded = 0;
@@ -8577,17 +8578,18 @@ function _renderGraphInner(graphEl) {
     var statsFontSize = compact ? 10 : 14;
     var barBgFill = b.p === 9 ? 'var(--text-muted)' : 'var(--bg2)';
     var barFillOpacity = b.p === 9 ? '1' : '0.7';
-    // Background only behind stats area
-    var statsAreaW = barW + 12;
-    if (!compact) statsAreaW += metricParts.reduce(function(a, mp) { return a + mp.label.length * 7 + 14; }, 0) + 60;
+    var statsText = isPhaseFive
+      ? (ps.done + ' of ' + ps.total + ' tracked records closed')
+      : (compact ? ps.done+'/'+ps.total : ps.done+'/'+ps.total+' \u00b7 '+pct+'%');
+    var statsAreaW = barW + 12 + (statsText.length * (compact ? 6.2 : 8.4)) + 16;
+    if (!compact && metricParts.length > 0) statsAreaW += metricParts.reduce(function(a, mp) { return a + mp.label.length * 7 + 14; }, 0) + 20;
     phaseLabelsHtml += '<rect x="'+(W - statsAreaW)+'" y="'+(b.y)+'" width="'+statsAreaW+'" height="'+lblH+'" rx="0" style="fill:'+titleBgFill+';opacity:0.88"/>';
     phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+barW+'" height="'+barH+'" rx="3" style="fill:'+barBgFill+'"/>';
     if (pctW > 0) {
       phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+(barW * pctW / 100)+'" height="'+barH+'" rx="3" style="fill:'+phC+';opacity:'+barFillOpacity+'"/>';
     }
-    var statsText = compact ? ps.done+'/'+ps.total : ps.done+'/'+ps.total+' \u00b7 '+pct+'%';
     var statsColor = b.p === 9 ? 'var(--simulation-text-muted)' : phC;
-    phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="'+statsFontSize+'" style="fill:'+statsColor+'"'
+    phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="'+(isPhaseFive && !compact ? 12 : statsFontSize)+'" style="fill:'+statsColor+'"'
       + ' font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="400">'
       + '<title>Mapped records marked done; not completion of the physics</title>' + statsText+'</text>';
 
