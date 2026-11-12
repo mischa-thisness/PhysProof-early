@@ -3,6 +3,7 @@ Copyright (c) 2026 PhysProof Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import PhysProof.Analysis.UnboundedOperator.BorelPVM
+import PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus
 import PhysProof.Util.AssertPureKernel
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Util.AssertNoSorry
@@ -224,11 +225,10 @@ theorem re_offDiagIntegralB_mono_of_bounded (E : BorelPVM H) {f g : ℝ → ℝ}
       (Filter.Eventually.of_forall hg_bdd)
   exact re_offDiagIntegralB_mono_ae E ψ hf_int hg_int hfg
 
-/-- Real mass of `scalarPVMMeasureB E ψ` on `Set.univ` equals `‖ψ‖ ^ 2`. -/
-theorem scalarPVMMeasureB_real_univ (E : BorelPVM H) (ψ : H) :
-    (scalarPVMMeasureB E ψ).real Set.univ = ‖ψ‖ ^ 2 := by
-  rw [MeasureTheory.measureReal_def, scalarPVMMeasureB_univ,
-    ENNReal.toReal_ofReal (mul_self_nonneg ‖ψ‖), sq]
+-- `scalarPVMMeasureB_real_univ` (real mass of `scalarPVMMeasureB E ψ` on `Set.univ` is
+-- `‖ψ‖ ^ 2`) is `BorelPVM.scalarPVMMeasureB_real_univ` from `BorelGradeCalculus`. This
+-- file carried a second declaration of the same name and statement; it was removed at
+-- integration (2026-11-12) because the proof atlas requires unique declaration names.
 
 /-- **Diagonal norm bound under essential spectral bound**: if `‖f λ‖ ≤ C` almost
 everywhere with respect to `scalarPVMMeasureB E ψ`, then
@@ -413,8 +413,6 @@ assert_no_sorry BorelPVM.re_offDiagIntegralB_mono_ae
 assert_pure_kernel BorelPVM.re_offDiagIntegralB_mono_ae
 assert_no_sorry BorelPVM.re_offDiagIntegralB_mono_of_bounded
 assert_pure_kernel BorelPVM.re_offDiagIntegralB_mono_of_bounded
-assert_no_sorry BorelPVM.scalarPVMMeasureB_real_univ
-assert_pure_kernel BorelPVM.scalarPVMMeasureB_real_univ
 assert_no_sorry BorelPVM.norm_offDiagIntegralB_diag_le_of_ae
 assert_pure_kernel BorelPVM.norm_offDiagIntegralB_diag_le_of_ae
 assert_no_sorry BorelPVM.norm_offDiagIntegralB_diag_le
