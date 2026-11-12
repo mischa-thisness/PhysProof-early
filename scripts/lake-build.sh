@@ -186,7 +186,10 @@ MODULE_LABEL="${MODULE_LABEL#PhysProof.}"
 # `|| true` instead, then default via parameter expansion.
 ERRORS=$(grep -c "error:" "$LOG_FILE" 2>/dev/null || true)
 WARNINGS=$(grep -c "warning:" "$LOG_FILE" 2>/dev/null || true)
-SORRYS=$(grep -c "uses 'sorry'" "$LOG_FILE" 2>/dev/null || true)
+# Lean prints `declaration uses `sorry`` with backticks; older toolchains used
+# straight quotes. Match either (same fix as lean-oracle.sh).
+SORRY_WARN_RE='declaration uses [`'\'']sorry[`'\'']'
+SORRYS=$(grep -c "$SORRY_WARN_RE" "$LOG_FILE" 2>/dev/null || true)
 LINES=$(wc -l < "$LOG_FILE" 2>/dev/null || true)
 ERRORS=${ERRORS:-0}
 WARNINGS=${WARNINGS:-0}

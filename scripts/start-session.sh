@@ -1152,7 +1152,9 @@ if [ "$ERRORS" -eq 0 ]; then
     # as lake-build.sh:161 and the QW-10 gate below.
     BUILD_LINES=$(wc -l < .last-build-output 2>/dev/null || true)
     BUILD_LINES=${BUILD_LINES:-0}
-    BUILD_SORRYS=$(grep -c "uses 'sorry'" .last-build-output 2>/dev/null || true)
+    # Backtick or straight-quote form of Lean's sorry warning (as lean-oracle.sh).
+    SORRY_WARN_RE='declaration uses [`'\'']sorry[`'\'']'
+    BUILD_SORRYS=$(grep -c "$SORRY_WARN_RE" .last-build-output 2>/dev/null || true)
     BUILD_SORRYS=${BUILD_SORRYS:-0}
     bash scripts/emit.sh build "$SESSION_ID" "session start: build clean ($BUILD_LINES lines, $BUILD_SORRYS sorry)" 2>/dev/null || true
 else
