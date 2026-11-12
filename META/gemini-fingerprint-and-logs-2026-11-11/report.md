@@ -1,3 +1,9 @@
+> **Integration erratum (2026-11-12, integrator).** This receipt was reviewed when its branch
+> was integrated. Some declaration names, field names, counts and descriptions in it do not
+> match the code. The corrections are listed in `META/claude-integration-2026-11-12b/README.md`
+> under "Overstatements and receipt errors". Where the two disagree, trust the source files
+> and that list, not this receipt. The text below is unchanged.
+
 # Wave 2A/3B Receipt — Content-SHA Fingerprinting & Tracked Disposable Build-Log Cleanup
 
 - **Task**: `gemini-fingerprint-and-logs-2026-11-11`

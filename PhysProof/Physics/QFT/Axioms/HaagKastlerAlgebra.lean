@@ -37,6 +37,21 @@ interfaces:
 
 set_option autoImplicit false
 
+/-!
+## Scope note (integration review, 2026-11-12)
+
+Added when this module was integrated. It says what the declarations below state; nothing
+in the module was changed.
+
+* `BoundedHKNet` ties only the translations to `jointMomentumPVM`. It has no unitary
+  Lorentz implementation and no Lorentz invariance of the spectrum.
+* Its gapped positive control, `gappedQubitBoundedHKNet`, assigns the same commutative
+  algebra (`qubitDiagonalStarSubalgebra`) to every region and uses the identity
+  Poincaré action (`StarAlgHom.id`); its momentum spectrum is the two points `0` and
+  `(Δ, 0, 0, 0)`, which is not a Lorentz-invariant set.
+  Read "non-redundant Poincaré covariance" and "relativistic joint mass gap" with that limit.
+-/
+
 noncomputable section
 
 namespace PhysProof.Physics.QFT.Axioms

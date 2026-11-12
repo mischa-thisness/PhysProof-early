@@ -32,6 +32,16 @@ This module consolidates the finite-dimensional quantum state interfaces across
 -/
 
 set_option autoImplicit false
+/-!
+## Scope note (integration review, 2026-11-12)
+
+Added when this module was integrated. It says what the declarations below state; nothing
+in the module was changed.
+
+* The `productGround` states are computational-basis product states. No Hamiltonian and
+  no vacuum is involved; "vacua" in descriptions of this module means those product states.
+-/
+
 noncomputable section
 
 open scoped BigOperators ComplexOrder

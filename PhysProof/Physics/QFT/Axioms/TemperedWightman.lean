@@ -49,6 +49,17 @@ From `TemperedWightmanEnhancement`, we prove in pure kernel:
 
 set_option autoImplicit false
 
+/-!
+## Scope note (integration review, 2026-11-12)
+
+Added when this module was integrated. It says what the declarations below state; nothing
+in the module was changed.
+
+* The only inhabitant built here, `vacuumTemperedWightmanEnhancement`, lives on a
+  `WightmanTheory Unit ℂ` (a one-dimensional Hilbert space). It shows the added clauses
+  are jointly consistent; it is not evidence that a non-trivial tempered theory exists.
+-/
+
 noncomputable section
 
 namespace PhysProof.Physics.QFT.Axioms

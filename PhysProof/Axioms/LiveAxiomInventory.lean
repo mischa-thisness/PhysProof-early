@@ -5,12 +5,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 /- @dashboard
 id: live_axiom_inventory
-label: Complete Live Axiom Inventory
+label: Live Axiom Inventory (hand-maintained name list)
 phase: 0
 difficulty: easy
 blocks:
 blockedBy: mathlib_debt, degenerate_statements
-desc: Kernel-checked ledger partitioning all 96 live project axioms into 3 disjoint classes.
+desc: A hand-maintained list of the 96 live project axiom names in 3 classes. The kernel checks that the lists are duplicate-free and disjoint; nothing in the build checks them against the environment.
 relevance: Accounts for every live `axiom` declaration across PhysProof/**/*.lean in pure kernel.
 diffRationale: Pure-kernel decidable ledger arithmetic and list disjointness proofs.
 ref: PhysProof/Axioms/MathLibDebt.lean; PhysProof/Axioms/DegenerateStatements.lean
@@ -51,6 +51,19 @@ import PhysProof.Util.AssertPureKernel
 Kernel-checked partition of all 96 live `axiom` declarations in `PhysProof/` across
 `activeMathlibDebtItems` (17), `activeFrontierResearchItems` (57), and
 `unlistedLiveAxiomItems` (22).
+-/
+
+/-!
+## Scope note (integration review, 2026-11-12)
+
+Added when this module was integrated. It says what the declarations below state; nothing
+in the module was changed.
+
+* `allLiveAxiomItems` is a hand-typed `List String`. The kernel checks its length (96),
+  `Nodup` and the disjointness of its three parts. Nothing in the build compares the list
+  with the axiom constants of the environment, so it goes stale without any error when an
+  axiom is added or retired. On 2026-11-12 the integration review compared it with
+  `.axiom-closure-census.json` by script and found the same 96 names.
 -/
 
 namespace PhysProof.Axioms

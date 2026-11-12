@@ -10,7 +10,7 @@ phase: 2
 difficulty: medium
 blocks:
 blockedBy: connection, matrix_horizontal_lift
-desc: Choice-free C¹ matrix horizontal-lift uniqueness and domain-typed NonnegSemigroup.
+desc: Choice-free uniqueness of differentiable (pointwise HasDerivAt) matrix horizontal lifts, and a domain-typed NonnegSemigroup.
 relevance: Replaces Classical.choose path-velocity collapse and junk ℝ-totalized semigroups.
 diffRationale: Pure-kernel matrix calculus and monoid algebra. 0 sorrys, 0 custom axioms.
 ref: Kobayashi & Nomizu Vol. I §II.3; Glimm & Jaffe Ch. 6
@@ -72,6 +72,16 @@ import PhysProof.Util.AssertPureKernel
 -/
 
 set_option autoImplicit false
+
+/-!
+## Scope note (integration review, 2026-11-12)
+
+Added when this module was integrated. It says what the declarations below state; nothing
+in the module was changed.
+
+* "Smooth" and "C¹" in this module mean pointwise `HasDerivAt`. Continuity of the
+  derivative is neither assumed nor proved (the connection `A` is not assumed continuous).
+-/
 
 namespace PhysProof.Geometry.FiberBundle
 

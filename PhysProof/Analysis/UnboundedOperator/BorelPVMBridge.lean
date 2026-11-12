@@ -45,6 +45,20 @@ semibounded self-adjoint operators:
 -/
 
 set_option autoImplicit false
+/-!
+## Scope note (integration review, 2026-11-12)
+
+Added when this module was integrated. It says what the declarations below state; nothing
+in the module was changed.
+
+* `offDiagIntegralB_diag` has the same statement as the existing
+  `BorelPVM.offDiagIntegralB_self` (`BorelGradeCalculus.lean`); it is a second name for a
+  known fact, not a new result.
+* The "heat-kernel contraction and mass-gap decay" bound is an inequality on
+  `offDiagIntegralB E (exp(-t·)) ψ ψ`. No operator `H` and no `exp(-tH)` is constructed
+  here, and the hypothesis `SupportedOnIci E Δ` with `Δ > 0` excludes a zero-energy vacuum.
+-/
+
 noncomputable section
 
 namespace PhysProof

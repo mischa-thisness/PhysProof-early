@@ -39,6 +39,22 @@ This module establishes two pure-kernel structural guards in `PhysProof.Physics.
 -/
 
 set_option autoImplicit false
+/-!
+## Scope note (integration review, 2026-11-12)
+
+Added when this module was integrated. It says what the declarations below state; nothing
+in the module was changed.
+
+* `trivial_twoPoint_blocks_positive_wightman_limit` is a statement about a real function:
+  if `W τ = S₂` for every `τ > 0`, `S₂ = 0`, and `W` tends to `W₀` at `0⁺`, then `W₀ = 0`.
+  No Hilbert space, state, inner product, time translation or OS semigroup appears in it.
+  The phrases "pure-kernel refutation" and "fails identically" in this file describe the
+  motivation; the theorem is not a refutation of Wightman reconstruction.
+* The only non-zero inhabitant built here, `integralProductSchwartzTwoPoint`, is the
+  rank-one product form `S₂ f g = (∫ f)(∫ g)`. Reflection positivity is a field of the
+  structure (an assumption), not a derived theorem.
+-/
+
 noncomputable section
 
 open MeasureTheory Filter Topology

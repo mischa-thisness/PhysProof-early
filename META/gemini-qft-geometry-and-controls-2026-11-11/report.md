@@ -1,3 +1,9 @@
+> **Integration erratum (2026-11-12, integrator).** This receipt was reviewed when its branch
+> was integrated. Some declaration names, field names, counts and descriptions in it do not
+> match the code. The corrections are listed in `META/claude-integration-2026-11-12b/README.md`
+> under "Overstatements and receipt errors". Where the two disagree, trust the source files
+> and that list, not this receipt. The text below is unchanged.
+
 # Submission Receipt — `gemini-qft-geometry-and-controls-2026-11-11`
 
 - **Task ID**: `gemini-qft-geometry-and-controls-2026-11-11` (Wave 3A: Constructive QFT Axioms, Positive Controls, Fiber-Bundle Horizontal Lift, Live Axiom Ledger & Pure-Kernel Macro Hygiene)

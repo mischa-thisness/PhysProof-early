@@ -63,6 +63,19 @@ pure Lean kernel (`0 sorry`, `0` custom axioms):
 -/
 
 set_option autoImplicit false
+/-!
+## Scope note (integration review, 2026-11-12)
+
+Added when this module was integrated. It says what the declarations below state; nothing
+in the module was changed.
+
+* `SchwartzTwoPointTie T qft` uses only `qft.vacuum` and `qft.spectralMeasureH`, with an
+  existentially quantified map `R : SchwartzSpace4 → H`. It does not mention
+  `qft.fieldMap`, so it does not tie the Wightman fields or the Wightman functions to `T`.
+  Read "OS-to-Wightman reconstruction specification" and "realizing `T`" in this file as a
+  Gram and semigroup tie on some family of vectors, not as field reconstruction.
+-/
+
 noncomputable section
 
 open MeasureTheory Filter Topology
