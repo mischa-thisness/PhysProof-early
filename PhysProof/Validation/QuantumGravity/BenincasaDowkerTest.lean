@@ -171,6 +171,7 @@ PAPER: Surya, "The causal set approach to quantum gravity", Living Rev. Relativ.
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Foundations.Pregeometry.BenincasaDowkerAction
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -902,14 +903,6 @@ theorem bd_2d_w32_chain_step_matches_derived :
 #check bd_2d_w32_seven_chain_matches_derived
 #check bd_2d_w32_chain_step_matches_derived
 
-open Lean Elab Command in
-local elab "assert_pure_kernel " id:ident : command => do
-  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
-  let axioms ← collectAxioms n
-  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let nonStd := axioms.filter fun a => !std.contains a
-  if !nonStd.isEmpty then
-    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
 
 assert_pure_kernel bd_2d_chain_action_matches_derived
 assert_pure_kernel bd_action_coefficients_table_matches_derived

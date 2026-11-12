@@ -156,6 +156,7 @@ PAPER: PDG 2024, Navas et al., "Review of Particle Physics", Phys. Rev. D 110, 0
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.ParticlePhysics.HiggsTest
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -532,13 +533,6 @@ example :
       Set.Icc (982/1000 : ℝ) (983/1000) :=
   top_quark_yukawa_vev_identity_matches_derived.1
 
-local elab "assert_pure_kernel " n:ident : command => do
-  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
-  let axs ← Lean.collectAxioms name
-  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let extra := axs.toList.filter (fun a => !standard.contains a)
-  if !extra.isEmpty then
-    Lean.throwError "assert_pure_kernel failed: '{name}' depends on {extra}"
 
 /-- **ATLAS Run-1 top-quark combination matches derived Fermi-Yukawa and VEV-ratio bands.**
     Proves that both the Fermi-derived Yukawa squared `2 √2 G_F m_t²` and the VEV-ratio

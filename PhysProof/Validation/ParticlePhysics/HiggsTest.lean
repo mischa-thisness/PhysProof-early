@@ -119,6 +119,7 @@ PAPER: PDG 2022, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
 
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -480,13 +481,6 @@ example :
       Set.Icc (129/1000 : ℝ) (130/1000) :=
   higgs_val_fermi_quartic_matches_derived.1
 
-local elab "assert_pure_kernel " n:ident : command => do
-  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
-  let axs ← Lean.collectAxioms name
-  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let extra := axs.toList.filter (fun a => !standard.contains a)
-  if !extra.isEmpty then
-    Lean.throwError "assert_pure_kernel failed: '{name}' depends on {extra}"
 
 /-- **Derived Fermi-VEV square identity and quartic coupling match electroweak VEV bounds.**
     Proves the exact tree-level electroweak inverse-Fermi identity

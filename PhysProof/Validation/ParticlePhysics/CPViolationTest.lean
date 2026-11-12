@@ -169,6 +169,7 @@ PAPER: Jarlskog, "Commutator of the Quark Mass Matrices", Phys. Rev. Lett. 55, 1
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 import Mathlib.LinearAlgebra.UnitaryGroup
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -992,15 +993,6 @@ theorem cp_viol_w34_15sigma_j_matches_derived :
 #check cp_viol_w34_vud4_diff_matches_derived
 #check cp_viol_w34_15sigma_j_matches_derived
 
-local elab "assert_pure_kernel " n:ident : command => do
-  let name ← Lean.Elab.Command.liftCoreM <| Lean.Elab.realizeGlobalConstNoOverloadWithInfo n
-  let axs ← Lean.collectAxioms name
-  let standard : List Lean.Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let extra := axs.toList.filter (fun a => !standard.contains a)
-  if !extra.isEmpty then
-    Lean.throwError
-      "assert_pure_kernel failed: '{name}' depends on non-standard axiom(s) \
-       {extra} (only propext, Classical.choice, Quot.sound are allowed)."
 
 assert_pure_kernel ckm_unitarity_row1_matches_derived
 assert_pure_kernel three_generations_required_matches_derived

@@ -165,6 +165,7 @@ import PhysProof.Foundations.Metatheory.Soundness
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Physics.Quantum.BellTheorem
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 /- REFERENCES
 PAPER: Wheeler 1990
@@ -1043,6 +1044,23 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry kernel_simulable_by_bf
 assert_no_sorry it_from_bit_not_LHV_unconditional
+
+-- Pure-kernel flagship guards.
+-- Note: `universe_is_typechecker` and `it_from_bit_not_LHV_unconditional`
+-- transitively invoke `it_from_bit` / `gapDetectorUnary_correct`, which carry
+-- compiler-trust `_native.native_decide.ax_*` axioms (disclosed in Part VI), and
+-- `verified_digital_physics_bootstrap` mentions `Metatheory.HasType` (which
+-- carries `Metatheory.IsDefEq` in its type).
+-- Every theorem below is 100% pure kernel ({propext, Classical.choice, Quot.sound}):
+assert_pure_kernel kernel_simulable_by_bf
+assert_pure_kernel landauerBound_pos
+assert_pure_kernel landauer_unit_matches_derived
+assert_pure_kernel landauer_bridge
+assert_pure_kernel digital_physics_bootstrap
+assert_pure_kernel all_reductions_are_physical
+assert_pure_kernel it_from_bit_not_LHV
+assert_pure_kernel kernel_verified_roundtrip
+assert_pure_kernel verified_kernel_roundtrip
 end PhysProof
 -- ============================================================
 
