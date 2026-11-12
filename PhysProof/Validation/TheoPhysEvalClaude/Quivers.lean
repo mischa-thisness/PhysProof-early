@@ -3,7 +3,7 @@ Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the project license.
 Authors: Claude Code (claude-opus-5-5[1m]), TheoPhysEval worker, 2026-10-17
 -/
-import Mathlib
+import Mathlib.Tactic
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 

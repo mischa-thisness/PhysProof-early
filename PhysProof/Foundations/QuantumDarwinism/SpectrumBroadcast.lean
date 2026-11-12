@@ -87,7 +87,6 @@ breaks: The slips capture redundant, distinguishable records and the discord-abo
 </svg>
 -/
 
-import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.Redundancy
 import Mathlib.Util.AssertNoSorry
 

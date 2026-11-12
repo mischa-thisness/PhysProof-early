@@ -90,7 +90,19 @@ breaks: the dial image fits an abelian rotation and loses the non-abelian conjug
 </svg>
 -/
 
-import Mathlib
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Geometry.Manifold.Instances.Icc
+import Mathlib.Geometry.Manifold.Sheaf.Basic
+import Mathlib.Geometry.Manifold.VectorField.Pullback
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic
+import Mathlib.Topology.Instances.ZMod
+import Mathlib.Topology.Separation.CompletelyRegular
 import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES

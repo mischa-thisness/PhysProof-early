@@ -63,7 +63,7 @@ breaks: Shows the conjugation-invariant character and the 3-color rep, but not i
 </svg>
 -/
 
-import Mathlib
+import Mathlib.MeasureTheory.Function.L2Space
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Algebra.LieGroup.SOConnectivity

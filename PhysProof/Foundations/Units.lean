@@ -76,7 +76,20 @@ breaks: The tag shows the seven-slot exponent bookkeeping and its reversibility,
 </svg>
 -/
 
-import Mathlib
+import Mathlib.Algebra.Order.Archimedean.Real.Hom
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Rat
+import Mathlib.Algebra.Ring.IsFormallyReal
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+import Mathlib.Tactic
+import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 PAPER: Buckingham 1914

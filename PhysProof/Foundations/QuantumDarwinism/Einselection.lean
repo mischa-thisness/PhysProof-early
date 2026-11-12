@@ -101,7 +101,8 @@ breaks: Carbon copies are independent classical imprints, whereas the real 'smea
 </svg>
 -/
 
-import Mathlib
+import Mathlib.RingTheory.Coalgebra.IsFrobenius
+import Mathlib.RingTheory.HopfAlgebra.Basic
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel

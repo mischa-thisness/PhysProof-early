@@ -93,7 +93,13 @@ breaks: The odds-summary-sheet picture is classical probability — it loses qua
 </svg>
 -/
 
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.TensorProduct
+import Mathlib.Analysis.InnerProductSpace.Trace
+import Mathlib.RingTheory.Etale.Weakly
+import Mathlib.RingTheory.Flat.TorsionFree
+import Mathlib.RingTheory.SimpleRing.Principal
+import Mathlib.RingTheory.TotallySplit
+import Mathlib.Tactic
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel

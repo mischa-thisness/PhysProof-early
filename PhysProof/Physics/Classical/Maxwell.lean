@@ -130,7 +130,7 @@ declarations are fully proved with no remaining sorries, and regression guards v
 assert_no_sorry lock this sorry-free status against future regressions.
 -/
 
-import Mathlib
+import Mathlib.Analysis.Complex.Circle
 import PhysProof.Physics.Classical.YangMillsClassical
 import PhysProof.Foundations.Convention
 import Mathlib.Util.AssertNoSorry
