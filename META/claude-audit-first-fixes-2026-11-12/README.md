@@ -61,3 +61,9 @@ Not done, on purpose:
 - README edits were applied by exact-match replacement with a count assertion per edit; the
   AUTO-STATE marker count is 102 before and after.
 - No Lean file changed, so no build was run.
+
+## Follow-up, 2026-11-12 02:10Z
+
+Mischa answered the two held questions with "Make decisions you see as best". Row A12 and
+the A3 dated sentence in `README.md` were then updated; the record is
+`META/claude-audit-held-decisions-2026-11-12/README.md`.
