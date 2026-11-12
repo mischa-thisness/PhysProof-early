@@ -211,6 +211,7 @@ import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.CondensedMatter.BCSGapRatio
 import PhysProof.Physics.CondensedMatter.JosephsonRelation
 import PhysProof.Validation.CondensedMatter.GrapheneQHETest
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -713,14 +714,6 @@ example : cmbench_w7_quantumMetrologyProduct = 4 * 10 ^ 24 / 662607015 :=
 #check cmbench_w7_quantum_metrology_triangle_matches_derived
 #check cmbench_w7_bcs_tin_al_precise_enclosure_matches_derived
 
-open Lean Elab Command in
-local elab "assert_pure_kernel " id:ident : command => do
-  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
-  let axioms ← collectAxioms n
-  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let nonStd := axioms.filter fun a => !std.contains a
-  if !nonStd.isEmpty then
-    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
 
 /-! ## Session 990: Landauer conductance quantum duality and BCS quasiparticle / Sn–Al mean derived bridges -/
 

@@ -219,6 +219,7 @@ PAPER: Tiesinga, Mohr, Newell, Taylor, "CODATA Recommended Values of the Fundame
 -/
 
 import PhysProof.Validation.TestablePrediction
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -828,14 +829,6 @@ example : gqhe_w7_diracHallConductance 0 * graphene_qhe_diracHallResistance 0 = 
 #check gqhe_w7_hall_conductance_spacing_matches_derived
 #check gqhe_w7_bilayer_exclusion_and_sdh_phase_matches_derived
 
-open Lean Elab Command in
-local elab "assert_pure_kernel " id:ident : command => do
-  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
-  let axioms ← collectAxioms n
-  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let nonStd := axioms.filter fun a => !std.contains a
-  if !nonStd.isEmpty then
-    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
 
 /-! ## Session 990: Dirac plateau resistance step drops and inverse-resistance harmonic progression derived bridges -/
 

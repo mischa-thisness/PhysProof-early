@@ -186,6 +186,7 @@ PAPER: Taylor & Witt, "New International Electrical Reference Standards Based on
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 import PhysProof.Physics.CondensedMatter.JosephsonRelation
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -849,14 +850,6 @@ example : jos_w7_shapiroHarmonicMicroVolt 1 10 = shapiroStepMicroVolt :=
 #check jos_w7_condensate_winding_and_reciprocal_matches_derived
 #check jos_w7_ac_phase_and_shapiro_ladder_matches_derived
 
-open Lean Elab Command in
-local elab "assert_pure_kernel " id:ident : command => do
-  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
-  let axioms ← collectAxioms n
-  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let nonStd := axioms.filter fun a => !std.contains a
-  if !nonStd.isEmpty then
-    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
 
 /-! ## Session 990: AC Josephson frequency inversion, 1e step exclusion, and CGPM-1988 / SI-2019 offset derived bridges -/
 

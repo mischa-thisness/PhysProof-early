@@ -156,6 +156,7 @@ PAPER: Meissner, "Black-hole entropy in loop quantum gravity", Class. Quantum Gr
 
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.QuantumGravity.ImmirziBarberoTest
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -587,14 +588,6 @@ example : lqc_w5_modifiedFriedmannFactor 1 1 = 0 := by
 #check lqc_w5_bounce_friedmann_null_matches_derived
 #check lqc_w5_area_gap_critical_density_bridge_matches_derived
 
-open Lean Elab Command in
-local elab "assert_pure_kernel " id:ident : command => do
-  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
-  let axioms ← collectAxioms n
-  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let nonStd := axioms.filter fun a => !std.contains a
-  if !nonStd.isEmpty then
-    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
 
 assert_pure_kernel lqc_critical_density_matches_derived
 assert_pure_kernel lqc_area_gap_matches_derived

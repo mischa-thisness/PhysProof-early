@@ -194,6 +194,7 @@ PAPER: Ashtekar, Baez, Corichi, Krasnov, "Quantum Geometry and Black Hole Entrop
 import PhysProof.Validation.TestablePrediction
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Real.Pi.Bounds
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -1061,14 +1062,6 @@ theorem immirzi_w32_gamma_mean_matches_derived :
 #check immirzi_w32_area_diff_matches_derived
 #check immirzi_w32_gamma_mean_matches_derived
 
-open Lean Elab Command in
-local elab "assert_pure_kernel " id:ident : command => do
-  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
-  let axioms ← collectAxioms n
-  let std : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
-  let nonStd := axioms.filter fun a => !std.contains a
-  if !nonStd.isEmpty then
-    throwError "'{n}' depends on non-standard or project axioms: {nonStd.toList}"
 
 assert_pure_kernel immirzi_dreyer_matches_derived
 assert_pure_kernel immirzi_val_abck_dreyer_band_matches_derived
