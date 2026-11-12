@@ -1151,6 +1151,15 @@ import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFirstMoment
 import PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteRegion
 import PhysProof.Physics.QFT.FreeField.SegalSmearingStrongContinuity
+import PhysProof.Physics.QFT.FreeField.TubeDensity.Defs
+import PhysProof.Physics.QFT.FreeField.TubeDensity.Transmutation
+import PhysProof.Physics.QFT.FreeField.TubeDensity.GaussianDecay
+import PhysProof.Physics.QFT.FreeField.TubeDensity.Lerch
+import PhysProof.Physics.QFT.FreeField.TubeDensity.ExpMoments
+import PhysProof.Physics.QFT.FreeField.TubeDensity.Pieces
+import PhysProof.Physics.QFT.FreeField.TubeDensity.Reduction
+import PhysProof.Physics.QFT.FreeField.TubeDensity.Density
+import PhysProof.Physics.QFT.FreeField.TubeDensity.Refutation
 import PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian
 
 -- ============================================================
