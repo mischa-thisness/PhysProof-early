@@ -14,7 +14,9 @@ contagion: 0
 ---
 # GapCorrectnessStructureNative
 
-~47 native_decide verification proofs + BF input-insensitivity infrastructure.
+Native-evaluation verification proofs (about 47 once, 7 since sessions 787,
+904 and 2026-11-09 moved the rest to the kernel; see the TRUST BASE banner
+below) + BF input-insensitivity infrastructure.
 -/
 
 /- NARRATIVE

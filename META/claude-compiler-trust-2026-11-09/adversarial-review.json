@@ -1,0 +1,262 @@
+{
+ "note": "Adversarial review (2026-11-11) of commit 9743cea60: two lenses, each finding checked by two skeptics told to refute it. Condensed.",
+ "findings": [
+  {
+   "id": "F1",
+   "title": "assert_native_axiom_count accepts any axiom whose name has a `_native` component, including a hand-written proof of False",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "PhysProof/Util/AssertNativeCount.lean:34-39 (isGeneratedNativeAxiom), 43-51 (docstring), 56-58 (filter)",
+   "scenario": "Probe 1 (probes/Soundness1.lean) declares `axiom cheat._native.native_decide.ax_1_1 : False` and `axiom \u00ab_native\u00bb : \u2200 p, p`. It proves `(1:Nat) = 2` and `(0:Nat) = 1` from them, and both pass `assert_native_axiom_count ... = 1`. Probe 2 (probes/Soundness2.lean) has no `axiom` keyword in the source: `run_cmd liftCoreM <| addDecl (.axiomDecl {name := `PhysProof.Evil.t._native.native_decide.ax_1_1, type := False ...})`. The theorem proves 1 = 2, `#print axioms` prints the same shape as a real native_decide closure, `assert_native_axiom_count PhysProof.Evil.t = 1` passes, and lean exits 0. The docstring says the command fails 'unless foo rests on exactly N generated native-evaluation axioms and on no other axiom' and that 'a project axiom entering the closure' fails. isGeneratedNativeAxiom's docstring says it is 'True for an axiom that Lean.Meta.nativeEqTrue generated'. Both are false: the only test is the name. The same commit widens AxiomCooccurrence.isGeneratedNativeAxiom and AxiomCarriers.carrierCensus to the same name test, so such an axiom is also left out of declared debt. No gate compares the environment's `_native` count (32) with the source tactic count; that agreement was measured once, not enforced.",
+   "suggested_fix": "At minimum, require the structural shape nativeEqTrue produces. The name must be `<existing decl>._native.<native_decide|decide|bv_decide>.ax_<n>_<m>`, with the prefix declared in the same module, and the type must be `@Eq Bool e Bool.true` with `e` closed. Add a source/env lint that refuses any `axiom` or metaprogram-added axiom with a `_native` component that the generated-name shape does not account for, or gate on environment `_native` count == source tactic-site count. State in the docstring that the identification is by name and shape, not provenance.",
+   "lens": "lean-and-claims",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "title": "Pin prose says the build fails if any other non-standard axiom enters, but the pin passes over a #15226 table drop in an importer",
+   "severity": "false-report",
+   "status": "CONFIRMED",
+   "file_line": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:780-782; META/claude-compiler-trust-2026-11-09/README.md:19-20",
+   "scenario": "I compiled tests/compiled-honesty/TableDrop.lean as module TDropR6 and imported it. In the importer, `assert_native_axiom_count PhysProof.CompiledHonesty.s11 = 0`, `s17 = 0` and `s22 = 0` all pass, although each theorem rests on the axiom `Opq` through a structure field type. `#print axioms s11` prints 'does not depend on any axioms'. The other 45 assertions fail correctly. The command's own docstring discloses that it inherits collectAxioms' table reading. The comment beside the four pins says 'the build fails if it drifts or if any other non-standard axiom enters', and the README says the build fails unless the declaration rests 'on no other non-standard axiom'. Neither has the qualifier. The four pinned declarations are in exactly the exposed position: an importer of the GapCorrectness* modules.",
+   "suggested_fix": "Carry the docstring's caveat into the FuelBoundedAgreeBF comment and the README: the pin reads the imported axiom tables, and the census table check is the backstop. Or have the command run a table-free walk.",
+   "lens": "lean-and-claims",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "title": "FuelBoundedAgreeBF still says the three bitmap theorems carry assert_no_sorry only, though this commit pins them with assert_native_axiom_count",
+   "severity": "false-report",
+   "status": "CONFIRMED",
+   "file_line": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:10, 110, 531, 543, 555 (pins at 783-786)",
+   "scenario": "The commit rewrote the counts (23 to 17) in each of these sentences but kept 'so they carry assert_no_sorry only' (desc and module doc), 'it is guarded by `assert_no_sorry` only' (gapDetectorBitmap_meets_gapOracle docstring) and '`assert_no_sorry` only' (both twins). gapDetectorBitmap_meets_gapOracle, it_from_bit_bitmap_on_finset and it_from_bit_via_meets_bitmap now also carry `assert_native_axiom_count ... = 17`. The docstring at 524-531 contradicts itself: 'pinned by `assert_native_axiom_count` below ... so it is guarded by `assert_no_sorry` only'. The desc is published to the dashboard.",
+   "suggested_fix": "Replace 'assert_no_sorry only' with 'assert_no_sorry and assert_native_axiom_count (not assert_pure_kernel)' in the five places.",
+   "lens": "lean-and-claims",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "title": "kernel-trust lexer misreads `/-/` as a nested comment and blanks VericodingTest.lean from line 1804 to EOF",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "scripts/detect-kernel-trust-extension.py:577 and :608 (split_code_and_prose); live trigger PhysProof/Validation/VericodingTest.lean:1804",
+   "scenario": "Lean's whitespace parser skips the character right after `/-`, so `/-/-- text -/` is a plain comment that closes at its first `-/`. The detector's lexer opens at `/-`, then counts the `/-` inside `/--` as a nested opener (depth 2). The closing `-/` only brings it back to depth 1, so it never reaches depth 0 again. Any native_decide, decide +native, implemented_by or unsafe after VericodingTest.lean:1804 is invisible to the counter the commit equates with the environment.",
+   "suggested_fix": "Mirror Lean: after opening `/-` at depth 0, consume the next character unconditionally (unless it is `-` or `!` for a doc comment). Also add the `/-/` shape to the fixture.",
+   "lens": "detectors",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "title": "kernel-trust lexer opens a string at a char literal `'\"'` and at raw strings, then blanks code across lines",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "scripts/detect-kernel-trust-extension.py:620-621 (and in-string escape handling at :596-602)",
+   "scenario": "After `def q : Char := '\"'` (or `'\\\"'`, `r\"C:\\\"`, `r#\"a\"b\"#`), the lexer is inside a string until the next `\"`, which may be many lines later. Every native_decide in between is blanked. The parity then flips, so later ones can vanish too.",
+   "suggested_fix": "Recognise char literals (`'` + char-or-escape + `'`) and raw strings (`r#*\"...\"#*`) before the `\"` rule. Add D and F style negatives to kernel_trust_fixture.lean.",
+   "lens": "detectors",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "title": "compiler-trust-scan blanks comments before strings, so `--` or `/-` inside a string (or `/-` in a line comment) hides real native_decide uses",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "scripts/compiler-trust-scan.py:123-128 (blank_comments) applied at :142 before STRING_RE at :154",
+   "scenario": "`theorem a1 : \"--\".length = 2 := by native_decide` loses the use, because `--\"...native_decide` is blanked as a line comment. `def opener : String := \"/-\"`, or a line comment `-- the token /- ...`, blanks everything up to the next `-/` (a following docstring), hiding the native_decide theorems in between. The new docstring says the count excludes 'comments, strings and Name literals', but the ordering means string contents are lexed as comment syntax.",
+   "suggested_fix": "Replace blank_comments + STRING_RE with a single left-to-right lexer that handles strings, line comments and nested block comments together, or reuse kernel-trust's split_code_and_prose once F1/F2 are fixed. Add A and B shapes to the self-test.",
+   "lens": "detectors",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "F4",
+   "title": "compiler-trust self-test native-count check asserts only cardinality; a one-character mutant passes while the live count drops to 0",
+   "severity": "fail-open",
+   "status": "CONFIRMED",
+   "file_line": "scripts/compiler-trust-scan.py:245-255",
+   "scenario": "The assertion is `len(native_uses) != 1` and never checks WHICH match was counted. In the mutant, the lookbehind class `[\\w.'`]` becomes `[\\w.' ]` (space instead of backtick). The real `by native_decide` is then excluded and the Name-literal decoy is counted instead, so the total is still 1. The self-test prints 'PASSED (7 assertions ... 1 native-count check ...)' while the scanner reports 0 of the live tree's 32 uses. The failure message says 'expected 1 tactic use', but the test never establishes that a tactic use was counted.",
+   "suggested_fix": "Assert the counted line set equals {2} (the tactic line), not just the length. Add a positive whose native_decide sits on its own line after `by` (the dominant live form).",
+   "lens": "detectors",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "F5",
+   "title": "compiler-trust-scan's new docstring says comments and strings are excluded, but nested block comments and Lean multi-line strings are counted",
+   "severity": "false-report",
+   "status": "CONFIRMED",
+   "file_line": "scripts/compiler-trust-scan.py:13-15 (docstring added by 9743cea60), :93 (STRING_RE excludes raw newlines), :126 (non-greedy `/-.*?-/`)",
+   "scenario": "`/- outer /- inner -/ native_decide still comment -/` counts 1, because the non-greedy match ends at the inner `-/`. A string literal with a raw newline (legal in Lean), such as `\"first\\nnative_decide second\"`, counts 1, because STRING_RE refuses unescaped newlines. A prose mention of native_decide in either place inflates the count above the environment's.",
+   "suggested_fix": "Same single-pass lexer as F3, with nesting depth and multi-line strings. Or narrow the docstring to 'single-line strings and non-nested comments'.",
+   "lens": "detectors",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "F6",
+   "title": "README/docstring blame AxiomCarriers.isGeneratedName for misfiling decide +native/bv_decide axioms, but that predicate already excluded every `_native` name",
+   "severity": "false-report",
+   "status": "CONFIRMED",
+   "file_line": "META/claude-compiler-trust-2026-11-09/README.md:27-29; PhysProof/Util/AxiomCarriers.lean:185-188,225",
+   "scenario": "`isGeneratedName` begins with `u.isInternalDetail`, and `Name.isInternalDetail` is true whenever any prefix component starts with `_`, which `_native` does. So `PhysProof.x._native.decide.ax_1_1` was classified generated before the change, and the edited `_native` clause is dead code. The README says isGeneratedName 'would have filed a decide +native or bv_decide axiom as declared debt'. That is untrue of that predicate. The real behavioural fix in AxiomCarriers is the carrierCensus filter at line 287, which the README does not name.",
+   "suggested_fix": "Reword the README bullet and the docstring: isGeneratedName was already correct through isInternalDetail; the census filter (line 287) and AxiomCooccurrence.isGeneratedNativeAxiom were the defective sites.",
+   "lens": "detectors",
+   "skeptics": [
+    {
+     "refuted": false,
+     "reproduced": true
+    },
+    {
+     "refuted": false,
+     "reproduced": true
+    }
+   ]
+  },
+  {
+   "id": "F7",
+   "title": "Sibling classifier proof-declaration-audit.py still files decide +native / bv_decide axioms as declared axioms",
+   "severity": "false-report",
+   "status": "CONFIRMED",
+   "file_line": "scripts/proof-declaration-audit.py:37 (not touched by 9743cea60)",
+   "scenario": "`axiom_category` recognises only `._native.native_decide.`, so `PhysProof.x._native.decide.ax_1_1` and `PhysProof.x._native.bv_decide.ax_1_5` (the real 4.36 names) come back as `other_declared_axiom`. This is the misfiling the commit says it removed ('no longer filed as declared debt'), still present in another counter. There is no live instance today, because all 32 env axioms are native_decide.",
+   "suggested_fix": "Key on a `._native.` component (or the name starting with `_native.`) as the Lean classifiers now do. Add a decide +native name to tests/test-proof-declaration-audit.py.",
+   "lens": "detectors",
+   "skeptics": [
+    {
+     "refuted": true,
+     "reproduced": true
+    },
+    {
+     "refuted": true,
+     "reproduced": true
+    }
+   ]
+  }
+ ],
+ "cosmetic": [
+  {
+   "id": "F4",
+   "title": "ScanChecks and Native dashboard blocks still state 25 and ~47 native_decide proofs beside the counts this commit corrected",
+   "file_line": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:17, 22, 96; PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:17, 101",
+   "suggested_fix": "Update the two dashboard bodies and the ScanChecks NARRATIVE to the live counts (18 of 23 in ScanChecks, 7 of 12 in Native), or move them below the banner as history.",
+   "lens": "lean-and-claims"
+  },
+  {
+   "id": "F5",
+   "title": "README says AxiomCarriers.isGeneratedName would have filed decide +native / bv_decide axioms as declared debt; isInternalDetail already excluded them",
+   "file_line": "META/claude-compiler-trust-2026-11-09/README.md:27-29; PhysProof/Util/AxiomCarriers.lean:184-188, 224-225",
+   "suggested_fix": "Attribute the fix to carrierCensus (and AxiomCooccurrence.isGeneratedNativeAxiom). Say that isGeneratedName's component clause was already subsumed by isInternalDetail.",
+   "lens": "lean-and-claims"
+  },
+  {
+   "id": "F6",
+   "title": "'The prose said 23 in five places' and 'public escape-site count moves from 34 to 32' do not match the tree",
+   "file_line": "META/claude-compiler-trust-2026-11-09/README.md:23, 64; commit message of 9743cea60",
+   "suggested_fix": "Say 'nine places'. Say the published kernel-trust count moves from 37 (detector) to 32, and the environment count from 34 to 32.",
+   "lens": "lean-and-claims"
+  },
+  {
+   "id": "F8",
+   "title": "The three 'native counts' measure different units; they agree at 32 only because of this tree's shape, and nothing enforces it",
+   "file_line": "scripts/detect-kernel-trust-extension.py:822-825 (one site per line per kind); scripts/compiler-trust-scan.py:154 (one per token); README 'One count, from three counters'",
+   "suggested_fix": "State the unit of each counter, or add a check that compares the per-decl lexical site list with the census's `_native` parents instead of the totals.",
+   "lens": "detectors"
+  }
+ ],
+ "attacks_that_failed": {
+  "lean-and-claims": [
+   "sorry in the closure: assert_native_axiom_count refuses with `also depends on [sorryAx]` (Soundness1.lean)",
+   "plain hand-written project axiom without a `_native` component: refused",
+   "Lean.ofReduceBool bypass: the constant does not exist on v4.36.0-rc2; a theorem that tries it ends up on sorryAx and is refused",
+   "decide +native naming: generated as `<decl>._native.decide.ax_1_1` and counted, as the docstrings claim; bv_decide goes through nativeEqTrue with tactic name `bv_decide` (toolchain Bitblast.lean:40)",
+   "17 re-measured: gapDetectorBitmap_correct and its three consequences each rest on exactly 17 `_native` axioms plus the standard three; by module 2 Computation / 1 Native / 14 ScanChecks, matching the prose",
+   "32 in the environment re-measured (import PhysProof): 32 `_native` constants, all axioms: ScanChecks 18, Native 7, Frames 5, Computation 2, matching the ledger and both banners; 42-10=32, 12-4-1=7, 23-4-1=18 hold",
+   "s904 attribution: commit 560e36c71 converted 8 sites, 4 each in Native and ScanChecks, as the ledger update says; 'session 905 counted 23' refers to 905m (2026-09-15, Mac line), which predates s904 (09-17/18), so 'later conversions brought it down' is chronologically right; only phase6_on_scanResult_verified was in the closure (18 to 17)",
+   "converted proofs: #print axioms on phase6_output_verified and phase6_on_scanResult_verified gives only propext, Classical.choice and Quot.sound; their docstrings ('kernel-checked', 'standard axioms only') are now true",
+   "timings: decide +kernel type-checking took 35 ms (output) and 9 ms (on_scanResult), and the whole probe ran 0.67 s wall with the import, consistent with 'about 40 ms / 15 ms' and 'about a second with the import'",
+   "detector counts: on an archive copy of 9743cea60, detect-kernel-trust-extension.py reports 32 and compiler-trust-scan.py reports 32; both self-tests pass, and reverting either pattern makes its self-test fail",
+   "stale-number grep: '23 native_decide' survives only in dated records (JOURNAL, META audits, lei-audit, claim-audit.json snapshot, Papers/bootstrap about it_from_bit at s738); 'All 12 sites' / 'All 23 sites' no longer appear outside this commit's own description"
+  ],
+  "detectors": [
+   "Qualified, parenthesised or quoted forms: `(native_decide)`, `<;>native_decide`, `` `(tactic| native_decide) `` and `\u00b7 native_decide` all still match the new lookbehind `(?<![\\w.'`])`. No real tactic syntax puts a backtick, `.`, `'` or word character directly before native_decide.",
+   "Name-literal fixtures are load-bearing: reverting the kernel-trust pattern fails the new not-a-site check (k1). Reverting the compiler-trust pattern and/or its string blanking fails the native-count check (c1 5, c2 2, c3 3, c7 3), as the commit says.",
+   "STRING_RE's backslash-newline gap is load-bearing: mutant c5 (`\\\\.` instead of `\\\\[\\s\\S]`) fails, counting 3.",
+   "The new decide +native positive is load-bearing: removing decide_native_sites fails fraud_undisclosed_decide_native (k3).",
+   "Live per-site agreement: both scanners list the same 32 (file, line) sites, and their 32 decl names equal the parents of the 32 `_native` env axioms. On the live tree compiler-trust's comment/string blanking hides no code (0 lost lines vs kernel-trust's view).",
+   "`_native` classifier on the live env: probe over `import PhysProof` + AssertNativeCount finds exactly 32 constants with a `_native` component, all `axiom`s named `<decl>._native.native_decide.ax_1_1`. There are no non-axiom `_native` constants, and no other axiom name mentions native/ofReduce (Lean.ofReduceBool/ofReduceNat/trustCompiler no longer exist in 4.36). Nothing is misclassified.",
+   "Lean 4.36 naming claim verified: `decide +native` produces `<decl>._native.decide.ax_1_1` and `bv_decide` produces `<decl>._native.bv_decide.ax_1_5`, so the `_native` component covers all three tactics as the docstrings say.",
+   "Count claims re-measured: on parent 22702f92e the old patterns give compiler-trust 38 and kernel-trust 37, and the new patterns give 34. On 9743cea60 both give 32. Note: on this tree the old patterns also give 32, because the commit removed the three Name literals itself.",
+   "Dropping `.` from only the lookbehind (c4) or only the lookahead (c6) still passes the self-test, because each half alone excludes `t._native.native_decide.ax_1_1`. This is redundancy, not a gap.",
+   "NOTE (not a finding, not this lens): worktree `git status` shows ` M .honesty-self-test.json` (timestamp-only change, mtime 2026-11-11 15:28:35). This lens wrote nothing in the worktree. Evidence and notes: /home/mischa/projects/PhysProof-scratch/claude-honesty-validation-lean436/review-item6/detectors/notes.md"
+  ]
+ }
+}

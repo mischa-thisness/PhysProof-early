@@ -1,0 +1,12 @@
+'PhysProof.Evil.bad' depends on axioms: [PhysProof.Evil.cheat._native.native_decide.ax_1_1]
+Soundness1.lean:14:0: error: assert_native_axiom_count failed: 'PhysProof.Evil.bad' also depends on [PhysProof.Evil.cheat._native.native_decide.ax_1_1], which is neither standard nor a generated native axiom.
+'PhysProof.Evil.bad2' depends on axioms: [PhysProof.Evil._native]
+Soundness1.lean:16:0: error: assert_native_axiom_count failed: 'PhysProof.Evil.bad2' also depends on [PhysProof.Evil._native], which is neither standard nor a generated native axiom.
+Soundness1.lean:19:8: warning: declaration uses `sorry`
+Soundness1.lean:20:0: error: assert_native_axiom_count failed: 'withSorry' also depends on [sorryAx], which is neither standard nor a generated native axiom.
+Soundness1.lean:23:0: error: assert_native_axiom_count failed: 'withPlain' also depends on [plainAx], which is neither standard nor a generated native axiom.
+Soundness1.lean:25:2: error(lean.unknownIdentifier): Unknown identifier `Lean.ofReduceBool`
+'viaOfReduceBool' depends on axioms: [sorryAx]
+Soundness1.lean:27:0: error: assert_native_axiom_count failed: 'viaOfReduceBool' also depends on [sorryAx], which is neither standard nor a generated native axiom.
+'nd' depends on axioms: [nd._native.native_decide.ax_1_1]
+'dn' depends on axioms: [dn._native.decide.ax_1_1]

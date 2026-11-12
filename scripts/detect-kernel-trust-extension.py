@@ -606,10 +606,22 @@ def split_code_and_prose(s: str):
             continue
         # depth == 0, not in line comment, not in string
         if s[i:i + 2] == "/-":
+            # Lean consumes the character after an opening `/-` before it looks
+            # for `/-` or `-/` again (Parser/Basic.lean `whitespace`), so `/-/--`
+            # is ONE comment, not two nested ones. Reading it as two blanked
+            # PhysProof/Validation/VericodingTest.lean from line 1804 to the end
+            # (adversarial review, 2026-11-09). `/--` and `/-!` take the same path.
             depth = 1
             emit(" ", False)
             emit(" ", False)
             i += 2
+            if i < n:
+                if s[i] == "\n":
+                    code.append("\n")
+                    prose.append("\n")
+                else:
+                    emit(s[i], False)
+                i += 1
             continue
         if s[i:i + 2] == "--":
             in_line = True
@@ -617,6 +629,27 @@ def split_code_and_prose(s: str):
             emit(" ", False)
             i += 2
             continue
+        # A char literal (`'"'`, `'\\''`) is not the start of a string, and a raw
+        # string (`r"..."`, `r#"..."#`) has no escapes. A `'` that follows an
+        # identifier character is part of the identifier (`h'`).
+        if c == "'" and (i == 0 or not _ident_char(s[i - 1])):
+            m = CHAR_LITERAL_RE.match(s, i)
+            if m:
+                for ch in m.group(0):
+                    emit(ch, False)
+                i = m.end()
+                continue
+        if c == "r" and (i == 0 or not _ident_char(s[i - 1])):
+            m = RAW_STRING_RE.match(s, i)
+            if m:
+                for ch in m.group(0):
+                    if ch == "\n":
+                        code.append("\n")
+                        prose.append("\n")
+                    else:
+                        emit(ch, False)
+                i = m.end()
+                continue
         if c == '"':
             in_str = True
             emit(c, False)
@@ -625,6 +658,14 @@ def split_code_and_prose(s: str):
         emit(c, True)
         i += 1
     return "".join(code), "".join(prose)
+
+
+def _ident_char(ch):
+    return ch.isalnum() or ch in "_'!?." or ord(ch) > 127
+
+
+CHAR_LITERAL_RE = re.compile(r"""'(?:\\(?:[\\'"nrt0]|x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4})|[^\\\n'])'""")
+RAW_STRING_RE = re.compile(r'r(#*)"(?:.|\n)*?"\1')
 
 
 def find_lean_files(root):
@@ -1225,6 +1266,7 @@ SELF_TEST_POSITIVE = {
     "fraud_named_only_native": "underdisclosed-kernel-escape",
     # 2026-11-09: the first positive for the `decide +native` spelling.
     "fraud_undisclosed_decide_native": "undisclosed-kernel-escape",
+    "fraud_after_tricky_lexemes": "undisclosed-kernel-escape",
     "fraudUnsafeHelper": "undisclosed-kernel-escape",
     "fraudSwappedImplFast": "undisclosed-kernel-escape",
     # s738 audit pin: the escape belongs to the anonymous `example`, not to

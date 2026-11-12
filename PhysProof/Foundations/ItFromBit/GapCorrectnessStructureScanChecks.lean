@@ -14,12 +14,14 @@ contagion: 0
 ---
 # GapCorrectnessStructureScanChecks
 
-25 native_decide proofs verifying the scan-body's tape behavior in all
-(c8, c9) configurations.
+Exhaustive checks of the scan-body's tape behavior in all (c8, c9)
+configurations: 25 by native_decide originally, 18 since sessions 904 and
+2026-11-09 moved seven to the kernel (see the TRUST BASE banner below).
 -/
 
 /- NARRATIVE
-This file contains the 25 native_decide checks that pin down the exact
+This file contains the exhaustive checks (25 native_decide at the time, 18
+now) that pin down the exact
 tape behavior of the Brainfuck scan-loop body, one step before the full
 loop iteration -- the load-bearing computational verification that the
 logical-assembly proof in Structure can cite as a black box. The four

@@ -11,8 +11,9 @@ substitution does not show up in `#print axioms`
 The native result itself DOES appear in the axiom closure: Lean 4.36 uses
 generated per-use `<declaration>._native.<tactic>.ax...` axioms; older Lean
 used `Lean.ofReduceBool`. This scanner's `native_decide_uses` is a lexical
-count of that spelling only, as a tactic call (comments, strings and `Name`
-literals excluded). The companion `detect-kernel-trust-extension.py`
+count of that spelling only, as a tactic call: comments (nested), strings, raw
+strings, char literals and `Name` literals are excluded by the same single-pass
+lexer `detect-kernel-trust-extension.py` uses. The companion `detect-kernel-trust-extension.py`
 covers `decide +native`, `bv_decide` and generated-axiom references. Neither
 source scan establishes a theorem's compiled transitive axiom dependencies.
 The authoritative count is the environment's: the generated `_native` axioms
@@ -90,7 +91,24 @@ TRUST_ATTRS = {"csimp", "implemented_by", "extern"}
 # one string literal in PhysProof/Util and reported 38 where the environment
 # had 34 generated axioms.
 NATIVE_DECIDE_RE = re.compile(r"(?<![\w.'`])native_decide(?![\w.'])")
-STRING_RE = re.compile(r'"(?:[^"\\\n]|\\[\s\S])*"')  # escapes include `\`-newline gaps
+
+
+def _lean_code_view():
+    """The single-pass Lean lexer of detect-kernel-trust-extension.py: nested block
+    comments, line comments, strings, raw strings and char literals blanked in one
+    left-to-right pass, as Lean reads them. Blanking comments with a regex and
+    strings with another let a `--` inside a string, or a `/-` inside a comment,
+    hide a real use (adversarial review, 2026-11-09)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "kernel_trust_lexer", os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                           "detect-kernel-trust-extension.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return lambda text: module.split_code_and_prose(text)[0]
+
+
+LEAN_CODE_VIEW = _lean_code_view()
 
 
 def read(path):
@@ -151,8 +169,9 @@ def scan(root: str):
                         "line": line,
                         "text": raw.split("\n")[line - 1].strip()[:160],
                     })
-            for m in NATIVE_DECIDE_RE.finditer(STRING_RE.sub(_blank_keep_lines, code)):
-                native.append({"file": rel, "line": code[: m.start()].count("\n") + 1})
+            lexed = LEAN_CODE_VIEW(raw)
+            for m in NATIVE_DECIDE_RE.finditer(lexed):
+                native.append({"file": rel, "line": lexed[: m.start()].count("\n") + 1})
     sites.sort(key=lambda s: (s["file"], s["line"]))
     return sites, native
 
@@ -239,20 +258,26 @@ def self_test() -> int:
         sites_b, _ = scan(prose_only)
         if bool(sites) == bool(sites_b):
             fails.append("ARMS DID NOT SEPARATE: fraud and prose-only corpora agreed")
-        # native count (2026-11-09): one real tactic call counts; a Name
-        # literal, a string literal (including a `\`-newline gap) and a
-        # generated-axiom name do not.
+        # native count (2026-11-09): real tactic calls count, on the `by` line and
+        # on their own line; a Name literal, strings (with a `--`, a `/-` and a
+        # `\`-newline gap inside), a comment holding `/-`, a char literal and a
+        # generated-axiom name do not. The exact line set is asserted.
         native_dir = os.path.join(tmp, "native")
         os.makedirs(native_dir)
         with open(os.path.join(native_dir, "Native.lean"), "w") as f:
             f.write("namespace Fx\ntheorem t : 2 + 2 = 4 := by native_decide\n"
                     "def n : Lean.Name := `native_decide\n"
-                    "def m : String := \"a native_decide \\\n  native_decide\"\n"
+                    "def m : String := \"a -- b /- c native_decide \\\n  native_decide\"\n"
+                    "-- a comment with /- in it\n"
+                    "def q : Char := '\"'\n"
+                    "theorem u : 3 + 3 = 6 := by\n  native_decide\n"
                     "#check t._native.native_decide.ax_1_1\nend Fx\n")
         _, native_uses = scan(native_dir)
-        if len(native_uses) != 1:
-            fails.append(f"NATIVE COUNT: expected 1 tactic use, counted {len(native_uses)} "
-                         "(Name literals, strings and generated-axiom names must not count)")
+        lines_seen = sorted(u["line"] for u in native_uses)
+        if lines_seen != [2, 9]:
+            fails.append(f"NATIVE COUNT: expected tactic uses on lines [2, 9], got {lines_seen} "
+                         "(Name literals, strings, comments, char literals and generated-axiom "
+                         "names must not count; a use on its own line must)")
         # registry must silence, and only with a reason
         reg = {(sites[0]["file"], sites[0]["attr"], sites[0]["text"].split()[0]): {"reason": "x"}}
         if len(unregistered(sites, reg)) >= len(sites):

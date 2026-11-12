@@ -31,31 +31,71 @@ open Lean Elab Command
 
 namespace PhysProof.NativeCount
 
-/-- True for an axiom that `Lean.Meta.nativeEqTrue` generated. `native_decide`,
-`decide +native` and `bv_decide` all go through it, and it names each axiom
-`<declaration>._native.<tactic>.ax…`, so the `_native` component marks every
-one of them whatever the tactic. -/
-def isGeneratedNativeAxiom (n : Name) : Bool :=
-  n.components.any (· == `_native)
+/-- `ax`, `ax_1`, `ax_1_1`, …: the last component `mkAuxDeclName` gives. -/
+def isAxSuffix (c : Name) : Bool :=
+  match c with
+  | .str .anonymous s =>
+    let parts := s.splitOn "_"
+    parts.head? == some "ax" && parts.tail.all (fun p => !p.isEmpty && p.all Char.isDigit)
+  | _ => false
+
+/-- The shape `Lean.Meta.nativeEqTrue` gives the axiom it adds for
+`native_decide`, `decide +native` or `bv_decide`:
+
+* the name is `<decl>._native.<tactic>.ax_…` with `<tactic>` one of
+  `native_decide`, `decide`, `bv_decide`, and `<decl>` a declaration of the
+  same module (a private one under its mangled name);
+* the type is `@Eq Bool e Bool.true` with `e` closed.
+
+This is a test of SHAPE, not of provenance: Lean records no provenance for
+these axioms, so a hand-written axiom of exactly this shape over a closed
+Boolean that is in fact `false` would pass. Anything else carrying a `_native`
+component (an `axiom foo._native.x : False`, say) is NOT counted as generated,
+and so counts as a non-standard axiom (adversarial review, 2026-11-09: the
+first version tested the `_native` component alone). -/
+def isGeneratedNativeAxiom (env : Environment) (n : Name) : Bool :=
+  match n.components.reverse with
+  | ax :: tactic :: native :: rest =>
+    native == `_native && isAxSuffix ax &&
+    (tactic == `native_decide || tactic == `decide || tactic == `bv_decide) &&
+    !rest.isEmpty &&
+    (let decl := rest.reverse.foldl (fun acc c => acc ++ c) Name.anonymous
+     match env.getModuleIdxFor? n with
+     | some idx =>
+       let mod := env.header.moduleNames[idx.toNat]!
+       (env.getModuleIdxFor? decl == some idx && env.contains decl) ||
+         env.contains (mkPrivateNameCore mod decl)
+     | none => env.contains decl || env.contains (mkPrivateName env decl)) &&
+    (match env.find? n with
+     | some (.axiomInfo v) =>
+       v.type.isAppOfArity ``Eq 3 && v.type.appFn!.appFn!.appArg!.isConstOf ``Bool &&
+         v.type.appArg!.isConstOf ``Bool.true && !v.type.appFn!.appArg!.hasLooseBVars &&
+         !v.type.hasFVar && !v.type.hasMVar
+     | _ => false)
+  | _ => false
 
 end PhysProof.NativeCount
 
 /-- `assert_native_axiom_count foo = N` fails the build unless `foo` rests on
-exactly `N` generated native-evaluation axioms and on no other axiom beyond
+exactly `N` axioms of the generated native-evaluation shape (see
+`PhysProof.NativeCount.isGeneratedNativeAxiom`) and on no other axiom beyond
 Lean's three standard ones (`propext`, `Classical.choice`, `Quot.sound`).
 
 Place it beside any sentence that states a compiler-trust grade. A changed
-count, a `sorry`, or a project axiom entering the closure each fail with the
-measured value. The count comes from `collectAxioms`, so it inherits that
-function's reading of imported axiom tables; the census's table-free
-cross-check (`scripts/axiom-closure-census.py`) is what audits those. -/
+count, a `sorry`, a project axiom, or an axiom that only borrows the `_native`
+name each fail with the measured value. Two limits: the shape test cannot tell
+a real generated axiom from a hand-written one of the same shape, and the count
+comes from `collectAxioms`, which reads imported axiom tables that can drop an
+axiom (leanprover/lean4#15226). The census's table-free cross-check
+(`scripts/axiom-closure-census.py`) is what audits those tables. -/
 elab "assert_native_axiom_count " n:ident " = " k:num : command => do
   let name ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo n
   let axs ← collectAxioms name
   let standard : List Name := [``propext, ``Classical.choice, ``Quot.sound]
-  let native := axs.toList.filter PhysProof.NativeCount.isGeneratedNativeAxiom
+  let env ← getEnv
+  let native := axs.toList.filter (PhysProof.NativeCount.isGeneratedNativeAxiom env)
   let other := axs.toList.filter fun a =>
-    !standard.contains a && !PhysProof.NativeCount.isGeneratedNativeAxiom a
+    !standard.contains a && !PhysProof.NativeCount.isGeneratedNativeAxiom env a
   unless other.isEmpty do
     throwError
       "assert_native_axiom_count failed: '{name}' also depends on {other}, \

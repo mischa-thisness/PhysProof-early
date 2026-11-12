@@ -118,6 +118,7 @@ REFERENCE: PhysProof/Util/AssertPureKernel.lean
 
 import Lean.Elab.Command
 import Lean.Util.CollectAxioms
+import PhysProof.Util.AssertNativeCount
 
 open Lean Elab Command
 
@@ -156,9 +157,10 @@ private def isProjectAxiom (n : Name) : Bool :=
 /-- Is `n` a **generated** compiler-trust axiom rather than a declared one?
 
 Native evaluation mints a fresh axiom per use, named `Foo._native.<tactic>.ax_1_1`, where
-the tactic is `native_decide`, `decide` (for `decide +native`) or `bv_decide`. The test keys
-on the `_native` component, so it covers all three; until 2026-11-09 it keyed on
-`native_decide` and would have filed the other two as declared debt.
+the tactic is `native_decide`, `decide` (for `decide +native`) or `bv_decide`. The test is
+the shared shape test `PhysProof.NativeCount.isGeneratedNativeAxiom` (name and type), so it
+covers all three. Until 2026-11-09 it keyed on the `native_decide` component, which missed
+the other two and also exempted any hand-written axiom whose name merely carried it.
 These live in the `PhysProof` namespace and so pass `isProjectAxiom`, but they are a
 different trust story from a hand-written `axiom`: one is recorded mathematical debt, the
 other is "the Lean compiler and the CPU computed this correctly."
@@ -167,13 +169,13 @@ Separating them is not cosmetic. The census's own first run conflated the two an
 `gapDetectorBitmap_correct` as carrying 23 project axioms; all 23 are generated
 `native_decide` axioms and none is declared debt. Cf. the s787 finding that these generated
 axioms fall between both of the project's existing censuses. -/
-private def isGeneratedNativeAxiom (n : Name) : Bool :=
-  n.components.any (· == `_native)
+private def isGeneratedNativeAxiom (env : Environment) (n : Name) : Bool :=
+  PhysProof.NativeCount.isGeneratedNativeAxiom env n
 
 /-- A hand-written `axiom` declared in this project: the recorded-debt sense of "project
 axiom", excluding compiler-generated ones. -/
-private def isDeclaredProjectAxiom (n : Name) : Bool :=
-  isProjectAxiom n && !isGeneratedNativeAxiom n
+private def isDeclaredProjectAxiom (env : Environment) (n : Name) : Bool :=
+  isProjectAxiom n && !isGeneratedNativeAxiom env n
 
 /-- Every unordered pair of project axioms that meet inside **some** declaration's axiom
 closure, together with the census totals.
@@ -194,8 +196,8 @@ private def censusPairs :
   for n in names do
     let axs ← collectAxioms n
     for a in axs do
-      if isGeneratedNativeAxiom a then seenNative := seenNative.insert a
-    let proj := (axs.filter isDeclaredProjectAxiom).qsort Name.lt
+      if isGeneratedNativeAxiom env a then seenNative := seenNative.insert a
+    let proj := (axs.filter (isDeclaredProjectAxiom env)).qsort Name.lt
     for a in proj do
       seenDeclared := seenDeclared.insert a
     if proj.size ≥ 2 then
