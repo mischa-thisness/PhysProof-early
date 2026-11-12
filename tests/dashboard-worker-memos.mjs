@@ -45,33 +45,33 @@ let now = realNow();
 Date.now = () => now;
 try {
   kv.set('last-sync', '2026-10-31T21:00:00.000Z');
-  kv.set('current-state', JSON.stringify({ sorry_db: { stats: { done: 650, total: 8 } } }));
+  kv.set('current-state', JSON.stringify({ sorry_db: { stats: { done: 650, open: 8, permanent: 26, total: 9 } } }));
   reads.length = 0;
   for (const p of ['/', '/live', '/papers', '/roadmap']) {
-    assert.equal(og(await (await get(p)).text()), '650 proofs done, 8 open — Formalizing Yang-Mills from first principles.', p);
+    assert.equal(og(await (await get(p)).text()), '650 tracked closures, 8 open, 26 permanent gaps \u2014 Formalizing Yang-Mills from first principles.', p);
   }
   const svg = await (await get('/og-image.svg')).text();
-  assert.ok(svg.includes('650 proved') && svg.includes('8 open'), '/og-image.svg shows the same numbers');
+  assert.ok(svg.includes('650 tracked closures, 8 open, 26 permanent gaps'), '/og-image.svg shows the same numbers');
   assert.equal(stateReads(), 1, 'five requests, one current-state parse');
   // A sync moves last-sync: the next request reads the new numbers at once.
-  kv.set('current-state', JSON.stringify({ sorry_db: { stats: { done: 651, total: 7 } } }));
-  assert.ok(og(await (await get('/')).text()).startsWith('650 proofs done'), 'same last-sync, memo kept');
+  kv.set('current-state', JSON.stringify({ sorry_db: { stats: { done: 651, open: 7, permanent: 26 } } }));
+  assert.ok(og(await (await get('/')).text()).startsWith('650 tracked closures'), 'same last-sync, memo kept');
   kv.set('last-sync', '2026-10-31T22:00:00.000Z');
-  assert.ok(og(await (await get('/')).text()).startsWith('651 proofs done, 7 open'), 'a new last-sync is read at once');
+  assert.ok(og(await (await get('/')).text()).startsWith('651 tracked closures, 7 open, 26 permanent gaps'), 'a new last-sync is read at once');
   // The 300 s bound: a current-state that propagated after its last-sync is
   // picked up without another sync.
-  kv.set('current-state', JSON.stringify({ sorry_db: { stats: { done: 652, total: 6 } } }));
+  kv.set('current-state', JSON.stringify({ sorry_db: { stats: { done: 652, open: 6, permanent: 26 } } }));
   now += 299000;
   assert.ok(og(await (await get('/')).text()).startsWith('651'), 'inside 300 s the memo holds');
   now += 2000;
-  assert.ok(og(await (await get('/')).text()).startsWith('652 proofs done, 6 open'), 'after 300 s it is re-read');
+  assert.ok(og(await (await get('/')).text()).startsWith('652 tracked closures, 6 open, 26 permanent gaps'), 'after 300 s it is re-read');
   // A failed read serves the default and memoises nothing, whether KV is
   // down or only the current-state read fails under a readable last-sync.
   for (const down of [['last-sync', 'current-state'], ['current-state']]) {
     kv.set('last-sync', '2026-10-31T23:00:00.000Z#' + down.length);
     failing = new Set(down);
     assert.equal(og(await (await get('/')).text()), 'Formalizing Yang-Mills from first principles in Lean4.');
-    assert.ok((await (await get('/og-image.svg')).text()).includes('>0 proved<'));
+    assert.ok((await (await get('/og-image.svg')).text()).includes('>0 tracked closures, 0 open, 0 permanent gaps<'));
     failing = new Set();
     assert.ok(og(await (await get('/')).text()).startsWith('652'), 'the next good read is served (' + down + ' failed)');
   }
