@@ -5,15 +5,17 @@ option A2 of the Stacks review (`META/claude-project/stacks-axiommath-review-202
 a graded relation between each headline theorem and the source result it is named for.
 Mischa's word for the round was "do what you think is best and commit push deploy live"
 (2026-11-12T04:10Z, Stacks thread). This folder holds the evidence for
-`PhysProof/Axioms/HeadlineScopeLedger.lean`.
+`PhysProof/Validation/HeadlineScopeLedger.lean`.
 
 ## What landed
 
 | file | what it is |
 |---|---|
 | `PhysProof/Util/HeadlineScope.lean` | The `headline_scope` command. It pins a declaration's exact set of non-standard axioms against the kernel's closure, records a grade from a closed vocabulary of eight, and refuses `whole` on anything that rests on a project axiom or sorry. Also `#headline_scopes` and `assert_headline_scope_count`. |
-| `PhysProof/Axioms/HeadlineScopeLedger.lean` | 26 lines, one for each name under `headline_theorems` in `docs/pillar-criteria.json`; three negative controls under `#guard_msgs`; a count pin. No declarations, no axioms, no sorry. |
+| `PhysProof/Validation/HeadlineScopeLedger.lean` | 26 lines, one for each name under `headline_theorems` in `docs/pillar-criteria.json`; three negative controls under `#guard_msgs`; a count pin. No declarations, no axioms, no sorry. |
 | `scripts/headline-scope-check.py` | Report-form checker for what Lean cannot read: coverage of the criteria list, and the proof-kind half of the `whole` gate. `--self-test` included. |
+
+At integration (2026-11-12) the ledger moved from `PhysProof/Axioms/` to `PhysProof/Validation/`. It imports the headline modules, so under `Axioms` (layer 0) it would have added upward edges to `make architecture-layers`; `Validation` is that gate's exempt crosscut. Only the path changed.
 
 Nothing here changes a statement, a proof, a count or a store. The grades are new published
 labels on existing theorems.
@@ -94,7 +96,7 @@ integrator's step.**
 | check | result |
 |---|---|
 | `lean` on `PhysProof/Util/HeadlineScope.lean` (imports Lean core only) | exit 0, no output |
-| `lean` on `PhysProof/Axioms/HeadlineScopeLedger.lean` against the `fb89bb28c` build | exit 0; 0 errors; 11 long-line warnings, all on header metadata lines; no other warning |
+| `lean` on `PhysProof/Validation/HeadlineScopeLedger.lean` against the `fb89bb28c` build | exit 0; 0 errors; 11 long-line warnings, all on header metadata lines; no other warning |
 | Footprint probe of all 26 headlines (`controls/footprint-probe.lean.txt`, output `footprint-probe.txt`) | 16 empty, 10 non-empty; identical to the 2026-11-07 axiom-closure census |
 | Command controls (`controls/controls_a.lean.txt`, `controls_b.lean.txt`) | 4 positive lines accepted; 17 negative commands each rejected with the intended message; one more matched its expected message under `#guard_msgs` |
 | Ledger mutants, 6 (`controls/ledger-mutation-results.txt`) | 6 of 6 fail to compile: axiom dropped, axiom added, regraded `whole`, control made to pass, line deleted, declaration renamed |

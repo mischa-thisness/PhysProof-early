@@ -99,7 +99,7 @@ import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy
 import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannBrainBound
 
 /-!
-# PhysProof.Axioms.HeadlineScopeLedger
+# PhysProof.Validation.HeadlineScopeLedger
 
 One-line answer: of the 26 pillar headline theorems, none is graded as stating the whole of
 the result it is named for; 16 rest only on Lean's standard axioms and 10 on project axioms.

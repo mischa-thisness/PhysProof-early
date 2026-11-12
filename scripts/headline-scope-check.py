@@ -2,7 +2,7 @@
 """Check the headline scope ledger against the pillar criteria and the proof-kind store.
 
 The Lean build already checks, for every `headline_scope` line in
-PhysProof/Axioms/HeadlineScopeLedger.lean, that the declaration exists and that the
+PhysProof/Validation/HeadlineScopeLedger.lean, that the declaration exists and that the
 non-standard axioms in its kernel closure are exactly the ones written (see
 PhysProof/Util/HeadlineScope.lean). Lean cannot read JSON stores, so three things are left
 to this script:
@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_LEDGER = ROOT / "PhysProof" / "Axioms" / "HeadlineScopeLedger.lean"
+DEFAULT_LEDGER = ROOT / "PhysProof" / "Validation" / "HeadlineScopeLedger.lean"
 DEFAULT_CRITERIA = ROOT / "docs" / "pillar-criteria.json"
 DEFAULT_SORRY_DB = ROOT / ".sorry-db"
 

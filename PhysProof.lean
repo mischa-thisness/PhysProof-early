@@ -11,6 +11,7 @@ import PhysProof.Util.AssertPureKernel
 import PhysProof.Util.AxiomCooccurrence
 import PhysProof.Util.AxiomCarriers
 import PhysProof.Util.PhysTagAttribute
+import PhysProof.Util.HeadlineScope
 
 -- Reviewed concrete constructions, session1020
 import PhysProof.Algebra.LieGroup.EuclideanSpinIsometricEmbedding
@@ -1031,6 +1032,7 @@ import PhysProof.Foundations.Metatheory.SchmidhuberCompiled
 import PhysProof.Foundations.Metatheory.TheoPhysEvalGemini
 import PhysProof.Validation.TheoPhysEvalClaudeTest
 import PhysProof.Validation.StacksLabelFidelityTest
+import PhysProof.Validation.HeadlineScopeLedger
 import PhysProof.Interactive.Explore
 import PhysProof.Algebra.LieGroup.EuclideanSpinConjugation
 import PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts
