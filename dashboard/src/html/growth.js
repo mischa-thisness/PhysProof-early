@@ -57,6 +57,17 @@ export const GROWTH_HTML = `<!DOCTYPE html>
   td { text-align: right; font-variant-numeric: tabular-nums; }
   .note { margin-top: 1.4rem; font-size: 12px; color: var(--fg-mute);
     border-left: 2px solid rgba(109,213,140,0.35); padding-left: 0.8rem; }
+  .tao-pipeline-card { margin-top: 1.8rem; background: var(--bg2); border: 1px solid var(--rule); border-radius: 6px; padding: 1.1rem 1.2rem; }
+  .tao-pipeline-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .tao-pipeline-head h2 { font-size: 1.05rem; color: #fff; margin: 0; }
+  .tao-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+  .tao-sliders label { display: flex; justify-content: space-between; font-size: 12px; color: var(--fg); margin-bottom: 4px; }
+  .tao-sliders input[type="range"] { width: 100%; accent-color: var(--accent2); }
+  .tao-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .tao-kpi { background: var(--bg3); border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; }
+  .tao-kpi strong { display: block; font-size: 16px; color: #fff; font-variant-numeric: tabular-nums; }
+  .tao-kpi span { display: block; font-size: 11px; color: var(--fg-dim); }
+  @media (max-width: 640px) { .tao-sliders, .tao-kpis { grid-template-columns: 1fr 1fr; } }
   @keyframes drawin { to { stroke-dashoffset: 0; } }
   @media (prefers-reduced-motion: reduce) { .anim { animation: none !important; stroke-dashoffset: 0 !important; } }
 </style>
@@ -82,6 +93,18 @@ stale done entries (819 → 677) — honesty visible as a step down.</p>
 <details><summary>data as a table (accessibility view)</summary>
 <div class="tbl-wrap"><table id="gr-table"></table></div></details>
 <p class="note" id="gr-note"></p>
+<section class="tao-pipeline-card" id="tao-pipeline-widget" aria-labelledby="gr-tao-title">
+  <div class="tao-pipeline-head">
+    <h2 id="gr-tao-title">Tao Pipeline &amp; Red/Blue Triage Simulator</h2>
+    <a href="/labs#proof-economy" style="font-size:12px">Full Proof-Economy Lab ↗</a>
+  </div>
+  <p style="font-size:12px;color:var(--fg-dim);margin:6px 0 0">Queue backlog lower bound <code>q_k ≥ max(0, k(λ − K))</code> (<code>Pipeline.lean</code>) and adversarial Red/Blue signal capture <code>min(K, t)</code> (<code>RedBlueTeam.lean</code>).</p>
+  <div class="tao-sliders">
+    <div><label for="gr-tao-lambda"><span>Candidate rate λ</span><strong id="gr-tao-lambda-val">12</strong></label><input type="range" id="gr-tao-lambda" min="1" max="24" step="1" value="12"></div>
+    <div><label for="gr-tao-cap"><span>Triage capacity K</span><strong id="gr-tao-cap-val">8</strong></label><input type="range" id="gr-tao-cap" min="1" max="18" step="1" value="8"></div>
+  </div>
+  <div class="tao-kpis" id="gr-tao-kpis"></div>
+</section>
 <script>
 (function() {
   "use strict";
@@ -118,7 +141,7 @@ stale done entries (819 → 677) — honesty visible as a step down.</p>
   Object.keys(marks).forEach(function(k) {
     var m = marks[k];
     svg.appendChild(el("line", { x1: x(m.ts), y1: H - M.b, x2: x(m.ts), y2: H - M.b + 5, stroke: "#555" }));
-    svg.appendChild(el("text", { x: x(m.ts), y: H - M.b + 18, "text-anchor": "middle", "font-size": 10.5, fill: "#777" }, m.label));
+    svg.appendChild(el("text", { x: x(m.ts), y: H - M.b + 18, "text-anchor": "middle", "font-size": 11, fill: "#777" }, m.label));
   });
   function poly(key, color) {
     var pts = S.map(function(s) { return x(s.ts).toFixed(1) + "," + y(s[key]).toFixed(1); }).join(" ");
@@ -130,7 +153,7 @@ stale done entries (819 → 677) — honesty visible as a step down.</p>
     p.style.animation = "drawin 5s ease-out forwards";
     svg.appendChild(p);
     var last = S[S.length - 1];
-    svg.appendChild(el("text", { x: W - M.r - 3, y: y(last[key]) - 6, "text-anchor": "end", "font-size": 10.5, fill: color }, key === "done" ? "done " + last.done : "nodes " + last.nodes));
+    svg.appendChild(el("text", { x: W - M.r - 3, y: y(last[key]) - 6, "text-anchor": "end", "font-size": 11, fill: color }, key === "done" ? "done " + last.done : "nodes " + last.nodes));
   }
   poly("nodes", "#26a0b8");
   poly("done", "#8b6fe0");
@@ -174,6 +197,24 @@ stale done entries (819 → 677) — honesty visible as a step down.</p>
     "The done count is the HONEST headline count of its day — bucket definitions evolved " +
     "across sessions (the provenance recounts are visible as steps), so treat early values " +
     "as that era's own accounting, not today's.";
+  function updateTaoGrowth() {
+    var lam = Number(document.getElementById("gr-tao-lambda").value) || 12;
+    var cap = Number(document.getElementById("gr-tao-cap").value) || 8;
+    document.getElementById("gr-tao-lambda-val").textContent = String(lam);
+    document.getElementById("gr-tao-cap-val").textContent = String(cap);
+    var tSig = Math.max(1, Math.round(lam * 0.35));
+    var q10 = Math.max(0, 10 * (lam - cap));
+    var screened = Math.min(cap, tSig);
+    var unscreened = Math.min(cap, lam) * (tSig / lam);
+    document.getElementById("gr-tao-kpis").innerHTML =
+      "<div class=\\"tao-kpi\\"><strong>" + q10 + "</strong><span>q₁₀ backlog</span></div>" +
+      "<div class=\\"tao-kpi\\"><strong>" + (lam <= cap ? "Stable" : "+" + (lam - cap) + "/step") + "</strong><span>queue regime</span></div>" +
+      "<div class=\\"tao-kpi\\"><strong>" + screened + " / " + tSig + "</strong><span>screened signal min(K,t)</span></div>" +
+      "<div class=\\"tao-kpi\\"><strong>" + (screened / Math.max(0.1, unscreened)).toFixed(2) + "x</strong><span>vs random (" + unscreened.toFixed(1) + ")</span></div>";
+  }
+  document.getElementById("gr-tao-lambda").addEventListener("input", updateTaoGrowth);
+  document.getElementById("gr-tao-cap").addEventListener("input", updateTaoGrowth);
+  updateTaoGrowth();
 })();
 <\/script>
 </body>

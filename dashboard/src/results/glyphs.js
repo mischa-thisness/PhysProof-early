@@ -17,4 +17,35 @@ export const RESULT_GLYPHS = Object.freeze({
   "PhysProof.yang_mills_existence_and_mass_gap_unconditional": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <line x1=\"10\" y1=\"68\" x2=\"70\" y2=\"68\" stroke=\"var(--text2)\"/> <line x1=\"22\" y1=\"44\" x2=\"62\" y2=\"44\" stroke=\"var(--green)\" stroke-width=\"2.6\"/> <line x1=\"26\" y1=\"32\" x2=\"58\" y2=\"32\" stroke=\"var(--text2)\"/> <line x1=\"26\" y1=\"23\" x2=\"58\" y2=\"23\" stroke=\"var(--text2)\"/> <g stroke=\"var(--green)\"> <line x1=\"14\" y1=\"67\" x2=\"14\" y2=\"45\"/> <path d=\"M11 49 l3 -4 l3 4\"/> <path d=\"M11 63 l3 4 l3 -4\"/> </g> </svg>",
   // Source: PhysProof/Validation/MutationTest.lean
   "PhysProof.alpha_mutant_rejected": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <path d=\"M31 26 C31 16 49 16 49 26 L51 30 L29 30 Z\" stroke=\"var(--green)\"/> <circle cx=\"40\" cy=\"15\" r=\"1.5\" fill=\"var(--green)\" stroke=\"var(--green)\"/> <circle cx=\"40\" cy=\"31.5\" r=\"1.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/> <path d=\"M25 19 Q21 23 25 27\" stroke=\"var(--green)\"/> <path d=\"M55 19 Q59 23 55 27\" stroke=\"var(--green)\"/> <line x1=\"8\" y1=\"54\" x2=\"72\" y2=\"54\" stroke=\"var(--text2)\"/> <line x1=\"28\" y1=\"49\" x2=\"28\" y2=\"59\" stroke=\"var(--text2)\"/> <line x1=\"52\" y1=\"49\" x2=\"52\" y2=\"59\" stroke=\"var(--text2)\"/> <circle cx=\"12\" cy=\"54\" r=\"2.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/> <circle cx=\"20\" cy=\"54\" r=\"2.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/> <circle cx=\"60\" cy=\"54\" r=\"2.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/> <circle cx=\"68\" cy=\"54\" r=\"2.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/> <circle cx=\"40\" cy=\"54\" r=\"2.8\" fill=\"var(--amber)\" stroke=\"var(--amber)\"/> </svg>",
+  // Authored 80x80 cluster-grid readout glyph for GridAreaLaw
+  "PhysProof.GridAreaLaw.threeBoxClusterCoherent_full_information_iff": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> <rect x=\"14\" y=\"14\" width=\"52\" height=\"52\" rx=\"4\" stroke=\"var(--border2)\"/> <circle cx=\"25\" cy=\"25\" r=\"4.5\" stroke=\"var(--amber)\"/> <circle cx=\"40\" cy=\"25\" r=\"4.5\" stroke=\"var(--amber)\"/> <circle cx=\"55\" cy=\"25\" r=\"4\" stroke=\"var(--text3)\"/> <circle cx=\"25\" cy=\"40\" r=\"4\" stroke=\"var(--text3)\"/> <circle cx=\"40\" cy=\"40\" r=\"5.5\" fill=\"var(--green)\" fill-opacity=\"0.22\" stroke=\"var(--green)\" stroke-width=\"2\"/> <circle cx=\"55\" cy=\"40\" r=\"5.5\" fill=\"var(--green)\" fill-opacity=\"0.22\" stroke=\"var(--green)\" stroke-width=\"2\"/> <circle cx=\"25\" cy=\"55\" r=\"4\" stroke=\"var(--text3)\"/> <circle cx=\"40\" cy=\"55\" r=\"4\" stroke=\"var(--text3)\"/> <circle cx=\"55\" cy=\"55\" r=\"4\" stroke=\"var(--text3)\"/> <line x1=\"29.5\" y1=\"25\" x2=\"35.5\" y2=\"25\" stroke=\"var(--amber)\" stroke-width=\"2\"/> </svg>",
 });
+
+// Shared 80x80 domain/route/paper micro-glyphs derived from the authored Lean /- PLAIN -/ visual grammar.
+export const DOMAIN_MICRO_GLYPHS = Object.freeze({
+  computation: RESULT_GLYPHS["PhysProof.ItFromBit.ShortGapDetector.it_from_bit_tiny_fuel_sharp"],
+  itfrombit: RESULT_GLYPHS["PhysProof.hasGap_iff_finiteSpectrumHasGap"],
+  spectral: RESULT_GLYPHS["PhysProof.UnboundedOperator.gappedOperator_spectrum"],
+  quantum: RESULT_GLYPHS["PhysProof.GridAreaLaw.threeBoxClusterCoherent_full_information_iff"],
+  bekenstein: RESULT_GLYPHS["PhysProof.bekenstein_bounds_finiteSpectrum"],
+  awareness: RESULT_GLYPHS["PhysProof.Awareness.AlphabetRelativity.isAware_not_determined_by_expressive_data"],
+  cohomology: RESULT_GLYPHS["PhysProof.CategoryTheory.CechSet.gluingProperty_holds"],
+  yangmills: RESULT_GLYPHS["PhysProof.yang_mills_existence_and_mass_gap_unconditional"],
+  validation: RESULT_GLYPHS["PhysProof.alpha_mutant_rejected"],
+});
+
+export const GLYPH_LOOKUP_JS = String.raw`
+var PP_MICRO_GLYPHS = ${JSON.stringify(DOMAIN_MICRO_GLYPHS)};
+function resolveMicroGlyphSvg(key, sub) {
+  var s = (String(key || '') + ' ' + String(sub || '')).toLowerCase();
+  if (s.indexOf('cech') >= 0 || s.indexOf('cohom') >= 0 || s.indexOf('sheaf') >= 0 || s.indexOf('nerve') >= 0 || s.indexOf('hollow') >= 0) return PP_MICRO_GLYPHS.cohomology;
+  if (s.indexOf('aware') >= 0 || s.indexOf('chiang') >= 0 || s.indexOf('workspace') >= 0 || s.indexOf('common-model') >= 0 || s.indexOf('compassion') >= 0 || s.indexOf('heritable') >= 0) return PP_MICRO_GLYPHS.awareness;
+  if (s.indexOf('cluster') >= 0 || s.indexOf('darwin') >= 0 || s.indexOf('einselect') >= 0 || s.indexOf('objectiv') >= 0 || s.indexOf('extractable') >= 0 || s.indexOf('chsh') >= 0 || s.indexOf('bell') >= 0 || s.indexOf('quantum') >= 0) return PP_MICRO_GLYPHS.quantum;
+  if (s.indexOf('bekenstein') >= 0 || s.indexOf('holo') >= 0 || s.indexOf('cyclic') >= 0 || s.indexOf('pregeom') >= 0 || s.indexOf('causal') >= 0) return PP_MICRO_GLYPHS.bekenstein;
+  if (s.indexOf('validat') >= 0 || s.indexOf('mutant') >= 0 || s.indexOf('falsif') >= 0 || s.indexOf('theophyseval') >= 0 || s.indexOf('materials') >= 0) return PP_MICRO_GLYPHS.validation;
+  if (s.indexOf('spectral') >= 0 || s.indexOf('operator') >= 0 || s.indexOf('riesz') >= 0 || s.indexOf('riemann') >= 0 || s.indexOf('analysis') >= 0) return PP_MICRO_GLYPHS.spectral;
+  if (s.indexOf('brainfuck') >= 0 || s.indexOf('comput') >= 0 || s.indexOf('kolmogorov') >= 0 || s.indexOf('compress') >= 0 || s.indexOf('p-vs-np') >= 0 || s.indexOf('superopt') >= 0 || s.indexOf('language-of-thought') >= 0 || s.indexOf('learning-curve') >= 0 || s.indexOf('indigestion') >= 0 || s.indexOf('math-2-0') >= 0) return PP_MICRO_GLYPHS.computation;
+  if (s.indexOf('bootstrap') >= 0 || s.indexOf('wheeler') >= 0 || s.indexOf('bit') >= 0) return PP_MICRO_GLYPHS.itfrombit;
+  return PP_MICRO_GLYPHS.yangmills;
+}
+`;
