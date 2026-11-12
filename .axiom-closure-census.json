@@ -1,9 +1,9 @@
 {
  "query_scope": "declaring-module-v2-all-constants",
- "generated": "2026-11-07T07:08:43.933174+00:00",
- "lean_max_mtime": 1794034060.0643008,
- "scanned": 69216,
- "pure": 68571,
+ "generated": "2026-11-12T04:46:53.116743+00:00",
+ "lean_max_mtime": 1794453049.6198087,
+ "scanned": 70458,
+ "pure": 69813,
  "impure_count": 645,
  "coverage": {
   "query_scope": "declaring-module-v2-all-constants",
@@ -221,6 +221,7 @@
    "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
    "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
    "PhysProof.Analysis.UnboundedOperator.BorelPVM",
+   "PhysProof.Analysis.UnboundedOperator.BorelPVMBridge",
    "PhysProof.Analysis.UnboundedOperator.BorelPVMInvariantSubspace",
    "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport",
    "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication",
@@ -271,9 +272,11 @@
    "PhysProof.Analysis.UnboundedOperator.UnitaryConjugation",
    "PhysProof.Analysis.UnboundedOperator.WeightedPhaseWeakMixing",
    "PhysProof.Axioms.DegenerateStatements",
+   "PhysProof.Axioms.LiveAxiomInventory",
    "PhysProof.Axioms.MathLibDebt",
    "PhysProof.Bridge.QuantumInfoBridge",
    "PhysProof.CategoryTheory.CechSetCohomology",
+   "PhysProof.CategoryTheory.StacksCoreSpectralSequence",
    "PhysProof.Combinatorics.MoserSpindle",
    "PhysProof.Combinatorics.PlaneColoring.Assembly",
    "PhysProof.Combinatorics.PlaneColoring.Basic",
@@ -613,6 +616,7 @@
    "PhysProof.Geometry.FiberBundle.SecondOrderExpansion",
    "PhysProof.Geometry.FiberBundle.SecondOrderProduct",
    "PhysProof.Geometry.FiberBundle.SecondOrderTransport",
+   "PhysProof.Geometry.FiberBundle.SmoothHorizontalLift",
    "PhysProof.Geometry.FiberBundle.SmoothPlanarConnection",
    "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
    "PhysProof.Geometry.FiberBundle.UnitaryBundleLiftStatementAudit",
@@ -674,6 +678,7 @@
    "PhysProof.Physics.QFT.Axioms.CausalMixin",
    "PhysProof.Physics.QFT.Axioms.CausalStructure",
    "PhysProof.Physics.QFT.Axioms.HaagKastler",
+   "PhysProof.Physics.QFT.Axioms.HaagKastlerAlgebra",
    "PhysProof.Physics.QFT.Axioms.LCQFT",
    "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
    "PhysProof.Physics.QFT.Axioms.MinkowskiCausal",
@@ -681,8 +686,11 @@
    "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader",
    "PhysProof.Physics.QFT.Axioms.PoincareGroup",
    "PhysProof.Physics.QFT.Axioms.Reconstruction",
+   "PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl",
+   "PhysProof.Physics.QFT.Axioms.SchwartzOSTheory",
    "PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls",
    "PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions",
+   "PhysProof.Physics.QFT.Axioms.TemperedWightman",
    "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
    "PhysProof.Physics.QFT.Constructive.ActivatedPlaquette",
    "PhysProof.Physics.QFT.Constructive.ClusterExpansion",
@@ -977,6 +985,7 @@
    "PhysProof.Physics.Quantum.PhotonCountingBackground",
    "PhysProof.Physics.Quantum.PostselectedTeleportation",
    "PhysProof.Physics.Quantum.PureMarginal",
+   "PhysProof.Physics.Quantum.QuantumInfoBridge",
    "PhysProof.Physics.Quantum.RepeatedMeasurementWitness",
    "PhysProof.Physics.Quantum.SchrodingerEquation",
    "PhysProof.Physics.Quantum.SemiclassicalPhotonCounting",
@@ -1004,6 +1013,11 @@
    "PhysProof.Targets.GridGapOnlyAreaObstruction",
    "PhysProof.Targets.GridHalfCut",
    "PhysProof.Targets.GridIsoperimetry",
+   "PhysProof.Targets.GridIsoperimetry.AbsorptionAndTests",
+   "PhysProof.Targets.GridIsoperimetry.CircuitAndFamilies",
+   "PhysProof.Targets.GridIsoperimetry.Core",
+   "PhysProof.Targets.GridIsoperimetry.PerturbationStability",
+   "PhysProof.Targets.GridIsoperimetry.SeparateBoxUnions",
    "PhysProof.Targets.GridLayerEntropy",
    "PhysProof.Targets.GridLayerGround",
    "PhysProof.Targets.GridLayerOrder",
@@ -1065,12 +1079,14 @@
    "PhysProof.Targets.YangMillsMassGap",
    "PhysProof.Topology.PresentationVanKampen",
    "PhysProof.Topology.SphereCover",
+   "PhysProof.Topology.StacksCoreCover",
    "PhysProof.Topology.TwoChartSimplyConnected",
    "PhysProof.Util.AssertNotAxiom",
    "PhysProof.Util.AssertNotVacuous",
    "PhysProof.Util.AssertPureKernel",
    "PhysProof.Util.AxiomCarriers",
    "PhysProof.Util.AxiomCooccurrence",
+   "PhysProof.Util.PhysTagAttribute",
    "PhysProof.Validation.AwarenessTest",
    "PhysProof.Validation.COVibrationTest",
    "PhysProof.Validation.CognitiveArchitectureTest",
@@ -1222,7 +1238,7 @@
    "PhysProof.Wheeler.Simulation",
    "PhysProof.Wheeler.Thermodynamics"
   ],
-  "declarations": 69216,
+  "declarations": 70458,
   "complete": true
  },
  "impure": {
@@ -7873,6 +7889,10 @@
    "pure": 118,
    "impure": 0
   },
+  "PhysProof.Analysis.UnboundedOperator.BorelPVMBridge": {
+   "pure": 37,
+   "impure": 0
+  },
   "PhysProof.Analysis.UnboundedOperator.BorelPVMInvariantSubspace": {
    "pure": 19,
    "impure": 0
@@ -8069,8 +8089,12 @@
    "pure": 2,
    "impure": 0
   },
+  "PhysProof.Axioms.LiveAxiomInventory": {
+   "pure": 34,
+   "impure": 0
+  },
   "PhysProof.Axioms.MathLibDebt": {
-   "pure": 54,
+   "pure": 69,
    "impure": 0
   },
   "PhysProof.Bridge.QuantumInfoBridge": {
@@ -8079,6 +8103,10 @@
   },
   "PhysProof.CategoryTheory.CechSetCohomology": {
    "pure": 99,
+   "impure": 0
+  },
+  "PhysProof.CategoryTheory.StacksCoreSpectralSequence": {
+   "pure": 259,
    "impure": 0
   },
   "PhysProof.Combinatorics.MoserSpindle": {
@@ -9425,6 +9453,10 @@
    "pure": 33,
    "impure": 0
   },
+  "PhysProof.Geometry.FiberBundle.SmoothHorizontalLift": {
+   "pure": 110,
+   "impure": 0
+  },
   "PhysProof.Geometry.FiberBundle.SmoothPlanarConnection": {
    "pure": 125,
    "impure": 0
@@ -9446,7 +9478,7 @@
    "impure": 0
   },
   "PhysProof.Linter": {
-   "pure": 24,
+   "pure": 41,
    "impure": 0
   },
   "PhysProof.Mathlib.HilbertTensorProduct": {
@@ -9669,6 +9701,10 @@
    "pure": 141,
    "impure": 4
   },
+  "PhysProof.Physics.QFT.Axioms.HaagKastlerAlgebra": {
+   "pure": 229,
+   "impure": 0
+  },
   "PhysProof.Physics.QFT.Axioms.LCQFT": {
    "pure": 87,
    "impure": 73
@@ -9697,12 +9733,24 @@
    "pure": 91,
    "impure": 5
   },
+  "PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl": {
+   "pure": 115,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.Axioms.SchwartzOSTheory": {
+   "pure": 79,
+   "impure": 0
+  },
   "PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls": {
    "pure": 83,
    "impure": 0
   },
   "PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions": {
    "pure": 331,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.Axioms.TemperedWightman": {
+   "pure": 72,
    "impure": 0
   },
   "PhysProof.Physics.QFT.Axioms.WightmanAxioms": {
@@ -10873,6 +10921,10 @@
    "pure": 4,
    "impure": 0
   },
+  "PhysProof.Physics.Quantum.QuantumInfoBridge": {
+   "pure": 43,
+   "impure": 0
+  },
   "PhysProof.Physics.Quantum.RepeatedMeasurementWitness": {
    "pure": 55,
    "impure": 0
@@ -10973,8 +11025,24 @@
    "pure": 37,
    "impure": 0
   },
-  "PhysProof.Targets.GridIsoperimetry": {
-   "pure": 876,
+  "PhysProof.Targets.GridIsoperimetry.AbsorptionAndTests": {
+   "pure": 167,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridIsoperimetry.CircuitAndFamilies": {
+   "pure": 159,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridIsoperimetry.Core": {
+   "pure": 280,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridIsoperimetry.PerturbationStability": {
+   "pure": 157,
+   "impure": 0
+  },
+  "PhysProof.Targets.GridIsoperimetry.SeparateBoxUnions": {
+   "pure": 113,
    "impure": 0
   },
   "PhysProof.Targets.GridLayerEntropy": {
@@ -11221,6 +11289,10 @@
    "pure": 40,
    "impure": 0
   },
+  "PhysProof.Topology.StacksCoreCover": {
+   "pure": 8,
+   "impure": 0
+  },
   "PhysProof.Topology.TwoChartSimplyConnected": {
    "pure": 29,
    "impure": 0
@@ -11245,12 +11317,16 @@
    "pure": 18,
    "impure": 0
   },
+  "PhysProof.Util.PhysTagAttribute": {
+   "pure": 242,
+   "impure": 0
+  },
   "PhysProof.Validation.AwarenessTest": {
    "pure": 107,
    "impure": 0
   },
   "PhysProof.Validation.COVibrationTest": {
-   "pure": 46,
+   "pure": 44,
    "impure": 0
   },
   "PhysProof.Validation.CognitiveArchitectureTest": {
@@ -11290,7 +11366,7 @@
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.CondensedMatterBenchmarksTest": {
-   "pure": 117,
+   "pure": 115,
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.CondensedMatterClassicsTest": {
@@ -11302,7 +11378,7 @@
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.GrapheneQHETest": {
-   "pure": 137,
+   "pure": 135,
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.JosephsonDynamicsBridge": {
@@ -11310,7 +11386,7 @@
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.JosephsonTest": {
-   "pure": 151,
+   "pure": 149,
    "impure": 0
   },
   "PhysProof.Validation.CondensedMatter.SuperconductorTest": {
@@ -11322,7 +11398,7 @@
    "impure": 0
   },
   "PhysProof.Validation.Consistency": {
-   "pure": 39,
+   "pure": 37,
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.BBNDeuteriumTest": {
@@ -11330,11 +11406,11 @@
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.BlackHoleShadowTest": {
-   "pure": 136,
+   "pure": 134,
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.BlackHoleTest": {
-   "pure": 119,
+   "pure": 117,
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.CMBTest": {
@@ -11378,7 +11454,7 @@
    "impure": 0
   },
   "PhysProof.Validation.DigitalTest": {
-   "pure": 133,
+   "pure": 131,
    "impure": 0
   },
   "PhysProof.Validation.EmpiricalDischarge": {
@@ -11390,7 +11466,7 @@
    "impure": 0
   },
   "PhysProof.Validation.Falsifiability": {
-   "pure": 25,
+   "pure": 23,
    "impure": 0
   },
   "PhysProof.Validation.FundamentalConstantsTest": {
@@ -11406,7 +11482,7 @@
    "impure": 0
   },
   "PhysProof.Validation.InformationTheoryBenchmarksTest": {
-   "pure": 101,
+   "pure": 99,
    "impure": 0
   },
   "PhysProof.Validation.LandauerLadderTest": {
@@ -11454,7 +11530,7 @@
    "impure": 0
   },
   "PhysProof.Validation.Omnibus": {
-   "pure": 205,
+   "pure": 221,
    "impure": 0
   },
   "PhysProof.Validation.PageWoottersClockPOVMBridge": {
@@ -11494,7 +11570,7 @@
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.CPViolationTest": {
-   "pure": 81,
+   "pure": 79,
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.ChargeAndUnitarityTest": {
@@ -11518,7 +11594,7 @@
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.HiggsTest": {
-   "pure": 108,
+   "pure": 106,
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test": {
@@ -11570,7 +11646,7 @@
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.TopQuarkTest": {
-   "pure": 93,
+   "pure": 91,
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.WBosonTest": {
@@ -11594,7 +11670,7 @@
    "impure": 0
   },
   "PhysProof.Validation.QuantumGravity.BenincasaDowkerTest": {
-   "pure": 100,
+   "pure": 98,
    "impure": 0
   },
   "PhysProof.Validation.QuantumGravity.BoussoBoundTest": {
@@ -11610,11 +11686,11 @@
    "impure": 0
   },
   "PhysProof.Validation.QuantumGravity.ImmirziBarberoTest": {
-   "pure": 78,
+   "pure": 76,
    "impure": 0
   },
   "PhysProof.Validation.QuantumGravity.LoopQuantumCosmologyBounceTest": {
-   "pure": 87,
+   "pure": 85,
    "impure": 0
   },
   "PhysProof.Validation.QuantumGravity.LorentzViolationGRBTest": {
@@ -11722,7 +11798,7 @@
    "impure": 0
   },
   "PhysProof.Validation.QuantumInfo.QuantumAlgorithmBenchmarksTest": {
-   "pure": 91,
+   "pure": 89,
    "impure": 0
   },
   "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest": {
@@ -11846,8 +11922,8 @@
    "impure": 0
   }
  },
- "olean_max_mtime": 1794034247.5585623,
+ "olean_max_mtime": 1794458756.922011,
  "binding_storage": "pure-sibling-v1",
- "binding_sha256": "bb4de00e78ebbd6e4c671645ccce4ad830e7426aaf22ae006460a1a89203833c",
- "census_id": "28a436a15733c94bdfd3d87c25aaae328304484a91615d4b4cd306e82215e833"
+ "binding_sha256": "87e2b314beb962bb183c3ad1fe39c377d3416560d900fd26145c1fb87b553f68",
+ "census_id": "9537617eeb40784dec99c1ffd32c53e2142dbcb00b018130f9e599a695d844dd"
 }

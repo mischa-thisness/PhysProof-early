@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-11-07T00:09:31-07:00 -->
+<!-- Last updated: 2026-11-11T21:53:13-07:00 -->
 
 ## Current Project State
 
@@ -28,7 +28,7 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - Open: 8 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 40 (= open + permanent)
-- Done: 650 — 567 genuine · 62 axiom-discharged · 21 specified (conditional-form)
+- Done: 650 — 571 genuine · 60 axiom-discharged · 19 specified (conditional-form)
 - Done (historical): 822 — 158 excluded as stale: 133 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 8
@@ -50,15 +50,13 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       1060 sessions
+       1061 sessions
 
 ### Next Priority
-From `JOURNAL/session-1060.md` § What should happen next (journal prose; the decision records below are the tracked queue):
+From `JOURNAL/session-1061.md` § What should happen next (journal prose; the decision records below are the tracked queue):
 
-1. Mischa answers the decisions above. D1 decides who closes this session; D2, D3, D4, D8 and D9 unblock the held branches; D13 decides whether the hasMassGap stage A lands.
-2. If D13 is "Yes 1": a worker claim lands the density chain, Fredenhagen's theorem and the Wightman tie under `PhysProof/` with guards, then the wrapper build and the detectors; "Yes 2" is asked only after that is green.
+1. **s920 Consumer Migration Review:** Present `SchwartzOSReconstructionWithMassGapSpec` (`SchwartzMassiveControl.lean`), `BoundedHKNet` (`HaagKastlerAlgebra.lean`), and `IsSmoothMatrixHorizontalLift` (`SmoothHorizontalLift.lean`) for Mischa's explicit decision on migrating downstream specifications off legacy `OSTheory`, `HKTheory`, and `Connection.horizontalLift_unique`.
 - …(truncated — see the journal)
 
-Open decisions recorded for session 1060 (`JOURNAL/continuity/`):
-- `s1060-hasmassgap-yes1-yes2` (open, Claude Code worker (Opus 5.5), hasMassGap review thread; recorded by Claude Code integrator (Opus 5.5)): HKTheory.hasMassGap is false on the free massive scalar net at every Δ (standalone probe, not in the build). Yes 1: land the refutation, Fredenhagen's theorem, the commutation predicate and the Wightman tie as additions under their own names, correct the records, label borchers_wightman_hk_net and…
-56 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.
+No open decision is recorded for session 1061 in `JOURNAL/continuity/`.
+57 decisions from other sessions are still pending, 7 of them in conflict; `python3 scripts/extract-carryforward.py` lists them.

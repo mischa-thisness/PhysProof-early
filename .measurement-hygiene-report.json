@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T01:17:49.618915+00:00",
+  "generated": "2026-11-12T03:25:07.270524+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -213,7 +213,7 @@
     {
       "decl": "bcs_ratio_tin",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
-      "line": 279,
+      "line": 280,
       "check": "year-source-mismatch",
       "severity": "low",
       "detail": "`year := 1957` but the only year in `source` is 2005 \u2014 one of the two is wrong, or the record is deliberately dated to a re-analysis (say so in the docstring and add `hygiene-ok`).",
@@ -227,7 +227,7 @@
     {
       "decl": "bcs_ratio_aluminum",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
-      "line": 304,
+      "line": 305,
       "check": "year-source-mismatch",
       "severity": "low",
       "detail": "`year := 1957` but the only year in `source` is 2005 \u2014 one of the two is wrong, or the record is deliberately dated to a re-analysis (say so in the docstring and add `hygiene-ok`).",
@@ -252,7 +252,7 @@
     {
       "decl": "josephson_si_2019",
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 221,
+      "line": 222,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -393,7 +393,7 @@
     {
       "decl": "holevo_qubit_bound",
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 267,
+      "line": 268,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -404,7 +404,7 @@
     {
       "decl": "holevo_superluminal_claim",
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 398,
+      "line": 399,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -693,7 +693,7 @@
     {
       "decl": "josephson_constant_KJ_2019",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
-      "line": 236,
+      "line": 237,
       "check": "stale-codata-edition",
       "severity": "informational",
       "detail": "cites CODATA 2018; the current adjustment is CODATA 2022. Staleness is not an error \u2014 the project deliberately retains superseded editions for shift detection \u2014 but the record should say which it is.",
@@ -705,7 +705,7 @@
     {
       "decl": "von_klitzing_constant_RK_2019",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
-      "line": 257,
+      "line": 258,
       "check": "stale-codata-edition",
       "severity": "informational",
       "detail": "cites CODATA 2018; the current adjustment is CODATA 2022. Staleness is not an error \u2014 the project deliberately retains superseded editions for shift detection \u2014 but the record should say which it is.",
@@ -729,7 +729,7 @@
     {
       "decl": "planck_length_codata",
       "file": "PhysProof/Validation/DigitalTest.lean",
-      "line": 153,
+      "line": 154,
       "check": "stale-codata-edition",
       "severity": "informational",
       "detail": "cites CODATA 2018; the current adjustment is CODATA 2022. Staleness is not an error \u2014 the project deliberately retains superseded editions for shift detection \u2014 but the record should say which it is.",
@@ -741,7 +741,7 @@
     {
       "decl": "holometer_null_result",
       "file": "PhysProof/Validation/DigitalTest.lean",
-      "line": 167,
+      "line": 168,
       "check": "zero-value-with-uncertainty",
       "severity": "informational",
       "detail": "value is exactly 0 with uncertainty 1 \u2014 this is a bound, not a central value; `consistentWith` on it asserts only |x| \u2264 1.",
@@ -800,7 +800,7 @@
     {
       "decl": "ckm_vud",
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 197,
+      "line": 198,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",
@@ -812,7 +812,7 @@
     {
       "decl": "ckm_vus",
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 217,
+      "line": 218,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",
@@ -824,7 +824,7 @@
     {
       "decl": "ckm_vcb",
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 239,
+      "line": 240,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",
@@ -836,7 +836,7 @@
     {
       "decl": "jarlskog_invariant",
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 258,
+      "line": 259,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",
@@ -848,7 +848,7 @@
     {
       "decl": "ckm_row1_sum_sq",
       "file": "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
-      "line": 277,
+      "line": 278,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",
@@ -884,7 +884,7 @@
     {
       "decl": "higgs_mass_combined",
       "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
-      "line": 141,
+      "line": 142,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",
@@ -896,7 +896,7 @@
     {
       "decl": "higgs_vev",
       "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
-      "line": 172,
+      "line": 173,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",
@@ -944,14 +944,14 @@
     {
       "decl": "immirzi_dreyer_2003",
       "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
-      "line": 214,
+      "line": 215,
       "check": "cross-source-tension",
       "severity": "informational",
       "detail": "\"immirzi barbero \u03b3\" is encoded from two different sources with NON-OVERLAPPING intervals: immirzi_dreyer_2003 = 3091/25000 \u00b1 1/10000 (Dreyer, Phys. Rev. Lett. 90, 081301 (2003); arXiv:gr-qc/0211) vs immirzi_meissner_2004 = 23753/100000 \u00b1 1/10000 (Meissner, Class. Quantum Grav. 21, 5245 (2004); arXiv:gr-qc/). This is usually a genuine experimental tension or a deliberate historical pair (e.g. the CODATA 2018/2022 \u03b1\u207b\u00b9 shift), not an error.",
       "experimentName": "Immirzi-Barbero \u03b3 (Dreyer 2003 QNM, superseded)",
       "value": "3091/25000",
       "uncertainty": "1/10000",
-      "counterpart": "immirzi_meissner_2004 @ PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean:227"
+      "counterpart": "immirzi_meissner_2004 @ PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean:228"
     },
     {
       "decl": "grb221009a_time_lag_bound",
@@ -997,7 +997,7 @@
     {
       "decl": "testMeasurement",
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 216,
+      "line": 217,
       "experimentName": "test",
       "source": "test",
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
@@ -1005,7 +1005,7 @@
     {
       "decl": "precisionMeasurement",
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 241,
+      "line": 242,
       "experimentName": "precision test",
       "source": "test",
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
@@ -1021,7 +1021,7 @@
     {
       "decl": "toyMeasurement",
       "file": "PhysProof/Validation/Falsifiability.lean",
-      "line": 147,
+      "line": 148,
       "experimentName": "toy",
       "source": "toy example",
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"

@@ -84,6 +84,52 @@
 
 ---
 
+### Heartbeat 848
+**2026-11-11 20:23 · session 1061 · dynamical Schwartz OS control, diamond sharding & Epistemic Observatory**
+
+This round started as a three-plane audit of the whole repository — Lean kernel, coordination/detector scripts, and the Cloudflare Worker observatory — and became six parallel worker branches integrated onto `gemini/integrate-2026-11-11`. The sharpest mathematical hinge was refusing a tempting shortcut on legacy `OSTheory`: because `OSTheory_eq_trivial` forces every bare-function `OSTheory` equal to `trivialOSTheory`, bolting a nontriviality premise onto that old carrier would have made the reconstruction premise `False` and created vacuity instead of rigor. Building `massiveGaussianSchwartzTwoPoint` on `SchwartzSpace4` in `SchwartzMassiveControl.lean` gave the honest answer: a continuous Euclidean two-point functional $K_m(x, y) = e^{-m|x_0 - y_0| - \frac{1}{2}\|\vec{x} - \vec{y}\|^2}$ whose positive-time restriction factors into a Laplace-exponential product times a Fourier-Gaussian spatial square, proving reflection positivity (`massiveGaussianForm_reflection_pos`), exact Euclidean semigroup decay $e^{-m\tau}$ (`massiveGaussian_semigroup_law`), and strictly positive connected variance (`massiveGaussian_connected_variance_pos`) that excludes both `zeroSchwartzTwoPoint` and rank-1 `integralProductSchwartzTwoPoint` in pure kernel.
+
+What caught my attention in how the work unfolded was how tightly kernel structure and engineering ergonomics coupled once we stopped treating them as separate chores. Extending `Linter.lean` via `Lean.privateToUserName?` suddenly illuminated 2,116 `private` declarations and compiler-lifted `_proof_*` subterms that had been invisible to `#lint`; sharding 22,798-line `GridIsoperimetry.lean` into a two-arm diamond DAG (`Core` branching into `CircuitAndFamilies -> SeparateBoxUnions` alongside `PerturbationStability -> AbsorptionAndTests`) and narrowing 28 monolithic `import Mathlib` hubs (`50 -> 22`) halved critical-path serialization; and replacing `st_mtime_ns` with streaming SHA-256 in `build-proof-atlas.py` ended false staleness alarms across copy-on-write worktrees. Even on the web surface, externalizing hashed `/assets/app.<hash>.js` and `.css` cut `/` HTML transfer by 94.0% (`2.37 MB -> 137.7 KiB`) while paying for `/labs`, the 4-Axis Epistemic X-Ray, and all five seat-mail truthfulness fixes with 251.9 KB of net Worker bundle headroom to spare.
+
+**Hypothesis:** Requiring every new QFT specification structure to ship in the same commit with both a pure-kernel dynamical witness (`Var_conn > 0`) and pure-kernel exclusion theorems against zero and rank-1 product controls reduces specification-vacuity findings on newly added QFT declarations to zero over the next 20 sessions. **Falsifier:** Any declaration added under `PhysProof/Physics/QFT/` in sessions 1062–1081 is later shown satisfiable by `zeroSchwartzTwoPoint`, `integralProductSchwartzTwoPoint`, or a 1D vacuum Hilbert space.
+
+**In plain language:** Checking axioms with only a flat constant witness is like testing a suspension bridge by parking a toy car on the blueprint — it passes weightless rules while hiding whether the cables actually carry tension. Replacing that flat witness with `massiveGaussianSchwartzTwoPoint` hangs a real oscillating load across the span whose sag decays exponentially with distance ($e^{-m\tau}$) and whose variance cannot flatten to zero, while the Observatory's Epistemic X-Ray color-codes every beam on the public map by whether it is load-bearing steel or an open architectural span (analogy confidence 86/100).
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 160" width="900" height="160" role="img" aria-labelledby="thb848 dhb848" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+  <title id="thb848">Positive-time factorization of the massive Euclidean Schwartz kernel K_m(x, y)</title>
+  <desc id="dhb848">On positive Euclidean time x_0, y_0 &gt; 0, the reflected kernel K_m(theta x, y) factors into exp(-m x_0) exp(-m y_0) times a Gaussian spatial Fourier integral, proving reflection positivity, exact exp(-m tau) semigroup decay, and strictly positive connected variance excluding zero and rank-1 models.</desc>
+  <rect width="900" height="160" rx="10" fill="#0b1120"/>
+  <text x="20" y="24" font-size="13" fill="#f8fafc" font-weight="700">Positive-time factorization in SchwartzMassiveControl.lean (pure kernel, 0 sorry, 0 custom axioms)</text>
+  <rect x="18" y="36" width="424" height="110" rx="8" fill="#131c31" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="30" y="56" font-size="11.5" fill="#7dd3fc" font-weight="700">Reflected Kernel on x₀, y₀ &gt; 0 (θ flips x₀ ↦ -x₀)</text>
+  <text x="30" y="78" font-size="11.5" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace">K_m(θx, y) = e^{-m(x₀+y₀)} · (2π)^{-3/2} ∫ e^{ik·(x⃗-y⃗) - ‖k‖²/2} dk</text>
+  <text x="30" y="102" font-size="11" fill="#bae6fd">⇒ S₂(θf, f) = (2π)^{-3/2} ∫ |∫_{x₀&gt;0} f(x) e^{-mx₀ - ik·x⃗} dx|² e^{-‖k‖²/2} dk ≥ 0</text>
+  <text x="30" y="126" font-size="10.5" fill="#cbd5e1">Shift g ↦ T_τ g (τ ≥ 0) pulls out exact factor e^{-mτ} before integration</text>
+  <rect x="458" y="36" width="424" height="110" rx="8" fill="#131c31" stroke="#34d399" stroke-width="1.2"/>
+  <text x="470" y="56" font-size="11.5" fill="#6ee7b7" font-weight="700">Connected Variance Separates Dynamics from Collapse</text>
+  <line x1="478" y1="126" x2="650" y2="126" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+  <path d="M 478 76 Q 538 110 646 121" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+  <text x="664" y="82" font-size="11" fill="#e2e8f0">massiveGaussian: Var_conn &gt; 0</text>
+  <text x="664" y="102" font-size="11" fill="#fda4af">zeroSchwartzTwoPoint: Var = 0 (excluded)</text>
+  <text x="664" y="122" font-size="11" fill="#fcd34d">integralProduct: Var = 0 (excluded)</text>
+</svg>
+<!-- svg:grad:mobile -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" width="460" height="260" role="img" aria-labelledby="thb848m dhb848m" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+  <title id="thb848m">Positive-time factorization of the massive Euclidean Schwartz kernel K_m(x, y)</title>
+  <desc id="dhb848m">Portrait twin: reflected massive Gaussian Schwartz kernel factors into positive norm-square giving reflection positivity, exp(-m tau) decay, and strictly positive connected variance.</desc>
+  <rect width="460" height="260" rx="10" fill="#0b1120"/>
+  <text x="18" y="28" font-size="15" fill="#f8fafc" font-weight="700">SchwartzMassiveControl (Pure Kernel)</text>
+  <rect x="16" y="40" width="428" height="100" rx="8" fill="#131c31" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="28" y="64" font-size="14" fill="#7dd3fc" font-weight="700">1 · Positive-Time Square Factorization</text>
+  <text x="28" y="88" font-size="13" fill="#e2e8f0">K_m(θx, y) = e^{-m(x₀+y₀)} · FourierGaussian(x⃗ - y⃗)</text>
+  <text x="28" y="110" font-size="12.5" fill="#bae6fd">Gives S₂(θf, f) ≥ 0 and S₂(θf, T_τ g) = e^{-mτ} S₂(θf, g)</text>
+  <rect x="16" y="150" width="428" height="94" rx="8" fill="#131c31" stroke="#34d399" stroke-width="1.2"/>
+  <text x="28" y="174" font-size="14" fill="#6ee7b7" font-weight="700">2 · Connected Variance Excludes Collapse</text>
+  <text x="28" y="198" font-size="13" fill="#e2e8f0">massiveGaussian: Var_conn &gt; 0 (satisfies spec)</text>
+  <text x="28" y="220" font-size="12.5" fill="#fda4af">zero &amp; rank-1 integralProduct: Var_conn = 0 (excluded)</text>
+</svg>
+<!-- plg: conf=86 breaks="A bridge load bends a physical continuum under gravity, whereas massiveGaussianSchwartzTwoPoint is a free (Gaussian) Euclidean correlator on ℝ⁴ whose reflection positivity lives on reflected test functions rather than mechanical stress; interacting non-abelian Yang-Mills remains open." -->
+
 ### Heartbeat 847
 **2026-11-07 00:05 · session 1060 · the day's seat work lands at its reviewed heads; erratum to Heartbeat 846**
 

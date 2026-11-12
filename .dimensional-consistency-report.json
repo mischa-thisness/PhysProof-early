@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T01:18:03.109981+00:00",
+  "generated": "2026-11-12T03:25:14.350973+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -17,7 +17,7 @@
     {
       "decl": "josephson_constant_KJ_2019",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
-      "line": 236,
+      "line": 237,
       "check": "mistagged-dimensionless",
       "severity": "high",
       "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: Hz/V \u2014 compound unit, no named Dimension covers it; a frequency T\u207b\u00b9 (a rate) \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
@@ -28,7 +28,7 @@
     {
       "decl": "von_klitzing_constant_RK_2019",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
-      "line": 257,
+      "line": 258,
       "check": "mistagged-dimensionless",
       "severity": "high",
       "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
@@ -50,7 +50,7 @@
     {
       "decl": "graphene_rxy_nu2",
       "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
-      "line": 240,
+      "line": 241,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean) AND a dimensionless cue (a count or information measure) \u2014 the tag may be right, but nothing in-source says which",
@@ -61,7 +61,7 @@
     {
       "decl": "graphene_rxy_nu6",
       "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
-      "line": 253,
+      "line": 254,
       "check": "mistagged-dimensionless",
       "severity": "high",
       "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
@@ -72,7 +72,7 @@
     {
       "decl": "graphene_rxy_nu10",
       "file": "PhysProof/Validation/CondensedMatter/GrapheneQHETest.lean",
-      "line": 267,
+      "line": 268,
       "check": "mistagged-dimensionless",
       "severity": "high",
       "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: resistance L\u00b2MT\u207b\u00b3I\u207b\u00b2 has no named Dimension in Units.lean \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
@@ -83,7 +83,7 @@
     {
       "decl": "josephson_cgpm_1988",
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 205,
+      "line": 206,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (Hz/V \u2014 compound unit, no named Dimension covers it; electric potential L\u00b2MT\u207b\u00b3I\u207b\u00b9 has no named Dimension in Units.lean; a frequency T\u207b\u00b9 (a rate)) AND a dimensionless cue (a ratio of like quantities) \u2014 the tag may be right, but nothing in-source says which",
@@ -94,7 +94,7 @@
     {
       "decl": "josephson_si_2019",
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 221,
+      "line": 222,
       "check": "mistagged-dimensionless",
       "severity": "high",
       "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: Hz/V \u2014 compound unit, no named Dimension covers it; a frequency T\u207b\u00b9 (a rate) \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
@@ -105,7 +105,7 @@
     {
       "decl": "flux_quantum_deaver_fairbank",
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 237,
+      "line": 238,
       "check": "mistagged-dimensionless",
       "severity": "high",
       "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: magnetic flux L\u00b2MT\u207b\u00b2I\u207b\u00b9 has no named Dimension in Units.lean \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
@@ -116,7 +116,7 @@
     {
       "decl": "shapiro_step_10ghz",
       "file": "PhysProof/Validation/CondensedMatter/JosephsonTest.lean",
-      "line": 261,
+      "line": 262,
       "check": "mistagged-dimensionless",
       "severity": "high",
       "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: electric potential L\u00b2MT\u207b\u00b3I\u207b\u00b9 has no named Dimension in Units.lean; a frequency T\u207b\u00b9 (a rate) \u2014 no named Dimension covers it; either add one to Units.lean or record the convention with a `dimensionless-by-design` comment",
@@ -171,7 +171,7 @@
     {
       "decl": "eht_m87_2019_ring_diameter_uas",
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 227,
+      "line": 228,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (SI treats plane/solid angle as dimension 1) \u2014 the tag may be right, but nothing in-source says which",
@@ -182,7 +182,7 @@
     {
       "decl": "eht_sgr_a_2022_ring_diameter_uas",
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleShadowTest.lean",
-      "line": 242,
+      "line": 243,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (SI treats plane/solid angle as dimension 1) \u2014 the tag may be right, but nothing in-source says which",
@@ -336,7 +336,7 @@
     {
       "decl": "shannon_hartley_v92",
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 241,
+      "line": 242,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a frequency T\u207b\u00b9 (a rate); the word 'rate' (the project's own V4 rate-tag standard treats ops/s and Hz as frequency, SolarComputeTest / SpectralTest)) AND a dimensionless cue (a ratio of like quantities; a count or information measure) \u2014 the tag may be right, but nothing in-source says which",
@@ -457,7 +457,7 @@
     {
       "decl": "immirzi_dreyer_2003",
       "file": "PhysProof/Validation/QuantumGravity/ImmirziBarberoTest.lean",
-      "line": 214,
+      "line": 215,
       "check": "mistagged-dimensionless",
       "severity": "high",
       "detail": "tagged `Dimension.dimensionless`, but the measurement denotes a dimensionful quantity: a frequency T\u207b\u00b9 (a rate) \u2014 use `Dimension.frequency`",
@@ -710,7 +710,7 @@
     {
       "decl": "bh_w12_m87_mass_inversion_and_interval_enclosure_matches_derived",
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
-      "line": 725,
+      "line": 718,
       "check": "inhomogeneous-comparison",
       "severity": "high",
       "detail": "statement relates measurements carrying different Dimension tags: m87_bh_mass [energy], m87_shadow_diameter [dimensionless]",
@@ -1747,7 +1747,7 @@
     {
       "decl": "m87_bh_mass",
       "file": "PhysProof/Validation/CosmologyGravity/BlackHoleTest.lean",
-      "line": 388,
+      "line": 389,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1967,7 +1967,7 @@
     {
       "decl": "higgs_mass_combined",
       "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
-      "line": 202,
+      "line": 203,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -1977,7 +1977,7 @@
     {
       "decl": "higgs_vev",
       "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
-      "line": 276,
+      "line": 277,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -2157,7 +2157,7 @@
     {
       "decl": "top_mass_world",
       "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
-      "line": 415,
+      "line": 416,
       "check": "bare-numeric-bound-for-dimensionful-measurement",
       "severity": "informational",
       "advisory": true,
@@ -2460,11 +2460,11 @@
     "suppressed": 29
   },
   "stats": {
-    "files_scanned": 1201,
+    "files_scanned": 1228,
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 405,
-    "statements_scanned": 28250,
+    "statements_scanned": 28956,
     "testable_prediction_instances": 251,
     "ambiguous_measurement_names": [],
     "findings_total": 211,

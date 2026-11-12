@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T07:08:22.973124+00:00",
+  "generated": "2026-11-12T04:47:50.698381+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -214,6 +214,7 @@
     "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
     "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
     "PhysProof.Analysis.UnboundedOperator.BorelPVM",
+    "PhysProof.Analysis.UnboundedOperator.BorelPVMBridge",
     "PhysProof.Analysis.UnboundedOperator.BorelPVMInvariantSubspace",
     "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport",
     "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication",
@@ -264,9 +265,11 @@
     "PhysProof.Analysis.UnboundedOperator.UnitaryConjugation",
     "PhysProof.Analysis.UnboundedOperator.WeightedPhaseWeakMixing",
     "PhysProof.Axioms.DegenerateStatements",
+    "PhysProof.Axioms.LiveAxiomInventory",
     "PhysProof.Axioms.MathLibDebt",
     "PhysProof.Bridge.QuantumInfoBridge",
     "PhysProof.CategoryTheory.CechSetCohomology",
+    "PhysProof.CategoryTheory.StacksCoreSpectralSequence",
     "PhysProof.Combinatorics.MoserSpindle",
     "PhysProof.Combinatorics.PlaneColoring.Assembly",
     "PhysProof.Combinatorics.PlaneColoring.Basic",
@@ -606,6 +609,7 @@
     "PhysProof.Geometry.FiberBundle.SecondOrderExpansion",
     "PhysProof.Geometry.FiberBundle.SecondOrderProduct",
     "PhysProof.Geometry.FiberBundle.SecondOrderTransport",
+    "PhysProof.Geometry.FiberBundle.SmoothHorizontalLift",
     "PhysProof.Geometry.FiberBundle.SmoothPlanarConnection",
     "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
     "PhysProof.Geometry.FiberBundle.UnitaryBundleLiftStatementAudit",
@@ -667,6 +671,7 @@
     "PhysProof.Physics.QFT.Axioms.CausalMixin",
     "PhysProof.Physics.QFT.Axioms.CausalStructure",
     "PhysProof.Physics.QFT.Axioms.HaagKastler",
+    "PhysProof.Physics.QFT.Axioms.HaagKastlerAlgebra",
     "PhysProof.Physics.QFT.Axioms.LCQFT",
     "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
     "PhysProof.Physics.QFT.Axioms.MinkowskiCausal",
@@ -674,8 +679,11 @@
     "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader",
     "PhysProof.Physics.QFT.Axioms.PoincareGroup",
     "PhysProof.Physics.QFT.Axioms.Reconstruction",
+    "PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl",
+    "PhysProof.Physics.QFT.Axioms.SchwartzOSTheory",
     "PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls",
     "PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions",
+    "PhysProof.Physics.QFT.Axioms.TemperedWightman",
     "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
     "PhysProof.Physics.QFT.Constructive.ActivatedPlaquette",
     "PhysProof.Physics.QFT.Constructive.ClusterExpansion",
@@ -970,6 +978,7 @@
     "PhysProof.Physics.Quantum.PhotonCountingBackground",
     "PhysProof.Physics.Quantum.PostselectedTeleportation",
     "PhysProof.Physics.Quantum.PureMarginal",
+    "PhysProof.Physics.Quantum.QuantumInfoBridge",
     "PhysProof.Physics.Quantum.RepeatedMeasurementWitness",
     "PhysProof.Physics.Quantum.SchrodingerEquation",
     "PhysProof.Physics.Quantum.SemiclassicalPhotonCounting",
@@ -997,6 +1006,11 @@
     "PhysProof.Targets.GridGapOnlyAreaObstruction",
     "PhysProof.Targets.GridHalfCut",
     "PhysProof.Targets.GridIsoperimetry",
+    "PhysProof.Targets.GridIsoperimetry.AbsorptionAndTests",
+    "PhysProof.Targets.GridIsoperimetry.CircuitAndFamilies",
+    "PhysProof.Targets.GridIsoperimetry.Core",
+    "PhysProof.Targets.GridIsoperimetry.PerturbationStability",
+    "PhysProof.Targets.GridIsoperimetry.SeparateBoxUnions",
     "PhysProof.Targets.GridLayerEntropy",
     "PhysProof.Targets.GridLayerGround",
     "PhysProof.Targets.GridLayerOrder",
@@ -1058,12 +1072,14 @@
     "PhysProof.Targets.YangMillsMassGap",
     "PhysProof.Topology.PresentationVanKampen",
     "PhysProof.Topology.SphereCover",
+    "PhysProof.Topology.StacksCoreCover",
     "PhysProof.Topology.TwoChartSimplyConnected",
     "PhysProof.Util.AssertNotAxiom",
     "PhysProof.Util.AssertNotVacuous",
     "PhysProof.Util.AssertPureKernel",
     "PhysProof.Util.AxiomCarriers",
     "PhysProof.Util.AxiomCooccurrence",
+    "PhysProof.Util.PhysTagAttribute",
     "PhysProof.Validation.AwarenessTest",
     "PhysProof.Validation.COVibrationTest",
     "PhysProof.Validation.CognitiveArchitectureTest",
@@ -2485,6 +2501,14 @@
       "to": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
     },
     {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelPVMBridge",
+      "to": "PhysProof.Analysis.UnboundedOperator.BorelPVM"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.BorelPVMBridge",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Analysis.UnboundedOperator.BorelPVMInvariantSubspace",
       "to": "PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation"
     },
@@ -2949,6 +2973,18 @@
       "to": "PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2"
     },
     {
+      "from": "PhysProof.Axioms.LiveAxiomInventory",
+      "to": "PhysProof.Axioms.MathLibDebt"
+    },
+    {
+      "from": "PhysProof.Axioms.LiveAxiomInventory",
+      "to": "PhysProof.Axioms.DegenerateStatements"
+    },
+    {
+      "from": "PhysProof.Axioms.LiveAxiomInventory",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Axioms.MathLibDebt",
       "to": "PhysProof.Mathlib.IteratedTensor"
     },
@@ -2975,6 +3011,14 @@
     {
       "from": "PhysProof.CategoryTheory.CechSetCohomology",
       "to": "PhysProof.Foundations.Awareness.Core"
+    },
+    {
+      "from": "PhysProof.CategoryTheory.StacksCoreSpectralSequence",
+      "to": "PhysProof.Util.PhysTagAttribute"
+    },
+    {
+      "from": "PhysProof.CategoryTheory.StacksCoreSpectralSequence",
+      "to": "PhysProof.Linter"
     },
     {
       "from": "PhysProof.Combinatorics.MoserSpindle",
@@ -5565,6 +5609,10 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Geometry.FiberBundle.SmoothHorizontalLift",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Geometry.FiberBundle.SmoothPlanarConnection",
       "to": "PhysProof.Geometry.FiberBundle.PlanarPathLift"
     },
@@ -6045,6 +6093,18 @@
       "to": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
     },
     {
+      "from": "PhysProof.Physics.QFT.Axioms.HaagKastlerAlgebra",
+      "to": "PhysProof.Analysis.SpectralTheory.BorelPVM4FunctionalCalculus"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.HaagKastlerAlgebra",
+      "to": "PhysProof.Physics.QFT.Axioms.HaagKastler"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.HaagKastlerAlgebra",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Axioms.LCQFT",
       "to": "PhysProof.Physics.QFT.Axioms.HaagKastler"
     },
@@ -6113,6 +6173,30 @@
       "to": "PhysProof.Linter"
     },
     {
+      "from": "PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl",
+      "to": "PhysProof.Physics.QFT.Axioms.SchwartzOSTheory"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl",
+      "to": "PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl",
+      "to": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.SchwartzOSTheory",
+      "to": "PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.SchwartzOSTheory",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls",
       "to": "PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions"
     },
@@ -6122,6 +6206,22 @@
     },
     {
       "from": "PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.TemperedWightman",
+      "to": "PhysProof.Analysis.SpectralTheory.SpectralUniqueness"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.TemperedWightman",
+      "to": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.TemperedWightman",
+      "to": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Axioms.TemperedWightman",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -8245,6 +8345,18 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.Quantum.QuantumInfoBridge",
+      "to": "PhysProof.Foundations.QuantumDarwinism.DensityOperator"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.QuantumInfoBridge",
+      "to": "PhysProof.Physics.Quantum.GridBellControl"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.QuantumInfoBridge",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.RepeatedMeasurementWitness",
       "to": "PhysProof.Physics.Quantum.FiniteEnsembleWitness"
     },
@@ -8409,6 +8521,10 @@
       "to": "PhysProof.Physics.Quantum.BellTheorem"
     },
     {
+      "from": "PhysProof.Targets.DigitalPhysicsBootstrap",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Targets.GrandUnification",
       "to": "PhysProof.Physics.GUT.StandardModelGroup"
     },
@@ -8550,39 +8666,75 @@
     },
     {
       "from": "PhysProof.Targets.GridIsoperimetry",
+      "to": "PhysProof.Targets.GridIsoperimetry.Core"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry",
+      "to": "PhysProof.Targets.GridIsoperimetry.CircuitAndFamilies"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry",
+      "to": "PhysProof.Targets.GridIsoperimetry.SeparateBoxUnions"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry",
+      "to": "PhysProof.Targets.GridIsoperimetry.PerturbationStability"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry",
+      "to": "PhysProof.Targets.GridIsoperimetry.AbsorptionAndTests"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry.AbsorptionAndTests",
+      "to": "PhysProof.Targets.GridIsoperimetry.PerturbationStability"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry.CircuitAndFamilies",
+      "to": "PhysProof.Targets.GridIsoperimetry.Core"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry.Core",
       "to": "PhysProof.Targets.GridCircuitBoundary"
     },
     {
-      "from": "PhysProof.Targets.GridIsoperimetry",
+      "from": "PhysProof.Targets.GridIsoperimetry.Core",
       "to": "PhysProof.Physics.Quantum.GridEntropy"
     },
     {
-      "from": "PhysProof.Targets.GridIsoperimetry",
+      "from": "PhysProof.Targets.GridIsoperimetry.Core",
       "to": "PhysProof.Physics.Quantum.GridEntropySubadditivity"
     },
     {
-      "from": "PhysProof.Targets.GridIsoperimetry",
+      "from": "PhysProof.Targets.GridIsoperimetry.Core",
       "to": "PhysProof.Physics.Quantum.GridEntropySubmodularity"
     },
     {
-      "from": "PhysProof.Targets.GridIsoperimetry",
+      "from": "PhysProof.Targets.GridIsoperimetry.Core",
       "to": "PhysProof.Physics.Quantum.GridEntropyRegionDistance"
     },
     {
-      "from": "PhysProof.Targets.GridIsoperimetry",
+      "from": "PhysProof.Targets.GridIsoperimetry.Core",
       "to": "PhysProof.Physics.Quantum.GridEntropyConditional"
     },
     {
-      "from": "PhysProof.Targets.GridIsoperimetry",
+      "from": "PhysProof.Targets.GridIsoperimetry.Core",
       "to": "PhysProof.Physics.Quantum.GridEntropyRegionStability"
     },
     {
-      "from": "PhysProof.Targets.GridIsoperimetry",
+      "from": "PhysProof.Targets.GridIsoperimetry.Core",
       "to": "PhysProof.Physics.Quantum.GridEntropyConditionerStability"
     },
     {
-      "from": "PhysProof.Targets.GridIsoperimetry",
+      "from": "PhysProof.Targets.GridIsoperimetry.Core",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry.PerturbationStability",
+      "to": "PhysProof.Targets.GridIsoperimetry.Core"
+    },
+    {
+      "from": "PhysProof.Targets.GridIsoperimetry.SeparateBoxUnions",
+      "to": "PhysProof.Targets.GridIsoperimetry.CircuitAndFamilies"
     },
     {
       "from": "PhysProof.Targets.GridLayerEntropy",
@@ -8949,6 +9101,10 @@
       "to": "PhysProof.Targets.NeuralVerification"
     },
     {
+      "from": "PhysProof.Targets.ItFromBitUAT",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Targets.LatticeGapStatementAuditTargets",
       "to": "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit"
     },
@@ -9197,6 +9353,14 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Topology.StacksCoreCover",
+      "to": "PhysProof.Util.PhysTagAttribute"
+    },
+    {
+      "from": "PhysProof.Topology.StacksCoreCover",
+      "to": "PhysProof.Linter"
+    },
+    {
       "from": "PhysProof.Topology.TwoChartSimplyConnected",
       "to": "PhysProof.Topology.PresentationVanKampen"
     },
@@ -9206,6 +9370,14 @@
     },
     {
       "from": "PhysProof.Topology.TwoChartSimplyConnected",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Util.AssertNotVacuous",
+      "to": "PhysProof.Linter"
+    },
+    {
+      "from": "PhysProof.Util.PhysTagAttribute",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -9227,6 +9399,10 @@
     {
       "from": "PhysProof.Validation.COVibrationTest",
       "to": "PhysProof.Physics.Quantum.HarmonicOscillator"
+    },
+    {
+      "from": "PhysProof.Validation.COVibrationTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.CognitiveArchitectureTest",
@@ -9317,6 +9493,10 @@
       "to": "PhysProof.Validation.CondensedMatter.GrapheneQHETest"
     },
     {
+      "from": "PhysProof.Validation.CondensedMatter.CondensedMatterBenchmarksTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.CondensedMatter.CondensedMatterClassicsTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -9341,6 +9521,10 @@
       "to": "PhysProof.Validation.TestablePrediction"
     },
     {
+      "from": "PhysProof.Validation.CondensedMatter.GrapheneQHETest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.CondensedMatter.JosephsonDynamicsBridge",
       "to": "PhysProof.Physics.CondensedMatter.JosephsonTwoMode"
     },
@@ -9355,6 +9539,10 @@
     {
       "from": "PhysProof.Validation.CondensedMatter.JosephsonTest",
       "to": "PhysProof.Physics.CondensedMatter.JosephsonRelation"
+    },
+    {
+      "from": "PhysProof.Validation.CondensedMatter.JosephsonTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
@@ -9381,6 +9569,10 @@
       "to": "PhysProof.Validation.Measurement"
     },
     {
+      "from": "PhysProof.Validation.Consistency",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.CosmologyGravity.BBNDeuteriumTest",
       "to": "PhysProof.Validation.Falsifiability"
     },
@@ -9401,12 +9593,20 @@
       "to": "PhysProof.Validation.CosmologyGravity.BlackHoleTest"
     },
     {
+      "from": "PhysProof.Validation.CosmologyGravity.BlackHoleShadowTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.CosmologyGravity.BlackHoleTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
     {
       "from": "PhysProof.Validation.CosmologyGravity.BlackHoleTest",
       "to": "PhysProof.Validation.Falsifiability"
+    },
+    {
+      "from": "PhysProof.Validation.CosmologyGravity.BlackHoleTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.CosmologyGravity.CMBTest",
@@ -9545,6 +9745,10 @@
       "to": "PhysProof.Validation.TestablePrediction"
     },
     {
+      "from": "PhysProof.Validation.DigitalTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.EmpiricalDischarge",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -9567,6 +9771,10 @@
     {
       "from": "PhysProof.Validation.Falsifiability",
       "to": "PhysProof.Validation.Consistency"
+    },
+    {
+      "from": "PhysProof.Validation.Falsifiability",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.FundamentalConstantsTest",
@@ -9607,6 +9815,10 @@
     {
       "from": "PhysProof.Validation.InformationTheoryBenchmarksTest",
       "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.InformationTheoryBenchmarksTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.LandauerLadderTest",
@@ -10161,6 +10373,10 @@
       "to": "PhysProof.Validation.Falsifiability"
     },
     {
+      "from": "PhysProof.Validation.ParticlePhysics.CPViolationTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.ParticlePhysics.ChargeAndUnitarityTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -10243,6 +10459,10 @@
     {
       "from": "PhysProof.Validation.ParticlePhysics.HiggsTest",
       "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.HiggsTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
@@ -10397,6 +10617,10 @@
       "to": "PhysProof.Validation.ParticlePhysics.HiggsTest"
     },
     {
+      "from": "PhysProof.Validation.ParticlePhysics.TopQuarkTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.ParticlePhysics.WBosonTest",
       "to": "PhysProof.Validation.Falsifiability"
     },
@@ -10481,6 +10705,10 @@
       "to": "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction"
     },
     {
+      "from": "PhysProof.Validation.QuantumGravity.BenincasaDowkerTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.QuantumGravity.BoussoBoundTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -10521,12 +10749,20 @@
       "to": "PhysProof.Validation.TestablePrediction"
     },
     {
+      "from": "PhysProof.Validation.QuantumGravity.ImmirziBarberoTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.QuantumGravity.LoopQuantumCosmologyBounceTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
     {
       "from": "PhysProof.Validation.QuantumGravity.LoopQuantumCosmologyBounceTest",
       "to": "PhysProof.Validation.QuantumGravity.ImmirziBarberoTest"
+    },
+    {
+      "from": "PhysProof.Validation.QuantumGravity.LoopQuantumCosmologyBounceTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.QuantumGravity.LorentzViolationGRBTest",
@@ -10795,6 +11031,10 @@
     {
       "from": "PhysProof.Validation.QuantumInfo.QuantumAlgorithmBenchmarksTest",
       "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.QuantumInfo.QuantumAlgorithmBenchmarksTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
@@ -11182,55 +11422,59 @@
     }
   ],
   "stats": {
-    "node_count": 1212,
-    "edge_count": 2491,
-    "external_count": 611,
-    "total_bytes": 36352388,
-    "avg_bytes_per_module": 29993.7,
-    "root_count": 194,
-    "leaf_count": 58,
-    "max_fan_in": 375,
+    "node_count": 1228,
+    "edge_count": 2547,
+    "external_count": 653,
+    "total_bytes": 36724841,
+    "avg_bytes_per_module": 29906.2,
+    "root_count": 201,
+    "leaf_count": 57,
+    "max_fan_in": 403,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 101,
-      "Analysis": 160,
-      "Axioms": 2,
+      "Analysis": 161,
+      "Axioms": 3,
       "Bridge": 1,
-      "CategoryTheory": 1,
+      "CategoryTheory": 2,
       "Combinatorics": 10,
       "Computable": 2,
       "Foundations": 273,
-      "Geometry": 58,
+      "Geometry": 59,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 8,
-      "Physics": 360,
-      "Targets": 76,
-      "Topology": 3,
-      "Util": 5,
+      "Physics": 365,
+      "Targets": 81,
+      "Topology": 4,
+      "Util": 6,
       "Validation": 142,
       "Wheeler": 8
     },
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        339
+        347
       ],
       [
         "Mathlib.Tactic",
-        74
-      ],
-      [
-        "Mathlib",
-        50
+        82
       ],
       [
         "Mathlib.Analysis.InnerProductSpace.Basic",
         23
       ],
       [
+        "Mathlib",
+        22
+      ],
+      [
         "Mathlib.Analysis.CStarAlgebra.Classes",
         22
+      ],
+      [
+        "Mathlib.Analysis.CStarAlgebra.Module.Constructions",
+        21
       ],
       [
         "Mathlib.Analysis.VonNeumannAlgebra.Basic",
@@ -11238,18 +11482,14 @@
       ],
       [
         "Mathlib.Analysis.InnerProductSpace.Adjoint",
-        18
+        20
       ],
       [
         "Mathlib.Analysis.InnerProductSpace.PiL2",
-        17
+        20
       ],
       [
         "Mathlib.Data.Real.StarOrdered",
-        15
-      ],
-      [
-        "Mathlib.Analysis.CStarAlgebra.Module.Constructions",
         15
       ],
       [
@@ -11258,7 +11498,15 @@
       ],
       [
         "Mathlib.MeasureTheory.Function.L2Space",
-        13
+        14
+      ],
+      [
+        "Mathlib.Algebra.Order.Ring.Star",
+        14
+      ],
+      [
+        "Mathlib.Tactic.Linarith",
+        14
       ],
       [
         "Mathlib.MeasureTheory.Integral.Bochner.Basic",
@@ -11269,16 +11517,20 @@
         13
       ],
       [
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        13
+      ],
+      [
         "Mathlib.Analysis.InnerProductSpace.StarOrder",
         12
       ],
       [
-        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
         12
       ],
       [
-        "Mathlib.Analysis.Complex.ExponentialBounds",
-        11
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        12
       ],
       [
         "Mathlib.Analysis.SpecialFunctions.Exponential",
@@ -11289,11 +11541,11 @@
         10
       ],
       [
-        "Mathlib.Algebra.Order.Ring.Star",
+        "Mathlib.Tactic.NormNum",
         10
       ],
       [
-        "Mathlib.Tactic.Linarith",
+        "Mathlib.Data.Real.Basic",
         10
       ],
       [
@@ -11301,11 +11553,15 @@
         10
       ],
       [
-        "Mathlib.Analysis.Real.Pi.Bounds",
-        10
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+        9
       ],
       [
         "Mathlib.LinearAlgebra.UnitaryGroup",
+        9
+      ],
+      [
+        "Mathlib.Analysis.Matrix.Spectrum",
         9
       ],
       [
@@ -11317,11 +11573,15 @@
         9
       ],
       [
-        "Mathlib.Data.Real.Basic",
+        "Mathlib.MeasureTheory.Integral.Prod",
         9
       ],
       [
-        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+        "Mathlib.Tactic.Positivity",
+        9
+      ],
+      [
+        "Mathlib.Analysis.Calculus.MeanValue",
         8
       ],
       [
@@ -11341,42 +11601,22 @@
         8
       ],
       [
-        "Mathlib.Analysis.Matrix.Spectrum",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
         8
-      ],
-      [
-        "Mathlib.MeasureTheory.Integral.Prod",
-        8
-      ],
-      [
-        "Mathlib.Tactic.NormNum",
-        8
-      ],
-      [
-        "Mathlib.Analysis.Calculus.MeanValue",
-        7
-      ],
-      [
-        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
-        7
       ],
       [
         "Mathlib.Analysis.Calculus.Deriv.Mul",
-        7
+        8
       ],
       [
         "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
-        7
-      ],
-      [
-        "Mathlib.Analysis.SpecificLimits.Basic",
-        7
+        8
       ]
     ],
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        375
+        403
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -11384,7 +11624,7 @@
       ],
       [
         "PhysProof.Linter",
-        62
+        65
       ],
       [
         "PhysProof.Validation.Falsifiability",
@@ -11403,6 +11643,10 @@
         13
       ],
       [
+        "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+        13
+      ],
+      [
         "PhysProof.Util.AssertNotAxiom",
         11
       ],
@@ -11412,10 +11656,6 @@
       ],
       [
         "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
-        11
-      ],
-      [
-        "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
         11
       ],
       [
@@ -11497,7 +11737,11 @@
         9
       ],
       [
-        "PhysProof.Targets.GridIsoperimetry",
+        "PhysProof.Targets.DigitalPhysicsBootstrap",
+        9
+      ],
+      [
+        "PhysProof.Targets.GridIsoperimetry.Core",
         9
       ],
       [
@@ -11510,10 +11754,6 @@
       ],
       [
         "PhysProof.Foundations.Metatheory.TaoMath2",
-        8
-      ],
-      [
-        "PhysProof.Targets.DigitalPhysicsBootstrap",
         8
       ],
       [
@@ -11550,6 +11790,7 @@
     "PhysProof.Analysis.ModularTheory.StoneBridge",
     "PhysProof.Analysis.PerronFrobenius",
     "PhysProof.Analysis.SpectralGap.MeasureLogSobolev",
+    "PhysProof.Analysis.UnboundedOperator.BorelPVMBridge",
     "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport",
     "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
     "PhysProof.Analysis.UnboundedOperator.DiagonalCPTInstance",
@@ -11562,8 +11803,9 @@
     "PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum",
     "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
     "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
-    "PhysProof.Axioms.DegenerateStatements",
+    "PhysProof.Axioms.LiveAxiomInventory",
     "PhysProof.Bridge.QuantumInfoBridge",
+    "PhysProof.CategoryTheory.StacksCoreSpectralSequence",
     "PhysProof.Combinatorics.PlaneColoring.Bounds",
     "PhysProof.Computable.HydrogenDiracEnclosure",
     "PhysProof.Foundations.Awareness.FixedPoint",
@@ -11636,6 +11878,7 @@
     "PhysProof.Geometry.FiberBundle.NormedAtlasLegacyShape",
     "PhysProof.Geometry.FiberBundle.ParallelTransportAlong",
     "PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry",
+    "PhysProof.Geometry.FiberBundle.SmoothHorizontalLift",
     "PhysProof.Geometry.Riemannian.HodgeStar",
     "PhysProof.Interactive.Explore",
     "PhysProof.Mathlib.SchurHadamard",
@@ -11643,9 +11886,11 @@
     "PhysProof.Physics.Cosmology.CyclicUniverse.TimeSymmetry",
     "PhysProof.Physics.GUT.GUTStandardModelSpinDiagram",
     "PhysProof.Physics.GUT.YukawaFermionMasses",
+    "PhysProof.Physics.QFT.Axioms.HaagKastlerAlgebra",
     "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
     "PhysProof.Physics.QFT.Axioms.OSTheoryCollapse",
-    "PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls",
+    "PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl",
+    "PhysProof.Physics.QFT.Axioms.TemperedWightman",
     "PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects",
     "PhysProof.Physics.QFT.Constructive.LatticeLimit",
     "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
@@ -11682,6 +11927,7 @@
     "PhysProof.Physics.Quantum.HydrogenForm",
     "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian",
     "PhysProof.Physics.Quantum.PostselectedTeleportation",
+    "PhysProof.Physics.Quantum.QuantumInfoBridge",
     "PhysProof.Targets.CapstoneVacuityAudit",
     "PhysProof.Targets.ConstructiveProofChain",
     "PhysProof.Targets.GrandUnification",
@@ -11704,6 +11950,7 @@
     "PhysProof.Targets.LatticeGapStatementAuditTargets",
     "PhysProof.Targets.PregeometryTarget",
     "PhysProof.Targets.SpectralGapHierarchy",
+    "PhysProof.Topology.StacksCoreCover",
     "PhysProof.Util.AxiomCarriers",
     "PhysProof.Util.AxiomCooccurrence",
     "PhysProof.Validation.CondensedMatter.CasimirCalibrationBridge",
@@ -11788,7 +12035,6 @@
     "PhysProof.Physics.Quantum.TsirelsonBound",
     "PhysProof.Topology.PresentationVanKampen",
     "PhysProof.Util.AssertNotAxiom",
-    "PhysProof.Util.AssertNotVacuous",
     "PhysProof.Util.AssertPureKernel",
     "PhysProof.Util.AxiomCarriers",
     "PhysProof.Util.AxiomCooccurrence",

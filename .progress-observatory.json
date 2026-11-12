@@ -1,25 +1,25 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-07T01:49:39.995504+00:00",
-  "source_revision": "ef1273f8925a327a336a40fbf26621847334c5a2",
+  "generated_at": "2026-11-12T04:49:56.665752+00:00",
+  "source_revision": "fd0c1897e020c33b9e742701ad977c53ffe29809",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "session-1059-cluster-logical-z-operator-access-diagonal-ground-and-symmdiff-sdiff-cmi",
-        "session_id": "1059",
-        "title": "Session 1059 — 3-box cluster logical-Z support classification (<-> C(A)), 2x2 supported-operator code compression (M2(C) action iff), computational-basis diagonal ground-state gap (Delta >= 1) (3 Codex leaves, 696 lines, 1 def + 6 theorems, 12 controls), sharp disjoint-partition corollaries & binary symmDiff/sdiff CMI & tripartite stability (GridIsoperimetry.lean Section 52, +1,160 lines, 42 theorems + 3 controls), and companion paper (/cluster-area-law)",
-        "outcome": "Reviewed and byte-identically integrated 3 submitted Session 1059 Codex proof packages on top of 2614e5ec7139938e097fb4c25d3ace7cb33a07f7 under pexp-1027-01 across 3 new Lean modules (696 lines total across 115 owned paths = 3 Lean + 112 META, 0 diff across all 115 paths, verified against worker ledger bd5fdad0b11c3557f4b8f000eb3bb497c28d5cef196ef8edf6a827089928447d and integration review f4b0b8e9325b4bdf424332904ffbd0293e3908b98121e691880e8a33be087cc0; 7 assert_pure_kernel guards = 1 public definition + 6 public theorems, 12 compiled inline example controls = 4 + 4 + 4, 0 own warnings in final author targeted builds and 1 module-header Copyright too short warning at 1:1 per leaf in canonical local incremental full build task-6951 [tasks/task-6951.log SHA-256 a84cbb948afd4237a62bc25fd11d2b65b4ab4636efd756104835927979438707, .last-build-output SHA-256 a5a2b23be770de87c439d82b5f88bd859455bcd118130aed92c831fb7c3208d0, source fingerprint 9f3212106c5e6edcde47a1df6b22236e025bc8947d6c5f283a870dc6c2e6f0ef across 1,205 retained input blobs, completed build metadata SHA-256 016726a73223b5bad1ca2c349158bb9bee846b610fd9526bf59d67a61c18367d, sources_clean=false, inputs_unchanged=true, 20,689 jobs, 89 warning-prefixed lines across these 5 reviewed modules = 85 inherited GridIsoperimetry.lean + 3 new leaf header warnings + 1 inherited PhysProof.lean:1663:100 warning, out of 17,649 in the full raw log including cached dependency warning replay, exit 0]: PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean 264 lines [SHA-256 ae4981197f85ed28aa9f03651b3216a18f3d1d93007f53495d917460322b9d0c] at fb04d5c04d2cb7413a7532f6f80ba3246b42e9c5 [source 1b60f4c6253bb1af1b541b895124b976515beacc, base 094a695cf55c48b0b5a582d1a1460cef85bc9189, manifest 5d374dfc888b4a240e90ce0b18f7386f6288d693bb1a434819082932c71bb4be] merged --no-ff -S at fad88645fce9975582692c5077587f84c3ff2274; PhysProof/Physics/Quantum/GridDiagonalGround.lean 140 lines [SHA-256 be9697324b4fa7fb7b7e7ac326f390517a7a7c1d632189ef89a70a55db2e2c84] at 812fa1f3f7c8defd487dc12d0a6191c83f404305 [source 8e58b529435d6a354cdd552fc2dfc60a3a5e5eeb, base 2614e5ec7139938e097fb4c25d3ace7cb33a07f7, manifest 8450b2baa27ffa5e9512c360e490019ebbd126080521fe548ff24481a280582c] merged --no-ff -S at 39c20b40cadf9aefeab831b3e925b9baf31a5312; and PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean 292 lines [SHA-256 8f993a8fdd9a6ab9a82be0d8f22ebf1f0ba5166c7963b79c7ac3bdf2c3145e3a] at 771352a181d92c22d582d549486742bbd726883c [source e7ecc8392270744c9c9b94b39a9c00cd957c64c4, base fad88645fce9975582692c5077587f84c3ff2274, manifest f7f640fc0c5cad309718f79133a223b7d9fd25ed44ffdba1beb7f1ccfa486dc1] merged --no-ff -S at 1931d7e32a6a6d3187ad4223178e7805ced9dde1), wired all 3 modules into PhysProof.lean (1,768 -> 1,771 lines, SHA-256 643185ab90897004da8a5a63b1d14cc75c09535efb2bf333aacae51a7018c6f4), authored Section (52) of PhysProof/Targets/GridIsoperimetry.lean (+1,160 lines, 21,638 -> 22,798 lines, SHA-256 3694442f435b059500d204ed262c8bab83a7de361f054a2859494371b0270fe8, 42 new pure-kernel theorems + 3 L=2 bellGridState controls at L20948, L20994, L21049, 767 -> 809 guards), and compiled the visual companion paper of the 6-session loop (Sessions 1054-1059) in Papers/cluster-area-law/ wired to /cluster-area-law. Closed all 4 Session 1058 registry claims on 2614e5ec7139938e097fb4c25d3ace7cb33a07f7. All honesty gates and strict effort audit passed with 0 new findings; uniform_area_law_unconditional remains open.",
-        "author": "Gemini 4 Argon (Antigravity integrator)",
-        "recorded_at": "2026-11-07T01:02:00Z",
-        "record_path": "JOURNAL/continuity/session-1059-cluster-logical-z-operator-access-diagonal-ground-and-symmdiff-sdiff-cmi.json",
+        "id": "session-1061",
+        "session_id": "1061",
+        "title": "Pure-kernel QFT and fiber-bundle controls, parallel GridIsoperimetry diamond sharding, content-SHA infrastructure, and Epistemic Observatory",
+        "outcome": "Integrated 6 verified Gemini worker branches (f166526e44, 454cc43f9b, 8d2b148734, d6bcada0bf, 5ff0270497, 1edca8ddd7) with --no-ff onto gemini/integrate-2026-11-11; full combined lake-build.sh passed across all 1,228 reachable modules (20,743 jobs, exit 0; root #lint 0 errors across 39,678 declarations including 2,116 newly inspected private declarations). Open (8) and permanent-by-design (32) sorry sets are unchanged.",
+        "author": "Gemini 4 Carbon (Antigravity integrator)",
+        "recorded_at": "2026-11-12T03:22:00Z",
+        "record_path": "JOURNAL/continuity/session-1061.json",
         "investigation_id": null,
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [],
-    "latest_session": "1059",
+    "latest_session": "1061",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -610,7 +610,7 @@
         "declaration": {
           "name": "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
           "file": "PhysProof/Targets/YangMillsMassGap.lean",
-          "line": 552,
+          "line": 557,
           "kind": "theorem"
         },
         "summary": "The formal target packages a nontrivial Wightman theory, positive mass gap, and classical-limit relation.",
@@ -642,7 +642,7 @@
             "reference": {
               "name": "PhysProof.constructive_yang_mills_existence_axiom",
               "file": "PhysProof/Targets/YangMillsMassGap.lean",
-              "line": 492,
+              "line": 497,
               "kind": "axiom"
             }
           }
@@ -1135,7 +1135,7 @@
               {
                 "name": "PhysProof.it_from_bit_not_LHV_unconditional",
                 "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-                "line": 848,
+                "line": 849,
                 "kind": "theorem"
               }
             ]
@@ -1197,7 +1197,7 @@
               {
                 "name": "PhysProof.universe_is_typechecker",
                 "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-                "line": 689,
+                "line": 690,
                 "kind": "theorem"
               }
             ]
@@ -1285,7 +1285,7 @@
           "limits": "Partition-function positivity is distinct from positivity of a signed observable's expectation.",
           "kind": "theorem"
         },
-        "consumer_count": 6,
+        "consumer_count": 8,
         "domains": [
           {
             "name": "Physics/QFT",
@@ -1294,6 +1294,18 @@
                 "name": "PhysProof.WilsonBlockResampling.fiberZ_pos",
                 "file": "PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean",
                 "line": 93,
+                "kind": "theorem"
+              },
+              {
+                "name": "PhysProof.WilsonDecimationRG.const_mutant_normalizes",
+                "file": "PhysProof/Physics/QFT/Constructive/WilsonDecimationRG.lean",
+                "line": 232,
+                "kind": "theorem"
+              },
+              {
+                "name": "PhysProof.WilsonDecimationRG.origin_haar_zero_wilson_pos",
+                "file": "PhysProof/Physics/QFT/Constructive/WilsonDecimationRG.lean",
+                "line": 241,
                 "kind": "theorem"
               },
               {
@@ -1389,7 +1401,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "ef1273f8925a327a336a40fbf26621847334c5a2",
+      "to_revision": "fd0c1897e020c33b9e742701ad977c53ffe29809",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1401,7 +1413,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "ef1273f8925a327a336a40fbf26621847334c5a2",
+          "to_revision": "fd0c1897e020c33b9e742701ad977c53ffe29809",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1559,19 +1571,17 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "ef1273f8925a327a336a40fbf26621847334c5a2",
+      "revision": "fd0c1897e020c33b9e742701ad977c53ffe29809",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "7b135940455b91ab883302a287d2d3b1575053e3f69acdb9502c522293aef89f"
+      "fingerprint": "b1d1fed0357356931fc12aefbf201c59238112aebef91cc0b1ccfb0f2f0ce966"
     },
     "replay": {
-      "status": "stale",
+      "status": "unavailable",
       "revision": null,
-      "recorded_at": "2026-11-03T00:39:57Z",
-      "detail": "Environment replay: CLEAN (1125 modules covered; selected safe non-partial project declarations replayed; imports trusted; project/native axioms permitted); replay verified artifacts since rebuilt (receipt fingerprint a925f3507c5f, current 13a177c112c7).",
-      "fingerprint": "a925f3507c5f0a4f6dbb17375eb6ce366fe49ba09f1612ad1f25e359c65176be",
-      "current_fingerprint": "13a177c112c7eee0a66c6c426a9aeec78d6d72ad226b5f5033526268c30e855b"
+      "recorded_at": null,
+      "detail": "No completed replay receipt found. A checker installation or build is not a replay verdict."
     },
     "publication": {
       "status": "stale",
@@ -1587,7 +1597,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-11-04T17:00:52.379702+00:00",
+      "recorded_at": "2026-11-12T04:45:58.032307+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1597,11 +1607,11 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 1202,
+      "modules_measured": 1229,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 17391
+      "excluded_unresolved_consumers": 17940
     },
     "census_status": "available",
     "census_binding": "content-binding",
@@ -1611,10 +1621,10 @@
     "census_scanned_scope": "all compiled module constants including private and generated internal constants",
     "annotation_status": "stale",
     "annotation_revision": "c72dc35e309e28314340569df3d674e3921f1a12",
-    "review_lag_commits": 1935,
+    "review_lag_commits": 2056,
     "fingerprints": {
-      "lean_sources": "7b135940455b91ab883302a287d2d3b1575053e3f69acdb9502c522293aef89f",
-      "census": "c70fea0121d55b1ce12b92ab8b028a7e9f9060d7bb742f006f27a363db7e01d2",
+      "lean_sources": "b1d1fed0357356931fc12aefbf201c59238112aebef91cc0b1ccfb0f2f0ce966",
+      "census": "eeb17cdd02045dcda37aabe306c8e9124e08d3a1d859c29ad9870f8e2b9b1f0d",
       "annotations": "d51eaed17264c09cd42e038f01a8f45dd6fe8eeaef5e4358200db9f14fc4c9ea"
     }
   }
