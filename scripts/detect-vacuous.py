@@ -104,34 +104,181 @@ FIELD_TRUE_RE = re.compile(
 )
 
 
-def extract_decl_type_region(lines, start_idx):
+def _strip_comments_same_shape(s: str) -> str:
+    """Strip nested `/- ... -/` and `-- ...` comments with same-shape whitespace."""
+    out: list[str] = []
+    i = 0
+    n = len(s)
+    depth = 0
+    in_line = False
+    in_str = False
+    while i < n:
+        c = s[i]
+        nxt = s[i + 1] if i + 1 < n else ""
+        if in_line:
+            if c == "\n":
+                in_line = False
+                out.append("\n")
+            else:
+                out.append(" ")
+            i += 1
+            continue
+        if in_str:
+            if c == "\\" and nxt:
+                out.append(" \n" if nxt == "\n" else "  ")
+                i += 2
+                continue
+            if c == '"' or c == "\n":
+                in_str = False
+                out.append("\n" if c == "\n" else " ")
+                i += 1
+                continue
+            out.append(" ")
+            i += 1
+            continue
+        if depth > 0:
+            if c == "/" and nxt == "-":
+                depth += 1
+                out.append("  ")
+                i += 2
+                continue
+            if c == "-" and nxt == "/":
+                depth -= 1
+                out.append("  ")
+                i += 2
+                continue
+            out.append("\n" if c == "\n" else " ")
+            i += 1
+            continue
+        if c == "/" and nxt == "-":
+            depth = 1
+            out.append("  ")
+            i += 2
+            continue
+        if c == "-" and nxt == "-":
+            in_line = True
+            out.append("  ")
+            i += 2
+            continue
+        if c == '"':
+            in_str = True
+            out.append(" ")
+            i += 1
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def _find_top_level_assign(text: str) -> int:
+    """Return index of first top-level `:=` outside `()`, `{}`, `[]`, `⟨⟩`, or -1."""
+    depth = 0
+    i = 0
+    n = len(text)
+    while i < n:
+        c = text[i]
+        if c in "({[\u27e8":
+            depth += 1
+        elif c in ")}]\u27e9":
+            depth = max(0, depth - 1)
+        elif depth == 0 and c == ":" and i + 1 < n and text[i + 1] == "=":
+            return i
+        i += 1
+    return -1
+
+
+def _extract_top_level_conclusion(type_part: str) -> str:
+    """Extract the conclusion after the last top-level `:` outside `()`, `{}`, `[]`, `⟨⟩`."""
+    depth = 0
+    last_colon = -1
+    i = 0
+    n = len(type_part)
+    while i < n:
+        c = type_part[i]
+        if c in "({[\u27e8":
+            depth += 1
+        elif c in ")}]\u27e9":
+            depth = max(0, depth - 1)
+        elif depth == 0 and c == ":":
+            prev_c = type_part[i - 1] if i > 0 else ""
+            next_c = type_part[i + 1] if i + 1 < n else ""
+            if prev_c != ":" and next_c not in ":=":
+                last_colon = i
+        i += 1
+    if last_colon < 0:
+        return ""
+    return type_part[last_colon + 1:].strip()
+
+
+def _split_top_level_relop(concl: str, relop: str):
+    """Split `concl` on ` <relop> ` at bracket depth 0."""
+    needle = f" {relop} "
+    nlen = len(needle)
+    depth = 0
+    parts = []
+    start = 0
+    i = 0
+    n = len(concl)
+    while i < n:
+        c = concl[i]
+        if c in "({[\u27e8":
+            depth += 1
+            i += 1
+        elif c in ")}]\u27e9":
+            depth = max(0, depth - 1)
+            i += 1
+        elif depth == 0 and concl[i:i + nlen] == needle:
+            parts.append(concl[start:i])
+            i += nlen
+            start = i
+        else:
+            i += 1
+    parts.append(concl[start:])
+    return parts
+
+
+def extract_decl_type_region(lines, start_idx, clean_lines=None):
     """Extract the type signature region of a declaration starting at start_idx.
 
-    Returns (signature_text, body_start_line) where signature_text is everything
-    from the declaration keyword through the `:= by` or `:= sorry` or `where`.
+    Scans up to 250 lines and stops at the first top-level `:=` (ignoring `:=`
+    inside `(x : Nat := 0)` default-value binders), `where`, or next declaration.
     """
     sig_lines = []
+    clean_accum = []
     i = start_idx
-    while i < min(start_idx + 30, len(lines)):
-        line = lines[i]
-        sig_lines.append(line)
-        stripped = line.strip()
-        # Check for body start markers
-        if ":= by" in stripped or stripped.endswith(":=") or stripped.endswith("by"):
+    limit = min(start_idx + 250, len(lines))
+    while i < limit:
+        raw_line = lines[i]
+        c_line = clean_lines[i] if clean_lines is not None else _strip_comments_same_shape(raw_line)
+        stripped = c_line.strip()
+
+        # Stop if we hit another declaration before finding `:=`
+        if i > start_idx and (
+            DECL_RE.match(c_line)
+            or re.match(r"^[ \t]*(?:namespace|section|end\b|example\b|axiom\b|#check|#eval|#print|/-!)", raw_line)
+        ):
             break
-        # `:= do` also opens a body (s938). Without this stop a `def … := do`
-        # read up to 30 lines past its signature, and the elaboration-time test
-        # data after `hasTrueExistsBody` in Linter.lean (`∃ _ : Nat, True`) was
-        # reported as that definition's vacuous statement.
-        if ":= do" in stripped:
-            break
-        if stripped == "where":
-            break
-        if stripped == "sorry":
-            break
-        # Stop if we hit another declaration
-        if i > start_idx and DECL_RE.match(stripped):
-            sig_lines.pop()  # Don't include the next decl
+
+        sig_lines.append(raw_line)
+        clean_accum.append(c_line)
+        joined_clean = "\n".join(clean_accum)
+        assign_idx = _find_top_level_assign(joined_clean)
+        if assign_idx >= 0:
+            joined_raw = "\n".join(sig_lines)
+            return joined_raw[:assign_idx + 2], i
+
+        # Top-level `where` or standalone `sorry` at bracket depth 0
+        depth_now = 0
+        for ch in joined_clean:
+            if ch in "({[\u27e8":
+                depth_now += 1
+            elif ch in ")}]\u27e9":
+                depth_now = max(0, depth_now - 1)
+        if depth_now == 0 and (
+            stripped == "where"
+            or re.search(r"\bwhere\s*$", stripped)
+            or stripped == "sorry"
+        ):
             break
         i += 1
     return "\n".join(sig_lines), i
@@ -144,100 +291,47 @@ def classify_vacuous(sig_text, kind):
     """
     findings = []
 
-    # Normalize: strip block comments (same-shape whitespace so line
-    # numbers stay stable), strip `-- ...` line comments, collapse
-    # whitespace. Block-comment stripping matters because docstrings /
-    # inline comments can legitimately mention `∃ f, True` in prose
-    # without the theorem signature itself being vacuous.
-    def _strip_block_comments(s: str) -> str:
-        out: list[str] = []
-        i = 0
-        depth = 0
-        while i < len(s):
-            if depth == 0 and s[i:i+2] == "/-":
-                depth = 1
-                i += 2
-                continue
-            if depth > 0 and s[i:i+2] == "/-":
-                depth += 1
-                i += 2
-                continue
-            if depth > 0 and s[i:i+2] == "-/":
-                depth -= 1
-                i += 2
-                continue
-            if depth > 0:
-                out.append(" " if s[i] != "\n" else "\n")
-            else:
-                out.append(s[i])
-            i += 1
-        return "".join(out)
-
-    clean = _strip_block_comments(sig_text)
-    clean = re.sub(r"--.*$", "", clean, flags=re.MULTILINE)
-    clean = re.sub(r"\s+", " ", clean).strip()
+    clean = _strip_comments_same_shape(sig_text)
+    assign_idx = _find_top_level_assign(clean)
+    has_assign = assign_idx >= 0
+    type_raw = clean[:assign_idx] if has_assign else clean
+    clean = re.sub(r"\s+", " ", (type_raw + (" :=" if has_assign else ""))).strip()
+    type_part = re.sub(r"\s+", " ", type_raw).strip()
 
     # Check for `∃! ... , True`
-    if re.search(r"∃!\s*[^,]+,\s*True\b", clean):
-        detail = re.search(r"(∃!\s*[^,]+,\s*True)", clean).group(1).strip()
+    if re.search(r"∃!\s*[^,]+,\s*True\b", type_part):
+        detail = re.search(r"(∃!\s*[^,]+,\s*True)", type_part).group(1).strip()
         findings.append(("exists_unique_true", detail))
 
     # Check for `∃ ... , True` (but not ∃!)
-    elif re.search(r"∃\s+[^!][^,]*,\s*True\b", clean):
-        detail = re.search(r"(∃\s+[^!][^,]*,\s*True)", clean).group(1).strip()
+    elif re.search(r"∃\s+[^!][^,]*,\s*True\b", type_part):
+        detail = re.search(r"(∃\s+[^!][^,]*,\s*True)", type_part).group(1).strip()
         findings.append(("exists_true", detail))
 
     # Check for `∧ True` or `True ∧` (partially vacuous)
-    if re.search(r"∧\s*True\b", clean) or re.search(r"\bTrue\s*∧", clean):
+    if re.search(r"∧\s*True\b", type_part) or re.search(r"\bTrue\s*∧", type_part):
         if not any(f[0] in ("exists_true", "exists_unique_true") for f in findings):
             findings.append(("partial_true", "conjunct is True"))
 
+    concl = _extract_top_level_conclusion(type_part)
+
     # Check for conclusion being literally `: True :=` or ending in `: True`
-    # This handles `theorem foo ... : True := by`
-    # and also `def bar : True := by`
-    if re.search(r":\s*True\s*:=", clean):
-        if kind in ("theorem", "lemma"):
+    if re.search(r":\s*True\s*:=", clean) or concl == "True" or concl.endswith(" True"):
+        if kind in ("theorem", "lemma") and not any(f[0] == "conclusion_true" for f in findings):
             findings.append(("conclusion_true", "conclusion is True"))
-        elif kind in ("def", "abbrev"):
+        elif kind in ("def", "abbrev") and re.search(r":\s*True\s*:=", clean):
             findings.append(("def_true", "definition body is True"))
 
-    # Also catch multiline: last type component before `:= by` is `True`
-    # e.g., `theorem foo (x : A) :\n    True := by`
-    parts = clean.split(":=")
-    if len(parts) >= 2:
-        type_part = parts[0].strip()
-        # Get the text after the last `:` that's not inside parens/brackets
-        colon_parts = type_part.rsplit(":", 1)
-        if len(colon_parts) == 2:
-            conclusion = colon_parts[1].strip()
-            if conclusion == "True" or conclusion.endswith(" True"):
-                if kind in ("theorem", "lemma") and not findings:
-                    findings.append(("conclusion_true", "conclusion is True"))
-
     # Reflexive relation on identical sides: `X R X` for R in {↔, =, ≤, ≥, ⊆, ∣}.
-    # The s579 `n ≤ n := le_refl _` class — provable by reflexivity, no content.
-    # Conservative offline twin of the Lean `assert_not_vacuous` command
-    # (PhysProof/Util/AssertNotVacuous.lean, which is exact + defeq-aware): only
-    # fires when the WHOLE conclusion splits into exactly two *identical* sides
-    # around a single relation operator, so `n ≤ n + 1`, `1 + 1 = 2`, and any
-    # compound conclusion are never flagged. `<` / `≠` / `⊂` are excluded (those
-    # are FALSE on identical sides, a separate concern — not vacuous).
-    if kind in ("theorem", "lemma") and not findings:
-        concl = None
-        rparts = clean.split(":=")
-        if len(rparts) >= 2:
-            tp = rparts[0].strip().rsplit(":", 1)
-            if len(tp) == 2:
-                concl = tp[1].strip()
-        if concl:
-            # Check ↔ first so `(a = b) ↔ (a = b)` is matched as Iff, not mis-split on `=`.
-            for relop in ("↔", "=", "≤", "≥", "⊆", "∣"):
-                sides = concl.split(f" {relop} ")
-                if len(sides) == 2:
-                    lhs, rhs = sides[0].strip(), sides[1].strip()
-                    if lhs and lhs == rhs:
-                        findings.append(("reflexive_relation", f"{lhs} {relop} {lhs}"))
-                    break
+    if kind in ("theorem", "lemma") and not findings and concl:
+        # Check ↔ first so `(a = b) ↔ (a = b)` is matched as Iff, not mis-split on `=`.
+        for relop in ("↔", "=", "≤", "≥", "⊆", "∣"):
+            sides = _split_top_level_relop(concl, relop)
+            if len(sides) == 2:
+                lhs, rhs = sides[0].strip(), sides[1].strip()
+                if lhs and lhs == rhs:
+                    findings.append(("reflexive_relation", f"{lhs} {relop} {lhs}"))
+                break
 
     return findings
 
@@ -258,12 +352,14 @@ def scan_file(filepath):
         print(f"WARNING: skipped unreadable file {rel}: {e}", file=sys.stderr)
         return results
 
+    clean_content = _strip_comments_same_shape(content)
     lines = content.split("\n")
+    clean_lines = clean_content.split("\n")
     rel_path = os.path.relpath(filepath, PROJECT_DIR)
 
     for i, line in enumerate(lines):
         # Check structure fields
-        fm = FIELD_TRUE_RE.match(line)
+        fm = FIELD_TRUE_RE.match(clean_lines[i])
         if fm:
             field_name = fm.group(1)
             results.append({
@@ -278,15 +374,15 @@ def scan_file(filepath):
             })
             continue
 
-        # Check declarations
-        dm = DECL_RE.match(line)
+        # Check declarations (against comment-stripped line so block comments don't trigger)
+        dm = DECL_RE.match(clean_lines[i])
         if not dm:
             continue
 
         kind = dm.group("kind")
         name = dm.group("name")
 
-        sig_text, _body_start = extract_decl_type_region(lines, i)
+        sig_text, _body_start = extract_decl_type_region(lines, i, clean_lines=clean_lines)
         findings = classify_vacuous(sig_text, kind)
 
         # Respect an explicit `@[nolint synTaut]` acknowledgment for the
@@ -602,6 +698,44 @@ def print_json(results):
 # Main
 # ============================================================
 
+def run_self_test() -> int:
+    """Run isolated regression self-tests in a temporary directory."""
+    with tempfile.TemporaryDirectory() as td:
+        sample = os.path.join(td, "Sample.lean")
+        long_binders = "\n".join(f"    (x{k} : Nat)" for k in range(60))
+        with open(sample, "w", encoding="utf-8") as fh:
+            fh.write(
+                f"""
+-- 1. Type-ascribed reflexive equality `(0 : ℝ) = (0 : ℝ)` (used to split at `: ℝ)`)
+theorem zero_ascribed : (0 : ℝ) = (0 : ℝ) := rfl
+
+-- 2. >30-line signature (60 binder lines) with vacuous conclusion
+theorem long_sig_vacuous
+    (cfg : Nat := 0)
+{long_binders} :
+    True := by
+  trivial
+
+-- 3. Non-vacuous equality with type ascriptions (must NOT be flagged)
+theorem nontrivial_ascribed : (0 : ℝ) + (0 : ℝ) = (0 : ℝ) := by norm_num
+"""
+            )
+        res = scan_file(sample)
+        by_name = {r["decl_name"]: r["pattern"] for r in res}
+        assert by_name.get("zero_ascribed") == "reflexive_relation", (
+            f"missed zero_ascribed: {by_name}"
+        )
+        assert by_name.get("long_sig_vacuous") == "conclusion_true", (
+            f"missed long_sig_vacuous (>30 lines): {by_name}"
+        )
+        assert "nontrivial_ascribed" not in by_name, (
+            f"false positive on nontrivial_ascribed: {by_name}"
+        )
+
+    print("detect-vacuous.py --self-test: OK")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Detect vacuous theorem statements in PhysProof Lean files"
@@ -614,6 +748,8 @@ def main():
                         help="Machine-readable JSON output")
     parser.add_argument("--summary", action="store_true",
                         help="Print counts only")
+    parser.add_argument("--self-test", action="store_true",
+                        help="Run built-in regression self-tests and exit")
     parser.add_argument("--file", type=str, default=None,
                         help="Scan a single file instead of all")
     parser.add_argument("--root", type=str, default=None,
@@ -621,6 +757,9 @@ def main():
                              "self-test against tests/honesty-fraud-corpus/; "
                              "implies --update-db is skipped)")
     args = parser.parse_args()
+
+    if args.self_test:
+        return run_self_test()
 
     # Scan
     if args.file:

@@ -62,22 +62,43 @@ def strip_block_comments(src: str) -> str:
 
 
 def strip_comments_and_strings(src: str) -> str:
-    """Remove block comments (nested-aware), `--` line comments, and string
-    literals in a single pass, replacing them with same-shape whitespace.
+    """Remove block comments (nested-aware), `--` line comments, normal string
+    literals `"..."`, and Lean raw string literals `r#"..."#` / `r"..."` in a
+    single pass, replacing them with same-shape whitespace while preserving
+    Lean guillemet identifiers `«...»` verbatim.
 
-    State machine: code / block-comment(depth) / line-comment / string.
-    Strings terminate at an unescaped `"` or (defensively) at a newline —
-    raw newlines inside a Lean string literal are a syntax error anyway.
+    State machine: code / guillemet / block-comment(depth) / line-comment /
+    string / raw-string(hash_count).
+    Normal strings and guillemets terminate defensively at a newline so an
+    unterminated token cannot swallow subsequent lines; raw strings may span
+    multiple lines and preserve `\n` for exact line-number alignment.
     """
     out = []
     i = 0
     n = len(src)
-    depth = 0          # block-comment nesting depth
-    in_line = False    # inside a -- line comment
-    in_str = False     # inside a "..." string literal
+    depth = 0            # block-comment nesting depth
+    in_line = False      # inside a -- line comment
+    in_str = False       # inside a "..." string literal
+    in_guillemet = False # inside a «...» quoted identifier
+    in_raw = False       # inside a r#"..."# / r"..." raw string literal
+    raw_hashes = 0       # number of `#` delimiters on active raw string
     while i < n:
         c = src[i]
         nxt = src[i + 1] if i + 1 < n else ''
+        if in_guillemet:
+            if c == '»':
+                in_guillemet = False
+                out.append('»')
+                i += 1
+                continue
+            if c == '\n':       # defensive: quoted identifiers are single-line
+                in_guillemet = False
+                out.append('\n')
+                i += 1
+                continue
+            out.append(c)
+            i += 1
+            continue
         if in_line:
             if c == '\n':
                 in_line = False
@@ -86,9 +107,22 @@ def strip_comments_and_strings(src: str) -> str:
                 out.append(' ')
             i += 1
             continue
+        if in_raw:
+            if c == '"' and src[i + 1:i + 1 + raw_hashes] == '#' * raw_hashes:
+                out.append(' ' * (raw_hashes + 1))
+                i += raw_hashes + 1
+                in_raw = False
+                raw_hashes = 0
+                continue
+            out.append('\n' if c == '\n' else ' ')
+            i += 1
+            continue
         if in_str:
             if c == '\\' and nxt:
-                out.append('  ')
+                if nxt == '\n':
+                    out.append(' \n')
+                else:
+                    out.append('  ')
                 i += 2
                 continue
             if c == '"':
@@ -119,6 +153,11 @@ def strip_comments_and_strings(src: str) -> str:
             i += 1
             continue
         # in code
+        if c == '«':
+            in_guillemet = True
+            out.append('«')
+            i += 1
+            continue
         if c == '/' and nxt == '-':
             depth = 1
             out.append('  ')
@@ -129,6 +168,16 @@ def strip_comments_and_strings(src: str) -> str:
             out.append('  ')
             i += 2
             continue
+        if c == 'r' and (i == 0 or not (src[i - 1].isalnum() or src[i - 1] in "_'«»")):
+            k = 0
+            while i + 1 + k < n and src[i + 1 + k] == '#':
+                k += 1
+            if i + 1 + k < n and src[i + 1 + k] == '"':
+                in_raw = True
+                raw_hashes = k
+                out.append(' ' * (k + 2))
+                i += k + 2
+                continue
         if c == '"':
             in_str = True
             out.append(' ')

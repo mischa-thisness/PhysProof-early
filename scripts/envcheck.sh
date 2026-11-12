@@ -609,7 +609,29 @@ PY
 )
     REPLAY_COMMAND=(lake env python3 -c "$BUNDLED_REPLAY_PY" "$CHECKER_BIN" "$LEAN_BIN" "$SCRIPT_DIR/EnvcheckCoverage.lean" "$FP" "$ENVCHECK_WORKERS" "$ENVCHECK_TIMEOUT")
 fi
-if [ "$ENVCHECK_TIMEOUT" != "0" ] && command -v timeout >/dev/null 2>&1; then
+HEAVY_GUARD="$SCRIPT_DIR/heavy-job-guard.sh"
+if [ -f "$HEAVY_GUARD" ] && { [ -n "${PHYSPROOF_HEAVY_RECEIPT:-}" ] || { [ "${PHYSPROOF_SKIP_HEAVY_GUARD:-}" != "1" ] && [ "${PHYSPROOF_HEAVY_JOB_HELD:-}" != "1" ]; }; }; then
+    GUARD_RECEIPT_ARGS=()
+    if [ -n "${PHYSPROOF_HEAVY_RECEIPT:-}" ]; then
+        GUARD_RECEIPT_ARGS=(--receipt "$PHYSPROOF_HEAVY_RECEIPT")
+    fi
+    REPLAY_OUT=$(bash "$HEAVY_GUARD" \
+        --task "envcheck:${PHYSPROOF_INVESTIGATION_ID:-replay}" \
+        --workers "$ENVCHECK_WORKERS" \
+        --timeout "$ENVCHECK_TIMEOUT" \
+        --wait-timeout "$WAIT_CAP" \
+        "${GUARD_RECEIPT_ARGS[@]}" \
+        -- "${REPLAY_COMMAND[@]}" 2>&1) || REPLAY_EXIT=$?
+    if [ "$REPLAY_EXIT" -eq 125 ] && grep -q "ERROR: heavy-job lock busy" <<< "$REPLAY_OUT"; then
+        BUSY="Environment replay: BUSY — another heavy job held the lock for ${WAIT_CAP}s; NOT verified"
+        if $SUMMARY_MODE; then
+            echo "$BUSY"
+            exit 0
+        fi
+        echo "  !! $BUSY"
+        exit 1
+    fi
+elif [ "$ENVCHECK_TIMEOUT" != "0" ] && command -v timeout >/dev/null 2>&1; then
     REPLAY_OUT=$(timeout -k 30 "$ENVCHECK_TIMEOUT" "${REPLAY_COMMAND[@]}" 2>&1) || REPLAY_EXIT=$?
 else
     REPLAY_OUT=$("${REPLAY_COMMAND[@]}" 2>&1) || REPLAY_EXIT=$?

@@ -18,6 +18,18 @@
 
 set -euo pipefail
 
+for _deploy_arg in "$@"; do
+    case "$_deploy_arg" in
+        --force|--force-refresh)
+            export FORCE_METRICS_REFRESH=1
+            ;;
+        *)
+            echo "Usage: deploy-dashboard.sh [--force-refresh]" >&2
+            exit 2
+            ;;
+    esac
+done
+
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 WORKER_FILE="$PROJECT_DIR/dashboard/dist/index.js"
@@ -91,20 +103,27 @@ worker_ordering_check "before the build"
 # any code. A previous atlas is not evidence for the current Lean checkout.
 ATLAS_DIR="$PROJECT_DIR/.proof-atlas"
 ATLAS_METRICS_FILE=$(umask 077 && mktemp /tmp/atlas-metrics-XXXXXX)
-if ! bash "$PROJECT_DIR/scripts/refresh-dashboard-metrics.sh" "$ATLAS_METRICS_FILE"; then
+ATLAS_REFRESH_FLAG="--if-needed"
+if [ "${FORCE_METRICS_REFRESH:-0}" = "1" ]; then
+    ATLAS_REFRESH_FLAG="--force-refresh"
+fi
+if ! bash "$PROJECT_DIR/scripts/refresh-dashboard-metrics.sh" "$ATLAS_METRICS_FILE" "$ATLAS_REFRESH_FLAG"; then
     rm -f "$ATLAS_METRICS_FILE"
     echo "  ❌ Source metrics refresh failed — aborting before atlas construction."
     exit 1
 fi
 rm -f "$ATLAS_METRICS_FILE"
 echo "-> Checking source-backed Proof Atlas..."
-if ! python3 "$PROJECT_DIR/scripts/build-proof-atlas.py" --out "$ATLAS_DIR" --summary >/tmp/atlas-build.log 2>&1; then
+ATLAS_BUILD_LOG=$(umask 077 && mktemp /tmp/atlas-build-XXXXXX)
+if ! python3 "$PROJECT_DIR/scripts/build-proof-atlas.py" --out "$ATLAS_DIR" --summary >"$ATLAS_BUILD_LOG" 2>&1; then
     echo "  ❌ Atlas preflight failed — build current Lean source before deploying."
-    tail -8 /tmp/atlas-build.log
+    tail -8 "$ATLAS_BUILD_LOG"
+    rm -f "$ATLAS_BUILD_LOG"
     exit 1
 fi
-EXPECTED_ATLAS_HASH=$(python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m.get("hash"); print(m["hash"])' "$ATLAS_DIR/manifest.json")
-tail -3 /tmp/atlas-build.log
+EXPECTED_ATLAS_HASH=$(python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m.get("hash"); print(m["hash"])' "$ATLAS_DIR/manifest.json" || { rm -f "$ATLAS_BUILD_LOG"; exit 1; })
+tail -3 "$ATLAS_BUILD_LOG"
+rm -f "$ATLAS_BUILD_LOG"
 # END SOURCE ATLAS PREFLIGHT
 
 # ── Regenerate paper bundles ──

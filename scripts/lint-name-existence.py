@@ -672,8 +672,261 @@ MUST_NOT_FLAG = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# Record / journal verification (--check-records)
+# ---------------------------------------------------------------------------
+
+_TAGGED_CITATION_RE = re.compile(
+    r"(?i)\b(theorem|lemma|def|definition|axiom|structure|class|abbrev|instance)s?"
+    r"\s+`([^`\n]+)`"
+)
+_INLINE_TAGGED_SPAN_RE = re.compile(
+    r"`\s*(theorem|lemma|def|axiom|structure|class|abbrev|instance)\s+"
+    r"([A-Za-z_\u0391-\u03C9][A-Za-z0-9_.'\u00b7\u2070-\u209f\u0391-\u03C9]*)[^`\n]*`"
+)
+_BACKTICK_SPAN_RE = re.compile(r"(?<!`)`([^`\n]+)`(?!`)")
+_MODULE_IDENT_RE = re.compile(r"^PhysProof(?:\.[A-Za-z_][A-Za-z0-9_']*)+$")
+_DECL_NAME_EXTRACT_RE = re.compile(
+    r"^([A-Za-z_\u0391-\u03C9][A-Za-z0-9_.'\u00b7\u2070-\u209f\u0391-\u03C9]*)"
+)
+
+
+def _load_record_decl_universe(root_dir: str) -> set[str]:
+    """Build the known Lean declaration/token set from `PhysProof/` and `.decl-index.json`."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _lean_comments import strip_comments_and_strings
+    from _lean_decl_re import DECL_RE as CANON_DECL_RE
+
+    known: set[str] = set()
+    di_path = os.path.join(root_dir, ".decl-index.json")
+    if os.path.isfile(di_path):
+        try:
+            with open(di_path, encoding="utf-8") as fh:
+                di = json.load(fh)
+            if isinstance(di, dict):
+                ns_list = di.get("ns") if isinstance(di.get("ns"), list) else []
+                for rows in di.get("o", []) if isinstance(di.get("o"), list) else []:
+                    if not isinstance(rows, list):
+                        continue
+                    for row in rows:
+                        if isinstance(row, list) and len(row) >= 3 and isinstance(row[2], str):
+                            nm = row[2]
+                            known.add(nm)
+                            known.add(nm.split(".")[-1])
+                            if (
+                                len(row) > 3
+                                and isinstance(row[3], int)
+                                and 0 <= row[3] < len(ns_list)
+                                and ns_list[row[3]]
+                            ):
+                                full = f"{ns_list[row[3]]}.{nm}"
+                                known.add(full)
+                                known.add(full.split(".")[-1])
+                for alt_key in ("declarations", "names", "decls"):
+                    val = di.get(alt_key)
+                    if isinstance(val, list):
+                        for item in val:
+                            if isinstance(item, str):
+                                known.add(item)
+                                known.add(item.split(".")[-1])
+                            elif isinstance(item, dict) and item.get("name"):
+                                nm = str(item["name"])
+                                known.add(nm)
+                                known.add(nm.split(".")[-1])
+                    elif isinstance(val, dict):
+                        for nm in val.keys():
+                            known.add(str(nm))
+                            known.add(str(nm).split(".")[-1])
+        except (OSError, json.JSONDecodeError):
+            pass
+
+    lean_root = os.path.join(root_dir, "PhysProof")
+    tok_re = re.compile(r"[A-Za-z_\u0391-\u03C9][A-Za-z0-9_.'\u00b7\u2070-\u209f\u0391-\u03C9]*")
+    if os.path.isdir(lean_root):
+        for dirpath, _dirs, files in os.walk(lean_root):
+            for fn in files:
+                if not fn.endswith(".lean"):
+                    continue
+                fp = os.path.join(dirpath, fn)
+                try:
+                    with open(fp, encoding="utf-8", errors="replace") as fh:
+                        raw = fh.read()
+                except OSError:
+                    continue
+                clean = strip_comments_and_strings(raw)
+                ns_stack: list[str] = []
+                for ln in clean.split("\n"):
+                    ns_m = re.match(r"^[ \t]*namespace\s+([A-Za-z0-9_.']+)", ln)
+                    if ns_m:
+                        ns_stack.append(ns_m.group(1))
+                        continue
+                    end_m = re.match(r"^[ \t]*end(?:\s+([A-Za-z0-9_.']+))?\s*$", ln)
+                    if end_m and ns_stack:
+                        ns_stack.pop()
+                        continue
+                    dm = CANON_DECL_RE.match(ln)
+                    if dm:
+                        nm = re.split(r"\.\{", dm.group("name"))[0].rstrip(".")
+                        known.add(nm)
+                        known.add(nm.split(".")[-1])
+                        if ns_stack:
+                            qual = ".".join(ns_stack) + "." + nm
+                            known.add(qual)
+                for m in tok_re.finditer(clean):
+                    known.add(m.group(0))
+    return known
+
+
+def _module_or_qualified_exists(mod_tok: str, root_dir: str, known_decls: set[str]) -> bool:
+    """Verify a `PhysProof.<Path>` reference against `PhysProof/` and `known_decls`."""
+    parts = mod_tok.split(".")
+    if len(parts) < 2 or parts[0] != "PhysProof":
+        return True
+    # 1. Exact module file `PhysProof/A/B.lean`
+    cand_full = os.path.join(root_dir, *parts) + ".lean"
+    if os.path.isfile(cand_full):
+        return True
+    # 2. Module-qualified declaration `PhysProof.A.B.decl` (or `PhysProof.A.B.Ns.decl`)
+    for k in range(len(parts) - 1, 1, -1):
+        cand_mod = os.path.join(root_dir, *parts[:k]) + ".lean"
+        if os.path.isfile(cand_mod):
+            rem = ".".join(parts[k:])
+            if rem in known_decls or parts[-1] in known_decls:
+                return True
+            return False
+    return False
+
+
+def check_records(targets: list[str], root_dir: str | None = None) -> dict:
+    r"""Scan Markdown journals/capsules for fabricated `PhysProof.<Module>` or
+    tagged `theorem \`<name>\`` citations."""
+    base_root = os.path.abspath(root_dir) if root_dir else ROOT
+    md_files: list[str] = []
+    for t in targets:
+        p = t if os.path.isabs(t) else os.path.abspath(t)
+        if os.path.isfile(p):
+            md_files.append(p)
+        elif os.path.isdir(p):
+            for dp, _dirs, fns in os.walk(p):
+                for fn in sorted(fns):
+                    if fn.endswith(".md"):
+                        md_files.append(os.path.join(dp, fn))
+
+    known_decls = _load_record_decl_universe(base_root)
+    findings: list[dict] = []
+    checked = 0
+
+    for fp in sorted(set(md_files)):
+        try:
+            with open(fp, encoding="utf-8", errors="replace") as fh:
+                text = fh.read()
+        except OSError:
+            continue
+        try:
+            rel = os.path.relpath(fp, base_root)
+        except ValueError:
+            rel = fp
+
+        # Blank out fenced code blocks while keeping exact line numbers
+        fenced_clean = re.sub(
+            r"```.*?```",
+            lambda m: "".join("\n" if ch == "\n" else " " for ch in m.group(0)),
+            text,
+            flags=re.DOTALL,
+        )
+
+        def _is_excused(start_pos: int, end_pos: int) -> bool:
+            before = fenced_clean[max(0, start_pos - 260):start_pos]
+            after = fenced_clean[end_pos:end_pos + 80]
+            if PLANNING_RE.search(before) or re.match(
+                r"\s*\((new|planned|future|to be built)\)", after, re.I
+            ):
+                return True
+            if DISCLOSURE_RE.search(before) or DISCLOSURE_RE.search(after):
+                return True
+            return False
+
+        seen_in_file: set[tuple[str, str, int]] = set()
+
+        # 1. Backticked `PhysProof.<Path>` module / qualified-decl references
+        for m in _BACKTICK_SPAN_RE.finditer(fenced_clean):
+            raw_span = m.group(1).strip()
+            line_no = fenced_clean.count("\n", 0, m.start()) + 1
+            if _is_excused(m.start(), m.end()):
+                continue
+            for piece in raw_span.split():
+                tok = piece.strip(".,;:()[]{}\"'")
+                if not _MODULE_IDENT_RE.match(tok):
+                    continue
+                checked += 1
+                if not _module_or_qualified_exists(tok, base_root, known_decls):
+                    key = ("module", tok, line_no)
+                    if key not in seen_in_file:
+                        seen_in_file.add(key)
+                        findings.append({
+                            "kind": "fabricated_module",
+                            "name": tok,
+                            "file": rel,
+                            "line": line_no,
+                        })
+
+        # 2. Explicitly tagged `theorem \`<name>\`` (or `\`theorem <name>\``) citations
+        tagged_matches = []
+        for m in _TAGGED_CITATION_RE.finditer(fenced_clean):
+            tagged_matches.append((m.group(1).lower(), m.group(2).strip(), m.start(), m.end()))
+        for m in _INLINE_TAGGED_SPAN_RE.finditer(fenced_clean):
+            tagged_matches.append((m.group(1).lower(), m.group(2).strip(), m.start(), m.end()))
+
+        for tag_kw, raw_name, s_pos, e_pos in tagged_matches:
+            line_no = fenced_clean.count("\n", 0, s_pos) + 1
+            if _is_excused(s_pos, e_pos):
+                continue
+            if "/" in raw_name or raw_name.endswith(".lean"):
+                continue
+            nm_m = _DECL_NAME_EXTRACT_RE.match(raw_name)
+            if not nm_m:
+                continue
+            cand = re.split(r"\.\{", nm_m.group(1))[0].rstrip(".")
+            if not cand or cand in METASYNTACTIC or cand in STOPWORDS or is_fragment(cand):
+                continue
+            if cand.startswith("PhysProof."):
+                checked += 1
+                if not _module_or_qualified_exists(cand, base_root, known_decls):
+                    key = ("decl", cand, line_no)
+                    if key not in seen_in_file:
+                        seen_in_file.add(key)
+                        findings.append({
+                            "kind": "fabricated_theorem",
+                            "tag": tag_kw,
+                            "name": cand,
+                            "file": rel,
+                            "line": line_no,
+                        })
+                continue
+            checked += 1
+            if not name_present(cand, known_decls):
+                key = ("decl", cand, line_no)
+                if key not in seen_in_file:
+                    seen_in_file.add(key)
+                    findings.append({
+                        "kind": "fabricated_theorem",
+                        "tag": tag_kw,
+                        "name": cand,
+                        "file": rel,
+                        "line": line_no,
+                    })
+
+    return {
+        "files_scanned": len(set(md_files)),
+        "citations_checked": checked,
+        "findings": findings,
+    }
+
+
 def self_test() -> int:
-    print("lint-name-existence self-test (s738 ground truth)")
+    import tempfile
+
+    print("lint-name-existence self-test (s738 ground truth + --check-records)")
     toks = build_token_set(verbose=True)
     failures = 0
 
@@ -695,6 +948,26 @@ def self_test() -> int:
         print(f"    {'PASS' if ok else 'FAIL'}  {name}  ({why})")
         failures += 0 if ok else 1
 
+    # Also self-test --check-records in an isolated temp repo
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "PhysProof", "Demo"), exist_ok=True)
+        with open(os.path.join(td, "PhysProof", "Demo", "RealMod.lean"), "w", encoding="utf-8") as fh:
+            fh.write("theorem real_verified_thm : True := trivial\n")
+        rec_md = os.path.join(td, "session-9999.md")
+        with open(rec_md, "w", encoding="utf-8") as fh:
+            fh.write(
+                "Proved theorem `real_verified_thm` in `PhysProof.Demo.RealMod`.\n"
+                "Also proved theorem `totally_fabricated_s1059_thm` in `PhysProof.Demo.GhostMod`.\n"
+                "Planned future theorem `future_planned_thm` (planned).\n"
+            )
+        rec_res = check_records([rec_md], root_dir=td)
+        flagged_names = {f["name"] for f in rec_res["findings"]}
+        rec_ok = (
+            flagged_names == {"totally_fabricated_s1059_thm", "PhysProof.Demo.GhostMod"}
+        )
+        print(f"\n  --check-records synthetic test: {'PASS' if rec_ok else 'FAIL'} ({flagged_names})")
+        failures += 0 if rec_ok else 1
+
     print(f"\n  {'ALL PASS' if failures == 0 else str(failures) + ' FAILURE(S)'}")
     return 1 if failures else 0
 
@@ -708,19 +981,53 @@ def main() -> int:
     ap.add_argument("--strict", action="store_true",
                     help="exit 1 when any critical finding survives the allowlist")
     ap.add_argument("--summary", action="store_true", help="one-line output")
+    ap.add_argument("--json", action="store_true", help="emit JSON report on stdout")
     ap.add_argument("--self-test", action="store_true",
                     help="replay the s738 fabrications + control set")
+    ap.add_argument("--check-records", nargs="+", metavar="FILE_OR_DIR",
+                    help="verify Markdown journal/capsule citations against PhysProof/ and .decl-index.json")
+    ap.add_argument("--root", type=str, default=None,
+                    help="override repository root for --check-records testing")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
 
     if args.self_test:
         return self_test()
 
+    if args.check_records:
+        rec = check_records(args.check_records, root_dir=args.root)
+        if args.json:
+            print(json.dumps(rec, indent=2))
+        elif args.summary:
+            print(
+                f"check-records: {len(rec['findings'])} fabricated citation(s) "
+                f"across {rec['files_scanned']} file(s) "
+                f"({rec['citations_checked']} citation(s) checked)"
+            )
+        else:
+            if rec["findings"]:
+                print(
+                    f"FABRICATED RECORD CITATIONS ({len(rec['findings'])}):",
+                    file=sys.stderr,
+                )
+                for f in rec["findings"]:
+                    print(
+                        f"  [{f['kind']}] {f['name']}  ({f['file']}:{f['line']})",
+                        file=sys.stderr,
+                    )
+            else:
+                print(
+                    f"check-records OK: {rec['citations_checked']} citation(s) verified "
+                    f"across {rec['files_scanned']} file(s)."
+                )
+        return 1 if rec["findings"] else 0
+
     res = scan(verbose=args.verbose)
     st = res["stats"]
 
-    with open(REPORT, "w") as fh:
-        json.dump(res, fh, indent=2)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from _atomic_json import write_json
+    write_json(REPORT, res, indent=2)
 
     if args.summary:
         print(f"name-existence: {st['critical']} critical "

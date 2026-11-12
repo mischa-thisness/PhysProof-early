@@ -346,5 +346,48 @@ class GeminiVisibility(unittest.TestCase):
         self.assertEqual(result["sessions"], [])
 
 
+class SeatsParallelAndCache(unittest.TestCase):
+    def test_parallel_describe_preserves_order_and_caches_clean_journal_scans(self):
+        with tempfile.TemporaryDirectory(prefix="physproof-seats-cache-") as td:
+            base = Path(td)
+            repo = base / "main"
+            subprocess.run(["git", "init", "-q", "-b", "main", str(repo)], check=True)
+            git(repo, "config", "user.email", "test@example.invalid")
+            git(repo, "config", "user.name", "test")
+            (repo / "JOURNAL").mkdir()
+            (repo / "JOURNAL/session-010.md").write_text("# Session 10\n\nAuthor: Claude Fable\n")
+            git(repo, "add", ".")
+            git(repo, "commit", "-q", "-m", "init")
+
+            wt_paths = []
+            for idx in range(5):
+                wt = base / f"wt-{idx}"
+                git(repo, "worktree", "add", "-q", "-b", f"gemini/wt-{idx}", str(wt), "main")
+                wt_paths.append(wt)
+            # Dirty JOURNAL in wt-2 must bypass the clean HEAD:JOURNAL tree cache.
+            (wt_paths[2] / "JOURNAL/session-011.md").write_text("# Session 11\n\nAuthor: Gemini 4 Argon\n")
+
+            seats._JOURNAL_CACHE.clear()
+            raw = subprocess.run(
+                [sys.executable, str(SEATS), "--json"],
+                cwd=repo, capture_output=True, text=True, check=True,
+            ).stdout
+            report = json.loads(raw)
+            expected_order = [w["path"] for w in seats.worktrees(repo)]
+            actual_order = [row["path"] for row in report["checkouts"]]
+            self.assertEqual(actual_order, expected_order)
+            by_path = {row["path"]: row for row in report["checkouts"]}
+            self.assertEqual(by_path[str(wt_paths[0].resolve())]["newest_journal"], 10)
+            self.assertEqual(by_path[str(wt_paths[2].resolve())]["newest_journal"], 11)
+            self.assertIn("Gemini 4 Argon", by_path[str(wt_paths[2].resolve())]["journal_author"])
+
+            # Verify in-process cache populates once for clean checkouts sharing HEAD:JOURNAL.
+            seats._JOURNAL_CACHE.clear()
+            self.assertEqual(seats.newest_journal(wt_paths[0], status=""), (10, "Claude Fable"))
+            self.assertEqual(len(seats._JOURNAL_CACHE), 1)
+            with patch.object(os, "scandir", side_effect=AssertionError("clean checkout must hit tree cache")):
+                self.assertEqual(seats.newest_journal(wt_paths[1], status=""), (10, "Claude Fable"))
+
+
 if __name__ == "__main__":
     unittest.main()

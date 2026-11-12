@@ -96,6 +96,11 @@ def identity(cwd):
     return root, common
 
 
+def is_primary_checkout(root, common):
+    git_entry = root / ".git"
+    return git_entry.is_dir() and not git_entry.is_symlink() and common == git_entry.resolve()
+
+
 def scope(raw):
     if not isinstance(raw, str):
         raise CoordinationError("Scope must be a string")
@@ -412,7 +417,8 @@ class Registry:
             row["token"] = str(uuid.uuid4())
             return dict(row)
 
-    def claim(self, task, owner, scopes, base="HEAD", session=None, dependencies=(), ttl=1800):
+    def claim(self, task, owner, scopes, base="HEAD", session=None, dependencies=(), ttl=1800,
+              disallow_main=False):
         if not task.strip() or not owner.strip() or ttl < 1:
             raise CoordinationError("Task, owner and positive ttl are required")
         paths = sorted(set(scope(s) for s in scopes))
@@ -429,6 +435,11 @@ class Registry:
         if revision != git(self.root, "rev-parse", "HEAD"):
             raise CoordinationError("Claim base must identify the current checkout HEAD")
         branch = branch_identity(self.root)
+        if disallow_main and branch == "main" and is_primary_checkout(self.root, self.common):
+            raise CoordinationError(
+                "Refusing worker claim on branch 'main' in the primary checkout; "
+                "create an isolated worktree on a claude/*, codex/*, or gemini/* branch first"
+            )
         seat_conflict(owner, branch)
         with self.transaction() as db:
             if task in db["tasks"]:
@@ -572,13 +583,59 @@ class Registry:
             return {k: v for k, v in row.items() if k != "token"}
 
 
+def format_cli_status(full_status, *, active_only=False, task_ids=(), compact=False, full=False):
+    all_rows = full_status["tasks"]
+    if task_ids:
+        wanted = set(task_ids)
+        rows = [r for r in all_rows if r["task"] in wanted]
+    else:
+        rows = list(all_rows)
+    summary = {
+        "total": len(rows),
+        "active": sum(1 for r in rows if r["state"] == "active"),
+        "submitted": sum(1 for r in rows if r["state"] == "submitted"),
+        "released": sum(1 for r in rows if r["state"] == "released"),
+        "integrated": sum(1 for r in rows if r.get("disposition") == "integrated"),
+        "recovered": sum(1 for r in rows if r.get("disposition") == "recovered"),
+        "stale": sum(1 for r in rows if r.get("stale")),
+    }
+    if active_only or compact:
+        rows = [r for r in rows if r["state"] != "released"]
+    if compact:
+        slim = [{k: v for k, v in r.items() if k != "history"} for r in rows]
+        return {
+            "schema_version": full_status["schema_version"],
+            "shared_directory": full_status["shared_directory"],
+            "summary": summary,
+            "tasks": slim,
+        }
+    if not full and not task_ids:
+        rows = [
+            {k: v for k, v in r.items() if k != "history"} if r["state"] == "released" else r
+            for r in rows
+        ]
+    return {
+        "schema_version": full_status["schema_version"],
+        "shared_directory": full_status["shared_directory"],
+        "tasks": rows,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", default=".")
     parser.add_argument("--lock-timeout", type=float, default=10.0,
                         help="Maximum registry lock wait in seconds (finite and positive; default 10)")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("status")
+    p_status = sub.add_parser("status")
+    p_status.add_argument("--active", action="store_true",
+                          help="Include only non-closed (active/submitted) tasks")
+    p_status.add_argument("--task", action="append", default=[],
+                          help="Filter to specific task ID(s)")
+    p_status.add_argument("--compact", action="store_true",
+                          help="Emit summary counts + non-closed tasks without history")
+    p_status.add_argument("--full", action="store_true",
+                          help="Include multi-event history arrays on closed (released/integrated) tasks")
     p = sub.add_parser("claim")
     p.add_argument("--task", required=True)
     p.add_argument("--owner", required=True)
@@ -587,6 +644,12 @@ def main():
     p.add_argument("--session")
     p.add_argument("--dependency", action="append", default=[])
     p.add_argument("--ttl", type=int, default=1800)
+    p.add_argument("--disallow-main", action="store_true",
+                   help="Refuse claiming on branch 'main' in the primary checkout")
+    p.add_argument("--enforce-worktree", action="store_true",
+                   help="Alias for --disallow-main")
+    p.add_argument("--allow-main", action="store_true",
+                   help="Allow claiming on primary checkout 'main' when explicitly authorized")
     p = sub.add_parser("reissue")
     p.add_argument("--task", required=True)
     for command in ("renew", "check", "release", "submit", "handoff"):
@@ -614,10 +677,25 @@ def main():
     try:
         registry = Registry(args.root, lock_timeout=args.lock_timeout)
         if args.command == "status":
-            result = registry.status()
+            result = format_cli_status(
+                registry.status(),
+                active_only=args.active,
+                task_ids=args.task,
+                compact=args.compact,
+                full=args.full,
+            )
         elif args.command == "claim":
+            disallow_main = bool(
+                args.disallow_main
+                or args.enforce_worktree
+                or (
+                    owner_seat(args.owner) is not None
+                    and not args.allow_main
+                    and os.environ.get("PHYSPROOF_ALLOW_MAIN_CLAIM") != "1"
+                )
+            )
             result = registry.claim(args.task, args.owner, args.scope, args.base, args.session,
-                                    args.dependency, args.ttl)
+                                    args.dependency, args.ttl, disallow_main=disallow_main)
         elif args.command == "reissue":
             result = registry.reissue(args.task)
         elif args.command in ("integrate", "recover"):

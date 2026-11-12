@@ -50,6 +50,18 @@
 
 set -euo pipefail
 
+for _push_arg in "$@"; do
+    case "$_push_arg" in
+        --force|--force-refresh)
+            FORCE_METRICS_REFRESH=1
+            ;;
+        *)
+            echo "Usage: push-dashboard.sh [--force-refresh]" >&2
+            exit 2
+            ;;
+    esac
+done
+
 # Load .env if present
 if [ -f .env ]; then
     set -a
@@ -367,14 +379,21 @@ _utc_now() {
 UNIVERSE_FILE=$(umask 077 && mktemp /tmp/physproof-universe-XXXXXX)
 CLEANUP_FILES="$CLEANUP_FILES $UNIVERSE_FILE"
 REFRESH_STARTED_AT=$(_utc_now)
-bash scripts/refresh-dashboard-metrics.sh "$UNIVERSE_FILE" 9>&-
+REFRESH_HELPER_FLAG="--if-needed"
+if [ "${FORCE_METRICS_REFRESH:-0}" = "1" ]; then
+    REFRESH_HELPER_FLAG="--force-refresh"
+fi
+bash scripts/refresh-dashboard-metrics.sh "$UNIVERSE_FILE" "$REFRESH_HELPER_FLAG" 9>&-
 REFRESH_FINISHED_AT=$(_utc_now)
 export UNIVERSE_FILE REFRESH_STARTED_AT REFRESH_FINISHED_AT
 
 # Detect, do not repair: if heartbeats.md is newer than heartbeats.json after
-# the refresh, the helper did not regenerate it and the heartbeats pill ships
-# behind its source.
-if [ -f heartbeats.md ] && { [ ! -f heartbeats.json ] || [ heartbeats.md -nt heartbeats.json ]; }; then
+# an unconditional refresh, the helper did not regenerate it and the heartbeats
+# pill ships behind its source. (Under --if-needed, a receipt hit verifies byte
+# SHA-256 rather than mtime.)
+if [ -f heartbeats.md ] && [ ! -f heartbeats.json ]; then
+    echo "  ⚠⚠ heartbeats.json is missing after the refresh: the helper did not regenerate it (expected refresh-dashboard-metrics.sh to run extract-heartbeats.py)." >&2
+elif [ "$REFRESH_HELPER_FLAG" = "--force-refresh" ] && [ -f heartbeats.md ] && [ heartbeats.md -nt heartbeats.json ]; then
     echo "  ⚠⚠ heartbeats.json is older than heartbeats.md after the refresh: the helper did not regenerate it (expected refresh-dashboard-metrics.sh to run extract-heartbeats.py)." >&2
 fi
 
@@ -1647,9 +1666,19 @@ def _git_out(*args):
 from _tree_identity import publish_fields as _source_identity
 
 import uuid as _uuid, socket as _socket
+_head_full = _git_out('rev-parse', 'HEAD')
+_head_parent = _git_out('rev-parse', 'HEAD~1')
+if _head_full and _head_parent:
+    # If pre-commit refresh generated stores on the exact same tree right before
+    # `git commit` advanced HEAD from HEAD~1 -> HEAD, align in-memory payload
+    # source_revision without dirtying tracked files on disk.
+    if progress_report.get('source_revision') == _head_parent:
+        progress_report = dict(progress_report, source_revision=_head_full)
+    if session_continuity.get('source_revision') == _head_parent:
+        session_continuity = dict(session_continuity, source_revision=_head_full)
 publish = {
     'nonce': _uuid.uuid4().hex,
-    'git_hash_full': _git_out('rev-parse', 'HEAD'),
+    'git_hash_full': _head_full,
     **_source_identity('.'),
     'seat': _socket.gethostname(),
     'refresh_started_at': os.environ.get('REFRESH_STARTED_AT'),

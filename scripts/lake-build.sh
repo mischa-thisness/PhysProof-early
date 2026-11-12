@@ -27,6 +27,9 @@
 #   LAKE_NO_LOCK=1     — skip lockfile (for nested calls that already hold the lock)
 #   LAKE_LOCK_WAIT     — seconds to wait for the build lock (default: 600).
 #                        On timeout the script exits 75 instead of building.
+#   LAKE_BUILD_TIMEOUT — max seconds for lake build under heavy-job-guard (default: 0 = unlimited)
+#   PHYSPROOF_HEAVY_JOB_HELD=1 — re-entrant pass-through when already inside heavy-job-guard.sh
+#   PHYSPROOF_SKIP_HEAVY_GUARD=1 — bypass host-wide heavy-job-guard.sh (synthetic unit tests only)
 #   LAKE_BUILD_REASON  — short "why this build" hint, appended to the live-feed
 #                        event in [brackets]. Example:
 #                          LAKE_BUILD_REASON="bosonSectorInner_le ladder step 3" \
@@ -56,6 +59,7 @@ BUILD_START=$(date +%s)
 # Uses flock(1) to serialize lake build invocations. If another build is
 # already running, wait for it before checking the current sources with Lake.
 
+WAIT_ELAPSED=0
 if [ "${LAKE_NO_LOCK:-}" != "1" ]; then
     LOCK_WAIT="${LAKE_LOCK_WAIT:-600}"
     if ! [[ "$LOCK_WAIT" =~ ^[0-9]+$ ]]; then
@@ -90,8 +94,56 @@ fi
 printf '%s' "$*" > "${LOG_FILE}.target"
 rm -f "${LOG_FILE}.exit"
 python3 "$SCRIPT_DIR/build-status.py" start --pid "$$" --log "$LOG_FILE" --target "$*" || true
-lake build ${VERBOSE_FLAG:+"$VERBOSE_FLAG"} "$@" 2>&1 | tee "$LOG_FILE"
-BUILD_EXIT=${PIPESTATUS[0]}
+
+HEAVY_GUARD="$SCRIPT_DIR/heavy-job-guard.sh"
+if [ -f "$HEAVY_GUARD" ] && { [ -n "${PHYSPROOF_HEAVY_RECEIPT:-}" ] || { [ "${PHYSPROOF_SKIP_HEAVY_GUARD:-}" != "1" ] && [ "${PHYSPROOF_HEAVY_JOB_HELD:-}" != "1" ]; }; }; then
+    GUARD_WORKERS="${LEAN_NUM_THREADS:-${ENVCHECK_WORKERS:-4}}"
+    if ! [[ "$GUARD_WORKERS" =~ ^[1-9][0-9]*$ ]] || [ "$GUARD_WORKERS" -gt 64 ]; then
+        GUARD_WORKERS=4
+    fi
+    GUARD_TIMEOUT="${LAKE_BUILD_TIMEOUT:-0}"
+    if ! [[ "$GUARD_TIMEOUT" =~ ^[0-9]+$ ]]; then
+        GUARD_TIMEOUT=0
+    fi
+    RAW_WAIT="${LAKE_LOCK_WAIT:-600}"
+    if ! [[ "$RAW_WAIT" =~ ^[0-9]+$ ]]; then
+        RAW_WAIT=600
+    fi
+    GUARD_WAIT_ARGS=()
+    if [ "$RAW_WAIT" -eq 0 ]; then
+        GUARD_WAIT_ARGS=(--no-wait)
+    else
+        REM_WAIT=$(( RAW_WAIT - WAIT_ELAPSED ))
+        if [ "$REM_WAIT" -le 0 ]; then
+            GUARD_WAIT_ARGS=(--no-wait)
+        else
+            GUARD_WAIT_ARGS=(--wait-timeout "$REM_WAIT")
+        fi
+    fi
+    GUARD_RECEIPT_ARGS=()
+    if [ -n "${PHYSPROOF_HEAVY_RECEIPT:-}" ]; then
+        GUARD_RECEIPT_ARGS=(--receipt "$PHYSPROOF_HEAVY_RECEIPT")
+    fi
+    bash "$HEAVY_GUARD" \
+        --task "lake-build:${1:-full}" \
+        --workers "$GUARD_WORKERS" \
+        --timeout "$GUARD_TIMEOUT" \
+        "${GUARD_WAIT_ARGS[@]}" \
+        "${GUARD_RECEIPT_ARGS[@]}" \
+        -- lake build ${VERBOSE_FLAG:+"$VERBOSE_FLAG"} "$@" 2>&1 | tee "$LOG_FILE"
+    BUILD_EXIT=${PIPESTATUS[0]}
+    if [ "$BUILD_EXIT" -eq 125 ] && grep -q "ERROR: heavy-job lock busy" "$LOG_FILE" 2>/dev/null; then
+        python3 "$SCRIPT_DIR/build-status.py" finish --pid "$$" --exit-code 75 || true
+        printf '75' > "${LOG_FILE}.exit"
+        [ "${LAKE_NO_LOCK:-}" != "1" ] && exec 9>&- || true
+        echo "lake-build.sh: heavy-job lock still held after ${RAW_WAIT}s; another build/replay is running across worktrees." >&2
+        exit 75
+    fi
+else
+    lake build ${VERBOSE_FLAG:+"$VERBOSE_FLAG"} "$@" 2>&1 | tee "$LOG_FILE"
+    BUILD_EXIT=${PIPESTATUS[0]}
+fi
+
 python3 "$SCRIPT_DIR/build-status.py" finish --pid "$$" --exit-code "$BUILD_EXIT" || true
 printf '%s' "$BUILD_EXIT" > "${LOG_FILE}.exit"
 
