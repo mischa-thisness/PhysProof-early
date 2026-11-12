@@ -272,7 +272,14 @@ PAPER: Streater & Wightman, PCT, Ch. 3; Glimm & Jaffe Ch. 6
 This file formalizes the Wightman axioms, the mathematical definition of what it means for a relativistic quantum field theory to be rigorous on Minkowski spacetime, whose satisfaction with a mass gap by quantum Yang-Mills theory on R^4, for every compact simple gauge group (SU(3) included), is what the Clay Millennium Prize demands. Following Streater and Wightman's "PCT, Spin and Statistics, and All That," the central structure WightmanTheory packages all seven axioms W0-W7 as fields: a separable Hilbert space, a unique Poincare-invariant normalized vacuum, a strongly continuous unitary representation of the cover PoincareCover = R^4 semidirect SL(2,C), the spectral condition placing the joint energy-momentum spectrum in forwardLightCone, fields as operator-valued tempered distributions on SchwartzSpace4 over a dense invariant commonDomain, spin-representation covariance built on poincareActTestFn, and bosonic microcausality. It defines hasMassGap (delegating to HasMassGap), isNontrivial, isNonGaussian, schwingerDysonCondition, hasClassicalLimit, applyFieldOps, and smearedWightmanFunction. The empirical motivation traces to the Lamb shift (Lamb-Retherford 1947); the mass-gap target is the ~1.5 GeV lightest glueball from lattice QCD, with fourthHaarMoment_SUN recording the non-abelian C_4(N)=2 Weingarten literature value as a hard-coded constant (no Haar measure is formalized; the kurtosis theorem haarKurtosis_ne_gaussian is arithmetic over that constant). As to status: the file is entirely sorry-free and declares no axioms. The proved theorems include smearedWightmanFunction_nil, applyFieldOps_nil/cons, fourthHaarMoment_pos/ne_zero, haarKurtosis_ne_gaussian (value-level), and the corrected isNonGaussian_implies_field_nonzero, which replaced the originally false isNonGaussian_implies_isNontrivial (counterexample: scalar field on one-dimensional H). The earlier covariance default sorry and the dead wightmanFunction kernel were removed; assert_no_sorry and assert_pure_kernel guards at the end of the file lock in the result.
 -/
 
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.Tactic.Continuity
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 import PhysProof.Foundations.Convention
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Physics.QFT.Axioms.PoincareGroup

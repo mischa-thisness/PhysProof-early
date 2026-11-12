@@ -2107,4 +2107,134 @@ assert_not_axiom margolus_levitin_bare_positivity_yields_false uses
 -- `assert_not_axiom` pin above can no longer fail; the strict guard below carries the property now.
 assert_pure_kernel margolus_levitin_bare_positivity_yields_false
 
+/-! ## Active vs. Retired Partition of `mathlibDebtItems`
+
+`mathlibDebtItems` (43 entries) retains retired historical registry strings for
+tooling and audit continuity. Below we separate `mathlibDebtItems` into its exact
+17 currently live `axiom` declarations (`activeMathlibDebtItems`) and its 26
+retired entries (`retiredMathlibDebtItems`), proving exact counts and a disjoint
+set partition over `String` in pure kernel. -/
+
+/-- The 17 entries of `mathlibDebtItems` that remain live `axiom` declarations in `PhysProof`. -/
+def activeMathlibDebtItems : List String :=
+  [
+    "wightman_forward_tube_analyticity_axiom",
+    "wightman_reconstruction_antiunitary_axiom",
+    "borchers_wightman_hk_net",
+    "borchers_wightman_hk_gap_transfer",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "transferMatrix_spectral_square_root_exists",
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting",
+    "constructive_yang_mills_existence_axiom",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "LieGroupRepIsSmooth.placeholder",
+    "clebschGordan_equivariant_iso_inhabited_axiom",
+    "freeScalarField_locality_axiom",
+    "baez_huerta_commutative_axiom",
+    "uniq_through_adapter"
+  ]
+
+/-- The 26 entries of `mathlibDebtItems` whose `axiom` declarations have been retired
+(proved as theorems or superseded in-tree while keeping historical registry strings). -/
+def retiredMathlibDebtItems : List String :=
+  [
+    "SymmetricPower_normedAddCommGroup_innerProductSpace",
+    "ExteriorPower_normedAddCommGroup_innerProductSpace",
+    "mathlib_debt_limit_kernel_weak_star",
+    "pathVelocity_coords",
+    "pathVelocity_const_coords",
+    "finite_lattice_gap_decidable_axiom",
+    "freeScalarField_separable_axiom",
+    "freeScalarField_poincareRep_axiom",
+    "freeScalarField_poincareRep_mul_axiom",
+    "freeScalarField_poincareRep_one_axiom",
+    "freeScalarField_poincareRep_unitary_axiom",
+    "freeScalarField_vacuum_invariant_axiom",
+    "freeScalarField_vacuum_unique_axiom",
+    "freeScalarField_energyMomentumOp_axiom",
+    "freeScalarField_momentum_selfAdjoint_axiom",
+    "freeScalarField_spectralMeasureH_axiom",
+    "freeScalarField_jointSpectralMeasure_axiom",
+    "freeScalarField_spectralCondition_axiom",
+    "freeScalarField_poincareRep_domain_axiom",
+    "freeScalarField_covariance_axiom",
+    "freeScalarField_translations_generated_axiom",
+    "spectralPVM_exists_axiom",
+    "cameron_martin_withDensity_axiom",
+    "son_simple_axiom",
+    "psu_simple_axiom",
+    "minlos_extension_axiom"
+  ]
+
+/-- Number of currently live Mathlib-debt / build-queue axioms in `mathlibDebtItems`. -/
+def activeMathlibDebtCount : ℕ := activeMathlibDebtItems.length
+
+/-- Number of retired historical entries retained in `mathlibDebtItems`. -/
+def retiredMathlibDebtCount : ℕ := retiredMathlibDebtItems.length
+
+theorem activeMathlibDebtCount_eq : activeMathlibDebtCount = 17 := rfl
+
+theorem retiredMathlibDebtItems_length : retiredMathlibDebtItems.length = 26 := rfl
+
+theorem retiredMathlibDebtCount_eq : retiredMathlibDebtCount = 26 := rfl
+
+theorem mathlibDebtCount_eq : mathlibDebtCount = 43 := rfl
+
+theorem active_add_retired_eq_mathlibDebtCount :
+    activeMathlibDebtItems.length + retiredMathlibDebtItems.length = mathlibDebtCount := rfl
+
+theorem active_retired_list_disjoint :
+    ∀ s ∈ activeMathlibDebtItems, s ∉ retiredMathlibDebtItems := by decide
+
+theorem active_retired_disjoint :
+    List.Disjoint activeMathlibDebtItems retiredMathlibDebtItems :=
+  fun s ha hr => active_retired_list_disjoint s ha hr
+
+theorem activeMathlibDebtItems_subset :
+    activeMathlibDebtItems ⊆ mathlibDebtItems := by decide
+
+theorem retiredMathlibDebtItems_subset :
+    retiredMathlibDebtItems ⊆ mathlibDebtItems := by decide
+
+theorem mathlibDebtItems_subset_active_append_retired :
+    mathlibDebtItems ⊆ activeMathlibDebtItems ++ retiredMathlibDebtItems := by decide
+
+theorem mem_mathlibDebtItems_iff_active_or_retired (s : String) :
+    s ∈ mathlibDebtItems ↔ s ∈ activeMathlibDebtItems ∨ s ∈ retiredMathlibDebtItems :=
+  ⟨fun h => List.mem_append.mp (mathlibDebtItems_subset_active_append_retired h),
+   fun h => h.elim (fun ha => activeMathlibDebtItems_subset ha)
+     (fun hr => retiredMathlibDebtItems_subset hr)⟩
+
+#check @activeMathlibDebtItems
+#check @retiredMathlibDebtItems
+#check @activeMathlibDebtCount
+#check @activeMathlibDebtCount_eq
+#check @retiredMathlibDebtItems_length
+#check @active_add_retired_eq_mathlibDebtCount
+#check @mem_mathlibDebtItems_iff_active_or_retired
+
+example : activeMathlibDebtCount = 17 := activeMathlibDebtCount_eq
+example : retiredMathlibDebtItems.length = 26 := retiredMathlibDebtItems_length
+example : activeMathlibDebtItems.length + retiredMathlibDebtItems.length = mathlibDebtCount :=
+  active_add_retired_eq_mathlibDebtCount
+
+assert_pure_kernel activeMathlibDebtItems
+assert_pure_kernel retiredMathlibDebtItems
+assert_pure_kernel activeMathlibDebtCount
+assert_pure_kernel retiredMathlibDebtCount
+assert_pure_kernel activeMathlibDebtCount_eq
+assert_pure_kernel retiredMathlibDebtItems_length
+assert_pure_kernel retiredMathlibDebtCount_eq
+assert_pure_kernel mathlibDebtCount_eq
+assert_pure_kernel active_add_retired_eq_mathlibDebtCount
+assert_pure_kernel active_retired_list_disjoint
+assert_pure_kernel active_retired_disjoint
+assert_pure_kernel activeMathlibDebtItems_subset
+assert_pure_kernel retiredMathlibDebtItems_subset
+assert_pure_kernel mathlibDebtItems_subset_active_append_retired
+assert_pure_kernel mem_mathlibDebtItems_iff_active_or_retired
+
 end PhysProof.Axioms

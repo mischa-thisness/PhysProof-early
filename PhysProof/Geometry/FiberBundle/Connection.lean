@@ -132,7 +132,12 @@ PAPER: [Kobayashi-Nomizu Vol. I, Theorem II.3.1](https://doi.org/10.1002/9781118
   doi: 10.1002/9781118165584
 -/
 
-import Mathlib
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Continuity
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.Algebra.Group.Defs
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry

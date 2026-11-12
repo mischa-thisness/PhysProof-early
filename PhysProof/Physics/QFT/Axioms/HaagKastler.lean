@@ -192,7 +192,13 @@ The surviving open work in this arc lives elsewhere: haagKastler_is_lcqft_on_min
 (LCQFT.lean) remains an open sorry.
 -/
 
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import Mathlib.Order.CompletePartialOrder
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import Mathlib.Util.AssertNoSorry
 
