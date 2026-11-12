@@ -1,4 +1,6 @@
 import PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2
+import PhysProof.Analysis.MargolusLevitinBound
+import PhysProof.Axioms.MathLibDebt
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import PhysProof.Util.AssertPureKernel
 
@@ -276,3 +278,108 @@ assert_pure_kernel twoLevel_state_moves
 #print axioms twoLevel_state_moves
 
 end PhysProof.OrthogonalizingSpectralEvolution
+
+/-! ## Public SI Carrier & Proved Margolus-Levitin Action Bound (`PhysProof.Axioms`)
+
+Placed here in Layer L1 (`Analysis`, importing `PhysProof.Axioms.MathLibDebt` in L0
+and `PhysProof.Analysis.MargolusLevitinBound` laterally in L1) so `MathLibDebt`
+carries zero upward `L0 -> L1` imports while every downstream consumer sees the
+exact same `PhysProof.Axioms` declarations and signatures. -/
+
+namespace PhysProof.Axioms
+
+/-- A normalized positive-energy spectral distribution whose actual unitary
+phase evolution has zero overlap at time `τ` and finite mean energy `E`.
+
+This replaces the historical opaque predicate with a construction, without
+assuming an energy-time inequality. `OrthogonalizingSpectralEvolution` realizes
+every witness in complex L², proves strong continuity and unitarity, identifies
+its mean energy and overlap, and constructs an equal two-level witness for every
+positive `E`. Continuous and unbounded spectra are allowed. Finite first moment
+is enough; membership in the unbounded Hamiltonian's operator domain is not
+silently imposed. Identifying a particular experimental system with this model
+remains a separate physical premise. -/
+def ArisesFromOrthogonalizingEvolution (E τ : ℝ) : Prop :=
+  OrthogonalizingSpectralEvolution.Witness reducedPlanckJouleSeconds E τ
+
+/-- Mean energy and positive orthogonalization time of a spectral unitary
+quantum evolution. The `arises` field supplies actual spectral data, and the
+Margolus-Levitin lower bound is proved from those data below.
+
+Historical repairs remain relevant: s801 added the physical premise because
+positivity alone implies a false bound; s919 corrected an upward-rounded
+threshold to exact `h/4`. The counterexample to bare positivity is retained in
+`PhysProof/Axioms/MathLibDebt.lean`.
+The former unwitnessed-by-design marker is retired with the opaque predicate:
+`OrthogonalizingEvolution.twoLevel` now constructs an inhabitant for every
+positive mean energy. -/
+structure OrthogonalizingEvolution where
+  /-- Mean energy above ground state, in joules. -/
+  meanEnergyJoules : ℝ
+  /-- Orthogonalization time, in seconds. -/
+  durationSeconds : ℝ
+  /-- Mean energy is strictly positive. -/
+  meanEnergyJoules_pos : 0 < meanEnergyJoules
+  /-- Duration is strictly positive. -/
+  durationSeconds_pos : 0 < durationSeconds
+  /-- Actual spectral realization of the two parameters. -/
+  arises : ArisesFromOrthogonalizingEvolution meanEnergyJoules durationSeconds
+
+/-- The Margolus-Levitin action bound, now a theorem. The historical `_axiom`
+name is retained for downstream source compatibility. Its proof integrates
+`cos x ≥ 1 - (2/π)(x + sin x)` against the spectral probability measure and
+uses the real and imaginary parts of the vanishing overlap. No speed-limit
+inequality is included among the realization premises. -/
+theorem margolus_levitin_action_lower_bound_axiom (e : OrthogonalizingEvolution) :
+    e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds := by
+  rcases e.arises with ⟨μ, hμ, hpos, hint, hmean, horth⟩
+  letI : MeasureTheory.IsProbabilityMeasure μ := hμ
+  have hbound := Analysis.margolus_levitin_spectral_action_bound μ
+    reducedPlanckJouleSeconds e.meanEnergyJoules e.durationSeconds
+    reducedPlanckJouleSeconds_pos e.durationSeconds_pos.le hpos hint hmean
+    (OrthogonalizingSpectralEvolution.cosine_integral_eq_zero μ _ _ horth)
+    (OrthogonalizingSpectralEvolution.sine_integral_eq_zero μ _ _ horth)
+  simpa only [pi_mul_reducedPlanck_div_two] using hbound
+
+/-- Equal superposition of ground energy zero and excited energy `2E`.
+This constructs actual orthogonalizing evolution, rather than requiring a
+speed-limit witness as an input. -/
+noncomputable def OrthogonalizingEvolution.twoLevel (E : ℝ) (hE : 0 < E) :
+    OrthogonalizingEvolution where
+  meanEnergyJoules := E
+  durationSeconds := Real.pi * reducedPlanckJouleSeconds / (2 * E)
+  meanEnergyJoules_pos := hE
+  durationSeconds_pos := OrthogonalizingSpectralEvolution.twoLevel_duration_pos _ _
+    reducedPlanckJouleSeconds_pos hE
+  arises := OrthogonalizingSpectralEvolution.twoLevel_witness _ _
+    reducedPlanckJouleSeconds_pos hE
+
+/-- The existing threshold is attained for every positive mean energy. -/
+theorem OrthogonalizingEvolution.twoLevel_action (E : ℝ) (hE : 0 < E) :
+    (twoLevel E hE).meanEnergyJoules * (twoLevel E hE).durationSeconds =
+      piHbarHalfJouleSeconds := by
+  change E * (Real.pi * reducedPlanckJouleSeconds / (2 * E)) = _
+  rw [OrthogonalizingSpectralEvolution.twoLevel_action _ _ hE.ne',
+    pi_mul_reducedPlanck_div_two]
+
+/-- Concrete nonvacuity of the carrier used by the public bound. -/
+theorem orthogonalizingEvolution_nonempty : Nonempty OrthogonalizingEvolution :=
+  ⟨OrthogonalizingEvolution.twoLevel 1 (by norm_num)⟩
+
+example : (OrthogonalizingEvolution.twoLevel 1 (by norm_num)).meanEnergyJoules = 1 := rfl
+example : ¬ ArisesFromOrthogonalizingEvolution 1 0 :=
+  OrthogonalizingSpectralEvolution.not_witness_zero_time _ _
+
+assert_no_sorry ArisesFromOrthogonalizingEvolution
+assert_no_sorry margolus_levitin_action_lower_bound_axiom
+assert_no_sorry OrthogonalizingEvolution.twoLevel
+assert_no_sorry OrthogonalizingEvolution.twoLevel_action
+assert_no_sorry orthogonalizingEvolution_nonempty
+assert_pure_kernel ArisesFromOrthogonalizingEvolution
+assert_pure_kernel margolus_levitin_action_lower_bound_axiom
+assert_pure_kernel OrthogonalizingEvolution.twoLevel
+assert_pure_kernel OrthogonalizingEvolution.twoLevel_action
+assert_pure_kernel orthogonalizingEvolution_nonempty
+
+end PhysProof.Axioms
+end

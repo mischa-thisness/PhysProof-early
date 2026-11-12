@@ -11,7 +11,15 @@ import PhysProof.Util.AssertPureKernel
 # Bidirectional DensityOperator-MState Equivalence and Grid State Entropy Bridge
 
 This module consolidates the finite-dimensional quantum state interfaces across
-`PhysProof`:
+`PhysProof`, complementing:
+- `PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean`
+  (`PhysProof.QuantumInfoBridge.densityOperator_equiv_MState`, the earlier one-way
+  map restricted to `EuclideanSpace ℂ d`), and
+- `PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean`
+  (`PhysProof.QuantumDarwinism.toMState`, the s919 general finite-dimensional
+  one-way orthonormal-basis adapter used to transfer strong subadditivity).
+
+Specifically, this module establishes:
 
 1. **Basis-parameterized isomorphism (`densityOperatorEquivMState`)**:
    Upgrades `QuantumDarwinism.toMState` from a one-way adapter into a two-sided
@@ -28,7 +36,7 @@ This module consolidates the finite-dimensional quantum state interfaces across
    Proves exact complex trace `Matrix.trace (reducedDensity Ω A) = 1`, matrix
    and `MState` round-trip identities, von Neumann entropy equality, entropy
    non-negativity, and pure-state entropy vanishing (`IsPure ↔ vonNeumannEntropy Ω A = 0`),
-   instantiated on both product ground states and entangled two-by-two Bell pairs.
+   instantiated on both computational-basis product states and entangled two-by-two Bell pairs.
 -/
 
 set_option autoImplicit false
@@ -111,7 +119,9 @@ theorem toMatrix_ofMState {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpa
     LinearMap.toMatrix b.toBasis b.toBasis (ofMState b σ).op = σ.m := by
   simp [ofMState]
 
-/-- `toMState b` is a right inverse to `ofMState b`. -/
+/-- Round-trip on matrix states: `toMState b (ofMState b σ) = σ` (`ofMState b`
+followed by `toMState b` is the identity on `MState ι`, so `ofMState b` is a
+right inverse to `toMState b`). -/
 @[simp]
 theorem toMState_ofMState {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [FiniteDimensional ℂ H] [Fintype ι] [DecidableEq ι]
@@ -120,7 +130,9 @@ theorem toMState_ofMState {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpa
   apply MState.ext_m
   exact LinearMap.toMatrix_toLin b.toBasis b.toBasis σ.m
 
-/-- `ofMState b` is a left inverse to `toMState b`. -/
+/-- Round-trip on density operators: `ofMState b (toMState b ρ) = ρ` (`toMState b`
+followed by `ofMState b` is the identity on `DensityOperator H`, so `ofMState b`
+is a left inverse to `toMState b`). -/
 @[simp]
 theorem ofMState_toMState {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [FiniteDimensional ℂ H] [Fintype ι] [DecidableEq ι]

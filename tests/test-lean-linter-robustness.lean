@@ -3,23 +3,43 @@ Copyright (c) 2026 PhysProof Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
+import PhysProof
+import PhysProof.Axioms.LiveAxiomInventory
+import PhysProof.Foundations.Complexity.CookLevin.ExprCompiler
 import PhysProof.Linter
 import PhysProof.Util.PhysTagAttribute
 
 /-!
-# Regression Suite: PhysProof Kernel Linter Robustness & Tag Normalization
+# Regression Suite: PhysProof Kernel Linter Robustness, Axiom Inventory Sync & Tag Normalization
 
-Standalone MetaM verification of the `PhysProof.Linter` blind-spot fixes:
-1. `private` declaration mangling (`_private.*.PhysProof.*`) is unwrapped across all linters.
-2. `vacuousDecl` flags `True`, `True ∧ True`, nested `∃ x y, True`, and `Prop`-valued `def`
+Standalone MetaM verification of `PhysProof.Linter`, `PhysProof.Axioms.LiveAxiomInventory`,
+and `PhysProof.Tag`:
+1. `assert_live_axiom_inventory_matches_env` and `assert_live_axiom_inventory_synced` verify
+   exact two-sided (`96 == 96`) bijection between all non-`native_decide`
+   `ConstantInfo.axiomInfo` declarations under `PhysProof.*` (including `private axiom`s) and
+   `allLiveAxiomItems` across `import PhysProof`, and fail when an unlisted `PhysProof.*`
+   axiom is injected in `withoutModifyingEnv`.
+2. `private` declaration mangling (`_private.*.PhysProof.*`) is unwrapped across all linters.
+3. `vacuousDecl` flags `True`, `True ∧ True`, nested `∃ x y, True`, and `Prop`-valued `def`
    bodies (`def ... : Prop := True`, `def ... : Nat → Prop := fun _ => ∃ y : Nat, True`),
    while passing genuine propositions and predicates (`def Pos (n : Nat) : Prop := n > 0`,
    dependent inhabitation bundles).
-3. `sorryInDef` flags both direct `sorryAx` in `def` values (including `private def` and
+4. `sorryInDef` flags both direct `sorryAx` in `def` values (including `private def` and
    proof fields) and `sorryAx` hidden inside elaborator-abstracted `_proof_*` auxiliary
    constants where the outer `def` value itself has `val.value.hasSorry = false`.
-4. `PhysProof.Tag.addLitRef` normalizes 4-character `STACKS` locators to uppercase.
+5. `unusedPhysicsHyp` (`findUnusedExplicitPropHyps`) bounds outer lambda peeling by
+   `ty.getNumHeadForalls`, handling `def`-wrapped quantified conclusions
+   (`ExprCompiler.correct_lit` pattern), outer hypotheses referenced only inside inner
+   binder types/bodies, and proofs with fewer syntactic lambdas than head `∀`s.
+6. `findBarePropFields` peels `indVal.numParams + 1` projection binders to flag bare
+   `Prop` fields (`smooth : Prop`) while passing relations (`R : Nat → Nat → Prop`),
+   predicates (`p : Nat → Prop`), and specific propositions (`h : 0 < n`).
+7. `PhysProof.Tag.addLitRef` normalizes 4-character `STACKS` locators to uppercase.
 -/
+
+-- Full-library two-sided environment sync (`96 == 96`) against `import PhysProof`:
+assert_live_axiom_inventory_matches_env
+assert_live_axiom_inventory_synced
 
 set_option linter.unusedVariables false
 
@@ -112,6 +132,48 @@ theorem openHelperTheorem : 1 > 0 := by sorry
 -- already tracked directly by the theorem scanner):
 def defUsingNamedTheorem : { n : Nat // n > 0 } := ⟨1, openHelperTheorem⟩
 
+/-! ## 3b. `unusedPhysicsHyp` & `findBarePropFields` fixtures -/
+
+-- `def`-wrapped quantified conclusion (`ExprCompiler.correct_lit` style):
+-- `WrappedCompilerCorrect r n` unfolds to a 4-binder `∀`, so `thmWrappedClean` has
+-- `getNumHeadForalls = 2` in its type and `6` syntactic lambdas in its proof value.
+def WrappedCompilerCorrect (r n : Nat) : Prop :=
+  ∀ (k m : Nat) (hunused_inner : k > r) (heq : m = n), m = n
+
+theorem thmWrappedClean (r n : Nat) : WrappedCompilerCorrect r n :=
+  fun k m hunused_inner heq => heq
+
+-- Same `def`-wrapped conclusion, WITH a genuinely unused outer `Prop` hypothesis `hpos`:
+theorem thmWrappedWithUnusedOuter (r n : Nat) (hpos : r > 0) : WrappedCompilerCorrect r n :=
+  fun k m hunused_inner heq => heq
+
+-- Outer `Prop` hypothesis `hP` referenced ONLY inside an inner binder's type/body
+-- beneath a `def`-wrapped conclusion (must NOT be flagged):
+def WrappedUnitEq : Prop := ∀ u : Unit, u = u
+
+theorem thmOuterUsedInInnerDepType (P : Prop) (hP : P) : WrappedUnitEq :=
+  fun u =>
+    let f : { _x : Unit // hP = hP } → u = u := fun _w => rfl
+    f ⟨(), rfl⟩
+
+-- Fewer syntactic lambdas than `getNumHeadForalls` (`xs.size = 2 < 3`):
+theorem helperForallRefl : ∀ m : Nat, m = m := fun m => rfl
+
+theorem thmFewerLamsUnused (n : Nat) (hunused : n > 0) : ∀ m : Nat, m = m :=
+  helperForallRefl
+
+-- Bare `Prop` structure fixtures for `findBarePropFields`:
+structure StructWithBareProp (α : Type) where
+  val : α
+  smooth : Prop
+  rel : α → α → Prop
+  pred : α → Prop
+
+structure StructWithoutBareProp (n : Nat) where
+  pos : 0 < n
+  rel : Nat → Nat → Prop
+  subset : Set Nat
+
 /-! ## 4. Execute assertions -/
 
 private def assertFlagged (linter : Batteries.Tactic.Lint.Linter) (decl : Name)
@@ -172,5 +234,44 @@ run_elab do
       r.declName == ``Pos && r.work == .stacks && r.locator == "09UV") do
     throwError m!"[FAIL] Expected STACKS locator '09uv' to normalize to '09UV', got: \
       {refs.toList.map (·.locator)}"
+
+  -- `unusedPhysicsHyp` bounded-telescope checks
+  assertClean PhysProof.Linter.unusedPhysicsHyp ``thmWrappedClean
+    "def-wrapped quantified conclusion (ExprCompiler.correct_lit pattern)"
+  assertClean PhysProof.Linter.unusedPhysicsHyp
+    ``PhysProof.CookLevin.BoundedExpr.Expr.correct_lit
+    "actual CookLevin.BoundedExpr.Expr.correct_lit without @[nolint]"
+  assertFlagged PhysProof.Linter.unusedPhysicsHyp ``thmWrappedWithUnusedOuter
+    "def-wrapped conclusion with unused outer Prop hypothesis"
+  assertClean PhysProof.Linter.unusedPhysicsHyp ``thmOuterUsedInInnerDepType
+    "outer Prop hypothesis used only inside inner binder type"
+  assertFlagged PhysProof.Linter.unusedPhysicsHyp ``thmFewerLamsUnused
+    "fewer syntactic lambdas than getNumHeadForalls with unused Prop hypothesis"
+
+  -- `findBarePropFields` checks
+  let bareFound ← PhysProof.Linter.findBarePropFields ``StructWithBareProp
+  unless bareFound == #[`smooth] do
+    throwError m!"[FAIL] Expected findBarePropFields on StructWithBareProp = #[smooth], got: \
+      {bareFound}"
+  let bareClean ← PhysProof.Linter.findBarePropFields ``StructWithoutBareProp
+  unless bareClean.isEmpty do
+    throwError m!"[FAIL] Expected findBarePropFields on StructWithoutBareProp = #[], got: \
+      {bareClean}"
+
+  -- Negative check on `collectEnvPhysProofAxioms` / `allLiveAxiomItems` sync:
+  -- injecting an unlisted `PhysProof.*` axiom in `withoutModifyingEnv` increases count to 97
+  -- and produces a non-empty unlisted set.
+  withoutModifyingEnv do
+    addDecl <| Declaration.axiomDecl {
+      name := `PhysProof.LinterRobustnessTest.injectedUnlistedAxiom
+      levelParams := []
+      type := mkConst ``True
+      isUnsafe := false
+    }
+    let envAx := PhysProof.Axioms.collectEnvPhysProofAxioms (← getEnv)
+    let unlisted := envAx.filter fun (_, s) => !PhysProof.Axioms.allLiveAxiomItems.contains s
+    unless envAx.size == 97 && unlisted.map Prod.snd == #["injectedUnlistedAxiom"] do
+      throwError m!"[FAIL] Expected injected axiom to surface as 97th unlisted axiom, got \
+        size={envAx.size}, unlisted={unlisted}"
 
 end PhysProof.LinterRobustnessTest

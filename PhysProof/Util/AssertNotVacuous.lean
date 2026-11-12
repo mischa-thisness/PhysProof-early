@@ -174,19 +174,19 @@ elab "assert_not_vacuous " n:ident : command => do
        on a vacuous statement proves nothing."
 
 -- Self-tests: the command must FIRE on vacuous statements and PASS on real ones.
+-- Note: these `_anv_*` fixtures sit at the root namespace (not under `PhysProof.*`)
+-- with `_`-prefixed internal test names, so `PhysProof.Linter` (`isPhysProofDecl` = false,
+-- `isAutoDecl` = true) intentionally skips them without needing `@[nolint vacuousDecl]`.
 section AssertNotVacuousTests
 
 /-- A genuinely vacuous existential — the command must reject this. -/
 -- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)
-@[nolint vacuousDecl]
 private theorem _anv_vacuous_exists : ∃ _ : Nat, True := ⟨0, trivial⟩
 /-- A genuinely vacuous conclusion — the command must reject this. -/
 -- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)
-@[nolint vacuousDecl]
 private theorem _anv_vacuous_true (n : Nat) : True := trivial
 /-- Nested vacuous existential. -/
 -- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)
-@[nolint vacuousDecl]
 private theorem _anv_vacuous_nested : ∃ _ : Nat, ∃ _ : Nat, True := ⟨0, 0, trivial⟩
 /-- Reflexive `=` (s579 `n = n` class) — the command must reject this. -/
 -- vacuous-by-design: negative test vector for `assert_not_vacuous` (s648)

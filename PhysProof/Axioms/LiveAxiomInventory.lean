@@ -5,14 +5,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 /- @dashboard
 id: live_axiom_inventory
-label: Live Axiom Inventory (hand-maintained name list)
+label: Live Axiom Inventory (environment-verifiable name ledger)
 phase: 0
 difficulty: easy
 blocks:
 blockedBy: mathlib_debt, degenerate_statements
-desc: A hand-maintained list of the 96 live project axiom names in 3 classes. The kernel checks that the lists are duplicate-free and disjoint; nothing in the build checks them against the environment.
-relevance: Accounts for every live `axiom` declaration across PhysProof/**/*.lean in pure kernel.
-diffRationale: Pure-kernel decidable ledger arithmetic and list disjointness proofs.
+desc: 3-stratum ledger of the 96 live axiom names (17 + 57 + 22) with compile-time env sync.
+relevance: Accounts for every live `axiom` across PhysProof/ and verifies two-sided 96 == 96 sync.
+diffRationale: Pure-kernel decidable ledger arithmetic, disjointness proofs, and Meta env checks.
 ref: PhysProof/Axioms/MathLibDebt.lean; PhysProof/Axioms/DegenerateStatements.lean
 ---
 # Complete Live Axiom Inventory
@@ -44,6 +44,7 @@ import Mathlib.Data.List.Basic
 import Mathlib.Data.List.Nodup
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
+import PhysProof.Util.AssertNativeCount
 
 /-!
 # Complete Live Axiom Inventory
@@ -64,6 +65,12 @@ in the module was changed.
   with the axiom constants of the environment, so it goes stale without any error when an
   axiom is added or retired. On 2026-11-12 the integration review compared it with
   `.axiom-closure-census.json` by script and found the same 96 names.
+* Update (2026-11-12): Added `assert_imported_axioms_in_live_inventory` (executed at the
+  bottom of this L0 module) and `assert_live_axiom_inventory_matches_env` /
+  `assert_live_axiom_inventory_synced` (two-sided 96 == 96 environment equality check across
+  all `ConstantInfo.axiomInfo` declarations under `PhysProof.*`, including `private axiom`s,
+  verified against `import PhysProof` in `tests/test-lean-linter-robustness.lean` and ready
+  for root `PhysProof.lean` hookup).
 -/
 
 namespace PhysProof.Axioms
@@ -311,11 +318,22 @@ theorem allLiveAxiomCount_eq : allLiveAxiomCount = 96 := by
 theorem allLiveAxiomItems_nodup : allLiveAxiomItems.Nodup := by
   decide
 
-/-- Every entry of `degenerateStatementItems` (the 9 s919 relabelled axioms) is
-accounted for in `allLiveAxiomItems`: 3 sit in `activeMathlibDebtItems` and 6 sit in
-`unlistedLiveAxiomItems`. -/
+/-- Every entry of `degenerateStatementItems` (11 entries on `main`) is accounted for in
+`allLiveAxiomItems`: 4 sit in `activeMathlibDebtItems`, 0 sit in
+`activeFrontierResearchItems`, and 7 sit in `unlistedLiveAxiomItems` (verified below by
+`degenerateStatementItems_stratum_counts`). -/
 theorem degenerateStatementItems_subset_allLive :
     ∀ x ∈ degenerateStatementItems, x ∈ allLiveAxiomItems := by
+  decide
+
+/-- Exact per-stratum breakdown of the 11 entries in `degenerateStatementItems`:
+4 in `activeMathlibDebtItems`, 0 in `activeFrontierResearchItems`, and 7 in
+`unlistedLiveAxiomItems`. -/
+theorem degenerateStatementItems_stratum_counts :
+    degenerateStatementItems.length = 11 ∧
+    (degenerateStatementItems.filter (· ∈ activeMathlibDebtItems)).length = 4 ∧
+    (degenerateStatementItems.filter (· ∈ activeFrontierResearchItems)).length = 0 ∧
+    (degenerateStatementItems.filter (· ∈ unlistedLiveAxiomItems)).length = 7 := by
   decide
 
 /-! ## 4. Inline Checks & Examples -/
@@ -362,6 +380,7 @@ assert_no_sorry disjoint_activeMathlibDebt_frontierResearch
 assert_no_sorry allLiveAxiomCount_eq
 assert_no_sorry allLiveAxiomItems_nodup
 assert_no_sorry degenerateStatementItems_subset_allLive
+assert_no_sorry degenerateStatementItems_stratum_counts
 
 assert_pure_kernel unlistedLiveAxiomItems_eq_categories
 assert_pure_kernel unlistedLiveAxiomCount_eq
@@ -380,4 +399,110 @@ assert_pure_kernel disjoint_activeMathlibDebt_frontierResearch
 assert_pure_kernel allLiveAxiomCount_eq
 assert_pure_kernel allLiveAxiomItems_nodup
 assert_pure_kernel degenerateStatementItems_subset_allLive
+assert_pure_kernel degenerateStatementItems_stratum_counts
+
+/-! ## 5. Environment-Backed Axiom Inventory Verifiers -/
+
+/-- Map a full `PhysProof.*` declaration `Name` (unwrapping `_private.<Module>.0.` for
+`private axiom` declarations) to the canonical short registry string used in
+`MathLibDebt.lean` and `LiveAxiomInventory.lean` (preserving `<Parent>.placeholder` and
+`IsDefEq.<child>`). -/
+def canonShortAxiomName (n : Lean.Name) : String :=
+  let u := (Lean.privateToUserName? n).getD n |>.eraseMacroScopes
+  match u with
+  | .str (.str _ parent) "placeholder" => s!"{parent}.placeholder"
+  | .str (.str _ "IsDefEq") child => s!"IsDefEq.{child}"
+  | .str _ s => s
+  | _ => u.toString
+
+/-- Collect all non-`native_decide` `ConstantInfo.axiomInfo` declarations under `PhysProof.*`
+(including `private axiom`s via `Lean.privateToUserName?`) present in `env`, returning
+`(unwrappedFullName, canonicalShortName)` pairs. -/
+def collectEnvPhysProofAxioms (env : Lean.Environment) : Array (Lean.Name × String) := Id.run do
+  let mut acc : Array (Lean.Name × String) := #[]
+  for (name, cinfo) in env.constants do
+    if let .axiomInfo _ := cinfo then
+      if !PhysProof.NativeCount.isGeneratedNativeAxiom env name then
+        let u := (Lean.privateToUserName? name).getD name
+        if (`PhysProof).isPrefixOf u then
+          acc := acc.push (u, canonShortAxiomName name)
+  return acc
+
+/-- Layer-L0-safe environment check: verifies that every `PhysProof.*` `axiom` currently
+present in `Lean.getEnv` is listed in `allLiveAxiomItems`, and that zero `PhysProof.*`
+`axiom`s in `Lean.getEnv` appear in `retiredMathlibDebtItems` or
+`retiredFrontierResearchItems`. -/
+elab "assert_imported_axioms_in_live_inventory" : command => do
+  let env ← Lean.getEnv
+  let envAxioms := collectEnvPhysProofAxioms env
+  let retiredAll := retiredMathlibDebtItems ++ retiredFrontierResearchItems
+  let mut retiredFound : Array String := #[]
+  let mut unlistedInEnv : Array String := #[]
+  for (fullName, shortName) in envAxioms do
+    if retiredAll.contains shortName then
+      retiredFound := retiredFound.push s!"{shortName} ({fullName})"
+    if !allLiveAxiomItems.contains shortName then
+      unlistedInEnv := unlistedInEnv.push s!"{shortName} ({fullName})"
+  unless retiredFound.isEmpty do
+    Lean.throwError
+      "assert_imported_axioms_in_live_inventory failed: retired axiom(s) still declared as \
+       `axiom` in environment: {retiredFound.toList}"
+  unless unlistedInEnv.isEmpty do
+    Lean.throwError
+      "assert_imported_axioms_in_live_inventory failed: `PhysProof.*` axiom(s) in \
+       environment missing from `allLiveAxiomItems`: {unlistedInEnv.toList}"
+
+private def verifyFullLiveAxiomInventorySync : Lean.Elab.Command.CommandElabM Unit := do
+  let env ← Lean.getEnv
+  let envAxioms := collectEnvPhysProofAxioms env
+  let envShorts := envAxioms.map Prod.snd
+  let retiredAll := retiredMathlibDebtItems ++ retiredFrontierResearchItems
+  let mut retiredFound : Array String := #[]
+  let mut missingFromInventory : Array String := #[]
+  for (fullName, shortName) in envAxioms do
+    if retiredAll.contains shortName then
+      retiredFound := retiredFound.push s!"{shortName} ({fullName})"
+    if !allLiveAxiomItems.contains shortName then
+      missingFromInventory := missingFromInventory.push s!"{shortName} ({fullName})"
+  let staleDebt := activeMathlibDebtItems.filter fun s => !envShorts.contains s
+  let staleFrontier := activeFrontierResearchItems.filter fun s => !envShorts.contains s
+  let staleUnlisted := unlistedLiveAxiomItems.filter fun s => !envShorts.contains s
+  let mut dupEnv : Array String := #[]
+  let sortedEnv := envShorts.qsort (· < ·)
+  for i in [:sortedEnv.size] do
+    if i + 1 < sortedEnv.size && sortedEnv[i]! == sortedEnv[i + 1]! then
+      dupEnv := dupEnv.push sortedEnv[i]!
+  unless retiredFound.isEmpty do
+    Lean.throwError
+      "LiveAxiomInventory sync failed: retired entry/entries still declared as `axiom`: \
+       {retiredFound.toList}"
+  unless missingFromInventory.isEmpty do
+    Lean.throwError
+      "LiveAxiomInventory sync failed: environment `PhysProof.*` axiom(s) missing from \
+       `allLiveAxiomItems`: {missingFromInventory.toList}"
+  unless staleDebt.isEmpty && staleFrontier.isEmpty && staleUnlisted.isEmpty do
+    Lean.throwError
+      "LiveAxiomInventory sync failed: inventory entries not found as live `axiom`s in \
+       environment — activeMathlibDebtItems: {staleDebt}, \
+       activeFrontierResearchItems: {staleFrontier}, \
+       unlistedLiveAxiomItems: {staleUnlisted}"
+  unless dupEnv.isEmpty && envAxioms.size == allLiveAxiomItems.length do
+    Lean.throwError
+      "LiveAxiomInventory sync failed: expected {allLiveAxiomItems.length} distinct \
+       `PhysProof.*` axioms, found {envAxioms.size} (duplicates: {dupEnv.toList})"
+
+/-- Full two-sided environment equality check (invoke after `import PhysProof`): verifies
+exact bijection (`96 == 96`) between all non-`native_decide` `ConstantInfo.axiomInfo`
+constants under `PhysProof.*` (including `private axiom`s) and `allLiveAxiomItems`,
+checking each stratum (`activeMathlibDebtItems`, `activeFrontierResearchItems`,
+`unlistedLiveAxiomItems`) individually and confirming zero overlap with retired lists. -/
+elab "assert_live_axiom_inventory_matches_env" : command =>
+  verifyFullLiveAxiomInventorySync
+
+/-- Alias for `assert_live_axiom_inventory_matches_env`. -/
+elab "assert_live_axiom_inventory_synced" : command =>
+  verifyFullLiveAxiomInventorySync
+
+assert_imported_axioms_in_live_inventory
+
 end PhysProof.Axioms
