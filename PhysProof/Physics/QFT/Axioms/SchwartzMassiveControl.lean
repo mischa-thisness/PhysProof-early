@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 PhysProof Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+Authors: PhysProof Contributors
 -/
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
@@ -42,7 +43,17 @@ pure Lean kernel (`0 sorry`, `0` custom axioms):
      square `(√(π/2))⁻³ ∫_{ℝ³} e^{-‖x⃗ - u‖²} e^{-‖y⃗ - u‖²} du` and applying Fubini's theorem to
      reduce `S₂(θf, f)` to a non-negative integral of squares;
    - Relative cluster decomposition (`cluster`) along `Bornology.cobounded Spacetime4` to
-     `0 = S₁ f * S₁ g` by Lebesgue dominated convergence.
+     `0 = S₁ f * S₁ g` by Lebesgue dominated convergence;
+   - **Explicit non-$O(4)$ scope (`OS1`):** Because `K_m` factorizes anisotropically into an
+     exponential `exp(-m |x₀ - y₀|)` in Euclidean time `x₀` and a fixed-width Gaussian
+     `exp(-(1/2) ‖x⃗ - y⃗‖²)` in space `(x₁, x₂, x₃)` (rather than a radially singular Bessel
+     propagator `K₁(m ‖x - y‖) / ‖x - y‖`), neither `massiveGaussianKernel m` nor
+     `massiveGaussianSchwartzTwoPoint m hm` is invariant under the 4D Euclidean orthogonal group
+     $O(4)$ (`SchwartzEuclideanTwoPoint` enforces 4D translations and Euclidean time reflection,
+     not $O(4)$ rotations). Section 3B proves this non-invariance explicitly at both the kernel
+     level (`massiveGaussianKernel_not_O4_invariant`) and the smeared `SchwartzSpace4` functional
+     level (`massiveGaussianSchwartzTwoPoint_not_O4_invariant`) under the orthogonal coordinate
+     swap `swapTimeSpace01` (`x₀ ↔ x₁`).
 
 2. **Exact Mass-Gap Semigroup Law (`massiveGaussian_semigroup_law`)**:
    For positive-time Schwartz test functions `f, g` and Euclidean time shift `τ ≥ 0`,
@@ -54,7 +65,12 @@ pure Lean kernel (`0 sorry`, `0` custom axioms):
    By contrast, both `zeroSchwartzTwoPoint` and `integralProductSchwartzTwoPoint` have identically
    vanishing connected variance `(T.S₁ f) ^ 2 = T.S₂ (timeReflect f) f` for all `f`.
 
-4. **Repaired `SchwartzOSReconstructionWithMassGapSpec` & Satisfiability / Exclusion**:
+4. **Explicit $O(4)$ Non-Invariance Negative Controls (Section 3B)**:
+   Proves in pure kernel that the orthogonal coordinate swap
+   `swapTimeSpace01 : Spacetime4 ≃ₗᵢ[ℝ] Spacetime4` (`x₀ ↔ x₁`) strictly breaks invariance of
+   `massiveGaussianKernel m` and `massiveGaussianSchwartzTwoPoint m hm` for every `m > 0`.
+
+5. **Repaired `SchwartzOSReconstructionWithMassGapSpec` & Satisfiability / Exclusion**:
    States the non-vacuous OS-to-Wightman reconstruction specification over
    `SchwartzEuclideanTwoPoint` guarded by `SchwartzOSMassGapHypotheses T m`, proves in pure kernel
    that its hypotheses are jointly satisfiable at every `m > 0`, proves the exact Hilbert-space
@@ -74,6 +90,11 @@ in the module was changed.
   `qft.fieldMap`, so it does not tie the Wightman fields or the Wightman functions to `T`.
   Read "OS-to-Wightman reconstruction specification" and "realizing `T`" in this file as a
   Gram and semigroup tie on some family of vectors, not as field reconstruction.
+* Update (2026-11-12): Documented explicitly that the factorized time-exponential ×
+  spatial-Gaussian control is not O(4)-Euclidean-rotation invariant (OS1), and proved
+  pure-kernel negative controls at both the kernel level (`massiveGaussianKernel_not_O4_invariant`)
+  and the smeared Schwartz-functional level (`massiveGaussianSchwartzTwoPoint_not_O4_invariant`)
+  under the orthogonal coordinate swap `swapTimeSpace01` (`x₀ ↔ x₁`).
 -/
 
 noncomputable section
@@ -338,8 +359,11 @@ theorem integral_spatialPacket_mul (x y : Spacetime4) :
 
 /-! ## 2. Massive Dynamical Schwartz 2-Point Functional -/
 
-/-- Massive Euclidean two-point kernel on `Spacetime4 × Spacetime4`:
-`K_m(x, y) = exp(-m |x₀ - y₀| - (1/2) spatialSqDist x y)`. -/
+/-- Anisotropic massive Euclidean two-point kernel on `Spacetime4 × Spacetime4`:
+`K_m(x, y) = exp(-m |x₀ - y₀| - (1/2) spatialSqDist x y)`.
+Invariant under simultaneous 4D translations, coordinate swap `x ↔ y`, and Euclidean time
+reflection `x₀ ↦ -x₀`, while **not** invariant under full $O(4)$ Euclidean rotations mixing
+time `x₀` and space `(x₁, x₂, x₃)` (see `massiveGaussianKernel_not_O4_invariant`). -/
 def massiveGaussianKernel (m : ℝ) (p : Spacetime4 × Spacetime4) : ℝ :=
   Real.exp (-m * |coord0 p.1 - coord0 p.2| - (1 / 2 : ℝ) * spatialSqDist p.1 p.2)
 
@@ -845,7 +869,10 @@ theorem massiveGaussianForm_cluster {m : ℝ} (hm : 0 < m) (f g : SchwartzSpace4
 /-- **Dynamical Massive Schwartz 2-Point Functional (`m > 0`)**:
 A genuine 4D Euclidean 2-point functional on `SchwartzSpace4` with `S₁ = 0`, exponential Euclidean
 time decay at rate `m > 0`, and spatial Gaussian decay, satisfying every axiom of
-`SchwartzEuclideanTwoPoint` in pure kernel. -/
+`SchwartzEuclideanTwoPoint` in pure kernel. Note that `SchwartzEuclideanTwoPoint` encodes 4D
+translation and time-reflection symmetry rather than full $O(4)$ rotation invariance (`OS1`), and
+this factorized control is explicitly non-$O(4)$-invariant (see
+`massiveGaussianSchwartzTwoPoint_not_O4_invariant`). -/
 def massiveGaussianSchwartzTwoPoint (m : ℝ) (hm : 0 < m) : SchwartzEuclideanTwoPoint where
   S₁ := 0
   S₂ := massiveGaussianForm hm.le
@@ -1054,6 +1081,282 @@ theorem massiveGaussianSchwartzTwoPoint_ne_integralProduct {m : ℝ} (hm : 0 < m
   rw [h, integralProductSchwartzTwoPoint_connected_variance_eq] at hpos
   exact lt_irrefl _ hpos
 
+/-! ## 3B. Explicit Non-$O(4)$ Euclidean Rotation Negative Controls -/
+
+/-- Coordinate permutation swapping Euclidean time `0` and first spatial coordinate `1` on
+`Fin (4 * 1)`. -/
+def swap01Perm : Equiv.Perm (Fin (4 * 1)) :=
+  Equiv.swap (0 : Fin (4 * 1)) (1 : Fin (4 * 1))
+
+/-- Orthogonal Euclidean rotation/reflection `(x₀, x₁, x₂, x₃) ↦ (x₁, x₀, x₂, x₃)` on
+`Spacetime4 = ℝ⁴` packaged as a linear isometry equivalence (`swapTimeSpace01 ∈ O(4)`). -/
+def swapTimeSpace01 : Spacetime4 ≃ₗᵢ[ℝ] Spacetime4 where
+  toFun x := (WithLp.equiv 2 (Fin (4 * 1) → ℝ)).symm
+    (fun i => WithLp.equiv 2 (Fin (4 * 1) → ℝ) x (swap01Perm i))
+  invFun x := (WithLp.equiv 2 (Fin (4 * 1) → ℝ)).symm
+    (fun i => WithLp.equiv 2 (Fin (4 * 1) → ℝ) x (swap01Perm i))
+  left_inv x := by
+    apply (WithLp.equiv 2 (Fin (4 * 1) → ℝ)).injective
+    funext i
+    rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+    simp [swap01Perm]
+  right_inv x := by
+    apply (WithLp.equiv 2 (Fin (4 * 1) → ℝ)).injective
+    funext i
+    rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+    simp [swap01Perm]
+  map_add' x y := by
+    apply (WithLp.equiv 2 (Fin (4 * 1) → ℝ)).injective
+    funext i
+    rw [Equiv.apply_symm_apply]
+    change WithLp.equiv 2 (Fin (4 * 1) → ℝ) x (swap01Perm i) +
+        WithLp.equiv 2 (Fin (4 * 1) → ℝ) y (swap01Perm i) =
+      WithLp.equiv 2 (Fin (4 * 1) → ℝ) _ i + WithLp.equiv 2 (Fin (4 * 1) → ℝ) _ i
+    rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
+  map_smul' c x := by
+    apply (WithLp.equiv 2 (Fin (4 * 1) → ℝ)).injective
+    funext i
+    rw [Equiv.apply_symm_apply]
+    change c * WithLp.equiv 2 (Fin (4 * 1) → ℝ) x (swap01Perm i) =
+      c * WithLp.equiv 2 (Fin (4 * 1) → ℝ) _ i
+    rw [Equiv.apply_symm_apply]
+  norm_map' x := by
+    rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
+    congr 1
+    exact Equiv.sum_comp swap01Perm (fun i : Fin (4 * 1) => ‖x.ofLp i‖ ^ 2)
+
+@[simp] theorem swapTimeSpace01_coord (x : Spacetime4) (i : Fin (4 * 1)) :
+    WithLp.equiv 2 (Fin (4 * 1) → ℝ) (swapTimeSpace01 x) i =
+      WithLp.equiv 2 (Fin (4 * 1) → ℝ) x (swap01Perm i) :=
+  congrFun (Equiv.apply_symm_apply (WithLp.equiv 2 (Fin (4 * 1) → ℝ)) _) i
+
+@[simp] theorem swapTimeSpace01_involutive (x : Spacetime4) :
+    swapTimeSpace01 (swapTimeSpace01 x) = x :=
+  swapTimeSpace01.left_inv x
+
+@[simp] theorem coord0_swapTimeSpace01 (x : Spacetime4) :
+    coord0 (swapTimeSpace01 x) = coord1 x := by
+  change WithLp.equiv 2 (Fin (4 * 1) → ℝ) (swapTimeSpace01 x) 0 =
+    WithLp.equiv 2 (Fin (4 * 1) → ℝ) x 1
+  rw [swapTimeSpace01_coord]
+  rfl
+
+@[simp] theorem coord1_swapTimeSpace01 (x : Spacetime4) :
+    coord1 (swapTimeSpace01 x) = coord0 x := by
+  change WithLp.equiv 2 (Fin (4 * 1) → ℝ) (swapTimeSpace01 x) 1 =
+    WithLp.equiv 2 (Fin (4 * 1) → ℝ) x 0
+  rw [swapTimeSpace01_coord]
+  rfl
+
+@[simp] theorem coord2_swapTimeSpace01 (x : Spacetime4) :
+    coord2 (swapTimeSpace01 x) = coord2 x := by
+  change WithLp.equiv 2 (Fin (4 * 1) → ℝ) (swapTimeSpace01 x) 2 =
+    WithLp.equiv 2 (Fin (4 * 1) → ℝ) x 2
+  rw [swapTimeSpace01_coord]
+  rfl
+
+@[simp] theorem coord3_swapTimeSpace01 (x : Spacetime4) :
+    coord3 (swapTimeSpace01 x) = coord3 x := by
+  change WithLp.equiv 2 (Fin (4 * 1) → ℝ) (swapTimeSpace01 x) 3 =
+    WithLp.equiv 2 (Fin (4 * 1) → ℝ) x 3
+  rw [swapTimeSpace01_coord]
+  rfl
+
+/-- Pullback `(pullbackSwap01 f)(x) = f(swapTimeSpace01 x)` of a 4D Schwartz test function by the
+orthogonal coordinate swap `x₀ ↔ x₁`. -/
+def pullbackSwap01 : SchwartzSpace4 →L[ℝ] SchwartzSpace4 :=
+  PhysProof.OSSchwartz.pullback swapTimeSpace01.toContinuousLinearEquiv
+
+@[simp] theorem pullbackSwap01_apply (f : SchwartzSpace4) (x : Spacetime4) :
+    pullbackSwap01 f x = f (swapTimeSpace01 x) := rfl
+
+/-- **Kernel-Level Non-$O(4)$ Invariance (`massiveGaussianKernel_not_O4_invariant`)**:
+For every mass `m > 0`, rotating the separation `(2m + 2, 0, 0, 0)` into `(0, 2m + 2, 0, 0)` by
+`swapTimeSpace01 ∈ O(4)` replaces linear exponential decay `exp(-m(2m + 2))` with super-exponential
+spatial Gaussian decay `exp(-(1/2)(2m + 2)²)`, strictly changing the kernel value. -/
+theorem massiveGaussianKernel_not_O4_invariant {m : ℝ} (hm : 0 < m) :
+    massiveGaussianKernel m (swapTimeSpace01 (timeDisp (2 * m + 2)), swapTimeSpace01 0) ≠
+      massiveGaussianKernel m (timeDisp (2 * m + 2), 0) := by
+  have hlt : massiveGaussianKernel m (swapTimeSpace01 (timeDisp (2 * m + 2)), swapTimeSpace01 0) <
+      massiveGaussianKernel m (timeDisp (2 * m + 2), 0) := by
+    unfold massiveGaussianKernel spatialSqDist
+    simp only [map_zero, coord0_swapTimeSpace01, coord1_swapTimeSpace01,
+      coord2_swapTimeSpace01, coord3_swapTimeSpace01, coord0_timeDisp, coord1_timeDisp,
+      coord2_timeDisp, coord3_timeDisp, sub_zero]
+    rw [abs_zero, mul_zero, abs_of_pos (by linarith : 0 < 2 * m + 2)]
+    exact Real.exp_strictMono (by nlinarith)
+  exact hlt.ne
+
+/-- Change-of-variables identity for `massiveGaussianPairing` under simultaneous orthogonal swap
+`pullbackSwap01` on both `SchwartzSpace4` arguments. -/
+theorem massiveGaussianPairing_pullbackSwap01 {m : ℝ} (hm : 0 ≤ m) (f g : SchwartzSpace4) :
+    massiveGaussianPairing m (pullbackSwap01 f) (pullbackSwap01 g) =
+      ∫ p : Spacetime4 × Spacetime4,
+        f p.1 * g p.2 * massiveGaussianKernel m (swapTimeSpace01 p.1, swapTimeSpace01 p.2) := by
+  unfold massiveGaussianPairing
+  have hint_swapped : Integrable (fun p : Spacetime4 × Spacetime4 =>
+      f p.1 * g p.2 * massiveGaussianKernel m (swapTimeSpace01 p.1, swapTimeSpace01 p.2)) := by
+    have hcont : Continuous (fun p : Spacetime4 × Spacetime4 =>
+        massiveGaussianKernel m (swapTimeSpace01 p.1, swapTimeSpace01 p.2)) :=
+      (massiveGaussianKernel_continuous m).comp
+        ((swapTimeSpace01.continuous.comp continuous_fst).prodMk
+          (swapTimeSpace01.continuous.comp continuous_snd))
+    exact (f.integrable.mul_prod g.integrable).mul_bdd (c := 1) hcont.aestronglyMeasurable
+      (Filter.Eventually.of_forall fun p => norm_massiveGaussianKernel_le hm _)
+  rw [show (volume : Measure (Spacetime4 × Spacetime4)) =
+      (volume : Measure Spacetime4).prod (volume : Measure Spacetime4) from rfl,
+    integral_prod _
+      (integrable_massiveGaussianKernel_mul hm (pullbackSwap01 f) (pullbackSwap01 g)),
+    integral_prod _ hint_swapped]
+  simp only [pullbackSwap01_apply]
+  have Dinner : ∀ x : Spacetime4,
+      (∫ y : Spacetime4, f (swapTimeSpace01 x) * g (swapTimeSpace01 y) *
+        massiveGaussianKernel m (x, y)) =
+      ∫ y : Spacetime4, f (swapTimeSpace01 x) * g y *
+        massiveGaussianKernel m (x, swapTimeSpace01 y) := by
+    intro x
+    have hcomp := MeasureTheory.integral_comp swapTimeSpace01
+      (fun y : Spacetime4 => f (swapTimeSpace01 x) * g y *
+        massiveGaussianKernel m (x, swapTimeSpace01 y))
+    simpa only [Function.comp_def, swapTimeSpace01_involutive] using hcomp
+  simp_rw [Dinner]
+  have Douter := MeasureTheory.integral_comp swapTimeSpace01
+    (fun x : Spacetime4 => ∫ y : Spacetime4, f x * g y *
+      massiveGaussianKernel m (swapTimeSpace01 x, swapTimeSpace01 y))
+  simpa only [Function.comp_def, swapTimeSpace01_involutive] using Douter
+
+/-- **Strict Smeared $O(4)$ Symmetry Breaking
+(`massiveGaussianSchwartzTwoPoint_pullbackSwap01_lt`)**:
+For every `m > 0`, evaluating `massiveGaussianSchwartzTwoPoint m hm` on
+`f = timeReflect positiveTimeWitness` and `g = timeShift (2 * m + 16) positiveTimeWitness` yields a
+strictly smaller value after simultaneous $O(4)$ coordinate swap `pullbackSwap01`. -/
+theorem massiveGaussianSchwartzTwoPoint_pullbackSwap01_lt {m : ℝ} (hm : 0 < m) :
+    (massiveGaussianSchwartzTwoPoint m hm).S₂
+      (pullbackSwap01 (timeReflect positiveTimeWitness))
+      (pullbackSwap01 (timeShift (2 * m + 16) positiveTimeWitness)) <
+    (massiveGaussianSchwartzTwoPoint m hm).S₂
+      (timeReflect positiveTimeWitness)
+      (timeShift (2 * m + 16) positiveTimeWitness) := by
+  set L : ℝ := 2 * m + 16
+  set f : SchwartzSpace4 := timeReflect positiveTimeWitness
+  set g : SchwartzSpace4 := timeShift L positiveTimeWitness
+  have hL : 0 ≤ L := by dsimp [L]; linarith
+  have hS₂_pos : 0 < (massiveGaussianSchwartzTwoPoint m hm).S₂ f g := by
+    change 0 < (massiveGaussianSchwartzTwoPoint m hm).S₂
+      (timeReflect positiveTimeWitness) (timeShift L positiveTimeWitness)
+    rw [massiveGaussian_semigroup_law hm positiveTimeWitness_supported
+      positiveTimeWitness_supported hL]
+    exact mul_pos (Real.exp_pos _) (massiveGaussian_positiveTimeWitness_pos hm)
+  have hint_swapped : Integrable (fun p : Spacetime4 × Spacetime4 =>
+      f p.1 * g p.2 * massiveGaussianKernel m (swapTimeSpace01 p.1, swapTimeSpace01 p.2)) := by
+    have hcont : Continuous (fun p : Spacetime4 × Spacetime4 =>
+        massiveGaussianKernel m (swapTimeSpace01 p.1, swapTimeSpace01 p.2)) :=
+      (massiveGaussianKernel_continuous m).comp
+        ((swapTimeSpace01.continuous.comp continuous_fst).prodMk
+          (swapTimeSpace01.continuous.comp continuous_snd))
+    exact (f.integrable.mul_prod g.integrable).mul_bdd (c := 1) hcont.aestronglyMeasurable
+      (Filter.Eventually.of_forall fun p => norm_massiveGaussianKernel_le hm.le _)
+  have hpt : ∀ p : Spacetime4 × Spacetime4,
+      f p.1 * g p.2 * massiveGaussianKernel m (swapTimeSpace01 p.1, swapTimeSpace01 p.2) ≤
+        Real.exp (-1) * (f p.1 * g p.2 * massiveGaussianKernel m p) := by
+    intro p
+    by_cases h1 : 2 ≤ ‖PhysProof.OSSchwartz.timeReflectConfig 1 p.1 - timeDisp 2‖
+    · have hf0 : f p.1 = 0 := by
+        dsimp [f, positiveTimeWitness, timeDisp] at h1 ⊢
+        rw [PhysProof.OSSchwartz.shiftedBump, PhysProof.OSSchwartz.blockTranslate_apply]
+        exact PhysProof.OSSchwartz.unitBump_eq_zero_of_two_le_norm _ h1
+      simp [hf0]
+    by_cases h2 : 2 ≤ ‖(p.2 - timeDisp L) - timeDisp 2‖
+    · have hg0 : g p.2 = 0 := by
+        dsimp [g, positiveTimeWitness, timeDisp] at h2 ⊢
+        rw [PhysProof.OSSchwartz.shiftedBump, PhysProof.OSSchwartz.blockTranslate_apply]
+        exact PhysProof.OSSchwartz.unitBump_eq_zero_of_two_le_norm _ h2
+      simp [hg0]
+    push Not at h1 h2
+    have hf_nonneg : 0 ≤ f p.1 := by
+      dsimp [f, positiveTimeWitness]
+      rw [PhysProof.OSSchwartz.shiftedBump, PhysProof.OSSchwartz.blockTranslate_apply]
+      exact (default : ContDiffBump (0 : Spacetime4)).nonneg_normed _
+    have hg_nonneg : 0 ≤ g p.2 := by
+      dsimp [g, positiveTimeWitness]
+      rw [PhysProof.OSSchwartz.shiftedBump, PhysProof.OSSchwartz.blockTranslate_apply]
+      exact (default : ContDiffBump (0 : Spacetime4)).nonneg_normed _
+    have hc1 := norm_sq_eq_coords (PhysProof.OSSchwartz.timeReflectConfig 1 p.1 - timeDisp 2)
+    simp only [map_sub, coord0_timeReflect, coord1_timeReflect, coord2_timeReflect,
+      coord3_timeReflect, coord0_timeDisp, coord1_timeDisp, coord2_timeDisp, coord3_timeDisp,
+      sub_zero] at hc1
+    have hnorm1_sq :
+        ‖PhysProof.OSSchwartz.timeReflectConfig 1 p.1 - timeDisp 2‖ ^ 2 < 4 := by
+      nlinarith [norm_nonneg (PhysProof.OSSchwartz.timeReflectConfig 1 p.1 - timeDisp 2)]
+    have hx0_sq : (-coord0 p.1 - 2) ^ 2 < 4 := by
+      nlinarith [sq_nonneg (coord1 p.1), sq_nonneg (coord2 p.1), sq_nonneg (coord3 p.1)]
+    have hx1_sq : (coord1 p.1) ^ 2 < 4 := by
+      nlinarith [sq_nonneg (-coord0 p.1 - 2), sq_nonneg (coord2 p.1), sq_nonneg (coord3 p.1)]
+    have hx0_lo : -4 ≤ coord0 p.1 := by nlinarith
+    have hx0_hi : coord0 p.1 ≤ 0 := by nlinarith
+    have hx1_lo : -2 ≤ coord1 p.1 := by nlinarith
+    have hx1_hi : coord1 p.1 ≤ 2 := by nlinarith
+    have hc2 := norm_sq_eq_coords ((p.2 - timeDisp L) - timeDisp 2)
+    simp only [map_sub, coord0_timeDisp, coord1_timeDisp, coord2_timeDisp, coord3_timeDisp,
+      sub_zero] at hc2
+    have hnorm2_sq : ‖(p.2 - timeDisp L) - timeDisp 2‖ ^ 2 < 4 := by
+      nlinarith [norm_nonneg ((p.2 - timeDisp L) - timeDisp 2)]
+    have hy0_sq : (coord0 p.2 - L - 2) ^ 2 < 4 := by
+      nlinarith [sq_nonneg (coord1 p.2), sq_nonneg (coord2 p.2), sq_nonneg (coord3 p.2)]
+    have hy1_sq : (coord1 p.2) ^ 2 < 4 := by
+      nlinarith [sq_nonneg (coord0 p.2 - L - 2), sq_nonneg (coord2 p.2), sq_nonneg (coord3 p.2)]
+    have hy0_lo : L ≤ coord0 p.2 := by nlinarith
+    have hy0_hi : coord0 p.2 ≤ L + 4 := by nlinarith
+    have hy1_lo : -2 ≤ coord1 p.2 := by nlinarith
+    have hy1_hi : coord1 p.2 ≤ 2 := by nlinarith
+    have hK_le : massiveGaussianKernel m (swapTimeSpace01 p.1, swapTimeSpace01 p.2) ≤
+        Real.exp (-1) * massiveGaussianKernel m p := by
+      unfold massiveGaussianKernel spatialSqDist
+      simp only [coord0_swapTimeSpace01, coord1_swapTimeSpace01, coord2_swapTimeSpace01,
+        coord3_swapTimeSpace01, ← Real.exp_add]
+      apply Real.exp_le_exp.mpr
+      have habs0 : |coord0 p.1 - coord0 p.2| = coord0 p.2 - coord0 p.1 := by
+        rw [abs_of_neg (by dsimp [L] at hy0_lo; linarith)]
+        ring
+      have habs1_nonneg : 0 ≤ |coord1 p.1 - coord1 p.2| := abs_nonneg _
+      have hdiff1_sq : (coord1 p.1 - coord1 p.2) ^ 2 ≤ 16 := by nlinarith
+      have hdiff0_sq : (2 * m + 16) ^ 2 ≤ (coord0 p.1 - coord0 p.2) ^ 2 := by
+        have hgap : 2 * m + 16 ≤ coord0 p.2 - coord0 p.1 := by dsimp [L] at hy0_lo; linarith
+        nlinarith
+      rw [habs0]
+      dsimp [L] at hy0_hi
+      nlinarith
+    calc f p.1 * g p.2 * massiveGaussianKernel m (swapTimeSpace01 p.1, swapTimeSpace01 p.2)
+        ≤ f p.1 * g p.2 * (Real.exp (-1) * massiveGaussianKernel m p) :=
+          mul_le_mul_of_nonneg_left hK_le (mul_nonneg hf_nonneg hg_nonneg)
+      _ = Real.exp (-1) * (f p.1 * g p.2 * massiveGaussianKernel m p) := by ring
+  have hint_le : (massiveGaussianSchwartzTwoPoint m hm).S₂ (pullbackSwap01 f) (pullbackSwap01 g) ≤
+      Real.exp (-1) * (massiveGaussianSchwartzTwoPoint m hm).S₂ f g := by
+    simp only [massiveGaussianSchwartzTwoPoint_S₂_apply]
+    rw [massiveGaussianPairing_pullbackSwap01 hm.le f g]
+    unfold massiveGaussianPairing
+    rw [← integral_const_mul]
+    exact integral_mono hint_swapped
+      ((integrable_massiveGaussianKernel_mul hm.le f g).const_mul (Real.exp (-1))) hpt
+  have hexp_lt : Real.exp (-1) < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
+  calc (massiveGaussianSchwartzTwoPoint m hm).S₂ (pullbackSwap01 f) (pullbackSwap01 g)
+      ≤ Real.exp (-1) * (massiveGaussianSchwartzTwoPoint m hm).S₂ f g := hint_le
+    _ < 1 * (massiveGaussianSchwartzTwoPoint m hm).S₂ f g :=
+        mul_lt_mul_of_pos_right hexp_lt hS₂_pos
+    _ = (massiveGaussianSchwartzTwoPoint m hm).S₂ f g := one_mul _
+
+/-- **Smeared Schwartz-Functional Non-$O(4)$ Invariance
+(`massiveGaussianSchwartzTwoPoint_not_O4_invariant`)**:
+For every mass `m > 0`, there exist Schwartz test functions `f, g : SchwartzSpace4` such that
+`massiveGaussianSchwartzTwoPoint m hm` is not invariant under the $O(4)$ coordinate swap
+`pullbackSwap01` (`x₀ ↔ x₁`). -/
+theorem massiveGaussianSchwartzTwoPoint_not_O4_invariant {m : ℝ} (hm : 0 < m) :
+    ∃ f g : SchwartzSpace4,
+      (massiveGaussianSchwartzTwoPoint m hm).S₂ (pullbackSwap01 f) (pullbackSwap01 g) ≠
+        (massiveGaussianSchwartzTwoPoint m hm).S₂ f g :=
+  ⟨timeReflect positiveTimeWitness, timeShift (2 * m + 16) positiveTimeWitness,
+    (massiveGaussianSchwartzTwoPoint_pullbackSwap01_lt hm).ne⟩
+
 /-! ## 4. Repaired Schwartz OS Reconstruction Specification and Pure-Kernel Guards -/
 
 /-- **Non-Vacuous Schwartz OS Mass-Gap Hypotheses (`SchwartzOSMassGapHypotheses`)**:
@@ -1221,6 +1524,11 @@ theorem not_schwartzTwoPointTie_integralProduct
 #check @not_schwartzOSMassGapHypotheses_integralProduct
 #check @not_schwartzTwoPointTie_zero
 #check @not_schwartzTwoPointTie_integralProduct
+#check @swapTimeSpace01
+#check @pullbackSwap01
+#check @massiveGaussianKernel_not_O4_invariant
+#check @massiveGaussianSchwartzTwoPoint_pullbackSwap01_lt
+#check @massiveGaussianSchwartzTwoPoint_not_O4_invariant
 
 example : SchwartzOSMassGapHypotheses (massiveGaussianSchwartzTwoPoint 1 one_pos) 1 :=
   massiveGaussian_satisfies_massGapHypotheses one_pos
@@ -1233,6 +1541,19 @@ example : ¬ SchwartzOSMassGapHypotheses zeroSchwartzTwoPoint 1 :=
 
 example : ¬ SchwartzOSMassGapHypotheses integralProductSchwartzTwoPoint 1 :=
   not_schwartzOSMassGapHypotheses_integralProduct 1
+
+example :
+    massiveGaussianKernel 1 (swapTimeSpace01 (timeDisp 4), swapTimeSpace01 0) ≠
+      massiveGaussianKernel 1 (timeDisp 4, 0) := by
+  have h := massiveGaussianKernel_not_O4_invariant one_pos
+  norm_num at h
+  exact h
+
+example :
+    ∃ f g : SchwartzSpace4,
+      (massiveGaussianSchwartzTwoPoint 1 one_pos).S₂ (pullbackSwap01 f) (pullbackSwap01 g) ≠
+        (massiveGaussianSchwartzTwoPoint 1 one_pos).S₂ f g :=
+  massiveGaussianSchwartzTwoPoint_not_O4_invariant one_pos
 
 example :
     (massiveGaussianSchwartzTwoPoint 1 one_pos).S₂
@@ -1260,6 +1581,12 @@ assert_no_sorry not_schwartzOSMassGapHypotheses_zero
 assert_no_sorry not_schwartzOSMassGapHypotheses_integralProduct
 assert_no_sorry not_schwartzTwoPointTie_zero
 assert_no_sorry not_schwartzTwoPointTie_integralProduct
+assert_no_sorry swapTimeSpace01
+assert_no_sorry pullbackSwap01
+assert_no_sorry massiveGaussianKernel_not_O4_invariant
+assert_no_sorry massiveGaussianPairing_pullbackSwap01
+assert_no_sorry massiveGaussianSchwartzTwoPoint_pullbackSwap01_lt
+assert_no_sorry massiveGaussianSchwartzTwoPoint_not_O4_invariant
 
 assert_pure_kernel coord0
 assert_pure_kernel coord1
@@ -1300,5 +1627,11 @@ assert_pure_kernel not_schwartzOSMassGapHypotheses_zero
 assert_pure_kernel not_schwartzOSMassGapHypotheses_integralProduct
 assert_pure_kernel not_schwartzTwoPointTie_zero
 assert_pure_kernel not_schwartzTwoPointTie_integralProduct
+assert_pure_kernel swapTimeSpace01
+assert_pure_kernel pullbackSwap01
+assert_pure_kernel massiveGaussianKernel_not_O4_invariant
+assert_pure_kernel massiveGaussianPairing_pullbackSwap01
+assert_pure_kernel massiveGaussianSchwartzTwoPoint_pullbackSwap01_lt
+assert_pure_kernel massiveGaussianSchwartzTwoPoint_not_O4_invariant
 
 end PhysProof.Physics.QFT.Axioms
