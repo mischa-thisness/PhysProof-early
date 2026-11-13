@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T07:06:56.218027+00:00",
+  "generated": "2026-11-13T01:51:52.689710+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -49,7 +49,7 @@
     {
       "name": "LieAlgValued1FormIsSmooth.placeholder",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 182,
+      "line": 187,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
@@ -58,7 +58,7 @@
     {
       "name": "LieAlgValued2FormIsSmooth.placeholder",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 270,
+      "line": 274,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
@@ -85,20 +85,20 @@
     {
       "name": "borchers_wightman_hk_gap_transfer",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1247,
+      "line": 1273,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
-      "degenerate_statement": false
+      "degenerate_statement": true
     },
     {
       "name": "borchers_wightman_hk_net",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1174,
+      "line": 1193,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
-      "degenerate_statement": false
+      "degenerate_statement": true
     },
     {
       "name": "clebschGordan_equivariant_iso_inhabited_axiom",
@@ -112,7 +112,7 @@
     {
       "name": "constructive_yang_mills_existence_axiom",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 492,
+      "line": 497,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
@@ -841,7 +841,7 @@
     {
       "name": "strong_qd_implies_approx_sbs",
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
-      "line": 505,
+      "line": 504,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)",
@@ -1505,6 +1505,17 @@
     },
     {
       "node_id": "second_order_transport",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "[open sorry in connection]",
+        "KillingFormNegativeDefinite.placeholder",
+        "compact_simple_classification"
+      ]
+    },
+    {
+      "node_id": "smooth_horizontal_lift",
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
@@ -2403,6 +2414,12 @@
     },
     {
       "node_id": "antiunitary_functional_calculus",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "assert_native_axiom_count",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3668,6 +3685,18 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "headline_scope_command",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "headline_scope_ledger",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "heisenberg_metrology_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3939,6 +3968,12 @@
     },
     {
       "node_id": "linter",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "live_axiom_inventory",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4371,6 +4406,12 @@
     },
     {
       "node_id": "phys_constants",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "phys_tag_attribute",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -5030,6 +5071,24 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "stacks_core_cover",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "stacks_core_spectral_sequence",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "stacks_label_fidelity_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "starvation_bound",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -5401,10 +5460,10 @@
     "avg_trust_level": 1.64,
     "avg_node_trust_level": 1.64,
     "avg_axiom_level": 3.46,
-    "nodes_total": 631,
-    "nodes_at_level_0_1": 515,
-    "nodes_at_level_3_plus": 93,
-    "degenerate_statement_count": 9,
+    "nodes_total": 640,
+    "nodes_at_level_0_1": 523,
+    "nodes_at_level_3_plus": 94,
+    "degenerate_statement_count": 11,
     "degenerate_statement_unmatched": []
   }
 }
