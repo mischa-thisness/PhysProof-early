@@ -15,7 +15,11 @@
 # independently of this file after every publish.
 set -euo pipefail
 
-if [ "$#" -lt 1 ] || [ -z "$1" ]; then
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+    echo "Usage: refresh-dashboard-metrics.sh OUTPUT_UNIVERSE_JSON [--if-needed] [--force|--force-refresh]"
+    (return 0 2>/dev/null) && return 0 || exit 0
+fi
+if [ "$#" -lt 1 ] || [ -z "$1" ] || [[ "$1" == -* ]]; then
     echo "Usage: refresh-dashboard-metrics.sh OUTPUT_UNIVERSE_JSON [--if-needed] [--force|--force-refresh]" >&2
     exit 2
 fi
@@ -64,11 +68,46 @@ WATCHED = [
     "PhysProof.lean",
     "scripts",
     "data",
+    "docs",
     "JOURNAL",
     "heartbeats.md",
     "ROADMAP.md",
     ".session-number",
     "tests/honesty-fraud-corpus",
+    "lakefile.toml",
+    "lakefile.lean",
+    "lean-toolchain",
+    "lake-manifest.json",
+]
+
+# Root registries, honesty/census stores, and build stamps (including gitignored
+# files omitted by `git status` / `git ls-files`). Hashed directly from disk.
+EXPLICIT_FILES = [
+    ".refuted-axioms.json",
+    ".conditional-form-allowlist.json",
+    ".axiom-closure-census.json",
+    ".axiom-closure-pure.json",
+    ".degenerate-statements.json",
+    ".inhabitation-only.json",
+    ".refused-escapes.json",
+    ".compiler-trust-registry.json",
+    ".nolint-registry",
+    ".signature-registry",
+    ".sorry-db",
+    ".kernel-sorry-db",
+    ".contagion-db",
+    ".proposals.json",
+    ".roads.json",
+    ".emission-compliance.json",
+    ".retrospective.json",
+    ".lake-build-stamp",
+    ".build-clean-stamp",
+    ".last-build-output.exit",
+    ".envcheck-result",
+    ".publication-receipt.json",
+    ".state/publication-receipt.json",
+    ".state/build-receipts/index.json",
+    ".lake/envcheck-coverage.json",
 ]
 
 REQUIRED_STORES = [
@@ -84,15 +123,34 @@ REQUIRED_STORES = [
 
 
 def is_ignored_telemetry(rel: str) -> bool:
-    return rel == "JOURNAL/activity.log" or rel.startswith("JOURNAL/activity.log.")
+    if rel == "JOURNAL/activity.log" or rel.startswith("JOURNAL/activity.log."):
+        return True
+    if "/__pycache__/" in f"/{rel}" or rel.endswith((".pyc", ".pyo")):
+        return True
+    return False
 
 
 def git_bytes(*args: str) -> tuple[int, bytes]:
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env["GIT_OPTIONAL_LOCKS"] = "0"
     try:
-        r = subprocess.run(["git", *args], capture_output=True, timeout=30)
+        r = subprocess.run(["git", *args], env=env, capture_output=True, timeout=30)
         return r.returncode, r.stdout
     except Exception:
         return 1, b""
+
+
+def hash_disk_path(p: Path) -> str | None:
+    try:
+        if p.is_symlink():
+            raw = os.readlink(p).encode("utf-8", errors="surrogateescape")
+            return "symlink:" + hashlib.sha256(raw).hexdigest()
+        if not p.is_file():
+            return None
+        with p.open("rb") as fh:
+            return "sha256:" + hashlib.file_digest(fh, "sha256").hexdigest()
+    except (OSError, ValueError):
+        return None
 
 
 rc, gd_raw = git_bytes("rev-parse", "--git-dir")
@@ -114,8 +172,7 @@ def compute_digests() -> tuple[str, str, str, bool]:
 
     tokens = st_raw.split(b"\0")
     status_records: list[tuple[str, str]] = []
-    dirty_paths: set[str] = set()
-    deleted_paths: set[str] = set()
+    candidate_paths: set[str] = set()
     idx = 0
     while idx < len(tokens):
         tok = tokens[idx]
@@ -128,59 +185,89 @@ def compute_digests() -> tuple[str, str, str, bool]:
             orig = tokens[idx].decode("utf-8", errors="surrogateescape")
             idx += 1
             if not is_ignored_telemetry(orig):
-                deleted_paths.add(orig)
                 status_records.append((xy + ":from", orig))
         if is_ignored_telemetry(rel):
             continue
         status_records.append((xy, rel))
-        if "D" in xy and not Path(rel).exists():
-            deleted_paths.add(rel)
-        else:
-            dirty_paths.add(rel)
+        candidate_paths.add(rel)
+
+    # Discover all tracked and untracked non-ignored paths under WATCHED, then
+    # hash actual working-tree bytes directly from disk (never trusting cached
+    # `git ls-files -s` index OIDs over working-tree disk bytes).
+    rc_ls, ls_raw = git_bytes(
+        "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *WATCHED
+    )
+    if rc_ls != 0:
+        raise RuntimeError("git ls-files failed")
+    for entry in ls_raw.split(b"\0"):
+        if not entry:
+            continue
+        rel = entry.decode("utf-8", errors="surrogateescape")
+        if not is_ignored_telemetry(rel):
+            candidate_paths.add(rel)
+
+    effective: dict[str, str] = {}
+    for rel in sorted(candidate_paths):
+        digest_val = hash_disk_path(Path(rel))
+        if digest_val is not None:
+            effective[rel] = digest_val
+
+    # Hash explicit root/gitignored registries, stores, and stamps (recording
+    # MISSING so creating or deleting any of them invalidates the receipt).
+    for rel in EXPLICIT_FILES:
+        digest_val = hash_disk_path(Path(rel))
+        effective[f"explicit:{rel}"] = digest_val if digest_val is not None else "MISSING"
+
+    # Hash META/*/publication-receipt.json and .state/build-receipts/**/* if present.
+    meta_dir = Path("META")
+    if meta_dir.is_dir():
+        for p in sorted(meta_dir.glob("*/publication-receipt.json")):
+            dv = hash_disk_path(p)
+            if dv is not None:
+                effective[f"pub:{p.as_posix()}"] = dv
+    br_dir = Path(".state/build-receipts")
+    if br_dir.is_dir():
+        for p in sorted(br_dir.rglob("*")):
+            if p.is_file() or p.is_symlink():
+                dv = hash_disk_path(p)
+                if dv is not None:
+                    effective[f"build_receipt:{p.as_posix()}"] = dv
+
+    # Hash Lean build state (.olean, .ilean, .trace under .lake/build/lib/lean/PhysProof*).
+    lean_lib = Path(".lake/build/lib/lean")
+    if lean_lib.is_dir():
+        lean_artifacts: list[Path] = []
+        for ext in ("olean", "ilean", "trace"):
+            root_art = lean_lib / f"PhysProof.{ext}"
+            if root_art.exists() or root_art.is_symlink():
+                lean_artifacts.append(root_art)
+            pkg_dir = lean_lib / "PhysProof"
+            if pkg_dir.is_dir():
+                lean_artifacts.extend(pkg_dir.rglob(f"*.{ext}"))
+        for p in sorted(lean_artifacts, key=lambda x: x.as_posix()):
+            dv = hash_disk_path(p)
+            if dv is not None:
+                effective[f"lean_build:{p.as_posix()}"] = dv
+
+    content_hasher = hashlib.sha256()
+    for key in sorted(effective):
+        content_hasher.update(f"{key}:{effective[key]}\0".encode("utf-8", errors="surrogateescape"))
+    content_hex = content_hasher.hexdigest()
 
     state_hasher = hashlib.sha256()
     state_hasher.update(f"head:{head}\n".encode("utf-8"))
     for xy, rel in sorted(status_records):
         state_hasher.update(f"status:{xy}:{rel}\0".encode("utf-8", errors="surrogateescape"))
+    state_hasher.update(f"content:{content_hex}\n".encode("utf-8"))
 
-    dirty_blobs: dict[str, str] = {}
-    for rel in sorted(dirty_paths):
-        p = Path(rel)
-        if p.is_file() or p.is_symlink():
-            raw = os.readlink(p).encode("utf-8", errors="surrogateescape") if p.is_symlink() else p.read_bytes()
-            file_sha256 = hashlib.sha256(raw).hexdigest()
-            git_blob = hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
-            state_hasher.update(f"file:{rel}:{file_sha256}\0".encode("utf-8", errors="surrogateescape"))
-            dirty_blobs[rel] = git_blob
-        else:
-            state_hasher.update(f"missing:{rel}\0".encode("utf-8", errors="surrogateescape"))
-            deleted_paths.add(rel)
-
-    # Effective content digest across tracked + dirty/untracked files (no mtime_ns).
-    rc_ls, ls_raw = git_bytes("ls-files", "-s", "-z", "--", *WATCHED)
-    effective: dict[str, str] = {}
-    if rc_ls == 0:
-        for entry in ls_raw.split(b"\0"):
-            if not entry or b"\t" not in entry:
-                continue
-            meta_b, rel_b = entry.split(b"\t", 1)
-            rel = rel_b.decode("utf-8", errors="surrogateescape")
-            if is_ignored_telemetry(rel):
-                continue
-            parts = meta_b.decode("ascii", errors="replace").split()
-            if len(parts) >= 2:
-                effective[rel] = parts[1]
-    for rel in deleted_paths:
-        effective.pop(rel, None)
-    for rel, blob_oid in dirty_blobs.items():
-        effective[rel] = blob_oid
-
-    content_hasher = hashlib.sha256()
-    for rel in sorted(effective):
-        content_hasher.update(f"{rel}:{effective[rel]}\0".encode("utf-8", errors="surrogateescape"))
-
-    is_dirty = bool(status_records)
-    return head, state_hasher.hexdigest(), content_hasher.hexdigest(), is_dirty
+    # Also check git status on tracked root files outside WATCHED (e.g. .refuted-axioms.json)
+    rc_sr, sr_raw = git_bytes(
+        "status", "--porcelain", "-z", "-uno", "--",
+        *[f for f in EXPLICIT_FILES if not f.startswith(".lake/") and not f.startswith(".state/")]
+    )
+    extra_dirty = bool(sr_raw.strip(b"\0")) if rc_sr == 0 else False
+    is_dirty = bool(status_records) or extra_dirty
+    return head, state_hasher.hexdigest(), content_hex, is_dirty
 
 
 def atomic_write_json(target: Path, payload: dict) -> None:

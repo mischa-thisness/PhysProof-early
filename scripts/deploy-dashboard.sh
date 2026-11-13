@@ -1012,69 +1012,199 @@ else
     echo "  \u26A0 Layer 1 warnings — likely edge propagation delay (retry: curl -sf https://${DOMAIN}/)"
 fi
 
-# Layer 2: Extract and validate client-side JS from live page
+# Layer 2: Extract and validate client-side JS from live page (all inline JS
+# blocks AND every external /assets/*.js bundle referenced in the HTML).
 LAYER2_OK=true
 JS_TMP=$(mktemp /tmp/deploy-js-check-XXXXXX)
+JS_TMP_DIR=$(mktemp -d /tmp/deploy-js-check-dir-XXXXXX)
 # Capture the exit status with `|| RC=$?`: under set -e a bare invocation
 # aborts the whole script when the extractor sys.exit(1)s (e.g. PROD_HTML
 # empty after a transient edge failure), making the graceful LAYER2_OK=false
 # branch below dead code — and a plain `$?` check after it never runs.
 JS_EXTRACT_RC=0
-EXT_JS_PATH=""
-python3 -c "
-import re, sys
-with open('/dev/stdin') as f:
-    html = f.read()
-scripts = re.findall(r'<script>(.*?)</script>', html, re.DOTALL)
-main = max(scripts, key=len) if scripts else ''
-if len(main) >= 1000:
-    sys.stdout.write(main)
-    sys.exit(0)
-ext = re.findall(r'<script[^>]+src=\"(/assets/app\.[0-9a-f]+\.js)\"', html)
-if ext:
-    print('EXTERNAL:' + ext[0], file=sys.stderr)
-    sys.exit(2)
-print('ERROR: No substantial inline or hashed /assets/app.*.js script found', file=sys.stderr)
-sys.exit(1)
-" <<< "$PROD_HTML" > "$JS_TMP" 2>"${JS_TMP}.err" || JS_EXTRACT_RC=$?
-if [ "$JS_EXTRACT_RC" -eq 2 ]; then
-    EXT_JS_PATH=$(sed -n 's/^EXTERNAL://p' "${JS_TMP}.err" | head -1)
-    if [ -n "$EXT_JS_PATH" ] && curl -sf --max-time 15 "https://${DOMAIN}${EXT_JS_PATH}" > "$JS_TMP" 2>/dev/null && [ -s "$JS_TMP" ]; then
-        JS_EXTRACT_RC=0
-    fi
-fi
-rm -f "${JS_TMP}.err"
+printf '%s' "$PROD_HTML" > "${JS_TMP_DIR}/page.html"
+python3 - "$JS_TMP_DIR" <<'LAYER2_EXTRACT_PY' > "$JS_TMP" 2>"${JS_TMP_DIR}/extract.err" || JS_EXTRACT_RC=$?
+import json
+import os
+import re
+import sys
+
+out_dir = sys.argv[1]
+with open(os.path.join(out_dir, "page.html"), "r", encoding="utf-8", errors="replace") as pf:
+    html = pf.read()
+
+SCRIPT_TAG_RE = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.DOTALL | re.IGNORECASE)
+SRC_ATTR_RE = re.compile(r"""\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))""", re.IGNORECASE)
+TYPE_ATTR_RE = re.compile(r"""\btype\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))""", re.IGNORECASE)
+JS_TYPES = {
+    "",
+    "module",
+    "text/javascript",
+    "application/javascript",
+    "ecmascript",
+    "text/ecmascript",
+    "application/ecmascript",
+}
+
+inline_scripts = []
+external_assets = []
+seen_ext = set()
+
+for m in SCRIPT_TAG_RE.finditer(html):
+    attrs, body = m.group(1), m.group(2)
+    tm = TYPE_ATTR_RE.search(attrs)
+    stype = ((tm.group(1) or tm.group(2) or tm.group(3)) if tm else "").strip().lower()
+    is_module = stype == "module"
+    sm = SRC_ATTR_RE.search(attrs)
+    if sm:
+        src_val = (sm.group(1) or sm.group(2) or sm.group(3) or "").strip()
+        clean_path = src_val.split("?", 1)[0].split("#", 1)[0]
+        if src_val.startswith("/assets/") and clean_path.endswith(".js") and src_val not in seen_ext:
+            seen_ext.add(src_val)
+            external_assets.append({"src": src_val, "clean_path": clean_path, "is_module": is_module})
+        continue
+    if stype not in JS_TYPES:
+        continue
+    if not body.strip():
+        continue
+    idx = len(inline_scripts)
+    ext_suffix = "mjs" if is_module else "js"
+    fname = f"inline-{idx}.{ext_suffix}"
+    fpath = os.path.join(out_dir, fname)
+    raw = body.encode("utf-8")
+    with open(fpath, "wb") as fh:
+        fh.write(raw)
+    inline_scripts.append({
+        "label": f"inline[{idx}]",
+        "path": fpath,
+        "bytes": len(raw),
+        "is_module": is_module,
+    })
+
+max_inline = max((s["bytes"] for s in inline_scripts), default=0)
+if not external_assets and max_inline < 1000:
+    print("ERROR: No substantial inline or /assets/*.js script found", file=sys.stderr)
+    sys.exit(1)
+
+manifest = {
+    "inline": inline_scripts,
+    "external": external_assets,
+    "max_inline_bytes": max_inline,
+}
+with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as fh:
+    json.dump(manifest, fh)
+for idx, item in enumerate(external_assets):
+    ext_suffix = "mjs" if item["is_module"] else "js"
+    print(f"{idx}\t{ext_suffix}\t{item['src']}")
+sys.exit(0)
+LAYER2_EXTRACT_PY
 
 # An extraction failure means the syntax check did not run. It does not gate
 # (an empty page after an edge flake is Layer 1's and Layer 3's to judge), but
 # the verdict names it instead of implying the client JS was checked.
 LAYER2_CHECKED=true
-if [ "$JS_EXTRACT_RC" -ne 0 ] || [ ! -s "$JS_TMP" ]; then
+if [ "$JS_EXTRACT_RC" -ne 0 ]; then
     echo "  ⚠ Layer 2 (JS syntax): Could not extract client JS"
     LAYER2_OK=false
     LAYER2_CHECKED=false
 else
-    JS_CHECK=$(node -e "
-const vm = require('vm');
-const fs = require('fs');
-try {
-  new vm.Script(fs.readFileSync('$JS_TMP', 'utf8'));
-  console.log('PASS');
-} catch(e) {
-  var m = e.stack.match(/:(\d+)/);
-  console.log('FAIL:' + (m ? m[1] : '?') + ':' + e.message);
-}
-" 2>&1)
+    LAYER2_FETCH_ERR=""
+    if [ -s "$JS_TMP" ]; then
+        while IFS=$'\t' read -r EXT_IDX EXT_SUFFIX EXT_SRC; do
+            [ -n "$EXT_SRC" ] || continue
+            EXT_FILE="${JS_TMP_DIR}/ext-${EXT_IDX}.${EXT_SUFFIX}"
+            if ! curl -sf --max-time 15 "https://${DOMAIN:-physproof.thisness.us}${EXT_SRC}" > "$EXT_FILE" 2>/dev/null || [ ! -s "$EXT_FILE" ]; then
+                LAYER2_FETCH_ERR="Failed to fetch external bundle ${EXT_SRC}"
+                break
+            fi
+        done < "$JS_TMP"
+    fi
 
-    if [ "$JS_CHECK" = "PASS" ]; then
-        JS_SIZE=$(wc -c < "$JS_TMP")
-        echo "  ✅ Layer 2 (JS syntax): ${JS_SIZE} bytes, no errors"
-    else
-        echo "  ❌ Layer 2 (JS syntax): $JS_CHECK"
+    if [ -n "$LAYER2_FETCH_ERR" ]; then
+        echo "  ❌ Layer 2 (JS syntax): $LAYER2_FETCH_ERR"
         LAYER2_OK=false
         PROD_OK=false
+    else
+        JS_CHECK=$(node - "$JS_TMP_DIR" <<'LAYER2_NODE_JS' 2>&1
+const vm = require('vm');
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+
+const dir = process.argv[2];
+const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+let totalBytes = 0;
+const targets = [];
+
+for (const inl of manifest.inline) {
+  targets.push({ label: inl.label, file: inl.path, isModule: inl.is_module, bytes: inl.bytes });
+  totalBytes += inl.bytes;
+}
+
+let maxExtBytes = 0;
+for (let i = 0; i < manifest.external.length; i++) {
+  const ext = manifest.external[i];
+  const suffix = ext.is_module ? 'mjs' : 'js';
+  const fpath = path.join(dir, `ext-${i}.${suffix}`);
+  let buf;
+  try {
+    buf = fs.readFileSync(fpath);
+  } catch (e) {
+    console.log(`FAIL:fetch:${ext.src}:missing fetched file`);
+    process.exit(0);
+  }
+  if (/^\/assets\/app\.[^/]+\.js$/.test(ext.clean_path) && buf.length < 1000) {
+    console.log(`FAIL:size:${ext.src}:app bundle too small (${buf.length} bytes < 1000)`);
+    process.exit(0);
+  }
+  if (buf.length > maxExtBytes) maxExtBytes = buf.length;
+  targets.push({ label: ext.src, file: fpath, isModule: ext.is_module, bytes: buf.length });
+  totalBytes += buf.length;
+}
+
+if (manifest.external.length > 0 && manifest.max_inline_bytes < 1000 && maxExtBytes < 1000) {
+  console.log(`FAIL:size:external /assets/*.js bundle too small (${maxExtBytes} bytes < 1000)`);
+  process.exit(0);
+}
+
+for (const t of targets) {
+  try {
+    if (t.isModule) {
+      execFileSync(process.execPath, ['--check', t.file], { stdio: 'pipe' });
+    } else {
+      const code = fs.readFileSync(t.file, 'utf8');
+      new vm.Script(code, { filename: t.label });
+    }
+  } catch (e) {
+    const msg = (e && e.stderr ? e.stderr.toString('utf8') : (e && e.stack ? e.stack : String(e))).trim();
+    const m = msg.match(/:(\d+)/);
+    const firstLine = (e && e.message ? e.message.split('\n')[0] : msg.split('\n')[0]);
+    console.log(`FAIL:${t.label}:${m ? m[1] : '?'}:${firstLine}`);
+    process.exit(0);
+  }
+}
+
+console.log(`PASS\t${totalBytes}\t${manifest.external.length}\t${manifest.inline.length}`);
+LAYER2_NODE_JS
+)
+        case "$JS_CHECK" in
+            PASS$'\t'*)
+                IFS=$'\t' read -r _ JS_SIZE EXT_CNT INL_CNT <<< "$JS_CHECK"
+                if [ "${EXT_CNT:-0}" -gt 0 ]; then
+                    echo "  ✅ Layer 2 (JS syntax): ${JS_SIZE} bytes (${EXT_CNT} external /assets/*.js + ${INL_CNT} inline), no errors"
+                else
+                    echo "  ✅ Layer 2 (JS syntax): ${JS_SIZE} bytes, no errors"
+                fi
+                ;;
+            *)
+                echo "  ❌ Layer 2 (JS syntax): $JS_CHECK"
+                LAYER2_OK=false
+                PROD_OK=false
+                ;;
+        esac
     fi
 fi
+rm -rf "$JS_TMP_DIR"
 rm -f "$JS_TMP"
 
 # Layer 3: Full Puppeteer smoke test against production

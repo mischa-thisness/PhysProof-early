@@ -42,6 +42,7 @@ SHELL := /bin/bash
 # convention) NOR in .conditional-form-allowlist.json (reason-required). Green
 # at wiring: 21 done-counted = 20 self-annotated + 1 allowlisted + 0 undisclosed.
 .PHONY: conditional-form-gate
+.PHONY: lean-linter-test lint-self-test
 
 help:
 	@echo "  test-proof-evidence  Offline evidence controls (no Lean builds)"
@@ -621,6 +622,9 @@ test: test-bound-widening honesty-self-test test-proof-evidence
 	@node tests/header-stats-regression.mjs
 	@node tests/import-overlay-regression.js
 	@python3 tests/test-unified-validation.py
+	@python3 scripts/generate-validation-omnibus.py --self-test
+	@python3 tests/test-infra-audit-fixes.py
+	@$(MAKE) lean-linter-test --no-print-directory
 	@echo ""
 	@echo "Test umbrella green (gate, lifecycle, release-planning and dashboard checks)"
 
@@ -749,6 +753,11 @@ lint:
 	  fi; \
 	fi
 	@bash scripts/run-lint.sh
+
+lean-linter-test:
+	@LAKE_NO_EMIT=1 lake env lean tests/test-lean-linter-robustness.lean
+
+lint-self-test: lean-linter-test
 
 # Individual checks (usable standalone, not in help)
 # Depends on orphan-check: a module unreachable from PhysProof.lean is never

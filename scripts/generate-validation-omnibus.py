@@ -665,15 +665,30 @@ end PhysProof.Nested
 """
 
 
+def _synthetic_predictions(count: int) -> list[dict]:
+    return [
+        dict(
+            module="PhysProof.Validation.SynthTest",
+            alpha=f"SynthAlpha{i}",
+            theorem=f"synth_consistent_{i}",
+            file="PhysProof/Validation/SynthTest.lean",
+            line=i + 1,
+            skipped=False,
+        )
+        for i in range(count)
+    ]
+
+
 def self_test() -> int:
-    """Scan a planted fixture and require exact counts. Decoys: a conjunction
-    'bundle' (never registered), a theorem with a hypothesis (never registered),
-    comment/docstring decoys (invisible), a nested-namespace theorem registered
-    under its qualified name with its root-declared phantom type,
-    a refutation inside a conjunction (never registered). Positives: one closed
-    isConsistent, one bespoke consistentWith matched to its instance (T2), one
-    interval-subset band claim NOT matched (m1 under a different band), one
-    closed refutation."""
+    """Scan a planted fixture and require exact counts, plus exercise the >16
+    prediction step-lemma path (both multi-element and singleton final chunks)
+    and >40 registry chunking. Decoys: a conjunction 'bundle' (never registered),
+    a theorem with a hypothesis (never registered), comment/docstring decoys
+    (invisible), a nested-namespace theorem registered under its qualified name
+    with its root-declared phantom type, a refutation inside a conjunction
+    (never registered). Positives: one closed isConsistent, one bespoke
+    consistentWith matched to its instance (T2), one interval-subset band claim
+    NOT matched (m1 under a different band), one closed refutation."""
     import tempfile
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
@@ -683,6 +698,26 @@ def self_test() -> int:
         got = scan(vdir, root)
     preds = [p for p in got["predictions"] if not p["skipped"]]
     skipped = [p for p in got["predictions"] if p["skipped"]]
+
+    cov_dummy = dict(experiments_covered=1, experiments_total=1, experiments_uncovered=0)
+    rendered_35 = render_lean(
+        dict(predictions=_synthetic_predictions(35), refutations=[], bands=[]),
+        cov_dummy,
+    )
+    rendered_33 = render_lean(
+        dict(predictions=_synthetic_predictions(33), refutations=[], bands=[]),
+        cov_dummy,
+    )
+    rendered_45 = render_lean(
+        dict(predictions=_synthetic_predictions(45), refutations=[], bands=[]),
+        cov_dummy,
+    )
+    expected_conj_35 = "\n".join(
+        f"    TestablePrediction.isConsistent (alpha := SynthAlpha{i})"
+        + (" ∧" if i < 34 else " :=")
+        for i in range(35)
+    )
+
     checks = [
         ("a module containing only a band claim is imported",
          "import PhysProof.Validation.BandOnlyTest" in render_lean(
@@ -690,7 +725,7 @@ def self_test() -> int:
                  module="PhysProof.Validation.BandOnlyTest", measurement="datum",
                  bound="Set.Icc 0 1", theorem="datum_in_band",
                  file="PhysProof/Validation/BandOnlyTest.lean", line=1)]),
-             dict(experiments_covered=1, experiments_total=1, experiments_uncovered=0))),
+             cov_dummy)),
         ("closed isConsistent + nested + instance-matched bespoke = 3 predictions",
          sorted(p["theorem"] for p in preds) == ["Nested.nested_consistent", "t1_consistent", "t2_bespoke"]),
         ("the nested theorem keeps its root-declared phantom type unqualified",
@@ -703,6 +738,25 @@ def self_test() -> int:
          [(r["theorem"], _norm_bound(r["bound"])) for r in got["refutations"]] == [("m1_refuted", "Set.Icc02")]),
         ("bundle / hypothesis / comment / docstring decoys never appear",
          not any("decoy" in p["theorem"] for p in preds + got["bands"] + got["refutations"])),
+        ("step path (35 predictions -> 3 step lemmas): step0/step1 carry {R : Prop} (hR : R) and step2 closes tuple",
+         "private theorem validation_omnibus_step0 {R : Prop} (hR : R) :" in rendered_35
+         and "private theorem validation_omnibus_step1 {R : Prop} (hR : R) :" in rendered_35
+         and "private theorem validation_omnibus_step2 :\n" in rendered_35
+         and "validation_omnibus_step3" not in rendered_35
+         and "  ⟨synth_consistent_32, synth_consistent_33, synth_consistent_34⟩" in rendered_35),
+        ("step path (35 predictions): validation_omnibus_conj preserves full 35-conjunct statement and chains <| steps",
+         f"theorem validation_omnibus_conj :\n{expected_conj_35}\n"
+         "  validation_omnibus_step0 <|\n  validation_omnibus_step1 <|\n  validation_omnibus_step2\n"
+         in rendered_35),
+        ("step path (33 predictions -> singleton final step2): bare theorem witness without angle brackets",
+         "private theorem validation_omnibus_step2 :\n"
+         "    TestablePrediction.isConsistent (alpha := SynthAlpha32) :=\n"
+         "  synth_consistent_32\n" in rendered_33),
+        ("multi-chunk registry (45 predictions): emits validationChunk0 and validationChunk1 alongside step0..step2",
+         "noncomputable def validationChunk0 : List ValidatedPrediction :=" in rendered_45
+         and "noncomputable def validationChunk1 : List ValidatedPrediction :=" in rendered_45
+         and "validationChunk0 ++ validationChunk1" in rendered_45
+         and "validation_omnibus_step2" in rendered_45),
     ]
     ok = True
     for label, passed in checks:
