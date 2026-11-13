@@ -53,8 +53,8 @@ is
 unused, and the integration-by-parts step is not proved. `hydrogen_hamiltonian_selfadjoint`
 is sorry-free and vacuous: it returns its hypotheses (an arbitrary self-adjoint
 operator on an arbitrary Hilbert space) and says nothing about hydrogen. Its companion
-`hydrogen_hamiltonian_selfadjoint_unconditional` has the same conclusion and depends on
-the private axiom `freeScalarField_locality_axiom`. The concrete result, a unique
+`hydrogen_hamiltonian_selfadjoint_unconditional` has the same conclusion and is pure
+kernel (`[propext, Classical.choice, Quot.sound]`, zero custom axioms). The concrete result, a unique
 self-adjoint realization of −½Δ − Z/|x| on L²(ℝ³) for every real `Z`, fixed by its
 action on Schwartz functions, is `HydrogenForm.coulomb_selfadjoint_realization_unconditional`
 (HydrogenForm.lean).
@@ -479,12 +479,12 @@ theorem hydrogen_hamiltonian_selfadjoint (_e_sq : ℝ) (_he : 0 < _e_sq)
     Strengthening would require the conclusion type to reference a specific
     differential expression, not just `∃ T, T.IsSelfAdjoint`.
 
-    **Axiom footprint.** `#print axioms` (2026-10-26) shows `propext`,
-    `Classical.choice`, `Quot.sound` and the private
-    `freeScalarField_locality_axiom` (`ScalarField.lean`), which is reached
-    through `freeScalarField`. The names
+    **Axiom footprint.** `#print axioms` shows only Lean's three core axioms
+    (`propext`, `Classical.choice`, `Quot.sound`); `freeScalarField` now
+    satisfies all Wightman axioms in the pure kernel (`freeScalarField_locality`
+    retired `freeScalarField_locality_axiom`). The names
     `freeScalarField_energyMomentumOp_axiom` and
-    `freeScalarField_momentum_selfAdjoint_axiom` now belong to a private
+    `freeScalarField_momentum_selfAdjoint_axiom` belong to a private
     definition and a private theorem, not to axioms.
 
     Companion, added session 247 and proved session 248, to
@@ -508,12 +508,14 @@ assert_no_sorry schrodinger_equation
 assert_no_sorry schrodinger_unitarity
 assert_no_sorry born_rule_preserved
 assert_no_sorry hydrogen_hamiltonian_selfadjoint
--- NOTE: the _unconditional companion is sorry-free (guard below is live); its axioms
--- are Lean's three core axioms plus the private freeScalarField_locality_axiom.
+-- NOTE: the _unconditional companion is sorry-free and pure-kernel (guards below are live);
+-- its axioms are Lean's three core axioms (`propext`, `Classical.choice`, `Quot.sound`)
+-- now that `freeScalarField_locality_axiom` is retired in `ScalarField.lean`.
 -- Guard history: added by an auto session-update, removed in s252, re-added by
 -- 7851ad9e (session 319 close-out no-op resume), removed in s320 (77b00736b,
 -- citing the BosonNParticleSpace.instInnerProductSpace typeclass chain; at that
 -- commit BosonNParticleSpace.instCompleteSpace was `:= sorry`), restored in c227bf62f.
 assert_no_sorry hydrogen_hamiltonian_selfadjoint_unconditional
+assert_pure_kernel hydrogen_hamiltonian_selfadjoint_unconditional
 end PhysProof
 -- ============================================================
