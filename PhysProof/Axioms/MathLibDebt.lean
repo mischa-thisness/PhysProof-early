@@ -177,7 +177,6 @@ import PhysProof.Mathlib.IteratedTensor
 import PhysProof.Mathlib.SymMapDescent
 import PhysProof.Util.AssertNotAxiom
 import PhysProof.Util.AssertPureKernel
-import PhysProof.Util.AssertNativeCount
 
 noncomputable section
 
@@ -2161,9 +2160,12 @@ assert_pure_kernel mem_mathlibDebtItems_iff_active_or_retired
 
 -- Compile-time environment check for `MathLibDebt` (Layer L0):
 -- `MathLibDebt.lean` is a pure-kernel L0 catalog + witness library (all 17 live axioms in
--- `activeMathlibDebtItems` are declared in their domain L1–L3 modules and verified against
--- the full library environment by `assert_live_axiom_inventory_matches_env` in
--- `PhysProof/Axioms/LiveAxiomInventory.lean`). Here we verify at compile time that:
+-- `activeMathlibDebtItems` are declared in their domain L1–L3 modules; the full two-sided
+-- comparison with the library environment is `assert_live_axiom_inventory_matches_env`,
+-- defined in `PhysProof/Axioms/LiveAxiomInventory.lean` and run in the root `PhysProof.lean`).
+-- At this layer no project axiom is in scope, so the check below compares an empty set
+-- today; it would fire on an axiom added to this file or to one of its L0 imports. It
+-- verifies at compile time that:
 -- 1. Zero `ConstantInfo.axiomInfo` declarations under `PhysProof.*` are introduced locally
 --    in `MathLibDebt` or its L0 imports without being listed in `activeMathlibDebtItems`;
 -- 2. Zero `ConstantInfo.axiomInfo` declarations in the `MathLibDebt` environment appear in
@@ -2174,18 +2176,17 @@ run_elab do
   let mut retiredStillAxiom : Array Lean.Name := #[]
   for (name, cinfo) in env.constants do
     if let .axiomInfo _ := cinfo then
-      if !PhysProof.NativeCount.isGeneratedNativeAxiom env name then
-        let u := (Lean.privateToUserName? name).getD name
-        if (`PhysProof).isPrefixOf u then
-          let short := match u.eraseMacroScopes with
-            | .str (.str _ parent) "placeholder" => s!"{parent}.placeholder"
-            | .str (.str _ "IsDefEq") child => s!"IsDefEq.{child}"
-            | .str _ s => s
-            | _ => u.toString
-          if retiredMathlibDebtItems.contains short then
-            retiredStillAxiom := retiredStillAxiom.push u
-          if env.getModuleIdxFor? name == none || !activeMathlibDebtItems.contains short then
-            localOrImportedAxioms := localOrImportedAxioms.push u
+      let u := (Lean.privateToUserName? name).getD name
+      if (`PhysProof).isPrefixOf u then
+        let short := match u.eraseMacroScopes with
+          | .str (.str _ parent) "placeholder" => s!"{parent}.placeholder"
+          | .str (.str _ "IsDefEq") child => s!"IsDefEq.{child}"
+          | .str _ s => s
+          | _ => u.toString
+        if retiredMathlibDebtItems.contains short then
+          retiredStillAxiom := retiredStillAxiom.push u
+        if env.getModuleIdxFor? name == none || !activeMathlibDebtItems.contains short then
+          localOrImportedAxioms := localOrImportedAxioms.push u
   unless retiredStillAxiom.isEmpty do
     throwError m!"MathLibDebt env check failed: retired entries still declared as \
       axioms: {retiredStillAxiom.toList}"

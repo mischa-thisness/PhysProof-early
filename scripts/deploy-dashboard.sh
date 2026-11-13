@@ -103,10 +103,12 @@ worker_ordering_check "before the build"
 # any code. A previous atlas is not evidence for the current Lean checkout.
 ATLAS_DIR="$PROJECT_DIR/.proof-atlas"
 ATLAS_METRICS_FILE=$(umask 077 && mktemp /tmp/atlas-metrics-XXXXXX)
-# Refresh by default. The --if-needed receipt digest does not yet cover every
-# generator input (.refuted-axioms.json, .conditional-form-allowlist.json,
-# .axiom-closure-pure.json, the Lean build state), so a receipt hit could ship
-# stale metrics. Opt in with METRICS_REFRESH_IF_NEEDED=1 until it does.
+# Refresh by default. The --if-needed receipt digest is still incomplete after
+# 0ad96ea57 (review 2026-11-13): .unused-hypothesis-report.json,
+# .mathlib-contributions.json and dashboard/src/html/papers.js are outside it,
+# the produced stores are checked for existence only, and the digest is taken
+# after the generators run. A receipt hit could therefore ship stale metrics.
+# Opt in with METRICS_REFRESH_IF_NEEDED=1 until those are closed.
 ATLAS_REFRESH_FLAG="--force-refresh"
 if [ "${METRICS_REFRESH_IF_NEEDED:-0}" = "1" ] && [ "${FORCE_METRICS_REFRESH:-0}" != "1" ]; then
     ATLAS_REFRESH_FLAG="--if-needed"

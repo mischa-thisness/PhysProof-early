@@ -10,8 +10,8 @@ phase: 0
 difficulty: easy
 blocks:
 blockedBy: mathlib_debt, degenerate_statements
-desc: 3-stratum ledger of the 96 live axiom names (17 + 57 + 22) with compile-time env sync.
-relevance: Accounts for every live `axiom` across PhysProof/ and verifies two-sided 96 == 96 sync.
+desc: 3-stratum ledger of the 96 live axiom names (17 + 57 + 22). The root build compares it with the environment in both directions.
+relevance: Lists every live `axiom` declared in a PhysProof module; `assert_live_axiom_inventory_matches_env`, run in PhysProof.lean, fails the root build on any mismatch (96 == 96 today).
 diffRationale: Pure-kernel decidable ledger arithmetic, disjointness proofs, and Meta env checks.
 ref: PhysProof/Axioms/MathLibDebt.lean; PhysProof/Axioms/DegenerateStatements.lean
 ---
@@ -61,10 +61,15 @@ Added when this module was integrated. It says what the declarations below state
 in the module was changed.
 
 * `allLiveAxiomItems` is a hand-typed `List String`. The kernel checks its length (96),
-  `Nodup` and the disjointness of its three parts. Nothing in the build compares the list
-  with the axiom constants of the environment, so it goes stale without any error when an
-  axiom is added or retired. On 2026-11-12 the integration review compared it with
-  `.axiom-closure-census.json` by script and found the same 96 names.
+  `Nodup` and the disjointness of its three parts. Until 2026-11-13 nothing in the build
+  compared the list with the axiom constants of the environment. On 2026-11-12 the
+  integration review compared it with `.axiom-closure-census.json` by script and found the
+  same 96 names.
+* Since 2026-11-13 the root file `PhysProof.lean` runs
+  `assert_live_axiom_inventory_matches_env`, so the root build fails when an axiom is
+  added or retired without updating the lists. The check at the bottom of THIS module
+  (`assert_imported_axioms_in_live_inventory`) sees no project axiom, because none is in
+  scope at this layer; it is not the comparison.
 * Update (2026-11-12): Added `assert_imported_axioms_in_live_inventory` (executed at the
   bottom of this L0 module) and `assert_live_axiom_inventory_matches_env` /
   `assert_live_axiom_inventory_synced` (two-sided 96 == 96 environment equality check across
@@ -415,16 +420,27 @@ def canonShortAxiomName (n : Lean.Name) : String :=
   | .str _ s => s
   | _ => u.toString
 
-/-- Collect all non-`native_decide` `ConstantInfo.axiomInfo` declarations under `PhysProof.*`
-(including `private axiom`s via `Lean.privateToUserName?`) present in `env`, returning
-`(unwrappedFullName, canonicalShortName)` pairs. -/
+/-- Collect all non-`native_decide` `ConstantInfo.axiomInfo` declarations of the project
+present in `env` (including `private axiom`s via `Lean.privateToUserName?`), returning
+`(unwrappedFullName, canonicalShortName)` pairs.
+
+"Of the project" is decided by the DECLARING MODULE, not by the name: an axiom counts when
+it is declared in a module named `PhysProof` or `PhysProof.*`, or in the file being
+elaborated. An axiom written outside the `PhysProof` namespace is therefore still seen.
+
+Limit: an axiom whose name has the shape of a generated `native_decide` auxiliary (see
+`PhysProof.NativeCount.isGeneratedNativeAxiom`) is skipped even if it was written by hand;
+`assert_native_axiom_count` is the check that counts those. -/
 def collectEnvPhysProofAxioms (env : Lean.Environment) : Array (Lean.Name × String) := Id.run do
   let mut acc : Array (Lean.Name × String) := #[]
   for (name, cinfo) in env.constants do
     if let .axiomInfo _ := cinfo then
       if !PhysProof.NativeCount.isGeneratedNativeAxiom env name then
-        let u := (Lean.privateToUserName? name).getD name
-        if (`PhysProof).isPrefixOf u then
+        let inProject : Bool := match env.getModuleIdxFor? name with
+          | some idx => (`PhysProof).isPrefixOf env.header.moduleNames[idx.toNat]!
+          | none => true
+        if inProject then
+          let u := (Lean.privateToUserName? name).getD name
           acc := acc.push (u, canonShortAxiomName name)
   return acc
 
@@ -445,11 +461,11 @@ elab "assert_imported_axioms_in_live_inventory" : command => do
       unlistedInEnv := unlistedInEnv.push s!"{shortName} ({fullName})"
   unless retiredFound.isEmpty do
     Lean.throwError
-      "assert_imported_axioms_in_live_inventory failed: retired axiom(s) still declared as \
+      m!"assert_imported_axioms_in_live_inventory failed: retired axiom(s) still declared as \
        `axiom` in environment: {retiredFound.toList}"
   unless unlistedInEnv.isEmpty do
     Lean.throwError
-      "assert_imported_axioms_in_live_inventory failed: `PhysProof.*` axiom(s) in \
+      m!"assert_imported_axioms_in_live_inventory failed: `PhysProof.*` axiom(s) in \
        environment missing from `allLiveAxiomItems`: {unlistedInEnv.toList}"
 
 private def verifyFullLiveAxiomInventorySync : Lean.Elab.Command.CommandElabM Unit := do
@@ -474,21 +490,21 @@ private def verifyFullLiveAxiomInventorySync : Lean.Elab.Command.CommandElabM Un
       dupEnv := dupEnv.push sortedEnv[i]!
   unless retiredFound.isEmpty do
     Lean.throwError
-      "LiveAxiomInventory sync failed: retired entry/entries still declared as `axiom`: \
+      m!"LiveAxiomInventory sync failed: retired entry/entries still declared as `axiom`: \
        {retiredFound.toList}"
   unless missingFromInventory.isEmpty do
     Lean.throwError
-      "LiveAxiomInventory sync failed: environment `PhysProof.*` axiom(s) missing from \
+      m!"LiveAxiomInventory sync failed: environment `PhysProof.*` axiom(s) missing from \
        `allLiveAxiomItems`: {missingFromInventory.toList}"
   unless staleDebt.isEmpty && staleFrontier.isEmpty && staleUnlisted.isEmpty do
     Lean.throwError
-      "LiveAxiomInventory sync failed: inventory entries not found as live `axiom`s in \
+      m!"LiveAxiomInventory sync failed: inventory entries not found as live `axiom`s in \
        environment — activeMathlibDebtItems: {staleDebt}, \
        activeFrontierResearchItems: {staleFrontier}, \
        unlistedLiveAxiomItems: {staleUnlisted}"
   unless dupEnv.isEmpty && envAxioms.size == allLiveAxiomItems.length do
     Lean.throwError
-      "LiveAxiomInventory sync failed: expected {allLiveAxiomItems.length} distinct \
+      m!"LiveAxiomInventory sync failed: expected {allLiveAxiomItems.length} distinct \
        `PhysProof.*` axioms, found {envAxioms.size} (duplicates: {dupEnv.toList})"
 
 /-- Full two-sided environment equality check (invoke after `import PhysProof`): verifies

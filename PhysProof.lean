@@ -1831,3 +1831,8 @@ assert_axiom_retired "PhysProof.instT2SpaceE₈"
 -- Session 1013: user-approved final removal of the legacy all-sets spectral chain.
 -- This guards deletion, not a proof of its former all-sets assertion.
 assert_axiom_retired "PhysProof.spectralPVM_exists_axiom"
+
+-- Live-axiom inventory (2026-11-13). Every `axiom` declared in a PhysProof module must be
+-- listed in `PhysProof.Axioms.allLiveAxiomItems`, and every listed name must be a live
+-- axiom. The comparison has to run here: only the root file has every module in scope.
+assert_live_axiom_inventory_matches_env

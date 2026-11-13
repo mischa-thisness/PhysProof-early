@@ -379,10 +379,12 @@ _utc_now() {
 UNIVERSE_FILE=$(umask 077 && mktemp /tmp/physproof-universe-XXXXXX)
 CLEANUP_FILES="$CLEANUP_FILES $UNIVERSE_FILE"
 REFRESH_STARTED_AT=$(_utc_now)
-# Refresh by default. The --if-needed receipt digest does not yet cover every
-# generator input (.refuted-axioms.json, .conditional-form-allowlist.json,
-# .axiom-closure-pure.json, the Lean build state), so a receipt hit could ship
-# stale metrics. Opt in with METRICS_REFRESH_IF_NEEDED=1 until it does.
+# Refresh by default. The --if-needed receipt digest is still incomplete after
+# 0ad96ea57 (review 2026-11-13): .unused-hypothesis-report.json,
+# .mathlib-contributions.json and dashboard/src/html/papers.js are outside it,
+# the produced stores are checked for existence only, and the digest is taken
+# after the generators run. A receipt hit could therefore ship stale metrics.
+# Opt in with METRICS_REFRESH_IF_NEEDED=1 until those are closed.
 REFRESH_HELPER_FLAG="--force-refresh"
 if [ "${METRICS_REFRESH_IF_NEEDED:-0}" = "1" ] && [ "${FORCE_METRICS_REFRESH:-0}" != "1" ]; then
     REFRESH_HELPER_FLAG="--if-needed"
