@@ -1801,7 +1801,7 @@ theorem vericoding_extractable_fraction_matches_derived :
   rw [physproof_extractable_fraction]
   exact physproof_extractable_fraction_bracket
 
-/-/-- **Derived spec-level failure rate, consistency certificate, and cross-corpus lower bound.**
+/-- **Derived spec-level failure rate, consistency certificate, and cross-corpus lower bound.**
     Connects the five-bucket spec-failure sum (`physproof_spec_failures_from_records`),
     the kernel-accepted denominator (`physproof_kernel_accepted_from_records`),
     the exact spec-failure rate `123 / 680` (`physproof_spec_failure_rate`),

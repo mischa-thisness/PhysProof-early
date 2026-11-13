@@ -53,9 +53,11 @@ energies 0 and 2E gives a normalized state that moves to an orthogonal state at
 τ = πℏ/(2E), proving nonvacuity and sharpness.
 
 The public carrier, action-bound statement, and rational SI threshold are
-preserved. `Axioms.MathLibDebt.margolus_levitin_action_lower_bound_axiom` retains
-its historical name for compatibility but is now a theorem. Its former opaque
-realization predicate is now a definition, with actual two-level constructors.
+preserved. `Axioms.margolus_levitin_action_lower_bound_axiom` (now hosted in
+`Analysis.OrthogonalizingSpectralEvolution` inside `namespace PhysProof.Axioms`
+so `Axioms.MathLibDebt` stays in Layer L0) retains its historical name for
+compatibility and is a pure-kernel theorem. Its former opaque realization
+predicate is now a definition, with actual two-level constructors.
 
 The dimensionless action bound and reciprocal rate bound below follow from the
 same structural theorem. The existing rational-coefficient check remains an
@@ -100,6 +102,7 @@ PAPER: Deffner & Campbell, "Quantum speed limits: review", J. Phys. A 50, 453001
 -/
 
 import PhysProof.Axioms.MathLibDebt
+import PhysProof.Analysis.OrthogonalizingSpectralEvolution
 import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false

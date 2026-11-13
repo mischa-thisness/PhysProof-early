@@ -343,27 +343,40 @@ definitions awaiting upstream infrastructure). -/
     -- STRATEGY: no proof needed
     -- REFERENCE: `scripts/sorry-doc-audit.py` regex false positive
 
+/-- Inspect a structure's projection constants after peeling `indVal.numParams + 1`
+leading binders (the structure parameters plus `self`), returning all fields whose
+declared field type whnf-reduces to bare `Prop` (`Sort 0`) without peeling further
+predicate/relation arguments (`R : T → T → Prop`, `p : T → Prop`, `A : Set T`). -/
+public def findBarePropFields (declName : Name) : MetaM (Array Name) := do
+  let env ← getEnv
+  let some (.inductInfo indVal) := env.find? declName | return #[]
+  let some structInfo := getStructureInfo? env declName | return #[]
+  let nPeel := indVal.numParams + 1
+  let mut bareFields : Array Name := #[]
+  for fieldName in structInfo.fieldNames do
+    let fullName := declName ++ fieldName
+    if let some fieldInfo := env.find? fullName then
+      let isBare ← forallBoundedTelescope fieldInfo.type (some nPeel) fun xs body => do
+        if xs.size < nPeel then return false
+        return (← whnf body).isProp
+      if isBare then
+        bareFields := bareFields.push fieldName
+  return bareFields
+
 /-- Check if a structure has bare `Prop`-typed fields.
 
-A structure field typed as `Prop` carries no mathematical content — it can
-be instantiated with `True`, `False`, or any proposition. Unlike `True`
-fields (caught by `vacuousDecl`), bare `Prop` fields are unrestricted:
-the structure can be given instances where every field is `True`, making
-all dependent theorems trivially satisfiable.
-
-**Only flags fields whose raw type (without stripping any binders)
-whnf-reduces to `Prop` (Sort 0).**
-
-Rationale (session 253 tightening): earlier versions used
-`forallTelescopeReducing`, which stripped every `∀`-binder before checking
-the conclusion. That flagged any function-to-`Prop`, including relations
-(`R : T → T → Prop`), sets (`A : Set T` unfolds to `T → Prop`), and
-predicates (`p : T → Prop`). Those are structurally typeclass-style flex
-slots — instantiated by the caller with a concrete relation/set/predicate
-— not "bare Prop" declarations in the vacuous sense. Session 240 documents
-this distinction explicitly. The tightened check catches only fields of
-the form `field : Prop` (no binders), which is the actual fraud pattern
-the linter was designed to catch. -/
+**Historical & current scope note (2026-11-12):**
+In Lean's environment, `env.find? (declName ++ fieldName)` returns the structure
+*projection* function `(params...) → (self : Struct ...) → FieldType`, whose raw
+type is always a `.forallE` (taking at least `self`). Because the s253 check below
+tests `(← whnf fieldInfo.type).isProp` without peeling `indVal.numParams + 1`
+projection binders, `checkBarePropField` currently never fires (a pre-existing
+no-op noted in the 2026-11-12 integration review). Use `findBarePropFields` above
+for accurate `numParams + 1` inspection: across `PhysProof` on `main`, the sole
+structure with bare `Prop` fields is `SheafOfSorriesAgenda` (`H0_claim`, `H1_claim`,
+`H2_claim` in `SheafOfSorries.lean`), which lacks `@[nolint barePropField]`; wiring
+`checkBarePropField` to `findBarePropFields` therefore awaits annotating
+`SheafOfSorriesAgenda` and updating `.nolint-registry` in a coordinated root pass. -/
 private def checkBarePropField (declName : Name) : MetaM (Option MessageData) := do
   unless isPhysProofDecl declName do return none
   if ← Batteries.Tactic.Lint.isAutoDecl declName then return none
@@ -374,11 +387,6 @@ private def checkBarePropField (declName : Name) : MetaM (Option MessageData) :=
   for fieldName in structInfo.fieldNames do
     let fullName := declName ++ fieldName
     if let some fieldInfo := env.find? fullName then
-      -- Check ONLY whether the raw type is literally `Prop` (Sort 0).
-      -- Do NOT strip `∀`-binders: a field `R : T → T → Prop` is a
-      -- relation, not a bare Prop — it carries content via the caller's
-      -- choice of R. Only a field whose entire type is the sort `Prop`
-      -- (e.g., `smooth : Prop`, `compatible : Prop`) is "bare".
       let ty ← whnf fieldInfo.type
       if ty.isProp then
         bareFields := bareFields.push fieldName
@@ -389,26 +397,14 @@ private def checkBarePropField (declName : Name) : MetaM (Option MessageData) :=
     These carry no mathematical content and can be instantiated with `True`. \
     Replace with specific propositions (e.g., `smooth : ContDiff ℝ ⊤ f`)."
 
-/-- Linter that flags structure fields with bare `Prop` type.
+/-- Legacy build-gated linter entry for bare `Prop` structure fields.
 
-A structure field typed as `Prop` carries no mathematical content — it can
-be instantiated with `True`, `False`, or any proposition. Unlike `True`
-fields (caught by `vacuousDecl`), bare `Prop` fields are unrestricted:
-the structure can be given instances where every field is `True`, making
-all dependent theorems trivially satisfiable.
-
-Examples of bare Prop fields that ARE caught:
-- `smooth : Prop` — should be `smooth : ContDiff ℝ ⊤ f` or similar
-- `compatible : Prop` — should state what compatibility means
-
-Examples NOT caught (the linter recognizes these as content-carrying):
-- `h : 0 < n` — specific proposition about a natural number
-- `inst : Fintype α` — typeclass constraint
-- `R : T → T → Prop` — a relation, instantiated by the caller
-- `A : Set T` — a set (unfolds to `T → Prop`), instantiated by the caller
-- `p : T → Prop` — a predicate, instantiated by the caller
-
-Use `@[nolint barePropField]` to suppress for intentional cases. -/
+Note: as documented on `checkBarePropField`, raw projection inspection without
+peeling `numParams + 1` binders makes this `Linter` a no-op until
+`SheafOfSorriesAgenda` (`SheafOfSorries.lean`) is annotated in `.nolint-registry`;
+for active MetaM inspection of bare `Prop` fields (distinguishing `smooth : Prop`
+from relations `R : T → T → Prop` and predicates `p : T → Prop`), call
+`PhysProof.Linter.findBarePropFields`. -/
 @[env_linter] public def barePropField : Batteries.Tactic.Lint.Linter where
   test := checkBarePropField
   noErrorsFound := "No structures with bare Prop fields found in PhysProof."
@@ -578,13 +574,22 @@ Use `@[nolint universeBumpWitness]` when a universe bump is genuinely intended. 
         (`Type (u + 1)` or higher); check for degenerate `ULift`/`PUnit` witnesses."
     return none
 
-/-- Return the user-facing names of explicit `Prop` hypotheses in a proof term `val`
+/-- Return the user-facing names of explicit outer `Prop` hypotheses in a proof term `val`
 (of type `ty`) that are not hygiene-generated anonymous binders, not prefixed with `_`,
-do not appear in the type of any subsequent binder or in the instantiated conclusion
-type, and do not appear in the proof body. -/
-private def findUnusedExplicitPropHyps (ty val : Expr) : MetaM (Array Name) := do
+do not appear in the type of any subsequent outer binder or in the instantiated conclusion
+type, and do not appear in the remaining proof body.
+
+Crucially, `lambdaBoundedTelescope val ty.getNumHeadForalls` peels at most
+`ty.getNumHeadForalls` syntactic lambda binders from `val`. When a theorem's conclusion
+is a `def`-wrapped quantification (e.g. `ExprCompiler.correct_lit : ∀ r n, Correct r n`
+where `Correct r n` unfolds to `∀ L x a s h, ...`), inner lambdas belonging to that
+`def` stay inside `body`: `instantiateForall ty xs` never unfolds the `def`-wrapped
+conclusion, inner binders of the `def` are not misclassified as outer theorem hypotheses,
+and `body.containsFVar` still detects every occurrence of an outer hypothesis inside
+inner binder types and inner proof terms. -/
+public def findUnusedExplicitPropHyps (ty val : Expr) : MetaM (Array Name) := do
   if val.hasSorry then return #[]
-  lambdaTelescope val fun xs body => do
+  lambdaBoundedTelescope val ty.getNumHeadForalls fun xs body => do
     let concl ← instantiateForall ty xs
     let mut unused : Array Name := #[]
     for i in [:xs.size] do
@@ -643,6 +648,36 @@ run_elab do
       let stmtFlagged ← findUnusedExplicitPropHyps stmtTy stmtVal
       unless stmtFlagged.isEmpty do
         throwError s!"unusedPhysicsHyp falsely flagged a hypothesis used in the conclusion: {stmtFlagged}"
+  -- Bounded-telescope regression (`ExprCompiler.correct_lit` style):
+  -- when `stmtTy` has 1 outer forall `(n : Nat) → ...` whose body reduces to a 2-argument
+  -- forall `(k : Nat) → (hk : k > n) → k = k`, `val` has 3 syntactic lambdas `fun n k hk => rfl`,
+  -- and `findUnusedExplicitPropHyps` must peel only `n` (`getNumHeadForalls == 1`) without
+  -- throwing or inspecting inner `hk`.
+  withoutModifyingEnv do
+    let defSpecName := `_unusedPhysicsHyp_test_wrappedSpec
+    let specVal ← withLocalDeclD `n (mkConst ``Nat) fun n => do
+      withLocalDeclD `k (mkConst ``Nat) fun k => do
+        let gt ← mkAppM ``GT.gt #[k, n]
+        withLocalDeclD `hk gt fun hk => do
+          let body ← mkEq k k
+          let inner ← mkForallFVars #[k, hk] body
+          mkLambdaFVars #[n] inner
+    let specTy ← inferType specVal
+    addAndCompile <| Declaration.defnDecl {
+      name := defSpecName, levelParams := [], type := specTy, value := specVal,
+      hints := .regular 0, safety := .safe
+    }
+    withLocalDeclD `n (mkConst ``Nat) fun n => do
+      let wrappedConcl := mkApp (mkConst defSpecName) n
+      let outerTy ← mkForallFVars #[n] wrappedConcl
+      let outerVal ← withLocalDeclD `k (mkConst ``Nat) fun k => do
+        let gt ← mkAppM ``GT.gt #[k, n]
+        withLocalDeclD `hk gt fun hk => do
+          mkLambdaFVars #[n, k, hk] (← mkEqRefl k)
+      let wrappedFlagged ← findUnusedExplicitPropHyps outerTy outerVal
+      unless wrappedFlagged.isEmpty do
+        throwError
+          s!"unusedPhysicsHyp misclassified inner def-wrapped binder: {wrappedFlagged}"
 
 /-- Linter that flags completed (`sorry`-free) theorems in `PhysProof.*` with explicit
 `Prop` hypotheses that never appear in the proof term or conclusion type. In formalizations

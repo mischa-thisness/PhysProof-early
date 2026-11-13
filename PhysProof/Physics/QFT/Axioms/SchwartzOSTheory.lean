@@ -4,17 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions
 import PhysProof.Util.AssertPureKernel
+import Mathlib.Util.AssertNoSorry
 
 /-!
-# Constructive Schwartz 2-Point Euclidean Functional: Non-Collapse and Reconstruction Guard
+# Constructive Schwartz 2-Point Euclidean Functional: Non-Collapse and Right-Hand Limit Lemmas
 
 In `OSTheoryCollapse.lean` (session 920), unrestricted linearity on all functions
 `(ℝ^{4n} → ℝ) → ℝ` combined with translation invariance forces every `OSTheory` to collapse to
-`trivialOSTheory` (`Subsingleton OSTheory`). Furthermore, any attempt to reconstruct a
-positive-norm 1-particle Wightman state from a zero 2-point Euclidean functional via a
-right-continuous positive-time semigroup limit `τ → 0⁺` fails identically.
+`trivialOSTheory` (`Subsingleton OSTheory`).
 
-This module establishes two pure-kernel structural guards in `PhysProof.Physics.QFT.Axioms`:
+This module establishes two pure-kernel components in `PhysProof.Physics.QFT.Axioms`:
 
 1. **Schwartz 2-Point Non-Collapse (`SchwartzEuclideanTwoPoint`)**:
    Restricting test functions to `SchwartzSpace4 := SchwartzMap (EuclideanSpace ℝ (Fin 4)) ℝ`
@@ -29,13 +28,16 @@ This module establishes two pure-kernel structural guards in `PhysProof.Physics.
      `schwartzEuclideanTwoPoint_nontrivial_exists` and
      `¬ Subsingleton SchwartzEuclideanTwoPoint` (`schwartzEuclideanTwoPoint_not_subsingleton`).
 
-2. **Trivial-Vacuum Reconstruction Obstruction**
-   (`trivial_twoPoint_blocks_positive_wightman_limit`):
-   If an Euclidean 2-point value `S₂ : ℝ` vanishes (`S₂ = 0`), and a positive-time semigroup
-   family `W : ℝ → ℝ` satisfies the Laplace-tie identity `∀ τ > 0, W τ = S₂` together with
-   right-continuity at the origin (`Filter.Tendsto W (nhdsWithin 0 (Set.Ioi 0)) (nhds W₀)`),
-   then `W₀ = 0` and `¬ (0 < W₀)`. Consequently, no positive-norm 1-particle Wightman state can
-   be reconstructed from a vanishing 2-point Schwinger value under `τ → 0⁺` continuity.
+2. **Positive-Time (`τ → 0⁺`) Right-Hand Limit & Exponential Decay Lemmas**:
+   - `zero_on_Ioi_tendsto_nhdsWithin_zero`: any real function `W : ℝ → ℝ` vanishing on `(0, ∞)`
+     with right-hand limit `W₀` at `0⁺` satisfies `W₀ = 0` and `¬ (0 < W₀)`.
+   - `zeroSchwartzTwoPoint_semigroup_tendsto_zero`: for any `τ`-indexed bilinear family
+     `W : ℝ → SchwartzSpace4 →ₗ[ℝ] SchwartzSpace4 →ₗ[ℝ] ℝ` agreeing with
+     `zeroSchwartzTwoPoint.S₂` on `τ > 0`, `W τ f f` cannot converge to `c > 0` as `τ → 0⁺`.
+   - `exp_neg_mul_energy_tendsto_nhdsWithin_zero` & `exp_neg_mul_energy_pos_limit_iff`: for any
+     amplitude `normSq : ℝ` and energy `E₀ : ℝ`, the genuinely `τ`-dependent Euclidean decay
+     `τ ↦ normSq * Real.exp (-τ * E₀)` tends to `normSq` along `nhdsWithin 0 (Set.Ioi 0)`, so
+     its `τ → 0⁺` limit `c` satisfies `0 < c ↔ 0 < normSq` (`c = normSq`).
 -/
 
 set_option autoImplicit false
@@ -53,6 +55,10 @@ in the module was changed.
 * The only non-zero inhabitant built here, `integralProductSchwartzTwoPoint`, is the
   rank-one product form `S₂ f g = (∫ f)(∫ g)`. Reflection positivity is a field of the
   structure (an assumption), not a derived theorem.
+* Update (2026-11-12): Renamed `trivial_twoPoint_blocks_positive_wightman_limit` to
+  `zero_on_Ioi_tendsto_nhdsWithin_zero` with an accurate real-analysis docstring, and added
+  `zeroSchwartzTwoPoint_semigroup_tendsto_zero`, `exp_neg_mul_energy_tendsto_nhdsWithin_zero`,
+  and `exp_neg_mul_energy_pos_limit_iff`.
 -/
 
 noncomputable section
@@ -330,17 +336,12 @@ theorem schwartzEuclideanTwoPoint_not_subsingleton :
     ¬ Subsingleton SchwartzEuclideanTwoPoint :=
   not_subsingleton SchwartzEuclideanTwoPoint
 
-/-! ## 4. Trivial-Vacuum Reconstruction Obstruction -/
+/-! ## 4. Right-Hand (`τ → 0⁺`) Limit & Single-Energy Exponential Decay Lemmas -/
 
-/-- **Trivial-Vacuum Reconstruction Obstruction**: If an Euclidean 2-point scalar value `S₂`
-equals `0`, and a positive-time semigroup family `W : ℝ → ℝ` satisfies the Laplace-tie identity
-`∀ τ > 0, W τ = S₂` together with right-continuity at `0`
-(`Filter.Tendsto W (nhdsWithin 0 (Set.Ioi 0)) (nhds W₀)`), then `W₀ = 0` and `¬ (0 < W₀)`.
-
-This provides a pure-kernel refutation of reconstructing a positive-norm 1-particle Wightman
-state (`0 < ⟨φf, φf⟩.re`) from a vanishing 2-point Schwinger functional under `τ → 0⁺`
-semigroup continuity. -/
-theorem trivial_twoPoint_blocks_positive_wightman_limit
+/-- **Right-hand limit of a function vanishing on `(0, ∞)`**: if `S₂ = 0`, `W τ = S₂` for all
+`τ > 0`, and `W` tends to `W₀` along `nhdsWithin 0 (Set.Ioi 0)`, then `W₀ = 0` and
+`¬ (0 < W₀)` (by uniqueness of limits on the non-trivial filter `nhdsWithin 0 (Set.Ioi 0)`). -/
+theorem zero_on_Ioi_tendsto_nhdsWithin_zero
     {S₂ W₀ : ℝ} {W : ℝ → ℝ}
     (hS₂ : S₂ = 0)
     (hLaplace : ∀ τ : ℝ, 0 < τ → W τ = S₂)
@@ -355,17 +356,54 @@ theorem trivial_twoPoint_blocks_positive_wightman_limit
   have hW₀ : W₀ = 0 := tendsto_nhds_unique hZero tendsto_const_nhds
   exact ⟨hW₀, by simp [hW₀]⟩
 
-/-- Specialization of `trivial_twoPoint_blocks_positive_wightman_limit` to `zeroSchwartzTwoPoint`:
-for every Schwartz test function `f`, any positive-time family tied to
-`zeroSchwartzTwoPoint.S₂ (timeReflect f) f` has right-hand limit `0` at `τ → 0⁺` and cannot be
-strictly positive. -/
+/-- Specialization of `zero_on_Ioi_tendsto_nhdsWithin_zero` to `zeroSchwartzTwoPoint`:
+for every Schwartz test function `f`, any real family `W : ℝ → ℝ` equal to
+`zeroSchwartzTwoPoint.S₂ (timeReflect f) f` on `(0, ∞)` has right-hand limit `0` at `τ → 0⁺`. -/
 theorem zeroSchwartzTwoPoint_blocks_positive_wightman_limit
     (f : SchwartzSpace4) {W₀ : ℝ} {W : ℝ → ℝ}
     (hLaplace : ∀ τ : ℝ, 0 < τ → W τ = zeroSchwartzTwoPoint.S₂ (timeReflect f) f)
     (hCont : Filter.Tendsto W (nhdsWithin (0 : ℝ) (Set.Ioi (0 : ℝ))) (nhds W₀)) :
     W₀ = 0 ∧ ¬ (0 < W₀) :=
-  trivial_twoPoint_blocks_positive_wightman_limit
+  zero_on_Ioi_tendsto_nhdsWithin_zero
     (zeroSchwartzTwoPoint_S₂_apply (timeReflect f) f) hLaplace hCont
+
+/-- For any `τ`-indexed family of bilinear Schwartz functionals
+`W : ℝ → SchwartzSpace4 →ₗ[ℝ] SchwartzSpace4 →ₗ[ℝ] ℝ` agreeing with
+`zeroSchwartzTwoPoint.S₂` for all `τ > 0`, the diagonal evaluation `τ ↦ W τ f f` cannot
+converge along `nhdsWithin 0 (Set.Ioi 0)` to any strictly positive `c > 0`. -/
+theorem zeroSchwartzTwoPoint_semigroup_tendsto_zero
+    {W : ℝ → SchwartzSpace4 →ₗ[ℝ] SchwartzSpace4 →ₗ[ℝ] ℝ}
+    (hW : ∀ τ : ℝ, 0 < τ → W τ = zeroSchwartzTwoPoint.S₂)
+    (f : SchwartzSpace4) {c : ℝ}
+    (hCont : Filter.Tendsto (fun τ : ℝ => W τ f f)
+      (nhdsWithin (0 : ℝ) (Set.Ioi (0 : ℝ))) (nhds c))
+    (hc : 0 < c) : False := by
+  have hlim := zero_on_Ioi_tendsto_nhdsWithin_zero (S₂ := (0 : ℝ)) rfl
+    (fun τ hτ => by rw [hW τ hτ, zeroSchwartzTwoPoint_S₂_apply]) hCont
+  exact hlim.2 hc
+
+/-- **Single-energy Euclidean decay right-hand limit**: for any amplitude `normSq : ℝ` and
+energy `E₀ : ℝ`, the genuinely `τ`-dependent Euclidean propagator profile
+`τ ↦ normSq * Real.exp (-τ * E₀)` converges to `normSq` as `τ → 0⁺` along
+`nhdsWithin 0 (Set.Ioi 0)`. -/
+theorem exp_neg_mul_energy_tendsto_nhdsWithin_zero (normSq E₀ : ℝ) :
+    Filter.Tendsto (fun τ : ℝ => normSq * Real.exp (-τ * E₀))
+      (nhdsWithin (0 : ℝ) (Set.Ioi (0 : ℝ))) (nhds normSq) := by
+  have hcont : Continuous (fun τ : ℝ => normSq * Real.exp (-τ * E₀)) :=
+    continuous_const.mul (Real.continuous_exp.comp (continuous_neg.mul continuous_const))
+  have h0 : normSq * Real.exp (-(0 : ℝ) * E₀) = normSq := by simp
+  exact (h0 ▸ hcont.continuousAt.tendsto).mono_left nhdsWithin_le_nhds
+
+/-- Uniqueness and positivity characterization for the `τ → 0⁺` limit of
+`τ ↦ normSq * Real.exp (-τ * E₀)`: any right-hand limit `c` equals `normSq`, hence satisfies
+`0 < c ↔ 0 < normSq`. -/
+theorem exp_neg_mul_energy_pos_limit_iff {normSq E₀ c : ℝ}
+    (hCont : Filter.Tendsto (fun τ : ℝ => normSq * Real.exp (-τ * E₀))
+      (nhdsWithin (0 : ℝ) (Set.Ioi (0 : ℝ))) (nhds c)) :
+    c = normSq ∧ (0 < c ↔ 0 < normSq) := by
+  have hc : c = normSq :=
+    tendsto_nhds_unique hCont (exp_neg_mul_energy_tendsto_nhdsWithin_zero normSq E₀)
+  exact ⟨hc, by rw [hc]⟩
 
 /-! ## 5. Inline Verification and Pure-Kernel Guards -/
 
@@ -376,8 +414,11 @@ theorem zeroSchwartzTwoPoint_blocks_positive_wightman_limit
 #check @integralProductSchwartzTwoPoint
 #check @schwartzEuclideanTwoPoint_nontrivial_exists
 #check @schwartzEuclideanTwoPoint_not_subsingleton
-#check @trivial_twoPoint_blocks_positive_wightman_limit
+#check @zero_on_Ioi_tendsto_nhdsWithin_zero
 #check @zeroSchwartzTwoPoint_blocks_positive_wightman_limit
+#check @zeroSchwartzTwoPoint_semigroup_tendsto_zero
+#check @exp_neg_mul_energy_tendsto_nhdsWithin_zero
+#check @exp_neg_mul_energy_pos_limit_iff
 
 example : integralProductSchwartzTwoPoint.S₂ schwartzUnitBump schwartzUnitBump = 1 :=
   integralProductSchwartzTwoPoint_unitBump
@@ -386,7 +427,17 @@ example : ¬ Subsingleton SchwartzEuclideanTwoPoint :=
   schwartzEuclideanTwoPoint_not_subsingleton
 
 example : (0 : ℝ) = 0 ∧ ¬ (0 < (0 : ℝ)) :=
-  trivial_twoPoint_blocks_positive_wightman_limit rfl (fun _ _ => rfl) tendsto_const_nhds
+  zero_on_Ioi_tendsto_nhdsWithin_zero rfl (fun _ _ => rfl) tendsto_const_nhds
+
+example : Filter.Tendsto (fun τ : ℝ => (2 : ℝ) * Real.exp (-τ * 3))
+    (nhdsWithin (0 : ℝ) (Set.Ioi (0 : ℝ))) (nhds (2 : ℝ)) :=
+  exp_neg_mul_energy_tendsto_nhdsWithin_zero 2 3
+
+assert_no_sorry zero_on_Ioi_tendsto_nhdsWithin_zero
+assert_no_sorry zeroSchwartzTwoPoint_blocks_positive_wightman_limit
+assert_no_sorry zeroSchwartzTwoPoint_semigroup_tendsto_zero
+assert_no_sorry exp_neg_mul_energy_tendsto_nhdsWithin_zero
+assert_no_sorry exp_neg_mul_energy_pos_limit_iff
 
 assert_pure_kernel translate
 assert_pure_kernel translate_apply
@@ -411,7 +462,10 @@ assert_pure_kernel schwartzEuclideanTwoPoint_nontrivial_exists
 assert_pure_kernel integralProductSchwartzTwoPoint_ne_zero
 assert_pure_kernel instNontrivialSchwartzEuclideanTwoPoint
 assert_pure_kernel schwartzEuclideanTwoPoint_not_subsingleton
-assert_pure_kernel trivial_twoPoint_blocks_positive_wightman_limit
+assert_pure_kernel zero_on_Ioi_tendsto_nhdsWithin_zero
 assert_pure_kernel zeroSchwartzTwoPoint_blocks_positive_wightman_limit
+assert_pure_kernel zeroSchwartzTwoPoint_semigroup_tendsto_zero
+assert_pure_kernel exp_neg_mul_energy_tendsto_nhdsWithin_zero
+assert_pure_kernel exp_neg_mul_energy_pos_limit_iff
 
 end PhysProof.Physics.QFT.Axioms

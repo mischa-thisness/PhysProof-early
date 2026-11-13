@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import PhysProof.Analysis.UnboundedOperator.BorelPVM
 import PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus
+import PhysProof.Analysis.SpectralTheory.SpectralUniqueness
 import PhysProof.Util.AssertPureKernel
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Util.AssertNoSorry
@@ -25,12 +26,11 @@ semibounded self-adjoint operators:
    definitional `stepApprox` compatibility, plus identity/composition laws for
    `BorelPVM.pushforward`.
 
-2. **Exact diagonal reduction (`offDiagIntegralB_diag`)**:
-   For every `BorelPVM` `E`, vector `ψ : H`, and arbitrary symbol `f : ℝ → ℂ`
-   (requiring no integrability hypothesis), the polarized four-term integral
-   `offDiagIntegralB E f ψ ψ` collapses identically to the single Bochner
-   integral `∫ λ, f λ ∂(scalarPVMMeasureB E ψ)` because `‖1 - I‖ = ‖1 + I‖`
-   cancels the quadrature imaginary shifts identically.
+2. **Diagonal reduction alias (`offDiagIntegralB_diag`)**:
+   Delegates directly to `BorelPVM.offDiagIntegralB_self`
+   (`PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean`) and adds
+   real/imaginary extraction lemmas (`offDiagIntegralB_ofReal_diag`,
+   `re_offDiagIntegralB_ofReal_diag`, `im_offDiagIntegralB_ofReal_diag`).
 
 3. **Real Borel spectral positivity, monotonicity & norm bounds**:
    Real-valued symbols yield real diagonal spectral expectations (`im = 0`),
@@ -38,11 +38,13 @@ semibounded self-adjoint operators:
    `scalarPVMMeasureB E ψ`, and satisfy `‖offDiagIntegralB E f ψ ψ‖ ≤ C * ‖ψ‖ ^ 2`
    whenever `‖f λ‖ ≤ C` almost everywhere.
 
-4. **Laplace / heat-kernel contraction and mass-gap decay**:
+4. **Laplace-symbol contraction and positive-sector decay**:
    For `BorelPVM`s supported on `[0, ∞)` (`E(Iio 0) = 0`) and `0 ≤ t`,
    `‖offDiagIntegralB E (fun λ => (Real.exp (-t * λ) : ℂ)) ψ ψ‖ ≤ ‖ψ‖ ^ 2`,
    refining on `[Δ, ∞)`-supported `BorelPVM`s to exponential decay
-   `≤ Real.exp (-t * Δ) * ‖ψ‖ ^ 2`.
+   `≤ Real.exp (-t * Δ) * ‖ψ‖ ^ 2`. When `0 < Δ`, `SupportedOnIci E Δ` applies
+   to spectral resolutions restricted to a vacuum-subtracted / positive-energy
+   sector `(Ω)⊥`, since any zero-energy vacuum state carries spectral support at `0`.
 -/
 
 set_option autoImplicit false
@@ -58,6 +60,11 @@ in the module was changed.
 * The "heat-kernel contraction and mass-gap decay" bound is an inequality on
   `offDiagIntegralB E (exp(-t·)) ψ ψ`. No operator `H` and no `exp(-tH)` is constructed
   here, and the hypothesis `SupportedOnIci E Δ` with `Δ > 0` excludes a zero-energy vacuum.
+* Update (2026-11-12): Replaced the duplicate bodies of `offDiagIntegralB_diag` and
+  `diracBorelPVM` with 1-line delegations to `BorelPVM.offDiagIntegralB_self`
+  (`BorelGradeCalculus.lean`) and `BorelPVM.dirac` (`SpectralUniqueness.lean`), and made the
+  vacuum-subtracted / positive-energy sector scope explicit in the `SupportedOnIci` and
+  Laplace-decay docstrings.
 -/
 
 noncomputable section
@@ -135,33 +142,13 @@ theorem pushforward_comp (E : BorelPVM H) {f g : ℝ → ℝ}
 
 /-! ## Part II: Diagonal Reduction of `offDiagIntegralB` -/
 
-/-- **Diagonal collapse of `offDiagIntegralB`**: on `(ψ, ψ)`, the four-term
-polarization formula collapses identically to the single diagonal Bochner
-integral against `scalarPVMMeasureB E ψ`, with no integrability hypothesis on `f`. -/
+/-- **Diagonal collapse of `offDiagIntegralB`** (alias delegating directly to
+`BorelPVM.offDiagIntegralB_self` in `BorelGradeCalculus.lean`): on `(ψ, ψ)`, the
+four-term polarization formula equals the single diagonal Bochner integral against
+`scalarPVMMeasureB E ψ`, with no integrability hypothesis on `f`. -/
 theorem offDiagIntegralB_diag (E : BorelPVM H) (f : ℝ → ℂ) (ψ : H) :
-    offDiagIntegralB E f ψ ψ = ∫ t, f t ∂(scalarPVMMeasureB E ψ) := by
-  unfold offDiagIntegralB
-  have hadd : ψ + ψ = (2 : ℂ) • ψ := (two_smul ℂ ψ).symm
-  have hsub : ψ - ψ = (0 : ℂ) • ψ := by rw [sub_self, zero_smul]
-  have hmI : ψ - Complex.I • ψ = (1 - Complex.I) • ψ := by rw [sub_smul, one_smul]
-  have hpI : ψ + Complex.I • ψ = (1 + Complex.I) • ψ := by rw [add_smul, one_smul]
-  have hnormI : ‖(1 : ℂ) - Complex.I‖ = ‖(1 : ℂ) + Complex.I‖ := by
-    have hconj : star ((1 : ℂ) + Complex.I) = (1 : ℂ) - Complex.I := by
-      apply Complex.ext <;> simp
-    rw [← hconj, norm_star]
-  have hquad_cancel :
-      (∫ t, f t ∂(scalarPVMMeasureB E (ψ - Complex.I • ψ))) -
-        (∫ t, f t ∂(scalarPVMMeasureB E (ψ + Complex.I • ψ))) = 0 := by
-    rw [hmI, hpI, integral_scalarPVMMeasureB_smul, integral_scalarPVMMeasureB_smul,
-      hnormI, sub_self]
-  rw [hquad_cancel, zero_mul, add_zero, hadd, hsub,
-    integral_scalarPVMMeasureB_smul, integral_scalarPVMMeasureB_smul]
-  have hnorm2 : ‖(2 : ℂ)‖ = 2 := by norm_num
-  have hnorm0 : ‖(0 : ℂ)‖ = 0 := norm_zero
-  rw [hnorm2, hnorm0]
-  simp only [mul_zero, zero_smul, sub_zero, Complex.real_smul]
-  push_cast
-  ring
+    offDiagIntegralB E f ψ ψ = ∫ t, f t ∂(scalarPVMMeasureB E ψ) :=
+  offDiagIntegralB_self E f ψ
 
 /-- Real-valued symbols integrate to real diagonal matrix elements in `ℂ`. -/
 theorem offDiagIntegralB_ofReal_diag (E : BorelPVM H) (f : ℝ → ℝ) (ψ : H) :
@@ -247,15 +234,17 @@ theorem norm_offDiagIntegralB_diag_le (E : BorelPVM H) {f : ℝ → ℂ}
     ‖offDiagIntegralB E f ψ ψ‖ ≤ C * ‖ψ‖ ^ 2 :=
   norm_offDiagIntegralB_diag_le_of_ae E ψ (Filter.Eventually.of_forall hC)
 
-/-! ## Part IV: Semibounded Support `[c, ∞)` and Laplace / Heat-Kernel Contraction -/
+/-! ## Part IV: Semibounded Support `[c, ∞)` and Laplace-Symbol Bounds -/
 
 /-- A `BorelPVM` is spectrally supported in `[c, ∞)` when its projection onto
-`(-∞, c)` vanishes. -/
+`(-∞, c)` vanishes. Note: for `0 < c`, `SupportedOnIci E c` holds on a
+vacuum-subtracted / positive-energy subspace `(Ω)⊥` rather than on a full QFT
+Hilbert space carrying a zero-energy vacuum state (which has spectral weight at `0`). -/
 def SupportedOnIci (E : BorelPVM H) (c : ℝ) : Prop :=
   E.proj (Set.Iio c) measurableSet_Iio = OrthogonalProjection.zero
 
 /-- Non-negative spectral support `[0, ∞)` (`E((-∞, 0)) = 0`), the spectral
-positivity condition of a physical Hamiltonian `H ≥ 0`. -/
+positivity condition of a physical Hamiltonian `H ≥ 0` (admitting zero-energy states). -/
 def SupportedOnNonneg (E : BorelPVM H) : Prop :=
   SupportedOnIci E 0
 
@@ -277,8 +266,10 @@ theorem ae_le_of_supportedOnIci {E : BorelPVM H} {c : ℝ}
   rw [hset]
   exact scalarPVMMeasureB_Iio_eq_zero hE ψ
 
-/-- **Mass-gap Laplace / heat-kernel decay bound**: for a `BorelPVM` supported in
-`[Δ, ∞)` and Euclidean time `0 ≤ t`,
+/-- **Positive-sector Laplace-symbol decay bound**: for a `BorelPVM` supported in
+`[Δ, ∞)` (for `0 < Δ`, a spectral resolution on a vacuum-subtracted / positive-energy
+sector, since any zero-energy vacuum state sits at `0 ∉ [Δ, ∞)`) and Euclidean time
+`0 ≤ t`,
 `‖offDiagIntegralB E (fun λ => (Real.exp (-t * λ) : ℂ)) ψ ψ‖ ≤ Real.exp (-t * Δ) * ‖ψ‖ ^ 2`. -/
 theorem norm_offDiagIntegralB_laplace_le_of_supportedOnIci
     {E : BorelPVM H} {Δ t : ℝ} (hE : SupportedOnIci E Δ) (ht : 0 ≤ t) (ψ : H) :
@@ -289,7 +280,16 @@ theorem norm_offDiagIntegralB_laplace_le_of_supportedOnIci
   rw [Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
   exact Real.exp_le_exp.mpr (by nlinarith)
 
-/-- **Laplace / heat-kernel contraction bound on `[0, ∞)`**: for a non-negatively
+/-- Alias for `norm_offDiagIntegralB_laplace_le_of_supportedOnIci` naming the
+symbol `exp (-t * ·)` explicitly; for `0 < Δ`, `SupportedOnIci E Δ` applies to
+vectors in a vacuum-subtracted / positive-energy sector. -/
+theorem norm_offDiagIntegralB_exp_neg_mul_le
+    {E : BorelPVM H} {Δ t : ℝ} (hE : SupportedOnIci E Δ) (ht : 0 ≤ t) (ψ : H) :
+    ‖offDiagIntegralB E (fun s => (Real.exp (-t * s) : ℂ)) ψ ψ‖ ≤
+      Real.exp (-t * Δ) * ‖ψ‖ ^ 2 :=
+  norm_offDiagIntegralB_laplace_le_of_supportedOnIci hE ht ψ
+
+/-- **Laplace-symbol contraction bound on `[0, ∞)`**: for a non-negatively
 supported `BorelPVM` (`SupportedOnNonneg E`) and `0 ≤ t`,
 `‖offDiagIntegralB E (fun λ => (Real.exp (-t * λ) : ℂ)) ψ ψ‖ ≤ ‖ψ‖ ^ 2`. -/
 theorem norm_offDiagIntegralB_laplace_le
@@ -297,8 +297,8 @@ theorem norm_offDiagIntegralB_laplace_le
     ‖offDiagIntegralB E (fun s => (Real.exp (-t * s) : ℂ)) ψ ψ‖ ≤ ‖ψ‖ ^ 2 := by
   simpa using norm_offDiagIntegralB_laplace_le_of_supportedOnIci hE ht ψ
 
-/-- Two-sided real expectation bounds `0 ≤ ⟨ψ, e^{-tH} ψ⟩ ≤ ‖ψ‖²` for `[0, ∞)`-supported
-`BorelPVM`s at `0 ≤ t`. -/
+/-- Two-sided real expectation bounds for `offDiagIntegralB E (exp (-t ·)) ψ ψ` on
+`[0, ∞)`-supported `BorelPVM`s at `0 ≤ t`. -/
 theorem re_offDiagIntegralB_laplace_bounds
     {E : BorelPVM H} {t : ℝ} (hE : SupportedOnNonneg E) (ht : 0 ≤ t) (ψ : H) :
     0 ≤ (offDiagIntegralB E (fun s => (Real.exp (-t * s) : ℂ)) ψ ψ).re ∧
@@ -308,47 +308,15 @@ theorem re_offDiagIntegralB_laplace_bounds
 
 /-! ## Part V: Concrete Point-Spectrum `BorelPVM` Witness & Non-Vacuity Probes -/
 
-/-- Atomic / point-spectrum `BorelPVM` concentrated at a single eigenvalue `s₀ : ℝ`:
-projects onto the full space when `s₀ ∈ S` and zero otherwise. -/
-def diracBorelPVM (s₀ : ℝ) : BorelPVM H where
-  proj S _ :=
-    letI := Classical.propDecidable (s₀ ∈ S)
-    if s₀ ∈ S then OrthogonalProjection.id else OrthogonalProjection.zero
-  proj_empty := by simp
-  proj_univ := by simp
-  proj_inter S T _ _ := by
-    classical
-    by_cases hS : s₀ ∈ S <;> by_cases hT : s₀ ∈ T <;>
-      simp [hS, hT, OrthogonalProjection.id, OrthogonalProjection.zero]
-  proj_iUnion_disjoint f _ hdisj x := by
-    classical
-    by_cases hex : ∃ i, s₀ ∈ f i
-    · obtain ⟨i₀, hi₀⟩ := hex
-      have hother : ∀ j, j ≠ i₀ → s₀ ∉ f j := by
-        intro j hj hsj
-        exact Set.disjoint_left.mp (hdisj hj) hsj hi₀
-      have hstab : ∀ n, i₀ + 1 ≤ n →
-          Finset.sum (Finset.range n)
-            (fun i => (if s₀ ∈ f i then OrthogonalProjection.id
-              else (OrthogonalProjection.zero : OrthogonalProjection H)).toClm x) = x := by
-        intro n hn
-        rw [Finset.sum_eq_single i₀]
-        · simp [hi₀, OrthogonalProjection.id]
-        · intro j _ hj
-          simp [hother j hj, OrthogonalProjection.zero]
-        · intro hi₀_not
-          exact False.elim (hi₀_not (Finset.mem_range.mpr (by omega)))
-      have hunion : s₀ ∈ ⋃ i, f i := Set.mem_iUnion.mpr ⟨i₀, hi₀⟩
-      simp only [hunion, ↓reduceIte, OrthogonalProjection.id, ContinuousLinearMap.id_apply]
-      exact tendsto_atTop_of_eventually_const hstab
-    · simp only [not_exists] at hex
-      have hunion : s₀ ∉ ⋃ i, f i := by
-        simp [Set.mem_iUnion, hex]
-      simp [hex, hunion, OrthogonalProjection.zero]
+/-- Atomic / point-spectrum `BorelPVM` concentrated at a single eigenvalue `s₀ : ℝ`,
+delegating directly to the canonical `BorelPVM.dirac` in
+`PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean`. -/
+def diracBorelPVM (s₀ : ℝ) : BorelPVM H :=
+  BorelPVM.dirac s₀
 
 theorem diracBorelPVM_supportedOnIci {c s₀ : ℝ} (hc : c ≤ s₀) :
     SupportedOnIci (diracBorelPVM (H := H) s₀) c := by
-  unfold SupportedOnIci diracBorelPVM
+  unfold SupportedOnIci diracBorelPVM BorelPVM.dirac
   have hnot : s₀ ∉ Set.Iio c := not_lt.mpr hc
   simp [hnot]
 
@@ -423,6 +391,8 @@ assert_no_sorry BorelPVM.ae_le_of_supportedOnIci
 assert_pure_kernel BorelPVM.ae_le_of_supportedOnIci
 assert_no_sorry BorelPVM.norm_offDiagIntegralB_laplace_le_of_supportedOnIci
 assert_pure_kernel BorelPVM.norm_offDiagIntegralB_laplace_le_of_supportedOnIci
+assert_no_sorry BorelPVM.norm_offDiagIntegralB_exp_neg_mul_le
+assert_pure_kernel BorelPVM.norm_offDiagIntegralB_exp_neg_mul_le
 assert_no_sorry BorelPVM.norm_offDiagIntegralB_laplace_le
 assert_pure_kernel BorelPVM.norm_offDiagIntegralB_laplace_le
 assert_no_sorry BorelPVM.re_offDiagIntegralB_laplace_bounds

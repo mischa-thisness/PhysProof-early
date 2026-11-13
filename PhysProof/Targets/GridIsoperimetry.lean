@@ -5,9 +5,14 @@ import PhysProof.Targets.GridIsoperimetry.PerturbationStability
 import PhysProof.Targets.GridIsoperimetry.AbsorptionAndTests
 
 /-!
-# Edge isoperimetry on the open grid and a boundary-squared entropy law
+# Edge isoperimetry on the open grid and a boundary-squared entropy law (Re-Export Hub)
 
-This file proves a uniform edge-isoperimetric inequality on the open `L × L`
+This module is the re-export hub for the five parallelized submodules under
+`PhysProof/Targets/GridIsoperimetry/` (see **Module Sharding & Parallel
+Elaboration DAG** below for exact submodule and section locations, including
+Sections 47–52 cited in `Papers/cluster-area-law/paper.md`).
+
+Together they prove a uniform edge-isoperimetric inequality on the open `L × L`
 grid: for every region `A`,
 
   `2 * min |A| |Aᶜ| ≤ (number of forward edges crossing A)²`,
@@ -73,7 +78,8 @@ What this is and is not:
   (`GridCircuitDepthRobustness.exists_qudit_state_norm_separated_from_bounded_depth`).
   A linear law must therefore restrict which states it covers; `UniformAreaLaw`
   does so through its Hamiltonian, ground-state and gap hypotheses. The checked
-  theorem `isoperimetry_equality_two_by_two` below shows the isoperimetric
+  theorem `isoperimetry_equality_two_by_two` (in
+  `PhysProof/Targets/GridIsoperimetry/Core.lean`) shows the isoperimetric
   constant `2` is attained at `L = 2` (and `GridHalfCut.isoperimetry_equality_halfGrid`
   checks every positive even `L = 2n`).
 
@@ -92,17 +98,37 @@ Proof outline of the isoperimetric inequality:
 
 /-! ## Module Sharding & Parallel Elaboration DAG
 
-`PhysProof.Targets.GridIsoperimetry` re-exports all declarations in
-`namespace PhysProof.GridAreaLaw` across five parallelized submodules:
-- `PhysProof.Targets.GridIsoperimetry.Core`: Discrete IVT, crossing lines/edges,
-  uniform open-grid edge isoperimetry, boundary-squared entropy, MI/CMI/tripartite
-  identities, and thin-strip / `properBox` / `everyLine` bounds.
-- `PhysProof.Targets.GridIsoperimetry.CircuitAndFamilies` (imports `Core` only):
-  Bounded-use edge-circuit (`2 * D * log q`) and multi-family `biUnion` hierarchies.
-- `PhysProof.Targets.GridIsoperimetry.SeparateBoxUnions` (imports `CircuitAndFamilies`):
-  Disjointness-transferred 4-partition CMI and separate-box / dual-`everyLine` bounds.
-- `PhysProof.Targets.GridIsoperimetry.PerturbationStability` (imports `Core` only):
-  Symmetric-difference region/conditioner, `biUnion`, and `Finset.inf` stability.
-- `PhysProof.Targets.GridIsoperimetry.AbsorptionAndTests` (imports `PerturbationStability`):
-  Binary lattice-absorption sharpening and multi-slot perturbation hierarchies.
+`PhysProof.Targets.GridIsoperimetry` is a pure re-export hub containing no
+declarations of its own; all definitions, theorems, and controls in
+`namespace PhysProof.GridAreaLaw` live in the five submodules imported above:
+- `PhysProof/Targets/GridIsoperimetry/Core.lean`: Sections (1)–(10) and core
+  single-region hierarchies — discrete IVT, crossing lines/edges, uniform
+  open-grid edge isoperimetry, `isoperimetry_equality_two_by_two`,
+  boundary-squared entropy, MI/CMI/tripartite identities, and thin-strip /
+  `properBox` / `everyLine` bounds.
+- `PhysProof/Targets/GridIsoperimetry/CircuitAndFamilies.lean` (imports `Core` only):
+  Bounded-use edge-circuit (`2 * D * log q`), multi-region joint
+  dynamical-and-geometric minimum, and finite-family `biUnion` area-law hierarchies.
+- `PhysProof/Targets/GridIsoperimetry/SeparateBoxUnions.lean` (imports `CircuitAndFamilies`):
+  Hypothesis-free narrow-box 4-partition CMI and separate-box (`R₁ × S₁`,
+  `R₂ × S₂`) / dual-`everyLine` complement-intersection hierarchies.
+- `PhysProof/Targets/GridIsoperimetry/PerturbationStability.lean` (imports `Core` only):
+  Symmetric-difference region/conditioner perturbation stability (including
+  Section (45)), Section 46 (`biUnion` perturbation stability), **Section 47**
+  (`Finset.inf` perturbation and co-box Loomis–Whitney transport), and
+  **Section 48** (regional-perturbation combinators & mixed `biUnion` /
+  `Finset.inf` stability).
+- `PhysProof/Targets/GridIsoperimetry/AbsorptionAndTests.lean` (imports `PerturbationStability`):
+  **Section 49** (binary symmetric-difference & relative-complement perturbation
+  stability), **Section 50** (binary intersection & union perturbation stability
+  and absorption sharpening), **Section (51)** (sharp lattice-absorption
+  cardinality & `properBox₂` bounds, absorption CMI & tripartite information),
+  and **Section (52)** (symmetric-difference & relative-complement
+  lattice-absorption sharpening and binary controls).
+
+Readers following citations to `GridIsoperimetry.lean` Sections 47–52 in
+`Papers/cluster-area-law/paper.md` will find Sections 47–48 in
+`PhysProof/Targets/GridIsoperimetry/PerturbationStability.lean` and Sections
+49–52 in `PhysProof/Targets/GridIsoperimetry/AbsorptionAndTests.lean` (all
+re-exported through `import PhysProof.Targets.GridIsoperimetry`).
 -/

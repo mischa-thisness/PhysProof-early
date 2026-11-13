@@ -176,8 +176,8 @@ import Mathlib.Util.AssertNoSorry
 import PhysProof.Mathlib.IteratedTensor
 import PhysProof.Mathlib.SymMapDescent
 import PhysProof.Util.AssertNotAxiom
-import PhysProof.Analysis.MargolusLevitinBound
-import PhysProof.Analysis.OrthogonalizingSpectralEvolution
+import PhysProof.Util.AssertPureKernel
+import PhysProof.Util.AssertNativeCount
 
 noncomputable section
 
@@ -1967,46 +1967,11 @@ theorem reducedPlanckJouleSeconds_pos : 0 < reducedPlanckJouleSeconds := by
   unfold reducedPlanckJouleSeconds
   positivity
 
-/-- A normalized positive-energy spectral distribution whose actual unitary
-phase evolution has zero overlap at time `τ` and finite mean energy `E`.
-
-This replaces the historical opaque predicate with a construction, without
-assuming an energy-time inequality. `OrthogonalizingSpectralEvolution` realizes
-every witness in complex L², proves strong continuity and unitarity, identifies
-its mean energy and overlap, and constructs an equal two-level witness for every
-positive `E`. Continuous and unbounded spectra are allowed. Finite first moment
-is enough; membership in the unbounded Hamiltonian's operator domain is not
-silently imposed. Identifying a particular experimental system with this model
-remains a separate physical premise. -/
-def ArisesFromOrthogonalizingEvolution (E τ : ℝ) : Prop :=
-  OrthogonalizingSpectralEvolution.Witness reducedPlanckJouleSeconds E τ
-
-/-- Mean energy and positive orthogonalization time of a spectral unitary
-quantum evolution. The `arises` field supplies actual spectral data, and the
-Margolus-Levitin lower bound is proved from those data below.
-
-Historical repairs remain relevant: s801 added the physical premise because
-positivity alone implies a false bound; s919 corrected an upward-rounded
-threshold to exact `h/4`. The counterexample to bare positivity is retained.
-The former unwitnessed-by-design marker is retired with the opaque predicate:
-`OrthogonalizingEvolution.twoLevel` now constructs an inhabitant for every
-positive mean energy. -/
-structure OrthogonalizingEvolution where
-  /-- Mean energy above ground state, in joules. -/
-  meanEnergyJoules : ℝ
-  /-- Orthogonalization time, in seconds. -/
-  durationSeconds : ℝ
-  /-- Mean energy is strictly positive. -/
-  meanEnergyJoules_pos : 0 < meanEnergyJoules
-  /-- Duration is strictly positive. -/
-  durationSeconds_pos : 0 < durationSeconds
-  /-- Actual spectral realization of the two parameters. -/
-  arises : ArisesFromOrthogonalizingEvolution meanEnergyJoules durationSeconds
-
 /-- The exact Margolus-Levitin action threshold `πℏ/2 = h/4` in joule-seconds.
 The rational form preserves the existing public constant and its arithmetic
 rounding guards. Before s919 this constant was rounded upward; the sharp
-witness below would refute that older value. -/
+witness in `PhysProof/Analysis/OrthogonalizingSpectralEvolution.lean` would
+refute that older value. -/
 noncomputable def piHbarHalfJouleSeconds : ℝ :=
   (16565175375 / 10000000000) * (10 : ℝ) ^ (-34 : ℤ)
 
@@ -2017,56 +1982,15 @@ theorem pi_mul_reducedPlanck_div_two :
   field_simp [Real.pi_ne_zero]
   ring
 
-/-- The Margolus-Levitin action bound, now a theorem. The historical `_axiom`
-name is retained for downstream source compatibility. Its proof integrates
-`cos x ≥ 1 - (2/π)(x + sin x)` against the spectral probability measure and
-uses the real and imaginary parts of the vanishing overlap. No speed-limit
-inequality is included among the realization premises. -/
-theorem margolus_levitin_action_lower_bound_axiom (e : OrthogonalizingEvolution) :
-    e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds := by
-  rcases e.arises with ⟨μ, hμ, hpos, hint, hmean, horth⟩
-  letI : MeasureTheory.IsProbabilityMeasure μ := hμ
-  have hbound := Analysis.margolus_levitin_spectral_action_bound μ
-    reducedPlanckJouleSeconds e.meanEnergyJoules e.durationSeconds
-    reducedPlanckJouleSeconds_pos e.durationSeconds_pos.le hpos hint hmean
-    (OrthogonalizingSpectralEvolution.cosine_integral_eq_zero μ _ _ horth)
-    (OrthogonalizingSpectralEvolution.sine_integral_eq_zero μ _ _ horth)
-  simpa only [pi_mul_reducedPlanck_div_two] using hbound
-
-/-- Equal superposition of ground energy zero and excited energy `2E`.
-This constructs actual orthogonalizing evolution, rather than requiring a
-speed-limit witness as an input. -/
-noncomputable def OrthogonalizingEvolution.twoLevel (E : ℝ) (hE : 0 < E) :
-    OrthogonalizingEvolution where
-  meanEnergyJoules := E
-  durationSeconds := Real.pi * reducedPlanckJouleSeconds / (2 * E)
-  meanEnergyJoules_pos := hE
-  durationSeconds_pos := OrthogonalizingSpectralEvolution.twoLevel_duration_pos _ _
-    reducedPlanckJouleSeconds_pos hE
-  arises := OrthogonalizingSpectralEvolution.twoLevel_witness _ _
-    reducedPlanckJouleSeconds_pos hE
-
-/-- The existing threshold is attained for every positive mean energy. -/
-theorem OrthogonalizingEvolution.twoLevel_action (E : ℝ) (hE : 0 < E) :
-    (twoLevel E hE).meanEnergyJoules * (twoLevel E hE).durationSeconds =
-      piHbarHalfJouleSeconds := by
-  change E * (Real.pi * reducedPlanckJouleSeconds / (2 * E)) = _
-  rw [OrthogonalizingSpectralEvolution.twoLevel_action _ _ hE.ne',
-    pi_mul_reducedPlanck_div_two]
-
-/-- Concrete nonvacuity of the carrier used by the public bound. -/
-theorem orthogonalizingEvolution_nonempty : Nonempty OrthogonalizingEvolution :=
-  ⟨OrthogonalizingEvolution.twoLevel 1 (by norm_num)⟩
-
-example : (OrthogonalizingEvolution.twoLevel 1 (by norm_num)).meanEnergyJoules = 1 := rfl
-example : ¬ ArisesFromOrthogonalizingEvolution 1 0 :=
-  OrthogonalizingSpectralEvolution.not_witness_zero_time _ _
-
-assert_pure_kernel ArisesFromOrthogonalizingEvolution
-assert_pure_kernel margolus_levitin_action_lower_bound_axiom
-assert_pure_kernel OrthogonalizingEvolution.twoLevel
-assert_pure_kernel OrthogonalizingEvolution.twoLevel_action
-assert_pure_kernel orthogonalizingEvolution_nonempty
+-- NOTE (architecture-layering cleanup, 2026-11-12):
+-- To keep `PhysProof.Axioms.MathLibDebt` strictly in Layer L0 (`Axioms`, zero
+-- upward imports into Layer L1 `Analysis`), the spectral realization carrier
+-- and proved action bound (`ArisesFromOrthogonalizingEvolution`,
+-- `OrthogonalizingEvolution`, `margolus_levitin_action_lower_bound_axiom`,
+-- `OrthogonalizingEvolution.twoLevel`, `OrthogonalizingEvolution.twoLevel_action`,
+-- and `orthogonalizingEvolution_nonempty`) now reside at the bottom of
+-- `PhysProof/Analysis/OrthogonalizingSpectralEvolution.lean` inside
+-- `namespace PhysProof.Axioms` with identical names and signatures.
 
 /-- **The tripwire for the s801 repair: bare positivity is not enough.**
 
@@ -2087,8 +2011,10 @@ mistaking an arbitrary positive pair for an orthogonalizing evolution.
 **Hypothesis form, per the s800 idiom.** It consumes the *statement* of the
 bare-positivity claim and never the (historical) axiom, so the countermodel is
 kernel-checked without a closed proof of `False` entering the environment. The strict
-`assert_pure_kernel` guard below pins that property; the older `assert_not_axiom` pin
-is kept as a record but cannot fail since the 2026-10-22 retirement.
+`assert_pure_kernel` guard below pins that property directly (the older
+`assert_not_axiom` pin against `margolus_levitin_action_lower_bound_axiom` became
+vacuous once that bound was proved as a pure-kernel theorem on 2026-10-22, and
+that theorem now lives in `PhysProof/Analysis/OrthogonalizingSpectralEvolution.lean`).
 
 Related: the same "citation true, transcription false" mechanism refuted
 `weighted_stepFun_L2_convergence` (s800 at `H = ℂ`, s801 in general). There the
@@ -2101,10 +2027,6 @@ theorem margolus_levitin_bare_positivity_yields_false
   norm_num at hb
 
 assert_no_sorry margolus_levitin_bare_positivity_yields_false
-assert_not_axiom margolus_levitin_bare_positivity_yields_false uses
-  margolus_levitin_action_lower_bound_axiom
--- Since the 2026-10-22 retirement `margolus_levitin_action_lower_bound_axiom` is a theorem, so the
--- `assert_not_axiom` pin above can no longer fail; the strict guard below carries the property now.
 assert_pure_kernel margolus_levitin_bare_positivity_yields_false
 
 /-! ## Active vs. Retired Partition of `mathlibDebtItems`
@@ -2236,5 +2158,39 @@ assert_pure_kernel activeMathlibDebtItems_subset
 assert_pure_kernel retiredMathlibDebtItems_subset
 assert_pure_kernel mathlibDebtItems_subset_active_append_retired
 assert_pure_kernel mem_mathlibDebtItems_iff_active_or_retired
+
+-- Compile-time environment check for `MathLibDebt` (Layer L0):
+-- `MathLibDebt.lean` is a pure-kernel L0 catalog + witness library (all 17 live axioms in
+-- `activeMathlibDebtItems` are declared in their domain L1–L3 modules and verified against
+-- the full library environment by `assert_live_axiom_inventory_matches_env` in
+-- `PhysProof/Axioms/LiveAxiomInventory.lean`). Here we verify at compile time that:
+-- 1. Zero `ConstantInfo.axiomInfo` declarations under `PhysProof.*` are introduced locally
+--    in `MathLibDebt` or its L0 imports without being listed in `activeMathlibDebtItems`;
+-- 2. Zero `ConstantInfo.axiomInfo` declarations in the `MathLibDebt` environment appear in
+--    `retiredMathlibDebtItems`.
+run_elab do
+  let env ← Lean.getEnv
+  let mut localOrImportedAxioms : Array Lean.Name := #[]
+  let mut retiredStillAxiom : Array Lean.Name := #[]
+  for (name, cinfo) in env.constants do
+    if let .axiomInfo _ := cinfo then
+      if !PhysProof.NativeCount.isGeneratedNativeAxiom env name then
+        let u := (Lean.privateToUserName? name).getD name
+        if (`PhysProof).isPrefixOf u then
+          let short := match u.eraseMacroScopes with
+            | .str (.str _ parent) "placeholder" => s!"{parent}.placeholder"
+            | .str (.str _ "IsDefEq") child => s!"IsDefEq.{child}"
+            | .str _ s => s
+            | _ => u.toString
+          if retiredMathlibDebtItems.contains short then
+            retiredStillAxiom := retiredStillAxiom.push u
+          if env.getModuleIdxFor? name == none || !activeMathlibDebtItems.contains short then
+            localOrImportedAxioms := localOrImportedAxioms.push u
+  unless retiredStillAxiom.isEmpty do
+    throwError m!"MathLibDebt env check failed: retired entries still declared as \
+      axioms: {retiredStillAxiom.toList}"
+  unless localOrImportedAxioms.isEmpty do
+    throwError m!"MathLibDebt env check failed: unexpected local/L0-imported \
+      PhysProof axioms: {localOrImportedAxioms.toList}"
 
 end PhysProof.Axioms
