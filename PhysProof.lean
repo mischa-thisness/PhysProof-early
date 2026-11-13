@@ -444,6 +444,7 @@ import PhysProof.Targets.GridTwoLayerGapStability
 import PhysProof.Targets.GridTwoLayerGapFidelity
 import PhysProof.Targets.GridTwoLayerPhaseEntropy
 import PhysProof.Targets.GridIsoperimetry
+import PhysProof.Targets.GridAGSP
 import PhysProof.Targets.GridThreeBoxBellControls
 import PhysProof.Targets.GridThreeBoxGHZControls
 import PhysProof.Targets.GridThreeBoxClusterControls
