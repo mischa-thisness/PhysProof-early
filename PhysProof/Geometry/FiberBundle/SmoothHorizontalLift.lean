@@ -567,7 +567,11 @@ theorem su2RotationLift_nontrivial :
     simp [su2RotationLift, Real.cos_pi_div_two] at h00
 
 /-- Genuinely time-varying non-constant skew-Hermitian `su(2)` connection pullback
-`A_sin(t) = !![0, sin t; -sin t, 0]`. -/
+`A_sin(t) = !![0, sin t; -sin t, 0]`.
+
+It is single-generator: all its values commute (it is `su2ConstConnection (sin t) 0`), so
+its lift is an ordinary exponential and the holonomy is abelian. A non-abelian control
+needs values that do not commute. (Integration review, 2026-11-13.) -/
 noncomputable def su2SinConnection (t : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![0, (Real.sin t : ℂ); -(Real.sin t : ℂ), 0]
 

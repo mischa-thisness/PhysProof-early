@@ -608,8 +608,13 @@ theorem meanFieldTemperedWightmanEnhancement_matrixElement_ne_zero :
   simp only [meanFieldWightmanTheory_vacuum, Complex.ofReal_one, one_mul] at hval
   simp at hval
 
-/-- `meanFieldWightmanTheory` has a non-vanishing connected 4-point function (`isNonGaussian`):
-at four copies of `schwartzUnitBump`, `W₄ = 1` whereas the sum of Wick contractions is `3`. -/
+/-- `meanFieldWightmanTheory` satisfies the predicate `isNonGaussian`: at four copies of
+`schwartzUnitBump`, `W₄ = 1` whereas the sum of the three `W₂·W₂` pairings is `3`.
+
+This is not a non-vanishing connected 4-point function. The model is a c-number field with
+`W₁ ≠ 0` and `W₂(f, g) = W₁(f) · W₁(g)`, so every truncated function above order 1 is zero;
+`isNonGaussian` compares `W₄` with the pairings only, which is the connected function only
+when `W₁ = 0`. (Integration review, 2026-11-13.) -/
 theorem meanFieldWightmanTheory_isNonGaussian :
     meanFieldWightmanTheory.isNonGaussian := by
   refine ⟨(), (), (), (), schwartzUnitBump, schwartzUnitBump, schwartzUnitBump,

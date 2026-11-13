@@ -4,7 +4,7 @@ label: O(4)-Invariant Schwartz Yukawa 2-Point Control
 phase: 3
 difficulty: hard
 status: done
-blocks: os_recon
+blocks:
 blockedBy: os_axioms
 desc: >
   Pure-kernel O(d) and O(4) Euclidean-invariant, zero-tadpole, rank >= 2 massive free-scalar
@@ -85,10 +85,11 @@ non-degenerate dynamics:
 - `integralProductSchwartzTwoPoint` (`SchwartzOSTheory.lean`) and `timeKernelForm`
   (`SchwartzPositiveControls.lean`) are rank-1 models on which Cauchy-Schwarz holds with equality
   everywhere;
-- `massiveGaussianSchwartzTwoPoint` (`SchwartzMassiveControl.lean`) has infinite rank and mass-gap
-  semigroup decay, but its kernel `exp(-m |x₀ - y₀| - (1/2) ‖x⃗ - y⃗‖²)` splits time from space by
-  hand and **violates `O(4)` Euclidean rotation invariance** (proved explicitly below in
-  `massiveGaussianKernel_not_o4_invariant`).
+- `massiveGaussianSchwartzTwoPoint` (`SchwartzMassiveControl.lean`) has mass-gap
+  semigroup decay (no rank theorem is proved for it), but its kernel `exp(-m |x₀ - y₀| - (1/2) ‖x⃗ - y⃗‖²)` splits time from space by
+  hand and **violates `O(4)` Euclidean rotation invariance** (proved in
+  `SchwartzMassiveControl.lean`: `massiveGaussianKernel_not_O4_invariant` and
+  `massiveGaussianSchwartzTwoPoint_not_O4_invariant`).
 
 This module constructs the canonical **massive free Euclidean scalar (Yukawa) 2-point Schwinger
 functional** in pure Lean kernel (`0 sorry`, `0` custom axioms):
@@ -128,6 +129,23 @@ prototype: controls before more generic lemmas": no generic lemmas about `OSPreH
 `osTimeTranslate` for arbitrary `B` are added). Extending `S₂` via Wick's theorem to an all-orders
 Gaussian Schwinger family `S_n` across `n : ℕ` and constructing non-Gaussian interacting theories
 remain separate higher-order tasks.
+-/
+
+/-!
+## Scope note (integration review, 2026-11-13)
+
+Added when this module was integrated. It says what the declarations below state.
+
+* "Yukawa" here means the free massive scalar covariance, defined as a Fourier multiplier
+  `((2π)² ‖ξ‖² + m²)⁻¹`. No position-space kernel and no Green identity for `-Δ + m²` is
+  proved; the identification with the propagator is by definition.
+* `yukawa_satisfies_massGapHypotheses` gives a lower bound on the decay rate. The same
+  bundle holds for every rate `0 < m' ≤ m`, and nothing here shows that `m` is the gap.
+* `yukawa_semigroup_decay` is an inequality, not an exact formula; the exact mode scaling
+  is `yukawaLaplaceMode_timeShift`.
+* This module carried its own `swapTimeSpace01` and a second O(4)-breaking theorem for the
+  Gaussian control. They duplicated declarations of `SchwartzMassiveControl.lean` and were
+  removed at integration, because the two modules could not be built together.
 -/
 
 set_option autoImplicit false
@@ -287,8 +305,7 @@ def yukawaPairingGeneral (m : ℝ) (f g : 𝓢(E, ℝ)) : ℝ :=
   (∫ ξ : E, yukawaIntegrand m f g ξ).re
 
 /-- Bilinear massive Euclidean Yukawa 2-point form on `𝓢(E, ℝ)` for `m > 0`.
-(For `m ≤ 0`, we still obtain a linear map via Bochner's default zero integral when needed,
-while `integrable_yukawaIntegrand` supplies linearity unconditionally for `0 < m`.) -/
+Linearity uses `integrable_yukawaIntegrand`, which needs `0 < m`. -/
 def yukawaFormGeneral (m : ℝ) (hm : 0 < m) : 𝓢(E, ℝ) →ₗ[ℝ] 𝓢(E, ℝ) →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ (yukawaPairingGeneral m)
     (fun f₁ f₂ g => by
@@ -1665,59 +1682,6 @@ theorem two_le_rank_osPreHilbert_yukawaForm {m : ℝ} (hm : 0 < m) :
   linarith [ (by ring :
     (c₁ * (c₂ * ip v₀ v₀)) ^ 2 = (c₁ * (c₁ * ip v₀ v₀)) * (c₂ * (c₂ * ip v₀ v₀))) ]
 
-/-- Orthogonal coordinate swap `(x₀, x₁, x₂, x₃) ↦ (x₁, x₀, x₂, x₃)` in `O(4)`. -/
-def swapTimeSpace01 : Spacetime4 ≃ₗᵢ[ℝ] Spacetime4 :=
-  LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap (0 : Fin (4 * 1)) (1 : Fin (4 * 1)))
-
-/-- **Explicit `O(4)` Symmetry Breaking of `massiveGaussianKernel`**:
-Unlike `yukawaForm` (`yukawaForm_o4_invariant`), the axis-split kernel
-`massiveGaussianKernel m (x, y) = exp(-m |x₀ - y₀| - (1/2) ‖x⃗ - y⃗‖²)` from
-`SchwartzMassiveControl.lean` is **not** `O(4)`-invariant at any `m > 0`: swapping `x₀` and `x₁`
-via `swapTimeSpace01 ∈ O(4)` at `x = timeDisp (2 * m + 1)` turns linear exponential decay
-`exp(-m (2m + 1))` into Gaussian decay `exp(-(1/2)(2m + 1)²)`. -/
-theorem massiveGaussianKernel_not_o4_invariant {m : ℝ} (hm : 0 < m) :
-    ¬ ∀ (R : Spacetime4 ≃ₗᵢ[ℝ] Spacetime4) (x : Spacetime4),
-      massiveGaussianKernel m (R x, 0) = massiveGaussianKernel m (x, 0) := by
-  intro hall
-  let t : ℝ := 2 * m + 1
-  have ht_pos : 0 < t := by dsimp [t]; linarith
-  have hval := hall swapTimeSpace01 (timeDisp t)
-  have hc0_rot : coord0 (swapTimeSpace01 (timeDisp t)) = 0 := by
-    change (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ
-      (Equiv.swap (0 : Fin (4 * 1)) (1 : Fin (4 * 1))) (timeDisp t)).ofLp 0 = 0
-    rw [LinearIsometryEquiv.piLpCongrLeft_apply]
-    change (timeDisp t).ofLp ((Equiv.swap (0 : Fin (4 * 1)) (1 : Fin (4 * 1))).symm 0) = 0
-    rw [Equiv.symm_swap, Equiv.swap_apply_left]
-    exact coord1_timeDisp t
-  have hc1_rot : coord1 (swapTimeSpace01 (timeDisp t)) = t := by
-    change (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ
-      (Equiv.swap (0 : Fin (4 * 1)) (1 : Fin (4 * 1))) (timeDisp t)).ofLp 1 = t
-    rw [LinearIsometryEquiv.piLpCongrLeft_apply]
-    change (timeDisp t).ofLp ((Equiv.swap (0 : Fin (4 * 1)) (1 : Fin (4 * 1))).symm 1) = t
-    rw [Equiv.symm_swap, Equiv.swap_apply_right]
-    exact coord0_timeDisp t
-  have hc2_rot : coord2 (swapTimeSpace01 (timeDisp t)) = 0 := by
-    change (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ
-      (Equiv.swap (0 : Fin (4 * 1)) (1 : Fin (4 * 1))) (timeDisp t)).ofLp 2 = 0
-    rw [LinearIsometryEquiv.piLpCongrLeft_apply]
-    change (timeDisp t).ofLp ((Equiv.swap (0 : Fin (4 * 1)) (1 : Fin (4 * 1))).symm 2) = 0
-    rw [Equiv.symm_swap, Equiv.swap_apply_of_ne_of_ne (by decide) (by decide)]
-    exact coord2_timeDisp t
-  have hc3_rot : coord3 (swapTimeSpace01 (timeDisp t)) = 0 := by
-    change (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ
-      (Equiv.swap (0 : Fin (4 * 1)) (1 : Fin (4 * 1))) (timeDisp t)).ofLp 3 = 0
-    rw [LinearIsometryEquiv.piLpCongrLeft_apply]
-    change (timeDisp t).ofLp ((Equiv.swap (0 : Fin (4 * 1)) (1 : Fin (4 * 1))).symm 3) = 0
-    rw [Equiv.symm_swap, Equiv.swap_apply_of_ne_of_ne (by decide) (by decide)]
-    exact coord3_timeDisp t
-  unfold massiveGaussianKernel spatialSqDist at hval
-  simp only [map_zero, sub_zero, hc0_rot, hc1_rot, hc2_rot, hc3_rot,
-    coord0_timeDisp, coord1_timeDisp, coord2_timeDisp, coord3_timeDisp,
-    abs_zero, abs_of_pos ht_pos] at hval
-  have hexp_eq := Real.exp_injective hval
-  dsimp [t] at hexp_eq
-  nlinarith [hm]
-
 /-! ## 5. Inline Verification, Concrete Examples, and Pure-Kernel / No-Sorry Guards -/
 
 #check @yukawaFormGeneral
@@ -1741,7 +1705,6 @@ theorem massiveGaussianKernel_not_o4_invariant {m : ℝ} (hm : 0 < m) :
 #check @yukawaForm_ne_reflectedProductForm
 #check @yukawaForm_ne_timeKernelForm
 #check @two_le_rank_osPreHilbert_yukawaForm
-#check @massiveGaussianKernel_not_o4_invariant
 
 example :
     (∫ t : ℝ in Set.Ioi (0 : ℝ), Real.exp (-1 * t) * Real.cos (0 * t)) = 1 := by
@@ -1764,11 +1727,6 @@ example :
       (PhysProof.OSSchwartz.OSPreHilbert (yukawaForm 1 one_pos)
         (isOSReflectionPositive_yukawaForm one_pos)) :=
   two_le_rank_osPreHilbert_yukawaForm one_pos
-
-example :
-    ¬ ∀ (R : Spacetime4 ≃ₗᵢ[ℝ] Spacetime4) (x : Spacetime4),
-      massiveGaussianKernel 1 (R x, 0) = massiveGaussianKernel 1 (x, 0) :=
-  massiveGaussianKernel_not_o4_invariant one_pos
 
 assert_no_sorry schwartzComplexify
 assert_no_sorry schwartzFourierReal
@@ -1828,8 +1786,6 @@ assert_no_sorry yukawaForm_ne_productTwoPoint
 assert_no_sorry yukawaForm_ne_reflectedProductForm
 assert_no_sorry yukawaForm_ne_timeKernelForm
 assert_no_sorry two_le_rank_osPreHilbert_yukawaForm
-assert_no_sorry swapTimeSpace01
-assert_no_sorry massiveGaussianKernel_not_o4_invariant
 
 assert_pure_kernel schwartzComplexify
 assert_pure_kernel schwartzFourierReal
@@ -1889,7 +1845,5 @@ assert_pure_kernel yukawaForm_ne_productTwoPoint
 assert_pure_kernel yukawaForm_ne_reflectedProductForm
 assert_pure_kernel yukawaForm_ne_timeKernelForm
 assert_pure_kernel two_le_rank_osPreHilbert_yukawaForm
-assert_pure_kernel swapTimeSpace01
-assert_pure_kernel massiveGaussianKernel_not_o4_invariant
 
 end PhysProof.Physics.QFT.Axioms

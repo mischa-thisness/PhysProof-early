@@ -604,6 +604,7 @@ import PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions
 import PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls
 import PhysProof.Physics.QFT.Axioms.SchwartzOSTheory
 import PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl
+import PhysProof.Physics.QFT.Axioms.SchwartzYukawaControl
 import PhysProof.Physics.QFT.Axioms.HaagKastler
 import PhysProof.Physics.QFT.Axioms.HaagKastlerAlgebra
 import PhysProof.Physics.QFT.Axioms.Reconstruction
