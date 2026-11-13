@@ -324,7 +324,6 @@ import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 import PhysProof.Util.AssertNotAxiom
 import PhysProof.Linter
-import PhysProof.Util.AxiomCarriers
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
 import PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
 import PhysProof.Analysis.Distribution.GraphRestrictionDensity
@@ -2158,8 +2157,10 @@ assert_pure_kernel freeScalarField
 assert_pure_kernel freeScalarField_isWightman
 assert_pure_kernel freeScalarField_massGap
 assert_pure_kernel freeScalarField_twoPoint
-assert_axiom_retired "PhysProof.freeScalarField_locality_axiom"
-assert_axiom_retired "freeScalarField_locality_axiom"
+-- The retirement guard `assert_axiom_retired "PhysProof.freeScalarField_locality_axiom"` is in
+-- the root `PhysProof.lean`. It was removed from this file at integration (2026-11-13):
+-- it needs `Util.AxiomCarriers`, and that import made the kernel-trust report tag this
+-- module and 75 modules downstream of it as compiler-trusted.
 
 /-- Actual massive spatial translations cannot all act identically on the
 one-particle space: the coefficient of a nonzero real-test restriction decays. -/
