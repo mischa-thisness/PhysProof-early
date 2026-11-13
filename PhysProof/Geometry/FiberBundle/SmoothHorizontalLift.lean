@@ -10,14 +10,15 @@ phase: 2
 difficulty: medium
 blocks:
 blockedBy: connection, matrix_horizontal_lift
-desc: Choice-free uniqueness of differentiable (pointwise HasDerivAt) matrix horizontal lifts, and a domain-typed NonnegSemigroup.
-relevance: Replaces Classical.choose path-velocity collapse and junk ℝ-totalized semigroups.
-diffRationale: Pure-kernel matrix calculus and monoid algebra. 0 sorrys, 0 custom axioms.
+desc: Choice-free HasDerivAt matrix horizontal-lift uniqueness, C¹ lifts, and NonnegSemigroup.
+relevance: Delegates matrix entry norms to MatrixHorizontalLift, proves C¹ lifts & semigroup law.
+diffRationale: Pure-kernel matrix calculus, ContDiff ℝ 1 regularity, monoid algebra; 0 sorrys.
 ref: Kobayashi & Nomizu Vol. I §II.3; Glimm & Jaffe Ch. 6
 ---
-# Smooth Matrix Horizontal Lift & Domain-Typed Euclidean Semigroups
+# Matrix Horizontal-Lift Uniqueness, $C^1$ Regularity, and Domain-Typed Semigroups
 
-Pure-kernel $C^1$ matrix horizontal-lift uniqueness and `{τ : ℝ // 0 ≤ τ}` semigroup typing.
+Pure-kernel pointwise `HasDerivAt` matrix horizontal-lift uniqueness, genuine `ContDiff ℝ 1`
+($C^1$) regularity for continuous connections, and `{τ : ℝ // 0 ≤ τ}` semigroup typing.
 -/
 
 /- NARRATIVE
@@ -45,6 +46,7 @@ of gauge theory and Euclidean QFT:
    exponential decay `e^{-m τ}` without contradiction.
 -/
 
+import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Star
@@ -58,16 +60,24 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 import Mathlib.Topology.Algebra.Star
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Geometry.FiberBundle.MatrixHorizontalLift
 import PhysProof.Util.AssertPureKernel
 
 /-!
-# Choice-Free $C^1$ Matrix Horizontal-Lift Uniqueness and Non-Negative Semigroup Typing
+# Choice-Free Matrix Horizontal-Lift Uniqueness, $C^1$ Regularity, and Non-Negative Semigroup Typing
 
-1. Choice-free $C^1$ (`HasDerivAt`) matrix horizontal-lift specification on
-   `Matrix (Fin n) (Fin n) ℂ`.
-2. Uniqueness Route I: product-rule pairing with a left-invertible dual frame `η' = η A`.
-3. Uniqueness Route II: Gram-matrix and Frobenius-norm conservation for skew-Hermitian `A`.
-4. Non-constant `SU(2)` horizontal-lift witness (`su2RotationLift`).
+1. Choice-free pointwise-differentiable (`HasDerivAt` / `HasDerivWithinAt`) matrix horizontal-lift
+   specification on `Matrix (Fin n) (Fin n) ℂ` (delegating operator-norm entry bounds and entrywise
+   differentiation to `PhysProof.MatrixHorizontalLift` in `MatrixHorizontalLift.lean`), together
+   with genuine `ContDiff ℝ 1` / `ContDiffOn ℝ 1` ($C^1$) regularity upgrades whenever `A` is
+   continuous.
+2. Uniqueness Route I: product-rule pairing with a left-invertible dual frame `η' = η A`, plus
+   bounded-connection interval uniqueness on `[0, T]` delegated to
+   `PhysProof.MatrixHorizontalLift.matrixLift_unique`.
+3. Uniqueness Route II: Gram-matrix and Frobenius-norm conservation for skew-Hermitian `A`
+   (compare `[0, T]` conservation `PhysProof.MatrixHorizontalLift.matrixLift_star_mul_conserved`).
+4. Concrete `SU(2)` horizontal-lift witnesses: constant single-generator `su2RotationLift` and
+   time-varying non-constant `su2SinLift`, both proved `ContDiff ℝ 1` in pure kernel.
 5. Domain-typed `NonnegSemigroup` on `{τ : ℝ // 0 ≤ τ}` and refutations of `ℝ`-totalization.
 -/
 
@@ -81,6 +91,15 @@ in the module was changed.
 
 * "Smooth" and "C¹" in this module mean pointwise `HasDerivAt`. Continuity of the
   derivative is neither assumed nor proved (the connection `A` is not assumed continuous).
+* Update (2026-11-12): Delegated `matrix_entry_nnnorm_le`, `matrixEntryCLM`, and
+  `hasDerivAt_matrix_entry` to `PhysProof.MatrixHorizontalLift` (`MatrixHorizontalLift.lean`),
+  added `intervalHorizontalLift_zero_unique_of_bounded` delegating to
+  `PhysProof.MatrixHorizontalLift.matrixLift_unique`, clarified pointwise `HasDerivAt` vs `C¹`
+  terminology in docstrings, and proved genuine `ContDiff ℝ 1` / `ContDiffOn ℝ 1` (`C¹`)
+  regularity when `A` is continuous (`contDiff_one_of_horizontalLift_continuous`,
+  `contDiff_one_of_vectorHorizontalLift_continuous`,
+  `contDiffOn_one_of_horizontalLift_continuousOn`), instantiated on both `su2RotationLift` and
+  the time-varying non-constant connection lift `su2SinLift`.
 -/
 
 namespace PhysProof.Geometry.FiberBundle
@@ -105,46 +124,116 @@ local instance instContinuousStarMatrixFin :
         ).toMetricSpace.toPseudoMetricSpace.toUniformSpace).toTopologicalSpace _ :=
   ⟨continuous_id.matrix_conjTranspose⟩
 
-/-! ## 1. Choice-Free $C^1$ Matrix Horizontal-Lift Specification -/
+/-! ## 1. Choice-Free Differentiable Matrix Horizontal-Lift Specification and $C^1$ Regularity -/
 
-/-- Every entry of `M` is bounded in `nnnorm` by its row-sum operator norm `‖M‖₊`. -/
+/-- Every entry of `M` is bounded in `nnnorm` by its row-sum operator norm `‖M‖₊`.
+Delegated directly to `PhysProof.MatrixHorizontalLift.linftyOp_nnnorm_entry_le`
+(`MatrixHorizontalLift.lean`). -/
 theorem matrix_entry_nnnorm_le (M : Matrix (Fin n) (Fin n) ℂ) (i j : Fin n) :
-    ‖M i j‖₊ ≤ ‖M‖₊ := by
-  rw [Matrix.linfty_opNNNorm_def]
-  refine le_trans ?_ (Finset.le_sup (f := fun r => ∑ c, ‖M r c‖₊) (Finset.mem_univ i))
-  exact Finset.single_le_sum (f := fun c => ‖M i c‖₊) (fun _ _ => zero_le)
-    (Finset.mem_univ j)
+    ‖M i j‖₊ ≤ ‖M‖₊ :=
+  PhysProof.MatrixHorizontalLift.linftyOp_nnnorm_entry_le M i j
 
-/-- Coordinate evaluation `(i, j)` on `Matrix (Fin n) (Fin n) ℂ` as a continuous `ℝ`-linear map. -/
+/-- Coordinate evaluation `(i, j)` on `Matrix (Fin n) (Fin n) ℂ` as a continuous `ℝ`-linear map.
+Delegated directly to `PhysProof.MatrixHorizontalLift.entryL` (`MatrixHorizontalLift.lean`). -/
 noncomputable def matrixEntryCLM (i j : Fin n) : Matrix (Fin n) (Fin n) ℂ →L[ℝ] ℂ :=
-  LinearMap.mkContinuous (Matrix.entryLinearMap ℝ ℂ i j) 1 (fun M => by
-    rw [one_mul]
-    exact NNReal.coe_le_coe.mpr (matrix_entry_nnnorm_le M i j))
+  PhysProof.MatrixHorizontalLift.entryL i j
 
 @[simp]
 theorem matrixEntryCLM_apply (i j : Fin n) (M : Matrix (Fin n) (Fin n) ℂ) :
-    matrixEntryCLM i j M = M i j := rfl
+    matrixEntryCLM i j M = M i j :=
+  PhysProof.MatrixHorizontalLift.entryL_apply i j M
 
-/-- Entrywise differentiation of a `HasDerivAt` matrix curve. -/
+/-- Entrywise differentiation of a `HasDerivAt` matrix curve, delegated to
+`PhysProof.MatrixHorizontalLift.hasDerivWithinAt_entry` (`MatrixHorizontalLift.lean`). -/
 theorem hasDerivAt_matrix_entry {γ : ℝ → Matrix (Fin n) (Fin n) ℂ}
     {G : Matrix (Fin n) (Fin n) ℂ} {t : ℝ}
     (hγ : HasDerivAt γ G t) (i j : Fin n) :
     HasDerivAt (fun τ => γ τ i j) (G i j) t :=
-  (matrixEntryCLM i j).hasFDerivAt.comp_hasDerivAt t hγ
+  hasDerivWithinAt_univ.mp
+    (PhysProof.MatrixHorizontalLift.hasDerivWithinAt_entry hγ.hasDerivWithinAt i j)
 
-/-- Choice-free global $C^1$ horizontal-lift predicate along a pulled-back matrix
-connection 1-form `A : ℝ → Matrix (Fin n) (Fin n) ℂ`:
-`γ'(t) = - A(t) * γ(t)` for every `t : ℝ`. -/
+/-- Choice-free global everywhere-differentiable (`HasDerivAt`) horizontal-lift predicate along a
+pulled-back matrix connection 1-form `A : ℝ → Matrix (Fin n) (Fin n) ℂ`:
+`γ'(t) = - A(t) * γ(t)` at every `t : ℝ`.
+(The legacy identifier `IsSmoothMatrixHorizontalLift` is retained for compatibility; when `A` is
+not assumed continuous, this specifies pointwise `HasDerivAt` differentiability everywhere on `ℝ`.
+When `Continuous A` holds, `contDiff_one_of_horizontalLift_continuous` upgrades `γ` to genuine
+`ContDiff ℝ 1 γ`.) -/
 def IsSmoothMatrixHorizontalLift (A : ℝ → Matrix (Fin n) (Fin n) ℂ)
     (γ : ℝ → Matrix (Fin n) (Fin n) ℂ) : Prop :=
   ∀ t : ℝ, HasDerivAt γ (-(A t * γ t)) t
 
-/-- Choice-free interval $C^1$ horizontal-lift predicate on `[a, b]`:
-`γ` is continuous on `[a, b]` and satisfies the right-hand ODE on `[a, b)`. -/
+/-- Choice-free interval horizontal-lift predicate on `[a, b]`:
+`γ` is continuous on `[a, b]` and satisfies the right-hand `HasDerivWithinAt` ODE on `[a, b)`.
+(Compare `contDiffOn_one_of_horizontalLift_continuousOn` for genuine `ContDiffOn ℝ 1` regularity
+when `A` is continuous on `[a, b]` and the two-sided derivative within `[a, b]` holds.) -/
 def IsIntervalMatrixHorizontalLift (A : ℝ → Matrix (Fin n) (Fin n) ℂ)
     (a b : ℝ) (γ : ℝ → Matrix (Fin n) (Fin n) ℂ) : Prop :=
   ContinuousOn γ (Icc a b) ∧
     ∀ t ∈ Ico a b, HasDerivWithinAt γ (-(A t * γ t)) (Ici t) t
+
+/-- **Genuine $C^1$ (`ContDiff ℝ 1`) Regularity for Continuous Matrix Connections:**
+Whenever the pulled-back matrix connection `A : ℝ → Matrix (Fin n) (Fin n) ℂ` is continuous,
+any everywhere-differentiable horizontal lift `γ` (`IsSmoothMatrixHorizontalLift A γ`) is
+automatically $C^1$ (`ContDiff ℝ 1 γ`): pointwise `HasDerivAt` implies `Differentiable ℝ γ`,
+hence `Continuous γ`, so `deriv γ = fun t => -(A t * γ t)` is continuous, which characterizes
+`ContDiff ℝ 1 γ` via `contDiff_one_iff_deriv`. -/
+theorem contDiff_one_of_horizontalLift_continuous
+    {A γ : ℝ → Matrix (Fin n) (Fin n) ℂ}
+    (hA : Continuous A)
+    (hγ : IsSmoothMatrixHorizontalLift A γ) :
+    ContDiff ℝ 1 γ := by
+  have hdiff : Differentiable ℝ γ := fun t => (hγ t).differentiableAt
+  have hcont : ContinuousOn γ univ := hdiff.continuous.continuousOn
+  rw [← contDiffOn_univ]
+  refine (contDiffOn_one_iff_derivWithin uniqueDiffOn_univ).mpr
+    ⟨differentiableOn_univ.mpr hdiff, ?_⟩
+  have hrhs : ContinuousOn (fun t => -(A t * γ t)) univ :=
+    (hA.continuousOn.mul hcont).neg
+  exact hrhs.congr fun t ht =>
+    (hγ t).hasDerivWithinAt.derivWithin (uniqueDiffOn_univ t ht)
+
+/-- **Genuine $C^1$ (`ContDiff ℝ 1`) Regularity for Vector Horizontal Lifts:**
+Whenever `A : ℝ → Matrix (Fin n) (Fin n) ℂ` is continuous under the row-sum operator norm and a
+fiber vector curve `γ : ℝ → (Fin n → ℂ)` satisfies `HasDerivAt γ (-(A t *ᵥ γ t)) t` everywhere,
+`γ` is genuinely $C^1$ (`ContDiff ℝ 1 γ`). -/
+theorem contDiff_one_of_vectorHorizontalLift_continuous
+    {A : ℝ → Matrix (Fin n) (Fin n) ℂ}
+    {γ : ℝ → (Fin n → ℂ)}
+    (hA : Continuous A)
+    (hγ : ∀ t : ℝ, HasDerivAt γ (-(A t *ᵥ γ t)) t) :
+    ContDiff ℝ 1 γ := by
+  have hdiff : Differentiable ℝ γ := fun t => (hγ t).differentiableAt
+  have hcont : Continuous γ := hdiff.continuous
+  have hrhs_cont : Continuous (fun t : ℝ => -(A t *ᵥ γ t)) := by
+    refine Continuous.neg (continuous_pi fun i => ?_)
+    change Continuous (fun t : ℝ => ∑ j : Fin n, A t i j * γ t j)
+    refine Finset.induction_on Finset.univ (by simpa using continuous_const) ?_
+    intro j s hjs ih
+    simp only [Finset.sum_insert hjs]
+    exact (((matrixEntryCLM i j).continuous.comp hA).mul
+      ((continuous_apply j).comp hcont)).add ih
+  rw [← contDiffOn_univ]
+  refine (contDiffOn_one_iff_derivWithin uniqueDiffOn_univ).mpr
+    ⟨differentiableOn_univ.mpr hdiff, ?_⟩
+  exact hrhs_cont.continuousOn.congr fun t ht =>
+    (hγ t).hasDerivWithinAt.derivWithin (uniqueDiffOn_univ t ht)
+
+/-- **Genuine Interval $C^1$ (`ContDiffOn ℝ 1`) Regularity on `[a, b]` (`a < b`):**
+If `A` is continuous on `[a, b]` and `γ` satisfies the horizontal-lift derivative within `[a, b]`
+at every `t ∈ [a, b]`, then `ContDiffOn ℝ 1 γ (Icc a b)`. -/
+theorem contDiffOn_one_of_horizontalLift_continuousOn
+    {A γ : ℝ → Matrix (Fin n) (Fin n) ℂ} {a b : ℝ} (hab : a < b)
+    (hA : ContinuousOn A (Icc a b))
+    (hγ : ∀ t ∈ Icc a b, HasDerivWithinAt γ (-(A t * γ t)) (Icc a b) t) :
+    ContDiffOn ℝ 1 γ (Icc a b) := by
+  have hs : UniqueDiffOn ℝ (Icc a b) := uniqueDiffOn_Icc hab
+  have hdiff : DifferentiableOn ℝ γ (Icc a b) :=
+    fun t ht => (hγ t ht).differentiableWithinAt
+  have hcont : ContinuousOn γ (Icc a b) := hdiff.continuousOn
+  refine (contDiffOn_one_iff_derivWithin hs).mpr ⟨hdiff, ?_⟩
+  have hrhs : ContinuousOn (fun t => -(A t * γ t)) (Icc a b) := (hA.mul hcont).neg
+  exact hrhs.congr fun t ht => (hγ t ht).derivWithin (hs t ht)
 
 /-- Dual right-invariant horizontal-lift equation `η'(t) = η(t) * A(t)` satisfied by
 left-inverses / parallel-transport dual frames. -/
@@ -233,6 +322,20 @@ theorem horizontalLift_unique_of_fundamentalInverse
     {t₀ : ℝ} (h₀ : γ₁ t₀ = γ₂ t₀) :
     ∀ t : ℝ, γ₁ t = γ₂ t :=
   horizontalLift_unique_of_dualLeftInverse hη (fun t => ⟨γ₁ t, h_right_inv t⟩) h₁ h₂ h₀
+
+/-- **Interval Horizontal-Lift Uniqueness on `[0, T]` for Bounded Connections:**
+When `A` is bounded on `[0, T)` (`‖A t‖₊ ≤ C`), uniqueness of interval horizontal lifts on
+`[0, T]` holds for general `gl(n, ℂ)` connections without requiring skew-Hermiticity, delegated
+directly to Grönwall uniqueness `PhysProof.MatrixHorizontalLift.matrixLift_unique`
+(`MatrixHorizontalLift.lean`). -/
+theorem intervalHorizontalLift_zero_unique_of_bounded
+    {A γ₁ γ₂ : ℝ → Matrix (Fin n) (Fin n) ℂ} {T : ℝ} (C : ℝ≥0)
+    (hC : ∀ t ∈ Ico (0 : ℝ) T, ‖A t‖₊ ≤ C)
+    (h₁ : IsIntervalMatrixHorizontalLift A 0 T γ₁)
+    (h₂ : IsIntervalMatrixHorizontalLift A 0 T γ₂)
+    (h0 : γ₁ 0 = γ₂ 0) :
+    EqOn γ₁ γ₂ (Icc 0 T) :=
+  PhysProof.MatrixHorizontalLift.matrixLift_unique A T γ₁ γ₂ C hC h₁.1 h₁.2 h₂.1 h₂.2 h0
 
 /-! ## 3. Pure-Kernel Uniqueness Route II: Skew-Hermitian Unitary Conservation -/
 
@@ -330,10 +433,10 @@ theorem frobeniusNormSq_const_of_skewHermitian
     frobeniusNormSq_eq_re_trace_conjTranspose_mul,
     conjTranspose_mul_self_const_of_skewHermitian hA hγ t t₀]
 
-/-- **Unconditional Global Horizontal-Lift Uniqueness for Skew-Hermitian Connections:**
-For ANY `u(n)`-valued connection pullback `A` (`∀ t, A t + (A t)ᴴ = 0` — without
-assuming continuity bounds on `A` or existence of a fundamental inverse!), any two
-global $C^1$ horizontal lifts `γ₁, γ₂` agreeing at `t₀` are equal everywhere on `ℝ`. -/
+/-- **Global Horizontal-Lift Uniqueness for Skew-Hermitian Connections:**
+For any `u(n)`-valued connection pullback `A` (`∀ t, A t + (A t)ᴴ = 0` — without requiring
+continuity/Lipschitz bounds on `A` or existence of a fundamental inverse), any two global
+pointwise-`HasDerivAt` horizontal lifts `γ₁, γ₂` agreeing at `t₀` are equal everywhere on `ℝ`. -/
 theorem horizontalLift_unique_of_skewHermitian
     {A γ₁ γ₂ : ℝ → Matrix (Fin n) (Fin n) ℂ}
     (hA : IsSkewHermitianConnection A)
@@ -349,7 +452,9 @@ theorem horizontalLift_unique_of_skewHermitian
 
 /-- **Interval Horizontal-Lift Uniqueness on `[a, b]` for Skew-Hermitian Connections:**
 Any two interval horizontal lifts `γ₁, γ₂` on `[a, b]` agreeing at the initial endpoint `a`
-agree at every `t ∈ [a, b]`. -/
+agree at every `t ∈ [a, b]` without requiring a norm bound on `A` (extending the `[0, T]`
+unitarity conservation pattern of `PhysProof.MatrixHorizontalLift.matrixLift_star_mul_conserved`
+to the difference `δ = γ₁ - γ₂` on arbitrary `[a, b]`). -/
 theorem intervalHorizontalLift_unique_of_skewHermitian
     {A γ₁ γ₂ : ℝ → Matrix (Fin n) (Fin n) ℂ} {a b : ℝ}
     (hA : ∀ t ∈ Ico a b, A t + (A t)ᴴ = 0)
@@ -389,14 +494,14 @@ theorem intervalHorizontalLift_unique_of_skewHermitian
 
 end MatrixInstances
 
-/-! ## 4. Non-Trivial Concrete $SU(2)$ Horizontal-Lift Positive Control -/
+/-! ## 4. Non-Trivial Concrete $SU(2)$ Horizontal-Lift Positive Controls ($C^1$ Regularity) -/
 
-/-- Constant non-diagonal `su(2)` connection matrix
+/-- Constant single-generator (`so(2) ⊂ su(2)`) connection matrix
 `A_ω = !![0, ω; -ω, 0]` (real anti-symmetric, hence skew-Hermitian and traceless). -/
 def su2ConstConnection (ω : ℝ) : ℝ → Matrix (Fin 2) (Fin 2) ℂ :=
   fun _ => !![0, (ω : ℂ); -(ω : ℂ), 0]
 
-/-- Explicit smooth `SU(2)` horizontal-lift curve
+/-- Explicit `SU(2)` horizontal-lift curve
 `γ_ω(t) = !![cos(ω t), -sin(ω t); sin(ω t), cos(ω t)]` solving `γ_ω' = - A_ω * γ_ω`. -/
 noncomputable def su2RotationLift (ω : ℝ) (t : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![(Real.cos (ω * t) : ℂ), -(Real.sin (ω * t) : ℂ);
@@ -410,8 +515,8 @@ theorem isSkewHermitian_su2ConstConnection (ω : ℝ) :
   fin_cases i <;> fin_cases j <;>
     simp [su2ConstConnection, Matrix.conjTranspose_apply]
 
-/-- **Positive Control:** `su2RotationLift ω` is a genuine global $C^1$ horizontal lift
-of `su2ConstConnection ω` under the row-sum operator norm, with non-constant holonomy. -/
+/-- **Positive Control:** `su2RotationLift ω` satisfies `IsSmoothMatrixHorizontalLift`
+(everywhere `HasDerivAt`) for `su2ConstConnection ω` under the row-sum operator norm. -/
 theorem isSmoothMatrixHorizontalLift_su2RotationLift (ω : ℝ) :
     IsSmoothMatrixHorizontalLift (su2ConstConnection ω) (su2RotationLift ω) := by
   have : FiniteDimensional ℝ (Matrix (Fin 2) (Fin 2) ℂ) :=
@@ -443,6 +548,13 @@ theorem isSmoothMatrixHorizontalLift_su2RotationLift (ω : ℝ) :
   rw [← hdecompR] at hcomb
   exact hcomb
 
+/-- Genuine $C^1$ (`ContDiff ℝ 1`) regularity of `su2RotationLift ω` under the row-sum operator
+norm, obtained directly from `contDiff_one_of_horizontalLift_continuous`. -/
+theorem contDiff_one_su2RotationLift (ω : ℝ) :
+    ContDiff ℝ 1 (su2RotationLift ω) :=
+  contDiff_one_of_horizontalLift_continuous continuous_const
+    (isSmoothMatrixHorizontalLift_su2RotationLift ω)
+
 /-- Non-triviality witness: at `ω = 1`, `su2RotationLift 1` moves `(1, 0; 0, 1)` at `t = 0`
 to `(0, -1; 1, 0) ≠ 1` at `t = π / 2`. -/
 theorem su2RotationLift_nontrivial :
@@ -453,6 +565,107 @@ theorem su2RotationLift_nontrivial :
   · intro heq
     have h00 := congr_fun (congr_fun heq 0) 0
     simp [su2RotationLift, Real.cos_pi_div_two] at h00
+
+/-- Genuinely time-varying non-constant skew-Hermitian `su(2)` connection pullback
+`A_sin(t) = !![0, sin t; -sin t, 0]`. -/
+noncomputable def su2SinConnection (t : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![0, (Real.sin t : ℂ); -(Real.sin t : ℂ), 0]
+
+/-- Explicit `SU(2)` horizontal-lift curve for the time-varying connection `su2SinConnection`:
+`γ_sin(t) = !![cos(1 - cos t), -sin(1 - cos t); sin(1 - cos t), cos(1 - cos t)]`, solving
+`γ_sin'(t) = - A_sin(t) * γ_sin(t)` with initial value `γ_sin(0) = 1`. -/
+noncomputable def su2SinLift (t : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![(Real.cos (1 - Real.cos t) : ℂ), -(Real.sin (1 - Real.cos t) : ℂ);
+     (Real.sin (1 - Real.cos t) : ℂ),  (Real.cos (1 - Real.cos t) : ℂ)]
+
+/-- `su2SinConnection` is genuinely time-dependent
+(`su2SinConnection 0 ≠ su2SinConnection (π / 2)`). -/
+theorem su2SinConnection_nonconstant :
+    su2SinConnection 0 ≠ su2SinConnection (Real.pi / 2) := by
+  intro heq
+  have h01 := congr_fun (congr_fun heq 0) 1
+  simp [su2SinConnection, Real.sin_pi_div_two] at h01
+
+/-- `su2SinConnection` is continuous under the row-sum operator norm on
+`Matrix (Fin 2) (Fin 2) ℂ`. -/
+theorem continuous_su2SinConnection :
+    Continuous su2SinConnection := by
+  let K₂ : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; -1, 0]
+  have hdecomp : su2SinConnection = fun t : ℝ => Real.sin t • K₂ := by
+    funext t
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [su2SinConnection, K₂, Complex.real_smul]
+  rw [hdecomp]
+  exact Real.continuous_sin.smul continuous_const
+
+/-- `su2SinConnection` is skew-Hermitian at every `t : ℝ`. -/
+theorem isSkewHermitian_su2SinConnection :
+    IsSkewHermitianConnection su2SinConnection := by
+  intro t
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [su2SinConnection, Matrix.conjTranspose_apply, ← Complex.ofReal_sin]
+
+/-- `su2SinLift` satisfies `IsSmoothMatrixHorizontalLift su2SinConnection su2SinLift` everywhere. -/
+theorem isSmoothMatrixHorizontalLift_su2SinLift :
+    IsSmoothMatrixHorizontalLift su2SinConnection su2SinLift := by
+  have : FiniteDimensional ℝ (Matrix (Fin 2) (Fin 2) ℂ) :=
+    inferInstanceAs (Module.Finite ℝ (Fin 2 → Fin 2 → ℂ))
+  intro t
+  let I₂ : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, 1]
+  let J₂ : Matrix (Fin 2) (Fin 2) ℂ := !![0, -1; 1, 0]
+  have hdecompR : su2SinLift =
+      fun τ : ℝ => Real.cos (1 - Real.cos τ) • I₂ + Real.sin (1 - Real.cos τ) • J₂ := by
+    funext τ
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [su2SinLift, I₂, J₂, Complex.real_smul]
+  have htheta := (hasDerivAt_const t (1 : ℝ)).fun_sub (Real.hasDerivAt_cos t)
+  rw [zero_sub, neg_neg] at htheta
+  have hcos : HasDerivAt (fun τ : ℝ => Real.cos (1 - Real.cos τ))
+      (-Real.sin (1 - Real.cos t) * Real.sin t) t :=
+    HasDerivAt.comp (h₂ := Real.cos) t (Real.hasDerivAt_cos (1 - Real.cos t)) htheta
+  have hsin : HasDerivAt (fun τ : ℝ => Real.sin (1 - Real.cos τ))
+      (Real.cos (1 - Real.cos t) * Real.sin t) t :=
+    HasDerivAt.comp (h₂ := Real.sin) t (Real.hasDerivAt_sin (1 - Real.cos t)) htheta
+  have hcomb : HasDerivAt
+      (fun τ : ℝ => Real.cos (1 - Real.cos τ) • I₂ + Real.sin (1 - Real.cos τ) • J₂)
+      ((-Real.sin (1 - Real.cos t) * Real.sin t) • I₂ +
+        (Real.cos (1 - Real.cos t) * Real.sin t) • J₂) t :=
+    (hcos.smul_const I₂).add (hsin.smul_const J₂)
+  have hrhs : -(su2SinConnection t * su2SinLift t) =
+      (-Real.sin (1 - Real.cos t) * Real.sin t) • I₂ +
+        (Real.cos (1 - Real.cos t) * Real.sin t) • J₂ := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [su2SinConnection, su2SinLift, I₂, J₂, Complex.real_smul] <;> ring
+  rw [← hrhs] at hcomb
+  rw [← hdecompR] at hcomb
+  exact hcomb
+
+/-- **Concrete Non-Constant $C^1$ Positive Control:** `su2SinLift` is genuinely `ContDiff ℝ 1`
+under the row-sum operator norm, proved via `contDiff_one_of_horizontalLift_continuous` from
+`continuous_su2SinConnection` and `isSmoothMatrixHorizontalLift_su2SinLift`. -/
+theorem contDiff_one_su2SinLift :
+    ContDiff ℝ 1 su2SinLift :=
+  contDiff_one_of_horizontalLift_continuous continuous_su2SinConnection
+    isSmoothMatrixHorizontalLift_su2SinLift
+
+/-- `su2SinLift` starts at the identity `1` at `t = 0` and reaches a non-trivial group element
+`!![cos 1, -sin 1; sin 1, cos 1] ≠ 1` at `t = π / 2` (since `sin 1 > 0`). -/
+theorem su2SinLift_nontrivial :
+    su2SinLift 0 = 1 ∧ su2SinLift (Real.pi / 2) ≠ su2SinLift 0 := by
+  refine ⟨?_, ?_⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [su2SinLift]
+  · intro heq
+    have h10 := congr_fun (congr_fun heq 1) 0
+    simp only [su2SinLift, Real.cos_pi_div_two, sub_zero, Real.cos_zero, sub_self,
+      Real.sin_zero, Matrix.of_apply, Matrix.cons_val_one, Matrix.cons_val_zero,
+      Complex.ofReal_zero, Complex.ofReal_eq_zero] at h10
+    have hpos : 0 < Real.sin 1 :=
+      Real.sin_pos_of_pos_of_lt_pi zero_lt_one (by linarith [Real.two_le_pi])
+    exact hpos.ne' h10
 
 /-! ## 5. Domain-Typed Euclidean Semigroups on `{τ : ℝ // 0 ≤ τ}` -/
 
@@ -611,12 +824,21 @@ theorem scalarMassSemigroup_refutes_totalization {m : ℝ} (hm : 0 < m) :
 /-! ## 6. Inline Type-Checks & Concrete Instantiations -/
 
 #check @IsSmoothMatrixHorizontalLift
+#check @contDiff_one_of_horizontalLift_continuous
+#check @contDiff_one_of_vectorHorizontalLift_continuous
+#check @contDiffOn_one_of_horizontalLift_continuousOn
 #check @horizontalLift_unique_of_dualLeftInverse
 #check @horizontalLift_unique_of_fundamentalInverse
+#check @intervalHorizontalLift_zero_unique_of_bounded
 #check @hasDerivAt_conjTranspose_mul_self_zero
 #check @horizontalLift_unique_of_skewHermitian
 #check @intervalHorizontalLift_unique_of_skewHermitian
 #check @isSmoothMatrixHorizontalLift_su2RotationLift
+#check @contDiff_one_su2RotationLift
+#check @su2SinConnection_nonconstant
+#check @isSmoothMatrixHorizontalLift_su2SinLift
+#check @contDiff_one_su2SinLift
+#check @su2SinLift_nontrivial
 #check @NonnegSemigroup
 #check @ContractiveEuclideanSemigroup
 #check @not_forall_add_totalizeWithId
@@ -633,6 +855,16 @@ example (ω : ℝ) (γ : ℝ → Matrix (Fin 2) (Fin 2) ℂ)
     (isSkewHermitian_su2ConstConnection ω) hγ
     (isSmoothMatrixHorizontalLift_su2RotationLift ω) h0 t
 
+-- Concrete instantiation: any global horizontal lift of the time-varying `su2SinConnection`
+-- starting at `1` at `t = 0` equals `su2SinLift` everywhere and is `ContDiff ℝ 1`!
+example (γ : ℝ → Matrix (Fin 2) (Fin 2) ℂ)
+    (hγ : IsSmoothMatrixHorizontalLift su2SinConnection γ)
+    (h0 : γ 0 = su2SinLift 0) :
+    ContDiff ℝ 1 γ ∧ ∀ t : ℝ, γ t = su2SinLift t :=
+  ⟨contDiff_one_of_horizontalLift_continuous continuous_su2SinConnection hγ,
+   horizontalLift_unique_of_skewHermitian isSkewHermitian_su2SinConnection
+     hγ isSmoothMatrixHorizontalLift_su2SinLift h0⟩
+
 -- Concrete instantiation: `m = 1` Euclidean semigroup refutes ℝ-totalization.
 example :
     ¬ (∀ t s : ℝ,
@@ -648,11 +880,15 @@ end PhysProof.Geometry.FiberBundle
 namespace PhysProof.Geometry.FiberBundle
 assert_no_sorry matrix_entry_nnnorm_le
 assert_no_sorry hasDerivAt_matrix_entry
+assert_no_sorry contDiff_one_of_horizontalLift_continuous
+assert_no_sorry contDiff_one_of_vectorHorizontalLift_continuous
+assert_no_sorry contDiffOn_one_of_horizontalLift_continuousOn
 assert_no_sorry isSmoothMatrixHorizontalLift_sub
 assert_no_sorry hasDerivAt_dual_mul_horizontalLift
 assert_no_sorry dual_mul_horizontalLift_const
 assert_no_sorry horizontalLift_unique_of_dualLeftInverse
 assert_no_sorry horizontalLift_unique_of_fundamentalInverse
+assert_no_sorry intervalHorizontalLift_zero_unique_of_bounded
 assert_no_sorry hasDerivAt_conjTranspose_mul_self_zero
 assert_no_sorry conjTranspose_mul_self_const_of_skewHermitian
 assert_no_sorry frobeniusNormSq_eq_re_trace_conjTranspose_mul
@@ -662,7 +898,14 @@ assert_no_sorry horizontalLift_unique_of_skewHermitian
 assert_no_sorry intervalHorizontalLift_unique_of_skewHermitian
 assert_no_sorry isSkewHermitian_su2ConstConnection
 assert_no_sorry isSmoothMatrixHorizontalLift_su2RotationLift
+assert_no_sorry contDiff_one_su2RotationLift
 assert_no_sorry su2RotationLift_nontrivial
+assert_no_sorry su2SinConnection_nonconstant
+assert_no_sorry continuous_su2SinConnection
+assert_no_sorry isSkewHermitian_su2SinConnection
+assert_no_sorry isSmoothMatrixHorizontalLift_su2SinLift
+assert_no_sorry contDiff_one_su2SinLift
+assert_no_sorry su2SinLift_nontrivial
 assert_no_sorry totalizeWithId_ne_at_one_neg_one
 assert_no_sorry not_forall_add_totalizeWithId
 assert_no_sorry totalizeWithId_ne_at_two_neg_one
@@ -671,11 +914,15 @@ assert_no_sorry scalarMassSemigroup_refutes_totalization
 
 assert_pure_kernel matrix_entry_nnnorm_le
 assert_pure_kernel hasDerivAt_matrix_entry
+assert_pure_kernel contDiff_one_of_horizontalLift_continuous
+assert_pure_kernel contDiff_one_of_vectorHorizontalLift_continuous
+assert_pure_kernel contDiffOn_one_of_horizontalLift_continuousOn
 assert_pure_kernel isSmoothMatrixHorizontalLift_sub
 assert_pure_kernel hasDerivAt_dual_mul_horizontalLift
 assert_pure_kernel dual_mul_horizontalLift_const
 assert_pure_kernel horizontalLift_unique_of_dualLeftInverse
 assert_pure_kernel horizontalLift_unique_of_fundamentalInverse
+assert_pure_kernel intervalHorizontalLift_zero_unique_of_bounded
 assert_pure_kernel hasDerivAt_conjTranspose_mul_self_zero
 assert_pure_kernel conjTranspose_mul_self_const_of_skewHermitian
 assert_pure_kernel frobeniusNormSq_eq_re_trace_conjTranspose_mul
@@ -685,7 +932,14 @@ assert_pure_kernel horizontalLift_unique_of_skewHermitian
 assert_pure_kernel intervalHorizontalLift_unique_of_skewHermitian
 assert_pure_kernel isSkewHermitian_su2ConstConnection
 assert_pure_kernel isSmoothMatrixHorizontalLift_su2RotationLift
+assert_pure_kernel contDiff_one_su2RotationLift
 assert_pure_kernel su2RotationLift_nontrivial
+assert_pure_kernel su2SinConnection_nonconstant
+assert_pure_kernel continuous_su2SinConnection
+assert_pure_kernel isSkewHermitian_su2SinConnection
+assert_pure_kernel isSmoothMatrixHorizontalLift_su2SinLift
+assert_pure_kernel contDiff_one_su2SinLift
+assert_pure_kernel su2SinLift_nontrivial
 assert_pure_kernel totalizeWithId_ne_at_one_neg_one
 assert_pure_kernel not_forall_add_totalizeWithId
 assert_pure_kernel totalizeWithId_ne_at_two_neg_one
