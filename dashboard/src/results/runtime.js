@@ -1,7 +1,56 @@
 export const RESULTS_JS = String.raw`
 (function(){
   'use strict';
+  function syncXray(force){
+    var on=force===undefined?!document.body.classList.contains('epistemic-xray'):!!force;
+    document.body.classList.toggle('epistemic-xray',on);
+    try{sessionStorage.setItem('pp.epistemicXray',on?'1':'0');}catch(_){}
+    var btn=document.getElementById('result-xray-btn');
+    if(btn)btn.setAttribute('aria-pressed',on?'true':'false');
+    return on;
+  }
   function init(){
+    var savedXray=false;
+    try{savedXray=sessionStorage.getItem('pp.epistemicXray')==='1';}catch(_){}
+    if(savedXray)syncXray(true);
+    var xrayBtn=document.getElementById('result-xray-btn');
+    if(xrayBtn){xrayBtn.addEventListener('click',function(){syncXray();});}
+    document.addEventListener('keydown',function(e){
+      if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;
+      var ae=document.activeElement;
+      if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.tagName==='SELECT'||ae.isContentEditable))return;
+      if(e.key==='x'||e.key==='X')syncXray();
+    });
+
+    // Interactive 4-Axis Honesty Prism tooltips
+    var prismTip=document.getElementById('result-prism-tooltip');
+    var prismChips=Array.from(document.querySelectorAll('.prism-axis-chip'));
+    if(prismTip&&prismChips.length){
+      var activatePrism=function(chip){
+        prismChips.forEach(function(c){c.classList.toggle('is-active',c===chip);});
+        prismTip.textContent=chip.getAttribute('data-prism-tip')||'';
+      };
+      prismChips.forEach(function(chip){
+        chip.addEventListener('mouseenter',function(){activatePrism(chip);});
+        chip.addEventListener('focus',function(){activatePrism(chip);});
+        chip.addEventListener('click',function(){activatePrism(chip);});
+      });
+    }
+
+    // Bidirectional Equation-to-Kernel Term Pinning ([data-lean-decl])
+    function pinLeanDecl(decl){
+      document.querySelectorAll('[data-lean-decl]').forEach(function(el){
+        el.classList.toggle('is-lean-pinned',!!decl&&el.getAttribute('data-lean-decl')===decl);
+      });
+    }
+    document.querySelectorAll('[data-lean-decl]').forEach(function(el){
+      var d=el.getAttribute('data-lean-decl');
+      el.addEventListener('mouseenter',function(){pinLeanDecl(d);});
+      el.addEventListener('mouseleave',function(){pinLeanDecl('');});
+      el.addEventListener('focusin',function(){pinLeanDecl(d);});
+      el.addEventListener('focusout',function(){pinLeanDecl('');});
+    });
+
     var form=document.querySelector('.result-filters');
     if(form){
       var search=document.getElementById('result-search');

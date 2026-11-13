@@ -118,7 +118,7 @@ stale done entries (819 → 677) — honesty visible as a step down.</p>
   Object.keys(marks).forEach(function(k) {
     var m = marks[k];
     svg.appendChild(el("line", { x1: x(m.ts), y1: H - M.b, x2: x(m.ts), y2: H - M.b + 5, stroke: "#555" }));
-    svg.appendChild(el("text", { x: x(m.ts), y: H - M.b + 18, "text-anchor": "middle", "font-size": 10.5, fill: "#777" }, m.label));
+    svg.appendChild(el("text", { x: x(m.ts), y: H - M.b + 18, "text-anchor": "middle", "font-size": 11, fill: "#777" }, m.label));
   });
   function poly(key, color) {
     var pts = S.map(function(s) { return x(s.ts).toFixed(1) + "," + y(s[key]).toFixed(1); }).join(" ");
@@ -130,7 +130,7 @@ stale done entries (819 → 677) — honesty visible as a step down.</p>
     p.style.animation = "drawin 5s ease-out forwards";
     svg.appendChild(p);
     var last = S[S.length - 1];
-    svg.appendChild(el("text", { x: W - M.r - 3, y: y(last[key]) - 6, "text-anchor": "end", "font-size": 10.5, fill: color }, key === "done" ? "done " + last.done : "nodes " + last.nodes));
+    svg.appendChild(el("text", { x: W - M.r - 3, y: y(last[key]) - 6, "text-anchor": "end", "font-size": 11, fill: color }, key === "done" ? "done " + last.done : "nodes " + last.nodes));
   }
   poly("nodes", "#26a0b8");
   poly("done", "#8b6fe0");

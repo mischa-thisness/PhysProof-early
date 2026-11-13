@@ -60,6 +60,7 @@ const CHROME_CSS = `<style>
 .pp-sat-theme { background: none; border: 1px solid var(--border, #2a2c33); color: var(--text2, #aaa);
   border-radius: 5px; min-width: 34px; min-height: 30px; cursor: pointer; font: inherit; }
 .pp-sat-theme:hover { border-color: var(--amber, #e0a94f); color: var(--amber, #e0a94f); }
+@media (max-width: 960px) { .pp-sat-mast .pp-scale-switcher { display: none !important; } }
 @media (max-width: 640px) { .pp-sat-sib { display: none; } }
 /* The masthead's wordmark replaces the pages' own back link. */
 a.back { display: none !important; }
@@ -225,11 +226,29 @@ function esc(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+const SCALE_LINKS = [
+  { href: '/', label: 'Architecture' },
+  { href: '/atlas', label: '2D Atlas' },
+  { href: '/argon', label: '3D Cosmos' },
+  { href: '/results', label: 'Results' },
+  { href: '/labs', label: 'Labs' },
+];
+
+function scaleSwitcherHtml(activeHref) {
+  return '<nav class="pp-scale-switcher" aria-label="Observatory scale">'
+    + SCALE_LINKS.map(function (item) {
+      const active = item.href === activeHref;
+      return '<a href="' + item.href + '"' + (active ? ' class="is-active" aria-current="page"' : '') + '>' + item.label + '</a>';
+    }).join('')
+    + '</nav>';
+}
+
 function mastheadHtml(page) {
   const sibs = siteSiblings(page.href);
   const secLabel = SITE_SECTIONS[page.section] || '';
   return '<div class="pp-sat-mast" id="pp-sat-mast" role="navigation" aria-label="PhysProof">'
     + '<a class="pp-sat-word" href="/">PhysProof</a>'
+    + scaleSwitcherHtml(page.href)
     + (PAPER_SECTIONS[page.section] ? '<a class="pp-sat-sec pp-back-papers" href="/papers">All papers</a>' : (secLabel ? '<span class="pp-sat-sec">' + esc(secLabel) + '</span>' : ''))
     + '<span class="pp-sat-here">' + esc(page.label) + '</span>'
     + '<span class="pp-sat-sibs">'

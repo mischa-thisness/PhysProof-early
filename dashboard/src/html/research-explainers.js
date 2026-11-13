@@ -172,7 +172,7 @@ const explainers = [
       {label:'Transfer the information bound',text:'S(A)=S(Aᶜ), and complementary mutual information is 2S(A).'}
     ],
     sources:[
-      {label:'Complement-cut mutual information and geometry',path:'PhysProof/Targets/GridIsoperimetry.lean'},
+      {label:'Complement-cut mutual information and geometry (Core.lean in sharded GridIsoperimetry, with sections 45–48 in PerturbationStability.lean and 49–52 in AbsorptionAndTests.lean)',path:'PhysProof/Targets/GridIsoperimetry/Core.lean'},
       {label:'Pure-state complement entropy equality',path:'PhysProof/Physics/Quantum/GridComplementEntropy.lean'},
       {label:'The separate, still-open linear area-law target',path:'PhysProof/Targets/GridAreaLaw.lean'}
     ],

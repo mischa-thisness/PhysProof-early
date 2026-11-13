@@ -10,18 +10,19 @@ export function getArgonShellHtml() {
   <title>PhysProof-Argon — 3D Live Formal Verification Cosmos (WebGL2 + WebAssembly)</title>
   <meta name="description" content="Interactive 3D WebGL2 + WebAssembly live observatory uniting the Proof Atlas, the Milestone Dependency Graph, Live Lean 4 Source Inspector, Cognitive Activity Emitter, 631-Term Glossary, and 28 Companion/Pillar Papers."/>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23050a18' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fbbf24'/%3E%3C/svg%3E"/>
+  <link rel="stylesheet" href="/fonts.css"/>
   <style>
     :root {
       --bg-deep: #040711;
-      --bg-panel: rgba(10, 15, 30, 0.84);
+      --bg-panel: rgba(10, 15, 30, 0.88);
       --bg-panel-solid: #0b1122;
-      --bg-card: rgba(17, 25, 48, 0.72);
-      --bg-card-hover: rgba(26, 38, 72, 0.88);
-      --border-dim: rgba(96, 165, 250, 0.18);
-      --border-bright: rgba(56, 189, 248, 0.52);
+      --bg-card: rgba(17, 25, 48, 0.78);
+      --bg-card-hover: rgba(26, 38, 72, 0.92);
+      --border-dim: rgba(96, 165, 250, 0.22);
+      --border-bright: rgba(56, 189, 248, 0.56);
       --fg-main: #f1f5f9;
-      --fg-dim: #94a3b8;
-      --fg-mute: #64748b;
+      --fg-dim: #cbd5e1;
+      --fg-mute: #94a3b8;
       --cyan: #38bdf8;
       --emerald: #34d399;
       --gold: #fbbf24;
@@ -29,7 +30,8 @@ export function getArgonShellHtml() {
       --violet: #c084fc;
       --indigo: #818cf8;
       --teal: #2dd4bf;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Newsreader', 'Source Serif 4', Georgia, serif;
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', ui-monospace, monospace;
       --argon-top-h: 112px;
       --argon-bottom-h: 48px;
@@ -170,13 +172,42 @@ export function getArgonShellHtml() {
     }
     .argon-brand h1 {
       margin: 0;
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      background: linear-gradient(90deg, #ffffff, #7dd3fc, #c084fc);
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: linear-gradient(90deg, #ffffff, #bae6fd, #e9d5ff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+    .pp-scale-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border-dim);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+    }
+    .pp-scale-switcher a {
+      color: var(--fg-dim);
+      text-decoration: none;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: background 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+    .pp-scale-switcher a:hover {
+      color: #fff;
+      background: rgba(56, 189, 248, 0.14);
+    }
+    .pp-scale-switcher a[aria-current="page"] {
+      color: #040711;
+      background: var(--cyan);
+      font-weight: 700;
     }
     .argon-brand-badge {
       font-family: var(--font-mono);
@@ -735,7 +766,129 @@ export function getArgonShellHtml() {
     .ln-badge-ax { background: rgba(192, 132, 252, 0.25); color: var(--violet); }
     .ln-kw { color: #c084fc; font-weight: 600; }
     .ln-tac { color: #38bdf8; }
-    .ln-com { color: #64748b; font-style: italic; }
+    .ln-com { color: #94a3b8; font-style: italic; }
+
+    /* Semantic No-WebGL2 Fallback Directory */
+    body.argon-fallback-mode {
+      overflow-y: auto;
+      user-select: text;
+    }
+    body.argon-fallback-mode #argon-gl-canvas,
+    body.argon-fallback-mode #argon-3d-labels,
+    body.argon-fallback-mode #argon-left-dock,
+    body.argon-fallback-mode #argon-right-dock,
+    body.argon-fallback-mode #argon-3d-nav-hint,
+    body.argon-fallback-mode #argon-mobile-dock-bar {
+      display: none !important;
+    }
+    #argon-fallback {
+      position: relative;
+      z-index: 20;
+      max-width: 980px;
+      margin: calc(var(--argon-top-h, 112px) + 20px) auto 80px;
+      padding: 0 20px;
+      user-select: text;
+    }
+    .argon-fb-wrap {
+      background: var(--bg-panel-solid);
+      border: 1px solid var(--border-dim);
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+    }
+    .argon-fb-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .argon-fb-head h2 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      margin: 6px 0 10px;
+      color: var(--fg-main);
+    }
+    .argon-fb-head p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--fg-dim);
+      margin: 0 0 14px;
+    }
+    .argon-fb-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .argon-fb-links a {
+      color: var(--cyan);
+      text-decoration: none;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-dim);
+      background: rgba(15, 23, 42, 0.85);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .argon-fb-links a:hover { border-color: var(--cyan); color: #fff; }
+    .argon-fb-search-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .argon-fb-search-row label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-mute);
+    }
+    .argon-fb-search-row input {
+      background: #060a17;
+      border: 1px solid var(--border-dim);
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: var(--fg-main);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .argon-fb-cluster {
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      background: var(--bg-card);
+    }
+    .argon-fb-cluster summary {
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .argon-fb-cluster summary span {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--fg-mute);
+    }
+    .argon-fb-gloss {
+      font-size: 12.5px;
+      color: var(--fg-dim);
+      margin: 8px 0;
+    }
+    .argon-fb-list {
+      margin: 8px 0 4px;
+      padding-left: 18px;
+      line-height: 1.65;
+    }
+    .argon-fb-list a { color: var(--cyan); text-decoration: none; }
+    .argon-fb-list a:hover { text-decoration: underline; }
+    .argon-fb-meta { font-size: 12px; color: var(--fg-mute); }
+    .argon-fb-papers { margin-top: 20px; }
+    .argon-fb-papers h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 10px; }
+    .argon-fb-paper-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
     /* Papers & Glossary Cards */
     .argon-studio-toolbar {
@@ -1199,17 +1352,25 @@ export function getArgonShellHtml() {
     <div id="argon-boot-status" style="font-family:var(--font-mono);font-size:12px;color:var(--cyan)">Initializing WebGL2 + WebAssembly kernel…</div>
   </div>
 
-  <!-- Full-Viewport WebGL2 3D Canvas & Projected Label Layer -->
+  <!-- Full-Viewport WebGL2 3D Canvas, Projected Label Layer & Semantic Fallback -->
   <canvas id="argon-gl-canvas"></canvas>
   <div id="argon-3d-labels"></div>
+  <main id="argon-fallback" hidden aria-label="PhysProof-Argon Semantic Directory Fallback"></main>
 
   <!-- Top Command Header & Interactive 11-Stat Lens Bar -->
   <header id="argon-top-bar">
     <div class="argon-brand-row">
       <div class="argon-brand">
         <div class="argon-orb"></div>
-        <h1>PHYSPROOF · ARGON 3D</h1>
+        <h1>PhysProof · Argon 3D</h1>
         <span class="argon-brand-badge">WASM + WebGL2 LIVE</span>
+        <nav class="pp-scale-switcher" aria-label="Observatory Scale Switcher">
+          <a href="/" title="Live Architecture &amp; Dependency Observatory">Architecture</a>
+          <a href="/atlas" title="2D Polar Proof Atlas">2D Atlas</a>
+          <a href="/argon" aria-current="page" title="3D Formal Verification Cosmos">3D Cosmos</a>
+          <a href="/results" title="Plain-English Verified Results">Results</a>
+          <a href="/labs" title="Interactive Mathematical Proof Labs">Labs</a>
+        </nav>
       </div>
 
       <div class="argon-controls-row">
@@ -1334,12 +1495,18 @@ export function getArgonShellHtml() {
       <span class="argon-ev-pill">ARGON 3D</span>
       <span class="argon-banner-msg">Click any 3D declaration sphere or Milestone Citadel to inspect its Lean 4 proof, Premises, Papers, and unlock cascade.</span>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;font-family:var(--font-mono);font-size:10.5px;color:var(--fg-dim);white-space:nowrap">
-      <a href="/atlas" style="color:var(--cyan);text-decoration:none">2D Polar Atlas</a>
+    <div style="display:flex;gap:8px;align-items:center;font-family:var(--font-mono);font-size:11px;color:var(--fg-dim);white-space:nowrap">
+      <a href="/" style="color:var(--fg-dim);text-decoration:none">Architecture</a>
       <span>·</span>
-      <a href="/papers" style="color:var(--gold);text-decoration:none">Papers Gallery</a>
+      <a href="/atlas" style="color:var(--cyan);text-decoration:none">2D Atlas</a>
       <span>·</span>
-      <a href="/glossary" style="color:var(--violet);text-decoration:none">Full Glossary</a>
+      <a href="/results" style="color:var(--emerald);text-decoration:none">Results</a>
+      <span>·</span>
+      <a href="/labs" style="color:var(--teal);text-decoration:none">Labs</a>
+      <span>·</span>
+      <a href="/papers" style="color:var(--gold);text-decoration:none">Papers</a>
+      <span>·</span>
+      <a href="/glossary" style="color:var(--violet);text-decoration:none">Glossary</a>
     </div>
   </footer>
 

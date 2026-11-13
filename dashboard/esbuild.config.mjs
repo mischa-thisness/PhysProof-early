@@ -90,9 +90,16 @@ mkdirSync('dist/argon', { recursive: true });
 writeFileSync('dist/argon/argon.js', ARGON_JS);
 writeFileSync('dist/argon/argon.hash', ARGON_HASH + '\n');
 
+const { PALETTE_GLOSSARY_JSON } = await import('./src/lib/glossary-palette.js');
+
 const atlasVirtualModules = {
   name: 'atlas-virtual-modules',
   setup(b) {
+    b.onResolve({ filter: /\/glossary-palette\.js$/ }, () => ({ path: 'glossary:palette', namespace: 'glossary-palette-virtual' }));
+    b.onLoad({ filter: /.*/, namespace: 'glossary-palette-virtual' }, () => ({
+      contents: 'export const PALETTE_GLOSSARY_JSON = ' + JSON.stringify(PALETTE_GLOSSARY_JSON) + ';\n',
+      loader: 'js',
+    }));
     b.onResolve({ filter: /^argon:client$/ }, (args) => ({ path: args.path, namespace: 'argon-virtual' }));
     b.onLoad({ filter: /.*/, namespace: 'argon-virtual' }, () => ({ contents: ARGON_JS, loader: 'text' }));
     b.onResolve({ filter: /^glossary:client$/ }, (args) => ({ path: args.path, namespace: 'glossary-virtual' }));
@@ -134,6 +141,12 @@ function bundledRoadmap() {
 }
 const BUNDLED_ROADMAP = bundledRoadmap();
 
+// Precompute SPA_CSS_HASH and SPA_JS_HASH at build time so the Cloudflare
+// Worker embeds string literals and never hashes ~2.3 MB on isolate cold start.
+// Uses shell.js's pure-ECMAScript hash so unbundled Node imports of shell.js
+// produce identical SPA_CSS_PATH / SPA_JS_PATH values.
+const { SPA_CSS_HASH: BUILD_SPA_CSS_HASH, SPA_JS_HASH: BUILD_SPA_JS_HASH } = await import('./src/html/shell.js');
+
 // ---------------------------------------------------------------------------
 // Stage 2 — the Worker (unchanged apart from the plugin and the roadmap define).
 // ---------------------------------------------------------------------------
@@ -146,7 +159,11 @@ await build({
   target: 'es2022',
   loader: { '.woff2': 'binary', '.html': 'text', '.md': 'text', '.bib': 'text', '.tex': 'text', '.pdf': 'binary', '.zip': 'binary' },
   plugins: [atlasVirtualModules],
-  define: { __PP_BUNDLED_ROADMAP__: JSON.stringify(BUNDLED_ROADMAP) },
+  define: {
+    __PP_BUNDLED_ROADMAP__: JSON.stringify(BUNDLED_ROADMAP),
+    __BUILD_SPA_CSS_HASH__: JSON.stringify(BUILD_SPA_CSS_HASH),
+    __BUILD_SPA_JS_HASH__: JSON.stringify(BUILD_SPA_JS_HASH),
+  },
   // CRITICAL: minify MUST be true. Changing to false breaks the build output
   // format and causes blank pages in production (Session 163 incident).
   // validate-dashboard-js.js enforces this as a pre-deploy gate.
