@@ -12,13 +12,13 @@ was frozen at session 307 until the session-789 documentation audit.
 
 **Open sorrys: <!-- AUTO-STATE:counts:open -->8<!-- /AUTO-STATE:counts:open -->** (1 attackable now and 7 held for statement review on 2026-11-12, per `.effort-summary.json`), plus <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design admissions (paper-§8 `HonestGaps`, `ChiangTest`, `CompressionIntelligence`, `TaoICM`, `LanguageOfThought`, `Sun`) which are **not** a backlog.
 
-**Honest done: <!-- AUTO-STATE:counts:headline -->650 = 567 genuine + 21 specified + 62 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->**, of <!-- AUTO-STATE:counts:total -->865<!-- /AUTO-STATE:counts:total --> tracked declarations. Silent axiom-discharge count: 0.
+**Honest done: <!-- AUTO-STATE:counts:headline -->650 = 568 genuine + 22 specified + 60 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->**, of <!-- AUTO-STATE:counts:total -->865<!-- /AUTO-STATE:counts:total --> tracked declarations. Silent axiom-discharge count: 0.
 
 **Axioms: <!-- AUTO-STATE:axioms -->96 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 23 · L3 7 · L4 65 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->1.64<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in measured axiom closures of registered validation witnesses (checked receipt reuse permitted; proof dependence is distinct from experimental confirmation, and unregistered rows remain unmeasured).
 
-**Validation benchmark rows: <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->89<!-- /AUTO-STATE:validation-files --> files in 7 domains** (<!-- AUTO-STATE:experiments-passfail -->358 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->). Every physics domain is past the ≥ 20 threshold.
+**Validation benchmark rows: <!-- AUTO-STATE:experiments -->373<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->90<!-- /AUTO-STATE:validation-files --> files in 7 domains** (<!-- AUTO-STATE:experiments-passfail -->366 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->). Every physics domain is past the ≥ 20 threshold.
 
-**Library: <!-- AUTO-STATE:lean-files -->1212<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->686913<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->631<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
+**Library: <!-- AUTO-STATE:lean-files -->1268<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->707133<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->640<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
 
 ---
 
