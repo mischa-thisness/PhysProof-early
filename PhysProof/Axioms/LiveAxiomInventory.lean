@@ -10,19 +10,19 @@ phase: 0
 difficulty: easy
 blocks:
 blockedBy: mathlib_debt, degenerate_statements
-desc: 3-stratum ledger of the 96 live axiom names (17 + 57 + 22). The root build compares it with the environment in both directions.
-relevance: Lists every live `axiom` declared in a PhysProof module; `assert_live_axiom_inventory_matches_env`, run in PhysProof.lean, fails the root build on any mismatch (96 == 96 today).
+desc: 3-stratum ledger of the 95 live axiom names (16 + 57 + 22). The root build compares it with the environment in both directions.
+relevance: Lists every live `axiom` declared in a PhysProof module; `assert_live_axiom_inventory_matches_env`, run in PhysProof.lean, fails the root build on any mismatch (95 == 95 today).
 diffRationale: Pure-kernel decidable ledger arithmetic, disjointness proofs, and Meta env checks.
 ref: PhysProof/Axioms/MathLibDebt.lean; PhysProof/Axioms/DegenerateStatements.lean
 ---
 # Complete Live Axiom Inventory
 
-Kernel-checked partition of all 96 live `axiom` declarations in `PhysProof/`.
+Kernel-checked partition of all 95 live `axiom` declarations in `PhysProof/`.
 -/
 
 /- NARRATIVE
 `MathLibDebt.lean` tracks two historical registries: `mathlibDebtItems` (43 entries,
-split into 17 live `activeMathlibDebtItems` and 26 `retiredMathlibDebtItems`) and
+split into 16 live `activeMathlibDebtItems` and 27 `retiredMathlibDebtItems`) and
 `frontierResearchItems` (59 entries, of which 57 remain live `axiom` declarations and
 2 have been retired to pure-kernel `theorem`s). Across the entire `PhysProof/` tree,
 however, 22 additional live `axiom` declarations stand outside both registries —
@@ -34,7 +34,7 @@ Darwinism axioms.
 This module records those exact 22 declarations in `unlistedLiveAxiomItems` (both as a
 single canonical list and decomposed into five domain-typed category sublists), defines
 `frontierResearchAxiomNames` together with its 57/2 active-vs-retired split, assembles
-the 96-element `allLiveAxiomItems` ledger, and proves `Nodup`, exact cardinalities,
+the 95-element `allLiveAxiomItems` ledger, and proves `Nodup`, exact cardinalities,
 category decomposition, and pairwise `List.Disjoint` theorems in pure kernel.
 -/
 
@@ -49,8 +49,8 @@ import PhysProof.Util.AssertNativeCount
 /-!
 # Complete Live Axiom Inventory
 
-Kernel-checked partition of all 96 live `axiom` declarations in `PhysProof/` across
-`activeMathlibDebtItems` (17), `activeFrontierResearchItems` (57), and
+Kernel-checked partition of all 95 live `axiom` declarations in `PhysProof/` across
+`activeMathlibDebtItems` (16), `activeFrontierResearchItems` (57), and
 `unlistedLiveAxiomItems` (22).
 -/
 
@@ -60,7 +60,8 @@ Kernel-checked partition of all 96 live `axiom` declarations in `PhysProof/` acr
 Added when this module was integrated. It says what the declarations below state; nothing
 in the module was changed.
 
-* `allLiveAxiomItems` is a hand-typed `List String`. The kernel checks its length (96),
+* `allLiveAxiomItems` is a hand-typed `List String`. The kernel checks its length (95; it was 96 until `freeScalarField_locality_axiom`
+  was retired on 2026-11-13),
   `Nodup` and the disjointness of its three parts. Until 2026-11-13 nothing in the build
   compared the list with the axiom constants of the environment. On 2026-11-12 the
   integration review compared it with `.axiom-closure-census.json` by script and found the
@@ -225,10 +226,10 @@ def retiredFrontierResearchItems : List String :=
 def activeFrontierResearchItems : List String :=
   frontierResearchItems.filter (fun name => !retiredFrontierResearchItems.contains name)
 
-/-- Complete ledger of all 96 live `axiom` declarations across `PhysProof/**/*.lean`,
+/-- Complete ledger of all 95 live `axiom` declarations across `PhysProof/**/*.lean`,
 assembled as the disjoint concatenation of the three live strata:
-`activeMathlibDebtItems` (17) + `activeFrontierResearchItems` (57) +
-`unlistedLiveAxiomItems` (22) = 96. -/
+`activeMathlibDebtItems` (16) + `activeFrontierResearchItems` (57) +
+`unlistedLiveAxiomItems` (22) = 95. -/
 def allLiveAxiomItems : List String :=
   activeMathlibDebtItems ++ activeFrontierResearchItems ++ unlistedLiveAxiomItems
 
@@ -317,7 +318,7 @@ theorem disjoint_activeMathlibDebt_frontierResearch :
     List.Disjoint activeMathlibDebtItems frontierResearchAxiomNames := by
   rw [List.Disjoint]; decide
 
-theorem allLiveAxiomCount_eq : allLiveAxiomCount = 96 := by
+theorem allLiveAxiomCount_eq : allLiveAxiomCount = 95 := by
   decide
 
 theorem allLiveAxiomItems_nodup : allLiveAxiomItems.Nodup := by
@@ -508,7 +509,7 @@ private def verifyFullLiveAxiomInventorySync : Lean.Elab.Command.CommandElabM Un
        `PhysProof.*` axioms, found {envAxioms.size} (duplicates: {dupEnv.toList})"
 
 /-- Full two-sided environment equality check (invoke after `import PhysProof`): verifies
-exact bijection (`96 == 96`) between all non-`native_decide` `ConstantInfo.axiomInfo`
+exact bijection (`95 == 95`) between all non-`native_decide` `ConstantInfo.axiomInfo`
 constants under `PhysProof.*` (including `private axiom`s) and `allLiveAxiomItems`,
 checking each stratum (`activeMathlibDebtItems`, `activeFrontierResearchItems`,
 `unlistedLiveAxiomItems`) individually and confirming zero overlap with retired lists. -/

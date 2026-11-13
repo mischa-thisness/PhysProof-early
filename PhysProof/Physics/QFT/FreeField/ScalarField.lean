@@ -5,8 +5,8 @@ phase: 3
 difficulty: hard
 blocks:
 blockedBy: wightman, fock
-desc: Free massive scalar field as a complete WightmanTheory construction in the pure Lean kernel (0 custom axioms) — all 7 Wightman axioms including spacelike locality proved; hasMassGap m proved unconditionally in ScalarMassGapConstruction
-relevance: THE first verification target: the free massive scalar field satisfies all 7 Wightman axioms in the pure Lean kernel with zero custom axioms. Physically its mass gap is the particle mass m; here hasMassGap m is proved conditionally from two spectral hypotheses, while ScalarMassGapConstruction proves hasMassGap m unconditionally in the pure kernel.
+desc: Free massive scalar field as an inhabitant of the repo's WightmanTheory structure with no project axiom: every field of that structure, spacelike locality included, is proved from Lean's three standard axioms. The structure does not state tempered continuity of the field, test-function linearity, hermiticity or vacuum cyclicity, so this is not all of the Wightman axioms. hasMassGap m is proved unconditionally in ScalarMassGapConstruction
+relevance: THE first verification target: the free massive scalar field fills every field of the repo's WightmanTheory structure with zero project axioms (locality was the last axiom, retired 2026-11-13). A full Wightman verification still needs the clauses the structure leaves out. Physically its mass gap is the particle mass m; here hasMassGap m is proved conditionally from two spectral hypotheses, while ScalarMassGapConstruction proves hasMassGap m unconditionally in the pure kernel.
 diffRationale: Requires: mass shell measure, one-particle Hilbert space, Fock space construction, Segal field operators, Wightman functions, and verification of all 7 axioms. Hard but known — the construction is standard.
 integrity: 100
 findings: 0
@@ -32,9 +32,12 @@ example of a Wightman quantum field theory. It describes a single species
 of spinless, non-interacting relativistic particle satisfying the
 Klein-Gordon equation (square + m^2) phi = 0.
 
-This is the first complete QFT construction target: `freeScalarField`
-satisfies all 7 Wightman axioms in the pure Lean kernel (`0` custom axioms,
-no unproved obligations). While the result is standard in
+This is the first QFT construction target: `freeScalarField` fills every field of
+the repo's `WightmanTheory` structure with no project axiom and no unproved
+obligation. That structure does not state tempered continuity of `f ↦ φ(f)`,
+test-function linearity, hermiticity or vacuum cyclicity (see
+`WightmanFreeRealization.lean`), so this is not yet a verification of all the
+Wightman axioms. While the result is standard in
 textbooks, the formalization requires substantial infrastructure: Fock
 space, mass shell measures, operator-valued distributions, and spectral
 analysis of the free Hamiltonian.

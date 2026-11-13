@@ -575,6 +575,7 @@ import PhysProof.Physics.CondensedMatter.TorsionalLocalPotential
 
 -- Physics: QFT Free Fields & Fock Space
 import PhysProof.Physics.QFT.FreeField.FockSpace
+import PhysProof.Physics.QFT.FreeField.ScalarMassShell
 import PhysProof.Physics.QFT.FreeField.ScalarField
 import PhysProof.Physics.QFT.FreeField.PauliJordan
 import PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation
@@ -1831,6 +1832,11 @@ assert_axiom_retired "PhysProof.instT2SpaceE₈"
 -- Session 1013: user-approved final removal of the legacy all-sets spectral chain.
 -- This guards deletion, not a proof of its former all-sets assertion.
 assert_axiom_retired "PhysProof.spectralPVM_exists_axiom"
+
+-- 2026-11-13: `freeScalarField_locality_axiom` is retired by proof. The theorem
+-- `freeScalarField_locality` (ScalarField.lean) has the axiom's exact type and is proved
+-- from two results that were already pure kernel. This guards against re-declaring it.
+assert_axiom_retired "PhysProof.freeScalarField_locality_axiom"
 
 -- Live-axiom inventory (2026-11-13). Every `axiom` declared in a PhysProof module must be
 -- listed in `PhysProof.Axioms.allLiveAxiomItems`, and every listed name must be a live

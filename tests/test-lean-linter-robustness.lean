@@ -15,7 +15,7 @@ import PhysProof.Util.PhysTagAttribute
 Standalone MetaM verification of `PhysProof.Linter`, `PhysProof.Axioms.LiveAxiomInventory`,
 and `PhysProof.Tag`:
 1. `assert_live_axiom_inventory_matches_env` and `assert_live_axiom_inventory_synced` verify
-   exact two-sided (`96 == 96`) bijection between all non-`native_decide`
+   exact two-sided (`95 == 95`) bijection between all non-`native_decide`
    `ConstantInfo.axiomInfo` declarations under `PhysProof.*` (including `private axiom`s) and
    `allLiveAxiomItems` across `import PhysProof`, and fail when an unlisted `PhysProof.*`
    axiom is injected in `withoutModifyingEnv`.
@@ -37,7 +37,7 @@ and `PhysProof.Tag`:
 7. `PhysProof.Tag.addLitRef` normalizes 4-character `STACKS` locators to uppercase.
 -/
 
--- Full-library two-sided environment sync (`96 == 96`) against `import PhysProof`:
+-- Full-library two-sided environment sync (`95 == 95`) against `import PhysProof`:
 assert_live_axiom_inventory_matches_env
 assert_live_axiom_inventory_synced
 
@@ -259,7 +259,7 @@ run_elab do
       {bareClean}"
 
   -- Negative check on `collectEnvPhysProofAxioms` / `allLiveAxiomItems` sync:
-  -- injecting an unlisted `PhysProof.*` axiom in `withoutModifyingEnv` increases count to 97
+  -- injecting an unlisted `PhysProof.*` axiom in `withoutModifyingEnv` increases count to 96
   -- and produces a non-empty unlisted set.
   withoutModifyingEnv do
     addDecl <| Declaration.axiomDecl {
@@ -270,7 +270,7 @@ run_elab do
     }
     let envAx := PhysProof.Axioms.collectEnvPhysProofAxioms (← getEnv)
     let unlisted := envAx.filter fun (_, s) => !PhysProof.Axioms.allLiveAxiomItems.contains s
-    unless envAx.size == 97 && unlisted.map Prod.snd == #["injectedUnlistedAxiom"] do
+    unless envAx.size == 96 && unlisted.map Prod.snd == #["injectedUnlistedAxiom"] do
       throwError m!"[FAIL] Expected injected axiom to surface as 97th unlisted axiom, got \
         size={envAx.size}, unlisted={unlisted}"
 

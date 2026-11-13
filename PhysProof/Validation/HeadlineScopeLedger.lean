@@ -6,7 +6,7 @@ difficulty: easy
 blocks:
 blockedBy: headline_scope_command
 desc: One ledger line for each of the 26 headline theorems listed in docs/pillar-criteria.json. Each line names the source result the theorem's name points at, gives a reviewed grade for how much of that result the Lean statement states, and pins the exact set of non-standard axioms the proof rests on. The build checks the axiom sets; the grades are a two-pass agent review dated 2026-11-12 and no human has reviewed them.
-relevance: A kernel check proves the Lean statement and never checks that the statement is what its name says. PhysProof's two-pass review of Axiom Math's Stacks formalization (Validation/StacksLabelFidelityTest.lean) measured that gap in another AI-written library. This file applies the same reading to PhysProof's own headline theorems and writes the result where the build can hold it: 16 of the 26 rest only on Lean's three standard axioms, 10 rest on project axioms, and no headline is graded as stating the whole of its named source result.
+relevance: A kernel check proves the Lean statement and never checks that the statement is what its name says. PhysProof's two-pass review of Axiom Math's Stacks formalization (Validation/StacksLabelFidelityTest.lean) measured that gap in another AI-written library. This file applies the same reading to PhysProof's own headline theorems and writes the result where the build can hold it: 17 of the 26 rest only on Lean's three standard axioms, 9 rest on project axioms, and no headline is graded as stating the whole of its named source result.
 diffRationale: Pure tracking. 26 headline_scope lines, three negative controls that must fail, one count pin. No declarations, no axioms, no sorry.
 ref: docs/pillar-criteria.json (headline_theorems); PhysProof/Util/HeadlineScope.lean; META/claude-headline-scope-2026-11-12 (both review passes, footprint probe, checker report); META/claude-project/stacks-axiommath-review-2026-11-07.md (option A2)
 links:
@@ -102,7 +102,7 @@ import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannBrainBound
 # PhysProof.Validation.HeadlineScopeLedger
 
 One-line answer: of the 26 pillar headline theorems, none is graded as stating the whole of
-the result it is named for; 16 rest only on Lean's standard axioms and 10 on project axioms.
+the result it is named for; 17 rest only on Lean's standard axioms and 9 on project axioms.
 
 One `headline_scope` line for each of the 26 declarations listed under `headline_theorems`
 in `docs/pillar-criteria.json`.
@@ -130,8 +130,10 @@ None. The file holds 26 `headline_scope` lines, three negative controls and one 
 | `toy_model` | 20 |
 | `special_case`, `statement_only`, `refutes` | 0 |
 
-Sixteen lines have an empty axiom list (11 graded `toy_model`, 5 `clauses`). Ten rest on
-project axioms (9 graded `toy_model`, 1 `conditional_on`), ten distinct axioms in all.
+Seventeen lines have an empty axiom list (12 graded `toy_model`, 5 `clauses`). Nine rest on
+project axioms (8 graded `toy_model`, 1 `conditional_on`), nine distinct axioms in all.
+(Until 2026-11-13 the split was sixteen and ten: `OS_reconstruction_unconditional` rested
+on `freeScalarField_locality_axiom`, which is now a theorem. Its grade is unchanged.)
 
 What the build checks on every build:
 
@@ -171,7 +173,7 @@ grades.** Both passes, with file and line evidence for every line, are in
 ## Where it breaks
 
 * **Nothing checks that a grade is right.** An empty axiom list measures the proof, not
-  the statement: eleven of the sixteen kernel-pure headlines here are graded `toy_model`.
+  the statement: twelve of the seventeen kernel-pure headlines here are graded `toy_model`.
 * **One grade covers two different things.** `toy_model` here covers a substantive,
   kernel-pure result about a stand-in object (`it_from_bit`, a verified program on lists
   of naturals) and also a statement that is true for trivial reasons or restates its own
@@ -183,10 +185,10 @@ grades.** Both passes, with file and line evidence for every line, are in
   statement that one program computes one Boolean function, and both passes said so. It
   is graded `toy_model` because the module also presents it as a spectral-gap detector,
   and its predicate is on lists of naturals.
-* **The proof-kind store measures something else.** Six lines with project axioms in the
+* **The proof-kind store measures something else.** Five lines with project axioms in the
   kernel closure have the `.sorry-db` proof kind `genuine`. That kind is a verdict on
   proof form and never calls Lean (`docs/RIGOR-DETECTORS.md`, session 849). The checker
-  script lists the six.
+  script lists the five.
 * **A grade is dated.** It describes the statement at the commit above. When a statement
   is repaired its line should be re-graded, and the footprint check will force the line
   to be touched if the repair changes the axioms.
