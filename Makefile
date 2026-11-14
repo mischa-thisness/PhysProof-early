@@ -624,6 +624,8 @@ test: test-bound-widening honesty-self-test test-proof-evidence
 	@python3 tests/test-unified-validation.py
 	@python3 scripts/generate-validation-omnibus.py --self-test
 	@python3 tests/test-infra-audit-fixes.py
+	@python3 scripts/lint-name-existence.py --self-test
+	@python3 tests/test-lint-records-namespaces.py
 	@$(MAKE) lean-linter-test --no-print-directory
 	@echo ""
 	@echo "Test umbrella green (gate, lifecycle, release-planning and dashboard checks)"

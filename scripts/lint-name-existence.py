@@ -689,96 +689,326 @@ _MODULE_IDENT_RE = re.compile(r"^PhysProof(?:\.[A-Za-z_][A-Za-z0-9_']*)+$")
 _DECL_NAME_EXTRACT_RE = re.compile(
     r"^([A-Za-z_\u0391-\u03C9][A-Za-z0-9_.'\u00b7\u2070-\u209f\u0391-\u03C9]*)"
 )
+_LEAN_CHAR_LIT_RE = re.compile(
+    r"'(?:[^'\\\n]|\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|[^\n]))'"
+)
+_RECORD_ATTR_MODS_RE = (
+    r"(?:@\[[^\]]*\][ \t]*)*"
+    r"(?:(?:public|private|protected|noncomputable|scoped|local|meta)[ \t]+)*"
+)
+_RECORD_NS_OPEN_RE = re.compile(
+    r"^[ \t]*"
+    + _RECORD_ATTR_MODS_RE
+    + r"namespace[ \t]+([A-Za-z_'«»\u0391-\u03C9][A-Za-z0-9_.'«»\u00b7\u2070-\u209f\u0391-\u03C9]*)[ \t]*$"
+)
+_RECORD_SEC_OPEN_RE = re.compile(
+    r"^[ \t]*"
+    + _RECORD_ATTR_MODS_RE
+    + r"section(?:[ \t]+([A-Za-z_'«»\u0391-\u03C9][A-Za-z0-9_.'«»\u00b7\u2070-\u209f\u0391-\u03C9]*))?[ \t]*$"
+)
+_RECORD_MUTUAL_OPEN_RE = re.compile(
+    r"^[ \t]*" + _RECORD_ATTR_MODS_RE + r"mutual[ \t]*$"
+)
+_RECORD_SCOPE_END_RE = re.compile(
+    r"^[ \t]*end(?:[ \t]+([A-Za-z_'«»\u0391-\u03C9][A-Za-z0-9_.'«»\u00b7\u2070-\u209f\u0391-\u03C9]*))?[ \t]*$"
+)
 
 
-def _load_record_decl_universe(root_dir: str) -> set[str]:
-    """Build the known Lean declaration/token set from `PhysProof/` and `.decl-index.json`."""
+def _strip_lean_comments_and_multiline_strings(src: str) -> str:
+    """Strip nested `/- ... -/` comments, `--` line comments, `"..."` strings
+    (including multi-line strings), `r#"..."#` raw strings, `'c'` char literals,
+    and `` `(...) `` / `` `[...] `` syntax quotations to same-shape whitespace."""
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    depth = 0
+    in_line = False
+    in_str = False
+    in_guillemet = False
+    in_raw = False
+    raw_hashes = 0
+    quote_stack: list[str] = []
+
+    while i < n:
+        c = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if in_guillemet:
+            if c == "»":
+                in_guillemet = False
+                out.append(" " if quote_stack else "»")
+                i += 1
+                continue
+            if c == "\n":
+                in_guillemet = False
+                out.append("\n")
+                i += 1
+                continue
+            out.append(" " if quote_stack else c)
+            i += 1
+            continue
+        if in_line:
+            if c == "\n":
+                in_line = False
+                out.append("\n")
+            else:
+                out.append(" ")
+            i += 1
+            continue
+        if in_raw:
+            if c == '"' and src[i + 1:i + 1 + raw_hashes] == "#" * raw_hashes:
+                out.append(" " * (raw_hashes + 1))
+                i += raw_hashes + 1
+                in_raw = False
+                raw_hashes = 0
+                continue
+            out.append("\n" if c == "\n" else " ")
+            i += 1
+            continue
+        if in_str:
+            if c == "\\" and nxt:
+                out.append(" \n" if nxt == "\n" else "  ")
+                i += 2
+                continue
+            if c == '"':
+                in_str = False
+                out.append(" ")
+                i += 1
+                continue
+            out.append("\n" if c == "\n" else " ")
+            i += 1
+            continue
+        if depth > 0:
+            if c == "/" and nxt == "-":
+                depth += 1
+                out.append("  ")
+                i += 2
+                continue
+            if c == "-" and nxt == "/":
+                depth -= 1
+                out.append("  ")
+                i += 2
+                continue
+            out.append("\n" if c == "\n" else " ")
+            i += 1
+            continue
+        if c == "«":
+            in_guillemet = True
+            out.append(" " if quote_stack else "«")
+            i += 1
+            continue
+        if c == "/" and nxt == "-":
+            depth = 1
+            out.append("  ")
+            i += 2
+            if i < n:
+                out.append("\n" if src[i] == "\n" else " ")
+                i += 1
+            continue
+        if c == "-" and nxt == "-":
+            in_line = True
+            out.append("  ")
+            i += 2
+            continue
+        if c == "r" and (
+            i == 0 or not (src[i - 1].isalnum() or src[i - 1] in "_'«»\u00b7")
+        ):
+            k = 0
+            while i + 1 + k < n and src[i + 1 + k] == "#":
+                k += 1
+            if i + 1 + k < n and src[i + 1 + k] == '"':
+                in_raw = True
+                raw_hashes = k
+                out.append(" " * (k + 2))
+                i += k + 2
+                continue
+        if c == "'" and (
+            i == 0 or not (src[i - 1].isalnum() or src[i - 1] in "_'»\u00b7")
+        ):
+            cm = _LEAN_CHAR_LIT_RE.match(src, i)
+            if cm:
+                out.append(" " * (cm.end() - cm.start()))
+                i = cm.end()
+                continue
+        if c == '"':
+            in_str = True
+            out.append(" ")
+            i += 1
+            continue
+        if c == "`" and nxt in "([":
+            quote_stack.append(")" if nxt == "(" else "]")
+            out.append("  ")
+            i += 2
+            continue
+        if quote_stack:
+            if c in "([":
+                quote_stack.append(")" if c == "(" else "]")
+            elif c in ")]" and c in quote_stack:
+                while quote_stack:
+                    if quote_stack.pop() == c:
+                        break
+            out.append("\n" if c == "\n" else " ")
+            i += 1
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
+class RecordDeclUniverse(set):
+    """Source-derived Lean declaration and namespace universe for `--check-records`."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.qual_decls_and_ns: set[str] = set()
+        self.namespaces: set[str] = set()
+        self.module_decls: dict[str, set[str]] = {}
+
+
+def _pop_scope_frames(
+    scope_stack: list[tuple[str, str | None]], end_name: str | None
+) -> None:
+    """Pop matching scope frame(s) on `end` or `end Foo.Bar` without underflowing."""
+    if not end_name:
+        if scope_stack:
+            scope_stack.pop()
+        return
+    segs = [s for s in end_name.split(".") if s]
+    if not segs:
+        return
+    if (
+        len(scope_stack) >= len(segs)
+        and [nm for _, nm in scope_stack[-len(segs):]] == segs
+    ):
+        del scope_stack[-len(segs):]
+        return
+    # Fallback when unnamed `section` / `mutual` frames sit above matching named frames
+    idx = len(scope_stack)
+    while idx > 0 and scope_stack[idx - 1][1] is None:
+        idx -= 1
+    if idx >= len(segs) and [nm for _, nm in scope_stack[idx - len(segs):idx]] == segs:
+        del scope_stack[idx - len(segs):]
+
+
+def _load_record_decl_universe(root_dir: str) -> RecordDeclUniverse:
+    """Build the Lean declaration/namespace universe strictly from source files
+    (`PhysProof.lean` and `PhysProof/**/*.lean`)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from _lean_comments import strip_comments_and_strings
-    from _lean_decl_re import DECL_RE as CANON_DECL_RE
+    from _lean_decl_re import ATTRS, KINDS, NAME
 
-    known: set[str] = set()
-    di_path = os.path.join(root_dir, ".decl-index.json")
-    if os.path.isfile(di_path):
-        try:
-            with open(di_path, encoding="utf-8") as fh:
-                di = json.load(fh)
-            if isinstance(di, dict):
-                ns_list = di.get("ns") if isinstance(di.get("ns"), list) else []
-                for rows in di.get("o", []) if isinstance(di.get("o"), list) else []:
-                    if not isinstance(rows, list):
-                        continue
-                    for row in rows:
-                        if isinstance(row, list) and len(row) >= 3 and isinstance(row[2], str):
-                            nm = row[2]
-                            known.add(nm)
-                            known.add(nm.split(".")[-1])
-                            if (
-                                len(row) > 3
-                                and isinstance(row[3], int)
-                                and 0 <= row[3] < len(ns_list)
-                                and ns_list[row[3]]
-                            ):
-                                full = f"{ns_list[row[3]]}.{nm}"
-                                known.add(full)
-                                known.add(full.split(".")[-1])
-                for alt_key in ("declarations", "names", "decls"):
-                    val = di.get(alt_key)
-                    if isinstance(val, list):
-                        for item in val:
-                            if isinstance(item, str):
-                                known.add(item)
-                                known.add(item.split(".")[-1])
-                            elif isinstance(item, dict) and item.get("name"):
-                                nm = str(item["name"])
-                                known.add(nm)
-                                known.add(nm.split(".")[-1])
-                    elif isinstance(val, dict):
-                        for nm in val.keys():
-                            known.add(str(nm))
-                            known.add(str(nm).split(".")[-1])
-        except (OSError, json.JSONDecodeError):
-            pass
+    record_kinds = ("class[ \t]+inductive", "class[ \t]+abbrev") + tuple(KINDS)
+    record_decl_re = re.compile(
+        r"^(?P<indent>[ \t]*)"
+        + ATTRS
+        + r"(?:(?:public|private|protected|noncomputable|partial|unsafe|scoped|local|meta)[ \t]+)*"
+        + r"(?P<kind>" + "|".join(record_kinds) + r")\s+" + NAME
+    )
 
-    lean_root = os.path.join(root_dir, "PhysProof")
+    known = RecordDeclUniverse()
     tok_re = re.compile(r"[A-Za-z_\u0391-\u03C9][A-Za-z0-9_.'\u00b7\u2070-\u209f\u0391-\u03C9]*")
+
+    lean_files: list[str] = []
+    root_lean = os.path.join(root_dir, "PhysProof.lean")
+    if os.path.isfile(root_lean):
+        lean_files.append(root_lean)
+    lean_root = os.path.join(root_dir, "PhysProof")
     if os.path.isdir(lean_root):
-        for dirpath, _dirs, files in os.walk(lean_root):
-            for fn in files:
-                if not fn.endswith(".lean"):
+        for dirpath, dirs, files in os.walk(lean_root):
+            dirs.sort()
+            for fn in sorted(files):
+                if fn.endswith(".lean"):
+                    lean_files.append(os.path.join(dirpath, fn))
+
+    for fp in lean_files:
+        try:
+            with open(fp, encoding="utf-8", errors="replace") as fh:
+                raw = fh.read()
+        except OSError:
+            continue
+        rel_mod = os.path.relpath(fp, root_dir).replace(os.sep, "/")
+        stem = os.path.splitext(os.path.basename(fp))[0]
+        mod_decl_set = known.module_decls.setdefault(rel_mod, set())
+
+        clean = _strip_lean_comments_and_multiline_strings(raw)
+        scope_stack: list[tuple[str, str | None]] = []
+        for ln in clean.split("\n"):
+            ns_m = _RECORD_NS_OPEN_RE.match(ln)
+            if ns_m:
+                raw_ns = ns_m.group(1)
+                for seg in raw_ns.split("."):
+                    if seg:
+                        scope_stack.append(("namespace", seg))
+                        active_ns = [
+                            s for kind, s in scope_stack
+                            if kind == "namespace" and s is not None
+                        ]
+                        ns_full = ".".join(active_ns)
+                        known.add(ns_full)
+                        known.namespaces.add(ns_full)
+                        known.qual_decls_and_ns.add(ns_full)
+                continue
+            sec_m = _RECORD_SEC_OPEN_RE.match(ln)
+            if sec_m:
+                sec_nm = sec_m.group(1)
+                if sec_nm:
+                    for seg in sec_nm.split("."):
+                        if seg:
+                            scope_stack.append(("section", seg))
+                else:
+                    scope_stack.append(("section", None))
+                continue
+            if _RECORD_MUTUAL_OPEN_RE.match(ln):
+                scope_stack.append(("mutual", None))
+                continue
+            end_m = _RECORD_SCOPE_END_RE.match(ln)
+            if end_m:
+                _pop_scope_frames(scope_stack, end_m.group(1))
+                continue
+            dm = record_decl_re.match(ln)
+            if dm:
+                nm = re.split(r"\.\{", dm.group("name"))[0].rstrip(".")
+                is_root = nm.startswith("_root_.")
+                if is_root:
+                    nm = nm[len("_root_."):]
+                if not nm:
                     continue
-                fp = os.path.join(dirpath, fn)
-                try:
-                    with open(fp, encoding="utf-8", errors="replace") as fh:
-                        raw = fh.read()
-                except OSError:
-                    continue
-                clean = strip_comments_and_strings(raw)
-                ns_stack: list[str] = []
-                for ln in clean.split("\n"):
-                    ns_m = re.match(r"^[ \t]*namespace\s+([A-Za-z0-9_.']+)", ln)
-                    if ns_m:
-                        ns_stack.append(ns_m.group(1))
-                        continue
-                    end_m = re.match(r"^[ \t]*end(?:\s+([A-Za-z0-9_.']+))?\s*$", ln)
-                    if end_m and ns_stack:
-                        ns_stack.pop()
-                        continue
-                    dm = CANON_DECL_RE.match(ln)
-                    if dm:
-                        nm = re.split(r"\.\{", dm.group("name"))[0].rstrip(".")
-                        known.add(nm)
-                        known.add(nm.split(".")[-1])
-                        if ns_stack:
-                            qual = ".".join(ns_stack) + "." + nm
-                            known.add(qual)
-                for m in tok_re.finditer(clean):
-                    known.add(m.group(0))
+                active_ns = [
+                    s for kind, s in scope_stack
+                    if kind == "namespace" and s is not None
+                ]
+                full_q = (
+                    ".".join(active_ns) + "." + nm
+                    if (active_ns and not is_root)
+                    else nm
+                )
+                known.add(full_q)
+                known.add(nm.split(".")[-1])
+                known.qual_decls_and_ns.add(full_q)
+
+                mod_decl_set.add(full_q)
+                if full_q.startswith("PhysProof."):
+                    mod_decl_set.add(full_q[len("PhysProof."):])
+                if stem in active_ns and not is_root:
+                    pos = len(active_ns) - 1 - active_ns[::-1].index(stem)
+                    tail = active_ns[pos + 1:]
+                    rel_q = (".".join(tail) + "." + nm) if tail else nm
+                    mod_decl_set.add(rel_q)
+        for m in tok_re.finditer(clean):
+            known.add(m.group(0))
     return known
 
 
-def _module_or_qualified_exists(mod_tok: str, root_dir: str, known_decls: set[str]) -> bool:
-    """Verify a `PhysProof.<Path>` reference against `PhysProof/` and `known_decls`."""
+def _module_or_qualified_exists(
+    mod_tok: str,
+    root_dir: str,
+    known_decls: set[str],
+    known_qual_decls_and_ns: set[str] | None = None,
+) -> bool:
+    """Verify a `PhysProof.<Path>` reference against `PhysProof.lean`, `PhysProof/`,
+    declared namespaces, and module/namespace-qualified declarations."""
+    if mod_tok == "PhysProof.lean":
+        return os.path.isfile(os.path.join(root_dir, "PhysProof.lean"))
+    if mod_tok.endswith(".lean"):
+        return False
     parts = mod_tok.split(".")
     if len(parts) < 2 or parts[0] != "PhysProof":
         return True
@@ -786,15 +1016,45 @@ def _module_or_qualified_exists(mod_tok: str, root_dir: str, known_decls: set[st
     cand_full = os.path.join(root_dir, *parts) + ".lean"
     if os.path.isfile(cand_full):
         return True
-    # 2. Module-qualified declaration `PhysProof.A.B.decl` (or `PhysProof.A.B.Ns.decl`)
+    # 2. Declared `namespace PhysProof...` or root-qualified declaration `PhysProof...decl`
+    qual_set = (
+        known_qual_decls_and_ns
+        if known_qual_decls_and_ns is not None
+        else getattr(known_decls, "qual_decls_and_ns", None)
+    )
+    if qual_set is not None and mod_tok in qual_set:
+        return True
+    # 3. Module-qualified declaration `PhysProof.A.B.decl` declared inside `PhysProof/A/B.lean`
+    module_decls = getattr(known_decls, "module_decls", None)
     for k in range(len(parts) - 1, 1, -1):
         cand_mod = os.path.join(root_dir, *parts[:k]) + ".lean"
         if os.path.isfile(cand_mod):
             rem = ".".join(parts[k:])
-            if rem in known_decls or parts[-1] in known_decls:
-                return True
-            return False
+            if module_decls is not None:
+                rel_mod = "/".join(parts[:k]) + ".lean"
+                return rem in module_decls.get(rel_mod, ())
+            if qual_set is not None:
+                return rem in qual_set
+            return rem in known_decls
     return False
+
+
+def _record_decl_name_exists(
+    cand: str,
+    known_decls: set[str],
+    qual_set: set[str] | None,
+    namespaces_set: set[str] | None,
+) -> bool:
+    """Verify a non-`PhysProof.` declaration citation in `--check-records`."""
+    if qual_set is not None and (cand in qual_set or f"PhysProof.{cand}" in qual_set):
+        return True
+    if cand in known_decls:
+        return True
+    if "." in cand and namespaces_set is not None:
+        parent_ns = cand.rsplit(".", 1)[0]
+        if parent_ns in namespaces_set or f"PhysProof.{parent_ns}" in namespaces_set:
+            return False
+    return name_present(cand, known_decls)
 
 
 def check_records(targets: list[str], root_dir: str | None = None) -> dict:
@@ -813,6 +1073,8 @@ def check_records(targets: list[str], root_dir: str | None = None) -> dict:
                         md_files.append(os.path.join(dp, fn))
 
     known_decls = _load_record_decl_universe(base_root)
+    qual_set = getattr(known_decls, "qual_decls_and_ns", None)
+    namespaces_set = getattr(known_decls, "namespaces", None)
     findings: list[dict] = []
     checked = 0
 
@@ -827,17 +1089,23 @@ def check_records(targets: list[str], root_dir: str | None = None) -> dict:
         except ValueError:
             rel = fp
 
-        # Blank out fenced code blocks while keeping exact line numbers
+        # Blank out fenced code blocks while keeping exact line numbers and offsets
         fenced_clean = re.sub(
             r"```.*?```",
             lambda m: "".join("\n" if ch == "\n" else " " for ch in m.group(0)),
             text,
             flags=re.DOTALL,
         )
+        # Pre-blank inline code spans on the full document so 260/80-char slices
+        # never bisect a backtick span and invert code vs prose.
+        prose_mask = _BACKTICK_SPAN_RE.sub(
+            lambda m: " " * len(m.group(0)),
+            fenced_clean,
+        )
 
         def _is_excused(start_pos: int, end_pos: int) -> bool:
-            before = fenced_clean[max(0, start_pos - 260):start_pos]
-            after = fenced_clean[end_pos:end_pos + 80]
+            before = prose_mask[max(0, start_pos - 260):start_pos]
+            after = prose_mask[end_pos:end_pos + 80]
             if PLANNING_RE.search(before) or re.match(
                 r"\s*\((new|planned|future|to be built)\)", after, re.I
             ):
@@ -848,7 +1116,7 @@ def check_records(targets: list[str], root_dir: str | None = None) -> dict:
 
         seen_in_file: set[tuple[str, str, int]] = set()
 
-        # 1. Backticked `PhysProof.<Path>` module / qualified-decl references
+        # 1. Backticked `PhysProof.<Path>` module / qualified-decl / `PhysProof.lean` references
         for m in _BACKTICK_SPAN_RE.finditer(fenced_clean):
             raw_span = m.group(1).strip()
             line_no = fenced_clean.count("\n", 0, m.start()) + 1
@@ -859,7 +1127,7 @@ def check_records(targets: list[str], root_dir: str | None = None) -> dict:
                 if not _MODULE_IDENT_RE.match(tok):
                     continue
                 checked += 1
-                if not _module_or_qualified_exists(tok, base_root, known_decls):
+                if not _module_or_qualified_exists(tok, base_root, known_decls, qual_set):
                     key = ("module", tok, line_no)
                     if key not in seen_in_file:
                         seen_in_file.add(key)
@@ -891,7 +1159,7 @@ def check_records(targets: list[str], root_dir: str | None = None) -> dict:
                 continue
             if cand.startswith("PhysProof."):
                 checked += 1
-                if not _module_or_qualified_exists(cand, base_root, known_decls):
+                if not _module_or_qualified_exists(cand, base_root, known_decls, qual_set):
                     key = ("decl", cand, line_no)
                     if key not in seen_in_file:
                         seen_in_file.add(key)
@@ -904,7 +1172,7 @@ def check_records(targets: list[str], root_dir: str | None = None) -> dict:
                         })
                 continue
             checked += 1
-            if not name_present(cand, known_decls):
+            if not _record_decl_name_exists(cand, known_decls, qual_set, namespaces_set):
                 key = ("decl", cand, line_no)
                 if key not in seen_in_file:
                     seen_in_file.add(key)
@@ -950,22 +1218,68 @@ def self_test() -> int:
 
     # Also self-test --check-records in an isolated temp repo
     with tempfile.TemporaryDirectory() as td:
-        os.makedirs(os.path.join(td, "PhysProof", "Demo"), exist_ok=True)
+        with open(os.path.join(td, "PhysProof.lean"), "w", encoding="utf-8") as fh:
+            fh.write("import PhysProof.Demo.RealMod\n")
+        os.makedirs(os.path.join(td, "PhysProof", "Demo", "EmptyPkg"), exist_ok=True)
+        os.makedirs(os.path.join(td, "PhysProof", "Analysis"), exist_ok=True)
         with open(os.path.join(td, "PhysProof", "Demo", "RealMod.lean"), "w", encoding="utf-8") as fh:
-            fh.write("theorem real_verified_thm : True := trivial\n")
+            fh.write(
+                "theorem real_verified_thm : Nat := by\n"
+                "  have hsep : Nat := 0\n"
+                "  exact hsep\n"
+                "def multiline_note : String := \"\n"
+                "namespace PhysProof.Demo.EvilStr\n"
+                "def ghost_in_str : Nat := 0\n"
+                "\"\n"
+                "namespace PhysProof.QuantumDarwinism\n"
+                "section InnerSec\n"
+                "def in_sec : Nat := 0\n"
+                "end InnerSec\n"
+                "noncomputable section\n"
+                "def in_noncomp : Nat := 1\n"
+                "end\n"
+                "noncomputable def toMState : Nat := 2\n"
+                "end PhysProof.QuantumDarwinism\n"
+                "namespace A\n"
+                "namespace B.C\n"
+                "theorem in_bc : True := trivial\n"
+                "end B.C\n"
+                "theorem d : True := trivial\n"
+                "end A\n"
+            )
+        with open(os.path.join(td, "PhysProof", "Analysis", "Foo.lean"), "w", encoding="utf-8") as fh:
+            fh.write(
+                "namespace PhysProof.Axioms\n"
+                "structure OrthogonalizingEvolution where\n"
+                "  action : Nat\n"
+                "end PhysProof.Axioms\n"
+            )
         rec_md = os.path.join(td, "session-9999.md")
         with open(rec_md, "w", encoding="utf-8") as fh:
             fh.write(
-                "Proved theorem `real_verified_thm` in `PhysProof.Demo.RealMod`.\n"
-                "Also proved theorem `totally_fabricated_s1059_thm` in `PhysProof.Demo.GhostMod`.\n"
+                "Verified `PhysProof.lean`, `PhysProof.Demo.RealMod`, and `.lake/packages/mathlib/Permanent.lean`.\n"
+                "Proved theorem `real_verified_thm`, `PhysProof.Demo.RealMod.real_verified_thm`,\n"
+                "`PhysProof.QuantumDarwinism.toMState`, `PhysProof.Axioms`,\n"
+                "and structure `PhysProof.Axioms.OrthogonalizingEvolution`.\n"
+                "Also proved theorem `A.d` and theorem `A.B.C.in_bc`.\n"
+                "Fabricated: theorem `totally_fabricated_s1059_thm`, `PhysProof.Demo.GhostMod`,\n"
+                "`PhysProof.FakeRoot.lean`, `PhysProof.Demo.EmptyPkg`, `PhysProof.Demo.RealMod.hsep`,\n"
+                "`PhysProof.Demo.EvilStr.ghost_in_str`, and theorem `A.in_bc`.\n"
                 "Planned future theorem `future_planned_thm` (planned).\n"
             )
         rec_res = check_records([rec_md], root_dir=td)
         flagged_names = {f["name"] for f in rec_res["findings"]}
-        rec_ok = (
-            flagged_names == {"totally_fabricated_s1059_thm", "PhysProof.Demo.GhostMod"}
-        )
-        print(f"\n  --check-records synthetic test: {'PASS' if rec_ok else 'FAIL'} ({flagged_names})")
+        expected_flagged = {
+            "totally_fabricated_s1059_thm",
+            "PhysProof.Demo.GhostMod",
+            "PhysProof.FakeRoot.lean",
+            "PhysProof.Demo.EmptyPkg",
+            "PhysProof.Demo.RealMod.hsep",
+            "PhysProof.Demo.EvilStr.ghost_in_str",
+            "A.in_bc",
+        }
+        rec_ok = flagged_names == expected_flagged
+        print(f"\n  --check-records synthetic test: {'PASS' if rec_ok else 'FAIL'} ({sorted(flagged_names)})")
         failures += 0 if rec_ok else 1
 
     print(f"\n  {'ALL PASS' if failures == 0 else str(failures) + ' FAILURE(S)'}")
