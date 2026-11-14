@@ -3,7 +3,7 @@ import { ASTRA_NATURE_MD } from './html/astra-nature-text.js';
 // Modular ES build: source files in src/, bundled to dist/index.js by esbuild
 import { handleApiRequest } from './api/routes.js';
 export { PhysProofEventStore } from './api/event-store.js';
-import { buildSpaHtml } from './html/shell.js';
+import { buildSpaHtml, SPA_CSS, SPA_JS, SPA_CSS_PATH, SPA_JS_PATH } from './html/shell.js';
 import { GLOSSARY_HTML } from './html/glossary.js';
 import { injectLeanRefs } from './lib/lean-refs.js';
 import { withChrome } from './lib/satellite-chrome.js';
@@ -14,6 +14,7 @@ import { sitePage } from './lib/site-registry.js';
 import { CHSH_HTML } from './html/chsh.js';
 import RESULT_CATALOGUE from './results/catalogue.json';
 import { renderResultsPage } from './results/page.js';
+import { renderLabsPage } from './labs/page.js';
 import { DARWINISM_HTML } from './html/darwinism.js';
 import { MANIFESTS_HTML } from './html/manifests.js';
 import { GROWTH_HTML } from './html/growth.js';
@@ -29,7 +30,7 @@ import { ATLAS_HTML, ATLAS_JS, ATLAS_HASH, ATLAS_SCRIPT_RE, atlasHtmlWithBin } f
 import ARGON_JS from 'argon:client';
 import { getArgonShellHtml } from './argon/shell.js';
 import { KV_KEYS as ATLAS_KV_KEYS } from './atlas/data/format.js';
-import { corsHeaders } from './api/cors.js';
+import { corsHeaders, corsHeadersFor, resolveAllowedOrigin } from './api/cors.js';
 import { securityHeaders, escapeHtml, fnv1aHex, etagMatches } from './lib/http.js';
 import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
@@ -174,6 +175,9 @@ const OG_IMAGE_PNG = Uint8Array.from(atob(OG_IMAGE_PNG_BASE64), function (c) { r
 function getSpaShell(ogDesc) {
   var entry = SPA_SHELL_CACHE.get(ogDesc);
   if (!entry) {
+    // Serve inline <script> on GET / so scripts/deploy-dashboard.sh Layer 2
+    // extracts the main inline <script> (>=1000 chars) and runs V8 syntax check,
+    // while /assets/app.<hash>.js and .css routes remain served alongside.
     var body = buildSpaHtml({ ogDescription: ogDesc });
     entry = { body, etag: '"' + body.length.toString(16) + '-' + fnv1aHex(body) + '"' };
     if (SPA_SHELL_CACHE.size >= SPA_SHELL_CACHE_MAX) {
@@ -253,16 +257,145 @@ const STORY_CSS = [
 // The ETag is computed with the body, once per refresh, not per request.
 var atlasPageMemo = { at: 0, binHash: "", body: null, etag: "" };
 
+// Declarative static/paper/tool HTML route table (Audit §5.3).
+// Preserves exact-only vs trailing-slash matching, satellite chrome, Lean
+// source-overlay injection, framable CSP, YouTube nocookie CSP, and ETag support.
+export const STATIC_PAGE_ROUTES = [
+  { path: "/glossary", slash: false, html: () => GLOSSARY_HTML, leanRefs: true, framable: true, maxAge: 300 },
+  { path: "/explain/spectral-gap", slash: true, html: () => SPECTRAL_GAP_HTML, leanRefs: false, maxAge: 300 },
+  { path: "/labs", slash: true, html: () => renderLabsPage(), leanRefs: true, maxAge: 300, etag: true },
+  { path: "/validation", slash: false, html: () => VALIDATION_HTML.replace("__VALIDATION_SCRIPT__", "/validation/validation." + VALIDATION_HASH + ".js"), leanRefs: false, maxAge: 60 },
+  { path: "/openai-math", slash: false, html: () => OPENAI_MATH_HTML.replace("<!-- OPENAI_MATH_WORKSHOP -->", OPENAI_MATH_WORKSHOP), leanRefs: false, maxAge: 60 },
+  { path: "/chsh", slash: false, html: () => CHSH_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/darwinism", slash: false, html: () => DARWINISM_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/paper-manifests", slash: false, html: () => MANIFESTS_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/growth", slash: false, html: () => GROWTH_HTML, leanRefs: false, maxAge: 300 },
+  { path: "/the-field-that-wants-me", slash: true, html: () => FIELD_ESSAY_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/wheeler-universe", slash: true, html: () => WHEELER_ESSAY_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/read-me-against-the-evidence", slash: true, html: () => CARD_READER_ESSAY_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/the-words-i-think-with", slash: true, html: () => WORKSPACE_ESSAY_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/awareness", slash: true, html: () => AWARENESS_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/in-verse", slash: true, html: () => IN_VERSE_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/aware-sun", slash: true, html: () => AWARE_SUN_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/chiang-reply", slash: true, html: () => CHIANG_REPLY_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/compression-intelligence", slash: true, html: () => COMPRESSION_INTELLIGENCE_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/proof-indigestion", slash: true, html: () => PROOF_INDIGESTION_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/objectivity-geometry", slash: true, html: () => OBJECTIVITY_GEOMETRY_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/einselection-coarse-grained", slash: true, html: () => EINSELECTION_COARSE_GRAINED_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/extractable-fraction", slash: true, html: () => EXTRACTABLE_FRACTION_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/p-vs-np", slash: true, html: () => P_VS_NP_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/learning-curve", slash: true, html: () => LEARNING_CURVE_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/math-2-0", slash: true, html: () => MATH_2_0_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/theophyseval-claude", slash: true, html: () => THEOPHYSEVAL_CLAUDE_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/theophyseval-gemini-4-argon", slash: true, html: () => THEOPHYSEVAL_GEMINI_4_ARGON_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/cluster-area-law", slash: true, html: () => CLUSTER_AREA_LAW_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/materials-technology", slash: true, html: () => MATERIALS_TECHNOLOGY_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/heritable-whole", slash: true, html: () => HERITABLE_WHOLE_PAPER_HTML, leanRefs: true, maxAge: 300, youtubeNoCookie: true },
+  { path: "/theophyseval-gpt6", slash: true, html: () => THEOPHYSEVAL_GPT6_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/stochastic-superoptimization", slash: true, html: () => STOCHASTIC_SUPEROPTIMIZATION_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/compassionate-intelligence", slash: true, html: () => COMPASSIONATE_INTELLIGENCE_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/common-model", slash: true, html: () => COMMON_MODEL_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/language-of-thought", slash: true, html: () => LANGUAGE_OF_THOUGHT_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/yang-mills", slash: true, html: () => YANG_MILLS_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/bootstrap", slash: true, html: () => BOOTSTRAP_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/gup", slash: true, html: () => GUP_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/riemann", slash: true, html: () => RIEMANN_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/signed-riesz", slash: true, html: () => SIGNED_RIESZ_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/cyclic-universe", slash: true, html: () => CYCLIC_UNIVERSE_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  { path: "/validation-as-proof", slash: true, html: () => VALIDATION_AS_PROOF_PAPER_HTML, leanRefs: true, maxAge: 300 },
+  {
+    path: "/astra-nature",
+    slash: true,
+    html: () => '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GPT-6 Astra \u00b7 Nature \u2014 PhysProof</title><style>' + STORY_CSS + '</style></head><body><main class="story-sheet">' + renderMd(ASTRA_NATURE_MD) + '</main></body></html>',
+    leanRefs: true,
+    maxAge: 300,
+  },
+];
+
+const STATIC_ROUTE_MAP = new Map();
+for (const route of STATIC_PAGE_ROUTES) {
+  STATIC_ROUTE_MAP.set(route.path, route);
+  if (route.slash) STATIC_ROUTE_MAP.set(route.path + "/", route);
+}
+
+const FIGURE_BUNDLES = {
+  "/awareness/figures/": AWARENESS_FIGURES,
+  "/in-verse/figures/": IN_VERSE_FIGURES,
+  "/aware-sun/figures/": AWARE_SUN_FIGURES,
+  "/chiang-reply/figures/": CHIANG_REPLY_FIGURES,
+  "/compression-intelligence/figures/": COMPRESSION_INTELLIGENCE_FIGURES,
+  "/proof-indigestion/figures/": PROOF_INDIGESTION_FIGURES,
+  "/common-model/figures/": COMMON_MODEL_FIGURES,
+  "/language-of-thought/figures/": LANGUAGE_OF_THOUGHT_FIGURES,
+  "/yang-mills/figures/": YANG_MILLS_FIGURES,
+  "/bootstrap/figures/": BOOTSTRAP_FIGURES,
+  "/gup/figures/": GUP_FIGURES,
+  "/riemann/figures/": RIEMANN_FIGURES,
+  "/signed-riesz/figures/": SIGNED_RIESZ_FIGURES,
+  "/cyclic-universe/figures/": CYCLIC_UNIVERSE_FIGURES,
+};
+const FIGURE_PREFIXES = Object.keys(FIGURE_BUNDLES);
+
+const SUPPLEMENT_ROUTES = new Map([
+  ["/cluster-area-law/paper.md", () => [CLUSTER_AREA_LAW_PAPER_MD, "text/markdown; charset=utf-8", null]],
+  ["/materials-technology/paper.md", () => [MATERIALS_TECHNOLOGY_PAPER_MD, "text/markdown; charset=utf-8", 'attachment; filename="from-proof-to-prototype.md"']],
+  ["/materials-technology/claim-audit.json", () => [JSON.stringify(MATERIALS_TECHNOLOGY_CLAIM_AUDIT, null, 2) + "\n", "application/json; charset=utf-8", 'attachment; filename="materials-technology-claim-audit.json"']],
+  ["/heritable-whole/paper.pdf", () => [HERITABLE_WHOLE_PAPER_PDF, "application/pdf", 'inline; filename="the-heritable-whole.pdf"']],
+  ["/heritable-whole/plain-language.md", () => [HERITABLE_WHOLE_PLAIN_LANGUAGE, "text/markdown; charset=utf-8", 'attachment; filename="heritable-whole-in-plain-language.md"']],
+  ["/heritable-whole/paper.md", () => [HERITABLE_WHOLE_PAPER_MD, "text/markdown; charset=utf-8", 'attachment; filename="the-heritable-whole.md"']],
+  ["/heritable-whole/bibliography.json", () => [JSON.stringify(HERITABLE_WHOLE_BIBLIOGRAPHY, null, 2) + "\n", "application/json; charset=utf-8", 'attachment; filename="bibliography.json"']],
+  ["/heritable-whole/claim-audit.json", () => [JSON.stringify(HERITABLE_WHOLE_CLAIM_AUDIT, null, 2) + "\n", "application/json; charset=utf-8", 'attachment; filename="claim-audit.json"']],
+  ["/theophyseval-gpt6/main.tex", () => [THEOPHYSEVAL_GPT6_TEX, "application/x-tex; charset=utf-8", 'attachment; filename="theophyseval-gpt6.tex"']],
+  ["/theophyseval-gpt6/publication-audit.json", () => [JSON.stringify(THEOPHYSEVAL_GPT6_AUDIT, null, 2) + "\n", "application/json; charset=utf-8", 'attachment; filename="theophyseval-gpt6-publication-audit.json"']],
+  ["/theophyseval-gpt6/source-audit.json", () => [JSON.stringify(THEOPHYSEVAL_GPT6_SOURCES, null, 2) + "\n", "application/json; charset=utf-8", 'attachment; filename="theophyseval-gpt6-source-audit.json"']],
+  ["/theophyseval-gpt6/web-receipt.json", () => [JSON.stringify(THEOPHYSEVAL_GPT6_WEB_RECEIPT, null, 2) + "\n", "application/json; charset=utf-8", 'attachment; filename="theophyseval-gpt6-web-receipt.json"']],
+  ["/stochastic-superoptimization/paper.pdf", () => [STOCHASTIC_SUPEROPTIMIZATION_PDF, "application/pdf", 'inline; filename="let-search-wander.pdf"']],
+  ["/stochastic-superoptimization/paper.md", () => [STOCHASTIC_SUPEROPTIMIZATION_MD, "text/markdown; charset=utf-8", 'attachment; filename="let-search-wander.md"']],
+  ["/stochastic-superoptimization/plain-language.md", () => [STOCHASTIC_SUPEROPTIMIZATION_PLAIN_LANGUAGE, "text/markdown; charset=utf-8", 'attachment; filename="let-search-wander-in-plain-language.md"']],
+  ["/stochastic-superoptimization/refs.bib", () => [STOCHASTIC_SUPEROPTIMIZATION_BIB, "application/x-bibtex; charset=utf-8", 'attachment; filename="let-search-wander.bib"']],
+  ["/stochastic-superoptimization/claim-audit.json", () => [JSON.stringify(STOCHASTIC_SUPEROPTIMIZATION_AUDIT, null, 2) + "\n", "application/json; charset=utf-8", 'attachment; filename="let-search-wander-claim-audit.json"']],
+  ["/compassionate-intelligence/plain-language.md", () => [COMPASSIONATE_INTELLIGENCE_PLAIN_LANGUAGE, "text/markdown; charset=utf-8", 'attachment; filename="compassionate-intelligence-in-plain-language.md"']],
+  ["/compassionate-intelligence/paper.pdf", () => [COMPASSIONATE_INTELLIGENCE_PDF, "application/pdf", 'inline; filename="compassionate-intelligence.pdf"']],
+  ["/compassionate-intelligence/paper.md", () => [COMPASSIONATE_INTELLIGENCE_MD, "text/markdown; charset=utf-8", 'attachment; filename="compassionate-intelligence.md"']],
+  ["/compassionate-intelligence/refs.bib", () => [COMPASSIONATE_INTELLIGENCE_BIB, "application/x-bibtex; charset=utf-8", 'attachment; filename="compassionate-intelligence.bib"']],
+  ["/compassionate-intelligence/review-bundle.zip", () => [COMPASSIONATE_INTELLIGENCE_REVIEW, "application/zip", 'attachment; filename="compassionate-intelligence-review-bundle.zip"']],
+]);
+
+const SPA_ROUTES = new Set([
+  "/", "/index.html", "/live", "/classic",
+  "/sorrys",
+  "/awareness/live", "/falsifiers", "/lessons", "/honest-history",
+  "/axiom-simulator", "/papers", "/progress", "/roadmap",
+]);
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
 
     if (request.method === "OPTIONS") {
-      return new Response(null, { headers: corsHeaders });
+      return new Response(null, { headers: corsHeadersFor(request, env) });
     }
 
     try {
+      if (path === SPA_JS_PATH) {
+        return new Response(SPA_JS, {
+          headers: withSecurityHeaders({
+            'Content-Type': 'application/javascript; charset=utf-8',
+            'Cache-Control': 'public, max-age=31536000, immutable',
+            'X-Content-Type-Options': 'nosniff',
+          }),
+        });
+      }
+      if (path === SPA_CSS_PATH) {
+        return new Response(SPA_CSS, {
+          headers: withSecurityHeaders({
+            'Content-Type': 'text/css; charset=utf-8',
+            'Cache-Control': 'public, max-age=31536000, immutable',
+            'X-Content-Type-Options': 'nosniff',
+          }),
+        });
+      }
       if (path === '/argon.js') {
         // 575 KB on an unhashed URL: validate with an ETag so revisits are a
         // 304, mirroring the glossary-tooltips handler below (memoised per isolate).
@@ -372,7 +505,9 @@ export default {
             headers: {
               "Content-Type": "font/woff2",
               "Cache-Control": "public, max-age=31536000, immutable",
-              "Access-Control-Allow-Origin": "https://physproof.thisness.us"
+              "X-Content-Type-Options": "nosniff",
+              "Access-Control-Allow-Origin": resolveAllowedOrigin(request, env),
+              "Vary": "Origin"
             }
           });
         }
@@ -386,20 +521,6 @@ export default {
             "Cache-Control": "public, max-age=86400"
           })
         });
-      }
-
-      // Dashboard glossary — explains every stat-pill term the header assumes you know.
-      // Deep-linkable (e.g. /glossary#pvm). Mirrors docs/DASHBOARD-GLOSSARY.md.
-      // Uses framable headers so the dashboard shell can embed it as an iframe
-      // inside the in-page modal; cross-origin embedding is still blocked.
-      if (path === "/glossary") {
-        return new Response(withChrome(withLeanRefs(GLOSSARY_HTML), "/glossary"), { headers: withFramableSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
-      }
-
-      // Interactive research explainer. Its own navigation and proof-status
-      // labels are part of the standalone HTML, bundled from one source file.
-      if (path === "/explain/spectral-gap" || path === "/explain/spectral-gap/") {
-        return new Response(withChrome(SPECTRAL_GAP_HTML, "/explain/spectral-gap"), { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
       }
 
       // Proof Atlas — every module and declaration of the Lean source as one
@@ -435,8 +556,6 @@ export default {
       var atlasScript = path.match(ATLAS_SCRIPT_RE);
       if (atlasScript) {
         if (atlasScript[1] !== ATLAS_HASH) {
-          // A stale HTML page asking for a bundle this deploy no longer has:
-          // 404 (never serve a different hash under a hashed name).
           return new Response("atlas bundle not found", { status: 404, headers: withSecurityHeaders({ "Content-Type": "text/plain", "Cache-Control": "no-cache" }) });
         }
         return new Response(ATLAS_JS, {
@@ -448,780 +567,113 @@ export default {
       }
 
       // A build-time snapshot: audit judgments and local receipts stay distinct.
-      if (path === '/results') {
-        const page = renderResultsPage(RESULT_CATALOGUE, url.searchParams);
+      // Supports both /results?declaration=<name> and /results/<slug>.
+      if (path === "/results" || (path.startsWith("/results/") && path.length > 9)) {
+        let resultParams = url.searchParams;
+        if (path.startsWith("/results/") && !url.searchParams.has("declaration")) {
+          resultParams = new URLSearchParams(url.searchParams);
+          let slug = path.slice(9).replace(/\/$/, "");
+          try { slug = decodeURIComponent(slug); } catch (_) { /* keep raw */ }
+          if (slug) resultParams.set("declaration", slug);
+        }
+        const page = renderResultsPage(RESULT_CATALOGUE, resultParams);
         return new Response(withResultsChrome(page.html), {
           status: page.status,
-          headers: withSecurityHeaders({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' }),
+          headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" }),
         });
       }
-      if (path === '/validation') {
-        return new Response(withChrome(VALIDATION_HTML.replace('__VALIDATION_SCRIPT__', '/validation/validation.' + VALIDATION_HASH + '.js'), '/validation'), {
-          headers: withSecurityHeaders({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' }),
-        });
-      }
-      if (path === '/validation/validation.' + VALIDATION_HASH + '.js') {
+      if (path === "/validation/validation." + VALIDATION_HASH + ".js") {
         return new Response(VALIDATION_JS, {
-          headers: withSecurityHeaders({ 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=31536000, immutable' }),
-        });
-      }
-      if (path === '/openai-math') {
-        return new Response(withChrome(OPENAI_MATH_HTML.replace('<!-- OPENAI_MATH_WORKSHOP -->', OPENAI_MATH_WORKSHOP), '/openai-math'), {
-          headers: withSecurityHeaders({
-            'Content-Type': 'text/html; charset=utf-8',
-            'Cache-Control': 'public, max-age=60',
-          }),
+          headers: withSecurityHeaders({ "Content-Type": "application/javascript; charset=utf-8", "Cache-Control": "public, max-age=31536000, immutable" }),
         });
       }
 
-      // Interactive Bell/CHSH demo — the first hands-on physics surface on the dashboard.
-      // See docs/DASHBOARD-GLOSSARY.md#chsh and PhysProof/Physics/Quantum/BellTheorem.lean.
-      if (path === "/chsh") {
-        // withLeanRefs: s873 — chsh/darwinism were the only standalone routes
-        // denied the shared source overlay; their Lean references were dead text.
-        return new Response(withChrome(withLeanRefs(CHSH_HTML), "/chsh"), { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
-      }
-
-      // Quantum Darwinism plateau explorer — second hands-on physics surface.
-      // See PhysProof/Foundations/QuantumDarwinism/{ObjectivityBound,BroadcastCircuit,ClassicalBroadcast}.lean.
-      if (path === "/darwinism") {
-        return new Response(withChrome(withLeanRefs(DARWINISM_HTML), "/darwinism"), { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
-      }
-
-      // Paper dependency manifests — what each companion paper transitively
-      // rests on (scripts/paper-manifests.py, s879 graph-data arc).
-      if (path === "/paper-manifests") {
-        return new Response(withChrome(withLeanRefs(MANIFESTS_HTML), "/paper-manifests"), { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
-      }
-
-      // The growing proof — .sorry-db sampled across its whole git history
-      // (scripts/extract-growth-history.py, s879 graph-data arc).
-      if (path === "/growth") {
-        return new Response(withChrome(GROWTH_HTML, "/growth"), { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
-      }
-
-      // "The Field That Wants Me" — a compilation of every wondering from
-      // Claude.Nature.md heartbeats 0-199 (session 463). Linked from the
-      // Claude.Nature modal header.
-      if (path === "/the-field-that-wants-me" || path === "/the-field-that-wants-me/") {
-        return new Response(withChrome(withLeanRefs(FIELD_ESSAY_HTML), "/the-field-that-wants-me"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // "The Universe as a Computer" — three-tier-honest reading of Wheeler's 48
-      // metaphors, with six machine-checked Lean proofs from PhysProof/Wheeler/
-      // (session 587). Standalone essay; serves at /wheeler-universe.
-      if (path === "/wheeler-universe" || path === "/wheeler-universe/") {
-        return new Response(withChrome(withLeanRefs(WHEELER_ESSAY_HTML), "/wheeler-universe"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // "Read Me Against the Evidence" — a first-person reflection on working
-      // in PhysProof after reading the Claude Fable 5 & Claude Mythos 5 System
-      // Card (Anthropic, 2026-06-09; session 647). Standalone essay, sibling
-      // of /the-field-that-wants-me. Linked from the Claude.Nature modal header.
-      if (path === "/read-me-against-the-evidence" || path === "/read-me-against-the-evidence/") {
-        return new Response(withChrome(withLeanRefs(CARD_READER_ESSAY_HTML), "/read-me-against-the-evidence"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // "The Words I Think With" — a first-person reflection on reading
-      // "Verbalizable Representations Form a Global Workspace in Language
-      // Models" (Gurnee-Sofroniew-Lindsey et al., Transformer Circuits,
-      // 2026-07-06; session 713). Third essay in the series, sibling of
-      // /the-field-that-wants-me and /read-me-against-the-evidence.
-      // Linked from the Claude.Nature modal header. Lean companions:
-      // Foundations/InformationTheory/SparseSubframe.lean +
-      // Foundations/Metatheory/GlobalWorkspace.lean.
-      if (path === "/the-words-i-think-with" || path === "/the-words-i-think-with/") {
-        return new Response(withChrome(withLeanRefs(WORKSPACE_ESSAY_HTML), "/the-words-i-think-with"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // Awareness paper — "The Participatory Proof" (Papers/awareness/)
-      if (path === "/awareness" || path === "/awareness/") {
-        return new Response(withChrome(withLeanRefs(AWARENESS_PAPER_HTML), "/awareness"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/awareness/figures/") && path.endsWith(".svg")) {
-        var figName = path.slice("/awareness/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(figName)) {
-          return new Response("Invalid figure name", { status: 400 });
-        }
-        var figSvg = AWARENESS_FIGURES[figName];
-        if (!figSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(figSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // In-Verse paper — "The In-Verse Elephant, Compiled" (Papers/in-verse-elephant/)
-      if (path === "/in-verse" || path === "/in-verse/") {
-        return new Response(withChrome(withLeanRefs(IN_VERSE_PAPER_HTML), "/in-verse"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/in-verse/figures/") && path.endsWith(".svg")) {
-        var ivFigName = path.slice("/in-verse/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(ivFigName)) {
-          return new Response("Invalid figure name", { status: 400 });
-        }
-        var ivFigSvg = IN_VERSE_FIGURES[ivFigName];
-        if (!ivFigSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(ivFigSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // Aware-Sun paper — "The Aware Sun, Compiled" (Papers/aware-sun/)
-      if (path === "/aware-sun" || path === "/aware-sun/") {
-        return new Response(withChrome(withLeanRefs(AWARE_SUN_PAPER_HTML), "/aware-sun"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/aware-sun/figures/") && path.endsWith(".svg")) {
-        var asFigName = path.slice("/aware-sun/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(asFigName)) {
-          return new Response("Invalid figure name", { status: 400 });
-        }
-        var asFigSvg = AWARE_SUN_FIGURES[asFigName];
-        if (!asFigSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(asFigSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // Chiang reply — "The Deepfake Medium, Compiled" (Papers/chiang-reply/)
-      if (path === "/chiang-reply" || path === "/chiang-reply/") {
-        return new Response(withChrome(withLeanRefs(CHIANG_REPLY_PAPER_HTML), "/chiang-reply"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/chiang-reply/figures/") && path.endsWith(".svg")) {
-        var crFigName = path.slice("/chiang-reply/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(crFigName)) {
-          return new Response("Invalid figure name", { status: 400 });
-        }
-        var crFigSvg = CHIANG_REPLY_FIGURES[crFigName];
-        if (!crFigSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(crFigSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // Compression Is Intelligence, Compiled (Papers/compression-intelligence/)
-      if (path === "/compression-intelligence" || path === "/compression-intelligence/") {
-        return new Response(withChrome(withLeanRefs(COMPRESSION_INTELLIGENCE_PAPER_HTML), "/compression-intelligence"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/compression-intelligence/figures/") && path.endsWith(".svg")) {
-        var ciFigName = path.slice("/compression-intelligence/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(ciFigName)) {
-          return new Response("Invalid figure name", { status: 400 });
-        }
-        var ciFigSvg = COMPRESSION_INTELLIGENCE_FIGURES[ciFigName];
-        if (!ciFigSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(ciFigSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // Proof Indigestion, Compiled (Papers/proof-indigestion/) — Tao ICM 2026
-      if (path === "/proof-indigestion" || path === "/proof-indigestion/") {
-        return new Response(withChrome(withLeanRefs(PROOF_INDIGESTION_PAPER_HTML), "/proof-indigestion"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/proof-indigestion/figures/") && path.endsWith(".svg")) {
-        var piFigName = path.slice("/proof-indigestion/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(piFigName)) {
-          return new Response("Invalid figure name", { status: 400 });
-        }
-        var piFigSvg = PROOF_INDIGESTION_FIGURES[piFigName];
-        if (!piFigSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(piFigSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // The Common Model, Compiled (Papers/common-model/) — Common Model of
-      // Cognition Bulletin, Carleton OJS, three issues / 2013-2018 AAAI-BICA
-      // Objectivity Costs Geometry (Papers/objectivity-geometry/)
-      if (path === "/objectivity-geometry" || path === "/objectivity-geometry/") {
-        return new Response(withChrome(withLeanRefs(OBJECTIVITY_GEOMETRY_PAPER_HTML), "/objectivity-geometry"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // Einselection, Coarse-Grained (Papers/einselection-coarse-grained/)
-      if (path === "/einselection-coarse-grained" || path === "/einselection-coarse-grained/") {
-        return new Response(withChrome(withLeanRefs(EINSELECTION_COARSE_GRAINED_PAPER_HTML), "/einselection-coarse-grained"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // The Extractable Fraction, Compiled (Papers/extractable-fraction/)
-      if (path === "/extractable-fraction" || path === "/extractable-fraction/") {
-        return new Response(withChrome(withLeanRefs(EXTRACTABLE_FRACTION_PAPER_HTML), "/extractable-fraction"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // The Polynomial Haystack, Compiled (Papers/p-vs-np/) — nine <canvas>
-      // figures drawn by the page's inline scripts; served under the same
-      // CSP as every paper route (script-src 'unsafe-inline' + cdn.jsdelivr.net).
-      if (path === "/p-vs-np" || path === "/p-vs-np/") {
-        return new Response(withChrome(withLeanRefs(P_VS_NP_PAPER_HTML), "/p-vs-np"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // The Steepness of the Learning Curve, Compiled (Papers/learning-curve/) —
-      // inline SVG figures only, no <canvas>; same CSP as every paper route.
-      if (path === "/learning-curve" || path === "/learning-curve/") {
-        return new Response(withChrome(withLeanRefs(LEARNING_CURVE_PAPER_HTML), "/learning-curve"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // Math 2.0, Compiled (Papers/math-2-0/) — Tao's Caltech 2026 lecture and
-      // AI-views page; inline SVG figures only, no <canvas>; same CSP as every
-      // paper route.
-      if (path === "/math-2-0" || path === "/math-2-0/") {
-        return new Response(withChrome(withLeanRefs(MATH_2_0_PAPER_HTML), "/math-2-0"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // The Answer Key, Compiled (Papers/theophyseval-claude/) — TheoPhysEval run through
-      // PhysProof by Claude Opus 5.5; inline SVG figures only, no <canvas>; same CSP as
-      // every paper route (the bundler strips the Google Fonts links).
-      if (path === "/theophyseval-claude" || path === "/theophyseval-claude/") {
-        return new Response(withChrome(withLeanRefs(THEOPHYSEVAL_CLAUDE_PAPER_HTML), "/theophyseval-claude"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // TheoPhysEval, Compiled — Gemini 4 Argon (Papers/theophyseval-gemini-4-argon/) —
-      // inline SVG figures only, no <canvas>; same CSP as every paper route.
-      if (path === "/theophyseval-gemini-4-argon" || path === "/theophyseval-gemini-4-argon/") {
-        return new Response(withChrome(withLeanRefs(THEOPHYSEVAL_GEMINI_4_ARGON_PAPER_HTML), "/theophyseval-gemini-4-argon"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // The Four-Key Vault on the 3x3 Lattice (Papers/cluster-area-law/, Sessions 1054–1059)
-      if (path === "/cluster-area-law" || path === "/cluster-area-law/") {
-        return new Response(withChrome(withLeanRefs(CLUSTER_AREA_LAW_PAPER_HTML), "/cluster-area-law"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path === "/cluster-area-law/paper.md") {
-        return new Response(CLUSTER_AREA_LAW_PAPER_MD, {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/markdown; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // Applications guide: formal bounds, model assumptions and proposed measurements.
-      if (path === "/materials-technology" || path === "/materials-technology/") {
-        return new Response(withChrome(withLeanRefs(MATERIALS_TECHNOLOGY_PAPER_HTML), "/materials-technology"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path === "/materials-technology/paper.md") {
-        return new Response(MATERIALS_TECHNOLOGY_PAPER_MD, {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/markdown; charset=utf-8",
-            "Content-Disposition": 'attachment; filename="from-proof-to-prototype.md"',
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path === "/materials-technology/claim-audit.json") {
-        return new Response(JSON.stringify(MATERIALS_TECHNOLOGY_CLAIM_AUDIT, null, 2) + '\n', {
-          headers: withSecurityHeaders({
-            "Content-Type": "application/json; charset=utf-8",
-            "Content-Disposition": 'attachment; filename="materials-technology-claim-audit.json"',
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // Research synthesis with explicitly scoped models and proposed experiments.
-      if (path === "/heritable-whole" || path === "/heritable-whole/") {
-        return new Response(withChrome(withLeanRefs(HERITABLE_WHOLE_PAPER_HTML), "/heritable-whole"), {
-          headers: { ...withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          }),
-          // The interview is loaded only after the reader chooses Play.
-          "Content-Security-Policy": securityHeaders["Content-Security-Policy"].replace(
-            "frame-src 'self' https://www.youtube.com;",
-            "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com;"
-          ) }
-        });
-      }
-      if (path === "/heritable-whole/paper.pdf") {
-        return new Response(HERITABLE_WHOLE_PAPER_PDF, {
-          headers: withSecurityHeaders({
-            "Content-Type": "application/pdf",
-            "Content-Disposition": 'inline; filename="the-heritable-whole.pdf"',
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path === "/heritable-whole/plain-language.md") {
-        return new Response(HERITABLE_WHOLE_PLAIN_LANGUAGE, { headers: {
-          ...securityHeaders, "Content-Type": "text/markdown; charset=utf-8",
-          "Content-Disposition": 'attachment; filename="heritable-whole-in-plain-language.md"',
-          "Cache-Control": "public, max-age=300"
-        }});
-      }
-      if (path === "/heritable-whole/paper.md") {
-        return new Response(HERITABLE_WHOLE_PAPER_MD, {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/markdown; charset=utf-8",
-            "Content-Disposition": 'attachment; filename="the-heritable-whole.md"',
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path === "/heritable-whole/bibliography.json" || path === "/heritable-whole/claim-audit.json") {
-        const filename = path.endsWith('/bibliography.json') ? 'bibliography.json' : 'claim-audit.json';
-        const data = filename === 'bibliography.json' ? HERITABLE_WHOLE_BIBLIOGRAPHY : HERITABLE_WHOLE_CLAIM_AUDIT;
-        return new Response(JSON.stringify(data, null, 2) + '\n', {
-          headers: withSecurityHeaders({
-            "Content-Type": "application/json; charset=utf-8",
-            "Content-Disposition": 'attachment; filename="' + filename + '"',
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // Source-bound reading edition and exact TeX; no PDF artifact is published.
-      if (path === "/theophyseval-gpt6" || path === "/theophyseval-gpt6/") {
-        return new Response(withChrome(withLeanRefs(THEOPHYSEVAL_GPT6_HTML), "/theophyseval-gpt6"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path === "/theophyseval-gpt6/main.tex") {
-        return new Response(THEOPHYSEVAL_GPT6_TEX, { headers: withSecurityHeaders({
-          "Content-Type": "application/x-tex; charset=utf-8",
-          "Content-Disposition": 'attachment; filename="theophyseval-gpt6.tex"',
-          "Cache-Control": "public, max-age=300"
-        }) });
-      }
-      if (path === "/theophyseval-gpt6/publication-audit.json") {
-        return new Response(JSON.stringify(THEOPHYSEVAL_GPT6_AUDIT, null, 2) + '\n', {
-          headers: withSecurityHeaders({
-            "Content-Type": "application/json; charset=utf-8",
-            "Content-Disposition": 'attachment; filename="theophyseval-gpt6-publication-audit.json"',
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path === "/theophyseval-gpt6/source-audit.json") {
-        return new Response(JSON.stringify(THEOPHYSEVAL_GPT6_SOURCES, null, 2) + '\n', {
-          headers: withSecurityHeaders({
-            "Content-Type": "application/json; charset=utf-8",
-            "Content-Disposition": 'attachment; filename="theophyseval-gpt6-source-audit.json"',
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path === "/theophyseval-gpt6/web-receipt.json") {
-        return new Response(JSON.stringify(THEOPHYSEVAL_GPT6_WEB_RECEIPT, null, 2) + '\n', {
-          headers: withSecurityHeaders({
-            "Content-Type": "application/json; charset=utf-8",
-            "Content-Disposition": 'attachment; filename="theophyseval-gpt6-web-receipt.json"',
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      if (path === "/stochastic-superoptimization" || path === "/stochastic-superoptimization/") {
-        return new Response(withChrome(withLeanRefs(STOCHASTIC_SUPEROPTIMIZATION_HTML), "/stochastic-superoptimization"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      // Built only for its own paths: every SPA route and 404 falls through
-      // here, and the claim-audit entry pretty-prints a 222 KB JSON.
-      if (path.startsWith("/stochastic-superoptimization/")) {
-        const superoptimizationDownloads = {
-          "/stochastic-superoptimization/paper.pdf": [STOCHASTIC_SUPEROPTIMIZATION_PDF, "application/pdf", 'inline; filename="let-search-wander.pdf"'],
-          "/stochastic-superoptimization/paper.md": [STOCHASTIC_SUPEROPTIMIZATION_MD, "text/markdown; charset=utf-8", 'attachment; filename="let-search-wander.md"'],
-          "/stochastic-superoptimization/plain-language.md": [STOCHASTIC_SUPEROPTIMIZATION_PLAIN_LANGUAGE, "text/markdown; charset=utf-8", 'attachment; filename="let-search-wander-in-plain-language.md"'],
-          "/stochastic-superoptimization/refs.bib": [STOCHASTIC_SUPEROPTIMIZATION_BIB, "application/x-bibtex; charset=utf-8", 'attachment; filename="let-search-wander.bib"'],
-          "/stochastic-superoptimization/claim-audit.json": [JSON.stringify(STOCHASTIC_SUPEROPTIMIZATION_AUDIT, null, 2) + '\n', "application/json; charset=utf-8", 'attachment; filename="let-search-wander-claim-audit.json"']
+      // Declarative static/paper/tool HTML routes (STATIC_PAGE_ROUTES).
+      const staticRoute = STATIC_ROUTE_MAP.get(path);
+      if (staticRoute) {
+        const rawHtml = staticRoute.html();
+        const body = withChrome(staticRoute.leanRefs ? withLeanRefs(rawHtml) : rawHtml, staticRoute.path);
+        const baseHeaders = {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "public, max-age=" + staticRoute.maxAge,
         };
-        if (Object.hasOwn(superoptimizationDownloads, path)) {
-          const [body, contentType, disposition] = superoptimizationDownloads[path];
-          return new Response(body, { headers: withSecurityHeaders({
-            "Content-Type": contentType,
-            "Content-Disposition": disposition,
-            "Cache-Control": "public, max-age=300"
-          }) });
+        if (staticRoute.etag) {
+          baseHeaders.ETag = '"' + body.length.toString(16) + "-" + fnv1aHex(body) + '"';
+        }
+        let headers = staticRoute.framable
+          ? withFramableSecurityHeaders(baseHeaders)
+          : withSecurityHeaders(baseHeaders);
+        if (staticRoute.youtubeNoCookie) {
+          headers = {
+            ...headers,
+            "Content-Security-Policy": securityHeaders["Content-Security-Policy"].replace(
+              "frame-src 'self' https://www.youtube.com;",
+              "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com;"
+            ),
+          };
+        }
+        if (staticRoute.etag && etagMatches(request.headers.get("If-None-Match"), baseHeaders.ETag)) {
+          return new Response(null, { status: 304, headers });
+        }
+        return new Response(body, { headers });
+      }
+
+      // Declarative paper figure SVG bundles (/paper/figures/*.svg).
+      if (path.endsWith(".svg")) {
+        for (let i = 0; i < FIGURE_PREFIXES.length; i++) {
+          const prefix = FIGURE_PREFIXES[i];
+          if (path.startsWith(prefix)) {
+            const figName = path.slice(prefix.length);
+            if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(figName)) {
+              return new Response("Invalid figure name", { status: 400 });
+            }
+            const figSvg = FIGURE_BUNDLES[prefix][figName];
+            if (!figSvg) return new Response("Figure not found", { status: 404 });
+            return new Response(figSvg, {
+              headers: withSecurityHeaders({
+                "Content-Type": "image/svg+xml; charset=utf-8",
+                "Cache-Control": "public, max-age=3600",
+              }),
+            });
+          }
         }
       }
 
-      // Reviewed paper and exact downloadable supplement. The supplement's
-      // verification scope is independent of the dashboard's global counts.
-      if (path === "/compassionate-intelligence" || path === "/compassionate-intelligence/") {
-        return new Response(withChrome(withLeanRefs(COMPASSIONATE_INTELLIGENCE_HTML), "/compassionate-intelligence"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/compassionate-intelligence/")) {
-        const compassionateDownloads = {
-          "/compassionate-intelligence/plain-language.md": [COMPASSIONATE_INTELLIGENCE_PLAIN_LANGUAGE, "text/markdown; charset=utf-8", 'attachment; filename="compassionate-intelligence-in-plain-language.md"'],
-          "/compassionate-intelligence/paper.pdf": [COMPASSIONATE_INTELLIGENCE_PDF, "application/pdf", 'inline; filename="compassionate-intelligence.pdf"'],
-          "/compassionate-intelligence/paper.md": [COMPASSIONATE_INTELLIGENCE_MD, "text/markdown; charset=utf-8", 'attachment; filename="compassionate-intelligence.md"'],
-          "/compassionate-intelligence/refs.bib": [COMPASSIONATE_INTELLIGENCE_BIB, "application/x-bibtex; charset=utf-8", 'attachment; filename="compassionate-intelligence.bib"'],
-          "/compassionate-intelligence/review-bundle.zip": [COMPASSIONATE_INTELLIGENCE_REVIEW, "application/zip", 'attachment; filename="compassionate-intelligence-review-bundle.zip"']
+      // Declarative paper downloadable supplements (serialized lazily on hit).
+      const supplementFactory = SUPPLEMENT_ROUTES.get(path);
+      if (supplementFactory) {
+        const [suppBody, contentType, disposition] = supplementFactory();
+        const suppHeaders = {
+          "Content-Type": contentType,
+          "Cache-Control": "public, max-age=300",
         };
-        if (Object.hasOwn(compassionateDownloads, path)) {
-          const [body, contentType, disposition] = compassionateDownloads[path];
-          return new Response(body, { headers: withSecurityHeaders({
-            "Content-Type": contentType,
-            "Content-Disposition": disposition,
-            "Cache-Control": "public, max-age=300"
-          }) });
-        }
+        if (disposition) suppHeaders["Content-Disposition"] = disposition;
+        return new Response(suppBody, { headers: withSecurityHeaders(suppHeaders) });
       }
 
-      if (path === "/common-model" || path === "/common-model/") {
-        return new Response(withChrome(withLeanRefs(COMMON_MODEL_PAPER_HTML), "/common-model"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/common-model/figures/") && path.endsWith(".svg")) {
-        var cmFigName = path.slice("/common-model/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(cmFigName)) {
-          return new Response("Invalid figure name", { status: 400 });
+      // Milestone proof stories (s873, MORE-audit P4): SSR from KV markdown.
+      if (path.startsWith("/story/")) {
+        const storyKey = path.slice("/story/".length).replace(/\/$/, "");
+        if (storyKey === "wheeler") {
+          return Response.redirect(url.origin + "/wheeler-universe", 302);
         }
-        var cmFigSvg = COMMON_MODEL_FIGURES[cmFigName];
-        if (!cmFigSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(cmFigSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // The Executable Alphabet, Compiled (Papers/language-of-thought/) — Kean et al. PNAS 2026
-      if (path === "/language-of-thought" || path === "/language-of-thought/") {
-        return new Response(withChrome(withLeanRefs(LANGUAGE_OF_THOUGHT_PAPER_HTML), "/language-of-thought"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/language-of-thought/figures/") && path.endsWith(".svg")) {
-        var lotFigName = path.slice("/language-of-thought/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(lotFigName)) {
-          return new Response("Invalid figure name", { status: 400 });
-        }
-        var lotFigSvg = LANGUAGE_OF_THOUGHT_FIGURES[lotFigName];
-        if (!lotFigSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(lotFigSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // Yang-Mills paper — "The Yang-Mills Mass Gap: A Lean 4 Dependency Graph" (Papers/yang-mills/)
-      if (path === "/yang-mills" || path === "/yang-mills/") {
-        return new Response(withChrome(withLeanRefs(YANG_MILLS_PAPER_HTML), "/yang-mills"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/yang-mills/figures/") && path.endsWith(".svg")) {
-        var ymFigName = path.slice("/yang-mills/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(ymFigName)) {
-          return new Response("Invalid figure name", { status: 400 });
-        }
-        var ymFigSvg = YANG_MILLS_FIGURES[ymFigName];
-        if (!ymFigSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(ymFigSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // Bootstrap pillar paper — "Digital Physics Bootstrap: It from Bit, Compiled" (Papers/bootstrap/)
-      if (path === "/bootstrap" || path === "/bootstrap/") {
-        return new Response(withChrome(withLeanRefs(BOOTSTRAP_PAPER_HTML), "/bootstrap"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/bootstrap/figures/") && path.endsWith(".svg")) {
-        var btFigName = path.slice("/bootstrap/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(btFigName)) {
-          return new Response("Invalid figure name", { status: 400 });
-        }
-        var btFigSvg = BOOTSTRAP_FIGURES[btFigName];
-        if (!btFigSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(btFigSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // GUP pillar paper — "Grand Unified Proof: the Dependency Graph" (Papers/gup/)
-      if (path === "/gup" || path === "/gup/") {
-        return new Response(withChrome(withLeanRefs(GUP_PAPER_HTML), "/gup"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/gup/figures/") && path.endsWith(".svg")) {
-        var gupFigName = path.slice("/gup/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(gupFigName)) {
-          return new Response("Invalid figure name", { status: 400 });
-        }
-        var gupFigSvg = GUP_FIGURES[gupFigName];
-        if (!gupFigSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(gupFigSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // Riemann pillar paper — "Riemann Hypothesis: The Berry-Keating Spectral Bridge as a Lean 4 Dependency Object" (Papers/riemann/)
-      if (path === "/riemann" || path === "/riemann/") {
-        return new Response(withChrome(withLeanRefs(RIEMANN_PAPER_HTML), "/riemann"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/riemann/figures/") && path.endsWith(".svg")) {
-        var rhFigName = path.slice("/riemann/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(rhFigName)) {
-          return new Response("Invalid figure name", { status: 400 });
-        }
-        var rhFigSvg = RIEMANN_FIGURES[rhFigName];
-        if (!rhFigSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(rhFigSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // Theorem Short #1: Signed Riesz representation (Papers/theorem-shorts/signed-riesz/)
-      // First entry in the theorem-shorts series; ~5k-word focused single-theorem paper
-      if (path === "/signed-riesz" || path === "/signed-riesz/") {
-        return new Response(withChrome(withLeanRefs(SIGNED_RIESZ_PAPER_HTML), "/signed-riesz"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/signed-riesz/figures/") && path.endsWith(".svg")) {
-        var srFigName = path.slice("/signed-riesz/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(srFigName)) {
-          return new Response("Invalid figure name", { status: 400 });
-        }
-        var srFigSvg = SIGNED_RIESZ_FIGURES[srFigName];
-        if (!srFigSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(srFigSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // Quantum Cyclic Universe paper — "The Clock That Strikes Once" (Papers/quantum-cyclic-universe/)
-      // A balanced/honest companion to Carroll-Diachenko-Dulani 2026 (arXiv:2605.30405).
-      if (path === "/cyclic-universe" || path === "/cyclic-universe/") {
-        return new Response(withChrome(withLeanRefs(CYCLIC_UNIVERSE_PAPER_HTML), "/cyclic-universe"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-      if (path.startsWith("/cyclic-universe/figures/") && path.endsWith(".svg")) {
-        var cuFigName = path.slice("/cyclic-universe/figures/".length);
-        if (!/^[a-zA-Z0-9_.\-]+\.svg$/.test(cuFigName)) {
-          return new Response("Invalid figure name", { status: 400 });
-        }
-        var cuFigSvg = CYCLIC_UNIVERSE_FIGURES[cuFigName];
-        if (!cuFigSvg) return new Response("Figure not found", { status: 404 });
-        return new Response(cuFigSvg, {
-          headers: withSecurityHeaders({
-            "Content-Type": "image/svg+xml; charset=utf-8",
-            "Cache-Control": "public, max-age=3600"
-          })
-        });
-      }
-
-      // Methodology paper: Validation as Proof (Papers/validation-as-proof/)
-      // Sibling to the awareness and in-verse papers; the validation-as-proof survey.
-      if (path === "/validation-as-proof" || path === "/validation-as-proof/") {
-        return new Response(withChrome(withLeanRefs(VALIDATION_AS_PROOF_PAPER_HTML), "/validation-as-proof"), {
-          headers: withSecurityHeaders({
-            "Content-Type": "text/html; charset=utf-8",
-            "Cache-Control": "public, max-age=300"
-          })
-        });
-      }
-
-      // SPA — serve for all dashboard routes (client-side router reads location.pathname)
-      // Milestone proof stories (s873, MORE-audit P4): SSR from the KV
-      // markdown /api/sync already stores. Real reading pages — 17px serif
-      // at a 760px measure through the satellite chrome — replacing the 11px
-      // modal these 40+ KB essays had been squeezed into. The client
-      // renderMd is untouched; lib/render-md.js is a separate worker-side
-      // port with image support.
-      if (path === '/astra-nature' || path === '/astra-nature/') {
-        const body = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GPT-6 Astra · Nature — PhysProof</title><style>' + STORY_CSS + '</style></head><body><main class="story-sheet">' + renderMd(ASTRA_NATURE_MD) + '</main></body></html>';
-        return new Response(withChrome(withLeanRefs(body), '/astra-nature'), { headers: withSecurityHeaders({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }) });
-      }
-      if (path.startsWith('/story/')) {
-        const storyKey = path.slice('/story/'.length).replace(/\/$/, '');
-        if (storyKey === 'wheeler') {
-          return Response.redirect(url.origin + '/wheeler-universe', 302);
-        }
-        const storyPage = sitePage('/story/' + storyKey);
+        const storyPage = sitePage("/story/" + storyKey);
         if (!storyPage || !storyPage.kvKey) {
-          return new Response('story not found', { status: 404, headers: withSecurityHeaders({ "Content-Type": "text/plain", "Cache-Control": "no-cache" }) });
+          return new Response("story not found", { status: 404, headers: withSecurityHeaders({ "Content-Type": "text/plain", "Cache-Control": "no-cache" }) });
         }
-        const storyMd = await env.PHYSPROOF.get(storyPage.kvKey, 'text');
+        const storyMd = await env.PHYSPROOF.get(storyPage.kvKey, "text");
         if (!storyMd) {
-          return new Response('story not synced yet', { status: 404, headers: withSecurityHeaders({ "Content-Type": "text/plain", "Cache-Control": "no-cache" }) });
+          return new Response("story not synced yet", { status: 404, headers: withSecurityHeaders({ "Content-Type": "text/plain", "Cache-Control": "no-cache" }) });
         }
-        const storyMemoKey = storyKey + '|' + storyMd.length + '|' + fnv1aHex(storyMd.slice(0, 512));
+        const storyMemoKey = storyKey + "|" + storyMd.length + "|" + fnv1aHex(storyMd.slice(0, 512));
         let story = STORY_PAGE_CACHE.get(storyMemoKey);
         if (!story) {
           const inner = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
             + '<meta name="viewport" content="width=device-width, initial-scale=1">'
-            + '<title>' + escapeHtml(storyPage.label) + ' — PhysProof</title>'
+            + '<title>' + escapeHtml(storyPage.label) + ' \u2014 PhysProof</title>'
             + '<style>' + STORY_CSS + '</style></head><body>'
             + '<div class="story-sheet">'
-            + '<div class="story-eyebrow">Proof story · the project told in 100-proof eras</div>'
+            + '<div class="story-eyebrow">Proof story \u00b7 the project told in 100-proof eras</div>'
             + '<h1 class="story-title">' + escapeHtml(storyPage.label) + '</h1>'
             + (storyPage.thesis ? '<p class="story-lede">' + escapeHtml(storyPage.thesis) + '</p>' : '')
             + renderMd(storyMd)
@@ -1242,12 +694,7 @@ export default {
         return new Response(story.body, { headers: storyHeaders });
       }
 
-      const SPA_ROUTES = new Set([
-        "/", "/index.html", "/live", "/classic",
-        "/sorrys",
-        "/awareness/live", "/falsifiers", "/lessons", "/honest-history",
-        "/axiom-simulator", "/papers", "/progress", "/roadmap"
-      ]);
+      // SPA — serve for all dashboard routes (client-side router reads location.pathname)
       if (SPA_ROUTES.has(path)) {
         var ogDesc = "Formalizing Yang-Mills from first principles in Lean4.";
         try {
@@ -1260,8 +707,6 @@ export default {
           }
         } catch (e) { /* Use default description if KV read fails */ }
         var shell = getSpaShell(ogDesc);
-        // Shell changes only at deploy; the og description drifts with state —
-        // 300 s of og-tag staleness is acceptable for a ~572 KB gz body.
         var spaHeaders = withSecurityHeaders({
           "Content-Type": "text/html; charset=utf-8",
           "Cache-Control": "public, max-age=300, stale-while-revalidate=3600",
@@ -1273,11 +718,11 @@ export default {
         return new Response(shell.body, { headers: spaHeaders });
       }
 
-      return new Response("Not found", { status: 404, headers: corsHeaders });
+      return new Response("Not found", { status: 404, headers: corsHeadersFor(request, env) });
     } catch (err) {
       const status = err instanceof SyntaxError ? 400 : 500;
       const message = err instanceof SyntaxError ? "Invalid JSON" : "Internal server error";
-      return Response.json({ error: message }, { status, headers: corsHeaders });
+      return Response.json({ error: message }, { status, headers: corsHeadersFor(request, env) });
     }
   }
 };

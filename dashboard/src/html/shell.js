@@ -20,6 +20,47 @@ import { SESSION_CONTINUITY_CSS } from './session-continuity.js';
 import { LEAN_REFS_JS, LEAN_REFS_CSS } from '../lib/lean-refs.js';
 import { GLOSSARY_TOOLTIP_LOADER } from '../lib/glossary-tooltips.js';
 
+// Pure-ECMAScript 64-bit (16-hex-char) fallback hash for unbundled Node/VM tests
+// where esbuild's __BUILD_SPA_*_HASH__ defines and Web/Node host APIs
+// (TextEncoder, Buffer, crypto, require) are absent. Tree-shaken out of dist/index.js.
+function _pureAssetHash16(s) {
+  var h1 = 0xdeadbeef ^ s.length;
+  var h2 = 0x41c6ce57 ^ s.length;
+  for (var i = 0; i < s.length; i++) {
+    var ch = s.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 0x85ebca6b);
+    h2 = Math.imul(h2 ^ ch, 0xc2b2ae35);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 0x85ebca6b) ^ Math.imul(h2 ^ (h2 >>> 13), 0xc2b2ae35);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 0x85ebca6b) ^ Math.imul(h1 ^ (h1 >>> 16), 0xc2b2ae35);
+  return ('00000000' + (h1 >>> 0).toString(16)).slice(-8) + ('00000000' + (h2 >>> 0).toString(16)).slice(-8);
+}
+
+export const SPA_CSS = THEME_CSS + '\n'
+  + BASE_CSS + '\n'
+  + ANIMATION_CSS + '\n'
+  + GRAPH_CSS + '\n'
+  + COMPONENT_CSS + '\n'
+  + PAPER_CSS + '\n'
+  + LEAN_REFS_CSS + '\n'
+  + RESPONSIVE_CSS + '\n'
+  + SESSION_CONTINUITY_CSS + '\n'
+  + SURFACE_REFRESH_CSS + '\n'
+  + PHYSICS_METRICS_CSS + '\n'
+  + ANALYTICS_VIEW_CSS;
+
+export const SPA_JS = CLIENT_APP_JS;
+export const SPA_CSS_HASH = typeof __BUILD_SPA_CSS_HASH__ !== 'undefined'
+  ? __BUILD_SPA_CSS_HASH__
+  : _pureAssetHash16(SPA_CSS);
+export const SPA_JS_HASH = typeof __BUILD_SPA_JS_HASH__ !== 'undefined'
+  ? __BUILD_SPA_JS_HASH__
+  : _pureAssetHash16(SPA_JS);
+export const SPA_CSS_PATH = '/assets/app.' + SPA_CSS_HASH + '.css';
+export const SPA_JS_PATH = '/assets/app.' + SPA_JS_HASH + '.js';
+
+const CLIENT_APP_SLOT = '<!--PP_CLIENT_APP_SLOT-->';
+
 // HTML head section (before <style> tag)
 const HTML_HEAD = `<!DOCTYPE html>
 <html lang="en">
@@ -76,6 +117,50 @@ const HTML_BODY = `
   <header id="header" role="banner"></header>
   <main id="content" role="main" tabindex="-1"></main>
   <footer id="footer" role="contentinfo"></footer>
+</div>
+
+<div id="shortcut-hud-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="shortcut-hud-title" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:min(94vw,680px)">
+    <button class="modal-close" aria-label="Close keyboard shortcuts" onclick="closeModal('shortcut-hud-modal')">&times;</button>
+    <div class="modal-body" id="shortcut-hud-body">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:10px">
+        <h2 id="shortcut-hud-title" style="margin:0;font:600 22px/1.2 var(--font-reading);color:var(--heading-color)">Keyboard Shortcuts &amp; Observatory Scales</h2>
+        <span style="font:12px var(--font-ui);color:var(--text3)">Press <kbd class="shortcut-kbd">?</kbd> or <kbd class="shortcut-kbd">Esc</kbd> to close</span>
+      </div>
+      <div class="shortcut-hud-grid">
+        <div class="shortcut-hud-group">
+          <h3>Global &amp; Search</h3>
+          <div class="shortcut-hud-row"><span>Command palette &amp; search</span><span class="shortcut-kbd">Ctrl/Cmd + K</span></div>
+          <div class="shortcut-hud-row"><span>Quick search focus</span><span class="shortcut-kbd">/</span></div>
+          <div class="shortcut-hud-row"><span>4-axis Epistemic X-Ray</span><span class="shortcut-kbd">x</span></div>
+          <div class="shortcut-hud-row"><span>Keyboard shortcut HUD</span><span class="shortcut-kbd">?</span></div>
+          <div class="shortcut-hud-row"><span>Close top modal / drawer</span><span class="shortcut-kbd">Esc</span></div>
+        </div>
+        <div class="shortcut-hud-group">
+          <h3>Graph &amp; Node Inspector</h3>
+          <div class="shortcut-hud-row"><span>Navigate graph nodes</span><span class="shortcut-kbd">&larr; &rarr; &uarr; &darr;</span></div>
+          <div class="shortcut-hud-row"><span>Switch inspector tabs</span><span class="shortcut-kbd">&larr; / &rarr;</span></div>
+          <div class="shortcut-hud-row"><span>First / last inspector tab</span><span class="shortcut-kbd">Home / End</span></div>
+          <div class="shortcut-hud-row"><span>Open selected Lean source</span><span class="shortcut-kbd">Enter</span></div>
+        </div>
+        <div class="shortcut-hud-group">
+          <h3>Live Stream &amp; Reading</h3>
+          <div class="shortcut-hud-row"><span>Step events in Live feed</span><span class="shortcut-kbd">j / k</span></div>
+          <div class="shortcut-hud-row"><span>Back / forward in Lean modal</span><span class="shortcut-kbd">Alt + &larr; / &rarr;</span></div>
+        </div>
+      </div>
+      <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <span style="font:600 11px var(--font-ui);text-transform:uppercase;letter-spacing:.06em;color:var(--text3)">Observatory Scales</span>
+        <nav class="pp-scale-switcher" aria-label="Observatory scales in shortcut dialog">
+          <a href="/" class="is-active">Architecture</a>
+          <a href="/atlas">2D Atlas</a>
+          <a href="/argon">3D Cosmos</a>
+          <a href="/results">Results</a>
+          <a href="/labs">Labs</a>
+        </nav>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div id="readme-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
@@ -362,8 +447,8 @@ const HTML_BODY = `
   </div>
 </div>
 
-<script>
-${CLIENT_APP_JS}
+<script data-pp-slot="client-app">
+${CLIENT_APP_SLOT}
 </script>
 
 <style>
@@ -644,31 +729,34 @@ export function buildSpaHtml(opts) {
     + '<meta name="twitter:title" content="PhysProof &#8212; Formal Physics in Lean4">\n'
     + '<meta name="twitter:description" content="' + safeDesc + '">\n'
     + '<meta name="twitter:image" content="https://physproof.thisness.us/og-image.png">\n';
+  var useExternal = Boolean(o && o.externalAssets);
+  var styleBlock = useExternal
+    ? '<link rel="stylesheet" href="' + SPA_CSS_PATH + '">\n'
+      + '<style id="pp-design-system">\n'
+      + FOUNDATION_CSS + '\n'
+      + APP_DESIGN_CSS + '\n'
+      + '</style>\n'
+    : '<style>\n'
+      + SPA_CSS + '\n'
+      // The responsive tier model comes after the legacy sheets above, so it
+      // beats them at equal specificity. It is not the last word: the feature
+      // sheets below, the #pp-design-system contract (FOUNDATION, APP_DESIGN)
+      // and CSS that views install at run time (Progress and
+      // Roadmap insert theirs just before the contract) all follow it and win
+      // ties. See "Shared sources" in dashboard/DESIGN.md.
+      + '</style>\n<style id="pp-design-system">\n'
+      + FOUNDATION_CSS + '\n'
+      + APP_DESIGN_CSS + '\n'
+      + '</style>\n';
+  var appScriptTag = useExternal
+    ? '<script src="' + SPA_JS_PATH + '"></script>'
+    : '<script>\n' + SPA_JS + '\n</script>';
+  var bodyHtml = HTML_BODY
+    .replace('<script data-pp-slot="client-app">\n' + CLIENT_APP_SLOT + '\n</script>', function () { return appScriptTag; })
+    .replace('</body>', function () { return GLOSSARY_TOOLTIP_LOADER + '</body>'; });
   return HTML_HEAD
     + ogTags
-    + '<style>\n'
-    + THEME_CSS + '\n'
-    + BASE_CSS + '\n'
-    + ANIMATION_CSS + '\n'
-    + GRAPH_CSS + '\n'
-    + COMPONENT_CSS + '\n'
-    + PAPER_CSS + '\n'
-    + LEAN_REFS_CSS + '\n'
-    // The responsive tier model comes after the legacy sheets above, so it
-    // beats them at equal specificity. It is not the last word: the feature
-    // sheets below, the #pp-design-system contract (FOUNDATION, APP_DESIGN)
-    // and CSS that views install at run time (Progress and
-    // Roadmap insert theirs just before the contract) all follow it and win
-    // ties. See "Shared sources" in dashboard/DESIGN.md.
-    + RESPONSIVE_CSS + '\n'
-    + SESSION_CONTINUITY_CSS + '\n'
-    + SURFACE_REFRESH_CSS + '\n'
-    + PHYSICS_METRICS_CSS + '\n'
-    + ANALYTICS_VIEW_CSS + '\n'
-    + '</style>\n<style id="pp-design-system">\n'
-    + FOUNDATION_CSS + '\n'
-    + APP_DESIGN_CSS + '\n'
-    + '</style>\n'
+    + styleBlock
     + '</head>\n'
-    + HTML_BODY.replace('</body>', GLOSSARY_TOOLTIP_LOADER + '</body>');
+    + bodyHtml;
 }

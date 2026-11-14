@@ -88,7 +88,7 @@ export const RESPONSIVE_CSS = String.raw`
   .pp-stat-value { font-size: 13px; line-height: 1.15; }
   .pp-stat-label { font-size: 11px; line-height: 1.15; }
   .pp-progress-bar { width: 52px; }
-  .pp-stat-grouplabel { flex-basis: 100%; width: 100%; border: none !important; background: none !important; padding: 5px 2px 0 !important; margin: 1px 0 0 !important; font-size: 10px; letter-spacing: 0.11em; opacity: 0.6; }
+  .pp-stat-grouplabel { flex-basis: 100%; width: 100%; border: none !important; background: none !important; padding: 5px 2px 0 !important; margin: 1px 0 0 !important; font-size: 11px; letter-spacing: 0.11em; opacity: 0.6; }
   /* The Proof Stories and Interesting Papers pills each cost a header row and
      both now duplicate a section of the More menu, which the compact tiers
      reach from the nav / the tab bar. */
@@ -131,9 +131,16 @@ export const RESPONSIVE_CSS = String.raw`
      TABLET section below. The phone drives the same state from the bottom
      tab bar, so the control itself is tablet-only. */
 
-  /* ---- Overlay scroll containment ---------------------------------- */
+  /* ---- Overlay scroll containment & snap-drawer -------------------- */
   body.modal-open #content, body.drawer-open #content { overflow: hidden !important; }
   .modal-content, .detail-drawer, .more-popover, .lean-modal-content { overscroll-behavior: contain; }
+  .detail-drawer { transition: transform 300ms ease, max-height 240ms ease; }
+  .detail-drawer[data-snap="half"] { max-height: 40vh; }
+  .detail-drawer[data-snap="full"] { max-height: 85vh; }
+  .detail-drawer-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px 0 14px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg1); z-index: 3; }
+  .detail-drawer-bar .detail-drawer-handle-area { flex: 1 1 auto; padding: 10px 0 6px; min-height: 40px; }
+  .detail-drawer-snap-btn { flex: 0 0 auto; min-height: 36px; padding: 4px 10px; border: 1px solid var(--border2); border-radius: 6px; background: var(--bg2); color: var(--text2); font-family: var(--font-mono); font-size: 11px; font-weight: 600; cursor: pointer; }
+  .detail-drawer-snap-btn[aria-pressed="true"] { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 55%, var(--border)); }
 
   /* ---- Touch targets ----------------------------------------------- */
   .modal-close, .tooltip-close, .alffa-video-close, .welcome-card-dismiss { min-width: 44px; min-height: 44px; }
@@ -210,6 +217,8 @@ export const RESPONSIVE_CSS = String.raw`
   /* The drawer and the More sheet are viewport-height fractions; on a 390px
      tall screen 55vh is 214px, so give them more of it. */
   .detail-drawer { max-height: 78vh; }
+  .detail-drawer[data-snap="half"] { max-height: 45vh; }
+  .detail-drawer[data-snap="full"] { max-height: 88vh; }
   #tab-more-menu { max-height: calc(100dvh - var(--tabbar-h, 52px) - 8px); }
 }
 
@@ -262,11 +271,11 @@ export const RESPONSIVE_CSS = String.raw`
 /* ===================================================================== */
 .nav-more-wrap { position: relative; display: inline-flex; }
 .nav-more-btn { font-family: inherit; gap: 4px; }
-.nav-more-btn .ps-caret { font-size: 8px; transition: transform .15s ease; }
+.nav-more-btn .ps-caret { font-size: 11px; transition: transform .15s ease; }
 .nav-more-btn[aria-expanded="true"] .ps-caret { transform: rotate(180deg); }
 .more-popover { min-width: 240px; max-width: min(360px, calc(100vw - 16px)); }
 .more-section + .more-section { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 4px; }
-.more-label { display: block; padding: 6px 14px 3px; font-size: 9px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--text3); opacity: 0.75; }
+.more-label { display: block; padding: 6px 14px 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--text3); opacity: 0.75; }
 .more-item {
   display: block; width: 100%; box-sizing: border-box; text-align: left;
   padding: 7px 14px; font-size: 11px; font-weight: 600;
@@ -280,16 +289,16 @@ export const RESPONSIVE_CSS = String.raw`
 .more-item-rich { padding-top: 6px; padding-bottom: 6px; }
 .more-line { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .more-name { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.more-stat { flex: 0 0 auto; font-size: 9px; font-weight: 400; color: var(--cyan); font-family: var(--font-mono); white-space: nowrap; }
-.more-desc { display: block; margin-top: 1px; font-size: 10px; font-weight: 400; line-height: 1.35; color: var(--text3); white-space: normal; }
+.more-stat { flex: 0 0 auto; font-size: 11px; font-weight: 400; color: var(--cyan); font-family: var(--font-mono); white-space: nowrap; }
+.more-desc { display: block; margin-top: 1px; font-size: 11px; font-weight: 400; line-height: 1.35; color: var(--text3); white-space: normal; }
 .more-item:hover .more-desc, .more-item:focus-visible .more-desc { color: var(--text2); }
 .more-popover { min-width: 300px; }
 @media (max-width: 1023px) {
   .more-item { font-size: 13px; min-height: 44px; display: flex; align-items: center; }
   .more-item-rich { display: block; }
   .more-desc { font-size: 11px; }
-  .more-stat { font-size: 10px; }
-  .more-label { font-size: 10px; padding: 8px 14px 4px; }
+  .more-stat { font-size: 11px; }
+  .more-label { font-size: 11px; padding: 8px 14px 4px; }
   /* The caret is a glyph rather than text, so it does not carry the type floor,
      but at 8px beside 11px labels it reads as a speck on a touch screen. */
   .nav-more-btn .ps-caret { font-size: 11px; }

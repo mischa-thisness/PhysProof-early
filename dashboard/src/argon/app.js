@@ -54,6 +54,7 @@ import {
 } from './decode.js';
 import { createArgonPhysicsKernel, MAX_BODIES } from './wasm-kernel.js';
 import { createArgonGL3D } from './gl3d.js';
+import { renderArgonFallback } from './fallback.js';
 import {
   ARGON_GLOSSARY,
   ARGON_PAPERS,
@@ -99,6 +100,13 @@ function esc(s) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function normalizeNewestFirst(list) {
+  if (!Array.isArray(list) || list.length < 2) return Array.isArray(list) ? list : [];
+  const firstTs = String(list[0]?.timestamp || list[0]?.received_at || '');
+  const lastTs = String(list[list.length - 1]?.timestamp || list[list.length - 1]?.received_at || '');
+  return firstTs && lastTs && firstTs < lastTs ? list.slice().reverse() : list;
 }
 
 // Inline SVG from the live feed (/api/events) and the catalog is untrusted
@@ -262,8 +270,34 @@ export async function bootPhysProofArgon() {
   let pinHoveredEl = null;
   const continentTagEls = [];
 
+  const forceNoGl = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('nogl') === '1';
   setBootStatus('Initializing WebGL2 instanced multi-pass renderer…');
-  const glEngine = createArgonGL3D(canvas, physicsKernel);
+  const glEngine = forceNoGl ? null : createArgonGL3D(canvas, physicsKernel);
+  if (!glEngine) {
+    const fallbackHost = document.getElementById('argon-fallback');
+    renderArgonFallback(fallbackHost, {
+      regionNames: appState.regionNames,
+      papers: ARGON_PAPERS.concat(ARGON_PILLARS),
+      forced: forceNoGl,
+      reason: 'nogl'
+    });
+    Promise.allSettled([
+      loadAtlas(),
+      fetch('/api/state?include=sessions,events,sysmetrics').then((r) => (r.ok ? r.json() : null))
+    ]).then(([aRes, stRes]) => {
+      const loadedAtlas = aRes && aRes.value ? (aRes.value.atlas || aRes.value) : null;
+      const loadedState = stRes && stRes.value ? stRes.value : null;
+      renderArgonFallback(fallbackHost, {
+        atlas: loadedAtlas,
+        stateData: loadedState,
+        regionNames: appState.regionNames,
+        papers: ARGON_PAPERS.concat(ARGON_PILLARS),
+        forced: forceNoGl,
+        reason: 'nogl'
+      });
+    }).catch(() => {});
+    return;
+  }
 
   let lastTopH = 0;
   let lastBotH = 0;
@@ -450,7 +484,8 @@ export async function bootPhysProofArgon() {
 
   function renderOnce() {
     const now = performance.now();
-    physicsKernel.stepPhysics(glEngine.getBodyCount(), 0.016, 7.8, 0.82, 0.42);
+    const motion = physicsKernel.stepPhysics(glEngine.getBodyCount(), 0.016, 7.8, 0.82, 0.42);
+    if (motion > 1e-4) glEngine.markInstancesDirty();
     if (appState.activeFilaments.length > 0 || appState.shockwaves.length > 0) {
       glEngine.setDynamicFilaments(appState.activeFilaments, appState.shockwaves);
     }
@@ -598,6 +633,7 @@ export async function bootPhysProofArgon() {
     }
 
     const motion = physicsKernel.stepPhysics(glEngine.getBodyCount(), dt, 7.8, 0.82, 0.42);
+    if (motion > 1e-4) glEngine.markInstancesDirty();
     if (dirtyFilaments || (motion > 0.15 && appState.activeFilaments.length > 0)) {
       glEngine.setDynamicFilaments(appState.activeFilaments, appState.shockwaves);
     }
@@ -753,6 +789,7 @@ export async function bootPhysProofArgon() {
     appState.maxSession = sessionMax(bodies, sorryDb.session);
     appState.timelapseSession = appState.maxSession || 1;
     glEngine.setBodyCount(bodies.length);
+    glEngine.markInstancesDirty();
   }
 
   function computeGeometryTargets(geomMode, snapImmediately = false) {
@@ -787,6 +824,7 @@ export async function bootPhysProofArgon() {
       }
     }
 
+    glEngine.markInstancesDirty();
     glEngine.rebuildStaticLines([0.24, 0.54, 0.82, 1.08], appState.backboneEdges);
     if (appState.selectedIdx >= 0) {
       setTimeout(() => rebuildSelectionFilaments(), snapImmediately ? 10 : 450);
@@ -824,6 +862,7 @@ export async function bootPhysProofArgon() {
 
     const tlBar = document.getElementById('argon-timelapse-bar');
     if (tlBar) tlBar.hidden = lensMode !== 'timelapse';
+    glEngine.markInstancesDirty();
   }
 
   // -------------------------------------------------------------------------
@@ -838,6 +877,7 @@ export async function bootPhysProofArgon() {
     glEngine.highlightArr[bodyIdx] = 2.0;
     const b = appState.bodies[bodyIdx];
     physicsKernel.views.energy[bodyIdx] = 1.0;
+    glEngine.markInstancesDirty();
 
     if (opts.fly !== false) {
       const { posX, posY, posZ } = physicsKernel.views;
@@ -1030,6 +1070,7 @@ export async function bootPhysProofArgon() {
     }
 
     appState.activeFilaments = filaments;
+    glEngine.markInstancesDirty();
     glEngine.setDynamicFilaments(filaments, appState.shockwaves);
   }
 
@@ -1037,6 +1078,7 @@ export async function bootPhysProofArgon() {
     if (startIdx < 0 || startIdx >= appState.bodies.length) return;
     const { energy } = physicsKernel.views;
     energy[startIdx] = 1.5;
+    glEngine.markInstancesDirty();
 
     appState.shockwaves.push({
       idx: startIdx,
@@ -1086,6 +1128,7 @@ export async function bootPhysProofArgon() {
         }
       }
       frontier = next;
+      glEngine.markInstancesDirty();
     }, 90);
 
     glEngine.setDynamicFilaments(appState.activeFilaments, appState.shockwaves);
@@ -1126,6 +1169,7 @@ export async function bootPhysProofArgon() {
     const col = EVENT_COLORS[ev.type] || [0.35, 0.85, 0.98];
     physicsKernel.views.energy[targetIdx] = 1.6;
     glEngine.highlightArr[targetIdx] = 4.0;
+    glEngine.markInstancesDirty();
 
     appState.shockwaves.push({
       idx: targetIdx,
@@ -1948,6 +1992,7 @@ export async function bootPhysProofArgon() {
         if (hitIdx >= 0 && hitIdx !== appState.selectedIdx) {
           glEngine.highlightArr[hitIdx] = 1.0;
         }
+        glEngine.markInstancesDirty();
         canvas.style.cursor = hitIdx >= 0 ? 'pointer' : 'grab';
         if (appState.paused) renderOnce();
       }
@@ -2218,23 +2263,20 @@ export async function bootPhysProofArgon() {
 
   async function pollLiveUpdates() {
     try {
-      const [sRes, eRes] = await Promise.allSettled([
-        fetch('/api/state?lite=1&include=events,sysmetrics').then((r) => (r.ok ? r.json() : null)),
-        fetch('/api/events?limit=80').then((r) => (r.ok ? r.json() : null))
-      ]);
-      if (sRes.status === 'fulfilled' && sRes.value) {
-        appState.stateData = { ...(appState.stateData || {}), ...sRes.value };
-        renderHeaderStats();
-      }
-      if (eRes.status === 'fulfilled' && eRes.value) {
-        const newEvs = Array.isArray(eRes.value) ? eRes.value : (eRes.value.events || []);
-        if (newEvs.length > 0) {
-          const hadTop = appState.events[0] && appState.events[0].timestamp;
-          appState.events = newEvs;
-          renderLeftActivityStream();
-          if (newEvs[0] && newEvs[0].timestamp !== hadTop) {
-            emitCognitiveEventIn3D(newEvs[0], { fly: false, autoScrollSource: appState.followLiveSource });
-          }
+      const r = await fetch('/api/state?lite=1&include=events,sysmetrics');
+      if (!r.ok) return;
+      const sVal = await r.json();
+      if (!sVal) return;
+      appState.stateData = { ...(appState.stateData || {}), ...sVal };
+      renderHeaderStats();
+      const rawEvs = Array.isArray(sVal.events) ? sVal.events : (Array.isArray(sVal.recentEvents) ? sVal.recentEvents : []);
+      const newEvs = normalizeNewestFirst(rawEvs).slice(0, 80);
+      if (newEvs.length > 0) {
+        const hadTop = appState.events[0] && appState.events[0].timestamp;
+        appState.events = newEvs;
+        renderLeftActivityStream();
+        if (newEvs[0] && newEvs[0].timestamp !== hadTop) {
+          emitCognitiveEventIn3D(newEvs[0], { fly: false, autoScrollSource: appState.followLiveSource });
         }
       }
     } catch (_) {}

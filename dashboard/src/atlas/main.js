@@ -48,7 +48,7 @@ import { createInspect } from './ui/inspect.js';
 import { createSearch } from './ui/search.js';
 import { createExplorer } from './ui/explorer.js';
 import { renderFallback } from './fallback.js';
-import { STATUS, STATUS_NAMES, KIND_NAMES, NONE_U8, NONE_U16, EMP_ROLE, EMP_ROLE_NAMES, EMP_KLASS_NAMES, EMPQ } from './data/format.js';
+import { STATUS, STATUS_NAMES, KIND, KIND_NAMES, TRUST, FLAG, NONE_U8, NONE_U16, EMP_ROLE, EMP_ROLE_NAMES, EMP_KLASS_NAMES, EMPQ } from './data/format.js';
 import { empVerdict, HOVER_WORD } from './data/verdict.js';
 const EMP_ROLE_MEASUREMENT = EMP_ROLE.measurement;
 
@@ -84,6 +84,8 @@ function boot() {
     titleBlock: $('atlas-title-block'), plates: $('atlas-plates'), mgRight: $('atlas-mg-right'),
     explorer: $('atlas-explorer'), btnExplore: $('atlas-btn-explore'), context: $('atlas-context'),
     btnDrawing: $('atlas-btn-drawing'), btnMotion: $('atlas-btn-motion'), settings: $('atlas-settings'),
+    btnXray: $('atlas-btn-xray'), xrayHud: $('atlas-xray-hud'),
+    btnNerve: $('atlas-btn-nerve'), nervePanel: $('atlas-nerve-panel'),
   };
   let resolveReady; const ready = new Promise((r) => { resolveReady = r; });
   const debug = { gl: 'none', sample: () => ({ lit: 0 }), labels: () => 0, inspect: () => '', stats: () => ({}), errors: [] };
@@ -109,6 +111,184 @@ function boot() {
   const setStatus = (msg, isError) => { if (!els.status) return; els.status.textContent = msg || ''; els.status.classList.toggle('is-error', !!isError); };
   const say = (msg) => { if (els.sr) { els.sr.textContent = ''; setTimeout(() => { els.sr.textContent = msg; }, 30); } };
 
+  // ---- Epistemic X-Ray & Module Graph / Light-Cone hooks (available before & during WebGL2)
+  let stageMaskHook = null;
+  let focusModuleHook = null;
+  let lightConeActive = false;
+  let updateLightConeReadout = () => {};
+
+  function readSavedXray() {
+    try { return sessionStorage.getItem('pp.epistemicXray') === '1'; } catch (_) { return false; }
+  }
+  function toggleXray(force) {
+    const next = force === undefined ? !document.body.classList.contains('epistemic-xray') : !!force;
+    document.body.classList.toggle('epistemic-xray', next);
+    try { sessionStorage.setItem('pp.epistemicXray', next ? '1' : '0'); } catch (_) {}
+    if (els.btnXray) els.btnXray.setAttribute('aria-pressed', next ? 'true' : 'false');
+    if (els.xrayHud) els.xrayHud.hidden = !next;
+    say('Epistemic X-Ray ' + (next ? 'enabled' : 'disabled'));
+    return next;
+  }
+  api.toggleXray = toggleXray;
+  if (els.btnXray) els.btnXray.addEventListener('click', () => toggleXray());
+  if (els.btnNerve && els.nervePanel) {
+    els.btnNerve.addEventListener('click', () => {
+      const show = els.nervePanel.hidden;
+      els.nervePanel.hidden = !show;
+      els.btnNerve.setAttribute('aria-pressed', show ? 'true' : 'false');
+    });
+  }
+  // Fallback keyboard handler for 'x' when WebGL2 interact loop is not active
+  let interactBound = false;
+  document.addEventListener('keydown', (ev) => {
+    if (interactBound || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    const ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable)) return;
+    if (ev.key === 'x' || ev.key === 'X') toggleXray();
+  });
+
+  function buildXrayAndNervePanels(atlas) {
+    const S = atlas ? atlas.S : null;
+    let cPure = 0, cCompiler = 0, cAxiom = 0, cSorry = 0, cUnrecorded = 0, cTension = 0;
+    if (atlas && S) {
+      for (let i = 0; i < atlas.nDecl; i++) {
+        const st = S.STAT[i], tr = S.TRST[i], fl = S.FLAG[i];
+        if (st === STATUS.SORRY_OPEN || st === STATUS.SORRY_PERMANENT || st === STATUS.SORRY_TAINTED || tr === TRUST.SORRY) cSorry++;
+        else if (st === STATUS.AXIOM || st === STATUS.CARRIES_AXIOM || st === STATUS.AXIOM_DISCHARGED || (tr >= 1 && tr <= 4)) cAxiom++;
+        else if (st === STATUS.COMPILER_TRUSTED || tr === TRUST.COMPILER_TRUSTED) cCompiler++;
+        else if (st === STATUS.KERNEL_PURE && tr === TRUST.KERNEL_PURE) cPure++;
+        else cUnrecorded++;
+        if (fl & (FLAG.CONDITIONAL_FORM | FLAG.AXIOM_DISCHARGED | FLAG.EXFALSO_VACUOUS | FLAG.UNUSED_HYP)) cTension++;
+      }
+    }
+    if (els.xrayHud) {
+      els.xrayHud.innerHTML = ''
+        + '<div class="a-panel-head"><h3>4-Axis Epistemic X-Ray</h3><button class="a-x" type="button" aria-label="Close X-Ray HUD">&times;</button></div>'
+        + '<div class="a-panel-body">'
+        + '<div style="color:var(--text2);font-size:11px">Measured census breakdown across ' + (atlas ? atlas.nDecl.toLocaleString() : '0') + ' declarations (shortcut <kbd>X</kbd>):</div>'
+        + '<div class="a-xray-grid">'
+        + '<button type="button" class="a-xray-stat" data-xray-filter="pure"><span>Kernel-Pure</span><strong>' + cPure.toLocaleString() + '</strong></button>'
+        + '<button type="button" class="a-xray-stat" data-xray-filter="compiler"><span>native_decide</span><strong>' + cCompiler.toLocaleString() + '</strong></button>'
+        + '<button type="button" class="a-xray-stat" data-xray-filter="axiom"><span>User Axiom</span><strong>' + cAxiom.toLocaleString() + '</strong></button>'
+        + '<button type="button" class="a-xray-stat" data-xray-filter="sorry"><span>sorryAx</span><strong>' + cSorry.toLocaleString() + '</strong></button>'
+        + '</div>'
+        + '<div class="a-xray-axes">'
+        + '<div><strong>Unrecorded / non-theorem declarations:</strong> ' + cUnrecorded.toLocaleString() + ' (shown as <code>Axioms: unrecorded</code> when uncensused)</div>'
+        + '<div><strong>Axis 1 · TCB:</strong> Kernel-Pure (measured 0 project axioms) vs <code>native_decide</code> vs User Axiom vs <code>sorryAx</code> vs Unrecorded</div>'
+        + '<div><strong>Axis 2 · Proof kind:</strong> Explicit recorded kind only (otherwise <code>Proof kind: unrecorded</code>)</div>'
+        + '<div><strong>Axis 3–4 · Witness &amp; Flags:</strong> Empirical role &amp; ' + cTension.toLocaleString() + ' detector-flagged declarations (<code>cf · ad · ev · uh</code>)</div>'
+        + '</div></div>';
+      const closeBtn = els.xrayHud.querySelector('.a-x');
+      if (closeBtn) closeBtn.addEventListener('click', () => toggleXray(false));
+      els.xrayHud.querySelectorAll('[data-xray-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!atlas || !S || !stageMaskHook) return;
+          const mode = btn.getAttribute('data-xray-filter');
+          const wasActive = btn.classList.contains('is-active');
+          els.xrayHud.querySelectorAll('[data-xray-filter]').forEach((b) => b.classList.remove('is-active'));
+          if (wasActive) { stageMaskHook(null); return; }
+          btn.classList.add('is-active');
+          const m = new Uint8Array(atlas.N);
+          for (let i = 0; i < atlas.nDecl; i++) {
+            const st = S.STAT[i], tr = S.TRST[i];
+            const hit = mode === 'pure' ? (st === STATUS.KERNEL_PURE && tr === TRUST.KERNEL_PURE)
+              : mode === 'compiler' ? (st === STATUS.COMPILER_TRUSTED || tr === TRUST.COMPILER_TRUSTED)
+              : mode === 'axiom' ? (st === STATUS.AXIOM || st === STATUS.CARRIES_AXIOM || st === STATUS.AXIOM_DISCHARGED || (tr >= 1 && tr <= 4))
+              : (st === STATUS.SORRY_OPEN || st === STATUS.SORRY_PERMANENT || st === STATUS.SORRY_TAINTED || tr === TRUST.SORRY);
+            if (hit) m[i] = 255;
+          }
+          stageMaskHook(m);
+        });
+      });
+    }
+    if (els.nervePanel) {
+      // Exact canonical modules from PhysProof/Foundations/Metatheory/LiveImportHollow.lean (s879):
+      // 3 roots + 3 pairwise overlaps of the 11-module fragment (global beta_1 = 0 over F_2).
+      const motifSeeds = [
+        { seed: 'Cylindrical', mod: 'PhysProof.Analysis.Measure.Cylindrical', file: 'PhysProof/Analysis/Measure/Cylindrical.lean', role: 'root' },
+        { seed: 'InformationMedium', mod: 'PhysProof.Foundations.ConstructorTheory.InformationMedium', file: 'PhysProof/Foundations/ConstructorTheory/InformationMedium.lean', role: 'root' },
+        { seed: 'Discreteness', mod: 'PhysProof.Wheeler.Discreteness', file: 'PhysProof/Wheeler/Discreteness.lean', role: 'root' },
+        { seed: 'Linter', mod: 'PhysProof.Linter', file: 'PhysProof/Linter.lean', role: 'overlap' },
+        { seed: 'AssertPureKernel', mod: 'PhysProof.Util.AssertPureKernel', file: 'PhysProof/Util/AssertPureKernel.lean', role: 'overlap' },
+        { seed: 'Brainfuck', mod: 'PhysProof.Foundations.ItFromBit.Brainfuck', file: 'PhysProof/Foundations/ItFromBit/Brainfuck.lean', role: 'overlap' },
+      ];
+      const matchedModules = [];
+      let loadedModCount = 0;
+      let loadedModEdges = 0;
+      let snapshotStamp = 'Atlas snapshot not loaded';
+      if (atlas && S) {
+        loadedModCount = atlas.M || 0;
+        loadedModEdges = S.MEOF ? (S.MEOF[loadedModCount] || 0) : 0;
+        const mf = atlas.manifest || {};
+        const rev = mf.commit ? String(mf.commit).slice(0, 10) : (mf.hash ? String(mf.hash).slice(0, 10) : 'snapshot');
+        const sess = mf.session ? ('s' + mf.session + ' · ') : '';
+        snapshotStamp = 'Loaded Atlas snapshot (' + sess + rev + '): ' + loadedModCount.toLocaleString() + ' modules · ' + loadedModEdges.toLocaleString() + ' recorded module-use edges';
+        for (const item of motifSeeds) {
+          let found = -1;
+          for (let m = 0; m < atlas.M; m++) {
+            const mn = atlas.moduleName(m), mfile = atlas.moduleFile(m);
+            if (mn === item.mod || mfile === item.file) { found = m; break; }
+          }
+          matchedModules.push({ seed: item.seed, mod: item.mod, role: item.role, modIdx: found });
+        }
+      } else {
+        for (const item of motifSeeds) matchedModules.push({ seed: item.seed, mod: item.mod, role: item.role, modIdx: -1 });
+      }
+      els.nervePanel.innerHTML = ''
+        + '<div class="a-panel-head"><h3>Module Graph &amp; Light-Cone</h3><button class="a-x" type="button" aria-label="Close Module Graph &amp; Light-Cone panel">&times;</button></div>'
+        + '<div class="a-panel-body">'
+        + '<div style="font-size:11px;color:var(--heading-color);font-weight:600">' + snapshotStamp + '</div>'
+        + '<div style="margin-top:8px;padding:8px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg2)">'
+        + '<strong style="display:block;color:var(--amber);font-size:11px;text-transform:uppercase;letter-spacing:0.04em">Historical s879 import-nerve study (not live graph)</strong>'
+        + '<div id="atlas-nerve-status" style="color:var(--text2);font-size:11px;margin-top:3px">Static s879 record (<code>LiveImportHollow.lean</code>): 3 roots and 3 pairwise overlaps from the 11-module s879 fragment (hollow 3-cover nerve while full 11-module nerve had &beta;<sub>1</sub> = 0 over F<sub>2</sub>). Nerve cohomology is not recomputed on the live graph; chips below match only exact canonical module paths in the loaded snapshot.</div>'
+        + '<div class="a-nerve-chips">'
+        + matchedModules.map((it) => '<button type="button" class="a-nerve-chip" title="' + it.mod + ' (' + it.role + ')" data-nerve-mod="' + it.modIdx + '"' + (it.modIdx < 0 ? ' disabled' : '') + '>' + it.seed + '</button>').join('')
+        + '</div>'
+        + '<div class="a-actions">'
+        + '<button type="button" class="a-btn a-small" id="atlas-btn-nerve-light">Locate Historical Seeds</button>'
+        + '<a class="a-btn a-small" href="/labs#pauli-jordan-lightcone">Causal Lightcone Lab ↗</a>'
+        + '</div></div>'
+        + '<div class="a-lc-box">'
+        + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">'
+        + '<strong style="color:var(--heading-color)">Dependency Light-Cone (Loaded Snapshot)</strong>'
+        + '<button type="button" class="a-btn a-small" id="atlas-btn-lightcone" aria-pressed="false">Bilateral Cone</button>'
+        + '</div>'
+        + '<div id="atlas-lightcone-readout" style="margin-top:6px;color:var(--text2);font-size:11px">Select any declaration on the map to inspect its upstream premise cone, downstream unlock cone, and Kernel-Pure vs Conditioned count in the loaded snapshot.</div>'
+        + '</div></div>';
+      const closeNerve = els.nervePanel.querySelector('.a-x');
+      if (closeNerve) closeNerve.addEventListener('click', () => { els.nervePanel.hidden = true; if (els.btnNerve) els.btnNerve.setAttribute('aria-pressed', 'false'); });
+      const lightMotif = () => {
+        if (!atlas || !S || !stageMaskHook) return;
+        const maskArr = new Uint8Array(atlas.N);
+        let litDecls = 0;
+        for (const it of matchedModules) {
+          if (it.modIdx >= 0) {
+            for (let i = S.MOFF[it.modIdx]; i < S.MOFF[it.modIdx + 1]; i++) { maskArr[i] = 255; litDecls++; }
+          }
+        }
+        if (litDecls > 0) stageMaskHook(maskArr);
+      };
+      els.nervePanel.querySelectorAll('[data-nerve-mod]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const mIdx = Number(chip.getAttribute('data-nerve-mod'));
+          if (mIdx >= 0 && focusModuleHook) focusModuleHook(mIdx);
+        });
+      });
+      const btnLight = $('atlas-btn-nerve-light');
+      if (btnLight) btnLight.addEventListener('click', lightMotif);
+      const btnLc = $('atlas-btn-lightcone');
+      if (btnLc) {
+        btnLc.addEventListener('click', () => {
+          lightConeActive = !lightConeActive;
+          btnLc.setAttribute('aria-pressed', lightConeActive ? 'true' : 'false');
+          updateLightConeReadout();
+        });
+      }
+    }
+  }
+
+  if (readSavedXray()) toggleXray(true);
+
   // ---- 1. context
   let ctx = null;
   if (!initial.nogl) ctx = createContext(els.gl);
@@ -120,7 +300,25 @@ function boot() {
     for (const k of ['guide', 'legend', 'timeline', 'keys', 'inspect', 'tooltip', 'margin', 'book', 'tour']) if (els[k]) els[k].hidden = true;
     const fabs = $('atlas-fabs'); if (fabs) fabs.hidden = true;
     for (const k of ['btnGuide', 'btnLegend', 'btnTime', 'btnLayout', 'btnLens', 'btnNames', 'btnKeys', 'btnStage', 'btnBook']) if (els[k]) els[k].disabled = true;
+    buildXrayAndNervePanels(atlas || null);
     renderFallback(els.fallback, reason, atlas || null, { detail, forced: initial.nogl });
+    if (atlas && initial.focus && els.inspect) {
+      const fbPalette = buildPalette(store.get().stage === 'blueprint' ? 'blueprint' : 'galaxy');
+      let fbInspect = null;
+      fbInspect = createInspect(els.inspect, atlas, { palette: fbPalette, names: store.get().names, app: {
+        close: () => { els.inspect.hidden = true; store.set({ focus: null }); },
+        focusRoot: () => { els.inspect.hidden = true; store.set({ focus: null }); },
+        focusRegion: (r) => { fbInspect.render({ kind: 'r', idx: r }); els.inspect.hidden = false; store.set({ focus: 'r:' + atlas.regionSlug(r) }); },
+        focusModule: (m) => { fbInspect.render({ kind: 'm', idx: m }); els.inspect.hidden = false; store.set({ focus: 'm:' + atlas.moduleFile(m) }); },
+        focusNode: (i) => { fbInspect.render({ kind: 'd', idx: i }); els.inspect.hidden = false; store.set({ focus: (i >= atlas.nDecl ? 'b:' : 'd:') + atlas.name(i) }); },
+        hoverNode: () => {}, pulse: () => {}, flood: () => {}, lightModule: () => {}, lightRegion: () => {},
+      } });
+      const fk = initial.focus[0], fv = initial.focus.slice(2);
+      if (fk === 'd' || fk === 'b') { const idx = atlas.byName.get(fv); if (idx !== undefined) { fbInspect.render({ kind: 'd', idx }); els.inspect.hidden = false; } }
+      else if (fk === 'm') { const m = atlas.moduleByName.get(fv); if (m !== undefined) { fbInspect.render({ kind: 'm', idx: m }); els.inspect.hidden = false; } }
+      else if (fk === 'r') { const r = atlas.regionBySlug.get(fv); if (r !== undefined) { fbInspect.render({ kind: 'r', idx: r }); els.inspect.hidden = false; } }
+      api.inspect = fbInspect;
+    }
     setStatus('');
     resolveReady();
   };
@@ -407,8 +605,11 @@ function boot() {
       toggleKeys: () => togglePanel('keys'), toggleLayout, toggleTime: () => togglePanel('time'), toggleGuide: () => togglePanel('guide'), toggleNames, pulse: () => { if (sel.kind === 'd') pulse(sel.idx); },
       toggleStage: () => setStage(stageName === 'blueprint' ? 'galaxy' : 'blueprint'),
       toggleBook: () => toggleBook(),
+      toggleXray: () => toggleXray(),
       tourActive: () => tour.isActive(), tourStep: (d) => { if (d > 0) tour.next(); else tour.prev(); },
     } });
+    interactBound = true;
+    buildXrayAndNervePanels(atlas);
     renderKeys();
 
     // ---- panels
@@ -637,11 +838,49 @@ function boot() {
       refreshWorkspace();
     }
     function setMask(m) { mask = m; renderer.setMask(m); labelsDirty = true; }
+    stageMaskHook = (m) => { setMask(m); renderer.requestFrame(); };
+    focusModuleHook = (m) => focusModule(m);
+    updateLightConeReadout = () => {
+      const ro = $('atlas-lightcone-readout');
+      if (!ro) return;
+      if (sel.kind !== 'd' || sel.idx < 0) {
+        ro.textContent = 'Select any declaration on the map to inspect its upstream premise cone, downstream unlock cone, and Kernel-Pure vs Conditioned count in the loaded snapshot.';
+        return;
+      }
+      const idx = sel.idx;
+      const upCone = ancestry(atlas, idx);
+      const downCone = descendants(atlas, idx);
+      const combined = new Uint8Array(atlas.N);
+      let conePure = 0, coneConditioned = 0, coneUnrecorded = 0;
+      for (let k = 0; k < atlas.nDecl; k++) {
+        if (upCone.mask[k] || downCone.mask[k]) {
+          combined[k] = Math.max(upCone.mask[k], downCone.mask[k]);
+          const stK = S.STAT[k], trK = S.TRST[k];
+          if (stK === STATUS.KERNEL_PURE && trK === TRUST.KERNEL_PURE) conePure++;
+          else if (stK === STATUS.AXIOM || stK === STATUS.CARRIES_AXIOM || stK === STATUS.AXIOM_DISCHARGED || (trK >= 1 && trK <= 4) || stK === STATUS.SORRY_OPEN || stK === STATUS.SORRY_PERMANENT || stK === STATUS.SORRY_TAINTED || trK === TRUST.SORRY) coneConditioned++;
+          else coneUnrecorded++;
+        }
+      }
+      for (let k = atlas.nDecl; k < atlas.N; k++) {
+        if (upCone.mask[k] || downCone.mask[k]) combined[k] = Math.max(upCone.mask[k], downCone.mask[k]);
+      }
+      if (lightConeActive) { setMask(combined); renderer.requestFrame(); }
+      const upN = Math.max(0, upCone.count - 1);
+      const downN = Math.max(0, downCone.count - 1);
+      ro.innerHTML = ''
+        + '<div style="color:var(--heading-color);font-weight:700">' + shortDeclName(atlas.name(idx)) + '</div>'
+        + '<div class="a-lc-grid">'
+        + '<div class="a-lc-metric"><span>Upstream</span><strong>' + upN.toLocaleString() + '</strong><span>premises</span></div>'
+        + '<div class="a-lc-metric"><span>Downstream</span><strong>' + downN.toLocaleString() + '</strong><span>unlocks</span></div>'
+        + '<div class="a-lc-metric"><span>Kernel-Pure / Cond</span><strong>' + conePure.toLocaleString() + ' / ' + coneConditioned.toLocaleString() + '</strong><span>' + (coneUnrecorded ? coneUnrecorded.toLocaleString() + ' unrecorded' : '0 unrecorded') + '</span></div>'
+        + '</div>';
+    };
     function clearSelection(opts) {
       sel = { kind: null, idx: -1 }; selNeighbours = [];
       setMask(null); renderer.setSelection(-1); renderer.setPulse(0); margin.setReach(null);
       if (els.status && / reaches \d+ statements in /.test(els.status.textContent || '')) setStatus('');
       inspect.close();
+      updateLightConeReadout();
       crumbs([{ text: 'Atlas', fn: () => fit() }]);
       if (!(opts && opts.keepURL)) store.set({ focus: null });
       say('Selection cleared.');
@@ -660,6 +899,7 @@ function boot() {
       selNeighbours = sortedNeighbours(atlas, i, (bedrock || isDatum) ? 'down' : 'up', 12);
       if (bedrock) selNeighbours = []; else selNeighbours = selNeighbours.concat(sortedNeighbours(atlas, i, isDatum ? 'up' : 'down', 6));
       inspect.render({ kind: 'd', idx: i });
+      updateLightConeReadout();
       const m = S.MODL[i], r = S.REGN[i];
       crumbs([
         { text: 'Atlas', fn: () => { clearSelection(); fit(); } },
@@ -838,7 +1078,7 @@ function boot() {
       const x = document.createElement('button'); x.className = 'a-x'; x.type = 'button'; x.innerHTML = '&times;'; x.setAttribute('aria-label', 'Close shortcuts'); x.addEventListener('click', () => togglePanel('keys', false));
       head.append(h, x);
       const body = document.createElement('div'); body.className = 'a-panel-body';
-      const rows = [['←→↑↓', 'pan (↑↓ jump to the strongest dependency / dependent when a statement is selected)'], ['+ / −', 'zoom'], ['0', 'fit the whole atlas'], ['1 2 3', 'snap to continents / files / statements'], ['Esc', 'clear selection'], ['/', 'search'], [', / .', 'cycle labelled statements'], ['Tab', 'move between controls'], ['Enter', 'open the highlighted statement from the map'], ['[ ]', 'step the time-lapse (Shift: ×10)'], ['L', 'radial map ⇄ depth section'], ['S', 'night ⇄ blueprint palette'], ['B', 'the companion book'], ['← → (in a tour)', 'previous / next stop'], ['T', 'session history'], ['G', 'guide'], ['N', 'plain ⇄ Lean names'], ['P', 'pulse the selected statement’s ancestry'], ['?', 'this card']];
+      const rows = [['←→↑↓', 'pan (↑↓ jump to the strongest dependency / dependent when a statement is selected)'], ['+ / −', 'zoom'], ['0', 'fit the whole atlas'], ['1 2 3', 'snap to continents / files / statements'], ['Esc', 'clear selection'], ['/', 'search'], [', / .', 'cycle labelled statements'], ['Tab', 'move between controls'], ['Enter', 'open the highlighted statement from the map'], ['[ ]', 'step the time-lapse (Shift: ×10)'], ['L', 'radial map ⇄ depth section'], ['S', 'night ⇄ blueprint palette'], ['X', '4-axis Epistemic X-Ray HUD'], ['B', 'the companion book'], ['← → (in a tour)', 'previous / next stop'], ['T', 'session history'], ['G', 'guide'], ['N', 'plain ⇄ Lean names'], ['P', 'pulse the selected statement’s ancestry'], ['?', 'this card']];
       const table = document.createElement('table');
       for (const [k, v] of rows) { const tr = document.createElement('tr'); const td1 = document.createElement('td'); const kb = document.createElement('kbd'); kb.textContent = k; td1.appendChild(kb); const td2 = document.createElement('td'); td2.textContent = v; tr.append(td1, td2); table.appendChild(tr); }
       body.appendChild(table);

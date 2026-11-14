@@ -540,6 +540,46 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
 @media (max-width: 1023px), (max-height: 500px) {
   .a-desktop-only { display: none !important; }
 }
+
+/* ---- 4-Axis Epistemic X-Ray HUD & Čech Nerve H¹ / Light-Cone panel */
+#atlas-btn-xray[aria-pressed="true"] { border-color: var(--cyan, #38bdf8); color: var(--heading-color); box-shadow: 0 0 0 1px rgba(56,189,248,0.28); }
+#atlas-btn-nerve[aria-pressed="true"] { border-color: var(--amber); color: var(--heading-color); }
+#atlas-xray-hud {
+  left: 12px; top: 56px; width: min(370px, calc(100% - 24px));
+  display: flex; flex-direction: column; z-index: 15;
+}
+.a-xray-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.a-xray-stat {
+  display: flex; flex-direction: column; gap: 2px; padding: 6px 8px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg2);
+  cursor: pointer; text-align: left; color: var(--text); font-size: 11px;
+}
+.a-xray-stat:hover, .a-xray-stat.is-active { border-color: var(--amber); background: var(--bg3); }
+.a-xray-stat strong { font-size: 13px; color: var(--heading-color); font-variant-numeric: tabular-nums; }
+.a-xray-axes { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text2); display: grid; gap: 3px; }
+.a-xray-prism {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  margin-top: 8px; padding: 8px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--bg2);
+}
+body.epistemic-xray .a-xray-prism { border-color: var(--amber); box-shadow: 0 0 0 1px rgba(245,158,11,0.24); }
+.a-xray-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.a-xray-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); }
+.a-xray-v { font-size: 12px; color: var(--heading-color); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+#atlas-nerve-panel {
+  left: 12px; bottom: 64px; width: min(390px, calc(100% - 24px)); max-height: min(64vh, 500px);
+  display: flex; flex-direction: column; z-index: 15;
+}
+.a-nerve-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.a-nerve-svg { flex: 0 0 88px; width: 88px; height: 80px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg2); }
+.a-nerve-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.a-nerve-chip { padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border2); background: var(--bg2); font-size: 11px; color: var(--text2); cursor: pointer; }
+.a-nerve-chip:hover { color: var(--heading-color); border-color: var(--amber); }
+.a-lc-box { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.a-lc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.a-lc-metric { padding: 6px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg2); font-size: 11px; }
+.a-lc-metric strong { display: block; font-size: 13px; color: var(--heading-color); font-variant-numeric: tabular-nums; }
 `;
 
 const BODY = String.raw`
@@ -548,6 +588,7 @@ const BODY = String.raw`
   <header id="atlas-bar" role="banner">
     <a class="a-back" href="/" title="Back to the PhysProof dashboard">&larr; PhysProof</a>
     <div class="a-identity"><h1 class="a-title">Proof Atlas</h1><p class="a-subtitle">A map of what follows from what.</p></div>
+    <nav class="pp-scale-switcher a-desktop-only" aria-label="Observatory scale"><a href="/">Architecture</a><a href="/atlas" class="is-active" aria-current="page">2D Atlas</a><a href="/argon">3D Cosmos</a><a href="/results">Results</a><a href="/labs">Labs</a></nav>
     <div id="atlas-search-wrap">
       <input id="atlas-search" type="search" role="combobox" aria-autocomplete="list" placeholder="Find a region, file or statement…  /" autocomplete="off" spellcheck="false" aria-label="Search regions, declarations and modules" aria-expanded="false" aria-controls="atlas-search-results">
       <div id="atlas-search-results" role="listbox" hidden></div>
@@ -555,6 +596,8 @@ const BODY = String.raw`
     <div class="a-workbar" aria-label="Atlas controls">
       <button class="a-btn a-primary" id="atlas-btn-explore" aria-pressed="false" aria-controls="atlas-explorer">Explore</button>
       <div class="a-menu-wrap"><button class="a-btn" id="atlas-btn-lens" aria-haspopup="menu" aria-expanded="false" title="Choose what the colours show">Honesty ⌄</button></div>
+      <button class="a-btn" id="atlas-btn-xray" aria-pressed="false" aria-controls="atlas-xray-hud" title="Toggle 4-Axis Epistemic X-Ray overlay (X)">X-Ray</button>
+      <button class="a-btn" id="atlas-btn-nerve" aria-pressed="false" aria-controls="atlas-nerve-panel" title="Loaded snapshot module count, dependency light-cone, and historical s879 import-nerve study">Light-Cone</button>
       <button class="a-btn" id="atlas-btn-book" aria-pressed="false" title="Read the companion chapters beside the map">Read</button>
       <button class="a-btn a-desktop-only" id="atlas-btn-tour-quick" aria-pressed="false" title="Start a guided pathway tour across the proof">Tours</button>
       <button class="a-btn a-desktop-only" id="atlas-btn-time-quick" aria-pressed="false" title="Scrub session history time-lapse (T)">Time-lapse</button>
@@ -610,6 +653,8 @@ const BODY = String.raw`
       </div>
     </div>
     <aside id="atlas-inspect" class="a-panel" aria-label="Inspect" hidden></aside>
+    <aside id="atlas-xray-hud" class="a-panel" aria-label="4-Axis Epistemic X-Ray HUD" hidden></aside>
+    <section id="atlas-nerve-panel" class="a-panel" aria-label="Module Graph, Dependency Light-Cone, and Historical s879 Study" hidden></section>
     <aside id="atlas-validation" aria-label="Unified validation trails" hidden></aside>
     <section id="atlas-guide" class="a-panel" aria-label="Guide" hidden></section>
     <section id="atlas-legend" class="a-panel" aria-label="Legend" hidden></section>

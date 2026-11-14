@@ -1,9 +1,19 @@
 import { escapeHtml } from '../lib/http.js';
 import { clusterHtml, CLUSTER_JS } from './cluster.js';
+import { RESULT_GLYPHS } from './glyphs.js';
 import { RESULTS_CSS } from './style.js';
 import { RESULTS_JS } from './runtime.js';
 
 const esc = escapeHtml;
+function glyphFor(decl) {
+  return Object.prototype.hasOwnProperty.call(RESULT_GLYPHS, decl) ? RESULT_GLYPHS[decl] : '';
+}
+const SCALE_NAV_HTML = '<nav class="pp-scale-switcher result-scale-bar" aria-label="Observatory scale">'
+  + '<a href="/">Architecture</a>'
+  + '<a href="/atlas">2D Atlas</a>'
+  + '<a href="/argon">3D Cosmos</a>'
+  + '<a href="/results" class="is-active" aria-current="page">Results</a>'
+  + '<a href="/labs">Labs</a></nav>';
 export const resultHref = name => '/results?declaration=' + encodeURIComponent(name);
 export const atlasHref = name => '/atlas?focus=' + encodeURIComponent('d:' + name);
 export const sourceHref = (revision, file, line) => 'https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/'
@@ -13,6 +23,72 @@ function paragraphs(values) { return (values || []).map(value => '<p>' + esc(val
 function list(values) { return '<ul>' + (values || []).map(value => '<li>' + esc(value) + '</li>').join('') + '</ul>'; }
 function label(status) { return String(status || 'not_recorded').replaceAll('_', ' '); }
 function jsonForHtml(value) { return JSON.stringify(value).replaceAll('<', '\\u003c'); }
+function shortDecl(name) {
+  const s = String(name || '');
+  const parts = s.split('.');
+  return parts.length > 1 ? parts.slice(-2).join('.') : s;
+}
+
+function recordedLabel(status) {
+  if (!status || status === 'not_recorded') return 'unrecorded';
+  return String(status).replaceAll('_', ' ');
+}
+
+function buildHonestyPrismHtml(result) {
+  const roleLbl = recordedLabel(result.role);
+  const domainLbl = recordedLabel(result.domain);
+  const scopeCount = Array.isArray(result.scope) ? result.scope.length : 0;
+  const nonClaimsCount = Array.isArray(result.nonClaims) ? result.nonClaims.length : 0;
+  const machStatus = recordedLabel(result.machineEvidence?.status);
+  const revStatus = recordedLabel(result.semanticReview?.status);
+  const wfStatus = recordedLabel(result.workflow?.status);
+  const decls = Array.isArray(result.declarations) ? result.declarations : [];
+  const primary = decls[0] || null;
+  const primaryFile = primary && typeof primary.file === 'string'
+    ? primary.file.split('/').pop()
+    : 'unrecorded';
+  const primaryLoc = primary && primary.line != null
+    ? primaryFile + ':' + primary.line
+    : primaryFile;
+  const empRows = Array.isArray(result.empirical?.rows) ? result.empirical.rows : [];
+  const empStatus = recordedLabel(result.empirical?.status);
+  const refsVal = decls.length + (decls.length === 1 ? ' decl' : ' decls') + ' · '
+    + (empRows.length > 0
+      ? empRows.length + (empRows.length === 1 ? ' benchmark row' : ' benchmark rows')
+      : empStatus);
+  const axes = [
+    {
+      key: 'Role & domain',
+      val: roleLbl + ' · ' + domainLbl,
+      tip: 'Catalogue role: ' + roleLbl + '. Research domain: ' + domainLbl + '.',
+    },
+    {
+      key: 'Scope & non-claims',
+      val: scopeCount + ' scope · ' + nonClaimsCount + ' non-claims',
+      tip: scopeCount + ' explicit scope boundary item(s) and ' + nonClaimsCount + ' explicit non-claim item(s) recorded on this result page.',
+    },
+    {
+      key: 'Status & review',
+      val: machStatus + ' · review: ' + revStatus,
+      tip: 'Machine evidence: ' + machStatus + '. Semantic review: ' + revStatus + '. Workflow: ' + wfStatus + '.',
+    },
+    {
+      key: 'Source & empirical',
+      val: primaryLoc + ' · ' + refsVal,
+      tip: decls.length + ' cited Lean declaration(s) starting at ' + primaryLoc + '; empirical status: ' + empStatus + '.',
+    },
+  ];
+  return '<section id="honesty-prism" class="result-honesty-prism" aria-label="Recorded Result Metadata Summary">'
+    + '<div class="prism-head"><div><p class="result-eyebrow">Recorded Catalogue Fields</p>'
+    + '<h2>Evidence Ledger Summary</h2></div><span class="prism-hint">Hover or focus a field · press <kbd>X</kbd> to highlight</span></div>'
+    + '<div class="prism-grid">'
+    + axes.map((a, idx) => '<button type="button" class="prism-axis-chip' + (idx === 0 ? ' is-active' : '') + '" data-prism-tip="' + esc(a.tip) + '">'
+      + '<span class="prism-axis-k">' + esc(a.key) + '</span>'
+      + '<strong class="prism-axis-v">' + esc(a.val) + '</strong></button>').join('')
+    + '</div>'
+    + '<p id="result-prism-tooltip" class="prism-tooltip" role="status">' + esc(axes[0].tip) + '</p>'
+    + '</section>';
+}
 
 function shell(title, description, body, scripts = '', canonicalPath = '/results') {
   return '<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -27,17 +103,19 @@ function shell(title, description, body, scripts = '', canonicalPath = '/results
     + '<title>' + esc(title) + ' · PhysProof</title><style>' + RESULTS_CSS + '</style></head>'
     + '<body class="result-library"><a class="result-skip" href="#result-main">Skip to content</a>' + body
     + '<footer class="result-footer"><a href="/results">Results</a><span>Read the claim. Follow the evidence.</span>'
-    + '<a href="/atlas">Proof Atlas</a><a href="/validation">Validation</a></footer>'
+    + '<a href="/atlas">Proof Atlas</a><a href="/argon">3D Cosmos</a><a href="/labs">Labs</a><a href="/validation">Validation</a></footer>'
     + '<script>' + RESULTS_JS + '</script>' + scripts + '</body></html>';
 }
 
 function card(result, featured, hidden = false) {
   const href = resultHref(result.declaration);
+  const glyph = glyphFor(result.declaration);
   return '<article class="result-card' + (featured ? ' result-featured' : '') + '" data-result-card'
     + ' data-search="' + esc([result.title, result.summary, result.domain, label(result.role), result.declaration].join(' ').toLowerCase())
     + '" data-domain="' + esc(result.domain) + '"' + (hidden ? ' hidden' : '') + '>'
     + '<div class="result-card-meta"><span>' + esc(result.domain) + '</span><span>' + esc(label(result.role)) + '</span></div>'
     + '<h2><a href="' + esc(href) + '">' + esc(result.title) + '<span aria-hidden="true"> ↗</span></a></h2>'
+    + (glyph ? '<div class="result-glyph" aria-hidden="true">' + glyph + '</div>' : '')
     + '<p>' + esc(result.summary) + '</p>'
     + (featured ? '<div class="result-preview" aria-hidden="true"><div class="result-mini-grid">'
       + Array.from({ length: 9 }, (_, n) => '<span class="' + ([0, 1, 4, 5].includes(n) ? 'active' : '') + '"></span>').join('')
@@ -55,7 +133,9 @@ function indexPage(catalogue, params) {
     && (!domain || r.domain === domain);
   const count = results.filter(matches).length;
   const body = '<main id="result-main" class="result-index" tabindex="-1">'
-    + '<header class="result-intro"><p class="result-eyebrow">The PhysProof library</p>'
+    + SCALE_NAV_HTML
+    + '<header class="result-intro"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><p class="result-eyebrow" style="margin:0!important">The PhysProof library</p>'
+    + '<button type="button" id="result-xray-btn" class="result-xray-btn" aria-pressed="false" title="Toggle 4-Axis Epistemic X-Ray (X)">X-Ray</button></div>'
     + '<h1>Start with a question.</h1><p class="result-deck">Explore what the mathematics says, which assumptions it needs, '
     + 'and what evidence supports it.</p><p class="result-intro-note">' + results.length
     + ' selected results · Theorems, model results, a specification, an open target and a deliberate negative control.</p></header>'
@@ -85,7 +165,7 @@ function evidenceSection(id, title, record, extra = '') {
 function detailPage(catalogue, result) {
   const index = catalogue.results.indexOf(result);
   const revision = catalogue.sourceRevision;
-  const links = (result.declarations || []).map(d => '<article class="result-declaration">'
+  const links = (result.declarations || []).map(d => '<article class="result-declaration" data-lean-decl="' + esc(d.name) + '">'
     + '<p class="result-evidence-label">' + esc(d.relation || 'Formal statement') + '</p>'
     + '<h3><code>' + esc(d.name) + '</code></h3>'
     + (d.contextNote ? '<p class="result-small">' + esc(d.contextNote) + '</p>' : '')
@@ -95,8 +175,15 @@ function detailPage(catalogue, result) {
     + '<a href="/?file=' + encodeURIComponent(d.file) + '#L' + esc(String(d.line)) + '">Source viewer ↗</a>'
     + '<a href="' + esc(sourceHref(revision, d.file, d.line)) + '">Source at this revision ↗</a></div>'
     + '<p class="result-locator"><code>' + esc(d.file) + ':' + esc(String(d.line)) + '</code></p></article>').join('');
-  const empiricalLinks = (result.empirical?.rows || []).map(row => '<li><a href="/validation?experiment='
+  const equationPinBar = (result.declarations || []).length
+    ? '<div class="result-equation-pinbar" role="group" aria-label="Equation-to-kernel term pinning"><span>Kernel terms:</span>'
+      + (result.declarations || []).map(d => '<button type="button" class="lean-term-chip" data-lean-decl="' + esc(d.name) + '">'
+        + '<code>' + esc(shortDecl(d.name)) + '</code><span>' + esc(d.relation || 'statement') + '</span></button>').join('')
+      + '</div>'
+    : '';
+  const empiricalLinks = (result.empirical?.rows || []).map(row => '<li data-lean-decl="' + esc(result.declaration) + '"><a href="/validation?experiment='
     + encodeURIComponent(row.id) + '">' + esc(row.label || row.id) + ' ↗</a></li>').join('');
+  const prismHtml = buildHonestyPrismHtml(result);
   const dimensions = '<section id="role" data-dimension="role"><h2>The kind of claim</h2><p class="result-evidence-label">'
     + esc(label(result.role)) + '</p>' + paragraphs(result.explanation) + '</section>'
     + '<section id="scope" data-dimension="scope"><h2>Assumptions & scope</h2>' + list(result.scope)
@@ -109,24 +196,31 @@ function detailPage(catalogue, result) {
       empiricalLinks ? '<ul class="result-empirical-links">' + empiricalLinks + '</ul>' : '')
     + evidenceSection('workflow', 'Where the work stands', result.workflow);
   const siblings = [catalogue.results[index - 1], catalogue.results[index + 1]];
+  const detailGlyph = glyphFor(result.declaration);
   const body = '<main id="result-main" class="result-detail" tabindex="-1">'
+    + SCALE_NAV_HTML
     + '<nav class="result-breadcrumb" aria-label="Breadcrumb"><a href="/results">All results</a><span aria-hidden="true"> / </span>'
-    + '<span>' + esc(result.domain) + '</span></nav>'
-    + '<header class="result-title"><p class="result-eyebrow">' + esc(label(result.role)) + '</p><h1>' + esc(result.title) + '</h1>'
+    + '<span>' + esc(result.domain) + '</span>'
+    + '<button type="button" id="result-xray-btn" class="result-xray-btn" aria-pressed="false" title="Toggle 4-Axis Epistemic X-Ray (X)">X-Ray</button></nav>'
+    + '<header class="result-title"><div class="result-title-row"><div><p class="result-eyebrow">' + esc(label(result.role)) + '</p><h1>' + esc(result.title) + '</h1>'
     + '<p class="result-deck">' + esc(result.summary) + '</p><p class="result-byline">Reading note by '
-    + esc(catalogue.author) + ' · ' + esc(catalogue.authoredAt) + '</p></header>'
+    + esc(catalogue.author) + ' · ' + esc(catalogue.authoredAt) + '</p></div>'
+    + (detailGlyph ? '<div class="result-detail-glyph" aria-hidden="true">' + detailGlyph + '</div>' : '')
+    + '</div></header>'
     + '<div class="result-layout"><aside class="result-contents"><nav aria-label="On this page"><p>On this page</p>'
+    + '<a href="#honesty-prism">Evidence summary</a>'
     + (result.interactive === 'cluster' ? '<a href="#cluster-explorer">Try the example</a>' : '')
     + '<a href="#role">The claim</a><a href="#scope">Assumptions & scope</a><a href="#machine">Machine evidence</a>'
     + '<a href="#review">Semantic review</a><a href="#empirical">Experiment</a><a href="#workflow">Workflow</a>'
     + '<a href="#formal-source">Formal statements</a></nav>'
     + '<p class="result-revision">Source snapshot<br><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/commit/'
     + esc(revision) + '"><code>' + esc(revision.slice(0, 12)) + '</code></a></p></aside>'
-    + '<article class="result-reading">' + (result.interactive === 'cluster' ? clusterHtml() : '')
+    + '<article class="result-reading">' + prismHtml
+    + (result.interactive === 'cluster' ? clusterHtml() : '')
     + (result.analogy ? '<aside class="result-analogy"><p class="result-eyebrow">A way to picture it</p><p>' + esc(result.analogy.text)
       + '</p><details><summary>Limits of this analogy</summary><p>' + esc(result.analogy.breaks)
       + '</p><p>Analogy fidelity: ' + esc(String(result.analogy.confidence)) + '/100. This describes the analogy, not confidence in the proof.</p></details></aside>' : '')
-    + dimensions + '<section id="formal-source"><h2>Follow the formal statements</h2>' + links
+    + dimensions + '<section id="formal-source"><h2>Follow the formal statements</h2>' + equationPinBar + links
     + '<details class="result-snapshot"><summary>Source snapshot & freshness</summary>'
     + '<p>The statements and reading note refer to source revision <code>' + esc(revision) + '</code>. '
     + 'Atlas and the source viewer follow the current publication and may have moved. Use the revision links for the cited source.</p>'

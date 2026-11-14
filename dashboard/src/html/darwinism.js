@@ -30,6 +30,8 @@
 // Series palette validated (dataviz six checks, dark surface): quantum
 // #8b6fe0, classical #26a0b8 — CVD dE 9.6, normal 17.9, contrast >= 3:1.
 // Pure client-side; no new deps; KaTeX from the same jsDelivr pins as /chsh.
+import { THEME_CSS } from '../styles/theme.js';
+
 export const DARWINISM_HTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,17 +40,18 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
 <title>Quantum Darwinism — watch objectivity emerge — PhysProof</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
 <style>
+${THEME_CSS}
   :root {
-    --bg: #0c0d12; --bg2: #15161d; --bg3: #1b1d27;
-    --fg: #e6e6e6; --fg-dim: #aaa; --fg-mute: #777;
-    --accent: #a28de8; --accent2: #7ad7f0;
-    --rule: #2a2b35;
-    --ok: #6dd58c; --warn: #e2b06c; --bad: #e26c7a;
-    --q: #8b6fe0; --c: #26a0b8;
+    --bg2-card: var(--bg1, #15161d); --bg3-card: var(--bg2, #1b1d27);
+    --fg: var(--text, #e6e6e6); --fg-dim: var(--text2, #aaa); --fg-mute: var(--text3, #777);
+    --accent2: var(--blue, #7ad7f0);
+    --rule: var(--border, #2a2b35);
+    --ok: var(--green, #6dd58c); --warn: var(--amber, #e2b06c); --bad: var(--red, #e26c7a);
+    --q: var(--purple, #8b6fe0); --c: var(--cyan, #26a0b8);
   }
-  html { background: var(--bg); color: var(--fg); }
+  html { background: var(--bg, #0c0d12); color: var(--fg); }
   body {
-    font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace;
+    font-family: var(--font-ui, 'Source Sans 3', system-ui, sans-serif);
     max-width: 820px; margin: 0 auto; padding: 2.4rem 1.2rem 6rem;
     line-height: 1.68; font-size: 14px;
   }
@@ -56,7 +59,7 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
   a:hover { color: var(--accent2); border-bottom-color: var(--accent2); }
   .back { display: inline-block; margin-bottom: 1.4rem; font-size: 12px; color: var(--fg-dim); border-bottom: 1px dotted var(--fg-dim); }
   .back:hover { color: var(--accent); border-bottom-color: var(--accent); }
-  h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.3rem; color: #fff; }
+  h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.3rem; color: var(--heading-color, var(--fg)); }
   .hook { color: var(--fg-dim); font-size: 13px; max-width: 740px; margin: 0 0 2rem; line-height: 1.65; }
   .hook strong { color: var(--fg); font-weight: 600; }
   h2 {
@@ -64,7 +67,7 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
     text-transform: uppercase; margin: 2rem 0 0.6rem; padding-bottom: 0.3rem;
     border-bottom: 1px solid var(--rule);
   }
-  code { font-family: inherit; background: var(--bg3); padding: 0.08em 0.4em; border-radius: 2px; font-size: 0.92em; color: var(--accent2); }
+  code { font-family: var(--font-mono, 'JetBrains Mono', monospace); background: var(--bg3-card); padding: 0.08em 0.4em; border-radius: 2px; font-size: 0.92em; color: var(--accent2); }
   .katex { font-size: 1em !important; }
 
   /* mode toggle */
@@ -235,6 +238,8 @@ export const DARWINISM_HTML = `<!DOCTYPE html>
     .slider-row .lbl { grid-column: 1 / -1; }
     .read-card .v { font-size: 17px; }
   }
+  [data-lean-decl] { transition: box-shadow 0.14s, outline-color 0.14s, background 0.14s; border-radius: 3px; cursor: pointer; }
+  [data-lean-decl].is-lean-pinned { outline: 2px solid var(--c, #26a0b8); outline-offset: 2px; background: color-mix(in srgb, var(--c, #26a0b8) 15%, transparent); box-shadow: 0 0 0 3px rgba(38, 160, 184, 0.16); }
 </style>
 </head>
 <body>
@@ -312,7 +317,7 @@ fragments, so redundancy drops; the dashed gray threshold line on the chart move
   <button class="action" id="btn-fuzzy" type="button">fuzzy records (s=0.8)</button>
 </div>
 
-<h2>The plateau — I(S:F) / S(ρ_S) vs fragment fraction</h2>
+<h2>The plateau — <span data-lean-decl="broadcastQubit_plateau" tabindex="0">I(S:F) / S(ρ_S)</span> vs fragment fraction</h2>
 <div class="plain-note">Reading the chart: moving <strong>right</strong> = interviewing more
 messengers (the fraction f of all N you have captured). <strong>Height</strong> = how much of
 the secret they jointly reveal, in units of the whole secret. The green dashed shelf at
@@ -321,32 +326,32 @@ the secret they jointly reveal, in units of the whole secret. The green dashed s
 curve crosses the gray threshold line is what sets the redundancy readout below.</div>
 <div class="chart-card" id="chart-card">
   <div class="legend" id="dw-legend" aria-hidden="true">
-    <span class="chip"><span class="swatch q"></span>quantum I(S:F)/S</span>
-    <span class="chip"><span class="swatch c"></span>classical χ(F)/S (Holevo)</span>
-    <span class="chip"><span class="swatch ref-cl"></span>plateau = 1</span>
-    <span class="chip"><span class="swatch ref-qc"></span>quantum ceiling = 2</span>
+    <span class="chip" data-lean-decl="broadcastQubit_plateau" tabindex="0"><span class="swatch q"></span>quantum I(S:F)/S</span>
+    <span class="chip" data-lean-decl="casBroadcast_ceiling_eq_S" tabindex="0"><span class="swatch c"></span>classical χ(F)/S (Holevo)</span>
+    <span class="chip" data-lean-decl="broadcastQubit_plateau" tabindex="0"><span class="swatch ref-cl"></span>plateau = 1</span>
+    <span class="chip" data-lean-decl="broadcastQubit_full_env_ceiling" tabindex="0"><span class="swatch ref-qc"></span>quantum ceiling = 2</span>
   </div>
   <svg class="plot" id="dw-plot" viewBox="0 0 720 380" role="img"
        aria-label="Mutual information over system entropy versus fragment fraction"></svg>
   <div id="dw-tip"></div>
 </div>
 <div class="read-grid">
-  <div class="read-card">
+  <div class="read-card" data-lean-decl="ghz_reduced_system" tabindex="0">
     <div class="k">system entropy S(ρ_S) — how much there is to know</div>
     <div class="v" id="ro-S">–</div>
     <div class="sub" id="ro-S-sub"></div>
   </div>
-  <div class="read-card">
+  <div class="read-card" data-lean-decl="broadcastQubit_strongQD" tabindex="0">
     <div class="k">min sufficient fraction (quantum)</div>
     <div class="v q" id="ro-msf-q">–</div>
     <div class="sub" id="ro-msf-q-sub"></div>
   </div>
-  <div class="read-card">
+  <div class="read-card" data-lean-decl="broadcastQubit_redundancy" tabindex="0">
     <div class="k">redundancy R<sub>δ</sub> (quantum)</div>
     <div class="v q" id="ro-R-q">–</div>
     <div class="sub">how many separate audiences could each learn the story independently</div>
   </div>
-  <div class="read-card">
+  <div class="read-card" data-lean-decl="casBroadcast_redundancy" tabindex="0">
     <div class="k">redundancy R<sub>δ</sub> (classical)</div>
     <div class="v c" id="ro-R-c">–</div>
     <div class="sub" id="ro-R-c-sub">extensive: R = N at s = 0</div>
@@ -384,11 +389,11 @@ point, a retina is not a qubit, and honesty about the mapping is the whole game 
 <table class="data" aria-label="Experimental anchors">
   <thead><tr><th>source</th><th>quantity</th><th>value</th><th>reading</th></tr></thead>
   <tbody>
-    <tr>
+    <tr data-lean-decl="qdPhotonicObjectivityTestA_consistent" tabindex="0">
       <td><a href="https://doi.org/10.1016/j.scib.2019.03.032" target="_blank" rel="noopener">Chen et al. 2019 (photonic, 1+5 qubits)</a></td>
       <td>branching-state fidelity (θ→A / θ→B)</td>
       <td class="num">0.859 ± 0.002 · 0.703 ± 0.004</td>
-      <td><span class="tier meas">MEASURED</span> encoded in <code>QuantumDarwinismTest.lean</code>; a state fidelity, NOT a point on this plot</td>
+      <td><span class="tier meas">MEASURED</span> encoded in <code data-lean-decl="qdPhotonicObjectivityTestA_consistent" tabindex="0">QuantumDarwinismTest.lean</code>; a state fidelity, NOT a point on this plot</td>
     </tr>
     <tr>
       <td><a href="https://doi.org/10.1126/sciadv.adx6857" target="_blank" rel="noopener">Touil et al. 2025 (superconducting)</a></td>
@@ -396,11 +401,11 @@ point, a retina is not a qubit, and honesty about the mapping is the whole game 
       <td class="num">≈ 1.83</td>
       <td><span class="tier meas">MEASURED</span> no stated uncertainty in the source — drawn as an unbarred marker at f = 1, cited in prose only in the Lean tree</td>
     </tr>
-    <tr>
+    <tr data-lean-decl="collectiveSparseCodeTest_consistent" tabindex="0">
       <td><a href="https://doi.org/10.1073/pnas.1203021109" target="_blank" rel="noopener">Daniels–Krakauer–Flack 2012 (macaque society)</a></td>
       <td>sparse-code predictive accuracy (1–3 of 47 agents vs shuffled null)</td>
       <td class="num">72 ± 8 % vs 30 ± 13 %</td>
-      <td><span class="tier meas">MEASURED</span> classical-CAS reading — a proposed instantiation, encoded with a falsifier in <code>CollectiveComputationTest.lean</code></td>
+      <td><span class="tier meas">MEASURED</span> classical-CAS reading — a proposed instantiation, encoded with a falsifier in <code data-lean-decl="collectiveSparseCodeTest_consistent" tabindex="0">CollectiveComputationTest.lean</code></td>
     </tr>
     <tr>
       <td><a href="https://doi.org/10.1016/j.neuron.2005.03.026" target="_blank" rel="noopener">Puchalla et al. 2005 (retina)</a></td>
@@ -426,19 +431,19 @@ point, a retina is not a qubit, and honesty about the mapping is the whole game 
   <ul>
     <li><span class="tier kernel">KERNEL-CHECKED</span> The N = 2, s = 0 instance and its
       laws are Lean theorems, typechecked sorry-free:
-      the plateau <code>broadcastQubit_plateau</code>, the 2S ceiling
-      <code>broadcastQubit_full_env_ceiling</code>, the redundancy value
-      <code>broadcastQubit_redundancy</code> (R_½ = 2), the
-      <code>StrongQuantumDarwinism</code> witness <code>broadcastQubit_strongQD</code> in
+      the plateau <code data-lean-decl="broadcastQubit_plateau" tabindex="0">broadcastQubit_plateau</code>, the 2S ceiling
+      <code data-lean-decl="broadcastQubit_full_env_ceiling" tabindex="0">broadcastQubit_full_env_ceiling</code>, the redundancy value
+      <code data-lean-decl="broadcastQubit_redundancy" tabindex="0">broadcastQubit_redundancy</code> (R_½ = 2), the
+      <code>StrongQuantumDarwinism</code> witness <code data-lean-decl="broadcastQubit_strongQD" tabindex="0">broadcastQubit_strongQD</code> in
       <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean" target="_blank" rel="noopener"><code>ObjectivityBound.lean</code></a>;
-      the circuit verification <code>ghz_reduced_system</code> — the actual
+      the circuit verification <code data-lean-decl="ghz_reduced_system" tabindex="0">ghz_reduced_system</code> — the actual
       (|000⟩+|111⟩)/√2 state built in-kernel and its partial trace proved equal to the
       declared ρ_S — in
       <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean" target="_blank" rel="noopener"><code>BroadcastCircuit.lean</code></a>;
       and the classical divide — plateau without ceiling
-      <code>casBroadcast_ceiling_eq_S</code>, no global purity
-      <code>casBroadcast_not_pure</code>, extensive redundancy
-      <code>casBroadcast_redundancy</code> (R = N) — in
+      <code data-lean-decl="casBroadcast_ceiling_eq_S" tabindex="0">casBroadcast_ceiling_eq_S</code>, no global purity
+      <code data-lean-decl="casBroadcast_not_pure" tabindex="0">casBroadcast_not_pure</code>, extensive redundancy
+      <code data-lean-decl="casBroadcast_redundancy" tabindex="0">casBroadcast_redundancy</code> (R = N) — in
       <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Foundations/QuantumDarwinism/ClassicalBroadcast.lean" target="_blank" rel="noopener"><code>ClassicalBroadcast.lean</code></a>.
       The entropy profiles there are declared at the <em>oracle level</em> (given data
       satisfying nonnegativity + subadditivity), with ρ_S tied to a real state.
@@ -451,8 +456,8 @@ point, a retina is not a qubit, and honesty about the mapping is the whole game 
     </li>
     <li><span class="tier meas">MEASURED</span> The experimental anchors in the table — each
       with DOI, encoded in <code>Validation/</code> exactly when the source states an
-      uncertainty (<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean" target="_blank" rel="noopener"><code>QuantumDarwinismTest.lean</code></a>,
-      <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Validation/CollectiveComputationTest.lean" target="_blank" rel="noopener"><code>CollectiveComputationTest.lean</code></a>).
+      uncertainty (<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean" target="_blank" rel="noopener"><code data-lean-decl="qdPhotonicObjectivityTestA_consistent" tabindex="0">QuantumDarwinismTest.lean</code></a>,
+      <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/PhysProof/Validation/CollectiveComputationTest.lean" target="_blank" rel="noopener"><code data-lean-decl="collectiveSparseCodeTest_consistent" tabindex="0">CollectiveComputationTest.lean</code></a>).
       The classical-CAS rows are a <em>proposed instantiation</em>: no peer-reviewed work
       applies quantum-Darwinist redundancy quantitatively to classical complex adaptive
       systems, and interacting/strategic agents break the broadcast assumptions this page
@@ -562,22 +567,22 @@ record ensemble (Zwolak–Zurek $I = \\chi + D$).</p>
     // grid + y axis
     var gv = [0, 0.5, 1, 1.5, 2];
     gv.forEach(function(v) {
-      svg.appendChild(el("line", { x1: M.l, y1: yPix(v), x2: W - M.r, y2: yPix(v), stroke: "#22242e", "stroke-width": 1 }));
-      svg.appendChild(el("text", { x: M.l - 8, y: yPix(v) + 4, "text-anchor": "end", "font-size": 11, fill: "#777" }, v.toFixed(1)));
+      svg.appendChild(el("line", { x1: M.l, y1: yPix(v), x2: W - M.r, y2: yPix(v), stroke: "var(--border)", "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: M.l - 8, y: yPix(v) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--text3)" }, v.toFixed(1)));
     });
     // x axis ticks
     [0, 0.25, 0.5, 0.75, 1].forEach(function(f) {
-      svg.appendChild(el("line", { x1: xPix(f), y1: H - M.b, x2: xPix(f), y2: H - M.b + 5, stroke: "#555", "stroke-width": 1 }));
-      svg.appendChild(el("text", { x: xPix(f), y: H - M.b + 18, "text-anchor": "middle", "font-size": 11, fill: "#777" }, f.toFixed(2)));
+      svg.appendChild(el("line", { x1: xPix(f), y1: H - M.b, x2: xPix(f), y2: H - M.b + 5, stroke: "var(--border2, #555)", "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: xPix(f), y: H - M.b + 18, "text-anchor": "middle", "font-size": 11, fill: "var(--text3)" }, f.toFixed(2)));
     });
-    svg.appendChild(el("text", { x: (M.l + W - M.r) / 2, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: "#999" }, "fragment fraction f = m / N"));
-    svg.appendChild(el("text", { x: 14, y: (M.t + H - M.b) / 2, "text-anchor": "middle", "font-size": 11, fill: "#999", transform: "rotate(-90 14 " + ((M.t + H - M.b) / 2) + ")" }, "I(S:F) / S(ρ_S)"));
+    svg.appendChild(el("text", { x: (M.l + W - M.r) / 2, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: "var(--text2)" }, "fragment fraction f = m / N"));
+    svg.appendChild(el("text", { x: 14, y: (M.t + H - M.b) / 2, "text-anchor": "middle", "font-size": 11, fill: "var(--text2)", transform: "rotate(-90 14 " + ((M.t + H - M.b) / 2) + ")" }, "I(S:F) / S(ρ_S)"));
 
     // reference lines: classical plateau (1), quantum ceiling (2), threshold (1-δ)
-    svg.appendChild(polyline([[M.l, yPix(1)], [W - M.r, yPix(1)]], "#6dd58c", 1.4, "5 5"));
-    svg.appendChild(polyline([[M.l, yPix(2)], [W - M.r, yPix(2)]], "#e2b06c", 1.4, "5 5"));
-    svg.appendChild(polyline([[M.l, yPix(1 - p.d)], [W - M.r, yPix(1 - p.d)]], "#555", 1, "2 4"));
-    svg.appendChild(el("text", { x: W - M.r - 3, y: yPix(1 - p.d) - 5, "text-anchor": "end", "font-size": 10, fill: "#777" }, "threshold (1−δ) = " + (1 - p.d).toFixed(2)));
+    svg.appendChild(polyline([[M.l, yPix(1)], [W - M.r, yPix(1)]], "var(--green, #6dd58c)", 1.4, "5 5"));
+    svg.appendChild(polyline([[M.l, yPix(2)], [W - M.r, yPix(2)]], "var(--amber, #e2b06c)", 1.4, "5 5"));
+    svg.appendChild(polyline([[M.l, yPix(1 - p.d)], [W - M.r, yPix(1 - p.d)]], "var(--text3, #555)", 1, "2 4"));
+    svg.appendChild(el("text", { x: W - M.r - 3, y: yPix(1 - p.d) - 5, "text-anchor": "end", "font-size": 11, fill: "var(--text3)" }, "threshold (1−δ) = " + (1 - p.d).toFixed(2)));
 
     // series
     function seriesPts(arr) {
@@ -588,18 +593,18 @@ record ensemble (Zwolak–Zurek $I = \\chi + D$).</p>
     var showQ = mode !== "classical";
     var showC = mode !== "quantum";
     if (showC) {
-      svg.appendChild(polyline(seriesPts(cur.c), "#26a0b8", 2));
-      if (p.N <= 24) for (var mc = 0; mc <= p.N; mc++) svg.appendChild(el("circle", { cx: xPix(mc / p.N), cy: yPix(cur.c[mc]), r: 2.6, fill: "#26a0b8", stroke: "#0c0d12", "stroke-width": 1 }));
-      svg.appendChild(el("text", { x: W - M.r - 3, y: yPix(cur.c[p.N]) + 14, "text-anchor": "end", "font-size": 10.5, fill: "#26a0b8" }, "classical χ/S"));
+      svg.appendChild(polyline(seriesPts(cur.c), "var(--c, #26a0b8)", 2));
+      if (p.N <= 24) for (var mc = 0; mc <= p.N; mc++) svg.appendChild(el("circle", { cx: xPix(mc / p.N), cy: yPix(cur.c[mc]), r: 2.6, fill: "var(--c, #26a0b8)", stroke: "var(--bg1, #0c0d12)", "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: W - M.r - 3, y: yPix(cur.c[p.N]) + 14, "text-anchor": "end", "font-size": 11, fill: "var(--c, #26a0b8)" }, "classical χ/S"));
     }
     if (showQ) {
-      svg.appendChild(polyline(seriesPts(cur.q), "#8b6fe0", 2));
-      if (p.N <= 24) for (var mq = 0; mq <= p.N; mq++) svg.appendChild(el("circle", { cx: xPix(mq / p.N), cy: yPix(cur.q[mq]), r: 2.6, fill: "#8b6fe0", stroke: "#0c0d12", "stroke-width": 1 }));
-      svg.appendChild(el("text", { x: W - M.r - 3, y: yPix(cur.q[p.N]) - 7, "text-anchor": "end", "font-size": 10.5, fill: "#8b6fe0" }, "quantum I/S"));
+      svg.appendChild(polyline(seriesPts(cur.q), "var(--q, #8b6fe0)", 2));
+      if (p.N <= 24) for (var mq = 0; mq <= p.N; mq++) svg.appendChild(el("circle", { cx: xPix(mq / p.N), cy: yPix(cur.q[mq]), r: 2.6, fill: "var(--q, #8b6fe0)", stroke: "var(--bg1, #0c0d12)", "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: W - M.r - 3, y: yPix(cur.q[p.N]) - 7, "text-anchor": "end", "font-size": 11, fill: "var(--q, #8b6fe0)" }, "quantum I/S"));
       // 2025 superconducting full-environment marker (≈1.83·S; no stated uncertainty)
       var mx = xPix(1), my = yPix(1.83);
-      svg.appendChild(el("path", { d: "M " + mx + " " + (my - 5) + " L " + (mx + 5) + " " + my + " L " + mx + " " + (my + 5) + " L " + (mx - 5) + " " + my + " Z", fill: "none", stroke: "#e2b06c", "stroke-width": 1.5 }));
-      svg.appendChild(el("text", { x: mx - 9, y: my + 4, "text-anchor": "end", "font-size": 10, fill: "#e2b06c" }, "≈1.83 (2025 supercond., f=1)"));
+      svg.appendChild(el("path", { d: "M " + mx + " " + (my - 5) + " L " + (mx + 5) + " " + my + " L " + mx + " " + (my + 5) + " L " + (mx - 5) + " " + my + " Z", fill: "none", stroke: "var(--amber, #e2b06c)", "stroke-width": 1.5 }));
+      svg.appendChild(el("text", { x: mx - 9, y: my + 4, "text-anchor": "end", "font-size": 11, fill: "var(--amber, #e2b06c)" }, "≈1.83 (2025 supercond., f=1)"));
     }
 
     // hover layer
@@ -790,6 +795,26 @@ record ensemble (Zwolak–Zurek $I = \\chi + D$).</p>
 
   selfCheck();
   renderAll();
+
+  function setPinnedDecl(decl) {
+    var nodes = document.querySelectorAll("[data-lean-decl]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.toggle("is-lean-pinned", Boolean(decl) && nodes[i].getAttribute("data-lean-decl") === decl);
+    }
+  }
+  document.addEventListener("mouseover", function(e) {
+    var t = e.target && e.target.closest ? e.target.closest("[data-lean-decl]") : null;
+    if (t) setPinnedDecl(t.getAttribute("data-lean-decl"));
+  });
+  document.addEventListener("mouseout", function(e) {
+    var t = e.target && e.target.closest ? e.target.closest("[data-lean-decl]") : null;
+    if (t && (!e.relatedTarget || !t.contains(e.relatedTarget))) setPinnedDecl("");
+  });
+  document.addEventListener("focusin", function(e) {
+    var t = e.target && e.target.closest ? e.target.closest("[data-lean-decl]") : null;
+    if (t) setPinnedDecl(t.getAttribute("data-lean-decl"));
+  });
+  document.addEventListener("focusout", function() { setPinnedDecl(""); });
 
   document.addEventListener("DOMContentLoaded", function() {
     if (typeof renderMathInElement === "function") {

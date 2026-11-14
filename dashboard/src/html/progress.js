@@ -2,7 +2,7 @@
 // The client code is injected into CLIENT_APP_JS. String.raw keeps regular
 // expressions intact across the dashboard's HTML/template-literal boundary.
 export const PROGRESS_CSS = String.raw`
-.pp-observatory { max-width:1200px; margin:0 auto; padding:32px 4px 80px; color:var(--text); font-size:14px; line-height:1.65; }
+.pp-observatory { max-width:1200px; margin:0 auto; padding:32px 4px 80px; color:var(--text); font-size:14px; line-height:1.65; overflow-wrap:anywhere; }
 .pp-observatory * { box-sizing:border-box; min-width:0; }
 .pp-observatory h1,.pp-observatory h2,.pp-observatory h3,.pp-observatory h4 { color:var(--heading-color); line-height:1.3; margin:0; font-weight:600; }
 .pp-observatory h1 { font-size:clamp(28px,4.2vw,44px); letter-spacing:-.04em; max-width:760px; }
@@ -124,7 +124,7 @@ export const PROGRESS_CSS = String.raw`
 // for the life of the tab, and the SPA poll forces a refetch whenever a push
 // rotates lastSync (client-app.js).
 export const PROGRESS_JS = String.raw`
-var PP_PROGRESS = { data:null, phase:'idle', error:null, promise:null, events:false, fetchedAt:0 };
+var PP_PROGRESS = { data:null, phase:'idle', error:null, promise:null, events:false, fetchedAt:0, tao:{lambda:12,cap:8} };
 var PP_PROGRESS_CSS = ${JSON.stringify(PROGRESS_CSS)};
 var PP_PROGRESS_SECTIONS = [
   ['dividends','Proof dividend','Compared milestones'],
@@ -346,7 +346,7 @@ function renderProgress(data) {
   var sections=PP_PROGRESS_SECTIONS.map(function(s,i){var p=poPanel(data,s[0]);return '<section class="po-section" id="progress-'+s[0]+'" aria-labelledby="progress-title-'+s[0]+'"><div class="po-section-head"><span class="po-section-number" aria-hidden="true">0'+(i+1)+'</span><div class="po-section-heading"><h2 id="progress-title-'+s[0]+'">'+s[1]+'</h2><p>'+descriptions[s[0]]+'</p></div>'+poBadge(PP_PROGRESS.error && data?'stale':p.status)+'</div>'+renderers[s[0]](p,data)+poLimits(p.limits)+'</section>';}).join('');
   var method=data && data.methodology || {};
   var methodology='<details class="po-method" data-progress-detail="methodology"><summary>How to read these measurements</summary><dl>'+[['kernel_pure','Kernel-pure'],['comparison','Historical comparisons'],['reuse','Reuse'],['frontier','Frontier'],['coverage','Coverage']].map(function(pair){return '<dt>'+pair[1]+'</dt><dd>'+(pair[0]==='coverage'?poCoverage(method.coverage):poEsc(method[pair[0]]||'Methodology evidence not supplied.'))+'</dd>';}).join('')+'</dl></details>';
-  var crossLinks='<nav class="po-cross-links" aria-label="Related observatory tools" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px;font-size:13px"><span class="po-muted">Companion surfaces:</span><a href="/honest-history">Count history ↗</a><span>·</span><a href="/axiom-simulator">Axiom simulator ↗</a><span>·</span><a href="/falsifiers">Empirical falsifiers ↗</a><span>·</span><a href="/sorrys">Open sorrys ↗</a><span>·</span><a href="/roadmap">Roadmap decisions ↗</a></nav>';
+  var crossLinks='<nav class="po-cross-links" aria-label="Related observatory tools" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px;font-size:13px"><span class="po-muted">Companion surfaces:</span><a href="/honest-history">Count history ↗</a><span>·</span><a href="/axiom-simulator">Axiom simulator ↗</a><span>·</span><a href="/falsifiers">Empirical falsifiers ↗</a><span>·</span><a href="/sorrys">Open sorrys ↗</a><span>·</span><a href="/roadmap">Roadmap decisions ↗</a><span>·</span><a href="/labs">Physics labs ↗</a></nav>';
   return '<div class="pp-observatory" id="progress-observatory" aria-busy="'+busy+'"><header class="po-hero"><div><p class="po-eyebrow">The work, made visible</p><h1>What changed in the proof?</h1><p class="po-intro">Fewer assumptions. Broader statements. Results used elsewhere. Progress also includes finding a route that cannot work.</p><p class="po-freshness">Snapshot updated <time datetime="'+poEsc(data && data.generated_at)+'">'+poEsc(poDate(data && data.generated_at))+'</time> · Checks for updates every minute.</p>'+crossLinks+'</div><button type="button" data-progress-refresh="true" data-progress-focus="refresh"'+(busy?' disabled':'')+'>'+(busy?'Loading…':PP_PROGRESS.error?'Retry evidence':'Refresh evidence')+'</button></header>'+banner+poSessionActivity(data)+jumps+poEvidence(data)+sections+methodology+'<p class="po-method">Snapshot generated '+poEsc(poDate(data && data.generated_at))+'. Counts describe this published inventory, not all mathematical progress.</p></div>';
 }
 function poInstallStyles() {
