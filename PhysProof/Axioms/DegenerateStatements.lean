@@ -5,7 +5,7 @@ phase: 0
 difficulty: easy
 blocks:
 blockedBy:
-desc: Register of the eleven project axioms whose statements are provable as typed (nine from the s919 axiom soundness sweep, two registered 2026-11-12). A label, not a level.
+desc: Register of the nine project axioms whose statements are provable as typed (seven of the nine from the s919 axiom soundness sweep, two registered 2026-11-12; two s919 entries left on 2026-11-14 when they became concrete definitions). A label, not a level.
 relevance: Lists the axioms kept by owner decision with a DEGENERATE STATEMENT banner, pending restatement. Read by scripts/axiom-stratification.py for its degenerate_statement flag.
 diffRationale: Pure tracking, split from MathLibDebt.lean in s919 (see the module docstring). 0 sorrys, 0 axioms.
 ref: META/s919-scope/axiom-sweep/DIGEST.md; META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md
@@ -32,9 +32,9 @@ so it cannot trigger that defect.
 -/
 
 /- PLAIN
-Think of a library shelf of **labelled jars** where eleven labels promise a rare spice but the jar
+Think of a library shelf of **labelled jars** where nine labels promise a rare spice but the jar
 holds only salt: the salt is real, and the jar is not empty, yet the label says more than the
-contents. This file is the list of those eleven jars, kept on the shelf with a sticker saying
+contents. This file is the list of those nine jars, kept on the shelf with a sticker saying
 "label oversells contents" until someone refills them with what the label names.
 confidence: 72
 breaks: The jars hold provable statements, not nothing, and "refilling" means restating the axiom so it carries its intended content, which may then be unprovable or even false; the list itself changes no level or count.
@@ -62,12 +62,9 @@ def degenerateStatementItems : List String :=
     "compact_simple_classification",
       -- HasDynkinType never mentions G; the A₁ root system in ℝ¹ inhabits the exact type.
       -- META/s919-scope/axiom-sweep/lie-gut/ClassificationRecheck.lean
-    "inclSU5_Spin10",
-      -- Bare SU5 →* Spin10, no injectivity; the trivial hom 1 inhabits it.
-      -- META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean (inclSU5_trivial)
-    "inclPS_Spin10",
-      -- Bare PatiSalamGroup →* Spin10, no kernel condition; the trivial hom 1 inhabits it.
-      -- META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean (inclPS_trivial)
+    -- inclSU5_Spin10 and inclPS_Spin10 left this register on 2026-11-14 (D2): they are no
+    -- longer axioms but concrete definitions (GUTStandardModelSpinDiagram.su5Spin10,
+    -- injective; PatiSalamSpin10Construction.productSpin10, kernel = signSubgroup).
     -- Metatheory
     "typeCheck_sound",
       -- The hypothesis is the constant .outOfFuel stub, never .accepted.
@@ -103,4 +100,4 @@ def degenerateStatementCount : Nat := degenerateStatementItems.length
 
 end PhysProof.Axioms
 
-example : PhysProof.Axioms.degenerateStatementCount = 11 := rfl
+example : PhysProof.Axioms.degenerateStatementCount = 9 := rfl

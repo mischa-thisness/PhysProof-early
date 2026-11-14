@@ -1842,6 +1842,17 @@ assert_axiom_retired "PhysProof.spectralPVM_exists_axiom"
 assert_axiom_retired "PhysProof.freeScalarField_locality_axiom"
 assert_axiom_retired "freeScalarField_locality_axiom"
 
+-- 2026-11-14, D2 (Mischa "D2 yes"; Gemini 7599fb9ab): four axioms leave the environment.
+-- `clebschGordan_equivariant_iso_inhabited_axiom` and `baez_huerta_commutative_axiom` are now
+-- theorems of the same name; `inclSU5_Spin10` and `inclPS_Spin10` are now concrete
+-- definitions (an injective SU(5) inclusion and the Pati-Salam product map with kernel
+-- `signSubgroup`). The Baez-Huerta square is restated along those maps, and the old square
+-- along `inclSM_PS` is refuted by `baez_huerta_legacy_inclSM_PS_ne`.
+assert_axiom_retired "PhysProof.clebschGordan_equivariant_iso_inhabited_axiom"
+assert_axiom_retired "PhysProof.baez_huerta_commutative_axiom"
+assert_axiom_retired "PhysProof.inclSU5_Spin10"
+assert_axiom_retired "PhysProof.inclPS_Spin10"
+
 -- Live-axiom inventory (2026-11-13). Every `axiom` declared in a PhysProof module must be
 -- listed in `PhysProof.Axioms.allLiveAxiomItems`, and every listed name must be a live
 -- axiom. The comparison has to run here: only the root file has every module in scope.

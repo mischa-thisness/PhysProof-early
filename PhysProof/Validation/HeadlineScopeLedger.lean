@@ -131,9 +131,12 @@ None. The file holds 26 `headline_scope` lines, three negative controls and one 
 | `special_case`, `statement_only`, `refutes` | 0 |
 
 Seventeen lines have an empty axiom list (12 graded `toy_model`, 5 `clauses`). Nine rest on
-project axioms (8 graded `toy_model`, 1 `conditional_on`), nine distinct axioms in all.
+project axioms (8 graded `toy_model`, 1 `conditional_on`), six distinct axioms in all.
 (Until 2026-11-13 the split was sixteen and ten: `OS_reconstruction_unconditional` rested
-on `freeScalarField_locality_axiom`, which is now a theorem. Its grade is unchanged.)
+on `freeScalarField_locality_axiom`, which is now a theorem. Its grade is unchanged. On
+2026-11-14 `grand_unified_proof_spin10_unconditional` lost three axioms in the D2
+restatement; it still rests on two, so the split did not move, but the distinct count fell
+from nine to six.)
 
 What the build checks on every build:
 
@@ -292,13 +295,10 @@ headline_scope PhysProof.grand_unified_proof_spin10_unconditional
   (pillar := "gup")
   (source := "Baez and Huerta (2010) Spin(10) unification square and one generation as the \
     anomaly-free 16, together with the Jaffe-Witten mass gap at G = Spin(10).")
-  (grade := toy_model "mass gap stand-in via YM axiom; BH square of bare homs")
+  (grade := toy_model "mass gap via YM axiom; BH square on concrete embeddings")
   (axioms := [
-    "PhysProof.baez_huerta_commutative_axiom",
     "PhysProof.compact_simple_classification",
-    "PhysProof.constructive_yang_mills_existence_axiom",
-    "PhysProof.inclPS_Spin10",
-    "PhysProof.inclSU5_Spin10"
+    "PhysProof.constructive_yang_mills_existence_axiom"
   ])
 
 headline_scope PhysProof.mass_gap_universality_unconditional

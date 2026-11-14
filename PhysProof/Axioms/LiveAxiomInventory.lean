@@ -10,31 +10,31 @@ phase: 0
 difficulty: easy
 blocks:
 blockedBy: mathlib_debt, degenerate_statements
-desc: 3-stratum ledger of the 95 live axiom names (16 + 57 + 22). The root build compares it with the environment in both directions.
-relevance: Lists every live `axiom` declared in a PhysProof module; `assert_live_axiom_inventory_matches_env`, run in PhysProof.lean, fails the root build on any mismatch (95 == 95 today).
+desc: 3-stratum ledger of the 91 live axiom names (14 + 57 + 20). The root build compares it with the environment in both directions.
+relevance: Lists every live `axiom` declared in a PhysProof module; `assert_live_axiom_inventory_matches_env`, run in PhysProof.lean, fails the root build on any mismatch (91 == 91 today).
 diffRationale: Pure-kernel decidable ledger arithmetic, disjointness proofs, and Meta env checks.
 ref: PhysProof/Axioms/MathLibDebt.lean; PhysProof/Axioms/DegenerateStatements.lean
 ---
 # Complete Live Axiom Inventory
 
-Kernel-checked partition of all 95 live `axiom` declarations in `PhysProof/`.
+Kernel-checked partition of all 91 live `axiom` declarations in `PhysProof/`.
 -/
 
 /- NARRATIVE
 `MathLibDebt.lean` tracks two historical registries: `mathlibDebtItems` (43 entries,
-split into 16 live `activeMathlibDebtItems` and 27 `retiredMathlibDebtItems`) and
+split into 14 live `activeMathlibDebtItems` and 29 `retiredMathlibDebtItems`) and
 `frontierResearchItems` (59 entries, of which 57 remain live `axiom` declarations and
 2 have been retired to pure-kernel `theorem`s). Across the entire `PhysProof/` tree,
-however, 22 additional live `axiom` declarations stand outside both registries —
+however, 20 additional live `axiom` declarations stand outside both registries —
 spanning constructive QFT thermodynamic-limit and Osterwalder–Schrader debt, compact
 Lie/GUT structure and embedding axioms, the private Gribov gauge-fixing obstruction
 axiom, Lean4Lean metatheory soundness/adapter axioms, and pregeometry / quantum
 Darwinism axioms.
 
-This module records those exact 22 declarations in `unlistedLiveAxiomItems` (both as a
+This module records those exact 20 declarations in `unlistedLiveAxiomItems` (both as a
 single canonical list and decomposed into five domain-typed category sublists), defines
 `frontierResearchAxiomNames` together with its 57/2 active-vs-retired split, assembles
-the 95-element `allLiveAxiomItems` ledger, and proves `Nodup`, exact cardinalities,
+the 91-element `allLiveAxiomItems` ledger, and proves `Nodup`, exact cardinalities,
 category decomposition, and pairwise `List.Disjoint` theorems in pure kernel.
 -/
 
@@ -49,9 +49,9 @@ import PhysProof.Util.AssertNativeCount
 /-!
 # Complete Live Axiom Inventory
 
-Kernel-checked partition of all 95 live `axiom` declarations in `PhysProof/` across
-`activeMathlibDebtItems` (16), `activeFrontierResearchItems` (57), and
-`unlistedLiveAxiomItems` (22).
+Kernel-checked partition of all 91 live `axiom` declarations in `PhysProof/` across
+`activeMathlibDebtItems` (14), `activeFrontierResearchItems` (57), and
+`unlistedLiveAxiomItems` (20).
 -/
 
 /-!
@@ -60,8 +60,8 @@ Kernel-checked partition of all 95 live `axiom` declarations in `PhysProof/` acr
 Added when this module was integrated. It says what the declarations below state; nothing
 in the module was changed.
 
-* `allLiveAxiomItems` is a hand-typed `List String`. The kernel checks its length (95; it was 96 until `freeScalarField_locality_axiom`
-  was retired on 2026-11-13),
+* `allLiveAxiomItems` is a hand-typed `List String`. The kernel checks its length (91; it was 96 until `freeScalarField_locality_axiom`
+  was retired on 2026-11-13, and 95 until the D2 retirements of 2026-11-14),
   `Nodup` and the disjointness of its three parts. Until 2026-11-13 nothing in the build
   compared the list with the axiom constants of the environment. On 2026-11-12 the
   integration review compared it with `.axiom-closure-census.json` by script and found the
@@ -81,7 +81,7 @@ in the module was changed.
 
 namespace PhysProof.Axioms
 
-/-! ## 1. Categorized Unlisted Live Axioms (22 total) -/
+/-! ## 1. Categorized Unlisted Live Axioms (20 total) -/
 
 /-- Constructive QFT and Osterwalder–Schrader axioms not listed in
 `activeMathlibDebtItems` or `frontierResearchItems` (3 items). -/
@@ -98,7 +98,8 @@ def constructiveQftUnlistedAxioms : List String :=
   ]
 
 /-- Lie-group classification and GUT subgroup-inclusion axioms not listed in
-`activeMathlibDebtItems` or `frontierResearchItems` (4 items). -/
+`activeMathlibDebtItems` or `frontierResearchItems` (2 items; `inclSU5_Spin10` and
+`inclPS_Spin10` became concrete definitions on 2026-11-14). -/
 def lieGutUnlistedAxioms : List String :=
   [ "KillingFormNegativeDefinite.placeholder",
       -- PhysProof/Algebra/LieGroup/CompactSimple.lean:320
@@ -106,12 +107,6 @@ def lieGutUnlistedAxioms : List String :=
     "compact_simple_classification",
       -- PhysProof/Algebra/LieGroup/CompactSimple.lean:854
       -- Cartan–Killing classification witness (also in degenerateStatementItems).
-    "inclSU5_Spin10",
-      -- PhysProof/Physics/GUT/Spin10Model.lean:282
-      -- Georgi–Glashow SU(5) →* Spin(10) group inclusion (also in degenerateStatementItems).
-    "inclPS_Spin10"
-      -- PhysProof/Physics/GUT/Spin10Model.lean:305
-      -- Pati–Salam →* Spin(10) group inclusion (also in degenerateStatementItems).
   ]
 
 /-- Private fiber-bundle / gauge-theory axioms not listed in
@@ -174,18 +169,16 @@ def foundationsUnlistedAxioms : List String :=
       -- Horodecki–Korbicz–Horodecki theorem: strong quantum Darwinism implies approximate SBS.
   ]
 
-/-- The exact 22 live `axiom` declarations in `PhysProof/**/*.lean` that appear in
+/-- The exact 20 live `axiom` declarations in `PhysProof/**/*.lean` that appear in
 neither `activeMathlibDebtItems` nor `frontierResearchItems`. -/
 def unlistedLiveAxiomItems : List String :=
   [ -- Constructive QFT / OS Hamiltonian (3)
     "OSHamiltonian_axiom",
     "mathlib_debt_limit_cluster_decomposition",
     "mathlib_debt_limit_temperedness",
-    -- Lie groups & GUT embeddings (4)
+    -- Lie groups & GUT embeddings (2)
     "KillingFormNegativeDefinite.placeholder",
     "compact_simple_classification",
-    "inclSU5_Spin10",
-    "inclPS_Spin10",
     -- Private fiber-bundle / gauge obstruction (1)
     "gribov_no_global_gauge_axiom",
     -- Metatheory / Lean4Lean & SheafOfSorries (11)
@@ -226,10 +219,10 @@ def retiredFrontierResearchItems : List String :=
 def activeFrontierResearchItems : List String :=
   frontierResearchItems.filter (fun name => !retiredFrontierResearchItems.contains name)
 
-/-- Complete ledger of all 95 live `axiom` declarations across `PhysProof/**/*.lean`,
+/-- Complete ledger of all 91 live `axiom` declarations across `PhysProof/**/*.lean`,
 assembled as the disjoint concatenation of the three live strata:
-`activeMathlibDebtItems` (16) + `activeFrontierResearchItems` (57) +
-`unlistedLiveAxiomItems` (22) = 95. -/
+`activeMathlibDebtItems` (14) + `activeFrontierResearchItems` (57) +
+`unlistedLiveAxiomItems` (20) = 91. -/
 def allLiveAxiomItems : List String :=
   activeMathlibDebtItems ++ activeFrontierResearchItems ++ unlistedLiveAxiomItems
 
@@ -247,12 +240,12 @@ theorem unlistedLiveAxiomItems_eq_categories :
       foundationsUnlistedAxioms := by
   decide
 
-theorem unlistedLiveAxiomCount_eq : unlistedLiveAxiomCount = 22 := by
+theorem unlistedLiveAxiomCount_eq : unlistedLiveAxiomCount = 20 := by
   decide
 
 theorem unlistedLiveAxiomItems_category_lengths :
     constructiveQftUnlistedAxioms.length = 3 ∧
-    lieGutUnlistedAxioms.length = 4 ∧
+    lieGutUnlistedAxioms.length = 2 ∧
     gaugePrivateUnlistedAxioms.length = 1 ∧
     metatheoryUnlistedAxioms.length = 11 ∧
     foundationsUnlistedAxioms.length = 3 := by
@@ -318,28 +311,28 @@ theorem disjoint_activeMathlibDebt_frontierResearch :
     List.Disjoint activeMathlibDebtItems frontierResearchAxiomNames := by
   rw [List.Disjoint]; decide
 
-theorem allLiveAxiomCount_eq : allLiveAxiomCount = 95 := by
+theorem allLiveAxiomCount_eq : allLiveAxiomCount = 91 := by
   decide
 
 theorem allLiveAxiomItems_nodup : allLiveAxiomItems.Nodup := by
   decide
 
-/-- Every entry of `degenerateStatementItems` (11 entries on `main`) is accounted for in
+/-- Every entry of `degenerateStatementItems` (9 entries on `main`) is accounted for in
 `allLiveAxiomItems`: 4 sit in `activeMathlibDebtItems`, 0 sit in
-`activeFrontierResearchItems`, and 7 sit in `unlistedLiveAxiomItems` (verified below by
+`activeFrontierResearchItems`, and 5 sit in `unlistedLiveAxiomItems` (verified below by
 `degenerateStatementItems_stratum_counts`). -/
 theorem degenerateStatementItems_subset_allLive :
     ∀ x ∈ degenerateStatementItems, x ∈ allLiveAxiomItems := by
   decide
 
-/-- Exact per-stratum breakdown of the 11 entries in `degenerateStatementItems`:
-4 in `activeMathlibDebtItems`, 0 in `activeFrontierResearchItems`, and 7 in
+/-- Exact per-stratum breakdown of the 9 entries in `degenerateStatementItems`:
+4 in `activeMathlibDebtItems`, 0 in `activeFrontierResearchItems`, and 5 in
 `unlistedLiveAxiomItems`. -/
 theorem degenerateStatementItems_stratum_counts :
-    degenerateStatementItems.length = 11 ∧
+    degenerateStatementItems.length = 9 ∧
     (degenerateStatementItems.filter (· ∈ activeMathlibDebtItems)).length = 4 ∧
     (degenerateStatementItems.filter (· ∈ activeFrontierResearchItems)).length = 0 ∧
-    (degenerateStatementItems.filter (· ∈ unlistedLiveAxiomItems)).length = 7 := by
+    (degenerateStatementItems.filter (· ∈ unlistedLiveAxiomItems)).length = 5 := by
   decide
 
 /-! ## 4. Inline Checks & Examples -/
@@ -509,7 +502,7 @@ private def verifyFullLiveAxiomInventorySync : Lean.Elab.Command.CommandElabM Un
        `PhysProof.*` axioms, found {envAxioms.size} (duplicates: {dupEnv.toList})"
 
 /-- Full two-sided environment equality check (invoke after `import PhysProof`): verifies
-exact bijection (`95 == 95`) between all non-`native_decide` `ConstantInfo.axiomInfo`
+exact bijection (`91 == 91`) between all non-`native_decide` `ConstantInfo.axiomInfo`
 constants under `PhysProof.*` (including `private axiom`s) and `allLiveAxiomItems`,
 checking each stratum (`activeMathlibDebtItems`, `activeFrontierResearchItems`,
 `unlistedLiveAxiomItems`) individually and confirming zero overlap with retired lists. -/
