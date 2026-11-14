@@ -509,8 +509,13 @@ def external_referent(tok: str) -> bool:
             if not os.path.isdir(base):
                 continue
             for dirpath, dirnames, files in os.walk(base):
+                # `.claude/worktrees` holds whole nested checkouts (212 GB on the
+                # main machine, 2026-11-14) and `.lake` holds build state; reading
+                # them made this blob exhaust memory, so the gate died with a
+                # MemoryError on main. Neither is a referent source.
                 dirnames[:] = [d for d in dirnames
-                               if d not in ("node_modules", "__pycache__", ".git")]
+                               if d not in ("node_modules", "__pycache__", ".git",
+                                            "worktrees", ".lake")]
                 for fn in files:
                     if not fn.endswith(exts):
                         continue
