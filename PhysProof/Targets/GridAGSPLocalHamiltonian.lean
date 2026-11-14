@@ -120,6 +120,22 @@ open Kronecker
 namespace PhysProof.GridAreaLaw
 open GridQuantumState
 
+/-!
+## Scope note (integration review, 2026-11-14)
+
+Added when this module was integrated (Gemini's seat was no longer available to revise it).
+It says what the declarations below state; no statement was changed.
+
+* The degree-`m` Richardson certificates are real: the cut rank is derived from
+  `IsGridHamiltonian`, not assumed, and the 2- and 4-qubit controls certify ranks below the
+  generic ceiling of their cut (6 and 10 of 16, 6 and 18 of 256).
+* Composed with the positive-`δ` entropy bridge, the bound needs `m` to grow with the
+  lattice volume `L ^ 2`, so it is not an area law, as the header says.
+* `exists_richardson_degree_entropy_within_eps` follows from the volume bound alone; see its
+  docstring.
+* Nothing here touches the open `uniform_area_law` sorry in `GridAreaLaw.lean`.
+-/
+
 /-! ## 1. Upper-bound rules for operator cut Schmidt rank across `(A, Aᶜ)`
 
 Section 1 establishes upper-bound closure rules (zero, identity, interior/exterior local
@@ -890,7 +906,13 @@ for every gapped `IsGridHamiltonian` (`1 ≤ L`, `2 ≤ q`, `0 < Δ`), every reg
 and every error tolerance `0 < ε`, because `0 ≤ r < 1` there exists a finite polynomial
 degree `m : ℕ` (depending on `L, q, J, Δ, ε` and growing with lattice volume `L ^ 2`)
 such that the Weyl–Hölder perturbation tail falls below `ε`, giving
-`vonNeumannEntropy Ω A ≤ m * log (2 + Fintype.card (CrossingEdge A) * q ^ 2) + ε`. -/
+`vonNeumannEntropy Ω A ≤ m * log (2 + Fintype.card (CrossingEdge A) * q ^ 2) + ε`.
+
+Scope (integration review, 2026-11-14): because `m` is existentially quantified and
+unbounded, this conclusion already follows from the volume bound
+`vonNeumannEntropy_le_volume` alone, with no Hamiltonian, gap or AGSP (a probe derived it
+that way). It carries no entropy information beyond that bound, and the module's only
+instantiation holds at `m = 1`. -/
 theorem exists_richardson_degree_entropy_within_eps {L q : ℕ} {J E₀ Δ : ℝ}
     {hv : Vertex L → Operator L q} {he : Edge L → Operator L q}
     {Ω : State L q} (hL : 1 ≤ L) (hq : 2 ≤ q)

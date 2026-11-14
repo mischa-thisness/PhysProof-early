@@ -145,6 +145,21 @@ open Kronecker
 namespace PhysProof.GridAreaLaw
 open GridQuantumState
 
+/-!
+## Scope note (integration review, 2026-11-14)
+
+Added when this module was integrated (Gemini's seat was no longer available to revise it).
+It says what the declarations below state; no statement was changed.
+
+* `vonNeumannEntropy_le_boundary_of_zero_error_cutAGSP` is the exact (`δ = 0`) case. With
+  `δ = 0` the AGSP hypothesis forces the operator to be the projector onto `Ω`, so the
+  theorem is a Schmidt-rank bound on `Ω` itself: the area scaling is assumed through the
+  rank `D ≤ d ^ k` with `k ≤ boundary A`, not derived.
+* The positive-`δ` bridge `vonNeumannEntropy_le_of_approximate_cutAGSP` is genuine but, as
+  its docstring says, never beats the volume bound on any instance in the repository.
+* Nothing here touches the open `uniform_area_law` sorry in `GridAreaLaw.lean`.
+-/
+
 /-! ## 1. Local grid Hamiltonian spectral ceiling -/
 
 /-- An `L × L` open square grid has `L ^ 2` vertices. -/
@@ -1786,7 +1801,13 @@ theorem abs_vonNeumannEntropy_sub_le_of_state_distance {L q : ℕ}
 /-- **Positive-`δ` Cut-AGSP Von Neumann Entropy Bound**: if `IsCutOperatorAGSP Ω A K D δ`
 (`0 ≤ δ`) and `φ` is any rank-`1` seed state across `A` with `c = inner ℂ Ω φ ≠ 0` and
 `δ * ‖φ‖ / ‖c‖ < 1`, then `Ω` obeys the explicit entropy bound
-`vonNeumannEntropy Ω A ≤ Real.log D + 2 * (q ^ A.card : ℝ) * Real.sqrt (4 * (δ * ‖φ‖ / ‖c‖))`. -/
+`vonNeumannEntropy Ω A ≤ Real.log D + 2 * (q ^ A.card : ℝ) * Real.sqrt (4 * (δ * ‖φ‖ / ‖c‖))`.
+
+Scope (integration review, 2026-11-14): the bound is genuine and not circular (normalised
+AGSP image, then Weyl's inequality and a 1/2-Hölder estimate). It improves on the volume
+bound `|A| log q` only when `ε = δ ‖φ‖ / ‖c‖ < (|A| log q)² / (16 q^(2|A|))`, and nothing in
+the repository instantiates it in that regime: on the `rowZeroCut` control its right side
+exceeds `|A| log q` for every degree `m` and every rank-one seed. -/
 theorem vonNeumannEntropy_le_of_approximate_cutAGSP {L q : ℕ}
     {Ω φ : State L q} {A : Finset (Vertex L)} {K : Operator L q}
     {D : ℕ} {δ : ℝ}
