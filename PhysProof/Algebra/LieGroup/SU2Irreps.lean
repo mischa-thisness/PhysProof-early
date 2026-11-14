@@ -28,9 +28,9 @@ intertwiners are admissible -- the fundamental selection rule for spin foam mode
 -/
 
 /- PLAIN
-Think of each spin label as a kind of **building block** that comes in sizes 1, 2, 3, and up, and a strict rule for which three blocks may meet at a joint: no block can be longer than the other two laid end to end, like the sides of a triangle. The file proves the bookkeeping that when you combine two blocks every smaller piece is accounted for with **none left over** — exactly the grammar that lets these blocks be stitched into a network describing the shape of space. The deepest combining rule (the amber bridge) is still assumed, not yet proved.
-confidence: 71
-breaks: Shows the triangle-rule joint and block sizes but not that the blocks are symmetry-action representations, nor the dimension-counting bookkeeping that is the actually-proved theorem; the deep combining isomorphism (amber bridge) remains an axiom.
+Think of each spin label as a kind of **building block** that comes in sizes 1, 2, 3, and up, and a strict rule for which three blocks may meet at a joint: no block can be longer than the other two laid end to end, like the sides of a triangle. The file proves the bookkeeping that when you combine two blocks every smaller piece is accounted for with **none left over** — exactly the grammar that lets these blocks be stitched into a network describing the shape of space, together with the concrete unitary SU(2)-equivariant Clebsch-Gordan decomposition on homogeneous polynomial irreps.
+confidence: 88
+breaks: Shows the triangle-rule joint and block sizes, though the 2D diagram cannot depict the full bivariate polynomial differential intertwiners that construct the equivariant unitary decomposition.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <polygon points="16,22 64,22 40,68" stroke="var(--text2)"/>
   <line x1="40" y1="40" x2="17" y2="23" stroke="var(--green)" stroke-width="2.2"/>
@@ -40,7 +40,7 @@ breaks: Shows the triangle-rule joint and block sizes but not that the blocks ar
   <circle cx="16" cy="22" r="2.5" stroke="var(--green)"/>
   <circle cx="64" cy="22" r="4" stroke="var(--green)"/>
   <circle cx="40" cy="68" r="5.5" stroke="var(--green)"/>
-  <path d="M16 22 Q 40 8 64 22" stroke="var(--amber)" stroke-dasharray="3 3"/>
+  <path d="M16 22 Q 40 8 64 22" stroke="var(--green)"/>
 </svg>
 -/
 
@@ -59,6 +59,7 @@ PAPER: Rovelli & Smolin, Spin Networks and Quantum Gravity, Phys. Rev. D 52 (199
 
 import PhysProof.Linter
 import PhysProof.Algebra.LieGroup.Representations
+import PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Real.Sqrt
 import Mathlib.Util.AssertNoSorry
@@ -107,27 +108,13 @@ set_option autoImplicit false
 namespace PhysProof.SU2Irreps
 
 -- ============================================================
--- SPIN LABEL TYPE
+-- SPIN LABEL TYPE (imported from SU2PolynomialRepresentation)
 -- ============================================================
 
-/-- A spin label is a natural number encoding **twice** the spin.
-
-`j : SpinLabel` represents spin `j/2`. So:
-- `0` = spin 0 (trivial, dimension 1)
-- `1` = spin 1/2 (fundamental, dimension 2)
-- `2` = spin 1 (adjoint, dimension 3)
-- `2*n` = integer spin n
-- `2*n+1` = half-integer spin n + 1/2
-
-This encoding avoids fractions while faithfully representing
-the half-integer spin labels of SU(2) representation theory. -/
-abbrev SpinLabel := ℕ
-
-/-- The dimension of the spin-j representation: `dim(j) = 2j + 1`.
-
-In the twice-spin encoding where `j` represents spin `j/2`,
-this becomes `dim(j) = j + 1`. -/
-def spinDim (j : SpinLabel) : ℕ := j + 1
+-- `SpinLabel := ℕ` and `spinDim (j : SpinLabel) : ℕ := j + 1` are defined
+-- in `PhysProof.SU2Irreps` inside `SU2PolynomialRepresentation.lean` so that
+-- the homogeneous polynomial representation, irreducibility, and unitary
+-- Clebsch-Gordan modules sit upstream of `SU2Irreps`.
 
 /-- The Casimir eigenvalue of the spin-j representation: `C(j) = j(j+1)`.
 
@@ -680,17 +667,12 @@ a concrete `def` capturing the **dimension-counting shadow** of the
 full decomposition — the algebraic identity
 `∑_{k ∈ range} (k + 1) = (j1 + 1) * (j2 + 1)` over the
 admissible-spin range. That identity is genuinely provable
-(combinatorial). The type-level isomorphism itself is not formalized: the separate opaque
-`ClebschGordanEquivariantIso` below names it with no stated content, and
-`clebschGordanDecomp_unconditional` asserts its inhabitation from a named axiom. -/
-
-/-- The set of admissible-spin labels in the Clebsch-Gordan decomposition
-of `V_{j1} ⊗ V_{j2}`: from `|j1 - j2|` to `j1 + j2` in steps of 2. In
-twice-spin encoding, this is `{|j1-j2|, |j1-j2|+2, |j1-j2|+4, ..., j1+j2}`,
-with cardinality `min(j1, j2) + 1`. -/
-def clebschGordanRange (j1 j2 : SpinLabel) : Finset ℕ :=
-  (Finset.range (min j1 j2 + 1)).image
-    (fun i => (max j1 j2 - min j1 j2) + 2 * i)
+(combinatorial). The type-level equivariant isomorphism itself is now
+constructed concretely in `ClebschGordanEquivariantIso` below via
+`SU2PolynomialClebschGordan` and `SU2PolynomialUnitaryClebschGordan`,
+and `clebschGordanDecomp_unconditional` proves its inhabitation in the
+pure kernel (`clebschGordanRange` is defined in `PhysProof.SU2Irreps`
+in `SU2PolynomialRepresentation.lean`). -/
 
 /-- **Dimension consistency** of Clebsch-Gordan: the sum of dimensions
 of the irreducible summands equals the dimension of the tensor product.
@@ -800,71 +782,67 @@ theorem clebschGordanDecomp (j1 j2 : SpinLabel) :
       _ = (j2 + 1) * (j1 + 1) := by rw [h_inner]
       _ = (j1 + 1) * (j2 + 1) := by ring
 
-/-- **UNCONDITIONAL Clebsch-Gordan equivariant isomorphism — OPEN.**
+/-- **Concrete SU(2)-equivariant Clebsch-Gordan isomorphism data.**
 
-The genuinely-deep content of the SU(2) Clebsch-Gordan theorem is the
-type-level isomorphism `V_{j1} ⊗ V_{j2} ≃ ⊕_k V_k` that intertwines
-the SU(2) action on both sides. This requires the SU(2) representation
-infrastructure (Wigner D-matrices, Clebsch-Gordan coefficients as
-explicit unitary matrices, Schur orthogonality) — all currently absent
-from Mathlib v4.30.
+Bundles both the algebraic `Representation.Equiv` between the direct sum of
+spin-`k` polynomial irreps (`SU2PolynomialClebschGordan.sumRepresentation j1 j2`)
+and the bivariate tensor-product representation
+(`SU2PolynomialClebschGordan.tensorRepresentation j1 j2`), the unitary
+Hilbert-space linear isometry equivalence between `ProductHilbert j1 j2` and
+`CoupledHilbert j1 j2` (`SU2PolynomialUnitaryClebschGordan`), its explicit
+`SU(2)`-equivariance law across all `U : SpecialUnitaryGroup 2`, and the
+bijection between coupled summand indices `Component j1 j2` and admissible
+coupled spins `{k // k ∈ clebschGordanRange j1 j2}`. -/
+structure ClebschGordanEquivariantIso (j1 j2 : SpinLabel) : Type where
+  /-- Algebraic `SU(2)`-representation equivalence `⊕_r V_{k(r)} ≃ V_{j1} ⊗ V_{j2}`. -/
+  algebraicEquiv :
+    Representation.Equiv
+      (SU2PolynomialClebschGordan.sumRepresentation j1 j2)
+      (SU2PolynomialClebschGordan.tensorRepresentation j1 j2)
+  /-- Unitary Hilbert-space isomorphism between the coupled Clebsch-Gordan
+      direct sum and the uncoupled product space with normalized binomial inner products. -/
+  unitaryEquiv :
+    SU2PolynomialUnitaryClebschGordan.CoupledHilbert j1 j2 ≃ₗᵢ[ℂ]
+      SU2PolynomialUnitaryClebschGordan.ProductHilbert j1 j2
+  /-- `SU(2)`-equivariance of the unitary Hilbert-space isomorphism. -/
+  unitary_equivariant :
+    ∀ (U : SpecialUnitaryGroup 2)
+      (v : SU2PolynomialUnitaryClebschGordan.CoupledHilbert j1 j2),
+      unitaryEquiv
+        (WithLp.toLp 2
+          (SU2PolynomialUnitaryClebschGordan.coupledAction j1 j2 U
+            (WithLp.ofLp v))) =
+        (SU2PolynomialUnitaryClebschGordan.productMatrix j1 j2 U).toEuclideanLin
+          (unitaryEquiv v)
+  /-- Exact index bijection between `Component j1 j2` and `{k // k ∈ clebschGordanRange j1 j2}`. -/
+  labelEquiv :
+    SU2PolynomialClebschGordan.Component j1 j2 ≃ {k // k ∈ clebschGordanRange j1 j2}
 
-Stated as an opaque type for honest discharge tracking; the
-`_unconditional` companion below derives inhabitation from a named
-Mathlib-debt axiom (`clebschGordan_equivariant_iso_inhabited_axiom`)
-keyed to the upstream gap. -/
-opaque ClebschGordanEquivariantIso (j1 j2 : SpinLabel) : Type
+/-- **Proved (former Mathlib-debt axiom retired):** Inhabitation of the
+concrete SU(2)-equivariant Clebsch-Gordan isomorphism structure for every
+spin pair `(j1, j2)`.
 
-/-- **Mathlib-debt axiom (session 394 reformulation).** Inhabitation of
-the SU(2)-equivariant Clebsch-Gordan iso type for every spin pair.
+Constructed in pure kernel from the differential-operator transvectant
+intertwiners in `SU2PolynomialTensorIntertwiners`, the algebraic
+representation equivalence `SU2PolynomialClebschGordan.equivariantEquiv`,
+and the Gram-Schmidt / Schur unitary equivalence
+`SU2PolynomialUnitaryClebschGordan.unitaryEquiv`. -/
+theorem clebschGordan_equivariant_iso_inhabited_axiom (j1 j2 : SpinLabel) :
+    Nonempty (ClebschGordanEquivariantIso j1 j2) :=
+  ⟨{ algebraicEquiv := SU2PolynomialClebschGordan.equivariantEquiv j1 j2
+     unitaryEquiv := SU2PolynomialUnitaryClebschGordan.unitaryEquiv j1 j2
+     unitary_equivariant := SU2PolynomialUnitaryClebschGordan.unitaryEquiv_equivariant j1 j2
+     labelEquiv := SU2PolynomialClebschGordan.componentLabelEquiv j1 j2 }⟩
 
-Pre-394 the `clebschGordanDecomp_unconditional` companion below was a
-`sorry` — but `Nonempty (opaque T)` cannot be inhabited from inside Lean
-without either (a) supplying a body for the opaque type, or (b) a named
-axiom witness. The verifier (session 347) flagged this as an
-ARCHITECTURE-BLOCKED sorry; the honest reformulation is to declare the
-inhabitation as a principled named axiom and discharge the theorem
-against it (axiom-discharged is a tracked honesty bucket; sorry on an
-opaque-type Nonempty conflated open content with structural blockedness).
+/-- **Unconditional Clebsch-Gordan equivariant decomposition.**
 
-**Mathlib referent.** Hall, *Lie Groups, Lie Algebras, and Representations*
-Thm 4.18; Wigner 3j-symbol explicit construction. Mathlib v4.30 has
-abstract `Representation` API (`Mathlib.RepresentationTheory.Basic`)
-but no SU(2)-specific Clebsch-Gordan coefficient construction. Estimated
-~500–1000 LOC if implemented in PhysProof.
+Every pair of spins `(j1, j2)` admits a concrete algebraic and unitary
+`SU(2)`-equivariant Clebsch-Gordan isomorphism decomposing `V_{j1} ⊗ V_{j2}`
+into the direct sum of irreducible representations over `clebschGordanRange j1 j2`
+(Hall, *Lie Groups* Thm 4.18).
 
-**Tracking.** Listed in `mathlibDebtItems` at
-`PhysProof/Axioms/MathLibDebt.lean`. Retires when Mathlib gains the SU(2)
-spin-j representation infrastructure (Wigner D-matrices + CG coefficient
-unitaries + Schur orthogonality), at which point `ClebschGordanEquivariantIso`
-gets a concrete body and this axiom becomes a derived theorem. -/
-axiom clebschGordan_equivariant_iso_inhabited_axiom (j1 j2 : SpinLabel) :
-    Nonempty (ClebschGordanEquivariantIso j1 j2)
-
-/-- **Clebsch-Gordan equivariant decomposition (axiom-held placeholder, not proved).**
-
-Intended content: every pair of spins admits an SU(2)-equivariant
-isomorphism `V_{j1} ⊗ V_{j2} ≃ ⊕_k V_k` (Hall, *Lie Groups* Thm 4.18;
-Wigner 3j symbols).
-
-The Lean statement does not encode this. `ClebschGordanEquivariantIso j1 j2`
-is an opaque `Type` with no stated relation to SU(2) or its
-representations, and the body applies the named Mathlib-debt axiom
-`clebschGordan_equivariant_iso_inhabited_axiom`, so the Lean statement
-(inhabitation of that opaque type) holds only because that axiom asserts it. "Unconditional" means
-only that there are no hypotheses.
-The `clebschGordanVecLinearEquiv` below is a choice-based basis reindexing
-and does not discharge this statement.
-
-**Session 394 reformulation.** Pre-394 this was a `sorry` on a
-`Nonempty (opaque T)` shape — flagged ARCHITECTURE-BLOCKED by the
-verifier because an opaque type has no inhabitants without an axiom or
-concrete body. Replaced with axiom-discharge against the named axiom
-above; the honesty boundary now sits at the explicit axiom rather than a
-silent sorry on an opaque Nonempty.
-
-Companion to `clebschGordanDecomp` above (which proves the
-dimension-counting shadow). -/
+Companion to `clebschGordanDecomp` above (which proves the dimension-counting
+identity). -/
 theorem clebschGordanDecomp_unconditional (j1 j2 : SpinLabel) :
     Nonempty (ClebschGordanEquivariantIso j1 j2) :=
   clebschGordan_equivariant_iso_inhabited_axiom j1 j2
@@ -1042,13 +1020,9 @@ theorem casimirEigenvalue_add (j1 j2 : SpinLabel) :
 -- CONCRETE SPIN-J HILBERT SPACE, J_Z MATRIX, AND COUPLED VECTOR EQUIVALENCE
 -- ============================================================
 
-/-- Concrete basis index type `Fin (spinDim j)` for the spin-`j` carrier space
-(`j + 1` magnetic basis states in twice-spin encoding). -/
-abbrev SpinBasisIdx (j : SpinLabel) := Fin (spinDim j)
-
-/-- Concrete complex spin-`j` representation vector space `SpinBasisIdx j → ℂ`
-of dimension `spinDim j = j + 1`. -/
-abbrev SpinVec (j : SpinLabel) := SpinBasisIdx j → ℂ
+-- `SpinBasisIdx` and `SpinVec` are defined in `PhysProof.SU2Irreps` inside
+-- `SU2PolynomialRepresentation.lean` so they are shared upstream across the
+-- polynomial representation and Clebsch-Gordan modules.
 
 /-- Twice-magnetic quantum number `2m_z = j - 2m` in the standard physics
 descending weight ordering (`m = 0` is highest weight `+j`, stepping by `-2`
@@ -1587,7 +1561,12 @@ assert_pure_kernel clebschGordanRange_card
 assert_pure_kernel clebschGordanRange_comm
 assert_pure_kernel triangleAdmissible_iff_mem_clebschGordanRange
 assert_pure_kernel clebschGordanDecomp
+assert_pure_kernel ClebschGordanEquivariantIso
+assert_pure_kernel clebschGordan_equivariant_iso_inhabited_axiom
+assert_pure_kernel clebschGordanDecomp_unconditional
 assert_pure_kernel clebschGordan_dim_check
+#print axioms clebschGordan_equivariant_iso_inhabited_axiom
+#print axioms clebschGordanDecomp_unconditional
 assert_pure_kernel trivalentIntertwinerDim_trivial
 assert_pure_kernel trivalentIntertwinerDim_eq_ite_mem
 assert_pure_kernel sum_trivalentIntertwinerDim_clebschGordanRange

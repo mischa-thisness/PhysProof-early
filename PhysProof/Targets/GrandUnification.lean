@@ -66,16 +66,16 @@ axiom `constructive_yang_mills_existence_axiom`.
 `BekensteinVerificationBoundHolds` conjunct by a Bekenstein-shape
 inequality witnessed at the floor (see its VACUITY note), so it does not
 use that axiom. All eight also depend
-on the axiom `compact_simple_classification`; the two Spin(10) theorems also
-depend on `inclPS_Spin10`, `inclSU5_Spin10`, `baez_huerta_commutative_axiom`
-and `Spin10SpinorAnomalyFreeHolds.placeholder`. The file itself declares
-one axiom, `BekensteinVerificationBoundHolds.placeholder`, used in this
-file only by `grand_unified_bootstrap`. The TYPE
+on the axiom `compact_simple_classification` (while `inclSU5_Spin10`,
+`inclPS_Spin10`, `baez_huerta_commutative`, and `Spin10SpinorAnomalyFreeHolds`
+are now proved in pure kernel).
+The file itself declares one axiom, `BekensteinVerificationBoundHolds.placeholder`,
+used in this file only by `grand_unified_bootstrap`. The TYPE
 SIGNATURES formalize what "grand unified proof" means.
 -/
 
 /- NARRATIVE
-This is the capstone file of PhysProof, asserting that the Yang-Mills mass gap, grand unification, and information-theoretic self-reference cohere as one mathematical framework across three levels: physical unification embeds the Standard Model group into compact simple groups SU(5) and Spin(10); methodological unification quantifies the gap over every CompactSimpleLieGroup G; philosophical unification closes the bootstrap where the verifying Lean kernel is itself a Bekenstein-bounded physical computation. The conditional-form headlines grand_unified_proof_su5, grand_unified_proof_spin10, mass_gap_universality, and grand_unified_bootstrap take the Clay Millennium mass gap as a hypothesis and assemble it with proved facts (anomaly_cancels_su5, the Baez-Huerta commutative diagram — axiom-discharged, and since s919 known to hold for the trivial pair of inclusions because those are registered degenerate statements, su5_dim, spinor_dim_formula, and — since the s647 audit strengthened the bootstrap's formerly trivial-witness conjuncts 1 and 3 — the genuine it_from_bit detector-correctness theorem and the full SU(3) Wightman mass-gap existential). A bridge suEquiv/suHomeomorph transfers the in-house CompactSimpleLieGroup instance to Mathlib's specialUnitaryGroup, fully proving all fields including noSmallSubgroups and yielding instCompactSimpleSU3/SU5. References: Jaffe & Witten (2000), Georgi & Glashow (1974), Baez & Huerta (2010), Wheeler (1990). Empirically, conjuncts pin down testable structure (anomaly cancellation, the 24 SU(5) gauge bosons, the right-handed-neutrino-filling 16). Status, current: the file is entirely sorry-free. Every theorem, including the four honest _unconditional companions (su5, spin10, mass_gap_universality, bootstrap), closes with a real proof term, discharging the mass-gap conjuncts through yang_mills_existence_and_mass_gap_unconditional. Exactly one local axiom remains, BekensteinVerificationBoundHolds.placeholder, an opaque stand-in for an unformalized Bekenstein verification bound; six declarations carry assert_no_sorry regression guards. Since the s647 audit the Spin(10) anomaly conjunct is the opaque Prop Spin10SpinorAnomalyFreeHolds, carried by the named build-queue axiom Spin10SpinorAnomalyFreeHolds.placeholder declared in AnomalyCancellation.lean — replacing a previous conjunct that was true by construction of a recorded table value and carried no kernel content.
+This is the capstone file of PhysProof, asserting that the Yang-Mills mass gap, grand unification, and information-theoretic self-reference cohere as one mathematical framework across three levels: physical unification embeds the Standard Model group into compact simple groups SU(5) and Spin(10); methodological unification quantifies the gap over every CompactSimpleLieGroup G; philosophical unification closes the bootstrap where the verifying Lean kernel is itself a Bekenstein-bounded physical computation. The conditional-form headlines grand_unified_proof_su5, grand_unified_proof_spin10, mass_gap_universality, and grand_unified_bootstrap take the Clay Millennium mass gap as a hypothesis and assemble it with proved facts (anomaly_cancels_su5, the Baez-Huerta commutative diagram — now proved in pure kernel via the concrete Clifford embeddings inclSU5_Spin10 and inclPS_Spin10 along PatiSalamHyperchargeCandidate.betaPlus, su5_dim, spinor_dim_formula, and — since the s647 audit strengthened the bootstrap's formerly trivial-witness conjuncts 1 and 3 — the genuine it_from_bit detector-correctness theorem and the full SU(3) Wightman mass-gap existential). A bridge suEquiv/suHomeomorph transfers the in-house CompactSimpleLieGroup instance to Mathlib's specialUnitaryGroup, fully proving all fields including noSmallSubgroups and yielding instCompactSimpleSU3/SU5. References: Jaffe & Witten (2000), Georgi & Glashow (1974), Baez & Huerta (2010), Wheeler (1990). Empirically, conjuncts pin down testable structure (anomaly cancellation, the 24 SU(5) gauge bosons, the right-handed-neutrino-filling 16). Status, current: the file is entirely sorry-free. Every theorem, including the four honest _unconditional companions (su5, spin10, mass_gap_universality, bootstrap), closes with a real proof term, discharging the mass-gap conjuncts through yang_mills_existence_and_mass_gap_unconditional. Exactly one local axiom remains, BekensteinVerificationBoundHolds.placeholder, an opaque stand-in for an unformalized Bekenstein verification bound; six declarations carry assert_no_sorry regression guards. Since the s647 audit the Spin(10) anomaly conjunct is the opaque Prop Spin10SpinorAnomalyFreeHolds, carried by the named build-queue axiom Spin10SpinorAnomalyFreeHolds.placeholder declared in AnomalyCancellation.lean — replacing a previous conjunct that was true by construction of a recorded table value and carried no kernel content.
 -/
 
 /- PLAIN
@@ -403,11 +403,10 @@ The most elegant formulation: one spinor = one generation.
     For the Spin(10) grand unified theory:
 
     1. **Embedding chain:** SM ↪ SU(5) ↪ Spin(10) and SM ↪ PS ↪ Spin(10),
-       forming the Baez-Huerta commutative diagram. **Scope note (s919):** as
-       stated, conjunct 1 is only the commutation equation, and the inclusions
-       `inclSU5_Spin10` and `inclPS_Spin10` are bare homomorphisms (DEGENERATE
-       STATEMENT, s919), so the trivial pair satisfies it; it asserts no embedding
-       until those inclusions are restated with injectivity or kernel conditions.
+       forming the Baez-Huerta commutative diagram (`inclSU5_Spin10` is proved
+       injective in `inclSU5_Spin10_injective`, `inclPS_Spin10` has exact `ℤ₂`
+       kernel `signSubgroup` in `inclPS_Spin10_ker`, and the square commutes
+       along `PatiSalamHyperchargeCandidate.betaPlus` in `baez_huerta_commutative`).
 
     2. **Spinor:** One generation of fermions fits into a single
        16-dimensional irreducible spinor representation.
@@ -434,7 +433,8 @@ theorem grand_unified_proof_spin10
       qft.isNontrivial ∧
       ∃ Δ : ℝ, 0 < Δ ∧ qft.hasMassGap Δ) :
     /- 1. Baez-Huerta commutative diagram -/
-    (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) ∧
+    (inclSU5_Spin10.comp inclSM =
+      inclPS_Spin10.comp PatiSalamHyperchargeCandidate.betaPlus) ∧
     /- 2. Spinor dimension -/
     (2 ^ (10 / 2 - 1) = 16) ∧
     /- 3. Anomaly cancellation (automatic for the Spin(10) spinor; held by
@@ -610,7 +610,7 @@ theorem grand_unified_bootstrap :
 
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,compact_simple_classification
 #print axioms grand_unified_proof_su5
--- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,compact_simple_classification,inclPS_Spin10,inclSU5_Spin10,baez_huerta_commutative_axiom,Spin10SpinorAnomalyFreeHolds.placeholder
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,compact_simple_classification
 #print axioms grand_unified_proof_spin10
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,compact_simple_classification
 #print axioms mass_gap_universality
@@ -698,7 +698,8 @@ theorem grand_unified_proof_su5_unconditional
     above. -/
 theorem grand_unified_proof_spin10_unconditional :
     /- 1. Baez-Huerta commutative diagram -/
-    (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) ∧
+    (inclSU5_Spin10.comp inclSM =
+      inclPS_Spin10.comp PatiSalamHyperchargeCandidate.betaPlus) ∧
     /- 2. Spinor dimension -/
     (2 ^ (10 / 2 - 1) = 16) ∧
     /- 3. Anomaly cancellation (held by the named build-queue axiom

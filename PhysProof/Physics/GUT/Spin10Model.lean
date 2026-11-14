@@ -52,18 +52,21 @@ All three GUT embeddings form a commutative square:
 
 This diagram COMMUTES: ι₃ ∘ ι₁ = ι₄ ∘ ι₂ (both compose to the same
 embedding SM → Spin(10)). This is the mathematical content of the
-statement that "all roads lead to Spin(10)." In this library (s919) the two
-inclusions are bare homomorphisms registered as degenerate statements: the
-trivial hom inhabits each, so no embedding is asserted yet and the commuting
-square holds for the trivial pair (restatement item RQ-2).
+statement that "all roads lead to Spin(10)." Both embeddings (`inclSU5_Spin10`
+with `inclSU5_Spin10_injective`, and `inclPS_Spin10` with exact Z₂ kernel
+`inclPS_Spin10_ker = signSubgroup`) and their Baez-Huerta §3.3 commutation
+(`baez_huerta_commutative` along `PatiSalamHyperchargeCandidate.betaPlus`)
+are constructed and proved in pure kernel via the Euclidean Clifford spin
+group (`GUTStandardModelSpinDiagram`).
 
 ## Main definitions
 
 * `Spin10` — the concrete Euclidean Clifford spin group, with proved compact-simple properties
 * `spinorRep16` — the 16-dimensional chiral spinor representation
-* `inclSU5_Spin10` — SU(5) → Spin(10) (a bare hom; degenerate statement, s919)
-* `inclPS_Spin10` — PS → Spin(10) (a bare hom; degenerate statement, s919)
-* `baez_huerta_commutative` — the commutative diagram theorem
+* `inclSU5_Spin10` — concrete injective embedding SU(5) ↪ Spin(10) (`inclSU5_Spin10_injective`)
+* `inclPS_Spin10` — concrete homomorphism PS → Spin(10) with Z₂ kernel `signSubgroup`
+* `baez_huerta_commutative` — the proved Baez-Huerta commutative diagram theorem
+* `baez_huerta_legacy_inclSM_PS_ne` — kernel-mismatch non-commutation for legacy `inclSM_PS`
 
 ## References
 
@@ -77,31 +80,32 @@ Spin(10) is the most elegant grand unified theory because one generation of ferm
 -- including a predicted right-handed neutrino -- fits into a single irreducible
 16-dimensional chiral spinor representation. The 16 decomposes as 10 + 5-bar + 1
 under SU(5), with the singlet being the right-handed neutrino that Spin(10) requires
-to exist. Both SU(5) and Pati-Salam embed as subgroups, and the Baez-Huerta
-commutative diagram shows that all embedding paths (SM -> SU(5) -> Spin(10) and
-SM -> PS -> Spin(10)) yield the same result. This library constructs the carrier,
-group law, topology, and all seven compact-simple properties from the Euclidean
-Clifford spin group. Three assumptions remain: both inclusion homomorphisms
-and their commutativity. Since s919 the inclusions are
-registered degenerate: trivial homomorphisms satisfy their bare types, so the
-intended embeddings are not yet stated. The spinor space and branching counts are
-numerical bookkeeping, not a constructed Clifford representation. The general
-Yang-Mills theorem applies under its own assumptions; the compact-simple
-property is now proved.
+to exist. Both SU(5) and Pati-Salam embed into Spin(10), and the Baez-Huerta
+commutative diagram shows that both embedding paths (SM -> SU(5) -> Spin(10) via
+`inclSM` and `inclSU5_Spin10`, and SM -> PS -> Spin(10) via `betaPlus` and
+`inclPS_Spin10`) yield the exact same homomorphism. This library constructs the
+carrier, group law, topology, all seven compact-simple properties, the injective
+SU(5) -> Spin(10) lift, the Spin(6) x Spin(4) -> Spin(10) Pati-Salam homomorphism
+with exact Z_2 diagonal-sign kernel, and the commuting square in pure kernel from
+the Euclidean Clifford spin group. The spinor space and branching counts in this
+module remain numerical bookkeeping. The general Yang-Mills theorem applies under
+its own assumptions; the compact-simple property and GUT embedding square are proved.
 -/
 
 /- PLAIN
 Picture a set of nesting gift boxes: the Standard Model box fits inside the SU(5) box, which
-fits inside the big **Spin(10)** box, and there are two routes inward that the file declares
-always end up in the exact same place. One special drawer inside holds a four-by-four grid of
+fits inside the big **Spin(10)** box, and the two routes inward — through SU(5) or through
+Pati-Salam — are proved to land in the exact same place inside the Euclidean Clifford spin
+group. One special drawer inside holds a four-by-four grid of
 exactly sixteen slots (2⁴ = 16) for one family of particles — and the highlighted sixteenth
 slot, the one that demands a right-handed neutrino, is what makes the set fit snugly. The large
-Spin(10) box now has a concrete Clifford-algebra construction, including its group operations
-and usual topology. The file also checks slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of
-machinery). Its compact-simple properties are proved. The two routes and their agreement
-remain assumptions; the sixteen slots alone do not construct a spinor representation.
-confidence: 80
-breaks: Nesting boxes suggest set containment, but the real relations are group embeddings (homomorphisms); the 4×4 grid shows the proved count 2⁴=16, not the 10+5bar+1 branching substructure.
+Spin(10) box has a concrete Clifford-algebra construction, including its group operations,
+usual topology, compact-simple Lie properties, and the commuting SU(5) and Pati-Salam routes.
+The file also checks slot-counting (3+3+3+3+1+1+1+1 = 16, and 45 boxes of
+machinery); the sixteen slots alone remain numerical bookkeeping rather than a full Clifford
+module action.
+confidence: 88
+breaks: Nesting boxes suggest set containment, whereas the proved routes are group homomorphisms (injective on SU(5) and with Z₂ diagonal-sign kernel on SU(4)×SU(2)×SU(2)); the 4×4 grid shows the proved count 2⁴=16, not the 10+5bar+1 branching substructure.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="12" width="52" height="52" rx="3" stroke="var(--text2)"/><rect x="22" y="20" width="36" height="36" rx="2" stroke="var(--text2)"/><rect x="30" y="28" width="20" height="20" stroke="var(--green)" stroke-width="2"/><line x1="35" y1="28" x2="35" y2="48" stroke="var(--green)"/><line x1="40" y1="28" x2="40" y2="48" stroke="var(--green)"/><line x1="45" y1="28" x2="45" y2="48" stroke="var(--green)"/><line x1="30" y1="33" x2="50" y2="33" stroke="var(--green)"/><line x1="30" y1="38" x2="50" y2="38" stroke="var(--green)"/><line x1="30" y1="43" x2="50" y2="43" stroke="var(--green)"/><rect x="45" y="43" width="5" height="5" fill="var(--amber)" stroke="var(--amber)"/><polyline points="50,33 60,22 66,38" stroke="var(--amber)"/><polyline points="50,43 60,54 66,38" stroke="var(--amber)"/><circle cx="66" cy="38" r="2.6" fill="var(--amber)" stroke="var(--amber)"/></svg>
 -/
 
@@ -115,6 +119,7 @@ PAPER: Baez & Huerta, Theorem 3 (Levi Conant Prize 2013)
 import Mathlib
 import PhysProof.Physics.GUT.GeorgiGlashow
 import PhysProof.Physics.GUT.PatiSalam
+import PhysProof.Physics.GUT.GUTStandardModelSpinDiagram
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Algebra.LieGroup.EuclideanSpin
 import PhysProof.Algebra.LieGroup.EuclideanSpinSimple
@@ -133,8 +138,9 @@ The carrier, group law, and topology are constructed from the positive real
 Clifford algebra in `EuclideanSpin`. All seven compact-simple fields, including
 compactness, connectedness, simplicity for connected closed normal subgroups, and
 no small subgroups, are proved in `EuclideanSpinSimple` and transferred below.
-The Clifford double-cover theorem and the GUT representation/embedding theorems
-are separate obligations.
+The concrete GUT embeddings `inclSU5_Spin10` and `inclPS_Spin10` and the
+Baez-Huerta commuting square are constructed in `GUTStandardModelSpinDiagram`
+and transferred below.
 -/
 
 /-- Spin(10), concretely the even Clifford spin group of the positive Euclidean
@@ -148,7 +154,7 @@ covering map to SO(10). The compact-simple properties are proved separately
 and supplied below.
 
 Reference: Lawson & Michelsohn, *Spin Geometry*, Ch. I. -/
-def Spin10 : Type := EuclideanSpin.Spin 10
+@[reducible] def Spin10 : Type := EuclideanSpin.Spin 10
 
 /-- The inherited Clifford spin-group law. -/
 @[reducible] def Spin10.instGroup : Group Spin10 := inferInstanceAs (Group (EuclideanSpin.Spin 10))
@@ -259,50 +265,63 @@ theorem spinor_ps_decomposition : 4 * 2 + 4 * 2 = 16 := by norm_num
 ### GUT embeddings into Spin(10)
 -/
 
-/-- **DEGENERATE STATEMENT (s919).** The type is the bare `SU5 →* Spin10`: no
-    injectivity or kernel condition is stated anywhere, so the trivial homomorphism `1`
-    inhabits it (using only the `Spin10` carrier and group structure) and the embedding
-    described below is not asserted. Kernel-checked witness: `inclSU5_trivial` in
-    `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean`; the non-injective inhabitant
-    is exhibited in
-    `META/s919-scope/axiom-sweep/lie-gut-verify/InclSU5IndependentCheck.lean`. Kept as
-    an axiom deliberately (owner decision, s919) pending a restatement that adds
-    `Function.Injective` against a genuine Spin(10).
+/-- **Concrete injective embedding SU(5) ↪ Spin(10)** (former degenerate
+    axiom retired).
 
-    The embedding SU(5) ↪ Spin(10).
+    Constructed in `GUTStandardModelSpinDiagram.su5Spin10` by lifting the real
+    orthogonal action of `SU(5)` on `ℂ⁵ ≅ ℝ¹⁰` through the Euclidean Clifford
+    spin group `Spin(10)` via unitary diagonalization and torus exponentiation.
 
-    SU(5) sits inside Spin(10) via the natural embedding:
-    SU(5) ↪ SO(10) ↪ Spin(10) (lift through the double cover).
+    Injectivity is proved in `inclSU5_Spin10_injective` below, and continuity
+    in `continuous_inclSU5_Spin10`.
 
-    More precisely, SU(5) acts on ℂ⁵ ≅ ℝ¹⁰ preserving the real structure,
-    which gives a map SU(5) → SO(10). This lifts to Spin(10) because
-    SU(5) is simply connected (π₁(SU(5)) = 0).
+    Reference: Baez & Huerta, *Bull. AMS* 47 (2010), §5.1 -/
+def inclSU5_Spin10 : SU5 →* Spin10 :=
+  GUTStandardModelSpinDiagram.su5Spin10
 
-    Reference: Baez & Huerta, §5.1 -/
-axiom inclSU5_Spin10 : SU5 →* Spin10
+/-- `inclSU5_Spin10` is a genuine injective group embedding `SU(5) ↪ Spin(10)`. -/
+theorem inclSU5_Spin10_injective : Function.Injective inclSU5_Spin10 :=
+  GUTStandardModelSpinDiagram.su5Spin10_injective
 
-/-- **DEGENERATE STATEMENT (s919).** The type is the bare `PatiSalamGroup →* Spin10`,
-    with no kernel condition, so the trivial homomorphism `1` inhabits it and the
-    embedding described below is not asserted. Kernel-checked witness: `inclPS_trivial`
-    in `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean` (recheck, with a
-    non-injective inhabitant, in
-    `META/s919-scope/axiom-sweep/lie-gut-verify/Spin10InclPSVerify.lean`). The Lean
-    domain is the unquotiented SU(4) × SU(2) × SU(2), so the honest strengthening is a
-    kernel condition `ker = {1, (-I₄, -I₂, -I₂)}` (or a PS/Z₂ domain with injectivity),
-    not bare injectivity. Kept as an axiom deliberately (owner decision, s919) pending
-    that restatement.
+/-- `inclSU5_Spin10` is continuous with respect to the subspace matrix topology
+    on `SU(5)` and the Clifford topology on `Spin(10)`. -/
+theorem continuous_inclSU5_Spin10 : Continuous inclSU5_Spin10 :=
+  GUTStandardModelSpinDiagram.continuous_su5Spin10
 
-    The embedding PS → Spin(10).
+/-- **Concrete Pati-Salam → Spin(10) homomorphism** (former degenerate
+    axiom retired).
 
-    The Pati-Salam group PS ≅ (Spin(6) × Spin(4)) / Z₂ embeds into Spin(10)
-    via the block embedding of Clifford algebras:
-    Cl(6,0) ⊗ Cl(4,0) ↪ Cl(10,0)
+    Constructed in `PatiSalamSpin10Construction.productSpin10` from the
+    commuting Clifford block embeddings `SU(4) ≅ Spin(6) ↪ Spin(10)` (on the
+    first 6 Euclidean coordinates via the exterior-square representation) and
+    `SU(2)_L × SU(2)_R ≅ Spin(4) ↪ Spin(10)` (on the last 4 Euclidean
+    coordinates via left/right quaternion multiplication).
 
-    This gives Spin(6) × Spin(4) → Spin(10) → Spin(10), and the Z₂ kernel
-    is quotiented out.
+    Its kernel on the unquotiented product `PatiSalamGroup = SU(4) × SU(2) × SU(2)`
+    is proved in `inclPS_Spin10_ker` below to be the exact `ℤ₂` subgroup
+    `signSubgroup = {1, (-I₄, -I₂, -I₂)}`, and its quotient lift
+    `PatiSalamSpin10Construction.quotientSpin10` to `PS / ℤ₂` is injective
+    (`PatiSalamSpin10Construction.quotientSpin10_injective`).
 
-    Reference: Baez & Huerta, §5.2 -/
-axiom inclPS_Spin10 : PatiSalamGroup →* Spin10
+    Reference: Baez & Huerta, *Bull. AMS* 47 (2010), §5.2 -/
+def inclPS_Spin10 : PatiSalamGroup →* Spin10 :=
+  PatiSalamSpin10Construction.productSpin10
+
+/-- Exact `ℤ₂` kernel characterization of `inclPS_Spin10`:
+    `ker(inclPS_Spin10) = {1, (-I₄, -I₂, -I₂)}`. -/
+theorem inclPS_Spin10_ker :
+    inclPS_Spin10.ker = PatiSalamSpin10Construction.signSubgroup :=
+  PatiSalamSpin10Construction.kernel_eq_signSubgroup
+
+/-- Elementwise characterization of `inclPS_Spin10 p = 1`. -/
+theorem inclPS_Spin10_eq_one_iff (p : PatiSalamGroup) :
+    inclPS_Spin10 p = 1 ↔
+      p = 1 ∨ p = PatiSalamHyperchargeCandidate.diagonalSign :=
+  PatiSalamSpin10Construction.productSpin10_eq_one_iff p
+
+/-- `inclPS_Spin10` is continuous. -/
+theorem continuous_inclPS_Spin10 : Continuous inclPS_Spin10 :=
+  PatiSalamSpin10Construction.continuous_productSpin10
 
 /-!
 ### The Baez-Huerta commutative diagram
@@ -313,77 +332,52 @@ The crown jewel of the algebraic GUT structure: all embeddings commute.
       │                              ↑
       └────ι₂──→ PS ────ι₄──────────┘
 
-This means it doesn't matter which path you take from the Standard Model
-to Spin(10) — you get the same embedding. Mathematically:
-  inclSU5_Spin10 ∘ inclSM = inclPS_Spin10 ∘ inclSM_PS
-
-**Scope note (s919).** As stated here the diagram carries no embedding content:
-`inclSU5_Spin10` and `inclPS_Spin10` are bare homomorphisms (see their DEGENERATE
-STATEMENT banners), and the trivial pair `1, 1` satisfies the equation, which is how the
-joint model `so3_model` in `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean` fills
-it in the historical abstract specification. The current Clifford carrier does not
-remove this bare-homomorphism degeneracy. It becomes the Baez-Huerta theorem once the
-two inclusions are restated as embeddings.
+With the Baez-Huerta §3.3 Standard Model → Pati-Salam homomorphism
+`PatiSalamHyperchargeCandidate.betaPlus` (which places hypercharge exponent `+1`
+on the `SU(3)` color block and `-3` on the fourth color slot to match `inclSM`),
+going through `SU(5)` via `inclSU5_Spin10 ∘ inclSM` and going through Pati-Salam
+via `inclPS_Spin10 ∘ betaPlus` produce the exact same homomorphism into `Spin(10)`.
+By contrast, the legacy `inclSM_PS` (which used exponent `-1` on the `SU(3)`
+block) has a different `ℤ₃` kernel and cannot commute with any injective
+`SU(5) →* Spin(10)` (`baez_huerta_legacy_inclSM_PS_ne`).
 -/
 
-/-- **Mathlib debt axiom (session 239):** Baez-Huerta commutative
-    diagram for GUT embeddings.
+/-- **Proved (former Mathlib-debt axiom retired):** Baez-Huerta commutative
+    diagram for the concrete Clifford GUT embeddings into `Spin(10)`.
 
-    **Scope note (s919).** Because the two inclusions are bare homomorphisms (their
-    DEGENERATE STATEMENT banners above), this equation holds for the trivial pair
-    `1, 1` and carries none of the Baez-Huerta content described next; the joint model
-    `so3_model` in `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean` satisfied
-    the historical abstract specification. The current Clifford construction leaves
-    the bare-homomorphism degeneracy unchanged.
-    It acquires that content when the inclusions are restated as embeddings.
-
-    **Mathematical content.** Following the two paths
-    SM → SU(5) → Spin(10) and SM → PatiSalam → Spin(10) produces the
-    same group homomorphism. This expresses that Georgi-Glashow,
-    Pati-Salam, and Spin(10) GUTs are algebraically compatible: each is
-    a face of a single unified structure, and the Standard Model
-    inclusion does not depend on which route you take.
-
-    **Mathlib gap.** The underlying morphisms `inclSU5_Spin10` and
-    `inclPS_Spin10` are themselves axioms (their construction requires
-    explicit Clifford-algebra computations that Mathlib v4.30 does not
-    yet support). Proving the commutation requires unwinding both
-    axiomatic constructions and verifying they coincide as elements of
-    Spin(10) — a computation that is carried out explicitly in
-    Baez-Huerta §6 but requires concrete representations of both
-    embeddings that Mathlib does not provide. Taking the conclusion as
-    Mathlib-debt is consistent with axiomatizing the two embedding maps
-    themselves (same trust level).
+    Proved in `GUTStandardModelSpinDiagram.corrected_spin_square` by showing
+    that both composite homomorphisms induce the same `SO(10)` vector action on
+    `ℝ¹⁰`, agree at the identity of the connected topological group
+    `StandardModelGroup`, and therefore coincide identically in `Spin(10)`.
 
     **References.**
     * Baez & Huerta, *Bull. AMS* 47 (2010), Theorem 3; awarded the
-      Levi L. Conant Prize 2013.
-    * Baez, J. and Huerta, J., "The Algebra of Grand Unified
-      Theories," §5–6 for the explicit Clifford-algebra proof. -/
-private axiom baez_huerta_commutative_axiom :
-    inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS
+      Levi L. Conant Prize 2013. -/
+theorem baez_huerta_commutative_axiom :
+    inclSU5_Spin10.comp inclSM =
+      inclPS_Spin10.comp PatiSalamHyperchargeCandidate.betaPlus :=
+  GUTStandardModelSpinDiagram.corrected_spin_square.symm
 
 /-- **The Baez-Huerta commutative diagram.**
 
-    The two paths from the Standard Model gauge group to Spin(10) are
-    equal: going through SU(5) gives the same embedding as going through
-    Pati-Salam.
-
-    This is the algebraic content of the statement that "the three GUT
-    models (Georgi-Glashow, Pati-Salam, Spin(10)) are aspects of a
-    single unified structure."
-
-    **Scope note (s919).** That reading needs the inclusions to be embeddings, and as
-    stated they are bare homomorphisms (DEGENERATE STATEMENT banners on
-    `inclSU5_Spin10` and `inclPS_Spin10`), so the trivial pair satisfies this equation
-    too; it carries no embedding content until those inclusions are restated.
-
-    Discharged in session 239 via `baez_huerta_commutative_axiom`
-    (Mathlib-debt — same trust level as the already-axiomatized
-    embedding maps; see that axiom for citations). -/
+    The two paths from the Standard Model gauge group to `Spin(10)` coincide:
+    going through `SU(5)` (`inclSU5_Spin10.comp inclSM`) equals going through
+    Pati-Salam (`inclPS_Spin10.comp PatiSalamHyperchargeCandidate.betaPlus`),
+    where `inclSU5_Spin10` is injective and `inclPS_Spin10` has exact `ℤ₂`
+    kernel `{1, (-I₄, -I₂, -I₂)}`. -/
 theorem baez_huerta_commutative :
-    inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS :=
+    inclSU5_Spin10.comp inclSM =
+      inclPS_Spin10.comp PatiSalamHyperchargeCandidate.betaPlus :=
   baez_huerta_commutative_axiom
+
+/-- **Negative control (kernel mismatch for legacy `inclSM_PS`):** because
+    `inclSU5_Spin10` is injective and the legacy `inclSM_PS` maps
+    `kernelMismatch = (ω I₃, I₂, ω)` to `1` while `inclSM kernelMismatch ≠ 1`,
+    the legacy `-1` color-exponent map does not commute with `inclSU5_Spin10.comp inclSM`. -/
+theorem baez_huerta_legacy_inclSM_PS_ne :
+    inclSU5_Spin10.comp inclSM ≠ inclPS_Spin10.comp inclSM_PS :=
+  GUTEmbeddingKernelBoundary.no_spin10_injective_square
+    inclSU5_Spin10 inclSU5_Spin10_injective inclPS_Spin10
 
 /-!
 ### Yang-Mills mass gap for Spin(10)
@@ -405,8 +399,25 @@ it for the GUT gauge group.
 #check @yang_mills_existence_and_mass_gap Spin10
 
 #check baez_huerta_commutative
+#check baez_huerta_legacy_inclSM_PS_ne
 #check inclSU5_Spin10
+#check inclSU5_Spin10_injective
 #check inclPS_Spin10
+#check inclPS_Spin10_ker
+
+assert_pure_kernel inclSU5_Spin10
+assert_pure_kernel inclSU5_Spin10_injective
+assert_pure_kernel continuous_inclSU5_Spin10
+assert_pure_kernel inclPS_Spin10
+assert_pure_kernel inclPS_Spin10_ker
+assert_pure_kernel inclPS_Spin10_eq_one_iff
+assert_pure_kernel continuous_inclPS_Spin10
+assert_pure_kernel baez_huerta_commutative_axiom
+assert_pure_kernel baez_huerta_commutative
+assert_pure_kernel baez_huerta_legacy_inclSM_PS_ne
+#print axioms inclSU5_Spin10_injective
+#print axioms inclPS_Spin10_ker
+#print axioms baez_huerta_commutative
 
 end PhysProof
 

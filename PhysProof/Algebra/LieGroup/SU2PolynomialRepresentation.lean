@@ -1,4 +1,4 @@
-import PhysProof.Algebra.LieGroup.SU2Irreps
+import PhysProof.Algebra.LieGroup.Representations
 import PhysProof.Algebra.LieGroup.SU2Sphere
 import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.Topology.Algebra.MvPolynomial
@@ -9,14 +9,55 @@ import PhysProof.Util.AssertPureKernel
 
 Degree-n homogeneous polynomials carry the action obtained by replacing X_j by
 sum_i U_ij X_i. Explicit monomial coordinates identify this space with SpinVec n.
-The construction uses the native matrix action and preserves the original opaque
+The construction uses the native matrix action and preserves the original
 representation interfaces. General irreducibility and Clebsch-Gordan decomposition
-are separate obligations.
+are proved in downstream modules (`SU2PolynomialIrreducibility`,
+`SU2PolynomialClebschGordan`, and `SU2PolynomialUnitaryClebschGordan`).
 -/
 
 noncomputable section
 open scoped BigOperators
 open MvPolynomial
+
+namespace PhysProof.SU2Irreps
+
+/-- A spin label is a natural number encoding **twice** the spin.
+
+`j : SpinLabel` represents spin `j/2`. So:
+- `0` = spin 0 (trivial, dimension 1)
+- `1` = spin 1/2 (fundamental, dimension 2)
+- `2` = spin 1 (adjoint, dimension 3)
+- `2*n` = integer spin n
+- `2*n+1` = half-integer spin n + 1/2
+
+This encoding avoids fractions while faithfully representing
+the half-integer spin labels of SU(2) representation theory. -/
+abbrev SpinLabel := ℕ
+
+/-- The dimension of the spin-j representation: `dim(j) = 2j + 1`.
+
+In the twice-spin encoding where `j` represents spin `j/2`,
+this becomes `dim(j) = j + 1`. -/
+def spinDim (j : SpinLabel) : ℕ := j + 1
+
+/-- The set of admissible-spin labels in the Clebsch-Gordan decomposition
+of `V_{j1} ⊗ V_{j2}`: from `|j1 - j2|` to `j1 + j2` in steps of 2. In
+twice-spin encoding, this is `{|j1-j2|, |j1-j2|+2, |j1-j2|+4, ..., j1+j2}`,
+with cardinality `min(j1, j2) + 1`. -/
+def clebschGordanRange (j1 j2 : SpinLabel) : Finset ℕ :=
+  (Finset.range (min j1 j2 + 1)).image
+    (fun i => (max j1 j2 - min j1 j2) + 2 * i)
+
+/-- Concrete basis index type `Fin (spinDim j)` for the spin-`j` carrier space
+(`j + 1` magnetic basis states in twice-spin encoding). -/
+abbrev SpinBasisIdx (j : SpinLabel) := Fin (spinDim j)
+
+/-- Concrete complex spin-`j` representation vector space `SpinBasisIdx j → ℂ`
+of dimension `spinDim j = j + 1`. -/
+abbrev SpinVec (j : SpinLabel) := SpinBasisIdx j → ℂ
+
+end PhysProof.SU2Irreps
+
 namespace PhysProof.SU2PolynomialRepresentation
 
 abbrev SU2 := SpecialUnitaryGroup 2

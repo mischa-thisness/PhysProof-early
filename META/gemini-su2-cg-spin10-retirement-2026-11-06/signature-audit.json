@@ -1,0 +1,103 @@
+{
+  "task": "gemini-su2-cg-spin10-retirement-2026-11-06",
+  "owner": "Gemini 4 Argon (Antigravity worker)",
+  "base_commit": "ef1273f8925a327a336a40fbf26621847334c5a2",
+  "audited_files": [
+    "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+    "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+    "PhysProof/Physics/GUT/Spin10Model.lean",
+    "PhysProof/Targets/GrandUnification.lean"
+  ],
+  "declarations": [
+    {
+      "name": "PhysProof.SU2Irreps.ClebschGordanEquivariantIso",
+      "before_kind": "opaque",
+      "after_kind": "structure",
+      "type": "SpinLabel → SpinLabel → Type",
+      "axiom_dependencies": [],
+      "status": "strengthened_from_opaque_to_concrete_equivariant_unitary_structure"
+    },
+    {
+      "name": "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
+      "before_kind": "axiom",
+      "after_kind": "theorem",
+      "type": "∀ (j1 j2 : SpinLabel), Nonempty (ClebschGordanEquivariantIso j1 j2)",
+      "axiom_dependencies": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "retired_to_pure_kernel_theorem"
+    },
+    {
+      "name": "PhysProof.SU2Irreps.clebschGordanDecomp_unconditional",
+      "before_kind": "theorem",
+      "after_kind": "theorem",
+      "type": "∀ (j1 j2 : SpinLabel), Nonempty (ClebschGordanEquivariantIso j1 j2)",
+      "axiom_dependencies": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "now_pure_kernel_zero_project_axioms"
+    },
+    {
+      "name": "PhysProof.inclSU5_Spin10",
+      "before_kind": "axiom",
+      "after_kind": "def",
+      "type": "SU5 →* Spin10",
+      "companion_theorems": [
+        "PhysProof.inclSU5_Spin10_injective : Function.Injective inclSU5_Spin10",
+        "PhysProof.continuous_inclSU5_Spin10 : Continuous inclSU5_Spin10"
+      ],
+      "axiom_dependencies": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "retired_to_pure_kernel_def_with_injectivity_and_continuity"
+    },
+    {
+      "name": "PhysProof.inclPS_Spin10",
+      "before_kind": "axiom",
+      "after_kind": "def",
+      "type": "PatiSalamGroup →* Spin10",
+      "companion_theorems": [
+        "PhysProof.inclPS_Spin10_ker : inclPS_Spin10.ker = PatiSalamSpin10Construction.signSubgroup",
+        "PhysProof.inclPS_Spin10_eq_one_iff : ∀ p, inclPS_Spin10 p = 1 ↔ p = 1 ∨ p = PatiSalamHyperchargeCandidate.diagonalSign",
+        "PhysProof.continuous_inclPS_Spin10 : Continuous inclPS_Spin10"
+      ],
+      "axiom_dependencies": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "retired_to_pure_kernel_def_with_exact_Z2_kernel_and_continuity"
+    },
+    {
+      "name": "PhysProof.baez_huerta_commutative_axiom",
+      "before_kind": "axiom",
+      "after_kind": "theorem",
+      "type": "inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp PatiSalamHyperchargeCandidate.betaPlus",
+      "negative_control": "PhysProof.baez_huerta_legacy_inclSM_PS_ne : inclSU5_Spin10.comp inclSM ≠ inclPS_Spin10.comp inclSM_PS",
+      "axiom_dependencies": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "retired_to_pure_kernel_theorem_with_baez_huerta_s3_3_hypercharge_alignment"
+    },
+    {
+      "name": "PhysProof.baez_huerta_commutative",
+      "before_kind": "theorem",
+      "after_kind": "theorem",
+      "type": "inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp PatiSalamHyperchargeCandidate.betaPlus",
+      "axiom_dependencies": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "status": "now_pure_kernel_zero_project_axioms"
+    }
+  ]
+}
