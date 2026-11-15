@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T07:08:19.829453+00:00",
+  "generated": "2026-11-14T04:03:53.342855+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -21,14 +21,6 @@
       "name": "PhysProof.LieGroupRepIsSmooth.placeholder",
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
       "line": 210,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom",
-      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 841,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -380,7 +372,7 @@
     {
       "name": "PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs",
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
-      "line": 505,
+      "line": 504,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -388,7 +380,7 @@
     {
       "name": "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 182,
+      "line": 187,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -396,7 +388,7 @@
     {
       "name": "PhysProof.LieAlgValued2FormIsSmooth.placeholder",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 270,
+      "line": 274,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -413,30 +405,6 @@
       "name": "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder",
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
       "line": 644,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.inclSU5_Spin10",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 282,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.inclPS_Spin10",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 305,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.baez_huerta_commutative_axiom",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 363,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -476,7 +444,7 @@
     {
       "name": "PhysProof.borchers_wightman_hk_net",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1174,
+      "line": 1193,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -484,7 +452,7 @@
     {
       "name": "PhysProof.borchers_wightman_hk_gap_transfer",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1247,
+      "line": 1273,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -581,14 +549,6 @@
       "name": "PhysProof.WickTwoPointCompatible.placeholder",
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
       "line": 200,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
-      "name": "PhysProof.freeScalarField_locality_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2316,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -764,7 +724,7 @@
     {
       "name": "PhysProof.constructive_yang_mills_existence_axiom",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 492,
+      "line": 497,
       "level": 2,
       "level_label": "physics",
       "experiments_depending": []
@@ -4617,6 +4577,90 @@
       "nonkernel_axiom_closure": null
     },
     {
+      "name": "stacksFidelity_core_lines",
+      "display_name": "AxiomMath/Stacks \u2014 lines of Lean in the human-reviewed tier (StacksCore)",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "stacksFidelity_frontier_lines",
+      "display_name": "AxiomMath/Stacks \u2014 lines of Lean in the unreviewed tier (StacksFrontier)",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "stacksFidelity_sample_total",
+      "display_name": "Stacks label review \u2014 sampled tagged declarations, both tiers",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "stacksFidelity_frontier_sample",
+      "display_name": "Stacks label review \u2014 sampled declarations in the unreviewed tier",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "stacksFidelity_core_sample",
+      "display_name": "Stacks label review \u2014 sampled declarations in the human-reviewed tier",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
+      "name": "stacksFidelity_frontier_overstated_agreed",
+      "display_name": "Stacks unreviewed tier \u2014 labels both review passes judged to overstate their scope",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "measured",
+      "witnesses": [
+        "PhysProof.stacksFidelity_label_overstatement_consistent"
+      ],
+      "nonkernel_axiom_closure": []
+    },
+    {
+      "name": "stacksFidelity_frontier_overstated_either",
+      "display_name": "Stacks unreviewed tier \u2014 labels at least one review pass judged to overstate their scope",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "measured",
+      "witnesses": [
+        "PhysProof.stacksFidelity_either_in_band"
+      ],
+      "nonkernel_axiom_closure": []
+    },
+    {
+      "name": "stacksFidelity_core_overstated_either",
+      "display_name": "Stacks human-reviewed tier \u2014 labels at least one review pass judged to overstate their scope",
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "unregistered",
+      "witnesses": [],
+      "nonkernel_axiom_closure": null
+    },
+    {
       "name": "theophyseval_total_problems",
       "display_name": "TheoPhysEval: total graduate-level theoretical physics problems across 11 themes",
       "file": "PhysProof/Validation/TheoPhysEvalGeminiTest.lean",
@@ -5080,7 +5124,6 @@
     "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder": [],
     "PhysProof.compact_simple_classification": [],
     "PhysProof.LieGroupRepIsSmooth.placeholder": [],
-    "PhysProof.SU2Irreps.clebschGordan_equivariant_iso_inhabited_axiom": [],
     "PhysProof.ReflPos.OSHamiltonian_axiom": [],
     "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": [],
     "PhysProof.Metatheory.Lean4LeanAdapter.uniq_through_adapter": [],
@@ -5129,9 +5172,6 @@
     "PhysProof.LieAlgValued2FormIsSmooth.placeholder": [],
     "PhysProof.gribov_no_global_gauge_axiom": [],
     "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder": [],
-    "PhysProof.inclSU5_Spin10": [],
-    "PhysProof.inclPS_Spin10": [],
-    "PhysProof.baez_huerta_commutative_axiom": [],
     "PhysProof.ElitzurTheoremHolds.placeholder": [],
     "PhysProof.FmsMechanismHolds.placeholder": [],
     "PhysProof.wightman_forward_tube_analyticity_axiom": [],
@@ -5150,7 +5190,6 @@
     "PhysProof.Constructive.mathlib_debt_limit_temperedness": [],
     "PhysProof.Constructive.transferMatrix_spectral_square_root_exists": [],
     "PhysProof.WickTwoPointCompatible.placeholder": [],
-    "PhysProof.freeScalarField_locality_axiom": [],
     "PhysProof.Jacobson.VerlindeEntropicGravityHolds.placeholder": [],
     "PhysProof.WheelerDeWitt.WdwVsStoneHolds.placeholder": [],
     "PhysProof.WheelerDeWitt.PageWoottersMechanismHolds.placeholder": [],
@@ -5175,14 +5214,14 @@
     "PhysProof.constructive_yang_mills_existence_axiom": []
   },
   "stats": {
-    "total_axioms": 96,
-    "total_experiments": 365,
+    "total_axioms": 91,
+    "total_experiments": 373,
     "axioms_with_experiment_coverage": 0,
     "coverage_pct": 0.0,
-    "axioms_with_any_usage": 37,
-    "reachable_coverage_pct": 38.5,
+    "axioms_with_any_usage": 32,
+    "reachable_coverage_pct": 35.2,
     "dead_axioms": 59,
-    "reserved_axioms": 37,
+    "reserved_axioms": 32,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -5193,7 +5232,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 96,
+        "count": 91,
         "covered": 0
       },
       "placeholder": {
@@ -5203,9 +5242,9 @@
     },
     "coverage_basis": "measured Lean axiom closures of registered validation witnesses; checked receipt reuse permitted",
     "coverage_scope": "registered witnesses only; proof dependence is not experimental confirmation",
-    "experiments_with_witness": 265,
-    "experiments_without_witness": 100,
-    "registered_witnesses_measured": 397,
+    "experiments_with_witness": 267,
+    "experiments_without_witness": 106,
+    "registered_witnesses_measured": 399,
     "evidence_status": "current"
   },
   "witness_nonkernel_axiom_closures": {
@@ -5557,6 +5596,8 @@
     "PhysProof.sorkinKautenTest_consistent": [],
     "PhysProof.sorkinSinhaTest_consistent": [],
     "PhysProof.spec_failure_consistent": [],
+    "PhysProof.stacksFidelity_either_in_band": [],
+    "PhysProof.stacksFidelity_label_overstatement_consistent": [],
     "PhysProof.storzCHSHTest_consistent": [],
     "PhysProof.storz_falsifies_lhv": [],
     "PhysProof.strangeQuarkMassTest_consistent": [],
@@ -5608,8 +5649,8 @@
     "PhysProof.zooZBosonMassTest_consistent": []
   },
   "measured_build": [
-    1794034060.0643008,
-    1794034247.5585623
+    1794628452.0839286,
+    1794628714.3039799
   ],
-  "inputs_fingerprint": "52ed649b99fc6f4711101c5345a5edd5337ebce8239d7c35ae7369d53ef5bfa1"
+  "inputs_fingerprint": "6c4603504e85f98c183c3d7406e64bd70a0544a5535dbf5cf159ef034ab18840"
 }

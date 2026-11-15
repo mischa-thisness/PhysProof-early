@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T07:06:56.218027+00:00",
+  "generated": "2026-11-14T04:11:04.292942+00:00",
   "axioms": [
     {
       "name": "IsDefEq",
@@ -49,7 +49,7 @@
     {
       "name": "LieAlgValued1FormIsSmooth.placeholder",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 182,
+      "line": 187,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
@@ -58,7 +58,7 @@
     {
       "name": "LieAlgValued2FormIsSmooth.placeholder",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 270,
+      "line": 274,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
@@ -74,45 +74,27 @@
       "degenerate_statement": false
     },
     {
-      "name": "baez_huerta_commutative_axiom",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 363,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
-      "degenerate_statement": false
-    },
-    {
       "name": "borchers_wightman_hk_gap_transfer",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1247,
+      "line": 1273,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
-      "degenerate_statement": false
+      "degenerate_statement": true
     },
     {
       "name": "borchers_wightman_hk_net",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1174,
+      "line": 1193,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
-      "degenerate_statement": false
-    },
-    {
-      "name": "clebschGordan_equivariant_iso_inhabited_axiom",
-      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-      "line": 841,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
-      "degenerate_statement": false
+      "degenerate_statement": true
     },
     {
       "name": "constructive_yang_mills_existence_axiom",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 492,
+      "line": 497,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
@@ -140,15 +122,6 @@
       "name": "cubitt_perez_wolf_encoding_halting",
       "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
       "line": 850,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
-      "degenerate_statement": false
-    },
-    {
-      "name": "freeScalarField_locality_axiom",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 2316,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
@@ -224,24 +197,6 @@
       "level": 3,
       "level_name": "Physics Standard",
       "reason": "Physics standard: Killing-Cartan classification theorem",
-      "degenerate_statement": true
-    },
-    {
-      "name": "inclPS_Spin10",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 305,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "GUT embedding (Baez-Huerta, standard representation theory)",
-      "degenerate_statement": true
-    },
-    {
-      "name": "inclSU5_Spin10",
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 282,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "GUT embedding (Baez-Huerta, standard representation theory)",
       "degenerate_statement": true
     },
     {
@@ -841,7 +796,7 @@
     {
       "name": "strong_qd_implies_approx_sbs",
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
-      "line": 505,
+      "line": 504,
       "level": 4,
       "level_name": "Physics Extended",
       "reason": "Unclassified axiom (default level 4)",
@@ -980,7 +935,6 @@
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "freeScalarField_locality_axiom",
         "cubitt_perez_wolf_encoding",
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
@@ -1004,7 +958,6 @@
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "freeScalarField_locality_axiom",
         "cubitt_perez_wolf_encoding",
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
@@ -1072,9 +1025,6 @@
       "axioms_in_closure": [
         "BekensteinVerificationBoundHolds.placeholder",
         "constructive_yang_mills_existence_axiom",
-        "inclSU5_Spin10",
-        "inclPS_Spin10",
-        "baez_huerta_commutative_axiom",
         "ElitzurTheoremHolds.placeholder",
         "FmsMechanismHolds.placeholder",
         "KillingFormNegativeDefinite.placeholder",
@@ -1252,7 +1202,6 @@
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "freeScalarField_locality_axiom",
         "cubitt_perez_wolf_encoding",
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
@@ -1276,7 +1225,6 @@
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "freeScalarField_locality_axiom",
         "cubitt_perez_wolf_encoding",
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
@@ -1300,7 +1248,6 @@
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "freeScalarField_locality_axiom",
         "cubitt_perez_wolf_encoding",
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
@@ -1324,7 +1271,6 @@
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "freeScalarField_locality_axiom",
         "cubitt_perez_wolf_encoding",
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
@@ -1380,7 +1326,6 @@
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "freeScalarField_locality_axiom",
         "cubitt_perez_wolf_encoding",
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
@@ -1453,7 +1398,6 @@
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "freeScalarField_locality_axiom",
         "cubitt_perez_wolf_encoding",
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
@@ -1462,8 +1406,7 @@
         "OSHamiltonian_axiom",
         "LieGroupRepIsSmooth.placeholder",
         "transferMatrix_spectral_square_root_exists",
-        "constructive_yang_mills_existence_axiom",
-        "clebschGordan_equivariant_iso_inhabited_axiom"
+        "constructive_yang_mills_existence_axiom"
       ]
     },
     {
@@ -1515,6 +1458,17 @@
       ]
     },
     {
+      "node_id": "smooth_horizontal_lift",
+      "trust_level": 6,
+      "trust_name": "Open Sorry",
+      "axioms_in_closure": [
+        "LieAlgValued1FormIsSmooth.placeholder",
+        "[open sorry in connection]",
+        "KillingFormNegativeDefinite.placeholder",
+        "compact_simple_classification"
+      ]
+    },
+    {
       "node_id": "uat_it_from_bit",
       "trust_level": 6,
       "trust_name": "Open Sorry",
@@ -1524,7 +1478,6 @@
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "freeScalarField_locality_axiom",
         "cubitt_perez_wolf_encoding",
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
@@ -1663,9 +1616,6 @@
       "trust_level": 5,
       "trust_name": "Placeholder",
       "axioms_in_closure": [
-        "inclSU5_Spin10",
-        "inclPS_Spin10",
-        "baez_huerta_commutative_axiom",
         "PatiSalamSpinIsomorphismHolds.placeholder",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
@@ -1885,7 +1835,6 @@
         "SpinNetworkHolonomyHolds.placeholder",
         "order_plus_number_eq_geometry",
         "bekenstein_constrains_causet_size",
-        "clebschGordan_equivariant_iso_inhabited_axiom",
         "LieGroupRepIsSmooth.placeholder"
       ]
     },
@@ -1942,7 +1891,6 @@
         "VolumeOperatorSelfAdjointHolds.placeholder",
         "SpinNetworkFromTriangulationHolds.placeholder",
         "SpinNetworkHolonomyHolds.placeholder",
-        "clebschGordan_equivariant_iso_inhabited_axiom",
         "LieGroupRepIsSmooth.placeholder"
       ]
     },
@@ -1954,7 +1902,6 @@
         "VolumeOperatorSelfAdjointHolds.placeholder",
         "SpinNetworkFromTriangulationHolds.placeholder",
         "SpinNetworkHolonomyHolds.placeholder",
-        "clebschGordan_equivariant_iso_inhabited_axiom",
         "LieGroupRepIsSmooth.placeholder"
       ]
     },
@@ -1975,7 +1922,6 @@
         "SpinNetworkHolonomyHolds.placeholder",
         "CheegerMullerSchraderHolds.placeholder",
         "ReggeParallelsWilsonHolds.placeholder",
-        "clebschGordan_equivariant_iso_inhabited_axiom",
         "LieGroupRepIsSmooth.placeholder"
       ]
     },
@@ -2037,7 +1983,6 @@
         "SpinNetworkHolonomyHolds.placeholder",
         "order_plus_number_eq_geometry",
         "bekenstein_constrains_causet_size",
-        "clebschGordan_equivariant_iso_inhabited_axiom",
         "LieGroupRepIsSmooth.placeholder"
       ]
     },
@@ -2070,6 +2015,14 @@
     },
     {
       "node_id": "refl_pos",
+      "trust_level": 3,
+      "trust_name": "Physics Standard",
+      "axioms_in_closure": [
+        "OSHamiltonian_axiom"
+      ]
+    },
+    {
+      "node_id": "schwartz_yukawa_o4_control",
       "trust_level": 3,
       "trust_name": "Physics Standard",
       "axioms_in_closure": [
@@ -2121,22 +2074,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "constructive_yang_mills_existence_axiom"
-      ]
-    },
-    {
-      "node_id": "free_field",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "freeScalarField_locality_axiom"
-      ]
-    },
-    {
-      "node_id": "free_scalar_sign_defect",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "freeScalarField_locality_axiom"
       ]
     },
     {
@@ -2239,7 +2176,6 @@
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
-        "clebschGordan_equivariant_iso_inhabited_axiom",
         "LieGroupRepIsSmooth.placeholder"
       ]
     },
@@ -2403,6 +2339,12 @@
     },
     {
       "node_id": "antiunitary_functional_calculus",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "assert_native_axiom_count",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3488,6 +3430,18 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "free_field",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "free_scalar_sign_defect",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "fundamental_constants_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3602,6 +3556,18 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "grid_agsp",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "grid_agsp_local_hamiltonian",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "gut_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3663,6 +3629,18 @@
     },
     {
       "node_id": "hbt_coherence_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "headline_scope_command",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "headline_scope_ledger",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3939,6 +3917,12 @@
     },
     {
       "node_id": "linter",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "live_axiom_inventory",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4371,6 +4355,12 @@
     },
     {
       "node_id": "phys_constants",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "phys_tag_attribute",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -5030,6 +5020,24 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "stacks_core_cover",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "stacks_core_spectral_sequence",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "stacks_label_fidelity_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "starvation_bound",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -5391,19 +5399,19 @@
     }
   ],
   "stats": {
-    "total_axioms": 96,
+    "total_axioms": 91,
     "by_level": {
-      "2": 23,
-      "3": 7,
+      "2": 20,
+      "3": 5,
       "4": 65,
       "5": 1
     },
     "avg_trust_level": 1.64,
     "avg_node_trust_level": 1.64,
-    "avg_axiom_level": 3.46,
-    "nodes_total": 631,
-    "nodes_at_level_0_1": 515,
-    "nodes_at_level_3_plus": 93,
+    "avg_axiom_level": 3.52,
+    "nodes_total": 643,
+    "nodes_at_level_0_1": 527,
+    "nodes_at_level_3_plus": 95,
     "degenerate_statement_count": 9,
     "degenerate_statement_unmatched": []
   }
