@@ -17,8 +17,8 @@ For gauge rank `N ≥ 2` and every `β > 0` this module proves:
 * `exists_glue_action_pos`: some pair of half configurations glues to a full configuration with
   strictly positive Wilson action. The stronger `exists_glue_action_pos_right` gives, for every
   first half `X`, a second half `Y` with positive glued action. The witness puts the element
-  `diag(-1, -1, 1, …, 1)` of `SU(N)` (trace `N - 4 < N`) on a plaquette through the crossing
-  link `(0, ν)`. `exists_glue_eq` shows that `glue ν X` reaches every configuration that agrees
+  `diag(-1, -1, 1, …, 1)` of `SU(N)`, whose real trace is below `N` (`re_trace_flipTwo_lt`), on
+  a plaquette through the crossing link `(0, ν)`. `exists_glue_eq` shows that `glue ν X` reaches every configuration that agrees
   with `X` on the positive internal links, so that crossing link can be set freely.
 * `re_inner_unitState_transfer_lt_one`: `Re ⟪1, T 1⟫ < 1`. By
   `inner_unitState_transfer_unitState` this matrix element is the double Haar mean of the kernel.
@@ -36,13 +36,17 @@ For gauge rank `N ≥ 2` and every `β > 0` this module proves:
 
 Controls in the same file:
 
-* `transfer_eq_vacuumProj_of_N_eq_one`: at `N = 1` the group `SU(1)` is trivial, the action
-  vanishes, and `transfer ν hβ = vacuumProj ν` at every coupling. So each conclusion above fails at
-  `N = 1`, and the hypothesis `2 ≤ N` does work.
-* `transfer_N_zero_eq_smul` and `fluctuationTransfer_N_zero`: at `N = 0` the trace of the empty
-  matrix is `0`, the action is the plaquette count `|P|`, and
-  `transfer ν hβ = exp (-β |P|) • vacuumProj ν`. So `N = 0` is not an equality control: it already
-  satisfies `Re ⟪1, T 1⟫ < 1`, `T ≠ vacuumProj` and `‖T‖ < 1` at `β > 0`, while `Q T Q = 0` there.
+* `re_inner_unitState_transfer_zero`: at `β = 0` the matrix element `Re ⟪1, T 1⟫` is exactly `1`.
+* `transfer_eq_vacuumProj_of_N_eq_one`: at `N = 1` the group `SU(1)` is trivial
+  (`gaugeGroup_one_eq_one`), the action vanishes (`wilsonGibbsAction_N_one`), and
+  `transfer ν hβ = vacuumProj ν` at every coupling. With the β = 0 facts `vacuumProj_unitState`,
+  `norm_transfer_zero` and `fluctuationTransfer_zero`, each conclusion above fails at `N = 1`, so
+  the hypothesis `2 ≤ N` does work.
+* `transfer_N_zero_eq_smul`: at `N = 0` the trace of the empty matrix is `0`, the action is the
+  plaquette count `|P|`, and `transfer ν hβ = exp (-β |P|) • vacuumProj ν`. So `N = 0` is not an
+  equality control. At `β > 0` it satisfies `Re ⟪1, T 1⟫ < 1`
+  (`re_inner_unitState_transfer_N_zero_lt_one`), `T ≠ vacuumProj` (`transfer_N_zero_ne_vacuumProj`)
+  and `‖T‖ < 1` (`norm_transfer_N_zero_lt_one`), while `Q T Q = 0` (`fluctuationTransfer_N_zero`).
 
 Scope and honest boundary. Three of the conclusions, `Re ⟪1, T 1⟫ < 1`, `T ≠ vacuumProj` and
 `‖T‖ < 1`, only record that the unnormalized weight `exp (-β S)` drops below one on a set of
@@ -101,7 +105,7 @@ theorem flipTwo_mem {N : ℕ} (hN : 2 ≤ N) :
 /-- The element `diag(-1, -1, 1, …, 1)` of `SU(N)`, defined for `N ≥ 2`. -/
 def flipTwo {N : ℕ} (hN : 2 ≤ N) : GaugeGroup N := ⟨_, flipTwo_mem hN⟩
 
-/-- Its real trace is `N - 4`, in particular strictly below `N`. -/
+/-- Its real trace is strictly below `N`. (It equals `N - 4`; only the inequality is proved.) -/
 theorem re_trace_flipTwo_lt {N : ℕ} (hN : 2 ≤ N) :
     (((flipTwo hN : GaugeGroup N) : Matrix (Fin N) (Fin N) ℂ).trace).re < N := by
   change (Matrix.trace (Matrix.diagonal (flipTwoDiag N))).re < N
@@ -587,6 +591,43 @@ theorem fluctuationTransfer_N_zero {β : ℝ} (hβ : 0 ≤ β) :
   rw [transfer_N_zero_eq_smul, mul_smul_comm, smul_mul_assoc, fluctuationProj_mul_vacuumProj,
     zero_mul, smul_zero]
 
+theorem card_torusPlaquettes_four_pos : 0 < (torusPlaquettes 4 4).card := by
+  rw [card_torusPlaquettes_eq]
+  exact Nat.mul_pos (by norm_num) (Nat.choose_pos (by norm_num))
+
+theorem exp_neg_card_lt_one {β : ℝ} (hβ : 0 < β) :
+    Real.exp (-β * (torusPlaquettes 4 4).card) < 1 := by
+  rw [Real.exp_lt_one_iff]
+  have hc : (0 : ℝ) < (torusPlaquettes 4 4).card := by
+    exact_mod_cast card_torusPlaquettes_four_pos
+  have := mul_pos hβ hc
+  linarith
+
+/-- **Control at `N = 0`:** the constant kernel already gives `Re ⟪1, T 1⟫ < 1` at `β > 0`, so
+this inequality alone does not separate an interacting kernel from a constant one. -/
+theorem re_inner_unitState_transfer_N_zero_lt_one {β : ℝ} (hβ : 0 < β) :
+    (⟪unitState (N := 0) ν, transfer ν hβ.le (unitState ν)⟫_ℂ).re < 1 := by
+  have hlt := exp_neg_card_lt_one hβ
+  set c : ℝ := Real.exp (-β * (torusPlaquettes 4 4).card) with hc
+  rw [transfer_N_zero_eq_smul, ← hc, smul_apply, vacuumProj_unitState, inner_smul_right,
+    inner_self_eq_norm_sq_to_K, norm_unitState]
+  simpa using hlt
+
+/-- **Control at `N = 0`:** the constant kernel is not the projection at `β > 0` either. -/
+theorem transfer_N_zero_ne_vacuumProj {β : ℝ} (hβ : 0 < β) :
+    transfer (N := 0) ν hβ.le ≠ vacuumProj ν := by
+  intro h
+  have hlt := re_inner_unitState_transfer_N_zero_lt_one ν hβ
+  rw [h, vacuumProj_unitState, inner_self_eq_norm_sq_to_K, norm_unitState] at hlt
+  norm_num at hlt
+
+/-- **Control at `N = 0`:** the constant kernel already has operator norm below one at `β > 0`. -/
+theorem norm_transfer_N_zero_lt_one {β : ℝ} (hβ : 0 < β) :
+    ‖transfer (N := 0) ν hβ.le‖ < 1 := by
+  rw [transfer_N_zero_eq_smul, norm_smul, vacuumProj, norm_transfer_zero, mul_one,
+    Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+  exact exp_neg_card_lt_one hβ
+
 /-! ## Instances, negative controls and guards -/
 
 #check @exists_glue_action_pos
@@ -663,6 +704,9 @@ assert_pure_kernel gaugeGroup_one_eq_one
 assert_pure_kernel transfer_eq_vacuumProj_of_N_eq_one
 assert_pure_kernel transfer_N_zero_eq_smul
 assert_pure_kernel fluctuationTransfer_N_zero
+assert_pure_kernel re_inner_unitState_transfer_N_zero_lt_one
+assert_pure_kernel transfer_N_zero_ne_vacuumProj
+assert_pure_kernel norm_transfer_N_zero_lt_one
 
 #print axioms exists_glue_action_pos
 #print axioms re_inner_unitState_transfer_lt_one
@@ -672,5 +716,8 @@ assert_pure_kernel fluctuationTransfer_N_zero
 #print axioms transfer_eq_vacuumProj_of_N_eq_one
 #print axioms transfer_N_zero_eq_smul
 #print axioms fluctuationTransfer_N_zero
+#print axioms re_inner_unitState_transfer_N_zero_lt_one
+#print axioms transfer_N_zero_ne_vacuumProj
+#print axioms norm_transfer_N_zero_lt_one
 
 end PhysProof.WilsonTransferL2Strict
