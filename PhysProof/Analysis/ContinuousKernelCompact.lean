@@ -1,4 +1,3 @@
-import PhysProof.Physics.QFT.Constructive.WilsonTransferL2
 import PhysProof.Analysis.PerronFrobenius
 import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 import Mathlib.Topology.UrysohnsLemma
@@ -23,8 +22,8 @@ proves it is compact.
 
 * `kernelOperator_coeFn`: the operator acts by that integral, almost everywhere. The output
   even has a continuous representative: `kernelOperator μ K` factors through `C(X, 𝕜)`.
-* `norm_kernelOperator_le`: `‖kernelOperator μ K‖ ≤ μ(X) · ‖K‖∞`. The constant is attained
-  (`WilsonTransferL2.norm_transfer_zero_eq_bound`).
+* `norm_kernelOperator_le`: `‖kernelOperator μ K‖ ≤ μ(X) · ‖K‖∞`. The constant is attained by
+  the constant kernel `1` (`norm_kernelOperator_one`, `norm_kernelOperator_one_eq_bound`).
 * `kernelOperatorCLM`: `K ↦ kernelOperator μ K` is itself a bounded linear map.
 * `kernelOperator_prodKernel`: a product kernel `a(x) b(y)` gives the rank-one operator
   `f ↦ ⟪b̄, f⟫ a`; the conjugate is necessary over `ℂ` (`not_kernelOperator_prodKernel_noConj`).
@@ -47,42 +46,34 @@ The argument uses no orthonormal basis and no Hilbert–Schmidt summability, so 
 `L²`, the setting of `PhysProof.Analysis.PerronFrobenius`, as well as complex `L²`.
 `PhysProof.Analysis.hilbertSchmidt_isCompact` is stated for complex Hilbert spaces only.
 
-## Wilson corollaries
+## Layering
 
-For the unnormalized glued Wilson kernel `exp (-β S(glue X Y))` of
-`PhysProof.WilsonTransferL2` (side-four four-dimensional torus, normalized product Haar on one
-half, `N` colors):
-
-* `WilsonTransferL2.transfer_eq_kernelOperator`, `WilsonTransferL2.transfer_isCompactOperator`:
-  the existing complex L² operator, at every `β ≥ 0`, is this module's integral operator, hence
-  compact.
-* `WilsonTransferL2.realKernelOperator`: the real-L² integral operator of the same kernel. It is
-  compact at every real `β`, symmetric, and a contraction for `β ≥ 0`.
-* `WilsonTransferL2.norm_transfer_zero_eq_bound`: at `β = 0` the norm bound is an equality.
+This is a layer-one (`Analysis`) module and imports nothing from `Physics`. Applications to the
+glued Wilson kernel of `PhysProof.WilsonTransferL2` belong in a `Physics`-layer module that
+imports this one; they are not stated here. The concrete instances below are the unit interval
+with Lebesgue measure, two points with counting measure, and a one-point probability space.
 
 ## Scope: what is not proved here
 
 * Only compactness (and the norm bound, finite rank of product sums, symmetry). No spectral
   theorem is invoked and no statement about eigenvalues, their discreteness, simplicity, or a gap
   is proved in this module. Compactness and symmetry are two of the hypotheses of
-  `PhysProof.Analysis.perronFrobenius_simpleLargestEigenvalue`; the remaining ones for the real
-  Wilson operator (positivity of the quadratic form, `T ≠ 0`) are not proved here, and
+  `PhysProof.Analysis.perronFrobenius_simpleLargestEigenvalue`; positivity of the quadratic form
+  and `T ≠ 0` are the other two and depend on the kernel. The interface examples at the end show
+  the hand-off, and that all four hypotheses can hold together (constant kernel on `[0, 1]`).
   `perronFrobenius_gap` still takes simplicity of the top eigenvalue as a hypothesis.
-* The Wilson operator is the raw link-reflection Gram kernel on one finite volume. It is not
-  identified with a physical transfer matrix, so a gap for it would not by itself be a lattice
-  Yang–Mills mass gap, and nothing here is uniform in the volume or the coupling.
 * Hausdorffness of `X` is used only to separate points (Urysohn). The conclusion is expected to
   hold for every compact `X`, but that route is not formalized. `BorelSpace X` and finiteness of
   `μ` are used to place continuous functions in `L²`.
-* `realKernelOperator` is built here from the general construction. Any other construction of a
-  real Wilson operator with the same integral action equals it by
-  `ContinuousKernelCompact.eq_kernelOperator_of_coeFn`, and so is compact by
-  `ContinuousKernelCompact.isCompactOperator_of_coeFn`.
+* Any other construction of an operator with the same integral action equals `kernelOperator`
+  by `eq_kernelOperator_of_coeFn`, and so is compact by `isCompactOperator_of_coeFn`.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I*, Thm VI.23 (continuous
-  kernels on compact spaces give Hilbert–Schmidt, hence compact, operators).
+* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I*, Thms VI.22–VI.23 (a
+  continuous kernel on a compact finite-measure space is square-integrable, so it gives a
+  Hilbert–Schmidt operator, and Hilbert–Schmidt operators are compact). This module proves the
+  compactness by a different route (Stone–Weierstrass), not through Hilbert–Schmidt theory.
 * M. H. Stone, *The generalized Weierstrass approximation theorem*, Math. Mag. 21 (1948).
 -/
 
@@ -571,94 +562,70 @@ theorem not_kernelOperator_prodKernel_noConj :
   have hstar : star bI = ContinuousMap.const Unit (starRingEnd ℂ Complex.I) := rfl
   simp only [ContinuousLinearMap.smulRight_apply, innerSL_apply_apply, inner_smul_right] at h1
   rw [hstar, inner_incl_const, inner_incl_const, inner_incl_const] at h1
-  simp [μ₀] at h1
+  simp only [probReal_univ, Complex.conj_I, map_neg, neg_neg, mul_one, one_mul, map_one,
+    mul_neg, μ₀] at h1
   exact absurd (congrArg Complex.im h1) (by norm_num)
 
-end PhysProof.ContinuousKernelCompact
+/-! ### The norm bound is attained -/
 
-/-! ## Wilson corollaries -/
+omit [MeasurableSpace X] [BorelSpace X] in
+theorem norm_oneKernel_le : ‖(1 : C(X × X, 𝕜))‖ ≤ 1 :=
+  (ContinuousMap.norm_le _ zero_le_one).2 fun p => by simp
 
-namespace PhysProof.WilsonTransferL2
-
-open MeasureTheory WilsonLinkHaar
-
-variable {N : ℕ} (ν : Fin 4)
-
-/-- The raw Wilson kernel `exp (-β S(glue X Y))` as a continuous real function on pairs of half
-configurations. -/
-def kernelCM (β : ℝ) : C(HalfConfig N ν × HalfConfig N ν, ℝ) :=
-  ⟨fun p => kernel ν β p.1 p.2, continuous_kernel ν β⟩
-
-/-- The same kernel with complex values. -/
-def kernelCMComplex (β : ℝ) : C(HalfConfig N ν × HalfConfig N ν, ℂ) :=
-  ⟨fun p => (kernel ν β p.1 p.2 : ℂ), Complex.continuous_ofReal.comp (continuous_kernel ν β)⟩
-
-theorem norm_kernelCM_le_one {β : ℝ} (hβ : 0 ≤ β) : ‖kernelCM (N := N) ν β‖ ≤ 1 :=
-  (ContinuousMap.norm_le _ zero_le_one).2 fun p => by
-    change ‖kernel ν β p.1 p.2‖ ≤ 1
-    rw [Real.norm_eq_abs, abs_of_pos (kernel_pos ν β p.1 p.2)]
-    exact kernel_le_one ν hβ p.1 p.2
-
-theorem norm_kernelCMComplex_le_one {β : ℝ} (hβ : 0 ≤ β) :
-    ‖kernelCMComplex (N := N) ν β‖ ≤ 1 :=
-  (ContinuousMap.norm_le _ zero_le_one).2 fun p => norm_kernel_le_one ν hβ p.1 p.2
-
-/-- The existing complex L² Wilson operator is the integral operator of its continuous kernel. -/
-theorem transfer_eq_kernelOperator {β : ℝ} (hβ : 0 ≤ β) :
-    transfer ν hβ =
-      ContinuousKernelCompact.kernelOperator (halfMeasure N ν) (kernelCMComplex ν β) :=
-  ContinuousKernelCompact.eq_kernelOperator_of_coeFn _ _ _ fun f =>
-    (transfer_coeFn ν hβ f).trans
-      (Filter.Eventually.of_forall fun X => applyFn_eq_integral ν hβ f X)
-
-/-- **The complex L² Wilson glued-kernel operator is compact**, at every `β ≥ 0`. -/
-theorem transfer_isCompactOperator {β : ℝ} (hβ : 0 ≤ β) :
-    IsCompactOperator (transfer (N := N) ν hβ) := by
-  rw [transfer_eq_kernelOperator]
-  exact ContinuousKernelCompact.kernelOperator_isCompactOperator _ _
-
-/-- The norm bound `‖T_K‖ ≤ μ(X) · ‖K‖∞` is attained: at zero coupling both sides are `1`. -/
-theorem norm_transfer_zero_eq_bound :
-    ‖transfer (N := N) ν (le_refl (0 : ℝ))‖ =
-      (halfMeasure N ν).real Set.univ * ‖kernelCMComplex (N := N) ν 0‖ := by
-  have hK : ‖kernelCMComplex (N := N) ν 0‖ = 1 := by
-    refine le_antisymm (norm_kernelCMComplex_le_one ν le_rfl) ?_
-    have := (kernelCMComplex (N := N) ν 0).norm_coe_le_norm (1, 1)
-    simpa [kernelCMComplex, kernel] using this
-  rw [norm_transfer_zero, hK]
+/-- The squared L² norm of the constant function `1` is `μ(X)`. -/
+theorem norm_incl_one_sq : ‖incl 𝕜 μ (1 : C(X, 𝕜))‖ ^ 2 = μ.real Set.univ := by
+  rw [@norm_sq_eq_re_inner 𝕜]
+  have h : ⟪incl 𝕜 μ (1 : C(X, 𝕜)), incl 𝕜 μ 1⟫_𝕜 =
+      μ.real Set.univ * (starRingEnd 𝕜 1 * 1) :=
+    inner_incl_const μ (1 : 𝕜) 1
+  rw [h]
   simp
 
-/-- The real-L² integral operator of the raw Wilson kernel. -/
-def realKernelOperator (β : ℝ) :
-    Lp ℝ 2 (halfMeasure N ν) →L[ℝ] Lp ℝ 2 (halfMeasure N ν) :=
-  ContinuousKernelCompact.kernelOperator (halfMeasure N ν) (kernelCM ν β)
+/-- The constant kernel `1` maps the constant function `1` to `μ(X) • 1`. -/
+theorem kernelOperator_one_incl_one :
+    kernelOperator μ (1 : C(X × X, 𝕜)) (incl 𝕜 μ 1) =
+      ((μ.real Set.univ : ℝ) : 𝕜) • incl 𝕜 μ 1 := by
+  have h1 : (1 : C(X × X, 𝕜)) = prodKernel 1 1 := by
+    ext p
+    simp
+  rw [h1, kernelOperator_prodKernel, ContinuousLinearMap.smulRight_apply, innerSL_apply_apply,
+    star_one]
+  congr 1
+  have h : ⟪incl 𝕜 μ (1 : C(X, 𝕜)), incl 𝕜 μ 1⟫_𝕜 =
+      μ.real Set.univ * (starRingEnd 𝕜 1 * 1) :=
+    inner_incl_const μ (1 : 𝕜) 1
+  rw [h]
+  simp
 
-/-- The real operator acts by the Wilson integral, almost everywhere. -/
-theorem realKernelOperator_coeFn (β : ℝ) (f : Lp ℝ 2 (halfMeasure N ν)) :
-    realKernelOperator ν β f =ᵐ[halfMeasure N ν]
-      fun X => ∫ Y, kernel ν β X Y * f Y ∂halfMeasure N ν :=
-  ContinuousKernelCompact.kernelOperator_coeFn _ _ f
+/-- **The constant kernel attains the norm bound**: `‖T_1‖ = μ(X)`, for every finite measure
+(including the zero measure, where both sides vanish). -/
+theorem norm_kernelOperator_one :
+    ‖kernelOperator μ (1 : C(X × X, 𝕜))‖ = μ.real Set.univ := by
+  apply le_antisymm
+  · calc ‖kernelOperator μ (1 : C(X × X, 𝕜))‖ ≤ μ.real Set.univ * ‖(1 : C(X × X, 𝕜))‖ :=
+          norm_kernelOperator_le μ 1
+      _ ≤ μ.real Set.univ * 1 := mul_le_mul_of_nonneg_left norm_oneKernel_le measureReal_nonneg
+      _ = μ.real Set.univ := mul_one _
+  · have hT := (kernelOperator μ (1 : C(X × X, 𝕜))).le_opNorm (incl 𝕜 μ 1)
+    rw [kernelOperator_one_incl_one, norm_smul, RCLike.norm_ofReal,
+      abs_of_nonneg measureReal_nonneg] at hT
+    rcases (norm_nonneg (incl 𝕜 μ (1 : C(X, 𝕜)))).eq_or_lt with h | h
+    · have h2 := norm_incl_one_sq (𝕜 := 𝕜) μ
+      rw [← h] at h2
+      have h0 : μ.real Set.univ = 0 := by linarith
+      rw [h0]
+      exact norm_nonneg _
+    · exact le_of_mul_le_mul_right hT h
 
-/-- **The real L² Wilson kernel operator is compact**, at every real coupling. -/
-theorem realKernelOperator_isCompactOperator (β : ℝ) :
-    IsCompactOperator (realKernelOperator (N := N) ν β) :=
-  ContinuousKernelCompact.kernelOperator_isCompactOperator _ _
+/-- **The bound `norm_kernelOperator_le` is attained**: `‖T_1‖ = μ(X) · ‖1‖∞`, so its constant
+cannot be lowered. On a nonempty `X`, `‖1‖∞ = 1`; on an empty `X` both sides are `0`. -/
+theorem norm_kernelOperator_one_eq_bound :
+    ‖kernelOperator μ (1 : C(X × X, 𝕜))‖ = μ.real Set.univ * ‖(1 : C(X × X, 𝕜))‖ := by
+  rcases isEmpty_or_nonempty X with hX | hX
+  · rw [norm_kernelOperator_one, Set.eq_empty_of_isEmpty Set.univ, measureReal_empty, zero_mul]
+  · rw [norm_one, mul_one, norm_kernelOperator_one]
 
-/-- The real operator is symmetric, from the reflection symmetry `kernel_symm` and Fubini. -/
-theorem realKernelOperator_isSymmetric (β : ℝ) :
-    (realKernelOperator (N := N) ν β).toLinearMap.IsSymmetric :=
-  ContinuousKernelCompact.kernelOperator_isSymmetric _ _ fun X Y => by
-    change kernel ν β Y X = starRingEnd ℝ (kernel ν β X Y)
-    rw [kernel_symm ν β Y X]
-    rfl
-
-/-- The real operator is a contraction at nonnegative coupling. -/
-theorem norm_realKernelOperator_le_one {β : ℝ} (hβ : 0 ≤ β) :
-    ‖realKernelOperator (N := N) ν β‖ ≤ 1 := by
-  refine (ContinuousKernelCompact.norm_kernelOperator_le _ _).trans ?_
-  simpa using norm_kernelCM_le_one (N := N) ν hβ
-
-end PhysProof.WilsonTransferL2
+end PhysProof.ContinuousKernelCompact
 
 /-! ## Checks, concrete instances and controls -/
 
@@ -669,14 +636,13 @@ open MeasureTheory
 #check @kernelOperator
 #check @kernelOperator_coeFn
 #check @norm_kernelOperator_le
+#check @norm_kernelOperator_one_eq_bound
 #check @kernelOperator_prodKernel
 #check @finiteDimensional_range_of_mem_prodKernelSpan
 #check @prodKernelAlgebra_dense
 #check @kernelOperator_isCompactOperator
 #check @isCompactOperator_of_coeFn
 #check @kernelOperator_isSymmetric
-#check @WilsonTransferL2.transfer_isCompactOperator
-#check @WilsonTransferL2.realKernelOperator_isCompactOperator
 
 -- Infinite-dimensional instance: complex L² of the unit interval with Lebesgue measure.
 example (K : C(unitInterval × unitInterval, ℂ)) :
@@ -688,37 +654,55 @@ example (K : C(Fin 2 × Fin 2, ℝ)) :
     IsCompactOperator (kernelOperator (Measure.count : Measure (Fin 2)) K) :=
   kernelOperator_isCompactOperator _ K
 
--- Wilson SU(2), complex and real, at coupling β = 1.
-example : IsCompactOperator
-    (WilsonTransferL2.transfer (N := 2) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num)) :=
-  WilsonTransferL2.transfer_isCompactOperator (0 : Fin 4) (by norm_num)
-
-example : IsCompactOperator (WilsonTransferL2.realKernelOperator (N := 2) (0 : Fin 4) 1) :=
-  WilsonTransferL2.realKernelOperator_isCompactOperator (0 : Fin 4) 1
-
--- Negative control: halving the norm bound is false (it is attained at β = 0, SU(2)).
-example : ¬ ‖WilsonTransferL2.transfer (N := 2) (0 : Fin 4) (le_refl (0 : ℝ))‖ ≤
-    (1 / 2) * ((WilsonLinkHaar.halfMeasure 2 (0 : Fin 4)).real Set.univ *
-      ‖WilsonTransferL2.kernelCMComplex (N := 2) (0 : Fin 4) 0‖) := by
-  rw [← WilsonTransferL2.norm_transfer_zero_eq_bound, WilsonTransferL2.norm_transfer_zero]
+-- Negative control: halving the norm bound is false. On a one-point probability space the
+-- constant kernel has `‖T‖ = μ(X) · ‖K‖∞ = 1`.
+example : ¬ ‖kernelOperator (Measure.dirac ()) (1 : C(Unit × Unit, ℂ))‖ ≤
+    (1 / 2) * ((Measure.dirac ()).real Set.univ * ‖(1 : C(Unit × Unit, ℂ))‖) := by
+  rw [← norm_kernelOperator_one_eq_bound, norm_kernelOperator_one]
   norm_num
 
--- Interface check: compactness and symmetry discharge two of the hypotheses of the in-tree
--- Perron–Frobenius existence theorem for the real Wilson operator. Positivity and `T ≠ 0`
--- remain hypotheses here; they are not proved in this module.
-example (β : ℝ)
-    (hpos : ∀ f, 0 ≤ @inner ℝ _ _ (WilsonTransferL2.realKernelOperator (N := 2) (0 : Fin 4) β f) f)
-    (hne : WilsonTransferL2.realKernelOperator (N := 2) (0 : Fin 4) β ≠ 0) :
-    ∃ v, ‖v‖ = 1 ∧ WilsonTransferL2.realKernelOperator (N := 2) (0 : Fin 4) β v =
-      ‖WilsonTransferL2.realKernelOperator (N := 2) (0 : Fin 4) β‖ • v :=
+-- Interface: for a real symmetric continuous kernel, compactness and symmetry discharge two of
+-- the four hypotheses of the in-tree Perron–Frobenius existence theorem. `T ≠ 0` and
+-- positivity of the quadratic form stay as hypotheses: they depend on the kernel.
+example {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] [T2Space Y]
+    [SecondCountableTopology Y] [MeasurableSpace Y] [BorelSpace Y]
+    (ν : Measure Y) [IsFiniteMeasure ν] (K : C(Y × Y, ℝ)) (hK : ∀ x y, K (y, x) = K (x, y))
+    (hne : kernelOperator ν K ≠ 0)
+    (hpos : ∀ f, 0 ≤ @inner ℝ _ _ (kernelOperator ν K f) f) :
+    ∃ v, ‖v‖ = 1 ∧ kernelOperator ν K v = ‖kernelOperator ν K‖ • v :=
   PhysProof.Analysis.perronFrobenius_simpleLargestEigenvalue _
-    (WilsonTransferL2.realKernelOperator_isCompactOperator (0 : Fin 4) β)
-    (WilsonTransferL2.realKernelOperator_isSymmetric (0 : Fin 4) β) hne hpos
+    (kernelOperator_isCompactOperator ν K)
+    (kernelOperator_isSymmetric ν K fun x y => by simpa using hK x y) hne hpos
+
+-- The four Perron–Frobenius hypotheses can all hold at once, so the interface above is not
+-- vacuous: the constant kernel on `[0, 1]` (real, Lebesgue) is compact, symmetric, positive and
+-- nonzero, and the theorem applies with nothing left open. It is a rank-one toy, not a
+-- physical operator.
+example : ∃ v, ‖v‖ = 1 ∧
+    kernelOperator (volume : Measure unitInterval) (1 : C(unitInterval × unitInterval, ℝ)) v =
+      ‖kernelOperator (volume : Measure unitInterval)
+        (1 : C(unitInterval × unitInterval, ℝ))‖ • v := by
+  refine PhysProof.Analysis.perronFrobenius_simpleLargestEigenvalue _
+    (kernelOperator_isCompactOperator _ _)
+    (kernelOperator_isSymmetric _ _ fun x y => by simp) ?_ ?_
+  · intro h
+    have h1 := norm_kernelOperator_one (𝕜 := ℝ) (volume : Measure unitInterval)
+    rw [h, norm_zero] at h1
+    simp at h1
+  · intro f
+    have h1 : (1 : C(unitInterval × unitInterval, ℝ)) = prodKernel 1 1 := by
+      ext p
+      simp
+    rw [h1, kernelOperator_prodKernel, ContinuousLinearMap.smulRight_apply, innerSL_apply_apply,
+      real_inner_smul_left, star_one]
+    exact mul_self_nonneg _
 
 assert_pure_kernel applyFn_eq_integral
 assert_pure_kernel kernelOperator
 assert_pure_kernel kernelOperator_coeFn
 assert_pure_kernel norm_kernelOperator_le
+assert_pure_kernel norm_kernelOperator_one
+assert_pure_kernel norm_kernelOperator_one_eq_bound
 assert_pure_kernel eq_kernelOperator_of_coeFn
 assert_pure_kernel kernelOperatorCLM
 assert_pure_kernel kernelOperator_prodKernel
@@ -731,24 +715,13 @@ assert_pure_kernel isCompactOperator_of_coeFn
 assert_pure_kernel inner_kernelOperator_eq_integral
 assert_pure_kernel kernelOperator_isSymmetric
 assert_pure_kernel not_kernelOperator_prodKernel_noConj
-assert_pure_kernel WilsonTransferL2.transfer_eq_kernelOperator
-assert_pure_kernel WilsonTransferL2.transfer_isCompactOperator
-assert_pure_kernel WilsonTransferL2.norm_transfer_zero_eq_bound
-assert_pure_kernel WilsonTransferL2.realKernelOperator_coeFn
-assert_pure_kernel WilsonTransferL2.realKernelOperator_isCompactOperator
-assert_pure_kernel WilsonTransferL2.realKernelOperator_isSymmetric
-assert_pure_kernel WilsonTransferL2.norm_realKernelOperator_le_one
 
 #print axioms kernelOperator_isCompactOperator
 #print axioms isCompactOperator_of_coeFn
 #print axioms norm_kernelOperator_le
+#print axioms norm_kernelOperator_one_eq_bound
 #print axioms finiteDimensional_range_of_mem_prodKernelSpan
 #print axioms kernelOperator_isSymmetric
 #print axioms not_kernelOperator_prodKernel_noConj
-#print axioms WilsonTransferL2.transfer_isCompactOperator
-#print axioms WilsonTransferL2.realKernelOperator_isCompactOperator
-#print axioms WilsonTransferL2.realKernelOperator_isSymmetric
-#print axioms WilsonTransferL2.norm_transfer_zero_eq_bound
-#print axioms WilsonTransferL2.norm_realKernelOperator_le_one
 
 end PhysProof.ContinuousKernelCompact
