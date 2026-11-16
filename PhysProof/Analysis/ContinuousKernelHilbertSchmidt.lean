@@ -87,8 +87,8 @@ With complex scalars and `X : Type`, for the in-tree predicates of
 
 * M. Reed and B. Simon, *Methods of Modern Mathematical Physics I*, Thms VI.22–VI.23
   (Hilbert–Schmidt operators; integral operators with square-integrable kernels).
-* B. Simon, *Trace Ideals and Their Applications*, Ch. 2 (trace class as products of
-  Hilbert–Schmidt operators).
+* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I*, §VI.6 (trace class and
+  Hilbert–Schmidt operators; a product of two Hilbert–Schmidt operators is trace class).
 * U. Dini's theorem on monotone convergence of continuous functions on a compact space, as
   formalized in Mathlib (`Monotone.tendstoUniformly_of_forall_tendsto`).
 -/
@@ -339,8 +339,8 @@ example {T : ℝ} [Fact (0 < T)] (K : C(AddCircle T × AddCircle T, ℂ)) :
   summable_norm_sq_kernelOperator _ K fourierBasis.orthonormal
 
 /-- **Positive control for the identity.** On the circle with normalized Haar measure, the
-constant kernel `1` (the projection onto constants) has Hilbert–Schmidt sum exactly `1`, in
-every Hilbert basis. -/
+constant kernel `1` (a rank-one operator by `ContinuousKernelCompact.kernelOperator_prodKernel`)
+has Hilbert–Schmidt sum exactly `1`, in every Hilbert basis. -/
 theorem tsum_norm_sq_kernelOperator_one_circle {T : ℝ} [Fact (0 < T)] {ι : Type*}
     (b : HilbertBasis ι ℂ (Lp ℂ 2 (haarAddCircle (T := T)))) :
     ∑' i, ‖kernelOperator haarAddCircle (1 : C(AddCircle T × AddCircle T, ℂ)) (b i)‖ ^ 2 = 1 := by
