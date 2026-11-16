@@ -611,6 +611,7 @@ assert_no_sorry hermiteSchwartz
 assert_no_sorry hermiteFunction_eq_poly_mul_gaussian
 assert_no_sorry hermiteLp_orthonormal
 
+assert_pure_kernel gaussianFun
 assert_pure_kernel gaussianFun_pos
 assert_pure_kernel tendsto_pow_mul_gaussianFun_cocompact
 assert_pure_kernel tendsto_poly_mul_gaussianFun_cocompact
