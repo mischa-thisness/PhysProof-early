@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Author replacement glossary entries for anomaly, anomaly-cancellation, su2-irrep and
-lie-group-algebra, with version-2 review receipts.
+lie-group-algebra (sentences that called proved results axioms), plus the work item's optional
+symmetric-exterior-power renewal (one added SU(4) exterior-square paragraph), with version-2
+review receipts.
 
 Run from the worktree root:
   python3 META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/author-revisions.py
@@ -10,7 +12,8 @@ sentences listed in CHANGES are replaced; every old sentence must occur exactly 
 html, or the run aborts. Every local source is read from Git at BASE (not the working tree), its
 SHA-256 recorded, and every cited declaration located by line in that exact content; a missing
 declaration aborts the run. External citations are carried forward from the 2026-10-11 receipts
-(not re-fetched), because they support only the unchanged general definitions.
+(not re-fetched), because they support only the unchanged general definitions. The sourcehut
+permalink in symmetric-exterior-power is the only link whose target changed (revision only).
 
 Outputs (beside this script):
   reviews/<id>.json   authored review receipt (immutable once hashed)
@@ -35,7 +38,7 @@ WORKTREE = HERE.parents[2]
 OUT_REL = "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan"
 BASE = "d1e7780fc2626629b561abfc788240c4de5af4c3"
 DATE = "2026-11-16"
-IDS = ["anomaly", "anomaly-cancellation", "su2-irrep", "lie-group-algebra"]
+IDS = ["anomaly", "anomaly-cancellation", "su2-irrep", "lie-group-algebra", "symmetric-exterior-power"]
 
 SCOPE = ("Direct inspection, at the recorded revision, of the local definitions, theorem statements, "
          "docstrings and assert_pure_kernel guards cited in the per-entry evidence, plus single-file Lean "
@@ -48,6 +51,20 @@ EDITORIAL = ("Revision of an existing entry: the scope sentences that called pro
              "replaced and checked against the cited local sources for overclaim (trace identity versus quantum "
              "anomaly, constructed representations versus classification, retained 'placeholder' and '_axiom' "
              "names); the definition paragraph, analogy and matching phrases are unchanged.")
+
+# symmetric-exterior-power is the work item's optional target: a renewal of a review that the
+# FockSpace.lean changes had made stale, plus one scope paragraph on the SU(4) exterior square.
+SCOPE_SEP = ("Direct inspection, at the recorded revision, of the FockSpace sector and Gram-form declarations "
+             "and of the SU(4) exterior-square action and kernel theorems cited in the evidence, with their "
+             "module headers and assert_pure_kernel guards, plus single-file Lean elaboration of "
+             "SpecialUnitaryExteriorSquareKernel.lean against the main build at that revision (its #print axioms "
+             "output is recorded in the package receipt). FockSpace.lean was read, not re-elaborated. No physical "
+             "validation or axiom census beyond the printed declarations is claimed.")
+EDITORIAL_SEP = ("Renewal of an existing entry whose review had gone stale: the definition and example were re-read "
+                 "against the changed FockSpace.lean and kept; one scope paragraph on the exterior square as an "
+                 "SU(4) representation was added and checked for overclaim (no statistics reading, no Spin(6) "
+                 "claim); the source permalink now names the reviewed revision; matching phrases are unchanged.")
+PER_ENTRY = {"symmetric-exterior-power": (SCOPE_SEP, EDITORIAL_SEP)}
 
 # --------------------------------------------------------------------------- sources
 
@@ -121,6 +138,10 @@ SU2TENSOR = LIE + "SU2PolynomialTensorIntertwiners.lean"
 SU2CG = LIE + "SU2PolynomialClebschGordan.lean"
 SU2UCG = LIE + "SU2PolynomialUnitaryClebschGordan.lean"
 MATRIXLIE = LIE + "MatrixLieGroup.lean"
+FOCK = "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+EXT_ACTION = LIE + "SpecialUnitaryExteriorSquareAction.lean"
+EXT_KERNEL = LIE + "SpecialUnitaryExteriorSquareKernel.lean"
+SRHT = "https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/{}/item/" + FOCK
 BILAL = "https://arxiv.org/html/0802.0634"
 UCD = "https://www.math.ucdavis.edu/~bxn/introduction_to_qss-lecture4-su2.pdf"
 ML_LIEGROUP = ("https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/"
@@ -266,6 +287,17 @@ CHANGES = {
     ],
 }
 
+CHANGES["symmetric-exterior-power"] = [
+    (f'<p><a href="{SRHT.format("1b243a5077a9464ed7bb6b209b4407e67916832b")}" rel="noopener" target="_blank">'
+     f'Source: {FOCK}</a></p>',
+     '<p class="entry-scope">Exterior powers also serve as plain representation spaces, with no particle-statistics '
+     r'reading. A $4\times4$ matrix acts on $\Lambda^2\mathbb C^4$ by its matrix of $2\times2$ minors; for $SU(4)$ '
+     r'this action preserves a real six-dimensional subspace, giving a homomorphism $SU(4)\to SO(6)$ whose kernel '
+     r'is exactly $\{I,-I\}$ (<code>exteriorSquareAction_eq_one_iff</code>).</p>' + "\n"
+     f'<p><a href="{SRHT.format(BASE)}" rel="noopener" target="_blank">Source: {FOCK}</a>; '
+     '<code>SpecialUnitaryExteriorSquareAction.lean</code>, <code>SpecialUnitaryExteriorSquareKernel.lean</code>.</p>'),
+]
+
 FINDINGS = {
     "anomaly": [
         "Stale claim corrected: the entry said the Spin(10) anomaly-freedom headline is an opaque proposition "
@@ -329,6 +361,27 @@ FINDINGS = {
 }
 
 
+FINDINGS["symmetric-exterior-power"] = [
+    "Renewal: the prior review was stale at the base revision (FockSpace.lean hash e1a62772 at 1b243a50 versus "
+    "f40827bf at the base; 1211 insertions and 40 deletions between them). Re-read: the algebraic bosonic sector "
+    "is Mathlib's symmetric power with an in-house Gram-permanent inner product (bosonGramPerm), the fermionic "
+    "sector is Mathlib's exterior power with a Gram-determinant inner product (fermionGramDet), both completed "
+    "(BosonNParticleSpace, FermionNParticleSpace) and summed into BoseFockSpace and FermiFockSpace. The definition "
+    "paragraph and the example stay as written.",
+    "Added scope paragraph (the work item's optional target, from the 2026-11-15 lie-su-gut module review note): "
+    "compound is the matrix of 2x2 minors in the e_i wedge e_j coordinates (compound_wedge: compound A (u wedge v) = "
+    "Au wedge Av); the conjugate-linear complement map hodge commutes with compound U for U in SU(4) "
+    "(hodge_compound), and its six-dimensional real fixed space carries exteriorSquareAction : SU4 ->* "
+    "SpecialOrthogonalGroup 6; exteriorSquareAction_eq_one_iff states the kernel is exactly 1 and negativeIdentity "
+    "(diagonal -1). Lean elaboration of SpecialUnitaryExteriorSquareKernel.lean printed [propext, "
+    "Classical.choice, Quot.sound] for exteriorSquareAction_eq_one_iff and kernel_controls.",
+    "Not claimed: the Spin(6) lift and surjectivity modules were not reviewed for this paragraph; no match term "
+    "was added.",
+    "The source permalink revision changed from 1b243a50 to the base revision, which the local remote-tracking "
+    "ref sourcehut/main contains; the link was not fetched in this review.",
+]
+
+
 def evidence_for(id: str) -> tuple[str, list[dict]]:
     """Primary source and evidence rows (local first, then carried-forward citations)."""
     prior = PRIOR.format(id)
@@ -354,6 +407,25 @@ def evidence_for(id: str) -> tuple[str, list[dict]]:
         rows = su2_sources(lie_scope=True)
         rows += [carried(ML_LIEGROUP, prior), carried(ML_LEFTINV, prior)]
         return ML_LIEGROUP, rows
+    if id == "symmetric-exterior-power":
+        rows = [
+            local(FOCK, ["BosonNParticleSpaceAlg", "bosonGramPerm", "BosonNParticleSpace", "FermionNParticleSpaceAlg",
+                         "fermionGramDet", "FermionNParticleSpace", "BoseFockSpace", "FermiFockSpace"],
+                  "Algebraic sectors Sym[C]^n h and the exterior power; Gram permanent and Gram determinant inner "
+                  "products built in-house on them; completion-typed public sectors; Fock spaces as lp sums. The "
+                  "header states zero sorry and zero axiom declarations since session 919 (read, not re-measured)."),
+            local(EXT_ACTION, ["SU4", "compound", "wedge", "compound_wedge", "compound_mul", "hodge", "hodge_compound",
+                               "embed", "mixedAction", "exteriorSquareAction"],
+                  "Second compound matrix of 2x2 minors, its action on wedge coordinates and multiplicativity; the "
+                  "conjugate-linear complement involution commuting with SU(4); the real six-dimensional fixed space; "
+                  "the homomorphism SU4 ->* SpecialOrthogonalGroup 6. Header: vector action only; Spin lift and "
+                  "kernel are separate."),
+            local(EXT_KERNEL, ["exteriorSquareAction_eq_one_iff", "mem_kernel_iff", "kernel_controls"],
+                  "Kernel exactly {1, negativeIdentity}; quarterIdentity (iI) is outside it. assert_pure_kernel guards; "
+                  "Lean elaboration in this review printed [propext, Classical.choice, Quot.sound] for "
+                  "exteriorSquareAction_eq_one_iff and kernel_controls."),
+        ]
+        return FOCK, rows
     raise KeyError(id)
 
 
@@ -391,11 +463,12 @@ def main() -> None:
         for path in local_paths:
             if path not in references:
                 references.append(path)
-        review = {"date": DATE, "source_revision": BASE, "source": primary, "sources": secondary, "scope": SCOPE}
+        scope, editorial = PER_ENTRY.get(id, (SCOPE, EDITORIAL))
+        review = {"date": DATE, "source_revision": BASE, "source": primary, "sources": secondary, "scope": scope}
         entry = {k: copy.deepcopy(v) for k, v in old_entry.items() if k not in ("review", "editorial_review")}
         entry["html"] = html
         entry["source_references"] = references
-        entry["editorial_review"] = {"date": DATE, "scope": EDITORIAL}
+        entry["editorial_review"] = {"date": DATE, "scope": editorial}
         entry["review"] = review
         receipt = {"id": id, "entry": entry,
                    "evidence": {"sources": rows, "findings": FINDINGS[id],

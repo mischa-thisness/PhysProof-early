@@ -1,0 +1,83 @@
+{
+ "id": "symmetric-exterior-power",
+ "entry": {
+  "id": "symmetric-exterior-power",
+  "title": "Symmetric / exterior power (boson vs fermion statistics)",
+  "category": {
+   "id": "sec-physics",
+   "title": "Physics"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">The symmetric n-fold tensor power describes bosonic particle states: exchanging two factors leaves the state unchanged. The exterior power describes fermionic states: exchanging factors changes the sign, and a repeated mode gives zero. In Hilbert-space quantum theory these algebraic spaces receive inner products and are completed. PhysProof uses Gram permanents for bosonic inner products and Gram determinants for fermionic ones before forming the completed Fock sectors.</p>\n<p><strong>Example.</strong> Two identical one-particle vectors have zero exterior product, expressing exclusion of two fermions from the same one-particle state.</p>\n<p class=\"entry-scope\">Exterior powers also serve as plain representation spaces, with no particle-statistics reading. A $4\\times4$ matrix acts on $\\Lambda^2\\mathbb C^4$ by its matrix of $2\\times2$ minors; for $SU(4)$ this action preserves a real six-dimensional subspace, giving a homomorphism $SU(4)\\to SO(6)$ whose kernel is exactly $\\{I,-I\\}$ (<code>exteriorSquareAction_eq_one_iff</code>).</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a>; <code>SpecialUnitaryExteriorSquareAction.lean</code>, <code>SpecialUnitaryExteriorSquareKernel.lean</code>.</p>",
+  "match_terms": [
+   "symmetric power",
+   "exterior power"
+  ],
+  "source_references": [
+   "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+   "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+   "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-16",
+   "scope": "Renewal of an existing entry whose review had gone stale: the definition and example were re-read against the changed FockSpace.lean and kept; one scope paragraph on the exterior square as an SU(4) representation was added and checked for overclaim (no statistics reading, no Spin(6) claim); the source permalink now names the reviewed revision; matching phrases are unchanged."
+  },
+  "review": {
+   "date": "2026-11-16",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+   "sources": [
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean"
+   ],
+   "scope": "Direct inspection, at the recorded revision, of the FockSpace sector and Gram-form declarations and of the SU(4) exterior-square action and kernel theorems cited in the evidence, with their module headers and assert_pure_kernel guards, plus single-file Lean elaboration of SpecialUnitaryExteriorSquareKernel.lean against the main build at that revision (its #print axioms output is recorded in the package receipt). FockSpace.lean was read, not re-elaborated. No physical validation or axiom census beyond the printed declarations is claimed."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+    "sha256_if_local": "f40827bfb6be394eef377d460012876a43384383dbcc1c69c00a22186b854202",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; BosonNParticleSpaceAlg (line 362); bosonGramPerm (line 473); BosonNParticleSpace (line 1604); FermionNParticleSpaceAlg (line 1643); fermionGramDet (line 1674); FermionNParticleSpace (line 2472); BoseFockSpace (line 2523); FermiFockSpace (line 7015)",
+    "supports": "Algebraic sectors Sym[C]^n h and the exterior power; Gram permanent and Gram determinant inner products built in-house on them; completion-typed public sectors; Fock spaces as lp sums. The header states zero sorry and zero axiom declarations since session 919 (read, not re-measured)."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+    "sha256_if_local": "a349813c01ec9610d02891937f09b85de86c7ddf82c5e66b7b95748dd40ae9ba",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; SU4 (line 21); compound (line 39); wedge (line 44); compound_wedge (line 49); compound_mul (line 62); hodge (line 119); hodge_compound (line 160); embed (line 123); mixedAction (line 210); exteriorSquareAction (line 373)",
+    "supports": "Second compound matrix of 2x2 minors, its action on wedge coordinates and multiplicativity; the conjugate-linear complement involution commuting with SU(4); the real six-dimensional fixed space; the homomorphism SU4 ->* SpecialOrthogonalGroup 6. Header: vector action only; Spin lift and kernel are separate."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean",
+    "sha256_if_local": "19dc2b2d2425ddc917c700f5238620584568466807185320fdd7dc05ebfea344",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; exteriorSquareAction_eq_one_iff (line 212); mem_kernel_iff (line 230); kernel_controls (line 244)",
+    "supports": "Kernel exactly {1, negativeIdentity}; quarterIdentity (iI) is outside it. assert_pure_kernel guards; Lean elaboration in this review printed [propext, Classical.choice, Quot.sound] for exteriorSquareAction_eq_one_iff and kernel_controls."
+   }
+  ],
+  "findings": [
+   "Renewal: the prior review was stale at the base revision (FockSpace.lean hash e1a62772 at 1b243a50 versus f40827bf at the base; 1211 insertions and 40 deletions between them). Re-read: the algebraic bosonic sector is Mathlib's symmetric power with an in-house Gram-permanent inner product (bosonGramPerm), the fermionic sector is Mathlib's exterior power with a Gram-determinant inner product (fermionGramDet), both completed (BosonNParticleSpace, FermionNParticleSpace) and summed into BoseFockSpace and FermiFockSpace. The definition paragraph and the example stay as written.",
+   "Added scope paragraph (the work item's optional target, from the 2026-11-15 lie-su-gut module review note): compound is the matrix of 2x2 minors in the e_i wedge e_j coordinates (compound_wedge: compound A (u wedge v) = Au wedge Av); the conjugate-linear complement map hodge commutes with compound U for U in SU(4) (hodge_compound), and its six-dimensional real fixed space carries exteriorSquareAction : SU4 ->* SpecialOrthogonalGroup 6; exteriorSquareAction_eq_one_iff states the kernel is exactly 1 and negativeIdentity (diagonal -1). Lean elaboration of SpecialUnitaryExteriorSquareKernel.lean printed [propext, Classical.choice, Quot.sound] for exteriorSquareAction_eq_one_iff and kernel_controls.",
+   "Not claimed: the Spin(6) lift and surjectivity modules were not reviewed for this paragraph; no match term was added.",
+   "The source permalink revision changed from 1b243a50 to the base revision, which the local remote-tracking ref sourcehut/main contains; the link was not fetched in this review."
+  ],
+  "disposition": "corrected-and-source-reviewed",
+  "changes": [
+   {
+    "old": "<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a></p>",
+    "new": "<p class=\"entry-scope\">Exterior powers also serve as plain representation spaces, with no particle-statistics reading. A $4\\times4$ matrix acts on $\\Lambda^2\\mathbb C^4$ by its matrix of $2\\times2$ minors; for $SU(4)$ this action preserves a real six-dimensional subspace, giving a homomorphism $SU(4)\\to SO(6)$ whose kernel is exactly $\\{I,-I\\}$ (<code>exteriorSquareAction_eq_one_iff</code>).</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a>; <code>SpecialUnitaryExteriorSquareAction.lean</code>, <code>SpecialUnitaryExteriorSquareKernel.lean</code>.</p>"
+   }
+  ],
+  "supersedes": {
+   "receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/physics/entries/symmetric-exterior-power.json",
+    "sha256": "fddbac4ad002ef682e90dfe82f24878d7153fd848b7076fa5eb019a737945a67"
+   },
+   "content_sha256": "eaafda20870bc0eec41647017822ac740c64a6358deef8cd4af607cf9c93628c",
+   "review_date": "2026-10-11",
+   "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+ }
+}

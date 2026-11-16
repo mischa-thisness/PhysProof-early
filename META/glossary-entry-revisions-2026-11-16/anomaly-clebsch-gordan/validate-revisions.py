@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Validate the four replacement glossary entries against the base catalogue, read-only.
+"""Validate the five replacement glossary entries against the base catalogue, read-only.
+
+The first four correct sentences that called proved results axioms; the fifth
+(symmetric-exterior-power) renews a stale review and adds one SU(4) exterior-square paragraph.
 
 Run from the worktree root:
   python3 META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/validate-revisions.py \
@@ -35,7 +38,11 @@ HERE = Path(__file__).resolve().parent
 WORKTREE = HERE.parents[2]
 OUT_REL = "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan"
 BASE = "d1e7780fc2626629b561abfc788240c4de5af4c3"
-IDS = ["anomaly", "anomaly-cancellation", "su2-irrep", "lie-group-algebra"]
+CORE = ["anomaly", "anomaly-cancellation", "su2-irrep", "lie-group-algebra"]
+SEP = "symmetric-exterior-power"
+IDS = CORE + [SEP]
+EXT_KERNEL = "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean"
+EXT_ACTION = "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean"
 ENTRY_PATH = "dashboard/src/data/glossary-entries.json"
 ANOMALY = "PhysProof/Physics/GUT/AnomalyCancellation.lean"
 SU2IRREPS = "PhysProof/Algebra/LieGroup/SU2Irreps.lean"
@@ -140,6 +147,19 @@ def su2_classification_files(tree: list[str], override: dict[str, str] | None = 
     return sorted(out)
 
 
+def sep_kernel_statement(texts: dict[str, str]) -> dict:
+    k, a = texts[EXT_KERNEL], texts[EXT_ACTION]
+    return {
+        "kernel_iff": bool(re.search(r"^theorem exteriorSquareAction_eq_one_iff \(U : SU4\) :\n\s+exteriorSquareAction U = 1 "
+                                     r"↔ U = 1 ∨ U = negativeIdentity :=", k, re.M)),
+        "negative_identity_is_minus_I": "def negativeIdentity : SU4 := ⟨Matrix.diagonal ![-1, -1, -1, -1]" in a,
+        "action_into_SO6": "def exteriorSquareAction : SU4 →* SpecialOrthogonalGroup 6 where" in a,
+        "compound_is_minors": bool(re.search(r"A \(lowerIndex i\) \(lowerIndex j\) \* A \(upperIndex i\) \(upperIndex j\) -",
+                                             a)),
+        "kernel_guarded": "assert_pure_kernel exteriorSquareAction_eq_one_iff" in k,
+    }
+
+
 def hypercharge_sums(text: str) -> dict:
     """Parse hypercharge, colorDim and weakIsospinDim and compute the unsigned and chirality-signed sums."""
     def table(name: str) -> dict[str, Fraction]:
@@ -176,7 +196,7 @@ def main() -> int:
     replaced = [next((m for m in mine if m["id"] == e["id"]), e) for e in existing]
     tree = subprocess.run(["git", "-C", str(WORKTREE), "ls-tree", "-r", "--name-only", BASE, "PhysProof"],
                           check=True, capture_output=True, text=True).stdout.split()
-    texts = {p: git_show(p).decode() for p in {ANOMALY, SU2IRREPS, SMGROUP, *SU2_CHAIN}}
+    texts = {p: git_show(p).decode() for p in {ANOMALY, SU2IRREPS, SMGROUP, EXT_KERNEL, EXT_ACTION, *SU2_CHAIN}}
     report: dict = {"base": BASE, "existing_entries": len(existing), "revised_entries": IDS, "checks": {}}
     failures: list[str] = []
 
@@ -190,7 +210,7 @@ def main() -> int:
     counts_zero = all(v == 0 for k, v in facts.items() if k.endswith("_axiom_lines"))
     flags_true = all(v is True for k, v in facts.items() if not k.endswith("_axiom_lines"))
     check("premise-source-facts", counts_zero and flags_true, facts)
-    old_hits = {i: [p for p in CONTRADICTED if p in by_id[i]["html"]] for i in IDS}
+    old_hits = {i: [p for p in CONTRADICTED if p in by_id[i]["html"]] for i in CORE}
     check("premise-old-text-contradicted", all(old_hits.values()), old_hits)
     new_hits = {m["id"]: [p for p in CONTRADICTED + ["opaque"] if p in m["html"]] for m in mine}
     check("no-contradicted-phrase-remains", not any(new_hits.values()), new_hits)
@@ -296,7 +316,8 @@ def main() -> int:
     def unbound_reference_files(entries: list[dict]) -> list[dict]:
         out = []
         for e in entries:
-            refs = re.search(r'<p class="entry-references">(.*?)</p>', e["html"], flags=re.S).group(1)
+            refs = re.search(r'<p(?: class="entry-references")?>((?:Source review:|<a [^>]*>Source:).*?)</p>',
+                             e["html"], flags=re.S).group(1)
             bound = [s["path"] for s in e["review"]["source_snapshots"]]
             for name in re.findall(r"<code>([^<]+\.lean)</code>", refs):
                 pattern = re.escape(name).replace(r"\*", "[^/]*")
@@ -340,6 +361,18 @@ def main() -> int:
     su5 = su5_coefficients(texts[ANOMALY])
     check("anomaly: SU(5) recorded coefficients -1 and N-4 cancel at N=5",
           su5 == {"antifundamental": -1, "antisymmetric_shift": 4, "sum_at_5": 0}, su5)
+
+    kernel = sep_kernel_statement(texts)
+    check("symmetric-exterior-power: kernel statement is exactly {1, -I} and the map lands in SO(6)",
+          all(kernel.values()), kernel)
+    sep = next(m for m in mine if m["id"] == SEP)
+    links = re.findall(r'https://git\.sr\.ht/~thisness-us/PhysProof-alpha/tree/([0-9a-f]{40})/', sep["html"])
+    remote = subprocess.run(["git", "-C", str(WORKTREE), "branch", "-r", "--contains", BASE],
+                            capture_output=True, text=True).stdout.split()
+    check("symmetric-exterior-power: source permalink names the reviewed revision (local sourcehut ref)",
+          links == [BASE] and "sourcehut/main" in remote,
+          {"permalink_revisions": links, "remote_branches_containing_base": remote,
+           "note": "remote-tracking refs as of the last fetch; the URL was not fetched"})
 
     # 10. Whole-catalogue audit with every other entry's real receipt (copy of referenced files only).
     def build_root(dest: Path, src: Path, entries: list[dict]) -> None:
@@ -467,6 +500,11 @@ def main() -> int:
         "(ρ : Representation ℂ SU2 V) (h : ρ.IsIrreducible) : True := trivial\n"})
     control("classification-mutant: an SU(2) irreducibility theorem outside the polynomial chain",
             not set(r) <= set(SU2_CHAIN), r)
+
+    mutant_k = texts[EXT_KERNEL].replace("exteriorSquareAction U = 1 ↔ U = 1 ∨ U = negativeIdentity :=",
+                                         "exteriorSquareAction U = 1 ↔ U = 1 :=", 1)
+    r = sep_kernel_statement({**texts, EXT_KERNEL: mutant_k})
+    control("kernel-mutant: kernel statement weakened to {1}", not all(r.values()), r)
 
     mutant_sm = texts[SMGROUP].replace("  | .electronR      => -1\n", "  | .electronR      => 1\n", 1)
     h = hypercharge_sums(mutant_sm)

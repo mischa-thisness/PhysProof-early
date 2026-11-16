@@ -5,7 +5,8 @@
   "anomaly",
   "anomaly-cancellation",
   "su2-irrep",
-  "lie-group-algebra"
+  "lie-group-algebra",
+  "symmetric-exterior-power"
  ],
  "checks": {
   "premise-source-facts": {
@@ -47,7 +48,8 @@
     "anomaly": [],
     "anomaly-cancellation": [],
     "su2-irrep": [],
-    "lie-group-algebra": []
+    "lie-group-algebra": [],
+    "symmetric-exterior-power": []
    }
   },
   "only-recorded-spans-changed": {
@@ -69,7 +71,8 @@
      "anomaly",
      "anomaly-cancellation",
      "su2-irrep",
-     "lie-group-algebra"
+     "lie-group-algebra",
+     "symmetric-exterior-power"
     ]
    }
   },
@@ -95,6 +98,11 @@
      "bound": true,
      "errors": [],
      "stale": []
+    },
+    "symmetric-exterior-power": {
+     "bound": true,
+     "errors": [],
+     "stale": []
     }
    }
   },
@@ -104,7 +112,8 @@
     "anomaly": "corrected-and-source-reviewed",
     "anomaly-cancellation": "corrected-and-source-reviewed",
     "su2-irrep": "corrected-and-source-reviewed",
-    "lie-group-algebra": "corrected-and-source-reviewed"
+    "lie-group-algebra": "corrected-and-source-reviewed",
+    "symmetric-exterior-power": "corrected-and-source-reviewed"
    }
   },
   "snapshots-equal-base": {
@@ -133,6 +142,10 @@
      "lie-group-algebra": {
       "old": 657,
       "new": 802
+     },
+     "symmetric-exterior-power": {
+      "old": 672,
+      "new": 1114
      }
     }
    }
@@ -145,7 +158,7 @@
    "ok": true,
    "detail": {
     "unresolved": [],
-    "code_spans_checked": 24
+    "code_spans_checked": 27
    }
   },
   "reference-files-bound": {
@@ -210,6 +223,35 @@
     "sum_at_5": 0
    }
   },
+  "symmetric-exterior-power: kernel statement is exactly {1, -I} and the map lands in SO(6)": {
+   "ok": true,
+   "detail": {
+    "kernel_iff": true,
+    "negative_identity_is_minus_I": true,
+    "action_into_SO6": true,
+    "compound_is_minors": true,
+    "kernel_guarded": true
+   }
+  },
+  "symmetric-exterior-power: source permalink names the reviewed revision (local sourcehut ref)": {
+   "ok": true,
+   "detail": {
+    "permalink_revisions": [
+     "d1e7780fc2626629b561abfc788240c4de5af4c3"
+    ],
+    "remote_branches_containing_base": [
+     "origin/HEAD",
+     "->",
+     "origin/main",
+     "origin/main",
+     "sourcehut/HEAD",
+     "->",
+     "sourcehut/main",
+     "sourcehut/main"
+    ],
+    "note": "remote-tracking refs as of the last fetch; the URL was not fetched"
+   }
+  },
   "whole-catalogue-audit (main receipts)": {
    "ok": true,
    "detail": {
@@ -217,14 +259,15 @@
     "errors_revised": 0,
     "introduced": [],
     "stale_reviews_base": 352,
-    "stale_reviews_revised": 348,
+    "stale_reviews_revised": 347,
     "evidence_bound_base": 285,
-    "evidence_bound_revised": 289,
+    "evidence_bound_revised": 290,
     "targets_stale_at_base": [
      "anomaly",
      "anomaly-cancellation",
      "lie-group-algebra",
-     "su2-irrep"
+     "su2-irrep",
+     "symmetric-exterior-power"
     ]
    }
   },
@@ -369,6 +412,18 @@
     "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
     "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean"
    ],
+   "rejected": true
+  },
+  {
+   "name": "kernel-mutant: kernel statement weakened to {1}",
+   "expected": "rejected",
+   "observed": {
+    "kernel_iff": false,
+    "negative_identity_is_minus_I": true,
+    "action_into_SO6": true,
+    "compound_is_minors": true,
+    "kernel_guarded": true
+   },
    "rejected": true
   },
   {

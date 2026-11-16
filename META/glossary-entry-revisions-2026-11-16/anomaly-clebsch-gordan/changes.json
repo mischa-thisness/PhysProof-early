@@ -108,6 +108,26 @@
     "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
     "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean"
    ]
+  },
+  "symmetric-exterior-power": {
+   "old_content_sha256": "eaafda20870bc0eec41647017822ac740c64a6358deef8cd4af607cf9c93628c",
+   "new_content_sha256": "6e3629fb8e73c2681c5919a245c703e145ebaffe7a5a94c52f99ae17a1283263",
+   "changes": [
+    {
+     "old": "<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a></p>",
+     "new": "<p class=\"entry-scope\">Exterior powers also serve as plain representation spaces, with no particle-statistics reading. A $4\\times4$ matrix acts on $\\Lambda^2\\mathbb C^4$ by its matrix of $2\\times2$ minors; for $SU(4)$ this action preserves a real six-dimensional subspace, giving a homomorphism $SU(4)\\to SO(6)$ whose kernel is exactly $\\{I,-I\\}$ (<code>exteriorSquareAction_eq_one_iff</code>).</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a>; <code>SpecialUnitaryExteriorSquareAction.lean</code>, <code>SpecialUnitaryExteriorSquareKernel.lean</code>.</p>"
+    }
+   ],
+   "unchanged_fields": [
+    "title",
+    "category",
+    "aliases",
+    "match_terms"
+   ],
+   "source_references_added": [
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean"
+   ]
   }
  }
 }
