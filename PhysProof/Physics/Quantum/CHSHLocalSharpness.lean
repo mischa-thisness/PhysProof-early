@@ -7,7 +7,7 @@ blocks:
 blockedBy: bell_theorem, pauli_chsh
 domain: quantum_info
 desc: The CHSH ceiling 2 for local hidden variable models is the exact maximum, not a loose bound. The all-+1 deterministic model reaches 2; mixing two deterministic ±1 strategies with a biased coin reaches every value in [-2, 2], so the set of LHV CHSH values is exactly the closed interval [-2, 2]. A number c is a valid local ceiling for |S| if and only if c ≥ 2. Each deterministic ±1 assignment gives exactly ±2.
-relevance: BellTheorem.chsh_inequality proves the ceiling; until this module nothing in the tree proved that 2 is the least ceiling (MerminGHZTest records the CHSH denominator 2 as cited, not derived). With both halves derived, the quantum Pauli value ‖chshOp‖ = 2√2 is exactly √2 times the true classical optimum.
+relevance: chsh_inequality (BellTheorem.lean) proves the ceiling; until this module nothing in the tree proved that 2 is the least ceiling (MerminGHZTest records the CHSH denominator 2 as cited, not derived). With both halves derived, the quantum Pauli value ‖chshOp‖ = 2√2 is exactly √2 times the true classical optimum.
 diffRationale: Easy. Correlations of one-point and two-point hidden-variable models are Dirac integrals; the deterministic ±1 case is a 16-way case split; the interval characterization reuses chsh_inequality for the upper half.
 ref: Clauser, Horne, Shimony, Holt (1969); Fine (1982)
 links:
@@ -18,12 +18,14 @@ links:
 
 import PhysProof.Physics.Quantum.BellTheorem
 import PhysProof.Physics.Quantum.PauliCHSH
+import PhysProof.Physics.Quantum.SingletBorn
+import Mathlib.Algebra.Star.CHSH
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 
 /-! # The CHSH local-realist ceiling 2 is attained
 
-`BellTheorem.chsh_inequality` proves that every `LocalHiddenVariableModel`
+`chsh_inequality` (`BellTheorem.lean`) proves that every `LocalHiddenVariableModel`
 satisfies `|⟨A₀B₀⟩ + ⟨A₀B₁⟩ + ⟨A₁B₀⟩ − ⟨A₁B₁⟩| ≤ 2`. An upper bound alone does
 not say that `2` is the classical optimum: a smaller number could also bound
 every local model. This module proves that it cannot.
@@ -33,8 +35,12 @@ every local model. This module proves that it cannot.
 - `trivialLocalHiddenVariableModel_chsh_eq_two` : the existing all-`+1` model
   (`BellTheorem.lean`, one-point hidden-variable space, Dirac measure) has CHSH
   value exactly `1 + 1 + 1 − 1 = 2`.
-- `chsh_deterministic_mem` : for `±1` values `a₀ a₁ b₀ b₁`, the CHSH
-  combination is `−2` or `2`, never anything in between.
+- `chsh_mem_of_sq_eq_one`, `chsh_deterministic_mem` : for real `a₀ a₁ b₀ b₁`
+  with squares `1` (equivalently, values `±1`), the CHSH combination is `−2`
+  or `2`, never anything in between. This is the real case of Mathlib's
+  `CHSH_id` (`Mathlib/Algebra/Star/CHSH.lean`), from which it is derived.
+  Mathlib's `CHSH_inequality_of_comm` gives the upper bound `2` for commuting
+  CHSH tuples; Mathlib has no attainment or sharpness statement.
 - `chsh_lhv_sharp` : a real `c` bounds `|S|` for every local model if and
   only if `2 ≤ c`.
 - `chsh_lhv_isGreatest`, `chsh_lhv_sSup_eq_two` : `2` is the greatest element,
@@ -42,9 +48,14 @@ every local model. This module proves that it cannot.
 - `chsh_lhv_range` and `chsh_dichotomic_range` : the set of CHSH values of
   local models is exactly `[−2, 2]`, and every value is already reached by a
   model whose outcomes are genuinely `±1`.
-- `chsh_pauli_norm_eq_sqrt_two_mul_lhv_max` : the Pauli CHSH operator norm
-  `‖chshOp‖ = 2√2` (`PauliCHSH.chsh_pauli_norm`) equals `√2` times the
-  supremum of local CHSH values.
+- `chsh_pauli_norm_eq_sqrt_two_mul_lhv_max` : the operator norm of the one
+  fixed two-qubit Pauli CHSH operator, `‖chshOp‖ = 2√2`
+  (`PauliCHSH.chsh_pauli_norm`), equals `√2` times the supremum of local CHSH
+  values. It is a statement about that operator, not a supremum over quantum
+  states or strategies.
+- `chsh_lhv_max_lt_singletBorn` : the local maximum `2` lies strictly below
+  the CHSH value computed from Born-rule expectations of an explicit singlet
+  vector (`SingletBorn.expectation`) at the standard angles.
 
 ## Scope
 
@@ -57,10 +68,21 @@ space `Bool` with weights `p` and `1 − p`; the extreme values come from
 deterministic strategies. The results concern ideal expectation values. They
 say nothing about finite statistics, detection efficiency, fair sampling or
 setting independence in a laboratory; the structure assumes setting
-independence. The quantum side, `2√2`, is imported from `PauliCHSH` and
-`BellTheorem`, not reproved here. The attaining model is elementary; the
-content is that the classical half of the `2` versus `2√2` comparison is now a
-derived maximum rather than a cited one.
+independence.
+
+The quantum side is not reproved here, and its three sources differ in status.
+`PauliCHSH.chsh_pauli_norm` derives `‖chshOp‖ = 2√2` for one fixed Pauli
+operator. `quantumCorrelation_singlet` in `BellTheorem.lean` is the textbook
+formula `−cos(θa − θb)` taken as a definition (cited, not derived), so
+`chsh_lhv_max_lt_singlet` compares the local maximum with a cited formula.
+`SingletBorn.expectation` computes the correlation from an explicit
+real-amplitude singlet vector and spin observables in the x–z plane, and
+`SingletBorn.expectation_eq_bell_correlation` proves it equals that formula, so
+`chsh_lhv_max_lt_singletBorn` is the comparison with a derived quantum value.
+None of them is a supremum over all quantum strategies. The attaining local
+model is elementary (the work item rated the value low); the content is that
+the classical half of the `2` versus `2√2` comparison is now a derived maximum
+rather than a cited one.
 -/
 
 set_option autoImplicit false
@@ -127,16 +149,33 @@ theorem trivialLocalHiddenVariableModel_isDichotomic :
 
 /-! ## Deterministic `±1` strategies give exactly `±2` -/
 
+/-- **Real involutions give CHSH value `±2`.** If `a₀² = a₁² = b₀² = b₁² = 1`
+in `ℝ`, the CHSH combination `S` is `−2` or `2`. This is the real case of
+Mathlib's `CHSH_id`, which says `P * P = 4 * P` for `P = 2 − S` in any
+commutative ring; over `ℝ` that forces `P = 0` or `P = 4`. -/
+theorem chsh_mem_of_sq_eq_one (a0 a1 b0 b1 : ℝ)
+    (ha0 : a0 ^ 2 = 1) (ha1 : a1 ^ 2 = 1) (hb0 : b0 ^ 2 = 1) (hb1 : b1 ^ 2 = 1) :
+    a0 * b0 + a0 * b1 + a1 * b0 - a1 * b1 ∈ ({-2, 2} : Set ℝ) := by
+  have hid := CHSH_id ha0 ha1 hb0 hb1
+  have hP : (2 - a0 * b0 - a0 * b1 - a1 * b0 + a1 * b1) *
+      ((2 - a0 * b0 - a0 * b1 - a1 * b0 + a1 * b1) - 4) = 0 := by
+    rw [mul_sub, hid]; ring
+  rcases mul_eq_zero.mp hP with h | h
+  · right; simp only [Set.mem_singleton_iff]; linarith
+  · left; linarith
+
 /-- **Deterministic `±1` CHSH values are `±2`.** Writing the combination as
 `a₀(b₀ + b₁) + a₁(b₀ − b₁)`, one of `b₀ + b₁` and `b₀ − b₁` is `0` and the
-other is `±2`, so the value is `−2` or `2`. This mirrors
-`MerminGHZ.mermin_lhv_le_two` and `mermin_lhv_neg_two_le` for three parties. -/
+other is `±2`, so the value is `−2` or `2`. The proof is
+`chsh_mem_of_sq_eq_one` (Mathlib's `CHSH_id` over `ℝ`), since `x = ±1` iff
+`x² = 1` in `ℝ`. This mirrors `MerminGHZ.mermin_lhv_le_two` and
+`MerminGHZ.mermin_lhv_neg_two_le` for three parties. -/
 theorem chsh_deterministic_mem (a0 a1 b0 b1 : ℝ)
     (ha0 : a0 = 1 ∨ a0 = -1) (ha1 : a1 = 1 ∨ a1 = -1)
     (hb0 : b0 = 1 ∨ b0 = -1) (hb1 : b1 = 1 ∨ b1 = -1) :
-    a0 * b0 + a0 * b1 + a1 * b0 - a1 * b1 ∈ ({-2, 2} : Set ℝ) := by
-  rcases ha0 with rfl | rfl <;> rcases ha1 with rfl | rfl <;>
-    rcases hb0 with rfl | rfl <;> rcases hb1 with rfl | rfl <;> norm_num
+    a0 * b0 + a0 * b1 + a1 * b0 - a1 * b1 ∈ ({-2, 2} : Set ℝ) :=
+  chsh_mem_of_sq_eq_one a0 a1 b0 b1 (sq_eq_one_iff.mpr ha0) (sq_eq_one_iff.mpr ha1)
+    (sq_eq_one_iff.mpr hb0) (sq_eq_one_iff.mpr hb1)
 
 /-- The deterministic value `2` is attained, by the all-`+1` assignment. -/
 theorem chsh_deterministic_attains_two :
@@ -290,10 +329,12 @@ theorem chsh_lhv_sharp (c : ℝ) :
 /-! ## The quantum value against the true classical optimum -/
 
 open scoped Matrix.Norms.L2Operator in
-/-- **Quantum maximum is `√2` times the classical maximum.** The L2 operator
-norm of the two-qubit Pauli CHSH operator, `2√2` by
-`PauliCHSH.chsh_pauli_norm`, equals `√2` times the supremum of CHSH values over
-local hidden variable models. Both factors are derived maxima. -/
+/-- **The Pauli CHSH operator norm is `√2` times the local maximum.** The L2
+operator norm of the one fixed two-qubit Pauli CHSH operator `chshOp` equals
+`√2` times the supremum of CHSH values over local hidden variable models.
+`‖chshOp‖ = 2√2` is derived in `PauliCHSH` (`chsh_pauli_norm`), and `2` is the
+derived local maximum (`chsh_lhv_sSup_eq_two`). The left side is the norm of
+one operator, not a supremum over quantum states or strategies. -/
 theorem chsh_pauli_norm_eq_sqrt_two_mul_lhv_max :
     ‖PhysProof.Quantum.PauliCHSH.chshOp‖ = Real.sqrt 2 * sSup (Set.range chshValue) := by
   rw [PhysProof.Quantum.PauliCHSH.chsh_pauli_norm, chsh_lhv_sSup_eq_two]
@@ -306,8 +347,12 @@ theorem chsh_lhv_max_lt_pauli_norm :
   rw [chsh_lhv_sSup_eq_two, PhysProof.Quantum.PauliCHSH.chsh_pauli_norm]
   exact tsirelson_bound.2
 
-/-- The local optimum `2` lies strictly below the singlet CHSH value at the
-standard angles (`BellTheorem.quantum_violates_chsh`). -/
+/-- The local optimum `2` lies strictly below the CHSH value of the formula
+`quantumCorrelation_singlet θa θb = −cos(θa − θb)` at the standard angles
+(`quantum_violates_chsh`, `BellTheorem.lean`). That formula is the textbook
+singlet correlation taken as a definition in `BellTheorem.lean` (cited, not
+derived there); `chsh_lhv_max_lt_singletBorn` is the version computed from an
+explicit singlet state. -/
 theorem chsh_lhv_max_lt_singlet :
     sSup (Set.range chshValue) <
       |quantumCorrelation_singlet 0 (π / 4) + quantumCorrelation_singlet 0 (-(π / 4)) +
@@ -317,6 +362,24 @@ theorem chsh_lhv_max_lt_singlet :
   simp only at hqm
   rw [chsh_lhv_sSup_eq_two]
   exact hqm
+
+/-- **The local optimum is below a Born-rule singlet value.** `2` lies strictly
+below `|S|` where each correlation is `SingletBorn.expectation a b`, the
+Born-rule expectation `⟨ψ|A(a) ⊗ B(b)|ψ⟩` of the explicit real-amplitude
+singlet `ψ = (|01⟩ − |10⟩)/√2` with spin observables `cos θ σz + sin θ σx`, at
+the angles `a₀ = 0`, `a₁ = π/2`, `b₀ = π/4`, `b₁ = −π/4`. The proof rewrites
+each expectation to `quantumCorrelation_singlet` by
+`SingletBorn.expectation_eq_bell_correlation` and applies
+`quantum_violates_chsh`. Measurement axes are restricted to the x–z plane and
+amplitudes are real; this is one state at one set of angles. -/
+theorem chsh_lhv_max_lt_singletBorn :
+    sSup (Set.range chshValue) <
+      |PhysProof.SingletBorn.expectation 0 (π / 4) +
+        PhysProof.SingletBorn.expectation 0 (-(π / 4)) +
+        PhysProof.SingletBorn.expectation (π / 2) (π / 4) -
+        PhysProof.SingletBorn.expectation (π / 2) (-(π / 4))| := by
+  simp only [PhysProof.SingletBorn.expectation_eq_bell_correlation]
+  exact chsh_lhv_max_lt_singlet
 
 /-! ## Negative controls
 
@@ -363,6 +426,10 @@ example : chshValue (coinModel (3 / 4) (by norm_num) (by norm_num)) = 1 := by
 example : (1 : ℝ) * 1 + 1 * (-1) + (-1) * 1 - (-1) * (-1) ∈ ({-2, 2} : Set ℝ) :=
   chsh_deterministic_mem 1 (-1) 1 (-1) (Or.inl rfl) (Or.inr rfl) (Or.inl rfl) (Or.inr rfl)
 
+-- `chsh_mem_of_sq_eq_one` on the same assignment, from squares alone.
+example : (1 : ℝ) * 1 + 1 * (-1) + (-1) * 1 - (-1) * (-1) ∈ ({-2, 2} : Set ℝ) :=
+  chsh_mem_of_sq_eq_one 1 (-1) 1 (-1) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
 -- `2` and `−2` are local CHSH values; `5 / 2` is not.
 example : (2 : ℝ) ∈ Set.range chshValue := chsh_lhv_isGreatest.1
 example : (-2 : ℝ) ∈ Set.range chshValue := chsh_lhv_isLeast.1
@@ -378,6 +445,7 @@ example : ∀ model : LocalHiddenVariableModel, |chshValue model| ≤ 2 :=
 #check @chshValue
 #check @IsDichotomic
 #check @trivialLocalHiddenVariableModel_chsh_eq_two
+#check @chsh_mem_of_sq_eq_one
 #check @chsh_deterministic_mem
 #check @chsh_lhv_sharp
 #check @chsh_lhv_isGreatest
@@ -385,6 +453,7 @@ example : ∀ model : LocalHiddenVariableModel, |chshValue model| ≤ 2 :=
 #check @chsh_lhv_range
 #check @chsh_dichotomic_range
 #check @chsh_pauli_norm_eq_sqrt_two_mul_lhv_max
+#check @chsh_lhv_max_lt_singletBorn
 
 assert_no_sorry abs_chshValue_le_two
 assert_no_sorry chshValue_mem_Icc
@@ -392,6 +461,7 @@ assert_no_sorry trivialLocalHiddenVariableModel_correlation
 assert_no_sorry trivialLocalHiddenVariableModel_chsh_eq_two
 assert_no_sorry chshValue_trivialLocalHiddenVariableModel
 assert_no_sorry trivialLocalHiddenVariableModel_isDichotomic
+assert_no_sorry chsh_mem_of_sq_eq_one
 assert_no_sorry chsh_deterministic_mem
 assert_no_sorry chsh_deterministic_attains_two
 assert_no_sorry chsh_deterministic_attains_neg_two
@@ -411,6 +481,7 @@ assert_no_sorry chsh_lhv_sharp
 assert_no_sorry chsh_pauli_norm_eq_sqrt_two_mul_lhv_max
 assert_no_sorry chsh_lhv_max_lt_pauli_norm
 assert_no_sorry chsh_lhv_max_lt_singlet
+assert_no_sorry chsh_lhv_max_lt_singletBorn
 assert_no_sorry trivialLocalHiddenVariableModel_allPlus_eq_four
 assert_no_sorry chsh_pointwise_exceeds_two_without_bound
 assert_no_sorry not_forall_chshValue_lt_two
@@ -421,6 +492,7 @@ assert_pure_kernel trivialLocalHiddenVariableModel_correlation
 assert_pure_kernel trivialLocalHiddenVariableModel_chsh_eq_two
 assert_pure_kernel chshValue_trivialLocalHiddenVariableModel
 assert_pure_kernel trivialLocalHiddenVariableModel_isDichotomic
+assert_pure_kernel chsh_mem_of_sq_eq_one
 assert_pure_kernel chsh_deterministic_mem
 assert_pure_kernel chsh_deterministic_attains_two
 assert_pure_kernel chsh_deterministic_attains_neg_two
@@ -440,11 +512,13 @@ assert_pure_kernel chsh_lhv_sharp
 assert_pure_kernel chsh_pauli_norm_eq_sqrt_two_mul_lhv_max
 assert_pure_kernel chsh_lhv_max_lt_pauli_norm
 assert_pure_kernel chsh_lhv_max_lt_singlet
+assert_pure_kernel chsh_lhv_max_lt_singletBorn
 assert_pure_kernel trivialLocalHiddenVariableModel_allPlus_eq_four
 assert_pure_kernel chsh_pointwise_exceeds_two_without_bound
 assert_pure_kernel not_forall_chshValue_lt_two
 
 #print axioms trivialLocalHiddenVariableModel_chsh_eq_two
+#print axioms chsh_mem_of_sq_eq_one
 #print axioms chsh_deterministic_mem
 #print axioms chsh_lhv_sharp
 #print axioms chsh_lhv_isGreatest
@@ -453,5 +527,6 @@ assert_pure_kernel not_forall_chshValue_lt_two
 #print axioms chsh_dichotomic_range
 #print axioms chsh_pauli_norm_eq_sqrt_two_mul_lhv_max
 #print axioms chsh_lhv_max_lt_singlet
+#print axioms chsh_lhv_max_lt_singletBorn
 
 end PhysProof.Quantum.CHSHLocalSharpness
