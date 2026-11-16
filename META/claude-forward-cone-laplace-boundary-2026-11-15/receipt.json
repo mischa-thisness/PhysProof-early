@@ -5,224 +5,308 @@
  "branch": "claude/forward-cone-laplace-boundary-2026-11-15",
  "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "round": 2,
  "files": [
   {
    "path": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean",
-   "sha256": "4498dbab58f9366d087ca287067eff08196ec65e97b6b07234821ea5837109e4",
-   "lines": 1012
+   "sha256": "22ad52d69493158a78940f15b00b7c1609411910bd23e68467032ab5d6817c9d",
+   "lines": 1205
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-boundary-2026-11-15/ForwardConeLaplaceW3Bridge.lean",
+   "sha256": "9dbc580ff938f4d264f4a8dba5b7eec6701bcd1075ac7b9f21d0637534e70ae7",
+   "lines": 152
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantClosedDeriv.lean",
+   "sha256": "980c74cb67a8922a8486f37bba4c635fea2ae1d931c48eda9ed77cdfd9eb1a23",
+   "lines": 14
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantNoSupport.lean",
+   "sha256": "436bb0637c565b60413760e6c112ddb55421f4b6ec48ccbc5fd92040b02b372f",
+   "lines": 14
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantSmearedPast.lean",
+   "sha256": "da841962adcb7be50cce394fe2c9dd6944adbe0ed8aff39d232a729e95909243",
+   "lines": 17
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantClosedDeriv.log",
+   "sha256": "e05b770a33f6e528b24585672874b37052547749945c57144bf87392d1d18af8",
+   "lines": 9
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantNoSupport.log",
+   "sha256": "925b68a43448d0150e987ab780a667316d3605db693aa593725515b1cd992200",
+   "lines": 9
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantSmearedPast.log",
+   "sha256": "b880cc7b86f2c434e56e93c7b9cfbb419ab9ec825796e7be1ca709d502bcc994",
+   "lines": 9
   }
  ],
  "checks": [
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-boundary-2026-11-15 PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean",
-   "exit_code": 0,
-   "output_tail": " Classical.choice,\n Quot.sound]\n'PhysProof.ForwardConeLaplace.norm_coneLaplace_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardConeLaplace.norm_coneLaplace_le_margin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardConeLaplace.tendsto_coneLaplace_smeared' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardConeLaplace.smeared_boundary_eq_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardConeLaplace.smeared_approach_eq_spectral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardConeLaplace.coneLaplace_map_spatialReflect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardConeLaplace.support_hypothesis_load_bearing' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ForwardConeLaplace.closed_tube_hypothesis_load_bearing' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
-   "note": "0 errors, 0 warnings; all 80 assert_pure_kernel guards passed (every one of the 80 theorems is guarded)"
-  },
-  {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-boundary-2026-11-15 PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean --olean",
    "exit_code": 0,
-   "output_tail": "(olean written to the worker overlay for the mutant controls)"
+   "output_tail": "0 errors, 0 warnings; 16 #print axioms all [propext, Classical.choice, Quot.sound]; 91/91 theorems pass assert_pure_kernel; last lines:\n Quot.sound]\n'PhysProof.ForwardConeLaplace.past_side_limit_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardConeLaplace.closed_tube_derivative_false' depends on axioms: [propext, Classical.choice, Quot.sound]"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-boundary-2026-11-15 .scratch-work/MutantSmearedPast.lean",
-   "exit_code": 1,
-   "output_tail": ".scratch-work/MutantSmearedPast.lean:13:23: error: Application type mismatch: The argument\n  Ioi_subset_Ici_self\nhas type\n  Ioi ?m.81 ⊆ Ici ?m.81\nbut is expected to have type\n  Iio 0 ⊆ Ici 0\nin the application\n  nhdsWithin_mono 0 Ioi_subset_Ici_self"
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-boundary-2026-11-15 META/claude-forward-cone-laplace-boundary-2026-11-15/ForwardConeLaplaceW3Bridge.lean",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings (checked against the module olean from the previous command); 12/12 theorems pass assert_pure_kernel; last lines:\n'PhysProof.ForwardConeLaplaceW3.tendsto_coneLaplace_smeared_W3' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-boundary-2026-11-15 .scratch-work/MutantClosedDeriv.lean",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-boundary-2026-11-15 META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantClosedDeriv.lean",
    "exit_code": 1,
-   "output_tail": ".scratch-work/MutantClosedDeriv.lean:9:64: error: Application type mismatch: The argument\n  hz\nhas type\n  z ∈ closedForwardTube\nbut is expected to have type\n  z ∈ forwardTube\nin the application\n  (mem_forwardTube_iff z).mp hz"
+   "output_tail": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantClosedDeriv.lean:12:64: error: Application type mismatch: The argument\n  hz\nhas type\n  z ∈ closedForwardTube"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-boundary-2026-11-15 .scratch-work/MutantNoSupport.lean",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-boundary-2026-11-15 META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantNoSupport.lean",
    "exit_code": 1,
-   "output_tail": ".scratch-work/MutantNoSupport.lean:10:57: error: Tactic `assumption` failed\nμ : Measure (Fin 4 → ℝ)\ninst✝ : IsFiniteMeasure μ\nz : Fin 4 → ℂ\nhz : z ∈ closedForwardTube\nq : Fin 4 → ℝ\n⊢ q ∈ forwardLightCone"
+   "output_tail": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantNoSupport.lean:13:57: error: Tactic `assumption` failed\n\nμ : Measure (Fin 4 → ℝ)\ninst✝ : IsFiniteMeasure μ"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-boundary-2026-11-15 META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantSmearedPast.lean",
+   "exit_code": 1,
+   "output_tail": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantSmearedPast.lean:16:23: error: Application type mismatch: The argument\n  Ioi_subset_Ici_self\nhas type\n  Ioi ?m.81 ⊆ Ici ?m.81"
+  },
+  {
+   "command": "python3 -I: import scripts/check-architecture-layers.py (main checkout, read-only), run(graph, baseline, gate=True) on the live .module-import-graph.json with this module's import edges substituted",
+   "exit_code": 0,
+   "output_tail": "round-1 imports: new = [('PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplace', 'PhysProof.Physics.QFT.Axioms.WightmanAxioms')]; repaired imports (Mathlib + PhysProof.Util.AssertPureKernel): new = []; live graph before the change: new = []"
   }
  ],
  "axioms": {
-  "coneLaplace_hasFDerivAt": [
+  "ForwardConeLaplace.coneLaplace_hasFDerivAt": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "hasFPowerSeriesOnBall_coneLaplace": [
+  "ForwardConeLaplace.hasFPowerSeriesOnBall_coneLaplace": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "analyticOnNhd_coneLaplace": [
+  "ForwardConeLaplace.analyticOnNhd_coneLaplace": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "naive_norm_bound_false": [
+  "ForwardConeLaplace.naive_norm_bound_false": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "analyticOnNhd_coneLaplace_line": [
+  "ForwardConeLaplace.analyticOnNhd_coneLaplace_line": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "continuousOn_coneLaplace_closedTube": [
+  "ForwardConeLaplace.continuousOn_coneLaplace_closedTube": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "norm_coneLaplace_le": [
+  "ForwardConeLaplace.norm_coneLaplace_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "norm_coneLaplace_le_margin": [
+  "ForwardConeLaplace.norm_coneLaplace_le_margin": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "tendsto_coneLaplace_smeared": [
+  "ForwardConeLaplace.tendsto_coneLaplace_smeared": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "smeared_boundary_eq_spectral": [
+  "ForwardConeLaplace.smeared_boundary_eq_spectral": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "smeared_approach_eq_spectral": [
+  "ForwardConeLaplace.smeared_approach_eq_spectral": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "coneLaplace_map_spatialReflect": [
+  "ForwardConeLaplace.coneLaplace_map_spatialReflect": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "support_hypothesis_load_bearing": [
+  "ForwardConeLaplace.support_hypothesis_load_bearing": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "closed_tube_hypothesis_load_bearing": [
+  "ForwardConeLaplace.closed_tube_hypothesis_load_bearing": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ForwardConeLaplace.past_side_limit_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ForwardConeLaplace.closed_tube_derivative_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ForwardConeLaplaceW3.forwardLightCone_eq_closedForwardCone": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ForwardConeLaplaceW3.forwardTube_eq_lorentz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ForwardConeLaplaceW3.coneLaplace_hasFDerivAt_W3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ForwardConeLaplaceW3.analyticOn_coneLaplace_W3": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ForwardConeLaplaceW3.tendsto_coneLaplace_smeared_W3": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ]
  },
- "assert_pure_kernel": [
-  "lorentzInner_self",
-  "lorentzInner_apply",
-  "mem_forwardLightCone_iff",
-  "open_cone_iff",
-  "isClosed_forwardLightCone",
-  "pairing_lower",
-  "abs_coord_le",
-  "spatialReflect_mem",
-  "forwardTube_eq",
-  "isOpen_forwardTube",
-  "isClosed_closedForwardTube",
-  "norm_phase",
-  "norm_phase_le_one",
-  "norm_phaseForm_le",
-  "hasFDerivAt_phase",
-  "norm_derivative_le",
-  "integrable_phase",
-  "coneLaplace_hasFDerivAt",
-  "differentiableOn_coneLaplace",
-  "analyticOnNhd_coneLaplace_line",
-  "continuousOn_coneLaplace_closedTube",
-  "norm_coneLaplace_le",
-  "norm_coneLaplace_le_margin",
-  "coneLaplace_map_spatialReflect",
-  "ae_map_spatialReflect",
-  "phase_spatialReflect_realPoint",
-  "approach_mem",
-  "phase_approach",
-  "continuous_coneLaplace_realPoint",
-  "tendsto_coneLaplace_approach",
-  "tendsto_coneLaplace_smeared_Ici",
-  "tendsto_coneLaplace_smeared",
-  "smeared_boundary_eq_spectral",
-  "smeared_approach_eq_spectral",
-  "phasePower_apply_const",
-  "norm_phasePower_le",
-  "continuous_phasePower",
-  "norm_seriesTerm_le",
-  "scalar_bound",
-  "scalar_bound_const",
-  "tsum_bound",
-  "integrable_seriesTerm",
-  "coneLaplaceSeries_apply_const",
-  "phase_add",
-  "hasSum_seriesTerm",
-  "hasFPowerSeriesOnBall_coneLaplace",
-  "analyticAt_coneLaplace",
-  "analyticOnNhd_coneLaplace",
-  "analyticOn_coneLaplace",
-  "naive_norm_bound_false",
-  "spatialNorm_nonneg",
-  "spatialNorm_sq",
-  "continuous_margin",
-  "continuous_spatialReflect",
-  "continuous_imPart",
-  "mem_forwardTube_iff",
-  "mem_closedForwardTube_iff",
-  "forwardTube_subset_closed",
-  "continuous_phase_left",
-  "continuous_phase_right",
-  "norm_phase_le_exp_margin",
-  "phaseForm_apply",
-  "continuous_phaseForm",
-  "imPart_approach",
-  "approach_zero",
-  "smul_mem_forwardLightCone",
-  "realPoint_mem",
-  "continuous_approach_eps",
-  "continuous_approach",
-  "continuous_realPoint",
-  "norm_phase_realPoint",
-  "continuous_seriesTerm",
-  "seriesTerm_apply_const",
-  "coneLaplace_dirac",
-  "ae_dirac_mem",
-  "timeI_mem_forwardTube",
-  "nullMomentum_mem",
-  "support_hypothesis_load_bearing",
-  "closed_tube_hypothesis_load_bearing",
-  "coneLaplace_null"
- ],
+ "assert_pure_kernel": {
+  "module": [
+   "minkowskiPair_self",
+   "mem_closedForwardCone_iff",
+   "open_cone_iff",
+   "isClosed_closedForwardCone",
+   "pairing_lower",
+   "abs_coord_le",
+   "spatialReflect_mem",
+   "isOpen_forwardTube",
+   "isClosed_closedForwardTube",
+   "norm_phase",
+   "norm_phase_le_one",
+   "norm_phaseForm_le",
+   "hasFDerivAt_phase",
+   "norm_derivative_le",
+   "integrable_phase",
+   "coneLaplace_hasFDerivAt",
+   "differentiableOn_coneLaplace",
+   "analyticOnNhd_coneLaplace_line",
+   "continuousOn_coneLaplace_closedTube",
+   "norm_coneLaplace_le",
+   "norm_coneLaplace_le_margin",
+   "coneLaplace_map_spatialReflect",
+   "ae_map_spatialReflect",
+   "phase_spatialReflect_realPoint",
+   "approach_mem",
+   "phase_approach",
+   "continuous_coneLaplace_realPoint",
+   "tendsto_coneLaplace_approach",
+   "tendsto_coneLaplace_smeared_Ici",
+   "tendsto_coneLaplace_smeared",
+   "smeared_boundary_eq_spectral",
+   "smeared_approach_eq_spectral",
+   "phasePower_apply_const",
+   "norm_phasePower_le",
+   "continuous_phasePower",
+   "norm_seriesTerm_le",
+   "scalar_bound",
+   "scalar_bound_const",
+   "tsum_bound",
+   "integrable_seriesTerm",
+   "coneLaplaceSeries_apply_const",
+   "phase_add",
+   "hasSum_seriesTerm",
+   "hasFPowerSeriesOnBall_coneLaplace",
+   "analyticAt_coneLaplace",
+   "analyticOnNhd_coneLaplace",
+   "analyticOn_coneLaplace",
+   "naive_norm_bound_false",
+   "spatialNorm_nonneg",
+   "spatialNorm_sq",
+   "continuous_margin",
+   "continuous_spatialReflect",
+   "continuous_imPart",
+   "mem_forwardTube_iff",
+   "mem_closedForwardTube_iff",
+   "forwardTube_subset_closed",
+   "continuous_phase_left",
+   "continuous_phase_right",
+   "norm_phase_le_exp_margin",
+   "phaseForm_apply",
+   "continuous_phaseForm",
+   "imPart_approach",
+   "approach_zero",
+   "smul_mem_closedForwardCone",
+   "realPoint_mem",
+   "continuous_approach_eps",
+   "continuous_approach",
+   "continuous_realPoint",
+   "norm_phase_realPoint",
+   "continuous_seriesTerm",
+   "seriesTerm_apply_const",
+   "coneLaplace_dirac",
+   "ae_dirac_mem",
+   "timeI_mem_forwardTube",
+   "timeDir_mem",
+   "support_hypothesis_load_bearing",
+   "closed_tube_hypothesis_load_bearing",
+   "heavyPoint_mem",
+   "heavyTail_univ",
+   "heavyTail_real_univ",
+   "ae_heavyTail",
+   "coneLaplace_heavyTail_realPoint_zero",
+   "norm_phase_heavyPoint_approach",
+   "two_pow_le_exp",
+   "not_integrable_heavyTail_past",
+   "coneLaplace_heavyTail_past",
+   "tendsto_heavyTail_past",
+   "past_side_limit_false",
+   "closed_tube_derivative_false",
+   "nullMomentum_mem",
+   "coneLaplace_null"
+  ],
+  "bridge (META, not in build)": [
+   "lorentzInner_self_eq_minkowskiSq",
+   "lorentzInner_eq_minkowskiPair",
+   "forwardLightCone_eq_closedForwardCone",
+   "forwardTube_eq_lorentz",
+   "closedForwardTube_eq_lorentz",
+   "phase_spatialReflect_realPoint_lorentz",
+   "ae_closedForwardCone_of_W3",
+   "coneLaplace_hasFDerivAt_W3",
+   "analyticOn_coneLaplace_W3",
+   "continuousOn_coneLaplace_W3",
+   "norm_coneLaplace_le_W3",
+   "tendsto_coneLaplace_smeared_W3"
+  ]
+ },
  "controls": [
-  {
-   "name": "MutantSmearedPast",
-   "kind": "mutant (compile must fail)",
-   "expected": "elaboration error: boundary limit claimed from the past (nhdsWithin Iio 0) with the original proof",
-   "observed": "exit 1: .scratch-work/MutantSmearedPast.lean:13:23: error: Application type mismatch: The argument"
-  },
-  {
-   "name": "MutantClosedDeriv",
-   "kind": "mutant (compile must fail)",
-   "expected": "elaboration error: complex derivative claimed on the closed tube with the original proof",
-   "observed": "exit 1: .scratch-work/MutantClosedDeriv.lean:9:64: error: Application type mismatch: The argument"
-  },
-  {
-   "name": "MutantNoSupport",
-   "kind": "mutant (compile must fail)",
-   "expected": "elaboration error: norm bound with the cone-support hypothesis dropped",
-   "observed": "exit 1: .scratch-work/MutantNoSupport.lean:10:57: error: Tactic `assumption` failed"
-  },
   {
    "name": "support_hypothesis_load_bearing",
    "kind": "kernel counterexample (proved theorem)",
    "expected": "unit mass at (-1,0,0,0), outside the cone, violates the norm bound at (i,0,0,0)",
-   "observed": "proved: (i,0,0,0) is in the open tube and mu(R^4) = 1 < ||F(i,0,0,0)|| = e; axioms propext/Classical.choice/Quot.sound"
+   "observed": "proved: (i,0,0,0) in the open tube and mu(R^4) = 1 < ||F(i,0,0,0)|| = e; axioms propext/Classical.choice/Quot.sound"
   },
   {
    "name": "naive_norm_bound_false",
    "kind": "kernel negation of the naive variant",
-   "expected": "the norm bound quantified over all finite measures without the support hypothesis is false",
+   "expected": "the norm bound over all finite measures without the support hypothesis is false",
    "observed": "proved: not (forall mu finite, z in closed tube -> ||F z|| <= mu(R^4))"
   },
   {
@@ -232,110 +316,190 @@
    "observed": "proved: (-i,0,0,0) not in closed tube and 1 < ||F(-i,0,0,0)|| = e"
   },
   {
+   "name": "past_side_limit_false",
+   "kind": "kernel negation of the past-side variant of tendsto_coneLaplace_smeared (new in round 2)",
+   "expected": "the smeared boundary limit with eps -> 0- (nhdsWithin Iio 0) is false for some finite cone measure",
+   "observed": "proved for heavyTail = sum_n 2^-n delta_(n^2,0,0,0), eta = (1,0,0,0), nu = delta_0, g = 1: the left limit is 0 (integral undefined below the boundary, not_integrable_heavyTail_past), the boundary value is 2; axioms propext/Classical.choice/Quot.sound"
+  },
+  {
+   "name": "closed_tube_derivative_false",
+   "kind": "kernel negation of the closed-tube variant of coneLaplace_hasFDerivAt (new in round 2)",
+   "expected": "complex differentiability on the whole closed tube is false for some finite cone measure",
+   "observed": "proved: for heavyTail, coneLaplace is not continuous at the real point 0 (value 2, values 0 along (i eps,0,0,0), eps<0), so not DifferentiableAt there; this negates the weaker DifferentiableAt form, so the HasFDerivAt form fails too"
+  },
+  {
+   "name": "heavyTail future-side example",
+   "kind": "positive control on the same measure",
+   "expected": "from the future side (nhdsWithin Ici 0) the same transform tends to 2",
+   "observed": "example elaborates via tendsto_coneLaplace_approach + coneLaplace_heavyTail_realPoint_zero"
+  },
+  {
    "name": "coneLaplace_null + examples",
    "kind": "non-degenerate positive instance (massless)",
-   "expected": "theorems apply to a lightlike Dirac mass, which the m > 0 template cannot reach",
-   "observed": "F = exp(i(z0+z1)) proved; coneLaplace_hasFDerivAt, continuousOn_coneLaplace_closedTube, tendsto_coneLaplace_smeared and analyticOn_coneLaplace (on CPTTheorem's literal tube set) instantiated by example"
+   "expected": "theorems apply to a lightlike Dirac mass, which the template as stated (hypothesis 0 < m) does not cover",
+   "observed": "F = exp(i(z0+z1)) proved; hasFDerivAt, continuousOn, smeared boundary values and analyticOn instantiated by example; the bridge instantiates analyticOn on CPTTheorem's literal tube"
+  },
+  {
+   "name": "architecture layer gate (simulated)",
+   "kind": "detector control",
+   "expected": "round-1 import set must go red; repaired import set must go green",
+   "observed": "round-1: 1 new upward edge (Analysis -> Physics.QFT.Axioms.WightmanAxioms); repaired: 0"
+  },
+  {
+   "name": "MutantClosedDeriv",
+   "kind": "proof-transfer control (secondary; compile must fail)",
+   "expected": "elaboration error: the original proof does not transfer to the mutated statement (complex derivative claimed on the closed tube). This alone does not show the mutated statement is false; the kernel controls above do that.",
+   "observed": "exit 1: META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantClosedDeriv.lean:12:64: error: Application type mismatch: The argument",
+   "path": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantClosedDeriv.lean",
+   "log": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantClosedDeriv.log"
+  },
+  {
+   "name": "MutantNoSupport",
+   "kind": "proof-transfer control (secondary; compile must fail)",
+   "expected": "elaboration error: the original proof does not transfer to the mutated statement (norm bound with the cone-support hypothesis dropped). This alone does not show the mutated statement is false; the kernel controls above do that.",
+   "observed": "exit 1: META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantNoSupport.lean:13:57: error: Tactic `assumption` failed",
+   "path": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantNoSupport.lean",
+   "log": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantNoSupport.log"
+  },
+  {
+   "name": "MutantSmearedPast",
+   "kind": "proof-transfer control (secondary; compile must fail)",
+   "expected": "elaboration error: the original proof does not transfer to the mutated statement (boundary limit claimed from the past side (nhdsWithin Iio 0)). This alone does not show the mutated statement is false; the kernel controls above do that.",
+   "observed": "exit 1: META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantSmearedPast.lean:16:23: error: Application type mismatch: The argument",
+   "path": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantSmearedPast.lean",
+   "log": "META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantSmearedPast.log"
   }
  ],
  "declarations": [
-  "lorentzInner_self",
-  "lorentzInner_apply",
-  "spatialNorm",
-  "margin",
-  "spatialNorm_nonneg",
-  "spatialNorm_sq",
-  "continuous_margin",
-  "mem_forwardLightCone_iff",
-  "open_cone_iff",
-  "isClosed_forwardLightCone",
-  "pairing_lower",
-  "abs_coord_le",
-  "spatialReflect",
-  "spatialReflect_mem",
-  "continuous_spatialReflect",
-  "imPart",
-  "continuous_imPart",
-  "forwardTube",
-  "closedForwardTube",
-  "forwardTube_eq",
-  "mem_forwardTube_iff",
-  "mem_closedForwardTube_iff",
-  "isOpen_forwardTube",
-  "isClosed_closedForwardTube",
-  "forwardTube_subset_closed",
-  "phase",
-  "norm_phase",
-  "continuous_phase_left",
-  "continuous_phase_right",
-  "norm_phase_le_exp_margin",
-  "norm_phase_le_one",
-  "phaseForm",
-  "phaseForm_apply",
-  "continuous_phaseForm",
-  "norm_phaseForm_le",
-  "hasFDerivAt_phase",
-  "norm_derivative_le",
-  "coneLaplace",
-  "coneLaplaceDeriv",
-  "integrable_phase",
-  "coneLaplace_hasFDerivAt",
-  "differentiableOn_coneLaplace",
-  "analyticOnNhd_coneLaplace_line",
-  "continuousOn_coneLaplace_closedTube",
-  "norm_coneLaplace_le",
-  "norm_coneLaplace_le_margin",
-  "coneLaplace_map_spatialReflect",
-  "ae_map_spatialReflect",
-  "realPoint",
-  "approach",
-  "phase_spatialReflect_realPoint",
-  "imPart_approach",
-  "approach_zero",
-  "smul_mem_forwardLightCone",
-  "approach_mem",
-  "realPoint_mem",
-  "continuous_approach_eps",
-  "continuous_approach",
-  "continuous_realPoint",
-  "norm_phase_realPoint",
-  "phase_approach",
-  "continuous_coneLaplace_realPoint",
-  "tendsto_coneLaplace_approach",
-  "tendsto_coneLaplace_smeared_Ici",
-  "tendsto_coneLaplace_smeared",
-  "smeared_boundary_eq_spectral",
-  "smeared_approach_eq_spectral",
-  "phasePower",
-  "phasePower_apply_const",
-  "norm_phasePower_le",
-  "continuous_phasePower",
-  "seriesTerm",
-  "continuous_seriesTerm",
-  "seriesTerm_apply_const",
-  "norm_seriesTerm_le",
-  "scalar_bound",
-  "scalar_bound_const",
-  "tsum_bound",
-  "coneLaplaceSeries",
-  "integrable_seriesTerm",
-  "coneLaplaceSeries_apply_const",
-  "phase_add",
-  "hasSum_seriesTerm",
-  "hasFPowerSeriesOnBall_coneLaplace",
-  "analyticAt_coneLaplace",
-  "analyticOnNhd_coneLaplace",
-  "analyticOn_coneLaplace",
-  "coneLaplace_dirac",
-  "ae_dirac_mem",
-  "timeI",
-  "timeI_mem_forwardTube",
-  "support_hypothesis_load_bearing",
-  "naive_norm_bound_false",
-  "closed_tube_hypothesis_load_bearing",
-  "nullMomentum",
-  "nullMomentum_mem",
-  "coneLaplace_null"
+  "PhysProof.ForwardConeLaplace.minkowskiSq",
+  "PhysProof.ForwardConeLaplace.minkowskiPair",
+  "PhysProof.ForwardConeLaplace.closedForwardCone",
+  "PhysProof.ForwardConeLaplace.spatialNorm",
+  "PhysProof.ForwardConeLaplace.margin",
+  "PhysProof.ForwardConeLaplace.spatialReflect",
+  "PhysProof.ForwardConeLaplace.imPart",
+  "PhysProof.ForwardConeLaplace.forwardTube",
+  "PhysProof.ForwardConeLaplace.closedForwardTube",
+  "PhysProof.ForwardConeLaplace.phase",
+  "PhysProof.ForwardConeLaplace.phaseForm",
+  "PhysProof.ForwardConeLaplace.coneLaplace",
+  "PhysProof.ForwardConeLaplace.coneLaplaceDeriv",
+  "PhysProof.ForwardConeLaplace.realPoint",
+  "PhysProof.ForwardConeLaplace.approach",
+  "PhysProof.ForwardConeLaplace.phasePower",
+  "PhysProof.ForwardConeLaplace.seriesTerm",
+  "PhysProof.ForwardConeLaplace.coneLaplaceSeries",
+  "PhysProof.ForwardConeLaplace.timeI",
+  "PhysProof.ForwardConeLaplace.timeDir",
+  "PhysProof.ForwardConeLaplace.heavyPoint",
+  "PhysProof.ForwardConeLaplace.heavyTail",
+  "PhysProof.ForwardConeLaplace.isFiniteMeasure_heavyTail",
+  "PhysProof.ForwardConeLaplace.nullMomentum",
+  "PhysProof.ForwardConeLaplace.minkowskiPair_self",
+  "PhysProof.ForwardConeLaplace.spatialNorm_nonneg",
+  "PhysProof.ForwardConeLaplace.spatialNorm_sq",
+  "PhysProof.ForwardConeLaplace.continuous_margin",
+  "PhysProof.ForwardConeLaplace.mem_closedForwardCone_iff",
+  "PhysProof.ForwardConeLaplace.open_cone_iff",
+  "PhysProof.ForwardConeLaplace.isClosed_closedForwardCone",
+  "PhysProof.ForwardConeLaplace.pairing_lower",
+  "PhysProof.ForwardConeLaplace.abs_coord_le",
+  "PhysProof.ForwardConeLaplace.spatialReflect_mem",
+  "PhysProof.ForwardConeLaplace.continuous_spatialReflect",
+  "PhysProof.ForwardConeLaplace.continuous_imPart",
+  "PhysProof.ForwardConeLaplace.mem_forwardTube_iff",
+  "PhysProof.ForwardConeLaplace.mem_closedForwardTube_iff",
+  "PhysProof.ForwardConeLaplace.isOpen_forwardTube",
+  "PhysProof.ForwardConeLaplace.isClosed_closedForwardTube",
+  "PhysProof.ForwardConeLaplace.forwardTube_subset_closed",
+  "PhysProof.ForwardConeLaplace.norm_phase",
+  "PhysProof.ForwardConeLaplace.continuous_phase_left",
+  "PhysProof.ForwardConeLaplace.continuous_phase_right",
+  "PhysProof.ForwardConeLaplace.norm_phase_le_exp_margin",
+  "PhysProof.ForwardConeLaplace.norm_phase_le_one",
+  "PhysProof.ForwardConeLaplace.phaseForm_apply",
+  "PhysProof.ForwardConeLaplace.continuous_phaseForm",
+  "PhysProof.ForwardConeLaplace.norm_phaseForm_le",
+  "PhysProof.ForwardConeLaplace.hasFDerivAt_phase",
+  "PhysProof.ForwardConeLaplace.norm_derivative_le",
+  "PhysProof.ForwardConeLaplace.integrable_phase",
+  "PhysProof.ForwardConeLaplace.coneLaplace_hasFDerivAt",
+  "PhysProof.ForwardConeLaplace.differentiableOn_coneLaplace",
+  "PhysProof.ForwardConeLaplace.analyticOnNhd_coneLaplace_line",
+  "PhysProof.ForwardConeLaplace.continuousOn_coneLaplace_closedTube",
+  "PhysProof.ForwardConeLaplace.norm_coneLaplace_le",
+  "PhysProof.ForwardConeLaplace.norm_coneLaplace_le_margin",
+  "PhysProof.ForwardConeLaplace.coneLaplace_map_spatialReflect",
+  "PhysProof.ForwardConeLaplace.ae_map_spatialReflect",
+  "PhysProof.ForwardConeLaplace.phase_spatialReflect_realPoint",
+  "PhysProof.ForwardConeLaplace.imPart_approach",
+  "PhysProof.ForwardConeLaplace.approach_zero",
+  "PhysProof.ForwardConeLaplace.smul_mem_closedForwardCone",
+  "PhysProof.ForwardConeLaplace.approach_mem",
+  "PhysProof.ForwardConeLaplace.realPoint_mem",
+  "PhysProof.ForwardConeLaplace.continuous_approach_eps",
+  "PhysProof.ForwardConeLaplace.continuous_approach",
+  "PhysProof.ForwardConeLaplace.continuous_realPoint",
+  "PhysProof.ForwardConeLaplace.norm_phase_realPoint",
+  "PhysProof.ForwardConeLaplace.phase_approach",
+  "PhysProof.ForwardConeLaplace.continuous_coneLaplace_realPoint",
+  "PhysProof.ForwardConeLaplace.tendsto_coneLaplace_approach",
+  "PhysProof.ForwardConeLaplace.tendsto_coneLaplace_smeared_Ici",
+  "PhysProof.ForwardConeLaplace.tendsto_coneLaplace_smeared",
+  "PhysProof.ForwardConeLaplace.smeared_boundary_eq_spectral",
+  "PhysProof.ForwardConeLaplace.smeared_approach_eq_spectral",
+  "PhysProof.ForwardConeLaplace.phasePower_apply_const",
+  "PhysProof.ForwardConeLaplace.norm_phasePower_le",
+  "PhysProof.ForwardConeLaplace.continuous_phasePower",
+  "PhysProof.ForwardConeLaplace.continuous_seriesTerm",
+  "PhysProof.ForwardConeLaplace.seriesTerm_apply_const",
+  "PhysProof.ForwardConeLaplace.norm_seriesTerm_le",
+  "PhysProof.ForwardConeLaplace.scalar_bound",
+  "PhysProof.ForwardConeLaplace.scalar_bound_const",
+  "PhysProof.ForwardConeLaplace.tsum_bound",
+  "PhysProof.ForwardConeLaplace.integrable_seriesTerm",
+  "PhysProof.ForwardConeLaplace.coneLaplaceSeries_apply_const",
+  "PhysProof.ForwardConeLaplace.phase_add",
+  "PhysProof.ForwardConeLaplace.hasSum_seriesTerm",
+  "PhysProof.ForwardConeLaplace.hasFPowerSeriesOnBall_coneLaplace",
+  "PhysProof.ForwardConeLaplace.analyticAt_coneLaplace",
+  "PhysProof.ForwardConeLaplace.analyticOnNhd_coneLaplace",
+  "PhysProof.ForwardConeLaplace.analyticOn_coneLaplace",
+  "PhysProof.ForwardConeLaplace.coneLaplace_dirac",
+  "PhysProof.ForwardConeLaplace.ae_dirac_mem",
+  "PhysProof.ForwardConeLaplace.timeI_mem_forwardTube",
+  "PhysProof.ForwardConeLaplace.timeDir_mem",
+  "PhysProof.ForwardConeLaplace.support_hypothesis_load_bearing",
+  "PhysProof.ForwardConeLaplace.naive_norm_bound_false",
+  "PhysProof.ForwardConeLaplace.closed_tube_hypothesis_load_bearing",
+  "PhysProof.ForwardConeLaplace.heavyPoint_mem",
+  "PhysProof.ForwardConeLaplace.heavyTail_univ",
+  "PhysProof.ForwardConeLaplace.heavyTail_real_univ",
+  "PhysProof.ForwardConeLaplace.ae_heavyTail",
+  "PhysProof.ForwardConeLaplace.coneLaplace_heavyTail_realPoint_zero",
+  "PhysProof.ForwardConeLaplace.norm_phase_heavyPoint_approach",
+  "PhysProof.ForwardConeLaplace.two_pow_le_exp",
+  "PhysProof.ForwardConeLaplace.not_integrable_heavyTail_past",
+  "PhysProof.ForwardConeLaplace.coneLaplace_heavyTail_past",
+  "PhysProof.ForwardConeLaplace.tendsto_heavyTail_past",
+  "PhysProof.ForwardConeLaplace.past_side_limit_false",
+  "PhysProof.ForwardConeLaplace.closed_tube_derivative_false",
+  "PhysProof.ForwardConeLaplace.nullMomentum_mem",
+  "PhysProof.ForwardConeLaplace.coneLaplace_null"
+ ],
+ "bridge_declarations_not_in_build": [
+  "PhysProof.ForwardConeLaplaceW3.lorentzInner_self_eq_minkowskiSq",
+  "PhysProof.ForwardConeLaplaceW3.lorentzInner_eq_minkowskiPair",
+  "PhysProof.ForwardConeLaplaceW3.forwardLightCone_eq_closedForwardCone",
+  "PhysProof.ForwardConeLaplaceW3.forwardTube_eq_lorentz",
+  "PhysProof.ForwardConeLaplaceW3.closedForwardTube_eq_lorentz",
+  "PhysProof.ForwardConeLaplaceW3.phase_spatialReflect_realPoint_lorentz",
+  "PhysProof.ForwardConeLaplaceW3.ae_closedForwardCone_of_W3",
+  "PhysProof.ForwardConeLaplaceW3.coneLaplace_hasFDerivAt_W3",
+  "PhysProof.ForwardConeLaplaceW3.analyticOn_coneLaplace_W3",
+  "PhysProof.ForwardConeLaplaceW3.continuousOn_coneLaplace_W3",
+  "PhysProof.ForwardConeLaplaceW3.norm_coneLaplace_le_W3",
+  "PhysProof.ForwardConeLaplaceW3.tendsto_coneLaplace_smeared_W3"
  ],
  "targets": {
   "coneLaplace mu z": "def coneLaplace",
@@ -343,23 +507,64 @@
   "continuousOn_coneLaplace_closedTube": "continuousOn_coneLaplace_closedTube",
   "norm bound": "norm_coneLaplace_le, norm_coneLaplace_le_margin",
   "tendsto_coneLaplace_smeared": "tendsto_coneLaplace_smeared (+ _Ici, smeared_boundary_eq_spectral, smeared_approach_eq_spectral)",
-  "beyond the item": "hasFPowerSeriesOnBall_coneLaplace, analyticAt/analyticOnNhd/analyticOn_coneLaplace (several-variable analyticity); coneLaplace_map_spatialReflect and phase_spatialReflect_realPoint (Lorentz-convention bridge)"
+  "beyond the item": "hasFPowerSeriesOnBall_coneLaplace and analyticAt/analyticOnNhd/analyticOn_coneLaplace (several-variable analyticity); spatial-reflection convention bridge; kernel counterexamples past_side_limit_false and closed_tube_derivative_false"
  },
  "root_import": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplace",
- "imports_note": "Only Mathlib modules plus PhysProof.Physics.QFT.Axioms.WightmanAxioms (for forwardLightCone; it declares no axioms) and PhysProof.Util.AssertPureKernel. No Fock-space module, no AxiomCarriers, no AssertNativeCount.",
- "limitations": [
-  "Finite positive measures only: vector spectral measures <psi, E(.) psi> are covered; the tempered (infinite) Kallen-Lehmann measure of an unsmeared Wightman two-point function is not.",
-  "One complex 4-vector variable (two-point function in its difference variable); no n-point tube.",
-  "Phase convention is all-plus exp(i sum q_i z_i) as in FreeScalarMassiveJointSupport.tubeSymbol; the Lorentz convention is reached through spatialReflect (proved), polarization to complex measures is not formalized.",
-  "Power-series radius margin(Im z)/8 is a convenient lower bound, not optimal.",
-  "Does NOT retire wightman_forward_tube_analyticity_axiom and does not discharge FOLLOWUPS RQ-5: no WightmanTheory's smeared Wightman function is identified with a cone-supported spectral measure. The analytic conjunct of WightmanForwardTubeProperty is an existential that a constant already inhabits; this module only supplies analytic functions on the same literal tube set.",
-  "Boundary values are proved against L^1(nu) test functions for an arbitrary measure nu (Lebesgue included), not as tempered distributions on Schwartz space."
+ "imports_note": "Round 2: Mathlib modules plus PhysProof.Util.AssertPureKernel only (layer 0). The round-1 import of PhysProof.Physics.QFT.Axioms.WightmanAxioms is gone. No Fock-space module, no AxiomCarriers, no AssertNativeCount. The META bridge imports the module, WightmanAxioms, MinkowskiCausal and AssertPureKernel.",
+ "review_round_2": [
+  {
+   "issue": "major: upward import edge Analysis -> Physics.QFT.Axioms.WightmanAxioms (architecture-layer gate red)",
+   "fix": "Module rewritten on Mathlib only: closedForwardCone, forwardTube, minkowskiSq, minkowskiPair in coordinates. Statements keep their strength; the cone hypothesis is now hmu : forall^ae q, q in closedForwardCone. The identification closedForwardCone = PhysProof.forwardLightCone, the tube = CPTTheorem literal tube, the Lorentz-form phase, and W3 restatements of the headline theorems are in META/.../ForwardConeLaplaceW3Bridge.lean, lean-checked against the module olean but not in the build. Gate simulated: 1 new edge -> 0."
+  },
+  {
+   "issue": "minor: round-1 commit message and summary said the template needed m > 0 for the derivative bound",
+   "fix": "Correction recorded here and in the module header: derivativeSymbol_bound carries no hypothesis on m and massiveBand 0 is the closed cone; 0 < m enters through cutSymbol_le_one. Pushed history not rewritten. The integrator should not repeat the round-1 phrase."
+  },
+  {
+   "issue": "minor: automatic celebration caption called this frontier mathematics",
+   "fix": "Module header now says it is the classical easy direction (Streater-Wightman ch. 2-3; Reed-Simon II ch. IX) formalized for finite measures; a depth-1 correction event says the same. The caption generator (scripts/svg_physics_common.py fallback) is not an owned path; raised here for the integrator."
+  },
+  {
+   "issue": "minor: audience events cut at 600 chars dropped caveats",
+   "fix": "Round-2 correction event leads with the scope caveat and stays at 488 characters."
+  },
+  {
+   "issue": "minor: margin docstring said distance",
+   "fix": "Now: depth y0 - |y|, which for y in the closed cone is sqrt 2 times the Euclidean distance to the boundary."
+  },
+  {
+   "issue": "minor: mutant controls untracked and only proof-transfer",
+   "fix": "Committed under META/.../controls/ with logs, labelled proof-transfer controls; the past-side and closed-tube-derivative variants now have kernel counterexamples (past_side_limit_false, closed_tube_derivative_false)."
+  },
+  {
+   "issue": "minor: helper lorentzInner_apply duplicated PhysProof.lorentzInner_apply",
+   "fix": "Removed from the module (it no longer mentions lorentzInner); the bridge reuses PhysProof.lorentzInner_apply from MinkowskiCausal."
+  },
+  {
+   "issue": "minor: no classical-content line in the header",
+   "fix": "Added, including what is not provided: the tempered-distribution multi-variable Paley-Wiener statement named in the axiom retirement referent, and the converse."
+  }
  ],
- "uncertainty": "Low for the Lean content: the file elaborates with 0 errors and 0 warnings against main's build (lean-check.sh, lakefile options applied), all #print axioms show only propext/Classical.choice/Quot.sound, and assert_pure_kernel guards every public theorem. Checked only with the single-file lean-check against main's oleans, not with a full lake build or the integrator's detectors; the root import is not added (integrator's job). Pre-commit hook printed a sorry-db drift WARN (not a block) that I did not act on because .sorry-db is not an owned path.",
- "events_emitted": 11,
+ "corrections": [
+  "Round 1 (commit 52e14ef50 message and the round-1 summary) said the cone-pairing bound gives the derivative estimate with no mass gap, which is what the massive template needed m > 0 for. That is false: FreeScalarFutureTubeCorrelation.derivativeSymbol_bound has no hypothesis on m; 0 < m enters only through cutSymbol_le_one (integrability).",
+  "The 2026-11-16T00:55Z celebration figure caption (fallback PRINCIPLE frontier string) overstates novelty: this is a first in-project formalization of a classical theorem."
+ ],
+ "limitations": [
+  "Finite positive measures only: vector spectral measures <psi, E(.) psi> are covered; the tempered (infinite) Kallen-Lehmann measure of an unsmeared Wightman two-point function is not. Polarization to complex measures is not formalized.",
+  "One complex 4-vector variable (two-point function in its difference variable); no n-point tube.",
+  "Boundary values are proved against L^1(nu) test functions for an arbitrary measure nu (Lebesgue included), not as tempered distributions on Schwartz space.",
+  "Power-series radius margin(Im z)/8 is a convenient lower bound, not optimal.",
+  "The cone and tube are coordinate definitions. Their identification with PhysProof.forwardLightCone and with CPTTheorem.WightmanForwardTubeProperty's tube is proved only in the META bridge file, which is not in the build; landing it needs a claim on a Physics path (suggested PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean).",
+  "Does NOT retire wightman_forward_tube_analyticity_axiom and does not discharge FOLLOWUPS RQ-5: no WightmanTheory's Wightman function is identified with a cone-supported spectral measure; the analytic conjunct of WightmanForwardTubeProperty is an existential a constant already inhabits.",
+  "past_side_limit_false and closed_tube_derivative_false refute the Lean statements, using Lean's 0 value for a non-integrable Bochner integral below the boundary; they do not formalize that the real boundary is a natural boundary of heavyTail's transform.",
+  "Classical mathematics: the easy (support => holomorphy) direction for finite measures. Not provided: the tempered-distribution version and the converse."
+ ],
+ "uncertainty": "Low for the Lean content: the module and the META bridge elaborate with 0 errors and 0 warnings in the loop's single-file lean-check against main's build (lakefile options applied); every #print axioms shows only propext/Classical.choice/Quot.sound; assert_pure_kernel guards all 91 module theorems and all 12 bridge theorems. Checked only with single-file lean-check, not a full lake build; the layer gate was simulated in Python on the live graph rather than run through gates.sh; the root import is the integrator's job.",
+ "events_emitted": 15,
  "commits": [
   "52e14ef50 module: transform, derivative, continuity, bounds, boundary values, controls",
   "1da5c6ed7 several-variable analyticity by the exponential series, spatial-reflection bridge",
-  "(this commit) assert_pure_kernel on every theorem + receipt"
+  "c5ae4830b assert_pure_kernel on every theorem + receipt",
+  "(round 2) Mathlib-only module, kernel counterexamples, META bridge and controls, receipt"
  ]
 }

@@ -1,0 +1,9 @@
+META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantNoSupport.lean:13:57: error: Tactic `assumption` failed
+
+μ : Measure (Fin 4 → ℝ)
+inst✝ : IsFiniteMeasure μ
+z : Fin 4 → ℂ
+hz : z ∈ closedForwardTube
+q : Fin 4 → ℝ
+⊢ q ∈ closedForwardCone
+exit 1
