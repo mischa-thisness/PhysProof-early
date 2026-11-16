@@ -1137,6 +1137,7 @@ import PhysProof.Analysis.Distribution.SchwartzCutoffApproximation
 import PhysProof.Analysis.Measure.GaussianTimeLocalization
 import PhysProof.Analysis.Measure.GaussianCylindrical
 import PhysProof.Analysis.Measure.RapidDecreaseNuclear
+import PhysProof.Analysis.Measure.RapidDecreaseWhiteNoise
 import PhysProof.Analysis.ContinuousKernelCompact
 import PhysProof.Analysis.JentzschSimplicity
 import PhysProof.Foundations.Pregeometry.FourQutritPerfectTensor
@@ -1158,6 +1159,7 @@ import PhysProof.Physics.QFT.Constructive.TransferMatrixL2
 import PhysProof.Physics.QFT.Constructive.WilsonTemporalTransfer
 import PhysProof.Physics.QFT.Constructive.WilsonTransferL2Compact
 import PhysProof.Physics.QFT.Constructive.WilsonTransferL2Real
+import PhysProof.Physics.QFT.Constructive.WilsonGramPerronFrobenius
 import PhysProof.Physics.QFT.FreeField.FreeScalarCompactSmearingApproximation
 import PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction
 import PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeGeometry
