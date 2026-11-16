@@ -24,6 +24,9 @@ free scalar theory `WightmanTie.freeWightman m hm` (pure kernel, no project axio
 * `freeWightman_reconstruction_instance`: at `T = yukawaSchwartzTwoPoint (2πm) _` the hypotheses
   of `SchwartzOSReconstructionWithMassGapSpec Unit` hold and its conclusion holds, witnessed by
   `freeWightman m hm` itself (`isNontrivial`, `hasMassGap (2πm)`, the tie).
+* `zeroFieldTheory_schwartzTwoPointTie`, `zeroFieldTheory_euclidean_massGap` (scope control): the
+  same tie, and the same existential mass-gap form, hold for the theory with every field zero,
+  which is not nontrivial. The tie fixes the vacuum and the Hamiltonian, not the fields.
 * `not_schwartzTwoPointTie_yukawa_of_lt` (negative control): for `0 < M < 2πm` no map `R` at
   all ties `yukawaSchwartzTwoPoint M` to `freeWightman m hm`. In particular the mass parameter
   fails (`not_schwartzTwoPointTie_yukawa_mass_parameter`). A tie vector is orthogonal to the
@@ -59,7 +62,12 @@ The tie's map is `R f = Ψ[(2π)^{-1/2} ℒ_{2πm} f]` (`yukawaFockVector`), wit
   from the Laplace modes of the test functions, not from the theory's fields, so this module
   ties the **vacuum and the Hamiltonian** of `freeWightman` to the Yukawa input. It does not show
   that the Wightman fields of `freeWightman`, Wick-rotated, give `yukawaSchwartzTwoPoint`.
-  `WightmanTie.free_net_realizes_zero_field` shows the same blind spot for net realizations.
+  The blind spot is compiled here, not only stated: `zeroFieldTheory_schwartzTwoPointTie` ties
+  the same Yukawa input, with the same map, to `WightmanTie.zeroFieldTheory (freeWightman m hm)`,
+  whose fields are all zero and which is proved not nontrivial; `zeroFieldTheory_euclidean_massGap`
+  does the same for the existential form. `WightmanTie.free_net_realizes_zero_field` shows the
+  same blind spot for net realizations. Only `freeWightman_reconstruction_instance` reaches the
+  fields, through its separate `isNontrivial` conjunct, and that conjunct is not tied to `T`.
 * The Yukawa mass is pinned only from below: masses `M < 2πm` are refuted, `M = 2πm` is
   realized, and masses `M > 2πm` are neither realized nor refuted here.
 * Only the two-point sector (`S₁ = 0`, `S₂`) is tied. Higher Schwinger functions and the
@@ -69,9 +77,13 @@ The tie's map is `R f = Ψ[(2π)^{-1/2} ℒ_{2πm} f]` (`yukawaFockVector`), wit
   case the tie uses. For other `f` the definition returns `0` by convention when
   square-integrability fails; square-integrability for all Schwartz `f` is not proved here.
 * `Reconstruction.lean`'s `Wightman_massGap_implies_OS_massGap` is untouched: its conclusion
-  lives in the legacy `OSTheory`, which collapses. This module is a non-degenerate *instance* of
-  the repaired, Schwartz-domain direction on the one theory the repo constructs; it is not the
-  general Wightman-to-OS theorem.
+  lives in the legacy `OSTheory`, which collapses. No Schwartz-domain restatement of that
+  Wightman-to-OS theorem is stated anywhere in the tree. What this module gives is narrower and
+  is about one theory, the repo's free scalar theory `freeWightman` (proved `isNontrivial`):
+  `freeWightman_reconstruction_instance` is one instance of the OS-to-Wightman specification
+  `SchwartzOSReconstructionWithMassGapSpec`, and `freeWightman_euclidean_massGap` has the form a
+  Schwartz-domain restatement of `Wightman_massGap_implies_OS_massGap` would conclude for this one
+  theory. Neither is a general Wightman-to-OS theorem.
 -/
 
 noncomputable section
@@ -541,10 +553,11 @@ theorem offDiagIntegralB_heat_yukawaFockVector {f g : 𝓢₄} (hf : PositiveTim
   rw [h, RCLike.inner_apply]
   ring
 
-/-- **Free-field instance of the repaired Wightman-to-OS tie.** The free massive scalar theory
+/-- **Free-field instance of `SchwartzTwoPointTie`.** The free massive scalar theory
 `freeWightman m hm` realizes the Euclidean Yukawa two-point function at mass `2πm`: there is a
 map `R` with vacuum, Gram, heat-semigroup and nonzero-excitation ties. It ties the vacuum and
-the Hamiltonian, not the fields (`SchwartzTwoPointTie` does not mention `fieldMap`). -/
+the Hamiltonian, not the fields (`SchwartzTwoPointTie` does not mention `fieldMap`); the same
+proof term ties the zero-field theory too (`zeroFieldTheory_schwartzTwoPointTie`). -/
 theorem freeScalar_schwartzTwoPointTie :
     SchwartzTwoPointTie (yukawaSchwartzTwoPoint (2 * Real.pi * m) (yukawaMass_pos m hm))
       (WightmanTie.freeWightman m hm) := by
@@ -575,9 +588,12 @@ theorem freeScalar_schwartzTwoPointTie :
     have hpos := yukawa_connected_variance_pos (yukawaMass_pos m hm)
     nlinarith
 
-/-- **Euclidean mass gap of the free Wightman theory.** Some Euclidean two-point input `T`
-satisfies `SchwartzOSMassGapHypotheses T (2πm)` and is tied to `freeWightman m hm`; the rate is
-the theory's sharp gap (`WightmanTie.freeWightman_hasMassGap_iff`). -/
+/-- **Euclidean mass gap of the free Wightman theory (vacuum and Hamiltonian only).** Some
+Euclidean two-point input `T` satisfies `SchwartzOSMassGapHypotheses T (2πm)` and is tied to
+`freeWightman m hm`; the rate is the theory's sharp gap (`WightmanTie.freeWightman_hasMassGap_iff`).
+The tie sees only the vacuum and the Hamiltonian: the same statement holds verbatim for
+`WightmanTie.zeroFieldTheory (freeWightman m hm)`, whose fields are all zero
+(`zeroFieldTheory_euclidean_massGap`). It says nothing about the Wick-rotated fields. -/
 theorem freeWightman_euclidean_massGap :
     ∃ T : SchwartzEuclideanTwoPoint, SchwartzOSMassGapHypotheses T (2 * Real.pi * m) ∧
       SchwartzTwoPointTie T (WightmanTie.freeWightman m hm) :=
@@ -601,6 +617,35 @@ theorem freeWightman_reconstruction_instance :
     ScalarFockSpace m hm, inferInstance, inferInstance, inferInstance,
     WightmanTie.freeWightman m hm, WightmanTie.freeWightman_isNontrivial m hm,
     WightmanTie.freeWightman_hasMassGap m hm, freeScalar_schwartzTwoPointTie m hm⟩
+
+/-! ### Scope control, compiled: the tie does not see the fields
+
+`WightmanTie.zeroFieldTheory qft` keeps the vacuum, the Poincaré representation and the stored
+spectral measure of `qft` and sets every field to zero. The tie above is about the vacuum and
+the Hamiltonian only, so it transfers to that theory unchanged, and that theory is not
+nontrivial. These two theorems record the blind spot in the kernel. -/
+
+/-- **The Yukawa tie holds for a theory with every field zero.** The same map `R` ties
+`yukawaSchwartzTwoPoint (2πm)` to `zeroFieldTheory (freeWightman m hm)`, which is proved not
+nontrivial (`WightmanTie.zeroFieldTheory_not_isNontrivial`). So `freeScalar_schwartzTwoPointTie`
+says nothing about the fields of `freeWightman`. -/
+theorem zeroFieldTheory_schwartzTwoPointTie :
+    SchwartzTwoPointTie (yukawaSchwartzTwoPoint (2 * Real.pi * m) (yukawaMass_pos m hm))
+        (WightmanTie.zeroFieldTheory (WightmanTie.freeWightman m hm)) ∧
+      ¬ (WightmanTie.zeroFieldTheory (WightmanTie.freeWightman m hm)).isNontrivial :=
+  ⟨freeScalar_schwartzTwoPointTie m hm, WightmanTie.zeroFieldTheory_not_isNontrivial _⟩
+
+/-- **The existential Euclidean mass gap holds for the zero-field theory too.** The conclusion of
+`freeWightman_euclidean_massGap` is satisfied by a theory that is not nontrivial, so that
+theorem, read alone, does not certify anything about the fields. -/
+theorem zeroFieldTheory_euclidean_massGap :
+    (∃ T : SchwartzEuclideanTwoPoint, SchwartzOSMassGapHypotheses T (2 * Real.pi * m) ∧
+        SchwartzTwoPointTie T (WightmanTie.zeroFieldTheory (WightmanTie.freeWightman m hm))) ∧
+      ¬ (WightmanTie.zeroFieldTheory (WightmanTie.freeWightman m hm)).isNontrivial :=
+  ⟨⟨yukawaSchwartzTwoPoint (2 * Real.pi * m) (yukawaMass_pos m hm),
+      yukawa_satisfies_massGapHypotheses (yukawaMass_pos m hm),
+      (zeroFieldTheory_schwartzTwoPointTie m hm).1⟩,
+    WightmanTie.zeroFieldTheory_not_isNontrivial _⟩
 
 /-! ## 4. Negative control: the Yukawa mass cannot be below `2πm`
 
@@ -812,6 +857,8 @@ theorem not_schwartzTwoPointTie_yukawa_mass_parameter :
 #check @freeScalar_schwartzTwoPointTie
 #check @freeWightman_euclidean_massGap
 #check @freeWightman_reconstruction_instance
+#check @zeroFieldTheory_schwartzTwoPointTie
+#check @zeroFieldTheory_euclidean_massGap
 #check @heat_re_le
 #check @not_schwartzTwoPointTie_yukawa_of_lt
 #check @not_schwartzTwoPointTie_yukawa_mass_parameter
@@ -837,6 +884,8 @@ example (w : OneParticleSpace 1 one_pos) :
 #print axioms freeScalar_schwartzTwoPointTie
 #print axioms freeWightman_euclidean_massGap
 #print axioms freeWightman_reconstruction_instance
+#print axioms zeroFieldTheory_schwartzTwoPointTie
+#print axioms zeroFieldTheory_euclidean_massGap
 #print axioms heat_re_le
 #print axioms not_schwartzTwoPointTie_yukawa_of_lt
 #print axioms not_schwartzTwoPointTie_yukawa_mass_parameter
@@ -896,6 +945,8 @@ assert_pure_kernel offDiagIntegralB_heat_yukawaFockVector
 assert_pure_kernel freeScalar_schwartzTwoPointTie
 assert_pure_kernel freeWightman_euclidean_massGap
 assert_pure_kernel freeWightman_reconstruction_instance
+assert_pure_kernel zeroFieldTheory_schwartzTwoPointTie
+assert_pure_kernel zeroFieldTheory_euclidean_massGap
 assert_pure_kernel id_sub_rankOne_apply_of_inner_eq_zero
 assert_pure_kernel proj_Iio_apply_eq_zero
 assert_pure_kernel scalarPVMMeasureB_Iio_eq_zero

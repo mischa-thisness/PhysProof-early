@@ -8,15 +8,16 @@
  "files": [
   {
    "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
-   "sha256": "605ea0a19519977c10ea84529dcf055aa609bca180b984e9b6b58bf81098802c",
-   "lines": 911
+   "sha256": "fe0d0fe94356c0f66b579f6867180f451e7d2d855bbb7c6f83b4eb62ec079483",
+   "lines": 962
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-free-scalar-yukawa-wick-tie-2026-11-15 PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
    "exit_code": 0,
-   "output_tail": " Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.freeWightman_euclidean_massGap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.freeWightman_reconstruction_instance' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.heat_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_of_lt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_mass_parameter' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+   "output_tail": " Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.freeScalar_schwartzTwoPointTie' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.freeWightman_euclidean_massGap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.freeWightman_reconstruction_instance' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.zeroFieldTheory_schwartzTwoPointTie' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.zeroFieldTheory_euclidean_massGap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.heat_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_of_lt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_mass_parameter' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "note": "repair round: re-run after the header, docstring and zero-field changes; 0 errors, 0 warnings"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-free-scalar-yukawa-wick-tie-2026-11-15 .scratch-work/MutantMass.lean",
@@ -344,6 +345,16 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "zeroFieldTheory_schwartzTwoPointTie": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "zeroFieldTheory_euclidean_massGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "controls": [
@@ -360,32 +371,41 @@
    "observed": "compiles; #print axioms: propext, Classical.choice, Quot.sound"
   },
   {
+   "name": "zeroFieldTheory_schwartzTwoPointTie / zeroFieldTheory_euclidean_massGap (kernel theorems)",
+   "kind": "in-kernel scope control (positive: shows what the tie does NOT constrain)",
+   "expected": "the tie and the existential Euclidean mass-gap form hold for zeroFieldTheory (freeWightman m hm), whose fields are all zero and which is proved not nontrivial",
+   "observed": "compiles; the tie proof is freeScalar_schwartzTwoPointTie m hm unchanged; #print axioms: propext, Classical.choice, Quot.sound; assert_pure_kernel guarded"
+  },
+  {
    "name": "mutant: tie at Yukawa mass m instead of 2πm (example reusing freeScalar_schwartzTwoPointTie)",
-   "kind": "mutant (scratch copy of the module, not committed)",
-   "expected": "fail: type mismatch",
-   "observed": "lean-check exit 1, 1 error line(s); first: .scratch-work/MutantMass.lean:912:39: error: Type mismatch\n  freeScalar_schwartzTwoPointTie m hm\nhas type\n  SchwartzTwoPointTie (yukawaSchwartzTwoPoint (2 * Real.pi * m) ⋯) (WightmanTie.freeWightman m hm)\nbut is expected to have type\n  SchwartzTwoPointTie (yukawaSchwartzTwoPoint m hm) (WightmanTie.freeWightman m hm)"
+   "kind": "proof-text dependency check (scratch mutant, not committed); NOT a semantic control",
+   "expected": "fail: reusing the 2πm proof term at mass m is a type mismatch (proof-text dependency); the semantic refutation is not_schwartzTwoPointTie_yukawa_mass_parameter",
+   "observed": "lean-check exit 1, 1 error line(s); first: .scratch-work/MutantMass.lean:912:39: error: Type mismatch\n  freeScalar_schwartzTwoPointTie m hm\nhas type\n  SchwartzTwoPointTie (yukawaSchwartzTwoPoint (2 * Real.pi * m) ⋯) (WightmanTie.freeWightman m hm)\nbut is expected to have type\n  SchwartzTwoPointTie (yukawaSchwartzTwoPoint m hm) (WightmanTie.freeWightman m hm)",
+   "note": "The failure is syntactic or proof-text level (unknown identifier / reused proof term type mismatch / rw pattern not found). It shows the proof text depends on the hypothesis or constant; it does not show the mutated statement is false. The load-bearing negative controls are the kernel theorems not_schwartzTwoPointTie_yukawa_of_lt and not_schwartzTwoPointTie_yukawa_mass_parameter."
   },
   {
    "name": "mutant: drop the (2π)^(-1/2) normalisation (yukawaNorm := 1)",
-   "kind": "mutant (scratch copy of the module, not committed)",
+   "kind": "mutant (scratch copy of the module, not committed); proof-text level failure, partial semantic evidence only",
    "expected": "fail: conj_yukawaNorm_mul_self and inner_yukawaOneParticle no longer provable; guards report sorryAx",
    "observed": "lean-check exit 1, 8 error line(s); first: .scratch-work/MutantNorm.lean:425:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (starRingEnd ℂ) ↑?r\nin the target expression\n  (starRingEnd ℂ) 1 * 1 = ↑(2 * Real.pi)⁻¹\n\n⊢ (starRingEnd ℂ) 1 * 1 = ↑(2 * Real.pi)⁻¹"
   },
   {
    "name": "mutant: claim yukawaDispersion m ξ = 2π ω_m(ξ) (mass m instead of 2πm)",
-   "kind": "mutant (scratch copy of the module, not committed)",
-   "expected": "fail: dispersion identity unprovable; downstream tie lemmas break",
-   "observed": "lean-check exit 1, 15 error line(s); first: .scratch-work/MutantDispersion.lean:343:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (2 * Real.pi) ^ 2 * ‖ξ‖ ^ 2 + (2 * Real.pi * m) ^ 2\nin the target expression\n  √((2 * Real.pi) ^ 2 * ‖ξ‖ ^ 2 + m ^ 2) = 2 * Real.pi * √(‖ξ‖ ^ 2 + m ^ 2)\n\nm : ℝ"
+   "kind": "proof-text dependency check (scratch mutant, not committed); NOT a semantic control",
+   "expected": "fail: the dispersion proof does not go through at mass m (proof-text dependency); semantic content carried by not_schwartzTwoPointTie_yukawa_of_lt",
+   "observed": "lean-check exit 1, 15 error line(s); first: .scratch-work/MutantDispersion.lean:343:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (2 * Real.pi) ^ 2 * ‖ξ‖ ^ 2 + (2 * Real.pi * m) ^ 2\nin the target expression\n  √((2 * Real.pi) ^ 2 * ‖ξ‖ ^ 2 + m ^ 2) = 2 * Real.pi * √(‖ξ‖ ^ 2 + m ^ 2)\n\nm : ℝ",
+   "note": "The failure is syntactic or proof-text level (unknown identifier / reused proof term type mismatch / rw pattern not found). It shows the proof text depends on the hypothesis or constant; it does not show the mutated statement is false. The load-bearing negative controls are the kernel theorems not_schwartzTwoPointTie_yukawa_of_lt and not_schwartzTwoPointTie_yukawa_mass_parameter."
   },
   {
    "name": "mutant: drop positive-time hypothesis hf from inner_yukawaOneParticle",
-   "kind": "mutant (scratch copy of the module, not committed)",
-   "expected": "fail: hypothesis is used (square-integrability and coeFn need it)",
-   "observed": "lean-check exit 1, 11 error line(s); first: .scratch-work/MutantHyp.lean:474:49: error(lean.unknownIdentifier): Unknown identifier `hf`\n.scratch-work/MutantHyp.lean:479:61: error(lean.unknownIdentifier): Unknown identifier `hf`\n.scratch-work/MutantHyp.lean:513:8: error: Function expected at\n  inner_yukawaOneParticle m hm hf\nbut this term has type\n  inner ℂ (yukawaOneParticle m hm ?m.35) (yukawaOneParticle m hm f) ="
+   "kind": "proof-text dependency check (scratch mutant, not committed); NOT a semantic control",
+   "expected": "fail: the proof text of inner_yukawaOneParticle refers to hf (proof-text dependency only)",
+   "observed": "lean-check exit 1, 11 error line(s); first: .scratch-work/MutantHyp.lean:474:49: error(lean.unknownIdentifier): Unknown identifier `hf`\n.scratch-work/MutantHyp.lean:479:61: error(lean.unknownIdentifier): Unknown identifier `hf`\n.scratch-work/MutantHyp.lean:513:8: error: Function expected at\n  inner_yukawaOneParticle m hm hf\nbut this term has type\n  inner ℂ (yukawaOneParticle m hm ?m.35) (yukawaOneParticle m hm f) =",
+   "note": "The failure is syntactic or proof-text level (unknown identifier / reused proof term type mismatch / rw pattern not found). It shows the proof text depends on the hypothesis or constant; it does not show the mutated statement is false. The load-bearing negative controls are the kernel theorems not_schwartzTwoPointTie_yukawa_of_lt and not_schwartzTwoPointTie_yukawa_mass_parameter."
   },
   {
    "name": "mutant: heat_re_le at rate 2π·(2πm) instead of 2πm",
-   "kind": "mutant (scratch copy of the module, not committed)",
+   "kind": "mutant (scratch copy of the module, not committed); proof-text level failure, partial semantic evidence only",
    "expected": "fail: decay bound unprovable at the larger rate",
    "observed": "lean-check exit 1, 5 error line(s); first: .scratch-work/MutantRate.lean:645:71: error: unsolved goals\ncase calc.step\nm : ℝ\nhm : 0 < m\nx : ScalarFockSpace m hm\nhx : inner ℂ (WightmanTie.freeWightman m hm).vacuum x = 0"
   }
@@ -450,7 +470,9 @@
   "PhysProof.FreeScalarSchwartzTie.yukawaDispersion_zero",
   "PhysProof.FreeScalarSchwartzTie.witness_setIntegral_pos",
   "PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_of_lt",
-  "PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_mass_parameter"
+  "PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_mass_parameter",
+  "PhysProof.FreeScalarSchwartzTie.zeroFieldTheory_schwartzTwoPointTie",
+  "PhysProof.FreeScalarSchwartzTie.zeroFieldTheory_euclidean_massGap"
  ],
  "root_import": "PhysProof.Physics.QFT.FreeField.FreeScalarSchwartzTie",
  "targets": {
@@ -460,14 +482,40 @@
   "conclusion of SchwartzOSReconstructionWithMassGapSpec at T := yukawaSchwartzTwoPoint (2πm)": "delivered as freeWightman_reconstruction_instance (hypotheses ∧ conclusion, FI = Unit), pure kernel"
  },
  "limitations": [
-  "SchwartzTwoPointTie never mentions qft.fieldMap; the map R f = Ψ[(2π)^(-1/2) ℒ_{2πm} f] is built from Laplace modes of the test functions, not from freeWightman's fields. The result ties the vacuum and the Hamiltonian of freeWightman to the Yukawa input, not the Wick-rotated Wightman fields.",
+  "SchwartzTwoPointTie never mentions qft.fieldMap; the map R f = Ψ[(2π)^(-1/2) ℒ_{2πm} f] is built from Laplace modes of the test functions, not from freeWightman's fields. The result ties the vacuum and the Hamiltonian of freeWightman to the Yukawa input, not the Wick-rotated Wightman fields. This is compiled, not only stated: zeroFieldTheory_schwartzTwoPointTie and zeroFieldTheory_euclidean_massGap prove the same tie and the same existential form for WightmanTie.zeroFieldTheory (freeWightman m hm), a theory with every field zero that is not nontrivial. Only freeWightman_reconstruction_instance reaches the fields, through its separate isNontrivial conjunct, which is not tied to T.",
   "Two-point sector only (S₁ = 0, S₂); no higher Schwinger functions or Wick structure.",
   "yukawaOneParticle is the Laplace-mode vector only where that mode is square-integrable on the mass shell; proved for positive-time f (the only case the tie uses); for other f the value is 0 by a classical case split. Square-integrability for all Schwartz f is not proved.",
   "The Yukawa mass is pinned from below only: M < 2πm refuted (not_schwartzTwoPointTie_yukawa_of_lt), M = 2πm realized, M > 2πm neither realized nor refuted.",
   "freeWightman_reconstruction_instance is one instance (T = yukawaSchwartzTwoPoint (2πm), FI = Unit) of SchwartzOSReconstructionWithMassGapSpec, not the specification.",
   "Reconstruction.lean's Wightman_massGap_implies_OS_massGap (legacy OSTheory target) is untouched; no sorry count changes.",
-  "Checked with lean-check.sh against main's build at base b5e30e24c; not built inside the full library (the integrator adds the root import)."
+  "Checked with lean-check.sh against main's build at base b5e30e24c; not built inside the full library (the integrator adds the root import).",
+  "No Schwartz-domain restatement of Wightman_massGap_implies_OS_massGap exists in the tree. freeWightman_euclidean_massGap has the form such a restatement would conclude for the one theory freeWightman; it is not an instance of a stated Wightman-to-OS specification. The only repaired Schwartz-domain specification is the OS-to-Wightman SchwartzOSReconstructionWithMassGapSpec, of which freeWightman_reconstruction_instance is one instance."
  ],
- "uncertainty": "Low for the kernel statements (all 60 declarations assert_pure_kernel-guarded, #print axioms clean). The main interpretive risk is over-reading the tie as field reconstruction; the module header and theorem docstrings state the fieldMap blind spot explicitly.",
- "events_emitted": 10
+ "uncertainty": "Low for the kernel statements (all 62 declarations assert_pure_kernel-guarded, #print axioms clean). The main interpretive risk is over-reading the tie as field reconstruction; that risk is now carried by two kernel theorems (the zero-field controls) as well as the header and docstrings.",
+ "events_emitted": 13,
+ "repair_round": {
+  "review_issues": [
+   {
+    "issue": "header called freeWightman \"the one theory the repo constructs\"",
+    "fix": "rephrased: \"the repo's free scalar theory freeWightman (proved isNontrivial)\"; other constructed theories (vacuumWightmanTheory, meanFieldWightmanTheory, ZeroMomentumModel.theory, zeroFieldTheory) are not claimed absent"
+   },
+   {
+    "issue": "header implied a repaired Schwartz-domain Wightman-to-OS statement exists",
+    "fix": "header now says none is stated in the tree; reconstruction_instance is one instance of the OS-to-Wightman spec; euclidean_massGap has the form such a restatement would conclude for one theory. freeScalar_schwartzTwoPointTie docstring retitled \"Free-field instance of SchwartzTwoPointTie\"."
+   },
+   {
+    "issue": "fieldMap blind spot only in prose",
+    "fix": "added zeroFieldTheory_schwartzTwoPointTie and zeroFieldTheory_euclidean_massGap (pure kernel, guarded); freeWightman_euclidean_massGap docstring now says \"(vacuum and Hamiltonian only)\" and that it holds verbatim for zeroFieldTheory"
+   },
+   {
+    "issue": "three mutants fail only syntactically",
+    "fix": "relabelled as proof-text dependency checks; kernel refutations named as the load-bearing controls"
+   },
+   {
+    "issue": "figure event caption \"pushes the boundary\" (tooling default)",
+    "fix": "none in this branch: text comes from scripts/svg_physics_common.py, outside owned paths; flagged for the tooling owner"
+   }
+  ],
+  "statements_changed": "none weakened; two theorems added; prose only otherwise"
+ }
 }
