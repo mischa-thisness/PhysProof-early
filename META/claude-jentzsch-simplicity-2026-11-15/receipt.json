@@ -8,7 +8,7 @@
  "files": [
   {
    "path": "PhysProof/Analysis/JentzschSimplicity.lean",
-   "sha256": "3478dccd1218cc1111b1f7d3d1e366701b89c863af42e85b359e3c986005d8e5",
+   "sha256": "4dfca099df78402e0f36eeeb115d4a9800b2af300f790fae4926fcd6c4fd0058",
    "lines": 1314
   }
  ],
@@ -643,6 +643,6 @@
   "Controls are finite-dimensional (two points) or rank one; they witness non-vacuity and the role of each hypothesis, not any infinite-dimensional transfer operator.",
   "The module does not edit PerronFrobenius.lean, so that file's prose ('simplicity is assumed, not proved'; 'no declaration connects IsPositivityImproving to any operator') is now out of date relative to this module; updating it is outside this claim."
  ],
- "uncertainty": "Low for the Lean content: every declaration elaborates against main's build with only propext, Classical.choice, Quot.sound. The check uses the loop's lean-check.sh against main's oleans, not a full lake build of the integrated tree; the integrator's wrapper build is the authoritative check.",
- "events_emitted": 4
+ "uncertainty": "Low for the Lean content: the module elaborates against main's current build with lakefile options (lean-check.sh, exit 0, no warnings) and every one of the 88 declarations depends only on propext, Classical.choice, Quot.sound. Not run: a full lake build of the integrated tree (the integrator's wrapper build is authoritative), and the dashboard YAML lint over the new @dashboard block. The 'struggle' feed event was accepted with a SCHEMA_WARN (type deprecated in favour of 'stuck'). Name-clash risk at integration is low: the new names live under PhysProof.Analysis.{IsPositivityPreserving, IsPositivityImproving, Jentzsch, JentzschControls} and a grep found no existing declarations with these names.",
+ "events_emitted": 10
 }

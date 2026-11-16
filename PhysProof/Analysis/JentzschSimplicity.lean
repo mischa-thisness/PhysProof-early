@@ -1019,7 +1019,7 @@ theorem norm_id_two : ‖ContinuousLinearMap.id ℝ ℓ²₂‖ = 1 := by
   rw [ContinuousLinearMap.id_apply] at hle
   nlinarith
 
-/-- No nonzero vector spans both point indicators. -/
+/-- No single vector `v₀` has both point indicators among its multiples. -/
 theorem e_not_both_multiples (v₀ : ℓ²₂) :
     ¬ ((∃ c : ℝ, e 0 = c • v₀) ∧ ∃ c : ℝ, e 1 = c • v₀) := by
   rintro ⟨⟨c₀, h₀⟩, ⟨c₁, h₁⟩⟩
