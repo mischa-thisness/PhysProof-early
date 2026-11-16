@@ -609,10 +609,11 @@
   "Module imports Mathlib.Tactic as a whole (as its sibling PhotonSphere does), not 'import Mathlib'."
  ],
  "uncertainty": "Low for the kernel content (69 declarations pure-kernel, 53 assert_pure_kernel guards, 9 compile-fail mutants fail as expected). The physics identifications (PPN gauge, kappa formula, Hawking temperature) are standard but cited, not formalised. Elaborated with the loop's lean-check.sh against main's build at base b5e30e24c, not with a full lake build including the root import.",
- "events_emitted": 11,
+ "events_emitted": 12,
  "commits": [
   "1b3029379",
-  "9b599ccdd"
+  "9b599ccdd",
+  "c1718e592"
  ],
  "repair_round": {
   "round": 1,
