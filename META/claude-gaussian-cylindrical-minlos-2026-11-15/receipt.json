@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
-   "sha256": "29511a4bb67ab3806a69872e1300a6048231559859483933624dd150d2ce518c",
-   "lines": 675
+   "sha256": "8f476d5453dddd623a2a7f6ed805d5bc2b3909fd2ee0c0aa52d222e0a550c0c9",
+   "lines": 723
   }
  ],
  "checks": [
@@ -165,7 +165,22 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "PhysProof.CylindricalMeasure.cylinderMeasurableSpace_eq_comap_coeFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.eq_of_extends": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "PhysProof.CylindricalMeasure.minlos_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.minlos_gaussian_unique": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -257,6 +272,12 @@
    "observed": "proved, axioms [propext, Classical.choice, Quot.sound]; concrete instance B x y = -x y elaborates"
   },
   {
+   "name": "eq_of_extends / minlos_gaussian_unique",
+   "kind": "uniqueness (kernel theorem)",
+   "expected": "two extensions of one cylindrical measure on the weak dual are equal; the Gaussian extension is unique",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
    "name": "twoPoint_comm / twoPoint_symm_of_eq",
    "kind": "negative control for hsymm (kernel theorem)",
    "expected": "two-point function of every cylindrical measure is symmetric, so a non-symmetric B is the two-point function of none",
@@ -331,7 +352,10 @@
   "PhysProof.CylindricalMeasure.not_exists_charFn_of_neg",
   "PhysProof.CylindricalMeasure.charFunctional_dirac_zero",
   "PhysProof.CylindricalMeasure.ne_dirac_of_extends_gaussian",
+  "PhysProof.CylindricalMeasure.cylinderMeasurableSpace_eq_comap_coeFn",
+  "PhysProof.CylindricalMeasure.eq_of_extends",
   "PhysProof.CylindricalMeasure.minlos_gaussian",
+  "PhysProof.CylindricalMeasure.minlos_gaussian_unique",
   "PhysProof.CylindricalMeasure.scaledMul",
   "PhysProof.CylindricalMeasure.scaledMul_apply",
   "PhysProof.CylindricalMeasure.scaledMul_symm",
@@ -350,6 +374,6 @@
   "twoPoint is a Bochner integral and reads 0 for non-integrable products; for gaussian B it equals B f g (gaussian_twoPoint)."
  ],
  "uncertainty": "Low for the kernel content: every public declaration is guarded by assert_pure_kernel and #print axioms shows only propext, Classical.choice, Quot.sound. The single-file check runs against main's current build (lean-check.sh); the integrator's full build with the root import has not been run by this worker.",
- "events_emitted": 4,
- "notes": "hcont : Continuous (fun f => B f f) is shown by continuous_gaussian_charFn_iff to be equivalent to the continuity hypothesis of minlos_extension, so it is no extra assumption. Reused in-tree lemmas: norm_charFn_le_one and diracZero_charFn (CylindricalExtension.lean), minlos_extension (Minlos.lean), gaussianLine and measurable_gaussianLineCoords (CylindricalExtension.lean), isHilbertNuclear_real (MinlosSupport.lean)."
+ "events_emitted": 6,
+ "notes": "Beyond the listed targets: eq_of_extends (uniqueness of extensions on WeakDual R E, cylinder sigma-algebra, for ANY cylindrical measure) and minlos_gaussian_unique (exists-unique form). hcont : Continuous (fun f => B f f) is shown by continuous_gaussian_charFn_iff to be equivalent to the continuity hypothesis of minlos_extension, so it is no extra assumption. Reused in-tree lemmas: norm_charFn_le_one and diracZero_charFn (CylindricalExtension.lean), minlos_extension (Minlos.lean), gaussianLine and measurable_gaussianLineCoords (CylindricalExtension.lean), isHilbertNuclear_real (MinlosSupport.lean)."
 }

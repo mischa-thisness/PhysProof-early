@@ -41,7 +41,10 @@ equivalence `toLp`/`ofLp`). It reduces to two identities:
   `f ↦ B f f` continuous, there is a probability measure on `WeakDual ℝ E`
   (cylinder σ-algebra) extending `gaussian B` with characteristic functional
   `exp (-(B f f) / 2)`. It is a corollary of the in-tree, pure-kernel
-  `minlos_extension`.
+  `minlos_extension`;
+* `eq_of_extends`, `minlos_gaussian_unique`: two measures on the weak dual
+  extending the same cylindrical measure are equal (via the in-tree
+  `extendsAlg_unique`), so the Gaussian measure with covariance `B` is unique.
 
 ## Controls
 
@@ -65,9 +68,8 @@ equivalence `toLp`/`ofLp`). It reduces to two identities:
   `IsHilbertNuclear 𝓢(ℝᵈ)`. Neither is in the tree. The only in-tree
   `IsHilbertNuclear` instance is `ℝ` (`isHilbertNuclear_real`), so the generic
   corollary `minlos_gaussian` is instantiated here only on `ℝ`.
-* Uniqueness of the extension, and Gaussianity of `ν` beyond its
-  finite-dimensional marginals, are not stated. Mathlib's `IsGaussian` needs a
-  normed space and `WeakDual ℝ E` is not one.
+* Gaussianity of `ν` beyond its finite-dimensional marginals is not stated.
+  Mathlib's `IsGaussian` needs a normed space and `WeakDual ℝ E` is not one.
 * The measures are centred (mean zero). The σ-algebra on `WeakDual ℝ E` is the
   cylinder σ-algebra of `CylindricalBasic.lean`, not a Borel σ-algebra.
 * Layer 4 (`HilbertGaussian`, trace-class covariances on a Hilbert space)
@@ -483,6 +485,35 @@ theorem ne_dirac_of_extends_gaussian (B : LinearMap.BilinForm ℝ E)
   rw [gaussian_charFn, hzero, charFunctional_dirac_zero] at h1
   exact hf ((cexp_neg_half_eq_one_iff _).1 h1)
 
+/-- The cylinder σ-algebra on `WeakDual ℝ E` is the pull-back of the product
+σ-algebra on `E → ℝ` along the function coercion `ω ↦ ⇑ω`. -/
+theorem cylinderMeasurableSpace_eq_comap_coeFn :
+    (WeakDual.cylinderMeasurableSpace : MeasurableSpace (WeakDual ℝ E)) =
+      MeasurableSpace.comap (fun ω : WeakDual ℝ E => (ω : E → ℝ)) MeasurableSpace.pi := by
+  rw [MeasurableSpace.pi, MeasurableSpace.comap_iSup]
+  simp_rw [MeasurableSpace.comap_comp]
+  rfl
+
+/-- **Uniqueness of extensions on the weak dual.** Two measures on
+`WeakDual ℝ E` (cylinder σ-algebra) that extend the same cylindrical measure are
+equal. Their push-forwards to `E → ℝ` coincide by the in-tree
+`extendsAlg_unique`, and every cylinder-measurable set is the preimage of a
+product-measurable set (`cylinderMeasurableSpace_eq_comap_coeFn`). -/
+theorem eq_of_extends (μ : CylindricalMeasure E) {ν₁ ν₂ : Measure (WeakDual ℝ E)}
+    (h₁ : Extends ν₁ μ) (h₂ : Extends ν₂ μ) : ν₁ = ν₂ := by
+  have hmap : ν₁.map (fun ω : WeakDual ℝ E => (ω : E → ℝ)) =
+      ν₂.map (fun ω : WeakDual ℝ E => (ω : E → ℝ)) :=
+    extendsAlg_unique μ (extendsAlg_map_coeFn_of_extends μ ν₁ h₁)
+      (extendsAlg_map_coeFn_of_extends μ ν₂ h₂)
+  ext s hs
+  have hs' : MeasurableSet[MeasurableSpace.comap (fun ω : WeakDual ℝ E => (ω : E → ℝ))
+      MeasurableSpace.pi] s := by
+    rw [← cylinderMeasurableSpace_eq_comap_coeFn]
+    exact hs
+  obtain ⟨S, hS, rfl⟩ := hs'
+  rw [← Measure.map_apply PhysProof.WeakDual.measurable_coeFn hS,
+    ← Measure.map_apply PhysProof.WeakDual.measurable_coeFn hS, hmap]
+
 variable [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] [IsHilbertNuclear E]
   [TopologicalSpace.SeparableSpace E]
 
@@ -493,8 +524,9 @@ there is a probability measure `ν` on `WeakDual ℝ E` (cylinder σ-algebra) wi
 the Gram-Gaussian marginals of `gaussian B` and characteristic functional
 `∫ exp (i ω(f)) dν(ω) = exp (-(B f f) / 2)`. By
 `continuous_gaussian_charFn_iff`, `hcont` is exactly Minlos's continuity
-hypothesis. Not claimed: uniqueness of `ν`, or that any particular test-function
-space (e.g. Schwartz space) satisfies `IsHilbertNuclear`. -/
+hypothesis. Uniqueness is `minlos_gaussian_unique`. Not claimed: that any
+particular test-function space (e.g. Schwartz space) satisfies
+`IsHilbertNuclear`. -/
 theorem minlos_gaussian (B : LinearMap.BilinForm ℝ E) (hsymm : ∀ f g, B f g = B g f)
     (hpos : ∀ f, 0 ≤ B f f) (hcont : Continuous fun f => B f f) :
     ∃ ν : Measure (WeakDual ℝ E), IsProbabilityMeasure ν ∧
@@ -504,6 +536,16 @@ theorem minlos_gaussian (B : LinearMap.BilinForm ℝ E) (hsymm : ∀ f g, B f g 
     (continuous_gaussian_charFn B hsymm hpos hcont)
   exact ⟨ν, hprob, hν, fun f => by
     rw [← charFn_eq_charFunctional_of_extends ν _ hν, gaussian_charFn]⟩
+
+/-- **The Gaussian measure with covariance `B` is unique.** Under the hypotheses
+of `minlos_gaussian`, exactly one probability measure on `WeakDual ℝ E`
+(cylinder σ-algebra) extends `gaussian B`. -/
+theorem minlos_gaussian_unique (B : LinearMap.BilinForm ℝ E) (hsymm : ∀ f g, B f g = B g f)
+    (hpos : ∀ f, 0 ≤ B f f) (hcont : Continuous fun f => B f f) :
+    ∃! ν : Measure (WeakDual ℝ E), IsProbabilityMeasure ν ∧
+      Extends ν (gaussian B hsymm hpos) := by
+  obtain ⟨ν, hprob, hν, -⟩ := minlos_gaussian B hsymm hpos hcont
+  exact ⟨ν, ⟨hprob, hν⟩, fun ν' hν' => eq_of_extends _ hν'.2 hν⟩
 
 end MinlosCorollary
 
@@ -620,7 +662,10 @@ assert_pure_kernel CylindricalMeasure.gaussian_mul_eq_gaussianLine
 assert_pure_kernel CylindricalMeasure.not_exists_charFn_of_neg
 assert_pure_kernel CylindricalMeasure.charFunctional_dirac_zero
 assert_pure_kernel CylindricalMeasure.ne_dirac_of_extends_gaussian
+assert_pure_kernel CylindricalMeasure.cylinderMeasurableSpace_eq_comap_coeFn
+assert_pure_kernel CylindricalMeasure.eq_of_extends
 assert_pure_kernel CylindricalMeasure.minlos_gaussian
+assert_pure_kernel CylindricalMeasure.minlos_gaussian_unique
 assert_pure_kernel CylindricalMeasure.minlos_gaussian_real
 assert_pure_kernel GaussianCylindrical.continuous_cexp_dotProduct
 assert_pure_kernel GaussianCylindrical.charFun_map_toLp
@@ -658,7 +703,10 @@ assert_pure_kernel CylindricalMeasure.scaledMul_nonneg
 #print axioms CylindricalMeasure.not_exists_charFn_of_neg
 #print axioms CylindricalMeasure.charFunctional_dirac_zero
 #print axioms CylindricalMeasure.ne_dirac_of_extends_gaussian
+#print axioms CylindricalMeasure.cylinderMeasurableSpace_eq_comap_coeFn
+#print axioms CylindricalMeasure.eq_of_extends
 #print axioms CylindricalMeasure.minlos_gaussian
+#print axioms CylindricalMeasure.minlos_gaussian_unique
 #print axioms CylindricalMeasure.minlos_gaussian_real
 #print axioms GaussianCylindrical.continuous_cexp_dotProduct
 #print axioms GaussianCylindrical.charFun_map_toLp
