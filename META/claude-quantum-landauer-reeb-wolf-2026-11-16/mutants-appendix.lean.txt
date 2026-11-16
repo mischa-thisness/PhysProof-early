@@ -1,0 +1,51 @@
+-- Mutant appendix for QuantumLandauerErasure.lean (receipt controls).
+-- Reproduce: copy the module, delete only its last line `end PhysProof.QuantumLandauerErasure`,
+-- append the text below, and run lean-check.sh on the copy. Expected: exactly four errors,
+-- one per MUTANT theorem; the two closing `example`s (kernel refutations) elaborate.
+
+-- MUTANT M1: support hypothesis dropped; same proof script as quantum_landauer_bound_of_support.
+theorem mutant_no_support (U : 𝐔[dS × dB]) (ρ : MState dS) (γ : MState dB) :
+    Sᵥₙ ρ - Sᵥₙ (finalState U ρ γ).traceRight ≤
+      ⟪(finalState U ρ γ).traceLeft.M - γ.M, -γ.M.log⟫ := by
+  rw [quantum_reeb_wolf_identity]
+  have hI := SpectrumBroadcastQuantumCriterion.mutualInfo_nonneg (finalState U ρ γ)
+  have hD := SpectrumBroadcastQuantumCriterion.relative_inner_nonneg (finalState U ρ γ).traceLeft γ ?_
+  · linarith
+
+-- MUTANT M2: inequality flipped in the heat bound.
+theorem mutant_flip [Nonempty dB] (β : ℝ) (H : HermitianMat dB ℂ) (U : 𝐔[dS × dB]) (ρ : MState dS) :
+    β * bathHeat H U ρ (gibbsState β H) ≤
+      Sᵥₙ ρ - Sᵥₙ (finalState U ρ (gibbsState β H)).traceRight := by
+  have := quantum_landauer_heat_bound β H U ρ
+  linarith
+
+-- MUTANT M3: mutual-information term dropped from the identity; same proof script.
+theorem mutant_no_mutualInfo (U : 𝐔[dS × dB]) (ρ : MState dS) (γ : MState dB) :
+    ⟪(finalState U ρ γ).traceLeft.M - γ.M, -γ.M.log⟫ =
+      (Sᵥₙ ρ - Sᵥₙ (finalState U ρ γ).traceRight) +
+        ⟪(finalState U ρ γ).traceLeft.M, (finalState U ρ γ).traceLeft.M.log - γ.M.log⟫ := by
+  have hS := Sᵥₙ_finalState U ρ γ
+  set σ := (finalState U ρ γ).traceLeft with hσ
+  have h1 : Sᵥₙ σ = -⟪σ.M, σ.M.log⟫ := by
+    rw [Sᵥₙ_eq_neg_trace_log, HermitianMat.inner_comm]
+  have h2 : Sᵥₙ γ = -⟪γ.M, γ.M.log⟫ := by
+    rw [Sᵥₙ_eq_neg_trace_log, HermitianMat.inner_comm]
+  rw [HermitianMat.inner_sub_right, HermitianMat.inner_sub_left,
+    HermitianMat.inner_neg_right, HermitianMat.inner_neg_right]
+  linarith
+
+-- MUTANT M4: Gibbs hypothesis dropped from the heat bound (arbitrary bath state gamma).
+theorem mutant_any_bath (β : ℝ) (H : HermitianMat dB ℂ) (U : 𝐔[dS × dB]) (ρ : MState dS) (γ : MState dB) :
+    Sᵥₙ ρ - Sᵥₙ (finalState U ρ γ).traceRight ≤ β * bathHeat H U ρ γ := by
+  rw [bathHeat]
+  linarith [quantum_landauer_bound_of_support U ρ γ]
+
+-- The same four mutated claims are refuted in the kernel by the module:
+example : ¬ ∀ (U : 𝐔[Fin 2 × Fin 2]) (ρ γ : MState (Fin 2)),
+    Sᵥₙ ρ - Sᵥₙ (finalState U ρ γ).traceRight ≤ ⟪(finalState U ρ γ).traceLeft.M - γ.M, -γ.M.log⟫ :=
+  bound_needs_support_hypothesis
+example : ¬ ∀ (β : ℝ) (H : HermitianMat (Fin 2) ℂ) (U : 𝐔[Fin 2 × Fin 2]) (ρ : MState (Fin 2)),
+    β * bathHeat H U ρ (gibbsState β H) ≤ Sᵥₙ ρ - Sᵥₙ (finalState U ρ (gibbsState β H)).traceRight :=
+  fun h => heat_bound_flip_fails one_ne_zero (h 1 qubitHamiltonian (swapUnitary (Fin 2)) MState.uniform)
+
+end PhysProof.QuantumLandauerErasure

@@ -1,0 +1,452 @@
+{
+ "task": "claude-quantum-landauer-reeb-wolf-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/quantum-landauer-reeb-wolf-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean",
+   "sha256": "ead406b5e0b5b00a9120d01de844b2538ba550f0a9795669c4b9274ef57c7163",
+   "lines": 773
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-reeb-wolf-2026-11-16 PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings; only the 7 inline #check lines print.     ⟪↑(finalState U ρ γ).traceLeft - ↑γ, -(↑γ).log⟫ =       Sᵥₙ ρ - Sᵥₙ (finalState U ρ γ).traceRight +         ⟪↑(finalState U ρ γ).traceLeft, (↑(finalState U ρ γ).traceLeft).log - (↑γ).log⟫"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-reeb-wolf-2026-11-16 .scratch-work/QLAxioms.lean  (module body + #print axioms for all 57 asserted declarations; untracked scratch)",
+   "exit_code": 0,
+   "output_tail": "57 of 57 declarations depend on axioms: [propext, Classical.choice, Quot.sound] or a subset; no sorryAx, no project axiom"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-reeb-wolf-2026-11-16 .scratch-work/QLMutants.lean  (module body + META/claude-quantum-landauer-reeb-wolf-2026-11-16/mutants-appendix.lean.txt; scratch copy, untracked)",
+   "exit_code": 1,
+   "output_tail": "4 errors, one per mutant (lines 777, 788, 803, 809); the two refutation examples after them elaborate"
+  }
+ ],
+ "axioms": {
+  "Sᵥₙ_U_conj": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finalState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sᵥₙ_finalState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quantum_reeb_wolf_identity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quantum_landauer_bound_of_support": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quantum_landauer_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quantum_reeb_wolf_identity_umegaki": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "partitionFunction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "partitionFunction_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gibbsState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_exp_eq_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_gibbsState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gibbsState_ker": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gibbs_log_flux": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bathHeat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quantum_reeb_wolf_heat_identity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quantum_landauer_heat_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quantum_landauer_heat_bound_of_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "uniform_M_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "card_univ_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "uniform_ker": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_uniform": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "relative_trace_uniform": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sᵥₙ_lt_log_card_of_ne_uniform": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sᵥₙ_uniform_qubit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "quantum_landauer_qubit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "permUnitary": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "U_conj_permUnitary": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swapUnitary": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finalState_swap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_traceRight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_traceLeft": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "qubitHamiltonian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gibbs_qubit_M": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gibbs_qubit_ne_uniform": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_gibbs_qubit_strict_drop": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_gibbs_qubit_heat_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_gibbs_qubit_bound_strict": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pureBath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_pureBath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sᵥₙ_pureBath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pureBath_not_full_rank": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pureBath_ne_gibbsState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pure_bath_violates_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bound_needs_support_hypothesis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pure_bath_violates_heat_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "heat_bound_needs_gibbs_bath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pure_bath_swap_terms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "uniform_qubit_m": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pureBath_m": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "cnotPerm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "cnotUnitary": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "cnot_traceLeft": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "cnot_traceRight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "cnot_mutualInfo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "identity_needs_mutualInfo_term": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "heat_bound_flip_fails": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "bound_needs_support_hypothesis / pure_bath_violates_bound",
+   "kind": "kernel refutation of the naive variant",
+   "expected": "proves NOT(forall U rho gamma, dS <= <rho'_B - gamma, -log gamma>) via a fair qubit swapped with the pure bath |0><0|",
+   "observed": "elaborates; pure kernel. LHS = 0, dS = log 2 (log 2 > 0 by Real.log_pos)"
+  },
+  {
+   "name": "mutant M1: drop the support hypothesis, same proof script as quantum_landauer_bound_of_support",
+   "kind": "mutant (must fail)",
+   "expected": "fails at the Klein step because supp rho'_B in supp gamma is no longer available",
+   "observed": "QLMutants.lean:777: error: unsolved goals | ⊢ (↑γ).ker ≤ (↑(finalState U ρ γ).traceLeft).ker"
+  },
+  {
+   "name": "heat_bound_needs_gibbs_bath / pure_bath_violates_heat_bound",
+   "kind": "kernel refutation of the naive variant",
+   "expected": "proves NOT(forall beta H U rho gamma, dS <= beta*Q) with H = 0 and the pure bath",
+   "observed": "elaborates; pure kernel. beta*Q = 0 for every beta, dS = log 2"
+  },
+  {
+   "name": "mutant M4: Gibbs hypothesis dropped from the heat bound",
+   "kind": "mutant (must fail)",
+   "expected": "fails: nothing relates beta*Q to the log-flux for a non-Gibbs bath",
+   "observed": "QLMutants.lean:809: error: linarith failed to find a contradiction | a✝ : β * ((finalState U ρ γ).traceLeft.exp_val H - γ.exp_val H) < Sᵥₙ ρ - Sᵥₙ (finalState U ρ γ).traceRight | ⊢ False"
+  },
+  {
+   "name": "identity_needs_mutualInfo_term (CNOT into a pure bath)",
+   "kind": "kernel refutation of the naive variant",
+   "expected": "proves NOT(identity with the I(S':B') term deleted); there LHS = 0, dS = 0, D = -log 2, I = log 2 (cnot_mutualInfo)",
+   "observed": "elaborates; pure kernel"
+  },
+  {
+   "name": "mutant M3: identity without the mutual-information term, same proof script",
+   "kind": "mutant (must fail)",
+   "expected": "linarith fails because the S(rho'_B) + S(rho'_S) - S(rho') bookkeeping no longer closes",
+   "observed": "QLMutants.lean:803: error: linarith failed to find a contradiction | a✝ : -⟪↑σ, (↑γ).log⟫ - -⟪↑γ, (↑γ).log⟫ < Sᵥₙ ρ - Sᵥₙ (finalState U ρ γ).traceRight + (⟪↑σ, (↑σ).log⟫ - ⟪↑σ, (↑γ).log⟫) | ⊢ False"
+  },
+  {
+   "name": "heat_bound_flip_fails / swap_gibbs_qubit_bound_strict",
+   "kind": "kernel refutation of the flipped inequality",
+   "expected": "at the swap with the Gibbs state of diag(0,1), beta != 0: dS < beta*Q strictly, so beta*Q <= dS is false",
+   "observed": "elaborates; pure kernel. I = 0 (product final state) and D > 0 by Klein's equality case since gamma_beta != uniform"
+  },
+  {
+   "name": "mutant M2: heat bound with the inequality flipped",
+   "kind": "mutant (must fail)",
+   "expected": "linarith fails; the module refutes the universal flipped claim at beta = 1 (second example in the mutant file elaborates)",
+   "observed": "QLMutants.lean:788: error: linarith failed to find a contradiction | a✝ : Sᵥₙ ρ - Sᵥₙ (finalState U ρ (gibbsState β H)).traceRight < β * bathHeat H U ρ (gibbsState β H) | ⊢ False"
+  },
+  {
+   "name": "pure_bath_swap_terms",
+   "kind": "term-by-term evaluation of the identity at a degenerate bath",
+   "expected": "LHS 0, dS log 2, I 0, D -log 2: identity balances, bound fails because D < 0 without the support condition",
+   "observed": "elaborates; pure kernel"
+  },
+  {
+   "name": "swap_gibbs_qubit_strict_drop / swap_gibbs_qubit_heat_pos",
+   "kind": "non-degenerate witness",
+   "expected": "hypotheses satisfiable with dS > 0 (beta != 0) and Q > 0 forced at beta > 0",
+   "observed": "elaborates; pure kernel. Q > 0 is derived from the bound, not computed from matrix entries"
+  }
+ ],
+ "declarations": [
+  "Sᵥₙ_U_conj",
+  "finalState",
+  "Sᵥₙ_finalState",
+  "quantum_reeb_wolf_identity",
+  "quantum_landauer_bound_of_support",
+  "quantum_landauer_bound",
+  "quantum_reeb_wolf_identity_umegaki",
+  "partitionFunction",
+  "partitionFunction_pos",
+  "gibbsState",
+  "log_exp_eq_self",
+  "log_gibbsState",
+  "gibbsState_ker",
+  "gibbs_log_flux",
+  "bathHeat",
+  "quantum_reeb_wolf_heat_identity",
+  "quantum_landauer_heat_bound",
+  "quantum_landauer_heat_bound_of_pos",
+  "uniform_M_eq",
+  "card_univ_pos",
+  "uniform_ker",
+  "log_uniform",
+  "relative_trace_uniform",
+  "Sᵥₙ_lt_log_card_of_ne_uniform",
+  "Sᵥₙ_uniform_qubit",
+  "quantum_landauer_qubit",
+  "permUnitary",
+  "U_conj_permUnitary",
+  "swapUnitary",
+  "finalState_swap",
+  "swap_traceRight",
+  "swap_traceLeft",
+  "qubitHamiltonian",
+  "gibbs_qubit_M",
+  "gibbs_qubit_ne_uniform",
+  "swap_gibbs_qubit_strict_drop",
+  "swap_gibbs_qubit_heat_pos",
+  "swap_gibbs_qubit_bound_strict",
+  "pureBath",
+  "log_pureBath",
+  "Sᵥₙ_pureBath",
+  "pureBath_not_full_rank",
+  "pureBath_ne_gibbsState",
+  "pure_bath_violates_bound",
+  "bound_needs_support_hypothesis",
+  "pure_bath_violates_heat_bound",
+  "heat_bound_needs_gibbs_bath",
+  "pure_bath_swap_terms",
+  "uniform_qubit_m",
+  "pureBath_m",
+  "cnotPerm",
+  "cnotUnitary",
+  "cnot_traceLeft",
+  "cnot_traceRight",
+  "cnot_mutualInfo",
+  "identity_needs_mutualInfo_term",
+  "heat_bound_flip_fails"
+ ],
+ "root_import": "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure",
+ "limitations": [
+  "Finite dimension only (MState on finite types); no infinite baths, continuous variables or thermodynamic limit.",
+  "Initial state is the product rho (x) gamma; the bath Hamiltonian H is fixed. Heat Q = Tr(rho'_B H) - Tr(gamma H). Energy conservation is not assumed for U; no statement about drive work or the system Hamiltonian.",
+  "Reeb-Wolf finite-size corrections (bath-dimension-dependent bounds) are not formalized; attainability is not shown, and the swap witness provably does not attain the bound (swap_gibbs_qubit_bound_strict).",
+  "HermitianMat.log uses Real.log 0 = 0 on the kernel, so for singular gamma the identity's left side is not a heat and its last term can be negative (pure_bath_swap_terms). The bound is stated under gamma.ker <= rho'_B.ker and under gamma.ker = bot.",
+  "Upstream qRelativeEnt is not used (its definition embeds an admitted proof); the relative-entropy term is the explicit trace <rho'_B, log rho'_B - log gamma>, tied to the in-tree umegakiEntropy for full-rank gamma.",
+  "Validation/LandauerTest.lean, its experimental literals and the open s921 owner decision are untouched.",
+  "LandauerErasure.lean (classical module, not owned here) still says at lines 52 and 133 that the quantum statement is not formalized; after integration that sentence is stale and should point to this module (integrator or a follow-up claim)."
+ ],
+ "uncertainty": "Low for the mathematics: every result is kernel-checked against main's build at base d1e7780fc with lakefile options, and all 57 asserted declarations are pure kernel. Residual risk is integration-side: the module is not yet imported from PhysProof.lean, so the full build, name-exists and glossary gates have not run on it; lean-check is sound only while main's oleans match origin/main. The dashboard id quantum_landauer_erasure_reeb_wolf is new and its blockedBy ids were copied from the imported modules' headers.",
+ "events_emitted": 8
+}
