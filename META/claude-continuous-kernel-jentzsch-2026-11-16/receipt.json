@@ -1,0 +1,243 @@
+{
+ "task": "claude-continuous-kernel-jentzsch-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/continuous-kernel-jentzsch-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/ContinuousKernelJentzsch.lean",
+   "sha256": "addc661f2656761fb2007043515d92e9665be2068f745cf9842873f95793ddcc",
+   "lines": 804
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-continuous-kernel-jentzsch-2026-11-16 PhysProof/Analysis/ContinuousKernelJentzsch.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; 0 sorryAx; 15 #print axioms lines all [propext, Classical.choice, Quot.sound]; 41 assert_pure_kernel guards pass\n'PhysProof.ContinuousKernelJentzsch.inner_pow_sub_le_fails_without_nonneg' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "python3 scripts/detect-conditional-form.py --summary --root <copy of the new module only>",
+   "exit_code": 0,
+   "output_tail": "SUMMARY: 0 conditional-form, 0 tautological / 41 total theorems"
+  },
+  {
+   "command": "python3 scripts/detect-exfalso-vacuous.py --summary --root <copy of the new module only>",
+   "exit_code": 0,
+   "output_tail": "Exfalso-vacuous findings: 0 (high severity: 0)"
+  },
+  {
+   "command": "python3 scripts/detect-unused-hypothesis.py --summary --root <copy of the new module only>",
+   "exit_code": 0,
+   "output_tail": "Unused-hypothesis findings: 0 (high-confidence 0, low-confidence 0) [a first run flagged hδ0 of Jentzsch.inner_pow_sub_le at low confidence because gcongr consumed it implicitly; the proof now uses it explicitly, and inner_pow_sub_le_fails_without_nonneg shows it is needed]"
+  },
+  {
+   "command": "python3 scripts/check-module-header.py --dir <copy of the new module only> -v",
+   "exit_code": 0,
+   "output_tail": "classification CONFORMING; position header; sections title, one_line_answer, main_definitions, main_results, why_matters, where_breaks all present; provenance true"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-continuous-kernel-jentzsch-2026-11-16 .scratch-work/MutantSorry.lean  (copy with exists_pos_le_kernel proved by sorry)",
+   "exit_code": 1,
+   "output_tail": "9 errors, all assert_pure_kernel failures naming sorryAx: exists_pos_le_kernel, kernelOperator_apply_pos, kernelOperator_isPositivityImproving_of_pos, kernelOperator_ne_zero_of_pos, kernelOperator_groundState_of_pos, kernelOperator_pow_decay_of_pos, kernelOperator_normalizedPow_tendsto, oneKernel_apply_eq_zero_of_orthogonal, oneKernel_groundState_gap_zero"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-continuous-kernel-jentzsch-2026-11-16 .scratch-work/MutantNonneg.lean  (copy with hK : 0 < K p weakened to 0 <= K p in kernelOperator_isPositivityImproving_of_pos)",
+   "exit_code": 1,
+   "output_tail": "4 'Application type mismatch' errors where the weakened hypothesis is passed to kernelOperator_apply_pos or used by callers, then 7 assert_pure_kernel failures downstream. This shows where strictness is consumed; that the weakened claim is FALSE (not merely unproved) is the separate kernel-checked theorem groundState_fails_for_nonneg_kernel."
+  }
+ ],
+ "axioms": {
+  "exists_pos_le_kernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernelOperator_apply_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernelOperator_isPositivityImproving_of_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernelOperator_ne_zero_of_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernelOperator_groundState_of_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Jentzsch.pow_apply_le_of_orthogonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Jentzsch.inner_pow_sub_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernelOperator_pow_decay_of_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernelOperator_normalizedPow_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneKernel_groundState_gap_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "groundState_fails_for_nonneg_kernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isPositivityImproving_fails_for_nonneg_kernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "groundState_fails_without_symmetry": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ne_zero_fails_for_zero_measure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_pow_sub_le_fails_without_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "oneKernel_groundState_gap_zero",
+   "kind": "positive control (rank one)",
+   "expected": "constant kernel 1 with mu != 0: unit top eigenvector v0 > 0 a.e. and ||T w|| <= 0 * ||w|| on v0-perp (delta = 0 admissible)",
+   "observed": "proved, pure kernel; instantiated on [0,1] with Lebesgue measure in an example"
+  },
+  {
+   "name": "oneKernel_apply_eq_zero_of_orthogonal",
+   "kind": "positive control (rank one)",
+   "expected": "for ANY nonzero top eigenvector v0 of the constant kernel, T vanishes on v0-perp",
+   "observed": "proved, pure kernel (uses topEigenspace_simple through the new positivity improvement)"
+  },
+  {
+   "name": "affineKernel instance (1 + x y on [0,1])",
+   "kind": "non-vacuity instance",
+   "expected": "all hypotheses of kernelOperator_normalizedPow_tendsto hold for a non-constant kernel on an infinite-dimensional L2",
+   "observed": "example compiles: v0 unit, v0 > 0 a.e., r in [0,1), normalized matrix elements converge"
+  },
+  {
+   "name": "groundState_fails_for_nonneg_kernel",
+   "kind": "mutant: 0 < K weakened to 0 <= K",
+   "expected": "false: Kronecker kernel on Fin 2 (continuous, symmetric, nonnegative) gives the identity, whose top eigenspace is 2-dimensional",
+   "observed": "refuted in the kernel (theorem of the negation compiles, pure kernel). The identity is the counterexample of JentzschControls.simplicity_fails_for_positivityPreserving; kernelOperator_deltaKernel shows it is this kernel operator"
+  },
+  {
+   "name": "isPositivityImproving_fails_for_nonneg_kernel",
+   "kind": "mutant: 0 < K weakened to 0 <= K",
+   "expected": "Kronecker kernel operator is positivity-preserving (deltaKernel_isPositivityPreserving) but not positivity-improving",
+   "observed": "refuted in the kernel via JentzschControls.id_not_isPositivityImproving"
+  },
+  {
+   "name": "groundState_fails_without_symmetry",
+   "kind": "mutant: drop K(y,x) = K(x,y)",
+   "expected": "false: everywhere-positive kernel [[1,4],[1,1]] has no unit v with T v = ||T|| v (||T||^2 >= 17 while the eigen-equation forces ((||T||-1)^2 - 4) v1 = 0)",
+   "observed": "refuted in the kernel, pure kernel; asymKernel_pos and asymKernel_not_symm confirm the counterexample is genuinely positive and genuinely non-symmetric"
+  },
+  {
+   "name": "ne_zero_fails_for_zero_measure",
+   "kind": "mutant: drop [NeZero mu]",
+   "expected": "false: on the zero measure every kernel operator is 0",
+   "observed": "refuted in the kernel with the constant kernel on Unit"
+  },
+  {
+   "name": "inner_pow_sub_le_fails_without_nonneg",
+   "kind": "mutant: drop 0 <= delta",
+   "expected": "false on R with T = id, v0 = 1, delta = -1, n = 1, f = g = 1 (reads 0 <= -1)",
+   "observed": "refuted in the kernel"
+  },
+  {
+   "name": "MutantSorry (planted sorry)",
+   "kind": "guard load-bearing test",
+   "expected": "assert_pure_kernel fails on the planted declaration and every dependent",
+   "observed": "9 assert_pure_kernel errors naming sorryAx (exit 1)"
+  }
+ ],
+ "declarations": [
+  "PhysProof.ContinuousKernelJentzsch.inner_apply_eq_zero_of_orthogonal",
+  "PhysProof.ContinuousKernelJentzsch.inner_pow_apply_eq_zero_of_orthogonal",
+  "PhysProof.ContinuousKernelJentzsch.pow_apply_eigen",
+  "PhysProof.ContinuousKernelJentzsch.pow_apply_le_of_orthogonal",
+  "PhysProof.ContinuousKernelJentzsch.inner_pow_sub_le",
+  "PhysProof.ContinuousKernelJentzsch.exists_pos_le_kernel",
+  "PhysProof.ContinuousKernelJentzsch.integrable_kernel_mul",
+  "PhysProof.ContinuousKernelJentzsch.integral_pos_of_nonneg_of_ne_zero",
+  "PhysProof.ContinuousKernelJentzsch.toCont_apply_eq_integral",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_coeFn_toCont",
+  "PhysProof.ContinuousKernelJentzsch.toCont_ge_mul_integral",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_apply_pos",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_isPositivityImproving_of_pos",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_isPositivityPreserving_of_nonneg",
+  "PhysProof.ContinuousKernelJentzsch.incl_one_ne_zero",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_ne_zero_of_pos",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_groundState_of_pos",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_inner_symm",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_pow_decay_of_pos",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_normalizedPow_tendsto",
+  "PhysProof.ContinuousKernelJentzsch.oneKernel_pos",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_one_apply",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_one_incl_one_eq_norm_smul",
+  "PhysProof.ContinuousKernelJentzsch.oneKernel_apply_eq_zero_of_orthogonal",
+  "PhysProof.ContinuousKernelJentzsch.oneKernel_groundState_gap_zero",
+  "PhysProof.ContinuousKernelJentzsch.deltaKernel",
+  "PhysProof.ContinuousKernelJentzsch.deltaKernel_nonneg",
+  "PhysProof.ContinuousKernelJentzsch.deltaKernel_symm",
+  "PhysProof.ContinuousKernelJentzsch.deltaKernel_not_pos",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_deltaKernel",
+  "PhysProof.ContinuousKernelJentzsch.deltaKernel_isPositivityPreserving",
+  "PhysProof.ContinuousKernelJentzsch.isPositivityImproving_fails_for_nonneg_kernel",
+  "PhysProof.ContinuousKernelJentzsch.groundState_fails_for_nonneg_kernel",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_zeroMeasure",
+  "PhysProof.ContinuousKernelJentzsch.ne_zero_fails_for_zero_measure",
+  "PhysProof.ContinuousKernelJentzsch.inner_pow_sub_le_fails_without_nonneg",
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_two_apply",
+  "PhysProof.ContinuousKernelJentzsch.asymKernel",
+  "PhysProof.ContinuousKernelJentzsch.asymKernel_pos",
+  "PhysProof.ContinuousKernelJentzsch.asymKernel_not_symm",
+  "PhysProof.ContinuousKernelJentzsch.groundState_fails_without_symmetry",
+  "PhysProof.ContinuousKernelJentzsch.affineKernel",
+  "PhysProof.ContinuousKernelJentzsch.affineKernel_pos",
+  "PhysProof.ContinuousKernelJentzsch.affineKernel_symm"
+ ],
+ "root_import": "PhysProof.Analysis.ContinuousKernelJentzsch",
+ "limitations": [
+  "Real L2 only; no complex version is stated.",
+  "delta is existential: nothing bounds ||T|| - delta from below in terms of K, X or mu; no rate is computed for any kernel except the rank-one control (delta = 0).",
+  "SecondCountableTopology X is inherited from kernelOperator_isSymmetric (product sigma-algebra measurability) and T2Space X from kernelOperator_isCompactOperator; neither is shown necessary.",
+  "Strict positivity of K at every point is required; weaker conditions (positivity of a power of T, irreducibility) are not treated.",
+  "No physical operator is instantiated. The Wilson Gram kernel of WilsonTransferL2 fits the hypotheses, but applying this module to it, or to any transfer operator, is not done here.",
+  "The generic power lemmas are named PhysProof.ContinuousKernelJentzsch.Jentzsch.* (not PhysProof.Analysis.Jentzsch.*) to avoid name collisions with parallel wave-2 modules.",
+  "The module is not registered in the glossary or docs (outside owned paths); the integrator's glossary-coverage gate may list it as unregistered."
+ ],
+ "uncertainty": "Low for the mathematics: every theorem compiles sorry-free against main d1e7780fc with lakefile options, and #print axioms shows only propext, Classical.choice, Quot.sound. The check ran through lean-check.sh against main's current build, not a full lake build after integration; the integrator's build is the binding check. Root import not added (integrator's job).",
+ "events_emitted": 8
+}
