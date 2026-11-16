@@ -1,0 +1,837 @@
+{
+ "schema_version": 1,
+ "recorded_at": "2026-11-16T00:54:17+00:00",
+ "session_id": "1061",
+ "investigation_id": "claude-glossary-review-qft-hk-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "base_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "shard": "qft-hk",
+ "scope": "Glossary coverage review of the new-module-review findings under PhysProof/Physics/QFT/HKClustering, Axioms and Constructive at the base revision, plus the unmapped HKClustering source domain. Each record names existing glossary entry ids whose concepts the module genuinely uses and a rationale written from the module header and main statements, with hypotheses and scope limits. This records vocabulary requirements; it is not a kernel replay, an axiom census, a build, or a source review of the glossary entries, and it edits no dashboard JSON. The integrator applies new_modules to module_inventory and source_domains to the coverage map.",
+ "baseline": {
+  "entries": 631,
+  "coverage_checker": "scripts/check-glossary-coverage.py --json, run read-only on the main checkout at the base revision",
+  "hard_findings": 408,
+  "new_module_review_findings": 400,
+  "unmapped_domain_findings": 5,
+  "unmapped_document_findings": 3,
+  "shard_findings": 39,
+  "input_sha256": {
+   "dashboard/src/data/glossary-entries.json": "b96fbef53ca5fca4b45795692eeaed39dbf60058cbc8f443216afb37143ec253",
+   "dashboard/src/data/glossary-coverage.json": "a18cca479c69b84fef9caa337ea5577b34fa3bf93b7bcdd759ec3d83bdddcc5a",
+   "dashboard/src/html/glossary.js": "4a8443fbd3dd00f73f5be1dc838c43207496b38f54d5c1e726edb04cdce836f4"
+  }
+ },
+ "summary": {
+  "modules_reviewed": 38,
+  "modules_by_directory": {
+   "HKClustering": 27,
+   "Axioms": 7,
+   "Constructive": 4
+  },
+  "source_domains_added": 1,
+  "documents_added": 0,
+  "hard_findings_answered": 39,
+  "distinct_concepts_used": 55,
+  "concept_mappings": 223,
+  "missing_concepts": 14,
+  "entry_notes": 4,
+  "source_notes": 2,
+  "modules_mapping_cluster_expansion": 0
+ },
+ "new_modules": [
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/CollarRate.lean",
+   "sha256": "08ffb74f5535507749789d5f26cc8dc42b1268badd442d60c41927118567290d",
+   "lines": 1876,
+   "required_concepts": [
+    "haag-kastler",
+    "correlation",
+    "free-field",
+    "fock-space",
+    "sesquilinear-form",
+    "analytic-continuation",
+    "causal-structure",
+    "mass-gap"
+   ],
+   "coverage_rationale": "Defines the collar clustering predicate HasCollarClustering on HKTheory: the truncated vacuum correlation of a and b is at most C‖a‖‖b‖e^{-Δr} whenever the time translates of b's region along the frame's time axis stay in the causal complement of a's region for |t| < r. On the actual free massive scalar net it proves the exact rate set 0 < Δ ≤ 2πm (hasCollarClustering_iff) by an analytic-continuation argument on the mass-shell density of a one-particle overlap, and from it the rate cap Δ ≤ 2πm on the stored hasMassGap and hasCausallyCompleteMassGap predicates. One model; 2πm is the one-particle threshold in the repo's Fourier convention. The module header still says the collar gap is false above 6πm; the body sharpens this to 2πm. A clustering rate, not a spectrum."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+   "sha256": "e0fb262da5aa55a30e324f9266eda831c5e7b49052e05d3c8cb1681f02f8b025",
+   "lines": 398,
+   "required_concepts": [
+    "haag-kastler",
+    "correlation",
+    "analytic-continuation",
+    "free-field",
+    "causal-structure",
+    "mass-gap"
+   ],
+   "coverage_rationale": "Defines HasCommutationClustering, the literal premise of Fredenhagen's 1985 theorem moved to HKTheory: a uniform C such that whenever the time translates of a commute with b for |t| < r, the truncated vacuum correlation is at most C‖a‖‖b‖e^{-Δr}. No region appears and a, b range over the global algebra. Proves that a lab collar forces the commutation premise for any theory (so the commutation form implies the collar form at the same Δ and C), the exact rate set 0 < Δ ≤ 2πm on the actual free net, and the published prefactor with geometric-mean vacuum legs there. The free-net results use its true group action; for a bare HKTheory nothing spectral follows."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/FrameToy.lean",
+   "sha256": "ad95c0b959c58715a7f47c6931e514a3cfda2370893150ab13b4267bd5cfa738",
+   "lines": 299,
+   "required_concepts": [
+    "haag-kastler",
+    "correlation",
+    "special-relativity"
+   ],
+   "coverage_rationale": "Counter-model: a two-level matrix toy whose cover elements act by a phase only along pure time translations, which HKTheory allows because it states no group law. The lab-frame commutation form holds at every positive rate, the all-directions form fails along a boost, so the lab form does not imply the all-directions form without the group law (lab_not_imp_directional). A logical separation on a toy record that is not a quantum field theory."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/Frames.lean",
+   "sha256": "070252c89abf86012e2ff637d401ad1549b4ad3b715fe14a65122222bd2894ed",
+   "lines": 149,
+   "required_concepts": [
+    "special-relativity",
+    "causal-structure"
+   ],
+   "coverage_rationale": "Kinematic lemma: through a positive Hermitian matrix square root, frames of the SL(2,ℂ) cover reach every future-directed unit timelike vector (frameTime_surjective), and every frame time is future directed. Lorentz-group geometry used to state clustering along arbitrary timelike directions; no field-theory content."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean",
+   "sha256": "80c93bba7104936b2860a08bc9636a5337fff5425e1cc9e62dde95a59c073e73",
+   "lines": 404,
+   "required_concepts": [
+    "pvm",
+    "spectral-theorem",
+    "self-adjoint-operator",
+    "one-parameter-unitary-group",
+    "functional-calculus",
+    "orthogonal-projection",
+    "analytic-continuation",
+    "correlation",
+    "vacuum-state",
+    "mass-gap"
+   ],
+   "coverage_rationale": "Fredenhagen's 1985 cluster theorem (Commun. Math. Phys. 97, 461-463) in abstract Hilbert-space form, with no net and no regions: for a Borel PVM with no spectrum off {0} ∪ [m, ∞), m > 0, a unit vector Ω whose zero spectral projection is exactly the projection onto its line (nondegeneracy), and bounded A, B with [e^{itH}Ae^{-itH}, B] = 0 for |t| ≤ τ, it proves |⟨Ω,ABΩ⟩ − ⟨Ω,AΩ⟩⟨Ω,BΩ⟩| ≤ e^{-mτ}(‖A*Ω‖‖BΩ‖‖AΩ‖‖B*Ω‖)^{1/2}, with open-interval, centred and self-adjoint-operator forms. The gap, nondegeneracy and commutation are hypotheses; nothing about spacelike distance follows here."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/FredenhagenBounded.lean",
+   "sha256": "e148999766060d73d28ff831bbb44cb66d87646c98d415a619abcaeec851a203",
+   "lines": 220,
+   "required_concepts": [
+    "bounded-unbounded-operator",
+    "pvm",
+    "analytic-continuation",
+    "correlation"
+   ],
+   "coverage_rationale": "Control: when the energy is bounded the Fredenhagen premises force zero covariance (bounded_generator_forces_zero), because both matrix elements extend to entire functions of complex time and matching on an interval becomes matching for all times. So no finite-dimensional or bounded-generator model can serve as a non-vacuity witness with nonzero covariance. A limit on witnesses, not a physical claim."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/FredenhagenControls.lean",
+   "sha256": "559add96407e341215b85d363b7389daf488ad8d10d3aa259daa54bc0e9914b9",
+   "lines": 294,
+   "required_concepts": [
+    "mutation-testing",
+    "pvm",
+    "correlation",
+    "vacuum-state"
+   ],
+   "coverage_rationale": "Controls for the abstract theorem on ℂ²: each spectral clause fires and fails on a concrete model; dropping commutation or nondegeneracy makes the conclusion false while the other premises hold; and on ℂ² the premises force zero covariance (twoLevel_premises_force_zero), which is why the nonzero-covariance non-vacuity control is placed on the free net. Toy models used as positive and negative controls, not physical theories."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/FredenhagenCore.lean",
+   "sha256": "c9fc32624c73605f5725b3b7d63cd8dfcdf69f55ff3bad152924b92216a168ec",
+   "lines": 375,
+   "required_concepts": [
+    "analytic-continuation"
+   ],
+   "coverage_rationale": "Complex-analysis core of the theorem: a function analytic on the plane cut along (−∞,−r] ∪ [r,∞), bounded by C₊e^{−μ Im z} above and C₋e^{μ Im z} below the real axis, satisfies ‖F(0)‖ ≤ e^{−μr}√(C₊C₋). Proved with the strip map z = i r tan s and Hadamard's three-lines theorem instead of Fredenhagen's disc map and Jensen's formula; controls show the exponent is attained and analyticity is load-bearing. Pure complex analysis; the glossary has no three-lines entry (listed as missing)."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/FredenhagenFinal.lean",
+   "sha256": "29d6933bd30d6cafe1eebf73e1e8b73e7f3cc52f5c5f6b2689910a83d1db90c3",
+   "lines": 141,
+   "required_concepts": [
+    "free-field",
+    "functional-calculus",
+    "mass-gap",
+    "vacuum-state",
+    "correlation"
+   ],
+   "coverage_rationale": "Summary module: the free Hamiltonian ∫λ dE of the public time translations meets Fredenhagen's own wording (spectrum in {0} ∪ [2πm, ∞), vacuum the unique normalized zero eigenvector), the closed-interval theorem has instances with nonzero covariance at every τ > 0, and the geometric-mean prefactor sharpens the repo's older maximum-of-legs bound (collar_decay). Free massive scalar only; 2πm is the threshold in the repo's Fourier convention."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/FredenhagenFreeNet.lean",
+   "sha256": "f9b1bac161445a3756960298c8a2b5742791be74a0b4dc80c4a46437364842d0",
+   "lines": 234,
+   "required_concepts": [
+    "free-field",
+    "pvm",
+    "mass-gap",
+    "vacuum-state",
+    "correlation",
+    "causal-structure",
+    "haag-kastler"
+   ],
+   "coverage_rationale": "On the actual free massive scalar net: the energy marginal of the momentum PVM satisfies Fredenhagen's spectral hypotheses at mass 2πm, with nondegeneracy from zero_energy_eq_rankOne; a coordinate-time collar gives the commutation premise; and for every radius r there are actual local observables meeting every premise with nonzero covariance (free_net_nonvacuous), so the bound is a genuine inequality 0 < ‖cov‖ ≤ e^{−2πmr}√(...). One model, lab-frame time collars."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/FredenhagenNet.lean",
+   "sha256": "72414f5c8c12ebb1adfb9184922aec2db044b88e1b1ab5f1cc61f0ff2432fd28",
+   "lines": 222,
+   "required_concepts": [
+    "haag-kastler",
+    "pvm",
+    "vacuum-state",
+    "mass-gap",
+    "correlation",
+    "free-field"
+   ],
+   "coverage_rationale": "HKTheory.spectralCondition states only time invariance and the record has no Hilbert space, so the abstract theorem cannot be applied to a bare HKTheory. Defines GappedRepresentation (a representation of the global algebra, a vector giving hk.vacuum, a gapped nondegenerate PVM whose group implements time translation) and proves Fredenhagen's lab-frame bound for any net that has one. The free net has one at 2πm; the commutative two-point net has none at any mass. The representation is a hypothesis; no net is constructed."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/FredenhagenOperator.lean",
+   "sha256": "fb50a2cd9aa265557e6d8783e7b6f0c3efca5706ebc2f2621e694bd39393ff2c",
+   "lines": 223,
+   "required_concepts": [
+    "self-adjoint-operator",
+    "spectral-theorem",
+    "pvm",
+    "operator-spectrum",
+    "eigenvalue-eigenvector",
+    "stones-theorem"
+   ],
+   "coverage_rationale": "Shows the PVM predicate GappedVacuum is exactly Fredenhagen's operator wording for a self-adjoint T with its Borel spectral measure: real spectrum in {0} ∪ [m, ∞), Ω the unique normalized zero eigenvector, E{0} the kernel projection; the group is e^{itT} by the repo's Stone theorem. Then restates the theorem verbatim (fredenhagen_1985_verbatim). A translation between hypothesis languages that adds no hypothesis."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/FredenhagenSharp.lean",
+   "sha256": "7041656b386f33960d6ba08b4d45f492882a02f579056f17e762a3b41e798b6b",
+   "lines": 154,
+   "required_concepts": [
+    "free-field",
+    "mass-gap",
+    "pvm",
+    "correlation",
+    "mutation-testing"
+   ],
+   "coverage_rationale": "Shows the spectral-support clause is load-bearing: above 2πm the conclusion fails for an actual free local pair while every other premise holds on the same PVM and vector. Read backwards, Fredenhagen's premise on the free energy PVM holds exactly for 0 < M ≤ 2πm (free_gappedVacuum_iff), so on this one model the clustering rate pins the spectral threshold. Uses CollarRate's sharp rate cap."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/FreeRealizedNotHasMassGap.lean",
+   "sha256": "6d3e11a263d5222dc314a934127a640445d61d53a930f2fb29bd06a65a759b9d",
+   "lines": 65,
+   "required_concepts": [
+    "haag-kastler",
+    "wightman",
+    "mass-gap",
+    "free-field",
+    "correlation"
+   ],
+   "coverage_rationale": "Composes the realization tie with the proved real-linear tube density (TubeDensity.oneParticleTubeDensity): the actual free net, realized bounded-cyclically in the actual free Wightman theory with spectral gap 2πm and nondegenerate vacuum, fails HKTheory.hasMassGap at 2πm while the collar predicate holds (free_realized_not_hasMassGap). So the intended reading of borchers_wightman_hk_gap_transfer is false for the free field. As typed that axiom stays consistent (its net is opaque); per the landed Yes 1 records it is still declared and labelled degenerate. HKTheory.hasMassGap is a clustering predicate despite its name, unlike the spectral WightmanTheory.hasMassGap."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/RealizedTransfer.lean",
+   "sha256": "170271cf62cab2af713e40d2c18e26a6cb6a2330d87c7784916f6c677f97ff5b",
+   "lines": 215,
+   "required_concepts": [
+    "haag-kastler",
+    "wightman",
+    "mass-gap",
+    "vacuum-state",
+    "correlation",
+    "candor-degenerate-witness"
+   ],
+   "coverage_rationale": "States what the two opaque Borchers axioms were meant to say as a falsifiable theorem with no project axiom: any net realized in a Wightman theory with qft.hasMassGap Δ and a nondegenerate zero-energy subspace satisfies the commutation, collar and all-directions clustering predicates and Fredenhagen's bound at rate Δ (realized_transfer). Existence of a realization for an arbitrary WightmanTheory is not proved; without nondegeneracy the transfer is false in the kernel (intended_gap_transfer_false); on the free net it fires, and hasMassGap fails there given density. The one-dimensional theory on H = ℂ is the cyclic exception the clause allows."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/Relations.lean",
+   "sha256": "ed18c8a087f58468290e7bebffb66100abd3030181f39c5f1d9e7de2cc6ac837",
+   "lines": 360,
+   "required_concepts": [
+    "haag-kastler",
+    "correlation",
+    "special-relativity",
+    "free-field",
+    "mutation-testing",
+    "candor-degenerate-witness"
+   ],
+   "coverage_rationale": "Relates the lab-frame and all-directions commutation clustering forms: all directions imply the lab form for every theory, and the converse holds under an explicit group-law hypothesis that HKTheory does not state (directional_of_lab). Controls: the one-point net satisfies the predicate at every rate (the predicate carries no nontriviality of its own), the two-point constant net fails it, the free net fails it above 2πm, and on the free net the premise fires with nonzero covariance at every radius."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/Separation.lean",
+   "sha256": "e148509ca7b3207f8c4c8658a4b245d44e559d304248115900e0bb3c9f4b9181",
+   "lines": 268,
+   "required_concepts": [
+    "haag-kastler",
+    "correlation",
+    "causal-structure",
+    "free-field"
+   ],
+   "coverage_rationale": "Proves HasCommutationClustering and HKTheory.hasMassGap logically independent: a scalar-local net has hasMassGap at every rate and no commutation clustering, while the causally completed free net has commutation clustering exactly on 0 < Δ ≤ 2πm and no hasMassGap at any rate, unconditionally (the repo's nonzero separated pair seated in the tube's completed algebra). Also an axiom-level model in which a commutation-form retarget of the old transfer fails. Statements about HKTheory predicates, not about spectra."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean",
+   "sha256": "0ada3e3cd0ba150e0e2bac4f5f145aa88f6605a193d4e0c9116af885c9d139af",
+   "lines": 545,
+   "required_concepts": [
+    "haag-kastler",
+    "correlation",
+    "measure-theory",
+    "probability-expectation"
+   ],
+   "coverage_rationale": "A commutative net of independent fair coins at the points of Minkowski space: Poincaré shifts act by a true group action, the product state is invariant, bounded regions carry nonscalar observables and generate the global algebra. Spacelike-disjoint regions are exactly independent, so hasMassGap holds at every rate with zero left side, yet commutation clustering fails on one coin (noise_separates). Far from a QFT: no strongly continuous time action and no spectrum condition, since HKTheory.spectralCondition is a placeholder."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/WightmanBoundedCyclic.lean",
+   "sha256": "795c30e82c75faa821ba6794c6721001a30411a4cae93a8ae92222dd881b904a",
+   "lines": 202,
+   "required_concepts": [
+    "wightman",
+    "haag-kastler",
+    "vacuum-state",
+    "free-field"
+   ],
+   "coverage_rationale": "Defines IsBoundedCyclic for a realization: vectors made from bounded-region observables acting on the vacuum are total. It fails for the one-point and scalar-local nets in every gapped theory (the scalar-local net still passes the global IsCyclic) and holds for the actual free realization through cutoff Segal words (freeRealization_isBoundedCyclic). A clause about a realization; WightmanTheory itself stores no cyclicity clause."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/WightmanConverse.lean",
+   "sha256": "bc54fd04eb5c4afb4f260c29a045e89335f3646a2b1a499b2e1bbc9d1160c99b",
+   "lines": 299,
+   "required_concepts": [
+    "wightman",
+    "haag-kastler",
+    "correlation",
+    "vacuum-state",
+    "mass-gap"
+   ],
+   "coverage_rationale": "If a net is realized with bounded-region cyclicity in a gapped theory and clusters in the weakest (collar) predicate at any positive rate, the zero spectral subspace of P₀ is the vacuum line (nondegenerate_of_hasCollarClustering), via far spatial shifts of a translation-fixed vector. Within bounded-cyclic realizations of a gapped theory the transfer's hypothesis and its conclusions are one statement (boundedCyclic_tfae). Conditional on a realization; none is constructed in general."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/WightmanFredenhagen.lean",
+   "sha256": "a90d4a713ee831803eab5e4b173105d226fdccb54264d3dbce7f52e1204b49dd",
+   "lines": 309,
+   "required_concepts": [
+    "wightman",
+    "mass-gap",
+    "pvm",
+    "stones-theorem",
+    "one-parameter-unitary-group",
+    "vacuum-state",
+    "correlation"
+   ],
+   "coverage_rationale": "Fredenhagen's theorem on a WightmanTheory with exact prefactor and m = Δ: qft.hasMassGap Δ, a statement about the spectral measure of P₀, plus the extra hypothesis ZeroEnergyNondegenerate (zero spectral subspace inside the vacuum line) bound the covariance of bounded operators that commute with the time translates for |t| ≤ τ (wightman_fredenhagen). The normalisation U(te₀) = e^{itP₀} carries no 2π. Nondegeneracy is a hypothesis: vacuum_unique speaks only of vectors fixed by the whole cover."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean",
+   "sha256": "4f57a46f18c48113d6b2eef005427fc545c323cbfec5a00bea948cd5fcfa00f2",
+   "lines": 359,
+   "required_concepts": [
+    "wightman",
+    "free-field",
+    "haag-kastler",
+    "mass-gap",
+    "vacuum-state",
+    "axiom-closure"
+   ],
+   "coverage_rationale": "Builds freeWightman, field for field the repo's freeScalarField with the proved locality theorem in place of freeScalarField_locality_axiom (equal by rfl; freeWightman_eq's axiom closure names that axiom because its statement names freeScalarField), shows the actual free net realizes it cyclically, the spectral gap set is (0, 2πm], and Fredenhagen's bound holds exactly for rates ≤ 2πm. Limits: WightmanTheory has no tempered-continuity field, so W4 is not discharged; the free net also realizes a gapped theory whose smeared fields all vanish, so a realization ties the net to (H, Ω, U), not to the fields."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/WightmanNondegeneracy.lean",
+   "sha256": "b4270125e30339b520e7e2b6496c030addf42204ffbd3592804b8d014bc3e315",
+   "lines": 424,
+   "required_concepts": [
+    "wightman",
+    "vacuum-state",
+    "pvm",
+    "special-relativity",
+    "correlation"
+   ],
+   "coverage_rationale": "Zero energy forces zero momentum, so the zero spectral subspace of P₀ is the translation-fixed subspace and U preserves it; given the other fields, the missing nondegeneracy hypothesis is equivalent to SL(2,ℂ) acting trivially there, and given a gap Fredenhagen's conclusion at the gap is equivalent to nondegeneracy (fredenhagenBoundAt_iff). Every Wightman theory carries a scalar-local net whose clustering is exactly nondegeneracy. Characterises the hypothesis; does not derive it."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/WightmanRealization.lean",
+   "sha256": "2bc7d398bf8a702258372a8a70ca132075d7d5504bf6dc88d8b23291f68642a5",
+   "lines": 399,
+   "required_concepts": [
+    "wightman",
+    "haag-kastler",
+    "vacuum-state",
+    "correlation",
+    "mass-gap",
+    "candor-degenerate-witness"
+   ],
+   "coverage_rationale": "Defines WightmanRealization: a star representation of hk's global algebra on qft's Hilbert space, hk.vacuum the vector state of qft.vacuum, and hk's action implemented by qft.poincareRep. In a gapped nondegenerate theory a realized net satisfies the commutation, collar and all-directions clustering predicates with Fredenhagen's prefactor. Controls: the two-point constant net has no realization in any gapped nondegenerate theory; the one-point net realizes every theory (π c = c·1), so a realization alone says nothing about the theory, and the cyclicity clause excludes it from every gapped theory. A structure a pair may or may not have; none is constructed for an arbitrary theory."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/ZeroMomentumGeometry.lean",
+   "sha256": "4cc6951eedae7dbd0eed25315ec685436ee2f462d01c2e80aa04cce24c0571c3",
+   "lines": 285,
+   "required_concepts": [
+    "special-relativity",
+    "measure-theory",
+    "unitary-operator",
+    "group-representation"
+   ],
+   "coverage_rationale": "Geometry of a counter-model on H = L²(ℝ⁴, Lebesgue + δ₀): the momentum of p is p on the Lorentz-invariant band {p₀ ≥ Δ, p² ≥ Δ²} and 0 off it, U(a,A)f(p) = e^{ia·q(p)}f(Λᵀp) is an isometry, and the momentum function is Lorentz equivariant. Construction only; the claims about the vacuum and the gap are in ZeroMomentumVacuum and ZeroMomentumTheory."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/ZeroMomentumVacuum.lean",
+   "sha256": "69a0dce74120fbea3a1900e1ca0766391b9d7f5e8ce0f93b3d78f33b3d727c34",
+   "lines": 262,
+   "required_concepts": [
+    "vacuum-state",
+    "special-relativity",
+    "measure-theory",
+    "wightman"
+   ],
+   "coverage_rationale": "In the zero-momentum model the atom at the origin is invariant under the whole cover, and a single boost already forces any fixed vector onto the atom by a wandering-set argument, so WightmanTheory.vacuum_unique holds in the model (vacuum_unique_model). Uniqueness under the full group, not under translations; a step toward the counter-model."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/ZeroMomentumTheory.lean",
+   "sha256": "4686fe7dd601832911cbc5f452a74ab67ef18d2e5476c9caa8a9160c30e60646",
+   "lines": 303,
+   "required_concepts": [
+    "wightman",
+    "mass-gap",
+    "vacuum-state",
+    "pvm",
+    "candor-degenerate-witness"
+   ],
+   "coverage_rationale": "A WightmanTheory with every stored field, qft.hasMassGap Δ, and a zero spectral subspace of P₀ larger than the vacuum line (vacuum_unique_does_not_give_nondegeneracy): Fredenhagen's conclusion fails at its own gap and a cyclic realization exists without clustering. Its smeared fields are zero, which the structure permits because it has no cyclicity clause. A statement about WightmanTheory as stored, not about physical theories."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean",
+   "sha256": "c92203c7bc4cbb2d535f55507fdb68b4d7880daf06ab4953005acf13455c97c0",
+   "lines": 292,
+   "required_concepts": [
+    "causal-structure",
+    "haag-kastler",
+    "lcqft",
+    "minkowski-euclidean-signature",
+    "partial-order"
+   ],
+   "coverage_rationale": "Proves that on flat Minkowski space O₂ ⊆ causalComplement O₁ holds exactly when the regions are spacelike separated in the causal order MinkowskiPrecedes (a strictly positive Lorentz interval in the mostly-plus signature), and that neither relation is set disjointness (timelike and lightlike controls). The double-cone result concerns one specific pair. Relates existing definitions only: no commutation of observables, no closed target, nothing about hasMassGap."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Axioms/HaagKastlerAlgebra.lean",
+   "sha256": "263d6eb700ff126557b1c72359e5f8ad7578c7592fcd1e6e95fc9c701e21a5b3",
+   "lines": 1033,
+   "required_concepts": [
+    "haag-kastler",
+    "mass-gap",
+    "pvm",
+    "special-relativity",
+    "causal-structure",
+    "bounded-unbounded-operator",
+    "star-ring",
+    "vacuum-state",
+    "stub-vs-intended-witness"
+   ],
+   "coverage_rationale": "Specifies BoundedHKNet: unital *-subalgebras of bounded operators on causal diamonds with isotony, vanishing commutators at spacelike separation, Poincaré covariance, and translations given by a 4D joint momentum Borel PVM (SNAG integral) supported in the forward cone. hasJointMassGap asks spectral support in {0} ∪ the mass hyperboloid interior, the vacuum spanning the zero-momentum subspace and a nonzero massive projection: a spectral condition, unlike HKTheory.hasMassGap. The positive control is a two-state qubit net, the negative control a vacuum-only net; a specification with satisfiability certificates, not a construction of an interacting net."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean",
+   "sha256": "54b0b76474d44f1cbc05da08bb0b895a15aa1c071b025385a5b3bfb1cfdd51dd",
+   "lines": 1183,
+   "required_concepts": [
+    "lcqft",
+    "haag-kastler",
+    "causal-structure",
+    "category-functor",
+    "partial-order",
+    "axiom-closure",
+    "mutation-testing"
+   ],
+   "coverage_rationale": "For a monoid-valued locally covariant theory over causal embeddings (LocCovMonoidQFT), proves that the canonical Minkowski net satisfies isotony, Haag–Kastler locality as commutation of embedded observables, and covariance over causal symmetries (haagKastler_is_lcqft_on_minkowski_local), with a non-commutative combinatorial trace-monoid model and a mutant showing locality fails without the causality field. Most declarations are not pure kernel: they inherit LCQFT.lean's geometric placeholder axioms. traceQFT has no C*-structure, state or dynamics and violates every time-slice axiom that applies to a proper region; dilations count as causal symmetries."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Axioms/SchwartzMassiveControl.lean",
+   "sha256": "df7aa586076e91dcabcb3c55f7550e22bf0114c63d85033dd483e948d6cc4d89",
+   "lines": 1637,
+   "required_concepts": [
+    "os-reconstruction",
+    "schwinger-functions",
+    "reflection-positivity",
+    "distribution",
+    "correlation",
+    "mass-gap",
+    "wightman"
+   ],
+   "coverage_rationale": "An anisotropic massive kernel exp(−m|x₀−y₀| − ½‖x⃗−y⃗‖²) with S₁ = 0 inhabits SchwartzEuclideanTwoPoint (separate Schwartz continuity, symmetry, time-reflection symmetry, translation invariance, reflection positivity via a Gaussian convolution square, relative cluster decomposition), with an exact e^{−mτ} semigroup law and strict connected variance; it is proved not O(4) invariant. States SchwartzOSReconstructionWithMassGapSpec as a Prop and shows its hypotheses satisfiable and excluding the rank-0 and rank-1 witnesses; the reconstruction itself is not proved. Two-point level only."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean",
+   "sha256": "2541f67c9702de2effbfc3c1e5537f1bd36ecf5f96e008c94ffc3a35d14a69cd",
+   "lines": 471,
+   "required_concepts": [
+    "os-reconstruction",
+    "schwinger-functions",
+    "reflection-positivity",
+    "distribution",
+    "correlation",
+    "stub-vs-intended-witness"
+   ],
+   "coverage_rationale": "Restricting test functions to real Schwartz space, with separate continuity, symmetry, time-reflection symmetry, reflection positivity, translation invariance and relative cluster decomposition, gives a two-point Euclidean structure that does not collapse, unlike the unrestricted OSTheory (Subsingleton): the zero functional and the rank-one integral product both inhabit it. Adds right-hand-limit lemmas for τ → 0⁺. Rank ≤ 1 witnesses with no dynamics; no reconstruction is proved."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Axioms/SchwartzYukawaControl.lean",
+   "sha256": "764625af35c36edabeb7e27363ee296091629ebc76a478ec0a4b2c55e1d0430c",
+   "lines": 1849,
+   "required_concepts": [
+    "os-reconstruction",
+    "schwinger-functions",
+    "reflection-positivity",
+    "distribution",
+    "free-field",
+    "positive-semidefinite",
+    "correlation",
+    "mass-gap"
+   ],
+   "coverage_rationale": "Constructs the massive free Euclidean scalar (Yukawa) two-point functional S₂(f,g) = Re∫ conj(f̂)ĝ/((2π)²‖ξ‖² + m²) on real Schwartz space: exact orthogonal and translation invariance, strict positive-definiteness, Riemann–Lebesgue cluster decomposition, a Laplace bridge to the dispersion ω = √((2π)²‖ξ⃗‖² + m²), reflection positivity, and strict Cauchy–Schwarz excluding every rank-one model; it satisfies SchwartzOSMassGapHypotheses at mass m. Two-point function only: no Wick extension to all n and no interacting theory."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Axioms/TemperedWightman.lean",
+   "sha256": "92eba92b64a5d6dda754a034d961a0bbd71490eb8c383be18c8c9b9cf96d3598",
+   "lines": 759,
+   "required_concepts": [
+    "wightman",
+    "wightman-functions",
+    "distribution",
+    "quantum-field",
+    "group-representation",
+    "vacuum-state",
+    "stub-vs-intended-witness"
+   ],
+   "coverage_rationale": "Adds TemperedWightmanEnhancement to WightmanTheory (weak tempered continuity of smeared matrix elements, Schwartz-seminorm bounds on field vectors, Hermiticity through a star index, homomorphism laws of the finite-dimensional spin representation), derives test-function linearity and Schwartz continuity of the smeared two-point function, and inhabits it with a vacuum theory and a nonzero c-number mean field on H = ℂ. Both witnesses are one-dimensional: the mean field fails WightmanTheory.isNontrivial, and its isNonGaussian is not a nonzero connected four-point function."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean",
+   "sha256": "4253679f195a067ce2ce3eced48d1f6025c82ad2ce33d61f98e92e46ecc4d5c8",
+   "lines": 822,
+   "required_concepts": [
+    "lattice-gauge",
+    "gibbs-measure",
+    "su-n",
+    "coupling-constant",
+    "asymptotic-freedom",
+    "renormalization-group",
+    "continuum-limit",
+    "mass-gap",
+    "correlation",
+    "plaquette-adjacency-graph",
+    "candor-degenerate-witness",
+    "mutation-testing"
+   ],
+   "coverage_rationale": "Defines gap-independent objects for a lattice mass-gap restatement: the one-loop coupling map β(a) = 4Nb₀ log a⁻¹, the volume-uniform exponential clustering rate clusterRateAt of the finite-volume SU(N) Wilson measure in plaquette-graph separation, and the Prop LatticeGapRung4, not asserted for any N ≥ 2. Proved: the rate is at least log 2 only on the strong-coupling window β ≤ 1/160 (spacing a* > 0.97 for SU(2)); at N ≤ 1 the statement is a degenerate theorem with no physical content; traps and mutants are controls. clusterRateAt is a correlation-decay rate, not a spectral or transfer-matrix gap. Its strong-coupling input, which the header calls a cluster-expansion bound, is the activated-plaquette connection-probability estimate of WilsonStrongCouplingDecay, so cluster-expansion is not mapped."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonBlockLink.lean",
+   "sha256": "c4da03ab5fc722a513c52af8e2267c3451ab0c8c0ec0ad7e242b1ff123480f64",
+   "lines": 603,
+   "required_concepts": [
+    "lattice-gauge",
+    "wilson-plaquette",
+    "gibbs-measure",
+    "renormalization-group",
+    "parallel-transport",
+    "holonomy",
+    "gauge-theory",
+    "su-n",
+    "mutation-testing"
+   ],
+   "coverage_rationale": "Constructs the exact decimation block-link map from torus side 2m to m, U'(x,μ) = U(2x,μ)·U(2x+μ̂,μ): it preserves product Haar measure, is gauge covariant, sends the coarse plaquette holonomy to the fine 2×2 rectangle holonomy, and pushes the fine Wilson–Gibbs law forward to an exact blocked law whose coarse plaquette mean is the fine W(2,2). Must-fail mutants show the blocked law is not Haar for SU(2) at β > 0 and that Haar preservation alone does not pin the geometry. One decimation map, not Bałaban's averaging: no effective coupling, flow, locality bound or bearing on uv_stability."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonDecimationRG.lean",
+   "sha256": "9c2769bdf88c5bd726a0a501d7cbcb6d147667e642d07a5b12378a3991ad0016",
+   "lines": 378,
+   "required_concepts": [
+    "lattice-gauge",
+    "gibbs-measure",
+    "partition-function",
+    "heat-bath",
+    "wilson-plaquette",
+    "renormalization-group",
+    "mutation-testing"
+   ],
+   "coverage_rationale": "Defines the exact block-marginal effective action S_eff = −log fiberZ, integrating a block of links out against product Haar with the actual Wilson weight, and proves marginal exactness: the Wilson expectation of any bounded measurable observable of the retained links equals Z⁻¹∫e^{−S_eff}F dHaar (integral_wilsonGibbs_eq_effective). Mutant control: the constant −log Z normalizes but fails exactness; the effective action is nonconstant at a proper 4D SU(2) block for β > 0. One edge set: no coarse lattice, rescaling, effective coupling or flow; the name refers only to decimation."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean",
+   "sha256": "85b2d35586f3fb545622ca01a3e551a9b4cbbcb08f590e6dab450ae32658695b",
+   "lines": 321,
+   "required_concepts": [
+    "lattice-gauge",
+    "gauge-theory",
+    "gibbs-measure",
+    "su-n",
+    "holonomy",
+    "parallel-transport",
+    "probability-expectation",
+    "measure-theory"
+   ],
+   "coverage_rationale": "Averages continuous real observables over the compact product of SU(N) site gauges on the finite torus: a continuous idempotent projection onto the gauge-invariant observables that preserves the actual Wilson expectation, with integrability proved before Fubini. A vanishing orbit average, not mere noninvariance, forces zero expectation (controls: open-path traces project to zero yet have positive variance; an affine noninvariant observable has mean one; a nonconstant invariant plaquette survives). Finite volume only; the opaque Elitzur interface and thermodynamic and continuum limits remain separate."
+  }
+ ],
+ "source_domains": {
+  "PhysProof/Physics/QFT/HKClustering": {
+   "terms": [
+    "haag-kastler",
+    "wightman",
+    "correlation",
+    "mass-gap",
+    "vacuum-state",
+    "pvm",
+    "spectral-theorem",
+    "analytic-continuation",
+    "free-field",
+    "causal-structure",
+    "candor-degenerate-witness"
+   ],
+   "scope": "Clustering of truncated vacuum correlations for Haag–Kastler nets (HKTheory), reviewed module by module in META/glossary-module-review-2026-11-15/qft-hk.json (27 modules). Kernel results recorded in the modules: Fredenhagen's 1985 cluster theorem in abstract Hilbert-space, operator, net and Wightman forms with his exact prefactor; the commutation and collar clustering predicates, each holding on the actual free massive scalar net exactly for 0 < Δ ≤ 2πm; the realized free net failing HKTheory.hasMassGap (with the TubeDensity density proof); the logical independence of commutation clustering and hasMassGap; and realized_transfer, which needs a realization and a nondegenerate zero-energy subspace that WightmanTheory does not supply. HKTheory.hasMassGap is a clustering predicate, not a spectral gap, and is false on the free net; WightmanTheory.hasMassGap is spectral. Per the landed Yes 1 records, borchers_wightman_hk_net and borchers_wightman_hk_gap_transfer are still declared and labelled degenerate; Yes 2 is not approved. Existence of a realization for an arbitrary WightmanTheory, the truth of hasCausallyCompleteMassGap on the free net and any Yang–Mills statement remain open. Exponential clustering of correlations is a different concept from the polymer cluster expansion."
+  }
+ },
+ "documents": {},
+ "concepts_used": [
+  "analytic-continuation",
+  "asymptotic-freedom",
+  "axiom-closure",
+  "bounded-unbounded-operator",
+  "candor-degenerate-witness",
+  "category-functor",
+  "causal-structure",
+  "continuum-limit",
+  "correlation",
+  "coupling-constant",
+  "distribution",
+  "eigenvalue-eigenvector",
+  "fock-space",
+  "free-field",
+  "functional-calculus",
+  "gauge-theory",
+  "gibbs-measure",
+  "group-representation",
+  "haag-kastler",
+  "heat-bath",
+  "holonomy",
+  "lattice-gauge",
+  "lcqft",
+  "mass-gap",
+  "measure-theory",
+  "minkowski-euclidean-signature",
+  "mutation-testing",
+  "one-parameter-unitary-group",
+  "operator-spectrum",
+  "orthogonal-projection",
+  "os-reconstruction",
+  "parallel-transport",
+  "partial-order",
+  "partition-function",
+  "plaquette-adjacency-graph",
+  "positive-semidefinite",
+  "probability-expectation",
+  "pvm",
+  "quantum-field",
+  "reflection-positivity",
+  "renormalization-group",
+  "schwinger-functions",
+  "self-adjoint-operator",
+  "sesquilinear-form",
+  "special-relativity",
+  "spectral-theorem",
+  "star-ring",
+  "stones-theorem",
+  "stub-vs-intended-witness",
+  "su-n",
+  "unitary-operator",
+  "vacuum-state",
+  "wightman",
+  "wightman-functions",
+  "wilson-plaquette"
+ ],
+ "missing_concepts": [
+  {
+   "proposed_id": "cluster-property",
+   "title": "Cluster property / exponential clustering of correlations",
+   "note": "Decay of truncated (connected) vacuum correlations as observables are separated, with a rate; includes Fredenhagen's cluster theorem and the Euclidean cluster-decomposition axiom. Must be distinct from cluster-expansion (a polymer expansion of log Z) and must say that a clustering rate is not by itself a spectral gap.",
+   "needed_by": [
+    "PhysProof/Physics/QFT/HKClustering/CollarRate.lean",
+    "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+    "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean",
+    "PhysProof/Physics/QFT/HKClustering/FredenhagenFreeNet.lean",
+    "PhysProof/Physics/QFT/HKClustering/FredenhagenNet.lean",
+    "PhysProof/Physics/QFT/HKClustering/Relations.lean",
+    "PhysProof/Physics/QFT/HKClustering/Separation.lean",
+    "PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean",
+    "PhysProof/Physics/QFT/HKClustering/RealizedTransfer.lean",
+    "PhysProof/Physics/QFT/HKClustering/WightmanRealization.lean",
+    "PhysProof/Physics/QFT/HKClustering/WightmanConverse.lean",
+    "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean",
+    "PhysProof/Physics/QFT/Axioms/SchwartzMassiveControl.lean",
+    "PhysProof/Physics/QFT/Axioms/SchwartzYukawaControl.lean",
+    "PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean"
+   ]
+  },
+  {
+   "proposed_id": "causal-complement",
+   "title": "Causal complement and causal completion (O′, O″; double cones)",
+   "note": "The region O′ of points spacelike to all of O, its double complement O″, and double cones; the hypothesis of Haag–Kastler locality and the region of the completed predicates.",
+   "needed_by": [
+    "PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean",
+    "PhysProof/Physics/QFT/Axioms/HaagKastlerAlgebra.lean",
+    "PhysProof/Physics/QFT/HKClustering/CollarRate.lean",
+    "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+    "PhysProof/Physics/QFT/HKClustering/Separation.lean"
+   ]
+  },
+  {
+   "proposed_id": "c-star-representation",
+   "title": "C*-algebra, *-representation and vector state",
+   "note": "Norm-closed *-algebras of observables, star homomorphisms into bounded operators, and the state ω(a) = ⟨Ω, π(a)Ω⟩; the language of a net being realized on a Hilbert space (GNS-style). star-ring covers only the Lean star operation.",
+   "needed_by": [
+    "PhysProof/Physics/QFT/HKClustering/WightmanRealization.lean",
+    "PhysProof/Physics/QFT/HKClustering/FredenhagenNet.lean",
+    "PhysProof/Physics/QFT/HKClustering/WightmanBoundedCyclic.lean",
+    "PhysProof/Physics/QFT/HKClustering/RealizedTransfer.lean",
+    "PhysProof/Physics/QFT/HKClustering/FrameToy.lean",
+    "PhysProof/Physics/QFT/Axioms/HaagKastlerAlgebra.lean"
+   ]
+  },
+  {
+   "proposed_id": "vacuum-cyclicity",
+   "title": "Cyclic vacuum / Reeh–Schlieder density",
+   "note": "Density of vectors made from (local) observables acting on the vacuum, global versus bounded-region cyclicity, and real-linear versus complex density; the wightman entry mentions a cyclic vacuum only in passing.",
+   "needed_by": [
+    "PhysProof/Physics/QFT/HKClustering/WightmanBoundedCyclic.lean",
+    "PhysProof/Physics/QFT/HKClustering/WightmanRealization.lean",
+    "PhysProof/Physics/QFT/HKClustering/FreeRealizedNotHasMassGap.lean",
+    "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean"
+   ]
+  },
+  {
+   "proposed_id": "spectrum-condition",
+   "title": "Spectrum condition, mass shell and joint (SNAG) spectral measure",
+   "note": "Joint energy–momentum spectrum in the closed forward cone, the mass hyperboloid, and the joint projection-valued measure of a unitary representation of ℝ⁴ (SNAG theorem). HKTheory.spectralCondition is only time invariance.",
+   "needed_by": [
+    "PhysProof/Physics/QFT/Axioms/HaagKastlerAlgebra.lean",
+    "PhysProof/Physics/QFT/HKClustering/CollarRate.lean",
+    "PhysProof/Physics/QFT/HKClustering/WightmanNondegeneracy.lean",
+    "PhysProof/Physics/QFT/HKClustering/ZeroMomentumGeometry.lean",
+    "PhysProof/Physics/QFT/HKClustering/ZeroMomentumTheory.lean",
+    "PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean"
+   ]
+  },
+  {
+   "proposed_id": "poincare-cover",
+   "title": "Covering group of the Poincaré group (ℝ⁴ ⋊ SL(2,ℂ))",
+   "note": "SL(2,ℂ) as the double cover of the restricted Lorentz group, boosts and frames; special-relativity names Poincaré invariance but not the cover the code acts with.",
+   "needed_by": [
+    "PhysProof/Physics/QFT/HKClustering/Frames.lean",
+    "PhysProof/Physics/QFT/HKClustering/FrameToy.lean",
+    "PhysProof/Physics/QFT/HKClustering/Relations.lean",
+    "PhysProof/Physics/QFT/HKClustering/WightmanNondegeneracy.lean",
+    "PhysProof/Physics/QFT/HKClustering/ZeroMomentumGeometry.lean",
+    "PhysProof/Physics/QFT/HKClustering/ZeroMomentumVacuum.lean"
+   ]
+  },
+  {
+   "proposed_id": "fourier-transform",
+   "title": "Fourier transform and its 2π convention",
+   "note": "The repo's Mathlib convention puts 2π in the exponent, which is why the free-field threshold appears as 2πm; no entry defines the transform.",
+   "needed_by": [
+    "PhysProof/Physics/QFT/Axioms/SchwartzYukawaControl.lean",
+    "PhysProof/Physics/QFT/HKClustering/CollarRate.lean",
+    "PhysProof/Physics/QFT/HKClustering/WightmanFredenhagen.lean",
+    "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean"
+   ]
+  },
+  {
+   "proposed_id": "three-lines-theorem",
+   "title": "Hadamard three-lines theorem",
+   "note": "Log-convexity of the maximum modulus across a strip; the tool behind the geometric-mean bound.",
+   "needed_by": [
+    "PhysProof/Physics/QFT/HKClustering/FredenhagenCore.lean"
+   ]
+  },
+  {
+   "proposed_id": "haar-measure",
+   "title": "Haar measure",
+   "note": "The invariant probability measure on a compact group, here product Haar on SU(N) links and site gauges; mentioned inside gibbs-measure and heat-bath but not defined.",
+   "needed_by": [
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockLink.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonDecimationRG.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean"
+   ]
+  },
+  {
+   "proposed_id": "decimation",
+   "title": "Decimation / block-spin step and effective action",
+   "note": "Integrating out a block of variables exactly (Migdal–Kadanoff decimation, block links) and the resulting effective action, as one kind of renormalization-group step distinct from a coupling flow.",
+   "needed_by": [
+    "PhysProof/Physics/QFT/Constructive/WilsonBlockLink.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonDecimationRG.lean"
+   ]
+  },
+  {
+   "proposed_id": "elitzur-theorem",
+   "title": "Elitzur's theorem / gauge-averaging selection rule",
+   "note": "Gauge-noninvariant observables have zero expectation under a gauge-invariant measure when their orbit average vanishes; the higgs entries name Elitzur only as a placeholder.",
+   "needed_by": [
+    "PhysProof/Physics/QFT/Constructive/WilsonGaugeAveraging.lean"
+   ]
+  },
+  {
+   "proposed_id": "euclidean-propagator",
+   "title": "Euclidean free propagator (Yukawa kernel)",
+   "note": "The two-point function 1/((2π)²|ξ|² + m²) of the massive free Euclidean scalar and its time-slice form e^{−ω|t|}/(2ω).",
+   "needed_by": [
+    "PhysProof/Physics/QFT/Axioms/SchwartzYukawaControl.lean",
+    "PhysProof/Physics/QFT/Axioms/SchwartzMassiveControl.lean"
+   ]
+  },
+  {
+   "proposed_id": "trace-monoid",
+   "title": "Trace monoid (partially commutative monoid)",
+   "note": "The monoid generated by points with exactly the spacelike commutation relations, used as a non-commutative combinatorial model of the locality axioms.",
+   "needed_by": [
+    "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean"
+   ]
+  },
+  {
+   "proposed_id": "independence-product-measure",
+   "title": "Independence and product measure (white noise)",
+   "note": "Independent σ-algebras and infinite product measures; the white-noise net's exact vanishing of truncated correlations rests on them.",
+   "needed_by": [
+    "PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean"
+   ]
+  }
+ ],
+ "entry_review_notes": [
+  {
+   "entry": "mass-gap",
+   "note": "The entry defines the spectral sense only. Two declarations share the name hasMassGap: WightmanTheory.hasMassGap is spectral (HasMassGapB on P₀; on the free theory it holds exactly on (0, 2πm]), while HKTheory.hasMassGap is a clustering predicate and is false on the free net at every Δ. A source-review renewal could say so, so that readers of HKClustering do not equate them. Advisory; no entry was edited."
+  },
+  {
+   "entry": "haag-kastler",
+   "note": "The entry says the unconditional Wightman-to-net transfer uses construction and gap-transfer axioms. That remains true, but since Yes 1 the intended reading of the gap-transfer axiom is refuted for the free field, the axiom pair is labelled degenerate, and realized_transfer gives an axiom-free conditional transfer. Its reviewed source (HaagKastler.lean) has changed since the review. Advisory."
+  },
+  {
+   "entry": "cluster-expansion",
+   "note": "Correct as written and kept unmapped in this shard. A future cluster-property entry should cross-reference it and state the difference, since 'cluster' appears in both."
+  },
+  {
+   "entry": "wightman",
+   "note": "Says the record does not impose every textbook cyclicity condition. The HKClustering modules make this concrete: a WightmanTheory whose smeared fields are all zero satisfies every stored field (WightmanFreeRealization.zeroFieldTheory, ZeroMomentumTheory.theory), and vacuum_unique does not give nondegeneracy of the zero-energy subspace. Advisory."
+  }
+ ],
+ "source_notes": [
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/CollarRate.lean",
+   "note": "Module header says the collar gap is false above 6πm; the body proves the sharp statement (not_hasCollarClustering_above_mass, hasCollarClustering_iff at 2πm). Header lags body."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean",
+   "note": "Header calls the M2 input a cluster-expansion bound; the in-tree proof (WilsonStrongCouplingDecay, WilsonActivatedConnectionBound) is an activated-plaquette connection-probability estimate under a two-copy union law. The glossary entry cluster-expansion describes the polymer/Kotecký–Preiss module, so it is not mapped."
+  }
+ ],
+ "follows_records": [
+  "JOURNAL/continuity/44bdd80f-0a51-4303-8b95-ad011e6b729f.json (Yes 1 landed; Yes 2 open)",
+  "META/claude-project/hasmassgap-vacuity-2026-11-01.md",
+  "PhysProof/Physics/QFT/Axioms/HaagKastler.lean, HKTheory.hasMassGap defect note"
+ ],
+ "limits": "Concept fit is an editorial judgement from headers and statements at the base revision. Lines count newline characters in the base blob. Missing concepts are proposals, not entries; no glossary entry, coverage map or dashboard file is changed here. The domain scope restates what the modules record; kernel status was not re-measured."
+}
