@@ -1,0 +1,367 @@
+{
+ "task": "claude-gloss-rev-spin10-gut-2026-11-16",
+ "item": "gloss-rev-spin10-gut",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/gloss-rev-spin10-gut-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "glossary entry revisions (JSON data and v2 review receipts; no Lean)",
+ "summary": {
+  "entries_revised": 4,
+  "ids": [
+   "spin-group-spinor",
+   "spin10-gut",
+   "gut",
+   "gut-embeddings"
+  ],
+  "v2_review_receipts": 4,
+  "changes_total": 9,
+  "changes_by_kind": {
+   "source-contradiction": 4,
+   "link-revision": 1,
+   "added-source": 3,
+   "editorial": 1
+  },
+  "match_terms_changed": 0,
+  "aliases_changed": 0,
+  "titles_changed": 0,
+  "validation_checks_passed": 19,
+  "validation_checks_total": 19,
+  "mutation_controls_rejected": 12,
+  "mutation_controls_total": 12,
+  "popup_chars": {
+   "spin-group-spinor": 1078,
+   "spin10-gut": 1387,
+   "gut": 1028,
+   "gut-embeddings": 1250
+  },
+  "popup_base_max": 1720,
+  "premise_verified": "At BASE Spin10Model.lean has no axiom declaration; Spin10, inclSU5_Spin10, inclPS_Spin10 and su5Spin10 are defs; Spin10.instCompactSimpleLieGroup, inclSU5_Spin10_injective, inclPS_Spin10_ker, baez_huerta_commutative_axiom, baez_huerta_commutative and baez_huerta_legacy_inclSM_PS_ne are theorems (validation check premise-declarations-not-axioms). The four BASE reviews were already stale: their Spin10Model.lean snapshot df3715e5 differs from BASE (check base-reviews-were-stale)."
+ },
+ "entries": [
+  {
+   "id": "spin-group-spinor",
+   "title": "Spin(n) group and spinor representation",
+   "fragment": "META/glossary-entry-revisions-2026-11-16/spin10-gut/entries/spin-group-spinor.json",
+   "review_receipt": "META/glossary-entry-revisions-2026-11-16/spin10-gut/reviews/spin-group-spinor.json",
+   "review_receipt_sha256": "671bac428128d2afba66cd6b07a46b04747b6c164b8d7148da4e2ddf4e9bc94e",
+   "content_sha256": "18516cc227acbf4083084285dfb043d4b4b7e45b76971ed016f1b2a3fd22f5e1",
+   "replaces_base_content_sha256": "00b97e69055148f333111c19c121d7e59428b9b2734edbb78282fa0d5d4f329d",
+   "match_terms_unchanged": [
+    "Spin(n)",
+    "spin group",
+    "spinor representation"
+   ],
+   "bound_local_sources": [
+    "PhysProof/Physics/GUT/Spin10Model.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean"
+   ],
+   "changes": [
+    {
+     "kind": "source-contradiction",
+     "old": "PhysProof’s Spin10 is axiomatized as a group with additional structure.",
+     "new": "PhysProof’s <code>Spin10</code> is defined as <code>EuclideanSpin.Spin 10</code>, the spin group in the Clifford algebra of the positive Euclidean form on $\\mathbb{R}^{10}$; its <code>CompactSimpleLieGroup</code> instance is a theorem, not an axiom. For every $n$ the map to $SO(n)$ is proved to be a covering map, with two-point fibres for $n\\ge1$ (<code>toSpecialOrthogonal_two_sheeted</code>). Simple connectivity for $n\\ge3$ and the circle at $n=2$ are textbook facts that PhysProof does not prove."
+    },
+    {
+     "kind": "added-source",
+     "old": "<code>PhysProof/Physics/GUT/Spin10Model.lean</code>.</p>",
+     "new": "<code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <code>PhysProof/Algebra/LieGroup/EuclideanSpin.lean</code>, <code>PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean</code>.</p>"
+    }
+   ]
+  },
+  {
+   "id": "spin10-gut",
+   "title": "Spin(10) GUT / Baez-Huerta diagram",
+   "fragment": "META/glossary-entry-revisions-2026-11-16/spin10-gut/entries/spin10-gut.json",
+   "review_receipt": "META/glossary-entry-revisions-2026-11-16/spin10-gut/reviews/spin10-gut.json",
+   "review_receipt_sha256": "23f76f3adf47b37ed478efd24c5f3aca512485dd5e62bd9015358d9047dd5dbd",
+   "content_sha256": "f95eaccd41fb5bfedbdda3d64d172e20a912edef93f4c5dad438f11df65883df",
+   "replaces_base_content_sha256": "db80d8c666148f9ebbd68a9cb29a1aefbb98ccb6e5556e7962eb02518d1db749",
+   "match_terms_unchanged": [
+    "Spin(10) GUT",
+    "Baez-Huerta diagram"
+   ],
+   "bound_local_sources": [
+    "PhysProof/Physics/GUT/Spin10Model.lean",
+    "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+    "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean"
+   ],
+   "changes": [
+    {
+     "kind": "source-contradiction",
+     "old": "PhysProof currently axiomatizes Spin10 and its maps, proves dimension arithmetic, and assumes the commuting-square identity. Its two maps are bare homomorphisms without the intended injectivity or kernel conditions; even trivial maps satisfy those types. This is not yet a formal construction of the intended embeddings or representation branching.",
+     "new": "PhysProof defines Spin10 as a Clifford spin group and both maps as homomorphisms, not axioms. The SU(5) map <code>inclSU5_Spin10</code> is <code>GUTStandardModelSpinDiagram.su5Spin10</code>: the continuous lift, through the covering Spin(10) → SO(10), of SU(5)’s real action on $\\mathbb{C}^5\\cong\\mathbb{R}^{10}$, followed by a fixed coordinate change, and it is proved injective. The Pati–Salam map <code>inclPS_Spin10</code> on SU(4)×SU(2)×SU(2) has kernel exactly $\\{1,(-I_4,-I_2,-I_2)\\}$. The two routes from the Standard Model group into Spin(10) agree by theorem when the Pati–Salam route uses the corrected map <code>betaPlus</code> (<code>baez_huerta_commutative</code>; <code>baez_huerta_commutative_axiom</code> keeps its old name but is also a proved theorem); with the legacy map <code>inclSM_PS</code> they differ (<code>baez_huerta_legacy_inclSM_PS_ne</code>). In Spin10Model the branching of the 16 is still only dimension arithmetic, and group maps are not fermion representations or dynamics."
+    },
+    {
+     "kind": "link-revision",
+     "old": "<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/GUT/Spin10Model.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/Spin10Model.lean</a></p>",
+     "new": "<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/GUT/Spin10Model.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/Spin10Model.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean</a></p>"
+    }
+   ]
+  },
+  {
+   "id": "gut",
+   "title": "GUT / grand unification",
+   "fragment": "META/glossary-entry-revisions-2026-11-16/spin10-gut/entries/gut.json",
+   "review_receipt": "META/glossary-entry-revisions-2026-11-16/spin10-gut/reviews/gut.json",
+   "review_receipt_sha256": "2ce41c783f1dc03c45c2452f72c9342f74b6d72590ce601317067a81ad8e07b1",
+   "content_sha256": "6f4731366d56de6dd129b9575d572a337ed6c2da17f95cfa28f95ad13dbab869",
+   "replaces_base_content_sha256": "ca05f87a925dc69dbad66d5d764a9fd406de80fb913b57fb7caa71b1a5997b0e",
+   "match_terms_unchanged": [
+    "GUT",
+    "grand unification",
+    "grand unified theory"
+   ],
+   "bound_local_sources": [
+    "PhysProof/Targets/GrandUnification.lean",
+    "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+    "PhysProof/Physics/GUT/Spin10Model.lean",
+    "PhysProof/Targets/YangMillsMassGap.lean"
+   ],
+   "changes": [
+    {
+     "kind": "source-contradiction",
+     "old": "The inspected Spin(10) carrier and inclusion are axiomatic, and the bare inclusion homomorphism does not supply injectivity.",
+     "new": "PhysProof’s Spin(10) carrier is a Clifford spin group (<code>Spin10</code>), and the SU(5) inclusion <code>inclSU5_Spin10</code> is a definition with proved injectivity (<code>inclSU5_Spin10_injective</code>), not an axiom."
+    },
+    {
+     "kind": "editorial",
+     "old": "A Spin(10)16 includes a right-handed-neutrino degree of freedom beyond the minimal15 Weyl fields.",
+     "new": "A Spin(10) 16 includes a right-handed-neutrino degree of freedom beyond the minimal 15 Weyl fields."
+    },
+    {
+     "kind": "added-source",
+     "old": "<code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <a",
+     "new": "<code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <code>PhysProof/Targets/YangMillsMassGap.lean</code>, <a"
+    }
+   ]
+  },
+  {
+   "id": "gut-embeddings",
+   "title": "grand unification embeddings",
+   "fragment": "META/glossary-entry-revisions-2026-11-16/spin10-gut/entries/gut-embeddings.json",
+   "review_receipt": "META/glossary-entry-revisions-2026-11-16/spin10-gut/reviews/gut-embeddings.json",
+   "review_receipt_sha256": "638c67f9e7232e6e30f6aa342cfa1ad508a224e795dd5358fc48e4c613c6ce4c",
+   "content_sha256": "b4fbc107b63c44d58291582e032a7fdb427ebd23148163782b55033908c8eadd",
+   "replaces_base_content_sha256": "cbf19cc9cb9c25751a774478258daa6568b5e12a664bd9f68e5fdd227573131b",
+   "match_terms_unchanged": [
+    "grand unification embedding",
+    "GUT embedding",
+    "GUT embeddings"
+   ],
+   "bound_local_sources": [
+    "PhysProof/Targets/GrandUnification.lean",
+    "PhysProof/Physics/GUT/Spin10Model.lean",
+    "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean"
+   ],
+   "changes": [
+    {
+     "kind": "source-contradiction",
+     "old": "PhysProof’s SU(5) capstone includes an injective map from the quotient, while its Spin(10) inclusion constants are only bare homomorphisms and their commuting-square equality is axiomatized.",
+     "new": "PhysProof’s SU(5) capstone includes an injective map from the quotient. Its Spin(10) inclusions are definitions, not axioms: the SU(5) map is injective, the Pati–Salam map on SU(4)×SU(2)×SU(2) has kernel exactly the two-element sign subgroup, and the two routes from the Standard Model group into Spin(10) agree by theorem when the Pati–Salam route uses the corrected map <code>betaPlus</code> (<code>baez_huerta_commutative</code>; <code>baez_huerta_commutative_axiom</code> keeps its old name but is also a proved theorem)."
+    },
+    {
+     "kind": "added-source",
+     "old": "<code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <a",
+     "new": "<code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <code>PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean</code>, <a"
+    }
+   ]
+  }
+ ],
+ "integration": {
+  "steps": [
+   "Replace the four rows with ids spin-group-spinor, spin10-gut, gut and gut-embeddings in dashboard/src/data/glossary-entries.json by the objects in entries/<id>.json, unchanged and in the same positions. Their review blocks carry schema_version 2, content_sha256, the receipt path and sha256, and source_snapshots.",
+   "Run python3 scripts/build-glossary.py, python3 scripts/check-glossary-coverage.py --gate, python3 scripts/check-glossary-semantic.py and make glossary-test (not run here: they write outside the owned path).",
+   "The 2026-10-11 receipts under META/glossary-source-verification-2026-10-11 stay as history; each new receipt records the replaced row's content hash and prior receipt path and hash under evidence.replaces."
+  ],
+  "conflicts": "None expected with the module-review shard workers: these four ids are not mapped by any module in that shard (META/glossary-module-review-2026-11-15/lie-spin-a.json note). The anomaly and anomaly-cancellation rows carry the same kind of stale Spin(10) wording but are outside this claim."
+ },
+ "checks": [
+  {
+   "command": "python3 META/glossary-entry-revisions-2026-11-16/spin10-gut/author-entries.py",
+   "exit_code": 0,
+   "output_tail": "spin-group-spinor 18516cc227ac 671bac428128 changes=2\nspin10-gut f95eaccd41fb 23f76f3adf47 changes=2\ngut 6f4731366d56 2ce41c783f1d changes=3\ngut-embeddings b4fbc107b63c 638c67f9e723 changes=2"
+  },
+  {
+   "command": "python3 META/glossary-entry-revisions-2026-11-16/spin10-gut/validate-fragments.py --main /home/mischa/projects/PhysProof",
+   "exit_code": 0,
+   "output_tail": "{\n \"failures\": [],\n \"checks\": {\n  \"ids-exist\": true,\n...\n  }\n },\n \"corpus_reach\": {\n  \"spin-group-spinor\": 30,\n  \"spin10-gut\": 12,\n  \"gut\": 646,\n  \"gut-embeddings\": 14\n }\n}"
+  },
+  {
+   "command": "git show d1e7780fc2626629b561abfc788240c4de5af4c3:PhysProof/Physics/GUT/Spin10Model.lean | grep -c '^axiom'; echo \"grep exit (1 = no match): ${PIPESTATUS[1]}\"",
+   "exit_code": 0,
+   "output_tail": "0\ngrep exit (1 = no match): 1"
+  },
+  {
+   "command": "git grep -n -E 'SimplyConnectedSpace[[:space:]]*\\(?[[:space:]]*(EuclideanSpin\\.)?(Spin|Spin10|spinGroup)\\b' d1e7780fc2626629b561abfc788240c4de5af4c3 -- PhysProof | wc -l",
+   "exit_code": 0,
+   "output_tail": "0"
+  },
+  {
+   "command": "git status --porcelain -- META/glossary-entry-revisions-2026-11-16/spin10-gut",
+   "exit_code": 0,
+   "output_tail": "?? META/glossary-entry-revisions-2026-11-16/spin10-gut/receipt.json"
+  }
+ ],
+ "axioms": {},
+ "declarations": [],
+ "root_import": null,
+ "controls": [
+  {
+   "name": "wording-mutant: spin-group-spinor 'defined as' -> 'axiomatized as' after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"stale\": [\"entry wording or matching forms changed after review\"], \"stale_wording\": [\"axiomatiz\"]}"
+  },
+  {
+   "name": "matching-mutant: drop match term 'GUT embeddings' from gut-embeddings",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"stale\": [\"entry wording or matching forms changed after review\"], \"identity_drift\": [{\"entry\": \"gut-embeddings\", \"field\": \"match_terms\", \"base\": [\"grand unification embedding\", \"GUT embedding\", \"GUT embeddings\"], \"new\": [\"grand unification embedding\", \"GUT embedding\"]}]}"
+  },
+  {
+   "name": "link-mutant: point spin10-gut's Spin10Model link back at 1b243a50",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"spin10-gut\", \"revision\": \"1b243a5077a9464ed7bb6b209b4407e67916832b\"}]"
+  },
+  {
+   "name": "unbound-mention-mutant: drop GUTStandardModelSpinDiagram.lean from spin10-gut snapshots",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"spin10-gut\", \"mention\": \"GUTStandardModelSpinDiagram\"}]"
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent su5Spin10Lift in spin10-gut",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"spin10-gut\", \"name\": \"GUTStandardModelSpinDiagram.su5Spin10Lift\"}]"
+  },
+  {
+   "name": "change-log-mutant: omit gut's editorial spacing change from its receipt log",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"gut\", \"detail\": \"replaying the recorded changes does not give the new html\"}]"
+  },
+  {
+   "name": "markup-mutant: remove gut's entry-definition paragraph",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"definition-count\", \"term\": \"gut\", \"detail\": \"expected exactly one nonempty entry-definition paragraph\"}]"
+  },
+  {
+   "name": "instrument-mutant: the axiom-declaration pattern finds two synthetic axioms and skips the docstring line",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"axiom fake_axiom\", \"@[simp] axiom fake_two\"]"
+  },
+  {
+   "name": "instrument-mutant: the simple-connectivity grep catches two synthetic Spin instances",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"PhysProof/X.lean:1:instance : SimplyConnectedSpace (EuclideanSpin.Spin 10) := sorry\", \"PhysProof/X.lean:2:theorem t (n : ℕ) : SimplyConnectedSpace (Spin n) := sorry\"]"
+  },
+  {
+   "name": "receipt-tamper-mutant: gut receipt disposition edited after hashing (clean copy first)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"clean_copy_ok\": true, \"tampered\": [\"authored review receipt changed\", \"source snapshot differs from authored evidence: PhysProof/Targets/GrandUnification.lean\", \"source snapshot differs from authored evidence: PhysProof/Physics/GUT/GeorgiGlashow.lean\", \"source snapshot differs from authored evidence: PhysProof/Physics/GUT/Spin10Model.lean\", \"source snapshot differs from authored evidence: PhysProof/Targets/YangMillsMassGap.lean\", \"source snapshots must cover every authored local source\", \"review source lacks authored evidence: PhysProof/Targets/GrandUnification.lean\", \"review source lacks au"
+  },
+  {
+   "name": "axiom-reintroduction-mutant: Spin10Model.lean declares baez_huerta_commutative_axiom as a bodiless axiom again; every row must go stale and both declaration checks must flag it",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"stale\": {\"spin-group-spinor\": [\"source changed: PhysProof/Physics/GUT/Spin10Model.lean\"], \"spin10-gut\": [\"source changed: PhysProof/Physics/GUT/Spin10Model.lean\"], \"gut\": [\"source changed: PhysProof/Physics/GUT/Spin10Model.lean\"], \"gut-embeddings\": [\"source changed: PhysProof/Physics/GUT/Spin10Model.lean\"]}, \"claimed_flagged\": [{\"name\": \"baez_huerta_commutative_axiom\", \"path\": \"PhysProof/Physics/GUT/Spin10Model.lean\", \"expected\": \"theorem\", \"declared\": \"axiom\"}], \"code_flagged\": [{\"entry\": \"spin10-gut\", \"name\": \"baez_huerta_commutative_axiom\", \"declared\": [\"PhysProof/Physics/GUT/Spin10Model."
+  },
+  {
+   "name": "source-drift-mutant: append a comment line to Spin10Model.lean; all four rows go stale",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"spin-group-spinor\": [\"source changed: PhysProof/Physics/GUT/Spin10Model.lean\"], \"spin10-gut\": [\"source changed: PhysProof/Physics/GUT/Spin10Model.lean\"], \"gut\": [\"source changed: PhysProof/Physics/GUT/Spin10Model.lean\"], \"gut-embeddings\": [\"source changed: PhysProof/Physics/GUT/Spin10Model.lean\"]}"
+  }
+ ],
+ "discoveries": [
+  "Spin10Model.lean:268-278: the inclSU5_Spin10 docstring says the map is built 'via unitary diagonalization and torus exponentiation'. The definition is GUTStandardModelSpinDiagram.su5Spin10 = (mapSpin coordinateChange).comp (SpecialUnitarySpinLift.spinLift 5), the pointed continuous lift of realification through the Spin covering. The entries describe the definition, not the docstring. Docstring not edited (outside the claim).",
+  "Spin10Model.lean header, Main definitions: lists `spinorRep16` ('the 16-dimensional chiral spinor representation'), but no declaration of that name exists in PhysProof/ at BASE (git grep finds only the header line). The constructed chiral spinors live in EuclideanSpin10Spinor.",
+  "GUTStandardModelSpinDiagram.lean header ('The original opaque inclusions ... are unchanged') and PatiSalamSpin10Construction.lean header ('The existing opaque GUT interfaces ... remain unchanged') predate D2: the inclusions in Spin10Model are now exactly these constructions.",
+  "GrandUnification.lean: the grand_unified_proof_spin10 docstring (line 416), its conjunct comment (line 441), the _unconditional companion's conjunct comment (line 705) and the NARRATIVE block still say Spin10SpinorAnomalyFreeHolds is held by the build-queue axiom Spin10SpinorAnomalyFreeHolds.placeholder; at BASE AnomalyCancellation.lean:358 declares it a theorem with an assert_pure_kernel guard. The module header's Status paragraph is current.",
+  "Glossary rows anomaly and anomaly-cancellation still call the Spin(10) spinor anomaly result an opaque axiom (outside this claim; same drift).",
+  "Instrument lesson: the validator's first axiom-line pattern (indented 'axiom' at line start) counted two docstring lines '    axiom retired).' in Spin10Model.lean and failed the premise check. Anchoring declarations at column 0 fixed it; a control now shows the pattern finds two synthetic axioms and skips that docstring line."
+ ],
+ "limitations": [
+  "Source review, not kernel replay: no Lean was compiled and no #print axioms was rerun. 'Is a theorem, not an axiom' is checked by declaration keyword at BASE; transitive purity of the cited maps and theorems rests on the assert_pure_kernel guards present in Spin10Model.lean and GUTStandardModelSpinDiagram.lean, not on a fresh check.",
+  "External citations (DiracNotes.pdf, arXiv 0904.1556v2, guts.pdf) are carried forward from the 2026-10-11 receipts with their original access date and were not re-fetched; only PhysProof-scope sentences changed, and the general-concept sentences they support are verbatim.",
+  "The spin-group-spinor sentence that simple connectivity for n >= 3 and Spin(2) as a circle are not proved in PhysProof rests on lexical evidence at BASE (no SimplyConnectedSpace of a Spin carrier anywhere in PhysProof/; no 'circle' in EuclideanSpin*.lean), not on a proof of absence.",
+  "The spin10-gut source links now point at BASE on sourcehut; the local remote-tracking ref sourcehut/main equalled BASE at authoring time, but the URLs were not fetched.",
+  "The sparse worktree lacks other entries' receipts, so audit_entries was compared with a same-root baseline: errors introduced by the replacement are zero; the cleared errors are the four old rows' missing 2026-10-11 receipts in this environment.",
+  "The gut row now binds YangMillsMassGap.lean and the spin10-gut row binds five local files, so these reviews go stale whenever those files change (intended: retiring constructive_yang_mills_existence_axiom must invalidate the 'imported axiom' sentence).",
+  "No integration was performed: dashboard/src/data/glossary-entries.json, the generated glossary and the gates outside this directory are untouched.",
+  "spin-group-spinor does not mention the constructed irreducible 16-dimensional chiral representations (EuclideanSpin10Spinor, EuclideanSpin10SpinorIrreducible). The kept SpinorSpace16 sentence is accurate as worded; adding them would broaden the entry beyond what the source contradicts."
+ ],
+ "uncertainty": [
+  "The spin10-gut row keeps its legacy one-link-per-source format (now six links) rather than the newer entry-references line; converting it was judged a change the source does not require.",
+  "The gut row's spacing fix ('Spin(10)16' -> 'Spin(10) 16', 'minimal15' -> 'minimal 15') is editorial, not source-driven; it is logged separately, but dropping it would need re-authoring because it changes the content fingerprint.",
+  "'The continuous lift' uses the definite article on the strength of spinLift_unique and existsUnique_pointedLift (unique among continuous homomorphisms or pointed lifts covering realification)."
+ ],
+ "events_emitted": 9,
+ "files": [
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/author-entries.py",
+   "sha256": "02235fa43bca94bc1b63648e8c565fbff7641497ba5ee1bc1646fc142857ca0a",
+   "lines": 436
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/entries/gut-embeddings.json",
+   "sha256": "8c64f3da701470090988c18e9a67df960028e8b87776ec02eb8cb4aa7926fd1c",
+   "lines": 56
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/entries/gut.json",
+   "sha256": "9d8c0c9b0130e1a7cd6820d601fb1fb465bb44d1975b02df3541bb8e4243b0ac",
+   "lines": 62
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/entries/spin-group-spinor.json",
+   "sha256": "b3b255339ff3d72cb3a8fd5416bb5ad1942737c58b9a732f0af60dbb6ca28af3",
+   "lines": 56
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/entries/spin10-gut.json",
+   "sha256": "e2fc1e0c180ec4a4984703119ab4afd66f3d494c66c1a99dbfa5ae2cfdeb5abc",
+   "lines": 61
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/reviews/gut-embeddings.json",
+   "sha256": "638c67f9e7232e6e30f6aa342cfa1ad508a224e795dd5358fc48e4c613c6ce4c",
+   "lines": 95
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/reviews/gut.json",
+   "sha256": "2ce41c783f1dc03c45c2452f72c9342f74b6d72590ce601317067a81ad8e07b1",
+   "lines": 110
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/reviews/spin-group-spinor.json",
+   "sha256": "671bac428128d2afba66cd6b07a46b04747b6c164b8d7148da4e2ddf4e9bc94e",
+   "lines": 95
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/reviews/spin10-gut.json",
+   "sha256": "23f76f3adf47b37ed478efd24c5f3aca512485dd5e62bd9015358d9047dd5dbd",
+   "lines": 103
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/validate-fragments.py",
+   "sha256": "25a424f82183e3c977c6daf6d7abee8f7ec644025bcded391a1cc468995c31b5",
+   "lines": 479
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/validation.json",
+   "sha256": "fd6f7a6bb78d21658df5c353b978ec683664a58e6e9112ea30fa5d8cf811b879",
+   "lines": 725
+  }
+ ]
+}
