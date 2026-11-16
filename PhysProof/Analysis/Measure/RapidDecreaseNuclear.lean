@@ -88,12 +88,12 @@ with the Hilbertian seminorms `pₖ(a) = (∑ₙ (n+1)^(2k) aₙ²)^(1/2)`.
 
 `ell2Cov f g = ∑ₙ fₙ gₙ` is the `ℓ²` covariance on `s`. `ell2Cov_symm`,
 `ell2Cov_nonneg` and `continuous_ell2Cov_self` are exactly the three hypotheses
-of `minlos_gaussian` in `GaussianCylindrical.lean`. That module was written by
-another worker in the same session and is not on `main`, so this module cannot
-import it. The white-noise corollary on `s'` is therefore NOT stated here; it is
-the one-line term
-`minlos_gaussian ell2Cov ell2Cov_symm ell2Cov_nonneg continuous_ell2Cov_self`,
-to be added once both modules are integrated.
+of `minlos_gaussian` in `GaussianCylindrical.lean`. That module was written in
+parallel in session 1061, so this one does not import it and does not state the
+white-noise corollary on `s'`. The corollary is
+`RapidDecreaseWhiteNoise.whiteNoise_exists` (with uniqueness
+`whiteNoise_unique`) in `Analysis/Measure/RapidDecreaseWhiteNoise.lean`, the
+term `minlos_gaussian ell2Cov ell2Cov_symm ell2Cov_nonneg continuous_ell2Cov_self`.
 
 ## Scope and what is not proved
 
