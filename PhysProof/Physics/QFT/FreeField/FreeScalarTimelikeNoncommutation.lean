@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import PhysProof.Util.AssertPureKernel
 
 /-!
-# Free Segal fields with disjoint, causally connected supports do not commute
+# Free Segal fields with disjoint, causally connected supports need not commute
 
 For every mass `m > 0` this module constructs two compactly supported real
 spacetime tests `f` and `g` with disjoint closed supports, `g` lying strictly
@@ -13,9 +13,11 @@ later than `f` in the actual time coordinate, such that
 `Im ⟨f̃, g̃⟩ > 0` on the mass shell. By the in-tree commutation criterion
 `segalFieldFn_commute_iff_im_inner_eq_zero`, the smeared Segal fields `φ(f)`
 and `φ(g)` then fail to commute on the finite-particle domain; their commutator
-is the nonzero scalar `2 i Im ⟨f̃, g̃⟩` there. Hence "commute whenever the
-supports are disjoint" is false for the actual free field, and the spacelike
-clause of locality is doing real work on this model.
+is the nonzero scalar `2 i Im ⟨f̃, g̃⟩` there. Hence "smeared Segal fields commute
+whenever the supports are disjoint" is false for the free field on the
+finite-particle domain, and the spacelike clause of field locality is doing real
+work at the level of the smeared fields. The statement is existential: some
+disjoint, causally connected pair fails to commute, not every such pair.
 
 The mechanism uses only analytic facts already built for the locality proof.
 The tests are products `a(x₀) b(x⃗)` of a time bump and one fixed spatial bump.
@@ -29,14 +31,22 @@ so `A ≥ 0` lives inside the window and is positive at `s₀/2`.
 Scope and limits, stated plainly:
 * The supports are disjoint and contain one strictly timelike-separated pair of
   nonzero points, but they are NOT entirely timelike separated: the spatial bump
-  has radius two while the time gap is only `s₀/4`. Non-commutation for every
-  pair of fully timelike-separated regions is not proved here.
+  has radius two while the time gap is only `s₀/4`. Non-commutation for any
+  pair of entirely timelike-separated regions (even one) is not proved here.
 * The window `s₀` is existential, read off from `K' 0 > 0`; no explicit size is
   computed, and nothing is claimed about the sign of `K` beyond the window.
+  The premise `0 < h 0` is load-bearing: `exists_timeKernel_neg` gives the
+  opposite sign when `h 0 < 0`, and `not_forall_exists_timeKernel_pos` refutes
+  the variant without it.
 * The statement concerns the unbounded smeared fields on the finite-particle
   domain. Nothing is proved about Weyl operators or bounded local algebras, and
-  `HaagKastler.lean` and the HK/LCQFT restatements are untouched. This is a
-  control and decision evidence, not a theorem about those structures.
+  `HaagKastler.lean` and the HK/LCQFT restatements are untouched. In particular
+  no algebra-level locality statement keyed on mere disjointness is refuted
+  here: that would also need the converse Weyl relation (Weyl unitaries
+  `W(f)`, `W(g)` fail to commute when `Im ⟨f̃, g̃⟩` is suitably nonzero), and the
+  tree has only the commuting direction (`segalUnitaryGroup_commute`, for
+  `Im = 0`). This is a control and decision evidence at the smeared-field level,
+  not a theorem about those structures.
 * The sign `Im ⟨f̃, g̃⟩ > 0` is for `g` later than `f`; with the order swapped
   the sign flips (`im_inner_swap_neg_of_window`).
 
@@ -211,6 +221,18 @@ theorem exists_timeKernel_pos (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (h0 :
   obtain ⟨u, hu, hsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1 hev2
   exact ⟨u, hu, fun τ hτ => hsub hτ⟩
 
+/-- Sign control for `exists_timeKernel_pos`: if the spatial test is negative at
+the origin, the time kernel is strictly negative just after time zero. So the
+sign of `h 0`, not only its nonvanishing, decides the sign of `K` near `0⁺`.
+Proved by applying `exists_timeKernel_pos` to `-h` and linearity of `K`. -/
+theorem exists_timeKernel_neg (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (h0 : h 0 < 0) :
+    ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ τ ∈ Ioo 0 s₀, timeKernel m hm τ h < 0 := by
+  obtain ⟨s₀, hs₀, hK⟩ := exists_timeKernel_pos m hm (-h) (by simpa using h0)
+  refine ⟨s₀, hs₀, fun τ hτ => ?_⟩
+  have hτK := hK τ hτ
+  rw [map_neg] at hτK
+  linarith
+
 /-- The scalar time kernel is continuous, being differentiable at every time. -/
 theorem continuous_timeKernel_apply (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) :
     Continuous (fun τ => timeKernel m hm τ h) :=
@@ -318,6 +340,23 @@ def spaceAutocorrelation : SpatialSchwartz := spatialCorrelation spaceTest space
 
 theorem spaceAutocorrelation_pos : 0 < spaceAutocorrelation 0 :=
   spatialCorrelation_bump_pos spaceBump
+
+/-- Negative control for `exists_timeKernel_pos`: with the premise `0 < h 0`
+dropped, the statement is false. The negated spatial autocorrelation has a
+time kernel that is negative, not positive, just after time zero. -/
+theorem not_forall_exists_timeKernel_pos (m : ℝ) (hm : 0 < m) :
+    ¬ ∀ h : SpatialSchwartz,
+      ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ τ ∈ Ioo 0 s₀, 0 < timeKernel m hm τ h := by
+  intro hall
+  obtain ⟨s₁, hs₁, hpos⟩ := hall (-spaceAutocorrelation)
+  obtain ⟨s₂, hs₂, hneg⟩ := exists_timeKernel_neg m hm (-spaceAutocorrelation)
+    (by simpa using spaceAutocorrelation_pos)
+  have hmin : 0 < min s₁ s₂ := lt_min hs₁ hs₂
+  have h1 : min s₁ s₂ / 2 ∈ Ioo 0 s₁ :=
+    ⟨half_pos hmin, by linarith [min_le_left s₁ s₂]⟩
+  have h2 : min s₁ s₂ / 2 ∈ Ioo 0 s₂ :=
+    ⟨half_pos hmin, by linarith [min_le_right s₁ s₂]⟩
+  exact lt_asymm (hpos _ h1) (hneg _ h2)
 
 /-- The early time bump: centred at time `0`, outer radius `s₀ / 8`. -/
 def earlyBump {s₀ : ℝ} (hs₀ : 0 < s₀) : ContDiffBump (0 : ℝ) :=
@@ -506,12 +545,13 @@ theorem exists_timelike_pair {s₀ : ℝ} (hs₀ : 0 < s₀) :
 
 /-! ### Non-commutation of the free Segal fields -/
 
-/-- **Free Segal fields with disjoint, causally connected supports do not commute.**
+/-- **Free Segal fields with disjoint, causally connected supports need not commute.**
 For every mass `m > 0` there are compactly supported real tests `f, g` with
 disjoint closed supports, `g` entirely later than `f` in the actual time
 coordinate, nonzero at a pair of strictly timelike-separated points, such that
 `Im ⟨f̃, g̃⟩ > 0`; hence `φ(f)` and `φ(g)` fail to commute on the finite-particle
-domain. The supports are not claimed to be entirely timelike separated. -/
+domain. The statement is existential (one such pair, not every such pair), and
+the supports are not claimed to be entirely timelike separated. -/
 theorem exists_disjoint_timelike_noncommuting (m : ℝ) (hm : 0 < m) :
     ∃ f g : SchwartzSpace4,
       HasCompactSupport (f : Position → ℝ) ∧ HasCompactSupport (g : Position → ℝ) ∧
@@ -535,7 +575,10 @@ theorem exists_disjoint_timelike_noncommuting (m : ℝ) (hm : 0 < m) :
   exact him.ne'
 
 /-- The target form: free Segal fields smeared with disjointly supported real
-tests need not commute on the finite-particle domain. -/
+tests need not commute on the finite-particle domain. Despite the name (fixed by
+the work item), this form carries only support-disjointness: the time order,
+the strictly timelike-separated pair of support points and `Im ⟨f̃, g̃⟩ > 0` are
+proved in `exists_disjoint_timelike_noncommuting` and deliberately dropped here. -/
 theorem freeScalar_noncommuting_of_disjoint_timelike (m : ℝ) (hm : 0 < m) :
     ∃ f g : SchwartzSpace4,
       Disjoint (Function.support (f : Position → ℝ)) (Function.support (g : Position → ℝ)) ∧
@@ -545,8 +588,12 @@ theorem freeScalar_noncommuting_of_disjoint_timelike (m : ℝ) (hm : 0 < m) :
   obtain ⟨f, g, -, -, hdisj, -, -, -, hnc⟩ := exists_disjoint_timelike_noncommuting m hm
   exact ⟨f, g, hdisj.mono (subset_tsupport _) (subset_tsupport _), hnc⟩
 
-/-- "Commute whenever the supports are disjoint" is false for the free field:
-the spacelike clause of locality cannot be weakened to mere disjointness. -/
+/-- "Smeared Segal fields commute whenever the supports are disjoint" is false
+for the free field on the finite-particle domain: at the level of the smeared
+fields, the spacelike clause of locality cannot be weakened to mere
+disjointness. Nothing is refuted here about Weyl operators, bounded local
+algebras or an HK/LCQFT locality axiom keyed on disjointness (see the module
+header). -/
 theorem not_forall_disjoint_support_commute (m : ℝ) (hm : 0 < m) :
     ¬ ∀ f g : SchwartzSpace4,
       Disjoint (Function.support (f : Position → ℝ)) (Function.support (g : Position → ℝ)) →
@@ -570,6 +617,8 @@ theorem exists_disjoint_commutator_eq_pos_smul (m : ℝ) (hm : 0 < m) :
   exact ⟨f, g, hdisj, _, him, fun Ψ hΨ => segalFieldFn_commutator_eq_two_I_im_smul m hm f g hΨ⟩
 
 #check @exists_timeKernel_pos
+#check @exists_timeKernel_neg
+#check @not_forall_exists_timeKernel_pos
 #check @correlation_productTest
 #check @distribution_correlation_productTest
 #check @im_inner_pos_of_window
@@ -591,6 +640,22 @@ example : 0 < spaceAutocorrelation 0 := spaceAutocorrelation_pos
 /-- A concrete positivity window at mass two. -/
 example : ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ τ ∈ Ioo 0 s₀, 0 < timeKernel 2 two_pos τ spaceAutocorrelation :=
   exists_timeKernel_pos 2 two_pos spaceAutocorrelation spaceAutocorrelation_pos
+
+/-- Semantic control for the sign of `K' 0`: the flipped initial velocity
+`-2π h(0)` is false for the concrete spatial autocorrelation, by uniqueness of
+derivatives against `hasDerivAt_timeKernel_zero`. -/
+example (m : ℝ) (hm : 0 < m) :
+    ¬ HasDerivAt (fun t : ℝ => timeKernel m hm t spaceAutocorrelation)
+      (-(2 * Real.pi * spaceAutocorrelation 0)) 0 := by
+  intro hd
+  have heq := hd.unique (hasDerivAt_timeKernel_zero m hm spaceAutocorrelation)
+  nlinarith [mul_pos Real.pi_pos spaceAutocorrelation_pos]
+
+/-- Semantic control for the premise `0 < h 0`, at mass one: without it the
+positivity window fails (`not_forall_exists_timeKernel_pos`). -/
+example : ¬ ∀ h : SpatialSchwartz,
+    ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ τ ∈ Ioo 0 s₀, 0 < timeKernel 1 one_pos τ h :=
+  not_forall_exists_timeKernel_pos 1 one_pos
 
 /-- Concrete geometry at `s₀ = 1`: the early and late tests have disjoint closed supports. -/
 example : Disjoint (tsupport (earlyTest one_pos : Position → ℝ))
@@ -624,6 +689,8 @@ assert_pure_kernel correlation_productTest
 assert_pure_kernel spatialSlice_correlation_productTest
 assert_pure_kernel distribution_correlation_productTest
 assert_pure_kernel exists_timeKernel_pos
+assert_pure_kernel exists_timeKernel_neg
+assert_pure_kernel not_forall_exists_timeKernel_pos
 assert_pure_kernel continuous_timeKernel_apply
 assert_pure_kernel timeCorrelation_nonneg
 assert_pure_kernel timeCorrelation_eq_zero_of_far
@@ -647,6 +714,8 @@ assert_pure_kernel exists_disjoint_commutator_eq_pos_smul
 
 #print axioms correlation_productTest
 #print axioms exists_timeKernel_pos
+#print axioms exists_timeKernel_neg
+#print axioms not_forall_exists_timeKernel_pos
 #print axioms im_inner_pos_of_window
 #print axioms exists_disjoint_timelike_noncommuting
 #print axioms freeScalar_noncommuting_of_disjoint_timelike
