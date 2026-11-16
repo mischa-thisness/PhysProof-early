@@ -1,0 +1,50 @@
+{
+ "command": "python3 scripts/detect-kernel-trust-extension.py --root PhysProof --json (corpus mode: writes no report), run in the worker worktree at base b5e30e24c",
+ "generated": "2026-11-16T00:59:59.060259+00:00",
+ "stats": {
+  "files_scanned": 1272,
+  "escape_sites": 33,
+  "escapes_by_kind": {
+   "native_decide": 32,
+   "bv_decide": 1
+  },
+  "module_tier_counts": {
+   "kernel-pure": 1184,
+   "compiler-trusted-direct": 5,
+   "compiler-trusted-transitive": 83
+  }
+ },
+ "methodology": {
+  "comment_and_string_stripping": true,
+  "attribution": "nearest preceding declaration header; `attribute [...] g` re-attributed to g",
+  "blast_radius_bound": "module-import closure is an OVER-approximation of proof dependency; `transitive-possible` means 'not ruled out by imports', never 'does depend'",
+  "not_covered": "sorry/sorryAx contagion (axiom-contagion.py), project-axiom stratification (axiom-stratification.py), `partial def` (kernel-opaque, deliberately excluded)",
+  "suppression": "compiler-trusted-by-design"
+ },
+ "module_tiers": {
+  "PhysProof.Util.AssertNativeCount": "compiler-trusted-direct",
+  "PhysProof.Axioms.LiveAxiomInventory": "compiler-trusted-transitive",
+  "PhysProof.Validation.HeadlineScopeLedger": "compiler-trusted-transitive",
+  "PhysProof.Util.HeadlineScope": "kernel-pure",
+  "PhysProof.Util.PhysTagAttribute": "kernel-pure",
+  "PhysProof.CategoryTheory.StacksCoreSpectralSequence": "kernel-pure",
+  "PhysProof.Topology.StacksCoreCover": "kernel-pure",
+  "PhysProof.Validation.StacksLabelFidelityTest": "kernel-pure",
+  "PhysProof.Analysis.OrthogonalizingSpectralEvolution": "kernel-pure"
+ },
+ "escape_sites_in_shard": [
+  {
+   "kind": "bv_decide",
+   "token": "bv_decide",
+   "module": "PhysProof.Util.AssertNativeCount",
+   "file": "PhysProof/Util/AssertNativeCount.lean",
+   "line": 60,
+   "decl": "isGeneratedNativeAxiom",
+   "decl_line": 56,
+   "module_discloses": true,
+   "suppressed": false,
+   "disclosure": "named-only",
+   "disclosure_evidence": "native_decide"
+  }
+ ]
+}

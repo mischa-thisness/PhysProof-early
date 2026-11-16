@@ -1,0 +1,284 @@
+{
+ "task": "claude-glossary-review-analysis-misc-2026-11-15",
+ "item": "glossary-review-analysis-misc",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/glossary-review-analysis-misc-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "glossary data review (META JSON only; no Lean, no lean-check)",
+ "files": [
+  {
+   "path": "META/glossary-module-review-2026-11-15/analysis-misc.json",
+   "sha256": "e4edf7a24911ae63ab8f3d68fa78a0792cc8dc30ec4ec471d435385f6a65a030",
+   "lines": 1028
+  },
+  {
+   "path": "META/claude-glossary-review-analysis-misc-2026-11-15/build_review.py",
+   "sha256": "424c3708c7db3ce5ad44c9052cdd6236bd2c6d3c0ac8e6ceda6d7077b9b18675",
+   "lines": 391
+  },
+  {
+   "path": "META/claude-glossary-review-analysis-misc-2026-11-15/controls.py",
+   "sha256": "276d0c8c98f554aa3ad9c8485b48a183ce3bf2a66378c11948209f1d0bc26fb9",
+   "lines": 89
+  },
+  {
+   "path": "META/claude-glossary-review-analysis-misc-2026-11-15/controls-output.json",
+   "sha256": "150fe019e6d3460ea2e48e18e86cf4bc33a70664cb5a3a6500e5d9ab431cf59e",
+   "lines": 73
+  },
+  {
+   "path": "META/claude-glossary-review-analysis-misc-2026-11-15/kernel-trust-base-extract.json",
+   "sha256": "668a36f9506ea3106753871e5b5ea091b615c849d7adee94ae375fd54659f7a1",
+   "lines": 50
+  }
+ ],
+ "checks": [
+  {
+   "command": "cd /home/mischa/projects/PhysProof && python3 scripts/check-glossary-coverage.py --json",
+   "exit_code": 0,
+   "output_tail": "hard_findings 408 = new-module-review 400 + unmapped-domain 5 + unmapped-document 3; structural errors 0; generated_id_drift []; missing_ui_links 0; entries 631. Main checkout HEAD is base b5e30e24c; its coverage map, entries and checker are identical to base, but dashboard/src/html/glossary.js differs in main's uncommitted working tree (see the next checks). Re-run in the repair round with the same result. Re-run in review round 2: exit 0, hard_findings 408 (400/5/3), structural errors 0, generated_id_drift [], missing_ui_links 0, entries 631; input_sha256 has exactly three keys (entries, coverage map, glossary.js 4a8443fb...)."
+  },
+  {
+   "command": "cd <worktree> && python3 scripts/check-glossary-coverage.py --json",
+   "exit_code": 0,
+   "output_tail": "hard_findings 3532: the same coverage findings (new-module-review 400, unmapped-domain 5, unmapped-document 3) plus 3124 invalid-review-evidence, because the sparse worker checkout lacks META/ review evidence. Here glossary.js is the base blob (sha256 29458990...), so the 400/5/3 coverage counts are reproduced with every checker input at base; generated_id_drift []."
+  },
+  {
+   "command": "git -C /home/mischa/projects/PhysProof diff --quiet b5e30e24c -- dashboard/src/data/glossary-coverage.json dashboard/src/data/glossary-entries.json scripts/check-glossary-coverage.py",
+   "exit_code": 0,
+   "output_tail": "exit 0: main's coverage map, entries file and checker script are byte-identical to base. That covers two of the checker's three hashed inputs (input_sha256 keys: glossary-entries.json, glossary-coverage.json, glossary.js) plus the checker script itself; glossary.js, the third hashed input, is checked separately below. Re-run in review round 2: exit 0, main HEAD still b5e30e24c."
+  },
+  {
+   "command": "git -C /home/mischa/projects/PhysProof diff --quiet b5e30e24c -- dashboard/src/html/glossary.js; sha256sum (main working tree) and git show b5e30e24c:dashboard/src/html/glossary.js | sha256sum",
+   "exit_code": 1,
+   "output_tail": "exit 1 (differs): main working tree 4a8443fbd3dd00f73f5be1dc838c43207496b38f54d5c1e726edb04cdce836f4 (uncommitted modification) vs base 29458990554f9a0c30c76ae6abf3cae5e22a10ac993dfc110ffbf59aaee0f219. It does not affect coverage findings: analyze() passes only the map, entry ids, inventory and root to audit_mapping; glossary.js feeds the generated-id drift and UI-link checks only."
+  },
+  {
+   "command": "python3 META/claude-glossary-review-analysis-misc-2026-11-15/build_review.py META/glossary-module-review-2026-11-15/analysis-misc.json",
+   "exit_code": 0,
+   "output_tail": "36 modules, 1 domain, 3 documents; 159 concept mentions over 69 existing ids, all validated; 22 missing concepts; hashes from git show at base. Re-run after the repair edits with the same counts (document terms are not counted in module mentions). Re-run in review round 2 after two rationale/baseline string edits: same summary; a sort-keys diff against the previous file shows only baseline.input_identity, the OrthogonalizingSpectralEvolution coverage_rationale and recorded_at changed."
+  },
+  {
+   "command": "python3 META/claude-glossary-review-analysis-misc-2026-11-15/controls.py META/glossary-module-review-2026-11-15/analysis-misc.json",
+   "exit_code": 0,
+   "output_tail": "baseline 408 -> merged 368; shard items still reported []; C2 369; C8 gate total 368 with or without verified-handoff (gate_distinguishes false); unknown ids []; sha mismatches []. Re-run in review round 2: output byte-identical to the committed controls-output.json."
+  },
+  {
+   "command": "cd <worktree> && python3 scripts/detect-kernel-trust-extension.py --root PhysProof --json  (corpus mode, writes no report)",
+   "exit_code": 0,
+   "output_tail": "module_tier_counts {'kernel-pure': 1184, 'compiler-trusted-direct': 5, 'compiler-trusted-transitive': 83}; AssertNativeCount compiler-trusted-direct, LiveAxiomInventory compiler-trusted-transitive, HeadlineScopeLedger compiler-trusted-transitive; sole shard escape site: bv_decide Name literal, AssertNativeCount.lean line 60"
+  },
+  {
+   "command": "python3 -m json.tool META/glossary-module-review-2026-11-15/analysis-misc.json",
+   "exit_code": 0,
+   "output_tail": "valid JSON (re-checked in review round 2)"
+  },
+  {
+   "command": "python3 (repair sweep) for each shard module whose base source has FiniteDimensional, Module.Finite, Fintype or Fin n: require 'finite-dimensional' or an explicit size in the rationale",
+   "exit_code": 0,
+   "output_tail": "first, looser sweep (any 'finite') missed PhaseMultiplicationOnL2 because its rationale says 'No finite measure'; the strict sweep found it, and its rationale now names the finite-dimensional space of fourierInv_translate. Remaining hits name their size (n x n matrices, C^n, every finite n) or use Fintype only to index finite sums (StrongExponentialApproximation)."
+  }
+ ],
+ "axioms": {},
+ "declarations": [],
+ "root_import": null,
+ "controls": [
+  {
+   "name": "C1_merge_all",
+   "kind": "positive",
+   "expected": "merging the shard records into a copy of the base coverage map removes exactly the 40 shard findings (408 -> 368) and adds no error",
+   "observed": "total 368, by code {'unmapped-domain': 4, 'new-module-review': 364}, shard items still reported []"
+  },
+  {
+   "name": "C2_drop_one_module",
+   "kind": "negative",
+   "expected": "omitting one module leaves exactly that module reported (369)",
+   "observed": "total 369, still reported ['PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean']"
+  },
+  {
+   "name": "C3_invented_term_in_document",
+   "kind": "negative (mutant)",
+   "expected": "replacing a document term by a proposed, nonexistent id fails as missing-required-concept",
+   "observed": "[{\"code\": \"missing-required-concept\", \"detail\": \"docs/ATLAS-COMPRESSION.md\", \"term\": \"atlas-binary-encoding\"}]"
+  },
+  {
+   "name": "C4_empty_domain_terms",
+   "kind": "negative (mutant)",
+   "expected": "an empty CStarAlgebra domain record fails as empty-concept-map",
+   "observed": "[{\"code\": \"empty-concept-map\", \"detail\": \"PhysProof/Analysis/CStarAlgebra\"}]"
+  },
+  {
+   "name": "C5_module_concepts_exist",
+   "kind": "positive",
+   "expected": "every module required_concept is an existing entry id; no proposed id collides with an existing one",
+   "observed": "{\"unknown_ids\": [], \"proposed_ids_colliding_with_existing\": []}"
+  },
+  {
+   "name": "C6_mutant_invented_module_concept",
+   "kind": "negative (mutant)",
+   "expected": "an invented id planted on a module row is detected (the gate itself never reads module concepts)",
+   "observed": "[[\"PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean\", \"c-star-algebra\"]]"
+  },
+  {
+   "name": "C7_sha256_recomputed",
+   "kind": "positive",
+   "expected": "sha256 of every module recomputed with git cat-file at base equals the recorded value",
+   "observed": "mismatches []"
+  },
+  {
+   "name": "C8_stretched_existing_id_invisible_to_gate",
+   "kind": "discrimination limit (mutant the gate cannot see)",
+   "expected": "re-adding verified-handoff to the AGENT-MAILBOX record leaves the gate result unchanged, showing the gate checks id existence, not fit",
+   "observed": "total 368 with the term re-added, 368 without; gate_distinguishes false"
+  }
+ ],
+ "results": {
+  "summary": {
+   "modules_reviewed": 36,
+   "modules_by_directory": {
+    "PhysProof/Analysis": 2,
+    "PhysProof/Analysis/CStarAlgebra": 2,
+    "PhysProof/Analysis/ComplexAnalysis": 4,
+    "PhysProof/Analysis/Distribution": 2,
+    "PhysProof/Analysis/Measure": 1,
+    "PhysProof/Analysis/SpectralTheory": 5,
+    "PhysProof/Analysis/UnboundedOperator": 8,
+    "PhysProof/Axioms": 1,
+    "PhysProof/CategoryTheory": 1,
+    "PhysProof/Geometry/FiberBundle": 4,
+    "PhysProof/Topology": 1,
+    "PhysProof/Util": 3,
+    "PhysProof/Validation": 2
+   },
+   "source_domain_records": 1,
+   "document_records": 3,
+   "hard_findings_addressed": 40,
+   "required_concept_mentions": 159,
+   "distinct_existing_concepts_used": 69,
+   "most_used_concepts": {
+    "pvm": 10,
+    "unitary-operator": 6,
+    "one-parameter-unitary-group": 6,
+    "orthogonal-projection": 6,
+    "measure-theory": 5,
+    "functional-calculus": 5,
+    "axiom-closure": 5,
+    "complex-numbers": 4
+   },
+   "modules_with_missing_concepts": 29,
+   "modules_fully_covered_by_existing_entries": 7,
+   "missing_concepts": 22,
+   "missing_concepts_by_priority": {
+    "high": 8,
+    "medium": 10,
+    "low": 4
+   },
+   "required_concepts_per_module": {
+    "min": 1,
+    "max": 7
+   }
+  },
+  "hard_findings_addressed": [
+   "36 new-module-review",
+   "unmapped-domain PhysProof/Analysis/CStarAlgebra",
+   "unmapped-document docs/AGENT-MAILBOX.md",
+   "unmapped-document docs/ATLAS-COMPRESSION.md",
+   "unmapped-document docs/PROOF-EVIDENCE.md"
+  ],
+  "integration_steps": [
+   "append the 36 new_modules[].path values to module_inventory",
+   "add source_domains['PhysProof/Analysis/CStarAlgebra'] as recorded here, reconciled with the sibling proposal named in reconcile_with (integration.reconcile_with in META/glossary-module-review-2026-11-15/analysis-misc.json: add one record, this shard's, plus c-star-algebra once that entry lands, keeping this record's stated limits)",
+   "add the three documents records exactly as recorded here"
+  ],
+  "observations": [
+   "The coverage gate's module_inventory is a list of paths; audit_mapping never reads a module's required_concepts, so those are validated only by this shard's own builder and controls.",
+   "AssertNativeCount is tiered compiler-trusted-direct by the kernel-trust detector because of a quoted Name literal (`bv_decide) in its shape test; it runs no native evaluation. LiveAxiomInventory inherits compiler-trusted-transitive through that import. No glossary entry defines these tiers.",
+   "HeadlineScopeLedger at base, recounted from source: 26 lines; 20 toy_model, 5 clauses, 1 conditional_on; 17 standard-axioms-only footprints, 9 with project axioms."
+  ]
+ },
+ "limitations": [
+  "Rationales come from each module's header, main statements and controls read at base; proofs were not re-read line by line, and nothing was compiled (META-only item).",
+  "Concept fit is an editorial judgement. Weaker fits are named in the rationale: spectral-gap for BorelPVMBridge (the support condition is a hypothesis), group-representation for CyclicCovariance (homomorphism law only, G needs just Mul), gaussian-measure for GaussianTimeLocalization (finite-dimensional kernel), interval-topology for StacksCoreCover (open/closed/closure only), analytic-continuation for AnalyticCollarDecay (domain of the hypothesis).",
+  "Missing concepts are proposals with suggested ids; no glossary entry was written and no id is reserved.",
+  "The integrator must apply the three coverage-map changes; this branch edits no dashboard data, docs or scripts.",
+  "Trust-tier facts come from scripts/detect-kernel-trust-extension.py in corpus mode over the base tree; the copy of .kernel-trust-report.json committed at base predates these modules, and the main checkout's working copy (generated 2026-11-14T04:02Z) agrees with the corpus run.",
+  "Physics/GUT and every directory outside the shard were left out, as the item's risk note asks.",
+  "Repair round: the scope sweep for finiteness binders is token-based (FiniteDimensional, Module.Finite, Fintype, Fin n); other standing section hypotheses (for example CompleteSpace) were not swept against every rationale.",
+  "The CStarAlgebra domain record still differs from the sibling branch's proposal; reconciliation is left to the integrator as recorded in integration.reconcile_with."
+ ],
+ "uncertainty": "Low for hashes, counts and gate effects (machine-checked). Moderate for individual concept choices and for the priority ranking of missing concepts, which reflect one reviewer's reading; a second reader may move a few concepts between required and missing.",
+ "events_emitted": 8,
+ "events": [
+  "strategy",
+  "insight",
+  "discovery",
+  "pattern",
+  "explain (depth 1)",
+  "discovery (repair: stretched verified-handoff mapping; gate blind to fit)",
+  "pattern (repair: scope slips from reading theorem lines without section context)",
+  "error (repair: correction of the previous event's overstated sweep claim)"
+ ],
+ "repair_round": {
+  "previous_commit": "e0f38ba8a2aca22941109272436a5556c0c52d16",
+  "issues": [
+   {
+    "issue": "docs/AGENT-MAILBOX.md terms included verified-handoff, a lexical match on the alias 'handoff'",
+    "verified": "Confirmed. The doc's only handoff is 'Explicit route handoff' (lines 174-196 at base), which re-points a seat's mail route; the verified-handoff entry transfers task ownership between worktrees and excludes recipient acknowledgement.",
+    "resolution": "Removed from the document record (five terms remain; C1 still clears the finding). The seat-mailbox missing-concept note now says why verified-handoff is nearest in vocabulary only."
+   },
+   {
+    "issue": "MargolusLevitinBound rationale said energy is measured from the bottom of the support",
+    "verified": "Confirmed. margolus_levitin_spectral_action_bound assumes support in [0, inf) a.e. and takes E as the mean from zero; nothing is subtracted.",
+    "resolution": "Rationale now says energies are measured from zero, the support must lie in [0, inf), and a spectrum starting above zero gives a weaker bound than the E - E_0 form unless first shifted; no shifted statement is in the file."
+   },
+   {
+    "issue": "Receipt said main's glossary inputs were identical to base, but the diff covered only map, entries and checker",
+    "verified": "Confirmed. glossary.js differs in main's working tree; coverage findings do not depend on it.",
+    "resolution": "Check wording narrowed, a glossary.js diff check added, the worktree run recorded as the all-inputs-at-base reproduction, and baseline.input_identity added to the review file."
+   },
+   {
+    "issue": "SchwartzCutoffApproximation and WeightedPhaseWeakMixing rationales omitted the finite-dimensional standing hypothesis",
+    "verified": "Confirmed: section variables [FiniteDimensional R E] / [FiniteDimensional R V]; SchwartzCutoffApproximation omits it only for dilation_apply and dilation_norm.",
+    "resolution": "Both rationales now name it (and that the Schwartz functions are real-valued). A strict sweep of all 36 rows found the same omission in PhaseMultiplicationOnL2 (fourierInv_translate), now also fixed."
+   },
+   {
+    "issue": "CStarAlgebra domain record collides with the sibling claude/glossary-missing-concept-entries-2026-11-15 proposal",
+    "verified": "Confirmed at sibling commit c402a5770: different terms (adds c-star-algebra, omits star-ring and continuous-linear-map) and scope sentence; same proposed ids c-star-algebra and schwartz-space.",
+    "resolution": "integration.reconcile_with and not_done now tell the integrator to add one record: this shard's, plus c-star-algebra once that entry lands, keeping the stated limits."
+   }
+  ]
+ },
+ "event_notes": [
+  "The repair discovery event carried --plg-conf 0.8 instead of an integer 0-100; emit.sh accepted it with an advisory SCHEMA_WARN (confidence rating missing). The pattern event's claim that the sweep found no further omission was wrong when emitted; the error event corrects it."
+ ],
+ "review_round_2": {
+  "previous_commit": "08650eda7743baccbea6902fb37aa3d7b3adb29d",
+  "lean_check": "not applicable: no .lean file is changed by this item (META JSON and Python only)",
+  "issues": [
+   {
+    "lens": "data",
+    "severity": "minor",
+    "issue": "receipt.json results.integration_steps[1] still said 'exactly as recorded here' for the CStarAlgebra record, contradicting the review file's reconcile instruction",
+    "verified": "Confirmed: review file integration.coverage_map_changes[1] reads 'as recorded here, reconciled with the sibling proposal named in reconcile_with'.",
+    "fix": "integration_steps now copies coverage_map_changes verbatim and step 2 points to integration.reconcile_with in the review file, with its one-record instruction summarized. Review file unchanged by this fix."
+   },
+   {
+    "lens": "data",
+    "severity": "minor",
+    "issue": "baseline.input_identity miscounted the checker's inputs (named four files as three and called glossary.js 'the third')",
+    "verified": "Confirmed: check-glossary-coverage.py line 564 reads exactly ENTRY_PATH, MAP_PATH and GLOSSARY_PATH, and input_sha256 (line 587) hashes those three; the checker script is not one of them. The same miscount was in this receipt's map/entries/checker diff check ('three of the checker's inputs').",
+    "fix": "build_review.py now says two of the three hashed inputs (coverage map, entries file) and the checker script itself are byte-identical to base, and glossary.js is the third hashed input; the receipt's diff-check output_tail was reworded the same way. analysis-misc.json regenerated; its sha256 refreshed above."
+   },
+   {
+    "lens": "data",
+    "severity": "minor",
+    "issue": "OrthogonalizingSpectralEvolution rationale did not say E is the mean measured from zero, though the mapped margolus-levitin and quantum-speed-limit entries state the E - E_0 form",
+    "verified": "Confirmed at base: Witness (line 59) requires support in [0, inf) a.e. and (integral of epsilon) = E, nothing subtracted; the OrthogonalizingEvolution field docstring at line 317 reads 'Mean energy above ground state, in joules'. Both glossary entries state E - E_0.",
+    "fix": "The rationale now says E is the measure's mean measured from zero with nothing subtracted, that the two entries state E - E_0, and that the docstring's 'above ground state' reading holds only after the measure is shifted to put the ground energy at zero, which nothing in the file enforces. Concept lists unchanged; no Lean source was edited (the docstring belongs to another owner)."
+   }
+  ],
+  "unchanged": "controls.py, controls-output.json and kernel-trust-base-extract.json are byte-identical to the previous commit; concept lists, counts and gate effects (408 -> 368) are unchanged."
+ }
+}

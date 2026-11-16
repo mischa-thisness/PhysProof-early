@@ -1,0 +1,73 @@
+{
+ "baseline": {
+  "total": 408,
+  "by_code": {
+   "unmapped-domain": 5,
+   "unmapped-document": 3,
+   "new-module-review": 400
+  }
+ },
+ "C1_merge_all": {
+  "total": 368,
+  "by_code": {
+   "unmapped-domain": 4,
+   "new-module-review": 364
+  },
+  "shard_items_still_reported": [],
+  "missing_required_concept_errors": 0
+ },
+ "C2_drop_one_module": {
+  "dropped": "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+  "total": 369,
+  "shard_items_still_reported": [
+   "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean"
+  ]
+ },
+ "C3_invented_term_in_document": {
+  "total": 369,
+  "by_code": {
+   "unmapped-domain": 4,
+   "missing-required-concept": 1,
+   "new-module-review": 364
+  },
+  "errors": [
+   {
+    "code": "missing-required-concept",
+    "detail": "docs/ATLAS-COMPRESSION.md",
+    "term": "atlas-binary-encoding"
+   }
+  ]
+ },
+ "C4_empty_domain_terms": {
+  "total": 369,
+  "errors": [
+   {
+    "code": "empty-concept-map",
+    "detail": "PhysProof/Analysis/CStarAlgebra"
+   }
+  ]
+ },
+ "C8_stretched_existing_id_invisible_to_gate": {
+  "agent_mailbox_terms_in_review": [
+   "coordination-integrator",
+   "path-claim",
+   "worktree-isolation",
+   "verification-receipt",
+   "provenance"
+  ],
+  "total_with_verified_handoff_readded": 368,
+  "total_without": 368,
+  "gate_distinguishes": false
+ },
+ "C5_module_concepts_exist": {
+  "unknown_ids": [],
+  "proposed_ids_colliding_with_existing": []
+ },
+ "C6_mutant_invented_module_concept_detected": [
+  [
+   "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+   "c-star-algebra"
+  ]
+ ],
+ "C7_sha256_recomputed_mismatches": []
+}
