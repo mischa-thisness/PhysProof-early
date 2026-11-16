@@ -35,7 +35,10 @@ Over a field `K` the Killing form of `sl n K` is non-singular exactly when
 `IsKilling K (sl n K)` holds for every field of characteristic zero
 (`instIsKillingSl`), with no hypothesis on `n`: the requested `[Nontrivial n]`
 does no work and is not carried. Mathlib's root-system machinery stated for
-`[IsKilling K L]` therefore applies to `sl n K`.
+`[IsKilling K L]` (e.g. `LieAlgebra.IsKilling.rootSystem`) therefore applies to
+`sl n K` given a splitting Cartan subalgebra `H` (`[H.IsCartanSubalgebra]` and
+`[LieModule.IsTriangularizable K H (sl n K)]`), which this module does not
+construct.
 
 Controls proved here: `gl(n, K)` itself is never Killing for nonempty `n` (the
 identity is Killing-orthogonal to everything); `sl(2)` over `ZMod 2` and `sl(3)`
@@ -320,7 +323,7 @@ theorem trace_orthogonal_counterexample_zmod_two :
   rw [Matrix.trace_one, Fintype.card_fin]
   decide
 
-/-! ## `n = 2` cross-checks -/
+/-! ## `n = 2` checks -/
 
 section TwoByTwo
 
@@ -371,10 +374,18 @@ theorem killingForm_matrix_apply_matH :
     2 * (Fintype.card (Fin 2) : ℚ) * (matH * matH).trace - 2 * matH.trace * matH.trace = 8 := by
   norm_num [matH, Matrix.trace, Fin.sum_univ_two]
 
-/-- Cross-check against the in-house route of `PositiveAdjointMatrixLieAlgebra`, which
-proves `sl(2, ℝ)` semisimple from a positive Gram matrix and a zero center; here the
-same conclusion follows from the Killing-form computation. -/
-theorem slTwo_isKilling_cross_check :
+/-- Compatibility: the instance `instIsKillingSl` resolves on the in-house abbrev
+`PhysProof.PositiveAdjointMatrixLieAlgebra.slTwo`. This recovers, by a second and
+independent route (non-singular Killing form, then Mathlib's
+`IsKilling.instSemisimple`), the semisimplicity that
+`PositiveAdjointMatrixLieAlgebra.slTwo_positive_control` proves from a positive Gram
+matrix and a zero centre.
+
+Scope: the proof term does not use `slTwo_positive_control` or any other in-house
+lemma, and it does not compare the two routes; both conclusions are propositions,
+so there is no value to compare. What it checks is that the new instance applies to
+the in-house type without any glue. -/
+theorem slTwo_isKilling :
     IsKilling ℝ PhysProof.PositiveAdjointMatrixLieAlgebra.slTwo ∧
       IsSemisimple ℝ PhysProof.PositiveAdjointMatrixLieAlgebra.slTwo :=
   ⟨inferInstance, inferInstance⟩
@@ -457,7 +468,7 @@ assert_pure_kernel matF_mem
 assert_pure_kernel killingForm_sl_two_values
 assert_pure_kernel killingForm_gl_two_H_H_direct
 assert_pure_kernel killingForm_matrix_apply_matH
-assert_pure_kernel slTwo_isKilling_cross_check
+assert_pure_kernel slTwo_isKilling
 assert_pure_kernel su_killingForm_eq_killingForm_sl
 
 #print axioms killingForm_matrix_apply
