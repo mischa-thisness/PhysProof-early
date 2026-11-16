@@ -146,6 +146,21 @@
    "coverage_rationale": "The free Hamiltonian as the integral of the energy PVM is self-adjoint with spectrum in {0} u [2 pi m, inf) and a nondegenerate vacuum; Fredenhagen's hypotheses hold non-vacuously on the free net, and the geometric-mean prefactor sharpens the older bound."
   },
   {
+   "path": "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+   "sha256": "855766aba4a5782db365ba81b8d241fa6a4d0dcd9e5fb97425bd887929268ee7",
+   "required_concepts": [
+    "forward-tube",
+    "free-field",
+    "fock-space",
+    "pvm",
+    "analytic-continuation"
+   ],
+   "new_concepts_used": [
+    "forward-tube"
+   ],
+   "coverage_rationale": "Bounded operators on the free massive scalar Fock space for every z in the closed future tube of C^4, built from the joint momentum PVM with norm at most exp(-2 pi m sqrt(-<Im z, Im z>)); the vacuum-removed correlation of two Fock vectors is complex-differentiable on the open tube, obeys the same bound times the vacuum-removed norms, and has the real translation correlations as boundary values. One complex variable and one free model; the header disclaims the arbitrary-region HK majorant and a generic OS construction."
+  },
+  {
    "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
    "sha256": "e54b966433ea53cddff6b1b1714b764912cbb2307f4817de03f6453ea1335167",
    "required_concepts": [
@@ -386,7 +401,7 @@
  ],
  "summary": {
   "source_domains": 3,
-  "modules": 25,
-  "modules_using_new_ids": 25
+  "modules": 26,
+  "modules_using_new_ids": 26
  }
 }

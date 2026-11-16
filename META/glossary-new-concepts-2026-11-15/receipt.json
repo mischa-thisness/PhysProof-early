@@ -13,18 +13,31 @@
   "v2_review_receipts": 6,
   "match_terms_added": 36,
   "code_terms_added": 7,
-  "local_source_files_reviewed": 23,
+  "local_source_files_reviewed": 26,
   "external_pages_fetched": 10,
-  "validation_checks_passed": 11,
-  "validation_checks_total": 11,
-  "mutation_controls_rejected": 8,
-  "mutation_controls_total": 8,
+  "validation_checks_passed": 13,
+  "validation_checks_total": 13,
+  "mutation_controls_rejected": 12,
+  "mutation_controls_total": 12,
   "advisory_source_domain_records": 3,
-  "advisory_module_concept_links": 25,
+  "advisory_module_concept_links": 26,
   "coverage_hard_findings_base": 408,
   "coverage_hard_findings_if_fragments_and_domain_records_merged": 405,
   "existing_entries_at_base": 631,
-  "entries_after_insertion": 637
+  "entries_after_insertion": 637,
+  "popup_chars_new_entries": {
+   "clustering-of-correlations": 1720,
+   "c-star-algebra": 1598,
+   "schwartz-space": 1500,
+   "forward-tube": 1716,
+   "e8-root-system": 1631,
+   "quantum-error-correcting-code": 1716
+  },
+  "popup_chars_base_catalogue": {
+   "median": 530,
+   "p99": 1290,
+   "max": 1720
+  }
  },
  "entries": [
   {
@@ -45,20 +58,22 @@
    ],
    "fragment": "META/glossary-new-concepts-2026-11-15/entries/clustering-of-correlations.json",
    "review_receipt": "META/glossary-new-concepts-2026-11-15/reviews/clustering-of-correlations.json",
-   "review_receipt_sha256": "f3af59fda7593ac3dd85c21cf4ae1dc8cbe744bce6a1026ed4bf705337a9b0a4",
-   "content_sha256": "3fe7636274e61f5ee30a0138a40a65d43fdeb2177c122a379fce07d725248e13",
+   "review_receipt_sha256": "7c3e968f6798ba38e2abf12aad54debdba6a55a28bde0230afbdf7f5384885db",
+   "content_sha256": "8103893102ff0dce03838eaf61809885ba179d129fed63137babb1bb9a6733cd",
    "local_sources": [
     "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
     "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean",
     "PhysProof/Physics/QFT/HKClustering/Separation.lean",
     "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
     "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
-    "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean"
+    "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean",
+    "PhysProof/Targets/GridThreeBoxClusterControls.lean"
    ],
    "external_sources": [
     "https://en.wikipedia.org/wiki/Cluster_decomposition"
    ],
-   "disposition": "new-source-reviewed-concept"
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1720
   },
   {
    "id": "c-star-algebra",
@@ -78,8 +93,8 @@
    ],
    "fragment": "META/glossary-new-concepts-2026-11-15/entries/c-star-algebra.json",
    "review_receipt": "META/glossary-new-concepts-2026-11-15/reviews/c-star-algebra.json",
-   "review_receipt_sha256": "9a8f5957eb384e2902386aa1057b68de5c4a297653e10b330437e1bc8e567255",
-   "content_sha256": "8a7a7db1c005bed3d652582b9da5bdeb9f7925fe2005bc2f5ea59e4d9739762a",
+   "review_receipt_sha256": "1d9c1479798126b74023d66f30cdb876b46c4a1b8272f9c97c7ba33236e1b19b",
+   "content_sha256": "c8065f082571b2c5079b2ffe80cc16f74a2ff24def37937c53bf1240fa8daf58",
    "local_sources": [
     "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
     "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean"
@@ -88,7 +103,8 @@
     "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/CStarAlgebra/Classes.lean",
     "https://en.wikipedia.org/wiki/C*-algebra"
    ],
-   "disposition": "new-source-reviewed-concept"
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1598
   },
   {
    "id": "schwartz-space",
@@ -109,8 +125,8 @@
    ],
    "fragment": "META/glossary-new-concepts-2026-11-15/entries/schwartz-space.json",
    "review_receipt": "META/glossary-new-concepts-2026-11-15/reviews/schwartz-space.json",
-   "review_receipt_sha256": "0ab1c75d276554870d38c9dac960652b8300ccb3f32662a589e0edc0e906e701",
-   "content_sha256": "ff7d5b23492fb177c93a771e92ea62d4df88da67010e604ea87f718dc1d78204",
+   "review_receipt_sha256": "e91be9bd513da823cd2ef26e030fa0b1d75c261be3b210417d35019cae389bb5",
+   "content_sha256": "bc8e449799f3c86b62fe1479fb528b4788704195631a9057c878c6e8cacc4426",
    "local_sources": [
     "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
     "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
@@ -120,7 +136,8 @@
     "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean",
     "https://en.wikipedia.org/wiki/Schwartz_space"
    ],
-   "disposition": "new-source-reviewed-concept"
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1500
   },
   {
    "id": "forward-tube",
@@ -138,18 +155,20 @@
    ],
    "fragment": "META/glossary-new-concepts-2026-11-15/entries/forward-tube.json",
    "review_receipt": "META/glossary-new-concepts-2026-11-15/reviews/forward-tube.json",
-   "review_receipt_sha256": "f4417cac81acd3fdfd0ca27e296170d9734de72fe6c213234d410e68c07ca232",
-   "content_sha256": "f72ac39fbb380bbaf136680b5c65284891192da9b90a5c14e9a15e4f365e48df",
+   "review_receipt_sha256": "9b9a2998b072aaa7da113bafe97348e138aa92edc9657b3c7635f0140d3a94d3",
+   "content_sha256": "1aa7a4e4f01ed36e9941c4f649a7e3223a2dff1681e5593d24a4b2b4916c7407",
    "local_sources": [
     "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
     "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean"
+    "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+    "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean"
    ],
    "external_sources": [
     "https://en.wikipedia.org/wiki/Tube_domain",
     "https://en.wikipedia.org/wiki/Wightman_axioms"
    ],
-   "disposition": "new-source-reviewed-concept"
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1716
   },
   {
    "id": "e8-root-system",
@@ -165,8 +184,8 @@
    "code_terms": [],
    "fragment": "META/glossary-new-concepts-2026-11-15/entries/e8-root-system.json",
    "review_receipt": "META/glossary-new-concepts-2026-11-15/reviews/e8-root-system.json",
-   "review_receipt_sha256": "f85bbf7bb5e8e263118443550631b27737bf44c2abaf39bfe804ace6dc90955d",
-   "content_sha256": "d461b8f299dfe6a0592d9f42285fb2b901f07fc012cd02108c188131d67c61d1",
+   "review_receipt_sha256": "b805de915ebeafadf745b9f2c40600ea34efe938102b8a63f362c85ea3603a6b",
+   "content_sha256": "f6110ecb87c299605a1527d8a553b85e54aa3856f3e383f62672e054d7673e0c",
    "local_sources": [
     "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
     "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
@@ -178,7 +197,8 @@
     "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Defs.lean",
     "https://en.wikipedia.org/wiki/E8_(mathematics)"
    ],
-   "disposition": "new-source-reviewed-concept"
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1631
   },
   {
    "id": "quantum-error-correcting-code",
@@ -196,45 +216,69 @@
    "code_terms": [],
    "fragment": "META/glossary-new-concepts-2026-11-15/entries/quantum-error-correcting-code.json",
    "review_receipt": "META/glossary-new-concepts-2026-11-15/reviews/quantum-error-correcting-code.json",
-   "review_receipt_sha256": "e43bc849d13f1c54873470be340ebed986f4ca9cc5330686d5f468f5a008b2d2",
-   "content_sha256": "56a3538c005d786f736c1e38cae3aa3e9147b2966cef5b85814705c6f4d8427f",
+   "review_receipt_sha256": "e3b159ebd416bc49cbec5fe4e94b40d1088273d5a058e6696fad8626850052ad",
+   "content_sha256": "0bb88957e2b6610d8ddd30bc68760439e628bc5543b94d17d7acc9bb5a080fbb",
    "local_sources": [
     "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
     "PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean",
     "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
     "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
-    "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean"
+    "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+    "PhysProof/Foundations/Pregeometry/TensorNetwork.lean"
    ],
    "external_sources": [
     "https://en.wikipedia.org/wiki/Quantum_error_correction"
    ],
-   "disposition": "new-source-reviewed-concept"
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1716
   }
  ],
  "integration": {
   "steps": [
    "Insert the six objects from entries/*.json into dashboard/src/data/glossary-entries.json unchanged (any position; group by category if preferred). Their review blocks already carry schema_version 2, content_sha256, the receipt path and sha256, and source_snapshots.",
-   "Optionally merge source_domains_with_new_ids from coverage-proposals.json into dashboard/src/data/glossary-coverage.json (clears exactly the three unmapped-domain findings for CStarAlgebra, HKClustering and TubeDensity). Prefer a shard worker's record for the same path if one exists.",
+   "Optionally merge source_domains_with_new_ids from coverage-proposals.json into dashboard/src/data/glossary-coverage.json (clears exactly the three unmapped-domain findings for CStarAlgebra, HKClustering and TubeDensity). Prefer a shard worker's record for the same path if one exists. Before creating any entry for the sibling ids listed in sibling_id_mapping, apply that mapping.",
    "Run python3 scripts/build-glossary.py, python3 scripts/check-glossary-coverage.py --gate, python3 scripts/check-glossary-semantic.py and make glossary-test after the dashboard build."
   ],
   "do_not_edit": "Do not edit reviews/*.json: their sha256 is bound into each entry, and an edit makes check-glossary-coverage report 'authored review receipt changed'. Changing an entry's wording or match terms marks its review stale (by design).",
-  "cross_links": "The six fragments link only to existing entry ids, not to each other, so any subset can be inserted."
+  "cross_links": "The six fragments link only to existing entry ids, not to each other, so any subset can be inserted.",
+  "sibling_id_mapping": {
+   "checked_on": "2026-11-15, read-only, from the eight sibling worktrees claude-glossary-review-*-2026-11-15 (META/glossary-module-review-2026-11-15/*.json missing_concepts)",
+   "same_concept_map_to_new_id": {
+    "cluster-property (qft-hk)": "clustering-of-correlations",
+    "clustering (freefield-a, freefield-b)": "clustering-of-correlations",
+    "c-star-algebra (analysis-misc, freefield-a, freefield-b)": "c-star-algebra",
+    "schwartz-space (analysis-misc, freefield-a, freefield-b)": "schwartz-space",
+    "forward-tube (freefield-a)": "forward-tube",
+    "quantum-error-correcting-code (foundations, grid-targets)": "quantum-error-correcting-code"
+   },
+   "partial_overlap_do_not_collapse": {
+    "e8 (lie-e8-octonion)": "Broader: root system plus the 248-dimensional split/compact algebras and the compact group. Map the root-system modules (E8FiniteRoots, E8RootSystem, E8SimpleBase, E8CartanGeometry, E8SimpleRootGeometry) to e8-root-system; the Geck algebra and group modules still need a separate E8 Lie algebra/group entry.",
+    "root-system (lie-e8-octonion)": "General root systems and bases; e8-root-system is one instance, not the general definition. Keep as its own missing concept.",
+    "cartan-matrix (lie-e8-octonion)": "Separate concept; e8-root-system only mentions the E8 Cartan matrix.",
+    "c-star-representation (qft-hk)": "Covers *-representations and vector states, which c-star-algebra does not define; c-star-algebra covers only its first part."
+   },
+   "distinct_by_design": {
+    "cluster-state (grid-targets)": "Entangled graph state; clustering-of-correlations says it is a different concept and must not absorb it.",
+    "timelike-tube-density (freefield-b)": "Real Minkowski cylinders; forward-tube says they are not the analytic tube.",
+    "perfect-tensor (foundations)": "Separate from quantum-error-correcting-code (listed in missing_concepts)."
+   }
+  }
  },
  "checks": [
   {
    "command": "python3 META/glossary-new-concepts-2026-11-15/author-entries.py",
    "exit_code": 0,
-   "output_tail": "clustering-of-correlations 3fe7636274e6 f3af59fda759\nc-star-algebra 8a7a7db1c005 9a8f5957eb38\nschwartz-space ff7d5b23492f 0ab1c75d2765\nforward-tube f72ac39fbb38 f4417cac81ac\ne8-root-system d461b8f299df f85bbf7bb5e8\nquantum-error-correcting-code 56a3538c005d e43bc849d13f"
+   "output_tail": "clustering-of-correlations 8103893102ff 7c3e968f6798\nc-star-algebra c8065f082571 1d9c14797981\nschwartz-space bc8e449799f3 e91be9bd513d\nforward-tube 1aa7a4e4f01e 9b9a2998b072\ne8-root-system f6110ecb87c2 b805de915ebe\nquantum-error-correcting-code 0bb88957e2b6 e3b159ebd416"
   },
   {
    "command": "python3 META/glossary-new-concepts-2026-11-15/author-coverage-proposals.py",
    "exit_code": 0,
-   "output_tail": "{\"source_domains\": 3, \"modules\": 25, \"modules_using_new_ids\": 25}"
+   "output_tail": "{\"source_domains\": 3, \"modules\": 26, \"modules_using_new_ids\": 26}"
   },
   {
    "command": "python3 META/glossary-new-concepts-2026-11-15/validate-fragments.py --main /home/mischa/projects/PhysProof",
    "exit_code": 0,
-   "output_tail": "   true\n  ],\n  [\n   \"wording-mutant: forward-tube open->closed cone after review\",\n   true\n  ],\n  [\n   \"matching-mutant: add bare 'E8' to e8-root-system after review\",\n   true\n  ],\n  [\n   \"receipt-tamper-mutant: QEC receipt disposition edited after hashing (clean copy first)\",\n   true\n  ],\n  [\n   \"source-drift-mutant: append a line to ThreeQutritErasureCode.lean\",\n   true\n  ],\n  [\n   \"semantic-mutant: 'mass gap' linked to #spectral-gap\",\n   true\n  ],\n  [\n   \"markup-mutant: remove the entry-definition paragraph\",\n   true\n  ],\n  [\n   \"declaration-mutant: cite nonexistent exists_three_exponentials in c-star-algebra\",\n   true\n  ]\n ],\n \"corpus_reach\": {\n  \"clustering-of-correlations\": 33,\n  \"c-star-algebra\": 25,\n  \"schwartz-space\": 111,\n  \"forward-tube\": 17,\n  \"e8-root-system\": 1,\n  \"quantum-error-correcting-code\": 13\n }\n}"
+   "output_tail": "{\"failures\": [], \"checks\": {\"ids-are-new\": true, \"match-term-collisions\": true, \"audit-entries-introduced-errors\": true, \"fragments-count-as-evidence-bound\": true, \"review-freshness\": true, \"snapshots-equal-base\": true, \"popup-definition\": true, \"popup-length-within-base-range\": true, \"semantic-links\": true, \"code-names-resolve\": true, \"prose-module-mentions-bound\": true, \"mutation-controls-all-rejected\": true, \"coverage-proposals\": true}, \"controls_rejected\": \"12/12\", \"corpus_reach\": {\"clustering-of-correlations\": 33, \"c-star-algebra\": 25, \"schwartz-space\": 111, \"forward-tube\": 17, \"e8-root-system\": 1, \"quantum-error-correcting-code\": 13}}"
   },
   {
    "command": "cd /home/mischa/projects/PhysProof && python3 scripts/check-glossary-coverage.py --summary   (baseline, read-only, main at b5e30e24c)",
@@ -245,6 +289,11 @@
    "command": "premise check: grep of id/title/aliases/match_terms/code_terms and of entry html at base for cluster, C*, Schwartz, tube, E8, root system, error-correct, QECC",
    "exit_code": 0,
    "output_tail": "No entry carries any of the six concepts. Mentions only: 'distribution' html mentions Schwartz test functions; 'os-reconstruction' and 'gibbs-measure' html mention clustering in passing; 'tensor-network' carries the match term 'HaPPY code'; 'cluster-expansion' is a different concept."
+  },
+  {
+   "command": "python3 .scratch-work/prior_state_check.py   (untracked scratch; the same logic as validate-fragments.py check 8b, applied to git show c402a5770:entries/*.json)",
+   "exit_code": 0,
+   "output_tail": "[{\"entry\": \"clustering-of-correlations\", \"mention\": \"GridThreeBoxCluster\", \"needs\": \"GridThreeBoxCluster\"}, {\"entry\": \"forward-tube\", \"mention\": \"TubeDensity\", \"needs\": \"TubeDensity\"}, {\"entry\": \"quantum-error-correcting-code\", \"mention\": \"HaPPY\", \"needs\": \"Foundations/Pregeometry/TensorNetwork.lean\"}]"
   }
  ],
  "axioms": {},
@@ -254,50 +303,80 @@
   {
    "name": "collision-mutant: add 'cluster expansion' to clustering-of-correlations",
    "kind": "mutation (negative control)",
-   "expected": "rejected by the repository checker",
+   "expected": "rejected",
    "observed": "rejected: [{\"code\": \"ambiguous-match-term\", \"term\": \"cluster-expansion, clustering-of-correlations\", \"detail\": \"cluster expansion\"}]"
   },
   {
    "name": "wording-mutant: forward-tube open->closed cone after review",
    "kind": "mutation (negative control)",
-   "expected": "rejected by the repository checker",
+   "expected": "rejected",
    "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
   },
   {
    "name": "matching-mutant: add bare 'E8' to e8-root-system after review",
    "kind": "mutation (negative control)",
-   "expected": "rejected by the repository checker",
+   "expected": "rejected",
    "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
   },
   {
    "name": "receipt-tamper-mutant: QEC receipt disposition edited after hashing (clean copy first)",
    "kind": "mutation (negative control)",
-   "expected": "rejected by the repository checker",
-   "observed": "rejected: {\"clean_copy\": {\"bound\": true, \"errors\": [], \"stale\": []}, \"tampered\": [\"authored review receipt changed\", \"source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean\", \"source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean\", \"source snapshot differs from authored evidence: PhysProof/Targets/GridThreeBoxClusterDecoder.lean\", \"source snapshot differs from authored evidence: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean\", \"source snapshot differs from authored "
+   "expected": "rejected",
+   "observed": "rejected: {\"clean_copy\": {\"bound\": true, \"errors\": [], \"stale\": []}, \"tampered\": [\"authored review receipt changed\", \"source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean\", \"source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean\", \"source snapshot differs from authored evidence: PhysProof/Targets/GridThreeBoxClusterDecoder.lean\", \"source snapshot differs from authored evidence: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean\", \"source snapshot differs from authored evidence: "
   },
   {
    "name": "source-drift-mutant: append a line to ThreeQutritErasureCode.lean",
    "kind": "mutation (negative control)",
-   "expected": "rejected by the repository checker",
+   "expected": "rejected",
    "observed": "rejected: [\"source changed: PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean\"]"
+  },
+  {
+   "name": "happy-discharge-mutant: replace the opaque IsPerfectHaPPY in TensorNetwork.lean; QEC review must go stale",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"source changed: PhysProof/Foundations/Pregeometry/TensorNetwork.lean\"]"
+  },
+  {
+   "name": "unbound-mention-mutant: drop TensorNetwork.lean from the QEC snapshots",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"quantum-error-correcting-code\", \"mention\": \"HaPPY\", \"needs_bound_source_matching\": \"Foundations/Pregeometry/TensorNetwork.lean\"}]"
+  },
+  {
+   "name": "unbound-mention-mutant: drop TubeDensity/Reduction.lean from the forward-tube snapshots",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"forward-tube\", \"mention\": \"TubeDensity\", \"needs_bound_source_matching\": \"TubeDensity\"}]"
   },
   {
    "name": "semantic-mutant: 'mass gap' linked to #spectral-gap",
    "kind": "mutation (negative control)",
-   "expected": "rejected by the repository checker",
+   "expected": "rejected",
    "observed": "rejected: [[\"mass gap\", \"spectral-gap\", \"mass-gap\", \"high\"]]"
+  },
+  {
+   "name": "length-mutant: repeat one clustering scope paragraph (popup must exceed the base maximum)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"chars\": 1857, \"base_max\": 1720}"
   },
   {
    "name": "markup-mutant: remove the entry-definition paragraph",
    "kind": "mutation (negative control)",
-   "expected": "rejected by the repository checker",
+   "expected": "rejected",
    "observed": "rejected: [{\"code\": \"definition-count\", \"term\": \"clustering-of-correlations\", \"detail\": \"expected exactly one nonempty entry-definition paragraph\"}]"
   },
   {
    "name": "declaration-mutant: cite nonexistent exists_three_exponentials in c-star-algebra",
    "kind": "mutation (negative control)",
-   "expected": "rejected by the repository checker",
+   "expected": "rejected",
    "observed": "rejected: [{\"entry\": \"c-star-algebra\", \"name\": \"exists_three_exponentials\"}]"
+  },
+  {
+   "name": "historical control: prose-module-mentions-bound run on the pre-repair fragments at c402a5770",
+   "kind": "instrument validation on real prior data",
+   "expected": "flags exactly the three unbound mentions the verifier reported",
+   "observed": "flagged: [{\"entry\": \"clustering-of-correlations\", \"mention\": \"GridThreeBoxCluster\", \"needs\": \"GridThreeBoxCluster\"}, {\"entry\": \"forward-tube\", \"mention\": \"TubeDensity\", \"needs\": \"TubeDensity\"}, {\"entry\": \"quantum-error-correcting-code\", \"mention\": \"HaPPY\", \"needs\": \"Foundations/Pregeometry/TensorNetwork.lean\"}]"
   }
  ],
  "missing_concepts": [
@@ -344,112 +423,152 @@
   {
    "concept": "quasilocal algebra",
    "seen_in": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean, HKClustering/WhiteNoise.lean"
+  },
+  {
+   "concept": "E8 Lie algebra and compact E8 group (beyond the root system)",
+   "seen_in": "PhysProof/Algebra/LieGroup/E8Geck*.lean, SOConnectivity.lean (sibling id e8)"
+  },
+  {
+   "concept": "root system (general) and base of simple roots",
+   "seen_in": "PhysProof/Algebra/LieGroup/E8RootSystem.lean, E8SimpleBase.lean (sibling id root-system)"
+  },
+  {
+   "concept": "C*-representation and vector state",
+   "seen_in": "PhysProof/Physics/QFT/HKClustering/WightmanRealization.lean, FredenhagenNet.lean (sibling id c-star-representation)"
   }
  ],
  "discoveries": [
   "HKTheory.vacuum_positive constrains only 0 <= Re(vacuum (star a * a)); its docstring also names Im = 0, which the field omits. On C^2 the continuous functional f -> (f1+f2)/2 + i(f1-f2)/2 equals 1 at 1, has nonnegative real part on every a*a, and takes 1/2 + i/2 at a*a for a = (1,0), so the field admits non-states. Reported in the c-star-algebra entry; the Lean statement is untouched (outside this claim; a strengthening would change a public statement).",
   "'cluster' has three unrelated senses in the library (cluster expansion, clustering of correlations, cluster states); 'tube' has two (analytic forward tube, real timelike cylinder in TubeDensity). Entries route by meaning.",
   "Bare 'cluster decomposition' and 'cluster theorem' would misfire in the reader popup (papers' '21-cluster decomposition' graph partition; journal 'cluster theorems'); kept as search aliases only.",
-  "WightmanForwardTubeProperty (s919 degenerate) is satisfied by a constant function; the entry says its axiom carries no analytic-continuation content."
+  "WightmanForwardTubeProperty (s919 degenerate) is satisfied by a constant function; the entry says its axiom carries no analytic-continuation content.",
+  "Repair round: a glossary sentence about a repository module is only as fresh as the hashes it is bound to. Three clauses (HaPPY premise, TubeDensity tubes, GridThreeBoxCluster states) were true at base but unbound, so a later change would not have marked their reviews stale. The new check 8b catches this class, and its first run on the pre-repair commit flagged exactly those three (its earlier draft also flagged plain words such as 'Euclidean' and 'Wightman', which the CamelCase rule removed).",
+  "Repair round: the popup extractor keeps every non-intuition paragraph, so a technical entry's reference line and examples cost reader space; short file names and folding examples recovered most of the excess without removing any admission."
  ],
  "limitations": [
   "Source review, not kernel replay: no Lean was compiled and no #print axioms was rerun. Purity statements about cited theorems (for example free_scalar_not_hasMassGap) rest on the assert_pure_kernel guards present in the sources, not on a fresh check in this run.",
   "External pages (seven Wikipedia articles plus three Mathlib files at the lake-manifest revision 9d581dfff2e4) were fetched on 2026-11-15 through a summarizing fetch tool; quotations were checked against the local Mathlib checkout for the Mathlib files but not byte-compared for the Wikipedia pages. No DOI or arXiv identifier was written.",
   "Validation ran the repository's checkers on the base catalogue plus the fragments in a sparse worktree; the full build-glossary.py generation, make glossary-test and browser reader checks were not run (they would write generated dashboard files outside the owned path).",
   "Review snapshots bind the cited Lean files at b5e30e24c; any later edit to one of them marks that entry's review stale (advisory), as designed.",
-  "advisory_module_concept_links cover only the 25 modules read for these concepts; they are not a shard review and do not by themselves clear new-module-review findings (the module_inventory list is the integrator's)."
+  "advisory_module_concept_links cover only the 26 modules read for these concepts; they are not a shard review and do not by themselves clear new-module-review findings (the module_inventory list is the integrator's).",
+  "Popup lengths (1500-1720 characters) are within the catalogue maximum but above its 99th percentile; shortening further would start removing admissions. The full Fredenhagen inequality now appears only in the review evidence, not on the page.",
+  "Of the three repair-round events, the first was sent with --plg-conf 0.85 (not an integer), so emit.sh recorded it with a schema warning and no analogy confidence; it was not re-sent to avoid a duplicate."
  ],
  "uncertainty": [
   "Analogy fidelity scores (72-85/100) are editorial judgements.",
   "The general forward-tube sentence about several field points is deliberately convention-neutral; sources differ on ordering and sign, and no n-point tube is formalized in the repository.",
   "Whether the integrator wants the 'C-star algebra' and 'C⋆-algebra' spellings as popup terms is a style choice; neither collides with an existing term."
  ],
- "events_emitted": 8,
+ "events_emitted": 11,
  "files": [
   {
    "path": "META/glossary-new-concepts-2026-11-15/author-coverage-proposals.py",
-   "sha256": "6b72ed449b407392410af7caba0cbb6f38ef0d68d53a8e65c040eadc2f3c678b",
-   "lines": 183
+   "sha256": "47f2acce5be594e858a41d637135c22cc8da54e00840fa13b94ba88692676f4e",
+   "lines": 191
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/author-entries.py",
-   "sha256": "458495d4a9b36646b6e84fd3c24d203d5b6d964774a9e91e02c28b8d1b429881",
-   "lines": 607
+   "sha256": "b1e287192260c566564e23d83dd25ab6850c233e108f77f66104eef80e5fe3b4",
+   "lines": 623
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/coverage-proposals.json",
-   "sha256": "5aa282ced2a88e1fc679d79588e54935dd61fafce1450f682538cb280f23256e",
-   "lines": 392
+   "sha256": "40455bdf893689edb6c4e4abd8d5510b608b22b7348aa5181ea1bfc319f67f2b",
+   "lines": 407
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/entries/c-star-algebra.json",
-   "sha256": "4718650c3279330e0436772bf5670a32a9328bcb086888f986a19c7511efe081",
+   "sha256": "6e17c909e6e65766f2ab34b9edf8b4438fe9767ae8b11832d8f88023816fd9ac",
    "lines": 61
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/entries/clustering-of-correlations.json",
-   "sha256": "3492faf671cacb5b7ad6fec771ca9be5983733020f560cf44796a9cd8eeef2ef",
-   "lines": 84
+   "sha256": "55ef58fd6ccb310211bdafbe93cf92e8e131e016293ec136497b2b5d13ac745f",
+   "lines": 90
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/entries/e8-root-system.json",
-   "sha256": "b71fa0c65ff0ce304737dba87ec79b8c4c583afacb99ded359e7b24ae562e2b7",
+   "sha256": "1bd9006514c2be0ace9f174f215ef420ea948e965f7e47e8425b335c26bff4e4",
    "lines": 74
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/entries/forward-tube.json",
-   "sha256": "3736bb90b1307554b37f575c30cddd9281851d5255effe2800a190f27f04b877",
-   "lines": 65
+   "sha256": "fa3cb0e9e09d88d58c8ef9208c4bc032af51b2adbc9715143233a6e5b697af30",
+   "lines": 71
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/entries/quantum-error-correcting-code.json",
-   "sha256": "ec70628cd4bce68244d05f35248118015be56971dac35317c9325fa14ea60a3a",
-   "lines": 75
+   "sha256": "02f98820d77cdf53f22d3d1876fb4877a2c3ad21a77a74469d34e36dddebd54a",
+   "lines": 81
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/entries/schwartz-space.json",
-   "sha256": "7d88e8f285427ff65232c78607b89860fcf2e27f3631631c481ccc4cb6df1650",
+   "sha256": "2edcc8c4e350dc254d454c74559d65901b5a417472a5b3736f83fbc7d3a48bcd",
    "lines": 68
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/reviews/c-star-algebra.json",
-   "sha256": "9a8f5957eb384e2902386aa1057b68de5c4a297653e10b330437e1bc8e567255",
+   "sha256": "1d9c1479798126b74023d66f30cdb876b46c4a1b8272f9c97c7ba33236e1b19b",
    "lines": 80
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/reviews/clustering-of-correlations.json",
-   "sha256": "f3af59fda7593ac3dd85c21cf4ae1dc8cbe744bce6a1026ed4bf705337a9b0a4",
-   "lines": 109
+   "sha256": "7c3e968f6798ba38e2abf12aad54debdba6a55a28bde0230afbdf7f5384885db",
+   "lines": 118
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/reviews/e8-root-system.json",
-   "sha256": "f85bbf7bb5e8e263118443550631b27737bf44c2abaf39bfe804ace6dc90955d",
+   "sha256": "b805de915ebeafadf745b9f2c40600ea34efe938102b8a63f362c85ea3603a6b",
    "lines": 102
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/reviews/forward-tube.json",
-   "sha256": "f4417cac81acd3fdfd0ca27e296170d9734de72fe6c213234d410e68c07ca232",
-   "lines": 87
+   "sha256": "9b9a2998b072aaa7da113bafe97348e138aa92edc9657b3c7635f0140d3a94d3",
+   "lines": 96
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/reviews/quantum-error-correcting-code.json",
-   "sha256": "e43bc849d13f1c54873470be340ebed986f4ca9cc5330686d5f468f5a008b2d2",
-   "lines": 97
+   "sha256": "e3b159ebd416bc49cbec5fe4e94b40d1088273d5a058e6696fad8626850052ad",
+   "lines": 106
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/reviews/schwartz-space.json",
-   "sha256": "0ab1c75d276554870d38c9dac960652b8300ccb3f32662a589e0edc0e906e701",
+   "sha256": "e91be9bd513da823cd2ef26e030fa0b1d75c261be3b210417d35019cae389bb5",
    "lines": 90
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/validate-fragments.py",
-   "sha256": "649c05f4b2104c3a5701a0259986460de4a4f1be50ad8e1a03a7258a697c8482",
-   "lines": 270
+   "sha256": "068afe112ad6d825243c4252c6f25332c54aa865b23af264075b63d461a63b13",
+   "lines": 329
   },
   {
    "path": "META/glossary-new-concepts-2026-11-15/validation.json",
-   "sha256": "6f4d5415454e342c248f517117cd84ae7375dd89fd359f4d5a5a22b06b53851b",
-   "lines": 262
+   "sha256": "9b8bdbe4f08e88decfa8dc193b8787f2b1a328f35094ed6e06eb30469638b3c0",
+   "lines": 325
   }
- ]
+ ],
+ "repair_round": {
+  "date": "2026-11-15",
+  "previous_head": "c402a57709bbe3bb9cc9fc46067e7097abc84fb2",
+  "issues": [
+   {
+    "issue": "QEC sentence about the HaPPY record's opaque perfection premise was not bound to TensorNetwork.lean; receipt finding 'Every PhysProof sentence names the exact declaration' overstated; TubeDensity (forward-tube) and GridThreeBoxCluster (clustering) clauses also cited unbound modules.",
+    "severity": "minor",
+    "disposition": "fixed",
+    "fix": "TensorNetwork.lean is now a bound source of the QEC entry (IsPerfectHaPPY line 204, IsPerfectHaPPY.placeholder line 208, HaPPYCode line 220, field isPerfect line 232) and the sentence names the axiom; TubeDensity/Reduction.lean (shellVectors, OneParticleTubeDensity, WitnessTubeDensity) plus tubeSequence are bound to forward-tube; GridThreeBoxClusterControls.lean (threeBoxClusterConfiguration, threeBoxClusterState line 56) is bound to clustering. The QEC finding was reworded. author-entries.py gained 'opaque' in its declaration pattern. New validator check 8b (prose-module-mentions-bound) plus three controls (happy-discharge drift, two dropped-snapshot mutants) and a historical run on c402a5770 that flags exactly these three."
+   },
+   {
+    "issue": "Popup text 1590-2959 characters versus base median 530 / max 1720.",
+    "severity": "minor",
+    "disposition": "fixed",
+    "fix": "Scope paragraphs shortened, duplicated examples removed or folded into the definition, and the reference line uses short file names. Result: {\"clustering-of-correlations\": 1720, \"c-star-algebra\": 1598, \"schwartz-space\": 1500, \"forward-tube\": 1716, \"e8-root-system\": 1631, \"quantum-error-correcting-code\": 1716}. All six are at or below the catalogue maximum 1720 but all remain above the p99 (1290). Every admission is kept: the hasMassGap refutation and independence result, the no-regions limit of Fredenhagen, the degenerate WightmanForwardTubeProperty, the one-variable one-model limit, non-injective net embeddings, the weak vacuum_positive field, the real-valued Schwartz test spaces, the root-system versus Lie-algebra split, the not-distance-three reading, the missing general QEC criterion and the HaPPY axiom. Removed from the page (kept in the review evidence): the full Fredenhagen inequality (now e^{-m tau} times vector norms), the logarithm-chart remark and negative_identity_control in c-star-algebra, the scalar-net example in clustering, the three-qutrit example paragraph."
+   },
+   {
+    "issue": "Sibling shards propose other ids for overlapping concepts; FreeScalarFutureTubeCorrelation.lean missing from the advisory module links.",
+    "severity": "minor",
+    "disposition": "fixed",
+    "fix": "integration.sibling_id_mapping records the mapping (below); FreeScalarFutureTubeCorrelation.lean added to advisory_module_concept_links with forward-tube (26 modules now)."
+   }
+  ]
+ }
 }

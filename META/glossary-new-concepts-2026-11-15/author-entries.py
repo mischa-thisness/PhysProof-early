@@ -52,7 +52,7 @@ def base_bytes(path: str) -> bytes:
 
 
 DECL = r"^[ \t]*(?:@\[[^\]]*\][ \t]*)?(?:(?:private|protected|noncomputable|unsafe|partial)[ \t]+)*" \
-       r"(?:theorem|lemma|def|abbrev|structure|instance|class|axiom|inductive)[ \t]+(?:[\w.']+\.)?{name}(?![\w'])"
+       r"(?:theorem|lemma|def|abbrev|structure|instance|class|axiom|inductive|opaque)[ \t]+(?:[\w.']+\.)?{name}(?![\w'])"
 
 
 def locate(path: str, name: str) -> int:
@@ -86,8 +86,25 @@ def web(url: str, sections: str, supports: str) -> dict:
             "lines_or_sections": sections, "supports": supports}
 
 
+_leaves: list[str] = []
+
+
 def code(*paths: str) -> str:
-    return "; ".join(f"<code>{p}</code>" for p in paths)
+    """Compact file names for the visible reference line (full paths stay in source_references).
+
+    The reader popup shows every non-intuition paragraph, so the line names files by their leaf,
+    adding the parent directory when the leaf is not unique in PhysProof/ at BASE or the parent is
+    the TubeDensity family (whose leaves are generic words)."""
+    if not _leaves:
+        listing = subprocess.run(["git", "-C", str(WORKTREE), "ls-tree", "-r", "--name-only", BASE, "PhysProof"],
+                                 check=True, capture_output=True, text=True).stdout.split()
+        _leaves.extend(path.rsplit("/", 1)[-1] for path in listing)
+
+    def short(p: str) -> str:
+        parts = p.split("/")
+        keep_parent = _leaves.count(parts[-1]) != 1 or parts[-2] == "TubeDensity"
+        return "/".join(parts[-2:]) if keep_parent else parts[-1]
+    return ", ".join(f"<code>{short(p)}</code>" for p in paths)
 
 
 def link(url: str, label: str) -> str:
@@ -119,7 +136,8 @@ ENTRIES = []
 src = [HK + "Commutation.lean", HK + "Fredenhagen.lean", HK + "Separation.lean",
        "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
        "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
-       "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean"]
+       "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean",
+       "PhysProof/Targets/GridThreeBoxClusterControls.lean"]
 ENTRIES.append(dict(
     id="clustering-of-correlations",
     title="Clustering of correlations (cluster property)",
@@ -130,46 +148,30 @@ ENTRIES.append(dict(
                  "exponential clustering", "commutation clustering"],
     code_terms=["HasCommutationClustering"],
     html=(
-        '<p class="entry-definition">A state has the <strong>cluster property</strong> when correlations '
-        'between observables factorize as the observables are moved apart: the truncated (connected) '
-        r'correlation $\omega(A\,\alpha_x(B))-\omega(A)\,\omega(B)$ tends to zero as the separation $x$ grows. '
-        r'<strong>Exponential clustering</strong> asks for a bound $C\,e^{-\Delta r}$ at separation $r$. '
-        'With a mass gap such exponential decay is expected; with massless particles the decay can be as '
-        'slow as a power law.</p>\n'
-        '<p class="entry-scope">Clustering of correlations is a property of a state and its correlation '
-        'functions. It is not a <a href="#cluster-expansion">cluster expansion</a>, a series technique that '
-        'can prove such decay in some models, and it is unrelated to the cluster states (entangled graph '
-        'states) of the GridThreeBoxCluster modules.</p>\n'
-        '<p class="entry-scope">PhysProof states several inequivalent versions. <code>HKTheory.hasMassGap</code> '
-        'asks for one constant bounding the truncated vacuum correlation of observables from spacelike '
-        r'regions by $C\,\|a\|\,\|b\|\,e^{-\Delta d}$ whenever every pair of points has squared spacelike '
-        r'interval at least $d^2$. Despite its name it is a clustering predicate, and it is false for the free '
-        'massive scalar net at every rate (<code>free_scalar_not_hasMassGap</code>). '
-        r'<code>HasCommutationClustering</code> instead assumes that the time translates of $a$ commute with $b$ '
-        r'for $|t|&lt;r$ and bounds the correlation by $C\,\|a\|\,\|b\|\,e^{-\Delta r}$; the free net satisfies '
-        r'it exactly when $0&lt;\Delta\le 2\pi m$, in the repository’s $2\pi$ Fourier convention '
-        '(<code>hasCommutationClustering_iff</code>). The two predicates are logically independent '
-        '(<code>clustering_hasMassGap_independent</code>).</p>\n'
-        '<p class="entry-scope"><code>fredenhagen_1985</code> proves Fredenhagen’s abstract cluster '
-        r'theorem: if the generator $H$ of the time evolution has spectrum in $\{0\}\cup[m,\infty)$ with $m&gt;0$, the zero-energy '
-        r'space is the line of a unit vector $\Omega$, and bounded $A$, $B$ satisfy '
-        r'$[e^{itH}Ae^{-itH},B]=0$ for $|t|\le\tau$, then '
-        r'$|\langle\Omega,AB\Omega\rangle-\langle\Omega,A\Omega\rangle\langle\Omega,B\Omega\rangle|'
-        r'\le e^{-m\tau}(\|A^*\Omega\|\,\|B\Omega\|\,\|A\Omega\|\,\|B^*\Omega\|)^{1/2}$. '
-        'The theorem has no regions or distances; turning spacelike separation into such a commutation '
-        'interval is a separate geometric step. In the Euclidean setting, '
-        r'<code>SchwartzEuclideanTwoPoint</code> has a cluster field, $S_2(f,\tau_a g)\to S_1(f)\,S_1(g)$ as '
-        r'$\|a\|\to\infty$, with no rate.</p>' '\n'
+        '<p class="entry-definition">A state has the <strong>cluster property</strong> when the truncated '
+        r'(connected) correlation $\omega(A\,\alpha_x(B))-\omega(A)\,\omega(B)$ of two observables tends to zero '
+        r'as their separation $x$ grows. <strong>Exponential clustering</strong> asks for a bound $C\,e^{-\Delta r}$ '
+        'at separation $r$; it is expected with a mass gap, while massless particles can give power-law decay.</p>\n'
+        '<p class="entry-scope">It is not a <a href="#cluster-expansion">cluster expansion</a>, a series method '
+        'that can prove such decay, and not the cluster states of the GridThreeBoxCluster modules.</p>\n'
+        '<p class="entry-scope"><code>HKTheory.hasMassGap</code> is, despite its name, an exponential clustering '
+        'bound in the spacelike interval between two regions, and it is false for the free massive scalar net at '
+        'every rate (<code>free_scalar_not_hasMassGap</code>). <code>HasCommutationClustering</code> measures '
+        r'separation instead by how long the time translates of one observable commute with the other; the free net '
+        r'satisfies it exactly '
+        r'for $0&lt;\Delta\le2\pi m$ (<code>hasCommutationClustering_iff</code>). The two are logically '
+        'independent (<code>clustering_hasMassGap_independent</code>).</p>\n'
+        '<p class="entry-scope"><code>fredenhagen_1985</code> proves Fredenhagen’s abstract theorem: a unit vacuum '
+        r'spanning the zero-energy space, energy spectrum in $\{0\}\cup[m,\infty)$ with $m&gt;0$, and commutation of $B$ with the '
+        r'time translates of $A$ for $|t|\le\tau$ bound their truncated correlation by $e^{-m\tau}$ times vector '
+        'norms. It has no regions; deriving the interval from spacelike separation is a separate step. '
+        '<code>SchwartzEuclideanTwoPoint</code> has a rate-free Euclidean cluster field.</p>\n'
         + details("clustering-of-correlations",
                   'Two far-apart experiments become statistically independent: learning one outcome tells you '
                   'less and less about the other as they separate, and exponential clustering says the leftover '
                   'dependence shrinks by a fixed factor per unit distance. The picture leaves out operator '
                   'ordering and the choice of separation measure, which is exactly where the formal predicates '
                   'differ. Fidelity: 80/100.') + '\n'
-        '<p><strong>Example.</strong> The scalar test net in <code>Separation.lean</code> has every truncated '
-        'local correlation equal to zero, so it satisfies <code>hasMassGap</code> at every positive rate, yet it fails '
-        'commutation clustering on its larger global algebra (<code>scalar_hasMassGap</code>, '
-        '<code>scalar_not_clustering</code>).</p>\n'
         f'<p class="entry-references">Source review: {code(*src)}; {link(WIKI_CLUSTER, "Cluster decomposition")}.</p>'
         '<p>Related: <a href="#mass-gap">mass gap</a> · <a href="#haag-kastler">Haag–Kastler net</a> '
         '· <a href="#correlation">connected correlation</a> · <a href="#spectral-gap">spectral gap</a>.</p>\n'),
@@ -193,6 +195,10 @@ ENTRIES.append(dict(
               "the source; not replayed in this review)."),
         local(src[5], ["SchwartzEuclideanTwoPoint", "field:cluster"],
               "Euclidean relative cluster decomposition field without a rate."),
+        local(src[6], ["threeBoxClusterConfiguration", "threeBoxClusterState"],
+              "The GridThreeBoxCluster family's 'cluster' is a fixed four-site entangled vector "
+              "(0000 + 0011 + 1100 - 1111)/2 on the 3x3 grid (header: explicit vector and marginal calculation), "
+              "not a statement about decay of correlations; cited only for the disambiguation clause."),
         web(WIKI_CLUSTER, "lead and correlation-function sections",
             "Factorization of vacuum expectation values at large separation; exponential falloff with a mass "
             "gap and possible power-law falloff with massless particles."),
@@ -201,7 +207,12 @@ ENTRIES.append(dict(
               "refutation on the free net is stated. Commutation clustering, the abstract Fredenhagen theorem and "
               "the Euclidean cluster field are kept distinct. Bare 'cluster decomposition' and 'cluster theorem' "
               "are deliberately not match terms: the papers corpus uses '21-cluster decomposition' for a graph "
-              "partition and journals use 'cluster theorems' for groups of theorems and for cluster-state results."),
+              "partition and journals use 'cluster theorems' for groups of theorems and for cluster-state results. "
+              "Repair round: the clause separating this concept from the GridThreeBoxCluster states is now bound "
+              "to GridThreeBoxClusterControls.lean, and the scope paragraphs were shortened for the reader popup "
+              "(the scalar-net example folded into the independence sentence; the Fredenhagen prefactor stated as "
+              "a geometric mean) with the hasMassGap refutation, the independence result and the no-regions "
+              "limit of Fredenhagen's theorem all kept."),
 ))
 
 # 2 ------------------------------------------------------------------ C*-algebra
@@ -222,18 +233,15 @@ ENTRIES.append(dict(
         'and their norm-closed *-subalgebras, and, in the commutative case, the continuous functions vanishing at '
         'infinity on a locally compact Hausdorff space. The Gelfand–Naimark theorem says every C*-algebra is '
         'isomorphic to a norm-closed *-subalgebra of the bounded operators on some Hilbert space.</p>\n'
-        '<p class="entry-scope">PhysProof uses Mathlib’s <code>CStarAlgebra</code> (unital) and '
-        '<code>NonUnitalCStarAlgebra</code> classes, which encode the C*-identity through <code>CStarRing</code>. '
-        'A <a href="#haag-kastler">Haag–Kastler net</a> record assigns a C*-algebra to every region and a '
-        'global C*-algebra receiving star-algebra homomorphisms. The record does not require those maps to be '
-        'injective, so the class alone does not make the local algebras subalgebras of the global one. Its '
-        r'vacuum is a continuous linear functional with $\omega(1)=1$ and $\operatorname{Re}\,\omega(a^*a)\ge0$; '
-        r'a state also needs $\omega(a^*a)$ to be real, so this field is weaker than positivity.</p>' '\n'
+        '<p class="entry-scope">PhysProof uses Mathlib’s <code>CStarAlgebra</code> and '
+        '<code>NonUnitalCStarAlgebra</code> classes. A <a href="#haag-kastler">Haag–Kastler net</a> record gives '
+        'each region a C*-algebra with star-homomorphisms into a global one, which need not be injective. Its '
+        r'vacuum field asks only $\omega(1)=1$ and $\operatorname{Re}\,\omega(a^*a)\ge0$; a state also needs '
+        r'$\omega(a^*a)$ to be real, so the field is weaker than positivity.</p>' '\n'
         '<p class="entry-scope"><code>exists_four_exponentials</code> proves that every element $x$ of a unital '
         r'C*-algebra is a sum $\sum_{i=1}^{4} c_i\,e^{ih_i}$ of four unitary exponentials of self-adjoint '
-        r'elements $h_i$ of the same algebra, with $|c_i|\le\|x\|$. The construction needs no logarithm of an '
-        'arbitrary unitary; <code>negative_identity_control</code> shows the logarithm-chart premise it avoids '
-        'is not automatic.</p>\n'
+        r'elements $h_i$ of the same algebra, with $|c_i|\le\|x\|$, without taking the logarithm of an '
+        'arbitrary unitary.</p>\n'
         + details("c-star-algebra",
                   'Think of every bounded measurement one could make on a quantum system, closed under sums, '
                   'products, adjoints and norm limits. The C*-identity ties the size of an element to the size of '
@@ -272,7 +280,10 @@ ENTRIES.append(dict(
               "1/2 + i/2 at a*a for a = (1,0), so it is not a state; the docstring's Im = 0 clause is not in the "
               "field); the "
               "four-exponential theorem is quoted with its coefficient bound. Mathlib's expUnitary h is exp(i h), "
-              "checked in Mathlib/Analysis/CStarAlgebra/Exponential.lean of the local checkout."),
+              "checked in Mathlib/Analysis/CStarAlgebra/Exponential.lean of the local checkout. "
+              "Repair round (2026-11-15): the Haag-Kastler paragraph was shortened for the reader popup and the logarithm-chart "
+              "remark dropped from the page (negative_identity_control stays in the evidence); the non-injective "
+              "embeddings and the weak vacuum_positive field are still stated."),
 ))
 
 # 3 ------------------------------------------------------------------ Schwartz space
@@ -331,13 +342,15 @@ ENTRIES.append(dict(
     findings=("New entry. General definition agrees with Mathlib's structure and the fetched reference. The "
               "real-valuedness of SchwartzSpace4 and Test n is stated because it constrains complex test functions. "
               "'Frechet space' is paraphrased as 'complete metrizable locally convex space' so the reader popup "
-              "does not route it to the existing Frechet-derivative entry."),
+              "does not route it to the existing Frechet-derivative entry. Repair round (2026-11-15): wording unchanged; "
+              "only the visible reference line now uses short file names."),
 ))
 
 # 4 ------------------------------------------------------------------ forward tube
 FT = "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean"
 src = [FT, "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-       "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean"]
+       "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+       "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean"]
 ENTRIES.append(dict(
     id="forward-tube",
     title="Forward tube (future tube)",
@@ -346,38 +359,31 @@ ENTRIES.append(dict(
     match_terms=["forward tube", "forward tubes", "future tube", "future tubes"],
     code_terms=["futureTube", "WightmanForwardTubeProperty"],
     html=(
-        '<p class="entry-definition">The <strong>forward tube</strong>, also called the future tube, for one '
-        r'spacetime variable is the set of complex spacetime points $z=x+iy$ whose imaginary part lies in the open '
-        r'forward light cone, $y^0&gt;|\vec y|$. When the energy-momentum spectrum lies in the closed forward cone, '
-        'translations continue to bounded operators of such complex arguments, so vacuum correlation functions '
-        'extend analytically from real spacetime into the tube. For several field points the analogous domain '
-        'constrains the imaginary parts of successive difference variables; ordering and sign conventions vary '
-        'between sources.</p>\n'
-        '<p class="entry-scope">Tube-domain conventions also differ in where the cone condition sits: one '
-        'convention places it on the real part and describes the future tube with the past cone. PhysProof’s '
+        '<p class="entry-definition">The <strong>forward tube</strong> (future tube) of one spacetime variable '
+        r'is the set of complex points $z=x+iy$ whose imaginary part lies in the open forward '
+        r'light cone, $y^0&gt;|\vec y|$; for example $(i,0,0,0)$, while real points lie on its boundary. If the '
+        'energy-momentum spectrum lies in the closed forward cone, vacuum correlation functions extend '
+        'analytically from real spacetime into the tube. Several-point versions constrain successive difference '
+        'variables; conventions, including which part carries the cone, vary.</p>\n'
+        '<p class="entry-scope">PhysProof’s '
         r'<code>futureTube</code> is $\{z\in\mathbb C^4:\operatorname{Im}z_0-\|\operatorname{Im}\vec z\|&gt;0\}$. '
         'For the free massive scalar field, the vacuum-subtracted correlation of two Fock vectors is '
-        'complex-differentiable on this open set (<code>differentiableOn_correlation</code>), is bounded on the '
-        r'closed tube by $e^{-2\pi m\sqrt{-\langle\operatorname{Im}z,\operatorname{Im}z\rangle}}$ times the norms '
-        r'of the two vacuum-removed vectors (<code>norm_correlation_le</code>; $2\pi m$ reflects the repository’s Fourier '
-        'convention), and has the real translation correlations as boundary values '
-        '(<code>correlation_real</code>, <code>observableCorrelation_boundary_value</code>). This is the '
-        'one-variable tube for one model; no general n-point analyticity theorem is proved.</p>\n'
-        '<p class="entry-scope"><code>WightmanForwardTubeProperty</code> in <code>CPTTheorem.lean</code> is a '
-        r'degenerate statement: it asks only for a point of an open tube in $\mathbb C^4$ and some function '
-        'analytic on that tube taking '
-        r'the value $\|\Omega\|^2$ at the origin, which lies outside that open tube, so a constant function '
-        'satisfies it. The declared axiom <code>wightman_forward_tube_analyticity_axiom</code> therefore carries no '
-        'analytic-continuation content about the theory. The thin timelike tubes of the TubeDensity and '
-        'FreeScalarFiniteTubeGeometry modules are regions of real spacetime, not the forward tube.</p>\n'
+        'holomorphic there (<code>differentiableOn_correlation</code>), bounded on the closed tube by '
+        r'$e^{-2\pi m\sqrt{-\langle\operatorname{Im}z,\operatorname{Im}z\rangle}}$ times the vacuum-removed norms '
+        '(<code>norm_correlation_le</code>), and has the real translation correlations as boundary values '
+        '(<code>observableCorrelation_boundary_value</code>). This covers one variable in one model; no general '
+        'n-point analyticity is proved.</p>\n'
+        '<p class="entry-scope"><code>WightmanForwardTubeProperty</code> is degenerate: it asks only for some '
+        r'function analytic on an open tube with value $\|\Omega\|^2$ at the origin, which lies outside that tube, '
+        'so a constant satisfies it and <code>wightman_forward_tube_analyticity_axiom</code> carries no analytic '
+        'content. The thin timelike tubes of FreeScalarFiniteTubeGeometry and TubeDensity are real '
+        'spacetime regions, not this tube.</p>\n'
         + details("forward-tube",
                   'Shifting time into the imaginary direction turns oscillating phases into decaying weights when '
                   'energies are nonnegative. The forward tube lets all four coordinates take such imaginary shifts, '
                   'provided the shift points inside the future light cone, where every allowed energy-momentum '
                   'still produces decay rather than growth. The picture covers this damping only; boundary values '
                   'of general Wightman distributions need more than pointwise limits. Fidelity: 75/100.') + '\n'
-        r'<p><strong>Example.</strong> The point $z=(i,0,0,0)$ lies in the forward tube. The real point $z=0$ lies '
-        'on its boundary, not inside.</p>\n'
         f'<p class="entry-references">Source review: {code(*src)}; {link(WIKI_TUBE, "Tube domain")}; '
         f'{link(WIKI_WIGHTMAN, "Wightman axioms")}.</p>'
         '<p>Related: <a href="#wightman-functions">Wightman functions</a> · '
@@ -396,8 +402,13 @@ ENTRIES.append(dict(
               "Degenerate n=2 shape (s919 scope note): nonempty tube plus some analytic F with F 0 = ||Omega||^2; "
               "origin outside the open tube; read directly, a constant F with zeta0 = (i,0,0,0) satisfies it.",
               header=False),
-        local(src[2], ["tube"],
-              "TubeDensity's tube is a thin real timelike region {|t| < T, quarter-width spatial cube at T+16}."),
+        local(src[2], ["tube", "tubeSequence"],
+              "The tube is a thin real timelike region {|t| < T, quarter-width spatial cube at T+16}; "
+              "tubeSequence n is tube (n + 8)."),
+        local(src[3], ["shellVectors", "OneParticleTubeDensity", "WitnessTubeDensity"],
+              "The TubeDensity family's tubes are tubeSequence n from FreeScalarFiniteTubeGeometry, real Minkowski "
+              "regions whose one-particle vectors are approximated (header: reduction of the free-scalar tube "
+              "refutation); nothing here is a complex analyticity domain."),
         web(WIKI_TUBE, "definition; future tube; Laplace transform and Paley-Wiener remarks",
             "Tube-domain notion and the alternative convention placing the cone on the real part (future tube "
             "over the past null cone)."),
@@ -408,7 +419,10 @@ ENTRIES.append(dict(
     findings=("New entry. The one-variable tube is defined from the actual futureTube declaration; the "
               "conventions caveat is backed by the fetched tube-domain page. The degenerate Wightman-level property "
               "was checked by reading its body. The entry explicitly separates the analytic tube from the real "
-              "timelike cylinders used to refute hasMassGap."),
+              "timelike cylinders used to refute hasMassGap. Repair round (2026-11-15): that separation now also binds "
+              "TubeDensity/Reduction.lean (OneParticleTubeDensity over tubeSequence) and the tubeSequence "
+              "declaration; the example point moved into the definition and the scope paragraphs were shortened, "
+              "keeping the degenerate-axiom admission and the one-variable, one-model limit."),
 ))
 
 # 5 ------------------------------------------------------------------ E8 root system
@@ -430,13 +444,12 @@ ENTRIES.append(dict(
         r'$2\langle\alpha,\beta\rangle/\langle\beta,\beta\rangle$ is always an integer. It is irreducible and is '
         'the root system of the 248-dimensional exceptional simple <a href="#lie-group-algebra">Lie algebra</a> '
         r'$\mathfrak e_8$.</p>' '\n'
-        '<p class="entry-scope"><code>E8FiniteRoots</code> enumerates the 240 vectors exactly in doubled integer '
-        'coordinates, checked by kernel evaluation, and proves their count, squared length, closure under the '
-        'eight simple reflections and spanning. <code>E8RootSystem.pairing</code> packages them as a Mathlib '
-        '<code>RootPairing</code> with the Euclidean dot product and proves it is a root system that is '
-        'crystallographic, reduced and irreducible. <code>E8SimpleBase</code> builds a base of eight simple roots '
-        'whose Cartan matrix equals Mathlib’s <code>CartanMatrix.E₈</code>, and '
-        '<code>E8CartanGeometry</code> proves that matrix has determinant one and is positive definite.</p>\n'
+        '<p class="entry-scope"><code>E8FiniteRoots</code> enumerates the 240 vectors exactly, checks their '
+        r'count, length and simple-reflection closure by kernel evaluation, and proves they span $\mathbb R^8$. '
+        '<code>E8RootSystem.pairing</code> makes them a Mathlib <code>RootPairing</code> that is a crystallographic, '
+        'reduced, irreducible root system. <code>E8SimpleBase</code> gives eight simple roots whose Cartan matrix is '
+        'Mathlib’s <code>CartanMatrix.E₈</code>; <code>E8CartanGeometry</code> shows it has determinant one and is '
+        'positive definite.</p>\n'
         '<p class="entry-scope">These are finite linear-algebra facts about the root system. Separate '
         'Geck-construction modules use it to build a split real Lie algebra of dimension 248 '
         '(<code>algebra_dimension</code>) and a compact group; those are further theorems, not part of what '
@@ -481,7 +494,9 @@ ENTRIES.append(dict(
               "signs positive) is the even-minus-sign rule, which agrees with the fetched even-sum description. "
               "Root-system results and downstream Lie algebra/group results are kept in separate paragraphs; "
               "SOConnectivity.lean (which defines E8 as the Geck carrier at this revision) is not cited, to keep "
-              "the review bound to stable leaf modules."),
+              "the review bound to stable leaf modules. Repair round (2026-11-15): the scope paragraph was shortened and now "
+              "says the count, length and simple-reflection closure are kernel evaluations while spanning is a "
+              "separate proof (real_roots_span goes through the simple roots)."),
 ))
 
 # 6 ------------------------------------------------------------------ quantum error-correcting code
@@ -489,7 +504,7 @@ PG = "PhysProof/Foundations/Pregeometry/"
 TG = "PhysProof/Targets/"
 src = [PG + "ThreeQutritErasureCode.lean", PG + "ThreeQutritOperatorReconstruction.lean",
        TG + "GridThreeBoxClusterDecoder.lean", TG + "GridThreeBoxClusterLogicalPauli.lean",
-       TG + "GridThreeBoxClusterCodePrivacy.lean"]
+       TG + "GridThreeBoxClusterCodePrivacy.lean", PG + "TensorNetwork.lean"]
 ENTRIES.append(dict(
     id="quantum-error-correcting-code",
     title="Quantum error-correcting code",
@@ -504,29 +519,23 @@ ENTRIES.append(dict(
         'isometry, so that a specified class of errors can be undone: after an allowed error a recovery '
         '<a href="#cptp-map">quantum channel</a> returns the original logical state, including its entanglement '
         r'with any outside reference. An $[[n,k,d]]$ code encodes $k$ logical qubits into $n$ physical qubits with '
-        r'code distance $d$. Losing (erasing) known physical subsystems is one such error model.</p>' '\n'
-        '<p class="entry-scope"><code>ThreeQutritErasureCode</code> constructs the three-qutrit code '
-        r'$|a\rangle\mapsto 3^{-1/2}\sum_b|b,a+b,a+2b\rangle$ over $\mathbb Z/3$. Its encoder is an isometry '
-        '(<code>encoder_isometry</code>). After any one share is lost, a fixed decoder on the other two recovers '
-        'every logical density matrix (<code>recover_erasure</code>) and its entanglement with an arbitrary finite '
-        'reference (<code>recoverReference_erasure</code>). Each single share is maximally mixed for every input '
-        '(<code>single_share_uniform</code>), so no decoder from one share exists '
-        '(<code>no_single_share_decoder</code>). <code>ThreeQutritOperatorReconstruction</code> represents the same '
-        'logical operators on each pair of shares.</p>\n'
-        '<p class="entry-scope">On the grid, <code>GridThreeBoxClusterDecoder</code> gives an actual CPTP decoder '
-        'from three sites for a fixed two-dimensional code spanned by a cluster state and its partner, recovering '
-        'every normalized logical pure state. <code>GridThreeBoxClusterLogicalPauli</code> shows its logical X needs '
-        'support of at least three sites, while a single-site Z already acts logically, so that bound is not a '
-        'code distance of three. These are fixed finite codes. The reviewed modules prove no general correctability '
-        'criterion (such as the Knill–Laflamme conditions), threshold or fault tolerance, and the '
-        '<a href="#tensor-network">HaPPY code</a> record still carries an opaque perfection premise.</p>\n'
+        r'code distance $d$. Erasure, the loss of known subsystems, is one such error model.</p>' '\n'
+        '<p class="entry-scope"><code>ThreeQutritErasureCode</code> builds the three-qutrit code '
+        r'$|a\rangle\mapsto 3^{-1/2}\sum_b|b,a+b,a+2b\rangle$ over $\mathbb Z/3$ with an isometric encoder. A fixed '
+        'decoder on any two shares recovers every logical density matrix and its entanglement with a finite '
+        'reference (<code>recoverReference_erasure</code>); each single share is maximally mixed, so no one-share '
+        'decoder exists (<code>no_single_share_decoder</code>).</p>\n'
+        '<p class="entry-scope"><code>GridThreeBoxClusterDecoder</code> gives a CPTP decoder from three grid sites '
+        'for a fixed two-dimensional cluster-state code, recovering every logical pure state; a '
+        'single-site logical Z rules out reading it as distance three (<code>GridThreeBoxClusterLogicalPauli</code>). '
+        'These are fixed finite codes: no general Knill–Laflamme-type correctability criterion, threshold or '
+        'fault tolerance is proved, and the <a href="#tensor-network">HaPPY code</a> record’s perfection premise '
+        'is an opaque Prop supplied by the axiom <code>IsPerfectHaPPY.placeholder</code>.</p>\n'
         + details("quantum-error-correcting-code",
                   'Like splitting a secret among three keepers so that any two can rebuild it while any one alone '
                   'learns nothing, a quantum code spreads information into correlations between subsystems. Unlike '
                   'a classical backup it cannot copy the state; recovery works because the information was never '
                   'stored in any single piece. Fidelity: 85/100.') + '\n'
-        '<p><strong>Example.</strong> In the three-qutrit code, losing one share leaves enough to return the '
-        r'logical state exactly; the lost share alone is the maximally mixed state $I/3$ whatever was encoded.</p>' '\n'
         f'<p class="entry-references">Source review: {code(*src)}; {link(WIKI_QEC, "Quantum error correction")}.</p>'
         '<p>Related: <a href="#density-operator">partial trace</a> · <a href="#entanglement">entanglement</a> '
         '· <a href="#no-cloning">no-cloning theorem</a> · <a href="#tensor-network">tensor network</a>.</p>\n'),
@@ -547,10 +556,17 @@ ENTRIES.append(dict(
               "Logical Pauli action; X support at least three; header: singleton Z prevents a distance-three reading."),
         local(src[4], ["threeBoxClusterCoherent_code_private_iff"],
               "Exact regional privacy criterion for the fixed two-dimensional span (finite, not a recovery theorem)."),
+        local(src[5], ["IsPerfectHaPPY", "IsPerfectHaPPY.placeholder", "HaPPYCode", "field:isPerfect"],
+              "HaPPYCode's isPerfect field has type IsPerfectHaPPY numBulk numBoundary bondDim, an opaque Prop "
+              "whose default value is the declared axiom IsPerfectHaPPY.placeholder; no perfect tensor is "
+              "constructed in this file.", header=False),
         web(WIKI_QEC, "lead; encoding into a subspace of a larger Hilbert space; [[n,k,d]] notation",
             "Encoding into a code subspace and the [[n,k,d]] parameters."),
     ],
-    findings=("New entry. Every PhysProof sentence names the exact declaration; the grid code's X-support bound is "
+    findings=("New entry. Every PhysProof claim is bound to a reviewed source listed here, and the statements about "
+              "the three-qutrit code, the grid decoder and the HaPPY record name their declarations (the HaPPY "
+              "clause was added to the bound sources in the repair round; before that it rested only on the "
+              "linked tensor-network entry's review). The grid code's X-support bound is "
               "kept from being read as a distance claim, as its own header requires. A grep of PhysProof/ at the "
               "base revision finds no Knill-Laflamme formalization (only a linear-optics citation in "
               "RegionCapacity.lean). Perfect tensors and quantum secret sharing remain missing as separate "

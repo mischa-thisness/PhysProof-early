@@ -135,6 +135,12 @@ def main() -> int:
         text = definition_text(e["html"])
         popups[e["id"]] = {"chars": len(text), "has_intuition": "Fidelity:" in text}
     check("popup-definition", all(p["chars"] > 200 and not p["has_intuition"] for p in popups.values()), popups)
+    base_lengths = sorted(len(definition_text(e["html"])) for e in existing)
+    base_max = base_lengths[-1]
+    check("popup-length-within-base-range", all(p["chars"] <= base_max for p in popups.values()),
+          {"base_max": base_max, "base_median": base_lengths[len(base_lengths) // 2],
+           "base_p99": base_lengths[int(0.99 * len(base_lengths))],
+           "new": {i: p["chars"] for i, p in popups.items()}})
 
     # 7. Semantic link lint: visible link text naming a catalogued concept must target that concept.
     catalog = sem.catalog_terms(existing + mine)
@@ -166,6 +172,35 @@ def main() -> int:
     unresolved = unresolved_names(mine)
     names_checked = sum(len(re.findall(r"<code>([^<]+)</code>", e["html"])) for e in mine)
     check("code-names-resolve", not unresolved, {"unresolved": unresolved, "code_spans_checked": names_checked})
+
+    # 8b. A sentence about a repository module family must be bound to a hashed source of that family, so a
+    #     later edit there marks the review stale. Module names are read from the BASE tree (leaf stems and
+    #     directories of at least eight characters); a mention is a CamelCase word (two or more capitals, so
+    #     plain words such as 'Euclidean' or 'Wightman' are not modules) that begins some module name.
+    #     'HaPPY' names the HaPPYCode record of TensorNetwork.lean.
+    tree = subprocess.run(["git", "-C", str(WORKTREE), "ls-tree", "-r", "--name-only", BASE, "PhysProof"],
+                          check=True, capture_output=True, text=True).stdout.split()
+    stems = {part.removesuffix(".lean") for path in tree for part in path.split("/")[1:]}
+    stems = {t for t in stems if len(t) >= 8 and t[0].isupper()} - {"PhysProof"}
+    aliases = {"HaPPY": "Foundations/Pregeometry/TensorNetwork.lean"}
+
+    def unbound_mentions(entries: list[dict]) -> list[dict]:
+        found = []
+        for e in entries:
+            prose = re.sub(r'<p class="entry-references">.*?</p>', "", e["html"], flags=re.S)
+            prose = re.sub(r"<[^>]+>", " ", prose)
+            bound = [snap["path"] for snap in e["review"]["source_snapshots"]]
+            words = set(re.findall(r"[A-Za-z][A-Za-z0-9]+", prose))
+            for word in sorted(words):
+                camel = len(word) >= 8 and sum(ch.isupper() for ch in word) >= 2
+                family = [t for t in stems if t.startswith(word)] if camel else []
+                needle = aliases.get(word) or (word if family else None)
+                if needle and not any(needle in path for path in bound):
+                    found.append({"entry": e["id"], "mention": word, "needs_bound_source_matching": needle})
+        return found
+
+    unbound = unbound_mentions(mine)
+    check("prose-module-mentions-bound", not unbound, unbound)
 
     # 9. Mutation controls: each mutant must be rejected by the same instruments.
     controls = []
@@ -204,6 +239,23 @@ def main() -> int:
         (root / receipt_path).write_bytes((WORKTREE / receipt_path).read_bytes())
         r = cov.review_freshness(e, root)
         control("source-drift-mutant: append a line to ThreeQutritErasureCode.lean", bool(r["stale"]), r["stale"])
+        src.write_bytes((WORKTREE / e["review"]["source_snapshots"][0]["path"]).read_bytes())
+        happy = next(snap["path"] for snap in e["review"]["source_snapshots"] if snap["path"].endswith("TensorNetwork.lean"))
+        (root / happy).write_text((root / happy).read_text().replace(
+            "opaque IsPerfectHaPPY", "def IsPerfectHaPPY (numBulk numBoundary bondDim : ℕ) : Prop := True\n-- was: opaque IsPerfectHaPPY", 1))
+        r = cov.review_freshness(e, root)
+        control("happy-discharge-mutant: replace the opaque IsPerfectHaPPY in TensorNetwork.lean; QEC review must go stale",
+                bool(r["stale"]), r["stale"])
+
+    m = copy.deepcopy(mine[5])
+    m["review"]["source_snapshots"] = [snap for snap in m["review"]["source_snapshots"]
+                                       if not snap["path"].endswith("TensorNetwork.lean")]
+    r = unbound_mentions([m])
+    control("unbound-mention-mutant: drop TensorNetwork.lean from the QEC snapshots", bool(r), r)
+    m = copy.deepcopy(mine[3])
+    m["review"]["source_snapshots"] = [snap for snap in m["review"]["source_snapshots"] if "/TubeDensity/" not in snap["path"]]
+    r = unbound_mentions([m])
+    control("unbound-mention-mutant: drop TubeDensity/Reduction.lean from the forward-tube snapshots", bool(r), r)
 
     bad = sem.catalog_terms(existing + mine)
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as handle:
@@ -214,6 +266,13 @@ def main() -> int:
     finally:
         Path(scratch).unlink()
     control("semantic-mutant: 'mass gap' linked to #spectral-gap", bool(f), f)
+
+    m = copy.deepcopy(mine[0])
+    scope = re.search(r'<p class="entry-scope">.*?</p>', m["html"], flags=re.S).group(0)
+    m["html"] = m["html"].replace(scope, scope + "\n" + scope, 1)
+    grown = len(definition_text(m["html"]))
+    control("length-mutant: repeat one clustering scope paragraph (popup must exceed the base maximum)",
+            grown > base_max, {"chars": grown, "base_max": base_max})
 
     m = copy.deepcopy(mine[0]); m["html"] = m["html"].replace('class="entry-definition"', 'class="entry-scope"', 1)
     r = cov.audit_entries([m], WORKTREE)
