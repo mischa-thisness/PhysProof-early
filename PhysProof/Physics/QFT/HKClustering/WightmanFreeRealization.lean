@@ -7,11 +7,14 @@ import PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction
 /-!
 # The actual free net realizes the actual free Wightman theory
 
-The repo has a `WightmanTheory` for the free massive scalar: `freeScalarField`, whose only project axiom
-is the private `freeScalarField_locality_axiom`. `FreeScalarLocality.lean` already proves that exact
-statement, in a leaf module because of an import cycle. So `freeWightman` below has the same fields with
-the theorem in place of the axiom. It is equal to `freeScalarField` by `rfl`, and it has pure-kernel
-closure. The private fields are reached with `open private`; nothing is re-proved or altered.
+The repo has a `WightmanTheory` for the free massive scalar: `freeScalarField`. When this module was
+written (2026-11-11) its only project axiom was the private `freeScalarField_locality_axiom`. That axiom
+was retired on 2026-11-12: `ScalarField.lean` now proves locality as the private theorem
+`freeScalarField_locality` and checks `assert_pure_kernel freeScalarField`. `freeWightman` below is kept
+under its own name: it has the same fields as `freeScalarField`, with `locality` supplied by the public
+theorem `freeScalarField_locality_constructed` from `FreeScalarLocality.lean`. It is equal to
+`freeScalarField` by `rfl`, and it has pure-kernel closure. The private fields are reached with
+`open private`; nothing is re-proved or altered.
 
 `WightmanTheory` has no field for tempered continuity of `f ↦ φ(f)`, so this instance discharges only
 the stored fields, and says nothing about W4's continuity.
@@ -71,8 +74,8 @@ def freeWightman : WightmanTheory Unit (ScalarFockSpace m hm) where
   locality := fun α β f g hsep x =>
     Subtype.ext (freeScalarField_locality_constructed m hm α β f g hsep x.val x.2)
 
-/-- **It is the repo's instance.** This theorem's closure names the axiom, because its statement
-names `freeScalarField`; `freeWightman` itself does not. -/
+/-- **It is the repo's instance.** Its statement names `freeScalarField`; since the 2026-11-12
+retirement of `freeScalarField_locality_axiom`, its closure names no project axiom either. -/
 theorem freeWightman_eq : freeWightman m hm = freeScalarField m hm := rfl
 
 /-- The private one-particle representation is the public one. -/
@@ -352,7 +355,7 @@ theorem free_net_realizes_zero_field :
 #print axioms zeroFieldTheory
 #print axioms zeroFieldTheory_not_isNontrivial
 #print axioms free_net_realizes_zero_field
--- This one is expected to name the axiom: its statement names `freeScalarField`.
+-- Its statement names `freeScalarField`, which is pure-kernel since the locality axiom's retirement.
 #print axioms freeWightman_eq
 
 end WightmanTie

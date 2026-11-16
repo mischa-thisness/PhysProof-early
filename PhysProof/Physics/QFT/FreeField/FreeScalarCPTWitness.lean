@@ -11,7 +11,14 @@ continuity belongs to that same explicit representation. Standard-only guards
 check the complete witness and consequences despite importing the CPT vocabulary.
 
 This is a concrete free-field witness, not generic Wightman reconstruction or
-Jost reflection, and it does not identify ScalarField's private representation.
+Jost reflection. This module does not itself identify ScalarField's private
+Poincaré representation; that is proved downstream. `WightmanTie.freeWightman_rep_eq`
+(`HKClustering/WightmanFreeRealization.lean`) shows
+`(freeWightman m hm).poincareRep g = FockAntiunitary.poincare m hm g` for every `g`,
+where `freeWightman m hm = freeScalarField m hm` by `rfl` (`WightmanTie.freeWightman_eq`).
+`FreeScalarCPTWightman.poincareRep_eq` (`FreeField/FreeScalarCPTWightman.lean`) restates
+it for `freeScalarField` and uses it to discharge `cpt_theorem`'s three hypotheses for
+that one theory with this operator.
 -/
 
 noncomputable section

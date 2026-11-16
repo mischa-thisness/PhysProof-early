@@ -14,7 +14,16 @@ then transfers the gap to the actual Hamiltonian of `freeScalarField`.
 
 Both the raw PVM result and the full Wightman model `freeScalarField` in the
 public conclusion now use only Lean's standard logical axioms (`0` custom
-axioms). The statement proves a positive gap, not threshold sharpness or the
+axioms). The statements here prove a positive gap (at `2πm` for the raw PVM,
+at the weaker `m` for `freeScalarField`), not threshold sharpness or the
+complete spectrum. Sharpness is proved downstream, in
+`PhysProof.Physics.QFT.HKClustering.WightmanFreeRealization`:
+`WightmanTie.freeWightman_hasMassGap_iff` states
+`(freeWightman m hm).hasMassGap Δ ↔ 0 < Δ ∧ Δ ≤ 2 * Real.pi * m`, where
+`hasMassGap` is `WightmanTheory.hasMassGap` (the Borel-grade `HasMassGapB` on
+the spectral measure of `energyMomentumOp 0`), and `WightmanTie.freeWightman_eq`
+gives `freeWightman m hm = freeScalarField m hm` by `rfl`. So in this Fourier
+normalisation the largest gap is `2πm`, not `m`. Neither result determines the
 complete spectrum. The older conditional theorem in ScalarField is preserved.
 -/
 

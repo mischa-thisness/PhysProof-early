@@ -20,8 +20,8 @@ links:
 Kernel-checked trace computations on the structure-constant Lie algebra: the Cartan plane
 spanned by T₃ and e₇ is Killing-orthogonal with diagonal entries −3 and −9 —
 negative-definite as expected for a compact real form, but not uniformly normalised
-(the √3 rescaling of the eighth generator). Sorry-free, no axioms; an opt-in module
-(not imported from PhysProof.lean) covering only the Cartan-plane entries.
+(the √3 rescaling of the eighth generator). Sorry-free, no axioms; imported from
+PhysProof.lean, and covering only the Cartan-plane entries.
 -/
 /- PLAIN
 Inside the eight-dimensional space of strong-force charge rotations, this file uses the algebra's own built-in ruler to measure the two distinguished axes: they come out exactly **perpendicular**, but one measures sqrt 3 times longer than the other — a bookkeeping artifact of a rescaling chosen earlier to keep all the arithmetic in whole fractions.
@@ -92,7 +92,7 @@ normalised pair is `(T₃, e₇/√3) = (T₃, λ₈)`.
   and use Mathlib's `LinearMap.BilinForm` API. Kept linear-on-functions
   here for the minimal demo.
 
-This file is opt-in (not imported from `PhysProof.lean`).
+This file is imported from `PhysProof.lean`, so it is part of the root build.
 
 REFERENCE:
 - Humphreys, *Introduction to Lie Algebras and Representation Theory*,

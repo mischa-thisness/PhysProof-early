@@ -40,13 +40,19 @@ Perron-Frobenius then guarantees:
 ## Main definitions
 
 * `IsPositivityImproving` — T maps non-negative nonzero functions to strictly
-  positive (defined here, but not yet connected to any operator in the repo)
+  positive (defined here; this file applies it to no operator. Since session
+  1061, `WilsonTransferL2Real.realTransfer_isPositivityImproving` proves it for
+  the Wilson link-reflection Gram operator, which is not the lattice transfer
+  matrix; see the docstring of `transferKernel_pos`)
 * `perronFrobenius_simpleLargestEigenvalue` — ‖T‖ is an eigenvalue (existence; proved)
 * `perronFrobenius_gap` — λ₁ < λ₀ given SIMPLICITY of λ₀ as a hypothesis
-  (the derivation of simplicity from positivity-improvement is not yet formalized)
+  (`hsimple`, assumed by this theorem. On real L²(X, μ), `JentzschSimplicity`
+  derives it from positivity-improvement in
+  `IsPositivityImproving.topEigenspace_simple`, and
+  `perronFrobenius_gap_of_positivityImproving` composes the two)
 * `transferKernel_pos` — the transfer kernel exp(-βS) is pointwise positive
-  (kernel-level only; the positivity-improving property of the integral
-  operator is not yet formalized)
+  (kernel-level only; the positivity-improving property of the transfer-matrix
+  integral operator is not yet formalized)
 
 Strict positivity of the Perron eigenvector (`perronFrobenius_positiveEigenvector`
 in Reed & Simon's development) is NOT formalized here.
@@ -142,10 +148,20 @@ any β and any action S, so the proof is one application of `Real.exp_pos`
 window-dressing and have been dropped). It does NOT prove that the integral
 operator with this kernel `IsPositivityImproving`: that operator-theoretic
 claim — pointwise-positive kernel plus a positive-measure support argument
-implies (Tψ)(U) = ∫ exp(-βS(U,V)) ψ(V) dμ(V) > 0 — requires the integral-
-operator construction on L²(G^N), which is not yet formalized; no
-declaration in this repository currently connects `IsPositivityImproving`
-to any operator.
+implies (Tψ)(U) = ∫ exp(-βS(U,V)) ψ(V) dμ(V) > 0 — requires an integral-
+operator construction on L², which this file does not contain.
+
+Update (session 1061): `WilsonTransferL2Real.realTransfer_isPositivityImproving`
+proves `IsPositivityImproving` for one integral operator with a kernel of this
+form: the operator of the glued Wilson weight exp(-β S) on real L² of the
+half-link configurations of the four-dimensional side-four torus, at `0 ≤ β`,
+in one finite volume. Its proof uses a uniform positive lower bound on that
+kernel (`WilsonTransferL2Real.kernel_ge_of_compact`), not this theorem. That
+operator is the link-reflection (reflection-positivity) Gram operator, NOT the
+lattice transfer matrix `Constructive.transferMatrix`; no declaration connects
+`IsPositivityImproving` to the transfer matrix. `JentzschSimplicity` also
+proves the predicate for small control operators (for example
+`JentzschControls.avgOp_isPositivityImproving`).
 
 Reference: Glimm & Jaffe, Quantum Physics, Prop. 3.4.1 (for the intended
 operator statement). -/
@@ -484,9 +500,11 @@ a different eigenspace or a different component of the same eigenspace), then
 λ₁ < ‖T‖.
 
 The simplicity hypothesis `hsimple` says: if w is any eigenvector for ‖T‖,
-then w is a scalar multiple of v₀. Mathematically this follows from
-`IsPositivityImproving` via Perron-Frobenius theory, but that derivation is
-NOT formalized here — simplicity is assumed, not proved.
+then w is a scalar multiple of v₀. This theorem assumes it and does not
+derive it. On real L²(X, μ) the derivation from `IsPositivityImproving` is
+formalized in `JentzschSimplicity`: `IsPositivityImproving.topEigenspace_simple`
+proves `hsimple` from one nonzero eigenvector for ‖T‖, and
+`perronFrobenius_gap_of_positivityImproving` supplies it to this theorem.
 
 This is the mathematical foundation of the mass gap on a finite lattice:
 the transfer matrix eigenvalues satisfy λ₀ > λ₁, hence the lattice mass gap

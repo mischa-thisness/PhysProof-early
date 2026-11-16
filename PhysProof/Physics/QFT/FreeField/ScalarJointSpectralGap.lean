@@ -9,8 +9,22 @@ import PhysProof.Physics.QFT.FreeField.ScalarJointSpectralConstruction
 The positive-particle sectors are entirely above the threshold `2πm`. An actual
 nonzero one-particle vector therefore witnesses nonzero spectral mass there,
 while the previously constructed projection vanishes on the open gap interval.
-This proves `BorelPVM.HasGap`, not sharpness or an exact spectrum description.
-No locality, Wightman structure, or spectral-gap hypothesis is used.
+This module proves `BorelPVM.HasGap (2πm)` only; it does not prove sharpness or
+give an exact spectrum description. No locality, Wightman structure, or
+spectral-gap hypothesis is used here.
+
+Sharpness, for this same marginal and this same `BorelPVM.HasGap`, is proved
+downstream, not here: `WightmanTie.freeWightman_hasMassGap_iff`
+(`PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean`) gives, for
+`0 < m`, `hasMassGap Δ ↔ 0 < Δ ∧ Δ ≤ 2πm` for `WightmanTie.freeWightman m hm`.
+There `hasMassGap Δ` is `HasGap Δ` of the theory's energy PVM, which
+`WightmanTie.freeWightman_pvm_eq` identifies with `FredenhagenFreeNet.energyPVM`,
+defined as `(pvm m).marginalPVMB 0` through
+`FreeScalarTranslationSpectrum.momentumPVM`. That proof uses more than this
+module: `HasGap Δ` for `Δ > 2πm` is excluded through Fredenhagen's theorem on the
+free net's local algebras and the collar-clustering rate cap
+(`FredenhagenSharp.free_gappedVacuum_iff`), not through a spectral computation.
+It does not describe the rest of the spectrum either.
 -/
 
 noncomputable section
