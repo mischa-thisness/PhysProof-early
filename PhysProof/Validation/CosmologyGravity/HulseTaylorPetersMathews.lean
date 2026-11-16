@@ -31,7 +31,9 @@ from the orbital measurables alone; here the kernel checks the algebra).
 
 * `pkMasses_solve_postKeplerian`, `pkMasses_unique`: for any `T_⊙, P_b > 0`,
   `0 < e < 1`, `⟨ω̇⟩ > 0`, `γ ≥ 0`, the closed-form masses solve Eqs. 16–17
-  exactly, and they are the only positive solution.
+  exactly, and they are the only solution with a positive companion mass (no
+  sign is assumed for `m₁`). The companion-mass hypothesis is necessary:
+  `pkMasses_mirror_solve` gives a second solution with `m₂ < 0`.
 * `petersMathewsPbdot_pk`, `hulseTaylorPbdotGR_Tsun_independent`: the
   reduction above, and the `T_⊙`-independence of the predicted rate.
 * `hulseTaylorPbdotGR_mem`: on the WH2016 elements,
@@ -351,17 +353,44 @@ theorem pkMasses_solve_postKeplerian {Tsun Pb e omdot gam : ℝ} (hT : 0 < Tsun)
     unfold pkMassFunctionK
     field_simp
 
-/-- **Uniqueness of the post-Keplerian masses.** Any *positive* masses
-    `m₁, m₂` that satisfy Eqs. 16 and 17 for the given `⟨ω̇⟩, γ` are the closed
-    forms. So the predicted `Ṗ_b` is a function of the measurements, not of a
-    choice of root. Both positivity hypotheses do work: Eq. 17 is a quadratic
-    in `X = m₂/M` whose other root is negative. -/
+/-- A positive periastron advance forces a positive total mass. For
+    `m₁ + m₂ < 0` the real power `(m₁+m₂)^(2/3)` is negative (Mathlib's `rpow`
+    of a negative base carries the factor `cos(2π/3) = −1/2`), and for
+    `m₁ + m₂ = 0` it vanishes; either way Eq. 16 cannot equal `⟨ω̇⟩ > 0`. -/
+theorem periastronAdvanceGR_totalMass_pos {Tsun Pb e omdot m1 m2 : ℝ} (hT : 0 < Tsun)
+    (hPb : 0 < Pb) (he : e ^ 2 < 1) (hom : 0 < omdot)
+    (h16 : periastronAdvanceGR Tsun Pb e m1 m2 = omdot) : 0 < m1 + m2 := by
+  have hc : 0 < 1 - e ^ 2 := by linarith
+  have hpos : 0 < 3 * Tsun ^ (2 / 3 : ℝ) * (Pb / (2 * π)) ^ (-(5 / 3) : ℝ) * (1 - e ^ 2)⁻¹ := by
+    positivity
+  unfold periastronAdvanceGR at h16
+  rcases lt_trichotomy (m1 + m2) 0 with hlt | heq | hgt
+  · have hcos : Real.cos (2 / 3 * π) = -(1 / 2) := by
+      rw [show 2 / 3 * π = π - π / 3 by ring, Real.cos_pi_sub, Real.cos_pi_div_three]
+    have hneg : (m1 + m2) ^ (2 / 3 : ℝ) < 0 := by
+      rw [Real.rpow_def_of_neg hlt, hcos]
+      have := Real.exp_pos (Real.log (m1 + m2) * (2 / 3))
+      linarith
+    have := mul_neg_of_pos_of_neg hpos hneg
+    linarith
+  · rw [heq, Real.zero_rpow (by norm_num), mul_zero] at h16
+    linarith
+  · exact hgt
+
+/-- **Uniqueness of the post-Keplerian masses.** Any masses with `m₂ > 0` that
+    satisfy Eqs. 16 and 17 for the given `⟨ω̇⟩, γ` are the closed forms. No
+    sign is assumed for `m₁`: Eq. 16 forces `m₁ + m₂ > 0`
+    (`periastronAdvanceGR_totalMass_pos`). The hypothesis `m₂ > 0` does work:
+    Eq. 17 is a quadratic in `X = m₂/M` whose other root `−1 − X` gives a second
+    solution with negative companion mass (`pkMasses_mirror_solve`). So the
+    predicted `Ṗ_b` is a function of the measurements once the companion mass is
+    required to be positive. -/
 theorem pkMasses_unique {Tsun Pb e omdot gam m1 m2 : ℝ} (hT : 0 < Tsun) (hPb : 0 < Pb)
-    (he0 : 0 < e) (he : e ^ 2 < 1) (hom : 0 < omdot) (hm1 : 0 < m1) (hm2 : 0 < m2)
+    (he0 : 0 < e) (he : e ^ 2 < 1) (hom : 0 < omdot) (hm2 : 0 < m2)
     (h16 : periastronAdvanceGR Tsun Pb e m1 m2 = omdot)
     (h17 : einsteinDelayGR Tsun Pb e m1 m2 = gam) :
     m1 = pkPulsarMass Tsun Pb e omdot gam ∧ m2 = pkCompanionMass Tsun Pb e omdot gam := by
-  have hM : 0 < m1 + m2 := by linarith
+  have hM : 0 < m1 + m2 := periastronAdvanceGR_totalMass_pos hT hPb he hom h16
   have hS := pkVelocitySq_pos hPb he hom
   have hc : 0 < 1 - e ^ 2 := by linarith
   have hpi : 0 < π := Real.pi_pos
@@ -405,6 +434,34 @@ theorem pkMasses_unique {Tsun Pb e omdot gam m1 m2 : ℝ} (hT : 0 < Tsun) (hPb :
   unfold pkPulsarMass pkCompanionMass
   rw [← hXeq, ← hMeq]
   exact ⟨hm1', hm2'⟩
+
+/-- **The mirror root (negative control for `pkMasses_unique`).** The pair
+    `m₁ = (2 + X) M`, `m₂ = −(1 + X) M`, from the other root `X' = −1 − X` of
+    `X'(1 + X') = K`, also solves Eqs. 16 and 17, with a negative companion
+    mass. Dropping `m₂ > 0` from `pkMasses_unique` therefore makes it false. -/
+theorem pkMasses_mirror_solve {Tsun Pb e omdot gam : ℝ} (hT : 0 < Tsun) (hPb : 0 < Pb)
+    (he0 : 0 < e) (he : e ^ 2 < 1) (hom : 0 < omdot) (hg : 0 ≤ gam) :
+    periastronAdvanceGR Tsun Pb e
+        ((1 - (-1 - pkCompanionFraction Pb e omdot gam)) * pkTotalMass Tsun Pb e omdot)
+        ((-1 - pkCompanionFraction Pb e omdot gam) * pkTotalMass Tsun Pb e omdot) = omdot ∧
+      einsteinDelayGR Tsun Pb e
+        ((1 - (-1 - pkCompanionFraction Pb e omdot gam)) * pkTotalMass Tsun Pb e omdot)
+        ((-1 - pkCompanionFraction Pb e omdot gam) * pkTotalMass Tsun Pb e omdot) = gam ∧
+      (-1 - pkCompanionFraction Pb e omdot gam) * pkTotalMass Tsun Pb e omdot < 0 := by
+  have hM := pkTotalMass_pos hT hPb he hom
+  have hK := pkMassFunctionK_nonneg (gam := gam) hPb he0 he hom hg
+  obtain ⟨h16, h17⟩ := pkMasses_solve_postKeplerian (gam := gam) hT hPb he0 he hom hg
+  unfold pkPulsarMass pkCompanionMass at h16 h17
+  rw [periastronAdvanceGR_massFraction hT hPb hM] at h16 ⊢
+  rw [einsteinDelayGR_massFraction hT hPb hM] at h17 ⊢
+  have hX : 0 ≤ pkCompanionFraction Pb e omdot gam := by
+    unfold pkCompanionFraction
+    have : 1 ≤ √(1 + 4 * pkMassFunctionK Pb e omdot gam) := Real.one_le_sqrt.mpr (by linarith)
+    linarith
+  refine ⟨h16, ?_, ?_⟩
+  · linear_combination h17
+  · have : -1 - pkCompanionFraction Pb e omdot gam < 0 := by linarith
+    exact mul_neg_of_neg_of_pos this hM
 
 /-- **Reduction: `T_⊙` cancels.** With the post-Keplerian masses the
     Peters–Mathews rate is `−(192π/5) f(e) X (1 − X) S² √S`, with no `T_⊙`
@@ -741,11 +798,11 @@ theorem hulseTaylorMasses_solve_postKeplerian :
   pkMasses_solve_postKeplerian hulseTaylorTsun_pos hulseTaylorPb_pos hulseTaylorEcc_pos
     hulseTaylorEcc_sq_lt_one hulseTaylorOmegaDot_pos hulseTaylorGamma_pos.le
 
-/-- **Any positive masses consistent with the measured `⟨ω̇⟩` and `γ` give the
-    same predicted decay.** Combined with `hulseTaylorPbdotGR_mem`, every
-    positive GR solution of Eqs. 16–17 for PSR B1913+16 predicts
-    `Ṗ_b ∈ (−2.4026303, −2.4026301) × 10⁻¹²`. -/
-theorem hulseTaylorPbdot_of_postKeplerian {m1 m2 : ℝ} (hm1 : 0 < m1) (hm2 : 0 < m2)
+/-- **Any masses consistent with the measured `⟨ω̇⟩` and `γ`, with a positive
+    companion mass, give the same predicted decay.** Combined with
+    `hulseTaylorPbdotGR_mem`, every such GR solution of Eqs. 16–17 for
+    PSR B1913+16 predicts `Ṗ_b ∈ (−2.4026303, −2.4026301) × 10⁻¹²`. -/
+theorem hulseTaylorPbdot_of_postKeplerian {m1 m2 : ℝ} (hm2 : 0 < m2)
     (h16 : periastronAdvanceGR hulseTaylorTsun hulseTaylorPb hulseTaylorEcc m1 m2 =
       hulseTaylorOmegaDot)
     (h17 : einsteinDelayGR hulseTaylorTsun hulseTaylorPb hulseTaylorEcc m1 m2 =
@@ -753,9 +810,22 @@ theorem hulseTaylorPbdot_of_postKeplerian {m1 m2 : ℝ} (hm1 : 0 < m1) (hm2 : 0 
     petersMathewsPbdot hulseTaylorTsun hulseTaylorPb hulseTaylorEcc m1 m2 =
       hulseTaylorPbdotGR := by
   obtain ⟨e1, e2⟩ := pkMasses_unique hulseTaylorTsun_pos hulseTaylorPb_pos hulseTaylorEcc_pos
-    hulseTaylorEcc_sq_lt_one hulseTaylorOmegaDot_pos hm1 hm2 h16 h17
+    hulseTaylorEcc_sq_lt_one hulseTaylorOmegaDot_pos hm2 h16 h17
   rw [e1, e2]
   rfl
+
+/-- The mirror root on the PSR B1913+16 data: a solution of Eqs. 16–17 with a
+    negative "companion mass" exists, so the positivity in
+    `hulseTaylorPbdot_of_postKeplerian` does work. -/
+theorem hulseTaylor_mirror_solution_exists :
+    ∃ m1 m2 : ℝ, m2 < 0 ∧
+      periastronAdvanceGR hulseTaylorTsun hulseTaylorPb hulseTaylorEcc m1 m2 =
+        hulseTaylorOmegaDot ∧
+      einsteinDelayGR hulseTaylorTsun hulseTaylorPb hulseTaylorEcc m1 m2 = hulseTaylorGamma := by
+  obtain ⟨h16, h17, hneg⟩ := pkMasses_mirror_solve hulseTaylorTsun_pos hulseTaylorPb_pos
+    hulseTaylorEcc_pos hulseTaylorEcc_sq_lt_one hulseTaylorOmegaDot_pos
+    hulseTaylorGamma_pos.le
+  exact ⟨_, _, hneg, h16, h17⟩
 
 /-! ## The observed-to-predicted ratio -/
 
@@ -958,6 +1028,8 @@ example :
 #check hulseTaylorPbdotGR_Tsun_independent
 #check pkMasses_solve_postKeplerian
 #check pkMasses_unique
+#check pkMasses_mirror_solve
+#check hulseTaylor_mirror_solution_exists
 #check hulseTaylorPbdot_of_postKeplerian
 #check hulseTaylorMasses_round_to_printed
 #check hulse_taylor_ratio_matches_derived_pbdot
@@ -971,7 +1043,10 @@ assert_pure_kernel petersMathewsPbdot_massFraction
 assert_pure_kernel periastronAdvanceGR_massFraction
 assert_pure_kernel einsteinDelayGR_massFraction
 assert_pure_kernel pkMasses_solve_postKeplerian
+assert_pure_kernel periastronAdvanceGR_totalMass_pos
 assert_pure_kernel pkMasses_unique
+assert_pure_kernel pkMasses_mirror_solve
+assert_pure_kernel hulseTaylor_mirror_solution_exists
 assert_pure_kernel petersMathewsPbdot_pk
 assert_pure_kernel petersMathewsEnhancement_zero
 assert_pure_kernel hulseTaylor_enhancement_bounds
