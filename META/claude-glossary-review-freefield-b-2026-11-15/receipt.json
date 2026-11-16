@@ -1,0 +1,131 @@
+{
+  "task": "claude-glossary-review-freefield-b-2026-11-15",
+  "work_item": "glossary-review-freefield-b",
+  "kind": "glossary data review (JSON only, no Lean)",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1061",
+  "branch": "claude/glossary-review-freefield-b-2026-11-15",
+  "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "recorded_at": "2026-11-16T00:57:52.354421+00:00",
+  "files": [
+    {
+      "path": "META/glossary-module-review-2026-11-15/freefield-b.json",
+      "sha256": "62201ca8b2b8b034dcd5285903ac596fc72d842e641406d5dd941f63fd6a28ee",
+      "lines": 1532
+    }
+  ],
+  "result": {
+    "modules_reviewed": 55,
+    "modules_by_family": {
+      "Poisson": 16,
+      "Fock": 11,
+      "PauliJordan": 11,
+      "Segal": 8,
+      "TubeDensity": 9
+    },
+    "source_domain_records": [
+      "PhysProof/Physics/QFT/FreeField/TubeDensity"
+    ],
+    "existing_concepts_used": 47,
+    "missing_concepts": 42,
+    "hard_findings_cleared_in_simulation": 56,
+    "hard_findings_introduced_in_simulation": 0
+  },
+  "checks": [
+    {
+      "command": "cd /home/mischa/projects/PhysProof && python3 scripts/check-glossary-coverage.py --json (read-only; main HEAD = base b5e30e24c)",
+      "exit_code": 0,
+      "output_tail": "glossary_entries 631; hard_findings 408 (new-module-review 400, unmapped-domain 5 incl. PhysProof/Physics/QFT/FreeField/TubeDensity, unmapped-document 3); 55 of the 400 new modules match FreeField Poisson*/Fock*/Pauli*/Segal*/TubeDensity/"
+    },
+    {
+      "command": "cd <worktree> && python3 scripts/check-glossary-coverage.py --json",
+      "exit_code": 0,
+      "output_tail": "3532 hard; 368 advisory. The extra 3124 are invalid-review-evidence errors caused by the sparse checkout omitting META/ review receipts; the 400 new-module findings and 8 coverage errors agree with the main run, so the main run is authoritative."
+    },
+    {
+      "command": "python3 <scratch>/gen_review.py <scratch> (generator; asserts shard = 55 checker paths, every required id exists at base, no missing-concept key equals an existing id)",
+      "exit_code": 0,
+      "output_tail": "wrote META/glossary-module-review-2026-11-15/freefield-b.json modules 55 missing 42 concepts 47"
+    },
+    {
+      "command": "independent re-check: sha256 of worktree file == sha256 of git show b5e30e24c:<path> == recorded sha256 for all 55; all required ids in glossary-entries.json; domain path is a directory",
+      "exit_code": 0,
+      "output_tail": "sha/id checks ok"
+    },
+    {
+      "command": "simulation: audit_mapping (scripts/check-glossary-coverage.py, sha256 8c1cf128...e2bb) on a scratch copy of the base coverage map with the 55 paths added to module_inventory and the TubeDensity record added",
+      "exit_code": 0,
+      "output_tail": "coverage errors 408 -> 352; cleared 56 (new-module-review 55, unmapped-domain 1); introduced 0"
+    },
+    {
+      "command": "sideways source grep of 37 claimed source terms (Borel-Cantelli, charFun, iIndepFun, VolumeFaithfulEmbedding, SL2C, Nelson, IsEssSelfAdjoint, isotony, exists_symplectic_separator, kleinGordon, ...)",
+      "exit_code": 0,
+      "output_tail": "35 found; 2 misses were my guessed Mathlib lemma names (measure_limsup, meas_ge_le_variance_div_sq); the files use BorelCantelli imports and mul_meas_ge_le_integral_of_nonneg (Chebyshev) instead, so the claims stand. Reading the proofs also corrected two mappings: the Reduction 'Hahn-Banach step' is proved by orthogonal projection (orthogonal-projection added), and Pieces splits off ContDiffBump pieces over a finite subcover (wording changed)."
+    },
+    {
+      "command": "python3 -m json.tool META/glossary-module-review-2026-11-15/freefield-b.json",
+      "exit_code": 0,
+      "output_tail": "valid-json"
+    }
+  ],
+  "axioms": {},
+  "controls": [
+    {
+      "name": "unknown_term_forward_tube",
+      "kind": "mutation of the TubeDensity record (add id 'forward-tube', not in glossary)",
+      "expected": "missing-required-concept error",
+      "observed": "missing-required-concept on PhysProof/Physics/QFT/FreeField/TubeDensity term forward-tube"
+    },
+    {
+      "name": "drop_one_module_path",
+      "kind": "mutation (remove FockAntiunitary.lean from the added module_inventory)",
+      "expected": "new-module-review error returns for that path",
+      "observed": "new-module-review PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean"
+    },
+    {
+      "name": "empty_scope",
+      "kind": "mutation (scope = '')",
+      "expected": "missing-map-scope",
+      "observed": "missing-map-scope on the TubeDensity record"
+    },
+    {
+      "name": "empty_terms",
+      "kind": "mutation (terms = [])",
+      "expected": "empty-concept-map",
+      "observed": "empty-concept-map on the TubeDensity record"
+    },
+    {
+      "name": "graph_laplacian_stretch",
+      "kind": "semantic stretch (add 'laplacian', the graph Laplacian, to the record)",
+      "expected": "no checker error: the gate checks id existence, not fit",
+      "observed": "no error. Fit is enforced only by review; this review lists continuum-laplacian as missing instead."
+    },
+    {
+      "name": "unmutated",
+      "kind": "baseline",
+      "expected": "no shard errors",
+      "observed": "no shard errors"
+    }
+  ],
+  "declarations": [],
+  "root_import": null,
+  "limitations": [
+    "Coverage review only: records were written from module headers, @dashboard/PLAIN blocks and headline statements at the base revision. No Lean was elaborated, no build was run, and no #print axioms was replayed; kernel-purity remarks cite the in-file assert_pure_kernel guards.",
+    "The 42 missing concepts are listed under provisional keys. They are not glossary ids and must not be added to required_concepts until entries exist. Three (c-star-algebra, clustering, schwartz-space) overlap the sibling task glossary-missing-concept-entries-2026-11-15, whose final ids may differ.",
+    "No dashboard data was edited. The integrator must add the 55 paths to module_inventory and the TubeDensity record to source_domains in dashboard/src/data/glossary-coverage.json, then run the gate.",
+    "The existing PhysProof/Physics/QFT/FreeField domain record (free-field, fock-space, creation-annihilation-operators) does not describe the 16 PoissonMinkowski* modules; this is recorded as an advisory, not changed.",
+    "The first two live-feed events (strategy, insight) were emitted with --plg-conf 4 because I misread the scale; emit.sh's scale is 0-100, so those analogy confidences are understated. Later events use 70-85.",
+    "The work item's evidence path META/glossary-resume-2026-10-11/module-coverage-review.json was used as the schema precedent; extra fields (lines, missing_concepts, source_domains, advisories, summary, simulated_map_check) extend it."
+  ],
+  "uncertainty": [
+    "Fit judgements are editorial. Borderline mappings: wightman for PauliJordanCausalSupport (its consumer ScalarField discharges Wightman locality), free-field for PauliJordanWaveEquation and PauliJordanFinitePropagation (the mass-shell functional and the free-field locality chain), correlation for TubeDensity/Reduction (vacuum covariance of observables), and deriv-fderiv and euclidean-space, which are Lean-vocabulary entries.",
+    "TubeDensity scope relies on HaagKastler.lean's 'Known defect' note and the FreeScalarVacuumAlgebraNet header (spectralCondition stores only vacuum time invariance). The truth of hasCausallyCompleteMassGap on the free net was not examined; the record says only that TubeDensity does not address it."
+  ],
+  "premise_check": {
+    "count_55": "confirmed: 16 Poisson + 11 Fock + 11 PauliJordan + 8 Segal + 9 TubeDensity, all among the checker's 400 new-module findings at base",
+    "tubedensity_domain_unmapped": "confirmed: unmapped-domain PhysProof/Physics/QFT/FreeField/TubeDensity at base",
+    "already_done": "no META/glossary-module-review-2026-11-15 directory on main and no sibling branch commit at check time"
+  },
+  "events_emitted": 7
+}
