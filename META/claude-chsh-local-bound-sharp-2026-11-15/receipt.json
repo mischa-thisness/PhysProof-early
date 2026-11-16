@@ -1,0 +1,420 @@
+{
+ "task": "claude-chsh-local-bound-sharp-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/chsh-local-bound-sharp-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/Quantum/CHSHLocalSharpness.lean",
+   "sha256": "605d8ff73a4b23de984b5c070e66733ef802ab788e3e358954fe8ba692976c3d",
+   "lines": 532
+  }
+ ],
+ "premise_check": {
+  "in_tree_search": "grep of PhysProof/ for CHSH sharpness (sharp|attain|saturat|deterministic with chsh, chsh_pointwise, local_bound, lhv_bound, IsGreatest/sSup over correlations) found no theorem that the LHV CHSH ceiling 2 is attained; MerminGHZTest.lean:455-463 docstring states the CHSH denominator 2 'remains cited ... not derived' and that the repo has no deterministic-+-1 sharp-max theorem for CHSH. BellTheorem.lean:175 trivialLocalHiddenVariableModel docstring mentions its CHSH value 2 in prose only.",
+  "statement_sanity": "trivial model: correlations are Dirac integrals of 1*1 = 1, so S = 1+1+1-1 = 2 (true). Deterministic +-1: a0(b0+b1)+a1(b0-b1) with one of b0+-b1 zero and the other +-2 gives +-2 (true; first round checked it by a 16-way case split; since the repair round the module derives it from Mathlib's CHSH_id via chsh_mem_of_sq_eq_one). Sharpness: upper half is chsh_inequality, lower half evaluates at the trivial model; neither direction is conditional form, no hypothesis is unsatisfiable, no conclusion is True.",
+  "mathlib": "Mathlib/Algebra/Star/CHSH.lean has CHSH_id (for A_i^2 = B_j^2 = 1 in a commutative ring, P*P = 4*P with P = 2 - S), CHSH_inequality_of_comm (S <= 2 for a CHSH tuple in a commutative ordered *-algebra over R) and tsirelson_inequality (S <= 2*sqrt2 in the noncommutative case). Over R, CHSH_id is exactly the +-2 dichotomy of chsh_deterministic_mem; the repaired module derives chsh_mem_of_sq_eq_one and chsh_deterministic_mem from it. None of these states that 2 is attained by a local model, that 2 is the least valid ceiling, or that local values fill [-2, 2], so the sharpness results are new. Mathlib also supplies integral_dirac, integral_add_measure, integral_smul_measure, Integrable.of_finite, IsGreatest.csSup_eq, sq_eq_one_iff. (Repair round: the first receipt said 'No Mathlib CHSH result', which was false.)"
+ },
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 .scratch-work/S1.lean",
+   "exit_code": 0,
+   "output_tail": "(first prototype: trivial correlations and coinModel_correlation; empty output after adding IsFiniteMeasure instances for the two scaled Dirac measures)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 PhysProof/Physics/Quantum/CHSHLocalSharpness.lean",
+   "exit_code": 1,
+   "output_tail": "first full pass: one error at chsh_lhv_abs_isGreatest, rw could not find chshValue under the beta-redex (fun model => |chshValue model|) trivialLocalHiddenVariableModel; fixed with show"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 PhysProof/Physics/Quantum/CHSHLocalSharpness.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.Quantum.CHSHLocalSharpness.chsh_deterministic_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_isGreatest' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_sSup_eq_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_range' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Quantum.CHSHLocalSharpness.chsh_dichotomic_range' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Quantum.CHSHLocalSharpness.chsh_pauli_norm_eq_sqrt_two_mul_lhv_max' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_max_lt_singlet' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 PhysProof/Physics/Quantum/CHSHLocalSharpness.lean --olean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.Quantum.CHSHLocalSharpness.chsh_pauli_norm_eq_sqrt_two_mul_lhv_max' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_max_lt_singlet' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 .scratch-work/Axioms.lean (#print axioms for all 32 declarations, importing the olean)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.Quantum.CHSHLocalSharpness.chshValue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Quantum.CHSHLocalSharpness.IsDichotomic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Quantum.CHSHLocalSharpness.coinMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Quantum.CHSHLocalSharpness.coinModel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 .scratch-work/Mutants.lean (six compile-fail mutants importing the olean)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants.lean:10:63: error: unsolved goals\n⊢ False\n.scratch-work/Mutants.lean:18:65: error: unsolved goals\ncase inl.inl.inl\nb1 : ℝ\n⊢ 1 + b1 + 1 - b1 = -2 ∨ 1 + b1 + 1 - b1 = 2\n\ncase inl.inl.inr\nb1 : ℝ\n⊢ -1 + b1 + -1 - b1 = -2 ∨ -1 + b1 + -1 - b1 = 2\n\ncase inl.inr.inl\nb1 : ℝ\n⊢ b1 + b1 = -2 ∨ b1 + b1 = 2\n\ncase inl.inr.inr\nb1 : ℝ\n⊢ b1 + b1 = -2 ∨ b1 + b1 = 2\n\ncase inr.inl.inl\nb1 : ℝ\n⊢ -b1 - b1 = -2 ∨ -b1 - b1 = 2\n\ncase inr.inl.inr\nb1 : ℝ\n⊢ -b1 - b1 = -2 ∨ -b1 - b1 = 2\n\ncase inr.inr.inl\nb1 : ℝ\n⊢ -1 + -b1 + -1 + b1 = -2 ∨ -1 + -b1 + -1 + b1 = 2\n\ncase inr.inr.inr\nb1 : ℝ\n⊢ 1 + -b1 + 1 + b1 = -2 ∨ 1 + -b1 + 1 + b1 = 2\n.scratch-work/Mutants.lean:26:61: error: unsolved goals\ncase inl.inl.inr.inl\n⊢ False\n\ncase inl.inl.inr.inr\n⊢ False\n\ncase inl.inr.inl.inr\n⊢ False\n\ncase inl.inr.inr.inr\n⊢ False\n\ncase inr.inl.inl.inl\n⊢ False\n\ncase inr.inl.inr.inl\n⊢ False\n\ncase inr.inr.inl.inl\n⊢ False\n\ncase inr.inr.inl.inr\n⊢ False\n.scratch-work/Mutants.lean:36:4: error: Type mismatch: The rewritten hypothesis\n  h2\nhas type\n  2 ≤ c\nbut is expected to have type\n  2 < c\n.scratch-work/Mutants.lean:43:30: error: Type mismatch\n  (chshValue_mem_Icc model).right\nhas type\n  chshValue model ≤ 2\nbut is expected to have type\n  chshValue model ≤ 3 / 2\n.scratch-work/Mutants.lean:46:76: error: unsolved goals\n⊢ Set.Icc (-2) 2 = Set.Icc (-2) (3 / 2)\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 PhysProof/Physics/Quantum/CHSHLocalSharpness.lean (final, on the committed bytes)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.Quantum.CHSHLocalSharpness.chsh_pauli_norm_eq_sqrt_two_mul_lhv_max' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_max_lt_singlet' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 .scratch-work/R1.lean (repair round: prototype of chsh_mem_of_sq_eq_one via Mathlib CHSH_id and the SingletBorn comparison)",
+   "exit_code": 0,
+   "output_tail": "'chsh_mem_of_sq_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'chsh_deterministic_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'sb' depends on axioms: [propext, Classical.choice, Quot.sound] (after one failed pass: rw [mul_sub, hid, sub_self] left 4*P - P*4 = 0, fixed with ring; sq_eq_one_iff_of_ne_zero does not exist, sq_eq_one_iff used)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 PhysProof/Physics/Quantum/CHSHLocalSharpness.lean (repair round, full module)",
+   "exit_code": 0,
+   "output_tail": "0 lines matching warning|error; 11 in-file #print axioms lines, each [propext, Classical.choice, Quot.sound]; last: 'PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_max_lt_singletBorn' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 PhysProof/Physics/Quantum/CHSHLocalSharpness.lean --olean (repair round)",
+   "exit_code": 0,
+   "output_tail": "(olean written for the scratch axiom and mutant files)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 .scratch-work/Axioms.lean (repair round: #print axioms for all 34 declarations, names generated from the source's theorem/def lines)",
+   "exit_code": 0,
+   "output_tail": "34 lines, each \"'PhysProof.Quantum.CHSHLocalSharpness.<name>' depends on axioms: [propext, Classical.choice, Quot.sound]\"; parsed into the axioms and declarations fields of this receipt by matching the quoted name"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 .scratch-work/Mutants.lean (repair round: the six original mutants rerun against the revised module, plus M7 and M8)",
+   "exit_code": 1,
+   "output_tail": "errors at lines 10, 18, 26, 36, 43, 46 (M1-M6, as in the first round), 54 (M7: linarith failed, goal b1 ^ 2 < 1 -> False with no hypothesis on b1) and 73 (M8: type mismatch, chsh_lhv_max_lt_singlet.le gives sSup <= |S| but |S| <= sSup is expected); the M7' counterexample example at line 61 elaborates without error"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 PhysProof/Physics/Quantum/CHSHLocalSharpness.lean (review round 2, after the one-line @dashboard diffRationale edit; committed bytes, sha256 605d8ff7...)",
+   "exit_code": 0,
+   "output_tail": "40 output lines: the in-file #check signatures and 11 in-file #print axioms results, each exactly [propext, Classical.choice, Quot.sound] (parsed, not eyeballed); 0 lines matching warning or error. Last lines: 'PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_max_lt_singletBorn' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  }
+ ],
+ "axioms": {
+  "PhysProof.Quantum.CHSHLocalSharpness.chshValue": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.abs_chshValue_le_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chshValue_mem_Icc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.IsDichotomic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.trivialLocalHiddenVariableModel_correlation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.trivialLocalHiddenVariableModel_chsh_eq_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chshValue_trivialLocalHiddenVariableModel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.trivialLocalHiddenVariableModel_isDichotomic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_mem_of_sq_eq_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_deterministic_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_deterministic_attains_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_deterministic_attains_neg_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_integrand_mem_of_isDichotomic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.coinMeasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.coinMeasure_isProbabilityMeasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.coinModel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.coinModel_correlation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.coinModel_chshValue": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.coinModel_isDichotomic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_dichotomic_range": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_range": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_isGreatest": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_isLeast": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_sSup_eq_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_sInf_eq_neg_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_abs_isGreatest": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_sharp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_pauli_norm_eq_sqrt_two_mul_lhv_max": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_max_lt_pauli_norm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_max_lt_singlet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_max_lt_singletBorn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.trivialLocalHiddenVariableModel_allPlus_eq_four": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_pointwise_exceeds_two_without_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Quantum.CHSHLocalSharpness.not_forall_chshValue_lt_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "guards": "assert_no_sorry and assert_pure_kernel on all 30 theorems in the module; elaboration exit 0 means every guard passed",
+ "controls": [
+  {
+   "name": "trivialLocalHiddenVariableModel_allPlus_eq_four",
+   "kind": "in-file theorem (sign-pattern control)",
+   "expected": "all-plus combination of the all-+1 model is 4 > 2, so the minus sign carries the bound",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "chsh_pointwise_exceeds_two_without_bound",
+   "kind": "in-file theorem (drop |.| <= 1)",
+   "expected": "values 2,2,2,2 give |S| = 8 > 2",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "not_forall_chshValue_lt_two",
+   "kind": "in-file theorem (strict ceiling false)",
+   "expected": "no strict ceiling 2",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "mutant_trivial_eq_three",
+   "kind": "compile-fail mutant (value)",
+   "expected": "fail",
+   "observed": "error: unsolved goals |- False (Mutants.lean:10)"
+  },
+  {
+   "name": "mutant_deterministic_drop_hb1",
+   "kind": "compile-fail mutant (drop hypothesis hb1)",
+   "expected": "fail",
+   "observed": "error: unsolved goals, e.g. b1 + b1 = -2 or b1 + b1 = 2 (Mutants.lean:18)"
+  },
+  {
+   "name": "mutant_deterministic_only_two",
+   "kind": "compile-fail mutant (naive variant: all +-1 strategies give 2)",
+   "expected": "fail",
+   "observed": "error: 8 of 16 sign cases left as |- False (Mutants.lean:26)"
+  },
+  {
+   "name": "mutant_sharp_strict",
+   "kind": "compile-fail mutant (flip <= to < in sharpness iff)",
+   "expected": "fail",
+   "observed": "error: type mismatch, h2 has type 2 <= c but is expected to have type 2 < c (Mutants.lean:36)"
+  },
+  {
+   "name": "mutant_isGreatest_three_halves",
+   "kind": "compile-fail mutant (smaller ceiling 3/2)",
+   "expected": "fail",
+   "observed": "error: chshValue model <= 2 expected chshValue model <= 3/2 (Mutants.lean:43)"
+  },
+  {
+   "name": "mutant_range_narrow",
+   "kind": "compile-fail mutant (range [-2, 3/2])",
+   "expected": "fail",
+   "observed": "error: unsolved goals Set.Icc (-2) 2 = Set.Icc (-2) (3/2) (Mutants.lean:46)"
+  },
+  {
+   "name": "mutant_sq_drop_hb1",
+   "kind": "compile-fail mutant (drop b1 ^ 2 = 1 on the CHSH_id route)",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction, case h1 with a: b1 ^ 2 < 1 (Mutants.lean:54)"
+  },
+  {
+   "name": "mutant_sq_drop_hb1_counterexample",
+   "kind": "positive witness that the M7 statement is false",
+   "expected": "elaborates",
+   "observed": "example : not ((1:R)*1 + 1*0 + (-1)*1 - (-1)*0 in {-2, 2}) := by norm_num elaborates (Mutants.lean:61), S = 0 at a0 = 1, a1 = -1, b0 = 1, b1 = 0"
+  },
+  {
+   "name": "mutant_singletBorn_flip",
+   "kind": "compile-fail mutant (flip the Born-rule comparison)",
+   "expected": "fail",
+   "observed": "error: type mismatch, sSup (Set.range chshValue) <= |...| has the wrong direction for |...| <= sSup (Set.range chshValue) (Mutants.lean:73)"
+  }
+ ],
+ "declarations": [
+  "PhysProof.Quantum.CHSHLocalSharpness.chshValue",
+  "PhysProof.Quantum.CHSHLocalSharpness.abs_chshValue_le_two",
+  "PhysProof.Quantum.CHSHLocalSharpness.chshValue_mem_Icc",
+  "PhysProof.Quantum.CHSHLocalSharpness.IsDichotomic",
+  "PhysProof.Quantum.CHSHLocalSharpness.trivialLocalHiddenVariableModel_correlation",
+  "PhysProof.Quantum.CHSHLocalSharpness.trivialLocalHiddenVariableModel_chsh_eq_two",
+  "PhysProof.Quantum.CHSHLocalSharpness.chshValue_trivialLocalHiddenVariableModel",
+  "PhysProof.Quantum.CHSHLocalSharpness.trivialLocalHiddenVariableModel_isDichotomic",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_mem_of_sq_eq_one",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_deterministic_mem",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_deterministic_attains_two",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_deterministic_attains_neg_two",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_integrand_mem_of_isDichotomic",
+  "PhysProof.Quantum.CHSHLocalSharpness.coinMeasure",
+  "PhysProof.Quantum.CHSHLocalSharpness.coinMeasure_isProbabilityMeasure",
+  "PhysProof.Quantum.CHSHLocalSharpness.coinModel",
+  "PhysProof.Quantum.CHSHLocalSharpness.coinModel_correlation",
+  "PhysProof.Quantum.CHSHLocalSharpness.coinModel_chshValue",
+  "PhysProof.Quantum.CHSHLocalSharpness.coinModel_isDichotomic",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_dichotomic_range",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_range",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_isGreatest",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_isLeast",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_sSup_eq_two",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_sInf_eq_neg_two",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_abs_isGreatest",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_sharp",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_pauli_norm_eq_sqrt_two_mul_lhv_max",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_max_lt_pauli_norm",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_max_lt_singlet",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_max_lt_singletBorn",
+  "PhysProof.Quantum.CHSHLocalSharpness.trivialLocalHiddenVariableModel_allPlus_eq_four",
+  "PhysProof.Quantum.CHSHLocalSharpness.chsh_pointwise_exceeds_two_without_bound",
+  "PhysProof.Quantum.CHSHLocalSharpness.not_forall_chshValue_lt_two"
+ ],
+ "root_import": "PhysProof.Physics.Quantum.CHSHLocalSharpness",
+ "limitations": [
+  "Local model means LocalHiddenVariableModel (BellTheorem.lean): setting-independent hidden-variable law, measurable responses with |A|,|B| <= 1, settings indexed by N, CHSH sign convention + + + -, ideal expectation values only.",
+  "Nothing about finite statistics, detection efficiency, fair sampling, or measurement independence in an experiment; the structure assumes setting independence.",
+  "The quantum side is not reproved. chsh_pauli_norm_eq_sqrt_two_mul_lhv_max is about the norm of one fixed two-qubit Pauli operator (PauliCHSH.chsh_pauli_norm, derived), not a supremum over quantum states or strategies. chsh_lhv_max_lt_singlet compares with quantumCorrelation_singlet, the textbook formula -cos(a - b) taken as a definition in BellTheorem.lean (cited, not derived). chsh_lhv_max_lt_singletBorn compares with Born-rule expectations of an explicit real-amplitude singlet with x-z-plane spin observables (SingletBorn), one state at one set of angles.",
+  "chsh_mem_of_sq_eq_one and chsh_deterministic_mem are the real case of Mathlib's CHSH_id; their content is not new, and they are kept as the bridge from Mathlib's identity to the LHV statements.",
+  "The attaining model is elementary (risk note from the work item: low value). The added content is the derived classical maximum and the exact range [-2, 2], including with genuinely +-1 outcomes via a two-point mixture.",
+  "The even split of the 16 deterministic +-1 strategies between +2 and -2 is observed in mutant output only, not stated as a theorem.",
+  "MerminGHZTest.lean (about line 455-463) still says the CHSH denominator 2 is cited and that the repo has no deterministic +-1 sharp-max theorem for CHSH. That file is outside this task's owned paths; the integrator should point it at chsh_lhv_sSup_eq_two and chsh_deterministic_mem when this module lands."
+ ],
+ "uncertainty": "Low for the mathematics (all pure kernel, guards in-file, 34 declarations print only propext, Classical.choice, Quot.sound). The check ran against main's prebuilt oleans via lean-check.sh, not a lake build of the integrated tree; the integrator's wrapper build is the authority. The repair adds imports of PhysProof.Physics.Quantum.SingletBorn (which imports EntangledGames and through it Mathlib.Tactic) and Mathlib.Algebra.Star.CHSH; both exist on main and neither is an axiom carrier. The @dashboard header introduces node id chsh_local_sharpness with blockedBy bell_theorem, pauli_chsh; those ids exist in BellTheorem.lean and are cited by CHSHExpectation.lean.",
+ "events_emitted": 12,
+ "events_note": "First round: 9 events via scripts/emit.sh (strategy, insight, code, discovery, explain d1, connection d1, pattern, struggle d1, proved); emit.sh warned that type 'struggle' is deprecated in favour of 'stuck', and the event still landed. Repair round: 3 events (discovery on the review findings, code on the fixes, pattern d1 correcting the Giustina/Shalm S claim). The discovery event passed --plg-conf 0.8, which emit.sh rejected as a confidence rating (it wants an integer 0-100); the event landed without a confidence value.",
+ "repair_round": {
+  "base_commit": "2127bbbb441e50be46d2b1a9f6306754a3e338dd",
+  "fixed": [
+   "receipt declarations/axioms: replaced 32 copies of the nonexistent name 'PhysProof.Quantum.CHSHLocalSharpness.axioms' with the 34 real fully qualified names, each mapped to its #print axioms output (the first-round parser took the token after the quoted name).",
+   "premise_check.mathlib: now names CHSH_id, CHSH_inequality_of_comm and tsirelson_inequality and says they give no sharpness.",
+   "chsh_deterministic_mem: statement unchanged; now derived from new chsh_mem_of_sq_eq_one, which is Mathlib's CHSH_id over R; docstrings say so.",
+   "chsh_pauli_norm_eq_sqrt_two_mul_lhv_max: retitled 'The Pauli CHSH operator norm is sqrt2 times the local maximum'; 'Both factors are derived maxima' replaced by where each factor is derived and that the left side is one operator's norm.",
+   "chsh_lhv_max_lt_singlet: docstring states quantumCorrelation_singlet is the textbook formula taken as a definition (cited); new theorem chsh_lhv_max_lt_singletBorn gives the comparison against Born-rule expectations of an explicit singlet (SingletBorn.expectation_eq_bell_correlation). The module Scope paragraph separates the three quantum sources by status.",
+   "Docstring references BellTheorem.chsh_inequality and BellTheorem.quantum_violates_chsh (no such namespace) rewritten as chsh_inequality / quantum_violates_chsh (BellTheorem.lean); MerminGHZ.mermin_lhv_neg_two_le fully qualified.",
+   "Feed: correction event for the earlier explain event's claim that Giustina and Shalm measured CHSH S near 2.4 (only Hensen et al. 2015 reported S = 2.42 +- 0.20)."
+  ],
+  "left_for_integrator": [
+   "MerminGHZTest.lean:455-463 docstring update (outside owned paths).",
+   "Audit of Validation/ParticlePhysics/BellTest.lean giustina2015 and shalm2015 S values against the papers (outside owned paths and this task)."
+  ],
+  "no_statement_weakened": "Every first-round theorem keeps its statement; two theorems were added (chsh_mem_of_sq_eq_one, chsh_lhv_max_lt_singletBorn)."
+ },
+ "review_round_2": {
+  "base_commit": "a4d23be3cafa3bade48f4f5ab9da4ca15629a49d",
+  "issues": [
+   {
+    "lens": "kernel",
+    "severity": "minor",
+    "issue": "@dashboard diffRationale (line 11) still said the deterministic +-1 case is a 16-way case split, but chsh_deterministic_mem is proved through chsh_mem_of_sq_eq_one from Mathlib's CHSH_id; receipt premise_check.statement_sanity carried the same phrase.",
+    "fix": "Line 11 now reads 'the deterministic ±1 case is the real case of Mathlib's CHSH_id via chsh_mem_of_sq_eq_one (P·P = 4P with P = 2 − S, so S = −2 or 2)'. statement_sanity now marks the 16-way split as the first-round check and says the module derives the fact from CHSH_id since the repair round."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "The same stale diffRationale clause contradicted the docstring of chsh_deterministic_mem (lines 170-171) about how the result is proved, and undid part of the first round's request to credit CHSH_id.",
+    "fix": "Same one-line edit as the kernel issue; the header, the module docstring (line 41) and both theorem docstrings now all name CHSH_id as the route. files[0].sha256 updated to the new bytes; line count unchanged at 532."
+   }
+  ],
+  "statements_changed": "none; the diff is one line of the @dashboard header comment",
+  "events_emitted": 0,
+  "events_note": "No feed event was emitted this round: neither issue concerned a cut-off or misrouted event, and the change is one prose line."
+ }
+}
