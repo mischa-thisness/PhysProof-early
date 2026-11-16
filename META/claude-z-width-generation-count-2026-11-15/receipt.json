@@ -8,35 +8,44 @@
  "files": [
   {
    "path": "PhysProof/Validation/ParticlePhysics/ZBosonWidthDerivation.lean",
-   "sha256": "59db4571e7b535353bc4349a38cee5bf71ab386e9b1825c0ad22a0a1b575f640",
-   "lines": 710
+   "sha256": "c32a6bacde5e53ddd6f9bfcba65e4d53ce95afb034833e2297ba38705cffd859",
+   "lines": 745
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-z-width-generation-count-2026-11-15 PhysProof/Validation/ParticlePhysics/ZBosonWidthDerivation.lean",
    "exit_code": 0,
-   "output_tail": "zWidth_band_admits_one_to_six : ∀ (n : ℕ), zWidthTree n ∈ Set.Icc 2 3 ↔ 1 ≤ n ∧ n ≤ 6\nzWidth_corrected_selects_three : ∀ (n : ℕ), |zWidthCorrected n - ↑z_boson_width.value| ≤ 8 / 100 ↔ n = 3\nPhysProof.ZBosonWidthDerivation.zWidthTree_three_mem : zWidthTree 3 ∈ Set.Icc (2421 / 1000) (2422 / 1000)"
+   "output_tail": "zWidth_band_admits_one_to_six : ∀ (n : ℕ), zWidthTree n ∈ Set.Icc 2 3 ↔ 1 ≤ n ∧ n ≤ 6\nzWidth_corrected_selects_three : ∀ (n : ℕ), |zWidthCorrected n - ↑z_boson_width.value| ≤ 8 / 100 ↔ n = 3\nPhysProof.ZBosonWidthDerivation.zWidthTree_three_mem : zWidthTree 3 ∈ Set.Icc (2421 / 1000) (2422 / 1000)\n",
+   "round": "repair"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-z-width-generation-count-2026-11-15 PhysProof/Validation/ParticlePhysics/ZBosonWidthDerivation.lean --olean",
    "exit_code": 0,
-   "output_tail": "zWidth_band_admits_one_to_six : ∀ (n : ℕ), zWidthTree n ∈ Set.Icc 2 3 ↔ 1 ≤ n ∧ n ≤ 6\nzWidth_corrected_selects_three : ∀ (n : ℕ), |zWidthCorrected n - ↑z_boson_width.value| ≤ 8 / 100 ↔ n = 3\nPhysProof.ZBosonWidthDerivation.zWidthTree_three_mem : zWidthTree 3 ∈ Set.Icc (2421 / 1000) (2422 / 1000)"
+   "output_tail": "zWidth_band_admits_one_to_six : ∀ (n : ℕ), zWidthTree n ∈ Set.Icc 2 3 ↔ 1 ≤ n ∧ n ≤ 6\nzWidth_corrected_selects_three : ∀ (n : ℕ), |zWidthCorrected n - ↑z_boson_width.value| ≤ 8 / 100 ↔ n = 3\nPhysProof.ZBosonWidthDerivation.zWidthTree_three_mem : zWidthTree 3 ∈ Set.Icc (2421 / 1000) (2422 / 1000)\n",
+   "round": "repair"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-z-width-generation-count-2026-11-15 .scratch-work/ZWidthAxioms.lean (27 x #print axioms, untracked scratch)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-z-width-generation-count-2026-11-15 .scratch-work/ZWidthAxioms.lean (28 x #print axioms, untracked scratch)",
    "exit_code": 0,
-   "output_tail": "'PhysProof.ZBosonWidthDerivation.pi_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZBosonWidthDerivation.channelWeight_neutrino' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZBosonWidthDerivation.channelWeight_chargedLepton' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZBosonWidthDerivation.hadronicWeight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZBosonWidthDerivation.nonNeutrinoWeight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZBosonWidthDerivation.z_boson_width_value' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   "output_tail": "erivation.zPartialWidth_neutrino' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZBosonWidthDerivation.pi_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZBosonWidthDerivation.channelWeight_neutrino' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZBosonWidthDerivation.channelWeight_chargedLepton' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZBosonWidthDerivation.hadronicWeight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZBosonWidthDerivation.nonNeutrinoWeight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZBosonWidthDerivation.z_boson_width_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ZBosonWidthDerivation.zPartialWidth_neutrino_vs_neutrinoTest' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+   "round": "repair"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-z-width-generation-count-2026-11-15 .scratch-work/ZWidthMutantNuGapTight.lean (negative control, expected to fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/ZWidthMutantNuGapTight.lean:9:2: error: linarith failed to find a contradiction\ng1 : 331769 / 1000000 ≤ zWidthUnit\ng2 : zWidthUnit ≤ 33177 / 100000\na✝ : 121 / 100000 < 1671 / 10000 - zWidthUnit / 2\n⊢ False\nfailed\n",
+   "round": "repair"
   },
   {
    "command": "python3 scripts/generate-validation-omnibus.py --check",
    "exit_code": 0,
-   "output_tail": "OMNIBUS IN SYNC: 250 predictions, 88 refutations, 263/373 benchmark rows covered"
+   "output_tail": "OMNIBUS IN SYNC: 250 predictions, 88 refutations, 263/373 benchmark rows covered (re-run after repair)"
   },
   {
    "command": "bash scripts/dashboard-yaml-lint.sh --summary",
    "exit_code": 0,
-   "output_tail": "dashboard-yaml-lint: 634/634 valid, 0 errors, 49 warnings"
+   "output_tail": "dashboard-yaml-lint: 634/634 valid, 0 errors, 49 warnings (re-run after repair)"
   },
   {
    "command": "SORRY_DB_IN=.sorry-db SORRY_DB_OUT=<scratchpad> bash scripts/sorry-scan.sh (read-only diff, .sorry-db untouched)",
@@ -179,6 +188,11 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "PhysProof.ZBosonWidthDerivation.zPartialWidth_neutrino_vs_neutrinoTest": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "controls": [
@@ -235,8 +249,14 @@
    "name": "instrument_assert_pure_kernel_rejects_sorry",
    "kind": "instrument control",
    "file": ".scratch-work/ZWidthGuardInstrument.lean (untracked)",
-   "expected": "fail: assert_pure_kernel must reject a sorry-backed theorem, so the 27 guards in the module are load-bearing",
+   "expected": "fail: assert_pure_kernel must reject a sorry-backed theorem, so the guards in the module (27 in round 1, 28 after the repair round) are load-bearing",
    "observed": "exit 1; .scratch-work/ZWidthGuardInstrument.lean:3:8: warning: declaration uses `sorry`\n.scratch-work/ZWidthGuardInstrument.lean:4:0: error: assert_pure_kernel failed: 'zwidth_guard_instrument_probe_target' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+   "name": "mutant_nu_gap_tight",
+   "kind": "mutant (tightened bound)",
+   "expected": "fails: claims 0.1671 - zPartialWidth .neutrino <= 0.00121 GeV; true gap is 0.0012153 GeV",
+   "observed": "exit 1: linarith failed to find a contradiction (a: 121/100000 < 1671/10000 - zWidthUnit/2 with zWidthUnit in [0.331769, 0.33177])"
   }
  ],
  "declarations": [
@@ -263,6 +283,7 @@
   "PhysProof.ZBosonWidthDerivation.zWidthTree_succ",
   "PhysProof.ZBosonWidthDerivation.zWidthCorrected_succ",
   "PhysProof.ZBosonWidthDerivation.zPartialWidth_neutrino",
+  "PhysProof.ZBosonWidthDerivation.zPartialWidth_neutrino_vs_neutrinoTest",
   "PhysProof.ZBosonWidthDerivation.zWidthTree_eq",
   "PhysProof.ZBosonWidthDerivation.zWidthCorrected_eq",
   "PhysProof.ZBosonWidthDerivation.pi_bracket",
@@ -297,7 +318,8 @@
   "Premise check: the critic's numbers reproduce exactly (tree 2.0898, 2.2557, 2.4216, 2.5874, 2.7533, 2.9192 for N_nu = 1..6, 3.0851 for 7; corrected 2.3185, 2.4844, 2.6503 for 2, 3, 4).",
   "Correction to the item's framing: the tree-level sum alone also selects N_nu = 3 within 0.08 GeV (residual 0.074 vs 0.092 for N_nu = 4; theorem zWidthTree_selects_three). The QCD factor shrinks the N_nu = 3 residual from 0.074 to 0.011 GeV; it does not create the selection. At tree level no N_nu fits to 0.07 GeV (zWidthTree_misses_measurement).",
   "Width-implied light-neutrino count: [3.44, 3.45] at tree level, [3.06, 3.07] with the QCD factor (LEP corrected-luminosity value 2.9963 ± 0.0074 uses measured visible widths, not predicted ones).",
-  "The ParticleZooTest band [2, 3] GeV labelled 'SM 3-generation prediction' is passed by N_nu = 1..6 at tree level and with the QCD factor. Relabelling or narrowing it is Mischa's decision; nothing outside the owned path was edited. A band that would test the count needs a half-width below about 0.083 GeV (half the neutrino step)."
+  "The ParticleZooTest band [2, 3] GeV labelled 'SM 3-generation prediction' is passed by N_nu = 1..6 at tree level and with the QCD factor. Relabelling or narrowing it is Mischa's decision; nothing outside the owned path was edited. A band that would test the count needs a half-width below about 0.083 GeV (half the neutrino step).",
+  "Cross-check with NeutrinoTest (added in the repair round): the improved-Born Gamma_nu = Gamma_unit/2 = 0.16588 GeV sits 0.0012 to 0.0013 GeV below the full-SM 0.1671 GeV that NeutrinoTest.neutrino_w5_zInvisibleWidthGeV is evaluated at (theorem zPartialWidth_neutrino_vs_neutrinoTest). Within PDG eq. (55.7) the neutrino width has no QED or QCD radiator, so the gap is the electroweak factor rho_nu (implied 1.0073) that this module sets to 1; the attribution is cited, the kernel checks only the size of the gap."
  ],
  "citations_verified": [
   "PDG 2024 review '55. Z Boson' (Grünewald & Gurtu, rev. Aug 2018), eq. (55.7): Γ(f f̄) = G_F M_Z³/(6√2π) N_c (G_A² R_A + G_V² R_V) + Δ_ew/QCD — text extracted from https://ccwww.kek.jp/pdg/2024/reviews/rpp2024-rev-z-boson.pdf on 2026-11-15",
@@ -312,7 +334,33 @@
   "top_channel_closed compares M_Z with 2 × the PDG world-average top mass; the openness of the five lighter quark and three charged-lepton channels is assumed (masses far below M_Z/2), not formalised.",
   "The new @dashboard node z_boson_width_derivation (blockedBy particle_zoo_test, asymptotic_freedom_test, top_quark_test) will appear in the graph after the integrator's next data regeneration; no data files were edited."
  ],
- "uncertainty": "Low for the Lean content (27 theorems, standard axioms only, mutants fail). Moderate for citation detail: the PDG equation was read from the PDF text; the LEP/SLD value and the QCD radiator reference were confirmed by web search, not by opening the primary pages. The physics conclusion (N_nu = 3) does not depend on these details at the margins proved (0.07 GeV against parametric shifts below 0.003 GeV).",
+ "uncertainty": "Low for the Lean content (28 theorems after the repair round, standard axioms only, mutants fail). Moderate for citation detail: the PDG equation was read from the PDF text; the LEP/SLD value and the QCD radiator reference were confirmed by web search, not by opening the primary pages. The physics conclusion (N_nu = 3) does not depend on these details at the margins proved (0.07 GeV against parametric shifts below 0.003 GeV).",
  "gaps": "none against the three targets",
- "events_emitted": 9
+ "events_emitted": 12,
+ "repair_round": {
+  "reviewer_issues": [
+   {
+    "issue": "PLAIN block and @dashboard desc credited the QCD factor with the N_nu = 3 selection, contradicting zWidthTree_selects_three",
+    "severity": "minor",
+    "fix": "PLAIN now says the bare sum already puts three closest (2.422 GeV, 0.074 off; four misses by 0.092) and that the QCD factor brings it to 2.484 GeV, shrinking the gap to 0.011 GeV without changing which count wins. desc now states the tree-level selection (zWidthTree_selects_three, margin 0.006 GeV) and that the QCD factor shrinks the residual from 0.074 to 0.011 GeV. The docstrings of zWidth_corrected_selects_three and zWidth_generation_count_verdict and the header list now say the same."
+   },
+   {
+    "issue": "@dashboard relevance claimed the module computes what the band would have to be",
+    "severity": "minor",
+    "fix": "relevance now says the module shows that a chosen 0.08 GeV window (just under half the 0.166 GeV neutrino step) singles out N_nu = 3, and that it does not derive a required band width."
+   },
+   {
+    "issue": "the 'proved' event of the first round said 22 theorems; the module had 27",
+    "severity": "minor",
+    "fix": "No log edit (append-only). The correct count was 27 in the first round and is 28 after the repair (one theorem added); this receipt and the repair events use 28."
+   },
+   {
+    "issue": "tree Gamma_nu 0.1659 GeV beside NeutrinoTest 0.1671 GeV with no cross-reference",
+    "severity": "minor",
+    "fix": "Added a 'What is not proved' paragraph and the kernel-checked theorem zPartialWidth_neutrino_vs_neutrinoTest (gap in [0.0012, 0.0013] GeV) with its own guard, axiom check and a failing tightened-bound mutant."
+   }
+  ],
+  "statements_changed": "none; one theorem added (zPartialWidth_neutrino_vs_neutrinoTest), all edits to existing declarations are docstrings, PLAIN and @dashboard text"
+ },
+ "events_note": "9 events in round 1 under investigation id z_boson_width (the first proved event says 22 theorems; the true count was 27), 3 repair-round events under the task id."
 }

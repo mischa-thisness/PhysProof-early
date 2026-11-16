@@ -6,8 +6,8 @@ phase: 4
 difficulty: medium
 blocks:
 blockedBy: particle_zoo_test, asymptotic_freedom_test, top_quark_test
-desc: Sums the improved-Born partial widths Γ(Z → f f̄) = N_c G_F M_Z³ (g_V² + g_A²)/(6√2π) over the open channels (N_ν neutrinos, three charged leptons, u, c, d, s, b; the top is kinematically closed), with sin²θ in the effective leptonic scheme. Proves that the [2, 3] GeV band on the Z width node admits exactly N_ν ∈ {1, …, 6} (an iff over all naturals, at tree level and with the QCD factor), and that with the first-order QCD factor (1 + α_s/π) on the hadronic channels only N_ν = 3 lies within 0.08 GeV of the measured 2.4955 GeV.
-relevance: The measured Z width is the classic count of light neutrino species, but the node's [2, 3] GeV band is six neutrino steps wide, so passing it says nothing about N_ν. This module computes what the band would have to be to test the count, and shows the count the width actually picks.
+desc: Sums the improved-Born partial widths Γ(Z → f f̄) = N_c G_F M_Z³ (g_V² + g_A²)/(6√2π) over the open channels (N_ν neutrinos, three charged leptons, u, c, d, s, b; the top is kinematically closed), with sin²θ in the effective leptonic scheme. Proves that the [2, 3] GeV band on the Z width node admits exactly N_ν ∈ {1, …, 6} (an iff over all naturals, at tree level and with the QCD factor), and that only N_ν = 3 lies within 0.08 GeV of the measured 2.4955 GeV. The tree-level sum already selects 3 at that window, by a margin of 0.006 GeV (zWidthTree_selects_three); the first-order QCD factor (1 + α_s/π) on the hadronic channels shrinks the N_ν = 3 residual from 0.074 to 0.011 GeV (zWidth_corrected_selects_three) rather than creating the selection.
+relevance: The measured Z width is the classic count of light neutrino species, but the node's [2, 3] GeV band is six neutrino steps wide, so passing it says nothing about N_ν. This module shows that a 0.08 GeV window around the measurement, a chosen resolution just under half the 0.166 GeV neutrino step, does single out N_ν = 3; it does not derive a required band width.
 diffRationale: Exact rational interval arithmetic; π and √2 enter through Mathlib's six-digit π bounds and squared rational brackets for √2. Every N_ν statement is an affine function of N_ν with two certified real coefficients.
 ref: PDG 2024 Z-boson review (Grünewald & Gurtu), eq. (55.7); LEP/SLD Z-pole combination, Phys. Rept. 427 (2006) 257; Chetyrkin, Kühn & Kwiatkowski, Phys. Rept. 277 (1996) 189
 -/
@@ -19,9 +19,12 @@ and each light neutrino species adds the same coin, about 0.166 GeV. Weigh the
 bag (measure the width) and you can count the neutrino coins, but only if the
 scale is read more finely than one coin. The project's existing check accepted
 any reading between 2 and 3 GeV, a window six coins wide: one to six neutrino
-species all pass. Adding the leading strong-force correction to the quark coins
-brings the three-species prediction to 2.484 GeV against the measured 2.4955,
-and then three is the only count within 0.08 GeV.
+species all pass. Read to 0.08 GeV instead, even the bare sum already puts three
+closest: 2.422 GeV for three species, 0.074 GeV below the measured 2.4955, while
+four species miss by 0.092 GeV. Three wins, but only just. Adding the leading
+strong-force correction to the quark coins brings the three-species prediction to
+2.484 GeV and shrinks the gap to 0.011 GeV. The correction makes the fit close; it
+does not change which count wins.
 confidence: 80
 breaks: The coins are not exactly fixed: the prediction leaves out QED, electroweak-vertex, quark-mass and higher-order QCD corrections, and the remaining 0.011 GeV gap is about five times the experimental error. The count is decided by the coin size (0.166 GeV) being much larger than that gap, not by the prediction matching the measurement to its own precision.
 -/
@@ -70,6 +73,12 @@ treated as massless.
 * `zWidth_corrected_selects_three`: with `(1 + α_s/π)` on the hadronic channels,
   `|zWidthCorrected n − 2.4955| ≤ 0.08 ↔ n = 3` for every natural `n`
   (2.484 GeV for `n = 3`, against 2.319 and 2.650 for `n = 2` and `4`).
+* `zWidthTree_selects_three`: the bare tree-level sum already satisfies the same iff,
+  `|zWidthTree n − 2.4955| ≤ 0.08 ↔ n = 3`, by a margin of 0.006 GeV (residual 0.074
+  for `n = 3`, 0.092 for `n = 4`). The QCD factor shrinks the residual; it does not
+  create the selection.
+* `zPartialWidth_neutrino_vs_neutrinoTest`: the improved-Born `Γ_ν` here is 0.0012 to
+  0.0013 GeV below the `Γ_ν = 0.1671 GeV` that `NeutrinoTest` uses for the same channel.
 * `zWidthTree_misses_measurement`: without the QCD factor every `N_ν` misses the
   measurement by more than 0.07 GeV; `zWidthCorrected_three_residual`: with it the
   `N_ν = 3` residual is between 0.011 and 0.012 GeV.
@@ -89,6 +98,14 @@ treated as massless.
   vertex, fermion-mass effects and higher QCD orders are all omitted. Their combined
   size shows up as the 0.011 GeV residual, about 4.8 times the experimental error, so
   this is not a precision test of the Standard Model.
+* Two numbers for one quantity: `NeutrinoTest` (`neutrino_w5_zInvisibleWidthGeV`, used
+  with `gamma_nu_gev = 0.1671`) takes the full Standard Model `Γ(Z → ν ν̄) = 0.1671 GeV`
+  per species, while the improved-Born value here is `Γ_unit/2 ≈ 0.1659 GeV`. The
+  difference, 0.0012 GeV or about 0.7 % (`zPartialWidth_neutrino_vs_neutrinoTest`), is
+  the electroweak normalisation `ρ_ν` that this module sets to 1: in PDG eq. (55.7) the
+  neutrino width carries no QED or QCD radiator, so within that formula the gap is the
+  factor `ρ_ν` (implied `ρ_ν ≈ 1.007`). That attribution is cited, not proved; the
+  kernel checks only the size of the gap.
 * Apart from `zWidth_corrected_selects_three_robust`, the theorems use the central values
   of the inputs. That theorem covers `sin²θ`, `α_s` and the measured width over their
   ±3σ boxes; the errors of `G_F` (relative `5·10⁻⁷`) and `M_Z` (relative `2·10⁻⁵`) are
@@ -334,6 +351,19 @@ theorem qcdShiftUnit_bounds :
   · rw [le_div_iff₀ Real.pi_pos]; nlinarith
   · rw [div_le_iff₀ Real.pi_pos]; nlinarith
 
+/-- **Cross-check against `NeutrinoTest`.** That module evaluates the invisible width with
+    the full Standard Model per-species value `Γ_ν = 0.1671 GeV`
+    (`neutrino_w5_zInvisibleWidthGeV _ (1671 / 10000)`). The improved-Born neutrino width
+    here, `Γ_unit/2`, is smaller by between 0.0012 and 0.0013 GeV (about 0.7 %). Within
+    PDG eq. (55.7) the neutrino channel has no QED or QCD radiator, so the gap is the
+    electroweak factor `ρ_ν` set to 1 here (implied `ρ_ν ≈ 1.007`); that attribution is
+    cited, not proved. -/
+theorem zPartialWidth_neutrino_vs_neutrinoTest :
+    (1671 / 10000 : ℝ) - zPartialWidth .neutrino ∈ Set.Icc (12 / 10000 : ℝ) (13 / 10000) := by
+  obtain ⟨g1, g2⟩ := zWidthUnit_bounds
+  rw [zPartialWidth_neutrino, Set.mem_Icc]
+  constructor <;> linarith
+
 /-- The measured width `Γ_Z = 2.4955 GeV` as a real number. -/
 theorem z_boson_width_value : (z_boson_width.value : ℝ) = 24955 / 10000 := by
   norm_num [z_boson_width]
@@ -417,7 +447,9 @@ theorem zWidth_band_does_not_select_three :
     QCD factor on the hadronic channels, for every natural `n`,
     `|zWidthCorrected n − 2.4955| ≤ 0.08 ↔ n = 3`. Widths: 2.319 (`n = 2`),
     2.484 (`n = 3`), 2.650 (`n = 4`) GeV. The window 0.08 GeV is just under half the
-    per-species step `Γ_ν = 0.1659 GeV`. -/
+    per-species step `Γ_ν = 0.1659 GeV`. The QCD factor is not what makes the selection:
+    the bare tree-level sum passes the same iff (`zWidthTree_selects_three`, margin
+    0.006 GeV); the factor shrinks the `n = 3` residual from 0.074 to 0.011 GeV. -/
 theorem zWidth_corrected_selects_three (n : ℕ) :
     |zWidthCorrected n - (z_boson_width.value : ℝ)| ≤ 8 / 100 ↔ n = 3 := by
   obtain ⟨g1, g2⟩ := zWidthUnit_bounds
@@ -650,7 +682,9 @@ example (n : ℕ) : |zWidthCorrected n - (z_boson_width.value : ℝ)| ≤ 8 / 10
 
 /-- **The verdict in one statement.** The `[2, 3] GeV` band is passed by exactly the
     neutrino counts `1, …, 6`, while the QCD-corrected sum of partial widths is within
-    0.08 GeV of the measured `Γ_Z` for `N_ν = 3` and for no other natural number. -/
+    0.08 GeV of the measured `Γ_Z` for `N_ν = 3` and for no other natural number. The
+    second conjunct also holds without the QCD factor (`zWidthTree_selects_three`), with
+    a 0.006 GeV margin instead of 0.069 GeV. -/
 theorem zWidth_generation_count_verdict :
     (∀ n : ℕ, zWidthTree n ∈ Set.Icc (2 : ℝ) 3 ↔ 1 ≤ n ∧ n ≤ 6) ∧
     (∀ n : ℕ, |zWidthCorrected n - (z_boson_width.value : ℝ)| ≤ 8 / 100 ↔ n = 3) :=
@@ -692,6 +726,7 @@ assert_pure_kernel zWidthCorrected_eq
 assert_pure_kernel pi_bracket
 assert_pure_kernel zWidthUnit_bounds
 assert_pure_kernel qcdShiftUnit_bounds
+assert_pure_kernel zPartialWidth_neutrino_vs_neutrinoTest
 assert_pure_kernel z_boson_width_value
 assert_pure_kernel zWidthTree_three_mem
 assert_pure_kernel zWidth_band_admits_one_to_six
