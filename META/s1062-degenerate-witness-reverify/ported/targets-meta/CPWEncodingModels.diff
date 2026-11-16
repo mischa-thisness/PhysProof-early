@@ -1,0 +1,10 @@
+--- verbatim/targets-meta/CPWEncodingModels.lean
++++ ported/targets-meta/CPWEncodingModels.lean
+@@ -1,4 +1,7 @@
+ import PhysProof.Targets.SpectralGapUndecidability
++-- s1062 port (Lean 4.36-rc2): `open private` is Batteries syntax, no longer reached
++-- transitively through the import above.
++import Batteries.Tactic.OpenPrivate
+ 
+ set_option autoImplicit false
+ 
