@@ -1,0 +1,545 @@
+{
+ "task": "claude-hulse-taylor-peters-mathews-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/hulse-taylor-peters-mathews-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/CosmologyGravity/HulseTaylorPetersMathews.lean",
+   "sha256": "68baa4c3e9013531f14375817c06af4e67b75f501dbbfda578ee89091fa28fdf",
+   "lines": 1119
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hulse-taylor-peters-mathews-2026-11-15 PhysProof/Validation/CosmologyGravity/HulseTaylorPetersMathews.lean",
+   "exit_code": 0,
+   "output_tail": "PhysProof.hulse_taylor_ratio_matches_derived_pbdot :\n  |hulseTaylorPbdotIntr / hulseTaylorPbdotGR - ↑hulse_taylor_ratio.value| < ↑hulse_taylor_ratio.uncertainty ∧\n    hulseTaylorPbdotIntr / hulseTaylorPbdotGR ∈ hulse_taylor_ratio.interval\nPhysProof.hulse_taylor_derived_ratio_gr_offset :\n  12 / 10 * ↑hulse_taylor_ratio.uncertainty < 1 - hulseTaylorPbdotIntr / hulseTaylorPbdotGR ∧\n    1 - hulseTaylorPbdotIntr / hulseTaylorPbdotGR < 121 / 100 * ↑hulse_taylor_ratio.uncertainty\nPhysProof.hulse_taylor_ratio_central_needs_rounding_edge {p : ℝ} (hp : 99825 / 10 ^ 5 ≤ p / hulseTaylorPbdotGR) :\n  p < -(23984 / 10 ^ 16)\nPhysProof.hulseTaylor_printedMasses_miss_printed_pbdotGR :\n  -(240258 / 10 ^ 17) < petersMathewsPbdot hulseTaylorTsun hulseTaylorPb hulseTaylorEcc (1438 / 1000) (1390 / 1000)\nPhysProof.hulseTaylorTsun_matches_sunGravParam :\n  |hulseTaylorTsun - ↑sunGravParam_m3_s2 / ↑speedOfLight_m_s ^ 3| < 2 / 10 ^ 15",
+   "note": "Review round 2 re-run after the two docstring edits (no statement changed). Exit code 0; the output is 55 lines, all of them the #check block, and contains no line with 'error', 'warning' or 'sorry'. All 26 assert_pure_kernel guards elaborate; each throws on any non-standard axiom. (Earlier records said 22 guards: that was the count at 4e85d270d; 7d323fbef added 3 and the repair round 1.)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hulse-taylor-peters-mathews-2026-11-15 .scratch-work/HTAxioms3.lean  (review round 2: the edited module, its first 1118 lines, plus #print axioms for all 57 theorems and the closing 'end PhysProof'; untracked scratch)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.hulse_taylor_ratio_central_reachable_within_rounding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.hulseTaylor_printedMasses_pbdot_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.hulseTaylor_printedMasses_miss_printed_pbdotGR' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.hulseTaylorTsun_matches_sunGravParam' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "note": "Review round 2. Exit code 0. All 57 '#print axioms' results parse to exactly [propext, Classical.choice, Quot.sound] (checked by script; one result wraps across three lines in the output); no line contains 'error', 'warning' or 'sorry'."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hulse-taylor-peters-mathews-2026-11-15 .scratch-work/HTMutants.lean  (the module plus 5 mutants; untracked scratch)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/HTMutants.lean:1077:40: error: failed to prove positivity/nonnegativity/nonzeroness\n.scratch-work/HTMutants.lean:1085:18: error: linarith failed to find a contradiction\ncase right\nh1 : 99807 / 10 ^ 5 < hulseTaylorPbdotIntr / hulseTaylorPbdotGR\nh2 : hulseTaylorPbdotIntr / hulseTaylorPbdotGR < 99808 / 10 ^ 5\nhval : ↑hulse_taylor_ratio.value = 9983 / 10000\na✝ : 1 / 10 ^ 4 ≤ 9983 / 10000 - hulseTaylorPbdotIntr / hulseTaylorPbdotGR\n⊢ False\nfailed\n.scratch-work/HTMutants.lean:1095:18: error: linarith failed to find a contradiction\ncase right\nh1 : -(24026303 / 10 ^ 19) < hulseTaylorPbdotGR\nh2 : hulseTaylorPbdotGR < -(24026301 / 10 ^ 19)\nhf1 : 118568366881704 / 10 ^ 13 < petersMathewsEnhancement hulseTaylorEcc\nhf2 : petersMathewsEnhancement hulseTaylorEcc < 118568366881705 / 10 ^ 13\nhf : 0 < petersMathewsEnhancement hulseTaylorEcc\na✝ : -(24026301 / 10 ^ 19) * petersMathewsEnhancement hulseTaylorEcc ≤ hulseTaylorPbdotGR\n⊢ False\nfailed\n.scratch-work/HTMutants.lean:1101:18: error: linarith failed to find a contradiction\ncase left\nh1 : -(24026303 / 10 ^ 19) < hulseTaylorPbdotGR\nh2 : hulseTaylorPbdotGR < -(24026301 / 10 ^ 19)\na✝ : hulseTaylorPbdotGR ≤ -(24022 / 10 ^ 16)\n⊢ False\nfailed\n.scratch-work/HTMutants.lean:1108:2: error: linarith failed to find a contradiction\nh1 : -(24022 / 10 ^ 16) < petersMathewsPbdot hulseTaylorTsun hulseTaylorPb hulseTaylorEcc (1438 / 1000) (1390 / 1000)\nh2 : petersMathewsPbdot hulseTaylorTsun hulseTaylorPb hulseTaylorEcc (1438 / 1000) (1390 / 1000) < -(24020 / 10 ^ 16)\na✝ : -(240258 / 10 ^ 17) ≤ petersMathewsPbdot hulseTaylorTsun hulseTaylorPb hulseTaylorEcc (1438 / 1000) (1390 / 1000)\n⊢ False\nfailed",
+   "note": "Original round, file at 7d323fbef contents. Failure was expected: all 5 mutants are rejected (see controls M1-M5)."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hulse-taylor-peters-mathews-2026-11-15 .scratch-work/HTMutants2.lean  (the repaired module plus repair-round mutants R1 and R2; untracked scratch)",
+   "exit_code": 1,
+   "output_tail": "PhysProof.hulse_taylor_ratio_central_needs_rounding_edge {p : ℝ} (hp : 99825 / 10 ^ 5 ≤ p / hulseTaylorPbdotGR) :\n  p < -(23984 / 10 ^ 16)\nPhysProof.hulseTaylor_printedMasses_miss_printed_pbdotGR :\n  -(240258 / 10 ^ 17) < petersMathewsPbdot hulseTaylorTsun hulseTaylorPb hulseTaylorEcc (1438 / 1000) (1390 / 1000)\nPhysProof.hulseTaylorTsun_matches_sunGravParam :\n  |hulseTaylorTsun - ↑sunGravParam_m3_s2 / ↑speedOfLight_m_s ^ 3| < 2 / 10 ^ 15\n.scratch-work/HTMutants2.lean:1126:2: error: linarith failed to find a contradiction\nh1 : 99807 / 10 ^ 5 < hulseTaylorPbdotIntr / hulseTaylorPbdotGR\nh2 : hulseTaylorPbdotIntr / hulseTaylorPbdotGR < 99808 / 10 ^ 5\nhunc : ↑hulse_taylor_ratio.uncertainty = 16 / 10000\na✝ : 16 / 10000 ≤ 1 - hulseTaylorPbdotIntr / hulseTaylorPbdotGR\n⊢ False\nfailed\n.scratch-work/HTMutants2.lean:1134:46: error: failed to prove positivity/nonnegativity/nonzeroness",
+   "note": "Failure was expected. R1 (GR within one stored uncertainty of the derived ratio) fails in linarith. R2 (pkMasses_unique without m2 > 0) fails at positivity; it repeats M1 and is not counted as a new control."
+  }
+ ],
+ "axioms": {
+  "PhysProof.PetersMathews.period_rpow_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.PetersMathews.mul_sqrt_rpow_five_thirds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.PetersMathews.mul_sqrt_rpow_two_thirds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.PetersMathews.pi_bounds_d20": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.PetersMathews.mul4_lt_mul4": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.PetersMathews.rpow_five_thirds_gt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.PetersMathews.rpow_five_thirds_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.petersMathewsPbdot_massFraction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.periastronAdvanceGR_massFraction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.einsteinDelayGR_massFraction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.pkTotalMass_scale": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.pkVelocitySq_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.pkTotalMass_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.pkCompanionFraction_quadratic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.pkMassFunctionK_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.pkMasses_solve_postKeplerian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.periastronAdvanceGR_totalMass_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.pkMasses_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.pkMasses_mirror_solve": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.petersMathewsPbdot_pk": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.petersMathewsEnhancement_eq_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.petersMathewsEnhancement_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorEcc_sq_lt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorEcc_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorPb_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorTsun_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorOmegaDot_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorGamma_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_velocitySq_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_massFunctionK_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_oneSubEccSq_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_enhancement_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_sqrtVelocitySq_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_velocityFactor_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_sqrtDisc_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_fractionProduct_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorPbdotGR_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorPbdotGR_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorPbdotGR_within_printed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorPbdotGR_Tsun_independent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_totalMass_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_companionFraction_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorCompanionMass_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorPulsarMass_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorMasses_round_to_printed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorMasses_solve_postKeplerian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorPbdot_of_postKeplerian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_mirror_solution_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorPbdotIntr_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_derived_ratio_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulse_taylor_ratio_matches_derived_pbdot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulse_taylor_derived_ratio_gr_offset": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulse_taylor_ratio_central_needs_rounding_edge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulse_taylor_ratio_central_reachable_within_rounding": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_printedMasses_pbdot_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylor_printedMasses_miss_printed_pbdotGR": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hulseTaylorTsun_matches_sunGravParam": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "hulseTaylor_printedMasses_miss_printed_pbdotGR",
+   "kind": "proved negative control (in module)",
+   "expected": "The naive premise is false: the cited formula at the printed rounded masses 1.438/1.390 does not reproduce -2.40263e-12.",
+   "observed": "Proved. petersMathewsPbdot at (1.438, 1.390) lies in (-2.4022, -2.4020)e-12. That is above -2.40258e-12, the upper end of the paper's printed (-2.40263 +- 0.00005)e-12."
+  },
+  {
+   "name": "pkMasses_mirror_solve / hulseTaylor_mirror_solution_exists",
+   "kind": "proved negative control (in module)",
+   "expected": "Dropping m2 > 0 from pkMasses_unique makes the statement false.",
+   "observed": "Proved. The mirror root X' = -1 - X gives an exact solution of Eqs. 16-17 with m2 < 0, both for general inputs and on the WH2016 data."
+  },
+  {
+   "name": "M1 mutant_unique_drop_hm2",
+   "kind": "mutant (drop hypothesis m2 > 0)",
+   "expected": "fail",
+   "observed": "error: failed to prove positivity/nonnegativity/nonzeroness. The missing 0 < m2 cannot be supplied, and the statement is false by pkMasses_mirror_solve."
+  },
+  {
+   "name": "M2 mutant_ratio_equals_stored_central",
+   "kind": "mutant (claim the derived ratio is within 1e-4 of the stored 0.9983)",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction (case right). The derived ratio is in (0.99807, 0.99808), so 0.9983 - ratio > 1e-4."
+  },
+  {
+   "name": "M3 mutant_no_enhancement",
+   "kind": "mutant (divide out the eccentricity factor f(e) ~ 11.857)",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction (case right). The circular-orbit rate is about -0.2026e-12, not -2.4026e-12."
+  },
+  {
+   "name": "M4 mutant_derived_equals_rounded_mass_window",
+   "kind": "mutant (assert the derived value lies in the rounded-mass window)",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction (case left). From Pbdot_GR < -2.4026301e-12 the claim -2.4022e-12 < Pbdot_GR is false."
+  },
+  {
+   "name": "M5 mutant_printed_masses_reproduce_paper",
+   "kind": "mutant (assert the naive premise)",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction. The rounded-mass rate is in (-2.4022, -2.4020)e-12, not below -2.40258e-12."
+  },
+  {
+   "name": "tropical-year convention",
+   "kind": "numerical observation (floating point, not Lean)",
+   "expected": "A different 'yr' convention should not reproduce the paper.",
+   "observed": "365.2422 d gives Pbdot_GR = -2.402757e-12, outside -2.40263 +- 0.00005. 365.25 d gives -2.4026302e-12."
+  },
+  {
+   "name": "R1 mutant_R1_gr_within_1sigma_of_derived",
+   "kind": "mutant (claim GR ratio 1 lies within one stored uncertainty of the derived ratio; the misreading in the explain event)",
+   "expected": "fails",
+   "observed": "error: linarith failed to find a contradiction; h1 : 99807 / 10 ^ 5 < hulseTaylorPbdotIntr / hulseTaylorPbdotGR, h2 : ... < 99808 / 10 ^ 5, a : 16 / 10000 <= 1 - hulseTaylorPbdotIntr / hulseTaylorPbdotGR |- False"
+  },
+  {
+   "name": "real-cube-root counterexample to \"Eq. 16 forces M > 0\"",
+   "kind": "numerical observation (floating point, not Lean): .scratch-work/cuberoot_mirror.py",
+   "expected": "a solution of Eqs. 16-17 with M < 0 and m2 > 0 exists when (m1+m2)^(2/3) is read as a real cube root squared",
+   "observed": "positive root: m1 = 1.43786456681  m2 = 1.39049574349\nreal-cube-root solution: m1 = -7.04721636409  m2 = 4.21885605379  M = -2.8283603103\n  eq16 rel. residual: 1.7693e-16\n  eq17 rel. residual: -1.0069e-15\n  under Mathlib rpow, eq16 at that point / omdot = -0.5\nreview round 2 (.scratch-work/pm_mirror.py, real cube roots throughout): Peters-Mathews Pbdot at the positive root = -2.4026302117e-12; at the M < 0 solution = -3.5728238228e-11"
+  }
+ ],
+ "declarations": [
+  "PhysProof.PetersMathews.period_rpow_neg",
+  "PhysProof.PetersMathews.mul_sqrt_rpow_five_thirds",
+  "PhysProof.PetersMathews.mul_sqrt_rpow_two_thirds",
+  "PhysProof.PetersMathews.pi_bounds_d20",
+  "PhysProof.PetersMathews.mul4_lt_mul4",
+  "PhysProof.PetersMathews.rpow_five_thirds_gt",
+  "PhysProof.PetersMathews.rpow_five_thirds_lt",
+  "PhysProof.petersMathewsEnhancement",
+  "PhysProof.petersMathewsPbdot",
+  "PhysProof.periastronAdvanceGR",
+  "PhysProof.einsteinDelayGR",
+  "PhysProof.pkVelocitySq",
+  "PhysProof.pkTotalMass",
+  "PhysProof.pkMassFunctionK",
+  "PhysProof.pkCompanionFraction",
+  "PhysProof.pkCompanionMass",
+  "PhysProof.pkPulsarMass",
+  "PhysProof.petersMathewsPbdot_massFraction",
+  "PhysProof.periastronAdvanceGR_massFraction",
+  "PhysProof.einsteinDelayGR_massFraction",
+  "PhysProof.pkTotalMass_scale",
+  "PhysProof.pkVelocitySq_pos",
+  "PhysProof.pkTotalMass_pos",
+  "PhysProof.pkCompanionFraction_quadratic",
+  "PhysProof.pkMassFunctionK_nonneg",
+  "PhysProof.pkMasses_solve_postKeplerian",
+  "PhysProof.periastronAdvanceGR_totalMass_pos",
+  "PhysProof.pkMasses_unique",
+  "PhysProof.pkMasses_mirror_solve",
+  "PhysProof.petersMathewsPbdot_pk",
+  "PhysProof.petersMathewsEnhancement_eq_sqrt",
+  "PhysProof.petersMathewsEnhancement_zero",
+  "PhysProof.hulseTaylorPbDays",
+  "PhysProof.hulseTaylorPb",
+  "PhysProof.hulseTaylorEcc",
+  "PhysProof.hulseTaylorOmegaDotDegPerYr",
+  "PhysProof.julianYearSeconds",
+  "PhysProof.hulseTaylorOmegaDot",
+  "PhysProof.hulseTaylorGamma",
+  "PhysProof.hulseTaylorTsun",
+  "PhysProof.hulseTaylorPulsarMass",
+  "PhysProof.hulseTaylorCompanionMass",
+  "PhysProof.hulseTaylorPbdotGR",
+  "PhysProof.hulseTaylorEcc_sq_lt_one",
+  "PhysProof.hulseTaylorEcc_pos",
+  "PhysProof.hulseTaylorPb_pos",
+  "PhysProof.hulseTaylorTsun_pos",
+  "PhysProof.hulseTaylorOmegaDot_pos",
+  "PhysProof.hulseTaylorGamma_pos",
+  "PhysProof.hulseTaylor_velocitySq_eq",
+  "PhysProof.hulseTaylor_massFunctionK_eq",
+  "PhysProof.hulseTaylor_oneSubEccSq_eq",
+  "PhysProof.hulseTaylor_enhancement_bounds",
+  "PhysProof.hulseTaylor_sqrtVelocitySq_bounds",
+  "PhysProof.hulseTaylor_velocityFactor_bounds",
+  "PhysProof.hulseTaylor_sqrtDisc_bounds",
+  "PhysProof.hulseTaylor_fractionProduct_bounds",
+  "PhysProof.hulseTaylorPbdotGR_eq",
+  "PhysProof.hulseTaylorPbdotGR_mem",
+  "PhysProof.hulseTaylorPbdotGR_within_printed",
+  "PhysProof.hulseTaylorPbdotGR_Tsun_independent",
+  "PhysProof.hulseTaylor_totalMass_bounds",
+  "PhysProof.hulseTaylor_companionFraction_bounds",
+  "PhysProof.hulseTaylorCompanionMass_mem",
+  "PhysProof.hulseTaylorPulsarMass_mem",
+  "PhysProof.hulseTaylorMasses_round_to_printed",
+  "PhysProof.hulseTaylorMasses_solve_postKeplerian",
+  "PhysProof.hulseTaylorPbdot_of_postKeplerian",
+  "PhysProof.hulseTaylor_mirror_solution_exists",
+  "PhysProof.hulseTaylorPbdotObs",
+  "PhysProof.hulseTaylorPbdotGal",
+  "PhysProof.hulseTaylorPbdotIntr",
+  "PhysProof.hulseTaylorPbdotIntr_eq",
+  "PhysProof.hulseTaylor_derived_ratio_mem",
+  "PhysProof.hulse_taylor_ratio_matches_derived_pbdot",
+  "PhysProof.hulse_taylor_derived_ratio_gr_offset",
+  "PhysProof.hulse_taylor_ratio_central_needs_rounding_edge",
+  "PhysProof.hulse_taylor_ratio_central_reachable_within_rounding",
+  "PhysProof.hulseTaylor_printedMasses_pbdot_mem",
+  "PhysProof.hulseTaylor_printedMasses_miss_printed_pbdotGR",
+  "PhysProof.hulseTaylorTsun_matches_sunGravParam"
+ ],
+ "root_import": "PhysProof.Validation.CosmologyGravity.HulseTaylorPetersMathews",
+ "source_verification": {
+  "document": "Weisberg & Huang, 'Relativistic Measurements from Timing the Binary Pulsar PSR B1913+16', arXiv:1606.02744v1, the accepted manuscript ('Accepted by APJ 2016 Jun 1'). Journal: ApJ 829, 55, doi:10.3847/0004-637X/829/1/55.",
+  "fetched": "Session 1061, via WebFetch from https://arxiv.org/pdf/1606.02744; text extracted with pdftotext -layout.",
+  "sha256": "5461a5ed567117a4ba16b3d536423c33c0cdfeeaa2c3388f5bf5b89b7c91e0c1",
+  "values_read": {
+   "Table 2": "P_b (d) 0.322997448918(3); e 0.6171340(4); <omega-dot> (deg/yr) 4.226585(4); gamma, in a row labelled '(ms)', 0.004307(4); Pbdot_obs -2.423(1)e-12",
+   "Sec. 3.1 after Eq. 3": "T_sun = G M_sun/c^3 = 4.925490947 microseconds",
+   "Sec. 4.1": "Pbdot_gal = -(0.025 +- 0.004)e-12; Pbdot_intr = -(2.398 +- 0.004)e-12 (Eq. 15)",
+   "Sec. 4.3": "m1 = 1.438 +- 0.001, m2 = 1.390 +- 0.001 (from Eqs. 16-17)",
+   "Sec. 5.1": "Eq. 22 (Peters-Mathews); Pbdot_GR = (-2.40263 +- 0.00005)e-12; Eq. 23 and the abstract give the ratio 0.9983 +- 0.0016"
+  },
+  "stored_row_check": "PrecisionGRTest.hulse_taylor_ratio (0.9983, 0.0016) matches the abstract and Eq. 23 of this manuscript. It was not edited."
+ },
+ "limitations": [
+  "The Peters-Mathews formula (Eq. 22) and the 1PN periastron-advance and Einstein-delay formulas (Eqs. 16-17) are cited definitions. Nothing in Lean derives them from Einstein's field equations.",
+  "Only central values are used. The paper's +-0.00005e-12 comes from covariance propagation and is not reproduced, and the printed mass uncertainty of +-0.001 is not propagated.",
+  "Two unit conventions are assumptions, chosen because they reproduce the printed values. 'deg/yr' is taken as the Julian year (365.25 d). Table 2's gamma row is labelled '(ms)' with the value 0.004307, but it is read in seconds; read in ms, the companion mass would come out near 0.002 M_sun.",
+  "Pbdot_gal, the Galactic-acceleration correction, is quoted, not derived. The ratio's numerator is the paper's Pbdot_obs - Pbdot_gal computed on printed rounded numbers.",
+  "The derived ratio is 0.99807, not the stored 0.9983. A ratio of at least 0.99825 requires the unrounded intrinsic decay to be below -2.3984e-12, the top tenth of the rounding window of the printed -2.398 (proved). Which unrounded value the authors used is not known. The stored ratio is not edited.",
+  "The values were checked against the arXiv accepted manuscript v1, not the typeset ApJ version.",
+  "The rate is leading-order (quadrupole) GR only; higher-PN radiation reaction is not included.",
+  "pkMasses_unique and periastronAdvanceGR_totalMass_pos exclude m1+m2 < 0 only through Mathlib's rpow convention for a negative base (a cos(2 pi/3) = -1/2 factor). With a real cube root, (m1+m2)^(2/3) > 0 for m1+m2 < 0, and on the WH2016 data Eqs. 16-17 have another exact solution with m2 > 0: M = -2.8284, m1 = -7.0472, m2 = 4.2189 (floating-point check, residuals 2e-16 and 1e-15; not a Lean theorem). Physically, M > 0 therefore remains an assumption; the module header, the pkMasses_unique and periastronAdvanceGR_totalMass_pos docstrings and (review round 2) the hulseTaylorPbdot_of_postKeplerian docstring now say so. At that M < 0 point the Peters-Mathews formula, read with real cube roots, gives about -3.57e-11, not -2.40263e-12.",
+  "No @dashboard or @experiment block was added; the header follows HawkingRadiatedEnergy.lean's plain module docstring. A new dashboard row would change a public benchmark count, which is for the integrator or Mischa to decide.",
+  "The pre-commit hook printed a non-blocking .sorry-db drift WARN. .sorry-db lies outside the owned paths and was not touched, and this module contains no sorry.",
+  "The derived ratio 0.99807 lies inside the stored 0.9983 +- 0.0016. That does not put GR's ratio 1 within one uncertainty: hulse_taylor_derived_ratio_gr_offset proves 1.2 sigma < 1 - ratio < 1.21 sigma (sigma = 0.0016, the paper's uncertainty used as a yardstick, nothing propagated), and PrecisionGRTest's gr_prediction_not_mem_hulse_taylor_1sigma / hulse_taylor_gr_deviation_eq put 1 at 17/16 sigma above the stored 0.9983, inside 2 sigma.",
+  "emit.sh truncates every message at 600 characters. All nine original-round events were cut at 600, so their closing scope sentences are missing from the feed: the explain, connection, struggle and proved events among them. The repair-round events (error 528b3675, discovery 491cfe88, pattern 565bd3a9, proved a3cb46e6) were each checked under 600 characters and are stored whole. Event 528b3675 was emitted as type error, which emit.sh routes to the lifecycle channel; the dashboard's default cognition lens (FEED_COGNITIVE_TYPES / COGNITIVE_API_TYPES) does not include error, so a default-feed reader never sees it. Review round 2 re-posted the correction as discovery event 40b9e6f1 (542 characters, channel activity, stored whole)."
+ ],
+ "uncertainty": "Low for the kernel results: everything elaborates and every axiom is standard. Medium-low for the transcription. The values were read from the pdftotext output of the fetched PDF. The closed-form chain independently reproduces the paper's printed m1 and m2 to 3 decimals and Pbdot_GR to 6 significant figures, which is a strong cross-check on the digits and the unit conventions. Remaining risk: the typeset journal version could differ from arXiv v1 in some digit; the two were not compared. Feed record: the original connection event (3aa55706) quoted a 21,000-light-year distance that is not from WH2016 and was not verified, and the explain event (236d2c7d) said the measured rate agreed 'within its error bar', which a reader takes as GR within 1 sigma. No original-round event corrected either: the struggle event (ec5b0ff4) was cut at 600 characters and never mentions the distance, so an earlier version of this receipt was wrong to say it did. The repair-round event 528b3675-1dfd-4aa2-95b9-2137c1a463a3 corrects both in its text (the distance is unverified and not from WH2016; GR's ratio 1 sits 1.06 sigma above the stored ratio, inside 2 sigma, and 1.2 sigma above the derived one; the formulas are cited, and only central values are used). But it was emitted as type error, which emit.sh routes to the lifecycle channel, and the feed's default cognition lens hides that type, so a default-feed reader never saw the correction. Review round 2 emitted discovery event 40b9e6f1-ed00-4b1f-b88a-5cad583e1809 (cognitive type, activity channel, 542 characters, stored whole). It names 528b3675 as hidden, says the 21,000-light-year distance in 3aa55706 is unverified and not from WH2016, says that event's 'exactly one prediction' also needs total mass > 0 as a physical assumption, and gives GR's ratio 1 as 1.06 sigma above the stored 0.9983 (inside 2 sigma) and 1.2 sigma above the derived 0.99807.",
+ "events_emitted": 14,
+ "repair_round": {
+  "base_commit": "72b6a5430aaf2741dac5de5d2118c650c51fef29",
+  "issues_fixed": [
+   "major (claims): receipt said a later struggle event corrected the unverified 21,000-light-year distance; no stored event did (600-character truncation). Fixed by error event 528b3675 (487 characters, stored whole) and a rewritten uncertainty field. Review round 2: 528b3675 is type error, routed to the lifecycle channel, which the default cognition lens hides; the correction was re-posted on the cognitive stream as discovery event 40b9e6f1.",
+   "minor (claims): explain event's 'within its error bar' read as GR within 1 sigma. Fixed in event 528b3675 and by the new theorem hulse_taylor_derived_ratio_gr_offset plus a header clarification.",
+   "minor (claims): 'no sign is assumed for m1' / 'Eq. 16 forces M > 0' depends on Mathlib's rpow convention. Header bullet, pkMasses_unique and periastronAdvanceGR_totalMass_pos docstrings now carry the caveat; limitation rewritten; discovery event 491cfe88.",
+   "minor (kernel/records): guard count 22 was stale (25 at 72b6a5430, 26 after the repair round). Fixed in checks[0].note; pattern event 565bd3a9."
+  ],
+  "statements_changed": "None. No existing theorem statement or definition changed; one theorem was added (hulse_taylor_derived_ratio_gr_offset) and four docstring passages were extended.",
+  "events": [
+   "528b3675-1dfd-4aa2-95b9-2137c1a463a3 (error, depth 1)",
+   "491cfe88-0227-4975-821c-a4bf68e067b0 (discovery)",
+   "565bd3a9-e9c2-43e5-86d6-25699162d552 (pattern)",
+   "a3cb46e6-cf52-4756-9d00-b3287c5f7096 (proved)",
+   "40b9e6f1-ed00-4b1f-b88a-5cad583e1809 (discovery, review round 2)"
+  ]
+ },
+ "review_round_2": {
+  "base_commit": "3d6c3cb1e77eb698a23e25fb7e8011632fd696ff",
+  "issues": [
+   {
+    "lens": "kernel",
+    "severity": "minor",
+    "issue": "The repair-round correction 528b3675 was emitted as type error, which emit.sh routes to the lifecycle channel; the default cognition lens hides it, so a default-feed reader still saw the unverified 21,000-light-year distance (connection 3aa55706) and 'within its error bar' (explain 236d2c7d) uncorrected. The receipt said 528b3675 'corrects both' without saying it is hidden.",
+    "fix": "Emitted one correction, discovery event 40b9e6f1-ed00-4b1f-b88a-5cad583e1809 (542 characters counted before sending, under the 550 limit; stored whole; channel activity; depth 2; analogy confidence 70). It says 528b3675 went out as error and is hidden; the distance in 3aa55706 is unverified and not from WH2016; that event's 'exactly one prediction' also needs total mass > 0, a physical assumption; GR's ratio 1 sits 1.06 sigma above the stored 0.9983 (inside 2 sigma) and 1.2 sigma above the derived 0.99807. The reviewer suggested type calibration; the round's instructions limited a re-posted correction to discovery or explain, and discovery is in both FEED_COGNITIVE_TYPES and COGNITIVE_API_TYPES. Receipt: event added to repair_round.events, events_emitted 13 -> 14, uncertainty, issues_fixed[0] and the truncation limitation now say 528b3675 is an error/lifecycle event the default lens hides. No Lean change for this issue."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "The hulseTaylorPbdot_of_postKeplerian docstring said any masses with a positive companion mass solving Eqs. 16-17 give the same decay, without the caveat that m1 + m2 > 0 comes only from Mathlib's rpow convention for negative bases. With real cube roots the solution m1 = -7.0472, m2 = 4.2189 (M = -2.828) solves Eqs. 16-17 and gives Pbdot of about -3.6e-11.",
+    "fix": "Docstring only. hulseTaylorPbdot_of_postKeplerian now says '(and, physically, positive total mass: m1 + m2 > 0 follows from Eq. 16 only under Mathlib's rpow convention for negative bases; see pkMasses_unique)' and names the real-cube-root solution and its Peters-Mathews value of about -3.6e-11 as a floating-point check, not a theorem. The reviewer's figure was re-computed: -3.5728e-11 (.scratch-work/pm_mirror.py; the positive root gives -2.40263021e-12). The last sentence of the pkMasses_unique docstring now ends '(and, physically, the total mass as well)'. No statement or definition changed. File sha256 and line count (1114 -> 1119) updated in files[0]; checks[0] and checks[1] re-run on the edited file."
+   }
+  ],
+  "statements_changed": "None. Two docstrings changed; no theorem statement, definition or proof changed, and no sorry was added (the module's only 'sorry' token is in the header prose 'no `sorry`').",
+  "checks": [
+   "checks[0]: lean-check.sh on the module, exit 0, 55 lines of #check output, no error, warning or sorry line.",
+   "checks[1]: lean-check.sh on .scratch-work/HTAxioms3.lean, exit 0, 57 of 57 theorems print exactly [propext, Classical.choice, Quot.sound]."
+  ],
+  "events": [
+   "40b9e6f1-ed00-4b1f-b88a-5cad583e1809 (discovery, 542 characters)"
+  ]
+ }
+}
