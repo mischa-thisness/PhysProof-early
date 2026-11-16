@@ -1,0 +1,30 @@
+import PhysProof.Physics.QFT.FreeField.FreeScalarTimelikeNoncommutation
+
+namespace PhysProof.FreeScalarTimelikeNoncommutation
+open PauliJordan
+
+/-- Mutant M4: the naive variant "disjoint supports ⇒ commute", assumed as a
+hypothesis, yields `False` by the module's theorem. So the naive variant is
+refutable, and any attempt to prove it must fail. -/
+example (m : ℝ) (hm : 0 < m)
+    (naive : ∀ f g : SchwartzSpace4,
+      Disjoint (Function.support (f : Position → ℝ)) (Function.support (g : Position → ℝ)) →
+      ∀ Ψ ∈ scalarFPDomain m hm,
+        segalFieldFn m hm f (segalFieldFn m hm g Ψ) =
+          segalFieldFn m hm g (segalFieldFn m hm f Ψ)) : False :=
+  not_forall_disjoint_support_commute m hm naive
+
+/-- Mutant M4b: try to PROVE the naive variant from the in-tree spacelike
+locality theorem. Must fail: disjointness does not give the spacelike premise. -/
+example (m : ℝ) (hm : 0 < m) : ∀ f g : SchwartzSpace4,
+      Disjoint (Function.support (f : Position → ℝ)) (Function.support (g : Position → ℝ)) →
+      ∀ Ψ ∈ scalarFPDomain m hm,
+        segalFieldFn m hm f (segalFieldFn m hm g Ψ) =
+          segalFieldFn m hm g (segalFieldFn m hm f Ψ) := by
+  intro f g hdisj Ψ hΨ
+  exact (segalFieldFn_commute_iff_im_inner_eq_zero m hm f g).mpr
+    (im_massShell_inner_eq_zero_of_spacelike m hm f g (fun x y hx hy => by
+      exfalso
+      exact Set.disjoint_left.1 hdisj hx hy)) Ψ hΨ
+
+end PhysProof.FreeScalarTimelikeNoncommutation

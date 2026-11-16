@@ -1,0 +1,19 @@
+import PhysProof.Physics.QFT.FreeField.FreeScalarTimelikeNoncommutation
+
+open Set
+namespace PhysProof.FreeScalarTimelikeNoncommutation
+open PauliJordan
+
+/-- Mutant M2: flip the sign of the initial velocity K'(0) = 2π h(0).
+Must fail: the in-tree derivative pins the sign. -/
+example (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) :
+    HasDerivAt (fun t : ℝ => timeKernel m hm t h) (-(2 * Real.pi * h 0)) 0 :=
+  hasDerivAt_timeKernel_zero m hm h
+
+/-- Mutant M2b: the window lemma with the positivity premise flipped to
+`h 0 < 0` (the kernel's sign then flips). Must fail with the same proof. -/
+example (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz) (h0 : h 0 < 0) :
+    ∃ s₀ : ℝ, 0 < s₀ ∧ ∀ τ ∈ Ioo 0 s₀, 0 < timeKernel m hm τ h :=
+  exists_timeKernel_pos m hm h h0
+
+end PhysProof.FreeScalarTimelikeNoncommutation

@@ -1,0 +1,12 @@
+.scratch-work/MutantWindow.lean:32:34: error: linarith failed to find a contradiction
+m : ℝ
+hm : 0 < m
+s₀ : ℝ
+hs₀ : 0 < s₀
+hK : ∀ τ ∈ Ioo 0 s₀, 0 < (timeKernel m hm τ) spaceAutocorrelation
+τ : ℝ
+h : timeCorrelation (↑(earlyBump hs₀)) (↑(farBump hs₀)) τ ≠ 0
+hτ : τ ∈ Ioo (7 * s₀ / 4) (9 * s₀ / 4)
+a✝ : s₀ ≤ τ
+⊢ False
+failed

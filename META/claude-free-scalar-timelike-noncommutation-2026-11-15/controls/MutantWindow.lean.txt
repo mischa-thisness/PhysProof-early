@@ -1,0 +1,34 @@
+import PhysProof.Physics.QFT.FreeField.FreeScalarTimelikeNoncommutation
+
+noncomputable section
+open Set MeasureTheory
+namespace PhysProof.FreeScalarTimelikeNoncommutation
+open PauliJordan
+
+/-- Mutant M3: move the late bump OUT of the positivity window, to time `2 s₀`.
+The same proof of positivity must break where the window hypothesis is applied. -/
+def farBump {s₀ : ℝ} (hs₀ : 0 < s₀) : ContDiffBump (2 * s₀) :=
+  ⟨s₀ / 16, s₀ / 8, by positivity, by linarith⟩
+
+theorem far_support {s₀ : ℝ} (hs₀ : 0 < s₀) {τ : ℝ}
+    (hτ : timeCorrelation (earlyBump hs₀) (farBump hs₀) τ ≠ 0) :
+    τ ∈ Ioo (7 * s₀ / 4) (9 * s₀ / 4) := by
+  by_contra hout
+  apply hτ
+  apply timeCorrelation_eq_zero_of_far
+  change s₀ / 8 + s₀ / 8 ≤ |τ - (2 * s₀ - 0)|
+  rw [sub_zero]
+  rcases not_and_or.1 (show ¬ (7 * s₀ / 4 < τ ∧ τ < 9 * s₀ / 4) from hout) with h | h
+  · rw [abs_of_nonpos (by linarith)]; linarith
+  · rw [abs_of_nonneg (by linarith)]; linarith
+
+example (m : ℝ) (hm : 0 < m) {s₀ : ℝ} (hs₀ : 0 < s₀)
+    (hK : ∀ τ ∈ Ioo 0 s₀, 0 < timeKernel m hm τ spaceAutocorrelation) (τ : ℝ)
+    (h : timeCorrelation (earlyBump hs₀) (farBump hs₀) τ ≠ 0) :
+    0 ≤ timeCorrelation (earlyBump hs₀) (farBump hs₀) τ *
+      timeKernel m hm τ spaceAutocorrelation := by
+  have hτ := far_support hs₀ h
+  exact mul_nonneg (timeCorrelation_nonneg _ _ τ)
+    (hK τ ⟨by linarith [hτ.1], by linarith [hτ.2]⟩).le
+
+end PhysProof.FreeScalarTimelikeNoncommutation

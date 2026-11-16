@@ -1,0 +1,66 @@
+exists_timeKernel_pos : ∀ (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz),
+  0 < h 0 → ∃ s₀, 0 < s₀ ∧ ∀ τ ∈ Ioo 0 s₀, 0 < (timeKernel m hm τ) h
+exists_timeKernel_neg : ∀ (m : ℝ) (hm : 0 < m) (h : SpatialSchwartz),
+  h 0 < 0 → ∃ s₀, 0 < s₀ ∧ ∀ τ ∈ Ioo 0 s₀, (timeKernel m hm τ) h < 0
+not_forall_exists_timeKernel_pos : ∀ (m : ℝ) (hm : 0 < m),
+  ¬∀ (h : SpatialSchwartz), ∃ s₀, 0 < s₀ ∧ ∀ τ ∈ Ioo 0 s₀, 0 < (timeKernel m hm τ) h
+correlation_productTest : ∀ (a₁ a₂ : SchwartzMap ℝ ℝ) (b₁ b₂ : SpatialSchwartz) (ha₁ : HasCompactSupport ⇑a₁)
+  (ha₂ : HasCompactSupport ⇑a₂) (hb₁ : HasCompactSupport ⇑b₁) (hb₂ : HasCompactSupport ⇑b₂) (τ : ℝ) (ξ : Momentum),
+  (correlation (productTest a₁ b₁ ha₁ hb₁) (productTest a₂ b₂ ha₂ hb₂)) (massShellCoordinates.symm (τ, ξ)) =
+    timeCorrelation (⇑a₁) (⇑a₂) τ * (spatialCorrelation b₁ b₂) ξ
+distribution_correlation_productTest : ∀ (m : ℝ) (hm : 0 < m) (a₁ a₂ : SchwartzMap ℝ ℝ) (b₁ b₂ : SpatialSchwartz)
+  (ha₁ : HasCompactSupport ⇑a₁) (ha₂ : HasCompactSupport ⇑a₂) (hb₁ : HasCompactSupport ⇑b₁)
+  (hb₂ : HasCompactSupport ⇑b₂),
+  (distribution m hm) (correlation (productTest a₁ b₁ ha₁ hb₁) (productTest a₂ b₂ ha₂ hb₂)) =
+    ∫ (τ : ℝ), timeCorrelation (⇑a₁) (⇑a₂) τ * (timeKernel m hm τ) (spatialCorrelation b₁ b₂)
+im_inner_pos_of_window : ∀ (m : ℝ) (hm : 0 < m) {s₀ : ℝ} (hs₀ : 0 < s₀),
+  (∀ τ ∈ Ioo 0 s₀, 0 < (timeKernel m hm τ) spaceAutocorrelation) →
+    0 < (inner ℂ (massShellRestriction m hm (earlyTest hs₀)) (massShellRestriction m hm (lateTest hs₀))).im
+exists_disjoint_timelike_noncommuting : ∀ (m : ℝ) (hm : 0 < m),
+  ∃ f g,
+    HasCompactSupport ⇑f ∧
+      HasCompactSupport ⇑g ∧
+        Disjoint (tsupport ⇑f) (tsupport ⇑g) ∧
+          (∀ (x y : Position), f x ≠ 0 → g y ≠ 0 → x.ofLp 0 < y.ofLp 0) ∧
+            (∃ x y, f x ≠ 0 ∧ g y ≠ 0 ∧ lorentzInner (x.ofLp - y.ofLp) (x.ofLp - y.ofLp) < 0) ∧
+              0 < (inner ℂ (massShellRestriction m hm f) (massShellRestriction m hm g)).im ∧
+                ¬∀ Ψ ∈ scalarFPDomain m hm,
+                    segalFieldFn m hm f (segalFieldFn m hm g Ψ) = segalFieldFn m hm g (segalFieldFn m hm f Ψ)
+freeScalar_noncommuting_of_disjoint_timelike : ∀ (m : ℝ) (hm : 0 < m),
+  ∃ f g,
+    Disjoint (Function.support ⇑f) (Function.support ⇑g) ∧
+      ¬∀ Ψ ∈ scalarFPDomain m hm,
+          segalFieldFn m hm f (segalFieldFn m hm g Ψ) = segalFieldFn m hm g (segalFieldFn m hm f Ψ)
+not_forall_disjoint_support_commute : ∀ (m : ℝ) (hm : 0 < m),
+  ¬∀ (f g : SchwartzSpace4),
+      Disjoint (Function.support ⇑f) (Function.support ⇑g) →
+        ∀ Ψ ∈ scalarFPDomain m hm,
+          segalFieldFn m hm f (segalFieldFn m hm g Ψ) = segalFieldFn m hm g (segalFieldFn m hm f Ψ)
+'PhysProof.FreeScalarTimelikeNoncommutation.correlation_productTest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarTimelikeNoncommutation.exists_timeKernel_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarTimelikeNoncommutation.exists_timeKernel_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarTimelikeNoncommutation.not_forall_exists_timeKernel_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarTimelikeNoncommutation.im_inner_pos_of_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarTimelikeNoncommutation.exists_disjoint_timelike_noncommuting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarTimelikeNoncommutation.freeScalar_noncommuting_of_disjoint_timelike' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarTimelikeNoncommutation.not_forall_disjoint_support_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarTimelikeNoncommutation.exists_disjoint_commutator_eq_pos_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

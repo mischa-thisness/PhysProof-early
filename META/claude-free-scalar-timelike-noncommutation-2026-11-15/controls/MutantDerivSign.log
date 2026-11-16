@@ -1,0 +1,14 @@
+.scratch-work/MutantDerivSign.lean:11:2: error: Type mismatch
+  hasDerivAt_timeKernel_zero m hm h
+has type
+  HasDerivAt (fun t ↦ (timeKernel m hm t) h) (2 * Real.pi * h 0) 0
+but is expected to have type
+  HasDerivAt (fun t ↦ (timeKernel m hm t) h) (-(2 * Real.pi * h 0)) 0
+.scratch-work/MutantDerivSign.lean:17:31: error: Application type mismatch: The argument
+  h0
+has type
+  h 0 < 0
+but is expected to have type
+  0 < h 0
+in the application
+  exists_timeKernel_pos m hm h h0
