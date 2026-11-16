@@ -1,0 +1,224 @@
+{
+ "task": "claude-wilson-transfer-strict-contraction-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/wilson-transfer-strict-contraction-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Strict.lean",
+   "sha256": "4b23f877c965aa332e70000dcd3640f7a4160cbc9146545ef5cfc3ba8b9cd0fc",
+   "lines": 723
+  },
+  {
+   "path": "META/claude-wilson-transfer-strict-contraction-2026-11-15/mutants.lean.txt",
+   "sha256": "6b262c1f423fc22495044f262fa8e0806326b07febc6545f14f58f613430663a",
+   "lines": 32,
+   "note": "copy of the untracked mutant file .scratch-work/StrictMutants.lean that check 3 compiled (stored as .txt so no build or lint treats it as a module)"
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-transfer-strict-contraction-2026-11-15 PhysProof/Physics/QFT/Constructive/WilsonTransferL2Strict.lean",
+   "exit_code": 0,
+   "output_tail": "@exists_glue_action_pos : ∀ {N : ℕ} (ν : Fin 4), 2 ≤ N → ∃ X Y, 0 < wilsonGibbsAction (torusPlaquettes 4 4) (glue ν X Y)\n@re_inner_unitState_transfer_lt_one : ∀ {N : ℕ} (ν : Fin 4) {β : ℝ} (hβ : 0 < β),\n  2 ≤ N → (⟪unitState ν, (transfer ν ⋯) (unitState ν)⟫_ℂ).re < 1\n@transfer_ne_vacuumProj : ∀ {N : ℕ} (ν : Fin 4) {β : ℝ} (hβ : 0 < β), 2 ≤ N → transfer ν ⋯ ≠ vacuumProj ν\n@norm_transfer_lt_one : ∀ {N : ℕ} (ν : Fin 4) {β : ℝ} (hβ : 0 < β), 2 ≤ N → ‖transfer ν ⋯‖ < 1\n@fluctuationTransfer_ne_zero : ∀ {N : ℕ} (ν : Fin 4) {β : ℝ} (hβ : 0 < β), 2 ≤ N → fluctuationTransfer ν ⋯ ≠ 0\ntransfer_eq_vacuumProj_of_N_eq_one : ∀ (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β), transfer ν hβ = vacuumProj ν\n'PhysProof.WilsonTransferL2Strict.exists_glue_action_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonTransferL2Strict.re_inner_unitState_transfer_lt_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTransferL2Strict.transfer_ne_vacuumProj' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonTransferL2Strict.norm_transfer_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonTransferL2Strict.fluctuationTransfer_ne_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTransferL2Strict.transfer_eq_vacuumProj_of_N_eq_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTransferL2Strict.transfer_N_zero_eq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonTransferL2Strict.fluctuationTransfer_N_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonTransferL2Strict.re_inner_unitState_transfer_N_zero_lt_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTransferL2Strict.transfer_N_zero_ne_vacuumProj' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTransferL2Strict.norm_transfer_N_zero_lt_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-transfer-strict-contraction-2026-11-15 PhysProof/Physics/QFT/Constructive/WilsonTransferL2Strict.lean --olean",
+   "exit_code": 0,
+   "output_tail": "(same diagnostics as above; writes the overlay olean used by the mutant file)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-transfer-strict-contraction-2026-11-15 .scratch-work/StrictMutants.lean (untracked mutant file importing the module)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/StrictMutants.lean:9:27: error: Application type mismatch: The argument\n  hβ\nhas type\n  0 ≤ β\nbut is expected to have type\n  0 < β\nin the application\n  transfer_ne_vacuumProj ν hβ\n.scratch-work/StrictMutants.lean:18:35: error: Application type mismatch: The argument\n  hN\nhas type\n  1 ≤ N\nbut is expected to have type\n  2 ≤ N\nin the application\n  fluctuationTransfer_ne_zero ν hβ hN\n.scratch-work/StrictMutants.lean:22:51: error: unsolved goals\n⊢ False\n.scratch-work/StrictMutants.lean:27:35: error: Tactic `decide` proved that the proposition\n  (plaqTuple (0, ⟨(0, 1), ⋯⟩) 1).1 = (0, 0)\nis false\n.scratch-work/StrictMutants.lean:30:67: error: unsolved goals\n⊢ False"
+  }
+ ],
+ "axioms": {
+  "PhysProof.WilsonTransferL2Strict.exists_glue_action_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2Strict.re_inner_unitState_transfer_lt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2Strict.transfer_ne_vacuumProj": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2Strict.norm_transfer_lt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2Strict.fluctuationTransfer_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2Strict.transfer_eq_vacuumProj_of_N_eq_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2Strict.transfer_N_zero_eq_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2Strict.fluctuationTransfer_N_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2Strict.re_inner_unitState_transfer_N_zero_lt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2Strict.transfer_N_zero_ne_vacuumProj": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2Strict.norm_transfer_N_zero_lt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "assert_pure_kernel_guards": 28,
+ "assert_no_sorry_guards": 5,
+ "controls": [
+  {
+   "name": "re_inner_unitState_transfer_zero (in file)",
+   "kind": "kernel-checked negative control: drop 0 < β",
+   "expected": "at β = 0, Re ⟪1, T 1⟫ = 1, so the strict inequality fails",
+   "observed": "proved; the in-file example `¬ (...).re < 1` at β = 0, N = 2 compiles"
+  },
+  {
+   "name": "example ¬ ‖transfer (N := 2) 0 (le_refl 0)‖ < 1 (in file)",
+   "kind": "kernel-checked negative control: drop 0 < β for the norm",
+   "expected": "‖T_0‖ = 1 (norm_transfer_zero)",
+   "observed": "compiles"
+  },
+  {
+   "name": "transfer_eq_vacuumProj_of_N_eq_one (in file)",
+   "kind": "equality control: allow N = 1",
+   "expected": "SU(1) trivial, action 0, T = vacuumProj at every β ≥ 0, so every separation fails at N = 1",
+   "observed": "proved, axioms propext/Classical.choice/Quot.sound; in-file example `¬ transfer (N := 1) 0 _ ≠ vacuumProj 0` compiles"
+  },
+  {
+   "name": "transfer_N_zero_eq_smul, fluctuationTransfer_N_zero, re_inner_unitState_transfer_N_zero_lt_one, transfer_N_zero_ne_vacuumProj, norm_transfer_N_zero_lt_one (in file)",
+   "kind": "degenerate-model control: N = 0",
+   "expected": "T = exp(-β|P|) • vacuumProj; satisfies Re⟪1,T1⟫ < 1, T ≠ P, ‖T‖ < 1 at β > 0 but Q T Q = 0, so N = 0 is not an equality control and 2 ≤ N is sharp for fluctuationTransfer_ne_zero",
+   "observed": "all proved, axioms propext/Classical.choice/Quot.sound"
+  },
+  {
+   "name": "M1 mutant_beta_nonneg",
+   "kind": "mutant compile (must fail): weaken 0 < β to 0 ≤ β, keep proof",
+   "expected": "type mismatch",
+   "observed": ".scratch-work/StrictMutants.lean:9:27: error: Application type mismatch: The argument\n  hβ\nhas type\n  0 ≤ β\nbut is expected to have type\n  0 < β\nin the application\n  transfer_ne_vacuumProj ν hβ"
+  },
+  {
+   "name": "M1' β = 0 instance refuted",
+   "kind": "mutant refutation (must succeed)",
+   "expected": "`¬ transfer (N := 2) 0 (le_refl 0) ≠ vacuumProj 0` holds by rfl",
+   "observed": "no error reported at that example (lines 12-13)"
+  },
+  {
+   "name": "M2 mutant_N_pos",
+   "kind": "mutant compile (must fail): weaken 2 ≤ N to 1 ≤ N for fluctuationTransfer_ne_zero",
+   "expected": "type mismatch",
+   "observed": ".scratch-work/StrictMutants.lean:18:35: error: Application type mismatch: The argument\n  hN\nhas type\n  1 ≤ N\nbut is expected to have type\n  2 ≤ N\nin the application\n  fluctuationTransfer_ne_zero ν hβ hN"
+  },
+  {
+   "name": "M3 N = 0 instance of fluctuationTransfer_ne_zero",
+   "kind": "mutant compile (must fail)",
+   "expected": "cannot discharge 2 ≤ 0",
+   "observed": ".scratch-work/StrictMutants.lean:22:51: error: unsolved goals\n⊢ False"
+  },
+  {
+   "name": "M4 fixture mutation in exists_plaq_crossing",
+   "kind": "mutant compile (must fail): crossing link claimed at position 1 instead of 0 for ν = 0",
+   "expected": "decide refutes",
+   "observed": ".scratch-work/StrictMutants.lean:27:35: error: Tactic `decide` proved that the proposition\n  (plaqTuple (0, ⟨(0, 1), ⋯⟩) 1).1 = (0, 0)\nis false"
+  },
+  {
+   "name": "M5 ‖T‖ < 1 at β = 0",
+   "kind": "mutant compile (must fail): flipped hypothesis",
+   "expected": "goal False after norm_transfer_zero",
+   "observed": ".scratch-work/StrictMutants.lean:30:67: error: unsolved goals\n⊢ False"
+  }
+ ],
+ "declarations": [
+  "flipTwoDiag",
+  "star_flipTwoDiag_mul",
+  "prod_flipTwoDiag",
+  "flipTwo_mem",
+  "flipTwo",
+  "re_trace_flipTwo_lt",
+  "one_sub_normalized_flipTwo_pos",
+  "edgeFactor_update_self",
+  "edgeFactor_update_ne",
+  "exists_update_plaqHolonomy",
+  "exists_glue_eq",
+  "glue_surjective",
+  "exists_plaq_crossing",
+  "plaqTuple_mem_torusPlaquettes",
+  "wilsonGibbsAction_pos_of_mem",
+  "crossing_zero",
+  "exists_glue_action_pos_right",
+  "exists_glue_action_pos",
+  "exists_glue_action_zero",
+  "kernel_lt_one",
+  "halfMeasure_isOpenPosMeasure",
+  "integrable_kernel_prod",
+  "integral_kernel_lt_one",
+  "inner_unitState_transfer_unitState",
+  "re_inner_unitState_transfer_lt_one",
+  "transfer_ne_vacuumProj",
+  "rowSq",
+  "norm_row_sq",
+  "sq_kernel_le_one",
+  "continuous_rowSq",
+  "integrable_sq_kernel_row",
+  "rowSq_lt_one",
+  "norm_transfer_le_sqrt_rowSq",
+  "norm_transfer_lt_one",
+  "kernel_row_const_of_fluctuationTransfer_eq_zero",
+  "fluctuationTransfer_ne_zero",
+  "re_inner_unitState_transfer_zero",
+  "gaugeGroup_one_eq_one",
+  "wilsonGibbsAction_N_one",
+  "kernel_N_one",
+  "transfer_eq_vacuumProj_of_N_eq_one",
+  "wilsonGibbsAction_N_zero",
+  "transfer_N_zero_eq_smul",
+  "fluctuationTransfer_N_zero",
+  "card_torusPlaquettes_four_pos",
+  "exp_neg_card_lt_one",
+  "re_inner_unitState_transfer_N_zero_lt_one",
+  "transfer_N_zero_ne_vacuumProj",
+  "norm_transfer_N_zero_lt_one"
+ ],
+ "root_import": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2Strict",
+ "limitations": [
+  "Finite volume only: the four-dimensional side-four torus of WilsonTransferL2, unnormalized kernel exp(-β S(glue X Y)) under probability Haar.",
+  "Re ⟪1,T1⟫ < 1, transfer ≠ vacuumProj and ‖transfer‖ < 1 detect only that the unnormalized weight drops below one somewhere; the constant N = 0 kernel satisfies all three (proved in file). The scale-invariant separation is fluctuationTransfer_ne_zero.",
+  "No quantitative bound: no estimate of ‖T‖, of 1 - Re⟪1,T1⟫, or of the spectrum of Q T Q; no uniformity in volume or coupling.",
+  "Not decided: whether transfer ν hβ maps unitState ν into its own span at β > 0.",
+  "re_trace_flipTwo_lt proves only Re tr diag(-1,-1,1,…,1) < N, not that it equals N - 4.",
+  "The operator is not identified with a transfer matrix, time evolution, spectral gap or mass gap; no continuum statement.",
+  "Integrator follow-ups not done here (outside owned paths): add the root import; update the scope note at WilsonTransferL2SquareRoot.lean lines 17-26, which says no theorem shows transfer ≠ vacuumProj or fluctuationTransfer ≠ 0 at β > 0 and is now superseded by this module.",
+  "The heartbeat-checkpoint hook suggestion (make heartbeat) was not acted on: heartbeats.md is outside the owned paths.",
+  "The pre-commit hook printed a .sorry-db drift WARN for the shared database; this module adds no sorry and the database was not touched."
+ ],
+ "uncertainty": "Low for the Lean content: every target compiles with exit 0 and #print axioms shows only propext, Classical.choice, Quot.sound; 28 assert_pure_kernel guards pass. lean-check elaborates against the main checkout's current build, which the script documents as sound only while main's oleans match origin/main. Residual uncertainty is in prose: the docstring interpretation (which conclusions are normalization artifacts) is argued from the N = 0 control, not a formal statement about all rescalings.",
+ "events_emitted": 9
+}
