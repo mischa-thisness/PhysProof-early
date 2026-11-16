@@ -1,0 +1,377 @@
+{
+ "task": "claude-transfer-kernel-jentzsch-2026-11-16",
+ "work_item": "transfer-kernel-jentzsch",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/transfer-kernel-jentzsch-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean",
+   "sha256": "d46dc1b3a08bf0c0a1104f360a93fe270b76e110ac3a098944c4c317aa191d7b",
+   "lines": 801
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-kernel-jentzsch-2026-11-16 PhysProof/Physics/QFT/Constructive/KernelTransferJentzsch.lean",
+   "exit_code": 0,
+   "output_tail": "0 warnings, 0 errors; 10 #print axioms lines in the file, all [propext, Classical.choice, Quot.sound]; 43 assert_pure_kernel guards and 6 assert_no_sorry guards passed. Last lines: ropext, Classical.choice, Quot.sound]\n'PhysProof.Constructive.KernelTransferJentzsch.boolAnti_not_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Constructive.KernelTransferJentzsch.not_groundState_without_symm' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-kernel-jentzsch-2026-11-16 .scratch-work/KTJLinted.lean   (byte copy of the module with `set_option linter.mathlibStandardSet true` inserted after the module docstring, mimicking lakefile weak.linter.mathlibStandardSet, which lean-check.sh does not pass)",
+   "exit_code": 0,
+   "output_tail": "0 warnings, 0 errors"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-kernel-jentzsch-2026-11-16 .scratch-work/KTJLintMutant.lean   (instrument control: the linted copy plus one line longer than 100 characters)",
+   "exit_code": 0,
+   "output_tail": ".scratch-work/KTJLintMutant.lean:685:100: warning: This line exceeds the 100 character limit, please shorten it!"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-kernel-jentzsch-2026-11-16 .scratch-work/KTJAxioms.lean   (byte copy of the module with `#print axioms` appended for all 43 declarations)",
+   "exit_code": 0,
+   "output_tail": "43 declarations, each depends on exactly [propext, Classical.choice, Quot.sound]; no sorryAx, no project axiom"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-kernel-jentzsch-2026-11-16 .scratch-work/GuardInstrument.lean   (instrument control: assert_pure_kernel on a theorem proved from a declared axiom)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/GuardInstrument.lean:8:0: error: assert_pure_kernel failed: 'usesFakeAxiom' depends on non-standard axiom(s) [fakeAxiomForGuardControl] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-kernel-jentzsch-2026-11-16 .scratch-work/KTJSymSkewMutant.lean   (mutation test of the symmetry control: the skew kernel [[1,4],[1,1]] replaced by the symmetric [[1,4],[4,1]])",
+   "exit_code": 1,
+   "output_tail": "error: ring failed, ring expressions not equal (at the linear_combination step of boolSkew_no_norm_eigenvector; goal l * v(true) * 6 - v(true) * 3 = 0); assert_pure_kernel failed: boolSkew_no_norm_eigenvector and not_groundState_without_symm depend on sorryAx"
+  }
+ ],
+ "axioms": {
+  "kernelOperator_groundState_of_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransferL2_groundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transferL2_isCompactOperator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realKernelOperator_groundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonGram_uniformGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonTemporalGauge_realGroundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_groundState_of_nonneg_kernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "boolAnti_not_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_groundState_without_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_pos_le_kernel_row": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_pos_of_nonneg_of_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integrable_kernel_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernel_integral_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernelOperator_isPositivityImproving_of_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernelOperator_ne_zero_of_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernelOperator_isSymmetric_of_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ofRealKernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ofRealKernel_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernelOp_eq_kernelOperator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernelOp_isCompactOperator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "RealSliceState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransferL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransferL2_coeFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transferL2_eq_kernelOperator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransferL2_isCompactOperator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransferL2_isSymmetric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransferL2_isPositivityImproving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransferL2_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonTemporalGauge_transferL2_isCompactOperator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "boolAnti_groundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "boolSign_memLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_groundState_zero_measure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "boolUniform_singleton_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "forall_of_ae_boolUniform": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "boolSkewKernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "boolSkewKernel_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernelOperator_bool_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_sq_bool": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "smul_apply_bool": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "boolE_memLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "boolE": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "boolE_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "boolSkew_no_norm_eigenvector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "assert_pure_kernel_guards": 43,
+ "controls": [
+  {
+   "name": "not_groundState_of_nonneg_kernel",
+   "kind": "in-kernel refutation of the mutant 'hpos weakened to 0 <= K'",
+   "expected": "the full conclusion of kernelOperator_groundState_of_pos fails for some nonnegative symmetric kernel",
+   "observed": "proved: at K = 0 on Bool with the uniform measure, ||T|| = 0 (kernelOperator_zero), so no delta with 0 <= delta < ||T||; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "not_groundState_without_symm (with boolSkew_no_norm_eigenvector)",
+   "kind": "in-kernel refutation of the mutant 'hsymm dropped'",
+   "expected": "for some continuous strictly positive non-symmetric kernel, ||T|| is not an eigenvalue, so the conclusion fails",
+   "observed": "proved for [[1,4],[1,1]] on Bool with the uniform measure: test vector (0,1) gives ||T||^2 >= 17/4; an eigenvector v for ||T|| forces v(false)(2||T||-3)(2||T||+1) = 0, then v = 0, contradicting ||v|| = 1. Mutation test: with the symmetrized kernel [[1,4],[4,1]] the same proof fails at the algebra step (exit 1), so the refutation uses the asymmetry, not a type mismatch"
+  },
+  {
+   "name": "not_groundState_zero_measure",
+   "kind": "in-kernel refutation of the mutant '[NeZero nu] dropped'",
+   "expected": "on the zero measure no unit vector exists, for every kernel",
+   "observed": "proved: real L2 of (0 : Measure Bool) is the zero space (ae_zero), so ||v0|| = 1 is impossible; applied at the constant kernel 1"
+  },
+  {
+   "name": "boolAnti_groundState + boolAnti_not_nonneg",
+   "kind": "positive control: quadratic-form positivity is not used",
+   "expected": "a strictly positive symmetric kernel whose real operator is NOT positive still has the full Jentzsch conclusion with a uniform gap",
+   "observed": "proved: for exp(-(sigma_x sigma_y)) on Bool (TransferMatrixL2.boolAntiKernel), <sigma, T sigma> = (e^-1 - e)/2 < 0 (boolAnti_not_nonneg), and boolAnti_groundState holds by kernelOperator_groundState_of_pos"
+  },
+  {
+   "name": "negative-coupling instances",
+   "kind": "non-vacuity / scope example",
+   "expected": "the theorems apply at beta < 0, outside TransferMatrixL2's positivity range and WilsonTransferL2Real.realTransfer's domain",
+   "observed": "examples at SU(2): realTransferL2_groundState (beta = -1, one link), wilsonTemporalGauge_realGroundState (beta = -1, two links, s = 0), realKernelOperator_groundState (beta = -1); all elaborate"
+  },
+  {
+   "name": "GuardInstrument (assert_pure_kernel)",
+   "kind": "instrument control",
+   "expected": "assert_pure_kernel rejects a theorem that uses a declared axiom",
+   "observed": "exit 1: 'usesFakeAxiom depends on non-standard axiom(s) [fakeAxiomForGuardControl]'. During development the guard also rejected a sorryAx-dependent draft of not_groundState_zero_measure"
+  },
+  {
+   "name": "KTJLintMutant (linter instrument)",
+   "kind": "instrument control",
+   "expected": "the inserted mathlibStandardSet option is live",
+   "observed": "the long-line linter fires on the planted line (warning at 100 characters), so the clean linted run is a real measurement"
+  }
+ ],
+ "declarations": [
+  "PhysProof.Constructive.KernelTransferJentzsch.exists_pos_le_kernel_row",
+  "PhysProof.Constructive.KernelTransferJentzsch.integral_pos_of_nonneg_of_ne_zero",
+  "PhysProof.Constructive.KernelTransferJentzsch.integrable_kernel_mul",
+  "PhysProof.Constructive.KernelTransferJentzsch.kernel_integral_pos",
+  "PhysProof.Constructive.KernelTransferJentzsch.kernelOperator_isPositivityImproving_of_pos",
+  "PhysProof.Constructive.KernelTransferJentzsch.kernelOperator_ne_zero_of_pos",
+  "PhysProof.Constructive.KernelTransferJentzsch.kernelOperator_isSymmetric_of_symm",
+  "PhysProof.Constructive.KernelTransferJentzsch.kernelOperator_groundState_of_pos",
+  "PhysProof.Constructive.KernelTransferJentzsch.ofRealKernel",
+  "PhysProof.Constructive.KernelTransferJentzsch.ofRealKernel_apply",
+  "PhysProof.Constructive.KernelTransferJentzsch.kernelOp_eq_kernelOperator",
+  "PhysProof.Constructive.KernelTransferJentzsch.kernelOp_isCompactOperator",
+  "PhysProof.Constructive.KernelTransferJentzsch.RealSliceState",
+  "PhysProof.Constructive.KernelTransferJentzsch.realTransferL2",
+  "PhysProof.Constructive.KernelTransferJentzsch.realTransferL2_coeFn",
+  "PhysProof.Constructive.KernelTransferJentzsch.transferL2_eq_kernelOperator",
+  "PhysProof.Constructive.KernelTransferJentzsch.transferL2_isCompactOperator",
+  "PhysProof.Constructive.KernelTransferJentzsch.realTransferL2_isCompactOperator",
+  "PhysProof.Constructive.KernelTransferJentzsch.realTransferL2_isSymmetric",
+  "PhysProof.Constructive.KernelTransferJentzsch.realTransferL2_isPositivityImproving",
+  "PhysProof.Constructive.KernelTransferJentzsch.realTransferL2_ne_zero",
+  "PhysProof.Constructive.KernelTransferJentzsch.realTransferL2_groundState",
+  "PhysProof.Constructive.KernelTransferJentzsch.wilsonTemporalGauge_realGroundState",
+  "PhysProof.Constructive.KernelTransferJentzsch.wilsonTemporalGauge_transferL2_isCompactOperator",
+  "PhysProof.Constructive.KernelTransferJentzsch.realKernelOperator_groundState",
+  "PhysProof.Constructive.KernelTransferJentzsch.wilsonGram_uniformGap",
+  "PhysProof.Constructive.KernelTransferJentzsch.not_groundState_of_nonneg_kernel",
+  "PhysProof.Constructive.KernelTransferJentzsch.boolAnti_groundState",
+  "PhysProof.Constructive.KernelTransferJentzsch.boolSign_memLp",
+  "PhysProof.Constructive.KernelTransferJentzsch.boolAnti_not_nonneg",
+  "PhysProof.Constructive.KernelTransferJentzsch.not_groundState_zero_measure",
+  "PhysProof.Constructive.KernelTransferJentzsch.boolUniform_singleton_ne_zero",
+  "PhysProof.Constructive.KernelTransferJentzsch.forall_of_ae_boolUniform",
+  "PhysProof.Constructive.KernelTransferJentzsch.boolSkewKernel",
+  "PhysProof.Constructive.KernelTransferJentzsch.boolSkewKernel_pos",
+  "PhysProof.Constructive.KernelTransferJentzsch.kernelOperator_bool_apply",
+  "PhysProof.Constructive.KernelTransferJentzsch.norm_sq_bool",
+  "PhysProof.Constructive.KernelTransferJentzsch.smul_apply_bool",
+  "PhysProof.Constructive.KernelTransferJentzsch.boolE_memLp",
+  "PhysProof.Constructive.KernelTransferJentzsch.boolE",
+  "PhysProof.Constructive.KernelTransferJentzsch.boolE_apply",
+  "PhysProof.Constructive.KernelTransferJentzsch.boolSkew_no_norm_eigenvector",
+  "PhysProof.Constructive.KernelTransferJentzsch.not_groundState_without_symm"
+ ],
+ "root_import": "PhysProof.Physics.QFT.Constructive.KernelTransferJentzsch",
+ "targets": {
+  "realTransferL2": "delivered (definition, plus coeFn, compactness [T2Space G], symmetry, positivity improvement, nonzero)",
+  "realTransferL2_groundState": "delivered (symmetric S, every real beta, uniform gap)",
+  "transferL2_eq_kernelOperator / transferL2_isCompactOperator": "delivered, via the general kernelOp_eq_kernelOperator / kernelOp_isCompactOperator for TransferMatrixL2.kernelOp",
+  "realKernelOperator_groundState": "delivered (every real beta)",
+  "wilsonGram_uniformGap": "delivered (0 <= beta)",
+  "extra": "wilsonTemporalGauge_realGroundState and wilsonTemporalGauge_transferL2_isCompactOperator (SU(N) temporal-gauge slice operator with any continuous potential, every real beta)"
+ },
+ "limitations": [
+  "Real L2 only for the ground states and gaps; nothing is transferred to the complex operators transferL2, WilsonTransferL2.transfer or their CFC.sqrt (that bridge is a separate item). For the complex operators only compactness is proved.",
+  "Nothing about Constructive.transferMatrix beyond the existing a.e. tie TransferMatrixL2.transferL2_coeFn_ae_eq_transferMatrix; the degenerate axiom transferMatrix_spectral_square_root_exists is untouched.",
+  "No gap size: delta is the norm on v0-perp and nothing bounds ||T|| - delta below. Nothing is uniform in n, the volume, beta or N; no continuum or infinite-volume limit.",
+  "The Wilson Gram operator is the link-reflection (Osterwalder-Seiler) Gram operator on the side-four torus, not a transfer matrix; its ground state is not a Yang-Mills vacuum and its gap is not a mass gap.",
+  "The temporal-gauge instance has no Gauss-law projection and an arbitrary continuous potential s.",
+  "Degenerate models: n = 0, a one-point G (SU(N), N <= 1) and the Wilson Gram space at N <= 1 make real L2 one-dimensional; the content is at n >= 1, nontrivial G, N >= 2.",
+  "[T2Space] and [SecondCountableTopology] are proof-route hypotheses (Stone-Weierstrass compactness, Fubini measurability); no counterexample shows they are needed.",
+  "The generic positivity-improvement lemmas (kernel_integral_pos, kernelOperator_isPositivityImproving_of_pos, kernelOperator_ne_zero_of_pos, kernelOperator_groundState_of_pos) re-prove for an arbitrary kernel the argument of WilsonTransferL2Real.kernel_ge_of_compact / realApply_pos. They live in this module's own namespace PhysProof.Constructive.KernelTransferJentzsch, so they cannot collide with the parallel wave-2 item continuous-kernel-jentzsch (PhysProof/Analysis/ContinuousKernelJentzsch.lean, not on main at base and not importable here), which is expected to state the same generic result in the Analysis layer; after both land the integrator may dedupe by re-pointing this module at that one."
+ ],
+ "uncertainty": "Low. Every target elaborates against main at d1e7780fc with 0 warnings (also under the mathlib standard linter set) and every declaration is pure kernel. The checks ran with lean-check.sh against main's build, not a full lake build of the branch; the root import is left to the integrator.",
+ "events_emitted": 4,
+ "timestamp_utc": "2026-11-16T05:03:58Z"
+}
