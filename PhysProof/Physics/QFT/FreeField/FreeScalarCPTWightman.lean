@@ -20,6 +20,9 @@ Proved here:
 
 * `cpt_conclusion_freeScalarField`: the exact conclusion type of `cpt_theorem` at
   `qft := freeScalarField m hm`, obtained by applying `cpt_theorem` to the concrete operator.
+* `cpt_translation_intertwining_freeScalarField`: the conclusion of `cpt_implies_equal_masses` at
+  this theory. It is named for what its type states, a translation intertwining; no mass equality
+  is proved (see the last bullet below).
 * `cpt_theorem_hypotheses_satisfiable_freeScalarField`: the concrete operator meets all three
   hypotheses (the third is also the `h_intertwine` of `cpt_implies_equal_masses`) on a theory that
   is nontrivial (`isNontrivial`), has mass gap `2πm`, and whose translations move a vector of the
@@ -30,6 +33,12 @@ Proved here:
 * `cpt_window_freeScalarField`: `cpt_preserves_mass_gap` at `Δ = 2πm` with a NONZERO window vector
   of the common domain, for every `ε > 0`. The vector comes from sharpness of the gap
   (`window_proj_ne_zero`), not from an explicit wave packet.
+
+Normalization: the gap is `2πm`, not `m`. In the repo's convention the time translation acts on the
+one-particle space with frequency `2πω(p)`, `ω(p) = √(m² + |p|²)` (`massShellCoordinateFrequency`
+carries the factor `2π`), so the spectrum of `P₀` above the vacuum starts at `2πm`. The parameter
+`m` is therefore not the gap of `P₀`: `hasMassGap Δ` holds exactly for `0 < Δ ≤ 2πm`
+(`WightmanTie.freeWightman_hasMassGap_iff`), and `Δ = m` lies strictly inside the gap.
 
 Controls: `naive_intertwine_false` (the same operator does NOT commute with translations; the sign
 flip is load-bearing), `window_at_mass_parameter_zero` (at `Δ = m` with `m + ε < 2πm` the window
@@ -132,9 +141,10 @@ example : type_of% (cpt_conclusion_freeScalarField m hm) =
     type_of% (cpt_theorem (freeScalarField m hm) (FreeScalarCPT.operator m hm)
       (cpt_vacuum m hm) (cpt_domain m hm) (cpt_intertwine m hm)) := rfl
 
-/-- The conclusion of `cpt_implies_equal_masses` for the actual theory. As there, this is a
-translation intertwining, not a mass equality. -/
-theorem cpt_equal_masses_freeScalarField :
+/-- The conclusion of `cpt_implies_equal_masses` for the actual theory, obtained by applying it to
+the constructed operator. The name states what the type says: a translation intertwining. Despite
+the upstream name, no mass or `M²` equality is stated or proved. -/
+theorem cpt_translation_intertwining_freeScalarField :
     ∃ (Θ : CPTOperator (ScalarFockSpace m hm)),
       ∀ (a : MinkowskiSpace) (v : ScalarFockSpace m hm),
         v ∈ (freeScalarField m hm).commonDomain →
@@ -143,7 +153,10 @@ theorem cpt_equal_masses_freeScalarField :
   cpt_implies_equal_masses (freeScalarField m hm) (FreeScalarCPT.operator m hm)
     (cpt_intertwine m hm)
 
-/-- Translations of the explicit family compose additively. -/
+/-- Translations of the explicit family compose additively. This is the same `PoincareCover`
+multiplication argument as `FreeScalarFutureTubeCorrelation.translation_add` (stated there in CLM
+form through `poincare_translation`); that module is not imported here, so the step is repeated on
+the bare family `FockAntiunitary.poincare`. -/
 theorem poincare_translation_comp (x y : MinkowskiSpace) (Ψ : ScalarFockSpace m hm) :
     FockAntiunitary.poincare m hm (x, 1) (FockAntiunitary.poincare m hm (y, 1) Ψ) =
       FockAntiunitary.poincare m hm (x + y, 1) Ψ := by
@@ -358,7 +371,8 @@ example : ∃ (Θ : CPTOperator (ScalarFockSpace 1 one_pos)),
 example : ∃ v : ScalarFockSpace 1 one_pos, v ≠ 0 ∧
     ((freeScalarField 1 one_pos).spectralMeasureH.pvm.proj
       (Set.Icc (2 * Real.pi * 1) (2 * Real.pi * 1 + 1)) measurableSet_Icc).toClm
-        ((FreeScalarCPT.operator 1 one_pos).toFun v) = (FreeScalarCPT.operator 1 one_pos).toFun v := by
+        ((FreeScalarCPT.operator 1 one_pos).toFun v) =
+      (FreeScalarCPT.operator 1 one_pos).toFun v := by
   obtain ⟨v, hv0, _, _, _, _, hw⟩ := cpt_window_freeScalarField 1 one_pos one_pos
   exact ⟨v, hv0, hw⟩
 
@@ -369,7 +383,7 @@ example : (freeScalarField 1 one_pos).spectralMeasureH.pvm.proj (Set.Icc 1 (1 + 
 
 #check @cpt_conclusion_freeScalarField
 #check @cpt_theorem_hypotheses_satisfiable_freeScalarField
-#check @cpt_equal_masses_freeScalarField
+#check @cpt_translation_intertwining_freeScalarField
 #check @cpt_window_freeScalarField
 #check @naive_intertwine_false
 
@@ -381,7 +395,7 @@ assert_pure_kernel cpt_poincare
 assert_pure_kernel cpt_intertwine
 assert_pure_kernel cpt_field
 assert_pure_kernel cpt_conclusion_freeScalarField
-assert_pure_kernel cpt_equal_masses_freeScalarField
+assert_pure_kernel cpt_translation_intertwining_freeScalarField
 assert_pure_kernel poincare_translation_comp
 assert_pure_kernel cpt_theorem_hypotheses_satisfiable_freeScalarField
 assert_pure_kernel naive_intertwine_false
@@ -398,7 +412,7 @@ assert_pure_kernel window_at_mass_parameter_zero
 
 #print axioms cpt_conclusion_freeScalarField
 #print axioms cpt_theorem_hypotheses_satisfiable_freeScalarField
-#print axioms cpt_equal_masses_freeScalarField
+#print axioms cpt_translation_intertwining_freeScalarField
 #print axioms cpt_poincare
 #print axioms cpt_field
 #print axioms naive_intertwine_false

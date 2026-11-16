@@ -8,20 +8,20 @@
  "files": [
   {
    "path": "PhysProof/Physics/QFT/FreeField/FreeScalarCPTWightman.lean",
-   "sha256": "0412218fbc636494d045df97e126463244a079a99c823aeaeff482e11142d987",
-   "lines": 408
+   "sha256": "306927436848c3d746a4cb51d56f57379ee6332ae096be2961de0969b7247593",
+   "lines": 422
   }
  ],
  "checks": [
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-free-scalar-wightman-instance-2026-11-15 PhysProof/Physics/QFT/FreeField/FreeScalarCPTWightman.lean",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-free-scalar-wightman-instance-2026-11-15 PhysProof/Physics/QFT/FreeField/FreeScalarCPTWightman.lean  (repair round, after rename, line break, header and docstring edits)",
    "exit_code": 0,
-   "output_tail": " Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarCPTWightman.cpt_equal_masses_freeScalarField' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarCPTWightman.cpt_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarCPTWightman.cpt_field' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarCPTWightman.naive_intertwine_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarCPTWightman.cpt_window_freeScalarField' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarCPTWightman.window_at_mass_parameter_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+   "output_tail": "no warning or error lines in the output.\n'PhysProof.FreeScalarCPTWightman.cpt_conclusion_freeScalarField' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarCPTWightman.cpt_theorem_hypotheses_satisfiable_freeScalarField' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarCPTWightman.cpt_translation_intertwining_freeScalarField' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarCPTWightman.cpt_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarCPTWightman.cpt_field' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarCPTWightman.naive_intertwine_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarCPTWightman.cpt_window_freeScalarField' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarCPTWightman.window_at_mass_parameter_zero' depends on axioms: [propext, Classical.choice, Quot.sound]"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-free-scalar-wightman-instance-2026-11-15 .scratch-work/AxiomsAll.lean  (copy of the module with #print axioms for all 22 declarations appended; scratch, not committed)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-free-scalar-wightman-instance-2026-11-15 .scratch-work/AxiomsAll.lean  (repair round: copy of the repaired module with #print axioms for all 22 declarations appended; scratch, not committed)",
    "exit_code": 0,
-   "output_tail": "22 declarations parsed; every closure is [propext, Classical.choice, Quot.sound]; none outside that set.\n'PhysProof.FreeScalarCPTWightman.window_at_mass_parameter_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+   "output_tail": "22 declarations parsed (including the renamed cpt_translation_intertwining_freeScalarField); every closure is [propext, Classical.choice, Quot.sound]; none outside that set.\n'PhysProof.FreeScalarCPTWightman.window_at_mass_parameter_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-free-scalar-wightman-instance-2026-11-15 .scratch-work/StaleCheck.lean  (#print axioms PhysProof.WightmanTie.freeWightman_eq, PhysProof.freeScalarField; scratch)",
@@ -29,52 +29,22 @@
    "output_tail": "'PhysProof.WightmanTie.freeWightman_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.freeScalarField' depends on axioms: [propext, Classical.choice, Quot.sound]"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-free-scalar-wightman-instance-2026-11-15 .scratch-work/Mutants.lean  (mutants that must fail; scratch)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-free-scalar-wightman-instance-2026-11-15 .scratch-work/Mutants.lean  (mutants that must fail; scratch; re-run in the repair round)",
    "exit_code": 1,
    "output_tail": ".scratch-work/Mutants.lean:16:4: error: Type mismatch\n  FreeScalarCPT.poincare_reversal m hm (a, 1) v\nhas type\n  (FreeScalarCPT.operator m hm).toFun ((FockAntiunitary.poincare m hm (a, 1)) v) =\n    (FockAntiunitary.poincare m hm (-(a, 1).1, (a, 1).2)) ((FreeScalarCPT.operator m hm).toFun v)\nbut is expected to have type\n  (FreeScalarCPT.operator m hm).toFun ((FockAntiunitary.poincare m hm (a, 1)) v) =\n    (FockAntiunitary.poincare m hm (a, 1)) ((FreeScalarCPT.operator m hm).toFun v)\n.scratch-work/Mutants.lean:20:2: error: Type mismatch\n  WightmanTie.freeWightman_hasMassGap m hm\nhas type\n  (WightmanTie.freeWightman m hm).hasMassGap (2 * Real.pi * m)\nbut is expected to have type\n  (freeScalarField m hm).hasMassGap (2 * Real.pi * m + 1)\n.scratch-work/Mutants.lean:26:28: error: Type mismatch\n  rfl\nhas type\n  ?m.22 = ?m.22\nbut is expected to have type\n  inner ℂ (id x) (id y) = inner ℂ y x"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-free-scalar-wightman-instance-2026-11-15 .scratch-work/LintOld.lean  (instrument validation: the PRE-repair module from f61bcc268 with `set_option linter.mathlibStandardSet true` inserted after the imports, mirroring lakefile.toml's weak.linter.mathlibStandardSet, which lean-check.sh does not pass; scratch)",
+   "exit_code": 0,
+   "output_tail": ".scratch-work/LintOld.lean:7:0: warning: The module doc-string for a file should be the first command after the imports\n.scratch-work/LintOld.lean:363:100: warning: This line exceeds the 100 character limit, please shorten it!\n(the first warning is caused by the inserted set_option itself sitting between the imports and the module doc; the second is the reviewer's long line, shifted from 361 to 363 by the two inserted lines)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-free-scalar-wightman-instance-2026-11-15 .scratch-work/LintNew.lean  (the repaired module with the same inserted set_option; scratch)",
+   "exit_code": 0,
+   "output_tail": ".scratch-work/LintNew.lean:7:0: warning: The module doc-string for a file should be the first command after the imports\n(only the header-order warning caused by the inserted set_option; no long-line or other mathlibStandardSet warning. In the real build no set_option is inserted, so the module doc directly follows the imports)"
   }
  ],
  "axioms": {
-  "PhysProof.FreeScalarCPTWightman.cpt_conclusion_freeScalarField": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "PhysProof.FreeScalarCPTWightman.cpt_theorem_hypotheses_satisfiable_freeScalarField": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "PhysProof.FreeScalarCPTWightman.cpt_equal_masses_freeScalarField": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "PhysProof.FreeScalarCPTWightman.cpt_poincare": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "PhysProof.FreeScalarCPTWightman.cpt_field": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "PhysProof.FreeScalarCPTWightman.naive_intertwine_false": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "PhysProof.FreeScalarCPTWightman.cpt_window_freeScalarField": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
-  "PhysProof.FreeScalarCPTWightman.window_at_mass_parameter_zero": [
-   "propext",
-   "Classical.choice",
-   "Quot.sound"
-  ],
   "PhysProof.FreeScalarCPTWightman.poincareRep_eq": [
    "propext",
    "Classical.choice",
@@ -95,12 +65,42 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "PhysProof.FreeScalarCPTWightman.cpt_poincare": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "PhysProof.FreeScalarCPTWightman.cpt_intertwine": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
+  "PhysProof.FreeScalarCPTWightman.cpt_field": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarCPTWightman.cpt_conclusion_freeScalarField": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarCPTWightman.cpt_translation_intertwining_freeScalarField": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "PhysProof.FreeScalarCPTWightman.poincare_translation_comp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarCPTWightman.cpt_theorem_hypotheses_satisfiable_freeScalarField": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarCPTWightman.naive_intertwine_false": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -135,12 +135,22 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "PhysProof.FreeScalarCPTWightman.cpt_window_freeScalarField": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "PhysProof.FreeScalarCPTWightman.hasMassGap_mass_parameter": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
   "PhysProof.FreeScalarCPTWightman.window_at_mass_parameter_empty": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarCPTWightman.window_at_mass_parameter_zero": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -170,16 +180,28 @@
    "kind": "mutant must fail to elaborate",
    "expected": "hasMassGap (2 pi m + 1) does not follow from the 2 pi m witness",
    "observed": ".scratch-work/Mutants.lean:20:2: error: Type mismatch\n  WightmanTie.freeWightman_hasMassGap m hm\nhas type\n  (WightmanTie.freeWightman m hm).hasMassGap (2 * Real.pi * m)\nbut is expected to have type\n  (freeScalarField m hm).hasMassGap (2 * Real.pi * m + 1)"
+  },
+  {
+   "name": "M3 identity-as-CPTOperator mutant",
+   "kind": "mutant must fail to elaborate",
+   "expected": "the identity map is complex-linear, so it cannot inhabit CPTOperator (antilinear and antiunitary fields); the structure instance must be rejected",
+   "observed": ".scratch-work/Mutants.lean:26:28: error: Type mismatch\n  rfl\nhas type\n  ?m.22 = ?m.22\nbut is expected to have type\n  inner ℂ (id x) (id y) = inner ℂ y x\n(the reported error is on the antiunitary field; no separate message was printed for the antilinear field's rfl, so this control evidences the antiunitarity obstruction only)"
+  },
+  {
+   "name": "long-line lint (repair round)",
+   "kind": "instrument-validated lint control",
+   "expected": "with linter.mathlibStandardSet on, the pre-repair module warns 'This line exceeds the 100 character limit' and the repaired module does not",
+   "observed": "LintOld.lean:363:100: warning: This line exceeds the 100 character limit, please shorten it! (pre-repair line 361, shifted by 2); LintNew.lean: no such warning. Python codepoint count of the repaired module: max line length 100."
   }
  ],
  "declarations": [
   "PhysProof.FreeScalarCPTWightman.cpt_conclusion_freeScalarField",
   "PhysProof.FreeScalarCPTWightman.cpt_domain",
-  "PhysProof.FreeScalarCPTWightman.cpt_equal_masses_freeScalarField",
   "PhysProof.FreeScalarCPTWightman.cpt_field",
   "PhysProof.FreeScalarCPTWightman.cpt_intertwine",
   "PhysProof.FreeScalarCPTWightman.cpt_poincare",
   "PhysProof.FreeScalarCPTWightman.cpt_theorem_hypotheses_satisfiable_freeScalarField",
+  "PhysProof.FreeScalarCPTWightman.cpt_translation_intertwining_freeScalarField",
   "PhysProof.FreeScalarCPTWightman.cpt_vacuum",
   "PhysProof.FreeScalarCPTWightman.cpt_window_freeScalarField",
   "PhysProof.FreeScalarCPTWightman.energyPVM_mem_domain",
@@ -201,12 +223,24 @@
   "cpt_theorem is in conditional form: its conclusion is the existential closure of its own hypotheses, so cpt_conclusion_freeScalarField by itself carries the same content as exhibiting the witness. The added value is that the hypotheses are met on a nontrivial model (isNontrivial, hasMassGap 2 pi m, a translation moving a nonzero domain vector) and the stronger laws cpt_poincare (all of H, full cover) and cpt_field (field reflection on the theory's own fieldMap).",
   "The witness is FreeScalarCPT.operator (mass-shell complex conjugation lifted to Fock space), constructed for this one model; it is not produced by Jost's analytic continuation or by Wightman reconstruction. cpt_theorem_unconditional, cpt_implies_equal_masses_unconditional and jost_cpt_theorem stay axiom-backed (wightman_forward_tube_analyticity_axiom, wightman_reconstruction_antiunitary_axiom); no reclassification follows.",
   "WightmanReconstructionAntiunitaryProperty was deliberately not targeted for this theory: its Jost conjunct would go through the degenerate forward-tube witness (META ForwardTubeDegenerate.lean).",
-  "No mass or M^2 equality is stated; cpt_implies_equal_masses concludes a translation intertwining only. The window theorem concerns the energy marginal P0 of spectralMeasureH, not a mass operator.",
+  "No mass or M^2 equality is stated; cpt_implies_equal_masses concludes a translation intertwining only, and its instance here is named cpt_translation_intertwining_freeScalarField for that reason. The window theorem concerns the energy marginal P0 of spectralMeasureH, not a mass operator.",
   "cpt_field covers real Schwartz test functions only (SchwartzSpace4 is real-valued); C is trivial for this neutral scalar.",
   "The nonzero window vector is obtained non-constructively (sharpness of the gap set plus density), not as an explicit wave packet.",
   "Observed, not edited (outside the claim): the WightmanFreeRealization.lean header still says freeScalarField's only project axiom is the private locality axiom and that freeWightman_eq's closure names it; both are now pure kernel. FreeScalarCPTWitness.lean's header line 'does not identify ScalarField's private representation' is superseded by WightmanTie.freeWightman_rep_eq.",
-  "lean-check elaborated against main's current build; soundness of the check relies on main's oleans matching origin/main (lean-check.sh caveat). The module is not yet in the root import (integrator's job)."
+  "lean-check elaborated against main's current build; soundness of the check relies on main's oleans matching origin/main (lean-check.sh caveat). The module is not yet in the root import (integrator's job).",
+  "lean-check.sh does not pass lakefile.toml's weak.linter.mathlibStandardSet option; the repair round checked the mathlibStandardSet linters separately in a scratch copy (see checks). Other lakefile-only options, if any, were not separately exercised."
  ],
- "uncertainty": "Low on the mathematics: every theorem elaborates with closure [propext, Classical.choice, Quot.sound] and 22 assert_pure_kernel guards pass. Moderate on integration: the module imports WightmanFreeRealization, FreeScalarCPTWitness, FreeScalarTranslationSpectrum and BoundedBorelIntegration; a root-import build could surface unrelated import-order or lint issues not exercised by a single-file check. The deprecated 'struggle' emit type produced a SCHEMA_WARN (emitted anyway).",
- "events_emitted": 10
+ "uncertainty": "Low on the mathematics: every theorem elaborates with closure [propext, Classical.choice, Quot.sound] and 22 assert_pure_kernel guards pass. Moderate on integration: the module imports WightmanFreeRealization, FreeScalarCPTWitness, FreeScalarTranslationSpectrum and BoundedBorelIntegration; a root-import build could surface unrelated import-order or lint issues not exercised by a single-file check. The deprecated 'struggle' emit type produced a SCHEMA_WARN (emitted anyway). In the repair round the first two emits passed fractional --plg-conf values (0.85, 0.8) and emit.sh printed one SCHEMA_WARN 'confidence rating missing' (the field wants an integer 0-100); both events were emitted anyway, the third used 85.",
+ "events_emitted": 13,
+ "repair_round": {
+  "reviewed_commit": "b60afa6d72a34f65a4c0a722acc88dadacd5c983",
+  "fixes": [
+   "Renamed cpt_equal_masses_freeScalarField to cpt_translation_intertwining_freeScalarField (the type is a translation intertwining, no mass equality); docstring, header bullet, #check, assert_pure_kernel, #print axioms, declarations and axioms entries updated. Type and proof unchanged.",
+   "Broke the 103-character line of the m = 1 window example (pre-repair line 361); verified with the mathlibStandardSet linter enabled in a scratch copy, after first reproducing the warning on the pre-repair module.",
+   "Added a Normalization paragraph to the module header: the time translation has frequency 2πω(p) (massShellCoordinateFrequency carries 2π), so the P₀ gap is 2πm and hasMassGap Δ holds exactly for 0 < Δ ≤ 2πm (WightmanTie.freeWightman_hasMassGap_iff).",
+   "Added an M3 entry to controls, matching the Mutants.lean output already in checks.",
+   "Added a docstring cross-reference from poincare_translation_comp to FreeScalarFutureTubeCorrelation.translation_add (not imported here, so the local helper stays)."
+  ],
+  "statements_changed": "none; one declaration renamed, its type and proof unchanged"
+ }
 }
