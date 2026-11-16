@@ -26,7 +26,7 @@
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-reeb-wolf-2026-11-16 .scratch-work/QLMutants.lean  (module body + META/claude-quantum-landauer-reeb-wolf-2026-11-16/mutants-appendix.lean.txt; scratch copy, untracked)",
    "exit_code": 1,
-   "output_tail": "4 errors, one per mutant (lines 777, 788, 803, 809); the two refutation examples after them elaborate"
+   "output_tail": "4 errors, one per mutant (QLMutants.lean lines 777, 788, 803, 809); the two refutation examples after them elaborate. Re-run from the committed appendix (module minus its last line, then the appendix): exit 1, exactly 4 errors at lines 781, 792, 807, 813 (shifted by the appendix's 4-line comment header)."
   }
  ],
  "axioms": {
