@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "task": "claude-glossary-review-freefield-a-2026-11-15",
+  "item_id": "glossary-review-freefield-a",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1061",
+  "branch": "claude/glossary-review-freefield-a-2026-11-15",
+  "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "kind": "glossary data review (JSON only; no Lean, no lean-check)",
+  "files": [
+    {
+      "path": "META/glossary-module-review-2026-11-15/freefield-a.json",
+      "sha256": "374f96a15236d96b01fa53a1a1c2fc002d8bebd32a60e1419abd3fa3fb3c20c2",
+      "lines": 2179
+    },
+    {
+      "path": "META/claude-glossary-review-freefield-a-2026-11-15/validate.py",
+      "sha256": "63f7cb589167181bb038543ee4af7c73015ff5d695979f0fa2f24aa80a9b0aba",
+      "lines": 97
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check-glossary-coverage.py --json  (worker worktree, sparse checkout)",
+      "exit_code": 0,
+      "output_tail": "hard_findings 3532 = 3124 structural invalid-review-evidence + 400 new-module-review + 5 unmapped-domain + 3 unmapped-document; advisory 368. The 3124 structural errors are a sparse-checkout artifact: the worktree omits the META review receipts that entry reviews bind to."
+    },
+    {
+      "command": "cd /home/mischa/projects/PhysProof && python3 scripts/check-glossary-coverage.py --json  (main checkout, read-only)",
+      "exit_code": 0,
+      "output_tail": "glossary coverage gap: 408 hard; 354 advisory. coverage errors: new-module-review 400, unmapped-domain 5, unmapped-document 3; structural errors 0. This shard is the 52 new-module-review paths matching FreeField/(Free|Scalar|Mass|Poincare|Symmetric)*."
+    },
+    {
+      "command": "python3 .scratch-work/build.py  (assemble + validate; untracked helper)",
+      "exit_code": 0,
+      "output_tail": "modules 52 concepts 45 missing 19; coverage errors 408 -> 356 (in-memory audit_mapping with the 52 paths added to module_inventory; no file written)"
+    },
+    {
+      "command": "for each record: git show b5e30e24c:<path> | sha256sum ; sha256sum <worktree path>",
+      "exit_code": 0,
+      "output_tail": "checked 52 mismatches 0 (base blob and worktree copy both equal the recorded sha256)"
+    },
+    {
+      "command": "python3 .scratch-work/controls.py  (validator negative controls)",
+      "exit_code": 0,
+      "output_tail": "baseline: 0 error(s) | mutant_nonexistent_required_concept: 1 error(s) | mutant_existing_id_listed_missing: 2 error(s) | mutant_unknown_anchor: 1 error(s) | mutant_already_inventoried_module: 2 error(s) | mutant_dropped_module: 1 error(s)"
+    },
+    {
+      "command": "python3 META/claude-glossary-review-freefield-a-2026-11-15/validate.py --root . --controls",
+      "exit_code": 0,
+      "output_tail": "delivered: 0 errors | nonexistent_required_concept: rejected=True | existing_id_listed_missing: rejected=True | wrong_anchor_line: rejected=True | wrong_sha256: rejected=True | dropped_module: rejected=True"
+    },
+    {
+      "command": "python3 META/claude-glossary-review-freefield-a-2026-11-15/validate.py --root /home/mischa/projects/PhysProof --controls",
+      "exit_code": 0,
+      "output_tail": "delivered: 0 errors | nonexistent_required_concept: rejected=True | existing_id_listed_missing: rejected=True | wrong_anchor_line: rejected=True | wrong_sha256: rejected=True | dropped_module: rejected=True"
+    }
+  ],
+  "axioms": {},
+  "axioms_note": "No Lean declarations were added or changed, so there is nothing to print axioms for.",
+  "controls": [
+    {
+      "name": "delivered (validate.py, main checkout)",
+      "kind": "positive control",
+      "expected": "0 errors on the committed review",
+      "observed": "0 errors"
+    },
+    {
+      "name": "nonexistent_required_concept",
+      "kind": "negative control (mutant must be rejected by validate.py)",
+      "expected": "rejected: 'clustering' is not an existing entry id",
+      "observed": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean: required concept clustering is not an entry id"
+    },
+    {
+      "name": "existing_id_listed_missing",
+      "kind": "negative control (mutant must be rejected by validate.py)",
+      "expected": "rejected: an existing id cannot be listed as missing",
+      "observed": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean: missing concept free-field exists"
+    },
+    {
+      "name": "wrong_anchor_line",
+      "kind": "negative control (mutant must be rejected by validate.py)",
+      "expected": "rejected: anchor must name one declaration at the stated base line",
+      "observed": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean: anchor continuation not found once at line 1"
+    },
+    {
+      "name": "wrong_sha256",
+      "kind": "negative control (mutant must be rejected by validate.py)",
+      "expected": "rejected: recorded sha256 must equal git show <base>:<path>",
+      "observed": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean: sha256/lines differ from base"
+    },
+    {
+      "name": "dropped_module",
+      "kind": "negative control (mutant must be rejected by validate.py)",
+      "expected": "rejected: every shard new-module-review finding needs a record",
+      "observed": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean: shard finding without record"
+    }
+  ],
+  "declarations": [],
+  "root_import": null,
+  "summary": {
+    "modules_reviewed": 52,
+    "modules_by_prefix": {
+      "Free": 42,
+      "Mass": 3,
+      "Poincare": 2,
+      "Scalar": 4,
+      "Symmetric": 1
+    },
+    "total_lines_at_base": 18276,
+    "existing_concepts_used": 45,
+    "required_concept_mappings": 274,
+    "modules_with_missing_concepts": 41,
+    "missing_concepts_proposed": [
+      "clustering",
+      "mass-shell",
+      "fourier-transform",
+      "klein-gordon-equation",
+      "schwartz-space",
+      "forward-tube",
+      "spectrum-condition",
+      "c-star-algebra",
+      "weyl-segal-operator",
+      "antiunitary-cpt-operator",
+      "causal-complement",
+      "reeh-schlieder",
+      "unique-continuation",
+      "hilbert-projection-theorem",
+      "euclidean-time-evolution",
+      "pauli-jordan-function",
+      "square-integrable-function-space",
+      "strong-operator-topology",
+      "weak-convergence"
+    ],
+    "coverage_effect": "408 -> 356 coverage errors once the integrator appends the 52 paths to module_inventory"
+  },
+  "integrator_action": "Append the 52 new_modules[].path values to module_inventory in dashboard/src/data/glossary-coverage.json. The concept records stay in this META file, as with META/glossary-resume-2026-10-11/module-coverage-review.json.",
+  "limitations": [
+    "The review covers vocabulary only. Rationales come from module headers and named anchor statements; no proof bodies were audited, and there is no kernel replay or axiom census.",
+    "Missing concepts are proposed slugs. Four of them (clustering, forward-tube, schwartz-space, c-star-algebra) overlap the parallel task claude-glossary-missing-concept-entries-2026-11-15, whose final ids may differ. When those entries land, per-module required_concepts should be updated.",
+    "Four headers (FiniteTubeCovarianceReduction, TubeApproximationCost, TubeApproximationError, UniformCovarianceTransfer) predate TubeDensity and call a premise open. The rationales record the newer state, but the Lean docstrings are outside this task's owned paths and were not edited.",
+    "The statement that the uncompleted BoundedCovarianceEstimate cannot hold for positive rate and prefactor composes hasMassGap_of_bounded_estimate with TubeDensity.free_scalar_not_hasMassGap. It is a reading of the two statements and was not compiled as a separate declaration (this task bans lean-check).",
+    "domain_scope_advisory for PhysProof/Physics/QFT/FreeField is advisory only and must be reconciled with the freefield-b shard. No source_domains or documents records were added, because the item names none.",
+    "ScalarField.lean and ScalarFieldSignDefect.lean match the shard prefixes but are already inventoried, so they were not re-reviewed."
+  ],
+  "uncertainty": [
+    "Entry fit is a judgement call in a few places. mass-gap on MassShellSpectrum is mapped as the physical concept whose geometric mechanism the symbol bound is; wick-rotation is mapped only for ComplexTimeCorrelation, where the real/imaginary-time boundary relation is proved; adjoint-operator on PoincareFourierAction refers to a finite-dimensional transpose.",
+    "The mass-shell missing-concept count (8) lists only modules whose header foregrounds the shell. Transitively, every module in the shard depends on it."
+  ],
+  "events_emitted": 7,
+  "events_note": "strategy, insight, discovery, error (correction), pattern, explain (depth 1), connection (depth 1). The insight event carried --plg-conf 0.85, which emit's schema check reports as a missing 0-100 rating; later events use integers. The discovery event's '11 stale headers' was unmeasured, and the error event corrects it to the measured 4. Event messages are capped at 600 characters, so the explain event's last sentence was cut.",
+  "controls_note": "The untracked build-time validator (.scratch-work/controls.py) also rejected six mutants, including an already-inventoried module (ScalarField.lean); its outputs are in checks. validate.py is the committed instrument, so a reviewer can re-run it."
+}
