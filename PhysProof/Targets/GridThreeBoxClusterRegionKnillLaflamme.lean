@@ -20,12 +20,19 @@ Conversely, on every Z-eligible region the earned full local logical Z gate of
 dephasing pair `{1/√2, Z_L/√2}`, whose cross term compresses to
 `diag(1/2, -1/2)` and so violates the condition. A single unitary Kraus
 operator is never a counterexample, since `U† U = 1` compresses to the
-identity; a control below records this for the earned Z_F gate.
+identity; a control below records this for the earned Z_F gate. The dephasing
+pair is one sufficient witness, not the only form a violation takes: a second
+control shows the trace-preserving pair `{(1 + Z_L)/2, (1 - Z_L)/2}` (a projector
+pair when Z_L is a Hermitian involution), whose cross term compresses to 0 and which
+violates the condition through its diagonal term instead.
 
-The condition is the standard algebraic criterion for exact correctability.
-This module does not construct a recovery channel and does not prove in Lean
-that the condition implies recovery. It concerns one fixed nine-qubit code and
-is largely a reformulation of the single-operator classification
+By the Knill–Laflamme theorem (E. Knill and R. Laflamme, Phys. Rev. A 55, 900
+(1997); cited, not formalized in Lean), the condition is the algebraic criterion
+for exact correctability. This module proves only the condition. It does not
+construct a recovery channel and does not prove in Lean that the condition
+implies recovery, or that correctability implies the condition, so "correctable"
+in prose about these results rests on that cited theorem. It concerns one fixed
+nine-qubit code and is largely a reformulation of the single-operator classification
 `threeBoxCluster_supported_code_action_iff`; it makes no claim about general
 code distance, approximate correction, or circuit depth.
 -/
@@ -90,7 +97,9 @@ theorem threeBoxClusterKnillLaflamme_iff_codeSpace {ι : Type*} (K : ι → Oper
         inner ℂ φ (asMap ((K i)ᴴ * K j) ψ) = c i j * inner ℂ φ ψ := by
   simp only [threeBoxClusterKnillLaflamme, threeBoxClusterCodeCompression_eq_smul_one_iff]
 
-/-- Outside the Z-eligible regions every supported operator compresses to a scalar. -/
+/-- Every operator supported on a region A that is not Z-eligible (A contains neither
+F = (1, 2), nor G = (1, 1), nor both H = (0, 1) and K = (0, 0)) compresses to a scalar.
+This is a condition on A itself, not on the complement of an eligible region. -/
 theorem threeBoxCluster_compression_scalar_of_not_eligible {T : Operator 3 2}
     {A : Finset (Vertex 3)} (hT : SupportedOn T A)
     (hA : ¬ ((1, 2) ∈ A ∨ (1, 1) ∈ A ∨ ((0, 1) ∈ A ∧ (0, 0) ∈ A))) :
@@ -106,7 +115,8 @@ theorem threeBoxCluster_compression_scalar_of_not_eligible {T : Operator 3 2}
   · simpa using h10
   · simpa using hd.symm
 
-/-- Every Kraus pair supported off the Z-eligible regions compresses to `c_ij · 1`. -/
+/-- For every Kraus family supported on a region A that is not Z-eligible (A contains
+neither F, nor G, nor both H and K), each `K_i† K_j` compresses to `c_ij · 1`. -/
 theorem threeBoxCluster_kl_scalar_of_not_eligible {ι : Type*} {A : Finset (Vertex 3)}
     (K : ι → Operator 3 2) (hK : ∀ i, SupportedOn (K i) A)
     (hA : ¬ ((1, 2) ∈ A ∨ (1, 1) ∈ A ∨ ((0, 1) ∈ A ∧ (0, 0) ∈ A))) (i j : ι) :
@@ -115,8 +125,9 @@ theorem threeBoxCluster_kl_scalar_of_not_eligible {ι : Type*} {A : Finset (Vert
         (1 : Matrix (Fin 2) (Fin 2) ℂ) :=
   threeBoxCluster_compression_scalar_of_not_eligible ((hK i).conjTranspose.mul (hK j)) hA
 
-/-- Any Kraus family, trace-preserving or not, supported off the Z-eligible regions
-satisfies the Knill–Laflamme condition. -/
+/-- Any Kraus family, trace-preserving or not, supported on a region A that is not
+Z-eligible (A contains neither F, nor G, nor both H and K) satisfies the Knill–Laflamme
+condition. -/
 theorem threeBoxCluster_knillLaflamme_of_not_eligible {ι : Type*} {A : Finset (Vertex 3)}
     (K : ι → Operator 3 2) (hK : ∀ i, SupportedOn (K i) A)
     (hA : ¬ ((1, 2) ∈ A ∨ (1, 1) ∈ A ∨ ((0, 1) ∈ A ∧ (0, 0) ∈ A))) :
@@ -257,7 +268,7 @@ private def idGate : LocalGate 3 2 where
   support := ∅
   unitary := 1
 
--- Correctable control: the one-site Z_H dephasing pair is a channel satisfying the condition.
+-- Passing control: the one-site Z_H dephasing pair is a channel satisfying the condition.
 example : (∀ i, SupportedOn (threeBoxClusterDephasingKraus hGate i) {(0, 1)}) ∧
     ∑ i, (threeBoxClusterDephasingKraus hGate i)ᴴ * threeBoxClusterDephasingKraus hGate i = 1 ∧
     threeBoxClusterKnillLaflamme (threeBoxClusterDephasingKraus hGate) :=
@@ -266,7 +277,7 @@ example : (∀ i, SupportedOn (threeBoxClusterDephasingKraus hGate i) {(0, 1)}) 
     threeBoxCluster_knillLaflamme_of_not_eligible _
       (threeBoxClusterDephasingKraus_supported hGate le_rfl) (by decide)⟩
 
--- Correctable control: both maximal six-site private regions pass for every channel.
+-- Passing control: on both maximal six-site private regions every channel satisfies it.
 example : ∀ t ∈ ({(0, 1), (0, 0)} : Finset (Vertex 3)),
     ({(1, 2), (1, 1), t}ᶜ : Finset (Vertex 3)).card = 6 ∧
     ∀ (ι : Type) [Fintype ι] (K : ι → Operator 3 2),
@@ -309,6 +320,103 @@ example : idGate.apply threeBoxClusterCoherentPlus = threeBoxClusterCoherentPlus
   ⟨by simp [idGate, LocalGate.apply, op_one],
     threeBoxCluster_knillLaflamme_of_not_eligible _
       (threeBoxClusterDephasingKraus_supported idGate le_rfl) (by decide)⟩
+
+-- Header check: for a gate with logical Z action the dephasing cross term compresses to
+-- diag(1/2, -1/2), the explicit matrix the module header names.
+example (g : LocalGate 3 2)
+    (hp : g.apply threeBoxClusterCoherentPlus = threeBoxClusterCoherentPlus)
+    (hm : g.apply threeBoxClusterCoherentMinus = -threeBoxClusterCoherentMinus) :
+    threeBoxClusterCodeCompression
+      ((threeBoxClusterDephasingKraus g 0)ᴴ * threeBoxClusterDephasingKraus g 1) =
+      !![(1 / 2 : ℂ), 0; 0, -(1 / 2)] := by
+  rw [cross_eq]
+  change asMap (liftLocal g.support g.unitary.val) p = p at hp
+  change asMap (liftLocal g.support g.unitary.val) m = -m at hm
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [threeBoxClusterCodeCompression, op_smul, hp, hm, inner_pm, inner_mp,
+      threeBoxClusterCoherent_norm_orthogonal.1, threeBoxClusterCoherent_norm_orthogonal.2.1]
+
+-- Scope control (added after independent review): the dephasing pair is one sufficient
+-- witness, not a necessary form. The pair {(1+Z_L)/2, (1-Z_L)/2} is supported on the gate,
+-- trace preserving, has cross term compressing to 0, and still violates the condition,
+-- through its diagonal term K_0† K_0 compressing to diag(1, 0).
+private theorem op_add' (T U : Operator 3 2) (ψ : State 3 2) :
+    asMap (T + U) ψ = asMap T ψ + asMap U ψ := by simp [asMap]
+private theorem op_sub' (T U : Operator 3 2) (ψ : State 3 2) :
+    asMap (T - U) ψ = asMap T ψ - asMap U ψ := by simp [asMap]
+private theorem op_mul' (T U : Operator 3 2) (ψ : State 3 2) :
+    asMap (T * U) ψ = asMap T (asMap U ψ) := by simp [asMap]
+
+private def projKraus (Z : Operator 3 2) : Fin 2 → Operator 3 2 :=
+  ![(1 / 2 : ℂ) • (1 + Z), (1 / 2 : ℂ) • (1 - Z)]
+
+private theorem projKraus_violates (g : LocalGate 3 2)
+    (hp : g.apply threeBoxClusterCoherentPlus = threeBoxClusterCoherentPlus)
+    (hm : g.apply threeBoxClusterCoherentMinus = -threeBoxClusterCoherentMinus) :
+    let Z := liftLocal g.support g.unitary.val
+    (∀ i, SupportedOn (projKraus Z i) g.support) ∧
+    ∑ i, (projKraus Z i)ᴴ * projKraus Z i = 1 ∧
+    threeBoxClusterCodeCompression ((projKraus Z 0)ᴴ * projKraus Z 1) = 0 ∧
+    ¬ threeBoxClusterKnillLaflamme (projKraus Z) := by
+  intro Z
+  have hU : Zᴴ * Z = 1 := gate_unitary g
+  have hZ : SupportedOn Z g.support := gate_supported g
+  change asMap Z p = p at hp
+  change asMap Z m = -m at hm
+  have hsp : asMap Zᴴ p = p := by
+    conv_lhs => rw [← hp]
+    rw [← op_mul', hU, op_one]
+  have hsm : asMap Zᴴ m = -m := by
+    have h := (op_mul' Zᴴ Z m).symm
+    rw [hU, op_one, hm, map_neg] at h
+    exact neg_eq_iff_eq_neg.mp h
+  have h1 : SupportedOn (1 : Operator 3 2) g.support := by
+    simpa using supported_scalar g.support 1
+  have hst : star (1 / 2 : ℂ) = 1 / 2 := by simp
+  refine ⟨fun i => ?_, ?_, ?_, ?_⟩
+  · fin_cases i
+    · show SupportedOn ((1 / 2 : ℂ) • (1 + Z)) g.support
+      exact supported_smul (h1.add hZ) _
+    · show SupportedOn ((1 / 2 : ℂ) • (1 - Z)) g.support
+      rw [sub_eq_add_neg, ← neg_one_smul ℂ Z]
+      exact supported_smul (h1.add (supported_smul hZ _)) _
+  · rw [Fin.sum_univ_two]
+    show ((1 / 2 : ℂ) • (1 + Z))ᴴ * ((1 / 2 : ℂ) • (1 + Z)) +
+      ((1 / 2 : ℂ) • (1 - Z))ᴴ * ((1 / 2 : ℂ) • (1 - Z)) = 1
+    rw [Matrix.conjTranspose_smul, Matrix.conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul,
+      Matrix.smul_mul, Matrix.mul_smul, smul_smul, smul_smul, ← smul_add]
+    have hexp : (1 + Z)ᴴ * (1 + Z) + (1 - Z)ᴴ * (1 - Z) =
+        (2 : ℂ) • (1 : Operator 3 2) + (2 : ℂ) • (Zᴴ * Z) := by
+      simp only [Matrix.conjTranspose_add, Matrix.conjTranspose_sub, Matrix.conjTranspose_one,
+        add_mul, mul_add, sub_mul, mul_sub, one_mul, mul_one, two_smul]
+      abel
+    rw [hexp, hU, ← add_smul, smul_smul, hst]
+    norm_num
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [threeBoxClusterCodeCompression, projKraus, op_mul', op_smul, op_add', op_sub', op_one,
+        hp, hm, hsm, Matrix.conjTranspose_smul, Matrix.conjTranspose_add]
+  · rintro ⟨c, hc⟩
+    have h := hc 0 0
+    have h00 := congrFun (congrFun h 0) 0
+    have h11 := congrFun (congrFun h 1) 1
+    simp [threeBoxClusterCodeCompression, projKraus, op_mul', op_smul, op_add', op_one,
+        hp, hm, hsp, Matrix.conjTranspose_smul, Matrix.conjTranspose_add,
+        threeBoxClusterCoherent_norm_orthogonal.1] at h00 h11
+    rw [← h11] at h00
+    norm_num at h00
+
+-- Mutant (a scalar cross term suffices): false. On the single site F, a trace-preserving
+-- pair whose cross term compresses to a scalar can still violate the condition.
+example : ¬ ∀ K : Fin 2 → Operator 3 2, (∀ i, SupportedOn (K i) {(1, 2)}) →
+    ∑ i, (K i)ᴴ * K i = 1 →
+    (∃ c : ℂ, threeBoxClusterCodeCompression ((K 0)ᴴ * K 1) = c • 1) →
+    threeBoxClusterKnillLaflamme K := by
+  intro h
+  obtain ⟨g, hgA, hp, hm⟩ := (threeBoxClusterLogicalZGate_exists_iff {(1, 2)}).mpr (by decide)
+  obtain ⟨hsupp, htp, hcross, hnot⟩ := projKraus_violates g hp hm
+  exact hnot (h _ (fun i => (hsupp i).mono hgA) htp ⟨0, by rw [hcross, zero_smul]⟩)
 
 #check threeBoxClusterCodeSpace
 #check threeBoxClusterKnillLaflamme

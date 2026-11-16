@@ -1,185 +1,277 @@
 {
-  "task": "claude-three-box-cluster-knill-laflamme-2026-11-15",
-  "author": "Claude Code worker (Opus 5.5)",
-  "session_id": "1061",
-  "branch": "claude/three-box-cluster-knill-laflamme-2026-11-15",
-  "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
-  "toolchain": "leanprover/lean4:v4.36.0-rc2",
-  "files": [
-    {
-      "path": "PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean",
-      "sha256": "21a21d958c4fb9ad7cdbda6e5a8052eb71a97d010ba1fac52f23bd969c9a5107",
-      "lines": 352
-    }
-  ],
-  "checks": [
-    {
-      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean --olean",
-      "exit_code": 0,
-      "output_tail": "no errors, no warnings; 13 #check lines; 13 #print axioms lines each [propext, Classical.choice, Quot.sound]; last line: 'PhysProof.GridAreaLaw.threeBoxCluster_region_kl_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
-    },
-    {
-      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/KLMutants.lean (imports the module via the --olean overlay; must fail)",
-      "exit_code": 1,
-      "output_tail": ".scratch-work/KLMutants.lean:12:82: error: Tactic `decide` proved that the proposition\n  ¬((1, 2) ∈ {(1, 2)} ∨ (1, 1) ∈ {(1, 2)} ∨ (0, 1) ∈ {(1, 2)} ∧ (0, 0) ∈ {(1, 2)})\nis false\n.scratch-work/KLMutants.lean:20:2: error: Tactic `tauto` failed\n\nA : Finset (Vertex 3)\n⊢ ¬((1, 2) ∈ A ∨ (1, 1) ∈ A ∨ (0, 1) ∈ A ∧ (0, 0) ∈ A) ↔ ¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A))\n.scratch-work/KLMutants.lean:29:5: error: unsolved goals\n⊢ threeBoxClusterCoherentMinus = -threeBoxClusterCoherentMinus"
-    },
-    {
-      "command": "python3 scripts/detect-conditional-form.py --json (worktree; tracked report file restored afterwards)",
-      "exit_code": 0,
-      "output_tail": "0 findings mention GridThreeBoxClusterRegionKnillLaflamme; stats total_theorems 27258, conditional_count 26, tautological_count 4 (pre-existing)"
-    },
-    {
-      "command": "python3 scripts/detect-exfalso-vacuous.py --root <worktree> --json",
-      "exit_code": 0,
-      "output_tail": "total_findings 5 (pre-existing), 0 in the new module"
-    }
-  ],
-  "axioms": {
-    "threeBoxClusterCodeSpace": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "threeBoxClusterKnillLaflamme": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "threeBoxClusterCodeCompression_eq_smul_one_iff": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "threeBoxClusterKnillLaflamme_iff_codeSpace": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "threeBoxCluster_compression_scalar_of_not_eligible": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "threeBoxCluster_kl_scalar_of_not_eligible": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "threeBoxCluster_knillLaflamme_of_not_eligible": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "threeBoxClusterDephasingKraus": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "threeBoxClusterDephasingKraus_tracePreserving": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "threeBoxClusterDephasingKraus_supported": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "threeBoxClusterDephasingKraus_not_knillLaflamme": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "threeBoxCluster_not_knillLaflamme_of_eligible": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "threeBoxCluster_region_kl_iff": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ]
+ "task": "claude-three-box-cluster-knill-laflamme-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/three-box-cluster-knill-laflamme-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean",
+   "sha256": "4d83a1ab34391f3031b2d0011bb41335a30742a2487d8d3b00314133ec989539",
+   "lines": 460
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean --olean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; 13 #check lines; 13 #print axioms lines each [propext, Classical.choice, Quot.sound]; last line: 'PhysProof.GridAreaLaw.threeBoxCluster_region_kl_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "round": "initial (commit 55d0aebac)"
   },
-  "controls": [
-    {
-      "name": "correctable: one-site Z_H dephasing pair on {(0,1)}",
-      "kind": "positive (in-module example)",
-      "expected": "supported, trace preserving, satisfies KL",
-      "observed": "elaborates"
-    },
-    {
-      "name": "correctable: both maximal six-site private regions {(1,2),(1,1),t}^c, t in {H,K}",
-      "kind": "positive (in-module example)",
-      "expected": "card 6 and every finite trace-preserving family satisfies KL",
-      "observed": "elaborates"
-    },
-    {
-      "name": "eligible: H and K together {(0,1),(0,0)}",
-      "kind": "positive (in-module example)",
-      "expected": "a trace-preserving family violating KL exists",
-      "observed": "elaborates"
-    },
-    {
-      "name": "scout converse mutant: single-unitary channel {Z_F} on eligible F",
-      "kind": "negative control (in-module example proving the mutant false)",
-      "expected": "single-unitary family satisfies KL even on an eligible region, so it cannot witness the converse",
-      "observed": "elaborates: threeBoxClusterKnillLaflamme ![Z_F] proved"
-    },
-    {
-      "name": "X-eligibility mutant iff",
-      "kind": "negative control (in-module example proving the mutant false)",
-      "expected": "the iff with X-eligibility in place of Z-eligibility is false at A = {(1,2)}",
-      "observed": "elaborates: negation proved"
-    },
-    {
-      "name": "drop the sign flip: identity gate dephasing pair",
-      "kind": "negative control (in-module example)",
-      "expected": "identity gate fixes plus, and its dephasing pair satisfies KL",
-      "observed": "elaborates"
-    },
-    {
-      "name": "M1 scratch mutant: apply not-eligible theorem to F",
-      "kind": "must-fail",
-      "expected": "rejected",
-      "observed": "error: Tactic `decide` proved that the proposition ¬((1, 2) ∈ {(1, 2)} ∨ ...) is false"
-    },
-    {
-      "name": "M2 scratch mutant: iff with X-eligibility",
-      "kind": "must-fail",
-      "expected": "rejected",
-      "observed": "error: Tactic `tauto` failed; goal ¬(Z-elig) ↔ ¬(X-elig)"
-    },
-    {
-      "name": "M3 scratch mutant: dephasing refutation for identity gate",
-      "kind": "must-fail",
-      "expected": "rejected at the minus-column premise only",
-      "observed": "error: unsolved goals ⊢ threeBoxClusterCoherentMinus = -threeBoxClusterCoherentMinus (plus premise discharged)"
-    }
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/KLMutants.lean (imports the module via the --olean overlay; must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/KLMutants.lean:12:82: error: Tactic `decide` proved that the proposition\n  ¬((1, 2) ∈ {(1, 2)} ∨ (1, 1) ∈ {(1, 2)} ∨ (0, 1) ∈ {(1, 2)} ∧ (0, 0) ∈ {(1, 2)})\nis false\n.scratch-work/KLMutants.lean:20:2: error: Tactic `tauto` failed\n\nA : Finset (Vertex 3)\n⊢ ¬((1, 2) ∈ A ∨ (1, 1) ∈ A ∨ (0, 1) ∈ A ∧ (0, 0) ∈ A) ↔ ¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A))\n.scratch-work/KLMutants.lean:29:5: error: unsolved goals\n⊢ threeBoxClusterCoherentMinus = -threeBoxClusterCoherentMinus",
+   "round": "initial (commit 55d0aebac)"
+  },
+  {
+   "command": "python3 scripts/detect-conditional-form.py --json (worktree; tracked report file restored afterwards)",
+   "exit_code": 0,
+   "output_tail": "0 findings mention GridThreeBoxClusterRegionKnillLaflamme; stats total_theorems 27258, conditional_count 26, tautological_count 4 (pre-existing)",
+   "round": "initial (commit 55d0aebac)"
+  },
+  {
+   "command": "python3 scripts/detect-exfalso-vacuous.py --root <worktree> --json",
+   "exit_code": 0,
+   "output_tail": "total_findings 5 (pre-existing), 0 in the new module",
+   "round": "initial (commit 55d0aebac)"
+  },
+  {
+   "round": "repair",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; 13 #check lines; 13 #print axioms lines each [propext, Classical.choice, Quot.sound]; last line: 'PhysProof.GridAreaLaw.threeBoxCluster_region_kl_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "round": "repair",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean --olean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings (overlay olean refreshed for the mutant files)"
+  },
+  {
+   "round": "repair",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/KLMutants.lean (M1-M3 rerun against the repaired module; must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/KLMutants.lean:12:82: error: Tactic `decide` proved that the proposition ... is false\n.scratch-work/KLMutants.lean:20:2: error: Tactic `tauto` failed\n.scratch-work/KLMutants.lean:29:5: error: unsolved goals"
+  },
+  {
+   "round": "repair",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/KLMutants2.lean (M4; must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/KLMutants2.lean:16:80: error: Tactic `decide` proved that the proposition\n  ¬((1, 2) ∈ {(1, 2)} ∨ (1, 1) ∈ {(1, 2)} ∨ (0, 1) ∈ {(1, 2)} ∧ (0, 0) ∈ {(1, 2)})\nis false"
+  },
+  {
+   "round": "repair",
+   "command": "python3 scripts/detect-conditional-form.py --json --root <worktree>/PhysProof (root override; tracked report file not written)",
+   "exit_code": 0,
+   "output_tail": "0 findings mention GridThreeBoxClusterRegionKnillLaflamme; stats total_theorems 27262, conditional_count 26, tautological_count 4, done_counted_undisclosed 0 (pre-existing counts; +4 theorems are the new private control helpers)"
+  },
+  {
+   "round": "repair",
+   "command": "python3 scripts/detect-exfalso-vacuous.py --root <worktree> --json",
+   "exit_code": 0,
+   "output_tail": "total_findings 5 (pre-existing), high_severity 1 (pre-existing), 0 in the new module"
+  }
+ ],
+ "axioms": {
+  "threeBoxClusterCodeSpace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
-  "declarations": [
-    "PhysProof.GridAreaLaw.threeBoxClusterCodeSpace",
-    "PhysProof.GridAreaLaw.threeBoxClusterKnillLaflamme",
-    "PhysProof.GridAreaLaw.threeBoxClusterCodeCompression_eq_smul_one_iff",
-    "PhysProof.GridAreaLaw.threeBoxClusterKnillLaflamme_iff_codeSpace",
-    "PhysProof.GridAreaLaw.threeBoxCluster_compression_scalar_of_not_eligible",
-    "PhysProof.GridAreaLaw.threeBoxCluster_kl_scalar_of_not_eligible",
-    "PhysProof.GridAreaLaw.threeBoxCluster_knillLaflamme_of_not_eligible",
-    "PhysProof.GridAreaLaw.threeBoxClusterDephasingKraus",
-    "PhysProof.GridAreaLaw.threeBoxClusterDephasingKraus_tracePreserving",
-    "PhysProof.GridAreaLaw.threeBoxClusterDephasingKraus_supported",
-    "PhysProof.GridAreaLaw.threeBoxClusterDephasingKraus_not_knillLaflamme",
-    "PhysProof.GridAreaLaw.threeBoxCluster_not_knillLaflamme_of_eligible",
-    "PhysProof.GridAreaLaw.threeBoxCluster_region_kl_iff"
+  "threeBoxClusterKnillLaflamme": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
-  "root_import": "PhysProof.Targets.GridThreeBoxClusterRegionKnillLaflamme",
-  "limitations": [
-    "One fixed nine-qubit code (the coherent cluster pair on the 3x3 grid, q = 2); not a general code-distance or approximate-correction statement.",
-    "The Knill-Laflamme condition is stated in orthonormal-basis compression form, shown equivalent to <phi, T psi> = c <phi, psi> on the code span; the implication KL => existence of a recovery channel is NOT proved here, and no recovery channel is constructed.",
-    "Mostly a reformulation of threeBoxCluster_supported_compression_constraints / threeBoxCluster_supported_code_action_iff lifted to Kraus families via SupportedOn.conjTranspose and SupportedOn.mul.",
-    "The iff quantifies over finite trace-preserving families with index type in Type (universe 0); the forward theorem threeBoxCluster_knillLaflamme_of_not_eligible holds for any index type, trace-preserving or not.",
-    "Low physics value per the work item's risk note."
+  "threeBoxClusterCodeCompression_eq_smul_one_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
-  "uncertainty": "Low. All declarations elaborate with clean axioms against main's build at b5e30e24c via lean-check.sh; integration into PhysProof.lean (root import) and the full build are the integrator's job and untested here.",
-  "events_emitted": 10
+  "threeBoxClusterKnillLaflamme_iff_codeSpace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "threeBoxCluster_compression_scalar_of_not_eligible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "threeBoxCluster_kl_scalar_of_not_eligible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "threeBoxCluster_knillLaflamme_of_not_eligible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "threeBoxClusterDephasingKraus": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "threeBoxClusterDephasingKraus_tracePreserving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "threeBoxClusterDephasingKraus_supported": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "threeBoxClusterDephasingKraus_not_knillLaflamme": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "threeBoxCluster_not_knillLaflamme_of_eligible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "threeBoxCluster_region_kl_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "correctable: one-site Z_H dephasing pair on {(0,1)}",
+   "kind": "positive (in-module example)",
+   "expected": "supported, trace preserving, satisfies KL",
+   "observed": "elaborates"
+  },
+  {
+   "name": "correctable: both maximal six-site private regions {(1,2),(1,1),t}^c, t in {H,K}",
+   "kind": "positive (in-module example)",
+   "expected": "card 6 and every finite trace-preserving family satisfies KL",
+   "observed": "elaborates"
+  },
+  {
+   "name": "eligible: H and K together {(0,1),(0,0)}",
+   "kind": "positive (in-module example)",
+   "expected": "a trace-preserving family violating KL exists",
+   "observed": "elaborates"
+  },
+  {
+   "name": "scout converse mutant: single-unitary channel {Z_F} on eligible F",
+   "kind": "negative control (in-module example proving the mutant false)",
+   "expected": "single-unitary family satisfies KL even on an eligible region, so it cannot witness the converse",
+   "observed": "elaborates: threeBoxClusterKnillLaflamme ![Z_F] proved"
+  },
+  {
+   "name": "X-eligibility mutant iff",
+   "kind": "negative control (in-module example proving the mutant false)",
+   "expected": "the iff with X-eligibility in place of Z-eligibility is false at A = {(1,2)}",
+   "observed": "elaborates: negation proved"
+  },
+  {
+   "name": "drop the sign flip: identity gate dephasing pair",
+   "kind": "negative control (in-module example)",
+   "expected": "identity gate fixes plus, and its dephasing pair satisfies KL",
+   "observed": "elaborates"
+  },
+  {
+   "name": "M1 scratch mutant: apply not-eligible theorem to F",
+   "kind": "must-fail",
+   "expected": "rejected",
+   "observed": "error: Tactic `decide` proved that the proposition ¬((1, 2) ∈ {(1, 2)} ∨ ...) is false"
+  },
+  {
+   "name": "M2 scratch mutant: iff with X-eligibility",
+   "kind": "must-fail",
+   "expected": "rejected",
+   "observed": "error: Tactic `tauto` failed; goal ¬(Z-elig) ↔ ¬(X-elig)"
+  },
+  {
+   "name": "M3 scratch mutant: dephasing refutation for identity gate",
+   "kind": "must-fail",
+   "expected": "rejected at the minus-column premise only",
+   "observed": "error: unsolved goals ⊢ threeBoxClusterCoherentMinus = -threeBoxClusterCoherentMinus (plus premise discharged)"
+  },
+  {
+   "name": "header check: dephasing cross term compresses to diag(1/2, -1/2)",
+   "kind": "positive (in-module example, added in repair round)",
+   "expected": "the explicit matrix named in the module header is proved for every gate with logical Z action",
+   "observed": "elaborates"
+  },
+  {
+   "name": "scope control: pair {(1+Z_L)/2, (1-Z_L)/2} (private theorem projKraus_violates)",
+   "kind": "positive (in-module, added in repair round after independent review)",
+   "expected": "supported on the gate, trace preserving, cross term compresses to 0, yet violates KL via K_0^dagger K_0 -> diag(1,0)",
+   "observed": "elaborates"
+  },
+  {
+   "name": "mutant: a scalar cross-term compression suffices for KL (on {F})",
+   "kind": "negative control (in-module example proving the mutant false)",
+   "expected": "false: the projector-form pair on F has scalar (zero) cross term and violates KL",
+   "observed": "elaborates: negation proved"
+  },
+  {
+   "name": "M4 scratch mutant: KL for the pair {(1+Z_F)/2, (1-Z_F)/2} via the not-eligible theorem on {F}",
+   "kind": "must-fail",
+   "expected": "rejected",
+   "observed": "error: Tactic `decide` proved that the proposition ¬((1, 2) ∈ {(1, 2)} ∨ ...) is false"
+  }
+ ],
+ "declarations": [
+  "PhysProof.GridAreaLaw.threeBoxClusterCodeSpace",
+  "PhysProof.GridAreaLaw.threeBoxClusterKnillLaflamme",
+  "PhysProof.GridAreaLaw.threeBoxClusterCodeCompression_eq_smul_one_iff",
+  "PhysProof.GridAreaLaw.threeBoxClusterKnillLaflamme_iff_codeSpace",
+  "PhysProof.GridAreaLaw.threeBoxCluster_compression_scalar_of_not_eligible",
+  "PhysProof.GridAreaLaw.threeBoxCluster_kl_scalar_of_not_eligible",
+  "PhysProof.GridAreaLaw.threeBoxCluster_knillLaflamme_of_not_eligible",
+  "PhysProof.GridAreaLaw.threeBoxClusterDephasingKraus",
+  "PhysProof.GridAreaLaw.threeBoxClusterDephasingKraus_tracePreserving",
+  "PhysProof.GridAreaLaw.threeBoxClusterDephasingKraus_supported",
+  "PhysProof.GridAreaLaw.threeBoxClusterDephasingKraus_not_knillLaflamme",
+  "PhysProof.GridAreaLaw.threeBoxCluster_not_knillLaflamme_of_eligible",
+  "PhysProof.GridAreaLaw.threeBoxCluster_region_kl_iff"
+ ],
+ "root_import": "PhysProof.Targets.GridThreeBoxClusterRegionKnillLaflamme",
+ "limitations": [
+  "One fixed nine-qubit code (the coherent cluster pair on the 3x3 grid, q = 2); not a general code-distance or approximate-correction statement.",
+  "The Knill-Laflamme condition is stated in orthonormal-basis compression form, shown equivalent to <phi, T psi> = c <phi, psi> on the code span; the implication KL => existence of a recovery channel is NOT proved here, and no recovery channel is constructed.",
+  "Mostly a reformulation of threeBoxCluster_supported_compression_constraints / threeBoxCluster_supported_code_action_iff lifted to Kraus families via SupportedOn.conjTranspose and SupportedOn.mul.",
+  "The iff quantifies over finite trace-preserving families with index type in Type (universe 0); the forward theorem threeBoxCluster_knillLaflamme_of_not_eligible holds for any index type, trace-preserving or not.",
+  "Low physics value per the work item's risk note.",
+  "The Knill-Laflamme theorem itself (E. Knill and R. Laflamme, Phys. Rev. A 55, 900 (1997)) is cited, not formalized: the module proves only the algebraic condition, and reading it as correctability uses that theorem in both directions (KL => recovery, correctable => KL).",
+  "The coin-flip dephasing pair {1/sqrt2, Z_L/sqrt2} is one sufficient witness for the converse, not a necessary form; a KL violation can also come from a diagonal term K_i^dagger K_i (in-module control projKraus_violates)."
+ ],
+ "uncertainty": "Low. Repaired module elaborates with no errors or warnings against main b5e30e24c via lean-check.sh; all 13 public declarations keep their statements and depend only on propext, Classical.choice, Quot.sound. Root import and full build after integration remain the integrator's job.",
+ "events_emitted": 13,
+ "repair_round": {
+  "base_commit": "55d0aebac3749afc85bad551df29e37e3eb91c5e",
+  "statements_changed": false,
+  "fixes": [
+   {
+    "issue": "live-feed discovery event 28b3756e claimed a KL violation needs a cross term with distinct code eigenvalues (false)",
+    "fix": "correcting pivot event emitted under the same investigation id retracting the sentence; the verifier counterexample (pair {(1+Z_L)/2,(1-Z_L)/2}) is now an in-module control, and the mutant \"scalar cross term suffices\" is refuted in-module"
+   },
+   {
+    "issue": "commit 55d0aebac subject says \"correctable\" though Lean proves only the KL condition",
+    "fix": "not amended (the commit is pushed and force-push is forbidden); corrected in the repair commit message, module header, receipt and a live-feed event. Integrator: word the merge subject as \"... satisfies the Knill-Laflamme condition exactly when the region cannot hold a logical Z\"."
+   },
+   {
+    "issue": "docstrings said \"supported off the Z-eligible regions\" (ambiguous; the complement reading is false)",
+    "fix": "docstrings of threeBoxCluster_compression_scalar_of_not_eligible, threeBoxCluster_kl_scalar_of_not_eligible and threeBoxCluster_knillLaflamme_of_not_eligible now state the condition on A: contains neither F, nor G, nor both H and K. Statements unchanged. The earlier proved event repeats the phrase; a pattern event corrects it."
+   },
+   {
+    "issue": "module header called KL the standard criterion without citation",
+    "fix": "header cites E. Knill and R. Laflamme, Phys. Rev. A 55, 900 (1997), marked cited, not formalized in Lean, and says correctability prose rests on that theorem in both directions; \"Correctable control\" comments renamed \"Passing control\""
+   },
+   {
+    "issue": "auto-generated celebration SVG aria-label (frontier fallback text in scripts/svg_physics_common.py:484) overstates the result",
+    "fix": "outside this branch (shared figure generator, not an owned path); left for the integrator, noted here"
+   }
+  ]
+ }
 }
