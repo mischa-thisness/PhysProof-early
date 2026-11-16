@@ -61,6 +61,16 @@ r4, c4 = run(merged(empty_domain=True))
 out["C4_empty_domain_terms"] = {"total": sum(c4.values()),
     "errors": [e for e in r4["errors"] if e["code"] == "empty-concept-map"]}
 
+# C8: a semantically stretched but existing id is invisible to the gate (repair round: verified-handoff
+# was removed from docs/AGENT-MAILBOX.md because it names a different object; re-adding it must not change
+# the gate result, which shows the gate checks id existence, not fit).
+m8 = merged()
+m8["documents"]["docs/AGENT-MAILBOX.md"]["terms"] = m8["documents"]["docs/AGENT-MAILBOX.md"]["terms"] + ["verified-handoff"]
+r8, c8 = run(m8)
+out["C8_stretched_existing_id_invisible_to_gate"] = {"agent_mailbox_terms_in_review": rev["documents"]["docs/AGENT-MAILBOX.md"]["terms"],
+    "total_with_verified_handoff_readded": sum(c8.values()), "total_without": sum(c1.values()),
+    "gate_distinguishes": sum(c8.values()) != sum(c1.values())}
+
 # C5: every module required_concept exists (the gate does not read module concepts, so check here)
 bad = [(r["path"], t) for r in rev["new_modules"] for t in r["required_concepts"] if t not in ids]
 proposed = {m["proposed_id"] for m in rev["missing_concepts"]}

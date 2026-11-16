@@ -70,7 +70,7 @@ MISSING = [
      "note": "LiveAxiomInventory counts declared axiom constants (91 at base) and syncs them with the environment at the root; axiom-closure is a per-declaration dependency set."},
     {"proposed_id": "seat-mailbox", "concept": "Seat mailbox and its evidence states (queued, queue accepted, offered, acknowledged)", "priority": "medium",
      "nearest_existing": ["verified-handoff", "coordination-integrator", "verification-receipt"],
-     "note": "docs/AGENT-MAILBOX.md; acknowledgment is explicitly not agreement, completion, verification or publication."},
+     "note": "docs/AGENT-MAILBOX.md; acknowledgment is explicitly not agreement, completion, verification or publication. verified-handoff is nearest in vocabulary only and is not mapped to the document: it moves an owned task to another worktree at the committed tip and rotates the owner token, while the document's 'explicit route handoff' (lines 174-196 at base) changes which conversation a seat's mail reaches, and the verified-handoff entry expressly excludes recipient acknowledgement, the mailbox's central state."},
     {"proposed_id": "evidence-admission", "concept": "Evidence admission: selected-closure external-kernel certification and release admission", "priority": "medium",
      "nearest_existing": ["kernel-replay", "verification-receipt", "release-audit"],
      "note": "docs/PROOF-EVIDENCE.md. release-audit is the pillar-criteria SHAPED verdict, a different check; kernel-replay does not cover the six-checker selected-closure policy or the admission checker's refusal semantics."},
@@ -131,11 +131,11 @@ mod(A + "Distribution/GraphRestrictionDensity.lean",
 
 mod(A + "Distribution/SchwartzCutoffApproximation.lean",
     ["distribution", "filter-tendsto"], ["schwartz-space"],
-    "Multiplying a Schwartz function by dilations of one fixed smooth bump gives compactly supported cutoffs that converge to it in the full Schwartz topology, with a quantitative estimate in every Schwartz seminorm (one inverse-radius factor). Support is preserved for an arbitrary region, and compactly supported tests are eventually fixed exactly. An approximation statement about test functions only: no distribution is evaluated and no field enters.")
+    "On a finite-dimensional real inner-product space (the standing hypothesis of the main statements; two helper lemmas omit it), multiplying a real-valued Schwartz function by dilations of one fixed smooth bump gives compactly supported cutoffs that converge to it in the full Schwartz topology, with a quantitative estimate in every Schwartz seminorm (one inverse-radius factor). Support is preserved for an arbitrary region, and compactly supported tests are eventually fixed exactly. An approximation statement about test functions only: no distribution is evaluated and no field enters.")
 
 mod(A + "MargolusLevitinBound.lean",
     ["margolus-levitin", "quantum-speed-limit", "survival-probability", "measure-theory", "probability-expectation"], [],
-    "For a probability measure on the energy axis supported on nonnegative energies with finite mean E, vanishing cosine and sine integrals at time tau (the real and imaginary parts of zero survival amplitude) give pi hbar / 2 <= E tau. The proof integrates the scalar inequality cos x >= 1 - (2/pi)(x + sin x) of Margolus and Levitin, section 2.1, equation (8); continuous and discrete spectra are both covered, and energy is measured from the bottom of the support. A measure-level inequality: no Hilbert space or Hamiltonian is constructed here, and no orthogonalization bound is a premise. Control: the nonnegativity condition is necessary for the scalar estimate.")
+    "For a probability measure on the energy axis supported on nonnegative energies with finite mean E, vanishing cosine and sine integrals at time tau (the real and imaginary parts of zero survival amplitude) give pi hbar / 2 <= E tau. The proof integrates the scalar inequality cos x >= 1 - (2/pi)(x + sin x) of Margolus and Levitin, section 2.1, equation (8); continuous and discrete spectra are both covered. Nothing is subtracted: energies are measured from zero and the support must lie in [0, infinity) almost everywhere, so for a spectrum starting above zero the bound is weaker than Margolus and Levitin's E - E_0 form unless the measure is first shifted to put the ground energy at zero; no shifted statement is in the file. A measure-level inequality: no Hilbert space or Hamiltonian is constructed here, and no orthogonalization bound is a premise. Control: the nonnegativity condition is necessary for the scalar estimate.")
 
 mod(A + "Measure/GaussianTimeLocalization.lean",
     ["gaussian-measure", "measure-theory", "bochner-integral"], ["fourier-transform", "l2-function-space"],
@@ -187,7 +187,7 @@ mod(U + "MeasurableMapPVMOnL2.lean",
 
 mod(U + "PhaseMultiplicationOnL2.lean",
     ["one-parameter-unitary-group", "unitary-operator", "diagonal-operator", "measure-theory"], ["fourier-transform", "l2-function-space"],
-    "Multiplication by exp(i t omega(x)) for a real measurable, possibly unbounded, frequency omega is an isometric, strongly continuous additive group on L^2 of an arbitrary measure, by dominated convergence against the squared input. Representative-level bridges and a multi-parameter version are included, and the inverse Fourier transform sends a spatial translation to the positive phase. No finite measure, bounded frequency or Stone identification is assumed. Control: frequencies 0 and 1 move a nonzero vector at time pi.")
+    "Multiplication by exp(i t omega(x)) for a real measurable, possibly unbounded, frequency omega is an isometric, strongly continuous additive group on L^2 of an arbitrary measure, by dominated convergence against the squared input. Representative-level bridges and a multi-parameter version are included, and, in one lemma posed on a finite-dimensional real inner-product space, the inverse Fourier transform sends a spatial translation to the positive phase. No finite measure, bounded frequency or Stone identification is assumed. Control: frequencies 0 and 1 move a nonzero vector at time pi.")
 
 mod(U + "UnitaryBorelConjugation.lean",
     ["unitary-operator", "pvm", "spectral-theorem", "stones-theorem", "one-parameter-unitary-group", "operator-domain"], ["joint-spectral-measure"],
@@ -195,7 +195,7 @@ mod(U + "UnitaryBorelConjugation.lean",
 
 mod(U + "WeightedPhaseWeakMixing.lean",
     ["measure-theory", "bochner-integral", "filter-tendsto", "diagonal-operator"], ["fourier-transform", "l2-function-space"],
-    "For a measurable density finite almost everywhere (it may vanish, and the weighted measure may be infinite), every matrix coefficient <f, U_t g> of the phase multiplier exp(2 pi i t <x, e>), e nonzero, tends to zero as t -> infinity. The coefficient is identified with the Fourier transform of a genuinely integrable function and Riemann-Lebesgue applies, without relying on the zero value of non-integrable Bochner integrals. Decay of all matrix coefficients is mixing, which implies the weak mixing in the file name. Control: a zero frequency fixes every vector. No spectral or quantum-field assumption.")
+    "On a finite-dimensional real inner-product space with its volume (Lebesgue) measure, for a measurable density finite almost everywhere (it may vanish, and the weighted measure may be infinite), every matrix coefficient <f, U_t g> of the phase multiplier exp(2 pi i t <x, e>), e nonzero, tends to zero as t -> infinity. The coefficient is identified with the Fourier transform of a genuinely integrable function and Riemann-Lebesgue applies, without relying on the zero value of non-integrable Bochner integrals. Decay of all matrix coefficients is mixing, which implies the weak mixing in the file name. Control: a zero frequency fixes every vector. No spectral or quantum-field assumption.")
 
 mod(F + "BundleAtlasBridge.lean",
     ["principal-bundle", "gauge-connection", "horizontal-lift", "su-n"], [],
@@ -256,7 +256,7 @@ DOMAINS = {
 }
 DOCUMENTS = {
     "docs/AGENT-MAILBOX.md": {
-        "terms": ["coordination-integrator", "path-claim", "worktree-isolation", "verified-handoff", "verification-receipt", "provenance"],
+        "terms": ["coordination-integrator", "path-claim", "worktree-isolation", "verification-receipt", "provenance"],
         "scope": "Bounded peer messages between seats; queued, queue-accepted, offered and acknowledged are separate evidence states, none of which shows requested work was completed, verified, integrated or published. Routes do not authenticate identity, message text grants no permission, claim or integrator role, and the dated 2026-10-30 deployment is historical, not current status.",
     },
     "docs/ATLAS-COMPRESSION.md": {
@@ -345,6 +345,12 @@ out = {
         "hard_findings_by_code": {"new-module-review": 400, "unmapped-domain": 5, "unmapped-document": 3},
         "shard_hard_findings": 40,
         "note": "In the sparse worker worktree the same checker reports 3532 hard findings, 3124 of them invalid-review-evidence, because META/ review evidence is absent from that checkout; the coverage counts agree.",
+        "input_identity": ("Of the checker's three inputs, the coverage map, the entries file and the checker script in the main checkout are "
+                           "byte-identical to base. The third input, dashboard/src/html/glossary.js, differs in main's uncommitted working "
+                           "tree (sha256 4a8443fb... against 29458990... at base). It does not affect the coverage findings: analyze() passes "
+                           "only the map, the entry ids, the inventory and the root to audit_mapping, and glossary.js feeds only the generated-id "
+                           "drift and UI-link checks (generated_id_drift is [] on main). The base-identical worker worktree, where glossary.js "
+                           "is the base blob, reports the same 400/5/3 coverage findings."),
     },
     "new_modules": rows,
     "source_domains": DOMAINS,
@@ -356,11 +362,27 @@ out = {
     "integration": {
         "coverage_map_changes": [
             "append the 36 new_modules[].path values to module_inventory",
-            "add source_domains['PhysProof/Analysis/CStarAlgebra'] exactly as recorded here",
+            "add source_domains['PhysProof/Analysis/CStarAlgebra'] as recorded here, reconciled with the sibling proposal named in reconcile_with",
             "add the three documents records exactly as recorded here",
         ],
         "verified_effect": "Merging these records into a copy of the base coverage map and re-running audit_mapping removes exactly the 40 shard findings (408 -> 368) and introduces no missing-required-concept error; see the receipt controls.",
-        "not_done": "No glossary entry is added for any missing concept; that is an editorial decision for the glossary owner.",
+        "not_done": ("No glossary entry is added for any missing concept; that is an editorial decision for the glossary owner. "
+                     "The CStarAlgebra domain record is not yet reconciled with the sibling branch's proposal for the same key; "
+                     "reconcile_with says how."),
+        "reconcile_with": [
+            {"branch": "claude/glossary-missing-concept-entries-2026-11-15",
+             "file": "META/glossary-new-concepts-2026-11-15/coverage-proposals.json",
+             "observed_at": "c402a57709bbe3bb9cc9fc46067e7097abc84fb2",
+             "overlap": ("That sibling proposes its own source_domains['PhysProof/Analysis/CStarAlgebra'] record (terms c-star-algebra, "
+                         "unitary-operator, self-adjoint-operator, operator-exponential; a different scope sentence) and entries for "
+                         "c-star-algebra and schwartz-space, the same ids proposed here. Its status line asks the integrator to prefer a "
+                         "shard worker's record for the same path and add only the new ids that fit."),
+             "instruction": ("Add one CStarAlgebra record, not two. Use this shard's record; if the c-star-algebra entry lands first, "
+                             "add that id to its terms and keep this record's stated limits (no logarithm of an arbitrary unitary, no "
+                             "unitary-group connectedness, no norm convergence), adding the sibling's 'no von Neumann closure or "
+                             "representation theorem' clause if wanted. Rows here that list c-star-algebra or schwartz-space under "
+                             "missing_concepts can then move them to required_concepts.")},
+        ],
     },
 }
 json.dump(out, open(OUT, "w"), indent=1, ensure_ascii=False)
