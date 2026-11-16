@@ -9,13 +9,23 @@
  "files": [
   {
    "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
-   "sha256": "db72857da1eaee6585626a0153449e38c1c8aff69cf021009ff7848df2e2c039",
-   "lines": 567
+   "sha256": "30117743d61b2627898ab972db5b320487fd771394250c7b574f6a9450d36358",
+   "lines": 654
   }
  ],
  "checks": [
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean (repair round)",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; 17 #print axioms lines, all [propext, Classical.choice, Quot.sound]; no sorryAx. Last lines: of.WilsonTransferL2Real.zero_not_coeFn_integral' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonTransferL2Real.not_isPositivityImproving_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTransferL2Real.realTransfer_zero_not_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonTransferL2Real.realTransfer_neg_one_not_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonTransferL2Real.halfConfig_subsingleton_of_le_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  {
+   "command": "lean-check.sh <worktree> PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean --olean (repair round; refreshes the overlay the mutant files import)",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean (first round, superseded by the repair-round check above)",
    "exit_code": 0,
    "output_tail": " Quot.sound]\n'PhysProof.WilsonTransferL2Real.realTransfer_zero_not_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonTransferL2Real.realTransfer_neg_one_not_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonTransferL2Real.halfConfig_subsingleton_of_le_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
   },
@@ -28,6 +38,16 @@
    "command": "grep -rn IsPositivityImproving PhysProof (main checkout at base, before this module)",
    "exit_code": 0,
    "output_tail": "only PhysProof/Analysis/PerronFrobenius.lean (definition + honesty note); no operator connected"
+  },
+  {
+   "command": "lean-check.sh <worktree> .scratch-work/Mutants2.lean (3 repair-round mutants, untracked)",
+   "exit_code": 1,
+   "output_tail": "3 errors, one per mutant: .scratch-work/Mutants2.lean:9:43: error: Tactic `assumption` failed | .scratch-work/Mutants2.lean:17:72: error: Application type mismatch: The argument hT (integral action with kernel 0 2) expected (kernel 0 1) | .scratch-work/Mutants2.lean:24:56: error: Type mismatch rfl"
+  },
+  {
+   "command": "lean-check.sh <worktree> .scratch-work/Mutants.lean (original 5 mutants, rerun against the repaired module)",
+   "exit_code": 1,
+   "output_tail": "the same 5 errors as the first round, at 12:40, 20:37, 32:35, 36:49, 44:2"
   }
  ],
  "axioms": {
@@ -95,9 +115,29 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "eq_realTransfer_of_coeFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isPositivityImproving_of_coeFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransfer_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "zero_not_coeFn_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
- "assert_pure_kernel_guards": 24,
+ "assert_pure_kernel_guards": 29,
  "controls": [
   {
    "name": "not_isPositivityImproving_zero",
@@ -158,6 +198,36 @@
    "kind": "compile mutant",
    "expected": "elaboration error",
    "observed": ".scratch-work/Mutants.lean:44:2: error: failed to prove positivity/nonnegativity/nonzeroness"
+  },
+  {
+   "name": "zero_not_coeFn_integral",
+   "kind": "in-file kernel theorem (hypothesis of eq_realTransfer_of_coeFn is not trivially satisfied)",
+   "expected": "the zero operator does not act by the Wilson integral",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "realTransfer_ne_zero",
+   "kind": "in-file kernel theorem (non-degeneracy)",
+   "expected": "realTransfer ν hβ ≠ 0",
+   "observed": "proved from realTransfer_isPositivityImproving and not_isPositivityImproving_zero; pure kernel; example at N=2, β=1"
+  },
+  {
+   "name": "M6 drop the integral-action hypothesis of eq_realTransfer_of_coeFn",
+   "kind": "compile mutant (.scratch-work/Mutants2.lean)",
+   "expected": "elaboration error",
+   "observed": ".scratch-work/Mutants2.lean:9:43: error: Tactic `assumption` failed ; goal ⊢ ∀ f, ↑↑(T f) =ᵐ[halfMeasure 2 0] fun X ↦ ∫ Y, kernel 0 1 X Y * ↑↑f Y"
+  },
+  {
+   "name": "M7 integral action at coupling 2 used to identify T with the coupling-1 operator",
+   "kind": "compile mutant",
+   "expected": "elaboration error",
+   "observed": ".scratch-work/Mutants2.lean:17:72: error: Application type mismatch: hT has kernel 0 2, expected kernel 0 1"
+  },
+  {
+   "name": "M8 apply the bridge to the zero operator",
+   "kind": "compile mutant (weak: fails because rfl cannot discharge the integral action; the kernel-level control is zero_not_coeFn_integral)",
+   "expected": "elaboration error",
+   "observed": ".scratch-work/Mutants2.lean:24:56: error: Type mismatch rfl"
   }
  ],
  "declarations": [
@@ -202,7 +272,12 @@
   "PhysProof.WilsonTransferL2Real.realApply_zero",
   "PhysProof.WilsonTransferL2Real.gaugeGroup_zero_subsingleton",
   "PhysProof.WilsonTransferL2Real.gaugeGroup_one_subsingleton",
-  "PhysProof.WilsonTransferL2Real.halfConfig_subsingleton_of_le_one"
+  "PhysProof.WilsonTransferL2Real.halfConfig_subsingleton_of_le_one",
+  "PhysProof.WilsonTransferL2Real.realTransfer_coeFn_integral",
+  "PhysProof.WilsonTransferL2Real.eq_realTransfer_of_coeFn",
+  "PhysProof.WilsonTransferL2Real.isPositivityImproving_of_coeFn",
+  "PhysProof.WilsonTransferL2Real.realTransfer_ne_zero",
+  "PhysProof.WilsonTransferL2Real.zero_not_coeFn_integral"
  ],
  "targets": {
   "realTransfer (0 ≤ β) : Lp ℝ 2 (halfMeasure N ν) →L[ℝ] same; symmetry, positivity, norm ≤ 1": "proved: realTransfer, realTransfer_isSymmetric, realTransfer_isSelfAdjoint, realTransfer_isPositive, norm_realTransfer_le_one",
@@ -216,8 +291,31 @@
   "The operator is constructed only at 0 ≤ β (the kernel ≤ 1 bound gives boundedness); β < 0 is not covered, although kernel_ge_of_compact itself holds for every real β.",
   "Degenerate model: at N ≤ 1 HalfConfig N ν is a single point (proved: halfConfig_subsingleton_of_le_one), real L² is one-dimensional, and positivity improvement is a scalar statement. The module does not measure the dimension of L² for N ≥ 2.",
   "Not proved here: compactness of realTransfer, simplicity of its top eigenvalue, strict positivity of a Perron eigenvector, any formal relation to the complex WilsonTransferL2.transfer (complexification). The constant c of kernel_ge_of_compact is not computed.",
-  "Integrator follow-up outside this worker's owned paths: PerronFrobenius.lean's header (line 42-43, 'not yet connected to any operator'), NARRATIVE (line 73) and transferKernel_pos honesty note (lines 136-151, 'no declaration in this repository currently connects IsPositivityImproving to any operator') become stale once this module lands; they were not edited here."
+  "Integrator follow-up outside this worker's owned paths, PhysProof/Analysis/PerronFrobenius.lean at base b5e30e24c. Stale once this module lands: (a) header lines 42-43, 'not yet connected to any operator in the repo'; (b) the transferKernel_pos honesty note, lines 147-148, 'no declaration in this repository currently connects IsPositivityImproving to any operator'. Still true, do NOT rewrite as closed: the NARRATIVE (lines 70-75) says connecting IsPositivityImproving 'to the transfer-matrix integral operator' is not formalized, and this module does not do that; the transferKernel_pos bullet (lines 47-49) and the rest of the honesty note concern a generic kernel on L2(G^N), which this module does not construct. If these passages are edited, they may only add that WilsonTransferL2Real connects the predicate to the Wilson link-reflection Gram operator, not to the transfer matrix. The first round's receipt wrongly listed the NARRATIVE (line 73) as stale; corrected here.",
+  "Landing order. The module header's statement about prior connections is dated to base b5e30e24c (2026-11-14). A parallel session-1061 module (PhysProof/Analysis/JentzschSimplicity.lean) proves IsPositivityImproving for other operators (avgOp, idAddAvg, signedOp); this module claims no priority over it.",
+  "Duplicate construction at integration. A parallel session-1061 module (PhysProof/Analysis/ContinuousKernelCompact.lean, branch claude/continuous-kernel-compact-2026-11-15) builds the same real operator as WilsonTransferL2.realKernelOperator ν β and proves it compact. This module cannot import that unlanded file. It supplies the bridge from its side: eq_realTransfer_of_coeFn and isPositivityImproving_of_coeFn take the a.e. integral action as hypothesis. In a module importing both, the bridge is `theorem realKernelOperator_eq_realTransfer (hβ : 0 ≤ β) : WilsonTransferL2.realKernelOperator ν β = WilsonTransferL2Real.realTransfer ν hβ := WilsonTransferL2Real.eq_realTransfer_of_coeFn ν hβ _ (WilsonTransferL2.realKernelOperator_coeFn ν β)`, and compactness of realTransfer is `WilsonTransferL2.realKernelOperator_eq_realTransfer ν hβ ▸ WilsonTransferL2.realKernelOperator_isCompactOperator ν β` (or ContinuousKernelCompact.isCompactOperator_of_coeFn with realTransfer_coeFn_integral). Neither line was elaborated here, since the other module is not on main."
  ],
- "uncertainty": "Low for the Lean content (pure-kernel, controls fail as expected). The check ran against main's build at base b5e30e24c via lean-check.sh, not a full lake build; the root import and any downstream build are the integrator's.",
- "events_emitted": 10
+ "uncertainty": "Low for the Lean content (pure kernel; in-file controls proved; 8 compile mutants fail, M8 only weakly). The checks ran against main's build at base b5e30e24c through lean-check.sh, not a full lake build; the root import and downstream build are the integrator's. The integration bridge to ContinuousKernelCompact.realKernelOperator was written against that branch's source but not elaborated.",
+ "events_emitted": 13,
+ "assert_no_sorry_guards": 6,
+ "repair_round": {
+  "base_report_commit": "380217370e6f2b610d26fb563580ea3e7aeae3d5",
+  "issues": [
+   {
+    "issue": "Receipt listed PerronFrobenius.lean NARRATIVE line 73 as stale; the code feed event said the module closes the open link.",
+    "verified": true,
+    "fix": "limitations[5] rewritten: only header 42-43 and honesty note 147-148 go stale; NARRATIVE 70-75 and the generic-kernel bullet stay true. Correction event emitted (pivot)."
+   },
+   {
+    "issue": "Header sentence 'Before this module no declaration in the tree connected that predicate to any operator' depends on landing order.",
+    "verified": true,
+    "fix": "Rewritten as a statement dated to base b5e30e24c, and the module states it connects the predicate to the Gram operator, not to Constructive.transferMatrix. Event emitted (insight)."
+   },
+   {
+    "issue": "Same Wilson operator built twice (realTransfer here, realKernelOperator in ContinuousKernelCompact); compactness and positivity improvement on different declarations.",
+    "verified": true,
+    "fix": "Added realTransfer_coeFn_integral, eq_realTransfer_of_coeFn (uniqueness of an operator with the Wilson integral action), isPositivityImproving_of_coeFn, realTransfer_ne_zero and the control zero_not_coeFn_integral; the one-line bridge for the integrator is in limitations. Event emitted (discovery)."
+   }
+  ]
+ }
 }

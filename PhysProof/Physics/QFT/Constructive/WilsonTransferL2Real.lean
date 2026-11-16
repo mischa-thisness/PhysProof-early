@@ -15,14 +15,19 @@ This module rebuilds the integral operator of the raw glued Wilson weight
 the normalized product Haar measure on the half-link configurations of the
 four-dimensional side-four torus. It proves that this operator is positivity-improving
 in the sense of `PhysProof.Analysis.IsPositivityImproving` (`PerronFrobenius.lean`),
-which is stated on real `Lp ℝ 2`. Before this module no declaration in the tree
-connected that predicate to any operator.
+which is stated on real `Lp ℝ 2`. At base `b5e30e24c` (2026-11-14) no declaration in the
+tree connected that predicate to any operator. This module connects it to the Wilson
+link-reflection Gram operator below; it does not connect it to the lattice transfer
+matrix `Constructive.transferMatrix`.
 
 ## Proved here (at `0 ≤ β`, for every `N` and every reflection direction `ν`)
 
 * `realTransfer`: the integral operator as a bounded ℝ-linear map on real L² classes,
-  with `realTransfer_coeFn` (its continuous integral representative `realApply`) and
+  with `realTransfer_coeFn` (its continuous integral representative `realApply`),
+  `realTransfer_coeFn_integral` (it acts by the Wilson integral almost everywhere) and
   `norm_realTransfer_le_one` (contraction).
+* `eq_realTransfer_of_coeFn`: any bounded operator on the same real L² that acts by the
+  same Wilson integral almost everywhere is `realTransfer`.
 * `realTransfer_isSymmetric`, `realTransfer_isSelfAdjoint`, `realTransfer_isPositive`.
   Quadratic-form positivity is reflection positivity of the Wilson weight, imported from
   `WilsonOSTransferKernel.wilsonLinkReflectionGram_haar_real_nonneg` on bounded
@@ -34,11 +39,15 @@ connected that predicate to any operator.
   `c * ∫ f ≤ (T f)(X)` at every `X` when `0 ≤ f` almost everywhere.
 * `realApply_pos`: if `0 ≤ f` almost everywhere and `f ≠ 0` in L², the continuous
   representative of `T f` is strictly positive at every configuration.
-* `realTransfer_isPositivityImproving`: the predicate itself.
+* `realTransfer_isPositivityImproving`: the predicate itself, and
+  `isPositivityImproving_of_coeFn`: the same for every bounded operator with the same
+  integral action, however it was constructed.
+* `realTransfer_ne_zero`: the operator is not zero.
 
 Controls: `not_isPositivityImproving_zero` (the predicate is not vacuous on this
 measure space), `realTransfer_zero_not_pos` (the hypothesis `f ≠ 0` cannot be
 dropped), `realTransfer_neg_one_not_pos` (the hypothesis `0 ≤ f` cannot be dropped),
+`zero_not_coeFn_integral` (the zero operator does not have the Wilson integral action),
 `realApply_zero` (at `β = 0` the representative is the Haar mean), and
 `halfConfig_subsingleton_of_le_one` (the degenerate model, below).
 
@@ -55,6 +64,12 @@ dropped), `realTransfer_neg_one_not_pos` (the hypothesis `0 ≤ f` cannot be dro
   top eigenvalue or a gap below it is not a transfer-matrix spectral gap and not a mass
   gap.
 * Finite volume only: the side-four torus in four dimensions, at fixed `N`.
+* Second constructions. A real L² operator with the same kernel can be built elsewhere,
+  for example from a general continuous-kernel construction used to prove compactness.
+  `eq_realTransfer_of_coeFn` identifies any such operator with `realTransfer`, given its
+  almost-everywhere integral action, so that compactness proved for one and positivity
+  improvement proved here apply to the same operator. This module does not import any
+  such construction.
 * Not proved here: compactness of `realTransfer`, simplicity of its top eigenvalue,
   strict positivity of a Perron eigenvector, and any formal relation between
   `realTransfer` and the complex `WilsonTransferL2.transfer` (for example by
@@ -223,6 +238,28 @@ theorem realTransfer_coeFn {β : ℝ} (hβ : 0 ≤ β) (f : RealState N ν) :
     realTransfer ν hβ f =ᵐ[halfMeasure N ν] realApply ν hβ f :=
   (realApply_memLp ν hβ f).coeFn_toLp
 
+/-- The constructed operator acts by the Wilson integral `∫ kernel ν β X Y * f Y` almost
+everywhere. This is the form in which a second construction of an operator with the same
+kernel is compared with `realTransfer` (`eq_realTransfer_of_coeFn`). -/
+theorem realTransfer_coeFn_integral {β : ℝ} (hβ : 0 ≤ β) (f : RealState N ν) :
+    realTransfer ν hβ f =ᵐ[halfMeasure N ν]
+      fun X => ∫ Y, kernel ν β X Y * f Y ∂halfMeasure N ν :=
+  (realTransfer_coeFn ν hβ f).trans
+    (Filter.Eventually.of_forall fun X => realApply_eq_integral ν hβ f X)
+
+/-- **Uniqueness of the operator.** Any bounded ℝ-linear operator on `L²(halfMeasure N ν)`
+that acts by the Wilson integral almost everywhere is `realTransfer`. A real Wilson operator
+built by another route (for example from a general continuous-kernel construction) is
+identified with `realTransfer` by this theorem, so properties proved for either one hold for
+the other. -/
+theorem eq_realTransfer_of_coeFn {β : ℝ} (hβ : 0 ≤ β)
+    (T : RealState N ν →L[ℝ] RealState N ν)
+    (hT : ∀ f : RealState N ν, T f =ᵐ[halfMeasure N ν]
+      fun X => ∫ Y, kernel ν β X Y * f Y ∂halfMeasure N ν) :
+    T = realTransfer ν hβ := by
+  ext1 f
+  exact Lp.ext ((hT f).trans (realTransfer_coeFn_integral ν hβ f).symm)
+
 /-- Contraction: the operator norm is at most one at every nonnegative coupling. -/
 theorem norm_realTransfer_le_one {β : ℝ} (hβ : 0 ≤ β) :
     ‖realTransfer (N := N) ν hβ‖ ≤ 1 := by
@@ -390,6 +427,18 @@ theorem realTransfer_isPositivityImproving {β : ℝ} (hβ : 0 ≤ β) :
   rw [hX]
   exact realApply_pos ν hβ hf hne X
 
+/-- Positivity improvement for every bounded operator with the Wilson integral action at
+`0 ≤ β`, however it was constructed: by `eq_realTransfer_of_coeFn` it is `realTransfer`.
+The same scope applies: this is the link-reflection Gram operator, not the transfer
+matrix. -/
+theorem isPositivityImproving_of_coeFn {β : ℝ} (hβ : 0 ≤ β)
+    (T : RealState N ν →L[ℝ] RealState N ν)
+    (hT : ∀ f : RealState N ν, T f =ᵐ[halfMeasure N ν]
+      fun X => ∫ Y, kernel ν β X Y * f Y ∂halfMeasure N ν) :
+    PhysProof.Analysis.IsPositivityImproving (halfMeasure N ν) ⇑T := by
+  rw [eq_realTransfer_of_coeFn ν hβ T hT]
+  exact realTransfer_isPositivityImproving ν hβ
+
 /-! ## Controls -/
 
 /-- The constant state `1` in real L². -/
@@ -432,6 +481,22 @@ theorem not_isPositivityImproving_zero :
   filter_upwards [h1, Lp.coeFn_zero ℝ 2 (halfMeasure N ν)] with X h1 h2
   rw [h2] at h1
   exact lt_irrefl _ h1
+
+/-- The operator is not zero: a positivity-improving operator cannot be the zero operator
+(`not_isPositivityImproving_zero`). -/
+theorem realTransfer_ne_zero {β : ℝ} (hβ : 0 ≤ β) : realTransfer (N := N) ν hβ ≠ 0 := by
+  intro h
+  apply not_isPositivityImproving_zero (N := N) ν
+  have hpi := realTransfer_isPositivityImproving (N := N) ν hβ
+  rw [h] at hpi
+  exact hpi
+
+/-- **Control: the hypothesis of `eq_realTransfer_of_coeFn` is not trivially satisfied.**
+The zero operator does not act by the Wilson integral. -/
+theorem zero_not_coeFn_integral {β : ℝ} (hβ : 0 ≤ β) :
+    ¬ ∀ f : RealState N ν, (0 : RealState N ν →L[ℝ] RealState N ν) f =ᵐ[halfMeasure N ν]
+      fun X => ∫ Y, kernel ν β X Y * f Y ∂halfMeasure N ν :=
+  fun h => realTransfer_ne_zero ν hβ (eq_realTransfer_of_coeFn ν hβ 0 h).symm
 
 /-- **Control: the hypothesis `f ≠ 0` is load-bearing.** The zero state is nonnegative,
 and its image is not almost everywhere positive. -/
@@ -516,6 +581,17 @@ example : ∃ c > 0, ∀ X Y : HalfConfig 3 (2 : Fin 4), c ≤ kernel (2 : Fin 4
 example : Subsingleton (HalfConfig 1 (0 : Fin 4)) :=
   halfConfig_subsingleton_of_le_one (0 : Fin 4) le_rfl
 
+-- The bridge for a second construction, on the SU(2) space at β = 1: any operator with the
+-- Wilson integral action is `realTransfer`, hence positivity-improving.
+example (T : RealState 2 (0 : Fin 4) →L[ℝ] RealState 2 (0 : Fin 4))
+    (hT : ∀ f : RealState 2 (0 : Fin 4), T f =ᵐ[halfMeasure 2 (0 : Fin 4)]
+      fun X => ∫ Y, kernel (0 : Fin 4) 1 X Y * f Y ∂halfMeasure 2 (0 : Fin 4)) :
+    PhysProof.Analysis.IsPositivityImproving (halfMeasure 2 (0 : Fin 4)) ⇑T :=
+  isPositivityImproving_of_coeFn (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num) T hT
+
+example : realTransfer (N := 2) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num) ≠ 0 :=
+  realTransfer_ne_zero (0 : Fin 4) _
+
 -- Non-vacuity on the SU(2) space: the zero operator fails the predicate.
 example : ¬ PhysProof.Analysis.IsPositivityImproving (halfMeasure 2 (0 : Fin 4))
     (fun _ : RealState 2 (0 : Fin 4) => (0 : RealState 2 (0 : Fin 4))) :=
@@ -525,6 +601,11 @@ assert_pure_kernel realApply_eq_integral
 assert_pure_kernel continuous_realApply
 assert_pure_kernel realTransfer
 assert_pure_kernel realTransfer_coeFn
+assert_pure_kernel realTransfer_coeFn_integral
+assert_pure_kernel eq_realTransfer_of_coeFn
+assert_pure_kernel isPositivityImproving_of_coeFn
+assert_pure_kernel realTransfer_ne_zero
+assert_pure_kernel zero_not_coeFn_integral
 assert_pure_kernel norm_realTransfer_le_one
 assert_pure_kernel inner_realTransfer_eq_integral
 assert_pure_kernel realTransfer_isSymmetric
@@ -549,6 +630,8 @@ assert_no_sorry realTransfer
 assert_no_sorry realTransfer_isPositive
 assert_no_sorry kernel_ge_of_compact
 assert_no_sorry realTransfer_isPositivityImproving
+assert_no_sorry eq_realTransfer_of_coeFn
+assert_no_sorry isPositivityImproving_of_coeFn
 
 #print axioms realTransfer
 #print axioms norm_realTransfer_le_one
@@ -559,6 +642,10 @@ assert_no_sorry realTransfer_isPositivityImproving
 #print axioms exists_pos_realApply_ge
 #print axioms realApply_pos
 #print axioms realTransfer_isPositivityImproving
+#print axioms eq_realTransfer_of_coeFn
+#print axioms isPositivityImproving_of_coeFn
+#print axioms realTransfer_ne_zero
+#print axioms zero_not_coeFn_integral
 #print axioms not_isPositivityImproving_zero
 #print axioms realTransfer_zero_not_pos
 #print axioms realTransfer_neg_one_not_pos
