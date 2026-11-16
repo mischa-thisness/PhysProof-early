@@ -1,0 +1,11 @@
+.scratch-work/MutantSwap.lean:16:2: error: linarith failed to find a contradiction
+m : ℝ
+hm : 0 < m
+s₀ : ℝ
+hs₀ : 0 < s₀
+hK : ∀ τ ∈ Ioo 0 s₀, 0 < (timeKernel m hm τ) spaceAutocorrelation
+h : 0 < (inner ℂ (massShellRestriction m hm (earlyTest hs₀)) (massShellRestriction m hm (lateTest hs₀))).im
+hn : (inner ℂ (massShellRestriction m hm (lateTest hs₀)) (massShellRestriction m hm (earlyTest hs₀))).im < 0
+a✝ : (inner ℂ (massShellRestriction m hm (lateTest hs₀)) (massShellRestriction m hm (earlyTest hs₀))).im ≤ 0
+⊢ False
+failed
