@@ -57,7 +57,7 @@ for hermiticity; nothing here adds one. The refutation of the hermitian variant 
 input (`S = 1 + ½∫ψ²`, `D = id`) and universe 0; it is the compiled form of s919's forward warning,
 shifted by `1` so that `hNontrivial` holds at `ψ = 0`. The reduction `clay_of_vanishing_twoPoint` is a
 re-checked port of `S919QFT.clay_of_vanishing_twoPoint` against the current `hasClassicalLimit` and
-`schwingerDysonCondition` (WightmanAxioms.lean:1043, :961).
+`schwingerDysonCondition` (WightmanAxioms.lean:1054, :961).
 -/
 
 noncomputable section

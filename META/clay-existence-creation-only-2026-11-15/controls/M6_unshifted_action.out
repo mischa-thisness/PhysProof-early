@@ -1,0 +1,113 @@
+.scratch-work/mutants/M6_unshifted_action.lean:301:37: error: unsolved goals
+φ h : SchwartzSpace4
+t : ℝ
+e1 :
+  ∀ (x : EuclideanSpace ℝ (Fin 4)),
+    (φ ((WithLp.equiv 2 (Fin 4 → ℝ)).symm ((WithLp.equiv 2 (Fin 4 → ℝ)) x)) +
+          t * h ((WithLp.equiv 2 (Fin 4 → ℝ)).symm ((WithLp.equiv 2 (Fin 4 → ℝ)) x))) ^
+        2 =
+      φ x * φ x + 2 * t * (φ x * h x) + t ^ 2 * (h x * h x)
+i1 : Integrable (fun x ↦ φ x * φ x) volume
+i2 : Integrable (fun x ↦ φ x * h x) volume
+i3 : Integrable (fun x ↦ h x * h x) volume
+hA :
+  ∫ (x : EuclideanSpace ℝ (Fin 4)), φ x * φ x + 2 * t * (φ x * h x) + t ^ 2 * (h x * h x) =
+    (∫ (x : EuclideanSpace ℝ (Fin 4)), φ x * φ x + 2 * t * (φ x * h x)) +
+      ∫ (x : EuclideanSpace ℝ (Fin 4)), t ^ 2 * (h x * h x)
+hB :
+  ∫ (x : EuclideanSpace ℝ (Fin 4)), φ x * φ x + 2 * t * (φ x * h x) =
+    (∫ (x : EuclideanSpace ℝ (Fin 4)), φ x * φ x) + ∫ (x : EuclideanSpace ℝ (Fin 4)), 2 * t * (φ x * h x)
+⊢ 1 / 2 *
+      (((∫ (x : EuclideanSpace ℝ (Fin 4)), φ x * φ x) + 2 * t * ∫ (a : EuclideanSpace ℝ (Fin 4)), φ a * h a) +
+        t ^ 2 * ∫ (a : EuclideanSpace ℝ (Fin 4)), h a * h a) =
+    1 +
+      1 / 2 *
+        (((∫ (x : EuclideanSpace ℝ (Fin 4)), φ x * φ x) + 2 * t * ∫ (x : EuclideanSpace ℝ (Fin 4)), φ x * h x) +
+          t ^ 2 * ∫ (x : EuclideanSpace ℝ (Fin 4)), h x * h x)
+.scratch-work/mutants/M6_unshifted_action.lean:349:2: error: linarith failed to find a contradiction
+ψ : MinkowskiSpace → ℝ
+this : 0 ≤ ∫ (x : EuclideanSpace ℝ (Fin 4)), ψ ((WithLp.equiv 2 (Fin 4 → ℝ)) x) ^ 2
+a✝ : 1 / 2 * ∫ (x : EuclideanSpace ℝ (Fin 4)), ψ ((WithLp.equiv 2 (Fin 4 → ℝ)) x) ^ 2 < 1
+⊢ False
+failed
+.scratch-work/mutants/M6_unshifted_action.lean:351:46: error: unsolved goals
+⊢ False
+creationOnlyField : (FI : Type u_1) →
+  [inst : Fintype FI] → [inst_1 : DecidableEq FI] → (m : ℝ) → (hm : 0 < m) → WightmanTheory FI (ScalarFockSpace m hm)
+creationOnlyField Unit 1 ⋯ : WightmanTheory Unit (ScalarFockSpace 1 ⋯)
+constructive_yang_mills_existence_axiom_type_inhabited : ∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G]
+  [inst_2 : CompactSimpleLieGroup G] (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+  (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ),
+  IsEulerLagrangeOpOf classicalAction eulerLagrangeOp →
+    (∃ C, ∀ (φ : MinkowskiSpace → ℝ), classicalAction φ ≥ C) →
+      (∃ φ₀, ∀ (φ : MinkowskiSpace → ℝ), classicalAction φ₀ ≤ classicalAction φ) →
+        (∃ φ, classicalAction φ ≠ 0) →
+          ∃ H_space x x_1,
+            ∃ (x_2 : CompleteSpace H_space),
+              ∃ qft,
+                qft.isNontrivial ∧
+                  (∃ Δ, 0 < Δ ∧ qft.hasMassGap Δ) ∧ qft.hasClassicalLimit classicalAction eulerLagrangeOp
+'ClayCreationOnly.creationOnlyField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClayCreationOnly.creationOnlyField_isNontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClayCreationOnly.creationOnlyField_hasMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClayCreationOnly.creationOnlyField_hasMassGap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClayCreationOnly.creationOnlyField_vacuum_inner_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClayCreationOnly.creationOnlyField_twoPoint_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClayCreationOnly.creationOnlyField_smearedWightmanFunction_cons' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClayCreationOnly.creationOnlyField_not_isNontrivial_of_isEmpty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClayCreationOnly.exists_twoPoint_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClayCreationOnly.not_schwingerDyson_id_of_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClayCreationOnly.freeWightman_fieldsSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClayCreationOnly.creationOnlyField_not_fieldsSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClayCreationOnly.freeWightman_twoPoint_not_identically_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClayCreationOnly.isEulerLagrangeOpOf_quadAction' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ClayCreationOnly.quadAction_boundedBelow' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ClayCreationOnly.quadAction_minimizer' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ClayCreationOnly.quadAction_nontrivial' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'ClayCreationOnly.no_symmetric_theory_hasClassicalLimit_quadAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClayCreationOnly.freeWightman_not_hasClassicalLimit_quadAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ClayCreationOnly.clay_of_vanishing_twoPoint' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'ClayCreationOnly.yangMillsFieldContent_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'ClayCreationOnly.existsVanishingTwoPointTheory' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'ClayCreationOnly.constructive_yang_mills_existence_axiom_type_inhabited' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'ClayCreationOnly.clay_conclusion_SO5_quadAction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'ClayCreationOnly.hermitian_clay_type_false' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'PhysProof.yang_mills_existence_and_mass_gap_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ PhysProof.constructive_yang_mills_existence_axiom,
+ Quot.sound]
+.scratch-work/mutants/M6_unshifted_action.lean:572:0: error: assert_pure_kernel failed: 'ClayCreationOnly.isEulerLagrangeOpOf_quadAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/mutants/M6_unshifted_action.lean:573:0: error: assert_pure_kernel failed: 'ClayCreationOnly.quadAction_boundedBelow' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/mutants/M6_unshifted_action.lean:574:0: error: assert_pure_kernel failed: 'ClayCreationOnly.quadAction_minimizer' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/mutants/M6_unshifted_action.lean:575:0: error: assert_pure_kernel failed: 'ClayCreationOnly.quadAction_nontrivial' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/mutants/M6_unshifted_action.lean:584:0: error: ClayCreationOnly.clay_conclusion_SO5_quadAction contains sorry
+.scratch-work/mutants/M6_unshifted_action.lean:585:0: error: ClayCreationOnly.hermitian_clay_type_false contains sorry

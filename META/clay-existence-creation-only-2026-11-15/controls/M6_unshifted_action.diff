@@ -1,0 +1,11 @@
+--- META/clay-existence-creation-only-2026-11-15/CreationOnlyClayWitness.lean	2026-11-15 17:26:30.136356136 -0700
++++ mutants/M6_unshifted_action.lean	2026-11-15 17:27:50.820140168 -0700
+@@ -287,7 +287,7 @@
+ /-- `S(ψ) = 1 + ½ ∫ ψ²`. The `1` makes `S 0 ≠ 0`; the integral is Mathlib's Bochner integral, which
+ is `0` on non-integrable `ψ²`, so `S ≥ 1` everywhere. -/
+ def quadAction (ψ : MinkowskiSpace → ℝ) : ℝ :=
+-  1 + (1 / 2 : ℝ) * ∫ x : EuclideanSpace ℝ (Fin 4), (ψ (WithLp.equiv 2 (Fin 4 → ℝ) x)) ^ 2
++  (1 / 2 : ℝ) * ∫ x : EuclideanSpace ℝ (Fin 4), (ψ (WithLp.equiv 2 (Fin 4 → ℝ) x)) ^ 2
+ 
+ theorem integrable_schwartz_mul (φ h : SchwartzSpace4) :
+     Integrable (fun x : EuclideanSpace ℝ (Fin 4) => φ x * h x) :=
