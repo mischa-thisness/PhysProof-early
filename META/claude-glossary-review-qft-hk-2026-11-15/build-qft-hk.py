@@ -264,12 +264,18 @@ MODULES: list[tuple[str, list[str], str]] = [
      ["haag-kastler", "mass-gap", "pvm", "special-relativity", "causal-structure",
       "bounded-unbounded-operator", "star-ring", "vacuum-state", "stub-vs-intended-witness"],
      "Specifies BoundedHKNet: unital *-subalgebras of bounded operators on causal diamonds with isotony, "
-     "vanishing commutators at spacelike separation, Poincaré covariance, and translations given by a 4D "
-     "joint momentum Borel PVM (SNAG integral) supported in the forward cone. hasJointMassGap asks spectral "
-     "support in {0} ∪ the mass hyperboloid interior, the vacuum spanning the zero-momentum subspace and a "
-     "nonzero massive projection: a spectral condition, unlike HKTheory.hasMassGap. The positive control is "
-     "a two-state qubit net, the negative control a vacuum-only net; a specification with satisfiability "
-     "certificates, not a construction of an interacting net."),
+     "vanishing commutators at spacelike separation, Poincaré covariance as a *-automorphism action of the "
+     "cover on the algebras, and translations given by a 4D joint momentum Borel PVM (SNAG integral) "
+     "supported in the forward cone. hasJointMassGap asks spectral support in {0} ∪ the mass hyperboloid "
+     "interior, the vacuum spanning the zero-momentum subspace and a nonzero massive projection: a spectral "
+     "condition, unlike HKTheory.hasMassGap. Per the module's integration scope note (2026-11-12), only the "
+     "translations are tied to the PVM: there is no unitary Lorentz implementation and no Lorentz "
+     "invariance of the spectrum, so 'Poincaré covariance' and 'relativistic joint mass gap' carry that "
+     "limit, and special-relativity is mapped for the action on regions, not for a Lorentz-invariant "
+     "spectrum. The gapped positive control gappedQubitBoundedHKNet assigns the same commutative algebra to "
+     "every region, uses the identity Poincaré action, and has the two-point momentum spectrum "
+     "{0, (Δ,0,0,0)}, which is not Lorentz invariant; the negative control is a vacuum-only net. A "
+     "specification with satisfiability certificates, not a construction of an interacting net."),
     (AX + "LCQFTCausalLocality.lean",
      ["lcqft", "haag-kastler", "causal-structure", "category-functor", "partial-order", "axiom-closure",
       "mutation-testing"],
@@ -287,17 +293,26 @@ MODULES: list[tuple[str, list[str], str]] = [
      "SchwartzEuclideanTwoPoint (separate Schwartz continuity, symmetry, time-reflection symmetry, "
      "translation invariance, reflection positivity via a Gaussian convolution square, relative cluster "
      "decomposition), with an exact e^{−mτ} semigroup law and strict connected variance; it is proved not "
-     "O(4) invariant. States SchwartzOSReconstructionWithMassGapSpec as a Prop and shows its hypotheses "
-     "satisfiable and excluding the rank-0 and rank-1 witnesses; the reconstruction itself is not proved. "
-     "Two-point level only."),
+     "O(4) invariant. States SchwartzOSReconstructionWithMassGapSpec as a Prop (a nontrivial WightmanTheory "
+     "with spectral hasMassGap m and a SchwartzTwoPointTie) and shows its hypotheses satisfiable and "
+     "excluding the rank-0 and rank-1 witnesses; the spec itself is not proved. Per the module's "
+     "integration scope note (2026-11-12), SchwartzTwoPointTie uses only qft.vacuum and "
+     "qft.spectralMeasureH with an existentially quantified map R and never mentions qft.fieldMap: it is a "
+     "Gram and semigroup tie on some family of vectors, not a reconstruction of Wightman fields or Wightman "
+     "functions, so os-reconstruction and wightman are mapped for the spec's target, not as a "
+     "reconstruction. Two-point level only."),
     (AX + "SchwartzOSTheory.lean",
      ["os-reconstruction", "schwinger-functions", "reflection-positivity", "distribution", "correlation",
       "stub-vs-intended-witness"],
      "Restricting test functions to real Schwartz space, with separate continuity, symmetry, "
      "time-reflection symmetry, reflection positivity, translation invariance and relative cluster "
      "decomposition, gives a two-point Euclidean structure that does not collapse, unlike the unrestricted "
-     "OSTheory (Subsingleton): the zero functional and the rank-one integral product both inhabit it. Adds "
-     "right-hand-limit lemmas for τ → 0⁺. Rank ≤ 1 witnesses with no dynamics; no reconstruction is proved."),
+     "OSTheory (Subsingleton): the zero functional and the rank-one integral product both inhabit it. "
+     "Reflection positivity is a field of the structure, assumed of every inhabitant, not derived. Adds "
+     "right-hand-limit lemmas for τ → 0⁺ (zero_on_Ioi_tendsto_nhdsWithin_zero and companions); per the "
+     "module's integration scope note these are real analysis about a function, with no Hilbert space, "
+     "state or semigroup, and not a refutation of Wightman reconstruction. Rank ≤ 1 witnesses with no "
+     "dynamics; no reconstruction is proved."),
     (AX + "SchwartzYukawaControl.lean",
      ["os-reconstruction", "schwinger-functions", "reflection-positivity", "distribution", "free-field",
       "positive-semidefinite", "correlation", "mass-gap"],
@@ -305,8 +320,14 @@ MODULES: list[tuple[str, list[str], str]] = [
      "conj(f̂)ĝ/((2π)²‖ξ‖² + m²) on real Schwartz space: exact orthogonal and translation invariance, strict "
      "positive-definiteness, Riemann–Lebesgue cluster decomposition, a Laplace bridge to the dispersion "
      "ω = √((2π)²‖ξ⃗‖² + m²), reflection positivity, and strict Cauchy–Schwarz excluding every rank-one "
-     "model; it satisfies SchwartzOSMassGapHypotheses at mass m. Two-point function only: no Wick extension "
-     "to all n and no interacting theory."),
+     "model; it satisfies SchwartzOSMassGapHypotheses at rate m. Per the module's integration scope note "
+     "(2026-11-13), that bundle is a lower bound on the Euclidean decay rate: it holds for every rate "
+     "0 < m' ≤ m, nothing in the module shows that m is the gap, and yukawa_semigroup_decay is an "
+     "inequality (the exact mode scaling is yukawaLaplaceMode_timeShift); mass-gap is mapped for the "
+     "hypotheses' target, not as a proved gap value. 'Yukawa' means the Fourier multiplier "
+     "((2π)²‖ξ‖² + m²)⁻¹, identified with the free propagator by definition: no position-space kernel and "
+     "no Green identity for −Δ + m² is proved. Two-point function only: no Wick extension to all n and no "
+     "interacting theory."),
     (AX + "TemperedWightman.lean",
      ["wightman", "wightman-functions", "distribution", "quantum-field", "group-representation",
       "vacuum-state", "stub-vs-intended-witness"],
@@ -315,7 +336,10 @@ MODULES: list[tuple[str, list[str], str]] = [
      "laws of the finite-dimensional spin representation), derives test-function linearity and Schwartz "
      "continuity of the smeared two-point function, and inhabits it with a vacuum theory and a nonzero "
      "c-number mean field on H = ℂ. Both witnesses are one-dimensional: the mean field fails "
-     "WightmanTheory.isNontrivial, and its isNonGaussian is not a nonzero connected four-point function."),
+     "WightmanTheory.isNontrivial, and its isNonGaussian is not a nonzero connected four-point function "
+     "(W₂ = W₁·W₁, so every truncated function above order 1 vanishes). Per the module's integration scope "
+     "note, the witnesses show the added clauses are jointly consistent; they are not evidence that a "
+     "non-trivial tempered theory exists."),
     (CO + "LatticeGapRung4Objects.lean",
      ["lattice-gauge", "gibbs-measure", "su-n", "coupling-constant", "asymptotic-freedom",
       "renormalization-group", "continuum-limit", "mass-gap", "correlation", "plaquette-adjacency-graph",
@@ -462,7 +486,8 @@ MISSING = [
     {"proposed_id": "euclidean-propagator",
      "title": "Euclidean free propagator (Yukawa kernel)",
      "note": "The two-point function 1/((2π)²|ξ|² + m²) of the massive free Euclidean scalar and its "
-             "time-slice form e^{−ω|t|}/(2ω).",
+             "time-slice form e^{−ω|t|}/(2ω). In-tree the identification is by definition (a Fourier "
+             "multiplier); no position-space kernel or Green identity is proved, which the entry should say.",
      "needed_by": [AX + "SchwartzYukawaControl.lean", AX + "SchwartzMassiveControl.lean"]},
     {"proposed_id": "trace-monoid",
      "title": "Trace monoid (partially commutative monoid)",
@@ -482,7 +507,10 @@ ENTRY_NOTES = [
              "WightmanTheory.hasMassGap is spectral (HasMassGapB on P₀; on the free theory it holds exactly on "
              "(0, 2πm]), while HKTheory.hasMassGap is a clustering predicate and is false on the free net at "
              "every Δ. A source-review renewal could say so, so that readers of HKClustering do not equate "
-             "them. Advisory; no entry was edited."},
+             "them. A third, Euclidean reading appears in QFT/Axioms: SchwartzOSMassGapHypotheses T m is a "
+             "lower bound on a connected decay rate (it holds for every 0 < m' ≤ m), not a gap value, and "
+             "BoundedHKNet.hasJointMassGap is spectral but without a Lorentz-invariant spectrum. Advisory; no "
+             "entry was edited."},
     {"entry": "haag-kastler",
      "note": "The entry says the unconditional Wightman-to-net transfer uses construction and gap-transfer "
              "axioms. That remains true, but since Yes 1 the intended reading of the gap-transfer axiom is "
@@ -508,6 +536,30 @@ SOURCE_NOTES = [
              "(WilsonStrongCouplingDecay, WilsonActivatedConnectionBound) is an activated-plaquette "
              "connection-probability estimate under a two-copy union law. The glossary entry "
              "cluster-expansion describes the polymer/Kotecký–Preiss module, so it is not mapped."},
+]
+
+
+SCOPE_NOTE_MARK = b"## Scope note (integration review"
+
+REVISIONS = [
+    {"round": 2, "date": "2026-11-15",
+     "trigger": "independent verifiers (data lens), three minor findings",
+     "changes": [
+         "HaagKastlerAlgebra: rationale now carries the integration scope note: only translations are tied "
+         "to the PVM, no unitary Lorentz implementation or Lorentz-invariant spectrum; the qubit control has "
+         "one commutative algebra for every region, the identity action and the non-invariant spectrum "
+         "{0, (Δ,0,0,0)}.",
+         "SchwartzMassiveControl: rationale now says SchwartzTwoPointTie never mentions qft.fieldMap, so the "
+         "spec is a Gram and semigroup tie, not field reconstruction.",
+         "SchwartzYukawaControl: rationale now says SchwartzOSMassGapHypotheses is a decay-rate lower bound "
+         "holding for every 0 < m' ≤ m, m is not shown to be the gap, and the propagator identification is by "
+         "definition (Fourier multiplier only).",
+         "SchwartzOSTheory and TemperedWightman (found by the new sideways guard, not by the verifiers): "
+         "rationales now cite their integration scope notes.",
+         "Builder: new fatal check that every module whose base blob carries an integration scope note has a "
+         "rationale citing it. Entry note on mass-gap and the euclidean-propagator proposal extended.",
+     ],
+     "concept_ids_changed": False},
 ]
 
 
@@ -554,6 +606,10 @@ def main() -> int:
             problems.append(f"{path}: maps cluster-expansion")
         if len(set(concepts)) != len(concepts):
             problems.append(f"{path}: duplicate concept")
+        # Repair round 2: an integration scope note in the module says how its own headline phrases
+        # must be read; a rationale that repeats those phrases without the note overstates the module.
+        if SCOPE_NOTE_MARK in blob and "integration scope note" not in why:
+            problems.append(f"{path}: has an integration scope note the rationale does not cite")
         records.append({"path": path, "sha256": hashlib.sha256(blob).hexdigest(),
                         "lines": blob.count(b"\n"), "required_concepts": concepts,
                         "coverage_rationale": why})
@@ -630,6 +686,7 @@ def main() -> int:
             "META/claude-project/hasmassgap-vacuity-2026-11-01.md",
             "PhysProof/Physics/QFT/Axioms/HaagKastler.lean, HKTheory.hasMassGap defect note",
         ],
+        "revisions": REVISIONS,
         "limits": (
             "Concept fit is an editorial judgement from headers and statements at the base revision. Lines "
             "count newline characters in the base blob. Missing concepts are proposals, not entries; no "
