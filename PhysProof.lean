@@ -204,6 +204,7 @@ import PhysProof.Foundations.InformationThermodynamics.UltimateLaptop
 import PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate
 import PhysProof.Foundations.InformationThermodynamics.GaiaSimulation
 import PhysProof.Foundations.InformationThermodynamics.MargolusLevitin
+import PhysProof.Foundations.InformationThermodynamics.LandauerErasure
 import PhysProof.Foundations.Holography.BekensteinBousso
 import PhysProof.Foundations.Holography.AreaTheorem
 import PhysProof.Foundations.Holography.AreaTheoremGW250114
@@ -287,6 +288,7 @@ import PhysProof.Geometry.FiberBundle.ExteriorDerivative
 import PhysProof.Geometry.FiberBundle.GaugeTransformation
 import PhysProof.Geometry.FiberBundle.AssociatedBundle
 import PhysProof.Geometry.FiberBundle.GaugeQuotient
+import PhysProof.Geometry.FiberBundle.NormedAtlasSpecialUnitary
 
 -- Analysis: Unbounded Operators & Spectral Theory
 import PhysProof.Analysis.UnboundedOperator.Basic
@@ -345,6 +347,7 @@ import PhysProof.Analysis.Hermitian.CauchyInterlacing
 -- Analysis: Functional Integrals & Spectral Gap Structure
 import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
 import PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity
+import PhysProof.Analysis.FunctionalIntegral.EllTwoGaussian
 import PhysProof.Analysis.SpectralGap.CorrelationDecay
 import PhysProof.Analysis.SpectralGap.MeasureLogSobolev
 import PhysProof.Validation.CosmologyGravity.HawkingRadiatedEnergy
@@ -574,6 +577,7 @@ import PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion
 import PhysProof.Physics.CondensedMatter.TorsionalEnergy
 import PhysProof.Physics.CondensedMatter.TorsionalPotentialError
 import PhysProof.Physics.CondensedMatter.TorsionalLocalPotential
+import PhysProof.Physics.CondensedMatter.DiracBerryPhase
 
 -- Physics: QFT Free Fields & Fock Space
 import PhysProof.Physics.QFT.FreeField.FockSpace
@@ -903,6 +907,7 @@ import PhysProof.Targets.RiemannHypothesis
 import PhysProof.Targets.GrandUnification
 import PhysProof.Targets.ConstructiveProofChain
 import PhysProof.Targets.CapstoneVacuityAudit
+import PhysProof.Targets.GridThreeBoxClusterRegionKnillLaflamme
 
 -- Mathlib backports (PRs not yet in PhysProof's Mathlib pin)
 import PhysProof.Mathlib.SchurHadamard
@@ -938,6 +943,7 @@ import PhysProof.Validation.MutationTest
 import PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness
 import PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1
 import PhysProof.Physics.QFT.Axioms.CPTTheorem
+import PhysProof.Physics.QFT.Axioms.OSHalfSpaceBridge
 import PhysProof.Analysis.UnboundedOperator.AnalyticVector
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperator
 import PhysProof.Analysis.UnboundedOperator.DiagonalOperatorSpectrum
@@ -1014,9 +1020,12 @@ import PhysProof.Foundations.Complexity.PhysicalSearchBudget
 import PhysProof.Validation.SATHardnessTest
 import PhysProof.Validation.QuantumInfo.CHSHCorpusTest
 import PhysProof.Validation.CosmologyGravity.GW250114MassesTest
+import PhysProof.Validation.CosmologyGravity.HulseTaylorPetersMathews
 import PhysProof.Validation.ParticlePhysics.ChargeAndUnitarityTest
 import PhysProof.Validation.LandauerLadderTest
 import PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest
+import PhysProof.Validation.ParticlePhysics.QEDTwoLoopClosedForm
+import PhysProof.Validation.ParticlePhysics.ZBosonWidthDerivation
 import PhysProof.Validation.Omnibus
 import PhysProof.Validation.Unified
 import PhysProof.Foundations.Metatheory.PvsNPCompiled
@@ -1121,12 +1130,18 @@ import PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation
 import PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners
 import PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity
 import PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan
+import PhysProof.Algebra.LieGroup.SpecialLinearKilling
 import PhysProof.Analysis.CStarAlgebra.FourExponentialDecomposition
 import PhysProof.Analysis.CStarAlgebra.StrongExponentialApproximation
 import PhysProof.Analysis.ComplexAnalysis.RealCenteredBallGluing
 import PhysProof.Analysis.ComplexAnalysis.UniformStripFourierExtension
+import PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplace
 import PhysProof.Analysis.Distribution.SchwartzCutoffApproximation
 import PhysProof.Analysis.Measure.GaussianTimeLocalization
+import PhysProof.Analysis.Measure.GaussianCylindrical
+import PhysProof.Analysis.Measure.RapidDecreaseNuclear
+import PhysProof.Analysis.ContinuousKernelCompact
+import PhysProof.Analysis.JentzschSimplicity
 import PhysProof.Foundations.Pregeometry.FourQutritPerfectTensor
 import PhysProof.Foundations.Pregeometry.MyrheimMeyerConcentration
 import PhysProof.Foundations.Pregeometry.MyrheimMeyerDimensionConsistency
@@ -1142,6 +1157,10 @@ import PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIsometricApproximation
 import PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging
+import PhysProof.Physics.QFT.Constructive.TransferMatrixL2
+import PhysProof.Physics.QFT.Constructive.WilsonTemporalTransfer
+import PhysProof.Physics.QFT.Constructive.WilsonTransferL2Real
+import PhysProof.Physics.QFT.Constructive.WilsonTransferL2Strict
 import PhysProof.Physics.QFT.FreeField.FreeScalarCompactSmearingApproximation
 import PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction
 import PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeGeometry
@@ -1175,6 +1194,9 @@ import PhysProof.Physics.QFT.FreeField.TubeDensity.Pieces
 import PhysProof.Physics.QFT.FreeField.TubeDensity.Reduction
 import PhysProof.Physics.QFT.FreeField.TubeDensity.Density
 import PhysProof.Physics.QFT.FreeField.TubeDensity.Refutation
+import PhysProof.Physics.QFT.FreeField.FreeScalarCPTWightman
+import PhysProof.Physics.QFT.FreeField.FreeScalarSchwartzTie
+import PhysProof.Physics.QFT.FreeField.FreeScalarTimelikeNoncommutation
 import PhysProof.Physics.QFT.HKClustering.CollarRate
 import PhysProof.Physics.QFT.HKClustering.Frames
 import PhysProof.Physics.QFT.HKClustering.Commutation
@@ -1202,7 +1224,10 @@ import PhysProof.Physics.QFT.HKClustering.ZeroMomentumVacuum
 import PhysProof.Physics.QFT.HKClustering.ZeroMomentumTheory
 import PhysProof.Physics.QFT.HKClustering.RealizedTransfer
 import PhysProof.Physics.QFT.HKClustering.FreeRealizedNotHasMassGap
+import PhysProof.Physics.QFT.SU3ColorFactors
 import PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian
+import PhysProof.Physics.Quantum.CHSHLocalSharpness
+import PhysProof.Physics.Gravity.SchwarzschildPPN
 
 -- ============================================================
 -- WHOLE-PROJECT SOUNDNESS GUARD (session 788)
