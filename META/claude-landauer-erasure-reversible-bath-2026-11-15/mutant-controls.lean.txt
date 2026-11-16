@@ -1,0 +1,92 @@
+import PhysProof.Foundations.InformationThermodynamics.LandauerErasure
+
+open PhysProof.InformationTheory PhysProof.CanonicalFeedback PhysProof.LandauerErasure
+
+-- M1: flipped inequality, same proof script. Must fail.
+theorem mutant_flipped {S B : Type*} [Fintype S] [Fintype B] [Nonempty B] (β : ℝ) (E : B → ℝ)
+    (U : (S × B) ≃ (S × B)) (p : FinDist S) :
+    β * bathHeat E U p (gibbs β E) ≤ H p - H (finalJoint U p (gibbs β E)).fst := by
+  rw [reeb_wolf_identity]
+  have h1 := mutualInfo_nonneg (finalJoint U p (gibbs β E))
+  have h2 := klDivD_nonneg (finalJoint U p (gibbs β E)).snd (gibbs β E) (gibbs_pos β E)
+  linarith
+
+-- M2: drop the cap ε ≤ 1/2, same proof script. Must fail.
+theorem mutant_no_cap {B : Type*} [Fintype B] [Nonempty B] (β : ℝ) (E : B → ℝ)
+    (U : (Bool × B) ≃ (Bool × B)) (ε : ℝ)
+    (herr : erasureError U fairCoin (gibbs β E) ≤ ε) :
+    β * bathHeat E U fairCoin (gibbs β E) ≥ Real.log 2 - Real.binEntropy ε := by
+  have h := landauer_bit_erasure_exact_error β E U
+  have h0 : 0 ≤ erasureError U fairCoin (gibbs β E) := FinDist.nonneg _ _
+  have hmono : Real.binEntropy (erasureError U fairCoin (gibbs β E)) ≤ Real.binEntropy ε :=
+    Real.binEntropy_strictMonoOn.monotoneOn
+      ⟨h0, by linarith⟩ ⟨h0.trans herr, by linarith⟩ herr
+  linarith
+
+-- M3: drop full support of the initial bit, same proof script. Must fail.
+theorem mutant_no_full_support {B : Type*} [Fintype B] [Nonempty B] (β : ℝ) (E : B → ℝ)
+    (U : (Bool × B) ≃ (Bool × B)) (p : FinDist Bool) :
+    0 < erasureError U p (gibbs β E) := by
+  exact final_system_full_support U p (gibbs β E) (fun s => by positivity) (gibbs_pos β E) true
+
+-- M4: the naive uncorrected slogan, stated as a theorem. Must fail (refuted by
+-- naive_landauer_fails_imperfect_erasure); the honest proof attempt is linarith
+-- from the corrected bound.
+theorem mutant_naive {B : Type*} [Fintype B] [Nonempty B] (β : ℝ) (E : B → ℝ)
+    (U : (Bool × B) ≃ (Bool × B)) :
+    β * bathHeat E U fairCoin (gibbs β E) ≥ Real.log 2 := by
+  have h := landauer_bit_erasure_exact_error β E U
+  have := Real.binEntropy_nonneg ((finalJoint U fairCoin (gibbs β E)).fst.nonneg true)
+    ((finalJoint U fairCoin (gibbs β E)).fst.prob_le_one true)
+  linarith
+
+-- M5: the guard bites: a sorry'd statement must be rejected by assert_pure_kernel.
+theorem mutant_sorried : (1 : ℝ) = 2 := by sorry
+assert_pure_kernel mutant_sorried
+
+-- M6 (repair round): drop e < 1 from swap_error_attained, same proof script. Must fail.
+theorem mutant_attained_no_upper (e : ℝ) (h0 : 0 < e) :
+    erasureError swapEraser fairCoin (gibbs 1 (twoLevel (Real.log ((1 - e) / e)))) = e := by
+  rw [swap_erasureError, gibbs_twoLevel_true, Real.exp_neg,
+    Real.exp_log (div_pos (by linarith) h0)]
+  have h1e : (1 - e) ≠ 0 := by linarith
+  field_simp
+  ring
+
+-- M7 (repair round): the overstated sharpness reading "every positive error is
+-- reachable", attempted with the exact-attainment lemma. Must fail (refuted by
+-- not_every_positive_error_reachable: error 1 is never attained).
+theorem mutant_every_positive_error :
+    ∀ e : ℝ, 0 < e → ∃ Δ : ℝ, erasureError swapEraser fairCoin (gibbs 1 (twoLevel Δ)) = e := by
+  intro e he
+  exact ⟨_, swap_error_attained e he (by linarith)⟩
+
+-- M8 (repair round): drop 0 < β from landauer_heat_bound, same proof script. Must
+-- fail (refuted by heat_form_needs_positive_beta at β = -1).
+theorem mutant_heat_any_beta {S B : Type*} [Fintype S] [Fintype B] [Nonempty B] (β : ℝ)
+    (E : B → ℝ) (U : (S × B) ≃ (S × B)) (p : FinDist S) :
+    bathHeat E U p (gibbs β E) ≥ (H p - H (finalJoint U p (gibbs β E)).fst) / β := by
+  have h := landauer_entropy_heat_bound β E U p
+  rw [ge_iff_le, div_le_iff₀ (by positivity)]
+  linarith
+
+-- M9 (review round 2): infinite_temperature_only_half at β = 1 instead of β = 0,
+-- same proof script. Must fail (the swap at β = 1 with energies 0 and log 3 has
+-- error 1/4, swap_concrete_error), so the restriction to β = 0 is load-bearing.
+theorem mutant_only_half_any_beta {B : Type*} [Fintype B] [Nonempty B] (E : B → ℝ)
+    (U : (Bool × B) ≃ (Bool × B)) :
+    erasureError U fairCoin (gibbs 1 E) = 1 / 2 := by
+  have hc : (0 : ℝ) < Fintype.card B := by exact_mod_cast Fintype.card_pos
+  have hg : ∀ b, (gibbs 1 E).prob b = 1 / (Fintype.card B : ℝ) := by
+    intro b
+    simp [gibbs, partition]
+  have hz : ∀ b, (finalJoint U fairCoin (gibbs 1 E)).prob (true, b) =
+      1 / 2 * (1 / (Fintype.card B : ℝ)) := by
+    intro b
+    show fairCoin.prob (U.symm (true, b)).1 * (gibbs 1 E).prob (U.symm (true, b)).2 = _
+    rw [hg]
+    rfl
+  unfold erasureError
+  rw [FinDist.fst_prob, Finset.sum_congr rfl fun b _ => hz b, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul]
+  field_simp

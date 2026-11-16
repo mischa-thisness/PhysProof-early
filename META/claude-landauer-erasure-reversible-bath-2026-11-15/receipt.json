@@ -1,0 +1,690 @@
+{
+ "task": "claude-landauer-erasure-reversible-bath-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/landauer-erasure-reversible-bath-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "status": "delivered",
+ "targets": {
+  "bathHeat": "delivered (def; bath mean-energy increase under fixed bath energy E, general initial bath law q)",
+  "landauer_entropy_heat_bound": "delivered, STRONGER than drafted: no 0 < beta hypothesis (it does no work for the beta*Q form); the 0 < beta division form is landauer_heat_bound",
+  "landauer_bit_erasure_bound": "delivered: (eps <= 1/2) (error <= eps) -> beta*Q >= log 2 - binEntropy eps; exact-error form landauer_bit_erasure_exact_error has no hypotheses; heat form landauer_bit_erasure_heat",
+  "exact_erasure_impossible_finite_bath": "delivered: full-support bit + Gibbs bath + bijection -> error > 0 and final bit != dirac false; general final_system_full_support for any finite S and full-support bath; quantitative final_system_floor; error < 1 too (erasureError_lt_one); sharpness: swap_error_attained (every e in (0,1) attained exactly) and fair_bit_attainable_errors (fair bit, two-level bath: the errors attained by some bijection at some real beta, bath energies free, are exactly (0,1)); the beta there is existential, not per-beta: at a fixed beta = 0 the bath is uniform and only e = 1/2 occurs (infinite_temperature_only_half, any finite bath; attainable_errors_not_per_beta refutes the per-beta reading); approximate_erasure_reachable is the weaker corollary (errors arbitrarily close to 0)",
+  "swapEraser_witness": "delivered: Bool x Bool, beta = 1, energies 0 and log 3 (CanonicalFeedback.binaryEnergy); error 1/4, RHS (3/4)log 3 - log 2 > 0, heat (log 3)/4 > 0"
+ },
+ "files": [
+  {
+   "path": "PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean",
+   "sha256": "42b8c72ec16b40232ff13f8b37d8d8cc88efb4059811b4d026f05c2155b71167",
+   "lines": 867
+  },
+  {
+   "path": "META/claude-landauer-erasure-reversible-bath-2026-11-15/mutant-controls.lean.txt",
+   "sha256": "7f30875ad5372d590e28b675963b6c168862fc76f083c7f17e256c23513c099b",
+   "lines": 92
+  },
+  {
+   "path": "META/claude-landauer-erasure-reversible-bath-2026-11-15/mutant-controls.output.txt",
+   "sha256": "b05e4725ff02dd79e31e79ff1d3e83f426877366cedb1e7d435768ee3a9a7f65",
+   "lines": 89
+  },
+  {
+   "path": "META/claude-landauer-erasure-reversible-bath-2026-11-15/axioms-report.lean.txt",
+   "sha256": "bbc113316c11c61703be2c14df7b9c0c533e2e7087f3ce49869e539dbff7b007",
+   "lines": 62
+  },
+  {
+   "path": "META/claude-landauer-erasure-reversible-bath-2026-11-15/axioms-report.output.txt",
+   "sha256": "f2597c4a73c48382c9854956acefc99962fe8cc569e191ce10f8a6c77bb7d689",
+   "lines": 66
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-landauer-erasure-reversible-bath-2026-11-15 PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean",
+   "exit_code": 0,
+   "output_tail": "  (E : B → ℝ) (U : Bool × B ≃ Bool × B) (p : FinDist Bool) (hp : ∀ (s : Bool), 0 < p.prob s) :\n  0 < erasureError U p (gibbs β E) ∧ (finalJoint U p (gibbs β E)).fst ≠ dirac false\nPhysProof.LandauerErasure.swapEraser_witness :\n  erasureError swapEraser fairCoin (gibbs 1 binaryEnergy) = 1 / 4 ∧\n    1 / 4 ≤ 1 / 2 ∧\n      0 < Real.log 2 - Real.binEntropy (1 / 4) ∧\n        Real.log 2 - Real.binEntropy (1 / 4) ≤ 1 * bathHeat binaryEnergy swapEraser fairCoin (gibbs 1 binaryEnergy) ∧\n          0 < bathHeat binaryEnergy swapEraser fairCoin (gibbs 1 binaryEnergy)\n\n[no errors, no warnings; 41 assert_pure_kernel guards elaborated silently]",
+   "round": "round 1 (commit 4aaa74507 / 8e25f1555); superseded by the repair-round checks below"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-landauer-erasure-reversible-bath-2026-11-15 PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean --olean",
+   "exit_code": 0,
+   "output_tail": "same #check output as above; olean written to the worker overlay for the import-based checks below",
+   "round": "round 1 (commit 4aaa74507 / 8e25f1555); superseded by the repair-round checks below"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-landauer-erasure-reversible-bath-2026-11-15 .scratch-work/AxiomsReport.lean  (imports the module; #print axioms for all 51 declarations; copy at META/claude-landauer-erasure-reversible-bath-2026-11-15/axioms-report.lean.txt)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.LandauerErasure.irreversible_reset_violates_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.LandauerErasure.dirac_not_gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.LandauerErasure.pure_bath_violates_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.LandauerErasure.identity_finalJoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.LandauerErasure.error_cap_hypothesis_needed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.LandauerErasure.already_erased_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "round": "round 1 (commit 4aaa74507 / 8e25f1555); superseded by the repair-round checks below"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-landauer-erasure-reversible-bath-2026-11-15 .scratch-work/MutantControls.lean  (copy at META/claude-landauer-erasure-reversible-bath-2026-11-15/mutant-controls.lean.txt; full output at META/claude-landauer-erasure-reversible-bath-2026-11-15/mutant-controls.output.txt)",
+   "exit_code": 1,
+   "output_tail": "expected failure; error lines:\n.scratch-work/MutantControls.lean:12:2: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:23:14: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:23:43: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:30:63: error: failed to prove positivity/nonnegativity/nonzeroness\n.scratch-work/MutantControls.lean:41:2: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:45:0: error: assert_pure_kernel failed: 'mutant_sorried' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\n",
+   "round": "round 1 (commit 4aaa74507 / 8e25f1555); superseded by the repair-round checks below"
+  },
+  {
+   "round": "repair (commit 016dac54c / c4a42e05b); superseded by the review_round_2 checks below",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-landauer-erasure-reversible-bath-2026-11-15 PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean",
+   "exit_code": 0,
+   "output_tail": "gibbs β E) ≤ ε) :\n  β * bathHeat E U fairCoin (gibbs β E) ≥ Real.log 2 - Real.binEntropy ε\nPhysProof.LandauerErasure.exact_erasure_impossible_finite_bath.{u_2} {B : Type u_2} [Fintype B] [Nonempty B] (β : ℝ)\n  (E : B → ℝ) (U : Bool × B ≃ Bool × B) (p : FinDist Bool) (hp : ∀ (s : Bool), 0 < p.prob s) :\n  0 < erasureError U p (gibbs β E) ∧ (finalJoint U p (gibbs β E)).fst ≠ dirac false\nPhysProof.LandauerErasure.swapEraser_witness :\n  erasureError swapEraser fairCoin (gibbs 1 binaryEnergy) = 1 / 4 ∧\n    1 / 4 ≤ 1 / 2 ∧\n      0 < Real.log 2 - Real.binEntropy (1 / 4) ∧\n        Real.log 2 - Real.binEntropy (1 / 4) ≤ 1 * bathHeat binaryEnergy swapEraser fairCoin (gibbs 1 binaryEnergy) ∧\n          0 < bathHeat binaryEnergy swapEraser fairCoin (gibbs 1 binaryEnergy)\nPhysProof.LandauerErasure.fair_bit_attainable_errors (e : ℝ) :\n  (∃ U β E, erasureError U fairCoin (gibbs β E) = e) ↔ 0 < e ∧ e < 1\n\n[no errors, no warnings; 48 assert_pure_kernel guards elaborated silently; 824 lines]"
+  },
+  {
+   "round": "repair (commit 016dac54c / c4a42e05b); superseded by the review_round_2 checks below",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-landauer-erasure-reversible-bath-2026-11-15 PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean --olean",
+   "exit_code": 0,
+   "output_tail": "same #check output as above; olean written to the worker overlay for the import-based checks below"
+  },
+  {
+   "round": "repair (commit 016dac54c / c4a42e05b); superseded by the review_round_2 checks below",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-landauer-erasure-reversible-bath-2026-11-15 .scratch-work/AxiomsReport.lean  (imports the module; #print axioms for all 58 declarations; copy at META/claude-landauer-erasure-reversible-bath-2026-11-15/axioms-report.lean.txt)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.LandauerErasure.dirac_not_gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.LandauerErasure.pure_bath_violates_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.LandauerErasure.identity_finalJoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.LandauerErasure.error_cap_hypothesis_needed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.LandauerErasure.already_erased_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.LandauerErasure.not_every_positive_error_reachable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "round": "repair (commit 016dac54c / c4a42e05b); superseded by the review_round_2 checks below",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-landauer-erasure-reversible-bath-2026-11-15 .scratch-work/MutantControls.lean  (copy at META/claude-landauer-erasure-reversible-bath-2026-11-15/mutant-controls.lean.txt; full output at META/claude-landauer-erasure-reversible-bath-2026-11-15/mutant-controls.output.txt)",
+   "exit_code": 1,
+   "output_tail": "expected failure; every one of the 8 mutants fails; error lines:\n.scratch-work/MutantControls.lean:12:2: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:23:14: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:23:43: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:30:63: error: failed to prove positivity/nonnegativity/nonzeroness\n.scratch-work/MutantControls.lean:41:2: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:45:0: error: assert_pure_kernel failed: 'mutant_sorried' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\n.scratch-work/MutantControls.lean:51:30: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:52:31: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:62:41: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:70:33: error: failed to prove positivity/nonnegativity/nonzeroness"
+  },
+  {
+   "round": "repair (commit 016dac54c / c4a42e05b); superseded by the review_round_2 checks below",
+   "command": "python3 scripts/check-module-header.py --dir .scratch-work/hdr  (copy of the module only; the tool rewrites the tracked .module-header-report.json at the worktree root, which was restored with git checkout and is not part of this branch)",
+   "exit_code": 0,
+   "output_tail": "classification CONFORMING; position header (module doc 2 lines after imports); all six template sections present; provenance present"
+  },
+  {
+   "round": "repair (commit 016dac54c / c4a42e05b); superseded by the review_round_2 checks below",
+   "command": "bash scripts/dashboard-yaml-lint.sh (read-only, whole tree) | grep -i LandauerErasure",
+   "exit_code": 0,
+   "output_tail": "WARN [Foundations/InformationThermodynamics/LandauerErasure.lean]: missing recommended field 'blocks'  (deliberately omitted: no module depends on this one yet)"
+  },
+  {
+   "round": "review_round_2",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-landauer-erasure-reversible-bath-2026-11-15 PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean",
+   "exit_code": 0,
+   "output_tail": " :\n  0 < erasureError U p (gibbs β E) ∧ (finalJoint U p (gibbs β E)).fst ≠ dirac false\nPhysProof.LandauerErasure.swapEraser_witness :\n  erasureError swapEraser fairCoin (gibbs 1 binaryEnergy) = 1 / 4 ∧\n    1 / 4 ≤ 1 / 2 ∧\n      0 < Real.log 2 - Real.binEntropy (1 / 4) ∧\n        Real.log 2 - Real.binEntropy (1 / 4) ≤ 1 * bathHeat binaryEnergy swapEraser fairCoin (gibbs 1 binaryEnergy) ∧\n          0 < bathHeat binaryEnergy swapEraser fairCoin (gibbs 1 binaryEnergy)\nPhysProof.LandauerErasure.fair_bit_attainable_errors (e : ℝ) :\n  (∃ U β E, erasureError U fairCoin (gibbs β E) = e) ↔ 0 < e ∧ e < 1\n\n[output is the 9 #check signatures only (28 lines): no error and no warning lines; 50 assert_pure_kernel guards elaborated silently; 867 lines]"
+  },
+  {
+   "round": "review_round_2",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-landauer-erasure-reversible-bath-2026-11-15 PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean --olean",
+   "exit_code": 0,
+   "output_tail": "byte-identical #check output to the run above; olean written to the worker overlay for the import-based checks below (re-run after the last PLAIN wording edit, still identical)"
+  },
+  {
+   "round": "review_round_2",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-landauer-erasure-reversible-bath-2026-11-15 .scratch-work/AxiomsReport.lean  (imports the module; #print axioms for all 60 declarations; copy at META/claude-landauer-erasure-reversible-bath-2026-11-15/axioms-report.lean.txt)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.LandauerErasure.already_erased_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.LandauerErasure.not_every_positive_error_reachable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.LandauerErasure.infinite_temperature_only_half' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.LandauerErasure.attainable_errors_not_per_beta' depends on axioms: [propext, Classical.choice, Quot.sound]\n[parsed: 60 declarations, every axiom set within propext/Classical.choice/Quot.sound; swapEraser and resetMap depend on none]"
+  },
+  {
+   "round": "review_round_2",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-landauer-erasure-reversible-bath-2026-11-15 .scratch-work/MutantControls.lean  (copy at META/claude-landauer-erasure-reversible-bath-2026-11-15/mutant-controls.lean.txt; full output at META/claude-landauer-erasure-reversible-bath-2026-11-15/mutant-controls.output.txt)",
+   "exit_code": 1,
+   "output_tail": "expected failure; every one of the 9 mutants fails (M5 by the guard, after the expected sorry warning at 44:8); error lines:\n.scratch-work/MutantControls.lean:12:2: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:23:14: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:23:43: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:30:63: error: failed to prove positivity/nonnegativity/nonzeroness\n.scratch-work/MutantControls.lean:41:2: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:45:0: error: assert_pure_kernel failed: 'mutant_sorried' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\n.scratch-work/MutantControls.lean:51:30: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:52:31: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:62:41: error: linarith failed to find a contradiction\n.scratch-work/MutantControls.lean:70:33: error: failed to prove positivity/nonnegativity/nonzeroness\n.scratch-work/MutantControls.lean:80:66: error: unsolved goals"
+  },
+  {
+   "round": "review_round_2",
+   "command": "python3 scripts/check-module-header.py --dir .scratch-work/hdr  (copy of the final module only; the tool rewrites the tracked .module-header-report.json at the worktree root, which was restored with git checkout and is not part of this branch)",
+   "exit_code": 0,
+   "output_tail": "classification CONFORMING; position header (module doc 2 lines after imports); all six template sections present; provenance present"
+  },
+  {
+   "round": "review_round_2",
+   "command": "bash scripts/dashboard-yaml-lint.sh (read-only, whole tree) | grep -i LandauerErasure",
+   "exit_code": 0,
+   "output_tail": "WARN  [Foundations/InformationThermodynamics/LandauerErasure.lean]: missing recommended field 'blocks'  (unchanged; deliberately omitted: no module depends on this one yet)"
+  },
+  {
+   "round": "review_round_2",
+   "command": "python3 -c '... plg_lib.validate_plg(plg_lib.parse_lean_plg(<PLAIN block body>))'  (PLAIN block edited this round)",
+   "exit_code": 0,
+   "output_tail": "(True, []); confidence 78, breaks present"
+  }
+ ],
+ "axioms": {
+  "evolve": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "H_evolve": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pushforward": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "evolve_eq_pushforward": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "meanEnergy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finalJoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bathHeat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "klDivD_gibbs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "H_gibbs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "reeb_wolf_identity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "landauer_entropy_heat_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "landauer_heat_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "H_bool": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "H_fairCoin": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "fairCoin_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "erasureError": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "landauer_bit_erasure_exact_error": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "landauer_bit_erasure_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "landauer_bit_erasure_heat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finalJoint_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "final_system_full_support": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "final_system_floor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exact_erasure_impossible_finite_bath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "erasureError_lt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swapEraser": [],
+  "swap_final_fst": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_final_snd": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_finalJoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_bathHeat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_erasureError": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_concrete_error": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_concrete_heat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "binEntropy_quarter": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_three_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swapEraser_witness": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "klDivD_fairCoin_binaryGibbs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_concrete_reeb_wolf_terms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_floor_tight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "twoLevel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gibbs_twoLevel_true": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "approximate_erasure_reachable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "swap_error_attained": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "fair_bit_attainable_errors": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "naive_landauer_fails_imperfect_erasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "binary_gibbs_prob_neg_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "heat_form_needs_positive_beta": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "resetMap": [],
+  "resetMap_not_injective": [
+   "propext"
+  ],
+  "resetLaw": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "resetLaw_fst": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "resetLaw_snd": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "irreversible_reset_violates_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "dirac_not_gibbs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pure_bath_violates_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "identity_finalJoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "error_cap_hypothesis_needed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "already_erased_control": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_every_positive_error_reachable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "infinite_temperature_only_half": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "attainable_errors_not_per_beta": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "naive_landauer_fails_imperfect_erasure",
+   "kind": "kernel-refutation (concrete counterexample to the naive variant)",
+   "expected": "the uncorrected slogan beta*Q >= log 2 is false for imperfect erasure",
+   "observed": "proved: swap witness (beta=1, energies 0 and log 3) has beta*Q = (log 3)/4 < log 2 at error 1/4; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "irreversible_reset_violates_bound",
+   "kind": "kernel-refutation (drop bijectivity)",
+   "expected": "with the many-to-one reset (s,b) -> (false,b) and a genuine Gibbs bath the inequality fails",
+   "observed": "proved for every beta and every bath energy E: exact erasure at zero heat, log 2 > 0 = beta*0; resetMap_not_injective proved"
+  },
+  {
+   "name": "pure_bath_violates_bound",
+   "kind": "kernel-refutation (drop the Gibbs bath)",
+   "expected": "a pure (dirac) bath lets a bijection erase exactly at zero heat",
+   "observed": "proved for every beta with swapEraser, bath dirac false, energies 0; dirac_not_gibbs proved"
+  },
+  {
+   "name": "error_cap_hypothesis_needed",
+   "kind": "kernel-refutation (drop eps <= 1/2)",
+   "expected": "cap eps = 1 would demand beta*Q >= log 2 for the identity dynamics",
+   "observed": "proved: identity has error 1/2 <= 1 and zero heat, and log 2 - h(1) = log 2 > 0"
+  },
+  {
+   "name": "already_erased_control",
+   "kind": "kernel-refutation (drop full support of the initial bit)",
+   "expected": "an already-erased bit stays erased, so the impossibility needs full support",
+   "observed": "proved: identity dynamics with p = dirac false gives final bit dirac false"
+  },
+  {
+   "name": "swap_concrete_reeb_wolf_terms",
+   "kind": "independent cross-check",
+   "expected": "each term of the identity computed directly at the witness sums to the directly computed beta*Q",
+   "observed": "proved: (3/4)log 3 - log 2, 0, log 2 - (log 3)/2 sum to (log 3)/4"
+  },
+  {
+   "name": "M1 mutant_flipped",
+   "kind": "mutant-must-fail (flip inequality, same proof)",
+   "expected": "fail",
+   "observed": ".scratch-work/MutantControls.lean:12:2: error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "M2 mutant_no_cap",
+   "kind": "mutant-must-fail (drop eps <= 1/2, same proof)",
+   "expected": "fail",
+   "observed": ".scratch-work/MutantControls.lean:23:14 and 23:43: error: linarith failed to find a contradiction (Icc 0 1/2 membership)"
+  },
+  {
+   "name": "M3 mutant_no_full_support",
+   "kind": "mutant-must-fail (drop hp)",
+   "expected": "fail",
+   "observed": ".scratch-work/MutantControls.lean:30:63: error: failed to prove positivity/nonnegativity/nonzeroness"
+  },
+  {
+   "name": "M4 mutant_naive",
+   "kind": "mutant-must-fail (uncorrected slogan as a general theorem)",
+   "expected": "fail",
+   "observed": ".scratch-work/MutantControls.lean:41:2: error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "M5 mutant_sorried guard",
+   "kind": "guard-bites",
+   "expected": "assert_pure_kernel rejects sorryAx",
+   "observed": ".scratch-work/MutantControls.lean:45:0: error: assert_pure_kernel failed: 'mutant_sorried' depends on non-standard axiom(s) [sorryAx]"
+  },
+  {
+   "name": "not_every_positive_error_reachable",
+   "kind": "kernel-refutation (repair round: the overstated sharpness reading)",
+   "expected": "the reading 'every positive error is reachable' is false",
+   "observed": "proved: no bijection of Bool x Bool and no Gibbs bath at any beta erases a fair bit to error 1 (via fair_bit_attainable_errors / erasureError_lt_one); axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "heat_form_needs_positive_beta",
+   "kind": "kernel-refutation (repair round: drop 0 < beta from the heat form)",
+   "expected": "Q >= (H p - H p')/beta fails at some beta < 0 while beta*Q >= H p - H p' still holds",
+   "observed": "proved at beta = -1, energies 0 and log 3 (Gibbs law (1/4, 3/4), binary_gibbs_prob_neg_one): swap gives Q = -(log 3)/4 < log 2 - (3/4) log 3; the inline example instantiates landauer_entropy_heat_bound at beta = -1"
+  },
+  {
+   "name": "M6 mutant_attained_no_upper",
+   "kind": "mutant-must-fail (repair round: drop e < 1 from swap_error_attained, same proof)",
+   "expected": "fail",
+   "observed": ".scratch-work/MutantControls.lean:51:30: error: linarith failed to find a contradiction; .scratch-work/MutantControls.lean:52:31: error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "M7 mutant_every_positive_error",
+   "kind": "mutant-must-fail (repair round: the overstated sharpness claim, attempted with the exact-attainment lemma)",
+   "expected": "fail",
+   "observed": ".scratch-work/MutantControls.lean:62:41: error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "M8 mutant_heat_any_beta",
+   "kind": "mutant-must-fail (repair round: drop 0 < beta from landauer_heat_bound, same proof)",
+   "expected": "fail",
+   "observed": ".scratch-work/MutantControls.lean:70:33: error: failed to prove positivity/nonnegativity/nonzeroness"
+  },
+  {
+   "name": "infinite_temperature_only_half",
+   "kind": "kernel control (review round 2: the beta in fair_bit_attainable_errors is existential)",
+   "expected": "at beta = 0 every bijection and every bath energy function leave a fair bit at error exactly 1/2",
+   "observed": "proved for any finite nonempty bath B: gibbs 0 E is uniform (1/|B|), the fair-bit product is uniform, every cell (true, b) of the final joint law is 1/2 * 1/|B|, so the error is 1/2; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "attainable_errors_not_per_beta",
+   "kind": "kernel-refutation (review round 2: the per-beta reading of the sharpness sentence)",
+   "expected": "the reading 'for each fixed beta, every error in (0, 1) is attained' is false",
+   "observed": "proved: at beta = 0 the error 1/4 is attained by no bijection of Bool x Bool and no energies (via infinite_temperature_only_half); axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "M9 mutant_only_half_any_beta",
+   "kind": "mutant-must-fail (review round 2: infinite_temperature_only_half at beta = 1 instead of 0, same proof)",
+   "expected": "fail",
+   "observed": ".scratch-work/MutantControls.lean:80:66: error: unsolved goals (the uniform-bath step: exp(-E b) / sum exp(-E x) = 1/|B| is unprovable at beta = 1)"
+  }
+ ],
+ "declarations": [
+  "PhysProof.LandauerErasure.evolve",
+  "PhysProof.LandauerErasure.H_evolve",
+  "PhysProof.LandauerErasure.pushforward",
+  "PhysProof.LandauerErasure.evolve_eq_pushforward",
+  "PhysProof.LandauerErasure.meanEnergy",
+  "PhysProof.LandauerErasure.finalJoint",
+  "PhysProof.LandauerErasure.bathHeat",
+  "PhysProof.LandauerErasure.klDivD_gibbs",
+  "PhysProof.LandauerErasure.H_gibbs",
+  "PhysProof.LandauerErasure.reeb_wolf_identity",
+  "PhysProof.LandauerErasure.landauer_entropy_heat_bound",
+  "PhysProof.LandauerErasure.landauer_heat_bound",
+  "PhysProof.LandauerErasure.H_bool",
+  "PhysProof.LandauerErasure.H_fairCoin",
+  "PhysProof.LandauerErasure.fairCoin_pos",
+  "PhysProof.LandauerErasure.erasureError",
+  "PhysProof.LandauerErasure.landauer_bit_erasure_exact_error",
+  "PhysProof.LandauerErasure.landauer_bit_erasure_bound",
+  "PhysProof.LandauerErasure.landauer_bit_erasure_heat",
+  "PhysProof.LandauerErasure.finalJoint_pos",
+  "PhysProof.LandauerErasure.final_system_full_support",
+  "PhysProof.LandauerErasure.final_system_floor",
+  "PhysProof.LandauerErasure.exact_erasure_impossible_finite_bath",
+  "PhysProof.LandauerErasure.erasureError_lt_one",
+  "PhysProof.LandauerErasure.swapEraser",
+  "PhysProof.LandauerErasure.swap_final_fst",
+  "PhysProof.LandauerErasure.swap_final_snd",
+  "PhysProof.LandauerErasure.swap_finalJoint",
+  "PhysProof.LandauerErasure.swap_bathHeat",
+  "PhysProof.LandauerErasure.swap_erasureError",
+  "PhysProof.LandauerErasure.swap_concrete_error",
+  "PhysProof.LandauerErasure.swap_concrete_heat",
+  "PhysProof.LandauerErasure.binEntropy_quarter",
+  "PhysProof.LandauerErasure.log_three_bounds",
+  "PhysProof.LandauerErasure.swapEraser_witness",
+  "PhysProof.LandauerErasure.klDivD_fairCoin_binaryGibbs",
+  "PhysProof.LandauerErasure.swap_concrete_reeb_wolf_terms",
+  "PhysProof.LandauerErasure.swap_floor_tight",
+  "PhysProof.LandauerErasure.twoLevel",
+  "PhysProof.LandauerErasure.gibbs_twoLevel_true",
+  "PhysProof.LandauerErasure.approximate_erasure_reachable",
+  "PhysProof.LandauerErasure.swap_error_attained",
+  "PhysProof.LandauerErasure.fair_bit_attainable_errors",
+  "PhysProof.LandauerErasure.naive_landauer_fails_imperfect_erasure",
+  "PhysProof.LandauerErasure.binary_gibbs_prob_neg_one",
+  "PhysProof.LandauerErasure.heat_form_needs_positive_beta",
+  "PhysProof.LandauerErasure.resetMap",
+  "PhysProof.LandauerErasure.resetMap_not_injective",
+  "PhysProof.LandauerErasure.resetLaw",
+  "PhysProof.LandauerErasure.resetLaw_fst",
+  "PhysProof.LandauerErasure.resetLaw_snd",
+  "PhysProof.LandauerErasure.irreversible_reset_violates_bound",
+  "PhysProof.LandauerErasure.dirac_not_gibbs",
+  "PhysProof.LandauerErasure.pure_bath_violates_bound",
+  "PhysProof.LandauerErasure.identity_finalJoint",
+  "PhysProof.LandauerErasure.error_cap_hypothesis_needed",
+  "PhysProof.LandauerErasure.already_erased_control",
+  "PhysProof.LandauerErasure.not_every_positive_error_reachable",
+  "PhysProof.LandauerErasure.infinite_temperature_only_half",
+  "PhysProof.LandauerErasure.attainable_errors_not_per_beta"
+ ],
+ "root_import": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure",
+ "imports": [
+  "PhysProof.Foundations.InformationThermodynamics.CanonicalFeedback",
+  "PhysProof.Util.AssertPureKernel",
+  "Mathlib.Analysis.SpecialFunctions.BinaryEntropy"
+ ],
+ "premise_verification": [
+  "grep PhysProof/ for erasure-heat theorems: none; LandauerTest.lean only compares measured values with the asserted line 1 (kT ln 2 units); ThermoTriangle/Awareness use kT ln 2 as a constant",
+  "Mathlib has binEntropy and its monotonicity but no Landauer/erasure theorem (BinaryEntropy.lean read)",
+  "Draft target carried 0 < beta on the beta*Q form; the identity holds for every real beta, so the hypothesis was dropped (a hypothesis that does no work)",
+  "Draft bit target's 'error eps <= 1/2' was made load-bearing: exact-error form needs no cap; the cap form uses binEntropy monotone on [0,1/2] and the eps = 1 control shows the cap is needed",
+  "Vacuity trap honoured: no theorem assumes final bit = dirac false; that hypothesis is proved unreachable",
+  "Citations verified by web search: Reeb & Wolf NJP 16 103011 (2014) doi 10.1088/1367-2630/16/10/103011 arXiv:1306.4352; Esposito, Lindenberg & Van den Broeck NJP 12 013013 (2010) doi 10.1088/1367-2630/12/1/013013 arXiv:0908.1125; Landauer 1961 doi as already used in LandauerTest.lean"
+ ],
+ "limitations": [
+  "Classical, finite system and finite bath; bijective dynamics on the product state space stands in for unitary/Liouville dynamics. Quantum (density matrices, von Neumann entropy) and continuous phase spaces are not formalized.",
+  "Initial state is the product p (x) gamma_beta; bath energy function is fixed (undriven). Heat = bath mean-energy increase; no energy conservation assumed for U and nothing claimed about work by the drive.",
+  "Reeb-Wolf finite-size corrections (bath-dimension-dependent bounds) are not formalized; no optimality or saturation result; the swap witness is far from optimal.",
+  "Units: k_B = 1, beta = 1/(k_B T); the beta*Q form holds for all real beta, the Q >= (.)/beta forms need 0 < beta.",
+  "Experimental literals in Validation/LandauerTest.lean (Berut/Jun, s921 owner decision pending) untouched; no lab identification claimed.",
+  "Not added to PhysProof.lean: root import is the integrator's job. No dashboard data, docs or .sorry-db touched."
+ ],
+ "uncertainty": "Low for the mathematics (kernel-checked, standard axioms only, all 9 mutants fail for the intended reasons, witness terms cross-checked independently). The module header passes the LEI header linter (CONFORMING); one recommended-field WARN (no blocks), deliberate. Repair round: the sharpness and sign-of-beta wording now matches the theorems; the old wording survives only in the round-1 commit message 4aaa74507 and in round-1 feed events, both corrected by later events. The celebration caption in shared tooling still states the uncorrected slogan; fixing it is outside this worker's paths. Review round 2: the sharpness sentence now states the existential beta the theorem has, and two kernel facts (infinite_temperature_only_half, attainable_errors_not_per_beta) pin the per-beta reading as false; the 016dac54c commit body keeps the per-beta-readable phrase and is corrected by this receipt.",
+ "sorry_delta": 0,
+ "new_axioms": 0,
+ "events_emitted": 13,
+ "commits": [
+  "4aaa74507 (module, round 1)",
+  "8e25f1555 (receipt, round 1)",
+  "016dac54c (repair round: module fixes, 7 new declarations, evidence)",
+  "c4a42e05b (repair-round receipt)",
+  "HEAD (review round 2: module wording, two controls, evidence and this receipt in one commit)"
+ ],
+ "repair_round": {
+  "base_commit": "8e25f1555b2cef65099765242b5bd1304b369e74",
+  "findings": [
+   {
+    "finding": "claims/minor: 'every positive error is reachable' (header :98, @dashboard desc, approximate_erasure_reachable docstring) overstated the sharpness theorem; error 1 is excluded",
+    "resolution": "fix (b) taken: added erasureError_lt_one, swap_error_attained (exact attainment, gap log((1-e)/e)), fair_bit_attainable_errors (attainable errors = (0,1) exactly) and the control not_every_positive_error_reachable; reworded header, desc and the approximate_erasure_reachable docstring. The round-1 commit message 4aaa74507 still carries the old wording; it is not rewritten (no force-push), so the integrator should record this correction."
+   },
+   {
+    "finding": "claims/minor: auto celebration caption 'erasing one bit costs at least kT ln 2' (scripts/svg_physics_common.py principle_for/PRINCIPLE['info'])",
+    "resolution": "worker part done: correction event emitted (explain, depth 1) stating the proved form and its premises. The caption itself is outside this worker's owned paths: integrator action needed in scripts/svg_physics_common.py (both the landauer branch at :499 and PRINCIPLE[\"info\"] at :467 carry the slogan). No proved event was emitted this round, so the caption was not regenerated."
+   },
+   {
+    "finding": "claims/minor: 17:25:28 explain event left out the Gibbs, product-state and fair-bit premises",
+    "resolution": "correction event emitted naming all premises (fair bit, finite bath in its Gibbs law and uncorrelated with the bit, bijective dynamics, beta > 0 for the kT form) and the load-bearing controls"
+   },
+   {
+    "finding": "claims/minor: heat-language sentences (:71-73 one-line answer, :269-273 docstring) are correct only for beta > 0; docstring mentioned the item's draft",
+    "resolution": "reworded both to state beta*Q for every real beta and the heat reading only at beta > 0 (reversing for beta < 0); removed the draft reference from the docstring; added the kernel control heat_form_needs_positive_beta and mutant M8 showing the 0 < beta hypothesis of landauer_heat_bound is load-bearing"
+   }
+  ],
+  "statements_weakened": "none; no existing statement changed. Added 7 declarations."
+ },
+ "review_round_2": {
+  "base_commit": "c4a42e05b6adf92f57614d5ee5cf705b1cc196a9",
+  "findings": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "finding": "sharpness sentence 'for a fair bit with a two-level bath the errors attained by bijective dynamics at any beta are exactly (0, 1)' (header :103-104; same phrase in the fair_bit_attainable_errors docstring '(any real beta, any energies)', in this receipt's targets.exact_erasure_impossible_finite_bath 'any bijection, any beta', and in the 016dac54c commit body) can be read per-beta, which is false at beta = 0: the Gibbs bath is uniform there and only e = 1/2 occurs",
+    "resolution": "reworded to the existential form the theorem states. Header Main results: 'attained by some bijection at some real beta (bath energies free) are exactly (0, 1)', plus 'The beta is chosen with the error: at a fixed beta = 0 the bath is uniform and only e = 1/2 occurs'. Docstring: 'some Gibbs bath (with beta and the energies chosen freely)' and a sentence that the beta is existential. Receipt targets entry rewritten the same way. Added the optional kernel control infinite_temperature_only_half, generalized from the reviewer's Bool x Bool probe to any finite nonempty bath (erasureError U fairCoin (gibbs 0 E) = 1/2), and attainable_errors_not_per_beta (the per-beta reading refuted), both with assert_pure_kernel guards and listed under Controls in the header; mutant M9 (the same proof at beta = 1) fails at the uniform-bath step. The 016dac54c commit body is not rewritten (no force-push); this entry records its correction: the errors attained by some bijection at some real beta are exactly (0, 1), and at beta = 0 only 1/2 is attained. The @dashboard desc did not carry the per-beta phrase and is unchanged. No feed event carried the per-beta phrase (activity.log checked: the 18:26:46 pivot event says 'under bijective dynamics with a two-level Gibbs bath', no beta quantifier), so no correction event was emitted."
+   },
+   {
+    "lens": "claims",
+    "severity": "nit (optional, same pass)",
+    "finding": "PLAIN 'A coin left showing tails one time in four pays less than a perfectly reset coin' compares against an object the module proves impossible (and the irreversible-reset control costs 0)",
+    "resolution": "now 'A coin left showing tails one time in four can pay less than the kT ln 2 the slogan quotes for a perfect reset.' 'can' rather than 'pays': the swap witness pays (log 3)/4 < log 2 nats at error 1/4 (naive_landauer_fails_imperfect_erasure), but nothing caps what other dynamics reaching error 1/4 may pay. PLAIN block still validates (plg_lib.validate_plg -> (True, []))."
+   }
+  ],
+  "statements_weakened": "none; no existing statement or proof changed. Added 2 declarations (infinite_temperature_only_half, attainable_errors_not_per_beta) and 2 guards; 60 declarations, 50 assert_pure_kernel guards."
+ }
+}
