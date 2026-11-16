@@ -44,8 +44,8 @@ application `x 0` on `EuclideanSpace4` elaborates to `WithLp.ofLp x 0`; `a > b` 
 for `b < a`. Both membership predicates therefore reduce to the same proposition
 `0 < WithLp.ofLp x 0`, and `Iff.rfl` closes each coordinate form. That is also why
 `Reconstruction.lean` could already hand a proof of `x ∈ positiveTimeHalfSpace` to a goal
-`x ∈ positiveHalfSpace` (`exact f.prop x hx`, in the OS contraction argument) without any
-lemma: the identification was being used, but never stated. The value of this file is the
+`x ∈ positiveHalfSpace` (`exact f.prop x hx`, inside `OS_contraction_property`) without
+any lemma: the identification was being used, but never stated. The value of this file is the
 statement, and the controls that make it checkable: if either definition is edited (another
 index, `≤` for `<`, a different coordinate map), the bridge or a control here stops
 compiling.

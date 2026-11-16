@@ -1,0 +1,290 @@
+{
+ "task": "claude-os-halfspace-bridge-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/os-halfspace-bridge-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "work_item": "os-halfspace-bridge: item 1 of prop-2026-07-29-004 (approved 2026-08-06)",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/Axioms/OSHalfSpaceBridge.lean",
+   "sha256": "a381236641c5ffca0585b7d0c886923c4cb5325c089b62ee26423e5da3dad10a",
+   "lines": 370
+  },
+  {
+   "path": "META/claude-os-halfspace-bridge-2026-11-15/mutant_controls.lean",
+   "sha256": "b148ba8f70727c40482d0f145b8bec8f6dbca321f6b9af54c44b6483a395dbd9",
+   "lines": 51
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-halfspace-bridge-2026-11-15 PhysProof/Physics/QFT/Axioms/OSHalfSpaceBridge.lean",
+   "exit_code": 0,
+   "output_tail": [
+    "positiveTimeHalfSpace_eq_positiveHalfSpace : ReflPos.positiveTimeHalfSpace = positiveHalfSpace",
+    "mem_positiveTimeHalfSpace_iff_mem_positiveHalfSpace : ∀ (x : EuclideanSpace4),",
+    "  x ∈ ReflPos.positiveTimeHalfSpace ↔ x ∈ positiveHalfSpace",
+    "supportedInPositiveTime_iff_forall_mem_positiveHalfSpace : ∀ (f : EuclideanSpace4 → ℝ),",
+    "  ReflPos.supportedInPositiveTime f ↔ ∀ (x : EuclideanSpace4), f x ≠ 0 → x ∈ positiveHalfSpace",
+    "euclideanTimeReflection_mem_positiveHalfSpace_iff : ∀ (x : EuclideanSpace4),",
+    "  ReflPos.euclideanTimeReflection x ∈ positiveHalfSpace ↔ x.ofLp 0 < 0",
+    "EXIT=0"
+   ],
+   "note": "no warnings, no errors; output is the four inline #check lines. Checked against main's build at base b5e30e24c."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-halfspace-bridge-2026-11-15 PhysProof/Physics/QFT/Axioms/OSHalfSpaceBridge.lean --olean  (then)  /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-halfspace-bridge-2026-11-15 .scratch-work/AxiomsReport.lean",
+   "exit_code": 0,
+   "output_tail": [
+    "'PhysProof.positiveHalfSpace_ne_closedHalfSpace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.positiveHalfSpace_ne_negativeTimeHalfSpace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.positiveHalfSpace_ne_spatialHalfSpace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'PhysProof.originIndicator_closed_not_supportedInPositiveTime' depends on axioms: [propext,",
+    " Classical.choice,",
+    " Quot.sound]"
+   ],
+   "note": "AxiomsReport.lean (untracked scratch) imports the module and runs #print axioms on all 16 declarations; parsed into `axioms` below."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-halfspace-bridge-2026-11-15 META/claude-os-halfspace-bridge-2026-11-15/mutant_controls.lean",
+   "exit_code": 1,
+   "output_tail": [
+    "META/claude-os-halfspace-bridge-2026-11-15/mutant_controls.lean:22:19: error: Type mismatch",
+    "  Iff.rfl",
+    "has type",
+    "  ?m.6 ↔ ?m.6",
+    "but is expected to have type",
+    "  x✝ ∈ ReflPos.positiveTimeHalfSpace ↔ x✝ ∈ closedHalfSpace",
+    "META/claude-os-halfspace-bridge-2026-11-15/mutant_controls.lean:23:69: error: unsolved goals",
+    "x : EuclideanSpace ℝ (Fin 4)",
+    "⊢ 0 < x.ofLp 0 ↔ 0 ≤ x.ofLp 0",
+    "META/claude-os-halfspace-bridge-2026-11-15/mutant_controls.lean:27:19: error: Type mismatch",
+    "  Iff.rfl",
+    "has type",
+    "  ?m.6 ↔ ?m.6",
+    "but is expected to have type",
+    "  x✝ ∈ ReflPos.positiveTimeHalfSpace ↔ x✝ ∈ spatialHalfSpace",
+    "META/claude-os-halfspace-bridge-2026-11-15/mutant_controls.lean:28:70: error: unsolved goals",
+    "x : EuclideanSpace ℝ (Fin 4)",
+    "⊢ 0 < x.ofLp 0 ↔ 0 < x.ofLp 1",
+    "META/claude-os-halfspace-bridge-2026-11-15/mutant_controls.lean:32:19: error: Type mismatch",
+    "  Iff.rfl",
+    "has type",
+    "  ?m.6 ↔ ?m.6",
+    "but is expected to have type",
+    "  x✝ ∈ ReflPos.positiveTimeHalfSpace ↔ x✝ ∈ negativeTimeHalfSpace",
+    "META/claude-os-halfspace-bridge-2026-11-15/mutant_controls.lean:33:75: error: unsolved goals",
+    "x : EuclideanSpace ℝ (Fin 4)",
+    "⊢ 0 < x.ofLp 0 ↔ x.ofLp 0 < 0",
+    "META/claude-os-halfspace-bridge-2026-11-15/mutant_controls.lean:39:2: error: Type mismatch",
+    "  Iff.rfl",
+    "has type",
+    "  ?m.12 ↔ ?m.12",
+    "but is expected to have type",
+    "  ReflPos.supportedInPositiveTime f ↔ ∀ (x : EuclideanSpace4), f x ≠ 0 → 0 ≤ x.ofLp 0",
+    "META/claude-os-halfspace-bridge-2026-11-15/mutant_controls.lean:41:66: error: unsolved goals",
+    "f : EuclideanSpace4 → ℝ",
+    "⊢ (∀ (x : EuclideanSpace ℝ (Fin 4)), ¬f x = 0 → 0 < x.ofLp 0) ↔ ∀ (x : EuclideanSpace4), ¬f x = 0 → 0 ≤ x.ofLp 0"
+   ],
+   "note": "EXPECTED failure: 8 errors, one per mutant attempt (lines 22,23,27,28,32,33,39,41); the unmutated positive controls ok_rfl/ok_simp at lines 46-49 elaborate with no error."
+  },
+  {
+   "command": "python3 scripts/check-module-header.py --dir PhysProof/Physics/QFT/Axioms --json <scratch>",
+   "exit_code": 0,
+   "output_tail": [
+    "OSHalfSpaceBridge.lean: classification CONFORMING, position header"
+   ]
+  },
+  {
+   "command": "bash scripts/dashboard-yaml-lint.sh --summary",
+   "exit_code": 0,
+   "output_tail": [
+    "dashboard-yaml-lint: 634/634 valid, 0 errors, 49 warnings (none for OSHalfSpaceBridge.lean)"
+   ]
+  }
+ ],
+ "axioms": {
+  "PhysProof.mem_positiveTimeHalfSpace_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mem_positiveHalfSpace_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mem_positiveTimeHalfSpace_iff_mem_positiveHalfSpace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.positiveTimeHalfSpace_eq_positiveHalfSpace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.supportedInPositiveTime_iff_forall_mem_positiveHalfSpace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.euclideanTimeReflection_apply_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.euclideanTimeReflection_mem_positiveHalfSpace_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.unitTimePoint_apply_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.unitTimePoint_apply_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.unitTimePoint_mem_positiveHalfSpace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.zero_notMem_positiveHalfSpace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.positiveHalfSpace_nonempty_ne_univ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.positiveHalfSpace_ne_closedHalfSpace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.positiveHalfSpace_ne_negativeTimeHalfSpace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.positiveHalfSpace_ne_spatialHalfSpace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.originIndicator_closed_not_supportedInPositiveTime": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "positiveHalfSpace_nonempty_ne_univ",
+   "kind": "degenerate-model (in library)",
+   "expected": "set is nonempty and not univ, so the equality is not two empty or two full sets agreeing",
+   "observed": "proved; witnesses unitTimePoint (in) and 0 (out); pure kernel"
+  },
+  {
+   "name": "positiveHalfSpace_ne_closedHalfSpace",
+   "kind": "mutant refutation (in library)",
+   "expected": "positiveHalfSpace ≠ {x | 0 ≤ x 0}",
+   "observed": "proved; witness origin; pure kernel"
+  },
+  {
+   "name": "positiveHalfSpace_ne_negativeTimeHalfSpace",
+   "kind": "mutant refutation (in library)",
+   "expected": "positiveHalfSpace ≠ {x | x 0 < 0}",
+   "observed": "proved; witness unitTimePoint; pure kernel"
+  },
+  {
+   "name": "positiveHalfSpace_ne_spatialHalfSpace",
+   "kind": "mutant refutation (in library)",
+   "expected": "positiveHalfSpace ≠ {x | 0 < x 1}",
+   "observed": "proved; witness unitTimePoint (x 1 = 0); pure kernel"
+  },
+  {
+   "name": "originIndicator_closed_not_supportedInPositiveTime",
+   "kind": "boundary control on the support predicate (in library)",
+   "expected": "indicator of {0} is supported in {0 ≤ x 0} but not ReflPos.supportedInPositiveTime",
+   "observed": "proved; pure kernel"
+  },
+  {
+   "name": "m1_rfl / m1_simp (closed-boundary mutant)",
+   "kind": "mutant must fail (META/mutant_controls.lean)",
+   "expected": "bridge proof rejected",
+   "observed": "line 22 Type mismatch (Iff.rfl); line 23 unsolved goals ⊢ 0 < x.ofLp 0 ↔ 0 ≤ x.ofLp 0"
+  },
+  {
+   "name": "m2_rfl / m2_simp (wrong-coordinate mutant)",
+   "kind": "mutant must fail (META/mutant_controls.lean)",
+   "expected": "bridge proof rejected",
+   "observed": "line 27 Type mismatch; line 28 unsolved goals ⊢ 0 < x.ofLp 0 ↔ 0 < x.ofLp 1"
+  },
+  {
+   "name": "m3_rfl / m3_simp (sign mutant)",
+   "kind": "mutant must fail (META/mutant_controls.lean)",
+   "expected": "bridge proof rejected",
+   "observed": "line 32 Type mismatch; line 33 unsolved goals ⊢ 0 < x.ofLp 0 ↔ x.ofLp 0 < 0"
+  },
+  {
+   "name": "m4_rfl / m4_simp (support predicate with closed boundary)",
+   "kind": "mutant must fail (META/mutant_controls.lean)",
+   "expected": "support bridge rejected",
+   "observed": "line 39 Type mismatch; line 41 unsolved goals (∀ x, ¬f x = 0 → 0 < x.ofLp 0) ↔ ∀ x, ¬f x = 0 → 0 ≤ x.ofLp 0"
+  },
+  {
+   "name": "ok_rfl / ok_simp (unmutated bridge, same harness)",
+   "kind": "positive control",
+   "expected": "elaborates",
+   "observed": "no error reported at lines 46-49"
+  }
+ ],
+ "declarations": [
+  "PhysProof.mem_positiveTimeHalfSpace_iff",
+  "PhysProof.mem_positiveHalfSpace_iff",
+  "PhysProof.mem_positiveTimeHalfSpace_iff_mem_positiveHalfSpace",
+  "PhysProof.positiveTimeHalfSpace_eq_positiveHalfSpace",
+  "PhysProof.supportedInPositiveTime_iff_forall_mem_positiveHalfSpace",
+  "PhysProof.euclideanTimeReflection_apply_zero",
+  "PhysProof.euclideanTimeReflection_mem_positiveHalfSpace_iff",
+  "PhysProof.unitTimePoint_apply_zero",
+  "PhysProof.unitTimePoint_apply_one",
+  "PhysProof.unitTimePoint_mem_positiveHalfSpace",
+  "PhysProof.zero_notMem_positiveHalfSpace",
+  "PhysProof.positiveHalfSpace_nonempty_ne_univ",
+  "PhysProof.positiveHalfSpace_ne_closedHalfSpace",
+  "PhysProof.positiveHalfSpace_ne_negativeTimeHalfSpace",
+  "PhysProof.positiveHalfSpace_ne_spatialHalfSpace",
+  "PhysProof.originIndicator_closed_not_supportedInPositiveTime"
+ ],
+ "root_import": "PhysProof.Physics.QFT.Axioms.OSHalfSpaceBridge",
+ "premise_verification": [
+  "Both definitions read: ReflectionPositivity.lean:209 {x | 0 < EuclideanSpace.equiv (Fin 4) ℝ x 0}; OsterwalderSchrader.lean:206 {x | x 0 > 0}. Same set, as the item claims.",
+  "Neither module imports the other (ReflectionPositivity imports GaussianMeasure etc.; OsterwalderSchrader imports Mathlib and WightmanAxioms); Reconstruction.lean imports both.",
+  "No in-tree bridge theorem existed: grep for positiveTimeHalfSpace/positiveHalfSpace equalities and mem_ lemmas found none; Reconstruction.lean OS_contraction_property uses the identification silently (exact f.prop x hx).",
+  "Not vacuous: set is nonempty and not univ (control).",
+  "No conditional form: the bridge theorems carry no hypotheses beyond the point/function quantified."
+ ],
+ "limitations": [
+  "The identification is definitional (Iff.rfl on the coordinate forms); the module adds a name, a support-form corollary, a reflection corollary and controls, not new mathematics.",
+  "The two definitions are not unified or re-homed; both remain in use.",
+  "The two time reflections (timeReflection, ReflPos.euclideanTimeReflection) are not bridged here; Reconstruction.lean keeps that identification private.",
+  "euclideanTimeReflection_mem_positiveHalfSpace_iff is the pointwise/preimage form of 'theta swaps the half-spaces'; no image equality is stated.",
+  "Nothing about reflection positivity, OS reconstruction or Schwinger functions is proved; no open sorry is closed and no count changes.",
+  "The module imports OsterwalderSchrader.lean, which itself imports all of Mathlib; this file has no bare `import Mathlib` of its own.",
+  "Root import not added (integrator's job)."
+ ],
+ "uncertainty": "Low. All checks ran against main's prebuilt oleans at base b5e30e24c via lean-check.sh, which is sound only while main's build matches origin/main. Iff.rfl relies on EuclideanSpace.equiv unfolding to WithLp.ofLp in the pinned Mathlib; a Mathlib bump that changes that would break the coordinate lemma and be caught at build time, not silently.",
+ "events_emitted": 9,
+ "events_note": "strategy, insight, code, discovery, explain(depth 1), connection(depth 1), struggle(depth 1; emit.sh printed SCHEMA_WARN: type 'struggle' deprecated since s310), proved, pattern."
+}
