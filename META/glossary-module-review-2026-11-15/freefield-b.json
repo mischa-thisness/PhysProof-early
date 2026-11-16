@@ -1,0 +1,1532 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-16T00:56:19.265980+00:00",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-review-freefield-b-2026-11-15",
+  "work_item": "glossary-review-freefield-b",
+  "author": "Claude Code worker (Opus 5.5)",
+  "base_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "scope": "Coverage review of the 55 new FreeField modules named Poisson*, Fock*, Pauli*, Segal* and TubeDensity/*, plus a source_domains record for PhysProof/Physics/QFT/FreeField/TubeDensity. Each record was written from the module's header, @dashboard and PLAIN blocks, and its headline statements read at the base revision. It records the minimum glossary vocabulary a reader needs, using only entry ids that exist at the base revision; concepts with no entry are listed under missing_concepts instead of being mapped to a near miss. This is not independent scientific verification, kernel replay or a fresh build: no Lean was elaborated, and kernel-purity statements cite the in-file assert_pure_kernel guards.",
+  "method": "python3 scripts/check-glossary-coverage.py --json, run read-only in the main checkout at the base revision, gave the authoritative 400 new-module findings and the unmapped TubeDensity domain; the shard is the 55 of those under QFT/FreeField matching Poisson*, Fock*, Pauli*, Segal* and TubeDensity/. The sha256 of each file is that of git show <base>:<path>, and equals the worktree copy. Concept ids were checked against glossary-entries.json at the base revision. A local simulation of audit_mapping on a scratch copy of the coverage map, with these 55 paths added to module_inventory and the domain record added, showed the 56 findings cleared and no new error; the dashboard data was not edited.",
+  "baseline": {
+    "entries": 631,
+    "paper_sources": 58,
+    "source_domains_actual": 82,
+    "actual_modules": 1272,
+    "known_modules": 872,
+    "manuals": 57,
+    "hard_findings": 408,
+    "advisory_findings": 354,
+    "new_module_findings": 400,
+    "shard_new_modules": 55,
+    "input_sha256": {
+      "dashboard/src/data/glossary-entries.json": "b96fbef53ca5fca4b45795692eeaed39dbf60058cbc8f443216afb37143ec253",
+      "dashboard/src/data/glossary-coverage.json": "a18cca479c69b84fef9caa337ea5577b34fa3bf93b7bcdd759ec3d83bdddcc5a",
+      "dashboard/src/html/glossary.js": "4a8443fbd3dd00f73f5be1dc838c43207496b38f54d5c1e726edb04cdce836f4"
+    }
+  },
+  "concept_map_sha256": "a18cca479c69b84fef9caa337ea5577b34fa3bf93b7bcdd759ec3d83bdddcc5a",
+  "entries_sha256": "b96fbef53ca5fca4b45795692eeaed39dbf60058cbc8f443216afb37143ec253",
+  "new_modules": [
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockAntiunitary.lean",
+      "sha256": "d400c4fb112fda465c38f5735eb06a05be018aae04ad85aaf88e57729e1eeb82",
+      "lines": 268,
+      "required_concepts": [
+        "fock-space",
+        "hilbert-space",
+        "symmetric-exterior-power",
+        "vacuum-state",
+        "dense-domain-set"
+      ],
+      "missing_concepts": [
+        "antiunitary-operator",
+        "pct-symmetry"
+      ],
+      "coverage_rationale": "Conjugating coefficients and applying a one-particle antiunitary involution to every pure-tensor factor gives a norm-preserving map on the dense span of pure tensors; its conjugate-linear continuous extension is an antiunitary involution of the completed bosonic Fock space that fixes the vacuum, with a mass-shell specialization. Scope: the header excludes preservation of particle sectors (proved in FockAntiunitaryCovariance), the domain of an unbounded field, and any generic Wightman or CPT reconstruction."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockAntiunitaryCovariance.lean",
+      "sha256": "80adfda9bcd8424a5de21db03d458d3c4c7920bfebb8a7db53787accb9f3527c",
+      "lines": 268,
+      "required_concepts": [
+        "fock-space",
+        "creation-annihilation-operators",
+        "operator-domain",
+        "free-field",
+        "bounded-unbounded-operator"
+      ],
+      "missing_concepts": [
+        "antiunitary-operator",
+        "pct-symmetry",
+        "segal-field-operator",
+        "mass-shell"
+      ],
+      "coverage_rationale": "The antiunitary preserves each completed particle sector; bounded sector creation and annihilation operators then give intertwining on the finite-particle domain, and in the mass-shell case the real-test Segal field is sent to the field of the spacetime-reflected test. Scope: no continuity of the full unbounded field is assumed; no generic Wightman CPT reconstruction is asserted."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean",
+      "sha256": "d0c329f0a19367b49270fd15f83b94bbb90940d488054207e09fd7624f88b5ad",
+      "lines": 319,
+      "required_concepts": [
+        "special-relativity",
+        "fock-space",
+        "second-quantization",
+        "group-representation",
+        "measure-theory",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "antiunitary-operator",
+        "pct-symmetry",
+        "sl2c-double-cover",
+        "mass-shell"
+      ],
+      "coverage_rationale": "Builds the mass-shell Lorentz pullback on L2 from the invariant shell measure, shows complex conjugation commutes with it, composes it with the positive translation phase into the real-test Poincare action over the cover, and proves for the second-quantized lift Theta U(a,A) = U(-a,A) Theta; a compact bump moved by a numerical boost rules out an identity Lorentz family. Scope: explicit public operators; agreement with the private historical ScalarField representation is only source-inspected (no theorem); no generic CPT reconstruction."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockAntiunitaryTranslations.lean",
+      "sha256": "2804cb66ba5a199f942906d54a0ce2417e4243ef09edff1f474cf1640c448844",
+      "lines": 224,
+      "required_concepts": [
+        "special-relativity",
+        "fock-space",
+        "second-quantization",
+        "free-field",
+        "dense-domain-set"
+      ],
+      "missing_concepts": [
+        "antiunitary-operator",
+        "mass-shell"
+      ],
+      "coverage_rationale": "The mass-shell antiunitary reverses every real spacetime translation: first on one-particle vectors through real-test reflection and the dense restriction span, then on the second-quantized Fock representation through pure tensors; a spatial translation moves a nonzero one-particle vector, excluding an identity representation. Scope: agreement with the private historical ScalarField representation is only source-inspected; no CPT reconstruction; the Fourier convention is unchanged."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockCyclicity.lean",
+      "sha256": "042a29ed59527df6ddde209f7efef963b9491a8950b1040ba0c190955e54c090",
+      "lines": 528,
+      "required_concepts": [
+        "fock-space",
+        "creation-annihilation-operators",
+        "operator-domain",
+        "dense-domain-set",
+        "vacuum-state",
+        "symmetric-exterior-power"
+      ],
+      "missing_concepts": [
+        "cyclic-vector",
+        "segal-field-operator"
+      ],
+      "coverage_rationale": "For a one-particle space h and a label set S with dense complex span, the span of Segal-field words applied to the vacuum is dense in the completed Bose Fock space (vacuum cyclicity), with every word in the finite-particle domain; the word-length filtration closes to the particle cutoff, so a bounded map preserving word lengths preserves the finite-particle domain. Scope: an abstract Fock statement under the dense-span hypothesis; it assumes no free-field representation, covariance, domain-invariance or cyclicity axiom and never applies an unbounded operator to a Fock-norm limit."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockImplementerRigidity.lean",
+      "sha256": "5b763781fc8e2cab43eb1780aa128ebb3736db822fea3733d4a9cb9d154bce8a",
+      "lines": 533,
+      "required_concepts": [
+        "fock-space",
+        "creation-annihilation-operators",
+        "second-quantization",
+        "bounded-unbounded-operator",
+        "symmetric-exterior-power"
+      ],
+      "missing_concepts": [
+        "fock-implementability",
+        "segal-field-operator"
+      ],
+      "coverage_rationale": "A bounded Fock operator that transports Segal field words label by label, for labels with dense complex span, preserves the closed word-length filtration; factorial tensor norms in all degrees then force the one-particle label map to be a contraction, independently of the operator's norm, and reversible label actions to be one-particle isometries. Concrete control: no bounded operator on Fock space over C doubles every label. Scope: hypotheses are word transport and dense span; no representation, unitarity or domain-invariance axiom is assumed."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockIsometricIntertwiner.lean",
+      "sha256": "98c78da84a1f696ce6cf3991837d04cd8149b7b2b5ae22b80e42e6f8e387ed08",
+      "lines": 303,
+      "required_concepts": [
+        "fock-space",
+        "creation-annihilation-operators",
+        "inner-product",
+        "operator-domain",
+        "dense-domain-set",
+        "vacuum-state"
+      ],
+      "missing_concepts": [
+        "segal-field-operator"
+      ],
+      "coverage_rationale": "A bounded complex-linear Fock map that fixes the vacuum and intertwines the Segal fields of a dense-span label set with a one-particle linear isometry, on finite-particle vectors only, preserves the Fock inner product and so is an isometry: annihilation terms are removed from field words, formal adjointness compares pure tensors, continuity passes to their dense span. Controls (vacuum projection, doubling, negation on two particles) test the hypotheses. Scope: no full-Fock continuity of the Segal field is assumed."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
+      "sha256": "e90a98e06912e38ff2c03203aa038f571d240e8e57d51e3e1a36834bb88b913b",
+      "lines": 236,
+      "required_concepts": [
+        "special-relativity",
+        "fock-space",
+        "group-representation",
+        "measure-theory",
+        "dense-domain-set",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "strong-continuity",
+        "sl2c-double-cover",
+        "schwartz-space",
+        "fourier-transform",
+        "mass-shell"
+      ],
+      "coverage_rationale": "With the usual Euclidean, matrix-subtype and product topologies, the mass-shell Lorentz pullback is continuous on L2 (measure-preserving composition), the positive Fourier phase is continuous by dominated convergence, the map from the SL(2,C) cover to Lorentz matrices is continuous, and density of restrictions of real Schwartz tests gives strong continuity of the explicit mass-shell Poincare representation on completed Fock space. Scope: the public explicit operators; no equality with the private historical ScalarField representation; no generic CPT reconstruction."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockSecondQuantization.lean",
+      "sha256": "f57d5013d86cfe3027f059912324090d411da03c8efeabe9248b714351ccd609",
+      "lines": 399,
+      "required_concepts": [
+        "second-quantization",
+        "fock-space",
+        "creation-annihilation-operators",
+        "symmetric-exterior-power",
+        "hilbert-direct-sum",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "segal-field-operator"
+      ],
+      "coverage_rationale": "A one-particle complex linear isometry induces a bounded isometry of the completed bosonic Fock space: defined on formal combinations of pure tensors, well defined because inner products agree, extended continuously, and acting sector by sector; it intertwines creation, annihilation and Segal fields on the finite-particle domain, checked by quarter-turn phase controls. Scope: isometries, not general contractions; covariance is proved with bounded sector operators and never assumes the full creation or annihilation operator is continuous."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockStrongContinuity.lean",
+      "sha256": "d7354fd84323317ac00c2f0f7e25aef05ed82dfc41f2523eb73edd506a38fe78",
+      "lines": 187,
+      "required_concepts": [
+        "fock-space",
+        "vacuum-state",
+        "dense-domain-set"
+      ],
+      "missing_concepts": [
+        "strong-continuity",
+        "segal-field-operator"
+      ],
+      "coverage_rationale": "If one-particle label orbits are continuous on a label set with dense complex span, and bounded Fock maps fix the vacuum and implement the corresponding Segal covariance on finite-particle vectors, then every Fock orbit is continuous (exact pure-tensor action, dense span, uniform isometry estimate). Controls show density is needed and exhibit a sign-jump isometry. Scope: any topological parameter space; no translation generator or Stone-theorem tie is assumed."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FockWeakMixing.lean",
+      "sha256": "bf022464e6e0bce41f4443314e672e007b0395ae4c5a36cc2dfd135367198206",
+      "lines": 276,
+      "required_concepts": [
+        "fock-space",
+        "vacuum-state",
+        "creation-annihilation-operators",
+        "dense-domain-set"
+      ],
+      "missing_concepts": [
+        "weak-mixing",
+        "vacuum-uniqueness"
+      ],
+      "coverage_rationale": "If one-particle matrix coefficients <f, T_a g> tend to zero along a nontrivial filter on a dense-span label set, any Fock vector invariant under vacuum-fixing bounded maps U_a that implement that Segal covariance is a multiple of the vacuum: creation-annihilation contractions give weak decay of positive-degree pure tensors, density and a uniform bound pass it to the completed space. Scope: no spectral condition, translation generator or vacuum-uniqueness premise; controls show the mixing hypothesis is needed (the identity is not mixing)."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordan.lean",
+      "sha256": "680eef7ab21a22f13745280ea5431646bc9a6d0df44c0e0037cca6427451fdfb",
+      "lines": 422,
+      "required_concepts": [
+        "distribution",
+        "free-field",
+        "special-relativity",
+        "causal-structure",
+        "inner-product"
+      ],
+      "missing_concepts": [
+        "pauli-jordan-function",
+        "schwartz-space",
+        "fourier-transform",
+        "mass-shell"
+      ],
+      "coverage_rationale": "Constructs the positive-frequency mass-shell functional and its imaginary part, the Pauli-Jordan distribution, as continuous real-linear functionals on real Schwartz tests on R^4, Lorentz invariant and odd under total reflection; builds a real Schwartz correlation of two tests whose pairing is twice the imaginary one-particle inner product and whose nonzero points inherit spacelike separation. Scope: analytic ingredients only; the header says the spacelike-support assertion is not proved here (PauliJordanCausalSupport proves it); Mathlib's positive-exponent 2*pi inverse-Fourier convention."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanCausalSupport.lean",
+      "sha256": "5fe52e16c3de317fcd5e8e8502c9ce05bd3020160dcecfd7e2f7f441ff2f1e47",
+      "lines": 172,
+      "required_concepts": [
+        "distribution",
+        "causal-structure",
+        "free-field",
+        "wightman"
+      ],
+      "missing_concepts": [
+        "pauli-jordan-function",
+        "schwartz-space"
+      ],
+      "coverage_rationale": "The spatial time kernel annihilates every real Schwartz test vanishing on its closed causal ball; time slicing then proves the four-dimensional Pauli-Jordan distribution annihilates every real Schwartz test whose nonzero points are spacelike, so the imaginary mass-shell inner product of spacelike-separated real tests vanishes. ScalarField imports this theorem and proves spacelike locality of the free field in the pure kernel, retiring freeScalarField_locality_axiom. Scope: real tests; no compact-support or density/tail premise is added."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean",
+      "sha256": "9427ef17396891440ff2b1b23c86cbde571a85300c5f8d4ea8578d0bb085ef27",
+      "lines": 368,
+      "required_concepts": [
+        "distribution",
+        "measure-theory",
+        "deriv-fderiv"
+      ],
+      "missing_concepts": [
+        "pauli-jordan-function",
+        "klein-gordon-equation",
+        "continuum-laplacian",
+        "fourier-transform"
+      ],
+      "coverage_rationale": "Reflected translation turns the spatial Pauli-Jordan kernel into a classical field of (t, x); joint smoothness follows from the pushforward mass-shell measure and integrable polynomial moments of a Schwartz amplitude, and the field solves u_tt - Laplacian u + (2 pi m)^2 u = 0 with initial velocity 2 pi h(x). Scope: no finite propagation or causal support is assumed or asserted; positive 2*pi Fourier phase."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanConeWeight.lean",
+      "sha256": "f2312b444e9525a10a7212920bf786426352b12c908b0be5ff9e35ff839fd31a",
+      "lines": 318,
+      "required_concepts": [
+        "causal-structure",
+        "deriv-fderiv"
+      ],
+      "missing_concepts": [
+        "pauli-jordan-function",
+        "energy-method",
+        "finite-propagation-speed"
+      ],
+      "coverage_rationale": "Constructs an explicit smooth, compactly supported spacetime weight from smooth transitions, built on (T - t + eps)^2 - |x - x0|^2, satisfying a speed-one differential inequality on [0, T] including the cone boundary, so the cone-localized energy is antitone there. Scope: the inequality holds only on [0, T]; no global compact-time monotonicity or finite-propagation conclusion is drawn in this leaf."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanFinitePropagation.lean",
+      "sha256": "ce14b6021ab75ec1fc33a2594ae3cca1259302db3288cf5e68c3310434d0716b",
+      "lines": 226,
+      "required_concepts": [
+        "causal-structure",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "pauli-jordan-function",
+        "finite-propagation-speed",
+        "klein-gordon-equation",
+        "energy-method"
+      ],
+      "coverage_rationale": "For arbitrary real spatial Schwartz data, the classical Pauli-Jordan solution vanishes at (t, x) whenever the data vanish on the closed ball of radius |t| about x: initial jet, the cone-energy identity, continuity to the cone boundary, and momentum reflection with complex conjugation for negative time. Scope: no PDE, support, conservation or propagation hypothesis is supplied; the distributional causal-support step is separate. The header's statement that this leaf does not change the locality axiom is true of the leaf; that axiom was retired later through PauliJordanCausalSupport and ScalarField."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanInitialData.lean",
+      "sha256": "eda6ff2948505dd3a729e8999b999f61bf5ac71a559793efcf0f37c41f421f01",
+      "lines": 273,
+      "required_concepts": [
+        "distribution",
+        "measure-theory",
+        "deriv-fderiv"
+      ],
+      "missing_concepts": [
+        "pauli-jordan-function",
+        "fourier-transform",
+        "schwartz-space",
+        "mass-shell"
+      ],
+      "coverage_rationale": "For real spatial Schwartz data h, the time kernel (twice the imaginary part of the mass-shell integral of exp(2 pi i t omega) times the inverse Fourier transform of h) vanishes at t = 0 and has testwise time derivative 2 pi h(0). Scope: a scalar derivative after pairing with each test, not a strong derivative in a distribution topology; identification with the four-dimensional distribution, finite propagation and causal support are separate, and these identities alone do not retire locality."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanLocalEnergy.lean",
+      "sha256": "ac0fc4da39d3d0e082418cdc9e09a79e42e3563f43528fc2be6551daaf54f0f9",
+      "lines": 333,
+      "required_concepts": [
+        "deriv-fderiv"
+      ],
+      "missing_concepts": [
+        "pauli-jordan-function",
+        "energy-method",
+        "local-conservation-law",
+        "klein-gordon-equation"
+      ],
+      "coverage_rationale": "For the real classical Pauli-Jordan field, defines the energy density (u_t^2 + |grad u|^2 + (2 pi m)^2 u^2)/2 and the flux -u_t grad u, and proves the local conservation law d_t e + div F = 0 together with |F| <= e. Scope: explicitly real-valued spatial Schwartz tests; no finite propagation, causal support or localized integral inequality is assumed or asserted."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanLocalizedEnergy.lean",
+      "sha256": "8fdffd3aeded37e2009194d7c7ef226c3de609cefb4e21ae24471690e0634a23",
+      "lines": 283,
+      "required_concepts": [
+        "deriv-fderiv",
+        "measure-theory"
+      ],
+      "missing_concepts": [
+        "pauli-jordan-function",
+        "energy-method"
+      ],
+      "coverage_rationale": "A smooth compactly supported spacetime weight localizes the energy of the real classical field; compact support supplies integrability and a common compact spatial majorant for differentiation under the integral, and integration by parts gives the localized energy rate. Scope: no finiteness of the total unweighted energy is assumed; shrinking-cone weights and finite propagation are not asserted here."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanTimeEvolution.lean",
+      "sha256": "7964074894c0da3022da9de927ef99264b7aa9a50b621ff2b704db1572f6ffa1",
+      "lines": 279,
+      "required_concepts": [
+        "distribution",
+        "deriv-fderiv",
+        "measure-theory"
+      ],
+      "missing_concepts": [
+        "pauli-jordan-function",
+        "klein-gordon-equation",
+        "continuum-laplacian",
+        "schwartz-space"
+      ],
+      "coverage_rationale": "The energy multiplier preserves spatial Schwartz space; differentiation under the mass-shell integral gives first and second testwise time derivatives at every time as continuous real-linear functionals of the real test, with the second derivative equal to the kernel on the spatial Laplacian minus (2 pi m)^2. Scope: testwise derivatives only; no strong derivative in a distribution topology, joint classical regularity, finite propagation or causal support."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanTimeSlicing.lean",
+      "sha256": "df421fd7e30eb99d715cfdd9cafccab9b90faf81655a59a0f90a5c3668dec373",
+      "lines": 340,
+      "required_concepts": [
+        "distribution",
+        "measure-theory"
+      ],
+      "missing_concepts": [
+        "pauli-jordan-function",
+        "fourier-transform",
+        "schwartz-space"
+      ],
+      "coverage_rationale": "Real spacetime Schwartz tests admit spatial Schwartz slices; weighted seminorm bounds control their spatial inverse Fourier transforms in mass-shell L1, which gives the joint integrability needed to identify the four-dimensional Pauli-Jordan distribution with the time integral of the spatial kernel (positive 2*pi sign throughout). Scope: a time-slicing bridge, not a propagation or locality theorem; no field, support or differential-equation premise is used."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean",
+      "sha256": "249ebd4561342c3c1d9fda50268b6216b797b4cb0b2156db151b2b2309e740d1",
+      "lines": 159,
+      "required_concepts": [
+        "distribution",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "pauli-jordan-function",
+        "klein-gordon-equation",
+        "fourier-transform",
+        "schwartz-space",
+        "mass-shell"
+      ],
+      "coverage_rationale": "The positive-frequency mass-shell functional and its Pauli-Jordan imaginary part annihilate the real Schwartz Klein-Gordon operator d0^2 - sum di^2 + (2 pi m)^2, by Fourier differentiation and the shell relation omega(p)^2 = |p|^2 + m^2; no differential equation is assumed. Scope: the header notes that a homogeneous equation alone does not give causal support; Cauchy data and a uniqueness argument are still needed."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiBoundedLaw.lean",
+      "sha256": "adb29255254c0a0dc1be986649d1c6608002414a6ea22b9de3763fcf984787cb",
+      "lines": 362,
+      "required_concepts": [
+        "sprinkling",
+        "measure-theory",
+        "probability-expectation",
+        "characteristic-function"
+      ],
+      "missing_concepts": [
+        "poisson-point-process",
+        "independence-of-random-variables",
+        "random-counting-measure"
+      ],
+      "coverage_rationale": "For any finite family of bounded measurable regions, the constructed locally finite Minkowski Poisson sample has independent Poisson counts with mean density times four-volume: each bounded family meets finitely many radial shells, the shell count vectors have computed Poisson characteristic functions, and the product law transfers to the Giry pushforward law. Zero density and null regions are included. Scope: bounded regions only; the header excludes unbounded regions, global Lorentz covariance, partition independence and simplicity, and leaves the opaque sprinkling interfaces unchanged."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean",
+      "sha256": "ecc26e4bd3cc080d6a487a2fb906058764254fd20d6e51be20452705d1d636f3",
+      "lines": 556,
+      "required_concepts": [
+        "causal-set",
+        "sprinkling",
+        "causal-interval",
+        "partial-order",
+        "causal-structure",
+        "special-relativity",
+        "probability-expectation"
+      ],
+      "missing_concepts": [
+        "poisson-point-process"
+      ],
+      "coverage_rationale": "Distinct retained sample locations, ordered by the existing Minkowski causal relation, form an instance of the project's countable locally finite CausalSet interface for every realization; order intervals are the retained parts of closed causal diamonds; proper orthochronous Poincare maps give order isomorphisms onto the image configuration; for endpoints fixed before sampling the expected diamond count is density times four-volume. Scope: fixed-endpoint expectations only (a diamond chosen from the sample is a different random region); infinite carriers allowed; no probability law on abstract causal sets and no identification with the legacy finite sprinkling interface."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCountConcentration.lean",
+      "sha256": "dcba41d7963280652f3941a77b8b7384be0e9d3fb8c0603cf1acc6a4027ae6f8",
+      "lines": 471,
+      "required_concepts": [
+        "sprinkling",
+        "probability-expectation",
+        "measure-theory"
+      ],
+      "missing_concepts": [
+        "variance-and-chebyshev-inequality",
+        "convergence-in-probability",
+        "poisson-point-process"
+      ],
+      "coverage_rationale": "From the regional Poisson law: square integrability, variance equal to the mean, Chebyshev bounds on density and relative-count errors in bounded measurable windows, and convergence in probability along windows of diverging volume, instantiated by nested centered cubes; distinct-location counts inherit the bounds through an almost-everywhere equality. Scope: fixed deterministic windows and a stochastic statement, not exact volume of finite point images or sample-dependent endpoints; positive density is needed only to normalize the relative error, and at zero density the totalized relative error is -1 by definition (a boundary calculation, no limit asserted)."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCovariance.lean",
+      "sha256": "b89b541a32e9b5f51212c75f3fb058a31b89feb9c1760d222c5cd6b82774497e",
+      "lines": 279,
+      "required_concepts": [
+        "sprinkling",
+        "special-relativity",
+        "measure-theory",
+        "probability-expectation"
+      ],
+      "missing_concepts": [
+        "pushforward-measure",
+        "poisson-point-process"
+      ],
+      "coverage_rationale": "Mapping a random finite counting measure by a measurable function maps its placement law; for a positive finite-volume Minkowski window with normalized Lebesgue placement, a Lorentz map preserves volume, so the full finite-window Poisson law transports to the image window at the same density. A concrete rational boost moves the unit cube and both laws give a positive one-event probability. Scope: finite windows only (the infinite ambient volume is never normalized); multiplicity is retained; no infinite-spacetime point process, causal order, or retirement of the opaque sprinkling proposition."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDensityStrongLaw.lean",
+      "sha256": "bb8967e9f42ff8b0f8f2175aea0237b6513efa121ceb33a65a429b187c26360e",
+      "lines": 238,
+      "required_concepts": [
+        "sprinkling",
+        "probability-expectation",
+        "measure-theory"
+      ],
+      "missing_concepts": [
+        "borel-cantelli-lemma",
+        "almost-sure-convergence",
+        "poisson-point-process"
+      ],
+      "coverage_rationale": "Chebyshev error probabilities along the fixed cubes of volume 16(n+1)^4 are summable, so the first Borel-Cantelli lemma over countably many positive tolerances gives one measurable conull certificate on which actual and distinct cube-count densities converge almost surely to the process density. Scope: fixed, deterministic, overlapping windows; no independence of the windows, adaptive-window limit, generic-manifold theorem, or new meaning for an opaque pregeometry predicate."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiDistinctCount.lean",
+      "sha256": "49b1f4169fa57a4592bb141d9c6a05aef3cf1503ce18574db356bae959876c7a",
+      "lines": 282,
+      "required_concepts": [
+        "sprinkling",
+        "measure-theory",
+        "probability-expectation"
+      ],
+      "missing_concepts": [
+        "simple-point-process",
+        "poisson-point-process"
+      ],
+      "coverage_rationale": "The set of distinct retained locations is countable and meets every bounded set finitely, even for samples with repetitions; on the full-probability GoodSample event each retained point has mass one, so bounded distinct counts equal counting-measure mass almost everywhere, are integrable, follow the Poisson law and have expectation density times four-volume. Scope: bounded measurable regions; infinite sets carry Lean's junk ncard = 0, so cardinality claims are stated only for bounded regions; the opaque sprinkling proposition and legacy finite interface are unchanged."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiEmbeddingBoundary.lean",
+      "sha256": "8ae910f45c8d81f32dd12761178913eb4bf7807146c3ede69474dc07b570bc04",
+      "lines": 210,
+      "required_concepts": [
+        "faithful-embedding",
+        "causal-set",
+        "causal-interval",
+        "sprinkling",
+        "measure-theory"
+      ],
+      "missing_concepts": [
+        "atomless-measure"
+      ],
+      "coverage_rationale": "VolumeFaithfulEmbedding.interval_volume asks the geometric volume of the image of a finite causal interval to equal its cardinality; a singleton interval needs volume one, but singletons have zero Lebesgue volume, so no inhabited causal set satisfies that interface in Minkowski volume (only singleton nullness is used, unlike the earlier zeroVolume theorem). Almost every positive-density sample therefore has no such embedding, while its order injection and expected counts remain valid. Scope: an obstruction to this exact interface field, not to causal-set physics or stochastic volume reconstruction; the opaque propositions and their axioms are neither retired nor refuted."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+      "sha256": "1598692a9ab903e33d581f10d70e1d95978d50980ff0927d9d27ccad9cdc97eb",
+      "lines": 440,
+      "required_concepts": [
+        "sprinkling",
+        "characteristic-function",
+        "measure-theory",
+        "probability-expectation"
+      ],
+      "missing_concepts": [
+        "poisson-point-process",
+        "independence-of-random-variables"
+      ],
+      "coverage_rationale": "Extends the independent joint Poisson count law from bounded to arbitrary measurable finite-volume regions: random mass is finite almost surely before conversion to real counts, and dominated convergence of the joint characteristic integrals passes the bounded-family law to the limit. Controls: three disjoint unbounded unions of shrinking boxes, each of volume one, give a positive chance of a point beyond any radius. Scope: finite four-volume; each window has finitely many points almost surely; no independence across overlapping exhaustions is assumed; opaque sprinkling and arbitrary-manifold specifications unchanged."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+      "sha256": "6baeecf282a869964fdd7efc613d5c85bc01b0ab2535fca195a7731713626195",
+      "lines": 293,
+      "required_concepts": [
+        "sprinkling",
+        "measure-theory",
+        "probability-expectation",
+        "ennreal"
+      ],
+      "missing_concepts": [
+        "intensity-measure",
+        "poisson-point-process"
+      ],
+      "coverage_rationale": "The extended (ENNReal) expected count equals density times four-volume on every measurable region, including infinite-volume regions; only where finite volume earns an almost surely finite count is the real natural-cardinality expectation recovered. Controls include a countable time lattice (null, unbounded, almost surely empty) and an unbounded finite-volume window. Scope: first moment only; the globally finite legacy Sprinkling interface and its opaque axiom are unchanged."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteRegion.lean",
+      "sha256": "1e5794862bfdbc6beaa323c8d2f0181c497700249f51c67b7a1fea784af2cace",
+      "lines": 378,
+      "required_concepts": [
+        "sprinkling",
+        "measure-theory",
+        "probability-expectation",
+        "ennreal"
+      ],
+      "missing_concepts": [
+        "poisson-point-process"
+      ],
+      "coverage_rationale": "For each fixed measurable region of infinite four-volume, positive density gives infinitely many retained points almost surely, proved from finite Poisson lower tails of bounded truncations rather than from infinite expectation; regional counts are classified (finite-volume Poisson law, infinite-volume almost surely infinite). The fixed-region-then-almost-surely quantifier order is essential: a control proves that no sample satisfies the statement simultaneously for all infinite-volume regions. Scope: the constructed Minkowski model; original sprinkling interfaces unchanged."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiInfiniteTotal.lean",
+      "sha256": "86590958117e214cefb0000f39d181f74ef66950c68d9da8d2c14e334fdd9f80",
+      "lines": 261,
+      "required_concepts": [
+        "sprinkling",
+        "causal-set",
+        "probability-expectation",
+        "measure-theory",
+        "ennreal"
+      ],
+      "missing_concepts": [
+        "borel-cantelli-lemma",
+        "independence-of-random-variables"
+      ],
+      "coverage_rationale": "Infinitely many disjoint translated unit cubes each contain exactly one event with the same positive probability, independently; the second Borel-Cantelli lemma gives infinitely many successes almost surely, hence infinite total mass and infinitely many retained points while every bounded region stays finite (an almost surely infinite, locally finite causal carrier). Zero density gives the empty sample. Scope: the constructed Minkowski model; no law on abstract causal sets; the old globally finite sprinkling interface is untouched."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+      "sha256": "f45271f5cd215e2771c175f7553a69521bab5af132176a4244e09a61df39e785",
+      "lines": 385,
+      "required_concepts": [
+        "sprinkling",
+        "measure-theory",
+        "probability-expectation"
+      ],
+      "missing_concepts": [
+        "random-counting-measure",
+        "poisson-point-process"
+      ],
+      "coverage_rationale": "Builds the infinite-volume random counting measure: half-open radial shells of finite positive Lebesgue volume each carry an independent finite-volume Poisson sample, summed as Dirac counting measures; every realization, not only almost every one, is locally finite, and compact counts are integrable with mean density times volume. Scope: the radial partition is an auxiliary Euclidean choice; partition independence, arbitrary-region Poisson laws, global Lorentz covariance, simplicity and causal order are explicitly not asserted here."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+      "sha256": "d58c4cb5285d6a6b544775040a43025b487562078ae906bdaf6d377bdc10f353",
+      "lines": 278,
+      "required_concepts": [
+        "sprinkling",
+        "special-relativity",
+        "measure-theory",
+        "probability-expectation",
+        "ennreal"
+      ],
+      "missing_concepts": [
+        "random-counting-measure"
+      ],
+      "coverage_rationale": "Bounded measurable ENNReal-valued evaluations generate the Giry sigma-algebra on all measures (closed-ball exhaustion, no finite-mass or local-finiteness premise), so finite joint bounded-window laws determine a law on measures; applied to the constructed sample, the whole-spacetime law is invariant under restricted Lorentz transformations. Controls separate an infinite atom from zero despite identical real evaluations, give the zero-density law and use a boost that moves the unit cube. Scope: restricted Lorentz group only; translations, partition independence, global simplicity and the opaque sprinkling interface are not asserted here."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+      "sha256": "4e56091fb9fca4fd460031e726246740c2a0f85d89e8ffa861fb0ca42f751947",
+      "lines": 399,
+      "required_concepts": [
+        "sprinkling",
+        "special-relativity",
+        "measure-theory",
+        "probability-expectation"
+      ],
+      "missing_concepts": [
+        "sl2c-double-cover",
+        "random-counting-measure"
+      ],
+      "coverage_rationale": "Full bounded-window laws move with translations and with the proper orthochronous Poincare action x -> a + Lambda x; with the bounded-restriction determining theorem this gives whole-space law invariance under translations, the Poincare group and, through the existing covering homomorphism, the SL(2,C) cover. Controls: a translation moves a cube, boost and translation do not commute, zero density gives the empty measure. Scope: proper orthochronous action only; no parity or time reversal, no finite total mass, no causal-order conclusion, no identification with the legacy sprinkling interface."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+      "sha256": "7908d3871ea6cb61d29281551412e53465cc64c8be4604da240b04b3234912e6",
+      "lines": 259,
+      "required_concepts": [
+        "sprinkling",
+        "measure-theory",
+        "probability-expectation"
+      ],
+      "missing_concepts": [
+        "simple-point-process",
+        "atomless-measure"
+      ],
+      "coverage_rationale": "Normalized shell volumes are atomless, so the finite noncollision theorem holds on every shell; a countable intersection gives a measurable GoodSample certificate on which all retained locations are distinct and every singleton has mass at most one (global simplicity almost surely), with the universal point quantifier inside the almost-sure statement. Controls: an explicit simple sample with infinite total mass, and a deliberately duplicated sample with mass two. Scope: a statement on the sampling space; no measurability of uncountable simplicity on arbitrary Giry measures, no pushforward-law simplicity statement."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiWindowLaw.lean",
+      "sha256": "f3e4083de644d4805081d640f7bf8ec6993ac44f031720744fb5716066bfaf31",
+      "lines": 266,
+      "required_concepts": [
+        "sprinkling",
+        "special-relativity",
+        "measure-theory",
+        "probability-expectation"
+      ],
+      "missing_concepts": [
+        "random-counting-measure"
+      ],
+      "coverage_rationale": "Restricting each sample to a bounded measurable window gives a finite, Giry-measurable random finite measure whose law equals the normalized finite-window Poisson construction (compared on finite joint disjoint evaluations, not marginals); null windows and zero density give the Dirac law at zero; a Lorentz map moves the window and its restricted measure together. Scope: equality of bounded-window laws only, with no whole-space law determination, global Lorentz invariance, invariance of a fixed box or simplicity in this leaf."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SegalFieldAlgebraCovariance.lean",
+      "sha256": "04ecaed20bdece72640a672e9a2dffc5e8d72bb532710fde0e116353941cf65d",
+      "lines": 346,
+      "required_concepts": [
+        "haag-kastler",
+        "special-relativity",
+        "second-quantization",
+        "unitary-operator",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "c-star-algebra",
+        "segal-field-operator"
+      ],
+      "coverage_rationale": "Second quantization of a one-particle unitary conjugates the Segal unitary groups (identified through finite-core intertwining and the Stone orbit series, extended by density and time subdivision), so it maps each generated Segal algebra onto the algebra of the transformed labels; for the free field, conjugation by the explicit public Poincare Fock representation maps algebra(O) onto algebra(gO), the Haag-Kastler covariance property. Scope: the concrete free-field family; no identification with the private ScalarField representation and no generic reconstruction."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SegalFieldBounds.lean",
+      "sha256": "5d30ae55b84f645e2bf4e7e93453387669ec0d27affe48e1b079a60b729a9064",
+      "lines": 292,
+      "required_concepts": [
+        "fock-space",
+        "creation-annihilation-operators",
+        "bounded-unbounded-operator",
+        "operator-domain",
+        "hilbert-direct-sum"
+      ],
+      "missing_concepts": [
+        "segal-field-operator"
+      ],
+      "coverage_rationale": "Completed creation and annihilation components obey the bosonic sqrt(n + 1) bounds; summing over sectors on the finite-particle domain gives particle-cutoff-dependent bounds for creation, annihilation and the Segal field. Scope: the header excludes boundedness on the whole Fock space, essential self-adjointness and any Weyl relation."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SegalFieldLocalAlgebras.lean",
+      "sha256": "14e2742dbe0994509a5034599d512bd5819e6d3a8aa34ceec9a45bad9dcd006d",
+      "lines": 289,
+      "required_concepts": [
+        "haag-kastler",
+        "stones-theorem",
+        "pvm",
+        "causal-structure",
+        "free-field",
+        "unitary-operator"
+      ],
+      "missing_concepts": [
+        "c-star-algebra",
+        "segal-field-operator",
+        "pauli-jordan-function"
+      ],
+      "coverage_rationale": "Norm-closed star-algebras generated by Segal Stone unitaries of a label set; algebras of label sets with vanishing imaginary inner products commute, an off-diagonal vacuum derivative gives a nonscalar generator, and the existing Borel PVM is retained. For the free field, algebra(O) generated by real Schwartz tests supported in O satisfies isotony and spacelike commutation through the proved Pauli-Jordan support identity. Scope: a concrete C*-algebra family, not a generic Wightman reconstruction or a full Haag-Kastler theory."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SegalFieldLocalSeries.lean",
+      "sha256": "a2b1e42a5101c0333cdef2675107064aed3b23147072bbf294bac123b29855c8",
+      "lines": 202,
+      "required_concepts": [
+        "operator-exponential",
+        "power-series",
+        "nelson-analytic-vector",
+        "stones-theorem",
+        "operator-closure",
+        "self-adjoint-operator"
+      ],
+      "missing_concepts": [
+        "segal-field-operator"
+      ],
+      "coverage_rationale": "On the canonical self-adjoint closure of the Segal operator, the analytic orbit's local exponential series and the Stone orbit solve the same equation on the same closed domain; symmetry makes their squared difference constant on the half-radius interval, which identifies the Stone orbit with its convergent finite-core series. Scope: a local (half-radius) series identity; preservation of the finite-particle core by the limiting orbit is not asserted."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SegalFieldSelfAdjoint.lean",
+      "sha256": "88eef44f31281bba3e29849b62b96364e74f9d11b4d5eb145aa54089239896ec",
+      "lines": 254,
+      "required_concepts": [
+        "essential-self-adjointness",
+        "nelson-analytic-vector",
+        "symmetric-operator",
+        "operator-domain",
+        "operator-closure",
+        "self-adjoint-operator",
+        "fock-space",
+        "bounded-unbounded-operator"
+      ],
+      "missing_concepts": [
+        "segal-field-operator"
+      ],
+      "coverage_rationale": "The Segal operator on exactly the finite-particle domain is symmetric; its iterates stay in the domain and the cutoff bounds give a rising-factorial majorant, so every finite-particle vector is analytic at an explicit positive radius, and the in-house Nelson theorem gives essential self-adjointness with the actual closure. A control shows no uniform operator bound. Scope: no strong commutation, Weyl relation or local-net construction."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SegalFieldStrongCommutation.lean",
+      "sha256": "b13e27e0a0dcac99fb6cca8ee6a61a204454c1df74997d007b780a6b0d9f5550",
+      "lines": 307,
+      "required_concepts": [
+        "ccr-car",
+        "one-parameter-unitary-group",
+        "power-series",
+        "dense-domain-set",
+        "fock-space"
+      ],
+      "missing_concepts": [
+        "strong-commutation",
+        "weyl-relations",
+        "symplectic-form",
+        "segal-field-operator"
+      ],
+      "coverage_rationale": "If Im<f, g> = 0, the Segal unitary groups of f and g commute on all of Fock space for all real times: the finite-core CCR and symmetry identify mixed matrix coefficients, two norm-summable Stone-orbit series justify the double-sum interchange, density extends local commutation, and the group law with the uniform analytic radius reaches every time. Scope: no invariance of the finite-particle core under exponentials is used; the Weyl relation for Im<f, g> != 0 is not stated here."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SegalFieldUnitaryGroup.lean",
+      "sha256": "433880273fb18304a896740ef5302715cea0e05664549a4e3f4f4b1c4f191139",
+      "lines": 175,
+      "required_concepts": [
+        "stones-theorem",
+        "one-parameter-unitary-group",
+        "pvm",
+        "functional-calculus",
+        "self-adjoint-operator",
+        "unitary-operator",
+        "vacuum-state"
+      ],
+      "missing_concepts": [
+        "segal-field-operator",
+        "weyl-relations"
+      ],
+      "coverage_rationale": "Applies the Borel Stone construction to the self-adjoint closure of the finite-particle Segal operator, giving a strongly continuous one-parameter unitary group whose generator is that closure, with the repository's exp(it lambda) sign on finite-particle orbit derivatives; nonzero smearing moves the vacuum at some nonzero time and zero smearing gives the identity. Scope: no preservation of the finite-particle core by exponentials, strong commutation or Weyl relation."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SegalSmearingStrongContinuity.lean",
+      "sha256": "df8c3502dc531462e75017ef08be858eb208615a1ac77531a3d84010a844ee65",
+      "lines": 272,
+      "required_concepts": [
+        "one-parameter-unitary-group",
+        "fock-space",
+        "dense-domain-set",
+        "bounded-unbounded-operator",
+        "power-series"
+      ],
+      "missing_concepts": [
+        "strong-continuity",
+        "segal-field-operator"
+      ],
+      "coverage_rationale": "The Segal field is bounded on each fixed particle cutoff, so its local Stone series has a uniform summable majorant on bounded smearing sets; density and isometry extend continuity in the smearing vector to every Fock vector, and the group law extends small times to all real times. Scope: strong continuity only; operator-norm continuity of the Stone unitaries is not asserted."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Defs.lean",
+      "sha256": "5b892bed81ab83c5548dceb552f660289e05b5724429aa050baedc99757fe217",
+      "lines": 24,
+      "required_concepts": [
+        "euclidean-space",
+        "measure-theory"
+      ],
+      "missing_concepts": [
+        "gaussian-transmutation",
+        "klein-gordon-equation"
+      ],
+      "coverage_rationale": "Defines E3 = EuclideanSpace R (Fin 3) and the proposition GaussianTransmutation kappa u: for every time t, centre c and l > 0, the spatial Gaussian average of u(t, .) about c equals (pi/l) exp(kappa/l) times the temporal Gaussian average of u(t + ., c). No analysis; the docstring states that Klein-Gordon solutions of Fourier mass m have kappa = pi^2 m^2, which TubeDensity/Transmutation proves for the actual regularized coefficient."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Density.lean",
+      "sha256": "29f831626adac0e565b68c89b2ae30bc6c7bfb33a9bc9cc7806eeb0792711f5b",
+      "lines": 199,
+      "required_concepts": [
+        "free-field",
+        "causal-structure",
+        "distribution",
+        "measure-theory",
+        "dense-domain-set",
+        "mass-gap"
+      ],
+      "missing_concepts": [
+        "unique-continuation",
+        "timelike-tube-density",
+        "schwartz-space",
+        "mass-shell"
+      ],
+      "coverage_rationale": "Proves oneParticleTubeDensity: for every m > 0 and every tube index n, mass-shell restrictions of real Schwartz tests supported in the fixed remote box lie in the one-particle-norm closure of those supported in the n-th thin timelike tube. Abstract unique continuation from the time axis (transmutation, Gaussian decay, the Lerch lemma, exponential moments) makes the regularized coefficient of an annihilating vector vanish on the tube's causal diamond, and the partition-of-unity lemma globalizes. It restates not_hasMassGap. Scope: real-linear density on the one-particle space of the free massive scalar; the tube is a real Minkowski cylinder, not the complex forward tube."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/ExpMoments.lean",
+      "sha256": "c075867f811c060e8a5d3a63e5cde5dd49178ad5b21f719d3916fd9d32941f2c",
+      "lines": 113,
+      "required_concepts": [
+        "measure-theory"
+      ],
+      "missing_concepts": [
+        "stone-weierstrass-theorem",
+        "moment-determinacy"
+      ],
+      "coverage_rationale": "If a continuous real function h on R^3 has vanishing exponential moments over a closed ball, the integral of exp(<a, x>) h(x) over the ball being zero for every a, then h vanishes on the open ball; the proof uses Stone-Weierstrass density of the span of exponentials in C(K). Scope: an abstract real-analysis lemma about continuous functions on a closed ball of E3."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/GaussianDecay.lean",
+      "sha256": "643f93bd39a529a3353776be77025db1df6db88fd5ceb55496eeedf5bcaa3541",
+      "lines": 113,
+      "required_concepts": [
+        "measure-theory"
+      ],
+      "missing_concepts": [
+        "gaussian-transmutation"
+      ],
+      "coverage_rationale": "If u satisfies the Gaussian transmutation law, is bounded, and vanishes on the cylinder |t| < T', |x - c0| < eps, then for |t| < T' and every exponential tilt a the spatial Gaussian-weighted tilted integral of u(t, c0 + .) is bounded by K exp(-l (T' - |t|)^2) for all large l. Scope: an abstract lemma under exactly those hypotheses; nothing about the free field is used in this leaf."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Lerch.lean",
+      "sha256": "da39fc7eb914678806dfe58d136eb9957946e6e744ac559450ef0b8debe23eaa",
+      "lines": 241,
+      "required_concepts": [
+        "measure-theory",
+        "power-series"
+      ],
+      "missing_concepts": [
+        "titchmarsh-lerch-uniqueness"
+      ],
+      "coverage_rationale": "A radial Titchmarsh-Lerch statement: for continuous g on R^3 whose Gaussian-weighted integrals of exp(-l|x|^2) g decay like K exp(-l D^2), every closed-ball integral of g with radius R < D vanishes; the proof uses the explicit kernel 1 - exp(-exp(Lambda (R^2 - |x|^2))) and its exponential series. Scope: an abstract real-analysis lemma with continuity and Gaussian integrability hypotheses."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Pieces.lean",
+      "sha256": "4c6869119373f3cb72d90bd7c48574ac6fad437299cd67ea6642729cec7abce9",
+      "lines": 102,
+      "required_concepts": [
+        "distribution",
+        "continuous-linear-map"
+      ],
+      "missing_concepts": [
+        "partition-of-unity",
+        "schwartz-space"
+      ],
+      "coverage_rationale": "A continuous real-linear functional on real Schwartz tests on R^4 that kills every test supported in a small closed ball about each point of S kills every compactly supported test with support in S: a finite subcover of the compact support, then induction that splits off one smooth bump piece b*g at a time (the Density header calls this the partition of unity). Scope: compactly supported tests; the real Schwartz space on EuclideanSpace R (Fin 4)."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean",
+      "sha256": "b6d4e747445beb6d5a3d76a184aba0c4b5ea2344be42846098942297666ce1ec",
+      "lines": 526,
+      "required_concepts": [
+        "haag-kastler",
+        "mass-gap",
+        "free-field",
+        "fock-space",
+        "correlation",
+        "causal-structure",
+        "special-relativity",
+        "unitary-operator",
+        "inner-product",
+        "hilbert-space",
+        "orthogonal-projection"
+      ],
+      "missing_concepts": [
+        "weyl-relations",
+        "symplectic-form",
+        "hahn-banach-separation",
+        "clustering",
+        "timelike-tube-density",
+        "segal-field-operator",
+        "mass-shell"
+      ],
+      "coverage_rationale": "Reduces the open premise of the earlier finite-tube refutation (TubeVacuumApproximation) to its one-particle core OneParticleTubeDensity, proves the weaker WitnessTubeDensity suffices, shows density is equivalent to SymplecticTubeUniqueness by separating a vector from a closed real subspace (the header's 'Hahn-Banach step', proved by orthogonal projection for the real inner product, with Im<.,.> as the symplectic form), and rebuilds the hidden witness as a centered Segal (Weyl) unitary of a cosine-modulated bump test. From any of the three premises it derives not hasMassGap Delta for the free net. Controls: spacelike regions are symplectically orthogonal, and the proved collar bound exp(-2 pi m 55/4) is uniform in the tube index, so it is compatible with density. Scope: this leaf leaves its premises as hypotheses (Density discharges them); hasMassGap here is HKTheory's region-pair exponential decay in pairwise Lorentz distance, not a spectral gap."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
+      "sha256": "e54b966433ea53cddff6b1b1714b764912cbb2307f4817de03f6453ea1335167",
+      "lines": 50,
+      "required_concepts": [
+        "haag-kastler",
+        "mass-gap",
+        "free-field",
+        "kernel-pure"
+      ],
+      "missing_concepts": [
+        "clustering"
+      ],
+      "coverage_rationale": "Adds no analysis: composes Reduction with Density through each of its three premises to prove free_scalar_not_hasMassGap, for all m > 0 and all Delta not (FreeScalarVacuumAlgebraNet.theory m hm).hasMassGap Delta, plus the witness and symplectic premises as theorems, with assert_pure_kernel guards on the headline and the premises. Scope: it refutes HKTheory.hasMassGap as a formalization of the mass gap on a net whose HKTheory record stores only vacuum time invariance as its spectralCondition; for Delta <= 0 the predicate already fails by its first conjunct, so the content is every Delta > 0. It says nothing against the free field's spectral mass gap and does not address hasCausallyCompleteMassGap; HaagKastler.lean keeps the definition unchanged as the refuted statement."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Transmutation.lean",
+      "sha256": "e3cefdfbe4cb34b633fca4f380646d469e528b9e4342627bb24e9136024b38e7",
+      "lines": 216,
+      "required_concepts": [
+        "free-field",
+        "measure-theory"
+      ],
+      "missing_concepts": [
+        "gaussian-transmutation",
+        "klein-gordon-equation",
+        "fourier-transform"
+      ],
+      "coverage_rationale": "Proves regularizedCoefficient_transmutation: for every m > 0, one-particle vector v and real Schwartz test f, the regularized coefficient (t, x) -> realFunctional v applied to the (t, x)-translate of f satisfies GaussianTransmutation with kappa = pi^2 m^2, through a Fubini core and explicit spatial and temporal Gaussian Fourier integrals. Scope: the actual free massive scalar coefficient with the exact scalar (pi/l) exp(pi^2 m^2 / l)."
+    }
+  ],
+  "source_domains": {
+    "PhysProof/Physics/QFT/FreeField/TubeDensity": {
+      "terms": [
+        "free-field",
+        "haag-kastler",
+        "mass-gap",
+        "correlation",
+        "causal-structure",
+        "distribution",
+        "measure-theory",
+        "fock-space"
+      ],
+      "scope": "Nine modules that prove HKTheory.hasMassGap false on the free massive scalar net (FreeScalarVacuumAlgebraNet.theory m hm) for every m > 0 and every Delta, with assert_pure_kernel guards on the headline in Refutation. The route is real-linear density of mass-shell restrictions of real Schwartz tests supported in thin timelike Minkowski tubes (Gaussian transmutation, Gaussian decay, a Titchmarsh-Lerch lemma, exponential moments through Stone-Weierstrass, a partition of unity), together with a reduction through centered Segal-Weyl unitaries and a separation argument (orthogonal projection) that equates density with symplectic uniqueness. The refuted predicate is region-pair exponential decay of vacuum covariance in pairwise Lorentz distance, and the net's HKTheory record stores only vacuum time invariance as its spectral condition. The result is a statement defect of that predicate. It does not say the free field lacks a spectral mass gap and does not address hasCausallyCompleteMassGap. The tubes are real cylinders, not the complex forward tube."
+    }
+  },
+  "advisories": [
+    {
+      "subject": "PhysProof/Physics/QFT/FreeField (existing domain record)",
+      "note": "The existing record lists free-field, fock-space and creation-annihilation-operators. The 16 PoissonMinkowski* modules filed under this directory contain no quantum field: they build a Poisson random counting measure and connect it to the causal-set interface. If the integrator wants the parent record to describe its contents, sprinkling and causal-set fit. This review does not change that record; it is outside the work item."
+    },
+    {
+      "subject": "TubeDensity naming",
+      "note": "Do not map TubeDensity to a forward-tube entry when one lands. The tubes are {|t| < T, spatial cube of half-width 1/4 about (T + 16, 0, 0)} in real Minkowski space."
+    },
+    {
+      "subject": "Stale-looking headers",
+      "note": "PauliJordan.lean and PauliJordanFinitePropagation.lean say the spacelike support and the locality axiom are not handled in that leaf. Both statements are true of the leaf; PauliJordanCausalSupport proves the support and ScalarField retires freeScalarField_locality_axiom. The records say so rather than repeating the leaf text alone."
+    }
+  ],
+  "missing_concepts": [
+    {
+      "concept": "segal-field-operator",
+      "label": "Segal field operator phi(f) = (a(f) + a*(f))/sqrt 2 on Fock space",
+      "needed_by": [
+        "FockAntiunitaryCovariance",
+        "FockCyclicity",
+        "FockImplementerRigidity",
+        "FockIsometricIntertwiner",
+        "FockSecondQuantization",
+        "FockStrongContinuity",
+        "SegalFieldAlgebraCovariance",
+        "SegalFieldBounds",
+        "SegalFieldLocalAlgebras",
+        "SegalFieldLocalSeries",
+        "SegalFieldSelfAdjoint",
+        "SegalFieldStrongCommutation",
+        "SegalFieldUnitaryGroup",
+        "SegalSmearingStrongContinuity",
+        "TubeDensity/Reduction"
+      ],
+      "nearest_existing_entries": "free-field, creation-annihilation-operators",
+      "why_not_mapped": "free-field mentions smeared field operators in one clause; the Segal operator, its finite-particle domain and its real-linearity in f are what the Fock and Segal families use throughout."
+    },
+    {
+      "concept": "pauli-jordan-function",
+      "label": "Pauli-Jordan (commutator) distribution",
+      "needed_by": [
+        "PauliJordan",
+        "PauliJordanCausalSupport",
+        "PauliJordanClassicalSolution",
+        "PauliJordanConeWeight",
+        "PauliJordanFinitePropagation",
+        "PauliJordanInitialData",
+        "PauliJordanLocalEnergy",
+        "PauliJordanLocalizedEnergy",
+        "PauliJordanTimeEvolution",
+        "PauliJordanTimeSlicing",
+        "PauliJordanWaveEquation",
+        "SegalFieldLocalAlgebras"
+      ],
+      "nearest_existing_entries": "distribution, free-field",
+      "why_not_mapped": "The central object of the PauliJordan* family has no entry; distribution covers tempered distributions in general."
+    },
+    {
+      "concept": "poisson-point-process",
+      "label": "Poisson point process / Poisson distribution of counts",
+      "needed_by": [
+        "PoissonMinkowskiBoundedLaw",
+        "PoissonMinkowskiCausalSet",
+        "PoissonMinkowskiCountConcentration",
+        "PoissonMinkowskiCovariance",
+        "PoissonMinkowskiDensityStrongLaw",
+        "PoissonMinkowskiDistinctCount",
+        "PoissonMinkowskiFiniteVolumeLaw",
+        "PoissonMinkowskiFirstMoment",
+        "PoissonMinkowskiInfiniteRegion",
+        "PoissonMinkowskiLocallyFinite"
+      ],
+      "nearest_existing_entries": "sprinkling (defines only the mean count rho V)",
+      "why_not_mapped": "The sprinkling entry gives the mean count but not the Poisson law of counts, independence over disjoint regions, or local finiteness, which these modules prove."
+    },
+    {
+      "concept": "mass-shell",
+      "label": "Mass shell / one-particle mass-shell space",
+      "needed_by": [
+        "FockAntiunitaryCovariance",
+        "FockAntiunitaryPoincare",
+        "FockAntiunitaryTranslations",
+        "FockPoincareStrongContinuity",
+        "PauliJordan",
+        "PauliJordanInitialData",
+        "PauliJordanWaveEquation",
+        "TubeDensity/Density",
+        "TubeDensity/Reduction"
+      ],
+      "nearest_existing_entries": "free-field (mentions a mass-shell space)",
+      "why_not_mapped": "free-field mentions it in passing; the invariant measure d3p/(2 omega_p) and omega(p)^2 = |p|^2 + m^2 are not defined."
+    },
+    {
+      "concept": "schwartz-space",
+      "label": "Schwartz space of rapidly decreasing test functions",
+      "needed_by": [
+        "FockPoincareStrongContinuity",
+        "PauliJordan",
+        "PauliJordanCausalSupport",
+        "PauliJordanInitialData",
+        "PauliJordanTimeEvolution",
+        "PauliJordanTimeSlicing",
+        "PauliJordanWaveEquation",
+        "TubeDensity/Density",
+        "TubeDensity/Pieces"
+      ],
+      "nearest_existing_entries": "distribution (mentions Schwartz tests)",
+      "why_not_mapped": "distribution mentions Schwartz tests in one sentence; the test space itself has no entry. The sibling task glossary-missing-concept-entries is drafting it."
+    },
+    {
+      "concept": "fourier-transform",
+      "label": "Fourier transform (with Mathlib's 2*pi convention)",
+      "needed_by": [
+        "FockPoincareStrongContinuity",
+        "PauliJordan",
+        "PauliJordanClassicalSolution",
+        "PauliJordanInitialData",
+        "PauliJordanTimeSlicing",
+        "PauliJordanWaveEquation",
+        "TubeDensity/Transmutation"
+      ],
+      "nearest_existing_entries": "characteristic-function",
+      "why_not_mapped": "characteristic-function is the Fourier transform of a probability measure only; the modules fix a sign and 2*pi convention on Schwartz functions."
+    },
+    {
+      "concept": "klein-gordon-equation",
+      "label": "Klein-Gordon equation",
+      "needed_by": [
+        "PauliJordanClassicalSolution",
+        "PauliJordanFinitePropagation",
+        "PauliJordanLocalEnergy",
+        "PauliJordanTimeEvolution",
+        "PauliJordanWaveEquation",
+        "TubeDensity/Defs",
+        "TubeDensity/Transmutation"
+      ],
+      "nearest_existing_entries": "free-field, euler-lagrange",
+      "why_not_mapped": "No entry; the PauliJordan* and TubeDensity chains state or use it, with the (2 pi m)^2 mass term of the Fourier convention."
+    },
+    {
+      "concept": "random-counting-measure",
+      "label": "Random counting measure / law on measures (Giry sigma-algebra)",
+      "needed_by": [
+        "PoissonMinkowskiBoundedLaw",
+        "PoissonMinkowskiLocallyFinite",
+        "PoissonMinkowskiLorentzLaw",
+        "PoissonMinkowskiPoincareLaw",
+        "PoissonMinkowskiWindowLaw"
+      ],
+      "nearest_existing_entries": "measure-theory, probability-expectation",
+      "why_not_mapped": "A measure-valued random variable and its law on the space of measures are not defined by either entry."
+    },
+    {
+      "concept": "antiunitary-operator",
+      "label": "Antiunitary (conjugate-linear, inner-product-conjugating) operator",
+      "needed_by": [
+        "FockAntiunitary",
+        "FockAntiunitaryCovariance",
+        "FockAntiunitaryPoincare",
+        "FockAntiunitaryTranslations"
+      ],
+      "nearest_existing_entries": "unitary-operator",
+      "why_not_mapped": "unitary-operator is complex-linear by definition; an antiunitary map is a different object."
+    },
+    {
+      "concept": "energy-method",
+      "label": "Energy method / energy estimate for hyperbolic equations",
+      "needed_by": [
+        "PauliJordanConeWeight",
+        "PauliJordanFinitePropagation",
+        "PauliJordanLocalEnergy",
+        "PauliJordanLocalizedEnergy"
+      ],
+      "nearest_existing_entries": null,
+      "why_not_mapped": "No entry; the cone-weight and localized-energy modules exist to run it."
+    },
+    {
+      "concept": "gaussian-transmutation",
+      "label": "Gaussian transmutation (space and time Gaussian averages of a Klein-Gordon solution)",
+      "needed_by": [
+        "TubeDensity/Defs",
+        "TubeDensity/GaussianDecay",
+        "TubeDensity/Transmutation"
+      ],
+      "nearest_existing_entries": "gaussian-measure",
+      "why_not_mapped": "gaussian-measure concerns Gaussian probability measures and generating functionals, not this integral identity."
+    },
+    {
+      "concept": "independence-of-random-variables",
+      "label": "Independence of random variables (mutual independence, iIndepFun)",
+      "needed_by": [
+        "PoissonMinkowskiBoundedLaw",
+        "PoissonMinkowskiFiniteVolumeLaw",
+        "PoissonMinkowskiInfiniteTotal"
+      ],
+      "nearest_existing_entries": "probability-expectation",
+      "why_not_mapped": "No entry defines independence; probability-expectation covers distributions and expectations only."
+    },
+    {
+      "concept": "pct-symmetry",
+      "label": "PCT (CPT) symmetry / time-reversal-type antiunitary",
+      "needed_by": [
+        "FockAntiunitary",
+        "FockAntiunitaryCovariance",
+        "FockAntiunitaryPoincare"
+      ],
+      "nearest_existing_entries": null,
+      "why_not_mapped": "The Fock antiunitary modules prove PCT-type relations (Theta U(a,A) = U(-a,A) Theta) and disclaim a generic CPT reconstruction; no entry exists to state either."
+    },
+    {
+      "concept": "sl2c-double-cover",
+      "label": "SL(2,C) double cover of the restricted Lorentz group",
+      "needed_by": [
+        "PoissonMinkowskiPoincareLaw",
+        "FockAntiunitaryPoincare",
+        "FockPoincareStrongContinuity"
+      ],
+      "nearest_existing_entries": "spin-group-spinor, special-relativity",
+      "why_not_mapped": "spin-group-spinor defines Spin(n), the Euclidean-signature cover; the Lorentzian cover SL(2,C) used by PoincareCover has no entry."
+    },
+    {
+      "concept": "strong-continuity",
+      "label": "Strong continuity / strong operator topology",
+      "needed_by": [
+        "FockPoincareStrongContinuity",
+        "FockStrongContinuity",
+        "SegalSmearingStrongContinuity"
+      ],
+      "nearest_existing_entries": "one-parameter-unitary-group",
+      "why_not_mapped": "one-parameter-unitary-group defines strongly continuous one-parameter groups; three modules prove strong continuity for Poincare representations, arbitrary parameter spaces and smearing vectors, with no generator."
+    },
+    {
+      "concept": "weyl-relations",
+      "label": "Weyl operators and Weyl (exponentiated CCR) relations",
+      "needed_by": [
+        "SegalFieldStrongCommutation",
+        "SegalFieldUnitaryGroup",
+        "TubeDensity/Reduction"
+      ],
+      "nearest_existing_entries": "ccr-car",
+      "why_not_mapped": "Used by TubeDensity/Reduction (weyl, centeredWeyl) and explicitly disclaimed by three Segal modules; no entry."
+    },
+    {
+      "concept": "atomless-measure",
+      "label": "Atomless measure (singletons have measure zero)",
+      "needed_by": [
+        "PoissonMinkowskiEmbeddingBoundary",
+        "PoissonMinkowskiSimplicity"
+      ],
+      "nearest_existing_entries": "measure-theory",
+      "why_not_mapped": "Needed for the noncollision argument and the faithful-embedding obstruction; no entry states it."
+    },
+    {
+      "concept": "borel-cantelli-lemma",
+      "label": "Borel-Cantelli lemmas (first and second)",
+      "needed_by": [
+        "PoissonMinkowskiDensityStrongLaw",
+        "PoissonMinkowskiInfiniteTotal"
+      ],
+      "nearest_existing_entries": null,
+      "why_not_mapped": "No entry; both lemmas are used (first for the density strong law, second for infinite total mass)."
+    },
+    {
+      "concept": "c-star-algebra",
+      "label": "C*-algebra (norm-closed star-algebra of operators)",
+      "needed_by": [
+        "SegalFieldAlgebraCovariance",
+        "SegalFieldLocalAlgebras"
+      ],
+      "nearest_existing_entries": "haag-kastler",
+      "why_not_mapped": "haag-kastler names algebras of observables without defining C*-algebras. The sibling task glossary-missing-concept-entries is drafting it."
+    },
+    {
+      "concept": "clustering",
+      "label": "Cluster property / exponential clustering of vacuum correlations",
+      "needed_by": [
+        "TubeDensity/Reduction",
+        "TubeDensity/Refutation"
+      ],
+      "nearest_existing_entries": "correlation, mass-gap",
+      "why_not_mapped": "HKTheory.hasMassGap is a clustering predicate under a spectral name; mass-gap defines the spectral notion, so neither entry explains the refuted predicate. The sibling task glossary-missing-concept-entries is drafting a clustering entry."
+    },
+    {
+      "concept": "continuum-laplacian",
+      "label": "Laplace operator on R^n",
+      "needed_by": [
+        "PauliJordanClassicalSolution",
+        "PauliJordanTimeEvolution"
+      ],
+      "nearest_existing_entries": "laplacian",
+      "why_not_mapped": "The existing laplacian entry is the graph Laplacian L = D - A only."
+    },
+    {
+      "concept": "finite-propagation-speed",
+      "label": "Finite propagation speed / domain of dependence",
+      "needed_by": [
+        "PauliJordanConeWeight",
+        "PauliJordanFinitePropagation"
+      ],
+      "nearest_existing_entries": "causal-structure",
+      "why_not_mapped": "causal-structure defines light cones; the PDE statement that data outside a ball cannot influence the solution is not defined."
+    },
+    {
+      "concept": "simple-point-process",
+      "label": "Simple point process (no repeated points, unit atoms)",
+      "needed_by": [
+        "PoissonMinkowskiDistinctCount",
+        "PoissonMinkowskiSimplicity"
+      ],
+      "nearest_existing_entries": null,
+      "why_not_mapped": "No entry; the distinction between counting mass and distinct-point cardinality is central to the DistinctCount and Simplicity modules."
+    },
+    {
+      "concept": "symplectic-form",
+      "label": "Symplectic form (here Im<f, g> on the one-particle space)",
+      "needed_by": [
+        "SegalFieldStrongCommutation",
+        "TubeDensity/Reduction"
+      ],
+      "nearest_existing_entries": "inner-product",
+      "why_not_mapped": "inner-product does not explain why only the imaginary part controls commutation and real-linear density."
+    },
+    {
+      "concept": "timelike-tube-density",
+      "label": "Timelike-tube density (Borchers timelike tube theorem, one-particle form)",
+      "needed_by": [
+        "TubeDensity/Density",
+        "TubeDensity/Reduction"
+      ],
+      "nearest_existing_entries": null,
+      "why_not_mapped": "No entry. It must not be mapped to the forward tube: these tubes are thin real Minkowski cylinders, not complex analyticity domains."
+    },
+    {
+      "concept": "almost-sure-convergence",
+      "label": "Almost-sure convergence / strong law along fixed windows",
+      "needed_by": [
+        "PoissonMinkowskiDensityStrongLaw"
+      ],
+      "nearest_existing_entries": "filter-tendsto",
+      "why_not_mapped": "No entry defines almost-sure statements or the quantifier order the modules make essential."
+    },
+    {
+      "concept": "convergence-in-probability",
+      "label": "Convergence in probability",
+      "needed_by": [
+        "PoissonMinkowskiCountConcentration"
+      ],
+      "nearest_existing_entries": "filter-tendsto",
+      "why_not_mapped": "filter-tendsto is the Lean filter vocabulary, not the probabilistic mode of convergence."
+    },
+    {
+      "concept": "cyclic-vector",
+      "label": "Cyclic vector (vacuum cyclicity)",
+      "needed_by": [
+        "FockCyclicity"
+      ],
+      "nearest_existing_entries": "wightman (mentions a cyclic vacuum)",
+      "why_not_mapped": "wightman names the condition inside another definition; the abstract dense-span cyclicity theorem needs its own entry."
+    },
+    {
+      "concept": "fock-implementability",
+      "label": "Implementability of one-particle maps on Fock space",
+      "needed_by": [
+        "FockImplementerRigidity"
+      ],
+      "nearest_existing_entries": "second-quantization",
+      "why_not_mapped": "second-quantization covers the forward construction, not the rigidity converse that bounded implementers force contractions."
+    },
+    {
+      "concept": "hahn-banach-separation",
+      "label": "Hahn-Banach separation",
+      "needed_by": [
+        "TubeDensity/Reduction"
+      ],
+      "nearest_existing_entries": "orthogonal-projection",
+      "why_not_mapped": "No entry. TubeDensity/Reduction calls its density-equals-symplectic-uniqueness step the Hahn-Banach step; the proof itself uses orthogonal projection, which is mapped, but a reader meeting the name has no entry."
+    },
+    {
+      "concept": "intensity-measure",
+      "label": "Intensity (first-moment) measure of a point process",
+      "needed_by": [
+        "PoissonMinkowskiFirstMoment"
+      ],
+      "nearest_existing_entries": "sprinkling",
+      "why_not_mapped": "The first-moment identity on infinite-volume regions with ENNReal values is not covered by sprinkling's finite mean count."
+    },
+    {
+      "concept": "local-conservation-law",
+      "label": "Local conservation law (continuity equation d_t e + div F = 0)",
+      "needed_by": [
+        "PauliJordanLocalEnergy"
+      ],
+      "nearest_existing_entries": "noether-theorem",
+      "why_not_mapped": "noether-theorem connects symmetries to conserved quantities; the module proves a pointwise continuity equation without Noether."
+    },
+    {
+      "concept": "moment-determinacy",
+      "label": "Determination of a function by its exponential (Laplace-type) moments",
+      "needed_by": [
+        "TubeDensity/ExpMoments"
+      ],
+      "nearest_existing_entries": "characteristic-function",
+      "why_not_mapped": "characteristic-function uses imaginary exponentials of probability measures, not real exponential moments on a ball."
+    },
+    {
+      "concept": "partition-of-unity",
+      "label": "Partition of unity",
+      "needed_by": [
+        "TubeDensity/Pieces"
+      ],
+      "nearest_existing_entries": null,
+      "why_not_mapped": "No entry; it globalizes the local vanishing lemma."
+    },
+    {
+      "concept": "pushforward-measure",
+      "label": "Pushforward (image) measure",
+      "needed_by": [
+        "PoissonMinkowskiCovariance"
+      ],
+      "nearest_existing_entries": "measure-theory",
+      "why_not_mapped": "measure-theory does not define image measures, which carry the Lorentz and Poincare covariance arguments."
+    },
+    {
+      "concept": "stone-weierstrass-theorem",
+      "label": "Stone-Weierstrass theorem",
+      "needed_by": [
+        "TubeDensity/ExpMoments"
+      ],
+      "nearest_existing_entries": null,
+      "why_not_mapped": "No entry; it proves the exponential-moment lemma."
+    },
+    {
+      "concept": "strong-commutation",
+      "label": "Strong commutation of unbounded self-adjoint operators (commuting unitary groups)",
+      "needed_by": [
+        "SegalFieldStrongCommutation"
+      ],
+      "nearest_existing_entries": "ccr-car",
+      "why_not_mapped": "ccr-car defines commutators on a domain; commuting exponentials is a strictly different, stronger condition."
+    },
+    {
+      "concept": "titchmarsh-lerch-uniqueness",
+      "label": "Titchmarsh-Lerch uniqueness",
+      "needed_by": [
+        "TubeDensity/Lerch"
+      ],
+      "nearest_existing_entries": null,
+      "why_not_mapped": "No entry."
+    },
+    {
+      "concept": "unique-continuation",
+      "label": "Unique continuation (vanishing propagates from a cylinder to a diamond)",
+      "needed_by": [
+        "TubeDensity/Density"
+      ],
+      "nearest_existing_entries": null,
+      "why_not_mapped": "No entry; it is the analytic core of oneParticleTubeDensity."
+    },
+    {
+      "concept": "vacuum-uniqueness",
+      "label": "Uniqueness of the invariant vacuum",
+      "needed_by": [
+        "FockWeakMixing"
+      ],
+      "nearest_existing_entries": "vacuum-state",
+      "why_not_mapped": "vacuum-state defines a distinguished invariant state, not uniqueness up to scalar multiples."
+    },
+    {
+      "concept": "variance-and-chebyshev-inequality",
+      "label": "Variance and Chebyshev's inequality",
+      "needed_by": [
+        "PoissonMinkowskiCountConcentration"
+      ],
+      "nearest_existing_entries": "correlation (covariance)",
+      "why_not_mapped": "correlation defines covariance of two variables; the modules use variance and Chebyshev tail bounds, which no entry states."
+    },
+    {
+      "concept": "weak-mixing",
+      "label": "Weak mixing (decay of matrix coefficients)",
+      "needed_by": [
+        "FockWeakMixing"
+      ],
+      "nearest_existing_entries": null,
+      "why_not_mapped": "No entry; vacuum uniqueness is derived from it."
+    }
+  ],
+  "summary": {
+    "modules_reviewed": 55,
+    "modules_by_family": {
+      "Poisson": 16,
+      "Fock": 11,
+      "PauliJordan": 11,
+      "Segal": 8,
+      "TubeDensity": 9
+    },
+    "source_domain_records": 1,
+    "distinct_existing_concepts_used": 47,
+    "required_concept_assignments": 229,
+    "modules_with_missing_concepts": 55,
+    "missing_concepts": 42,
+    "missing_concepts_drafted_by_sibling_task": [
+      "c-star-algebra",
+      "clustering",
+      "schwartz-space"
+    ],
+    "existing_concept_frequency": {
+      "measure-theory": 28,
+      "fock-space": 16,
+      "sprinkling": 16,
+      "free-field": 15,
+      "probability-expectation": 15,
+      "special-relativity": 11,
+      "dense-domain-set": 10,
+      "distribution": 9,
+      "causal-structure": 8,
+      "creation-annihilation-operators": 7,
+      "deriv-fderiv": 6,
+      "vacuum-state": 6,
+      "bounded-unbounded-operator": 5,
+      "operator-domain": 5,
+      "second-quantization": 5,
+      "ennreal": 4,
+      "haag-kastler": 4,
+      "power-series": 4,
+      "symmetric-exterior-power": 4,
+      "unitary-operator": 4,
+      "causal-set": 3,
+      "inner-product": 3,
+      "mass-gap": 3,
+      "one-parameter-unitary-group": 3,
+      "self-adjoint-operator": 3,
+      "stones-theorem": 3,
+      "causal-interval": 2,
+      "characteristic-function": 2,
+      "group-representation": 2,
+      "hilbert-direct-sum": 2,
+      "hilbert-space": 2,
+      "nelson-analytic-vector": 2,
+      "operator-closure": 2,
+      "pvm": 2,
+      "ccr-car": 1,
+      "continuous-linear-map": 1,
+      "correlation": 1,
+      "essential-self-adjointness": 1,
+      "euclidean-space": 1,
+      "faithful-embedding": 1,
+      "functional-calculus": 1,
+      "kernel-pure": 1,
+      "operator-exponential": 1,
+      "orthogonal-projection": 1,
+      "partial-order": 1,
+      "symmetric-operator": 1,
+      "wightman": 1
+    },
+    "hard_findings_addressed_if_integrated": 56,
+    "sha256_verified_against_base": true
+  },
+  "remaining": "Integration needs the integrator to add the 55 paths to module_inventory and the TubeDensity record to source_domains in dashboard/src/data/glossary-coverage.json, then run the gate. The 42 missing concepts need entries before any of them can become a required concept; three of them (c-star-algebra, clustering, schwartz-space) are being drafted by glossary-missing-concept-entries-2026-11-15, whose ids may differ from the keys used here.",
+  "simulated_map_check": {
+    "instrument": "audit_mapping from scripts/check-glossary-coverage.py (sha256 8c1cf128875bcf43bdcac1854542a9f37af891baed91bb195a1f8123ccf4e2bb), applied to a scratch copy of the base coverage map; no dashboard file was written",
+    "coverage_errors_before": 408,
+    "coverage_errors_after": 352,
+    "cleared": 56,
+    "cleared_codes": {
+      "new-module-review": 55,
+      "unmapped-domain": 1
+    },
+    "introduced": 0,
+    "note": "Other shards' findings remain; this shard alone clears its 55 module findings and the TubeDensity domain finding."
+  }
+}
