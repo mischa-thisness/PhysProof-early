@@ -6,14 +6,15 @@
  "branch": "claude/normed-atlas-special-unitary-2026-11-15",
  "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
  "module_commits": [
-  "d4ff3b8f014e82ce1a92a377256db2878cc21879"
+  "d4ff3b8f014e82ce1a92a377256db2878cc21879",
+  "2ed915d34a71fdbdab6dfbf3be4047b85fdb6d95"
  ],
  "toolchain": "leanprover/lean4:v4.36.0-rc2",
  "files": [
   {
    "path": "PhysProof/Geometry/FiberBundle/NormedAtlasSpecialUnitary.lean",
-   "sha256": "855d3231c919885ad30c332e56014a37df37d3170078f3143e9a0e47ef872ae3",
-   "lines": 836
+   "sha256": "3cfc58fd4b5992d7d6ffddcda3060ec767f60bdae2ee3f87ebecb9122d4fe61d",
+   "lines": 922
   }
  ],
  "root_import": "PhysProof.Geometry.FiberBundle.NormedAtlasSpecialUnitary",
@@ -53,6 +54,36 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 .scratch-work/MutantB.lean   (negative control, expected to fail at the first theorem; its second item, a kernel refutation, compiles)",
    "exit_code": 1,
    "output_tail": ".scratch-work/MutantB.lean:11:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  1 * ?a\nin the target expression\n  ((B.change i j).val x).det * (↑((B.coord i x) z)).det = (↑((B.coord i x) z)).det\n...\n⊢ ((B.change i j).val x).det * (↑((B.coord i x) z)).det = (↑((B.coord i x) z)).det\n(error count in log: 1, so the appended `example : ¬ ∀ x z, det(coord true) = det(coord false)` on DetMutant.atlas compiled)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 PhysProof/Geometry/FiberBundle/NormedAtlasSpecialUnitary.lean --olean   (repair round, after su_existsUnique_horizontal, StartMutant and the header fix)",
+   "exit_code": 0,
+   "output_tail": "no warning or error lines (grep -n 'error\\|warning\\|sorry' on the full log is empty); log holds the 18 #check outputs. Last lines:\n    (f : ↑(Icc 0 1) → ↥(unitary UnitaryMatrixAtlas.M2)),\n    SU2SeamExample.atlas.IsHorizontal NormedBaseExample.path f →\n      f ⟨0, ⋯⟩ = z →\n        ∀ (t : ↑(Icc 0 1)) (j : Bool),\n          NormedBaseExample.path.pos ↑t ∈ (SU2SeamExample.atlas.connection j).domain →\n            ↑((SU2SeamExample.atlas.coord j (NormedBaseExample.path.pos ↑t)) (f t)) ∈\n              Matrix.specialUnitaryGroup (Fin 2) ℂ\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 .scratch-work/AxiomAll.lean   (repair round: #print axioms on all 49 assert_pure_kernel-guarded theorems)",
+   "exit_code": 0,
+   "output_tail": "49 reports, every one [propext, Classical.choice, Quot.sound]. Last lines:\n'PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.StartMutant.drop_start_refuted' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 .scratch-work/AxiomScan.lean   (repair round: Lean.collectAxioms over every constant whose module is NormedAtlasSpecialUnitary)",
+   "exit_code": 0,
+   "output_tail": "constants: 91, theorems: 71, non-standard-axiom constants: 0 []"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 .scratch-work/LintCopy.lean   (repair round: copy of the module with #lint before the final end)",
+   "exit_code": 0,
+   "output_tail": "-- Found 0 errors in 68 declarations (plus 23 automatically generated ones) in the current file with 19 linters\n-- All linting checks passed!"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 .scratch-work/RootCopy.lean   (repair round: import PhysProof plus the new module; #check the two new declarations)",
+   "exit_code": 0,
+   "output_tail": "exit 0, no name clash with the root import; the #check output of StartMutant.drop_start_refuted ends:\n                    (PhysProof.UnitaryBundleLift.NormedBaseExample.path.pos ↑t))\n                  (f t)) ∈\n              Matrix.specialUnitaryGroup (Fin 2) ℂ\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 .scratch-work/MutantC.lean   (negative control, expected to fail: su_existsUnique_horizontal with the det-one start dropped; the same file also kernel-checks the refutation)",
+   "exit_code": 1,
+   "output_tail": "j : ι\nhj : γ.pos ↑t ∈ (B.connection j).domain\n⊢ ∃ i, γ.pos a ∈ (B.connection i).domain ∧ (↑((B.coord i (γ.pos a)) (f ⟨a, ⋯⟩))).det = 1\n'PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.drop_hz_refuted' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
   }
  ],
  "axioms": {
@@ -290,15 +321,25 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.su_existsUnique_horizontal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.StartMutant.drop_start_refuted": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "environment_scan": {
-  "constants": 89,
-  "theorem_constants_including_auxiliaries": 69,
+  "constants": 91,
+  "theorem_constants_including_auxiliaries": 71,
   "constants_with_axiom_outside_standard_three": 0,
-  "source_theorems": 47,
+  "source_theorems": 49,
   "source_definitions": 19,
-  "assert_pure_kernel_guards": 47
+  "assert_pure_kernel_guards": 49
  },
  "controls": [
   {
@@ -348,6 +389,18 @@
    "kind": "instantiation",
    "expected": "su_existsUnique applies at n = 3",
    "observed": "`example` at Matrix (Fin 3) (Fin 3) C elaborates; no SU(3) atlas is constructed"
+  },
+  {
+   "name": "MutantC1 (su_existsUnique_horizontal without the det-one start hz)",
+   "kind": "compile-failure control",
+   "expected": "the SU(n) conjunct cannot be closed without a determinant-one start",
+   "observed": "error: unsolved goals at MutantC.lean:19:46; the leftover goal is exactly the dropped start: ⊢ ∃ i, γ.pos a ∈ (B.connection i).domain ∧ (↑((B.coord i (γ.pos a)) (f ⟨a, ⋯⟩))).det = 1"
+  },
+  {
+   "name": "StartMutant.drop_start_refuted",
+   "kind": "kernel-checked mutant (drop the det-one start hz)",
+   "expected": "on an atlas where TracelessForms and DetOneChanges both hold, a start outside SU(n) must give a horizontal section outside SU(n)",
+   "observed": "proved in the module: on the SU(2) seam atlas (tracelessForms, detOneChanges, covers), the horizontal section from diag(-1, 1) in U(2) minus SU(2) has lower-chart coordinate of determinant -1 at t = 0, so the universal SU(2) clause without hz is refuted; axioms [propext, Classical.choice, Quot.sound]"
   }
  ],
  "declarations": [
@@ -416,7 +469,9 @@
   "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.coord_det",
   "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.not_detOneChanges",
   "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.conclusion_fails",
-  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.hypotheses_inhabited"
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.hypotheses_inhabited",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.su_existsUnique_horizontal",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.StartMutant.drop_start_refuted"
  ],
  "limitations": [
   "Closes no sorry and changes no public count; does not touch horizontalLift_exists_unconditional or horizontalLift_unique. Additive evidence for option (B) of s920-horizontal-lift-restatement.",
@@ -425,12 +480,26 @@
   "Base: a real normed space, not a manifold. Forms and frames analytic (ContDiffOn R top). Paths C1 on a compact interval.",
   "General theorems for every finite n; the only concrete atlas is SU(2) over R^4 (two charts, the existing su(2) four-form UnitaryMatrixAtlas.connection). n >= 3 is an instance check only.",
   "TracelessForms and DetOneChanges are stated atlas-wide; only their values along the path and at seam points are used, and weaker path-level forms are not stated.",
-  "det_eq_of_horizontal re-proves MatrixHorizontalLift.matrixLift_det_conserved on a window [c, d] instead of shifting time into [0, T]; the mechanism is identical."
+  "det_eq_of_horizontal re-proves MatrixHorizontalLift.matrixLift_det_conserved on a window [c, d] instead of shifting time into [0, T]; the mechanism is identical.",
+  "Live-feed wording: the explain event e218799c says parallel transport must stay in SU(N) 'on a curved or patched space' and that the theorem 'proves exactly that'. Only the patched part is proved: 'curved' should be read as patched over a flat real normed base. emit.sh cuts every message at 600 characters, and this one is cut mid-sentence at 'the lab supplies ', so its scope clause is incomplete in the feed. Events are append-only and were not edited; if re-emitted, 'curved' is dropped.",
+  "The repair-round code event abffdd76 is also cut at 600 characters, before its 'local check, pending integration' tag; the short proved event that follows carries the tag.",
+  "Coefficient-grade SU(n)-stay for every finite n in one trivialisation already exists (MatrixHorizontalLift.exists_matrixLift_mem_specialUnitaryGroup, row-sum norm, one interval [0, T]). This module's new content is the atlas grade: chart seams and frame changes. The first version of the module header said SU(n) had been reached only inside one chart; the repair restricts that sentence to the atlas types and cites the coefficient-grade theorem."
  ],
  "uncertainty": [
-  "su_existsUnique uses the ∃! shape of un_existsUnique with an SU(n) conjunct, so its uniqueness clause ranges over sections satisfying both conjuncts. Uniqueness among all horizontal sections is un_existsUnique, and isHorizontal_mem_specialUnitaryGroup shows the conjunct is automatic; the docstring says so. If the integrator prefers a single statement with uniqueness over all horizontal sections, it is a two-line corollary.",
+  "su_existsUnique uses the exists-unique shape of un_existsUnique with an SU(n) conjunct, so its own uniqueness clause ranges over sections satisfying both conjuncts. Repair round: su_existsUnique_horizontal now states the stronger reading in one theorem, (exists-unique horizontal section with start z, uniqueness over all horizontal sections) and (every horizontal section with start z is in SU(n) in every chart containing the base point, at every time). It is a corollary of existsUnique_horizontal and isHorizontal_mem_specialUnitaryGroup; the first conjunct uses only the cover, the trace, frame-change and det-one-start hypotheses act in the second.",
   "The pre-commit sorry-db guard printed a drift WARN (not a block) on the first commit; this worker did not touch .sorry-db (sparse worktree, no sorry added). Reported for the integrator, not investigated.",
-  "Live-feed events: the first two (strategy, code) were sent with --plg-conf 4 and 3, read by emit.sh on a 0-100 scale; they understate the intended confidence (about 70). Later events use the 0-100 scale. The struggle event type is deprecated by emit.sh's schema (it suggests stuck) but was requested by the task."
+  "Live-feed events: three events were sent with --plg-conf on the wrong scale and are stored with analogy_conf on the 0-100 scale as strategy 4 (8dcf22a6), code 3 (118f1015) and insight 4 (761a49e1); they understate the intended confidence (about 70). Every later event, including the repair-round events, uses the 0-100 scale. The first receipt said only two events were affected; a verifier read the event JSON under JOURNAL/events/1061 and found the third. The struggle event type is deprecated by emit.sh's schema (it suggests stuck) but was requested by the task."
  ],
- "events_emitted": 10
+ "events_emitted": 14,
+ "repair_round": {
+  "module_commit": "2ed915d34a71fdbdab6dfbf3be4047b85fdb6d95",
+  "review_findings_addressed": [
+   "receipt uncertainty entry on live-feed confidence scale: now names all three events (strategy 4, code 3, insight 4)",
+   "module header novelty sentence: restricted to the atlas types; cites MatrixHorizontalLift.exists_matrixLift_mem_specialUnitaryGroup and matrixLift_det_one",
+   "explain event e218799c scope: limitation added (curved means patched over a flat normed base; message truncated at 600 characters)",
+   "optional: su_existsUnique_horizontal added (uniqueness among all horizontal sections, every one in SU(n)), instantiated on the SU(2) seam atlas, with StartMutant.drop_start_refuted as its negative control"
+  ],
+  "statements_weakened": "none; no existing theorem statement changed, two theorems added",
+  "pre_commit_hook": "the sorry-db guard printed the same drift WARN as on the first commit (not a block); .sorry-db is outside this sparse worktree and was not touched"
+ }
 }
