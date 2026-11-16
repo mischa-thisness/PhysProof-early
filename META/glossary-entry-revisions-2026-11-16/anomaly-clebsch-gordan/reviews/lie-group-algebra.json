@@ -1,0 +1,152 @@
+{
+ "id": "lie-group-algebra",
+ "entry": {
+  "id": "lie-group-algebra",
+  "title": "Lie group / Lie algebra",
+  "category": {
+   "id": "sec-math",
+   "title": "Mathematical foundations"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">A <strong>Lie group</strong> is a smooth manifold with smooth group multiplication and inversion. For a finite-dimensional real Lie group, its <strong>Lie algebra</strong> can be identified with the tangent space at the identity, equipped with the bracket induced by left-invariant vector fields.</p>\n<p class=\"entry-scope\">The Lie algebra describes infinitesimal structure; it does not by itself determine a group’s global topology. PhysProof’s SU2Irreps uses twice-spin natural-number labels; its equivariant Clebsch–Gordan isomorphism is built by a theorem rather than assumed by an axiom, from $SU(2)$ matrices acting on homogeneous polynomials, without constructing an $\\mathfrak{su}(2)$ Lie-algebra action.</p>\n<!--P:lie-group-algebra--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A group describes finite symmetry motions; its Lie algebra describes their infinitesimal directions and how those directions fail to commute. Locally similar motion rules can belong to globally different groups.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean\" target=\"_blank\" rel=\"noopener\">LieGroup.lean</a>, <a href=\"https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean\" target=\"_blank\" rel=\"noopener\">LeftInvariantDerivation.lean</a>, <code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code> with the <code>SU2Polynomial*.lean</code> construction chain.</p>\n",
+  "match_terms": [
+   "Lie group",
+   "Lie groups",
+   "Lie algebra",
+   "Lie algebras"
+  ],
+  "source_references": [
+   "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean",
+   "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean",
+   "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+   "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+   "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-16",
+   "scope": "Revision of an existing entry: the scope sentences that called proved results axioms were replaced and checked against the cited local sources for overclaim (trace identity versus quantum anomaly, constructed representations versus classification, retained 'placeholder' and '_axiom' names); the definition paragraph, analogy and matching phrases are unchanged."
+  },
+  "review": {
+   "date": "2026-11-16",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean",
+   "sources": [
+    "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+    "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean"
+   ],
+   "scope": "Direct inspection, at the recorded revision, of the local definitions, theorem statements, docstrings and assert_pure_kernel guards cited in the per-entry evidence, plus single-file Lean elaboration of AnomalyCancellation.lean and SU2Irreps.lean against the main build at that revision, with their #print axioms output recorded in the package receipt. Only sentences that the local sources contradict were rewritten, and the reference line names the files read. External citations support the unchanged general definition and are carried forward from the 2026-10-11 review without re-fetching. No physical validation or axiom census beyond the printed declarations is claimed."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+    "sha256_if_local": "d1c65915e89b0bbf569c45fd5ba5eddde703b0585dfa7053580fa7ed0a236288",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; ClebschGordanDecompHolds (line 682); clebschGordanDecomp (line 735); ClebschGordanEquivariantIso (line 796); algebraicEquiv (line 798); unitaryEquiv (line 804); unitary_equivariant (line 808); labelEquiv (line 818); clebschGordan_equivariant_iso_inhabited_axiom (line 830); clebschGordanDecomp_unconditional (line 846)",
+    "supports": "Twice-spin labels; the dimension-sum identity over clebschGordanRange; ClebschGordanEquivariantIso is a structure with four fields (algebraic Representation.Equiv from the sum representation to the tensor representation, a LinearIsometryEquiv CoupledHilbert to ProductHilbert, its SU(2)-equivariance law, and the bijection Component to clebschGordanRange). clebschGordan_equivariant_iso_inhabited_axiom is a theorem giving an explicit inhabitant for every j1 j2 despite its name. No axiom line in the file; assert_pure_kernel guards the structure and both theorems; Lean elaboration in this review printed [propext, Classical.choice, Quot.sound] for clebschGordan_equivariant_iso_inhabited_axiom and clebschGordanDecomp_unconditional."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+    "sha256_if_local": "8f7eac94c67b4f25a39d6a291b6414abd868e5ebf833792b29ebf94532d138da",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; SpinLabel (line 35); spinDim (line 41); clebschGordanRange (line 47); SU2 (line 63); Homogeneous (line 65); Vec (line 67); action (line 183)",
+    "supports": "SU2 = SpecialUnitaryGroup 2; degree-n homogeneous polynomials in two variables with the substitution action, identified with coefficient vectors Vec n = Fin (n+1) -> C in monomial coordinates; clebschGordanRange is |j1-j2|, |j1-j2|+2, ..., j1+j2 in twice-spin labels."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+    "sha256_if_local": "1085768d67beda92de2a545ecbf10f82e584a252f060016e21e754ed1007063e",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; normalizedRepresentation (line 210); normalizedRepresentation_irreducible (line 338)",
+    "supports": "The binomially normalized (unitary) polynomial representation and its irreducibility for every n."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+    "sha256_if_local": "c31b64826e55dffd2a363c76abfbe2af88d59ee6482e766e3a30cf3aa17038e9",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; tensorRepresentation (line 43); sumRepresentation (line 232); equivariantEquiv (line 253); componentLabelEquiv (line 302)",
+    "supports": "Tensor representation of degrees n and m; direct sum of normalized degree n+m-2r representations; the algebraic equivariant equivalence (bijective sum of intertwiners); the label bijection."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+    "sha256_if_local": "12832099e70cdda1288fbc30316ba224937e448ab652ecd5b816a28daae4a7d8",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; ProductHilbert (line 28); CoupledHilbert (line 29); productMatrix (line 45); unitaryEquiv (line 416); unitaryEquiv_equivariant (line 467)",
+    "supports": "Finite-dimensional Euclidean coordinate Hilbert spaces, the Kronecker product action, the unitary LinearIsometryEquiv and its equivariance. Its header sentence about a 'foreign-owned opaque CG interface' predates the SU2Irreps migration."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+    "sha256_if_local": "ae7b990aba99c157920fd9e7eb84b81fcb7fa390b9db56306287560ab0cdec03",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "SpecialUnitaryGroup (line 362)",
+    "supports": "SpecialUnitaryGroup n is the subtype of complex n x n matrices with A A^H = 1 and det A = 1."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+    "sha256_if_local": "528bfa34ed1459e927c80428ae80a5b862a3588cd82008ed17ff2988d4b512cd",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; Invariant (line 24); representation_irreducible (line 208)",
+    "supports": "Irreducibility of the raw polynomial action argued with group elements (a circle element and a rational SU(2) matrix); no Lie-algebra object."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+    "sha256_if_local": "9c9b41a745c1bd76a78d2c2cb0027522c9c409ae118537b3edf29071458d98f8",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header",
+    "supports": "Transvectant intertwiners built from polynomial differential operators (polarization), not from a Lie-algebra action; no LieAlgebra, LieRing, LieModule or bracket token in this file (grep in validate-revisions.py)."
+   },
+   {
+    "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LieGroup.lean",
+    "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7 (prior review META/glossary-source-verification-2026-10-11/batches/math/entries/lie-group-algebra.json); carried forward, not re-fetched in this review",
+    "lines_or_sections": "58–80",
+    "supports": "Unchanged general definition, as recorded by the prior review: Smooth group operations define LieGroup.",
+    "prior_recorded_sha256": "2ecc19306d5132c15b9bd988324aa6fc4ce39574648d5b6878bef76a1a8162c0"
+   },
+   {
+    "path_or_url": "https://github.com/leanprover-community/mathlib4/blob/0c154d67103f74be3a0f2c509f72ccbf5be9f2a7/Mathlib/Geometry/Manifold/Algebra/LeftInvariantDerivation.lean",
+    "revision_or_access_date": "Git revision 0c154d67103f74be3a0f2c509f72ccbf5be9f2a7 (prior review META/glossary-source-verification-2026-10-11/batches/math/entries/lie-group-algebra.json); carried forward, not re-fetched in this review",
+    "lines_or_sections": "13–28, 42–49",
+    "supports": "Unchanged general definition, as recorded by the prior review: Lie algebra via left-invariant derivations and precise finite-dimensional real tangent-space interpretation.",
+    "prior_recorded_sha256": "9ba4115ead3056d5a417ae8bb49329c14ef4a76b285c22ea928e4a5b2a805a2d"
+   }
+  ],
+  "findings": [
+   "Stale clause corrected: 'its named equivariant Clebsch-Gordan existence interface still relies on a declared axiom'. At the base revision the interface is a structure inhabited by a theorem with [propext, Classical.choice, Quot.sound].",
+   "Added scope relevant to this entry: the construction uses SU(2) matrices acting on homogeneous polynomials (group action, polynomial differential-operator intertwiners) and builds no su(2) Lie-algebra action. Checked by reading the chain and by a token grep (LieAlgebra, LieRing, LieModule, bracket) over SU2Irreps.lean and the six SU2Polynomial*.lean files, which finds none; SU2Irreps mentions su(2) only in docstrings of numeric ladder-norm formulas.",
+   "Unchanged: the general Lie group / Lie algebra definition and the Mathlib citations (pinned commit 0c154d67), carried forward without re-fetching.",
+   "Previous review was already stale at the base revision (SU2Irreps.lean hash changed)."
+  ],
+  "disposition": "corrected-and-source-reviewed",
+  "changes": [
+   {
+    "old": "PhysProof’s SU2Irreps uses twice-spin natural-number labels, and its named equivariant Clebsch–Gordan existence interface still relies on a declared axiom at the inspected revision.",
+    "new": "PhysProof’s SU2Irreps uses twice-spin natural-number labels; its equivariant Clebsch–Gordan isomorphism is built by a theorem rather than assumed by an axiom, from $SU(2)$ matrices acting on homogeneous polynomials, without constructing an $\\mathfrak{su}(2)$ Lie-algebra action."
+   },
+   {
+    "old": "<code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code>.</p>",
+    "new": "<code>PhysProof/Algebra/LieGroup/SU2Irreps.lean</code> with the <code>SU2Polynomial*.lean</code> construction chain.</p>"
+   }
+  ],
+  "supersedes": {
+   "receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/lie-group-algebra.json",
+    "sha256": "4c0a0995810db59ee96b592bd033bfad92d5a45f46b11b3604837c6eea9e76ea"
+   },
+   "content_sha256": "cef28b58c995088a7b4b6a198659e9a3a6045453a2cfadad2b873ed37d2fca28",
+   "review_date": "2026-10-11",
+   "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+ }
+}

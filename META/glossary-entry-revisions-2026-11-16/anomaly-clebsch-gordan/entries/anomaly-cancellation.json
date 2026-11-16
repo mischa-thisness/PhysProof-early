@@ -1,0 +1,66 @@
+{
+ "id": "anomaly-cancellation",
+ "title": "anomaly cancellation",
+ "category": {
+  "id": "sec-extended",
+  "title": "Physics & information theory (extended)"
+ },
+ "aliases": [],
+ "html": "<p class=\"entry-definition\">Anomaly cancellation is the vanishing of a specified quantum obstruction to a classical symmetry after all relevant contributions are included. Gauge-anomaly cancellation is required for the corresponding gauge description to remain consistent.</p>\n<p class=\"entry-scope\">The anomaly type, dimension, representations and chirality signs must be specified; cancelling a perturbative cubic coefficient is not automatically freedom from every global or mixed anomaly. PhysProof proves arithmetic over recorded SU(5) coefficients and Standard Model hypercharges. For Spin(10) it proves a trace identity on constructed representations: on both irreducible 16-dimensional chiral spinors the symmetric cubic trace of the $\\mathfrak{so}(10)$ action vanishes, while a coordinate generator has quadratic trace $-4$, so this is not the cancellation of a zero action (<code>anomaly_cancels_spin10_spinor</code>; <code>Spin10SpinorAnomalyFreeHolds.placeholder</code> keeps the name of a retired axiom but is a theorem). Neither that trace identity nor the hypercharge-sum identities derive the quantum anomaly or its applicability from a chiral gauge theory.</p>\n<!--P:anomaly-cancellation--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Contributions can cancel like signed entries in a ledger, but the physical derivation must first establish which entries and signs belong in that ledger.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code> with <code>StandardModelGroup.lean</code>, <code>EuclideanSpin10Spinor.lean</code>, <code>EuclideanSpin10SpinorIrreducible.lean</code> and <code>EuclideanSpin10LieAction.lean</code>, <a href=\"https://arxiv.org/html/0802.0634\" target=\"_blank\" rel=\"noopener\">0802.0634</a>.</p>\n",
+ "match_terms": [
+  "anomaly cancellation"
+ ],
+ "source_references": [
+  "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+  "https://arxiv.org/html/0802.0634",
+  "PhysProof/Physics/GUT/StandardModelGroup.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-16",
+  "scope": "Revision of an existing entry: the scope sentences that called proved results axioms were replaced and checked against the cited local sources for overclaim (trace identity versus quantum anomaly, constructed representations versus classification, retained 'placeholder' and '_axiom' names); the definition paragraph, analogy and matching phrases are unchanged."
+ },
+ "review": {
+  "date": "2026-11-16",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+  "sources": [
+   "PhysProof/Physics/GUT/StandardModelGroup.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+   "https://arxiv.org/html/0802.0634"
+  ],
+  "scope": "Direct inspection, at the recorded revision, of the local definitions, theorem statements, docstrings and assert_pure_kernel guards cited in the per-entry evidence, plus single-file Lean elaboration of AnomalyCancellation.lean and SU2Irreps.lean against the main build at that revision, with their #print axioms output recorded in the package receipt. Only sentences that the local sources contradict were rewritten, and the reference line names the files read. External citations support the unchanged general definition and are carried forward from the 2026-10-11 review without re-fetching. No physical validation or axiom census beyond the printed declarations is claimed.",
+  "schema_version": 2,
+  "content_sha256": "7748a964a38c3a4dc50bbe08b816b2e3b3b4dc35445afae03efe8f0de99d82ec",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/anomaly-clebsch-gordan/reviews/anomaly-cancellation.json",
+   "sha256": "ea8df631e80e254e31ebf161ff20daa048d4c30f86404217fb87b976c317ab05"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+    "sha256": "95ea612111387811637118d374942691052f75667081544a85bbd418a7538820"
+   },
+   {
+    "path": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+    "sha256": "b925095c4b6caf009564e0791edb05850a8169a4e7529ddc423abdfe9b228e47"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "sha256": "6cb91ae3476818d3908998a72954e814a2759406e4d8fc57a8dfa7a12818a58e"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+    "sha256": "f0374cd304924785c339f4ee9eeb01ca644fe403920aaaf4a59fc22a6bc94446"
+   }
+  ]
+ }
+}

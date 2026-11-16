@@ -1,0 +1,112 @@
+{
+ "id": "anomaly-cancellation",
+ "entry": {
+  "id": "anomaly-cancellation",
+  "title": "anomaly cancellation",
+  "category": {
+   "id": "sec-extended",
+   "title": "Physics & information theory (extended)"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">Anomaly cancellation is the vanishing of a specified quantum obstruction to a classical symmetry after all relevant contributions are included. Gauge-anomaly cancellation is required for the corresponding gauge description to remain consistent.</p>\n<p class=\"entry-scope\">The anomaly type, dimension, representations and chirality signs must be specified; cancelling a perturbative cubic coefficient is not automatically freedom from every global or mixed anomaly. PhysProof proves arithmetic over recorded SU(5) coefficients and Standard Model hypercharges. For Spin(10) it proves a trace identity on constructed representations: on both irreducible 16-dimensional chiral spinors the symmetric cubic trace of the $\\mathfrak{so}(10)$ action vanishes, while a coordinate generator has quadratic trace $-4$, so this is not the cancellation of a zero action (<code>anomaly_cancels_spin10_spinor</code>; <code>Spin10SpinorAnomalyFreeHolds.placeholder</code> keeps the name of a retired axiom but is a theorem). Neither that trace identity nor the hypercharge-sum identities derive the quantum anomaly or its applicability from a chiral gauge theory.</p>\n<!--P:anomaly-cancellation--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Contributions can cancel like signed entries in a ledger, but the physical derivation must first establish which entries and signs belong in that ledger.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code> with <code>StandardModelGroup.lean</code>, <code>EuclideanSpin10Spinor.lean</code>, <code>EuclideanSpin10SpinorIrreducible.lean</code> and <code>EuclideanSpin10LieAction.lean</code>, <a href=\"https://arxiv.org/html/0802.0634\" target=\"_blank\" rel=\"noopener\">0802.0634</a>.</p>\n",
+  "match_terms": [
+   "anomaly cancellation"
+  ],
+  "source_references": [
+   "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+   "https://arxiv.org/html/0802.0634",
+   "PhysProof/Physics/GUT/StandardModelGroup.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-16",
+   "scope": "Revision of an existing entry: the scope sentences that called proved results axioms were replaced and checked against the cited local sources for overclaim (trace identity versus quantum anomaly, constructed representations versus classification, retained 'placeholder' and '_axiom' names); the definition paragraph, analogy and matching phrases are unchanged."
+  },
+  "review": {
+   "date": "2026-11-16",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+   "sources": [
+    "PhysProof/Physics/GUT/StandardModelGroup.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+    "https://arxiv.org/html/0802.0634"
+   ],
+   "scope": "Direct inspection, at the recorded revision, of the local definitions, theorem statements, docstrings and assert_pure_kernel guards cited in the per-entry evidence, plus single-file Lean elaboration of AnomalyCancellation.lean and SU2Irreps.lean against the main build at that revision, with their #print axioms output recorded in the package receipt. Only sentences that the local sources contradict were rewritten, and the reference line names the files read. External citations support the unchanged general definition and are carried forward from the 2026-10-11 review without re-fetching. No physical validation or axiom census beyond the printed declarations is claimed."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+    "sha256_if_local": "95ea612111387811637118d374942691052f75667081544a85bbd418a7538820",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; anomaly_antifundamental (line 190); anomaly_antisymmetric (line 197); anomaly_cancels_su5 (line 239); Spin10SpinorAnomalyFreeHolds (line 335); anomaly_cancels_spin10_spinor (line 349); Spin10SpinorAnomalyFreeHolds.placeholder (line 358); gravitational_anomaly_cancels (line 284); gravitational_anomaly_cancels' (line 295); spin10_anomaly_quadratic_control (line 362)",
+    "supports": "SU(5): recorded coefficients -1 (anti-fundamental) and N-4 (antisymmetric square) summed at N=5 by simp; the docstring discloses a construction tautology. Spin(10): Spin10SpinorAnomalyFreeHolds is a def (a concrete Prop): for each chirality b, finrank 16, Representation.IsIrreducible of chiralRep b, and trace(rho(A)(rho(B)rho(C)+rho(C)rho(B)))=0 for all A,B,C in So10 with rho = chiralMatrixAction b. anomaly_cancels_spin10_spinor proves it from the three constructed facts; Spin10SpinorAnomalyFreeHolds.placeholder is a theorem equal to it ('introduces no assumption'). No axiom line in the file; assert_pure_kernel guards both. Lean elaboration in this review printed [propext, Classical.choice, Quot.sound] for anomaly_cancels_spin10_spinor and for .placeholder. gravitational_anomaly_cancels' sums colorDim * weakIsospinDim * hypercharge over the six SMFieldType values to zero; spin10_anomaly_quadratic_control gives trace -4."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+    "sha256_if_local": "b925095c4b6caf009564e0791edb05850a8169a4e7529ddc423abdfe9b228e47",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "SMFieldType (line 404); hypercharge (line 428); colorDim (line 440); weakIsospinDim (line 452)",
+    "supports": "Recorded hypercharges 1/6, 2/3, -1/3, -1/2, -1, 0 and the color and isospin multiplicities used by gravitational_anomaly_cancels'."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "sha256_if_local": "6cb91ae3476818d3908998a72954e814a2759406e4d8fc57a8dfa7a12818a58e",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; DiracSpace (line 16); chiral (line 188); chiralRep (line 216); chiral_dimension (line 244)",
+    "supports": "The 32-dimensional complex Dirac space from signed bit flips, the two chiral subspaces, the group representations chiralRep b of EuclideanSpin.Spin 10 on them, and finrank 16 of each chirality."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "sha256_if_local": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; chiralRep_isIrreducible (line 156)",
+    "supports": "Representation.IsIrreducible (chiralRep b) for both chiralities, guarded by assert_pure_kernel; the header line about the 'original opaque anomaly interface' predates AnomalyCancellation's migration."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+    "sha256_if_local": "f0374cd304924785c339f4ee9eeb01ca644fe403920aaaf4a59fc22a6bc94446",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; So10 (line 28); chiralLieHom (line 222); chiralMatrixAction (line 256); chiralMatrixAction_cubic (line 278); chiral_quadratic_control (line 407); chiral_rotation_derivative (line 420)",
+    "supports": "So10 is Mathlib's real skew-symmetric 10x10 Lie algebra; chiralLieHom b is a real Lie algebra homomorphism into the endomorphisms of chirality b and chiralMatrixAction b its 16x16 matrix; the symmetric cubic trace vanishes for all A,B,C; a coordinate generator has quadratic trace -4; the generator is the derivative of the constructed Spin rotation curve. The header says no canonical tangent identification of the Spin group is asserted, and its 'original anomaly interface remains unchanged' line is stale with respect to AnomalyCancellation.lean."
+   },
+   {
+    "path_or_url": "https://arxiv.org/html/0802.0634",
+    "revision_or_access_date": "accessed 2026-10-11 (prior review META/glossary-source-verification-2026-10-11/batches/math/entries/anomaly-cancellation.json); carried forward, not re-fetched in this review",
+    "lines_or_sections": "§7.1 equation7.1; §7.2; §7.3.1",
+    "supports": "Unchanged general definition, as recorded by the prior review: Additive fermionic contributions, opposite chirality signs, relevant representations and model-specific cancellation."
+   }
+  ],
+  "findings": [
+   "Stale claim corrected: 'the Spin(10) spinor result is an opaque axiom'. Same source facts as the anomaly entry; the replacement adds the nonzero quadratic control (chiral_quadratic_control: trace -4 for a coordinate generator), which shows the cubic vanishing is not that of a zero action.",
+   "Re-verified, not broadened: gravitational_anomaly_cancels' sums colorDim x weakIsospinDim x hypercharge over the six SMFieldType values (hypercharges 1/6, 2/3, -1/3, -1/2, -1, 0 in StandardModelGroup.lean), giving 1+2-1-1-1+0=0. The sum adds the right-handed hypercharges without the sign flip that converts them to left-handed Weyl fields, unlike the module docstring's 'over all left-handed Weyl fermions'. It still equals zero because the left-handed sum (1-1) and the right-handed sum (2-1-1+0) vanish separately, so the signed sum also vanishes; the file does not state the signed sum. Advisory source note; the entry keeps only the neutral phrase 'hypercharge-sum identities'.",
+   "Kept: the hypercharge identities and the trace identity do not derive the quantum anomaly or its applicability; the first sentence on global and mixed anomalies is unchanged.",
+   "Previous review was already stale at the base revision (AnomalyCancellation.lean hash changed)."
+  ],
+  "disposition": "corrected-and-source-reviewed",
+  "changes": [
+   {
+    "old": "PhysProof proves arithmetic over recorded coefficients, while the Spin(10) spinor result is an opaque axiom. Its hypercharge-sum identities alone do not derive the quantum anomaly coefficients or their applicability.",
+    "new": "PhysProof proves arithmetic over recorded SU(5) coefficients and Standard Model hypercharges. For Spin(10) it proves a trace identity on constructed representations: on both irreducible 16-dimensional chiral spinors the symmetric cubic trace of the $\\mathfrak{so}(10)$ action vanishes, while a coordinate generator has quadratic trace $-4$, so this is not the cancellation of a zero action (<code>anomaly_cancels_spin10_spinor</code>; <code>Spin10SpinorAnomalyFreeHolds.placeholder</code> keeps the name of a retired axiom but is a theorem). Neither that trace identity nor the hypercharge-sum identities derive the quantum anomaly or its applicability from a chiral gauge theory."
+   },
+   {
+    "old": "Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code>, ",
+    "new": "Source review: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code> with <code>StandardModelGroup.lean</code>, <code>EuclideanSpin10Spinor.lean</code>, <code>EuclideanSpin10SpinorIrreducible.lean</code> and <code>EuclideanSpin10LieAction.lean</code>, "
+   }
+  ],
+  "supersedes": {
+   "receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/anomaly-cancellation.json",
+    "sha256": "6cf0e842adadadccba5dd18bc219077676b47214ce2f45f4832df6a3f5757026"
+   },
+   "content_sha256": "eb2688abc6d5bc3a687aa2b1a718d97bad9b0ebb06c2b559755a5544d6ac0a8b",
+   "review_date": "2026-10-11",
+   "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+  }
+ }
+}
