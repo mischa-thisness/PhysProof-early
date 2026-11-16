@@ -1,12 +1,8 @@
-'PhysProof.SchwartzSpecObstruction.ae_eq_of_laplace_one_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PhysProof.SchwartzSpecObstruction.proj_singleton_apply_eq_self_of_ae' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-.scratch-work/MutantEigenAtTwoM.lean:138:39: error: Application type mismatch: The argument
-  hlap 1 ?m.454
+.scratch-work/MutantEigenAtTwoM.lean:198:33: error: Application type mismatch: The argument
+  hlap 1 ?m.369
 has type
   ∫ (t : ℝ), Real.exp (-(1 * t)) ∂μ = Real.exp (-m * 1) * c
 but is expected to have type
-  ∫ (t : ℝ), Real.exp (-(1 * t)) ∂μ = Real.exp (-(2 * m) * 1) * c
+  ∫ (t : ℝ), Real.exp (-(1 * t)) ∂E.scalarPVMMeasureB (R f) = Real.exp (-(2 * m) * 1) * c
 in the application
-  ae_eq_of_laplace_one_two hsupp hc (hlap 1 ?m.454)
+  ae_eq_of_laplace_one_two hc (hlap 1 ?m.369)
