@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import PhysProof.Physics.QFT.Constructive.TransferMatrix
 import PhysProof.Physics.QFT.Constructive.WilsonPositivePairing
+import PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot
+import PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -28,7 +30,9 @@ bounded operator on `L²` of normalized product Haar, with boundedness, self-adj
 positivity under a reflection-positivity hypothesis, and a `CFC.sqrt` square root. This module
 is that groundwork. It adds new declarations only; `SpatialLatticeHilbert`, `transferMatrix`,
 the axiom and every existing statement are untouched, and nothing here retires or uses the
-axiom (every theorem below is pinned by `assert_pure_kernel`).
+axiom. Every named declaration below, theorem or definition, is pinned by
+`assert_pure_kernel` in the guard block at the end of the file (the two anonymous `local
+instance` declarations for the functional calculus are not named and so not guarded).
 
 ## What is proved
 
@@ -42,8 +46,10 @@ axiom (every theorem below is pinned by `assert_pure_kernel`).
    (`kernelOp_isPositive_iff_simpleFunc`, a density argument), and equivalently to the
    in-tree real predicate `WilsonPositivePairing.ScalarPositive` over bounded measurable real
    test functions (`kernelOp_isPositive_iff_scalarPositive`).
-   For a real continuous `g`, multiplication `mulOp ν g` is a bounded self-adjoint operator,
-   and a kernel of the form `g x * k₀ (x, y) * g y` is the operator product
+   For a real continuous `g`, multiplication `mulOp ν g` is a bounded self-adjoint operator;
+   it is the in-tree `UnboundedOperator.mulL2` at the symbol `g` (`mulOp_eq_mulL2`, an
+   equality of operators), kept under its own name only for the continuous-symbol API used
+   here. A kernel of the form `g x * k₀ (x, y) * g y` is the operator product
    `mulOp g ∘ kernelOp k₀ ∘ mulOp g` (`kernelOp_eq_mulOp_comp`), so positivity of `k₀`
    transfers (`kernelOp_isPositive_of_sandwich`).
 
@@ -60,10 +66,14 @@ axiom (every theorem below is pinned by `assert_pure_kernel`).
      `transferL2_isPositive_iff_simpleFunc`, `transferL2_isPositive_iff_scalarPositive`.
    * `sqrtTransferL2 := CFC.sqrt (transferL2 …)`: always nonnegative; when the transfer
      operator is positive it squares back to it (`sqrtTransferL2_mul_self`), gives
-     `T = A† A` (`transferL2_eq_adjoint_mul_sqrt`) and is the unique positive square root
+     `T = A† A` (`transferL2_eq_adjoint_mul_sqrt`, the factorization shape RQ-4 asks for,
+     conditional on positivity) and is the unique positive square root
      (`sqrtTransferL2_unique`); otherwise it is Mathlib's junk value `0`
      (`sqrtTransferL2_of_not_isPositive`). `transferL2_isPositive_iff_exists_sqrt`:
      the transfer operator is positive iff it has exactly one positive square root.
+   * `transferL2_ne_zero`: the transfer operator is never the zero operator (its form at the
+     constant state is `∫∫ exp (-β S) > 0`), so `sqrtTransferL2_ne_zero` holds whenever it is
+     positive: the square root is not the junk value in the positive case.
 
 3. **Osterwalder–Seiler half-sandwich.** For an action `s U / 2 + K U V + s V / 2` the
    operator is `M ∘ T_K ∘ M` with `M` multiplication by `exp (-β s / 2)`
@@ -84,6 +94,16 @@ axiom (every theorem below is pinned by `assert_pure_kernel`).
    (`wilsonTemporalGauge_transferL2_isPositive`, `wilsonTemporalGauge_existsUnique_sqrt`).
    `wilsonTemporalGaugeOS` packages it as an `OSKernelDecomposition` when `s ≥ 0`.
 
+## Relation to in-tree constructions
+
+* `WilsonTransferL2.transfer` and `WilsonTransferL2.sqrtTransfer`
+  (`WilsonTransferL2.lean`, `WilsonTransferL2SquareRoot.lean`) build the same kind of L²
+  integral operator and its `CFC.sqrt` for one specific kernel, the glued Wilson kernel on the
+  side-four torus. `kernelOp` is the general construction for any continuous real kernel, and
+  the precedent is an instance of it: `wilsonTransferL2_transfer_eq_kernelOp` and
+  `wilsonTransferL2_sqrtTransfer_eq_sqrt_kernelOp` are operator equalities, not analogies.
+* `mulOp` is `UnboundedOperator.mulL2` at a continuous real symbol (`mulOp_eq_mulL2`).
+
 ## Controls
 
 * Coupling: at `N = 2`, one link, the kinetic action is not of the separated form
@@ -96,11 +116,21 @@ axiom (every theorem below is pinned by `assert_pure_kernel`).
   `(e⁻¹ - e) / 2 < 0`) and has no positive square root
   (`kernelOp_boolAntiKernel_no_positive_sqrt`). Symmetry alone does not give positivity, so
   the positivity hypotheses above carry weight.
+* Refutations of the weakened statements, proved as negations:
+  `not_forall_symmetric_kernelOp_isPositive` (a positivity hypothesis cannot be replaced by
+  symmetry: "every symmetric continuous kernel gives a positive operator" is false) and
+  `not_forall_kernelOp_isPositive_of_sandwich_without_h₀` (`kernelOp_isPositive_of_sandwich`
+  without its hypothesis `h₀` is false, already at `g = 1`).
+* Non-vacuity: `transferL2_ne_zero` and, at the SU(N) instance,
+  `wilsonKinetic_sqrtTransferL2_ne_zero`, so the square-root statements there are not facts
+  about the zero operator.
 
 ## What is not proved (scope)
 
 * The degenerate axiom `transferMatrix_spectral_square_root_exists` is not retired, not
   restated and not used; its consumer `transferMatrix_positive_unconditional` is unchanged.
+  RQ-4 also asks for that consumer and the Path-β lemmas to be restated over the L² operator;
+  neither is done here, so this module is groundwork for RQ-4, not its delivery.
 * Positivity is conditional in general (the `Bool` control shows it can fail for a symmetric
   kernel). It is unconditional here only for the temporal-gauge kinetic term above.
 * No compactness (Hilbert–Schmidt), no spectral decomposition, no eigenvalues, no spectral
@@ -166,7 +196,9 @@ theorem norm_mulLinear_le (g : C(X, ℝ)) (f : Lp ℂ 2 ν) :
   exact mul_le_mul_of_nonneg_right (g.norm_coe_le_norm x) (norm_nonneg _)
 
 variable (ν) in
-/-- **The bounded multiplication operator** by a continuous real function `g`. -/
+/-- **The bounded multiplication operator** by a continuous real function `g`. This is the
+in-tree `UnboundedOperator.mulL2` specialised to the continuous real symbol `g`
+(`mulOp_eq_mulL2` below proves the operator equality). -/
 def mulOp (g : C(X, ℝ)) : Lp ℂ 2 ν →L[ℂ] Lp ℂ 2 ν :=
   (mulLinear ν g).mkContinuous ‖g‖ (norm_mulLinear_le g)
 
@@ -184,6 +216,26 @@ theorem mulOp_isSelfAdjoint (g : C(X, ℝ)) : IsSelfAdjoint (mulOp ν g) := by
   rw [h1, h2, RCLike.inner_apply', RCLike.inner_apply']
   simp only [map_mul, Complex.conj_ofReal]
   ring
+
+omit [BorelSpace X] in
+/-- The symbol bound that `UnboundedOperator.mulL2` asks for, at a continuous real `g`. -/
+theorem ae_norm_symbol_le (g : C(X, ℝ)) : ∀ᵐ x ∂ν, ‖(g x : ℂ)‖ ≤ ‖g‖ :=
+  Filter.Eventually.of_forall fun x => by
+    rw [Complex.norm_real]
+    exact g.norm_coe_le_norm x
+
+/-- **`mulOp` is the in-tree multiplication operator.** As bounded operators,
+`mulOp ν g = UnboundedOperator.mulL2` with symbol `x ↦ (g x : ℂ)` and bound `‖g‖`. -/
+theorem mulOp_eq_mulL2 (g : C(X, ℝ)) :
+    mulOp ν g = UnboundedOperator.mulL2 (φ := fun x => (g x : ℂ))
+      (Complex.continuous_ofReal.comp g.continuous).measurable (ae_norm_symbol_le g)
+      (norm_nonneg g) := by
+  ext1 f
+  apply Lp.ext
+  filter_upwards [mulOp_coeFn g f, UnboundedOperator.mulL2_coeFn (φ := fun x => (g x : ℂ))
+    (Complex.continuous_ofReal.comp g.continuous).measurable (ae_norm_symbol_le g)
+    (norm_nonneg g) f] with x h1 h2
+  rw [h1, h2]
 
 end MultiplicationOperator
 
@@ -550,6 +602,42 @@ theorem kernelOp_isPositive_iff_scalarPositive (k : C(X × X, ℝ))
 
 end KernelOperator
 
+/-! ## The glued Wilson L² operator is an instance of `kernelOp` -/
+
+section WilsonGluedPrecedent
+
+variable {N : ℕ} (ν₀ : Fin 4)
+
+/-- The glued Wilson kernel of `WilsonTransferL2` as a continuous function on pairs. -/
+def wilsonGluedKernel (β : ℝ) :
+    C(WilsonLinkHaar.HalfConfig N ν₀ × WilsonLinkHaar.HalfConfig N ν₀, ℝ) :=
+  ⟨fun p => WilsonTransferL2.kernel ν₀ β p.1 p.2, WilsonTransferL2.continuous_kernel ν₀ β⟩
+
+/-- **Precedent as an instance.** The interacting glued Wilson operator
+`WilsonTransferL2.transfer` is `kernelOp` of its kernel on normalized product Haar. -/
+theorem wilsonTransferL2_transfer_eq_kernelOp {β : ℝ} (hβ : 0 ≤ β) :
+    WilsonTransferL2.transfer (N := N) ν₀ hβ =
+      kernelOp (WilsonLinkHaar.halfMeasure N ν₀) (wilsonGluedKernel ν₀ β) := by
+  ext1 f
+  apply Lp.ext
+  filter_upwards [WilsonTransferL2.transfer_coeFn ν₀ hβ f,
+    kernelOp_coeFn (wilsonGluedKernel (N := N) ν₀ β) f] with X h1 h2
+  rw [h1, h2, WilsonTransferL2.applyFn_eq_integral]
+  rfl
+
+local instance : NonUnitalIsometricContinuousFunctionalCalculus ℝ
+    (WilsonTransferL2.State N ν₀ →L[ℂ] WilsonTransferL2.State N ν₀) IsSelfAdjoint :=
+  IsSelfAdjoint.instNonUnitalIsometricContinuousFunctionalCalculus
+
+/-- The precedent's square root `WilsonTransferL2.sqrtTransfer` is `CFC.sqrt` of `kernelOp`
+of the glued kernel, the same construction as `sqrtTransferL2`. -/
+theorem wilsonTransferL2_sqrtTransfer_eq_sqrt_kernelOp {β : ℝ} (hβ : 0 ≤ β) :
+    WilsonTransferL2.sqrtTransfer (N := N) ν₀ hβ =
+      CFC.sqrt (kernelOp (WilsonLinkHaar.halfMeasure N ν₀) (wilsonGluedKernel ν₀ β)) := by
+  rw [WilsonTransferL2.sqrtTransfer, wilsonTransferL2_transfer_eq_kernelOp]
+
+end WilsonGluedPrecedent
+
 /-! ## The transfer matrix on L² of slice configurations -/
 
 section Transfer
@@ -703,8 +791,10 @@ theorem sqrtTransferL2_of_not_isPositive {n : ℕ} (β : ℝ) (S : (Fin n → G)
     sqrtTransferL2 (μ := μ) β S hS = 0 :=
   CFC.sqrt_of_not_nonneg fun h => hpos (ContinuousLinearMap.nonneg_iff_isPositive.mp h)
 
-/-- **The restated RQ-4 factorization**: a positive transfer operator is `A† A` with `A` its
-positive square root, a bounded linear operator on the L² completion. -/
+/-- The factorization shape RQ-4 asks for, conditional on positivity of the transfer
+operator (`hpos`): it is then `A† A` with `A` its positive square root, a bounded linear
+operator on L². This is groundwork only: the axiom `transferMatrix_spectral_square_root_exists`
+and its consumers are not restated here. -/
 theorem transferL2_eq_adjoint_mul_sqrt {n : ℕ} (β : ℝ) (S : (Fin n → G) → (Fin n → G) → ℝ)
     (hS : Continuous (Function.uncurry S)) (hpos : (transferL2 μ β S hS).IsPositive) :
     transferL2 μ β S hS =
@@ -727,6 +817,46 @@ theorem transferL2_isPositive_iff_exists_sqrt {n : ℕ} (β : ℝ)
     rw [← hsq]
     have h := (ContinuousLinearMap.isPositive_adjoint_comp_self A)
     rwa [hA.isSelfAdjoint.adjoint_eq] at h
+
+/-- **Non-vacuity.** The transfer operator is never the zero operator: its form at the
+constant state `1` is `∫∫ exp (-β S) > 0`. -/
+theorem transferL2_ne_zero {n : ℕ} (β : ℝ) (S : (Fin n → G) → (Fin n → G) → ℝ)
+    (hS : Continuous (Function.uncurry S)) : transferL2 μ β S hS ≠ 0 := by
+  intro h0
+  set ν := sliceMeasure μ n
+  let one : Lp ℂ 2 ν := Lp.const 2 ν (1 : ℂ)
+  have hinner := inner_transferL2_eq_integral β S hS one one
+  rw [h0, zero_apply, inner_zero_right] at hinner
+  have hcongr : (∫ p : (Fin n → G) × (Fin n → G),
+      conj (one p.1) * (Real.exp (-β * S p.1 p.2) : ℂ) * one p.2 ∂ν.prod ν) =
+      ((∫ p : (Fin n → G) × (Fin n → G), Real.exp (-β * S p.1 p.2) ∂ν.prod ν : ℝ) : ℂ) := by
+    rw [← integral_complex_ofReal]
+    apply integral_congr_ae
+    filter_upwards [Measure.quasiMeasurePreserving_fst.ae_eq_comp (Lp.coeFn_const (p := 2)
+      (μ := ν) (c := (1 : ℂ))), Measure.quasiMeasurePreserving_snd.ae_eq_comp
+      (Lp.coeFn_const (p := 2) (μ := ν) (c := (1 : ℂ)))] with p h1 h2
+    change one p.1 = 1 at h1
+    change one p.2 = 1 at h2
+    rw [h1, h2]
+    simp
+  rw [hcongr] at hinner
+  have hint : Integrable (fun p : (Fin n → G) × (Fin n → G) => Real.exp (-β * S p.1 p.2))
+      (ν.prod ν) :=
+    (transferKernel β S hS).continuous.integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _) |>.congr (Filter.Eventually.of_forall fun _ => rfl)
+  have hpos := integral_exp_pos (μ := ν.prod ν) (f := fun p => -β * S p.1 p.2) hint
+  have := congrArg Complex.re hinner
+  simp only [Complex.zero_re, Complex.ofReal_re] at this
+  linarith
+
+/-- For a positive transfer operator the CFC square root is not the junk value `0`. -/
+theorem sqrtTransferL2_ne_zero {n : ℕ} (β : ℝ) (S : (Fin n → G) → (Fin n → G) → ℝ)
+    (hS : Continuous (Function.uncurry S)) (hpos : (transferL2 μ β S hS).IsPositive) :
+    sqrtTransferL2 (μ := μ) β S hS ≠ 0 := by
+  intro h
+  have hsq := sqrtTransferL2_mul_self β S hS hpos
+  rw [h, zero_mul] at hsq
+  exact transferL2_ne_zero β S hS hsq.symm
 
 /-! ### Half-sandwich actions `s U / 2 + K U V + s V / 2` -/
 
@@ -868,7 +998,7 @@ theorem continuous_normalizedTrace (N : ℕ) : Continuous (normalizedTrace (N :=
 theorem continuous_kineticTerm (N n : ℕ) (l : Fin n) :
     Continuous (fun p : (Fin n → GaugeGroup N) × (Fin n → GaugeGroup N) =>
       1 - normalizedTrace (p.1 l * (p.2 l)⁻¹)) :=
-  continuous_const.sub ((continuous_normalizedTrace N).comp
+  continuous_const.sub ((TransferMatrixL2.continuous_normalizedTrace N).comp
     (((continuous_apply l).comp continuous_fst).mul
       ((continuous_apply l).comp continuous_snd).inv))
 
@@ -923,6 +1053,12 @@ theorem wilsonKinetic_transferL2_isPositive (N n : ℕ) {β : ℝ} (hβ : 0 ≤ 
       (continuous_wilsonKineticAction N n)).IsPositive :=
   (transferL2_isPositive_iff_scalarPositive β _ _ (wilsonKineticAction_symm N n)).mpr
     (scalarPositive_wilsonKinetic N n hβ)
+
+/-- At the SU(N) kinetic instance the CFC square root is a nonzero positive operator. -/
+theorem wilsonKinetic_sqrtTransferL2_ne_zero (N n : ℕ) {β : ℝ} (hβ : 0 ≤ β) :
+    sqrtTransferL2 (μ := suHaar N) β (wilsonKineticAction N n)
+      (continuous_wilsonKineticAction N n) ≠ 0 :=
+  sqrtTransferL2_ne_zero β _ _ (wilsonKinetic_transferL2_isPositive N n hβ)
 
 /-- **Positivity of the temporal-gauge SU(N) transfer operator.** For `0 ≤ β` and any
 continuous potential `s` on slice configurations, the L² transfer operator with action
@@ -993,7 +1129,7 @@ def boolAntiKernel : C(Bool × Bool, ℝ) :=
 /-- The uniform probability measure on `Bool`. -/
 def boolUniform : Measure Bool := (2⁻¹ : ℝ≥0∞) • Measure.count
 
-instance : IsProbabilityMeasure boolUniform :=
+instance isProbabilityMeasure_boolUniform : IsProbabilityMeasure boolUniform :=
   ⟨by
     rw [boolUniform, Measure.smul_apply, Measure.count_univ, ENat.card_eq_coe_fintype_card,
       Fintype.card_bool, smul_eq_mul]
@@ -1039,6 +1175,23 @@ theorem kernelOp_boolAntiKernel_no_positive_sqrt :
   have h := ContinuousLinearMap.isPositive_adjoint_comp_self A
   rwa [hA.isSelfAdjoint.adjoint_eq] at h
 
+/-- **Refutation of the weakened criterion.** "Every symmetric continuous kernel gives a
+positive operator" is false, so the positivity hypotheses of this module cannot be dropped in
+favour of symmetry. -/
+theorem not_forall_symmetric_kernelOp_isPositive :
+    ¬ ∀ k : C(Bool × Bool, ℝ), (∀ x y, k (x, y) = k (y, x)) →
+        (kernelOp boolUniform k).IsPositive := fun h =>
+  kernelOp_boolAntiKernel_not_isPositive (h _ boolAntiKernel_symm)
+
+/-- **Refutation of the mutant sandwich lemma.** `kernelOp_isPositive_of_sandwich` without its
+hypothesis `h₀` is false, already at `g = 1` and `k₀ = k = boolAntiKernel`. -/
+theorem not_forall_kernelOp_isPositive_of_sandwich_without_h₀ :
+    ¬ (∀ (g : C(Bool, ℝ)) (k₀ k : C(Bool × Bool, ℝ)),
+        (∀ x y, k (x, y) = g x * k₀ (x, y) * g y) → (kernelOp boolUniform k).IsPositive) := by
+  intro h
+  exact kernelOp_boolAntiKernel_not_isPositive
+    (h 1 boolAntiKernel boolAntiKernel (fun x y => by simp))
+
 end NegativeControl
 
 /-! ## Concrete instances -/
@@ -1054,7 +1207,8 @@ def singleLinkPotential (N n : ℕ) (U : Fin n → GaugeGroup N) : ℝ :=
 
 theorem continuous_singleLinkPotential (N n : ℕ) : Continuous (singleLinkPotential N n) :=
   continuous_finsetSum Finset.univ fun l _ =>
-    continuous_const.sub ((continuous_normalizedTrace N).comp (continuous_apply l))
+    continuous_const.sub ((TransferMatrixL2.continuous_normalizedTrace N).comp
+      (continuous_apply l))
 
 -- SU(2), one link, β = 1, zero potential: the kinetic transfer operator is positive.
 example : (transferL2 (suHaar 2) 1 (fun U V => (0 : ℝ) / 2 + wilsonKineticAction 2 1 U V + 0 / 2)
@@ -1084,6 +1238,18 @@ example (f : SliceState (suHaar 2) ((2 - 1) * 1 ^ (2 - 1))) :
 example : (wilsonTemporalGaugeOS 2 1 (fun _ => 0) (fun _ => le_refl 0)).kineticAction =
     wilsonKineticAction 2 1 := rfl
 
+-- The glued Wilson precedent at SU(2), direction 0, β = 1 is `kernelOp` of its kernel.
+example : WilsonTransferL2.transfer (N := 2) (0 : Fin 4) zero_le_one =
+    kernelOp (WilsonLinkHaar.halfMeasure 2 (0 : Fin 4)) (wilsonGluedKernel (0 : Fin 4) 1) :=
+  wilsonTransferL2_transfer_eq_kernelOp (0 : Fin 4) zero_le_one
+
+-- SU(3), four links, β = 2: the kinetic square root is a nonzero positive operator.
+example : sqrtTransferL2 (μ := suHaar 3) 2 (wilsonKineticAction 3 4)
+    (continuous_wilsonKineticAction 3 4) ≠ 0 ∧
+    (sqrtTransferL2 (μ := suHaar 3) 2 (wilsonKineticAction 3 4)
+      (continuous_wilsonKineticAction 3 4)).IsPositive :=
+  ⟨wilsonKinetic_sqrtTransferL2_ne_zero 3 4 (by norm_num), sqrtTransferL2_isPositive _ _ _⟩
+
 end Examples
 
 #check @kernelOp
@@ -1093,18 +1259,56 @@ end Examples
 #check @sqrtTransferL2
 #check @wilsonTemporalGauge_transferL2_isPositive
 #check @OSKernelDecomposition
+#check @mulOp_eq_mulL2
+#check @wilsonTransferL2_transfer_eq_kernelOp
+#check @transferL2_ne_zero
+#check @not_forall_symmetric_kernelOp_isPositive
 
+-- Every named declaration of this module, in source order (102 guards). The two anonymous `local instance`
+-- declarations for the functional calculus are not named and are not listed.
+assert_pure_kernel mul_memLp
+assert_pure_kernel mulLinear
+assert_pure_kernel norm_mulLinear_le
+assert_pure_kernel mulOp
+assert_pure_kernel mulOp_coeFn
+assert_pure_kernel mulOp_isSelfAdjoint
+assert_pure_kernel ae_norm_symbol_le
+assert_pure_kernel mulOp_eq_mulL2
+assert_pure_kernel norm_kernel_le
+assert_pure_kernel continuous_kernel_right
+assert_pure_kernel continuous_kernel_left
+assert_pure_kernel row_memLp
+assert_pure_kernel row
+assert_pure_kernel norm_row_le
+assert_pure_kernel applyFn
+assert_pure_kernel applyFn_eq_integral
+assert_pure_kernel norm_applyFn_le
+assert_pure_kernel lp_integrable
+assert_pure_kernel continuous_applyFn
+assert_pure_kernel applyFn_memLp
+assert_pure_kernel kernelLinear
+assert_pure_kernel norm_kernelLinear_le
 assert_pure_kernel kernelOp
 assert_pure_kernel kernelOp_coeFn
 assert_pure_kernel norm_kernelOp_le
-assert_pure_kernel inner_kernelOp_eq_integral
-assert_pure_kernel kernelOp_isSelfAdjoint
-assert_pure_kernel kernelOp_isPositive_iff_simpleFunc
-assert_pure_kernel kernelOp_isPositive_iff_scalarPositive
-assert_pure_kernel mulOp
-assert_pure_kernel mulOp_isSelfAdjoint
+assert_pure_kernel isPositive_iff_re_inner_nonneg
 assert_pure_kernel kernelOp_eq_mulOp_comp
 assert_pure_kernel kernelOp_isPositive_of_sandwich
+assert_pure_kernel integrable_pairing
+assert_pure_kernel inner_kernelOp_eq_integral
+assert_pure_kernel kernelOp_isSymmetric
+assert_pure_kernel kernelOp_isSelfAdjoint
+assert_pure_kernel kernelOp_isPositive_iff_simpleFunc
+assert_pure_kernel re_conj_mul_real_mul
+assert_pure_kernel kernel_boundedMeasurable
+assert_pure_kernel kernelOp_isPositive_iff_scalarPositive
+assert_pure_kernel wilsonGluedKernel
+assert_pure_kernel wilsonTransferL2_transfer_eq_kernelOp
+assert_pure_kernel wilsonTransferL2_sqrtTransfer_eq_sqrt_kernelOp
+assert_pure_kernel sliceMeasure
+assert_pure_kernel SliceState
+assert_pure_kernel transferKernel
+assert_pure_kernel transferKernel_apply
 assert_pure_kernel transferL2
 assert_pure_kernel transferL2_coeFn
 assert_pure_kernel transferL2_coeFn_ae_eq_transferMatrix
@@ -1122,21 +1326,48 @@ assert_pure_kernel sqrtTransferL2_unique
 assert_pure_kernel sqrtTransferL2_of_not_isPositive
 assert_pure_kernel transferL2_eq_adjoint_mul_sqrt
 assert_pure_kernel transferL2_isPositive_iff_exists_sqrt
+assert_pure_kernel transferL2_ne_zero
+assert_pure_kernel sqrtTransferL2_ne_zero
+assert_pure_kernel transferL2_congr
+assert_pure_kernel continuous_halfSandwich
+assert_pure_kernel halfWeight
 assert_pure_kernel transferL2_halfSandwich_eq
 assert_pure_kernel transferL2_halfSandwich_isPositive
+assert_pure_kernel osTemporalAction_eq
+assert_pure_kernel continuous_osTemporalAction
 assert_pure_kernel osTemporalAction_symm
 assert_pure_kernel transferL2_os_factorization
 assert_pure_kernel transferL2_isPositive_of_os_kinetic_isPositive
 assert_pure_kernel transferL2_isPositive_of_osKernelDecomposition
 assert_pure_kernel existsUnique_sqrt_of_osKernelDecomposition
+assert_pure_kernel wilsonKineticAction
+assert_pure_kernel continuous_normalizedTrace
+assert_pure_kernel continuous_kineticTerm
+assert_pure_kernel continuous_wilsonKineticAction
+assert_pure_kernel wilsonKineticAction_symm
+assert_pure_kernel wilsonKineticAction_eq
 assert_pure_kernel scalarPositive_wilsonKinetic
 assert_pure_kernel wilsonKinetic_transferL2_isPositive
+assert_pure_kernel wilsonKinetic_sqrtTransferL2_ne_zero
 assert_pure_kernel wilsonTemporalGauge_transferL2_isPositive
 assert_pure_kernel wilsonTemporalGauge_existsUnique_sqrt
 assert_pure_kernel wilsonTemporalGaugeOS
+assert_pure_kernel normalizedTrace_one_su2
+assert_pure_kernel normalizedTrace_quarterTurnSU2
 assert_pure_kernel wilsonKineticAction_not_separated
+assert_pure_kernel boolSign
+assert_pure_kernel boolAntiKernel
+assert_pure_kernel boolUniform
+assert_pure_kernel isProbabilityMeasure_boolUniform
+assert_pure_kernel boolAntiKernel_symm
+assert_pure_kernel integral_boolUniform
+assert_pure_kernel scalarPairing_boolAntiKernel
 assert_pure_kernel kernelOp_boolAntiKernel_not_isPositive
 assert_pure_kernel kernelOp_boolAntiKernel_no_positive_sqrt
+assert_pure_kernel not_forall_symmetric_kernelOp_isPositive
+assert_pure_kernel not_forall_kernelOp_isPositive_of_sandwich_without_h₀
+assert_pure_kernel singleLinkPotential
+assert_pure_kernel continuous_singleLinkPotential
 
 assert_no_sorry transferL2
 assert_no_sorry transferL2_coeFn_ae_eq_transferMatrix
@@ -1158,5 +1389,13 @@ assert_no_sorry kernelOp_boolAntiKernel_not_isPositive
 #print axioms wilsonTemporalGauge_existsUnique_sqrt
 #print axioms wilsonKineticAction_not_separated
 #print axioms kernelOp_boolAntiKernel_not_isPositive
+#print axioms mulOp_eq_mulL2
+#print axioms wilsonTransferL2_transfer_eq_kernelOp
+#print axioms wilsonTransferL2_sqrtTransfer_eq_sqrt_kernelOp
+#print axioms transferL2_ne_zero
+#print axioms sqrtTransferL2_ne_zero
+#print axioms wilsonKinetic_sqrtTransferL2_ne_zero
+#print axioms not_forall_symmetric_kernelOp_isPositive
+#print axioms not_forall_kernelOp_isPositive_of_sandwich_without_h₀
 
 end PhysProof.Constructive.TransferMatrixL2
