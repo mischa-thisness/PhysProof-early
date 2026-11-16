@@ -9,8 +9,8 @@
  "files": [
   {
    "path": "META/glossary-module-review-2026-11-15/lie-e8-octonion.json",
-   "sha256": "51bb5462e61c95f06c61db1a90726c963f68b85d8973aa1ec38d3f09cc884d1c",
-   "lines": 1068
+   "sha256": "537afdec4eea2b39e7070508cc6408df159798d2d5521e9d6f52555e1bd507d7",
+   "lines": 1167
   }
  ],
  "checks": [
@@ -53,6 +53,36 @@
    "command": "sed-mutated copies of build_review.py writing to .scratch-work/mutant-out.json",
    "exit_code": 1,
    "output_tail": "E8CartanGeometry: not an existing entry id: ['e8-root-system'] | OctonionQuaternionConjugacy: proposed missing id already exists: ['group'] (both mutants exit 1, as expected)"
+  },
+  {
+   "command": "repair round: python3 .scratch-work/build_review.py 2026-11-16T00:53:53Z with the pre-repair builder, then git diff --stat",
+   "exit_code": 0,
+   "output_tail": "no diff: the builder reproduced the committed JSON exactly before any repair edit"
+  },
+  {
+   "command": "repair round: python3 .scratch-work/repair_patch.py && python3 .scratch-work/build_review.py 2026-11-16T01:34:32Z",
+   "exit_code": 0,
+   "output_tail": "existing_entry_ids_used_count 21; required_concept_links 108; missing_concepts_core 10; missing_concepts_secondary 6; missing_concept_links 124; quaternions needed_by 12; topological-group 18; inverse-function-theorem 3"
+  },
+  {
+   "command": "repair round: python3 .scratch-work/simulate.py META/glossary-module-review-2026-11-15/lie-e8-octonion.json",
+   "exit_code": 0,
+   "output_tail": "before new-module-review 400 errors 408 | after new-module-review 356 errors 364 | cleared 44 | all shard paths were flagged: True | LieGroup modules still flagged (deferred): 36 | required_concepts not in ids: [] | missing_concepts that already exist: []"
+  },
+  {
+   "command": "repair round: python3 .scratch-work/repair_mutants.py (mutated builder copies write only to .scratch-work/mutant-out.json, deleted afterwards)",
+   "exit_code": 0,
+   "output_tail": "unmutated exit 0 | M1 exit 1 'quaternions: prose says 12 users, needed_by has 11' | M2 exit 1 'not an existing entry id: [e8-root-system]' | M3 exit 1 'OctonionAutomorphism: proposed missing id already exists: [connectivity]' | M4 exit 1 'missing concept with no user: inverse-function-theorem'"
+  },
+  {
+   "command": "repair round: python3 -m json.tool on the review; grep for the replaced phrases",
+   "exit_code": 0,
+   "output_tail": "JSON valid; the replaced phrases survive only inside revision_history[1].note, which quotes them"
+  },
+  {
+   "command": "repair round: cd /home/mischa/projects/PhysProof && python3 scripts/check-glossary-coverage.py --summary",
+   "exit_code": 0,
+   "output_tail": "glossary coverage gap: 408 hard; 354 advisory (source/concept review)  [unchanged: this branch edits no dashboard data]"
   }
  ],
  "axioms": {},
@@ -87,6 +117,30 @@
    "kind": "negative",
    "expected": "the builder exits nonzero if any required_concepts id is absent or any proposed missing id already exists",
    "observed": "mutant 1 (required_concepts gets nonexistent 'e8-root-system'): builder exit 1, \"E8CartanGeometry: not an existing entry id: ['e8-root-system']\"; mutant 2 (missing_concepts gets existing 'group'): builder exit 1, \"OctonionQuaternionConjugacy: proposed missing id already exists: ['group']\"; unmutated builder exit 0"
+  },
+  {
+   "name": "prose-count-matches-needed_by",
+   "kind": "negative (mutation)",
+   "expected": "dropping quaternions from one module while the entry text says 12 makes the builder exit 1",
+   "observed": "M1: exit 1, \"quaternions: prose says 12 users, needed_by has 11\""
+  },
+  {
+   "name": "new-missing-id-must-be-absent",
+   "kind": "negative (mutation)",
+   "expected": "listing the existing graph-theoretic id 'connectivity' as a missing concept in place of topological-group makes the builder exit 1",
+   "observed": "M3: exit 1, \"OctonionAutomorphism: proposed missing id already exists: ['connectivity']\""
+  },
+  {
+   "name": "new-missing-concept-must-have-a-user",
+   "kind": "negative (mutation)",
+   "expected": "removing every module use of inverse-function-theorem makes the builder exit 1",
+   "observed": "M4: exit 1, \"missing concept with no user: inverse-function-theorem\""
+  },
+  {
+   "name": "gate-effect-unchanged-after-repair",
+   "kind": "positive",
+   "expected": "the repaired file still clears exactly the 44 shard findings and leaves the 36 deferred LieGroup modules flagged",
+   "observed": "cleared 44 | LieGroup modules still flagged (deferred): 36"
   }
  ],
  "declarations": [],
@@ -102,8 +156,50 @@
   "required_concepts records reader vocabulary at a coarse level. Mappings such as interval-topology (open subgroup) and representation-theory (Lie-module irreducibility versus the entry's group version) are partial fits, and each rationale states the caveat.",
   "The Spin/SU and other LieGroup modules in coverage.new_modules (36) were not reviewed (D2-adjacent, deferred by the work item).",
   "Event plg-conf values: the first two events (strategy, insight) were sent with --plg-conf 4 because the 0-100 scale was misread. They should be read as roughly 60-65.",
-  "The depth-1 explain event says compact-simple-lie-group 'has no examples beyond SU(N)'. That is imprecise: su-n, su2-irrep and spin-group-spinor exist. The accurate statement is that no exceptional-group example or definition exists."
+  "The depth-1 explain event says compact-simple-lie-group 'has no examples beyond SU(N)'. That is imprecise: su-n, su2-irrep and spin-group-spinor exist. The accurate statement is that no exceptional-group example or definition exists.",
+  "Repair round: the topological-group and inverse-function-theorem user lists come from a grep of declaration statements and headers for Mathlib's topology names plus a reading of those headers. A module that relies on these ideas only in prose outside its header may be missed, and the boundary (for example leaving OctonionAutomorphismNSS out of topological-group because no-small-subgroups would carry its neighborhood language) is an editorial choice stated here.",
+  "Repair round: equiv-iso names LinearEquiv and LinearIsometryEquiv. Its fit for the LieEquiv statements (E8GeckCompactComplexification, E8GeckCompactDerivation, E8GeckCompactTangent) and for the RootPairing.Equiv in E8GeckRootIdentification is partial, and each rationale says so.",
+  "Repair round: the third repair event (pattern) was sent with depth 1, although depth 1 was meant for audience events; its content is a technical pattern note."
  ],
  "uncertainty": "Low for the coverage data: paths and hashes are mechanical, and the id validity and gate effect were simulated with the repository's own checker. Moderate for the boundary between required and missing concepts: whether, say, simple-lie-algebra deserves its own entry or a paragraph in killing-form is an editorial choice. The priorities are a recommendation, not a measurement.",
- "events_emitted": 7
+ "events_emitted": 10,
+ "repair_round": {
+  "round": 2,
+  "previous_commit": "199b9c92e5b1104ef058bcc16fe383745e369c73",
+  "method": "Each verifier finding was rechecked against the base revision with git show / git grep, then fixed in the review builder (.scratch-work/build_review.py, untracked), and the JSON was regenerated rather than hand-edited. Before the repair the unmodified builder reproduced the committed JSON byte for byte.",
+  "findings": [
+   {
+    "finding": "quaternions: entry text said 14 octonion modules depend on it; needed_by listed 9",
+    "verified": "true at base: 9 listed; OctonionNormalSubgroupElements (exists_quaternion_preserving_not_cube), OctonionAutomorphismSimple (header: 'meets the concrete quaternion fixer') and OctonionImaginaryAction (header: 'pair of quaternions') name quaternions but did not list it; OctonionAutomorphismNorm uses Quaternion.normSq only in proofs and OctonionAutomorphismNSS has no quaternion reference",
+    "resolution": "added quaternions to those 3 modules (needed_by 12) and reworded the text to say 12 of 14 with the two exceptions named; the builder now rejects a 'needed_by lists the N' sentence whose N differs from len(needed_by)"
+   },
+   {
+    "finding": "OctonionAutomorphism: 'order-two grading automorphism' not proved",
+    "verified": "true: git grep finds only gradingAut_ne_one; no theorem states gradingAut * gradingAut = 1 (E8's flipAut_square, by contrast, is proved, so the E8GeckCompactAutomorphism wording 'order-two flip' stays)",
+    "resolution": "now 'a nonidentity grading automorphism (identity on the first quaternion, negation on the second; the source calls it an involution, which holds by construction, but no theorem in-tree states that its square is 1)'; OctonionQuaternionFixerCenter's rationale likewise says 'grading automorphism (the source's grading involution)'"
+   },
+   {
+    "finding": "E8GeckCompactExponential: 'distinct derivations give distinct subgroups'",
+    "verified": "true: expAut_family_injective : Function.Injective (fun D => expAut D), docstring 'distinct whole one-parameter curves'",
+    "resolution": "now 'distinct one-parameter curves t ↦ exp(tD), as maps ℝ → Aut ... As image subgroups they need not be distinct: D and 2D have the same image'"
+   },
+   {
+    "finding": "E8GeckKillingForm staleness: LieAlgebraOf called an opaque in Representations.lean",
+    "verified": "true: `structure LieAlgebraOf` at PhysProof/Geometry/FiberBundle/Connection.lean:159 (field coords : ℕ → ℝ); Representations.lean:435 holds only placeholder instances",
+    "resolution": "header_staleness text corrected in the module record and in header_staleness_findings"
+   },
+   {
+    "finding": "E8GeckCompactDual: 'really linearly' typo",
+    "verified": "true",
+    "resolution": "now 'As real vector spaces it is ℝ-linearly equivalent to the split algebra (realEquivalence, a LinearEquiv ...)'"
+   },
+   {
+    "finding": "advisory: topological-group vocabulary unrecorded; equiv-iso unused",
+    "verified": "true: no entry id, title, alias or HTML contains 'topological group', 'identity component' or 'path connect'; 'connected component' is a match term of the graph connectivity entry; per-module grep of statements for CompactSpace/ConnectedSpace/PathConnectedSpace/T2Space/IsTopologicalGroup/identityComponent/Joined/IsOpen/IsClosed selected the users",
+    "resolution": "secondary missing concept topological-group (18 modules; says the compact-simple-lie-group entry should link to it, not carry it), secondary missing concept inverse-function-theorem (E8GeckCompactLocalSlice by header; E8GeckCompactManifold and OctonionAutomorphismNSS by proof use), a 'connected component' lexical_sense_collision, and equiv-iso on E8GeckCompactDual, E8GeckCompactComplexification, E8GeckCompactDerivation, E8GeckCompactTangent, E8GeckRootIdentification and OctonionImaginaryAction (LieEquiv and RootPairing.Equiv uses flagged as partial fits)"
+   }
+  ],
+  "summary_delta": "existing ids used 20 -> 21 (equiv-iso); required_concept_links 102 -> 108; missing core 10 (unchanged), secondary 4 -> 6; missing_concept_links -> 124; modules needing a missing concept 44 (unchanged); stale headers 8 (unchanged); gate effect unchanged (clears exactly 44)"
+ },
+ "events_note": "7 in the first round, 3 in the repair round (discovery, insight, pattern)."
 }
