@@ -1,0 +1,141 @@
+import PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl
+import PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus
+import PhysProof.Util.AssertPureKernel
+import Mathlib.Util.AssertNoSorry
+
+set_option autoImplicit false
+
+noncomputable section
+
+open MeasureTheory
+
+namespace PhysProof.SchwartzSpecObstruction
+
+/-- Laplace rigidity on `[0, ∞)`. -/
+theorem ae_eq_of_laplace_one_two {μ : Measure ℝ} [IsFiniteMeasure μ]
+    (hsupp : μ (Set.Iio 0) = 0) {m c : ℝ}
+    (hc : μ.real Set.univ = c)
+    (h1 : ∫ t, Real.exp (-(1 * t)) ∂μ = Real.exp (-m * 1) * c)
+    (h2 : ∫ t, Real.exp (-(2 * t)) ∂μ = Real.exp (-m * 2) * c) :
+    ∀ᵐ t ∂μ, t = m := by
+  have hnonneg : ∀ᵐ t ∂μ, 0 ≤ t := by
+    rw [ae_iff]
+    have hset : {t : ℝ | ¬ 0 ≤ t} = Set.Iio 0 := by
+      ext t
+      simp [not_le]
+    rw [hset]
+    exact hsupp
+  have hint : ∀ τ : ℝ, 0 ≤ τ → Integrable (fun t => Real.exp (-(τ * t))) μ := by
+    intro τ hτ
+    refine (integrable_const (1 : ℝ)).mono'
+      (by fun_prop : Continuous fun t => Real.exp (-(τ * t))).aestronglyMeasurable ?_
+    filter_upwards [hnonneg] with t ht
+    rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+    exact Real.exp_le_one_iff.mpr (by nlinarith)
+  have hsq : ∀ t : ℝ, (Real.exp (-(1 * t)) - Real.exp (-m * 1)) ^ 2 =
+      Real.exp (-(2 * t)) - 2 * Real.exp (-m * 1) * Real.exp (-(1 * t)) +
+        Real.exp (-m * 2) := by
+    intro t
+    have e1 : Real.exp (-(2 * t)) = Real.exp (-(1 * t)) ^ 2 := by
+      rw [sq, ← Real.exp_add]
+      ring_nf
+    have e2 : Real.exp (-m * 2) = Real.exp (-m * 1) ^ 2 := by
+      rw [sq, ← Real.exp_add]
+      ring_nf
+    rw [e1, e2]
+    ring
+  have hgint : Integrable (fun t => (Real.exp (-(1 * t)) - Real.exp (-m * 1)) ^ 2) μ := by
+    simp_rw [hsq]
+    exact (((hint 2 (by norm_num)).sub
+      ((hint 1 (by norm_num)).const_mul (2 * Real.exp (-m * 1))))).add
+      (integrable_const _)
+  have hzero : ∫ t, (Real.exp (-(1 * t)) - Real.exp (-m * 1)) ^ 2 ∂μ = 0 := by
+    simp_rw [hsq]
+    rw [integral_add ?_ (integrable_const _), integral_sub ?_ ?_, integral_const_mul,
+      integral_const, h1, h2, hc, smul_eq_mul]
+    · have e2 : Real.exp (-m * 2) = Real.exp (-m * 1) ^ 2 := by
+        rw [sq, ← Real.exp_add]
+        ring_nf
+      rw [e2]
+      ring
+    · exact hint 2 (by norm_num)
+    · exact (hint 1 (by norm_num)).const_mul _
+    · exact (hint 2 (by norm_num)).sub ((hint 1 (by norm_num)).const_mul _)
+  have hae := (integral_eq_zero_iff_of_nonneg (fun t => sq_nonneg _) hgint).mp hzero
+  filter_upwards [hae] with t ht
+  have h0 : (Real.exp (-(1 * t)) - Real.exp (-m * 1)) ^ 2 = 0 := ht
+  have h0' : Real.exp (-(1 * t)) = Real.exp (-m * 1) :=
+    sub_eq_zero.mp ((pow_eq_zero_iff two_ne_zero).mp h0)
+  have := Real.exp_injective h0'
+  linarith
+
+#print axioms ae_eq_of_laplace_one_two
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+/-- PVM step: a state whose energy distribution is concentrated at `m` is fixed by `E({m})`. -/
+theorem proj_singleton_apply_eq_self_of_ae (E : BorelPVM H) {v : H} {m : ℝ}
+    (h : ∀ᵐ t ∂(BorelPVM.scalarPVMMeasureB E v), t = m) :
+    (E.proj {m} (measurableSet_singleton m)).toClm v = v := by
+  have h0 : BorelPVM.scalarPVMMeasureB E v {m}ᶜ = 0 := by
+    rw [ae_iff] at h
+    have hset : {t : ℝ | ¬ t = m} = {m}ᶜ := by
+      ext t
+      simp
+    rwa [hset] at h
+  rw [BorelPVM.scalarPVMMeasureB_apply E v _ (measurableSet_singleton m).compl] at h0
+  have hle := ENNReal.ofReal_eq_zero.mp h0
+  have hn : ‖(E.proj {m}ᶜ (measurableSet_singleton m).compl).toClm v‖ = 0 := by
+    nlinarith [norm_nonneg ((E.proj {m}ᶜ (measurableSet_singleton m).compl).toClm v)]
+  rw [E.proj_compl (measurableSet_singleton m) v] at hn
+  exact (sub_eq_zero.mp (norm_eq_zero.mp hn)).symm
+
+#print axioms proj_singleton_apply_eq_self_of_ae
+
+open PhysProof.Physics.QFT.Axioms in
+/-- Target 1. -/
+theorem tie_massiveGaussian_eigen_mutant_at_two_m {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {m : ℝ} (hm : 0 < m) (qft : PhysProof.WightmanTheory FI H)
+    (htie : SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint m hm) qft) :
+    ∃ v : H, v ≠ 0 ∧ @inner ℂ H _ qft.vacuum v = 0 ∧
+      (qft.spectralMeasureH.pvm.proj {2 * m} (measurableSet_singleton (2 * m))).toClm v = v := by
+  obtain ⟨R, h1, h2, h3, ⟨f, hf, hne⟩⟩ := htie
+  have hΩv : @inner ℂ H _ qft.vacuum (R f) = 0 := by
+    rw [h1 f hf]
+    simp
+  refine ⟨R f, ?_, hΩv, ?_⟩
+  · intro h0
+    apply hne
+    rw [hΩv, zero_smul, sub_zero, h0]
+  have : Nontrivial H := ⟨⟨qft.vacuum, 0, fun h => by
+    have hn := qft.vacuum_norm
+    rw [h, norm_zero] at hn
+    exact zero_ne_one hn⟩⟩
+  set E := qft.spectralMeasureH.pvm with hE
+  set μ := BorelPVM.scalarPVMMeasureB E (R f) with hμ
+  set c : ℝ := (massiveGaussianSchwartzTwoPoint m hm).S₂ (timeReflect f) f with hc_def
+  -- support in `[0, ∞)`
+  have hsupp : μ (Set.Iio 0) = 0 := by
+    rw [hμ, BorelPVM.scalarPVMMeasureB_apply E (R f) _ measurableSet_Iio, hE,
+      PhysProof.WightmanTheory.spectralMeasureH_vanishes_below_zero qft]
+    simp [OrthogonalProjection.zero]
+  -- total mass is `c`
+  have hnorm : c = ‖R f‖ ^ 2 := by
+    have hre := @norm_sq_eq_re_inner ℂ H _ _ _ (R f)
+    rw [h2 f f hf hf, RCLike.re_to_complex, Complex.ofReal_re] at hre
+    exact hre.symm
+  have hc : μ.real Set.univ = c := by
+    rw [measureReal_def, hμ, BorelPVM.scalarPVMMeasureB_univ,
+      ENNReal.toReal_ofReal (mul_self_nonneg _), hnorm, sq]
+  -- the Laplace identity at `τ`
+  have hlap : ∀ τ : ℝ, 0 ≤ τ → ∫ t, Real.exp (-(τ * t)) ∂μ = Real.exp (-m * τ) * c := by
+    intro τ hτ
+    have h33 := h3 τ hτ f f hf hf
+    rw [BorelPVM.offDiagIntegralB_self, integral_complex_ofReal,
+      massiveGaussian_semigroup_law hm hf hf hτ] at h33
+    exact_mod_cast h33
+  exact proj_singleton_apply_eq_self_of_ae E
+    (ae_eq_of_laplace_one_two hsupp hc (hlap 1 (by norm_num)) (hlap 2 (by norm_num)))
+
+
+end PhysProof.SchwartzSpecObstruction
