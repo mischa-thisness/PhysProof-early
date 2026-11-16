@@ -1,0 +1,254 @@
+{
+ "task": "claude-qed-two-loop-closed-form-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/qed-two-loop-closed-form-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/ParticlePhysics/QEDTwoLoopClosedForm.lean",
+   "sha256": "7ebe20b410d849942aea08ba17662a5507ce0b2a9af7a14d949c8058c2ba2c9a",
+   "lines": 541
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qed-two-loop-closed-form-2026-11-15 PhysProof/Validation/ParticlePhysics/QEDTwoLoopClosedForm.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings (0 lines matching error|warning); last #check output:\nPhysProof.QEDTwoLoop.qedTwoLoopCoeff_matches_closed_form : |petermannSommerfield - ↑qedTwoLoopCoeff| < 1 / 10 ^ 5\nPhysProof.QEDTwoLoop.two_loop_qed_residual_from_closed_form :\n  |↑electron_ae_measured.value -\n        (alphaCODATA2022 / (2 * Real.pi) + petermannSommerfield * (alphaCODATA2022 / Real.pi) ^ 2)| <\n    2 / 10 ^ 8"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qed-two-loop-closed-form-2026-11-15 .scratch-work/AxiomsPrint.lean   (copy of the module + #print axioms for all 22 declarations; scratch, not committed)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.QEDTwoLoop.two_loop_qed_residual_from_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QEDTwoLoop.closed_form_with_partial_sum_misses' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QEDTwoLoop.apery_upper_step_fails_at_nine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QEDTwoLoop.closed_form_without_zeta_misses' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "python3 scripts/check-module-header.py --dir <scratch copy of the module> --json <scratch>",
+   "exit_code": 0,
+   "output_tail": "classification CONFORMING, position header, all six template sections present, provenance present"
+  },
+  {
+   "command": "python3 -c 'yaml.safe_load(@dashboard block)'",
+   "exit_code": 0,
+   "output_tail": "parses; id qed_two_loop_closed_form, phase 10, difficulty medium, blockedBy electron_gminus2_test"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qed-two-loop-closed-form-2026-11-15 .scratch-work/MutZetaCoeff.lean   (negative-control mutant; scratch)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutZetaCoeff.lean:302:2: error: Tactic `rfl` failed: The left-hand side\n.scratch-work/MutZetaCoeff.lean:347:4: error: linarith failed to find a contradiction\n.scratch-work/MutZetaCoeff.lean:459:4: error: Type mismatch\n.scratch-work/MutZetaCoeff.lean:482:4: error: Type mismatch"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qed-two-loop-closed-form-2026-11-15 .scratch-work/MutLogSign.lean   (negative-control mutant; scratch)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutLogSign.lean:302:2: error: Tactic `rfl` failed: The left-hand side\n.scratch-work/MutLogSign.lean:348:4: error: linarith failed to find a contradiction\n.scratch-work/MutLogSign.lean:459:4: error: Type mismatch\n.scratch-work/MutLogSign.lean:482:4: error: Type mismatch"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qed-two-loop-closed-form-2026-11-15 .scratch-work/MutZeroWidth.lean   (negative-control mutant; scratch)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutZeroWidth.lean:275:4: error: linarith failed to find a contradiction\n.scratch-work/MutZeroWidth.lean:527:0: error: assert_pure_kernel failed: 'PhysProof.QEDTwoLoop.aperyConstant_bracket_exact' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\n.scratch-work/MutZeroWidth.lean:528:0: error: assert_pure_kernel failed: 'PhysProof.QEDTwoLoop.aperyConstant_bracket' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\n.scratch-work/MutZeroWidth.lean:530:0: error: assert_pure_kernel failed: 'PhysProof.QEDTwoLoop.petermannSommerfield_bracket' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-qed-two-loop-closed-form-2026-11-15 .scratch-work/MutNine.lean   (negative-control mutant; scratch)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutNine.lean:230:66: error: linarith failed to find a contradiction\n.scratch-work/MutNine.lean:271:66: error: Application type mismatch: The argument\n.scratch-work/MutNine.lean:524:0: error: assert_pure_kernel failed: 'PhysProof.QEDTwoLoop.apery_upper_step' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\n.scratch-work/MutNine.lean:527:0: error: assert_pure_kernel failed: 'PhysProof.QEDTwoLoop.aperyConstant_bracket_exact' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  }
+ ],
+ "axioms": {
+  "PhysProof.QEDTwoLoop.tsum_le_sum_range_add_of_telescoping": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.sum_range_add_le_tsum_of_telescoping": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.aperyConstant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.aperyConstant_summable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.riemannZeta_three_eq_aperyConstant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.apery_lower_step": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.apery_upper_step": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.apery_lower_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.apery_partial_ten": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.aperyConstant_bracket_exact": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.aperyConstant_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.petermannSommerfield": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.petermannSommerfield_eq_riemannZeta_form": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.petermannSommerfield_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.qedTwoLoopCoeff_matches_closed_form_sharp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.qedTwoLoopCoeff_matches_closed_form": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.alpha_over_pi_sq_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.two_loop_qed_residual_from_closed_form_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.two_loop_qed_residual_from_closed_form": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.closed_form_with_partial_sum_misses": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.apery_upper_step_fails_at_nine": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QEDTwoLoop.closed_form_without_zeta_misses": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "assert_pure_kernel_guards": 20,
+ "controls": [
+  {
+   "name": "apery_upper_step_fails_at_nine",
+   "kind": "in-file kernel refutation (drop/weaken hypothesis)",
+   "expected": "the upper telescoping step is FALSE at n = 9, so the hypothesis 10 <= n of apery_upper_step does work",
+   "observed": "proved by norm_num; assert_pure_kernel passes"
+  },
+  {
+   "name": "closed_form_with_partial_sum_misses",
+   "kind": "in-file kernel refutation (naive variant)",
+   "expected": "the 10-term partial sum without the tail is short of zeta(3) by > 4e-3 and the resulting closed form misses the literal by > 3e-3 (300x the 1e-5 tolerance): the tail estimate is load-bearing",
+   "observed": "proved; assert_pure_kernel passes"
+  },
+  {
+   "name": "closed_form_without_zeta_misses",
+   "kind": "in-file kernel refutation (drop a term)",
+   "expected": "dropping (3/4) zeta(3) puts the formula more than 0.9 from the literal",
+   "observed": "proved; assert_pure_kernel passes"
+  },
+  {
+   "name": "MutZetaCoeff (scratch)",
+   "kind": "mutant: zeta(3) coefficient 3/4 -> 1/2 in petermannSommerfield",
+   "expected": "petermannSommerfield_bracket and the match theorems fail",
+   "observed": "exit 1: linarith failed in petermannSommerfield_bracket (case left, line 347); assert_pure_kernel reports sorryAx for petermannSommerfield_bracket, qedTwoLoopCoeff_matches_closed_form_sharp, qedTwoLoopCoeff_matches_closed_form (rfl in the riemannZeta-form lemma and the controls' hdef also fail, as they restate the original formula)"
+  },
+  {
+   "name": "MutLogSign (scratch)",
+   "kind": "mutant: sign of the (pi^2/2) ln 2 term flipped",
+   "expected": "bracket and match theorems fail",
+   "observed": "exit 1: linarith failed in petermannSommerfield_bracket (case right, line 348); downstream assert_pure_kernel failures as above"
+  },
+  {
+   "name": "MutZeroWidth (scratch)",
+   "kind": "mutant: claim zeta(3) <= S10 + 1/221 (upper bound equal to the lower bound)",
+   "expected": "the upper half of aperyConstant_bracket_exact fails (true zeta(3) is 3.06e-8 above S10 + 1/221)",
+   "observed": "exit 1: linarith failed in aperyConstant_bracket_exact (case right, line 275); assert_pure_kernel sorryAx for every downstream theorem"
+  },
+  {
+   "name": "MutNine (scratch)",
+   "kind": "mutant: weaken hypothesis 10 <= n to 9 <= n in apery_upper_step",
+   "expected": "the step's nonnegativity proof fails (statement false at n = 9, cf. the in-file refutation)",
+   "observed": "exit 1: linarith failed at line 230 (numerator (n+1)^2/121 - (483/484)^2 >= 0 with only 9 <= n); assert_pure_kernel sorryAx for apery_upper_step and all downstream"
+  }
+ ],
+ "declarations": [
+  "PhysProof.QEDTwoLoop.tsum_le_sum_range_add_of_telescoping",
+  "PhysProof.QEDTwoLoop.sum_range_add_le_tsum_of_telescoping",
+  "PhysProof.QEDTwoLoop.aperyConstant",
+  "PhysProof.QEDTwoLoop.aperyConstant_summable",
+  "PhysProof.QEDTwoLoop.riemannZeta_three_eq_aperyConstant",
+  "PhysProof.QEDTwoLoop.apery_lower_step",
+  "PhysProof.QEDTwoLoop.apery_upper_step",
+  "PhysProof.QEDTwoLoop.apery_lower_tendsto",
+  "PhysProof.QEDTwoLoop.apery_partial_ten",
+  "PhysProof.QEDTwoLoop.aperyConstant_bracket_exact",
+  "PhysProof.QEDTwoLoop.aperyConstant_bracket",
+  "PhysProof.QEDTwoLoop.petermannSommerfield",
+  "PhysProof.QEDTwoLoop.petermannSommerfield_eq_riemannZeta_form",
+  "PhysProof.QEDTwoLoop.petermannSommerfield_bracket",
+  "PhysProof.QEDTwoLoop.qedTwoLoopCoeff_matches_closed_form_sharp",
+  "PhysProof.QEDTwoLoop.qedTwoLoopCoeff_matches_closed_form",
+  "PhysProof.QEDTwoLoop.alpha_over_pi_sq_lt",
+  "PhysProof.QEDTwoLoop.two_loop_qed_residual_from_closed_form_bracket",
+  "PhysProof.QEDTwoLoop.two_loop_qed_residual_from_closed_form",
+  "PhysProof.QEDTwoLoop.closed_form_with_partial_sum_misses",
+  "PhysProof.QEDTwoLoop.apery_upper_step_fails_at_nine",
+  "PhysProof.QEDTwoLoop.closed_form_without_zeta_misses"
+ ],
+ "root_import": "PhysProof.Validation.ParticlePhysics.QEDTwoLoopClosedForm",
+ "targets": {
+  "aperyConstant with a rational bracket of width about 1e-5": "DELIVERED, tighter: aperyConstant_bracket_exact (exact rational bracket, width 1/23638823 ~ 4.2e-8) and aperyConstant_bracket (1.20205687, 1.20205692); riemannZeta_three_eq_aperyConstant identifies it with Mathlib's riemannZeta 3",
+  "petermannSommerfield and qedTwoLoopCoeff_matches_closed_form : |closed form - qedTwoLoopCoeff| < 1e-5": "DELIVERED as stated, plus qedTwoLoopCoeff_matches_closed_form_sharp at 1e-7 and petermannSommerfield_bracket (-0.32847900, -0.32847895)",
+  "two_loop_qed_residual_from_closed_form": "DELIVERED: |a_e(Fan 2023) - (alpha/(2pi) + A (alpha/pi)^2)| < 2e-8 with A the closed form; plus two_loop_qed_residual_from_closed_form_bracket placing the residual in (1.44e-8, 1.50e-8)"
+ },
+ "limitations": [
+  "That the Petermann-Sommerfield formula equals the sum of the seven fourth-order QED Feynman diagrams is cited physics (Petermann 1957, Sommerfield 1957), not derived; the kernel checks only the arithmetic of the formula.",
+  "The match to the literal is to 1e-7, not to the literal's 12 digits; the window is set by the zeta(3) tail (~4.2e-8) and Mathlib's 9-digit ln 2 bounds. The true gap (~1.9e-13) is known only from external high-precision evaluation.",
+  "The residual theorems use the encoded CODATA-2022 alpha and Fan 2023 a_e literals of ElectronGMinus2Test and its two_loop_sum_in_band (which uses the literal); the residual's agreement in size with the three-loop term (~+1.48e-8) is cited prose, not formalized.",
+  "ElectronGMinus2Test.lean is unchanged: its qedTwoLoopCoeff docstring still says the closed form is 'cited, NOT formalized'. Suggested follow-up for its owner/integrator: point that docstring at PhysProof.QEDTwoLoop.qedTwoLoopCoeff_matches_closed_form_sharp.",
+  "Checked with the single-file lean-check.sh against main's build (lakefile options applied), not with a full lake build; root import not added (integrator's job).",
+  "The pre-commit sorry-db guard printed its standard WARN about .sorry-db drift for a staged .lean file; the module contains no sorry token (grep count 0) and .sorry-db is outside the owned paths."
+ ],
+ "uncertainty": "Low for the kernel statements (all checked, axioms standard). Moderate only for physics framing: the identification of the formula with the two-loop QED coefficient and the three-loop comparison are cited, as stated in the docstrings.",
+ "events_emitted": 9
+}
