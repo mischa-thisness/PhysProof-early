@@ -1,0 +1,324 @@
+{
+ "task": "claude-sl-n-killing-form-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/sl-n-killing-form-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialLinearKilling.lean",
+   "sha256": "e2a34fc93c51108513e358f507f737f6a36f459fa823b7e9e28fb15658d489b0",
+   "lines": 471
+  }
+ ],
+ "premise_verification": {
+  "in_house_search": "grep of PhysProof/ for IsKilling/killingForm/SpecialLinear: MatrixLieGroup.lean:1359 defines SpecialUnitaryGroup.killingForm := 2n*Re tr(XY) with no proof it equals tr(ad ad); SpecialOrthogonalGroup.lean:2248 killingFormCoefficient_SUN := 2N (a constant); PositiveAdjointMatrixLieAlgebra.lean proves sl(Fin 2, R) semisimple via positive Gram + zero center only. No general sl(n) Killing-form or IsKilling result in-tree.",
+  "mathlib_search": "Mathlib has LieAlgebra.SpecialLinear.sl (Lie/Classical.lean:92), killingForm_apply_apply (TraceForm.lean:377), LieIdeal.killingForm_eq (TraceForm.lean:416, needs a LieIdeal over a PID domain), IsKilling (Killing.lean:50), HasTrivialRadical.instIsKilling (CartanCriterion.lean:257); grep finds no IsKilling instance for sl and no trace formula for the Killing form of matrices.",
+  "statement_checks": "Concrete instantiation at n = 2 (kappa_sl(H,H)=8, kappa_sl(E,F)=4, kappa_sl(E,E)=0) and an independent direct recomputation of kappa_gl(H,H)=8 from tr(ad H o ad H) on the E_ij basis. The requested [Nontrivial n] was tested and found to do no work (sl n K = 0 for |n| <= 1, trivially Killing), so it is not carried; the sharp criterion isKilling_sl_iff replaces the CharZero-only claim and is shown sharp by ZMod 2 / ZMod 3 examples. Not conditional form: the conclusions are the Killing form value and Mathlib's IsKilling class, neither appears among hypotheses."
+ },
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sl-n-killing-form-2026-11-15 PhysProof/Algebra/LieGroup/SpecialLinearKilling.lean",
+   "exit_code": 0,
+   "output_tail": " Quot.sound]\n'PhysProof.SpecialLinearKilling.su_killingForm_eq_killingForm_sl' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sl-n-killing-form-2026-11-15 PhysProof/Algebra/LieGroup/SpecialLinearKilling.lean --olean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.SpecialLinearKilling.su_killingForm_eq_killingForm_sl' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sl-n-killing-form-2026-11-15 .scratch-work/Axioms.lean  (#print axioms for all 36 guarded declarations)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.SpecialLinearKilling.su_killingForm_eq_killingForm_sl' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sl-n-killing-form-2026-11-15 .scratch-work/Downstream.lean  (plain importer, no local LieRing instance: IsKilling Q (sl (Fin 3) Q), IsKilling R (sl (Fin 5) R), IsSemisimple C (sl (Fin 3) C), killingForm_sl_apply at Fin 3, IsKilling.rootSystem elaborated on sl(Fin 3, C) given a splitting Cartan subalgebra)",
+   "exit_code": 0,
+   "output_tail": "                  [inst_6 : H.IsCartanSubalgebra] →\n                    [LieModule.IsTriangularizable K (↥H) L] → RootPairing (↥LieSubalgebra.root) K (Module.Dual K ↥H) ↥H"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-sl-n-killing-form-2026-11-15 .scratch-work/Mutants.lean  (six negative controls, each must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants.lean:18:80: error: unsolved goals\n⊢ False\n.scratch-work/Mutants.lean:23:43: error: Tactic `decide` proved that the proposition\n  3 ≤ 1 ∨ 2 * ↑3 ≠ 0\nis false\n.scratch-work/Mutants.lean:27:25: error: Tactic `decide` proved that the proposition\n  ↑2 ≠ 0\nis false"
+  }
+ ],
+ "axioms": {
+  "stdBasis_repr_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "trace_mulLeft_comp_mulRight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ad_comp_ad": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "killingForm_matrix_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "killingForm_matrix_apply_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_isKilling_matrix": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mem_sl_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "slIdeal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mem_slIdeal_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "slIdeal_toLieSubalgebra": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "slEquivIdeal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "killingForm_sl_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "eq_zero_of_forall_trace_mul_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sl_eq_zero_of_card_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isKilling_sl_of_card_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isKilling_sl_of_two_mul_card_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isKilling_sl_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "instIsKillingSl": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isSemisimple_sl": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "killingForm_sl_nondegenerate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_isKilling_sl_two_zmod_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_isKilling_sl_three_zmod_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isKilling_sl_two_zmod_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "trace_orthogonal_counterexample_zmod_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "matH": [
+   "propext",
+   "Quot.sound"
+  ],
+  "matE": [
+   "propext",
+   "Quot.sound"
+  ],
+  "matF": [
+   "propext",
+   "Quot.sound"
+  ],
+  "matH_eq_diagonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "matH_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "matE_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "matF_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "killingForm_sl_two_values": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "killingForm_gl_two_H_H_direct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "killingForm_matrix_apply_matH": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "slTwo_isKilling_cross_check": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "su_killingForm_eq_killingForm_sl": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "M1 naive gl formula without -2 trX trY",
+   "kind": "mutant (dropped term)",
+   "expected": "fail: kappa_gl(1,1) = 0 but 2*2*tr(1*1) = 8",
+   "observed": ".scratch-work/Mutants.lean:8:58: error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "M2 IsKilling (ZMod 2) (sl (Fin 2) (ZMod 2)) by inferInstance",
+   "kind": "mutant (drop CharZero)",
+   "expected": "fail: no instance",
+   "observed": ".scratch-work/Mutants.lean:12:54: error(lean.synthInstanceFailed): failed to synthesize instance of type class IsKilling (ZMod 2) ↥(sl (Fin 2) (ZMod 2))"
+  },
+  {
+   "name": "M3 IsKilling Q (Matrix (Fin 2) (Fin 2) Q) by inferInstance",
+   "kind": "mutant (gl instead of sl)",
+   "expected": "fail: no instance",
+   "observed": ".scratch-work/Mutants.lean:15:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class IsKilling ℚ (Matrix (Fin 2) (Fin 2) ℚ)"
+  },
+  {
+   "name": "M4 kappa_sl(H,H) = 4 (coefficient |n| instead of 2|n|)",
+   "kind": "mutant (flipped coefficient)",
+   "expected": "fail: true value 8",
+   "observed": ".scratch-work/Mutants.lean:18:80: error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "M5 IsKilling (ZMod 3) (sl (Fin 3) (ZMod 3)) via isKilling_sl_iff + decide",
+   "kind": "concrete counterexample to char-free variant",
+   "expected": "fail: 3 <= 1 or 2*3 != 0 is false in ZMod 3",
+   "observed": ".scratch-work/Mutants.lean:23:43: error: Tactic `decide` proved that the proposition 3 ≤ 1 ∨ 2 * ↑3 ≠ 0"
+  },
+  {
+   "name": "M6 (card (Fin 2) : ZMod 2) != 0",
+   "kind": "dropped hypothesis of eq_zero_of_forall_trace_mul_eq_zero",
+   "expected": "fail: 2 = 0 in ZMod 2",
+   "observed": ".scratch-work/Mutants.lean:27:25: error: Tactic `decide` proved that the proposition ↑2 ≠ 0"
+  },
+  {
+   "name": "in-module negative controls",
+   "kind": "proved theorems",
+   "expected": "compile",
+   "observed": "not_isKilling_matrix (gl never Killing for nonempty n), not_isKilling_sl_two_zmod_two, not_isKilling_sl_three_zmod_three, trace_orthogonal_counterexample_zmod_two all compile pure-kernel; isKilling_sl_two_zmod_three shows char 0 is sufficient but not necessary"
+  }
+ ],
+ "declarations": [
+  "stdBasis_repr_apply",
+  "trace_mulLeft_comp_mulRight",
+  "ad_comp_ad",
+  "killingForm_matrix_apply",
+  "killingForm_matrix_apply_one",
+  "not_isKilling_matrix",
+  "mem_sl_iff",
+  "slIdeal",
+  "mem_slIdeal_iff",
+  "slIdeal_toLieSubalgebra",
+  "slEquivIdeal",
+  "killingForm_sl_apply",
+  "eq_zero_of_forall_trace_mul_eq_zero",
+  "sl_eq_zero_of_card_le_one",
+  "isKilling_sl_of_card_le_one",
+  "isKilling_sl_of_two_mul_card_ne_zero",
+  "isKilling_sl_iff",
+  "instIsKillingSl",
+  "isSemisimple_sl",
+  "killingForm_sl_nondegenerate",
+  "not_isKilling_sl_two_zmod_two",
+  "not_isKilling_sl_three_zmod_three",
+  "isKilling_sl_two_zmod_three",
+  "trace_orthogonal_counterexample_zmod_two",
+  "matH",
+  "matE",
+  "matF",
+  "matH_eq_diagonal",
+  "matH_mem",
+  "matE_mem",
+  "matF_mem",
+  "killingForm_sl_two_values",
+  "killingForm_gl_two_H_H_direct",
+  "killingForm_matrix_apply_matH",
+  "slTwo_isKilling_cross_check",
+  "su_killingForm_eq_killingForm_sl"
+ ],
+ "root_import": "PhysProof.Algebra.LieGroup.SpecialLinearKilling",
+ "targets": {
+  "killingForm_matrix_apply": "delivered: killingForm R (Matrix n n R) X Y = 2*card n*tr(XY) - 2*tr X*tr Y over any CommRing R",
+  "sl as LieIdeal; killingForm_sl_apply": "delivered: slIdeal, slIdeal_toLieSubalgebra (= sl n R by rfl), slEquivIdeal, killingForm_sl_apply = 2*card n*tr(XY) over any PID domain (fields included)",
+  "instance isKilling_sl [CharZero K] [Nontrivial n]; n = 2 cross-check": "delivered without [Nontrivial n] (does no work): instIsKillingSl [Field K] [CharZero K]; sharp isKilling_sl_iff; n = 2: killingForm_sl_two_values, killingForm_gl_two_H_H_direct (independent of the sandwich lemma), killingForm_matrix_apply_matH, slTwo_isKilling_cross_check against PositiveAdjointMatrixLieAlgebra.slTwo"
+ },
+ "limitations": [
+  "The real Killing form of su(n) (as a real Lie algebra) is NOT proved equal to anything here; su_killingForm_eq_killingForm_sl identifies the in-house definition 2n Re tr(XY) with Mathlib's complex Killing form of sl(n, C) evaluated at the same matrices. The base change su(n) (x) C = sl(n, C) is the follow-up named in the item's risk note.",
+  "Simplicity of sl(n, K) is not proved; only semisimplicity (via Mathlib's IsKilling.instSemisimple) and non-singularity.",
+  "killingForm_sl_apply is stated over a PID domain because Mathlib's LieIdeal.killingForm_eq needs [IsDomain R] [IsPrincipalIdealRing R]; the gl formula needs only CommRing.",
+  "Nothing touches CompactSimpleLieGroup or compact_simple_classification (RQ-1 is Mischa's).",
+  "Instance note: LieRing.ofAssociativeRing is enabled locally at priority 100 (as Mathlib's Classical.lean does); the downstream check confirms a plain importer resolves IsKilling K (sl n K) without it, but stating killingForm on Matrix n n R itself still needs that local instance.",
+  "The module imports PhysProof.Algebra.LieGroup.MatrixLieGroup (for the su(n) tie) and PositiveAdjointMatrixLieAlgebra (for the n = 2 cross-check); neither import closure contains AxiomCarriers or AssertNativeCount."
+ ],
+ "uncertainty": "Low for the mathematics: every public declaration is pure-kernel (36 assert_pure_kernel guards; matH/matE/matF use only propext and Quot.sound). Checked only with lean-check.sh against main's current oleans (base b5e30e24c), not a full lake build; the integrator's wrapper build is the confirming step. Emission note: insight and discovery events were sent with a decimal --plg-conf (0.85/0.75) that emit.sh drops (needs an integer), so those two carry no confidence badge; later events use integers.",
+ "events_emitted": 10
+}
