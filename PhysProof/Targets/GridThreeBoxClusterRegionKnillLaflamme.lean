@@ -64,7 +64,9 @@ private theorem inner_pp : inner ℂ p p = 1 := by
 private theorem inner_mm : inner ℂ m m = 1 := by
   simp [inner_self_eq_norm_sq_to_K, m, threeBoxClusterCoherent_norm_orthogonal.2.1]
 
-/-- A scalar compression is exactly a scalar action on the whole code space. -/
+/-- A scalar compression is exactly the projected (weak) form `⟨φ, T ψ⟩ = c ⟨φ, ψ⟩` for
+all code vectors φ, ψ, i.e. `P T P = c P` for the code projector P. It does not say
+`T ψ = c ψ` on the code, nor that T maps the code to itself. -/
 theorem threeBoxClusterCodeCompression_eq_smul_one_iff (T : Operator 3 2) (c : ℂ) :
     threeBoxClusterCodeCompression T = c • (1 : Matrix (Fin 2) (Fin 2) ℂ) ↔
       ∀ φ ∈ threeBoxClusterCodeSpace, ∀ ψ ∈ threeBoxClusterCodeSpace,
@@ -90,7 +92,9 @@ theorem threeBoxClusterCodeCompression_eq_smul_one_iff (T : Operator 3 2) (c : �
         h _ hm _ hm, inner_pm, inner_mp, threeBoxClusterCoherent_norm_orthogonal.1,
         threeBoxClusterCoherent_norm_orthogonal.2.1]
 
-/-- The condition in projector form: each `K_i† K_j` acts on the code as a scalar. -/
+/-- The condition in projector form: each `K_i† K_j` satisfies `P K_i† K_j P = c_ij P` on
+the code span, i.e. the weak form `⟨φ, K_i† K_j ψ⟩ = c_ij ⟨φ, ψ⟩` for code vectors φ, ψ.
+It does not say that `K_i† K_j` acts on the code as the scalar `c_ij`. -/
 theorem threeBoxClusterKnillLaflamme_iff_codeSpace {ι : Type*} (K : ι → Operator 3 2) :
     threeBoxClusterKnillLaflamme K ↔ ∃ c : ι → ι → ℂ, ∀ i j,
       ∀ φ ∈ threeBoxClusterCodeSpace, ∀ ψ ∈ threeBoxClusterCodeSpace,

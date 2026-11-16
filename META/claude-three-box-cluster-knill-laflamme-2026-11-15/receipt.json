@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean",
-   "sha256": "4d83a1ab34391f3031b2d0011bb41335a30742a2487d8d3b00314133ec989539",
-   "lines": 460
+   "sha256": "093708f4bd90ce8d82e68b2e6b5a030b665ee11b617c29b6f733b00cd1503a38",
+   "lines": 464
   }
  ],
  "checks": [
@@ -72,6 +72,12 @@
    "command": "python3 scripts/detect-exfalso-vacuous.py --root <worktree> --json",
    "exit_code": 0,
    "output_tail": "total_findings 5 (pre-existing), high_severity 1 (pre-existing), 0 in the new module"
+  },
+  {
+   "round": "review_round_2",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean",
+   "exit_code": 0,
+   "output_tail": "68 output lines; no line of the form file:line:col: error or warning; 13 #check lines (statements printed unchanged); 13 #print axioms lines, each [propext, Classical.choice, Quot.sound]; last line: 'PhysProof.GridAreaLaw.threeBoxCluster_region_kl_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
   }
  ],
  "axioms": {
@@ -143,13 +149,13 @@
  },
  "controls": [
   {
-   "name": "correctable: one-site Z_H dephasing pair on {(0,1)}",
+   "name": "passes KL: one-site Z_H dephasing pair on {(0,1)}",
    "kind": "positive (in-module example)",
    "expected": "supported, trace preserving, satisfies KL",
    "observed": "elaborates"
   },
   {
-   "name": "correctable: both maximal six-site private regions {(1,2),(1,1),t}^c, t in {H,K}",
+   "name": "passes KL: both maximal six-site private regions {(1,2),(1,1),t}^c, t in {H,K}",
    "kind": "positive (in-module example)",
    "expected": "card 6 and every finite trace-preserving family satisfies KL",
    "observed": "elaborates"
@@ -246,7 +252,7 @@
   "The Knill-Laflamme theorem itself (E. Knill and R. Laflamme, Phys. Rev. A 55, 900 (1997)) is cited, not formalized: the module proves only the algebraic condition, and reading it as correctability uses that theorem in both directions (KL => recovery, correctable => KL).",
   "The coin-flip dephasing pair {1/sqrt2, Z_L/sqrt2} is one sufficient witness for the converse, not a necessary form; a KL violation can also come from a diagonal term K_i^dagger K_i (in-module control projKraus_violates)."
  ],
- "uncertainty": "Low. Repaired module elaborates with no errors or warnings against main b5e30e24c via lean-check.sh; all 13 public declarations keep their statements and depend only on propext, Classical.choice, Quot.sound. Root import and full build after integration remain the integrator's job.",
+ "uncertainty": "Low. Round-2 module (docstring-only change since d951edea6) elaborates against main b5e30e24c via lean-check.sh with no error or warning lines in its output; all 13 public declarations keep their statements and depend only on propext, Classical.choice, Quot.sound. Root import and full build after integration remain the integrator's job.",
  "events_emitted": 13,
  "repair_round": {
   "base_commit": "55d0aebac3749afc85bad551df29e37e3eb91c5e",
@@ -271,6 +277,22 @@
    {
     "issue": "auto-generated celebration SVG aria-label (frontier fallback text in scripts/svg_physics_common.py:484) overstates the result",
     "fix": "outside this branch (shared figure generator, not an owned path); left for the integrator, noted here"
+   }
+  ]
+ },
+ "review_round_2": {
+  "base_commit": "d951edea61c80e3f5db3a67f9d8967cab35ec4e8",
+  "statements_changed": false,
+  "fixes": [
+   {
+    "lens": "claims",
+    "issue": "docstrings of threeBoxClusterCodeCompression_eq_smul_one_iff (\"a scalar action on the whole code space\") and threeBoxClusterKnillLaflamme_iff_codeSpace (\"each K_i^dagger K_j acts on the code as a scalar\") read as T psi = c psi on the code, which is stronger than the proved weak form and false in general (Z_H compresses to 0 yet Z_H * Z_H = 1; the module's passing control with cross term (1/2) Z_H is another instance)",
+    "fix": "docstring-only: both now state the projected (weak) form <phi, T psi> = c <phi, psi> on code vectors, i.e. P T P = c P, and say explicitly that this is not T psi = c psi on the code (nor, for the first, that T maps the code to itself). No statement changed; the #check output is unchanged."
+   },
+   {
+    "lens": "claims",
+    "issue": "receipt controls[0].name and controls[1].name still said \"correctable: ...\" after the repair round renamed the module comments to \"Passing control\"",
+    "fix": "renamed to \"passes KL: one-site Z_H dephasing pair on {(0,1)}\" and \"passes KL: both maximal six-site private regions {(1,2),(1,1),t}^c, t in {H,K}\", matching the module comments and the repair_round text (Lean proves only the KL condition)"
    }
   ]
  }
