@@ -1,0 +1,61 @@
+{
+ "id": "c-star-algebra",
+ "title": "C*-algebra",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "C-star algebra",
+  "C⋆-algebra",
+  "operator algebra"
+ ],
+ "match_terms": [
+  "C*-algebra",
+  "C*-algebras",
+  "C⋆-algebra",
+  "C⋆-algebras",
+  "C-star algebra",
+  "C-star algebras"
+ ],
+ "code_terms": [
+  "CStarAlgebra",
+  "NonUnitalCStarAlgebra"
+ ],
+ "html": "<p class=\"entry-definition\">A <strong>C*-algebra</strong> is a complex Banach algebra with an involution $x\\mapsto x^*$ (conjugate-linear, reversing products) satisfying the C*-identity $\\|x^*x\\|=\\|x\\|^2$. Examples are the bounded operators on a <a href=\"#hilbert-space\">Hilbert space</a> and their norm-closed *-subalgebras, and, in the commutative case, the continuous functions vanishing at infinity on a locally compact Hausdorff space. The Gelfand–Naimark theorem says every C*-algebra is isomorphic to a norm-closed *-subalgebra of the bounded operators on some Hilbert space.</p>\n<p class=\"entry-scope\">PhysProof uses Mathlib’s <code>CStarAlgebra</code> (unital) and <code>NonUnitalCStarAlgebra</code> classes, which encode the C*-identity through <code>CStarRing</code>. A <a href=\"#haag-kastler\">Haag–Kastler net</a> record assigns a C*-algebra to every region and a global C*-algebra receiving star-algebra homomorphisms. The record does not require those maps to be injective, so the class alone does not make the local algebras subalgebras of the global one. Its vacuum is a continuous linear functional with $\\omega(1)=1$ and $\\operatorname{Re}\\,\\omega(a^*a)\\ge0$; a state also needs $\\omega(a^*a)$ to be real, so this field is weaker than positivity.</p>\n<p class=\"entry-scope\"><code>exists_four_exponentials</code> proves that every element $x$ of a unital C*-algebra is a sum $\\sum_{i=1}^{4} c_i\\,e^{ih_i}$ of four unitary exponentials of self-adjoint elements $h_i$ of the same algebra, with $|c_i|\\le\\|x\\|$. The construction needs no logarithm of an arbitrary unitary; <code>negative_identity_control</code> shows the logarithm-chart premise it avoids is not automatic.</p>\n<!--P:c-star-algebra--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Think of every bounded measurement one could make on a quantum system, closed under sums, products, adjoints and norm limits. The C*-identity ties the size of an element to the size of its square x*x, which forces the norm to be determined by the algebra itself. The picture omits non-unital algebras and the fact that the abstract algebra comes before any chosen Hilbert space. Fidelity: 78/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> The complex $n\\times n$ matrices with conjugate transpose and the operator norm form a C*-algebra. With the Frobenius norm instead the C*-identity fails for $n\\ge2$: the identity matrix has $\\|I^*I\\|=\\sqrt n$ but $\\|I\\|^2=n$.</p>\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/Axioms/HaagKastler.lean</code>; <code>PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/CStarAlgebra/Classes.lean\" target=\"_blank\" rel=\"noopener\">Mathlib CStarAlgebra/Classes.lean</a>; <a href=\"https://en.wikipedia.org/wiki/C*-algebra\" target=\"_blank\" rel=\"noopener\">C*-algebra</a>.</p><p>Related: <a href=\"#star-ring\">StarRing</a> · <a href=\"#cfc\">continuous functional calculus</a> · <a href=\"#bounded-unbounded-operator\">bounded operator</a> · <a href=\"#haag-kastler\">Haag–Kastler axioms</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+  "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-15",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+ },
+ "review": {
+  "date": "2026-11-15",
+  "source_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "source": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+  "sources": [
+   "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/CStarAlgebra/Classes.lean",
+   "https://en.wikipedia.org/wiki/C*-algebra"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "8a7a7db1c005bed3d652582b9da5bdeb9f7925fe2005bc2f5ea59e4d9739762a",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-15/reviews/c-star-algebra.json",
+   "sha256": "9a8f5957eb384e2902386aa1057b68de5c4a297653e10b330437e1bc8e567255"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+    "sha256": "e48d5848d950c65200c4fc54509a42cd28b505c053cda588f9e22c7e07047f8f"
+   },
+   {
+    "path": "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+    "sha256": "984b70563476557e35e0cb93646f33db7f18aa2a7d8439dd64299446ec2f5ec8"
+   }
+  ]
+ }
+}
