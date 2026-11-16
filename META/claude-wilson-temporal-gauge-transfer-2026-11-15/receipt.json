@@ -660,7 +660,7 @@
   "Not the first slice operator in the tree: PhysProof.transferMatrix (Targets/MassGapFromLattice.lean:817; abstract compact simple G with a supplied trace, d = 4, temporal links Haar-integrated, no spatial action, exponent -beta * temporalPlaquetteAction beta ... which already carries a factor beta, a plain function on TimesliceHilbert with proved L2 contraction, no positivity or square root) and Constructive.transferMatrix (TransferMatrix.lean:174; plain functions, abstract action) predate it. This module neither uses nor changes either; nothing relates temporalTransfer to PhysProof.transferMatrix."
  ],
  "uncertainty": "Low for the Lean content (single-file lean-check against main's current oleans at b5e30e24c, exit 0). The lean-check is sound only while main's oleans match origin/main; integration should rebuild. The physical identification (temporal plaquettes in temporal gauge) is stated as motivation in the header, not as a theorem.",
- "events_emitted": 13,
+ "events_emitted": 14,
  "repair_round": {
   "reviewed_commit": "214518d0276cb4f2809f9144b8136916e563101a",
   "findings": [
@@ -680,6 +680,8 @@
     "fix": "closed form promoted to a kernel-checked lemma kineticAction_one_centerSlice (no NeZero ds; guarded by assert_no_sorry and assert_pure_kernel; concrete examples at ds = 1 and ds = 0; mutant control fails); sum_centerSlice_neg and ne_trivial now derived from it, and the docstrings cite it"
    }
   ],
-  "side_effect": "centerSlice, normalizedTrace_negOneSU2 and kineticAction_one_centerSlice no longer sit under the section variable [NeZero ds]; centerSlice now has signature (ds L : Nat) -> Slice 2 ds L. No other statement changed."
+  "side_effect": "centerSlice, normalizedTrace_negOneSU2 and kineticAction_one_centerSlice no longer sit under the section variable [NeZero ds]; centerSlice now has signature (ds L : Nat) -> Slice 2 ds L. No other statement changed.",
+  "events": "4 events in the repair round: calibration (corrects 5434e188), pattern (docstring closed form promoted to a lemma), insight (PhysProof.transferMatrix vs temporalTransfer), proved (kineticAction_one_centerSlice, local check, pending integration)",
+  "commit": "ca7166f29bfd54512a9c4c4849f8727e32da7dec"
  }
 }
