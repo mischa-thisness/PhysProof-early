@@ -83,13 +83,16 @@ the Fierz completeness relation, instead of being stated as formulas in `N`.
 * `su3_fundamental_casimir` — `∑ₐ Tₐ Tₐ = (4/3) · 1` (`C_F = 4/3`).
 * `su3_adjoint_casimir` — `∑ₐ [Tₐ, [Tₐ, X]] = 3 X` for every traceless `X` (`C_A = 3`), and
   `su3_adjoint_casimir_general` — `= 3 X - tr(X) 1` for every `X`.
-* `su2_fierz_identity`, `su2_fundamental_casimir` (via `Pauli.casimir_spin_half`),
-  `su2_adjoint_casimir` — `C_F = 3/4`, `C_A = 2` for `N = 2`.
+* `su2_trace_normalization` — `tr(Tₐ T_b) = δₐ_b / 2` for `Tₐ = σₐ / 2` (`T_F = 1/2` at
+  `N = 2`, all 9 entries computed); `su2_fierz_identity`, `su2_fundamental_casimir` (via
+  `Pauli.casimir_spin_half`), `su2_adjoint_casimir` — `C_F = 3/4`, `C_A = 2` for `N = 2`.
 * `killingForm_e8_matrix` — the full `8 × 8` Killing matrix of the project's structure-constant
   `su(3)` (`KillingForm.killingForm`): `-3 δₐ_b` on `e₀ … e₆`, `-9` on `e₇`, zero off the
   diagonal. `killingForm_eq_six_trace` identifies it with `6 · tr(Xₐ X_b)` for the
   anti-Hermitian matrices `Xₐ = -(i/2) gmₐ` that realise `e8 a` under the matrix bridge
-  `gellMannMatrix_bracket_eq`, which gives `C_A = 3` a second time, from structure constants.
+  `gellMannMatrix_bracket_eq`. Read through the standard identity "Killing value on
+  `T_F = 1/2`-normalised directions = minus the adjoint Dynkin index = `-C_A`" (cited, not
+  formalised here), the `-3` gives `C_A = 3` a second time, from structure constants.
 * Negative controls: `naive_rescaled_casimir_not_scalar` (forgetting the `√3` makes `∑ Tₐ Tₐ`
   not even a multiple of `1`), `su3_fierz_needs_singlet_term`,
   `su3_adjoint_casimir_needs_traceless`, `su3_adjoint_casimir_on_identity`.
@@ -116,6 +119,10 @@ here) and hence asymptotic freedom. The project's validation layer states
 * The Killing matrix is in the project's rescaled basis (`e₇ ↔ √3 λ₈`); the `-9` is the
   `(√3)²` of that rescaling times `-3`, not a separate physical number. `killingForm` is
   not lifted to Mathlib's `LinearMap.BilinForm` API here.
+* Reading the Killing value `-3` as `-C_A` uses the standard fact that the adjoint Dynkin
+  index equals `C_A` (the adjoint representation has dimension `dim su(3)`). That step is
+  cited, not formalised: the kernel proves `K = 6 tr(Xₐ X_b) = -3 G` and, separately,
+  `C_A = 3` via Fierz (`su3_adjoint_casimir`), but no theorem here links the two.
 
 Provenance: session 1061, task claude-su3-color-factors-fierz-2026-11-15.
 -/
@@ -139,7 +146,9 @@ variable {n ι : Type*} [Fintype n] [DecidableEq n] [Fintype ι]
     `n × n` complex matrices:
     `∑ₐ (Tₐ)ᵢⱼ (Tₐ)ₖₗ = c δᵢₗ δₖⱼ - d δᵢⱼ δₖₗ`.
     For the standard generators of `SU(N)` (`tr(Tₐ T_b) = δₐ_b / 2`) the constants are
-    `c = 1/2`, `d = 1/(2N)`. Kronecker deltas are entries of the identity matrix. -/
+    `c = 1/2`, `d = 1/(2N)`; that general-`N` statement is cited, and is proved here only for
+    `N = 3` (`su3_fierz_identity`) and `N = 2` (`su2_fierz_identity`). Kronecker deltas are
+    entries of the identity matrix. -/
 def FierzRelation (T : ι → Matrix n n ℂ) (c d : ℂ) : Prop :=
   ∀ i j k l : n, ∑ a, T a i j * T a k l =
     c * ((1 : Matrix n n ℂ) i l * (1 : Matrix n n ℂ) k j) -
@@ -396,6 +405,16 @@ theorem su2_fierz_identity : FierzRelation su2Gen (1 / 2) (1 / 4) := by
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
     simp [su2Gen, σX, σY, σZ] <;> ring_nf <;> norm_num [Complex.I_sq]
 
+open PhysProof.Quantum.Pauli in
+/-- **`T_F(SU(2)) = 1/2`.** The generators `σₐ / 2` are trace-orthonormal with the standard
+    normalisation `tr(Tₐ T_b) = δₐ_b / 2`. All 9 entries are computed from the Pauli
+    matrices. -/
+theorem su2_trace_normalization (a b : Fin 3) :
+    (su2Gen a * su2Gen b).trace = if a = b then 1 / 2 else 0 := by
+  fin_cases a <;> fin_cases b <;>
+    simp [su2Gen, σX, σY, σZ, Matrix.trace_fin_two, mul_mul_mul_comm _ Complex.I,
+      Complex.I_mul_I] <;> norm_num
+
 /-- `C_F(SU(2)) = 3/4` again, now from the Fierz identity (`c · N - d = 1 - 1/4`); it agrees
     with `su2_fundamental_casimir`. -/
 theorem su2_fundamental_casimir_of_fierz :
@@ -544,6 +563,10 @@ example : (colorGen 7 * colorGen 7).trace = 1 / 2 := by
 example : (colorGen 2 * colorGen 7).trace = 0 := by
   simpa using su3_trace_normalization 2 7
 
+-- `T_F = 1/2` for SU(2) on `σ_y / 2`, where the two factors of `i` must cancel.
+example : (su2Gen 1 * su2Gen 1).trace = 1 / 2 := by
+  simpa using su2_trace_normalization 1 1
+
 -- `C_A = 3` on a concrete traceless matrix, the first Gell-Mann matrix.
 example : ∑ a, ⁅colorGen a, ⁅colorGen a, gellMannMatrix 0⁆⁆ = (3 : ℂ) • gellMannMatrix 0 :=
   su3_adjoint_casimir _ (gellMannMatrix_traceless 0)
@@ -573,6 +596,7 @@ example : GaugeLieAlgebra.killingForm (e8 3) (e8 3) = -3 := by
 #check @su3_fundamental_casimir
 #check @su3_adjoint_casimir
 #check @su2_fundamental_casimir
+#check @su2_trace_normalization
 #check @killingForm_e8_matrix
 
 
@@ -597,6 +621,7 @@ assert_pure_kernel su3_adjoint_casimir
 assert_pure_kernel su3_fundamental_casimir_eq_formula
 assert_pure_kernel su3_color_factors
 assert_pure_kernel su2_fundamental_casimir
+assert_pure_kernel su2_trace_normalization
 assert_pure_kernel su2_fierz_identity
 assert_pure_kernel su2_fundamental_casimir_of_fierz
 assert_pure_kernel su2_adjoint_casimir
@@ -615,6 +640,7 @@ assert_pure_kernel su3_adjoint_casimir_needs_traceless
 #print axioms su3_fundamental_casimir
 #print axioms su3_adjoint_casimir
 #print axioms su2_fundamental_casimir
+#print axioms su2_trace_normalization
 #print axioms killingForm_e8_matrix
 #print axioms killingForm_eq_six_trace
 #print axioms naive_rescaled_casimir_not_scalar

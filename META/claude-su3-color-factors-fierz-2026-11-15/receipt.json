@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Physics/QFT/SU3ColorFactors.lean",
-   "sha256": "10ec89f84e14e63643aa5b20210a707a1aa06662edcf931d65bc460b1bd5b27b",
-   "lines": 622
+   "sha256": "3610a78d0238610acaa9b6a719753957d8494edf797d6eae97199ad8507b9398",
+   "lines": 648
   }
  ],
  "checks": [
@@ -33,6 +33,23 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su3-color-factors-fierz-2026-11-15 .scratch-work/MutantControls.lean  (5 mutants importing the module; each must fail)",
    "exit_code": 1,
    "output_tail": ".scratch-work/MutantControls.lean:10:97: error: unsolved goals\n⊢ False\n.scratch-work/MutantControls.lean:16:89: error: unsolved goals\n⊢ False\n.scratch-work/MutantControls.lean:22:56: error: unsolved goals\nX : Matrix (Fin 3) (Fin 3) ℂ\n⊢ X.trace = 0\n.scratch-work/MutantControls.lean:27:60: error: unsolved goals\n⊢ False\n.scratch-work/MutantControls.lean:32:46: error: unsolved goals\ncase «0».«0».«0».«0»\n⊢ False\n\ncase «0».«0».«1».«1»\n⊢ False\n\ncase «0».«0».«2».«2»\n⊢ False\n\ncase «1».«1».«0».«0»\n⊢ False\n\ncase «1».«1».«1».«1»\n⊢ False\n\ncase «1».«1».«2».«2»\n⊢ False\n\ncase «2».«2».«0».«0»\n⊢ False\n\ncase «2».«2».«1».«1»\n⊢ False\n\ncase «2».«2».«2».«2»\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su3-color-factors-fierz-2026-11-15 PhysProof/Physics/QFT/SU3ColorFactors.lean --olean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.QFT.SU3ColorFactors.su3_trace_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.su3_fundamental_casimir' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.su3_adjoint_casimir' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.su2_fundamental_casimir' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.su2_trace_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.killingForm_e8_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.killingForm_eq_six_trace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.naive_rescaled_casimir_not_scalar' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "note": "Repair round, final file. No errors, no warnings, no sorry; about 29 s. 33 assert_pure_kernel guards pass, including the new su2_trace_normalization."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su3-color-factors-fierz-2026-11-15 .scratch-work/LintCopy.lean  (repair-round copy of the module with `set_option linter.mathlibStandardSet true` after the imports)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.QFT.SU3ColorFactors.killingForm_eq_six_trace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.naive_rescaled_casimir_not_scalar' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "note": "The only warning is caused by the set_option the copy inserts before the module doc-string. A first draft of su2_trace_normalization (simp <;> ring_nf <;> norm_num) drew unusedTactic/unnecessarySeqFocus warnings; the committed proof does not."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su3-color-factors-fierz-2026-11-15 .scratch-work/MutantSu2Trace.lean  (2 SU(2) T_F mutants importing the module; each must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantSu2Trace.lean:8:60: error: unsolved goals\ncase «0».«0»\n⊢ False\n\ncase «1».«1»\n⊢ False\n\ncase «2».«2»\n⊢ False\n.scratch-work/MutantSu2Trace.lean:16:46: error: unsolved goals\n⊢ False"
   }
  ],
  "axioms": {
@@ -195,6 +212,11 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su2_trace_normalization": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "controls": [
@@ -245,6 +267,18 @@
    "kind": "mutant, must fail to elaborate",
    "expected": "error",
    "observed": "error: unsolved goals |- False at exactly the 9 tuples with i=j and k=l, where the -1/N term lives"
+  },
+  {
+   "name": "M6 SU(2) T_F claimed as 1 instead of 1/2",
+   "kind": "mutant, must fail to elaborate",
+   "expected": "error",
+   "observed": "error: unsolved goals |- False at exactly the 3 diagonal cases (0,0), (1,1), (2,2); off-diagonal entries still close"
+  },
+  {
+   "name": "M7 tr((sigma_y/2)^2) claimed as -1/2 (the value i^2 = +1 would give)",
+   "kind": "mutant, must fail to elaborate",
+   "expected": "error",
+   "observed": "error: unsolved goals |- False"
   }
  ],
  "declarations": {
@@ -269,6 +303,7 @@
    "PhysProof.QFT.SU3ColorFactors.su3_fundamental_casimir_eq_formula",
    "PhysProof.QFT.SU3ColorFactors.su3_color_factors",
    "PhysProof.QFT.SU3ColorFactors.su2_fundamental_casimir",
+   "PhysProof.QFT.SU3ColorFactors.su2_trace_normalization",
    "PhysProof.QFT.SU3ColorFactors.su2_fierz_identity",
    "PhysProof.QFT.SU3ColorFactors.su2_fundamental_casimir_of_fierz",
    "PhysProof.QFT.SU3ColorFactors.su2_adjoint_casimir",
@@ -298,13 +333,27 @@
   "KillingForm.lean is imported from PhysProof.lean (line 285), so its header line 'opt-in, not imported from PhysProof.lean' is stale; main's build holds its olean."
  ],
  "limitations": [
-  "Scope is N = 3 (Gell-Mann) and N = 2 (Pauli) only. The generic lemmas take the Fierz relation as a hypothesis; it is proved only for colorGen and su2Gen. The general-N formulas for C_F and C_A and the beta-function coefficient b0 = 11 C_A/3 - 4 T_F n_f/3 stay cited; b0 is not derived.",
+  "Scope is N = 3 (Gell-Mann) and N = 2 (Pauli) only. The generic lemmas take the Fierz relation as a hypothesis; it is proved only for colorGen and su2Gen. The general-N formulas for C_F and C_A and the beta-function coefficient b0 = 11 C_A/3 - 4 T_F n_f/3 stay cited; b0 is not derived. The FierzRelation docstring marks c = 1/2, d = 1/(2N) as cited for general N and proved only for N = 3 and N = 2.",
   "The Casimirs are computed in the fundamental representation and as the adjoint action on traceless complex matrices, i.e. on sl(N,C), the complexification of su(N). Irreducibility is not proved.",
-  "The Killing matrix is in the project's rescaled basis: -3 on e0..e6, -9 on e7 = -3*(sqrt3)^2. killingForm_eq_six_trace proves K = 6 tr(X_a X_b) = -3 G with G = diag(1,...,1,3). Reading -3 as -C_A uses 'adjoint Dynkin index = C_A', which is standard and NOT formalised here.",
+  "The Killing matrix is in the project's rescaled basis: -3 on e0..e6, -9 on e7 = -3*(sqrt3)^2. killingForm_eq_six_trace proves K = 6 tr(X_a X_b) = -3 G with G = diag(1,...,1,3). Reading -3 as -C_A uses 'adjoint Dynkin index = C_A', which is standard and NOT formalised here; no theorem links killingForm_e8_matrix to su3_adjoint_casimir. This caveat is now stated in the module header's Main-results bullet and in 'Where it breaks', not only in the theorem docstring.",
   "killingForm is not lifted to Mathlib's LinearMap.BilinForm API.",
   "The module adds a @dashboard block (id su3_color_factors) and a PLAIN block; dashboard data, glossary coverage and the root import are left to the integrator.",
-  "lean-check.sh does not pass the lakefile's weak.linter.mathlibStandardSet option. I ran a lint copy with that set; the only warning is an artifact of the copy itself."
+  "lean-check.sh does not pass the lakefile's weak.linter.mathlibStandardSet option. I ran a lint copy with that set; the only warning is an artifact of the copy itself.",
+  "Follow-up for the integrator (outside this task's owned paths): once this lands, PhysProof/Geometry/FiberBundle/KillingForm.lean's 'What this file does NOT yet do' note and its @dashboard relevance ('the non-Cartan diagonal and the V3, U3 values are not pinned') are outdated. Suggested repoint: the full 8x8 Killing matrix is pinned in PhysProof.QFT.SU3ColorFactors.killingForm_e8_matrix (-3 on e0..e6, -9 on e7, zero off the diagonal); the V3/U3 values remain unpinned by name in KillingForm.lean; and the file is imported from PhysProof.lean (line 285 at base b5e30e24c), contrary to its header's 'not imported' line."
  ],
  "uncertainty": "Low for the Lean content: every theorem is sorry-free and pure-kernel in a local lean-check against main's build at b5e30e24c, and five mutants fail. The full lake build and root import have not been run (integration is pending). Medium for presentation: the dashboard 'phase: 2' and 'domain: particle_physics' fields, the PLAIN analogy (confidence 72) and the SVG are editorial choices.",
- "events_emitted": 10
+ "events_emitted": 13,
+ "repair_round": {
+  "reviewer_findings": [
+   "claims/minor: header said SU(2) T_F = 1/2 was computed, but no theorem stated it",
+   "claims/minor: Killing 'C_A a second time' caveat missing from header bullet and 'Where it breaks'; FierzRelation docstring stated general-N constants as fact",
+   "claims/minor: receipt did not ask the integrator to repoint KillingForm.lean's 'not pinned' note"
+  ],
+  "fixes": [
+   "Added theorem su2_trace_normalization (all 9 entries, pure-kernel, assert_pure_kernel guard, #check, #print axioms, a smoke example on sigma_y/2, two failing mutants M6/M7); listed in Main results.",
+   "Main-results Killing bullet now names the cited adjoint-Dynkin-index = C_A step; 'Where it breaks' has a matching line; FierzRelation docstring marks general-N constants as cited, proved here for N = 3 and N = 2.",
+   "Receipt limitations now carry the KillingForm.lean scope-note follow-up for the integrator."
+  ],
+  "statements_weakened": "none; one theorem added, prose qualified"
+ }
 }
