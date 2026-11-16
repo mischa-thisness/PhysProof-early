@@ -1,0 +1,274 @@
+{
+ "task": "claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/transfer-matrix-l2-sqrt-groundwork-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/TransferMatrixL2.lean",
+   "sha256": "2a8609821aaf43233073002591aa7be7a7b7bd980bd5998b3d8d43f62bb2c7a8",
+   "lines": 1162
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15 PhysProof/Physics/QFT/Constructive/TransferMatrixL2.lean",
+   "exit_code": 0,
+   "output_tail": " Classical.choice,\n Quot.sound]\n'PhysProof.Constructive.TransferMatrixL2.wilsonTemporalGauge_transferL2_isPositive' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.Constructive.TransferMatrixL2.wilsonTemporalGauge_existsUnique_sqrt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.Constructive.TransferMatrixL2.wilsonKineticAction_not_separated' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.Constructive.TransferMatrixL2.kernelOp_boolAntiKernel_not_isPositive' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15 PhysProof/Physics/QFT/Constructive/TransferMatrixL2.lean --olean",
+   "exit_code": 0,
+   "output_tail": "olean written to the worker overlay for the mutant controls"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15 .scratch-work/MutantDropBeta.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantDropBeta.lean:13:42: error: Tactic `assumption` failed\n⊢ 0 ≤ β"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15 .scratch-work/MutantDropSymm.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantDropSymm.lean:13:38: error: unsolved goals\n⊢ Real.exp (-β * S U V) = Real.exp (-β * S V U)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15 .scratch-work/MutantDropPsd.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantDropPsd.lean:14:67: error: Tactic `assumption` failed\n⊢ (transferL2 μ β os.kineticAction hkin).IsPositive"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15 .scratch-work/MutantDropPos.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantDropPos.lean:13:37: error: Tactic `assumption` failed\n⊢ (transferL2 μ β S hS).IsPositive"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15 .scratch-work/MutantFlipBool.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantFlipBool.lean:12:2: error: failed to prove positivity/nonnegativity/nonzeroness\npositivity cannot prove 0 ≤ scalarPairing for an arbitrary bounded measurable f; the module proves the negation (kernelOp_boolAntiKernel_not_isPositive)"
+  }
+ ],
+ "axioms": {
+  "transferL2_coeFn_ae_eq_transferMatrix": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_transferL2_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transferL2_isSelfAdjoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transferL2_isPositive_iff_simpleFunc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transferL2_isPositive_iff_scalarPositive": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transferL2_isPositive_of_osKernelDecomposition": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrtTransferL2_mul_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrtTransferL2_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transferL2_isPositive_iff_exists_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonTemporalGauge_transferL2_isPositive": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonTemporalGauge_existsUnique_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "wilsonKineticAction_not_separated": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernelOp_boolAntiKernel_not_isPositive": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "axioms_note": "43 assert_pure_kernel guards in the module (every public theorem and def of the deliverable) pass: propext, Classical.choice, Quot.sound only. No project axiom, in particular not transferMatrix_spectral_square_root_exists, and no sorry.",
+ "controls": [
+  {
+   "name": "kernelOp_boolAntiKernel_not_isPositive",
+   "kind": "negative control (proved theorem in the module)",
+   "expected": "a symmetric continuous kernel whose L2 operator is not positive (symmetry alone is not enough)",
+   "observed": "proved: the test function sigma = +-1 on Bool with uniform measure has quadratic form (exp(-1) - exp 1)/2 < 0; kernelOp_boolAntiKernel_no_positive_sqrt also proved; axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "wilsonKineticAction_not_separated",
+   "kind": "non-vacuity control (proved theorem in the module)",
+   "expected": "the SU(2) temporal-gauge kinetic action is coupled, not of the decoupled a(U)+b(V) form of WilsonTransferSquareRoot Part 3",
+   "observed": "proved: at one link, with 1 and quarterTurnSU2 = diag(i,-i), the diagonal values sum to 0 and the off-diagonal values to 2"
+  },
+  {
+   "name": "examples SU(2) n=1 beta=1 s=0; SU(3) n=4 beta=2 s=singleLinkPotential; tie at d=2 L=1",
+   "kind": "instantiation",
+   "expected": "the main theorems instantiate on concrete groups and couplings, and the tie lemma typechecks against transferMatrix (GaugeGroup 2) 2 1 1 (suHaar 2)",
+   "observed": "all examples elaborate in the module check (exit 0)"
+  },
+  {
+   "name": "MutantDropBeta",
+   "kind": "mutant (must fail)",
+   "expected": "compile failure: drop 0 <= beta from wilsonKinetic_transferL2_isPositive",
+   "observed": "exit 1: .scratch-work/MutantDropBeta.lean:13:42: error: Tactic `assumption` failed | unsolved goal: ⊢ 0 ≤ β"
+  },
+  {
+   "name": "MutantDropSymm",
+   "kind": "mutant (must fail)",
+   "expected": "compile failure: drop the symmetry hypothesis from transferL2_isSelfAdjoint",
+   "observed": "exit 1: .scratch-work/MutantDropSymm.lean:13:38: error: unsolved goals | unsolved goal: ⊢ Real.exp (-β * S U V) = Real.exp (-β * S V U)"
+  },
+  {
+   "name": "MutantDropPsd",
+   "kind": "mutant (must fail)",
+   "expected": "compile failure: drop the kinetic positivity hypothesis from the OS positivity theorem",
+   "observed": "exit 1: .scratch-work/MutantDropPsd.lean:14:67: error: Tactic `assumption` failed | unsolved goal: ⊢ (transferL2 μ β os.kineticAction hkin).IsPositive"
+  },
+  {
+   "name": "MutantDropPos",
+   "kind": "mutant (must fail)",
+   "expected": "compile failure: drop positivity from sqrtTransferL2_mul_self",
+   "observed": "exit 1: .scratch-work/MutantDropPos.lean:13:37: error: Tactic `assumption` failed | unsolved goal: ⊢ (transferL2 μ β S hS).IsPositive"
+  },
+  {
+   "name": "MutantFlipBool",
+   "kind": "mutant (must fail)",
+   "expected": "compile failure: assert the naive claim that the symmetric Bool kernel operator is positive",
+   "observed": "exit 1: .scratch-work/MutantFlipBool.lean:12:2: error: failed to prove positivity/nonnegativity/nonzeroness | unsolved goal: positivity cannot prove 0 ≤ scalarPairing for an arbitrary bounded measurable f; the module proves the negation (kernelOp_boolAntiKernel_not_isPositive)"
+  }
+ ],
+ "declarations": [
+  "mul_memLp",
+  "mulLinear",
+  "norm_mulLinear_le",
+  "mulOp",
+  "mulOp_coeFn",
+  "mulOp_isSelfAdjoint",
+  "norm_kernel_le",
+  "continuous_kernel_right",
+  "continuous_kernel_left",
+  "row_memLp",
+  "row",
+  "norm_row_le",
+  "applyFn",
+  "applyFn_eq_integral",
+  "norm_applyFn_le",
+  "lp_integrable",
+  "continuous_applyFn",
+  "applyFn_memLp",
+  "kernelLinear",
+  "norm_kernelLinear_le",
+  "kernelOp",
+  "kernelOp_coeFn",
+  "norm_kernelOp_le",
+  "isPositive_iff_re_inner_nonneg",
+  "kernelOp_eq_mulOp_comp",
+  "kernelOp_isPositive_of_sandwich",
+  "integrable_pairing",
+  "inner_kernelOp_eq_integral",
+  "kernelOp_isSymmetric",
+  "kernelOp_isSelfAdjoint",
+  "kernelOp_isPositive_iff_simpleFunc",
+  "re_conj_mul_real_mul",
+  "kernel_boundedMeasurable",
+  "kernelOp_isPositive_iff_scalarPositive",
+  "sliceMeasure",
+  "SliceState",
+  "transferKernel",
+  "transferL2",
+  "transferL2_coeFn",
+  "transferL2_coeFn_ae_eq_transferMatrix",
+  "norm_transferL2_le",
+  "norm_transferL2_le_one",
+  "transferL2_isSelfAdjoint",
+  "inner_transferL2_eq_integral",
+  "transferL2_isPositive_iff_simpleFunc",
+  "transferL2_isPositive_iff_scalarPositive",
+  "sqrtTransferL2",
+  "sqrtTransferL2_nonneg",
+  "sqrtTransferL2_isPositive",
+  "sqrtTransferL2_mul_self",
+  "sqrtTransferL2_unique",
+  "sqrtTransferL2_of_not_isPositive",
+  "transferL2_eq_adjoint_mul_sqrt",
+  "transferL2_isPositive_iff_exists_sqrt",
+  "transferL2_congr",
+  "continuous_halfSandwich",
+  "halfWeight",
+  "transferL2_halfSandwich_eq",
+  "transferL2_halfSandwich_isPositive",
+  "osTemporalAction_eq",
+  "continuous_osTemporalAction",
+  "osTemporalAction_symm",
+  "transferL2_os_factorization",
+  "transferL2_isPositive_of_os_kinetic_isPositive",
+  "transferL2_isPositive_of_osKernelDecomposition",
+  "existsUnique_sqrt_of_osKernelDecomposition",
+  "wilsonKineticAction",
+  "continuous_normalizedTrace",
+  "continuous_kineticTerm",
+  "continuous_wilsonKineticAction",
+  "wilsonKineticAction_symm",
+  "wilsonKineticAction_eq",
+  "scalarPositive_wilsonKinetic",
+  "wilsonKinetic_transferL2_isPositive",
+  "wilsonTemporalGauge_transferL2_isPositive",
+  "wilsonTemporalGauge_existsUnique_sqrt",
+  "wilsonTemporalGaugeOS",
+  "normalizedTrace_one_su2",
+  "normalizedTrace_quarterTurnSU2",
+  "wilsonKineticAction_not_separated",
+  "boolSign",
+  "boolAntiKernel",
+  "boolUniform",
+  "boolAntiKernel_symm",
+  "integral_boolUniform",
+  "scalarPairing_boolAntiKernel",
+  "kernelOp_boolAntiKernel_not_isPositive",
+  "kernelOp_boolAntiKernel_no_positive_sqrt",
+  "singleLinkPotential",
+  "continuous_singleLinkPotential"
+ ],
+ "root_import": "PhysProof.Physics.QFT.Constructive.TransferMatrixL2",
+ "limitations": [
+  "Does not retire, restate or use the degenerate axiom transferMatrix_spectral_square_root_exists; transferMatrix_positive_unconditional and the Path-beta lemmas are unchanged.",
+  "Positivity is conditional in general (the Bool control shows a symmetric kernel can fail it). It is unconditional only for the temporal-gauge SU(N) kinetic term at beta >= 0, with an arbitrary continuous potential s of either sign.",
+  "The temporal-gauge instance has no Gauss-law projection onto gauge-invariant states, and s is an arbitrary continuous function, not the spatial plaquette sum of a specific lattice. The kernel is unnormalized.",
+  "No compactness (Hilbert-Schmidt), spectral decomposition, eigenvalues, spectral gap, continuum or infinite-volume limit. Everything is at finite n.",
+  "The tie to transferMatrix is almost-everywhere and only for L2 inputs (the representative of a state); transferMatrix on non-integrable raw functions is not covered.",
+  "Substitution in the non-vacuity control: the item proposed G = Multiplicative (ZMod 2) with an exp-dot kinetic kernel. In this import closure Multiplicative (ZMod 2) has no TopologicalSpace or MeasurableSpace instance (checked with #synth), so it cannot serve as G without local instances. The delivered control uses G = SU(2) and SU(3) with the actual temporal-gauge Wilson kinetic kernel, which is an exp-dot kernel in the real matrix entries (WilsonReflectionPairing.normalizedTrace_mul_inv_realEntry), is non-constant and genuinely coupled (wilsonKineticAction_not_separated), and is discharged by the in-tree integral form WilsonPositivePairing.scalarPositive_exp_sum_normalizedTrace rather than the finite-sum WilsonOSTransferKernel.sum_exp_dotKernel_nonneg."
+ ],
+ "uncertainty": "Low for the kernel-checked statements (local check against main at b5e30e24c, exit 0, guards pass). Integration risk: a future in-tree declaration named WilsonTorusSymmetry.continuous_normalizedTrace or WilsonReflectionPairing.continuous_normalizedTrace would make the unqualified reference inside the WilsonTemporalGauge section ambiguous. The module was checked once against main's build; it has not been built inside a full lake build of the root.",
+ "events_emitted": 10,
+ "commit_hook_notes": "Pre-commit checks passed. sorry-db-guard printed WARN: the staged new .lean file changes a fresh .sorry-db scan (139c7471 -> 1778458f); .sorry-db is outside the owned paths, so it was not refreshed here (the module adds no sorry; make end refreshes the catalogue at integration)."
+}
