@@ -1,0 +1,1012 @@
+{
+ "schema_version": 1,
+ "recorded_at": "2026-11-15",
+ "session_id": "1061",
+ "author": "Claude Code worker (Opus 5.5)",
+ "base_revision": "dbebede4d917ac82ae27d81644b6268642ec7138",
+ "shard": "PhysProof/Algebra/LieGroup/ paths in the remaining new-module-review findings, excluding EuclideanSpin* and EuclideanClifford*, plus the four PhysProof/Physics/GUT/ paths",
+ "scope": "Glossary coverage review of 23 modules the glossary gate still reports as hard new-module-review findings after session 1061's glossary round (19 LieGroup, 4 GUT). Each record names existing entry ids that a reader of the module needs and a rationale written from the module header and its main statements, with hypotheses, controls and what is not claimed. Concepts with no entry are listed as proposals instead of being mapped onto a near neighbour. The Spin(10)/GUT modules are described from source at the base revision. This is not a build, kernel replay or axiom-closure census: sorry, axiom and native_decide counts are source greps and the assert_pure_kernel guards were not re-run. Nothing in the integration worktree was edited; the integrator applies new_modules to module_inventory.",
+ "summary": {
+  "modules_reviewed": 23,
+  "modules_by_family": {
+   "matrix Lie algebras, Killing forms and SO(n) generation": 3,
+   "SU(2) polynomial representations and Clebsch–Gordan": 6,
+   "SU(n) realification, quaternion and exterior-square lifts to Spin": 10,
+   "Physics/GUT": 4
+  },
+  "hard_findings_answered": 23,
+  "baseline_hard_findings": 69,
+  "source_domains_added": 0,
+  "documents_added": 0,
+  "source_domains_note": "PhysProof/Algebra/LieGroup and PhysProof/Physics/GUT are already mapped in glossary-coverage.json at the base revision, so no domain record is needed.",
+  "existing_entry_ids_used": [
+   "adjoint-operator",
+   "complex-numbers",
+   "determinant",
+   "eigenvalue-eigenvector",
+   "equiv-iso",
+   "euclidean-space",
+   "fundamental-adjoint-rep",
+   "georgi-glashow-su5",
+   "group",
+   "group-representation",
+   "gut",
+   "gut-embeddings",
+   "hilbert-direct-sum",
+   "hilbert-tensor-product",
+   "injective-surjective",
+   "inner-product",
+   "inner-product-space",
+   "intertwiner",
+   "interval-topology",
+   "killing-form",
+   "lie-group-algebra",
+   "matrix",
+   "module-submodule",
+   "orthonormal-basis",
+   "pati-salam",
+   "positive-semidefinite",
+   "representation-theory",
+   "spin-group-spinor",
+   "spin-spinor",
+   "spin10-gut",
+   "standard-model-group",
+   "su-n",
+   "su2-irrep",
+   "symmetric-exterior-power",
+   "trace",
+   "unitary-operator"
+  ],
+  "existing_entry_ids_used_count": 36,
+  "required_concept_links": 158,
+  "most_used_concepts": [
+   [
+    "su-n",
+    21
+   ],
+   [
+    "matrix",
+    11
+   ],
+   [
+    "injective-surjective",
+    11
+   ],
+   [
+    "group-representation",
+    9
+   ],
+   [
+    "euclidean-space",
+    8
+   ],
+   [
+    "group",
+    7
+   ],
+   [
+    "spin-group-spinor",
+    7
+   ],
+   [
+    "su2-irrep",
+    6
+   ]
+  ],
+  "missing_concepts": 14,
+  "missing_concepts_by_priority": {
+   "core": 4,
+   "secondary": 8,
+   "low": 2
+  },
+  "missing_concept_links": 70,
+  "modules_with_missing_concepts": 23,
+  "entry_review_notes": 7,
+  "header_staleness_findings": 4,
+  "per_file_source_counts": "0 sorry tokens, 0 axiom declarations and 0 native_decide in all 23 files (source grep); every file carries assert_pure_kernel guards, which this review did not re-run.",
+  "expected_effect": "Adding these 23 paths to module_inventory clears 23 of the 69 hard new-module-review findings at the base revision. No glossary entry is added, so the vocabulary gaps in missing_concepts remain until entries are written."
+ },
+ "new_modules": [
+  {
+   "path": "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean",
+   "sha256": "175ab1df4cc8a179be134e038eb3e1d6ed5dfad3322ee50d54a5fbf2738e3f97",
+   "lines": 306,
+   "required_concepts": [
+    "lie-group-algebra",
+    "killing-form",
+    "matrix",
+    "trace",
+    "positive-semidefinite",
+    "inner-product-space",
+    "orthonormal-basis"
+   ],
+   "missing_concepts": [
+    "simple-lie-algebra"
+   ],
+   "coverage_rationale": "For a real positive-definite Gram matrix Q (Matrix.PosDef, stronger than the positive-semidefinite entry's term) it defines the Q-adjoint Q⁻¹AᵀQ (the adjoint of A for the real inner product xᵀQy, since adjoint_eq_iff gives AᵀQ = Q·adj_Q(A); the adjoint-operator entry concerns densely defined operators on a complex Hilbert space and is not mapped) and the two-sided weighted Hilbert–Schmidt pairing tr(adj_Q(A)·B), proves the pairing symmetric and strictly positive on nonzero matrices (through a Kronecker-product vectorisation), and shows that commutation by A has Q-adjoint commutation by adj_Q(A). On a matrix Lie subalgebra closed under adj_Q, κ(adj_Q A, A) is a sum of squared bracket lengths over an orthonormal basis, so the Killing radical is exactly the Lie-algebra center (killingCompl_eq_center); an explicit zero-center hypothesis then gives a nondegenerate Killing form and semisimplicity. sl(2,ℝ) is the positive control; the full 2×2 matrix algebra is the negative control (positive pairing, nonzero center, not Killing). Real scalars only. Adjoint stability and the zero center are hypotheses, not derived; nothing about compactness, groups or simplicity is claimed."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+   "sha256": "c31b64826e55dffd2a363c76abfbe2af88d59ee6482e766e3a30cf3aa17038e9",
+   "lines": 476,
+   "required_concepts": [
+    "su-n",
+    "su2-irrep",
+    "representation-theory",
+    "group-representation",
+    "intertwiner",
+    "module-submodule",
+    "equiv-iso",
+    "injective-surjective"
+   ],
+   "missing_concepts": [
+    "binary-form",
+    "tensor-product-representation"
+   ],
+   "coverage_rationale": "Assembles the min(n,m)+1 intertwiners into the algebraic Clebsch–Gordan theorem for twice-spin labels n and m: their images are simple ℂ[SU(2)]-submodules of dimension n+m−2r+1, pairwise non-isomorphic and independent against the sum of all others; the dimensions sum to (n+1)(m+1), so the direct-sum map ⊕_r V_(n+m−2r) → V_n ⊗ V_m (the algebraic tensor product Vec n ⊗[ℂ] Vec m with the Representation.tprod action, carrying no inner product) is bijective and SU(2)-equivariant (equivariantEquiv), with a label bijection onto the existing clebschGordanRange. Controls cover scalar factors on either side, the fundamental singlet and triplet coefficients, and the 1⊗1 case where the triplet image alone is a proper subspace. No orthogonality is assumed: the singlet and triplet images keep squared norms 2 and 4, so this equivalence is not unitary (that is SU2PolynomialUnitaryClebschGordan)."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+   "sha256": "528bfa34ed1459e927c80428ae80a5b862a3588cd82008ed17ff2988d4b512cd",
+   "lines": 344,
+   "required_concepts": [
+    "su-n",
+    "su2-irrep",
+    "representation-theory",
+    "group-representation",
+    "eigenvalue-eigenvector",
+    "module-submodule"
+   ],
+   "missing_concepts": [
+    "binary-form",
+    "weight-space"
+   ],
+   "coverage_rationale": "Proves the raw polynomial action is irreducible in every degree in Mathlib's invariant-subspace sense (Representation.IsIrreducible), with invariance required under every group element. One circle element has n+1 distinct eigenvalues, so Lagrange interpolation polynomials in that operator project any invariant subspace onto single monomial coordinates; a rational SU(2) matrix with entries 3/5 and 4/5 then links every monomial to the highest one and back. Control: the highest-monomial line is preserved by the whole diagonal circle yet is not SU(2)-invariant, so distinct weights alone do not give irreducibility. Complex coefficients in the unnormalized convention; unitarity and tensor-product decomposition are separate modules."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+   "sha256": "8f7eac94c67b4f25a39d6a291b6414abd868e5ebf833792b29ebf94532d138da",
+   "lines": 623,
+   "required_concepts": [
+    "su-n",
+    "su2-irrep",
+    "group-representation",
+    "spin-spinor",
+    "fundamental-adjoint-rep",
+    "hilbert-tensor-product",
+    "unitary-operator",
+    "intertwiner",
+    "inner-product",
+    "euclidean-space",
+    "matrix"
+   ],
+   "missing_concepts": [
+    "binary-form",
+    "weight-space"
+   ],
+   "coverage_rationale": "Builds the action of SU(2), here the in-house matrix subtype SpecialUnitaryGroup 2 (homeomorphic to Mathlib's Matrix.specialUnitaryGroup (Fin 2) ℂ via nativeHomeomorph; the source calls it native, and the five downstream SU2Polynomial modules and SU2Irreps.ClebschGordanEquivariantIso use the same carrier), on degree-n homogeneous polynomials in two variables by the substitution X_j ↦ Σ_i U_ij X_i. A proved coordinate equivalence through the monomials X₀^(n−k)X₁^k identifies this (n+1)-dimensional space with the twice-spin carrier SpinVec n, giving a bundled homomorphism SU(2) →* End(SpinVec n) that is jointly continuous. Checks: degree 1 is the defining matrix action, degree 0 is trivial, the diagonal circle acts with integer weights n−2k, and −1 acts by (−1)ⁿ (half-integer spins see the central sign). For two spin-½ factors, on TensorVec = EuclideanSpace ℂ (Fin 2 × Fin 2) (the finite-dimensional Hilbert tensor product in product coordinates; tensorAction_pure checks pure tensors), it gives an explicit unitary singlet–triplet transform that intertwines the tensor action with trivial ⊕ normalized quadratic action, a nonzero invariant singlet, and a control that no coordinate permutation is such an intertwiner. The file also hosts SU2Irreps' twice-spin label definitions (SpinLabel, spinDim, clebschGordanRange). The raw coefficient action is not unitary (normalized in SU2PolynomialUnitarity); general irreducibility and Clebsch–Gordan are proved downstream."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+   "sha256": "9c9b41a745c1bd76a78d2c2cb0027522c9c409ae118537b3edf29071458d98f8",
+   "lines": 903,
+   "required_concepts": [
+    "su-n",
+    "su2-irrep",
+    "group-representation",
+    "intertwiner",
+    "determinant",
+    "injective-surjective",
+    "euclidean-space"
+   ],
+   "missing_concepts": [
+    "binary-form",
+    "schur-lemma",
+    "weight-space",
+    "tensor-product-representation"
+   ],
+   "coverage_rationale": "Identifies the algebraic tensor product V_n ⊗ V_m (Vec n ⊗[ℂ] Vec m, no inner product; norms are measured only through the explicit coefficient norm tensorCoefficientNormSq) with polynomials of bidegree (n,m) in two independent variable pairs, then builds for each 0 ≤ r ≤ min(n,m) a map V_(n+m−2r) → V_n ⊗ V_m as δ^r times a polarization coefficient, where δ = X₀Y₁ − X₁Y₀ is multiplied by det A under substitution and is therefore SU(2)-invariant. Coefficient extraction makes each map equivariant; an explicit nonzero highest-vector image plus irreducibility of the source makes it injective, and the normalized versions intertwine the unitary actions with explicit fundamental singlet and triplet coefficients. The header's limits hold: direct-sum completeness and isometric normalization are separate obligations, and controls show an injective intertwiner need not be an isometry (singlet squared norm 2, triplet 4) and that a determinant-2 dilation multiplies δ by 2. 'Polarization' here is polynomial polarization (X ↦ X + tY coefficient extraction), not the inner-product polarization identity."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+   "sha256": "1085768d67beda92de2a545ecbf10f82e584a252f060016e21e754ed1007063e",
+   "lines": 517,
+   "required_concepts": [
+    "su-n",
+    "su2-irrep",
+    "group-representation",
+    "representation-theory",
+    "unitary-operator",
+    "inner-product",
+    "euclidean-space",
+    "matrix"
+   ],
+   "missing_concepts": [
+    "binary-form",
+    "weight-space"
+   ],
+   "coverage_rationale": "Derives the binomial Gram identity Σ_k C(n,k)·R_ik·conj(R_jk) = δ_ij·C(n,i) for the raw coefficient matrix R from invariance of the degree-one polynomial kernel under unitary matrices, then rescales coordinate k by √C(n,k). The normalized action is multiplication by a member of Mathlib's unitary group, a continuous homomorphism SU(2) →* U(n+1), and a linear isometry of EuclideanSpace ℂ (Fin (n+1)). Irreducibility transfers through the invertible normalization; circle weights n−2k and central parity (−1)ⁿ survive. Controls: degrees 0, 1 and 2 agree with the trivial, defining and earlier triplet actions; a concrete raw degree-two image has squared norm 913/625 while the normalized one keeps norm 1. Finite-dimensional, one normalization convention (positive real square roots); nothing about infinite-dimensional or projective representations."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+   "sha256": "12832099e70cdda1288fbc30316ba224937e448ab652ecd5b816a28daae4a7d8",
+   "lines": 702,
+   "required_concepts": [
+    "su-n",
+    "su2-irrep",
+    "representation-theory",
+    "group-representation",
+    "intertwiner",
+    "unitary-operator",
+    "inner-product",
+    "adjoint-operator",
+    "hilbert-tensor-product",
+    "hilbert-direct-sum",
+    "euclidean-space",
+    "equiv-iso"
+   ],
+   "missing_concepts": [
+    "schur-lemma",
+    "weight-space"
+   ],
+   "coverage_rationale": "Makes the algebraic decomposition unitary. Its carriers are finite-dimensional: ProductHilbert is EuclideanSpace ℂ (Fin (n+1) × Fin (m+1)) with productCoordinates (v ⊗ w)_ij = v_i·w_j, and CoupledHilbert is EuclideanSpace ℂ over the Σ-type of channel indices, so hilbert-tensor-product and hilbert-direct-sum apply in their finite-dimensional case (no completion step), and the adjoint is Mathlib's LinearMap.adjoint between finite-dimensional complex inner-product spaces. In product coordinates the tensor action is a unitary matrix; the cross-Gram matrix C_r*C_s of two channel injections is an intertwiner, so distinct channels are orthogonal and each self-Gram is a scalar (complex Schur's lemma), equal to the explicit positive squared norm of the highest-vector image. Dividing each channel by the positive square root gives a coefficient matrix cgMatrix with C*C = 1 and CC* = 1 (completeness from surjectivity of the constructed sum, not a dimension guess) and an SU(2)-equivariant LinearIsometryEquiv between the coupled Euclidean direct sum and the product space. For two spin-½ factors the singlet coefficients are ±1/√2 and the triplet is scaled by 1/2, matching the earlier singlet-first unitary after an explicit reordering. Phase convention: one positive real normalization per channel; no comparison with other published phase conventions is made. The header's last sentence is stale at the base revision (see header_staleness_findings)."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialLinearKilling.lean",
+   "sha256": "60c0976dc240f49967c3251cc81919fb048b091fe166fd4acf275321953913df",
+   "lines": 482,
+   "required_concepts": [
+    "killing-form",
+    "lie-group-algebra",
+    "matrix",
+    "trace",
+    "su-n"
+   ],
+   "missing_concepts": [
+    "simple-lie-algebra",
+    "field-characteristic"
+   ],
+   "coverage_rationale": "Computes Killing forms from κ(X,Y) = tr(ad X ∘ ad Y). For gl(n,R) over any commutative ring, κ = 2|n|·tr(XY) − 2·trX·trY, via tr(Z ↦ AZB) = trA·trB; trace-zero matrices form a Lie ideal of gl(n), and over a principal ideal domain Mathlib's sl(n,R) has κ = 2|n|·tr(XY). Over a field, sl(n,K) has nonsingular Killing form exactly when |n| ≤ 1 or 2|n| ≠ 0 in K, so it is Killing and semisimple in characteristic zero. Controls: gl(n) is never Killing (scalars lie in the radical); sl(2) over ZMod 2 and sl(3) over ZMod 3 fail while sl(2) over ZMod 3 holds; κ(H,H) = 8 is recomputed directly from the definition. It identifies the in-house su(n) formula 2n·Re tr(XY) with the complex Killing form of sl(n,ℂ) at the same matrices. Not proved, as the header says: that this is the Killing form of su(n) as a real Lie algebra, simplicity of sl(n), or anything about CompactSimpleLieGroup; no Cartan subalgebra is constructed."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+   "sha256": "e80eae15e086f336cedc75f775f3bb94bd5fb9c4ad972e77dadd52b39a9a09ce",
+   "lines": 416,
+   "required_concepts": [
+    "group",
+    "matrix"
+   ],
+   "missing_concepts": [
+    "special-orthogonal-group"
+   ],
+   "coverage_rationale": "Proves that any subgroup of the in-house SpecialOrthogonalGroup n containing every coordinate-plane (Givens) rotation is the whole group (eq_top_of_givens_mem). Column elimination by explicit Givens rotations clears the first column, an orthogonal matrix with first column e₀ is a block embedding of SO(n−1), and induction finishes, with subgroup membership recorded at every step. No normality or connectedness premise is used. Control: a quarter turn in dimension 6 sends axis 0 to axis 1. Real matrices only; generation is stated as subgroup membership, with no word-length bound and no Lie-algebra statement. Consumed downstream for SO(6) surjectivity."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+   "sha256": "a349813c01ec9610d02891937f09b85de86c7ddf82c5e66b7b95748dd40ae9ba",
+   "lines": 696,
+   "required_concepts": [
+    "su-n",
+    "group-representation",
+    "symmetric-exterior-power",
+    "determinant",
+    "matrix",
+    "unitary-operator",
+    "euclidean-space",
+    "pati-salam"
+   ],
+   "missing_concepts": [
+    "special-orthogonal-group",
+    "realification-real-structure",
+    "compound-matrix",
+    "topological-group"
+   ],
+   "coverage_rationale": "Lets SU(4) (Mathlib's Matrix.specialUnitaryGroup (Fin 4) ℂ, called native in source) act on Λ²ℂ⁴ (ordered basis 01, 02, 03, 12, 13, 23) through its second compound, the 6×6 matrix of 2×2 minors, proved multiplicative, unitary on unitary input, and compatible with the complementary-wedge pairing up to det A. Unitarity and det = 1 make it commute with a conjugate-linear complementary-wedge involution (named hodge in source); its real fixed subspace is coordinatized by the mixed wedges 03, 13, 23, giving a continuous real isometric action whose determinant is 1 by connectedness of SU(4), i.e. a continuous homomorphism SU(4) →* SO(6). Controls: −I acts trivially and iI as −1; a balanced circle rotates one real plane by −2t; and a color block diag(α·h, α⁻³) (h ∈ SU(3), α a unit phase) acts as α⁻²·h on the mixed coordinates, the convention reused by the Pati–Salam construction. Vector action only: the kernel, the Spin lift and surjectivity are other modules. Λ²ℂ⁴ is used as a representation space, not as a fermionic-statistics sector."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean",
+   "sha256": "19dc2b2d2425ddc917c700f5238620584568466807185320fdd7dc05ebfea344",
+   "lines": 274,
+   "required_concepts": [
+    "su-n",
+    "group",
+    "symmetric-exterior-power",
+    "determinant",
+    "matrix"
+   ],
+   "missing_concepts": [
+    "normal-subgroup-simple-group",
+    "special-orthogonal-group",
+    "realification-real-structure",
+    "compound-matrix"
+   ],
+   "coverage_rationale": "Proves the exact kernel of SU(4) →* SO(6): exteriorSquareAction U = 1 iff U = I or U = −I. Acting trivially on the real fixed space forces the complex second compound to be the identity, because the fixed space spans all six wedges over ℂ; 2×2 minor (Cramer) identities then force every off-diagonal entry of any complex 4×4 matrix with trivial compound to vanish and the pairwise diagonal products to equal 1, leaving a common sign. Controls: both kernel elements are present and distinct, and the central element iI is not in the kernel. Purely algebraic on 4×4 complex matrices; no covering-space or Spin identification is assumed."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean",
+   "sha256": "e6f91fe19e29c48be3807df0180fd04cc449e9503d6bd4aa61a182256b29cf93",
+   "lines": 287,
+   "required_concepts": [
+    "su-n",
+    "spin-group-spinor",
+    "injective-surjective"
+   ],
+   "missing_concepts": [
+    "covering-map",
+    "clifford-algebra",
+    "special-orthogonal-group",
+    "normal-subgroup-simple-group"
+   ],
+   "coverage_rationale": "Lifts SU(4) →* SO(6) through the Clifford covering Spin(6) → SO(6): there is a unique continuous lift sending 1 to 1, covering uniqueness makes it a homomorphism (exteriorSpinLift), and it is the unique continuous homomorphism with that projection. An explicit Clifford circle (products of two unit vectors) projects onto the balanced SU(4) circle, so −I lifts to the Clifford scalar −1 rather than to 1; with the two-element action kernel this proves injectivity. Controls: −I is invisible in SO(6) but nonidentity in Spin(6); iI acts as −1 on all six vectors and is nonidentity. As its header says, no surjectivity or group equivalence is asserted here (that is SpecialUnitaryExteriorSquareSurjective). The covering property and the simple and local path connectedness of SU(n) come from imported modules."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+   "sha256": "e6e164855e7535d09b349b118be7040ee3fbbd71df903afdd3605354f357c2c6",
+   "lines": 528,
+   "required_concepts": [
+    "su-n",
+    "spin-group-spinor",
+    "determinant",
+    "matrix",
+    "injective-surjective",
+    "equiv-iso"
+   ],
+   "missing_concepts": [
+    "special-orthogonal-group",
+    "covering-map",
+    "clifford-algebra",
+    "topological-group",
+    "compound-matrix"
+   ],
+   "coverage_rationale": "Gives fifteen explicit 4×4 matrices G_k, proved skew-Hermitian with G_k² = −1 (generator_conjTranspose, generator_sq), one per coordinate plane of ℝ⁶; the pencil cos(θ/2)·1 + sin(θ/2)·G_k lies in SU(4), and its exterior-square action is checked coordinate by coordinate to be exactly the Givens rotation by θ in plane k. Givens generation then proves SU(4) →* SO(6) surjective, and the computed Clifford sign (−I ↦ −1) reaches both points of every Spin fiber, so exteriorSpinLift is a group isomorphism SU(4) ≃* Spin(6) and, by compactness, a homeomorphism. Controls: a full vector turn lifts to −I and the Clifford −1; quarter turns are nonidentity; a single reflection is not in SO(6). The generators are certificates checked by Lean, not assumed; no Lie-algebra statement is made (no bracket, exponential map or su(4) membership), so lie-group-algebra is not mapped; topologies are the given matrix and Clifford subspace topologies."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean",
+   "sha256": "0578ab7b193e3f7248c01df1499cb744918becc447b301f3a21d22286eab8814",
+   "lines": 160,
+   "required_concepts": [
+    "su-n",
+    "interval-topology"
+   ],
+   "missing_concepts": [
+    "topological-group"
+   ],
+   "coverage_rationale": "Proves every SU(n) (Mathlib's Matrix.specialUnitaryGroup (Fin n) ℂ, called native in source), in its matrix subtype topology, is locally path connected, by induction on n: the existing first-column charts identify two open pieces of SU(n+2) with punctured spheres times SU(n+1), stereographic projection gives locally path-connected caps, and products and an open two-set cover preserve the property. Corollary: every open neighbourhood of a point contains an open path-connected neighbourhood. Controls: SU(0) and SU(1) are singletons; an SU(5) phase has an open path-connected neighbourhood that excludes the identity. Topological only: no smooth or manifold structure is built. It supplies the local path connectedness that the covering lifts in SpecialUnitarySpinLift use."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
+   "sha256": "777458207f57b4edc468582d44a140a74b8335bca44d6f7850a038817ed49cb7",
+   "lines": 358,
+   "required_concepts": [
+    "su-n",
+    "group-representation",
+    "group",
+    "determinant",
+    "euclidean-space",
+    "matrix"
+   ],
+   "missing_concepts": [
+    "quaternions",
+    "special-orthogonal-group",
+    "normal-subgroup-simple-group",
+    "topological-group"
+   ],
+   "coverage_rationale": "Identifies SU(2) (Mathlib's Matrix.specialUnitaryGroup (Fin 2) ℂ, called native in source) with the unit quaternions S³ through nativeHomeomorph and SU2Sphere's equivSphere and lets SU(2) × SU(2) act on ℍ ≅ ℝ⁴ by x ↦ a·x·conj(b). The action is linear and isometric; its matrix in the ordered basis (1, i, j, k) is orthogonal with determinant 1 (connectedness of the spheres rules out orientation reversal), giving a continuous homomorphism SU(2) × SU(2) →* SO(4) whose kernel is exactly {(1,1), (−1,−1)}. The left factor alone acts faithfully and neither single sign acts trivially; the left-factor images of the unit quaternions i and j (code names pauliI, pauliJ: iσ-type elements of SU(2), not Hermitian Pauli matrices) do not commute; the diagonal circle fixes 1 and i and rotates the j,k plane by 2t. Vector action only: no Spin lift or Clifford sign is inferred from this kernel."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean",
+   "sha256": "71d2d17f8d569115033f4376acb3a21d8150e1ee9efc446f001fa7a51a31dd4f",
+   "lines": 298,
+   "required_concepts": [
+    "su-n",
+    "spin-group-spinor",
+    "injective-surjective",
+    "equiv-iso"
+   ],
+   "missing_concepts": [
+    "quaternions",
+    "covering-map",
+    "clifford-algebra",
+    "special-orthogonal-group",
+    "topological-group"
+   ],
+   "coverage_rationale": "Lifts the quaternion action SU(2) × SU(2) →* SO(4) through the Clifford covering Spin(4) → SO(4) to a unique pointed continuous homomorphism. A separately computed Clifford path (products of two unit vectors) has the same double-angle rotation as the diagonal circle; covering uniqueness on ℝ identifies the two, so (−1,−1) lifts to the Clifford scalar −1. Only then do the two-point action kernel and the two-point Spin fibers give injectivity and surjectivity: SU(2) × SU(2) ≃* Spin(4), a homeomorphism by compactness. Controls: the diagonal sign is invisible to vectors but nonidentity in Spin(4); neither single sign collapses; a half-turn has a nonidentity Spin lift."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean",
+   "sha256": "56da0e0835fe7666c4892f7cf4be0845da4fa61d3a495494b59922d3add1829a",
+   "lines": 240,
+   "required_concepts": [
+    "su-n",
+    "group",
+    "inner-product",
+    "matrix",
+    "injective-surjective",
+    "equiv-iso"
+   ],
+   "missing_concepts": [
+    "quaternions",
+    "special-orthogonal-group",
+    "normal-subgroup-simple-group",
+    "topological-group"
+   ],
+   "coverage_rationale": "Writes the hyperplane reflection with unit normal u as x ↦ −u·conj(x)·u, so a product of two reflections is the quaternion action of an explicit pair; the even reflection factorization of SO(4) (imported from SpecialOrthogonalReflections) then proves SU(2) × SU(2) →* SO(4) surjective. With the two-element kernel this gives (SU(2) × SU(2))/{(1,1), (−1,−1)} ≃* SO(4) and, by compactness, a homeomorphism from the quotient topology. Controls: a single reflection is not in SO(4); a coordinate half-turn has an explicit preimage; in the quotient the diagonal sign collapses while either single sign does not. A vector-action quotient: no Clifford lift or Spin sign is claimed here."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean",
+   "sha256": "a9c9d945618f6ec0b800adc1f83df38335d46de396b013617f85058ddac0d5a7",
+   "lines": 294,
+   "required_concepts": [
+    "su-n",
+    "complex-numbers",
+    "unitary-operator",
+    "determinant",
+    "matrix",
+    "euclidean-space",
+    "equiv-iso",
+    "group-representation",
+    "injective-surjective"
+   ],
+   "missing_concepts": [
+    "special-orthogonal-group",
+    "realification-real-structure"
+   ],
+   "coverage_rationale": "Uses the real basis 1, i in each complex coordinate (ordered as re z_i, im z_i) to identify ℂⁿ isometrically with ℝ²ⁿ and realifies every complex matrix; the real determinant equals the algebra norm of the complex determinant, so a special unitary matrix becomes a real orthogonal matrix of determinant 1. This gives a continuous injective homomorphism SU(n) →* SO(2n), with no covering lift and no hypothesis placing the image in SO. Controls: SU(0) and SU(1) are trivial; the SU(5) phase diag(i, −i, 1, 1, 1) rotates the first real axis into its imaginary partner, and its square diag(−1, −1, 1, 1, 1) is a nonidentity half-turn."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+   "sha256": "ec268e08e9e9b742d50b24087034e9ac1ebeb160a3199b289f85915434fe2a40",
+   "lines": 189,
+   "required_concepts": [
+    "su-n",
+    "spin-group-spinor",
+    "injective-surjective",
+    "euclidean-space"
+   ],
+   "missing_concepts": [
+    "covering-map",
+    "clifford-algebra",
+    "special-orthogonal-group",
+    "realification-real-structure"
+   ],
+   "coverage_rationale": "Lifts the realification SU(n) →* SO(2n) through the Clifford covering Spin(2n) → SO(2n): simple connectivity of SU(n) (including the empty-matrix case) and its local path connectedness give a unique continuous lift sending 1 to 1; uniqueness of lifts makes it a homomorphism (spinLift), injective because the realification is faithful, and the unique continuous homomorphism with that projection. Its Clifford vector action is the original complex action in real coordinates. Controls: SU(1) lifts to 1, not to the other fiber point; the Clifford scalar −1 is outside the image (faithfulness of the inclusion does not make the covering injective); the SU(5) phase and half-turn stay nonidentity in Spin(10). SU(5) → Spin(10) is the case the GUT modules later use; this module makes no physics claim."
+  },
+  {
+   "path": "PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean",
+   "sha256": "749f3a7ee16e931d1d14d0aceffc4dbb4583b5f74fd7c14be73665511904c249",
+   "lines": 165,
+   "required_concepts": [
+    "gut",
+    "gut-embeddings",
+    "standard-model-group",
+    "georgi-glashow-su5",
+    "pati-salam",
+    "spin10-gut",
+    "spin-group-spinor",
+    "su-n",
+    "group",
+    "injective-surjective",
+    "complex-numbers"
+   ],
+   "missing_concepts": [
+    "normal-subgroup-simple-group",
+    "clifford-algebra"
+   ],
+   "coverage_rationale": "Exhibits x = (ωI₃, I₂, ω), ω = exp(2πi/3), in the unquotiented StandardModelGroup = SU(3) × SU(2) × U(1): the existing Pati–Salam map inclSM_PS sends it to 1 while the existing SU(5) map inclSM does not. Hence ker inclSM_PS ⊄ ker inclSM, and for every group G, every injective f : SU(5) →* G and every g : PatiSalamGroup →* G, f ∘ inclSM ≠ g ∘ inclSM_PS; in particular there is no such square into the Clifford Spin(10). Controls: the identity of SU(5) is an injective leg that fails; with trivial homomorphisms the square commutes, so injectivity is essential. A statement about these two fixed maps and their hypercharge conventions; it constructs no embedding and does not import Spin10Model. Its header phrase 'the current bare-hom axioms' is stale at the base revision (see header_staleness_findings)."
+  },
+  {
+   "path": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+   "sha256": "6476f57443811cc4e24cd0cc96b6cf7f306aff9c9c01ec244b44e6a8cc6fd704",
+   "lines": 373,
+   "required_concepts": [
+    "spin10-gut",
+    "gut-embeddings",
+    "gut",
+    "standard-model-group",
+    "georgi-glashow-su5",
+    "pati-salam",
+    "spin-group-spinor",
+    "su-n",
+    "fundamental-adjoint-rep",
+    "injective-surjective"
+   ],
+   "missing_concepts": [
+    "covering-map",
+    "clifford-algebra",
+    "quaternions",
+    "realification-real-structure",
+    "special-orthogonal-group",
+    "normal-subgroup-simple-group",
+    "topological-group"
+   ],
+   "coverage_rationale": "Proves the Baez–Huerta square in the Clifford Spin(10) for the corrected map: productSpin10 ∘ betaPlus = su5Spin10 ∘ inclSM, where su5Spin10 is the faithful SU(5) → Spin(10) lift composed with an explicit quadratic isometry of ℝ¹⁰ that changes only the weak coordinates (weak vector (v₀, v₁) ↦ (re v₁, −im v₁, re v₀, im v₀) in quaternion order). Both routes have the same SO(10) vector action: inclSM acts on the color block as a⁻²·h and on the weak block as a³·g (the SU(2) fundamental action with charge 3), matching the exterior-square and quaternion actions; because StandardModelGroup is connected, pointed covering uniqueness upgrades equality in SO(10) to equality in Spin(10). Controls: the old mismatch witness survives on both routes, the sixfold Standard Model kernel generator is killed on both, and the Clifford −1 is outside the SU(5) image. The square uses betaPlus, not the original inclSM_PS (which cannot commute with an injective SU(5) leg), and is a statement about homomorphisms on the unquotiented SM product group: no fermion representation, symmetry breaking or dynamics. Its header phrase about unchanged 'opaque inclusions' is stale at the base revision (see header_staleness_findings)."
+  },
+  {
+   "path": "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+   "sha256": "8585394c50d08689f08a02f93b1a847b603a17ad6d80e4dd998594bc2b0ef98b",
+   "lines": 285,
+   "required_concepts": [
+    "pati-salam",
+    "standard-model-group",
+    "georgi-glashow-su5",
+    "gut-embeddings",
+    "gut",
+    "spin10-gut",
+    "su-n",
+    "group"
+   ],
+   "missing_concepts": [
+    "normal-subgroup-simple-group"
+   ],
+   "coverage_rationale": "Defines a separate homomorphism betaPlus : StandardModelGroup →* SU(4) × SU(2) × SU(2) with factors diag(a·h, a⁻³), g and diag(a³, a⁻³) for (h, g, a), the exponents of Baez–Huerta §3.3 (arXiv:0904.1556) reordered to the repository's convention; the original inclSM_PS is unchanged and provably different. It computes the exact kernel of betaPlus and proves that the preimage of the diagonal sign subgroup {1, (−I₄, −I₂, −I₂)} is exactly the kernel of the SU(5) map inclSM; the old mismatch witness is no longer killed, and the Standard Model kernel generator maps to the diagonal sign. Matrix kernels only: as its header says, it constructs no Pati–Salam inclusion into Spin(10), no commuting square and no fermion representation (the first two are in PatiSalamSpin10Construction and GUTStandardModelSpinDiagram)."
+  },
+  {
+   "path": "PhysProof/Physics/GUT/PatiSalamSpin10Construction.lean",
+   "sha256": "ade840a4eed38b5590d6b847bcf47d9605ced06dbce53b2c5270f0d7a932541a",
+   "lines": 264,
+   "required_concepts": [
+    "pati-salam",
+    "spin10-gut",
+    "gut-embeddings",
+    "gut",
+    "spin-group-spinor",
+    "su-n",
+    "standard-model-group",
+    "georgi-glashow-su5",
+    "group",
+    "injective-surjective"
+   ],
+   "missing_concepts": [
+    "clifford-algebra",
+    "normal-subgroup-simple-group",
+    "quaternions",
+    "special-orthogonal-group",
+    "topological-group"
+   ],
+   "coverage_rationale": "Composes the SU(4) → Spin(6) exterior-square lift and the SU(2) × SU(2) → Spin(4) quaternion lift with the Clifford block map into Spin(10), giving a continuous homomorphism productSpin10 on the unquotiented PatiSalamGroup = SU(4) × SU(2) × SU(2) that acts on ℝ⁶ ⊕ ℝ⁴ by the two vector actions. Its kernel is exactly {1, (−I₄, −I₂, −I₂)}, so the quotient by that sign subgroup embeds injectively, continuously and as a closed embedding (compact source, Hausdorff target) into Spin(10). Controls: each block sign alone is a Clifford −1 and the matched pair cancels; single weak signs survive; the central quarter-turn iI₄ reverses the six-block and is a nonidentity quotient class. Composed with betaPlus, its kernel equals that of the SU(5) map. Group level only: no 16-dimensional spinor, fermion content or dynamics. Its header phrase about 'existing opaque GUT interfaces' is stale at the base revision (see header_staleness_findings)."
+  }
+ ],
+ "source_domains": {},
+ "documents": {},
+ "missing_concepts": [
+  {
+   "proposed_id": "special-orthogonal-group",
+   "priority": "core",
+   "title": "SO(n), the special orthogonal group",
+   "scope_for_entry": "Real n×n matrices with AAᵀ = 1 and det A = 1: the rotation group of ℝⁿ. In this shard it is the target of SU(n) → SO(2n), SU(2) × SU(2) → SO(4) and SU(4) → SO(6), and the base of the Clifford Spin covering. The statements also use coordinate-plane (Givens) rotations, which generate SO(n), and hyperplane reflections, which have determinant −1 and lie outside SO(n), with products of two reflections inside it. Same id as proposed in lie-e8-octonion.json (one consumer) and lie-spin-a.json (core; it adds so(n) and the Spin covering). The tier here is core, the tier this repair round set for the shared id; lie-e8-octonion.json in the integration worktree still records it as secondary and needs the same alignment. The SpecialOrthogonal* modules already in module_inventory also lack it. Today SO(n) appears only inside the spin-group-spinor HTML.",
+   "distinct_from": [
+    "su-n",
+    "spin-group-spinor",
+    "group"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalGivensGeneration.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+    "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+    "PhysProof/Physics/GUT/PatiSalamSpin10Construction.lean"
+   ],
+   "needed_by_count": 12
+  },
+  {
+   "proposed_id": "covering-map",
+   "priority": "core",
+   "title": "Covering map / double cover / simply connected space and unique lifting",
+   "scope_for_entry": "Same proposed id as in lie-spin-a.json, core there too; this repair round renamed this shard's covering-space-lifting to it. A covering map E → B is a continuous map under which every point of B has an evenly covered neighbourhood (Mathlib's IsCoveringMap), and Spin(n) → SO(n) is the two-sheeted covering proved in EuclideanSpinCovering (reviewed in lie-spin-a.json). This shard needs the lifting half: a continuous map from a simply connected, locally path-connected space into the base lifts through a covering, uniquely once one value is fixed (Mathlib's IsCoveringMap.existsUnique_continuousMap_lifts), and two lifts that agree at one point of a connected space agree everywhere. It uses exactly this to lift SU(n) → SO(2n), SU(2) × SU(2) → SO(4) and SU(4) → SO(6) to Spin, to show the lifts are homomorphisms, and to upgrade equality in SO(10) to equality in Spin(10). Simple connectivity of SU(n) is proved in-tree (SpecialUnitarySimplyConnected, a two-chart van Kampen induction, already in module_inventory), so a merged entry should not generalise lie-spin-a's remark that simple connectivity is not proved, which describes the Spin modules.",
+   "distinct_from": [
+    "spin-group-spinor",
+    "manifold",
+    "connectivity",
+    "quantum-error-correcting-code"
+   ],
+   "match_term_note": "Use 'covering map', 'covering space', 'simply connected' and 'path lifting'. Avoid bare 'covering' (it already occurs in other senses in the causal-set and quantum-error-correcting-code HTML) and bare 'lift'.",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+    "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean"
+   ],
+   "needed_by_count": 5
+  },
+  {
+   "proposed_id": "clifford-algebra",
+   "priority": "core",
+   "title": "Clifford algebra and the Clifford realization of Spin(n)",
+   "scope_for_entry": "The associative algebra generated by a real quadratic space with v² = Q(v). Spin(n) is realized as even products of unit vectors acting on vectors by conjugation (vectorAction), and the central scalar −1 is the nonidentity element over the identity of SO(n). The decisive steps here are Clifford computations: a path of products of two unit vectors ending at −1 fixes which Spin element a central sign such as −I or (−1,−1) lifts to, and a block map Spin(6) × Spin(4) → Spin(10) assembles the Pati–Salam embedding. spin-group-spinor says Spin(n) is 'realizable in a Clifford algebra' but defines neither. Same proposed id as in lie-spin-a.json (core there too), which covers the algebra itself, its even part, Clifford conjugation and the Lipschitz group; this shard adds the Clifford computations above.",
+   "distinct_from": [
+    "spin-group-spinor",
+    "spin-spinor"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+    "PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean",
+    "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+    "PhysProof/Physics/GUT/PatiSalamSpin10Construction.lean"
+   ],
+   "needed_by_count": 7
+  },
+  {
+   "proposed_id": "quaternions",
+   "priority": "core",
+   "title": "Quaternions / unit quaternions",
+   "scope_for_entry": "Same id as proposed in lie-e8-octonion.json (core there too). This shard identifies SU(2), Mathlib's Matrix.specialUnitaryGroup (Fin 2) ℂ, with the unit quaternions S³ (via nativeHomeomorph and SU2Sphere's equivSphere), lets SU(2) × SU(2) act on ℍ ≅ ℝ⁴ by x ↦ a·x·conj(b), writes hyperplane reflections as x ↦ −u·conj(x)·u, and uses quaternion coordinates for the weak block of the GUT square. The SU(2) ≅ unit-quaternion identification is proved in source (SU2Sphere) and the entry should state it as a theorem.",
+   "distinct_from": [
+    "complex-numbers",
+    "su-n",
+    "pauli-matrices"
+   ],
+   "match_term_note": "The source names pauliI and pauliJ denote the unit quaternions i and j inside SU(2) (for example diag(i, −i)), not the Hermitian Pauli matrices of the pauli-matrices entry.",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean",
+    "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+    "PhysProof/Physics/GUT/PatiSalamSpin10Construction.lean"
+   ],
+   "needed_by_count": 5
+  },
+  {
+   "proposed_id": "normal-subgroup-simple-group",
+   "priority": "secondary",
+   "title": "Normal subgroup / kernel / quotient group / center / simple group",
+   "scope_for_entry": "Same proposed id as in lie-e8-octonion.json and lie-spin-a.json, secondary in both; this repair round renamed this shard's group-homomorphism-kernel to it because lie-spin-a's scope already adds the kernel of a homomorphism and the quotient by it, and took the shared tier. This shard needs the kernel and quotient part: ker f = {g | f g = 1} is a normal subgroup, G/ker f is isomorphic to the image (first isomorphism theorem), f is injective iff its kernel is trivial, and an action is faithful iff its kernel is trivial. Its modules turn on exact kernels: {(1,1), (−1,−1)} for SU(2) × SU(2) → SO(4), {I, −I} for SU(4) → SO(6), {1, (−I₄, −I₂, −I₂)} for Pati–Salam → Spin(10), a kernel containment that fails and so blocks an injective GUT square, and a sign-subgroup preimage equal to ker(SM → SU(5)). It means the algebraic kernel, not Lean's kernel (kernel-pure, kernel-replay), a stochastic kernel or an integral kernel. This shard alone has eight consumers; if the integrator raises the tier it should raise it for the shared id in all three files.",
+   "distinct_from": [
+    "group",
+    "compact-simple-lie-group",
+    "quotient-setoid",
+    "kernel-pure",
+    "stochastic-kernel"
+   ],
+   "match_term_note": "Avoid bare 'kernel'. Suggested terms: 'kernel of a homomorphism', 'quotient group', 'first isomorphism theorem', 'faithful action'.",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean",
+    "PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean",
+    "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+    "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+    "PhysProof/Physics/GUT/PatiSalamSpin10Construction.lean"
+   ],
+   "needed_by_count": 8
+  },
+  {
+   "proposed_id": "topological-group",
+   "priority": "secondary",
+   "title": "Topological group: compactness, (path) connectedness, quotients, homeomorphisms",
+   "scope_for_entry": "Same id as proposed in lie-e8-octonion.json and lie-spin-a.json (secondary in both, as here). This shard adds: local path connectedness of SU(n) (needed for covering lifts), connectedness used to fix a determinant sign and to make lifts unique, the quotient topology of (SU(2) × SU(2))/{±}, compactness upgrading continuous bijective homomorphisms to homeomorphisms (SU(4) ≅ Spin(6), SU(2) × SU(2) ≅ Spin(4), the SO(4) quotient), and the closed embedding of the Pati–Salam quotient into Spin(10).",
+   "distinct_from": [
+    "connectivity",
+    "interval-topology",
+    "group",
+    "manifold"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryLocPathConnected.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSurjective.lean",
+    "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+    "PhysProof/Physics/GUT/PatiSalamSpin10Construction.lean"
+   ],
+   "needed_by_count": 8
+  },
+  {
+   "proposed_id": "simple-lie-algebra",
+   "priority": "secondary",
+   "title": "Lie ideal / center / simple and semisimple Lie algebra",
+   "scope_for_entry": "Same id as proposed in lie-e8-octonion.json (secondary there too). This shard needs the center of a Lie algebra (the Killing radical of an adjoint-stable real matrix Lie algebra equals its center), sl(n) as a Lie ideal of gl(n), and semisimplicity from a nondegenerate Killing form (Mathlib's IsKilling).",
+   "distinct_from": [
+    "killing-form",
+    "lie-group-algebra",
+    "compact-simple-lie-group"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/PositiveAdjointMatrixLieAlgebra.lean",
+    "PhysProof/Algebra/LieGroup/SpecialLinearKilling.lean"
+   ],
+   "needed_by_count": 2
+  },
+  {
+   "proposed_id": "schur-lemma",
+   "priority": "secondary",
+   "title": "Schur's lemma",
+   "scope_for_entry": "An intertwiner between irreducible representations is zero or an isomorphism; over ℂ an intertwiner of a finite-dimensional irreducible representation with itself is a scalar. The unitary Clebsch–Gordan construction gets orthogonality of distinct channels and scalar self-Gram matrices from it; the tensor intertwiners get injectivity from irreducibility of the source plus one nonzero image.",
+   "distinct_from": [
+    "intertwiner",
+    "representation-theory",
+    "su2-irrep"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean"
+   ],
+   "needed_by_count": 2
+  },
+  {
+   "proposed_id": "weight-space",
+   "priority": "secondary",
+   "title": "Weights and highest-weight vectors of a torus action",
+   "scope_for_entry": "A circle (maximal torus) of SU(2) acts diagonally; a weight is the integer k in e^(ikt), and the spin-n/2 representation has weights n, n−2, …, −n. The shard uses distinct weights to build coordinate projectors, the highest monomial as the vector that every other monomial reaches, and highest-vector images to fix intertwiner normalizations; it also proves distinct weights alone do not imply irreducibility.",
+   "distinct_from": [
+    "su2-irrep",
+    "eigenvalue-eigenvector"
+   ],
+   "related_proposals": [
+    "maximal-torus, root-system (lie-e8-octonion.json)"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean"
+   ],
+   "needed_by_count": 5
+  },
+  {
+   "proposed_id": "binary-form",
+   "priority": "secondary",
+   "title": "Binary forms: homogeneous polynomials in two variables, polarization and transvectants",
+   "scope_for_entry": "SU(2) acts on degree-n homogeneous polynomials in two variables by linear substitution, and these spaces realize the spin-n/2 irreducible representations. The shard's Clebsch–Gordan maps come from polarization (coefficient extraction after X ↦ X + tY) and multiplication by the invariant determinant form X₀Y₁ − X₁Y₀ (SU2Irreps calls them transvectant intertwiners). Polynomial polarization is not the inner-product polarization identity.",
+   "distinct_from": [
+    "polarization-identity",
+    "su2-irrep",
+    "power-series"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialIrreducibility.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialRepresentation.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialUnitarity.lean"
+   ],
+   "needed_by_count": 5
+  },
+  {
+   "proposed_id": "realification-real-structure",
+   "priority": "secondary",
+   "title": "Realification and real structures (ℂⁿ as ℝ²ⁿ, conjugate-linear involutions)",
+   "scope_for_entry": "Forgetting complex structure identifies ℂⁿ with ℝ²ⁿ (here ordered re z_i, im z_i), and a complex matrix becomes a real 2n×2n matrix whose determinant is |det|². A conjugate-linear involution on a complex space has a real fixed subspace whose complex span is the whole space; the SU(4) → SO(6) action is defined on such a subspace of Λ²ℂ⁴. Distinct from real forms of Lie algebras (real-form, proposed in lie-e8-octonion.json).",
+   "distinct_from": [
+    "complex-numbers",
+    "hodge-star"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryRealification.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+    "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean"
+   ],
+   "needed_by_count": 5
+  },
+  {
+   "proposed_id": "tensor-product-representation",
+   "priority": "secondary",
+   "title": "Algebraic tensor product of vector spaces and of group representations",
+   "scope_for_entry": "The algebraic tensor product V ⊗ W of vector spaces (Mathlib's TensorProduct, written ⊗[ℂ]), spanned by pure tensors v ⊗ w, with dim(V ⊗ W) = dim V · dim W, and the tensor product of two representations, on which g acts by ρ(g) ⊗ σ(g) (Mathlib's Representation.tprod). No inner product or completion is involved; hilbert-tensor-product is the completed inner-product version. SU2PolynomialTensorIntertwiners identifies Vec n ⊗[ℂ] Vec m with polynomials of bidegree (n, m) in two variable pairs, and SU2PolynomialClebschGordan decomposes it under the tensor action; both measure norms only through an explicit coefficient norm. Proposed in this repair round after hilbert-tensor-product was dropped from those two modules.",
+   "distinct_from": [
+    "hilbert-tensor-product",
+    "kronecker-product",
+    "group-representation"
+   ],
+   "match_term_note": "Prefer 'tensor product of representations' and 'algebraic tensor product'; bare 'tensor product' would also hit the Hilbert sense.",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/SU2PolynomialClebschGordan.lean",
+    "PhysProof/Algebra/LieGroup/SU2PolynomialTensorIntertwiners.lean"
+   ],
+   "needed_by_count": 2
+  },
+  {
+   "proposed_id": "compound-matrix",
+   "priority": "low",
+   "title": "Compound matrix (matrix of k×k minors) and the exterior power of a linear map",
+   "scope_for_entry": "The second compound C₂(A) is the matrix of 2×2 minors, i.e. the matrix of Λ²A in the wedge basis, and C₂(AB) = C₂(A)·C₂(B) (Cauchy–Binet). The SU(4) exterior-square modules define the action this way and recover A = ±I from C₂(A) = 1. It is a natural paragraph of the exterior-algebra entry proposed in lie-spin-a.json rather than an entry of its own.",
+   "distinct_from": [
+    "symmetric-exterior-power",
+    "determinant"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareKernel.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSurjective.lean"
+   ],
+   "needed_by_count": 3,
+   "related_proposals": [
+    "exterior-algebra (lie-spin-a.json): the second compound is the matrix of Λ²A in the wedge basis, so the integrator may fold this proposal into that entry"
+   ]
+  },
+  {
+   "proposed_id": "field-characteristic",
+   "priority": "low",
+   "title": "Characteristic of a field",
+   "scope_for_entry": "The least n with n·1 = 0 (or zero). SpecialLinearKilling's criterion for a nonsingular Killing form of sl(n,K) is |n| ≤ 1 or 2|n| ≠ 0 in K, with ZMod 2 and ZMod 3 controls; characteristic zero is sufficient, not necessary.",
+   "distinct_from": [
+    "characteristic-function"
+   ],
+   "match_term_note": "Avoid bare 'characteristic': it would collide with the characteristic-function (Fourier transform of a measure) entry.",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/SpecialLinearKilling.lean"
+   ],
+   "needed_by_count": 1
+  }
+ ],
+ "entry_review_notes": [
+  {
+   "entry": "su2-irrep",
+   "note": "The entry says ClebschGordanEquivariantIso is an opaque type whose inhabitation is supplied by an axiom. At the base revision SU2Irreps.ClebschGordanEquivariantIso is a structure with four fields: an algebraic Representation.Equiv (SU2PolynomialClebschGordan.equivariantEquiv), a unitary LinearIsometryEquiv (SU2PolynomialUnitaryClebschGordan.unitaryEquiv), its SU(2)-equivariance law, and the label bijection onto clebschGordanRange. It is inhabited by a theorem (named clebschGordan_equivariant_iso_inhabited_axiom despite being a theorem), and assert_pure_kernel guards both the structure and clebschGordanDecomp_unconditional in SU2Irreps. Advisory; no entry was edited."
+  },
+  {
+   "entry": "lie-group-algebra",
+   "note": "Its limits paragraph says the named equivariant Clebsch–Gordan existence interface still relies on a declared axiom. Same change as su2-irrep: at the base revision the interface is a concrete structure inhabited by a theorem. Advisory."
+  },
+  {
+   "entry": "spin-group-spinor",
+   "note": "The entry says PhysProof's Spin10 is axiomatized as a group with additional structure. At the base revision Spin10Model defines Spin10 as EuclideanSpin.Spin 10 (the Clifford spin group), with its group, topology and CompactSimpleLieGroup instance guarded by assert_pure_kernel. The SpinorSpace16 and branching-count sentences were not re-checked by this review. Advisory."
+  },
+  {
+   "entry": "spin10-gut",
+   "note": "The entry says PhysProof axiomatizes Spin10 and its maps, assumes the commuting-square identity, and that both maps are bare homomorphisms without injectivity or kernel conditions. At the base revision inclSU5_Spin10 is GUTStandardModelSpinDiagram.su5Spin10 with injectivity proved; inclPS_Spin10 is PatiSalamSpin10Construction.productSpin10 with kernel exactly {1, (−I₄, −I₂, −I₂)}; baez_huerta_commutative is a theorem for the corrected map betaPlus; and baez_huerta_legacy_inclSM_PS_ne proves the original inclSM_PS cannot close the square with an injective SU(5) leg. Spin10Model declares no axiom. A renewal should describe su5Spin10 as the covering lift of the realification (not from the stale inclSU5_Spin10 docstring at Spin10Model.lean:273; see source_notes), state the square for betaPlus and keep the caveat that group embeddings are not fermion representations or dynamics. Advisory."
+  },
+  {
+   "entry": "gut-embeddings",
+   "note": "Says the Spin(10) inclusion constants are only bare homomorphisms and their commuting-square equality is axiomatized. Superseded at the base revision as described under spin10-gut. Advisory."
+  },
+  {
+   "entry": "gut",
+   "note": "Says the inspected Spin(10) carrier and inclusion are axiomatic and the inclusion does not supply injectivity. Superseded at the base revision as described under spin10-gut; the SU(5) capstone sentences were not re-checked. Advisory."
+  },
+  {
+   "entry": "symmetric-exterior-power",
+   "note": "Framed only as boson/fermion statistics. SpecialUnitaryExteriorSquareAction and SpecialUnitaryExteriorSquareKernel use Λ²ℂ⁴ as an SU(4) representation (the route SU(4) → SO(6) → Spin(6)). One sentence on exterior powers as representation spaces would let these modules link here without implying statistics. Optional."
+  }
+ ],
+ "header_staleness_findings": [
+  {
+   "path": "PhysProof/Algebra/LieGroup/SU2PolynomialUnitaryClebschGordan.lean",
+   "line": 16,
+   "header_says": "This additive construction does not identify the foreign-owned opaque CG interface.",
+   "at_base_revision": "SU2Irreps.lean imports this module, and its ClebschGordanEquivariantIso structure takes unitaryEquiv and unitaryEquiv_equivariant from it as fields. The interface is no longer opaque."
+  },
+  {
+   "path": "PhysProof/Physics/GUT/GUTEmbeddingKernelBoundary.lean",
+   "line": 15,
+   "header_says": "It does not refute the current bare-hom axioms, which allow noninjective maps. Neither Spin10Model nor its commuting-square axiom is imported here.",
+   "at_base_revision": "Spin10Model declares no axiom: its inclusions are defined from su5Spin10 and productSpin10, and its commuting square is a theorem. Spin10Model now uses this module's no_spin10_injective_square for baez_huerta_legacy_inclSM_PS_ne. That this module does not import Spin10Model is still true."
+  },
+  {
+   "path": "PhysProof/Physics/GUT/PatiSalamSpin10Construction.lean",
+   "line": 13,
+   "header_says": "The existing opaque GUT interfaces and original Standard Model maps remain unchanged.",
+   "at_base_revision": "Spin10Model.inclPS_Spin10 is defined as this module's productSpin10, so the GUT interface is not opaque. The original inclSM and inclSM_PS are unchanged, as stated."
+  },
+  {
+   "path": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+   "line": 11,
+   "header_says": "The original opaque inclusions and the incompatible original Pati-Salam map are unchanged.",
+   "at_base_revision": "Spin10Model.inclSU5_Spin10 is defined as this module's su5Spin10, and its baez_huerta_commutative is this module's corrected_spin_square. inclSM_PS is unchanged, as stated."
+  }
+ ],
+ "source_notes": [
+  "PatiSalam.lean, outside this shard, still declares opaque PatiSalamSpinIsomorphismHolds with axiom PatiSalamSpinIsomorphismHolds.placeholder (the PS ≅ (Spin(6) × Spin(4))/Z₂ claim). The shard constructs SU(4) ≃* Spin(6), SU(2) × SU(2) ≃* Spin(4) and an injective closed embedding of PS/{1, (−I₄, −I₂, −I₂)} into Spin(10), but no module restates that opaque proposition or connects to it. Observation only; it affects no mapping here.",
+  "SpecialUnitaryExteriorSquareAction's header lists 'a Spin lift, its full kernel, and replacement of the original GUT maps' as separate obligations. Those are carried out by SpecialUnitaryExteriorSquareKernel, SpecialUnitaryExteriorSquareSpinLift, SpecialUnitaryExteriorSquareSurjective and Spin10Model. The header remains accurate about its own file, so it is not listed as stale.",
+  "Spin10Model.lean:273, outside this shard: the docstring of inclSU5_Spin10 says su5Spin10 is built 'via unitary diagonalization and torus exponentiation'. At the base revision GUTStandardModelSpinDiagram.su5Spin10 is (mapSpin coordinateChange).comp (SpecialUnitarySpinLift.spinLift 5): the covering lift of the realification SU(5) → SO(10), composed with the weak-block coordinate change, as the GUTStandardModelSpinDiagram rationale says. Stale docstring; observation only, it changes no mapping here."
+ ],
+ "lexical_crosscheck": {
+  "instrument": "Each module's full source was scanned case-insensitively with every glossary match_term and code_term as a whole phrase (an approximation of the checker's matcher, run from a scratch script).",
+  "note": "A hit is not semantic coverage. Accepted hits were confirmed against the header or statements; the rejections are below. Several mapped concepts (su-n in most modules, spin10-gut, group, quaternions) have no lexical hit because sources use identifiers such as SU4 or Spin 10.",
+  "rejections": [
+   {
+    "entry": "ccr-car",
+    "modules": [
+     "SpecialLinearKilling"
+    ],
+    "reason": "'commutator' is the matrix Lie bracket XY − YX, not canonical commutation relations"
+   },
+   {
+    "entry": "standard-model",
+    "modules": [
+     "GUTEmbeddingKernelBoundary",
+     "GUTStandardModelSpinDiagram",
+     "PatiSalamHyperchargeCandidate",
+     "PatiSalamSpin10Construction"
+    ],
+    "reason": "the modules concern the gauge group StandardModelGroup only; standard-model-group is mapped"
+   },
+   {
+    "entry": "inner-product",
+    "modules": [
+     "SpecialLinearKilling",
+     "SU2PolynomialClebschGordan"
+    ],
+    "reason": "hits on 'orthogonality': Killing- and trace-orthogonality of a bilinear form, and 'No orthogonality is assumed'"
+   },
+   {
+    "entry": "eigenvalue-eigenvector",
+    "modules": [
+     "SU2PolynomialUnitaryClebschGordan"
+    ],
+    "reason": "'not an arbitrary eigenvalue' in a docstring; kept for SU2PolynomialIrreducibility"
+   },
+   {
+    "entry": "hilbert-space",
+    "modules": [
+     "SU2PolynomialUnitaryClebschGordan"
+    ],
+    "reason": "the hit is the docstring phrase 'standard finite complex Hilbert spaces'. The carriers are finite-dimensional EuclideanSpace, where completeness is automatic and never used, so euclidean-space and inner-product carry the space itself; the tensor-product and direct-sum constructions on those carriers are mapped to hilbert-tensor-product and hilbert-direct-sum in their finite-dimensional case"
+   },
+   {
+    "entry": "gut",
+    "modules": [
+     "SpecialUnitaryExteriorSquareAction"
+    ],
+    "reason": "forward reference to 'the original GUT maps' only"
+   },
+   {
+    "entry": "equiv-iso",
+    "modules": [
+     "PatiSalamHyperchargeCandidate"
+    ],
+    "reason": "finSumFinEquiv reindexing, not a headline equivalence"
+   },
+   {
+    "entry": "arxiv",
+    "modules": [
+     "PatiSalamHyperchargeCandidate"
+    ],
+    "reason": "citation of arXiv:0904.1556"
+   },
+   {
+    "entry": "formal-proof-axiom, check-eval-print, lean-*, tactic-*, rfl-defeq, sigma-subtype, finset-fintype, linear-pmap, mathlib and similar",
+    "modules": [
+     "all"
+    ],
+    "reason": "Lean syntax, tooling, guards or Mathlib API, not reader vocabulary"
+   }
+  ],
+  "accepted_examples": [
+   "spin-spinor on 'half-integer spin' in SU2PolynomialRepresentation (central parity statement)",
+   "interval-topology on 'open set' in SpecialUnitaryLocPathConnected",
+   "injective-surjective where injectivity or surjectivity is a headline result"
+  ]
+ },
+ "inputs": {
+  "glossary_entries": "dashboard/src/data/glossary-entries.json at the base revision: 637 entries, sha256 6a8636dda462409ade40e2bf17ec72089d82d0b36bee3a73d3c2b346a1e3d516",
+  "glossary_coverage": "dashboard/src/data/glossary-coverage.json at the base revision, sha256 000b60f9e5532ba4e3550263af1616b517b449bba386add99965e75b1abcd606",
+  "checker": "python3 scripts/check-glossary-coverage.py --json, run read-only in the integration worktree: 69 hard findings, all new-module-review"
+ },
+ "limits": "Concept fit is an editorial judgement from module headers and main statements at the base revision; proof bodies were read only where a statement needed checking. Lines count newline characters in the base blob, and every sha256 is of `git show <base_revision>:<path>`, identical to the worktree copy. Missing concepts are proposals, not entries; ids shared with lie-e8-octonion.json and lie-spin-a.json use those files' ids, with one priority tier per shared id, so the integrator can merge them (see revisions). Entry review notes and header staleness findings are advisory and edit nothing. Downstream claims (for example Spin10Model's definitions) were checked by reading source, not by building. The review does not judge whether any physics model is correct, and it does not characterise the decision under which the Spin(10)/GUT modules landed.",
+ "revisions": [
+  {
+   "round": 2,
+   "date": "2026-11-15",
+   "trigger": "independent data audit",
+   "changes": [
+    "SU2PolynomialRepresentation: the rationale said the module acts on Mathlib's specialUnitaryGroup (Fin 2) ℂ. Its SU2 is `abbrev SU2 := SpecialUnitaryGroup 2`, the in-house subtype of MatrixLieGroup.lean, related to Mathlib's group only by SpecialUnitaryGroup.nativeHomeomorph; the rationale now says so and notes that the downstream SU2Polynomial modules and SU2Irreps.ClebschGordanEquivariantIso share that carrier. It also names the finite-dimensional TensorVec carrier that the hilbert-tensor-product mapping rests on.",
+    "SpecialUnitaryExteriorSquareAction, SpecialUnitaryLocPathConnected, SpecialUnitaryQuaternionAction and the quaternions proposal: 'native SU(n)' now names the carrier, Mathlib's Matrix.specialUnitaryGroup (Fin n) ℂ, because 'native' denotes different types in different source files (the in-house SpecialUnitaryGroup 2 in the SU2Polynomial modules).",
+    "SpecialUnitaryExteriorSquareSurjective: dropped lie-group-algebra from required_concepts. The module states no bracket, exponential map or su(4) membership; its fifteen generators are only proved skew-Hermitian with square −1 (generator_conjTranspose, generator_sq). The rationale now cites those two theorems and says why the entry is not mapped.",
+    "SU2PolynomialClebschGordan and SU2PolynomialTensorIntertwiners: dropped hilbert-tensor-product. Their carrier is the algebraic tensor product Vec n ⊗[ℂ] Vec m with no inner product (norm controls use tensorCoefficientNormSq), while the entry defines the completed tensor product of Hilbert spaces. Added the secondary proposal tensor-product-representation for both so the vocabulary need stays recorded.",
+    "SU2PolynomialUnitaryClebschGordan: the rationale now states that ProductHilbert and CoupledHilbert are finite-dimensional EuclideanSpace carriers in product and Σ coordinates, so the hilbert-tensor-product, hilbert-direct-sum and adjoint-operator mappings are their finite-dimensional cases. The lexical_crosscheck rejection of hilbert-space was reworded to agree: it rested on 'finite-dimensional carriers', which would equally exclude the two Hilbert entries that are kept.",
+    "PositiveAdjointMatrixLieAlgebra: dropped adjoint-operator. The module's adjoint is the real finite-dimensional Gram adjoint Q⁻¹AᵀQ (and an abstract J on a real inner-product Lie algebra); the entry defines adjoints of densely defined operators on a complex Hilbert space.",
+    "Cross-shard ids: covering-space-lifting renamed covering-map, the id lie-spin-a.json proposes for the same concept (core in both), with its scope saying what this shard adds (simple connectivity and unique lifting). group-homomorphism-kernel renamed normal-subgroup-simple-group, whose lie-spin-a scope already includes the kernel of a homomorphism and the quotient, and set to secondary, the tier both sibling files give it (so core proposals drop from 5 to 4). compound-matrix now points to lie-spin-a's exterior-algebra as a related proposal. The clifford-algebra, topological-group, quaternions and simple-lie-algebra scopes name the sibling files and tiers.",
+    "Priority tiers for shared ids: special-orthogonal-group stays core, the tier this round set for the shared id and the tier lie-spin-a.json uses. The repair request cited lie-e8-octonion.json for that tier, but that file (integration worktree, revision 2) records special-orthogonal-group as secondary, so it is the one still to align; the special-orthogonal-group scope says so. no-small-subgroups does not occur in this shard. quaternions (core), topological-group and simple-lie-algebra (secondary) already matched the sibling files.",
+    "Recorded the stale inclSU5_Spin10 docstring (Spin10Model.lean:273, 'via unitary diagonalization and torus exponentiation'; su5Spin10 is the covering lift spinLift 5 composed with mapSpin coordinateChange) as a source note and in the spin10-gut entry note.",
+    "Summary recounted: required_concept_links 162 → 158, existing ids used still 36, missing concepts 13 → 14 (4 core, 8 secondary, 2 low), missing_concept_links 68 → 70."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,622 @@
+{
+ "schema_version": 1,
+ "recorded_at": "2026-11-15",
+ "session_id": "1061",
+ "investigation_id": "claude-glossary-review-lie-spin-a-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "base_revision": "dbebede4d917ac82ae27d81644b6268642ec7138",
+ "shard": "lie-spin-a: PhysProof/Algebra/LieGroup/{EuclideanSpin*,EuclideanClifford*}.lean entries among the 69 remaining new-module-review findings",
+ "scope": "Glossary coverage review of the 18 Euclidean Clifford Spin modules under PhysProof/Algebra/LieGroup that the glossary gate still reports as new-module-review findings after the session 1061 glossary round. Each record names existing glossary entry ids whose concepts the module uses and gives a rationale written from the module header and main statements, with hypotheses, controls and what is not claimed. Concepts without an entry are listed as missing rather than mapped to a neighbour. This records vocabulary requirements. It is not a kernel replay, build, axiom-closure census or source review of any glossary entry, and it edits nothing in the worktree.",
+ "summary": {
+  "modules_reviewed": 18,
+  "modules_by_family": {
+   "Euclidean Clifford Spin(n) construction and topology": 12,
+   "Clifford contraction kernel": 1,
+   "Spin(10) spinors, unitarity, irreducibility, so(10) action and cubic traces": 5
+  },
+  "source_domains_added": 0,
+  "documents_added": 0,
+  "hard_findings_answered": 18,
+  "distinct_existing_concepts_used": 28,
+  "existing_concepts_used": [
+   "anomaly-coefficient",
+   "compact-simple-lie-group",
+   "complex-numbers",
+   "continuous-linear-map",
+   "deriv-fderiv",
+   "determinant",
+   "eigenvalue-eigenvector",
+   "equiv-iso",
+   "euclidean-space",
+   "group",
+   "group-representation",
+   "injective-surjective",
+   "inner-product",
+   "intertwiner",
+   "lie-group-algebra",
+   "linear-operator",
+   "matrix",
+   "module-submodule",
+   "normed-space",
+   "representation-theory",
+   "self-adjoint-operator",
+   "sesquilinear-form",
+   "spin-group-spinor",
+   "star-ring",
+   "tactic-decide",
+   "trace",
+   "unitary-operator",
+   "vector-space"
+  ],
+  "required_concept_links": 81,
+  "most_used_concepts": [
+   [
+    "spin-group-spinor",
+    17
+   ],
+   [
+    "group",
+    8
+   ],
+   [
+    "group-representation",
+    6
+   ],
+   [
+    "matrix",
+    5
+   ],
+   [
+    "euclidean-space",
+    4
+   ],
+   [
+    "star-ring",
+    4
+   ],
+   [
+    "tactic-decide",
+    4
+   ],
+   [
+    "determinant",
+    3
+   ]
+  ],
+  "missing_concepts": 9,
+  "missing_concepts_by_priority": {
+   "core": 4,
+   "secondary": 5
+  },
+  "missing_concept_links": 51,
+  "modules_needing_at_least_one_missing_concept": 18,
+  "missing_ids_shared_with_lie_e8_octonion": [
+   "special-orthogonal-group",
+   "topological-group",
+   "normal-subgroup-simple-group",
+   "no-small-subgroups"
+  ],
+  "per_file_source_counts": "0 sorry tokens, 0 axiom declarations and 0 native_decide in all 18 files (source grep at base). 364 assert_pure_kernel guard lines in source, not re-run by this review. Finite sign and phase checks in the four Spin(10) spinor modules use plain decide (kernel reduction).",
+  "deliberately_unmapped": "spin10-gut, gut, gut-embeddings, pati-salam, fermion-generation and anomaly-cancellation are not mapped: no module in the shard states a GUT, Standard Model, generation or quantum-anomaly claim. The gut_* declarations in EuclideanSpinIsometricEmbedding and EuclideanSpinBlockInclusion are Spin(6) x Spin(4) coordinate controls whose headers decline to identify SU(4) with Spin(6). anomaly-coefficient is mapped only where a module computes the cubic and quadratic trace invariants of a representation. connectivity (graph sense) is not mapped to EuclideanSpinConnected.",
+  "expected_effect": "new-module-review findings fall by 18 once these paths join module_inventory; no source_domains or documents record is needed because PhysProof/Algebra/LieGroup is already mapped."
+ },
+ "new_modules": [
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanCliffordContractionKernel.lean",
+   "sha256": "187a976d250caa4d6d0b755722ad8381fd530b94a5117373571b041fb478db6e",
+   "lines": 262,
+   "required_concepts": [
+    "linear-operator",
+    "eigenvalue-eigenvector",
+    "vector-space"
+   ],
+   "missing_concepts": [
+    "clifford-algebra",
+    "exterior-algebra"
+   ],
+   "coverage_rationale": "Defines coordinate contractions (contractLeft by the coordinate functionals) on the real Clifford algebra of the positive Euclidean form and proves that their joint kernel is exactly the real scalars (joint_coordinate_contraction_kernel). The proof transports to the exterior algebra, where a constructed Euler operator acts on each subset basis element by its cardinality. A graded-commutator identity, 2 contract_i(a) = iota(e_i) a - involute(a) iota(e_i), then gives even_axis_centralizer_scalar: an even Clifford element commuting with every coordinate vector is a real scalar. Evenness is a real hypothesis: the dimension-3 volume word is a control that lies neither in the contraction kernel nor in Spin. The header says this is not a classification of the full centre in odd dimension, and the Spin action kernel is derived in a separate module."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+   "sha256": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+   "lines": 214,
+   "required_concepts": [
+    "spin-group-spinor",
+    "vector-space",
+    "star-ring",
+    "group"
+   ],
+   "missing_concepts": [
+    "clifford-algebra",
+    "exterior-algebra",
+    "topological-group"
+   ],
+   "coverage_rationale": "Takes Mathlib's spinGroup of the positive quadratic form x -> sum x_i^2 on Fin n -> R as Spin n. It gives the Clifford algebra a basis indexed by Finset (Fin n) through the exterior-algebra comparison (dimension 2^n, 1024 for n = 10) and the canonical finite-dimensional module topology, with a homeomorphism to coordinates. Spin n is then a Hausdorff topological group in the subtype topology. It records Mathlib's convention that the Clifford star is conjugation, so a unit vector has star-norm -1. It proves that a product of two unit vectors lies in Spin, that an orthogonal pair squares to -1, and that -1 is a Spin element different from 1 when n > 0. The header states that compactness, connectedness, simplicity and the double-cover theorem are not asserted here; later modules prove them."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+   "sha256": "badbdcafa72edf8c53c22db7776fdf556be266e85269f2916cfcb5b433917247",
+   "lines": 592,
+   "required_concepts": [
+    "spin-group-spinor",
+    "group-representation",
+    "matrix",
+    "trace",
+    "anomaly-coefficient",
+    "deriv-fderiv",
+    "tactic-decide"
+   ],
+   "missing_concepts": [
+    "clifford-algebra",
+    "chiral-spinor"
+   ],
+   "coverage_rationale": "Uses the ten signed-bit-flip Clifford matrices on the 32-dimensional Dirac space and the two 16-dimensional chiral coordinate spaces from EuclideanSpin10Spinor and EuclideanSpin10SpinorUnitary. A charge-conjugation matrix C satisfies C^2 = 1, and each gamma_i transposes to plus or minus gamma_i (finite sign checks by decide). Together these make the full Dirac symmetric cubic trace tr(X(YZ + ZY)) vanish on bivector products. For each triple of index pairs a Clifford generator is unused, which equates the two chiral traces, so each chiral symmetric cubic trace vanishes. Trilinearity extends this to arbitrary complex combinations of all 45 coordinate bivectors (chiralBivectorAction_cubic_zero). Controls: each chiral bivector squares to -1 with quadratic trace -16, so the cubic vanishing is not an artefact of a zero action, and each bivector is the derivative at 0 of an explicit curve in Spin(10) under the chiral matrix representation. This is a finite-dimensional trace computation of the group-theory factor only: no gauge theory or quantum anomaly is constructed. The header leaves irreducibility, the identification of the canonical Lie algebra with the bivector span and the anomaly interface to other modules."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+   "sha256": "f0374cd304924785c339f4ee9eeb01ca644fe403920aaaf4a59fc22a6bc94446",
+   "lines": 497,
+   "required_concepts": [
+    "lie-group-algebra",
+    "group-representation",
+    "spin-group-spinor",
+    "matrix",
+    "trace",
+    "anomaly-coefficient",
+    "deriv-fderiv",
+    "injective-surjective"
+   ],
+   "missing_concepts": [
+    "clifford-algebra",
+    "chiral-spinor",
+    "special-orthogonal-group"
+   ],
+   "coverage_rationale": "Takes Mathlib's real Lie algebra so(10) of skew-symmetric matrices (LieAlgebra.Orthogonal.so) and sends A to (1/4) sum_ij A_ij gamma_i gamma_j on the Dirac space. It proves that this is a real Lie algebra homomorphism into End(Dirac) (diracLieHom) and that it is injective (faithful). It preserves both chiral subspaces (chiralLieHom), and the elementary skew matrix E_ij - E_ji acts as half the coordinate bivector. The full symmetric cubic trace tr(rho(A)(rho(B)rho(C) + rho(C)rho(B))) vanishes for all A, B, C in either chirality (chiralMatrixAction_cubic). Controls: the quadratic trace is -4, and each normalized generator is the derivative at 0 of t -> chiral image of rotationSpin(t/2). The header states that this algebraic action asserts no manifold structure or canonical tangent-space identification of Spin(10), and the anomaly interface is not changed in this module. A Lie-algebra trace identity, not a gauge-theory anomaly computation."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+   "sha256": "6cb91ae3476818d3908998a72954e814a2759406e4d8fc57a8dfa7a12818a58e",
+   "lines": 444,
+   "required_concepts": [
+    "spin-group-spinor",
+    "group-representation",
+    "intertwiner",
+    "complex-numbers",
+    "module-submodule",
+    "eigenvalue-eigenvector",
+    "tactic-decide"
+   ],
+   "missing_concepts": [
+    "clifford-algebra",
+    "chiral-spinor"
+   ],
+   "coverage_rationale": "Builds concrete complex spinors for the actual Spin(10). The space is C^32 indexed by bit strings Fin 5 -> Bool. Ten gamma operators are signed bit flips with Gaussian-integer phases; they square to 1 and pairwise anticommute, by decide over the finite index sets. They induce a real algebra homomorphism from the Clifford algebra of R^10 to End(C^32), hence diracRep : Spin 10 ->* End, of complex dimension 32, with -1 acting as -1. Occupation parity grades the space, and both parity submodules are preserved, each of complex dimension 16 (chiralRep b). The volume element acts by i or -i on them, and every linear intertwiner from one chiral action to the other is zero. The header leaves anomaly cancellation and irreducibility to separate modules. No physics identification (fermion generation or GUT multiplet) is stated here."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+   "sha256": "b6848939f28ebaa5c7cb2e2b32c0e88901b454fe295dab3e8b9a2730a39e3d66",
+   "lines": 215,
+   "required_concepts": [
+    "representation-theory",
+    "group-representation",
+    "module-submodule",
+    "spin-group-spinor",
+    "tactic-decide"
+   ],
+   "missing_concepts": [
+    "chiral-spinor",
+    "clifford-algebra"
+   ],
+   "coverage_rationale": "Proves Representation.IsIrreducible for both 16-dimensional chiral actions chiralRep b of the actual Spin(10), in Mathlib's subrepresentation sense. Five coordinate Spin pairs act diagonally with phases plus or minus i that distinguish every occupation coordinate, so linear combinations isolate a coordinate of any invariant subspace. Even Clifford words then move that coordinate to every other coordinate of the same parity (route_matches, by decide). The representations and carrier spaces are those of EuclideanSpin10Spinor, unchanged. The header says the module does not identify the full canonical Spin Lie algebra or migrate the original anomaly interface."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+   "sha256": "016ad16e79720b8ae34725b8150576dcbaada8884e352605acf1d722855c17b7",
+   "lines": 337,
+   "required_concepts": [
+    "unitary-operator",
+    "self-adjoint-operator",
+    "sesquilinear-form",
+    "matrix",
+    "group-representation",
+    "star-ring",
+    "spin-group-spinor",
+    "tactic-decide"
+   ],
+   "missing_concepts": [
+    "chiral-spinor",
+    "clifford-algebra",
+    "topological-group"
+   ],
+   "coverage_rationale": "Shows that the ten gamma operators are Hermitian matrices in the occupation basis (a phase identity checked by decide), so every real vector acts by a Hermitian matrix and every unit vector by a unitary one. Every Spin(10) element is an even product of unit vectors, so the Dirac action and both chiral actions land in Matrix.unitaryGroup (diracUnitary, chiralUnitary). They are continuous group homomorphisms preserving the standard sesquilinear form star v . w. The element -1 acts as the matrix -1 and is nontrivial in each chiral action, and the volume element acts by i or -i. The header states that it proves no irreducibility, branching rule or anomaly cancellation and retires no axiom."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+   "sha256": "bcefc80112d1850d550d6bc4f9d42c8368a33d93e320344bf1bb7e4ac6070d10",
+   "lines": 223,
+   "required_concepts": [
+    "spin-group-spinor",
+    "group",
+    "matrix",
+    "determinant",
+    "injective-surjective",
+    "equiv-iso",
+    "euclidean-space"
+   ],
+   "missing_concepts": [
+    "special-orthogonal-group",
+    "clifford-algebra",
+    "normal-subgroup-simple-group"
+   ],
+   "coverage_rationale": "Uses even_axis_centralizer_scalar and Spin unitarity to classify the vector-action kernel: vectorAction g = 1 exactly when the Clifford value of g is 1 or -1 (vectorAction_kernel_iff). For n > 0 both values are distinct Spin elements. In dimension 0, -1 is not in Spin and the kernel is trivial. The action is packaged as a linear isometry of EuclideanSpace, whose matrix is orthogonal with determinant 1. The bundled homomorphism toSpecialOrthogonal : Spin n ->* SO(n) is surjective through the reflection-word lifts and has kernel {1, -1}. Controls: Spin(1) has exactly two elements and acts trivially, and a Spin(2) half-turn has non-identity image. The header asserts no covering, compactness, connectedness or simplicity."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean",
+   "sha256": "14b953e0792d8e5749f890f988c7634ae5b367ab386e11a17632dde3f2428906",
+   "lines": 319,
+   "required_concepts": [
+    "spin-group-spinor",
+    "group"
+   ],
+   "missing_concepts": [
+    "clifford-algebra",
+    "topological-group",
+    "normal-subgroup-simple-group"
+   ],
+   "coverage_rationale": "Shows that odd vectors in orthogonal coordinate blocks anticommute, so even Spin words from the two blocks commute. It defines the continuous product homomorphism blockSpin : Spin m x Spin n ->* Spin (m + n). Its vector action is block diagonal, and its identity fiber is exactly the matching sign pairs (1, 1) and (-1, -1), uniformly in m and n. A zero-dimensional factor contributes only the identity. Controls at (6, 4): the diagonal sign maps to 1 while each single sign survives, coordinate half-turns act on their own blocks, and odd axes in different blocks do not commute. The header says no exceptional SU identification (such as SU(4) with Spin(6)) and no full Clifford tensor-product homomorphism is assumed. The gut_* declarations are coordinate controls in dimensions 6 + 4 and state no Standard Model or GUT embedding."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean",
+   "sha256": "3086e2f8d537a5201833d09739dbfd8012f4bb623744fb7aef6a9567a7f23692",
+   "lines": 239,
+   "required_concepts": [
+    "spin-group-spinor",
+    "euclidean-space"
+   ],
+   "missing_concepts": [
+    "topological-group",
+    "cartan-dieudonne",
+    "clifford-algebra",
+    "special-orthogonal-group"
+   ],
+   "coverage_rationale": "Combines the quantitative even Cartan-Dieudonne factorization with the action kernel. Every Spin n element is then an even word of at most n + 2 unit vectors (spin_bounded_even_unit_word); the two extra factors absorb the sign. The Spin carrier is therefore a finite union of continuous images of products of Euclidean unit spheres. It is compact in the existing Clifford module topology, and CompactSpace (Spin n) holds for every n, including 0 and 1. Controls: the empty word represents Spin(0), both Spin(1) elements are represented, a bounded word represents a Spin(2) half-turn, and an odd unit word lies outside the cover. The carrier and topology are the existing ones, and no hypothesis is added."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean",
+   "sha256": "e11a69152d5b9c84490f830b54db9a0d7de79f78c5a5797bbd950458ba00cb13",
+   "lines": 276,
+   "required_concepts": [
+    "spin-group-spinor",
+    "group-representation",
+    "equiv-iso",
+    "star-ring",
+    "group"
+   ],
+   "missing_concepts": [
+    "clifford-algebra",
+    "exterior-algebra",
+    "special-orthogonal-group",
+    "topological-group"
+   ],
+   "coverage_rationale": "Defines the vector action of Spin n. Conjugation x -> g x star(g) preserves the embedded vectors, and a linear projection through the exterior-algebra comparison extracts them. The result is vectorAction : Spin n ->* ((Fin n -> R) linear-equiv (Fin n -> R)), continuous and preserving the quadratic form. -1 acts trivially, a coordinate pair reverses its first axis, and products of coordinate pairs do not commute, so Spin(10) is noncommutative. The header assumes no full kernel classification, surjectivity, covering, compactness or connectedness; later modules prove them."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean",
+   "sha256": "d64f9eb4af5325cc25846bc8c3fd46bcdb22eff3130fb1b434289e1ebb7c2957",
+   "lines": 173,
+   "required_concepts": [
+    "spin-group-spinor",
+    "euclidean-space"
+   ],
+   "missing_concepts": [
+    "topological-group",
+    "clifford-algebra"
+   ],
+   "coverage_rationale": "For n >= 2 the Euclidean unit sphere is path connected. Moving the second vector of a Clifford pair joins the pair to 1, and multiplying such paths joins every even unit word, hence every Spin n element, to 1. Spin n is therefore path connected and connected for n >= 2, Spin(10) included. Spin(0) is a path-connected singleton. The two signs of Spin(1) cannot be joined, so Spin(1) is not path connected. This is topological connectedness of the existing carrier, not graph connectivity, and simple connectivity is not addressed."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+   "sha256": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649",
+   "lines": 193,
+   "required_concepts": [
+    "spin-group-spinor",
+    "group"
+   ],
+   "missing_concepts": [
+    "covering-map",
+    "special-orthogonal-group",
+    "topological-group",
+    "normal-subgroup-simple-group"
+   ],
+   "coverage_rationale": "From compactness, continuity, surjectivity and the finite sign kernel, proves that toSpecialOrthogonal : Spin n -> SO(n) is a quotient covering map by its kernel and an IsCoveringMap, for every n. For n > 0 each fiber is {g, g(-1)} with exactly two elements, and every point of SO(n) is evenly covered with fiber Fin 2 (two sheets). For n = 0 there is one sheet. Controls: Spin(1) is two-sheeted over SO(1) but disconnected, a Spin(2) half-turn has two distinct lifts, and Spin(10) is two-sheeted over every SO(10) matrix. The header states that no global section, universal-cover theorem or GUT inclusion is assumed or asserted; simple connectivity is not proved."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean",
+   "sha256": "4fd53c849c556c7374b46d001af2c106575838fa368e0d3af108f53c72849006",
+   "lines": 253,
+   "required_concepts": [
+    "spin-group-spinor",
+    "injective-surjective",
+    "group"
+   ],
+   "missing_concepts": [
+    "clifford-algebra",
+    "topological-group"
+   ],
+   "coverage_rationale": "For an isometry f between positive Euclidean quadratic forms, the induced Clifford algebra map sends even unit words to even unit words and restricts to a continuous Spin homomorphism mapSpin f. Injectivity is proved from positive definiteness, intertwining of the vector actions and the {1, -1} action kernel; injectivity of the Clifford map is not assumed. The left and right coordinate inclusions give injective continuous embeddings Spin m -> Spin (m + n), in particular Spin(6) and Spin(4) into Spin(10). Controls: -1 maps to -1, and coordinate half-turns stay nontrivial. The header says it does not assert that arbitrary odd blocks commute, build a tensor-product map, or identify SU(4) with Spin(6)."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean",
+   "sha256": "00644966e30ee8379b81d675a0c4f8301ffdf2a64ff9b78273b9d506cc73e2bc",
+   "lines": 166,
+   "required_concepts": [
+    "spin-group-spinor",
+    "continuous-linear-map",
+    "normed-space",
+    "compact-simple-lie-group"
+   ],
+   "missing_concepts": [
+    "no-small-subgroups",
+    "topological-group",
+    "clifford-algebra"
+   ],
+   "coverage_rationale": "Treats the vector action as a continuous homomorphism into the real Banach algebra of continuous linear endomorphisms of R^n (vectorActionCLM). The Banach-algebra power-neighbourhood lemma, reused from OctonionAutomorphismNSS, pulls back to Spin n. Intersecting with the open complement of the Clifford value -1 removes the remaining kernel element, so spin_noSmallSubgroups holds for every n, including 0 and 1. It supplies the noSmallSubgroups field of the in-house CompactSimpleLieGroup interface for Spin(10). The action is not assumed faithful: -1 acts trivially but is excluded from the neighbourhood. The header asserts neither simplicity nor a covering theorem, and no octonion compact-simple instance is used. No smooth structure is built; in that interface NSS stands in for one."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean",
+   "sha256": "7d425a3e404b75d3469a1cebd1bfcc731f79c80b89900b8f3308145b04e17132",
+   "lines": 221,
+   "required_concepts": [
+    "spin-group-spinor",
+    "matrix",
+    "determinant",
+    "euclidean-space",
+    "inner-product"
+   ],
+   "missing_concepts": [
+    "special-orthogonal-group",
+    "cartan-dieudonne",
+    "clifford-algebra"
+   ],
+   "coverage_rationale": "Normalizes the nonzero normals in the existing even Cartan-Dieudonne factorization of SO(n) matrices (SpecialOrthogonalReflections). Each consecutive pair of reflections lifts to the Spin element iota(u) iota(w) of the unit normals, whose vector action is the product of the two reflection matrices. Multiplying the lifts gives exists_spin_lift_specialOrthogonal: every SO(n) matrix is the vector action of some Spin n element. In dimensions 0 and 1 the identity lifts (SO(1) is trivial by its determinant). The module also identifies the Clifford quadratic form and its polarization with the Euclidean squared norm and twice the inner product. A coordinate half-turn lift is a non-identity control. The header claims existence of lifts only: no covering theorem, and it does not assume that every Spin action has determinant one."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean",
+   "sha256": "df267f1efea64da5baead8350daff23c96f016f2524f40ed12f61844e9a53783",
+   "lines": 187,
+   "required_concepts": [
+    "compact-simple-lie-group",
+    "spin-group-spinor",
+    "group"
+   ],
+   "missing_concepts": [
+    "normal-subgroup-simple-group",
+    "special-orthogonal-group",
+    "topological-group",
+    "no-small-subgroups"
+   ],
+   "coverage_rationale": "Proves continuity of the action matrix and of toSpecialOrthogonal. For 3 <= n and n != 4, every connected closed normal subgroup of Spin n is trivial or the whole group. Its SO(n) image is bottom or top by the in-tree SOSimple. Bottom puts the subgroup inside the finite sign kernel, so connectedness makes it trivial; top makes the quotient finite, so connectedness and T1 make it the whole group. spin10_compactSimple supplies all seven fields of the in-house CompactSimpleLieGroup interface for Spin(10) as a named witness, not a global instance: topological group, compact, connected, Hausdorff, non-abelian, connected-closed-normal simplicity and no small subgroups. Controls: the sign kernel {1, -1} is a nontrivial proper normal subgroup, so Spin(10) is not simple as an abstract group, and that kernel fails the connectedness premise. The interface carries no smooth manifold structure or Lie algebra, and n = 4 is excluded. The header says the module neither imports Spin10Model nor replaces an axiom."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpinUnitFactorization.lean",
+   "sha256": "99b783dd8657cd6ed51e15d35e8b031c5d8977b75e3744d39e78faf0c404dd6c",
+   "lines": 298,
+   "required_concepts": [
+    "spin-group-spinor",
+    "determinant",
+    "star-ring",
+    "group"
+   ],
+   "missing_concepts": [
+    "clifford-algebra",
+    "special-orthogonal-group"
+   ],
+   "coverage_rationale": "Uses the algebraic Lipschitz-group closure to write a Spin element as a positive scalar times a word of unit vectors. The grade involution forces even length, and spin unitarity (star g * g = 1) removes the scalar. This gives mem_spin_iff_even_unit_word: a Clifford element is in Spin n exactly when it is an even product of unit vectors. Odd unit words, including the dimension-3 volume word, are excluded. Spin(0) is trivial, and the -1 of Spin(1) is a two-vector word. Every Spin element acts on R^n with determinant 1 (vectorAction_det_eq_one), and a Spin(2) half-turn is a non-identity control. The header assumes no kernel, covering or compactness result."
+  }
+ ],
+ "source_domains": {},
+ "documents": {},
+ "missing_concepts": [
+  {
+   "proposed_id": "clifford-algebra",
+   "priority": "core",
+   "title": "Clifford algebra of a quadratic form (even part, Clifford conjugation, Lipschitz group, gamma matrices)",
+   "scope_for_entry": "The associative algebra generated by a vector space V with iota(v)^2 = Q(v). It has dimension 2^n and is graded into even and odd parts by the grade involution. Clifford conjugation and reversion are anti-involutions; Mathlib's star is conjugation, so a positive unit vector has star-norm -1 and unit vectors enter Spin only in pairs. The Lipschitz group is generated by invertible vectors, and contraction by a linear functional acts on the algebra. A representation by matrices gamma_i with gamma_i^2 = 1 and anticommuting distinct gamma_i gives spinor modules, and a quadratic isometry induces an algebra map. In this shard the form is the positive Euclidean one on R^n; the Spin(10) modules use an explicit 32-dimensional signed-bit-flip representation. The spin-group-spinor entry mentions a Clifford algebra only in passing and defines none of this.",
+   "distinct_from": [
+    "spin-group-spinor",
+    "exterior-algebra",
+    "pauli-matrices",
+    "ccr-car"
+   ],
+   "match_term_note": "Bare 'anticommutator' is already a match term of ccr-car (CAR physics sense); prefer 'Clifford algebra', 'Clifford relation' and 'gamma matrices'.",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/EuclideanCliffordContractionKernel.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinUnitFactorization.lean"
+   ]
+  },
+  {
+   "proposed_id": "chiral-spinor",
+   "priority": "core",
+   "title": "Dirac spinor and chiral (half-spin, Weyl) representations of Spin(2k)",
+   "scope_for_entry": "For even dimension 2k the Clifford algebra acts irreducibly on a 2^k-dimensional complex Dirac space. The volume element splits it into two 2^(k-1)-dimensional chiral (half-spin) representations of Spin(2k), which are inequivalent in the cases built here. For Spin(10) these are the 32-dimensional Dirac space and two 16-dimensional chiral spaces. In-tree they are realized as occupation-parity sectors of C^32 on which the volume element acts by i and -i; they are unitary and irreducible, and the so(10) action on them has vanishing symmetric cubic trace. The physics use of one 16 as a fermion generation belongs to spin10-gut and fermion-generation, not to this entry.",
+   "distinct_from": [
+    "spin-group-spinor",
+    "spin-spinor",
+    "spin10-gut",
+    "fermion-generation"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10Spinor.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorIrreducible.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean"
+   ]
+  },
+  {
+   "proposed_id": "special-orthogonal-group",
+   "priority": "core",
+   "title": "SO(n), the special orthogonal group, and its Lie algebra so(n)",
+   "scope_for_entry": "Real orthogonal n x n matrices of determinant 1, acting on R^n by isometries, and the Lie algebra so(n) of real skew-symmetric matrices with commutator bracket. Spin n surjects onto SO(n) with kernel {1, -1} for n > 0, and so(10) acts on Spin(10) spinors through (1/4) sum A_ij gamma_i gamma_j. Same proposed id as in the lie-e8-octonion shard. The present shard adds the Spin covering, the reflection-word lifts, the determinant-one action and so(10) as further needed_by modules.",
+   "distinct_from": [
+    "su-n",
+    "spin-group-spinor",
+    "lie-group-algebra"
+   ],
+   "shared_with_shard": "lie-e8-octonion",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinUnitFactorization.lean"
+   ]
+  },
+  {
+   "proposed_id": "topological-group",
+   "priority": "secondary",
+   "title": "Topological group: compactness, (path) connectedness, Hausdorff, continuous homomorphisms",
+   "scope_for_entry": "Same proposed id as in the lie-e8-octonion shard. This shard uses: the subtype topology of Spin n inside the finite-dimensional Clifford algebra, compactness, path connectedness (Mathlib's Joined), Hausdorff and T1 quotients, continuity of the vector action, of the block and isometric embeddings and of the unitary spinor representations, and connected closed normal subgroups.",
+   "distinct_from": [
+    "connectivity",
+    "interval-topology",
+    "compact-simple-lie-group",
+    "group"
+   ],
+   "match_term_note": "Do not use bare 'connected component' or 'connected': connectivity (graph sense) already owns 'connected component'. EuclideanSpinConnected means topological path connectedness.",
+   "shared_with_shard": "lie-e8-octonion",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin10SpinorUnitary.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinIsometricEmbedding.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean"
+   ]
+  },
+  {
+   "proposed_id": "normal-subgroup-simple-group",
+   "priority": "secondary",
+   "title": "Normal subgroup / kernel / quotient group / center / simple group",
+   "scope_for_entry": "Same proposed id as in the lie-e8-octonion shard; this shard also needs the kernel of a homomorphism and the quotient by it. Spin n has the two-element sign kernel {1, -1} over SO(n); the block product Spin m x Spin n -> Spin(m+n) has kernel {(1,1), (-1,-1)}; and Spin(10) is not simple as an abstract group (the sign kernel is a proper nontrivial normal subgroup), although it satisfies the connected-closed-normal simplicity used by compact-simple-lie-group.",
+   "distinct_from": [
+    "group",
+    "compact-simple-lie-group"
+   ],
+   "shared_with_shard": "lie-e8-octonion",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinBlockInclusion.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean"
+   ]
+  },
+  {
+   "proposed_id": "no-small-subgroups",
+   "priority": "secondary",
+   "title": "No small subgroups (NSS) / Gleason-Yamabe",
+   "scope_for_entry": "Same proposed id as in the lie-e8-octonion shard. Here NSS for Spin n comes from a continuous, not necessarily faithful, homomorphism into a real Banach algebra together with an open set excluding the one nontrivial kernel element -1. Gleason-Yamabe is not formalized, and the CompactSimpleLieGroup interface uses NSS in place of a smooth structure.",
+   "distinct_from": [
+    "compact-simple-lie-group",
+    "lie-group-algebra"
+   ],
+   "shared_with_shard": "lie-e8-octonion",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean"
+   ]
+  },
+  {
+   "proposed_id": "covering-map",
+   "priority": "core",
+   "title": "Covering map / evenly covered / double cover",
+   "scope_for_entry": "A continuous surjection p : E -> B is a covering map when every point of B has a neighbourhood that is evenly covered: its preimage is a disjoint union of open sheets, each mapped homeomorphically onto it. A double cover has two sheets. A quotient of a topological group by a discrete normal subgroup gives a covering. In-tree, Spin n -> SO(n) is an IsCoveringMap for every n, two-sheeted (fiber Fin 2) for n > 0 and one-sheeted for n = 0. Spin(1) is a disconnected double cover. Universal covers, simple connectivity and global sections are not proved. spin-group-spinor names the 'double cover' but defines no covering map, and 'covering' elsewhere in the glossary means set or code covering.",
+   "distinct_from": [
+    "spin-group-spinor",
+    "quantum-error-correcting-code"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean"
+   ]
+  },
+  {
+   "proposed_id": "exterior-algebra",
+   "priority": "secondary",
+   "title": "Exterior algebra and its comparison with the Clifford algebra",
+   "scope_for_entry": "The graded algebra Lambda(V) of alternating products, with a basis indexed by subsets of a basis of V. Mathlib's equivExterior identifies a Clifford algebra linearly with Lambda(V) when 2 is invertible. The shard uses this for the 2^n Clifford basis, the extraction of the degree-one (vector) part, and an Euler (degree) operator that acts on a subset basis element by its cardinality.",
+   "distinct_from": [
+    "symmetric-exterior-power",
+    "hodge-star",
+    "clifford-algebra"
+   ],
+   "match_term_note": "symmetric-exterior-power owns 'exterior power' in the fermion-statistics sense; use 'exterior algebra'.",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/EuclideanCliffordContractionKernel.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConjugation.lean"
+   ]
+  },
+  {
+   "proposed_id": "cartan-dieudonne",
+   "priority": "secondary",
+   "title": "Reflections and the Cartan-Dieudonne theorem",
+   "scope_for_entry": "An orthogonal reflection fixes a hyperplane and negates its normal. By Cartan-Dieudonne, every orthogonal transformation of an n-dimensional space is a product of at most n reflections, and a determinant-one transformation uses an even number. In-tree, SpecialOrthogonalReflections reuses Mathlib's factorization for the concrete SO(n). The Spin lifts pair consecutive reflections, and the compactness proof uses the length bound (at most n + 2 unit vectors after lifting).",
+   "distinct_from": [
+    "special-orthogonal-group",
+    "reflection-positivity",
+    "e8-root-system"
+   ],
+   "match_term_note": "Bare 'reflection' collides with reflection-positivity (OS sense) and the root reflections of e8-root-system; use 'Cartan-Dieudonne' and 'orthogonal reflection'.",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinReflectionLifts.lean"
+   ]
+  }
+ ],
+ "entry_review_notes": [
+  {
+   "entry": "spin-group-spinor",
+   "note": "The text says PhysProof's Spin10 is axiomatized and that the 16-dimensional counts do not construct a Clifford action. At the base revision, Physics/GUT/Spin10Model.lean defines Spin10 as EuclideanSpin.Spin 10 and its CompactSimpleLieGroup instance is EuclideanSpin.spin10_compactSimple. EuclideanSpin10Spinor constructs the Clifford action on the 32-dimensional Dirac space and the two 16-dimensional chiral spaces, which EuclideanSpin10SpinorIrreducible proves irreducible. The entry's 'simply connected for n >= 3' is a textbook fact; the tree proves a two-sheeted covering (EuclideanSpinCovering) but no simple connectivity. Advisory; no entry was edited."
+  },
+  {
+   "entry": "spin10-gut / gut / gut-embeddings",
+   "note": "These texts say the Spin(10) carrier and inclusions are axiomatized and the commuting square is assumed. At the base revision Spin10Model.lean defines Spin10 from EuclideanSpin.Spin 10, and its header says inclSU5_Spin10, inclPS_Spin10 and baez_huerta_commutative are constructed and proved via GUTStandardModelSpinDiagram. That header claim was read, not re-checked, by this review. Recorded as source drift for a future source-review renewal; these entries are not mapped by any module in this shard."
+  },
+  {
+   "entry": "anomaly / anomaly-cancellation",
+   "note": "Both texts say the Spin(10) spinor anomaly result is an opaque axiom. At the base revision Physics/GUT/AnomalyCancellation.lean defines Spin10SpinorAnomalyFreeHolds as a concrete proposition: for each chirality, dimension 16, Representation.IsIrreducible, and vanishing symmetric cubic trace of the so(10) chiral action (EuclideanSpin10LieAction.chiralMatrixAction_cubic). It proves this as anomaly_cancels_spin10_spinor, and the .placeholder name is now a theorem. The proposition is a group-theory trace identity, not a derivation of the quantum anomaly from a chiral gauge theory. Advisory."
+  }
+ ],
+ "source_notes": [
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10BivectorTrace.lean",
+   "note": "The header lists irreducibility and migration of the anomaly interface as separate obligations. That is accurate for this module: EuclideanSpin10SpinorIrreducible (which imports it) proves irreducibility, and AnomalyCancellation.lean consumes the cubic trace downstream. Not stale; recorded so a reader does not take these as open."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/EuclideanSpin10LieAction.lean",
+   "note": "The header line 'The original anomaly interface remains unchanged' refers to this module. Downstream, AnomalyCancellation.lean now defines Spin10SpinorAnomalyFreeHolds from chiralMatrixAction_cubic."
+  }
+ ],
+ "limits": "Concept fit is an editorial judgement from module headers and main statements at the base revision. sha256 and lines are taken from `git show <base>:<path>` (lines count newline characters), and the worktree copies are byte-identical. Concept ids were checked against dashboard/src/data/glossary-entries.json in the integration worktree (637 entries, identical to the base blob). Missing concepts are proposals, not entries; four reuse the ids proposed by the lie-e8-octonion shard so that one entry can serve both. No kernel replay, build, #print axioms run or assert_pure_kernel re-run was done; the sorry, axiom and native_decide counts are source greps. Downstream statements in Physics/GUT are cited from their source and headers only, to flag glossary text drift. They do not describe or evaluate any decision record. Nothing in the integration worktree was edited."
+}

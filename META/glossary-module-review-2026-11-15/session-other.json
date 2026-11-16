@@ -1,0 +1,803 @@
+{
+ "schema_version": 1,
+ "recorded_at": "2026-11-15",
+ "session_id": "1061",
+ "investigation_id": "claude-glossary-review-session-other-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "base_revision": "dbebede4d917ac82ae27d81644b6268642ec7138",
+ "shard": "session-other",
+ "scope": "Glossary coverage review of the 16 remaining new-module-review hard findings outside Algebra/LieGroup, Physics/GUT and Physics/QFT, taken from the 69-path list glossary-remaining.json: Analysis (7), Foundations (1), Geometry (1), CondensedMatter (1), Gravity (1), Quantum (1), Targets (1) and Validation (3). Each record names existing glossary entry ids whose concepts the module genuinely uses and a rationale written from the module header and its main statements, with hypotheses, cited inputs, finite or toy settings and explicit non-claims. The remaining 53 paths (Algebra/LieGroup, Physics/GUT including the Spin(10) modules, Physics/QFT) are not reviewed here. This records vocabulary requirements; it is not a kernel replay, an axiom census, a build or a source review of the glossary entries, and it edits no dashboard JSON. The integrator applies new_modules to module_inventory; every source directory is already mapped, so no source_domains or documents record is needed.",
+ "baseline": {
+  "remaining_list": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/glossary-remaining.json",
+  "remaining_list_sha256": "8a102bd207be45603ae29a759a9a02dea41427e12822b884579991f9e5e00ea6",
+  "remaining_paths": 69,
+  "shard_paths": 16,
+  "paths_outside_shard": {
+   "PhysProof/Algebra/LieGroup": 37,
+   "PhysProof/Physics/GUT": 4,
+   "PhysProof/Physics/QFT": 12
+  },
+  "coverage_checker": "scripts/check-glossary-coverage.py --json, run read-only in the integration worktree at the base revision: 69 hard findings, all of them paths in the remaining list",
+  "entries": 637,
+  "input_sha256": {
+   "dashboard/src/data/glossary-entries.json": "6a8636dda462409ade40e2bf17ec72089d82d0b36bee3a73d3c2b346a1e3d516",
+   "dashboard/src/data/glossary-coverage.json": "000b60f9e5532ba4e3550263af1616b517b449bba386add99965e75b1abcd606"
+  }
+ },
+ "summary": {
+  "modules_reviewed": 16,
+  "modules_by_directory": {
+   "Analysis": 7,
+   "CondensedMatter": 1,
+   "Foundations": 1,
+   "Geometry": 1,
+   "Gravity": 1,
+   "Quantum": 1,
+   "Targets": 1,
+   "Validation": 3
+  },
+  "source_domains_added": 0,
+  "documents_added": 0,
+  "hard_findings_answered": 16,
+  "distinct_concepts_used": 72,
+  "concept_mappings": 108,
+  "missing_concepts": 25,
+  "missing_concepts_reused_from_other_shards": [
+   "fourier-transform",
+   "spectrum-condition",
+   "l2-function-space",
+   "stone-weierstrass-theorem",
+   "integral-kernel-operator",
+   "perron-frobenius-jentzsch",
+   "independence-product-measure",
+   "schwarzschild-metric",
+   "cluster-state"
+  ],
+  "missing_concepts_new": [
+   "trace-class-operator",
+   "cameron-martin-theorem",
+   "bochner-minlos-theorem",
+   "nuclear-space",
+   "entropy-production",
+   "jacobi-liouville-formula",
+   "berry-phase",
+   "dirac-cone",
+   "winding-number",
+   "ppn-formalism",
+   "surface-gravity",
+   "knill-laflamme-condition",
+   "binary-pulsar-timing",
+   "gravitational-radiation",
+   "anomalous-magnetic-moment",
+   "decay-width"
+  ],
+  "modules_with_missing_concepts": 15,
+  "entry_review_notes": 5,
+  "modules_mapping_cluster_expansion": 0,
+  "modules_mapping_new_entries_of_2026_11_15": [
+   "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean",
+   "PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean"
+  ],
+  "most_used_concepts": [
+   [
+    "measure-theory",
+    6
+   ],
+   [
+    "characteristic-function",
+    4
+   ],
+   [
+    "gaussian-measure",
+    4
+   ],
+   [
+    "mutation-testing",
+    4
+   ],
+   [
+    "probability-expectation",
+    4
+   ],
+   [
+    "measurement-struct",
+    3
+   ],
+   [
+    "pauli-matrices",
+    3
+   ],
+   [
+    "positive-semidefinite",
+    3
+   ],
+   [
+    "tsum-summable",
+    3
+   ],
+   [
+    "validation-as-proof",
+    3
+   ]
+  ],
+  "expected_effect": "new-module-review hard findings 69 -> 53 once the 16 paths join module_inventory"
+ },
+ "new_modules": [
+  {
+   "path": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean",
+   "sha256": "22ad52d69493158a78940f15b00b7c1609411910bd23e68467032ab5d6817c9d",
+   "lines": 1205,
+   "required_concepts": [
+    "forward-tube",
+    "analytic-continuation",
+    "power-series",
+    "measure-theory",
+    "bochner-integral",
+    "causal-structure"
+   ],
+   "coverage_rationale": "For a finite positive measure mu on R^4 carried by the closed forward cone (written in coordinates, signature (-,+,+,+)), studies the Fourier-Laplace transform F(z) = integral of exp(i sum q_i z_i) dmu(q) on C^4. Proves complex Frechet differentiability with an explicit derivative at every point of the open forward tube, analyticity there through a hand-built integrated power series on a ball of radius (Im z_0 - |Im z|)/8 (Mathlib has no Hartogs theorem), continuity on the closed tube including real points, the bounds |F| <= mu(R^4) and the margin bound, and convergence of smeared boundary values F(x + i eps eta) -> F(x) against L^1 test functions as eps -> 0+, with Fubini rewrites to the spectral side. Controls show the cone-support and closed-tube hypotheses are load-bearing; for a heavy-tailed cone measure the past-side limit and closed-tube differentiability are refuted as written, using that Lean's Bochner integral is 0 where the integral diverges. Scope: finite measures only (not the tempered Kallen-Lehmann measure), one complex 4-vector variable, L^1 rather than Schwartz boundary values, no converse (Paley-Wiener) direction, no mass gap assumed. The identification of the cone and tube with the W3 spectral set and WightmanForwardTubeProperty is not proved in this layer-1 module, and nothing here retires wightman_forward_tube_analyticity_axiom or supplies any theory's Wightman function."
+  },
+  {
+   "path": "PhysProof/Analysis/ContinuousKernelCompact.lean",
+   "sha256": "ef71cca903fdc1d30d37e0517317acc79d402cc71d7dabbfc55ffbd51903342e",
+   "lines": 727,
+   "required_concepts": [
+    "compact-operator",
+    "measure-theory",
+    "bochner-integral",
+    "continuous-linear-map",
+    "symmetric-operator",
+    "rclike",
+    "borel-sigma-algebra"
+   ],
+   "coverage_rationale": "For a compact Hausdorff space X with its Borel sigma-algebra and a finite measure, over R or C (RCLike), builds the integral operator f -> integral of K(x,y) f(y) dmu(y) of a continuous kernel as a bounded operator on L^2(mu) (a.e. classes) with a continuous representative, proves the norm bound mu(X) sup|K| (attained by the constant kernel), that product kernels give rank-one operators (the conjugate is necessary over C), that finite sums of product kernels are dense by Stone-Weierstrass (Urysohn separates points), and hence that every such operator is compact; any bounded operator acting by such a kernel equals it and is compact; conjugate-symmetric kernels give symmetric operators (X second countable). The route uses no orthonormal basis or Hilbert-Schmidt summability, so it covers real L^2. Scope: compactness, the norm bound, finite rank of product sums and symmetry; no eigenvalue theorem of its own (interface examples only: two closing examples apply the in-tree perronFrobenius_simpleLargestEigenvalue to get a unit v with T v = ||T|| v, for a real symmetric kernel under the hypotheses T != 0 and quadratic-form positivity, and unconditionally for the constant kernel on [0, 1], a rank-one toy); no simplicity or gap statement, and no application to the Wilson transfer kernel, which is left to a Physics-layer module."
+  },
+  {
+   "path": "PhysProof/Analysis/FunctionalIntegral/EllTwoGaussian.lean",
+   "sha256": "07bac44b9b9d4fc32e4cb40f98c855a20658b0e2b66297bd5302f8eb8681356c",
+   "lines": 1084,
+   "required_concepts": [
+    "gaussian-measure",
+    "characteristic-function",
+    "lp-space",
+    "hilbert-space",
+    "positive-semidefinite",
+    "measure-theory",
+    "probability-expectation",
+    "borel-sigma-algebra",
+    "tsum-summable"
+   ],
+   "coverage_rationale": "For summable variances v_n >= 0, constructs the centred Gaussian on l^2(N, R) with diagonal covariance C = diag(v_n) as the image of the countable product of N(0, v_n) under an a.e.-measurable embedding; proves its characteristic functional is exp(-<xi, C xi>/2) (gaussianCharFunctionHolds_ell2, also with an arbitrary mean), uniqueness among probability measures with that functional, E|X|^2 = sum v_n, and packages it as the in-tree GaussianMeasure structure (mgf derived from the characteristic functional), a non-degenerate instance of the in-house Cameron-Martin theorem. Samples lie in l^2 almost surely iff sum v_n < infinity; otherwise the recipe collapses to the Dirac mass at 0. On l^2 a Gaussian characteristic functional forces <e_n, C e_n> -> 0, so none has identity covariance (non-Gaussian measures with identity covariance are not excluded). Scope: diagonal covariances in the standard basis only (the spectral reduction is not formalized); trace class is stated as Summable v because Mathlib has no trace-class ideal; full Sazonov necessity is not proved; the free-field-on-a-box reading is interpretation, not a Lean statement; adds global Borel and separability instances on l^2."
+  },
+  {
+   "path": "PhysProof/Analysis/JentzschSimplicity.lean",
+   "sha256": "e8f936a53313624423aefcdc9bc4ea1df4c115acba84bcd0234143cf8d07c0b8",
+   "lines": 1574,
+   "required_concepts": [
+    "eigenvalue-eigenvector",
+    "compact-operator",
+    "self-adjoint-operator",
+    "positive-semidefinite",
+    "spectral-gap",
+    "hilbert-space",
+    "inner-product",
+    "mutation-testing"
+   ],
+   "coverage_rationale": "On real L^2(X, mu) for an arbitrary measure space, derives the simplicity hypothesis hsimple of perronFrobenius_gap from positivity improvement: a positivity-improving bounded T has |Tf| <= T|f| a.e., every eigenvector for ||T|| is a.e. strictly positive or strictly negative, the ||T||-eigenspace is at most one-dimensional, -||T|| is not an eigenvalue, and each eigenvector orthogonal to a top eigenvector has |eigenvalue| < ||T|| (none of these needs compactness or self-adjointness, and the last is a per-eigenvalue bound, not a gap). With compactness and self-adjointness, jentzsch_of_positivityImproving gives a unit, a.e. positive, simple top eigenvector without quadratic-form positivity, and jentzsch_uniformGap_of_positivityImproving a uniform gap ||Tw|| <= delta ||w|| with delta < ||T|| on the orthogonal complement. Controls on Fin 2 with counting measure; mutants refuted in the kernel (preserving instead of improving, dropping v0 != 0, the swap's eigenvalue -1). Scope: abstract operator theory; no lattice transfer operator is shown positivity-improving, compact or self-adjoint here, and ||T|| - delta is not estimated. Records, without editing PerronFrobenius.lean, that its docstring claim that positivity improvement implies quadratic-form positivity is false (kernel [[1,2],[2,1]])."
+  },
+  {
+   "path": "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+   "sha256": "d460b43bb7702fcee73c3163c60d82d8f5fad970b22ebd6c34f24061d0af038f",
+   "lines": 824,
+   "required_concepts": [
+    "gaussian-measure",
+    "characteristic-function",
+    "positive-semidefinite",
+    "correlation",
+    "measure-theory",
+    "probability-expectation"
+   ],
+   "coverage_rationale": "For a symmetric positive semidefinite bilinear form B on a real vector space, defines the Gaussian cylindrical measure whose marginal on a finite family f is the centred multivariate Gaussian with Gram covariance (B f_i f_j), proving its consistency law for every real matrix by characteristic functions, charFn f = exp(-B f f / 2), one-dimensional marginals N(0, B f f), and that B is the two-point function. On a separable countably-Hilbert nuclear space with f -> B f f continuous, the in-tree pure-kernel Minlos extension gives a probability measure on WeakDual R E (cylinder sigma-algebra) with that functional, unique among extensions of the cylindrical measure. A cylindrical measure with this functional exists iff B f f >= 0 (symmetry is needed only for B to be a two-point function, with a non-symmetric witness on R^2). Controls: the Dirac mass exactly when B vanishes on the diagonal; negative controls for positivity and symmetry. Scope: explicitly not the free field (no (-Delta + m^2)^-1 on Schwartz space and no Schwartz nuclearity in tree); in this module the Minlos corollary is instantiated only on R; centred measures; cylinder rather than Borel sigma-algebra; Gaussianity beyond the finite-dimensional marginals is not stated; uniqueness is among extensions, not among all laws with Gaussian second moments."
+  },
+  {
+   "path": "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+   "sha256": "a6aa597f549904ae72a83554b58562314c472f42486e58423a5f765e830a82e2",
+   "lines": 792,
+   "required_concepts": [
+    "lp-space",
+    "hilbert-schmidt-operator",
+    "polarization-identity",
+    "tsum-summable",
+    "characteristic-function",
+    "gaussian-measure",
+    "measure-theory"
+   ],
+   "coverage_rationale": "Makes the Kothe sequence space s = {a | for all k, sum (n+1)^(2k) a_n^2 < infinity}, topologized by the Hilbertian seminorms p_k(a) = ||((n+1)^k a_n)|| in l^2, the tree's first infinite-dimensional IsHilbertNuclear instance: each p_k satisfies the parallelogram law with polarization form the weighted l^2 inner product, the embedding p_{k+1} -> p_k is Hilbert-Schmidt in the in-tree finite-orthonormal-family sense (bounded by sum (n+1)^-2 via Bessel), s is separable (finitely supported rational sequences are dense) and Hausdorff, and the in-tree Minlos theorem is specialised to s. Controls: s is infinite-dimensional; the identity p_k -> p_k is not Hilbert-Schmidt and the reverse comparison fails, so the index shift is load-bearing; a degenerate rank-one Gaussian is a non-vacuity instance, not white noise. Supplies the l^2 covariance ell2Cov and the three hypotheses minlos_gaussian needs (composed in RapidDecreaseWhiteNoise). Scope: no Schwartz-space nuclearity and no Hermite isomorphism S(R) = s, so no claim about S(R), the free field or Yang-Mills; completeness of s is not proved; cylinder sigma-algebra on a weak dual not identified with the slowly increasing sequences; equivalence with the sup-weighted seminorms is not proved. (sha256 refreshed by the integrator after a comment-only header correction at 6e5a6e642.)"
+  },
+  {
+   "path": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean",
+   "sha256": "325c880963d2e69176b175a37e7be10f25416969dba32f7bf618d02836299d95",
+   "lines": 65,
+   "required_concepts": [
+    "gaussian-measure",
+    "characteristic-function",
+    "measure-theory"
+   ],
+   "coverage_rationale": "Integrator composition of GaussianCylindrical and RapidDecreaseNuclear in two theorems: there is a probability measure on WeakDual R s (cylinder sigma-algebra) extending the centred Gaussian cylindrical measure with covariance ell2Cov f g = sum f_n g_n, with characteristic functional exp(-(sum f_n^2)/2) (whiteNoise_exists), and it is unique among probability measures extending that cylindrical measure (whiteNoise_unique). The header reads this in coordinates as discrete white noise, independent standard Gaussians realised as a random continuous linear functional on the rapidly decreasing sequences; that reading is prose, and no independence or coordinate-marginal statement is made in Lean. Scope: not continuum white noise on S'(R) and nothing about Schwartz space or a free field (the Hermite identification is not in tree); cylinder rather than Borel sigma-algebra; the dual is not identified with the slowly increasing sequences."
+  },
+  {
+   "path": "PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean",
+   "sha256": "42b8c72ec16b40232ff13f8b37d8d8cc88efb4059811b4d026f05c2155b71167",
+   "lines": 867,
+   "required_concepts": [
+    "landauer",
+    "shannon-entropy",
+    "kl-divergence",
+    "mutual-information",
+    "partition-function",
+    "gibbs-measure",
+    "reversible-computation",
+    "probability-expectation"
+   ],
+   "coverage_rationale": "Classical finite Reeb-Wolf form of Landauer's principle. A finite system starts uncorrelated with a finite bath in its Gibbs law gamma_beta ~ exp(-beta E); a bijection of the joint state space (the classical stand-in for unitary dynamics) moves them, and heat Q is the bath's mean-energy increase under its fixed energy function. Proves the exact identity beta Q = [H(p) - H(p')] + I(S':B') + D(rho'_B || gamma_beta) for every real beta, hence beta Q >= the system's entropy drop, and for a fair bit erased to error e beta Q >= log 2 - h(e) (monotone form under an error cap <= 1/2); reading this as a lower bound on heat needs beta > 0. With a full-support bit and a finite Gibbs bath exact erasure and error 1 are impossible; for a fair bit with a two-level bath the attainable errors are exactly (0, 1), each attained by the swap with a suitable bath. Controls show that bijectivity, the Gibbs bath and the error cap are load-bearing and that the slogan beta Q >= log 2 is false for imperfect erasure (the swap at error 1/4 pays (log 3)/4). Scope: classical and finite only (no density matrices, von Neumann entropy or continuous phase space); no energy conservation for the bijection and no claim about external work; Reeb-Wolf finite-size corrections and attainment are not formalized; the experimental literals of LandauerTest are untouched."
+  },
+  {
+   "path": "PhysProof/Geometry/FiberBundle/NormedAtlasSpecialUnitary.lean",
+   "sha256": "3cfc58fd4b5992d7d6ffddcda3060ec767f60bdae2ee3f87ebecb9122d4fe61d",
+   "lines": 922,
+   "required_concepts": [
+    "principal-bundle",
+    "gauge-connection",
+    "horizontal-lift",
+    "su-n",
+    "lie-group-algebra",
+    "determinant",
+    "trace",
+    "mutation-testing"
+   ],
+   "coverage_rationale": "On normed-base matrix transport atlases (structure group unitary(Matrix n n C) = U(n) under the L2 operator norm), proves that the glued horizontal lift of a C^1 path stays in SU(n) in every chart and across chart seams, for every finite n, under two atlas-wide hypotheses: every chart form is traceless (su(n)-valued) and every frame change has determinant one. The mechanism is Liouville's determinant formula on each chart window plus chart-independence of the determinant at seams, by induction over a finite chart itinerary (isHorizontal_mem_specialUnitaryGroup, su_existsUnique, su_existsUnique_horizontal); atlases built from a traceless global form and determinant-one unitary frames satisfy both hypotheses (traceless Maurer-Cartan term). Example: a two-chart SU(2) atlas over R^4 with a nonconstant rotating frame change whose covered path lies in no single chart. Mutants refuted: dropping tracelessness, dropping determinant-one changes, dropping the determinant-one start. Scope: the structure group stays U(n) and SU(n) membership is a chart-independent predicate on U(n) fibres; the base is a real normed space, not a manifold; only an SU(2) atlas is built; it closes no sorry and leaves horizontalLift_exists_unconditional and horizontalLift_unique untouched."
+  },
+  {
+   "path": "PhysProof/Physics/CondensedMatter/DiracBerryPhase.lean",
+   "sha256": "846bc7a487ca54dc619e64fd1c851859736b385391329fc6dd589df308690cb4",
+   "lines": 1318,
+   "required_concepts": [
+    "pauli-matrices",
+    "hamiltonian",
+    "eigenvalue-eigenvector",
+    "quantum-state",
+    "holonomy",
+    "gauge-connection"
+   ],
+   "coverage_rationale": "Takes the K-valley effective Hamiltonian cos(theta) sigma_x + sin(theta) sigma_y on the unit momentum circle as given and computes its Berry geometry: explicit single-valued band eigenvectors at energies +-1, Berry connection -1/2 and Berry phase -pi (holonomy -1), the gauge law A[exp(i chi) u] = A[u] - chi' for normalised differentiable families (normalisation is load-bearing), and a second gauge giving +pi with the same holonomy. The discrete gauge-invariant Wilson loop of N equally spaced samples is -cos(pi/N)^N, with argument exactly pi for N >= 3 and limit -1; for arbitrary sample angles with steps below pi, the canonical spinor u(theta_j) gives argument pi for odd winding and 0 for even winding, including paths that do not encircle the point (dirac_wilsonLoop_angles_arg_odd, dirac_wilsonLoop_angles_arg_even); only the odd case is extended to any normalised, closing upper-band gauge at momenta r_j (cos theta_j, sin theta_j) with r_j > 0 (upperBand_wilsonLoop_arg). A mass term gives -pi(1 - m/sqrt(k^2 + m^2)), with holonomy -1 iff m = 0. Of the lattice, only the vanishing 1 + omega + omega^2 = 0 of the honeycomb structure factor at the K phases is proved, in phase coordinates without lattice vectors. Scope: the Dirac Hamiltonian is posited, not derived from the honeycomb tight-binding model; one loop around one Dirac point; no Bloch bundle, Chern number, K' valley, spin or Landau levels; the link to graphene's half-integer quantum Hall plateaus is cited physics; no experimental number enters."
+  },
+  {
+   "path": "PhysProof/Physics/Gravity/SchwarzschildPPN.lean",
+   "sha256": "ac7bb1adc31360ff8e7def23f9b0cb61b57c23208bd228f723784c9a98827bf3",
+   "lines": 1054,
+   "required_concepts": [
+    "general-relativity",
+    "metric-curvature",
+    "black-hole-horizon",
+    "bekenstein-hawking-entropy",
+    "deriv-fderiv",
+    "filter-tendsto",
+    "mutation-testing"
+   ],
+   "coverage_rationale": "From the in-tree Schwarzschild lapse f = 1 - 2M/r and the cited line element (G = c = 1), changes to the isotropic radius r = rho (1 + M/(2 rho))^2 with an exact HasDerivAt derivative and proves: rho > M/2 maps bijectively onto the exterior r > 2M, with the inversion symmetry rho -> M^2/(4 rho); the pulled-back spatial components are conformally flat, (dr/drho)^2/f = (1 + M/(2 rho))^4 = (r/rho)^2 off the isotropic horizon (a mutant without that hypothesis is refuted); with u = M/rho, exact expansions, remainder bounds and a little-o coefficient-uniqueness lemma force the Newtonian coefficient -2 and beta = gamma = 1 as iff statements (also as rho -> infinity), with gamma = 0 if the 1/f factor is dropped and the Brans-Dicke omega = 0 value gamma = 1/2 excluded. Defines the surface gravity as f'(2M)/2 and proves it is 1/(4M), cross-checked in the isotropic chart and as a limit; T_H = 1/(8 pi M), the first law, T dS/dM = 1 with S = A/4, and the Smarr relation follow. Scope: the Schwarzschild metric is cited, not solved from Einstein's equations; pull-backs are component expressions, not a tensor transformation law; the PPN-gauge identification, kappa = f'(r_h)/2 and T = kappa/(2 pi) are cited (no Killing-horizon layer); at M = 0 the identities hold only by Lean's division convention; no Validation file is imported or changed."
+  },
+  {
+   "path": "PhysProof/Physics/Quantum/CHSHLocalSharpness.lean",
+   "sha256": "605d8ff73a4b23de984b5c070e66733ef802ab788e3e358954fe8ba692976c3d",
+   "lines": 532,
+   "required_concepts": [
+    "chsh",
+    "hidden-variable-theory",
+    "bell-theorem",
+    "tsirelson-bound",
+    "probability-expectation",
+    "pauli-matrices",
+    "born-rule"
+   ],
+   "coverage_rationale": "Proves that the CHSH ceiling 2 for the in-tree LocalHiddenVariableModel (one setting-independent probability measure, measurable responses bounded by 1) is the exact optimum: the all-+1 one-point model attains 2, deterministic +-1 assignments give exactly +-2 (the real case of Mathlib's CHSH_id), and mixing two deterministic strategies with a biased coin reaches every value, so the set of local CHSH values is exactly [-2, 2] (also with genuinely +-1 outcomes), 2 is its greatest element and supremum, and c bounds every local |S| iff c >= 2. It relates this maximum to ||chshOp|| = 2 sqrt 2 for one fixed two-qubit Pauli CHSH operator, using PauliCHSH.chsh_pauli_norm (the tsirelson-bound entry's source; the mapping is for that one operator-norm value) and BellTheorem's tsirelson_bound, which in tree is only the arithmetic 2 sqrt 2 = sqrt 8 and 2 < 2 sqrt 2, and shows that 2 lies below the CHSH value computed from Born-rule expectations of an explicit singlet vector. Scope: ideal expectation values only; nothing about finite statistics, detection efficiency or fair sampling, and setting independence is built into the structure; the quantum side is one operator norm and one state, not a supremum over quantum strategies, so no Tsirelson bound is proved here."
+  },
+  {
+   "path": "PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean",
+   "sha256": "093708f4bd90ce8d82e68b2e6b5a030b665ee11b617c29b6f733b00cd1503a38",
+   "lines": 464,
+   "required_concepts": [
+    "quantum-error-correcting-code",
+    "cptp-map",
+    "orthogonal-projection",
+    "pauli-matrices",
+    "qubit",
+    "mutation-testing"
+   ],
+   "coverage_rationale": "For the fixed two-dimensional code spanned by the coherent plus and minus vectors on the 3x3 qubit grid, every complex Kraus family supported on a region A satisfies the Knill-Laflamme condition <code_a, K_i^dagger K_j code_b> = c_ij delta_ab whenever A is not Z-eligible (contains neither F = (1,2), nor G = (1,1), nor both H = (0,1) and K = (0,0)), because each K_i^dagger K_j is again supported on A and the proved compression constraints apply; the orthonormal-basis form is shown equivalent to the weak projected form P T P = c P. On every Z-eligible region the local logical Z gate gives the trace-preserving dephasing pair {1/sqrt 2, Z_L/sqrt 2} whose cross term compresses to diag(1/2, -1/2), so threeBoxCluster_region_kl_iff characterizes, over finite trace-preserving Kraus families, exactly the regions where the condition holds. Mutants: a single unitary never violates it, X-eligibility in place of Z-eligibility is false, the identity gate's pair passes, and a scalar cross term alone does not suffice. Scope: only the condition is proved; the Knill-Laflamme theorem linking it to exact correctability is cited, no recovery channel is built, and nothing about code distance, approximate correction or circuit depth is claimed; largely a reformulation of the single-operator classification for one nine-qubit code."
+  },
+  {
+   "path": "PhysProof/Validation/CosmologyGravity/HulseTaylorPetersMathews.lean",
+   "sha256": "68baa4c3e9013531f14375817c06af4e67b75f501dbbfda578ee89091fa28fdf",
+   "lines": 1119,
+   "required_concepts": [
+    "general-relativity",
+    "validation-as-proof",
+    "measurement-struct",
+    "sigma-significance",
+    "fundamental-constants"
+   ],
+   "coverage_rationale": "Computes the general-relativistic orbital-decay rate of the binary pulsar PSR B1913+16 from the Weisberg-Huang (2016) timing elements instead of quoting it. The cited periastron-advance and Einstein-delay formulas (WH2016 Eqs. 16-17) are solved in closed form for the masses (unique with positive companion mass; a mirror solution with m2 < 0 exists), the Peters-Mathews quadrupole rate (Eq. 22) is reduced to timing observables, and the rate is independent of T_sun = G M_sun / c^3. Kernel interval arithmetic puts Pbdot_GR in (-2.4026303, -2.4026301) x 10^-12, inside the printed -2.40263 +- 0.00005, the masses at 1.43786... and 1.39049... M_sun, and the intrinsic-to-derived ratio in (0.99807, 0.99808), inside the stored Measurement 0.9983 +- 0.0016; GR's ratio 1 sits between 1.2 and 1.21 stored uncertainties above the derived ratio. Negative control: the printed rounded masses miss the printed rate; WH2016's T_sun agrees with the in-house solar gravitational parameter over c^3. Scope: the formulas and every input (including the Galactic correction) are cited, not derived from the field equations; central values only, no uncertainty propagation; two unit conventions (Julian-year omega-dot, gamma in seconds) are assumptions chosen to reproduce the printed values; leading-order quadrupole radiation only; M > 0 remains an assumption; the stored ratio is not edited."
+  },
+  {
+   "path": "PhysProof/Validation/ParticlePhysics/QEDTwoLoopClosedForm.lean",
+   "sha256": "7ebe20b410d849942aea08ba17662a5507ce0b2a9af7a14d949c8058c2ba2c9a",
+   "lines": 541,
+   "required_concepts": [
+    "riemann-zeta",
+    "tsum-summable",
+    "fine-structure-constant",
+    "codata",
+    "measurement-struct",
+    "validation-as-proof"
+   ],
+   "coverage_rationale": "Evaluates the Petermann-Sommerfield closed form 197/144 + pi^2/12 - (pi^2/2) ln 2 + (3/4) zeta(3) for the two-loop QED coefficient of the electron anomalous magnetic moment inside the kernel, with zeta(3) proved equal to Mathlib's riemannZeta 3 and bracketed by ten explicit terms plus a two-sided telescoping tail (general tsum lemmas for nonnegative series; window about 4.2 x 10^-8). The closed form lies in (-0.32847900, -0.32847895), within 10^-7 of the 12-digit literal in ElectronGMinus2Test, and with the closed form in place of that literal the two-loop residual against the Fan et al. 2023 a_e measurement, using the encoded CODATA-2022 alpha, lies in (1.44, 1.50) x 10^-8. Controls: the formula with the ten-term partial sum alone, or without the zeta(3) term, misses the literal, and the telescoping step is false at n = 9. Scope: that this closed form is the sum of the fourth-order Feynman diagrams is cited (1957), not derived; the match is to 10^-7, not 12 digits; the three-loop term the residual matches is cited, not formalized; ElectronGMinus2Test is unchanged."
+  },
+  {
+   "path": "PhysProof/Validation/ParticlePhysics/ZBosonWidthDerivation.lean",
+   "sha256": "c32a6bacde5e53ddd6f9bfcba65e4d53ce95afb034833e2297ba38705cffd859",
+   "lines": 745,
+   "required_concepts": [
+    "standard-model",
+    "fermion-generation",
+    "weinberg-angle",
+    "coupling-constant",
+    "measurement-struct",
+    "pdg",
+    "validation-as-proof",
+    "empirical-slack",
+    "sigma-significance"
+   ],
+   "coverage_rationale": "Sums the improved-Born partial widths Gamma(Z -> f fbar) = N_c G_F M_Z^3 (g_V^2 + g_A^2) / (6 sqrt 2 pi), g_A = T_3, g_V = T_3 - 2Q sin^2(theta) with the effective leptonic angle 0.23153 recorded as a Measurement, over N_nu neutrinos, e, mu, tau and u, c, d, s, b (the top channel is closed since M_Z < 2 m_t). Exact rational interval arithmetic proves that the [2, 3] GeV band of the existing ParticleZooTest node admits exactly N_nu in {1,...,6} (an iff over all naturals, with and without the first-order QCD factor 1 + alpha_s/pi), while a 0.08 GeV window around the measured 2.4955 GeV admits only N_nu = 3: already at tree level by a 0.006 GeV margin, the QCD factor shrinking the residual from 0.074 to 0.011 GeV, and robustly over +-3 sigma boxes for sin^2(theta), alpha_s and the measured width (G_F and M_Z central). Solving for real N_nu gives 3.44-3.45 (tree) and 3.06-3.07 (corrected); the improved-Born Gamma_nu is 0.0012-0.0013 GeV below NeutrinoTest's value. Scope: the width formula is cited, not derived from a Lagrangian; QED, rho_f, vertex, mass and higher QCD corrections are omitted, leaving a residual about 4.8 times the experimental error, so this is not a precision test; the 0.08 GeV window is a chosen resolution; the ParticleZooTest band is not changed."
+  }
+ ],
+ "source_domains": {},
+ "documents": {},
+ "missing_concepts": [
+  {
+   "proposed_id": "fourier-transform",
+   "title": "Fourier transform and Fourier-Laplace transform of a measure (sign and 2 pi conventions)",
+   "note": "ForwardConeLaplace studies the Fourier-Laplace transform of a finite measure carried by the closed forward cone with an all-plus phase, and relates it to the Lorentz-convention transform by a spatial reflection; the convention is load-bearing. characteristic-function covers only probability measures on inner-product spaces with the Gaussian identity.",
+   "nearest_existing": [
+    "characteristic-function",
+    "forward-tube",
+    "schwartz-space"
+   ],
+   "priority": "high",
+   "also_proposed_by": [
+    "analysis-misc.json",
+    "freefield-a.json",
+    "freefield-b.json",
+    "qft-hk.json",
+    "session-qft.json (glossary-rest sibling)"
+   ],
+   "needed_by": [
+    "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean"
+   ]
+  },
+  {
+   "proposed_id": "spectrum-condition",
+   "title": "Spectrum condition (energy-momentum spectrum in the closed forward cone)",
+   "note": "The closed forward cone of ForwardConeLaplace is, with lorentzInner unfolded, the W3 spectral set of WightmanAxioms; the module states this identification but does not prove it. No entry defines the spectrum condition itself.",
+   "nearest_existing": [
+    "forward-tube",
+    "wightman",
+    "causal-structure"
+   ],
+   "priority": "medium",
+   "also_proposed_by": [
+    "qft-hk.json",
+    "freefield-a.json",
+    "session-qft.json (glossary-rest sibling)"
+   ],
+   "needed_by": [
+    "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean"
+   ]
+  },
+  {
+   "proposed_id": "l2-function-space",
+   "title": "L^2(mu): square-integrable functions modulo a.e. equality",
+   "note": "ContinuousKernelCompact and JentzschSimplicity work on Mathlib's Lp 2 mu of a.e. classes (real scalars in Jentzsch, real or complex in the kernel module); lp-space defines only the sequence space l^2(I, C). The a.e.-class distinction is load-bearing (a.e. positivity of eigenvectors, continuous representatives).",
+   "nearest_existing": [
+    "lp-space",
+    "measure-theory",
+    "hilbert-space"
+   ],
+   "priority": "high",
+   "also_proposed_by": [
+    "analysis-misc.json",
+    "freefield-a.json (as square-integrable-function-space)",
+    "session-qft.json (glossary-rest sibling)"
+   ],
+   "needed_by": [
+    "PhysProof/Analysis/ContinuousKernelCompact.lean",
+    "PhysProof/Analysis/JentzschSimplicity.lean"
+   ]
+  },
+  {
+   "proposed_id": "stone-weierstrass-theorem",
+   "title": "Stone-Weierstrass theorem (density of point-separating star subalgebras of C(X))",
+   "note": "ContinuousKernelCompact proves compactness by showing product kernels span a dense star subalgebra of C(X x X), not through Hilbert-Schmidt theory.",
+   "nearest_existing": [
+    "compact-operator"
+   ],
+   "priority": "medium",
+   "also_proposed_by": [
+    "freefield-b.json"
+   ],
+   "needed_by": [
+    "PhysProof/Analysis/ContinuousKernelCompact.lean"
+   ]
+  },
+  {
+   "proposed_id": "integral-kernel-operator",
+   "title": "Integral operator with a kernel K(x, y)",
+   "note": "The operator f -> integral of K(x, y) f(y) dmu(y) on L^2(mu); its bounds, rank and compactness depend on the kernel's regularity and the measure. transfer-matrix mentions an integral kernel only for the Wilson construction and says boundedness is a separate obligation.",
+   "nearest_existing": [
+    "compact-operator",
+    "transfer-matrix",
+    "bochner-integral"
+   ],
+   "priority": "medium",
+   "also_proposed_by": [
+    "session-qft.json (glossary-rest sibling, same id)"
+   ],
+   "needed_by": [
+    "PhysProof/Analysis/ContinuousKernelCompact.lean"
+   ]
+  },
+  {
+   "proposed_id": "perron-frobenius-jentzsch",
+   "title": "Perron-Frobenius / Jentzsch theorem and positivity-improving operators",
+   "note": "Positivity-preserving and positivity-improving operators on L^2, simplicity of the top eigenvalue with an a.e. positive eigenvector, and the extra hypotheses (compactness, self-adjointness) needed for existence and a uniform gap. Must say that a simple top eigenvalue is not a gap estimate and that positivity improvement does not imply quadratic-form positivity. The tree has PerronFrobenius.lean and JentzschSimplicity.lean but no entry.",
+   "nearest_existing": [
+    "eigenvalue-eigenvector",
+    "spectral-gap",
+    "transfer-matrix",
+    "ground-state-vacuum"
+   ],
+   "priority": "high",
+   "also_proposed_by": [
+    "session-qft.json (glossary-rest sibling, same id)"
+   ],
+   "needed_by": [
+    "PhysProof/Analysis/JentzschSimplicity.lean"
+   ]
+  },
+  {
+   "proposed_id": "trace-class-operator",
+   "title": "Trace-class operator (infinite-dimensional trace)",
+   "note": "EllTwoGaussian states trace class as Summable v with hasSum_trace_diagCovariance because Mathlib has no trace-class ideal; trace records only the finite-matrix trace and gaussian-measure names the condition without defining it.",
+   "nearest_existing": [
+    "trace",
+    "gaussian-measure",
+    "hilbert-schmidt-operator"
+   ],
+   "priority": "medium",
+   "needed_by": [
+    "PhysProof/Analysis/FunctionalIntegral/EllTwoGaussian.lean"
+   ]
+  },
+  {
+   "proposed_id": "cameron-martin-theorem",
+   "title": "Cameron-Martin theorem (shifts of a Gaussian measure along its covariance range)",
+   "note": "EllTwoGaussian instantiates the in-house Cameron-Martin theorem of GaussianMeasure.lean on a non-degenerate infinite-dimensional measure (ell2Gaussian_map_add_covariance and its absolute-continuity form).",
+   "nearest_existing": [
+    "gaussian-measure"
+   ],
+   "priority": "low",
+   "needed_by": [
+    "PhysProof/Analysis/FunctionalIntegral/EllTwoGaussian.lean"
+   ]
+  },
+  {
+   "proposed_id": "independence-product-measure",
+   "title": "Independence and (countable) product measure",
+   "note": "EllTwoGaussian builds its measure as the countable product Measure.infinitePi of N(0, v_n) and computes integrals through it (measurePreserving_eval_infinitePi, integral_restrict_infinitePi). No entry defines independence or product measure. RapidDecreaseWhiteNoise is not listed: its header reads the white-noise measure as independent standard Gaussians, but no independence statement is in Lean there.",
+   "nearest_existing": [
+    "measure-theory",
+    "probability-expectation",
+    "gaussian-measure"
+   ],
+   "priority": "medium",
+   "also_proposed_by": [
+    "qft-hk.json"
+   ],
+   "needed_by": [
+    "PhysProof/Analysis/FunctionalIntegral/EllTwoGaussian.lean"
+   ]
+  },
+  {
+   "proposed_id": "bochner-minlos-theorem",
+   "title": "Cylindrical measures and the Bochner-Minlos theorem",
+   "note": "A cylindrical measure is a consistent family of finite-dimensional marginals; Minlos extends one with a continuous positive-definite characteristic functional on a nuclear space to a probability measure on the weak dual. The in-tree statements use the cylinder sigma-algebra of WeakDual, not a Borel one, and uniqueness is among extensions of the given cylindrical measure.",
+   "nearest_existing": [
+    "characteristic-function",
+    "gaussian-measure",
+    "measure-theory"
+   ],
+   "priority": "high",
+   "needed_by": [
+    "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+    "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+    "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean"
+   ]
+  },
+  {
+   "proposed_id": "nuclear-space",
+   "title": "Countably-Hilbert nuclear space",
+   "note": "A locally convex space topologized by an increasing family of Hilbertian seminorms with Hilbert-Schmidt embeddings (IsHilbertNuclear). In tree: R and the rapidly decreasing sequence space s; Schwartz-space nuclearity and the Hermite isomorphism S(R) = s are not in tree, and the entry must say so.",
+   "nearest_existing": [
+    "hilbert-schmidt-operator",
+    "schwartz-space",
+    "normed-space"
+   ],
+   "priority": "high",
+   "needed_by": [
+    "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+    "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+    "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean"
+   ]
+  },
+  {
+   "proposed_id": "entropy-production",
+   "title": "Entropy production as system-bath correlation plus bath relative entropy",
+   "note": "The Reeb-Wolf identity of LandauerErasure decomposes beta Q minus the system's entropy drop into I(S':B') + D(rho'_B || gamma_beta) (Esposito, Lindenberg and Van den Broeck 2010). kl-divergence and mutual-information define the terms but not the decomposition or its thermodynamic reading.",
+   "nearest_existing": [
+    "landauer",
+    "kl-divergence",
+    "mutual-information",
+    "thermodynamic-entropy"
+   ],
+   "priority": "low",
+   "needed_by": [
+    "PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean"
+   ]
+  },
+  {
+   "proposed_id": "jacobi-liouville-formula",
+   "title": "Jacobi-Liouville formula d/dt det g = tr(A) det g",
+   "note": "Determinant conservation for a traceless linear matrix ODE carries the SU(n) membership of NormedAtlasSpecialUnitary, chart by chart.",
+   "nearest_existing": [
+    "determinant",
+    "trace",
+    "su-n"
+   ],
+   "priority": "low",
+   "needed_by": [
+    "PhysProof/Geometry/FiberBundle/NormedAtlasSpecialUnitary.lean"
+   ]
+  },
+  {
+   "proposed_id": "berry-phase",
+   "title": "Berry connection, Berry phase and the discrete (Wilson-loop) Berry phase",
+   "note": "A = i<u, du> on a band, the geometric phase around a loop, its gauge dependence modulo 2 pi, the gauge-invariant holonomy exp(-i gamma), and the discrete overlap product used in lattice computations. holonomy describes bundle transport generally; no entry defines the Berry phase.",
+   "nearest_existing": [
+    "holonomy",
+    "gauge-connection",
+    "quantum-state"
+   ],
+   "priority": "high",
+   "needed_by": [
+    "PhysProof/Physics/CondensedMatter/DiracBerryPhase.lean"
+   ]
+  },
+  {
+   "proposed_id": "dirac-cone",
+   "title": "Dirac cone (graphene K-valley effective Hamiltonian)",
+   "note": "The linear crossing v_F sigma.p near the K point of the honeycomb lattice and its massive deformation. The entry must say that DiracBerryPhase posits the effective Hamiltonian and proves only the vanishing of the honeycomb structure factor at K.",
+   "nearest_existing": [
+    "tight-binding",
+    "band-gap",
+    "bloch-theorem",
+    "pauli-matrices"
+   ],
+   "priority": "medium",
+   "needed_by": [
+    "PhysProof/Physics/CondensedMatter/DiracBerryPhase.lean"
+   ]
+  },
+  {
+   "proposed_id": "winding-number",
+   "title": "Winding number of a closed path around a point",
+   "note": "DiracBerryPhase uses the angle-lift definition for sampled polygons with steps below pi; its equivalence with other definitions is not formalized.",
+   "nearest_existing": [
+    "holonomy"
+   ],
+   "priority": "low",
+   "needed_by": [
+    "PhysProof/Physics/CondensedMatter/DiracBerryPhase.lean"
+   ]
+  },
+  {
+   "proposed_id": "schwarzschild-metric",
+   "title": "Schwarzschild metric (lapse f = 1 - 2M/r, geometric units G = c = 1)",
+   "note": "SchwarzschildPPN cites the line element and pulls it back to isotropic coordinates; general-relativity and black-hole-horizon do not define the metric or its coordinate charts.",
+   "nearest_existing": [
+    "general-relativity",
+    "metric-curvature",
+    "black-hole-horizon"
+   ],
+   "priority": "medium",
+   "also_proposed_by": [
+    "quantum-gravity.json"
+   ],
+   "needed_by": [
+    "PhysProof/Physics/Gravity/SchwarzschildPPN.lean"
+   ]
+  },
+  {
+   "proposed_id": "ppn-formalism",
+   "title": "Parametrized post-Newtonian (PPN) parameters gamma and beta",
+   "note": "The weak-field expansion -g_tt = 1 - 2U + 2 beta U^2, g_ij = (1 + 2 gamma U) delta_ij in the standard PPN gauge; GR gives gamma = beta = 1, Brans-Dicke gamma = (1 + omega)/(2 + omega). SchwarzschildPPN derives the values from the cited metric; the gauge identification is cited.",
+   "nearest_existing": [
+    "general-relativity",
+    "metric-curvature"
+   ],
+   "priority": "medium",
+   "needed_by": [
+    "PhysProof/Physics/Gravity/SchwarzschildPPN.lean"
+   ]
+  },
+  {
+   "proposed_id": "surface-gravity",
+   "title": "Surface gravity, Hawking temperature and the laws of black-hole mechanics",
+   "note": "kappa = f'(r_h)/2 for static metrics, T_H = kappa/(2 pi), the first law dM = (kappa / 8 pi) dA and the Smarr relation. bekenstein-hawking-entropy covers only S = A/4; the module cites the kappa and T_H formulas.",
+   "nearest_existing": [
+    "bekenstein-hawking-entropy",
+    "black-hole-horizon",
+    "hawking-area-theorem"
+   ],
+   "priority": "medium",
+   "needed_by": [
+    "PhysProof/Physics/Gravity/SchwarzschildPPN.lean"
+   ]
+  },
+  {
+   "proposed_id": "knill-laflamme-condition",
+   "title": "Knill-Laflamme condition (Kraus operators and the algebraic correctability criterion)",
+   "note": "P K_i^dagger K_j P = c_ij P for a Kraus family {K_i} and code projector P. quantum-error-correcting-code says no general Knill-Laflamme-type criterion is proved; GridThreeBoxClusterRegionKnillLaflamme proves the condition region by region for one code, and its equivalence with exact correctability remains cited.",
+   "nearest_existing": [
+    "quantum-error-correcting-code",
+    "cptp-map",
+    "orthogonal-projection"
+   ],
+   "priority": "medium",
+   "needed_by": [
+    "PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean"
+   ]
+  },
+  {
+   "proposed_id": "cluster-state",
+   "title": "Cluster (graph) state",
+   "note": "The code of GridThreeBoxClusterRegionKnillLaflamme is spanned by the coherent plus and minus vectors of the 3x3-grid cluster construction. Must stay distinct from clustering-of-correlations, which already warns against this confusion.",
+   "nearest_existing": [
+    "entanglement",
+    "quantum-error-correcting-code"
+   ],
+   "priority": "medium",
+   "also_proposed_by": [
+    "grid-targets.json"
+   ],
+   "needed_by": [
+    "PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean"
+   ]
+  },
+  {
+   "proposed_id": "binary-pulsar-timing",
+   "title": "Binary pulsar timing and post-Keplerian parameters",
+   "note": "Periastron advance and Einstein delay as functions of the two masses, used to determine the masses of PSR B1913+16; the formulas are cited in HulseTaylorPetersMathews.",
+   "nearest_existing": [
+    "general-relativity",
+    "measurement-struct"
+   ],
+   "priority": "medium",
+   "needed_by": [
+    "PhysProof/Validation/CosmologyGravity/HulseTaylorPetersMathews.lean"
+   ]
+  },
+  {
+   "proposed_id": "gravitational-radiation",
+   "title": "Gravitational waves and quadrupole radiation reaction (Peters-Mathews orbital decay)",
+   "note": "Orbital period decay of a binary from quadrupole gravitational radiation, with the eccentricity enhancement factor. gw150914 covers one detected event only; no entry defines gravitational radiation.",
+   "nearest_existing": [
+    "general-relativity",
+    "gw150914"
+   ],
+   "priority": "medium",
+   "needed_by": [
+    "PhysProof/Validation/CosmologyGravity/HulseTaylorPetersMathews.lean"
+   ]
+  },
+  {
+   "proposed_id": "anomalous-magnetic-moment",
+   "title": "Electron anomalous magnetic moment (g - 2) and its QED series in alpha/pi",
+   "note": "a_e = alpha/(2 pi) + A_2 (alpha/pi)^2 + ...; the Petermann-Sommerfield two-loop coefficient and its closed form. No entry covers g - 2 or the perturbative loop expansion; that the closed form equals the diagram sum stays cited.",
+   "nearest_existing": [
+    "fine-structure-constant",
+    "codata",
+    "riemann-zeta"
+   ],
+   "priority": "medium",
+   "needed_by": [
+    "PhysProof/Validation/ParticlePhysics/QEDTwoLoopClosedForm.lean"
+   ]
+  },
+  {
+   "proposed_id": "decay-width",
+   "title": "Decay width and partial widths (Z line shape, light-neutrino counting)",
+   "note": "Total width as the sum of partial widths over open channels; the improved Born approximation and radiator corrections; counting light neutrino species from the invisible width. ZBosonWidthDerivation cites the formula.",
+   "nearest_existing": [
+    "standard-model",
+    "weinberg-angle",
+    "fermion-generation"
+   ],
+   "priority": "medium",
+   "needed_by": [
+    "PhysProof/Validation/ParticlePhysics/ZBosonWidthDerivation.lean"
+   ]
+  }
+ ],
+ "entry_review_notes": [
+  {
+   "entry": "quantum-error-correcting-code",
+   "entry_says": "These are fixed finite codes: no general Knill–Laflamme-type correctability criterion, threshold or fault tolerance is proved",
+   "now_in_tree": "GridThreeBoxClusterRegionKnillLaflamme proves the Knill-Laflamme condition for every Kraus family on non-Z-eligible regions of the fixed cluster code, and an iff over finite trace-preserving Kraus families; the theorem linking the condition to correctability is still cited.",
+   "suggested_action": "Keep the no-general-criterion sentence and add one sentence naming the regional condition for this one code, saying the condition-to-recovery step is cited."
+  },
+  {
+   "entry": "characteristic-function",
+   "entry_says": "Its inspected unconditional existence theorem is finite-dimensional and assumes a symmetric positive-semidefinite covariance.",
+   "now_in_tree": "EllTwoGaussian proves gaussianCharFunctionHolds_ell2 on l^2 for diagonal trace-class covariances, with uniqueness and not_gaussianCharFunctionHolds_id; GaussianCylindrical and RapidDecreaseWhiteNoise give Minlos extensions on weak duals of nuclear spaces (R and s).",
+   "suggested_action": "Name the infinite-dimensional witnesses and keep the sentence that none of them is a free-field or interacting path-integral measure."
+  },
+  {
+   "entry": "gaussian-measure",
+   "entry_says": "For a Gaussian probability measure on an infinite-dimensional separable Hilbert space, covariance must satisfy appropriate trace-class conditions.",
+   "now_in_tree": "EllTwoGaussian proves only the weak necessity <e_n, C e_n> -> 0 on l^2 (no identity covariance), not full Sazonov necessity, and builds the diagonal trace-class case.",
+   "suggested_action": "Cite EllTwoGaussian for the diagonal construction and state that full trace-class necessity is not proved in tree."
+  },
+  {
+   "entry": "landauer",
+   "entry_says": "Resetting an initially unbiased classical bit to a fixed value while coupled to an initially thermal, uncorrelated reservoir ... has an average heat cost of at least kBT ln 2 under the standard erasure assumptions. ... Source: PhysProof/Validation/LandauerTest.lean",
+   "now_in_tree": "LandauerErasure derives the classical finite form beta Q >= log 2 - h(e) for error e; with a finite Gibbs bath exact reset is impossible, and an imperfect reset can cost less than kT ln 2 (swap at error 1/4).",
+   "suggested_action": "Add LandauerErasure as a source and the residual-error correction, keeping that the finite classical model says nothing about quantum baths or external work."
+  },
+  {
+   "entry": "forward-tube",
+   "entry_says": "This covers one variable in one model; no general n-point analyticity is proved.",
+   "now_in_tree": "ForwardConeLaplace proves holomorphy, closed-tube continuity and L^1-smeared boundary values for the Fourier-Laplace transform of any finite positive measure carried by the closed forward cone (one variable), with no identification with any theory's Wightman function.",
+   "suggested_action": "Add one sentence for the measure-level result, keeping the one-variable limit and that wightman_forward_tube_analyticity_axiom is not retired."
+  }
+ ],
+ "limits": "Concept fit is an editorial judgement from module headers and main statements at the base revision; proofs were not replayed and kernel status was not re-measured. mutation-testing is mapped only where the module itself names mutants (JentzschSimplicity, NormedAtlasSpecialUnitary, SchwarzschildPPN, GridThreeBoxClusterRegionKnillLaflamme); other modules' negative controls are described in the rationale instead. Concepts a module mentions only as context or as an explicit non-claim (Schwartz space and the free field in the Gaussian and nuclear-space modules, transfer matrices in JentzschSimplicity, the honeycomb tight-binding model and the quantum Hall effect in DiracBerryPhase, Wightman functions in ForwardConeLaplace) are not mapped, and a coordinate sign convention alone does not map minkowski-euclidean-signature (ForwardConeLaplace has no Euclidean or Wick-rotation content; causal-structure carries its (-,+,+,+) cone). lp-space is mapped only for l^2 sequence spaces; L^2(mu) modules carry the missing l2-function-space instead. Lines count newline characters in the HEAD blob. Missing concepts are proposals, not entries; ids reused from other session-1061 shards keep their spelling so the integrator can merge them. Entry review notes are advisory. No glossary entry, coverage map or dashboard file is changed here.",
+ "revisions": [
+  {
+   "round": 2,
+   "date": "2026-11-15",
+   "trigger": "independent data audit",
+   "changes": [
+    "DiracBerryPhase rationale (required fix): the any-gauge, any-radii result (upperBand_wilsonLoop_arg) covers odd winding only; even winding giving argument 0 is proved for the canonical spinor at the sample angles (dirac_wilsonLoop_angles_arg_even). The rationale now says so and names the three theorems.",
+    "DiracBerryPhase: tight-binding dropped from required_concepts. The module posits the Dirac Hamiltonian and proves only 1 + omega + omega^2 = 0 in phase coordinates, while the entry describes the SSH chain; the honeycomb model is now listed in limits as context only.",
+    "CHSHLocalSharpness: tsirelson-bound kept, because the proofs use PauliCHSH.chsh_pauli_norm, the entry's source. The rationale now says the mapping is for that one operator-norm value and that BellTheorem's tsirelson_bound is only the arithmetic 2 < 2 sqrt 2 = sqrt 8.",
+    "ContinuousKernelCompact: 'no eigenvalue, simplicity or gap statement' replaced by 'no eigenvalue theorem of its own (interface examples only)', describing the two closing examples that apply perronFrobenius_simpleLargestEigenvalue (under hne and hpos, and unconditionally for the constant kernel on [0, 1]).",
+    "RapidDecreaseWhiteNoise: the rationale no longer states independence as fact; it attributes the independent-Gaussian reading to the header prose and says no independence statement is in Lean. The module is removed from independence-product-measure's needed_by, whose title and note now rest on EllTwoGaussian's Measure.infinitePi alone.",
+    "ForwardConeLaplace: minkowski-euclidean-signature dropped (sign convention only; no Euclidean or Wick-rotation content, and causal-structure carries the (-,+,+,+) cone).",
+    "most_used_concepts recomputed and extended through the tie at the cutoff (every concept used at least as often as the eighth); distinct_concepts_used and concept_mappings recounted after the two drops.",
+    "entry_review_notes quotes corrected to the entry text exactly: quantum-error-correcting-code now has the entry's en dash in 'Knill–Laflamme-type' and ends at 'is proved' (the entry continues with ', and the HaPPY code record...'); the landauer quote now has an ellipsis before 'Source: PhysProof/Validation/LandauerTest.lean', because the scope paragraph sits between the two, and drops a trailing period the entry does not have.",
+    "Cross-shard ids: integral-operator and perron-frobenius-theorem renamed to integral-kernel-operator and perron-frobenius-jentzsch, the ids the sibling glossary-rest/session-qft.json proposes for the same concepts in this round, so one entry can serve both; session-qft.json added to also_proposed_by there and for fourier-transform, spectrum-condition and l2-function-space, which it proposes under the same ids. The summary's reused/new lists are recounted.",
+    "Covering-map and tier alignment: this shard proposes none of covering-map, covering-space-lifting, special-orthogonal-group or no-small-subgroups, so the round-2 alignment to lie-spin-a.json's covering-map id and to lie-e8-octonion.json's tiers (special-orthogonal-group core, no-small-subgroups core) needs no change here. The priorities of this shard's shared ids match every other shard that sets one (fourier-transform high, spectrum-condition medium, l2-function-space high, cluster-state medium).",
+    "Unchanged: base_revision dbebede4d, every sha256 and line count (all 16 re-checked against git show dbebede4d:<path>), and all other rationales and mappings. The integration worktree has since moved to 6e5a6e642, which edits only the RapidDecreaseNuclear header (it now points to RapidDecreaseWhiteNoise.whiteNoise_exists and drops the garbled 'cannot the one-line term' sentence the audit observed): at that commit the blob is a6aa597f549904ae72a83554b58562314c472f42486e58423a5f765e830a82e2, still 792 lines, and the rationale is unaffected. The recorded sha256 stays the base-revision value; an integrator applying new_modules at 6e5a6e642 or later should take the hash from its own checkout. GaussianCylindrical's stale 'only in-tree IsHilbertNuclear instance is R' header is unchanged at 6e5a6e642; the shard's rationale already words around it."
+   ]
+  }
+ ]
+}

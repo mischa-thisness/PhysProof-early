@@ -1,0 +1,640 @@
+{
+ "schema_version": 1,
+ "recorded_at": "2026-11-15",
+ "session_id": "1061",
+ "author": "Claude Code worker (Opus 5.5)",
+ "base_revision": "dbebede4d917ac82ae27d81644b6268642ec7138",
+ "shard": "session-qft",
+ "scope": "Glossary coverage review of the twelve PhysProof/Physics/QFT/ modules that scripts/check-glossary-coverage.py still reports as hard new-module-review findings after session 1061's glossary round (2 Axioms, 6 Constructive, 3 FreeField, 1 at the QFT root). Each record names existing entry ids from dashboard/src/data/glossary-entries.json (637 entries at the base revision, including the six added in session 1061) whose concepts the module genuinely uses, with a rationale written from the module header and its main statements that names hypotheses, finite or toy models and what is explicitly not claimed. Concepts with no entry are listed as proposals instead of being stretched onto a nearby entry. Read-only on the integration worktree; this is not a kernel replay, axiom census, build or source review of any entry, and it edits no dashboard JSON. The integrator appends new_modules[].path to module_inventory; all four directories already have source_domains records, so source_domains and documents are empty.",
+ "summary": {
+  "modules_reviewed": 12,
+  "modules_by_directory": {
+   "(QFT root)": 1,
+   "Axioms": 2,
+   "Constructive": 6,
+   "FreeField": 3
+  },
+  "hard_findings_answered": 12,
+  "source_domains_added": 0,
+  "documents_added": 0,
+  "distinct_concepts_used": 47,
+  "concept_mappings": 98,
+  "concept_frequency": {
+   "su-n": 7,
+   "lattice-gauge": 6,
+   "wilson-plaquette": 6,
+   "self-adjoint-operator": 5,
+   "positive-semidefinite": 4,
+   "reflection-positivity": 4,
+   "wightman": 4,
+   "bounded-unbounded-operator": 3,
+   "fock-space": 3,
+   "free-field": 3,
+   "measure-theory": 3,
+   "schwartz-space": 3,
+   "causal-structure": 2,
+   "cfc": 2,
+   "compact-operator": 2,
+   "eigenvalue-eigenvector": 2,
+   "mass-gap": 2,
+   "orthogonal-projection": 2,
+   "os-reconstruction": 2,
+   "pvm": 2,
+   "quantum-field": 2,
+   "special-relativity": 2,
+   "transfer-matrix": 2,
+   "vacuum-state": 2,
+   "analytic-continuation": 1,
+   "ccr-car": 1,
+   "characteristic-function": 1,
+   "conditional-form": 1,
+   "distribution": 1,
+   "euclidean-space": 1,
+   "forward-tube": 1,
+   "fundamental-adjoint-rep": 1,
+   "interval-topology": 1,
+   "killing-form": 1,
+   "lie-group-algebra": 1,
+   "matrix": 1,
+   "mutation-testing": 1,
+   "one-parameter-unitary-group": 1,
+   "operator-domain": 1,
+   "pauli-matrices": 1,
+   "polarization-identity": 1,
+   "projection-valued-measure-form": 1,
+   "rfl-defeq": 1,
+   "schwinger-functions": 1,
+   "su2-irrep": 1,
+   "trace": 1,
+   "unitary-operator": 1
+  },
+  "session_1061_entries_used": [
+   "forward-tube",
+   "schwartz-space"
+  ],
+  "session_1061_entries_not_used": {
+   "c-star-algebra": "no module in this shard works with C*-algebras or nets",
+   "clustering-of-correlations": "no module in this shard states a clustering or decay-of-correlation bound",
+   "e8-root-system": "in SU3ColorFactors (killingForm_e8_matrix) e8 is the standard basis e8 i = Pi.single i 1 of the eight structure-constant coordinates of su(3), not the E8 root system",
+   "quantum-error-correcting-code": "not used in QFT"
+  },
+  "missing_concepts": 18,
+  "modules_mapping_cluster_expansion": 0,
+  "notes": [
+   {
+    "kind": "entry_review",
+    "entry": "transfer-matrix",
+    "note": "The entry says SpatialLatticeHilbert is an unrestricted function type without the L^2 quotient and completion. That stays true of TransferMatrix.lean, but TransferMatrixL2 now supplies a bounded L^2 operator tied almost everywhere to transferMatrix (without retiring the degenerate square-root axiom), and WilsonTemporalTransfer supplies a concrete SU(N) temporal-gauge slice operator with proved positivity and a CFC square root. A source-review renewal could cite both. Advisory; no entry edited."
+   },
+   {
+    "kind": "entry_review",
+    "entry": "killing-form",
+    "note": "The entry says the inspected Gell-Mann basis gives different diagonal values for its two displayed Cartan directions. SU3ColorFactors.killingForm_e8_matrix now gives the full 8 x 8 matrix (-3 on e0 to e6, -9 on the sqrt3-rescaled e7) and explains the -9 as the rescaling. Advisory."
+   },
+   {
+    "kind": "entry_review",
+    "entry": "spectral-gap",
+    "note": "Not mapped to WilsonGramPerronFrobenius, whose 'strict gap' is a per-eigenvalue inequality for a Gram operator with no size bound; the proposed perron-frobenius-jentzsch entry should carry that distinction. Advisory."
+   },
+   {
+    "kind": "source",
+    "path": "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean",
+    "note": "Header says 'Status: proposal, not in the build' and that the file lives in a task's META directory; at the base revision it is at PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean and imported by PhysProof.lean. The layer-1 module PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean (not in this shard) carries the same lag ('proposed in the task's META directory; it is not part of the build'). Header lags placement."
+   },
+   {
+    "kind": "source",
+    "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Compact.lean",
+    "note": "Header says 'STAGED FILE. Intended path: ...'; at the base revision the file is at that path and imported by PhysProof.lean. Its 'Not proved here: positivity ... and T != 0' remains true of the module; WilsonTransferL2Real and WilsonGramPerronFrobenius now prove them for the real operator. Header lags placement."
+   }
+  ]
+ },
+ "new_modules": [
+  {
+   "path": "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean",
+   "sha256": "9dbc580ff938f4d264f4a8dba5b7eec6701bcd1075ac7b9f21d0637534e70ae7",
+   "lines": 152,
+   "required_concepts": [
+    "forward-tube",
+    "analytic-continuation",
+    "wightman",
+    "causal-structure",
+    "special-relativity",
+    "measure-theory"
+   ],
+   "coverage_rationale": "Physics-side bridge for the layer-1 module Analysis/ComplexAnalysis/ForwardConeLaplace. It proves that the W3 spectral set forwardLightCone of WightmanAxioms is the coordinate closed forward cone (forwardLightCone_eq_closedForwardCone), that the coordinate open tube is literally the tube written in CPTTheorem.WightmanForwardTubeProperty (forwardTube_eq_lorentz), the closed-tube analogue, and the Lorentz form exp(-i lorentzInner q x) of the spatially reflected phase at real points. It then restates the Analysis results under the W3 hypothesis that a finite positive measure on R^4 is carried by forwardLightCone: the Fourier-Laplace transform coneLaplace is complex differentiable and analytic in all four variables on the open tube, continuous and bounded by the total mass on the closed tube, and has L1-smeared boundary values as epsilon -> 0+ along any cone direction. All twelve named results are pinned by assert_pure_kernel. Scope: finite measures only (a Kallen-Lehmann measure of a Wightman two-point function is in general only tempered), one complex 4-vector variable, boundary values against L1 test functions rather than tempered distributions. No WightmanTheory's two-point function is identified with such a transform, so wightman_forward_tube_analyticity_axiom is not retired; the in-file example is an analytic function on the tube for a unit null mass, not any theory's Wightman function. The module header still describes the file as a proposal kept in a task's META directory and not in the build; at the base revision it sits at its suggested path and PhysProof.lean imports it."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Axioms/OSHalfSpaceBridge.lean",
+   "sha256": "a381236641c5ffca0585b7d0c886923c4cb5325c089b62ee26423e5da3dad10a",
+   "lines": 370,
+   "required_concepts": [
+    "os-reconstruction",
+    "reflection-positivity",
+    "euclidean-space",
+    "rfl-defeq",
+    "interval-topology",
+    "mutation-testing"
+   ],
+   "coverage_rationale": "Names the identification ReflPos.positiveTimeHalfSpace = positiveHalfSpace: the positive-Euclidean-time half-space {x in R^4 | 0 < x0}, on which OS reflection positivity is posed, is defined once in the functional-integral layer (through EuclideanSpace.equiv) and once in the OS-axioms layer (by coordinate application); both reduce to 0 < WithLp.ofLp x 0, so the membership iff is Iff.rfl and the set equality is Set.ext of it. It adds the support form (ReflPos.supportedInPositiveTime f is exactly the support hypothesis that OSTheory.temperedness and OSReconstructionTwoPointTie take; os-reconstruction is mapped for this tie to the OS-axioms layer, OsterwalderSchrader.lean's positiveHalfSpace and the OSTheory support hypothesis, which that entry covers under its 'Osterwalder-Schrader axioms' match term, not for any reconstruction result) and the pointwise statement that the reflection theta of ReflectionPositivity.lean sends x into positiveHalfSpace iff x0 < 0. Controls: the set is nonempty and not all of R^4 (the unit time point is in, the origin is out), and it differs from the closed half-space, the negative-time half-space and the spatial half-space {0 < x1}, so a mutated definition would fail to compile here; the indicator of the origin is supported in the closed half-space but not in positive time. All sixteen declarations are pure kernel. Scope, as the header states: a definitional guard, not a result about quantum fields. It proves nothing about reflection positivity, OS reconstruction or any Schwinger function, does not merge or re-home the two definitions, does not bridge the two time reflections (timeReflection versus ReflPos.euclideanTimeReflection, whose identification stays private to Reconstruction.lean) and makes no image-equality statement."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/TransferMatrixL2.lean",
+   "sha256": "e52e057f88a0a29063bdca722684c633241ed1b3f53d47ae4ea07da9353ea2a4",
+   "lines": 1401,
+   "required_concepts": [
+    "transfer-matrix",
+    "lattice-gauge",
+    "wilson-plaquette",
+    "su-n",
+    "bounded-unbounded-operator",
+    "self-adjoint-operator",
+    "positive-semidefinite",
+    "cfc",
+    "reflection-positivity",
+    "measure-theory"
+   ],
+   "coverage_rationale": "Groundwork for the s919 repair RQ-4. For a probability measure on a compact second-countable Borel space it builds the integral operator of a continuous real kernel as a bounded complex-linear operator on complex L2 (kernelOp, with norm at most the sup norm of the kernel, self-adjoint for a symmetric kernel, and positivity equivalent to a simple-function or ScalarPositive quadratic-form criterion) and the multiplication operator by a continuous real symbol (mulOp, proved equal to the in-tree mulL2). The transfer operator transferL2 mu beta S is kernelOp of exp(-beta S) on slice states, complex L2 of the product measure Measure.pi (fun _ => mu) of an arbitrary probability measure mu on a compact second-countable Borel space G (normalized Haar enters only at the SU(N) instance suHaar N and in the glued Wilson precedent halfMeasure). For a topological group G and n = (d - 1) L^(d - 1) links it is tied almost everywhere to the legacy Constructive.transferMatrix (transferL2_coeFn_ae_eq_transferMatrix), and it is shown never to be the zero operator. sqrtTransferL2 is CFC.sqrt: when the operator is positive it is the unique positive square root and T = A-dagger A; otherwise it is Mathlib's junk value 0. An Osterwalder-Seiler half-sandwich gives positivity for the action s/2 + K + s/2 from positivity of the kinetic kernel (transferL2_isPositive_of_osKernelDecomposition); the temporal-gauge SU(N) kinetic term sum(1 - normalizedTrace(U V^-1)) under normalized Haar is positive at every beta >= 0, giving a unique positive square root for every continuous potential (wilsonTemporalGauge_existsUnique_sqrt); and the existing glued Wilson operator is an instance of kernelOp. Controls: on Bool with the uniform measure the kernel exp(-sigma(x)sigma(y)) is symmetric but not positive and has no positive square root, and at N = 2 with one link the coupled kinetic action is not of separated form. All named declarations are pure kernel. Scope: the degenerate axiom transferMatrix_spectral_square_root_exists and its consumer are not retired, restated or used, so this is groundwork for RQ-4, not its delivery; positivity is unconditional only for the temporal-gauge kinetic term; no compactness, eigenvalue, spectral-gap, continuum or infinite-volume statement, everything at finite n; no Gauss-law projection; the potential s is an arbitrary continuous function, not a spatial plaquette sum; the kernel is unnormalized, so no physical time evolution is identified."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonGramPerronFrobenius.lean",
+   "sha256": "e1db054d819b3fd102e169877c192492544c992f2f944824ad7bae0290b8f476",
+   "lines": 112,
+   "required_concepts": [
+    "compact-operator",
+    "self-adjoint-operator",
+    "positive-semidefinite",
+    "eigenvalue-eigenvector",
+    "reflection-positivity",
+    "lattice-gauge",
+    "wilson-plaquette",
+    "su-n"
+   ],
+   "coverage_rationale": "Integrator composition of three session-1061 modules. realTransfer_eq_realKernelOperator proves that the real Wilson link-reflection Gram operator of WilsonTransferL2Real equals the continuous-kernel operator built in WilsonTransferL2Compact (both act by f -> integral of kernel(X, Y) f(Y)), so it is compact; wilsonGram_groundState then applies Jentzsch's theorem (perronFrobenius_gap_of_positivityImproving) to the proved compactness, symmetry, positivity, non-vanishing and positivity improvement. Result, for every N, reflection direction nu and beta >= 0: a unit eigenvector v0 for the eigenvalue equal to the operator norm, strictly positive almost everywhere; the eigenspace of that eigenvalue is the line through v0; every eigenvalue of a unit eigenvector orthogonal to v0 is strictly below the norm. Pure kernel. Scope: the Gram operator of the raw, unnormalized Wilson weight on one finite volume (the side-four four-dimensional torus). It is not Constructive.transferMatrix, not a slice-to-slice transfer operator and not exp(-H), so the 'ground state' of the title is a Perron eigenvector of a Gram operator, not a Hamiltonian vacuum, and no Yang-Mills spectral or mass gap follows. 'Strict gap' is per eigenvalue with no bound on its size and nothing uniform in volume, coupling or N. For N <= 1 the gauge group is a point, real L2 is one-dimensional and the statement is about a positive scalar; the example instantiates N = 2."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalTransfer.lean",
+   "sha256": "451e6d76dafc1e5c80715f4b8c035918359053cc71eaa7bd7cfd0d6141d70003",
+   "lines": 1181,
+   "required_concepts": [
+    "transfer-matrix",
+    "lattice-gauge",
+    "wilson-plaquette",
+    "su-n",
+    "bounded-unbounded-operator",
+    "self-adjoint-operator",
+    "positive-semidefinite",
+    "cfc",
+    "orthogonal-projection"
+   ],
+   "coverage_rationale": "Constructs the temporal-gauge one-step slice-to-slice operator of SU(N) Wilson theory. A slice is an SU(N) configuration on the spatial links of the periodic torus (ZMod L)^ds under normalized product Haar; the kernel is exp(-beta(S_sp(U)/2 + kineticAction(U, V) + S_sp(V)/2)) with S_sp the full spatial Wilson action and kineticAction = sum over edges of (1 - normalizedTrace(U_e V_e^-1)). That this is the temporal-plaquette action when every temporal link is 1 is stated as motivation only; no (ds+1)-dimensional lattice appears in any statement. Proved: continuity, strict positivity and symmetry of the kernel at every real beta, and K <= 1 for beta >= 0; a bounded self-adjoint operator of norm at most 1 on complex L2 with a continuous integral representative; positivity via a Gram expansion of the trace pairing (temporalTransfer_isPositive), extended to all states by simple-function density; the unique positive square root through CFC.sqrt (existsUnique_sqrt_temporalTransfer); and an OSKernelDecomposition producer that discharges the kinetic positive-semidefiniteness hypothesis of transferMatrix_kernel_quadratic_nonneg and is not the trivial decomposition for N = 2 and ds != 0. Controls: at beta = 0 the operator is the rank-one projection onto the constant state, and its negative is a second, non-positive square root; for N = 2, ds != 0 and beta > 0 the operator differs from its beta = 0 value and does not fix the constant state; for N = 2, ds != 0 and beta < 0 the kernel at the identity slice against the center slice exceeds 1 (one_lt_temporalKernel_one_centerSlice, not_forall_temporalKernel_le_one), so the hypothesis beta >= 0 of the bound K <= 1 cannot be dropped. Main declarations pinned pure kernel. Scope: no Gauss-law projection (temporal links are fixed, not integrated, so the operator acts on all of L2 of the slice, and on a time-periodic lattice temporal gauge cannot remove Polyakov loops); no claim that a power or trace reproduces wilsonGibbs or any partition function (trace class is not proved); unnormalized kernel, isotropic coupling, finite volume; no spectral gap, vacuum, Hamiltonian or continuum statement; non-degeneracy only for N = 2; Constructive.transferMatrix, its square-root axiom and the operator of Targets/MassGapFromLattice are untouched."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Compact.lean",
+   "sha256": "037dfa53edb31503efd7ccb94d2b9658b71537b2b962e8f236c740eaf564c08f",
+   "lines": 164,
+   "required_concepts": [
+    "compact-operator",
+    "lattice-gauge",
+    "wilson-plaquette",
+    "su-n",
+    "self-adjoint-operator",
+    "eigenvalue-eigenvector"
+   ],
+   "coverage_rationale": "Bridge between the Analysis module ContinuousKernelCompact and the Wilson glued-kernel operator of WilsonTransferL2 (kernel exp(-beta S(glue X Y)) on half-link configurations of the side-four four-dimensional torus, normalized product Haar on one half, N colours). It proves the existing complex L2 operator equals the general continuous-kernel integral operator and is therefore compact at every beta >= 0 (transfer_isCompactOperator); builds the real L2 integral operator realKernelOperator of the same kernel, compact at every real beta, symmetric (from kernel_symm and Fubini) and a contraction for beta >= 0; and shows the bound norm(T_K) <= mu(X) sup|K| is attained at beta = 0 (a halved bound is refuted). An interface example obtains a top eigenvector from the in-tree Perron-Frobenius existence theorem with positivity and T != 0 kept as hypotheses. Pure kernel. Scope: positivity, non-vanishing, simplicity of the top eigenvalue and any gap are not proved in this module (WilsonTransferL2Real and WilsonGramPerronFrobenius supply them for the real operator); the kernel is the raw link-reflection Gram kernel on one finite volume, not identified with a physical transfer matrix, and nothing is uniform in volume or coupling. The module header still calls itself a staged file with an intended path; at the base revision it sits at that path and PhysProof.lean imports it."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+   "sha256": "30117743d61b2627898ab972db5b320487fd771394250c7b574f6a9450d36358",
+   "lines": 654,
+   "required_concepts": [
+    "lattice-gauge",
+    "wilson-plaquette",
+    "su-n",
+    "reflection-positivity",
+    "self-adjoint-operator",
+    "positive-semidefinite",
+    "measure-theory"
+   ],
+   "coverage_rationale": "Rebuilds the integral operator of the raw glued Wilson weight exp(-beta wilsonGibbsAction(glue nu X Y)) on real L2 of the normalized product Haar measure on half-link configurations of the side-four four-dimensional torus, and proves at beta >= 0, for every N and reflection direction: a bounded contraction with a continuous integral representative, symmetric, self-adjoint and positive, the quadratic-form positivity being reflection positivity of the Wilson weight imported from wilsonLinkReflectionGram_haar_real_nonneg and extended by simple-function density. The extreme value theorem on the compact configuration space gives a positive lower bound on the kernel (constant not computed), so for f >= 0 a.e. with f != 0 the representative of Tf is strictly positive everywhere: the operator is positivity-improving in the sense of PhysProof.Analysis.IsPositivityImproving, defined in PerronFrobenius.lean (realTransfer_isPositivityImproving), and so is every bounded operator with the same almost-everywhere integral action (eq_realTransfer_of_coeFn, isPositivityImproving_of_coeFn); the operator is nonzero. Controls: the zero operator is not positivity-improving here, and neither hypothesis f != 0 nor 0 <= f can be dropped. Scope: the link-reflection Gram operator of the Wilson weight without partition-function normalization; it is not Constructive.transferMatrix and not exp(-H), so any Perron-Frobenius consequence is a statement about this Gram operator, not a transfer-matrix or mass gap; finite volume at fixed N; compactness, simplicity of the top eigenvalue and a Perron eigenvector are not proved here, nor any relation to the complex operator by complexification; at N <= 1 the configuration space is a single point and the theorem reduces to positivity of a scalar, and the dimension of L2 for N >= 2 is not measured."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Strict.lean",
+   "sha256": "a05253296ac28371098cfcc32d1a0ccaf1dbe437997f1a4c42f6ddc26f9d732a",
+   "lines": 845,
+   "required_concepts": [
+    "lattice-gauge",
+    "wilson-plaquette",
+    "su-n",
+    "orthogonal-projection",
+    "bounded-unbounded-operator"
+   ],
+   "coverage_rationale": "Separates positive coupling from zero coupling for the complex L2 glued Wilson operator T = WilsonTransferL2.transfer, whose beta = 0 value is vacuumProj, the rank-one orthogonal projection onto the constant state (a projection named 'vacuum', not a QFT vacuum). For gauge rank N >= 2 and every beta > 0: placing diag(-1, -1, 1, ..., 1) on a plaquette through the crossing link gives a glued configuration of positive Wilson action, so Re<1, T1> < 1, T != vacuumProj, norm(T) < 1 (a compactness bound on kernel row norms), and the compression QTQ to the mean-zero subspace is nonzero (fluctuationTransfer_ne_zero), hence c T != vacuumProj for every complex c. Controls: at N = 1 the operator equals vacuumProj at every coupling; at N = 0 it is exp(-beta|P|) vacuumProj, which satisfies the first three conclusions while QTQ = 0, so the hypothesis N >= 2 is used. The module states its own boundary: the first three conclusions concern the unnormalized kernel and hold for a constant kernel; dividing by the double Haar mean Z = kernelMean of the kernel (proved positive and equal to Re<1, T1>) gives <1, T'1> = 1 and norm(T') >= 1 at every beta >= 0 and every N, so only QTQ != 0, with its consequence c T != vacuumProj, survives normalization, and it excludes multiples of the beta = 0 projection, not every rank-one operator. The module calls Z the double Haar mean of a kernel it describes as carrying no partition-function normalization and never identifies Z with the Wilson partition function of the torus, so partition-function is not mapped. Not decided: whether T maps the constant state into its own span. No spectral bound on QTQ, no quantitative estimate, finite volume only (side-four four-dimensional torus), and no transfer-matrix, time-evolution, spectral-gap, mass-gap or continuum statement."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/FreeField/FreeScalarCPTWightman.lean",
+   "sha256": "306927436848c3d746a4cb51d56f57379ee6332ae096be2961de0969b7247593",
+   "lines": 422,
+   "required_concepts": [
+    "wightman",
+    "free-field",
+    "fock-space",
+    "quantum-field",
+    "vacuum-state",
+    "mass-gap",
+    "pvm",
+    "special-relativity",
+    "unitary-operator",
+    "schwartz-space",
+    "conditional-form"
+   ],
+   "coverage_rationale": "Discharges the hypotheses of the conditional-form cpt_theorem (which takes a CPTOperator with vacuum invariance, domain preservation and translation intertwining and returns them) on the repo's free massive scalar WightmanTheory freeScalarField m hm, using the constructed mass-shell Fock antiunitary FreeScalarCPT.operator; the bridge is that the theory's poincareRep is the explicit second-quantized family the witness reverses. So cpt_theorem, cpt_implies_equal_masses and cpt_preserves_mass_gap fire on a nontrivial model with closure [propext, Classical.choice, Quot.sound]. It also proves the reversal law Theta U(a, A) = U(-a, A) Theta on all of Fock space for the whole Poincare cover, Theta phi(f) = phi(f composed with negation) Theta for the theory's own fieldMap on real Schwartz test functions, and, for every epsilon > 0, a nonzero window vector of the common domain for cpt_preserves_mass_gap at Delta = 2 pi m, obtained from sharpness of the gap. Normalization: in the repo's Fourier convention the energy spectrum above the vacuum starts at 2 pi m, so hasMassGap Delta holds exactly for 0 < Delta <= 2 pi m and the parameter m is not the gap. Controls: the same operator does not commute with translations (naive_intertwine_false), and at Delta = m with m + epsilon < 2 pi m the window projection is zero. Scope: one model. The antiunitary is mass-shell complex conjugation lifted to Fock space, not produced by Jost's analytic continuation or by reconstruction; cpt_theorem_unconditional, cpt_implies_equal_masses_unconditional and jost_cpt_theorem stay axiom-backed; WightmanReconstructionAntiunitaryProperty is deliberately not targeted because its Jost conjunct goes through the degenerate forward-tube witness; no mass or M^2 equality is stated (only an intertwining), and the window theorem concerns the energy marginal P0, not the mass operator."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
+   "sha256": "fe0d0fe94356c0f66b579f6867180f451e7d2d855bbb7c6f83b4eb62ec079483",
+   "lines": 962,
+   "required_concepts": [
+    "wightman",
+    "free-field",
+    "fock-space",
+    "schwinger-functions",
+    "os-reconstruction",
+    "mass-gap",
+    "vacuum-state",
+    "pvm",
+    "projection-valued-measure-form",
+    "characteristic-function",
+    "polarization-identity",
+    "one-parameter-unitary-group",
+    "schwartz-space"
+   ],
+   "coverage_rationale": "Realizes the repaired OS-to-Wightman specification on one theory: SchwartzTwoPointTie between the Euclidean Yukawa input yukawaSchwartzTwoPoint (momentum multiplier ((2 pi)^2 |xi|^2 + M^2)^-1) at M = 2 pi m and the repo's free scalar theory freeWightman m hm (freeScalar_schwartzTwoPointTie), the existential form with SchwartzOSMassGapHypotheses (freeWightman_euclidean_massGap), and an instance of SchwartzOSReconstructionWithMassGapSpec witnessed by freeWightman itself (freeWightman_reconstruction_instance, using its separate isNontrivial and hasMassGap(2 pi m) conjuncts); pure kernel, no project axiom. Hinges: the scalar spectral measure of the energy PVM at a one-particle vector is |w|^2 dOmega_m pushed forward along p -> 2 pi omega_p, identified by comparing characteristic functions with the second-quantized phase e^{itH}, with polarization for off-diagonal integrals; omega_{2 pi m} = 2 pi omega_m, which is why the matching Yukawa mass is 2 pi m and not m; and the complex Laplace pairing is real for real test functions. Negative control: for 0 < M < 2 pi m no map at all ties the Yukawa input at mass M to freeWightman (a tie vector is orthogonal to the vacuum, so its heat matrix element decays at rate at least 2 pi m), in particular not M = m. Scope, as the header states: SchwartzTwoPointTie constrains only the vacuum, the spectral measure of H and an existentially chosen map, never qft.fieldMap, so this ties the vacuum and Hamiltonian, not the fields; the same tie holds for the all-zero-field theory, which is not nontrivial (zeroFieldTheory_schwartzTwoPointTie). Masses above 2 pi m are neither realized nor refuted; only the two-point sector is tied (no higher Schwinger functions, no Wick or Gaussian structure); square integrability of the Laplace mode is proved only for positive-time test functions (otherwise the definition returns 0 by convention); Wightman_massGap_implies_OS_massGap is untouched and no general Wightman-to-OS theorem is stated."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean",
+   "sha256": "0625831db7516d91df6139f85ababf04e92630db3d217f53cbdd31e4256459d5",
+   "lines": 730,
+   "required_concepts": [
+    "free-field",
+    "quantum-field",
+    "fock-space",
+    "ccr-car",
+    "wightman",
+    "causal-structure",
+    "schwartz-space",
+    "distribution",
+    "operator-domain"
+   ],
+   "coverage_rationale": "For every mass m > 0 constructs two compactly supported real spacetime test functions f and g, products of a time bump and one fixed spatial bump, with disjoint closed supports and g strictly later than f, such that Im<f~, g~> > 0 on the mass shell; by the in-tree criterion segalFieldFn_commute_iff_im_inner_eq_zero the smeared Segal fields phi(f) and phi(g) then fail to commute on the finite-particle domain, their commutator being the nonzero scalar 2i Im<f~, g~> (exists_disjoint_timelike_noncommuting, freeScalar_noncommuting_of_disjoint_timelike). Hence 'smeared fields commute whenever supports are disjoint' is false for the free field (not_forall_disjoint_support_commute), and the spacelike clause of field locality does real work. The mechanism factors the Pauli-Jordan distribution of the product correlation into a time kernel K with K(0) = 0 and K'(0) > 0, positive on an existential window (0, s0). Pure kernel. Scope: existential, one pair; the supports are disjoint and contain one strictly timelike-separated pair of points but are not shown to be entirely timelike separated (s0 is not computed); the premise that the spatial autocorrelation is positive at 0 is load-bearing (the opposite sign and the variant without it are refuted); only the unbounded smeared fields on the finite-particle domain are treated, nothing about Weyl operators or bounded local algebras, HaagKastler.lean and the HK and LCQFT restatements are untouched, and no algebra-level locality statement is refuted, which would also need the converse Weyl relation the tree lacks; swapping the order flips the sign."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/SU3ColorFactors.lean",
+   "sha256": "4e3cff7e6a4964c5ff5d3449286be6c6cc3fda7b5ec81d240dcbbf1c6ba29ad7",
+   "lines": 651,
+   "required_concepts": [
+    "su-n",
+    "lie-group-algebra",
+    "killing-form",
+    "fundamental-adjoint-rep",
+    "pauli-matrices",
+    "su2-irrep",
+    "trace",
+    "matrix"
+   ],
+   "coverage_rationale": "Computes the QCD colour factors from the generator matrices instead of stating them as formulas in N. For any finite family of n x n complex matrices satisfying the Fierz completeness relation with constants c and d it proves sum T_a X T_a = c tr(X) 1 - d X, sum T_a T_a = (cn - d) 1 and sum [T_a, [T_a, X]] = 2cn X - 2c tr(X) 1. For the eight SU(3) generators T_a = lambda_a/2 (with the project's sqrt3-rescaled eighth Gell-Mann matrix explicitly undone) it proves the 81-entry Fierz identity with c = 1/2, d = 1/6, the trace normalization tr(T_a T_b) = delta_ab/2 (T_F = 1/2), C_F = 4/3 and C_A = 3 on traceless matrices (3X - tr(X) 1 in general); for SU(2) generators sigma_a/2 it gets T_F = 1/2, C_F = 3/4 (also via the spin-1/2 Casimir) and C_A = 2; and it gives the full 8 x 8 Killing matrix of the structure-constant su(3) (-3 on e0 to e6, -9 on the rescaled e7) with K = 6 tr(X_a X_b) for the anti-Hermitian realization. Negative controls: forgetting the sqrt3 makes sum T_a T_a non-scalar; the Fierz relation needs its singlet term; the adjoint Casimir needs tracelessness. Pure kernel. Scope: N = 3 and N = 2 only (general-N Fierz and the general-N formulas are cited, not proved); Casimirs computed in the defining representation and in the adjoint action on traceless matrices, i.e. on sl(N, C), with irreducibility not proved; the one-loop beta coefficient b0 = 11 C_A/3 - 4 T_F n_f/3 and hence asymptotic freedom are quoted as motivation, not derived, so asymptotic-freedom is not mapped; the -9 is the (sqrt3)^2 of the basis rescaling, and reading the Killing value -3 as -C_A through the adjoint Dynkin index is cited, with no theorem linking it to the Fierz computation."
+  }
+ ],
+ "source_domains": {},
+ "documents": {},
+ "missing_concepts": [
+  {
+   "proposed_id": "l2-function-space",
+   "title": "L^2(mu): square-integrable functions modulo almost-everywhere equality",
+   "note": "Every operator in these Constructive modules acts on Mathlib's Lp of a.e. classes, real or complex: over a normalized Haar product measure for the Wilson operators, and over a product of an arbitrary probability measure for TransferMatrixL2's generic transferL2; continuous representatives, simple-function density and a.e. integral actions (realTransfer_coeFn, transferL2_coeFn_ae_eq_transferMatrix) only make sense with that distinction. The one-particle space of the free field is L^2 of the mass-shell measure. lp-space defines only the sequence space l^2(I).",
+   "nearest_existing": [
+    "lp-space",
+    "measure-theory",
+    "hilbert-space"
+   ],
+   "also_proposed_in": [
+    "analysis-misc.json (same id)",
+    "freefield-a.json (square-integrable-function-space)"
+   ],
+   "needed_by": [
+    "PhysProof/Physics/QFT/Constructive/TransferMatrixL2.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTemporalTransfer.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Compact.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Strict.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonGramPerronFrobenius.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean"
+   ]
+  },
+  {
+   "proposed_id": "haar-measure",
+   "title": "Haar measure",
+   "note": "Normalized Haar probability on SU(N) and its finite products (suHaar, configMeasure, halfMeasure) is the base measure of every Wilson L^2 space here (TransferMatrixL2's generic transferL2 takes any probability measure; Haar enters at its SU(N) instance suHaar N and its glued Wilson precedent); product Haar charging every nonempty open set is a step in WilsonTransferL2Strict. gibbs-measure and heat-bath mention Haar without defining it.",
+   "nearest_existing": [
+    "gibbs-measure",
+    "heat-bath",
+    "measure-theory"
+   ],
+   "also_proposed_in": [
+    "qft-hk.json (same id)"
+   ],
+   "needed_by": [
+    "PhysProof/Physics/QFT/Constructive/TransferMatrixL2.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTemporalTransfer.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Compact.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Strict.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonGramPerronFrobenius.lean"
+   ]
+  },
+  {
+   "proposed_id": "integral-kernel-operator",
+   "title": "Integral operator with a continuous kernel",
+   "note": "f -> (x -> integral of k(x, y) f(y)) on L^2 of a finite measure: bounded by the total mass times the sup norm of the kernel (ContinuousKernelCompact.norm_kernelOperator_le; the sup norm alone for the probability measures of TransferMatrixL2.kernelOp), self-adjoint for a symmetric kernel, compact for a continuous kernel on a compact space, positive exactly when its quadratic form is. TransferMatrixL2.kernelOp and ContinuousKernelCompact.kernelOperator are this construction, and the Wilson operators are proved to be instances of it. transfer-matrix mentions an integral kernel on unrestricted functions; compact-operator and hilbert-schmidt-operator do not cover the construction. The entry should say that a symmetric continuous kernel need not give a positive operator (TransferMatrixL2's Bool control).",
+   "nearest_existing": [
+    "transfer-matrix",
+    "compact-operator",
+    "hilbert-schmidt-operator"
+   ],
+   "also_proposed_in": [],
+   "needed_by": [
+    "PhysProof/Physics/QFT/Constructive/TransferMatrixL2.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTemporalTransfer.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Compact.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Strict.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonGramPerronFrobenius.lean"
+   ]
+  },
+  {
+   "proposed_id": "perron-frobenius-jentzsch",
+   "title": "Positivity-improving operator and the Perron-Frobenius / Jentzsch theorem",
+   "note": "An operator on real L^2 is positivity-improving when it maps every nonzero a.e.-nonnegative function to an a.e.-strictly-positive one; Jentzsch's theorem then gives, for a compact self-adjoint positive such operator, a simple top eigenvalue equal to the norm with an a.e.-positive eigenvector and every other eigenvalue strictly smaller. The entry must say that this is a statement about the operator it is applied to: for the Wilson link-reflection Gram operator it is not a transfer-matrix gap, a Hamiltonian ground state or a mass gap, and gives no size of the gap. PhysProof/Analysis/JentzschSimplicity.lean (another shard) is the theorem itself.",
+   "nearest_existing": [
+    "eigenvalue-eigenvector",
+    "compact-operator",
+    "spectral-gap"
+   ],
+   "also_proposed_in": [],
+   "needed_by": [
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonGramPerronFrobenius.lean",
+    "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Compact.lean"
+   ]
+  },
+  {
+   "proposed_id": "temporal-gauge",
+   "title": "Temporal (axial) gauge and Gauss-law projection",
+   "note": "Setting every temporal link to 1 turns temporal plaquettes into the kinetic term sum(1 - normalizedTrace(U V^-1)) between slices; the physical state space is then the Gauss-law (gauge-invariant) subspace, and on a time-periodic lattice temporal gauge cannot remove Polyakov loops. Both modules use the gauge and state that no Gauss-law projection is made; no entry names either.",
+   "nearest_existing": [
+    "lattice-gauge",
+    "gauge-theory",
+    "wilson-plaquette"
+   ],
+   "also_proposed_in": [],
+   "needed_by": [
+    "PhysProof/Physics/QFT/Constructive/WilsonTemporalTransfer.lean",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrixL2.lean"
+   ]
+  },
+  {
+   "proposed_id": "fourier-transform",
+   "title": "Fourier transform, Fourier-Laplace transform and the 2 pi convention",
+   "note": "The cone transform of ForwardConeLaplace is a Fourier-Laplace transform of a measure; the free-field modules take mass-shell Fourier transforms of test functions; and Mathlib's 2 pi-in-the-exponent convention is why the free scalar's energy gap and its matching Yukawa mass are 2 pi m rather than m. free-field and schwartz-space mention the transform only in passing.",
+   "nearest_existing": [
+    "free-field",
+    "schwartz-space",
+    "characteristic-function"
+   ],
+   "also_proposed_in": [
+    "qft-hk.json (same id)",
+    "analysis-misc.json (same id)",
+    "freefield-a.json (same id)",
+    "freefield-b.json (same id)"
+   ],
+   "needed_by": [
+    "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCPTWightman.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean"
+   ]
+  },
+  {
+   "proposed_id": "spectrum-condition",
+   "title": "Spectrum condition (energy-momentum support in the closed forward cone)",
+   "note": "Wightman's W3: the joint energy-momentum spectral measure is carried by the closed forward cone forwardLightCone. ForwardConeLaplaceW3 restates all its results under exactly this hypothesis on a finite measure; forward-tube and wightman name the condition only in passing.",
+   "nearest_existing": [
+    "forward-tube",
+    "wightman",
+    "causal-structure"
+   ],
+   "also_proposed_in": [
+    "qft-hk.json (same id)",
+    "freefield-a.json (same id)"
+   ],
+   "needed_by": [
+    "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean"
+   ]
+  },
+  {
+   "proposed_id": "mass-shell",
+   "title": "Mass shell and its Lorentz-invariant measure",
+   "note": "The hyperboloid p0 = omega_p = sqrt(m^2 + |p|^2) with the measure dOmega_m on which the one-particle space and the field smearing live: the CPT operator is mass-shell complex conjugation lifted to Fock space, the Yukawa tie pushes |w|^2 dOmega_m forward along p -> 2 pi omega_p, and the noncommutation criterion is Im<f~, g~> on the mass shell. free-field mentions the mass-shell space in one clause.",
+   "nearest_existing": [
+    "free-field",
+    "special-relativity"
+   ],
+   "also_proposed_in": [
+    "freefield-a.json (same id)",
+    "freefield-b.json (same id)"
+   ],
+   "needed_by": [
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCPTWightman.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean"
+   ]
+  },
+  {
+   "proposed_id": "pct-symmetry",
+   "title": "CPT (PCT) theorem and the antiunitary CPT operator",
+   "note": "An antiunitary Theta fixing the vacuum with Theta U(a, A) = U(-a, A) Theta and Theta phi(f) = phi(f(-.)) Theta; the general theorem derives it from Wightman axioms by Jost's analytic continuation. The entry should separate the in-tree conditional-form cpt_theorem, its axiom-backed unconditional versions and the explicit free-field witness. unitary-operator names antiunitary maps only in passing.",
+   "nearest_existing": [
+    "unitary-operator",
+    "wightman",
+    "conditional-form"
+   ],
+   "also_proposed_in": [
+    "freefield-a.json (antiunitary-cpt-operator)",
+    "freefield-b.json (pct-symmetry; antiunitary-operator)"
+   ],
+   "needed_by": [
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCPTWightman.lean"
+   ]
+  },
+  {
+   "proposed_id": "poincare-cover",
+   "title": "Covering group of the Poincare group (R^4 x| SL(2, C))",
+   "note": "The theory's poincareRep is indexed by PoincareCover elements (a, A), and the CPT reversal law is proved for the whole cover; special-relativity names Poincare invariance but not the cover. Distinct from covering-map, proposed in the sibling shard lie-spin-a.json for the general topological notion and Spin n -> SO(n): PoincareCover (PoincareGroup.lean) is the group MinkowskiSpace x SL2C with the semidirect product, sl2c_to_lorentz is a group homomorphism its docstring calls the covering map, PoincareGroup.lean states no IsCoveringMap, and the CPT module uses no covering-map property, so this proposal keeps its own id.",
+   "nearest_existing": [
+    "special-relativity",
+    "spin-spinor"
+   ],
+   "also_proposed_in": [
+    "qft-hk.json (same id)",
+    "freefield-b.json (sl2c-double-cover)"
+   ],
+   "needed_by": [
+    "PhysProof/Physics/QFT/FreeField/FreeScalarCPTWightman.lean"
+   ]
+  },
+  {
+   "proposed_id": "euclidean-propagator",
+   "title": "Euclidean free propagator (Yukawa kernel)",
+   "note": "The massive Euclidean two-point function with momentum multiplier ((2 pi)^2 |xi|^2 + M^2)^-1 and its time-slice form e^{-omega|t|}/(2 omega), here realized at M = 2 pi m against the free scalar theory. In tree the identification is by definition as a Fourier multiplier.",
+   "nearest_existing": [
+    "schwinger-functions",
+    "correlation",
+    "free-field"
+   ],
+   "also_proposed_in": [
+    "qft-hk.json (same id)"
+   ],
+   "needed_by": [
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean"
+   ]
+  },
+  {
+   "proposed_id": "contraction-semigroup",
+   "title": "Euclidean (heat) semigroup e^{-tau H} on nonnegative time",
+   "note": "The heat matrix elements <x, e^{-tau H} y> through which the Schwinger two-point function is tied to the Hamiltonian; heat_re_le bounds their decay by the spectral threshold 2 pi m for vectors orthogonal to the vacuum. one-parameter-unitary-group covers e^{itH} only.",
+   "nearest_existing": [
+    "one-parameter-unitary-group",
+    "transfer-matrix",
+    "reflection-positivity"
+   ],
+   "also_proposed_in": [
+    "analysis-misc.json (same id)",
+    "freefield-a.json (euclidean-time-evolution)"
+   ],
+   "needed_by": [
+    "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean"
+   ]
+  },
+  {
+   "proposed_id": "segal-field-operator",
+   "title": "Segal field operator phi(f) on Fock space",
+   "note": "phi(f) = (a(f) + a*(f))/sqrt 2 on the finite-particle domain, with [phi(f), phi(g)] = 2i Im<f~, g~> there; the module's whole statement is about these unbounded smeared fields. free-field and ccr-car cover the ingredients but not the operator or its commutation criterion.",
+   "nearest_existing": [
+    "free-field",
+    "ccr-car",
+    "creation-annihilation-operators"
+   ],
+   "also_proposed_in": [
+    "freefield-b.json (same id)",
+    "freefield-a.json (weyl-segal-operator)"
+   ],
+   "needed_by": [
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean"
+   ]
+  },
+  {
+   "proposed_id": "pauli-jordan-function",
+   "title": "Pauli-Jordan commutator function",
+   "note": "The distribution Delta_m whose pairing with f and g gives Im<f~, g~>; it vanishes at spacelike separation and not inside the light cone, which is the Streater-Wightman fact the module realizes with a time-kernel window.",
+   "nearest_existing": [
+    "distribution",
+    "causal-structure",
+    "ccr-car"
+   ],
+   "also_proposed_in": [
+    "freefield-a.json (same id)",
+    "freefield-b.json (same id)"
+   ],
+   "needed_by": [
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean"
+   ]
+  },
+  {
+   "proposed_id": "weyl-relations",
+   "title": "Weyl unitaries and Weyl relations",
+   "note": "W(f) = exp(i phi(f)) with W(f) W(g) = exp(-i Im<f~, g~>) W(f + g) up to convention. The module's scope limit is stated in these terms: the tree has only the commuting direction (segalUnitaryGroup_commute), so no bounded-algebra locality statement is refuted.",
+   "nearest_existing": [
+    "ccr-car",
+    "unitary-operator",
+    "haag-kastler"
+   ],
+   "also_proposed_in": [
+    "freefield-b.json (same id)"
+   ],
+   "needed_by": [
+    "PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean"
+   ]
+  },
+  {
+   "proposed_id": "quadratic-casimir",
+   "title": "Quadratic Casimir and colour factors (C_F, C_A, T_F)",
+   "note": "sum T_a T_a in an irreducible representation is a multiple of the identity; the colour factors are its values in the fundamental (C_F) and adjoint (C_A) representations and the trace normalization T_F (the Dynkin index of the fundamental). su2-irrep gives only the SU(2) value j(j+1); anomaly-coefficient names the Dynkin index as a different anomaly invariant. The entry should say that one-loop beta coefficients use these numbers through a cited formula.",
+   "nearest_existing": [
+    "su2-irrep",
+    "fundamental-adjoint-rep",
+    "anomaly-coefficient",
+    "killing-form"
+   ],
+   "also_proposed_in": [],
+   "needed_by": [
+    "PhysProof/Physics/QFT/SU3ColorFactors.lean"
+   ]
+  },
+  {
+   "proposed_id": "fierz-identity",
+   "title": "Fierz (completeness) identity for Lie-algebra generators",
+   "note": "sum_a (T_a)_ij (T_a)_kl = c delta_il delta_kj - d delta_ij delta_kl; for SU(N) generators normalized to tr(T_a T_b) = delta_ab/2, c = 1/2 and d = 1/(2N). It is the single algebraic hinge from which the module derives C_F and C_A for any family; proved here only at N = 3 and N = 2.",
+   "nearest_existing": [
+    "su-n",
+    "matrix",
+    "trace"
+   ],
+   "also_proposed_in": [],
+   "needed_by": [
+    "PhysProof/Physics/QFT/SU3ColorFactors.lean"
+   ]
+  },
+  {
+   "proposed_id": "gell-mann-matrices",
+   "title": "Gell-Mann matrices",
+   "note": "The eight traceless Hermitian 3 x 3 matrices lambda_a spanning su(3) (times i), the SU(3) analogue of pauli-matrices. The project stores the eighth as sqrt3 lambda_8 = diag(1, 1, -2), and that rescaling must be undone before textbook normalizations hold (the module's naive-rescaling control). killing-form mentions the Gell-Mann basis only in passing.",
+   "nearest_existing": [
+    "pauli-matrices",
+    "su-n",
+    "killing-form"
+   ],
+   "also_proposed_in": [],
+   "needed_by": [
+    "PhysProof/Physics/QFT/SU3ColorFactors.lean"
+   ]
+  }
+ ],
+ "limits": "Concept fit is an editorial judgement from module headers and main statements at the base revision. sha256 and lines are of the git blob at base_revision (lines count newline characters); the twelve blobs are byte-identical at 4ddfe88f084ff9820ee2c9b39f58b6737dd600ae, the integration HEAD when this review was assigned, and the glossary entries file was validated at base_revision (637 entries). Named theorems were checked to exist by grep; their axiom closures were not re-measured, so 'pure kernel' restates each file's assert_pure_kernel guards. Missing concepts are proposals with needed_by limited to this shard; ids reused from sibling shards are listed under also_proposed_in for deduplication. Entry and source notes in summary.notes are advisory; no glossary entry, coverage map or source file was changed. The Spin(10)/GUT modules are not in this shard.",
+ "revisions": [
+  {
+   "round": 2,
+   "date": "2026-11-15",
+   "trigger": "independent data audit",
+   "changes": [
+    "TransferMatrixL2 rationale (required fix): transferL2 is kernelOp of exp(-beta S) on L2 of Measure.pi (fun _ => mu) for an arbitrary probability measure mu on a compact second-countable Borel space; normalized Haar appears only at the SU(N) instance suHaar N and in the glued Wilson precedent halfMeasure. The a.e. tie to Constructive.transferMatrix is now stated with its hypotheses (topological group G, n = (d - 1) L^(d - 1) links). The two controls now carry their settings (uniform measure on Bool; N = 2, one link).",
+    "WilsonTemporalTransfer rationale (required fix): the beta < 0 control is proved only for N = 2 and ds != 0, at the identity slice against the center slice (one_lt_temporalKernel_one_centerSlice, not_forall_temporalKernel_le_one); the rationale now says so. Also: kernel continuity, strict positivity and symmetry are stated for every real beta, with K <= 1 for beta >= 0, and the non-triviality of the OSKernelDecomposition producer carries its ds != 0 hypothesis.",
+    "WilsonTransferL2Real rationale (cosmetic): the predicate is PhysProof.Analysis.IsPositivityImproving, defined in PerronFrobenius.lean, not 'PerronFrobenius.IsPositivityImproving'.",
+    "SU3ColorFactors: asymptotic-freedom dropped from required_concepts. The module quotes b0 = 11 C_A/3 - 4 T_F n_f/3 and asymptotic freedom as cited motivation and derives nothing about a running coupling; the rationale now says the concept is not mapped.",
+    "WilsonTransferL2Strict: partition-function dropped from required_concepts. The module names Z = kernelMean only as the double Haar mean of a kernel it describes as having no partition-function normalization; the earlier phrase 'the normalization the partition-function concept names' was the reviewer's reading and is removed. The normalization sentence now matches the header: <1, T'1> = 1 and norm(T') >= 1 at every beta >= 0 and every N, and c T != vacuumProj survives as a consequence of QTQ != 0.",
+    "OSHalfSpaceBridge: os-reconstruction kept after re-reading the module. The module's subject is OsterwalderSchrader.lean's positiveHalfSpace (the OS-axioms layer) and the support hypothesis of the OSTheory.temperedness field and OSReconstructionTwoPointTie, and os-reconstruction is the only entry covering the OS axioms (match term 'Osterwalder-Schrader axioms'). The rationale now names that tie instead of relying on the scope disclaimer alone. The audit rated this mapping defensible; the integrator may still drop it.",
+    "Missing-concept notes: l2-function-space and haar-measure no longer say every operator here is over normalized Haar (TransferMatrixL2's generic transferL2 takes any probability measure). integral-kernel-operator now gives the bound as total mass times sup norm (ContinuousKernelCompact.norm_kernelOperator_le), the sup norm alone for a probability measure.",
+    "Cross-shard ids: this shard proposes none of covering-map, covering-space-lifting, special-orthogonal-group or no-small-subgroups, and its missing_concepts carry no priority field, so the covering-map id alignment with lie-spin-a.json and the shared-id tier alignment do not apply here and no priority field was added. poincare-cover (shared with qft-hk.json) names the group R^4 x| SL(2, C), not the covering-map concept; its note now says so and points to covering-map in lie-spin-a.json.",
+    "Summary recounted: 98 concept mappings over 47 distinct ids (was 100 over 49). All required ids re-checked against dashboard/src/data/glossary-entries.json (637 entries); sha256 and lines unchanged and re-verified at base_revision. The integration worktree HEAD has since moved to 6e5a6e642fda2e41a822f060eeb34ce9134ad483; the twelve module blobs and glossary-entries.json are unchanged between base_revision and that commit, so base_revision is kept."
+   ]
+  }
+ ]
+}
