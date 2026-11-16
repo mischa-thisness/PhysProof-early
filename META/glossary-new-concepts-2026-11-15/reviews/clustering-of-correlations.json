@@ -1,0 +1,109 @@
+{
+ "id": "clustering-of-correlations",
+ "entry": {
+  "id": "clustering-of-correlations",
+  "title": "Clustering of correlations (cluster property)",
+  "category": {
+   "id": "sec-physics",
+   "title": "Physics"
+  },
+  "aliases": [
+   "cluster decomposition",
+   "decay of correlations",
+   "truncated correlation decay"
+  ],
+  "match_terms": [
+   "cluster property",
+   "cluster properties",
+   "cluster decomposition property",
+   "cluster decomposition principle",
+   "clustering of correlations",
+   "exponential clustering",
+   "commutation clustering"
+  ],
+  "code_terms": [
+   "HasCommutationClustering"
+  ],
+  "html": "<p class=\"entry-definition\">A state has the <strong>cluster property</strong> when correlations between observables factorize as the observables are moved apart: the truncated (connected) correlation $\\omega(A\\,\\alpha_x(B))-\\omega(A)\\,\\omega(B)$ tends to zero as the separation $x$ grows. <strong>Exponential clustering</strong> asks for a bound $C\\,e^{-\\Delta r}$ at separation $r$. With a mass gap such exponential decay is expected; with massless particles the decay can be as slow as a power law.</p>\n<p class=\"entry-scope\">Clustering of correlations is a property of a state and its correlation functions. It is not a <a href=\"#cluster-expansion\">cluster expansion</a>, a series technique that can prove such decay in some models, and it is unrelated to the cluster states (entangled graph states) of the GridThreeBoxCluster modules.</p>\n<p class=\"entry-scope\">PhysProof states several inequivalent versions. <code>HKTheory.hasMassGap</code> asks for one constant bounding the truncated vacuum correlation of observables from spacelike regions by $C\\,\\|a\\|\\,\\|b\\|\\,e^{-\\Delta d}$ whenever every pair of points has squared spacelike interval at least $d^2$. Despite its name it is a clustering predicate, and it is false for the free massive scalar net at every rate (<code>free_scalar_not_hasMassGap</code>). <code>HasCommutationClustering</code> instead assumes that the time translates of $a$ commute with $b$ for $|t|&lt;r$ and bounds the correlation by $C\\,\\|a\\|\\,\\|b\\|\\,e^{-\\Delta r}$; the free net satisfies it exactly when $0&lt;\\Delta\\le 2\\pi m$, in the repository’s $2\\pi$ Fourier convention (<code>hasCommutationClustering_iff</code>). The two predicates are logically independent (<code>clustering_hasMassGap_independent</code>).</p>\n<p class=\"entry-scope\"><code>fredenhagen_1985</code> proves Fredenhagen’s abstract cluster theorem: if the generator $H$ of the time evolution has spectrum in $\\{0\\}\\cup[m,\\infty)$ with $m&gt;0$, the zero-energy space is the line of a unit vector $\\Omega$, and bounded $A$, $B$ satisfy $[e^{itH}Ae^{-itH},B]=0$ for $|t|\\le\\tau$, then $|\\langle\\Omega,AB\\Omega\\rangle-\\langle\\Omega,A\\Omega\\rangle\\langle\\Omega,B\\Omega\\rangle|\\le e^{-m\\tau}(\\|A^*\\Omega\\|\\,\\|B\\Omega\\|\\,\\|A\\Omega\\|\\,\\|B^*\\Omega\\|)^{1/2}$. The theorem has no regions or distances; turning spacelike separation into such a commutation interval is a separate geometric step. In the Euclidean setting, <code>SchwartzEuclideanTwoPoint</code> has a cluster field, $S_2(f,\\tau_a g)\\to S_1(f)\\,S_1(g)$ as $\\|a\\|\\to\\infty$, with no rate.</p>\n<!--P:clustering-of-correlations--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Two far-apart experiments become statistically independent: learning one outcome tells you less and less about the other as they separate, and exponential clustering says the leftover dependence shrinks by a fixed factor per unit distance. The picture leaves out operator ordering and the choice of separation measure, which is exactly where the formal predicates differ. Fidelity: 80/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> The scalar test net in <code>Separation.lean</code> has every truncated local correlation equal to zero, so it satisfies <code>hasMassGap</code> at every positive rate, yet it fails commutation clustering on its larger global algebra (<code>scalar_hasMassGap</code>, <code>scalar_not_clustering</code>).</p>\n<p class=\"entry-references\">Source review: <code>PhysProof/Physics/QFT/HKClustering/Commutation.lean</code>; <code>PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean</code>; <code>PhysProof/Physics/QFT/HKClustering/Separation.lean</code>; <code>PhysProof/Physics/QFT/Axioms/HaagKastler.lean</code>; <code>PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean</code>; <code>PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Cluster_decomposition\" target=\"_blank\" rel=\"noopener\">Cluster decomposition</a>.</p><p>Related: <a href=\"#mass-gap\">mass gap</a> · <a href=\"#haag-kastler\">Haag–Kastler net</a> · <a href=\"#correlation\">connected correlation</a> · <a href=\"#spectral-gap\">spectral gap</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+   "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean",
+   "PhysProof/Physics/QFT/HKClustering/Separation.lean",
+   "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+   "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
+   "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-15",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+  },
+  "review": {
+   "date": "2026-11-15",
+   "source_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+   "source": "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+   "sources": [
+    "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean",
+    "PhysProof/Physics/QFT/HKClustering/Separation.lean",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+    "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
+    "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean",
+    "https://en.wikipedia.org/wiki/Cluster_decomposition"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+    "sha256_if_local": "e0fb262da5aa55a30e324f9266eda831c5e7b49052e05d3c8cb1681f02f8b025",
+    "revision_or_access_date": "Git revision b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+    "lines_or_sections": "module header; HasCommutationClustering (line 18); commute_of_lab_collar (line 28); hasCommutationClustering_iff (line 164)",
+    "supports": "Definition of commutation clustering, its geometric feed from collars and the exact free-net rate range 0 < Delta <= 2 pi m."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean",
+    "sha256_if_local": "80c93bba7104936b2860a08bc9636a5337fff5425e1cc9e62dde95a59c073e73",
+    "revision_or_access_date": "Git revision b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+    "lines_or_sections": "module header; GappedVacuum (line 36); CommutesOnCollar (line 257); fredenhagen_1985 (line 310); fredenhagen_1985_selfAdjoint (line 325)",
+    "supports": "Abstract Fredenhagen theorem with its spectral, nondegeneracy and closed-interval commutation hypotheses and the exact geometric-mean prefactor; no regions."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/HKClustering/Separation.lean",
+    "sha256_if_local": "e148509ca7b3207f8c4c8658a4b245d44e559d304248115900e0bb3c9f4b9181",
+    "revision_or_access_date": "Git revision b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+    "lines_or_sections": "module header; scalar_hasMassGap (line 54); scalar_not_clustering (line 60); hasMassGap_not_imp_clustering (line 65); clustering_not_imp_hasMassGap (line 237); clustering_hasMassGap_independent (line 243)",
+    "supports": "Independence of hasMassGap and commutation clustering in both directions; the scalar example."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+    "sha256_if_local": "e48d5848d950c65200c4fc54509a42cd28b505c053cda588f9e22c7e07047f8f",
+    "revision_or_access_date": "Git revision b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+    "lines_or_sections": "LocalAlgebraNet (line 615); HKTheory (line 676); HKTheory.hasMassGap (line 824)",
+    "supports": "hasMassGap is a uniform exponential bound on truncated correlations under a pointwise spacelike-interval premise; the docstring records the free-net refutation as a known defect."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
+    "sha256_if_local": "e54b966433ea53cddff6b1b1714b764912cbb2307f4817de03f6453ea1335167",
+    "revision_or_access_date": "Git revision b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+    "lines_or_sections": "module header; free_scalar_not_hasMassGap (line 12)",
+    "supports": "Free massive scalar net fails hasMassGap for every mass and rate (guarded assert_pure_kernel in the source; not replayed in this review)."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean",
+    "sha256_if_local": "2541f67c9702de2effbfc3c1e5537f1bd36ecf5f96e008c94ffc3a35d14a69cd",
+    "revision_or_access_date": "Git revision b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+    "lines_or_sections": "module header; SchwartzEuclideanTwoPoint (line 168); cluster (line 188)",
+    "supports": "Euclidean relative cluster decomposition field without a rate."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Cluster_decomposition",
+    "revision_or_access_date": "Accessed 2026-11-15 (fetched in this review)",
+    "lines_or_sections": "lead and correlation-function sections",
+    "supports": "Factorization of vacuum expectation values at large separation; exponential falloff with a mass gap and possible power-law falloff with massless particles."
+   }
+  ],
+  "findings": "New entry. hasMassGap is described by its body (a clustering bound), not its name, and its refutation on the free net is stated. Commutation clustering, the abstract Fredenhagen theorem and the Euclidean cluster field are kept distinct. Bare 'cluster decomposition' and 'cluster theorem' are deliberately not match terms: the papers corpus uses '21-cluster decomposition' for a graph partition and journals use 'cluster theorems' for groups of theorems and for cluster-state results.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}
