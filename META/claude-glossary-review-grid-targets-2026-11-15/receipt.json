@@ -1,0 +1,136 @@
+{
+  "task": "claude-glossary-review-grid-targets-2026-11-15",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1061",
+  "branch": "claude/glossary-review-grid-targets-2026-11-15",
+  "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "kind": "glossary data review (JSON and Python only; no Lean)",
+  "files": [
+    {
+      "path": "META/glossary-module-review-2026-11-15/grid-targets.json",
+      "sha256": "3e23257f3199f450e6095139aa85e36f88fc5e6d4a66f07755b609931435827c",
+      "lines": 1453
+    },
+    {
+      "path": "META/claude-glossary-review-grid-targets-2026-11-15/grid_targets_review.py",
+      "sha256": "bd76bc9b1c2807458020be7925ac3f364b9acfb20fd52c2f8b9cefd4ad4ed76e",
+      "lines": 633
+    },
+    {
+      "path": "META/claude-glossary-review-grid-targets-2026-11-15/simulate_gate.py",
+      "sha256": "4c561193e74314931509b882bd83b3a92cf6ee83af36f5df13529b22b7449ece",
+      "lines": 67
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check-glossary-coverage.py --json (run in /home/mischa/projects/PhysProof, read-only; main at b5e30e24c, glossary-entries.json and glossary-coverage.json byte-identical to the base)",
+      "exit_code": 0,
+      "output_tail": "hard_findings 408, advisory 354; coverage errors: new-module-review 400, unmapped-domain 5, unmapped-document 3; 64 new-module-review findings match this shard (Targets/Grid*, GridIsoperimetry/*, LatticeGapStatementAuditTargets)."
+    },
+    {
+      "command": "python3 scripts/check-glossary-coverage.py --json (run in this sparse worktree)",
+      "exit_code": 0,
+      "output_tail": "hard_findings 3532: the same 408 coverage findings plus 3124 invalid-review-evidence errors because META/ review receipts are outside the sparse checkout. Environment artefact; the main-checkout run above is authoritative."
+    },
+    {
+      "command": "python3 META/claude-glossary-review-grid-targets-2026-11-15/grid_targets_review.py check",
+      "exit_code": 0,
+      "output_tail": "check: 0 errors; 65 records; 64 shard findings at base"
+    },
+    {
+      "command": "python3 META/claude-glossary-review-grid-targets-2026-11-15/simulate_gate.py  (real audit_mapping on an in-memory copy of the base map; nothing written)",
+      "exit_code": 0,
+      "output_tail": "  \"after\": {\n    \"unmapped-domain\": 4,\n    \"unmapped-document\": 3,\n    \"new-module-review\": 335\n  },\n  \"removed\": 66,\n  \"remaining_findings_for_reviewed_paths\": []\n}"
+    },
+    {
+      "command": "python3 -c <replay audit_mapping on the unmodified base map; list errors whose detail is in its top-level modules key>",
+      "exit_code": 0,
+      "output_tail": "stray paths still flagged at base: ['PhysProof/Physics/Quantum/GridDiagonalGround.lean', 'PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean', 'PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean']"
+    }
+  ],
+  "axioms": {},
+  "axioms_note": "No Lean declarations were added or changed. The reviewed modules were read, not compiled; every shard module except the re-export hub PhysProof/Targets/GridIsoperimetry.lean (already inventoried, not in this shard) carries assert_pure_kernel guards at the base revision, and no shard file contains sorry or an axiom declaration (grep at base).",
+  "controls": [
+    {
+      "name": "m1 drop one record (GridThreeBoxClusterOperatorAccess)",
+      "kind": "negative / mutation",
+      "expected": "review check fails; real-checker simulation leaves that path flagged",
+      "observed": "ERROR record set differs from shard+stray: missing ['PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean'], extra []\ncheck: 1 errors; 64 records; 64 shard findings at base\n--- gate (exit 1) ---\n  \"removed\": 65,\n  \"remaining_findings_for_reviewed_paths\": [\n    {\n      \"code\": \"new-module-review\",\n      \"detail\": \"PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean\"\n    }\n  ]\n}"
+    },
+    {
+      "name": "m2 stretch: map the proposed id povm as a required concept",
+      "kind": "negative / mutation",
+      "expected": "review check fails: unknown entry id",
+      "observed": "ERROR unknown entry id povm in PhysProof/Targets/GridThreeBoxClusterReadout.lean\ncheck: 1 errors; 65 records; 64 shard findings at base"
+    },
+    {
+      "name": "m3 delete the linear gap-only area-law caveat from the GridIsoperimetry domain scope",
+      "kind": "negative / mutation",
+      "expected": "review check fails",
+      "observed": "ERROR domain scope lost the linear gap-only area-law caveat: PhysProof/Targets/GridIsoperimetry\ncheck: 1 errors; 65 records; 64 shard findings at base"
+    },
+    {
+      "name": "m4 corrupt one module sha256",
+      "kind": "negative / mutation",
+      "expected": "review check fails: sha256 mismatch",
+      "observed": "ERROR sha256 mismatch: PhysProof/Physics/Quantum/GridDiagonalGround.lean\ncheck: 1 errors; 65 records; 64 shard findings at base"
+    },
+    {
+      "name": "stray modules key is inert",
+      "kind": "positive (premise check)",
+      "expected": "the three paths under the top-level modules key are still new-module-review findings at base",
+      "observed": "all three flagged; audit_mapping reads only module_inventory"
+    }
+  ],
+  "declarations": [],
+  "root_import": null,
+  "results": {
+    "module_records": 65,
+    "gate_findings_in_shard": 64,
+    "extra_stray_path": [
+      "PhysProof/Physics/Quantum/GridDiagonalGround.lean"
+    ],
+    "source_domain_records": [
+      "PhysProof/Targets/GridIsoperimetry"
+    ],
+    "missing_concepts": [
+      "quantum-error-correcting-code",
+      "povm",
+      "maximally-entangled-state",
+      "cluster-state",
+      "parent-hamiltonian",
+      "quantum-circuit-depth",
+      "conditional-mutual-information",
+      "tripartite-information",
+      "quantum-fidelity",
+      "approximate-ground-state-projector",
+      "qudit",
+      "entropy-continuity",
+      "loomis-whitney-inequality",
+      "junk-value"
+    ],
+    "distinct_existing_entries_used": 38,
+    "simulated_hard_findings_removed": 66
+  },
+  "integrator_actions": [
+    "Append the 65 new_modules paths (sorted) to module_inventory in dashboard/src/data/glossary-coverage.json.",
+    "Delete the inert top-level modules key (its three paths are among the 65).",
+    "Add the source_domains record PhysProof/Targets/GridIsoperimetry verbatim.",
+    "GridDiagonalGround is also in the Physics/Quantum shard (claude-glossary-review-quantum-gravity-2026-11-15): keep one record.",
+    "Optional: targets_domain_suggestion appends a sentence to the PhysProof/Targets scope, keeping its existing linear gap-only caveat verbatim."
+  ],
+  "limitations": [
+    "Rationales paraphrase module headers and main statements at the base revision; they are not proof review or kernel replay.",
+    "required_concepts are minimum reader needs; the gate reads neither required_concepts nor missing_concepts, so their quality rests on this review.",
+    "Fourteen concepts have no entry; the four high-priority ones (quantum-error-correcting-code, povm, maximally-entangled-state, parent-hamiltonian) cover most of the cluster-code and gapped-parent modules. Proposed ids are placeholders; the sibling task claude-glossary-missing-concept-entries-2026-11-15 is drafting a QEC entry whose id should replace mine.",
+    "cheeger is mapped to GridCheeger and GridCheegerProfile with an explicit normalization caveat (vertex count versus degree; no lambda_2 statement); entry_scope_notes asks for a sentence in that entry.",
+    "No dashboard, docs or script file was edited; the coverage gate count changes only when the integrator applies the records."
+  ],
+  "uncertainty": [
+    "Whether GridBoxSupportObstruction and GridCheegerProfile should carry edge-isoperimetric-inequality and cheeger is a judgment call: they are support or arithmetic leaves of that hierarchy rather than statements of those inequalities. The rationales say so.",
+    "The first three emits used decimal confidences (0.8, 0.85) where emit.sh expects an integer 0-100; its schema check printed a missing-confidence warning for the discovery and insight events. All six events are in JOURNAL/activity.log; the later three used integers."
+  ],
+  "events_emitted": 6
+}
