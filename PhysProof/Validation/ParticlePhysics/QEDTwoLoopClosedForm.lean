@@ -75,16 +75,16 @@ partial sum plus a telescoping majorant or minorant.
 
 ## Why this matters
 
-`ElectronGMinus2Test.qedTwoLoopCoeff` was a decimal literal whose docstring says the
+`qedTwoLoopCoeff` in `ElectronGMinus2Test` was a decimal literal whose docstring says the
 closed form is "cited, NOT formalized". The decimal now has a kernel-checked
-relation to its exact formula: an error in the third through seventh decimal place
-of the literal would contradict `qedTwoLoopCoeff_matches_closed_form_sharp`.
+relation to its exact formula: moving the literal by more than `1.1×10⁻⁷` in either
+direction would make `qedTwoLoopCoeff_matches_closed_form_sharp` false.
 
 ## Where it breaks
 
-* That `petermannSommerfield` is the two-loop QED coefficient — the value of the
-  seven two-loop vertex diagrams with vacuum polarisation — is cited physics
-  (Petermann 1957, Sommerfield 1957). The kernel checks the arithmetic of the
+* That `petermannSommerfield` is the two-loop QED coefficient — the sum of the
+  seven fourth-order Feynman diagrams — is cited physics (Petermann 1957,
+  Sommerfield 1957). The kernel checks the arithmetic of the
   closed form, not its derivation from QED.
 * The match is to `10⁻⁷`, not to the literal's 12 digits; the bracket width is set by
   the `ζ(3)` tail (`≈ 4.2×10⁻⁸`) and the `ln 2` bounds.
@@ -348,8 +348,9 @@ theorem petermannSommerfield_bracket :
   · nlinarith
 
 /-- **The 12-digit literal agrees with its closed form to `10⁻⁷`:**
-`|A₁⁽⁴⁾ − qedTwoLoopCoeff| < 10⁻⁷` (actual gap `1.9×10⁻¹³`, far below this bound).
-The bound is set by the `ζ(3)` tail and the `ln 2` bounds, not by the literal. -/
+`|A₁⁽⁴⁾ − qedTwoLoopCoeff| < 10⁻⁷`. The bound is set by the `ζ(3)` tail and the `ln 2`
+bounds, not by the literal; the true gap, about `1.9×10⁻¹³` by external high-precision
+evaluation, is not proved here. -/
 theorem qedTwoLoopCoeff_matches_closed_form_sharp :
     |petermannSommerfield - (qedTwoLoopCoeff : ℝ)| < 1 / 10 ^ 7 := by
   obtain ⟨h1, h2⟩ := petermannSommerfield_bracket
@@ -429,7 +430,7 @@ theorem two_loop_qed_residual_from_closed_form_bracket :
 /-- **Two loops of QED, with the coefficient computed from its closed form, reproduce the
 Fan 2023 measurement to `2×10⁻⁸`** (work-item target):
 `|a_e^{Fan 2023} − (α/(2π) + A₁⁽⁴⁾·(α/π)²)| < 2×10⁻⁸`. The statement of
-`ElectronGMinus2Test.two_loop_qed_residual_derived` with `petermannSommerfield` in place
+`two_loop_qed_residual_derived` (in `ElectronGMinus2Test`) with `petermannSommerfield` in place
 of the asserted literal `qedTwoLoopCoeff`. -/
 theorem two_loop_qed_residual_from_closed_form :
     |(electron_ae_measured.value : ℝ) -
