@@ -10,7 +10,10 @@ import PhysProof.Util.AssertPureKernel
 half-link configurations of the four-dimensional side-four torus. Its kernel is the raw Wilson
 weight `exp (-β S(glue X Y))` under normalized product Haar, with no partition-function
 normalization. At `β = 0` it is `vacuumProj ν`, the rank-one orthogonal projection onto the
-constant state `unitState ν`. Before this module no theorem told any `β > 0` apart from `β = 0`.
+constant state `unitState ν`. Before this module no theorem told this operator at any `β > 0`
+apart from its `β = 0` value. (Other quantities were already separated: for example
+`WilsonFiniteTorusSign.plaqExpectation_pos` gives positive SU(2) plaquette means at `β > 0` on
+finite tori, where the `β = 0` mean is `0`.)
 
 For gauge rank `N ≥ 2` and every `β > 0` this module proves:
 
@@ -18,8 +21,9 @@ For gauge rank `N ≥ 2` and every `β > 0` this module proves:
   strictly positive Wilson action. The stronger `exists_glue_action_pos_right` gives, for every
   first half `X`, a second half `Y` with positive glued action. The witness puts the element
   `diag(-1, -1, 1, …, 1)` of `SU(N)`, whose real trace is below `N` (`re_trace_flipTwo_lt`), on
-  a plaquette through the crossing link `(0, ν)`. `exists_glue_eq` shows that `glue ν X` reaches every configuration that agrees
-  with `X` on the positive internal links, so that crossing link can be set freely.
+  a plaquette through the crossing link `(0, ν)`. `exists_glue_eq` shows that `glue ν X`
+  reaches every configuration that agrees with `X` on the positive internal links, so that
+  crossing link can be set freely.
 * `re_inner_unitState_transfer_lt_one`: `Re ⟪1, T 1⟫ < 1`. By
   `inner_unitState_transfer_unitState` this matrix element is the double Haar mean of the kernel.
   The kernel is at most one, continuous, and below one at the witness. Product Haar charges every
@@ -32,13 +36,14 @@ For gauge rank `N ≥ 2` and every `β > 0` this module proves:
   subspace is nonzero. If it vanished, `T Q = 0` by positivity, every kernel row would be almost
   everywhere constant, and continuity would make each row constant. The row through a first half
   that reaches both the identity configuration (action `0`) and a positive-action configuration is
-  not constant.
+  not constant. It implies `transfer_ne_smul_vacuumProj`: `T ≠ c • vacuumProj ν` for every
+  `c : ℂ`, and so `smul_transfer_ne_vacuumProj`: `c • T ≠ vacuumProj ν` for every `c : ℂ`.
 
 Controls in the same file:
 
 * `re_inner_unitState_transfer_zero`: at `β = 0` the matrix element `Re ⟪1, T 1⟫` is exactly `1`.
 * `transfer_eq_vacuumProj_of_N_eq_one`: at `N = 1` the group `SU(1)` is trivial
-  (`gaugeGroup_one_eq_one`), the action vanishes (`wilsonGibbsAction_N_one`), and
+  (`WilsonFiniteTorusSign.su1_eq_one`), the action vanishes (`wilsonGibbsAction_N_one`), and
   `transfer ν hβ = vacuumProj ν` at every coupling. With the β = 0 facts `vacuumProj_unitState`,
   `norm_transfer_zero` and `fluctuationTransfer_zero`, each conclusion above fails at `N = 1`, so
   the hypothesis `2 ≤ N` does work.
@@ -47,16 +52,25 @@ Controls in the same file:
   equality control. At `β > 0` it satisfies `Re ⟪1, T 1⟫ < 1`
   (`re_inner_unitState_transfer_N_zero_lt_one`), `T ≠ vacuumProj` (`transfer_N_zero_ne_vacuumProj`)
   and `‖T‖ < 1` (`norm_transfer_N_zero_lt_one`), while `Q T Q = 0` (`fluctuationTransfer_N_zero`).
+* `transfer_N_zero_eq_smul` also refutes `transfer_ne_smul_vacuumProj` at `N = 0` (in-file
+  example), so its hypothesis `2 ≤ N` is used.
 
 Scope and honest boundary. Three of the conclusions, `Re ⟪1, T 1⟫ < 1`, `T ≠ vacuumProj` and
-`‖T‖ < 1`, only record that the unnormalized weight `exp (-β S)` drops below one on a set of
-positive Haar measure. A positive rescaling such as division by the partition function or by
-`‖T‖` would remove them, and the constant kernel at `N = 0` satisfies all three. The
-scale-invariant separation is `fluctuationTransfer_ne_zero`: `T` is not a scalar multiple of the
-β = 0 projection. Nothing here decides whether `T` maps `unitState ν` into its own span at `β > 0`,
-bounds the spectrum of `Q T Q`, or estimates `‖T‖` quantitatively. The operator is the
-finite-volume reflection operator of the raw Wilson weight. No transfer-matrix, time-evolution,
-spectral-gap, mass-gap or continuum statement is made.
+`‖T‖ < 1`, are statements about the unnormalized kernel `exp (-β S)`. The constant kernel at
+`N = 0` satisfies all three (the controls above), so none of them by itself tells an interacting
+kernel from a constant one. Dividing by the double Haar mean `Z = kernelMean ν β` of the kernel,
+which is positive (`kernelMean_pos`) and equals `Re ⟪1, T 1⟫`, removes the first and the third:
+the rescaled operator `T' = Z⁻¹ • T` has `⟪1, T' 1⟫ = 1` (`inner_unitState_meanNormalized`) and
+hence `‖T'‖ ≥ 1` (`one_le_norm_meanNormalized`), at every `β ≥ 0` and every `N`. At `N = 0` a
+rescaling removes the second as well (`transfer_N_zero_eq_smul`). At `N ≥ 2` the second survives
+every rescaling (`smul_transfer_ne_vacuumProj`), but only as a consequence of
+`fluctuationTransfer_ne_zero`, which is the separation that does not depend on the normalization:
+since `Q (c T) Q = c (Q T Q)`, it holds for every nonzero multiple of `T`. It excludes every scalar
+multiple of the β = 0 projection, not every rank-one operator. Nothing here decides whether `T`
+maps `unitState ν` into its own span at `β > 0`, bounds the spectrum of `Q T Q`, or estimates
+`‖T‖` or `1 - Re ⟪1, T 1⟫` quantitatively. The operator is the finite-volume reflection operator
+of the raw Wilson weight. No transfer-matrix, time-evolution, spectral-gap, mass-gap or continuum
+statement is made.
 -/
 
 noncomputable section
@@ -347,7 +361,10 @@ theorem re_inner_unitState_transfer_lt_one {β : ℝ} (hβ : 0 < β) (hN : 2 ≤
   rw [inner_unitState_transfer_unitState, Complex.ofReal_re]
   exact integral_kernel_lt_one ν hβ hN
 
-/-- **At positive coupling and `N ≥ 2` the operator is not the β = 0 projection.** -/
+/-- **At positive coupling and `N ≥ 2` the operator is not the β = 0 projection.** This proof
+uses only `Re ⟪1, T 1⟫ < 1`, which the constant `N = 0` kernel also satisfies. The stronger
+`smul_transfer_ne_vacuumProj` below (no complex multiple of `T` is the projection) rests on
+`fluctuationTransfer_ne_zero`. -/
 theorem transfer_ne_vacuumProj {β : ℝ} (hβ : 0 < β) (hN : 2 ≤ N) :
     transfer (N := N) ν hβ.le ≠ vacuumProj ν := by
   intro h
@@ -499,8 +516,9 @@ theorem kernel_row_const_of_fluctuationTransfer_eq_zero {β : ℝ} (hβ : 0 ≤ 
   exact Complex.ofReal_injective (h1.trans h2.symm)
 
 /-- **At positive coupling and `N ≥ 2` the compression of the operator to the β = 0 mean-zero
-subspace is nonzero.** Unlike the three statements above it is invariant under positive
-rescaling of the kernel: it says that `T` is not a scalar multiple of `vacuumProj ν`. -/
+subspace is nonzero.** Unlike the three statements above it does not depend on the normalization
+of the kernel, since `Q (c T) Q = c (Q T Q)`. It implies that `T` is not a scalar multiple of
+`vacuumProj ν` (`transfer_ne_smul_vacuumProj`); the converse implication is not claimed. -/
 theorem fluctuationTransfer_ne_zero {β : ℝ} (hβ : 0 < β) (hN : 2 ≤ N) :
     fluctuationTransfer (N := N) ν hβ.le ≠ 0 := by
   intro h0
@@ -513,6 +531,75 @@ theorem fluctuationTransfer_ne_zero {β : ℝ} (hβ : 0 < β) (hN : 2 ≤ N) :
   have h3 := kernel_row_const_of_fluctuationTransfer_eq_zero ν hβ.le h0 X₁ Y₁ Y
   linarith
 
+/-! ## Which separations survive a rescaling -/
+
+/-- **At positive coupling and `N ≥ 2` the operator is no scalar multiple of the β = 0
+projection.** A corollary of `fluctuationTransfer_ne_zero`: `Q (c P) Q = 0`. -/
+theorem transfer_ne_smul_vacuumProj {β : ℝ} (hβ : 0 < β) (hN : 2 ≤ N) (c : ℂ) :
+    transfer (N := N) ν hβ.le ≠ c • vacuumProj ν := by
+  intro h
+  apply fluctuationTransfer_ne_zero ν hβ hN
+  unfold fluctuationTransfer
+  rw [h, mul_smul_comm, smul_mul_assoc, fluctuationProj_mul_vacuumProj, zero_mul, smul_zero]
+
+/-- **No rescaling of the operator is the β = 0 projection** (`β > 0`, `N ≥ 2`). For `c = 0`
+because `vacuumProj ν` fixes the unit vector `unitState ν`; for `c ≠ 0` by
+`transfer_ne_smul_vacuumProj`. -/
+theorem smul_transfer_ne_vacuumProj {β : ℝ} (hβ : 0 < β) (hN : 2 ≤ N) (c : ℂ) :
+    c • transfer (N := N) ν hβ.le ≠ vacuumProj ν := by
+  intro h
+  by_cases hc : c = 0
+  · subst hc
+    have h1 := congrArg (fun A : State N ν →L[ℂ] State N ν => A (unitState ν)) h
+    simp only [zero_smul, zero_apply, vacuumProj_unitState] at h1
+    have hn := norm_unitState (N := N) ν
+    rw [← h1, norm_zero] at hn
+    exact zero_ne_one hn
+  · apply transfer_ne_smul_vacuumProj ν hβ hN c⁻¹
+    rw [← h, smul_smul, inv_mul_cancel₀ hc, one_smul]
+
+/-- The double Haar mean `Z` of the raw kernel. By `inner_unitState_transfer_unitState` it is
+the unit-state matrix element `⟪1, T 1⟫`. -/
+def kernelMean (β : ℝ) : ℝ :=
+  ∫ p, kernel ν β p.1 p.2 ∂(halfMeasure N ν).prod (halfMeasure N ν)
+
+/-- The kernel mean is positive at every coupling `β ≥ 0` and every `N`: the kernel is
+positive and continuous, and product Haar charges open sets. -/
+theorem kernelMean_pos {β : ℝ} (hβ : 0 ≤ β) : 0 < kernelMean (N := N) ν β := by
+  unfold kernelMean
+  set μ := (halfMeasure N ν).prod (halfMeasure N ν)
+  refine LatticeRectangle.integral_pos_of_continuous_nonneg μ
+    (fun p => kernel ν β p.1 p.2) (continuous_kernel ν β)
+    (fun p => (kernel_pos ν β p.1 p.2).le) (integrable_kernel_prod (N := N) ν β hβ)
+    ((1 : HalfConfig N ν), (1 : HalfConfig N ν)) ?_
+  exact kernel_pos ν β _ _
+
+/-- The operator divided by its kernel mean, `T' = Z⁻¹ • T`. -/
+def meanNormalized {β : ℝ} (hβ : 0 ≤ β) : State N ν →L[ℂ] State N ν :=
+  ((kernelMean (N := N) ν β : ℂ))⁻¹ • transfer ν hβ
+
+/-- **Normalization restores the unit-state matrix element:** `⟪1, T' 1⟫ = 1` at every `β ≥ 0`
+and every `N`. So `Re ⟪1, T 1⟫ < 1` is not a property of the normalized operator. -/
+theorem inner_unitState_meanNormalized {β : ℝ} (hβ : 0 ≤ β) :
+    ⟪unitState (N := N) ν, meanNormalized ν hβ (unitState ν)⟫_ℂ = 1 := by
+  have hZ : ((kernelMean (N := N) ν β : ℝ) : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr (kernelMean_pos ν hβ).ne'
+  unfold meanNormalized
+  rw [smul_apply, inner_smul_right, inner_unitState_transfer_unitState]
+  exact inv_mul_cancel₀ hZ
+
+/-- **Normalization removes `‖T‖ < 1`:** `‖T'‖ ≥ 1` at every `β ≥ 0` and every `N`, because
+`T'` has matrix element `1` on the unit vector `unitState ν`. -/
+theorem one_le_norm_meanNormalized {β : ℝ} (hβ : 0 ≤ β) :
+    1 ≤ ‖meanNormalized (N := N) ν hβ‖ := by
+  set A := meanNormalized (N := N) ν hβ
+  have h := inner_unitState_meanNormalized (N := N) ν hβ
+  calc (1 : ℝ) = ‖⟪unitState (N := N) ν, A (unitState ν)⟫_ℂ‖ := by rw [h, norm_one]
+    _ ≤ ‖unitState (N := N) ν‖ * ‖A (unitState ν)‖ := norm_inner_le_norm _ _
+    _ ≤ ‖unitState (N := N) ν‖ * (‖A‖ * ‖unitState (N := N) ν‖) :=
+        mul_le_mul_of_nonneg_left (A.le_opNorm _) (norm_nonneg _)
+    _ = ‖A‖ := by rw [norm_unitState]; ring
+
 /-! ## Controls: `β = 0`, `N = 1` and `N = 0` -/
 
 /-- At `β = 0` the unit-state matrix element is exactly `1`. -/
@@ -522,21 +609,12 @@ theorem re_inner_unitState_transfer_zero :
   rw [vacuumProj_unitState, inner_self_eq_norm_sq_to_K, norm_unitState]
   norm_num
 
-/-- `SU(1)` is trivial: the determinant of a `1 × 1` matrix is its only entry. -/
-theorem gaugeGroup_one_eq_one (g : GaugeGroup 1) : g = 1 := by
-  apply Subtype.ext
-  have hd : (g : Matrix (Fin 1) (Fin 1) ℂ).det = 1 :=
-    (Matrix.mem_specialUnitaryGroup_iff.mp g.2).2
-  rw [Matrix.det_unique] at hd
-  ext i j
-  fin_cases i
-  fin_cases j
-  simpa using hd
-
-/-- At `N = 1` the Wilson action vanishes identically. -/
+/-- At `N = 1` the Wilson action vanishes identically. `SU(1)` is trivial by
+`WilsonFiniteTorusSign.su1_eq_one` (see also
+`LatticeGapRung4Objects.gaugeGroup_subsingleton_of_le_one`). -/
 theorem wilsonGibbsAction_N_one {E : Type*} (P : Finset (Fin 4 → E × Bool))
     (U : ConfigSpace 1 E) : wilsonGibbsAction P U = 0 := by
-  have hU : U = 1 := funext fun e => gaugeGroup_one_eq_one (U e)
+  have hU : U = 1 := funext fun e => PhysProof.WilsonFiniteTorusSign.su1_eq_one (U e)
   rw [hU, wilsonGibbsAction_eq_sum_plaqAction]
   refine Finset.sum_eq_zero fun t _ => ?_
   unfold plaqAction
@@ -636,6 +714,10 @@ theorem norm_transfer_N_zero_lt_one {β : ℝ} (hβ : 0 < β) :
 #check @norm_transfer_lt_one
 #check @fluctuationTransfer_ne_zero
 #check @transfer_eq_vacuumProj_of_N_eq_one
+#check @transfer_ne_smul_vacuumProj
+#check @smul_transfer_ne_vacuumProj
+#check @inner_unitState_meanNormalized
+#check @one_le_norm_meanNormalized
 
 -- SU(2) at β = 1, reflection direction 0.
 example : (⟪unitState (N := 2) (0 : Fin 4),
@@ -673,11 +755,37 @@ example : ¬ transfer (N := 1) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num) �
 example : ¬ fluctuationTransfer (N := 0) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num) ≠ 0 :=
   not_not.mpr (fluctuationTransfer_N_zero (0 : Fin 4) _)
 
+-- SU(2) at β = 1: no complex multiple of the operator is the β = 0 projection.
+example (c : ℂ) : c • transfer (N := 2) (2 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num) ≠
+    vacuumProj (2 : Fin 4) :=
+  smul_transfer_ne_vacuumProj (2 : Fin 4) one_pos le_rfl c
+
+-- Negative control (allow `N = 0` in `transfer_ne_smul_vacuumProj`): at β = 1 the operator is a
+-- scalar multiple of the projection.
+example : ¬ ∀ c : ℂ, transfer (N := 0) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num) ≠
+    c • vacuumProj (0 : Fin 4) :=
+  fun h => h _ (transfer_N_zero_eq_smul (0 : Fin 4) _)
+
+-- Negative control (normalize, then ask for `‖T'‖ < 1`): false for SU(2) at β = 1, although
+-- `‖T‖ < 1` holds there (`norm_transfer_lt_one`).
+example : ¬ ‖meanNormalized (N := 2) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num)‖ < 1 :=
+  not_lt.mpr (one_le_norm_meanNormalized (0 : Fin 4) _)
+
+-- Negative control (normalize, then ask for `Re ⟪1, T' 1⟫ < 1`): false for SU(2) at β = 1.
+example : ¬ (⟪unitState (N := 2) (0 : Fin 4),
+    meanNormalized (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num) (unitState _)⟫_ℂ).re < 1 := by
+  rw [inner_unitState_meanNormalized]
+  simp
+
 assert_no_sorry exists_glue_action_pos
 assert_no_sorry re_inner_unitState_transfer_lt_one
 assert_no_sorry transfer_ne_vacuumProj
 assert_no_sorry norm_transfer_lt_one
 assert_no_sorry fluctuationTransfer_ne_zero
+assert_no_sorry transfer_ne_smul_vacuumProj
+assert_no_sorry smul_transfer_ne_vacuumProj
+assert_no_sorry inner_unitState_meanNormalized
+assert_no_sorry one_le_norm_meanNormalized
 
 assert_pure_kernel flipTwo
 assert_pure_kernel re_trace_flipTwo_lt
@@ -700,7 +808,12 @@ assert_pure_kernel norm_transfer_lt_one
 assert_pure_kernel kernel_row_const_of_fluctuationTransfer_eq_zero
 assert_pure_kernel fluctuationTransfer_ne_zero
 assert_pure_kernel re_inner_unitState_transfer_zero
-assert_pure_kernel gaugeGroup_one_eq_one
+assert_pure_kernel transfer_ne_smul_vacuumProj
+assert_pure_kernel smul_transfer_ne_vacuumProj
+assert_pure_kernel kernelMean_pos
+assert_pure_kernel inner_unitState_meanNormalized
+assert_pure_kernel one_le_norm_meanNormalized
+assert_pure_kernel wilsonGibbsAction_N_one
 assert_pure_kernel transfer_eq_vacuumProj_of_N_eq_one
 assert_pure_kernel transfer_N_zero_eq_smul
 assert_pure_kernel fluctuationTransfer_N_zero
@@ -719,5 +832,10 @@ assert_pure_kernel norm_transfer_N_zero_lt_one
 #print axioms re_inner_unitState_transfer_N_zero_lt_one
 #print axioms transfer_N_zero_ne_vacuumProj
 #print axioms norm_transfer_N_zero_lt_one
+#print axioms transfer_ne_smul_vacuumProj
+#print axioms smul_transfer_ne_vacuumProj
+#print axioms kernelMean_pos
+#print axioms inner_unitState_meanNormalized
+#print axioms one_le_norm_meanNormalized
 
 end PhysProof.WilsonTransferL2Strict

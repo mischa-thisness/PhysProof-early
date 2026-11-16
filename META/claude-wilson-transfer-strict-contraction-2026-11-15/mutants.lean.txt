@@ -30,3 +30,24 @@ example : ∃ (q : TorusPlaq 4 4) (i₀ : Fin 4),
 example : ‖transfer (N := 2) (0 : Fin 4) (le_refl (0 : ℝ))‖ < 1 := by
   rw [norm_transfer_zero]
   norm_num
+
+-- M6 (repair round; weaken 2 ≤ N to N ≠ 1 in transfer_ne_smul_vacuumProj, keep proof): must fail.
+theorem mutant_smul_N_ne_one {N : ℕ} (ν : Fin 4) {β : ℝ} (hβ : 0 < β) (hN : N ≠ 1) (c : ℂ) :
+    transfer (N := N) ν hβ.le ≠ c • vacuumProj ν :=
+  transfer_ne_smul_vacuumProj ν hβ hN c
+
+-- M6' (repair round; N = 0 instance with the actual scalar of transfer_N_zero_eq_smul): must fail.
+example : transfer (N := 0) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num) ≠
+    ((Real.exp (-1 * (torusPlaquettes 4 4).card) : ℝ) : ℂ) • vacuumProj (0 : Fin 4) :=
+  transfer_ne_smul_vacuumProj (0 : Fin 4) one_pos (by norm_num) _
+
+-- M7 (repair round; normalize by the kernel mean, then reuse the ‖T‖ < 1 proof): must fail.
+example : ‖meanNormalized (N := 2) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num)‖ < 1 :=
+  norm_transfer_lt_one (0 : Fin 4) one_pos le_rfl
+
+-- M8 (repair round; normalize, then ask Re ⟪1, T' 1⟫ < 1): must fail.
+open scoped InnerProductSpace in
+example : (⟪unitState (N := 2) (0 : Fin 4),
+    meanNormalized (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num) (unitState _)⟫_ℂ).re < 1 := by
+  rw [inner_unitState_meanNormalized]
+  norm_num
