@@ -1,0 +1,715 @@
+{
+ "task": "claude-jentzsch-simplicity-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/jentzsch-simplicity-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/JentzschSimplicity.lean",
+   "sha256": "e8f936a53313624423aefcdc9bc4ea1df4c115acba84bcd0234143cf8d07c0b8",
+   "lines": 1574
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Analysis/JentzschSimplicity.lean (repair round)",
+   "exit_code": 0,
+   "output_tail": "      T ≠ 0 →\n        IsPositivityImproving μ ⇑T →\n          ∃ v₀,\n            ‖v₀‖ = 1 ∧\n              T v₀ = ‖T‖ • v₀ ∧\n                (∀ᵐ (x : X) ∂μ, 0 < ↑↑v₀ x) ∧\n                  (∀ (w : ↥(Lp ℝ 2 μ)), T w = ‖T‖ • w → ∃ c, w = c • v₀) ∧\n                    ∃ δ, 0 ≤ δ ∧ δ < ‖T‖ ∧ ∀ (w : ↥(Lp ℝ 2 μ)), inner ℝ v₀ w = 0 → ‖T w‖ ≤ δ * ‖w‖"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Analysis/JentzschSimplicity.lean --olean (repair round)",
+   "exit_code": 0,
+   "output_tail": "(olean written to the worker overlay; same output as above)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/Axioms2.lean (one #print axioms per public declaration, 95, importing the module)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.Analysis.JentzschControls.uniformGap_fails_for_positivityPreserving' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/Mutant1.lean (mutant: feed IsPositivityPreserving to topEigenspace_simple)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutant1.lean:7:45: error: Application type mismatch: The argument\n  hT\nhas type\n  IsPositivityPreserving μ ⇑T\nbut is expected to have type\n  IsPositivityImproving ?m.65 ⇑?m.66\nin the application\n  @IsPositivityImproving.topEigenspace_simple ?m.63 ?m.64 ?m.65 ?m.66 hT"
+  }
+ ],
+ "axioms": {
+  "PhysProof.Analysis.Jentzsch.inner_eq_integral_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.Jentzsch.integrable_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.Jentzsch.eq_zero_of_inner_eq_zero_of_ae_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.Jentzsch.inner_pos_of_ae_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.Jentzsch.posPart_eq_half_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.Jentzsch.negPart_eq_half_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.Jentzsch.apply_eq_norm_smul_of_norm_mul_sq_le_inner": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.Jentzsch.apply_eq_norm_smul_of_rayleigh_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityPreserving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityImproving.apply_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityPreserving.abs_apply_le_apply_abs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityPreserving.inner_apply_le_inner_apply_abs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityPreserving.topEigenvector_abs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityPreserving.topEigenvector_posPart": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityPreserving.topEigenvector_negPart": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityImproving.topEigenvector_ae_pos_of_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityImproving.topEigenvector_ae_pos_or_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityImproving.topEigenspace_simple": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.perronFrobenius_gap_of_positivityImproving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityPreserving.abs_inner_apply_le_inner_apply_abs": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityImproving.eq_zero_of_apply_eq_neg_norm_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.Jentzsch.abs_eigenvalue_le_norm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityImproving.abs_eigenvalue_lt_norm_of_orthogonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.Jentzsch.norm_comp_self_of_selfAdjoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityImproving.exists_topEigenvector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.jentzsch_of_positivityImproving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.Jentzsch.exists_eigenvector_abs_eq_norm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.Jentzsch.exists_norm_apply_le_of_orthogonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityImproving.exists_norm_apply_le_of_orthogonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.jentzsch_uniformGap_of_positivityImproving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.oneL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.coeFn_oneL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.inner_oneL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.avgOp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.avgOp_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.norm_avgOp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.isCompactOperator_avgOp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.avgOp_selfAdjoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.avgOp_inner_self_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.inner_oneL2_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.avgOp_isPositivityImproving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.idAddAvg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.idAddAvg_apply_eq_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.idAddAvg_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.idAddAvg_isPositivityImproving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.idAddAvg_oneL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.norm_idAddAvg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.avgOp_satisfies_hypotheses": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.ae_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.two_add_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.two_smul_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.two_zero_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.two_ext": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.oneL2_two_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.inner_oneL2_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.norm_oneL2_two_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.oneL2_two_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.e": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.e_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.e_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.eq_e_combination": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.finiteDimensional_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.isCompactOperator_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.idAddAvg_two_kernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.norm_idAddAvg_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.twoPoint_topEigenspace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.twoPoint_satisfies_hypotheses": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.id_isPositivityPreserving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.id_not_isPositivityImproving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.norm_id_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.e_not_both_multiples": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.simplicity_fails_for_positivityPreserving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.jentzsch_fails_for_positivityPreserving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.simplicity_fails_without_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.inner_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.norm_sq_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.inner_e": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.signedOp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.signedOp_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.signedOp_kernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.signedOp_isPositivityImproving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.signedOp_selfAdjoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.signedOp_oneL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.signedOp_antisymmetric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.norm_signedOp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.signedOp_not_hpos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.twoPointSigned_control": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.swapOp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.swapOp_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.swapOp_isPositivityPreserving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.norm_swapOp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.negEigenvalue_fails_for_positivityPreserving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.e_sub_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.twoPointSigned_uniformGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.uniformGap_fails_for_positivityPreserving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "JentzschControls.twoPoint_topEigenspace",
+   "kind": "positive control (kernel [[2,1],[1,2]] on Fin 2, counting measure)",
+   "expected": "positivity-improving; norm 3; constant function is an eigenvector for 3; every eigenvector for 3 is a multiple of it",
+   "observed": "proved, pure kernel (propext, Classical.choice, Quot.sound); kernel matrix checked by idAddAvg_two_kernel: (Tf)(0) = 2 f(0) + f(1), (Tf)(1) = f(0) + 2 f(1)"
+  },
+  {
+   "name": "JentzschControls.twoPoint_satisfies_hypotheses",
+   "kind": "positive control (non-vacuity of the composed theorem)",
+   "expected": "[[2,1],[1,2]] on two points is compact, self-adjoint, nonzero, quadratic-form positive and positivity-improving",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "JentzschControls.avgOp_satisfies_hypotheses",
+   "kind": "positive control (non-vacuity on every finite measure space with mu nonzero)",
+   "expected": "rank-one averaging operator f -> (integral f) 1 meets every hypothesis of perronFrobenius_gap_of_positivityImproving",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "JentzschControls.simplicity_fails_for_positivityPreserving",
+   "kind": "mutant (weaken improving to preserving), refuted in the kernel",
+   "expected": "false: the identity on L2(Fin 2, count) is positivity-preserving with a two-dimensional eigenspace for its norm 1",
+   "observed": "negation proved, pure kernel"
+  },
+  {
+   "name": "JentzschControls.jentzsch_fails_for_positivityPreserving",
+   "kind": "mutant (composed level: compact, self-adjoint, positive, nonzero, preserving), refuted in the kernel",
+   "expected": "false for the identity on two points",
+   "observed": "negation proved, pure kernel"
+  },
+  {
+   "name": "JentzschControls.id_not_isPositivityImproving",
+   "kind": "mutant discriminator",
+   "expected": "the identity on two points is not positivity-improving (indicator of {0} maps to a function vanishing at 1)",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "JentzschControls.simplicity_fails_without_ne_zero",
+   "kind": "mutant (drop v0 /= 0), refuted in the kernel",
+   "expected": "false: with v0 = 0 the constant function, a top eigenvector of [[2,1],[1,2]], is not a multiple of 0",
+   "observed": "negation proved, pure kernel"
+  },
+  {
+   "name": ".scratch-work/Mutant1.lean",
+   "kind": "mutant (type level): apply topEigenspace_simple to an IsPositivityPreserving hypothesis",
+   "expected": "elaboration fails",
+   "observed": "exit 1: Application type mismatch, IsPositivityPreserving mu T given where IsPositivityImproving is expected"
+  },
+  {
+   "name": "JentzschControls.twoPointSigned_control",
+   "kind": "positive control for jentzsch_of_positivityImproving (kernel [[1,2],[2,1]] on Fin 2)",
+   "expected": "compact, self-adjoint, nonzero, positivity-improving; norm 3; constant function eigenvector for 3; e0 - e1 eigenvector for -1, orthogonal to the constant; |-1| < 3",
+   "observed": "proved, pure kernel; signedOp_kernel checks the matrix entrywise"
+  },
+  {
+   "name": "JentzschControls.signedOp_not_hpos",
+   "kind": "discriminator: hpos is a genuine restriction",
+   "expected": "the signed kernel is not positive as a quadratic form (<T(e0-e1), e0-e1> = -||e0-e1||^2 < 0), so perronFrobenius_gap_of_positivityImproving does not apply while jentzsch_of_positivityImproving does",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "JentzschControls.negEigenvalue_fails_for_positivityPreserving",
+   "kind": "mutant (weaken improving to preserving in eq_zero_of_apply_eq_neg_norm_smul), refuted in the kernel",
+   "expected": "false: the swap [[0,1],[1,0]] is positivity-preserving with norm 1 and eigenvector e0 - e1 for -1",
+   "observed": "negation proved, pure kernel"
+  },
+  {
+   "name": "JentzschControls.twoPointSigned_uniformGap",
+   "kind": "positive control for the uniform gap (kernel [[1,2],[2,1]] on Fin 2, v0 = constant)",
+   "expected": "IsPositivityImproving.exists_norm_apply_le_of_orthogonal yields delta < 3; the eigenvalue -1 on e0 - e1 (orthogonal to the constant) forces delta >= 1",
+   "observed": "proved, pure kernel: exists delta, 1 <= delta < 3, ||signedOp w|| <= delta ||w|| for all w orthogonal to the constant"
+  },
+  {
+   "name": "JentzschControls.uniformGap_fails_for_positivityPreserving",
+   "kind": "mutant (weaken improving to preserving in the uniform gap; also drop 0 <= delta), refuted in the kernel",
+   "expected": "false: the identity on two points is compact, self-adjoint, positivity-preserving; v0 = e0 is a top eigenvector and e1 is orthogonal with ||id e1|| = ||id|| ||e1||, so no delta < 1 works",
+   "observed": "negation proved, pure kernel"
+  }
+ ],
+ "declarations": [
+  "PhysProof.Analysis.IsPositivityImproving.abs_eigenvalue_lt_norm_of_orthogonal",
+  "PhysProof.Analysis.IsPositivityImproving.apply_nonneg",
+  "PhysProof.Analysis.IsPositivityImproving.eq_zero_of_apply_eq_neg_norm_smul",
+  "PhysProof.Analysis.IsPositivityImproving.exists_norm_apply_le_of_orthogonal",
+  "PhysProof.Analysis.IsPositivityImproving.exists_topEigenvector",
+  "PhysProof.Analysis.IsPositivityImproving.topEigenspace_simple",
+  "PhysProof.Analysis.IsPositivityImproving.topEigenvector_ae_pos_of_nonneg",
+  "PhysProof.Analysis.IsPositivityImproving.topEigenvector_ae_pos_or_neg",
+  "PhysProof.Analysis.IsPositivityPreserving",
+  "PhysProof.Analysis.IsPositivityPreserving.abs_apply_le_apply_abs",
+  "PhysProof.Analysis.IsPositivityPreserving.abs_inner_apply_le_inner_apply_abs",
+  "PhysProof.Analysis.IsPositivityPreserving.inner_apply_le_inner_apply_abs",
+  "PhysProof.Analysis.IsPositivityPreserving.topEigenvector_abs",
+  "PhysProof.Analysis.IsPositivityPreserving.topEigenvector_negPart",
+  "PhysProof.Analysis.IsPositivityPreserving.topEigenvector_posPart",
+  "PhysProof.Analysis.Jentzsch.abs_eigenvalue_le_norm",
+  "PhysProof.Analysis.Jentzsch.apply_eq_norm_smul_of_norm_mul_sq_le_inner",
+  "PhysProof.Analysis.Jentzsch.apply_eq_norm_smul_of_rayleigh_eq",
+  "PhysProof.Analysis.Jentzsch.eq_zero_of_inner_eq_zero_of_ae_pos",
+  "PhysProof.Analysis.Jentzsch.exists_eigenvector_abs_eq_norm",
+  "PhysProof.Analysis.Jentzsch.exists_norm_apply_le_of_orthogonal",
+  "PhysProof.Analysis.Jentzsch.inner_eq_integral_mul",
+  "PhysProof.Analysis.Jentzsch.inner_pos_of_ae_pos",
+  "PhysProof.Analysis.Jentzsch.integrable_mul",
+  "PhysProof.Analysis.Jentzsch.negPart_eq_half_smul",
+  "PhysProof.Analysis.Jentzsch.norm_comp_self_of_selfAdjoint",
+  "PhysProof.Analysis.Jentzsch.posPart_eq_half_smul",
+  "PhysProof.Analysis.JentzschControls.ae_apply",
+  "PhysProof.Analysis.JentzschControls.avgOp",
+  "PhysProof.Analysis.JentzschControls.avgOp_apply",
+  "PhysProof.Analysis.JentzschControls.avgOp_inner_self_nonneg",
+  "PhysProof.Analysis.JentzschControls.avgOp_isPositivityImproving",
+  "PhysProof.Analysis.JentzschControls.avgOp_satisfies_hypotheses",
+  "PhysProof.Analysis.JentzschControls.avgOp_selfAdjoint",
+  "PhysProof.Analysis.JentzschControls.coeFn_oneL2",
+  "PhysProof.Analysis.JentzschControls.e",
+  "PhysProof.Analysis.JentzschControls.e_apply",
+  "PhysProof.Analysis.JentzschControls.e_ne_zero",
+  "PhysProof.Analysis.JentzschControls.e_not_both_multiples",
+  "PhysProof.Analysis.JentzschControls.e_sub_ne_zero",
+  "PhysProof.Analysis.JentzschControls.eq_e_combination",
+  "PhysProof.Analysis.JentzschControls.finiteDimensional_two",
+  "PhysProof.Analysis.JentzschControls.idAddAvg",
+  "PhysProof.Analysis.JentzschControls.idAddAvg_apply",
+  "PhysProof.Analysis.JentzschControls.idAddAvg_apply_eq_add",
+  "PhysProof.Analysis.JentzschControls.idAddAvg_isPositivityImproving",
+  "PhysProof.Analysis.JentzschControls.idAddAvg_oneL2",
+  "PhysProof.Analysis.JentzschControls.idAddAvg_two_kernel",
+  "PhysProof.Analysis.JentzschControls.id_isPositivityPreserving",
+  "PhysProof.Analysis.JentzschControls.id_not_isPositivityImproving",
+  "PhysProof.Analysis.JentzschControls.inner_e",
+  "PhysProof.Analysis.JentzschControls.inner_oneL2",
+  "PhysProof.Analysis.JentzschControls.inner_oneL2_pos",
+  "PhysProof.Analysis.JentzschControls.inner_oneL2_two",
+  "PhysProof.Analysis.JentzschControls.inner_two",
+  "PhysProof.Analysis.JentzschControls.isCompactOperator_avgOp",
+  "PhysProof.Analysis.JentzschControls.isCompactOperator_two",
+  "PhysProof.Analysis.JentzschControls.jentzsch_fails_for_positivityPreserving",
+  "PhysProof.Analysis.JentzschControls.negEigenvalue_fails_for_positivityPreserving",
+  "PhysProof.Analysis.JentzschControls.norm_avgOp",
+  "PhysProof.Analysis.JentzschControls.norm_idAddAvg",
+  "PhysProof.Analysis.JentzschControls.norm_idAddAvg_two",
+  "PhysProof.Analysis.JentzschControls.norm_id_two",
+  "PhysProof.Analysis.JentzschControls.norm_oneL2_two_sq",
+  "PhysProof.Analysis.JentzschControls.norm_signedOp",
+  "PhysProof.Analysis.JentzschControls.norm_sq_two",
+  "PhysProof.Analysis.JentzschControls.norm_swapOp",
+  "PhysProof.Analysis.JentzschControls.oneL2",
+  "PhysProof.Analysis.JentzschControls.oneL2_two_apply",
+  "PhysProof.Analysis.JentzschControls.oneL2_two_ne_zero",
+  "PhysProof.Analysis.JentzschControls.signedOp",
+  "PhysProof.Analysis.JentzschControls.signedOp_antisymmetric",
+  "PhysProof.Analysis.JentzschControls.signedOp_apply",
+  "PhysProof.Analysis.JentzschControls.signedOp_isPositivityImproving",
+  "PhysProof.Analysis.JentzschControls.signedOp_kernel",
+  "PhysProof.Analysis.JentzschControls.signedOp_not_hpos",
+  "PhysProof.Analysis.JentzschControls.signedOp_oneL2",
+  "PhysProof.Analysis.JentzschControls.signedOp_selfAdjoint",
+  "PhysProof.Analysis.JentzschControls.simplicity_fails_for_positivityPreserving",
+  "PhysProof.Analysis.JentzschControls.simplicity_fails_without_ne_zero",
+  "PhysProof.Analysis.JentzschControls.swapOp",
+  "PhysProof.Analysis.JentzschControls.swapOp_apply",
+  "PhysProof.Analysis.JentzschControls.swapOp_isPositivityPreserving",
+  "PhysProof.Analysis.JentzschControls.twoPointSigned_control",
+  "PhysProof.Analysis.JentzschControls.twoPointSigned_uniformGap",
+  "PhysProof.Analysis.JentzschControls.twoPoint_satisfies_hypotheses",
+  "PhysProof.Analysis.JentzschControls.twoPoint_topEigenspace",
+  "PhysProof.Analysis.JentzschControls.two_add_apply",
+  "PhysProof.Analysis.JentzschControls.two_ext",
+  "PhysProof.Analysis.JentzschControls.two_smul_apply",
+  "PhysProof.Analysis.JentzschControls.two_zero_apply",
+  "PhysProof.Analysis.JentzschControls.uniformGap_fails_for_positivityPreserving",
+  "PhysProof.Analysis.jentzsch_of_positivityImproving",
+  "PhysProof.Analysis.jentzsch_uniformGap_of_positivityImproving",
+  "PhysProof.Analysis.perronFrobenius_gap_of_positivityImproving"
+ ],
+ "root_import": "PhysProof.Analysis.JentzschSimplicity",
+ "limitations": [
+  "No operator in the repository is shown here to be positivity-improving, compact or self-adjoint. Nothing proves that a lattice/Wilson transfer operator with kernel exp(-beta S) > 0 is positivity-improving, self-adjoint or compact on L2; composing with wilson-transfer-l2-real-pf and continuous-kernel-compact is an integration step.",
+  "perronFrobenius_gap_of_positivityImproving (the spec's composition) inherits hpos from perronFrobenius_simpleLargestEigenvalue. jentzsch_of_positivityImproving and jentzsch_uniformGap_of_positivityImproving remove hpos but still assume compactness and self-adjointness; existence of the top eigenvector and the uniform gap use both. Simplicity, the strict sign, the exclusion of -||T|| and the strict bound on each eigenvalue orthogonal to a given top eigenvector need only positivity improvement.",
+  "abs_eigenvalue_lt_norm_of_orthogonal (and the last conjunct of jentzsch_of_positivityImproving and perronFrobenius_gap_of_positivityImproving) is a strict bound on each eigenvalue separately, not a spectral gap. The uniform gap (some delta < ||T|| with ||T w|| <= delta ||w|| on v0-perp) is jentzsch_uniformGap_of_positivityImproving / IsPositivityImproving.exists_norm_apply_le_of_orthogonal, which use compactness and self-adjointness. No counterexample showing the uniform gap fails without compactness is formalized, and the size ||T|| - delta is not estimated.",
+  "Real scalars only (Lp R 2 mu), matching IsPositivityImproving in PerronFrobenius.lean.",
+  "No Yang-Mills or Wilson mass gap is asserted; the gap is finite-volume operator theory.",
+  "Controls are finite-dimensional (two points) or rank one; they witness non-vacuity and the role of each hypothesis, not any infinite-dimensional transfer operator.",
+  "INTEGRATOR HAND-OFF (refuted record): the docstring of perronFrobenius_simpleLargestEigenvalue, PerronFrobenius.lean lines 429-431 on main b5e30e24c ('The positivity-improving condition (used by the transfer matrix) implies positivity, so this is the appropriate hypothesis for Perron-Frobenius'), is FALSE. It is refuted in the kernel by JentzschControls.signedOp_isPositivityImproving together with JentzschControls.signedOp_not_hpos: the kernel [[1,2],[2,1]] on two points is positivity-improving and not positive as a quadratic form (eigenvalue -1).",
+  "INTEGRATOR HAND-OFF (stale records): PerronFrobenius.lean line 8 (@dashboard desc: 'strict gap proved with simplicity of lambda0 assumed, not derived from positivity-improvement') and line 489 (perronFrobenius_gap docstring: 'that derivation is NOT formalized here; simplicity is assumed, not proved'), plus the honesty note at lines 136-151 ('no declaration connects IsPositivityImproving to any operator'), are out of date once this module lands. Suggested rewording at integration: point to IsPositivityImproving.topEigenspace_simple (simplicity), jentzsch_of_positivityImproving (existence without hpos) and jentzsch_uniformGap_of_positivityImproving (uniform gap). This worker did not edit PerronFrobenius.lean (outside the claim)."
+ ],
+ "uncertainty": "Low for the Lean content: in the repair round the module elaborates against main's current build with lakefile options (lean-check.sh, exit 0, no errors, no warnings) and every one of the 95 public declarations depends only on propext, Classical.choice, Quot.sound. The module carries 24 assert_pure_kernel guards in namespace PhysProof.Analysis (main-theorem layer; the first round's hand-off said 21, the correct first-round count was 20), 20 in JentzschControls, and 10 assert_no_sorry lines. Not run: a full lake build of the integrated tree (the integrator's wrapper build is authoritative), and the dashboard YAML lint over the @dashboard block. The first round's feed events were stored cut at 600 characters (scripts/emit.sh:673), so their caveats were lost; a correction event (calibration, jentzsch_of_positivityImproving, 584 characters) was emitted in the repair round, and every repair-round event was measured under 600 characters before emitting. The 'struggle' event of the first round was accepted with a SCHEMA_WARN (type deprecated in favour of 'stuck'). Name-clash risk at integration is low: the new names live under PhysProof.Analysis.{IsPositivityPreserving, IsPositivityImproving, Jentzsch, JentzschControls} and jentzsch_*_of_positivityImproving.",
+ "events_emitted": 14,
+ "repair_round": {
+  "issues_fixed": [
+   "major (claims): first-round feed events truncated at 600 chars lost their caveats and overstated guard coverage. Fixed by a correction calibration event (584 chars, caveat first) and by measuring every new event under 600 chars.",
+   "minor (claims): receipt did not tell the integrator that PerronFrobenius.lean:429-431 is refuted, nor that line 8 and line 489 are stale. Fixed in limitations (INTEGRATOR HAND-OFF entries).",
+   "minor (claims): 'two-sided gap' named a per-eigenvalue strict bound. Fixed by rewording (header, docstrings of perronFrobenius_gap_of_positivityImproving, abs_eigenvalue_lt_norm_of_orthogonal, jentzsch_of_positivityImproving, twoPointSigned_control) AND by proving the uniform bound the reviewer said was missing: Jentzsch.exists_eigenvector_abs_eq_norm, Jentzsch.exists_norm_apply_le_of_orthogonal, IsPositivityImproving.exists_norm_apply_le_of_orthogonal, jentzsch_uniformGap_of_positivityImproving, with a positive control (twoPointSigned_uniformGap) and a kernel-refuted mutant (uniformGap_fails_for_positivityPreserving).",
+   "minor (claims): @dashboard relevance claimed existence from positivity improvement alone. Reworded: at most one ground state; exactly one when also compact and self-adjoint.",
+   "minor (hand-off): main-theorem-layer assert_pure_kernel count was 20, not 21, in the first round. Corrected in uncertainty."
+  ],
+  "statements_changed": "None weakened. No existing declaration's statement changed; 7 declarations added (4 theorems in the main layer, 3 controls).",
+  "events": "4 repair-round events (calibration jentzsch_of_positivityImproving 584 chars; discovery jentzsch_uniformGap_of_positivityImproving 567; calibration perronFrobenius_simpleLargestEigenvalue 597; proved jentzsch_uniformGap_of_positivityImproving 557), each verified stored untruncated in JOURNAL/events/1061; 10 in the first round; 14 authored in total (emit.sh also auto-generated a celebration figure for the proved event)."
+ }
+}
