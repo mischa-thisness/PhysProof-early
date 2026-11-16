@@ -1,0 +1,11 @@
+--- META/clay-existence-creation-only-2026-11-15/CreationOnlyClayWitness.lean	2026-11-15 17:26:30.136356136 -0700
++++ mutants/M1_drop_nonempty.lean	2026-11-15 17:27:50.819908423 -0700
+@@ -178,7 +178,7 @@
+ set_option backward.isDefEq.respectTransparency false in
+ /-- **Nontrivial** whenever there is a field index: `a†(f̃)Ω ≠ 0` and `⟨Ω, a†(f̃)Ω⟩ = 0`, so it is not
+ a multiple of `Ω`. -/
+-theorem creationOnlyField_isNontrivial [Nonempty FI] :
++theorem creationOnlyField_isNontrivial :
+     (creationOnlyField FI m hm).isNontrivial := by
+   obtain ⟨f, hf⟩ := massShellRestriction_nonzero m hm
+   refine ⟨Classical.arbitrary FI, f, ?_⟩

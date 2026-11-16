@@ -1,0 +1,412 @@
+{
+ "task": "claude-clay-existence-creation-only-witness-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/clay-existence-creation-only-witness-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "META evidence",
+ "informs_decision": "s919-degenerate-restatement-queue",
+ "files": [
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/CreationOnlyClayWitness.lean",
+   "sha256": "6cbb778c3c817703ace93933402221d931a48e2e0f7f776475e792162b221c1e",
+   "lines": 594
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/README.md",
+   "sha256": "1d1dba617ce4406ae4980c2c7deb43177c46f17dda244832fa19a8a63986b466",
+   "lines": 119
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/check.out",
+   "sha256": "13f53765e3da5ab0761df176e03804ba6f13ac6697648376ded5cf6eff387ee9",
+   "lines": 71
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/controls/M1_drop_nonempty.diff",
+   "sha256": "61a0f8b8b329871ee36eba047e7dd322105aac8dd90aff66ff458baa4ef95ac9",
+   "lines": 11
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/controls/M1_drop_nonempty.out",
+   "sha256": "3849e87d3ea18b452c48aac69d356c4170ad0266d9596b9d888bd0ef6b608e45",
+   "lines": 86
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/controls/M2_spinRep_zero.diff",
+   "sha256": "196b32afc4f3bc8ffe4db0d7fdade1e089db1cb2deecc97c88624527d2c3ece0",
+   "lines": 11
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/controls/M2_spinRep_zero.out",
+   "sha256": "c4c7bcf93e07ab8547ab7601730689f6c39680aae2a86af3123656ae8d7cbb7c",
+   "lines": 140
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/controls/M3_unpinned_Df.diff",
+   "sha256": "7332039602b7fee5414e9f00699d741567fd006148d6ab875c2546ca0866189d",
+   "lines": 12
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/controls/M3_unpinned_Df.out",
+   "sha256": "2a091722733e671a0409b3fce5a4326fb28c42eea72200cf61f18d797a4e1b10",
+   "lines": 83
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/controls/M4_symmetric_claim.diff",
+   "sha256": "ec8c676c4931d7ea9deb284dfef65d40372a517b5cb059fbac31af38dfdad07a",
+   "lines": 12
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/controls/M4_symmetric_claim.out",
+   "sha256": "dea4009af7d9bc6cfc74a7a0fa47f1609c3a406b9b8b3363c65803669f470f2d",
+   "lines": 79
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/controls/M5_gap_above_2pim.diff",
+   "sha256": "5d03d43731b088e5455b2bc09e0b1517de202503a23a41d6f110ce1f04b6224a",
+   "lines": 11
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/controls/M5_gap_above_2pim.out",
+   "sha256": "d9c59250632ed157dbd50bc6a2f6bf76578a971fedb301021b73f5ab7fb78c19",
+   "lines": 103
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/controls/M6_unshifted_action.diff",
+   "sha256": "b37dfabf64b18336e2d2ef2b09caa1c97ab65ae64aa64597e3467e25ba406200",
+   "lines": 11
+  },
+  {
+   "path": "META/clay-existence-creation-only-2026-11-15/controls/M6_unshifted_action.out",
+   "sha256": "5867a60fe07be0fa6c52b2f358b0c494fb6224f40f81813b4b5fd4027501f53a",
+   "lines": 113
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-clay-existence-creation-only-witness-2026-11-15 META/clay-existence-creation-only-2026-11-15/CreationOnlyClayWitness.lean",
+   "exit_code": 0,
+   "output_tail": " Classical.choice,\n PhysProof.compact_simple_classification,\n Quot.sound]\n'ClayCreationOnly.hermitian_clay_type_false' depends on axioms: [propext,\n Classical.choice,\n PhysProof.compact_simple_classification,\n Quot.sound]\n'PhysProof.yang_mills_existence_and_mass_gap_unconditional' depends on axioms: [propext,\n Classical.choice,\n PhysProof.compact_simple_classification,\n PhysProof.constructive_yang_mills_existence_axiom,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-clay-existence-creation-only-witness-2026-11-15 .scratch-work/mutants/M1_drop_nonempty.lean  (main file with one edit: drop [Nonempty FI] from creationOnlyField_isNontrivial; diff in META/clay-existence-creation-only-2026-11-15/controls/M1_drop_nonempty.diff)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/mutants/M1_drop_nonempty.lean:184:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n.scratch-work/mutants/M1_drop_nonempty.lean:560:0: error: assert_pure_kernel failed: 'ClayCreationOnly.creationOnlyField_isNontrivial' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\n.scratch-work/mutants/M1_drop_nonempty.lean:570:0: error: assert_pure_kernel failed: 'ClayCreationOnly.creationOnlyField_not_fieldsSymmetric' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\n.scratch-work/mutants/M1_drop_nonempty.lean:582:0: error: ClayCreationOnly.existsVanishingTwoPointTheory contains sorry"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-clay-existence-creation-only-witness-2026-11-15 .scratch-work/mutants/M2_spinRep_zero.lean  (main file with one edit: spinRep := fun _ _ _ => 0; diff in META/clay-existence-creation-only-2026-11-15/controls/M2_spinRep_zero.diff)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/mutants/M2_spinRep_zero.lean:110:4: error: 'change' tactic failed, pattern\n.scratch-work/mutants/M2_spinRep_zero.lean:559:0: error: assert_pure_kernel failed: 'ClayCreationOnly.creationOnlyField' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\n.scratch-work/mutants/M2_spinRep_zero.lean:560:0: error: assert_pure_kernel failed: 'ClayCreationOnly.creationOnlyField_isNontrivial' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\n.scratch-work/mutants/M2_spinRep_zero.lean:561:0: error: assert_pure_kernel failed: 'ClayCreationOnly.creationOnlyField_hasMassGap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-clay-existence-creation-only-witness-2026-11-15 .scratch-work/mutants/M3_unpinned_Df.lean  (main file with one edit: Df := f instead of hEL.2 f in clay_of_vanishing_twoPoint; diff in META/clay-existence-creation-only-2026-11-15/controls/M3_unpinned_Df.diff)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/mutants/M3_unpinned_Df.lean:424:21: error: Type mismatch\n.scratch-work/mutants/M3_unpinned_Df.lean:580:0: error: ClayCreationOnly.clay_of_vanishing_twoPoint contains sorry\n.scratch-work/mutants/M3_unpinned_Df.lean:582:0: error: ClayCreationOnly.constructive_yang_mills_existence_axiom_type_inhabited contains sorry\n.scratch-work/mutants/M3_unpinned_Df.lean:583:0: error: ClayCreationOnly.clay_conclusion_SO5_quadAction contains sorry"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-clay-existence-creation-only-witness-2026-11-15 .scratch-work/mutants/M4_symmetric_claim.lean  (main file with one edit: FieldsSymmetric (creationOnlyField Unit 1 one_pos) via creation_adjoint_of_finite; diff in META/clay-existence-creation-only-2026-11-15/controls/M4_symmetric_claim.diff)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/mutants/M4_symmetric_claim.lean:529:17: error: Type mismatch"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-clay-existence-creation-only-witness-2026-11-15 .scratch-work/mutants/M5_gap_above_2pim.lean  (main file with one edit: creationOnlyField_hasMassGap at 2*pi*m + 1; diff in META/clay-existence-creation-only-2026-11-15/controls/M5_gap_above_2pim.diff)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/mutants/M5_gap_above_2pim.lean:176:2: error: Type mismatch\n.scratch-work/mutants/M5_gap_above_2pim.lean:440:37: error: Application type mismatch: The argument\n.scratch-work/mutants/M5_gap_above_2pim.lean:514:2: error: Type mismatch: After simplification, term\n.scratch-work/mutants/M5_gap_above_2pim.lean:561:0: error: assert_pure_kernel failed: 'ClayCreationOnly.creationOnlyField_hasMassGap' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-clay-existence-creation-only-witness-2026-11-15 .scratch-work/mutants/M6_unshifted_action.lean  (main file with one edit: quadAction without the 1 + shift; diff in META/clay-existence-creation-only-2026-11-15/controls/M6_unshifted_action.diff)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/mutants/M6_unshifted_action.lean:301:37: error: unsolved goals\n.scratch-work/mutants/M6_unshifted_action.lean:349:2: error: linarith failed to find a contradiction\n.scratch-work/mutants/M6_unshifted_action.lean:351:46: error: unsolved goals\n.scratch-work/mutants/M6_unshifted_action.lean:572:0: error: assert_pure_kernel failed: 'ClayCreationOnly.isEulerLagrangeOpOf_quadAction' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed)."
+  }
+ ],
+ "axioms": {
+  "ClayCreationOnly.creationOnlyField": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.creationOnlyField_isNontrivial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.creationOnlyField_hasMassGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.creationOnlyField_hasMassGap_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.creationOnlyField_vacuum_inner_field": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.creationOnlyField_twoPoint_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.creationOnlyField_smearedWightmanFunction_cons": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.creationOnlyField_not_isNontrivial_of_isEmpty": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.exists_twoPoint_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.not_schwingerDyson_id_of_symmetric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.freeWightman_fieldsSymmetric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.creationOnlyField_not_fieldsSymmetric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.freeWightman_twoPoint_not_identically_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.isEulerLagrangeOpOf_quadAction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.quadAction_boundedBelow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.quadAction_minimizer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.quadAction_nontrivial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.no_symmetric_theory_hasClassicalLimit_quadAction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.freeWightman_not_hasClassicalLimit_quadAction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.clay_of_vanishing_twoPoint": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.yangMillsFieldContent_nonempty": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.existsVanishingTwoPointTheory": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.constructive_yang_mills_existence_axiom_type_inhabited": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.clay_conclusion_SO5_quadAction": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "ClayCreationOnly.hermitian_clay_type_false": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "PhysProof.yang_mills_existence_and_mass_gap_unconditional": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "PhysProof.constructive_yang_mills_existence_axiom",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "M1_drop_nonempty",
+   "kind": "mutant (must fail to compile)",
+   "expected": "fail: Nonempty FI not synthesizable",
+   "observed": "exit 1; first error: .scratch-work/mutants/M1_drop_nonempty.lean:184:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+  },
+  {
+   "name": "M2_spinRep_zero",
+   "kind": "mutant (must fail to compile)",
+   "expected": "fail: covariance proof",
+   "observed": "exit 1; first error: .scratch-work/mutants/M2_spinRep_zero.lean:110:4: error: 'change' tactic failed, pattern"
+  },
+  {
+   "name": "M3_unpinned_Df",
+   "kind": "mutant (must fail to compile)",
+   "expected": "fail: pin f x = D(f)(x) not rfl",
+   "observed": "exit 1; first error: .scratch-work/mutants/M3_unpinned_Df.lean:424:21: error: Type mismatch"
+  },
+  {
+   "name": "M4_symmetric_claim",
+   "kind": "mutant (must fail to compile)",
+   "expected": "fail: type mismatch (a vs a-dagger)",
+   "observed": "exit 1; first error: .scratch-work/mutants/M4_symmetric_claim.lean:529:17: error: Type mismatch"
+  },
+  {
+   "name": "M5_gap_above_2pim",
+   "kind": "mutant (must fail to compile)",
+   "expected": "fail: type mismatch against freeWightman_hasMassGap",
+   "observed": "exit 1; first error: .scratch-work/mutants/M5_gap_above_2pim.lean:176:2: error: Type mismatch"
+  },
+  {
+   "name": "M6_unshifted_action",
+   "kind": "mutant (must fail to compile)",
+   "expected": "fail: quadAction_ge_one / quadAction_nontrivial (documents the shift; refutes nothing)",
+   "observed": "exit 1; first error: .scratch-work/mutants/M6_unshifted_action.lean:301:37: error: unsolved goals"
+  },
+  {
+   "name": "creationOnlyField_not_isNontrivial_of_isEmpty",
+   "kind": "kernel-proved negative control",
+   "expected": "no index => not nontrivial",
+   "observed": "proved, kernel three"
+  },
+  {
+   "name": "example: not hasMassGap (3*pi) for creationOnlyField Unit 1",
+   "kind": "kernel-proved negative control",
+   "expected": "copied gap is sharp at 2*pi*m",
+   "observed": "proved"
+  },
+  {
+   "name": "freeWightman_twoPoint_not_identically_zero",
+   "kind": "kernel-proved negative control",
+   "expected": "the real free field fails s919's vanishing hypothesis",
+   "observed": "proved, kernel three"
+  },
+  {
+   "name": "freeWightman_fieldsSymmetric",
+   "kind": "positive control (non-vacuity of FieldsSymmetric)",
+   "expected": "the Segal free field is symmetric",
+   "observed": "proved, kernel three"
+  },
+  {
+   "name": "creationOnlyField_not_fieldsSymmetric",
+   "kind": "kernel-proved negative control",
+   "expected": "creation-only field is not symmetric",
+   "observed": "proved, kernel three"
+  },
+  {
+   "name": "freeWightman_not_hasClassicalLimit_quadAction",
+   "kind": "kernel-proved negative control",
+   "expected": "real free field fails the conclusion at S = 1 + 1/2 int psi^2, D = id",
+   "observed": "proved, kernel three"
+  },
+  {
+   "name": "hermitian_clay_type_false",
+   "kind": "kernel-proved refutation of the hermitian variant",
+   "expected": "axiom type + FieldsSymmetric conjunct is false at universe 0",
+   "observed": "proved; closure kernel three + compact_simple_classification"
+  },
+  {
+   "name": "example: isEulerLagrangeOpOf_const non-vacuity",
+   "kind": "non-vacuity of the axiom's hypotheses",
+   "expected": "constant action 1, D = 0 meets all four",
+   "observed": "proved"
+  },
+  {
+   "name": "assert_uses_axiom_matching yang_mills_existence_and_mass_gap_unconditional uses constructive_yang_mills_existence_axiom",
+   "kind": "positive control for the assert_not_axiom pins",
+   "expected": "in-tree headline proof uses the axiom",
+   "observed": "passes"
+  },
+  {
+   "name": "assert_not_axiom constructive_yang_mills_existence_axiom_type_inhabited uses constructive_yang_mills_existence_axiom",
+   "kind": "guard",
+   "expected": "our proof of the axiom's type does not use it",
+   "observed": "passes"
+  }
+ ],
+ "declarations": [
+  "ClayCreationOnly.ExistsVanishingTwoPointTheory",
+  "ClayCreationOnly.FieldsSymmetric",
+  "ClayCreationOnly.clay_conclusion_SO5_quadAction",
+  "ClayCreationOnly.clay_of_vanishing_twoPoint",
+  "ClayCreationOnly.constructive_yang_mills_existence_axiom_type_inhabited",
+  "ClayCreationOnly.creationOnlyField",
+  "ClayCreationOnly.creationOnlyField_fieldMap_apply",
+  "ClayCreationOnly.creationOnlyField_hasMassGap",
+  "ClayCreationOnly.creationOnlyField_hasMassGap_iff",
+  "ClayCreationOnly.creationOnlyField_isNontrivial",
+  "ClayCreationOnly.creationOnlyField_not_fieldsSymmetric",
+  "ClayCreationOnly.creationOnlyField_not_isNontrivial_of_isEmpty",
+  "ClayCreationOnly.creationOnlyField_smearedWightmanFunction_cons",
+  "ClayCreationOnly.creationOnlyField_twoPoint_zero",
+  "ClayCreationOnly.creationOnlyField_vacuum",
+  "ClayCreationOnly.creationOnlyField_vacuum_inner_field",
+  "ClayCreationOnly.existsVanishingTwoPointTheory",
+  "ClayCreationOnly.exists_twoPoint_ne_zero",
+  "ClayCreationOnly.freeWightman_fieldsSymmetric",
+  "ClayCreationOnly.freeWightman_not_hasClassicalLimit_quadAction",
+  "ClayCreationOnly.freeWightman_twoPoint_not_identically_zero",
+  "ClayCreationOnly.hasDerivAt_quadratic",
+  "ClayCreationOnly.hermitian_clay_type_false",
+  "ClayCreationOnly.idOp",
+  "ClayCreationOnly.integrable_schwartz_mul",
+  "ClayCreationOnly.isEulerLagrangeOpOf_quadAction",
+  "ClayCreationOnly.no_symmetric_theory_hasClassicalLimit_quadAction",
+  "ClayCreationOnly.not_schwingerDyson_id_of_symmetric",
+  "ClayCreationOnly.quadAction",
+  "ClayCreationOnly.quadAction_boundedBelow",
+  "ClayCreationOnly.quadAction_ge_one",
+  "ClayCreationOnly.quadAction_line",
+  "ClayCreationOnly.quadAction_minimizer",
+  "ClayCreationOnly.quadAction_nontrivial",
+  "ClayCreationOnly.quadAction_zero",
+  "ClayCreationOnly.yangMillsFieldContent_nonempty"
+ ],
+ "root_import": null,
+ "limitations": [
+  "Nothing is proved about Yang-Mills: the witness is a free non-hermitian scalar field on Fin 4 x Fin (lieDim G), and lieDim is group-independent (s918/s919).",
+  "The Clay-type theorem's closure names PhysProof.compact_simple_classification: it is in the axiom's own type through lieDim, and lieDim_pos uses it to make the index type nonempty. No proof of that exact type can avoid it.",
+  "spinRep is the Kronecker delta for every index type; WightmanTheory does not require spinRep to be an SL(2,C) representation, so this passes the type.",
+  "WightmanTheory has no field for hermiticity, linearity or tempered continuity of f -> phi(f), or cyclicity of the vacuum; none is checked or added here. FieldsSymmetric is a predicate local to this META file and is not proposed as a structure field.",
+  "The hermitian refutation is at one admissible input (S = 1 + 1/2 int psi^2, D = id), at universe 0, with G = SO(5); it shows a hermiticity requirement would make the axiom false, not what the right restatement is.",
+  "META only: no in-tree statement, axiom, count, store or root import is changed; the axiom is not retired or relabelled.",
+  "The pre-commit hook printed a .sorry-db drift WARN (non-blocking) on the first commit; no tracked store was touched by this task."
+ ],
+ "uncertainty": "Low for the kernel facts (all checked, exit 0, no warnings). The check runs lean against main's .lake build at b5e30e24c via lean-check.sh, sound only while main's oleans match origin/main. Classification wording (DEGENERATE_TRUE relative to compact_simple_classification) is my reading of s919's vocabulary; the disposition is Mischa's.",
+ "events_emitted": 10
+}

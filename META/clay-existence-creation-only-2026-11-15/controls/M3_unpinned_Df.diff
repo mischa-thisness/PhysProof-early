@@ -1,0 +1,12 @@
+--- META/clay-existence-creation-only-2026-11-15/CreationOnlyClayWitness.lean	2026-11-15 17:26:30.136356136 -0700
++++ mutants/M3_unpinned_Df.lean	2026-11-15 17:27:50.820050168 -0700
+@@ -421,8 +421,7 @@
+   refine ⟨H, i1, i2, i3, qft, hnt, hgap, hBoundedBelow, hMinimizer, hNontrivial, ?_⟩
+   dsimp only [schwingerDysonCondition]
+   intro i f g
+-  obtain ⟨Df, hDf⟩ := hEL.2 f
+-  exact ⟨Df, hDf, hW i Df g⟩
++  exact ⟨f, fun x => rfl, hW i f g⟩
+ 
+ /-- The Yang–Mills field-index type is inhabited: `lieDim G > 0`. This is where
+ `compact_simple_classification` enters a proof (it is already in the type, through `lieDim`). -/
