@@ -1,0 +1,544 @@
+{
+ "task": "claude-rapid-decrease-nuclear-2026-11-15",
+ "item_id": "rapid-decrease-nuclear",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/rapid-decrease-nuclear-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "status": "partial",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+   "sha256": "459205ead9a101dc4e504b169630427b9bd7fc05165dd40dcdaf44e1c2775439",
+   "lines": 792
+  }
+ ],
+ "root_import": "PhysProof.Analysis.Measure.RapidDecreaseNuclear",
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-nuclear-2026-11-15 PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+   "exit_code": 0,
+   "output_tail": "not_finiteDimensional : ¬FiniteDimensional ℝ RapidDecrease\ncontinuous_ell2Cov_self : Continuous fun f ↦ (ell2Cov f) f\n'PhysProof.isHilbertNuclear_rapidDecrease' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.separableSpace_rapidDecrease' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.minlos_rapidDecrease' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.minlos_rankOneGaussian' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.not_isHilbertSchmidtEmbedding_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.RapidDecrease.not_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.continuous_ell2Cov_self' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "note": "final check of the committed module; zero warnings, zero errors; 23 assert_pure_kernel and 4 assert_no_sorry guards pass"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-nuclear-2026-11-15 .scratch-work/AxiomsAll.lean",
+   "exit_code": 0,
+   "output_tail": "78 '#print axioms' lines (71 declarations plus the module's own 7), every one: [propext, Classical.choice, Quot.sound]",
+   "note": "scratch copy of the module with '#print axioms' appended for every theorem and def; not committed"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rapid-decrease-nuclear-2026-11-15 .scratch-work/WhiteNoiseIntegration.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.minlos_whiteNoise_rapidDecrease' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.minlos_whiteNoise_rapidDecrease_unique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "note": "INTEGRATION EVIDENCE ONLY, not delivered: a scratch file concatenating GaussianCylindrical.lean read via 'git show claude/gaussian-cylindrical-minlos-2026-11-15' (commit 64ba7cf98) with this module, then 'CylindricalMeasure.minlos_gaussian ell2Cov ell2Cov_symm ell2Cov_nonneg continuous_ell2Cov_self' and the matching minlos_gaussian_unique term. Both elaborate with pure-kernel axioms. The delivered module does not import the sibling file (not on main)."
+  }
+ ],
+ "axioms": {
+  "PhysProof.rapidWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rapidWeight_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rapidWeight_succ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rapidWeight_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rapidDecreaseSubmodule": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mem_rapidDecreaseSubmodule_of_eventually_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.seq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.memℓp_weight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.mk": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.seq_mk": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.seq_add": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.seq_sub": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.seq_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.seq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.seq_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.ext": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.seqLinear": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.weightLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.weightLp_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.lp_norm_sq_eq_tsum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.lp_summable_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.inner_single_single": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.weight_sq_shift": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.summable_inv_succ_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rapidSeminorm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rapidSeminorm_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rapidSeminorm_sq_eq_tsum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.instTopologicalSpace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.withSeminorms_rapidSeminorm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.continuous_weightLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rapidSeminorm_isHilbertian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rapidSeminorm_innerProd": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.orthonormal_weightLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rapidSeminorm_mono": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rapidSeminorm_monotone": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rapidSeminorm_isHilbertSchmidtEmbedding": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.isHilbertNuclear_rapidDecrease": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.truncSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.ratSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.ratSeq_seq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.exists_ratSeq_near": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.separableSpace_rapidDecrease": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rapidSeminorm_zero_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.minlos_rapidDecrease": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.unitSeq_seq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.weightLp_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.weightLp_normalized_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.rapidSeminorm_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.linearIndependent_unitSeq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.not_finiteDimensional": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.not_isHilbertSchmidtEmbedding_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.not_rapidSeminorm_succ_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.not_isHilbertSchmidtEmbedding_reverse": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ell2Cov": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ell2Cov_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ell2Cov_eq_tsum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ell2Cov_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ell2Cov_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ell2Cov_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.continuous_ell2Cov_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.coord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.coord_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.RapidDecrease.continuous_coord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.comapLinear": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.charFn_comapLinear": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rankOneGaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.rankOneGaussian_charFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.continuous_rankOneGaussian_charFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.minlos_rankOneGaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "not_isHilbertSchmidtEmbedding_self",
+   "kind": "negative (kernel theorem)",
+   "expected": "the identity p_k -> p_k is NOT Hilbert-Schmidt, so the index shift in rapidSeminorm_isHilbertSchmidtEmbedding is load-bearing",
+   "observed": "proved: the p_k-orthonormal vectors (n+1)^(-k) delta_n, n < m, give sum p_k(e_i)^2 = m > C for m = ceil(C)+1; axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "not_isHilbertSchmidtEmbedding_reverse / not_rapidSeminorm_succ_le",
+   "kind": "negative (kernel theorem)",
+   "expected": "p_(k+1) <= p_k fails, so the embedding cannot be reversed",
+   "observed": "proved at delta_1: p_(k+1)(delta_1) = 2^(k+1) > 2^k = p_k(delta_1)"
+  },
+  {
+   "name": "RapidDecrease.not_finiteDimensional",
+   "kind": "non-degeneracy (kernel theorem)",
+   "expected": "the nuclear instance is genuinely infinite-dimensional (not isHilbertNuclear_real in disguise)",
+   "observed": "proved: unit sequences are linearly independent (via seqLinear and Pi.linearIndependent_single_one)"
+  },
+  {
+   "name": "T2Space RapidDecrease / rapidSeminorm_zero_eq_zero_iff",
+   "kind": "non-degeneracy (kernel theorem)",
+   "expected": "the seminorm topology is not indiscrete; p_0 is a norm",
+   "observed": "proved; {0} = p_0^(-1)({0}) is closed by continuity of p_0"
+  },
+  {
+   "name": "minlos_rankOneGaussian",
+   "kind": "positive instantiation (kernel theorem)",
+   "expected": "minlos_rapidDecrease applies to a non-trivial cylindrical measure on s and yields a measure different from delta_0",
+   "observed": "proved for rankOneGaussian (pull-back of in-tree gaussianLine along a -> a_0); characteristic functional at delta_0 is exp(-1/2) != 1. Degenerate rank-one Gaussian, disclosed as a control, not white noise"
+  },
+  {
+   "name": "concrete examples",
+   "kind": "positive instantiation",
+   "expected": "p_2(delta_3) = 16, p_0(delta_5) = 1, ell2Cov(delta_1,delta_1) = 1, ell2Cov(delta_1,delta_2) = 0, topology instance is the seminorm topology by rfl, the four Minlos instances are found by type-class search",
+   "observed": "all 'example' declarations elaborate in the final check"
+  },
+  {
+   "name": "MutantShift (scratch)",
+   "kind": "negative (compile mutant)",
+   "expected": "replacing (rapidSeminorm (k+1)).IsHilbertSchmidtEmbedding (rapidSeminorm k) by the same-index statement must fail",
+   "observed": "exit 1. .scratch-work/MutantShift.lean:334:10: error: Application type mismatch: The argument |   rapidSeminorm_mono k | has type |   rapidSeminorm k ≤ rapidSeminorm (k + 1) | but is expected to have type |   rapidSeminorm k ≤ rapidSeminorm k | in the application |   And.intro (rapidSeminorm_mono k) | ... and the guards trip: 'assert_pure_kernel failed: PhysProof.isHilbertNuclear_rapidDecrease depends on non-standard axiom(s) [sorryAx]'"
+  },
+  {
+   "name": "MutantEta (scratch)",
+   "kind": "negative (compile mutant)",
+   "expected": "rounding tolerance eta := eps (dropping the 2(N+1)(N+1)^K denominator) must break the head estimate of exists_ratSeq_near",
+   "observed": "exit 1. unsolved goal 'W * eps * 2 * (N + 1) = eps' at the identity W*eta = eps/(2(N+1)); guards then report separableSpace_rapidDecrease and minlos_rapidDecrease contain sorry"
+  },
+  {
+   "name": "MutantAbbrev + WallDef/WallAbbrev (scratch)",
+   "kind": "design probe",
+   "expected": "the def wall (def RapidDecrease, not abbrev) keeps the pointwise subtype topology from being an instance on s",
+   "observed": "abbrev version still compiles (exit 0: the seminorm instance is declared later and wins), but with that instance removed '#synth TopologicalSpace RapidDecrease' finds instTopologicalSpaceSubtype in the abbrev version and fails to synthesize in the def version (exit 1, 'failed to synthesize TopologicalSpace RapidDecrease'). So the wall is not load-bearing for this file's proofs; it prevents a second, non-defeq topology instance downstream."
+  }
+ ],
+ "declarations": [
+  "PhysProof.rapidWeight",
+  "PhysProof.rapidWeight_pos",
+  "PhysProof.rapidWeight_succ",
+  "PhysProof.rapidWeight_le",
+  "PhysProof.rapidDecreaseSubmodule",
+  "PhysProof.mem_rapidDecreaseSubmodule_of_eventually_zero",
+  "PhysProof.RapidDecrease",
+  "PhysProof.RapidDecrease.seq",
+  "PhysProof.RapidDecrease.memℓp_weight",
+  "PhysProof.RapidDecrease.mk",
+  "PhysProof.RapidDecrease.seq_mk",
+  "PhysProof.RapidDecrease.seq_add",
+  "PhysProof.RapidDecrease.seq_sub",
+  "PhysProof.RapidDecrease.seq_neg",
+  "PhysProof.RapidDecrease.seq_zero",
+  "PhysProof.RapidDecrease.seq_smul",
+  "PhysProof.RapidDecrease.ext",
+  "PhysProof.RapidDecrease.seqLinear",
+  "PhysProof.RapidDecrease.weightLp",
+  "PhysProof.RapidDecrease.weightLp_apply",
+  "PhysProof.RapidDecrease.lp_norm_sq_eq_tsum",
+  "PhysProof.RapidDecrease.lp_summable_sq",
+  "PhysProof.RapidDecrease.inner_single_single",
+  "PhysProof.RapidDecrease.weight_sq_shift",
+  "PhysProof.RapidDecrease.summable_inv_succ_sq",
+  "PhysProof.rapidSeminorm",
+  "PhysProof.rapidSeminorm_apply",
+  "PhysProof.rapidSeminorm_sq_eq_tsum",
+  "PhysProof.RapidDecrease.instTopologicalSpace",
+  "PhysProof.withSeminorms_rapidSeminorm",
+  "PhysProof.continuous_weightLp",
+  "PhysProof.rapidSeminorm_isHilbertian",
+  "PhysProof.rapidSeminorm_innerProd",
+  "PhysProof.orthonormal_weightLp",
+  "PhysProof.rapidSeminorm_mono",
+  "PhysProof.rapidSeminorm_monotone",
+  "PhysProof.rapidSeminorm_isHilbertSchmidtEmbedding",
+  "PhysProof.isHilbertNuclear_rapidDecrease",
+  "PhysProof.RapidDecrease.truncSeq",
+  "PhysProof.RapidDecrease.ratSeq",
+  "PhysProof.RapidDecrease.ratSeq_seq",
+  "PhysProof.RapidDecrease.exists_ratSeq_near",
+  "PhysProof.separableSpace_rapidDecrease",
+  "PhysProof.rapidSeminorm_zero_eq_zero_iff",
+  "PhysProof.minlos_rapidDecrease",
+  "PhysProof.RapidDecrease.unitSeq",
+  "PhysProof.RapidDecrease.unitSeq_seq",
+  "PhysProof.RapidDecrease.weightLp_unitSeq",
+  "PhysProof.RapidDecrease.weightLp_normalized_unitSeq",
+  "PhysProof.RapidDecrease.rapidSeminorm_unitSeq",
+  "PhysProof.RapidDecrease.linearIndependent_unitSeq",
+  "PhysProof.RapidDecrease.not_finiteDimensional",
+  "PhysProof.not_isHilbertSchmidtEmbedding_self",
+  "PhysProof.not_rapidSeminorm_succ_le",
+  "PhysProof.not_isHilbertSchmidtEmbedding_reverse",
+  "PhysProof.ell2Cov",
+  "PhysProof.ell2Cov_apply",
+  "PhysProof.ell2Cov_eq_tsum",
+  "PhysProof.ell2Cov_symm",
+  "PhysProof.ell2Cov_self",
+  "PhysProof.ell2Cov_nonneg",
+  "PhysProof.continuous_ell2Cov_self",
+  "PhysProof.RapidDecrease.coord",
+  "PhysProof.RapidDecrease.coord_apply",
+  "PhysProof.RapidDecrease.continuous_coord",
+  "PhysProof.CylindricalMeasure.comapLinear",
+  "PhysProof.CylindricalMeasure.charFn_comapLinear",
+  "PhysProof.rankOneGaussian",
+  "PhysProof.rankOneGaussian_charFn",
+  "PhysProof.continuous_rankOneGaussian_charFn",
+  "PhysProof.minlos_rankOneGaussian"
+ ],
+ "targets": {
+  "NEW RapidDecrease, rapidSeminorm k, topology via moduleFilterBasis (WithSeminorms by construction)": "DONE (RapidDecrease, rapidSeminorm, RapidDecrease.instTopologicalSpace, withSeminorms_rapidSeminorm := ⟨rfl⟩)",
+  "NEW Hilbert-Schmidt embeddings via Bessel; isHilbertNuclear_rapidDecrease; separableSpace_rapidDecrease": "DONE (rapidSeminorm_isHilbertSchmidtEmbedding, isHilbertNuclear_rapidDecrease, separableSpace_rapidDecrease; both also instances)",
+  "NEW minlos_extension specialised here": "DONE (minlos_rapidDecrease; instantiated non-trivially by minlos_rankOneGaussian)",
+  "white-noise Gaussian corollary with gaussian-cylindrical-minlos": "GAP: GaussianCylindrical.lean is another worker's file, not on main, so it cannot be imported. Its three hypotheses are delivered (ell2Cov_symm, ell2Cov_nonneg, continuous_ell2Cov_self); the corollary is the one-line term 'CylindricalMeasure.minlos_gaussian ell2Cov ell2Cov_symm ell2Cov_nonneg continuous_ell2Cov_self', verified to elaborate in a scratch merge with the sibling branch at 64ba7cf98."
+ },
+ "limitations": [
+  "No Schwartz-space claim: the Hermite isomorphism S(R) = s is not formalized (Mathlib has no Hermite-function basis of L2(R)); ell2Cov is called white-noise covariance only through that unformalized isomorphism, and the docstrings say so.",
+  "Completeness (Frechet property) of s is not proved; IsHilbertNuclear and the in-tree Minlos theorem do not require it.",
+  "The dual WeakDual R RapidDecrease carries the cylinder sigma-algebra of CylindricalBasic.lean; no Borel/Radon statement, and the dual is not identified with slowly increasing sequences.",
+  "The seminorms are the l2-weighted (Hilbertian) ones; equivalence with the classical sup-weighted seminorms is not proved.",
+  "The white-noise corollary is not stated in the delivered module (see targets); it needs an integration follow-up once GaussianCylindrical.lean lands.",
+  "minlos_rankOneGaussian is a degenerate rank-one Gaussian (randomness on one coordinate), used only as a non-vacuity control.",
+  "CylindricalMeasure.comapLinear (pull-back along a linear map) is a small general construction added here under PhysProof.CylindricalMeasure; no name collision on main or on any 2026-11-15 worker branch at time of check."
+ ],
+ "uncertainty": "Low for the delivered theorems: one file, final check exit 0 with zero warnings, every declaration's axioms are exactly propext, Classical.choice, Quot.sound. The checks ran against main's build through lean-check.sh (sound while main's oleans match origin/main). Medium for the white-noise follow-up: verified only against the sibling branch at 64ba7cf98; if that file's minlos_gaussian signature changes before integration, the one-liner must be re-checked.",
+ "events_emitted": 9,
+ "commits": [
+  "ea33153fbcba9945557ff4be71c4468faac73db2"
+ ]
+}
