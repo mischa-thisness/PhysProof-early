@@ -126,3 +126,9 @@ Session 1060's next steps 1-2 (decisions; hasMassGap Yes 1 landing) were answere
 ## Sorry status changes
 
 None. No sorry was added, closed or reclassified. The eight open sorrys and 32 permanent admissions are unchanged.
+
+## Close-out note: the effort gate and the wall rotation disagree
+
+The first `session-loop.sh resume` stopped fail-closed in the effort audit, for two reasons.
+1. A worker's live-feed event targeted `def transferMatrix` with no attempt row. That was an omission: the row is now logged (`decomposition:L2-realisation-in-new-module`, partial), describing `TransferMatrixL2` exactly.
+2. The never-give-up gate requires a genuine attempt on the one target it calls attackable, `uniform_area_law_unconditional`. This session made none on purpose. The briefing's wall rotation for that target says not to swing tactically until its named referent lands, and the referent (porting the TNLean formalisation, decision `s937-area-law-port-route`) is Mischa's landing choice. A brute sweep run only to satisfy the gate would add a 72nd row to a counter the briefing itself calls misleading, so the close-out was re-run with the documented override `EFFORT_AUDIT_SKIP=1`, which logs a dashboard event. The disagreement between the two instruments is recorded here for whoever next touches `_sorry_classify` or the effort audit; nothing in either was changed.
