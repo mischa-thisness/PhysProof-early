@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalTransfer.lean",
-   "sha256": "7cc165439764a48e4cc2952c8093bb7ce85262a167440f3974e88b847d43c778",
-   "lines": 1140
+   "sha256": "451e6d76dafc1e5c80715f4b8c035918359053cc71eaa7bd7cfd0d6141d70003",
+   "lines": 1181
   }
  ],
  "checks": [
@@ -43,6 +43,22 @@
    "command": "python3 scripts/detect-docstring-kind-mismatch.py (filtered to this module)",
    "exit_code": 0,
    "output_tail": "0 hits in WilsonTemporalTransfer.lean"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-gauge-transfer-2026-11-15 PhysProof/Physics/QFT/Constructive/WilsonTemporalTransfer.lean",
+   "exit_code": 0,
+   "output_tail": " Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTemporalTransfer.temporalOSKernelDecomposition_ne_trivial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTemporalTransfer.kineticAction_one_centerSlice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "note": "repair round: no errors, no warnings; 15 #print axioms lines, all [propext, Classical.choice, Quot.sound]; 23 assert_no_sorry and 51 assert_pure_kernel guards passed; #check shows centerSlice : (ds L : Nat) -> Slice 2 ds L and kineticAction_one_centerSlice with only [NeZero L]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-gauge-transfer-2026-11-15 .scratch-work/AllAxiomsRepair.lean (module copy with #print axioms appended for all 88 declarations)",
+   "exit_code": 0,
+   "output_tail": "88 declarations (the anonymous CFC instance included by its generated name; the primed name re_star_mul_real_mul' read by hand from the log); every axiom list is a subset of [propext, Classical.choice, Quot.sound]; non-conforming: {}"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-gauge-transfer-2026-11-15 .scratch-verify/MutClosedForm.lean (module copy with kineticAction_one_centerSlice stated as = card (Edge ds L), the factor 2 dropped)",
+   "exit_code": 1,
+   "output_tail": ".scratch-verify/MutClosedForm.lean:826:92: error: unsolved goals\n.scratch-verify/MutClosedForm.lean:1081:67: error: unsolved goals\n.scratch-verify/MutClosedForm.lean:1103:0: error: integral_temporalKernel_lt_one contains sorry\n.scratch-verify/MutClosedForm.lean:1104:0: error: temporalTransfer_ne_zeroCoupling contains sorry"
   }
  ],
  "axioms": {
@@ -475,6 +491,11 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "kineticAction_one_centerSlice": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "controls": [
@@ -506,7 +527,7 @@
    "name": "temporalOSKernelDecomposition_ne_trivial",
    "kind": "kernel-checked non-triviality",
    "expected": "producer is not trivialOSKernelDecomposition",
-   "observed": "proved for SU(2), ds != 0: kineticAction(1, center) > 0"
+   "observed": "proved for SU(2), ds != 0: kineticAction(1, center) = 2 * |E| (kineticAction_one_centerSlice) and |E| > 0"
   },
   {
    "name": "temporalTransfer_zero_eq_rankOne",
@@ -525,6 +546,18 @@
    "kind": "guard validation (planted sorry)",
    "expected": "assert_pure_kernel and assert_no_sorry fail",
    "observed": "exit 1; \"assert_pure_kernel failed: ... depends on non-standard axiom(s) [sorryAx]\" and \"planted_sorry_mutant contains sorry\""
+  },
+  {
+   "name": "MutClosedForm",
+   "kind": "compile mutant (drop the factor 2 in the closed form)",
+   "expected": "build fails",
+   "observed": "exit 1; unsolved goals at kineticAction_one_centerSlice (l.826) and at the concrete example kineticAction (1 : Slice 2 1 2) (centerSlice 1 2) = 4 (l.1081); every downstream guard reports contains sorry / [sorryAx]"
+  },
+  {
+   "name": "kineticAction closed form, concrete cases",
+   "kind": "kernel-checked instantiation",
+   "expected": "2 * |E| at ds = 1, L = 2 is 4; at ds = 0 it is 0",
+   "observed": "both examples elaborate (rw [kineticAction_one_centerSlice, card_edge]; norm_num)"
   }
  ],
  "declarations": [
@@ -598,6 +631,7 @@
   "inner_unitState_temporalTransfer_unitState",
   "centerSlice",
   "normalizedTrace_negOneSU2",
+  "kineticAction_one_centerSlice",
   "sum_centerSlice_neg",
   "temporalKernel_one_centerSlice_lt_one",
   "one_lt_temporalKernel_one_centerSlice",
@@ -622,8 +656,30 @@
   "s967: only T_beta 1 != 1 is proved (SU(2), ds != 0); whether constants are an eigenvector of T_beta at beta > 0 is open. No non-degeneracy result for N != 2.",
   "TransferMatrix.lean, Constructive.transferMatrix and the axiom transferMatrix_spectral_square_root_exists are untouched; nothing is retired. The RQ-4 restatement remains Mischa's decision.",
   "The OSKernelDecomposition producer uses the temporal-gauge kinetic action, not the Haar-integrated one that the structure's field docstring describes.",
-  "L^2 plumbing duplicates WilsonTransferL2 (accepted per the work item; refactor later). Positivity is proved only for 0 <= beta; non-positivity at beta < 0 is not proved (only K > 1 somewhere)."
+  "L^2 plumbing duplicates WilsonTransferL2 (accepted per the work item; refactor later). Positivity is proved only for 0 <= beta; non-positivity at beta < 0 is not proved (only K > 1 somewhere).",
+  "Not the first slice operator in the tree: PhysProof.transferMatrix (Targets/MassGapFromLattice.lean:817; abstract compact simple G with a supplied trace, d = 4, temporal links Haar-integrated, no spatial action, exponent -beta * temporalPlaquetteAction beta ... which already carries a factor beta, a plain function on TimesliceHilbert with proved L2 contraction, no positivity or square root) and Constructive.transferMatrix (TransferMatrix.lean:174; plain functions, abstract action) predate it. This module neither uses nor changes either; nothing relates temporalTransfer to PhysProof.transferMatrix."
  ],
  "uncertainty": "Low for the Lean content (single-file lean-check against main's current oleans at b5e30e24c, exit 0). The lean-check is sound only while main's oleans match origin/main; integration should rebuild. The physical identification (temporal plaquettes in temporal gauge) is stated as motivation in the header, not as a theorem.",
- "events_emitted": 10
+ "events_emitted": 13,
+ "repair_round": {
+  "reviewed_commit": "214518d0276cb4f2809f9144b8136916e563101a",
+  "findings": [
+   {
+    "severity": "minor",
+    "issue": "live-feed event 5434e188 called temporalTransfer the first slice-coupling operator in the tree distinct from the link-reflection Gram operator; false (PhysProof.transferMatrix, Constructive.transferMatrix)",
+    "fix": "calibration event emitted correcting 5434e188 (old line kept), naming both earlier operators and stating the accurate claim; same note added to the module header and to limitations"
+   },
+   {
+    "severity": "minor",
+    "issue": "module header scope list did not mention PhysProof.transferMatrix (MassGapFromLattice.lean:817), the nearest in-tree slice operator",
+    "fix": "new scope bullet \"Earlier slice operators in the tree\" stating the differences (abstract G with supplied trace, d = 4, Haar-integrated temporal links, no spatial action, beta-squared exponent, plain function, no positivity/sqrt proved); verified against the source before writing"
+   },
+   {
+    "severity": "minor",
+    "issue": "docstring of temporalOSKernelDecomposition_ne_trivial asserted kineticAction(1, center) = 2 * |E| while the proof showed only > 0",
+    "fix": "closed form promoted to a kernel-checked lemma kineticAction_one_centerSlice (no NeZero ds; guarded by assert_no_sorry and assert_pure_kernel; concrete examples at ds = 1 and ds = 0; mutant control fails); sum_centerSlice_neg and ne_trivial now derived from it, and the docstrings cite it"
+   }
+  ],
+  "side_effect": "centerSlice, normalizedTrace_negOneSU2 and kineticAction_one_centerSlice no longer sit under the section variable [NeZero ds]; centerSlice now has signature (ds L : Nat) -> Slice 2 ds L. No other statement changed."
+ }
 }

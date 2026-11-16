@@ -86,7 +86,8 @@ statement below mentions a `(ds + 1)`-dimensional lattice.
    `Constructive.transferMatrix_kernel_quadratic_nonneg` is discharged for `0 ≤ β`
    (`temporalOSKernel_kinetic_psd`, `temporalOSKernel_quadratic_nonneg`), and the producer is
    not `Constructive.trivialOSKernelDecomposition` for `N = 2`, `ds ≠ 0`
-   (`temporalOSKernelDecomposition_ne_trivial`).
+   (`temporalOSKernelDecomposition_ne_trivial`): between the identity and the center slice
+   the kinetic action is exactly `2 · |E|` (`kineticAction_one_centerSlice`).
 
 The guards at the end of the file pin the main declarations, and so everything they use, to
 `assert_no_sorry` and `assert_pure_kernel` (only `propext`, `Classical.choice`, `Quot.sound`).
@@ -110,6 +111,21 @@ The guards at the end of the file pin the main declarations, and so everything t
   `WilsonTransferL2.transfer`, the side-four link-reflection Gram operator on half-torus
   configurations. Its `L²` plumbing duplicates `WilsonTransferL2`; a shared kernel-operator
   layer is a possible later refactor.
+* **Earlier slice operators in the tree.** This is not the first slice-to-slice operator in the
+  tree. `PhysProof.transferMatrix` (`Targets/MassGapFromLattice.lean`), the operator the
+  mass-gap targets use, already maps `TimesliceHilbert G N = L²(spatialHaarMeasure G N)` to
+  itself, with `L²` contraction bounds (`transferMatrix_contraction`,
+  `transferMatrix_bounded`). It differs from `temporalTransfer`: it is stated for an abstract
+  compact simple Lie group `G` with a supplied `trace : G → ℝ` and rank `n`, on the `d = 4`
+  lattice with spatial sites `Fin 3 → Fin N`; its temporal links are Haar-integrated (the
+  integration this module omits); its kernel has no spatial action; its exponent is
+  `-β · temporalPlaquetteAction β …`, where `temporalPlaquetteAction` already carries a factor
+  `β`; it is a plain function on `TimesliceHilbert`, not a continuous linear map; and no
+  positivity, self-adjointness or square root of it is proved. `Constructive.transferMatrix`
+  (`TransferMatrix.lean`) is a slice-to-slice integral operator on plain functions with an
+  abstract action. This module neither uses nor changes either one. What it adds is a slice
+  operator with the concrete `SU(N)` Wilson kernel and spatial half-weights, with proved
+  positivity and a `CFC` square root.
 -/
 
 noncomputable section
@@ -792,7 +808,7 @@ end ConstantState
 
 section NonDegeneracy
 
-variable (ds L : ℕ) [NeZero L] [NeZero ds]
+variable (ds L : ℕ) [NeZero L]
 
 /-- The `SU(2)` slice with every link equal to the center element `-1`. -/
 def centerSlice : Slice 2 ds L := fun _ => negOneSU2
@@ -803,18 +819,27 @@ theorem normalizedTrace_negOneSU2 : normalizedTrace (negOneSU2 : GaugeGroup 2) =
   rw [coe_negOneSU2]
   simp [Matrix.trace_neg]
 
-/-- Between the identity slice and the center slice every temporal plaquette has normalized
-trace `-1`, so each term of the coupling exponent is `-2`; with `ds ≠ 0` there is at least one
-link, and the exponent is strictly negative. -/
+/-- **Closed form of the kinetic action at (identity slice, center slice).** Every temporal
+plaquette has holonomy `1 · (-1)⁻¹ = -1`, of normalized trace `-1`, so each of the `|E|` terms
+`1 - tr/2` equals `2`. No hypothesis on `ds`: at `ds = 0` both sides are `0`. -/
+theorem kineticAction_one_centerSlice :
+    kineticAction (1 : Slice 2 ds L) (centerSlice ds L) = 2 * (Fintype.card (Edge ds L) : ℝ) := by
+  unfold kineticAction
+  simp only [centerSlice, Pi.one_apply, one_mul, normalizedTrace_inv, normalizedTrace_negOneSU2,
+    Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  ring
+
+variable [NeZero ds]
+
+/-- Between the identity slice and the center slice the coupling exponent is
+`-kineticAction = -2 · |E|` (`kineticAction_one_centerSlice`); with `ds ≠ 0` there is at least
+one link, so it is strictly negative. -/
 theorem sum_centerSlice_neg :
     (∑ e : Edge ds L,
       (normalizedTrace ((1 : Slice 2 ds L) e * (centerSlice ds L e)⁻¹) - 1)) < 0 := by
-  have hE : (Finset.univ : Finset (Edge ds L)).Nonempty := Finset.univ_nonempty
-  calc _ < ∑ _e : Edge ds L, (0 : ℝ) := Finset.sum_lt_sum_of_nonempty hE fun e _ => by
-        simp only [centerSlice, Pi.one_apply, one_mul, normalizedTrace_inv,
-          normalizedTrace_negOneSU2]
-        norm_num
-    _ = 0 := by simp
+  rw [sum_normalizedTrace_sub_one, kineticAction_one_centerSlice]
+  have hcard : (0 : ℝ) < (Fintype.card (Edge ds L) : ℝ) := by exact_mod_cast Fintype.card_pos
+  linarith
 
 /-- At `β > 0` the kernel at (identity slice, center slice) is strictly below one. -/
 theorem temporalKernel_one_centerSlice_lt_one {β : ℝ} (hβ : 0 < β) :
@@ -991,7 +1016,8 @@ theorem temporalOSKernel_quadratic_nonneg {β : ℝ} (hβ : 0 ≤ β)
     configs ψ (temporalOSKernel_kinetic_psd N ds L hβ configs)
 
 /-- The producer is not the zero-action witness: for `SU(2)` and `ds ≠ 0` the kinetic action
-between the identity and the center configuration is `2 · |E| > 0`. -/
+between the identity and the center configuration is `2 · |E|` (`kineticAction_one_centerSlice`),
+positive because `ds ≠ 0` gives at least one link, while the trivial witness's is `0`. -/
 theorem temporalOSKernelDecomposition_ne_trivial [NeZero ds] :
     temporalOSKernelDecomposition 2 ds L ≠
       trivialOSKernelDecomposition (GaugeGroup 2) (ds * L ^ ds) := by
@@ -999,9 +1025,8 @@ theorem temporalOSKernelDecomposition_ne_trivial [NeZero ds] :
   have hk := congrArg (fun os : OSKernelDecomposition (GaugeGroup 2) (ds * L ^ ds) =>
     os.kineticAction (fun _ => 1) (fun _ => negOneSU2)) h
   change kineticAction (1 : Slice 2 ds L) (centerSlice ds L) = 0 at hk
-  have hpos : 0 < kineticAction (1 : Slice 2 ds L) (centerSlice ds L) := by
-    rw [← neg_neg (kineticAction _ _), ← sum_normalizedTrace_sub_one]
-    exact neg_pos.mpr (sum_centerSlice_neg ds L)
+  rw [kineticAction_one_centerSlice] at hk
+  have hcard : (0 : ℝ) < (Fintype.card (Edge ds L) : ℝ) := by exact_mod_cast Fintype.card_pos
   linarith
 
 /-- At `d = ds + 1` the producer has the index `(d - 1) * L ^ (d - 1)` used by
@@ -1018,6 +1043,8 @@ end OSDecomposition
 #check @temporalTransfer_isPositive
 #check @sqrtTemporalTransfer_mul_self
 #check @temporalOSKernelDecomposition
+#check @centerSlice
+#check @kineticAction_one_centerSlice
 
 -- `SU(2)` on the spatial torus `(ZMod 4)^3`, at `β = 1`.
 example : (temporalTransfer 2 3 4 (show (0 : ℝ) ≤ 1 by norm_num)).IsPositive :=
@@ -1049,6 +1076,16 @@ example : (sqrtTemporalTransfer 3 1 2 (show (0 : ℝ) ≤ 2 by norm_num)).IsPosi
 example : ¬ ∀ (β : ℝ) (U V : Slice 2 1 2), temporalKernel β U V ≤ 1 :=
   not_forall_temporalKernel_le_one 1 2
 
+-- The closed form `2 · |E|` on `(ZMod 2)^1` (`|E| = 1 · 2 ^ 1 = 2`), and at `ds = 0`, where
+-- there are no links and the kinetic action is `0`.
+example : kineticAction (1 : Slice 2 1 2) (centerSlice 1 2) = 4 := by
+  rw [kineticAction_one_centerSlice, card_edge]
+  norm_num
+
+example : kineticAction (1 : Slice 2 0 2) (centerSlice 0 2) = 0 := by
+  rw [kineticAction_one_centerSlice, card_edge]
+  norm_num
+
 assert_no_sorry temporalKernel_eq_exp
 assert_no_sorry continuous_temporalKernel
 assert_no_sorry temporalKernel_le_one
@@ -1071,6 +1108,7 @@ assert_no_sorry temporalOSKernelDecomposition
 assert_no_sorry temporalOSKernel_kinetic_psd
 assert_no_sorry temporalOSKernel_quadratic_nonneg
 assert_no_sorry temporalOSKernelDecomposition_ne_trivial
+assert_no_sorry kineticAction_one_centerSlice
 
 assert_pure_kernel temporalKernel_eq_exp
 assert_pure_kernel temporalKernel_eq_const_mul
@@ -1109,6 +1147,8 @@ assert_pure_kernel inner_temporalTransfer_self_eq_norm_sqrt_sq
 assert_pure_kernel sqrtTemporalTransfer_zero_eq_rankOne
 assert_pure_kernel neg_temporalTransfer_zero_not_isPositive
 assert_pure_kernel inner_unitState_temporalTransfer_unitState
+assert_pure_kernel kineticAction_one_centerSlice
+assert_pure_kernel sum_centerSlice_neg
 assert_pure_kernel temporalKernel_one_centerSlice_lt_one
 assert_pure_kernel one_lt_temporalKernel_one_centerSlice
 assert_pure_kernel not_forall_temporalKernel_le_one
@@ -1136,5 +1176,6 @@ assert_pure_kernel temporalOSKernelDecomposition_ne_trivial
 #print axioms not_forall_temporalKernel_le_one
 #print axioms temporalOSKernel_quadratic_nonneg
 #print axioms temporalOSKernelDecomposition_ne_trivial
+#print axioms kineticAction_one_centerSlice
 
 end PhysProof.WilsonTemporalTransfer
