@@ -1,0 +1,223 @@
+{
+ "task": "claude-wilson-transfer-l2-real-pf-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/wilson-transfer-l2-real-pf-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "status": "delivered",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+   "sha256": "db72857da1eaee6585626a0153449e38c1c8aff69cf021009ff7848df2e2c039",
+   "lines": 567
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+   "exit_code": 0,
+   "output_tail": " Quot.sound]\n'PhysProof.WilsonTransferL2Real.realTransfer_zero_not_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonTransferL2Real.realTransfer_neg_one_not_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonTransferL2Real.halfConfig_subsingleton_of_le_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/Mutants.lean (5 negative-control mutants, untracked)",
+   "exit_code": 1,
+   "output_tail": "5 errors, one per mutant: .scratch-work/Mutants.lean:12:40: error: Tactic `assumption` failed | .scratch-work/Mutants.lean:20:37: error: Tactic `assumption` failed | .scratch-work/Mutants.lean:32:35: error: Application type mismatch: The argument | .scratch-work/Mutants.lean:36:49: error: unsolved goals | .scratch-work/Mutants.lean:44:2: error: failed to prove positivity/nonnegativity/nonzeroness"
+  },
+  {
+   "command": "grep -rn IsPositivityImproving PhysProof (main checkout at base, before this module)",
+   "exit_code": 0,
+   "output_tail": "only PhysProof/Analysis/PerronFrobenius.lean (definition + honesty note); no operator connected"
+  }
+ ],
+ "axioms": {
+  "realTransfer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_realTransfer_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransfer_isSymmetric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransfer_isSelfAdjoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransfer_isPositive": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kernel_ge_of_compact": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_pos_realApply_ge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realApply_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransfer_isPositivityImproving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_isPositivityImproving_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransfer_zero_not_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "realTransfer_neg_one_not_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "halfConfig_subsingleton_of_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "assert_pure_kernel_guards": 24,
+ "controls": [
+  {
+   "name": "not_isPositivityImproving_zero",
+   "kind": "in-file kernel theorem (non-vacuity)",
+   "expected": "the zero operator is NOT IsPositivityImproving on halfMeasure N ν",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]; instantiated at N=2, ν=0 in an example"
+  },
+  {
+   "name": "realTransfer_zero_not_pos",
+   "kind": "in-file kernel theorem (drop hypothesis f ≠ 0)",
+   "expected": "¬ ∀ᵐ X, 0 < realTransfer ν hβ 0 X",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "realTransfer_neg_one_not_pos",
+   "kind": "in-file kernel theorem (drop hypothesis 0 ≤ f)",
+   "expected": "¬ ∀ᵐ X, 0 < realTransfer ν hβ (-1) X",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "realApply_zero",
+   "kind": "in-file sanity (β = 0)",
+   "expected": "at β = 0 the representative is the Haar mean ∫ f",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "halfConfig_subsingleton_of_le_one",
+   "kind": "in-file degenerate-model theorem",
+   "expected": "for N ≤ 1, HalfConfig N ν is a single point (SU(0), SU(1) trivial)",
+   "observed": "proved, pure kernel; example at N=1"
+  },
+  {
+   "name": "M1 drop f ≠ 0",
+   "kind": "compile mutant (.scratch-work/Mutants.lean)",
+   "expected": "elaboration error",
+   "observed": ".scratch-work/Mutants.lean:12:40: error: Tactic `assumption` failed ; goal ⊢ f ≠ 0"
+  },
+  {
+   "name": "M2 drop 0 ≤ f",
+   "kind": "compile mutant",
+   "expected": "elaboration error",
+   "observed": ".scratch-work/Mutants.lean:20:37: error: Tactic `assumption` failed ; goal ⊢ ∀ᵐ Y, 0 ≤ ↑↑f Y"
+  },
+  {
+   "name": "M3 flip c·∫f ≤ (Tf)(X)",
+   "kind": "compile mutant",
+   "expected": "elaboration error",
+   "observed": ".scratch-work/Mutants.lean:32:35: error: Application type mismatch: The argument ; hc X Y : c ≤ kernel, expected kernel ≤ c"
+  },
+  {
+   "name": "M4 degenerate lemma at N = 2",
+   "kind": "compile mutant",
+   "expected": "elaboration error (2 ≤ 1 false)",
+   "observed": ".scratch-work/Mutants.lean:36:49: error: unsolved goals ; ⊢ False"
+  },
+  {
+   "name": "M5 zero operator positivity-improving",
+   "kind": "compile mutant",
+   "expected": "elaboration error",
+   "observed": ".scratch-work/Mutants.lean:44:2: error: failed to prove positivity/nonnegativity/nonzeroness"
+  }
+ ],
+ "declarations": [
+  "PhysProof.WilsonTransferL2Real.RealState",
+  "PhysProof.WilsonTransferL2Real.norm_kernel_le_one",
+  "PhysProof.WilsonTransferL2Real.realRow_memLp",
+  "PhysProof.WilsonTransferL2Real.realRow",
+  "PhysProof.WilsonTransferL2Real.norm_realRow_le_one",
+  "PhysProof.WilsonTransferL2Real.realApply",
+  "PhysProof.WilsonTransferL2Real.realApply_eq_integral",
+  "PhysProof.WilsonTransferL2Real.norm_realApply_le",
+  "PhysProof.WilsonTransferL2Real.realState_integrable",
+  "PhysProof.WilsonTransferL2Real.integrable_kernel_mul",
+  "PhysProof.WilsonTransferL2Real.continuous_realApply",
+  "PhysProof.WilsonTransferL2Real.realApply_memLp",
+  "PhysProof.WilsonTransferL2Real.realTransferLinear",
+  "PhysProof.WilsonTransferL2Real.norm_realTransferLinear_le",
+  "PhysProof.WilsonTransferL2Real.realTransfer",
+  "PhysProof.WilsonTransferL2Real.realTransfer_coeFn",
+  "PhysProof.WilsonTransferL2Real.norm_realTransfer_le_one",
+  "PhysProof.WilsonTransferL2Real.integrable_pairing",
+  "PhysProof.WilsonTransferL2Real.inner_realTransfer_eq_integral",
+  "PhysProof.WilsonTransferL2Real.realTransfer_isSymmetric",
+  "PhysProof.WilsonTransferL2Real.realTransfer_isSelfAdjoint",
+  "PhysProof.WilsonTransferL2Real.inner_realTransfer_self_nonneg",
+  "PhysProof.WilsonTransferL2Real.realTransfer_isPositive",
+  "PhysProof.WilsonTransferL2Real.kernel_ge_of_compact",
+  "PhysProof.WilsonTransferL2Real.realApply_ge_mul_integral",
+  "PhysProof.WilsonTransferL2Real.exists_pos_realApply_ge",
+  "PhysProof.WilsonTransferL2Real.realApply_nonneg",
+  "PhysProof.WilsonTransferL2Real.integral_pos_of_nonneg_of_ne_zero",
+  "PhysProof.WilsonTransferL2Real.realApply_pos",
+  "PhysProof.WilsonTransferL2Real.realTransfer_isPositivityImproving",
+  "PhysProof.WilsonTransferL2Real.realOne",
+  "PhysProof.WilsonTransferL2Real.realOne_ae_eq",
+  "PhysProof.WilsonTransferL2Real.norm_realOne",
+  "PhysProof.WilsonTransferL2Real.realOne_ne_zero",
+  "PhysProof.WilsonTransferL2Real.not_ae_false",
+  "PhysProof.WilsonTransferL2Real.not_isPositivityImproving_zero",
+  "PhysProof.WilsonTransferL2Real.realTransfer_zero_not_pos",
+  "PhysProof.WilsonTransferL2Real.realTransfer_neg_one_not_pos",
+  "PhysProof.WilsonTransferL2Real.realApply_zero",
+  "PhysProof.WilsonTransferL2Real.gaugeGroup_zero_subsingleton",
+  "PhysProof.WilsonTransferL2Real.gaugeGroup_one_subsingleton",
+  "PhysProof.WilsonTransferL2Real.halfConfig_subsingleton_of_le_one"
+ ],
+ "targets": {
+  "realTransfer (0 ≤ β) : Lp ℝ 2 (halfMeasure N ν) →L[ℝ] same; symmetry, positivity, norm ≤ 1": "proved: realTransfer, realTransfer_isSymmetric, realTransfer_isSelfAdjoint, realTransfer_isPositive, norm_realTransfer_le_one",
+  "kernel_ge_of_compact : ∃ c > 0, ∀ X Y, c ≤ kernel ν β X Y": "proved for every real β (IsCompact.exists_isMinOn)",
+  "realTransfer_isPositivityImproving : IsPositivityImproving (halfMeasure N ν) ⇑(realTransfer ν hβ)": "proved; strengthened pointwise by realApply_pos (strict positivity at EVERY X on the continuous representative) and quantitatively by exists_pos_realApply_ge (c·∫f ≤ (Tf)(X))"
+ },
+ "root_import": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2Real",
+ "limitations": [
+  "The operator is the link-reflection (reflection-positivity) Gram operator of the raw Wilson weight on pairs of half-torus configurations (same kernel as WilsonTransferL2.transfer and WilsonOSTransferKernel's Gram kernel), without partition-function normalization. It is NOT Constructive.transferMatrix and is not identified with exp(-H). Any Perron–Frobenius/Jentzsch composite (simple top eigenvalue, gap) built on this is a statement about this Gram operator, not a transfer-matrix gap and not a mass gap; the composite's docstring must say so.",
+  "Finite volume only: side-four torus in four dimensions, fixed N, reflection direction ν.",
+  "The operator is constructed only at 0 ≤ β (the kernel ≤ 1 bound gives boundedness); β < 0 is not covered, although kernel_ge_of_compact itself holds for every real β.",
+  "Degenerate model: at N ≤ 1 HalfConfig N ν is a single point (proved: halfConfig_subsingleton_of_le_one), real L² is one-dimensional, and positivity improvement is a scalar statement. The module does not measure the dimension of L² for N ≥ 2.",
+  "Not proved here: compactness of realTransfer, simplicity of its top eigenvalue, strict positivity of a Perron eigenvector, any formal relation to the complex WilsonTransferL2.transfer (complexification). The constant c of kernel_ge_of_compact is not computed.",
+  "Integrator follow-up outside this worker's owned paths: PerronFrobenius.lean's header (line 42-43, 'not yet connected to any operator'), NARRATIVE (line 73) and transferKernel_pos honesty note (lines 136-151, 'no declaration in this repository currently connects IsPositivityImproving to any operator') become stale once this module lands; they were not edited here."
+ ],
+ "uncertainty": "Low for the Lean content (pure-kernel, controls fail as expected). The check ran against main's build at base b5e30e24c via lean-check.sh, not a full lake build; the root import and any downstream build are the integrator's.",
+ "events_emitted": 10
+}
