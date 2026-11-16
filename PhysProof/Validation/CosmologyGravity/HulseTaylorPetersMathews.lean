@@ -406,7 +406,7 @@ theorem periastronAdvanceGR_totalMass_pos {Tsun Pb e omdot m1 m2 : ℝ} (hT : 0 
     Eq. 17 is a quadratic in `X = m₂/M` whose other root `−1 − X` gives a second
     solution with negative companion mass (`pkMasses_mirror_solve`). So the
     predicted `Ṗ_b` is a function of the measurements once the companion mass is
-    required to be positive. -/
+    required to be positive (and, physically, the total mass as well). -/
 theorem pkMasses_unique {Tsun Pb e omdot gam m1 m2 : ℝ} (hT : 0 < Tsun) (hPb : 0 < Pb)
     (he0 : 0 < e) (he : e ^ 2 < 1) (hom : 0 < omdot) (hm2 : 0 < m2)
     (h16 : periastronAdvanceGR Tsun Pb e m1 m2 = omdot)
@@ -821,9 +821,14 @@ theorem hulseTaylorMasses_solve_postKeplerian :
     hulseTaylorEcc_sq_lt_one hulseTaylorOmegaDot_pos hulseTaylorGamma_pos.le
 
 /-- **Any masses consistent with the measured `⟨ω̇⟩` and `γ`, with a positive
-    companion mass, give the same predicted decay.** Combined with
+    companion mass, give the same predicted decay** (and, physically, positive
+    total mass: `m₁ + m₂ > 0` follows from Eq. 16 only under Mathlib's `rpow`
+    convention for negative bases; see `pkMasses_unique`). Combined with
     `hulseTaylorPbdotGR_mem`, every such GR solution of Eqs. 16–17 for
-    PSR B1913+16 predicts `Ṗ_b ∈ (−2.4026303, −2.4026301) × 10⁻¹²`. -/
+    PSR B1913+16 predicts `Ṗ_b ∈ (−2.4026303, −2.4026301) × 10⁻¹²`. Read with
+    real cube roots, the solution `m₁ ≈ −7.047`, `m₂ ≈ 4.219` (`M ≈ −2.828`)
+    also satisfies Eqs. 16–17, and the Peters–Mathews formula gives about
+    `−3.6 × 10⁻¹¹` there (a floating-point check, not a theorem here). -/
 theorem hulseTaylorPbdot_of_postKeplerian {m1 m2 : ℝ} (hm2 : 0 < m2)
     (h16 : periastronAdvanceGR hulseTaylorTsun hulseTaylorPb hulseTaylorEcc m1 m2 =
       hulseTaylorOmegaDot)
