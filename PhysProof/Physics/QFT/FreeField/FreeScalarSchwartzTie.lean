@@ -24,6 +24,12 @@ free scalar theory `WightmanTie.freeWightman m hm` (pure kernel, no project axio
 * `freeWightman_reconstruction_instance`: at `T = yukawaSchwartzTwoPoint (2πm) _` the hypotheses
   of `SchwartzOSReconstructionWithMassGapSpec Unit` hold and its conclusion holds, witnessed by
   `freeWightman m hm` itself (`isNontrivial`, `hasMassGap (2πm)`, the tie).
+* `not_schwartzTwoPointTie_yukawa_of_lt` (negative control): for `0 < M < 2πm` no map `R` at
+  all ties `yukawaSchwartzTwoPoint M` to `freeWightman m hm`. In particular the mass parameter
+  fails (`not_schwartzTwoPointTie_yukawa_mass_parameter`). A tie vector is orthogonal to the
+  vacuum, so its energy lies in `[2πm, ∞)` and its heat matrix element decays at least at rate
+  `2πm` (`heat_re_le`); the Yukawa function at mass `M` keeps weight `e^{-M'τ}` on the momenta
+  with `ω_M < M'` (`yukawaForm_heat_ge`).
 
 ## The three hinges
 
@@ -54,6 +60,8 @@ The tie's map is `R f = Ψ[(2π)^{-1/2} ℒ_{2πm} f]` (`yukawaFockVector`), wit
   ties the **vacuum and the Hamiltonian** of `freeWightman` to the Yukawa input. It does not show
   that the Wightman fields of `freeWightman`, Wick-rotated, give `yukawaSchwartzTwoPoint`.
   `WightmanTie.free_net_realizes_zero_field` shows the same blind spot for net realizations.
+* The Yukawa mass is pinned only from below: masses `M < 2πm` are refuted, `M = 2πm` is
+  realized, and masses `M > 2πm` are neither realized nor refuted here.
 * Only the two-point sector (`S₁ = 0`, `S₂`) is tied. Higher Schwinger functions and the
   Wick/Gaussian structure are not constructed or tied.
 * `yukawaOneParticle m hm f` is the Laplace-mode vector whenever that mode is square-integrable
@@ -592,7 +600,205 @@ theorem freeWightman_reconstruction_instance :
     WightmanTie.freeWightman m hm, WightmanTie.freeWightman_isNontrivial m hm,
     WightmanTie.freeWightman_hasMassGap m hm, freeScalar_schwartzTwoPointTie m hm⟩
 
-/-! ## 4. Inline verification -/
+/-! ## 4. Negative control: the Yukawa mass cannot be below `2πm`
+
+A tie forces exponential decay at the theory's gap `2πm` (`heat_re_le`), while the Yukawa
+function at mass `M < 2πm` decays no faster than `e^{-M'τ}` for any `M < M'`
+(`yukawaForm_heat_ge`). So no map `R` at all ties `yukawaSchwartzTwoPoint M` to
+`freeWightman m hm` when `M < 2πm`; in particular the mass parameter `m` itself fails. -/
+
+/-- `(1 - |Ω⟩⟨Ω|) x = x` for `x ⊥ Ω`. -/
+theorem id_sub_rankOne_apply_of_inner_eq_zero {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E] (Ω x : E) (hx : inner ℂ Ω x = 0) :
+    (ContinuousLinearMap.id ℂ E - InnerProductSpace.rankOne ℂ Ω Ω) x = x := by
+  change x - InnerProductSpace.rankOne ℂ Ω Ω x = x
+  rw [InnerProductSpace.rankOne_apply, hx, zero_smul, sub_zero]
+
+/-- Vectors orthogonal to the vacuum carry no energy below `2πm`. -/
+theorem proj_Iio_apply_eq_zero (x : ScalarFockSpace m hm)
+    (hx : inner ℂ ((WightmanTie.freeWightman m hm).vacuum) x = 0) :
+    ((freeEnergyPVM m hm).proj (Set.Iio (2 * Real.pi * m)) measurableSet_Iio).toClm x = 0 := by
+  have habove : ((freeEnergyPVM m hm).proj (Set.Ici (2 * Real.pi * m))
+      measurableSet_Ici).toClm x = x := by
+    have h := DFunLike.congr_fun
+      (FreeScalarVacuumSpectralProjection.above_threshold_eq_id_sub_rankOne m hm) x
+    exact h.trans (id_sub_rankOne_apply_of_inner_eq_zero _ x hx)
+  have hcongr : (freeEnergyPVM m hm).proj (Set.Iio (2 * Real.pi * m)) measurableSet_Iio =
+      (freeEnergyPVM m hm).proj (Set.Ici (2 * Real.pi * m))ᶜ measurableSet_Ici.compl :=
+    (freeEnergyPVM m hm).proj_congr Set.compl_Ici.symm _ _
+  rw [hcongr, BorelPVM.proj_compl _ measurableSet_Ici x, habove, sub_self]
+
+theorem scalarPVMMeasureB_Iio_eq_zero (x : ScalarFockSpace m hm)
+    (hx : inner ℂ ((WightmanTie.freeWightman m hm).vacuum) x = 0) :
+    (freeEnergyPVM m hm).scalarPVMMeasureB x (Set.Iio (2 * Real.pi * m)) = 0 := by
+  rw [BorelPVM.scalarPVMMeasureB_apply _ x _ measurableSet_Iio,
+    proj_Iio_apply_eq_zero m hm x hx, norm_zero, mul_zero, ENNReal.ofReal_zero]
+
+/-- **Every tie decays at the gap.** For `x ⊥ Ω` and `τ ≥ 0`,
+`Re ⟨x, e^{-τH} x⟩ ≤ e^{-2πm τ} ‖x‖²`. -/
+theorem heat_re_le (x : ScalarFockSpace m hm)
+    (hx : inner ℂ ((WightmanTie.freeWightman m hm).vacuum) x = 0) {τ : ℝ} (hτ : 0 ≤ τ) :
+    (BorelPVM.offDiagIntegralB (freeEnergyPVM m hm)
+        (fun lam => ((Real.exp (-(τ * lam)) : ℝ) : ℂ)) x x).re ≤
+      Real.exp (-(τ * (2 * Real.pi * m))) * ‖x‖ ^ 2 := by
+  rw [BorelPVM.offDiagIntegralB_self, integral_complex_ofReal, Complex.ofReal_re]
+  set μ := (freeEnergyPVM m hm).scalarPVMMeasureB x with hμ
+  have hae : ∀ᵐ lam ∂μ, 2 * Real.pi * m ≤ lam := by
+    rw [ae_iff]
+    have h := scalarPVMMeasureB_Iio_eq_zero m hm x hx
+    simp only [not_le]
+    exact h
+  have hbd : ∀ᵐ lam ∂μ, Real.exp (-(τ * lam)) ≤ Real.exp (-(τ * (2 * Real.pi * m))) :=
+    hae.mono fun lam h => Real.exp_le_exp.mpr (by nlinarith)
+  have hint : Integrable (fun lam => Real.exp (-(τ * lam))) μ :=
+    (integrable_const (Real.exp (-(τ * (2 * Real.pi * m))))).mono'
+      (Continuous.aestronglyMeasurable (by fun_prop))
+      (hbd.mono fun lam h => by rwa [Real.norm_of_nonneg (Real.exp_pos _).le])
+  calc ∫ lam, Real.exp (-(τ * lam)) ∂μ
+      ≤ ∫ _lam, Real.exp (-(τ * (2 * Real.pi * m))) ∂μ :=
+        integral_mono_ae hint (integrable_const _) hbd
+    _ = Real.exp (-(τ * (2 * Real.pi * m))) * ‖x‖ ^ 2 := by
+        rw [integral_const, smul_eq_mul, measureReal_def, hμ,
+          BorelPVM.scalarPVMMeasureB_univ, ENNReal.toReal_ofReal (by positivity)]
+        ring
+
+/-- The Euclidean heat matrix element of the Yukawa function as a mode integral. -/
+theorem yukawaForm_heat_eq_integral {M : ℝ} (hM : 0 < M) {f : 𝓢₄}
+    (hf : PositiveTimeSupported f) {τ : ℝ} (hτ : 0 ≤ τ) :
+    yukawaForm M hM (timeReflect f) (timeShift τ f) =
+      ∫ ξ, Real.exp (-yukawaDispersion M ξ * τ) *
+        ((2 * yukawaDispersion M ξ)⁻¹ * ‖yukawaLaplaceMode M f ξ‖ ^ 2) := by
+  change yukawaFormGeneral M hM (timeReflect f) (timeShift τ f) = _
+  rw [yukawaForm_timeReflect_eq_laplace hM hf (hf.timeShift hτ)]
+  congr 1 with ξ
+  rw [yukawaLaplaceMode_timeShift M hf hτ ξ]
+  have hcomm : starRingEnd ℂ (yukawaLaplaceMode M f ξ) *
+      (Complex.ofReal (Real.exp (-yukawaDispersion M ξ * τ)) * yukawaLaplaceMode M f ξ) =
+      Complex.ofReal (Real.exp (-yukawaDispersion M ξ * τ)) *
+        (yukawaLaplaceMode M f ξ * starRingEnd ℂ (yukawaLaplaceMode M f ξ)) := by ring
+  rw [hcomm, Complex.mul_conj, Complex.normSq_eq_norm_sq, ← Complex.ofReal_mul,
+    Complex.ofReal_re]
+  ring
+
+theorem continuous_yukawaNormSqWeight {M : ℝ} (hM : 0 < M) (f : 𝓢₄) :
+    Continuous (fun ξ : EuclideanSpace3 =>
+      (2 * yukawaDispersion M ξ)⁻¹ * ‖yukawaLaplaceMode M f ξ‖ ^ 2) :=
+  (Continuous.inv₀ (continuous_const.mul (yukawaDispersion_continuous M))
+    fun ξ => (mul_pos (by norm_num) (yukawaDispersion_pos hM ξ)).ne').mul
+    ((continuous_norm.comp (continuous_yukawaLaplaceMode M f)).pow 2)
+
+/-- **Lower bound below a dispersion level.** On the momenta with `ω_M(ξ) < M'`,
+the heat factor is at least `e^{-M'τ}`. -/
+theorem yukawaForm_heat_ge {M : ℝ} (hM : 0 < M) {f : 𝓢₄} (hf : PositiveTimeSupported f)
+    {τ : ℝ} (hτ : 0 ≤ τ) (M' : ℝ) :
+    Real.exp (-(M' * τ)) * ∫ ξ in {ξ | yukawaDispersion M ξ < M'},
+        (2 * yukawaDispersion M ξ)⁻¹ * ‖yukawaLaplaceMode M f ξ‖ ^ 2 ≤
+      yukawaForm M hM (timeReflect f) (timeShift τ f) := by
+  set h : EuclideanSpace3 → ℝ := fun ξ =>
+    (2 * yukawaDispersion M ξ)⁻¹ * ‖yukawaLaplaceMode M f ξ‖ ^ 2 with hh
+  have hnn : ∀ ξ, 0 ≤ h ξ := fun ξ => mul_nonneg
+    (inv_nonneg.mpr (mul_nonneg (by norm_num) (yukawaDispersion_pos hM ξ).le)) (sq_nonneg _)
+  have hint : Integrable h := integrable_yukawaLaplaceNormSq hM hf
+  have hU : MeasurableSet {ξ : EuclideanSpace3 | yukawaDispersion M ξ < M'} :=
+    (yukawaDispersion_continuous M).measurable measurableSet_Iio
+  have hint2 : Integrable (fun ξ => Real.exp (-yukawaDispersion M ξ * τ) * h ξ) := by
+    refine hint.mono' ((Continuous.aestronglyMeasurable (by
+      exact Real.continuous_exp.comp ((yukawaDispersion_continuous M).neg.mul
+        continuous_const))).mul hint.aestronglyMeasurable) (Filter.Eventually.of_forall
+          fun ξ => ?_)
+    rw [norm_mul, Real.norm_of_nonneg (Real.exp_pos _).le, Real.norm_of_nonneg (hnn ξ)]
+    refine mul_le_of_le_one_left (hnn ξ) (Real.exp_le_one_iff.mpr ?_)
+    nlinarith [(yukawaDispersion_pos hM ξ).le]
+  rw [yukawaForm_heat_eq_integral hM hf hτ, ← integral_const_mul]
+  calc ∫ ξ in {ξ | yukawaDispersion M ξ < M'}, Real.exp (-(M' * τ)) * h ξ
+      ≤ ∫ ξ in {ξ | yukawaDispersion M ξ < M'}, Real.exp (-yukawaDispersion M ξ * τ) * h ξ := by
+        refine setIntegral_mono_on (hint.const_mul _).integrableOn hint2.integrableOn hU
+          fun ξ hξ => mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr ?_) (hnn ξ)
+        have hξ' : yukawaDispersion M ξ < M' := hξ
+        nlinarith
+    _ ≤ ∫ ξ, Real.exp (-yukawaDispersion M ξ * τ) * h ξ :=
+        setIntegral_le_integral hint2 (Filter.Eventually.of_forall fun ξ =>
+          mul_nonneg (Real.exp_pos _).le (hnn ξ))
+
+theorem yukawaDispersion_zero {M : ℝ} (hM : 0 < M) : yukawaDispersion M 0 = M := by
+  rw [yukawaDispersion, norm_zero]
+  simp [Real.sqrt_sq hM.le]
+
+/-- The witness has positive spectral weight below every level above `M`. -/
+theorem witness_setIntegral_pos {M : ℝ} (hM : 0 < M) {M' : ℝ} (hMM' : M < M') :
+    0 < ∫ ξ in {ξ | yukawaDispersion M ξ < M'},
+      (2 * yukawaDispersion M ξ)⁻¹ * ‖yukawaLaplaceMode M positiveTimeWitness ξ‖ ^ 2 := by
+  have hcont := continuous_yukawaNormSqWeight hM positiveTimeWitness
+  rw [setIntegral_pos_iff_support_of_nonneg_ae
+    (Filter.Eventually.of_forall fun ξ => mul_nonneg
+      (inv_nonneg.mpr (mul_nonneg (by norm_num) (yukawaDispersion_pos hM ξ).le)) (sq_nonneg _))
+    (integrable_yukawaLaplaceNormSq hM positiveTimeWitness_supported).integrableOn]
+  refine IsOpen.measure_pos volume ((isOpen_ne_fun hcont continuous_const).inter
+    (isOpen_lt (yukawaDispersion_continuous M) continuous_const)) ⟨0, ?_, ?_⟩
+  · exact mul_ne_zero (inv_ne_zero (mul_pos (by norm_num) (yukawaDispersion_pos hM 0)).ne')
+      (pow_ne_zero 2 (norm_ne_zero_iff.mpr (yukawaLaplaceMode_positiveTimeWitness_zero_ne_zero hM)))
+  · change yukawaDispersion M 0 < M'
+    rw [yukawaDispersion_zero hM]
+    exact hMM'
+
+/-- **Negative control: a Yukawa mass below the gap cannot be tied.** For `0 < M < 2πm` there is
+no map `R` at all realizing `SchwartzTwoPointTie (yukawaSchwartzTwoPoint M) (freeWightman m hm)`. -/
+theorem not_schwartzTwoPointTie_yukawa_of_lt {M : ℝ} (hM : 0 < M) (hlt : M < 2 * Real.pi * m) :
+    ¬ SchwartzTwoPointTie (yukawaSchwartzTwoPoint M hM) (WightmanTie.freeWightman m hm) := by
+  rintro ⟨R, h1, h2, h3, -⟩
+  have hf := positiveTimeWitness_supported
+  have hx : inner ℂ (WightmanTie.freeWightman m hm).vacuum (R positiveTimeWitness) = 0 := by
+    rw [h1 _ hf, yukawaSchwartzTwoPoint_S₁_apply, Complex.ofReal_zero]
+  have hnorm : ‖R positiveTimeWitness‖ ^ 2 =
+      yukawaForm M hM (timeReflect positiveTimeWitness) positiveTimeWitness := by
+    have h := h2 _ _ hf hf
+    rw [yukawaSchwartzTwoPoint_S₂_apply] at h
+    refine (@norm_sq_eq_re_inner ℂ (ScalarFockSpace m hm) _ _ _ _).trans ?_
+    exact (congrArg Complex.re h).trans (Complex.ofReal_re _)
+  have hdecay : ∀ τ : ℝ, 0 ≤ τ →
+      yukawaForm M hM (timeReflect positiveTimeWitness) (timeShift τ positiveTimeWitness) ≤
+        Real.exp (-(τ * (2 * Real.pi * m))) *
+          yukawaForm M hM (timeReflect positiveTimeWitness) positiveTimeWitness := by
+    intro τ hτ
+    have h := h3 τ hτ _ _ hf hf
+    rw [freeWightman_pvm_eq', yukawaSchwartzTwoPoint_S₂_apply] at h
+    have hb := heat_re_le m hm _ hx hτ
+    rw [h, Complex.ofReal_re, hnorm] at hb
+    exact hb
+  set M' : ℝ := (M + 2 * Real.pi * m) / 2 with hM'
+  have hMM' : M < M' := by rw [hM']; linarith
+  have hM'2 : 0 < 2 * Real.pi * m - M' := by rw [hM']; linarith
+  set c := ∫ ξ in {ξ | yukawaDispersion M ξ < M'},
+      (2 * yukawaDispersion M ξ)⁻¹ * ‖yukawaLaplaceMode M positiveTimeWitness ξ‖ ^ 2 with hc
+  have hcpos : 0 < c := witness_setIntegral_pos hM hMM'
+  set S := yukawaForm M hM (timeReflect positiveTimeWitness) positiveTimeWitness with hS
+  have key : ∀ τ : ℝ, 0 ≤ τ → c ≤ Real.exp (-((2 * Real.pi * m - M') * τ)) * S := by
+    intro τ hτ
+    have hboth := (yukawaForm_heat_ge hM hf hτ M').trans (hdecay τ hτ)
+    calc c = Real.exp (M' * τ) * (Real.exp (-(M' * τ)) * c) := by
+          rw [← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
+      _ ≤ Real.exp (M' * τ) * (Real.exp (-(τ * (2 * Real.pi * m))) * S) :=
+          mul_le_mul_of_nonneg_left hboth (Real.exp_pos _).le
+      _ = Real.exp (-((2 * Real.pi * m - M') * τ)) * S := by
+          rw [← mul_assoc, ← Real.exp_add]
+          congr 2
+          ring
+  have htend : Filter.Tendsto (fun τ : ℝ => Real.exp (-((2 * Real.pi * m - M') * τ)) * S)
+      Filter.atTop (nhds 0) := by
+    have h := (Real.tendsto_exp_neg_atTop_nhds_zero.comp
+      (Filter.tendsto_id.const_mul_atTop hM'2)).mul_const S
+    simpa only [zero_mul, Function.comp_def, id] using h
+  obtain ⟨τ, hτ1, hτ2⟩ :=
+    ((htend.eventually (gt_mem_nhds hcpos)).and (Filter.eventually_ge_atTop 0)).exists
+  exact absurd (key τ hτ2) (not_le.mpr hτ1)
+
+/-- **The mass parameter `m` is the wrong Yukawa mass.** The free theory of mass parameter `m`
+does not realize `yukawaSchwartzTwoPoint m`: its gap is `2πm > m`. -/
+theorem not_schwartzTwoPointTie_yukawa_mass_parameter :
+    ¬ SchwartzTwoPointTie (yukawaSchwartzTwoPoint m hm) (WightmanTie.freeWightman m hm) :=
+  not_schwartzTwoPointTie_yukawa_of_lt m hm hm (by nlinarith [Real.pi_gt_three])
+
+/-! ## 5. Inline verification -/
 
 #check @scalarPVMMeasureB_oneParticle
 #check @offDiagIntegralB_oneParticle
@@ -604,6 +810,9 @@ theorem freeWightman_reconstruction_instance :
 #check @freeScalar_schwartzTwoPointTie
 #check @freeWightman_euclidean_massGap
 #check @freeWightman_reconstruction_instance
+#check @heat_re_le
+#check @not_schwartzTwoPointTie_yukawa_of_lt
+#check @not_schwartzTwoPointTie_yukawa_mass_parameter
 
 /-- Concrete instance at `m = 1`: the free scalar of mass parameter `1` realizes the Yukawa
 two-point function at mass `2π`. -/
@@ -626,5 +835,74 @@ example (w : OneParticleSpace 1 one_pos) :
 #print axioms freeScalar_schwartzTwoPointTie
 #print axioms freeWightman_euclidean_massGap
 #print axioms freeWightman_reconstruction_instance
+#print axioms heat_re_le
+#print axioms not_schwartzTwoPointTie_yukawa_of_lt
+#print axioms not_schwartzTwoPointTie_yukawa_mass_parameter
+
+/-- Negative control at `m = 1`: the Yukawa function at mass `1` (the mass parameter) is not
+realized by the free theory of mass parameter `1`, whose gap is `2π`. -/
+example : ¬ SchwartzTwoPointTie (yukawaSchwartzTwoPoint 1 one_pos)
+    (WightmanTie.freeWightman 1 one_pos) :=
+  not_schwartzTwoPointTie_yukawa_mass_parameter 1 one_pos
+
+assert_pure_kernel oneParticleEnergy
+assert_pure_kernel continuous_oneParticleEnergy
+assert_pure_kernel measurable_oneParticleEnergy
+assert_pure_kernel oneParticleEnergy_nonneg
+assert_pure_kernel frequency_zero_eq
+assert_pure_kernel freeEnergyPVM
+assert_pure_kernel freeWightman_pvm_eq'
+assert_pure_kernel oneParticleVector
+assert_pure_kernel inner_oneParticleVector
+assert_pure_kernel inner_vacuum_oneParticleVector
+assert_pure_kernel inner_phaseL2_self
+assert_pure_kernel inner_oneParticle_expOp
+assert_pure_kernel oneParticleSpectralMeasure
+assert_pure_kernel integrable_norm_sq
+assert_pure_kernel measurable_toNNReal_norm_sq
+assert_pure_kernel integral_oneParticleSpectralMeasure
+assert_pure_kernel charFun_oneParticleSpectralMeasure
+assert_pure_kernel charFun_scalarPVMMeasureB_oneParticle
+assert_pure_kernel scalarPVMMeasureB_oneParticle
+assert_pure_kernel integral_scalarPVMMeasureB_oneParticle
+assert_pure_kernel polarization_pointwise
+assert_pure_kernel integrable_norm_sq_mul_bdd
+assert_pure_kernel integral_polarization
+assert_pure_kernel offDiagIntegralB_oneParticle
+assert_pure_kernel yukawaMass_pos
+assert_pure_kernel yukawaDispersion_two_pi_mul
+assert_pure_kernel yukawaDispersion_neg
+assert_pure_kernel spatialSliceFourier_neg
+assert_pure_kernel yukawaLaplaceMode_neg
+assert_pure_kernel laplacePairing_eq_ofReal_yukawaForm
+assert_pure_kernel massShellMeasure_eq_withDensity
+assert_pure_kernel measurable_massShellDensity
+assert_pure_kernel inv_two_yukawaDispersion_two_pi_mul
+assert_pure_kernel memLp_yukawaLaplaceMode
+assert_pure_kernel yukawaNorm
+assert_pure_kernel conj_yukawaNorm_mul_self
+assert_pure_kernel yukawaOneParticle
+assert_pure_kernel yukawaOneParticle_coeFn
+assert_pure_kernel integral_massShell_eq_yukawaWeight
+assert_pure_kernel inner_yukawaOneParticle
+assert_pure_kernel yukawaOneParticle_timeShift_coeFn
+assert_pure_kernel yukawaFockVector
+assert_pure_kernel inner_vacuum_yukawaFockVector
+assert_pure_kernel inner_yukawaFockVector
+assert_pure_kernel offDiagIntegralB_heat_yukawaFockVector
+assert_pure_kernel freeScalar_schwartzTwoPointTie
+assert_pure_kernel freeWightman_euclidean_massGap
+assert_pure_kernel freeWightman_reconstruction_instance
+assert_pure_kernel id_sub_rankOne_apply_of_inner_eq_zero
+assert_pure_kernel proj_Iio_apply_eq_zero
+assert_pure_kernel scalarPVMMeasureB_Iio_eq_zero
+assert_pure_kernel heat_re_le
+assert_pure_kernel yukawaForm_heat_eq_integral
+assert_pure_kernel continuous_yukawaNormSqWeight
+assert_pure_kernel yukawaForm_heat_ge
+assert_pure_kernel yukawaDispersion_zero
+assert_pure_kernel witness_setIntegral_pos
+assert_pure_kernel not_schwartzTwoPointTie_yukawa_of_lt
+assert_pure_kernel not_schwartzTwoPointTie_yukawa_mass_parameter
 
 end PhysProof.FreeScalarSchwartzTie
