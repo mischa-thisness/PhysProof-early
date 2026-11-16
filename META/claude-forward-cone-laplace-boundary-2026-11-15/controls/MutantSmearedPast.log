@@ -1,0 +1,9 @@
+META/claude-forward-cone-laplace-boundary-2026-11-15/controls/MutantSmearedPast.lean:16:23: error: Application type mismatch: The argument
+  Ioi_subset_Ici_self
+has type
+  Ioi ?m.81 ⊆ Ici ?m.81
+but is expected to have type
+  Iio 0 ⊆ Ici 0
+in the application
+  nhdsWithin_mono 0 Ioi_subset_Ici_self
+exit 1
