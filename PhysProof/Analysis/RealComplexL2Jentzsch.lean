@@ -52,9 +52,11 @@ eigenvector, the norm, a uniform gap below it) holds verbatim for its complexifi
   `jentzsch_uniformGap_of_positivityImproving`.
 
 Eigenvalue equations on complex `L²` are written with the complex scalar `(‖Tc‖ : ℂ)`. The
-real action of `ℝ` on `Lp ℂ 2 μ` (the one `reL2` and `ofRealL2` are linear for) agrees with the
-action of `(r : ℂ)` by `rfl` (`real_smul_eq_ofReal_smul`), so the restricted-scalars diamond
-flagged for this item does not split the two structures; no statement here depends on it.
+action of `ℝ` on `Lp ℂ 2 μ` that instance search finds for `r • f` is the one `reL2` is linear
+for (`reL2_real_smul` is `map_smul` with no conversion), and it agrees with the action of
+`(r : ℂ)` by `rfl` (`real_smul_eq_ofReal_smul`). So the restricted-scalars diamond flagged for
+this item does not split these structures, and no statement here depends on it. No real inner
+product on complex `L²` is used: orthogonality is always `⟪·, ·⟫_ℂ`.
 
 ## Integral operators with a real kernel
 
@@ -151,9 +153,14 @@ theorem coeFn_imL2 (f : Lp ℂ 2 μ) : imL2 μ f =ᵐ[μ] fun x => (f x).im :=
 theorem coeFn_ofRealL2 (u : Lp ℝ 2 μ) : ofRealL2 μ u =ᵐ[μ] fun x => ((u x : ℝ) : ℂ) :=
   Complex.ofRealCLM.coeFn_compLpL u
 
-/-- The two actions of a real scalar on complex `L²` agree definitionally: the one `reL2` and
-`ofRealL2` are linear for, and multiplication by `(r : ℂ)`. -/
+/-- The two actions of a real scalar on complex `L²` agree definitionally: the one instance
+search finds for `r • f`, and multiplication by `(r : ℂ)`. -/
 theorem real_smul_eq_ofReal_smul (r : ℝ) (f : Lp ℂ 2 μ) : r • f = (r : ℂ) • f := rfl
+
+/-- The real action found by instance search for `r • f` is the one `reL2` is linear for:
+this is `map_smul` with no conversion. -/
+theorem reL2_real_smul (r : ℝ) (f : Lp ℂ 2 μ) : reL2 μ (r • f) = r • reL2 μ f :=
+  map_smul (reL2 μ) r f
 
 theorem reL2_ofRealL2_add_I_smul (a b : Lp ℝ 2 μ) :
     reL2 μ (ofRealL2 μ a + Complex.I • ofRealL2 μ b) = a := by
@@ -822,6 +829,8 @@ assert_pure_kernel reL2
 assert_pure_kernel imL2
 assert_pure_kernel ofRealL2
 assert_pure_kernel ofRealL2_add_I_smul
+assert_pure_kernel real_smul_eq_ofReal_smul
+assert_pure_kernel reL2_real_smul
 assert_pure_kernel norm_sq_eq_re_add_im
 assert_pure_kernel norm_ofRealL2
 assert_pure_kernel inner_ofRealL2
