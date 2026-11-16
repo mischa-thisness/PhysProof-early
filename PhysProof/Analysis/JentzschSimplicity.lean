@@ -6,7 +6,7 @@ difficulty: medium
 status: done
 blocks: lattice_gap, transfer_positive
 blockedBy: perron_frobenius
-desc: Jentzsch's theorem on L2(X, mu), real scalars. A positivity-improving bounded operator T has |Tf| <= T|f| a.e.; every eigenvector for the eigenvalue ||T|| is a.e. strictly positive or a.e. strictly negative; the eigenspace for ||T|| is at most one-dimensional. This discharges the assumed hsimple of perronFrobenius_gap. With compactness, self-adjointness, quadratic-form positivity and T nonzero, perronFrobenius_gap_of_positivityImproving gives a unit, a.e. strictly positive, simple top eigenvector and the strict gap. Finite-volume operator theory only; no lattice transfer matrix is shown positivity-improving here.
+desc: Jentzsch's theorem on L2(X, mu), real scalars. A positivity-improving bounded operator T has |Tf| <= T|f| a.e.; every eigenvector for the eigenvalue ||T|| is a.e. strictly positive or a.e. strictly negative; the eigenspace for ||T|| is at most one-dimensional (this discharges the assumed hsimple of perronFrobenius_gap); and -||T|| is not an eigenvalue. perronFrobenius_gap_of_positivityImproving composes this with the existing existence and gap theorems. jentzsch_of_positivityImproving drops the quadratic-form positivity hypothesis: a compact, self-adjoint, positivity-improving T, nonzero, has a unit, a.e. strictly positive, simple eigenvector for ||T||, and every eigenvector orthogonal to it has |eigenvalue| < ||T||. Finite-volume operator theory only; no lattice transfer operator is shown positivity-improving here.
 relevance: A self-adjoint positivity-improving operator, such as a lattice transfer operator with kernel exp(-beta S) > 0, has a unique ground state with an a.e. positive wave function. PerronFrobenius.lean assumed that uniqueness as the hypothesis hsimple; this module proves it from IsPositivityImproving. Connecting IsPositivityImproving to a concrete transfer operator, and compactness of that operator, are separate integration steps.
 diffRationale: The mathematics is short (Reed and Simon XIII.43); the work is a.e. bookkeeping in Lp: the Lp lattice order, coeFn rewriting under filter_upwards, and the integral form of the L2 inner product.
 ref: Reed & Simon, Methods of Modern Mathematical Physics IV, Thm XIII.43-44; Jentzsch, J. reine angew. Math. 141 (1912)
@@ -58,20 +58,45 @@ topology is assumed unless stated.
   positivity-improving `T ≠ 0` it gives a unit eigenvector `v₀` for `‖T‖` that is
   a.e. strictly positive, spans the eigenspace, and has every eigenvalue of an
   eigenvector orthogonal to it strictly below `‖T‖`.
+* `IsPositivityImproving.eq_zero_of_apply_eq_neg_norm_smul` — `-‖T‖` is not an
+  eigenvalue of a positivity-improving `T`.
+* `IsPositivityImproving.abs_eigenvalue_lt_norm_of_orthogonal` — given a nonzero
+  eigenvector `v₀` for `‖T‖`, every nonzero eigenvector orthogonal to `v₀` has
+  `|eigenvalue| < ‖T‖`. Uses only positivity improvement.
+* `IsPositivityImproving.exists_topEigenvector` and
+  `jentzsch_of_positivityImproving` — the same conclusion as
+  `perronFrobenius_gap_of_positivityImproving` **without** quadratic-form
+  positivity, and with the two-sided gap `|ev₁| < ‖T‖`. Existence runs
+  `perronFrobenius_simpleLargestEigenvalue` on `T ∘ T`
+  (`‖T ∘ T‖ = ‖T‖²` for self-adjoint `T`, `Jentzsch.norm_comp_self_of_selfAdjoint`).
 
 ## Controls (`JentzschControls`)
 
-* Positive control: on the two-point space `Fin 2` with counting measure, the
-  operator with kernel matrix `[[2,1],[1,2]]` (built as the identity plus the
-  rank-one averaging operator) is positivity-improving, has `‖T‖ = 3`, and its
-  eigenspace for `3` is spanned by the constant function. The rank-one averaging
-  operator on any finite measure space with `μ ≠ 0` satisfies every hypothesis of
-  `perronFrobenius_gap_of_positivityImproving`, so those hypotheses are jointly
-  satisfiable.
-* Mutant: the identity on the same space is positivity-preserving, but not
-  positivity-improving, and its eigenspace for `‖id‖ = 1` is two-dimensional.
-  `simplicity_fails_for_positivityPreserving` proves that the simplicity theorem
-  with "improving" weakened to "preserving" is false.
+All controls live on `Fin 2` with counting measure, except the rank-one one.
+
+* Positive control: the kernel `[[2,1],[1,2]]` (identity plus the rank-one
+  averaging operator) is positivity-improving, has `‖T‖ = 3`, and its eigenspace
+  for `3` is spanned by the constant function (`twoPoint_topEigenspace`). It meets
+  every hypothesis of `perronFrobenius_gap_of_positivityImproving`
+  (`twoPoint_satisfies_hypotheses`). So does the rank-one averaging operator on
+  any finite measure space with `μ ≠ 0` (`avgOp_satisfies_hypotheses`).
+* Positive control without `hpos`: the kernel `[[1,2],[2,1]]` is compact,
+  self-adjoint and positivity-improving with `‖T‖ = 3`, but it has the eigenvalue
+  `-1` and is not positive as a quadratic form (`signedOp_not_hpos`). It falls
+  under `jentzsch_of_positivityImproving` but not under
+  `perronFrobenius_gap_of_positivityImproving`; its `-1` eigenvector is orthogonal
+  to the constant and `|-1| < 3` (`twoPointSigned_control`).
+* Mutants, each refuted in the kernel:
+  - the identity is positivity-preserving, not positivity-improving, and has a
+    two-dimensional eigenspace for `‖id‖ = 1`. Simplicity with "improving"
+    weakened to "preserving" is false, both alone
+    (`simplicity_fails_for_positivityPreserving`) and with compactness,
+    self-adjointness, quadratic-form positivity and `T ≠ 0` added
+    (`jentzsch_fails_for_positivityPreserving`);
+  - dropping `v₀ ≠ 0` from `topEigenspace_simple` is false
+    (`simplicity_fails_without_ne_zero`);
+  - the swap `[[0,1],[1,0]]` is positivity-preserving and has the eigenvalue
+    `-‖swap‖ = -1` (`negEigenvalue_fails_for_positivityPreserving`).
 
 ## What is not proved
 
@@ -81,8 +106,11 @@ topology is assumed unless stated.
   integration step with the transfer-matrix and continuous-kernel modules.
 * `perronFrobenius_gap_of_positivityImproving` inherits from
   `perronFrobenius_simpleLargestEigenvalue` the hypothesis that `T` is positive as
-  a quadratic form. Positivity-improving does not imply it: the kernel
-  `[[1,2],[2,1]]` is positivity-improving with eigenvalue `-1`.
+  a quadratic form. Positivity-improving does not imply it (the kernel
+  `[[1,2],[2,1]]`). `jentzsch_of_positivityImproving` removes that hypothesis but
+  still needs compactness and self-adjointness, which are not derived here.
+* The existence of a top eigenvector uses compactness. Simplicity, the strict
+  sign and the two-sided gap relative to a given top eigenvector do not.
 * Nothing here asserts a Yang-Mills or Wilson mass gap. The gap is finite-volume
   operator theory.
 
@@ -447,8 +475,9 @@ the gap is `perronFrobenius_gap` with `hsimple` supplied.
 Scope: the quadratic-form positivity `hpos` is not implied by positivity
 improvement (the kernel `[[1,2],[2,1]]` is positivity-improving with eigenvalue
 `-1`). Since `hpos` makes every eigenvalue nonnegative, the gap here also bounds
-`|ev₁|`. This theorem does not show that any particular transfer operator
-satisfies its hypotheses. -/
+`|ev₁|`. `jentzsch_of_positivityImproving` below drops `hpos` and proves the
+two-sided gap directly. This theorem does not show that any particular transfer
+operator satisfies its hypotheses. -/
 theorem perronFrobenius_gap_of_positivityImproving
     (T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ) (hcompact : IsCompactOperator T)
     (hsa : ∀ f g : Lp ℝ 2 μ, @inner ℝ _ _ (T f) g = @inner ℝ _ _ f (T g))
@@ -477,8 +506,254 @@ theorem perronFrobenius_gap_of_positivityImproving
   exact perronFrobenius_gap T hcompact hsa hnonzero hpos v₀ hv₀1 hv₀T hsimple v₁ hv₁1 horth
     ev₁ hev₁
 
+/-! ### Jentzsch without quadratic-form positivity -/
+
+/-- **`|⟪T f, f⟫| ≤ ⟪T |f|, |f|⟫`** for a positivity-preserving linear `T`:
+integrate `|T f · f| ≤ T |f| · |f|`. -/
+theorem IsPositivityPreserving.abs_inner_apply_le_inner_apply_abs
+    {T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ}
+    (hT : IsPositivityPreserving μ T) (f : Lp ℝ 2 μ) :
+    |@inner ℝ _ _ (T f) f| ≤ @inner ℝ _ _ (T |f|) |f| := by
+  rw [Jentzsch.inner_eq_integral_mul, Jentzsch.inner_eq_integral_mul]
+  have hpt : ∀ᵐ x ∂μ, |T f x * f x| ≤ T |f| x * |f| x := by
+    filter_upwards [hT.abs_apply_le_apply_abs f, Lp.coeFn_abs f] with x hx habs
+    rw [habs, abs_mul]
+    exact mul_le_mul_of_nonneg_right hx (abs_nonneg _)
+  rw [abs_le]
+  constructor
+  · rw [neg_le, ← integral_neg]
+    refine integral_mono_ae (Jentzsch.integrable_mul _ _).neg (Jentzsch.integrable_mul _ _) ?_
+    filter_upwards [hpt] with x hx
+    have := neg_abs_le (T f x * f x)
+    show -(T f x * f x) ≤ T |f| x * |f| x
+    linarith
+  · refine integral_mono_ae (Jentzsch.integrable_mul _ _) (Jentzsch.integrable_mul _ _) ?_
+    filter_upwards [hpt] with x hx
+    exact (le_abs_self _).trans hx
+
+/-- If `a ≥ 0` a.e., `T a = ‖T‖ • b`, and `a` vanishes wherever `b > 0`, then `a = 0`. -/
+private theorem IsPositivityImproving.eq_zero_of_apply_eq_smul_of_disjoint
+    {T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ} (hT : IsPositivityImproving μ T)
+    {a b : Lp ℝ 2 μ} (ha : ∀ᵐ x ∂μ, 0 ≤ a x) (hab : T a = ‖T‖ • b)
+    (hdisj : ∀ᵐ x ∂μ, 0 < b x → a x = 0) : a = 0 := by
+  by_contra ha0
+  have hpos := hT a ha ha0
+  rw [hab] at hpos
+  refine ha0 (Lp.eq_zero_iff_ae_eq_zero.2 ?_)
+  filter_upwards [hpos, Lp.coeFn_smul ‖T‖ b, hdisj] with x hx hs hd
+  rw [hs, Pi.smul_apply, smul_eq_mul] at hx
+  exact hd (pos_of_mul_pos_right hx (norm_nonneg T))
+
+/-- **`-‖T‖` is not an eigenvalue of a positivity-improving operator.** If `T` is
+positivity-improving and `T w = -‖T‖ • w`, then `w = 0`.
+
+From `|⟪T w, w⟫| ≤ ⟪T |w|, |w|⟫` the vector `|w|` is an eigenvector for `‖T‖`.
+Then `p = |w| + w` and `n = |w| - w` (twice the positive and negative parts)
+satisfy `T p = ‖T‖ n` and `T n = ‖T‖ p`. If `p ≠ 0`, positivity improvement makes
+`n > 0` a.e., hence `w < 0` a.e., hence `p = 0` a.e.; so `p = 0`, and likewise
+`n = 0`. Thus `2 w = p - n = 0`.
+
+No compactness, self-adjointness or quadratic-form positivity is used. On a
+positivity-preserving operator the statement is false (the swap of two points,
+`JentzschControls.negEigenvalue_fails_for_positivityPreserving`). -/
+theorem IsPositivityImproving.eq_zero_of_apply_eq_neg_norm_smul
+    {T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ} (hT : IsPositivityImproving μ T)
+    {w : Lp ℝ 2 μ} (hw : T w = -‖T‖ • w) : w = 0 := by
+  -- `|w|` is an eigenvector for `‖T‖`
+  have habs : T |w| = ‖T‖ • |w| := by
+    apply Jentzsch.apply_eq_norm_smul_of_norm_mul_sq_le_inner
+    have h1 : @inner ℝ _ _ (T w) w = -(‖T‖ * ‖w‖ ^ 2) := by
+      rw [hw, real_inner_smul_left, real_inner_self_eq_norm_sq, neg_mul]
+    have h2 := hT.apply_nonneg.abs_inner_apply_le_inner_apply_abs w
+    rw [h1, abs_neg, abs_of_nonneg (by positivity)] at h2
+    rw [norm_abs_eq_norm]; exact h2
+  have hp : T (|w| + w) = ‖T‖ • (|w| - w) := by
+    rw [map_add, habs, hw, neg_smul, smul_sub, sub_eq_add_neg]
+  have hn : T (|w| - w) = ‖T‖ • (|w| + w) := by
+    rw [map_sub, habs, hw, neg_smul, smul_add, sub_neg_eq_add]
+  have hpe : ∀ᵐ x ∂μ, (|w| + w) x = |w x| + w x := by
+    filter_upwards [Lp.coeFn_add |w| w, Lp.coeFn_abs w] with x h1 h2
+    rw [h1, Pi.add_apply, h2]
+  have hne : ∀ᵐ x ∂μ, (|w| - w) x = |w x| - w x := by
+    filter_upwards [Lp.coeFn_sub |w| w, Lp.coeFn_abs w] with x h1 h2
+    rw [h1, Pi.sub_apply, h2]
+  have hp0 : |w| + w = 0 := by
+    refine hT.eq_zero_of_apply_eq_smul_of_disjoint ?_ hp ?_
+    · filter_upwards [hpe] with x h
+      rw [h]; have := neg_abs_le (w x); linarith
+    · filter_upwards [hpe, hne] with x h1 h2 hb
+      rw [h2] at hb; rw [h1]
+      have hw0 : w x < 0 := by
+        by_contra hc; rw [abs_of_nonneg (not_lt.1 hc)] at hb; linarith
+      rw [abs_of_neg hw0]; ring
+  have hn0 : |w| - w = 0 := by
+    refine hT.eq_zero_of_apply_eq_smul_of_disjoint ?_ hn ?_
+    · filter_upwards [hne] with x h
+      rw [h]; have := le_abs_self (w x); linarith
+    · filter_upwards [hpe, hne] with x h1 h2 hb
+      rw [h1] at hb; rw [h2]
+      have hw0 : 0 < w x := by
+        by_contra hc; rw [abs_of_nonpos (not_lt.1 hc)] at hb; linarith
+      rw [abs_of_pos hw0]; ring
+  have h2w : (2 : ℝ) • w = 0 := by
+    rw [two_smul]
+    calc w + w = (|w| + w) - (|w| - w) := by abel
+      _ = 0 := by rw [hp0, hn0, sub_zero]
+  exact (smul_eq_zero.1 h2w).resolve_left two_ne_zero
+
+/-- Every eigenvalue of a bounded operator is bounded in absolute value by its
+norm. -/
+theorem Jentzsch.abs_eigenvalue_le_norm {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] (T : H →L[ℝ] H) {v : H} (hv0 : v ≠ 0) {ev : ℝ}
+    (hev : T v = ev • v) : |ev| ≤ ‖T‖ := by
+  have h := T.le_opNorm v
+  rw [hev, norm_smul, Real.norm_eq_abs] at h
+  exact le_of_mul_le_mul_right h (norm_pos_iff.2 hv0)
+
+/-- **Two-sided gap from a given top eigenvector.** If `T` is
+positivity-improving, `v₀ ≠ 0` with `T v₀ = ‖T‖ • v₀`, and `v₁ ≠ 0` is an
+eigenvector orthogonal to `v₀` with eigenvalue `ev₁`, then `|ev₁| < ‖T‖`.
+
+`ev₁ = ‖T‖` is excluded by `topEigenspace_simple` and orthogonality;
+`ev₁ = -‖T‖` is excluded by `eq_zero_of_apply_eq_neg_norm_smul`. No compactness,
+self-adjointness or quadratic-form positivity is used. -/
+theorem IsPositivityImproving.abs_eigenvalue_lt_norm_of_orthogonal
+    {T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ} (hT : IsPositivityImproving μ T)
+    {v₀ : Lp ℝ 2 μ} (hv₀ : T v₀ = ‖T‖ • v₀) (hv₀0 : v₀ ≠ 0)
+    {v₁ : Lp ℝ 2 μ} (hv₁0 : v₁ ≠ 0) (horth : @inner ℝ _ _ v₀ v₁ = 0)
+    {ev₁ : ℝ} (hev₁ : T v₁ = ev₁ • v₁) : |ev₁| < ‖T‖ := by
+  refine lt_of_le_of_ne (Jentzsch.abs_eigenvalue_le_norm T hv₁0 hev₁) ?_
+  intro heq
+  rcases abs_eq (norm_nonneg T) |>.1 heq with h | h
+  · rw [h] at hev₁
+    obtain ⟨c, hc⟩ := hT.topEigenspace_simple hv₀ hv₀0 v₁ hev₁
+    have hinner : @inner ℝ _ _ v₀ v₁ = c * ‖v₀‖ ^ 2 := by
+      rw [hc, real_inner_smul_right, real_inner_self_eq_norm_sq]
+    rw [horth] at hinner
+    have hc0 : c = 0 := by
+      rcases mul_eq_zero.1 hinner.symm with h' | h'
+      · exact h'
+      · exact absurd (pow_eq_zero_iff two_ne_zero |>.1 h') (norm_ne_zero_iff.2 hv₀0)
+    exact hv₁0 (by rw [hc, hc0, zero_smul])
+  · rw [h] at hev₁
+    exact hv₁0 (hT.eq_zero_of_apply_eq_neg_norm_smul hev₁)
+
+
+/-- For self-adjoint `T` on a real inner product space, `‖T ∘ T‖ = ‖T‖²`. -/
+theorem Jentzsch.norm_comp_self_of_selfAdjoint {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] (T : H →L[ℝ] H)
+    (hsa : ∀ f g : H, @inner ℝ _ _ (T f) g = @inner ℝ _ _ f (T g)) :
+    ‖T.comp T‖ = ‖T‖ ^ 2 := by
+  apply le_antisymm
+  · rw [sq]; exact T.opNorm_comp_le T
+  · have hb : ∀ x : H, ‖T x‖ ≤ Real.sqrt ‖T.comp T‖ * ‖x‖ := by
+      intro x
+      have h1 : ‖T x‖ ^ 2 ≤ ‖T.comp T‖ * ‖x‖ ^ 2 := by
+        rw [← real_inner_self_eq_norm_sq, hsa, ← ContinuousLinearMap.comp_apply,
+          real_inner_comm]
+        calc @inner ℝ _ _ ((T.comp T) x) x ≤ ‖(T.comp T) x‖ * ‖x‖ := real_inner_le_norm _ _
+          _ ≤ ‖T.comp T‖ * ‖x‖ * ‖x‖ := by
+            gcongr; exact (T.comp T).le_opNorm x
+          _ = ‖T.comp T‖ * ‖x‖ ^ 2 := by ring
+      rw [← Real.sqrt_sq (norm_nonneg (T x)), ← Real.sqrt_sq (norm_nonneg x),
+        ← Real.sqrt_mul (norm_nonneg _)]
+      exact Real.sqrt_le_sqrt h1
+    have h2 : ‖T‖ ≤ Real.sqrt ‖T.comp T‖ := T.opNorm_le_bound (Real.sqrt_nonneg _) hb
+    calc ‖T‖ ^ 2 ≤ Real.sqrt ‖T.comp T‖ ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h2 2
+      _ = ‖T.comp T‖ := Real.sq_sqrt (norm_nonneg _)
+
+/-- **Existence of a top eigenvector without quadratic-form positivity.** A
+compact, self-adjoint, positivity-improving `T ≠ 0` on real `L²(X, μ)` has a unit
+eigenvector for `‖T‖`.
+
+`perronFrobenius_simpleLargestEigenvalue` applies to `S = T ∘ T`, which is
+compact, self-adjoint and positive with `‖S‖ = ‖T‖²`. It gives a unit `v` with
+`T (T v) = ‖T‖² v`. Then `u = T v + ‖T‖ v` satisfies `T u = ‖T‖ u`, and `u ≠ 0`
+because `T v = -‖T‖ v` would force `v = 0`
+(`eq_zero_of_apply_eq_neg_norm_smul`). -/
+theorem IsPositivityImproving.exists_topEigenvector
+    {T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ} (hT : IsPositivityImproving μ T)
+    (hcompact : IsCompactOperator T)
+    (hsa : ∀ f g : Lp ℝ 2 μ, @inner ℝ _ _ (T f) g = @inner ℝ _ _ f (T g))
+    (hnonzero : T ≠ 0) :
+    ∃ v : Lp ℝ 2 μ, ‖v‖ = 1 ∧ T v = ‖T‖ • v := by
+  set S := T.comp T with hS
+  have hScompact : IsCompactOperator S := by
+    rw [hS, ContinuousLinearMap.coe_comp]; exact hcompact.clm_comp T
+  have hSsa : ∀ f g : Lp ℝ 2 μ, @inner ℝ _ _ (S f) g = @inner ℝ _ _ f (S g) := by
+    intro f g
+    simp only [hS, ContinuousLinearMap.comp_apply]
+    rw [hsa, hsa]
+  have hSpos : ∀ x : Lp ℝ 2 μ, 0 ≤ @inner ℝ _ _ (S x) x := by
+    intro x
+    simp only [hS, ContinuousLinearMap.comp_apply]
+    rw [hsa]; exact real_inner_self_nonneg
+  have hSnorm : ‖S‖ = ‖T‖ ^ 2 := Jentzsch.norm_comp_self_of_selfAdjoint T hsa
+  have hTpos : 0 < ‖T‖ := norm_pos_iff.2 hnonzero
+  have hSnonzero : S ≠ 0 := by
+    intro h; rw [h, norm_zero] at hSnorm; nlinarith
+  obtain ⟨v, hv1, hvS⟩ :=
+    perronFrobenius_simpleLargestEigenvalue S hScompact hSsa hSnonzero hSpos
+  rw [hSnorm, hS, ContinuousLinearMap.comp_apply] at hvS
+  -- `u = T v + ‖T‖ v` is an eigenvector of `T` for `‖T‖`
+  set u := T v + ‖T‖ • v with hu_def
+  have hu : T u = ‖T‖ • u := by
+    rw [hu_def, map_add, map_smul, hvS, smul_add, smul_smul, ← sq, add_comm]
+  have hv0 : v ≠ 0 := by
+    intro h; rw [h, norm_zero] at hv1; exact zero_ne_one hv1
+  have hu0 : u ≠ 0 := by
+    intro h
+    have hTv : T v = -‖T‖ • v := by
+      rw [neg_smul, eq_neg_iff_add_eq_zero]; exact h
+    exact hv0 (hT.eq_zero_of_apply_eq_neg_norm_smul hTv)
+  refine ⟨‖u‖⁻¹ • u, ?_, ?_⟩
+  · rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.2 hu0)]
+  · rw [map_smul, hu, smul_comm]
+
+/-- **Jentzsch's theorem on `L²(X, μ)`, without quadratic-form positivity.**
+
+Let `T` be a compact, self-adjoint, nonzero, positivity-improving operator on
+real `L²(X, μ)`. Then there is a unit vector `v₀` with
+
+* `T v₀ = ‖T‖ • v₀`;
+* `v₀ > 0` μ-a.e.;
+* every eigenvector for `‖T‖` is a real multiple of `v₀`;
+* every eigenvalue `ev₁` of a nonzero eigenvector orthogonal to `v₀` satisfies
+  `|ev₁| < ‖T‖`. This two-sided bound is the form a transfer-matrix gap
+  `-log(|λ₁| / λ₀)` uses.
+
+Compared with `perronFrobenius_gap_of_positivityImproving`, the hypothesis
+`hpos` (quadratic-form positivity) is dropped and the gap is two-sided. The
+two-point kernel `[[1,2],[2,1]]` (`JentzschControls.twoPointSigned_*`) satisfies
+these hypotheses but not `hpos`. -/
+theorem jentzsch_of_positivityImproving
+    (T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ) (hcompact : IsCompactOperator T)
+    (hsa : ∀ f g : Lp ℝ 2 μ, @inner ℝ _ _ (T f) g = @inner ℝ _ _ f (T g))
+    (hnonzero : T ≠ 0) (hPI : IsPositivityImproving μ T) :
+    ∃ v₀ : Lp ℝ 2 μ, ‖v₀‖ = 1 ∧ T v₀ = ‖T‖ • v₀ ∧ (∀ᵐ x ∂μ, 0 < v₀ x) ∧
+      (∀ w : Lp ℝ 2 μ, T w = ‖T‖ • w → ∃ c : ℝ, w = c • v₀) ∧
+      ∀ v₁ : Lp ℝ 2 μ, v₁ ≠ 0 → @inner ℝ _ _ v₀ v₁ = 0 →
+        ∀ ev₁ : ℝ, T v₁ = ev₁ • v₁ → |ev₁| < ‖T‖ := by
+  obtain ⟨v, hv1, hvT⟩ := hPI.exists_topEigenvector hcompact hsa hnonzero
+  have hv0 : v ≠ 0 := by
+    intro h; rw [h, norm_zero] at hv1; exact zero_ne_one hv1
+  obtain ⟨v₀, hv₀1, hv₀T, hv₀pos⟩ : ∃ v₀ : Lp ℝ 2 μ, ‖v₀‖ = 1 ∧ T v₀ = ‖T‖ • v₀ ∧
+      ∀ᵐ x ∂μ, 0 < v₀ x := by
+    rcases hPI.topEigenvector_ae_pos_or_neg hvT hv0 with hp | hn
+    · exact ⟨v, hv1, hvT, hp⟩
+    · refine ⟨-v, by rw [norm_neg, hv1], by rw [map_neg, hvT, smul_neg], ?_⟩
+      filter_upwards [hn, Lp.coeFn_neg v] with x hx hneg
+      rw [hneg, Pi.neg_apply]; linarith
+  have hv₀0 : v₀ ≠ 0 := by
+    intro h; rw [h, norm_zero] at hv₀1; exact zero_ne_one hv₀1
+  refine ⟨v₀, hv₀1, hv₀T, hv₀pos, hPI.topEigenspace_simple hv₀T hv₀0, ?_⟩
+  intro v₁ hv₁0 horth ev₁ hev₁
+  exact hPI.abs_eigenvalue_lt_norm_of_orthogonal hv₀T hv₀0 hv₁0 horth hev₁
+
 #check @IsPositivityImproving.topEigenspace_simple
 #check @perronFrobenius_gap_of_positivityImproving
+#check @IsPositivityImproving.eq_zero_of_apply_eq_neg_norm_smul
+#check @jentzsch_of_positivityImproving
 
 end PhysProof.Analysis
 
@@ -804,6 +1079,181 @@ theorem simplicity_fails_without_ne_zero :
 
 end TwoPoint
 
+section TwoPointSigned
+
+local notation "ℓ²₂" => Lp ℝ 2 (Measure.count : Measure (Fin 2))
+
+/-- The inner product of `L²(Fin 2, count)` is the finite sum. -/
+theorem inner_two (f g : ℓ²₂) : @inner ℝ _ _ f g = f 0 * g 0 + f 1 * g 1 := by
+  rw [Jentzsch.inner_eq_integral_mul, integral_count, Fin.sum_univ_two]
+
+theorem norm_sq_two (f : ℓ²₂) : ‖f‖ ^ 2 = f 0 ^ 2 + f 1 ^ 2 := by
+  rw [← real_inner_self_eq_norm_sq, inner_two]; ring
+
+theorem inner_e (i : Fin 2) (f : ℓ²₂) : @inner ℝ _ _ (e i) f = f i := by
+  rw [inner_two, e_apply, e_apply]
+  fin_cases i <;> simp
+
+/-! ### The signed kernel `[[1,2],[2,1]]` and the swap `[[0,1],[1,0]]`
+
+The signed kernel is positivity-improving but not positive as a quadratic form
+(eigenvalue `-1`). It is covered by `jentzsch_of_positivityImproving` but not by
+`perronFrobenius_gap_of_positivityImproving`. The swap is positivity-preserving
+with eigenvalue `-‖swap‖ = -1`, so the exclusion of `-‖T‖` needs positivity
+improvement. -/
+
+/-- The operator with kernel `[[1,2],[2,1]]` on two points. -/
+def signedOp : ℓ²₂ →L[ℝ] ℓ²₂ := (2 : ℝ) • avgOp Measure.count - ContinuousLinearMap.id ℝ ℓ²₂
+
+theorem signedOp_apply (f : ℓ²₂) :
+    signedOp f = (2 : ℝ) • avgOp Measure.count f - f := rfl
+
+/-- The kernel of `signedOp` is `[[1,2],[2,1]]`. -/
+theorem signedOp_kernel (f : ℓ²₂) : signedOp f 0 = f 0 + 2 * f 1 ∧ signedOp f 1 = 2 * f 0 + f 1 := by
+  have h : ∀ i, signedOp f i = 2 * (f 0 + f 1) - f i := by
+    intro i
+    rw [signedOp_apply, ae_apply (Lp.coeFn_sub _ _) i, Pi.sub_apply, two_smul_apply,
+      avgOp_apply, two_smul_apply, oneL2_two_apply, inner_oneL2_two, mul_one]
+  rw [h 0, h 1]; constructor <;> ring
+
+theorem signedOp_isPositivityImproving : IsPositivityImproving Measure.count signedOp := by
+  intro f hf hf0
+  have hc := inner_oneL2_pos Measure.count hf hf0
+  rw [inner_oneL2_two] at hc
+  have hf' := Measure.ae_count_iff.1 hf
+  refine Measure.ae_count_iff.2 fun i => ?_
+  obtain ⟨h0, h1⟩ := signedOp_kernel f
+  have a0 : (0 : ℝ) ≤ f 0 := hf' 0
+  have a1 : (0 : ℝ) ≤ f 1 := hf' 1
+  fin_cases i
+  · show 0 < signedOp f 0; rw [h0]; linarith
+  · show 0 < signedOp f 1; rw [h1]; linarith
+
+theorem signedOp_selfAdjoint (f g : ℓ²₂) :
+    @inner ℝ _ _ (signedOp f) g = @inner ℝ _ _ f (signedOp g) := by
+  rw [inner_two, inner_two, (signedOp_kernel f).1, (signedOp_kernel f).2,
+    (signedOp_kernel g).1, (signedOp_kernel g).2]
+  ring
+
+theorem signedOp_oneL2 : signedOp (oneL2 Measure.count) = (3 : ℝ) • oneL2 Measure.count := by
+  apply two_ext; intro i
+  rw [two_smul_apply, oneL2_two_apply]
+  fin_cases i
+  · show signedOp _ 0 = _; rw [(signedOp_kernel _).1, oneL2_two_apply, oneL2_two_apply]; norm_num
+  · show signedOp _ 1 = _; rw [(signedOp_kernel _).2, oneL2_two_apply, oneL2_two_apply]; norm_num
+
+/-- `e 0 - e 1` is an eigenvector of the signed kernel for `-1`. -/
+theorem signedOp_antisymmetric :
+    signedOp (e 0 - e 1) = (-1 : ℝ) • (e 0 - e 1) := by
+  apply two_ext; intro i
+  have hs : ∀ j, (e 0 - e 1 : ℓ²₂) j = e 0 j - e 1 j := fun j => ae_apply (Lp.coeFn_sub _ _) j
+  rw [two_smul_apply, hs]
+  fin_cases i
+  · show signedOp _ 0 = _
+    rw [(signedOp_kernel _).1, hs, hs]; simp only [e_apply]; norm_num
+  · show signedOp _ 1 = _
+    rw [(signedOp_kernel _).2, hs, hs]; simp only [e_apply]; norm_num
+
+theorem norm_signedOp : ‖signedOp‖ = 3 := by
+  apply le_antisymm
+  · refine signedOp.opNorm_le_bound (by norm_num) fun f => ?_
+    have h1 : ‖signedOp f‖ ^ 2 ≤ (3 * ‖f‖) ^ 2 := by
+      rw [mul_pow, norm_sq_two, norm_sq_two, (signedOp_kernel f).1, (signedOp_kernel f).2]
+      nlinarith [sq_nonneg (f 0 - f 1)]
+    exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 h1
+  · have hpos : 0 < ‖oneL2 (Measure.count : Measure (Fin 2))‖ := norm_pos_iff.2 oneL2_two_ne_zero
+    have hle := signedOp.le_opNorm (oneL2 Measure.count)
+    rw [signedOp_oneL2, norm_smul, Real.norm_of_nonneg (by norm_num)] at hle
+    exact le_of_mul_le_mul_right hle hpos
+
+/-- The signed kernel is not positive as a quadratic form, so
+`perronFrobenius_gap_of_positivityImproving` does not apply to it. -/
+theorem signedOp_not_hpos : ¬ ∀ x : ℓ²₂, 0 ≤ @inner ℝ _ _ (signedOp x) x := by
+  intro h
+  have := h (e 0 - e 1)
+  rw [signedOp_antisymmetric, real_inner_smul_left, real_inner_self_eq_norm_sq] at this
+  have hne : e 0 - e 1 ≠ 0 := by
+    intro h0
+    have h00 : (e 0 - e 1 : ℓ²₂) 0 = (0 : ℓ²₂) 0 := by rw [h0]
+    rw [ae_apply (Lp.coeFn_sub _ _) 0, two_zero_apply, Pi.sub_apply, e_apply, e_apply] at h00
+    norm_num at h00
+  have : 0 < ‖e 0 - e 1‖ ^ 2 := by positivity
+  linarith
+
+/-- **Positive control for `jentzsch_of_positivityImproving`.** The signed kernel
+`[[1,2],[2,1]]` on two points is compact, self-adjoint, nonzero and
+positivity-improving, has norm `3`, the constant function as its top eigenvector,
+and the eigenvalue `-1` (eigenvector `e 0 - e 1`, orthogonal to the constant)
+inside the two-sided gap. -/
+theorem twoPointSigned_control :
+    IsCompactOperator signedOp ∧
+      (∀ f g : ℓ²₂, @inner ℝ _ _ (signedOp f) g = @inner ℝ _ _ f (signedOp g)) ∧
+      signedOp ≠ 0 ∧ IsPositivityImproving Measure.count signedOp ∧
+      ‖signedOp‖ = 3 ∧ signedOp (oneL2 Measure.count) = (3 : ℝ) • oneL2 Measure.count ∧
+      signedOp (e 0 - e 1) = (-1 : ℝ) • (e 0 - e 1) ∧
+      @inner ℝ _ _ (oneL2 (Measure.count : Measure (Fin 2))) (e 0 - e 1) = 0 ∧
+      |(-1 : ℝ)| < ‖signedOp‖ := by
+  refine ⟨isCompactOperator_two _, signedOp_selfAdjoint, ?_, signedOp_isPositivityImproving,
+    norm_signedOp, signedOp_oneL2, signedOp_antisymmetric, ?_, ?_⟩
+  · intro h; have := norm_signedOp; rw [h, norm_zero] at this; norm_num at this
+  · rw [inner_sub_right, inner_oneL2_two, inner_oneL2_two, e_apply, e_apply, e_apply, e_apply]
+    norm_num
+  · rw [norm_signedOp]; norm_num
+
+
+/-- The swap of the two points: positivity-preserving, not positivity-improving. -/
+def swapOp : ℓ²₂ →L[ℝ] ℓ²₂ :=
+  (innerSL ℝ (e 1)).smulRight (e 0) + (innerSL ℝ (e 0)).smulRight (e 1)
+
+theorem swapOp_apply (f : ℓ²₂) (i : Fin 2) : swapOp f i = f (1 - i) := by
+  have h : swapOp f = f 1 • e 0 + f 0 • e 1 := by
+    simp [swapOp, inner_e]
+  rw [h, two_add_apply, two_smul_apply, two_smul_apply, e_apply, e_apply]
+  fin_cases i <;> simp
+
+theorem swapOp_isPositivityPreserving : IsPositivityPreserving Measure.count swapOp := by
+  intro f hf
+  refine Measure.ae_count_iff.2 fun i => ?_
+  rw [swapOp_apply]; exact Measure.ae_count_iff.1 hf _
+
+theorem norm_swapOp : ‖swapOp‖ = 1 := by
+  apply le_antisymm
+  · refine swapOp.opNorm_le_bound (by norm_num) fun f => ?_
+    have h1 : ‖swapOp f‖ ^ 2 ≤ (1 * ‖f‖) ^ 2 := by
+      rw [one_mul, norm_sq_two, norm_sq_two, swapOp_apply, swapOp_apply]
+      norm_num; linarith
+    exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 h1
+  · have hpos : 0 < ‖e 0‖ := norm_pos_iff.2 (e_ne_zero 0)
+    have h1 : ‖swapOp (e 0)‖ = ‖e 0‖ := by
+      have a : ‖swapOp (e 0)‖ ^ 2 = ‖e 0‖ ^ 2 := by
+        rw [norm_sq_two, norm_sq_two, swapOp_apply, swapOp_apply]; norm_num; ring
+      exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 a
+    have hle := swapOp.le_opNorm (e 0)
+    rw [h1] at hle
+    nlinarith
+
+/-- **Mutant (`-‖T‖` exclusion needs positivity improvement).** For the swap,
+which is positivity-preserving, `e 0 - e 1 ≠ 0` satisfies
+`swap (e 0 - e 1) = -‖swap‖ • (e 0 - e 1)`; so
+`eq_zero_of_apply_eq_neg_norm_smul` is false with "improving" weakened to
+"preserving". -/
+theorem negEigenvalue_fails_for_positivityPreserving :
+    ¬ ∀ (T : ℓ²₂ →L[ℝ] ℓ²₂), IsPositivityPreserving Measure.count T →
+      ∀ w : ℓ²₂, T w = -‖T‖ • w → w = 0 := by
+  intro h
+  have hw : swapOp (e 0 - e 1) = -‖swapOp‖ • (e 0 - e 1) := by
+    rw [norm_swapOp]
+    apply two_ext; intro i
+    have hs : ∀ j, (e 0 - e 1 : ℓ²₂) j = e 0 j - e 1 j := fun j => ae_apply (Lp.coeFn_sub _ _) j
+    rw [swapOp_apply, two_smul_apply, hs, hs]
+    fin_cases i <;> simp [e_apply]
+  have h0 := h swapOp swapOp_isPositivityPreserving _ hw
+  have h00 : (e 0 - e 1 : ℓ²₂) 0 = (0 : ℓ²₂) 0 := by rw [h0]
+  rw [ae_apply (Lp.coeFn_sub _ _) 0, two_zero_apply, Pi.sub_apply, e_apply, e_apply] at h00
+  norm_num at h00
+
+end TwoPointSigned
+
 end PhysProof.Analysis.JentzschControls
 
 end
@@ -832,6 +1282,14 @@ assert_pure_kernel IsPositivityImproving.topEigenvector_ae_pos_of_nonneg
 assert_pure_kernel IsPositivityImproving.topEigenvector_ae_pos_or_neg
 assert_pure_kernel IsPositivityImproving.topEigenspace_simple
 assert_pure_kernel perronFrobenius_gap_of_positivityImproving
+assert_no_sorry jentzsch_of_positivityImproving
+assert_pure_kernel IsPositivityPreserving.abs_inner_apply_le_inner_apply_abs
+assert_pure_kernel IsPositivityImproving.eq_zero_of_apply_eq_neg_norm_smul
+assert_pure_kernel Jentzsch.abs_eigenvalue_le_norm
+assert_pure_kernel IsPositivityImproving.abs_eigenvalue_lt_norm_of_orthogonal
+assert_pure_kernel Jentzsch.norm_comp_self_of_selfAdjoint
+assert_pure_kernel IsPositivityImproving.exists_topEigenvector
+assert_pure_kernel jentzsch_of_positivityImproving
 end PhysProof.Analysis
 
 namespace PhysProof.Analysis.JentzschControls
@@ -846,5 +1304,11 @@ assert_pure_kernel id_not_isPositivityImproving
 assert_pure_kernel simplicity_fails_for_positivityPreserving
 assert_pure_kernel jentzsch_fails_for_positivityPreserving
 assert_pure_kernel simplicity_fails_without_ne_zero
+assert_pure_kernel signedOp_kernel
+assert_pure_kernel signedOp_isPositivityImproving
+assert_pure_kernel norm_signedOp
+assert_pure_kernel signedOp_not_hpos
+assert_pure_kernel twoPointSigned_control
+assert_pure_kernel negEigenvalue_fails_for_positivityPreserving
 end PhysProof.Analysis.JentzschControls
 -- ============================================================
