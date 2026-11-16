@@ -44,7 +44,15 @@ equivalence `toLp`/`ofLp`). It reduces to two identities:
   `minlos_extension`;
 * `eq_of_extends`, `minlos_gaussian_unique`: two measures on the weak dual
   extending the same cylindrical measure are equal (via the in-tree
-  `extendsAlg_unique`), so the Gaussian measure with covariance `B` is unique.
+  `extendsAlg_unique`), so the CENTRED Gaussian measure with covariance `B`
+  (the extension of `gaussian B`) is unique. Uniqueness is among extensions of
+  `gaussian B`, on the cylinder σ-algebra. It is not uniqueness among all laws
+  whose smeared values are jointly Gaussian with second moment `B`: on `E = ℝ`,
+  `ω(x) = x X` with `X ~ N(m, 1 - m²)`, `0 < |m| < 1`, has `E[ω(x) ω(y)] = x y`
+  and is a different law (this counterexample is stated, not formalised);
+* `exists_charFn_iff_nonneg`: a cylindrical measure with characteristic
+  functional `exp (-(B f f) / 2)` exists iff `0 ≤ B f f` for every `f`, with no
+  symmetry assumption (it is `gaussian` of the symmetric part `symmPart B`).
 
 ## Controls
 
@@ -59,7 +67,12 @@ equivalence `toLp`/`ofLp`). It reduces to two identities:
   one `f`, NO cylindrical measure has characteristic functional `exp (-(B g g) / 2)`;
 * `twoPoint_comm`, `twoPoint_symm_of_eq` (negative control for `hsymm`): the
   two-point function of every cylindrical measure is symmetric, so no
-  non-symmetric `B` is the two-point function of any cylindrical measure.
+  non-symmetric `B` is the two-point function of any cylindrical measure. This is
+  the exact role of `hsymm`: it is needed for `B` to be the two-point function,
+  and NOT for the characteristic functional, which only sees `f ↦ B f f`
+  (`exists_charFn_iff_nonneg`). `upperForm_separates` is the concrete witness on
+  `ℝ²`: the non-symmetric `x₀ y₀ + x₀ y₁ + x₁ y₁` is the characteristic exponent
+  of a cylindrical measure but the two-point function of none.
 
 ## Scope and what is not proved
 
@@ -71,7 +84,9 @@ equivalence `toLp`/`ofLp`). It reduces to two identities:
 * Gaussianity of `ν` beyond its finite-dimensional marginals is not stated.
   Mathlib's `IsGaussian` needs a normed space and `WeakDual ℝ E` is not one.
 * The measures are centred (mean zero). The σ-algebra on `WeakDual ℝ E` is the
-  cylinder σ-algebra of `CylindricalBasic.lean`, not a Borel σ-algebra.
+  cylinder σ-algebra of `CylindricalBasic.lean`, not a Borel σ-algebra; the
+  uniqueness results hold for that σ-algebra, and no statement is made for a
+  Borel σ-algebra of the weak-* topology.
 * Layer 4 (`HilbertGaussian`, trace-class covariances on a Hilbert space)
   remains deferred, as in the proposal.
 -/
@@ -326,7 +341,9 @@ theorem twoPoint_comm (μ : CylindricalMeasure E) (f g : E) :
 
 /-- **Negative control for `hsymm`.** If some cylindrical measure has two-point
 function `B`, then `B` is symmetric. So the symmetry hypothesis of `gaussian`
-cannot be dropped while keeping `B` as the covariance. -/
+cannot be dropped while keeping `B` as the covariance (two-point function). It
+is not needed for the characteristic functional alone: see
+`exists_charFn_iff_nonneg`. -/
 theorem twoPoint_symm_of_eq (μ : CylindricalMeasure E) (B : LinearMap.BilinForm ℝ E)
     (h : ∀ f g, μ.twoPoint f g = B f g) (f g : E) : B f g = B g f := by
   rw [← h, ← h, twoPoint_comm]
@@ -457,6 +474,70 @@ theorem not_exists_charFn_of_neg (B : LinearMap.BilinForm ℝ E) {f : E} (hf : B
   have h2 : 1 < Real.exp (-(B f f) / 2) := Real.one_lt_exp_iff.2 (by linarith)
   linarith
 
+/-- The symmetric part `(B + Bᵀ) / 2` of a bilinear form. -/
+def symmPart (B : LinearMap.BilinForm ℝ E) : LinearMap.BilinForm ℝ E :=
+  (1 / 2 : ℝ) • (B + B.flip)
+
+theorem symmPart_apply (B : LinearMap.BilinForm ℝ E) (f g : E) :
+    symmPart B f g = (B f g + B g f) / 2 := by
+  change (1 / 2 : ℝ) * (B f g + B g f) = (B f g + B g f) / 2
+  ring
+
+theorem symmPart_symm (B : LinearMap.BilinForm ℝ E) (f g : E) :
+    symmPart B f g = symmPart B g f := by
+  rw [symmPart_apply, symmPart_apply, add_comm]
+
+/-- The symmetric part has the same quadratic form. -/
+theorem symmPart_self (B : LinearMap.BilinForm ℝ E) (f : E) : symmPart B f f = B f f := by
+  rw [symmPart_apply]
+  ring
+
+/-- **Which hypothesis the characteristic functional needs.** For ANY bilinear
+form `B` (symmetric or not), some cylindrical measure on `E` has characteristic
+functional `f ↦ exp (-(B f f) / 2)` iff `0 ≤ B f f` for every `f`. The forward
+direction is `not_exists_charFn_of_neg`; the backward one is
+`gaussian (symmPart B)`. So `hpos` is necessary for the characteristic
+functional, while `hsymm` is not: `hsymm` is what makes `B` itself, rather than
+its symmetric part, the two-point function (`twoPoint_symm_of_eq`,
+`gaussian_twoPoint`). -/
+theorem exists_charFn_iff_nonneg (B : LinearMap.BilinForm ℝ E) :
+    (∃ μ : CylindricalMeasure E, ∀ f, μ.charFn f = exp (-((B f f : ℝ) : ℂ) / 2)) ↔
+      ∀ f, 0 ≤ B f f := by
+  constructor
+  · intro hμ f
+    by_contra h
+    exact not_exists_charFn_of_neg B (not_le.1 h) hμ
+  · intro hpos
+    refine ⟨gaussian (symmPart B) (symmPart_symm B)
+      (fun f => by rw [symmPart_self]; exact hpos f), fun f => ?_⟩
+    rw [gaussian_charFn, symmPart_self]
+
+/-- The non-symmetric form `B x y = x₀ y₀ + x₀ y₁ + x₁ y₁` on `ℝ²` (matrix
+`!![1, 1; 0, 1]`). Its quadratic form `x₀² + x₀ x₁ + x₁²` is nonnegative. -/
+abbrev upperForm : LinearMap.BilinForm ℝ (Fin 2 → ℝ) :=
+  Matrix.toLinearMap₂' ℝ !![(1 : ℝ), 1; 0, 1]
+
+theorem upperForm_apply (x y : Fin 2 → ℝ) :
+    upperForm x y = x 0 * y 0 + x 0 * y 1 + x 1 * y 1 := by
+  simp [upperForm, Matrix.toLinearMap₂'_apply, Fin.sum_univ_two]
+
+/-- **Concrete separation of the two roles of `hsymm`.** The non-symmetric
+`upperForm` on `ℝ²` is the characteristic exponent of some cylindrical measure
+(`exists_charFn_iff_nonneg`), yet it is the two-point function of NO cylindrical
+measure (`twoPoint_symm_of_eq` at `e₀, e₁`, where it takes the values `1` and
+`0`). -/
+theorem upperForm_separates :
+    (∃ μ : CylindricalMeasure (Fin 2 → ℝ),
+      ∀ f, μ.charFn f = exp (-((upperForm f f : ℝ) : ℂ) / 2)) ∧
+    ¬ ∃ μ : CylindricalMeasure (Fin 2 → ℝ), ∀ f g, μ.twoPoint f g = upperForm f g := by
+  refine ⟨(exists_charFn_iff_nonneg _).2 fun f => ?_, ?_⟩
+  · rw [upperForm_apply]
+    nlinarith [sq_nonneg (f 0 + f 1), sq_nonneg (f 0), sq_nonneg (f 1)]
+  · rintro ⟨μ, hμ⟩
+    have h := twoPoint_symm_of_eq μ upperForm hμ ![1, 0] ![0, 1]
+    rw [upperForm_apply, upperForm_apply] at h
+    norm_num at h
+
 /-! ### The Gaussian Minlos corollary -/
 
 section MinlosCorollary
@@ -537,9 +618,12 @@ theorem minlos_gaussian (B : LinearMap.BilinForm ℝ E) (hsymm : ∀ f g, B f g 
   exact ⟨ν, hprob, hν, fun f => by
     rw [← charFn_eq_charFunctional_of_extends ν _ hν, gaussian_charFn]⟩
 
-/-- **The Gaussian measure with covariance `B` is unique.** Under the hypotheses
-of `minlos_gaussian`, exactly one probability measure on `WeakDual ℝ E`
-(cylinder σ-algebra) extends `gaussian B`. -/
+/-- **The centred Gaussian measure with covariance `B` is unique.** Under the
+hypotheses of `minlos_gaussian`, exactly one probability measure on
+`WeakDual ℝ E` (cylinder σ-algebra) extends `gaussian B`, i.e. has the centred
+Gram-Gaussian marginals. Not claimed: uniqueness among laws whose smeared values
+are jointly Gaussian with second moment `B` but non-zero mean (those are
+different measures), or for a Borel σ-algebra. -/
 theorem minlos_gaussian_unique (B : LinearMap.BilinForm ℝ E) (hsymm : ∀ f g, B f g = B g f)
     (hpos : ∀ f, 0 ≤ B f f) (hcont : Continuous fun f => B f f) :
     ∃! ν : Measure (WeakDual ℝ E), IsProbabilityMeasure ν ∧
@@ -590,6 +674,7 @@ end CylindricalMeasure
 #check @CylindricalMeasure.gaussian
 #check @CylindricalMeasure.gaussian_charFn
 #check @CylindricalMeasure.minlos_gaussian
+#check @CylindricalMeasure.exists_charFn_iff_nonneg
 
 /-- Instance: on `ℝ` with variance `2`, the two-point function at `(1, 3)` is `6`. -/
 example : (CylindricalMeasure.gaussian (CylindricalMeasure.scaledMul 2)
@@ -678,6 +763,14 @@ assert_pure_kernel CylindricalMeasure.scaledMul
 assert_pure_kernel CylindricalMeasure.scaledMul_apply
 assert_pure_kernel CylindricalMeasure.scaledMul_symm
 assert_pure_kernel CylindricalMeasure.scaledMul_nonneg
+assert_pure_kernel CylindricalMeasure.symmPart
+assert_pure_kernel CylindricalMeasure.symmPart_apply
+assert_pure_kernel CylindricalMeasure.symmPart_symm
+assert_pure_kernel CylindricalMeasure.symmPart_self
+assert_pure_kernel CylindricalMeasure.exists_charFn_iff_nonneg
+assert_pure_kernel CylindricalMeasure.upperForm
+assert_pure_kernel CylindricalMeasure.upperForm_apply
+assert_pure_kernel CylindricalMeasure.upperForm_separates
 
 #print axioms GaussianCylindrical.measure_ext_of_dotProduct
 #print axioms GaussianCylindrical.integral_map_mulVec
@@ -719,5 +812,13 @@ assert_pure_kernel CylindricalMeasure.scaledMul_nonneg
 #print axioms CylindricalMeasure.scaledMul_apply
 #print axioms CylindricalMeasure.scaledMul_symm
 #print axioms CylindricalMeasure.scaledMul_nonneg
+#print axioms CylindricalMeasure.symmPart
+#print axioms CylindricalMeasure.symmPart_apply
+#print axioms CylindricalMeasure.symmPart_symm
+#print axioms CylindricalMeasure.symmPart_self
+#print axioms CylindricalMeasure.exists_charFn_iff_nonneg
+#print axioms CylindricalMeasure.upperForm
+#print axioms CylindricalMeasure.upperForm_apply
+#print axioms CylindricalMeasure.upperForm_separates
 
 end PhysProof
