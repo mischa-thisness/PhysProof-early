@@ -1,0 +1,1068 @@
+{
+ "schema_version": 1,
+ "recorded_at": "2026-11-16T00:53:53Z",
+ "session_id": "1061",
+ "investigation_id": "claude-glossary-review-lie-e8-octonion-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "base_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "shard": "PhysProof/Algebra/LieGroup/{E8*,G2*,Octonion*}.lean entries of coverage.new_modules",
+ "scope": "Coverage review of the module headers, main statements and declaration inventory of 44 new modules. It records which existing glossary entry ids a reader needs and which concepts are absent. It is not independent scientific verification, a fresh build, kernel replay or an axiom-closure census. Per-file sorry, axiom and native_decide counts are source greps. The assert_pure_kernel guards cited are in source and were not re-run by this review. Spin/SU and the other LieGroup modules in coverage.new_modules (36) are deferred as D2-adjacent and are not reviewed here.",
+ "method": [
+  "python3 scripts/check-glossary-coverage.py --json run read-only against the main checkout (which has META receipts) and against this sparse worktree; the 44 shard paths are the coverage.new_modules entries matching ^PhysProof/Algebra/LieGroup/(E8|G2|Octonion).",
+  "sha256 for each path from `git show b5e30e24c:<path> | sha256sum`; the worktree copy is identical for all 44.",
+  "Each module's /-! header -/, imports and theorem/def/instance/example inventory read. Main statements read directly for the compact-simple, manifold, torus, centralizer, G₂ and octonion simplicity results.",
+  "required_concepts limited to ids present in glossary-entries.json at the base revision (validated by the builder script). Concept absence probed over id, title, aliases, match_terms, code_terms and entry HTML."
+ ],
+ "baseline": {
+  "entries": 631,
+  "hard_findings_main_checkout": 408,
+  "new_module_review_findings": 400,
+  "shard_modules": 44,
+  "shard_breakdown": {
+   "E8Geck*": 22,
+   "E8* (other)": 7,
+   "Octonion*": 14,
+   "G2*": 1
+  },
+  "deferred_lie_group_modules": 36,
+  "input_sha256": {
+   "dashboard/src/data/glossary-entries.json": "b96fbef53ca5fca4b45795692eeaed39dbf60058cbc8f443216afb37143ec253",
+   "dashboard/src/data/glossary-coverage.json": "a18cca479c69b84fef9caa337ea5577b34fa3bf93b7bcdd759ec3d83bdddcc5a"
+  },
+  "note": "The main checkout's dashboard/src/html/glossary.js is a modified working-tree file (sha256 4a8443fb…), unlike base (29458990…). Coverage findings do not depend on it here (generated_id_drift is empty in both runs). The sparse worktree run reports 3532 hard findings because META review receipts are not checked out (3124 invalid-review-evidence). Its 400 new-module-review findings are identical."
+ },
+ "new_modules": [
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+   "sha256": "eae6646a6e79601c8238ac5d05cdb876e5f985a9de49833671787bbef296f914",
+   "lines": 137,
+   "required_concepts": [
+    "matrix",
+    "determinant"
+   ],
+   "missing_concepts": [
+    "cartan-matrix",
+    "e8"
+   ],
+   "coverage_rationale": "Finite linear algebra on Mathlib's Bourbaki E8 Cartan matrix: an explicit LDL factorization with eight positive pivots, determinant one over ℤ and ℝ, and positive definiteness over ℝ. No Serre or Geck Lie algebra, real form, exponential map or group is built here.",
+   "header_staleness": "Header line 16 says 'The four original E8 axioms are untouched.' Those four SOConnectivity axioms (E8, its topology, group and compact-simple instance) were replaced by pure-kernel definitions and theorems in d05d265a7 (2026-11-06)."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean",
+   "sha256": "96c0e0f51f2544d7c508383b057b15f00fd4ba622c832a08565ad0f3ea42dec5",
+   "lines": 178,
+   "required_concepts": [
+    "matrix",
+    "inner-product"
+   ],
+   "missing_concepts": [
+    "root-system",
+    "cartan-matrix",
+    "e8"
+   ],
+   "coverage_rationale": "Eight explicit vectors in ℝ⁸ whose Gram matrix is the E8 Cartan matrix. They form a basis, and their orthogonal reflections are involutions that preserve the integer span. Root-geometry foundations only: no Lie algebra dimension or compact group."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+   "sha256": "01d686b7f7971baf81a23f0853f94303a66507d3e754835f203fa0699fef38c3",
+   "lines": 195,
+   "required_concepts": [
+    "tactic-decide",
+    "inner-product",
+    "matrix"
+   ],
+   "missing_concepts": [
+    "root-system",
+    "e8"
+   ],
+   "coverage_rationale": "Enumerates the 240 E8 roots as doubled integer vectors: 112 with two signed unit coordinates and 128 even-parity half-vectors. Squared length and closure under the eight simple reflections are checked by `decide +kernel` (kernel reduction, not native evaluation), then transferred to 240 real vectors that span ℝ⁸. No Lie algebra or group is assumed."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean",
+   "sha256": "9f929cb21986d5190fe85e293fb3a7f0e03ed0c6a7c44ff5e6674c46d0ea233f",
+   "lines": 98,
+   "required_concepts": [
+    "tactic-decide"
+   ],
+   "missing_concepts": [
+    "root-system",
+    "e8"
+   ],
+   "coverage_rationale": "A 15×16 witness table lists the 240 doubled roots as a reflection orbit of the first simple root. `decide +kernel` checks that each row has an earlier parent, that each row is that parent's simple reflection, and that the rows are distinct. The Python generator that produced the table lies outside the trust boundary."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean",
+   "sha256": "20959f8377317ee7a5c333add3e7c24448cd451c80238e4a929e93f73efd5fde",
+   "lines": 50,
+   "required_concepts": [
+    "tactic-decide"
+   ],
+   "missing_concepts": [
+    "root-system",
+    "e8"
+   ],
+   "coverage_rationale": "A table of simple-root coordinates for all 240 roots. `decide +kernel` checks exact integer reconstruction and that each row's coefficients share a sign. The generator script lies outside the trust boundary."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+   "sha256": "fb7198238767ad7a877fa52f9ab3abff57bde947998ec6b65983eaaeaf45379f",
+   "lines": 316,
+   "required_concepts": [
+    "inner-product"
+   ],
+   "missing_concepts": [
+    "root-system",
+    "e8"
+   ],
+   "coverage_rationale": "Packages the 240 real vectors as a Mathlib RootPairing under the actual Euclidean dot product. Orbit induction and orthogonal conjugation extend closure under the simple reflections to closure under every root reflection. The pairing is shown to be a root system that is crystallographic, reduced and irreducible, with exactly 240 roots. This is finite root data, not yet a Lie algebra."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+   "sha256": "efda4a48e6588034ad478c91fb952847854ae3013cbf8dd6bf436998e813acd8",
+   "lines": 135,
+   "required_concepts": [
+    "matrix"
+   ],
+   "missing_concepts": [
+    "root-system",
+    "cartan-matrix",
+    "e8"
+   ],
+   "coverage_rationale": "Shows that the eight explicit simple roots are linearly independent and that every root has same-sign integral coordinates in them. Together these give a Mathlib root-system Base of cardinality 8 whose Cartan matrix equals the concrete E8 matrix."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+   "sha256": "df689f7b6bf1dcaf9a558f015b9b4127d2384728c9b8d873cc85858f856d9db5",
+   "lines": 163,
+   "required_concepts": [
+    "lie-group-algebra",
+    "representation-theory",
+    "matrix",
+    "determinant"
+   ],
+   "missing_concepts": [
+    "root-system",
+    "cartan-subalgebra",
+    "e8"
+   ],
+   "coverage_rationale": "Applies Mathlib's Geck construction to the proved 240-root system and its base, giving a real matrix Lie subalgebra on a 248-dimensional defining space with an 8-dimensional abelian Cartan subalgebra. The defining action is faithful, irreducible as a Lie module and traceless. The 248 here is the dimension of the defining space; the dimension of the Lie algebra itself is proved later, in E8GeckRootIdentification. 'Irreducible' is the Lie-module notion; representation-theory states the group version of the same invariant-subspace condition. No real form or group is constructed."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean",
+   "sha256": "22a010d50fc9b77c0667c159cb5fc409db3f2672a0574ec8e803cc22f3c107df",
+   "lines": 392,
+   "required_concepts": [
+    "inner-product",
+    "matrix",
+    "lie-group-algebra"
+   ],
+   "missing_concepts": [
+    "e8"
+   ],
+   "coverage_rationale": "Builds a positive definite weighted Gram form on the defining space, using the absolute Cartan matrix on the Cartan block and orthonormal root coordinates. Under this form the raising and lowering generators are mutually adjoint, the Cartan generators are self-adjoint, and the weighted adjoint preserves the generated Lie algebra. A negative control shows that the unweighted transpose fails at an adjacent root. No algebra dimension, semisimplicity or compact form is asserted.",
+   "header_staleness": "Header line 13 says 'All original E8 axioms remain unchanged.' They were retired in d05d265a7."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean",
+   "sha256": "c1ddc05ecba691005e896c868228da27c09a4769f7d7a1c01c5885e4b2c14560",
+   "lines": 265,
+   "required_concepts": [
+    "lie-group-algebra"
+   ],
+   "missing_concepts": [
+    "real-form",
+    "e8"
+   ],
+   "coverage_rationale": "Proves that the generated split algebra has trivial center. Its negative weighted adjoint is an involutive Lie automorphism, which splits the algebra uniquely into a skew Lie subalgebra and a symmetric subspace, with explicit generator controls. These are real algebraic statements. Killing positivity and compactness come in later modules."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+   "sha256": "883ae7a1c68a52ab89ff5d6b435fe71ec72525c91dcb58f1f800cfc2027144c1",
+   "lines": 157,
+   "required_concepts": [
+    "killing-form",
+    "lie-group-algebra"
+   ],
+   "missing_concepts": [
+    "real-form",
+    "simple-lie-algebra",
+    "e8"
+   ],
+   "coverage_rationale": "From the positive Gram matrix, adjoint stability and trivial center, proves that the split algebra is Killing (nondegenerate Killing form) and hence semisimple. The Killing form twisted by the involution is positive definite. The untwisted form is positive on the symmetric part and negative on the skew part, and actual generators witness both signs. No whole-algebra dimension, compact form or group.",
+   "header_staleness": "Header line 14 says 'All original E8 interfaces and axioms remain unchanged.' The axioms were retired in d05d265a7. The opaque placeholder LieAlgebraOf in Representations.lean still exists."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+   "sha256": "466d8cd01793ecc5ee4eaff011e44f05d95e6026bc88783107a080365144ad6a",
+   "lines": 198,
+   "required_concepts": [
+    "lie-group-algebra",
+    "eigenvalue-eigenvector",
+    "killing-form"
+   ],
+   "missing_concepts": [
+    "cartan-subalgebra",
+    "root-system",
+    "e8"
+   ],
+   "coverage_rationale": "The Cartan subalgebra acts self-adjointly, so its real eigenspaces span and it splits over ℝ without algebraic closure. Matching Cartan matrices give an equivalence between the algebra's Killing root system and the constructed E8 root system: 240 roots, one-dimensional root spaces, and a root-space decomposition. Together these prove that the Lie algebra has dimension 248."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+   "sha256": "e1839b7f5ffa338155ff44966b34c6ef43282e3416697b079652728ef906f93c",
+   "lines": 160,
+   "required_concepts": [
+    "lie-group-algebra",
+    "killing-form"
+   ],
+   "missing_concepts": [
+    "root-system",
+    "simple-lie-algebra",
+    "e8"
+   ],
+   "coverage_rationale": "Transports E8 root-system irreducibility to the actual Cartan root system along an equivalence that intertwines reflections, then applies the Killing-algebra criterion. The split real algebra is simple over ℝ, with every nonzero element generating it as an ideal. A control shows that the product of two copies is not simple. This concerns the split algebra, not a compact form or group."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean",
+   "sha256": "a7545df98e7e23bc772c7019ec5d4f59f2a49ce5a633b65976c18162fae4b355",
+   "lines": 132,
+   "required_concepts": [
+    "lie-group-algebra",
+    "eigenvalue-eigenvector"
+   ],
+   "missing_concepts": [
+    "simple-lie-algebra",
+    "e8"
+   ],
+   "coverage_rationale": "Every endomorphism of the split algebra as an adjoint module is multiplication by a unique real scalar, determined by its eigenvalue on a one-dimensional root space (scalar centroid). This is stronger than simplicity over ℝ. Module endomorphisms are not identified with Lie-algebra morphisms, and a control shows that 2·id is not idempotent."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+   "sha256": "797087b44b6f73c3871a10313152bfcaab78886c9e684c973e7a467e067898bb",
+   "lines": 396,
+   "required_concepts": [
+    "lie-group-algebra",
+    "killing-form",
+    "matrix"
+   ],
+   "missing_concepts": [
+    "real-form",
+    "e8"
+   ],
+   "coverage_rationale": "Realizes the compact dual as block matrices [[k,−p],[p,k]] over the skew/symmetric split. As vector spaces it is really linearly equivalent to the split algebra, but this is deliberately not a Lie equivalence, because the symmetric bracket changes sign. Proves trivial center, semisimplicity and a negative definite Killing form, matching the killing-form entry's statement for compact semisimple algebras. No compact group yet."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean",
+   "sha256": "8a7df3486a1d26a98a157f6b726c63e36cc66c2c308941bc6a71b76d2008c1da",
+   "lines": 331,
+   "required_concepts": [
+    "complex-numbers",
+    "lie-group-algebra"
+   ],
+   "missing_concepts": [
+    "real-form",
+    "e8"
+   ],
+   "coverage_rationale": "The map k + p ↦ k + i·p gives a complex Lie-algebra equivalence between the complexified compact dual and the complexified split algebra, and the factor i accounts for the sign change in the bracket. Proves that the compact algebra has real dimension 248. The underlying real transport is linear only."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean",
+   "sha256": "90a4ab0931fff731f375a39a47ea52f017cf37b5a9997e62d1869786675be949",
+   "lines": 374,
+   "required_concepts": [
+    "lie-group-algebra",
+    "killing-form",
+    "complex-numbers"
+   ],
+   "missing_concepts": [
+    "real-form",
+    "simple-lie-algebra",
+    "e8"
+   ],
+   "coverage_rationale": "Proves that the compact real algebra is simple over ℝ. The Killing-complement projection onto a compact ideal is idempotent. Through the complex Lie equivalence it lands in the complex adjoint endomorphisms, and the scalar-centroid result forces it to be 0 or the identity. The argument uses the actual bracket and does not transport simplicity along a real linear equivalence. A control shows that the product of two copies is not simple."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean",
+   "sha256": "d7fc8f2fc99e27f5accea6359621dbc691d2262dff8b072926351a6db5724118",
+   "lines": 354,
+   "required_concepts": [
+    "group",
+    "killing-form",
+    "inner-product-space",
+    "lie-group-algebra"
+   ],
+   "missing_concepts": [
+    "no-small-subgroups",
+    "e8"
+   ],
+   "coverage_rationale": "The negative Killing form makes a named copy of the compact algebra an inner-product space. Its bracket-preserving invertible continuous linear maps form a closed, compact, Hausdorff topological subgroup of the units, act isometrically and have no small subgroups. An explicit order-two flip automorphism is not the identity. Connectedness and simplicity of this group are proved in later modules."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean",
+   "sha256": "a2b9c9536abbdb90f7be4e1fde28cd92a9425406d938d9c0a8052d7ad15bf293",
+   "lines": 197,
+   "required_concepts": [
+    "lie-group-algebra",
+    "killing-form",
+    "continuous-linear-map",
+    "inner-product"
+   ],
+   "missing_concepts": [
+    "lie-algebra-derivation",
+    "e8"
+   ],
+   "coverage_rationale": "Every derivation of the compact algebra is uniquely an adjoint action, so derivations form a Lie algebra equivalent to the algebra and of dimension 248. Adjoint actions are continuous, skew-adjoint for the negative Killing inner product, and covariant under automorphisms. No manifold tangent algebra or exponential map is identified here."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean",
+   "sha256": "fc13bd77b5e6a0b436bb475306d282e09e64c85e44cc5c8b4966e91be633e7cf",
+   "lines": 269,
+   "required_concepts": [
+    "operator-exponential",
+    "deriv-fderiv",
+    "group"
+   ],
+   "missing_concepts": [
+    "lie-algebra-derivation",
+    "e8"
+   ],
+   "coverage_rationale": "A zero-derivative argument shows that the operator exponential exp(tD) of a derivation preserves the bracket. It gives continuous one-parameter subgroups that lie in the identity component of the automorphism group, and distinct derivations give distinct subgroups. The identity component is a compact, connected, Hausdorff topological group with a nonidentity element. Neither a manifold tangent algebra nor connectedness of the full automorphism group is asserted."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean",
+   "sha256": "546e64969b3debb75038e4cf93d875b146e3a5b6d2f48f5433d67ee02d873e65",
+   "lines": 456,
+   "required_concepts": [
+    "deriv-fderiv",
+    "operator-exponential",
+    "continuous-linear-map",
+    "filter-tendsto"
+   ],
+   "missing_concepts": [
+    "lie-algebra-derivation",
+    "e8"
+   ],
+   "coverage_rationale": "The kernel of the linearized bracket defect is exactly the derivations. A chosen complementary subspace satisfies a quantitative defect bound, which excludes small complementary motions. The inverse function theorem then shows that every automorphism near the identity is the exponential of a unique small derivation. Connectedness of all automorphisms and group simplicity are not asserted."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+   "sha256": "1f62ddec35bed73235f57541020d1b8ecb4543bd54c35186e8f18c4e30fc693e",
+   "lines": 473,
+   "required_concepts": [
+    "group",
+    "lie-group-algebra",
+    "operator-exponential"
+   ],
+   "missing_concepts": [
+    "normal-subgroup-simple-group",
+    "e8"
+   ],
+   "coverage_rationale": "Every nontrivial normal subgroup N of the identity component is open: the span of the differences x − gx with g in N is a Lie ideal, and commutator curves combined with the local slice parametrize a neighborhood. Connectedness then gives N = ⊤. The identity component is therefore a simple group in the abstract sense (IsSimpleGroup) with trivial center, without any closedness premise. This is stronger than the compact-simple-lie-group convention, which allows finite central subgroups.",
+   "header_staleness": "Header line 14 says 'The original opaque E8 interfaces are unchanged.' Since d05d265a7, SOConnectivity defines E8 as E8GeckCompactSimple.Carrier."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+   "sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863",
+   "lines": 87,
+   "required_concepts": [
+    "compact-simple-lie-group",
+    "group"
+   ],
+   "missing_concepts": [
+    "no-small-subgroups",
+    "e8"
+   ],
+   "coverage_rationale": "Proves every field of the project's CompactSimpleLieGroup interface for the identity component. That interface is a topological-group surrogate (compact, connected, Hausdorff, nonabelian, NSS, no proper nontrivial connected closed normal subgroup), not a smooth-structure definition. The proof also gives the dichotomy for all normal subgroups and trivial center. Since d05d265a7 this carrier is the definition of E₈ in SOConnectivity. No identification with the placeholder LieAlgebraOf is made.",
+   "header_staleness": "Header line 11 says 'The original opaque E8 declarations in SOConnectivity remain unchanged.' Since d05d265a7, SOConnectivity line 3607 is `def E₈ : Type := E8GeckCompactSimple.Carrier`, and instCompactSimpleLieGroupE₈ is this module's compactSimple."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactManifold.lean",
+   "sha256": "9558cddbf9bab987e910d16ba72f407f03ae883696b6c975f6ae0189518a4f8c",
+   "lines": 458,
+   "required_concepts": [
+    "manifold",
+    "lie-group-algebra",
+    "deriv-fderiv",
+    "operator-exponential"
+   ],
+   "missing_concepts": [
+    "e8"
+   ],
+   "coverage_rationale": "Exponential charts restricted from the ambient local slice make the group carrier an analytic manifold modeled on the 248-dimensional derivation kernel. Multiplication and inversion are analytic, so Mathlib's LieGroup instance holds (analytic, hence smooth). The derivative of the inclusion at the identity is injective, with image exactly the derivation kernel. The tangent Lie bracket is not identified here; that is done in E8GeckCompactTangent.",
+   "header_staleness": "Header line 12 says 'The original opaque interfaces and placeholder Lie algebra remain unchanged.' The placeholder LieAlgebraOf remains, but the opaque E8 interfaces in SOConnectivity are now definitions over this module's carrier (d05d265a7)."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactTangent.lean",
+   "sha256": "55c175b7f86aa90be7fbec8a17efefea32014860aed744b20123ced6958cf1aa",
+   "lines": 314,
+   "required_concepts": [
+    "lie-group-algebra",
+    "manifold",
+    "deriv-fderiv"
+   ],
+   "missing_concepts": [
+    "e8"
+   ],
+   "coverage_rationale": "Mathlib's GroupLieAlgebra, the tangent space at the identity with the bracket of left-invariant vector fields (exactly the lie-group-algebra entry's definition), is shown to be Lie-equivalent to the compact E8 algebra by differentiating the faithful inclusion. Its dimension is 248, and the derivative acts as the adjoint action."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean",
+   "sha256": "f0496be79cf325bbe917c8c08e42879802863aa419c445ea0188a613e7ffc864",
+   "lines": 508,
+   "required_concepts": [
+    "lie-group-algebra",
+    "operator-exponential"
+   ],
+   "missing_concepts": [
+    "cartan-subalgebra",
+    "e8"
+   ],
+   "coverage_rationale": "Embeds the imaginary split Cartan into the compact algebra as an 8-dimensional, abelian, self-centralizing, self-normalizing Cartan subalgebra. Its exponential is a continuous homomorphism ℝ⁸ → identity component with injective derivative, acting by rotations in the simple-root planes. No torus, period lattice or maximal torus is asserted here."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactTorus.lean",
+   "sha256": "7ea2af071768100174173f53da7f8189a7101acba7239468f4fa6089efb754f7",
+   "lines": 547,
+   "required_concepts": [
+    "group",
+    "matrix",
+    "complex-numbers"
+   ],
+   "missing_concepts": [
+    "maximal-torus",
+    "cartan-matrix",
+    "e8"
+   ],
+   "coverage_rationale": "The compact simple-root planes determine an automorphism completely. Combined with the integer inverse of the E8 Cartan matrix, this shows that the Cartan exponential has kernel exactly (2πℤ)⁸. The induced map from eight circles (ℝ/2πℤ)⁸ is an injective continuous homomorphism and a closed embedding into the connected compact group. Maximality is proved in the next module."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactMaximalTorus.lean",
+   "sha256": "2828661c00ada198d4892d363b89c3e90ef8ddf9b93b15c42321eba75711648f",
+   "lines": 270,
+   "required_concepts": [
+    "group",
+    "operator-exponential",
+    "killing-form"
+   ],
+   "missing_concepts": [
+    "maximal-torus",
+    "e8"
+   ],
+   "coverage_rationale": "The eight-circle subgroup is closed, connected and proper, and no connected abelian subgroup properly contains it. The proof identifies small centralizing elements through the local exponential chart and the invariant Killing norm. Global centralizer, rank and simple-connectivity statements are not assumed. The global centralizer is computed in E8GeckCompactTorusCentralizer."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactTorusCentralizer.lean",
+   "sha256": "3883d024c3e4f0c9b0b048fcaa5f71509b80cd333d640d6df8fc20bb361fe7be",
+   "lines": 383,
+   "required_concepts": [
+    "group",
+    "complex-numbers"
+   ],
+   "missing_concepts": [
+    "maximal-torus",
+    "cartan-subalgebra",
+    "e8"
+   ],
+   "coverage_rationale": "Proves that the torus's centralizer in the identity component (Mathlib's Subgroup.centralizer, over every element) equals the torus. It is therefore maximal among all abelian subgroups, with no connectedness premise. The proof uses Cartan fixing, one-dimensional split root spaces and real coefficient extraction on simple-root planes. No classification theorem is used."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+   "sha256": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e",
+   "lines": 295,
+   "required_concepts": [
+    "group",
+    "continuous-linear-map"
+   ],
+   "missing_concepts": [
+    "octonions",
+    "quaternions",
+    "g2"
+   ],
+   "coverage_rationale": "Builds the real octonions on ℍ×ℍ by a Cayley–Dickson product (Baez's convention with the second quaternion conjugated) and proves multiplicativity of the squared norm, absence of zero divisors, nonassociativity and the left and right alternative laws. Aut is the subgroup of continuous-linear units that preserve the product, a Hausdorff topological group with an order-two grading automorphism and two noncommuting automorphisms. Simplicity and connectedness are proved elsewhere."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean",
+   "sha256": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab",
+   "lines": 149,
+   "required_concepts": [
+    "group",
+    "normed-space",
+    "continuous-linear-map"
+   ],
+   "missing_concepts": [
+    "octonions",
+    "g2"
+   ],
+   "coverage_rationale": "Each automorphism preserves real part and squared norm, by uniqueness of the coefficients in each octonion's quadratic identity. Operator norms are therefore bounded by 2 in the ambient max norm, and Aut is closed and compact. No compactness, connectedness or simplicity axiom is used."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+   "sha256": "9b42caeb5febe5a35accfad609f74d3281589971958307805e9d3c86f6f0e8ab",
+   "lines": 178,
+   "required_concepts": [
+    "operator-exponential",
+    "normed-space",
+    "group"
+   ],
+   "missing_concepts": [
+    "no-small-subgroups",
+    "octonions"
+   ],
+   "coverage_rationale": "General lemma: any group with a faithful continuous homomorphism into the units of a real Banach algebra has no small subgroups, because the Banach-algebra exponential is locally injective at zero. Applied to octonion automorphisms here and reused for E8 in E8GeckCompactSimple. The NSS property stands in for Lie structure in the CompactSimpleLieGroup interface; no smooth structure is constructed.",
+   "header_staleness": "Header line 12 says the field is proved 'independently of the remaining G₂ property axiom'. That axiom was retired in d05d265a7."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean",
+   "sha256": "b7ba3e2f610481d32a7e89b88b2b1e8128cfacdd78450f304eb2cf230f6b535a",
+   "lines": 276,
+   "required_concepts": [
+    "group"
+   ],
+   "missing_concepts": [
+    "quaternions",
+    "octonions"
+   ],
+   "coverage_rationale": "The automorphisms fixing the standard quaternion subalgebra (a,0) pointwise are exactly the maps (a,b) ↦ (a, q·b) for unit quaternions q. This parametrization is a homeomorphism from the unit 3-sphere, so the stabilizer is path connected. Neither the compact-simple G₂ instance nor connectedness of the full group is assumed."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean",
+   "sha256": "a6c53a9f3677415b6e3b16b4ada230f8537b49adb6e6e858e39fb171bc2c8611",
+   "lines": 248,
+   "required_concepts": [
+    "group"
+   ],
+   "missing_concepts": [
+    "octonions",
+    "quaternions"
+   ],
+   "coverage_rationale": "Explicit quaternion families, including a change of Cayley–Dickson generators, normalize the images of the imaginary units I and J. Each factor is joined to the identity, so the full automorphism group is path connected. No G₂ instance, orbit-surjectivity assumption or continuous choice of factors is used."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean",
+   "sha256": "48208f6b2f27630bd7ce570cc1ee7dedf616f496cb0e73931ab18e791086560b",
+   "lines": 243,
+   "required_concepts": [
+    "group"
+   ],
+   "missing_concepts": [
+    "octonions",
+    "quaternions",
+    "normal-subgroup-simple-group"
+   ],
+   "coverage_rationale": "Every automorphism is a product of six factors from three fixed conjugate quaternion families. The pointwise quaternion stabilizer therefore normally generates the whole group, and four explicit automorphisms with trivial common centralizer make the center trivial. This is not a simplicity theorem."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean",
+   "sha256": "1c2972d2bf1dc4ebd4a3655d41288dcf31be00ecf84bdf203c4778e10e0937c5",
+   "lines": 240,
+   "required_concepts": [
+    "euclidean-space",
+    "determinant",
+    "inner-product",
+    "eigenvalue-eigenvector"
+   ],
+   "missing_concepts": [
+    "octonions",
+    "special-orthogonal-group"
+   ],
+   "coverage_rationale": "The seven imaginary coordinates carry the Euclidean norm, which differs from the ambient max norm. Automorphisms act on them orthogonally, and by connectedness with determinant 1. Odd dimension then forces a fixed unit imaginary octonion, which an actual automorphism conjugates to I. Neither a G₂ instance nor an invariant quaternion subalgebra is assumed."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionInvariantQuaternion.lean",
+   "sha256": "a7eade46f5cb6a9e3623b6628d9ca7ec1539f9fb53528efd9897cb8ce8ff9546",
+   "lines": 232,
+   "required_concepts": [
+    "complex-numbers",
+    "eigenvalue-eigenvector",
+    "group"
+   ],
+   "missing_concepts": [
+    "octonions",
+    "quaternions"
+   ],
+   "coverage_rationale": "For an automorphism fixing I, left multiplication by I makes the complement of span{1, I} a complex 3-space on which the automorphism acts complex-linearly. A complex eigenvector gives an invariant real plane, which can be normalized to the J,K plane. As a result, every automorphism is conjugate to one that preserves the standard quaternion subalgebra setwise. No simplicity premise is used."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean",
+   "sha256": "e6d7dc8728100e18f55168b2b1587eb5f1f17359d09740afe6115bfcd63b3e1e",
+   "lines": 130,
+   "required_concepts": [
+    "group",
+    "filter-tendsto"
+   ],
+   "missing_concepts": [
+    "no-small-subgroups",
+    "octonions",
+    "normal-subgroup-simple-group"
+   ],
+   "coverage_rationale": "The faithful operator action gives an identity neighborhood with no nonidentity cube roots of unity. Every nontrivial connected subgroup has an element near the identity that is not a cube root, and in a normal subgroup some conjugate of it fixes I and preserves the quaternion subalgebra. The cube exclusion survives conjugation, but smallness of the conjugate is not claimed. The module neither proves the fixer intersection nor simplicity."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean",
+   "sha256": "0cfb9b5ccc368c91dc3a63d59b1496027f106fd0cce301b3a7d4393b1a16127d",
+   "lines": 347,
+   "required_concepts": [
+    "group"
+   ],
+   "missing_concepts": [
+    "octonions",
+    "quaternions",
+    "normal-subgroup-simple-group"
+   ],
+   "coverage_rationale": "Group commutators (ghg⁻¹h⁻¹, not the ring commutator AB − BA of the ccr-car entry) of the quaternion fixer with an element that preserves the quaternion subalgebra lie in N ∩ fixer. A coordinate centralizer calculation isolates the order-three exception, so these commutator paths give a nonidentity element joined to 1 in that intersection. Connectedness of the intersection is not assumed, and simplicity is not proved here."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean",
+   "sha256": "2ec20704c2afbea82833ba399a33d2e287bbc12089439d48e58224069eff5f63",
+   "lines": 133,
+   "required_concepts": [
+    "group"
+   ],
+   "missing_concepts": [
+    "quaternions"
+   ],
+   "coverage_rationale": "Unit quaternions with equal real parts are conjugate by an explicit unit quaternion. The usual intertwiner r − star(q) is used when it is nonzero, and an explicit orthogonal imaginary intertwiner covers the exceptional case r = star(q), including the scalars ±1. The module proves conjugacy only and imports no SU(2) simplicity theorem."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean",
+   "sha256": "7660c7dbf9b4fb85e828b219877af8b98e8e9a4f6beefe9a1e919e48db6d7350",
+   "lines": 183,
+   "required_concepts": [
+    "group"
+   ],
+   "missing_concepts": [
+    "quaternions",
+    "octonions",
+    "normal-subgroup-simple-group"
+   ],
+   "coverage_rationale": "The center of the pointwise quaternion fixer is exactly {1, grading involution}. A nonconstant path in its intersection with a subgroup therefore contains a noncentral element, even when the path ends at the central grading involution. Connectedness of the intersection is not assumed, and the classification and simplicity are not asserted here."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean",
+   "sha256": "66f594f926886802aca4fe39964b8b7fc20cbdab6d7ae5a59840400863d59ebb",
+   "lines": 255,
+   "required_concepts": [
+    "group",
+    "interval-topology"
+   ],
+   "missing_concepts": [
+    "quaternions",
+    "normal-subgroup-simple-group"
+   ],
+   "coverage_rationale": "A normal subgroup of the quaternion fixer that contains a noncentral element contains an explicit real-part neighborhood of the identity, built from products within a conjugacy class. It is therefore open, and connectedness of the fixer makes it the whole fixer. No connectedness, closedness or openness of the subgroup is assumed. Assembly for the full automorphism group happens in OctonionAutomorphismSimple."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismSimple.lean",
+   "sha256": "3d4d25e4dabbd7e9b9c22248c754d8fb151c1ae792564b30be31453720cfbfad",
+   "lines": 71,
+   "required_concepts": [
+    "group",
+    "compact-simple-lie-group"
+   ],
+   "missing_concepts": [
+    "octonions",
+    "g2",
+    "normal-subgroup-simple-group"
+   ],
+   "coverage_rationale": "Every nontrivial connected normal subgroup of the octonion automorphism group is the whole group, with no closedness hypothesis. This is the simplicity field of the compact-simple interface, assembled from the quaternion-fixer results and normal generation. No abstract G₂ instance is imported or assumed."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/G2CompactSimpleConstruction.lean",
+   "sha256": "58c52484b42e8cb5b3974217225df939d7dd2d105dfa6c5859eafb36e81aa86f",
+   "lines": 67,
+   "required_concepts": [
+    "compact-simple-lie-group",
+    "group"
+   ],
+   "missing_concepts": [
+    "g2",
+    "octonions",
+    "no-small-subgroups"
+   ],
+   "coverage_rationale": "A named CompactSimpleLieGroup G₂ witness whose seven fields come from the octonion automorphism modules, plus finite and in fact trivial center. G₂ is Octonion.Aut by definition. Nothing in-tree proves dimension 14, a smooth or Lie-group structure, or a Lie algebra of type G₂, so the identification of Aut(𝕆) with compact G₂ rests on the classical theorem rather than on the build. Since d05d265a7, SOConnectivity proves instCompactSimpleLieGroupG₂ with the same field proofs, so this witness is now redundant.",
+   "header_staleness": "Header lines 7-10 and the docstring at line 33 describe instCompactSimpleLieGroupG₂ as 'that axiom' / 'the existing axiomatic instance', and say the SOConnectivity declaration 'remains unchanged'. Since d05d265a7, SOConnectivity line 3579 proves instCompactSimpleLieGroupG₂ as a theorem with the same seven field proofs, so this module is now a duplicate witness."
+  }
+ ],
+ "source_domains": {},
+ "source_domains_note": "No domain record is needed. Every shard module lies in PhysProof/Algebra/LieGroup, which already has a record (terms lie-group-algebra, compact-simple-lie-group, su-n, su2-irrep, killing-form; scope 'Compact matrix Lie groups, connectivity, representations and invariant forms.'). After the core missing concepts exist, the integrator may add e8, g2, octonions and root-system to that record's terms. The scope could then mention 'exceptional groups E8 and G2 built from a root system and from octonion automorphisms'. That is advisory and not required by audit_mapping.",
+ "documents": {},
+ "missing_concepts": [
+  {
+   "proposed_id": "e8",
+   "priority": "core",
+   "title": "E8 (exceptional root system, Lie algebra and compact Lie group)",
+   "scope_for_entry": "The 240-root rank-8 root system and its Cartan matrix, the 248-dimensional simple Lie algebra (split and compact real forms), and the compact group. In PhysProof the compact group is the identity component of the automorphism group of the compact real form of Geck's algebra, and SOConnectivity's E₈ is defined as that carrier. Proved in-tree: dimension 248, simplicity over ℝ, analytic Lie group, eight-circle maximal torus with centralizer equal to itself, abstract simplicity and trivial center. Not proved: simple connectivity, the Weyl group, or a classification of compact simple groups.",
+   "distinct_from": [
+    "lie-group-algebra",
+    "compact-simple-lie-group"
+   ],
+   "match_term_note": "The check rejects 'E8' and 'E₈' as match terms (short-match-term: under three characters and not two capitals). Use longer forms such as 'E8 root system' or 'exceptional Lie group E8'.",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+    "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean",
+    "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+    "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean",
+    "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean",
+    "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+    "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactManifold.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactTangent.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactTorus.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactMaximalTorus.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactTorusCentralizer.lean"
+   ]
+  },
+  {
+   "proposed_id": "root-system",
+   "priority": "core",
+   "title": "Root system / simple roots / base",
+   "scope_for_entry": "A finite spanning set of vectors closed under its own reflections. The entry should cover the crystallographic, reduced and irreducible conditions, and a base of simple roots in which every root has same-sign integer coordinates (Mathlib's RootPairing and RootPairing.Base). Root reflections belong here; the modules never construct or name a Weyl group.",
+   "distinct_from": [
+    "bravais-lattice",
+    "compact-simple-lie-group"
+   ],
+   "match_term_note": "compact-simple-lie-group's HTML already says 'root-system existence condition' about HasDynkinType, so this entry should be linked from there.",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean",
+    "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+    "PhysProof/Algebra/LieGroup/E8RootOrbitCertificate.lean",
+    "PhysProof/Algebra/LieGroup/E8SimpleBaseCertificate.lean",
+    "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+    "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean"
+   ]
+  },
+  {
+   "proposed_id": "cartan-matrix",
+   "priority": "core",
+   "title": "Cartan matrix (and Dynkin diagram)",
+   "scope_for_entry": "Integer matrix of pairings between simple roots. E8's is unimodular and positive definite (E8CartanGeometry). Its Lie-theoretic Cartan-matrix meaning is distinct from the Cartan subalgebra and from Cartan's classification.",
+   "distinct_from": [
+    "matrix",
+    "determinant"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+    "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean",
+    "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactTorus.lean"
+   ]
+  },
+  {
+   "proposed_id": "cartan-subalgebra",
+   "priority": "core",
+   "title": "Cartan subalgebra",
+   "scope_for_entry": "A nilpotent self-normalizing subalgebra (abelian and self-centralizing in the semisimple and compact cases), whose simultaneous eigenspaces give the root decomposition. In this shard it is split over ℝ in the split algebra and compact (imaginary) in the compact form. The killing-form entry's phrase 'Cartan directions' refers to SU(3) Gell-Mann generators, not to this concept.",
+   "distinct_from": [
+    "killing-form",
+    "eigenvalue-eigenvector"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactTorusCentralizer.lean"
+   ]
+  },
+  {
+   "proposed_id": "maximal-torus",
+   "priority": "core",
+   "title": "Torus / maximal torus of a compact group",
+   "scope_for_entry": "A compact connected abelian Lie subgroup, isomorphic to a product of circles, that is maximal among such subgroups. In PhysProof, E8's (ℝ/2πℤ)⁸ is a closed embedded subgroup with period lattice (2πℤ)⁸, and its centralizer is itself. The 'torus lattice' match terms of plaquette-adjacency-graph mean a periodic lattice and are a different concept.",
+   "distinct_from": [
+    "plaquette-adjacency-graph",
+    "group"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/E8GeckCompactTorus.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactMaximalTorus.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactTorusCentralizer.lean"
+   ]
+  },
+  {
+   "proposed_id": "real-form",
+   "priority": "core",
+   "title": "Real forms: split and compact real form, Cartan involution, complexification",
+   "scope_for_entry": "Two real Lie algebras with isomorphic complexifications. Split and compact forms are related by a Cartan involution, and the Killing form is negative definite on the compact one. In this shard the compact dual is only linearly equivalent to the split algebra over ℝ; the two are Lie-equivalent only after complexification (E8GeckCompactComplexification).",
+   "distinct_from": [
+    "killing-form",
+    "complex-numbers"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactDual.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactComplexification.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean"
+   ]
+  },
+  {
+   "proposed_id": "octonions",
+   "priority": "core",
+   "title": "Octonions / Cayley–Dickson construction",
+   "scope_for_entry": "The 8-dimensional real normed division algebra, built as pairs of quaternions. It is nonassociative but alternative, its squared norm is multiplicative and it has no zero divisors. PhysProof's product conjugates the second quaternion relative to Baez's displayed convention and is named `mul`, because the product type's componentwise multiplication is not the octonion product.",
+   "distinct_from": [
+    "complex-numbers"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean",
+    "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean",
+    "PhysProof/Algebra/LieGroup/OctonionInvariantQuaternion.lean",
+    "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismSimple.lean",
+    "PhysProof/Algebra/LieGroup/G2CompactSimpleConstruction.lean"
+   ]
+  },
+  {
+   "proposed_id": "quaternions",
+   "priority": "core",
+   "title": "Quaternions / unit quaternions",
+   "scope_for_entry": "The 4-dimensional real associative division algebra ℍ. Unit quaternions form the 3-sphere, and unit quaternions with equal real parts are conjugate. The 14 octonion modules depend on it, and no existing entry defines it (no entry's HTML mentions quaternions). Its relation to SU(2) should be stated as a separate fact, not assumed.",
+   "distinct_from": [
+    "complex-numbers",
+    "su-n",
+    "spin-group-spinor"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionStabilizer.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean",
+    "PhysProof/Algebra/LieGroup/OctonionInvariantQuaternion.lean",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionConjugacy.lean",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean"
+   ]
+  },
+  {
+   "proposed_id": "g2",
+   "priority": "core",
+   "title": "G2 as the automorphism group of the octonions",
+   "scope_for_entry": "The compact exceptional group of dimension 14, classically Aut(𝕆). In PhysProof, G₂ is defined as Octonion.Aut and proved compact, path connected, Hausdorff, nonabelian and NSS, with trivial center and no proper nontrivial connected normal subgroup. Dimension 14, a smooth structure and a Lie algebra of type G₂ are not proved in-tree, so the entry must say that the name rests on the classical identification.",
+   "distinct_from": [
+    "compact-simple-lie-group",
+    "lie-group-algebra"
+   ],
+   "match_term_note": "'G2' and 'G₂' are rejected as match terms (short-match-term). Use longer forms such as 'exceptional group G2' or 'G2 automorphism group'.",
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismSimple.lean",
+    "PhysProof/Algebra/LieGroup/G2CompactSimpleConstruction.lean"
+   ]
+  },
+  {
+   "proposed_id": "no-small-subgroups",
+   "priority": "core",
+   "title": "No small subgroups (NSS) / Gleason–Yamabe",
+   "scope_for_entry": "Some identity neighborhood contains no nontrivial subgroup. By Gleason–Yamabe, a locally compact group with NSS is a Lie group (Hilbert's fifth problem), but that theorem is not formalized here. In PhysProof, NSS is a field of the CompactSimpleLieGroup interface in place of a smooth structure. It follows from a faithful continuous homomorphism into a real Banach algebra (OctonionAutomorphismNSS), and the same lemma is reused for E8.",
+   "distinct_from": [
+    "compact-simple-lie-group",
+    "lie-group-algebra"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/E8GeckCompactAutomorphism.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+    "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean",
+    "PhysProof/Algebra/LieGroup/G2CompactSimpleConstruction.lean"
+   ]
+  },
+  {
+   "proposed_id": "lie-algebra-derivation",
+   "priority": "secondary",
+   "title": "Derivation of a Lie algebra / inner derivation",
+   "scope_for_entry": "A linear map D satisfying D[x,y] = [Dx,y] + [x,Dy]. For a Killing (semisimple) algebra every derivation is inner (ad x), and exp(tD) is an automorphism. The lie-group-algebra entry cites LeftInvariantDerivation.lean but does not define the algebraic notion. The physics-derivation and instance-derivation entries are unrelated.",
+   "distinct_from": [
+    "lie-group-algebra",
+    "lean-deriving"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/E8GeckCompactDerivation.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactLocalSlice.lean"
+   ]
+  },
+  {
+   "proposed_id": "simple-lie-algebra",
+   "priority": "secondary",
+   "title": "Lie ideal / simple and semisimple Lie algebra",
+   "scope_for_entry": "A Lie algebra is simple if it is nonabelian and its only ideals are 0 and itself, and semisimple if it has no nonzero solvable ideal. The killing-form and compact-simple-lie-group entries use both words without defining them. The scalar-centroid result (E8GeckScalarCentroid) is a strictly stronger property.",
+   "distinct_from": [
+    "killing-form",
+    "compact-simple-lie-group"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean"
+   ]
+  },
+  {
+   "proposed_id": "normal-subgroup-simple-group",
+   "priority": "secondary",
+   "title": "Normal subgroup / center / simple group",
+   "scope_for_entry": "Subgroups closed under conjugation, the center, normal closure, and abstract simplicity (IsSimpleGroup). The group entry stops before normal subgroups, and the compact-simple-lie-group entry distinguishes its convention from abstract simplicity without defining it. This shard proves abstract simplicity for the E8 identity component and trivial center for both E8 and G₂.",
+   "distinct_from": [
+    "group",
+    "compact-simple-lie-group"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean",
+    "PhysProof/Algebra/LieGroup/OctonionNormalSubgroupElements.lean",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionCommutator.lean",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionFixerCenter.lean",
+    "PhysProof/Algebra/LieGroup/OctonionQuaternionNormalSubgroup.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismSimple.lean"
+   ]
+  },
+  {
+   "proposed_id": "special-orthogonal-group",
+   "priority": "secondary",
+   "title": "SO(n), the special orthogonal group",
+   "scope_for_entry": "Real orthogonal matrices of determinant 1. Octonion automorphisms act on the imaginary octonions through SO(7). The LieGroup SpecialOrthogonal* modules already in module_inventory also lack a reader-facing entry. Today SO(n) appears only inside the spin-group-spinor HTML.",
+   "distinct_from": [
+    "su-n",
+    "spin-group-spinor"
+   ],
+   "needed_by": [
+    "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean"
+   ]
+  }
+ ],
+ "absent_but_not_required": [
+  {
+   "concept": "Weyl group",
+   "evidence": "No shard module contains the string 'Weyl'. The modules use individual simple and root reflections (E8SimpleRootGeometry, E8RootSystem, E8GeckSimplicity) but never construct or name the group they generate. The work item listed it as 'confirmed missing', which is true of the glossary but not a requirement of this shard. It belongs in a root-system entry's text, if anywhere."
+  },
+  {
+   "concept": "Dynkin diagram",
+   "evidence": "Not used by the shard as an object. It is mentioned in compact-simple-lie-group's HTML for HasDynkinType. Fold it into cartan-matrix."
+  },
+  {
+   "concept": "Geck / Chevalley / Serre construction",
+   "evidence": "Named only as the Mathlib construction used (RootPairing.GeckConstruction). It is a construction route, not reader vocabulary, so it can be described in the e8 entry."
+  }
+ ],
+ "lexical_sense_collisions": [
+  {
+   "term": "commutator",
+   "current_owner": "ccr-car",
+   "issue": "The reader runtime would attach the CCR/CAR entry, whose definition is the ring commutator [A,B]=AB−BA, to 'commutator' in OctonionQuaternionCommutator prose. That module means the group commutator ghg⁻¹h⁻¹. E8 prose comparing an operator commutator with a Lie bracket matches the ring sense, but the CCR/CAR physics framing does not apply there either."
+  },
+  {
+   "term": "Cartan",
+   "current_owner": "none (killing-form HTML only)",
+   "issue": "Cartan matrix, Cartan subalgebra, Cartan involution and the compact-simple classification are four distinct concepts that share one name. Entries should give each one's full phrase as its match term and never use bare 'Cartan'."
+  }
+ ],
+ "header_staleness_findings": [
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+   "finding": "Header line 16 says 'The four original E8 axioms are untouched.' Those four SOConnectivity axioms (E8, its topology, group and compact-simple instance) were replaced by pure-kernel definitions and theorems in d05d265a7 (2026-11-06)."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckContravariantForm.lean",
+   "finding": "Header line 13 says 'All original E8 axioms remain unchanged.' They were retired in d05d265a7."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+   "finding": "Header line 14 says 'All original E8 interfaces and axioms remain unchanged.' The axioms were retired in d05d265a7. The opaque placeholder LieAlgebraOf in Representations.lean still exists."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+   "finding": "Header line 14 says 'The original opaque E8 interfaces are unchanged.' Since d05d265a7, SOConnectivity defines E8 as E8GeckCompactSimple.Carrier."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+   "finding": "Header line 11 says 'The original opaque E8 declarations in SOConnectivity remain unchanged.' Since d05d265a7, SOConnectivity line 3607 is `def E₈ : Type := E8GeckCompactSimple.Carrier`, and instCompactSimpleLieGroupE₈ is this module's compactSimple."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckCompactManifold.lean",
+   "finding": "Header line 12 says 'The original opaque interfaces and placeholder Lie algebra remain unchanged.' The placeholder LieAlgebraOf remains, but the opaque E8 interfaces in SOConnectivity are now definitions over this module's carrier (d05d265a7)."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+   "finding": "Header line 12 says the field is proved 'independently of the remaining G₂ property axiom'. That axiom was retired in d05d265a7."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/G2CompactSimpleConstruction.lean",
+   "finding": "Header lines 7-10 and the docstring at line 33 describe instCompactSimpleLieGroupG₂ as 'that axiom' / 'the existing axiomatic instance', and say the SOConnectivity declaration 'remains unchanged'. Since d05d265a7, SOConnectivity line 3579 proves instCompactSimpleLieGroupG₂ as a theorem with the same seven field proofs, so this module is now a duplicate witness."
+  }
+ ],
+ "header_staleness_note": "Recorded for the module owners and the integrator; not edited, because module sources are outside this task's owned paths. The coverage rationales above follow the Lean statements at base, not these sentences. The retirement commit is d05d265a7 ('Crown the octonion and Geck automorphisms: retire all five G₂ and E₈ axioms in SOConnectivity'), followed by ec6b57002, which corrected SOConnectivity's own docstrings but not these module headers.",
+ "summary": {
+  "modules_reviewed": 44,
+  "modules_by_family": {
+   "E8 finite root data": 7,
+   "E8 split real algebra (Geck)": 7,
+   "E8 compact real form": 3,
+   "E8 compact group": 12,
+   "octonions": 14,
+   "G2": 1
+  },
+  "existing_entry_ids_used": [
+   "compact-simple-lie-group",
+   "complex-numbers",
+   "continuous-linear-map",
+   "deriv-fderiv",
+   "determinant",
+   "eigenvalue-eigenvector",
+   "euclidean-space",
+   "filter-tendsto",
+   "group",
+   "inner-product",
+   "inner-product-space",
+   "interval-topology",
+   "killing-form",
+   "lie-group-algebra",
+   "manifold",
+   "matrix",
+   "normed-space",
+   "operator-exponential",
+   "representation-theory",
+   "tactic-decide"
+  ],
+  "existing_entry_ids_used_count": 20,
+  "required_concept_links": 102,
+  "missing_concepts_core": 10,
+  "missing_concepts_secondary": 4,
+  "missing_concept_links": 100,
+  "modules_needing_at_least_one_missing_concept": 44,
+  "modules_with_stale_headers": 8,
+  "absent_but_not_required": 3,
+  "source_domain_records_added": 0,
+  "document_records_added": 0,
+  "per_file_source_counts": "0 sorry tokens, 0 axiom declarations and 0 native_decide in all 44 files (grep). 4 files use decide +kernel (E8FiniteRoots, E8RootOrbitCertificate, E8SimpleBaseCertificate, E8GeckConstruction).",
+  "expected_effect": "Adding these 44 paths to module_inventory clears 44 of the 400 new-module-review hard findings. It adds no glossary entry, so the vocabulary gap stays until the missing concepts are written."
+ }
+}
