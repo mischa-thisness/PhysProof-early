@@ -27,6 +27,11 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-schwarzschild-isotropic-ppn-2026-11-15 .scratch-work/Mutants.lean  (untracked negative-control file, must fail)",
    "exit_code": 1,
    "output_tail": "6 errors, one per mutant (see controls)"
+  },
+  {
+   "command": "git commit -F <msg> -- PhysProof/Physics/Gravity/SchwarzschildPPN.lean META/claude-schwarzschild-isotropic-ppn-2026-11-15/receipt.json (normal hooks)",
+   "exit_code": 0,
+   "output_tail": "gitleaks: no secrets; bound-widening: pass; sorry-db guard printed a WARN (exit 0, default non-blocking; the module has 0 sorry tokens and .sorry-db is the integrator's); Pre-commit checks passed. Commit 1b3029379."
   }
  ],
  "axioms": {
@@ -507,5 +512,8 @@
   "Module imports Mathlib.Tactic as a whole (as its sibling PhotonSphere does), not 'import Mathlib'."
  ],
  "uncertainty": "Low for the kernel content (65 declarations pure-kernel, mutants fail as expected). The physics identifications (PPN gauge, kappa formula, Hawking temperature) are standard but cited, not formalised. Elaborated with the loop's lean-check.sh against main's build at base b5e30e24c, not with a full lake build including the root import.",
- "events_emitted": 5
+ "events_emitted": 9,
+ "commits": [
+  "1b3029379"
+ ]
 }
