@@ -1,0 +1,511 @@
+{
+ "task": "claude-schwarzschild-isotropic-ppn-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/schwarzschild-isotropic-ppn-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/Gravity/SchwarzschildPPN.lean",
+   "sha256": "6db33dc1749441714cf54c709645aff62f9f981f07b26f41129c3a1728210620",
+   "lines": 952
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-schwarzschild-isotropic-ppn-2026-11-15 PhysProof/Physics/Gravity/SchwarzschildPPN.lean --olean",
+   "exit_code": 0,
+   "output_tail": "(no errors, no warnings; only #check output)  : ℝ),\n  0 < M →\n    ∀ (β : ℝ),\n      ((fun ρ ↦ isotropicLapse M ρ - (1 - 2 * (M / ρ) + 2 * β * (M / ρ) ^ 2)) =o[atTop] fun ρ ↦ (M / ρ) ^ 2) ↔ β = 1\nisotropic_ppn_gamma_iff : ∀ (M : ℝ),\n  0 < M → ∀ (γ : ℝ), ((fun ρ ↦ isotropicConformalFactor M ρ - (1 + 2 * γ * (M / ρ))) =o[atTop] fun ρ ↦ M / ρ) ↔ γ = 1\nsurfaceGravity_eq : ∀ (M : ℝ), surfaceGravity M = 1 / (4 * M)\nisotropic_surfaceGravity_eq : ∀ (M : ℝ),\n  M ≠ 0 → deriv (isotropicLapseN M) (M / 2) / √(isotropicConformalFactor M (M / 2)) = surfaceGravity M\nfirst_law : ∀ (M : ℝ), M ≠ 0 → surfaceGravity M / (8 * Real.pi) * deriv horizonArea M = 1\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-schwarzschild-isotropic-ppn-2026-11-15 .scratch-work/AxiomReport.lean  (untracked: import the module, #print axioms for all 65 declarations)",
+   "exit_code": 0,
+   "output_tail": "65/65 declarations depend on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-schwarzschild-isotropic-ppn-2026-11-15 .scratch-work/Mutants.lean  (untracked negative-control file, must fail)",
+   "exit_code": 1,
+   "output_tail": "6 errors, one per mutant (see controls)"
+  }
+ ],
+ "axioms": {
+  "isotropicRadius": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicRadiusDeriv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_isotropicRadius": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "deriv_isotropicRadius": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicRadius_sub_horizon": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicRadius_at_isotropicHorizon": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicRadius_inversion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicRadius_strictMonoOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicRadius_bijOn_exterior": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicLapse": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicConformalFactor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropic_lapse_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicLapse_at_isotropicHorizon": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropic_spatial_conformal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropic_spatial_conformal_exterior": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropic_spatial_conformal_fails_at_isotropic_horizon": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "schwarzschild_coords_not_isotropic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ppnLapse": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ppnSpatial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicLapse_eq_ppnLapse": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicConformalFactor_eq_ppnSpatial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ppn_gtt_expansion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ppn_gij_expansion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ppn_gtt_remainder_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ppn_gij_remainder_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isLittleO_of_eventuallyEq_pow_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "coeff_eq_of_isLittleO": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ppn_beta_eq_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ppn_gamma_eq_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ppn_newton_expansion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "frequently_pow_ne_zero_nhdsGT": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ppn_newton_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ppn_beta_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ppn_gamma_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ppn_coefficients_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "brans_dicke_omega_zero_excluded": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tendsto_mass_div_atTop": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "frequently_mass_div_pow_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isLittleO_atTop_of_nhdsGT": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "eventually_isotropicLapse_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "eventually_isotropicConformalFactor_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropic_ppn_newton_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropic_ppn_beta_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropic_ppn_gamma_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_schwarzschildLapse": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "surfaceGravity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "surfaceGravity_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "surfaceGravity_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicLapseN": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicLapseN_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropicLapseN_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_isotropicLapseN": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isotropic_surfaceGravity_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "schwarzschild_normal_lapse_gradient": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tendsto_schwarzschild_normal_lapse_gradient": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hawkingTemperature": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hawkingTemperature_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "horizonArea": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_horizonArea": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "first_law": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "first_law_fails_at_zero_mass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bekensteinHawkingEntropy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "first_law_entropy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "smarr_relation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "smarr_relation_thermo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "mutant_conformal_no_hminus",
+   "kind": "compile-fail mutant: drop 2*rho - M != 0 from isotropic_spatial_conformal, same proof",
+   "expected": "error",
+   "observed": "error: unsolved goals ... ⊢ (2 * ρ - M) / (2 * ρ - M) = 1"
+  },
+  {
+   "name": "mutant_beta_two",
+   "kind": "compile-fail mutant: claim beta = 2 expansion from ppn_beta_eq_one",
+   "expected": "error",
+   "observed": "error: Type mismatch ... has type (fun u ↦ ppnLapse u - (1 - 2 * u + 2 * 1 * u ^ 2)) =o[𝓝 0] ... but is expected to have type (... 2 * 2 * u ^ 2 ...)"
+  },
+  {
+   "name": "mutant_kappa_no_half",
+   "kind": "compile-fail mutant: naive kappa = f'(r_h), i.e. surfaceGravity M = 1/(2M)",
+   "expected": "error",
+   "observed": "error: unsolved goals ... ⊢ 1 = 2"
+  },
+  {
+   "name": "mutant_first_law_all_M",
+   "kind": "compile-fail mutant: first law with M != 0 dropped, same proof",
+   "expected": "error",
+   "observed": "error: unsolved goals ⊢ M * M⁻¹ * 32 = 32"
+  },
+  {
+   "name": "mutant_coeff_no_freq",
+   "kind": "compile-fail mutant: coefficient uniqueness without the frequently-nonzero gauge hypothesis",
+   "expected": "error",
+   "observed": "error: Tactic `assumption` failed ... ⊢ ∃ᶠ (x : α) in l, g x ≠ 0"
+  },
+  {
+   "name": "mutant_schwarzschild_isotropic",
+   "kind": "compile-fail mutant: claim the areal-coordinate spatial metric is isotropic (1/f(r) = 1)",
+   "expected": "error",
+   "observed": "error: unsolved goals ... ⊢ r * (r - M * 2)⁻¹ = 1"
+  },
+  {
+   "name": "isotropic_spatial_conformal_fails_at_isotropic_horizon",
+   "kind": "in-file theorem refuting the hypothesis-free conformal identity at M = 2, rho = 1",
+   "expected": "proved",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "schwarzschild_coords_not_isotropic",
+   "kind": "in-file theorem: 1/f(r) != 1 for M != 0, r != 0",
+   "expected": "proved",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "brans_dicke_omega_zero_excluded",
+   "kind": "in-file theorem: gamma = (1+omega)/(2+omega) at omega = 0 (= 1/2) does not fit",
+   "expected": "proved",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "first_law_fails_at_zero_mass",
+   "kind": "in-file theorem: first law false at M = 0, so M != 0 does work",
+   "expected": "proved",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "example ppnLapse 1 != 1 - 2 + 2",
+   "kind": "in-file example: the quadratic truncation is not exact (A(1) = 1/9)",
+   "expected": "proved",
+   "observed": "proved"
+  },
+  {
+   "name": "example beta = 2 excluded",
+   "kind": "in-file example via ppn_beta_iff",
+   "expected": "proved",
+   "observed": "proved"
+  }
+ ],
+ "declarations": [
+  "isotropicRadius",
+  "isotropicRadiusDeriv",
+  "hasDerivAt_isotropicRadius",
+  "deriv_isotropicRadius",
+  "isotropicRadius_sub_horizon",
+  "isotropicRadius_at_isotropicHorizon",
+  "isotropicRadius_inversion",
+  "isotropicRadius_strictMonoOn",
+  "isotropicRadius_bijOn_exterior",
+  "isotropicLapse",
+  "isotropicConformalFactor",
+  "isotropic_lapse_eq",
+  "isotropicLapse_at_isotropicHorizon",
+  "isotropic_spatial_conformal",
+  "isotropic_spatial_conformal_exterior",
+  "isotropic_spatial_conformal_fails_at_isotropic_horizon",
+  "schwarzschild_coords_not_isotropic",
+  "ppnLapse",
+  "ppnSpatial",
+  "isotropicLapse_eq_ppnLapse",
+  "isotropicConformalFactor_eq_ppnSpatial",
+  "ppn_gtt_expansion",
+  "ppn_gij_expansion",
+  "ppn_gtt_remainder_bounds",
+  "ppn_gij_remainder_bounds",
+  "isLittleO_of_eventuallyEq_pow_mul",
+  "coeff_eq_of_isLittleO",
+  "ppn_beta_eq_one",
+  "ppn_gamma_eq_one",
+  "ppn_newton_expansion",
+  "frequently_pow_ne_zero_nhdsGT",
+  "ppn_newton_iff",
+  "ppn_beta_iff",
+  "ppn_gamma_iff",
+  "ppn_coefficients_unique",
+  "brans_dicke_omega_zero_excluded",
+  "tendsto_mass_div_atTop",
+  "frequently_mass_div_pow_ne_zero",
+  "isLittleO_atTop_of_nhdsGT",
+  "eventually_isotropicLapse_eq",
+  "eventually_isotropicConformalFactor_eq",
+  "isotropic_ppn_newton_iff",
+  "isotropic_ppn_beta_iff",
+  "isotropic_ppn_gamma_iff",
+  "hasDerivAt_schwarzschildLapse",
+  "surfaceGravity",
+  "surfaceGravity_eq",
+  "surfaceGravity_pos",
+  "isotropicLapseN",
+  "isotropicLapseN_sq",
+  "isotropicLapseN_pos",
+  "hasDerivAt_isotropicLapseN",
+  "isotropic_surfaceGravity_eq",
+  "schwarzschild_normal_lapse_gradient",
+  "tendsto_schwarzschild_normal_lapse_gradient",
+  "hawkingTemperature",
+  "hawkingTemperature_eq",
+  "horizonArea",
+  "hasDerivAt_horizonArea",
+  "first_law",
+  "first_law_fails_at_zero_mass",
+  "bekensteinHawkingEntropy",
+  "first_law_entropy",
+  "smarr_relation",
+  "smarr_relation_thermo"
+ ],
+ "root_import": "PhysProof.Physics.Gravity.SchwarzschildPPN",
+ "limitations": [
+  "The Schwarzschild line element is cited (Schwarzschild 1916), not solved from the vacuum Einstein equations; the pull-back along r = r(rho) is stated in prose and the kernel checks the resulting component identities g_rho_rho = (dr/drho)^2/f and g_theta_theta/rho^2 = (r/rho)^2, not a tensor transformation law.",
+  "The PPN form -g_tt = 1 - 2U + 2 beta U^2 + ..., g_ij = (1 + 2 gamma U) delta_ij with U = M/rho in the standard PPN gauge is cited (Will 2014); the module proves which coefficients the isotropic Schwarzschild components admit (as iff little-o characterisations), not a reduction of a general metric theory to PPN form.",
+  "kappa = f'(r_h)/2 for static metrics, the static-lapse formula kappa = |grad N| used in the two cross-checks, and T_H = kappa/(2 pi) are cited (Bardeen-Carter-Hawking 1973, Wald 1984 Ch. 12, Hawking 1975); no Killing-horizon layer is formalised, per the item's risk note.",
+  "surfaceGravity_eq and hawkingTemperature_eq hold for all M; at M = 0 both sides are 0 (constant lapse, and 1/(4*0) = 0 by Lean's division convention). Physical content is M > 0 (surfaceGravity_pos). The first-law statements need M != 0 and are proved false at M = 0.",
+  "BekensteinTest.bek_s992_surfaceGravity (asserted 1/(4M)) is unchanged; replacing it by this derived definition would be a separate change to Validation, outside this claim.",
+  "Module imports Mathlib.Tactic as a whole (as its sibling PhotonSphere does), not 'import Mathlib'."
+ ],
+ "uncertainty": "Low for the kernel content (65 declarations pure-kernel, mutants fail as expected). The physics identifications (PPN gauge, kappa formula, Hawking temperature) are standard but cited, not formalised. Elaborated with the loop's lean-check.sh against main's build at base b5e30e24c, not with a full lake build including the root import.",
+ "events_emitted": 5
+}
