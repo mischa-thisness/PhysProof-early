@@ -1,0 +1,124 @@
+{
+  "command": "python3 scripts/check-glossary-coverage.py --json",
+  "revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "note": "Trimmed snapshot: totals plus only the findings in this shard. Run in the worker worktree at base; the same 26 shard findings were reproduced by running main checkout script read-only.",
+  "hard_findings": 3532,
+  "coverage_error_total": 408,
+  "coverage_error_codes": {
+    "new-module-review": 400,
+    "unmapped-document": 3,
+    "unmapped-domain": 5
+  },
+  "glossary_entries": 631,
+  "input_sha256": {
+    "dashboard/src/data/glossary-entries.json": "b96fbef53ca5fca4b45795692eeaed39dbf60058cbc8f443216afb37143ec253",
+    "dashboard/src/data/glossary-coverage.json": "a18cca479c69b84fef9caa337ea5577b34fa3bf93b7bcdd759ec3d83bdddcc5a",
+    "dashboard/src/html/glossary.js": "29458990554f9a0c30c76ae6abf3cae5e22a10ac993dfc110ffbf59aaee0f219"
+  },
+  "shard_findings": [
+    {
+      "code": "unmapped-domain",
+      "detail": "PhysProof/Physics/Gravity"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Gravity/PhotonSphere.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/CasimirModeSum.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridArbitraryCut.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridBellGapObstruction.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridBellGapStability.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridDiagonalGround.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridEdgeBell.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridEntropyConditional.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridEntropyContinuity.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridEntropyRegionDistance.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridEntropyRegionStability.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridEntropySubadditivity.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridEntropySubmodularity.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridLocalExpectations.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridLocalityWitness.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridMaximalCut.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridOrthogonalGapFidelity.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridOrthogonalGapStability.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridParentHamiltonian.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridPureRegion.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/GridVariational.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/PureMarginal.lean"
+    },
+    {
+      "code": "new-module-review",
+      "detail": "PhysProof/Physics/Quantum/QuantumInfoBridge.lean"
+    }
+  ]
+}

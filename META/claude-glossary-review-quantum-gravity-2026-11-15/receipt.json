@@ -1,0 +1,122 @@
+{
+  "task": "claude-glossary-review-quantum-gravity-2026-11-15",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1061",
+  "branch": "claude/glossary-review-quantum-gravity-2026-11-15",
+  "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "kind": "glossary data review (JSON only; no Lean)",
+  "files": [
+    {
+      "path": "META/glossary-module-review-2026-11-15/quantum-gravity.json",
+      "sha256": "f9c6856f62c6d0200abb0724c9ad932b0ce75897449a97fbfeb1915f02856270",
+      "lines": 675
+    },
+    {
+      "path": "META/claude-glossary-review-quantum-gravity-2026-11-15/build_review.py",
+      "sha256": "7f3b716b7df250fdc8640234b87062ccac18b53b1ecd15722582086b825e341a",
+      "lines": 672
+    },
+    {
+      "path": "META/claude-glossary-review-quantum-gravity-2026-11-15/simulate_integration.py",
+      "sha256": "cdc51dc9edd74efa6a6ac153cbb1e5a667eaa23a1630dfa29d9536088af3f34b",
+      "lines": 58
+    },
+    {
+      "path": "META/claude-glossary-review-quantum-gravity-2026-11-15/checker-findings-base.json",
+      "sha256": "620a5b6b060e545233a9d002c5bcc616914ed9096e545fe9d7ea8e8d2c8a0e4f",
+      "lines": 123
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/check-glossary-coverage.py --json  (worker worktree at base)",
+      "exit_code": 0,
+      "output_tail": "hard_findings 3532; coverage errors 408 (400 new-module-review, 5 unmapped-domain, 3 unmapped-document); in this shard 26: unmapped-domain PhysProof/Physics/Gravity + new-module-review for PhotonSphere.lean and 24 Physics/Quantum modules. Trimmed snapshot committed as checker-findings-base.json."
+    },
+    {
+      "command": "python3 /home/mischa/projects/PhysProof/scripts/check-glossary-coverage.py --json  (main checkout at b5e30e24c, read-only)",
+      "exit_code": 0,
+      "output_tail": "408 coverage errors; the same 26 shard findings listed."
+    },
+    {
+      "command": "for each of the 25 paths: git show b5e30e24c:<path> | sha256sum, compared with the shard's sha256",
+      "exit_code": 0,
+      "output_tail": "25/25 match; the working-tree files are identical to base."
+    },
+    {
+      "command": "python3 -I META/claude-glossary-review-quantum-gravity-2026-11-15/build_review.py",
+      "exit_code": 0,
+      "output_tail": "shard matches rebuild from base: True  (validates every required/missing concept id against base glossary-entries.json and the module set against the checker snapshot)"
+    },
+    {
+      "command": "python3 META/claude-glossary-review-quantum-gravity-2026-11-15/simulate_integration.py",
+      "exit_code": 0,
+      "output_tail": "before: 408 total errors; 26 in shard | after shard: 382 total errors; 0 in shard; delta 26 | errors introduced by shard: [] | controls PASS"
+    }
+  ],
+  "axioms": {},
+  "controls": [
+    {
+      "name": "shard-applied-in-memory",
+      "kind": "positive",
+      "expected": "audit_mapping on the coverage map plus the 25 inventory paths and the Gravity domain record reports 0 findings under Physics/Quantum or Physics/Gravity and no new error",
+      "observed": "408 -> 382 coverage errors; 0 in shard; errors introduced: []"
+    },
+    {
+      "name": "mutant-unknown-domain-term",
+      "kind": "negative",
+      "expected": "replacing the Gravity domain terms with the nonexistent id photon-sphere must fail",
+      "observed": "[{'code': 'missing-required-concept', 'detail': 'PhysProof/Physics/Gravity', 'term': 'photon-sphere'}]"
+    },
+    {
+      "name": "mutant-dropped-module-path",
+      "kind": "negative",
+      "expected": "omitting one reviewed path from module_inventory must leave its finding",
+      "observed": "[{'code': 'new-module-review', 'detail': 'PhysProof/Physics/Gravity/PhotonSphere.lean'}]"
+    },
+    {
+      "name": "generator-rejects-unknown-concept",
+      "kind": "negative",
+      "expected": "adding schwarzschild-metric (absent from the glossary) to PhotonSphere's required_concepts must be refused before any write",
+      "observed": "PhysProof/Physics/Gravity/PhotonSphere.lean: unknown concept schwarzschild-metric; exit 1; shard sha256 unchanged"
+    },
+    {
+      "name": "generator-rejects-incomplete-module-set",
+      "kind": "negative",
+      "expected": "dropping one module record must be refused",
+      "observed": "module set mismatch: extra=[] missing=['PhysProof/Physics/Quantum/QuantumInfoBridge.lean']; exit 1"
+    }
+  ],
+  "declarations": [],
+  "root_import": null,
+  "results": {
+    "modules_reviewed": 25,
+    "source_domain_records": [
+      "PhysProof/Physics/Gravity"
+    ],
+    "document_records": [],
+    "distinct_required_concepts": 41,
+    "modules_with_missing_concepts": 19,
+    "missing_concepts": 17,
+    "header_overstatements_noted": [
+      "PhysProof/Physics/Gravity/PhotonSphere.lean",
+      "PhysProof/Physics/Quantum/CasimirModeSum.lean"
+    ]
+  },
+  "integration": "Append the 25 new_modules paths to module_inventory and add source_domains['PhysProof/Physics/Gravity'] to dashboard/src/data/glossary-coverage.json. domain_scope_addenda['PhysProof/Physics/Quantum'] is an optional proposal. Clears 26 hard findings; the other 382 belong to other shards.",
+  "limitations": [
+    "Data-only review: no Lean, no build, no kernel replay, no axiom census. Rationales come from module headers, docstrings and principal statements, not from every declaration.",
+    "Concept mappings are editorial judgments; the coverage gate checks only that ids exist, not that they fit.",
+    "17 concepts are listed as missing (new entries or extensions); none was authored here. The glossary-missing-concept-entries task covers a different set.",
+    "The vn-entropy, density-matrix, spectral-gap and graph-basics entries are source-anchored to scripts/compute-universe-metrics.py (graph Laplacians); the mapping relies on their general definitions, and their anchors do not cite the Lean grid chain.",
+    "PhysProof/Physics/Gravity/SchwarzschildPPN.lean (task schwarzschild-isotropic-ppn) is not on base and is not reviewed; the Gravity scope says a new record is needed when it lands.",
+    "The 'first-principles derivation' wording in the @dashboard headers of PhotonSphere.lean and CasimirModeSum.lean is recorded as an overstatement but not changed; those files are outside this task's owned paths.",
+    "No dashboard data, docs, scripts or Lean files were edited."
+  ],
+  "uncertainty": [
+    "Borderline but kept: general-relativity for PhotonSphere (framework context; Einstein's equations are not used), planck-units for CasimirModeSum (its natural-unit corollaries set hbar = c = 1), wheeler-dewitt for PageWoottersFiniteHamiltonian (finite analogue of a constraint only), circuit-boundary-budget for GridEdgeBell (one crossing gate), entanglement-area-law for GridMaximalCut, GridArbitraryCut and GridDiagonalGround (positioned against the area-law target, not proving it), graph-basics for GridLocalityWitness (graph distance two), logarithm and normed-space where log q bounds or vector-norm distances are the headline.",
+    "Missing-concept ids are proposals; the entry author may merge local-operator into local-hamiltonian and entropy-region-inequalities into strong-subadditivity, as noted in each record's kind."
+  ],
+  "events_emitted": 6
+}
