@@ -6,8 +6,8 @@ difficulty: medium
 status: done
 blocks: lattice_gap, transfer_positive
 blockedBy: perron_frobenius
-desc: Jentzsch's theorem on L2(X, mu), real scalars. A positivity-improving bounded operator T has |Tf| <= T|f| a.e.; every eigenvector for the eigenvalue ||T|| is a.e. strictly positive or a.e. strictly negative; the eigenspace for ||T|| is at most one-dimensional (this discharges the assumed hsimple of perronFrobenius_gap); and -||T|| is not an eigenvalue. perronFrobenius_gap_of_positivityImproving composes this with the existing existence and gap theorems. jentzsch_of_positivityImproving drops the quadratic-form positivity hypothesis: a compact, self-adjoint, positivity-improving T, nonzero, has a unit, a.e. strictly positive, simple eigenvector for ||T||, and every eigenvector orthogonal to it has |eigenvalue| < ||T||. Finite-volume operator theory only; no lattice transfer operator is shown positivity-improving here.
-relevance: A self-adjoint positivity-improving operator, such as a lattice transfer operator with kernel exp(-beta S) > 0, has a unique ground state with an a.e. positive wave function. PerronFrobenius.lean assumed that uniqueness as the hypothesis hsimple; this module proves it from IsPositivityImproving. Connecting IsPositivityImproving to a concrete transfer operator, and compactness of that operator, are separate integration steps.
+desc: Jentzsch's theorem on L2(X, mu), real scalars. A positivity-improving bounded operator T has |Tf| <= T|f| a.e.; every eigenvector for the eigenvalue ||T|| is a.e. strictly positive or a.e. strictly negative; the eigenspace for ||T|| is at most one-dimensional (this discharges the assumed hsimple of perronFrobenius_gap); and -||T|| is not an eigenvalue. perronFrobenius_gap_of_positivityImproving composes this with the existing existence and gap theorems. jentzsch_of_positivityImproving drops the quadratic-form positivity hypothesis: a compact, self-adjoint, positivity-improving T, nonzero, has a unit, a.e. strictly positive, simple eigenvector v0 for ||T||, and every eigenvector orthogonal to it has |eigenvalue| < ||T||. jentzsch_uniformGap_of_positivityImproving adds the uniform gap: some delta < ||T|| bounds ||T w|| <= delta ||w|| for every w orthogonal to v0. Finite-volume operator theory only; no lattice transfer operator is shown positivity-improving, compact or self-adjoint here.
+relevance: A positivity-improving operator, such as a lattice transfer operator with kernel exp(-beta S) > 0 is expected to be, has at most one ground state, and when it is also compact and self-adjoint exactly one, with an a.e. positive wave function and a uniform gap below it. PerronFrobenius.lean assumed that uniqueness as the hypothesis hsimple; this module proves it from IsPositivityImproving. Connecting IsPositivityImproving to a concrete transfer operator, and compactness of that operator, are separate integration steps.
 diffRationale: The mathematics is short (Reed and Simon XIII.43); the work is a.e. bookkeeping in Lp: the Lp lattice order, coeFn rewriting under filter_upwards, and the integral form of the L2 inner product.
 ref: Reed & Simon, Methods of Modern Mathematical Physics IV, Thm XIII.43-44; Jentzsch, J. reine angew. Math. 141 (1912)
 url: https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem
@@ -62,13 +62,26 @@ topology is assumed unless stated.
   eigenvalue of a positivity-improving `T`.
 * `IsPositivityImproving.abs_eigenvalue_lt_norm_of_orthogonal` — given a nonzero
   eigenvector `v₀` for `‖T‖`, every nonzero eigenvector orthogonal to `v₀` has
-  `|eigenvalue| < ‖T‖`. Uses only positivity improvement.
+  `|eigenvalue| < ‖T‖`. Uses only positivity improvement. This is a strict bound
+  on each eigenvalue separately, not a spectral gap: without compactness the
+  eigenvalues (or continuous spectrum) on `v₀ᗮ` may accumulate at `±‖T‖`.
 * `IsPositivityImproving.exists_topEigenvector` and
   `jentzsch_of_positivityImproving` — the same conclusion as
   `perronFrobenius_gap_of_positivityImproving` **without** quadratic-form
-  positivity, and with the two-sided gap `|ev₁| < ‖T‖`. Existence runs
-  `perronFrobenius_simpleLargestEigenvalue` on `T ∘ T`
-  (`‖T ∘ T‖ = ‖T‖²` for self-adjoint `T`, `Jentzsch.norm_comp_self_of_selfAdjoint`).
+  positivity, and with the strict bound `|ev₁| < ‖T‖` on each eigenvalue
+  orthogonal to `v₀`. Existence runs `perronFrobenius_simpleLargestEigenvalue`
+  on `T ∘ T` (`‖T ∘ T‖ = ‖T‖²` for self-adjoint `T`,
+  `Jentzsch.norm_comp_self_of_selfAdjoint`).
+* `IsPositivityImproving.exists_norm_apply_le_of_orthogonal` and
+  `jentzsch_uniformGap_of_positivityImproving` — the uniform gap. For compact,
+  self-adjoint, positivity-improving `T` with top eigenvector `v₀ ≠ 0` there is
+  `δ` with `0 ≤ δ < ‖T‖` and `‖T w‖ ≤ δ ‖w‖` for every `w ⊥ v₀`; so the spectrum
+  of `T` other than the simple eigenvalue `‖T‖` lies in `[-δ, δ]`. The proof
+  restricts `T` to the closed invariant subspace `v₀ᗮ`
+  (`Jentzsch.exists_norm_apply_le_of_orthogonal`): the restriction is compact and
+  self-adjoint, so its norm is `|ev|` for an eigenvalue `ev`
+  (`Jentzsch.exists_eigenvector_abs_eq_norm`), and the strict bound above gives
+  `|ev| < ‖T‖`.
 
 ## Controls (`JentzschControls`)
 
@@ -85,7 +98,8 @@ All controls live on `Fin 2` with counting measure, except the rank-one one.
   `-1` and is not positive as a quadratic form (`signedOp_not_hpos`). It falls
   under `jentzsch_of_positivityImproving` but not under
   `perronFrobenius_gap_of_positivityImproving`; its `-1` eigenvector is orthogonal
-  to the constant and `|-1| < 3` (`twoPointSigned_control`).
+  to the constant and `|-1| < 3` (`twoPointSigned_control`). The uniform gap
+  for it gives some `δ` with `1 ≤ δ < 3` (`twoPointSigned_uniformGap`).
 * Mutants, each refuted in the kernel:
   - the identity is positivity-preserving, not positivity-improving, and has a
     two-dimensional eigenspace for `‖id‖ = 1`. Simplicity with "improving"
@@ -96,21 +110,34 @@ All controls live on `Fin 2` with counting measure, except the rank-one one.
   - dropping `v₀ ≠ 0` from `topEigenspace_simple` is false
     (`simplicity_fails_without_ne_zero`);
   - the swap `[[0,1],[1,0]]` is positivity-preserving and has the eigenvalue
-    `-‖swap‖ = -1` (`negEigenvalue_fails_for_positivityPreserving`).
+    `-‖swap‖ = -1` (`negEigenvalue_fails_for_positivityPreserving`);
+  - the uniform gap with "improving" weakened to "preserving" is false for the
+    identity, even with compactness and self-adjointness and with `0 ≤ δ`
+    dropped (`uniformGap_fails_for_positivityPreserving`).
 
 ## What is not proved
 
 * No operator in the repository is shown here to be positivity-improving. In
   particular, nothing here proves that a lattice transfer operator with kernel
-  `exp(-βS) > 0` is positivity-improving or compact on `L²`; that is the
+  `exp(-βS) > 0` is positivity-improving, compact or self-adjoint on `L²`; that is the
   integration step with the transfer-matrix and continuous-kernel modules.
 * `perronFrobenius_gap_of_positivityImproving` inherits from
   `perronFrobenius_simpleLargestEigenvalue` the hypothesis that `T` is positive as
   a quadratic form. Positivity-improving does not imply it (the kernel
   `[[1,2],[2,1]]`). `jentzsch_of_positivityImproving` removes that hypothesis but
   still needs compactness and self-adjointness, which are not derived here.
-* The existence of a top eigenvector uses compactness. Simplicity, the strict
-  sign and the two-sided gap relative to a given top eigenvector do not.
+* The existence of a top eigenvector, and the uniform gap, use compactness and
+  self-adjointness. Simplicity, the strict sign, the exclusion of `-‖T‖` and the
+  strict bound on each eigenvalue orthogonal to a given top eigenvector do not.
+  No counterexample showing that the uniform gap fails without compactness is
+  formalized here.
+* The size of the gap is not estimated: `δ` is the norm of `T` on `v₀ᗮ`, and
+  nothing here bounds `‖T‖ - δ` from below in terms of the kernel.
+* The docstring of `perronFrobenius_simpleLargestEigenvalue` in
+  `PerronFrobenius.lean` says positivity improvement implies quadratic-form
+  positivity. That is false: `JentzschControls.signedOp_isPositivityImproving`
+  and `JentzschControls.signedOp_not_hpos` refute it on the kernel
+  `[[1,2],[2,1]]`. This module does not edit that file.
 * Nothing here asserts a Yang-Mills or Wilson mass gap. The gap is finite-volume
   operator theory.
 
@@ -474,10 +501,11 @@ the gap is `perronFrobenius_gap` with `hsimple` supplied.
 
 Scope: the quadratic-form positivity `hpos` is not implied by positivity
 improvement (the kernel `[[1,2],[2,1]]` is positivity-improving with eigenvalue
-`-1`). Since `hpos` makes every eigenvalue nonnegative, the gap here also bounds
-`|ev₁|`. `jentzsch_of_positivityImproving` below drops `hpos` and proves the
-two-sided gap directly. This theorem does not show that any particular transfer
-operator satisfies its hypotheses. -/
+`-1`). Since `hpos` makes every eigenvalue nonnegative, the bound here also bounds
+`|ev₁|`. It is a strict bound on each eigenvalue, not a uniform gap.
+`jentzsch_of_positivityImproving` below drops `hpos`, and
+`jentzsch_uniformGap_of_positivityImproving` gives the uniform gap. This theorem
+does not show that any particular transfer operator satisfies its hypotheses. -/
 theorem perronFrobenius_gap_of_positivityImproving
     (T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ) (hcompact : IsCompactOperator T)
     (hsa : ∀ f g : Lp ℝ 2 μ, @inner ℝ _ _ (T f) g = @inner ℝ _ _ f (T g))
@@ -610,13 +638,18 @@ theorem Jentzsch.abs_eigenvalue_le_norm {H : Type*} [NormedAddCommGroup H]
   rw [hev, norm_smul, Real.norm_eq_abs] at h
   exact le_of_mul_le_mul_right h (norm_pos_iff.2 hv0)
 
-/-- **Two-sided gap from a given top eigenvector.** If `T` is
-positivity-improving, `v₀ ≠ 0` with `T v₀ = ‖T‖ • v₀`, and `v₁ ≠ 0` is an
+/-- **Strict bound on each eigenvalue orthogonal to a top eigenvector.** If `T`
+is positivity-improving, `v₀ ≠ 0` with `T v₀ = ‖T‖ • v₀`, and `v₁ ≠ 0` is an
 eigenvector orthogonal to `v₀` with eigenvalue `ev₁`, then `|ev₁| < ‖T‖`.
 
 `ev₁ = ‖T‖` is excluded by `topEigenspace_simple` and orthogonality;
 `ev₁ = -‖T‖` is excluded by `eq_zero_of_apply_eq_neg_norm_smul`. No compactness,
-self-adjointness or quadratic-form positivity is used. -/
+self-adjointness or quadratic-form positivity is used.
+
+This bounds each eigenvalue separately. It is not a spectral gap: without
+compactness, eigenvalues or continuous spectrum on `v₀ᗮ` may accumulate at
+`±‖T‖`. The uniform bound, which uses compactness and self-adjointness, is
+`IsPositivityImproving.exists_norm_apply_le_of_orthogonal`. -/
 theorem IsPositivityImproving.abs_eigenvalue_lt_norm_of_orthogonal
     {T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ} (hT : IsPositivityImproving μ T)
     {v₀ : Lp ℝ 2 μ} (hv₀ : T v₀ = ‖T‖ • v₀) (hv₀0 : v₀ ≠ 0)
@@ -719,13 +752,15 @@ real `L²(X, μ)`. Then there is a unit vector `v₀` with
 * `v₀ > 0` μ-a.e.;
 * every eigenvector for `‖T‖` is a real multiple of `v₀`;
 * every eigenvalue `ev₁` of a nonzero eigenvector orthogonal to `v₀` satisfies
-  `|ev₁| < ‖T‖`. This two-sided bound is the form a transfer-matrix gap
-  `-log(|λ₁| / λ₀)` uses.
+  `|ev₁| < ‖T‖`. This is a strict bound on each eigenvalue separately; the
+  uniform bound on `v₀ᗮ`, which is what a transfer-matrix gap `-log(δ / ‖T‖) > 0`
+  needs, is `jentzsch_uniformGap_of_positivityImproving`.
 
 Compared with `perronFrobenius_gap_of_positivityImproving`, the hypothesis
-`hpos` (quadratic-form positivity) is dropped and the gap is two-sided. The
-two-point kernel `[[1,2],[2,1]]` (`JentzschControls.twoPointSigned_*`) satisfies
-these hypotheses but not `hpos`. -/
+`hpos` (quadratic-form positivity) is dropped and the bound covers `|ev₁|`, not
+only `ev₁`. The two-point kernel `[[1,2],[2,1]]`
+(`JentzschControls.twoPointSigned_*`) satisfies these hypotheses but not
+`hpos`. -/
 theorem jentzsch_of_positivityImproving
     (T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ) (hcompact : IsCompactOperator T)
     (hsa : ∀ f g : Lp ℝ 2 μ, @inner ℝ _ _ (T f) g = @inner ℝ _ _ f (T g))
@@ -750,10 +785,175 @@ theorem jentzsch_of_positivityImproving
   intro v₁ hv₁0 horth ev₁ hev₁
   exact hPI.abs_eigenvalue_lt_norm_of_orthogonal hv₀T hv₀0 hv₁0 horth hev₁
 
+/-! ### The uniform gap on the orthogonal complement
+
+`abs_eigenvalue_lt_norm_of_orthogonal` bounds each eigenvalue on `v₀ᗮ` strictly
+below `‖T‖`, one eigenvalue at a time. For a compact self-adjoint `T` this
+becomes a uniform bound: the restriction of `T` to the invariant closed subspace
+`v₀ᗮ` is again compact and self-adjoint, so its norm is attained as `|ev|` for
+an eigenvalue `ev`, and that eigenvalue obeys the strict bound. -/
+
+/-- A compact, self-adjoint `T ≠ 0` on a real Hilbert space has a nonzero
+eigenvector for `‖T‖` or for `-‖T‖`.
+
+`perronFrobenius_simpleLargestEigenvalue` applies to `T ∘ T`, which is compact,
+self-adjoint and positive with `‖T ∘ T‖ = ‖T‖²`, and gives a unit `v` with
+`T (T v) = ‖T‖² v`. If `u = T v + ‖T‖ v ≠ 0` then `T u = ‖T‖ u`; otherwise
+`T v = -‖T‖ v`. -/
+theorem Jentzsch.exists_eigenvector_abs_eq_norm {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] (T : H →L[ℝ] H)
+    (hcompact : IsCompactOperator T)
+    (hsa : ∀ f g : H, @inner ℝ _ _ (T f) g = @inner ℝ _ _ f (T g))
+    (hnonzero : T ≠ 0) :
+    ∃ v : H, v ≠ 0 ∧ (T v = ‖T‖ • v ∨ T v = -‖T‖ • v) := by
+  set S := T.comp T with hS
+  have hScompact : IsCompactOperator S := by
+    rw [hS, ContinuousLinearMap.coe_comp]; exact hcompact.clm_comp T
+  have hSsa : ∀ f g : H, @inner ℝ _ _ (S f) g = @inner ℝ _ _ f (S g) := by
+    intro f g
+    simp only [hS, ContinuousLinearMap.comp_apply]
+    rw [hsa, hsa]
+  have hSpos : ∀ x : H, 0 ≤ @inner ℝ _ _ (S x) x := by
+    intro x
+    simp only [hS, ContinuousLinearMap.comp_apply]
+    rw [hsa]; exact real_inner_self_nonneg
+  have hSnorm : ‖S‖ = ‖T‖ ^ 2 := Jentzsch.norm_comp_self_of_selfAdjoint T hsa
+  have hTpos : 0 < ‖T‖ := norm_pos_iff.2 hnonzero
+  have hSnonzero : S ≠ 0 := by
+    intro h; rw [h, norm_zero] at hSnorm; nlinarith
+  obtain ⟨v, hv1, hvS⟩ :=
+    perronFrobenius_simpleLargestEigenvalue S hScompact hSsa hSnonzero hSpos
+  rw [hSnorm, hS, ContinuousLinearMap.comp_apply] at hvS
+  have hv0 : v ≠ 0 := by
+    intro h; rw [h, norm_zero] at hv1; exact zero_ne_one hv1
+  set u := T v + ‖T‖ • v with hu_def
+  have hu : T u = ‖T‖ • u := by
+    rw [hu_def, map_add, map_smul, hvS, smul_add, smul_smul, ← sq, add_comm]
+  by_cases hu0 : u = 0
+  · refine ⟨v, hv0, Or.inr ?_⟩
+    rw [neg_smul, eq_neg_iff_add_eq_zero]; exact hu0
+  · exact ⟨u, hu0, Or.inl hu⟩
+
+/-- **From a strict bound on each eigenvalue to a uniform gap.** Let `T ≠ 0` be
+compact and self-adjoint on a real Hilbert space, `v₀` an eigenvector of `T`,
+and suppose every nonzero eigenvector orthogonal to `v₀` has eigenvalue of
+modulus `< ‖T‖`. Then some `δ` with `0 ≤ δ < ‖T‖` satisfies
+`‖T w‖ ≤ δ ‖w‖` for every `w ⊥ v₀`.
+
+`δ` is the norm of the restriction `S` of `T` to `K = v₀ᗮ`. `K` is closed and,
+by self-adjointness, invariant. `S` is compact (`IsCompactOperator.codRestrict`)
+and self-adjoint. If `S ≠ 0`, `Jentzsch.exists_eigenvector_abs_eq_norm` gives an
+eigenvector of `S`, hence of `T`, in `K` with eigenvalue `±‖S‖`, and the
+hypothesis gives `‖S‖ < ‖T‖`. If `S = 0`, `‖S‖ = 0 < ‖T‖`.
+
+Compactness is where the uniformity comes from; this lemma does not show that it
+is necessary. -/
+theorem Jentzsch.exists_norm_apply_le_of_orthogonal {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] (T : H →L[ℝ] H)
+    (hcompact : IsCompactOperator T)
+    (hsa : ∀ f g : H, @inner ℝ _ _ (T f) g = @inner ℝ _ _ f (T g))
+    (hnonzero : T ≠ 0) {v₀ : H} {ev₀ : ℝ} (hv₀ : T v₀ = ev₀ • v₀)
+    (hstrict : ∀ v : H, v ≠ 0 → @inner ℝ _ _ v₀ v = 0 → ∀ ev : ℝ, T v = ev • v → |ev| < ‖T‖) :
+    ∃ δ : ℝ, 0 ≤ δ ∧ δ < ‖T‖ ∧
+      ∀ w : H, @inner ℝ _ _ v₀ w = 0 → ‖T w‖ ≤ δ * ‖w‖ := by
+  set K : Submodule ℝ H := (ℝ ∙ v₀)ᗮ with hK
+  have hmem : ∀ w : H, w ∈ K ↔ @inner ℝ _ _ v₀ w = 0 := fun w =>
+    Submodule.mem_orthogonal_singleton_iff_inner_right
+  have hinv : ∀ x : K, (T.comp K.subtypeL) x ∈ K := by
+    intro x
+    rw [hmem, ContinuousLinearMap.comp_apply, Submodule.subtypeL_apply, ← hsa, hv₀,
+      real_inner_smul_left, (hmem x).1 x.2, mul_zero]
+  set S : K →L[ℝ] K := (T.comp K.subtypeL).codRestrict K hinv with hS
+  have hSapp : ∀ x : K, (S x : H) = T x := fun x => rfl
+  have hScompact : IsCompactOperator S :=
+    (hcompact.comp_clm K.subtypeL).codRestrict hinv
+      (by rw [hK]; exact Submodule.isClosed_orthogonal _)
+  have hSsa : ∀ f g : K, @inner ℝ _ _ (S f) g = @inner ℝ _ _ f (S g) := by
+    intro f g
+    rw [Submodule.coe_inner, Submodule.coe_inner, hSapp, hSapp, hsa]
+  have hSlt : ‖S‖ < ‖T‖ := by
+    by_cases hS0 : S = 0
+    · rw [hS0, norm_zero]; exact norm_pos_iff.2 hnonzero
+    · obtain ⟨u, hu0, hu⟩ := Jentzsch.exists_eigenvector_abs_eq_norm S hScompact hSsa hS0
+      have hu0' : (u : H) ≠ 0 := by
+        intro h; exact hu0 (Subtype.ext h)
+      have horth : @inner ℝ _ _ v₀ (u : H) = 0 := (hmem u).1 u.2
+      rcases hu with h | h
+      · have hTu : T u = ‖S‖ • (u : H) := by rw [← hSapp, h]; rfl
+        have := hstrict u hu0' horth _ hTu
+        rwa [abs_of_nonneg (norm_nonneg _)] at this
+      · have hTu : T u = (-‖S‖) • (u : H) := by rw [← hSapp, h]; rfl
+        have := hstrict u hu0' horth _ hTu
+        rwa [abs_neg, abs_of_nonneg (norm_nonneg _)] at this
+  refine ⟨‖S‖, norm_nonneg _, hSlt, fun w hw => ?_⟩
+  have hwK : w ∈ K := (hmem w).2 hw
+  calc ‖T w‖ = ‖S ⟨w, hwK⟩‖ := by rw [← Submodule.norm_coe, hSapp]
+    _ ≤ ‖S‖ * ‖(⟨w, hwK⟩ : K)‖ := S.le_opNorm _
+    _ = ‖S‖ * ‖w‖ := rfl
+
+/-- **Uniform gap below a top eigenvector of a positivity-improving operator.**
+Let `T` be compact, self-adjoint and positivity-improving on real `L²(X, μ)`, and
+`v₀ ≠ 0` with `T v₀ = ‖T‖ • v₀`. Then some `δ` with `0 ≤ δ < ‖T‖` satisfies
+`‖T w‖ ≤ δ ‖w‖` for every `w ⊥ v₀`. Since `T` is self-adjoint and `v₀ᗮ` is
+invariant, the spectrum of `T` other than the simple eigenvalue `‖T‖` lies in
+`[-δ, δ]`.
+
+The strict bound on each eigenvalue is
+`abs_eigenvalue_lt_norm_of_orthogonal`; `Jentzsch.exists_norm_apply_le_of_orthogonal`
+makes it uniform. `T ≠ 0` is not assumed: `T = 0` would make `v₀` an
+eigenvector for `-‖T‖ = 0`, which `eq_zero_of_apply_eq_neg_norm_smul` forbids.
+Nothing here estimates `‖T‖ - δ`. -/
+theorem IsPositivityImproving.exists_norm_apply_le_of_orthogonal
+    {T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ} (hT : IsPositivityImproving μ T)
+    (hcompact : IsCompactOperator T)
+    (hsa : ∀ f g : Lp ℝ 2 μ, @inner ℝ _ _ (T f) g = @inner ℝ _ _ f (T g))
+    {v₀ : Lp ℝ 2 μ} (hv₀ : T v₀ = ‖T‖ • v₀) (hv₀0 : v₀ ≠ 0) :
+    ∃ δ : ℝ, 0 ≤ δ ∧ δ < ‖T‖ ∧
+      ∀ w : Lp ℝ 2 μ, @inner ℝ _ _ v₀ w = 0 → ‖T w‖ ≤ δ * ‖w‖ := by
+  have hnonzero : T ≠ 0 := by
+    intro h0
+    apply hv₀0
+    apply hT.eq_zero_of_apply_eq_neg_norm_smul
+    rw [h0, norm_zero, neg_zero, zero_smul]
+    rfl
+  exact Jentzsch.exists_norm_apply_le_of_orthogonal T hcompact hsa hnonzero hv₀
+    fun v hv0 horth ev hev => hT.abs_eigenvalue_lt_norm_of_orthogonal hv₀ hv₀0 hv0 horth hev
+
+/-- **Jentzsch's theorem on `L²(X, μ)` with a uniform gap.**
+
+Let `T` be a compact, self-adjoint, nonzero, positivity-improving operator on
+real `L²(X, μ)`. Then there is a unit vector `v₀` with
+
+* `T v₀ = ‖T‖ • v₀`;
+* `v₀ > 0` μ-a.e.;
+* every eigenvector for `‖T‖` is a real multiple of `v₀`;
+* some `δ` with `0 ≤ δ < ‖T‖` bounds `‖T w‖ ≤ δ ‖w‖` for every `w ⊥ v₀`.
+
+The last item is the uniform gap: on a finite lattice with `T` the transfer
+operator, a gap `-log(δ / ‖T‖) > 0` would follow. This theorem does not show
+that any transfer operator is compact, self-adjoint or positivity-improving, and
+does not estimate `‖T‖ - δ`. -/
+theorem jentzsch_uniformGap_of_positivityImproving
+    (T : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ) (hcompact : IsCompactOperator T)
+    (hsa : ∀ f g : Lp ℝ 2 μ, @inner ℝ _ _ (T f) g = @inner ℝ _ _ f (T g))
+    (hnonzero : T ≠ 0) (hPI : IsPositivityImproving μ T) :
+    ∃ v₀ : Lp ℝ 2 μ, ‖v₀‖ = 1 ∧ T v₀ = ‖T‖ • v₀ ∧ (∀ᵐ x ∂μ, 0 < v₀ x) ∧
+      (∀ w : Lp ℝ 2 μ, T w = ‖T‖ • w → ∃ c : ℝ, w = c • v₀) ∧
+      ∃ δ : ℝ, 0 ≤ δ ∧ δ < ‖T‖ ∧
+        ∀ w : Lp ℝ 2 μ, @inner ℝ _ _ v₀ w = 0 → ‖T w‖ ≤ δ * ‖w‖ := by
+  obtain ⟨v₀, hv₀1, hv₀T, hv₀pos, hsimple, -⟩ :=
+    jentzsch_of_positivityImproving T hcompact hsa hnonzero hPI
+  have hv₀0 : v₀ ≠ 0 := by
+    intro h; rw [h, norm_zero] at hv₀1; exact zero_ne_one hv₀1
+  exact ⟨v₀, hv₀1, hv₀T, hv₀pos, hsimple,
+    hPI.exists_norm_apply_le_of_orthogonal hcompact hsa hv₀T hv₀0⟩
+
 #check @IsPositivityImproving.topEigenspace_simple
 #check @perronFrobenius_gap_of_positivityImproving
 #check @IsPositivityImproving.eq_zero_of_apply_eq_neg_norm_smul
 #check @jentzsch_of_positivityImproving
+#check @IsPositivityImproving.exists_norm_apply_le_of_orthogonal
+#check @jentzsch_uniformGap_of_positivityImproving
 
 end PhysProof.Analysis
 
@@ -1183,8 +1383,8 @@ theorem signedOp_not_hpos : ¬ ∀ x : ℓ²₂, 0 ≤ @inner ℝ _ _ (signedOp 
 /-- **Positive control for `jentzsch_of_positivityImproving`.** The signed kernel
 `[[1,2],[2,1]]` on two points is compact, self-adjoint, nonzero and
 positivity-improving, has norm `3`, the constant function as its top eigenvector,
-and the eigenvalue `-1` (eigenvector `e 0 - e 1`, orthogonal to the constant)
-inside the two-sided gap. -/
+and the eigenvalue `-1` (eigenvector `e 0 - e 1`, orthogonal to the constant),
+whose modulus is strictly below `3`. -/
 theorem twoPointSigned_control :
     IsCompactOperator signedOp ∧
       (∀ f g : ℓ²₂, @inner ℝ _ _ (signedOp f) g = @inner ℝ _ _ f (signedOp g)) ∧
@@ -1252,6 +1452,58 @@ theorem negEigenvalue_fails_for_positivityPreserving :
   rw [ae_apply (Lp.coeFn_sub _ _) 0, two_zero_apply, Pi.sub_apply, e_apply, e_apply] at h00
   norm_num at h00
 
+/-- `e 0 - e 1 ≠ 0` on two points. -/
+theorem e_sub_ne_zero : (e 0 - e 1 : ℓ²₂) ≠ 0 := by
+  intro h0
+  have h00 : (e 0 - e 1 : ℓ²₂) 0 = (0 : ℓ²₂) 0 := by rw [h0]
+  rw [ae_apply (Lp.coeFn_sub _ _) 0, two_zero_apply, Pi.sub_apply, e_apply, e_apply] at h00
+  norm_num at h00
+
+/-- **Positive control for the uniform gap.** For the signed kernel
+`[[1,2],[2,1]]`, `IsPositivityImproving.exists_norm_apply_le_of_orthogonal` with
+`v₀ = 1` gives `δ < 3`, and the eigenvalue `-1` on `e 0 - e 1 ⊥ 1` forces
+`δ ≥ 1`. So the theorem's `δ` lies in `[1, 3)`, consistent with the spectrum
+`{3, -1}`. -/
+theorem twoPointSigned_uniformGap :
+    ∃ δ : ℝ, 1 ≤ δ ∧ δ < 3 ∧
+      ∀ w : ℓ²₂, @inner ℝ _ _ (oneL2 (Measure.count : Measure (Fin 2))) w = 0 →
+        ‖signedOp w‖ ≤ δ * ‖w‖ := by
+  obtain ⟨hc, hsa, -, hPI, hnorm, hone, hanti, horth, -⟩ := twoPointSigned_control
+  have hv₀ : signedOp (oneL2 Measure.count) = ‖signedOp‖ • oneL2 Measure.count := by
+    rw [hnorm, hone]
+  obtain ⟨δ, -, hδ, hb⟩ :=
+    hPI.exists_norm_apply_le_of_orthogonal hc hsa hv₀ oneL2_two_ne_zero
+  rw [hnorm] at hδ
+  refine ⟨δ, ?_, hδ, hb⟩
+  have h := hb _ horth
+  rw [hanti, norm_smul, norm_neg, norm_one, one_mul] at h
+  have hpos : 0 < ‖(e 0 - e 1 : ℓ²₂)‖ := norm_pos_iff.2 e_sub_ne_zero
+  nlinarith
+
+/-- **Mutant (uniform gap needs positivity improvement).** With "improving"
+weakened to "preserving", the uniform gap is false even for compact
+self-adjoint `T` and even with the bound `0 ≤ δ` dropped: the identity on
+`L²(Fin 2, count)` has top eigenvector `e 0`, and `e 1 ⊥ e 0` has
+`‖id (e 1)‖ = ‖id‖ ‖e 1‖`. -/
+theorem uniformGap_fails_for_positivityPreserving :
+    ¬ ∀ (T : ℓ²₂ →L[ℝ] ℓ²₂), IsCompactOperator T →
+      (∀ f g : ℓ²₂, @inner ℝ _ _ (T f) g = @inner ℝ _ _ f (T g)) →
+      IsPositivityPreserving Measure.count T →
+      ∀ v₀ : ℓ²₂, T v₀ = ‖T‖ • v₀ → v₀ ≠ 0 →
+        ∃ δ : ℝ, δ < ‖T‖ ∧ ∀ w : ℓ²₂, @inner ℝ _ _ v₀ w = 0 → ‖T w‖ ≤ δ * ‖w‖ := by
+  intro h
+  have hid : ContinuousLinearMap.id ℝ ℓ²₂ (e 0) = ‖ContinuousLinearMap.id ℝ ℓ²₂‖ • e 0 := by
+    rw [norm_id_two, one_smul, ContinuousLinearMap.id_apply]
+  obtain ⟨δ, hδ, hb⟩ := h _ (isCompactOperator_two _) (fun f g => rfl)
+    id_isPositivityPreserving (e 0) hid (e_ne_zero 0)
+  rw [norm_id_two] at hδ
+  have horth : @inner ℝ _ _ (e 0) (e 1 : ℓ²₂) = 0 := by
+    rw [inner_e, e_apply]; norm_num
+  have h1 := hb (e 1) horth
+  rw [ContinuousLinearMap.id_apply] at h1
+  have hpos : 0 < ‖(e 1 : ℓ²₂)‖ := norm_pos_iff.2 (e_ne_zero 1)
+  nlinarith
+
 end TwoPointSigned
 
 end PhysProof.Analysis.JentzschControls
@@ -1290,6 +1542,11 @@ assert_pure_kernel IsPositivityImproving.abs_eigenvalue_lt_norm_of_orthogonal
 assert_pure_kernel Jentzsch.norm_comp_self_of_selfAdjoint
 assert_pure_kernel IsPositivityImproving.exists_topEigenvector
 assert_pure_kernel jentzsch_of_positivityImproving
+assert_pure_kernel Jentzsch.exists_eigenvector_abs_eq_norm
+assert_pure_kernel Jentzsch.exists_norm_apply_le_of_orthogonal
+assert_pure_kernel IsPositivityImproving.exists_norm_apply_le_of_orthogonal
+assert_no_sorry jentzsch_uniformGap_of_positivityImproving
+assert_pure_kernel jentzsch_uniformGap_of_positivityImproving
 end PhysProof.Analysis
 
 namespace PhysProof.Analysis.JentzschControls
@@ -1310,5 +1567,8 @@ assert_pure_kernel norm_signedOp
 assert_pure_kernel signedOp_not_hpos
 assert_pure_kernel twoPointSigned_control
 assert_pure_kernel negEigenvalue_fails_for_positivityPreserving
+assert_pure_kernel e_sub_ne_zero
+assert_pure_kernel twoPointSigned_uniformGap
+assert_pure_kernel uniformGap_fails_for_positivityPreserving
 end PhysProof.Analysis.JentzschControls
 -- ============================================================

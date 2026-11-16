@@ -8,25 +8,25 @@
  "files": [
   {
    "path": "PhysProof/Analysis/JentzschSimplicity.lean",
-   "sha256": "4dfca099df78402e0f36eeeb115d4a9800b2af300f790fae4926fcd6c4fd0058",
-   "lines": 1314
+   "sha256": "e8f936a53313624423aefcdc9bc4ea1df4c115acba84bcd0234143cf8d07c0b8",
+   "lines": 1574
   }
  ],
  "checks": [
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Analysis/JentzschSimplicity.lean",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Analysis/JentzschSimplicity.lean (repair round)",
    "exit_code": 0,
-   "output_tail": "      T ≠ 0 →\n        IsPositivityImproving μ ⇑T →\n          ∃ v₀,\n            ‖v₀‖ = 1 ∧\n              T v₀ = ‖T‖ • v₀ ∧\n                (∀ᵐ (x : X) ∂μ, 0 < ↑↑v₀ x) ∧\n                  (∀ (w : ↥(Lp ℝ 2 μ)), T w = ‖T‖ • w → ∃ c, w = c • v₀) ∧\n                    ∀ (v₁ : ↥(Lp ℝ 2 μ)), v₁ ≠ 0 → inner ℝ v₀ v₁ = 0 → ∀ (ev₁ : ℝ), T v₁ = ev₁ • v₁ → |ev₁| < ‖T‖"
+   "output_tail": "      T ≠ 0 →\n        IsPositivityImproving μ ⇑T →\n          ∃ v₀,\n            ‖v₀‖ = 1 ∧\n              T v₀ = ‖T‖ • v₀ ∧\n                (∀ᵐ (x : X) ∂μ, 0 < ↑↑v₀ x) ∧\n                  (∀ (w : ↥(Lp ℝ 2 μ)), T w = ‖T‖ • w → ∃ c, w = c • v₀) ∧\n                    ∃ δ, 0 ≤ δ ∧ δ < ‖T‖ ∧ ∀ (w : ↥(Lp ℝ 2 μ)), inner ℝ v₀ w = 0 → ‖T w‖ ≤ δ * ‖w‖"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Analysis/JentzschSimplicity.lean --olean",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Analysis/JentzschSimplicity.lean --olean (repair round)",
    "exit_code": 0,
    "output_tail": "(olean written to the worker overlay; same output as above)"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/Axioms.lean (one #print axioms per public declaration, importing the module)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/Axioms2.lean (one #print axioms per public declaration, 95, importing the module)",
    "exit_code": 0,
-   "output_tail": "'PhysProof.Analysis.JentzschControls.negEigenvalue_fails_for_positivityPreserving' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+   "output_tail": "'PhysProof.Analysis.JentzschControls.uniformGap_fails_for_positivityPreserving' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/Mutant1.lean (mutant: feed IsPositivityPreserving to topEigenspace_simple)",
@@ -161,6 +161,26 @@
    "Quot.sound"
   ],
   "PhysProof.Analysis.jentzsch_of_positivityImproving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.Jentzsch.exists_eigenvector_abs_eq_norm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.Jentzsch.exists_norm_apply_le_of_orthogonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.IsPositivityImproving.exists_norm_apply_le_of_orthogonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.jentzsch_uniformGap_of_positivityImproving": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -474,6 +494,21 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.e_sub_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.twoPointSigned_uniformGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Analysis.JentzschControls.uniformGap_fails_for_positivityPreserving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "controls": [
@@ -542,12 +577,25 @@
    "kind": "mutant (weaken improving to preserving in eq_zero_of_apply_eq_neg_norm_smul), refuted in the kernel",
    "expected": "false: the swap [[0,1],[1,0]] is positivity-preserving with norm 1 and eigenvector e0 - e1 for -1",
    "observed": "negation proved, pure kernel"
+  },
+  {
+   "name": "JentzschControls.twoPointSigned_uniformGap",
+   "kind": "positive control for the uniform gap (kernel [[1,2],[2,1]] on Fin 2, v0 = constant)",
+   "expected": "IsPositivityImproving.exists_norm_apply_le_of_orthogonal yields delta < 3; the eigenvalue -1 on e0 - e1 (orthogonal to the constant) forces delta >= 1",
+   "observed": "proved, pure kernel: exists delta, 1 <= delta < 3, ||signedOp w|| <= delta ||w|| for all w orthogonal to the constant"
+  },
+  {
+   "name": "JentzschControls.uniformGap_fails_for_positivityPreserving",
+   "kind": "mutant (weaken improving to preserving in the uniform gap; also drop 0 <= delta), refuted in the kernel",
+   "expected": "false: the identity on two points is compact, self-adjoint, positivity-preserving; v0 = e0 is a top eigenvector and e1 is orthogonal with ||id e1|| = ||id|| ||e1||, so no delta < 1 works",
+   "observed": "negation proved, pure kernel"
   }
  ],
  "declarations": [
   "PhysProof.Analysis.IsPositivityImproving.abs_eigenvalue_lt_norm_of_orthogonal",
   "PhysProof.Analysis.IsPositivityImproving.apply_nonneg",
   "PhysProof.Analysis.IsPositivityImproving.eq_zero_of_apply_eq_neg_norm_smul",
+  "PhysProof.Analysis.IsPositivityImproving.exists_norm_apply_le_of_orthogonal",
   "PhysProof.Analysis.IsPositivityImproving.exists_topEigenvector",
   "PhysProof.Analysis.IsPositivityImproving.topEigenspace_simple",
   "PhysProof.Analysis.IsPositivityImproving.topEigenvector_ae_pos_of_nonneg",
@@ -563,6 +611,8 @@
   "PhysProof.Analysis.Jentzsch.apply_eq_norm_smul_of_norm_mul_sq_le_inner",
   "PhysProof.Analysis.Jentzsch.apply_eq_norm_smul_of_rayleigh_eq",
   "PhysProof.Analysis.Jentzsch.eq_zero_of_inner_eq_zero_of_ae_pos",
+  "PhysProof.Analysis.Jentzsch.exists_eigenvector_abs_eq_norm",
+  "PhysProof.Analysis.Jentzsch.exists_norm_apply_le_of_orthogonal",
   "PhysProof.Analysis.Jentzsch.inner_eq_integral_mul",
   "PhysProof.Analysis.Jentzsch.inner_pos_of_ae_pos",
   "PhysProof.Analysis.Jentzsch.integrable_mul",
@@ -581,6 +631,7 @@
   "PhysProof.Analysis.JentzschControls.e_apply",
   "PhysProof.Analysis.JentzschControls.e_ne_zero",
   "PhysProof.Analysis.JentzschControls.e_not_both_multiples",
+  "PhysProof.Analysis.JentzschControls.e_sub_ne_zero",
   "PhysProof.Analysis.JentzschControls.eq_e_combination",
   "PhysProof.Analysis.JentzschControls.finiteDimensional_two",
   "PhysProof.Analysis.JentzschControls.idAddAvg",
@@ -625,24 +676,40 @@
   "PhysProof.Analysis.JentzschControls.swapOp_apply",
   "PhysProof.Analysis.JentzschControls.swapOp_isPositivityPreserving",
   "PhysProof.Analysis.JentzschControls.twoPointSigned_control",
+  "PhysProof.Analysis.JentzschControls.twoPointSigned_uniformGap",
   "PhysProof.Analysis.JentzschControls.twoPoint_satisfies_hypotheses",
   "PhysProof.Analysis.JentzschControls.twoPoint_topEigenspace",
   "PhysProof.Analysis.JentzschControls.two_add_apply",
   "PhysProof.Analysis.JentzschControls.two_ext",
   "PhysProof.Analysis.JentzschControls.two_smul_apply",
   "PhysProof.Analysis.JentzschControls.two_zero_apply",
+  "PhysProof.Analysis.JentzschControls.uniformGap_fails_for_positivityPreserving",
   "PhysProof.Analysis.jentzsch_of_positivityImproving",
+  "PhysProof.Analysis.jentzsch_uniformGap_of_positivityImproving",
   "PhysProof.Analysis.perronFrobenius_gap_of_positivityImproving"
  ],
  "root_import": "PhysProof.Analysis.JentzschSimplicity",
  "limitations": [
-  "No operator in the repository is shown here to be positivity-improving. Nothing proves that a lattice/Wilson transfer operator with kernel exp(-beta S) > 0 is positivity-improving, self-adjoint or compact on L2; composing with wilson-transfer-l2-real-pf and continuous-kernel-compact is an integration step.",
-  "perronFrobenius_gap_of_positivityImproving (the spec's composition) inherits hpos from perronFrobenius_simpleLargestEigenvalue. jentzsch_of_positivityImproving removes hpos but still assumes compactness and self-adjointness; existence of the top eigenvector uses compactness. Simplicity, strict sign and the two-sided gap relative to a given top eigenvector need only positivity improvement.",
-  "Real scalars only (Lp ℝ 2 μ), matching IsPositivityImproving in PerronFrobenius.lean.",
+  "No operator in the repository is shown here to be positivity-improving, compact or self-adjoint. Nothing proves that a lattice/Wilson transfer operator with kernel exp(-beta S) > 0 is positivity-improving, self-adjoint or compact on L2; composing with wilson-transfer-l2-real-pf and continuous-kernel-compact is an integration step.",
+  "perronFrobenius_gap_of_positivityImproving (the spec's composition) inherits hpos from perronFrobenius_simpleLargestEigenvalue. jentzsch_of_positivityImproving and jentzsch_uniformGap_of_positivityImproving remove hpos but still assume compactness and self-adjointness; existence of the top eigenvector and the uniform gap use both. Simplicity, the strict sign, the exclusion of -||T|| and the strict bound on each eigenvalue orthogonal to a given top eigenvector need only positivity improvement.",
+  "abs_eigenvalue_lt_norm_of_orthogonal (and the last conjunct of jentzsch_of_positivityImproving and perronFrobenius_gap_of_positivityImproving) is a strict bound on each eigenvalue separately, not a spectral gap. The uniform gap (some delta < ||T|| with ||T w|| <= delta ||w|| on v0-perp) is jentzsch_uniformGap_of_positivityImproving / IsPositivityImproving.exists_norm_apply_le_of_orthogonal, which use compactness and self-adjointness. No counterexample showing the uniform gap fails without compactness is formalized, and the size ||T|| - delta is not estimated.",
+  "Real scalars only (Lp R 2 mu), matching IsPositivityImproving in PerronFrobenius.lean.",
   "No Yang-Mills or Wilson mass gap is asserted; the gap is finite-volume operator theory.",
   "Controls are finite-dimensional (two points) or rank one; they witness non-vacuity and the role of each hypothesis, not any infinite-dimensional transfer operator.",
-  "The module does not edit PerronFrobenius.lean, so that file's prose ('simplicity is assumed, not proved'; 'no declaration connects IsPositivityImproving to any operator') is now out of date relative to this module; updating it is outside this claim."
+  "INTEGRATOR HAND-OFF (refuted record): the docstring of perronFrobenius_simpleLargestEigenvalue, PerronFrobenius.lean lines 429-431 on main b5e30e24c ('The positivity-improving condition (used by the transfer matrix) implies positivity, so this is the appropriate hypothesis for Perron-Frobenius'), is FALSE. It is refuted in the kernel by JentzschControls.signedOp_isPositivityImproving together with JentzschControls.signedOp_not_hpos: the kernel [[1,2],[2,1]] on two points is positivity-improving and not positive as a quadratic form (eigenvalue -1).",
+  "INTEGRATOR HAND-OFF (stale records): PerronFrobenius.lean line 8 (@dashboard desc: 'strict gap proved with simplicity of lambda0 assumed, not derived from positivity-improvement') and line 489 (perronFrobenius_gap docstring: 'that derivation is NOT formalized here; simplicity is assumed, not proved'), plus the honesty note at lines 136-151 ('no declaration connects IsPositivityImproving to any operator'), are out of date once this module lands. Suggested rewording at integration: point to IsPositivityImproving.topEigenspace_simple (simplicity), jentzsch_of_positivityImproving (existence without hpos) and jentzsch_uniformGap_of_positivityImproving (uniform gap). This worker did not edit PerronFrobenius.lean (outside the claim)."
  ],
- "uncertainty": "Low for the Lean content: the module elaborates against main's current build with lakefile options (lean-check.sh, exit 0, no warnings) and every one of the 88 declarations depends only on propext, Classical.choice, Quot.sound. Not run: a full lake build of the integrated tree (the integrator's wrapper build is authoritative), and the dashboard YAML lint over the new @dashboard block. The 'struggle' feed event was accepted with a SCHEMA_WARN (type deprecated in favour of 'stuck'). Name-clash risk at integration is low: the new names live under PhysProof.Analysis.{IsPositivityPreserving, IsPositivityImproving, Jentzsch, JentzschControls} and a grep found no existing declarations with these names.",
- "events_emitted": 10
+ "uncertainty": "Low for the Lean content: in the repair round the module elaborates against main's current build with lakefile options (lean-check.sh, exit 0, no errors, no warnings) and every one of the 95 public declarations depends only on propext, Classical.choice, Quot.sound. The module carries 24 assert_pure_kernel guards in namespace PhysProof.Analysis (main-theorem layer; the first round's hand-off said 21, the correct first-round count was 20), 20 in JentzschControls, and 10 assert_no_sorry lines. Not run: a full lake build of the integrated tree (the integrator's wrapper build is authoritative), and the dashboard YAML lint over the @dashboard block. The first round's feed events were stored cut at 600 characters (scripts/emit.sh:673), so their caveats were lost; a correction event (calibration, jentzsch_of_positivityImproving, 584 characters) was emitted in the repair round, and every repair-round event was measured under 600 characters before emitting. The 'struggle' event of the first round was accepted with a SCHEMA_WARN (type deprecated in favour of 'stuck'). Name-clash risk at integration is low: the new names live under PhysProof.Analysis.{IsPositivityPreserving, IsPositivityImproving, Jentzsch, JentzschControls} and jentzsch_*_of_positivityImproving.",
+ "events_emitted": 14,
+ "repair_round": {
+  "issues_fixed": [
+   "major (claims): first-round feed events truncated at 600 chars lost their caveats and overstated guard coverage. Fixed by a correction calibration event (584 chars, caveat first) and by measuring every new event under 600 chars.",
+   "minor (claims): receipt did not tell the integrator that PerronFrobenius.lean:429-431 is refuted, nor that line 8 and line 489 are stale. Fixed in limitations (INTEGRATOR HAND-OFF entries).",
+   "minor (claims): 'two-sided gap' named a per-eigenvalue strict bound. Fixed by rewording (header, docstrings of perronFrobenius_gap_of_positivityImproving, abs_eigenvalue_lt_norm_of_orthogonal, jentzsch_of_positivityImproving, twoPointSigned_control) AND by proving the uniform bound the reviewer said was missing: Jentzsch.exists_eigenvector_abs_eq_norm, Jentzsch.exists_norm_apply_le_of_orthogonal, IsPositivityImproving.exists_norm_apply_le_of_orthogonal, jentzsch_uniformGap_of_positivityImproving, with a positive control (twoPointSigned_uniformGap) and a kernel-refuted mutant (uniformGap_fails_for_positivityPreserving).",
+   "minor (claims): @dashboard relevance claimed existence from positivity improvement alone. Reworded: at most one ground state; exactly one when also compact and self-adjoint.",
+   "minor (hand-off): main-theorem-layer assert_pure_kernel count was 20, not 21, in the first round. Corrected in uncertainty."
+  ],
+  "statements_changed": "None weakened. No existing declaration's statement changed; 7 declarations added (4 theorems in the main layer, 3 controls).",
+  "events": "4 repair-round events (calibration jentzsch_of_positivityImproving 584 chars; discovery jentzsch_uniformGap_of_positivityImproving 567; calibration perronFrobenius_simpleLargestEigenvalue 597; proved jentzsch_uniformGap_of_positivityImproving 557), each verified stored untruncated in JOURNAL/events/1061; 10 in the first round; 14 authored in total (emit.sh also auto-generated a celebration figure for the proved event)."
+ }
 }
