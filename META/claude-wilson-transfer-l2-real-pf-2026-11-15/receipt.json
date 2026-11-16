@@ -1,0 +1,24 @@
+{
+ "task": "claude-wilson-transfer-l2-real-pf-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/wilson-transfer-l2-real-pf-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "status": "in-progress",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+   "sha256": "db72857da1eaee6585626a0153449e38c1c8aff69cf021009ff7848df2e2c039",
+   "lines": 567
+  }
+ ],
+ "checks": [
+  {
+   "command": "lean-check.sh <worktree> PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean --olean",
+   "exit_code": 0,
+   "output_tail": "13 '#print axioms' lines, each [propext, Classical.choice, Quot.sound]; no warnings, no errors"
+  }
+ ],
+ "root_import": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2Real"
+}
