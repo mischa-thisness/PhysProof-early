@@ -10,13 +10,13 @@
  "files": [
   {
    "path": "META/glossary-module-review-2026-11-15/analysis-misc.json",
-   "sha256": "35215effff7c35df035cf6d2ea7042a3d1fd0e7e7250ae5103efd96030c7b51d",
+   "sha256": "e4edf7a24911ae63ab8f3d68fa78a0792cc8dc30ec4ec471d435385f6a65a030",
    "lines": 1028
   },
   {
    "path": "META/claude-glossary-review-analysis-misc-2026-11-15/build_review.py",
-   "sha256": "50a1c61b26483d62d2794103de300322a49e83dc5f50a92a2ee9410d9198856d",
-   "lines": 390
+   "sha256": "424c3708c7db3ce5ad44c9052cdd6236bd2c6d3c0ac8e6ceda6d7077b9b18675",
+   "lines": 391
   },
   {
    "path": "META/claude-glossary-review-analysis-misc-2026-11-15/controls.py",
@@ -38,7 +38,7 @@
   {
    "command": "cd /home/mischa/projects/PhysProof && python3 scripts/check-glossary-coverage.py --json",
    "exit_code": 0,
-   "output_tail": "hard_findings 408 = new-module-review 400 + unmapped-domain 5 + unmapped-document 3; structural errors 0; generated_id_drift []; missing_ui_links 0; entries 631. Main checkout HEAD is base b5e30e24c; its coverage map, entries and checker are identical to base, but dashboard/src/html/glossary.js differs in main's uncommitted working tree (see the next checks). Re-run in the repair round with the same result."
+   "output_tail": "hard_findings 408 = new-module-review 400 + unmapped-domain 5 + unmapped-document 3; structural errors 0; generated_id_drift []; missing_ui_links 0; entries 631. Main checkout HEAD is base b5e30e24c; its coverage map, entries and checker are identical to base, but dashboard/src/html/glossary.js differs in main's uncommitted working tree (see the next checks). Re-run in the repair round with the same result. Re-run in review round 2: exit 0, hard_findings 408 (400/5/3), structural errors 0, generated_id_drift [], missing_ui_links 0, entries 631; input_sha256 has exactly three keys (entries, coverage map, glossary.js 4a8443fb...)."
   },
   {
    "command": "cd <worktree> && python3 scripts/check-glossary-coverage.py --json",
@@ -48,7 +48,7 @@
   {
    "command": "git -C /home/mischa/projects/PhysProof diff --quiet b5e30e24c -- dashboard/src/data/glossary-coverage.json dashboard/src/data/glossary-entries.json scripts/check-glossary-coverage.py",
    "exit_code": 0,
-   "output_tail": "exit 0: main's coverage map, entries file and checker script are byte-identical to base. This covers three of the checker's inputs, not all of them; glossary.js is checked separately below."
+   "output_tail": "exit 0: main's coverage map, entries file and checker script are byte-identical to base. That covers two of the checker's three hashed inputs (input_sha256 keys: glossary-entries.json, glossary-coverage.json, glossary.js) plus the checker script itself; glossary.js, the third hashed input, is checked separately below. Re-run in review round 2: exit 0, main HEAD still b5e30e24c."
   },
   {
    "command": "git -C /home/mischa/projects/PhysProof diff --quiet b5e30e24c -- dashboard/src/html/glossary.js; sha256sum (main working tree) and git show b5e30e24c:dashboard/src/html/glossary.js | sha256sum",
@@ -58,12 +58,12 @@
   {
    "command": "python3 META/claude-glossary-review-analysis-misc-2026-11-15/build_review.py META/glossary-module-review-2026-11-15/analysis-misc.json",
    "exit_code": 0,
-   "output_tail": "36 modules, 1 domain, 3 documents; 159 concept mentions over 69 existing ids, all validated; 22 missing concepts; hashes from git show at base. Re-run after the repair edits with the same counts (document terms are not counted in module mentions)."
+   "output_tail": "36 modules, 1 domain, 3 documents; 159 concept mentions over 69 existing ids, all validated; 22 missing concepts; hashes from git show at base. Re-run after the repair edits with the same counts (document terms are not counted in module mentions). Re-run in review round 2 after two rationale/baseline string edits: same summary; a sort-keys diff against the previous file shows only baseline.input_identity, the OrthogonalizingSpectralEvolution coverage_rationale and recorded_at changed."
   },
   {
    "command": "python3 META/claude-glossary-review-analysis-misc-2026-11-15/controls.py META/glossary-module-review-2026-11-15/analysis-misc.json",
    "exit_code": 0,
-   "output_tail": "baseline 408 -> merged 368; shard items still reported []; C2 369; C8 gate total 368 with or without verified-handoff (gate_distinguishes false); unknown ids []; sha mismatches []"
+   "output_tail": "baseline 408 -> merged 368; shard items still reported []; C2 369; C8 gate total 368 with or without verified-handoff (gate_distinguishes false); unknown ids []; sha mismatches []. Re-run in review round 2: output byte-identical to the committed controls-output.json."
   },
   {
    "command": "cd <worktree> && python3 scripts/detect-kernel-trust-extension.py --root PhysProof --json  (corpus mode, writes no report)",
@@ -73,7 +73,7 @@
   {
    "command": "python3 -m json.tool META/glossary-module-review-2026-11-15/analysis-misc.json",
    "exit_code": 0,
-   "output_tail": "valid JSON"
+   "output_tail": "valid JSON (re-checked in review round 2)"
   },
   {
    "command": "python3 (repair sweep) for each shard module whose base source has FiniteDimensional, Module.Finite, Fintype or Fin n: require 'finite-dimensional' or an explicit size in the rationale",
@@ -189,7 +189,7 @@
   ],
   "integration_steps": [
    "append the 36 new_modules[].path values to module_inventory",
-   "add source_domains['PhysProof/Analysis/CStarAlgebra'] exactly as recorded here",
+   "add source_domains['PhysProof/Analysis/CStarAlgebra'] as recorded here, reconciled with the sibling proposal named in reconcile_with (integration.reconcile_with in META/glossary-module-review-2026-11-15/analysis-misc.json: add one record, this shard's, plus c-star-algebra once that entry lands, keeping this record's stated limits)",
    "add the three documents records exactly as recorded here"
   ],
   "observations": [
@@ -252,5 +252,33 @@
  },
  "event_notes": [
   "The repair discovery event carried --plg-conf 0.8 instead of an integer 0-100; emit.sh accepted it with an advisory SCHEMA_WARN (confidence rating missing). The pattern event's claim that the sweep found no further omission was wrong when emitted; the error event corrects it."
- ]
+ ],
+ "review_round_2": {
+  "previous_commit": "08650eda7743baccbea6902fb37aa3d7b3adb29d",
+  "lean_check": "not applicable: no .lean file is changed by this item (META JSON and Python only)",
+  "issues": [
+   {
+    "lens": "data",
+    "severity": "minor",
+    "issue": "receipt.json results.integration_steps[1] still said 'exactly as recorded here' for the CStarAlgebra record, contradicting the review file's reconcile instruction",
+    "verified": "Confirmed: review file integration.coverage_map_changes[1] reads 'as recorded here, reconciled with the sibling proposal named in reconcile_with'.",
+    "fix": "integration_steps now copies coverage_map_changes verbatim and step 2 points to integration.reconcile_with in the review file, with its one-record instruction summarized. Review file unchanged by this fix."
+   },
+   {
+    "lens": "data",
+    "severity": "minor",
+    "issue": "baseline.input_identity miscounted the checker's inputs (named four files as three and called glossary.js 'the third')",
+    "verified": "Confirmed: check-glossary-coverage.py line 564 reads exactly ENTRY_PATH, MAP_PATH and GLOSSARY_PATH, and input_sha256 (line 587) hashes those three; the checker script is not one of them. The same miscount was in this receipt's map/entries/checker diff check ('three of the checker's inputs').",
+    "fix": "build_review.py now says two of the three hashed inputs (coverage map, entries file) and the checker script itself are byte-identical to base, and glossary.js is the third hashed input; the receipt's diff-check output_tail was reworded the same way. analysis-misc.json regenerated; its sha256 refreshed above."
+   },
+   {
+    "lens": "data",
+    "severity": "minor",
+    "issue": "OrthogonalizingSpectralEvolution rationale did not say E is the mean measured from zero, though the mapped margolus-levitin and quantum-speed-limit entries state the E - E_0 form",
+    "verified": "Confirmed at base: Witness (line 59) requires support in [0, inf) a.e. and (integral of epsilon) = E, nothing subtracted; the OrthogonalizingEvolution field docstring at line 317 reads 'Mean energy above ground state, in joules'. Both glossary entries state E - E_0.",
+    "fix": "The rationale now says E is the measure's mean measured from zero with nothing subtracted, that the two entries state E - E_0, and that the docstring's 'above ground state' reading holds only after the measure is shifted to put the ground energy at zero, which nothing in the file enforces. Concept lists unchanged; no Lean source was edited (the docstring belongs to another owner)."
+   }
+  ],
+  "unchanged": "controls.py, controls-output.json and kernel-trust-base-extract.json are byte-identical to the previous commit; concept lists, counts and gate effects (408 -> 368) are unchanged."
+ }
 }
