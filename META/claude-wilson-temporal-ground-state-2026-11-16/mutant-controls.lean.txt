@@ -1,0 +1,40 @@
+import PhysProof.Physics.QFT.Constructive.WilsonTemporalGroundState
+
+open MeasureTheory PhysProof.WilsonTemporalGroundState
+open scoped InnerProductSpace
+
+-- Mutant 1 (drop the orthogonality restriction): a uniform bound δ < ‖T‖ on ALL of L².
+-- Expected: the Jentzsch route cannot discharge `⟪v₀, w⟫ = 0` for arbitrary `w`, and the
+-- in-file theorem `not_uniformBound_without_orthogonality` proves the mutant false.
+theorem mutant_uniformBound_everywhere :
+    ∃ δ : ℝ, δ < ‖realTemporalTransfer 2 3 4 1‖ ∧
+      ∀ w : RealSliceState 2 3 4, ‖realTemporalTransfer 2 3 4 1 w‖ ≤ δ * ‖w‖ := by
+  obtain ⟨v₀, -, -, -, -, δ, -, hδ, hw⟩ := temporalSlice_groundState 2 3 4 1
+  exact ⟨δ, hδ, fun w => hw w (by first | rfl | simp | assumption)⟩
+
+-- The mutant's negation, kernel-checked:
+example : ¬ ∃ δ : ℝ, δ < ‖realTemporalTransfer 2 3 4 1‖ ∧
+    ∀ w : RealSliceState 2 3 4, ‖realTemporalTransfer 2 3 4 1 w‖ ≤ δ * ‖w‖ :=
+  not_uniformBound_without_orthogonality 2 3 4 1
+
+-- Mutant 2 (flip the gap): δ ≥ ‖T‖ is forced for the bound on v₀ᗮ? i.e. claim that every
+-- admissible δ for v₀ᗮ is at least ‖T‖. Its negation is the theorem itself.
+example : ¬ ∀ v₀ : RealSliceState 2 3 4,
+    realTemporalTransfer 2 3 4 1 v₀ = ‖realTemporalTransfer 2 3 4 1‖ • v₀ → ‖v₀‖ = 1 →
+    ∀ δ : ℝ, (∀ w : RealSliceState 2 3 4, ⟪v₀, w⟫_ℝ = 0 →
+      ‖realTemporalTransfer 2 3 4 1 w‖ ≤ δ * ‖w‖) → ‖realTemporalTransfer 2 3 4 1‖ ≤ δ := by
+  intro h
+  obtain ⟨v₀, h1, hv, -, -, δ, -, hδ, hw⟩ := temporalSlice_groundState 2 3 4 1
+  exact absurd (h v₀ hv h1 δ hw) (not_le.mpr hδ)
+
+-- Mutant 3 (two ground states): a nonzero ‖T‖-eigenvector orthogonal to the ground state.
+theorem mutant_second_groundState :
+    ∃ v₀ w : RealSliceState 2 3 4,
+      realTemporalTransfer 2 3 4 (-1) v₀ = ‖realTemporalTransfer 2 3 4 (-1)‖ • v₀ ∧ v₀ ≠ 0 ∧
+      w ≠ 0 ∧ ⟪v₀, w⟫_ℝ = 0 ∧
+      realTemporalTransfer 2 3 4 (-1) w = ‖realTemporalTransfer 2 3 4 (-1)‖ • w := by
+  obtain ⟨v₀, h1, hv, -, hsimple, -⟩ := temporalSlice_groundState 2 3 4 (-1)
+  have hv0 : v₀ ≠ 0 := norm_ne_zero_iff.mp (by rw [h1]; norm_num)
+  -- the only witness Jentzsch's simplicity allows is a multiple of v₀; try w := v₀
+  refine ⟨v₀, v₀, hv, hv0, hv0, ?_, hv⟩
+  rw [real_inner_self_eq_norm_sq, h1]

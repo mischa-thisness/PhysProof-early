@@ -10,13 +10,14 @@ import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 
 /-!
-# One positive ground state, with a uniform gap, for the temporal-gauge slice operator
+# One positive ground state, and a gap below it, for the temporal-gauge slice operator
 
 One-line answer: on one finite periodic spatial torus `(ZMod L)^ds`, the real integral operator
 of the temporal-gauge `SU(N)` Wilson slice kernel `K_β(U, V)` of `WilsonTemporalTransfer` has,
 at every real coupling `β`, a ground state that is unique up to scalar multiples: a unit vector
 `v₀ > 0` almost everywhere with `T v₀ = ‖T‖ • v₀`, the `‖T‖`-eigenspace is the line through
-`v₀`, and some `δ < ‖T‖` (not estimated) bounds `‖T w‖ ≤ δ ‖w‖` on every `w ⊥ v₀`.
+`v₀`, and some `δ < ‖T‖` (not estimated) bounds `‖T w‖ ≤ δ ‖w‖` on every `w ⊥ v₀`. "Uniform"
+below means one `δ` for all of `v₀ᗮ`; it does not mean uniform in the volume or the coupling.
 
 ## Main definitions
 
@@ -75,7 +76,8 @@ statement here also covers `β < 0`.
 * **Not a Yang–Mills mass gap.** There is no Gauss-law projection: temporal links are fixed to
   `1`, and the operator acts on all of `L²` of the slice, not on gauge-invariant states. The
   volume is finite. `δ` is not estimated, and nothing is uniform in `L`, `β` or `N`: `δ` and the
-  ratio `δ / ‖T‖` may depend on all of them, and may approach `‖T‖` as `L` grows.
+  ratio `δ / ‖T‖` may depend on all of them, and nothing here excludes the ratio tending to `1`
+  as `L` grows.
 * **Which operator.** `realTemporalTransfer` is neither `WilsonTransferL2.transfer` (the
   side-four link-reflection Gram operator on half-torus configurations, whose ground state is
   `WilsonGramPerronFrobenius.wilsonGram_groundState`) nor `Constructive.transferMatrix`, nor
@@ -344,7 +346,7 @@ section GroundState
 
 variable (N ds L : ℕ) [NeZero L]
 
-/-- **One positive ground state with a uniform gap**, at every real `β`. For the real
+/-- **One positive ground state, and a gap below it**, at every real `β`. For the real
 temporal-gauge slice operator `T = realTemporalTransfer N ds L β` there is a unit vector `v₀`
 with
 
@@ -353,7 +355,8 @@ with
 * every eigenvector of `T` for `‖T‖` is a real multiple of `v₀`;
 * some `δ` with `0 ≤ δ < ‖T‖` satisfies `‖T w‖ ≤ δ ‖w‖` for every `w` orthogonal to `v₀`.
 
-`δ` is existential: it is not estimated, and it may depend on `N`, `ds`, `L` and `β`.
+`δ` is existential: one `δ` serves all of `v₀ᗮ`, but it is not estimated, and it may depend on
+`N`, `ds`, `L` and `β`.
 Proof: `jentzsch_uniformGap_of_positivityImproving` applied to the compactness, symmetry,
 non-vanishing and positivity improvement proved above. Quadratic-form positivity of `T` is
 not used. This is finite-volume operator theory on the ungauged slice space, not a Yang–Mills
@@ -401,15 +404,16 @@ theorem not_uniformBound_without_orthogonality (β : ℝ) :
   rw [hv, norm_smul, h1, norm_norm, mul_one, mul_one] at h
   linarith
 
-/-- **Control: there is no second ground state.** No nonzero eigenvector for `‖T‖` is
-orthogonal to the ground state `v₀`. -/
+/-- **Control: there is no second ground state.** For the unit, almost-everywhere positive
+ground state `v₀`, no nonzero eigenvector for `‖T‖` is orthogonal to `v₀`. -/
 theorem no_second_groundState (β : ℝ) :
-    ∃ v₀ : RealSliceState N ds L,
+    ∃ v₀ : RealSliceState N ds L, ‖v₀‖ = 1 ∧
       realTemporalTransfer N ds L β v₀ = ‖realTemporalTransfer N ds L β‖ • v₀ ∧
+      (∀ᵐ U ∂configMeasure N (Edge ds L), 0 < v₀ U) ∧
       ¬ ∃ w : RealSliceState N ds L, w ≠ 0 ∧ ⟪v₀, w⟫_ℝ = 0 ∧
         realTemporalTransfer N ds L β w = ‖realTemporalTransfer N ds L β‖ • w := by
-  obtain ⟨v₀, h1, hv, -, hsimple, -⟩ := temporalSlice_groundState N ds L β
-  refine ⟨v₀, hv, ?_⟩
+  obtain ⟨v₀, h1, hv, hpos, hsimple, -⟩ := temporalSlice_groundState N ds L β
+  refine ⟨v₀, h1, hv, hpos, ?_⟩
   rintro ⟨w, hw0, horth, hw⟩
   obtain ⟨c, rfl⟩ := hsimple w hw
   rw [inner_smul_right, real_inner_self_eq_norm_sq, h1] at horth
@@ -478,8 +482,9 @@ theorem inner_realOne_realTemporalTransfer_realOne (N ds L : ℕ) [NeZero L] (β
 /-- **At `β > 0` the real operator is not the zero-coupling projection** (`SU(2)`, `ds ≠ 0`):
 its vacuum-to-vacuum matrix element is the total kernel mass, which is `< 1`
 (`WilsonTemporalTransfer.integral_temporalKernel_lt_one`), while at `β = 0` it is `1`. So the
-ground-state theorem at `β > 0` is not the rank-one case of `realTemporalTransfer_zero_groundState`.
-Whether the constant state is an eigenvector at `β > 0` is not decided. -/
+ground-state theorem at `β > 0` is not the rank-one case of
+`realTemporalTransfer_zero_groundState`. Whether the constant state is an eigenvector at `β > 0`
+is not decided. -/
 theorem realTemporalTransfer_ne_zeroCoupling (ds L : ℕ) [NeZero L] [NeZero ds] {β : ℝ}
     (hβ : 0 < β) : realTemporalTransfer 2 ds L β ≠ realTemporalTransfer 2 ds L 0 := by
   intro h
@@ -509,8 +514,8 @@ example : ∃ v₀ : RealSliceState 2 3 4, ‖v₀‖ = 1 ∧
   exact ⟨v₀, h1, hpos, δ, hδ, hw⟩
 
 /-- The same at negative coupling `β = -1`, where the kernel exceeds one
-(`WilsonTemporalTransfer.one_lt_temporalKernel_one_centerSlice`) and no quadratic-form
-positivity of the operator is available in the tree. -/
+(`WilsonTemporalTransfer.one_lt_temporalKernel_one_centerSlice`) and `WilsonTemporalTransfer`
+proves no quadratic-form positivity (its `temporalTransfer_isPositive` needs `0 ≤ β`). -/
 example : ∃ v₀ : RealSliceState 2 3 4, ‖v₀‖ = 1 ∧
     (∀ᵐ U ∂configMeasure 2 (Edge 3 4), 0 < v₀ U) ∧
     ∃ δ : ℝ, δ < ‖realTemporalTransfer 2 3 4 (-1)‖ ∧
@@ -523,8 +528,9 @@ example : ∃ v₀ : RealSliceState 2 3 4, ‖v₀‖ = 1 ∧
 example : IsCompactOperator (temporalTransfer 2 3 4 (show (0 : ℝ) ≤ 1 by norm_num)) :=
   temporalTransfer_isCompactOperator 2 3 4 (by norm_num)
 
-/-- At negative coupling the kernel's sup norm exceeds one, so the contraction bound
-`norm_realTemporalTransfer_le_one` needs `0 ≤ β`; the ground-state theorem does not. -/
+/-- At negative coupling the kernel's sup norm exceeds one, so the route of
+`norm_realTemporalTransfer_le_one` (through `‖K‖∞ ≤ 1`) is unavailable at `β < 0`. Whether
+`‖T‖ ≤ 1` itself fails there is not proved here. The ground-state theorem uses no norm bound. -/
 example : ¬ ‖temporalKernelCM (N := 2) (ds := 1) (L := 2) (-1)‖ ≤ 1 := by
   intro h
   have h1 := (temporalKernelCM (N := 2) (ds := 1) (L := 2) (-1)).norm_coe_le_norm
@@ -557,22 +563,29 @@ assert_no_sorry realTemporalTransfer_zero_groundState
 assert_no_sorry realTemporalTransfer_ne_zeroCoupling
 
 assert_pure_kernel temporalKernelCM
+assert_pure_kernel temporalKernelCM_apply
 assert_pure_kernel temporalKernelCMComplex
 assert_pure_kernel norm_temporalKernelCM_le_one
 assert_pure_kernel temporalKernel_ge_of_compact
 assert_pure_kernel slice_subsingleton_of_ds_zero
 assert_pure_kernel temporalTransfer_eq_kernelOperator
 assert_pure_kernel temporalTransfer_isCompactOperator
+assert_pure_kernel RealSliceState
 assert_pure_kernel realTemporalTransfer
 assert_pure_kernel realTemporalTransfer_coeFn
 assert_pure_kernel realTemporalTransfer_isCompactOperator
 assert_pure_kernel realTemporalTransfer_isSymmetric
 assert_pure_kernel norm_realTemporalTransfer_le_one
+assert_pure_kernel realSliceState_integrable
 assert_pure_kernel integrable_temporalKernel_mul
 assert_pure_kernel mul_integral_le_integral_temporalKernel_mul
 assert_pure_kernel integral_pos_of_nonneg_of_ne_zero
 assert_pure_kernel realTemporalTransfer_isPositivityImproving
+assert_pure_kernel realOne
+assert_pure_kernel realOne_ae_eq
 assert_pure_kernel norm_realOne
+assert_pure_kernel realOne_ne_zero
+assert_pure_kernel not_ae_false
 assert_pure_kernel not_isPositivityImproving_zero
 assert_pure_kernel realTemporalTransfer_ne_zero
 assert_pure_kernel norm_realTemporalTransfer_pos

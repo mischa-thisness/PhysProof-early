@@ -1,0 +1,73 @@
+Constructive.transferMatrix : (G : Type u_1) →
+  [inst : Group G] →
+    [inst_1 : TopologicalSpace G] →
+      [inst_2 : CompactSpace G] →
+        [inst_3 : MeasurableSpace G] →
+          (d L : ℕ) →
+            ℝ →
+              MeasureTheory.Measure G →
+                ((Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) →
+                  Constructive.SpatialLatticeHilbert d L G → Constructive.SpatialLatticeHilbert d L G
+@transferMatrix : {G : Type u_1} →
+  [inst : TopologicalSpace G] →
+    [inst_1 : Group G] →
+      [inst_2 : IsTopologicalGroup G] →
+        [inst_3 : CompactSpace G] →
+          [inst_4 : MeasurableSpace G] →
+            [inst_5 : BorelSpace G] →
+              [CompactSimpleLieGroup G] →
+                [SecondCountableTopology G] →
+                  {N : ℕ} → ℝ → (trace : G → ℝ) → ℕ → Continuous trace → TimesliceHilbert G N → TimesliceHilbert G N
+@Analysis.JentzschControls.avgOp : {X : Type u_1} →
+  [inst : MeasurableSpace X] →
+    (μ : MeasureTheory.Measure X) →
+      [MeasureTheory.IsFiniteMeasure μ] → ↥(MeasureTheory.Lp ℝ 2 μ) →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 μ)
+@Analysis.IsPositivityImproving : {X : Type u_1} →
+  [inst : MeasurableSpace X] →
+    (μ : MeasureTheory.Measure X) → (↥(MeasureTheory.Lp ℝ 2 μ) → ↥(MeasureTheory.Lp ℝ 2 μ)) → Prop
+@Analysis.jentzsch_uniformGap_of_positivityImproving : ∀ {X : Type u_1} [inst : MeasurableSpace X]
+  {μ : MeasureTheory.Measure X} (T : ↥(MeasureTheory.Lp ℝ 2 μ) →L[ℝ] ↥(MeasureTheory.Lp ℝ 2 μ)),
+  IsCompactOperator ⇑T →
+    (∀ (f g : ↥(MeasureTheory.Lp ℝ 2 μ)), inner ℝ (T f) g = inner ℝ f (T g)) →
+      T ≠ 0 →
+        Analysis.IsPositivityImproving μ ⇑T →
+          ∃ v₀,
+            ‖v₀‖ = 1 ∧
+              T v₀ = ‖T‖ • v₀ ∧
+                (∀ᵐ (x : X) ∂μ, 0 < ↑↑v₀ x) ∧
+                  (∀ (w : ↥(MeasureTheory.Lp ℝ 2 μ)), T w = ‖T‖ • w → ∃ c, w = c • v₀) ∧
+                    ∃ δ, 0 ≤ δ ∧ δ < ‖T‖ ∧ ∀ (w : ↥(MeasureTheory.Lp ℝ 2 μ)), inner ℝ v₀ w = 0 → ‖T w‖ ≤ δ * ‖w‖
+@WilsonGramPerronFrobenius.wilsonGram_groundState : ∀ {N : ℕ} (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β),
+  ∃ v₀,
+    ‖v₀‖ = 1 ∧
+      (WilsonTransferL2Real.realTransfer ν hβ) v₀ = ‖WilsonTransferL2Real.realTransfer ν hβ‖ • v₀ ∧
+        (∀ᵐ (X : WilsonLinkHaar.HalfConfig N ν) ∂WilsonLinkHaar.halfMeasure N ν, 0 < ↑↑v₀ X) ∧
+          (∀ (w : ↥(MeasureTheory.Lp ℝ 2 (WilsonLinkHaar.halfMeasure N ν))),
+              (WilsonTransferL2Real.realTransfer ν hβ) w = ‖WilsonTransferL2Real.realTransfer ν hβ‖ • w →
+                ∃ c, w = c • v₀) ∧
+            ∀ (v₁ : ↥(MeasureTheory.Lp ℝ 2 (WilsonLinkHaar.halfMeasure N ν))),
+              ‖v₁‖ = 1 →
+                inner ℝ v₀ v₁ = 0 →
+                  ∀ (ev₁ : ℝ),
+                    (WilsonTransferL2Real.realTransfer ν hβ) v₁ = ev₁ • v₁ →
+                      ev₁ < ‖WilsonTransferL2Real.realTransfer ν hβ‖
+WilsonTemporalTransfer.integral_temporalKernel_lt_one : ∀ (ds L : ℕ) [inst : NeZero L] [NeZero ds] {β : ℝ},
+  0 < β →
+    ∫ (p : WilsonTemporalTransfer.Slice 2 ds L × WilsonTemporalTransfer.Slice 2 ds L),
+        WilsonTemporalTransfer.temporalKernel β p.1
+          p.2 ∂(WilsonConfiguration.configMeasure 2 (LatticeRectangle.Edge ds L)).prod
+          (WilsonConfiguration.configMeasure 2 (LatticeRectangle.Edge ds L)) <
+      1
+WilsonTemporalTransfer.one_lt_temporalKernel_one_centerSlice : ∀ (ds L : ℕ) [inst : NeZero L] [NeZero ds] {β : ℝ},
+  β < 0 → 1 < WilsonTemporalTransfer.temporalKernel β 1 (WilsonTemporalTransfer.centerSlice ds L)
+WilsonTemporalTransfer.temporalTransfer : (N ds L : ℕ) →
+  [inst : NeZero L] →
+    {β : ℝ} → 0 ≤ β → ↥(WilsonTemporalTransfer.State N ds L) →L[ℂ] ↥(WilsonTemporalTransfer.State N ds L)
+WilsonTemporalTransfer.not_forall_temporalKernel_le_one : ∀ (ds L : ℕ) [inst : NeZero L] [NeZero ds],
+  ¬∀ (β : ℝ) (U V : WilsonTemporalTransfer.Slice 2 ds L), WilsonTemporalTransfer.temporalKernel β U V ≤ 1
+@WilsonTransferL2.transfer : {N : ℕ} →
+  (ν : Fin 4) → {β : ℝ} → 0 ≤ β → ↥(WilsonTransferL2.State N ν) →L[ℂ] ↥(WilsonTransferL2.State N ν)
+@WilsonTransferL2Real.kernel_ge_of_compact : ∀ {N : ℕ} (ν : Fin 4) (β : ℝ),
+  ∃ c > 0, ∀ (X Y : WilsonLinkHaar.HalfConfig N ν), c ≤ WilsonTransferL2.kernel ν β X Y
+WilsonTransferL2Real.gaugeGroup_zero_subsingleton : Subsingleton ↥(WilsonConfiguration.GaugeGroup 0)
+WilsonTransferL2Real.gaugeGroup_one_subsingleton : Subsingleton ↥(WilsonConfiguration.GaugeGroup 1)

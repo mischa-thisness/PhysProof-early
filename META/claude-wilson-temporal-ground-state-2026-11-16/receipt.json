@@ -1,0 +1,365 @@
+{
+ "task": "claude-wilson-temporal-ground-state-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/wilson-temporal-ground-state-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalGroundState.lean",
+   "sha256": "ea4c5977a5bf511dfb9f0bce8949eda934c8c58f073d8b72047ab9891856092e",
+   "lines": 610
+  },
+  {
+   "path": "META/claude-wilson-temporal-ground-state-2026-11-16/axioms-dump.lean.txt",
+   "sha256": "e94a2ad4a6f79f9a7bec533c93d313a75c645ec5c20cef71e8d3fd9b0e9f294f",
+   "lines": 37
+  },
+  {
+   "path": "META/claude-wilson-temporal-ground-state-2026-11-16/axioms.log",
+   "sha256": "2d09486fe85e297fbc7cbd7f54f9e1175addf036c65b6f37fd6e0bd6e814e6d1",
+   "lines": 83
+  },
+  {
+   "path": "META/claude-wilson-temporal-ground-state-2026-11-16/docstring-names-check.lean.txt",
+   "sha256": "0ebfe714b93fb248e0e39a7e6bc43d9914ee58b0b99cc606e863ae892c59dc69",
+   "lines": 20
+  },
+  {
+   "path": "META/claude-wilson-temporal-ground-state-2026-11-16/docstring-names-check.log",
+   "sha256": "2b18a66b494030374f0c9ed9bd1305bcc0e213edc20b68e33b87b14ec37b403a",
+   "lines": 73
+  },
+  {
+   "path": "META/claude-wilson-temporal-ground-state-2026-11-16/lean-check-final.log",
+   "sha256": "65eef3fb9bde972525a74cff03685a98bb958dbcc76ae3847337aa36227b6f54",
+   "lines": 39
+  },
+  {
+   "path": "META/claude-wilson-temporal-ground-state-2026-11-16/mutant-controls.lean.txt",
+   "sha256": "201ebe7397857c7aa7d0126b9beff28a5409edfcdf2a0e98b98c194ab9ece603",
+   "lines": 40
+  },
+  {
+   "path": "META/claude-wilson-temporal-ground-state-2026-11-16/mutant-controls.log",
+   "sha256": "b9d56269694ece5e8a349d0fa72d2f83ef0025fc1e0e711a277f8e0256d8eff6",
+   "lines": 17
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-ground-state-2026-11-16 PhysProof/Physics/QFT/Constructive/WilsonTemporalGroundState.lean --olean",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings; 'PhysProof.WilsonTemporalGroundState.realTemporalTransfer_ne_zeroCoupling' depends on axioms: [propext,  Classical.choice,  Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-ground-state-2026-11-16 .scratch-work/Axioms.lean  (copy: META/claude-wilson-temporal-ground-state-2026-11-16/axioms-dump.lean.txt; #print axioms for all 35 declarations)",
+   "exit_code": 0,
+   "output_tail": "35/35 declarations depend on [propext, Classical.choice, Quot.sound] only; no sorryAx, no project axiom (full log: META/claude-wilson-temporal-ground-state-2026-11-16/axioms.log)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-ground-state-2026-11-16 .scratch-work/MutantOrth.lean  (copy: META/claude-wilson-temporal-ground-state-2026-11-16/mutant-controls.lean.txt)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantOrth.lean:13:55: error: Tactic `assumption` failed\n\nv₀ : ↥(RealSliceState 2 3 4)\nδ : ℝ\nhδ : δ < ‖realTemporalTransfer 2 3 4 1‖\nhw : ∀ (w : ↥(RealSliceState 2 3 4)), ⟪v₀, w⟫_ℝ = 0 → ‖(realTemporalTransfer 2 3 4 1) w‖ ≤ δ * ‖w‖\nw : ↥(RealSliceState 2 3 4)\n⊢ ⟪v₀, w⟫_ℝ = 0\n.scratch-work/MutantOrth.lean:35:83: error: unsolved goals\nv₀ : ↥(RealSliceState 2 3 4)\nh1 : ‖v₀‖ = 1\nhv : (realTemporalTransfer 2 3 4 (-1)) v₀ = ‖realTemporalTransfer 2 3 4 (-1)‖ • v₀\nhsimple :\n  ∀ (w : ↥(RealSliceState 2 3 4)),\n    (realTemporalTransfer 2 3 4 (-1)) w = ‖realTemporalTransfer 2 3 4 (-1)‖ • w → ∃ c, w = c • v₀\nhv0 : v₀ ≠ 0\n⊢ 1 ^ 2 = 0"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-ground-state-2026-11-16 .scratch-work/Names.lean  (copy: META/claude-wilson-temporal-ground-state-2026-11-16/docstring-names-check.lean.txt)",
+   "exit_code": 0,
+   "output_tail": "all 14 qualified names cited in docstrings resolve (full log: META/claude-wilson-temporal-ground-state-2026-11-16/docstring-names-check.log)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.WilsonTemporalGroundState.temporalKernelCM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.temporalKernelCM_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.temporalKernelCMComplex": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.norm_temporalKernelCM_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.temporalKernel_ge_of_compact": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.slice_subsingleton_of_ds_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.temporalTransfer_eq_kernelOperator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.temporalTransfer_isCompactOperator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.RealSliceState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_coeFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_isCompactOperator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_isSymmetric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.norm_realTemporalTransfer_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.realSliceState_integrable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.integrable_temporalKernel_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.mul_integral_le_integral_temporalKernel_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.integral_pos_of_nonneg_of_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_isPositivityImproving": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.realOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.realOne_ae_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.norm_realOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.realOne_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.not_ae_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.not_isPositivityImproving_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.norm_realTemporalTransfer_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.temporalSlice_groundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.temporalSlice_eigenvalue_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.not_uniformBound_without_orthogonality": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.no_second_groundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.avgOp_eq_realTemporalTransfer_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_zero_groundState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.inner_realOne_realTemporalTransfer_realOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_ne_zeroCoupling": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "not_uniformBound_without_orthogonality",
+   "kind": "kernel-refuted mutant (orthogonality hypothesis dropped)",
+   "expected": "the naive variant 'some delta < ||T|| bounds ||T w|| <= delta ||w|| for ALL w' is false; its negation compiles",
+   "observed": "theorem compiles in-module (exit 0) for every N, ds, L, beta; scratch mutant asserting the naive variant from temporalSlice_groundState fails exactly at the dropped goal  ⊢ ⟪v₀, w⟫_ℝ = 0  (mutant-controls.log, line 13)"
+  },
+  {
+   "name": "no_second_groundState",
+   "kind": "kernel-refuted mutant (two orthogonal ground states)",
+   "expected": "no nonzero ||T||-eigenvector is orthogonal to the unit a.e.-positive v0; negation compiles",
+   "observed": "theorem compiles (exit 0); scratch mutant claiming a second ground state at beta = -1, N = 2, ds = 3, L = 4 with witness w := v0 reduces to the false goal  ⊢ 1 ^ 2 = 0  (mutant-controls.log, line 35)"
+  },
+  {
+   "name": "mutant 2 in mutant-controls.lean.txt (flipped gap)",
+   "kind": "kernel-refuted mutant (inequality flipped)",
+   "expected": "'every admissible delta on v0-perp is >= ||T||' is false at N = 2, ds = 3, L = 4, beta = 1",
+   "observed": "its negation compiles (no error reported for that example in mutant-controls.log)"
+  },
+  {
+   "name": "not_isPositivityImproving_zero",
+   "kind": "non-vacuity control",
+   "expected": "IsPositivityImproving (configMeasure N (Edge ds L)) is not satisfied by the zero operator",
+   "observed": "compiles (exit 0); used to derive realTemporalTransfer_ne_zero"
+  },
+  {
+   "name": "avgOp_eq_realTemporalTransfer_zero / realTemporalTransfer_zero_groundState",
+   "kind": "positive control (beta = 0)",
+   "expected": "at beta = 0 the operator is JentzschControls.avgOp, ||T|| = 1, the constant state is fixed and v0-perp is annihilated (delta = 0)",
+   "observed": "compiles (exit 0)"
+  },
+  {
+   "name": "realTemporalTransfer_ne_zeroCoupling",
+   "kind": "non-degeneracy control",
+   "expected": "for SU(2), ds != 0, beta > 0 the operator differs from the beta = 0 rank-one operator",
+   "observed": "compiles (exit 0); instantiated at N = 2, ds = 3, L = 4, beta = 1"
+  },
+  {
+   "name": "example: ¬ ‖temporalKernelCM (N := 2) (ds := 1) (L := 2) (-1)‖ ≤ 1",
+   "kind": "hypothesis-necessity control",
+   "expected": "the sup-norm route to ||T|| <= 1 fails at beta < 0, so the ground-state theorem's coverage of beta < 0 cannot come from a contraction argument",
+   "observed": "compiles (exit 0)"
+  },
+  {
+   "name": "slice_subsingleton_of_ds_zero",
+   "kind": "degenerate-model disclosure",
+   "expected": "at ds = 0 the slice space is one point, so the theorem is about a scalar there",
+   "observed": "compiles (exit 0)"
+  },
+  {
+   "name": "weakened hypothesis (positivity-preserving instead of improving)",
+   "kind": "inherited mutant",
+   "expected": "Jentzsch's uniform gap fails for positivity-preserving operators",
+   "observed": "refuted in-tree by PhysProof.Analysis.JentzschControls.uniformGap_fails_for_positivityPreserving (JentzschSimplicity.lean); not re-run here"
+  }
+ ],
+ "declarations": [
+  "PhysProof.WilsonTemporalGroundState.temporalKernelCM",
+  "PhysProof.WilsonTemporalGroundState.temporalKernelCM_apply",
+  "PhysProof.WilsonTemporalGroundState.temporalKernelCMComplex",
+  "PhysProof.WilsonTemporalGroundState.norm_temporalKernelCM_le_one",
+  "PhysProof.WilsonTemporalGroundState.temporalKernel_ge_of_compact",
+  "PhysProof.WilsonTemporalGroundState.slice_subsingleton_of_ds_zero",
+  "PhysProof.WilsonTemporalGroundState.temporalTransfer_eq_kernelOperator",
+  "PhysProof.WilsonTemporalGroundState.temporalTransfer_isCompactOperator",
+  "PhysProof.WilsonTemporalGroundState.RealSliceState",
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer",
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_coeFn",
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_isCompactOperator",
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_isSymmetric",
+  "PhysProof.WilsonTemporalGroundState.norm_realTemporalTransfer_le_one",
+  "PhysProof.WilsonTemporalGroundState.realSliceState_integrable",
+  "PhysProof.WilsonTemporalGroundState.integrable_temporalKernel_mul",
+  "PhysProof.WilsonTemporalGroundState.mul_integral_le_integral_temporalKernel_mul",
+  "PhysProof.WilsonTemporalGroundState.integral_pos_of_nonneg_of_ne_zero",
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_isPositivityImproving",
+  "PhysProof.WilsonTemporalGroundState.realOne",
+  "PhysProof.WilsonTemporalGroundState.realOne_ae_eq",
+  "PhysProof.WilsonTemporalGroundState.norm_realOne",
+  "PhysProof.WilsonTemporalGroundState.realOne_ne_zero",
+  "PhysProof.WilsonTemporalGroundState.not_ae_false",
+  "PhysProof.WilsonTemporalGroundState.not_isPositivityImproving_zero",
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_ne_zero",
+  "PhysProof.WilsonTemporalGroundState.norm_realTemporalTransfer_pos",
+  "PhysProof.WilsonTemporalGroundState.temporalSlice_groundState",
+  "PhysProof.WilsonTemporalGroundState.temporalSlice_eigenvalue_le",
+  "PhysProof.WilsonTemporalGroundState.not_uniformBound_without_orthogonality",
+  "PhysProof.WilsonTemporalGroundState.no_second_groundState",
+  "PhysProof.WilsonTemporalGroundState.avgOp_eq_realTemporalTransfer_zero",
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_zero_groundState",
+  "PhysProof.WilsonTemporalGroundState.inner_realOne_realTemporalTransfer_realOne",
+  "PhysProof.WilsonTemporalGroundState.realTemporalTransfer_ne_zeroCoupling"
+ ],
+ "root_import": "PhysProof.Physics.QFT.Constructive.WilsonTemporalGroundState",
+ "targets_status": {
+  "temporalKernelCM β : C(Slice N ds L × Slice N ds L, ℝ) (every real β)": "delivered (temporalKernelCM)",
+  "realTemporalTransfer β := ContinuousKernelCompact.kernelOperator (configMeasure N (Edge ds L)) (temporalKernelCM β)": "delivered (realTemporalTransfer N ds L β, definitionally that)",
+  "realTemporalTransfer_isCompactOperator / _isSymmetric / _isPositivityImproving / _ne_zero": "delivered, every real β",
+  "temporalSlice_groundState": "delivered: every real β, N, ds, [NeZero L]; unit a.e.-positive top eigenvector, simple, ∃ δ, 0 ≤ δ < ‖T‖, bound on v₀ᗮ",
+  "temporalTransfer_eq_kernelOperator and temporalTransfer_isCompactOperator (complex, 0 ≤ β)": "delivered",
+  "example at N = 2, ds = 3, L = 4": "delivered at β = 1 and β = -1 (plus ne_zeroCoupling at β = 1 and complex compactness)"
+ },
+ "limitations": [
+  "Not a Yang-Mills mass gap: temporal links fixed to 1, no Gauss-law projection, operator acts on all of L2 of the slice, not on gauge-invariant states.",
+  "Finite volume only; delta is existential and not estimated; nothing is uniform in L, beta or N, and nothing excludes delta/||T|| tending to 1 as L grows.",
+  "realTemporalTransfer is neither WilsonTransferL2.transfer, Constructive.transferMatrix, nor PhysProof.transferMatrix.",
+  "The real operator is not related to the complex temporalTransfer (no complexification statement); no ground state of the complex operator is stated.",
+  "Quadratic-form positivity is neither used nor proved for the real operator; at beta < 0 it is not decided.",
+  "The ground state v0 is identified only at beta = 0 (the constant state); at beta != 0 its form, and whether it is the constant state, are not decided.",
+  "Degenerate models (ds = 0, or N <= 1) have a one-point slice space; the content is at N >= 2, ds >= 1.",
+  "temporalKernel_ge_of_compact duplicates the compact-minimum argument of WilsonTransferL2Real.kernel_ge_of_compact and of the wave-2 item-1 general lemma; the integrator may dedupe.",
+  "Root import not added (integrator's job); dashboard/glossary registration of the module not done (outside owned paths)."
+ ],
+ "uncertainty": "Low for the Lean content: the module elaborates with 0 errors and 0 warnings against main d1e7780fc's build through lean-check.sh, and every declaration's #print axioms is [propext, Classical.choice, Quot.sound]. Not checked: a full lake build of the tree with this module imported from PhysProof.lean (integrator), and the repository's text gates (glossary, header linter) on this file. The physics reading (transfer operator, ground state) is interpretation; the theorems are about this integral operator only.",
+ "events_emitted": 10,
+ "commit_hooks": "pre-commit hook printed a .sorry-db drift WARN (not a block) and passed; .sorry-db is outside owned paths and was not touched."
+}
