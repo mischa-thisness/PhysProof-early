@@ -13,8 +13,13 @@ import PhysProof.Util.AssertPureKernel
 `ġ = -A(γ) γ' g` into a unique horizontal section over every covered `C¹` path
 (`NormedTransportAtlas.existsUnique_horizontal`), with structure group `unitary 𝔸`.
 At `𝔸 := Matrix n n ℂ` under the L2 operator norm this is `U(n)`
-(`UnitaryMatrixAtlas.un_existsUnique` in `NormedAtlasLegacyShape.lean`). Until now
-`SU(n)` was reached only inside one chart, for one `su(2)` example (`su2_stay`).
+(`UnitaryMatrixAtlas.un_existsUnique` in `NormedAtlasLegacyShape.lean`). On these
+atlas types, `SU(n)` was reached only inside one chart, for one `su(2)` example
+(`su2_stay`). Coefficient-grade `SU(n)`-stay for every finite `n`, in a single
+trivialisation on one time interval `[0, T]` under the row-sum norm, already exists
+as `MatrixHorizontalLift.exists_matrixLift_mem_specialUnitaryGroup` (with the
+norm-free `matrixLift_det_one`). What this module adds is the atlas grade: several
+charts glued along a path, with frame changes at the seams.
 
 This module proves that the glued lift stays in `SU(n)` in every chart, also across
 chart seams, for every finite `n`, under two hypotheses on the atlas:
@@ -44,7 +49,10 @@ chart seams, for every finite `n`, under two hypotheses on the atlas:
 * `isHorizontal_mem_specialUnitaryGroup` and `su_existsUnique`: the `SU(n)`
   counterpart of `un_existsUnique`. From a determinant-one start, the unique
   horizontal lift lies in `Matrix.specialUnitaryGroup n ℂ` in every chart that
-  contains the base point, at every time.
+  contains the base point, at every time. `su_existsUnique` keeps the `∃!` shape of
+  `un_existsUnique` with an `SU(n)` conjunct inside, so its uniqueness ranges over
+  sections that are also in `SU(n)`; `su_existsUnique_horizontal` states uniqueness
+  among all horizontal sections and `SU(n)` membership of every one of them.
 * `trace_fderiv_mul_star_eq_zero`, `trace_gaugeForm`, `ofFrames_tracelessForms`,
   `ofFrames_detOneChanges`: a unitary frame with constant determinant has traceless
   Maurer–Cartan term `tr(du · u*) = 0` (Liouville run backwards along a line), so an
@@ -72,6 +80,9 @@ chart seams, for every finite `n`, under two hypotheses on the atlas:
   `hypotheses_inhabited`), but for every section there is a time and a chart in
   which it is not in `SU(2)` (`conclusion_fails`), because the two chart
   determinants differ by a sign on the overlap (`coord_det`).
+* `StartMutant` (drop the determinant-one start): on the `SU(2)` seam atlas, with
+  both atlas hypotheses in force, the horizontal section from
+  `diag(-1, 1) ∈ U(2) \ SU(2)` is not in `SU(2)` at `t = 0` (`drop_start_refuted`).
 
 ## What this does not prove
 
@@ -279,7 +290,8 @@ forms and determinant-one frame changes, from a start of determinant one there i
 exactly one horizontal section with that start that lies in `SU(n)` in every chart
 at every time. Uniqueness among all horizontal sections, `SU(n)` or not, is
 `un_existsUnique`; `isHorizontal_mem_specialUnitaryGroup` shows that every one of
-them is in `SU(n)`, so the `SU(n)` clause excludes no horizontal section. -/
+them is in `SU(n)`, so the `SU(n)` clause excludes no horizontal section. The two
+facts are packaged in one statement as `su_existsUnique_horizontal`. -/
 theorem su_existsUnique (htr : TracelessForms B) (hB : DetOneChanges B) {a b : ℝ}
     (hab : a ≤ b) (γ : BaseIntervalPath E a b) (hcover : B.Covers γ) (z : F (γ.pos a))
     (hz : ∃ i, γ.pos a ∈ (B.connection i).domain ∧
@@ -292,6 +304,30 @@ theorem su_existsUnique (htr : TracelessForms B) (hB : DetOneChanges B) {a b : �
     fun f' hf' => huniq f' hf'.1⟩
   obtain ⟨i, hi, h1⟩ := hz
   exact ⟨i, hi, by rw [hf.2]; exact h1⟩
+
+/-- **Uniqueness among all horizontal sections, and every one in `SU(n)`.** Over a
+covered path in an atlas with traceless forms and determinant-one frame changes,
+from a start `z` of determinant one: there is exactly one horizontal section with
+start `z`, where uniqueness ranges over all horizontal sections, `SU(n)` or not
+(`NormedTransportAtlas.existsUnique_horizontal`); and every horizontal section with
+start `z` lies in `Matrix.specialUnitaryGroup n ℂ` in every chart containing the base
+point, at every time (`isHorizontal_mem_specialUnitaryGroup`). The first conjunct
+uses only the cover; the trace, frame-change and determinant hypotheses act in the
+second. -/
+theorem su_existsUnique_horizontal (htr : TracelessForms B) (hB : DetOneChanges B)
+    {a b : ℝ} (hab : a ≤ b) (γ : BaseIntervalPath E a b) (hcover : B.Covers γ)
+    (z : F (γ.pos a))
+    (hz : ∃ i, γ.pos a ∈ (B.connection i).domain ∧
+      ((B.coord i (γ.pos a) z : Matrix n n ℂ)).det = 1) :
+    (∃! f : (t : Icc a b) → F (γ.pos t), B.IsHorizontal γ f ∧ f ⟨a, le_rfl, hab⟩ = z) ∧
+      ∀ f : (t : Icc a b) → F (γ.pos t), B.IsHorizontal γ f → f ⟨a, le_rfl, hab⟩ = z →
+        ∀ (t : Icc a b) (j : ι), γ.pos t ∈ (B.connection j).domain →
+          ((B.coord j (γ.pos t) (f t) : Matrix n n ℂ)) ∈
+            Matrix.specialUnitaryGroup n ℂ := by
+  refine ⟨B.existsUnique_horizontal γ hab hcover z, fun f hf hfz t j hj => ?_⟩
+  obtain ⟨i, hi, h1⟩ := hz
+  exact isHorizontal_mem_specialUnitaryGroup B htr hB hab γ hcover hf
+    ⟨i, hi, by rw [hfz]; exact h1⟩ t j hj
 
 end Generic
 
@@ -550,6 +586,19 @@ example : ∃! f : (t : Icc (0 : ℝ) 1) → unitary M2,
         Matrix.specialUnitaryGroup (Fin 2) ℂ :=
   su2_seam_existsUnique 1 Matrix.det_one
 
+/-- The packaged form on the seam atlas: uniqueness among all horizontal sections
+from an `SU(2)` start, and every one of them in `SU(2)` in both charts. -/
+example (z : unitary M2) (hz : (z : M2).det = 1) :
+    (∃! f : (t : Icc (0 : ℝ) 1) → unitary M2,
+      atlas.IsHorizontal NormedBaseExample.path f ∧ f ⟨0, le_rfl, zero_le_one⟩ = z) ∧
+    ∀ f : (t : Icc (0 : ℝ) 1) → unitary M2, atlas.IsHorizontal NormedBaseExample.path f →
+      f ⟨0, le_rfl, zero_le_one⟩ = z → ∀ (t : Icc (0 : ℝ) 1) (j : Bool),
+        NormedBaseExample.path.pos t ∈ (atlas.connection j).domain →
+        ((atlas.coord j (NormedBaseExample.path.pos t) (f t) : M2)) ∈
+          Matrix.specialUnitaryGroup (Fin 2) ℂ :=
+  su_existsUnique_horizontal atlas tracelessForms detOneChanges zero_le_one _ covers z
+    (start_det z hz)
+
 end SU2SeamExample
 
 /-! ## Mutant: a form with nonzero trace leaves `SU(2)` -/
@@ -764,6 +813,39 @@ theorem hypotheses_inhabited (z : unitary M2) (hz : (z : M2).det = 1) :
 
 end DetMutant
 
+/-! ## Mutant: a start outside `SU(2)` on the seam atlas -/
+
+namespace StartMutant
+open UnitaryMatrixAtlas
+
+/-- **The determinant-one start is needed.** On the `SU(2)` seam atlas, where
+`TracelessForms` and `DetOneChanges` both hold and the path is covered, the second
+conjunct of `su_existsUnique_horizontal` without its start hypothesis is false: from
+the start `diag(-1, 1) ∈ U(2) \ SU(2)` the horizontal section exists, and at `t = 0`
+in the lower chart its coordinate has determinant `-1`. -/
+theorem drop_start_refuted : ¬ ∀ (z : unitary M2),
+    ∀ f : (t : Icc (0 : ℝ) 1) → unitary M2,
+      SU2SeamExample.atlas.IsHorizontal NormedBaseExample.path f →
+      f ⟨0, le_rfl, zero_le_one⟩ = z → ∀ (t : Icc (0 : ℝ) 1) (j : Bool),
+        NormedBaseExample.path.pos t ∈ (SU2SeamExample.atlas.connection j).domain →
+        ((SU2SeamExample.atlas.coord j (NormedBaseExample.path.pos t) (f t) : M2)) ∈
+          Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+  intro h
+  let z : unitary M2 := ⟨DetMutant.flip, DetMutant.flip_mem_unitary⟩
+  obtain ⟨f, hf, -⟩ := SU2SeamExample.atlas.existsUnique_horizontal NormedBaseExample.path
+    zero_le_one SU2SeamExample.covers z
+  have h0 : NormedBaseExample.path.pos ((⟨0, le_rfl, zero_le_one⟩ : Icc (0 : ℝ) 1) : ℝ) ∈
+      (SU2SeamExample.atlas.connection false).domain := by
+    change (0 : ℝ) ^ 1 < 3 / 4; norm_num
+  have hmem := h z f hf.1 hf.2 ⟨0, le_rfl, zero_le_one⟩ false h0
+  rw [hf.2] at hmem
+  have hdet := (Matrix.mem_specialUnitaryGroup_iff.mp hmem).2
+  change ((1 : M2) * DetMutant.flip).det = 1 at hdet
+  rw [one_mul, DetMutant.flip_det] at hdet
+  norm_num at hdet
+
+end StartMutant
+
 end SpecialUnitaryAtlas
 
 open SpecialUnitaryAtlas
@@ -776,6 +858,7 @@ open SpecialUnitaryAtlas
 #check @isHorizontal_isDetOne
 #check @isHorizontal_mem_specialUnitaryGroup
 #check @su_existsUnique
+#check @su_existsUnique_horizontal
 #check @trace_fderiv_mul_star_eq_zero
 #check @ofFrames_tracelessForms
 #check @ofFrames_detOneChanges
@@ -784,6 +867,7 @@ open SpecialUnitaryAtlas
 #check @SU2SeamExample.change_nonconstant
 #check @TraceMutant.leaves_specialUnitaryGroup
 #check @DetMutant.conclusion_fails
+#check @StartMutant.drop_start_refuted
 
 assert_pure_kernel SpecialUnitaryAtlas.entry_apply
 assert_pure_kernel SpecialUnitaryAtlas.det_eq_of_horizontal
@@ -796,6 +880,7 @@ assert_pure_kernel SpecialUnitaryAtlas.gluedLift_det_eq
 assert_pure_kernel SpecialUnitaryAtlas.isHorizontal_isDetOne
 assert_pure_kernel SpecialUnitaryAtlas.isHorizontal_mem_specialUnitaryGroup
 assert_pure_kernel SpecialUnitaryAtlas.su_existsUnique
+assert_pure_kernel SpecialUnitaryAtlas.su_existsUnique_horizontal
 assert_pure_kernel SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero
 assert_pure_kernel SpecialUnitaryAtlas.trace_gaugeForm
 assert_pure_kernel SpecialUnitaryAtlas.ofFrames_tracelessForms
@@ -832,5 +917,6 @@ assert_pure_kernel SpecialUnitaryAtlas.DetMutant.coord_det
 assert_pure_kernel SpecialUnitaryAtlas.DetMutant.not_detOneChanges
 assert_pure_kernel SpecialUnitaryAtlas.DetMutant.conclusion_fails
 assert_pure_kernel SpecialUnitaryAtlas.DetMutant.hypotheses_inhabited
+assert_pure_kernel SpecialUnitaryAtlas.StartMutant.drop_start_refuted
 
 end PhysProof.UnitaryBundleLift
