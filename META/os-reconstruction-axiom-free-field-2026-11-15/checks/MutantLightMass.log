@@ -1,0 +1,23 @@
+META/os-reconstruction-axiom-free-field-2026-11-15/controls/MutantLightMass.lean:73:2: error: linarith failed to find a contradiction
+FI : Type
+inst✝² : Fintype FI
+inst✝¹ : DecidableEq FI
+inst✝ : Nonempty FI
+os : OSTheory
+Δ : ℝ
+hΔ : 0 < Δ
+hos : os.hasMassGap Δ
+hm : 0 < Δ / (4 * Real.pi)
+a✝ : 2 * Real.pi * Δ < Δ * (4 * Real.pi)
+⊢ False
+failed
+'PhysProof.OSAxiomFreeFieldWitness.MutantLightMass.twin_heavy_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.MutantLightMass.twin_exact_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.MutantLightMass.mutant_light_mass' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,107 @@
+@replicate : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        WightmanTheory Unit H →
+          (FI : Type u_2) → [inst_3 : Fintype FI] → [inst_4 : DecidableEq FI] → WightmanTheory FI H
+@twoPointTie_zero : ∀ {FI : Type u_1} [inst : Fintype FI] [inst_1 : DecidableEq FI] {H : Type u_2}
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H] [inst_4 : CompleteSpace H] (os : OSTheory)
+  (qft : WightmanTheory FI H), OSReconstructionTwoPointTie os qft
+@os_reconstruction_axiom_statement : ∀ {FI : Type} [inst : Fintype FI] [inst_1 : DecidableEq FI] [inst_2 : Nonempty FI]
+  (_os : OSTheory) (_Δ : ℝ) (_hΔ : 0 < _Δ) (_hos : _os.hasMassGap _Δ),
+  OSReconstructionWithMassGapProperty FI _os _Δ _hΔ _hos
+one_witness_for_every_input : ∀ (FI : Type) [inst : Fintype FI] [inst_1 : DecidableEq FI] [Nonempty FI] (Δ : ℝ),
+  0 < Δ →
+    ∃ H x x_1,
+      ∃ (x_2 : CompleteSpace H),
+        ∃ qft, qft.isNontrivial ∧ qft.hasMassGap Δ ∧ ∀ (os : OSTheory), OSReconstructionTwoPointTie os qft
+@lattice_to_wightman_statement : ∀ {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G]
+  [inst_2 : CompactSimpleLieGroup G],
+  ∃ H_space x x_1, ∃ (x_2 : CompleteSpace H_space), ∃ qft, qft.isNontrivial ∧ ∃ Δ, 0 < Δ ∧ qft.hasMassGap Δ
+nonempty_needed : ¬∀ (FI : Type) [inst : Fintype FI] [inst_1 : DecidableEq FI] (os : OSTheory) (Δ : ℝ),
+    0 < Δ →
+      os.hasMassGap Δ →
+        ∃ H x x_1,
+          ∃ (x_2 : CompleteSpace H), ∃ qft, qft.isNontrivial ∧ qft.hasMassGap Δ ∧ OSReconstructionTwoPointTie os qft
+'PhysProof.OSAxiomFreeFieldWitness.replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.replicate_hasMassGap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.replicate_isNontrivial_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.twoPointTie_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.freeWightman_hasMassGap_div' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.os_reconstruction_property_of_freeField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.os_reconstruction_axiom_statement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.one_witness_for_every_input' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.not_isNontrivial_of_isEmpty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.nonempty_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.light_free_field_misses_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.zeroField_meets_gap_and_tie_not_nontriviality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.yangMillsFieldContent_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.ym_conclusion_of_freeField' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.lattice_to_wightman_statement' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.yang_mills_3d_mass_gap_statement' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.os_reconstruction_with_mass_gap_statement' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.lattice_to_wightman_strong_statement' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.exists_pos_twoPoint_of_isNontrivial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.OSAxiomFreeFieldWitness.OS_massGap_implies_Wightman_massGap_statement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.lattice_to_wightman_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom,
+ Quot.sound]
+'PhysProof.os_reconstruction_with_mass_gap_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom,
+ Quot.sound]
+'PhysProof.yang_mills_3d_mass_gap_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom,
+ Quot.sound]
+'PhysProof.lattice_to_wightman_unconditional_strong' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom,
+ Quot.sound]
+'PhysProof.OS_massGap_implies_Wightman_massGap_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom,
+ Quot.sound]
