@@ -7,7 +7,7 @@ blocks:
 blockedBy: harmonic_osc
 domain: quantum
 desc: The harmonic-oscillator eigenfunctions φ_n of HarmonicOscillator.lean, defined there by the ladder recursion φ_{n+1} = a†φ_n/√(n+1), are proved to be (real polynomial of degree n with positive leading coefficient) × exp(−x²/2), with the polynomial unique. The Gaussian exp(−x²/2) is built as a Mathlib SchwartzMap, every polynomial times it is a SchwartzMap, and φ_n is packaged as hermiteSchwartz n : 𝓢(ℝ, ℂ) with coercion exactly hermiteFunction n. Consequences: φ_n lies in every Lᵖ, all derivatives decay faster than every power, and the L² classes form an Orthonormal family in HO_Hilbert. The polynomial factor equals π^(-1/4) (n!)^(-1/2) He_n(√2 x) with Mathlib's probabilists' Hermite polynomial He_n.
-relevance: The Hermite functions are the standard bridge between the Schwartz space 𝒮(ℝ) and the rapidly decreasing sequence space s (RapidDecreaseNuclear.lean). This module is the first step of that bridge (each φ_n is in 𝒮(ℝ)); it does not prove completeness, coefficient decay or the isomorphism.
+relevance: The Hermite functions are the standard bridge between the Schwartz space 𝒮(ℝ) and the rapidly decreasing sequence space s (RapidDecreaseNuclear.lean). This module supplies one ingredient of that bridge (each φ_n is in 𝒮(ℝ)); it does not prove completeness, coefficient decay or the isomorphism.
 diffRationale: Medium. Mathlib's deriv_gaussian_eq_hermite_mul_gaussian gives every derivative of exp(−x²/2) as He_n·exp(−x²/2), so the Schwartz decay reduces to boundedness of one polynomial times the Gaussian (continuity plus vanishing at infinity). Polynomials have temperate growth, so smulLeftCLM gives polynomial × Gaussian. The ladder step sends p·G to ((2Xp − p′)/√(2(n+1)))·G.
 ref: Reed & Simon, Methods of Modern Mathematical Physics I, §V.3
 links:
@@ -77,9 +77,10 @@ property for every `n`.
 - `hermiteFunction_decay` : for all `n k m` there is `C` with
   `|x|ᵏ · ‖φ_n^{(m)}(x)‖ ≤ C` for all `x`.
 - `norm_hermiteFunction_le_seminorm` : `‖φ_n(x)‖` is bounded by the `(0,0)`
-  Schwartz seminorm of `hermiteSchwartz n`. This bound depends on `n` and is
-  weaker than the private uniform bound `‖φ_n(x)‖ ≤ √2 √(n+1)` of
-  `HarmonicOscillator.lean`.
+  Schwartz seminorm of `hermiteSchwartz n` (its supremum norm). No value of
+  that constant is computed here; the explicit bound `‖φ_n(x)‖ ≤ √2 √(n+1)`
+  is the private `hermiteFunction_pointwise_bound_sqrt2` of
+  `HarmonicOscillator.lean`, which this module does not use or re-export.
 - `hermiteFunctionPoly_eq_hermite`, `hermiteFunction_eq_hermite_mul_gaussian` :
   `pₙ = π^(-1/4) (n!)^(-1/2) · Heₙ(√2 X)` with Mathlib's probabilists' Hermite
   polynomial `Polynomial.hermite n`. So the ladder definition agrees with the
@@ -97,6 +98,9 @@ property for every `n`.
   `pₙ` is not one for any `n`. The Gaussian factor is load-bearing.
 - `not_exists_schwartz_eq_exp_sq_div_two` : `x ↦ exp(+x²/2)` is not a
   Schwartz function, so the sign of the exponent is load-bearing.
+- `not_unique_of_single_point` : the identity at the single point `x = 0` does
+  not determine the polynomial factor (`p₀ + X` also matches there), so the
+  uniqueness theorem genuinely uses every `x`.
 - Concrete instances: `hermiteFunction_one_apply`
   (`φ₁(x) = √2 π^(-1/4) x e^(-x²/2)`), `hermiteSchwartz_zero_apply_zero`
   (`φ₀(0) = π^(-1/4)`), and `inner_hermiteLp_zero_one` (`⟨φ₀, φ₁⟩ = 0` in L²).
@@ -111,10 +115,10 @@ property for every `n`.
 - No explicit constants: `hermiteFunction_decay` and
   `exists_bound_poly_mul_gaussianFun` give existence of a bound, not its size.
   The Schwartz seminorms of `hermiteSchwartz n` are not estimated in `n`.
-- Mathlib (at this toolchain) and this tree at base `d1e7780fc` contained no
-  Schwartz-map Gaussian on `ℝ` (grep for `SchwartzMap`/`𝓢(` together with a
-  Gaussian), so `gaussianSchwartzReal` is built here from the Schwartz
-  definition.
+- Mathlib as pinned in `lake-manifest.json` and this tree at base `d1e7780fc`
+  contained no Schwartz-map Gaussian on `ℝ` (grep for `SchwartzMap`/`𝓢(`
+  together with a Gaussian), so `gaussianSchwartzReal` is built here from the
+  Schwartz definition.
 -/
 
 set_option autoImplicit false
@@ -414,8 +418,9 @@ theorem hermiteFunction_decay (n k m : ℕ) :
   rwa [norm_iteratedFDeriv_eq_norm_iteratedDeriv, coe_hermiteSchwartz, Real.norm_eq_abs] at this
 
 /-- A sup bound: `‖φ_n(x)‖` is at most the `(0,0)` Schwartz seminorm of
-`hermiteSchwartz n`. The bound depends on `n`; it is weaker than the private
-uniform bound `‖φ_n(x)‖ ≤ √2 √(n+1)` of `HarmonicOscillator.lean`. -/
+`hermiteSchwartz n`, i.e. its supremum norm. No value of that constant is
+computed here; the explicit bound `‖φ_n(x)‖ ≤ √2 √(n+1)` is the private
+`hermiteFunction_pointwise_bound_sqrt2` of `HarmonicOscillator.lean`. -/
 theorem norm_hermiteFunction_le_seminorm (n : ℕ) (x : ℝ) :
     ‖hermiteFunction n x‖ ≤ SchwartzMap.seminorm ℝ 0 0 (hermiteSchwartz n) := by
   have := SchwartzMap.norm_le_seminorm ℝ (hermiteSchwartz n) x
