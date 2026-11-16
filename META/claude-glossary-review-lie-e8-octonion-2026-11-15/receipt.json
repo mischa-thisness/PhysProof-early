@@ -1,0 +1,109 @@
+{
+ "task": "claude-glossary-review-lie-e8-octonion-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/glossary-review-lie-e8-octonion-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "glossary data review (JSON only; no Lean, no lean-check)",
+ "files": [
+  {
+   "path": "META/glossary-module-review-2026-11-15/lie-e8-octonion.json",
+   "sha256": "51bb5462e61c95f06c61db1a90726c963f68b85d8973aa1ec38d3f09cc884d1c",
+   "lines": 1068
+  }
+ ],
+ "checks": [
+  {
+   "command": "cd /home/mischa/projects/PhysProof && python3 scripts/check-glossary-coverage.py --json (read-only)",
+   "exit_code": 0,
+   "output_tail": "hard_findings 408; coverage.errors: new-module-review 400, unmapped-domain 5, unmapped-document 3; structural errors 0; 44 new_modules match ^PhysProof/Algebra/LieGroup/(E8|G2|Octonion)"
+  },
+  {
+   "command": "cd <worktree> && python3 scripts/check-glossary-coverage.py --json (sparse checkout)",
+   "exit_code": 0,
+   "output_tail": "hard_findings 3532 = 400 new-module-review + 8 unmapped + 3124 invalid-review-evidence (META receipts not in the sparse checkout); the same 400 new_modules"
+  },
+  {
+   "command": "for each of 44 paths: git show b5e30e24c:<path> | sha256sum (and compare to the worktree file)",
+   "exit_code": 0,
+   "output_tail": "44 digests recorded; worktree copy identical for all 44"
+  },
+  {
+   "command": "python3 .scratch-work/build_review.py <utc>  (validates every required_concepts id against glossary-entries.json at base, rejects empty mappings, rejects proposed ids that already exist, requires each missing concept to have a user)",
+   "exit_code": 0,
+   "output_tail": "modules_reviewed 44; existing_entry_ids_used 20; required_concept_links 102; missing core 10 / secondary 4; modules_with_stale_headers 8"
+  },
+  {
+   "command": "python3 .scratch-work/simulate.py META/glossary-module-review-2026-11-15/lie-e8-octonion.json  (in-memory audit_mapping from main's checker; nothing written)",
+   "exit_code": 0,
+   "output_tail": "before new-module-review 400 errors 408 | after  new-module-review 356 errors 364 | cleared 44 | shard paths 44 | all shard paths were flagged: True | LieGroup modules still flagged (deferred): 36 | negative control (proposed id e8 used as a term): [{'code': 'missing-required-concept', 'detail': 'PhysProof/Algebra/LieGroup', 'term': 'e8'}] | required_concepts not in ids: [] | missing_concepts that already exist: []"
+  },
+  {
+   "command": "python3 .scratch-work/matchterm_control.py  (in-memory audit_entries on a fake entry)",
+   "exit_code": 0,
+   "output_tail": "['E8'] ['short-match-term'] | ['G2'] ['short-match-term'] | ['E₈'] ['short-match-term'] | ['G₂'] ['short-match-term'] | ['E8 root system'] [] | ['exceptional group G2'] []"
+  },
+  {
+   "command": "python3 /home/mischa/projects/PhysProof/scripts/check-glossary-coverage.py --summary",
+   "exit_code": 0,
+   "output_tail": "glossary coverage gap: 408 hard; 354 advisory (source/concept review)  [unchanged: this branch edits no dashboard data]"
+  },
+  {
+   "command": "sed-mutated copies of build_review.py writing to .scratch-work/mutant-out.json",
+   "exit_code": 1,
+   "output_tail": "E8CartanGeometry: not an existing entry id: ['e8-root-system'] | OctonionQuaternionConjugacy: proposed missing id already exists: ['group'] (both mutants exit 1, as expected)"
+  }
+ ],
+ "axioms": {},
+ "axioms_note": "No Lean declarations were added. The 44 reviewed files contain 0 sorry tokens, 0 axiom declarations and 0 native_decide by source grep. Their assert_pure_kernel guards are in source and were not re-run by this review.",
+ "controls": [
+  {
+   "name": "shard-clears-exactly-its-findings",
+   "kind": "positive",
+   "expected": "adding the 44 paths to module_inventory removes 44 new-module-review errors, and every shard path was flagged before",
+   "observed": "cleared 44 | shard paths 44 | all shard paths were flagged: True"
+  },
+  {
+   "name": "deferred-lie-group-modules-remain",
+   "kind": "scope",
+   "expected": "36 Spin/SU/other LieGroup modules stay flagged (D2-adjacent, deferred)",
+   "observed": "LieGroup modules still flagged (deferred): 36"
+  },
+  {
+   "name": "proposed-id-is-not-an-entry",
+   "kind": "negative",
+   "expected": "using the proposed id 'e8' as a domain term fails audit_mapping with missing-required-concept",
+   "observed": "negative control (proposed id e8 used as a term): [{'code': 'missing-required-concept', 'detail': 'PhysProof/Algebra/LieGroup', 'term': 'e8'}]"
+  },
+  {
+   "name": "two-character-match-terms-rejected",
+   "kind": "negative",
+   "expected": "'E8', 'G2', 'E₈', 'G₂' rejected with short-match-term; 'E8 root system' and 'exceptional group G2' accepted",
+   "observed": "['E8'] ['short-match-term'] | ['G2'] ['short-match-term'] | ['E₈'] ['short-match-term'] | ['G₂'] ['short-match-term'] | ['E8 root system'] [] | ['exceptional group G2'] []"
+  },
+  {
+   "name": "stretch-guard",
+   "kind": "negative",
+   "expected": "the builder exits nonzero if any required_concepts id is absent or any proposed missing id already exists",
+   "observed": "mutant 1 (required_concepts gets nonexistent 'e8-root-system'): builder exit 1, \"E8CartanGeometry: not an existing entry id: ['e8-root-system']\"; mutant 2 (missing_concepts gets existing 'group'): builder exit 1, \"OctonionQuaternionConjugacy: proposed missing id already exists: ['group']\"; unmutated builder exit 0"
+  }
+ ],
+ "declarations": [],
+ "root_import": null,
+ "integrator_action": "Add the 44 new_modules[].path values to module_inventory in dashboard/src/data/glossary-coverage.json (integrator-only item glossary-coverage-apply). No source_domains or documents record is required by this shard. missing_concepts[] feeds glossary-missing-concept-entries.",
+ "findings_for_owners": [
+  "Eight module headers (E8CartanGeometry, E8GeckContravariantForm, E8GeckKillingForm, E8GeckCompactManifold, E8GeckCompactGroupSimplicity, E8GeckCompactSimple, G2CompactSimpleConstruction, OctonionAutomorphismNSS) still describe E8 and G2 axioms that d05d265a7 retired. Exact sentences are in header_staleness_findings. These are docstring-only fixes outside this task's paths.",
+  "G2CompactSimpleConstruction is now a duplicate witness: SOConnectivity's instCompactSimpleLieGroupG₂ has been a theorem with the same field proofs since d05d265a7.",
+  "Premise correction: the work item listed 'Weyl group' among the concepts confirmed missing. It is absent from the glossary, but none of the 44 modules uses or names it, so it is recorded under absent_but_not_required. 'Quaternion' is the reverse case: missing and required by most octonion modules, yet absent from the scout list."
+ ],
+ "limitations": [
+  "This review reads module headers, statements and declaration inventories. It is not a proof check, a fresh build, an axiom-closure census or kernel replay.",
+  "required_concepts records reader vocabulary at a coarse level. Mappings such as interval-topology (open subgroup) and representation-theory (Lie-module irreducibility versus the entry's group version) are partial fits, and each rationale states the caveat.",
+  "The Spin/SU and other LieGroup modules in coverage.new_modules (36) were not reviewed (D2-adjacent, deferred by the work item).",
+  "Event plg-conf values: the first two events (strategy, insight) were sent with --plg-conf 4 because the 0-100 scale was misread. They should be read as roughly 60-65.",
+  "The depth-1 explain event says compact-simple-lie-group 'has no examples beyond SU(N)'. That is imprecise: su-n, su2-irrep and spin-group-spinor exist. The accurate statement is that no exceptional-group example or definition exists."
+ ],
+ "uncertainty": "Low for the coverage data: paths and hashes are mechanical, and the id validity and gate effect were simulated with the repository's own checker. Moderate for the boundary between required and missing concepts: whether, say, simple-lie-algebra deserves its own entry or a paragraph in killing-form is an editorial choice. The priorities are a recommendation, not a measurement.",
+ "events_emitted": 7
+}
