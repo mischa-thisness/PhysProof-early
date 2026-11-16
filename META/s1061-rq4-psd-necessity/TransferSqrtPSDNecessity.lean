@@ -73,6 +73,14 @@ definition `PhysProof.Constructive.transferMatrix` itself.
   and L² classes agree, and `PairingSymmetric` asks for less than `IsSelfAdjoint ∧ 0 ≤ A`
   on `Lp`; transferring the non-existence to an `Lp`-typed statement is informal here, not
   kernel-checked.
+* On this two-configuration model the kernel is PSD exactly when `s0 ≤ s1` (for `β > 0`),
+  i.e. when `S` is minimised on the diagonal. That coincidence is special to two
+  configurations and is NOT claimed in general: on `ZMod 5` the symmetric, nonnegative,
+  diagonal-minimised action with kernel weights `1, 0.9, 0.01` at distances `0, 1, 2`
+  has a negative Fourier mode (argued in the README, not kernel-checked). The general
+  hypothesis is positivity of the kernel's quadratic form. Reflection positivity of the
+  Wilson action (Osterwalder–Seiler, via the positive-type character expansion) is
+  cited, not shown here.
 * That the uniform measure is the normalised Haar measure of `ZMod 2` is standard and not
   restated here.
 * No in-tree statement, axiom or count is changed. `transferMatrix_spectral_square_root_exists`
@@ -179,7 +187,8 @@ abbrev Cfg : Type := Fin ((2 - 1) * 1 ^ (2 - 1)) → G2
 /-- The uniform probability measure on `G2`. -/
 noncomputable def μ2 : Measure G2 := uniformOn Set.univ
 
-instance : IsProbabilityMeasure μ2 := by unfold μ2; infer_instance
+/-- `μ2` is a probability measure (named so that it carries its own kernel guard). -/
+instance instIsProbabilityMeasureμ2 : IsProbabilityMeasure μ2 := by unfold μ2; infer_instance
 
 lemma card_G2 : Fintype.card G2 = 2 := by simp [ZMod.card]
 
@@ -488,12 +497,14 @@ theorem naive_symmetric_nonneg_restatement_false :
   exact hno (hall (twoValued 1 0) hs hn)
 
 /-- **Target 3 (control).** For `S ≡ 0` the transfer matrix is the rank-one projection
-onto constants, `T ψ = mean ψ`; it is symmetric, positive, ℂ-linear and its own square
-root. -/
+onto constants, `T ψ = mean ψ`. The witness `A = T` is pairing-symmetric, has a
+nonnegative form, is ℂ-linear (third conjunct) and is its own square root. -/
 theorem zero_action_has_symmetric_sqrt :
     ∃ A : SpatialLatticeHilbert 2 1 G2 → SpatialLatticeHilbert 2 1 G2,
       PairingSymmetric (d := 2) (L := 1) μ2 A ∧
       (∀ ψ, 0 ≤ (slicePairing (d := 2) (L := 1) μ2 ψ (A ψ)).re) ∧
+      (∀ (c : ℂ) (φ ψ : SpatialLatticeHilbert 2 1 G2),
+        A (fun V => c * φ V + ψ V) = fun V => c * A φ V + A ψ V) ∧
       (∀ ψ, A ψ = transferMatrix G2 2 1 1 μ2 (fun _ _ => 0) ψ) ∧
       ∀ ψ, transferMatrix G2 2 1 1 μ2 (fun _ _ => 0) ψ = A (A ψ) := by
   have h0 : (fun _ _ => (0 : ℝ) : Cfg → Cfg → ℝ) = twoValued 0 0 := by
@@ -518,25 +529,30 @@ theorem zero_action_has_symmetric_sqrt :
     show ((1 : ℝ) : ℂ) * mean ψ + ((0 : ℝ) : ℂ) * ψ U = _
     simp
   exact ⟨affineMap ((1 : ℝ) : ℂ) ((0 : ℝ) : ℂ), affineMap_symmetric 1 0,
-    affineMap_form_re_nonneg 1 0 zero_le_one le_rfl, fun ψ => (hT ψ).symm,
+    affineMap_form_re_nonneg 1 0 zero_le_one le_rfl, fun c φ ψ => affineMap_linear _ _ c φ ψ,
+    fun ψ => (hT ψ).symm,
     fun ψ => (hT ψ).trans (hP ψ)⟩
 
 /-- **Control (Wilson-like, nonnegative).** `S(U,V) = if U = V then 0 else 1` is
-nonnegative and minimised on the diagonal, like the Wilson action; here a positive,
-symmetric, ℂ-linear square root exists. Nonnegativity of `S` is therefore not what
-decides: Target 1 is nonnegative too. -/
+nonnegative and minimised on the diagonal, like the Wilson action; here a square root
+exists that is pairing-symmetric, has a nonnegative form and is ℂ-linear (third
+conjunct). Nonnegativity of `S` is therefore not what decides: Target 1 is nonnegative
+too. On this two-configuration model the sign of `s1 - s0` coincides with positivity of
+the kernel; on larger groups it does not (README, "What is NOT proved"). -/
 theorem wilsonLike_action_has_symmetric_sqrt :
     (∀ U V, 0 ≤ twoValued 0 1 U V) ∧
     ∃ A : SpatialLatticeHilbert 2 1 G2 → SpatialLatticeHilbert 2 1 G2,
       PairingSymmetric (d := 2) (L := 1) μ2 A ∧
       (∀ ψ, 0 ≤ (slicePairing (d := 2) (L := 1) μ2 ψ (A ψ)).re) ∧
+      (∀ (c : ℂ) (φ ψ : SpatialLatticeHilbert 2 1 G2),
+        A (fun V => c * φ V + ψ V) = fun V => c * A φ V + A ψ V) ∧
       ∀ ψ, transferMatrix G2 2 1 1 μ2 (twoValued 0 1) ψ = A (A ψ) := by
   refine ⟨fun U V => ?_, ?_⟩
   · unfold twoValued
     split_ifs <;> norm_num
-  · obtain ⟨A, hA, hpos, -, hT⟩ :=
+  · obtain ⟨A, hA, hpos, hlin, hT⟩ :=
       twoValued_exists_positive_symmetric_sqrt 1 0 1 (Real.exp_le_exp.mpr (by norm_num))
-    exact ⟨A, hA, hpos, hT⟩
+    exact ⟨A, hA, hpos, hlin, hT⟩
 
 /-- **Negative control on the symmetry clause.** For the nonnegative action of Target 1 a
 ℂ-LINEAR square root of the transfer matrix exists (coefficient `i·√((1 - e⁻¹)/2)` on the
@@ -603,7 +619,7 @@ example : T2 1 1 0 oddState =
 
 end PhysProof.S1061RQ4
 
-/-! ## Kernel evidence (every declaration of this file) -/
+/-! ## Kernel evidence (all 55 declarations of this file, instances included) -/
 
 #print axioms PhysProof.S1061RQ4.Slice
 #print axioms PhysProof.S1061RQ4.slicePairing
@@ -619,6 +635,7 @@ end PhysProof.S1061RQ4
 #print axioms PhysProof.S1061RQ4.instBorelSpaceG2
 #print axioms PhysProof.S1061RQ4.Cfg
 #print axioms PhysProof.S1061RQ4.μ2
+#print axioms PhysProof.S1061RQ4.instIsProbabilityMeasureμ2
 #print axioms PhysProof.S1061RQ4.card_G2
 #print axioms PhysProof.S1061RQ4.card_cfg
 #print axioms PhysProof.S1061RQ4.μ2_singleton
@@ -674,6 +691,7 @@ assert_pure_kernel PhysProof.S1061RQ4.instMeasurableSingletonClassG2
 assert_pure_kernel PhysProof.S1061RQ4.instBorelSpaceG2
 assert_pure_kernel PhysProof.S1061RQ4.Cfg
 assert_pure_kernel PhysProof.S1061RQ4.μ2
+assert_pure_kernel PhysProof.S1061RQ4.instIsProbabilityMeasureμ2
 assert_pure_kernel PhysProof.S1061RQ4.card_G2
 assert_pure_kernel PhysProof.S1061RQ4.card_cfg
 assert_pure_kernel PhysProof.S1061RQ4.μ2_singleton

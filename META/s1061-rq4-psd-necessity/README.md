@@ -19,8 +19,9 @@ kernel-checked, on the in-tree definition `PhysProof.Constructive.transferMatrix
 
 ## What is proved (all sorry-free; `#print axioms` = propext, Classical.choice, Quot.sound)
 
-File: `TransferSqrtPSDNecessity.lean` (namespace `PhysProof.S1061RQ4`). Every one of its 54
-declarations carries `#print axioms` and an `assert_pure_kernel` guard; the file imports
+File: `TransferSqrtPSDNecessity.lean` (namespace `PhysProof.S1061RQ4`). All 55 of its
+declarations, the four instances included, carry `#print axioms` and an `assert_pure_kernel`
+guard; the file imports
 `PhysProof.Util.AssertPureKernel`, not `AxiomCarriers` or `AssertNativeCount`.
 
 | Declaration | Statement (informal) |
@@ -35,8 +36,8 @@ declarations carries `#print axioms` and an `assert_pure_kernel` guard; the file
 | **`nonneg_action_no_symmetric_sqrt`** (target 1) | `S = if U = V then 1 else 0` is symmetric AND nonnegative, yet at `β = 1` the transfer matrix has no symmetric square root. Odd eigenvalue `(e⁻¹ − 1)/2 < 0`. |
 | **`scout_negative_action_no_symmetric_sqrt`** (target 1, scout's action) | `S = if U = V then 0 else -1`: no symmetric square root. Odd eigenvalue `(1 − e)/2 < 0`. |
 | `naive_symmetric_nonneg_restatement_false` | "Every symmetric, nonnegative action gives a transfer matrix with a symmetric square root" is false. |
-| **`zero_action_has_symmetric_sqrt`** (target 3, control) | `S ≡ 0`: `T` is the rank-one projection onto constants; it is symmetric, positive and its own square root. |
-| `wilsonLike_action_has_symmetric_sqrt` (control) | `S = if U = V then 0 else 1` (nonnegative, minimised on the diagonal like Wilson's): a positive symmetric root exists. |
+| **`zero_action_has_symmetric_sqrt`** (target 3, control) | `S ≡ 0`: `T` is the rank-one projection onto constants; it is symmetric, has a nonnegative form, is ℂ-linear and is its own square root. |
+| `wilsonLike_action_has_symmetric_sqrt` (control) | `S = if U = V then 0 else 1` (nonnegative, minimised on the diagonal like Wilson's): a root exists that is symmetric, ℂ-linear and has a nonnegative form. |
 | `nonneg_action_has_linear_nonsymmetric_sqrt` (control on the symmetry clause) | For the target-1 action a ℂ-**linear** square root exists (coefficient `i·√((1 − e⁻¹)/2)` on the odd mode) and is necessarily not symmetric. |
 | `nonneg_action_transferMatrixSquareRootProperty` | The in-tree degenerate property holds for the target-1 action, proved here without the axiom. |
 
@@ -52,17 +53,35 @@ declarations carries `#print axioms` and an `assert_pure_kernel` guard; the file
    positivity hypothesis. So the honest RQ-4 statement must ask for `IsSelfAdjoint A` or
    `0 ≤ A` (as FOLLOWUPS.md proposes), and must carry a reflection-positivity hypothesis on the
    kernel.
-3. Physically: an action that rewards *changing* configuration between time slices over
-   staying (the antiferromagnetic sign) makes the transfer matrix negative on the odd mode, so
-   there is no Hamiltonian `H` with `T = e^{-H}` for one time step. The Wilson action has the
-   opposite (ferromagnetic) sign, which is why its reflection positivity (Osterwalder–Seiler)
-   is the kind of hypothesis RQ-4 needs.
-4. Related in-tree results (none of them is this witness):
+3. Physically, on this two-configuration model: an action that rewards *changing*
+   configuration between time slices over staying (`s1 < s0`, the antiferromagnetic sign)
+   makes the transfer matrix negative on the odd mode, so there is no Hamiltonian `H` with
+   `T = e^{-H}` for one time step. Here, and only here, the sign of `s1 − s0` and positivity
+   of the kernel coincide. In general they do not: an action that is symmetric, nonnegative
+   and minimised on the diagonal can still give a kernel with a negative mode (the `ZMod 5`
+   example under "What is NOT proved"). The hypothesis RQ-4 needs is positivity of the
+   kernel's quadratic form, not the sign or diagonal-minimality of `S`. For the Wilson action
+   that positivity is reflection positivity, which Osterwalder–Seiler derive from the
+   positive-type character expansion of `exp(−β S)`; it is cited here, not proved.
+4. In-tree prose this witness refutes: `PhysProof/Physics/QFT/Constructive/TransferMatrix.lean`
+   lines 424–429 (docstring of `transferMatrix_spectral_square_root_exists`) says that for
+   `d ≥ 2` and `L ≥ 1` "the transfer matrix `T` acts as a bounded self-adjoint compact
+   positive integral operator", with no hypothesis on the action. `nonneg_action_no_symmetric_sqrt`
+   (`d = 2`, `L = 1`, `β = 1`) is a kernel-checked counterexample to the positivity part. The s919
+   scope note just above that prose already calls it the intended content rather than the
+   axiom's statement, so this is not a contradiction with the records; it is prose the RQ-4
+   restatement must correct (it should carry the positivity hypothesis that lines 439–441 of the
+   same docstring already mention).
+5. Related in-tree results (none of them is this witness):
    `Constructive.transferMatrix_kernel_quadratic_nonneg` (`TransferMatrix.lean:1117`) proves a
    finite-sum quadratic form of `exp(-β S)` nonnegative from a PSD hypothesis `hkin_psd` on an
    OS kernel decomposition: a candidate shape for the RQ-4 hypothesis.
    `WilsonOSTransferKernel.lean` proves reflection positivity of the Wilson link-reflection Gram
    kernel (its docstring says: not positivity of the lattice transfer matrix).
+   `WilsonTransferL2SquareRoot.lean` builds an honest positive, self-adjoint square root by
+   the continuous functional calculus on genuine complex L², but for the glued Wilson
+   reflection kernel operator `exp(−β S(glue X Y))` on half-configurations of the side-four
+   torus (`WilsonTransferL2.transfer`), not for `Constructive.transferMatrix`.
    `WilsonTransferSquareRoot.lean` gives a ℂ-homogeneous root for separated actions
    `S(U,V) = s(U) + s(V)`, which do not couple adjacent slices; `S ≡ 0` is such a case, while
    the two-valued actions with `s0 ≠ s1` here do couple them.
@@ -79,6 +98,14 @@ declarations carries `#print axioms` and an `assert_pure_kernel` guard; the file
   `PairingSymmetric` asks for less than `IsSelfAdjoint A ∧ 0 ≤ A` on `Lp`, so non-existence of
   a symmetric root implies non-existence of a self-adjoint one; the transfer to an `Lp`-typed
   statement is argued here, not kernel-checked.
+* **The sign of `S` is not the criterion in general (argued, not kernel-checked).** Take
+  `G = ZMod 5` (multiplicative), `d = 2`, `L = 1`, uniform `μ`, `β = 1`, and
+  `S(U,V) = s(dist(U,V))` with `s(0) = 0`, `s(1) = −log 0.9 ≈ 0.105`, `s(2) = −log 0.01 ≈ 4.61`.
+  This action is symmetric, nonnegative and strictly minimised on the diagonal. `T` is a
+  circulant with eigenvalues `(1/5)(1 + 1.8 cos(2πj/5) + 0.02 cos(4πj/5))`; for `j = 2, 3`
+  this is `≈ −0.090 < 0`. Every function on a finite set is integrable, so Part A applies
+  and there is no symmetric square root. The arithmetic is checked numerically (recorded in
+  `receipt.json`), not in Lean.
 * The uniform measure on `ZMod 2` is the normalised Haar measure (standard; not restated in Lean).
 * `transferMatrix_spectral_square_root_exists` is neither used nor changed; it stays as the s919
   owner decision left it.
@@ -108,3 +135,29 @@ lean-check.sh <worktree> META/s1061-rq4-psd-necessity/controls/<file>.lean
 applies the lakefile options. `--olean` writes the module into the worker overlay so the
 controls can `import «META».«s1061-rq4-psd-necessity».TransferSqrtPSDNecessity`.
 The receipt `receipt.json` records commands, exit codes, output tails, axioms and hashes.
+
+## Review repairs (session 1061, repair round)
+
+An independent review found six minor issues; all are fixed here, and no statement was
+weakened.
+
+* `zero_action_has_symmetric_sqrt` and `wilsonLike_action_has_symmetric_sqrt` said "ℂ-linear"
+  in their docstrings without stating it. Both now carry the linearity conjunct
+  (`∀ c φ ψ, A (fun V => c * φ V + ψ V) = fun V => c * A φ V + A ψ V`), so the statements got
+  stronger and match their docstrings.
+* The `IsProbabilityMeasure μ2` instance was anonymous and unguarded. It is now named
+  `instIsProbabilityMeasureμ2` and carries `#print axioms` and `assert_pure_kernel`, so all 55
+  declarations are guarded. Its axioms were standard before and still are.
+* The physics gloss (item 3 above) said in effect that the sign of `S` decides. That holds only
+  on the two-configuration model; it is now scoped, with a `ZMod 5` counterexample to the
+  general reading and Wilson reflection positivity marked as cited. The live-feed `explain`
+  event from the first round (`cb05e1ba-abf4-4ee2-86b8-62759306eaee`, "that sign is what
+  reflection positivity encodes") cannot be edited; this paragraph and `receipt.json`
+  record the correction.
+* The `figure` event attached to the first round's `proved` emit carries the caption "this
+  pushes the boundary of what has been rigorously proved". That caption is the template
+  default in `scripts/svg_physics_common.py` (the `frontier` entry), not a claim of this
+  work, which is a kernel-checked two-configuration counterexample of textbook linear algebra.
+  Changing the template is outside this claim's owned paths.
+* `events_emitted` in the receipt now counts the auto-generated figure event.
+* Item 4 above now names the `TransferMatrix.lean` prose that this witness refutes.
