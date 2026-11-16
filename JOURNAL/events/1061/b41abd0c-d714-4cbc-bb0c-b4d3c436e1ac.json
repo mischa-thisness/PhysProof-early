@@ -1,0 +1,13 @@
+{
+  "type": "stuck",
+  "target": "driverless_session",
+  "message": "session 1061: briefing composed 26m ago with no ingestion handshake (>25m grace). This measures the HANDSHAKE, not the cognition — measured s894 over the whole archive, 22 of 23 sessions ever flagged went on to author commits and write a real journal, and the one that did not was caught downstream by the phantom-session guard. If you have read the briefing, run scripts/mark-briefing-ingested.sh; that retracts this. If you have not, re-enter with the briefing. NOT auto-driving.",
+  "timestamp": "2026-11-15T23:54:05.874012+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "event_id": "b41abd0c-d714-4cbc-bb0c-b4d3c436e1ac",
+  "session_id": "1061",
+  "attribution": "explicit"
+}

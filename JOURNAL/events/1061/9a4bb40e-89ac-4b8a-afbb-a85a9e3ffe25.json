@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "landauer_entropy_heat_bound",
+  "message": "Plan: prove the Reeb-Wolf EQUALITY first, not just the inequality. Product initial law p⊗γ_β, bijective U on S×B, then beta*Q = [H p - H(final system)] + I(S':B') + D(final bath || γ_β). Three facts carry it: entropy is invariant under a bijection, entropy adds on an independent product, and log γ_β = -βE - log Z turns bath relative entropy into heat. Landauer follows by dropping two nonnegative terms. Grep confirms no in-tree erasure-heat theorem; LandauerTest only compares lab numbers to the line 1 || Like a sealed shuffle of two decks: shuffling cannot destroy disorder, so if one deck (the ",
+  "timestamp": "2026-11-16T00:14:58.667532+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like a sealed shuffle of two decks: shuffling cannot destroy disorder, so if one deck (the bit) ends neater, the other deck (the bath) must end messier, and a thermal deck only gets messier by getting hotter",
+  "analogy_conf": 78,
+  "event_id": "9a4bb40e-89ac-4b8a-afbb-a85a9e3ffe25",
+  "session_id": "1061",
+  "investigation_id": "claude-landauer-erasure-reversible-bath-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

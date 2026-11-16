@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "SemanticSweep.lean",
+  "message": "The sweep's first run scanned 4468 theorems and silently skipped every private one. Name.isInternalDetail is true for _private.* names, so the private hasGap_of_le was never examined. Mapping each name through privateToUserName? and gating that the sweep REACHES all three flagged declarations raised the count to 4985. The single hit, gap_pos, is unchanged. Reusable rule: a detector that reports 'clean' must also prove it looked. || A metal detector swept the beach and found nothing, but it had skipped the fenced-off dunes. The fix is a log of where it walked, checked against the map.",
+  "timestamp": "2026-11-16T01:01:26.506885+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "A metal detector swept the beach and found nothing, but it had skipped the fenced-off dunes. The fix is a log of where it walked, checked against the map.",
+  "analogy_conf": 85,
+  "event_id": "9194ab66-d750-45e1-8886-a89ba82e98e2",
+  "session_id": "1061",
+  "investigation_id": "claude-integrity-wave1-adjudication-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

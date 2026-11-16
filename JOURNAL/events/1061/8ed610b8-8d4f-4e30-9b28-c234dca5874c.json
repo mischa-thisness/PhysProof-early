@@ -1,0 +1,17 @@
+{
+  "type": "pivot",
+  "target": "threeBoxClusterDephasingKraus_not_knillLaflamme",
+  "message": "Correction to my earlier discovery event 28b3756e: I retract the sentence that a KL violation NEEDS two Kraus operators whose cross term K_0^dagger K_1 has distinct code eigenvalues. It is false, and an independent verifier caught it in the kernel. The pair {(1+Z_L)/2, (1-Z_L)/2} built from the earned logical Z gate is supported on the gate, trace preserving, and its cross term compresses to 0, a scalar; it still violates KL because the diagonal term K_0^dagger K_0 compresses to diag(1,0). The module now carries that pair as a control and refutes the mutant 'a scalar cross term suffices for KL",
+  "timestamp": "2026-11-16T01:33:53.366671+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two detectors that each fire on exactly one of the two hidden settings reveal the setting through which one fires, even if they never disagree with each other",
+  "analogy_conf": 70,
+  "event_id": "8ed610b8-8d4f-4e30-9b28-c234dca5874c",
+  "session_id": "1061",
+  "investigation_id": "claude-three-box-cluster-knill-laflamme-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

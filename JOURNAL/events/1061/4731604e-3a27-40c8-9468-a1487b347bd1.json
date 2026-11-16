@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "chsh_deterministic_mem",
+  "message": "Review caught two record defects, not math defects: the receipt's declaration list was one invented name ('...CHSHLocalSharpness.axioms') repeated 32 times, a parser taking the wrong token from '#print axioms' lines; and the premise check said Mathlib has no CHSH result, while Mathlib/Algebra/Star/CHSH.lean's CHSH_id gives (2-S)^2 = 4(2-S) whenever A_i^2 = B_j^2 = 1 in a commutative ring. Over R that IS the +-2 dichotomy, so the in-house 16-case split was a re-derivation of a Mathlib identity. Fix: derive chsh_deterministic_mem from CHSH_id via sq_eq_one_iff; Mathlib still has no attainment or",
+  "timestamp": "2026-11-16T01:30:31.785095+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The inspector found the shipping label printed with the box's own barcode 32 times, and that the neighbour already owned the tool I had hand-forged; the furniture was sound, the paperwork was not.",
+  "event_id": "4731604e-3a27-40c8-9468-a1487b347bd1",
+  "session_id": "1061",
+  "investigation_id": "claude-chsh-local-bound-sharp-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

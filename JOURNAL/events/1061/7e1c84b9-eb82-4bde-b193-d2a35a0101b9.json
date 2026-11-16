@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "META/s1061-rq4-psd-necessity/TransferSqrtPSDNecessity.lean",
+  "message": "Wrote the witness as three layers: (A) for any map T, a pairing-symmetric bare-function root A gives <psi, T psi> = <A psi, A psi> >= 0, no linearity needed; (B) the closed form of the in-tree transferMatrix on the two-configuration slice; (C) a full dichotomy there: a symmetric root exists iff exp(-beta s1) <= exp(-beta s0), built as A = a*mean + b*Id with a, b real square roots of the two eigenvalues. Local check exits 0 with 16 assert_pure_kernel guards green. || The proof is a two-key lock: the general key says 'a symmetric root can only square to something nonnegative', the toy key exhibi",
+  "timestamp": "2026-11-16T00:49:54.170037+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The proof is a two-key lock: the general key says 'a symmetric root can only square to something nonnegative', the toy key exhibits one direction where the transfer matrix is negative.",
+  "analogy_conf": 75,
+  "event_id": "7e1c84b9-eb82-4bde-b193-d2a35a0101b9",
+  "session_id": "1061",
+  "investigation_id": "claude-rq4-psd-hypothesis-necessity-witness-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

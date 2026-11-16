@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "GaussianCylindrical.measure_ext_of_dotProduct",
+  "message": "The hard part was not the Gaussian but the bookkeeping of which space a vector lives in. Mathlib's multivariate Gaussian and its characteristic-function uniqueness live on EuclideanSpace R (Fin n), an L2-normed copy of Fin n -> R; the project's cylindrical marginals live on bare Fin n -> R with the sup norm, where no inner product exists for Measure.ext_of_charFun to use. Every identity had to be transported through toLp/ofLp and back, and one consistency proof for all matrices, including non-injective ones, only works because the transport is a measurable equivalence rather than a projection.",
+  "timestamp": "2026-11-16T00:30:39.080530+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Two filing systems hold the same papers under different labels; every argument has to show its passport at the border, and the proof is only trustworthy if the border is a true one-to-one exchange.",
+  "analogy_conf": 72,
+  "event_id": "f2b1970e-8fe8-414f-98ac-43c8b4dd0c4d",
+  "session_id": "1061",
+  "investigation_id": "claude-gaussian-cylindrical-minlos-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

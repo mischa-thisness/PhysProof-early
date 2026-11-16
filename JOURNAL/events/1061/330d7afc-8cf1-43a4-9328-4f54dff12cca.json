@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "positiveTimeHalfSpace",
+  "message": "The two half-spaces are equal by definition, not by a lemma: EuclideanSpace.equiv (Fin 4) R is PiLp.continuousLinearEquiv, whose function is WithLp.ofLp, and x 0 on EuclideanSpace4 elaborates to WithLp.ofLp x 0, so both membership predicates reduce to 0 < ofLp x 0 and Iff.rfl closes the bridge (local scratch check, 2.3 s). Reconstruction.lean already leans on this silently: exact f.prop x hx hands a positiveTimeHalfSpace proof to a positiveHalfSpace goal with no named theorem in between. The work is to name it and fence it with controls, not to discover it. || Two clerks filed the same address",
+  "timestamp": "2026-11-16T00:39:13.873544+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two clerks filed the same address under two spellings and the post office has been delivering by luck; the job is to write the cross-reference card, then check it would reject a neighbour's address.",
+  "analogy_conf": 85,
+  "event_id": "330d7afc-8cf1-43a4-9328-4f54dff12cca",
+  "session_id": "1061",
+  "investigation_id": "claude-os-halfspace-bridge-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

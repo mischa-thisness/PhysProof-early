@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "glossary-review-lie-e8-octonion",
+  "message": "Eight of the 44 module headers describe an environment that no longer exists. E8CartanGeometry says 'the four original E8 axioms are untouched', E8GeckCompactSimple says the opaque E8 declarations in SOConnectivity 'remain unchanged', and G2CompactSimpleConstruction calls instCompactSimpleLieGroupG2 'that axiom'. Since d05d265a7 (2026-11-06), SOConnectivity defines E8 := E8GeckCompactSimple.Carrier and G2 := Octonion.Aut, with pure-kernel theorems under the original names. These headers were true when written and went stale when their own work was promoted. The review records them for the owne",
+  "timestamp": "2026-11-16T00:49:25.110865+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A building's plaque still says 'temporary structure, permanent hall to follow' after the hall was built on the same spot, using the plaque's building as its frame.",
+  "analogy_conf": 70,
+  "analogy_breaks": "A plaque misleads only visitors who read it. A stale docstring also misleads the next agent, who may rebuild an axiom that is already retired.",
+  "event_id": "5f9f1820-82b8-4c57-8615-1882552c919b",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-review-lie-e8-octonion-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "threeBoxCluster_region_kl_iff",
+  "message": "Scratch elaboration green for the full iff: (every finite trace-preserving Kraus family supported on A satisfies KL) iff A is not Z-eligible. The converse witness is threeBoxClusterDephasingKraus g = ![r*1, r*g] with r = sqrt(1/2) real, so star r * r = 1/2; trace preservation needs only g^dagger g = 1, which comes from liftLocal commuting with adjoint and product. One build error was content: simp wrote conj(r) on the right (r * star r), not star r * r, so the scalar lemma had to be stated in that orientation. || The broken-coin test: flip a fair coin and apply the lever only on heads. If the ",
+  "timestamp": "2026-11-16T00:39:22.580801+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The broken-coin test: flip a fair coin and apply the lever only on heads. If the lever fits in the room, nobody can tell afterwards whether the stored bit was in superposition or already decided.",
+  "analogy_conf": 70,
+  "event_id": "226310cb-5716-4ee9-a70c-804bf4546391",
+  "session_id": "1061",
+  "investigation_id": "claude-three-box-cluster-knill-laflamme-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

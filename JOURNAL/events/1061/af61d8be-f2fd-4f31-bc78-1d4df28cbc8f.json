@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "hulseTaylor_printedMasses_miss_printed_pbdotGR",
+  "message": "Premise correction, now a kernel theorem: feeding the printed masses 1.438 and 1.390 into Peters-Mathews gives Pbdot in (-2.4022, -2.4020) x 1e-12, outside the paper's own -2.40263 +- 0.00005. The work item's hint (Mercury pattern: plug quoted constants into a cited formula) would have reproduced a different number. The masses are rounded to 1e-3 of 1.4, and Pbdot inherits that as 2e-4 relative error, ten times the paper's quoted uncertainty. Deriving the masses from omegadot and gamma instead gives m1 = 1.43786457, m2 = 1.39049574 (round to the printed values) and Pbdot = -2.40263021e-12. || ",
+  "timestamp": "2026-11-16T00:47:21.621162+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A recipe card that says 'about a cup' is fine for cookies; scaled up to a factory batch, the rounding becomes the error.",
+  "analogy_conf": 85,
+  "event_id": "af61d8be-f2fd-4f31-bc78-1d4df28cbc8f",
+  "session_id": "1061",
+  "investigation_id": "claude-hulse-taylor-peters-mathews-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

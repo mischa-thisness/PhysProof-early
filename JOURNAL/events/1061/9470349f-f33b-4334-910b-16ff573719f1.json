@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "CylindricalMeasure.gaussian.consistent",
+  "message": "The consistency law never needed M to be injective. Comparing characteristic functions turns it into two lines: t . (M v) = (M^T t) . v moves the matrix onto the frequency, and t . Gram(Mf) t = B(sum_j t_j sum_i M_ji f_i, same) = (M^T t) . Gram(f) (M^T t) moves it back onto the test vectors. Rank-deficient M, repeated vectors, linear relations among the f_i all go through the same identity, because a Gaussian is pinned by its quadratic form. Mathlib's charFun uniqueness lives on EuclideanSpace, so the only transport is toLp/ofLp, a measurable equivalence. || Two photographers shooting the same",
+  "timestamp": "2026-11-16T00:20:27.462561+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two photographers shooting the same statue from different angles never need to compare negatives; they only need to agree on how far each point is from each other point. The Gram matrix is that distance table, and a linear change of camera rewrites the table, not the statue.",
+  "analogy_conf": 80,
+  "event_id": "9470349f-f33b-4334-910b-16ff573719f1",
+  "session_id": "1061",
+  "investigation_id": "claude-gaussian-cylindrical-minlos-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

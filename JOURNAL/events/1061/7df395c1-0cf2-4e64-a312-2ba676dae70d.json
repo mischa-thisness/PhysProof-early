@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "transferMatrix on the two-state slice",
+  "message": "Unfolding Constructive.transferMatrix at G = Z/2, d = 2, L = 1 with uniform probability measure and the two-valued action (s0 on the diagonal, s1 off it) gives, kernel-checked as T2_apply: (T psi)(U) = exp(-beta s1) * mean(psi) + (exp(-beta s0) - exp(-beta s1))/2 * psi(U). So T is 'mean plus a multiple of the identity': eigenvalue (x + y)/2 on constants, (x - y)/2 on the odd state. The sign of the odd eigenvalue is exactly the sign of the kernel's quadratic form on the odd state, and nothing about S being symmetric or nonnegative fixes it. || A two-room thermostat: the average temperature alwa",
+  "timestamp": "2026-11-16T00:44:48.268191+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A two-room thermostat: the average temperature always gets a positive weight, but the difference between the rooms is amplified or inverted depending on whether the wall rewards matching or mismatching.",
+  "analogy_conf": 75,
+  "event_id": "7df395c1-0cf2-4e64-a312-2ba676dae70d",
+  "session_id": "1061",
+  "investigation_id": "claude-rq4-psd-hypothesis-necessity-witness-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

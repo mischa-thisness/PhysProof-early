@@ -1,0 +1,18 @@
+{
+  "type": "pattern",
+  "target": "ScalarFockSpace",
+  "message": "Reusable fix for the ScalarFockSpace/BoseFockSpace instance-path mismatch: prefix the theorem with set_option backward.isDefEq.respectTransparency false (as FockSpace.lean itself does around segalField_symmetric), or state the identity at BoseFockSpace and close with exact, never rw across the two types. Also: creation_vacuum_ne_zero lives in BoseFockSpace.DomainEscaper with h implicit, not where the scout's line number suggests. || Speak to the building's front desk in its own language (BoseFockSpace) and the door opens; translate first (rw) and the guard insists the paperwork does not match.",
+  "timestamp": "2026-11-16T00:28:32.446706+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Speak to the building's front desk in its own language (BoseFockSpace) and the door opens; translate first (rw) and the guard insists the paperwork does not match.",
+  "analogy_conf": 55,
+  "analogy_breaks": "no translation happens; Lean only refuses to unfold a definition at the transparency rw uses",
+  "event_id": "a7141f89-cb68-46df-bac4-78c5c77f671a",
+  "session_id": "1061",
+  "investigation_id": "claude-clay-existence-creation-only-witness-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

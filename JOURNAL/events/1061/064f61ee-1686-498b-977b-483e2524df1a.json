@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "CylindricalMeasure.gaussian",
+  "message": "Plan: build the Gaussian cylindrical measure from a symmetric positive semidefinite bilinear form B by giving each finite family f its Gram-matrix marginal, Mathlib's multivariateGaussian 0 (B(f i)(f j)) pulled to Fin n -> R. The one consistency law (marginal of Mf = push-forward under M) reduces, through characteristic functions, to one identity: the quadratic form of the Gram matrix at t is B evaluated on the single vector sum t_i f_i. Then charFn f = exp(-B f f/2), and the in-tree minlos_extension does the rest on any separable nuclear space. No free-field claim: Schwartz nuclearity is not ",
+  "timestamp": "2026-11-16T00:14:51.881746+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A Gaussian on infinitely many directions is specified by a single rule, the covariance; every finite camera angle on it must agree with every other, and the Gram matrix is the dictionary that makes all camera angles one picture.",
+  "analogy_conf": 78,
+  "event_id": "064f61ee-1686-498b-977b-483e2524df1a",
+  "session_id": "1061",
+  "investigation_id": "claude-gaussian-cylindrical-minlos-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

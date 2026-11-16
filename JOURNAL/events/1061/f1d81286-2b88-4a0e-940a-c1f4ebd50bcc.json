@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "glossary-review-lie-e8-octonion",
+  "message": "Three of the review's sentences described a name or docstring rather than a theorem. The octonion source calls gradingAut a 'grading involution', but only gradingAut_ne_one is proved; no theorem in-tree says its square is 1 (contrast E8's flipAut_square, which is proved). expAut_family_injective makes D ↦ (t ↦ exp(tD)) injective as curves, not as image subgroups: D and 2D have the same image. LieAlgebraOf is a placeholder structure wrapping ℕ → ℝ in Connection.lean, not an opaque in Representations.lean. All three rationales now follow the Lean statement. The kernel proves what the statement s",
+  "timestamp": "2026-11-16T01:35:59.159070+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A jar labelled 'sugar' is a claim about the jar; the lab test of what's inside is the theorem, and a catalogue should quote the test, not the label.",
+  "analogy_conf": 75,
+  "event_id": "f1d81286-2b88-4a0e-940a-c1f4ebd50bcc",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-review-lie-e8-octonion-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

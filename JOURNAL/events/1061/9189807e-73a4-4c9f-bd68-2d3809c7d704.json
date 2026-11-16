@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "mulOp_eq_mulL2",
+  "message": "Review found that TransferMatrixL2 had built two operators the tree already had: mulOp is UnboundedOperator.mulL2 at a continuous real symbol, and kernelOp at the glued Wilson kernel is WilsonTransferL2.transfer. Rather than add a docstring saying 'generalises', the repair proves both equalities in the kernel (mulOp_eq_mulL2, wilsonTransferL2_transfer_eq_kernelOp, plus the CFC square-root version), so the Wilson L2 square root is now literally a special case of sqrtTransferL2's construction. Local scratch check: exit 0, axioms propext/choice/Quot.sound. || Two teams independently built the sam",
+  "timestamp": "2026-11-16T01:33:27.635747+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two teams independently built the same bridge under different names; instead of a sign saying 'these are the same bridge', we bolted a plate on that a surveyor can measure.",
+  "event_id": "9189807e-73a4-4c9f-bd68-2d3809c7d704",
+  "session_id": "1061",
+  "investigation_id": "claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

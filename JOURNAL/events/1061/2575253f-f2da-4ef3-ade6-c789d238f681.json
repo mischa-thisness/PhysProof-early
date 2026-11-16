@@ -1,0 +1,16 @@
+{
+  "type": "code",
+  "target": "ContinuousKernelCompact",
+  "message": "The Analysis module no longer imports Physics. The Wilson-based sharpness check is replaced by a general one: the constant kernel 1 maps the constant function to mu(X) times itself, so the norm of T_1 equals mu(X) for every finite measure, and the bound norm(T_K) <= mu(X) sup|K| cannot be lowered. A new example discharges all four Perron-Frobenius hypotheses at once (constant kernel on [0,1]), showing the interface is not vacuous. || Checking a ruler against the one length you can compute by hand, instead of against a building that happens to be next door.",
+  "timestamp": "2026-11-16T01:29:50.142759+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Checking a ruler against the one length you can compute by hand, instead of against a building that happens to be next door.",
+  "event_id": "2575253f-f2da-4ef3-ade6-c789d238f681",
+  "session_id": "1061",
+  "investigation_id": "claude-continuous-kernel-compact-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

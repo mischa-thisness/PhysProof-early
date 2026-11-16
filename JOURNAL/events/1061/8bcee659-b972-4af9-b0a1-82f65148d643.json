@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "temporalTransfer_isPositive",
+  "message": "The positivity hinge is one substitution: K(U,V)=e^{-β|E|}·a(U)·exp(β Σ_e Re tr(U_e V_e⁻¹)/N)·a(V), so ⟨f,Tf⟩ is the Gram form of exp(β·dotKernel) tested on h=a·f. The in-tree tensor-feature expansion (integral_exp_sum_normalizedTrace_nonneg) closes it with A_e(U)=U_e: each temporal plaquette is an inner product of matrix entries of the same link at two times. Local scratch check: sorry-free, axioms propext/choice/Quot.sound. || The coupling between neighbouring time slices is a dot product of the two slices' link matrices; exponentiating a dot product keeps it a sum of squares, the way e^{x·y",
+  "timestamp": "2026-11-16T00:19:48.942118+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The coupling between neighbouring time slices is a dot product of the two slices' link matrices; exponentiating a dot product keeps it a sum of squares, the way e^{x·y} expands into products of matching monomials.",
+  "analogy_conf": 5,
+  "event_id": "8bcee659-b972-4af9-b0a1-82f65148d643",
+  "session_id": "1061",
+  "investigation_id": "claude-wilson-temporal-gauge-transfer-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

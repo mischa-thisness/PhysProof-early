@@ -15,7 +15,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-11-07T00:09:31-07:00 -->
+<!-- Last updated: 2026-11-15T16:22:17-07:00 -->
 
 ## Current Project State
 
@@ -28,7 +28,7 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - Open: 8 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 40 (= open + permanent)
-- Done: 650 — 567 genuine · 62 axiom-discharged · 21 specified (conditional-form)
+- Done: 650 — 570 genuine · 58 axiom-discharged · 22 specified (conditional-form)
 - Done (historical): 822 — 158 excluded as stale: 133 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 8

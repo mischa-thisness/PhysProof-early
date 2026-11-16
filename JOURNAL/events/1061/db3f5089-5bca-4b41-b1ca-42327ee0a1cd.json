@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "ForwardConeLaplace",
+  "message": "Plan: F_mu(z) = integral of exp(i sum_i q_i z_i) dmu(q) for any finite mu with mu(V+ complement) = 0. The massive template FreeScalarFutureTubeCorrelation dominates the derivative by exp(-q0 a)*4 q0 <= 4/a using the tube margin a = Im z0 - |Im z_spatial|; that bound never used the mass gap, only q0 >= |q_spatial|. So the same dominated-differentiation route works on the closed cone with an a.e. support hypothesis, no Fock imports. Continuity to the closed tube and smeared boundary values both come from one domination by mu(univ) || A spectrum in the forward cone is a promise that every frequen",
+  "timestamp": "2026-11-16T00:34:42.705537+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A spectrum in the forward cone is a promise that every frequency decays when you step into imaginary time; the mass gap only makes the decay faster, it is not what makes the integral converge",
+  "analogy_conf": 75,
+  "event_id": "db3f5089-5bca-4b41-b1ca-42327ee0a1cd",
+  "session_id": "1061",
+  "investigation_id": "claude-forward-cone-laplace-boundary-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "SU3ColorFactors",
+  "message": "Review caught a header number with no theorem behind it: the module said SU(2) T_F = 1/2 was computed from the Pauli matrices, but only the Fierz constant c = 1/2 was proved, and getting tr(T_a T_b) = delta_ab/2 from Fierz needs linear independence of the generators, which was never shown. Fix: su2_trace_normalization computes all 9 entries of tr(sigma_a sigma_b)/4 directly, pure-kernel. || A recipe card listed three ingredients but the kitchen log only showed two being weighed; the third was inferred from the total. Now it is weighed too.",
+  "timestamp": "2026-11-16T01:28:21.345960+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A recipe card listed three ingredients but the kitchen log only showed two being weighed; the third was inferred from the total. Now it is weighed too.",
+  "analogy_conf": 80,
+  "event_id": "9a760849-a4f8-4ec4-890b-ae70d3386cbc",
+  "session_id": "1061",
+  "investigation_id": "claude-su3-color-factors-fierz-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

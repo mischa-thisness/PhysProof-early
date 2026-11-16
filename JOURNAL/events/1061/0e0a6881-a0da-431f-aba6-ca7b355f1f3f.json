@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "ContinuousKernelCompact",
+  "message": "Repaired and re-checked (local check, pending integration). Analysis layer: every integral operator with a continuous kernel on a compact Hausdorff space is compact on L2(mu), over R and C, with the sharp bound norm(T_K) <= mu(X) sup|K| attained by the constant kernel; it imports nothing from Physics. Physics layer (staged in META for the integrator to place): the glued Wilson operator, complex and real, is compact, the real one symmetric and a contraction. Kernel axioms: propext, Classical.choice, Quot.sound only. Not proved: positivity, T != 0 for Wilson, simplicity, any gap, any uniformity ",
+  "timestamp": "2026-11-16T01:32:05.900322+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The general rule lives in the textbook chapter; the worked example about this particular lattice lives in the lab notebook that cites it.",
+  "event_id": "0e0a6881-a0da-431f-aba6-ca7b355f1f3f",
+  "session_id": "1061",
+  "investigation_id": "claude-continuous-kernel-compact-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

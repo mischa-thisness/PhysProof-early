@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "IsPositivityImproving",
+  "message": "#check shows PhysProof.Analysis.IsPositivityImproving binds only [MeasurableSpace X] and μ, though its section declares TopologicalSpace, CompactSpace and IsFiniteMeasure: Lean 4 drops variables the body never uses. So the predicate is purely measure-theoretic. Compactness enters only on the operator side, through kernel_ge_of_compact, and the in-file control not_isPositivityImproving_zero is what shows the predicate is not vacuous on halfMeasure. || The rulebook names the stadium but the rule applies on any field: the venue matters to the players, not the rule.",
+  "timestamp": "2026-11-16T00:23:35.408158+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The rulebook names the stadium but the rule applies on any field: the venue matters to the players, not the rule.",
+  "analogy_conf": 66,
+  "event_id": "d4db5751-6d63-4b94-a597-6ab008b5066d",
+  "session_id": "1061",
+  "investigation_id": "claude-wilson-transfer-l2-real-pf-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

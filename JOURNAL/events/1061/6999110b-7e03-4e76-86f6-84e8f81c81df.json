@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "SU3ColorFactors",
+  "message": "New module PhysProof/Physics/QFT/SU3ColorFactors.lean (commit 2709ee5a6 on the worker branch): FierzRelation + three generic lemmas, colorGen with the sqrt3 undone, 64-entry trace Gram, 81-entry Fierz, C_F = 4/3, C_A = 3, SU(2) analogues via Pauli.casimir_spin_half, the full 8x8 Killing matrix, and four negative controls. Whole file elaborates in ~27 s against main's build; every public theorem passes assert_pure_kernel. The scout's warning that the 81-entry Fierz might be slow did not materialise: fin_cases plus simp on the literal matrices is quick. || A spreadsheet with 81 cells, each fille",
+  "timestamp": "2026-11-16T00:28:55.096544+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A spreadsheet with 81 cells, each filled by hand and each checked by the kernel, rather than one formula copied down a column.",
+  "analogy_conf": 72,
+  "event_id": "6999110b-7e03-4e76-86f6-84e8f81c81df",
+  "session_id": "1061",
+  "investigation_id": "claude-su3-color-factors-fierz-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

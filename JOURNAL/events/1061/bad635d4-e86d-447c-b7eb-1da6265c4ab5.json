@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "ofReal_cos",
+  "message": "Reusable lesson for complex-valued trig proofs: simp's ofReal_cos/ofReal_sin turn ↑(Real.cos x) into Complex.cos ↑x on the goal but not inside hypotheses cast with exact_mod_cast, so linear_combination then sees two different atoms and ring fails on a true identity. Passing -ofReal_cos, -ofReal_sin to simp keeps real casts atomic on both sides; the massive-cone eigen-equation closed immediately after. || Two clerks file the same number under different labels, and the auditor reports a mismatch until they agree on one label",
+  "timestamp": "2026-11-16T00:28:48.002087+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two clerks file the same number under different labels, and the auditor reports a mismatch until they agree on one label",
+  "analogy_conf": 70,
+  "event_id": "bad635d4-e86d-447c-b7eb-1da6265c4ab5",
+  "session_id": "1061",
+  "investigation_id": "claude-dirac-cone-berry-phase-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

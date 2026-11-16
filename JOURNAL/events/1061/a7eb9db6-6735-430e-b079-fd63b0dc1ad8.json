@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "FredenhagenFreeNet.energyPVM",
+  "message": "Build error as content: IsFiniteMeasure (energyPVM.scalarPVMMeasureB Ψ) failed to synthesize, and rw could not find inner patterns. Cause: energyPVM is elaborated under attribute [local reducible] BoseFockSpace ScalarFockSpace, so its instance arguments are lp.normedAddCommGroup, not the ScalarFockSpace instances that WightmanTheory's spectralMeasureH carries. Fix: restate everything on (momentumPVM m hm).marginalPVMB 0 typed on ScalarFockSpace (freeEnergyPVM) and bridge to the stored PVM by exact (defeq), never by rw. || Two keys cut from the same blank but filed in different workshops: they ",
+  "timestamp": "2026-11-16T00:37:50.228772+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "Two keys cut from the same blank but filed in different workshops: they open the same lock, yet the locksmith's pattern-matcher refuses to call them the same key until you hand it both.",
+  "analogy_conf": 70,
+  "event_id": "a7eb9db6-6735-430e-b079-fd63b0dc1ad8",
+  "session_id": "1061",
+  "investigation_id": "claude-free-scalar-yukawa-wick-tie-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

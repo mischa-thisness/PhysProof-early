@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "AgendaBoundModel",
+  "message": "A negative control that every structure without a Prop field passes shows nothing. The review flagged AgendaDerivedModel: findBarePropFields returning [] on it was guaranteed. Repair: all three derived claims now defined, plus AgendaBoundModel, whose field H0_holds : H0GlobalSections graph classify is a Prop-typed field that binds the claim. The linter passes it, and the mutant H0_holds : Prop := ... fails the file with [H0_holds]. So the instrument separates a bound proposition from a bare Prop slot. Local check, pending integration. || Testing a smoke alarm in a room with no air proves nothi",
+  "timestamp": "2026-11-16T01:45:17.546865+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Testing a smoke alarm in a room with no air proves nothing; you hold a match under it, then a candle that should not trip it. A bare Prop field is a blank form line that accepts any answer; a bound field is a line already filled with a signed certificate.",
+  "analogy_conf": 75,
+  "event_id": "fdb17441-dc0d-4797-8796-434dc029d3fa",
+  "session_id": "1061",
+  "investigation_id": "claude-integrity-wave1-adjudication-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

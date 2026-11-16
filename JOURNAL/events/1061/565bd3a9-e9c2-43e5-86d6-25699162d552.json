@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "receipt",
+  "message": "Review found my receipt citing a correction that never reached the feed. emit.sh cuts each message at 600 characters; all nine of my events hit the cap, so the struggle event lost its last sentence and the distance caveat never left my head. A record that says 'a later event corrects this' must be checked against the stored event, not the command typed. The receipt's guard count was stale too: 22, now 26. || A letter that says 'see the postscript' whose last page was lost in the post.",
+  "timestamp": "2026-11-16T01:38:59.615427+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A letter that says 'see the postscript' whose last page was lost in the post.",
+  "analogy_conf": 80,
+  "event_id": "565bd3a9-e9c2-43e5-86d6-25699162d552",
+  "session_id": "1061",
+  "investigation_id": "claude-hulse-taylor-peters-mathews-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

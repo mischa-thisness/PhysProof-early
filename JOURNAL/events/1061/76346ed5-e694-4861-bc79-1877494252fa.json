@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "upperBand_wilsonLoop_arg",
+  "message": "Repair round, local check, pending integration. Proved: (1) the Dirac Wilson loop at arbitrary sample angles is e^{i(θ_N−θ_0)/2}∏cos(δ_j/2); (2) arg W = π for odd winding and 0 for even winding when every step is below π, and winding once forces N ≥ 3; (3) for momenta r_j(cos θ_j, sin θ_j) with r_j > 0 and any normalised upper-band states with v_N = v_0, arg W = π; (4) exp(−iγ) = −1 iff m = 0, with no hypothesis on k. 85/85 theorems use only propext, Classical.choice, Quot.sound; 56 assert_pure_kernel guards pass. Two refutations compile: a 3π/2 step gives arg 0, and unclosed half-twisted stat",
+  "timestamp": "2026-11-16T01:34:00.798671+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "However unevenly you sample the loop, the spinor still comes back reversed, as long as no single step jumps more than half a turn",
+  "analogy_conf": 80,
+  "event_id": "76346ed5-e694-4861-bc79-1877494252fa",
+  "session_id": "1061",
+  "investigation_id": "claude-dirac-cone-berry-phase-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T07:09:18.887653+00:00",
+  "generated": "2026-11-15T23:24:12.352025+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -514,9 +514,9 @@
       "name": "killingForm_negative_definite",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
       "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 15.0,
-      "base_reason": "axiom_discharged\u2192KillingFormNegativeDefinite.placeholder@L5",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -535,8 +535,8 @@
           "value": 5.0
         }
       ],
-      "score": 15.5,
-      "dominant_factor": "base(axiom_discharged\u2192KillingFormNegativeDefinite.placeholder@L5)",
+      "score": 75.0,
+      "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
     {
@@ -895,10 +895,15 @@
           "name": "axiom_closure_min_level",
           "value": 0.15,
           "evidence": "closure_source=exact; weakest axiom in node closure: KillingFormNegativeDefinite.placeholder"
+        },
+        {
+          "name": "unused_hypothesis",
+          "value": 0.7,
+          "evidence": "unused: hn (confidence=low)"
         }
       ],
       "bonus": [],
-      "score": 15.0,
+      "score": 10.5,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -999,7 +1004,7 @@
         {
           "name": "axiom_closure_min_level",
           "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: clebschGordan_equivariant_iso_inhabited_axiom"
+          "evidence": "closure_source=exact; weakest axiom in node closure: LieGroupRepIsSmooth.placeholder"
         },
         {
           "name": "witness_depth_declared_grade",
@@ -1016,14 +1021,14 @@
       "name": "clebschGordanDecomp_unconditional",
       "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
       "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 85.0,
-      "base_reason": "axiom_discharged\u2192clebschGordan_equivariant_iso_inhabited_axiom@L2",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
           "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: clebschGordan_equivariant_iso_inhabited_axiom"
+          "evidence": "closure_source=exact; weakest axiom in node closure: LieGroupRepIsSmooth.placeholder"
         }
       ],
       "bonus": [
@@ -1032,7 +1037,7 @@
           "value": 5.0
         }
       ],
-      "score": 77.2,
+      "score": 90.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -2138,11 +2143,16 @@
           "name": "axiom_closure_min_level",
           "value": 1.0,
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        },
+        {
+          "name": "unused_hypothesis",
+          "value": 0.7,
+          "evidence": "unused: hs, ht (confidence=low)"
         }
       ],
       "bonus": [],
-      "score": 100.0,
-      "dominant_factor": "none",
+      "score": 70.0,
+      "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
     {
@@ -4173,11 +4183,16 @@
           "name": "axiom_closure_min_level",
           "value": 1.0,
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        },
+        {
+          "name": "unused_hypothesis",
+          "value": 0.7,
+          "evidence": "unused: hn, hfuel (confidence=low)"
         }
       ],
       "bonus": [],
-      "score": 100.0,
-      "dominant_factor": "none",
+      "score": 70.0,
+      "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
     {
@@ -4580,6 +4595,11 @@
           "name": "axiom_closure_min_level",
           "value": 1.0,
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        },
+        {
+          "name": "unused_hypothesis",
+          "value": 0.7,
+          "evidence": "unused: hDecGe (confidence=low)"
         }
       ],
       "bonus": [
@@ -4588,8 +4608,8 @@
           "value": 5.0
         }
       ],
-      "score": 100.0,
-      "dominant_factor": "none",
+      "score": 75.0,
+      "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
     {
@@ -4628,6 +4648,11 @@
           "name": "axiom_closure_min_level",
           "value": 1.0,
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        },
+        {
+          "name": "unused_hypothesis",
+          "value": 0.7,
+          "evidence": "unused: hSmall (confidence=low)"
         }
       ],
       "bonus": [
@@ -4636,8 +4661,8 @@
           "value": 5.0
         }
       ],
-      "score": 100.0,
-      "dominant_factor": "none",
+      "score": 75.0,
+      "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
     {
@@ -4652,6 +4677,11 @@
           "name": "axiom_closure_min_level",
           "value": 1.0,
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        },
+        {
+          "name": "unused_hypothesis",
+          "value": 0.7,
+          "evidence": "unused: hpc, hSmall (confidence=low)"
         }
       ],
       "bonus": [
@@ -4660,8 +4690,8 @@
           "value": 5.0
         }
       ],
-      "score": 100.0,
-      "dominant_factor": "none",
+      "score": 75.0,
+      "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
     {
@@ -9135,9 +9165,9 @@
       "name": "baez_huerta_commutative",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
       "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 85.0,
-      "base_reason": "axiom_discharged\u2192baez_huerta_commutative_axiom@L2",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -9146,7 +9176,7 @@
         }
       ],
       "bonus": [],
-      "score": 12.8,
+      "score": 15.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -10639,32 +10669,6 @@
       "cross_reports": []
     },
     {
-      "name": "yang_mills_continuum_limit",
-      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
-      "status": "done",
-      "proof_kind": "specified",
-      "base": 30.0,
-      "base_reason": "proof_kind=specified",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.15,
-          "evidence": "closure_source=exact; weakest axiom in node closure: [open sorry in os_recon]"
-        },
-        {
-          "name": "witness_depth_declared_grade",
-          "value": 0.9,
-          "evidence": "proved at declared witness grade (pair: yang_mills_continuum_limit)"
-        }
-      ],
-      "bonus": [],
-      "score": 4.1,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": [
-        "conditional-form"
-      ]
-    },
-    {
       "name": "ContinuumLimitExists",
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
       "status": "done",
@@ -10711,6 +10715,32 @@
       "score": 20.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
+    },
+    {
+      "name": "yang_mills_continuum_limit",
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "status": "done",
+      "proof_kind": "specified",
+      "base": 30.0,
+      "base_reason": "proof_kind=specified",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 0.15,
+          "evidence": "closure_source=exact; weakest axiom in node closure: [open sorry in os_recon]"
+        },
+        {
+          "name": "witness_depth_declared_grade",
+          "value": 0.9,
+          "evidence": "proved at declared witness grade (pair: yang_mills_continuum_limit)"
+        }
+      ],
+      "bonus": [],
+      "score": 4.1,
+      "dominant_factor": "axiom_closure_min_level",
+      "cross_reports": [
+        "conditional-form"
+      ]
     },
     {
       "name": "yang_mills_continuum_limit_unconditional",
@@ -12079,111 +12109,6 @@
       "cross_reports": []
     },
     {
-      "name": "massShellMeasure",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_locality_axiom"
-        }
-      ],
-      "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
-      "name": "massShellEmbed_hasTemperateGrowth",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_locality_axiom"
-        }
-      ],
-      "bonus": [
-        {
-          "name": "stable_20_sessions",
-          "value": 5.0
-        }
-      ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
-      "name": "OneParticleSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_locality_axiom"
-        }
-      ],
-      "bonus": [
-        {
-          "name": "stable_20_sessions",
-          "value": 5.0
-        }
-      ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
-      "name": "massShellRestrictionFn_memLp",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_locality_axiom"
-        }
-      ],
-      "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
-      "name": "massShellRestriction",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_locality_axiom"
-        }
-      ],
-      "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
       "name": "freeScalarField",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
       "status": "done",
@@ -12193,37 +12118,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_locality_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
-      "cross_reports": []
-    },
-    {
-      "name": "massShellRestriction_nonzero",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
-      "factors": [
-        {
-          "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_locality_axiom"
-        }
-      ],
-      "bonus": [
-        {
-          "name": "stable_20_sessions",
-          "value": 5.0
-        }
-      ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -12236,13 +12137,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_locality_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -12255,8 +12156,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_locality_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         },
         {
           "name": "witness_depth_declared_grade",
@@ -12265,8 +12166,8 @@
         }
       ],
       "bonus": [],
-      "score": 76.5,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 90.0,
+      "dominant_factor": "witness_depth_declared_grade",
       "cross_reports": []
     },
     {
@@ -12279,8 +12180,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_locality_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -12289,8 +12190,137 @@
           "value": 5.0
         }
       ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
+      "cross_reports": []
+    },
+    {
+      "name": "massShellMeasure",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+      "status": "done",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        }
+      ],
+      "bonus": [],
+      "score": 100.0,
+      "dominant_factor": "none",
+      "cross_reports": []
+    },
+    {
+      "name": "massShellEmbed_hasTemperateGrowth",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+      "status": "done",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        }
+      ],
+      "bonus": [
+        {
+          "name": "stable_20_sessions",
+          "value": 5.0
+        }
+      ],
+      "score": 100.0,
+      "dominant_factor": "none",
+      "cross_reports": []
+    },
+    {
+      "name": "OneParticleSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+      "status": "done",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        }
+      ],
+      "bonus": [
+        {
+          "name": "stable_20_sessions",
+          "value": 5.0
+        }
+      ],
+      "score": 100.0,
+      "dominant_factor": "none",
+      "cross_reports": []
+    },
+    {
+      "name": "massShellRestrictionFn_memLp",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+      "status": "done",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        }
+      ],
+      "bonus": [],
+      "score": 100.0,
+      "dominant_factor": "none",
+      "cross_reports": []
+    },
+    {
+      "name": "massShellRestriction",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+      "status": "done",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        }
+      ],
+      "bonus": [],
+      "score": 100.0,
+      "dominant_factor": "none",
+      "cross_reports": []
+    },
+    {
+      "name": "massShellRestriction_nonzero",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+      "status": "done",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        }
+      ],
+      "bonus": [
+        {
+          "name": "stable_20_sessions",
+          "value": 5.0
+        }
+      ],
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -14251,9 +14281,9 @@
       "name": "lattice_massGap_uniform",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
       "status": "done",
-      "proof_kind": "genuine",
-      "base": 100.0,
-      "base_reason": "proof_kind=genuine",
+      "proof_kind": "specified",
+      "base": 30.0,
+      "base_reason": "proof_kind=specified",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -14262,9 +14292,11 @@
         }
       ],
       "bonus": [],
-      "score": 100.0,
-      "dominant_factor": "none",
-      "cross_reports": []
+      "score": 30.0,
+      "dominant_factor": "base(proof_kind=specified)",
+      "cross_reports": [
+        "conditional-form"
+      ]
     },
     {
       "name": "lattice_to_wightman",
@@ -15654,9 +15686,9 @@
       "name": "classical_counts_with_background_floor",
       "file": "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
       "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 40.0,
-      "base_reason": "axiom_discharged\u2192contagion.@L?",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
@@ -15670,8 +15702,8 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
-      "dominant_factor": "base(axiom_discharged\u2192contagion.@L?)",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     }
   ],
@@ -15680,21 +15712,21 @@
     "excluded_stale": 158,
     "decile_histogram": [
       80,
-      113,
+      112,
       70,
-      6,
-      34,
+      7,
+      33,
       0,
       14,
-      17,
-      28,
-      346
+      21,
+      23,
+      348
     ],
     "decile_sparkline": "\u2582\u2583\u2582 \u2581   \u2581\u2588",
-    "mean": 61.88,
+    "mean": 61.95,
     "median": 85.0,
-    "count_below_50": 303,
-    "done_count_below_50": 262,
+    "count_below_50": 302,
+    "done_count_below_50": 261,
     "ten_lowest": [
       {
         "name": "Wightman_to_OS",
@@ -15749,13 +15781,58 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-11-07T01:45:19.044059+00:00",
+    "prev_generated": "2026-11-07T07:09:18.887653+00:00",
     "prev_mean": 61.88,
-    "mean_delta": 0.0,
-    "changed": 0,
-    "new_declarations": [],
-    "removed_declarations": [],
-    "top_movers": []
+    "mean_delta": 0.07,
+    "changed": 15,
+    "new_declarations": [
+      "OneParticleSpace|PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+      "massShellEmbed_hasTemperateGrowth|PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+      "massShellMeasure|PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+      "massShellRestrictionFn_memLp|PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+      "massShellRestriction_nonzero|PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+      "massShellRestriction|PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean"
+    ],
+    "removed_declarations": [
+      "OneParticleSpace|PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "massShellEmbed_hasTemperateGrowth|PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "massShellMeasure|PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "massShellRestrictionFn_memLp|PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "massShellRestriction_nonzero|PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "massShellRestriction|PhysProof/Physics/QFT/FreeField/ScalarField.lean"
+    ],
+    "top_movers": [
+      {
+        "name": "lattice_massGap_uniform|PhysProof/Targets/MassGapFromLattice.lean",
+        "prev": 100.0,
+        "now": 30.0,
+        "delta": -70.0
+      },
+      {
+        "name": "killingForm_negative_definite|PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+        "prev": 15.5,
+        "now": 75.0,
+        "delta": 59.5
+      },
+      {
+        "name": "classical_counts_with_background_floor|PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
+        "prev": 45.0,
+        "now": 100.0,
+        "delta": 55.0
+      },
+      {
+        "name": "ext|PhysProof/Analysis/UnboundedOperator/Basic.lean",
+        "prev": 100.0,
+        "now": 70.0,
+        "delta": -30.0
+      },
+      {
+        "name": "bitmapScanLoop_postState|PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+        "prev": 100.0,
+        "now": 70.0,
+        "delta": -30.0
+      }
+    ]
   },
   "methodology": "Per-declaration composite trust: score = min(100, base \u00d7 \u03a0(penalty factors) + bonus). Multiplicative so a single fraud signal cannot be averaged away. Base from proof_kind (axiom_discharged scaled by the discharged axiom's stratification-level weight); penalties from the honesty detector reports; closure factor REUSES .axiom-stratification.json per-node closures (node-granular \u2014 over-penalizes, never under-penalizes; closure_source records exact/approx/none). Bonuses are additive, bounded, and capped at 100. Stale-provenance entries are excluded. Every score decomposes into the recorded {base, factors, bonus}. See the module docstring's false-positive profile before trusting any single low score."
 }

@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "freeScalar_schwartzTwoPointTie",
+  "message": "What it means physically: take the free massive scalar particle as the repo builds it (a Fock space, its vacuum, its energy operator). Run its clock in imaginary time, e^{-τH} instead of e^{-itH}. The overlaps between one-particle states then reproduce exactly the textbook Euclidean propagator 1/(p² + M²) with M = 2πm, and they die off as e^{-2πm τ}, the rest energy of one particle in the repo's units. The kernel checks this for the vacuum and the energy; it does not yet check that the states are the ones the field operators create. || Like confirming that a bell's ring-down matches the predic",
+  "timestamp": "2026-11-16T00:38:06.817402+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Like confirming that a bell's ring-down matches the predicted decay curve when struck with a calibrated hammer, before anyone has verified the hammer is the one in the inventory.",
+  "analogy_conf": 75,
+  "event_id": "55fd0702-49c9-43c3-b729-1b555c6b6e53",
+  "session_id": "1061",
+  "investigation_id": "claude-free-scalar-yukawa-wick-tie-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "insight",
+  "target": "exists_charFn_iff_nonneg",
+  "message": "Second review catch: 'hsymm cannot be dropped' was broader than twoPoint_symm_of_eq proves. The characteristic functional exp(-(B f f)/2) sees only the quadratic form f -> B f f, and the quadratic form forgets the antisymmetric part of B. New theorem: for ANY bilinear form, some cylindrical measure has that characteristic functional iff 0 <= B f f for all f; the witness is gaussian of the symmetric part (B + B^T)/2. So positivity is what lets the field exist, and symmetry is what lets B itself be its two-point function. || A thermometer reads only the temperature, not which way the wind turns:",
+  "timestamp": "2026-11-16T01:28:23.221398+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A thermometer reads only the temperature, not which way the wind turns: many weather maps give the same readings. Positivity decides whether any map fits the readings; symmetry decides whether your particular map can be the one that produced them.",
+  "event_id": "aef20fcd-b7f5-452c-b9d9-6b9fe90b2f3f",
+  "session_id": "1061",
+  "investigation_id": "claude-gaussian-cylindrical-minlos-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

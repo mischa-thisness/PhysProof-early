@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "wilsonTemporalGauge_transferL2_isPositive",
+  "message": "What the result means physically: step one time slice forward in a lattice gauge theory and the transfer operator is the Euclidean evolution exp(-a H). Reflection positivity is exactly the statement that this operator is positive, so that a Hamiltonian H = -(1/a) log T can exist at all. Here that is proved, for a finite set of SU(N) links in temporal gauge, for the kinetic coupling between slices and any potential; the square root A = T^(1/2) is half a time step. What is not here: the Gauss-law projection, the spatial plaquette sum itself, and anything about the gap. || A film projector whose ",
+  "timestamp": "2026-11-16T00:40:15.329338+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A film projector whose every frame is guaranteed to be a non-negative brightness map; only such a projector can be run at half speed by a unique positive half-frame.",
+  "analogy_conf": 60,
+  "event_id": "21b5615b-565d-40f7-b55f-0b5a0c720563",
+  "session_id": "1061",
+  "investigation_id": "claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

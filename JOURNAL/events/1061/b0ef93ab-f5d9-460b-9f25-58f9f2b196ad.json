@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "GaussianCylindrical.gram",
+  "message": "Two build errors with content. (1) Naming the Gram matrix 'gram' under 'open Matrix' collided with Mathlib's Matrix.gram (the inner-product Gram matrix): the elaborator saw two readings of one word and refused both; renamed to bilinGram. (2) Writing the variance as the anonymous pair <B f f, hpos f> elaborated to the subtype {r // 0 <= r} rather than NNReal, so gaussianReal 0 <...> failed to typecheck and its probability instance vanished; Real.toNNReal (B f f) with coe_toNNReal under hpos fixed it. || A dictionary with two entries under one spelling, and a parcel addressed by its contents ins",
+  "timestamp": "2026-11-16T00:26:06.870142+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "A dictionary with two entries under one spelling, and a parcel addressed by its contents instead of its label: the post office (the elaborator) returns both rather than guess.",
+  "analogy_conf": 72,
+  "event_id": "b0ef93ab-f5d9-460b-9f25-58f9f2b196ad",
+  "session_id": "1061",
+  "investigation_id": "claude-gaussian-cylindrical-minlos-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "qedTwoLoopCoeff_matches_closed_form",
+  "message": "Physically: the electron's magnetism exceeds Dirac's value by a_e = alpha/(2pi) - 0.3284789...(alpha/pi)^2 + ... ; the second number is the two-loop coefficient. Until now the project used a copied decimal for it. The kernel now computes the 1957 exact formula, with pi, ln 2 and zeta(3), and finds it within 1e-7 of the decimal. The derivation of that formula from Feynman diagrams is still cited, not proved. || The recipe card and the bakery's printed weight now agree to a ten-millionth; whether the recipe came from the right oven is still a matter of record, not proof.",
+  "timestamp": "2026-11-16T00:39:47.782720+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "The recipe card and the bakery's printed weight now agree to a ten-millionth; whether the recipe came from the right oven is still a matter of record, not proof.",
+  "analogy_conf": 75,
+  "event_id": "9e99d8f0-da8d-4c6c-bdb3-c24a221aca5c",
+  "session_id": "1061",
+  "investigation_id": "claude-qed-two-loop-closed-form-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

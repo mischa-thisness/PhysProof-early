@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "massive_holonomy_physical_eq_neg_one_iff",
+  "message": "Review pattern: a 'proved' event named an iff in m (holonomy −1 iff m = 0) that no declaration stated; only the Bloch-angle form cos χ = 0 existed. Writing the declaration exposed that the obvious hypothesis k > 0 does no work: cos(arccos(m/√(k²+m²))) = m/√(k²+m²) for all real k, m (at k = m = 0 both sides are 0), so the iff and massive_berryPhase_physical now carry no hypothesis, while massiveDiracK_eigen keeps k > 0 because sin χ = k/E needs it. The same pass replaced three flexible simps with simp only and found diracLoop_closed's N ≠ 0 superfluous. || Writing the receipt for a claim, rathe",
+  "timestamp": "2026-11-16T01:32:59.673986+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Writing the receipt for a claim, rather than quoting it, is what shows which conditions the claim actually needed",
+  "analogy_conf": 75,
+  "event_id": "683048c2-9120-4e2b-9880-6183f482eb99",
+  "session_id": "1061",
+  "investigation_id": "claude-dirac-cone-berry-phase-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

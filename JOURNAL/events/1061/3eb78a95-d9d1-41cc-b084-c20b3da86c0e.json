@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "ZeroMomentumModel.theory",
+  "message": "Stress test added after review: the in-tree pathological gapped model ZeroMomentumModel.theory (every WightmanTheory field, hasMassGap, degenerate zero eigenvalue, zero fields) also has no energy atom at E != 0. Its energy is q(p)_0, which equals p_0 on the band and 0 off it, so the level set sits in a hyperplane: Lebesgue-null (Measure.pi_hyperplane) and missing the atom at 0. So the Gaussian control does not tie to it either. Kernel-checked locally with 23 declarations on [propext, Classical.choice, Quot.sound]. The universal hypothesis PositiveEnergyAtomsVanish is still unproved. || The str",
+  "timestamp": "2026-11-16T01:30:02.504337+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The strangest instrument in the shop, one built to break a rule, still cannot hold a single pure tone; that is one more instrument checked, not a law about all instruments.",
+  "analogy_conf": 70,
+  "event_id": "3eb78a95-d9d1-41cc-b084-c20b3da86c0e",
+  "session_id": "1061",
+  "investigation_id": "claude-schwartz-spec-eigenvalue-obstruction-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

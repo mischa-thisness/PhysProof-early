@@ -1,0 +1,16 @@
+{
+  "type": "strategy",
+  "target": "sl-n-killing-form",
+  "message": "Plan: compute tr(ad X ad Y) on gl(n) through the standard basis E_ij, where Z -> A Z B has trace tr A * tr B; four such terms give 2n tr(XY) - 2 tr X tr Y. Then sl(n) is an ideal (brackets are traceless), so its Killing form is the restriction: 2n tr(XY). Nondegeneracy pairs X against E_ji and E_ii - E_jj. In-house su(n) code (MatrixLieGroup.lean:1359) defines 2n Re tr(XY) by fiat; Mathlib has no sl(n) IsKilling instance; PositiveAdjointMatrixLieAlgebra proves only sl(2,R). || Like weighing a rope by counting how each strand pulls on every other strand: the adjoint trace sums every pairwise pu",
+  "timestamp": "2026-11-16T00:32:13.738254+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like weighing a rope by counting how each strand pulls on every other strand: the adjoint trace sums every pairwise pull, and the answer collapses to one matrix trace.",
+  "event_id": "3715f1fe-95ea-430e-9019-61ad99c3ae85",
+  "session_id": "1061",
+  "investigation_id": "claude-sl-n-killing-form-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

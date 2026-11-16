@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "su3AntiHermitian_bracket",
+  "message": "First full elaboration: 5 errors, all arithmetic, none structural. Two are instructive. (1) The su(2) Fierz entries left 1/4 + (i/2)(i/2) = 0 open: the Pauli sigma_y carries the i, and the identity only closes after i^2 = -1, so the SU(2) completeness relation genuinely depends on the complex structure. (2) In the bridge X_a = -(i/2) gm_a, my linear_combination coefficient was wrong; the true residue is (i g/2)(i^2 + 1). The Killing matrix rows needed norm_num after simp for the rescaled e7 entries (3/2)(-3/2) terms. || Like a recipe that only balances once you remember that one ingredient (th",
+  "timestamp": "2026-11-16T00:28:54.391706+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "Like a recipe that only balances once you remember that one ingredient (the i) squares to minus one.",
+  "analogy_conf": 70,
+  "event_id": "cae60523-cebe-4fe9-bf81-6393dfca1376",
+  "session_id": "1061",
+  "investigation_id": "claude-su3-color-factors-fierz-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

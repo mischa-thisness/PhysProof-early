@@ -1,0 +1,17 @@
+{
+  "type": "pivot",
+  "target": "not_gaussianCharFunctionHolds_id",
+  "message": "Correction to my earlier wording: the kernel never proved 'no probability measure on l2 has identity covariance', and that sentence is false: pick a random coordinate N with P(N=n)=p_n and a fair sign eps, set x = eps p_N^(-1/2) e_N; its weak covariance is the identity (E||x||^2 = infinity). What is proved is narrower: no probability measure on l2 has a GAUSSIAN characteristic functional with identity covariance, i.e. no standard Gaussian on l2. Module desc and docstring now say exactly that and cite the counterexample. Also correcting earlier feed events: the 'point mass at 0' and 'fails with",
+  "timestamp": "2026-11-16T01:39:39.489826+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "'No bell curve can be perfectly round in infinitely many directions' is true; 'no cloud of any shape can' is not - a spiky cloud that fires one direction at a time manages it.",
+  "analogy_conf": 80,
+  "event_id": "68efae1f-6c5e-47ed-b406-69b6f6f07d30",
+  "session_id": "1061",
+  "investigation_id": "claude-ell2-gaussian-trace-class-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

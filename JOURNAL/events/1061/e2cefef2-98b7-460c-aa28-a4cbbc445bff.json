@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "WilsonTransferL2Strict.norm_row_sq",
+  "message": "Build error as content: rw [<- inner_self_eq_norm_sq_to_K] and rw [<- integral_ofReal] both failed with an EMPTY printed pattern. Cause: the lemmas are stated over a general RCLike field, so their coercion is RCLike.ofReal (and the field is an unassigned metavariable under <-), while the goal carries Complex.ofReal. Forward rewriting from the inner product side, or the C-specialised integral_complex_ofReal and @norm_sq_eq_re_inner C, resolves it. Separately exists_glue_action_pos_right timed out in whnf while one tactic block mixed set/obtain with Finset.single_le_sum over the 1536-plaquette i",
+  "timestamp": "2026-11-16T00:29:29.986394+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "A key cut for one lock brand will not turn in an identical-looking lock of another brand; the shapes match, the maker's mark does not",
+  "analogy_conf": 60,
+  "event_id": "e2cefef2-98b7-460c-aa28-a4cbbc445bff",
+  "session_id": "1061",
+  "investigation_id": "claude-wilson-transfer-strict-contraction-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

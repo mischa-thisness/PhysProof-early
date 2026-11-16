@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "im_inner_swap_neg_of_window",
+  "message": "First full-module check failed in one place: rw [inner_conj_symm] found no match because the goal's inner product carries the OneParticleSpace instance path, not the generic one (the s904 instance-path mismatch). assert_pure_kernel then reported sorryAx for that declaration, so the guard caught the elaboration hole rather than letting it ship. Fixed by stating the conjugate-symmetry identity at the OneParticleSpace instance and closing by term elaboration || A key cut for the right lock but presented through the wrong door: same shape, different hinge",
+  "timestamp": "2026-11-16T00:28:04.209624+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "A key cut for the right lock but presented through the wrong door: same shape, different hinge",
+  "analogy_conf": 60,
+  "event_id": "f799530e-3d3d-4b9a-902f-19789c304ded",
+  "session_id": "1061",
+  "investigation_id": "claude-free-scalar-timelike-noncommutation-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

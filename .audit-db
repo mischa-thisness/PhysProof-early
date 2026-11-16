@@ -1,15 +1,15 @@
 {
-  "generated": "2026-11-06T18:44:10.626398",
+  "generated": "2026-11-15T16:22:48.706668",
   "stats": {
-    "total_findings": 40,
+    "total_findings": 37,
     "critical": 0,
     "high": 0,
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 1201,
-    "files_with_findings": 15,
-    "files_clean": 1186,
+    "files_audited": 1272,
+    "files_with_findings": 14,
+    "files_clean": 1258,
     "integrity_avg": 98
   },
   "findings": [
@@ -167,24 +167,6 @@
       "declaration": "os1VanishingRate_tendsto_zero"
     },
     {
-      "type": "axiom-trace:",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 3215,
-      "declaration": "freeScalarField_locality_iff_im_massShell_inner_eq_zero"
-    },
-    {
-      "type": "axiom-trace:",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 3219,
-      "declaration": "freeScalarField_locality_iff_im_massShell_inner_eq_zero"
-    },
-    {
-      "type": "axiom-trace:",
-      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 3223,
-      "declaration": "freeScalarField_locality_iff_im_massShell_inner_eq_zero"
-    },
-    {
       "type": "axiom-trace",
       "axioms": "kernel",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean",
@@ -220,7 +202,7 @@
     },
     {
       "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,compact_simple_classification,inclPS_Spin10,inclSU5_Spin10,baez_huerta_commutative_axiom,Spin10SpinorAnomalyFreeHolds.placeholder",
+      "axioms": "propext,Quot.sound,Classical.choice,compact_simple_classification",
       "file": "PhysProof/Targets/GrandUnification.lean",
       "line": 613,
       "declaration": "grand_unified_bootstrap"
@@ -257,28 +239,28 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 966,
+      "line": 971,
       "declaration": "yang_mills_it_from_bit_of_hasMassGap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 968,
-      "declaration": "yang_mills_it_from_bit_of_hasMassGap"
-    },
-    {
-      "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 971,
-      "declaration": "yang_mills_it_from_bit_of_hasMassGap"
-    },
-    {
-      "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
       "line": 973,
+      "declaration": "yang_mills_it_from_bit_of_hasMassGap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 976,
+      "declaration": "yang_mills_it_from_bit_of_hasMassGap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 978,
       "declaration": "yang_mills_it_from_bit_of_hasMassGap"
     }
   ],
@@ -1020,6 +1002,14 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Axioms/LiveAxiomInventory.lean",
+      "id": "live_axiom_inventory",
+      "label": "Live Axiom Inventory (environment-verifiable name ledger)",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Axioms/MathLibDebt.lean",
       "id": "mathlib_debt",
       "label": "In-House Build Queue (a.k.a. Mathlib-Debt Registry)",
@@ -1044,6 +1034,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-07-11"
+    },
+    {
+      "file": "PhysProof/CategoryTheory/StacksCoreSpectralSequence.lean",
+      "id": "stacks_core_spectral_sequence",
+      "label": "StacksCore Double Complexes, Spectral Sequences & Derived Exact Couples",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
@@ -1739,6 +1738,14 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Foundations/ItFromBit/CompilerIOFree.lean",
+      "id": "bf_compiler_io_free",
+      "label": "BF Compiler Is I/O-Free",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
       "id": "bf_gap_correctness",
       "label": "Gap Correctness",
@@ -1830,6 +1837,14 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/PinnedComputation.lean",
+      "id": "bf_pinned_computation",
+      "label": "Pinned BF Computation",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/RegisterMachine.lean",
@@ -1974,7 +1989,7 @@
       "phase": 10,
       "integrity": 100,
       "findings": 1,
-      "auditDate": "2026-11-06"
+      "auditDate": "2026-11-15"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -2967,6 +2982,14 @@
       "auditDate": "2026-08-31"
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/SmoothHorizontalLift.lean",
+      "id": "smooth_horizontal_lift",
+      "label": "Smooth Matrix Horizontal Lift & Domain-Typed Semigroup",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
       "id": "unitary_bundle_lift",
       "label": "Unitary Bundle Lift (non-abelian, U(n))",
@@ -3421,6 +3444,15 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Physics/QFT/Axioms/CausalComplementBridge.lean",
+      "id": "causal_complement_bridge",
+      "label": "Causal complement = spacelike separation, two vocabularies joined",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
       "id": "causal_mixin",
       "label": "Causal order attached \u2014 the optional mixin",
@@ -3455,6 +3487,15 @@
       "phase": 6,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean",
+      "id": "lcqft_causal_locality",
+      "label": "Haag-Kastler locality at full grade, over a monoid-valued LCQFT",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean",
@@ -3494,6 +3535,16 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/SchwartzYukawaControl.lean",
+      "id": "schwartz_yukawa_o4_control",
+      "label": "O(4)-Invariant Schwartz Yukawa 2-Point Control",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-11-12"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -4538,7 +4589,25 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-11-06"
+      "auditDate": "2026-11-15"
+    },
+    {
+      "file": "PhysProof/Targets/GridAGSP.lean",
+      "id": "grid_agsp",
+      "label": "Shifted-Center Richardson Spectral Filters and Cut Schmidt Rank",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Targets/GridAGSPLocalHamiltonian.lean",
+      "id": "grid_agsp_local_hamiltonian",
+      "label": "Operator Cut-Rank Upper-Bound Rules and Grid Richardson AGSP Bounds",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -4651,7 +4720,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-11-06"
+      "auditDate": "2026-11-15"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -4662,6 +4731,24 @@
       "findings": 1,
       "contagion": 3,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Topology/StacksCoreCover.lean",
+      "id": "stacks_core_cover",
+      "label": "StacksCore Open-Cover Shrinking & Basis Refinement",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Util/AssertNativeCount.lean",
+      "id": "assert_native_axiom_count",
+      "label": "assert_native_axiom_count command",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Util/AssertNotAxiom.lean",
@@ -4703,6 +4790,24 @@
       "file": "PhysProof/Util/AxiomCooccurrence.lean",
       "id": "axiom_cooccurrence",
       "label": "axiom co-occurrence guard",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Util/HeadlineScope.lean",
+      "id": "headline_scope_command",
+      "label": "headline_scope command",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Util/PhysTagAttribute.lean",
+      "id": "phys_tag_attribute",
+      "label": "Elaborator Tag, Literature & Tier Attributes",
       "phase": 0,
       "integrity": 100,
       "findings": 0,
@@ -5025,6 +5130,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/HeadlineScopeLedger.lean",
+      "id": "headline_scope_ledger",
+      "label": "Headline scope ledger (26 pillar headlines)",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Validation/HeisenbergMetrologyTest.lean",
@@ -5806,6 +5919,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/StacksLabelFidelityTest.lean",
+      "id": "stacks_label_fidelity_test",
+      "label": "Stacks Label Fidelity (a third corpus)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Validation/TestablePrediction.lean",

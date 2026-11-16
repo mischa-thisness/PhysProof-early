@@ -1,0 +1,17 @@
+{
+  "type": "connection",
+  "target": "instIsKillingSl",
+  "message": "Tie to Yang-Mills: the in-house su(N) Killing form (MatrixLieGroup.lean:1359) was a definition, 2N Re tr(XY), with no proof that it is tr(ad ad). su_killingForm_eq_killingForm_sl now shows it equals Mathlib's genuine Killing form of sl(N, C) at the same matrices, and IsKilling (sl N C) is an instance, so Mathlib's rootSystem (Lie/Weights/RootSystem.lean) elaborates on sl(3, C) once a splitting Cartan subalgebra is supplied (checked downstream without the local bracket instance). The honest boundary: su(N) as a real Lie algebra and its base change to sl(N, C) remain the follow-up; nothing touch",
+  "timestamp": "2026-11-16T00:40:58.169472+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A translation table between the lab's notebook and the library's catalogue: the formula the lab wrote down by hand is now shown to be the catalogue's entry, which opens the catalogue's root-system shelf to SU(N)'s complexified algebra.",
+  "analogy_conf": 70,
+  "event_id": "66152bee-8310-46b6-b631-74f7223c3d12",
+  "session_id": "1061",
+  "investigation_id": "claude-sl-n-killing-form-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

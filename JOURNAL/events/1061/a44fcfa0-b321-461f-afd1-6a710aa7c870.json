@@ -1,0 +1,18 @@
+{
+  "type": "pattern",
+  "target": "glossary-review-lie-e8-octonion",
+  "message": "The reader glossary matches words, not senses. 'commutator' belongs to ccr-car, whose definition is the ring commutator AB-BA of canonical commutation relations. OctonionQuaternionCommutator means the group commutator g h g^-1 h^-1, so a reader popup there would explain the wrong object. 'Cartan' names four distinct things in this shard: the Cartan matrix, Cartan subalgebra, Cartan involution and Cartan's classification. In-memory checker controls confirm that 'E8', 'G2', 'E₈' and 'G₂' are rejected as match terms (short-match-term), while 'E8 root system' passes. Lesson: when a new mathematica",
+  "timestamp": "2026-11-16T00:54:22.013015+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "An index keyed on spelling sends someone looking up 'bank' to the riverbank chapter in a book about finance.",
+  "analogy_conf": 75,
+  "analogy_breaks": "Homonyms in a book index cost a reader one wasted lookup. A wrong popup costs more, because it supplies a confident definition of the wrong object in place.",
+  "event_id": "a44fcfa0-b321-461f-afd1-6a710aa7c870",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-review-lie-e8-octonion-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

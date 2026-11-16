@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "gaussianCharFunctionHolds_ell2",
+  "message": "Stage: local check, pending integration. For every summable v : N -> R>=0, GaussianCharFunctionHolds 0 (diagCovariance v hv) (ell2Gaussian v) on l2(N,R); #print axioms = [propext, Classical.choice, Quot.sound]. Same file, same axioms: uniqueness of that measure, E||X||^2 = sum v_n, a full GaussianMeasure (mgf field derived from the charFun identity on any Hilbert space), Cameron-Martin instantiated, and not_gaussianCharFunctionHolds_id (no probability measure on l2 has identity covariance). Not proved: non-diagonal covariances, full Sazonov necessity. || The kernel now certifies a bell curve o",
+  "timestamp": "2026-11-16T00:51:44.705536+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The kernel now certifies a bell curve over infinitely many independent directions, the first one in the tree that is not a single point.",
+  "analogy_conf": 80,
+  "event_id": "e9372c45-5825-426b-9d5d-56b9a2a07591",
+  "session_id": "1061",
+  "investigation_id": "claude-ell2-gaussian-trace-class-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

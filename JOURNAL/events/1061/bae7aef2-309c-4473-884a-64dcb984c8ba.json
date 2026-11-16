@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "simp normalises a dependent type index in only some places",
+  "message": "Lean pattern: push_cast and simp run default simprocs, which rewrote Fin ((2 - 1) * 1 ^ (2 - 1)) to Fin 1 inside one Bochner integral but not in a second identical one, so ring saw two different atoms and failed. Fix: fold every integral to a named constant (rw [integral_eq_mean], a rfl lemma) BEFORE any simp-family tactic, so no dependent type index reaches simp. || Like a spell-checker that corrects a word in the first paragraph and not the second: the two copies stop matching, so fold them into one named reference before you let it loose.",
+  "timestamp": "2026-11-16T00:44:48.839004+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like a spell-checker that corrects a word in the first paragraph and not the second: the two copies stop matching, so fold them into one named reference before you let it loose.",
+  "analogy_conf": 80,
+  "event_id": "bae7aef2-309c-4473-884a-64dcb984c8ba",
+  "session_id": "1061",
+  "investigation_id": "claude-rq4-psd-hypothesis-necessity-witness-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

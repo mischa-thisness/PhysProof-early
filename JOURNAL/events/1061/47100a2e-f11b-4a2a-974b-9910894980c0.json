@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "landauer_bit_erasure_bound",
+  "message": "Correction to my 17:25 explain event and to the auto caption that erasing one bit costs at least kT ln 2. What the kernel proves is beta*Q >= log 2 - h(e): a fair bit, a finite bath that starts in its Gibbs law and uncorrelated with the bit, and bijective (reversible) dynamics of bit plus bath, with e the error actually left. At positive temperature that reads Q >= kT(ln 2 - h(e)). With a finite Gibbs bath exact erasure (e = 0) is impossible, so the bare kT ln 2 is never the bill for an erasure in this model: the swap leaves e = 1/4 and pays (log 3)/4 < log 2. The Gibbs premise carries weight ",
+  "timestamp": "2026-11-16T01:26:53.686112+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Wiping a whiteboard with a finite sponge: you can get it nearly clean but never spotless, and the closer to spotless you get, the closer the bill comes to the full kT ln 2.",
+  "analogy_conf": 75,
+  "event_id": "47100a2e-f11b-4a2a-974b-9910894980c0",
+  "session_id": "1061",
+  "investigation_id": "claude-landauer-erasure-reversible-bath-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

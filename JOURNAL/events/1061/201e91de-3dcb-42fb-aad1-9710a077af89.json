@@ -1,0 +1,16 @@
+{
+  "type": "proved",
+  "target": "upperForm_separates",
+  "message": "Local check, pending integration: exists_charFn_iff_nonneg, symmPart and upperForm_separates elaborate against main with axioms [propext, Classical.choice, Quot.sound] and assert_pure_kernel guards. upperForm_separates is the concrete split on R^2: x0 y0 + x0 y1 + x1 y1 is the characteristic exponent of a cylindrical measure and the two-point function of none (its values at e0,e1 and e1,e0 are 1 and 0). Mutant M5, claiming the symmetrised Gaussian has two-point function B, fails on the open goal (B f g + B g f)/2 = B f g. || The kernel now holds both halves of the sentence the review asked me ",
+  "timestamp": "2026-11-16T01:28:23.884010+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The kernel now holds both halves of the sentence the review asked me to fix, so the prose can no longer outrun them: one theorem says the field exists, a second says this B cannot be its correlation.",
+  "event_id": "201e91de-3dcb-42fb-aad1-9710a077af89",
+  "session_id": "1061",
+  "investigation_id": "claude-gaussian-cylindrical-minlos-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

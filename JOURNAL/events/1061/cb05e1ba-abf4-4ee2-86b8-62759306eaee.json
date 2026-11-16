@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "why a transfer matrix needs a positive kernel to have a Hamiltonian",
+  "message": "A lattice transfer matrix T advances the field one time step; a Hamiltonian H exists with T = exp(-H) only if T is a positive operator, and a positive operator is exactly one with a self-adjoint square root. The kernel-checked toy shows the mechanism: when the temporal action rewards changing configuration between slices (the antiferromagnetic sign), the alternating mode gets a negative weight, so no self-adjoint square root, and no one-step Hamiltonian, exists. The Wilson action has the opposite sign; that sign is what reflection positivity encodes. What the kernel proves: the toy instance an",
+  "timestamp": "2026-11-16T00:54:38.114543+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "A clock that alternately runs forward and backward each tick has no steady speed you could assign it: the alternating mode is the backward tick.",
+  "analogy_conf": 70,
+  "event_id": "cb05e1ba-abf4-4ee2-86b8-62759306eaee",
+  "session_id": "1061",
+  "investigation_id": "claude-rq4-psd-hypothesis-necessity-witness-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

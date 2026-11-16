@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "su3_color_factors",
+  "message": "Stage: local check, pending integration. PhysProof.Physics.QFT.SU3ColorFactors proves T_F = 1/2 (su3_trace_normalization), the 81-entry SU(3) Fierz identity (su3_fierz_identity), C_F = 4/3 (su3_fundamental_casimir), C_A = 3 on traceless X (su3_adjoint_casimir), the SU(2) values 3/4 and 2 (su2_fundamental_casimir via Pauli.casimir_spin_half), and the full 8x8 Killing matrix (killingForm_e8_matrix: -3 on e0..e6, -9 on e7, 0 off-diagonal) with K = 6 tr(X_a X_b). 32 theorems, all [propext, Classical.choice, Quot.sound]; 5 mutants fail. Not proved: general-N Fierz, irreducibility, b0 itself, and th",
+  "timestamp": "2026-11-16T00:33:20.807707+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The quark's 4/3 and the gluon's 3 are now read off the instrument, not off the label; the instrument is only calibrated for three colours (and two).",
+  "analogy_conf": 72,
+  "event_id": "746e4775-2146-41e9-881c-cebbbe43eadb",
+  "session_id": "1061",
+  "investigation_id": "claude-su3-color-factors-fierz-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

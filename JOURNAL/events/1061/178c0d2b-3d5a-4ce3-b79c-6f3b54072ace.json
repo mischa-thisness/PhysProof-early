@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+  "message": "617-line module elaborates clean against main: CylindricalMeasure.gaussian with Gram-matrix multivariateGaussian marginals, gaussian_charFn = exp(-B f f/2), one-point law gaussianReal 0 (B f f), two-point function = B f g, continuity of charFn iff continuity of f -> B f f, and minlos_gaussian as a corollary of the in-tree minlos_extension. Controls: gaussian = diracZero iff B f f = 0 for all f; B = xy on R reproduces gaussianLine; extension is not delta_0 when B f f != 0; variance-c instance on R. 25 assert_pure_kernel guards pass. || The free-field recipe written in its most general form: han",
+  "timestamp": "2026-11-16T00:26:07.842473+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The free-field recipe written in its most general form: hand over any covariance and the oven produces the matching random field, provided the test-function kitchen is nuclear; the kitchen for real physics (Schwartz space) has not been certified nuclear in this tree yet.",
+  "analogy_conf": 76,
+  "event_id": "178c0d2b-3d5a-4ce3-b79c-6f3b54072ace",
+  "session_id": "1061",
+  "investigation_id": "claude-gaussian-cylindrical-minlos-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

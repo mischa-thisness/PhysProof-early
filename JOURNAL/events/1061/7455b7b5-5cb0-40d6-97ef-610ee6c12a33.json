@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "window_vector_exists",
+  "message": "The nonzero window vector at Delta = 2*pi*m comes from sharpness, not from a wave packet: if E([2pi m, 2pi m + eps]) were zero, HasGap would hold at 2pi m + eps (union of two null sets is null, via proj_pair_add), contradicting freeWightman_hasMassGap_iff (gap set is exactly (0, 2pi m]). Density of the finite-particle domain plus sector-wise action of the direct-sum PVM then land a nonzero window vector inside the common domain. Kernel-clean, local check. || If the cheapest seat in a theatre were never sold, the box office could honestly raise the advertised minimum price; it cannot, so somebo",
+  "timestamp": "2026-11-16T00:33:36.603584+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "If the cheapest seat in a theatre were never sold, the box office could honestly raise the advertised minimum price; it cannot, so somebody is sitting right at the bottom of the price range.",
+  "analogy_conf": 75,
+  "event_id": "7455b7b5-5cb0-40d6-97ef-610ee6c12a33",
+  "session_id": "1061",
+  "investigation_id": "claude-cpt-free-scalar-wightman-instance-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

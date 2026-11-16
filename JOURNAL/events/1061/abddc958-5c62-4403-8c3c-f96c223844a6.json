@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "Jentzsch simplicity",
+  "message": "Plan: derive hsimple of perronFrobenius_gap from IsPositivityImproving in four moves. (1) positivity-improving gives positivity-preserving, so T|f| - Tf and T|f| + Tf are a.e. nonnegative, i.e. |Tf| <= T|f|. (2) Integrate: <Tf,f> <= <T|f|,|f|>, so |w| is a top eigenvector whenever w is (Rayleigh equality forces Tx = ||T||x for any bounded T). (3) |w|+w is a nonnegative top eigenvector, hence zero or a.e. strictly positive: every top eigenvector has a strict sign. (4) Two strictly signed vectors cannot be orthogonal, so the eigenvector orthogonal to v0 inside the top eigenspace is zero. || Like",
+  "timestamp": "2026-11-16T00:18:24.415174+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like proving a tug-of-war has one winning side: if a mode could be split into a positive and a negative part, the operator would pull each part up separately, and an operator that blurs every bump over the whole space cannot keep two disjoint bumps apart.",
+  "analogy_conf": 72,
+  "event_id": "abddc958-5c62-4403-8c3c-f96c223844a6",
+  "session_id": "1061",
+  "investigation_id": "claude-jentzsch-simplicity-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

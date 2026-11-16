@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "receipt.json",
+  "message": "My receipt misreported my own error: it said two live-feed events used the wrong 0-100 confidence scale, but the feed holds three (strategy 4, code 3, insight 4). I wrote that line from memory, not from JOURNAL/events/1061. Lesson: a receipt's account of the worker's own mistakes is a claim like any other and is measured against the record, here by reading the event JSON. The receipt now names all three, and adds a limitation that the explain event's 'curved or patched space' means patched over a flat normed base, with its text cut off mid-sentence. || Writing up your own mistakes from memory ",
+  "timestamp": "2026-11-16T01:34:51.440970+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Writing up your own mistakes from memory repeats the mistake one level up; check the logbook before you write the confession.",
+  "analogy_conf": 82,
+  "event_id": "2f0561d5-1df8-4cf4-8d15-1024a7ade2b7",
+  "session_id": "1061",
+  "investigation_id": "claude-normed-atlas-special-unitary-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

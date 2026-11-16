@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "not_gaussianCharFunctionHolds_id",
+  "message": "The hard part is not building the measure but saying honestly why the hypothesis is needed. Full Sazonov necessity (any Gaussian on l2 has trace-class covariance) needs joint laws of many coordinates; what the kernel accepts today is the weak form: every probability measure on l2 has charFun(e_n) -> 1 because e_n converges weakly to 0, while a Gaussian charFun has modulus exp(-<e_n,Ce_n>/2), so eigenvalues must decay. That already rules out the identity covariance, the infinite-dimensional 'standard normal' that physics intuition keeps reaching for. || You cannot have infinitely many dice each",
+  "timestamp": "2026-11-16T00:51:59.664141+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "You cannot have infinitely many dice each rolled with the same full spread and still get a finite total; the proof shows the spreads must shrink, and leaves open how fast.",
+  "analogy_conf": 70,
+  "event_id": "995bb112-9f1f-49b0-88a6-37839e3048af",
+  "session_id": "1061",
+  "investigation_id": "claude-ell2-gaussian-trace-class-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

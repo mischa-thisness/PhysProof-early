@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "past_side_limit_false",
+  "message": "Review noted my round-1 mutants only showed a proof fails to transfer, not that the mutated claim is false. Now kernel-proved: for heavyTail = sum_n 2^-n delta_(n^2,0,0,0) (mass 2, in the cone), sum_n 2^-n exp(|eps| n^2) diverges for every eps<0, so the integral is undefined below the real boundary (Lean returns 0). Hence the past-side limit (0 vs 2) and differentiability at a real point both fail. Caveat: this refutes the Lean statements; that the real line is a natural boundary (Hadamard gap) is not formalized. || A dam holds water on one side only; with enough weight far out on the spectrum",
+  "timestamp": "2026-11-16T01:46:20.052138+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A dam holds water on one side only; with enough weight far out on the spectrum, the far side is not just lower ground, it is no ground.",
+  "analogy_conf": 7,
+  "event_id": "df1b38ba-353f-4f87-bbc1-f235be345648",
+  "session_id": "1061",
+  "investigation_id": "claude-forward-cone-laplace-boundary-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

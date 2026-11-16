@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "threeBoxCluster_region_kl_iff",
+  "message": "Three planted mutants, all refused by the kernel as they should be. M1: calling the not-eligible theorem on F's dephasing pair dies at the side condition; decide proves the not-eligible claim false for {(1,2)}. M2: the same iff with X-eligibility in place of Z-eligibility leaves the unprovable goal (not Z-elig) iff (not X-elig); the module also proves this altered iff false outright, witnessed at A = {F}. M3: feeding the identity gate to the dephasing refutation discharges the plus-column premise and stalls only on minus = -minus, so the sign flip is the hypothesis doing the work. || A smoke a",
+  "timestamp": "2026-11-16T00:42:43.054321+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "A smoke alarm is only trusted after you light a match under it: each wrong version of the theorem was tried and each was rejected for the right reason.",
+  "analogy_conf": 80,
+  "event_id": "81602246-6845-468d-8a05-63d61204fe91",
+  "session_id": "1061",
+  "investigation_id": "claude-three-box-cluster-knill-laflamme-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

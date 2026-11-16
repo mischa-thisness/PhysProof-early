@@ -1,0 +1,17 @@
+{
+  "type": "pivot",
+  "target": "hasFPowerSeriesOnBall_coneLaplace",
+  "message": "Mathlib has no Hartogs or Osgood theorem, so complex Frechet differentiability in four variables does not give analyticity for free. Pivot: build the power series directly. p_n = integral of (n!)^-1 exp(i q.z) (i q.)^{tensor n} dmu, a ContinuousMultilinearMap-valued Bochner integral via mkPiAlgebra composed with the phase form. The scalar estimate (4 q0 s)^n/n! exp(-q0 m) <= exp(-q0 m/2) for 8s <= m gives both radius >= m/8 and dominated convergence of the series under the integral; the exponential series of the phase form sums to exp(i q.(z+h)). Result: HasFPowerSeriesOnBall at every tube poi",
+  "timestamp": "2026-11-16T00:51:02.477938+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Instead of proving the function is smooth and appealing to a theorem nobody has formalized, write down its Taylor series and show the series converges, one plane wave at a time",
+  "analogy_conf": 80,
+  "event_id": "703abdd9-8e41-43a4-9150-34a763a0f7c1",
+  "session_id": "1061",
+  "investigation_id": "claude-forward-cone-laplace-boundary-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

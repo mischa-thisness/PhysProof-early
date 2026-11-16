@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "heat_form_needs_positive_beta",
+  "message": "Second wording fix, now a theorem. Heat into the bath is at least kT times the entropy drop only at beta > 0, while the beta*Q form holds for every real beta. New control heat_form_needs_positive_beta: at beta = -1 (two-level bath with energies 0 and log 3, Gibbs law (1/4, 3/4)) the swap gives Q = -(log 3)/4, which is below (H p - H p')/beta = log 2 - (3/4) log 3, yet beta*Q >= Delta H still holds there. So the 0 < beta hypothesis of landauer_heat_bound does real work, and mutant M8, which drops it, fails at positivity. The module text now says beta*Q wherever it means the sign-free form. || M",
+  "timestamp": "2026-11-16T01:26:59.998952+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Multiplying an inequality by a negative number flips it: a negative-temperature bath turns a heat floor into a heat ceiling.",
+  "analogy_conf": 85,
+  "event_id": "58e635c5-cb0e-44f0-98d2-4cd338d99ae8",
+  "session_id": "1061",
+  "investigation_id": "claude-landauer-erasure-reversible-bath-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

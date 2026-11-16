@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "mutant_controls",
+  "message": "Mutant run (META/claude-os-halfspace-bridge-2026-11-15/mutant_controls.lean, exit 1 as required): the bridge's own two proofs, Iff.rfl and an unfolding simp, were re-run against three one-edit mutants of positiveHalfSpace (closed boundary, index 1, flipped sign) and one mutant support predicate (0 <= x 0). All 8 attempts fail, and simp's residual goals show exactly where each mutant parts company: 0 < x 0 iff 0 <= x 0; 0 < x 0 iff 0 < x 1; 0 < x 0 iff x 0 < 0. The unmutated bridge in the same file elaborates with both proofs, so the failures come from the edits and not from the harness. || A k",
+  "timestamp": "2026-11-16T00:42:06.533120+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A key cut for one lock is tried on three near-copies of the lock; it turns in none of them, and it still turns in the original.",
+  "analogy_conf": 85,
+  "event_id": "46b59dab-36cf-4d7e-aee9-37cf0ae506cb",
+  "session_id": "1061",
+  "investigation_id": "claude-os-halfspace-bridge-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

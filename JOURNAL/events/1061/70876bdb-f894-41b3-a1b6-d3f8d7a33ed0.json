@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "|Tf| <= T|f|",
+  "message": "Reusable lattice pattern in Lp: to prove |T f| <= T|f| a.e. for positivity-preserving T, never split f into f+ and f- (two Lp elements, two coeFn rewrites each); apply T to |f| - f and |f| + f instead, both a.e. nonnegative by le_abs_self and neg_abs_le, then read the two inequalities off one filter_upwards with abs_le. The same move (feed |w| +/- w to the operator) drives the sign, simplicity and -||T|| arguments. Every a.e. step was one filter_upwards over Lp.coeFn_{add,sub,smul,neg,abs}; no Lp.posPart was needed except to state the w+ / w- corollaries. || Instead of weighing the winners and",
+  "timestamp": "2026-11-16T00:35:54.661364+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Instead of weighing the winners and losers separately, weigh everyone with and without the losers' debts: two nonnegative totals give the bound at once.",
+  "analogy_conf": 68,
+  "event_id": "70876bdb-f894-41b3-a1b6-d3f8d7a33ed0",
+  "session_id": "1061",
+  "investigation_id": "claude-jentzsch-simplicity-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

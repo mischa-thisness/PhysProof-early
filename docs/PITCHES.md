@@ -33,14 +33,14 @@ would have written.
 > dashboard serves. You can see, at the resolution of individual
 > theorems, exactly what is proved versus what is asserted.
 >
-> <!-- AUTO-STATE:axioms -->96 axioms<!-- /AUTO-STATE:axioms --> classified in the stratification ledger live with epistemic level + named
+> <!-- AUTO-STATE:axioms -->91 axioms<!-- /AUTO-STATE:axioms --> classified in the stratification ledger live with epistemic level + named
 > retirement plan per item. The mass gap retires when its
 > in-house construction-stack closes; the AWARENESS capstone
 > retired its four instance-specific axioms to stub-witness
 > theorems in sessions 314 and 340. Nothing is hidden.
 >
 > The author is one human (Mischa) plus one Claude (Anthropic),
-> across <!-- AUTO-STATE:session -->1060<!-- /AUTO-STATE:session --> sessions. The Claude does the typing; the structural
+> across <!-- AUTO-STATE:session -->1061<!-- /AUTO-STATE:session --> sessions. The Claude does the typing; the structural
 > decisions are joint. Every commit is co-authored.
 
 **The ask.** Read `physproof.thisness.us` or any single Lean file.
@@ -76,7 +76,7 @@ it claims about itself.
 > names the in-house file + LOC. Charter document at
 > `docs/YANG-MILLS-CONSTRUCTION.md`.
 >
-> Second, a validation benchmark. <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> rows across 7
+> Second, a validation benchmark. <!-- AUTO-STATE:experiments -->373<!-- /AUTO-STATE:experiments --> rows across 7
 > domains record apparatus measurements, fitted inputs, computations
 > and exact references. Registered theorems prove interval containment
 > or exclusion under explicit model bounds; some rows have no registered
@@ -92,7 +92,7 @@ it claims about itself.
 
 **The ask.** If a physical claim downstream of your work depends
 on a Lean module we have formalised, cite it. If you can
-challenge one of the <!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> benchmark rows, bring the
+challenge one of the <!-- AUTO-STATE:experiments -->373<!-- /AUTO-STATE:experiments --> benchmark rows, bring the
 source, uncertainty convention and model assumption that changes the
 comparison. A recorded exclusion can expose a useful approximation limit;
 it does not automatically mean the physical theory is false.
@@ -112,7 +112,7 @@ about it" framings.
 > PhysProof is a long-running formalisation project on the
 > boundary of physics and computer science. The collaboration is
 > one human, one AI; the AI is Anthropic's Claude. The pace is
-> <!-- AUTO-STATE:session -->1060<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
+> <!-- AUTO-STATE:session -->1061<!-- /AUTO-STATE:session --> sessions since March 2026. The output is a Lean 4
 > library, a public dashboard, and <!-- AUTO-STATE:papers -->24<!-- /AUTO-STATE:papers --> companion papers
 > (beginning with *The Participatory Proof* [AWARENESS], *The In-Verse
 > Elephant* [in reply to Curt Jaimungal], *Validation as Proof*
@@ -125,13 +125,13 @@ about it" framings.
 > have probably seen:
 >
 > We publish honest counts. Of <!-- AUTO-STATE:counts:total -->865<!-- /AUTO-STATE:counts:total --> typechecking declarations,
-> the honest headline is <!-- AUTO-STATE:counts:headline -->650 = 567 genuine + 21 specified + 62 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->,
+> the honest headline is <!-- AUTO-STATE:counts:headline -->650 = 570 genuine + 22 specified + 58 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->,
 > with <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck attackable targets and <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design admissions
 > (do-not-discharge by policy). The dashboard's "proved" pill opens a
 > modal showing this breakdown live. We refuse the headline
 > count "proofs done."
 >
-> We publish our axioms. <!-- AUTO-STATE:axioms -->96 axioms<!-- /AUTO-STATE:axioms --> classified, each at one of four
+> We publish our axioms. <!-- AUTO-STATE:axioms -->91 axioms<!-- /AUTO-STATE:axioms --> classified, each at one of four
 > epistemic levels, each with a named retirement plan. The
 > Mathlib-debt axiom registry is at
 > `PhysProof/Axioms/MathLibDebt.lean`.

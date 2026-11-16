@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "PhysProof.transferMatrix vs temporalTransfer",
+  "message": "Reading MassGapFromLattice for the scope note surfaced how differently the two slice operators are built. PhysProof.transferMatrix: abstract compact simple G with a supplied trace, d = 4, temporal links Haar-integrated (the Gauss-law step), no spatial action, a plain function on TimesliceHilbert, and an exponent -beta * temporalPlaquetteAction beta ... where temporalPlaquetteAction already multiplies by beta, so the coupling enters squared. temporalTransfer here: concrete SU(N), temporal gauge (links fixed to 1, no Gauss law), spatial half-weights, a continuous linear map with positivity and a",
+  "timestamp": "2026-11-16T01:29:18.064625+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two maps of the same coastline drawn by different surveyors: one includes the tides but was never checked for consistency, the other is surveyed carefully but only at low tide.",
+  "analogy_conf": 70,
+  "event_id": "35605f30-1c40-46e9-a0f2-b619d8384954",
+  "session_id": "1061",
+  "investigation_id": "claude-wilson-temporal-gauge-transfer-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "fluctuationTransfer_ne_zero",
+  "message": "What the kernel now knows: at zero coupling the lattice forgets everything across the reflection cut, and the operator only measures the average (a rank-one projection). Switch on any beta>0 with a genuinely non-abelian group (N>=2) and the cut starts to carry information: there are mean-zero fluctuations on one side that the operator does not kill. Three of the four statements (mean below one, not the projection, norm below one) are only about the raw weight being smaller than one somewhere; rescale by the partition function and they disappear. The fourth, Q T Q != 0, survives every rescaling",
+  "timestamp": "2026-11-16T00:29:09.316189+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Two rooms with a wall: at beta=0 only the average temperature leaks through; at beta>0 the pattern of warm and cold spots starts to leak too",
+  "analogy_conf": 60,
+  "event_id": "de2e5b5f-4d83-48a3-9209-d904c3422948",
+  "session_id": "1061",
+  "investigation_id": "claude-wilson-transfer-strict-contraction-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

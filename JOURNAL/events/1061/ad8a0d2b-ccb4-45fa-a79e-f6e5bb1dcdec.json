@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "landauer_bit_erasure_bound",
+  "message": "What the result means physically: wiping a memory bit is not free because microscopic physics never merges two states into one. If the bit becomes more certain, that uncertainty has to go somewhere, and in a bath at temperature T it shows up as at least kT(ln 2 - h(e)) of heat, where e is how often the wipe fails. The kernel proves this for any finite classical system and bath with reversible dynamics. The lab supplies whether a real bead in an optical trap is modelled by such a system; Validation/LandauerTest.lean still holds the measured numbers, untouched || Squeezing a sponge dry over a wa",
+  "timestamp": "2026-11-16T00:25:28.420386+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Squeezing a sponge dry over a warm floor: the water does not vanish, it soaks into the floor, and drying the sponge completely would need an infinitely large floor",
+  "analogy_conf": 72,
+  "event_id": "ad8a0d2b-ccb4-45fa-a79e-f6e5bb1dcdec",
+  "session_id": "1061",
+  "investigation_id": "claude-landauer-erasure-reversible-bath-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

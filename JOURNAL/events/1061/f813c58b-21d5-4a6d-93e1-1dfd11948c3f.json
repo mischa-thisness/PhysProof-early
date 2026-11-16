@@ -1,0 +1,18 @@
+{
+  "type": "error",
+  "target": "NormedAtlasSpecialUnitary.trace_fderiv_mul_star_eq_zero",
+  "message": "Build error worth keeping: simpa closed nothing when composing the frame derivative along the line tau -> u(x + tau v). The composed HasDerivAt carried the L2-operator-norm instances (Matrix.instL2OpNormedAddCommGroup.toAddCommGroup, NormedSpace.complexToReal) while the stated goal, elaborated without a norm in sight, picked Matrix.addCommGroup / instTopologicalSpaceMatrix. They are defeq but not syntactically equal, and simpa's closing step does not unfold instances. Fix: rewrite zero_smul/add_zero in the hypothesis and close with exact, which checks at default transparency. || Two keys cut f",
+  "timestamp": "2026-11-16T00:50:22.794185+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "Two keys cut from the same blueprint by different locksmiths: they open the same door, but a guard who compares keys by their stamped maker's mark refuses one of them.",
+  "analogy_conf": 62,
+  "analogy_breaks": "defeq instances are not merely compatible; they reduce to the same term, which is why exact succeeds where a syntactic matcher fails",
+  "event_id": "f813c58b-21d5-4a6d-93e1-1dfd11948c3f",
+  "session_id": "1061",
+  "investigation_id": "claude-normed-atlas-special-unitary-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}
