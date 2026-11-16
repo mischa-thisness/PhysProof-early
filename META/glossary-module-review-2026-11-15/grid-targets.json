@@ -1,0 +1,1453 @@
+{
+  "schema_version": 1,
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-review-grid-targets-2026-11-15",
+  "author": "Claude Code worker (Opus 5.5)",
+  "base_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "scope": "Coverage review of the Targets grid modules (Targets/Grid*, the GridIsoperimetry shards, LatticeGapStatementAuditTargets) that check-glossary-coverage.py reports as new-module-review findings at the base revision, plus the three paths under the inert 'modules' key of glossary-coverage.json and the new PhysProof/Targets/GridIsoperimetry source-domain record. Each record was written from the module header and main statements at the base revision. required_concepts lists only entry ids that exist at the base revision; concepts with no entry are listed in missing_concepts instead of being mapped to a near neighbour. This records vocabulary requirements, not scientific verification, kernel replay or a change to any dashboard file; the integrator applies module_inventory and source_domains.",
+  "inputs": {
+    "glossary_entries_sha256": "b96fbef53ca5fca4b45795692eeaed39dbf60058cbc8f443216afb37143ec253",
+    "coverage_map_sha256": "a18cca479c69b84fef9caa337ea5577b34fa3bf93b7bcdd759ec3d83bdddcc5a",
+    "checker_sha256": "8c1cf128875bcf43bdcac1854542a9f37af891baed91bb195a1f8123ccf4e2bb",
+    "shard_rule": "paths at base matching ^PhysProof/Targets/(Grid[^/]*\\.lean|GridIsoperimetry/[^/]+\\.lean|LatticeGapStatementAuditTargets\\.lean)$ that are absent from module_inventory"
+  },
+  "summary": {
+    "gate_findings_in_shard": 64,
+    "stray_modules_key_paths": 3,
+    "stray_paths_outside_shard_findings": [
+      "PhysProof/Physics/Quantum/GridDiagonalGround.lean"
+    ],
+    "module_records": 65,
+    "source_domain_records": 1,
+    "distinct_existing_entries_used": 38,
+    "existing_entries_used": [
+      "born-rule",
+      "cheeger",
+      "circuit-boundary-budget",
+      "compact-simple-lie-group",
+      "connectivity",
+      "continuum-limit",
+      "cptp-map",
+      "density-operator",
+      "edge-isoperimetric-inequality",
+      "eigenvalue-eigenvector",
+      "entanglement",
+      "entanglement-area-law",
+      "ghz",
+      "ground-state-vacuum",
+      "hamiltonian",
+      "hilbert-tensor-product",
+      "kernel-pure",
+      "lattice-gauge",
+      "logarithm",
+      "mass-gap",
+      "mutual-information",
+      "observable-selfadjoint",
+      "orthogonal-projection",
+      "pauli-matrices",
+      "positive-semidefinite",
+      "quantum-product-state",
+      "quantum-state",
+      "qubit",
+      "schmidt-decomposition",
+      "self-adjoint-operator",
+      "spectral-gap",
+      "spectral-theorem",
+      "strong-subadditivity",
+      "trace",
+      "transfer-matrix",
+      "unitary-operator",
+      "vn-entropy",
+      "weyl-eigenvalue-continuity"
+    ],
+    "missing_concepts": 14,
+    "missing_concepts_high_priority": [
+      "maximally-entangled-state",
+      "parent-hamiltonian",
+      "povm",
+      "quantum-error-correcting-code"
+    ],
+    "modules_with_a_missing_concept": 60,
+    "modules_fully_covered_by_existing_entries": [
+      "PhysProof/Physics/Quantum/GridDiagonalGround.lean",
+      "PhysProof/Targets/GridBoxSupportObstruction.lean",
+      "PhysProof/Targets/GridCheeger.lean",
+      "PhysProof/Targets/GridCheegerProfile.lean",
+      "PhysProof/Targets/GridHalfCut.lean"
+    ],
+    "gate_effect_if_applied": "Adding the 65 paths to module_inventory and the source_domains record removes 64 new-module-review findings in this shard, the GridDiagonalGround finding and the unmapped-domain finding for PhysProof/Targets/GridIsoperimetry (66 of 408 hard findings at base). The gate does not read required_concepts or missing_concepts."
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Physics/Quantum/GridDiagonalGround.lean",
+      "sha256": "ac7e0b4b85f07a5164ad389ee91afecada0d26d7d46ffe3ffa61fc1967ce6f29",
+      "lines": 140,
+      "required_concepts": [
+        "quantum-product-state",
+        "ground-state-vacuum",
+        "vn-entropy",
+        "hamiltonian",
+        "entanglement",
+        "entanglement-area-law"
+      ],
+      "coverage_rationale": "A normalized unique ground of a configuration-diagonal grid matrix is one computational product vector up to phase, so every regional entropy is zero; no gap, locality, Hermiticity or dimension premise is used and complex diagonals are allowed. Diagonal in computational coordinates, not a spectral basis; degenerate diagonal grounds can be entangled (zero-operator Bell control), and this restricted class does not resolve the general 2-D area-law target.",
+      "missing_concepts": []
+    },
+    {
+      "path": "PhysProof/Targets/GridAGSP.lean",
+      "sha256": "f25e36466a0be1e36ae0ab6dd3596a81a9540853c7ab8604934d3541dd50e037",
+      "lines": 2525,
+      "required_concepts": [
+        "spectral-gap",
+        "hamiltonian",
+        "ground-state-vacuum",
+        "self-adjoint-operator",
+        "schmidt-decomposition",
+        "weyl-eigenvalue-continuity",
+        "vn-entropy",
+        "entanglement-area-law"
+      ],
+      "coverage_rationale": "Richardson polynomial spectral filters for a Hermitian grid Hamiltonian with a unique ground state and a full-system gap, cut Schmidt-rank predicates, the IsCutOperatorAGSP definition with satisfying and rejecting controls, and a delta > 0 entropy bound S(A) <= log D + 2 q^|A| sqrt(4 eps) via Holder continuity and Weyl's inequality. The delta = 0 case assumes the area scaling through the rank D, and the 2026-11-14 integration note says the positive-delta bound never beats the volume bound on any repository instance; uniform_area_law_unconditional is untouched.",
+      "missing_concepts": [
+        "approximate-ground-state-projector",
+        "entropy-continuity"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridAGSPLocalHamiltonian.lean",
+      "sha256": "b58915804d385fb04801c2e3769d3d12f930b994e52c0f3b18c2f24fa0f87b4a",
+      "lines": 1584,
+      "required_concepts": [
+        "schmidt-decomposition",
+        "hilbert-tensor-product",
+        "hamiltonian",
+        "spectral-gap",
+        "vn-entropy",
+        "weyl-eigenvalue-continuity",
+        "entanglement-area-law"
+      ],
+      "coverage_rationale": "Upper-bound rules for operator cut Schmidt rank across (A, A^c) and degree-m Richardson AGSP certificates whose rank is derived from IsGridHamiltonian through the crossing edges, with L = 2 and L = 3 controls below the generic ceiling (6 and 10 of 16; 6 and 18 of 256). With bandwidth 3 L^2 J the degree must grow with the volume L^2, so the composed entropy bound is not an area law; the near-eps existence result follows from the volume bound alone.",
+      "missing_concepts": [
+        "approximate-ground-state-projector"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridAllStateAreaObstruction.lean",
+      "sha256": "2c55bdd719d3076665c27212e52399acfb2215e0bef9ade02e7beee85a8cb8a5",
+      "lines": 92,
+      "required_concepts": [
+        "entanglement-area-law",
+        "edge-isoperimetric-inequality",
+        "vn-entropy",
+        "qubit"
+      ],
+      "coverage_rationale": "For every even side 2n a normalized qubit grid state has half-grid entropy (log 2 / 2) boundary^2, so no fixed linear coefficient bounds the entropy of every state. The vectors pair basis configurations across the cut; No Hamiltonian, ground-state or gap hypothesis or preparation-depth claim is made, and UniformAreaLaw is neither proved nor refuted.",
+      "missing_concepts": [
+        "maximally-entangled-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridBellLayer.lean",
+      "sha256": "cd2f3bdae0ad313b8032a5bd0840599bb8630a02d7baf7d44f8ded1c4244c521",
+      "lines": 164,
+      "required_concepts": [
+        "hamiltonian",
+        "ground-state-vacuum",
+        "spectral-gap",
+        "density-operator",
+        "vn-entropy",
+        "unitary-operator",
+        "qubit"
+      ],
+      "coverage_rationale": "Canonical Bell gates on pairwise-disjoint qubit edges give, on each selected edge, exactly the pure Bell reduction with endpoint entropies log 2; the output is the unique ground state of the explicit onsite/edge model (terms bounded by two, gap lower bound one), giving arbitrarily large finite local gapped examples. No additive entropy formula for a cut meeting several pairs is asserted here.",
+      "missing_concepts": [
+        "maximally-entangled-state",
+        "parent-hamiltonian"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridBellLayerEntropy.lean",
+      "sha256": "baee209444b2cc711a4a9a0686ba005fbbdd229860b1aeabcc1ba55488a8bdec",
+      "lines": 247,
+      "required_concepts": [
+        "vn-entropy",
+        "circuit-boundary-budget",
+        "entanglement-area-law",
+        "density-operator",
+        "spectral-gap"
+      ],
+      "coverage_rationale": "Each selected Bell pair crossing a cut contributes exactly log 2 and the others zero, so this local gapped Bell-layer class obeys S(A) <= log 2 boundary(A). A result for this class only, not for arbitrary gapped ground states or general circuits.",
+      "missing_concepts": [
+        "maximally-entangled-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridBoxSupportObstruction.lean",
+      "sha256": "0a20b371759533e3c60b50a98f8b0cdd0690d850af310bc03038c4496d3c6c04",
+      "lines": 167,
+      "required_concepts": [
+        "edge-isoperimetric-inequality"
+      ],
+      "coverage_rationale": "Finite-set support facts behind the box hypotheses of the isoperimetry hierarchy: if F and G are disjoint and G meets every row and column, any Cartesian box containing F^c is the whole grid, so independent complement boxes do not escape the obstruction. No entropy, Hamiltonian or area-law conclusion; holds for the empty grid as well.",
+      "missing_concepts": []
+    },
+    {
+      "path": "PhysProof/Targets/GridCheeger.lean",
+      "sha256": "ee4c90a1c0454ef74d9df445ad44112334a73d7e3d171deaaf03309144f6a7e4",
+      "lines": 262,
+      "required_concepts": [
+        "edge-isoperimetric-inequality",
+        "cheeger",
+        "vn-entropy",
+        "mutual-information",
+        "entanglement-area-law"
+      ],
+      "coverage_rationale": "Row fibres give the finite-grid inequality min(|A|, |A^c|) <= floor(L/2) boundary(A), hence all-state entropy and summed-boundary mutual-information bounds with coefficient floor(L/2) log q, attained by floor-half strips for L >= 2 (iff characterization). The coefficient grows with L, so this is an exact finite-size bound, not a size-independent area law. The 'Cheeger' here is vertex-count edge expansion: the cheeger entry's degree-normalized constant and its lambda_2 inequality are not used.",
+      "missing_concepts": []
+    },
+    {
+      "path": "PhysProof/Targets/GridCheegerProfile.lean",
+      "sha256": "45bd14d87a83c75d90c2d6d834f2c62ee0be41127c72b4c4b8a85a9bf7b65413",
+      "lines": 210,
+      "required_concepts": [
+        "cheeger",
+        "edge-isoperimetric-inequality"
+      ],
+      "coverage_rationale": "Arithmetic leaf: for L row counts in {0..L}, the smaller of the total and its complement is at most floor(L/2) times (mixed rows plus the range of counts), with natural-number floor and truncated subtraction. The conversion to the grid edge boundary is done in GridCheeger; no spectral Cheeger inequality, entropy or Hamiltonian appears.",
+      "missing_concepts": []
+    },
+    {
+      "path": "PhysProof/Targets/GridCircuitDepthLowerBound.lean",
+      "sha256": "f7efce79fb3feb262ea8a61c311ec3af4687be7a45d11e865e58fcd1854bb788",
+      "lines": 205,
+      "required_concepts": [
+        "circuit-boundary-budget",
+        "vn-entropy",
+        "unitary-operator",
+        "hilbert-tensor-product",
+        "entanglement"
+      ],
+      "coverage_rationale": "Layers are lists of nearest-neighbour unitary gates with disjoint supports; exactly preparing the maximally entangled half-grid state on a 2n x 2n qubit grid from arbitrary pure factors across the cut needs at least n^2 crossing gates and depth >= L/4. Exact preparation only: no algorithm, approximation guarantee, Hamiltonian or gap, and the gapped area-law target is unchanged.",
+      "missing_concepts": [
+        "quantum-circuit-depth",
+        "maximally-entangled-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridCircuitDepthRobustness.lean",
+      "sha256": "4792ad402e7a75052e227c6a3890338a200788ef8b767ee271fbeab09dc3f08c",
+      "lines": 100,
+      "required_concepts": [
+        "vn-entropy",
+        "circuit-boundary-budget",
+        "unitary-operator"
+      ],
+      "coverage_rationale": "For q >= 2 and depth bound D a normalized state on the side 4D + 2 grid stays a positive vector-norm distance from every depth-<= D layered output, by an entropy gap and qualitative entropy continuity. The radius is not explicit and has no lattice-uniform or rate bound; no compactness of gate families, Hamiltonian or gap is used.",
+      "missing_concepts": [
+        "quantum-circuit-depth",
+        "entropy-continuity",
+        "quantum-fidelity",
+        "qudit"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridGapOnlyAreaObstruction.lean",
+      "sha256": "05dc339c2c8f968139707b2355b35efceeecf8472aaf9bb7f37ed322a6083a98",
+      "lines": 99,
+      "required_concepts": [
+        "entanglement-area-law",
+        "spectral-gap",
+        "ground-state-vacuum",
+        "self-adjoint-operator",
+        "vn-entropy",
+        "mutual-information"
+      ],
+      "coverage_rationale": "Normalized grid states with growing cut entropy have explicit Hermitian parent matrices of global operator norm at most one, unique ground energy zero and full-system gap one, defeating every linear coefficient for entropy and complementary mutual information. The parents are unrestricted global operators: no onsite/edge locality is assumed, so UniformAreaLaw, whose hypotheses are grid-local, is not refuted. This is the precise sense of 'a gap alone does not give an area law'.",
+      "missing_concepts": [
+        "parent-hamiltonian"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridHalfCut.lean",
+      "sha256": "6e91bbd84bb4a4750d424ddb40684b3c01dfda8e9e40aba79ce0e5bb0a12f20d",
+      "lines": 154,
+      "required_concepts": [
+        "edge-isoperimetric-inequality"
+      ],
+      "coverage_rationale": "Geometry only: the first n rows of the open 2n x 2n grid have 2n^2 sites on each side and 2n crossing edges, so 2 min(|A|, |A^c|) <= boundary^2 is attained at every positive even side and no lattice-size-uniform linear volume bound holds. Neither proves nor refutes uniform_area_law_unconditional.",
+      "missing_concepts": []
+    },
+    {
+      "path": "PhysProof/Targets/GridIsoperimetry/AbsorptionAndTests.lean",
+      "sha256": "4722f74988ad4af6e6a57c0ce4b915d9c5910118b874089f46497bc3cc2c5906",
+      "lines": 3960,
+      "required_concepts": [
+        "vn-entropy",
+        "mutual-information",
+        "edge-isoperimetric-inequality"
+      ],
+      "coverage_rationale": "Binary symmetric-difference, relative-complement, intersection and union perturbation stability, and lattice-absorption sharpening of CMI and tripartite-information bounds on proper boxes, with L = 2 Bell-state tests and controls. Every unit vector on the finite open grid; No Hamiltonian, ground-state or gap hypothesis.",
+      "missing_concepts": [
+        "conditional-mutual-information",
+        "tripartite-information"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridIsoperimetry/CircuitAndFamilies.lean",
+      "sha256": "ab06604c9a0c176c6eebc7be18c0e70467e0bdea434d28deacc1f4fd51b523d7",
+      "lines": 5193,
+      "required_concepts": [
+        "circuit-boundary-budget",
+        "quantum-product-state",
+        "vn-entropy",
+        "mutual-information",
+        "edge-isoperimetric-inequality",
+        "entanglement-area-law"
+      ],
+      "coverage_rationale": "Lifts the bounded-use circuit bound (2 D log q per unit of boundary for states prepared from a basis product by edge circuits using each edge at most D times) to unions, finite and multi-family indexed unions, and combines it with the geometric box/every-line bounds into joint entropy, mutual-information, CMI and tripartite hierarchies. Linear only for that circuit-prepared class or for width-weighted geometric classes; not a gapped-ground-state area law.",
+      "missing_concepts": [
+        "conditional-mutual-information",
+        "tripartite-information"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridIsoperimetry/Core.lean",
+      "sha256": "6943ae64ab9b61416c8a1208c86f9ab11a2a95f249d8dfe3216bd352ace30757",
+      "lines": 3904,
+      "required_concepts": [
+        "edge-isoperimetric-inequality",
+        "vn-entropy",
+        "mutual-information",
+        "entanglement-area-law",
+        "connectivity"
+      ],
+      "coverage_rationale": "Proves 2 min(|A|, |A^c|) <= boundary(A)^2 on the open L x L grid and the all-state law S(A) <= (log q / 2) boundary^2 for every unit vector, then cut-connectedness (boundary zero iff empty or full), boundary submodularity, symmetric-difference identities, mutual-information, conditional-entropy, CMI and tripartite-information definitions with boundary-squared bounds, and width-weighted linear bounds for no-full-line or every-line regions. Uniform in L but quadratic in the boundary; No Hamiltonian, ground-state or gap hypothesis; uniform_area_law_unconditional is untouched.",
+      "missing_concepts": [
+        "conditional-mutual-information",
+        "tripartite-information"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridIsoperimetry/PerturbationStability.lean",
+      "sha256": "7c26a876a8aa1bbc55bee6db5c7d76aaff3575525972b746902f79cb8c03e776",
+      "lines": 4292,
+      "required_concepts": [
+        "vn-entropy",
+        "mutual-information",
+        "strong-subadditivity",
+        "edge-isoperimetric-inequality"
+      ],
+      "coverage_rationale": "Region and conditioner perturbation stability: entropy, mutual information, conditional entropy, CMI and tripartite information change by amounts bounded through symmetric-difference cardinalities and singleton entropies (union subadditivity from entropy submodularity), with indexed-union and finite-intersection versions and a co-box Loomis-Whitney transport. Every unit vector; No Hamiltonian, ground-state or gap hypothesis.",
+      "missing_concepts": [
+        "conditional-mutual-information",
+        "tripartite-information",
+        "loomis-whitney-inequality"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridIsoperimetry/SeparateBoxUnions.lean",
+      "sha256": "271a9afb5bb3943ec748289494648dfedfdb86a8d956459be6a7d5c4b94a6c01",
+      "lines": 5478,
+      "required_concepts": [
+        "vn-entropy",
+        "mutual-information",
+        "strong-subadditivity",
+        "edge-isoperimetric-inequality"
+      ],
+      "coverage_rationale": "Hypothesis-free narrow-box four-partition CMI via disjointness, separate-box and dual every-line multi-family union entropy, mutual-information, CMI and tripartite hierarchies (using entropy submodularity), with L = 2 controls. Geometry-restricted finite-grid bounds for every unit vector; No Hamiltonian, ground-state or gap hypothesis and no linear gap-only area law.",
+      "missing_concepts": [
+        "conditional-mutual-information",
+        "tripartite-information"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridLayerEntropy.lean",
+      "sha256": "8d54c6fd94167773e53bde5b89b20ccd76bceaedd91294d17eb1ac8b6f0326f1",
+      "lines": 314,
+      "required_concepts": [
+        "circuit-boundary-budget",
+        "quantum-product-state",
+        "vn-entropy",
+        "unitary-operator",
+        "hamiltonian",
+        "ground-state-vacuum",
+        "spectral-gap"
+      ],
+      "coverage_rationale": "Arbitrary unitaries on one layer of disjoint edges acting on a basis product vector contribute at most log q per selected crossing edge, a sharp coefficient for that class, whose outputs are unique gapped ground states of the GridLayerGround model. Product inputs and one layer only; no extension to entangled cut-product inputs, multiple layers or general gapped ground states.",
+      "missing_concepts": [
+        "parent-hamiltonian"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridLayerGround.lean",
+      "sha256": "118ebe6e3bb116d91ec5d0657f79bc0e7e3eb203bf3e363338025b81cc667f9e",
+      "lines": 285,
+      "required_concepts": [
+        "hamiltonian",
+        "ground-state-vacuum",
+        "spectral-gap",
+        "unitary-operator",
+        "quantum-product-state",
+        "circuit-boundary-budget"
+      ],
+      "coverage_rationale": "Conjugating the product Hamiltonian by one disjoint edge layer gives an explicit onsite/edge Hamiltonian with each term of norm at most two whose unique ground state (energy zero, gap lower bound one) is the executed vector, which obeys 2 log q boundary. One disjoint layer only; the bound two is per term, not for the total Hamiltonian, and no general gapped area law is asserted.",
+      "missing_concepts": [
+        "parent-hamiltonian"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridLayerOrder.lean",
+      "sha256": "0eb3197f2f2f64e9489ce5266a35b304f157a6ca8b583fc25ae3c30a3491f3be",
+      "lines": 141,
+      "required_concepts": [
+        "unitary-operator",
+        "hilbert-tensor-product"
+      ],
+      "coverage_rationale": "Operators on disjoint sites commute, so permuting gates inside a valid EdgeLayer leaves the executed vector unchanged for every input; layers themselves stay ordered and overlapping gates in different layers need not commute. A scheduling lemma for the depth bounds, with no preparation or ground-state claim.",
+      "missing_concepts": [
+        "quantum-circuit-depth"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridQuditAreaObstruction.lean",
+      "sha256": "1f4d417f1a8b9be46669dc8e6e77e032200b0d8e923ad0e8b6357159e7e349eb",
+      "lines": 165,
+      "required_concepts": [
+        "entanglement-area-law",
+        "edge-isoperimetric-inequality",
+        "vn-entropy",
+        "mutual-information"
+      ],
+      "coverage_rationale": "For every fixed local dimension q >= 2 the balanced maximal state on the 2n x 2n grid attains entropy (log q / 2) boundary^2 and complementary mutual information log q boundary^2, defeating any linear all-state coefficient for entropy or disjoint-region mutual information. Actual normalized vectors; No Hamiltonian, ground-state or gap hypothesis; the gapped target is unchanged.",
+      "missing_concepts": [
+        "qudit",
+        "maximally-entangled-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridQuditCircuitDepth.lean",
+      "sha256": "224e82b7687d7efdb8f796c2958de428ac476d25d0293530ed7de38d87f2e2e8",
+      "lines": 157,
+      "required_concepts": [
+        "circuit-boundary-budget",
+        "vn-entropy",
+        "unitary-operator"
+      ],
+      "coverage_rationale": "The same crossing-gate and depth lower bounds for every local dimension q >= 2, since target entropy and per-gate allowance both scale with log q; for each depth D the side 4D + 2 grid has a state no depth-<= D circuit prepares exactly. Preparation necessities only, with no synthesis, approximation, Hamiltonian or gap statement.",
+      "missing_concepts": [
+        "quantum-circuit-depth",
+        "qudit",
+        "maximally-entangled-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridStripSharpness.lean",
+      "sha256": "ebba9414c47be5f3f021a09953bfd09cc5820f34c361f04fd45ca81e546f4bfb",
+      "lines": 204,
+      "required_concepts": [
+        "edge-isoperimetric-inequality",
+        "vn-entropy",
+        "mutual-information",
+        "entanglement-area-law"
+      ],
+      "coverage_rationale": "Proper row-prefix strips of width k with 2k <= L have L crossing edges, and an actual normalized state attains entropy (k log q) boundary and complementary mutual information (2k log q) boundary, matching the all-state upper bound on these strips, including unbalanced cuts. The coefficient grows with k; No Hamiltonian, ground-state or gap hypothesis or preparation circuit.",
+      "missing_concepts": [
+        "maximally-entangled-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridSwapBoundary.lean",
+      "sha256": "9c79eaab95fc96ae4248626d311226a47d2e25c9e8b3f3b82b81f6987a9c391d",
+      "lines": 279,
+      "required_concepts": [
+        "circuit-boundary-budget",
+        "vn-entropy",
+        "quantum-product-state",
+        "entanglement",
+        "qubit"
+      ],
+      "coverage_rationale": "On the 4x4 qubit grid, four disjoint middle SWAPs on an internally entangled cut-product input give entropy 8 log 2 = 2 log 2 boundary, saturating the factor-two geometric boundary bound. One layer on a non-basis input; no Hamiltonian, gap or two-layer preparation claim.",
+      "missing_concepts": [
+        "maximally-entangled-state",
+        "quantum-circuit-depth"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridSwapSharpness.lean",
+      "sha256": "cbc45d9e2a0e1b83e010a79ba96ab367098d398a4cfe82068030d11d54222bf6",
+      "lines": 257,
+      "required_concepts": [
+        "circuit-boundary-budget",
+        "vn-entropy",
+        "quantum-product-state",
+        "entanglement",
+        "qubit"
+      ],
+      "coverage_rationale": "On a 2x2 qubit grid with a Bell pair inside each column (a pure product across the cut that is internally entangled) one SWAP crossing the cut produces entropy 2 log 2, so the factor two in the per-crossing-gate allowance for cut-product inputs is sharp. It still saturates, and does not contradict, log 2 boundary(A); no Hamiltonian or gap property is asserted.",
+      "missing_concepts": [
+        "maximally-entangled-state",
+        "quantum-circuit-depth"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxBellControls.lean",
+      "sha256": "4d5a648f3c84ca76bb3f9db382b51066e2064d0c9df5944c5d0d71f36c53464b",
+      "lines": 206,
+      "required_concepts": [
+        "mutual-information",
+        "vn-entropy",
+        "qubit",
+        "entanglement"
+      ],
+      "coverage_rationale": "On the 3x3 qubit grid two disjoint Bell edges give mutual information 4 log 2 between the outside region and two singleton boxes, with equal complementary-union conditional mutual information. Concrete positive controls with three distinct proper boxes that are not pairwise disjoint (the singleton boxes lie inside the larger box); not a general three-box bound or a sharpness claim.",
+      "missing_concepts": [
+        "maximally-entangled-state",
+        "conditional-mutual-information"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCircuit.lean",
+      "sha256": "de7e2988dee081b4ec3ee8e79658857620d9f370e03c82e73c6a6259a1ed9350",
+      "lines": 382,
+      "required_concepts": [
+        "unitary-operator",
+        "qubit",
+        "circuit-boundary-budget"
+      ],
+      "coverage_rationale": "Two disjoint Bell blocks (each Hadamard then CNOT) followed by controlled-Z on the H-G edge prepare the signed cluster vector exactly from the zero state: two layers, three distinct edges, edge-use multiplicity at most one. Not an elementary two-round H/CNOT/CZ schedule, an optimal-depth result, an entropy-bound saturation or a Hamiltonian construction.",
+      "missing_concepts": [
+        "cluster-state",
+        "quantum-circuit-depth",
+        "maximally-entangled-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+      "lines": 186,
+      "required_concepts": [
+        "density-operator",
+        "quantum-state"
+      ],
+      "coverage_rationale": "For every complex combination of the coherent vectors, the reduced matrix on a region omitting F, G and one of H or K is a fixed marginal times the squared coefficient norm, and this identity for all coefficients forces exactly that region condition. Exact finite code privacy for the two-dimensional span, not a decoder or recovery theorem.",
+      "missing_concepts": [
+        "quantum-error-correcting-code",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+      "sha256": "23ecc4d5796c0587c2cb2a6f7fb23ef4ec684a240cf30743389d269f7ba55588",
+      "lines": 242,
+      "required_concepts": [
+        "pauli-matrices",
+        "quantum-state"
+      ],
+      "coverage_rationale": "The singleton phase at F exchanges the cluster and partner, so their normalized plus/minus combinations have opposite expectations, unlike the original pair which no two-site operator distinguishes. Concrete vector and operator statements; no general QEC criterion and no claim that a known phase error is uncorrectable.",
+      "missing_concepts": [
+        "cluster-state",
+        "quantum-error-correcting-code"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean",
+      "sha256": "e2719f0d50916cb4fb302a3dc51603c51a14d4f3e8b290f2ccdbae5fbefb2457",
+      "lines": 192,
+      "required_concepts": [
+        "born-rule",
+        "positive-semidefinite",
+        "trace"
+      ],
+      "coverage_rationale": "The computational-basis measurement at F reads the coherent plus/minus combinations perfectly and gives each original vector both outcomes with probability one half: a measurement contrast between two orthogonal pairs. Not recovery, QEC or an all-region classification.",
+      "missing_concepts": [
+        "povm",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+      "sha256": "44587d831729e8a377310305bb7e5b2fe1763f4fb3cca440ea22fa9ca7c66a9e",
+      "lines": 297,
+      "required_concepts": [
+        "density-operator",
+        "trace",
+        "entanglement"
+      ],
+      "coverage_rationale": "The coherent combinations reduce to FG fixed at 00/11 with opposite Bell phases on HK, so their reduced matrices differ exactly on regions containing F, G, or both H and K (minimal regions {F}, {G}, HK). A fixed-pair reduced-matrix classification, not entropy monotonicity or a recovery theorem.",
+      "missing_concepts": [
+        "cluster-state",
+        "maximally-entangled-state",
+        "quantum-error-correcting-code"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean",
+      "sha256": "9eb2235de476a32a2ba35942836227b2a10da966dcc5963172ffdac56991ec46",
+      "lines": 149,
+      "required_concepts": [
+        "mutual-information",
+        "born-rule",
+        "logarithm",
+        "density-operator"
+      ],
+      "coverage_rationale": "For the coherent pair with a uniform label, a binary measurement extracts log 2 nats exactly on the coherent distinguishing regions and every finite-outcome measurement extracts zero elsewhere. No accessible-information supremum or QEC claim.",
+      "missing_concepts": [
+        "povm",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+      "sha256": "ea5bb291654c6e2cfa6a51c59a799287d6e2f31c4a77a2f838a443a96f20c17a",
+      "lines": 419,
+      "required_concepts": [
+        "born-rule",
+        "positive-semidefinite",
+        "density-operator"
+      ],
+      "coverage_rationale": "Reading the bit at F, else G, else the HK Bell phase gives a normalized binary measurement with perfect equal-prior discrimination exactly on regions containing F, G, or both H and K. Fixed-pair classical readout, not coherent recovery or a projective family.",
+      "missing_concepts": [
+        "povm",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterComplementaryInformation.lean",
+      "sha256": "a8335de931f51d50d2c8a4387607d76a7b2cd998e9c8d2338d8da71c0ee7eb02",
+      "lines": 148,
+      "required_concepts": [
+        "mutual-information",
+        "born-rule",
+        "logarithm",
+        "density-operator"
+      ],
+      "coverage_rationale": "The original and coherent pairs have Boolean-dual region criteria under complementation: one ensemble yields log 2 nats on a region exactly when the other yields zero on its complement. Separate preparations with uniform priors; not a simultaneous measurement, uncertainty relation or QEC theorem, and both can be informative on one region.",
+      "missing_concepts": [
+        "povm",
+        "quantum-error-correcting-code"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+      "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b",
+      "lines": 402,
+      "required_concepts": [
+        "vn-entropy",
+        "density-operator",
+        "qubit",
+        "entanglement"
+      ],
+      "coverage_rationale": "The vector (0000 + 0011 + 1100 - 1111)/2 on F, G, H, K with spectators zero has reduced states equal to embedded uniform states of dimension two or four, giving I3(F:G:H) = -log 2, the negative counterpart of the GHZ control. Explicit vector and marginal calculation; no circuit, Hamiltonian, gap or general bound.",
+      "missing_concepts": [
+        "cluster-state",
+        "tripartite-information"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+      "sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d",
+      "lines": 337,
+      "required_concepts": [
+        "cptp-map",
+        "pauli-matrices",
+        "unitary-operator",
+        "density-operator"
+      ],
+      "coverage_rationale": "An explicit CPTP map on F, G, H (controlled-(X tensor Z), then trace out G and H) recovers every logical ket, including complex coherence, of the coherent cluster encoding. Recovery for this fixed encoding and retained triple only: not all regions, mixed or reference inputs, depth, or arbitrary codes.",
+      "missing_concepts": [
+        "quantum-error-correcting-code",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterErasure.lean",
+      "sha256": "d96ca3a43a11045ad2d651f936973c13fe57e126dbd5e962de9ceb438c0905a2",
+      "lines": 141,
+      "required_concepts": [
+        "density-operator",
+        "born-rule",
+        "trace"
+      ],
+      "coverage_rationale": "Omitting F or G gives identical reduced matrices for the cluster and partner on every remaining region, so every finite-outcome measurement has equal laws and binary success is exactly one half. A sufficient condition for a fixed-state discrimination statement, not a general recovery theorem; erasing H or K is not addressed.",
+      "missing_concepts": [
+        "povm",
+        "quantum-error-correcting-code",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean",
+      "sha256": "fb7425d475fa3567cc5d02a21462f7ed1351c9dc1a9fcca87c49665095c33a6d",
+      "lines": 271,
+      "required_concepts": [
+        "hamiltonian",
+        "spectral-gap",
+        "ground-state-vacuum",
+        "self-adjoint-operator",
+        "positive-semidefinite"
+      ],
+      "coverage_rationale": "The cluster vector and its orthogonal partner have equal expectation for every operator supported on at most two sites, so an onsite/edge Hamiltonian with the cluster eigenvector has no positive full-system gap and cannot have it as unique ground ray. Finite support obstructions; the three-site parent of the Ground module remains gapped.",
+      "missing_concepts": [
+        "parent-hamiltonian",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterGround.lean",
+      "sha256": "308851e9f75ef9b0fd7e6653e2c22d840ff2bd05a8a030228e0c3fc49045b689",
+      "lines": 229,
+      "required_concepts": [
+        "hamiltonian",
+        "orthogonal-projection",
+        "positive-semidefinite",
+        "ground-state-vacuum",
+        "spectral-gap",
+        "unitary-operator"
+      ],
+      "coverage_rationale": "Conjugating the nine onsite zero projectors by the Bell/Bell/CZ circuit gives commuting positive projectors (supports within FGH, GHK or onsite) whose sum has the cluster vector as unique ground ray at energy zero with gap lower bound one: one finite frustration-free model. Support upper bounds, not minimal supports; no onsite/edge decomposition or area-law result.",
+      "missing_concepts": [
+        "parent-hamiltonian",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+      "sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda",
+      "lines": 235,
+      "required_concepts": [
+        "pauli-matrices",
+        "unitary-operator"
+      ],
+      "coverage_rationale": "X_F X_G Z_H exchanges the coherent code columns and Z_F gives their opposite signs, for arbitrary complex coefficients; every operator with the same X action has support at least three. The singleton Z action means this is not quantum distance three; no generic code distance, decoder or all-region claim.",
+      "missing_concepts": [
+        "quantum-error-correcting-code",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean",
+      "sha256": "b93297a6ac18f56dd96d1780b3f4f671c2597c0ceb6b80dd6308df978333bf45",
+      "lines": 221,
+      "required_concepts": [
+        "pauli-matrices",
+        "unitary-operator",
+        "density-operator"
+      ],
+      "coverage_rationale": "Even a one-way exact transition from coherent-plus to coherent-minus by an arbitrary supported operator needs F, G and H or K, and every such region contains a full local unitary (X_F X_G Z_H or X_F X_G Z_K) exchanging both columns. Support containment, not gate arity, circuit depth or generic code distance.",
+      "missing_concepts": [
+        "quantum-error-correcting-code"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean",
+      "sha256": "1761cdb023fc5a2db41340bf06b55f4b29ed7800e7330331b257bd58c3f8f98f",
+      "lines": 264,
+      "required_concepts": [
+        "pauli-matrices",
+        "unitary-operator",
+        "eigenvalue-eigenvector",
+        "trace"
+      ],
+      "coverage_rationale": "A supported operator giving distinct eigenvalues to the coherent plus and minus vectors needs F, G, or both H and K, and those regions contain full unitaries with logical Z action (Z_F, Z_G, or X_H X_K). Necessity uses the complex trace pairing with no Hermiticity or unitarity assumption; one fixed code action, not code distance.",
+      "missing_concepts": [
+        "quantum-error-correcting-code"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterMarginals.lean",
+      "sha256": "52915aa8212bf4ed3087cc456cf6d110267229c69eb6f7e85149ab8517681d53",
+      "lines": 96,
+      "required_concepts": [
+        "density-operator",
+        "hamiltonian",
+        "spectral-gap"
+      ],
+      "coverage_rationale": "The cluster and its partner have identical reduced matrices on every region of at most two sites, and some three-site region distinguishes them (otherwise the gapped three-site parent would assign equal energies). Minimum distinguishing region size three for these fixed states, not minimal parent-term support.",
+      "missing_concepts": [
+        "cluster-state",
+        "parent-hamiltonian"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+      "sha256": "24362bec65e118b20793e284da7a3db5b728149943e6b3993d2a6188dabdbba6",
+      "lines": 188,
+      "required_concepts": [
+        "cptp-map",
+        "density-operator",
+        "spectral-theorem",
+        "entanglement"
+      ],
+      "coverage_rationale": "The coherent pair gives a single-Kraus encoding; composed with erasure of the complement of FGH and the decoder it equals the identity channel, extended by the spectral decomposition to mixed inputs and, by the product-channel identity, to joint states with an arbitrary finite reference, including entangled ones. Fixed encoding and retained triple; no admitted piProd or general Kraus-existence construction is used.",
+      "missing_concepts": [
+        "quantum-error-correcting-code"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean",
+      "sha256": "8f993a8fdd9a6ab9a82be0d8f22ebf1f0ba5166c7963b79c7ac3bdf2c3145e3a",
+      "lines": 292,
+      "required_concepts": [
+        "pauli-matrices",
+        "orthogonal-projection",
+        "unitary-operator"
+      ],
+      "coverage_rationale": "Arbitrary supported operators have vanishing off-diagonal code compression outside the X-eligible regions and equal compression diagonals outside the Z-eligible regions; these constraints characterize exactly which compressed actions have a supported representative. Compression does not assert code preservation and is not multiplicative (Z_H compresses to zero, its square to the identity).",
+      "missing_concepts": [
+        "quantum-error-correcting-code"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+      "sha256": "de84e432c11e54f960e315154a9dd46f044176972725132e50e17849100827f7",
+      "lines": 262,
+      "required_concepts": [
+        "density-operator",
+        "trace",
+        "quantum-state"
+      ],
+      "coverage_rationale": "Both ordered cross-term partial traces vanish exactly when a region lacks F, G and one of H or K, so every superposition reduces there to the diagonal mixture of the two coherent marginals (no normalization premise). Phase loss is not equality of the diagonal marginals; no generic QEC or mixed-input recovery.",
+      "missing_concepts": [
+        "quantum-error-correcting-code",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterReadout.lean",
+      "sha256": "3c28580fcad58d9cfd945bd581113c3ca5978f489d1989942c99c2aca097a4fd",
+      "lines": 278,
+      "required_concepts": [
+        "born-rule",
+        "positive-semidefinite",
+        "self-adjoint-operator",
+        "density-operator"
+      ],
+      "coverage_rationale": "A sparse Hermitian Q on FGH has expectations +1 and -1 on the two fixed vectors; the effects (I +- Q)/2 are proved positive and sum to the identity, so the Born laws read the pair perfectly. Finite local readout of two states: not recovery or a projective measurement (unused configurations have half-valued effects).",
+      "missing_concepts": [
+        "povm",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean",
+      "sha256": "e29ece295a06f6fa052d5f5c857b7ccf26e739eebbc1b65a3cd0839977fe7166",
+      "lines": 224,
+      "required_concepts": [
+        "cptp-map",
+        "born-rule",
+        "density-operator"
+      ],
+      "coverage_rationale": "The encoded regional channel is a replacement channel (output the coherent-plus marginal) exactly on regions private for the whole code; on intermediate regions the label measurement recovers precisely the basis-dephased logical input. Channel equalities for all logical mixed states; no full logical-qubit recovery there, capacity or generic QEC theorem.",
+      "missing_concepts": [
+        "quantum-error-correcting-code",
+        "povm"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+      "sha256": "748ada31c0a001f1528b65e39a4a93d41e5e80abaec389d6c9b662dad6ce85ef",
+      "lines": 230,
+      "required_concepts": [
+        "density-operator",
+        "trace"
+      ],
+      "coverage_rationale": "The cluster and partner have different reduced matrices exactly on regions containing F, G and at least one of H or K; the inclusion-minimal such regions are FGH and FGK. Positive direction by matrix-unit witnesses and trace duality, negative by the missing-F/G result and a seven-site cancellation; no entropy, recovery or general QEC claim.",
+      "missing_concepts": [
+        "cluster-state",
+        "quantum-error-correcting-code"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+      "sha256": "10b3b72510af4eecc464580a64ed57635b89f7f0f52ec01c820ebbb693c80843",
+      "lines": 279,
+      "required_concepts": [
+        "cptp-map",
+        "density-operator"
+      ],
+      "coverage_rationale": "One CPTP map per retained region recovers every normalized logical ket exactly when the region contains F, G and at least one of H or K (FGK reuses the FGH decoder by an H-K relabeling); outside, the original pair's equal reductions block recovery. Fixed pure-state encoding; no mixed/reference input, depth or general QEC theorem.",
+      "missing_concepts": [
+        "quantum-error-correcting-code"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean",
+      "sha256": "f3d6c08aea8ce2be4f232fd8764e763ec979ec922f477e256a8520965dd745d9",
+      "lines": 320,
+      "required_concepts": [
+        "cptp-map",
+        "entanglement",
+        "density-operator"
+      ],
+      "coverage_rationale": "Outside the recovery criterion the encoded regional channel factors through basis dephasing of the logical label, and its output on any input with a finite reference is separable (explicit two-product convex decomposition), though classical label information can remain. No entanglement-breaking interface, capacity theorem or admitted piProd.",
+      "missing_concepts": [
+        "quantum-error-correcting-code"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionEntanglement.lean",
+      "sha256": "5dae1d5e48ba76396b2cc55b4b16fa3589c30d005475cd58d236bbbd2ac6f434",
+      "lines": 152,
+      "required_concepts": [
+        "entanglement",
+        "cptp-map",
+        "density-operator"
+      ],
+      "coverage_rationale": "The encoded logical Bell state stays entangled with the reference on a retained region exactly when the region meets the recovery criterion; the converse uses the local decoder and that a mixture of products cannot decode to an entangled pure state. A Bell-witness converse, not a general channel classification; product inputs stay products.",
+      "missing_concepts": [
+        "quantum-error-correcting-code",
+        "maximally-entangled-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionInformation.lean",
+      "sha256": "ac1fa526ba099ee60062737a8a2315f849129d70c323ebda9032d62e69b273ba",
+      "lines": 117,
+      "required_concepts": [
+        "mutual-information",
+        "born-rule",
+        "logarithm",
+        "density-operator"
+      ],
+      "coverage_rationale": "With a uniform classical label, the readout measurement extracts log 2 nats (one bit) exactly on the distinguishing regions; elsewhere the reduced states coincide and every finite-outcome measurement carries zero label information. No accessible-information supremum, coherent recovery or QEC claim.",
+      "missing_concepts": [
+        "povm",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean",
+      "sha256": "7a4af9bbe677b4067564741701efa58b0df8f826f2ce1ec1012363f78bb3c4dc",
+      "lines": 356,
+      "required_concepts": [
+        "born-rule",
+        "positive-semidefinite",
+        "density-operator"
+      ],
+      "coverage_rationale": "Every region containing F, G and H or K supports an explicit binary measurement with opposite deterministic outcomes on the cluster and its partner, and the classification proves necessity. Classical discrimination of a fixed pair, not coherent recovery; effects are half-valued on unused configurations, so not projective.",
+      "missing_concepts": [
+        "povm",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean",
+      "sha256": "0d5c1a4e222517cf8013c0be6cfa67a9d40e67ddbd6be436ec2238024bca67b3",
+      "lines": 218,
+      "required_concepts": [
+        "cptp-map",
+        "density-operator"
+      ],
+      "coverage_rationale": "On every region containing F, G and H or K one channel recovers all logical density matrices including reference-entangled inputs, and for this code a correction channel exists iff the complementary region has the exact scaled-marginal privacy identity. An earned finite-code equivalence, not a general privacy-to-recovery principle or an approximate statement.",
+      "missing_concepts": [
+        "quantum-error-correcting-code"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterTwoBody.lean",
+      "sha256": "6178b964fcf3b5cac2076b93b167658fc95ab07c447475836e9d10357186dcdc",
+      "lines": 139,
+      "required_concepts": [
+        "hamiltonian",
+        "spectral-gap",
+        "ground-state-vacuum",
+        "self-adjoint-operator"
+      ],
+      "coverage_rationale": "Extends the obstruction to every finite sum of arbitrary complex operators on at most two (possibly nonadjacent, overlapping) sites: such a parent forces a nonpositive gap, and if Hermitian cannot have the cluster as unique ground ray. Exact finite statements with a diagonal-projector control on separated sites; no approximate or area-law claim.",
+      "missing_concepts": [
+        "parent-hamiltonian",
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterWitness.lean",
+      "sha256": "98ff1a90591edde4db76c8ec8a017392ffb089185ce242e7ff602ddad13a511c",
+      "lines": 192,
+      "required_concepts": [
+        "observable-selfadjoint",
+        "self-adjoint-operator",
+        "density-operator"
+      ],
+      "coverage_rationale": "On FGH the reduced-matrix entry is +1/4 for the cluster and -1/4 for the partner, so a Hermitian sum of two matrix units has lifted expectations +1/2 and -1/2, naming a region of the minimal size three. Not every triple distinguishes (GHK does not); no Hamiltonian, gap or area-law conclusion.",
+      "missing_concepts": [
+        "cluster-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridThreeBoxGHZControls.lean",
+      "sha256": "f8da8fcdbad263ec1d372d751e33285022911fe425efe3b4674495f3ec2f379d",
+      "lines": 225,
+      "required_concepts": [
+        "ghz",
+        "vn-entropy",
+        "density-operator",
+        "qubit"
+      ],
+      "coverage_rationale": "A four-site GHZ vector with one active qubit in each region F, G, H, K has reduced states that are isometric embeddings of the uniform qubit state, so the seven entropies give I3(F:G:H) = log 2 > 0. A computed state and density-matrix control, not an assumed entropy vector; no preparation depth, Hamiltonian, gap or general bound.",
+      "missing_concepts": [
+        "tripartite-information"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridTwoLayerGapFidelity.lean",
+      "sha256": "f33eb911fec6eb0d95507ec5b749f850c8b0794e48ab6c25f9b853dcb6113886",
+      "lines": 169,
+      "required_concepts": [
+        "spectral-gap",
+        "hamiltonian",
+        "self-adjoint-operator",
+        "eigenvalue-eigenvector"
+      ],
+      "coverage_rationale": "Strengthens the separation to a phase-insensitive infidelity floor Delta / (80 J + Delta) against every complex multiple of the two-layer target, using Hermiticity and the 16-site plus 24-edge norm bound. Finite grid at fixed parameters; not a residual, optimal-constant, dimension-uniform or gapped area-law theorem.",
+      "missing_concepts": [
+        "quantum-fidelity",
+        "parent-hamiltonian"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridTwoLayerGapObstruction.lean",
+      "sha256": "699ad949341abaa2c3fd9b2ab5a77a25a003b30495db1dc6a218e52ff26cfab4",
+      "lines": 242,
+      "required_concepts": [
+        "hamiltonian",
+        "spectral-gap",
+        "ground-state-vacuum",
+        "eigenvalue-eigenvector"
+      ],
+      "coverage_rationale": "The 4x4 two-layer output has a normalized orthogonal phase partner with equal energy for every onsite/nearest-neighbour Hamiltonian, so if it is an exact eigenvector satisfying the full-system gap inequality the gap is nonpositive. A finite exact-state obstruction for nearest-neighbour parents (the zero Hamiltonian at gap zero and the global projector at gap one delimit it), not an area-law or approximate-ground-state claim.",
+      "missing_concepts": [
+        "parent-hamiltonian"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridTwoLayerGapStability.lean",
+      "sha256": "d504f9d11ce0ddd651d06cd5ac493c136fa9512172347a0a9f1212d6c67f90fb",
+      "lines": 147,
+      "required_concepts": [
+        "spectral-gap",
+        "hamiltonian",
+        "eigenvalue-eigenvector"
+      ],
+      "coverage_rationale": "At fixed gap Delta > 0 and local-term bound J, normalized exact eigenvectors of onsite/nearest-neighbour Hamiltonians on the 4x4 grid lie at vector distance at least Delta / (80 J + Delta) from the two-layer output (opNorm H <= 40 J). Exact eigenvector equation; no residual, trace-distance, Fannes, optimal-constant, dimension-uniform or area-law claim.",
+      "missing_concepts": [
+        "quantum-fidelity",
+        "parent-hamiltonian"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridTwoLayerPhaseEntropy.lean",
+      "sha256": "3acf850f4bf9d51ead0b27d9335b9159c700f6f6c8e9201d300ecba587e26c9b",
+      "lines": 132,
+      "required_concepts": [
+        "vn-entropy",
+        "unitary-operator",
+        "density-operator"
+      ],
+      "coverage_rationale": "The two-layer output and its orthogonal phase partner differ by one onsite unitary at (0,0), so they have equal entropy on every region (8 log 2 across the left-half cut): maximal infidelity coexists with zero entropy difference. Entropies only, not equality of reduced matrices; no local gapped parent or area law.",
+      "missing_concepts": [
+        "quantum-fidelity"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/GridTwoLayerSharpness.lean",
+      "sha256": "3c5efa2b6d51e357c6863b016a0d7b4559c562e5d6ddb028f2a41d4a413b76d5",
+      "lines": 303,
+      "required_concepts": [
+        "circuit-boundary-budget",
+        "vn-entropy",
+        "quantum-product-state",
+        "unitary-operator"
+      ],
+      "coverage_rationale": "Eight disjoint Bell gates then four SWAPs (two layers, twelve distinct edges, edge use one) prepare the maximal cut state from a basis product, attaining 2 log 2 boundary with edge-use multiplicity one. The depth-two upper bound is not claimed sharp; no Hamiltonian or gap claim.",
+      "missing_concepts": [
+        "maximally-entangled-state",
+        "quantum-circuit-depth"
+      ]
+    },
+    {
+      "path": "PhysProof/Targets/LatticeGapStatementAuditTargets.lean",
+      "sha256": "c22428642c27735647006b763bbaf9c0c361ff85d6d72ec1e5c706d5bedcfafc",
+      "lines": 120,
+      "required_concepts": [
+        "mass-gap",
+        "transfer-matrix",
+        "continuum-limit",
+        "lattice-gauge",
+        "compact-simple-lie-group",
+        "kernel-pure"
+      ],
+      "coverage_rationale": "Over the defined sSup transfer-matrix pair of Targets/MassGapFromLattice at one coupling, the near-continuum form 'exists c > 0 with c <= latticeMassGap for all a in (0, a0]' holds iff 0 < -log(lambda1/lambda0), one lattice number's sign (the spacing binder is inert since latticeMassGap = C/a); the module also carries pure-kernel guards on that pair. It proves nothing about that sign: the pair's spectral facts are unproved and an empty or unbounded eigenvalue set makes sSup a junk value; latticeGapSurvivesContinuumLimit_unconditional keeps its sorry.",
+      "missing_concepts": [
+        "junk-value"
+      ]
+    }
+  ],
+  "source_domains": {
+    "PhysProof/Targets/GridIsoperimetry": {
+      "terms": [
+        "edge-isoperimetric-inequality",
+        "entanglement-area-law",
+        "vn-entropy",
+        "mutual-information",
+        "strong-subadditivity",
+        "circuit-boundary-budget",
+        "quantum-product-state",
+        "connectivity"
+      ],
+      "scope": "The five GridIsoperimetry shards behind the GridIsoperimetry re-export hub: uniform open-grid edge isoperimetry 2 min(|A|, |A^c|) <= boundary^2, the all-state boundary-squared entropy law S(A) <= (log q / 2) boundary^2, width-weighted linear bounds for box or every-line regions, bounded-use circuit bounds 2 D log q per crossing edge for basis-product inputs, and mutual-information, conditional-entropy, conditional-mutual-information, tripartite-information and region-perturbation hierarchies. Finite L x L open grid; the geometric bounds hold for every unit vector and the circuit bounds for the stated circuit-prepared class, with no Hamiltonian, ground-state or spectral-gap hypothesis; the all-state law is uniform in L but quadratic in the boundary. uniform_area_law_unconditional remains open; vocabulary coverage does not certify target closure or a linear gap-only area law. Conditional mutual information, tripartite information and the Loomis-Whitney bound have no glossary entry yet."
+    }
+  },
+  "stray_modules_key": {
+    "key": "modules",
+    "paths": [
+      "PhysProof/Physics/Quantum/GridDiagonalGround.lean",
+      "PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean",
+      "PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean"
+    ],
+    "added_by": "ef1273f8925a327a336a40fbf26621847334c5a2 (2026-11-06, 'loop session', alongside the Papers/cluster-area-law records)",
+    "effect": "audit_mapping in scripts/check-glossary-coverage.py reads only module_inventory; an unknown top-level key is ignored. The three paths were never registered and still raise new-module-review findings.",
+    "recommendation": "Append the three paths (sorted) to module_inventory and delete the 'modules' key. Two of them (GridThreeBoxClusterLogicalZSupport, GridThreeBoxClusterOperatorAccess) are also in this shard's 64; GridDiagonalGround is also in the Physics/Quantum shard (task claude-glossary-review-quantum-gravity-2026-11-15), so the integrator should keep one record."
+  },
+  "missing_concepts": [
+    {
+      "proposed_id": "quantum-error-correcting-code",
+      "concept": "Quantum error-correcting code: an encoding isometry into a code subspace, logical operators acting on it, recovery (decoding) channels, erasure of subsystems, and the complementarity between recovering a code from a region and the complement learning nothing about it.",
+      "why_needed": "About twenty GridThreeBoxCluster* modules state exact decoder, recovery, erasure, privacy, logical-operator and operator-access results for one fixed two-dimensional code on the 3x3 qubit grid. No glossary entry defines a code subspace, a logical operator or a recovery channel.",
+      "nearest_existing": [
+        "cptp-map",
+        "density-operator",
+        "pauli-matrices"
+      ],
+      "why_nearest_insufficient": "cptp-map defines channels in general and pauli-matrices the single-qubit operators; neither says what a code, a logical operator or a recovery criterion is.",
+      "scope_warning": "The entry must not imply code distance three or general protection: GridThreeBoxClusterLogicalPauli notes that the singleton logical Z_F prevents reading its support-three X result as quantum distance three, and every cluster module is a fixed-code, exact, finite statement.",
+      "priority": "high",
+      "coordination": "Sibling task claude-glossary-missing-concept-entries-2026-11-15 is drafting a 'quantum error-correcting code' fragment; its final id should replace this proposed id.",
+      "modules": [
+        "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+        "PhysProof/Targets/GridThreeBoxClusterComplementaryInformation.lean",
+        "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+        "PhysProof/Targets/GridThreeBoxClusterErasure.lean",
+        "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+        "PhysProof/Targets/GridThreeBoxClusterLogicalSupport.lean",
+        "PhysProof/Targets/GridThreeBoxClusterLogicalZSupport.lean",
+        "PhysProof/Targets/GridThreeBoxClusterMixedRecovery.lean",
+        "PhysProof/Targets/GridThreeBoxClusterOperatorAccess.lean",
+        "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+        "PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean",
+        "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+        "PhysProof/Targets/GridThreeBoxClusterRegionDecoder.lean",
+        "PhysProof/Targets/GridThreeBoxClusterRegionDephasing.lean",
+        "PhysProof/Targets/GridThreeBoxClusterRegionEntanglement.lean",
+        "PhysProof/Targets/GridThreeBoxClusterRegionRecovery.lean"
+      ],
+      "module_count": 18
+    },
+    {
+      "proposed_id": "povm",
+      "concept": "Positive operator-valued measure (POVM): positive effects summing to the identity, with Born probabilities tr(rho E_k); includes non-projective measurements, perfect discrimination and classical label information extracted by a measurement.",
+      "why_needed": "The readout, erasure, information and channel-privacy modules prove positivity and normalization of explicit POVMs and compute their Born laws, often with half-valued effects on unused configurations, so the measurements are explicitly not projective.",
+      "nearest_existing": [
+        "born-rule",
+        "observable-selfadjoint"
+      ],
+      "why_nearest_insufficient": "born-rule mentions effects summing to the identity in one sentence and observable-selfadjoint says 'General measurements use POVMs' without defining them; neither carries a POVM match term.",
+      "priority": "high",
+      "coordination": null,
+      "modules": [
+        "PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+        "PhysProof/Targets/GridThreeBoxClusterComplementaryInformation.lean",
+        "PhysProof/Targets/GridThreeBoxClusterErasure.lean",
+        "PhysProof/Targets/GridThreeBoxClusterReadout.lean",
+        "PhysProof/Targets/GridThreeBoxClusterRegionChannelPrivacy.lean",
+        "PhysProof/Targets/GridThreeBoxClusterRegionInformation.lean",
+        "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean"
+      ],
+      "module_count": 9
+    },
+    {
+      "proposed_id": "maximally-entangled-state",
+      "concept": "Maximally entangled state / Bell pair: a bipartite pure state whose reduced state on the smaller side is maximally mixed, so its entropy equals log of that side's dimension; the two-qubit Bell states are the smallest case.",
+      "why_needed": "Bell layers, SWAP sharpness controls, the half-grid and strip saturation states (maximalCutState) and the depth lower bounds are all statements about Bell pairs or maximal entanglement across a cut.",
+      "nearest_existing": [
+        "entanglement",
+        "bell-theorem",
+        "circuit-boundary-budget"
+      ],
+      "why_nearest_insufficient": "entanglement defines entangled versus product states but not maximal entanglement; bell-theorem is about local hidden variables, not Bell states; circuit-boundary-budget only mentions 'a one-bit Bell pair' in its limits.",
+      "priority": "high",
+      "coordination": null,
+      "modules": [
+        "PhysProof/Targets/GridAllStateAreaObstruction.lean",
+        "PhysProof/Targets/GridBellLayer.lean",
+        "PhysProof/Targets/GridBellLayerEntropy.lean",
+        "PhysProof/Targets/GridCircuitDepthLowerBound.lean",
+        "PhysProof/Targets/GridQuditAreaObstruction.lean",
+        "PhysProof/Targets/GridQuditCircuitDepth.lean",
+        "PhysProof/Targets/GridStripSharpness.lean",
+        "PhysProof/Targets/GridSwapBoundary.lean",
+        "PhysProof/Targets/GridSwapSharpness.lean",
+        "PhysProof/Targets/GridThreeBoxBellControls.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCircuit.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+        "PhysProof/Targets/GridThreeBoxClusterRegionEntanglement.lean",
+        "PhysProof/Targets/GridTwoLayerSharpness.lean"
+      ],
+      "module_count": 14
+    },
+    {
+      "proposed_id": "cluster-state",
+      "concept": "Cluster (graph) state: the stabilizer state obtained by applying controlled-Z gates along graph edges to |+> product states; the four-qubit linear cluster has the standard form (|0000> + |0011> + |1100> - |1111>)/2.",
+      "why_needed": "The GridThreeBoxCluster* family studies exactly this four-site vector and its orthogonal partner on the 3x3 grid (negative tripartite information, three-site parents, two-body indistinguishability, code privacy).",
+      "nearest_existing": [
+        "ghz",
+        "entanglement"
+      ],
+      "why_nearest_insufficient": "ghz defines a different multipartite family (its control has positive I3, the cluster has negative I3).",
+      "priority": "medium",
+      "coordination": null,
+      "modules": [
+        "PhysProof/Targets/GridThreeBoxClusterCircuit.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCoherentPair.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCoherentReadout.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCoherentRegionClassification.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCoherentRegionInformation.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCoherentRegionReadout.lean",
+        "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+        "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+        "PhysProof/Targets/GridThreeBoxClusterErasure.lean",
+        "PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean",
+        "PhysProof/Targets/GridThreeBoxClusterGround.lean",
+        "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+        "PhysProof/Targets/GridThreeBoxClusterMarginals.lean",
+        "PhysProof/Targets/GridThreeBoxClusterPhaseLoss.lean",
+        "PhysProof/Targets/GridThreeBoxClusterReadout.lean",
+        "PhysProof/Targets/GridThreeBoxClusterRegionClassification.lean",
+        "PhysProof/Targets/GridThreeBoxClusterRegionInformation.lean",
+        "PhysProof/Targets/GridThreeBoxClusterRegionReadout.lean",
+        "PhysProof/Targets/GridThreeBoxClusterTwoBody.lean",
+        "PhysProof/Targets/GridThreeBoxClusterWitness.lean"
+      ],
+      "module_count": 21
+    },
+    {
+      "proposed_id": "parent-hamiltonian",
+      "concept": "Parent Hamiltonian: a Hamiltonian (often frustration-free or a sum of commuting projectors) built so that a given state is its ground state; uniqueness of the ground ray, the locality class of the terms and the size of the gap are separate properties.",
+      "why_needed": "GridLayerGround, GridBellLayer, GridThreeBoxClusterGround construct parents; GridGapOnlyAreaObstruction, GridTwoLayerGapObstruction, GridThreeBoxClusterGapObstruction and GridThreeBoxClusterTwoBody prove that no parent of a given locality class has a positive gap or a unique ground ray.",
+      "nearest_existing": [
+        "hamiltonian",
+        "ground-state-vacuum",
+        "spectral-gap"
+      ],
+      "why_nearest_insufficient": "These define a Hamiltonian, a ground state and a gap, but not the inverse question of which local Hamiltonians have a given state as unique gapped ground state.",
+      "priority": "high",
+      "coordination": null,
+      "modules": [
+        "PhysProof/Targets/GridBellLayer.lean",
+        "PhysProof/Targets/GridGapOnlyAreaObstruction.lean",
+        "PhysProof/Targets/GridLayerEntropy.lean",
+        "PhysProof/Targets/GridLayerGround.lean",
+        "PhysProof/Targets/GridThreeBoxClusterGapObstruction.lean",
+        "PhysProof/Targets/GridThreeBoxClusterGround.lean",
+        "PhysProof/Targets/GridThreeBoxClusterMarginals.lean",
+        "PhysProof/Targets/GridThreeBoxClusterTwoBody.lean",
+        "PhysProof/Targets/GridTwoLayerGapFidelity.lean",
+        "PhysProof/Targets/GridTwoLayerGapObstruction.lean",
+        "PhysProof/Targets/GridTwoLayerGapStability.lean"
+      ],
+      "module_count": 11
+    },
+    {
+      "proposed_id": "quantum-circuit-depth",
+      "concept": "Quantum circuit depth: the number of layers of gates with pairwise-disjoint supports (Hadamard, CNOT, controlled-Z, SWAP and general two-site unitaries), distinct from the total number of gates and from per-edge use counts; depth lower bounds follow from light cones or entanglement budgets.",
+      "why_needed": "GridCircuitDepthLowerBound, GridQuditCircuitDepth, GridCircuitDepthRobustness, GridLayerOrder, GridTwoLayerSharpness and GridThreeBoxClusterCircuit state depth and layer results.",
+      "nearest_existing": [
+        "circuit-boundary-budget",
+        "unitary-operator"
+      ],
+      "why_nearest_insufficient": "circuit-boundary-budget explicitly says its D is a per-edge use bound, not a parallel circuit depth; no entry defines a layer or depth.",
+      "priority": "medium",
+      "coordination": null,
+      "modules": [
+        "PhysProof/Targets/GridCircuitDepthLowerBound.lean",
+        "PhysProof/Targets/GridCircuitDepthRobustness.lean",
+        "PhysProof/Targets/GridLayerOrder.lean",
+        "PhysProof/Targets/GridQuditCircuitDepth.lean",
+        "PhysProof/Targets/GridSwapBoundary.lean",
+        "PhysProof/Targets/GridSwapSharpness.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCircuit.lean",
+        "PhysProof/Targets/GridTwoLayerSharpness.lean"
+      ],
+      "module_count": 8
+    },
+    {
+      "proposed_id": "conditional-mutual-information",
+      "concept": "Quantum conditional entropy S(A|B) = S(AB) - S(B) (which can be negative) and conditional mutual information I(A:B|C); nonnegative for disjoint regions by strong subadditivity, but not for arbitrarily overlapping named regions.",
+      "why_needed": "The GridIsoperimetry shards define conditionalEntropy, conditionalMutualInformation and prove chain rules and boundary bounds for them; GridThreeBoxBellControls computes a complementary-union CMI.",
+      "nearest_existing": [
+        "strong-subadditivity",
+        "mutual-information"
+      ],
+      "why_nearest_insufficient": "strong-subadditivity states I(A;C|B) >= 0 but does not define conditional entropy or CMI as objects; GridEntropySubmodularity notes the overlapping-region CMI expression can be negative.",
+      "priority": "medium",
+      "coordination": null,
+      "modules": [
+        "PhysProof/Targets/GridIsoperimetry/AbsorptionAndTests.lean",
+        "PhysProof/Targets/GridIsoperimetry/CircuitAndFamilies.lean",
+        "PhysProof/Targets/GridIsoperimetry/Core.lean",
+        "PhysProof/Targets/GridIsoperimetry/PerturbationStability.lean",
+        "PhysProof/Targets/GridIsoperimetry/SeparateBoxUnions.lean",
+        "PhysProof/Targets/GridThreeBoxBellControls.lean"
+      ],
+      "module_count": 6
+    },
+    {
+      "proposed_id": "tripartite-information",
+      "concept": "Tripartite (interaction) information I3(A:B:C) = I(A:B) - I(A:B|C); its sign is not fixed (positive for GHZ-type, negative for cluster-type states).",
+      "why_needed": "GridIsoperimetry defines tripartiteInformation with bounds; GridThreeBoxGHZControls (I3 = log 2) and GridThreeBoxClusterControls (I3 = -log 2) are sign controls.",
+      "nearest_existing": [
+        "mutual-information",
+        "ghz"
+      ],
+      "why_nearest_insufficient": "mutual-information covers two parties only.",
+      "priority": "medium",
+      "coordination": "Could share one entry with conditional-mutual-information if the editor prefers.",
+      "modules": [
+        "PhysProof/Targets/GridIsoperimetry/AbsorptionAndTests.lean",
+        "PhysProof/Targets/GridIsoperimetry/CircuitAndFamilies.lean",
+        "PhysProof/Targets/GridIsoperimetry/Core.lean",
+        "PhysProof/Targets/GridIsoperimetry/PerturbationStability.lean",
+        "PhysProof/Targets/GridIsoperimetry/SeparateBoxUnions.lean",
+        "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+        "PhysProof/Targets/GridThreeBoxGHZControls.lean"
+      ],
+      "module_count": 7
+    },
+    {
+      "proposed_id": "quantum-fidelity",
+      "concept": "Fidelity and infidelity between quantum states (for pure states |<psi,phi>|^2), and the related vector-norm distance up to global phase.",
+      "why_needed": "GridTwoLayerGapFidelity proves an infidelity floor Delta/(80J+Delta); GridTwoLayerGapStability a distance floor; GridTwoLayerPhaseEntropy shows maximal infidelity with zero entropy difference; GridCircuitDepthRobustness a positive norm gap.",
+      "nearest_existing": [
+        "quantum-state",
+        "inner-product"
+      ],
+      "why_nearest_insufficient": "No entry carries fidelity in the state-distance sense; the 'fidelity' match term belongs to quantum-teleportation's benchmark.",
+      "priority": "low",
+      "coordination": null,
+      "modules": [
+        "PhysProof/Targets/GridCircuitDepthRobustness.lean",
+        "PhysProof/Targets/GridTwoLayerGapFidelity.lean",
+        "PhysProof/Targets/GridTwoLayerGapStability.lean",
+        "PhysProof/Targets/GridTwoLayerPhaseEntropy.lean"
+      ],
+      "module_count": 4
+    },
+    {
+      "proposed_id": "approximate-ground-state-projector",
+      "concept": "Approximate ground-state projector (AGSP): an operator that preserves the ground state, shrinks the excited part by a factor delta and has bounded Schmidt rank across a cut; polynomial (Chebyshev or Richardson) spectral filters are the usual construction in area-law proofs.",
+      "why_needed": "GridAGSP and GridAGSPLocalHamiltonian define IsCutOperatorAGSP, Richardson filters and cut Schmidt rank.",
+      "nearest_existing": [
+        "schmidt-decomposition",
+        "spectral-gap",
+        "entanglement-area-law"
+      ],
+      "why_nearest_insufficient": "None defines the AGSP or a spectral filter.",
+      "scope_warning": "Both modules' integration scope notes (2026-11-14) say the composed bound needs degree growing with L^2 and never beats the volume bound on any repository instance; an entry must not present the AGSP route as progress on uniform_area_law_unconditional.",
+      "priority": "medium",
+      "coordination": null,
+      "modules": [
+        "PhysProof/Targets/GridAGSP.lean",
+        "PhysProof/Targets/GridAGSPLocalHamiltonian.lean"
+      ],
+      "module_count": 2
+    },
+    {
+      "proposed_id": "qudit",
+      "concept": "Qudit: a q-level quantum system (C^q); a grid of qudits has local dimension q, and entropies are bounded by log q per site.",
+      "why_needed": "GridQuditAreaObstruction, GridQuditCircuitDepth and the whole grid entropy layer are stated for arbitrary local dimension q.",
+      "nearest_existing": [
+        "qubit"
+      ],
+      "why_nearest_insufficient": "qubit is the q = 2 case only.",
+      "priority": "low",
+      "coordination": null,
+      "modules": [
+        "PhysProof/Targets/GridCircuitDepthRobustness.lean",
+        "PhysProof/Targets/GridQuditAreaObstruction.lean",
+        "PhysProof/Targets/GridQuditCircuitDepth.lean"
+      ],
+      "module_count": 3
+    },
+    {
+      "proposed_id": "entropy-continuity",
+      "concept": "Continuity of von Neumann entropy in the state (Fannes-Audenaert type bounds, or qualitative continuity on normalized vectors).",
+      "why_needed": "GridCircuitDepthRobustness turns an entropy gap into a norm gap by qualitative continuity; GridAGSP uses 1/2-Holder continuity of -x log x with Weyl's inequality.",
+      "nearest_existing": [
+        "weyl-eigenvalue-continuity",
+        "vn-entropy"
+      ],
+      "why_nearest_insufficient": "Weyl continuity concerns eigenvalues, not entropy; the GridTwoLayerGapStability header explicitly disclaims a Fannes bound.",
+      "priority": "low",
+      "coordination": null,
+      "modules": [
+        "PhysProof/Targets/GridAGSP.lean",
+        "PhysProof/Targets/GridCircuitDepthRobustness.lean"
+      ],
+      "module_count": 2
+    },
+    {
+      "proposed_id": "loomis-whitney-inequality",
+      "concept": "Discrete Loomis-Whitney inequality: the size of a finite planar set is at most the product of its two coordinate projections.",
+      "why_needed": "GridIsoperimetry/PerturbationStability names per-index proper-box and co-box 'Loomis-Whitney' bounds for box-supported regions.",
+      "nearest_existing": [
+        "edge-isoperimetric-inequality"
+      ],
+      "why_nearest_insufficient": "That entry states the boundary-squared inequality, not the projection bound.",
+      "priority": "low",
+      "coordination": null,
+      "modules": [
+        "PhysProof/Targets/GridIsoperimetry/PerturbationStability.lean"
+      ],
+      "module_count": 1
+    },
+    {
+      "proposed_id": "junk-value",
+      "concept": "Junk value (Lean totalization): a total function such as sSup or division returns a conventional value outside its intended domain (sSup of an empty or unbounded set of reals is 0), so a defined quantity can be a junk value until its hypotheses are proved.",
+      "why_needed": "LatticeGapStatementAuditTargets warns that the 4-D transfer-matrix pair's spectral facts are unproved, so its sSup may be a junk value.",
+      "nearest_existing": [
+        "logarithm"
+      ],
+      "why_nearest_insufficient": "logarithm documents only Real.log's convention.",
+      "priority": "low",
+      "coordination": null,
+      "modules": [
+        "PhysProof/Targets/LatticeGapStatementAuditTargets.lean"
+      ],
+      "module_count": 1
+    }
+  ],
+  "entry_scope_notes": [
+    {
+      "entry": "cheeger",
+      "note": "GridCheeger and GridCheegerProfile call min(|A|, |A^c|) <= floor(L/2) boundary(A) a Cheeger inequality. That is vertex-count edge expansion; the entry defines h with the smaller side's total degree and relates it to lambda_2 of the normalized Laplacian, which the grid modules never use. A reader hovering 'Cheeger' in those modules gets a different normalization."
+    },
+    {
+      "entry": "spectral-gap",
+      "note": "The grid modules' FullSystemGap is a one-sided inequality: <phi, H phi> >= (E0 + Delta)|phi|^2 for phi orthogonal to the ground vector. The entry's sources are dashboard scripts; the finite-matrix usage would be worth a sentence. mass-gap is deliberately not mapped to any grid module."
+    },
+    {
+      "entry": "vn-entropy",
+      "note": "The entry's limits paragraph discusses graph-Laplacian density matrices; the grid modules use actual reduced density matrices of normalized pure grid vectors, in nats. The first sentence fits; the source list does not mention the grid layer."
+    },
+    {
+      "entry": "entanglement-area-law",
+      "note": "Consistent with the shard: GridGapOnlyAreaObstruction shows a unit gap with unrestricted global parents gives no linear bound, which is the precise content behind the existing 'gap-only area law' match term. The entry's sources could add GridIsoperimetry.lean and GridGapOnlyAreaObstruction.lean."
+    }
+  ],
+  "targets_domain_suggestion": "Optional, not required by the gate: append to the existing PhysProof/Targets scope, keeping its current text and its 'linear gap-only area law' caveat verbatim: \" Session 1061 review (META/glossary-module-review-2026-11-15/grid-targets.json) adds the grid obstruction, circuit-depth, layer, two-layer and fixed four-site cluster-code controls on the 3x3 qubit grid; these are exact finite-grid statements, and their measurement, recovery and logical-operator vocabulary awaits new entries.\" Suggested extra terms only once those entries exist: quantum-error-correcting-code, povm, cptp-map, ghz.",
+  "limits": "Coverage rationales paraphrase module headers and statements; they are not proof review. A required concept means a reader needs that entry to follow the module, not that the module formalizes the entry's whole definition. Missing-concept ids are proposals; the sibling missing-concept task or an editor decides final ids and wording."
+}
