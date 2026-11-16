@@ -6,6 +6,7 @@ import PhysProof.Physics.QFT.Constructive.WilsonTemporalTransfer
 import PhysProof.Physics.QFT.Constructive.WilsonTransferL2Strict
 import PhysProof.Physics.QFT.Constructive.WilsonFiniteTorusSign
 import PhysProof.Physics.QFT.Constructive.WilsonTorusGaugeMeasure
+import PhysProof.Physics.QFT.Constructive.WilsonTransferL2Real
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.LinearAlgebra.Eigenspace.Basic
@@ -39,9 +40,9 @@ the constant state is an eigenvector exactly when the spatial slice has no plaqu
    factorizes edge by edge: `kineticMass N ds L β = (∫_{SU(N)} exp(β (ntr g - 1)) dg)^(ds·L^ds)`
    (`kineticMass_eq_pow`, from `card_edge`). It lies in `(0, 1]` for `0 ≤ β`
    (`kineticMass_pos`, `kineticMass_le_one`).
-2. **Constant spatial action gives an eigenvector** (`temporalTransfer_unitState_eq_smul_of_
-   spatialAction_eq`): if `S_sp ≡ s` then `T_β 1 = (e^{-β s} · kineticMass) • 1`, every `N`,
-   every `0 ≤ β`. For `ds < 2` the slice has no plaquettes
+2. **Constant spatial action gives an eigenvector**: if `S_sp ≡ s` then
+   `T_β 1 = (e^{-β s} · kineticMass) • 1`, every `N`, every `0 ≤ β`
+   (`temporalTransfer_unitState_eq_smul_of_spatialAction_eq`). For `ds < 2` the slice has no plaquettes
    (`WilsonFiniteTorusSign.torusPlaquettes_empty_of_lt_two`), `S_sp ≡ 0`, and
    `T_β 1 = kineticMass • 1` (`temporalTransfer_unitState_eq_smul_of_lt_two`).
 3. **A slice with positive spatial action** (`exists_spatialAction_pos`, `2 ≤ N`, `2 ≤ ds`,
@@ -55,23 +56,26 @@ the constant state is an eigenvector exactly when the spatial slice has no plaqu
    continuous representative of `T_β 1` is `unitResponse β U = a(U) ∫ w(U, V) a(V) dV`
    (`applyFn_unitState`). At every slice it is at most `a(U) · kineticMass`
    (`unitResponse_le_halfWeight_mul`); this is used at a maximizer `U*` of `S_sp`, which exists
-   because the slice space is compact. At the identity slice, where `a = 1`, it is strictly larger,
-   because `a - a(U*) ≥ 0` is positive at the identity, `w > 0`, and product Haar charges open
-   sets (`lt_unitResponse_one`). A continuous function equal almost everywhere to a constant is
+   because the slice space is compact. At the identity slice, where `a = 1` (this uses `0 < N`),
+   it is strictly larger than `a(U*) · kineticMass`, because `a - a(U*) ≥ 0` is positive at the
+   identity, `w > 0`, and product Haar charges open sets (`lt_unitResponse_one`). A continuous function equal almost everywhere to a constant is
    that constant everywhere, so `T_β 1` is not a multiple of `1`.
 5. **The decision** (`temporalTransfer_unitState_eigen_iff`): for `2 ≤ N`, `2 ≤ L`, `0 < β`,
    `(∃ c, T_β 1 = c • 1) ↔ ds < 2`, and in eigenvector form
    (`temporalTransfer_hasEigenvector_unitState_iff`, Mathlib's `Module.End.HasEigenvector`).
-6. **Controls** (each hypothesis of the decision is shown to do work):
+6. **Controls.** The hypotheses `0 < β` and `2 ≤ N` of the decision, and `0 < N` of step 4,
+   are shown to do work by kernel-checked counterexamples. The hypothesis `2 ≤ L` is not: the
+   case `L = 1` is left undecided (see the scope list).
    * `β = 0`: `T_0 1 = 1` at every `ds` (`temporalTransfer_zero_unitState`), so the iff fails at
      `β = 0` (`eigen_iff_fails_at_zero_coupling`, at `N = L = ds = 2`).
-   * `N ≤ 1`: `SU(0)` and `SU(1)` are one-point groups, the spatial action is constant, and the
-     constant state is an eigenvector at every `ds` and every `0 ≤ β`
-     (`temporalTransfer_unitState_eigen_of_subsingleton`); so the iff fails at `N = 1`
-     (`eigen_iff_fails_at_N_one`).
+   * `N ≤ 1`: `SU(0)` and `SU(1)` are one-point groups
+     (`WilsonTransferL2Real.gaugeGroup_zero_subsingleton`, `…_one_subsingleton`, used as local
+     instances only), the spatial action is constant, and the constant state is an eigenvector at
+     every `ds` and every `0 ≤ β` (`temporalTransfer_unitState_eigen_of_subsingleton`); so the iff
+     fails at `N = 1` (`eigen_iff_fails_at_N_one`).
    * `N = 0` is also the control for the hypothesis `0 < N` of step 4: there `S_sp` is the
-     plaquette count, positive for `ds ≥ 2`, and still `T_β 1 ∈ span{1}`
-     (`not_mem_span_fails_at_N_zero`).
+     plaquette count (`spatialAction_N_zero`); at `ds = L = 2`, `β = 1` it is positive and still
+     `T_β 1` is a multiple of `1` (`not_mem_span_fails_at_N_zero`).
    * Cross-check against `temporalTransfer_unitState_ne`: at `N = 2`, `ds = 1`, `β > 0` the
      eigenvalue `kineticMass` is not `1` (`kineticMass_two_one_ne_one`).
 
@@ -92,7 +96,7 @@ The guards at the end of the file pin the main declarations to `assert_no_sorry`
   The eigenvalue `kineticMass` is the stated Haar integral, not evaluated in closed form.
 * **The constant state is not called the vacuum here**, and no claim is made that it is the top
   eigenvector or the Perron vector of `T_β` at `ds < 2`: that would need a spectral comparison
-  this module does not make. At `ds ≥ 2` nothing is said about which vector is.
+  this module does not make. At `ds ≥ 2` nothing is said about the top eigenvector either.
 * All caveats of `WilsonTemporalTransfer` remain: temporal links are fixed to `1` (no Gauss-law
   projection), the kernel is unnormalized, the coupling isotropic, the volume finite, and no
   spectral gap, Hamiltonian or continuum statement is made. The module concerns
@@ -367,18 +371,23 @@ section NotInSpan
 
 variable {N ds L : ℕ} [NeZero L]
 
+/-- The spatial half-weight is positive. -/
 theorem halfWeight_pos (β : ℝ) (U : Slice N ds L) : 0 < halfWeight β U := Real.exp_pos _
 
+/-- The kinetic weight is positive. -/
 theorem kineticWeight_pos (β : ℝ) (U V : Slice N ds L) : 0 < kineticWeight β U V :=
   Real.exp_pos _
 
+/-- The spatial half-weight is at most one at nonnegative coupling. -/
 theorem halfWeight_le_one {β : ℝ} (hβ : 0 ≤ β) (U : Slice N ds L) : halfWeight β U ≤ 1 :=
   exp_neg_half_spatialAction_le_one hβ U
 
+/-- The spatial half-weight is continuous in the slice. -/
 theorem continuous_halfWeight (β : ℝ) :
     Continuous (halfWeight (N := N) (ds := ds) (L := L) β) :=
   Real.continuous_exp.comp (continuous_const.mul continuous_spatialAction)
 
+/-- The kinetic weight is continuous in its second slice. -/
 theorem continuous_kineticWeight (β : ℝ) (U : Slice N ds L) :
     Continuous (kineticWeight β U) := by
   unfold kineticWeight
@@ -393,16 +402,19 @@ theorem integrable_of_continuous {f : Slice N ds L → ℝ} (hf : Continuous f) 
   exact Integrable.of_bound hf.aestronglyMeasurable C
     (Filter.Eventually.of_forall fun x => hC x (Set.mem_univ x))
 
+/-- A kernel row `V ↦ K_β(U, V)` is continuous. -/
 theorem continuous_temporalKernel_right (β : ℝ) (U : Slice N ds L) :
     Continuous (fun V => temporalKernel β U V) := by
   have h := (continuous_temporalKernel (N := N) (ds := ds) (L := L) β).comp
     ((continuous_const (y := U)).prodMk (continuous_id (X := Slice N ds L)))
   exact h
 
+/-- A kernel row is integrable. -/
 theorem integrable_temporalKernel_right (β : ℝ) (U : Slice N ds L) :
     Integrable (fun V => temporalKernel β U V) (configMeasure N (Edge ds L)) :=
   integrable_of_continuous (continuous_temporalKernel_right β U)
 
+/-- A multiple of a kinetic-weight row is integrable. -/
 theorem integrable_const_mul_kineticWeight (β c : ℝ) (U : Slice N ds L) :
     Integrable (fun V => c * kineticWeight β U V) (configMeasure N (Edge ds L)) :=
   integrable_of_continuous (continuous_const.mul (continuous_kineticWeight β U))
@@ -575,7 +587,7 @@ theorem eigen_iff_fails_at_zero_coupling :
   omega
 
 /-- With a one-point gauge group the spatial action is constant. -/
-theorem spatialAction_eq_one_of_subsingleton [Subsingleton (GaugeGroup N)]
+theorem spatialAction_const_of_subsingleton [Subsingleton (GaugeGroup N)]
     (U : Slice N ds L) : spatialAction U = spatialAction (1 : Slice N ds L) := by
   congr 1
   funext e
@@ -587,21 +599,14 @@ theorem temporalTransfer_unitState_eigen_of_subsingleton [Subsingleton (GaugeGro
     {β : ℝ} (hβ : 0 ≤ β) :
     ∃ c : ℂ, temporalTransfer N ds L hβ (unitState N ds L) = c • unitState N ds L :=
   ⟨_, temporalTransfer_unitState_eq_smul_of_spatialAction_eq hβ
-    (spatialAction_eq_one_of_subsingleton (N := N) (ds := ds) (L := L))⟩
-
-/-- `SU(1)` is the one-point group. -/
-instance subsingleton_gaugeGroup_one : Subsingleton (GaugeGroup 1) :=
-  ⟨fun a b => (WilsonFiniteTorusSign.su1_eq_one a).trans (WilsonFiniteTorusSign.su1_eq_one b).symm⟩
-
-/-- `SU(0)` is the one-point group (the empty matrix). -/
-instance subsingleton_gaugeGroup_zero : Subsingleton (GaugeGroup 0) :=
-  ⟨fun _ _ => Subtype.ext (Subsingleton.elim _ _)⟩
+    (spatialAction_const_of_subsingleton (N := N) (ds := ds) (L := L))⟩
 
 /-- **Control for `2 ≤ N`**: at `N = 1`, `L = ds = 2`, `β = 1` the constant state is an
 eigenvector although `ds < 2` fails, so the iff is false at `N = 1`. -/
 theorem eigen_iff_fails_at_N_one :
     ¬ ((∃ c : ℂ, temporalTransfer 1 2 2 (show (0 : ℝ) ≤ 1 by norm_num) (unitState 1 2 2) =
         c • unitState 1 2 2) ↔ 2 < 2) := by
+  have := WilsonTransferL2Real.gaugeGroup_one_subsingleton
   intro h
   have hlt := h.mp (temporalTransfer_unitState_eigen_of_subsingleton _)
   omega
@@ -619,6 +624,7 @@ theorem not_mem_span_fails_at_N_zero :
     (∃ U₀ : Slice 0 2 2, 0 < spatialAction U₀) ∧
       ∃ c : ℂ, temporalTransfer 0 2 2 (show (0 : ℝ) ≤ 1 by norm_num) (unitState 0 2 2) =
         c • unitState 0 2 2 := by
+  have := WilsonTransferL2Real.gaugeGroup_zero_subsingleton
   refine ⟨⟨1, ?_⟩, temporalTransfer_unitState_eigen_of_subsingleton _⟩
   rw [spatialAction_N_zero]
   have hmem := WilsonTransferL2Strict.plaqTuple_mem_torusPlaquettes
