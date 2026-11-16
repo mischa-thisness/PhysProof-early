@@ -1,0 +1,235 @@
+{
+ "task": "claude-glossary-review-qft-hk-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/glossary-review-qft-hk-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "glossary data review (JSON only; no Lean, no lean-check)",
+ "files": [
+  {
+   "path": "META/glossary-module-review-2026-11-15/qft-hk.json",
+   "sha256": "96713b41bb06b5118cb30aeb7e6feb4f7559454cae4472bf24269cb36db8c852",
+   "lines": 852
+  },
+  {
+   "path": "META/claude-glossary-review-qft-hk-2026-11-15/build-qft-hk.py",
+   "sha256": "c1c6d6555d3704e6ec7ae328a660c5e94587310e9fd01a6c33b1ebb32a7e6a3f",
+   "lines": 705
+  },
+  {
+   "path": "META/claude-glossary-review-qft-hk-2026-11-15/simulate-apply.py",
+   "sha256": "302960ef779d2d63d1a0bed5fb35b693e9ca7cbeefa9ea3bc678e8730eecb2fb",
+   "lines": 28
+  },
+  {
+   "path": "META/claude-glossary-review-qft-hk-2026-11-15/simulate-apply.log",
+   "sha256": "d6c45f029b1f351772b5cd064251719afe310f8b1ce46374c9789c6db6d7ffc9",
+   "lines": 4
+  },
+  {
+   "path": "META/claude-glossary-review-qft-hk-2026-11-15/coverage-before-main-b5e30e24c.json",
+   "sha256": "a178b5d9f7e3162340c35b95472d95f7a9b9a769cc87e5cdb8f782b2215cef03",
+   "lines": 6388
+  }
+ ],
+ "result": {
+  "modules_reviewed": 38,
+  "modules_by_directory": {
+   "HKClustering": 27,
+   "Axioms": 7,
+   "Constructive": 4
+  },
+  "source_domains_added": [
+   "PhysProof/Physics/QFT/HKClustering"
+  ],
+  "documents_added": [],
+  "hard_findings_answered": 39,
+  "missing_concepts": [
+   "cluster-property",
+   "causal-complement",
+   "c-star-representation",
+   "vacuum-cyclicity",
+   "spectrum-condition",
+   "poincare-cover",
+   "fourier-transform",
+   "three-lines-theorem",
+   "haar-measure",
+   "decimation",
+   "elitzur-theorem",
+   "euclidean-propagator",
+   "trace-monoid",
+   "independence-product-measure"
+  ],
+  "entry_review_notes": [
+   "mass-gap",
+   "haag-kastler",
+   "cluster-expansion",
+   "wightman"
+  ],
+  "source_notes": [
+   "PhysProof/Physics/QFT/HKClustering/CollarRate.lean",
+   "PhysProof/Physics/QFT/Constructive/LatticeGapRung4Objects.lean"
+  ],
+  "integrator_action": "Append new_modules[].path to module_inventory and add source_domains['PhysProof/Physics/QFT/HKClustering'] to dashboard/src/data/glossary-coverage.json; this branch edits no dashboard JSON."
+ },
+ "checks": [
+  {
+   "command": "cd /home/mischa/projects/PhysProof && python3 scripts/check-glossary-coverage.py --json > <worktree>/META/claude-glossary-review-qft-hk-2026-11-15/coverage-before-main-b5e30e24c.json (read-only on main at HEAD b5e30e24c)",
+   "exit_code": 0,
+   "output_tail": "hard_findings 408 = 400 new-module-review + 5 unmapped-domain + 3 unmapped-document; 38 new-module-review findings under QFT/HKClustering, Axioms, Constructive; unmapped-domain PhysProof/Physics/QFT/HKClustering present"
+  },
+  {
+   "command": "python3 scripts/check-glossary-coverage.py --json (in the sparse worktree)",
+   "exit_code": 0,
+   "output_tail": "hard_findings 3532 = the same 408 coverage errors + 3124 structural invalid-review-evidence; the structural errors are an artifact of the sparse checkout lacking META review receipts, so main's run is the authoritative count"
+  },
+  {
+   "command": "python3 META/claude-glossary-review-qft-hk-2026-11-15/build-qft-hk.py --repo . --coverage META/claude-glossary-review-qft-hk-2026-11-15/coverage-before-main-b5e30e24c.json --out META/glossary-module-review-2026-11-15/qft-hk.json",
+   "exit_code": 0,
+   "output_tail": "ok: 38 modules, 1 domain, 14 missing concepts, 55 distinct concepts -> META/glossary-module-review-2026-11-15/qft-hk.json"
+  },
+  {
+   "command": "independent sha256 recheck: git cat-file blob b5e30e24c:<path> | sha256 for all 38 records",
+   "exit_code": 0,
+   "output_tail": "checked 38 bad 0"
+  },
+  {
+   "command": "python3 -I META/claude-glossary-review-qft-hk-2026-11-15/simulate-apply.py .",
+   "exit_code": 0,
+   "output_tail": "errors before 408 after 369; removed 39 introduced []; removed are exactly the shard: True"
+  },
+  {
+   "command": "python3 -m json.tool META/glossary-module-review-2026-11-15/qft-hk.json",
+   "exit_code": 0,
+   "output_tail": "valid JSON"
+  },
+  {
+   "command": "repair round 2: read the integration scope notes at base (git show b5e30e24c:<path> | grep -A25 'Scope note') for HaagKastlerAlgebra, SchwartzMassiveControl, SchwartzYukawaControl, SchwartzOSTheory, TemperedWightman",
+   "exit_code": 0,
+   "output_tail": "all three verifier findings confirmed against the notes (HKA lines 41-52, SMC lines 83-97, SYC lines 135-149); grep over all 38 shard blobs finds integration scope notes in exactly these 5 Axioms modules"
+  },
+  {
+   "command": "repair round 2: cited declaration names exist at base (grep theorem|def|abbrev|structure in the base blobs)",
+   "exit_code": 0,
+   "output_tail": "zero_on_Ioi_tendsto_nhdsWithin_zero, yukawa_semigroup_decay, yukawaLaplaceMode_timeShift, gappedQubitBoundedHKNet, SchwartzTwoPointTie each declared once; BoundedHKNet.hasJointMassGap declared at HaagKastlerAlgebra.lean:416"
+  },
+  {
+   "command": "python3 META/claude-glossary-review-qft-hk-2026-11-15/build-qft-hk.py --repo . --coverage META/claude-glossary-review-qft-hk-2026-11-15/coverage-before-main-b5e30e24c.json --out <scratch> (first run of the new scope-note guard, before the TemperedWightman rationale was updated)",
+   "exit_code": 1,
+   "output_tail": "PhysProof/Physics/QFT/Axioms/TemperedWightman.lean: has an integration scope note the rationale does not cite"
+  },
+  {
+   "command": "python3 META/claude-glossary-review-qft-hk-2026-11-15/build-qft-hk.py --repo . --coverage META/claude-glossary-review-qft-hk-2026-11-15/coverage-before-main-b5e30e24c.json --out META/glossary-module-review-2026-11-15/qft-hk.json (repair round 2)",
+   "exit_code": 0,
+   "output_tail": "ok: 38 modules, 1 domain, 14 missing concepts, 55 distinct concepts -> META/glossary-module-review-2026-11-15/qft-hk.json"
+  },
+  {
+   "command": "repair round 2: diff of qft-hk.json against the round-1 file",
+   "exit_code": 0,
+   "output_tail": "changed: recorded_at, revisions (new), coverage_rationale of HaagKastlerAlgebra, SchwartzMassiveControl, SchwartzOSTheory, SchwartzYukawaControl, TemperedWightman; mass-gap entry note; euclidean-propagator note. No required_concepts, sha256, path or summary count changed"
+  },
+  {
+   "command": "repair round 2: independent sha256 recheck via git cat-file blob b5e30e24c:<path>",
+   "exit_code": 0,
+   "output_tail": "checked 38 bad 0; cluster-expansion mapped by 0 records"
+  },
+  {
+   "command": "python3 -I META/claude-glossary-review-qft-hk-2026-11-15/simulate-apply.py . (repair round 2)",
+   "exit_code": 0,
+   "output_tail": "errors before 408 after 369; removed 39 introduced []; removed are exactly the shard: True"
+  },
+  {
+   "command": "python3 -m json.tool META/glossary-module-review-2026-11-15/qft-hk.json (repair round 2)",
+   "exit_code": 0,
+   "output_tail": "valid JSON"
+  }
+ ],
+ "axioms": {},
+ "controls": [
+  {
+   "name": "cluster-expansion mutant",
+   "kind": "must-fail mutant of the build validator",
+   "expected": "build exits 1 when a shard module maps cluster-expansion (risk note)",
+   "observed": "exit 1: 'PhysProof/Physics/QFT/HKClustering/Commutation.lean: maps cluster-expansion'"
+  },
+  {
+   "name": "unknown concept id mutant",
+   "kind": "must-fail mutant of the build validator",
+   "expected": "build exits 1 on a concept id absent from glossary-entries.json at base",
+   "observed": "exit 1: 'PhysProof/Physics/QFT/HKClustering/CollarRate.lean: unknown concept sesquilinear-forms'"
+  },
+  {
+   "name": "shard path mutant",
+   "kind": "must-fail mutant of the build validator",
+   "expected": "build exits 1 when the module list differs from the checker's new-module-review set",
+   "observed": "exit 1: shard mismatch: extra=['...HKClustering/FramesX.lean'] missing=['...HKClustering/Frames.lean']"
+  },
+  {
+   "name": "proposed id used as a term",
+   "kind": "negative control on the real coverage checker (in memory)",
+   "expected": "audit_mapping rejects a domain record whose term is a proposed missing concept",
+   "observed": "missing-required-concept for term cluster-property on PhysProof/Physics/QFT/HKClustering"
+  },
+  {
+   "name": "apply simulation",
+   "kind": "positive control on the real coverage checker (in memory)",
+   "expected": "applying the record removes exactly the 39 shard findings and introduces none",
+   "observed": "408 -> 369, removed set equals the shard, introduced []"
+  },
+  {
+   "name": "scope-note citation mutant",
+   "kind": "must-fail mutant of the build validator (repair round 2)",
+   "expected": "build exits 1 when the HaagKastlerAlgebra rationale drops its citation of the module's integration scope note",
+   "observed": "exit 1: 'PhysProof/Physics/QFT/Axioms/HaagKastlerAlgebra.lean: has an integration scope note the rationale does not cite'; no output file written"
+  },
+  {
+   "name": "scope-note guard first run",
+   "kind": "positive detection by the new guard on unmodified data (repair round 2)",
+   "expected": "the guard flags any module with an uncited integration scope note",
+   "observed": "exit 1 on TemperedWightman, a case the verifiers had not flagged; fixed by citing the note in its rationale"
+  }
+ ],
+ "declarations": [],
+ "root_import": null,
+ "limitations": [
+  "Concept fit and rationales are editorial judgements from module headers and main statements at base b5e30e24c; no Lean was compiled and no axiom closure was re-measured. Kernel status in rationales restates the modules' own headers and the landed Yes 1 records.",
+  "The 14 missing concepts are proposals (slugs, titles, notes); no glossary entry was written and no dashboard JSON, coverage map, docs or scripts were edited.",
+  "Entry review notes (mass-gap, haag-kastler, cluster-expansion, wightman) and source notes (CollarRate header lags its body; LatticeGapRung4Objects calls the activated-plaquette estimate a cluster-expansion bound) are advisory for a later content review or source edit.",
+  "The coverage run on main used main's working-tree dashboard/src/html/glossary.js, which differs from the base blob (modified in main); glossary-entries.json and glossary-coverage.json match the base blobs. glossary.js does not enter module or domain findings.",
+  "The domain record follows the Yes 1 state recorded 2026-11-15: borchers_wightman_hk_net and borchers_wightman_hk_gap_transfer still declared and labelled degenerate, Yes 2 unapproved. If Yes 2 lands, the domain scope's sentence about the axioms needs updating.",
+  "The scope-note guard (repair round 2) is a string check: it proves a rationale cites the module's integration scope note, not that the citation is faithful. Faithfulness was checked by reading each note at the base revision. Scope limits stated in prose without that heading are not covered by the guard.",
+  "mass-gap stays mapped on SchwartzYukawaControl and SchwartzMassiveControl and special-relativity on HaagKastlerAlgebra, each now with its limit in the rationale. A stricter reviewer could drop mass-gap from SchwartzYukawaControl, since the module proves only a decay-rate lower bound and no spectrum; it was kept because the module's hypothesis bundle targets the spectral gap through the OS spec."
+ ],
+ "uncertainty": "Moderate on concept granularity: some mappings (special-relativity for SL(2,C) frames, candor-degenerate-witness for one-point and zero-field models, stub-vs-intended-witness for satisfiability witnesses) stretch entries whose examples come from other modules; each is named in the rationale and a closer concept is listed as missing where one is lacking. Low on paths, hashes and the shard boundary, which are machine-checked.",
+ "events_emitted": 9,
+ "repair_rounds": [
+  {
+   "round": 2,
+   "date": "2026-11-15",
+   "verifier_findings": [
+    {
+     "severity": "minor",
+     "location": "HaagKastlerAlgebra rationale",
+     "status": "fixed",
+     "fix": "rationale states that only translations are tied to the PVM (no unitary Lorentz implementation, no Lorentz-invariant spectrum), that special-relativity is mapped for the action on regions only, and that the qubit control has one commutative algebra for every region, the identity Poincaré action and the non-invariant spectrum {0, (Δ,0,0,0)}"
+    },
+    {
+     "severity": "minor",
+     "location": "SchwartzMassiveControl rationale",
+     "status": "fixed",
+     "fix": "rationale states that SchwartzTwoPointTie uses only qft.vacuum and qft.spectralMeasureH with an existential R and never mentions qft.fieldMap: a Gram and semigroup tie, not field reconstruction; os-reconstruction and wightman are mapped for the spec's target"
+    },
+    {
+     "severity": "minor",
+     "location": "SchwartzYukawaControl rationale",
+     "status": "fixed",
+     "fix": "rationale states that SchwartzOSMassGapHypotheses is a decay-rate lower bound holding for every 0 < m' <= m, m is not shown to be the gap, yukawa_semigroup_decay is an inequality, and the propagator identification is by definition (Fourier multiplier, no position-space kernel or Green identity)"
+    }
+   ],
+   "sideways": "A new fatal builder guard requires every module with an integration scope note to cite it. It found TemperedWightman, and SchwartzOSTheory was updated by reading its note. Both rationales now cite their notes.",
+   "concept_ids_changed": false
+  }
+ ],
+ "events_note": "Round 1: 6 events. Round 2: discovery, pattern and explain (depth 1). The round-2 discovery event passed --plg-conf 0.85, not an integer 0-100, so emit.sh warned 'confidence rating missing'; the event was still relayed (exit 0)."
+}
