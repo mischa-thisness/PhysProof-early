@@ -34,4 +34,6 @@ exit=0
 exit=0; warnings (the 2 permanent falsifier sorrys, unchanged):
 SheafOfSorries.lean:421:8: warning: declaration uses `sorry`
 SheafOfSorries.lean:461:8: warning: declaration uses `sorry`
-(only this file was compiled; nothing else in the tree consumes SheafOfSorriesAgenda by grep: PhysProof/Linter.lean mentions it in two docstrings)
+(only this file was compiled; no other Lean source under PhysProof/ consumes SheafOfSorriesAgenda by grep:
+ PhysProof/Linter.lean mentions it in two docstrings. Non-Lean prose and data that name it, and the prose
+ that option (c) would leave stale, are listed in README.md section 3 and Decision 2(c).)

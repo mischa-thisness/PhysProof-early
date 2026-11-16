@@ -11,7 +11,12 @@ import PhysProof.Foundations.Metatheory.SheafOfSorries
 
 This is a dated measurement at base `b5e30e24c`. Its only gate is that it reaches the three
 flagged declarations and reports none of them. It counts theorems where a `Prop` hypothesis is
-definitionally equal to the conclusion, at reducible transparency. The scope is every PhysProof
+definitionally equal to the conclusion. The hypothesis/conclusion comparison (`isDefEq`) runs at
+reducible transparency. The binder telescope is opened by `forallTelescopeReducing` at the ambient
+default transparency, so the sweep is not reducible-only from start to finish. A variant that also
+opens the telescope at reducible transparency (`withReducible <| forallTelescopeReducing ...`)
+gave the same scan count (4985) and the same single hit (`evidence/lean-SweepAllReducible.out`).
+The scope is every PhysProof
 theorem in the import closure of the three modules above: modules under `PhysProof`, non-internal
 user-facing names, private theorems included. It does not cover the whole tree.
 
@@ -34,7 +39,8 @@ open Lean Meta Elab Command
 
 namespace PhysProof.IntegrityWave1.Sweep
 
-/-- Hypotheses of `ci` whose type is reducibly definitionally equal to its conclusion. -/
+/-- Hypotheses of `ci` whose type is definitionally equal to its conclusion at reducible
+transparency. The binders are opened at the ambient (default) transparency. -/
 def restatedHypothesesReducible (ci : ConstantInfo) : MetaM (Array Name) := do
   forallTelescopeReducing ci.type fun xs concl => withReducible do
     let mut hits := #[]

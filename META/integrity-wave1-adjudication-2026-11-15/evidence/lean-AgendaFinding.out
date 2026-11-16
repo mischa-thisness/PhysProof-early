@@ -3,7 +3,10 @@ PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda: fields [graph,
  H0_claim,
  H1_claim,
  H2_claim]; bare Prop fields [H0_claim, H1_claim, H2_claim]
-AgendaDerivedModel: bare Prop fields []
+AgendaDerivedModel (no Prop-typed field; weak control): bare Prop fields []
+AgendaBoundModel: fields [graph,
+ classify,
+ H0_holds]; H0_holds : ∀ (self : AgendaBoundModel), H0GlobalSections self.graph self.classify; bare Prop fields []
 PhysProof.Metatheory.SheafOfSorries.H0_global_sections_unconditional: closure of 464 constants, none under PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda
 PhysProof.Metatheory.SheafOfSorries.H1_cech_blocked_unconditional: closure of 4513 constants, none under PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda
 PhysProof.Metatheory.SheafOfSorries.H2_cech_cornucopia_unconditional: closure of 4556 constants, none under PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda

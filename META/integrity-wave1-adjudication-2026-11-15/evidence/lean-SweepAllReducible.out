@@ -1,0 +1,12 @@
+## Variant of SemanticSweep.lean with the binder telescope also opened at reducible transparency
+## (scratch file .scratch-work/SweepAllReducible.lean; diff against SemanticSweep.lean as first committed, d1b4a001b):
+##   -  forallTelescopeReducing ci.type fun xs concl => withReducible do
+##   +  withReducible <| forallTelescopeReducing ci.type fun xs concl => do
+##   (namespace renamed to PhysProof.IntegrityWave1.SweepAllReducible; nothing else changed)
+## lean-check.sh output:
+scanned 4985 PhysProof theorems in the import closure; hits 1
+hit: PhysProof.Physics.QFT.Axioms.Reconstruction :: PhysProof.OSReconstructionWithMassGapProperty.gap_pos :: restated hypotheses [hΔ]
+reached all three string-matcher findings, none is a hit: [PhysProof.hasGap_of_le,
+ PhysProof.WightmanTie.hasGap_of_le',
+ PhysProof.Validation.TheoPhysEvalClaude.PiSeries.rising_eq_ascPochhammer]
+exit=0

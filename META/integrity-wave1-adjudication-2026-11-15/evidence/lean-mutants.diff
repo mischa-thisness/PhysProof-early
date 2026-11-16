@@ -1,5 +1,5 @@
---- META/integrity-wave1-adjudication-2026-11-15/TautologyFindings.lean	2026-11-15 17:52:46.057623318 -0700
-+++ .scratch-work/TautMutant.lean	2026-11-15 17:53:01.668021529 -0700
+--- META/integrity-wave1-adjudication-2026-11-15/TautologyFindings.lean
++++ .scratch-work/TautMutant.lean
 @@ -86,8 +86,6 @@
  /-- Instrument control: a genuine restatement. The gate must reject it. -/
  theorem ctrl_restates (P : Prop) (h : P) : P := h
@@ -16,9 +16,9 @@
 +assert_pure_kernel WightmanTie.freeWightman_eq
  
  end PhysProof.IntegrityWave1
---- META/integrity-wave1-adjudication-2026-11-15/AgendaFinding.lean	2026-11-15 17:54:02.696985459 -0700
-+++ .scratch-work/AgendaMutant.lean	2026-11-15 17:54:10.074945487 -0700
-@@ -124,7 +124,7 @@
+--- META/integrity-wave1-adjudication-2026-11-15/AgendaFinding.lean
++++ .scratch-work/AgendaMutant.lean
+@@ -166,7 +166,7 @@
  
  run_meta do
    let agenda := ``SheafOfSorriesAgenda
@@ -27,10 +27,27 @@
              ``H2_cech_cornucopia_unconditional] do
      let (size, hits) ← closureHits n agenda
      unless hits.isEmpty do throwError "{n} depends on {hits}"
-@@ -143,5 +143,6 @@
+@@ -185,5 +185,6 @@
  assert_pure_kernel agenda_claim_not_tied
  assert_pure_kernel agenda_every_pair_has_all_claims_true
  assert_pure_kernel agenda_defaults
 +assert_pure_kernel correspondence_falsifier_specified_to_H1_unconditional
  
  end PhysProof.IntegrityWave1
+--- META/integrity-wave1-adjudication-2026-11-15/AgendaFinding.lean
++++ .scratch-work/AgendaBoundMutant.lean
+@@ -119,12 +119,12 @@
+   /-- The classifier-restriction. -/
+   classify : ClassifierRestriction
+   /-- A proof of the H⁰ claim for this graph and classifier. -/
+-  H0_holds : H0GlobalSections graph classify
++  H0_holds : Prop := H0GlobalSections graph classify
+ 
+ /-- The bound record is inhabited, on the same empty DAG as `agenda_claim_not_tied`. -/
+ example : AgendaBoundModel :=
+   { graph := emptyDAG, classify := fun _ => [],
+-    H0_holds := H0_global_sections_unconditional _ _ }
++    H0_holds := True }
+ 
+ run_meta do
+   let agenda := ``SheafOfSorriesAgenda

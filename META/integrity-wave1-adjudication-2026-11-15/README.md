@@ -14,7 +14,11 @@ tautology or vacuous-axiom audits, detectors, lint or `SheafOfSorriesAgenda`. Th
 asks the question under the proposed id **`s1061-integrity-wave1-detectors`** (the section
 "Decision for Mischa" below). It also bears on an open item recorded in source:
 `PhysProof/Linter.lean:366-379` says that wiring the `barePropField` linter "awaits annotating
-`SheafOfSorriesAgenda` and updating `.nolint-registry` in a coordinated root pass".
+`SheafOfSorriesAgenda` and updating `.nolint-registry` in a coordinated root pass". For the
+Agenda half there is also an existing record of intent, though not a decision record:
+`docs/AUDIT-PROTOCOL.md:423` lists the finding ("1 HIGH at last scan — `SheafOfSorriesAgenda`
+(3 bare-Prop fields) … (intentional research direction …)"), and the session journals 649, 828,
+850 and 911 carry it as intentional or by design.
 
 ## What the cold start reported
 
@@ -139,23 +143,40 @@ claims".
 
 What is proved or checked (`AgendaFinding.lean`, pure kernel, guarded):
 
-* `agenda_claim_not_tied` (line 56): a record over the empty DAG with `H0_claim := False`,
+* `agenda_claim_not_tied` (line 62): a record over the empty DAG with `H0_claim := False`,
   where `H0GlobalSections` holds. The record does not tie its claim to its graph.
-* `agenda_every_pair_has_all_claims_true` (line 64): every `(graph, classify)` pair has a record
+* `agenda_every_pair_has_all_claims_true` (line 70): every `(graph, classify)` pair has a record
   whose three claims are `True`. This is the audit's "instantiable with `True`" in kernel form.
   Like the theorem before it, it confirms the finding and adds no mathematics.
-* `agenda_defaults` (line 71): when not overridden, the defaults are the §6 propositions (`rfl`).
-* A second instrument agrees (line 93). `PhysProof.Linter.findBarePropFields` returns exactly
-  `[H0_claim, H1_claim, H2_claim]`, and on `AgendaDerivedModel` (the claims as derived
-  definitions) it returns `[]`.
+* `agenda_defaults` (line 77): when not overridden, the defaults are the §6 propositions (`rfl`).
+* A second instrument agrees (line 129). `PhysProof.Linter.findBarePropFields` returns exactly
+  `[H0_claim, H1_claim, H2_claim]`. It has two negative controls of different strength.
+  On `AgendaDerivedModel` (data fields only, with all three claims as derived definitions,
+  lines 90-110) it returns `[]`. That result is expected for any structure with no `Prop`-typed
+  field, so this control shows little. On `AgendaBoundModel` (line 116) it also returns `[]`.
+  That record has a `Prop`-typed field `H0_holds : H0GlobalSections graph classify` that binds
+  the claim to the record's own graph, so it is the informative control: the instrument tells a
+  bound proposition field from a bare `Prop` field. Its mutant, which turns `H0_holds` into
+  `H0_holds : Prop := H0GlobalSections graph classify`, fails the file with
+  `findBarePropFields AgendaBoundModel = [H0_holds]` (`evidence/lean-AgendaBoundMutant.out`).
+  Neither model checks option (c) below. That check is the full scratch copy of
+  `SheafOfSorries.lean` in `evidence/vacuous-audit-shapes.out`.
 * The audit's "3 tainted done" are `H0_global_sections_unconditional`,
   `H1_cech_blocked_unconditional` and `H2_cech_cornucopia_unconditional` (`.sorry-db`, all
   `genuine`). The audit counts every `done` entry in the same file. Their transitive constant
   closures (464, 4513 and 4556 constants) contain no name under `SheafOfSorriesAgenda`
-  (line 125). The control `agenda_claim_not_tied` does contain it. The three theorems are also
-  declared before the structure (lines 210, 313 and 367, against 493). Nothing in the tree
-  consumes the record: a grep finds it only in its own file and in two docstrings of
-  `Linter.lean`.
+  (line 167). The control `agenda_claim_not_tied` does contain it. The three theorems are also
+  declared before the structure (lines 210, 313 and 367, against 493).
+* No Lean source consumes the record. In `PhysProof/*.lean` at base, `git grep` finds
+  `SheafOfSorriesAgenda` only in its own file (lines 25, 106, 493, 510) and in two docstrings of
+  `Linter.lean` (lines 376-379 and 404). Outside Lean it is named in prose and data, none of which
+  uses it from Lean: `Papers/in-verse-elephant/main.tex` (335, 414, 432, 463),
+  `Papers/in-verse-elephant/index.html` (275, 330, 344, 368),
+  `Papers/modules/PhysProof_Foundations_Metatheory_SheafOfSorries.html:200`,
+  `docs/AUDIT-PROTOCOL.md:423`, `scripts/detect-conjunct-dependence.py:643` (a docstring),
+  `scripts/export-module-import-graph.py:45` (a docstring), the generated stores `.papers-db`,
+  `.references-db` and `.signature-registry`, `dashboard/src/assets/in-verse-paper.js`, and
+  journals.
 
 Docstring defect (observed, not fixed): the structure's docstring says it "collects the three §6
 propositions and the two §6 falsifiers". The fields are `[graph, classify, H0_claim, H1_claim,
@@ -231,13 +252,22 @@ What the patch does not address (residual risks, measured or read, not fixed):
    wave-1 line stays red, and a real tautology would be reported next to the same three lines.
 2. **`SheafOfSorriesAgenda`.** The finding is correct. The choices:
    (a) accept it as a standing known finding, so `(vacuous axioms failed)` stays on every cold
-   start;
+   start. This is the status quo the project already documents: `docs/AUDIT-PROTOCOL.md:423`
+   lists it as "intentional research direction". Choosing (a) would turn that prose into a
+   decision record;
    (b) the coordinated root pass named in `Linter.lean:366-379` (`nolint` plus
    `.nolint-registry`), which this worker was told not to do;
    (c) move the three claims to derived definitions as in `evidence/vacuous-audit-shapes.out`.
-   Option (c) changes a public type. Nothing consumes it, the in-file `example` still elaborates,
-   and both instruments then pass. Fixing the "two §6 falsifiers" docstring sentence goes with
-   any of the three.
+   Option (c) changes a public type. No Lean code consumes it, the in-file `example` still
+   elaborates, and both instruments then pass. It would leave prose that describes the claims
+   as fields out of date: `Papers/in-verse-elephant/main.tex:432` and `index.html:344` ("record
+   whose `H0_claim`/`H1_claim`/`H2_claim` fields are populated by the three §6 propositions"),
+   `Papers/modules/PhysProof_Foundations_Metatheory_SheafOfSorries.html:200` ("three
+   proposition-fields"), `PhysProof/Linter.lean:376-379` (names the Agenda as the sole structure
+   with bare `Prop` fields), `docs/AUDIT-PROTOCOL.md:423`, the example in
+   `scripts/detect-conjunct-dependence.py:643`, and the generated copies in `.papers-db`,
+   `dashboard/src/assets/in-verse-paper.js` and `.signature-registry`. Fixing the
+   "two §6 falsifiers" docstring sentence goes with any of the three.
 
 With (1) applied and (2c) taken, both wave-1 lines would pass. That is a prediction from the
 scratch runs above; no cold start was run with them.
@@ -247,8 +277,12 @@ scratch runs above; no cold start was run with them.
 * Nothing about the 996 medium `definitional_rfl` findings.
 * The semantic sweep covers 4985 PhysProof theorems: the import closure of
   `WightmanFreeRealization`, `PiSeries` and `SheafOfSorries`, private ones included. It does
-  not cover the tree (about 27k theorems), and it uses reducible defeq only. It is a measurement,
-  not a certificate that the rest of the tree is free of restatements.
+  not cover the tree (about 27k theorems). It compares hypothesis and conclusion at reducible
+  transparency, after opening the binder telescope at default transparency
+  (`forallTelescopeReducing` runs outside the `withReducible`). A variant that opens the
+  telescope at reducible transparency too gave the same 4985 theorems and the same single hit
+  (`evidence/lean-SweepAllReducible.out`). It is a measurement, not a certificate that the rest
+  of the tree is free of restatements.
 * Defeq at default transparency is stronger than the string test, and weaker than "contributes
   content". The mutants are the separate evidence that each hypothesis is needed.
 * When the four lines entered the source is read from `git log -S` (introducing commits
@@ -268,6 +302,15 @@ scratch runs above; no cold start was run with them.
   (`evidence/lean-TautMutant.out`).
 * `hasGap_of_le` (private) and `hasGap_of_le'` are the same lemma twice, the public copy
   presumably because the private one cannot be imported.
+* `Papers/modules/PhysProof_Foundations_Metatheory_SheafOfSorries.html:200` (and its copy in
+  `.papers-db`) says of `SheafOfSorriesAgenda` that "At present the type has no inhabitants".
+  That is stale: `SheafOfSorries.lean:510` has an `example : SheafOfSorriesAgenda`, and
+  `agenda_every_pair_has_all_claims_true` gives an inhabitant for every graph and classifier.
+* The `proved` event this worker emitted made `emit.sh` post an automatic celebration figure
+  (`JOURNAL/events/1061/b7bb3c01-7a58-4d36-8cb9-8d3afbf4d8fb.json`). Its aria-label carries the
+  fallback sentence from `scripts/svg_physics_common.py:484`, "this pushes the boundary of what
+  has been rigorously proved". That is tooling boilerplate, not a claim of this work, and it
+  overstates a META adjudication of detector findings.
 * At commit, the `sorry-db-guard` hook warned (WARN, non-blocking) that a fresh scan would
   change the worktree's `.sorry-db` catalogue. This branch stages no `PhysProof/` file and must
   not edit `.sorry-db`, so I left it alone.
@@ -287,8 +330,19 @@ python3 scripts/tautology-audit.py --summary; python3 scripts/vacuous-axiom-audi
 ```
 
 Each Lean file checks in a few seconds against a warm build. The Lean mutants are in
-`evidence/lean-mutants.diff`, with their failing outputs in `evidence/lean-TautMutant.out` and
-`evidence/lean-AgendaMutant.out`.
+`evidence/lean-mutants.diff` (against the files as committed), with their failing outputs in
+`evidence/lean-TautMutant.out`, `evidence/lean-AgendaMutant.out` and
+`evidence/lean-AgendaBoundMutant.out`.
+
+## Repair round (review of the first submission)
+
+Independent verifiers raised five minor issues, all fixed here: the "nothing consumes the record"
+grep was limited to Lean sources and the prose mentions are now listed (§3, Decision 2(c)); the
+existing record of intent in `docs/AUDIT-PROTOCOL.md:423` is now cited (header, Decision 2(a));
+`AgendaDerivedModel` now defines all three derived claims, its `[]` result is described as the
+weak control it is, and the bound-field control `AgendaBoundModel` with its mutant was added
+(§3); the sweep's transparency is stated exactly and a fully reducible variant was run (What
+this does not prove); and the automatic celebration figure is disclaimed (Observations).
 
 ## Files
 
