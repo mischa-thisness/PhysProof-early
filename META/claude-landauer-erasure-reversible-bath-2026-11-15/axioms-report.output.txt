@@ -12,6 +12,7 @@
 'PhysProof.LandauerErasure.landauer_heat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.LandauerErasure.H_bool' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.LandauerErasure.H_fairCoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.LandauerErasure.fairCoin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.LandauerErasure.erasureError' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.LandauerErasure.landauer_bit_erasure_exact_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.LandauerErasure.landauer_bit_erasure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -22,6 +23,7 @@
 'PhysProof.LandauerErasure.exact_erasure_impossible_finite_bath' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'PhysProof.LandauerErasure.erasureError_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.LandauerErasure.swapEraser' does not depend on any axioms
 'PhysProof.LandauerErasure.swap_final_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.LandauerErasure.swap_final_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -39,9 +41,13 @@
 'PhysProof.LandauerErasure.twoLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.LandauerErasure.gibbs_twoLevel_true' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.LandauerErasure.approximate_erasure_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.LandauerErasure.swap_error_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.LandauerErasure.fair_bit_attainable_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.LandauerErasure.naive_landauer_fails_imperfect_erasure' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'PhysProof.LandauerErasure.binary_gibbs_prob_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.LandauerErasure.heat_form_needs_positive_beta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.LandauerErasure.resetMap' does not depend on any axioms
 'PhysProof.LandauerErasure.resetMap_not_injective' depends on axioms: [propext]
 'PhysProof.LandauerErasure.resetLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -53,3 +59,6 @@
 'PhysProof.LandauerErasure.identity_finalJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.LandauerErasure.error_cap_hypothesis_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.LandauerErasure.already_erased_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.LandauerErasure.not_every_positive_error_reachable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

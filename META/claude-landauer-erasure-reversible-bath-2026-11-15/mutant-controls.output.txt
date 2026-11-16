@@ -59,3 +59,22 @@ a✝ : β * bathHeat E U fairCoin (gibbs β E) < Real.log 2
 failed
 .scratch-work/MutantControls.lean:44:8: warning: declaration uses `sorry`
 .scratch-work/MutantControls.lean:45:0: error: assert_pure_kernel failed: 'mutant_sorried' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+.scratch-work/MutantControls.lean:51:30: error: linarith failed to find a contradiction
+e : ℝ
+h0 : 0 < e
+a✝ : 1 - e ≤ 0
+⊢ False
+failed
+.scratch-work/MutantControls.lean:52:31: error: linarith failed to find a contradiction
+e : ℝ
+h0 : 0 < e
+a✝ : 1 - e = 0
+⊢ False
+failed
+.scratch-work/MutantControls.lean:62:41: error: linarith failed to find a contradiction
+e : ℝ
+he : 0 < e
+a✝ : 1 ≤ e
+⊢ False
+failed
+.scratch-work/MutantControls.lean:70:33: error: failed to prove positivity/nonnegativity/nonzeroness

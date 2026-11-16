@@ -5,7 +5,7 @@ domain: information_theory
 phase: 10
 difficulty: medium
 blockedBy: canonical_feedback_work, info_joint_distribution
-desc: Classical finite Reeb-Wolf form of Landauer's principle. A finite system starts uncorrelated with a finite bath in its canonical (Gibbs) law, and a bijection of the joint state space moves them. Proves the exact identity beta*Q = [H(system before) - H(system after)] + I(system:bath after) + D(bath after || Gibbs), hence beta*Q >= the system's entropy drop, for every real beta. For a fair bit erased to error e this gives beta*Q >= log 2 - h(e), and for an error cap e <= 1/2 it gives beta*Q >= log 2 - h(cap). With a full-support bit and a finite Gibbs bath, exact erasure is impossible, while every positive error is reachable with one two-level bath. A swap with a two-level bath witnesses the hypotheses. Kernel-checked controls show bijectivity, the Gibbs bath and the error cap are each load-bearing, and that the uncorrected slogan beta*Q >= log 2 is false for imperfect erasure. Classical finite model only.
+desc: Classical finite Reeb-Wolf form of Landauer's principle. A finite system starts uncorrelated with a finite bath in its canonical (Gibbs) law, and a bijection of the joint state space moves them. Proves the exact identity beta*Q = [H(system before) - H(system after)] + I(system:bath after) + D(bath after || Gibbs), hence beta*Q >= the system's entropy drop, for every real beta. For a fair bit erased to error e this gives beta*Q >= log 2 - h(e), and for an error cap e <= 1/2 it gives beta*Q >= log 2 - h(cap). With a full-support bit and a finite Gibbs bath, exact erasure is impossible and error 1 is impossible too; for a fair bit with a two-level bath, the errors attained by bijective dynamics are exactly the open interval (0, 1), each one attained by the swap with a suitable two-level Gibbs bath. A swap with a two-level bath witnesses the hypotheses. Kernel-checked controls show bijectivity, the Gibbs bath and the error cap are each load-bearing, that reading the bound as a lower bound on heat needs positive temperature (beta > 0), and that the uncorrected slogan beta*Q >= log 2 is false for imperfect erasure. Classical finite model only.
 relevance: Supplies the theorem that Validation/LandauerTest.lean only names. That file compares measured erasure heats with the line kT ln 2; this module derives the line, with its error correction, from reversible microscopic dynamics and a thermal bath. It does not touch the experimental literals or their open s921 owner decision.
 ref: Reeb & Wolf, New J. Phys. 16, 103011 (2014)
 url: https://arxiv.org/abs/1306.4352
@@ -69,8 +69,10 @@ import Mathlib.Analysis.SpecialFunctions.BinaryEntropy
 One-line answer: in a classical finite system coupled to a finite bath that
 starts in its Gibbs law, any bijective joint dynamics satisfies
 `β·Q = [H(p) − H(p')] + I(S':B') + D(ρ'_B ‖ γ_β)`, so erasing a fair bit to
-error `e` sends at least `log 2 − h(e)` nats of heat (in units of `kT`) into
-the bath, and exact erasure is impossible.
+error `e` gives `β·Q ≥ log 2 − h(e)` for every real `β`. At positive
+temperature (`β = 1/(k_B T) > 0`) this says the bath takes in at least
+`k_B T (log 2 − h(e))` of heat; for `β < 0` the inequality on `Q` reverses.
+Exact erasure is impossible.
 
 ## Main definitions
 
@@ -95,14 +97,20 @@ the bath, and exact erasure is impossible.
   binary entropy, and its monotone form under an error cap `ε ≤ 1/2`.
 * `exact_erasure_impossible_finite_bath` — a full-support bit stays full
   support; `final_system_floor` is the quantitative floor.
-* `approximate_erasure_reachable` — every positive error is reached by the
-  swap with a suitable two-level bath, so the impossibility is sharp.
+* `erasureError_lt_one` — the error never reaches `1` either.
+* `swap_error_attained`, `fair_bit_attainable_errors` — every error strictly
+  between `0` and `1` is attained exactly by the swap with a suitable
+  two-level Gibbs bath, and for a fair bit with a two-level bath the errors
+  attained by bijective dynamics at any `β` are exactly `(0, 1)`. So the
+  impossibility is sharp at `0`. `approximate_erasure_reachable` is the
+  weaker corollary that errors arbitrarily close to `0` are reachable.
 * `swapEraser_witness`, `swap_concrete_reeb_wolf_terms` — the hypotheses are
   satisfiable with a strictly positive right-hand side, and each term of the
   identity is computed independently at the witness.
 * Controls: `naive_landauer_fails_imperfect_erasure`,
   `irreversible_reset_violates_bound`, `pure_bath_violates_bound`,
-  `error_cap_hypothesis_needed`, `already_erased_control`.
+  `error_cap_hypothesis_needed`, `already_erased_control`,
+  `not_every_positive_error_reachable`, `heat_form_needs_positive_beta`.
 
 ## Why this matters
 
@@ -266,11 +274,11 @@ theorem reeb_wolf_identity [Nonempty B] (β : ℝ) (E : B → ℝ)
   unfold bathHeat mutualInfo
   linear_combination hH - hK + hG
 
-/-- **Landauer's bound, entropy form.** Heat into a Gibbs bath, in units of
-`1/β`, is at least the system's entropy decrease. Both dropped terms of
-`reeb_wolf_identity` are nonnegative. Unlike the item's draft statement, no
-hypothesis `0 < β` is needed for this form; it is needed only to divide
-(`landauer_heat_bound`). -/
+/-- **Landauer's bound, entropy form.** `β·Q` is at least the system's entropy
+decrease, for every real `β`: both dropped terms of `reeb_wolf_identity` are
+nonnegative. Read as a statement about heat, `Q ≥ k_B T·(H p − H p')`, it
+needs positive temperature, where one may divide by `β > 0`
+(`landauer_heat_bound`); for `β < 0` the inequality on `Q` reverses. -/
 theorem landauer_entropy_heat_bound [Nonempty B] (β : ℝ) (E : B → ℝ)
     (U : (S × B) ≃ (S × B)) (p : FinDist S) :
     β * bathHeat E U p (gibbs β E) ≥ H p - H (finalJoint U p (gibbs β E)).fst := by
@@ -303,6 +311,11 @@ theorem H_bool (r : FinDist Bool) : H r = Real.binEntropy (r.prob true) := by
 theorem H_fairCoin : H fairCoin = Real.log 2 := by
   rw [H_bool, Real.binEntropy_eq_log_two]
   show (1 : ℝ) / 2 = 2⁻¹
+  norm_num
+
+/-- A fair bit has full support. -/
+theorem fairCoin_pos (s : Bool) : 0 < fairCoin.prob s := by
+  show (0 : ℝ) < 1 / 2
   norm_num
 
 /-- Erasure targets the value `false`; the error is the final probability of
@@ -386,6 +399,17 @@ theorem exact_erasure_impossible_finite_bath [Nonempty B] (β : ℝ) (E : B → 
   have h1 : erasureError U p (gibbs β E) = 0 := by
     rw [erasureError, h, dirac_prob]
     simp
+  linarith
+
+/-- **Error `1` is impossible too.** Under the same hypotheses the target value
+`false` keeps positive final mass, so the error stays strictly below `1`. -/
+theorem erasureError_lt_one [Nonempty B] (β : ℝ) (E : B → ℝ)
+    (U : (Bool × B) ≃ (Bool × B)) (p : FinDist Bool) (hp : ∀ s, 0 < p.prob s) :
+    erasureError U p (gibbs β E) < 1 := by
+  have hf := final_system_full_support U p (gibbs β E) hp (gibbs_pos β E) false
+  have hs := (finalJoint U p (gibbs β E)).fst.sum_one
+  rw [Fintype.sum_bool] at hs
+  unfold erasureError
   linarith
 
 /-! ## Swap witness: the hypotheses are satisfiable -/
@@ -519,7 +543,7 @@ theorem swap_floor_tight :
   rw [swap_concrete_error, Fintype.card_bool]
   norm_num
 
-/-! ## Sharpness: every positive error is reachable -/
+/-! ## Sharpness: exactly the errors in `(0, 1)` are attained -/
 
 /-- Two-level bath energies `0` (at `false`) and `Δ` (at `true`). -/
 def twoLevel (Δ : ℝ) (b : Bool) : ℝ := if b then Δ else 0
@@ -530,9 +554,10 @@ theorem gibbs_twoLevel_true (Δ : ℝ) :
 
 /-- **Approximate erasure is reachable.** For every `ε > 0`, the swap with a
 two-level Gibbs bath of gap `Δ = −log ε` at `β = 1` erases a fair bit to an
-error strictly between `0` and `ε`. Together with
-`exact_erasure_impossible_finite_bath`, this shows the impossibility is sharp:
-zero error is excluded, but no positive error is. -/
+error strictly between `0` and `ε`: errors arbitrarily close to `0` are
+reachable. This is weaker than exact attainment (`swap_error_attained`), and
+it does not say every positive error is reachable: error `1` never is
+(`erasureError_lt_one`, `not_every_positive_error_reachable`). -/
 theorem approximate_erasure_reachable (ε : ℝ) (hε : 0 < ε) :
     ∃ Δ : ℝ, 0 < erasureError swapEraser fairCoin (gibbs 1 (twoLevel Δ)) ∧
       erasureError swapEraser fairCoin (gibbs 1 (twoLevel Δ)) < ε := by
@@ -542,6 +567,32 @@ theorem approximate_erasure_reachable (ε : ℝ) (hε : 0 < ε) :
   · rw [swap_erasureError, gibbs_twoLevel_true, neg_neg, Real.exp_log hε,
       div_lt_iff₀ (by linarith)]
     nlinarith
+
+/-- **Exact attainment.** Every error `e` strictly between `0` and `1` is
+attained exactly: the swap with the two-level Gibbs bath of gap
+`Δ = log((1 − e)/e)` at `β = 1` erases a fair bit to error `e`. -/
+theorem swap_error_attained (e : ℝ) (h0 : 0 < e) (h1 : e < 1) :
+    erasureError swapEraser fairCoin (gibbs 1 (twoLevel (Real.log ((1 - e) / e)))) = e := by
+  rw [swap_erasureError, gibbs_twoLevel_true, Real.exp_neg,
+    Real.exp_log (div_pos (by linarith) h0)]
+  have h1e : (1 - e) ≠ 0 := by linarith
+  field_simp
+  ring
+
+/-- **The attainable errors are exactly `(0, 1)`.** For a fair bit and a
+two-level bath, an error `e` is attained by some bijection of `Bool × Bool` and
+some Gibbs bath (any real `β`, any energies) if and only if `0 < e < 1`. The
+forward direction is `exact_erasure_impossible_finite_bath` with
+`erasureError_lt_one`; the reverse is `swap_error_attained`. -/
+theorem fair_bit_attainable_errors (e : ℝ) :
+    (∃ (U : (Bool × Bool) ≃ (Bool × Bool)) (β : ℝ) (E : Bool → ℝ),
+        erasureError U fairCoin (gibbs β E) = e) ↔ 0 < e ∧ e < 1 := by
+  constructor
+  · rintro ⟨U, β, E, rfl⟩
+    exact ⟨(exact_erasure_impossible_finite_bath β E U fairCoin fairCoin_pos).1,
+      erasureError_lt_one β E U fairCoin fairCoin_pos⟩
+  · rintro ⟨h0, h1⟩
+    exact ⟨swapEraser, 1, _, swap_error_attained e h0 h1⟩
 
 /-! ## Controls: each hypothesis is load-bearing -/
 
@@ -553,6 +604,29 @@ theorem naive_landauer_fails_imperfect_erasure :
   rw [swap_concrete_heat]
   obtain ⟨_, hB⟩ := log_three_bounds
   have h2 := Real.log_pos (by norm_num : (1 : ℝ) < 2)
+  intro h
+  linarith
+
+/-- At `β = −1` the two-level bath with energies `0` and `log 3` has Gibbs law
+`(1/4, 3/4)`: the upper level carries more mass. -/
+theorem binary_gibbs_prob_neg_one (x : Bool) :
+    (gibbs (-1) binaryEnergy).prob x = if x then 3 / 4 else 1 / 4 := by
+  cases x <;>
+    norm_num [gibbs, partition, binaryEnergy, Fintype.sum_bool, Real.exp_log]
+
+/-- **Positive temperature is load-bearing for the heat form.** At `β = −1`
+the swap gives `Q = −(log 3)/4`, below `(H p − H p')/β = log 2 − (3/4) log 3`,
+so the hypothesis `0 < β` of `landauer_heat_bound` does work. The `β·Q` form
+`landauer_entropy_heat_bound` still holds at `β = −1`; only the reading as a
+lower bound on heat needs `β > 0`. -/
+theorem heat_form_needs_positive_beta :
+    ¬ (bathHeat binaryEnergy swapEraser fairCoin (gibbs (-1) binaryEnergy) ≥
+        (H fairCoin - H (finalJoint swapEraser fairCoin (gibbs (-1) binaryEnergy)).fst) / (-1)) := by
+  rw [swap_bathHeat, swap_final_fst, H_fairCoin, H_bool, binary_gibbs_prob_neg_one]
+  simp only [meanEnergy, Fintype.sum_bool, binary_gibbs_prob_neg_one, binaryEnergy, fairCoin,
+    Bool.false_eq_true, ite_true, ite_false]
+  rw [show (3 / 4 : ℝ) = 1 - 1 / 4 by norm_num, Real.binEntropy_one_sub, binEntropy_quarter]
+  obtain ⟨_, hB⟩ := log_three_bounds
   intro h
   linarith
 
@@ -641,6 +715,17 @@ theorem already_erased_control [Nonempty B] (β : ℝ) (E : B → ℝ) :
     (finalJoint (Equiv.refl (Bool × B)) (dirac false) (gibbs β E)).fst = dirac false := by
   rw [identity_finalJoint, FinDist.fst_prod]
 
+/-- **The sharpness claim must stop at `(0, 1)`.** The overstated reading "every
+positive error is reachable" is false: no bijection of `Bool × Bool` and no
+Gibbs bath at any `β` erases a fair bit to error `1`. What holds is
+`fair_bit_attainable_errors`. -/
+theorem not_every_positive_error_reachable :
+    ¬ ∀ e : ℝ, 0 < e → ∃ (U : (Bool × Bool) ≃ (Bool × Bool)) (β : ℝ) (E : Bool → ℝ),
+        erasureError U fairCoin (gibbs β E) = e := by
+  intro h
+  have := (fair_bit_attainable_errors 1).1 (h 1 one_pos)
+  exact lt_irrefl _ this.2
+
 /-! ## Inline instances -/
 
 example : 1 * bathHeat binaryEnergy swapEraser fairCoin (gibbs 1 binaryEnergy) ≥
@@ -655,6 +740,22 @@ example : ∃ Δ : ℝ, 0 < erasureError swapEraser fairCoin (gibbs 1 (twoLevel 
     erasureError swapEraser fairCoin (gibbs 1 (twoLevel Δ)) < 1 / 1000 :=
   approximate_erasure_reachable (1 / 1000) (by norm_num)
 
+-- Gap `Δ = log 3` attains error `1/4`, matching `swap_concrete_error`.
+example : erasureError swapEraser fairCoin
+    (gibbs 1 (twoLevel (Real.log ((1 - 1 / 4) / (1 / 4))))) = 1 / 4 :=
+  swap_error_attained (1 / 4) (by norm_num) (by norm_num)
+
+example : (1 - 1 / 4 : ℝ) / (1 / 4) = 3 := by norm_num
+
+-- The `β·Q` form needs no sign hypothesis: it holds at `β = −1` too.
+example : (-1) * bathHeat binaryEnergy swapEraser fairCoin (gibbs (-1) binaryEnergy) ≥
+    H fairCoin - H (finalJoint swapEraser fairCoin (gibbs (-1) binaryEnergy)).fst :=
+  landauer_entropy_heat_bound (-1) binaryEnergy swapEraser fairCoin
+
+example : ∃ (U : (Bool × Bool) ≃ (Bool × Bool)) (β : ℝ) (E : Bool → ℝ),
+    erasureError U fairCoin (gibbs β E) = 999 / 1000 :=
+  (fair_bit_attainable_errors (999 / 1000)).2 ⟨by norm_num, by norm_num⟩
+
 example : bathHeat binaryEnergy swapEraser fairCoin (gibbs 1 binaryEnergy) ≥
     (Real.log 2 - Real.binEntropy (1 / 4)) / 1 :=
   landauer_bit_erasure_heat 1 one_pos binaryEnergy swapEraser (1 / 4) (by norm_num)
@@ -668,6 +769,7 @@ example : bathHeat binaryEnergy swapEraser fairCoin (gibbs 1 binaryEnergy) ≥
 #check landauer_bit_erasure_bound
 #check exact_erasure_impossible_finite_bath
 #check swapEraser_witness
+#check fair_bit_attainable_errors
 
 assert_pure_kernel H_evolve
 assert_pure_kernel evolve_eq_pushforward
@@ -710,5 +812,12 @@ assert_pure_kernel pure_bath_violates_bound
 assert_pure_kernel identity_finalJoint
 assert_pure_kernel error_cap_hypothesis_needed
 assert_pure_kernel already_erased_control
+assert_pure_kernel fairCoin_pos
+assert_pure_kernel erasureError_lt_one
+assert_pure_kernel swap_error_attained
+assert_pure_kernel fair_bit_attainable_errors
+assert_pure_kernel not_every_positive_error_reachable
+assert_pure_kernel binary_gibbs_prob_neg_one
+assert_pure_kernel heat_form_needs_positive_beta
 
 end PhysProof.LandauerErasure

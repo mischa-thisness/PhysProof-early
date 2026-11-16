@@ -14,6 +14,7 @@ open PhysProof.LandauerErasure
 #print axioms PhysProof.LandauerErasure.landauer_heat_bound
 #print axioms PhysProof.LandauerErasure.H_bool
 #print axioms PhysProof.LandauerErasure.H_fairCoin
+#print axioms PhysProof.LandauerErasure.fairCoin_pos
 #print axioms PhysProof.LandauerErasure.erasureError
 #print axioms PhysProof.LandauerErasure.landauer_bit_erasure_exact_error
 #print axioms PhysProof.LandauerErasure.landauer_bit_erasure_bound
@@ -22,6 +23,7 @@ open PhysProof.LandauerErasure
 #print axioms PhysProof.LandauerErasure.final_system_full_support
 #print axioms PhysProof.LandauerErasure.final_system_floor
 #print axioms PhysProof.LandauerErasure.exact_erasure_impossible_finite_bath
+#print axioms PhysProof.LandauerErasure.erasureError_lt_one
 #print axioms PhysProof.LandauerErasure.swapEraser
 #print axioms PhysProof.LandauerErasure.swap_final_fst
 #print axioms PhysProof.LandauerErasure.swap_final_snd
@@ -39,7 +41,11 @@ open PhysProof.LandauerErasure
 #print axioms PhysProof.LandauerErasure.twoLevel
 #print axioms PhysProof.LandauerErasure.gibbs_twoLevel_true
 #print axioms PhysProof.LandauerErasure.approximate_erasure_reachable
+#print axioms PhysProof.LandauerErasure.swap_error_attained
+#print axioms PhysProof.LandauerErasure.fair_bit_attainable_errors
 #print axioms PhysProof.LandauerErasure.naive_landauer_fails_imperfect_erasure
+#print axioms PhysProof.LandauerErasure.binary_gibbs_prob_neg_one
+#print axioms PhysProof.LandauerErasure.heat_form_needs_positive_beta
 #print axioms PhysProof.LandauerErasure.resetMap
 #print axioms PhysProof.LandauerErasure.resetMap_not_injective
 #print axioms PhysProof.LandauerErasure.resetLaw
@@ -51,3 +57,4 @@ open PhysProof.LandauerErasure
 #print axioms PhysProof.LandauerErasure.identity_finalJoint
 #print axioms PhysProof.LandauerErasure.error_cap_hypothesis_needed
 #print axioms PhysProof.LandauerErasure.already_erased_control
+#print axioms PhysProof.LandauerErasure.not_every_positive_error_reachable
