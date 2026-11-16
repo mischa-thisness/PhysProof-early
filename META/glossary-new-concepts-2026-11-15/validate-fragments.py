@@ -148,19 +148,24 @@ def main() -> int:
     check("semantic-links", not findings, findings)
 
     # 8. Every repository declaration named in <code> exists in that entry's BASE sources.
-    unresolved = []
-    for e in mine:
-        local = [p for p in e["source_references"]]
-        corpus = "\n".join(git_show(p).decode() for p in local)
-        for name in re.findall(r"<code>([^<]+)</code>", e["html"]):
-            if name in EXTERNAL_CODE or name.startswith("PhysProof/") or name.endswith(".lean"):
-                continue
-            if any(name in p for p in local):
-                continue
-            leaf = name.split(".")[-1]
-            if not re.search(r"(?<![\w'])" + re.escape(leaf) + r"(?![\w'])", corpus):
-                unresolved.append({"entry": e["id"], "name": name})
-    check("code-names-resolve", not unresolved, unresolved)
+    def unresolved_names(entries: list[dict]) -> list[dict]:
+        missing = []
+        for e in entries:
+            local = [p for p in e["source_references"]]
+            corpus = "\n".join(git_show(p).decode() for p in local)
+            for name in re.findall(r"<code>([^<]+)</code>", e["html"]):
+                if name in EXTERNAL_CODE or name.startswith("PhysProof/") or name.endswith(".lean"):
+                    continue
+                if any(name in p for p in local):
+                    continue
+                leaf = name.split(".")[-1]
+                if not re.search(r"(?<![\w'])" + re.escape(leaf) + r"(?![\w'])", corpus):
+                    missing.append({"entry": e["id"], "name": name})
+        return missing
+
+    unresolved = unresolved_names(mine)
+    names_checked = sum(len(re.findall(r"<code>([^<]+)</code>", e["html"])) for e in mine)
+    check("code-names-resolve", not unresolved, {"unresolved": unresolved, "code_spans_checked": names_checked})
 
     # 9. Mutation controls: each mutant must be rejected by the same instruments.
     controls = []
@@ -214,10 +219,40 @@ def main() -> int:
     r = cov.audit_entries([m], WORKTREE)
     hit = [x for x in r["errors"] if x["code"] == "definition-count"]
     control("markup-mutant: remove the entry-definition paragraph", bool(hit), hit)
+    m = copy.deepcopy(mine[1]); m["html"] = m["html"].replace("exists_four_exponentials", "exists_three_exponentials", 1)
+    r = unresolved_names([m])
+    control("declaration-mutant: cite nonexistent exists_three_exponentials in c-star-algebra", bool(r), r)
     report["controls"] = controls
     check("mutation-controls-all-rejected", all(c["rejected"] for c in controls), [c["name"] for c in controls if not c["rejected"]])
 
-    # 10. Corpus reach (read-only, main checkout): lexical mentions only, not a definition review.
+    # 10. Advisory coverage records: ids resolve once the fragments are inserted, hashes match BASE,
+    #     and merging the three domain records clears exactly their unmapped-domain findings.
+    proposals_path = HERE / "coverage-proposals.json"
+    if proposals_path.exists():
+        proposals = json.loads(proposals_path.read_text())
+        ids_after = existing_ids | set(IDS)
+        bad_terms = [(r["path"], t) for r in proposals["advisory_module_concept_links"]
+                     for t in r["required_concepts"] if t not in ids_after]
+        bad_terms += [(p, t) for p, r in proposals["source_domains_with_new_ids"].items()
+                      for t in r["terms"] if t not in ids_after]
+        bad_hash = [r["path"] for r in proposals["advisory_module_concept_links"]
+                    if hashlib.sha256(git_show(r["path"])).hexdigest() != r["sha256"]]
+        mapping = json.loads(git_show("dashboard/src/data/glossary-coverage.json"))
+        inventory = cov.discover(WORKTREE)
+        before = cov.audit_mapping(copy.deepcopy(mapping), ids_after, inventory, WORKTREE)
+        merged = copy.deepcopy(mapping)
+        merged["source_domains"].update(proposals["source_domains_with_new_ids"])
+        after = cov.audit_mapping(merged, ids_after, inventory, WORKTREE)
+        cleared = error_keys(before) - error_keys(after)
+        added = error_keys(after) - error_keys(before)
+        expected = {("unmapped-domain", "", p) for p in proposals["source_domains_with_new_ids"]}
+        check("coverage-proposals", not bad_terms and not bad_hash and set(cleared) == expected and not added,
+              {"unknown_terms": bad_terms, "hash_mismatch": bad_hash,
+               "cleared": [list(k) for k in cleared], "added": [list(k) for k in added],
+               "hard_coverage_errors_before": sum(error_keys(before).values()),
+               "hard_coverage_errors_after": sum(error_keys(after).values())})
+
+    # 11. Corpus reach (read-only, main checkout): lexical mentions only, not a definition review.
     if args.main:
         corpus = cov.corpus_report(existing + mine, args.main)
         report["corpus_reach"] = {i: corpus["term_occurrences"].get(i, 0) for i in IDS}

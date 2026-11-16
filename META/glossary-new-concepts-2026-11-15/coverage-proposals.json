@@ -1,0 +1,392 @@
+{
+ "schema_version": 1,
+ "base_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "status": "Advisory. Integrator's choice. Insert the six entry fragments first; the records below then name only existing ids. If another shard worker supplies records for the same paths, prefer theirs and add only the new ids that fit.",
+ "source_domains_with_new_ids": {
+  "PhysProof/Analysis/CStarAlgebra": {
+   "terms": [
+    "c-star-algebra",
+    "unitary-operator",
+    "self-adjoint-operator",
+    "operator-exponential"
+   ],
+   "scope": "Elementwise C*-algebra decompositions into unitary exponentials and strong convergence of exponentials under uniform operator bounds; no von Neumann closure or representation theorem."
+  },
+  "PhysProof/Physics/QFT/HKClustering": {
+   "terms": [
+    "clustering-of-correlations",
+    "haag-kastler",
+    "mass-gap",
+    "spectral-gap",
+    "free-field"
+   ],
+   "scope": "Commutation clustering, Fredenhagen's abstract cluster theorem and its free-net instance, and the logical independence of HKTheory.hasMassGap from commutation clustering; separating nets are test models, not physical theories."
+  },
+  "PhysProof/Physics/QFT/FreeField/TubeDensity": {
+   "terms": [
+    "clustering-of-correlations",
+    "mass-gap",
+    "free-field",
+    "haag-kastler"
+   ],
+   "scope": "Density of a thin real timelike tube's one-particle vectors and the resulting refutation of the hasMassGap clustering predicate on the free massive net; the tube is a real spacetime region, not the analytic forward tube."
+  }
+ },
+ "source_domains_existing_ids_only": {
+  "PhysProof/Analysis/CStarAlgebra": {
+   "terms": [
+    "unitary-operator",
+    "self-adjoint-operator",
+    "operator-exponential"
+   ],
+   "scope": "Elementwise C*-algebra decompositions into unitary exponentials and strong convergence of exponentials under uniform operator bounds; no von Neumann closure or representation theorem."
+  },
+  "PhysProof/Physics/QFT/HKClustering": {
+   "terms": [
+    "haag-kastler",
+    "mass-gap",
+    "spectral-gap",
+    "free-field"
+   ],
+   "scope": "Commutation clustering, Fredenhagen's abstract cluster theorem and its free-net instance, and the logical independence of HKTheory.hasMassGap from commutation clustering; separating nets are test models, not physical theories."
+  },
+  "PhysProof/Physics/QFT/FreeField/TubeDensity": {
+   "terms": [
+    "mass-gap",
+    "free-field",
+    "haag-kastler"
+   ],
+   "scope": "Density of a thin real timelike tube's one-particle vectors and the resulting refutation of the hasMassGap clustering predicate on the free massive net; the tube is a real spacetime region, not the analytic forward tube."
+  }
+ },
+ "advisory_module_concept_links": [
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+   "sha256": "e0fb262da5aa55a30e324f9266eda831c5e7b49052e05d3c8cb1681f02f8b025",
+   "required_concepts": [
+    "clustering-of-correlations",
+    "haag-kastler",
+    "spectral-gap",
+    "free-field"
+   ],
+   "new_concepts_used": [
+    "clustering-of-correlations"
+   ],
+   "coverage_rationale": "Defines HasCommutationClustering, Fredenhagen's premise as a predicate on HKTheory, feeds it from lab collars by covariance and locality, and proves the free scalar net satisfies it exactly for 0 < Delta <= 2 pi m; no region-distance clustering follows."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean",
+   "sha256": "80c93bba7104936b2860a08bc9636a5337fff5425e1cc9e62dde95a59c073e73",
+   "required_concepts": [
+    "clustering-of-correlations",
+    "spectral-gap",
+    "pvm",
+    "one-parameter-unitary-group",
+    "ground-state-vacuum"
+   ],
+   "new_concepts_used": [
+    "clustering-of-correlations"
+   ],
+   "coverage_rationale": "Abstract Fredenhagen theorem on a Hilbert space: spectrum in {0} u [m, inf) through a BorelPVM, a nondegenerate unit zero vector and commutation after time translation for |t| <= tau give the e^{-m tau} geometric-mean bound; no regions or nets."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/Separation.lean",
+   "sha256": "e148509ca7b3207f8c4c8658a4b245d44e559d304248115900e0bb3c9f4b9181",
+   "required_concepts": [
+    "clustering-of-correlations",
+    "mass-gap",
+    "haag-kastler"
+   ],
+   "new_concepts_used": [
+    "clustering-of-correlations"
+   ],
+   "coverage_rationale": "Scalar-local and causally completed free nets show hasMassGap and commutation clustering are logically independent in both directions; the completed free net has no hasMassGap at any rate."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/Relations.lean",
+   "sha256": "ed18c8a087f58468290e7bebffb66100abd3030181f39c5f1d9e7de2cc6ac837",
+   "required_concepts": [
+    "clustering-of-correlations",
+    "haag-kastler",
+    "special-relativity"
+   ],
+   "new_concepts_used": [
+    "clustering-of-correlations"
+   ],
+   "coverage_rationale": "All-directions commutation clustering implies the lab-frame form for every theory; the converse needs a group law that HKTheory does not state and the free net satisfies."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean",
+   "sha256": "0ada3e3cd0ba150e0e2bac4f5f145aa88f6605a193d4e0c9116af885c9d139af",
+   "required_concepts": [
+    "clustering-of-correlations",
+    "mass-gap",
+    "haag-kastler",
+    "c-star-algebra"
+   ],
+   "new_concepts_used": [
+    "clustering-of-correlations",
+    "c-star-algebra"
+   ],
+   "coverage_rationale": "A commutative white-noise net with nonscalar local algebras: disjoint regions have zero truncated correlation, so hasMassGap holds at every positive rate, while commutation clustering fails at every rate; a separating test model, not a field theory."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/HKClustering/FredenhagenFinal.lean",
+   "sha256": "29d6933bd30d6cafe1eebf73e1e8b73e7f3cc52f5c5f6b2689910a83d1db90c3",
+   "required_concepts": [
+    "clustering-of-correlations",
+    "spectral-gap",
+    "self-adjoint-operator",
+    "free-field",
+    "fock-space"
+   ],
+   "new_concepts_used": [
+    "clustering-of-correlations"
+   ],
+   "coverage_rationale": "The free Hamiltonian as the integral of the energy PVM is self-adjoint with spectrum in {0} u [2 pi m, inf) and a nondegenerate vacuum; Fredenhagen's hypotheses hold non-vacuously on the free net, and the geometric-mean prefactor sharpens the older bound."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
+   "sha256": "e54b966433ea53cddff6b1b1714b764912cbb2307f4817de03f6453ea1335167",
+   "required_concepts": [
+    "clustering-of-correlations",
+    "mass-gap",
+    "free-field",
+    "haag-kastler"
+   ],
+   "new_concepts_used": [
+    "clustering-of-correlations"
+   ],
+   "coverage_rationale": "Composes the tube reduction with the density theorem: HKTheory.hasMassGap fails on the free massive scalar net for every mass and rate. Its tubes are real timelike regions, not the forward tube."
+  },
+  {
+   "path": "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+   "sha256": "984b70563476557e35e0cb93646f33db7f18aa2a7d8439dd64299446ec2f5ec8",
+   "required_concepts": [
+    "c-star-algebra",
+    "unitary-operator",
+    "self-adjoint-operator",
+    "operator-exponential"
+   ],
+   "new_concepts_used": [
+    "c-star-algebra"
+   ],
+   "coverage_rationale": "Every element of a unital C*-algebra is a sum of four exp(i h) unitaries of self-adjoint elements of the same algebra with coefficients bounded by its norm; the excluded logarithm edge at -1 is a control."
+  },
+  {
+   "path": "PhysProof/Analysis/CStarAlgebra/StrongExponentialApproximation.lean",
+   "sha256": "7f8fdb38fd49c0c6d12ce690f436c1d81cb8b91031e2472db5cb9308fd5d221b",
+   "required_concepts": [
+    "c-star-algebra",
+    "operator-exponential",
+    "unitary-operator",
+    "bounded-unbounded-operator"
+   ],
+   "new_concepts_used": [
+    "c-star-algebra"
+   ],
+   "coverage_rationale": "Uniform operator bounds turn strong convergence into strong convergence of powers and exponentials along any filter; exp(i Re x) is unitary in the algebra and in closed star subalgebras; no separability is assumed."
+  },
+  {
+   "path": "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean",
+   "sha256": "88c7a04dc97f70afe1025aefbf9d502530b4f8f8e12ff15078fb264082249d2c",
+   "required_concepts": [
+    "schwartz-space",
+    "distribution"
+   ],
+   "new_concepts_used": [
+    "schwartz-space"
+   ],
+   "coverage_rationale": "Dilated smooth bump cutoffs are compactly supported, agree with f on growing balls and converge to f in every Schwartz seminorm on a finite-dimensional real inner-product space."
+  },
+  {
+   "path": "PhysProof/Analysis/Distribution/GraphRestrictionDensity.lean",
+   "sha256": "e5ba4e4f25e3772dcc642e424f43739c2bf868a2f84ebff73fec716307e2a39c",
+   "required_concepts": [
+    "schwartz-space"
+   ],
+   "new_concepts_used": [
+    "schwartz-space"
+   ],
+   "coverage_rationale": "A smooth compactly supported function extends to a Schwartz function in one extra coordinate along any continuous graph; an analytic ingredient with no field or spectral premise."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean",
+   "sha256": "2541f67c9702de2effbfc3c1e5537f1bd36ecf5f96e008c94ffc3a35d14a69cd",
+   "required_concepts": [
+    "schwartz-space",
+    "schwinger-functions",
+    "reflection-positivity",
+    "os-reconstruction",
+    "clustering-of-correlations"
+   ],
+   "new_concepts_used": [
+    "schwartz-space",
+    "clustering-of-correlations"
+   ],
+   "coverage_rationale": "A two-point Euclidean functional on real Schwartz tests with separate continuity, symmetry, reflection positivity, translation invariance and relative cluster decomposition has non-trivial inhabitants, escaping the earlier collapse; the witnesses are rank-zero or rank-one, not a mass-gap model."
+  },
+  {
+   "path": "PhysProof/Physics/QFT/Axioms/TemperedWightman.lean",
+   "sha256": "92eba92b64a5d6dda754a034d961a0bbd71490eb8c383be18c8c9b9cf96d3598",
+   "required_concepts": [
+    "schwartz-space",
+    "wightman",
+    "wightman-functions",
+    "distribution"
+   ],
+   "new_concepts_used": [
+    "schwartz-space"
+   ],
+   "coverage_rationale": "Adds weak and strong Schwartz-seminorm temperedness, Hermiticity and spin-representation laws to WightmanTheory, derives test-function linearity and two-point continuity; witnesses are the vacuum and a c-number mean field, not an interacting field."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+   "sha256": "01d686b7f7971baf81a23f0853f94303a66507d3e754835f203fa0699fef38c3",
+   "required_concepts": [
+    "e8-root-system"
+   ],
+   "new_concepts_used": [
+    "e8-root-system"
+   ],
+   "coverage_rationale": "Explicit 112 plus 128 roots in doubled integer coordinates: count 240, squared length 2, closure under the eight simple reflections and spanning, by kernel-checked finite computation; no Lie algebra or group."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+   "sha256": "fb7198238767ad7a877fa52f9ab3abff57bde947998ec6b65983eaaeaf45379f",
+   "required_concepts": [
+    "e8-root-system"
+   ],
+   "new_concepts_used": [
+    "e8-root-system"
+   ],
+   "coverage_rationale": "Mathlib RootPairing on the 240 vectors with the dot product: root system, crystallographic, reduced and irreducible; reflection closure promoted from simple to all roots through an orbit certificate."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+   "sha256": "efda4a48e6588034ad478c91fb952847854ae3013cbf8dd6bf436998e813acd8",
+   "required_concepts": [
+    "e8-root-system"
+   ],
+   "new_concepts_used": [
+    "e8-root-system"
+   ],
+   "coverage_rationale": "The eight explicit simple roots form a base whose Cartan matrix is CartanMatrix.E8."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+   "sha256": "eae6646a6e79601c8238ac5d05cdb876e5f985a9de49833671787bbef296f914",
+   "required_concepts": [
+    "e8-root-system"
+   ],
+   "new_concepts_used": [
+    "e8-root-system"
+   ],
+   "coverage_rationale": "LDL factorization of the E8 Cartan matrix: determinant one and positive definite; finite linear algebra without dimension or group claims."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8SimpleRootGeometry.lean",
+   "sha256": "96c0e0f51f2544d7c508383b057b15f00fd4ba622c832a08565ad0f3ea42dec5",
+   "required_concepts": [
+    "e8-root-system"
+   ],
+   "new_concepts_used": [
+    "e8-root-system"
+   ],
+   "coverage_rationale": "Eight explicit vectors realize the Cartan matrix, form a basis, and their reflections preserve the integer span; root geometry only."
+  },
+  {
+   "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+   "sha256": "466d8cd01793ecc5ee4eaff011e44f05d95e6026bc88783107a080365144ad6a",
+   "required_concepts": [
+    "e8-root-system",
+    "lie-group-algebra"
+   ],
+   "new_concepts_used": [
+    "e8-root-system"
+   ],
+   "coverage_rationale": "Self-adjoint real Cartan action, spanning real eigenspaces, identification of the actual root system with the constructed 240-root system by Cartan matrices, and dimension 248 of the split real algebra."
+  },
+  {
+   "path": "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+   "sha256": "2faa838b1b77bbe592487b694096de5c748c5aa1df951a2a0e267309a52dc2f5",
+   "required_concepts": [
+    "quantum-error-correcting-code",
+    "density-operator",
+    "entanglement",
+    "density-matrix"
+   ],
+   "new_concepts_used": [
+    "quantum-error-correcting-code"
+   ],
+   "coverage_rationale": "Explicit ZMod 3 three-qutrit encoder: isometry, recovery of every logical density matrix and reference entanglement from any two shares, single shares maximally mixed, no single-share decoder."
+  },
+  {
+   "path": "PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean",
+   "sha256": "3996730cc7d209af5ac5f974706954288475181eb8efb6f7db4d78b246cc6b4c",
+   "required_concepts": [
+    "quantum-error-correcting-code",
+    "tensor-network"
+   ],
+   "new_concepts_used": [
+    "quantum-error-correcting-code"
+   ],
+   "coverage_rationale": "Logical operators represented on each share pair through the encoder; representatives preserve products and adjoints and differ off the code; single-site operators compress to scalars; finite example only."
+  },
+  {
+   "path": "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+   "sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d",
+   "required_concepts": [
+    "quantum-error-correcting-code",
+    "cptp-map",
+    "density-operator"
+   ],
+   "new_concepts_used": [
+    "quantum-error-correcting-code"
+   ],
+   "coverage_rationale": "An actual CPTP decoder on three sites recovers every normalized logical ket of the fixed two-dimensional cluster code; mixed or reference inputs and general codes are not covered."
+  },
+  {
+   "path": "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+   "sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda",
+   "required_concepts": [
+    "quantum-error-correcting-code",
+    "pauli-matrices"
+   ],
+   "new_concepts_used": [
+    "quantum-error-correcting-code"
+   ],
+   "coverage_rationale": "Logical X and Z actions on the coherent cluster span; X needs support at least three, and a single-site Z acting logically blocks a distance-three reading."
+  },
+  {
+   "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+   "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8",
+   "required_concepts": [
+    "quantum-error-correcting-code",
+    "density-operator"
+   ],
+   "new_concepts_used": [
+    "quantum-error-correcting-code"
+   ],
+   "coverage_rationale": "Exact region criterion under which every pure state of the fixed span has the same reduced matrix up to its norm; finite privacy, not a recovery theorem."
+  },
+  {
+   "path": "PhysProof/Targets/GridThreeBoxClusterErasure.lean",
+   "sha256": "d96ca3a43a11045ad2d651f936973c13fe57e126dbd5e962de9ceb438c0905a2",
+   "required_concepts": [
+    "density-operator",
+    "observable-measurement",
+    "quantum-error-correcting-code"
+   ],
+   "new_concepts_used": [
+    "quantum-error-correcting-code"
+   ],
+   "coverage_rationale": "Omitting either repeated-bit site makes the cluster and partner reduced matrices equal on every region, so every POVM has equal outcome laws; fixed-state discrimination, not a recovery map."
+  }
+ ],
+ "summary": {
+  "source_domains": 3,
+  "modules": 25,
+  "modules_using_new_ids": 25
+ }
+}

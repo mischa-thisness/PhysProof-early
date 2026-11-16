@@ -111,11 +111,41 @@
   },
   "code-names-resolve": {
    "ok": true,
-   "detail": []
+   "detail": {
+    "unresolved": [],
+    "code_spans_checked": 68
+   }
   },
   "mutation-controls-all-rejected": {
    "ok": true,
    "detail": []
+  },
+  "coverage-proposals": {
+   "ok": true,
+   "detail": {
+    "unknown_terms": [],
+    "hash_mismatch": [],
+    "cleared": [
+     [
+      "unmapped-domain",
+      "",
+      "PhysProof/Analysis/CStarAlgebra"
+     ],
+     [
+      "unmapped-domain",
+      "",
+      "PhysProof/Physics/QFT/FreeField/TubeDensity"
+     ],
+     [
+      "unmapped-domain",
+      "",
+      "PhysProof/Physics/QFT/HKClustering"
+     ]
+    ],
+    "added": [],
+    "hard_coverage_errors_before": 408,
+    "hard_coverage_errors_after": 405
+   }
   }
  },
  "controls": [
@@ -203,6 +233,17 @@
      "code": "definition-count",
      "term": "clustering-of-correlations",
      "detail": "expected exactly one nonempty entry-definition paragraph"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent exists_three_exponentials in c-star-algebra",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "c-star-algebra",
+     "name": "exists_three_exponentials"
     }
    ],
    "rejected": true
