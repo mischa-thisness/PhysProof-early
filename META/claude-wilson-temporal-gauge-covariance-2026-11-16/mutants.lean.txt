@@ -1,0 +1,43 @@
+import PhysProof.Physics.QFT.Constructive.WilsonTemporalGaugeCovariance
+
+open PhysProof PhysProof.WilsonTemporalGaugeCovariance PhysProof.WilsonTemporalTransfer
+open PhysProof.WilsonTorusGauge PhysProof.WilsonConfiguration PhysProof.LatticeRectangle
+
+-- Mutant A: kinetic invariance with DIFFERENT gauges on the two slices, same proof script.
+theorem mutantA {N ds L : ℕ} [NeZero L] (g h : Site ds L → GaugeGroup N) (U V : Slice N ds L) :
+    kineticAction (siteGauge g U) (siteGauge h V) = kineticAction U V := by
+  unfold kineticAction
+  refine Finset.sum_congr rfl fun e _ => ?_
+  rw [siteGauge_mul_inv_siteGauge, WilsonTorusReflection.normalizedTrace_conj]
+
+-- Refutation of A (must compile).
+example : ¬ ∀ (g h : Site 1 2 → GaugeGroup 2) (U V : Slice 2 1 2),
+    kineticAction (siteGauge g U) (siteGauge h V) = kineticAction U V :=
+  not_forall_kineticAction_twoGauges (by norm_num) (by norm_num) (by norm_num)
+
+-- Mutant B: drop `0 < ds` (ds = 0).
+theorem mutantB : gaugeInvariantSubspace 2 0 4 ≠ ⊤ :=
+  gaugeInvariantSubspace_ne_top (by norm_num) (by norm_num) (by norm_num)
+
+-- Refutation of B (must compile).
+example : ¬ (gaugeInvariantSubspace 2 0 4 ≠ ⊤) := fun h => h gaugeInvariantSubspace_ds_zero
+
+-- Mutant C: drop `2 ≤ N` (N = 1).
+theorem mutantC : gaugeInvariantSubspace 1 3 4 ≠ ⊤ :=
+  gaugeInvariantSubspace_ne_top (by norm_num) (by norm_num) (by norm_num)
+
+-- Refutation of C (must compile).
+example : ¬ (gaugeInvariantSubspace 1 3 4 ≠ ⊤) := fun h => h gaugeInvariantSubspace_N_one
+
+-- Mutant D: drop `2 ≤ L` (L = 1) in the witness theorem.
+theorem mutantD : gaugeOp 2 1 1 (originFlipGauge (le_refl 2)) ≠ LinearIsometry.id :=
+  gaugeOp_originFlipGauge_ne_id (le_refl 2) (by norm_num) (by norm_num)
+
+-- At L = 1 the witness evaluation point is fixed (must compile).
+example (g : Site 1 1 → GaugeGroup 2) : siteGauge g (1 : Slice 2 1 1) = 1 :=
+  siteGauge_one_config_of_L_one g
+
+-- Claim E: "the gauge-invariant states are just the constants" at SU(2), (ZMod 4)^2.
+-- Its negation is kernel-checked (must compile).
+example : ¬ ∀ f ∈ gaugeInvariantSubspace 2 2 4, ∃ c : ℂ, f = c • unitState 2 2 4 :=
+  not_forall_mem_gaugeInvariantSubspace_eq_smul_unitState
