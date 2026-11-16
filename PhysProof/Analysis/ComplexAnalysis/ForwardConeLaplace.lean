@@ -1,6 +1,7 @@
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.Prod
@@ -17,8 +18,12 @@ light cone `forwardLightCone = {q | 0 ≤ q₀ ∧ lorentzInner q q ≤ 0}` (the
 
 * `coneLaplace_hasFDerivAt`: complex Fréchet differentiability at every point of the open
   forward tube `{z | 0 < Im z₀ ∧ lorentzInner (Im z) (Im z) < 0}`, with the derivative
-  `∫ exp (i q·z) • (i q·) dμ`; consequently `DifferentiableOn ℂ` there and analyticity of the
-  restriction to every complex line;
+  `∫ exp (i q·z) • (i q·) dμ`; consequently `DifferentiableOn ℂ` there;
+* `hasFPowerSeriesOnBall_coneLaplace`: at every tube point `z` the integrated exponential
+  series `pₙ = ∫ (n!)⁻¹ exp (i q·z) (i q·)^{⊗n} dμ` converges to the transform on the ball of
+  radius `(Im z₀ - |Im z⃗|)/8`, so the transform is analytic in all four complex variables
+  (`analyticOnNhd_coneLaplace`, `analyticOn_coneLaplace`). The series is built by hand
+  because Mathlib has no Hartogs/Osgood theorem;
 * `continuousOn_coneLaplace_closedTube`: continuity on the closed tube `{z | Im z ∈ V̄⁺}`,
   real points included;
 * `norm_coneLaplace_le` (`‖F z‖ ≤ μ(ℝ⁴)`) and `norm_coneLaplace_le_margin`
@@ -29,25 +34,33 @@ light cone `forwardLightCone = {q | 0 ≤ q₀ ∧ lorentzInner q q ≤ 0}` (the
   smeared values as `∫ exp (-ε q·η) ĝ(q) dμ(q)` with `ĝ(q) = ∫ exp (i q·x) g(x) dν(x)`.
 
 **Convention.** The phase pairs momentum and position with all plus signs, `exp (i ∑ qᵢ zᵢ)`,
-the same convention as `FreeScalarMassiveJointSupport.tubeSymbol`. The Lorentz-pairing
-transform `∫ exp (-i ⟪q, z⟫_L) dμ` is `coneLaplace` of the image of `μ` under the spatial
-reflection `q ↦ (q₀, -q⃗)`, which maps the cone into itself (`spatialReflect_mem`,
-`coneLaplace_map_spatialReflect`, `phase_spatialReflect_realPoint`).
+the same convention as `FreeScalarMassiveJointSupport.tubeSymbol`. The transform
+`∫ exp (i (q₀ z₀ - q⃗·z⃗)) dμ` in the Lorentz convention, which at real points `x` is
+`∫ exp (-i lorentzInner q x) dμ`, is `coneLaplace` of the image of `μ` under the spatial
+reflection `q ↦ (q₀, -q⃗)`, and that image is again carried by the cone (`spatialReflect_mem`,
+`ae_map_spatialReflect`, `coneLaplace_map_spatialReflect`, `phase_spatialReflect_realPoint`).
 
 **What is not claimed.**
-* Only finite measures are treated. The spectral measure `⟨ψ, E(·) ψ⟩` of a vector in a
-  representation with joint spectrum in `V̄⁺` is finite (mass `‖ψ‖²`), and complex
-  combinations follow by polarization; the unsmeared Källén–Lehmann measure of a Wightman
-  two-point function is in general only tempered (infinite) and is not covered.
+* Only finite positive measures are treated. The spectral measure `⟨ψ, E(·) ψ⟩` of a vector
+  in a representation with joint spectrum in `V̄⁺` is of this kind (mass `‖ψ‖²`), and
+  polarization reduces `⟨φ, E(·) ψ⟩` to four of them (not formalized here). The unsmeared
+  Källén–Lehmann measure of a Wightman two-point function is in general only tempered
+  (infinite mass) and is not covered.
 * One complex 4-vector variable only (the two-point function in its difference variable).
-* Several-variable analyticity (a convergent power series in all four variables) is not
-  proved: Mathlib has no Hartogs/Osgood theorem, so holomorphy is stated as complex Fréchet
-  differentiability on the open tube plus analyticity along complex lines.
+* The power-series radius `(Im z₀ - |Im z⃗|)/8` is a convenient lower bound, not the
+  optimal one.
 * Nothing here retires `wightman_forward_tube_analyticity_axiom`: that axiom concerns the
   Wightman functions of an arbitrary `WightmanTheory`, and identifying those with the
-  transform of a spectral measure carried by `V̄⁺` (FOLLOWUPS RQ-5) is not done here.
-* No mass gap is assumed; null (massless) spectrum is allowed, and the bounds are uniform
-  only on regions where `Im z₀ - |Im z⃗|` is bounded below.
+  transform of a spectral measure carried by `V̄⁺` (FOLLOWUPS RQ-5) is not done here. The
+  analytic conjunct of `WightmanForwardTubeProperty` is stated on the same literal tube
+  (`forwardTube_eq`), but it is an existential that a constant already inhabits; this module
+  supplies analytic functions on that tube, not the theory's Wightman function.
+* No mass gap is assumed; null (massless) spectrum is allowed. In exchange, the derivative
+  and power-series estimates are uniform only where the margin `Im z₀ - |Im z⃗|` is bounded
+  below; the bound `‖F z‖ ≤ μ(ℝ⁴)` holds on the whole closed tube.
+* The kernel controls `support_hypothesis_load_bearing`, `naive_norm_bound_false` and
+  `closed_tube_hypothesis_load_bearing` show that the cone-support and closed-tube
+  hypotheses cannot be dropped from the norm bound.
 
 The massive free-scalar coefficient `FreeScalarFutureTubeCorrelation.hasFDerivAt_integral_cutSymbol`
 is the same argument for measures carried by the mass-`m` band; this module removes the mass
@@ -56,7 +69,7 @@ and imports none of the Fock-space modules.
 
 noncomputable section
 open MeasureTheory Set Filter
-open scoped Topology
+open scoped Topology NNReal ENNReal
 
 namespace PhysProof.ForwardConeLaplace
 
@@ -191,7 +204,8 @@ theorem continuous_imPart : Continuous imPart := by
   unfold imPart
   fun_prop
 
-/-- The open forward tube; literally the set written in `CPTTheorem.WightmanForwardTubeProperty`. -/
+/-- The open forward tube; the same set as written in
+`CPTTheorem.WightmanForwardTubeProperty` (see `forwardTube_eq`). -/
 def forwardTube : Set (Fin 4 → ℂ) :=
   {z | 0 < (z 0).im ∧ lorentzInner (imPart z) (imPart z) < 0}
 
@@ -385,8 +399,8 @@ theorem norm_coneLaplace_le_margin (hμ : ∀ᵐ q ∂μ, q ∈ forwardLightCone
 
 end Finite
 
-/-- The Lorentz-pairing transform of `μ` is the transform of the spatially reflected
-measure, which is again carried by the cone. -/
+/-- The transform of the spatially reflected measure is `∫ exp (i (q₀ z₀ - q⃗·z⃗)) dμ`, the
+Lorentz-convention transform of `μ` (compare `phase_spatialReflect_realPoint`). -/
 theorem coneLaplace_map_spatialReflect (μ : Measure (Fin 4 → ℝ)) (z : Fin 4 → ℂ) :
     coneLaplace (μ.map spatialReflect) z = ∫ q, phase (spatialReflect q) z ∂μ :=
   integral_map continuous_spatialReflect.aemeasurable
@@ -406,7 +420,8 @@ def realPoint (x : Fin 4 → ℝ) : Fin 4 → ℂ := fun i => (x i : ℂ)
 def approach (η : Fin 4 → ℝ) (ε : ℝ) (x : Fin 4 → ℝ) : Fin 4 → ℂ :=
   fun i => (x i : ℂ) + ((ε * η i : ℝ) : ℂ) * Complex.I
 
-/-- At real points the reflected phase is the Lorentz plane wave `exp (-i ⟪q, x⟫_L)`. -/
+/-- At real points the reflected phase is the Lorentz plane wave
+`exp (-i lorentzInner q x)`. -/
 theorem phase_spatialReflect_realPoint (q x : Fin 4 → ℝ) :
     phase (spatialReflect q) (realPoint x) =
       Complex.exp (-(Complex.I * (lorentzInner q x : ℂ))) := by
@@ -478,8 +493,8 @@ section Boundary
 
 variable (μ : Measure (Fin 4 → ℝ)) [IsFiniteMeasure μ]
 
-/-- The real boundary function is continuous and bounded by `μ(ℝ⁴)` (so it defines a tempered
-distribution); it is the Fourier transform of `μ` in the all-plus convention. -/
+/-- The real boundary function `x ↦ ∫ exp (i q·x) dμ(q)` is continuous; it is bounded by
+`μ(ℝ⁴)` by `norm_coneLaplace_le` and `realPoint_mem`. -/
 theorem continuous_coneLaplace_realPoint (hμ : ∀ᵐ q ∂μ, q ∈ forwardLightCone) :
     Continuous (fun x => coneLaplace μ (realPoint x)) :=
   (continuousOn_coneLaplace_closedTube μ hμ).comp_continuous continuous_realPoint realPoint_mem
@@ -585,6 +600,226 @@ theorem smeared_approach_eq_spectral (hμ : ∀ᵐ q ∂μ, q ∈ forwardLightCo
 
 end Boundary
 
+/-! ### Several-variable analyticity by the exponential series -/
+
+/-- The `n`-fold product `(h₁, …, hₙ) ↦ ∏ (i q·hⱼ)` of the phase form. -/
+def phasePower (n : ℕ) (q : Fin 4 → ℝ) :
+    ContinuousMultilinearMap ℂ (fun _ : Fin n => Fin 4 → ℂ) ℂ :=
+  (ContinuousMultilinearMap.mkPiAlgebra ℂ (Fin n) ℂ).compContinuousLinearMap
+    (fun _ => phaseForm q)
+
+theorem phasePower_apply_const (n : ℕ) (q : Fin 4 → ℝ) (h : Fin 4 → ℂ) :
+    phasePower n q (fun _ => h) = (phaseForm q h) ^ n := by
+  simp [phasePower, ContinuousMultilinearMap.mkPiAlgebra_apply, Finset.prod_const]
+
+theorem norm_phasePower_le {q : Fin 4 → ℝ} (hq : q ∈ forwardLightCone) (n : ℕ) :
+    ‖phasePower n q‖ ≤ (4 * q 0) ^ n := by
+  refine (ContinuousMultilinearMap.norm_compContinuousLinearMap_le _ _).trans ?_
+  rw [ContinuousMultilinearMap.norm_mkPiAlgebra, one_mul, Finset.prod_const, Finset.card_univ,
+    Fintype.card_fin]
+  exact pow_le_pow_left₀ (norm_nonneg _) (norm_phaseForm_le hq) n
+
+theorem continuous_phasePower (n : ℕ) : Continuous (phasePower n) := by
+  have h1 : Continuous fun q : Fin 4 → ℝ =>
+      ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear ℂ
+        (fun _ : Fin n => Fin 4 → ℂ) (fun _ : Fin n => ℂ) ℂ (fun _ => phaseForm q) :=
+    (ContinuousMultilinearMap.compContinuousLinearMapContinuousMultilinear ℂ
+        (fun _ : Fin n => Fin 4 → ℂ) (fun _ : Fin n => ℂ) ℂ).cont.comp
+      (continuous_pi fun _ => continuous_phaseForm)
+  have h2 := h1.clm_apply
+    (continuous_const (y := ContinuousMultilinearMap.mkPiAlgebra ℂ (Fin n) ℂ))
+  exact h2.congr fun q => by simp [phasePower]
+
+/-- The `n`-th Taylor integrand at `z`. -/
+def seriesTerm (z : Fin 4 → ℂ) (n : ℕ) (q : Fin 4 → ℝ) :
+    ContinuousMultilinearMap ℂ (fun _ : Fin n => Fin 4 → ℂ) ℂ :=
+  ((n.factorial : ℂ)⁻¹ * phase q z) • phasePower n q
+
+theorem continuous_seriesTerm (z : Fin 4 → ℂ) (n : ℕ) : Continuous (seriesTerm z n) :=
+  (continuous_const.mul (continuous_phase_left z)).smul (continuous_phasePower n)
+
+theorem seriesTerm_apply_const (z : Fin 4 → ℂ) (n : ℕ) (q : Fin 4 → ℝ) (h : Fin 4 → ℂ) :
+    seriesTerm z n q (fun _ => h) = (n.factorial : ℂ)⁻¹ * phase q z * (phaseForm q h) ^ n := by
+  rw [seriesTerm, smul_apply, phasePower_apply_const, smul_eq_mul]
+
+theorem norm_seriesTerm_le {q : Fin 4 → ℝ} (hq : q ∈ forwardLightCone) (z : Fin 4 → ℂ)
+    (n : ℕ) : ‖seriesTerm z n q‖ ≤
+      (n.factorial : ℝ)⁻¹ * Real.exp (-(q 0 * margin (imPart z))) * (4 * q 0) ^ n := by
+  rw [seriesTerm, norm_smul, norm_mul, norm_inv, Complex.norm_natCast]
+  have h1 := norm_phase_le_exp_margin hq z
+  have h2 := norm_phasePower_le hq n
+  gcongr
+
+/-- Scalar estimate behind the radius: `(4t s)ⁿ/n! · e^{-tm} ≤ e^{-tm/2}` when `8s ≤ m`. -/
+theorem scalar_bound {t m s : ℝ} (ht : 0 ≤ t) (hs : 0 ≤ s) (hsm : 8 * s ≤ m) (n : ℕ) :
+    (n.factorial : ℝ)⁻¹ * Real.exp (-(t * m)) * (4 * t * s) ^ n ≤ Real.exp (-(t * m) / 2) := by
+  have hx : 0 ≤ 4 * t * s := by positivity
+  have h1 : (4 * t * s) ^ n / n.factorial ≤ Real.exp (4 * t * s) :=
+    Real.pow_div_factorial_le_exp _ hx n
+  have h2 : Real.exp (4 * t * s) * Real.exp (-(t * m)) ≤ Real.exp (-(t * m) / 2) := by
+    rw [← Real.exp_add]
+    apply Real.exp_le_exp.mpr
+    nlinarith
+  calc (n.factorial : ℝ)⁻¹ * Real.exp (-(t * m)) * (4 * t * s) ^ n
+      = ((4 * t * s) ^ n / n.factorial) * Real.exp (-(t * m)) := by ring
+    _ ≤ Real.exp (4 * t * s) * Real.exp (-(t * m)) :=
+        mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le
+    _ ≤ _ := h2
+
+/-- Scalar estimate behind integrability: `(4t)ⁿ/n! · e^{-tm} ≤ (8/m)ⁿ`. -/
+theorem scalar_bound_const {t m : ℝ} (ht : 0 ≤ t) (hm : 0 < m) (n : ℕ) :
+    (n.factorial : ℝ)⁻¹ * Real.exp (-(t * m)) * (4 * t) ^ n ≤ (8 / m) ^ n := by
+  have h := scalar_bound ht (le_of_lt (div_pos hm (by norm_num : (0 : ℝ) < 8)))
+    (show 8 * (m / 8) ≤ m by linarith) n
+  have he : Real.exp (-(t * m) / 2) ≤ 1 :=
+    Real.exp_le_one_iff.mpr (by nlinarith)
+  have hk : (4 * t * (m / 8)) ^ n = (4 * t) ^ n * (m / 8) ^ n := by rw [mul_pow]
+  have hpos : 0 < (m / 8) ^ n := by positivity
+  have h' : (n.factorial : ℝ)⁻¹ * Real.exp (-(t * m)) * (4 * t) ^ n * (m / 8) ^ n ≤ 1 := by
+    calc _ = (n.factorial : ℝ)⁻¹ * Real.exp (-(t * m)) * (4 * t * (m / 8)) ^ n := by rw [hk]; ring
+      _ ≤ 1 := h.trans he
+  have h8 : (8 / m) ^ n * (m / 8) ^ n = 1 := by
+    rw [← mul_pow]
+    field_simp
+    simp
+  nlinarith
+
+/-- `∑ₙ (n!)⁻¹ c xⁿ = c eˣ`. -/
+theorem tsum_bound (c x : ℝ) : ∑' n : ℕ, (n.factorial : ℝ)⁻¹ * c * x ^ n = c * Real.exp x := by
+  rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
+  dsimp only
+  rw [← tsum_mul_left]
+  congr 1
+  funext n
+  rw [div_eq_mul_inv]
+  ring
+
+section Analytic
+
+variable (μ : Measure (Fin 4 → ℝ)) [IsFiniteMeasure μ]
+
+/-- Taylor series of `coneLaplace μ` at `z`: `pₙ = ∫ (n!)⁻¹ e^{iq·z} (iq·)^{⊗n} dμ`. -/
+def coneLaplaceSeries (z : Fin 4 → ℂ) : FormalMultilinearSeries ℂ (Fin 4 → ℂ) ℂ :=
+  fun n => ∫ q, seriesTerm z n q ∂μ
+
+theorem integrable_seriesTerm (hμ : ∀ᵐ q ∂μ, q ∈ forwardLightCone) {z : Fin 4 → ℂ}
+    (hz : z ∈ forwardTube) (n : ℕ) : Integrable (seriesTerm z n) μ := by
+  have hm := (mem_forwardTube_iff z).1 hz
+  refine (integrable_const ((8 / margin (imPart z)) ^ n)).mono'
+    (continuous_seriesTerm z n).aestronglyMeasurable (hμ.mono fun q hq => ?_)
+  exact (norm_seriesTerm_le hq z n).trans (scalar_bound_const hq.1 hm n)
+
+theorem coneLaplaceSeries_apply_const (hμ : ∀ᵐ q ∂μ, q ∈ forwardLightCone) {z : Fin 4 → ℂ}
+    (hz : z ∈ forwardTube) (n : ℕ) (h : Fin 4 → ℂ) :
+    coneLaplaceSeries μ z n (fun _ => h) =
+      ∫ q, (n.factorial : ℂ)⁻¹ * phase q z * (phaseForm q h) ^ n ∂μ := by
+  have hc := ContinuousLinearMap.integral_comp_comm
+    (ContinuousMultilinearMap.apply ℂ (fun _ : Fin n => Fin 4 → ℂ) ℂ (fun _ => h))
+    (integrable_seriesTerm μ hμ hz n)
+  simp only [ContinuousMultilinearMap.apply_apply, seriesTerm_apply_const] at hc
+  rw [coneLaplaceSeries, ← hc]
+
+theorem phase_add (q : Fin 4 → ℝ) (z h : Fin 4 → ℂ) :
+    phase q (z + h) = phase q z * Complex.exp (phaseForm q h) := by
+  rw [phase, phase, phaseForm_apply, ← Complex.exp_add]
+  congr 1
+  simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
+
+theorem hasSum_seriesTerm (q : Fin 4 → ℝ) (z h : Fin 4 → ℂ) :
+    HasSum (fun n => (n.factorial : ℂ)⁻¹ * phase q z * (phaseForm q h) ^ n) (phase q (z + h)) := by
+  have h1 := (NormedSpace.expSeries_div_hasSum_exp (phaseForm q h)).mul_left (phase q z)
+  rw [← Complex.exp_eq_exp_ℂ, ← phase_add] at h1
+  convert h1 using 1
+  funext n
+  rw [div_eq_mul_inv]
+  ring
+
+theorem hasFPowerSeriesOnBall_coneLaplace (hμ : ∀ᵐ q ∂μ, q ∈ forwardLightCone)
+    {z : Fin 4 → ℂ} (hz : z ∈ forwardTube) :
+    HasFPowerSeriesOnBall (coneLaplace μ) (coneLaplaceSeries μ z) z
+      (ENNReal.ofReal (margin (imPart z) / 8)) := by
+  have hm := (mem_forwardTube_iff z).1 hz
+  set m := margin (imPart z) with hm_def
+  have hr : 0 < m / 8 := by positivity
+  refine ⟨?_, ENNReal.ofReal_pos.2 hr, ?_⟩
+  · -- radius
+    have hrr : ENNReal.ofReal (m / 8) = (((m / 8).toNNReal : ℝ≥0) : ℝ≥0∞) := rfl
+    rw [hrr]
+    refine FormalMultilinearSeries.le_radius_of_bound _ (μ.real univ) fun n => ?_
+    rw [Real.coe_toNNReal _ hr.le]
+    show ‖∫ q, seriesTerm z n q ∂μ‖ * (m / 8) ^ n ≤ μ.real univ
+    have hb : ‖∫ q, ((m / 8 : ℝ) : ℂ) ^ n • seriesTerm z n q ∂μ‖ ≤ 1 * μ.real univ := by
+      refine norm_integral_le_of_norm_le_const (hμ.mono fun q hq => ?_)
+      rw [norm_smul, norm_pow, Complex.norm_real, Real.norm_of_nonneg hr.le]
+      have h1 := norm_seriesTerm_le hq z n
+      have h2 := scalar_bound hq.1 hr.le (show 8 * (m / 8) ≤ m by linarith) n
+      have h3 : Real.exp (-(q 0 * m) / 2) ≤ 1 :=
+        Real.exp_le_one_iff.mpr (by nlinarith [hq.1])
+      calc (m / 8) ^ n * ‖seriesTerm z n q‖
+          ≤ (m / 8) ^ n * ((n.factorial : ℝ)⁻¹ * Real.exp (-(q 0 * m)) * (4 * q 0) ^ n) :=
+            mul_le_mul_of_nonneg_left h1 (by positivity)
+        _ = (n.factorial : ℝ)⁻¹ * Real.exp (-(q 0 * m)) * (4 * q 0 * (m / 8)) ^ n := by
+            rw [mul_pow (4 * q 0) (m / 8) n]; ring
+        _ ≤ 1 := h2.trans h3
+    rw [integral_smul, norm_smul, norm_pow, Complex.norm_real, Real.norm_of_nonneg hr.le] at hb
+    rw [mul_comm]
+    simpa using hb
+  · -- convergence
+    intro h hh
+    have hh' : ‖h‖ < m / 8 := by
+      rw [Metric.mem_eball, edist_zero_right, ENNReal.ofReal] at hh
+      have := ENNReal.coe_lt_coe.1 (by simpa using hh)
+      exact (Real.lt_toNNReal_iff_coe_lt).1 this
+    simp only [coneLaplaceSeries_apply_const μ hμ hz]
+    refine hasSum_integral_of_dominated_convergence
+      (fun n q => (n.factorial : ℝ)⁻¹ * Real.exp (-(q 0 * m)) * (4 * q 0 * ‖h‖) ^ n)
+      (fun n => ?_) (fun n => hμ.mono fun q hq => ?_) ?_ ?_
+      (ae_of_all _ fun q => hasSum_seriesTerm q z h)
+    · exact ((continuous_const.mul (continuous_phase_left z)).mul
+        (((continuous_phaseForm.clm_apply continuous_const)).pow n)).aestronglyMeasurable
+    · rw [norm_mul, norm_mul, norm_inv, Complex.norm_natCast, norm_pow, mul_pow]
+      have hL : ‖phaseForm q h‖ ≤ 4 * q 0 * ‖h‖ :=
+        ((phaseForm q).le_opNorm h).trans
+          (mul_le_mul_of_nonneg_right (norm_phaseForm_le hq) (norm_nonneg _))
+      rw [← mul_pow]
+      exact mul_le_mul (mul_le_mul_of_nonneg_left (norm_phase_le_exp_margin hq z)
+        (by positivity)) (pow_le_pow_left₀ (norm_nonneg _) hL n) (by positivity)
+        (by positivity)
+    · exact ae_of_all _ fun q => by
+        have := (Real.summable_pow_div_factorial (4 * q 0 * ‖h‖)).mul_left
+          (Real.exp (-(q 0 * m)))
+        convert this using 1
+        funext n
+        rw [div_eq_mul_inv]
+        ring
+    · have htsum : (fun q : Fin 4 → ℝ => ∑' n : ℕ,
+          (n.factorial : ℝ)⁻¹ * Real.exp (-(q 0 * m)) * (4 * q 0 * ‖h‖) ^ n) =
+            fun q => Real.exp (-(q 0 * m)) * Real.exp (4 * q 0 * ‖h‖) :=
+        funext fun q => tsum_bound _ _
+      rw [htsum]
+      refine (integrable_const (1 : ℝ)).mono' ?_ (hμ.mono fun q hq => ?_)
+      · exact (by fun_prop : Continuous fun q : Fin 4 → ℝ =>
+          Real.exp (-(q 0 * m)) * Real.exp (4 * q 0 * ‖h‖)).aestronglyMeasurable
+      · rw [Real.norm_eq_abs, abs_of_pos (by positivity), ← Real.exp_add]
+        apply Real.exp_le_one_iff.mpr
+        have hq0 : 0 ≤ q 0 := hq.1
+        nlinarith [norm_nonneg h]
+
+/-- **Several-variable analyticity on the open forward tube.** -/
+theorem analyticAt_coneLaplace (hμ : ∀ᵐ q ∂μ, q ∈ forwardLightCone) {z : Fin 4 → ℂ}
+    (hz : z ∈ forwardTube) : AnalyticAt ℂ (coneLaplace μ) z :=
+  ⟨_, _, hasFPowerSeriesOnBall_coneLaplace μ hμ hz⟩
+
+theorem analyticOnNhd_coneLaplace (hμ : ∀ᵐ q ∂μ, q ∈ forwardLightCone) :
+    AnalyticOnNhd ℂ (coneLaplace μ) forwardTube := fun _ hz =>
+  analyticAt_coneLaplace μ hμ hz
+
+theorem analyticOn_coneLaplace (hμ : ∀ᵐ q ∂μ, q ∈ forwardLightCone) :
+    AnalyticOn ℂ (coneLaplace μ) forwardTube :=
+  (analyticOnNhd_coneLaplace μ hμ).analyticOn
+
+end Analytic
+
 /-! ### Concrete instances and controls -/
 
 theorem coneLaplace_dirac (p : Fin 4 → ℝ) (z : Fin 4 → ℂ) :
@@ -613,6 +848,15 @@ theorem support_hypothesis_load_bearing :
   refine ⟨timeI_mem_forwardTube, ?_⟩
   rw [coneLaplace_dirac, norm_phase]
   simp [imPart, timeI, Fin.sum_univ_four]
+
+/-- **Control: the naive bound without the support hypothesis is false.** -/
+theorem naive_norm_bound_false :
+    ¬ ∀ (μ : Measure (Fin 4 → ℝ)) [IsFiniteMeasure μ] (z : Fin 4 → ℂ),
+      z ∈ closedForwardTube → ‖coneLaplace μ z‖ ≤ μ.real univ := by
+  intro h
+  have hb := h (Measure.dirac (![-1, 0, 0, 0] : Fin 4 → ℝ)) timeI
+    (forwardTube_subset_closed timeI_mem_forwardTube)
+  exact absurd hb (not_le.2 support_hypothesis_load_bearing.2)
 
 /-- **Control: the closed-tube hypothesis is load-bearing.** A unit mass at `(1, 0, 0, 0)`,
 inside the cone, has `‖F(-i, 0, 0, 0)‖ = e > 1` at a point outside the closed tube. -/
@@ -654,7 +898,17 @@ example (g : (Fin 4 → ℝ) → ℂ) (hg : Integrable g) :
   tendsto_coneLaplace_smeared _ (ae_dirac_mem nullMomentum_mem.1)
     ⟨by simp, by simp [lorentzInner_self]⟩ hg
 
+/-- The analytic shape of `CPTTheorem.WightmanForwardTubeProperty`'s second conjunct, on its
+literal tube, for the massless instance. This is an analytic function on that tube, not the
+Wightman function of any `WightmanTheory`. -/
+example : AnalyticOn ℂ (coneLaplace (Measure.dirac nullMomentum))
+    {ζ : Fin 4 → ℂ | 0 < (ζ 0).im ∧
+      lorentzInner (fun μ => (ζ μ).im) (fun μ => (ζ μ).im) < 0} := by
+  rw [← forwardTube_eq]
+  exact analyticOn_coneLaplace _ (ae_dirac_mem nullMomentum_mem.1)
+
 #check @coneLaplace_hasFDerivAt
+#check @hasFPowerSeriesOnBall_coneLaplace
 #check @continuousOn_coneLaplace_closedTube
 #check @norm_coneLaplace_le
 #check @tendsto_coneLaplace_smeared
@@ -693,11 +947,30 @@ assert_pure_kernel tendsto_coneLaplace_smeared_Ici
 assert_pure_kernel tendsto_coneLaplace_smeared
 assert_pure_kernel smeared_boundary_eq_spectral
 assert_pure_kernel smeared_approach_eq_spectral
+assert_pure_kernel phasePower_apply_const
+assert_pure_kernel norm_phasePower_le
+assert_pure_kernel continuous_phasePower
+assert_pure_kernel norm_seriesTerm_le
+assert_pure_kernel scalar_bound
+assert_pure_kernel scalar_bound_const
+assert_pure_kernel tsum_bound
+assert_pure_kernel integrable_seriesTerm
+assert_pure_kernel coneLaplaceSeries_apply_const
+assert_pure_kernel phase_add
+assert_pure_kernel hasSum_seriesTerm
+assert_pure_kernel hasFPowerSeriesOnBall_coneLaplace
+assert_pure_kernel analyticAt_coneLaplace
+assert_pure_kernel analyticOnNhd_coneLaplace
+assert_pure_kernel analyticOn_coneLaplace
+assert_pure_kernel naive_norm_bound_false
 assert_pure_kernel support_hypothesis_load_bearing
 assert_pure_kernel closed_tube_hypothesis_load_bearing
 assert_pure_kernel coneLaplace_null
 
 #print axioms coneLaplace_hasFDerivAt
+#print axioms hasFPowerSeriesOnBall_coneLaplace
+#print axioms analyticOnNhd_coneLaplace
+#print axioms naive_norm_bound_false
 #print axioms analyticOnNhd_coneLaplace_line
 #print axioms continuousOn_coneLaplace_closedTube
 #print axioms norm_coneLaplace_le
