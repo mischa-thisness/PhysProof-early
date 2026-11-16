@@ -1,0 +1,66 @@
+--- a/scripts/tautology-audit.py	2026-11-15 17:55:25.590376793 -0700
++++ b/scripts/tautology-audit.py	2026-11-15 17:55:25.591376798 -0700
+@@ -72,6 +72,11 @@
+ # previous proof body (so bodies don't bleed across skipped declarations).
+ STOP_RE = decl_re()
+ 
++# An equation-compiler arm (`  | 0 => ...`, `  | k + 1 => by ...`) ends a
++# signature. No `|` may sit between the leading bar and `=>`, so a conclusion
++# line that opens with an absolute value (`|x| ≤ 1 := by ...`) is not an arm.
++EQN_ARM_RE = re.compile(r"^\s*\|[^|]*=>")
++
+ 
+ def extract_proof_body(lines, start_idx):
+     """Extract the proof body of a declaration starting at start_idx.
+@@ -114,11 +119,22 @@
+ 
+ 
+ def extract_signature(lines, start_idx):
+-    """Extract the type signature (hypotheses + conclusion) of a declaration."""
++    """Extract the type signature (hypotheses + conclusion) of a declaration.
++
++    The signature also ends before the first equation-compiler arm
++    (`| pat => ...`) and before the next declaration header. A theorem proved
++    by pattern matching has no `:=` on its header, and without these stops the
++    signature ran on into the NEXT declaration: at base b5e30e24c,
++    `rising_eq_ascPochhammer` (PiSeries.lean:52) absorbed
++    `def origTerm (lam : ℚ) (n : ℕ) : ℚ :=` and was flagged because the def's
++    codomain `ℚ` equals its binder type `(lam : ℚ)`.
++    """
+     sig_lines = []
+     i = start_idx
+     while i < min(start_idx + 25, len(lines)):
+         line = lines[i]
++        if i > start_idx and (STOP_RE.match(line) or EQN_ARM_RE.match(line)):
++            break
+         sig_lines.append(line)
+         if ":= by" in line or ":= rfl" in line or line.strip().endswith(":="):
+             break
+@@ -150,18 +166,22 @@
+     # Find all hypothesis types
+     hyps = re.findall(r"\((?:\w+\s*:\s*)([^)]+)\)", before_assign)
+ 
+-    # Check if conclusion is essentially identical to a hypothesis
+-    norm_conclusion = re.sub(r"\s+", "", conclusion).lower()
++    # Check if conclusion is essentially identical to a hypothesis.
++    # Whitespace only is normalised. Lean identifiers are case-sensitive, so
++    # no case folding: at base b5e30e24c `.lower()` merged `E.HasGap D` with
++    # `E.HasGap d` and flagged the threshold-monotonicity lemmas
++    # `hasGap_of_le` / `hasGap_of_le'`, whose hypothesis `d ≤ D` does work.
++    norm_conclusion = re.sub(r"\s+", "", conclusion)
+     for hyp in hyps:
+-        norm_hyp = re.sub(r"\s+", "", hyp).lower()
++        norm_hyp = re.sub(r"\s+", "", hyp)
+         # Exact match or conclusion is a conjunction of hypothesis terms
+         if norm_hyp == norm_conclusion:
+             return True, f"conclusion '{conclusion.strip()[:60]}' restates hypothesis"
+         # Check if conclusion is (A ∧ B) where both A and B appear in hypotheses
+         if "∧" in norm_conclusion:
+             conjuncts = [c.strip() for c in conclusion.split("∧")]
+-            hyp_norms = [re.sub(r"\s+", "", h).lower() for h in hyps]
+-            if all(any(re.sub(r"\s+", "", c).lower() in hn for hn in hyp_norms)
++            hyp_norms = [re.sub(r"\s+", "", h) for h in hyps]
++            if all(any(re.sub(r"\s+", "", c) in hn for hn in hyp_norms)
+                    for c in conjuncts):
+                 return True, f"conclusion conjuncts all appear in hypotheses"
+ 

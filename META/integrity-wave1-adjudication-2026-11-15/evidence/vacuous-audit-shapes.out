@@ -1,0 +1,39 @@
+## vacuous-axiom-audit.py on a scratch tree holding only SheafOfSorries.lean (no .sorry-db, so 0 tainted)
+## (a) as at b5e30e24c
+Vacuous axioms: 1 structures with 3 bare Prop fields (1 high), 0 tainted done
+exit=1
+## (b) illustration: H0/H1/H2_claim moved from fields to derived defs (NOT proposed as an edit here; Mischa's decision)
+Vacuous axioms: 0 structures with 0 bare Prop fields (), 0 tainted done
+exit=0
+## diff (a) -> (b) of SheafOfSorries.lean
+@@ -495,12 +495,16 @@
+   graph : ModuleDAG
+   /-- The classifier-restriction (per-module list of (decl, bucket)). -/
+   classify : ClassifierRestriction
+-  /-- §6 Proposition 6.1: what H⁰ is. -/
+-  H0_claim : Prop := H0GlobalSections graph classify
+-  /-- §6 Proposition 6.2: what Ĥ¹ is (and its link to Blocked). -/
+-  H1_claim : Prop := H1CechBlocked graph classify
+-  /-- §6 Proposition 6.3: what Ĥ² is (and its link to Cornucopia). -/
+-  H2_claim : Prop := H2CechCornucopia graph classify
++
++/-- §6 Proposition 6.1: what H⁰ is. -/
++def SheafOfSorriesAgenda.H0_claim (A : SheafOfSorriesAgenda) : Prop :=
++  H0GlobalSections A.graph A.classify
++/-- §6 Proposition 6.2: what Ĥ¹ is (and its link to Blocked). -/
++def SheafOfSorriesAgenda.H1_claim (A : SheafOfSorriesAgenda) : Prop :=
++  H1CechBlocked A.graph A.classify
++/-- §6 Proposition 6.3: what Ĥ² is (and its link to Cornucopia). -/
++def SheafOfSorriesAgenda.H2_claim (A : SheafOfSorriesAgenda) : Prop :=
++  H2CechCornucopia A.graph A.classify
+ 
+ -- The Agenda is now instantiable with real content: the
+ -- hollow-triangle witness DAG together with a classifier whose
+
+## (b) compiles as a standalone copy: lean-check.sh <wt> .scratch-work/vaa-derived/PhysProof/Foundations/Metatheory/SheafOfSorries.lean
+exit=0; warnings (the 2 permanent falsifier sorrys, unchanged):
+SheafOfSorries.lean:421:8: warning: declaration uses `sorry`
+SheafOfSorries.lean:461:8: warning: declaration uses `sorry`
+(only this file was compiled; no other Lean source under PhysProof/ consumes SheafOfSorriesAgenda by grep:
+ PhysProof/Linter.lean mentions it in two docstrings. Non-Lean prose and data that name it, and the prose
+ that option (c) would leave stale, are listed in README.md section 3 and Decision 2(c).)

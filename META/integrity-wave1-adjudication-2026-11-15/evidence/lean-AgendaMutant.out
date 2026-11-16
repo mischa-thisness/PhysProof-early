@@ -1,0 +1,19 @@
+PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda: fields [graph,
+ classify,
+ H0_claim,
+ H1_claim,
+ H2_claim]; bare Prop fields [H0_claim, H1_claim, H2_claim]
+AgendaDerivedModel (no Prop-typed field; weak control): bare Prop fields []
+AgendaBoundModel: fields [graph,
+ classify,
+ H0_holds]; H0_holds : ∀ (self : AgendaBoundModel), H0GlobalSections self.graph self.classify; bare Prop fields []
+.scratch-work/AgendaMutant.lean:167:0: error: PhysProof.IntegrityWave1.agenda_claim_not_tied depends on [PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda,
+ PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda.mk,
+ PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda.classify,
+ PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda.H0_claim,
+ PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda.graph]
+'PhysProof.IntegrityWave1.agenda_claim_not_tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.IntegrityWave1.agenda_every_pair_has_all_claims_true' does not depend on any axioms
+'PhysProof.IntegrityWave1.agenda_defaults' depends on axioms: [propext, Classical.choice, Quot.sound]
+.scratch-work/AgendaMutant.lean:188:0: error: assert_pure_kernel failed: 'PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1_unconditional' depends on non-standard axiom(s) [sorryAx,
+ PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1] (only propext, Classical.choice, Quot.sound are allowed).

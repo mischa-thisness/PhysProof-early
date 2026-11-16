@@ -1,0 +1,456 @@
+{
+ "task": "claude-integrity-wave1-adjudication-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/integrity-wave1-adjudication-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "decision_informed": "s1061-integrity-wave1-detectors (proposed id; no continuity record exists at base) and the open item at PhysProof/Linter.lean:366-379",
+ "verdicts": {
+  "hasGap_of_le (ScalarMassGapConstruction.lean:37)": "false positive: case folding at tautology-audit.py:154-164",
+  "hasGap_of_le' (WightmanFreeRealization.lean:112)": "false positive: case folding; same statement as hasGap_of_le",
+  "rising_eq_ascPochhammer (PiSeries.lean:52)": "false positive: signature bleed into def origTerm at tautology-audit.py:116-128",
+  "SheafOfSorriesAgenda (SheafOfSorries.lean:493)": "true finding, intentional record type, no dependents; 3 'tainted done' are co-location only"
+ },
+ "files": [
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/AgendaFinding.lean",
+   "sha256": "d27274fabd0c27f5bee6229a3ba12326a718a66fb62c489ffbed6a9452abe47f",
+   "lines": 189
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/README.md",
+   "sha256": "230fb2771ef9033c62caab2c86bf732eefca57794911b6b2835a170a75b42337",
+   "lines": 372
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/SemanticSweep.lean",
+   "sha256": "b72126e9329a15f4b3bcb6d2a7b1572efc7d18fbf358c765ca6a645703bc4426",
+   "lines": 85
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/TautologyFindings.lean",
+   "sha256": "da39830d62a2b6c9538fed452bb9a4945c10678c46df150220d3a84329e2ea8a",
+   "lines": 231
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/agenda-name-mentions-at-base.out",
+   "sha256": "32a53cf078973e70dbe7d85159c15072bfd4dfb93317944e155fd910be109f5a",
+   "lines": 61
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/cold-start-reproduction.out",
+   "sha256": "0ff32ede8eb84ec493ba1968e07dc4f7a4974c3096b23ed60ccda0aabc8de24f",
+   "lines": 82
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/lean-AgendaBoundMutant.out",
+   "sha256": "966bc8a19fc728ac2deac97dcbdfad465acffe8dd8429a4674eb6987a84d6f65",
+   "lines": 26
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/lean-AgendaFinding.out",
+   "sha256": "745208422f96ea4e7589d18a9499a6362d828556094467f96ec4d754c2ea081b",
+   "lines": 16
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/lean-AgendaMutant.out",
+   "sha256": "f705a9127f8a723fe97947a5115cadb9a43a5a2ee26836acfad5a37ccf710f1d",
+   "lines": 19
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/lean-SemanticSweep.out",
+   "sha256": "6f4e07e39c1d8e47e62f09aae85205fd0ef8d9b3d1de0347518b6597ab287147",
+   "lines": 5
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/lean-SweepAllReducible.out",
+   "sha256": "bbf5b6977a9710ed7e894cc4ecb5dbe5d7c59b5962938322ea95d12b77aae60e",
+   "lines": 12
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/lean-TautMutant.out",
+   "sha256": "2d7dbd5893f20647fcec74d88d596fa7161b382a41ffe138e459a30bac3f1d90",
+   "lines": 20
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/lean-TautologyFindings.out",
+   "sha256": "459aa0122185b66742a16b5d3ddadec436ac16a43dbe9ccc5d904a4388c877b7",
+   "lines": 19
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/lean-mutants.diff",
+   "sha256": "91ade72a99d39c1fcbde09a0585d19dda308f3b578aba5fc6a20673abf1be941",
+   "lines": 53
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/vacuous-audit-shapes.out",
+   "sha256": "0b0bf497e57f402ebe710263aaa4d15ca53c8e6aeb06c53c29af4a1e0eb2e1a5",
+   "lines": 39
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/validate-patch.out",
+   "sha256": "7eb224bc4cc0fa7c9dd12d9344224c7e47ad2fd8b2d3f2dcfefe816765728b34",
+   "lines": 56
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/proposed/honesty-fixtures.patch",
+   "sha256": "ad36c0228a121e0d9e7069a3d70a7c598c545c11d702086d465a4b55147697b1",
+   "lines": 61
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/proposed/tautology-audit.patch",
+   "sha256": "13faedcf65b75f233a0e975084364a1318183d69b539e749d283ea60e462565b",
+   "lines": 66
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/proposed/validate-patch.sh",
+   "sha256": "ec16d5973ad646e1306b303a1017cea56a087627137ae34b9c4f4d9e5b7d5dc1",
+   "lines": 127
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 META/integrity-wave1-adjudication-2026-11-15/TautologyFindings.lean",
+   "exit_code": 0,
+   "output_tail": "  Polynomial.eval x (ascPochhammer ℚ k)\nPhysProof.IntegrityWave1.ctrl_case_distinct: no hypothesis is definitionally its conclusion Gap d\n_private.PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction.0.PhysProof.hasGap_of_le and PhysProof.WightmanTie.hasGap_of_le' have syntactically equal statements\norigTerm binders [(lam : ℚ), (n : ℕ)]; codomain ℚ\nrising_eq_ascPochhammer : ∀ (x : ℚ) (k : ℕ), rising x k = eval x (ascPochhammer ℚ k)\norigTerm : ℚ → ℕ → ℚ\n'PhysProof.IntegrityWave1.hasGap_hypothesis_ne_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.IntegrityWave1.hasGap_of_le_without_hle_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.IntegrityWave1.hasGap_of_le_flipped_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.IntegrityWave1.hasGap_of_le_without_hd_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.IntegrityWave1.rising_half_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.IntegrityWave1.ascPochhammer_half_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.IntegrityWave1.rising_ne_descPochhammer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.IntegrityWave1.rising_ne_ascPochhammer_succ' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 META/integrity-wave1-adjudication-2026-11-15/AgendaFinding.lean",
+   "exit_code": 0,
+   "output_tail": "PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda: fields [graph,\n classify,\n H0_claim,\n H1_claim,\n H2_claim]; bare Prop fields [H0_claim, H1_claim, H2_claim]\nAgendaDerivedModel (no Prop-typed field; weak control): bare Prop fields []\nAgendaBoundModel: fields [graph,\n classify,\n H0_holds]; H0_holds : ∀ (self : AgendaBoundModel), H0GlobalSections self.graph self.classify; bare Prop fields []\nPhysProof.Metatheory.SheafOfSorries.H0_global_sections_unconditional: closure of 464 constants, none under PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda\nPhysProof.Metatheory.SheafOfSorries.H1_cech_blocked_unconditional: closure of 4513 constants, none under PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda\nPhysProof.Metatheory.SheafOfSorries.H2_cech_cornucopia_unconditional: closure of 4556 constants, none under PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda\ncontrol agenda_claim_not_tied: closure of 736 constants, includes 5 names under PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda\n'PhysProof.IntegrityWave1.agenda_claim_not_tied' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.IntegrityWave1.agenda_every_pair_has_all_claims_true' does not depend on any axioms\n'PhysProof.IntegrityWave1.agenda_defaults' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 META/integrity-wave1-adjudication-2026-11-15/SemanticSweep.lean",
+   "exit_code": 0,
+   "output_tail": "scanned 4985 PhysProof theorems in the import closure; hits 1\nhit: PhysProof.Physics.QFT.Axioms.Reconstruction :: PhysProof.OSReconstructionWithMassGapProperty.gap_pos :: restated hypotheses [hΔ]\nreached all three string-matcher findings, none is a hit: [PhysProof.hasGap_of_le,\n PhysProof.WightmanTie.hasGap_of_le',\n PhysProof.Validation.TheoPhysEvalClaude.PiSeries.rising_eq_ascPochhammer]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 .scratch-work/TautMutant.lean  (mutant: evidence/lean-mutants.diff, first file pair; TautologyFindings.lean unchanged in the repair)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/TautMutant.lean:89:0: error: PhysProof.IntegrityWave1.ctrl_restates: hypotheses [h] restate the conclusion P"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 .scratch-work/AgendaMutant.lean  (mutant: evidence/lean-mutants.diff, second file pair; regenerated against the repaired AgendaFinding.lean)",
+   "exit_code": 1,
+   "output_tail": " H1_claim,\n H2_claim]; bare Prop fields [H0_claim, H1_claim, H2_claim]\nAgendaDerivedModel (no Prop-typed field; weak control): bare Prop fields []\nAgendaBoundModel: fields [graph,\n classify,\n H0_holds]; H0_holds : ∀ (self : AgendaBoundModel), H0GlobalSections self.graph self.classify; bare Prop fields []\n.scratch-work/AgendaMutant.lean:167:0: error: PhysProof.IntegrityWave1.agenda_claim_not_tied depends on [PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda,\n PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda.mk,\n PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda.classify,\n PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda.H0_claim,\n PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda.graph]\n'PhysProof.IntegrityWave1.agenda_claim_not_tied' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.IntegrityWave1.agenda_every_pair_has_all_claims_true' does not depend on any axioms\n'PhysProof.IntegrityWave1.agenda_defaults' depends on axioms: [propext, Classical.choice, Quot.sound]\n.scratch-work/AgendaMutant.lean:188:0: error: assert_pure_kernel failed: 'PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1_unconditional' depends on non-standard axiom(s) [sorryAx,\n PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+   "command": "bash META/integrity-wave1-adjudication-2026-11-15/proposed/validate-patch.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 <tmp>",
+   "exit_code": 0,
+   "output_tail": "== 1. findings diff (base minus patched / patched minus base)\n  removed by patch: 3\n   - ('PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean', 37, 'hasGap_of_le', 'tautology', 'high')\n   - ('PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean', 112, \"hasGap_of_le'\", 'tautology', 'high')\n   - ('PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean', 52, 'rising_eq_ascPochhammer', 'tautology', 'high')\n  added by patch: 0\n\n== 2. ablation: each hunk alone on the live tree\n  -- case-fold hunk only\n  by_severity {'medium': 996, 'high': 1} by_pattern {'definitional_rfl': 996, 'tautology': 1}\n  HIGH PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean:52 rising_eq_ascPochhammer -- conclusion 'ℚ' restates hypothesis\n  -- signature-stop hunk only\n  by_severity {'medium': 996, 'high': 2} by_pattern {'definitional_rfl': 996, 'tautology': 2}\n  HIGH PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean:37 hasGap_of_le -- conclusion 'E.HasGap d' restates hypothesis\n  HIGH PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean:112 hasGap_of_le' -- conclusion 'E.HasGap d' restates hypothesis\n  -- mutant: EQN_ARM_RE without [^|] guard\n  by_severity {'medium': 996} by_pattern {'definitional_rfl': 996}\n\n== 3. honesty self-test (all detectors; the harness only fails on manifest names)\n  base: harness exit=0\n    all_pass True 10 / 10\n     tautology passed= True missing_positive= [] false_positive= []\n  basefix: harness exit=1\n    all_pass False 9 / 10\n     tautology passed= False missing_positive= [] false_positive= ['clean_case_distinct_threshold', 'clean_equation_arms']\n  patched: harness exit=0\n    all_pass True 10 / 10\n     tautology passed= True missing_positive= [] false_positive= []\n  patchonly: harness exit=0\n    all_pass True 10 / 10\n     tautology passed= True missing_positive= [] false_positive= []\n  (base = unpatched detector, original corpus; basefix = unpatched detector + proposed\n   fixtures; patched = both patches; patchonly = patched detector, original corpus)\n\n== 4. extended corpus, per variant (names the manifest pins)\n  basefix: missing_positive [] false_positive ['clean_case_distinct_threshold', 'clean_equation_arms']\n  patched: missing_positive [] false_positive []\n  case-fold hunk only: missing_positive [] false_positive ['clean_equation_arms']\n  signature-stop hunk only: missing_positive [] false_positive ['clean_case_distinct_threshold']\n  mutant: EQN_ARM_RE without [^|] guard: missing_positive ['fraud_abs_restates'] false_positive []"
+  },
+  {
+   "command": "python3 scripts/tautology-audit.py --summary (worktree and main checkout, read-only)",
+   "exit_code": 1,
+   "output_tail": "Tautologies: 999 (3 high, 996 medium)"
+  },
+  {
+   "command": "python3 scripts/vacuous-axiom-audit.py --summary (worktree and main checkout, read-only)",
+   "exit_code": 1,
+   "output_tail": "Vacuous axioms: 1 structures with 3 bare Prop fields (1 high), 3 tainted done"
+  },
+  {
+   "command": "git apply --check META/integrity-wave1-adjudication-2026-11-15/proposed/tautology-audit.patch && git apply --check META/integrity-wave1-adjudication-2026-11-15/proposed/honesty-fixtures.patch (check only)",
+   "exit_code": 0,
+   "output_tail": "Checking patch scripts/tautology-audit.py...\nChecking patch tests/honesty-fraud-corpus/tautology_fixture.lean...\nChecking patch scripts/test-honesty-detectors.py..."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 .scratch-work/vaa-derived/PhysProof/Foundations/Metatheory/SheafOfSorries.lean (illustration of option 2c, scratch copy)",
+   "exit_code": 0,
+   "output_tail": "warning: declaration uses `sorry` at :421 and :461 (the two permanent falsifier companions, unchanged)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 .scratch-work/AgendaBoundMutant.lean  (repair-round mutant: AgendaBoundModel.H0_holds made a bare Prop field; evidence/lean-mutants.diff, third file pair)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/AgendaBoundMutant.lean:129:0: error: findBarePropFields AgendaBoundModel = [H0_holds]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 .scratch-work/SweepAllReducible.lean  (repair-round variant: binder telescope also opened at reducible transparency)",
+   "exit_code": 0,
+   "output_tail": "scanned 4985 PhysProof theorems in the import closure; hits 1\nhit: PhysProof.Physics.QFT.Axioms.Reconstruction :: PhysProof.OSReconstructionWithMassGapProperty.gap_pos :: restated hypotheses [hΔ]\nreached all three string-matcher findings, none is a hit: [PhysProof.hasGap_of_le,\n PhysProof.WightmanTie.hasGap_of_le',\n PhysProof.Validation.TheoPhysEvalClaude.PiSeries.rising_eq_ascPochhammer]\nexit=0"
+  }
+ ],
+ "axioms": {
+  "PhysProof.IntegrityWave1.hasGap_hypothesis_ne_conclusion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.IntegrityWave1.hasGap_of_le_without_hle_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.IntegrityWave1.hasGap_of_le_flipped_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.IntegrityWave1.hasGap_of_le_without_hd_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.IntegrityWave1.rising_half_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.IntegrityWave1.ascPochhammer_half_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.IntegrityWave1.rising_ne_descPochhammer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.IntegrityWave1.rising_ne_ascPochhammer_succ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.IntegrityWave1.agenda_claim_not_tied": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.IntegrityWave1.agenda_defaults": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.IntegrityWave1.agenda_every_pair_has_all_claims_true": [],
+  "PhysProof.IntegrityWave1.ctrl_restates": "assert_pure_kernel passes (no #print axioms line; instrument control)",
+  "PhysProof.IntegrityWave1.ctrl_case_distinct": "assert_pure_kernel passes (no #print axioms line; instrument control)"
+ },
+ "controls": [
+  {
+   "name": "gate rejects a planted restatement (ctrl_restates)",
+   "kind": "instrument positive control, pinned",
+   "expected": "assert_no_restated_hypothesis errors: hypotheses [h] restate the conclusion P",
+   "observed": "pinned by #guard_msgs in TautologyFindings.lean:89-91 (passes); with #guard_msgs removed the file fails: PhysProof.IntegrityWave1.ctrl_restates: hypotheses [h] restate the conclusion P"
+  },
+  {
+   "name": "gate accepts the case-collision shape (ctrl_case_distinct)",
+   "kind": "instrument negative control",
+   "expected": "no restated hypothesis",
+   "observed": "PhysProof.IntegrityWave1.ctrl_case_distinct: no hypothesis is definitionally its conclusion Gap d"
+  },
+  {
+   "name": "drop hle from hasGap_of_le'",
+   "kind": "mutant (drop hypothesis)",
+   "expected": "false on the free scalar energy PVM",
+   "observed": "hasGap_of_le_without_hle_false proved (pure kernel)"
+  },
+  {
+   "name": "flip hle to D <= d",
+   "kind": "mutant (flip inequality)",
+   "expected": "false",
+   "observed": "hasGap_of_le_flipped_false proved (pure kernel)"
+  },
+  {
+   "name": "drop hd from hasGap_of_le'",
+   "kind": "mutant (drop hypothesis)",
+   "expected": "false (HasGap 0 fails)",
+   "observed": "hasGap_of_le_without_hd_false proved (pure kernel)"
+  },
+  {
+   "name": "rising vs descPochhammer",
+   "kind": "mutant (wrong polynomial)",
+   "expected": "false at x=1,k=2",
+   "observed": "rising_ne_descPochhammer proved"
+  },
+  {
+   "name": "rising vs ascPochhammer (k+1)",
+   "kind": "mutant (off by one)",
+   "expected": "false at x=2,k=0",
+   "observed": "rising_ne_ascPochhammer_succ proved"
+  },
+  {
+   "name": "closure instrument sees a real dependent",
+   "kind": "instrument positive control",
+   "expected": "closure of agenda_claim_not_tied contains SheafOfSorriesAgenda names",
+   "observed": "control agenda_claim_not_tied: closure of 736 constants, includes 5 names under SheafOfSorriesAgenda; adding it to the must-be-independent list fails the file (evidence/lean-AgendaMutant.out)"
+  },
+  {
+   "name": "assert_pure_kernel is live",
+   "kind": "guard negative control",
+   "expected": "fails on a sorry-carrying permanent companion",
+   "observed": "assert_pure_kernel failed: 'PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1_unconditional' depends on non-standard axiom(s) [sorryAx, PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1]"
+  },
+  {
+   "name": "planned guard control on WightmanTie.freeWightman_eq",
+   "kind": "attempted negative control (did not fail)",
+   "expected": "fail, per its docstring 'This theorem's closure names the axiom'",
+   "observed": "passed: freeWightman_eq and freeScalarField are pure kernel at base; the docstring is stale (reported in README, not a control)"
+  },
+  {
+   "name": "findBarePropFields on AgendaDerivedModel",
+   "kind": "instrument negative control (weak: holds for any structure without a Prop-typed field)",
+   "expected": "[]",
+   "observed": "[] (AgendaDerivedModel has data fields only; all three claims are derived defs since the repair round)"
+  },
+  {
+   "name": "unpatched detector on extended fixtures",
+   "kind": "fixture reaches the branch",
+   "expected": "tautology case fails",
+   "observed": "harness 9/10; false_positive ['clean_case_distinct_threshold', 'clean_equation_arms']"
+  },
+  {
+   "name": "case-fold hunk alone / signature-stop hunk alone",
+   "kind": "ablation",
+   "expected": "each leaves the other's findings",
+   "observed": "case-only: rising_eq_ascPochhammer still high; stop-only: hasGap_of_le, hasGap_of_le' still high; on fixtures each leaves one negative control flagged"
+  },
+  {
+   "name": "EQN_ARM_RE without [^|] guard",
+   "kind": "mutant of the patch",
+   "expected": "loses fraud_abs_restates",
+   "observed": "missing_positive ['fraud_abs_restates']"
+  },
+  {
+   "name": "sweep reaches the three flagged declarations",
+   "kind": "instrument reach gate",
+   "expected": "all three reached (private included), none a hit",
+   "observed": "first version skipped private theorems (4468 scanned); fixed via privateToUserName?, now 4985 scanned, gate passes"
+  },
+  {
+   "name": "findBarePropFields on AgendaBoundModel (Prop-typed field that binds the claim)",
+   "kind": "instrument negative control (informative)",
+   "expected": "[]: H0_holds : H0GlobalSections graph classify is a proposition, not bare Prop",
+   "observed": "AgendaBoundModel: fields [graph, classify, H0_holds]; bare Prop fields []"
+  },
+  {
+   "name": "mutant: AgendaBoundModel.H0_holds : Prop := H0GlobalSections graph classify",
+   "kind": "mutant of the informative control",
+   "expected": "file fails: the linter flags H0_holds",
+   "observed": "error: findBarePropFields AgendaBoundModel = [H0_holds] (evidence/lean-AgendaBoundMutant.out)"
+  },
+  {
+   "name": "sweep with the binder telescope opened at reducible transparency",
+   "kind": "robustness variant",
+   "expected": "same reach gate; hit count may differ",
+   "observed": "scanned 4985, hits 1 (gap_pos), all three string-matcher findings reached and clean: identical to the recorded sweep"
+  }
+ ],
+ "declarations": [
+  "PhysProof.IntegrityWave1.restatedHypotheses",
+  "PhysProof.IntegrityWave1.ctrl_restates",
+  "PhysProof.IntegrityWave1.ctrl_case_distinct",
+  "PhysProof.IntegrityWave1.hasGap_hypothesis_ne_conclusion",
+  "PhysProof.IntegrityWave1.hasGap_of_le_without_hle_false",
+  "PhysProof.IntegrityWave1.hasGap_of_le_flipped_false",
+  "PhysProof.IntegrityWave1.hasGap_of_le_without_hd_false",
+  "PhysProof.IntegrityWave1.rising_half_three",
+  "PhysProof.IntegrityWave1.ascPochhammer_half_three",
+  "PhysProof.IntegrityWave1.rising_ne_descPochhammer",
+  "PhysProof.IntegrityWave1.rising_ne_ascPochhammer_succ",
+  "PhysProof.IntegrityWave1.agenda_claim_not_tied",
+  "PhysProof.IntegrityWave1.agenda_every_pair_has_all_claims_true",
+  "PhysProof.IntegrityWave1.agenda_defaults",
+  "PhysProof.IntegrityWave1.AgendaDerivedModel",
+  "PhysProof.IntegrityWave1.AgendaDerivedModel.H0_claim",
+  "PhysProof.IntegrityWave1.AgendaDerivedModel.H1_claim",
+  "PhysProof.IntegrityWave1.AgendaDerivedModel.H2_claim",
+  "PhysProof.IntegrityWave1.AgendaBoundModel",
+  "PhysProof.IntegrityWave1.collectConsts",
+  "PhysProof.IntegrityWave1.closureHits",
+  "PhysProof.IntegrityWave1.Sweep.restatedHypothesesReducible",
+  "PhysProof.IntegrityWave1.Sweep.flagged",
+  "command assert_no_restated_hypothesis"
+ ],
+ "root_import": null,
+ "patch_applied": false,
+ "limitations": [
+  "META evidence only: no statement, script, test, count or .sorry-db changed; the patch and fixtures are proposed, not applied.",
+  "The defeq gate is a default-transparency test: stronger than the string match, weaker than 'contributes content'; the mutants are the separate evidence that hypotheses do work.",
+  "SemanticSweep covers 4985 PhysProof theorems (import closure of three modules, private included). Hypothesis/conclusion comparison at reducible transparency, binder telescope opened at default transparency; a fully reducible variant gives the same 4985 and the same single hit. Not the whole tree (~27k).",
+  "agenda_claim_not_tied and agenda_every_pair_has_all_claims_true certify the detector's finding; they add no mathematics.",
+  "AgendaDerivedModel, AgendaBoundModel and the derived-claims SheafOfSorries copy are illustrations or instrument controls, not proposed edits; only the scratch copy in evidence/vacuous-audit-shapes.out checks option (c).",
+  "When each wave-1 line first went red is inferred from git log -S introducing commits, not from replaying cold starts.",
+  "The 996 medium definitional_rfl findings are not adjudicated.",
+  "'No Lean source consumes SheafOfSorriesAgenda' is a git grep over PhysProof/*.lean at base. README section 3 itemises the non-Lean prose, scripts and generated data that name it, and names the 6 journal files and 27 dated META/ records without itemising them; evidence/agenda-name-mentions-at-base.out is the complete 45-file list. Decision 2(c) lists the prose and generated copies option (c) would leave stale."
+ ],
+ "uncertainty": [
+  "Residual detector weaknesses (brace-binder false negatives, proof-body bleed after arm-proved theorems, rsplit(':') binder colons, substring conjunct check) are read from the code; only the brace-binder class has a live example (gap_pos).",
+  "validate-patch.sh output depends on the tree it is pointed at; the recorded run is on this worktree at base b5e30e24c.",
+  "lean-check.sh elaborates against main's build; sound while main's oleans match b5e30e24c (the loop integrator's stated invariant)."
+ ],
+ "observations_outside_scope": [
+  "WightmanFreeRealization.lean header and freeWightman_eq docstring say freeScalarField carries a project axiom; #print axioms shows both pure kernel at base (stale prose).",
+  "SheafOfSorriesAgenda docstring says it collects 'the two §6 falsifiers'; it has no falsifier field.",
+  "OSReconstructionWithMassGapProperty.gap_pos (Reconstruction.lean:1969) restates {hΔ : 0 < Δ}; disclosed in its docstring, not in .sorry-db.",
+  "sorry-db-guard pre-commit hook printed a non-blocking WARN that a fresh scan would change the worktree .sorry-db catalogue; this branch stages no PhysProof/ file and does not touch .sorry-db.",
+  "Papers/modules/PhysProof_Foundations_Metatheory_SheafOfSorries.html:200 (and its copy in .papers-db) says SheafOfSorriesAgenda 'has no inhabitants'; stale: SheafOfSorries.lean:510 has an example inhabitant and agenda_every_pair_has_all_claims_true gives one per (graph, classifier).",
+  "The proved event of the first round made emit.sh post an automatic celebration figure (JOURNAL/events/1061/b7bb3c01-7a58-4d36-8cb9-8d3afbf4d8fb.json) whose aria-label carries the fallback sentence from scripts/svg_physics_common.py:484, 'this pushes the boundary of what has been rigorously proved'. That is tooling boilerplate, not a claim of this work; it overstates a META adjudication of detector findings.",
+  "docs/AUDIT-PROTOCOL.md:423 and journals 649/828/850/911 already record SheafOfSorriesAgenda as intentional / by design (record of intent, not a continuity decision record)."
+ ],
+ "events_emitted": 13,
+ "repair_round": {
+  "base_commit_of_first_submission": "d1b4a001be35698069e92dc5ab42dce2262273d6",
+  "issues": [
+   {
+    "issue": "grep claim 'nothing in the tree consumes the record' true only for PhysProof/*.lean; option (c) would leave published prose stale",
+    "fix": "README §3 limited to Lean sources and lists the non-Lean prose, scripts and generated data that name it at base (dated META/ records and journals not itemised; corrected in review_round_2); Decision 2(c) lists the prose and generated copies (c) would leave stale; vacuous-audit-shapes.out note reworded",
+    "severity": "minor"
+   },
+   {
+    "issue": "docs/AUDIT-PROTOCOL.md:423 already records the finding as intentional; not cited",
+    "fix": "cited in the README header and §3 context; Decision 2(a) says (a) is the documented status quo",
+    "severity": "minor"
+   },
+   {
+    "issue": "AgendaDerivedModel defined only H0_claim and its [] result was trivially satisfied",
+    "fix": "H1_claim and H2_claim derived defs added; [] described as a weak control; informative control AgendaBoundModel (Prop-typed bound field) added with a failing mutant",
+    "severity": "minor"
+   },
+   {
+    "issue": "auto celebration figure overstates the work",
+    "fix": "disclaimed in README Observations and receipt observations_outside_scope; branch content unchanged otherwise",
+    "severity": "minor"
+   },
+   {
+    "issue": "SemanticSweep described as reducible-only although forallTelescopeReducing runs at default transparency",
+    "fix": "module docstring, def docstring, README and receipt reworded to the exact split; fully reducible variant run with identical result (evidence/lean-SweepAllReducible.out)",
+    "severity": "minor"
+   }
+  ],
+  "statements_changed": "none weakened; three derived defs and one control structure added to AgendaFinding.lean; theorem statements unchanged"
+ },
+ "events_note": "10 events in the first round, 3 in the repair round. The first repair event (discovery, SheafOfSorriesAgenda) was sent with --plg-conf 4 by mistake (the scale is 0-100); it should have been about 75.",
+ "review_round_2": {
+  "base_commit_of_previous_submission": "24728cdac142bb6088f2bca3c9c9e25358d26b83",
+  "issues": [
+   {
+    "lens": "kernel",
+    "severity": "minor",
+    "issue": "repair_round.issues[0].fix said README section 3 'lists every non-Lean mention at base'. At b5e30e24c git grep also finds SheafOfSorriesAgenda in 27 dated META/ records (audit-2026-09-03/raw, claude-integration-2026-11-13, s913-stone-verify, scalar-spectral-main-release payloads, schmidhuber-scope vacuous-axioms.txt, three integrity.log files and others) that the list omitted; journals were named only as a class. The exhaustiveness claim was wrong; Decision 2(c) was unaffected.",
+    "fix": "README section 3 now says its list itemises the prose, scripts and generated data only, names the 6 journal files and 27 dated META/ records as dated records it does not itemise (option (c) need not update them), and points to evidence/agenda-name-mentions-at-base.out (git grep -c at base, 45 files, per-directory counts). repair_round.issues[0].fix and the last limitations entry reworded to match. README gains a 'Review round 2' section. The previous round's worker summary also said 'every non-Lean mention'; it cannot be edited and is superseded by this receipt.",
+    "previous_wording": "README §3 limited to Lean sources and lists every non-Lean mention at base; Decision 2(c) lists the prose and generated copies (c) would leave stale; vacuous-audit-shapes.out note reworded"
+   }
+  ],
+  "lean_changed": false,
+  "rechecks": [
+   {
+    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 META/integrity-wave1-adjudication-2026-11-15/TautologyFindings.lean",
+    "exit_code": 0,
+    "result": "output identical (ignoring blank lines) to evidence/lean-TautologyFindings.out; no line contains 'warning', 'error' or 'sorry'; checks[] output_tail unchanged"
+   },
+   {
+    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 META/integrity-wave1-adjudication-2026-11-15/AgendaFinding.lean",
+    "exit_code": 0,
+    "result": "output identical (ignoring blank lines) to evidence/lean-AgendaFinding.out; no line contains 'warning', 'error' or 'sorry'; checks[] output_tail unchanged"
+   },
+   {
+    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 META/integrity-wave1-adjudication-2026-11-15/SemanticSweep.lean",
+    "exit_code": 0,
+    "result": "output identical (ignoring blank lines) to evidence/lean-SemanticSweep.out; no line contains 'warning', 'error' or 'sorry'; checks[] output_tail unchanged"
+   }
+  ],
+  "events_emitted": 0,
+  "events_note": "No event this round: the repair-round discovery event (18:45:00, SheafOfSorriesAgenda) did not claim an exhaustive list, so nothing in the log needs correcting."
+ }
+}

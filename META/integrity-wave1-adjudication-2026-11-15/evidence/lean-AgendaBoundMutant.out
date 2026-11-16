@@ -1,0 +1,26 @@
+## Mutant of AgendaFinding.lean: AgendaBoundModel.H0_holds made a bare Prop field with a default
+## (scratch file .scratch-work/AgendaBoundMutant.lean). diff:
+122c122
+<   H0_holds : H0GlobalSections graph classify
+---
+>   H0_holds : Prop := H0GlobalSections graph classify
+127c127
+<     H0_holds := H0_global_sections_unconditional _ _ }
+---
+>     H0_holds := True }
+## lean-check.sh output (exit 1 expected):
+PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda: fields [graph,
+ classify,
+ H0_claim,
+ H1_claim,
+ H2_claim]; bare Prop fields [H0_claim, H1_claim, H2_claim]
+AgendaDerivedModel (no Prop-typed field; weak control): bare Prop fields []
+.scratch-work/AgendaBoundMutant.lean:129:0: error: findBarePropFields AgendaBoundModel = [H0_holds]
+PhysProof.Metatheory.SheafOfSorries.H0_global_sections_unconditional: closure of 464 constants, none under PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda
+PhysProof.Metatheory.SheafOfSorries.H1_cech_blocked_unconditional: closure of 4513 constants, none under PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda
+PhysProof.Metatheory.SheafOfSorries.H2_cech_cornucopia_unconditional: closure of 4556 constants, none under PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda
+control agenda_claim_not_tied: closure of 736 constants, includes 5 names under PhysProof.Metatheory.SheafOfSorries.SheafOfSorriesAgenda
+'PhysProof.IntegrityWave1.agenda_claim_not_tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.IntegrityWave1.agenda_every_pair_has_all_claims_true' does not depend on any axioms
+'PhysProof.IntegrityWave1.agenda_defaults' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=1

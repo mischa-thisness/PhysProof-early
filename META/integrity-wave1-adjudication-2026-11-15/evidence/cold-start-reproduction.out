@@ -1,0 +1,82 @@
+## .loop-start.log (main checkout, 2026-11-15 16:31), wave-1 lines 43-52
+-> [4-8] Running integrity checks (21) + data gathering in parallel...
+   (tautologies failed)
+   (vacuous axioms failed)
+   Wave 1 complete (2 failures)
+   (8 already-ingested annotations skipped)
+   Data gathering complete
+   Wave 2: build-dependent checks (4 in parallel)...
+   Wave 2 complete (4 checks)
+   Waiting for #lint...
+   Integrity checks complete (2 failures)
+
+## scripts/start-session.sh:534-550 (how wave 1 runs the two checks)
+
+# 4m. Tautology audit (proofs that prove nothing meaningful)
+(
+    python3 scripts/tautology-audit.py --summary 2>/dev/null || { rc=$?; echo "(tautology audit failed)"; exit $rc; }
+) > "$TMPDIR_SESSION/tautologies.out" &
+PID_TAUTOLOGIES=$!
+
+# 4n. Instance sorry audit (sorry'd typeclass instances — silent contagion)
+(
+    python3 scripts/instance-sorry-audit.py --summary 2>/dev/null || { rc=$?; echo "(instance sorry audit failed)"; exit $rc; }
+) > "$TMPDIR_SESSION/instance-sorrys.out" &
+PID_INSTANCE_SORRYS=$!
+
+# 4o. Vacuous axiom audit (bare Prop fields in structures — no mathematical content)
+(
+    python3 scripts/vacuous-axiom-audit.py --summary 2>/dev/null || { rc=$?; echo "(vacuous axiom audit failed)"; exit $rc; }
+) > "$TMPDIR_SESSION/vacuous-axioms.out" &
+
+## $ python3 scripts/tautology-audit.py --summary   (worktree at b5e30e24c)
+Tautologies: 999 (3 high, 996 medium)
+exit=1
+
+## $ python3 /home/mischa/projects/PhysProof/scripts/tautology-audit.py --summary   (main checkout, read-only)
+Tautologies: 999 (3 high, 996 medium)
+exit=1
+
+## high findings (--json, filtered)
+{"file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean", "line": 37, "decl_name": "hasGap_of_le", "pattern": "tautology", "detail": "conclusion 'E.HasGap d' restates hypothesis", "severity": "high"}
+{"file": "PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean", "line": 112, "decl_name": "hasGap_of_le'", "pattern": "tautology", "detail": "conclusion 'E.HasGap d' restates hypothesis", "severity": "high"}
+{"file": "PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean", "line": 52, "decl_name": "rising_eq_ascPochhammer", "pattern": "tautology", "detail": "conclusion 'ℚ' restates hypothesis", "severity": "high"}
+
+## $ python3 scripts/vacuous-axiom-audit.py --summary   (worktree)
+Vacuous axioms: 1 structures with 3 bare Prop fields (1 high), 3 tainted done
+exit=1
+
+## $ python3 /home/mischa/projects/PhysProof/scripts/vacuous-axiom-audit.py --summary   (main checkout, read-only)
+Vacuous axioms: 1 structures with 3 bare Prop fields (1 high), 3 tainted done
+exit=1
+
+## $ python3 scripts/vacuous-axiom-audit.py   (full report, worktree)
+============================================================
+  Vacuous Axiom Audit (18th integrity dimension)
+============================================================
+
+  [HIGH] structure SheafOfSorriesAgenda (PhysProof/Foundations/Metatheory/SheafOfSorries.lean:493)
+    3 bare Prop fields / 5 total fields
+      L499: H0_claim : Prop := H0GlobalSections graph classify
+      L501: H1_claim : Prop := H1CechBlocked graph classify
+      L503: H2_claim : Prop := H2CechCornucopia graph classify
+
+------------------------------------------------------------
+  Total: 1 structures, 3 bare Prop + 0 forall Prop fields
+  Severity: 1 high
+  Tainted done: 3 proofs in affected files
+============================================================
+exit=1
+
+## .sorry-db (main) entries in SheafOfSorries.lean = the '3 tainted done' + 2 permanent
+done theorem H0_global_sections_unconditional PhysProof/Foundations/Metatheory/SheafOfSorries.lean:210 proof_kind=genuine
+done theorem H1_cech_blocked_unconditional PhysProof/Foundations/Metatheory/SheafOfSorries.lean:313 proof_kind=genuine
+done theorem H2_cech_cornucopia_unconditional PhysProof/Foundations/Metatheory/SheafOfSorries.lean:367 proof_kind=genuine
+permanent theorem correspondence_falsifier_specified_to_H1_unconditional PhysProof/Foundations/Metatheory/SheafOfSorries.lean:421 proof_kind=permanent
+permanent theorem correspondence_falsifier_axiom_discharged_to_H2_unconditional PhysProof/Foundations/Metatheory/SheafOfSorries.lean:461 proof_kind=permanent
+
+## introducing commits of the flagged lines (git log -S, source history only)
+15048f103 2026-10-22 Prove the constructed scalar field mass gap without spectral premises
+3e1ff4aa0 2026-11-11 Land Fredenhagen's cluster theorem and a proved Wightman-to-net transfer (Yes 1, part 2)
+15aaff805 2026-10-18 s975: integrate theophyseval-claude-2026-10-17 (88 theorems, paper, agent benchmark), fix Node v26 validate-dashboard-js exit, and raise /api/sync cap to 24 MiB
+e052fe1ef 2026-04-23 T4-lite: SheafOfSorries.lean — paper §5-§6 research-direction skeleton
