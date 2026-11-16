@@ -216,7 +216,9 @@ theorem os_reconstruction_axiom_statement :
 open WightmanTie in
 /-- **One witness for every OS input.** For fixed `FI` and `Δ`, a single Wightman theory is
 nontrivial, has gap `Δ`, and meets the two-point tie against every `OSTheory`. The theory chosen
-by the axiom therefore need not depend on its input at all. -/
+by the axiom therefore need not depend on its OS input `os` at all. It must still depend on `Δ`:
+a theory with gap `Δ` at every `Δ > 0` would, by countable additivity of its spectral measure,
+have no spectral mass in `(0, ∞)`, against `proj (Ici Δ) ≠ 0` (argued, not kernel-checked here). -/
 theorem one_witness_for_every_input (FI : Type) [Fintype FI] [DecidableEq FI] [Nonempty FI]
     (Δ : ℝ) (hΔ : 0 < Δ) :
     ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)
@@ -266,7 +268,9 @@ theorem yang_mills_3d_mass_gap_statement :
 
 /-- Anchor: the full type of `os_reconstruction_with_mass_gap_unconditional`. Routed through
 `os_reconstruction_property_of_freeField` with the given input, exactly where the in-tree proof
-calls the axiom; its `os`, `Δ` and `hgap` then play no role in the witness. -/
+calls the axiom. Its `os` and the content of `hgap` beyond `0 < Δ` play no role in the witness,
+and `Δ` only sets the mass parameter `Δ/(2π)`, so the gap returned is `Δ`. Since the conclusion
+asks only for some gap, `ym_conclusion_of_freeField` meets it without `os`, `Δ` or `hgap`. -/
 theorem os_reconstruction_with_mass_gap_statement :
     type_of% @PhysProof.os_reconstruction_with_mass_gap_unconditional.{u} := by
   intro G _ _ _ os Δ hgap

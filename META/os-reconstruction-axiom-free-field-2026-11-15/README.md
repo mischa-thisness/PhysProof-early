@@ -139,6 +139,19 @@ touched a theorem statement or proof.
    of mass Δ/(2π)". In the in-tree normalisation `Δ/(2π)` is the mass parameter, and the
    physical mass is `2π · Δ/(2π) = Δ`. A correcting event was emitted in the repair round.
 
+## Review corrections (session 1061, second round)
+
+The second review found one wording defect, in two docstrings. No statement or proof changed,
+and all three check logs came out byte-identical on re-run.
+
+6. Two docstrings said the witness does not depend on inputs that it does depend on.
+   `os_reconstruction_with_mass_gap_statement` said its `os`, `Δ` and `hgap` "play no role in
+   the witness"; but `Δ` sets the mass parameter `Δ/(2π)` and `hgap.1` supplies `0 < Δ`. Only
+   `os` and the rest of `hgap` are unused. `one_witness_for_every_input` said the axiom's theory
+   "need not depend on its input at all"; that holds for the OS input `os`, not for `Δ`, since
+   no single theory has gap `Δ` at every `Δ > 0` (countable additivity would leave no spectral
+   mass in `(0, ∞)`; argued in the docstring, not kernel-checked). Both docstrings now say so.
+
 ## Re-running
 
 From the worktree root, one file at a time (main first, with `--olean`, since the mutants import it):

@@ -13,8 +13,8 @@
  "files": [
   {
    "path": "META/os-reconstruction-axiom-free-field-2026-11-15/OSAxiomFreeFieldWitness.lean",
-   "sha256": "ed24e6e8d82eebf97e6e1fc2a84c9e6b99884088bcdf9e7e57bb70067d9fcd74",
-   "lines": 444
+   "sha256": "e66c8f6959aaee4457e7ff3b06c60a23d375e24759761b3f11fb8009adbf40c2",
+   "lines": 448
   },
   {
    "path": "META/os-reconstruction-axiom-free-field-2026-11-15/controls/MutantDropNonempty.lean",
@@ -28,8 +28,8 @@
   },
   {
    "path": "META/os-reconstruction-axiom-free-field-2026-11-15/README.md",
-   "sha256": "0f87f5d9ed807feeb2deab0b5eb2869b9d13165c463b80f667bfb0e6465dc8e2",
-   "lines": 171
+   "sha256": "8ac025f21bce790c1f23f6c77d9b373afd55f6dd9b3cc086cedf67eb8358fde2",
+   "lines": 184
   },
   {
    "path": "META/os-reconstruction-axiom-free-field-2026-11-15/checks/OSAxiomFreeFieldWitness.log",
@@ -69,7 +69,7 @@
    "expected_exit_code": 0,
    "output_tail": " PhysProof.compact_simple_classification,\n PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom,\n Quot.sound]\n'PhysProof.lattice_to_wightman_unconditional_strong' depends on axioms: [propext,\n Classical.choice,\n PhysProof.compact_simple_classification,\n PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom,\n Quot.sound]\n'PhysProof.OS_massGap_implies_Wightman_massGap_unconditional' depends on axioms: [propext,\n Classical.choice,\n PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom,\n Quot.sound]\n",
    "log": "META/os-reconstruction-axiom-free-field-2026-11-15/checks/OSAxiomFreeFieldWitness.log",
-   "run": "session 1061 repair round (re-run after review fixes)"
+   "run": "session 1061 second review round (re-run after docstring fixes; log byte-identical to the repair-round log)"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-axiom-free-field-witness-2026-11-15 META/os-reconstruction-axiom-free-field-2026-11-15/controls/MutantDropNonempty.lean",
@@ -77,7 +77,7 @@
    "expected_exit_code": 1,
    "output_tail": "META/os-reconstruction-axiom-free-field-2026-11-15/controls/MutantDropNonempty.lean:32:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Nonempty FI\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n",
    "log": "META/os-reconstruction-axiom-free-field-2026-11-15/checks/MutantDropNonempty.log",
-   "run": "session 1061 repair round (re-run after review fixes)"
+   "run": "session 1061 second review round (re-run after docstring fixes; log byte-identical to the repair-round log)"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-axiom-free-field-witness-2026-11-15 META/os-reconstruction-axiom-free-field-2026-11-15/controls/MutantLightMass.lean",
@@ -85,7 +85,7 @@
    "expected_exit_code": 1,
    "output_tail": "META/os-reconstruction-axiom-free-field-2026-11-15/controls/MutantLightMass.lean:73:2: error: linarith failed to find a contradiction\nFI : Type\ninst✝² : Fintype FI\ninst✝¹ : DecidableEq FI\ninst✝ : Nonempty FI\nos : OSTheory\nΔ : ℝ\nhΔ : 0 < Δ\nhos : os.hasMassGap Δ\nhm : 0 < Δ / (4 * Real.pi)\na✝ : 2 * Real.pi * Δ < Δ * (4 * Real.pi)\n⊢ False\nfailed\n'PhysProof.OSAxiomFreeFieldWitness.MutantLightMass.twin_heavy_mass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.OSAxiomFreeFieldWitness.MutantLightMass.twin_exact_mass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.OSAxiomFreeFieldWitness.MutantLightMass.mutant_light_mass' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
    "log": "META/os-reconstruction-axiom-free-field-2026-11-15/checks/MutantLightMass.log",
-   "run": "session 1061 repair round (re-run after review fixes)"
+   "run": "session 1061 second review round (re-run after docstring fixes; log byte-identical to the repair-round log)"
   }
  ],
  "axioms": {
@@ -364,5 +364,41 @@
    "the auto-generated celebration caption on the earlier 'proved' figure ('pushes the boundary...') is produced by scripts/svg_physics_common.py outside the owned paths",
    "the stale in-tree docstring in WightmanFreeRealization.lean is outside the owned paths"
   ]
+ },
+ "review_round_2": {
+  "round": "session 1061 second review round",
+  "base_head": "aa1748815201e921351655c2d755f17539c9588a",
+  "statements_changed": false,
+  "proofs_changed": false,
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "location": "OSAxiomFreeFieldWitness.lean docstrings of os_reconstruction_with_mass_gap_statement (was :267-269) and one_witness_for_every_input (was :217-219)",
+    "issue": "the docstrings said the witness does not depend on inputs it does depend on: Delta fixes the mass parameter Delta/(2 pi) and hgap.1 supplies 0 < Delta; and the axiom's theory cannot be independent of Delta",
+    "fix": "os_reconstruction_with_mass_gap_statement now says only os and the content of hgap beyond 0 < Delta are unused, Delta sets the mass parameter Delta/(2 pi) (so the returned gap is Delta), and ym_conclusion_of_freeField meets the conclusion without os, Delta or hgap. one_witness_for_every_input now says the theory need not depend on its OS input os, and must still depend on Delta, with the countable-additivity reason marked as argued, not kernel-checked. README gains item 6 recording this."
+   }
+  ],
+  "rechecks": [
+   {
+    "file": "OSAxiomFreeFieldWitness.lean --olean",
+    "exit_code": 0,
+    "log_identical_to_previous": true,
+    "note": "output has no warning, error or sorry lines (grep count 0); exit 0 alone would not show that"
+   },
+   {
+    "file": "controls/MutantDropNonempty.lean",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log_identical_to_previous": true
+   },
+   {
+    "file": "controls/MutantLightMass.lean",
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "log_identical_to_previous": true
+   }
+  ],
+  "events": "none emitted this round; no issue concerned an event"
  }
 }
