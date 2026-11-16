@@ -309,6 +309,20 @@
   "Only the free massive scalar field (each m > 0) is treated."
  ],
  "uncertainty": "Low for the kernel content (all headline declarations pure kernel, mutants fail as designed). The checks used the loop's lean-check.sh against main's prebuilt oleans, not a lake build of a merged tree; the integrator's wrapper build is the binding check.",
- "events_emitted": 7,
- "control_sources": "META/claude-free-scalar-timelike-noncommutation-2026-11-15/controls/ (each mutant as .lean.txt plus its lean-check log; rerun by copying to <worktree>/.scratch-work/<name>.lean after checking the module with --olean)"
+ "events_emitted": 10,
+ "control_sources": "META/claude-free-scalar-timelike-noncommutation-2026-11-15/controls/ (each mutant as .lean.txt plus its lean-check log; rerun by copying to <worktree>/.scratch-work/<name>.lean after checking the module with --olean)",
+ "events": [
+  "strategy",
+  "insight",
+  "code",
+  "discovery",
+  "error",
+  "pattern",
+  "explain (depth 1)",
+  "connection (depth 1)",
+  "struggle (depth 1; emit.sh flags the type as deprecated in favour of stuck)",
+  "proved (local check, pending integration)"
+ ],
+ "commit_hooks": "Normal hooks ran on commit 8d7050a41 and passed. scripts/sorry-db-guard.sh printed its diagnosis-only WARN (a staged .lean without a staged .sorry-db); .sorry-db is the integrator's canonical store and was not touched.",
+ "notes": "The new module adds no sorry and no axiom. It imports only existing modules (ScalarField, PauliJordanTimeEvolution, two Mathlib calculus files, AssertPureKernel). The integrator adds the root import."
 }
