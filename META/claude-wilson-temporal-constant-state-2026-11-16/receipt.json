@@ -1,0 +1,397 @@
+{
+ "task": "claude-wilson-temporal-constant-state-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/wilson-temporal-constant-state-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalConstantState.lean",
+   "sha256": "f34ce36206b9f392837a01522795275018a31dd0fbcff7cb19a9e3c24c290a1e",
+   "lines": 768
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-constant-state-2026-11-16 PhysProof/Physics/QFT/Constructive/WilsonTemporalConstantState.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; 12 #print axioms lines, each [propext, Classical.choice, Quot.sound]; 44 assert_pure_kernel and 15 assert_no_sorry guards pass silently. Last lines: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTemporalConstantState.not_mem_span_fails_at_N_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTemporalConstantState.kineticMass_two_one_ne_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-constant-state-2026-11-16 PhysProof/Physics/QFT/Constructive/WilsonTemporalConstantState.lean --olean",
+   "exit_code": 0,
+   "output_tail": "olean written to the worker overlay for the mutant files; same output as above"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-constant-state-2026-11-16 .scratch-work/TCSMutantM1.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/TCSMutantM1.lean:7:71: error: Tactic `decide` proved that the proposition\n  2 < 2\nis false\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-constant-state-2026-11-16 .scratch-work/TCSMutantM2.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/TCSMutantM2.lean:7:2: error: Tactic `decide` proved that the proposition\n  1 < 2 ↔ 2 ≤ 1\nis false\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-constant-state-2026-11-16 .scratch-work/TCSMutantM3.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/TCSMutantM3.lean:7:41: error: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants.\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-constant-state-2026-11-16 .scratch-work/TCSMutantM4.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/TCSMutantM4.lean:9:31: error: unsolved goals\nc : ℂ\nhc : (temporalTransfer 1 2 2 ⋯) (unitState 1 2 2) = c • unitState 1 2 2\n⊢ False\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-constant-state-2026-11-16 .scratch-work/TCSGuardMutant.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/TCSGuardMutant.lean:5:0: error: assert_pure_kernel failed: 'tcsPlanted' depends on non-standard axiom(s) [tcsPlantedAxiom] (only propext, Classical.choice, Quot.sound are allowed).\n"
+  },
+  {
+   "command": "python3 scripts/lint-name-claim.py --json --root .  (filtered to WilsonTemporalConstantState)",
+   "exit_code": 0,
+   "output_tail": "0 findings for the new module"
+  }
+ ],
+ "axioms": {
+  "applyFn_unitState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_halfWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_kineticWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_temporalKernel_right": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_unitResponse": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "eigen_iff_fails_at_N_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "eigen_iff_fails_at_zero_coupling": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exists_spatialAction_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "halfWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "halfWeight_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "halfWeight_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integrable_const_mul_kineticWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integrable_of_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integrable_temporalKernel_right": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_kineticWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_temporalKernel_kinetic_indep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kineticMass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kineticMass_eq_pow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kineticMass_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kineticMass_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kineticMass_two_one_ne_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kineticWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kineticWeight_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lt_unitResponse_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_mem_span_fails_at_N_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "spatialAction_N_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "spatialAction_const_of_subsingleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "spatialAction_eq_zero_of_lt_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "spatialAction_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalKernel_eq_halfWeight_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_hasEigenvector_unitState_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_unitState_coeFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_unitState_eigen_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_unitState_eigen_of_subsingleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_unitState_eq_smul_of_lt_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_unitState_eq_smul_of_spatialAction_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_unitState_ne_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_unitState_not_mem_span": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_zero_unitState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "unitResponse": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "unitResponse_eq_re_applyFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "unitResponse_le_halfWeight_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "unitResponse_of_spatialAction_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "unitState_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "M1 naive variant: constant state always an eigenvector at beta>0 (N=L=ds=2, beta=1)",
+   "kind": "scratch mutant, must fail on the false claim",
+   "expected": "fails: the iff reduces it to 2 < 2",
+   "observed": "error: Tactic `decide` proved that the proposition 2 < 2 is false"
+  },
+  {
+   "name": "M2 flipped condition: eigenvector iff 2 <= ds (N=2, ds=1, L=3)",
+   "kind": "scratch mutant, must fail on the false claim",
+   "expected": "fails: after rewriting with the iff the goal is 1 < 2 <-> 2 <= 1",
+   "observed": "error: Tactic `decide` proved that the proposition 1 < 2 ↔ 2 ≤ 1 is false"
+  },
+  {
+   "name": "M3 drop 0 < N from temporalTransfer_unitState_ne_smul (N=0, ds=L=2, beta=1)",
+   "kind": "scratch mutant plus in-file kernel refutation",
+   "expected": "mutant rejected at the dropped hypothesis 0 < 0; its conclusion refuted in-file by not_mem_span_fails_at_N_zero (positive but constant action, T1 a multiple of 1)",
+   "observed": "error: omega could not prove the goal (0 < 0); the refutation example in the same file compiles (1 error total)"
+  },
+  {
+   "name": "M4 drop 2 <= N from the iff (N=1, ds=L=2, beta=1)",
+   "kind": "scratch mutant plus in-file kernel refutation",
+   "expected": "mutant 'not an eigenvector at N=1' rejected at 2 <= 1; its negation (eigenvector exists at N=1) compiles; in-file eigen_iff_fails_at_N_one refutes the iff at N=1",
+   "observed": "error: unsolved goals ⊢ False at (by norm_num : 2 ≤ 1); the refutation example compiles (1 error total)"
+  },
+  {
+   "name": "beta = 0 control",
+   "kind": "in-file theorem eigen_iff_fails_at_zero_coupling",
+   "expected": "the iff is false at beta=0 (T_0 1 = 1 at ds=2)",
+   "observed": "compiles; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "2 <= ds needed for the witness",
+   "kind": "in-file example",
+   "expected": "no slice of Slice 2 1 2 has positive spatial action",
+   "observed": "compiles"
+  },
+  {
+   "name": "cross-check with temporalTransfer_unitState_ne",
+   "kind": "in-file theorem kineticMass_two_one_ne_one",
+   "expected": "at N=2, ds=1, beta>0 the eigenvalue kineticMass is not 1, consistent with T1 != 1",
+   "observed": "compiles"
+  },
+  {
+   "name": "guard is load-bearing",
+   "kind": "scratch mutant",
+   "expected": "assert_pure_kernel rejects a theorem resting on a planted axiom",
+   "observed": "error: assert_pure_kernel failed: 'tcsPlanted' depends on non-standard axiom(s) [tcsPlantedAxiom]"
+  }
+ ],
+ "declarations": [
+  "kineticWeight",
+  "halfWeight",
+  "temporalKernel_eq_halfWeight_mul",
+  "kineticMass",
+  "integral_kineticWeight",
+  "integral_temporalKernel_kinetic_indep",
+  "kineticMass_eq_pow",
+  "kineticMass_pos",
+  "kineticMass_le_one",
+  "unitResponse",
+  "applyFn_unitState",
+  "temporalTransfer_unitState_coeFn",
+  "unitResponse_eq_re_applyFn",
+  "continuous_unitResponse",
+  "unitResponse_of_spatialAction_eq",
+  "temporalTransfer_unitState_eq_smul_of_spatialAction_eq",
+  "spatialAction_eq_zero_of_lt_two",
+  "temporalTransfer_unitState_eq_smul_of_lt_two",
+  "exists_spatialAction_pos",
+  "spatialAction_one",
+  "halfWeight_pos",
+  "kineticWeight_pos",
+  "halfWeight_le_one",
+  "continuous_halfWeight",
+  "continuous_kineticWeight",
+  "integrable_of_continuous",
+  "continuous_temporalKernel_right",
+  "integrable_temporalKernel_right",
+  "integrable_const_mul_kineticWeight",
+  "unitResponse_le_halfWeight_mul",
+  "lt_unitResponse_one",
+  "temporalTransfer_unitState_ne_smul",
+  "temporalTransfer_unitState_not_mem_span",
+  "unitState_ne_zero",
+  "temporalTransfer_unitState_eigen_iff",
+  "temporalTransfer_hasEigenvector_unitState_iff",
+  "temporalTransfer_zero_unitState",
+  "eigen_iff_fails_at_zero_coupling",
+  "spatialAction_const_of_subsingleton",
+  "temporalTransfer_unitState_eigen_of_subsingleton",
+  "eigen_iff_fails_at_N_one",
+  "spatialAction_N_zero",
+  "not_mem_span_fails_at_N_zero",
+  "kineticMass_two_one_ne_one"
+ ],
+ "root_import": "PhysProof.Physics.QFT.Constructive.WilsonTemporalConstantState",
+ "targets": {
+  "kineticMass": "def kineticMass, as specified",
+  "integral_temporalKernel_kinetic_indep": "proved (every N, ds, L != 0, every real beta)",
+  "temporalTransfer_unitState_eq_smul_of_lt_two": "proved (ds < 2, every N, 0 <= beta)",
+  "kineticMass_eq_pow": "proved (optional target)",
+  "exists_spatialAction_pos": "proved (2 <= N, 2 <= ds, 2 <= L)",
+  "temporalTransfer_unitState_not_mem_span": "proved, with the extra hypothesis 0 < N, which is necessary (refuted without it at N = 0: not_mem_span_fails_at_N_zero); also in the forall-c form temporalTransfer_unitState_ne_smul",
+  "temporalTransfer_unitState_eigen_iff": "proved (2 <= N, 2 <= L, 0 < beta), plus the Module.End.HasEigenvector form"
+ },
+ "limitations": [
+  "Side L = 1 is not decided: the isolated-link witness needs L >= 2; no positive-action slice is constructed at L = 1. 2 <= L therefore has no control.",
+  "N <= 1 is outside the iff; the controls show the constant state is an eigenvector there at every ds (so the iff needs 2 <= N).",
+  "temporalTransfer_unitState_not_mem_span needs 0 < N in addition to the item's stated hypotheses; at N = 0 the conclusion is false (kernel-checked).",
+  "The ds < 2 case is the edge-by-edge factorized, exactly solvable case; the eigenvalue kineticMass is a stated Haar integral, not evaluated in closed form. The (1+1)-dimensional reading is motivation in the docstring, not a Lean statement.",
+  "The constant state is not called the vacuum; no top-eigenvector or Perron-vector claim is made at any ds.",
+  "All WilsonTemporalTransfer caveats remain (temporal gauge with fixed temporal links, no Gauss-law projection, unnormalized kernel, isotropic coupling, finite volume). The same question for WilsonTransferL2.transfer is not addressed.",
+  "Recording the answer on decision s967 and adding the root import (and any glossary/module registration the gates require) are the integrator's steps; nothing outside the owned paths was changed."
+ ],
+ "uncertainty": "Low. Every target is kernel-checked with only propext, Classical.choice, Quot.sound; checks ran against main's build at the base commit through lean-check.sh. Residual risk is in prose (docstrings), not in the Lean statements.",
+ "events_emitted": 9,
+ "events_note": "9 events via scripts/emit.sh: strategy, insight, error, code, discovery, explain (depth 1), struggle (depth 1; emit.sh flags the type as deprecated), connection (depth 1), proved. The first two carried --plg-conf 7 and 8, read by emit.sh as 7 and 8 percent on its 0-100 scale; later events use 55-75."
+}
