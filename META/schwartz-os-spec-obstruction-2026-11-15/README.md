@@ -21,12 +21,14 @@ orthogonal to the vacuum, on which the Hamiltonian `P₀` has the sharp eigenval
 spec demands, for every `m > 0`, a relativistic theory with a positive energy eigenvalue. In a
 Lorentz-covariant theory the energy has no positive eigenvalue (a moving particle's energy
 `√(p² + m²)` is spread over a continuum). If that standard fact holds for the in-tree
-`WightmanTheory`, the spec is false. That fact is a hypothesis here, not a theorem.
+`WightmanTheory`, the spec is false. That fact is a hypothesis here, not a theorem. It is
+checked, and holds, on the in-tree free massive scalar `freeWightman`: its energy has no atom
+away from `0`, so the Gaussian control never ties to it.
 
 ## What is proved
 
 File: `SchwartzSpecEigenvalueObstruction.lean`, namespace `PhysProof.SchwartzSpecObstruction`.
-All 13 declarations are sorry-free, and `#print axioms` gives `[propext, Classical.choice,
+All 20 declarations are sorry-free, and `#print axioms` gives `[propext, Classical.choice,
 Quot.sound]` for every one. Each has an `assert_pure_kernel` guard.
 
 | Declaration | Statement (informal) |
@@ -44,6 +46,11 @@ Quot.sound]` for every one. Each has an `assert_pure_kernel` guard.
 | `one_laplace_sample_not_enough` | Control: `δ₀ + δ₂` meets the support, mass and `t = 1` conditions at `m = -log((1 + e⁻²)/2) > 0`, fails the `t = 2` condition, and is not concentrated at `m`. |
 | `noEnergyEigenvectorAt_of_vacuum_spans` | Control: if every vector is a multiple of the vacuum, `NoEnergyEigenvectorAt qft E` for every `E ≠ 0`. |
 | `vacuumWightmanTheory_noEnergyEigenvectorAt` | Control: the in-tree inhabitant `vacuumWightmanTheory` satisfies the predicate at every `E ≠ 0`. |
+| `measurable_massShellEnergy`, `volume_energy_levelSet`, `measure_energy_levelSet` | `√(‖p‖² + m²) = c` cuts out a sphere in `ℝ³`, null for Lebesgue measure and for the mass-shell measure. |
+| `pi_energy_sum_levelSet` | `{p ∈ (ℝ³)^{k+1} : Σᵢ √(‖pᵢ‖² + m²) = E}` is null for the product mass-shell measure (Fubini over the first particle). |
+| `freeWightman_energy_proj_singleton_eq_zero` | The energy PVM of `WightmanTie.freeWightman m hm` vanishes on `{E}` for every `E ≠ 0`. |
+| `freeWightman_noEnergyEigenvectorAt` | The free field satisfies `NoEnergyEigenvectorAt` at every `E ≠ 0`. |
+| `not_tie_massiveGaussian_freeWightman` (optional target 3) | `¬ SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint M hM) (freeWightman m hm)` for all `M > 0`, `m > 0`. |
 
 ### The mathematical hinge
 
@@ -72,15 +79,12 @@ mentions `qft.fieldMap` does not weaken this result: even the weak tie forces th
   spectrum condition has no eigenvalue other than `0`. Proving it for the in-tree
   `WightmanTheory` was rejected as a work item for session 1061 (very hard). One concrete
   obstacle: the in-tree structure states strong continuity only for the translation subgroup
-  (`translations_generated`), not for the Lorentz part of `poincareRep`. No in-tree
-  `WightmanTheory` is known to violate the hypothesis, and none is known to satisfy it with a
-  mass gap.
-* **The optional control `¬ SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint M _)
-  (freeWightman m hm)` is not proved.** By target 1 it reduces to "the free Fock energy PVM
-  has no atom at `M > 0`". The tree has the free field's joint PVM
-  (`ScalarJointSpectralConstruction.pvm`) but no theorem that its energy marginal is
-  atomless away from `0`. That needs a null-level-set argument for
-  `Σᵢ 2π √(‖pᵢ‖² + m²)` on each `n`-particle sector.
+  (`translations_generated`), not for the Lorentz part of `poincareRep`. The free-field
+  results above check the hypothesis on one theory, the in-tree free massive scalar, which is
+  nontrivial and gapped. They say nothing about other theories. No in-tree `WightmanTheory`
+  is known to violate the hypothesis.
+* The free-field proof uses the concrete Fock construction (mass-shell product measures),
+  not Lorentz covariance. It is not a template for the general hypothesis.
 * Nothing here concerns the O(4)-invariant Yukawa control (`SchwartzYukawaControl.lean`): its
   decay statement is an inequality, and step 3 above needs the exact law.
 * The file does not show that adding O(4) invariance (or a Källén–Lehmann representation) to
@@ -88,11 +92,13 @@ mentions `qft.fieldMap` does not weaken this result: even the weak tie forces th
 
 ## What this means for the decision
 
-The draft is not yet a faithful replacement for the reconstruction axiom. As typed, it
-quantifies over Euclidean two-point data that no relativistic theory should reproduce: data
-whose decay rate ignores spatial momentum. Fed such data, the spec must return a relativistic
-theory with a sharp positive energy. Before adoption, the input side needs a restriction that
-excludes this data, for example O(4) invariance (OS1) in `SchwartzEuclideanTwoPoint` or
+On this evidence the draft is not yet a faithful replacement for the reconstruction axiom. As
+typed, it quantifies over Euclidean two-point data that no relativistic theory should
+reproduce: data whose decay rate ignores spatial momentum. Fed such data, the spec must return
+a relativistic theory with a sharp positive energy. The in-tree free massive scalar, a
+concrete relativistic theory, cannot be that theory for any mass
+(`not_tie_massiveGaussian_freeWightman`). Before adoption, the input side needs a restriction
+that excludes this data, for example O(4) invariance (OS1) in `SchwartzEuclideanTwoPoint` or
 `SchwartzOSMassGapHypotheses`, or a spectral (Källén–Lehmann) form of the two-point function.
 The alternative is to prove that a `WightmanTheory` can carry a positive energy eigenvalue.
 That would mean the in-tree Wightman structure is weaker than the physics it names. Which
@@ -106,6 +112,8 @@ route to take is Mischa's decision. This directory supplies the kernel-checked e
 | `proj_singleton_ne_of_eigen` | kernel negation of the flipped claim | eigenvector not at `m' ≠ m` | proved, standard axioms |
 | Mutant: target 1 with `{2 * m}` in the conclusion | compile-time mutant | fails to elaborate | `error: Application type mismatch` at `ae_eq_of_laplace_one_two hsupp hc (hlap 1 _)`: data is `Real.exp (-m * 1) * c`, the mutant needs `Real.exp (-(2 * m) * 1) * c` |
 | `vacuumWightmanTheory_noEnergyEigenvectorAt` | non-vacuity of the per-theory predicate on an in-tree inhabitant | holds at every `E ≠ 0` | proved, standard axioms |
+| `freeWightman_noEnergyEigenvectorAt` | the hypothesis checked on the in-tree nontrivial gapped free scalar | holds at every `E ≠ 0` | proved, standard axioms |
+| `not_tie_massiveGaussian_freeWightman` | the Gaussian tie fails on a concrete relativistic theory | no tie for any `M, m > 0` | proved, standard axioms |
 
 The mutant's source and output are in `mutant-eigen-at-two-m.lean.txt` and
 `mutant-eigen-at-two-m.out.txt`.
@@ -118,7 +126,7 @@ The mutant's source and output are in `mutant-eigen-at-two-m.lean.txt` and
 ```
 
 This elaborates the file against main's build at base `b5e30e24c` with the lakefile options.
-Exit code 0 means no errors, no warnings, and 13 `#print axioms` lines, all reading
+Exit code 0 means no errors, no warnings, and 20 `#print axioms` lines, all reading
 `[propext, Classical.choice, Quot.sound]`.
 
 ## Files

@@ -11,13 +11,13 @@
   "files": [
     {
       "path": "META/schwartz-os-spec-obstruction-2026-11-15/README.md",
-      "sha256": "02db8b6049278affdcdd395f94daead96095043c6e1344b6b1e5f10916608fef",
-      "lines": 129
+      "sha256": "978e961c1543cc7a3a5c28912f5ab7977c0eb2c625b389962510396dddfbdefa",
+      "lines": 137
     },
     {
       "path": "META/schwartz-os-spec-obstruction-2026-11-15/SchwartzSpecEigenvalueObstruction.lean",
-      "sha256": "67fa963d3524c190bfd3feb6229465fde8a3fa11100d5050a7d7cc132a84e7c4",
-      "lines": 513
+      "sha256": "af0566656cfebda51ffb8d922b7728abb08d2fee82f9570611a8f7e76cf7b608",
+      "lines": 681
     },
     {
       "path": "META/schwartz-os-spec-obstruction-2026-11-15/mutant-eigen-at-two-m.lean.txt",
@@ -34,7 +34,7 @@
     {
       "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> META/schwartz-os-spec-obstruction-2026-11-15/SchwartzSpecEigenvalueObstruction.lean",
       "exit_code": 0,
-      "output_tail": "'PhysProof.SchwartzSpecObstruction.noEnergyEigenvectorAt_of_vacuum_spans' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.SchwartzSpecObstruction.vacuumWightmanTheory_noEnergyEigenvectorAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n[grep error|warning|sorry: 0 hits; #print axioms lines: 13]"
+      "output_tail": "'PhysProof.SchwartzSpecObstruction.freeWightman_noEnergyEigenvectorAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.SchwartzSpecObstruction.not_tie_massiveGaussian_freeWightman' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n[grep error|warning|sorry: 0 hits; #print axioms lines: 20]"
     },
     {
       "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/MutantEigenAtTwoM.lean  (mutant control; source copied to META/schwartz-os-spec-obstruction-2026-11-15/mutant-eigen-at-two-m.lean.txt)",
@@ -107,6 +107,41 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "PhysProof.SchwartzSpecObstruction.measurable_massShellEnergy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SchwartzSpecObstruction.volume_energy_levelSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SchwartzSpecObstruction.measure_energy_levelSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SchwartzSpecObstruction.pi_energy_sum_levelSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SchwartzSpecObstruction.freeWightman_energy_proj_singleton_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SchwartzSpecObstruction.freeWightman_noEnergyEigenvectorAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhysProof.SchwartzSpecObstruction.not_tie_massiveGaussian_freeWightman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "controls": [
@@ -133,6 +168,18 @@
       "kind": "non-vacuity of the per-theory predicate on an in-tree inhabitant",
       "expected": "NoEnergyEigenvectorAt vacuumWightmanTheory E for every E != 0",
       "observed": "proved; axioms ['propext', 'Classical.choice', 'Quot.sound']"
+    },
+    {
+      "name": "freeWightman_noEnergyEigenvectorAt",
+      "kind": "hypothesis checked on the in-tree nontrivial gapped free scalar",
+      "expected": "NoEnergyEigenvectorAt (WightmanTie.freeWightman m hm) E for every E != 0",
+      "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "not_tie_massiveGaussian_freeWightman",
+      "kind": "the Gaussian tie fails on a concrete relativistic theory (optional target 3)",
+      "expected": "not SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint M hM) (freeWightman m hm) for all M, m > 0",
+      "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
     }
   ],
   "declarations": [
@@ -148,23 +195,30 @@
     "PhysProof.SchwartzSpecObstruction.not_spec_of_noPositiveEigen",
     "PhysProof.SchwartzSpecObstruction.one_laplace_sample_not_enough",
     "PhysProof.SchwartzSpecObstruction.noEnergyEigenvectorAt_of_vacuum_spans",
-    "PhysProof.SchwartzSpecObstruction.vacuumWightmanTheory_noEnergyEigenvectorAt"
+    "PhysProof.SchwartzSpecObstruction.vacuumWightmanTheory_noEnergyEigenvectorAt",
+    "PhysProof.SchwartzSpecObstruction.measurable_massShellEnergy",
+    "PhysProof.SchwartzSpecObstruction.volume_energy_levelSet",
+    "PhysProof.SchwartzSpecObstruction.measure_energy_levelSet",
+    "PhysProof.SchwartzSpecObstruction.pi_energy_sum_levelSet",
+    "PhysProof.SchwartzSpecObstruction.freeWightman_energy_proj_singleton_eq_zero",
+    "PhysProof.SchwartzSpecObstruction.freeWightman_noEnergyEigenvectorAt",
+    "PhysProof.SchwartzSpecObstruction.not_tie_massiveGaussian_freeWightman"
   ],
   "targets": {
     "tie_massiveGaussian_eigen": "proved (pure kernel)",
     "not_spec_of_noPositiveEigen": "proved in hypothesis form (pure kernel); hypothesis PositiveEnergyAtomsVanish FI NOT proved",
-    "optional: not tie (massiveGaussian M) (freeWightman m hm)": "not proved (gap)"
+    "optional: not tie (massiveGaussian M) (freeWightman m hm)": "proved (pure kernel): not_tie_massiveGaussian_freeWightman, via freeWightman_energy_proj_singleton_eq_zero"
   },
   "root_import": null,
   "limitations": [
     "Target 2 is hypothesis-form: PositiveEnergyAtomsVanish FI (no WightmanTheory FI H with H : Type has an eigenvector of P0 at a positive energy) is a hypothesis and is not proved for any FI. It was rejected as a work item for session 1061 (very hard). The in-tree WightmanTheory asserts strong continuity only for the translation subgroup, not the Lorentz part of poincareRep.",
     "The sharp variant not_spec_of_noEigenAt needs the hypothesis only at one mass m > 0 and only for theories with hasMassGap m.",
     "spec_forces_sharp_energy_state is unconditional (implication from the spec), but says nothing about whether any WightmanTheory with a positive energy eigenvalue exists.",
-    "The optional control (not SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint M _) (freeWightman m hm)) is not proved; by target 1 it reduces to the free Fock energy PVM having no atom at M > 0, which is not in the tree.",
+    "The free-field check (freeWightman_noEnergyEigenvectorAt, not_tie_massiveGaussian_freeWightman) covers one theory, the in-tree free massive scalar; it uses the concrete Fock / mass-shell product-measure construction, not Lorentz covariance, and does not prove the universal hypothesis.",
     "Nothing here concerns the O(4)-invariant Yukawa control: its decay is an inequality, and the argument needs the exact semigroup law.",
     "The file does not show that adding O(4) invariance or a Kallen-Lehmann form to the input repairs the spec.",
     "META file: compiled with the loop's lean-check.sh against main's build at base b5e30e24c; not part of the lake build and not imported by PhysProof.lean."
   ],
-  "uncertainty": "The kernel results are exact. The reading 'the spec is false' rests on the unproved hypothesis; it is the standard physics fact for Lorentz-covariant theories, but the in-tree WightmanTheory has no continuity field for the Lorentz part, so whether the in-tree structure admits a pathological model with a positive energy eigenvalue is open. If such a model existed, the spec would not be refuted by this argument, and the in-tree Wightman structure would be weaker than the physics it names.",
-  "events_emitted": 4
+  "uncertainty": "The kernel results are exact. The reading 'the spec is false' rests on the unproved hypothesis PositiveEnergyAtomsVanish; it is the standard physics fact for Lorentz-covariant theories and it holds on the in-tree free scalar (proved here), but the in-tree WightmanTheory has no continuity field for the Lorentz part, so whether the structure admits a pathological model with a positive energy eigenvalue is open. If such a model existed, this argument would not refute the spec, and the in-tree Wightman structure would be weaker than the physics it names.",
+  "events_emitted": 11
 }

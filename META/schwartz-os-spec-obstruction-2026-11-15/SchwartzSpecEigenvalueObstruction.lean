@@ -6,6 +6,7 @@ Authors: PhysProof Contributors
 import PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl
 import PhysProof.Physics.QFT.Axioms.TemperedWightman
 import PhysProof.Physics.QFT.HKClustering.WightmanFredenhagen
+import PhysProof.Physics.QFT.HKClustering.WightmanFreeRealization
 import PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus
 import PhysProof.Util.AssertPureKernel
 import Mathlib.Util.AssertNoSorry
@@ -49,14 +50,25 @@ It changes no in-tree statement, is imported by nothing and retires nothing.
   `WightmanTheory` asserts strong continuity only for the translation subgroup, and no
   in-tree theorem decides the hypothesis. So the refutation in item 5 is **hypothesis-form**:
   the spec is refuted exactly if the hypothesis holds.
-* The optional control `¬ SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint M _)
-  (freeWightman m hm)` is not proved: it needs the absence of positive energy atoms on the
-  free Fock space, which is not in the tree.
 * Nothing here concerns the O(4)-invariant Yukawa control (`SchwartzYukawaControl.lean`):
   its decay is an inequality, and the argument above needs the exact semigroup law.
 * `SchwartzTwoPointTie` does not mention `qft.fieldMap` (scope note in
   `SchwartzMassiveControl.lean`). The obstruction already holds for that weak tie: only the
   vacuum and the energy PVM are used.
+
+## The free field satisfies the per-theory hypothesis (optional target, proved)
+
+6. `freeWightman_energy_proj_singleton_eq_zero`: the energy PVM of the in-tree free massive
+   scalar `WightmanTie.freeWightman m hm` has no atom at any `E ≠ 0`. The `0`-particle sector
+   has energy `0`; on the `(k+1)`-particle sector the level set
+   `{p | 2π Σᵢ √(‖pᵢ‖² + m²) = E}` is null (`pi_energy_sum_levelSet`: Fubini over the first
+   particle, whose slice is a sphere in `ℝ³`, null by `Measure.addHaar_sphere`).
+7. `freeWightman_noEnergyEigenvectorAt` and `not_tie_massiveGaussian_freeWightman`: the free
+   field satisfies `NoEnergyEigenvectorAt` at every `E ≠ 0`, so
+   `¬ SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint M hM) (freeWightman m hm)` for all
+   `M > 0` and `m > 0`. This checks the hypothesis on the in-tree free massive scalar, which
+   is nontrivial and gapped (`freeWightman_isNontrivial`, `freeWightman_hasMassGap`). It does
+   not prove `PositiveEnergyAtomsVanish`, which quantifies over all theories.
 
 ## Controls
 
@@ -414,6 +426,117 @@ theorem vacuumWightmanTheory_noEnergyEigenvectorAt {E : ℝ} (hE : E ≠ 0) :
     change v = v • (1 : ℂ)
     rw [smul_eq_mul, mul_one]⟩) hE
 
+/-! ## 5b. The free massive scalar has no energy atom away from `0` -/
+
+/-- The one-particle energy `√(‖p‖² + m²)` is measurable. -/
+theorem measurable_massShellEnergy (m : ℝ) : Measurable (MassShellLorentz.energy m) := by
+  unfold MassShellLorentz.energy
+  fun_prop
+
+/-- Level sets of the one-particle energy are Lebesgue-null: `√(‖p‖² + m²) = c` forces
+`‖p‖ = √(c² - m²)`, a sphere in `ℝ³`. -/
+theorem volume_energy_levelSet (m c : ℝ) :
+    (volume : Measure MassShellLorentz.Momentum)
+      {p | MassShellLorentz.energy m p = c} = 0 := by
+  apply measure_mono_null (t := Metric.sphere (0 : MassShellLorentz.Momentum)
+    (Real.sqrt (c ^ 2 - m ^ 2)))
+  · intro p hp
+    simp only [Set.mem_ofPred_eq] at hp
+    rw [mem_sphere_zero_iff_norm]
+    have h1 : ‖p‖ ^ 2 + m ^ 2 = c ^ 2 := by
+      rw [← hp, MassShellLorentz.energy, Real.sq_sqrt (by positivity)]
+    rw [show c ^ 2 - m ^ 2 = ‖p‖ ^ 2 by linarith, Real.sqrt_sq (norm_nonneg p)]
+  · exact Measure.addHaar_sphere volume 0 _
+
+/-- The same level sets are null for the Lorentz-invariant mass-shell measure, which is a
+density against Lebesgue measure. -/
+theorem measure_energy_levelSet (m c : ℝ) :
+    MassShellLorentz.measure m {p | MassShellLorentz.energy m p = c} = 0 :=
+  withDensity_absolutelyContinuous _ _ (volume_energy_levelSet m c)
+
+/-- **Level sets of the total energy of `k + 1` free particles are null** for the product
+mass-shell measure. Fubini over the first particle (`measurePreserving_piFinSuccAbove`,
+`Measure.prod_apply_symm`): for fixed other momenta the slice is a one-particle level set. -/
+theorem pi_energy_sum_levelSet (m E : ℝ) (k : ℕ) :
+    (Measure.pi fun _ : Fin (k + 1) => MassShellLorentz.measure m)
+      {p | ∑ i, MassShellLorentz.energy m (p i) = E} = 0 := by
+  have hmp := measurePreserving_piFinSuccAbove
+    (fun _ : Fin (k + 1) => MassShellLorentz.measure m) 0
+  set T : Set (MassShellLorentz.Momentum × (Fin k → MassShellLorentz.Momentum)) :=
+    {q | MassShellLorentz.energy m q.1 + ∑ j, MassShellLorentz.energy m (q.2 j) = E} with hT
+  have hS : {p : Fin (k + 1) → MassShellLorentz.Momentum |
+      ∑ i, MassShellLorentz.energy m (p i) = E} =
+      (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (k + 1) => MassShellLorentz.Momentum) 0) ⁻¹'
+        T := by
+    ext p
+    simp only [Set.mem_ofPred_eq, Set.mem_preimage, hT]
+    rw [Fin.sum_univ_succ]
+    rfl
+  have hTm : MeasurableSet T := by
+    apply measurableSet_eq_fun _ measurable_const
+    exact ((measurable_massShellEnergy m).comp measurable_fst).add
+      (Finset.measurable_sum _ fun j _ =>
+        (measurable_massShellEnergy m).comp ((measurable_pi_apply j).comp measurable_snd))
+  rw [hS, hmp.measure_preimage_equiv, Measure.prod_apply_symm hTm]
+  have hinner : ∀ y : Fin k → MassShellLorentz.Momentum,
+      MassShellLorentz.measure m ((fun x => (x, y)) ⁻¹' T) = 0 := by
+    intro y
+    apply measure_mono_null _ (measure_energy_levelSet m
+      (E - ∑ j, MassShellLorentz.energy m (y j)))
+    intro x hx
+    simp only [Set.mem_preimage, hT, Set.mem_ofPred_eq] at hx
+    simp only [Set.mem_ofPred_eq]
+    linarith
+  simp [hinner]
+
+/-- **The free field's energy PVM has no atom at `E ≠ 0`.** The energy PVM of
+`WightmanTie.freeWightman m hm` is the time marginal of the direct sum of the `n`-particle
+sector PVMs (`freeWightman_pvm_eq`), each a compression of an indicator multiplier on
+`L²((mass-shell measure)ⁿ)`. The `0`-particle sector has energy `0 ≠ E`; on the `(k+1)`-particle
+sector the preimage of `{E}` is null by `pi_energy_sum_levelSet`. -/
+theorem freeWightman_energy_proj_singleton_eq_zero (m : ℝ) (hm : 0 < m) {E : ℝ} (hE : E ≠ 0) :
+    (WightmanTie.freeWightman m hm).spectralMeasureH.pvm.proj {E} (measurableSet_singleton E) =
+      OrthogonalProjection.zero := by
+  rw [WightmanTie.freeWightman_pvm_eq]
+  apply DirectSumBorelPVM.directSum_proj_eq_zero
+  intro n
+  apply BorelPVMIsometricCompression.compress_proj_eq_zero
+  apply MeasurableMapPVMOnL2.borelPVM4_proj_eq_zero_of_ae
+  cases n with
+  | zero =>
+    refine ae_of_all _ fun p hp => hE ?_
+    have h0 : MassShellSpectrum.totalMomentum m 0 p 0 = E := hp
+    rw [MassShellSpectrum.totalMomentum_time] at h0
+    simpa using h0.symm
+  | succ k =>
+    rw [ae_iff]
+    apply measure_mono_null _ (pi_energy_sum_levelSet m (E / (2 * Real.pi)) k)
+    intro p hp
+    simp only [Set.mem_ofPred_eq, not_not] at hp ⊢
+    have h0 : MassShellSpectrum.totalMomentum m (k + 1) p 0 = E := hp
+    rw [MassShellSpectrum.totalMomentum_time] at h0
+    rw [← h0]
+    field_simp
+
+/-- **The free field satisfies the per-theory hypothesis** at every `E ≠ 0`. This is a check of
+`PositiveEnergyAtomsVanish` on an in-tree nontrivial gapped theory (`freeWightman_hasMassGap`,
+`freeWightman_isNontrivial`), not a proof of it. -/
+theorem freeWightman_noEnergyEigenvectorAt (m : ℝ) (hm : 0 < m) {E : ℝ} (hE : E ≠ 0) :
+    NoEnergyEigenvectorAt (WightmanTie.freeWightman m hm) E := by
+  intro v hv
+  rw [freeWightman_energy_proj_singleton_eq_zero m hm hE] at hv
+  simpa [OrthogonalProjection.zero] using hv.symm
+
+/-- **Optional target: the Gaussian control never ties to the free field.** For all `M > 0`
+and `m > 0`, `¬ SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint M hM) (freeWightman m hm)`:
+the tie would force an energy eigenvector at `M` (`tie_massiveGaussian_eigen`), and the free
+field has none. -/
+theorem not_tie_massiveGaussian_freeWightman {M : ℝ} (hM : 0 < M) (m : ℝ) (hm : 0 < m) :
+    ¬ SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint M hM) (WightmanTie.freeWightman m hm) := by
+  intro htie
+  obtain ⟨v, hv, -, hvM⟩ := tie_massiveGaussian_eigen hM _ htie
+  exact hv (freeWightman_noEnergyEigenvectorAt m hm hM.ne' v hvM)
+
 /-! ## 6. Inline checks, concrete instances and kernel guards -/
 
 #check @ae_eq_of_laplace_one_two
@@ -429,6 +552,13 @@ theorem vacuumWightmanTheory_noEnergyEigenvectorAt {E : ℝ} (hE : E ≠ 0) :
 #check @one_laplace_sample_not_enough
 #check @noEnergyEigenvectorAt_of_vacuum_spans
 #check @vacuumWightmanTheory_noEnergyEigenvectorAt
+#check @measurable_massShellEnergy
+#check @volume_energy_levelSet
+#check @measure_energy_levelSet
+#check @pi_energy_sum_levelSet
+#check @freeWightman_energy_proj_singleton_eq_zero
+#check @freeWightman_noEnergyEigenvectorAt
+#check @not_tie_massiveGaussian_freeWightman
 
 /-- Target 1 at `m = 1`, on any Wightman theory. -/
 example {FI : Type*} [Fintype FI] [DecidableEq FI] (qft : PhysProof.WightmanTheory FI H)
@@ -468,6 +598,23 @@ example (hspec : SchwartzOSReconstructionWithMassGapSpec Unit) :
 example : NoEnergyEigenvectorAt vacuumWightmanTheory 1 :=
   vacuumWightmanTheory_noEnergyEigenvectorAt one_ne_zero
 
+/-- The Gaussian control at mass `1` does not tie to the free field at mass `1`. -/
+example : ¬ SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint 1 one_pos)
+    (WightmanTie.freeWightman 1 one_pos) :=
+  not_tie_massiveGaussian_freeWightman one_pos 1 one_pos
+
+/-- The free field at mass `1` has no energy eigenvector at its own gap `2π`. -/
+example : NoEnergyEigenvectorAt (WightmanTie.freeWightman 1 one_pos) (2 * Real.pi * 1) :=
+  freeWightman_noEnergyEigenvectorAt 1 one_pos (by positivity)
+
+/-- The free field is a nontrivial gapped theory satisfying the per-theory hypothesis at its
+gap, so the hypothesis of `not_spec_of_noEigenAt` holds on it (at mass `2π`). -/
+example : (WightmanTie.freeWightman 1 one_pos).isNontrivial ∧
+    (WightmanTie.freeWightman 1 one_pos).hasMassGap (2 * Real.pi * 1) ∧
+    NoEnergyEigenvectorAt (WightmanTie.freeWightman 1 one_pos) (2 * Real.pi * 1) :=
+  ⟨WightmanTie.freeWightman_isNontrivial 1 one_pos, WightmanTie.freeWightman_hasMassGap 1 one_pos,
+    freeWightman_noEnergyEigenvectorAt 1 one_pos (by positivity)⟩
+
 #print axioms ae_eq_of_laplace_one_two
 #print axioms proj_singleton_apply_eq_self_of_ae
 #print axioms proj_singleton_ne_of_eigen
@@ -481,6 +628,13 @@ example : NoEnergyEigenvectorAt vacuumWightmanTheory 1 :=
 #print axioms one_laplace_sample_not_enough
 #print axioms noEnergyEigenvectorAt_of_vacuum_spans
 #print axioms vacuumWightmanTheory_noEnergyEigenvectorAt
+#print axioms measurable_massShellEnergy
+#print axioms volume_energy_levelSet
+#print axioms measure_energy_levelSet
+#print axioms pi_energy_sum_levelSet
+#print axioms freeWightman_energy_proj_singleton_eq_zero
+#print axioms freeWightman_noEnergyEigenvectorAt
+#print axioms not_tie_massiveGaussian_freeWightman
 
 assert_no_sorry ae_eq_of_laplace_one_two
 assert_no_sorry proj_singleton_apply_eq_self_of_ae
@@ -495,6 +649,13 @@ assert_no_sorry not_spec_of_noPositiveEigen
 assert_no_sorry one_laplace_sample_not_enough
 assert_no_sorry noEnergyEigenvectorAt_of_vacuum_spans
 assert_no_sorry vacuumWightmanTheory_noEnergyEigenvectorAt
+assert_no_sorry measurable_massShellEnergy
+assert_no_sorry volume_energy_levelSet
+assert_no_sorry measure_energy_levelSet
+assert_no_sorry pi_energy_sum_levelSet
+assert_no_sorry freeWightman_energy_proj_singleton_eq_zero
+assert_no_sorry freeWightman_noEnergyEigenvectorAt
+assert_no_sorry not_tie_massiveGaussian_freeWightman
 
 assert_pure_kernel ae_eq_of_laplace_one_two
 assert_pure_kernel proj_singleton_apply_eq_self_of_ae
@@ -509,5 +670,12 @@ assert_pure_kernel not_spec_of_noPositiveEigen
 assert_pure_kernel one_laplace_sample_not_enough
 assert_pure_kernel noEnergyEigenvectorAt_of_vacuum_spans
 assert_pure_kernel vacuumWightmanTheory_noEnergyEigenvectorAt
+assert_pure_kernel measurable_massShellEnergy
+assert_pure_kernel volume_energy_levelSet
+assert_pure_kernel measure_energy_levelSet
+assert_pure_kernel pi_energy_sum_levelSet
+assert_pure_kernel freeWightman_energy_proj_singleton_eq_zero
+assert_pure_kernel freeWightman_noEnergyEigenvectorAt
+assert_pure_kernel not_tie_massiveGaussian_freeWightman
 
 end PhysProof.SchwartzSpecObstruction
