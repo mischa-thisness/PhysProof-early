@@ -67,10 +67,18 @@ originals.
   `s920-ostheory-test-function-restatement`).
 
 **Negative controls (kernel-checked here).** `nonempty_needed` (the statement with `[Nonempty FI]`
-dropped is false at `FI = Empty`), `light_free_field_misses_gap` (mass `Δ/(4π)` gives no gap `Δ`,
-so the mass choice is load-bearing), and `zeroField_meets_gap_and_tie_not_nontriviality` (a theory
-with every field zero meets the gap and the tie, so nontriviality is the one conjunct with content).
-Failing mutants are in `controls/` and recorded in `receipt.json`.
+dropped is false at `FI = Empty`), `light_free_field_misses_gap` (mass parameter `Δ/(4π)` gives no
+gap `Δ`, so the gap conjunct rules witnesses out and the mass choice is load-bearing), and
+`zeroField_meets_gap_and_tie_not_nontriviality` (the witness with every field set to zero, on the
+same Hilbert space and spectral measure, still meets the gap and the tie but is not nontrivial).
+That last control shows only that nontriviality is the one conjunct that reads `fieldMap`. The tie
+is met by `R = 0`. The gap reads only the copied spectral data, and that data must still put nonzero
+spectral mass at or above `Δ` and none in `(0, Δ)` (`BorelPVM.HasGap`), so the gap conjunct has
+spectral content of its own. Failing mutants are in `controls/` and recorded in `receipt.json`.
+
+Normalisation: `m` in `freeWightman m` is a parameter, not the gap. `freeWightman_hasMassGap_iff`
+gives the gap set `(0, 2πm]`, so the largest gap of `P₀` (the physical mass) is `2πm`. The witness's
+mass parameter is `Δ/(2π)`, so its physical mass is `Δ`.
 
 Provenance: META/s919-scope/axiom-sweep/qft-axioms/OSInputDecorative.lean (s919 reduction),
 PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean (s920), WightmanFreeRealization.lean (Yes 1).
@@ -329,7 +337,9 @@ theorem nonempty_needed :
 
 open WightmanTie in
 /-- **Control: the mass choice is load-bearing.** The free field of mass parameter `Δ/(4π)` has
-gap at most `Δ/2`, so it does NOT have gap `Δ`, and neither do its copies. -/
+gap set `(0, Δ/2]` (its physical mass is `2π · Δ/(4π) = Δ/2`), so it does NOT have gap `Δ`, and
+neither do its copies. This kernel-checked negation, not the mutant in `controls/`, is what
+establishes that the gap conjunct rules witnesses out. -/
 theorem light_free_field_misses_gap (FI : Type*) [Fintype FI] [DecidableEq FI] {Δ : ℝ}
     (hΔ : 0 < Δ) (hm : 0 < Δ / (4 * Real.pi)) :
     ¬ (replicate (freeWightman (Δ / (4 * Real.pi)) hm) FI).hasMassGap Δ := by
@@ -340,10 +350,15 @@ theorem light_free_field_misses_gap (FI : Type*) [Fintype FI] [DecidableEq FI] {
   linarith
 
 open WightmanTie in
-/-- **Control: nontriviality is the conjunct with content.** Zeroing every field of the witness
-keeps the gap `Δ` and the tie against every `os`, and loses nontriviality. So the free field's
-one-particle vector is what the existential needs; the tie and the gap are met by the vacuum
-sector and the spectral data alone. -/
+/-- **Control: nontriviality is the only conjunct that reads `fieldMap`.** `zeroFieldTheory` keeps
+the witness's Hilbert space, vacuum, energy-momentum operators and spectral measures and sets every
+field to `0`. It still has gap `Δ` and meets the tie against every `os`, and it is not nontrivial.
+So the free field's one-particle vector `φ(f)Ω` is what the nontriviality conjunct needs.
+
+What this does NOT show: that the gap conjunct is free. The tie is met by `R = 0`. The gap reads
+only the spectral data, which `zeroFieldTheory` borrows from the free field, and that data must
+still put nonzero spectral mass at or above `Δ` and none in `(0, Δ)` (`BorelPVM.HasGap`).
+`light_free_field_misses_gap` shows the gap conjunct rules witnesses out. -/
 theorem zeroField_meets_gap_and_tie_not_nontriviality (FI : Type) [Fintype FI] [DecidableEq FI]
     {Δ : ℝ} (hΔ : 0 < Δ) (hm : 0 < Δ / (2 * Real.pi)) :
     let qft := zeroFieldTheory (replicate (freeWightman (Δ / (2 * Real.pi)) hm) FI)

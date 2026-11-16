@@ -24,9 +24,15 @@ axiom and relabels no `.sorry-db` item.
 ## What is proved (Lean, `OSAxiomFreeFieldWitness.lean`)
 
 Every theorem below elaborates with `#print axioms` ⊆ `[propext, Classical.choice, Quot.sound]`
-and is pinned with `assert_pure_kernel`, except the four Yang–Mills anchors. Those add only
+and is pinned with `assert_pure_kernel`, except `ym_conclusion_of_freeField` and the four
+Yang–Mills anchors in the last row (five exceptions in the table). Those five, and the helper
+`yangMillsFieldContent_nonempty` (not in the table), add only
 `PhysProof.compact_simple_classification`, through `lieDim` in `yangMillsFieldContent`, exactly as
-the originals do.
+the originals do, and carry no pin. Of the 20 declarations whose axioms the file prints, 14 are
+pure kernel and pinned, and these 6 name `compact_simple_classification`. The definitional
+helpers `replicate_fieldMap`, `replicate_spinRep` (both `rfl`), `replicate_hasMassGap` and
+`replicate_isNontrivial` are not printed separately; they are used by printed, pinned theorems.
+The per-declaration list is the `axioms` map in `receipt.json`.
 
 | Declaration | Statement |
 |---|---|
@@ -54,7 +60,8 @@ rest.
    clauses of the s799 tie then read `0 = 0` at `R = 0`, via `inner_zero_left` and
    `BorelPVM.offDiagIntegralB_zero_left`.
 2. `WightmanTie.freeWightman_hasMassGap_iff`: the free theory of mass parameter `m` is gapped at `Δ`
-   iff `0 < Δ ≤ 2πm`. Take `m = Δ/(2π)`.
+   iff `0 < Δ ≤ 2πm`. Take `m = Δ/(2π)`. In this normalisation `m` is only a parameter: the
+   largest gap, and so the physical mass, is `2πm = Δ`.
 3. `WightmanTie.freeWightman_isNontrivial`: `φ(f)Ω` is a one-particle vector, not a multiple of `Ω`.
 4. `hasMassGap` reads only `energyMomentumOp 0`, `momentum_selfAdjoint 0` and `spectralMeasureH`, so
    copying the theory `FI` times keeps the gap. Nontriviality survives when `FI` is nonempty.
@@ -89,17 +96,48 @@ Kernel-checked in the main file:
 - `nonempty_needed`: the unfolded conclusion with `[Nonempty FI]` dropped is **false** (`FI = Empty`;
   `not_isNontrivial_of_isEmpty`).
 - `light_free_field_misses_gap`: at mass parameter `Δ/(4π)` the copies have no gap `Δ` (their gap
-  set is `(0, Δ/2]`), so the mass choice does work.
-- `zeroField_meets_gap_and_tie_not_nontriviality`: zeroing every field keeps the gap and the tie
-  and loses nontriviality. Nontriviality is the one conjunct with content, and the free field's
-  one-particle vector supplies it.
+  set is `(0, Δ/2]`). The gap conjunct rules witnesses out, so the mass choice does work. This
+  negation, not the mutant below, is what establishes that.
+- `zeroField_meets_gap_and_tie_not_nontriviality`: the witness with every field set to zero, on
+  the same Hilbert space and spectral measure, still has gap `Δ` and meets the tie, and is not
+  nontrivial. This shows that nontriviality is the only conjunct that reads `fieldMap`, and the
+  free field's one-particle vector `φ(f)Ω` supplies it. It does not show the other two conjuncts
+  are empty. The tie is met by `R = 0`. The gap reads only the copied spectral data, and that data
+  must still put nonzero spectral mass at or above `Δ` and none in `(0, Δ)` (`BorelPVM.HasGap`,
+  `BorelSpectralMeasure.lean`); here the free field's spectral measure supplies it.
 
 Mutants that must fail (`controls/`, outputs in `checks/`):
 
 - `MutantDropNonempty.lean`: the main proof verbatim without `[Nonempty FI]`. It fails with
   `failed to synthesize instance of type class Nonempty FI` (exit 1).
-- `MutantLightMass.lean`: the main proof at mass parameter `Δ/(4π)`. It fails with unsolved goal
-  `4 = 2` (exit 1).
+- `MutantLightMass.lean`: one gap-step script (`gap_step`) proves the gap as an inequality,
+  rewriting `Δ ≤ 2π · (Δ / D)` to `Δ · D ≤ 2π · Δ` and closing it with `nlinarith`; it never uses
+  `le_of_eq`. The same script runs at three mass parameters. `Δ/π` (gap set `(0, 2Δ]`, strict) and
+  `Δ/(2π)` (the witness) elaborate pure kernel. `Δ/(4π)` fails with `linarith failed to find a
+  contradiction` on the negated goal `2π·Δ < Δ·(4π)` (exit 1, one error, and `#print axioms` shows
+  `sorryAx` only for the mutant). Because the heavy twin passes, the failure comes from the false
+  gap and not from a script that only handles equality. (The first version of this mutant used
+  `le_of_eq` and failed with `4 = 2`, which would also have failed at the heavier, gapped mass
+  `Δ/π`. The session-1061 review caught this, and the mutant was rebuilt.)
+
+## Review corrections (session 1061 repair round)
+
+An independent review of the first submission found five wording or control defects. None
+touched a theorem statement or proof.
+
+1. The zero-field control had been described as showing that nontriviality is "the one conjunct
+   with content" and that the gap is met by "the vacuum sector". Both were wrong; the gap needs
+   spectral mass at or above `Δ` (above). Reworded in the module header, the control's docstring
+   and this README.
+2. This README said four declarations were exempt from the pure-kernel pins; the table has five
+   (`ym_conclusion_of_freeField` plus four anchors). Corrected above.
+3. The light-mass mutant could not tell a false gap from a script that only handles equality.
+   Rebuilt with positive twins (above).
+4. The first submission's report said 16 of 20 printed declarations are pure kernel. The log and
+   `receipt.json` say 14 (all pinned), and 6 name `compact_simple_classification`.
+5. An emitted `explain` event (already in the feed, outside this directory) said "a free particle
+   of mass Δ/(2π)". In the in-tree normalisation `Δ/(2π)` is the mass parameter, and the
+   physical mass is `2π · Δ/(2π) = Δ`. A correcting event was emitted in the repair round.
 
 ## Re-running
 
@@ -120,7 +158,13 @@ The checks ran against main's build at `b5e30e24c` (toolchain `leanprover/lean4:
 - s920 collapse: `PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean`.
 - Free field: `PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean`
   (`freeWightman`, `freeWightman_hasMassGap_iff`, `freeWightman_isNontrivial`) and
-  `PhysProof/Physics/QFT/FreeField/ScalarField.lean` (`assert_pure_kernel freeScalarField`).
+  `PhysProof/Physics/QFT/FreeField/ScalarField.lean` (`assert_pure_kernel freeScalarField` at
+  lines 1718 and 2156; its module docstring says the locality axiom was retired 2026-11-13).
+  Note for the integrator, not changed here: the module docstring of
+  `WightmanFreeRealization.lean` (lines 9–10) still says `freeScalarField`'s only project axiom is
+  the private `freeScalarField_locality_axiom`. That is stale against `ScalarField.lean` and
+  should get a separate in-tree fix. This directory's pure-kernel claims rest on the
+  `#print axioms` output in `checks/`, not on either docstring.
 - Axiom: `PhysProof/Physics/QFT/Axioms/Reconstruction.lean` (tie `OSReconstructionTwoPointTie`,
   property `OSReconstructionWithMassGapProperty`, axiom at the `axiom` line). Its docstring says
   "No sorry-free witness exists in Mathlib for *any* of the four steps". That remains true of the
