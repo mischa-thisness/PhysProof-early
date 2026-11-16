@@ -8,7 +8,7 @@ blockedBy: bell_theorem, pauli_chsh
 domain: quantum_info
 desc: The CHSH ceiling 2 for local hidden variable models is the exact maximum, not a loose bound. The all-+1 deterministic model reaches 2; mixing two deterministic ±1 strategies with a biased coin reaches every value in [-2, 2], so the set of LHV CHSH values is exactly the closed interval [-2, 2]. A number c is a valid local ceiling for |S| if and only if c ≥ 2. Each deterministic ±1 assignment gives exactly ±2.
 relevance: chsh_inequality (BellTheorem.lean) proves the ceiling; until this module nothing in the tree proved that 2 is the least ceiling (MerminGHZTest records the CHSH denominator 2 as cited, not derived). With both halves derived, the quantum Pauli value ‖chshOp‖ = 2√2 is exactly √2 times the true classical optimum.
-diffRationale: Easy. Correlations of one-point and two-point hidden-variable models are Dirac integrals; the deterministic ±1 case is a 16-way case split; the interval characterization reuses chsh_inequality for the upper half.
+diffRationale: Easy. Correlations of one-point and two-point hidden-variable models are Dirac integrals; the deterministic ±1 case is the real case of Mathlib's CHSH_id via chsh_mem_of_sq_eq_one (P·P = 4P with P = 2 − S, so S = −2 or 2); the interval characterization reuses chsh_inequality for the upper half.
 ref: Clauser, Horne, Shimony, Holt (1969); Fine (1982)
 links:
   - CHSH inequality (Wikipedia) | https://en.wikipedia.org/wiki/CHSH_inequality | wiki

@@ -8,13 +8,13 @@
  "files": [
   {
    "path": "PhysProof/Physics/Quantum/CHSHLocalSharpness.lean",
-   "sha256": "86d6a4104561336c7da20eaa85f21c42b3b1e393fcf9dcc2a32f3209ff5899f1",
+   "sha256": "605d8ff73a4b23de984b5c070e66733ef802ab788e3e358954fe8ba692976c3d",
    "lines": 532
   }
  ],
  "premise_check": {
   "in_tree_search": "grep of PhysProof/ for CHSH sharpness (sharp|attain|saturat|deterministic with chsh, chsh_pointwise, local_bound, lhv_bound, IsGreatest/sSup over correlations) found no theorem that the LHV CHSH ceiling 2 is attained; MerminGHZTest.lean:455-463 docstring states the CHSH denominator 2 'remains cited ... not derived' and that the repo has no deterministic-+-1 sharp-max theorem for CHSH. BellTheorem.lean:175 trivialLocalHiddenVariableModel docstring mentions its CHSH value 2 in prose only.",
-  "statement_sanity": "trivial model: correlations are Dirac integrals of 1*1 = 1, so S = 1+1+1-1 = 2 (true). Deterministic +-1: a0(b0+b1)+a1(b0-b1) with one of b0+-b1 zero and the other +-2 gives +-2 (true; checked by 16-way case split). Sharpness: upper half is chsh_inequality, lower half evaluates at the trivial model; neither direction is conditional form, no hypothesis is unsatisfiable, no conclusion is True.",
+  "statement_sanity": "trivial model: correlations are Dirac integrals of 1*1 = 1, so S = 1+1+1-1 = 2 (true). Deterministic +-1: a0(b0+b1)+a1(b0-b1) with one of b0+-b1 zero and the other +-2 gives +-2 (true; first round checked it by a 16-way case split; since the repair round the module derives it from Mathlib's CHSH_id via chsh_mem_of_sq_eq_one). Sharpness: upper half is chsh_inequality, lower half evaluates at the trivial model; neither direction is conditional form, no hypothesis is unsatisfiable, no conclusion is True.",
   "mathlib": "Mathlib/Algebra/Star/CHSH.lean has CHSH_id (for A_i^2 = B_j^2 = 1 in a commutative ring, P*P = 4*P with P = 2 - S), CHSH_inequality_of_comm (S <= 2 for a CHSH tuple in a commutative ordered *-algebra over R) and tsirelson_inequality (S <= 2*sqrt2 in the noncommutative case). Over R, CHSH_id is exactly the +-2 dichotomy of chsh_deterministic_mem; the repaired module derives chsh_mem_of_sq_eq_one and chsh_deterministic_mem from it. None of these states that 2 is attained by a local model, that 2 is the least valid ceiling, or that local values fill [-2, 2], so the sharpness results are new. Mathlib also supplies integral_dirac, integral_add_measure, integral_smul_measure, Integrable.of_finite, IsGreatest.csSup_eq, sq_eq_one_iff. (Repair round: the first receipt said 'No Mathlib CHSH result', which was false.)"
  },
  "checks": [
@@ -77,6 +77,11 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 .scratch-work/Mutants.lean (repair round: the six original mutants rerun against the revised module, plus M7 and M8)",
    "exit_code": 1,
    "output_tail": "errors at lines 10, 18, 26, 36, 43, 46 (M1-M6, as in the first round), 54 (M7: linarith failed, goal b1 ^ 2 < 1 -> False with no hypothesis on b1) and 73 (M8: type mismatch, chsh_lhv_max_lt_singlet.le gives sSup <= |S| but |S| <= sSup is expected); the M7' counterexample example at line 61 elaborates without error"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-chsh-local-bound-sharp-2026-11-15 PhysProof/Physics/Quantum/CHSHLocalSharpness.lean (review round 2, after the one-line @dashboard diffRationale edit; committed bytes, sha256 605d8ff7...)",
+   "exit_code": 0,
+   "output_tail": "40 output lines: the in-file #check signatures and 11 in-file #print axioms results, each exactly [propext, Classical.choice, Quot.sound] (parsed, not eyeballed); 0 lines matching warning or error. Last lines: 'PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_max_lt_singletBorn' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
   }
  ],
  "axioms": {
@@ -391,5 +396,25 @@
    "Audit of Validation/ParticlePhysics/BellTest.lean giustina2015 and shalm2015 S values against the papers (outside owned paths and this task)."
   ],
   "no_statement_weakened": "Every first-round theorem keeps its statement; two theorems were added (chsh_mem_of_sq_eq_one, chsh_lhv_max_lt_singletBorn)."
+ },
+ "review_round_2": {
+  "base_commit": "a4d23be3cafa3bade48f4f5ab9da4ca15629a49d",
+  "issues": [
+   {
+    "lens": "kernel",
+    "severity": "minor",
+    "issue": "@dashboard diffRationale (line 11) still said the deterministic +-1 case is a 16-way case split, but chsh_deterministic_mem is proved through chsh_mem_of_sq_eq_one from Mathlib's CHSH_id; receipt premise_check.statement_sanity carried the same phrase.",
+    "fix": "Line 11 now reads 'the deterministic ±1 case is the real case of Mathlib's CHSH_id via chsh_mem_of_sq_eq_one (P·P = 4P with P = 2 − S, so S = −2 or 2)'. statement_sanity now marks the 16-way split as the first-round check and says the module derives the fact from CHSH_id since the repair round."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "The same stale diffRationale clause contradicted the docstring of chsh_deterministic_mem (lines 170-171) about how the result is proved, and undid part of the first round's request to credit CHSH_id.",
+    "fix": "Same one-line edit as the kernel issue; the header, the module docstring (line 41) and both theorem docstrings now all name CHSH_id as the route. files[0].sha256 updated to the new bytes; line count unchanged at 532."
+   }
+  ],
+  "statements_changed": "none; the diff is one line of the @dashboard header comment",
+  "events_emitted": 0,
+  "events_note": "No feed event was emitted this round: neither issue concerned a cut-off or misrouted event, and the change is one prose line."
  }
 }
