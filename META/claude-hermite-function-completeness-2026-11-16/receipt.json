@@ -1,0 +1,306 @@
+{
+ "task": "claude-hermite-function-completeness-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/hermite-function-completeness-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/Quantum/HermiteCompleteness.lean",
+   "sha256": "e82c90eeb745caed51a97c31b9919b222752fa9c63be07aafcb706786358f150",
+   "lines": 804
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hermite-function-completeness-2026-11-16 PhysProof/Physics/Quantum/HermiteCompleteness.lean",
+   "exit_code": 0,
+   "output_tail": "PhysProof.hasSum_hermite_expansion : ∀ (f : ↥(Lp ℂ 2 volume)),\n  HasSum (fun n ↦ inner ℂ (PhysProof.hermiteL2 n) f • PhysProof.hermiteL2 n) f\n@PhysProof.HermiteCompleteness.ae_eq_zero_of_fourier : ∀ {g : ℝ → ℂ},\n  Integrable g volume → (∀ (t : ℝ), ∫ (x : ℝ), cexp (↑t * ↑x * I) * g x = 0) → g =ᵐ[volume] 0\n@PhysProof.HermiteCompleteness.fourier_eq_zero_of_moments : ∀ {g : ℝ → ℂ},\n  AEStronglyMeasurable g volume →\n    (∀ (c : ℝ), Integrable (fun x ↦ Real.exp (c * |x|) * ‖g x‖) volume) →\n      (∀ (k : ℕ), ∫ (x : ℝ), ↑x ^ k * g x = 0) → ∀ (t : ℝ), ∫ (x : ℝ), cexp (↑t * ↑x * I) * g x = 0",
+   "note": "0 errors, 0 warnings; the 9 #check lines are the only output. 37 assert_pure_kernel and 5 assert_no_sorry guards ran silently (a failing guard is an elaboration error)."
+  },
+  {
+   "command": "scratch copy of the module + 16 #print axioms lines + a sorry'd theorem guarded by assert_pure_kernel (instrument check)",
+   "exit_code": 1,
+   "output_tail": "every printed declaration: [propext, Classical.choice, Quot.sound]\n.scratch-work/HermFull.lean:819:0: error: assert_pure_kernel failed: 'guard_instrument_check' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).",
+   "note": "the expected failure is the planted sorry; it shows the guard fires, so its silence on the module's declarations is evidence. The scratch file is untracked."
+  }
+ ],
+ "axioms": {
+  "PhysProof.hermiteFunction_memLp_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hermiteL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.orthonormal_hermiteL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.pow_mul_gaussian_mem_span": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.eq_zero_of_forall_inner_hermite_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hermiteBasis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hermiteBasis_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hermiteBasis_repr_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hasSum_hermite_expansion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hasSum_hermite_parseval": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.dense_span_hermiteL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.ae_eq_zero_of_fourier": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.fourier_eq_zero_of_moments": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteControls.tail_not_complete": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteControls.fourier_uniqueness_fails_without_integrable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteControls.tail_orthogonal_ne_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hermiteFunction_integrable_normSq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.hermiteL2_coeFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.inner_hermiteL2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.mulX": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.hasDerivAt_hermiteFunction_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.hermiteFunction_one_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.mulX_hermiteFunction_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.mulX_hermiteFunction_succ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.mulX_mem_span_succ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.integrable_cexp_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.charFun_withDensity_ofReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.ae_eq_zero_of_fourier_real": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.integrable_exp_mul_norm_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.integral_conj_mul_hermite": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.integral_conj_mul_span_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteControls.hermiteL2_zero_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteControls.tail_orthonormal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.mulX_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.hermiteFunction_zero_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.norm_cexp_mul_I": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HermiteCompleteness.cexp_neg_sq_half_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "PhysProof.HermiteControls.tail_not_complete",
+   "kind": "mutant refuted in kernel (drop the n = 0 hypothesis)",
+   "expected": "completeness with 'for every n' weakened to 'n >= 1' is false",
+   "observed": "proved: not (forall f, (forall n, <phi_{n+1}, f> = 0) -> f = 0), witness hermiteL2 0; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "PhysProof.HermiteControls.tail_orthogonal_ne_bot",
+   "kind": "mutant refuted in kernel (orthonormal is not complete)",
+   "expected": "the orthonormal family n -> hermiteL2 (n+1) (tail_orthonormal) has nontrivial orthogonal complement",
+   "observed": "proved: (span (range fun n => hermiteL2 (n+1)))^perp != bot; hermiteL2 0 lies in it and is nonzero"
+  },
+  {
+   "name": "PhysProof.HermiteControls.fourier_uniqueness_fails_without_integrable",
+   "kind": "mutant refuted in kernel (drop Integrable g)",
+   "expected": "Fourier uniqueness without integrability is false under Lean's integral convention",
+   "observed": "proved: for h = 1, integral of e^{itx}*1 is 0 for every t (integrand not integrable, integral_undef) yet h is not 0 a.e."
+  },
+  {
+   "name": "PhysProof.HermiteControls.hermiteL2_zero_ne_zero",
+   "kind": "degenerate-model check",
+   "expected": "the basis statement is not about a trivial space",
+   "observed": "proved: hermiteL2 0 != 0 (norm 1 from orthonormality)"
+  },
+  {
+   "name": "examples in HermiteControls",
+   "kind": "positive instances",
+   "expected": "concrete cases elaborate",
+   "observed": "x e^{-x^2/2} in span{phi_0,phi_1}; x^2 e^{-x^2/2} in span{phi_0,phi_1,phi_2}; phi_1 = sqrt2 x phi_0; repr (hermiteL2 3) 3 = 1 and repr (hermiteL2 3) 2 = 0; hermiteBasis n = hermiteL2 n -- all elaborate"
+  },
+  {
+   "name": "guard_instrument_check (scratch only)",
+   "kind": "instrument validation",
+   "expected": "assert_pure_kernel rejects a sorry'd declaration",
+   "observed": "error: assert_pure_kernel failed ... [sorryAx]"
+  }
+ ],
+ "declarations": [
+  "PhysProof.hermiteFunction_integrable_normSq",
+  "PhysProof.hermiteFunction_memLp_two",
+  "PhysProof.hermiteL2",
+  "PhysProof.hermiteL2_coeFn",
+  "PhysProof.inner_hermiteL2",
+  "PhysProof.orthonormal_hermiteL2",
+  "PhysProof.pow_mul_gaussian_mem_span",
+  "PhysProof.eq_zero_of_forall_inner_hermite_eq_zero",
+  "PhysProof.hermiteBasis",
+  "PhysProof.hermiteBasis_apply",
+  "PhysProof.hermiteBasis_repr_apply",
+  "PhysProof.hasSum_hermite_expansion",
+  "PhysProof.hasSum_hermite_parseval",
+  "PhysProof.dense_span_hermiteL2",
+  "PhysProof.HermiteCompleteness.mulX",
+  "PhysProof.HermiteCompleteness.mulX_apply",
+  "PhysProof.HermiteCompleteness.hermiteFunction_zero_eq",
+  "PhysProof.HermiteCompleteness.hasDerivAt_hermiteFunction_zero",
+  "PhysProof.HermiteCompleteness.hermiteFunction_one_eq",
+  "PhysProof.HermiteCompleteness.mulX_hermiteFunction_zero",
+  "PhysProof.HermiteCompleteness.mulX_hermiteFunction_succ",
+  "PhysProof.HermiteCompleteness.mulX_mem_span_succ",
+  "PhysProof.HermiteCompleteness.norm_cexp_mul_I",
+  "PhysProof.HermiteCompleteness.integrable_cexp_mul",
+  "PhysProof.HermiteCompleteness.charFun_withDensity_ofReal",
+  "PhysProof.HermiteCompleteness.ae_eq_zero_of_fourier_real",
+  "PhysProof.HermiteCompleteness.ae_eq_zero_of_fourier",
+  "PhysProof.HermiteCompleteness.fourier_eq_zero_of_moments",
+  "PhysProof.HermiteCompleteness.cexp_neg_sq_half_eq",
+  "PhysProof.HermiteCompleteness.integrable_exp_mul_norm_gaussian",
+  "PhysProof.HermiteCompleteness.integral_conj_mul_hermite",
+  "PhysProof.HermiteCompleteness.integral_conj_mul_span_eq_zero",
+  "PhysProof.HermiteControls.hermiteL2_zero_ne_zero",
+  "PhysProof.HermiteControls.tail_orthonormal",
+  "PhysProof.HermiteControls.tail_not_complete",
+  "PhysProof.HermiteControls.tail_orthogonal_ne_bot",
+  "PhysProof.HermiteControls.fourier_uniqueness_fails_without_integrable"
+ ],
+ "root_import": "PhysProof.Physics.Quantum.HermiteCompleteness",
+ "limitations": [
+  "L2(R, C) with Lebesgue measure, one dimension, unit frequency (hbar = m = omega = 1), for the in-tree ladder-defined hermiteFunction; no other normalization or dimension.",
+  "No self-adjoint oscillator Hamiltonian on Lp is built and no spectral statement (pure point spectrum {n + 1/2}) is made; HO_Hamiltonian in the tree acts on functions R -> C.",
+  "The Hermite isomorphism S(R) = s (rapid decay of Hermite coefficients of Schwartz functions) is not proved; only the L2 basis.",
+  "No explicit formula relating hermiteFunction to Mathlib's Polynomial.hermite is proved; the span lemma uses only the in-tree three-term recurrence and phi_1 = sqrt2 x phi_0.",
+  "hasDerivAt_hermiteFunction_zero re-derives phi_0' = -x phi_0 because the in-tree hermiteFunction_zero_deriv is private (a small duplication).",
+  "The Stieltjes counterexample showing that vanishing moments alone do not force g = 0 is cited in the docstring, not formalized.",
+  "HarmonicOscillator.lean:41 ('forming an ONB of L^2(R)') is now backed by hermiteBasis; this worker did not edit that file (integrator's comment fix after landing)."
+ ],
+ "uncertainty": "Low for the Lean content: the file elaborates with exit 0 against main's build via lean-check.sh, and every declaration's axioms are the three standard ones. The check ran only against the main checkout's oleans at base d1e7780fc; integration may meet name clashes with another worker's new module (none found in-tree at the base for hermiteL2, hermiteBasis, pow_mul_gaussian_mem_span, eq_zero_of_forall_inner_hermite_eq_zero, or the PhysProof.HermiteCompleteness namespace). The bibliographic location 'Reed & Simon I, Sec. V.3' is copied from HarmonicOscillator.lean and was not re-verified against the book.",
+ "events_emitted": 10,
+ "axioms_note": "Declarations listed via #print axioms show exactly [propext, Classical.choice, Quot.sound]; every other declaration is covered by an assert_pure_kernel guard, which fails elaboration unless its axioms are a subset of these three."
+}
