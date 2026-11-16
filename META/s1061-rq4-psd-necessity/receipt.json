@@ -1,0 +1,483 @@
+{
+ "task": "claude-rq4-psd-hypothesis-necessity-witness-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/rq4-psd-hypothesis-necessity-witness-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "informs_decision": "s919-degenerate-restatement-queue (item RQ-4, s919-restate-transfer-sqrt)",
+ "kind": "META evidence (no in-tree change, no count change)",
+ "files": [
+  {
+   "path": "META/s1061-rq4-psd-necessity/TransferSqrtPSDNecessity.lean",
+   "sha256": "35b20872cf39dbf0fbe9407c134b5fac435b7045848a6107a7364008f7daa7bd",
+   "lines": 716
+  },
+  {
+   "path": "META/s1061-rq4-psd-necessity/README.md",
+   "sha256": "992bdbaeeb912eb22ef63da760a64d0d72b191bc2b19dbbe14d00e63cb0f68e3",
+   "lines": 110
+  },
+  {
+   "path": "META/s1061-rq4-psd-necessity/controls/M1WilsonOddState.lean",
+   "sha256": "83c184f91f6818c8c1e2619468a916765d2a25205dc9cee5c739131698a46e14",
+   "lines": 22
+  },
+  {
+   "path": "META/s1061-rq4-psd-necessity/controls/M1WilsonOddStateTwin.lean",
+   "sha256": "c1fb5cc6926d2b041a95b09ed423c7b94b6940afe45eaa682cb30c4e5680dee6",
+   "lines": 18
+  },
+  {
+   "path": "META/s1061-rq4-psd-necessity/controls/M2DropSymmetry.lean",
+   "sha256": "731a1884cdf1fcca0c564143301be76e3cba0db34f70226ba1d39fe77eb96d93",
+   "lines": 22
+  },
+  {
+   "path": "META/s1061-rq4-psd-necessity/controls/M2DropSymmetryTwin.lean",
+   "sha256": "c706fe4c08b4f76a1528089d8f70f5b8159a50c3d4c8ffabf4487b81196eb11a",
+   "lines": 20
+  },
+  {
+   "path": "META/s1061-rq4-psd-necessity/controls/M3EvenTestState.lean",
+   "sha256": "fe34fff7c8a09793e32a1a605da2bf8f1dc2bed80ecb9685dc8e943125dc618d",
+   "lines": 36
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-psd-hypothesis-necessity-witness-2026-11-15 META/s1061-rq4-psd-necessity/TransferSqrtPSDNecessity.lean --olean",
+   "exit_code": 0,
+   "output_tail": "f_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1061RQ4.nonneg_action_no_symmetric_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1061RQ4.scout_negative_action_no_symmetric_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1061RQ4.naive_symmetric_nonneg_restatement_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1061RQ4.zero_action_has_symmetric_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1061RQ4.wilsonLike_action_has_symmetric_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1061RQ4.nonneg_action_has_linear_nonsymmetric_sqrt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1061RQ4.nonneg_action_transferMatrixSquareRootProperty' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-psd-hypothesis-necessity-witness-2026-11-15 META/s1061-rq4-psd-necessity/controls/M1WilsonOddState.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1061-rq4-psd-necessity/controls/M1WilsonOddState.lean:22:2: error: linarith failed to find a contradiction\na✝ : 0 ≤ (1 - Real.exp (-1)) / 2\n⊢ False\nfailed"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-psd-hypothesis-necessity-witness-2026-11-15 META/s1061-rq4-psd-necessity/controls/M1WilsonOddStateTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-psd-hypothesis-necessity-witness-2026-11-15 META/s1061-rq4-psd-necessity/controls/M2DropSymmetry.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1061-rq4-psd-necessity/controls/M2DropSymmetry.lean:22:4: error: unsolved goals\ncase refine_1\nA : Slice 2 1 G2 → Slice 2 1 G2\nhT : ∀ (ψ : Slice 2 1 G2), T2 1 1 0 ψ = A (A ψ)\n⊢ PairingSymmetric μ2 A"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-psd-hypothesis-necessity-witness-2026-11-15 META/s1061-rq4-psd-necessity/controls/M2DropSymmetryTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-psd-hypothesis-necessity-witness-2026-11-15 META/s1061-rq4-psd-necessity/controls/M3EvenTestState.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1061-rq4-psd-necessity/controls/M3EvenTestState.lean:36:2: error: linarith failed to find a contradiction\nhm : (mean fun x ↦ 1) = 1\nh :\n  ∀ (V : Cfg), (starRingEnd ℂ) ((fun x ↦ 1) V) * T2 1 1 0 (fun x ↦ 1) V = ↑((Real.exp (-1 * 1) + Real.exp (-1 * 0)) / 2)\nhf : slicePairing μ2 (fun x ↦ 1) (T2 1 1 0 fun x ↦ 1) = ↑((Real.exp (-1 * 1) + Real.exp (-1 * 0)) / 2)\na✝ : 0 ≤ (Real.exp (-1) + 1) / 2\n⊢ False\nfailed"
+  }
+ ],
+ "axioms": {
+  "PhysProof.S1061RQ4.Slice": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.slicePairing": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.PairingSymmetric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.slicePairing_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.slicePairing_self_re_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.form_nonneg_of_symmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.no_symmetric_sqrt_of_neg_form": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.transferMatrix_form_nonneg_of_symmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.instMeasurableSpaceG2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.instMeasurableSingletonClassG2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.instBorelSpaceG2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.Cfg": [
+   "propext"
+  ],
+  "PhysProof.S1061RQ4.μ2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.card_G2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.card_cfg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.μ2_singleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.ν_real_singleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.integral_cfg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.integrable_cfg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.twoValued": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.twoValued_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.T2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.mean": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.integral_eq_mean": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.mean_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.slicePairing_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.cexp_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.T2_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.oddState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.sum_oddState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.conj_mul_oddState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.mean_oddState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.form_oddState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.affineMap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.mean_affineMap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.affineMap_affineMap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.T2_eq_affineMap_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.slicePairing_affineMap_right": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.slicePairing_affineMap_left": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.affineMap_symmetric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.affineMap_form_re_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.affineMap_linear": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.twoValued_no_symmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.twoValued_exists_positive_symmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.twoValued_symmetric_sqrt_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.twoValued_symmetric_sqrt_iff_of_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.nonneg_action_no_symmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.scout_negative_action_no_symmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.naive_symmetric_nonneg_restatement_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.zero_action_has_symmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.wilsonLike_action_has_symmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.nonneg_action_has_linear_nonsymmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.nonneg_action_transferMatrixSquareRootProperty": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1061RQ4.G2": []
+ },
+ "controls": [
+  {
+   "name": "M1WilsonOddState (mutant: action [U != V] instead of [U = V], same route and tactic)",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: odd eigenvalue (1 - e^-1)/2 > 0, so the negativity goal is false",
+   "observed": "exit 1; META/s1061-rq4-psd-necessity/controls/M1WilsonOddState.lean:22:2: error: linarith failed to find a contradiction\na✝ : 0 ≤ (1 - Real.exp (-1)) / 2\n⊢ False\nfailed"
+  },
+  {
+   "name": "M1WilsonOddStateTwin (unmutated twin of M1)",
+   "kind": "positive-control",
+   "expected": "pass (shows the M1 failure is the sign, not the tactic)",
+   "observed": "exit 0, no output"
+  },
+  {
+   "name": "M2DropSymmetry (mutant: drop PairingSymmetric, claim no root at all)",
+   "kind": "mutant-compile-failure",
+   "expected": "fail exactly at the PairingSymmetric goal",
+   "observed": "exit 1; META/s1061-rq4-psd-necessity/controls/M2DropSymmetry.lean:22:4: error: unsolved goals\ncase refine_1\nA : Slice 2 1 G2 → Slice 2 1 G2\nhT : ∀ (ψ : Slice 2 1 G2), T2 1 1 0 ψ = A (A ψ)\n⊢ PairingSymmetric μ2 A"
+  },
+  {
+   "name": "M2DropSymmetryTwin (unmutated twin of M2, symmetry kept)",
+   "kind": "positive-control",
+   "expected": "pass",
+   "observed": "exit 0, no output"
+  },
+  {
+   "name": "M3EvenTestState (mutant: constant test state instead of the odd state)",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: even eigenvalue (e^-1 + 1)/2 > 0",
+   "observed": "exit 1; 4-psd-necessity/controls/M3EvenTestState.lean:36:2: error: linarith failed to find a contradiction\nhm : (mean fun x ↦ 1) = 1\nh :\n  ∀ (V : Cfg), (starRingEnd ℂ) ((fun x ↦ 1) V) * T2 1 1 0 (fun x ↦ 1) V = ↑((Real.exp (-1 * 1) + Real.exp (-1 * 0)) / 2)\nhf : slicePairing μ2 (fun x ↦ 1) (T2 1 1 0 fun x ↦ 1) = ↑((Real.exp (-1 * 1) + Real.exp (-1 * 0)) / 2)\na✝ : 0 ≤ (Real.exp (-1) + 1) / 2\n⊢ False\nfailed"
+  },
+  {
+   "name": "nonneg_action_has_linear_nonsymmetric_sqrt (kernel-checked refutation of the mutant \"no root without symmetry\")",
+   "kind": "kernel-refutation-of-naive-variant",
+   "expected": "compiles; a C-linear non-symmetric root exists for S = [U = V]",
+   "observed": "compiles in the main file; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "naive_symmetric_nonneg_restatement_false (kernel-checked refutation of \"symmetric + nonnegative action suffices\")",
+   "kind": "kernel-refutation-of-naive-variant",
+   "expected": "compiles",
+   "observed": "compiles in the main file; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "zero_action_has_symmetric_sqrt and wilsonLike_action_has_symmetric_sqrt (controls that must come out positive)",
+   "kind": "positive-control",
+   "expected": "compile: S = 0 and S = [U != V] have positive symmetric roots",
+   "observed": "compile in the main file; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "54 assert_pure_kernel guards (every declaration in the file)",
+   "kind": "guard",
+   "expected": "all pass; an earlier draft with error-recovered proofs made three of them fail with sorryAx, showing they bite",
+   "observed": "all pass (main check exit 0, no errors or warnings)"
+  }
+ ],
+ "declarations": [
+  "PhysProof.S1061RQ4.Slice",
+  "PhysProof.S1061RQ4.slicePairing",
+  "PhysProof.S1061RQ4.PairingSymmetric",
+  "PhysProof.S1061RQ4.slicePairing_self",
+  "PhysProof.S1061RQ4.slicePairing_self_re_nonneg",
+  "PhysProof.S1061RQ4.form_nonneg_of_symmetric_sqrt",
+  "PhysProof.S1061RQ4.no_symmetric_sqrt_of_neg_form",
+  "PhysProof.S1061RQ4.transferMatrix_form_nonneg_of_symmetric_sqrt",
+  "PhysProof.S1061RQ4.G2",
+  "PhysProof.S1061RQ4.instMeasurableSpaceG2",
+  "PhysProof.S1061RQ4.instMeasurableSingletonClassG2",
+  "PhysProof.S1061RQ4.instBorelSpaceG2",
+  "PhysProof.S1061RQ4.Cfg",
+  "PhysProof.S1061RQ4.μ2",
+  "PhysProof.S1061RQ4.card_G2",
+  "PhysProof.S1061RQ4.card_cfg",
+  "PhysProof.S1061RQ4.μ2_singleton",
+  "PhysProof.S1061RQ4.ν_real_singleton",
+  "PhysProof.S1061RQ4.integral_cfg",
+  "PhysProof.S1061RQ4.integrable_cfg",
+  "PhysProof.S1061RQ4.twoValued",
+  "PhysProof.S1061RQ4.twoValued_symm",
+  "PhysProof.S1061RQ4.T2",
+  "PhysProof.S1061RQ4.mean",
+  "PhysProof.S1061RQ4.integral_eq_mean",
+  "PhysProof.S1061RQ4.mean_eq",
+  "PhysProof.S1061RQ4.slicePairing_eq",
+  "PhysProof.S1061RQ4.cexp_eq",
+  "PhysProof.S1061RQ4.T2_apply",
+  "PhysProof.S1061RQ4.oddState",
+  "PhysProof.S1061RQ4.sum_oddState",
+  "PhysProof.S1061RQ4.conj_mul_oddState",
+  "PhysProof.S1061RQ4.mean_oddState",
+  "PhysProof.S1061RQ4.form_oddState",
+  "PhysProof.S1061RQ4.affineMap",
+  "PhysProof.S1061RQ4.mean_affineMap",
+  "PhysProof.S1061RQ4.affineMap_affineMap",
+  "PhysProof.S1061RQ4.T2_eq_affineMap_sq",
+  "PhysProof.S1061RQ4.slicePairing_affineMap_right",
+  "PhysProof.S1061RQ4.slicePairing_affineMap_left",
+  "PhysProof.S1061RQ4.affineMap_symmetric",
+  "PhysProof.S1061RQ4.affineMap_form_re_nonneg",
+  "PhysProof.S1061RQ4.affineMap_linear",
+  "PhysProof.S1061RQ4.twoValued_no_symmetric_sqrt",
+  "PhysProof.S1061RQ4.twoValued_exists_positive_symmetric_sqrt",
+  "PhysProof.S1061RQ4.twoValued_symmetric_sqrt_iff",
+  "PhysProof.S1061RQ4.twoValued_symmetric_sqrt_iff_of_pos",
+  "PhysProof.S1061RQ4.nonneg_action_no_symmetric_sqrt",
+  "PhysProof.S1061RQ4.scout_negative_action_no_symmetric_sqrt",
+  "PhysProof.S1061RQ4.naive_symmetric_nonneg_restatement_false",
+  "PhysProof.S1061RQ4.zero_action_has_symmetric_sqrt",
+  "PhysProof.S1061RQ4.wilsonLike_action_has_symmetric_sqrt",
+  "PhysProof.S1061RQ4.nonneg_action_has_linear_nonsymmetric_sqrt",
+  "PhysProof.S1061RQ4.nonneg_action_transferMatrixSquareRootProperty"
+ ],
+ "root_import": null,
+ "targets": {
+  "target_1_nonneg_action": "PhysProof.S1061RQ4.nonneg_action_no_symmetric_sqrt (S = if U = V then 1 else 0, symmetric and nonnegative, beta = 1, no pairing-symmetric root)",
+  "target_1_scout_action": "PhysProof.S1061RQ4.scout_negative_action_no_symmetric_sqrt (S = if U = V then 0 else -1)",
+  "target_3_control": "PhysProof.S1061RQ4.zero_action_has_symmetric_sqrt (S = 0: rank-one projection, symmetric, positive, its own root)",
+  "extras": [
+   "twoValued_symmetric_sqrt_iff (dichotomy on the toy model)",
+   "transferMatrix_form_nonneg_of_symmetric_sqrt (necessity for every G, d, L, beta, mu, S)",
+   "wilsonLike_action_has_symmetric_sqrt",
+   "nonneg_action_has_linear_nonsymmetric_sqrt",
+   "nonneg_action_transferMatrixSquareRootProperty"
+  ]
+ },
+ "limitations": [
+  "Necessity only. The iff (twoValued_symmetric_sqrt_iff) holds only on the two-configuration toy model (G = Multiplicative (ZMod 2), d = 2, L = 1, uniform probability measure); sufficiency of reflection positivity for the honest RQ-4 statement on L2(G^N, Haar) of a compact Lie group is not addressed.",
+  "The pairing acts on raw functions (SpatialLatticeHilbert), not the L2 completion; it is a Bochner integral, 0 on non-integrable integrands, so on a general group the necessity lemma is informative only for square-integrable states. On the toy model all functions are integrable and the measure has full support.",
+  "PairingSymmetric asks for less than IsSelfAdjoint A and 0 <= A on Lp; the transfer of non-existence to an Lp-typed statement is argued in the README, not kernel-checked.",
+  "G2 carries a locally declared MeasurableSpace (discrete, top) because Mathlib has none on Multiplicative (ZMod 2); it is shown to be the Borel sigma-algebra (instBorelSpaceG2).",
+  "That the uniform measure is the normalised Haar measure of ZMod 2 is standard and not restated in Lean.",
+  "The controls import the META module through the lean-check overlay (--olean); they are not part of any build."
+ ],
+ "uncertainty": "Low for the kernel-checked statements (local check exit 0, axioms clean, guards green, mutants fail and twins pass). The checks ran against main's current build via lean-check.sh, which is sound only while main's oleans match origin/main. Moderate for the interpretive claim that an Lp-typed RQ-4 restatement inherits the counterexample (argued, not checked).",
+ "process_notes": [
+  "A shared scratchpad path between parallel workers raced the commit-message file of the controls commit (it first landed with another worker's message); the unpushed commit was amended from a message file inside this worktree. Final history: 9959a901f (witness), 0eb7d56be (controls), then this receipt commit."
+ ],
+ "events_emitted": 11
+}

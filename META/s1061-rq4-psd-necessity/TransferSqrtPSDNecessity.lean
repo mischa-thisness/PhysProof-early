@@ -603,13 +603,51 @@ example : T2 1 1 0 oddState =
 
 end PhysProof.S1061RQ4
 
-/-! ## Kernel evidence -/
+/-! ## Kernel evidence (every declaration of this file) -/
 
+#print axioms PhysProof.S1061RQ4.Slice
+#print axioms PhysProof.S1061RQ4.slicePairing
+#print axioms PhysProof.S1061RQ4.PairingSymmetric
+#print axioms PhysProof.S1061RQ4.slicePairing_self
+#print axioms PhysProof.S1061RQ4.slicePairing_self_re_nonneg
 #print axioms PhysProof.S1061RQ4.form_nonneg_of_symmetric_sqrt
 #print axioms PhysProof.S1061RQ4.no_symmetric_sqrt_of_neg_form
 #print axioms PhysProof.S1061RQ4.transferMatrix_form_nonneg_of_symmetric_sqrt
+#print axioms PhysProof.S1061RQ4.G2
+#print axioms PhysProof.S1061RQ4.instMeasurableSpaceG2
+#print axioms PhysProof.S1061RQ4.instMeasurableSingletonClassG2
+#print axioms PhysProof.S1061RQ4.instBorelSpaceG2
+#print axioms PhysProof.S1061RQ4.Cfg
+#print axioms PhysProof.S1061RQ4.μ2
+#print axioms PhysProof.S1061RQ4.card_G2
+#print axioms PhysProof.S1061RQ4.card_cfg
+#print axioms PhysProof.S1061RQ4.μ2_singleton
+#print axioms PhysProof.S1061RQ4.ν_real_singleton
+#print axioms PhysProof.S1061RQ4.integral_cfg
+#print axioms PhysProof.S1061RQ4.integrable_cfg
+#print axioms PhysProof.S1061RQ4.twoValued
+#print axioms PhysProof.S1061RQ4.twoValued_symm
+#print axioms PhysProof.S1061RQ4.T2
+#print axioms PhysProof.S1061RQ4.mean
+#print axioms PhysProof.S1061RQ4.integral_eq_mean
+#print axioms PhysProof.S1061RQ4.mean_eq
+#print axioms PhysProof.S1061RQ4.slicePairing_eq
+#print axioms PhysProof.S1061RQ4.cexp_eq
 #print axioms PhysProof.S1061RQ4.T2_apply
+#print axioms PhysProof.S1061RQ4.oddState
+#print axioms PhysProof.S1061RQ4.sum_oddState
+#print axioms PhysProof.S1061RQ4.conj_mul_oddState
+#print axioms PhysProof.S1061RQ4.mean_oddState
 #print axioms PhysProof.S1061RQ4.form_oddState
+#print axioms PhysProof.S1061RQ4.affineMap
+#print axioms PhysProof.S1061RQ4.mean_affineMap
+#print axioms PhysProof.S1061RQ4.affineMap_affineMap
+#print axioms PhysProof.S1061RQ4.T2_eq_affineMap_sq
+#print axioms PhysProof.S1061RQ4.slicePairing_affineMap_right
+#print axioms PhysProof.S1061RQ4.slicePairing_affineMap_left
+#print axioms PhysProof.S1061RQ4.affineMap_symmetric
+#print axioms PhysProof.S1061RQ4.affineMap_form_re_nonneg
+#print axioms PhysProof.S1061RQ4.affineMap_linear
 #print axioms PhysProof.S1061RQ4.twoValued_no_symmetric_sqrt
 #print axioms PhysProof.S1061RQ4.twoValued_exists_positive_symmetric_sqrt
 #print axioms PhysProof.S1061RQ4.twoValued_symmetric_sqrt_iff
@@ -622,11 +660,49 @@ end PhysProof.S1061RQ4
 #print axioms PhysProof.S1061RQ4.nonneg_action_has_linear_nonsymmetric_sqrt
 #print axioms PhysProof.S1061RQ4.nonneg_action_transferMatrixSquareRootProperty
 
+assert_pure_kernel PhysProof.S1061RQ4.Slice
+assert_pure_kernel PhysProof.S1061RQ4.slicePairing
+assert_pure_kernel PhysProof.S1061RQ4.PairingSymmetric
+assert_pure_kernel PhysProof.S1061RQ4.slicePairing_self
+assert_pure_kernel PhysProof.S1061RQ4.slicePairing_self_re_nonneg
 assert_pure_kernel PhysProof.S1061RQ4.form_nonneg_of_symmetric_sqrt
 assert_pure_kernel PhysProof.S1061RQ4.no_symmetric_sqrt_of_neg_form
 assert_pure_kernel PhysProof.S1061RQ4.transferMatrix_form_nonneg_of_symmetric_sqrt
+assert_pure_kernel PhysProof.S1061RQ4.G2
+assert_pure_kernel PhysProof.S1061RQ4.instMeasurableSpaceG2
+assert_pure_kernel PhysProof.S1061RQ4.instMeasurableSingletonClassG2
+assert_pure_kernel PhysProof.S1061RQ4.instBorelSpaceG2
+assert_pure_kernel PhysProof.S1061RQ4.Cfg
+assert_pure_kernel PhysProof.S1061RQ4.μ2
+assert_pure_kernel PhysProof.S1061RQ4.card_G2
+assert_pure_kernel PhysProof.S1061RQ4.card_cfg
+assert_pure_kernel PhysProof.S1061RQ4.μ2_singleton
+assert_pure_kernel PhysProof.S1061RQ4.ν_real_singleton
+assert_pure_kernel PhysProof.S1061RQ4.integral_cfg
+assert_pure_kernel PhysProof.S1061RQ4.integrable_cfg
+assert_pure_kernel PhysProof.S1061RQ4.twoValued
+assert_pure_kernel PhysProof.S1061RQ4.twoValued_symm
+assert_pure_kernel PhysProof.S1061RQ4.T2
+assert_pure_kernel PhysProof.S1061RQ4.mean
+assert_pure_kernel PhysProof.S1061RQ4.integral_eq_mean
+assert_pure_kernel PhysProof.S1061RQ4.mean_eq
+assert_pure_kernel PhysProof.S1061RQ4.slicePairing_eq
+assert_pure_kernel PhysProof.S1061RQ4.cexp_eq
 assert_pure_kernel PhysProof.S1061RQ4.T2_apply
+assert_pure_kernel PhysProof.S1061RQ4.oddState
+assert_pure_kernel PhysProof.S1061RQ4.sum_oddState
+assert_pure_kernel PhysProof.S1061RQ4.conj_mul_oddState
+assert_pure_kernel PhysProof.S1061RQ4.mean_oddState
 assert_pure_kernel PhysProof.S1061RQ4.form_oddState
+assert_pure_kernel PhysProof.S1061RQ4.affineMap
+assert_pure_kernel PhysProof.S1061RQ4.mean_affineMap
+assert_pure_kernel PhysProof.S1061RQ4.affineMap_affineMap
+assert_pure_kernel PhysProof.S1061RQ4.T2_eq_affineMap_sq
+assert_pure_kernel PhysProof.S1061RQ4.slicePairing_affineMap_right
+assert_pure_kernel PhysProof.S1061RQ4.slicePairing_affineMap_left
+assert_pure_kernel PhysProof.S1061RQ4.affineMap_symmetric
+assert_pure_kernel PhysProof.S1061RQ4.affineMap_form_re_nonneg
+assert_pure_kernel PhysProof.S1061RQ4.affineMap_linear
 assert_pure_kernel PhysProof.S1061RQ4.twoValued_no_symmetric_sqrt
 assert_pure_kernel PhysProof.S1061RQ4.twoValued_exists_positive_symmetric_sqrt
 assert_pure_kernel PhysProof.S1061RQ4.twoValued_symmetric_sqrt_iff
