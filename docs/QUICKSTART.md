@@ -42,13 +42,13 @@ dashboard/                      The public-facing live feed (physproof.thisness.
 
 **Live sizes** (self-healing — a code fence cannot host an `AUTO-STATE`
 marker without printing it, so the counts live here in prose instead):
-<!-- AUTO-STATE:experiments -->365<!-- /AUTO-STATE:experiments --> benchmark
-rows across <!-- AUTO-STATE:validation-files -->89<!-- /AUTO-STATE:validation-files -->
+<!-- AUTO-STATE:experiments -->373<!-- /AUTO-STATE:experiments --> benchmark
+rows across <!-- AUTO-STATE:validation-files -->90<!-- /AUTO-STATE:validation-files -->
 `Validation/` files · <!-- AUTO-STATE:docs-files -->51<!-- /AUTO-STATE:docs-files -->
 reference documents in `docs/` · a mandatory core of
 <!-- AUTO-STATE:docs-mandated -->4<!-- /AUTO-STATE:docs-mandated --> files,
 with additional task manuals selected by the shared manifest ·
-<!-- AUTO-STATE:journals -->1004<!-- /AUTO-STATE:journals --> session journals ·
+<!-- AUTO-STATE:journals -->1005<!-- /AUTO-STATE:journals --> session journals ·
 <!-- AUTO-STATE:papers -->24<!-- /AUTO-STATE:papers --> companion papers.
 
 ---

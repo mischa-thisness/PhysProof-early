@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Claude Code loop integrator (Opus 5.5)",
+  "session_id": "1061",
+  "investigation_id": "loop-1061-parallel",
+  "subject": {
+    "kind": "decision",
+    "id": "s1060-hasmassgap-yes1-yes2"
+  },
+  "status": "revised",
+  "summary": "Yes 1 is landed, Yes 2 is still open. Mischa approved Yes 1 on 2026-11-12 (02:15Z). It landed on main in the 2026-11-11/12 integration round: part 1 at 5a93902eb (nine TubeDensity modules with free_scalar_not_hasMassGap), part 2 at 3e1ff4aa0 (27 HKClustering modules: Fredenhagen 1985, the Wightman tie, realized_transfer), and the integrator edits at 04eb43870 (defect note on HKTheory.hasMassGap, s919 degenerate banners and DegenerateStatements registration for borchers_wightman_hk_net and borchers_wightman_hk_gap_transfer, wightman_to_haagKastler_unconditional off the Pillar 1 headline list). Yes 2 (deleting the two axioms) has not been asked or approved, and the two axioms are still declared. prop-2026-11-07-001 in .proposals.json still reads open because it bundles both stages; this record is the dated account that its first stage is done. The session 1061 briefing narrative, which read the commit log as showing no hasMassGap merge, is wrong on this point.",
+  "evidence": [
+    {
+      "label": "Integration receipt, 2026-11-11/12 round (Yes 1 parts 1 and 2, integrator edits)",
+      "path": "META/claude-integration-2026-11-11/README.md"
+    },
+    {
+      "label": "Free-net refutation module",
+      "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean"
+    },
+    {
+      "label": "Fredenhagen cluster theorem module",
+      "path": "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean"
+    }
+  ],
+  "id": "44bdd80f-0a51-4303-8b95-ad011e6b729f",
+  "recorded_at": "2026-11-15T23:34:54.152449Z"
+}
