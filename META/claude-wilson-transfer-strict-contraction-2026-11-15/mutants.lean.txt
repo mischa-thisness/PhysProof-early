@@ -1,0 +1,32 @@
+import PhysProof.Physics.QFT.Constructive.WilsonTransferL2Strict
+
+open PhysProof.WilsonTransferL2Strict PhysProof.WilsonTransferL2 PhysProof.WilsonPlaquetteGraph
+open PhysProof.LatticeRectangle
+
+-- M1 (drop 0 < β, keep the proof): must fail.
+theorem mutant_beta_nonneg {N : ℕ} (ν : Fin 4) {β : ℝ} (hβ : 0 ≤ β) (hN : 2 ≤ N) :
+    transfer (N := N) ν hβ ≠ vacuumProj ν :=
+  transfer_ne_vacuumProj ν hβ hN
+
+-- M1' (the β = 0 instance of the mutant is refuted outright): must succeed.
+example : ¬ transfer (N := 2) (0 : Fin 4) (le_refl (0 : ℝ)) ≠ vacuumProj (0 : Fin 4) :=
+  fun h => h rfl
+
+-- M2 (weaken 2 ≤ N to 1 ≤ N, keep the proof): must fail.
+theorem mutant_N_pos {N : ℕ} (ν : Fin 4) {β : ℝ} (hβ : 0 < β) (hN : 1 ≤ N) :
+    fluctuationTransfer (N := N) ν hβ.le ≠ 0 :=
+  fluctuationTransfer_ne_zero ν hβ hN
+
+-- M3 (N = 0 instance of the fluctuation target): must fail.
+example : fluctuationTransfer (N := 0) (0 : Fin 4) (show (0 : ℝ) ≤ 1 by norm_num) ≠ 0 :=
+  fluctuationTransfer_ne_zero (0 : Fin 4) one_pos (by norm_num)
+
+-- M4 (fixture mutation: wrong position of the crossing link in the ν = 0 plaquette): must fail.
+example : ∃ (q : TorusPlaq 4 4) (i₀ : Fin 4),
+    (plaqTuple q i₀).1 = ((0 : Site 4 4), (0 : Fin 4)) := 
+  ⟨(0, ⟨(0, 1), by decide⟩), 1, by decide⟩
+
+-- M5 (flip: ask for ‖T‖ < 1 at β = 0): its negation is a theorem, so this must fail.
+example : ‖transfer (N := 2) (0 : Fin 4) (le_refl (0 : ℝ))‖ < 1 := by
+  rw [norm_transfer_zero]
+  norm_num
