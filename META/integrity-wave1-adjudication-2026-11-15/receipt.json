@@ -20,8 +20,8 @@
   },
   {
    "path": "META/integrity-wave1-adjudication-2026-11-15/README.md",
-   "sha256": "8c5ee56478484eebeda4af6897c8d60525059bfc2d346730769c93323cb8ea45",
-   "lines": 354
+   "sha256": "230fb2771ef9033c62caab2c86bf732eefca57794911b6b2835a170a75b42337",
+   "lines": 372
   },
   {
    "path": "META/integrity-wave1-adjudication-2026-11-15/SemanticSweep.lean",
@@ -32,6 +32,11 @@
    "path": "META/integrity-wave1-adjudication-2026-11-15/TautologyFindings.lean",
    "sha256": "da39830d62a2b6c9538fed452bb9a4945c10678c46df150220d3a84329e2ea8a",
    "lines": 231
+  },
+  {
+   "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/agenda-name-mentions-at-base.out",
+   "sha256": "32a53cf078973e70dbe7d85159c15072bfd4dfb93317944e155fd910be109f5a",
+   "lines": 61
   },
   {
    "path": "META/integrity-wave1-adjudication-2026-11-15/evidence/cold-start-reproduction.out",
@@ -367,7 +372,7 @@
   "AgendaDerivedModel, AgendaBoundModel and the derived-claims SheafOfSorries copy are illustrations or instrument controls, not proposed edits; only the scratch copy in evidence/vacuous-audit-shapes.out checks option (c).",
   "When each wave-1 line first went red is inferred from git log -S introducing commits, not from replaying cold starts.",
   "The 996 medium definitional_rfl findings are not adjudicated.",
-  "'No Lean source consumes SheafOfSorriesAgenda' is a git grep over PhysProof/*.lean at base; non-Lean prose and data that name it are listed in README section 3, and those option (c) would leave stale in Decision 2(c)."
+  "'No Lean source consumes SheafOfSorriesAgenda' is a git grep over PhysProof/*.lean at base. README section 3 itemises the non-Lean prose, scripts and generated data that name it, and names the 6 journal files and 27 dated META/ records without itemising them; evidence/agenda-name-mentions-at-base.out is the complete 45-file list. Decision 2(c) lists the prose and generated copies option (c) would leave stale."
  ],
  "uncertainty": [
   "Residual detector weaknesses (brace-binder false negatives, proof-body bleed after arm-proved theorems, rsplit(':') binder colons, substring conjunct check) are read from the code; only the brace-binder class has a live example (gap_pos).",
@@ -389,7 +394,7 @@
   "issues": [
    {
     "issue": "grep claim 'nothing in the tree consumes the record' true only for PhysProof/*.lean; option (c) would leave published prose stale",
-    "fix": "README §3 limited to Lean sources and lists every non-Lean mention at base; Decision 2(c) lists the prose and generated copies (c) would leave stale; vacuous-audit-shapes.out note reworded",
+    "fix": "README §3 limited to Lean sources and lists the non-Lean prose, scripts and generated data that name it at base (dated META/ records and journals not itemised; corrected in review_round_2); Decision 2(c) lists the prose and generated copies (c) would leave stale; vacuous-audit-shapes.out note reworded",
     "severity": "minor"
    },
    {
@@ -415,5 +420,37 @@
   ],
   "statements_changed": "none weakened; three derived defs and one control structure added to AgendaFinding.lean; theorem statements unchanged"
  },
- "events_note": "10 events in the first round, 3 in the repair round. The first repair event (discovery, SheafOfSorriesAgenda) was sent with --plg-conf 4 by mistake (the scale is 0-100); it should have been about 75."
+ "events_note": "10 events in the first round, 3 in the repair round. The first repair event (discovery, SheafOfSorriesAgenda) was sent with --plg-conf 4 by mistake (the scale is 0-100); it should have been about 75.",
+ "review_round_2": {
+  "base_commit_of_previous_submission": "24728cdac142bb6088f2bca3c9c9e25358d26b83",
+  "issues": [
+   {
+    "lens": "kernel",
+    "severity": "minor",
+    "issue": "repair_round.issues[0].fix said README section 3 'lists every non-Lean mention at base'. At b5e30e24c git grep also finds SheafOfSorriesAgenda in 27 dated META/ records (audit-2026-09-03/raw, claude-integration-2026-11-13, s913-stone-verify, scalar-spectral-main-release payloads, schmidhuber-scope vacuous-axioms.txt, three integrity.log files and others) that the list omitted; journals were named only as a class. The exhaustiveness claim was wrong; Decision 2(c) was unaffected.",
+    "fix": "README section 3 now says its list itemises the prose, scripts and generated data only, names the 6 journal files and 27 dated META/ records as dated records it does not itemise (option (c) need not update them), and points to evidence/agenda-name-mentions-at-base.out (git grep -c at base, 45 files, per-directory counts). repair_round.issues[0].fix and the last limitations entry reworded to match. README gains a 'Review round 2' section. The previous round's worker summary also said 'every non-Lean mention'; it cannot be edited and is superseded by this receipt.",
+    "previous_wording": "README §3 limited to Lean sources and lists every non-Lean mention at base; Decision 2(c) lists the prose and generated copies (c) would leave stale; vacuous-audit-shapes.out note reworded"
+   }
+  ],
+  "lean_changed": false,
+  "rechecks": [
+   {
+    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 META/integrity-wave1-adjudication-2026-11-15/TautologyFindings.lean",
+    "exit_code": 0,
+    "result": "output identical (ignoring blank lines) to evidence/lean-TautologyFindings.out; no line contains 'warning', 'error' or 'sorry'; checks[] output_tail unchanged"
+   },
+   {
+    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 META/integrity-wave1-adjudication-2026-11-15/AgendaFinding.lean",
+    "exit_code": 0,
+    "result": "output identical (ignoring blank lines) to evidence/lean-AgendaFinding.out; no line contains 'warning', 'error' or 'sorry'; checks[] output_tail unchanged"
+   },
+   {
+    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 META/integrity-wave1-adjudication-2026-11-15/SemanticSweep.lean",
+    "exit_code": 0,
+    "result": "output identical (ignoring blank lines) to evidence/lean-SemanticSweep.out; no line contains 'warning', 'error' or 'sorry'; checks[] output_tail unchanged"
+   }
+  ],
+  "events_emitted": 0,
+  "events_note": "No event this round: the repair-round discovery event (18:45:00, SheafOfSorriesAgenda) did not claim an exhaustive list, so nothing in the log needs correcting."
+ }
 }

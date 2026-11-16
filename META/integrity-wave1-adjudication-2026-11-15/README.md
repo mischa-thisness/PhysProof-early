@@ -175,8 +175,15 @@ What is proved or checked (`AgendaFinding.lean`, pure kernel, guarded):
   `Papers/modules/PhysProof_Foundations_Metatheory_SheafOfSorries.html:200`,
   `docs/AUDIT-PROTOCOL.md:423`, `scripts/detect-conjunct-dependence.py:643` (a docstring),
   `scripts/export-module-import-graph.py:45` (a docstring), the generated stores `.papers-db`,
-  `.references-db` and `.signature-registry`, `dashboard/src/assets/in-verse-paper.js`, and
-  journals.
+  `.references-db` and `.signature-registry`, and `dashboard/src/assets/in-verse-paper.js`.
+  That list itemises the prose, scripts and generated data only. The name also appears in 6
+  journal files (`JOURNAL/session-{306,649,828,850,911}.md` and
+  `JOURNAL/activity-archive/activity-2026-04.log`) and in 27 dated `META/` audit, integration
+  and verification records (for example `META/audit-2026-09-03/raw/`,
+  `META/claude-integration-2026-11-13/`, `META/s913-stone-verify/counts/` and three
+  `integrity.log` files). Those are dated records, not itemised here, and option (c) would not
+  need to update them. The complete list at base (45 files) is
+  `evidence/agenda-name-mentions-at-base.out`.
 
 Docstring defect (observed, not fixed): the structure's docstring says it "collects the three §6
 propositions and the two §6 falsifiers". The fields are `[graph, classify, H0_claim, H1_claim,
@@ -343,6 +350,17 @@ existing record of intent in `docs/AUDIT-PROTOCOL.md:423` is now cited (header, 
 weak control it is, and the bound-field control `AgendaBoundModel` with its mutant was added
 (§3); the sweep's transparency is stated exactly and a fully reducible variant was run (What
 this does not prove); and the automatic celebration figure is disclaimed (Observations).
+
+## Review round 2
+
+One minor issue (kernel lens): the repair round said §3 lists "every non-Lean mention at base".
+It did not. At base `git grep` also finds `SheafOfSorriesAgenda` in 27 dated `META/` records,
+which the list left out, and it named the journals only as "journals". §3 now says that its list
+itemises the prose, scripts and generated data, names the journal files and the `META/` records
+as dated records it does not itemise, and points to the complete 45-file list in
+`evidence/agenda-name-mentions-at-base.out`. The receipt's repair-round fix text and its
+limitation line are corrected the same way. Decision 2(c) is unchanged: the dated records are not
+prose that option (c) would leave stale. No Lean file changed in this round.
 
 ## Files
 
