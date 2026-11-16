@@ -31,7 +31,11 @@ g_ij = (1 + u/2)^4 delta_ij with u = M/rho. The exact identities
 uniqueness lemma (two expansions against the same frequently-nonzero gauge have equal
 coefficients, by isLittleO_irrefl) turns them into iff theorems: the U-coefficient of
 -g_tt is -2 (M is the Newtonian mass), beta = 1 and gamma = 1, both as u -> 0+ and as
-rho -> infinity at fixed M > 0. Explicit bounds 0 <= (1 - 2u + 2u^2) - (-g_tt) <= (3/2) u^3
+rho -> infinity at fixed M > 0. Beta and the Newtonian coefficient come from the lapse
+-g_tt = f(r(rho)). Gamma is read off g_rho rho = (dr/drho)^2/f, which carries
+Schwarzschild's g_rr = 1/f (dropping 1/f forces gamma = 0 instead), as well as off
+g_theta theta/rho^2 = (r/rho)^2, which the chart alone fixes. Conformal flatness by itself
+forces no PPN value. Explicit bounds 0 <= (1 - 2u + 2u^2) - (-g_tt) <= (3/2) u^3
 for u >= 0 quantify the remainder. The surface gravity is defined as f'(2M)/2 through
 Mathlib's deriv and proved equal to 1/(4M); the isotropic normal derivative of the lapse
 N = (1 - M/(2 rho))/(1 + M/(2 rho)) divided by sqrt(g_rho rho) at rho = M/2 gives the same
@@ -115,6 +119,13 @@ Geometric units `G = c = 1` (and `ħ = k_B = 1` for the Hawking temperature).
    `−2`), `ppn_beta_iff` (`β = 1`), `ppn_gamma_iff` (`γ = 1`), packaged as
    `ppn_coefficients_unique`; the same three iff statements as `ρ → ∞` at fixed `M > 0`
    (`isotropic_ppn_newton_iff`, `isotropic_ppn_beta_iff`, `isotropic_ppn_gamma_iff`).
+   β and the Newtonian coefficient are read off `−g_tt = f(r(ρ))`, so they come from the
+   Schwarzschild lapse. γ has two readings: `isotropic_ppn_gamma_iff` uses
+   `g_θθ/ρ² = (r/ρ)²`, which is fixed by the chart alone, while `isotropic_ppn_gamma_iff_grr`
+   uses `g_ρρ = (dr/dρ)²/f`, which carries Schwarzschild's `g_rr = 1/f`; with `1/f` dropped
+   the same expansion forces `γ = 0` (`isotropic_grr_without_lapse_gamma_iff`). Conformal
+   flatness alone forces nothing: what fixes `γ = β = 1` is the Schwarzschild lapse `f`
+   together with the cited PPN-gauge identification.
    The Brans–Dicke value `γ = 1/2` (`ω = 0`) is excluded (`brans_dicke_omega_zero_excluded`).
 4. **Surface gravity.** `surfaceGravity M := deriv (schwarzschildLapse M) (2M) / 2`, proved
    equal to `1/(4M)` from `hasDerivAt_schwarzschildLapse`. Cross-checks: the isotropic
@@ -122,15 +133,17 @@ Geometric units `G = c = 1` (and `ħ = k_B = 1` for the Hawking temperature).
    value (`isotropic_surfaceGravity_eq`), and in the Schwarzschild chart `√f · (√f)'`
    equals `f'/2` for `r > 2M` and tends to `κ` as `r → 2M⁺`.
 5. **Thermodynamics.** `hawkingTemperature M := κ/(2π) = 1/(8πM)`, first law
-   `κ/(8π) · dA/dM = 1` and `T · dS/dM = 1` for `M ≠ 0` (false at `M = 0`, proved),
-   Smarr `κ A/(4π) = M` and `2 T S = M`.
+   `κ/(8π) · dA/dM = 1` (`first_law`) and `T · dS/dM = 1` (`first_law_entropy`) for
+   `M ≠ 0`; each is proved false at `M = 0` (`first_law_fails_at_zero_mass`,
+   `first_law_entropy_fails_at_zero_mass`). Smarr `κ A/(4π) = M` and `2 T S = M`.
 
 ## What is NOT proved here (cited inputs and scope limits)
 
 * The Schwarzschild line element `−f dt² + dr²/f + r² dΩ²` is **cited** (Schwarzschild
   1916), not solved from the vacuum Einstein equations. Its pull-back along `r = r(ρ)` is
-  described in prose; the kernel checks the component identities `g_ρρ = (dr/dρ)²/f` and
-  `g_θθ/ρ² = (r/ρ)²` that the pull-back produces, not a tensor transformation law.
+  described in prose: the module takes `g_ρρ = (dr/dρ)²/f` and `g_θθ/ρ² = (r/ρ)²` as the
+  pulled-back components and the kernel checks identities about these expressions, not a
+  tensor transformation law.
 * The PPN identification `−g_tt = 1 − 2U + 2βU² + …`, `g_ij = (1 + 2γU)δ_ij + …` with
   `U = M/ρ` in the standard PPN gauge (isotropic coordinates for a static point mass) is
   **cited** (Will 2014); the module proves which coefficients the isotropic Schwarzschild
@@ -500,7 +513,9 @@ theorem ppn_beta_iff (β : ℝ) :
   · rintro rfl
     exact h1
 
-/-- **γ is forced to be 1:** `B(u) − (1 + 2γ u) = o(u)` as `u → 0⁺` iff `γ = 1`. -/
+/-- **γ is forced to be 1:** `B(u) − (1 + 2γ u) = o(u)` as `u → 0⁺` iff `γ = 1`.
+    This is a statement about `B(u) = (1 + u/2)⁴`; that `B` is the Schwarzschild spatial factor
+    is `isotropic_spatial_conformal` (the `g_ρρ` reading is `isotropic_ppn_gamma_iff_grr`). -/
 theorem ppn_gamma_iff (γ : ℝ) :
     (fun u => ppnSpatial u - (1 + 2 * γ * u)) =o[𝓝[>] 0] (fun u => u) ↔ γ = 1 := by
   have h1 := ppn_gamma_eq_one.mono (nhdsWithin_le_nhds (s := Set.Ioi 0))
@@ -597,8 +612,14 @@ theorem isotropic_ppn_beta_iff (M : ℝ) (hM : 0 < M) (β : ℝ) :
   · rintro rfl
     exact h1
 
-/-- **γ = 1 in the isotropic radius:** at fixed `M > 0`,
-    `(r/ρ)² − (1 + 2γ M/ρ) = o(M/ρ)` as `ρ → ∞` iff `γ = 1`. -/
+/-- **γ = 1 in the isotropic radius, read off `g_θθ/ρ²`:** at fixed `M > 0`,
+    `(r/ρ)² − (1 + 2γ M/ρ) = o(M/ρ)` as `ρ → ∞` iff `γ = 1`.
+
+    Scope: `g_θθ/ρ² = (r(ρ)/ρ)²` is fixed by the choice of chart `r = ρ(1 + M/(2ρ))²` alone;
+    this statement uses no Schwarzschild component. The Schwarzschild input `g_rr = 1/f`
+    enters through `g_ρρ = (dr/dρ)²/f`; `isotropic_ppn_gamma_iff_grr` states the same iff on
+    that component, and `isotropic_grr_without_lapse_gamma_iff` shows that `1/f` is what
+    makes it `γ = 1`. -/
 theorem isotropic_ppn_gamma_iff (M : ℝ) (hM : 0 < M) (γ : ℝ) :
     (fun ρ => isotropicConformalFactor M ρ - (1 + 2 * γ * (M / ρ))) =o[atTop]
         (fun ρ => M / ρ) ↔ γ = 1 := by
@@ -614,6 +635,63 @@ theorem isotropic_ppn_gamma_iff (M : ℝ) (hM : 0 < M) (γ : ℝ) :
     linarith
   · rintro rfl
     exact h1
+
+/-- **The Schwarzschild radial component equals the conformal factor on the exterior.** For
+    `M > 0` and every `ρ > M/2` (so eventually as `ρ → ∞`), the pulled-back radial component
+    `g_ρρ = (dr/dρ)²/f(r(ρ))`, which carries Schwarzschild's `g_rr = 1/f`, equals
+    `(r/ρ)² = g_θθ/ρ²` (from `isotropic_spatial_conformal_exterior`). -/
+theorem eventually_isotropic_grr_eq (M : ℝ) (hM : 0 < M) :
+    ∀ᶠ ρ in atTop, deriv (isotropicRadius M) ρ ^ 2 / isotropicLapse M ρ =
+      isotropicConformalFactor M ρ := by
+  filter_upwards [eventually_gt_atTop (M / 2)] with ρ hρ
+  obtain ⟨h1, h2⟩ := isotropic_spatial_conformal_exterior M ρ hM hρ
+  rw [h1, h2]
+
+/-- **γ = 1 read off the Schwarzschild radial component `g_ρρ`:** at fixed `M > 0`,
+    `(dr/dρ)²/f(r(ρ)) − (1 + 2γ M/ρ) = o(M/ρ)` as `ρ → ∞` iff `γ = 1`. Unlike
+    `isotropic_ppn_gamma_iff`, whose `g_θθ/ρ²` is fixed by the chart alone, this uses
+    Schwarzschild's `g_rr = 1/f` (cited line element) through `eventually_isotropic_grr_eq`. -/
+theorem isotropic_ppn_gamma_iff_grr (M : ℝ) (hM : 0 < M) (γ : ℝ) :
+    (fun ρ => deriv (isotropicRadius M) ρ ^ 2 / isotropicLapse M ρ - (1 + 2 * γ * (M / ρ)))
+        =o[atTop] (fun ρ => M / ρ) ↔ γ = 1 := by
+  rw [← isotropic_ppn_gamma_iff M hM γ]
+  refine isLittleO_congr ?_ EventuallyEq.rfl
+  filter_upwards [eventually_isotropic_grr_eq M hM] with ρ hρ
+  rw [hρ]
+
+/-- **Negative control: the factor `1/f` is what makes `γ = 1`.** Drop Schwarzschild's
+    `1/f` from `g_ρρ`, i.e. pull back flat `dr²` along the same chart, and the radial
+    component `(dr/dρ)² = (1 − (M/ρ)²/4)²` admits the expansion `1 + 2γ M/ρ + o(M/ρ)` iff
+    `γ = 0`. (In flat space this chart is not isotropic, since `(dr/dρ)² ≠ (r/ρ)²`, so this
+    is a control on `isotropic_ppn_gamma_iff_grr`, not a PPN reading of flat space.) -/
+theorem isotropic_grr_without_lapse_gamma_iff (M : ℝ) (hM : 0 < M) (γ : ℝ) :
+    (fun ρ => deriv (isotropicRadius M) ρ ^ 2 - (1 + 2 * γ * (M / ρ)))
+        =o[atTop] (fun ρ => M / ρ) ↔ γ = 0 := by
+  have hev : ∀ᶠ ρ in atTop, deriv (isotropicRadius M) ρ ^ 2 = (1 - (M / ρ) ^ 2 / 4) ^ 2 := by
+    filter_upwards [eventually_gt_atTop 0] with ρ hρ
+    rw [deriv_isotropicRadius M ρ hρ.ne']
+    unfold isotropicRadiusDeriv
+    field_simp
+    ring
+  have h0u : (fun u : ℝ => (1 - u ^ 2 / 4) ^ 2 - (1 + 2 * 0 * u)) =o[𝓝[>] 0] (fun u => u) := by
+    have h : (fun u : ℝ => (1 - u ^ 2 / 4) ^ 2 - (1 + 2 * 0 * u)) =o[𝓝 0] (fun u => u ^ 1) := by
+      apply isLittleO_of_eventuallyEq_pow_mul (k := 2) (by norm_num)
+        (p := fun u => -1 / 2 + u ^ 2 / 16)
+      · fun_prop
+      · filter_upwards with u
+        ring
+    simpa using h.mono (nhdsWithin_le_nhds (s := Set.Ioi 0))
+  have h0 : (fun ρ => deriv (isotropicRadius M) ρ ^ 2 - (1 + 2 * 0 * (M / ρ)))
+      =o[atTop] (fun ρ => M / ρ) :=
+    isLittleO_atTop_of_nhdsGT hM hev (P := fun u => 1 + 2 * 0 * u) (g := fun u => u) h0u
+  constructor
+  · intro h
+    have := coeff_eq_of_isLittleO (f := fun ρ => deriv (isotropicRadius M) ρ ^ 2 - 1)
+      (a := 2 * γ) (b := 2 * 0) (by simpa using frequently_mass_div_pow_ne_zero M hM 1)
+      (h.congr_left fun _ => by ring) (h0.congr_left fun _ => by ring)
+    linarith
+  · rintro rfl
+    exact h0
 
 
 /-! ## 6. Surface gravity `κ = f'(2M)/2 = 1/(4M)`, derived from the lapse -/
@@ -831,6 +909,13 @@ theorem first_law_entropy (M : ℝ) (hM : M ≠ 0) :
   field_simp
   ring
 
+/-- **Negative control:** `T dS/dM = 1` fails at `M = 0` (`T_H(0) = 0` under Lean's
+    `1/0 = 0`), so `M ≠ 0` in `first_law_entropy` does work. -/
+theorem first_law_entropy_fails_at_zero_mass :
+    ¬ (hawkingTemperature 0 * deriv bekensteinHawkingEntropy 0 = 1) := by
+  rw [hawkingTemperature_eq]
+  simp
+
 /-- **Smarr relation** for Schwarzschild: `κ A/(4π) = M`. -/
 theorem smarr_relation (M : ℝ) : surfaceGravity M * horizonArea M / (4 * Real.pi) = M := by
   rw [surfaceGravity_eq]
@@ -859,6 +944,8 @@ theorem smarr_relation_thermo (M : ℝ) :
 #check @ppn_coefficients_unique
 #check @isotropic_ppn_beta_iff
 #check @isotropic_ppn_gamma_iff
+#check @isotropic_ppn_gamma_iff_grr
+#check @isotropic_grr_without_lapse_gamma_iff
 #check @surfaceGravity_eq
 #check @isotropic_surfaceGravity_eq
 #check @first_law
@@ -889,6 +976,17 @@ example : ppnLapse 1 ≠ 1 - 2 * 1 + 2 * 1 ^ 2 := by
 /-- β = 2 does not fit. -/
 example : ¬ (fun u => ppnLapse u - (1 - 2 * u + 2 * 2 * u ^ 2)) =o[𝓝[>] 0] (fun u => u ^ 2) := by
   rw [ppn_beta_iff]
+  norm_num
+
+/-- `M = 1`: the Schwarzschild radial component `g_ρρ` fits `γ = 1` as `ρ → ∞` ... -/
+example : (fun ρ => deriv (isotropicRadius 1) ρ ^ 2 / isotropicLapse 1 ρ - (1 + 2 * 1 * (1 / ρ)))
+    =o[atTop] (fun ρ => 1 / ρ) :=
+  (isotropic_ppn_gamma_iff_grr 1 one_pos 1).mpr rfl
+
+/-- ... while the same component without Schwarzschild's `1/f` does not. -/
+example : ¬ (fun ρ => deriv (isotropicRadius 1) ρ ^ 2 - (1 + 2 * 1 * (1 / ρ)))
+    =o[atTop] (fun ρ => 1 / ρ) := by
+  rw [isotropic_grr_without_lapse_gamma_iff 1 one_pos]
   norm_num
 
 /-- Solar-mass black hole in geometric units `M = 1`: `κ = 1/4`, `T_H = 1/(8π)`. -/
@@ -929,6 +1027,9 @@ assert_pure_kernel isLittleO_atTop_of_nhdsGT
 assert_pure_kernel isotropic_ppn_newton_iff
 assert_pure_kernel isotropic_ppn_beta_iff
 assert_pure_kernel isotropic_ppn_gamma_iff
+assert_pure_kernel eventually_isotropic_grr_eq
+assert_pure_kernel isotropic_ppn_gamma_iff_grr
+assert_pure_kernel isotropic_grr_without_lapse_gamma_iff
 assert_pure_kernel hasDerivAt_schwarzschildLapse
 assert_pure_kernel surfaceGravity_eq
 assert_pure_kernel surfaceGravity_pos
@@ -943,6 +1044,7 @@ assert_pure_kernel hasDerivAt_horizonArea
 assert_pure_kernel first_law
 assert_pure_kernel first_law_fails_at_zero_mass
 assert_pure_kernel first_law_entropy
+assert_pure_kernel first_law_entropy_fails_at_zero_mass
 assert_pure_kernel smarr_relation
 assert_pure_kernel smarr_relation_thermo
 
