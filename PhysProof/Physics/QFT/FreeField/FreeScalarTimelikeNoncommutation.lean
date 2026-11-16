@@ -30,9 +30,12 @@ so `A ≥ 0` lives inside the window and is positive at `s₀/2`.
 
 Scope and limits, stated plainly:
 * The supports are disjoint and contain one strictly timelike-separated pair of
-  nonzero points, but they are NOT entirely timelike separated: the spatial bump
-  has radius two while the time gap is only `s₀/4`. Non-commutation for any
-  pair of entirely timelike-separated regions (even one) is not proved here.
+  nonzero points; they are not shown to be entirely timelike separated. `s₀`
+  has no computed bound. The support radii give a time gap above `s₀/4` and a
+  spatial separation below `4`, so for `s₀ ≥ 16` this construction would be
+  entirely timelike separated (an arithmetic remark, not a theorem here); for
+  the `s₀` actually chosen the question is open. Non-commutation for any pair of
+  entirely timelike-separated regions (even one) is not proved here.
 * The window `s₀` is existential, read off from `K' 0 > 0`; no explicit size is
   computed, and nothing is claimed about the sign of `K` beyond the window.
   The premise `0 < h 0` is load-bearing: `exists_timeKernel_neg` gives the
@@ -514,8 +517,10 @@ theorem time_lt_of_pair {s₀ : ℝ} (hs₀ : 0 < s₀) (x y : Position)
   linarith [hx'.2, hy'.1]
 
 /-- The two tests are nonzero at a pair of strictly timelike-separated points:
-the spatial origin at time `0` and at time `s₀ / 2`. Not every pair of support
-points is timelike separated. -/
+the spatial origin at time `0` and at time `s₀ / 2`. Nothing is shown here about
+the other support pairs. For `s₀ ≥ 16` the support radii would make every pair
+timelike separated (an arithmetic remark, not a theorem here), and the `s₀` used
+in `exists_disjoint_timelike_noncommuting` has no computed bound. -/
 theorem exists_timelike_pair {s₀ : ℝ} (hs₀ : 0 < s₀) :
     ∃ x y : Position, earlyTest hs₀ x ≠ 0 ∧ lateTest hs₀ y ≠ 0 ∧
       lorentzInner (WithLp.ofLp x - WithLp.ofLp y) (WithLp.ofLp x - WithLp.ofLp y) < 0 := by

@@ -8,11 +8,17 @@
  "files": [
   {
    "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean",
-   "sha256": "4226c52297f6b6fb6eb5b546ada6af6624da7a37667fa97f013cf1a3a8614a5c",
-   "lines": 725
+   "sha256": "0625831db7516d91df6139f85ababf04e92630db3d217f53cbdd31e4256459d5",
+   "lines": 730
   }
  ],
  "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-free-scalar-timelike-noncommutation-2026-11-15 PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.FreeScalarTimelikeNoncommutation.freeScalar_noncommuting_of_disjoint_timelike' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarTimelikeNoncommutation.not_forall_disjoint_support_commute' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarTimelikeNoncommutation.exists_disjoint_commutator_eq_pos_smul' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nexit 0",
+   "note": "Review round 2 (2026-11-15): docstring-only change (module header scope bullet 1 and the exists_timelike_pair docstring), module re-elaborated against main's build with lakefile options. The 66-line output holds only the #check signatures and the 9 #print axioms results, each [propext, Classical.choice, Quot.sound]; it has no error, warning or sorry line, and the 29 assert_pure_kernel guards printed nothing (they pass silently). Apart from the appended exit line, the output is byte-identical to the repair-round log. Full log: META/claude-free-scalar-timelike-noncommutation-2026-11-15/controls/round2-check.log"
+  },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-free-scalar-timelike-noncommutation-2026-11-15 PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean",
    "exit_code": 0,
@@ -28,7 +34,8 @@
   {
    "command": "grep -n 'sorry\\|admit\\|^axiom\\|native_decide' PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean",
    "exit_code": 1,
-   "output_tail": "(no matches)"
+   "output_tail": "(no matches)",
+   "note": "Re-run in review round 2 on the 730-line file: still no matches."
   }
  ],
  "axioms": {
@@ -346,14 +353,14 @@
  ],
  "root_import": "PhysProof.Physics.QFT.FreeField.FreeScalarTimelikeNoncommutation",
  "limitations": [
-  "The supports are disjoint (closed supports disjoint, g strictly later in time) and contain one strictly timelike-separated pair of nonzero points, but they are NOT entirely timelike separated: the spatial bump has radius 2 while the time gap is s0/4. Non-commutation for any pair of entirely timelike-separated regions (even one) is not proved here.",
+  "The supports are disjoint (closed supports disjoint, g strictly later in time) and contain one strictly timelike-separated pair of nonzero points; they are not shown to be entirely timelike separated. s0 has no computed bound. The support radii give a time gap above s0/4 and a spatial separation below 4, so for s0 >= 16 this construction would be entirely timelike separated (an arithmetic remark, not a theorem); for the s0 actually chosen the question is open. Non-commutation for any pair of entirely timelike-separated regions (even one) is not proved here.",
   "The positivity window s0 is existential (from K(0)=0 and K'(0)=2pi B(0)>0); no explicit size and no sign information beyond the window.",
   "The result is about the unbounded smeared Segal fields on the finite-particle domain; nothing about Weyl operators or bounded local algebras. HaagKastler.lean and the HK/LCQFT restatements are untouched; this is a control and decision evidence at the smeared-field level only. No algebra-level locality statement keyed on mere (range-)disjointness is refuted: that also needs the converse Weyl relation (W(f), W(g) fail to commute when Im<f~,g~> is suitably nonzero), and the tree has only the commuting direction (BoseFockSpace.segalUnitaryGroup_commute, for Im = 0). The s920 VERDICTS line-361 parenthetical (Pauli-Jordan commutator nonzero inside the light cone) is checked at the smeared-field level only.",
   "Only the free massive scalar field (each m > 0) is treated.",
   "The headline is existential: some disjoint, causally connected pair fails to commute, not every such pair. freeScalar_noncommuting_of_disjoint_timelike carries only support-disjointness despite its task-fixed name; the timelike, time-order and Im > 0 data live in exists_disjoint_timelike_noncommuting."
  ],
- "uncertainty": "Low for the kernel content (all headline declarations pure kernel; semantic controls compile). The checks used the loop's lean-check.sh against main's prebuilt oleans, not a lake build of a merged tree; the integrator's wrapper build is the binding check. The original 17:29:49 feed event cannot be edited; the correction is a separate event, so readers of the raw feed must read both.",
- "events_emitted": 13,
+ "uncertainty": "Low for the kernel content (all headline declarations pure kernel; semantic controls compile). The checks used the loop's lean-check.sh against main's prebuilt oleans, not a lake build of a merged tree; the integrator's wrapper build is the binding check. The original 17:29:49 feed event cannot be edited; the correction is a separate event, so readers of the raw feed must read both. The 18:23:56 correction was cut at 600 characters by emit.sh; its missing parts are in the 19:15:10 follow-up event, so feed readers must read the 17:29:49, 18:23:56 and 19:15:10 events together. Commit 8d7050a41's message and the 17:24:31 event still carry the unproved 'spatial radius 2 exceeds the time gap s0/4' parenthetical; neither can be edited.",
+ "events_emitted": 14,
  "control_sources": "META/claude-free-scalar-timelike-noncommutation-2026-11-15/controls/ (each mutant as .lean.txt plus its lean-check log; rerun by copying to <worktree>/.scratch-work/<name>.lean after checking the module with --olean)",
  "events": [
   "strategy",
@@ -366,9 +373,10 @@
   "connection (depth 1)",
   "struggle (depth 1; emit.sh flags the type as deprecated in favour of stuck)",
   "proved (local check, pending integration)",
-  "pivot (repair round, 18:23:56): correction of the 17:29:49 'connection' event, which overclaimed an HK/LCQFT-level refutation and that the s920 verdict was 'now checked'",
-  "pattern (repair round): a signature mismatch is not a refutation; semantic controls replace M2/M2b/M4b labels",
-  "code (repair round): repaired module, local check exit 0, pending integration"
+  "pivot (repair round, 18:23:56): correction of the 17:29:49 'connection' event. scripts/emit.sh cuts every non-SVG message at 600 characters, so the stored text ends mid-sentence at 'converse Weyl relation (W(f), W(g)'. What landed is the core retraction (one smeared-field statement refuted; no HK/LCQFT locality axiom keyed on range-disjoint regions refuted). The s920 VERDICTS:361 scoping and the do-not-copy instruction did not land in it; the 19:15:10 discovery event (review round 2) carries them.",
+  "pattern (repair round): a signature mismatch is not a refutation; semantic controls replace M2/M2b/M4b labels (stored text also cut at 600 characters, ending 'uniqueness of de')",
+  "code (repair round): repaired module, local check exit 0, pending integration (stored text also cut at 600 characters)",
+  "discovery (review round 2, 19:15:10, JOURNAL/events/1061/46a173ea-45b2-4d7a-898c-4b369154e663.json, 541 characters including the '||' gloss, channel activity, not truncated): finishes the 18:23:56 correction (converse Weyl relation not in tree; s920 VERDICTS:361 checked only for smeared fields, not for HK/LCQFT nets keyed on range-disjointness; do not copy the 17:29:49 'now kernel-refuted' / 'now checked' wording into records, journal or D13 evidence) and corrects the 17:24:31 discovery event's unproved 'not entirely timelike' parenthetical."
  ],
  "commit_hooks": "Normal hooks ran on commit 8d7050a41 and passed. scripts/sorry-db-guard.sh printed its diagnosis-only WARN (a staged .lean without a staged .sorry-db); .sorry-db is the integrator's canonical store and was not touched.",
  "notes": "The new module adds no sorry and no axiom. It imports only existing modules (ScalarField, PauliJordanTimeEvolution, two Mathlib calculus files, AssertPureKernel). The integrator adds the root import.",
@@ -402,5 +410,36 @@
    }
   ],
   "statements_changed": "None weakened. Two theorems added (exists_timeKernel_neg, not_forall_exists_timeKernel_pos) and two in-file examples; all other changes are docstrings and the module header."
+ },
+ "review_round_2": {
+  "date": "2026-11-15",
+  "statements_changed": "None. No theorem statement, proof or declaration changed; two docstring passages and the receipt changed. No sorry, no axiom added; #print axioms unchanged.",
+  "issues": [
+   {
+    "lens": "kernel",
+    "severity": "minor",
+    "issue": "The 18:23:56 pivot correction was cut at 600 characters by scripts/emit.sh:673, so the s920 VERDICTS:361 scoping and the instruction not to copy the 17:29:49 'now kernel-refuted' / 'now checked' wording never reached the feed; receipt events[10] described the pivot as if they had. The repair-round 'pattern' and 'code' events were cut the same way.",
+    "fix": "Emitted one follow-up event (discovery, 19:15:10, 541 characters with its gloss, ASCII, so under the 600 cut; channel activity, not the lifecycle channel) under investigation id claude-free-scalar-timelike-noncommutation-2026-11-15, finishing the correction: converse Weyl relation not in the tree; s920 VERDICTS:361 checked only for smeared fields, not for HK/LCQFT nets keyed on range-disjointness; do not copy the 17:29:49 wording into records, journal or D13 evidence. Stored event JOURNAL/events/1061/46a173ea-45b2-4d7a-898c-4b369154e663.json checked: message length 541, ends with the full gloss. Receipt events[10] now says the pivot was truncated and that the follow-up carries the s920 and do-not-copy parts; events[11] and events[12] note their truncation; the new event is appended; events_emitted 13 -> 14."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "Header scope bullet 1, the exists_timelike_pair docstring and receipt limitations[0] asserted that the supports are NOT entirely timelike separated. Unproved, and false for s0 >= 16 (time gap above s0/4, spatial separation below 4); s0 is an existential witness with no upper bound.",
+    "fix": "Option (a). All three now say the supports are not shown to be entirely timelike separated, that s0 has no computed bound, that for s0 >= 16 the construction would be entirely timelike separated (marked as an arithmetic remark, not a theorem), and that for the chosen s0 the question is open. The same parenthetical in commit 8d7050a41's message and the 17:24:31 discovery event cannot be edited; the 19:15:10 follow-up event names the 17:24:31 error."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "Same truncation as the kernel-lens issue: the 18:23:56 correction stops at 'converse Weyl relation (W(f), W(g)'; the s920 scoping and do-not-reuse instruction live only in the receipt, while the receipt's events entry said the pivot corrected the s920 claim.",
+    "fix": "Covered by the same single follow-up event and receipt events[10] rewrite as the kernel-lens issue. For records, the integrator can also take the text from receipt limitations[2]."
+   }
+  ],
+  "check": {
+   "command": "lean-check.sh <worktree> PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean",
+   "exit_code": 0,
+   "log": "META/claude-free-scalar-timelike-noncommutation-2026-11-15/controls/round2-check.log",
+   "file_sha256": "0625831db7516d91df6139f85ababf04e92630db3d217f53cbdd31e4256459d5",
+   "lines": 730
+  }
  }
 }
