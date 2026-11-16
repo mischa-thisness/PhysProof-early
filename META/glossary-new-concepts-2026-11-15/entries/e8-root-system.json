@@ -1,0 +1,74 @@
+{
+ "id": "e8-root-system",
+ "title": "E8 root system",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "E₈ root system",
+  "E8 roots",
+  "exceptional root system"
+ ],
+ "match_terms": [
+  "E8 root system",
+  "E8 root systems",
+  "E₈ root system",
+  "E8 roots",
+  "E₈ roots"
+ ],
+ "html": "<p class=\"entry-definition\">The <strong>E8 root system</strong> is a set of 240 vectors spanning $\\mathbb R^8$, all of squared length 2 in the standard normalization. In coordinates it consists of the 112 vectors with two entries $\\pm1$ and six zeros, and the 128 vectors with every entry $\\pm\\tfrac12$ and an even number of minus signs. Reflection in any root maps the set to itself, and $2\\langle\\alpha,\\beta\\rangle/\\langle\\beta,\\beta\\rangle$ is always an integer. It is irreducible and is the root system of the 248-dimensional exceptional simple <a href=\"#lie-group-algebra\">Lie algebra</a> $\\mathfrak e_8$.</p>\n<p class=\"entry-scope\"><code>E8FiniteRoots</code> enumerates the 240 vectors exactly, checks their count, length and simple-reflection closure by kernel evaluation, and proves they span $\\mathbb R^8$. <code>E8RootSystem.pairing</code> makes them a Mathlib <code>RootPairing</code> that is a crystallographic, reduced, irreducible root system. <code>E8SimpleBase</code> gives eight simple roots whose Cartan matrix is Mathlib’s <code>CartanMatrix.E₈</code>; <code>E8CartanGeometry</code> shows it has determinant one and is positive definite.</p>\n<p class=\"entry-scope\">These are finite linear-algebra facts about the root system. Separate Geck-construction modules use it to build a split real Lie algebra of dimension 248 (<code>algebra_dimension</code>) and a compact group; those are further theorems, not part of what the root system is.</p>\n<!--P:e8-root-system--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Picture 240 arrows of equal length in eight dimensions, arranged so that mirroring the whole set in the hyperplane perpendicular to any one arrow returns the same set, and any two arrows meet at one of a few allowed angles. That rigid symmetry lets a finite list of arrows encode a 248-dimensional Lie algebra. The image does not convey the Lie algebra or group constructions, which are separate theorems. Fidelity: 72/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> $(1,-1,0,0,0,0,0,0)$ and $(\\tfrac12,\\dots,\\tfrac12)$ are roots. $(\\tfrac12,\\dots,\\tfrac12,-\\tfrac12)$ is not, because it has exactly one minus sign.</p>\n<p class=\"entry-references\">Source review: <code>E8RootSystem.lean</code>, <code>E8FiniteRoots.lean</code>, <code>E8SimpleBase.lean</code>, <code>E8CartanGeometry.lean</code>, <code>E8GeckRootIdentification.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Defs.lean\" target=\"_blank\" rel=\"noopener\">Mathlib RootSystem/Defs.lean</a>; <a href=\"https://en.wikipedia.org/wiki/E8_(mathematics)\" target=\"_blank\" rel=\"noopener\">E8 (mathematics)</a>.</p><p>Related: <a href=\"#lie-group-algebra\">Lie algebra</a> · <a href=\"#compact-simple-lie-group\">compact simple Lie group</a> · <a href=\"#killing-form\">Killing form</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+  "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+  "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+  "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+  "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-15",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+ },
+ "review": {
+  "date": "2026-11-15",
+  "source_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "source": "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+  "sources": [
+   "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+   "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+   "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+   "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Defs.lean",
+   "https://en.wikipedia.org/wiki/E8_(mathematics)"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "f6110ecb87c299605a1527d8a553b85e54aa3856f3e383f62672e054d7673e0c",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-15/reviews/e8-root-system.json",
+   "sha256": "b805de915ebeafadf745b9f2c40600ea34efe938102b8a63f362c85ea3603a6b"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+    "sha256": "fb7198238767ad7a877fa52f9ab3abff57bde947998ec6b65983eaaeaf45379f"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+    "sha256": "01d686b7f7971baf81a23f0853f94303a66507d3e754835f203fa0699fef38c3"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+    "sha256": "efda4a48e6588034ad478c91fb952847854ae3013cbf8dd6bf436998e813acd8"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+    "sha256": "eae6646a6e79601c8238ac5d05cdb876e5f985a9de49833671787bbef296f914"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+    "sha256": "466d8cd01793ecc5ee4eaff011e44f05d95e6026bc88783107a080365144ad6a"
+   }
+  ]
+ }
+}

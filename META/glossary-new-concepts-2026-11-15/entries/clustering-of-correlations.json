@@ -1,0 +1,90 @@
+{
+ "id": "clustering-of-correlations",
+ "title": "Clustering of correlations (cluster property)",
+ "category": {
+  "id": "sec-physics",
+  "title": "Physics"
+ },
+ "aliases": [
+  "cluster decomposition",
+  "decay of correlations",
+  "truncated correlation decay"
+ ],
+ "match_terms": [
+  "cluster property",
+  "cluster properties",
+  "cluster decomposition property",
+  "cluster decomposition principle",
+  "clustering of correlations",
+  "exponential clustering",
+  "commutation clustering"
+ ],
+ "code_terms": [
+  "HasCommutationClustering"
+ ],
+ "html": "<p class=\"entry-definition\">A state has the <strong>cluster property</strong> when the truncated (connected) correlation $\\omega(A\\,\\alpha_x(B))-\\omega(A)\\,\\omega(B)$ of two observables tends to zero as their separation $x$ grows. <strong>Exponential clustering</strong> asks for a bound $C\\,e^{-\\Delta r}$ at separation $r$; it is expected with a mass gap, while massless particles can give power-law decay.</p>\n<p class=\"entry-scope\">It is not a <a href=\"#cluster-expansion\">cluster expansion</a>, a series method that can prove such decay, and not the cluster states of the GridThreeBoxCluster modules.</p>\n<p class=\"entry-scope\"><code>HKTheory.hasMassGap</code> is, despite its name, an exponential clustering bound in the spacelike interval between two regions, and it is false for the free massive scalar net at every rate (<code>free_scalar_not_hasMassGap</code>). <code>HasCommutationClustering</code> measures separation instead by how long the time translates of one observable commute with the other; the free net satisfies it exactly for $0&lt;\\Delta\\le2\\pi m$ (<code>hasCommutationClustering_iff</code>). The two are logically independent (<code>clustering_hasMassGap_independent</code>).</p>\n<p class=\"entry-scope\"><code>fredenhagen_1985</code> proves Fredenhagen’s abstract theorem: a unit vacuum spanning the zero-energy space, energy spectrum in $\\{0\\}\\cup[m,\\infty)$ with $m&gt;0$, and commutation of $B$ with the time translates of $A$ for $|t|\\le\\tau$ bound their truncated correlation by $e^{-m\\tau}$ times vector norms. It has no regions; deriving the interval from spacelike separation is a separate step. <code>SchwartzEuclideanTwoPoint</code> has a rate-free Euclidean cluster field.</p>\n<!--P:clustering-of-correlations--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Two far-apart experiments become statistically independent: learning one outcome tells you less and less about the other as they separate, and exponential clustering says the leftover dependence shrinks by a fixed factor per unit distance. The picture leaves out operator ordering and the choice of separation measure, which is exactly where the formal predicates differ. Fidelity: 80/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>Commutation.lean</code>, <code>Fredenhagen.lean</code>, <code>HKClustering/Separation.lean</code>, <code>HaagKastler.lean</code>, <code>TubeDensity/Refutation.lean</code>, <code>SchwartzOSTheory.lean</code>, <code>GridThreeBoxClusterControls.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Cluster_decomposition\" target=\"_blank\" rel=\"noopener\">Cluster decomposition</a>.</p><p>Related: <a href=\"#mass-gap\">mass gap</a> · <a href=\"#haag-kastler\">Haag–Kastler net</a> · <a href=\"#correlation\">connected correlation</a> · <a href=\"#spectral-gap\">spectral gap</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+  "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean",
+  "PhysProof/Physics/QFT/HKClustering/Separation.lean",
+  "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+  "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
+  "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean",
+  "PhysProof/Targets/GridThreeBoxClusterControls.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-15",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+ },
+ "review": {
+  "date": "2026-11-15",
+  "source_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "source": "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+  "sources": [
+   "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean",
+   "PhysProof/Physics/QFT/HKClustering/Separation.lean",
+   "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+   "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
+   "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean",
+   "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+   "https://en.wikipedia.org/wiki/Cluster_decomposition"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "8103893102ff0dce03838eaf61809885ba179d129fed63137babb1bb9a6733cd",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-15/reviews/clustering-of-correlations.json",
+   "sha256": "7c3e968f6798ba38e2abf12aad54debdba6a55a28bde0230afbdf7f5384885db"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+    "sha256": "e0fb262da5aa55a30e324f9266eda831c5e7b49052e05d3c8cb1681f02f8b025"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean",
+    "sha256": "80c93bba7104936b2860a08bc9636a5337fff5425e1cc9e62dde95a59c073e73"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/HKClustering/Separation.lean",
+    "sha256": "e148509ca7b3207f8c4c8658a4b245d44e559d304248115900e0bb3c9f4b9181"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+    "sha256": "e48d5848d950c65200c4fc54509a42cd28b505c053cda588f9e22c7e07047f8f"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
+    "sha256": "e54b966433ea53cddff6b1b1714b764912cbb2307f4817de03f6453ea1335167"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean",
+    "sha256": "2541f67c9702de2effbfc3c1e5537f1bd36ecf5f96e008c94ffc3a35d14a69cd"
+   },
+   {
+    "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+    "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b"
+   }
+  ]
+ }
+}

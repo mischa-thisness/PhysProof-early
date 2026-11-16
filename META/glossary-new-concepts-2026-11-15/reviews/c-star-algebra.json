@@ -1,0 +1,80 @@
+{
+ "id": "c-star-algebra",
+ "entry": {
+  "id": "c-star-algebra",
+  "title": "C*-algebra",
+  "category": {
+   "id": "sec-math",
+   "title": "Mathematical foundations"
+  },
+  "aliases": [
+   "C-star algebra",
+   "C⋆-algebra",
+   "operator algebra"
+  ],
+  "match_terms": [
+   "C*-algebra",
+   "C*-algebras",
+   "C⋆-algebra",
+   "C⋆-algebras",
+   "C-star algebra",
+   "C-star algebras"
+  ],
+  "code_terms": [
+   "CStarAlgebra",
+   "NonUnitalCStarAlgebra"
+  ],
+  "html": "<p class=\"entry-definition\">A <strong>C*-algebra</strong> is a complex Banach algebra with an involution $x\\mapsto x^*$ (conjugate-linear, reversing products) satisfying the C*-identity $\\|x^*x\\|=\\|x\\|^2$. Examples are the bounded operators on a <a href=\"#hilbert-space\">Hilbert space</a> and their norm-closed *-subalgebras, and, in the commutative case, the continuous functions vanishing at infinity on a locally compact Hausdorff space. The Gelfand–Naimark theorem says every C*-algebra is isomorphic to a norm-closed *-subalgebra of the bounded operators on some Hilbert space.</p>\n<p class=\"entry-scope\">PhysProof uses Mathlib’s <code>CStarAlgebra</code> and <code>NonUnitalCStarAlgebra</code> classes. A <a href=\"#haag-kastler\">Haag–Kastler net</a> record gives each region a C*-algebra with star-homomorphisms into a global one, which need not be injective. Its vacuum field asks only $\\omega(1)=1$ and $\\operatorname{Re}\\,\\omega(a^*a)\\ge0$; a state also needs $\\omega(a^*a)$ to be real, so the field is weaker than positivity.</p>\n<p class=\"entry-scope\"><code>exists_four_exponentials</code> proves that every element $x$ of a unital C*-algebra is a sum $\\sum_{i=1}^{4} c_i\\,e^{ih_i}$ of four unitary exponentials of self-adjoint elements $h_i$ of the same algebra, with $|c_i|\\le\\|x\\|$, without taking the logarithm of an arbitrary unitary.</p>\n<!--P:c-star-algebra--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Think of every bounded measurement one could make on a quantum system, closed under sums, products, adjoints and norm limits. The C*-identity ties the size of an element to the size of its square x*x, which forces the norm to be determined by the algebra itself. The picture omits non-unital algebras and the fact that the abstract algebra comes before any chosen Hilbert space. Fidelity: 78/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> The complex $n\\times n$ matrices with conjugate transpose and the operator norm form a C*-algebra. With the Frobenius norm instead the C*-identity fails for $n\\ge2$: the identity matrix has $\\|I^*I\\|=\\sqrt n$ but $\\|I\\|^2=n$.</p>\n<p class=\"entry-references\">Source review: <code>HaagKastler.lean</code>, <code>FourExponentialDecomposition.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/CStarAlgebra/Classes.lean\" target=\"_blank\" rel=\"noopener\">Mathlib CStarAlgebra/Classes.lean</a>; <a href=\"https://en.wikipedia.org/wiki/C*-algebra\" target=\"_blank\" rel=\"noopener\">C*-algebra</a>.</p><p>Related: <a href=\"#star-ring\">StarRing</a> · <a href=\"#cfc\">continuous functional calculus</a> · <a href=\"#bounded-unbounded-operator\">bounded operator</a> · <a href=\"#haag-kastler\">Haag–Kastler axioms</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+   "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-15",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+  },
+  "review": {
+   "date": "2026-11-15",
+   "source_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+   "source": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+   "sources": [
+    "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/CStarAlgebra/Classes.lean",
+    "https://en.wikipedia.org/wiki/C*-algebra"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+    "sha256_if_local": "e48d5848d950c65200c4fc54509a42cd28b505c053cda588f9e22c7e07047f8f",
+    "revision_or_access_date": "Git revision b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+    "lines_or_sections": "LocalAlgebraNet (line 615); HKTheory (line 676); vacuum_positive (line 725); vacuum_normalized (line 732); GNS_Hilbert (line 791)",
+    "supports": "Each region and the global algebra carry CStarAlgebra instances; inclusions and embeddings are star-algebra homomorphisms with no injectivity field; vacuum_positive states only 0 <= Re(vacuum (star a * a)), although its docstring also names Im = 0; GNS delegated to Mathlib."
+   },
+   {
+    "path_or_url": "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+    "sha256_if_local": "984b70563476557e35e0cb93646f33db7f18aa2a7d8439dd64299446ec2f5ec8",
+    "revision_or_access_date": "Git revision b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+    "lines_or_sections": "module header; norm_sub_one_lt_two (line 21); exists_four_exponentials_ordered (line 51); exists_four_exponentials (line 104); coefficient_sum_le (line 112); negative_identity_control (line 119)",
+    "supports": "Four-exponential decomposition with coefficient bound |c_i| <= ||x|| in any unital C*-algebra and the excluded-edge control at -1."
+   },
+   {
+    "path_or_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/CStarAlgebra/Classes.lean",
+    "revision_or_access_date": "Accessed 2026-11-15 (fetched in this review)",
+    "lines_or_sections": "module docstring; class NonUnitalCStarAlgebra; class CStarAlgebra",
+    "supports": "Mathlib's C*-algebra classes: complete normed (unital or non-unital) algebra over C with star and the C*-identity via CStarRing; same file as the local Mathlib checkout at lake-manifest revision."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/C*-algebra",
+    "revision_or_access_date": "Accessed 2026-11-15 (fetched in this review)",
+    "lines_or_sections": "lead, abstract characterization, commutative C*-algebras, states",
+    "supports": "Abstract definition with the C*-identity, Gelfand-Naimark representation, C_0(X) examples."
+   }
+  ],
+  "findings": "New entry. General definition matches Mathlib's classes and the fetched reference; the Haag-Kastler usage is scoped to the actual record fields (no injectivity field; vacuum_positive constrains only the real part of vacuum (star a * a), which is weaker than positivity: on C^2 the continuous functional f -> (f1+f2)/2 + i(f1-f2)/2 has value 1 at 1 and nonnegative real part on every a*a, yet takes 1/2 + i/2 at a*a for a = (1,0), so it is not a state; the docstring's Im = 0 clause is not in the field); the four-exponential theorem is quoted with its coefficient bound. Mathlib's expUnitary h is exp(i h), checked in Mathlib/Analysis/CStarAlgebra/Exponential.lean of the local checkout. Repair round (2026-11-15): the Haag-Kastler paragraph was shortened for the reader popup and the logarithm-chart remark dropped from the page (negative_identity_control stays in the evidence); the non-injective embeddings and the weak vacuum_positive field are still stated.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}

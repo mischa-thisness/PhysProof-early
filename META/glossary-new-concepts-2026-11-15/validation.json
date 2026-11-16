@@ -1,0 +1,325 @@
+{
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "existing_entries": 631,
+ "new_entries": 6,
+ "checks": {
+  "ids-are-new": {
+   "ok": true,
+   "detail": []
+  },
+  "match-term-collisions": {
+   "ok": true,
+   "detail": {
+    "collisions": [],
+    "duplicates": [],
+    "terms_checked": 43
+   }
+  },
+  "audit-entries-introduced-errors": {
+   "ok": true,
+   "detail": {
+    "introduced": [],
+    "baseline_errors_environment_only": 3124,
+    "combined_match_terms": 1616,
+    "baseline_match_terms": 1580
+   }
+  },
+  "fragments-count-as-evidence-bound": {
+   "ok": true,
+   "detail": {
+    "bound": [
+     "clustering-of-correlations",
+     "c-star-algebra",
+     "schwartz-space",
+     "forward-tube",
+     "e8-root-system",
+     "quantum-error-correcting-code"
+    ]
+   }
+  },
+  "review-freshness": {
+   "ok": true,
+   "detail": {
+    "clustering-of-correlations": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "c-star-algebra": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "schwartz-space": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "forward-tube": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "e8-root-system": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "quantum-error-correcting-code": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    }
+   }
+  },
+  "snapshots-equal-base": {
+   "ok": true,
+   "detail": []
+  },
+  "popup-definition": {
+   "ok": true,
+   "detail": {
+    "clustering-of-correlations": {
+     "chars": 1720,
+     "has_intuition": false
+    },
+    "c-star-algebra": {
+     "chars": 1598,
+     "has_intuition": false
+    },
+    "schwartz-space": {
+     "chars": 1500,
+     "has_intuition": false
+    },
+    "forward-tube": {
+     "chars": 1716,
+     "has_intuition": false
+    },
+    "e8-root-system": {
+     "chars": 1631,
+     "has_intuition": false
+    },
+    "quantum-error-correcting-code": {
+     "chars": 1716,
+     "has_intuition": false
+    }
+   }
+  },
+  "popup-length-within-base-range": {
+   "ok": true,
+   "detail": {
+    "base_max": 1720,
+    "base_median": 530,
+    "base_p99": 1290,
+    "new": {
+     "clustering-of-correlations": 1720,
+     "c-star-algebra": 1598,
+     "schwartz-space": 1500,
+     "forward-tube": 1716,
+     "e8-root-system": 1631,
+     "quantum-error-correcting-code": 1716
+    }
+   }
+  },
+  "semantic-links": {
+   "ok": true,
+   "detail": []
+  },
+  "code-names-resolve": {
+   "ok": true,
+   "detail": {
+    "unresolved": [],
+    "code_spans_checked": 60
+   }
+  },
+  "prose-module-mentions-bound": {
+   "ok": true,
+   "detail": []
+  },
+  "mutation-controls-all-rejected": {
+   "ok": true,
+   "detail": []
+  },
+  "coverage-proposals": {
+   "ok": true,
+   "detail": {
+    "unknown_terms": [],
+    "hash_mismatch": [],
+    "cleared": [
+     [
+      "unmapped-domain",
+      "",
+      "PhysProof/Analysis/CStarAlgebra"
+     ],
+     [
+      "unmapped-domain",
+      "",
+      "PhysProof/Physics/QFT/FreeField/TubeDensity"
+     ],
+     [
+      "unmapped-domain",
+      "",
+      "PhysProof/Physics/QFT/HKClustering"
+     ]
+    ],
+    "added": [],
+    "hard_coverage_errors_before": 408,
+    "hard_coverage_errors_after": 405
+   }
+  }
+ },
+ "controls": [
+  {
+   "name": "collision-mutant: add 'cluster expansion' to clustering-of-correlations",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "ambiguous-match-term",
+     "term": "cluster-expansion, clustering-of-correlations",
+     "detail": "cluster expansion"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "wording-mutant: forward-tube open->closed cone after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "matching-mutant: add bare 'E8' to e8-root-system after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "receipt-tamper-mutant: QEC receipt disposition edited after hashing (clean copy first)",
+   "expected": "rejected",
+   "observed": {
+    "clean_copy": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "tampered": [
+     "authored review receipt changed",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean",
+     "source snapshot differs from authored evidence: PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+     "source snapshot differs from authored evidence: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+     "source snapshot differs from authored evidence: PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+     "source snapshot differs from authored evidence: PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+     "source snapshots must cover every authored local source",
+     "review source lacks authored evidence: PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+     "review source lacks authored evidence: PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean",
+     "review source lacks authored evidence: PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+     "review source lacks authored evidence: PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+     "review source lacks authored evidence: PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+     "review source lacks authored evidence: PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+     "review source lacks authored evidence: https://en.wikipedia.org/wiki/Quantum_error_correction"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "source-drift-mutant: append a line to ThreeQutritErasureCode.lean",
+   "expected": "rejected",
+   "observed": [
+    "source changed: PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "happy-discharge-mutant: replace the opaque IsPerfectHaPPY in TensorNetwork.lean; QEC review must go stale",
+   "expected": "rejected",
+   "observed": [
+    "source changed: PhysProof/Foundations/Pregeometry/TensorNetwork.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "unbound-mention-mutant: drop TensorNetwork.lean from the QEC snapshots",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "quantum-error-correcting-code",
+     "mention": "HaPPY",
+     "needs_bound_source_matching": "Foundations/Pregeometry/TensorNetwork.lean"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "unbound-mention-mutant: drop TubeDensity/Reduction.lean from the forward-tube snapshots",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "forward-tube",
+     "mention": "TubeDensity",
+     "needs_bound_source_matching": "TubeDensity"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "semantic-mutant: 'mass gap' linked to #spectral-gap",
+   "expected": "rejected",
+   "observed": [
+    [
+     "mass gap",
+     "spectral-gap",
+     "mass-gap",
+     "high"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "length-mutant: repeat one clustering scope paragraph (popup must exceed the base maximum)",
+   "expected": "rejected",
+   "observed": {
+    "chars": 1857,
+    "base_max": 1720
+   },
+   "rejected": true
+  },
+  {
+   "name": "markup-mutant: remove the entry-definition paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "definition-count",
+     "term": "clustering-of-correlations",
+     "detail": "expected exactly one nonempty entry-definition paragraph"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent exists_three_exponentials in c-star-algebra",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "c-star-algebra",
+     "name": "exists_three_exponentials"
+    }
+   ],
+   "rejected": true
+  }
+ ],
+ "corpus_reach": {
+  "clustering-of-correlations": 33,
+  "c-star-algebra": 25,
+  "schwartz-space": 111,
+  "forward-tube": 17,
+  "e8-root-system": 1,
+  "quantum-error-correcting-code": 13
+ },
+ "corpus_files": 1507,
+ "failures": []
+}

@@ -1,0 +1,68 @@
+{
+ "id": "schwartz-space",
+ "title": "Schwartz space (rapidly decreasing test functions)",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "rapidly decreasing functions",
+  "Schwartz test functions",
+  "test-function space"
+ ],
+ "match_terms": [
+  "Schwartz space",
+  "Schwartz spaces",
+  "Schwartz function",
+  "Schwartz functions",
+  "Schwartz test function",
+  "Schwartz test functions",
+  "Schwartz class"
+ ],
+ "code_terms": [
+  "SchwartzMap",
+  "SchwartzSpace4"
+ ],
+ "html": "<p class=\"entry-definition\">The <strong>Schwartz space</strong> $\\mathcal S(\\mathbb R^n)$ consists of smooth functions that, together with all their derivatives, decay faster than every inverse power of $|x|$: every seminorm $\\sup_x |x|^k\\,|D^j f(x)|$ is finite. These seminorms make it a complete metrizable locally convex space, the Fourier transform maps it onto itself, and its continuous dual is the space of tempered <a href=\"#distribution\">distributions</a>.</p>\n<p class=\"entry-scope\">Mathlib’s <code>SchwartzMap E F</code> uses exactly this condition, $\\|x\\|^k\\,\\|D^n f(x)\\|\\le C$ for all $k,n$, with the topology from those seminorms. PhysProof’s Wightman test-function type <code>SchwartzSpace4</code> is the real-valued Schwartz space on four real coordinates, and the Osterwalder–Schrader test spaces <code>Test n</code> are real-valued Schwartz functions on $4n$ coordinates. Complex-valued test functions therefore need an explicit bridge.</p>\n<p class=\"entry-scope\"><code>tendsto_cutoff</code> proves that smooth compactly supported cutoffs of a real Schwartz function on a finite-dimensional real inner-product space converge to it in the full Schwartz topology, not only pointwise. Smoothness and integrability alone do not make a function Schwartz; every derivative must decay rapidly.</p>\n<!--P:schwartz-space--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A Schwartz function is a smooth bump whose tails, and the tails of all its slopes, vanish faster than any polynomial grows, so pairing it with anything of polynomial growth gives a finite answer. That is why such functions serve as probes for tempered distributions. The picture says nothing about the topology, which is part of the definition. Fidelity: 85/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> The Gaussian $e^{-|x|^2}$ is a Schwartz function. On $\\mathbb R$, $1/(1+x^2)$ is smooth and integrable but decays only like $x^{-2}$, so it is not.</p>\n<p class=\"entry-references\">Source review: <code>WightmanAxioms.lean</code>, <code>SchwartzTestFunctions.lean</code>, <code>SchwartzCutoffApproximation.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean\" target=\"_blank\" rel=\"noopener\">Mathlib SchwartzSpace/Basic.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Schwartz_space\" target=\"_blank\" rel=\"noopener\">Schwartz space</a>.</p><p>Related: <a href=\"#distribution\">distribution theory</a> · <a href=\"#wightman\">Wightman axioms</a> · <a href=\"#schwinger-functions\">Schwinger functions</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+  "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+  "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-15",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+ },
+ "review": {
+  "date": "2026-11-15",
+  "source_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "source": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+  "sources": [
+   "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+   "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean",
+   "https://en.wikipedia.org/wiki/Schwartz_space"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "bc8e449799f3c86b62fe1479fb528b4788704195631a9057c878c6e8cacc4426",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-15/reviews/schwartz-space.json",
+   "sha256": "e91be9bd513da823cd2ef26e030fa0b1d75c261be3b210417d35019cae389bb5"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+    "sha256": "5603a891e562bc42ce71578f7f19df3fb70ac87310431c6ddeccc751906255a7"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+    "sha256": "82fa5ae3aa05c94de4c88754a6ec327d00f22f3ddabe9b25de9624108d255651"
+   },
+   {
+    "path": "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean",
+    "sha256": "88c7a04dc97f70afe1025aefbf9d502530b4f8f8e12ff15078fb264082249d2c"
+   }
+  ]
+ }
+}
