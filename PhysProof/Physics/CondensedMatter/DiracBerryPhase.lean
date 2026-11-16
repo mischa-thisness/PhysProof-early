@@ -1140,8 +1140,9 @@ theorem longStep_wilsonLoop :
 /-- Control (the step bound in `dirac_wilsonLoop_angles_arg_odd` is
 load-bearing): with a step of `3π/2` the argument is `0`, not `π`, although the
 angle lift winds once. Geometrically the chord from angle `0` to `3π/2` takes
-the short way round, so the sampled triangle does not encircle the Dirac
-point. -/
+the short way round, so the sampled closed polygon (the segment from angle `0`
+to `3π/2` and back, since the sample at `2π` is the point at angle `0`) does
+not encircle the Dirac point. -/
 theorem longStep_wilsonLoop_arg :
     arg (wilsonLoop (fun j => diracSpinor (longStepAngles j)) 2) = 0 := by
   rw [longStep_wilsonLoop, show (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) by push_cast; ring]

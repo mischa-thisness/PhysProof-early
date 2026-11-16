@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Physics/CondensedMatter/DiracBerryPhase.lean",
-   "sha256": "ea34143ce4f0df1e60160c0ec9cacdd1284f01330e30b06b39c3de9a8ecdc72e",
-   "lines": 1316
+   "sha256": "b7a4599b627786f5ee0c85b33110e2caea2a65c9b66ce9a7f653885e9a688a74",
+   "lines": 1317
   }
  ],
  "checks": [
@@ -17,23 +17,25 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 PhysProof/Physics/CondensedMatter/DiracBerryPhase.lean --olean",
    "exit_code": 0,
    "output_tail": "    (∀ j < N, |θ (j + 1) - θ j| < Real.pi) →\n      θ N = θ 0 + 2 * Real.pi * ↑w →\n        ∀ (v : ℕ → Fin 2 → ℂ),\n          (∀ j ≤ N, 0 < r j) →\n            (∀ j ≤ N, diracHamiltonianK (r j * Real.cos (θ j)) (r j * Real.sin (θ j)) *ᵥ v j = ↑(r j) • v j) →\n              (∀ j ≤ N, overlap (v j) (v j) = 1) → v N = v 0 → (wilsonLoop v N).arg = Real.pi\nmassive_holonomy_physical_eq_neg_one_iff : ∀ (k m : ℝ),\n  cexp (-I * berryPhase (massiveSpinor (massAngle k m))) = -1 ↔ m = 0",
-   "note": "repair round, final state: no errors and no warnings under lean-check.sh (which applies the lakefile leanOptions but not weak.linter.mathlibStandardSet); output is the inline #check lines; all 56 assert_pure_kernel guards pass"
+   "note": "review round 2 rerun on sha256 b7a4599b627786f5ee0c85b33110e2caea2a65c9b66ce9a7f653885e9a688a74: exit 0; the output is 29 lines, all of them the inline #check results, with 0 lines containing 'warning' or 'error' (lean-check.sh applies the lakefile leanOptions but not weak.linter.mathlibStandardSet; see the next entry); all 56 assert_pure_kernel guards pass, since a failing guard is an error"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 .scratch-work/r2/DiracLint.lean  (byte copy of the module with `set_option linter.mathlibStandardSet true` inserted after `set_option autoImplicit false`)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 .scratch-work/r3/DiracLint.lean  (byte copy of the round-2 module with `set_option linter.mathlibStandardSet true` inserted after `set_option autoImplicit false`)",
    "exit_code": 0,
-   "output_tail": ".scratch-work/r2/DiracLint.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!\n.scratch-work/r2/DiracLint.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!\n.scratch-work/r2/DiracLint.lean:11:100: warning: This line exceeds the 100 character limit, please shorten it!\n.scratch-work/r2/DiracLint.lean:34:100: warning: This line exceeds the 100 character limit, please shorten it!",
-   "note": "with the Mathlib standard linter set on, the only warnings are 4 long lines in the @dashboard frontmatter (desc, relevance, ref) and the PLAIN SVG tag (lines 9, 10, 11, 34); the three flexible-simp warnings the review found are gone and no new style warning was introduced"
+   "output_tail": ".scratch-work/r3/DiracLint.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!\n.scratch-work/r3/DiracLint.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!\n.scratch-work/r3/DiracLint.lean:11:100: warning: This line exceeds the 100 character limit, please shorten it!\n.scratch-work/r3/DiracLint.lean:34:100: warning: This line exceeds the 100 character limit, please shorten it!",
+   "note": "review round 2 rerun: exit 0; with the Mathlib standard linter set on, the output is exactly 4 warnings, all long lines in the @dashboard frontmatter (desc, relevance, ref) and the PLAIN SVG tag (lines 9, 10, 11, 34), the same 4 as round 1; no error, and the docstring edit introduced no new warning"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 .scratch-work/r2/Axioms.lean  (import the module; #print axioms for every theorem)",
    "exit_code": 0,
-   "output_tail": "85 theorems; every one depends on exactly [propext, Classical.choice, Quot.sound]"
+   "output_tail": "85 theorems; every one depends on exactly [propext, Classical.choice, Quot.sound]",
+   "note": "review round 2 rerun against the olean rebuilt from the round-2 source by the --olean check above (overlay DiracBerryPhase.olean written 2026-11-15T19:14:24-07:00); 85 '#print axioms' results parsed, 85 with exactly the three standard axioms"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 .scratch-work/r2/Mutants.lean  (2 hypothesis-drop mutants that must fail + 2 refutations that must compile)",
    "exit_code": 1,
-   "output_tail": ".scratch-work/r2/Mutants.lean:10:35: error(lean.unknownIdentifier): Unknown identifier `hstep`\n.scratch-work/r2/Mutants.lean:45:48: error(lean.unknownIdentifier): Unknown identifier `hcl`\n(no error at the refutation examples R1, R2)"
+   "output_tail": ".scratch-work/r2/Mutants.lean:10:35: error(lean.unknownIdentifier): Unknown identifier `hstep`\n.scratch-work/r2/Mutants.lean:45:48: error(lean.unknownIdentifier): Unknown identifier `hcl`\n(no error at the refutation examples R1, R2)",
+   "note": "review round 2 rerun against the rebuilt olean: exit 1, output byte-identical to round 1 (the two hypothesis-drop mutants still fail at the same positions)"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 .scratch-work/Mutants.lean  (2 mutants that must fail + 5 refutation examples that must pass)  [first round, superseded file version]",
@@ -727,5 +729,21 @@
     "fix": "replaced the three flexible simps with simp only (from simp?); rechecked a copy with linter.mathlibStandardSet on: the only remaining warnings are four long frontmatter/SVG lines, kept as in existing modules (e.g. Pauli.lean). The new guard line that exceeded 100 characters was wrapped."
    }
   ]
+ },
+ "review_round_2": {
+  "trigger": "independent verifier findings on head fc0bea7c7 (2 minor, lens: claims)",
+  "fixes": [
+   {
+    "issue": "commit fc0bea7c7 subject \"Graphene's π survives any sampling of any encircling loop; the mass iff now stated in m\" drops the step bound and is false as written: longStep_wilsonLoop_arg samples the unit circle at 0, 3π/2, 2π and proves arg W = 0, not π",
+    "fix": "not amended: docs/COORDINATION.md says to preserve pushed history and not to force-push, and fc0bea7c7 is already on origin, so the branch history is not rewritten. The round-2 commit's message states the correction and gives the corrected subject (\"Graphene's π survives any sampling with steps below π of any encircling loop; the mass iff now stated in m\"). Requested of the integrator, per the issue's own alternative: state the step-bound qualification in the merge commit message. The commit body of fc0bea7c7, the module header, the PLAIN text, the dashboard desc and this receipt already carried the bound.",
+    "status": "handled by the non-rewriting path the issue names; the false subject stays in history until the integrator's merge message qualifies it"
+   },
+   {
+    "issue": "docstring of longStep_wilsonLoop_arg called the sampled polygon a triangle; with samples at 0, 3π/2 and 2π (the same point as 0) it has two distinct vertices, (1,0) and (0,-1), so it is a segment traversed out and back",
+    "fix": "docstring now reads \"so the sampled closed polygon (the segment from angle `0` to `3π/2` and back, since the sample at `2π` is the point at angle `0`) does not encircle the Dirac point\". Docstring-only: no statement, proof or declaration changed; the module grew from 1316 to 1317 lines.",
+    "status": "fixed"
+   }
+  ],
+  "checks": "the module check (--olean), the standard-linter copy, the 85-theorem axiom audit and the mutant file were all rerun on the round-2 source; results are recorded in checks[0..3] above"
  }
 }
