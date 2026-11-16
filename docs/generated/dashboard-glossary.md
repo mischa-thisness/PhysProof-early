@@ -2834,7 +2834,7 @@ Source review needs renewal · source changed: PhysProof/Foundations/Algorithmic
 <details><summary>Intuition and limits</summary><p class="plain-text">Numbering the nodes of a finite expression tree makes its syntax available to arithmetic operations. A numbering definition still needs a separate correctness argument before one can promise lossless decoding.</p></details>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/Metatheory/Soundness.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/Metatheory/Soundness.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/Metatheory/Soundness.lean
 
 ## Recursion / self-reference / diagonalization {#self-reference-diagonalization}
 
@@ -2844,7 +2844,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9
 <p>Source: <code>PhysProof/Foundations/Awareness/Core.lean</code></p>
 
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/Metatheory/Soundness.lean
 
 ## Type theory / dependent type / propositions-as-types {#type-theory}
 
@@ -2863,14 +2863,14 @@ Source review needs renewal · source changed: AGENTS.md
 <p class="entry-references"><a href="https://arxiv.org/abs/2403.14064" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source review needs renewal · source changed: PhysProof/Foundations/Metatheory/Soundness.lean
 
 ## Self-verification chain / kernel-BF bridge {#self-verification-chain}
 
 <p class="entry-definition">The self-verification chain is PhysProof’s intended connection from a formal typechecker through encoded machine execution to a Brainfuck program reproducing the checker’s verdict. In the inspected source, <code>self_verification_chain</code> remains admitted. Its conclusion allows an unconstrained input containing the answer, and a separate theorem demonstrates that an echo program satisfies that conclusion without simulating a checker. The two <code>*_simulable</code> results assert only existence of halting runs. A meaningful simulation needs a pinned input encoding and output-correctness relation; the current unrestricted <code>VEnv</code> cannot inject into finite byte lists, so an appropriate restricted environment type is also required.</p>
 <p><a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/Metatheory/Soundness.lean" rel="noopener" target="_blank">Source: PhysProof/Foundations/Metatheory/Soundness.lean</a></p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9
+Source review needs renewal · source changed: PhysProof/Foundations/Metatheory/Soundness.lean
 
 ## Computable real (Cauchy sequence + modulus) {#computable-real}
 
@@ -3050,7 +3050,7 @@ Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarw
 <p>The theorem requires positive system entropy, a suitable information threshold, a qualifying fragment and the displayed entropy/capacity inequalities. General confinement alone does not supply the capacity premise.</p>
 <p>This is a conditional model theorem. It does not certify actual observers, independent evidence or an unconditional geometric limit on all physical records.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Made the bound about the implemented redundancy quantity rather than a derived count of disjoint physical records.
+Source review needs renewal · source changed: PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean
 
 ## redundancy R {#redundancy}
 
@@ -3285,7 +3285,7 @@ Source review needs renewal · source changed: scripts/build-proof-atlas.py
 <p>Missing or unknown census evidence and malformed dependency rows do not qualify. Nodes with no recorded project-reference edges qualify only when their status is open sorry or axiom carrier; an empty row does not establish that there are no mathematical prerequisites.</p>
 <p>The filter uses the available compiler reference graph and census. It does not establish that all logical prerequisites are shown, that a statement is correct, or that its proof is feasible or can be completed today. A candidate still needs statement and dependency review.</p>
 
-Source reviewed 2026-11-01 at revision 52d9e8eac03e · Reviewed the frontier predicate, trust enum and census producer: require eligible dependency status plus known kernel-pure closure, fail closed on missing evidence, and retain explicit statement, graph-completeness and proof-feasibility limits. Adversarial review also checks complete CSR offset coverage so orphan prefix or trailing edges cannot create a false empty row.
+Source review needs renewal · source changed: scripts/build-proof-atlas.py
 
 ## blueprint stage {#blueprint-stage}
 
@@ -3725,7 +3725,7 @@ Source reviewed 2026-10-11 at revision 1b243a5077a9 · Replaced claims of defini
 <p>A token match establishes presence in that search universe, not that the cited theorem has the claimed type or is proved. Conversely, an absence finding needs review for renames, qualification and missing dependencies.</p>
 <p>It checks whether a catalogue label points to something; checking what that object actually does is a separate task.</p>
 
-Source reviewed 2026-10-11 at revision 1b243a5077a9 · Narrowed absence findings to the searched universe and removed fixed integrity-check position.
+Source review needs renewal · source changed: scripts/lint-name-existence.py
 
 ## session objective {#session-objective}
 
@@ -3904,7 +3904,7 @@ Source review needs renewal · source changed: AGENTS.md; source changed: lake-m
 <p>Source: <code>docs/REPRODUCIBILITY.md</code></p>
 
 
-Source review needs renewal · source changed: docs/REPRODUCIBILITY.md
+Source review needs renewal · source changed: scripts/lake-build.sh; source changed: docs/REPRODUCIBILITY.md
 
 ## Stone's theorem {#stones-theorem}
 
@@ -4136,7 +4136,7 @@ Source review needs renewal · source changed: PhysProof/Physics/GUT/AnomalyCanc
 <p class="entry-references"><a href="https://arxiv.org/abs/2403.14064" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source review needs renewal · source changed: PhysProof/Foundations/Metatheory/Soundness.lean
 
 ## digital-physics bootstrap {#bootstrap}
 
@@ -6095,3 +6095,73 @@ Source review needs renewal · source changed: PhysProof/Physics/QFT/Constructiv
 
 
 Source review needs renewal · source changed: PhysProof/Physics/QFT/Constructive/WilsonBlockResampling.lean; source changed: PhysProof/Physics/QFT/Constructive/WilsonBlockL2.lean
+
+## C*-algebra {#c-star-algebra}
+
+<p class="entry-definition">A <strong>C*-algebra</strong> is a complex Banach algebra with an involution $x\mapsto x^*$ (conjugate-linear, reversing products) satisfying the C*-identity $\|x^*x\|=\|x\|^2$. Examples are the bounded operators on a <a href="#hilbert-space">Hilbert space</a> and their norm-closed *-subalgebras, and, in the commutative case, the continuous functions vanishing at infinity on a locally compact Hausdorff space. The Gelfand–Naimark theorem says every C*-algebra is isomorphic to a norm-closed *-subalgebra of the bounded operators on some Hilbert space.</p>
+<p class="entry-scope">PhysProof uses Mathlib’s <code>CStarAlgebra</code> and <code>NonUnitalCStarAlgebra</code> classes. A <a href="#haag-kastler">Haag–Kastler net</a> record gives each region a C*-algebra with star-homomorphisms into a global one, which need not be injective. Its vacuum field asks only $\omega(1)=1$ and $\operatorname{Re}\,\omega(a^*a)\ge0$; a state also needs $\omega(a^*a)$ to be real, so the field is weaker than positivity.</p>
+<p class="entry-scope"><code>exists_four_exponentials</code> proves that every element $x$ of a unital C*-algebra is a sum $\sum_{i=1}^{4} c_i\,e^{ih_i}$ of four unitary exponentials of self-adjoint elements $h_i$ of the same algebra, with $|c_i|\le\|x\|$, without taking the logarithm of an arbitrary unitary.</p>
+<!--P:c-star-algebra--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Think of every bounded measurement one could make on a quantum system, closed under sums, products, adjoints and norm limits. The C*-identity ties the size of an element to the size of its square x*x, which forces the norm to be determined by the algebra itself. The picture omits non-unital algebras and the fact that the abstract algebra comes before any chosen Hilbert space. Fidelity: 78/100.</p></div></details><!--/P-->
+<p><strong>Example.</strong> The complex $n\times n$ matrices with conjugate transpose and the operator norm form a C*-algebra. With the Frobenius norm instead the C*-identity fails for $n\ge2$: the identity matrix has $\|I^*I\|=\sqrt n$ but $\|I\|^2=n$.</p>
+<p class="entry-references">Source review: <code>HaagKastler.lean</code>, <code>FourExponentialDecomposition.lean</code>; <a href="https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/CStarAlgebra/Classes.lean" target="_blank" rel="noopener">Mathlib CStarAlgebra/Classes.lean</a>; <a href="https://en.wikipedia.org/wiki/C*-algebra" target="_blank" rel="noopener">C*-algebra</a>.</p><p>Related: <a href="#star-ring">StarRing</a> · <a href="#cfc">continuous functional calculus</a> · <a href="#bounded-unbounded-operator">bounded operator</a> · <a href="#haag-kastler">Haag–Kastler axioms</a>.</p>
+
+
+Source reviewed 2026-11-15 at revision b5e30e24cb74 · Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.
+
+## Clustering of correlations (cluster property) {#clustering-of-correlations}
+
+<p class="entry-definition">A state has the <strong>cluster property</strong> when the truncated (connected) correlation $\omega(A\,\alpha_x(B))-\omega(A)\,\omega(B)$ of two observables tends to zero as their separation $x$ grows. <strong>Exponential clustering</strong> asks for a bound $C\,e^{-\Delta r}$ at separation $r$; it is expected with a mass gap, while massless particles can give power-law decay.</p>
+<p class="entry-scope">It is not a <a href="#cluster-expansion">cluster expansion</a>, a series method that can prove such decay, and not the cluster states of the GridThreeBoxCluster modules.</p>
+<p class="entry-scope"><code>HKTheory.hasMassGap</code> is, despite its name, an exponential clustering bound in the spacelike interval between two regions, and it is false for the free massive scalar net at every rate (<code>free_scalar_not_hasMassGap</code>). <code>HasCommutationClustering</code> measures separation instead by how long the time translates of one observable commute with the other; the free net satisfies it exactly for $0&lt;\Delta\le2\pi m$ (<code>hasCommutationClustering_iff</code>). The two are logically independent (<code>clustering_hasMassGap_independent</code>).</p>
+<p class="entry-scope"><code>fredenhagen_1985</code> proves Fredenhagen’s abstract theorem: a unit vacuum spanning the zero-energy space, energy spectrum in $\{0\}\cup[m,\infty)$ with $m&gt;0$, and commutation of $B$ with the time translates of $A$ for $|t|\le\tau$ bound their truncated correlation by $e^{-m\tau}$ times vector norms. It has no regions; deriving the interval from spacelike separation is a separate step. <code>SchwartzEuclideanTwoPoint</code> has a rate-free Euclidean cluster field.</p>
+<!--P:clustering-of-correlations--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Two far-apart experiments become statistically independent: learning one outcome tells you less and less about the other as they separate, and exponential clustering says the leftover dependence shrinks by a fixed factor per unit distance. The picture leaves out operator ordering and the choice of separation measure, which is exactly where the formal predicates differ. Fidelity: 80/100.</p></div></details><!--/P-->
+<p class="entry-references">Source review: <code>Commutation.lean</code>, <code>Fredenhagen.lean</code>, <code>HKClustering/Separation.lean</code>, <code>HaagKastler.lean</code>, <code>TubeDensity/Refutation.lean</code>, <code>SchwartzOSTheory.lean</code>, <code>GridThreeBoxClusterControls.lean</code>; <a href="https://en.wikipedia.org/wiki/Cluster_decomposition" target="_blank" rel="noopener">Cluster decomposition</a>.</p><p>Related: <a href="#mass-gap">mass gap</a> · <a href="#haag-kastler">Haag–Kastler net</a> · <a href="#correlation">connected correlation</a> · <a href="#spectral-gap">spectral gap</a>.</p>
+
+
+Source reviewed 2026-11-15 at revision b5e30e24cb74 · Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.
+
+## E8 root system {#e8-root-system}
+
+<p class="entry-definition">The <strong>E8 root system</strong> is a set of 240 vectors spanning $\mathbb R^8$, all of squared length 2 in the standard normalization. In coordinates it consists of the 112 vectors with two entries $\pm1$ and six zeros, and the 128 vectors with every entry $\pm\tfrac12$ and an even number of minus signs. Reflection in any root maps the set to itself, and $2\langle\alpha,\beta\rangle/\langle\beta,\beta\rangle$ is always an integer. It is irreducible and is the root system of the 248-dimensional exceptional simple <a href="#lie-group-algebra">Lie algebra</a> $\mathfrak e_8$.</p>
+<p class="entry-scope"><code>E8FiniteRoots</code> enumerates the 240 vectors exactly, checks their count, length and simple-reflection closure by kernel evaluation, and proves they span $\mathbb R^8$. <code>E8RootSystem.pairing</code> makes them a Mathlib <code>RootPairing</code> that is a crystallographic, reduced, irreducible root system. <code>E8SimpleBase</code> gives eight simple roots whose Cartan matrix is Mathlib’s <code>CartanMatrix.E₈</code>; <code>E8CartanGeometry</code> shows it has determinant one and is positive definite.</p>
+<p class="entry-scope">These are finite linear-algebra facts about the root system. Separate Geck-construction modules use it to build a split real Lie algebra of dimension 248 (<code>algebra_dimension</code>) and a compact group; those are further theorems, not part of what the root system is.</p>
+<!--P:e8-root-system--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Picture 240 arrows of equal length in eight dimensions, arranged so that mirroring the whole set in the hyperplane perpendicular to any one arrow returns the same set, and any two arrows meet at one of a few allowed angles. That rigid symmetry lets a finite list of arrows encode a 248-dimensional Lie algebra. The image does not convey the Lie algebra or group constructions, which are separate theorems. Fidelity: 72/100.</p></div></details><!--/P-->
+<p><strong>Example.</strong> $(1,-1,0,0,0,0,0,0)$ and $(\tfrac12,\dots,\tfrac12)$ are roots. $(\tfrac12,\dots,\tfrac12,-\tfrac12)$ is not, because it has exactly one minus sign.</p>
+<p class="entry-references">Source review: <code>E8RootSystem.lean</code>, <code>E8FiniteRoots.lean</code>, <code>E8SimpleBase.lean</code>, <code>E8CartanGeometry.lean</code>, <code>E8GeckRootIdentification.lean</code>; <a href="https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Defs.lean" target="_blank" rel="noopener">Mathlib RootSystem/Defs.lean</a>; <a href="https://en.wikipedia.org/wiki/E8_(mathematics)" target="_blank" rel="noopener">E8 (mathematics)</a>.</p><p>Related: <a href="#lie-group-algebra">Lie algebra</a> · <a href="#compact-simple-lie-group">compact simple Lie group</a> · <a href="#killing-form">Killing form</a>.</p>
+
+
+Source reviewed 2026-11-15 at revision b5e30e24cb74 · Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.
+
+## Forward tube (future tube) {#forward-tube}
+
+<p class="entry-definition">The <strong>forward tube</strong> (future tube) of one spacetime variable is the set of complex points $z=x+iy$ whose imaginary part lies in the open forward light cone, $y^0&gt;|\vec y|$; for example $(i,0,0,0)$, while real points lie on its boundary. If the energy-momentum spectrum lies in the closed forward cone, vacuum correlation functions extend analytically from real spacetime into the tube. Several-point versions constrain successive difference variables; conventions, including which part carries the cone, vary.</p>
+<p class="entry-scope">PhysProof’s <code>futureTube</code> is $\{z\in\mathbb C^4:\operatorname{Im}z_0-\|\operatorname{Im}\vec z\|&gt;0\}$. For the free massive scalar field, the vacuum-subtracted correlation of two Fock vectors is holomorphic there (<code>differentiableOn_correlation</code>), bounded on the closed tube by $e^{-2\pi m\sqrt{-\langle\operatorname{Im}z,\operatorname{Im}z\rangle}}$ times the vacuum-removed norms (<code>norm_correlation_le</code>), and has the real translation correlations as boundary values (<code>observableCorrelation_boundary_value</code>). This covers one variable in one model; no general n-point analyticity is proved.</p>
+<p class="entry-scope"><code>WightmanForwardTubeProperty</code> is degenerate: it asks only for some function analytic on an open tube with value $\|\Omega\|^2$ at the origin, which lies outside that tube, so a constant satisfies it and <code>wightman_forward_tube_analyticity_axiom</code> carries no analytic content. The thin timelike tubes of FreeScalarFiniteTubeGeometry and TubeDensity are real spacetime regions, not this tube.</p>
+<!--P:forward-tube--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Shifting time into the imaginary direction turns oscillating phases into decaying weights when energies are nonnegative. The forward tube lets all four coordinates take such imaginary shifts, provided the shift points inside the future light cone, where every allowed energy-momentum still produces decay rather than growth. The picture covers this damping only; boundary values of general Wightman distributions need more than pointwise limits. Fidelity: 75/100.</p></div></details><!--/P-->
+<p class="entry-references">Source review: <code>FreeScalarFutureTubeCorrelation.lean</code>, <code>CPTTheorem.lean</code>, <code>FreeScalarFiniteTubeGeometry.lean</code>, <code>TubeDensity/Reduction.lean</code>; <a href="https://en.wikipedia.org/wiki/Tube_domain" target="_blank" rel="noopener">Tube domain</a>; <a href="https://en.wikipedia.org/wiki/Wightman_axioms" target="_blank" rel="noopener">Wightman axioms</a>.</p><p>Related: <a href="#wightman-functions">Wightman functions</a> · <a href="#analytic-continuation">analytic continuation</a> · <a href="#causal-structure">light cone</a> · <a href="#wick-rotation">Wick rotation</a>.</p>
+
+
+Source reviewed 2026-11-15 at revision b5e30e24cb74 · Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.
+
+## Quantum error-correcting code {#quantum-error-correcting-code}
+
+<p class="entry-definition">A <strong>quantum error-correcting code</strong> encodes the states of a logical system into a subspace, the code space, of a larger physical Hilbert space, usually by an isometry, so that a specified class of errors can be undone: after an allowed error a recovery <a href="#cptp-map">quantum channel</a> returns the original logical state, including its entanglement with any outside reference. An $[[n,k,d]]$ code encodes $k$ logical qubits into $n$ physical qubits with code distance $d$. Erasure, the loss of known subsystems, is one such error model.</p>
+<p class="entry-scope"><code>ThreeQutritErasureCode</code> builds the three-qutrit code $|a\rangle\mapsto 3^{-1/2}\sum_b|b,a+b,a+2b\rangle$ over $\mathbb Z/3$ with an isometric encoder. A fixed decoder on any two shares recovers every logical density matrix and its entanglement with a finite reference (<code>recoverReference_erasure</code>); each single share is maximally mixed, so no one-share decoder exists (<code>no_single_share_decoder</code>).</p>
+<p class="entry-scope"><code>GridThreeBoxClusterDecoder</code> gives a CPTP decoder from three grid sites for a fixed two-dimensional cluster-state code, recovering every logical pure state; a single-site logical Z rules out reading it as distance three (<code>GridThreeBoxClusterLogicalPauli</code>). These are fixed finite codes: no general Knill–Laflamme-type correctability criterion, threshold or fault tolerance is proved, and the <a href="#tensor-network">HaPPY code</a> record’s perfection premise is an opaque Prop supplied by the axiom <code>IsPerfectHaPPY.placeholder</code>.</p>
+<!--P:quantum-error-correcting-code--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Like splitting a secret among three keepers so that any two can rebuild it while any one alone learns nothing, a quantum code spreads information into correlations between subsystems. Unlike a classical backup it cannot copy the state; recovery works because the information was never stored in any single piece. Fidelity: 85/100.</p></div></details><!--/P-->
+<p class="entry-references">Source review: <code>ThreeQutritErasureCode.lean</code>, <code>ThreeQutritOperatorReconstruction.lean</code>, <code>GridThreeBoxClusterDecoder.lean</code>, <code>GridThreeBoxClusterLogicalPauli.lean</code>, <code>GridThreeBoxClusterCodePrivacy.lean</code>, <code>TensorNetwork.lean</code>; <a href="https://en.wikipedia.org/wiki/Quantum_error_correction" target="_blank" rel="noopener">Quantum error correction</a>.</p><p>Related: <a href="#density-operator">partial trace</a> · <a href="#entanglement">entanglement</a> · <a href="#no-cloning">no-cloning theorem</a> · <a href="#tensor-network">tensor network</a>.</p>
+
+
+Source reviewed 2026-11-15 at revision b5e30e24cb74 · Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.
+
+## Schwartz space (rapidly decreasing test functions) {#schwartz-space}
+
+<p class="entry-definition">The <strong>Schwartz space</strong> $\mathcal S(\mathbb R^n)$ consists of smooth functions that, together with all their derivatives, decay faster than every inverse power of $|x|$: every seminorm $\sup_x |x|^k\,|D^j f(x)|$ is finite. These seminorms make it a complete metrizable locally convex space, the Fourier transform maps it onto itself, and its continuous dual is the space of tempered <a href="#distribution">distributions</a>.</p>
+<p class="entry-scope">Mathlib’s <code>SchwartzMap E F</code> uses exactly this condition, $\|x\|^k\,\|D^n f(x)\|\le C$ for all $k,n$, with the topology from those seminorms. PhysProof’s Wightman test-function type <code>SchwartzSpace4</code> is the real-valued Schwartz space on four real coordinates, and the Osterwalder–Schrader test spaces <code>Test n</code> are real-valued Schwartz functions on $4n$ coordinates. Complex-valued test functions therefore need an explicit bridge.</p>
+<p class="entry-scope"><code>tendsto_cutoff</code> proves that smooth compactly supported cutoffs of a real Schwartz function on a finite-dimensional real inner-product space converge to it in the full Schwartz topology, not only pointwise. Smoothness and integrability alone do not make a function Schwartz; every derivative must decay rapidly.</p>
+<!--P:schwartz-space--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">A Schwartz function is a smooth bump whose tails, and the tails of all its slopes, vanish faster than any polynomial grows, so pairing it with anything of polynomial growth gives a finite answer. That is why such functions serve as probes for tempered distributions. The picture says nothing about the topology, which is part of the definition. Fidelity: 85/100.</p></div></details><!--/P-->
+<p><strong>Example.</strong> The Gaussian $e^{-|x|^2}$ is a Schwartz function. On $\mathbb R$, $1/(1+x^2)$ is smooth and integrable but decays only like $x^{-2}$, so it is not.</p>
+<p class="entry-references">Source review: <code>WightmanAxioms.lean</code>, <code>SchwartzTestFunctions.lean</code>, <code>SchwartzCutoffApproximation.lean</code>; <a href="https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean" target="_blank" rel="noopener">Mathlib SchwartzSpace/Basic.lean</a>; <a href="https://en.wikipedia.org/wiki/Schwartz_space" target="_blank" rel="noopener">Schwartz space</a>.</p><p>Related: <a href="#distribution">distribution theory</a> · <a href="#wightman">Wightman axioms</a> · <a href="#schwinger-functions">Schwinger functions</a>.</p>
+
+
+Source reviewed 2026-11-15 at revision b5e30e24cb74 · Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.

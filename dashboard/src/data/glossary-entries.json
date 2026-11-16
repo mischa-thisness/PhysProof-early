@@ -26811,5 +26811,450 @@
         }
       ]
     }
+  },
+  {
+    "id": "c-star-algebra",
+    "title": "C*-algebra",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [
+      "C-star algebra",
+      "C⋆-algebra",
+      "operator algebra"
+    ],
+    "match_terms": [
+      "C*-algebra",
+      "C*-algebras",
+      "C⋆-algebra",
+      "C⋆-algebras",
+      "C-star algebra",
+      "C-star algebras"
+    ],
+    "code_terms": [
+      "CStarAlgebra",
+      "NonUnitalCStarAlgebra"
+    ],
+    "html": "<p class=\"entry-definition\">A <strong>C*-algebra</strong> is a complex Banach algebra with an involution $x\\mapsto x^*$ (conjugate-linear, reversing products) satisfying the C*-identity $\\|x^*x\\|=\\|x\\|^2$. Examples are the bounded operators on a <a href=\"#hilbert-space\">Hilbert space</a> and their norm-closed *-subalgebras, and, in the commutative case, the continuous functions vanishing at infinity on a locally compact Hausdorff space. The Gelfand–Naimark theorem says every C*-algebra is isomorphic to a norm-closed *-subalgebra of the bounded operators on some Hilbert space.</p>\n<p class=\"entry-scope\">PhysProof uses Mathlib’s <code>CStarAlgebra</code> and <code>NonUnitalCStarAlgebra</code> classes. A <a href=\"#haag-kastler\">Haag–Kastler net</a> record gives each region a C*-algebra with star-homomorphisms into a global one, which need not be injective. Its vacuum field asks only $\\omega(1)=1$ and $\\operatorname{Re}\\,\\omega(a^*a)\\ge0$; a state also needs $\\omega(a^*a)$ to be real, so the field is weaker than positivity.</p>\n<p class=\"entry-scope\"><code>exists_four_exponentials</code> proves that every element $x$ of a unital C*-algebra is a sum $\\sum_{i=1}^{4} c_i\\,e^{ih_i}$ of four unitary exponentials of self-adjoint elements $h_i$ of the same algebra, with $|c_i|\\le\\|x\\|$, without taking the logarithm of an arbitrary unitary.</p>\n<!--P:c-star-algebra--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Think of every bounded measurement one could make on a quantum system, closed under sums, products, adjoints and norm limits. The C*-identity ties the size of an element to the size of its square x*x, which forces the norm to be determined by the algebra itself. The picture omits non-unital algebras and the fact that the abstract algebra comes before any chosen Hilbert space. Fidelity: 78/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> The complex $n\\times n$ matrices with conjugate transpose and the operator norm form a C*-algebra. With the Frobenius norm instead the C*-identity fails for $n\\ge2$: the identity matrix has $\\|I^*I\\|=\\sqrt n$ but $\\|I\\|^2=n$.</p>\n<p class=\"entry-references\">Source review: <code>HaagKastler.lean</code>, <code>FourExponentialDecomposition.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/CStarAlgebra/Classes.lean\" target=\"_blank\" rel=\"noopener\">Mathlib CStarAlgebra/Classes.lean</a>; <a href=\"https://en.wikipedia.org/wiki/C*-algebra\" target=\"_blank\" rel=\"noopener\">C*-algebra</a>.</p><p>Related: <a href=\"#star-ring\">StarRing</a> · <a href=\"#cfc\">continuous functional calculus</a> · <a href=\"#bounded-unbounded-operator\">bounded operator</a> · <a href=\"#haag-kastler\">Haag–Kastler axioms</a>.</p>\n",
+    "source_references": [
+      "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-11-15",
+      "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+    },
+    "review": {
+      "date": "2026-11-15",
+      "source_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+      "source": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "sources": [
+        "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+        "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/CStarAlgebra/Classes.lean",
+        "https://en.wikipedia.org/wiki/C*-algebra"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+      "schema_version": 2,
+      "content_sha256": "c8065f082571b2c5079b2ffe80cc16f74a2ff24def37937c53bf1240fa8daf58",
+      "receipt": {
+        "path": "META/glossary-new-concepts-2026-11-15/reviews/c-star-algebra.json",
+        "sha256": "1d9c1479798126b74023d66f30cdb876b46c4a1b8272f9c97c7ba33236e1b19b"
+      },
+      "source_snapshots": [
+        {
+          "path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+          "sha256": "e48d5848d950c65200c4fc54509a42cd28b505c053cda588f9e22c7e07047f8f"
+        },
+        {
+          "path": "PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean",
+          "sha256": "984b70563476557e35e0cb93646f33db7f18aa2a7d8439dd64299446ec2f5ec8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "clustering-of-correlations",
+    "title": "Clustering of correlations (cluster property)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [
+      "cluster decomposition",
+      "decay of correlations",
+      "truncated correlation decay"
+    ],
+    "match_terms": [
+      "cluster property",
+      "cluster properties",
+      "cluster decomposition property",
+      "cluster decomposition principle",
+      "clustering of correlations",
+      "exponential clustering",
+      "commutation clustering"
+    ],
+    "code_terms": [
+      "HasCommutationClustering"
+    ],
+    "html": "<p class=\"entry-definition\">A state has the <strong>cluster property</strong> when the truncated (connected) correlation $\\omega(A\\,\\alpha_x(B))-\\omega(A)\\,\\omega(B)$ of two observables tends to zero as their separation $x$ grows. <strong>Exponential clustering</strong> asks for a bound $C\\,e^{-\\Delta r}$ at separation $r$; it is expected with a mass gap, while massless particles can give power-law decay.</p>\n<p class=\"entry-scope\">It is not a <a href=\"#cluster-expansion\">cluster expansion</a>, a series method that can prove such decay, and not the cluster states of the GridThreeBoxCluster modules.</p>\n<p class=\"entry-scope\"><code>HKTheory.hasMassGap</code> is, despite its name, an exponential clustering bound in the spacelike interval between two regions, and it is false for the free massive scalar net at every rate (<code>free_scalar_not_hasMassGap</code>). <code>HasCommutationClustering</code> measures separation instead by how long the time translates of one observable commute with the other; the free net satisfies it exactly for $0&lt;\\Delta\\le2\\pi m$ (<code>hasCommutationClustering_iff</code>). The two are logically independent (<code>clustering_hasMassGap_independent</code>).</p>\n<p class=\"entry-scope\"><code>fredenhagen_1985</code> proves Fredenhagen’s abstract theorem: a unit vacuum spanning the zero-energy space, energy spectrum in $\\{0\\}\\cup[m,\\infty)$ with $m&gt;0$, and commutation of $B$ with the time translates of $A$ for $|t|\\le\\tau$ bound their truncated correlation by $e^{-m\\tau}$ times vector norms. It has no regions; deriving the interval from spacelike separation is a separate step. <code>SchwartzEuclideanTwoPoint</code> has a rate-free Euclidean cluster field.</p>\n<!--P:clustering-of-correlations--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Two far-apart experiments become statistically independent: learning one outcome tells you less and less about the other as they separate, and exponential clustering says the leftover dependence shrinks by a fixed factor per unit distance. The picture leaves out operator ordering and the choice of separation measure, which is exactly where the formal predicates differ. Fidelity: 80/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>Commutation.lean</code>, <code>Fredenhagen.lean</code>, <code>HKClustering/Separation.lean</code>, <code>HaagKastler.lean</code>, <code>TubeDensity/Refutation.lean</code>, <code>SchwartzOSTheory.lean</code>, <code>GridThreeBoxClusterControls.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Cluster_decomposition\" target=\"_blank\" rel=\"noopener\">Cluster decomposition</a>.</p><p>Related: <a href=\"#mass-gap\">mass gap</a> · <a href=\"#haag-kastler\">Haag–Kastler net</a> · <a href=\"#correlation\">connected correlation</a> · <a href=\"#spectral-gap\">spectral gap</a>.</p>\n",
+    "source_references": [
+      "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+      "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean",
+      "PhysProof/Physics/QFT/HKClustering/Separation.lean",
+      "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
+      "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean",
+      "PhysProof/Targets/GridThreeBoxClusterControls.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-11-15",
+      "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+    },
+    "review": {
+      "date": "2026-11-15",
+      "source_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+      "source": "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean",
+        "PhysProof/Physics/QFT/HKClustering/Separation.lean",
+        "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+        "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
+        "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean",
+        "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+        "https://en.wikipedia.org/wiki/Cluster_decomposition"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+      "schema_version": 2,
+      "content_sha256": "8103893102ff0dce03838eaf61809885ba179d129fed63137babb1bb9a6733cd",
+      "receipt": {
+        "path": "META/glossary-new-concepts-2026-11-15/reviews/clustering-of-correlations.json",
+        "sha256": "7c3e968f6798ba38e2abf12aad54debdba6a55a28bde0230afbdf7f5384885db"
+      },
+      "source_snapshots": [
+        {
+          "path": "PhysProof/Physics/QFT/HKClustering/Commutation.lean",
+          "sha256": "e0fb262da5aa55a30e324f9266eda831c5e7b49052e05d3c8cb1681f02f8b025"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/HKClustering/Fredenhagen.lean",
+          "sha256": "80c93bba7104936b2860a08bc9636a5337fff5425e1cc9e62dde95a59c073e73"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/HKClustering/Separation.lean",
+          "sha256": "e148509ca7b3207f8c4c8658a4b245d44e559d304248115900e0bb3c9f4b9181"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+          "sha256": "e48d5848d950c65200c4fc54509a42cd28b505c053cda588f9e22c7e07047f8f"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Refutation.lean",
+          "sha256": "e54b966433ea53cddff6b1b1714b764912cbb2307f4817de03f6453ea1335167"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/Axioms/SchwartzOSTheory.lean",
+          "sha256": "2541f67c9702de2effbfc3c1e5537f1bd36ecf5f96e008c94ffc3a35d14a69cd"
+        },
+        {
+          "path": "PhysProof/Targets/GridThreeBoxClusterControls.lean",
+          "sha256": "3b509cce1af60dbc7d27e18b0e94571648a8125616a0f710eb1ba8698dd29c0b"
+        }
+      ]
+    }
+  },
+  {
+    "id": "e8-root-system",
+    "title": "E8 root system",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [
+      "E₈ root system",
+      "E8 roots",
+      "exceptional root system"
+    ],
+    "match_terms": [
+      "E8 root system",
+      "E8 root systems",
+      "E₈ root system",
+      "E8 roots",
+      "E₈ roots"
+    ],
+    "html": "<p class=\"entry-definition\">The <strong>E8 root system</strong> is a set of 240 vectors spanning $\\mathbb R^8$, all of squared length 2 in the standard normalization. In coordinates it consists of the 112 vectors with two entries $\\pm1$ and six zeros, and the 128 vectors with every entry $\\pm\\tfrac12$ and an even number of minus signs. Reflection in any root maps the set to itself, and $2\\langle\\alpha,\\beta\\rangle/\\langle\\beta,\\beta\\rangle$ is always an integer. It is irreducible and is the root system of the 248-dimensional exceptional simple <a href=\"#lie-group-algebra\">Lie algebra</a> $\\mathfrak e_8$.</p>\n<p class=\"entry-scope\"><code>E8FiniteRoots</code> enumerates the 240 vectors exactly, checks their count, length and simple-reflection closure by kernel evaluation, and proves they span $\\mathbb R^8$. <code>E8RootSystem.pairing</code> makes them a Mathlib <code>RootPairing</code> that is a crystallographic, reduced, irreducible root system. <code>E8SimpleBase</code> gives eight simple roots whose Cartan matrix is Mathlib’s <code>CartanMatrix.E₈</code>; <code>E8CartanGeometry</code> shows it has determinant one and is positive definite.</p>\n<p class=\"entry-scope\">These are finite linear-algebra facts about the root system. Separate Geck-construction modules use it to build a split real Lie algebra of dimension 248 (<code>algebra_dimension</code>) and a compact group; those are further theorems, not part of what the root system is.</p>\n<!--P:e8-root-system--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Picture 240 arrows of equal length in eight dimensions, arranged so that mirroring the whole set in the hyperplane perpendicular to any one arrow returns the same set, and any two arrows meet at one of a few allowed angles. That rigid symmetry lets a finite list of arrows encode a 248-dimensional Lie algebra. The image does not convey the Lie algebra or group constructions, which are separate theorems. Fidelity: 72/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> $(1,-1,0,0,0,0,0,0)$ and $(\\tfrac12,\\dots,\\tfrac12)$ are roots. $(\\tfrac12,\\dots,\\tfrac12,-\\tfrac12)$ is not, because it has exactly one minus sign.</p>\n<p class=\"entry-references\">Source review: <code>E8RootSystem.lean</code>, <code>E8FiniteRoots.lean</code>, <code>E8SimpleBase.lean</code>, <code>E8CartanGeometry.lean</code>, <code>E8GeckRootIdentification.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Defs.lean\" target=\"_blank\" rel=\"noopener\">Mathlib RootSystem/Defs.lean</a>; <a href=\"https://en.wikipedia.org/wiki/E8_(mathematics)\" target=\"_blank\" rel=\"noopener\">E8 (mathematics)</a>.</p><p>Related: <a href=\"#lie-group-algebra\">Lie algebra</a> · <a href=\"#compact-simple-lie-group\">compact simple Lie group</a> · <a href=\"#killing-form\">Killing form</a>.</p>\n",
+    "source_references": [
+      "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+      "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+      "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+      "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+      "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-11-15",
+      "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+    },
+    "review": {
+      "date": "2026-11-15",
+      "source_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+      "source": "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+      "sources": [
+        "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+        "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+        "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+        "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+        "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Defs.lean",
+        "https://en.wikipedia.org/wiki/E8_(mathematics)"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+      "schema_version": 2,
+      "content_sha256": "f6110ecb87c299605a1527d8a553b85e54aa3856f3e383f62672e054d7673e0c",
+      "receipt": {
+        "path": "META/glossary-new-concepts-2026-11-15/reviews/e8-root-system.json",
+        "sha256": "b805de915ebeafadf745b9f2c40600ea34efe938102b8a63f362c85ea3603a6b"
+      },
+      "source_snapshots": [
+        {
+          "path": "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+          "sha256": "fb7198238767ad7a877fa52f9ab3abff57bde947998ec6b65983eaaeaf45379f"
+        },
+        {
+          "path": "PhysProof/Algebra/LieGroup/E8FiniteRoots.lean",
+          "sha256": "01d686b7f7971baf81a23f0853f94303a66507d3e754835f203fa0699fef38c3"
+        },
+        {
+          "path": "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+          "sha256": "efda4a48e6588034ad478c91fb952847854ae3013cbf8dd6bf436998e813acd8"
+        },
+        {
+          "path": "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+          "sha256": "eae6646a6e79601c8238ac5d05cdb876e5f985a9de49833671787bbef296f914"
+        },
+        {
+          "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+          "sha256": "466d8cd01793ecc5ee4eaff011e44f05d95e6026bc88783107a080365144ad6a"
+        }
+      ]
+    }
+  },
+  {
+    "id": "forward-tube",
+    "title": "Forward tube (future tube)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [
+      "future tube",
+      "tube domain",
+      "complexified spacetime"
+    ],
+    "match_terms": [
+      "forward tube",
+      "forward tubes",
+      "future tube",
+      "future tubes"
+    ],
+    "code_terms": [
+      "futureTube",
+      "WightmanForwardTubeProperty"
+    ],
+    "html": "<p class=\"entry-definition\">The <strong>forward tube</strong> (future tube) of one spacetime variable is the set of complex points $z=x+iy$ whose imaginary part lies in the open forward light cone, $y^0&gt;|\\vec y|$; for example $(i,0,0,0)$, while real points lie on its boundary. If the energy-momentum spectrum lies in the closed forward cone, vacuum correlation functions extend analytically from real spacetime into the tube. Several-point versions constrain successive difference variables; conventions, including which part carries the cone, vary.</p>\n<p class=\"entry-scope\">PhysProof’s <code>futureTube</code> is $\\{z\\in\\mathbb C^4:\\operatorname{Im}z_0-\\|\\operatorname{Im}\\vec z\\|&gt;0\\}$. For the free massive scalar field, the vacuum-subtracted correlation of two Fock vectors is holomorphic there (<code>differentiableOn_correlation</code>), bounded on the closed tube by $e^{-2\\pi m\\sqrt{-\\langle\\operatorname{Im}z,\\operatorname{Im}z\\rangle}}$ times the vacuum-removed norms (<code>norm_correlation_le</code>), and has the real translation correlations as boundary values (<code>observableCorrelation_boundary_value</code>). This covers one variable in one model; no general n-point analyticity is proved.</p>\n<p class=\"entry-scope\"><code>WightmanForwardTubeProperty</code> is degenerate: it asks only for some function analytic on an open tube with value $\\|\\Omega\\|^2$ at the origin, which lies outside that tube, so a constant satisfies it and <code>wightman_forward_tube_analyticity_axiom</code> carries no analytic content. The thin timelike tubes of FreeScalarFiniteTubeGeometry and TubeDensity are real spacetime regions, not this tube.</p>\n<!--P:forward-tube--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Shifting time into the imaginary direction turns oscillating phases into decaying weights when energies are nonnegative. The forward tube lets all four coordinates take such imaginary shifts, provided the shift points inside the future light cone, where every allowed energy-momentum still produces decay rather than growth. The picture covers this damping only; boundary values of general Wightman distributions need more than pointwise limits. Fidelity: 75/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>FreeScalarFutureTubeCorrelation.lean</code>, <code>CPTTheorem.lean</code>, <code>FreeScalarFiniteTubeGeometry.lean</code>, <code>TubeDensity/Reduction.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Tube_domain\" target=\"_blank\" rel=\"noopener\">Tube domain</a>; <a href=\"https://en.wikipedia.org/wiki/Wightman_axioms\" target=\"_blank\" rel=\"noopener\">Wightman axioms</a>.</p><p>Related: <a href=\"#wightman-functions\">Wightman functions</a> · <a href=\"#analytic-continuation\">analytic continuation</a> · <a href=\"#causal-structure\">light cone</a> · <a href=\"#wick-rotation\">Wick rotation</a>.</p>\n",
+    "source_references": [
+      "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+      "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+      "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-11-15",
+      "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+    },
+    "review": {
+      "date": "2026-11-15",
+      "source_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+      "source": "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+        "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean",
+        "https://en.wikipedia.org/wiki/Tube_domain",
+        "https://en.wikipedia.org/wiki/Wightman_axioms"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+      "schema_version": 2,
+      "content_sha256": "1aa7a4e4f01ed36e9941c4f649a7e3223a2dff1681e5593d24a4b2b4916c7407",
+      "receipt": {
+        "path": "META/glossary-new-concepts-2026-11-15/reviews/forward-tube.json",
+        "sha256": "9b9a2998b072aaa7da113bafe97348e138aa92edc9657b3c7635f0140d3a94d3"
+      },
+      "source_snapshots": [
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+          "sha256": "855766aba4a5782db365ba81b8d241fa6a4d0dcd9e5fb97425bd887929268ee7"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+          "sha256": "2176d1c065d528ec9c2c5663fc6539f8c5202e0999b75a131da80a9aa93ce953"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+          "sha256": "2391a2ab33429035c5b8d110f4328172e9ba48cfc64d3edad86ad7f57e7299ab"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean",
+          "sha256": "b6d4e747445beb6d5a3d76a184aba0c4b5ea2344be42846098942297666ce1ec"
+        }
+      ]
+    }
+  },
+  {
+    "id": "quantum-error-correcting-code",
+    "title": "Quantum error-correcting code",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "quantum code",
+      "code space",
+      "erasure code"
+    ],
+    "match_terms": [
+      "quantum error-correcting code",
+      "quantum error-correcting codes",
+      "quantum error correction",
+      "quantum error-correction",
+      "QECC",
+      "code subspace",
+      "code subspaces"
+    ],
+    "html": "<p class=\"entry-definition\">A <strong>quantum error-correcting code</strong> encodes the states of a logical system into a subspace, the code space, of a larger physical Hilbert space, usually by an isometry, so that a specified class of errors can be undone: after an allowed error a recovery <a href=\"#cptp-map\">quantum channel</a> returns the original logical state, including its entanglement with any outside reference. An $[[n,k,d]]$ code encodes $k$ logical qubits into $n$ physical qubits with code distance $d$. Erasure, the loss of known subsystems, is one such error model.</p>\n<p class=\"entry-scope\"><code>ThreeQutritErasureCode</code> builds the three-qutrit code $|a\\rangle\\mapsto 3^{-1/2}\\sum_b|b,a+b,a+2b\\rangle$ over $\\mathbb Z/3$ with an isometric encoder. A fixed decoder on any two shares recovers every logical density matrix and its entanglement with a finite reference (<code>recoverReference_erasure</code>); each single share is maximally mixed, so no one-share decoder exists (<code>no_single_share_decoder</code>).</p>\n<p class=\"entry-scope\"><code>GridThreeBoxClusterDecoder</code> gives a CPTP decoder from three grid sites for a fixed two-dimensional cluster-state code, recovering every logical pure state; a single-site logical Z rules out reading it as distance three (<code>GridThreeBoxClusterLogicalPauli</code>). These are fixed finite codes: no general Knill–Laflamme-type correctability criterion, threshold or fault tolerance is proved, and the <a href=\"#tensor-network\">HaPPY code</a> record’s perfection premise is an opaque Prop supplied by the axiom <code>IsPerfectHaPPY.placeholder</code>.</p>\n<!--P:quantum-error-correcting-code--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Like splitting a secret among three keepers so that any two can rebuild it while any one alone learns nothing, a quantum code spreads information into correlations between subsystems. Unlike a classical backup it cannot copy the state; recovery works because the information was never stored in any single piece. Fidelity: 85/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>ThreeQutritErasureCode.lean</code>, <code>ThreeQutritOperatorReconstruction.lean</code>, <code>GridThreeBoxClusterDecoder.lean</code>, <code>GridThreeBoxClusterLogicalPauli.lean</code>, <code>GridThreeBoxClusterCodePrivacy.lean</code>, <code>TensorNetwork.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Quantum_error_correction\" target=\"_blank\" rel=\"noopener\">Quantum error correction</a>.</p><p>Related: <a href=\"#density-operator\">partial trace</a> · <a href=\"#entanglement\">entanglement</a> · <a href=\"#no-cloning\">no-cloning theorem</a> · <a href=\"#tensor-network\">tensor network</a>.</p>\n",
+    "source_references": [
+      "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+      "PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean",
+      "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+      "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+      "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+      "PhysProof/Foundations/Pregeometry/TensorNetwork.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-11-15",
+      "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+    },
+    "review": {
+      "date": "2026-11-15",
+      "source_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+      "source": "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+      "sources": [
+        "PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean",
+        "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+        "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+        "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+        "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+        "https://en.wikipedia.org/wiki/Quantum_error_correction"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+      "schema_version": 2,
+      "content_sha256": "0bb88957e2b6610d8ddd30bc68760439e628bc5543b94d17d7acc9bb5a080fbb",
+      "receipt": {
+        "path": "META/glossary-new-concepts-2026-11-15/reviews/quantum-error-correcting-code.json",
+        "sha256": "e3b159ebd416bc49cbec5fe4e94b40d1088273d5a058e6696fad8626850052ad"
+      },
+      "source_snapshots": [
+        {
+          "path": "PhysProof/Foundations/Pregeometry/ThreeQutritErasureCode.lean",
+          "sha256": "2faa838b1b77bbe592487b694096de5c748c5aa1df951a2a0e267309a52dc2f5"
+        },
+        {
+          "path": "PhysProof/Foundations/Pregeometry/ThreeQutritOperatorReconstruction.lean",
+          "sha256": "3996730cc7d209af5ac5f974706954288475181eb8efb6f7db4d78b246cc6b4c"
+        },
+        {
+          "path": "PhysProof/Targets/GridThreeBoxClusterDecoder.lean",
+          "sha256": "71a74c51011c3d94f9ad4a2b03bbc881c74950a1d222d690de221c1735ad806d"
+        },
+        {
+          "path": "PhysProof/Targets/GridThreeBoxClusterLogicalPauli.lean",
+          "sha256": "ac38fd9ed46638c5ff8d72eadda4f53e6349accc64d8c88a3db5bd656a14dbda"
+        },
+        {
+          "path": "PhysProof/Targets/GridThreeBoxClusterCodePrivacy.lean",
+          "sha256": "b11642ab05416cad7e99a311d5b60db71afc568dc88dd35311c044feccadd6b8"
+        },
+        {
+          "path": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+          "sha256": "33b0bc0c807a466b35f69ee93c93505f8a34eb9e1bd462e441dcd074ec9abfb4"
+        }
+      ]
+    }
+  },
+  {
+    "id": "schwartz-space",
+    "title": "Schwartz space (rapidly decreasing test functions)",
+    "category": {
+      "id": "sec-math",
+      "title": "Mathematical foundations"
+    },
+    "aliases": [
+      "rapidly decreasing functions",
+      "Schwartz test functions",
+      "test-function space"
+    ],
+    "match_terms": [
+      "Schwartz space",
+      "Schwartz spaces",
+      "Schwartz function",
+      "Schwartz functions",
+      "Schwartz test function",
+      "Schwartz test functions",
+      "Schwartz class"
+    ],
+    "code_terms": [
+      "SchwartzMap",
+      "SchwartzSpace4"
+    ],
+    "html": "<p class=\"entry-definition\">The <strong>Schwartz space</strong> $\\mathcal S(\\mathbb R^n)$ consists of smooth functions that, together with all their derivatives, decay faster than every inverse power of $|x|$: every seminorm $\\sup_x |x|^k\\,|D^j f(x)|$ is finite. These seminorms make it a complete metrizable locally convex space, the Fourier transform maps it onto itself, and its continuous dual is the space of tempered <a href=\"#distribution\">distributions</a>.</p>\n<p class=\"entry-scope\">Mathlib’s <code>SchwartzMap E F</code> uses exactly this condition, $\\|x\\|^k\\,\\|D^n f(x)\\|\\le C$ for all $k,n$, with the topology from those seminorms. PhysProof’s Wightman test-function type <code>SchwartzSpace4</code> is the real-valued Schwartz space on four real coordinates, and the Osterwalder–Schrader test spaces <code>Test n</code> are real-valued Schwartz functions on $4n$ coordinates. Complex-valued test functions therefore need an explicit bridge.</p>\n<p class=\"entry-scope\"><code>tendsto_cutoff</code> proves that smooth compactly supported cutoffs of a real Schwartz function on a finite-dimensional real inner-product space converge to it in the full Schwartz topology, not only pointwise. Smoothness and integrability alone do not make a function Schwartz; every derivative must decay rapidly.</p>\n<!--P:schwartz-space--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A Schwartz function is a smooth bump whose tails, and the tails of all its slopes, vanish faster than any polynomial grows, so pairing it with anything of polynomial growth gives a finite answer. That is why such functions serve as probes for tempered distributions. The picture says nothing about the topology, which is part of the definition. Fidelity: 85/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> The Gaussian $e^{-|x|^2}$ is a Schwartz function. On $\\mathbb R$, $1/(1+x^2)$ is smooth and integrable but decays only like $x^{-2}$, so it is not.</p>\n<p class=\"entry-references\">Source review: <code>WightmanAxioms.lean</code>, <code>SchwartzTestFunctions.lean</code>, <code>SchwartzCutoffApproximation.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean\" target=\"_blank\" rel=\"noopener\">Mathlib SchwartzSpace/Basic.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Schwartz_space\" target=\"_blank\" rel=\"noopener\">Schwartz space</a>.</p><p>Related: <a href=\"#distribution\">distribution theory</a> · <a href=\"#wightman\">Wightman axioms</a> · <a href=\"#schwinger-functions\">Schwinger functions</a>.</p>\n",
+    "source_references": [
+      "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+      "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-11-15",
+      "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+    },
+    "review": {
+      "date": "2026-11-15",
+      "source_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+      "source": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "sources": [
+        "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+        "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean",
+        "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean",
+        "https://en.wikipedia.org/wiki/Schwartz_space"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-15 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+      "schema_version": 2,
+      "content_sha256": "bc8e449799f3c86b62fe1479fb528b4788704195631a9057c878c6e8cacc4426",
+      "receipt": {
+        "path": "META/glossary-new-concepts-2026-11-15/reviews/schwartz-space.json",
+        "sha256": "e91be9bd513da823cd2ef26e030fa0b1d75c261be3b210417d35019cae389bb5"
+      },
+      "source_snapshots": [
+        {
+          "path": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+          "sha256": "5603a891e562bc42ce71578f7f19df3fb70ac87310431c6ddeccc751906255a7"
+        },
+        {
+          "path": "PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean",
+          "sha256": "82fa5ae3aa05c94de4c88754a6ec327d00f22f3ddabe9b25de9624108d255651"
+        },
+        {
+          "path": "PhysProof/Analysis/Distribution/SchwartzCutoffApproximation.lean",
+          "sha256": "88c7a04dc97f70afe1025aefbf9d502530b4f8f8e12ff15078fb264082249d2c"
+        }
+      ]
+    }
   }
 ]
