@@ -1,0 +1,202 @@
+{
+ "task": "claude-glossary-review-analysis-misc-2026-11-15",
+ "item": "glossary-review-analysis-misc",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/glossary-review-analysis-misc-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "glossary data review (META JSON only; no Lean, no lean-check)",
+ "files": [
+  {
+   "path": "META/glossary-module-review-2026-11-15/analysis-misc.json",
+   "sha256": "50543859edd5b12b8e4f6014cf6041ed0f2034cf78bc39aa2601b346c4a92951",
+   "lines": 1019
+  },
+  {
+   "path": "META/claude-glossary-review-analysis-misc-2026-11-15/build_review.py",
+   "sha256": "a22012e48fc24f12c0a38bbec244ea5e59ab00703b8c2125caeaf57e19d12375",
+   "lines": 368
+  },
+  {
+   "path": "META/claude-glossary-review-analysis-misc-2026-11-15/controls.py",
+   "sha256": "b10e154cedf7dd5d6b520eb6f6b0cf4838f5d63d7be2e0bb64c5b437331bb0f8",
+   "lines": 79
+  },
+  {
+   "path": "META/claude-glossary-review-analysis-misc-2026-11-15/controls-output.json",
+   "sha256": "c93def19339cbd9fa6c9e776935c91ceba05df35a39bce2b735768034476abbd",
+   "lines": 61
+  },
+  {
+   "path": "META/claude-glossary-review-analysis-misc-2026-11-15/kernel-trust-base-extract.json",
+   "sha256": "668a36f9506ea3106753871e5b5ea091b615c849d7adee94ae375fd54659f7a1",
+   "lines": 50
+  }
+ ],
+ "checks": [
+  {
+   "command": "cd /home/mischa/projects/PhysProof && python3 scripts/check-glossary-coverage.py --json",
+   "exit_code": 0,
+   "output_tail": "hard_findings 408 = new-module-review 400 + unmapped-domain 5 + unmapped-document 3; structural errors 0; entries 631 (main checkout at base b5e30e24c, glossary inputs identical to base)"
+  },
+  {
+   "command": "cd <worktree> && python3 scripts/check-glossary-coverage.py --json",
+   "exit_code": 0,
+   "output_tail": "hard_findings 3532: the same 408 coverage findings plus 3124 invalid-review-evidence, because the sparse worker checkout lacks META/ review evidence"
+  },
+  {
+   "command": "git -C /home/mischa/projects/PhysProof diff --quiet b5e30e24c -- dashboard/src/data/glossary-coverage.json dashboard/src/data/glossary-entries.json scripts/check-glossary-coverage.py",
+   "exit_code": 0,
+   "output_tail": "main's checker inputs are byte-identical to base"
+  },
+  {
+   "command": "python3 META/claude-glossary-review-analysis-misc-2026-11-15/build_review.py META/glossary-module-review-2026-11-15/analysis-misc.json",
+   "exit_code": 0,
+   "output_tail": "36 modules, 1 domain, 3 documents; 159 concept mentions over 69 existing ids, all validated; 22 missing concepts; hashes from git show at base"
+  },
+  {
+   "command": "python3 META/claude-glossary-review-analysis-misc-2026-11-15/controls.py META/glossary-module-review-2026-11-15/analysis-misc.json",
+   "exit_code": 0,
+   "output_tail": "baseline 408 -> merged 368; shard items still reported []; sha mismatches []"
+  },
+  {
+   "command": "cd <worktree> && python3 scripts/detect-kernel-trust-extension.py --root PhysProof --json  (corpus mode, writes no report)",
+   "exit_code": 0,
+   "output_tail": "module_tier_counts {'kernel-pure': 1184, 'compiler-trusted-direct': 5, 'compiler-trusted-transitive': 83}; AssertNativeCount compiler-trusted-direct, LiveAxiomInventory compiler-trusted-transitive, HeadlineScopeLedger compiler-trusted-transitive; sole shard escape site: bv_decide Name literal, AssertNativeCount.lean line 60"
+  },
+  {
+   "command": "python3 -m json.tool META/glossary-module-review-2026-11-15/analysis-misc.json",
+   "exit_code": 0,
+   "output_tail": "valid JSON"
+  }
+ ],
+ "axioms": {},
+ "declarations": [],
+ "root_import": null,
+ "controls": [
+  {
+   "name": "C1_merge_all",
+   "kind": "positive",
+   "expected": "merging the shard records into a copy of the base coverage map removes exactly the 40 shard findings (408 -> 368) and adds no error",
+   "observed": "total 368, by code {'unmapped-domain': 4, 'new-module-review': 364}, shard items still reported []"
+  },
+  {
+   "name": "C2_drop_one_module",
+   "kind": "negative",
+   "expected": "omitting one module leaves exactly that module reported (369)",
+   "observed": "total 369, still reported ['PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean']"
+  },
+  {
+   "name": "C3_invented_term_in_document",
+   "kind": "negative (mutant)",
+   "expected": "replacing a document term by a proposed, nonexistent id fails as missing-required-concept",
+   "observed": "[{\"code\": \"missing-required-concept\", \"detail\": \"docs/ATLAS-COMPRESSION.md\", \"term\": \"atlas-binary-encoding\"}]"
+  },
+  {
+   "name": "C4_empty_domain_terms",
+   "kind": "negative (mutant)",
+   "expected": "an empty CStarAlgebra domain record fails as empty-concept-map",
+   "observed": "[{\"code\": \"empty-concept-map\", \"detail\": \"PhysProof/Analysis/CStarAlgebra\"}]"
+  },
+  {
+   "name": "C5_module_concepts_exist",
+   "kind": "positive",
+   "expected": "every module required_concept is an existing entry id; no proposed id collides with an existing one",
+   "observed": "{\"unknown_ids\": [], \"proposed_ids_colliding_with_existing\": []}"
+  },
+  {
+   "name": "C6_mutant_invented_module_concept",
+   "kind": "negative (mutant)",
+   "expected": "an invented id planted on a module row is detected (the gate itself never reads module concepts)",
+   "observed": "[[\"PhysProof/Analysis/CStarAlgebra/FourExponentialDecomposition.lean\", \"c-star-algebra\"]]"
+  },
+  {
+   "name": "C7_sha256_recomputed",
+   "kind": "positive",
+   "expected": "sha256 of every module recomputed with git cat-file at base equals the recorded value",
+   "observed": "mismatches []"
+  }
+ ],
+ "results": {
+  "summary": {
+   "modules_reviewed": 36,
+   "modules_by_directory": {
+    "PhysProof/Analysis": 2,
+    "PhysProof/Analysis/CStarAlgebra": 2,
+    "PhysProof/Analysis/ComplexAnalysis": 4,
+    "PhysProof/Analysis/Distribution": 2,
+    "PhysProof/Analysis/Measure": 1,
+    "PhysProof/Analysis/SpectralTheory": 5,
+    "PhysProof/Analysis/UnboundedOperator": 8,
+    "PhysProof/Axioms": 1,
+    "PhysProof/CategoryTheory": 1,
+    "PhysProof/Geometry/FiberBundle": 4,
+    "PhysProof/Topology": 1,
+    "PhysProof/Util": 3,
+    "PhysProof/Validation": 2
+   },
+   "source_domain_records": 1,
+   "document_records": 3,
+   "hard_findings_addressed": 40,
+   "required_concept_mentions": 159,
+   "distinct_existing_concepts_used": 69,
+   "most_used_concepts": {
+    "pvm": 10,
+    "unitary-operator": 6,
+    "one-parameter-unitary-group": 6,
+    "orthogonal-projection": 6,
+    "measure-theory": 5,
+    "functional-calculus": 5,
+    "axiom-closure": 5,
+    "complex-numbers": 4
+   },
+   "modules_with_missing_concepts": 29,
+   "modules_fully_covered_by_existing_entries": 7,
+   "missing_concepts": 22,
+   "missing_concepts_by_priority": {
+    "high": 8,
+    "medium": 10,
+    "low": 4
+   },
+   "required_concepts_per_module": {
+    "min": 1,
+    "max": 7
+   }
+  },
+  "hard_findings_addressed": [
+   "36 new-module-review",
+   "unmapped-domain PhysProof/Analysis/CStarAlgebra",
+   "unmapped-document docs/AGENT-MAILBOX.md",
+   "unmapped-document docs/ATLAS-COMPRESSION.md",
+   "unmapped-document docs/PROOF-EVIDENCE.md"
+  ],
+  "integration_steps": [
+   "append the 36 new_modules[].path values to module_inventory",
+   "add source_domains['PhysProof/Analysis/CStarAlgebra'] exactly as recorded here",
+   "add the three documents records exactly as recorded here"
+  ],
+  "observations": [
+   "The coverage gate's module_inventory is a list of paths; audit_mapping never reads a module's required_concepts, so those are validated only by this shard's own builder and controls.",
+   "AssertNativeCount is tiered compiler-trusted-direct by the kernel-trust detector because of a quoted Name literal (`bv_decide) in its shape test; it runs no native evaluation. LiveAxiomInventory inherits compiler-trusted-transitive through that import. No glossary entry defines these tiers.",
+   "HeadlineScopeLedger at base, recounted from source: 26 lines; 20 toy_model, 5 clauses, 1 conditional_on; 17 standard-axioms-only footprints, 9 with project axioms."
+  ]
+ },
+ "limitations": [
+  "Rationales come from each module's header, main statements and controls read at base; proofs were not re-read line by line, and nothing was compiled (META-only item).",
+  "Concept fit is an editorial judgement. Weaker fits are named in the rationale: spectral-gap for BorelPVMBridge (the support condition is a hypothesis), group-representation for CyclicCovariance (homomorphism law only, G needs just Mul), gaussian-measure for GaussianTimeLocalization (finite-dimensional kernel), interval-topology for StacksCoreCover (open/closed/closure only), analytic-continuation for AnalyticCollarDecay (domain of the hypothesis).",
+  "Missing concepts are proposals with suggested ids; no glossary entry was written and no id is reserved.",
+  "The integrator must apply the three coverage-map changes; this branch edits no dashboard data, docs or scripts.",
+  "Trust-tier facts come from scripts/detect-kernel-trust-extension.py in corpus mode over the base tree; the copy of .kernel-trust-report.json committed at base predates these modules, and the main checkout's working copy (generated 2026-11-14T04:02Z) agrees with the corpus run.",
+  "Physics/GUT and every directory outside the shard were left out, as the item's risk note asks."
+ ],
+ "uncertainty": "Low for hashes, counts and gate effects (machine-checked). Moderate for individual concept choices and for the priority ranking of missing concepts, which reflect one reviewer's reading; a second reader may move a few concepts between required and missing.",
+ "events_emitted": 5,
+ "events": [
+  "strategy",
+  "insight",
+  "discovery",
+  "pattern",
+  "explain (depth 1)"
+ ]
+}
