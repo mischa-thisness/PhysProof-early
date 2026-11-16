@@ -756,7 +756,21 @@ def main() -> None:
             "note": ("The glossary's own match_terms and code_terms were run over each module's full source. A hit "
                      "is not semantic coverage; accepted hits were confirmed against the header or statements, "
                      "the rest are recorded here as rejections."),
-            "rejections": LEXICAL_REJECTIONS},
+            "rejections": LEXICAL_REJECTIONS,
+            "mapped_links_without_lexical_hit": ("130 of the 195 first-pass links had no lexical hit, because "
+                                                 "match_terms are reader prose phrases while module sources use "
+                                                 "Lean identifiers; the instrument cannot confirm or refute a "
+                                                 "mapping on its own."),
+            "matcher_observations": [
+                {"observation": "The hyphenated module prose 'causal-set sprinkling' and the bare word 'sprinkling' "
+                                "do not match the sprinkling entry, whose match_terms are 'causal set sprinkling' "
+                                "and 'Poisson sprinkling'.",
+                 "instrument": "term_pattern and normalize_prose in scripts/check-glossary-coverage.py",
+                 "limit": "The browser createGlossaryMatcher was not exercised; the Python matcher claims alignment."},
+                {"observation": "The phrase 'density matrix' in quantum-Darwinism prose routes to density-matrix "
+                                "(graph-metrics category, about normalized Laplacians) rather than density-operator "
+                                "(physics category, partial trace); both are mapped here because both definitions fit.",
+                 "instrument": "same", "limit": "Editorial routing choice, not an error finding."}]},
         "summary": {
             "modules_reviewed": len(rows),
             "by_directory": groups,
