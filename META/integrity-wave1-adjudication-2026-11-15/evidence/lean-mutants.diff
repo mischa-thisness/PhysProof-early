@@ -1,0 +1,36 @@
+--- META/integrity-wave1-adjudication-2026-11-15/TautologyFindings.lean	2026-11-15 17:52:46.057623318 -0700
++++ .scratch-work/TautMutant.lean	2026-11-15 17:53:01.668021529 -0700
+@@ -86,8 +86,6 @@
+ /-- Instrument control: a genuine restatement. The gate must reject it. -/
+ theorem ctrl_restates (P : Prop) (h : P) : P := h
+ 
+-/-- error: PhysProof.IntegrityWave1.ctrl_restates: hypotheses [h] restate the conclusion P -/
+-#guard_msgs in
+ assert_no_restated_hypothesis @ctrl_restates
+ 
+ /-- Instrument control: the case-collision shape, the detector's own false positive. Binders
+@@ -227,5 +225,6 @@
+ assert_pure_kernel rising_ne_ascPochhammer_succ
+ assert_pure_kernel ctrl_restates
+ assert_pure_kernel ctrl_case_distinct
++assert_pure_kernel WightmanTie.freeWightman_eq
+ 
+ end PhysProof.IntegrityWave1
+--- META/integrity-wave1-adjudication-2026-11-15/AgendaFinding.lean	2026-11-15 17:54:02.696985459 -0700
++++ .scratch-work/AgendaMutant.lean	2026-11-15 17:54:10.074945487 -0700
+@@ -124,7 +124,7 @@
+ 
+ run_meta do
+   let agenda := ``SheafOfSorriesAgenda
+-  for n in [``H0_global_sections_unconditional, ``H1_cech_blocked_unconditional,
++  for n in [``agenda_claim_not_tied, ``H0_global_sections_unconditional, ``H1_cech_blocked_unconditional,
+             ``H2_cech_cornucopia_unconditional] do
+     let (size, hits) ← closureHits n agenda
+     unless hits.isEmpty do throwError "{n} depends on {hits}"
+@@ -143,5 +143,6 @@
+ assert_pure_kernel agenda_claim_not_tied
+ assert_pure_kernel agenda_every_pair_has_all_claims_true
+ assert_pure_kernel agenda_defaults
++assert_pure_kernel correspondence_falsifier_specified_to_H1_unconditional
+ 
+ end PhysProof.IntegrityWave1

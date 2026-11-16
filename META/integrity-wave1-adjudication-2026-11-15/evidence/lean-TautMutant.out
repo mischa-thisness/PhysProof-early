@@ -1,0 +1,20 @@
+_private.PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction.0.PhysProof.hasGap_of_le: no hypothesis is definitionally its conclusion E.HasGap
+  d
+PhysProof.WightmanTie.hasGap_of_le': no hypothesis is definitionally its conclusion E.HasGap d
+PhysProof.Validation.TheoPhysEvalClaude.PiSeries.rising_eq_ascPochhammer: no hypothesis is definitionally its conclusion Validation.TheoPhysEvalClaude.PiSeries.rising
+    x k =
+  Polynomial.eval x (ascPochhammer ℚ k)
+.scratch-work/TautMutant.lean:89:0: error: PhysProof.IntegrityWave1.ctrl_restates: hypotheses [h] restate the conclusion P
+PhysProof.IntegrityWave1.ctrl_case_distinct: no hypothesis is definitionally its conclusion Gap d
+_private.PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction.0.PhysProof.hasGap_of_le and PhysProof.WightmanTie.hasGap_of_le' have syntactically equal statements
+origTerm binders [(lam : ℚ), (n : ℕ)]; codomain ℚ
+rising_eq_ascPochhammer : ∀ (x : ℚ) (k : ℕ), rising x k = eval x (ascPochhammer ℚ k)
+origTerm : ℚ → ℕ → ℚ
+'PhysProof.IntegrityWave1.hasGap_hypothesis_ne_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.IntegrityWave1.hasGap_of_le_without_hle_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.IntegrityWave1.hasGap_of_le_flipped_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.IntegrityWave1.hasGap_of_le_without_hd_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.IntegrityWave1.rising_half_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.IntegrityWave1.ascPochhammer_half_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.IntegrityWave1.rising_ne_descPochhammer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.IntegrityWave1.rising_ne_ascPochhammer_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
