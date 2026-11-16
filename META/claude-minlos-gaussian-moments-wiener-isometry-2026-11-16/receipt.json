@@ -1,0 +1,356 @@
+{
+  "task": "claude-minlos-gaussian-moments-wiener-isometry-2026-11-16",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1062",
+  "branch": "claude/minlos-gaussian-moments-wiener-isometry-2026-11-16",
+  "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "files": [
+    {
+      "path": "PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean",
+      "sha256": "38ef132440df268fca5238c8e413f46ecc06908e128a600e17ae40d3f0b2c37a",
+      "lines": 649
+    }
+  ],
+  "checks": [
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean",
+      "exit_code": 0,
+      "output_tail": "no errors, no warnings, no sorry; 38 '#print axioms' lines, every one [propext, Classical.choice, Quot.sound]; 38 assert_pure_kernel guards pass"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 PhysProof/Analysis/Measure/GaussianCylindricalMoments.lean --olean",
+      "exit_code": 0,
+      "output_tail": "same as above; olean written to the worker overlay so the mutant files below can import the module"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 .scratch-work/MutantTop.lean",
+      "exit_code": 1,
+      "output_tail": ".scratch-work/MutantTop.lean:11:71: error: unsolved goals\nE : Type u_1\ninst✝² : AddCommGroup E\ninst✝¹ : Module ℝ E\ninst✝ : TopologicalSpace E\nB : LinearMap.BilinForm ℝ E\nhsymm : ∀ (f g : E), (B f) g = (B g) f\nhpos : ∀ (f : E), 0 ≤ (B f) f\nν : Measure (WeakDual ℝ E)\nhν : Extends ν (gaussian B hsymm hpos)\nf : E\n⊢ False"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 .scratch-work/MutantNorm.lean",
+      "exit_code": 1,
+      "output_tail": ".scratch-work/MutantNorm.lean:13:5: error: linarith failed to find a contradiction\ncase h1\nE : Type u_1\ninst✝² : AddCommGroup E\ninst✝¹ : Module ℝ E\ninst✝ : TopologicalSpace E\nB : LinearMap.BilinForm ℝ E\nhsymm : ∀ (f g : E), (B f) g = (B g) f\nhpos : ∀ (f : E), 0 ≤ (B f) f\nν : Measure (WeakDual ℝ E)\nhν : Extends ν (gaussian B hsymm hpos)\nf : E\na✝ : √((B f) f) < (B f) f\n⊢ False\nfailed"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 .scratch-work/MutantNoExtends.lean",
+      "exit_code": 1,
+      "output_tail": ".scratch-work/MutantNoExtends.lean:9:33: error: unsolved goals\ncase hν\nE : Type u_1\ninst✝³ : AddCommGroup E\ninst✝² : Module ℝ E\ninst✝¹ : TopologicalSpace E\nB : LinearMap.BilinForm ℝ E\nhsymm : ∀ (f g : E), (B f) g = (B g) f\nhpos : ∀ (f : E), 0 ≤ (B f) f\nν : Measure (WeakDual ℝ E)\ninst✝ : IsProbabilityMeasure ν\nf g : E\n⊢ Extends ν (gaussian B hsymm hpos)"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 .scratch-work/MutantP1.lean",
+      "exit_code": 1,
+      "output_tail": ".scratch-work/MutantP1.lean:9:77: error: unsolved goals\nν : Measure (WeakDual ℝ RapidDecrease)\nhν : Extends ν (gaussian ell2Cov ell2Cov_symm ell2Cov_nonneg)\nf : RapidDecrease\n⊢ ‖(weightLp 0) f‖ = ‖(weightLp 1) f‖"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-minlos-gaussian-moments-wiener-isometry-2026-11-16 .scratch-work/MutantRefutations.lean",
+      "exit_code": 0,
+      "output_tail": "'PhysProof.CylindricalMeasure.refute_M1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.refute_M2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.refute_M3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.refute_M4' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ],
+  "axioms": {
+    "GaussianCylindricalMoments.not_memLp_id_top_gaussianReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.Extends.isProbabilityMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.Extends.map_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.Extends.integral_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.Extends.integral_eval_mul_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.Extends.memLp_eval_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.map_eval_of_extends_gaussian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.memLp_eval_of_extends_gaussian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.integral_eval_of_extends_gaussian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.integral_eval_mul_eval_of_extends_gaussian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.integral_eval_sq_of_extends_gaussian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.not_memLp_eval_top_of_extends_gaussian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.evalToLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.evalToLp_ae_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.inner_evalToLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.wienerMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.wienerMap_ae_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.inner_wienerMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.norm_wienerMap_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.norm_wienerMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.norm_wienerMap_sub_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.continuous_wienerMap_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.norm_wienerMap_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.exists_wienerMap_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.norm_wienerMap_real_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.integral_eval_mul_eval_dirac_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.ell2Cov_unitSeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.norm_wienerMap_whiteNoise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.norm_wienerMap_whiteNoise_sq_eq_tsum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.dist_wienerMap_whiteNoise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.wienerMap_whiteNoise_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.injective_wienerMap_whiteNoise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.continuous_wienerMap_whiteNoise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.orthonormal_wienerMap_unitSeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.map_eval_unitSeq_whiteNoise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.not_finiteDimensional_L2_whiteNoise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.norm_wienerMap_unitSeq_ne_rapidSeminorm_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CylindricalMeasure.whiteNoise_wienerIsometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "controls": [
+    {
+      "name": "M1 drop hp : p != top (claim L-infinity)",
+      "kind": "mutant (dropped hypothesis), original proof script",
+      "expected": "fails at the false content: the side goal top != top",
+      "observed": "rc 1, residual goal 'False' from the discharged side condition top != top (MutantTop.lean:11). Refuted on a real model: refute_M1 (white noise, f = delta_0) compiles via not_memLp_eval_top_of_extends_gaussian."
+    },
+    {
+      "name": "M2 naive norm = variance ||W f|| = B f f",
+      "kind": "mutant (dropped square)",
+      "expected": "fails at sqrt(B f f) = B f f",
+      "observed": "rc 1, nlinarith fails with hypothesis sqrt(B f f) < B f f (MutantNorm.lean:13). Refuted: refute_M2 / in-module norm_wienerMap_real_four (variance 4: ||W 1|| = 2 != 4)."
+    },
+    {
+      "name": "M3 drop Extends from the second-moment identity",
+      "kind": "mutant (dropped hypothesis)",
+      "expected": "fails with the dropped hypothesis as residual goal, and is false",
+      "observed": "rc 1, residual goal 'Extends nu (gaussian B hsymm hpos)'. Refuted: refute_M3 / in-module integral_eval_mul_eval_dirac_ne (dirac 0 on WeakDual R R: integral 0 != 1)."
+    },
+    {
+      "name": "M4 white-noise isometry for p1 instead of p0",
+      "kind": "mutant (stronger norm), original proof script",
+      "expected": "fails at ||weightLp 0 f|| = ||weightLp 1 f||",
+      "observed": "rc 1, residual goal ||weightLp 0 f|| = ||weightLp 1 f|| (MutantP1.lean:9). Refuted: refute_M4 / in-module norm_wienerMap_unitSeq_ne_rapidSeminorm_one (delta_1: 1 != 2)."
+    },
+    {
+      "name": "sharpness of every finite p",
+      "kind": "in-module negative theorem",
+      "expected": "omega(f) not in L-infinity when B f f != 0",
+      "observed": "not_memLp_eval_top_of_extends_gaussian proved, pure kernel; instantiated at white noise delta_0 in an example."
+    },
+    {
+      "name": "non-degeneracy of the white-noise model",
+      "kind": "in-module positive control",
+      "expected": "L2(nu) infinite-dimensional, so nu = dirac 0, W = 0 does not satisfy the white-noise statements",
+      "observed": "not_finiteDimensional_L2_whiteNoise proved, pure kernel."
+    },
+    {
+      "name": "concrete instances",
+      "kind": "examples",
+      "expected": "compile",
+      "observed": "white noise <W d3, W d5> = 0 and ||W d3|| = 1; R with variance 2: E[omega 1 omega 3] = 6; white noise omega(delta_0) not in L-infinity. All compile."
+    }
+  ],
+  "declarations": [
+    "GaussianCylindricalMoments.not_memLp_id_top_gaussianReal",
+    "CylindricalMeasure.Extends.isProbabilityMeasure",
+    "CylindricalMeasure.Extends.map_eval",
+    "CylindricalMeasure.Extends.integral_eval",
+    "CylindricalMeasure.Extends.integral_eval_mul_eval",
+    "CylindricalMeasure.Extends.memLp_eval_iff",
+    "CylindricalMeasure.map_eval_of_extends_gaussian",
+    "CylindricalMeasure.memLp_eval_of_extends_gaussian",
+    "CylindricalMeasure.integral_eval_of_extends_gaussian",
+    "CylindricalMeasure.integral_eval_mul_eval_of_extends_gaussian",
+    "CylindricalMeasure.integral_eval_sq_of_extends_gaussian",
+    "CylindricalMeasure.not_memLp_eval_top_of_extends_gaussian",
+    "CylindricalMeasure.evalToLp",
+    "CylindricalMeasure.evalToLp_ae_eq",
+    "CylindricalMeasure.inner_evalToLp",
+    "CylindricalMeasure.wienerMap",
+    "CylindricalMeasure.wienerMap_ae_eq",
+    "CylindricalMeasure.inner_wienerMap",
+    "CylindricalMeasure.norm_wienerMap_sq",
+    "CylindricalMeasure.norm_wienerMap",
+    "CylindricalMeasure.norm_wienerMap_sub_sq",
+    "CylindricalMeasure.continuous_wienerMap_iff",
+    "CylindricalMeasure.norm_wienerMap_real",
+    "CylindricalMeasure.exists_wienerMap_real",
+    "CylindricalMeasure.norm_wienerMap_real_four",
+    "CylindricalMeasure.integral_eval_mul_eval_dirac_ne",
+    "CylindricalMeasure.ell2Cov_unitSeq",
+    "CylindricalMeasure.norm_wienerMap_whiteNoise",
+    "CylindricalMeasure.norm_wienerMap_whiteNoise_sq_eq_tsum",
+    "CylindricalMeasure.dist_wienerMap_whiteNoise",
+    "CylindricalMeasure.wienerMap_whiteNoise_eq_zero_iff",
+    "CylindricalMeasure.injective_wienerMap_whiteNoise",
+    "CylindricalMeasure.continuous_wienerMap_whiteNoise",
+    "CylindricalMeasure.orthonormal_wienerMap_unitSeq",
+    "CylindricalMeasure.map_eval_unitSeq_whiteNoise",
+    "CylindricalMeasure.not_finiteDimensional_L2_whiteNoise",
+    "CylindricalMeasure.norm_wienerMap_unitSeq_ne_rapidSeminorm_one",
+    "CylindricalMeasure.whiteNoise_wienerIsometry"
+  ],
+  "root_import": "PhysProof.Analysis.Measure.GaussianCylindricalMoments",
+  "imports": [
+    "Mathlib.MeasureTheory.Function.L2Space",
+    "Mathlib.Probability.Distributions.Gaussian.Real",
+    "Mathlib.Util.AssertNoSorry",
+    "PhysProof.Analysis.Measure.GaussianCylindrical",
+    "PhysProof.Analysis.Measure.RapidDecreaseWhiteNoise",
+    "PhysProof.Util.AssertPureKernel"
+  ],
+  "targets": {
+    "map_eval_of_extends_gaussian": "proved as stated",
+    "memLp_eval (every finite p)": "proved as memLp_eval_of_extends_gaussian (p != top); sharpness at top proved",
+    "integral_eval (= 0)": "proved as integral_eval_of_extends_gaussian",
+    "Extends.integral_eval_mul_eval (generic)": "proved for every cylindrical measure mu; gaussian specialisation integral_eval_mul_eval_of_extends_gaussian",
+    "wienerMap, inner_wienerMap, norm_wienerMap_sq": "proved; plus evalToLp (generic), norm_wienerMap, norm_wienerMap_sub_sq, continuous_wienerMap_iff",
+    "whiteNoise instance": "proved: norm/dist isometry from (s, l2), injective, continuous, orthonormal unit sequences, each coordinate N(0,1), packaged whiteNoise_wienerIsometry",
+    "control at E = R": "proved: norm_wienerMap_real, exists_wienerMap_real, norm_wienerMap_real_four"
+  },
+  "limitations": [
+    "Gaussianity of nu in Mathlib's IsGaussian sense is not stated (WeakDual R E is not normed); only finite-dimensional marginals are Gaussian.",
+    "The Wiener map is defined on E only: no extension to the completion of E for sqrt(B f f), no identification of the closure of its range (first Wiener chaos), no surjectivity statement.",
+    "For white noise only orthonormality in L2(nu) of the coordinates omega(delta_n) and the N(0,1) law of each single coordinate are proved; joint independence is not.",
+    "Nothing concerns Schwartz space or a free field: S(R) = s (Hermite) is not in the tree; this is discrete white noise on s'.",
+    "The sigma-algebra on WeakDual R E is the cylinder sigma-algebra, not Borel.",
+    "wienerMap takes the extension proof hnu as an argument; the Lp element does not depend on which proof (proof irrelevance), but the map is not packaged as a function of nu alone."
+  ],
+  "uncertainty": "Checked only with lean-check.sh against main's build at base d1e7780fc (sound while main's oleans match origin/main); the module is not yet in the root import and no full lake build was run. The pre-commit sorry-db guard printed a drift WARN (not a block); .sorry-db is not an owned path and was not touched.",
+  "events_emitted": 9
+}

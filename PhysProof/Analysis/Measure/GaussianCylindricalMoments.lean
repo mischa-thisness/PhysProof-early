@@ -63,6 +63,7 @@ Instances:
 
 * white noise on `s'` (`E = RapidDecrease`, `B = ell2Cov`, `whiteNoise_exists`):
   `norm_wienerMap_whiteNoise` (`‖W f‖ = ‖f‖_ℓ²`, via `weightLp 0`),
+  `norm_wienerMap_whiteNoise_sq_eq_tsum` (`‖W f‖² = ∑ₙ fₙ²`),
   `dist_wienerMap_whiteNoise`, `injective_wienerMap_whiteNoise`,
   `continuous_wienerMap_whiteNoise`, `orthonormal_wienerMap_unitSeq` (the
   coordinates `ω(δₙ)` are orthonormal in `L²(ν)`), `map_eval_unitSeq_whiteNoise`
