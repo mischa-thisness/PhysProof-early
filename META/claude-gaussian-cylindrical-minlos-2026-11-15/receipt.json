@@ -1,0 +1,355 @@
+{
+ "task": "claude-gaussian-cylindrical-minlos-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/gaussian-cylindrical-minlos-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+   "sha256": "29511a4bb67ab3806a69872e1300a6048231559859483933624dd150d2ce518c",
+   "lines": 675
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-cylindrical-minlos-2026-11-15 PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.CylindricalMeasure.minlos_gaussian_real' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.GaussianCylindrical.continuous_cexp_dotProduct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.GaussianCylindrical.charFun_map_toLp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.GaussianCylindrical.gaussianVec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.GaussianCylindrical.bilinGram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.twoPoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.mul_bilin_symm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.mul_bilin_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.scaledMul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.scaledMul_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.scaledMul_symm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.scaledMul_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-cylindrical-minlos-2026-11-15 .scratch-work/M1.lean  (mutant, imports the module via --olean overlay; must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/M1.lean:14:2: error: Type mismatch\n  h\nhas type\n  ∫ (v : Fin 1 → ℝ), cexp (I * ↑(v 0)) ∂gaussianVec (bilinGram B fun x ↦ f) = cexp (-↑((B f) f) / 2)\nbut is expected to have type\n  (CylindricalMeasure.gaussian B hsymm hpos).charFn f = cexp (-↑((B f) f))"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-cylindrical-minlos-2026-11-15 .scratch-work/M2.lean  (mutant, imports the module via --olean overlay; must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/M2.lean:11:4: error: failed to prove positivity/nonnegativity/nonzeroness"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-cylindrical-minlos-2026-11-15 .scratch-work/M3.lean  (mutant, imports the module via --olean overlay; must fail)",
+   "exit_code": 1,
+   "output_tail": "case refine_1\nE : Type u_1\ninst✝¹ : AddCommGroup E\ninst✝ : Module ℝ E\nB : LinearMap.BilinForm ℝ E\nhpos : ∀ (f : E), 0 ≤ (B f) f\nn : ℕ\nf : Fin n → E\ni j : Fin n\n⊢ (B (f j)) (f i) = (B (f i)) (f j)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-cylindrical-minlos-2026-11-15 .scratch-work/M4.lean  (mutant, imports the module via --olean overlay; must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/M4.lean:13:55: error: `simp` made no progress"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-cylindrical-minlos-2026-11-15 .scratch-work/C1.lean  (concrete controls, later folded into the module as examples)",
+   "exit_code": 0,
+   "output_tail": "(no output: both examples elaborate)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.GaussianCylindrical.measure_ext_of_dotProduct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.integral_map_mulVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.isProbabilityMeasure_gaussianVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.integral_gaussianVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.integral_eval_multivariateGaussian_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.dotProduct_gram_mulVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.posSemidef_gram": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.sum_smul_sum_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.cexp_neg_half_eq_one_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_marginal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_charFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_marginal_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.twoPoint_comm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.twoPoint_symm_of_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_twoPoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.continuous_gaussian_charFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.continuous_gaussian_charFn_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_eq_diracZero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_mul_eq_gaussianLine": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.not_exists_charFn_of_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.charFunctional_dirac_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.ne_dirac_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.minlos_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.minlos_gaussian_real": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.continuous_cexp_dotProduct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.charFun_map_toLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.gaussianVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.bilinGram": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.twoPoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.mul_bilin_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.mul_bilin_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.scaledMul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.scaledMul_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.scaledMul_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.scaledMul_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "gaussian_eq_diracZero_iff / gaussian_zero",
+   "kind": "degenerate-model control (kernel theorem)",
+   "expected": "gaussian B = diracZero iff B f f = 0 for all f; B = 0 gives diracZero",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "gaussian_mul_eq_gaussianLine",
+   "kind": "agreement control with in-tree object (kernel theorem)",
+   "expected": "on E = R with B x y = x*y the construction equals CylindricalExtension.gaussianLine marginal by marginal",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "ne_dirac_of_extends_gaussian / minlos_gaussian_real",
+   "kind": "non-degeneracy control (kernel theorem)",
+   "expected": "every extension is not delta_0 once B f f != 0; on R every variance c > 0 gives an extension that is not delta_0",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "not_exists_charFn_of_neg (+ example with scaledMul (-1))",
+   "kind": "negative control for hpos (kernel theorem)",
+   "expected": "if B f f < 0 for one f, no cylindrical measure at all has charFn exp(-B g g/2)",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]; concrete instance B x y = -x y elaborates"
+  },
+  {
+   "name": "twoPoint_comm / twoPoint_symm_of_eq",
+   "kind": "negative control for hsymm (kernel theorem)",
+   "expected": "two-point function of every cylindrical measure is symmetric, so a non-symmetric B is the two-point function of none",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "example: charFn 1 != exp(-1) for B = x*y",
+   "kind": "concrete counterexample to the no-1/2 variant (kernel example in module)",
+   "expected": "elaborates",
+   "observed": "elaborates in the module check"
+  },
+  {
+   "name": "example: Gram matrix of B x y = -x y is not PosSemidef",
+   "kind": "concrete witness that posSemidef_gram consumes hpos (kernel example in module)",
+   "expected": "elaborates",
+   "observed": "elaborates in the module check"
+  },
+  {
+   "name": "M1 mutant: gaussian_charFn without the factor 1/2, same proof",
+   "kind": "mutant (must fail)",
+   "expected": "elaboration error",
+   "observed": ".scratch-work/M1.lean:14:2: error: Type mismatch\n  h\nhas type\n  ∫ (v : Fin 1 → ℝ), cexp (I * ↑(v 0)) ∂gaussianVec (bilinGram B fun x ↦ f) = cexp (-↑((B f) f) / 2)\nbut is expected to have type\n  (CylindricalMeasure.gaussian B hsymm hpos).charFn f = cexp (-↑((B f) f))"
+  },
+  {
+   "name": "M2 mutant: posSemidef_gram without hpos",
+   "kind": "mutant (must fail)",
+   "expected": "elaboration error",
+   "observed": ".scratch-work/M2.lean:11:4: error: failed to prove positivity/nonnegativity/nonzeroness"
+  },
+  {
+   "name": "M3 mutant: posSemidef_gram without hsymm",
+   "kind": "mutant (must fail)",
+   "expected": "elaboration error (Hermitian goal B (f j) (f i) = B (f i) (f j) left open)",
+   "observed": "n : ℕ\nf : Fin n → E\ni j : Fin n\n⊢ (B (f j)) (f i) = (B (f i)) (f j)"
+  },
+  {
+   "name": "M4 mutant: ne_dirac_of_extends_gaussian without hf : B f f != 0",
+   "kind": "mutant (must fail)",
+   "expected": "elaboration error",
+   "observed": ".scratch-work/M4.lean:13:55: error: `simp` made no progress"
+  }
+ ],
+ "declarations": [
+  "PhysProof.GaussianCylindrical.continuous_cexp_dotProduct",
+  "PhysProof.GaussianCylindrical.charFun_map_toLp",
+  "PhysProof.GaussianCylindrical.measure_ext_of_dotProduct",
+  "PhysProof.GaussianCylindrical.integral_map_mulVec",
+  "PhysProof.GaussianCylindrical.gaussianVec",
+  "PhysProof.GaussianCylindrical.isProbabilityMeasure_gaussianVec",
+  "PhysProof.GaussianCylindrical.integral_gaussianVec",
+  "PhysProof.GaussianCylindrical.integral_eval_multivariateGaussian_zero",
+  "PhysProof.GaussianCylindrical.bilinGram",
+  "PhysProof.GaussianCylindrical.dotProduct_gram_mulVec",
+  "PhysProof.GaussianCylindrical.posSemidef_gram",
+  "PhysProof.GaussianCylindrical.sum_smul_sum_smul",
+  "PhysProof.GaussianCylindrical.cexp_neg_half_eq_one_iff",
+  "PhysProof.CylindricalMeasure.gaussian",
+  "PhysProof.CylindricalMeasure.gaussian_marginal",
+  "PhysProof.CylindricalMeasure.gaussian_charFn",
+  "PhysProof.CylindricalMeasure.gaussian_marginal_one",
+  "PhysProof.CylindricalMeasure.twoPoint",
+  "PhysProof.CylindricalMeasure.twoPoint_comm",
+  "PhysProof.CylindricalMeasure.twoPoint_symm_of_eq",
+  "PhysProof.CylindricalMeasure.gaussian_twoPoint",
+  "PhysProof.CylindricalMeasure.continuous_gaussian_charFn",
+  "PhysProof.CylindricalMeasure.continuous_gaussian_charFn_iff",
+  "PhysProof.CylindricalMeasure.gaussian_eq_diracZero_iff",
+  "PhysProof.CylindricalMeasure.gaussian_zero",
+  "PhysProof.CylindricalMeasure.mul_bilin_symm",
+  "PhysProof.CylindricalMeasure.mul_bilin_nonneg",
+  "PhysProof.CylindricalMeasure.gaussian_mul_eq_gaussianLine",
+  "PhysProof.CylindricalMeasure.not_exists_charFn_of_neg",
+  "PhysProof.CylindricalMeasure.charFunctional_dirac_zero",
+  "PhysProof.CylindricalMeasure.ne_dirac_of_extends_gaussian",
+  "PhysProof.CylindricalMeasure.minlos_gaussian",
+  "PhysProof.CylindricalMeasure.scaledMul",
+  "PhysProof.CylindricalMeasure.scaledMul_apply",
+  "PhysProof.CylindricalMeasure.scaledMul_symm",
+  "PhysProof.CylindricalMeasure.scaledMul_nonneg",
+  "PhysProof.CylindricalMeasure.minlos_gaussian_real"
+ ],
+ "declaration_namespaces": "GaussianCylindrical.* for the finite-dimensional plumbing and bilinGram; CylindricalMeasure.* for gaussian, twoPoint and everything stated about them; all under PhysProof.",
+ "root_import": "PhysProof.Analysis.Measure.GaussianCylindrical",
+ "limitations": [
+  "Not the free field: no IsHilbertNuclear instance for Schwartz space and no (-Delta+m^2)^{-1} bilinear form are in the tree; the only in-tree nuclear instance is R, so minlos_gaussian is instantiated in-tree only on R (minlos_gaussian_real).",
+  "Uniqueness of the Minlos extension nu is not stated.",
+  "Gaussianity of nu beyond its finite-dimensional marginals (Mathlib's IsGaussian) is not stated; WeakDual R E is not a normed space.",
+  "Centred measures only (mean zero); no mean shift.",
+  "The sigma-algebra on WeakDual R E is the cylinder sigma-algebra of CylindricalBasic.lean.",
+  "Layer 4 HilbertGaussian (trace-class covariance on a Hilbert space) remains deferred per prop-2026-08-17-001.",
+  "twoPoint is a Bochner integral and reads 0 for non-integrable products; for gaussian B it equals B f g (gaussian_twoPoint)."
+ ],
+ "uncertainty": "Low for the kernel content: every public declaration is guarded by assert_pure_kernel and #print axioms shows only propext, Classical.choice, Quot.sound. The single-file check runs against main's current build (lean-check.sh); the integrator's full build with the root import has not been run by this worker.",
+ "events_emitted": 4,
+ "notes": "hcont : Continuous (fun f => B f f) is shown by continuous_gaussian_charFn_iff to be equivalent to the continuity hypothesis of minlos_extension, so it is no extra assumption. Reused in-tree lemmas: norm_charFn_le_one and diracZero_charFn (CylindricalExtension.lean), minlos_extension (Minlos.lean), gaussianLine and measurable_gaussianLineCoords (CylindricalExtension.lean), isHilbertNuclear_real (MinlosSupport.lean)."
+}
