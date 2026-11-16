@@ -1,0 +1,629 @@
+{
+ "task": "claude-wilson-temporal-gauge-transfer-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/wilson-temporal-gauge-transfer-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalTransfer.lean",
+   "sha256": "7cc165439764a48e4cc2952c8093bb7ce85262a167440f3974e88b847d43c778",
+   "lines": 1140
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-gauge-transfer-2026-11-15 PhysProof/Physics/QFT/Constructive/WilsonTemporalTransfer.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.WilsonTemporalTransfer.temporalTransfer_unitState_ne' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTemporalTransfer.not_forall_temporalKernel_le_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTemporalTransfer.temporalOSKernel_quadratic_nonneg' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonTemporalTransfer.temporalOSKernelDecomposition_ne_trivial' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "note": "no errors, no warnings; 14 #print axioms lines, all [propext, Classical.choice, Quot.sound]; 22 assert_no_sorry and 49 assert_pure_kernel guards passed"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-gauge-transfer-2026-11-15 .scratch-work/AllAxioms.lean (module copy with #print axioms appended for all 86 declarations)",
+   "exit_code": 0,
+   "output_tail": "86 declarations (the primed name re_star_mul_real_mul' read by hand from the log); every axiom list is a subset of [propext, Classical.choice, Quot.sound]; non-conforming: {}"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-gauge-transfer-2026-11-15 .scratch-work/MutantSign.lean (module copy with the temporal coupling sign flipped: exp(-beta * sum (tr - 1)))",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantSign.lean:163:65: error: unsolved goals\n.scratch-work/MutantSign.lean:175:78: error: unsolved goals\n.scratch-work/MutantSign.lean:255:2: error: Type mismatch: After simplification, term\n.scratch-work/MutantSign.lean:823:7: error: invalid 'calc' step, left-hand side is\n.scratch-work/MutantSign.lean:832:66: error: unsolved goals\n.scratch-work/MutantSign.lean:1047:0: error: temporalKernel_eq_exp contains sorry\n.scratch-work/MutantSign.lean:1049:0: error: temporalKernel_le_one contains sorry\n.scratch-work/MutantSign.lean:1050:0: error: temporalKernel_symm contains sorry"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-temporal-gauge-transfer-2026-11-15 .scratch-work/MutantGuard.lean (module copy plus a planted `theorem planted_sorry_mutant ... := by sorry` with assert_pure_kernel/assert_no_sorry on it)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantGuard.lean:1136:0: error: assert_pure_kernel failed: 'PhysProof.WilsonTemporalTransfer.planted_sorry_mutant' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\n.scratch-work/MutantGuard.lean:1137:0: error: planted_sorry_mutant contains sorry"
+  },
+  {
+   "command": "python3 scripts/lint-name-claim.py --root . --json (filtered to this module)",
+   "exit_code": 0,
+   "output_tail": "158 findings repo-wide, 0 in WilsonTemporalTransfer.lean"
+  },
+  {
+   "command": "python3 scripts/detect-docstring-kind-mismatch.py (filtered to this module)",
+   "exit_code": 0,
+   "output_tail": "0 hits in WilsonTemporalTransfer.lean"
+  }
+ ],
+ "axioms": {
+  "temporalTransfer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_temporalTransfer_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_isSelfAdjoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_isPositive": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrtTemporalTransfer_mul_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrtTemporalTransfer_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "existsUnique_sqrt_temporalTransfer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_zero_eq_rankOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "neg_temporalTransfer_zero_not_isPositive": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_ne_zeroCoupling": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_unitState_ne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_forall_temporalKernel_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalOSKernel_quadratic_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalOSKernelDecomposition_ne_trivial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Slice": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "spatialAction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kineticAction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalAction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalKernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sum_normalizedTrace_sub_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalKernel_eq_exp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalKernel_eq_const_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_normalizedTrace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_spatialAction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_temporalKernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalKernel_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "normalizedTrace_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "spatialAction_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exp_neg_half_spatialAction_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalKernel_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "normalizedTrace_mul_inv_comm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kineticAction_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalKernel_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalKernel_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "State": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_temporalKernel_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "row_memLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "row": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_row_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "applyFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "applyFn_eq_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_applyFn_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "state_integrable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_applyFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "applyFn_memLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransferLinear": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_temporalTransferLinear_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_coeFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integrable_pairing": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_temporalTransfer_eq_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_isSymmetric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_temporalKernel_real_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalKernel_boundedMeasurable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_temporalKernel_complex_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "re_inner_temporalTransfer_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "unitState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_unitState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "row_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_temporalTransfer_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_zero_idempotent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrtTemporalTransfer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrtTemporalTransfer_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrtTemporalTransfer_isPositive": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrtTemporalTransfer_isSelfAdjoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalTransfer_eq_adjoint_mul_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_sqrtTemporalTransfer": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "norm_sqrtTemporalTransfer_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_temporalTransfer_self_eq_norm_sqrt_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sqrtTemporalTransfer_zero_eq_rankOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "neg_temporalTransfer_zero_mul_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_unitState_temporalTransfer_unitState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "centerSlice": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "normalizedTrace_negOneSU2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sum_centerSlice_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalKernel_one_centerSlice_lt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "one_lt_temporalKernel_one_centerSlice": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_temporalKernel_lt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "card_edge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sliceEdgeEquiv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "toSlice": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalOSKernelDecomposition": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalKernel_toSlice": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exp_neg_kineticAction_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "temporalOSKernel_kinetic_psd": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "re_star_mul_real_mul'": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "not_forall_temporalKernel_le_one",
+   "kind": "kernel-checked negative control (drop hypothesis)",
+   "expected": "the bound K_beta <= 1 fails without 0 <= beta",
+   "observed": "proved: at beta = -1, SU(2), ds != 0, K(1, centerSlice) > 1 (one_lt_temporalKernel_one_centerSlice); instantiated at ds = 1, L = 2"
+  },
+  {
+   "name": "neg_temporalTransfer_zero_not_isPositive",
+   "kind": "kernel-checked negative control (uniqueness needs positivity)",
+   "expected": "a non-positive square root exists at beta = 0",
+   "observed": "proved: (-T_0)(-T_0) = T_0 and -T_0 is not positive"
+  },
+  {
+   "name": "temporalTransfer_ne_zeroCoupling",
+   "kind": "kernel-checked degenerate-model check",
+   "expected": "beta > 0 operator differs from the beta = 0 rank-one projection",
+   "observed": "proved for SU(2), ds != 0, every L != 0, via <1, T_beta 1> = int int K_beta < 1 (integral_temporalKernel_lt_one); instantiated at ds = 3, L = 4, beta = 1"
+  },
+  {
+   "name": "temporalTransfer_unitState_ne",
+   "kind": "kernel-checked s967 check (literal form)",
+   "expected": "T_beta does not fix the constant state at beta > 0",
+   "observed": "proved for SU(2), ds != 0; whether T_beta maps constants into their own span is NOT decided"
+  },
+  {
+   "name": "temporalOSKernelDecomposition_ne_trivial",
+   "kind": "kernel-checked non-triviality",
+   "expected": "producer is not trivialOSKernelDecomposition",
+   "observed": "proved for SU(2), ds != 0: kineticAction(1, center) > 0"
+  },
+  {
+   "name": "temporalTransfer_zero_eq_rankOne",
+   "kind": "beta = 0 rank-one control",
+   "expected": "T_0 = rankOne 1 1, norm 1, idempotent, own square root",
+   "observed": "proved (norm_temporalTransfer_zero, temporalTransfer_zero_idempotent, sqrtTemporalTransfer_zero_eq_rankOne)"
+  },
+  {
+   "name": "MutantSign",
+   "kind": "compile mutant (flip coupling sign)",
+   "expected": "build fails",
+   "observed": "exit 1; direct errors in temporalKernel_eq_exp (l.163), temporalKernel_eq_const_mul (l.175), temporalKernel_le_one (l.255), temporalKernel_one_centerSlice_lt_one (l.823), one_lt_temporalKernel_one_centerSlice (l.832); all downstream assert_no_sorry guards report 'contains sorry'"
+  },
+  {
+   "name": "MutantGuard",
+   "kind": "guard validation (planted sorry)",
+   "expected": "assert_pure_kernel and assert_no_sorry fail",
+   "observed": "exit 1; \"assert_pure_kernel failed: ... depends on non-standard axiom(s) [sorryAx]\" and \"planted_sorry_mutant contains sorry\""
+  }
+ ],
+ "declarations": [
+  "Slice",
+  "spatialAction",
+  "kineticAction",
+  "temporalAction",
+  "temporalKernel",
+  "sum_normalizedTrace_sub_one",
+  "temporalKernel_eq_exp",
+  "temporalKernel_eq_const_mul",
+  "continuous_normalizedTrace",
+  "continuous_spatialAction",
+  "continuous_temporalKernel",
+  "temporalKernel_pos",
+  "normalizedTrace_le_one",
+  "spatialAction_nonneg",
+  "exp_neg_half_spatialAction_le_one",
+  "temporalKernel_le_one",
+  "normalizedTrace_mul_inv_comm",
+  "kineticAction_symm",
+  "temporalKernel_symm",
+  "temporalKernel_zero",
+  "State",
+  "norm_temporalKernel_le_one",
+  "row_memLp",
+  "row",
+  "norm_row_le_one",
+  "applyFn",
+  "applyFn_eq_integral",
+  "norm_applyFn_le",
+  "state_integrable",
+  "continuous_applyFn",
+  "applyFn_memLp",
+  "temporalTransferLinear",
+  "norm_temporalTransferLinear_le",
+  "temporalTransfer",
+  "temporalTransfer_coeFn",
+  "norm_temporalTransfer_le_one",
+  "integrable_pairing",
+  "inner_temporalTransfer_eq_integral",
+  "temporalTransfer_isSymmetric",
+  "temporalTransfer_isSelfAdjoint",
+  "integral_temporalKernel_real_nonneg",
+  "temporalKernel_boundedMeasurable",
+  "re_star_mul_real_mul'",
+  "integral_temporalKernel_complex_nonneg",
+  "re_inner_temporalTransfer_nonneg",
+  "temporalTransfer_isPositive",
+  "unitState",
+  "norm_unitState",
+  "row_zero",
+  "temporalTransfer_zero_eq_rankOne",
+  "norm_temporalTransfer_zero",
+  "temporalTransfer_zero_idempotent",
+  "temporalTransfer_nonneg",
+  "sqrtTemporalTransfer",
+  "sqrtTemporalTransfer_nonneg",
+  "sqrtTemporalTransfer_isPositive",
+  "sqrtTemporalTransfer_isSelfAdjoint",
+  "sqrtTemporalTransfer_mul_self",
+  "temporalTransfer_eq_adjoint_mul_sqrt",
+  "norm_sqrtTemporalTransfer",
+  "norm_sqrtTemporalTransfer_le_one",
+  "sqrtTemporalTransfer_unique",
+  "existsUnique_sqrt_temporalTransfer",
+  "inner_temporalTransfer_self_eq_norm_sqrt_sq",
+  "sqrtTemporalTransfer_zero_eq_rankOne",
+  "neg_temporalTransfer_zero_mul_self",
+  "neg_temporalTransfer_zero_not_isPositive",
+  "inner_unitState_temporalTransfer_unitState",
+  "centerSlice",
+  "normalizedTrace_negOneSU2",
+  "sum_centerSlice_neg",
+  "temporalKernel_one_centerSlice_lt_one",
+  "one_lt_temporalKernel_one_centerSlice",
+  "not_forall_temporalKernel_le_one",
+  "integral_temporalKernel_lt_one",
+  "temporalTransfer_ne_zeroCoupling",
+  "temporalTransfer_unitState_ne",
+  "card_edge",
+  "sliceEdgeEquiv",
+  "toSlice",
+  "temporalOSKernelDecomposition",
+  "temporalKernel_toSlice",
+  "exp_neg_kineticAction_eq",
+  "temporalOSKernel_kinetic_psd",
+  "temporalOSKernel_quadratic_nonneg",
+  "temporalOSKernelDecomposition_ne_trivial"
+ ],
+ "root_import": "PhysProof.Physics.QFT.Constructive.WilsonTemporalTransfer",
+ "limitations": [
+  "No Gauss-law projection: temporal links are fixed to 1, not Haar-integrated; the operator acts on all of L^2 of the slice, not on gauge-invariant states. On a time-periodic lattice temporal gauge cannot remove Polyakov loops. No theorem relates powers or traces of temporalTransfer to wilsonGibbs or to the partition function of a (ds+1)-dimensional torus; trace-class is not proved.",
+  "Kernel not normalized by a partition function; isotropic coupling (one beta for spatial and temporal plaquettes); finite volume. No spectral gap, vacuum, Hamiltonian or continuum statement.",
+  "s967: only T_beta 1 != 1 is proved (SU(2), ds != 0); whether constants are an eigenvector of T_beta at beta > 0 is open. No non-degeneracy result for N != 2.",
+  "TransferMatrix.lean, Constructive.transferMatrix and the axiom transferMatrix_spectral_square_root_exists are untouched; nothing is retired. The RQ-4 restatement remains Mischa's decision.",
+  "The OSKernelDecomposition producer uses the temporal-gauge kinetic action, not the Haar-integrated one that the structure's field docstring describes.",
+  "L^2 plumbing duplicates WilsonTransferL2 (accepted per the work item; refactor later). Positivity is proved only for 0 <= beta; non-positivity at beta < 0 is not proved (only K > 1 somewhere)."
+ ],
+ "uncertainty": "Low for the Lean content (single-file lean-check against main's current oleans at b5e30e24c, exit 0). The lean-check is sound only while main's oleans match origin/main; integration should rebuild. The physical identification (temporal plaquettes in temporal gauge) is stated as motivation in the header, not as a theorem.",
+ "events_emitted": 10
+}

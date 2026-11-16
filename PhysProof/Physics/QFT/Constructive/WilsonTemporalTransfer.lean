@@ -79,15 +79,17 @@ statement below mentions a `(ds + 1)`-dimensional lattice.
      hypothesis `0 ≤ β` of `temporalKernel_le_one` cannot be dropped.
 6. **`Constructive.OSKernelDecomposition` producer** (`temporalOSKernelDecomposition`): the
    three actions above, transported along `sliceEdgeEquiv : Fin (ds * L ^ ds) ≃ Edge ds L`
-   (`card_edge`). For `d = ds + 1` the index `(d - 1) * L ^ (d - 1)` of
-   `Constructive.SpatialLatticeHilbert` reduces to `ds * L ^ ds` by `rfl`. The kinetic
+   (`card_edge`). For `d = ds + 1` the configuration index `Fin ((d - 1) * L ^ (d - 1))` of
+   `Constructive.SpatialLatticeHilbert` is definitionally `Fin (ds * L ^ ds)` (the `example`
+   at the end of Part 7). The kinetic
    positive-semidefiniteness hypothesis `hkin_psd` of
    `Constructive.transferMatrix_kernel_quadratic_nonneg` is discharged for `0 ≤ β`
    (`temporalOSKernel_kinetic_psd`, `temporalOSKernel_quadratic_nonneg`), and the producer is
    not `Constructive.trivialOSKernelDecomposition` for `N = 2`, `ds ≠ 0`
    (`temporalOSKernelDecomposition_ne_trivial`).
 
-Every theorem is pinned by `assert_no_sorry` and `assert_pure_kernel` (standard axioms only).
+The guards at the end of the file pin the main declarations, and so everything they use, to
+`assert_no_sorry` and `assert_pure_kernel` (only `propext`, `Classical.choice`, `Quot.sound`).
 
 ## What is not proved (scope)
 
@@ -100,8 +102,8 @@ Every theorem is pinned by `assert_no_sorry` and `assert_pure_kernel` (standard 
   spatial and temporal plaquettes); the volume is finite. No spectral gap, vacuum, Hamiltonian
   or continuum statement is made.
 * Whether `T_β` maps the constant state into its own span (constants as an eigenvector) at
-  `β > 0` is not decided; only `T_β 1 ≠ 1` is proved, and only for `N = 2`. For `ds = 0` the
-  slice has no links and `T_β` is the identity of a one-dimensional space.
+  `β > 0` is not decided; only `T_β 1 ≠ 1` is proved, and only for `N = 2` and `ds ≠ 0`.
+  No non-degeneracy statement is proved for `N ≠ 2`.
 * This module does not touch `Constructive.transferMatrix` or the axiom
   `Constructive.transferMatrix_spectral_square_root_exists`, and retires nothing; restating
   those (RQ-4 of the s919 scope repair) is a separate decision. The operator here is also not
@@ -801,8 +803,9 @@ theorem normalizedTrace_negOneSU2 : normalizedTrace (negOneSU2 : GaugeGroup 2) =
   rw [coe_negOneSU2]
   simp [Matrix.trace_neg]
 
-/-- Between the identity slice and the center slice every temporal plaquette has trace `-1`,
-so the coupling exponent is strictly negative (it is `-2 · |E|`, and `|E| > 0` for `ds ≠ 0`). -/
+/-- Between the identity slice and the center slice every temporal plaquette has normalized
+trace `-1`, so each term of the coupling exponent is `-2`; with `ds ≠ 0` there is at least one
+link, and the exponent is strictly negative. -/
 theorem sum_centerSlice_neg :
     (∑ e : Edge ds L,
       (normalizedTrace ((1 : Slice 2 ds L) e * (centerSlice ds L e)⁻¹) - 1)) < 0 := by
@@ -923,8 +926,10 @@ def toSlice (U : Fin (ds * L ^ ds) → GaugeGroup N) : Slice N ds L :=
 /-- **The temporal-gauge Osterwalder–Seiler decomposition**: spatial action `S_sp`, kinetic
 action `Σ_e (1 - tr(U_e V_e⁻¹)/N)`, total `S_sp/2 + kinetic + S_sp/2`, on configurations
 indexed by `Fin (ds * L ^ ds)`. Unlike `Constructive.trivialOSKernelDecomposition` these are
-the Wilson slice actions (`temporalOSKernelDecomposition_ne_trivial`). The kinetic action is
-the temporal-gauge one: no Haar integration over temporal links is performed. -/
+the Wilson slice actions (`temporalOSKernelDecomposition_ne_trivial`). The field docstring of
+`Constructive.OSKernelDecomposition.kineticAction` describes a kinetic action obtained by Haar
+integration over temporal links; this one is the temporal-gauge action, with no such
+integration, so it carries no Gauss-law projection. -/
 def temporalOSKernelDecomposition : OSKernelDecomposition (GaugeGroup N) (ds * L ^ ds) where
   temporalAction U V := temporalAction (toSlice N ds L U) (toSlice N ds L V)
   spatialAction U := spatialAction (toSlice N ds L U)
