@@ -22,7 +22,7 @@ namespace PhysProof.SchwartzSpecObstruction
 
 open PhysProof.Physics.QFT.Axioms
 
-/-! ## 1. Laplace rigidity on `[0, ∞)` -/
+/-! ## 1. Laplace rigidity from two samples -/
 
 /-- **Laplace rigidity from two samples.** Let `μ` be a finite measure on `ℝ` with total mass
 `c`. If `∫ e^{-t λ} dμ(λ) = e^{-m t} c` at `t = 1` and at `t = 2`, then `μ` is concentrated at

@@ -1,7 +1,7 @@
 # The drafted Schwartz OS spec forces a sharp energy eigenvalue
 
 Task `claude-schwartz-spec-eigenvalue-obstruction-2026-11-15`, session 1061, Claude Code worker
-(Opus 5.5). Kind: META evidence. Stage: local check, pending integration.
+(Opus 5.5). Kind: META evidence. Stage: local check, pending integration (review round 2).
 
 **Decision this informs:** `s920-ostheory-test-function-restatement` (status `revised`), on
 whether to adopt `SchwartzOSReconstructionWithMassGapSpec`
@@ -93,10 +93,17 @@ mentions `qft.fieldMap` does not weaken this result: even the weak tie forces th
   gives `U(L) U(a) U(L)⁻¹ = U(L a)` with no continuity in `L` needed. The likely missing
   in-tree pieces are (i) covariance of the joint energy-momentum PVM,
   `U(L) E(S) U(L)* = E(L S)`, from `poincareRep_mul` plus uniqueness of the spectral measure of
-  the translation group, and (ii) the measure-class argument that a σ-finite spectral type
-  (separability) cannot charge uncountably many boosted hyperplanes. The first version of this
-  README named the lack of strong continuity for the Lorentz part of `poincareRep` as "one
-  concrete obstacle"; review judged that a likely misdiagnosis, and it is withdrawn.
+  the translation group, and (ii) the measure-class argument: by (i) the joint spectral type
+  is Lorentz quasi-invariant, and a quasi-invariant σ-finite measure on the closed forward
+  cone gives no weight to any hyperplane `{p₀ = E}` with `E > 0` (disintegration over Lorentz
+  orbits). Quasi-invariance is essential: a bare finite measure can charge uncountably many
+  boosted hyperplanes. Lebesgue measure on the segment `{(1, 0, 0, t) : |t| < 1/2}` is carried
+  by `{(Λp)₀ = 2}` for every boost `Λ` of rapidity `arccosh 2` in a direction of the `x`–`y`
+  plane. The previous version of this item said that a σ-finite spectral type (separability)
+  cannot charge uncountably many boosted hyperplanes; that sentence was false and is replaced
+  (review round 2). The first version of this README named the lack of strong continuity for
+  the Lorentz part of `poincareRep` as "one concrete obstacle"; review judged that a likely
+  misdiagnosis, and it is withdrawn.
 * The hypothesis is checked on two in-tree gapped theories: the free massive scalar
   (nontrivial) and `ZeroMomentumModel.theory` (`HKClustering/ZeroMomentumTheory.lean`, a
   pathological model with a degenerate zero eigenvalue and zero fields, so not
@@ -153,14 +160,17 @@ The mutant's source and output are in `mutant-eigen-at-two-m.lean.txt` and
 ```
 
 This elaborates the file against main's build at base `b5e30e24c` with the lakefile options.
-Exit code 0 means no errors, no warnings, and 23 `#print axioms` lines, all reading
-`[propext, Classical.choice, Quot.sound]`.
+Exit code 0 means no errors; the `assert_no_sorry` and `assert_pure_kernel` guards make that
+cover sorry and non-standard axioms. Lean also exits 0 when there are warnings, so the rest is
+read from the output: it should show no warnings and 23 `#print axioms` lines reading
+`[propext, Classical.choice, Quot.sound]`. The recorded run (receipt, `checks`) showed both.
 
 ## Files
 
 * `SchwartzSpecEigenvalueObstruction.lean`: the module.
 * `mutant-eigen-at-two-m.lean.txt`, `mutant-eigen-at-two-m.out.txt`: the failing proof-script
-  mutant and its output (regenerated in the repair round against the support-free lemma).
+  mutant and its output (regenerated in the repair round against the support-free lemma;
+  section header renamed and re-run in review round 2, same error at the same position).
 * `receipt.json`: hashes, checks, axioms, controls, limitations.
 
 ## Repair round (independent review)
@@ -194,3 +204,25 @@ An independent review of the first submission found six minor issues. All are fi
      false exactly when this physics fact holds". Read: "the spec is false if this physics fact
      holds; the converse is not claimed". Its naming of missing boost continuity as the
      obstacle is withdrawn as in item 4.
+
+## Review round 2
+
+A second independent review found three minor wording issues. No theorem statement or proof
+changed; the module's check output is identical to the previous round's.
+
+1. Step (ii) of the assessment under "What is not proved" (also the module header and the
+   receipt's `limitations`) said a σ-finite spectral type cannot charge uncountably many
+   boosted hyperplanes. That is false: Lebesgue measure on `{(1, 0, 0, t) : |t| < 1/2}` is
+   carried by `{(Λp)₀ = 2}` for every boost of rapidity `arccosh 2` in a direction of the
+   `x`–`y` plane. Step (ii) now uses Lorentz quasi-invariance from step (i) and disintegration
+   over Lorentz orbits, and says quasi-invariance is essential. It stays labelled an
+   assessment, not a result. No emitted event carried the false sentence: this task's events
+   in `JOURNAL/activity.log` that mention boosts or hyperplanes (17:33:24, 18:30:02,
+   18:31:56) do not state it, and the 17:33:24 struggle already named boost
+   quasi-invariance and disintegration over mass shells.
+2. The module's section header "Laplace rigidity on `[0, ∞)`" was left over from the dropped
+   support hypothesis. It now reads "Laplace rigidity from two samples", in the module and in
+   the mutant record.
+3. "Reproduce" said exit code 0 means no warnings. Lean exits 0 with warnings. The text now
+   says what the exit code covers (errors, and through the guards sorry and non-standard
+   axioms) and what is read from the output (no warnings, 23 standard axiom lines).

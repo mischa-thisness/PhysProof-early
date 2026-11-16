@@ -52,10 +52,16 @@ It changes no in-tree statement, is imported by nothing and retires nothing.
   hypothesis holds. The converse is not claimed; the spec could fail for other reasons.
 * Where a proof of the hypothesis would start is an assessment, not a result. `PoincareCover`
   is the genuine semidirect product, so `poincareRep_mul` gives `U(L) U(a) U(L)⁻¹ = U(L a)`
-  without any continuity in `L`. The likely missing in-tree pieces are covariance of the joint
-  energy-momentum PVM (`U(L) E(S) U(L)* = E(L S)`, from `poincareRep_mul` plus uniqueness of
-  the spectral measure of the translation group) and the measure-class argument that a
-  σ-finite spectral type cannot charge uncountably many boosted hyperplanes.
+  without any continuity in `L`. The likely missing in-tree pieces are (i) covariance of the
+  joint energy-momentum PVM (`U(L) E(S) U(L)* = E(L S)`, from `poincareRep_mul` plus
+  uniqueness of the spectral measure of the translation group) and (ii) the measure-class
+  argument: by (i) the joint spectral type is Lorentz quasi-invariant, and a quasi-invariant
+  σ-finite measure on the closed forward cone gives no weight to any hyperplane `{p₀ = E}`
+  with `E > 0` (disintegration over Lorentz orbits). Quasi-invariance is essential: a bare
+  finite measure can charge uncountably many boosted hyperplanes. (Lebesgue measure on the
+  segment `{(1, 0, 0, t) : |t| < 1/2}` is carried by `{(Λp)₀ = 2}` for every boost `Λ` of
+  rapidity `arccosh 2` in a direction of the `x`–`y` plane. An earlier version of this
+  paragraph claimed the opposite for any σ-finite spectral type; review showed it false.)
 * Nothing here concerns the O(4)-invariant Yukawa control (`SchwartzYukawaControl.lean`):
   its decay is an inequality, and the argument above needs the exact semigroup law.
 * `SchwartzTwoPointTie` does not mention `qft.fieldMap` (scope note in
@@ -108,7 +114,7 @@ namespace PhysProof.SchwartzSpecObstruction
 
 open PhysProof.Physics.QFT.Axioms
 
-/-! ## 1. Laplace rigidity on `[0, ∞)` -/
+/-! ## 1. Laplace rigidity from two samples -/
 
 /-- **Laplace rigidity from two samples.** Let `μ` be a finite measure on `ℝ` with total mass
 `c`. If `∫ e^{-t λ} dμ(λ) = e^{-m t} c` at `t = 1` and at `t = 2`, then `μ` is concentrated at
