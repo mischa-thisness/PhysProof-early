@@ -26,27 +26,27 @@
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15 .scratch-work/MutantDropBeta.lean",
    "exit_code": 1,
-   "output_tail": ".scratch-work/MutantDropBeta.lean:13:42: error: Tactic `assumption` failed\n\nN n : ℕ"
+   "output_tail": ".scratch-work/MutantDropBeta.lean:13:42: error: Tactic `assumption` failed\n⊢ 0 ≤ β"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15 .scratch-work/MutantDropSymm.lean",
    "exit_code": 1,
-   "output_tail": ".scratch-work/MutantDropSymm.lean:13:38: error: unsolved goals\nG : Type u_1\ninst✝⁵ : TopologicalSpace G"
+   "output_tail": ".scratch-work/MutantDropSymm.lean:13:38: error: unsolved goals\n⊢ Real.exp (-β * S U V) = Real.exp (-β * S V U)"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15 .scratch-work/MutantDropPsd.lean",
    "exit_code": 1,
-   "output_tail": ".scratch-work/MutantDropPsd.lean:14:67: error: Tactic `assumption` failed\n\nG : Type u_1"
+   "output_tail": ".scratch-work/MutantDropPsd.lean:14:67: error: Tactic `assumption` failed\n⊢ (transferL2 μ β os.kineticAction hkin).IsPositive"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15 .scratch-work/MutantDropPos.lean",
    "exit_code": 1,
-   "output_tail": ".scratch-work/MutantDropPos.lean:13:37: error: Tactic `assumption` failed\n\nG : Type u_1"
+   "output_tail": ".scratch-work/MutantDropPos.lean:13:37: error: Tactic `assumption` failed\n⊢ (transferL2 μ β S hS).IsPositive"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15 .scratch-work/MutantFlipBool.lean",
    "exit_code": 1,
-   "output_tail": ".scratch-work/MutantFlipBool.lean:12:2: error: failed to prove positivity/nonnegativity/nonzeroness"
+   "output_tail": ".scratch-work/MutantFlipBool.lean:12:2: error: failed to prove positivity/nonnegativity/nonzeroness\npositivity cannot prove 0 ≤ scalarPairing for an arbitrary bounded measurable f; the module proves the negation (kernelOp_boolAntiKernel_not_isPositive)"
   }
  ],
  "axioms": {
@@ -140,31 +140,31 @@
    "name": "MutantDropBeta",
    "kind": "mutant (must fail)",
    "expected": "compile failure: drop 0 <= beta from wilsonKinetic_transferL2_isPositive",
-   "observed": "exit 1: .scratch-work/MutantDropBeta.lean:13:42: error: Tactic `assumption` failed\n\nN n : ℕ"
+   "observed": "exit 1: .scratch-work/MutantDropBeta.lean:13:42: error: Tactic `assumption` failed | unsolved goal: ⊢ 0 ≤ β"
   },
   {
    "name": "MutantDropSymm",
    "kind": "mutant (must fail)",
    "expected": "compile failure: drop the symmetry hypothesis from transferL2_isSelfAdjoint",
-   "observed": "exit 1: .scratch-work/MutantDropSymm.lean:13:38: error: unsolved goals\nG : Type u_1\ninst✝⁵ : TopologicalSpace G"
+   "observed": "exit 1: .scratch-work/MutantDropSymm.lean:13:38: error: unsolved goals | unsolved goal: ⊢ Real.exp (-β * S U V) = Real.exp (-β * S V U)"
   },
   {
    "name": "MutantDropPsd",
    "kind": "mutant (must fail)",
    "expected": "compile failure: drop the kinetic positivity hypothesis from the OS positivity theorem",
-   "observed": "exit 1: .scratch-work/MutantDropPsd.lean:14:67: error: Tactic `assumption` failed\n\nG : Type u_1"
+   "observed": "exit 1: .scratch-work/MutantDropPsd.lean:14:67: error: Tactic `assumption` failed | unsolved goal: ⊢ (transferL2 μ β os.kineticAction hkin).IsPositive"
   },
   {
    "name": "MutantDropPos",
    "kind": "mutant (must fail)",
    "expected": "compile failure: drop positivity from sqrtTransferL2_mul_self",
-   "observed": "exit 1: .scratch-work/MutantDropPos.lean:13:37: error: Tactic `assumption` failed\n\nG : Type u_1"
+   "observed": "exit 1: .scratch-work/MutantDropPos.lean:13:37: error: Tactic `assumption` failed | unsolved goal: ⊢ (transferL2 μ β S hS).IsPositive"
   },
   {
    "name": "MutantFlipBool",
    "kind": "mutant (must fail)",
    "expected": "compile failure: assert the naive claim that the symmetric Bool kernel operator is positive",
-   "observed": "exit 1: .scratch-work/MutantFlipBool.lean:12:2: error: failed to prove positivity/nonnegativity/nonzeroness"
+   "observed": "exit 1: .scratch-work/MutantFlipBool.lean:12:2: error: failed to prove positivity/nonnegativity/nonzeroness | unsolved goal: positivity cannot prove 0 ≤ scalarPairing for an arbitrary bounded measurable f; the module proves the negation (kernelOp_boolAntiKernel_not_isPositive)"
   }
  ],
  "declarations": [
@@ -269,5 +269,6 @@
   "Substitution in the non-vacuity control: the item proposed G = Multiplicative (ZMod 2) with an exp-dot kinetic kernel. In this import closure Multiplicative (ZMod 2) has no TopologicalSpace or MeasurableSpace instance (checked with #synth), so it cannot serve as G without local instances. The delivered control uses G = SU(2) and SU(3) with the actual temporal-gauge Wilson kinetic kernel, which is an exp-dot kernel in the real matrix entries (WilsonReflectionPairing.normalizedTrace_mul_inv_realEntry), is non-constant and genuinely coupled (wilsonKineticAction_not_separated), and is discharged by the in-tree integral form WilsonPositivePairing.scalarPositive_exp_sum_normalizedTrace rather than the finite-sum WilsonOSTransferKernel.sum_exp_dotKernel_nonneg."
  ],
  "uncertainty": "Low for the kernel-checked statements (local check against main at b5e30e24c, exit 0, guards pass). Integration risk: a future in-tree declaration named WilsonTorusSymmetry.continuous_normalizedTrace or WilsonReflectionPairing.continuous_normalizedTrace would make the unqualified reference inside the WilsonTemporalGauge section ambiguous. The module was checked once against main's build; it has not been built inside a full lake build of the root.",
- "events_emitted": 0
+ "events_emitted": 10,
+ "commit_hook_notes": "Pre-commit checks passed. sorry-db-guard printed WARN: the staged new .lean file changes a fresh .sorry-db scan (139c7471 -> 1778458f); .sorry-db is outside the owned paths, so it was not refreshed here (the module adds no sorry; make end refreshes the catalogue at integration)."
 }
