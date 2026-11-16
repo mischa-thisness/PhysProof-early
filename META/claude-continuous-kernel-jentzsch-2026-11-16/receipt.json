@@ -8,15 +8,15 @@
  "files": [
   {
    "path": "PhysProof/Analysis/ContinuousKernelJentzsch.lean",
-   "sha256": "addc661f2656761fb2007043515d92e9665be2068f745cf9842873f95793ddcc",
-   "lines": 804
+   "sha256": "827072f3c489e130cb016d5d21ae2bd24cd478175f59d292e24db149dfa2629f",
+   "lines": 805
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-continuous-kernel-jentzsch-2026-11-16 PhysProof/Analysis/ContinuousKernelJentzsch.lean",
    "exit_code": 0,
-   "output_tail": "no errors, no warnings; 0 sorryAx; 15 #print axioms lines all [propext, Classical.choice, Quot.sound]; 41 assert_pure_kernel guards pass\n'PhysProof.ContinuousKernelJentzsch.inner_pow_sub_le_fails_without_nonneg' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+   "output_tail": "no errors, no warnings; 0 sorryAx; 15 #print axioms results all exactly [propext, Classical.choice, Quot.sound]; 41 assert_pure_kernel guards (one per theorem) pass"
   },
   {
    "command": "python3 scripts/detect-conditional-form.py --summary --root <copy of the new module only>",
@@ -180,6 +180,12 @@
    "kind": "guard load-bearing test",
    "expected": "assert_pure_kernel fails on the planted declaration and every dependent",
    "observed": "9 assert_pure_kernel errors naming sorryAx (exit 1)"
+  },
+  {
+   "name": "MutantNonneg (0 < K weakened to 0 <= K in a copy)",
+   "kind": "proof-site probe",
+   "expected": "the copied proof fails where strict positivity is consumed",
+   "observed": "4 Application type mismatch errors at the uses of hK, then 7 downstream assert_pure_kernel failures (exit 1). This locates the use; the falsity of the weakened claim is the separate theorem groundState_fails_for_nonneg_kernel."
   }
  ],
  "declarations": [
@@ -239,5 +245,5 @@
   "The module is not registered in the glossary or docs (outside owned paths); the integrator's glossary-coverage gate may list it as unregistered."
  ],
  "uncertainty": "Low for the mathematics: every theorem compiles sorry-free against main d1e7780fc with lakefile options, and #print axioms shows only propext, Classical.choice, Quot.sound. The check ran through lean-check.sh against main's current build, not a full lake build after integration; the integrator's build is the binding check. Root import not added (integrator's job).",
- "events_emitted": 8
+ "events_emitted": 9
 }

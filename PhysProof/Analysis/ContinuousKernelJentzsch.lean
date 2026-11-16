@@ -7,8 +7,8 @@ import PhysProof.Util.AssertPureKernel
 One-line answer: on a compact Hausdorff, second-countable space with a nonzero finite Borel
 measure, the integral operator of a real kernel that is continuous, symmetric and strictly
 positive at every point has exactly one ground state up to scale, which is almost everywhere
-positive, and its powers shrink every direction orthogonal to it by a fixed factor `δ / ‖T‖ < 1`
-per step.
+positive, and its powers suppress every direction orthogonal to it, relative to the ground state,
+by a fixed factor `δ / ‖T‖ < 1` per step.
 
 ## Main definitions
 
@@ -77,7 +77,8 @@ continuous kernels. Positivity improvement had been proved in the tree for the W
 operator (`WilsonTransferL2Real.realTransfer_isPositivityImproving`) and for the control
 operators of `JentzschControls` (the averaging operator, which is the constant kernel, and two
 `2 × 2` matrices). This module proves it for every continuous kernel that is positive
-everywhere, so the three pieces compose into one statement with hypotheses on the kernel alone. The power estimates turn the one-step gap into the
+everywhere on a compact space, so the three pieces compose into one statement with hypotheses
+on the kernel alone. The power estimates turn the one-step gap into the
 statement that `Tⁿ / ‖T‖ⁿ` approaches the projection onto `v₀` at the geometric rate `δ / ‖T‖`.
 The same invariance-and-induction argument appears for one specific filter operator in
 `PhysProof.Targets.GridAGSP` (`richardsonFilterCLM_pow_norm_le_orthogonal`).
@@ -618,8 +619,8 @@ theorem asymKernel_not_symm : ¬ ∀ x y, asymKernel (y, x) = asymKernel (x, y) 
 
 /-- **Mutant (drop symmetry).** Without `K (y, x) = K (x, y)` the equation `T v = ‖T‖ • v` can
 have no unit solution, even for an everywhere-positive kernel. For `[[1,4],[1,1]]`,
-`‖T‖² ≥ ‖T e₁‖² = 17`, while the eigen-equations force `((‖T‖ - 1)² - 4) v₁ = 0` and
-`v₀ = (‖T‖ - 1) v₁`, hence `v = 0`. -/
+`‖T‖² ≥ ‖T e₁‖² = 17`, while the eigen-equations force `((‖T‖ - 1)² - 4) · v 1 = 0` and
+`v 0 = (‖T‖ - 1) · v 1`, hence `v = 0`. -/
 theorem groundState_fails_without_symmetry :
     ¬ ∀ K : C(Fin 2 × Fin 2, ℝ), (∀ p, 0 < K p) →
       ∃ v₀ : Lp ℝ 2 (Measure.count : Measure (Fin 2)), ‖v₀‖ = 1 ∧
