@@ -1,0 +1,140 @@
+{
+  "task": "claude-glossary-review-foundations-2026-11-15",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1061",
+  "branch": "claude/glossary-review-foundations-2026-11-15",
+  "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "kind": "glossary data review (JSON only; no Lean, no lean-check)",
+  "files": [
+    {
+      "path": "META/glossary-module-review-2026-11-15/foundations.json",
+      "sha256": "1407f93e49ba982215c477ed8c09a12460616861d0b6448e53f0f727607ffb3a",
+      "lines": 1366
+    },
+    {
+      "path": "META/claude-glossary-review-foundations-2026-11-15/build_foundations.py",
+      "sha256": "673b6886f2a73de06a7f93a7e0a77c41ab1eb8ec395eef0da79c157d396d65d9",
+      "lines": 796
+    },
+    {
+      "path": "META/claude-glossary-review-foundations-2026-11-15/validate_foundations.py",
+      "sha256": "b7b004e0a1d5855f25f9aefe67d2a5e64eee51489dcb2d926b7dcf5745477376",
+      "lines": 153
+    },
+    {
+      "path": "META/claude-glossary-review-foundations-2026-11-15/lexical_crosscheck.py",
+      "sha256": "9af9f95736622ab3a6cb710bcb3a493e6486ed1147ce7655f16f027ba3238541",
+      "lines": 42
+    }
+  ],
+  "checks": [
+    {
+      "command": "cd /home/mischa/projects/PhysProof && python3 scripts/check-glossary-coverage.py --json (read-only, main at b5e30e24c)",
+      "exit_code": 0,
+      "output_tail": "hard_findings 408 = 400 new-module-review + 5 unmapped-domain + 3 unmapped-document; 46 of the 400 are PhysProof/Foundations/{Pregeometry 23, QuantumDarwinism 20, ItFromBit 2, Metatheory 1}. Summary line: glossary coverage gap: 408 hard; 354 advisory (source/concept review)"
+    },
+    {
+      "command": "python3 scripts/check-glossary-coverage.py --json (in this sparse worktree)",
+      "exit_code": 0,
+      "output_tail": "3532 hard: the same 408 plus 3124 invalid-review-evidence errors, because the sparse checkout omits the META review receipts that version-2 source reviews bind to. Environment artifact; audit_mapping (the coverage part) is identical to main."
+    },
+    {
+      "command": "python3 META/claude-glossary-review-foundations-2026-11-15/build_foundations.py",
+      "exit_code": 0,
+      "output_tail": "wrote META/glossary-module-review-2026-11-15/foundations.json: 46 modules, 20 missing concepts"
+    },
+    {
+      "command": "python3 META/claude-glossary-review-foundations-2026-11-15/validate_foundations.py",
+      "exit_code": 0,
+      "output_tail": "{\n  \"root\": \"/home/mischa/projects/PhysProof-worktrees/claude-glossary-review-foundations-2026-11-15\",\n  \"base\": \"b5e30e24cb742c50eb70d94afa2e16f18c66271c\",\n  \"mutant\": null,\n  \"modules_checked\": 46,\n  \"shard_size\": 46,\n  \"coverage_new_module_review_before\": 400,\n  \"coverage_new_module_review_after\": 354,\n  \"coverage_other_hard_findings_unchanged\": true,\n  \"coverage_other_hard_findings\": 8,\n  \"failures\": []\n}"
+    },
+    {
+      "command": "python3 META/claude-glossary-review-foundations-2026-11-15/validate_foundations.py --root /home/mischa/projects/PhysProof (read-only)",
+      "exit_code": 0,
+      "output_tail": "{\n  \"root\": \"/home/mischa/projects/PhysProof\",\n  \"base\": \"b5e30e24cb742c50eb70d94afa2e16f18c66271c\",\n  \"mutant\": null,\n  \"modules_checked\": 46,\n  \"shard_size\": 46,\n  \"coverage_new_module_review_before\": 400,\n  \"coverage_new_module_review_after\": 354,\n  \"coverage_other_hard_findings_unchanged\": true,\n  \"coverage_other_hard_findings\": 8,\n  \"failures\": []\n}"
+    },
+    {
+      "command": "python3 META/claude-glossary-review-foundations-2026-11-15/lexical_crosscheck.py",
+      "exit_code": 0,
+      "output_tail": "{\"mapped_links\": 242, \"mapped_links_without_lexical_hit\": 144, \"modules_with_unmapped_hits\": 46} (advisory instrument: match_terms are prose phrases, module sources are Lean identifiers; hits were accepted only when the header or statements confirmed them, rejections are recorded in foundations.json lexical_crosscheck)"
+    }
+  ],
+  "axioms": {},
+  "axioms_note": "No Lean declarations were written; there is nothing to #print axioms. The reviewed modules' own axiom status was not re-measured here.",
+  "controls": [
+    {
+      "name": "fake concept id",
+      "kind": "mutant: append 'perfect-tensor' (a proposed, nonexistent id) to the first module",
+      "expected": "validator exit 1 with unknown concept id",
+      "observed": "exit 1; failures [\"unknown concept id 'perfect-tensor': PhysProof/Foundations/ItFromBit/CompilerIOFree.lean\"]"
+    },
+    {
+      "name": "wrong file hash",
+      "kind": "mutant: zero the sha256 of the second module",
+      "expected": "validator exit 1 with sha256 mismatch",
+      "observed": "exit 1; failures ['sha256 mismatch: PhysProof/Foundations/ItFromBit/PinnedComputation.lean']"
+    },
+    {
+      "name": "dropped module",
+      "kind": "mutant: omit the last module record",
+      "expected": "validator exit 1; coverage replay leaves one shard module unreviewed",
+      "observed": "exit 1; new-module-review after 355; failures [\"path set differs from shard: missing ['PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastGeneralStateApproximation.lean'], extra []\", 'coverage replay: new-module-review 400 -> 355, shard still unreviewed: 1']"
+    },
+    {
+      "name": "no inventory append",
+      "kind": "mutant: replay audit_mapping without appending the 46 paths",
+      "expected": "validator exit 1; new-module-review stays 400",
+      "observed": "exit 1; new-module-review after 400; failures ['coverage replay: new-module-review 400 -> 400, shard still unreviewed: 46']"
+    }
+  ],
+  "declarations": [],
+  "root_import": null,
+  "result": {
+    "modules_reviewed": 46,
+    "required_concept_links": 242,
+    "distinct_existing_concepts_used": 57,
+    "missing_concepts": [
+      "trace-distance-helstrom",
+      "povm",
+      "perfect-tensor",
+      "quantum-error-correcting-code",
+      "holevo-quantity",
+      "poisson-point-process",
+      "total-correlation",
+      "isometry-dilation",
+      "statistical-independence",
+      "convergence-of-random-variables",
+      "quantum-relative-entropy",
+      "operator-reconstruction",
+      "qutrit",
+      "dephasing-channel",
+      "poisson-distribution",
+      "gamma-function",
+      "minimum-cut",
+      "variance-chebyshev",
+      "pinned-computation",
+      "typing-context"
+    ],
+    "entry_scope_drift_advisories": [
+      "sprinkling",
+      "myrheim-meyer-dimension",
+      "tensor-network",
+      "quantum-discord",
+      "holographic-entropy"
+    ],
+    "coverage_replay": "new-module-review 400 -> 354 when the 46 paths are appended to module_inventory; the other 8 hard findings (5 domains, 3 documents) belong to other shards and are unchanged",
+    "integration": "To close these 46 findings, append every new_modules[].path to module_inventory in dashboard/src/data/glossary-coverage.json. No new source_domains or documents record is needed: all four directories are already mapped. domain_term_proposals and entry_scope_drift are optional editorial follow-ups."
+  },
+  "limitations": [
+    "A vocabulary map, not a source review: no entry wording was edited or re-reviewed, and no v2 review receipt was written.",
+    "Rationales were written from module headers, declaration lists and the main statements read at the base revision; proofs were not re-checked and the modules were not rebuilt.",
+    "required_concepts is limited to existing ids; 20 needed concepts are listed as missing, with quantum-error-correcting-code coordinated with the parallel task claude-glossary-missing-concept-entries-2026-11-15.",
+    "domain_term_proposals and entry_scope_drift are editorial suggestions for the integrator; the existing four source_domains records are unchanged and no new source_domains or documents record was needed.",
+    "SheafOfSorries and the in-verse-elephant paper were left out as the item's risk note required.",
+    "The matcher observation about 'causal-set sprinkling' was measured with the Python term_pattern only; the browser createGlossaryMatcher was not run.",
+    "foundations.json carries a recorded_at timestamp; rebuilding changes its hash, so the committed bytes are the evidence."
+  ],
+  "uncertainty": "Concept fit is a judgement. The weakest links are tsum-summable for PoissonCount (moment series), logarithm for MyrheimMeyerGammaRatio (log-Gamma), observable-selfadjoint for ThreeQutritOperatorReconstruction, quantum-darwinism on the purely technical SBS leaves, and density-matrix (a graph-metrics entry whose first sentence fits). Missing-concept priorities are a reading of how many modules need each term, not a measured reader study.",
+  "events_emitted": 7
+}
