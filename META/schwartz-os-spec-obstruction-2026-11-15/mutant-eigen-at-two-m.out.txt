@@ -1,0 +1,8 @@
+.scratch-work/MutantEigenAtTwoM.lean:198:33: error: Application type mismatch: The argument
+  hlap 1 ?m.369
+has type
+  ∫ (t : ℝ), Real.exp (-(1 * t)) ∂μ = Real.exp (-m * 1) * c
+but is expected to have type
+  ∫ (t : ℝ), Real.exp (-(1 * t)) ∂E.scalarPVMMeasureB (R f) = Real.exp (-(2 * m) * 1) * c
+in the application
+  ae_eq_of_laplace_one_two hc (hlap 1 ?m.369)

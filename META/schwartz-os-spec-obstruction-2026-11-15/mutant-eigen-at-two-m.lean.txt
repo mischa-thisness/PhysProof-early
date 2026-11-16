@@ -1,0 +1,200 @@
+import PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl
+import PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus
+import PhysProof.Util.AssertPureKernel
+import Mathlib.Util.AssertNoSorry
+
+/-!
+# Proof-script mutant (control record, not part of the module)
+
+Sections 1-3 of `SchwartzSpecEigenvalueObstruction.lean`, with the conclusion of target 1 moved
+from `{m}` to `{2 * m}` and the proof script left unchanged. Expected: fails to elaborate. This
+tests that the proof script is sensitive to where the eigenvalue sits; it does not show that
+the mutated statement is false (a different vector, or vacuity, could make it true).
+-/
+
+set_option autoImplicit false
+
+noncomputable section
+
+open MeasureTheory
+
+namespace PhysProof.SchwartzSpecObstruction
+
+open PhysProof.Physics.QFT.Axioms
+
+/-! ## 1. Laplace rigidity from two samples -/
+
+/-- **Laplace rigidity from two samples.** Let `μ` be a finite measure on `ℝ` with total mass
+`c`. If `∫ e^{-t λ} dμ(λ) = e^{-m t} c` at `t = 1` and at `t = 2`, then `μ` is concentrated at
+`m`. No support condition on `μ` is needed.
+
+Proof: if `λ ↦ e^{-2λ}` is integrable, then so is `e^{-λ} ≤ 1 + e^{-2λ}`, and
+`∫ (e^{-λ} - e^{-m})² dμ = e^{-2m} c - 2 e^{-m} e^{-m} c + e^{-2m} c = 0`. The integrand is
+nonnegative, so `e^{-λ} = e^{-m}` almost everywhere, hence `λ = m` almost everywhere. If
+`e^{-2λ}` is not integrable, its Bochner integral is `0` by convention, so `e^{-2m} c = 0`,
+`c = 0`, and `μ = 0`. `one_laplace_sample_not_enough` shows the `t = 2` sample is needed.
+(An earlier version assumed `μ (Iio 0) = 0`; an independent verifier showed it redundant, and
+it was dropped, which strengthens the lemma.) -/
+theorem ae_eq_of_laplace_one_two {μ : Measure ℝ} [IsFiniteMeasure μ] {m c : ℝ}
+    (hc : μ.real Set.univ = c)
+    (h1 : ∫ t, Real.exp (-(1 * t)) ∂μ = Real.exp (-m * 1) * c)
+    (h2 : ∫ t, Real.exp (-(2 * t)) ∂μ = Real.exp (-m * 2) * c) :
+    ∀ᵐ t ∂μ, t = m := by
+  by_cases hi : Integrable (fun t => Real.exp (-(2 * t))) μ
+  · have hi1 : Integrable (fun t => Real.exp (-(1 * t))) μ := by
+      refine ((integrable_const (1 : ℝ)).add hi).mono'
+        (by fun_prop : Continuous fun t => Real.exp (-(1 * t))).aestronglyMeasurable ?_
+      refine ae_of_all _ fun t => ?_
+      rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+      show Real.exp (-(1 * t)) ≤ 1 + Real.exp (-(2 * t))
+      rcases le_total 0 t with ht | ht
+      · have : Real.exp (-(1 * t)) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+        linarith [Real.exp_pos (-(2 * t))]
+      · have : Real.exp (-(1 * t)) ≤ Real.exp (-(2 * t)) := Real.exp_le_exp.mpr (by linarith)
+        linarith
+    have hsq : ∀ t : ℝ, (Real.exp (-(1 * t)) - Real.exp (-m * 1)) ^ 2 =
+        Real.exp (-(2 * t)) - 2 * Real.exp (-m * 1) * Real.exp (-(1 * t)) +
+          Real.exp (-m * 2) := by
+      intro t
+      have e1 : Real.exp (-(2 * t)) = Real.exp (-(1 * t)) ^ 2 := by
+        rw [sq, ← Real.exp_add]
+        ring_nf
+      have e2 : Real.exp (-m * 2) = Real.exp (-m * 1) ^ 2 := by
+        rw [sq, ← Real.exp_add]
+        ring_nf
+      rw [e1, e2]
+      ring
+    have hgint : Integrable (fun t => (Real.exp (-(1 * t)) - Real.exp (-m * 1)) ^ 2) μ := by
+      simp_rw [hsq]
+      exact (hi.sub (hi1.const_mul (2 * Real.exp (-m * 1)))).add (integrable_const _)
+    have hzero : ∫ t, (Real.exp (-(1 * t)) - Real.exp (-m * 1)) ^ 2 ∂μ = 0 := by
+      simp_rw [hsq]
+      rw [integral_add ?_ (integrable_const _), integral_sub ?_ ?_, integral_const_mul,
+        integral_const, h1, h2, hc, smul_eq_mul]
+      · have e2 : Real.exp (-m * 2) = Real.exp (-m * 1) ^ 2 := by
+          rw [sq, ← Real.exp_add]
+          ring_nf
+        rw [e2]
+        ring
+      · exact hi
+      · exact hi1.const_mul _
+      · exact hi.sub (hi1.const_mul _)
+    have hae := (integral_eq_zero_iff_of_nonneg (fun t => sq_nonneg _) hgint).mp hzero
+    filter_upwards [hae] with t ht
+    have h0 : (Real.exp (-(1 * t)) - Real.exp (-m * 1)) ^ 2 = 0 := ht
+    have h0' : Real.exp (-(1 * t)) = Real.exp (-m * 1) :=
+      sub_eq_zero.mp ((pow_eq_zero_iff two_ne_zero).mp h0)
+    have := Real.exp_injective h0'
+    linarith
+  · -- Not integrable: the Bochner integral is `0`, so `c = 0`, so `μ = 0`.
+    rw [integral_undef hi] at h2
+    have hc0 : c = 0 := by
+      have := Real.exp_pos (-m * 2)
+      rcases mul_eq_zero.mp h2.symm with h | h
+      · linarith
+      · exact h
+    have hμ0 : μ = 0 := by
+      rw [hc0, measureReal_def, ENNReal.toReal_eq_zero_iff] at hc
+      rcases hc with h | h
+      · exact Measure.measure_univ_eq_zero.mp h
+      · exact absurd h (measure_ne_top μ _)
+    rw [hμ0, ae_zero]
+    exact Filter.eventually_bot
+
+/-! ## 2. From a concentrated scalar spectral measure to an eigenvector -/
+
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+/-- If the scalar spectral measure `μ_v(S) = ‖E(S) v‖²` of a Borel PVM is concentrated at `m`,
+then `E({m}) v = v`: from `μ_v({m}ᶜ) = 0` we get `E({m}ᶜ) v = 0`, and
+`E({m}ᶜ) v = v - E({m}) v` (`BorelPVM.proj_compl`). -/
+theorem proj_singleton_apply_eq_self_of_ae (E : BorelPVM H) {v : H} {m : ℝ}
+    (h : ∀ᵐ t ∂(BorelPVM.scalarPVMMeasureB E v), t = m) :
+    (E.proj {m} (measurableSet_singleton m)).toClm v = v := by
+  have h0 : BorelPVM.scalarPVMMeasureB E v {m}ᶜ = 0 := by
+    rw [ae_iff] at h
+    have hset : {t : ℝ | ¬ t = m} = {m}ᶜ := by
+      ext t
+      simp
+    rwa [hset] at h
+  rw [BorelPVM.scalarPVMMeasureB_apply E v _ (measurableSet_singleton m).compl] at h0
+  have hle := ENNReal.ofReal_eq_zero.mp h0
+  have hn : ‖(E.proj {m}ᶜ (measurableSet_singleton m).compl).toClm v‖ = 0 := by
+    nlinarith [norm_nonneg ((E.proj {m}ᶜ (measurableSet_singleton m).compl).toClm v)]
+  rw [E.proj_compl (measurableSet_singleton m) v] at hn
+  exact (sub_eq_zero.mp (norm_eq_zero.mp hn)).symm
+
+/-- **Pinning.** A nonzero vector fixed by `E({m})` is not fixed by `E({m'})` for any
+`m' ≠ m`, since `E({m'}) E({m}) = E(∅) = 0`. So the eigenvector that `tie_massiveGaussian_eigen`
+produces at `m` is not also an eigenvector at any `m' ≠ m`. This does not refute the statement
+"the tie gives some `w ≠ 0` with `E({m'}) w = w`": a different vector could witness it, and if no
+theory ties to the Gaussian control that statement is vacuously true. -/
+theorem proj_singleton_ne_of_eigen (E : BorelPVM H) {v : H} (hv : v ≠ 0) {m m' : ℝ}
+    (hmm : m' ≠ m) (hvm : (E.proj {m} (measurableSet_singleton m)).toClm v = v) :
+    (E.proj {m'} (measurableSet_singleton m')).toClm v ≠ v := by
+  intro hvm'
+  apply hv
+  have hinter := E.proj_inter {m'} {m} (measurableSet_singleton m') (measurableSet_singleton m)
+  have hempty : ({m'} ∩ {m} : Set ℝ) = ∅ := by
+    ext t
+    simp only [Set.mem_inter_iff, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false,
+      not_and]
+    intro h1 h2
+    exact hmm (h1 ▸ h2)
+  have h0 : E.proj ({m'} ∩ {m}) ((measurableSet_singleton m').inter (measurableSet_singleton m)) =
+      OrthogonalProjection.zero :=
+    (E.proj_congr hempty _ MeasurableSet.empty).trans E.proj_empty
+  calc v = (E.proj {m'} (measurableSet_singleton m')).toClm
+        ((E.proj {m} (measurableSet_singleton m)).toClm v) := by rw [hvm, hvm']
+    _ = (E.proj ({m'} ∩ {m}) ((measurableSet_singleton m').inter
+          (measurableSet_singleton m))).toClm v := by rw [hinter]; rfl
+    _ = 0 := by rw [h0]; simp [OrthogonalProjection.zero]
+
+/-! ## 3. The tie with the anisotropic Gaussian control forces a sharp energy state -/
+
+/-- **Target 1: the Gaussian tie forces an energy eigenvector at `m`.**
+For every Wightman theory `qft`, if `SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint m hm) qft`
+holds, there is a vector `v ≠ 0` orthogonal to the vacuum with `E_H({m}) v = v`, where
+`E_H = qft.spectralMeasureH.pvm` is the spectral measure of the Hamiltonian `P₀`.
+
+Take the tie's witness `f` and put `v = R f`. Then `⟪Ω, v⟫ = S₁ f = 0`, so `v ≠ 0` by the tie's
+fourth clause. The heat-semigroup clause at `g = f` and `offDiagIntegralB_self` give
+`∫ e^{-τ λ} dμ_v = S₂(θf, T_τ f) = e^{-mτ} S₂(θf, f) = e^{-mτ} ‖v‖²` for every `τ ≥ 0`
+(`massiveGaussian_semigroup_law` and the Gram clause). `ae_eq_of_laplace_one_two` at
+`τ = 1, 2` concentrates `μ_v` at `m`. No Lorentz covariance, no field and no spectral condition
+(W3) is used: only `qft.vacuum` and the energy PVM `qft.spectralMeasureH.pvm`. -/
+theorem tie_massiveGaussian_eigen_mutant_at_two_m {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {m : ℝ} (hm : 0 < m) (qft : PhysProof.WightmanTheory FI H)
+    (htie : SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint m hm) qft) :
+    ∃ v : H, v ≠ 0 ∧ @inner ℂ H _ qft.vacuum v = 0 ∧
+      (qft.spectralMeasureH.pvm.proj {2 * m} (measurableSet_singleton (2 * m))).toClm v = v := by
+  obtain ⟨R, h1, h2, h3, ⟨f, hf, hne⟩⟩ := htie
+  have hΩv : @inner ℂ H _ qft.vacuum (R f) = 0 := by
+    rw [h1 f hf]
+    simp
+  refine ⟨R f, ?_, hΩv, ?_⟩
+  · intro h0
+    apply hne
+    rw [hΩv, zero_smul, sub_zero, h0]
+  set E := qft.spectralMeasureH.pvm
+  set μ := BorelPVM.scalarPVMMeasureB E (R f) with hμ
+  set c : ℝ := (massiveGaussianSchwartzTwoPoint m hm).S₂ (timeReflect f) f with hc_def
+  -- Total mass `‖R f‖² = S₂(θf, f)` (Gram clause of the tie).
+  have hnorm : c = ‖R f‖ ^ 2 := by
+    have hre := @norm_sq_eq_re_inner ℂ H _ _ _ (R f)
+    rw [h2 f f hf hf, RCLike.re_to_complex, Complex.ofReal_re] at hre
+    exact hre.symm
+  have hc : μ.real Set.univ = c := by
+    rw [measureReal_def, hμ, BorelPVM.scalarPVMMeasureB_univ,
+      ENNReal.toReal_ofReal (mul_self_nonneg _), hnorm, sq]
+  -- The Laplace transform of `μ` is a pure exponential (heat clause + semigroup law).
+  have hlap : ∀ τ : ℝ, 0 ≤ τ → ∫ t, Real.exp (-(τ * t)) ∂μ = Real.exp (-m * τ) * c := by
+    intro τ hτ
+    have h33 := h3 τ hτ f f hf hf
+    rw [BorelPVM.offDiagIntegralB_self, integral_complex_ofReal,
+      massiveGaussian_semigroup_law hm hf hf hτ] at h33
+    exact_mod_cast h33
+  exact proj_singleton_apply_eq_self_of_ae E
+    (ae_eq_of_laplace_one_two hc (hlap 1 (by norm_num)) (hlap 2 (by norm_num)))
+
+end PhysProof.SchwartzSpecObstruction

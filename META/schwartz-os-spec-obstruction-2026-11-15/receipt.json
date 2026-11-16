@@ -1,0 +1,312 @@
+{
+ "task": "claude-schwartz-spec-eigenvalue-obstruction-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/schwartz-spec-eigenvalue-obstruction-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "META evidence",
+ "decision_informed": "s920-ostheory-test-function-restatement",
+ "stage": "local check, pending integration (review round 2)",
+ "files": [
+  {
+   "path": "META/schwartz-os-spec-obstruction-2026-11-15/README.md",
+   "sha256": "1014c16065e67c8a62806df034daeee19d2db22f00ccbc6ae3b1e89777f913bd",
+   "lines": 228
+  },
+  {
+   "path": "META/schwartz-os-spec-obstruction-2026-11-15/SchwartzSpecEigenvalueObstruction.lean",
+   "sha256": "c204f4ce8386c5a7b59ec0250afa62bb852a74f53e5d8f2c178c9244c966323f",
+   "lines": 792
+  },
+  {
+   "path": "META/schwartz-os-spec-obstruction-2026-11-15/mutant-eigen-at-two-m.lean.txt",
+   "sha256": "89fab3c28c4a513a7bb2474146434cc1c9cc6b1593b4b72478fb30993edde457",
+   "lines": 200
+  },
+  {
+   "path": "META/schwartz-os-spec-obstruction-2026-11-15/mutant-eigen-at-two-m.out.txt",
+   "sha256": "33ddaecebce77fb64e11b78122aa5219a6e98fa2a3e6c831eb18433b6ecc7efa",
+   "lines": 8
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> META/schwartz-os-spec-obstruction-2026-11-15/SchwartzSpecEigenvalueObstruction.lean  (review round 2, docstring and section-header changes only)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.SchwartzSpecObstruction.zeroMomentumModel_noEnergyEigenvectorAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.SchwartzSpecObstruction.not_tie_massiveGaussian_zeroMomentumModel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n[read from the output, not the exit code: grep -i error|warning|sorry: 0 hits; #print axioms lines: 23, all [propext, Classical.choice, Quot.sound]; output identical to the repair round's apart from the timing line]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/MutantEigenAtTwoM.lean  (review round 2: mutant with the renamed section header; source identical to META/schwartz-os-spec-obstruction-2026-11-15/mutant-eigen-at-two-m.lean.txt)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantEigenAtTwoM.lean:198:33: error: Application type mismatch: The argument\n  hlap 1 ?m.369\nhas type\n  ∫ (t : ℝ), Real.exp (-(1 * t)) ∂μ = Real.exp (-m * 1) * c\nbut is expected to have type\n  ∫ (t : ℝ), Real.exp (-(1 * t)) ∂E.scalarPVMMeasureB (R f) = Real.exp (-(2 * m) * 1) * c\nin the application\n  ae_eq_of_laplace_one_two hc (hlap 1 ?m.369)\n[identical to the recorded mutant-eigen-at-two-m.out.txt]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> META/schwartz-os-spec-obstruction-2026-11-15/SchwartzSpecEigenvalueObstruction.lean  (repair round; superseded by the review-round-2 run above)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.SchwartzSpecObstruction.zeroMomentumModel_noEnergyEigenvectorAt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.SchwartzSpecObstruction.not_tie_massiveGaussian_zeroMomentumModel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n[grep error|warning|sorry: 0 hits; #print axioms lines: 23, all [propext, Classical.choice, Quot.sound]]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/MutantEigenAtTwoM.lean  (proof-script mutant, regenerated against the support-free lemma; source copied to META/schwartz-os-spec-obstruction-2026-11-15/mutant-eigen-at-two-m.lean.txt)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantEigenAtTwoM.lean:198:33: error: Application type mismatch: The argument\n  hlap 1 ?m.369\nhas type\n  ∫ (t : ℝ), Real.exp (-(1 * t)) ∂μ = Real.exp (-m * 1) * c\nbut is expected to have type\n  ∫ (t : ℝ), Real.exp (-(1 * t)) ∂E.scalarPVMMeasureB (R f) = Real.exp (-(2 * m) * 1) * c\nin the application\n  ae_eq_of_laplace_one_two hc (hlap 1 ?m.369)"
+  },
+  {
+   "command": "verifier probe .scratch-verify/VerifyDropSupp.lean (independent review; not committed): M5_laplace_one_two_without_support",
+   "exit_code": 0,
+   "output_tail": "'M5_laplace_one_two_without_support' depends on axioms: [propext, Classical.choice, Quot.sound]  (its proof is now the proof of ae_eq_of_laplace_one_two)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.SchwartzSpecObstruction.ae_eq_of_laplace_one_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.proj_singleton_apply_eq_self_of_ae": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.proj_singleton_ne_of_eigen": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.tie_massiveGaussian_eigen": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.tie_massiveGaussian_not_hasMassGap_above": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.spec_forces_sharp_energy_state": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.NoEnergyEigenvectorAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.PositiveEnergyAtomsVanish": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.not_spec_of_noEigenAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.not_spec_of_noPositiveEigen": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.one_laplace_sample_not_enough": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.noEnergyEigenvectorAt_of_vacuum_spans": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.vacuumWightmanTheory_noEnergyEigenvectorAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.measurable_massShellEnergy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.volume_energy_levelSet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.measure_energy_levelSet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.pi_energy_sum_levelSet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.freeWightman_energy_proj_singleton_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.freeWightman_noEnergyEigenvectorAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.not_tie_massiveGaussian_freeWightman": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.zeroMomentumModel_energy_proj_singleton_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.zeroMomentumModel_noEnergyEigenvectorAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwartzSpecObstruction.not_tie_massiveGaussian_zeroMomentumModel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "one_laplace_sample_not_enough",
+   "kind": "kernel counterexample (naive variant: one Laplace sample)",
+   "expected": "delta_0 + delta_2 meets support, mass and t = 1 Laplace data at m = -log((1+e^-2)/2) > 0, fails t = 2, and is not concentrated at m; so h2 of ae_eq_of_laplace_one_two is load-bearing even for measures on [0, inf)",
+   "observed": "proved; axioms ['propext', 'Classical.choice', 'Quot.sound']"
+  },
+  {
+   "name": "proj_singleton_ne_of_eigen",
+   "kind": "pinning lemma (not a refutation of the mutated statement)",
+   "expected": "the nonzero vector produced at m is not also fixed by E({m'}) for any m' != m; this does not refute 'the tie gives some w != 0 with E({m'}) w = w'",
+   "observed": "proved; axioms ['propext', 'Classical.choice', 'Quot.sound']"
+  },
+  {
+   "name": "mutant tie_massiveGaussian_eigen_mutant_at_two_m",
+   "kind": "proof-script mutant (conclusion at {2 * m}, same proof script); tests the script, not the falsity of the mutated statement",
+   "expected": "fails to elaborate",
+   "observed": "exit 1: error: Application type mismatch at ae_eq_of_laplace_one_two hc (hlap 1 _): hlap 1 _ has type ... = Real.exp (-m * 1) * c but is expected to have type ... = Real.exp (-(2 * m) * 1) * c"
+  },
+  {
+   "name": "vacuumWightmanTheory_noEnergyEigenvectorAt",
+   "kind": "non-vacuity of the per-theory predicate on an in-tree inhabitant",
+   "expected": "NoEnergyEigenvectorAt vacuumWightmanTheory E for every E != 0",
+   "observed": "proved; axioms ['propext', 'Classical.choice', 'Quot.sound']"
+  },
+  {
+   "name": "freeWightman_noEnergyEigenvectorAt",
+   "kind": "hypothesis checked on the in-tree nontrivial gapped free scalar",
+   "expected": "NoEnergyEigenvectorAt (WightmanTie.freeWightman m hm) E for every E != 0",
+   "observed": "proved; axioms ['propext', 'Classical.choice', 'Quot.sound']"
+  },
+  {
+   "name": "not_tie_massiveGaussian_freeWightman",
+   "kind": "the Gaussian tie fails on a concrete relativistic theory (optional target 3)",
+   "expected": "not SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint M hM) (freeWightman m hm) for all M, m > 0",
+   "observed": "proved; axioms ['propext', 'Classical.choice', 'Quot.sound']"
+  },
+  {
+   "name": "zeroMomentumModel_noEnergyEigenvectorAt / not_tie_massiveGaussian_zeroMomentumModel",
+   "kind": "stress test of the hypothesis on the in-tree pathological gapped model WightmanTie.ZeroMomentumModel.theory (hasMassGap, degenerate zero eigenvalue, zero fields, not isNontrivial)",
+   "expected": "NoEnergyEigenvectorAt (ZeroMomentumModel.theory D hD) E for every E != 0; no Gaussian tie for any M, D > 0",
+   "observed": "proved; axioms ['propext', 'Classical.choice', 'Quot.sound']"
+  }
+ ],
+ "declarations": [
+  "PhysProof.SchwartzSpecObstruction.ae_eq_of_laplace_one_two",
+  "PhysProof.SchwartzSpecObstruction.proj_singleton_apply_eq_self_of_ae",
+  "PhysProof.SchwartzSpecObstruction.proj_singleton_ne_of_eigen",
+  "PhysProof.SchwartzSpecObstruction.tie_massiveGaussian_eigen",
+  "PhysProof.SchwartzSpecObstruction.tie_massiveGaussian_not_hasMassGap_above",
+  "PhysProof.SchwartzSpecObstruction.spec_forces_sharp_energy_state",
+  "PhysProof.SchwartzSpecObstruction.NoEnergyEigenvectorAt",
+  "PhysProof.SchwartzSpecObstruction.PositiveEnergyAtomsVanish",
+  "PhysProof.SchwartzSpecObstruction.not_spec_of_noEigenAt",
+  "PhysProof.SchwartzSpecObstruction.not_spec_of_noPositiveEigen",
+  "PhysProof.SchwartzSpecObstruction.one_laplace_sample_not_enough",
+  "PhysProof.SchwartzSpecObstruction.noEnergyEigenvectorAt_of_vacuum_spans",
+  "PhysProof.SchwartzSpecObstruction.vacuumWightmanTheory_noEnergyEigenvectorAt",
+  "PhysProof.SchwartzSpecObstruction.measurable_massShellEnergy",
+  "PhysProof.SchwartzSpecObstruction.volume_energy_levelSet",
+  "PhysProof.SchwartzSpecObstruction.measure_energy_levelSet",
+  "PhysProof.SchwartzSpecObstruction.pi_energy_sum_levelSet",
+  "PhysProof.SchwartzSpecObstruction.freeWightman_energy_proj_singleton_eq_zero",
+  "PhysProof.SchwartzSpecObstruction.freeWightman_noEnergyEigenvectorAt",
+  "PhysProof.SchwartzSpecObstruction.not_tie_massiveGaussian_freeWightman",
+  "PhysProof.SchwartzSpecObstruction.zeroMomentumModel_energy_proj_singleton_eq_zero",
+  "PhysProof.SchwartzSpecObstruction.zeroMomentumModel_noEnergyEigenvectorAt",
+  "PhysProof.SchwartzSpecObstruction.not_tie_massiveGaussian_zeroMomentumModel"
+ ],
+ "targets": {
+  "tie_massiveGaussian_eigen": "proved (pure kernel)",
+  "not_spec_of_noPositiveEigen": "proved in hypothesis form (pure kernel); hypothesis PositiveEnergyAtomsVanish FI NOT proved",
+  "optional: not tie (massiveGaussian M) (freeWightman m hm)": "proved (pure kernel): not_tie_massiveGaussian_freeWightman, via freeWightman_energy_proj_singleton_eq_zero",
+  "support hypothesis of ae_eq_of_laplace_one_two": "dropped in repair round (lemma strengthened); target 1 no longer uses the spectral condition W3",
+  "stress test: ZeroMomentumModel.theory": "proved (pure kernel): zeroMomentumModel_noEnergyEigenvectorAt, not_tie_massiveGaussian_zeroMomentumModel"
+ },
+ "root_import": null,
+ "limitations": [
+  "Target 2 is hypothesis-form: PositiveEnergyAtomsVanish FI (no WightmanTheory FI H with H : Type has an eigenvector of P0 at a positive energy) is a hypothesis and is not proved for any FI. It was rejected as a work item for session 1061 (very hard). The spec is refuted IF the hypothesis holds; the converse is not claimed (the spec could fail for other reasons).",
+  "Assessment, not a result: where a proof of the hypothesis would start. PoincareCover is the genuine semidirect product, so poincareRep_mul gives U(L)U(a)U(L)^-1 = U(La) without continuity in L. The likely missing in-tree pieces are (i) covariance of the joint energy-momentum PVM (from poincareRep_mul plus uniqueness of the translation group's spectral measure) and (ii) the measure-class argument: by (i) the joint spectral type is Lorentz quasi-invariant, and a quasi-invariant sigma-finite measure on the closed forward cone gives no weight to any hyperplane {p0 = E} with E > 0 (disintegration over Lorentz orbits). Quasi-invariance is essential: a bare finite measure can charge uncountably many boosted hyperplanes (Lebesgue measure on the segment {(1,0,0,t) : |t| < 1/2} is carried by {(Lambda p)0 = 2} for every boost of rapidity arccosh 2 in a direction of the x-y plane). The previous version of this item said a sigma-finite spectral type cannot charge uncountably many boosted hyperplanes; that was false and is replaced (review round 2). The first submission's naming of missing Lorentz strong continuity as 'one concrete obstacle' is withdrawn.",
+  "The sharp variant not_spec_of_noEigenAt needs the hypothesis only at one mass m > 0 and only for theories with hasMassGap m (nontrivial or not).",
+  "spec_forces_sharp_energy_state is unconditional (implication from the spec), but says nothing about whether any WightmanTheory with a positive energy eigenvalue exists.",
+  "The hypothesis is checked on two in-tree gapped theories only: freeWightman (nontrivial) and ZeroMomentumModel.theory (zero fields). Both proofs use each model's concrete construction, not Lorentz covariance, and do not prove the universal hypothesis.",
+  "proj_singleton_ne_of_eigen is a pinning lemma; it does not refute 'the tie gives an eigenvector at m' != m' for some other vector, and the 2m mutant tests the proof script only.",
+  "Nothing here concerns the O(4)-invariant Yukawa control: its decay is an inequality, and the argument needs the exact semigroup law.",
+  "The file does not show that adding O(4) invariance or a Kallen-Lehmann form to the input repairs the spec, nor that either is necessary; some such restriction is suggested, conditional on PositiveEnergyAtomsVanish.",
+  "META file: compiled with the loop's lean-check.sh against main's build at base b5e30e24c; not part of the lake build and not imported by PhysProof.lean."
+ ],
+ "uncertainty": "The kernel results are exact. The reading 'the spec is false' rests on the unproved hypothesis PositiveEnergyAtomsVanish; it is the standard physics fact for Lorentz-covariant theories and it holds on the two in-tree gapped theories checked here (free scalar, ZeroMomentumModel). Whether the in-tree WightmanTheory admits some other model with a positive energy eigenvalue is open; the reviewer's assessment (joint-PVM covariance plus a measure-class argument, no Lorentz continuity needed) suggests the hypothesis is provable from the in-tree fields, but that is not checked here. If such a model existed, this argument would not refute the spec, and the in-tree Wightman structure would be weaker than the physics it names.",
+ "events_emitted": 15,
+ "repair_round": {
+  "review_findings": 6,
+  "severity": "all minor",
+  "fixes": [
+   "'refuted exactly if' -> 'refuted if; converse not claimed' (module header, README)",
+   "ae_eq_of_laplace_one_two: support hypothesis mu(Iio 0) = 0 dropped (strengthening; proof from the verifier probe); tie_massiveGaussian_eigen no longer uses spectralMeasureH_vanishes_below_zero",
+   "proj_singleton_ne_of_eigen re-described as pinning; 2m mutant re-described as proof-script mutant and regenerated",
+   "Lorentz-continuity 'obstacle' withdrawn; likely missing ingredients named as an assessment",
+   "ZeroMomentumModel.theory stress test added (3 declarations)",
+   "corrections for immutable events 1dd177de (attempt 17:30:20), 019f0763 (connection 17:33:23), 8d57d834 (struggle 17:33:24) recorded in README"
+  ],
+  "previous_commit": "d09af5acc94b142eef6061f2a90ee685b7dc7fdf"
+ },
+ "review_round_2": {
+  "review_findings": 3,
+  "severity": "all minor (lens: claims)",
+  "statement_or_proof_changes": "none; only the module docstring, one section header (a comment), the mutant record's matching header, README and this receipt changed",
+  "issues": [
+   {
+    "issue": "Step (ii) of the assessment said a sigma-finite spectral type cannot charge uncountably many boosted hyperplanes. False: Lebesgue measure on {(1,0,0,t) : |t| < 1/2} is carried by {(Lambda p)0 = 2} for every boost of rapidity arccosh 2 in an x-y direction.",
+    "locations": [
+     "SchwartzSpecEigenvalueObstruction.lean module header (What is not proved)",
+     "README.md What is not proved",
+     "receipt.json limitations[1]"
+    ],
+    "fix": "Reworded in all three places: by (i) the joint spectral type is Lorentz quasi-invariant; a quasi-invariant sigma-finite measure on the closed forward cone gives no weight to {p0 = E}, E > 0 (disintegration over Lorentz orbits); quasi-invariance is essential, with the reviewer's counterexample stated. Still labelled an assessment, not a result. No emitted event of this task carried the false sentence (checked JOURNAL/activity.log events at 17:33:24, 18:30:02, 18:31:56)."
+   },
+   {
+    "issue": "Section header '## 1. Laplace rigidity on [0, inf)' was left over from the dropped support hypothesis and contradicted the support-free lemma below it.",
+    "locations": [
+     "SchwartzSpecEigenvalueObstruction.lean section 1 header",
+     "mutant-eigen-at-two-m.lean.txt line 25"
+    ],
+    "fix": "Renamed to '## 1. Laplace rigidity from two samples' in both; the mutant was re-run and gives the same error at the same position (198:33), so mutant-eigen-at-two-m.out.txt is unchanged."
+   },
+   {
+    "issue": "README Reproduce said exit code 0 means no warnings; Lean exits 0 with warnings.",
+    "locations": [
+     "README.md Reproduce"
+    ],
+    "fix": "Now says exit 0 means no errors, which through assert_no_sorry and assert_pure_kernel covers sorry and non-standard axioms; the absence of warnings and the 23 standard #print axioms lines are read from the output. The round-2 run's output shows both."
+   }
+  ],
+  "previous_commit": "f10e33fb51765dd5559c904d505ee99a789c52f0"
+ }
+}
