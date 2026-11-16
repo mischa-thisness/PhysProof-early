@@ -1,0 +1,2179 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-16T00:54:41+00:00",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-review-freefield-a-2026-11-15",
+  "author": "Claude Code worker (Opus 5.5)",
+  "base_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "shard": "FreeField Free*, Scalar*, Mass*, Poincare*, Symmetric* (new-module-review findings only)",
+  "scope": "Vocabulary coverage review of 52 Lean modules under PhysProof/Physics/QFT/FreeField. Each record was written from the module header and the named anchor statements at the base revision. It records which existing glossary entries a reader needs and which concepts have no entry. It is not independent scientific verification, kernel replay, an axiom census or a full proof read. The required_concepts are existing entry ids only; missing_concepts are proposed slugs that do not exist yet. ScalarField.lean and ScalarFieldSignDefect.lean match the shard prefixes but are already in module_inventory and are not reviewed here. The Poisson*, Fock*, Pauli*, Segal* and TubeDensity modules belong to the freefield-b shard.",
+  "method": [
+    "Shard = coverage.new_modules from `python3 scripts/check-glossary-coverage.py --json` (main checkout, read-only) filtered to the five prefixes.",
+    "sha256 and lines from `git show <base>:<path>`; the worktree copies are byte-identical at the base.",
+    "Each module's /-! header and main declaration signatures and docstrings were read; anchors give the declarations whose statements the rationale paraphrases, with their line numbers at the base.",
+    "Entry fit was checked against each candidate entry's reader-facing text (title, match_terms, definition), not its id alone.",
+    "Validator: every required concept is an existing id, every missing concept is absent from the entries and has a top-level record, and every anchor matches exactly one declaration at the base."
+  ],
+  "summary": {
+    "modules_reviewed": 52,
+    "modules_by_prefix": {
+      "Free": 42,
+      "Mass": 3,
+      "Poincare": 2,
+      "Scalar": 4,
+      "Symmetric": 1
+    },
+    "total_lines_at_base": 18276,
+    "existing_concepts_used": 45,
+    "required_concept_mappings": 274,
+    "concept_frequency": {
+      "free-field": 46,
+      "haag-kastler": 31,
+      "correlation": 25,
+      "vacuum-state": 25,
+      "causal-structure": 17,
+      "special-relativity": 13,
+      "analytic-continuation": 11,
+      "fock-space": 10,
+      "pvm": 9,
+      "minkowski-euclidean-signature": 8,
+      "spectral-gap": 7,
+      "one-parameter-unitary-group": 6,
+      "orthogonal-projection": 6,
+      "measure-theory": 5,
+      "unitary-operator": 4,
+      "operator-domain": 4,
+      "hilbert-space": 4,
+      "wightman": 3,
+      "second-quantization": 3,
+      "functional-calculus": 2,
+      "distribution": 2,
+      "inner-product-space": 2,
+      "quantum-field": 2,
+      "star-ring": 2,
+      "completeness-convergence": 2,
+      "dense-domain-set": 2,
+      "hilbert-direct-sum": 2,
+      "group": 2,
+      "mass-gap": 2,
+      "symmetric-exterior-power": 2,
+      "wick-rotation": 1,
+      "continuous-linear-map": 1,
+      "ccr-car": 1,
+      "power-series": 1,
+      "operator-exponential": 1,
+      "stones-theorem": 1,
+      "ground-state-vacuum": 1,
+      "determinant": 1,
+      "deriv-fderiv": 1,
+      "adjoint-operator": 1,
+      "spectral-theorem": 1,
+      "hamiltonian": 1,
+      "creation-annihilation-operators": 1,
+      "symmetric-antisymmetric": 1,
+      "hilbert-tensor-product": 1
+    },
+    "modules_with_missing_concepts": 41,
+    "missing_concepts_proposed": 19,
+    "missing_concept_frequency": {
+      "clustering": 13,
+      "mass-shell": 8,
+      "fourier-transform": 7,
+      "schwartz-space": 6,
+      "forward-tube": 5,
+      "spectrum-condition": 4,
+      "klein-gordon-equation": 3,
+      "unique-continuation": 3,
+      "c-star-algebra": 3,
+      "weyl-segal-operator": 3,
+      "antiunitary-cpt-operator": 2,
+      "causal-complement": 2,
+      "reeh-schlieder": 2,
+      "hilbert-projection-theorem": 2,
+      "strong-operator-topology": 1,
+      "euclidean-time-evolution": 1,
+      "pauli-jordan-function": 1,
+      "weak-convergence": 1,
+      "square-integrable-function-space": 1
+    },
+    "header_staleness": {
+      "modules": [
+        "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean"
+      ],
+      "note": "These four headers describe the tube-approximation or bounded-covariance premise as open or unproved. Each module proves only its conditional, so the headers are not false, but main now contains TubeDensity.free_scalar_not_hasMassGap, which discharges the tube premise for an explicit pair. The rationales record this. No Lean header was edited, because Lean files are outside this task's owned paths. Roughly fifteen other headers only disclaim the HK predicate ('not asserted', 'unchanged'), and those disclaimers remain accurate."
+    },
+    "mass_gap_vocabulary_note": "In this shard 'mass gap' names three different statements. (1) A spectral gap of the constructed Hamiltonian: ScalarMassGapConstruction, proved at 2*pi*m, mapped to mass-gap. (2) The Haag-Kastler predicate HKTheory.hasMassGap: an exponential-clustering bound over all region pairs, refuted on this net at every rate by TubeDensity.free_scalar_not_hasMassGap; not mapped to mass-gap. (3) Exponential clustering on restricted region families (the box, subregion and time-width modules), proved and not mapped to mass-gap. With no clustering entry, readers of (2) and (3) have no correct definition to hover."
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean",
+      "sha256": "0c4f9862fcbb2b5b78f08f1ccae862b9a8f652f5f8d685d8f16e018d2e8bebcb",
+      "lines": 178,
+      "required_concepts": [
+        "analytic-continuation",
+        "correlation",
+        "vacuum-state",
+        "haag-kastler",
+        "free-field"
+      ],
+      "missing_concepts": [],
+      "anchors": [
+        {
+          "declaration": "continuation",
+          "line": 27
+        },
+        {
+          "declaration": "analyticOnNhd_continuation",
+          "line": 100
+        },
+        {
+          "declaration": "local_pair_analytic_control",
+          "line": 132
+        }
+      ],
+      "coverage_rationale": "Glues the upper and lower complex-time continuations of actual local vacuum correlations, which agree by locality on an earned coordinate-time collar, into one analytic function on the plane cut along the two remaining real rays, keeping the inherited spectral bound on both half-planes. The bounded-box control gives two nonscalar observables with positive variance. Their cross coefficient is not asserted nonzero, and no uniform spacelike Haag-Kastler estimate is claimed."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarCPTWitness.lean",
+      "sha256": "9ade88e59cd3f2c04c43fa097bca6bf169e1761ac2fda822b18109b80932d8b8",
+      "lines": 128,
+      "required_concepts": [
+        "unitary-operator",
+        "fock-space",
+        "vacuum-state",
+        "operator-domain",
+        "special-relativity",
+        "one-parameter-unitary-group",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "antiunitary-cpt-operator"
+      ],
+      "anchors": [
+        {
+          "declaration": "operator",
+          "line": 24
+        },
+        {
+          "declaration": "exists_operational_witness",
+          "line": 62
+        },
+        {
+          "declaration": "field_reflection",
+          "line": 42
+        },
+        {
+          "declaration": "poincare_reversal",
+          "line": 49
+        }
+      ],
+      "coverage_rationale": "Packages the completed-Fock conjugation as a CPTOperator, an antilinear antiunitary involution. It fixes the vacuum, preserves the finite-particle domain, reflects real Schwartz smearings of the Segal field and reverses Poincare translations. Strong continuity is that of the explicit representation. It is a concrete free-field witness only: there is no generic CPT theorem, Wightman reconstruction or Jost reflection, and no identification with ScalarField's private representation. The glossary has no CPT or antiunitary entry; unitary-operator names antiunitary maps only in passing."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarCompactLocalMode.lean",
+      "sha256": "d4fa213193acc8749f78ae4ac891cff50c239f2c8d4988130263880562f278cd",
+      "lines": 193,
+      "required_concepts": [
+        "free-field",
+        "haag-kastler",
+        "one-parameter-unitary-group"
+      ],
+      "missing_concepts": [
+        "fourier-transform",
+        "mass-shell"
+      ],
+      "anchors": [
+        {
+          "declaration": "test",
+          "line": 33
+        },
+        {
+          "declaration": "massShell_test_ne_zero",
+          "line": 110
+        },
+        {
+          "declaration": "local_observable_control",
+          "line": 136
+        }
+      ],
+      "coverage_rationale": "A unit-ball bump times a cosine is a compactly supported real test. Its real inverse-Fourier coefficient at a chosen mass-shell point is strictly positive, so its mass-shell restriction is nonzero, not merely its spacetime smearing. The Segal unitary group of this test then gives a nonscalar bounded observable in a bounded open box. This is one explicit control and does not establish density of local excitations."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarCompactSmearingApproximation.lean",
+      "sha256": "9cd198a6f7e7e2eca2f2a36606b03597ce083c73304e60ddc48945730a606dba",
+      "lines": 380,
+      "required_concepts": [
+        "free-field",
+        "one-parameter-unitary-group",
+        "unitary-operator",
+        "haag-kastler"
+      ],
+      "missing_concepts": [
+        "schwartz-space",
+        "strong-operator-topology"
+      ],
+      "anchors": [
+        {
+          "declaration": "massShellRestriction_tendsto_cutoff",
+          "line": 50
+        },
+        {
+          "declaration": "word_tendsto_cutoff",
+          "line": 206
+        },
+        {
+          "declaration": "bounded_word_approximation",
+          "line": 224
+        }
+      ],
+      "coverage_rationale": "For a possibly unbounded region, compact cutoffs of real Schwartz tests converge in the Schwartz topology. Their mass-shell restrictions therefore converge in the one-particle Hilbert space, and the actual Segal unitary groups and finite words in them converge strongly. Only strong convergence on vectors is proved: no operator-norm convergence or density of all local operators is assumed or claimed."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarComplexTimeCorrelation.lean",
+      "sha256": "277d8087330dbd55622a47ec506f4c7eed28bbac1f0dcfbcee84e66bedf94803",
+      "lines": 460,
+      "required_concepts": [
+        "analytic-continuation",
+        "wick-rotation",
+        "pvm",
+        "spectral-gap",
+        "correlation",
+        "vacuum-state",
+        "free-field"
+      ],
+      "missing_concepts": [],
+      "anchors": [
+        {
+          "declaration": "correlation",
+          "line": 147
+        },
+        {
+          "declaration": "analyticOnNhd_correlation",
+          "line": 177
+        },
+        {
+          "declaration": "correlation_boundary_value",
+          "line": 234
+        },
+        {
+          "declaration": "correlation_imaginary",
+          "line": 259
+        }
+      ],
+      "coverage_rationale": "The energy PVM that generates the public Poincare representation continues vacuum-subtracted correlation coefficients holomorphically to the upper half-plane. The continuation is continuous up to the real axis, and on the positive imaginary axis it equals the constructed Euclidean evolution; the spectral gap used is 2*pi*m. Only one complex time variable is treated. Uniform exponential spatial clustering, locality gluing and generic OS reconstruction are separate."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarEuclideanDecay.lean",
+      "sha256": "f11d28088f92a3213fb66a4f275c74314aec9fd98bd7e762c538cfe65d8dd2d0",
+      "lines": 222,
+      "required_concepts": [
+        "pvm",
+        "functional-calculus",
+        "orthogonal-projection",
+        "vacuum-state",
+        "spectral-gap",
+        "correlation",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "euclidean-time-evolution"
+      ],
+      "anchors": [
+        {
+          "declaration": "evolution",
+          "line": 24
+        },
+        {
+          "declaration": "vacuumProjection_eq_zeroProjection",
+          "line": 46
+        },
+        {
+          "declaration": "norm_evolution_centered_le",
+          "line": 110
+        },
+        {
+          "declaration": "norm_connected_le",
+          "line": 153
+        }
+      ],
+      "coverage_rationale": "The energy marginal of the translation PVM defines the Euclidean semigroup. Its zero-energy projection is exactly the rank-one vacuum projection, and the complementary spectral support starts at 2*pi*m. The centered operator and every connected two-state correlation therefore decay at that rate in Euclidean time. These are imaginary-time estimates only, with no spacelike clustering and no generic Osterwalder-Schrader reconstruction. wick-rotation is not mapped because the module defines imaginary-time evolution directly and does not continue from real time."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+      "sha256": "9c3b0a88e58298f05376022ff822f48185fa669f5bc474bf3fce8fceafd9f5a7",
+      "lines": 474,
+      "required_concepts": [
+        "haag-kastler",
+        "correlation",
+        "causal-structure",
+        "minkowski-euclidean-signature",
+        "vacuum-state",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "clustering",
+        "causal-complement"
+      ],
+      "anchors": [
+        {
+          "declaration": "TubeVacuumApproximation",
+          "line": 58
+        },
+        {
+          "declaration": "no_bounded_estimate_of_tube_approximation",
+          "line": 65
+        },
+        {
+          "declaration": "causallyCompleteBoundedCovarianceEstimate_of_boundedCovarianceEstimate",
+          "line": 140
+        },
+        {
+          "declaration": "actual_pair_incompatibility_control",
+          "line": 124
+        }
+      ],
+      "coverage_rationale": "Bounds the covariance error by one forward vacuum image and proves a conditional incompatibility. A fixed-norm thin-tube approximation (TubeVacuumApproximation, stated as an open premise) together with a nonzero separated coefficient contradicts BoundedCovarianceEstimate at every positive rate. The module also proves that the uncompleted estimate implies its causally completed counterpart, and it proves causal-completion containments for the tubes. The module itself claims no unconditional refutation. Header predates the TubeDensity refutation on main: TubeDensity.Reduction (tubeApproximation_of_witnessDensity, not_hasMassGap_of_witnessTubeDensity) uses TubeDensity.Refutation.witnessTubeDensity to supply this premise for an explicit pair, and TubeDensity.free_scalar_not_hasMassGap refutes HKTheory.hasMassGap on this net at every rate. No module in this shard settles the completed-region estimate on this net."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+      "sha256": "2391a2ab33429035c5b8d110f4328172e9ba48cfc64d3edad86ad7f57e7299ab",
+      "lines": 209,
+      "required_concepts": [
+        "causal-structure",
+        "minkowski-euclidean-signature",
+        "special-relativity"
+      ],
+      "missing_concepts": [
+        "causal-complement"
+      ],
+      "anchors": [
+        {
+          "declaration": "tube",
+          "line": 20
+        },
+        {
+          "declaration": "tube_separation",
+          "line": 78
+        },
+        {
+          "declaration": "tube_locality",
+          "line": 91
+        },
+        {
+          "declaration": "separatedBox_in_diamond",
+          "line": 128
+        }
+      ],
+      "coverage_rationale": "Defines finite timelike tubes in the original Minkowski coordinates. Their all-pairs Lorentz separation from the unit box grows without bound while they stay in its causal complement, and their strict future and past endpoint diamonds contain a fixed remote box. Only chronological containment is proved: no timelike-envelope theorem, local-algebra statement or operator approximation."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+      "sha256": "855766aba4a5782db365ba81b8d241fa6a4d0dcd9e5fb97425bd887929268ee7",
+      "lines": 923,
+      "required_concepts": [
+        "analytic-continuation",
+        "pvm",
+        "functional-calculus",
+        "correlation",
+        "causal-structure",
+        "vacuum-state",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "forward-tube"
+      ],
+      "anchors": [
+        {
+          "declaration": "futureTube",
+          "line": 29
+        },
+        {
+          "declaration": "operator",
+          "line": 221
+        },
+        {
+          "declaration": "analyticOnNhd_line",
+          "line": 284
+        },
+        {
+          "declaration": "operator_boundary_value",
+          "line": 579
+        }
+      ],
+      "coverage_rationale": "Defines operators and correlation coefficients on the complex future tube from the original joint PVM and the massive vacuum-complement projection. It proves continuity, Frechet differentiability and analyticity along complex lines, real boundary values equal to the actual translations, and contraction bounds in strictly future-timelike imaginary directions. No moment hypotheses are placed on the states. The arbitrary-region HK majorant and generic OS construction are not asserted."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarGaussianTimeLocalization.lean",
+      "sha256": "04098d4dd4e89d642eaa27b91e4d062aa4c87e2cb5cde7d829fc38484f166031",
+      "lines": 476,
+      "required_concepts": [
+        "free-field"
+      ],
+      "missing_concepts": [
+        "klein-gordon-equation",
+        "fourier-transform",
+        "mass-shell",
+        "unique-continuation"
+      ],
+      "anchors": [
+        {
+          "declaration": "gaussianCoefficient",
+          "line": 104
+        },
+        {
+          "declaration": "gaussianCoefficient_kleinGordon",
+          "line": 223
+        },
+        {
+          "declaration": "gaussian_cylinder_leakage",
+          "line": 317
+        },
+        {
+          "declaration": "positive_mode_survives",
+          "line": 361
+        }
+      ],
+      "coverage_rationale": "Smooths the actual free-field coefficient by a Gaussian in real time. The shell multiplier uses the public positive Fourier phase and acts on the one-particle Hilbert space. The smoothed coefficient still solves the Klein-Gordon equation, and its leakage through a time boundary is exponentially small. 'Gaussian' here is a smoothing kernel, so gaussian-measure is deliberately not mapped. The result is approximate localization, not exact support preservation or unique continuation. The module's distinctive concepts (Klein-Gordon equation, Fourier multiplier, mass shell, unique continuation) all lack entries."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarInvariantDistanceClustering.lean",
+      "sha256": "70565664d40b544174545d899ff422ada965166b348a4a7348416c41aaf33742",
+      "lines": 281,
+      "required_concepts": [
+        "haag-kastler",
+        "correlation",
+        "special-relativity",
+        "minkowski-euclidean-signature",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "clustering"
+      ],
+      "anchors": [
+        {
+          "declaration": "invariant_distance_bound",
+          "line": 145
+        },
+        {
+          "declaration": "uniform_family_bound",
+          "line": 182
+        },
+        {
+          "declaration": "attained_distance_bound",
+          "line": 197
+        }
+      ],
+      "coverage_rationale": "Take simultaneous Poincare images of two unit boxes at separation L >= 0, with the all-pairs Lorentz-square premise used unchanged in sign and quantifiers. The premise forces invariant distance d <= L, and d = L - 4 is attained for L > 4. This gives covariance decay with constant exp(8*pi*m), uniform over the family and all its local observables. The clustering holds only for this family. It does not establish the arbitrary-region HKTheory.hasMassGap, which TubeDensity refutes on this net."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+      "sha256": "35cc95667d8e195460b89c11acc3e3e71c15d7c35058b661484d076fa2f96bb0",
+      "lines": 609,
+      "required_concepts": [
+        "free-field",
+        "distribution"
+      ],
+      "missing_concepts": [
+        "klein-gordon-equation",
+        "schwartz-space",
+        "fourier-transform",
+        "mass-shell",
+        "unique-continuation"
+      ],
+      "anchors": [
+        {
+          "declaration": "regularizedCoefficient",
+          "line": 26
+        },
+        {
+          "declaration": "regularizedCoefficient_kleinGordon",
+          "line": 372
+        },
+        {
+          "declaration": "regularizedCoefficient_eq_zero_on_cylinder",
+          "line": 432
+        }
+      ],
+      "coverage_rationale": "Pairs an arbitrary one-particle vector with translated real Schwartz smearings. The result is a smooth spacetime coefficient that solves the Klein-Gordon equation and vanishes on an earned eroded cylinder. All polynomial shell moments come from the Schwartz factor, with no energy-moment hypothesis on the vector, and the Fourier phase and shell measure are those of the public restriction. Unique continuation beyond the vanishing cylinder is stated as a separate, unproved obligation."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean",
+      "sha256": "bbe2305eaba301f0936d5f3da5dbf8c8dc58d613067aacaeacf1237df72ae17b",
+      "lines": 264,
+      "required_concepts": [
+        "free-field",
+        "distribution",
+        "continuous-linear-map",
+        "inner-product-space",
+        "orthogonal-projection"
+      ],
+      "missing_concepts": [
+        "klein-gordon-equation",
+        "schwartz-space",
+        "unique-continuation"
+      ],
+      "anchors": [
+        {
+          "declaration": "realFunctional",
+          "line": 46
+        },
+        {
+          "declaration": "realFunctional_kleinGordon",
+          "line": 63
+        },
+        {
+          "declaration": "closure_le_iff_compact_annihilators",
+          "line": 149
+        },
+        {
+          "declaration": "finite_tube_closure_criterion",
+          "line": 161
+        }
+      ],
+      "coverage_rationale": "The public mass-shell restriction defines continuous real-linear functionals on real Schwartz tests that solve the Klein-Gordon equation. Real Hilbert orthogonality gives an exact criterion for closure of local one-particle test spaces, and compact cutoffs identify its test class, yielding a finite-tube closure criterion. The module proves neither unique continuation between the tubes and the remote box nor a uniform operator approximation. These real functionals are not identified with Mathlib's complex-test TemperedDistribution."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean",
+      "sha256": "2fe8ef29e24a98737dc0611752edd1831acda878d775e8bca15c6d0e1032e66b",
+      "lines": 123,
+      "required_concepts": [
+        "wightman",
+        "quantum-field",
+        "ccr-car",
+        "causal-structure",
+        "operator-domain",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "pauli-jordan-function"
+      ],
+      "anchors": [
+        {
+          "declaration": "freeScalarField_locality_constructed",
+          "line": 23
+        },
+        {
+          "declaration": "freeScalarField_locality_compact_control",
+          "line": 50
+        }
+      ],
+      "coverage_rationale": "Composes the Pauli-Jordan causal-support theorem with the finite-particle CCR commutator criterion. This reproduces the full operator-locality specification of the Wightman record (both Unit field labels and the finite-particle domain): fields smeared with spacelike-separated tests commute there. ScalarField now also proves locality directly, and this module keeps the public standalone theorem and a compact-support bump control. Commutation on the finite-particle domain is not absence of correlation."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityAmbientExtension.lean",
+      "sha256": "5e2780a5aaadf072342c46c9aaac6c2ef3aa55c40152b28d3396684e8866b73a",
+      "lines": 639,
+      "required_concepts": [
+        "analytic-continuation",
+        "correlation",
+        "causal-structure",
+        "haag-kastler",
+        "free-field"
+      ],
+      "missing_concepts": [],
+      "anchors": [
+        {
+          "declaration": "localInverse",
+          "line": 81
+        },
+        {
+          "declaration": "ambientCorrelation",
+          "line": 250
+        },
+        {
+          "declaration": "ambient_slice_eq_gluedSlice",
+          "line": 342
+        },
+        {
+          "declaration": "complexChart_not_injective",
+          "line": 505
+        }
+      ],
+      "coverage_rationale": "Uses the genuine local inverse of a nonlinear sine chart, given by the inverse function theorem, to continue actual local vacuum correlations into an ambient complex ball around real points. The continuation matches the glued slices from the future and past patches, and the neighborhood is fixed before observables are chosen. The result is local only: the chart is shown not injective, so there is no global inverse, and there is no uniform arbitrary-region mass-gap estimate."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityBoundaryMatching.lean",
+      "sha256": "b3aa9e3e4b3e84c37fdf479668d1ed398a32de17d521afed97906ce4811a0bb9",
+      "lines": 311,
+      "required_concepts": [
+        "analytic-continuation",
+        "correlation",
+        "vacuum-state",
+        "haag-kastler",
+        "causal-structure",
+        "minkowski-euclidean-signature",
+        "free-field"
+      ],
+      "missing_concepts": [],
+      "anchors": [
+        {
+          "declaration": "lower",
+          "line": 39
+        },
+        {
+          "declaration": "local_boundary_match",
+          "line": 98
+        },
+        {
+          "declaration": "boxes_boundary_match",
+          "line": 170
+        },
+        {
+          "declaration": "lorentz_distance_does_not_supply_time_collar",
+          "line": 247
+        }
+      ],
+      "coverage_rationale": "The reversed coefficient at negative complex time is analytic below the real axis. Vacuum invariance identifies its boundary value with the reverse-ordered coefficient, so locality matches the two boundaries on a proved time interval for two explicit boxes. An explicit counterexample shows that a Lorentz-distance bound alone does not supply a time collar. Analytic gluing is not done here (FreeScalarAnalyticGluing does it), and no uniform Haag-Kastler decay is claimed."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDecay.lean",
+      "sha256": "c5c846289d785d0e4c5d31b2f3cd99950f67871adec83660a6ee9ded26257cde",
+      "lines": 161,
+      "required_concepts": [
+        "analytic-continuation",
+        "correlation",
+        "vacuum-state",
+        "haag-kastler",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "clustering"
+      ],
+      "anchors": [
+        {
+          "declaration": "vacuum_covariance_le_legs",
+          "line": 66
+        },
+        {
+          "declaration": "vacuum_covariance_le_norms",
+          "line": 95
+        },
+        {
+          "declaration": "boxes_covariance_le",
+          "line": 111
+        }
+      ],
+      "coverage_rationale": "Through an analytic collar estimate, the centered vacuum covariance of two local observables decays at the full radius of a coordinate-time collar earned by locality. The constant is the larger of the two centered vacuum-leg products, which operator norms bound. The collar is an explicit geometric premise, so this does not discharge the all-pairs Lorentz-distance Haag-Kastler interface."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean",
+      "sha256": "118e49488fdeacbfe1af454d5222974cc4bca7da003f1c74edcd8af1d82a428f",
+      "lines": 886,
+      "required_concepts": [
+        "analytic-continuation",
+        "correlation",
+        "causal-structure",
+        "haag-kastler",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "forward-tube"
+      ],
+      "anchors": [
+        {
+          "declaration": "continuationDomain",
+          "line": 169
+        },
+        {
+          "declaration": "continuation",
+          "line": 623
+        },
+        {
+          "declaration": "continuation_spec",
+          "line": 776
+        }
+      ],
+      "coverage_rationale": "Builds an open continuation domain from the full future and past tubes plus earned ambient balls at all uniformly separated real translations; region geometry fixes the domain before observables are chosen. Compatible actual coefficients then glue into one analytic function with the same operator-norm product bound. The arbitrary-region HK estimate and generic OS reconstruction remain separate obligations."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean",
+      "sha256": "8ce8def12c85d0a213682df232603246f1bb00db8af6914198b411627b066dad",
+      "lines": 385,
+      "required_concepts": [
+        "analytic-continuation",
+        "correlation",
+        "haag-kastler",
+        "free-field"
+      ],
+      "missing_concepts": [],
+      "anchors": [
+        {
+          "declaration": "jointCorrelation",
+          "line": 181
+        },
+        {
+          "declaration": "hasFDerivAt_jointCorrelation",
+          "line": 184
+        },
+        {
+          "declaration": "norm_jointCorrelation_le",
+          "line": 196
+        }
+      ],
+      "coverage_rationale": "Feeds the bounded-region one-variable locality input into a uniform strip Fourier-extension construction, producing a jointly analytic covariance on a fixed smaller polystrip in a nondegenerate sine chart, bounded by the product of operator norms. Ambient chart inversion, matching to the original open tubes and geometry-independent HK propagation remain separate. The several-complex-variable strip machinery has no glossary entry; the review does not recommend one, because the module header names only its result."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean",
+      "sha256": "93116e8477d0c3a718c93b5455efe2cd24a7d4f689657ff76e76e69eb7ecc4b4",
+      "lines": 648,
+      "required_concepts": [
+        "analytic-continuation",
+        "power-series",
+        "minkowski-euclidean-signature",
+        "causal-structure",
+        "correlation",
+        "haag-kastler",
+        "free-field"
+      ],
+      "missing_concepts": [],
+      "anchors": [
+        {
+          "declaration": "neighborhoodRadius",
+          "line": 45
+        },
+        {
+          "declaration": "closedBall_subset_localityDomain",
+          "line": 120
+        },
+        {
+          "declaration": "locality_neighborhood_directional_data",
+          "line": 324
+        },
+        {
+          "declaration": "hyperbola_control",
+          "line": 421
+        }
+      ],
+      "coverage_rationale": "All-pairs invariant separation d^2 <= eta(x-y, x-y), together with an explicit coordinate bound M, earns a closed ball of radius min(1, d^2/(16(M+1))) inside the locality domain, with signature (-,+,+,+). From every real center in the quarter ball, glued slices of every local operator pair are analytic in four fixed future-timelike directions, with shared operator-norm bounds and all-order Cauchy estimates. A hyperbola control shows that separation alone does not make the origin interior. The analysis is one complex variable at a time: there is no joint several-variable extension or multivariate power-series certificate, and the HK quantifiers are unchanged."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLorentzFrameClustering.lean",
+      "sha256": "e3cbba2cda9de7aca9fde8adc903588e49e50463c178797aab22c91416decb61",
+      "lines": 398,
+      "required_concepts": [
+        "special-relativity",
+        "haag-kastler",
+        "correlation",
+        "causal-structure",
+        "minkowski-euclidean-signature",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "clustering"
+      ],
+      "anchors": [
+        {
+          "declaration": "frameCovariance_le_exp",
+          "line": 281
+        },
+        {
+          "declaration": "frameCovariance_tendsto_zero",
+          "line": 289
+        },
+        {
+          "declaration": "no_common_unit_time_collar",
+          "line": 180
+        }
+      ],
+      "coverage_rationale": "Simultaneous Poincare transformations preserve the actual bounded-observable covariance estimate, so frame-transported box pairs inherit exponential decay. A geometric obstruction shows that invariant pairwise distance does not give one common unit-timelike collar. The obstruction concerns only that inference strategy. It is not the refutation of HKTheory.hasMassGap, which lives in TubeDensity."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarMassiveJointSupport.lean",
+      "sha256": "0bb1947b388d8e690207aabf39abcfde946b0439e6e14cfe55527628df501f60",
+      "lines": 389,
+      "required_concepts": [
+        "pvm",
+        "orthogonal-projection",
+        "vacuum-state",
+        "causal-structure",
+        "special-relativity",
+        "spectral-gap",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "forward-tube",
+        "spectrum-condition"
+      ],
+      "anchors": [
+        {
+          "declaration": "massive_projection_eq_centered",
+          "line": 107
+        },
+        {
+          "declaration": "tubeSymbol_strict_contraction",
+          "line": 237
+        },
+        {
+          "declaration": "null_no_positive_frequency_gap",
+          "line": 328
+        }
+      ],
+      "coverage_rationale": "The massive-cone projection of the joint translation PVM equals the actual vacuum-complement operator. Dual-cone geometry then bounds the complex translation symbols in strictly future-timelike imaginary directions, as strict contractions. A null-direction control shows that null momenta give no positive-frequency gap. These are spectral and symbol theorems, not full-tube holomorphy and not the uniform arbitrary-region HK assertion."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarNormControlledApproximation.lean",
+      "sha256": "d897927b30a74854db7fe6a7953202329c08a8bad5a7a21b472fc9eac484c58c",
+      "lines": 293,
+      "required_concepts": [
+        "haag-kastler",
+        "operator-exponential",
+        "star-ring",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "c-star-algebra"
+      ],
+      "anchors": [
+        {
+          "declaration": "PolynomialApproximation",
+          "line": 24
+        },
+        {
+          "declaration": "polynomial_approximation",
+          "line": 34
+        },
+        {
+          "declaration": "bounded_operator_approximation",
+          "line": 144
+        }
+      ],
+      "coverage_rationale": "Every operator A in the norm-closed local algebra of an arbitrary region O is approximated, on any finite set of vectors and simultaneously for its adjoint, by an operator from the algebra of a bounded subregion of O with norm at most 4|A|. The proof combines bounded strong cutoff approximants of star polynomials with the C*-algebra four-exponential decomposition. The control is finite-vector only: no separability is assumed, and no common approximating sequence for arbitrary operators is claimed."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxApproximationObstruction.lean",
+      "sha256": "6698e1d71d35c4e87a161d22f7931c183f742f8fbdc4f839e612adb283322af7",
+      "lines": 224,
+      "required_concepts": [
+        "haag-kastler",
+        "correlation",
+        "vacuum-state",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "clustering"
+      ],
+      "anchors": [
+        {
+          "declaration": "covariance_norm_le_remote_error",
+          "line": 51
+        },
+        {
+          "declaration": "remote_box_norm_cost_lower_bound",
+          "line": 71
+        },
+        {
+          "declaration": "eventually_remote_box_error_floor",
+          "line": 109
+        }
+      ],
+      "coverage_rationale": "In spatially translated bounded boxes, a nonzero target covariance forces a positive forward-vacuum approximation error beyond an explicit separation threshold. The threshold is uniform over all operators within a fixed norm budget, and halving the detected error forces an exponential lower bound on operator norm. The proof uses the proved time-collar decay, not BoundedCovarianceEstimate, cyclicity or minimizers. Its scope is the translated bounded-box family. It proves neither the thin-tube approximation premise (later supplied in TubeDensity) nor any all-region clustering interface."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarRemoteBoxGrowingBudget.lean",
+      "sha256": "e38b1cc713d0ace0c096bfa84a072b043a8228c2b84aefb1aeec54b4b873594c",
+      "lines": 175,
+      "required_concepts": [
+        "haag-kastler",
+        "correlation",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "clustering"
+      ],
+      "anchors": [
+        {
+          "declaration": "eventually_remote_box_error_floor_of_weighted_budget",
+          "line": 36
+        },
+        {
+          "declaration": "eventually_remote_box_error_floor_of_subcritical_budget",
+          "line": 95
+        },
+        {
+          "declaration": "critical_budget_not_tendsto_zero",
+          "line": 125
+        }
+      ],
+      "coverage_rationale": "The remote-box error floor survives any nonnegative norm budget whose product with the proved massive decay tends to zero. This includes exponential budgets with exponent below 2*pi*m, which are genuinely unbounded. At the critical exponent the weighted budget equals its prefactor, and the vanishing-cost criterion fails. This scalar boundary control shows neither that critical budgets suffice nor that local approximants exist."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSeparatedCovarianceNonzero.lean",
+      "sha256": "e61ba8d06ba7bc36927347ff6aea4719ce03c02d7fd4ec6aeb85b4cad864a0bd",
+      "lines": 341,
+      "required_concepts": [
+        "analytic-continuation",
+        "correlation",
+        "haag-kastler",
+        "causal-structure",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "forward-tube"
+      ],
+      "anchors": [
+        {
+          "declaration": "eqOn_zero_of_convex",
+          "line": 49
+        },
+        {
+          "declaration": "centered_nonzero_on_open",
+          "line": 154
+        },
+        {
+          "declaration": "separated_box_nonzero_control",
+          "line": 271
+        }
+      ],
+      "coverage_rationale": "The future-tube continuation is analytic on a convex tube that meets every real ball. So the actual coefficient cannot vanish on an ambient-open real locality neighborhood when the continuation is nonzero, and every open separated neighborhood, including an explicit separated box, carries some local pair with nonzero vacuum covariance. This proves existence somewhere in each neighborhood only: not pointwise nonvanishing, a lower bound, a tube-density theorem or an HK gap."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialClustering.lean",
+      "sha256": "9fd41bc8a8349eebb16420dd01116e6d25f6f896f890465951d7f7f2f59d70f6",
+      "lines": 366,
+      "required_concepts": [
+        "correlation",
+        "vacuum-state",
+        "orthogonal-projection",
+        "fock-space",
+        "second-quantization",
+        "haag-kastler",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "clustering",
+        "fourier-transform",
+        "weak-convergence"
+      ],
+      "anchors": [
+        {
+          "declaration": "spatial_weakMixing",
+          "line": 179
+        },
+        {
+          "declaration": "vacuum_factorization",
+          "line": 224
+        },
+        {
+          "declaration": "local_vacuum_factorization",
+          "line": 251
+        },
+        {
+          "declaration": "no_norm_decay_control",
+          "line": 271
+        }
+      ],
+      "coverage_rationale": "Spatial translations that leave every compact set converge weakly to the vacuum projection on the completed Fock space. One-particle coefficients are Fourier transforms of integrable weighted products, and pure tensors plus density give the rest, so vacuum correlations of fixed bounded global or local observables factorize. The result is qualitative and holds per fixed pair. An explicit one-particle vector shows there is no norm decay, and no operator-norm or uniform exponential spacelike estimate (the HKTheory.hasMassGap form) is asserted."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSpatialExponentialClustering.lean",
+      "sha256": "8136931f80f58998e42d73014ea70b85079ef6aa91b811d07602c496ef9de714",
+      "lines": 316,
+      "required_concepts": [
+        "correlation",
+        "haag-kastler",
+        "unitary-operator",
+        "vacuum-state",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "clustering"
+      ],
+      "anchors": [
+        {
+          "declaration": "translatedBox_time_collar",
+          "line": 54
+        },
+        {
+          "declaration": "covariance_le_exp",
+          "line": 161
+        },
+        {
+          "declaration": "covariance_tendsto_zero",
+          "line": 182
+        }
+      ],
+      "coverage_rationale": "Spatial translation by L > 4 earns a time collar of radius L - 4 between two fixed boxes. Because the unitary action preserves operator norms, the covariance of two fixed local observables obeys an exponential bound with a fixed prefactor and tends to zero as one is translated. This concerns a concrete bounded-box family and does not replace the all-pairs Lorentz-distance Haag-Kastler interface."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSubregionClustering.lean",
+      "sha256": "83b9a6fb6ad43b465c1f9689d78c670b6a254b1650564404bcb303d2ab6616e6",
+      "lines": 503,
+      "required_concepts": [
+        "haag-kastler",
+        "correlation",
+        "special-relativity",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "clustering"
+      ],
+      "anchors": [
+        {
+          "declaration": "subregion_distance_le",
+          "line": 59
+        },
+        {
+          "declaration": "uniform_subregion_bound",
+          "line": 212
+        },
+        {
+          "declaration": "nontrivial_subregion_control",
+          "line": 425
+        }
+      ],
+      "coverage_rationale": "Arbitrary nonempty subregions of the translated box family satisfy d <= L + 4. Isotony, through the actual inclusion maps, transports their observables into the parent algebras, giving uniform exponential clustering with constant exp(16*pi*m) for this family, plus an explicit nontrivial mode-region control. The arbitrary-region HK predicate and older sources are unchanged."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTimeWidthClustering.lean",
+      "sha256": "f728e48e77bac2ccb1d31e41f9a848a65360f842d1919657ef6a9d7c0301faea",
+      "lines": 374,
+      "required_concepts": [
+        "haag-kastler",
+        "correlation",
+        "special-relativity",
+        "minkowski-euclidean-signature",
+        "causal-structure",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "clustering"
+      ],
+      "anchors": [
+        {
+          "declaration": "collarRadius",
+          "line": 25
+        },
+        {
+          "declaration": "time_collar",
+          "line": 59
+        },
+        {
+          "declaration": "uniform_time_width_bound",
+          "line": 155
+        },
+        {
+          "declaration": "exists_time_width_of_bounded",
+          "line": 174
+        }
+      ],
+      "coverage_rationale": "A Lorentz-square separation d^2 and a cross-time width bound D earn a coordinate-time collar of radius sqrt(d^2 + D^2) - D. The analytic estimate therefore holds with constant exp(2*pi*m*D), independent of spatial size, region shape and observables, and simultaneous Poincare transport extends it to transformed regions. Bounded pairs have some finite width. The width D is a genuine hypothesis, so this is neither the uniform arbitrary-region HK predicate (refuted on this net by TubeDensity) nor OS reconstruction."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean",
+      "sha256": "0d3dd221dbf09797ffe29c6dabc93d5470e179ff6e60cf5dee4538549c70cc04",
+      "lines": 257,
+      "required_concepts": [
+        "pvm",
+        "one-parameter-unitary-group",
+        "fock-space",
+        "causal-structure",
+        "spectral-gap",
+        "vacuum-state",
+        "haag-kastler",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "spectrum-condition",
+        "reeh-schlieder"
+      ],
+      "anchors": [
+        {
+          "declaration": "momentumPVM",
+          "line": 29
+        },
+        {
+          "declaration": "coordinate_expOp_eq_net",
+          "line": 100
+        },
+        {
+          "declaration": "forwardCone_support",
+          "line": 120
+        },
+        {
+          "declaration": "energy_hasGap",
+          "line": 126
+        }
+      ],
+      "coverage_rationale": "Identifies the coordinate exponentials of the constructed joint momentum PVM with the public Fock translation operators used by the algebra net. The identification keeps the mass-shell density, the positive exp(i t omega) phase, the 2*pi normalization and time-first coordinates, so forward-cone support and HasGap(2*pi*m) concern that same evolution. The vacuum is fixed and the above-threshold projection is nonzero; a compact one-particle wave packet moves at time 1/(2m). No private historical representation is identified, and neither generic reconstruction nor local Reeh-Schlieder is claimed."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
+      "sha256": "cae2cfb48268a7bd2299f9603b33e0729fc7b54ca18ac8f521980deaf45d9ff7",
+      "lines": 222,
+      "required_concepts": [
+        "haag-kastler",
+        "correlation",
+        "vacuum-state",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "clustering"
+      ],
+      "anchors": [
+        {
+          "declaration": "covariance_tendsto_of_forward_vacuum_error",
+          "line": 36
+        },
+        {
+          "declaration": "no_bounded_estimate_of_weighted_norm_tendsto_zero",
+          "line": 53
+        },
+        {
+          "declaration": "full_rate_budget_not_tendsto_zero",
+          "line": 131
+        }
+      ],
+      "coverage_rationale": "This is a conditional incompatibility. Suppose tube-local operators converge diagonally in forward vacuum image to a target with nonzero limiting covariance. Then their norms, multiplied by the proposed exponential decay, cannot tend to zero while BoundedCovarianceEstimate holds; half-rate and full-rate budgets give the explicit scalar boundary. The approximating sequence is an explicit premise, no converse between the approximation premises is claimed, and the estimates concern the original uncompleted regions. Header predates the TubeDensity refutation on main: TubeDensity.Reduction (tubeApproximation_of_witnessDensity, not_hasMassGap_of_witnessTubeDensity) uses TubeDensity.Refutation.witnessTubeDensity to supply this premise for an explicit pair, and TubeDensity.free_scalar_not_hasMassGap refutes HKTheory.hasMassGap on this net at every rate."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
+      "sha256": "fae91ad55d5d0ddae09dd9b8eb8a6280503af5b0a22d32af92b4d9dffb17ddce",
+      "lines": 282,
+      "required_concepts": [
+        "haag-kastler",
+        "correlation",
+        "vacuum-state",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "clustering"
+      ],
+      "anchors": [
+        {
+          "declaration": "bestError",
+          "line": 89
+        },
+        {
+          "declaration": "bestError_lower_bound_of_bounded_estimate",
+          "line": 172
+        },
+        {
+          "declaration": "eventually_bestError_pos_of_weighted_budget",
+          "line": 200
+        }
+      ],
+      "coverage_rationale": "Defines the best finite-tube approximation error as an infimum over tube-local bounded operators within a norm budget; zero is always admissible. Under the BoundedCovarianceEstimate hypothesis, a nonzero target covariance forces a finite-index error floor and an eventual positive one. Centering gives a coefficient-one bound on the covariance error. The clustering estimate is an explicit hypothesis whose validity the module does not assert, and the zero-budget and zero-target controls need no hypothesis. Header predates the TubeDensity refutation on main: TubeDensity.Reduction (tubeApproximation_of_witnessDensity, not_hasMassGap_of_witnessTubeDensity) uses TubeDensity.Refutation.witnessTubeDensity to supply this premise for an explicit pair, and TubeDensity.free_scalar_not_hasMassGap refutes HKTheory.hasMassGap on this net at every rate."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeBoundaryGluing.lean",
+      "sha256": "de2db85c6dbc544854c19cadc981b88afaff755fe2b09a1ca47e8c90b319a3c4",
+      "lines": 532,
+      "required_concepts": [
+        "analytic-continuation",
+        "correlation",
+        "vacuum-state",
+        "haag-kastler",
+        "causal-structure",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "forward-tube"
+      ],
+      "anchors": [
+        {
+          "declaration": "pastTube",
+          "line": 21
+        },
+        {
+          "declaration": "localityDomain",
+          "line": 110
+        },
+        {
+          "declaration": "local_boundary_match",
+          "line": 121
+        },
+        {
+          "declaration": "analyticOnNhd_gluedSlice",
+          "line": 262
+        }
+      ],
+      "coverage_rationale": "On opposite future and past tubes, the lower coefficient reverses observables and translations. Locality matches its boundary with the upper coefficient on an explicitly defined real translation set, and along timelike affine slices the two glue into one analytic function bounded by operator norms. Each slice keeps an explicit locality collar. There is no openness or radius estimate for arbitrary regions, and controls show that distance alone gives no collar."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeBudgetControls.lean",
+      "sha256": "b1e66c851a99e37b3333e551f1d60c1cb660ca65c78f162913d5fe607270ceaf",
+      "lines": 227,
+      "required_concepts": [
+        "haag-kastler",
+        "vacuum-state",
+        "correlation",
+        "free-field"
+      ],
+      "missing_concepts": [],
+      "anchors": [
+        {
+          "declaration": "bestError_scalar",
+          "line": 120
+        },
+        {
+          "declaration": "scalarOptimizer_attains",
+          "line": 132
+        },
+        {
+          "declaration": "scalar_covariance_zero",
+          "line": 149
+        }
+      ],
+      "coverage_rationale": "An exact benchmark. For scalar targets c*1 and every nonnegative norm budget K, the best forward-vacuum error is max(|c| - K, 0), attained by a radially clipped scalar that is local at every tube index because the local algebras are unital. Scalar targets have zero covariance, so these controls do not instantiate the nonzero-covariance error floor. The benchmark is unconditional, with no clustering estimate or general minimizer theorem. The norm budget is not an energy or laboratory cost."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorAttainment.lean",
+      "sha256": "ad15c00163aeb64632a61fcf120d78aa99d4df9e68a8dc50e8231992847d41ba",
+      "lines": 151,
+      "required_concepts": [
+        "hilbert-space",
+        "completeness-convergence",
+        "haag-kastler",
+        "vacuum-state",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "hilbert-projection-theorem"
+      ],
+      "anchors": [
+        {
+          "declaration": "HasLocalMinimizer",
+          "line": 32
+        },
+        {
+          "declaration": "all_targets_have_local_minimizer_iff_isClosed",
+          "line": 82
+        },
+        {
+          "declaration": "zero_budget_hasLocalMinimizer",
+          "line": 92
+        }
+      ],
+      "coverage_rationale": "For a fixed tube and budget, every ambient target has a budget-feasible local minimizer exactly when the set of feasible vacuum images is norm-closed; rank-one ambient operators realize every target vector. The module characterizes the missing condition only. It does not assert closedness or universal attainment for positive budgets in the concrete local algebra, and the zero-budget and zero-target cases are attained explicitly."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorProjection.lean",
+      "sha256": "ee3c1ede4f8b18e4a93234c6ddf4d4caa4473bd6e8b792f6855bee2d7257abeb",
+      "lines": 300,
+      "required_concepts": [
+        "hilbert-space",
+        "inner-product-space",
+        "completeness-convergence",
+        "vacuum-state",
+        "haag-kastler",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "hilbert-projection-theorem"
+      ],
+      "anchors": [
+        {
+          "declaration": "feasibleImages",
+          "line": 33
+        },
+        {
+          "declaration": "bestError_eq_infDist",
+          "line": 94
+        },
+        {
+          "declaration": "existsUnique_closest_vacuum_image",
+          "line": 120
+        },
+        {
+          "declaration": "bestError_eq_zero_iff_vacuum_mem_closure",
+          "line": 175
+        }
+      ],
+      "coverage_rationale": "Budget-feasible vacuum images form a nonempty convex set. Its norm closure has a unique closest point to any target vacuum image, at distance exactly bestError, and zero best error characterizes membership in that closure; a Pythagorean-type inequality bounds the excess. The closest vector lies only in the closure: no local operator is asserted to attain the infimum, and no clustering estimate or approximating sequence is assumed. orthogonal-projection is not mapped, because the projection here is onto a closed convex set, not a subspace."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeErrorStability.lean",
+      "sha256": "8b7bafc9ee944461859cb6dac40549ff6e15bc19342652acbe35427974369119",
+      "lines": 294,
+      "required_concepts": [
+        "haag-kastler",
+        "vacuum-state",
+        "free-field"
+      ],
+      "missing_concepts": [],
+      "anchors": [
+        {
+          "declaration": "abs_bestError_sub_le",
+          "line": 60
+        },
+        {
+          "declaration": "bestError_budget_difference",
+          "line": 137
+        },
+        {
+          "declaration": "abs_bestError_sub_le_target_budget",
+          "line": 198
+        }
+      ],
+      "coverage_rationale": "Best error is 1-Lipschitz in the target's vacuum image and changes by at most delta when the norm budget grows by delta. Together these give a joint target and budget bound, and a supplied error floor survives smaller perturbations. These are conditional transfer rules for a supplied floor, not a new clustering estimate. Budget antitonicity is at a fixed tube index, with no claim that the tubes grow."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean",
+      "sha256": "7553198a0d432f30d96c6a476765ab5e5cf6b2b70c85256b6d0c9a1ede864aff",
+      "lines": 398,
+      "required_concepts": [
+        "haag-kastler",
+        "correlation",
+        "vacuum-state",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "clustering",
+        "c-star-algebra"
+      ],
+      "anchors": [
+        {
+          "declaration": "BoundedCovarianceEstimate",
+          "line": 152
+        },
+        {
+          "declaration": "uniform_covariance_of_bounded",
+          "line": 164
+        },
+        {
+          "declaration": "hasMassGap_of_bounded_estimate",
+          "line": 214
+        },
+        {
+          "declaration": "hasCausallyCompleteMassGap_of_bounded_estimate",
+          "line": 296
+        }
+      ],
+      "coverage_rationale": "Conditional restriction removal. A geometry-independent bounded-region covariance estimate (BoundedCovarianceEstimate, an explicit premise) extends to arbitrary regions with prefactor 16 and the same distance and rate. The proof uses the actual vector state and norm-controlled finite-vector approximation, so the premise yields HKTheory.hasMassGap; the causally completed variant transfers the same way. The HK 'mass gap' is an exponential-clustering predicate, so the spectral mass-gap entry is deliberately not mapped. Header predates the TubeDensity refutation on main: TubeDensity.Reduction (tubeApproximation_of_witnessDensity, not_hasMassGap_of_witnessTubeDensity) uses TubeDensity.Refutation.witnessTubeDensity to supply this premise for an explicit pair, and TubeDensity.free_scalar_not_hasMassGap refutes HKTheory.hasMassGap on this net at every rate. With hasMassGap_of_bounded_estimate this means the uncompleted premise cannot hold for positive rate and prefactor; that composition is a reading of the two statements and is not checked as a separate declaration."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean",
+      "sha256": "33dd2b755e2a622a4a735bb45beef23838aabb648e20cf9b4ca76c93fab4d2d6",
+      "lines": 341,
+      "required_concepts": [
+        "haag-kastler",
+        "fock-space",
+        "vacuum-state",
+        "special-relativity",
+        "one-parameter-unitary-group",
+        "causal-structure",
+        "star-ring",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "c-star-algebra",
+        "weyl-segal-operator"
+      ],
+      "anchors": [
+        {
+          "declaration": "regionAlgebra",
+          "line": 65
+        },
+        {
+          "declaration": "action_mul",
+          "line": 164
+        },
+        {
+          "declaration": "locality",
+          "line": 177
+        },
+        {
+          "declaration": "vacuumState_positive",
+          "line": 218
+        },
+        {
+          "declaration": "theory",
+          "line": 262
+        }
+      ],
+      "coverage_rationale": "Each local algebra is the closed *-subalgebra generated by the Segal unitary groups of real Schwartz tests supported in its region. The Poincare action is conjugation by the explicit Fock representation, with group laws proved, and the state is the Fock vacuum functional, positive, normalized and invariant. Spacelike local observables commute. The HKTheory record satisfies only its stored fields; its field named spectralCondition is vacuum time invariance, not positive energy. There is no GNS identification, inductive-limit property, generic reconstruction or identification with ScalarField's private representation. This is the net on which TubeDensity refutes HKTheory.hasMassGap."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumCyclicity.lean",
+      "sha256": "5e3d0a2d0d2c8f3c72567b9b981d2959e23469db3d4c6da3f0e5dcac8e828ef8",
+      "lines": 235,
+      "required_concepts": [
+        "fock-space",
+        "vacuum-state",
+        "dense-domain-set",
+        "stones-theorem",
+        "operator-domain",
+        "haag-kastler",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "reeh-schlieder",
+        "weyl-segal-operator"
+      ],
+      "anchors": [
+        {
+          "declaration": "segalWord_mem_closedVacuumOrbit",
+          "line": 107
+        },
+        {
+          "declaration": "denseRange_vacuumEvaluation",
+          "line": 167
+        },
+        {
+          "declaration": "scalarAlgebra_not_cyclic",
+          "line": 208
+        }
+      ],
+      "coverage_rationale": "The closed vacuum orbit of the generated global algebra is invariant under its bounded operators. On finite-particle vectors the Stone derivative puts Segal-field actions in that closure, induction covers all Segal words, and density of real-test mass-shell restrictions gives global vacuum cyclicity. The scalar bottom algebra is shown not cyclic. Only global cyclicity is proved: no local Reeh-Schlieder, positive energy, generic reconstruction or identification with the private representation."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumSpectralProjection.lean",
+      "sha256": "e97274f7b7a005341793e497652848dba42adf0232bf802fdccea512d305d2d6",
+      "lines": 241,
+      "required_concepts": [
+        "pvm",
+        "orthogonal-projection",
+        "vacuum-state",
+        "ground-state-vacuum",
+        "hilbert-direct-sum",
+        "fock-space",
+        "free-field"
+      ],
+      "missing_concepts": [],
+      "anchors": [
+        {
+          "declaration": "zero_energy_eq_rankOne",
+          "line": 88
+        },
+        {
+          "declaration": "above_threshold_eq_id_sub_rankOne",
+          "line": 136
+        },
+        {
+          "declaration": "projection_nondegenerate_control",
+          "line": 201
+        }
+      ],
+      "coverage_rationale": "The zero-energy projection of the translation PVM is exactly the rank-one projection onto the normalized vacuum. Completion adds no zero-particle directions, and strict positive mass puts every positive-particle configuration above zero energy; the proof uses sector indicator projections, compression and the Hilbert direct sum. This is spectral vacuum uniqueness for the free model. The gap value is proved elsewhere."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/MassShellConjugation.lean",
+      "sha256": "60a18cc139bb152fc5eb7032a1ff593adf7ddfd0f437e98ee986f66826df2cf0",
+      "lines": 231,
+      "required_concepts": [
+        "unitary-operator",
+        "hilbert-space",
+        "measure-theory",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "antiunitary-cpt-operator",
+        "mass-shell",
+        "fourier-transform"
+      ],
+      "anchors": [
+        {
+          "declaration": "conjugate",
+          "line": 30
+        },
+        {
+          "declaration": "conjugate_inner",
+          "line": 47
+        },
+        {
+          "declaration": "conjugate_coordinateTranslation",
+          "line": 121
+        },
+        {
+          "declaration": "conjugate_restriction",
+          "line": 128
+        }
+      ],
+      "coverage_rationale": "Pointwise complex conjugation lifts to the completed L2 space of the positive mass-shell measure as an antiunitary involution. It reverses positive-phase coordinate translations and sends the Fourier restriction of a real test to that of its spacetime reflection. This is a concrete one-particle construction: no generic Wightman reconstruction, no Fock antiunitary (built in FockAntiunitary) and no Borchers net. The positive inverse-Fourier convention, with its 2*pi, is unchanged."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/MassShellLorentz.lean",
+      "sha256": "996a585c99961262ab7850c55312158a272ea180991104273c173926028f5c50",
+      "lines": 421,
+      "required_concepts": [
+        "special-relativity",
+        "minkowski-euclidean-signature",
+        "measure-theory",
+        "determinant",
+        "deriv-fderiv",
+        "group"
+      ],
+      "missing_concepts": [
+        "mass-shell"
+      ],
+      "anchors": [
+        {
+          "declaration": "shellMap",
+          "line": 84
+        },
+        {
+          "declaration": "shellMap_mul",
+          "line": 176
+        },
+        {
+          "declaration": "jacobian_det",
+          "line": 306
+        },
+        {
+          "declaration": "measurePreserving_shellMap",
+          "line": 329
+        }
+      ],
+      "coverage_rationale": "The shell map is the spatial part of a proper orthochronous Lorentz transformation applied to (sqrt(|p|^2 + m^2), p). It composes as a group action, and its Jacobian determinant exactly compensates the density 1/(2 sqrt(|p|^2 + m^2)), so the shell measure is Lorentz-invariant; an explicit rational boost serves as a control. The construction is independent of field, representation, spectral and generator data."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/MassShellSpectrum.lean",
+      "sha256": "22029179d1b2acc5dcc5f702bb7db671003c81d39b03095f42debf228397a31b",
+      "lines": 272,
+      "required_concepts": [
+        "special-relativity",
+        "causal-structure",
+        "mass-gap"
+      ],
+      "missing_concepts": [
+        "mass-shell",
+        "spectrum-condition"
+      ],
+      "anchors": [
+        {
+          "declaration": "totalMomentum_mem_forwardLightCone",
+          "line": 115
+        },
+        {
+          "declaration": "invariantMass_lower_bound",
+          "line": 148
+        },
+        {
+          "declaration": "positive_sector_energy_gap",
+          "line": 140
+        },
+        {
+          "declaration": "massless_nonempty_rest_zero",
+          "line": 244
+        }
+      ],
+      "coverage_rationale": "The n-particle momentum symbol, a sum of positive mass-shell four-vectors with the 2*pi inverse-Fourier normalization, lies in the forward light cone with invariant mass at least 2*pi*n*m. The Euclidean triangle inequality on the augmented vectors (m, p_i) gives this, so every nonempty massive sector has a strict positive energy gap; at zero mass a nonempty sector can have zero momentum. This is pointwise geometry of the symbol. It assumes no spectral condition, PVM, field operator or vacuum uniqueness and asserts no operator spectrum: mass-gap is mapped as the physical concept whose geometric mechanism this is, not as a spectral theorem."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoincareActionLaw.lean",
+      "sha256": "942a93b29a2317becaefe87fcdda3b79c66e969aad58cd3f56473480c904637c",
+      "lines": 107,
+      "required_concepts": [
+        "special-relativity",
+        "group",
+        "wightman"
+      ],
+      "missing_concepts": [
+        "schwartz-space"
+      ],
+      "anchors": [
+        {
+          "declaration": "poincareActTestFn_mul",
+          "line": 54
+        },
+        {
+          "declaration": "poincareActTestFn_one",
+          "line": 60
+        },
+        {
+          "declaration": "poincareActTestFn_inv_act",
+          "line": 64
+        }
+      ],
+      "coverage_rationale": "The Wightman test-function action pulls a Schwartz test back along the inverse affine Poincare map. This module proves it is a left action of the actual semidirect product PoincareCover (composition, identity, inverses and the translation formula). It imports the Wightman definitions directly and assumes no free-field representation axiom."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/PoincareFourierAction.lean",
+      "sha256": "67fe04989c8de1c4feeae439001261d19db0121c43235ae72bc5bd48f9e6b8cc",
+      "lines": 220,
+      "required_concepts": [
+        "special-relativity",
+        "measure-theory",
+        "adjoint-operator"
+      ],
+      "missing_concepts": [
+        "fourier-transform",
+        "schwartz-space"
+      ],
+      "anchors": [
+        {
+          "declaration": "fourierInv_poincareActTestFn",
+          "line": 136
+        },
+        {
+          "declaration": "lorentzEuclidean_measurePreserving",
+          "line": 101
+        },
+        {
+          "declaration": "rationalBoost_transpose_ne_inverse",
+          "line": 199
+        }
+      ],
+      "coverage_rationale": "Under Mathlib's Fourier transform, the inverse affine pullback becomes a positive translation phase times the transpose Lorentz action on frequency variables. The transpose is taken for the Euclidean pairing and is measure-preserving, and a rational boost shows it differs from the inverse. This is pure test-function harmonic analysis, with no free-field representation or covariance assumption."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralConstruction.lean",
+      "sha256": "ed14adba0cf4703c58b08bde92a9b1ffe4617144691a7773268ce1427d3bbe5e",
+      "lines": 206,
+      "required_concepts": [
+        "pvm",
+        "hilbert-direct-sum",
+        "symmetric-exterior-power",
+        "second-quantization",
+        "one-parameter-unitary-group",
+        "orthogonal-projection",
+        "causal-structure",
+        "spectral-gap",
+        "fock-space",
+        "free-field"
+      ],
+      "missing_concepts": [
+        "spectrum-condition",
+        "mass-shell"
+      ],
+      "anchors": [
+        {
+          "declaration": "pvm",
+          "line": 134
+        },
+        {
+          "declaration": "pvm_support",
+          "line": 137
+        },
+        {
+          "declaration": "expOp_eq_secondQuantization",
+          "line": 144
+        },
+        {
+          "declaration": "pvm_energy_gap",
+          "line": 158
+        }
+      ],
+      "coverage_rationale": "Constructs the joint momentum PVM of the free bosonic field. Total mass-shell momentum on each n-particle configuration space is measurable, its indicator projections preserve the closed isometric realization of the completed symmetric sector, and compression plus the Hilbert direct sum give the PVM. Its coordinate exponentials equal second-quantized one-particle phases, its support lies in the forward light cone, and it has no energy in (0, 2*pi*m). The PVM is constructed, not assumed. The gap is a PVM statement here; ScalarMassGapConstruction transfers it to the Wightman Hamiltonian."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/ScalarJointSpectralGap.lean",
+      "sha256": "171f415aa283ce616677e31e8d807758d0c473d1033992d65eb87412962699a6",
+      "lines": 150,
+      "required_concepts": [
+        "spectral-gap",
+        "pvm",
+        "vacuum-state",
+        "fock-space",
+        "free-field"
+      ],
+      "missing_concepts": [],
+      "anchors": [
+        {
+          "declaration": "hasGap_of_oneParticle_ne_zero",
+          "line": 90
+        },
+        {
+          "declaration": "above_threshold_ne_zero",
+          "line": 68
+        },
+        {
+          "declaration": "vacuum_sector_above_threshold_zero",
+          "line": 98
+        }
+      ],
+      "coverage_rationale": "Positive-particle sectors lie entirely above the threshold 2*pi*m, and an actual nonzero one-particle vector gives nonzero spectral mass there, while the constructed projection vanishes on (0, 2*pi*m); together these give BorelPVM.HasGap(2*pi*m). This is neither sharpness nor an exact spectrum. No locality, Wightman structure or spectral-gap hypothesis is used."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
+      "sha256": "78eb96b65098767ad492083e5104ef02eeb99542c77b2c9f86c1d772996a8595",
+      "lines": 94,
+      "required_concepts": [
+        "mass-gap",
+        "spectral-gap",
+        "spectral-theorem",
+        "hamiltonian",
+        "pvm",
+        "wightman",
+        "free-field"
+      ],
+      "missing_concepts": [],
+      "anchors": [
+        {
+          "declaration": "constructedEnergy_hasGap",
+          "line": 28
+        },
+        {
+          "declaration": "constructedEnergy_hasGap_mass",
+          "line": 48
+        },
+        {
+          "declaration": "freeScalarField_massGap_unconditional",
+          "line": 56
+        }
+      ],
+      "coverage_rationale": "Transfers the constructed PVM gap to the actual Hamiltonian of the Wightman model freeScalarField. The PVM has no energy in (0, 2*pi*m), and a nonzero mass-shell restriction gives a nonzero positive-particle state; uniqueness of the Borel spectral measure then yields freeScalarField.hasMassGap m with zero custom axioms. This is a positive spectral gap in the Wightman sense for a free, noninteracting field. It is neither threshold sharpness nor the complete spectrum, and it is a different predicate from HKTheory.hasMassGap, the exponential-clustering bound that TubeDensity refutes on the derived algebra net."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+      "sha256": "1c39a5f948ca097d8fa9492544a12603f25eb24dfe3bd3ba10d851065f0675e1",
+      "lines": 1401,
+      "required_concepts": [
+        "free-field",
+        "fock-space",
+        "creation-annihilation-operators",
+        "quantum-field",
+        "special-relativity",
+        "measure-theory",
+        "hilbert-space",
+        "operator-domain",
+        "dense-domain-set"
+      ],
+      "missing_concepts": [
+        "mass-shell",
+        "fourier-transform",
+        "schwartz-space",
+        "weyl-segal-operator"
+      ],
+      "anchors": [
+        {
+          "declaration": "massShellMeasure",
+          "line": 153
+        },
+        {
+          "declaration": "OneParticleSpace",
+          "line": 571
+        },
+        {
+          "declaration": "ScalarFockSpace",
+          "line": 672
+        },
+        {
+          "declaration": "segalFieldFn",
+          "line": 1021
+        },
+        {
+          "declaration": "massShellRestriction_dense_span",
+          "line": 966
+        }
+      ],
+      "coverage_rationale": "The base layer for the massive (3+1)-dimensional scalar field. It builds the positive mass shell and its Lorentz-invariant measure d^3p/(2 omega_p), which is sigma-finite, tempered and open-positive; inverse-Fourier restriction of Schwartz tests to the shell; the separable one-particle space L2(R^3, dOmega_m); the bosonic Fock space with its finite-particle domain; and the Segal field map, annihilation plus creation of the restricted test. Real-test restrictions have dense complex span and are nonzero for some tests. The construction is kinematic: covariance, locality and spectrum are proved in downstream modules."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/FreeField/SymmetricL2Realization.lean",
+      "sha256": "b4ded50d86fa24fffe646cc29af60405e7d49011f649ab3d5a301fb5a43af683",
+      "lines": 365,
+      "required_concepts": [
+        "symmetric-exterior-power",
+        "symmetric-antisymmetric",
+        "fock-space",
+        "hilbert-tensor-product",
+        "second-quantization",
+        "measure-theory"
+      ],
+      "missing_concepts": [
+        "square-integrable-function-space"
+      ],
+      "anchors": [
+        {
+          "declaration": "realization",
+          "line": 192
+        },
+        {
+          "declaration": "realization_isometry",
+          "line": 214
+        },
+        {
+          "declaration": "isClosed_range_realization",
+          "line": 227
+        },
+        {
+          "declaration": "realization_secondQuantizationSector_phase",
+          "line": 291
+        }
+      ],
+      "coverage_rationale": "Realizes the completed bosonic sector as symmetric square-integrable wavefunctions on the actual product measure. Because the sector norm is the full Gram permanent, the map uses the permutation sum divided by sqrt(n!), not the average. It is a linear isometry with closed range that intertwines second-quantized phases with multiplication by total frequency. All L2 equalities hold almost everywhere, and no formal tensor or assumed representation is used. lp-space is not mapped, because that entry is the sequence space l2, not L2 of a measure."
+    }
+  ],
+  "missing_concepts": [
+    {
+      "proposed_id": "clustering",
+      "title": "Cluster property / exponential clustering",
+      "priority": "high",
+      "nearest_existing": [
+        "correlation",
+        "haag-kastler",
+        "mass-gap"
+      ],
+      "why_not_covered": "No entry defines decay or factorization of vacuum correlations at large separation. cluster-expansion is a different (constructive perturbative) technique and must not be used. mass-gap is spectral, while HKTheory.hasMassGap is an exponential-clustering predicate refuted on the free net, so readers need the two kept apart.",
+      "parallel_task": "claude-glossary-missing-concept-entries-2026-11-15 lists 'clustering' among its planned fragments; its final slug may differ.",
+      "used_by": [
+        "FreeScalarFiniteTubeCovarianceReduction.lean",
+        "FreeScalarInvariantDistanceClustering.lean",
+        "FreeScalarLocalityDecay.lean",
+        "FreeScalarLorentzFrameClustering.lean",
+        "FreeScalarRemoteBoxApproximationObstruction.lean",
+        "FreeScalarRemoteBoxGrowingBudget.lean",
+        "FreeScalarSpatialClustering.lean",
+        "FreeScalarSpatialExponentialClustering.lean",
+        "FreeScalarSubregionClustering.lean",
+        "FreeScalarTimeWidthClustering.lean",
+        "FreeScalarTubeApproximationCost.lean",
+        "FreeScalarTubeApproximationError.lean",
+        "FreeScalarUniformCovarianceTransfer.lean"
+      ],
+      "used_by_count": 13
+    },
+    {
+      "proposed_id": "mass-shell",
+      "title": "Mass shell and Lorentz-invariant measure",
+      "priority": "high",
+      "nearest_existing": [
+        "free-field",
+        "special-relativity",
+        "measure-theory"
+      ],
+      "why_not_covered": "free-field names a 'one-particle mass-shell space' without defining the positive hyperboloid p0 = sqrt(|p|^2+m^2) or the invariant measure d^3p/(2 omega_p); special-relativity covers Lorentz invariance of the interval, not of this measure.",
+      "used_by": [
+        "FreeScalarCompactLocalMode.lean",
+        "FreeScalarGaussianTimeLocalization.lean",
+        "FreeScalarKleinGordonRegularization.lean",
+        "MassShellConjugation.lean",
+        "MassShellLorentz.lean",
+        "MassShellSpectrum.lean",
+        "ScalarJointSpectralConstruction.lean",
+        "ScalarMassShell.lean"
+      ],
+      "used_by_count": 8
+    },
+    {
+      "proposed_id": "fourier-transform",
+      "title": "Fourier transform (and the project's 2*pi convention)",
+      "priority": "high",
+      "nearest_existing": [
+        "free-field",
+        "distribution"
+      ],
+      "why_not_covered": "No entry defines the Fourier transform. free-field warns that a Fourier convention can insert 2*pi factors, and the 2*pi*m thresholds throughout this shard come from that convention.",
+      "used_by": [
+        "FreeScalarCompactLocalMode.lean",
+        "FreeScalarGaussianTimeLocalization.lean",
+        "FreeScalarKleinGordonRegularization.lean",
+        "FreeScalarSpatialClustering.lean",
+        "MassShellConjugation.lean",
+        "PoincareFourierAction.lean",
+        "ScalarMassShell.lean"
+      ],
+      "used_by_count": 7
+    },
+    {
+      "proposed_id": "klein-gordon-equation",
+      "title": "Klein-Gordon equation",
+      "priority": "high",
+      "nearest_existing": [
+        "free-field",
+        "schrodinger-equation"
+      ],
+      "why_not_covered": "No entry names the relativistic free wave equation (box + m^2) phi = 0, which three modules prove their coefficients satisfy.",
+      "used_by": [
+        "FreeScalarGaussianTimeLocalization.lean",
+        "FreeScalarKleinGordonRegularization.lean",
+        "FreeScalarLocalRealKleinGordon.lean"
+      ],
+      "used_by_count": 3
+    },
+    {
+      "proposed_id": "schwartz-space",
+      "title": "Schwartz space of test functions",
+      "priority": "medium",
+      "nearest_existing": [
+        "distribution"
+      ],
+      "why_not_covered": "distribution mentions Schwartz test functions only as the domain of tempered distributions; the modules use the space and its topology directly.",
+      "parallel_task": "claude-glossary-missing-concept-entries-2026-11-15 lists 'Schwartz space'; its final slug may differ.",
+      "used_by": [
+        "FreeScalarCompactSmearingApproximation.lean",
+        "FreeScalarKleinGordonRegularization.lean",
+        "FreeScalarLocalRealKleinGordon.lean",
+        "PoincareActionLaw.lean",
+        "PoincareFourierAction.lean",
+        "ScalarMassShell.lean"
+      ],
+      "used_by_count": 6
+    },
+    {
+      "proposed_id": "forward-tube",
+      "title": "Forward (future) tube",
+      "priority": "medium",
+      "nearest_existing": [
+        "analytic-continuation",
+        "causal-structure"
+      ],
+      "why_not_covered": "No entry defines the complex domain R^4 + i V_+ on which positive-energy correlations continue analytically.",
+      "parallel_task": "claude-glossary-missing-concept-entries-2026-11-15 lists 'forward tube'; its final slug may differ.",
+      "used_by": [
+        "FreeScalarFutureTubeCorrelation.lean",
+        "FreeScalarLocalityDomainExtension.lean",
+        "FreeScalarMassiveJointSupport.lean",
+        "FreeScalarSeparatedCovarianceNonzero.lean",
+        "FreeScalarTubeBoundaryGluing.lean"
+      ],
+      "used_by_count": 5
+    },
+    {
+      "proposed_id": "spectrum-condition",
+      "title": "Spectrum condition / joint energy-momentum spectrum",
+      "priority": "medium",
+      "nearest_existing": [
+        "wightman",
+        "pvm",
+        "causal-structure"
+      ],
+      "why_not_covered": "wightman and haag-kastler mention positive energy in passing. No entry defines the joint spectral measure of the translation generators and its support in the closed forward cone, which four modules construct or use.",
+      "used_by": [
+        "FreeScalarMassiveJointSupport.lean",
+        "FreeScalarTranslationSpectrum.lean",
+        "MassShellSpectrum.lean",
+        "ScalarJointSpectralConstruction.lean"
+      ],
+      "used_by_count": 4
+    },
+    {
+      "proposed_id": "c-star-algebra",
+      "title": "C*-algebra",
+      "priority": "medium",
+      "nearest_existing": [
+        "star-ring",
+        "haag-kastler"
+      ],
+      "why_not_covered": "star-ring covers the algebraic involution only. The local algebras here are norm-closed *-subalgebras of bounded operators.",
+      "parallel_task": "claude-glossary-missing-concept-entries-2026-11-15 lists 'C*-algebra'; its final slug may differ.",
+      "used_by": [
+        "FreeScalarNormControlledApproximation.lean",
+        "FreeScalarUniformCovarianceTransfer.lean",
+        "FreeScalarVacuumAlgebraNet.lean"
+      ],
+      "used_by_count": 3
+    },
+    {
+      "proposed_id": "weyl-segal-operator",
+      "title": "Segal field operator and Weyl unitaries",
+      "priority": "medium",
+      "nearest_existing": [
+        "creation-annihilation-operators",
+        "ccr-car",
+        "one-parameter-unitary-group"
+      ],
+      "why_not_covered": "No entry names the Segal field phi(f) = a(f) + a*(f) or its Weyl unitaries exp(i t phi(f)), which generate the local algebras of the free net.",
+      "used_by": [
+        "FreeScalarVacuumAlgebraNet.lean",
+        "FreeScalarVacuumCyclicity.lean",
+        "ScalarMassShell.lean"
+      ],
+      "used_by_count": 3
+    },
+    {
+      "proposed_id": "antiunitary-cpt-operator",
+      "title": "Antiunitary operator / CPT operator",
+      "priority": "medium",
+      "nearest_existing": [
+        "unitary-operator"
+      ],
+      "why_not_covered": "unitary-operator mentions antiunitary maps in one clause. No entry covers the CPT operator (antilinear, antiunitary involution) or what the CPT theorem asserts, as distinct from a concrete witness.",
+      "used_by": [
+        "FreeScalarCPTWitness.lean",
+        "MassShellConjugation.lean"
+      ],
+      "used_by_count": 2
+    },
+    {
+      "proposed_id": "causal-complement",
+      "title": "Causal complement and causal completion",
+      "priority": "medium",
+      "nearest_existing": [
+        "causal-structure",
+        "haag-kastler"
+      ],
+      "why_not_covered": "causal-structure defines the light cone. The HK modules quantify over O' (spacelike complement) and O'' (causal completion), which no entry defines.",
+      "used_by": [
+        "FreeScalarFiniteTubeCovarianceReduction.lean",
+        "FreeScalarFiniteTubeGeometry.lean"
+      ],
+      "used_by_count": 2
+    },
+    {
+      "proposed_id": "reeh-schlieder",
+      "title": "Cyclic vacuum / Reeh-Schlieder property",
+      "priority": "medium",
+      "nearest_existing": [
+        "wightman",
+        "modular-theory",
+        "dense-domain-set"
+      ],
+      "why_not_covered": "wightman mentions a cyclic vacuum. Two modules state their scope by contrast with local Reeh-Schlieder, which no entry defines; readers cannot see the difference between global cyclicity (proved) and local cyclicity (not claimed).",
+      "used_by": [
+        "FreeScalarTranslationSpectrum.lean",
+        "FreeScalarVacuumCyclicity.lean"
+      ],
+      "used_by_count": 2
+    },
+    {
+      "proposed_id": "unique-continuation",
+      "title": "Unique continuation",
+      "priority": "low",
+      "nearest_existing": [
+        "analytic-continuation"
+      ],
+      "why_not_covered": "Three modules name unique continuation as an explicitly unproved obligation. analytic-continuation's identity theorem is the holomorphic case only.",
+      "used_by": [
+        "FreeScalarGaussianTimeLocalization.lean",
+        "FreeScalarKleinGordonRegularization.lean",
+        "FreeScalarLocalRealKleinGordon.lean"
+      ],
+      "used_by_count": 3
+    },
+    {
+      "proposed_id": "hilbert-projection-theorem",
+      "title": "Hilbert projection onto a closed convex set",
+      "priority": "low",
+      "nearest_existing": [
+        "orthogonal-projection",
+        "hilbert-space"
+      ],
+      "why_not_covered": "orthogonal-projection covers closed subspaces. The best-error modules project onto the closure of a convex set.",
+      "used_by": [
+        "FreeScalarTubeErrorAttainment.lean",
+        "FreeScalarTubeErrorProjection.lean"
+      ],
+      "used_by_count": 2
+    },
+    {
+      "proposed_id": "euclidean-time-evolution",
+      "title": "Euclidean (imaginary-time) evolution semigroup",
+      "priority": "low",
+      "nearest_existing": [
+        "wick-rotation",
+        "functional-calculus"
+      ],
+      "why_not_covered": "wick-rotation describes analytic continuation t = -i tau. FreeScalarEuclideanDecay defines exp(-tau H) directly from the spectral measure.",
+      "used_by": [
+        "FreeScalarEuclideanDecay.lean"
+      ],
+      "used_by_count": 1
+    },
+    {
+      "proposed_id": "pauli-jordan-function",
+      "title": "Pauli-Jordan commutator function",
+      "priority": "low",
+      "nearest_existing": [
+        "ccr-car",
+        "causal-structure"
+      ],
+      "why_not_covered": "FreeScalarLocality composes the Pauli-Jordan causal-support theorem; the PauliJordan* modules themselves belong to the freefield-b shard.",
+      "used_by": [
+        "FreeScalarLocality.lean"
+      ],
+      "used_by_count": 1
+    },
+    {
+      "proposed_id": "square-integrable-function-space",
+      "title": "L2 space of a measure",
+      "priority": "low",
+      "nearest_existing": [
+        "lp-space",
+        "hilbert-space",
+        "measure-theory"
+      ],
+      "why_not_covered": "lp-space is titled l2 and defines square-summable sequences; the one-particle and symmetric-sector spaces here are L2 of a measure, with almost-everywhere equality.",
+      "used_by": [
+        "SymmetricL2Realization.lean"
+      ],
+      "used_by_count": 1
+    },
+    {
+      "proposed_id": "strong-operator-topology",
+      "title": "Strong operator convergence",
+      "priority": "low",
+      "nearest_existing": [
+        "pvm",
+        "one-parameter-unitary-group"
+      ],
+      "why_not_covered": "pvm mentions the strong operator topology for countable additivity. FreeScalarCompactSmearingApproximation's scope rests on strong versus operator-norm convergence.",
+      "used_by": [
+        "FreeScalarCompactSmearingApproximation.lean"
+      ],
+      "used_by_count": 1
+    },
+    {
+      "proposed_id": "weak-convergence",
+      "title": "Weak convergence / weak mixing",
+      "priority": "low",
+      "nearest_existing": [
+        "filter-tendsto",
+        "inner-product-space"
+      ],
+      "why_not_covered": "FreeScalarSpatialClustering proves weak (not norm) convergence to the vacuum projection; no entry distinguishes weak, strong and norm convergence of operators.",
+      "used_by": [
+        "FreeScalarSpatialClustering.lean"
+      ],
+      "used_by_count": 1
+    }
+  ],
+  "not_recommended_as_entries": [
+    {
+      "concept": "several-complex-variable strip and polystrip Fourier extension",
+      "modules": [
+        "FreeScalarLocalityFourierExtension.lean"
+      ],
+      "reason": "Proof machinery named only in the header result; a reader-facing entry would add little."
+    },
+    {
+      "concept": "inverse function theorem (local inverse of a sine chart)",
+      "modules": [
+        "FreeScalarLocalityAmbientExtension.lean"
+      ],
+      "reason": "Standard calculus tool used internally; the header's reader-facing claim is the local continuation."
+    },
+    {
+      "concept": "Gaussian smoothing kernel",
+      "modules": [
+        "FreeScalarGaussianTimeLocalization.lean"
+      ],
+      "reason": "Not the gaussian-measure concept; the module's reader-facing claims are the Klein-Gordon property and exponential leakage."
+    },
+    {
+      "concept": "norm budget / best approximation error",
+      "modules": [
+        "FreeScalarTube*",
+        "FreeScalarRemoteBox*"
+      ],
+      "reason": "Module-local definitions (bestError, budgets), defined in their headers; not general vocabulary."
+    }
+  ],
+  "source_domains": {},
+  "documents": {},
+  "domain_records_note": "This item names no new source domain or document. Its modules sit in PhysProof/Physics/QFT/FreeField, which already has a domain record. The new domain PhysProof/Physics/QFT/FreeField/TubeDensity belongs to the freefield-b shard.",
+  "domain_scope_advisory": {
+    "PhysProof/Physics/QFT/FreeField": {
+      "status": "advisory only; the integrator decides, after reconciling with the freefield-b shard",
+      "current_terms": [
+        "free-field",
+        "fock-space",
+        "creation-annihilation-operators"
+      ],
+      "suggested_additional_existing_terms": [
+        "wightman",
+        "haag-kastler",
+        "pvm",
+        "spectral-gap",
+        "mass-gap",
+        "special-relativity",
+        "analytic-continuation",
+        "correlation",
+        "vacuum-state"
+      ],
+      "suggested_scope_text": "Massive free scalar field in 3+1 dimensions built from the positive mass shell: one-particle and Fock spaces, the Segal field, a constructed joint momentum PVM with forward-cone support and a spectral gap at 2*pi*m transferred to the Wightman model, locality, a CPT witness, the Haag-Kastler vacuum net with global cyclicity, Euclidean and complex-time correlation analyticity, and exponential clustering for explicit region families. HKTheory.hasMassGap, the uniform arbitrary-region clustering predicate, is refuted on this net (TubeDensity); the spectral gap is a different statement. Interacting fields, generic reconstruction and local Reeh-Schlieder are not covered."
+    }
+  },
+  "coverage_effect": {
+    "method": "In-memory call of audit_mapping from the main checkout's scripts/check-glossary-coverage.py; no file was written.",
+    "coverage_errors_before": 408,
+    "coverage_errors_after_adding_this_shard_to_module_inventory": 356,
+    "new_module_review_findings_before": 400,
+    "new_module_review_findings_after": 348,
+    "integrator_action": "Append the 52 new_modules[].path values to module_inventory in dashboard/src/data/glossary-coverage.json. The concept records stay in this META file, as with META/glossary-resume-2026-10-11/module-coverage-review.json."
+  }
+}
