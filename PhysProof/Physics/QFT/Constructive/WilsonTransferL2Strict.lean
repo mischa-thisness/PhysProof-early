@@ -248,9 +248,13 @@ theorem exists_plaq_crossing : ∃ (q : TorusPlaq 4 4) (i₀ : Fin 4),
   · exact ⟨(0, ⟨(0, 2), by decide⟩), 3, by decide, by decide⟩
   · exact ⟨(0, ⟨(0, 3), by decide⟩), 3, by decide, by decide⟩
 
-theorem plaqTuple_mem_torusPlaquettes (q : TorusPlaq 4 4) :
-    plaqTuple q ∈ torusPlaquettes 4 4 :=
-  Finset.mem_image_of_mem _ (Finset.mem_univ _)
+/-- Every torus plaquette's 4-tuple lies in `torusPlaquettes d L`, for every dimension and side.
+Stated for every torus rather than at `d = L = 4`: the `d = L = 4` form made the `vacuousDecl`
+linter of the root `#lint` fail with maximum recursion depth at the default `maxRecDepth`, and
+this form passes it. The one consumer below uses it at `d = L = 4`. -/
+theorem plaqTuple_mem_torusPlaquettes {d L : ℕ} [NeZero L] (q : TorusPlaq d L) :
+    plaqTuple q ∈ torusPlaquettes d L :=
+  (mem_torusPlaquettes _).mpr ⟨q, rfl⟩
 
 /-- One plaquette with positive contribution makes the nonnegative Wilson action positive. -/
 theorem wilsonGibbsAction_pos_of_mem {E : Type*} (P : Finset (Fin 4 → E × Bool))
