@@ -399,6 +399,7 @@ example {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : E → Type*}
 namespace SU2SeamExample
 open UnitaryMatrixAtlas
 
+/-- The base `ℝ⁴ = Fin 4 → ℝ`. -/
 abbrev Base := NormedBaseExample.Base
 
 theorem Z_mul_Z : Z * Z = -1 := by
@@ -556,6 +557,7 @@ end SU2SeamExample
 namespace TraceMutant
 open UnitaryMatrixAtlas
 
+/-- The base `ℝ⁴ = Fin 4 → ℝ`. -/
 abbrev Base := NormedBaseExample.Base
 
 /-- `i · 1`: anti-Hermitian with trace `2i`, a `u(1)` direction outside `su(2)`. -/
@@ -571,6 +573,8 @@ theorem phase_trace : Matrix.trace phase = 2 * Complex.I := by
 /-- The form `v ↦ v₀ · i·1`. -/
 def form (_x : Base) : Base →L[ℝ] M2 := (ContinuousLinearMap.proj 0).smulRight phase
 
+/-- The global `u(2)` connection with form `v ↦ v₀ · i·1`: anti-Hermitian, analytic,
+not traceless. -/
 def connection : OpenBaseConnection Base M2 where
   domain := univ
   isOpen_domain := isOpen_univ
@@ -602,8 +606,6 @@ theorem not_tracelessForms : ¬ TracelessForms atlas := by
   have h1 := h () 0 (mem_univ _) (Pi.single 0 1)
   rw [chart_trace] at h1
   simp at h1
-
-theorem covers : atlas.Covers NormedBaseExample.path := fun _ _ => ⟨(), mem_univ _⟩
 
 /-- **Mutant control.** Without `TracelessForms`, the conclusion fails: every
 horizontal section over the four-coordinate path is outside `SU(2)` at some time.
@@ -653,7 +655,7 @@ theorem leaves_from_one :
       ∃ t : Icc (0 : ℝ) 1, ((atlas.coord () (NormedBaseExample.path.pos t) (f t) : M2)) ∉
         Matrix.specialUnitaryGroup (Fin 2) ℂ := by
   obtain ⟨f, hf, h0⟩ := (atlas.existsUnique_horizontal NormedBaseExample.path zero_le_one
-    covers 1).exists
+    (fun _ _ => ⟨(), mem_univ _⟩) 1).exists
   refine ⟨f, hf, h0, ?_, leaves_specialUnitaryGroup f hf⟩
   rw [h0]
   change (1 : M2) * (1 : M2) ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ
@@ -667,6 +669,7 @@ end TraceMutant
 namespace DetMutant
 open UnitaryMatrixAtlas
 
+/-- The base `ℝ⁴ = Fin 4 → ℝ`. -/
 abbrev Base := NormedBaseExample.Base
 
 /-- `diag(-1, 1)`: unitary with determinant `-1`. -/
@@ -685,6 +688,7 @@ theorem flip_det : flip.det = -1 := by
 def flipFrame : BaseUnitaryFrame Base M2 :=
   ⟨fun _ => flip, fun _ => flip_mem_unitary, contDiff_const⟩
 
+/-- Lower chart: identity frame. Upper chart: the constant frame `diag(-1, 1)`. -/
 def frames : Bool → BaseUnitaryFrame Base M2
   | false => .identity
   | true => flipFrame
@@ -818,7 +822,6 @@ assert_pure_kernel SpecialUnitaryAtlas.TraceMutant.phase_trace
 assert_pure_kernel SpecialUnitaryAtlas.TraceMutant.detOneChanges
 assert_pure_kernel SpecialUnitaryAtlas.TraceMutant.chart_trace
 assert_pure_kernel SpecialUnitaryAtlas.TraceMutant.not_tracelessForms
-assert_pure_kernel SpecialUnitaryAtlas.TraceMutant.covers
 assert_pure_kernel SpecialUnitaryAtlas.TraceMutant.leaves_specialUnitaryGroup
 assert_pure_kernel SpecialUnitaryAtlas.TraceMutant.leaves_from_one
 assert_pure_kernel SpecialUnitaryAtlas.DetMutant.flip_mem_unitary
