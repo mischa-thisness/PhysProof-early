@@ -1,0 +1,436 @@
+{
+ "task": "claude-normed-atlas-special-unitary-2026-11-15",
+ "work_item": "normed-atlas-special-unitary",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/normed-atlas-special-unitary-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "module_commits": [
+  "d4ff3b8f014e82ce1a92a377256db2878cc21879"
+ ],
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Geometry/FiberBundle/NormedAtlasSpecialUnitary.lean",
+   "sha256": "855d3231c919885ad30c332e56014a37df37d3170078f3143e9a0e47ef872ae3",
+   "lines": 836
+  }
+ ],
+ "root_import": "PhysProof.Geometry.FiberBundle.NormedAtlasSpecialUnitary",
+ "root_import_note": "Suggested placement: after `import PhysProof.Geometry.FiberBundle.NormedAtlasLegacyShape` (PhysProof.lean:266 at base). The module imports only NormedAtlasLegacyShape, Analysis.Matrix.DeterminantDerivative and Util.AssertPureKernel, all on main.",
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 PhysProof/Geometry/FiberBundle/NormedAtlasSpecialUnitary.lean --olean",
+   "exit_code": 0,
+   "output_tail": "no warning or error lines (grep -n 'warning\\|error' on the full log is empty); log contains only the 16 #check outputs. Last lines:\nDetMutant.conclusion_fails : ∀ (f : ↑(Icc 0 1) → ↥(unitary UnitaryMatrixAtlas.M2)),\n  ∃ t j,\n    NormedBaseExample.path.pos ↑t ∈ (DetMutant.atlas.connection j).domain ∧\n      ↑((DetMutant.atlas.coord j (NormedBaseExample.path.pos ↑t)) (f t)) ∉ Matrix.specialUnitaryGroup (Fin 2) ℂ"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 .scratch-work/LintCopy.lean   (copy of the module with #lint appended before the final `end`)",
+   "exit_code": 0,
+   "output_tail": "-- Found 0 errors in 66 declarations (plus 23 automatically generated ones) in the current file with 19 linters\n-- All linting checks passed!"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 .scratch-work/AxiomScan.lean   (imports the module; Lean.collectAxioms over every constant whose module index is NormedAtlasSpecialUnitary)",
+   "exit_code": 0,
+   "output_tail": "constants: 89, theorems: 69, non-standard-axiom constants: 0 []"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 .scratch-work/AxiomAll.lean   (#print axioms for each of the 47 assert_pure_kernel-guarded theorems)",
+   "exit_code": 0,
+   "output_tail": "47 '#print axioms' results; every one is [propext, Classical.choice, Quot.sound]; no sorryAx"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 .scratch-work/RootCopy.lean   (import PhysProof + import PhysProof.Geometry.FiberBundle.NormedAtlasSpecialUnitary, then #check su_existsUnique)",
+   "exit_code": 0,
+   "output_tail": "no error: the module loads beside the whole base root with no declaration clash\n                  ∀ (t : ↑(Set.Icc a b)) (j : ι),\n                    γ.pos ↑t ∈ (B.connection j).domain →\n                      ↑((B.coord j (γ.pos ↑t)) (f t)) ∈ Matrix.specialUnitaryGroup n ℂ"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 .scratch-work/MutantA.lean   (negative control, expected to fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantA.lean:26:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  -0\nin the target expression\n  HasDerivWithinAt (fun τ ↦ (g τ).det) (-(P.along γ t).trace * (g t).det) (Ici t) t\n...\nh : HasDerivWithinAt (fun τ ↦ (g τ).det) (-(P.along γ t).trace * (g t).det) (Ici t) t\n⊢ HasDerivWithinAt (fun t ↦ (g t).det) 0 (Ici t) t"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-normed-atlas-special-unitary-2026-11-15 .scratch-work/MutantB.lean   (negative control, expected to fail at the first theorem; its second item, a kernel refutation, compiles)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantB.lean:11:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  1 * ?a\nin the target expression\n  ((B.change i j).val x).det * (↑((B.coord i x) z)).det = (↑((B.coord i x) z)).det\n...\n⊢ ((B.change i j).val x).det * (↑((B.coord i x) z)).det = (↑((B.coord i x) z)).det\n(error count in log: 1, so the appended `example : ¬ ∀ x z, det(coord true) = det(coord false)` on DetMutant.atlas compiled)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.entry_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.det_eq_of_horizontal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.coord_det_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.isDetOne_iff_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.piece_det_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.chain_det_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.isHorizontal_det_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.gluedLift_det_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.isHorizontal_isDetOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.isHorizontal_mem_specialUnitaryGroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.su_existsUnique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.trace_gaugeForm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.ofFrames_tracelessForms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.ofFrames_change_det": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.ofFrames_detOneChanges": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.Z_mul_Z": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.star_rotVal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.rotVal_mem_unitary": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.rotVal_det": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.rotVal_smooth": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.frames_det": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.connection_traceless": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.tracelessForms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.detOneChanges": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.covers": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.no_single_chart": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.change_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.change_nonconstant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.start_det": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.su2_seam_existsUnique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.det_across_seam": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.phase_anti": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.phase_trace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.detOneChanges": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.chart_trace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.not_tracelessForms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.leaves_specialUnitaryGroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.leaves_from_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.flip_mem_unitary": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.flip_det": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.tracelessForms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.covers": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.coord_det": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.not_detOneChanges": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.conclusion_fails": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.hypotheses_inhabited": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "environment_scan": {
+  "constants": 89,
+  "theorem_constants_including_auxiliaries": 69,
+  "constants_with_axiom_outside_standard_three": 0,
+  "source_theorems": 47,
+  "source_definitions": 19,
+  "assert_pure_kernel_guards": 47
+ },
+ "controls": [
+  {
+   "name": "TraceMutant.leaves_specialUnitaryGroup",
+   "kind": "kernel-checked mutant (drop TracelessForms)",
+   "expected": "with an anti-Hermitian but non-traceless form (v -> v0 * i*1, trace 2i v0) and a det-one (identity) frame change, horizontal sections must leave SU(2)",
+   "observed": "proved: every horizontal section over the four-coordinate path is outside SU(2) at some time; TraceMutant.detOneChanges and TraceMutant.not_tracelessForms isolate the dropped hypothesis; leaves_from_one shows the section from 1 exists, starts in SU(2) and leaves it"
+  },
+  {
+   "name": "DetMutant.conclusion_fails",
+   "kind": "kernel-checked mutant (drop DetOneChanges)",
+   "expected": "with the traceless su(2) four-form and the constant transition diag(-1,1), SU(2) membership must become chart-dependent",
+   "observed": "proved: for every section f there is a time (t = 1/2) and a chart in which f is not in SU(2); DetMutant.tracelessForms, DetMutant.covers and DetMutant.hypotheses_inhabited show every other hypothesis of isHorizontal_mem_specialUnitaryGroup holds; DetMutant.not_detOneChanges isolates the dropped one"
+  },
+  {
+   "name": "MutantA (det_eq_of_horizontal without the trace hypothesis)",
+   "kind": "compile-failure control",
+   "expected": "the Liouville step cannot close: the derivative is tr(-A) det g, not 0",
+   "observed": "exit 1, `rewrite failed: did not find -0`; residual goal HasDerivWithinAt (det g) 0 with hypothesis derivative -(trace A) * det g"
+  },
+  {
+   "name": "MutantB (coord_det_eq without DetOneChanges)",
+   "kind": "compile-failure control",
+   "expected": "the seam step cannot close: det(coord j) = det(change) * det(coord i)",
+   "observed": "exit 1, `rewrite failed: did not find 1 * ?a`; residual goal det(change i j x) * det(coord i x z) = det(coord i x z). The appended kernel refutation of the naive chart-independence claim on DetMutant.atlas compiles"
+  },
+  {
+   "name": "SU2SeamExample.change_nonconstant",
+   "kind": "non-degeneracy",
+   "expected": "the SU(2) example's frame change is not constant, so the -du u* term of the transition law is active",
+   "observed": "proved: the transition takes different values at the overlap points with all coordinates 1/3 and 1/2 (imaginary part of entry (0,0): sin(1/3) < sin(1/2))"
+  },
+  {
+   "name": "SU2SeamExample.no_single_chart",
+   "kind": "non-degeneracy",
+   "expected": "the SU(2) example path crosses a seam",
+   "observed": "proved: neither chart contains the four-coordinate path; det_across_seam reads the determinant in the lower chart at t = 0 and the upper chart at t = 1"
+  },
+  {
+   "name": "#lint vacuousDecl on TraceMutant.covers (first lint run)",
+   "kind": "lint negated control",
+   "expected": "a covers lemma on a univ-domain one-chart atlas is vacuous",
+   "observed": "first run: 6 errors (5 docBlame, 1 vacuousDecl on TraceMutant.covers); fixed in commit 2 by docstrings and inlining the witness; rerun: 0 errors in 66 declarations"
+  },
+  {
+   "name": "Fin 3 instance check",
+   "kind": "instantiation",
+   "expected": "su_existsUnique applies at n = 3",
+   "observed": "`example` at Matrix (Fin 3) (Fin 3) C elaborates; no SU(3) atlas is constructed"
+  }
+ ],
+ "declarations": [
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.entry",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.entry_apply",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.det_eq_of_horizontal",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TracelessForms",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetOneChanges",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.IsDetOne",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.coord_det_eq",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.isDetOne_iff_exists",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.piece_det_eq",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.chain_det_eq",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.isHorizontal_det_eq",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.gluedLift_det_eq",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.isHorizontal_isDetOne",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.isHorizontal_mem_specialUnitaryGroup",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.su_existsUnique",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.trace_gaugeForm",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.ofFrames_tracelessForms",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.ofFrames_change_det",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.ofFrames_detOneChanges",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.Base",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.Z_mul_Z",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.rotVal",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.star_rotVal",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.rotVal_mem_unitary",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.rotVal_det",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.rotVal_smooth",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.rotFrame",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.frames",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.frames_det",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.atlas",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.connection_traceless",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.tracelessForms",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.detOneChanges",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.covers",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.no_single_chart",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.change_val",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.change_nonconstant",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.start_det",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.su2_seam_existsUnique",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.SU2SeamExample.det_across_seam",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.Base",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.phase",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.phase_anti",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.phase_trace",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.form",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.connection",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.atlas",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.detOneChanges",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.chart_trace",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.not_tracelessForms",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.leaves_specialUnitaryGroup",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.TraceMutant.leaves_from_one",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.Base",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.flip",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.flip_mem_unitary",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.flip_det",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.flipFrame",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.frames",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.atlas",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.tracelessForms",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.covers",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.coord_det",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.not_detOneChanges",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.conclusion_fails",
+  "PhysProof.UnitaryBundleLift.SpecialUnitaryAtlas.DetMutant.hypotheses_inhabited"
+ ],
+ "limitations": [
+  "Closes no sorry and changes no public count; does not touch horizontalLift_exists_unconditional or horizontalLift_unique. Additive evidence for option (B) of s920-horizontal-lift-restatement.",
+  "The atlas structure group stays U(n): SU(n) is a chart-independent det-one predicate (IsDetOne) on U(n) fibres, read through U(n) coordinates. No atlas type with SU(n)-valued fibres is built.",
+  "Matrix norm: the scoped L2 operator norm, as in un_existsUnique. The determinant arguments are entrywise (bridge: SpecialUnitaryAtlas.entry); the norm enters only through the atlas type.",
+  "Base: a real normed space, not a manifold. Forms and frames analytic (ContDiffOn R top). Paths C1 on a compact interval.",
+  "General theorems for every finite n; the only concrete atlas is SU(2) over R^4 (two charts, the existing su(2) four-form UnitaryMatrixAtlas.connection). n >= 3 is an instance check only.",
+  "TracelessForms and DetOneChanges are stated atlas-wide; only their values along the path and at seam points are used, and weaker path-level forms are not stated.",
+  "det_eq_of_horizontal re-proves MatrixHorizontalLift.matrixLift_det_conserved on a window [c, d] instead of shifting time into [0, T]; the mechanism is identical."
+ ],
+ "uncertainty": [
+  "su_existsUnique uses the ∃! shape of un_existsUnique with an SU(n) conjunct, so its uniqueness clause ranges over sections satisfying both conjuncts. Uniqueness among all horizontal sections is un_existsUnique, and isHorizontal_mem_specialUnitaryGroup shows the conjunct is automatic; the docstring says so. If the integrator prefers a single statement with uniqueness over all horizontal sections, it is a two-line corollary.",
+  "The pre-commit sorry-db guard printed a drift WARN (not a block) on the first commit; this worker did not touch .sorry-db (sparse worktree, no sorry added). Reported for the integrator, not investigated.",
+  "Live-feed events: the first two (strategy, code) were sent with --plg-conf 4 and 3, read by emit.sh on a 0-100 scale; they understate the intended confidence (about 70). Later events use the 0-100 scale. The struggle event type is deprecated by emit.sh's schema (it suggests stuck) but was requested by the task."
+ ],
+ "events_emitted": 10
+}
