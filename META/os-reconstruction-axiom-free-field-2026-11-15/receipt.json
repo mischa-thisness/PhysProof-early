@@ -1,0 +1,323 @@
+{
+ "task": "claude-os-axiom-free-field-witness-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/os-axiom-free-field-witness-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "META evidence",
+ "informs_decisions": [
+  "s919-degenerate-restatement-queue",
+  "s920-ostheory-test-function-restatement"
+ ],
+ "files": [
+  {
+   "path": "META/os-reconstruction-axiom-free-field-2026-11-15/OSAxiomFreeFieldWitness.lean",
+   "sha256": "2f5e9b018dccbfed732738ce273f0a838ced5f722acac98c204e53eed13a96c3",
+   "lines": 429
+  },
+  {
+   "path": "META/os-reconstruction-axiom-free-field-2026-11-15/controls/MutantDropNonempty.lean",
+   "sha256": "fdfb348f9c517ef0a608bd8d2d3b6ebde795bc41edcdda9f124584d99a742964",
+   "lines": 36
+  },
+  {
+   "path": "META/os-reconstruction-axiom-free-field-2026-11-15/controls/MutantLightMass.lean",
+   "sha256": "6530b4fa76182d0aebdeb6f3bf67da1af023d9baee4ed7740a27ccffca94ac1f",
+   "lines": 35
+  },
+  {
+   "path": "META/os-reconstruction-axiom-free-field-2026-11-15/README.md",
+   "sha256": "f5cce76d23b99e92f4b831884adb7340f37f5705bc790332924168dc36f5ff35",
+   "lines": 127
+  },
+  {
+   "path": "META/os-reconstruction-axiom-free-field-2026-11-15/checks/OSAxiomFreeFieldWitness.log",
+   "sha256": "4fd681ab1fbe1bf7d90408a52c1c89f0a7dee5cf6f5f4a9fd3ed0dc101ddcdf6",
+   "lines": 107
+  },
+  {
+   "path": "META/os-reconstruction-axiom-free-field-2026-11-15/checks/OSAxiomFreeFieldWitness.exit",
+   "sha256": "08daa35646bf1cf3025febe40f71f4723af5d7b92cad6e3cff44198a9944b02e",
+   "lines": 1
+  },
+  {
+   "path": "META/os-reconstruction-axiom-free-field-2026-11-15/checks/MutantDropNonempty.log",
+   "sha256": "b365dc6b86f390fe9d8423b34e5bc536a440b74fb561cf3ae76ab3394a38f912",
+   "lines": 4
+  },
+  {
+   "path": "META/os-reconstruction-axiom-free-field-2026-11-15/checks/MutantDropNonempty.exit",
+   "sha256": "e7be9d7760c2671bfdca5b9612f10ae20aa82dc004b741b4ae7508226c19373e",
+   "lines": 1
+  },
+  {
+   "path": "META/os-reconstruction-axiom-free-field-2026-11-15/checks/MutantLightMass.log",
+   "sha256": "74c0ad7ea32e6c8dd502d07dcee72ad40d004b3f7324431725966916d370bb1c",
+   "lines": 11
+  },
+  {
+   "path": "META/os-reconstruction-axiom-free-field-2026-11-15/checks/MutantLightMass.exit",
+   "sha256": "a45bd81e2daa6e0f8e100aaa5d23b878f1f3021c14ebaebecf751c66c2bd5131",
+   "lines": 1
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-axiom-free-field-witness-2026-11-15 META/os-reconstruction-axiom-free-field-2026-11-15/OSAxiomFreeFieldWitness.lean --olean",
+   "exit_code": 0,
+   "expected_exit_code": 0,
+   "output_tail": " PhysProof.compact_simple_classification,\n PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom,\n Quot.sound]\n'PhysProof.lattice_to_wightman_unconditional_strong' depends on axioms: [propext,\n Classical.choice,\n PhysProof.compact_simple_classification,\n PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom,\n Quot.sound]\n'PhysProof.OS_massGap_implies_Wightman_massGap_unconditional' depends on axioms: [propext,\n Classical.choice,\n PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom,\n Quot.sound]\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-axiom-free-field-witness-2026-11-15 META/os-reconstruction-axiom-free-field-2026-11-15/controls/MutantDropNonempty.lean",
+   "exit_code": 1,
+   "expected_exit_code": 1,
+   "output_tail": "META/os-reconstruction-axiom-free-field-2026-11-15/controls/MutantDropNonempty.lean:32:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Nonempty FI\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-axiom-free-field-witness-2026-11-15 META/os-reconstruction-axiom-free-field-2026-11-15/controls/MutantLightMass.lean",
+   "exit_code": 1,
+   "expected_exit_code": 1,
+   "output_tail": "META/os-reconstruction-axiom-free-field-2026-11-15/controls/MutantLightMass.lean:25:58: error: unsolved goals\nFI : Type\ninst✝² : Fintype FI\ninst✝¹ : DecidableEq FI\ninst✝ : Nonempty FI\nos : OSTheory\nΔ : ℝ\nhΔ : 0 < Δ\nhos : os.hasMassGap Δ\nhm : 0 < Δ / (4 * Real.pi)\n⊢ 4 = 2\n"
+  }
+ ],
+ "axioms": {
+  "PhysProof.OSAxiomFreeFieldWitness.replicate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.replicate_hasMassGap_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.replicate_isNontrivial_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.twoPointTie_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.freeWightman_hasMassGap_div": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.os_reconstruction_property_of_freeField": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.os_reconstruction_axiom_statement": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.one_witness_for_every_input": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.not_isNontrivial_of_isEmpty": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.nonempty_needed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.light_free_field_misses_gap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.zeroField_meets_gap_and_tie_not_nontriviality": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.yangMillsFieldContent_nonempty": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.ym_conclusion_of_freeField": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.lattice_to_wightman_statement": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.yang_mills_3d_mass_gap_statement": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.os_reconstruction_with_mass_gap_statement": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.lattice_to_wightman_strong_statement": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.exists_pos_twoPoint_of_isNontrivial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.OSAxiomFreeFieldWitness.OS_massGap_implies_Wightman_massGap_statement": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.lattice_to_wightman_unconditional": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+   "Quot.sound"
+  ],
+  "PhysProof.os_reconstruction_with_mass_gap_unconditional": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+   "Quot.sound"
+  ],
+  "PhysProof.yang_mills_3d_mass_gap_unconditional": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+   "Quot.sound"
+  ],
+  "PhysProof.lattice_to_wightman_unconditional_strong": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.compact_simple_classification",
+   "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+   "Quot.sound"
+  ],
+  "PhysProof.OS_massGap_implies_Wightman_massGap_unconditional": [
+   "propext",
+   "Classical.choice",
+   "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+   "Quot.sound"
+  ]
+ },
+ "assert_pure_kernel_guards": [
+  "PhysProof.OSAxiomFreeFieldWitness.replicate",
+  "PhysProof.OSAxiomFreeFieldWitness.replicate_hasMassGap_iff",
+  "PhysProof.OSAxiomFreeFieldWitness.replicate_isNontrivial_iff",
+  "PhysProof.OSAxiomFreeFieldWitness.twoPointTie_zero",
+  "PhysProof.OSAxiomFreeFieldWitness.freeWightman_hasMassGap_div",
+  "PhysProof.OSAxiomFreeFieldWitness.os_reconstruction_property_of_freeField",
+  "PhysProof.OSAxiomFreeFieldWitness.os_reconstruction_axiom_statement",
+  "PhysProof.OSAxiomFreeFieldWitness.one_witness_for_every_input",
+  "PhysProof.OSAxiomFreeFieldWitness.not_isNontrivial_of_isEmpty",
+  "PhysProof.OSAxiomFreeFieldWitness.nonempty_needed",
+  "PhysProof.OSAxiomFreeFieldWitness.light_free_field_misses_gap",
+  "PhysProof.OSAxiomFreeFieldWitness.zeroField_meets_gap_and_tie_not_nontriviality",
+  "PhysProof.OSAxiomFreeFieldWitness.exists_pos_twoPoint_of_isNontrivial",
+  "PhysProof.OSAxiomFreeFieldWitness.OS_massGap_implies_Wightman_massGap_statement"
+ ],
+ "controls": [
+  {
+   "name": "MutantDropNonempty (controls/MutantDropNonempty.lean)",
+   "kind": "mutant: drop hypothesis [Nonempty FI]",
+   "expected": "elaboration fails",
+   "observed": "exit 1: failed to synthesize instance of type class Nonempty FI (line 32, at replicate_isNontrivial)"
+  },
+  {
+   "name": "MutantLightMass (controls/MutantLightMass.lean)",
+   "kind": "mutant: mass parameter Delta/(4 pi) instead of Delta/(2 pi)",
+   "expected": "elaboration fails at the gap step",
+   "observed": "exit 1: unsolved goals ... ⊢ 4 = 2 (after field_simp)"
+  },
+  {
+   "name": "nonempty_needed",
+   "kind": "kernel-checked negation: unfolded statement without [Nonempty FI] is false at FI = Empty",
+   "expected": "theorem elaborates, pure kernel",
+   "observed": "elaborates; [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "light_free_field_misses_gap",
+   "kind": "kernel-checked negation: copies of freeWightman (Delta/(4 pi)) do not have gap Delta",
+   "expected": "theorem elaborates, pure kernel",
+   "observed": "elaborates; [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "zeroField_meets_gap_and_tie_not_nontriviality",
+   "kind": "degenerate-model control: zero-field theory meets gap and tie, fails nontriviality",
+   "expected": "theorem elaborates, pure kernel",
+   "observed": "elaborates; [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "positive control (unmutated main file)",
+   "kind": "baseline",
+   "expected": "exit 0",
+   "observed": "exit 0, 25 #print axioms lines, all assert_pure_kernel guards pass"
+  },
+  {
+   "name": "hypothesis satisfiability",
+   "kind": "non-vacuity examples",
+   "expected": "concrete instances elaborate",
+   "observed": "examples at FI = Fin 3 / Delta = 1 and FI = Unit / Delta = 2 pi with trivialOSTheory elaborate"
+  }
+ ],
+ "declarations": [
+  "PhysProof.OSAxiomFreeFieldWitness.replicate_fieldMap",
+  "PhysProof.OSAxiomFreeFieldWitness.replicate_spinRep",
+  "PhysProof.OSAxiomFreeFieldWitness.replicate_hasMassGap",
+  "PhysProof.OSAxiomFreeFieldWitness.replicate_isNontrivial",
+  "PhysProof.OSAxiomFreeFieldWitness.replicate",
+  "PhysProof.OSAxiomFreeFieldWitness.replicate_hasMassGap_iff",
+  "PhysProof.OSAxiomFreeFieldWitness.replicate_isNontrivial_iff",
+  "PhysProof.OSAxiomFreeFieldWitness.twoPointTie_zero",
+  "PhysProof.OSAxiomFreeFieldWitness.freeWightman_hasMassGap_div",
+  "PhysProof.OSAxiomFreeFieldWitness.os_reconstruction_property_of_freeField",
+  "PhysProof.OSAxiomFreeFieldWitness.os_reconstruction_axiom_statement",
+  "PhysProof.OSAxiomFreeFieldWitness.one_witness_for_every_input",
+  "PhysProof.OSAxiomFreeFieldWitness.not_isNontrivial_of_isEmpty",
+  "PhysProof.OSAxiomFreeFieldWitness.nonempty_needed",
+  "PhysProof.OSAxiomFreeFieldWitness.light_free_field_misses_gap",
+  "PhysProof.OSAxiomFreeFieldWitness.zeroField_meets_gap_and_tie_not_nontriviality",
+  "PhysProof.OSAxiomFreeFieldWitness.yangMillsFieldContent_nonempty",
+  "PhysProof.OSAxiomFreeFieldWitness.ym_conclusion_of_freeField",
+  "PhysProof.OSAxiomFreeFieldWitness.lattice_to_wightman_statement",
+  "PhysProof.OSAxiomFreeFieldWitness.yang_mills_3d_mass_gap_statement",
+  "PhysProof.OSAxiomFreeFieldWitness.os_reconstruction_with_mass_gap_statement",
+  "PhysProof.OSAxiomFreeFieldWitness.lattice_to_wightman_strong_statement",
+  "PhysProof.OSAxiomFreeFieldWitness.exists_pos_twoPoint_of_isNontrivial",
+  "PhysProof.OSAxiomFreeFieldWitness.OS_massGap_implies_Wightman_massGap_statement"
+ ],
+ "root_import": null,
+ "limitations": [
+  "No Osterwalder-Schrader reconstruction is formalised; the Euclidean input is never read (OSTheory has one inhabitant, s920; the tie is met by R = 0).",
+  "The FI components of replicate are the same operator; WightmanTheory demands no independence, irreducibility, hermiticity or tempered continuity, so none is shown.",
+  "The Yang-Mills anchors use a free scalar theory indexed by yangMillsFieldContent G; no gauge field, no interaction; lieDim G is group-independent.",
+  "hos is unused by os_reconstruction_property_of_freeField; the axiom's signature binds it and OSReconstructionWithMassGapProperty ignores it (_hos).",
+  "META only: no root import, no axiom retired, no .sorry-db relabel. Four consumers are done/axiom_discharged and lattice_to_wightman_unconditional_strong is labelled genuine in .sorry-db at the base; relabelling is Mischa's decision."
+ ],
+ "uncertainty": "Low for the kernel results (checked against main's build at the base commit with lakefile options; the checks are sound only while main's oleans match origin/main). The type_of% anchors tie each theorem to the current in-tree statement; a later restatement of the axiom or of OSTheory would need a re-run. The observation that lattice_to_wightman_unconditional_strong is labelled genuine while its closure names the axiom was read from .sorry-db and not investigated further.",
+ "events_emitted": 10
+}

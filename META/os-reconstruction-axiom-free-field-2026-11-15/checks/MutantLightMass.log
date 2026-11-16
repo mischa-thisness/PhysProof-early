@@ -1,0 +1,11 @@
+META/os-reconstruction-axiom-free-field-2026-11-15/controls/MutantLightMass.lean:25:58: error: unsolved goals
+FI : Type
+inst✝² : Fintype FI
+inst✝¹ : DecidableEq FI
+inst✝ : Nonempty FI
+os : OSTheory
+Δ : ℝ
+hΔ : 0 < Δ
+hos : os.hasMassGap Δ
+hm : 0 < Δ / (4 * Real.pi)
+⊢ 4 = 2
