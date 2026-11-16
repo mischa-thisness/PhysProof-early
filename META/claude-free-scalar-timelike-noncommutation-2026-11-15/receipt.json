@@ -1,0 +1,314 @@
+{
+ "task": "claude-free-scalar-timelike-noncommutation-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/free-scalar-timelike-noncommutation-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean",
+   "sha256": "3f99a3af1d8aa57f08ca23ee2a4bf050dac55d84667a0338b0c6db8af2ee5a36",
+   "lines": 656
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-free-scalar-timelike-noncommutation-2026-11-15 PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean --olean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.FreeScalarTimelikeNoncommutation.freeScalar_noncommuting_of_disjoint_timelike' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarTimelikeNoncommutation.not_forall_disjoint_support_commute' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarTimelikeNoncommutation.exists_disjoint_commutator_eq_pos_smul' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "note": "Full module elaborated against main's build with lakefile options; 27 assert_pure_kernel guards passed; #print axioms shown for 7 headline declarations. First run of this file failed (rw instance-path mismatch in im_inner_swap_neg_of_window; assert_pure_kernel reported sorryAx for it); fixed and rechecked."
+  },
+  {
+   "command": "grep -n 'sorry\\|admit\\|^axiom\\|native_decide' PhysProof/Physics/QFT/FreeField/FreeScalarTimelikeNoncommutation.lean",
+   "exit_code": 1,
+   "output_tail": "(no matches)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.FreeScalarTimelikeNoncommutation.correlation_productTest": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.exists_timeKernel_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.im_inner_pos_of_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.exists_disjoint_timelike_noncommuting": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.freeScalar_noncommuting_of_disjoint_timelike": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.not_forall_disjoint_support_commute": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.exists_disjoint_commutator_eq_pos_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialCorrelation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialCorrelation_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.productTest": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialSlice_correlation_productTest": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.distribution_correlation_productTest": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.continuous_timeKernel_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.timeCorrelation_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.timeCorrelation_eq_zero_of_far": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.timeCorrelation_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialCorrelation_bump_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.tsupport_productFn_subset": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.spaceAutocorrelation_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.pairTimeCorrelation_support": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.pairTimeCorrelation_center_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.distribution_correlation_pair": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.continuous_pairTimeCorrelation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.im_inner_swap_neg_of_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.disjoint_tsupport_pair": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.time_lt_of_pair": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FreeScalarTimelikeNoncommutation.exists_timelike_pair": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "assert_pure_kernel_guards": [
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialCorrelation",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialCorrelation_apply",
+  "PhysProof.FreeScalarTimelikeNoncommutation.productTest",
+  "PhysProof.FreeScalarTimelikeNoncommutation.correlation_productTest",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialSlice_correlation_productTest",
+  "PhysProof.FreeScalarTimelikeNoncommutation.distribution_correlation_productTest",
+  "PhysProof.FreeScalarTimelikeNoncommutation.exists_timeKernel_pos",
+  "PhysProof.FreeScalarTimelikeNoncommutation.continuous_timeKernel_apply",
+  "PhysProof.FreeScalarTimelikeNoncommutation.timeCorrelation_nonneg",
+  "PhysProof.FreeScalarTimelikeNoncommutation.timeCorrelation_eq_zero_of_far",
+  "PhysProof.FreeScalarTimelikeNoncommutation.timeCorrelation_pos",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialCorrelation_bump_pos",
+  "PhysProof.FreeScalarTimelikeNoncommutation.tsupport_productFn_subset",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spaceAutocorrelation_pos",
+  "PhysProof.FreeScalarTimelikeNoncommutation.pairTimeCorrelation_support",
+  "PhysProof.FreeScalarTimelikeNoncommutation.pairTimeCorrelation_center_pos",
+  "PhysProof.FreeScalarTimelikeNoncommutation.distribution_correlation_pair",
+  "PhysProof.FreeScalarTimelikeNoncommutation.continuous_pairTimeCorrelation",
+  "PhysProof.FreeScalarTimelikeNoncommutation.im_inner_pos_of_window",
+  "PhysProof.FreeScalarTimelikeNoncommutation.im_inner_swap_neg_of_window",
+  "PhysProof.FreeScalarTimelikeNoncommutation.disjoint_tsupport_pair",
+  "PhysProof.FreeScalarTimelikeNoncommutation.time_lt_of_pair",
+  "PhysProof.FreeScalarTimelikeNoncommutation.exists_timelike_pair",
+  "PhysProof.FreeScalarTimelikeNoncommutation.exists_disjoint_timelike_noncommuting",
+  "PhysProof.FreeScalarTimelikeNoncommutation.freeScalar_noncommuting_of_disjoint_timelike",
+  "PhysProof.FreeScalarTimelikeNoncommutation.not_forall_disjoint_support_commute",
+  "PhysProof.FreeScalarTimelikeNoncommutation.exists_disjoint_commutator_eq_pos_smul"
+ ],
+ "controls": [
+  {
+   "name": "M1 swapped order keeps Im>0 (MutantSwap.lean)",
+   "kind": "mutant-must-fail",
+   "expected": "fail: true sign of Im<late~,early~> is negative",
+   "observed": "exit 1: .scratch-work/MutantSwap.lean:16:2: error: linarith failed to find a contradiction (hypotheses include hn : Im<late~,early~> < 0 from im_inner_swap_neg_of_window)"
+  },
+  {
+   "name": "M2 flip initial velocity K'(0) to -2pi h(0) (MutantDerivSign.lean)",
+   "kind": "mutant-must-fail",
+   "expected": "type mismatch against hasDerivAt_timeKernel_zero",
+   "observed": "exit 1: .scratch-work/MutantDerivSign.lean:11:2: error: Type mismatch   hasDerivAt_timeKernel_zero m hm h has type   HasDerivAt (fun t ↦ (timeKernel m hm t) h) (2 * Real.pi * h 0) 0 but is expected to have type"
+  },
+  {
+   "name": "M2b window lemma with h(0) < 0 (MutantDerivSign.lean)",
+   "kind": "mutant-must-fail",
+   "expected": "premise 0 < h 0 is load-bearing",
+   "observed": "exit 1: Application type mismatch: h0 has type h 0 < 0 but is expected to have type 0 < h 0"
+  },
+  {
+   "name": "M3 late bump moved out of the window to time 2 s0 (MutantWindow.lean)",
+   "kind": "mutant-must-fail",
+   "expected": "positivity step fails exactly where hK is applied",
+   "observed": "exit 1: .scratch-work/MutantWindow.lean:32:34: error: linarith failed to find a contradiction with hτ : τ ∈ Ioo (7*s₀/4) (9*s₀/4) and a✝ : s₀ ≤ τ"
+  },
+  {
+   "name": "M4 naive 'disjoint supports => commute' assumed (MutantNaive.lean, first example)",
+   "kind": "refutation-compiles",
+   "expected": "derives False via not_forall_disjoint_support_commute",
+   "observed": "compiled (no error at that example)"
+  },
+  {
+   "name": "M4b prove naive 'disjoint => commute' from in-tree spacelike locality (MutantNaive.lean, second example)",
+   "kind": "mutant-must-fail",
+   "expected": "disjointness cannot supply the spacelike premise for two different points",
+   "observed": "exit 1: .scratch-work/MutantNaive.lean:28:41: error: Application type mismatch: The argument   hy has type   g y ≠ 0 but is expected to have type   x ∈ Function.support ⇑g in the application"
+  },
+  {
+   "name": "degenerate self-pair (in-file example)",
+   "kind": "in-file-control",
+   "expected": "Im<f~,f~> = 0: a test commutes with itself",
+   "observed": "compiles"
+  },
+  {
+   "name": "cross-check against PauliJordan.im_massShell_inner_eq_zero_of_spacelike (in-file example)",
+   "kind": "in-file-consistency",
+   "expected": "the non-commuting disjoint pair cannot be spacelike separated",
+   "observed": "compiles"
+  },
+  {
+   "name": "swapped sign (in-file theorem im_inner_swap_neg_of_window)",
+   "kind": "in-file-control",
+   "expected": "Im<late~,early~> < 0",
+   "observed": "compiles, pure kernel"
+  }
+ ],
+ "declarations": [
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialReflect",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialReflect_apply",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialComplexify",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialComplexify_apply",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialCorrelation",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialCorrelation_apply",
+  "PhysProof.FreeScalarTimelikeNoncommutation.productFn",
+  "PhysProof.FreeScalarTimelikeNoncommutation.productFn_symm",
+  "PhysProof.FreeScalarTimelikeNoncommutation.contDiff_productFn",
+  "PhysProof.FreeScalarTimelikeNoncommutation.hasCompactSupport_productFn",
+  "PhysProof.FreeScalarTimelikeNoncommutation.productTest",
+  "PhysProof.FreeScalarTimelikeNoncommutation.productTest_apply",
+  "PhysProof.FreeScalarTimelikeNoncommutation.timeCorrelation",
+  "PhysProof.FreeScalarTimelikeNoncommutation.correlation_productTest",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialSlice_correlation_productTest",
+  "PhysProof.FreeScalarTimelikeNoncommutation.distribution_correlation_productTest",
+  "PhysProof.FreeScalarTimelikeNoncommutation.exists_timeKernel_pos",
+  "PhysProof.FreeScalarTimelikeNoncommutation.continuous_timeKernel_apply",
+  "PhysProof.FreeScalarTimelikeNoncommutation.bumpSchwartz",
+  "PhysProof.FreeScalarTimelikeNoncommutation.bumpSchwartz_apply",
+  "PhysProof.FreeScalarTimelikeNoncommutation.hasCompactSupport_bumpSchwartz",
+  "PhysProof.FreeScalarTimelikeNoncommutation.timeCorrelation_nonneg",
+  "PhysProof.FreeScalarTimelikeNoncommutation.timeCorrelation_eq_zero_of_far",
+  "PhysProof.FreeScalarTimelikeNoncommutation.timeCorrelation_pos",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spatialCorrelation_bump_pos",
+  "PhysProof.FreeScalarTimelikeNoncommutation.support_productFn_subset",
+  "PhysProof.FreeScalarTimelikeNoncommutation.tsupport_productFn_subset",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spaceBump",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spaceTest",
+  "PhysProof.FreeScalarTimelikeNoncommutation.hasCompactSupport_spaceTest",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spaceAutocorrelation",
+  "PhysProof.FreeScalarTimelikeNoncommutation.spaceAutocorrelation_pos",
+  "PhysProof.FreeScalarTimelikeNoncommutation.earlyBump",
+  "PhysProof.FreeScalarTimelikeNoncommutation.lateBump",
+  "PhysProof.FreeScalarTimelikeNoncommutation.earlyTest",
+  "PhysProof.FreeScalarTimelikeNoncommutation.lateTest",
+  "PhysProof.FreeScalarTimelikeNoncommutation.earlyTest_apply",
+  "PhysProof.FreeScalarTimelikeNoncommutation.lateTest_apply",
+  "PhysProof.FreeScalarTimelikeNoncommutation.pairTimeCorrelation",
+  "PhysProof.FreeScalarTimelikeNoncommutation.pairTimeCorrelation_support",
+  "PhysProof.FreeScalarTimelikeNoncommutation.pairTimeCorrelation_center_pos",
+  "PhysProof.FreeScalarTimelikeNoncommutation.distribution_correlation_pair",
+  "PhysProof.FreeScalarTimelikeNoncommutation.continuous_pairTimeCorrelation",
+  "PhysProof.FreeScalarTimelikeNoncommutation.im_inner_pos_of_window",
+  "PhysProof.FreeScalarTimelikeNoncommutation.im_inner_swap_neg_of_window",
+  "PhysProof.FreeScalarTimelikeNoncommutation.disjoint_tsupport_pair",
+  "PhysProof.FreeScalarTimelikeNoncommutation.time_lt_of_pair",
+  "PhysProof.FreeScalarTimelikeNoncommutation.exists_timelike_pair",
+  "PhysProof.FreeScalarTimelikeNoncommutation.exists_disjoint_timelike_noncommuting",
+  "PhysProof.FreeScalarTimelikeNoncommutation.freeScalar_noncommuting_of_disjoint_timelike",
+  "PhysProof.FreeScalarTimelikeNoncommutation.not_forall_disjoint_support_commute",
+  "PhysProof.FreeScalarTimelikeNoncommutation.exists_disjoint_commutator_eq_pos_smul"
+ ],
+ "root_import": "PhysProof.Physics.QFT.FreeField.FreeScalarTimelikeNoncommutation",
+ "limitations": [
+  "The supports are disjoint (closed supports disjoint, g strictly later in time) and contain one strictly timelike-separated pair of nonzero points, but they are NOT entirely timelike separated: the spatial bump has radius 2 while the time gap is s0/4. Non-commutation for every pair of fully timelike-separated regions is not proved.",
+  "The positivity window s0 is existential (from K(0)=0 and K'(0)=2pi B(0)>0); no explicit size and no sign information beyond the window.",
+  "The result is about the unbounded smeared Segal fields on the finite-particle domain; nothing about Weyl operators or bounded local algebras. HaagKastler.lean and the HK/LCQFT restatements are untouched; this is a control and decision evidence only.",
+  "Only the free massive scalar field (each m > 0) is treated."
+ ],
+ "uncertainty": "Low for the kernel content (all headline declarations pure kernel, mutants fail as designed). The checks used the loop's lean-check.sh against main's prebuilt oleans, not a lake build of a merged tree; the integrator's wrapper build is the binding check.",
+ "events_emitted": 7,
+ "control_sources": "META/claude-free-scalar-timelike-noncommutation-2026-11-15/controls/ (each mutant as .lean.txt plus its lean-check log; rerun by copying to <worktree>/.scratch-work/<name>.lean after checking the module with --olean)"
+}

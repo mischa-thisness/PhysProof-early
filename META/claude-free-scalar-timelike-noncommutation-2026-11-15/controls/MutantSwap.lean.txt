@@ -1,0 +1,18 @@
+import PhysProof.Physics.QFT.FreeField.FreeScalarTimelikeNoncommutation
+
+open Set
+namespace PhysProof.FreeScalarTimelikeNoncommutation
+open PauliJordan
+
+/-- Mutant M1: claim the swapped order also has POSITIVE imaginary overlap,
+reusing the window proof. Must fail (the true sign is negative). -/
+example (m : ℝ) (hm : 0 < m) {s₀ : ℝ} (hs₀ : 0 < s₀)
+    (hK : ∀ τ ∈ Ioo 0 s₀, 0 < timeKernel m hm τ spaceAutocorrelation) :
+    0 < (@inner ℂ (OneParticleSpace m hm) _
+      (massShellRestriction m hm (lateTest hs₀))
+      (massShellRestriction m hm (earlyTest hs₀))).im := by
+  have h := im_inner_pos_of_window m hm hs₀ hK
+  have hn := im_inner_swap_neg_of_window m hm hs₀ hK
+  linarith
+
+end PhysProof.FreeScalarTimelikeNoncommutation
