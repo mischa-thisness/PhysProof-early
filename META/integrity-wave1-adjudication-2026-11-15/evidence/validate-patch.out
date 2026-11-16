@@ -1,0 +1,56 @@
+checkout: /home/mischa/projects/PhysProof-worktrees/claude-integrity-wave1-adjudication-2026-11-15 (b5e30e24cb742c50eb70d94afa2e16f18c66271c)
+work dir: <work>
+
+== 1. live tree: base detector
+Tautologies: 999 (3 high, 996 medium)
+  exit=1
+  by_severity {'medium': 996, 'high': 3} by_pattern {'definitional_rfl': 996, 'tautology': 3}
+  HIGH PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean:37 hasGap_of_le -- conclusion 'E.HasGap d' restates hypothesis
+  HIGH PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean:112 hasGap_of_le' -- conclusion 'E.HasGap d' restates hypothesis
+  HIGH PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean:52 rising_eq_ascPochhammer -- conclusion 'ℚ' restates hypothesis
+
+== 1. live tree: patched detector
+Tautologies: 996 (996 medium)
+  exit=0
+  by_severity {'medium': 996} by_pattern {'definitional_rfl': 996}
+
+== 1. findings diff (base minus patched / patched minus base)
+  removed by patch: 3
+   - ('PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean', 37, 'hasGap_of_le', 'tautology', 'high')
+   - ('PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean', 112, "hasGap_of_le'", 'tautology', 'high')
+   - ('PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean', 52, 'rising_eq_ascPochhammer', 'tautology', 'high')
+  added by patch: 0
+
+== 2. ablation: each hunk alone on the live tree
+  -- case-fold hunk only
+  by_severity {'medium': 996, 'high': 1} by_pattern {'definitional_rfl': 996, 'tautology': 1}
+  HIGH PhysProof/Validation/TheoPhysEvalClaude/PiSeries.lean:52 rising_eq_ascPochhammer -- conclusion 'ℚ' restates hypothesis
+  -- signature-stop hunk only
+  by_severity {'medium': 996, 'high': 2} by_pattern {'definitional_rfl': 996, 'tautology': 2}
+  HIGH PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean:37 hasGap_of_le -- conclusion 'E.HasGap d' restates hypothesis
+  HIGH PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean:112 hasGap_of_le' -- conclusion 'E.HasGap d' restates hypothesis
+  -- mutant: EQN_ARM_RE without [^|] guard
+  by_severity {'medium': 996} by_pattern {'definitional_rfl': 996}
+
+== 3. honesty self-test (all detectors; the harness only fails on manifest names)
+  base: harness exit=0
+    all_pass True 10 / 10
+     tautology passed= True missing_positive= [] false_positive= []
+  basefix: harness exit=1
+    all_pass False 9 / 10
+     tautology passed= False missing_positive= [] false_positive= ['clean_case_distinct_threshold', 'clean_equation_arms']
+  patched: harness exit=0
+    all_pass True 10 / 10
+     tautology passed= True missing_positive= [] false_positive= []
+  patchonly: harness exit=0
+    all_pass True 10 / 10
+     tautology passed= True missing_positive= [] false_positive= []
+  (base = unpatched detector, original corpus; basefix = unpatched detector + proposed
+   fixtures; patched = both patches; patchonly = patched detector, original corpus)
+
+== 4. extended corpus, per variant (names the manifest pins)
+  basefix: missing_positive [] false_positive ['clean_case_distinct_threshold', 'clean_equation_arms']
+  patched: missing_positive [] false_positive []
+  case-fold hunk only: missing_positive [] false_positive ['clean_equation_arms']
+  signature-stop hunk only: missing_positive [] false_positive ['clean_case_distinct_threshold']
+  mutant: EQN_ARM_RE without [^|] guard: missing_positive ['fraud_abs_restates'] false_positive []

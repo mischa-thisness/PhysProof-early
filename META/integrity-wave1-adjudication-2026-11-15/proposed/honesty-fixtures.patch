@@ -1,0 +1,61 @@
+--- a/tests/honesty-fraud-corpus/tautology_fixture.lean	2026-11-15 17:55:25.592376803 -0700
++++ b/tests/honesty-fraud-corpus/tautology_fixture.lean	2026-11-15 17:55:25.593376808 -0700
+@@ -21,6 +21,7 @@
+ 
+ opaque FraudHyp : Prop
+ opaque OtherProp : Prop
++opaque Gap : Nat → Prop
+ 
+ /-- definitional_rfl (medium): the body is just `rfl`. -/
+ theorem fraud_def_rfl -- CORPUS-tautology_def_rfl
+@@ -47,4 +48,32 @@
+ theorem clean_modus_ponens -- CORPUS-CLEAN
+     (hp : FraudHyp) (himp : FraudHyp → OtherProp) : OtherProp := himp hp
+ 
++/-- tautology (HIGH), multi-line, conclusion line opening with an absolute-value
++    bar. `|x| ≤ 1 := h` is NOT an equation-compiler arm and must stay in the
++    signature (pins the `[^|]` guard of EQN_ARM_RE, proposed s1061). -/
++theorem fraud_abs_restates -- CORPUS-tautology_high
++    (x : Int) (h : |x| ≤ 1) :
++    |x| ≤ 1 := h
++
++/-- Negative control (s1061 wave-1 false positive, case folding): the binders
++    `d` and `D` differ only in case, so the conclusion `Gap d` is not the
++    hypothesis `Gap D`. Shape of `hasGap_of_le` (ScalarMassGapConstruction.lean)
++    and `hasGap_of_le'` (WightmanFreeRealization.lean). -/
++theorem clean_case_distinct_threshold -- CORPUS-CLEAN
++    {d D : Nat} (hd : 0 < d) (hle : d ≤ D) (hgap : Gap D) : Gap d := by
++  exact gap_mono hd hle hgap
++
++/-- Negative control (s1061 wave-1 false positive, signature bleed): a theorem
++    proved by equation-compiler arms has no `:=` on its header. The def after it
++    has codomain `Nat` and a binder `(lam : Nat)`, which the old scanner read as
++    this theorem's conclusion and hypothesis. Shape of `rising_eq_ascPochhammer`
++    followed by `origTerm` (PiSeries.lean). -/
++theorem clean_equation_arms -- CORPUS-CLEAN
++    (x : Nat) : ∀ k : Nat, x + k = k + x
++  | 0 => by omega
++  | k + 1 => by omega
++
++def clean_next_def (lam : Nat) (n : Nat) : Nat :=
++  lam + n
++
+ end HonestyFraudCorpus.Tautology
+--- a/scripts/test-honesty-detectors.py	2026-11-15 17:55:25.591376798 -0700
++++ b/scripts/test-honesty-detectors.py	2026-11-15 17:55:25.592376803 -0700
+@@ -214,10 +214,15 @@
+             "fraud_tautology_restates",
+             "fraud_trivial_existence",
+             "fraud_placeholder_dep",
++            "fraud_abs_restates",
+         ],
+         "expected_negative": [
+             "clean_real_arith",
+             "clean_modus_ponens",
++            # s1061 wave-1 false positives (case folding; signature bleed
++            # past an equation-compiler theorem into the next def).
++            "clean_case_distinct_threshold",
++            "clean_equation_arms",
+         ],
+     },
+     {
