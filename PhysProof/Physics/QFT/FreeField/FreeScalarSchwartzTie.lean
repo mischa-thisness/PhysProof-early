@@ -186,7 +186,9 @@ theorem measurable_toNNReal_norm_sq (w : OneParticleSpace m hm) :
   ((Lp.stronglyMeasurable (w : Lp ℂ 2 (massShellMeasure m hm))).measurable.norm.pow_const
     2).real_toNNReal
 
-instance (w : OneParticleSpace m hm) : IsFiniteMeasure (oneParticleSpectralMeasure m hm w) := by
+/-- The model energy distribution has total mass `‖w‖² < ∞`. -/
+instance isFiniteMeasure_oneParticleSpectralMeasure (w : OneParticleSpace m hm) :
+    IsFiniteMeasure (oneParticleSpectralMeasure m hm w) := by
   have := isFiniteMeasure_withDensity_ofReal (integrable_norm_sq m hm w).hasFiniteIntegral
   unfold oneParticleSpectralMeasure
   infer_instance
@@ -634,7 +636,7 @@ theorem scalarPVMMeasureB_Iio_eq_zero (x : ScalarFockSpace m hm)
   rw [BorelPVM.scalarPVMMeasureB_apply _ x _ measurableSet_Iio,
     proj_Iio_apply_eq_zero m hm x hx, norm_zero, mul_zero, ENNReal.ofReal_zero]
 
-/-- **Every tie decays at the gap.** For `x ⊥ Ω` and `τ ≥ 0`,
+/-- **Vacuum-orthogonal vectors decay at the gap.** For `x ⊥ Ω` and `τ ≥ 0`,
 `Re ⟨x, e^{-τH} x⟩ ≤ e^{-2πm τ} ‖x‖²`. -/
 theorem heat_re_le (x : ScalarFockSpace m hm)
     (hx : inner ℂ ((WightmanTie.freeWightman m hm).vacuum) x = 0) {τ : ℝ} (hτ : 0 ≤ τ) :
@@ -860,6 +862,7 @@ assert_pure_kernel inner_oneParticle_expOp
 assert_pure_kernel oneParticleSpectralMeasure
 assert_pure_kernel integrable_norm_sq
 assert_pure_kernel measurable_toNNReal_norm_sq
+assert_pure_kernel isFiniteMeasure_oneParticleSpectralMeasure
 assert_pure_kernel integral_oneParticleSpectralMeasure
 assert_pure_kernel charFun_oneParticleSpectralMeasure
 assert_pure_kernel charFun_scalarPVMMeasureB_oneParticle

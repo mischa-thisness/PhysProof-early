@@ -1,0 +1,473 @@
+{
+ "task": "claude-free-scalar-yukawa-wick-tie-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/free-scalar-yukawa-wick-tie-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
+   "sha256": "605ea0a19519977c10ea84529dcf055aa609bca180b984e9b6b58bf81098802c",
+   "lines": 911
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-free-scalar-yukawa-wick-tie-2026-11-15 PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean",
+   "exit_code": 0,
+   "output_tail": " Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.freeWightman_euclidean_massGap' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.freeWightman_reconstruction_instance' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.heat_re_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_of_lt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_mass_parameter' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-free-scalar-yukawa-wick-tie-2026-11-15 .scratch-work/MutantMass.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantMass.lean:912:39: error: Type mismatch\n  freeScalar_schwartzTwoPointTie m hm\nhas type\n  SchwartzTwoPointTie (yukawaSchwartzTwoPoint (2 * Real.pi * m) ⋯) (WightmanTie.freeWightman m hm)\nbut is expected to have type\n  SchwartzTwoPointTie (yukawaSchwartzTwoPoint m hm) (WightmanTie.freeWightman m hm)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-free-scalar-yukawa-wick-tie-2026-11-15 .scratch-work/MutantNorm.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantNorm.lean:425:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (starRingEnd ℂ) ↑?r\nin the target expression\n  (starRingEnd ℂ) 1 * 1 = ↑(2 * Real.pi)⁻¹\n\n⊢ (starRingEnd ℂ) 1 * 1 = ↑(2 * Real.pi)⁻¹"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-free-scalar-yukawa-wick-tie-2026-11-15 .scratch-work/MutantDispersion.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantDispersion.lean:343:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (2 * Real.pi) ^ 2 * ‖ξ‖ ^ 2 + (2 * Real.pi * m) ^ 2\nin the target expression\n  √((2 * Real.pi) ^ 2 * ‖ξ‖ ^ 2 + m ^ 2) = 2 * Real.pi * √(‖ξ‖ ^ 2 + m ^ 2)\n\nm : ℝ"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-free-scalar-yukawa-wick-tie-2026-11-15 .scratch-work/MutantHyp.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantHyp.lean:474:49: error(lean.unknownIdentifier): Unknown identifier `hf`\n.scratch-work/MutantHyp.lean:479:61: error(lean.unknownIdentifier): Unknown identifier `hf`\n.scratch-work/MutantHyp.lean:513:8: error: Function expected at\n  inner_yukawaOneParticle m hm hf\nbut this term has type\n  inner ℂ (yukawaOneParticle m hm ?m.35) (yukawaOneParticle m hm f) ="
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-free-scalar-yukawa-wick-tie-2026-11-15 .scratch-work/MutantRate.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantRate.lean:645:71: error: unsolved goals\ncase calc.step\nm : ℝ\nhm : 0 < m\nx : ScalarFockSpace m hm\nhx : inner ℂ (WightmanTie.freeWightman m hm).vacuum x = 0"
+  }
+ ],
+ "axioms": {
+  "scalarPVMMeasureB_oneParticle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "offDiagIntegralB_oneParticle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "laplacePairing_eq_ofReal_yukawaForm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_yukawaOneParticle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "offDiagIntegralB_heat_yukawaFockVector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "freeScalar_schwartzTwoPointTie": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "freeWightman_euclidean_massGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "freeWightman_reconstruction_instance": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "heat_re_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_schwartzTwoPointTie_yukawa_of_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_schwartzTwoPointTie_yukawa_mass_parameter": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneParticleEnergy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_oneParticleEnergy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "measurable_oneParticleEnergy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneParticleEnergy_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "frequency_zero_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "freeEnergyPVM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "freeWightman_pvm_eq'": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneParticleVector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_oneParticleVector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_vacuum_oneParticleVector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_phaseL2_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_oneParticle_expOp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "oneParticleSpectralMeasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integrable_norm_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "measurable_toNNReal_norm_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isFiniteMeasure_oneParticleSpectralMeasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_oneParticleSpectralMeasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "charFun_oneParticleSpectralMeasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "charFun_scalarPVMMeasureB_oneParticle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_scalarPVMMeasureB_oneParticle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "polarization_pointwise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integrable_norm_sq_mul_bdd": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_polarization": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "yukawaMass_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "yukawaDispersion_two_pi_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "yukawaDispersion_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "spatialSliceFourier_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "yukawaLaplaceMode_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "massShellMeasure_eq_withDensity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "measurable_massShellDensity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inv_two_yukawaDispersion_two_pi_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "memLp_yukawaLaplaceMode": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "yukawaNorm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "conj_yukawaNorm_mul_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "yukawaOneParticle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "yukawaOneParticle_coeFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_massShell_eq_yukawaWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "yukawaOneParticle_timeShift_coeFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "yukawaFockVector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_vacuum_yukawaFockVector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inner_yukawaFockVector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "id_sub_rankOne_apply_of_inner_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "proj_Iio_apply_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "scalarPVMMeasureB_Iio_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "yukawaForm_heat_eq_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "continuous_yukawaNormSqWeight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "yukawaForm_heat_ge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "yukawaDispersion_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "witness_setIntegral_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "not_schwartzTwoPointTie_yukawa_mass_parameter (kernel theorem)",
+   "kind": "in-kernel negative control",
+   "expected": "¬ SchwartzTwoPointTie (yukawaSchwartzTwoPoint m hm) (freeWightman m hm) proved, pure kernel",
+   "observed": "compiles; #print axioms: propext, Classical.choice, Quot.sound; instantiated at m = 1 in an example"
+  },
+  {
+   "name": "not_schwartzTwoPointTie_yukawa_of_lt (kernel theorem)",
+   "kind": "in-kernel negative control",
+   "expected": "for 0 < M < 2πm no map R ties yukawaSchwartzTwoPoint M to freeWightman m hm",
+   "observed": "compiles; #print axioms: propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "mutant: tie at Yukawa mass m instead of 2πm (example reusing freeScalar_schwartzTwoPointTie)",
+   "kind": "mutant (scratch copy of the module, not committed)",
+   "expected": "fail: type mismatch",
+   "observed": "lean-check exit 1, 1 error line(s); first: .scratch-work/MutantMass.lean:912:39: error: Type mismatch\n  freeScalar_schwartzTwoPointTie m hm\nhas type\n  SchwartzTwoPointTie (yukawaSchwartzTwoPoint (2 * Real.pi * m) ⋯) (WightmanTie.freeWightman m hm)\nbut is expected to have type\n  SchwartzTwoPointTie (yukawaSchwartzTwoPoint m hm) (WightmanTie.freeWightman m hm)"
+  },
+  {
+   "name": "mutant: drop the (2π)^(-1/2) normalisation (yukawaNorm := 1)",
+   "kind": "mutant (scratch copy of the module, not committed)",
+   "expected": "fail: conj_yukawaNorm_mul_self and inner_yukawaOneParticle no longer provable; guards report sorryAx",
+   "observed": "lean-check exit 1, 8 error line(s); first: .scratch-work/MutantNorm.lean:425:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (starRingEnd ℂ) ↑?r\nin the target expression\n  (starRingEnd ℂ) 1 * 1 = ↑(2 * Real.pi)⁻¹\n\n⊢ (starRingEnd ℂ) 1 * 1 = ↑(2 * Real.pi)⁻¹"
+  },
+  {
+   "name": "mutant: claim yukawaDispersion m ξ = 2π ω_m(ξ) (mass m instead of 2πm)",
+   "kind": "mutant (scratch copy of the module, not committed)",
+   "expected": "fail: dispersion identity unprovable; downstream tie lemmas break",
+   "observed": "lean-check exit 1, 15 error line(s); first: .scratch-work/MutantDispersion.lean:343:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (2 * Real.pi) ^ 2 * ‖ξ‖ ^ 2 + (2 * Real.pi * m) ^ 2\nin the target expression\n  √((2 * Real.pi) ^ 2 * ‖ξ‖ ^ 2 + m ^ 2) = 2 * Real.pi * √(‖ξ‖ ^ 2 + m ^ 2)\n\nm : ℝ"
+  },
+  {
+   "name": "mutant: drop positive-time hypothesis hf from inner_yukawaOneParticle",
+   "kind": "mutant (scratch copy of the module, not committed)",
+   "expected": "fail: hypothesis is used (square-integrability and coeFn need it)",
+   "observed": "lean-check exit 1, 11 error line(s); first: .scratch-work/MutantHyp.lean:474:49: error(lean.unknownIdentifier): Unknown identifier `hf`\n.scratch-work/MutantHyp.lean:479:61: error(lean.unknownIdentifier): Unknown identifier `hf`\n.scratch-work/MutantHyp.lean:513:8: error: Function expected at\n  inner_yukawaOneParticle m hm hf\nbut this term has type\n  inner ℂ (yukawaOneParticle m hm ?m.35) (yukawaOneParticle m hm f) ="
+  },
+  {
+   "name": "mutant: heat_re_le at rate 2π·(2πm) instead of 2πm",
+   "kind": "mutant (scratch copy of the module, not committed)",
+   "expected": "fail: decay bound unprovable at the larger rate",
+   "observed": "lean-check exit 1, 5 error line(s); first: .scratch-work/MutantRate.lean:645:71: error: unsolved goals\ncase calc.step\nm : ℝ\nhm : 0 < m\nx : ScalarFockSpace m hm\nhx : inner ℂ (WightmanTie.freeWightman m hm).vacuum x = 0"
+  }
+ ],
+ "declarations": [
+  "PhysProof.FreeScalarSchwartzTie.oneParticleEnergy",
+  "PhysProof.FreeScalarSchwartzTie.continuous_oneParticleEnergy",
+  "PhysProof.FreeScalarSchwartzTie.measurable_oneParticleEnergy",
+  "PhysProof.FreeScalarSchwartzTie.oneParticleEnergy_nonneg",
+  "PhysProof.FreeScalarSchwartzTie.frequency_zero_eq",
+  "PhysProof.FreeScalarSchwartzTie.freeEnergyPVM",
+  "PhysProof.FreeScalarSchwartzTie.freeWightman_pvm_eq'",
+  "PhysProof.FreeScalarSchwartzTie.oneParticleVector",
+  "PhysProof.FreeScalarSchwartzTie.inner_oneParticleVector",
+  "PhysProof.FreeScalarSchwartzTie.inner_vacuum_oneParticleVector",
+  "PhysProof.FreeScalarSchwartzTie.inner_phaseL2_self",
+  "PhysProof.FreeScalarSchwartzTie.inner_oneParticle_expOp",
+  "PhysProof.FreeScalarSchwartzTie.oneParticleSpectralMeasure",
+  "PhysProof.FreeScalarSchwartzTie.integrable_norm_sq",
+  "PhysProof.FreeScalarSchwartzTie.measurable_toNNReal_norm_sq",
+  "PhysProof.FreeScalarSchwartzTie.isFiniteMeasure_oneParticleSpectralMeasure",
+  "PhysProof.FreeScalarSchwartzTie.integral_oneParticleSpectralMeasure",
+  "PhysProof.FreeScalarSchwartzTie.charFun_oneParticleSpectralMeasure",
+  "PhysProof.FreeScalarSchwartzTie.charFun_scalarPVMMeasureB_oneParticle",
+  "PhysProof.FreeScalarSchwartzTie.scalarPVMMeasureB_oneParticle",
+  "PhysProof.FreeScalarSchwartzTie.integral_scalarPVMMeasureB_oneParticle",
+  "PhysProof.FreeScalarSchwartzTie.polarization_pointwise",
+  "PhysProof.FreeScalarSchwartzTie.integrable_norm_sq_mul_bdd",
+  "PhysProof.FreeScalarSchwartzTie.integral_polarization",
+  "PhysProof.FreeScalarSchwartzTie.offDiagIntegralB_oneParticle",
+  "PhysProof.FreeScalarSchwartzTie.yukawaMass_pos",
+  "PhysProof.FreeScalarSchwartzTie.yukawaDispersion_two_pi_mul",
+  "PhysProof.FreeScalarSchwartzTie.yukawaDispersion_neg",
+  "PhysProof.FreeScalarSchwartzTie.spatialSliceFourier_neg",
+  "PhysProof.FreeScalarSchwartzTie.yukawaLaplaceMode_neg",
+  "PhysProof.FreeScalarSchwartzTie.laplacePairing_eq_ofReal_yukawaForm",
+  "PhysProof.FreeScalarSchwartzTie.massShellMeasure_eq_withDensity",
+  "PhysProof.FreeScalarSchwartzTie.measurable_massShellDensity",
+  "PhysProof.FreeScalarSchwartzTie.inv_two_yukawaDispersion_two_pi_mul",
+  "PhysProof.FreeScalarSchwartzTie.memLp_yukawaLaplaceMode",
+  "PhysProof.FreeScalarSchwartzTie.yukawaNorm",
+  "PhysProof.FreeScalarSchwartzTie.conj_yukawaNorm_mul_self",
+  "PhysProof.FreeScalarSchwartzTie.yukawaOneParticle",
+  "PhysProof.FreeScalarSchwartzTie.yukawaOneParticle_coeFn",
+  "PhysProof.FreeScalarSchwartzTie.integral_massShell_eq_yukawaWeight",
+  "PhysProof.FreeScalarSchwartzTie.inner_yukawaOneParticle",
+  "PhysProof.FreeScalarSchwartzTie.yukawaOneParticle_timeShift_coeFn",
+  "PhysProof.FreeScalarSchwartzTie.yukawaFockVector",
+  "PhysProof.FreeScalarSchwartzTie.inner_vacuum_yukawaFockVector",
+  "PhysProof.FreeScalarSchwartzTie.inner_yukawaFockVector",
+  "PhysProof.FreeScalarSchwartzTie.offDiagIntegralB_heat_yukawaFockVector",
+  "PhysProof.FreeScalarSchwartzTie.freeScalar_schwartzTwoPointTie",
+  "PhysProof.FreeScalarSchwartzTie.freeWightman_euclidean_massGap",
+  "PhysProof.FreeScalarSchwartzTie.freeWightman_reconstruction_instance",
+  "PhysProof.FreeScalarSchwartzTie.id_sub_rankOne_apply_of_inner_eq_zero",
+  "PhysProof.FreeScalarSchwartzTie.proj_Iio_apply_eq_zero",
+  "PhysProof.FreeScalarSchwartzTie.scalarPVMMeasureB_Iio_eq_zero",
+  "PhysProof.FreeScalarSchwartzTie.heat_re_le",
+  "PhysProof.FreeScalarSchwartzTie.yukawaForm_heat_eq_integral",
+  "PhysProof.FreeScalarSchwartzTie.continuous_yukawaNormSqWeight",
+  "PhysProof.FreeScalarSchwartzTie.yukawaForm_heat_ge",
+  "PhysProof.FreeScalarSchwartzTie.yukawaDispersion_zero",
+  "PhysProof.FreeScalarSchwartzTie.witness_setIntegral_pos",
+  "PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_of_lt",
+  "PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_mass_parameter"
+ ],
+ "root_import": "PhysProof.Physics.QFT.FreeField.FreeScalarSchwartzTie",
+ "targets": {
+  "yukawaOneParticle": "delivered as yukawaOneParticle m hm f := (2π)^(-1/2) • toLp (yukawaLaplaceMode (2πm) f) when that mode is in L²(dΩ_m) (proved for positive-time f: memLp_yukawaLaplaceMode), 0 otherwise by convention",
+  "freeScalar_schwartzTwoPointTie": "delivered, pure kernel",
+  "freeWightman_euclidean_massGap": "delivered, pure kernel",
+  "conclusion of SchwartzOSReconstructionWithMassGapSpec at T := yukawaSchwartzTwoPoint (2πm)": "delivered as freeWightman_reconstruction_instance (hypotheses ∧ conclusion, FI = Unit), pure kernel"
+ },
+ "limitations": [
+  "SchwartzTwoPointTie never mentions qft.fieldMap; the map R f = Ψ[(2π)^(-1/2) ℒ_{2πm} f] is built from Laplace modes of the test functions, not from freeWightman's fields. The result ties the vacuum and the Hamiltonian of freeWightman to the Yukawa input, not the Wick-rotated Wightman fields.",
+  "Two-point sector only (S₁ = 0, S₂); no higher Schwinger functions or Wick structure.",
+  "yukawaOneParticle is the Laplace-mode vector only where that mode is square-integrable on the mass shell; proved for positive-time f (the only case the tie uses); for other f the value is 0 by a classical case split. Square-integrability for all Schwartz f is not proved.",
+  "The Yukawa mass is pinned from below only: M < 2πm refuted (not_schwartzTwoPointTie_yukawa_of_lt), M = 2πm realized, M > 2πm neither realized nor refuted.",
+  "freeWightman_reconstruction_instance is one instance (T = yukawaSchwartzTwoPoint (2πm), FI = Unit) of SchwartzOSReconstructionWithMassGapSpec, not the specification.",
+  "Reconstruction.lean's Wightman_massGap_implies_OS_massGap (legacy OSTheory target) is untouched; no sorry count changes.",
+  "Checked with lean-check.sh against main's build at base b5e30e24c; not built inside the full library (the integrator adds the root import)."
+ ],
+ "uncertainty": "Low for the kernel statements (all 60 declarations assert_pure_kernel-guarded, #print axioms clean). The main interpretive risk is over-reading the tie as field reconstruction; the module header and theorem docstrings state the fieldMap blind spot explicitly.",
+ "events_emitted": 10
+}
