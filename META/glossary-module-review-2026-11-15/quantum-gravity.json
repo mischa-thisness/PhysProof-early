@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-16T01:35:09.381362+00:00",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-review-quantum-gravity-2026-11-15",
+  "author": "Claude Code worker (Opus 5.5)",
+  "base_revision": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "scope": "Coverage review of the module headers, docstrings and principal statements of the 24 Physics/Quantum modules and the single Physics/Gravity module that the coverage checker reported as new-module-review at the base revision, plus the unmapped PhysProof/Physics/Gravity domain. This records vocabulary requirements, not independent scientific verification, kernel replay, a fresh build or an axiom census. Hashes are of the files at base_revision. Concept ids are limited to entries present at base_revision; concepts with no fitting entry are listed as missing instead of being mapped to a near neighbour.",
+  "baseline": {
+    "entries": 631,
+    "checker_hard_findings_total": 408,
+    "checker_hard_findings_measured_in": "full tree of base revision (META/ references present)",
+    "checker_structural_errors_total": 0,
+    "checker_coverage_errors_total": 408,
+    "checker_new_module_findings_total": 400,
+    "sparse_worktree_artefact": {
+      "explanation": "The worker worktree is a sparse checkout without META/. Run there, the checker cannot read the review receipts and source snapshots under META/ and reports extra invalid-review-evidence structural errors. These are a property of the checkout, not of the base revision; the coverage errors are identical in both runs.",
+      "hard_findings": 3532,
+      "advisory_findings": 368,
+      "structural_errors": 3124,
+      "structural_error_breakdown": {
+        "invalid-review-evidence: review source lacks authored evidence": 1250,
+        "invalid-review-evidence: source snapshot differs from authored evidence": 719,
+        "invalid-review-evidence: review receipt must be an existing repository file": 631,
+        "invalid-review-evidence: source snapshots must cover every authored local source": 524
+      },
+      "coverage_errors": 408,
+      "coverage_errors_identical_to_full_tree": true
+    },
+    "checker_findings_in_this_shard": 26,
+    "glossary_inputs_sha256": {
+      "dashboard/src/data/glossary-entries.json": "b96fbef53ca5fca4b45795692eeaed39dbf60058cbc8f443216afb37143ec253",
+      "dashboard/src/data/glossary-coverage.json": "a18cca479c69b84fef9caa337ea5577b34fa3bf93b7bcdd759ec3d83bdddcc5a",
+      "dashboard/src/html/glossary.js": "29458990554f9a0c30c76ae6abf3cae5e22a10ac993dfc110ffbf59aaee0f219"
+    }
+  },
+  "summary": {
+    "modules_reviewed": 25,
+    "quantum_modules": 24,
+    "gravity_modules": 1,
+    "source_domain_records": 1,
+    "document_records": 0,
+    "hard_findings_resolved_if_integrated": 26,
+    "distinct_required_concepts": 41,
+    "required_concept_usage": {
+      "vn-entropy": 14,
+      "entanglement": 13,
+      "density-operator": 9,
+      "strong-subadditivity": 6,
+      "hamiltonian": 5,
+      "quantum-product-state": 5,
+      "spectral-gap": 5,
+      "eigenvalue-eigenvector": 4,
+      "ground-state-vacuum": 4,
+      "inner-product": 4,
+      "quantum-state": 4,
+      "entanglement-area-law": 3,
+      "logarithm": 3,
+      "mutual-information": 3,
+      "normed-space": 3,
+      "qubit": 3,
+      "self-adjoint-operator": 3,
+      "deriv-fderiv": 2,
+      "positive-semidefinite": 2,
+      "trace": 2,
+      "unitary-operator": 2,
+      "analytic-continuation": 1,
+      "black-hole-horizon": 1,
+      "born-rule": 1,
+      "casimir-effect": 1,
+      "circuit-boundary-budget": 1,
+      "density-matrix": 1,
+      "diagonal-operator": 1,
+      "dirichlet-mode": 1,
+      "equiv-iso": 1,
+      "general-relativity": 1,
+      "graph-basics": 1,
+      "hilbert-tensor-product": 1,
+      "operator-exponential": 1,
+      "orthogonal-projection": 1,
+      "orthonormal-basis": 1,
+      "page-wootters": 1,
+      "planck-units": 1,
+      "riemann-zeta": 1,
+      "schrodinger-equation": 1,
+      "wheeler-dewitt": 1
+    },
+    "modules_with_missing_concepts": 19,
+    "modules_fully_covered_by_existing_entries": 6,
+    "missing_concepts": 17,
+    "missing_concepts_new_entry": 15,
+    "header_overstatements_noted": [
+      "PhysProof/Physics/Gravity/PhotonSphere.lean",
+      "PhysProof/Physics/Quantum/CasimirModeSum.lean"
+    ]
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Physics/Gravity/PhotonSphere.lean",
+      "sha256": "572dd2cc80e65b7dade817b1c73ae497aed0e7b6362ff5f842cb44e5b59848e2",
+      "lines": 309,
+      "required_concepts": [
+        "general-relativity",
+        "black-hole-horizon",
+        "deriv-fderiv"
+      ],
+      "coverage_rationale": "Real-variable calculus on one supplied function. The Schwarzschild lapse f = 1 - 2M/r and the null effective potential V(r) = (1 - 2M/r)/r^2 are definitions in geometric units G = c = 1; the reduction from the geodesic equation appears only in a docstring, so the metric is cited, not solved from Einstein's equations. Proved: the lapse vanishes at r = 2M (a coordinate fact, not the global causal definition of an event horizon), the HasDerivAt derivative 2(3M - r)/r^4, r = 3M as the unique nonzero critical point, V(3M) = 1/(27 M^2), the factorization (r - 3M)^2 (r + 6M) / (27 M^2 r^3) giving a strict global maximum on r > 0 for M > 0, b_crit^2 = 27 M^2 and sqrt 27 = 3 sqrt 3. The shadow angular diameter 2 b_crit / D is a definition (no ray tracing or lensing); the scaling identity is algebra. Capture versus escape for b below or above b_crit is stated in docstrings, not proved. Non-rotating case only. This is one module, not a theory of gravity; the header's 'first-principles derivation' overstates what the declarations establish.",
+      "missing_concepts": [
+        "schwarzschild-metric",
+        "photon-sphere",
+        "black-hole-shadow"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/CasimirModeSum.lean",
+      "sha256": "8afb2baaaa2afc5624cc0fb25936723b79f24c1f3d1787c5af2e9988f784cda8",
+      "lines": 305,
+      "required_concepts": [
+        "casimir-effect",
+        "dirichlet-mode",
+        "riemann-zeta",
+        "analytic-continuation",
+        "deriv-fderiv",
+        "planck-units"
+      ],
+      "coverage_rationale": "Ideal parallel-plate formulas. Proved: the profiles sin(n pi x/d) vanish at both plates, wavenumber spacing pi/d, the finite Nicomachus cube sum, zeta(-1) = -1/12 and zeta(-3) = 1/120 from Mathlib's Bernoulli formula, E/A = -pi^2 hbar c/(720 d^3), the HasDerivAt bridge dE/dd = -P with P = -pi^2 hbar c/(240 d^4), the relation d P = 3 E/A, the natural-unit (hbar = c = 1) specializations and dilation scaling. Scope limits: the energy per area is defined as a hand-supplied transverse prefactor -pi^2 hbar c/(6 d^3) times Re zeta(-3), and the pressure is defined by its closed formula. No theorem relates the divergent mode sum, the finite cutoff sum or the transverse integration to zeta(-3), so the regularization step is a definitional identification, not a derivation. Perfect conductors at zero temperature; no field quantization, material response or thermal corrections. The quantization converse (only k = n pi/d) is not proved here; dirichlet-mode's theorem lives in DirichletBox.",
+      "missing_concepts": [
+        "zeta-function-regularization",
+        "zero-point-energy"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridArbitraryCut.lean",
+      "sha256": "2896cbf5b301c0c3ef98668cf62704dedacfc5035d5da969eca3812502408769",
+      "lines": 122,
+      "required_concepts": [
+        "vn-entropy",
+        "entanglement",
+        "density-operator",
+        "entanglement-area-law",
+        "logarithm"
+      ],
+      "coverage_rationale": "Kinematic existence. For every grid cut A and q > 0 there is a normalized state with S(A) = min(|A|, |A^c|) log q: a maximally entangled ket pairs the smaller side with an equal-size subset of the other side and the remaining sites carry a basis product factor; the entropy is computed from the actual reduced state and uses complement-entropy equality. The grid is the open L x L square lattice Fin L x Fin L with forward nearest-neighbour edges and q levels per site; a state is an unnormalized vector over configurations and entropy is the natural-log von Neumann entropy of the actual reduced matrix. No sitewise Bell-pair factorization, preparation circuit, Hamiltonian, ground state or gap is asserted, so it is a volume-law example, not a statement about area laws of gapped ground states.",
+      "missing_concepts": [
+        "maximally-entangled-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridBellGapObstruction.lean",
+      "sha256": "ffadcd4bb3a5f03132f4ff4422a3c2a4e176142d8829e01a523b2b0f7769da96",
+      "lines": 173,
+      "required_concepts": [
+        "hamiltonian",
+        "spectral-gap",
+        "ground-state-vacuum",
+        "entanglement",
+        "qubit"
+      ],
+      "coverage_rationale": "One finite state. On the 2 x 2 qubit grid the Bell pair on opposite corners and its phase-flipped orthogonal partner have equal energy under every onsite plus nearest-neighbour Hamiltonian (IsGridHamiltonian: terms supported on a site or a forward edge, norm at most J, Hermitian sum). If the Bell pair is an eigenvector, the full-system gap inequality forces Delta <= 0, so no positive-gapped grid-local Hamiltonian has it as unique ground state, at any energy or norm bound. Uniqueness is not used for the Delta <= 0 step. A zero-gap example inhabits the hypotheses. Not an area-law counterexample, not asymptotic, and specific to this state.",
+      "missing_concepts": [
+        "local-hamiltonian",
+        "parent-hamiltonian",
+        "bell-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridBellGapStability.lean",
+      "sha256": "27915e1e2169e2124ecb1380da3566b5f89b2c6ba3f812663550454a1a0d7979",
+      "lines": 216,
+      "required_concepts": [
+        "hamiltonian",
+        "spectral-gap",
+        "eigenvalue-eigenvector",
+        "entanglement",
+        "normed-space"
+      ],
+      "coverage_rationale": "Quantitative finite version of the opposite-corner obstruction. An exact normalized eigenvector of a grid-local 2 x 2 Hamiltonian that satisfies the full-system gap inequality with Delta > 0 lies at vector-norm distance at least Delta/(2 ||H|| + Delta) from the opposite-corner Bell state, hence at least Delta/(16 J + Delta) when the four onsite and four edge terms have norm at most J. Exact eigen equation only (no residual tolerance); constants not claimed optimal; ordinary vector distance, not trace distance or fidelity; no asymptotic family or area-law content.",
+      "missing_concepts": [
+        "local-hamiltonian",
+        "bell-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridDiagonalGround.lean",
+      "sha256": "ac7e0b4b85f07a5164ad389ee91afecada0d26d7d46ffe3ffa61fc1967ce6f29",
+      "lines": 140,
+      "required_concepts": [
+        "ground-state-vacuum",
+        "diagonal-operator",
+        "quantum-product-state",
+        "vn-entropy",
+        "entanglement",
+        "entanglement-area-law"
+      ],
+      "coverage_rationale": "A normalized unique ground state of a matrix diagonal in the grid's computational product basis is a single basis product vector up to global phase, so every regional entropy is zero. Complex diagonal entries are allowed; no gap, locality or Hermiticity premise beyond the project's UniqueGround predicate. Diagonality is in the tensor-product coordinates, not an arbitrary eigenbasis. The zero operator with a Bell ground shows degenerate diagonal grounds can be entangled. The header says this restricted class does not resolve the two-dimensional area-law target. The grid is the open L x L square lattice Fin L x Fin L with forward nearest-neighbour edges and q levels per site; a state is an unnormalized vector over configurations and entropy is the natural-log von Neumann entropy of the actual reduced matrix.",
+      "missing_concepts": []
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEdgeBell.lean",
+      "sha256": "0c27e70b44d23d8b05ff67ba1c608d526d6f39fc4db2ef457da803ed7e542a98",
+      "lines": 139,
+      "required_concepts": [
+        "entanglement",
+        "qubit",
+        "unitary-operator",
+        "vn-entropy",
+        "quantum-product-state",
+        "circuit-boundary-budget"
+      ],
+      "coverage_rationale": "On any forward edge of a qubit grid, the Hadamard/CNOT unitary lifted to the edge maps the all-zero product state to a Bell pair on the edge with the exterior left in the zero product state. The whole-edge reduction is the pure Bell ket, and each endpoint has entropy log 2. This generalizes the single-gate Bell example used by the circuit-boundary-budget entry; no sum of entropies over a many-edge cut and no circuit-depth claim is made.",
+      "missing_concepts": [
+        "bell-state",
+        "quantum-logic-gate"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropyConditional.lean",
+      "sha256": "0e0f525843acf95a4252c26f8034156442d2b14cb33ddd1ba211ae4a09d25ee7",
+      "lines": 138,
+      "required_concepts": [
+        "vn-entropy",
+        "strong-subadditivity",
+        "entanglement"
+      ],
+      "coverage_rationale": "Bounds on the entropy difference S(A u B) - S(B) for one normalized grid vector: it is at most S(A \\ B) in absolute value, hence at most |A \\ B| log q, and it decreases from B to C when B is a subset of C and A n C is inside B (newly added conditioning sites must avoid the unconditioned part of A). Proved from grid submodularity, which rests on Lean-QuantumInfo's strong subadditivity. Bell controls show strict decrease, both saturated signs and failure when either set premise is dropped. Fixed-state region bounds; no state continuity, Hamiltonian, gap or area-law claim. The module deliberately introduces no separate conditional-entropy definition.",
+      "missing_concepts": [
+        "conditional-entropy"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean",
+      "sha256": "b711f51dc1951bf60a96701b595111ecf5b5388d48cf751b48012d2c1a14ac01",
+      "lines": 204,
+      "required_concepts": [
+        "vn-entropy",
+        "mutual-information",
+        "strong-subadditivity",
+        "entanglement"
+      ],
+      "coverage_rationale": "For one normalized grid vector and arbitrary overlapping regions A, B, changing the conditioner C to C' changes the four-entropy expression S(AC) + S(BC) - S(ABC) - S(C) by at most twice the sum of singleton entropies over C sym-diff C', hence at most 2 |C sym-diff C'| log q, by single-site insertion cases and finite induction. It does not assert that this expression is nonnegative for arbitrary overlaps. The Bell state attains the coefficient two and refutes replacing the singleton sum by the entropy of the whole changed region. Fixed-state region bounds; no state continuity, circuit or ground-state claim.",
+      "missing_concepts": [
+        "conditional-mutual-information"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropyContinuity.lean",
+      "sha256": "6c7f7094f8437a8a158bfa0ebc6c29aff3904dfa67ffbe6cd1e6c00de9fce653",
+      "lines": 105,
+      "required_concepts": [
+        "vn-entropy",
+        "density-operator",
+        "normed-space"
+      ],
+      "coverage_rationale": "The reduced state, packaged as a Lean-QuantumInfo mixed state, is continuous on the unit sphere of grid vectors, so regional entropy is continuous in the vector norm; a strict entropy gap at one normalized vector gives some positive norm radius separating it from all normalized vectors below the threshold. Qualitative only: no explicit radius, dimension-uniform modulus or Fannes-Audenaert type bound is supplied.",
+      "missing_concepts": [
+        "entropy-continuity-bound"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropyRegionDistance.lean",
+      "sha256": "328533b2ba077e9b3f2b40704542fd18d4079c8be68e592bf226c39be4507ec1",
+      "lines": 126,
+      "required_concepts": [
+        "vn-entropy",
+        "strong-subadditivity",
+        "logarithm"
+      ],
+      "coverage_rationale": "For one normalized grid vector: posimodularity S(A \\ B) + S(B \\ A) <= S(A) + S(B) from submodularity plus complement-entropy equality, |S(A) - S(B)| <= S(A sym-diff B) <= |A sym-diff B| log q, and a triangle inequality for the symmetric-difference entropy. Changes of region, not changes of state. The header notes this is a pseudometric, not a metric: complementary regions have distance zero and product states make every distance zero; no metric instance or mixed-global extension is asserted.",
+      "missing_concepts": [
+        "entropy-region-inequalities"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropyRegionStability.lean",
+      "sha256": "a166ce40f085ebc049460a53da576e02f6e84d53992a024f188295dfbb6da5de",
+      "lines": 179,
+      "required_concepts": [
+        "vn-entropy",
+        "mutual-information",
+        "strong-subadditivity",
+        "entanglement"
+      ],
+      "coverage_rationale": "For one normalized grid vector, changing A to A' with B fixed and D = A sym-diff A': the conditional-entropy difference S(A u B) - S(B) moves by at most S(D \\ B), and the expression S(A) + S(B) - S(A u B) by at most S(D) + S(D \\ B); cardinality constants one and two. Regions may overlap, so the second expression is the mutual-information formula only for disjoint A, B. Bell controls refute the entropy-only 2 S(D) bound and attain the constants. No state continuity, Hamiltonian, gap or area-law claim.",
+      "missing_concepts": [
+        "conditional-entropy"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropySubadditivity.lean",
+      "sha256": "2601fb5620c03a26a6eebc0a2a5d36e1ef127b73782c0c48d4af273b536c533c",
+      "lines": 60,
+      "required_concepts": [
+        "vn-entropy",
+        "strong-subadditivity",
+        "density-operator"
+      ],
+      "coverage_rationale": "S(A u B) <= S(A) + S(B) for disjoint grid regions of a normalized vector: the actual union reduction is relabelled onto the two region configuration spaces and Lean-QuantumInfo's ordinary subadditivity (itself proved there from strong subadditivity) applies. Only normalization and disjointness are assumed. Basis products attain equality; the Bell state with its complement is strict. No overlapping-region version (that is in GridEntropySubmodularity) and no area-law bound.",
+      "missing_concepts": [
+        "entropy-region-inequalities"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridEntropySubmodularity.lean",
+      "sha256": "91e8c554df870d60df4f1527fade08713bcbcf7c80959e986ac9fda10c55cfc9",
+      "lines": 187,
+      "required_concepts": [
+        "strong-subadditivity",
+        "vn-entropy",
+        "density-operator",
+        "mutual-information"
+      ],
+      "coverage_rationale": "S(A u B) + S(A n B) <= S(A) + S(B) for arbitrary, possibly overlapping, grid regions of a normalized vector: A u B is split into A \\ B, A n B, B \\ A and the actual marginals are identified before Lean-QuantumInfo's strong subadditivity is applied; union subadditivity without disjointness follows. Basis products attain equality. The header states that the four-entropy conditional-mutual-information expression is not claimed nonnegative for arbitrary overlaps, and a Bell control makes it negative.",
+      "missing_concepts": [
+        "conditional-mutual-information",
+        "entropy-region-inequalities"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalExpectations.lean",
+      "sha256": "010191495c9e4e26d0cb6ee631640088c1b0e3328fc4abb667b7261a64d85738",
+      "lines": 80,
+      "required_concepts": [
+        "density-operator",
+        "trace",
+        "inner-product"
+      ],
+      "coverage_rationale": "For any grid vector and any complex matrix a on a region A, the inner product <Omega, (a lifted to the grid) Omega> equals tr(a rho_A) with rho_A the actual reduced matrix. Neither normalization nor Hermiticity is required (the zero vector is an allowed instance), so this is a trace identity, not by itself a Born-rule or observable statement.",
+      "missing_concepts": [
+        "local-operator"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridLocalityWitness.lean",
+      "sha256": "fd71a283b87d1f3f0e73b522f883b3600c0bc5ffd6763c73ec638e30f92dcad9",
+      "lines": 248,
+      "required_concepts": [
+        "hamiltonian",
+        "entanglement",
+        "qubit",
+        "graph-basics",
+        "vn-entropy"
+      ],
+      "coverage_rationale": "An operator supported on a set has zero matrix entries between basis configurations that differ outside the set, so a sum of onsite and forward-edge terms cannot connect configurations differing at two distinct nonadjacent sites. The opposite-corner Bell pair on the 2 x 2 qubit grid (endpoints at graph distance two) violates this for its projector-complement parent 1 - |Omega><Omega|, whose indicated entry is -1/2; its corner entropy is computed. A finite witness about that one parent matrix; other parents and asymptotic families are not addressed here.",
+      "missing_concepts": [
+        "local-hamiltonian",
+        "parent-hamiltonian",
+        "bell-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridMaximalCut.lean",
+      "sha256": "a456452d398853b79f9c9d2243a3820c2a16827c297cb5df8698ff2e4cda3f31",
+      "lines": 132,
+      "required_concepts": [
+        "vn-entropy",
+        "entanglement",
+        "density-operator",
+        "entanglement-area-law",
+        "logarithm"
+      ],
+      "coverage_rationale": "For a balanced cut (|A| = |A^c|) and q > 0, embedding a maximally entangled ket through the grid's configuration split gives a normalized vector whose actual reduced matrix on A is maximally mixed, with entropy exactly |A| log q, the volume bound. Kinematic only: no locality, Hamiltonian, ground state or gap property is asserted, and the header states it does not refute the gapped ground-state area-law target. The grid is the open L x L square lattice Fin L x Fin L with forward nearest-neighbour edges and q levels per site; a state is an unnormalized vector over configurations and entropy is the natural-log von Neumann entropy of the actual reduced matrix.",
+      "missing_concepts": [
+        "maximally-entangled-state"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridOrthogonalGapFidelity.lean",
+      "sha256": "2c41e4ee752cd6c342b2ed616a24ed4b8d2f6711f3a6fb6f102aa7751069f509",
+      "lines": 160,
+      "required_concepts": [
+        "spectral-gap",
+        "eigenvalue-eigenvector",
+        "self-adjoint-operator",
+        "inner-product",
+        "quantum-state"
+      ],
+      "coverage_rationale": "For a Hermitian grid matrix, a normalized target with a normalized orthogonal partner of equal energy limits the squared overlap with any exact normalized eigenvector satisfying the full-system gap inequality: Delta |<Psi,Omega>|^2 <= 2 ||H|| (1 - |<Psi,Omega>|^2), giving an infidelity lower bound for Delta > 0 and a squared-distance bound for every complex multiple of the target. Phase-insensitive. The caller must construct the partner and prove equal energy; no residual estimate and no optimal constants.",
+      "missing_concepts": [
+        "fidelity"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridOrthogonalGapStability.lean",
+      "sha256": "503b4f33f95c5847457d2a86978cb27e9d8af8e1d99a516bf3f9d6dabca26865",
+      "lines": 95,
+      "required_concepts": [
+        "spectral-gap",
+        "eigenvalue-eigenvector",
+        "inner-product",
+        "normed-space"
+      ],
+      "coverage_rationale": "Abstract form of the Bell stability bound: a normalized target with an actual normalized orthogonal partner of the same real energy forces a vector-distance lower bound (gap over twice the operator norm plus gap) on any exact normalized eigenvector satisfying the full-system gap inequality. Does not assert that arbitrary targets have such partners; ordinary vector distance, not trace distance or entropy continuity; constants not claimed optimal.",
+      "missing_concepts": []
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridParentHamiltonian.lean",
+      "sha256": "5f91617fdb08809c7abf8db264460606581fa672c95d10c97dd3425c27085413",
+      "lines": 177,
+      "required_concepts": [
+        "hamiltonian",
+        "ground-state-vacuum",
+        "spectral-gap",
+        "orthogonal-projection",
+        "self-adjoint-operator"
+      ],
+      "coverage_rationale": "For every normalized grid vector Omega, the global matrix 1 - |Omega><Omega| is Hermitian, has Omega as unique zero-energy ground state up to phase, satisfies the full-system gap inequality with gap one (as an identity), has operator norm at most one, and its expectation is the squared norm outside span(Omega). A global matrix on the whole grid space: no onsite or nearest-neighbour decomposition or support property is asserted. In dimension one the gap inequality holds without an excited eigenvector.",
+      "missing_concepts": [
+        "parent-hamiltonian",
+        "local-hamiltonian"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridPureRegion.lean",
+      "sha256": "cc7944b1665c9c1f81ea15eec809c4b73cf093675d0d37146fae44250e879498",
+      "lines": 316,
+      "required_concepts": [
+        "density-operator",
+        "quantum-state",
+        "quantum-product-state",
+        "vn-entropy"
+      ],
+      "coverage_rationale": "If the actual marginal of a normalized grid vector on a region E is pure, the marginal on any cut A factors as the product of the marginals on A n E and A \\ E, and S(A) = S(A n E) + S(A \\ E); the product and the entropy identity are conclusions, built from PureMarginal and an existing product-entropy theorem. The product factors may be mixed. No Bell-pair counting formula and no ground-state area law are asserted.",
+      "missing_concepts": []
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridVariational.lean",
+      "sha256": "cf6d1193f30992a4e9f63049867d931585443206ca230014e355020921770908",
+      "lines": 117,
+      "required_concepts": [
+        "eigenvalue-eigenvector",
+        "self-adjoint-operator",
+        "ground-state-vacuum",
+        "positive-semidefinite",
+        "inner-product"
+      ],
+      "coverage_rationale": "For a Hermitian grid matrix with a global quadratic-form lower bound E, any vector attaining <psi, H psi> = E ||psi||^2 is an eigenvector with eigenvalue E (no normalization needed; the proof uses positive semidefiniteness of H - E). Hence a normalized orthogonal vector with the same energy rules out a unique ground ray, with no gap assumption. Finite matrices only. The glossary's variational-principle entry concerns action functionals and is not the Rayleigh-Ritz principle used here.",
+      "missing_concepts": [
+        "rayleigh-ritz-variational-principle"
+      ]
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/PageWoottersFiniteHamiltonian.lean",
+      "sha256": "f16c0f25d117e1c265bb5bf96417928b9fda7ec923645de994f63546738f7f16",
+      "lines": 647,
+      "required_concepts": [
+        "page-wootters",
+        "wheeler-dewitt",
+        "schrodinger-equation",
+        "hamiltonian",
+        "unitary-operator",
+        "operator-exponential",
+        "born-rule",
+        "entanglement"
+      ],
+      "coverage_rationale": "Finite clock-system matrices with the noninteracting constraint HC Psi + Psi HS^T = 0 (a finite analogue of a zero-energy Hamiltonian constraint, not the Wheeler-DeWitt equation of geometry). Proved: exponential intertwining, unitarity of exp(-itH) for Hermitian H, joint stationarity, conditional system vectors obey their own Schrodinger equation (HasDerivAt), constant clock-event Born mass, normalization on positive-mass events, Cauchy-Schwarz probability bounds, and explicit 3 x 2 examples with entanglement, changing readout probabilities, a null event and a product state that only acquires a global phase; dropping the constraint gives a countercontrol. hbar = 1; no positivity of either Hamiltonian. Clock kets need not be orthogonal or a complete time POVM; no ideal continuous clock, cosmological constraint or infinite-dimensional result. A zero constraint on one state does not make the total Hamiltonian zero.",
+      "missing_concepts": []
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/PureMarginal.lean",
+      "sha256": "0dcad902bf060bad7e1d62b1891d98a0a87e1731d240bbc9cf9deda2ebb0e0dd",
+      "lines": 141,
+      "required_concepts": [
+        "density-operator",
+        "quantum-state",
+        "quantum-product-state",
+        "entanglement",
+        "hilbert-tensor-product"
+      ],
+      "coverage_rationale": "Finite density-matrix identities on Lean-QuantumInfo states. If a partial trace of a pure bipartite state is pure, the global density matrix is the product of the two marginals (an equality of density matrices, so no global phase of the ket is chosen). Regrouping a product on (a x b) x (c x d) as (a x c) x (b x d) and tracing out either side gives the product of the partial traces, for arbitrary mixed factors. No grid coordinates and no multi-pair cut entropy formula.",
+      "missing_concepts": []
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/QuantumInfoBridge.lean",
+      "sha256": "4fee5abe95e6bdd7cffa1092f9fb8ccc94f6a16da5a94086b9e8e94975fe9816",
+      "lines": 447,
+      "required_concepts": [
+        "density-operator",
+        "density-matrix",
+        "vn-entropy",
+        "positive-semidefinite",
+        "trace",
+        "orthonormal-basis",
+        "equiv-iso",
+        "quantum-state",
+        "entanglement",
+        "quantum-product-state"
+      ],
+      "coverage_rationale": "Finite-dimensional interface bridge. For a finite-dimensional complex Hilbert space with a chosen orthonormal basis, the project's DensityOperator and Lean-QuantumInfo's MState are equivalent (a basis-dependent Equiv) preserving Hermiticity, positive semidefiniteness, unit trace, purity (as idempotence) and von Neumann entropy; pure iff entropy zero. The actual reduced matrix of a normalized grid vector is packaged as a DensityOperator with complex trace one, nonnegative entropy and pure-iff-zero-entropy. Computational-basis product states have pure regional marginals and the 2 x 2 Bell grid state has a non-pure site marginal. Per the integration scope note, 'productGround' states involve no Hamiltonian or vacuum. No infinite-dimensional statement.",
+      "missing_concepts": []
+    }
+  ],
+  "source_domains": {
+    "PhysProof/Physics/Gravity": {
+      "terms": [
+        "general-relativity",
+        "black-hole-horizon"
+      ],
+      "scope": "One module, PhotonSphere.lean, not a theory of gravity. It does calculus on the Schwarzschild null effective potential V(r) = (1 - 2M/r)/r^2 in geometric units: the photon-sphere radius r = 3M, peak 1/(27 M^2), critical impact parameter sqrt(27) M and a definitional small-angle shadow diameter. The Schwarzschild metric and the geodesic reduction are cited, not derived from Einstein's equations; no Kerr, lensing, dynamics or horizon causal structure. Further modules in this directory, such as SchwarzschildPPN.lean from the schwarzschild-isotropic-ppn task, need their own module records and a revised scope when they land."
+    }
+  },
+  "documents": {},
+  "domain_scope_addenda": {
+    "PhysProof/Physics/Quantum": {
+      "status": "proposal for the integrator; the existing record already passes, and this text is optional",
+      "proposed_additional_terms": [
+        "vn-entropy",
+        "density-operator",
+        "strong-subadditivity",
+        "mutual-information",
+        "spectral-gap",
+        "ground-state-vacuum",
+        "hamiltonian",
+        "casimir-effect",
+        "page-wootters"
+      ],
+      "proposed_scope_append": "Session 1061 review (META/glossary-module-review-2026-11-15/quantum-gravity.json) inventories 24 further modules: on the finite open L x L qudit grid, identities and inequalities for the entropy of actual reduced states (subadditivity, submodularity from Lean-QuantumInfo strong subadditivity, conditional-entropy and region-change bounds, qualitative continuity, volume-saturating states); finite gap and locality obstructions for one explicit 2 x 2 opposite-corner Bell state; a global parent Hamiltonian 1 - |Omega><Omega| for every normalized vector, for which neither a locality decomposition nor a nonlocality theorem is asserted (its failure to be a sum of onsite and nearest-neighbour terms is proved only for the 2 x 2 opposite-corner Bell parent, in GridLocalityWitness; a global matrix is not thereby nonlocal, since for L = 1 the grid is a single site); an ideal parallel-plate Casimir formula whose zeta-regularization step is a definition; and finite-matrix Page-Wootters conditional dynamics. No area law, asymptotic family or infinite-volume statement, no continuum field-theory derivation (the Casimir energy is defined, not derived from the mode sum) and no explicit entropy-continuity modulus is claimed."
+    }
+  },
+  "missing_concepts": [
+    {
+      "id": "conditional-entropy",
+      "title": "Quantum conditional entropy S(A|B) = S(AB) - S(B)",
+      "kind": "new-entry",
+      "note": "Can be negative for entangled states; the grid modules bound the actual difference without defining it separately.",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/GridEntropyConditional.lean",
+        "PhysProof/Physics/Quantum/GridEntropyRegionStability.lean"
+      ]
+    },
+    {
+      "id": "conditional-mutual-information",
+      "title": "Conditional mutual information I(A:C|B)",
+      "kind": "new-entry",
+      "note": "strong-subadditivity mentions I(A;C|B) >= 0 only in passing; the four-entropy expression for overlapping regions is not nonnegative, which a reader needs separated from SSA.",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/GridEntropyConditionerStability.lean",
+        "PhysProof/Physics/Quantum/GridEntropySubmodularity.lean"
+      ]
+    },
+    {
+      "id": "entropy-region-inequalities",
+      "title": "Subadditivity, submodularity and posimodularity of regional entropy",
+      "kind": "extend-existing:strong-subadditivity",
+      "note": "Could be an added paragraph on strong-subadditivity rather than a new entry: region-function forms S(A u B) + S(A n B) <= S(A) + S(B) and S(A \\ B) + S(B \\ A) <= S(A) + S(B) for a pure global state.",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/GridEntropyRegionDistance.lean",
+        "PhysProof/Physics/Quantum/GridEntropySubadditivity.lean",
+        "PhysProof/Physics/Quantum/GridEntropySubmodularity.lean"
+      ]
+    },
+    {
+      "id": "maximally-entangled-state",
+      "title": "Maximally entangled state / maximally mixed marginal",
+      "kind": "new-entry",
+      "note": "Volume-law saturation S(A) = |A| log q.",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/GridArbitraryCut.lean",
+        "PhysProof/Physics/Quantum/GridMaximalCut.lean"
+      ]
+    },
+    {
+      "id": "bell-state",
+      "title": "Bell state (Bell pair)",
+      "kind": "new-entry",
+      "note": "Distinct from bell-theorem and chsh, which concern correlation inequalities, not the two-qubit state itself.",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/GridBellGapObstruction.lean",
+        "PhysProof/Physics/Quantum/GridBellGapStability.lean",
+        "PhysProof/Physics/Quantum/GridEdgeBell.lean",
+        "PhysProof/Physics/Quantum/GridLocalityWitness.lean"
+      ]
+    },
+    {
+      "id": "local-hamiltonian",
+      "title": "Geometrically local Hamiltonian (onsite and nearest-neighbour terms)",
+      "kind": "new-entry",
+      "note": "Support of an operator on a region and the matrix-entry consequence; the area-law target also presupposes it.",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/GridBellGapObstruction.lean",
+        "PhysProof/Physics/Quantum/GridBellGapStability.lean",
+        "PhysProof/Physics/Quantum/GridLocalityWitness.lean",
+        "PhysProof/Physics/Quantum/GridParentHamiltonian.lean"
+      ]
+    },
+    {
+      "id": "local-operator",
+      "title": "Local operator (operator supported on a region)",
+      "kind": "extend-existing-or-merge:local-hamiltonian",
+      "note": "Could be one entry with local-hamiltonian.",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/GridLocalExpectations.lean"
+      ]
+    },
+    {
+      "id": "parent-hamiltonian",
+      "title": "Parent Hamiltonian",
+      "kind": "new-entry",
+      "note": "Global 1 - |Omega><Omega| always exists; the question the modules ask is whether a local, gapped one exists.",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/GridBellGapObstruction.lean",
+        "PhysProof/Physics/Quantum/GridLocalityWitness.lean",
+        "PhysProof/Physics/Quantum/GridParentHamiltonian.lean"
+      ]
+    },
+    {
+      "id": "fidelity",
+      "title": "Fidelity / state overlap (infidelity)",
+      "kind": "new-entry",
+      "note": "Phase-insensitive squared overlap |<Psi, Omega>|^2.",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/GridOrthogonalGapFidelity.lean"
+      ]
+    },
+    {
+      "id": "rayleigh-ritz-variational-principle",
+      "title": "Rayleigh quotient / Rayleigh-Ritz variational principle",
+      "kind": "new-entry",
+      "note": "Distinct from the existing variational-principle entry (action functionals).",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/GridVariational.lean"
+      ]
+    },
+    {
+      "id": "entropy-continuity-bound",
+      "title": "Continuity of von Neumann entropy (Fannes-Audenaert)",
+      "kind": "new-entry",
+      "note": "GridEntropyContinuity proves only qualitative continuity; an entry should say what an explicit modulus would add.",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/GridEntropyContinuity.lean"
+      ]
+    },
+    {
+      "id": "quantum-logic-gate",
+      "title": "Quantum logic gate (Hadamard, CNOT)",
+      "kind": "new-entry",
+      "note": "circuit-boundary-budget names nearest-neighbour unitary gates but defines no gate set.",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/GridEdgeBell.lean"
+      ]
+    },
+    {
+      "id": "zeta-function-regularization",
+      "title": "Zeta-function regularization",
+      "kind": "new-entry",
+      "note": "The entry must say that assigning zeta(-3) to sum n^3 is a regularization rule; CasimirModeSum uses it as a definition, not a derived identity.",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/CasimirModeSum.lean"
+      ]
+    },
+    {
+      "id": "zero-point-energy",
+      "title": "Zero-point (vacuum) energy of field modes",
+      "kind": "new-entry",
+      "note": "hbar omega/2 per mode; differences of regularized sums give the Casimir energy.",
+      "needed_by": [
+        "PhysProof/Physics/Quantum/CasimirModeSum.lean"
+      ]
+    },
+    {
+      "id": "schwarzschild-metric",
+      "title": "Schwarzschild metric (lapse f = 1 - 2M/r, geometric units G = c = 1)",
+      "kind": "new-entry",
+      "note": "Also needed by the pending SchwarzschildPPN.lean (schwarzschild-isotropic-ppn); geometric units are not covered by planck-units, which sets hbar = c = 1.",
+      "needed_by": [
+        "PhysProof/Physics/Gravity/PhotonSphere.lean"
+      ]
+    },
+    {
+      "id": "photon-sphere",
+      "title": "Photon sphere (null effective potential, unstable circular light orbit)",
+      "kind": "new-entry",
+      "note": "r = 3M for Schwarzschild.",
+      "needed_by": [
+        "PhysProof/Physics/Gravity/PhotonSphere.lean"
+      ]
+    },
+    {
+      "id": "black-hole-shadow",
+      "title": "Black-hole shadow and critical impact parameter",
+      "kind": "new-entry",
+      "note": "black-hole-horizon already warns that a shadow is not the horizon; a dedicated entry would carry b_crit = sqrt(27) M and the small-angle diameter 2 b_crit / D.",
+      "needed_by": [
+        "PhysProof/Physics/Gravity/PhotonSphere.lean"
+      ]
+    }
+  ],
+  "followups": [
+    "PhysProof/Physics/Gravity/SchwarzschildPPN.lean (task schwarzschild-isotropic-ppn) is not on base_revision; when integrated it needs its own module record and the Gravity domain scope must be revised.",
+    "PhotonSphere.lean and CasimirModeSum.lean @dashboard 'desc' fields say 'first-principles derivation'; the rationales above record what is actually established. Changing those headers is outside this data-only task."
+  ],
+  "integration_note": "To clear this shard's findings the integrator appends the 25 paths to module_inventory and adds the source_domains record to dashboard/src/data/glossary-coverage.json. The domain_scope_addenda entry is optional. No dashboard data, docs or scripts were edited by this task."
+}
