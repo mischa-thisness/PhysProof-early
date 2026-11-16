@@ -1,0 +1,630 @@
+import PhysProof.Physics.QFT.HKClustering.WightmanFreeRealization
+import PhysProof.Physics.QFT.Axioms.SchwartzYukawaControl
+import PhysProof.Physics.QFT.FreeField.FockAntiunitaryTranslations
+import PhysProof.Physics.QFT.FreeField.FockWeakMixing
+import PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum
+import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+import PhysProof.Util.AssertPureKernel
+
+/-!
+# The free massive scalar realizes the Euclidean Yukawa two-point function at mass `2πm`
+
+`SchwartzMassiveControl.lean` states the repaired OS-to-Wightman specification
+`SchwartzOSReconstructionWithMassGapSpec`, whose conclusion asks for a nontrivial
+`WightmanTheory` with a mass gap and a `SchwartzTwoPointTie T qft` to the Euclidean input `T`.
+`SchwartzYukawaControl.lean` built the Euclidean input `yukawaSchwartzTwoPoint M` (momentum
+multiplier `((2π)²‖ξ‖² + M²)⁻¹`) and proved `SchwartzOSMassGapHypotheses` for it, but no tie
+had been realized against any `WightmanTheory`. This module realizes one, on the repo's own
+free scalar theory `WightmanTie.freeWightman m hm` (pure kernel, no project axiom):
+
+* `freeScalar_schwartzTwoPointTie`:
+  `SchwartzTwoPointTie (yukawaSchwartzTwoPoint (2πm) _) (freeWightman m hm)`.
+* `freeWightman_euclidean_massGap`: `∃ T, SchwartzOSMassGapHypotheses T (2πm) ∧
+  SchwartzTwoPointTie T (freeWightman m hm)`.
+* `freeWightman_reconstruction_instance`: at `T = yukawaSchwartzTwoPoint (2πm) _` the hypotheses
+  of `SchwartzOSReconstructionWithMassGapSpec Unit` hold and its conclusion holds, witnessed by
+  `freeWightman m hm` itself (`isNontrivial`, `hasMassGap (2πm)`, the tie).
+
+## The three hinges
+
+1. **One-particle energy distribution** (`scalarPVMMeasureB_oneParticle`). For `w ∈ L²(dΩ_m)` the
+   scalar spectral measure of the theory's energy PVM at the one-particle vector `Ψ_w` is
+   `|w|² dΩ_m` pushed forward along `p ↦ 2π ω_p`. The proof never opens the direct-sum and
+   compression construction of the PVM. It compares characteristic functions: the spectral
+   exponential is already the second-quantized phase (`coordinate_expOp_eq_translation`), so
+   `⟨Ψ_w, e^{itH} Ψ_w⟩ = ∫ e^{2πi t ω_p} |w|² dΩ_m`, and `Measure.ext_of_charFun` identifies the
+   two finite measures. Polarization gives every off-diagonal spectral integral between
+   one-particle vectors (`offDiagIntegralB_oneParticle`).
+2. **The mass is `2πm`** (`yukawaDispersion_two_pi_mul`). `ω_{2πm}(ξ) = 2π ω_m(ξ)`, the Fock
+   one-particle energy. Mathlib's `2π` Fourier normalization puts the free theory's sharp gap at
+   `2πm` (`freeWightman_hasMassGap_iff`), and the Yukawa mass that matches it is `2πm`, not `m`.
+3. **The Gram integral is real** (`laplacePairing_eq_ofReal_yukawaForm`). For real test
+   functions `ℒ f (-ξ) = conj (ℒ f ξ)` (`yukawaLaplaceMode_neg`), so the imaginary part of the
+   complex Laplace pairing cancels under `ξ ↦ -ξ`.
+
+The tie's map is `R f = Ψ[(2π)^{-1/2} ℒ_{2πm} f]` (`yukawaFockVector`), with
+`ℒ_M f (ξ) = ∫ e^{-ω_M(ξ)|t|} ψ_f(ξ, t) dt` the spatial-momentum Laplace mode of
+`SchwartzYukawaControl.lean`.
+
+## Scope (read before citing)
+
+* `SchwartzTwoPointTie T qft` constrains only `qft.vacuum` and `qft.spectralMeasureH` and an
+  existentially chosen map `R`. It does not mention `qft.fieldMap`. The map `R` here is built
+  from the Laplace modes of the test functions, not from the theory's fields, so this module
+  ties the **vacuum and the Hamiltonian** of `freeWightman` to the Yukawa input. It does not show
+  that the Wightman fields of `freeWightman`, Wick-rotated, give `yukawaSchwartzTwoPoint`.
+  `WightmanTie.free_net_realizes_zero_field` shows the same blind spot for net realizations.
+* Only the two-point sector (`S₁ = 0`, `S₂`) is tied. Higher Schwinger functions and the
+  Wick/Gaussian structure are not constructed or tied.
+* `yukawaOneParticle m hm f` is the Laplace-mode vector whenever that mode is square-integrable
+  on the mass shell. This is proved for positive-time `f` (`memLp_yukawaLaplaceMode`), the only
+  case the tie uses. For other `f` the definition returns `0` by convention when
+  square-integrability fails; square-integrability for all Schwartz `f` is not proved here.
+* `Reconstruction.lean`'s `Wightman_massGap_implies_OS_massGap` is untouched: its conclusion
+  lives in the legacy `OSTheory`, which collapses. This module is a non-degenerate *instance* of
+  the repaired, Schwartz-domain direction on the one theory the repo constructs; it is not the
+  general Wightman-to-OS theorem.
+-/
+
+noncomputable section
+
+open MeasureTheory
+
+namespace PhysProof.FreeScalarSchwartzTie
+
+open BoseFockSpace PhysProof.Physics.QFT.Axioms
+
+local notation "𝓢₄" => PhysProof.Physics.QFT.Axioms.SchwartzSpace4
+
+variable (m : ℝ) (hm : 0 < m)
+
+-- Use the underlying L² representative only within this file.
+local instance (m : ℝ) (hm : 0 < m) :
+    CoeFun (OneParticleSpace m hm) (fun _ => EuclideanSpace ℝ (Fin 3) → ℂ) :=
+  Lp.instCoeFun
+
+/-! ## 1. The energy distribution of a one-particle Fock vector -/
+
+/-- The free one-particle energy `2π ω_p`, with `ω_p = √(‖p‖² + m²)`. -/
+def oneParticleEnergy (p : EuclideanSpace ℝ (Fin 3)) : ℝ :=
+  2 * Real.pi * onShellEnergy m hm p
+
+theorem continuous_oneParticleEnergy : Continuous (oneParticleEnergy m hm) :=
+  continuous_const.mul (onShellEnergy_contDiff m hm).continuous
+
+theorem measurable_oneParticleEnergy : Measurable (oneParticleEnergy m hm) :=
+  (continuous_oneParticleEnergy m hm).measurable
+
+theorem oneParticleEnergy_nonneg (p : EuclideanSpace ℝ (Fin 3)) :
+    0 ≤ oneParticleEnergy m hm p :=
+  mul_nonneg (by positivity) (onShellEnergy_pos m hm p).le
+
+/-- The time-coordinate frequency of the joint momentum PVM is the one-particle energy. -/
+theorem frequency_zero_eq :
+    ScalarJointSpectralConstruction.frequency m 0 = oneParticleEnergy m hm := by
+  funext p
+  rw [ScalarJointSpectralConstruction.frequency,
+    ← FreeScalarTranslationSpectrum.massShellEmbed_eq m hm]
+  rfl
+
+/-- The energy PVM of the free theory's time translations, typed on `ScalarFockSpace`. It is
+`(freeWightman m hm).spectralMeasureH.pvm` (`freeWightman_pvm_eq'`). -/
+abbrev freeEnergyPVM : BorelPVM (ScalarFockSpace m hm) :=
+  (FreeScalarTranslationSpectrum.momentumPVM m hm).marginalPVMB 0
+
+/-- The free theory's stored energy measure is `freeEnergyPVM`. -/
+theorem freeWightman_pvm_eq' :
+    (WightmanTie.freeWightman m hm).spectralMeasureH.pvm = freeEnergyPVM m hm :=
+  WightmanTie.freeWightman_pvm_eq m hm
+
+/-- The one-particle Fock vector `Ψ_w` of `w ∈ L²(dΩ_m)`. -/
+def oneParticleVector (w : OneParticleSpace m hm) : ScalarFockSpace m hm :=
+  oneParticleEmbedding (OneParticleSpace m hm) w
+
+theorem inner_oneParticleVector (u v : OneParticleSpace m hm) :
+    inner ℂ (oneParticleVector m hm u) (oneParticleVector m hm v) = inner ℂ u v :=
+  LinearIsometry.inner_map_map (oneParticleEmbedding (OneParticleSpace m hm)) u v
+
+/-- One-particle vectors are orthogonal to the Fock vacuum. -/
+theorem inner_vacuum_oneParticleVector (w : OneParticleSpace m hm) :
+    inner ℂ ((WightmanTie.freeWightman m hm).vacuum) (oneParticleVector m hm w) = 0 := by
+  have h := FockWeakMixing.vacuum_inner_pureFock_succ (OneParticleSpace m hm) 0 (fun _ => w)
+  rw [← oneParticleEmbeddingCLM_apply] at h
+  exact h
+
+/-- Pure `L²` computation: the phase expectation is the Fourier transform of `|v|² dΩ_m`. -/
+theorem inner_phaseL2_self (v : Lp ℂ 2 (massShellMeasure m hm)) (t : ℝ) :
+    inner ℂ v (UnboundedOperator.phaseL2 (μ := massShellMeasure m hm)
+      (ScalarJointSpectralConstruction.frequency m 0)
+      (ScalarJointSpectralConstruction.measurable_frequency m 0) t v) =
+      ∫ p, Complex.exp (Complex.I * ((t * oneParticleEnergy m hm p : ℝ) : ℂ)) *
+        ((‖v p‖ ^ 2 : ℝ) : ℂ) ∂(massShellMeasure m hm) := by
+  rw [L2.inner_def]
+  refine integral_congr_ae ?_
+  filter_upwards [UnboundedOperator.phaseL2_coeFn (μ := massShellMeasure m hm)
+    (ScalarJointSpectralConstruction.frequency m 0)
+    (ScalarJointSpectralConstruction.measurable_frequency m 0) t v] with p hp
+  rw [hp, frequency_zero_eq m hm]
+  simp only [UnboundedOperator.phaseSymbol, RCLike.inner_apply]
+  rw [mul_assoc, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_pow]
+
+/-- The spectral exponential on a one-particle vector:
+`⟨Ψ_w, e^{itH} Ψ_w⟩ = ∫ e^{2πi t ω_p} |w(p)|² dΩ_m(p)`. -/
+theorem inner_oneParticle_expOp (w : OneParticleSpace m hm) (t : ℝ) :
+    inner ℂ (oneParticleVector m hm w)
+      ((freeEnergyPVM m hm).expOp t (oneParticleVector m hm w)) =
+      ∫ p, Complex.exp (Complex.I * ((t * oneParticleEnergy m hm p : ℝ) : ℂ)) *
+        ((‖w p‖ ^ 2 : ℝ) : ℂ) ∂(massShellMeasure m hm) := by
+  rw [FreeScalarTranslationSpectrum.coordinate_expOp_eq_translation, oneParticleVector,
+    FockAntiunitary.translation_oneParticle]
+  refine (LinearIsometry.inner_map_map (oneParticleEmbedding (OneParticleSpace m hm)) w
+    _).trans ?_
+  rw [FreeScalarTranslationSpectrum.oneParticle_coordinate_eq_phase]
+  exact inner_phaseL2_self m hm w t
+
+/-- The model energy distribution of a one-particle vector: `|w|² dΩ_m` pushed forward
+along `p ↦ 2π ω_p`. -/
+def oneParticleSpectralMeasure (w : OneParticleSpace m hm) : Measure ℝ :=
+  ((massShellMeasure m hm).withDensity (fun p => ENNReal.ofReal (‖w p‖ ^ 2))).map
+    (oneParticleEnergy m hm)
+
+theorem integrable_norm_sq (w : OneParticleSpace m hm) :
+    Integrable (fun p => ‖w p‖ ^ 2) (massShellMeasure m hm) := by
+  simpa only [real_inner_self_eq_norm_sq] using
+    L2.integrable_inner (𝕜 := ℝ) (w : Lp ℂ 2 (massShellMeasure m hm)) w
+
+theorem measurable_toNNReal_norm_sq (w : OneParticleSpace m hm) :
+    Measurable (fun p => Real.toNNReal (‖w p‖ ^ 2)) :=
+  ((Lp.stronglyMeasurable (w : Lp ℂ 2 (massShellMeasure m hm))).measurable.norm.pow_const
+    2).real_toNNReal
+
+instance (w : OneParticleSpace m hm) : IsFiniteMeasure (oneParticleSpectralMeasure m hm w) := by
+  have := isFiniteMeasure_withDensity_ofReal (integrable_norm_sq m hm w).hasFiniteIntegral
+  unfold oneParticleSpectralMeasure
+  infer_instance
+
+theorem integral_oneParticleSpectralMeasure (w : OneParticleSpace m hm) (φ : ℝ → ℂ)
+    (hφ : AEStronglyMeasurable φ (oneParticleSpectralMeasure m hm w)) :
+    ∫ s, φ s ∂(oneParticleSpectralMeasure m hm w) =
+      ∫ p, ((‖w p‖ ^ 2 : ℝ) : ℂ) * φ (oneParticleEnergy m hm p) ∂(massShellMeasure m hm) := by
+  unfold oneParticleSpectralMeasure at hφ ⊢
+  rw [integral_map (measurable_oneParticleEnergy m hm).aemeasurable hφ]
+  rw [show (fun p => ENNReal.ofReal (‖w p‖ ^ 2)) =
+      (fun p => ((Real.toNNReal (‖w p‖ ^ 2) : NNReal) : ENNReal)) from rfl,
+    integral_withDensity_eq_integral_smul (measurable_toNNReal_norm_sq m hm w)]
+  congr 1 with p
+  rw [NNReal.smul_def, Real.coe_toNNReal _ (sq_nonneg _), Complex.real_smul]
+
+theorem charFun_oneParticleSpectralMeasure (w : OneParticleSpace m hm) (t : ℝ) :
+    charFun (oneParticleSpectralMeasure m hm w) t =
+      ∫ p, Complex.exp (Complex.I * ((t * oneParticleEnergy m hm p : ℝ) : ℂ)) *
+        ((‖w p‖ ^ 2 : ℝ) : ℂ) ∂(massShellMeasure m hm) := by
+  rw [charFun_apply_real, integral_oneParticleSpectralMeasure m hm w _
+    (Continuous.aestronglyMeasurable (by fun_prop))]
+  congr 1 with p
+  rw [mul_comm]
+  congr 2
+  push_cast
+  ring
+
+theorem charFun_scalarPVMMeasureB_oneParticle (w : OneParticleSpace m hm) (t : ℝ) :
+    charFun ((freeEnergyPVM m hm).scalarPVMMeasureB (oneParticleVector m hm w)) t =
+      ∫ p, Complex.exp (Complex.I * ((t * oneParticleEnergy m hm p : ℝ) : ℂ)) *
+        ((‖w p‖ ^ 2 : ℝ) : ℂ) ∂(massShellMeasure m hm) := by
+  have h := BorelPVM.inner_offDiagOpB_self (freeEnergyPVM m hm) (expFun t)
+    (expFun_measurable t) (fun s => (BorelPVM.expFun_norm t s).le) (oneParticleVector m hm w)
+  rw [charFun_apply_real, ← inner_oneParticle_expOp m hm w t]
+  refine Eq.trans ?_ h.symm
+  congr 1 with s
+  simp only [expFun]
+  congr 1
+  ring
+
+/-- **The energy distribution of a one-particle Fock vector.** The scalar spectral measure of
+the free theory's energy PVM at `Ψ_w` is `|w|² dΩ_m` pushed forward along `p ↦ 2π ω_p`.
+Proved by equality of characteristic functions (`Measure.ext_of_charFun`). -/
+theorem scalarPVMMeasureB_oneParticle (w : OneParticleSpace m hm) :
+    (freeEnergyPVM m hm).scalarPVMMeasureB (oneParticleVector m hm w) =
+      oneParticleSpectralMeasure m hm w :=
+  Measure.ext_of_charFun (funext fun t => by
+    rw [charFun_scalarPVMMeasureB_oneParticle, charFun_oneParticleSpectralMeasure])
+
+theorem integral_scalarPVMMeasureB_oneParticle (w : OneParticleSpace m hm) (φ : ℝ → ℂ)
+    (hφ : Measurable φ) :
+    ∫ s, φ s ∂((freeEnergyPVM m hm).scalarPVMMeasureB (oneParticleVector m hm w)) =
+      ∫ p, ((‖w p‖ ^ 2 : ℝ) : ℂ) * φ (oneParticleEnergy m hm p) ∂(massShellMeasure m hm) := by
+  rw [scalarPVMMeasureB_oneParticle]
+  exact integral_oneParticleSpectralMeasure m hm w φ hφ.aestronglyMeasurable
+
+/-- Pointwise complex polarization. -/
+theorem polarization_pointwise (a b c : ℂ) :
+    (((‖a + b‖ ^ 2 : ℝ) : ℂ) * c - ((‖a - b‖ ^ 2 : ℝ) : ℂ) * c +
+      (((‖a - Complex.I * b‖ ^ 2 : ℝ) : ℂ) * c - ((‖a + Complex.I * b‖ ^ 2 : ℝ) : ℂ) * c) *
+        Complex.I) / 4 = c * (starRingEnd ℂ a * b) := by
+  simp only [Complex.sq_norm, Complex.normSq_apply]
+  apply Complex.ext <;>
+    simp only [Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.mul_re,
+      Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+      Complex.conj_re, Complex.conj_im, Complex.div_ofNat_re, Complex.div_ofNat_im] <;> ring
+
+section PureL2
+
+variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
+
+theorem integrable_norm_sq_mul_bdd (w : Lp ℂ 2 μ) {ψ : α → ℂ} (hψ : Measurable ψ) {C : ℝ}
+    (hC : ∀ p, ‖ψ p‖ ≤ C) :
+    Integrable (fun p => ((‖w p‖ ^ 2 : ℝ) : ℂ) * ψ p) μ := by
+  have hw : Integrable (fun p => ‖w p‖ ^ 2) μ := by
+    simpa only [real_inner_self_eq_norm_sq] using L2.integrable_inner (𝕜 := ℝ) w w
+  refine (hw.mul_const C).mono' ?_ (Filter.Eventually.of_forall fun p => ?_)
+  · exact ((Complex.continuous_ofReal.comp_aestronglyMeasurable
+      ((Lp.aestronglyMeasurable w).norm.pow 2))).mul hψ.aestronglyMeasurable
+  · rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (sq_nonneg _)]
+    exact mul_le_mul_of_nonneg_left (hC p) (sq_nonneg _)
+
+/-- Integrated complex polarization on `L²(μ)` against a bounded measurable weight. -/
+theorem integral_polarization (u v : Lp ℂ 2 μ) {ψ : α → ℂ} (hψ : Measurable ψ) {C : ℝ}
+    (hC : ∀ p, ‖ψ p‖ ≤ C) :
+    (((∫ p, ((‖(u + v) p‖ ^ 2 : ℝ) : ℂ) * ψ p ∂μ) -
+        (∫ p, ((‖(u - v) p‖ ^ 2 : ℝ) : ℂ) * ψ p ∂μ)) +
+      ((∫ p, ((‖(u - Complex.I • v) p‖ ^ 2 : ℝ) : ℂ) * ψ p ∂μ) -
+        (∫ p, ((‖(u + Complex.I • v) p‖ ^ 2 : ℝ) : ℂ) * ψ p ∂μ)) * Complex.I) / 4 =
+      ∫ p, ψ p * (starRingEnd ℂ (u p) * v p) ∂μ := by
+  have hi := fun w : Lp ℂ 2 μ => integrable_norm_sq_mul_bdd w hψ hC
+  have key : (fun p => ψ p * (starRingEnd ℂ (u p) * v p)) =ᵐ[μ] fun p =>
+      ((((‖(u + v) p‖ ^ 2 : ℝ) : ℂ) * ψ p - ((‖(u - v) p‖ ^ 2 : ℝ) : ℂ) * ψ p) +
+        (((‖(u - Complex.I • v) p‖ ^ 2 : ℝ) : ℂ) * ψ p -
+          ((‖(u + Complex.I • v) p‖ ^ 2 : ℝ) : ℂ) * ψ p) * Complex.I) / 4 := by
+    filter_upwards [Lp.coeFn_add u v, Lp.coeFn_sub u v, Lp.coeFn_sub u (Complex.I • v),
+      Lp.coeFn_add u (Complex.I • v), Lp.coeFn_smul Complex.I v] with p h1 h2 h3 h4 h5
+    simp only [h1, h2, h3, h4, Pi.add_apply, Pi.sub_apply, h5, Pi.smul_apply, smul_eq_mul]
+    exact (polarization_pointwise (u p) (v p) (ψ p)).symm
+  rw [integral_congr_ae key, integral_div,
+    integral_add (by exact (hi _).sub (hi _)) (by exact ((hi _).sub (hi _)).mul_const _),
+    integral_sub (hi _) (hi _), integral_mul_const, integral_sub (hi _) (hi _)]
+
+end PureL2
+
+/-- **Off-diagonal spectral integral between one-particle vectors.** For a measurable symbol
+bounded on the one-particle energies,
+`∫ φ dμ_{Ψ_u, Ψ_v} = ∫ φ(2π ω_p) conj(u p) v p dΩ_m(p)`. -/
+theorem offDiagIntegralB_oneParticle (u v : OneParticleSpace m hm) (φ : ℝ → ℂ)
+    (hφ : Measurable φ) {C : ℝ} (hC : ∀ p, ‖φ (oneParticleEnergy m hm p)‖ ≤ C) :
+    BorelPVM.offDiagIntegralB (freeEnergyPVM m hm) φ (oneParticleVector m hm u)
+        (oneParticleVector m hm v) =
+      ∫ p, φ (oneParticleEnergy m hm p) * (starRingEnd ℂ (u p) * v p)
+        ∂(massShellMeasure m hm) := by
+  have hadd : oneParticleVector m hm u + oneParticleVector m hm v =
+      oneParticleVector m hm (u + v) := (map_add _ _ _).symm
+  have hsub : oneParticleVector m hm u - oneParticleVector m hm v =
+      oneParticleVector m hm (u - v) := (map_sub _ _ _).symm
+  have hsubI : oneParticleVector m hm u - Complex.I • oneParticleVector m hm v =
+      oneParticleVector m hm (u - Complex.I • v) := by
+    change oneParticleEmbedding (OneParticleSpace m hm) u -
+        Complex.I • oneParticleEmbedding (OneParticleSpace m hm) v =
+      oneParticleEmbedding (OneParticleSpace m hm) (u - Complex.I • v)
+    rw [map_sub, map_smul]
+  have haddI : oneParticleVector m hm u + Complex.I • oneParticleVector m hm v =
+      oneParticleVector m hm (u + Complex.I • v) := by
+    change oneParticleEmbedding (OneParticleSpace m hm) u +
+        Complex.I • oneParticleEmbedding (OneParticleSpace m hm) v =
+      oneParticleEmbedding (OneParticleSpace m hm) (u + Complex.I • v)
+    rw [map_add, map_smul]
+  unfold BorelPVM.offDiagIntegralB
+  rw [hadd, hsub, hsubI, haddI,
+    integral_scalarPVMMeasureB_oneParticle m hm _ φ hφ,
+    integral_scalarPVMMeasureB_oneParticle m hm _ φ hφ,
+    integral_scalarPVMMeasureB_oneParticle m hm _ φ hφ,
+    integral_scalarPVMMeasureB_oneParticle m hm _ φ hφ]
+  exact integral_polarization (μ := massShellMeasure m hm) u v
+    (hφ.comp (measurable_oneParticleEnergy m hm)) hC
+
+/-! ## 2. The Yukawa side at mass `2πm` -/
+
+include hm in
+/-- The Yukawa mass `2πm` is positive. -/
+theorem yukawaMass_pos : 0 < 2 * Real.pi * m := by positivity
+
+/-- **The Yukawa mass that matches the Fock energy is `2πm`:**
+`ω_{2πm}(ξ) = √((2π)²‖ξ‖² + (2πm)²) = 2π ω_m(ξ)`. -/
+theorem yukawaDispersion_two_pi_mul (ξ : EuclideanSpace3) :
+    yukawaDispersion (2 * Real.pi * m) ξ = oneParticleEnergy m hm ξ := by
+  rw [yukawaDispersion, oneParticleEnergy, onShellEnergy,
+    show (2 * Real.pi) ^ 2 * ‖ξ‖ ^ 2 + (2 * Real.pi * m) ^ 2 =
+      (2 * Real.pi) ^ 2 * (‖ξ‖ ^ 2 + m ^ 2) by ring,
+    Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity)]
+
+theorem yukawaDispersion_neg (M : ℝ) (ξ : EuclideanSpace3) :
+    yukawaDispersion M (-ξ) = yukawaDispersion M ξ := by
+  rw [yukawaDispersion, yukawaDispersion, norm_neg]
+
+theorem spatialSliceFourier_neg (f : 𝓢₄) (ξ : EuclideanSpace3) (t : ℝ) :
+    spatialSliceFourier f (-ξ) t = starRingEnd ℂ (spatialSliceFourier f ξ t) := by
+  unfold spatialSliceFourier
+  rw [← integral_conj]
+  congr 1 with y
+  rw [Circle.smul_def, Circle.smul_def, smul_eq_mul, smul_eq_mul, map_mul,
+    Complex.conj_ofReal, ← Circle.coe_inv_eq_conj, ← AddChar.map_neg_eq_inv, inner_neg_right]
+
+/-- **Reality of the test function:** `ℒ_M f (-ξ) = conj (ℒ_M f ξ)`. -/
+theorem yukawaLaplaceMode_neg (M : ℝ) (f : 𝓢₄) (ξ : EuclideanSpace3) :
+    yukawaLaplaceMode M f (-ξ) = starRingEnd ℂ (yukawaLaplaceMode M f ξ) := by
+  unfold yukawaLaplaceMode
+  rw [← integral_conj]
+  congr 1 with t
+  rw [yukawaDispersion_neg, spatialSliceFourier_neg, map_mul, Complex.conj_ofReal]
+
+/-- **The Gram integral is real.** For positive-time `f, g` the complex spatial-momentum
+Laplace pairing equals the real Yukawa reflection form. The imaginary part cancels under
+`ξ ↦ -ξ` because `f, g` are real-valued (`yukawaLaplaceMode_neg`). -/
+theorem laplacePairing_eq_ofReal_yukawaForm {M : ℝ} (hM : 0 < M) {f g : 𝓢₄}
+    (hf : PositiveTimeSupported f) (hg : PositiveTimeSupported g) :
+    ∫ ξ : EuclideanSpace3, (((2 * yukawaDispersion M ξ)⁻¹ : ℝ) : ℂ) *
+        starRingEnd ℂ (yukawaLaplaceMode M f ξ) * yukawaLaplaceMode M g ξ =
+      ((yukawaFormGeneral M hM (timeReflect f) g : ℝ) : ℂ) := by
+  set F : EuclideanSpace3 → ℂ := fun ξ => (((2 * yukawaDispersion M ξ)⁻¹ : ℝ) : ℂ) *
+    starRingEnd ℂ (yukawaLaplaceMode M f ξ) * yukawaLaplaceMode M g ξ with hF
+  have hconj : starRingEnd ℂ (∫ ξ, F ξ) = ∫ ξ, F ξ := by
+    rw [← integral_conj, ← integral_neg_eq_self F volume]
+    congr 1 with ξ
+    simp only [hF, yukawaDispersion_neg, yukawaLaplaceMode_neg, map_mul, Complex.conj_ofReal,
+      Complex.conj_conj]
+  rw [← Complex.conj_eq_iff_re.mp hconj, yukawaForm_timeReflect_eq_laplace hM hf hg]
+  congr 1
+  rw [← RCLike.re_to_complex, ← integral_re (integrable_yukawaLaplaceFiber hM hf hg)]
+  congr 1 with ξ
+  rw [RCLike.re_to_complex, mul_assoc, Complex.re_ofReal_mul]
+
+theorem massShellMeasure_eq_withDensity :
+    massShellMeasure m hm = volume.withDensity
+      (fun p => ((Real.toNNReal (1 / (2 * onShellEnergy m hm p)) : NNReal) : ENNReal)) := rfl
+
+theorem measurable_massShellDensity :
+    Measurable (fun p => Real.toNNReal (1 / (2 * onShellEnergy m hm p))) :=
+  (measurable_const.div (measurable_const.mul
+    (onShellEnergy_contDiff m hm).continuous.measurable)).real_toNNReal
+
+theorem inv_two_yukawaDispersion_two_pi_mul (ξ : EuclideanSpace3) :
+    (2 * yukawaDispersion (2 * Real.pi * m) ξ)⁻¹ =
+      (2 * Real.pi)⁻¹ * (1 / (2 * onShellEnergy m hm ξ)) := by
+  rw [yukawaDispersion_two_pi_mul m hm, oneParticleEnergy]
+  have h1 : onShellEnergy m hm ξ ≠ 0 := (onShellEnergy_pos m hm ξ).ne'
+  field_simp
+
+/-- For positive-time `f`, the Laplace mode at Yukawa mass `2πm` is square-integrable on the
+mass shell `dΩ_m = dξ / (2 ω_m)`. -/
+theorem memLp_yukawaLaplaceMode {f : 𝓢₄} (hf : PositiveTimeSupported f) :
+    MemLp (yukawaLaplaceMode (2 * Real.pi * m) f) 2 (massShellMeasure m hm) := by
+  have hM : 0 < 2 * Real.pi * m := yukawaMass_pos m hm
+  refine (memLp_two_iff_integrable_sq_norm
+    (continuous_yukawaLaplaceMode _ f).aestronglyMeasurable).mpr ?_
+  rw [massShellMeasure_eq_withDensity,
+    integrable_withDensity_iff_integrable_smul (measurable_massShellDensity m hm)]
+  refine ((integrable_yukawaLaplaceNormSq hM hf).const_mul (2 * Real.pi)).congr
+    (Filter.Eventually.of_forall fun ξ => ?_)
+  simp only [NNReal.smul_def, smul_eq_mul,
+    Real.coe_toNNReal _ (massShellDensity_pos m hm ξ).le]
+  rw [inv_two_yukawaDispersion_two_pi_mul m hm ξ, ← mul_assoc, ← mul_assoc,
+    mul_inv_cancel₀ (by positivity), one_mul]
+
+/-- The normalisation `(2π)^{-1/2}` as a complex scalar. -/
+def yukawaNorm : ℂ := (((Real.sqrt (2 * Real.pi))⁻¹ : ℝ) : ℂ)
+
+theorem conj_yukawaNorm_mul_self :
+    starRingEnd ℂ yukawaNorm * yukawaNorm = (((2 * Real.pi)⁻¹ : ℝ) : ℂ) := by
+  rw [yukawaNorm, Complex.conj_ofReal, ← Complex.ofReal_mul, ← mul_inv,
+    Real.mul_self_sqrt (by positivity)]
+
+open Classical in
+/-- **The one-particle vector of a test function:** `u_f = (2π)^{-1/2} ℒ_{2πm} f` in
+`L²(dΩ_m)` whenever the Laplace mode is square-integrable there, which holds for every
+positive-time `f` (`memLp_yukawaLaplaceMode`). Otherwise `0`, by convention; the tie never
+evaluates `R` outside positive time. -/
+def yukawaOneParticle (f : 𝓢₄) : OneParticleSpace m hm :=
+  if h : MemLp (yukawaLaplaceMode (2 * Real.pi * m) f) 2 (massShellMeasure m hm) then
+    yukawaNorm • h.toLp _
+  else 0
+
+theorem yukawaOneParticle_coeFn {f : 𝓢₄} (hf : PositiveTimeSupported f) :
+    (yukawaOneParticle m hm f : Lp ℂ 2 (massShellMeasure m hm)) =ᵐ[massShellMeasure m hm]
+      fun ξ => yukawaNorm * yukawaLaplaceMode (2 * Real.pi * m) f ξ := by
+  have h := memLp_yukawaLaplaceMode m hm hf
+  simp only [yukawaOneParticle, h, ↓reduceDIte]
+  filter_upwards [Lp.coeFn_smul yukawaNorm ((memLp_yukawaLaplaceMode m hm hf).toLp _),
+    (memLp_yukawaLaplaceMode m hm hf).coeFn_toLp] with ξ h1 h2
+  rw [h1, Pi.smul_apply, h2, smul_eq_mul]
+
+/-- The mass-shell integral against `dΩ_m = dξ / (2 ω_m)` with the factor `(2π)⁻¹` is the
+Lebesgue integral with the Yukawa weight `(2 ω_{2πm})⁻¹`. -/
+theorem integral_massShell_eq_yukawaWeight (G : EuclideanSpace3 → ℂ) :
+    ∫ ξ, (((2 * Real.pi)⁻¹ : ℝ) : ℂ) * G ξ ∂(massShellMeasure m hm) =
+      ∫ ξ, (((2 * yukawaDispersion (2 * Real.pi * m) ξ)⁻¹ : ℝ) : ℂ) * G ξ := by
+  rw [massShellMeasure_eq_withDensity,
+    integral_withDensity_eq_integral_smul (measurable_massShellDensity m hm)]
+  congr 1 with ξ
+  rw [NNReal.smul_def, Real.coe_toNNReal _ (massShellDensity_pos m hm ξ).le, Complex.real_smul,
+    inv_two_yukawaDispersion_two_pi_mul m hm ξ]
+  push_cast
+  ring
+
+/-- **The Gram tie on the one-particle space.** For positive-time `f, g`,
+`⟨u_f, u_g⟩_{L²(dΩ_m)} = S_{2,2πm}(θf, g)`. -/
+theorem inner_yukawaOneParticle {f g : 𝓢₄} (hf : PositiveTimeSupported f)
+    (hg : PositiveTimeSupported g) :
+    inner ℂ (yukawaOneParticle m hm f) (yukawaOneParticle m hm g) =
+      ((yukawaForm (2 * Real.pi * m) (yukawaMass_pos m hm) (timeReflect f) g : ℝ) : ℂ) := by
+  have hM : 0 < 2 * Real.pi * m := yukawaMass_pos m hm
+  refine (L2.inner_def (𝕜 := ℂ) (yukawaOneParticle m hm f : Lp ℂ 2 (massShellMeasure m hm))
+    (yukawaOneParticle m hm g : Lp ℂ 2 (massShellMeasure m hm))).trans ?_
+  have hae : (fun ξ => inner ℂ ((yukawaOneParticle m hm f : Lp ℂ 2 (massShellMeasure m hm)) ξ)
+      ((yukawaOneParticle m hm g : Lp ℂ 2 (massShellMeasure m hm)) ξ)) =ᵐ[massShellMeasure m hm]
+      fun ξ => (((2 * Real.pi)⁻¹ : ℝ) : ℂ) *
+        (starRingEnd ℂ (yukawaLaplaceMode (2 * Real.pi * m) f ξ) *
+          yukawaLaplaceMode (2 * Real.pi * m) g ξ) := by
+    filter_upwards [yukawaOneParticle_coeFn m hm hf, yukawaOneParticle_coeFn m hm hg]
+      with ξ h1 h2
+    rw [h1, h2, RCLike.inner_apply, map_mul, ← conj_yukawaNorm_mul_self]
+    ring
+  rw [integral_congr_ae hae, integral_massShell_eq_yukawaWeight m hm]
+  refine Eq.trans ?_ (laplacePairing_eq_ofReal_yukawaForm hM hf hg)
+  congr 1 with ξ
+  ring
+
+/-- **Euclidean time shift is the Fock energy.** For positive-time `g` and `τ ≥ 0`,
+`u_{timeShift τ g} = e^{-τ 2π ω} u_g` almost everywhere on the mass shell. -/
+theorem yukawaOneParticle_timeShift_coeFn {g : 𝓢₄} (hg : PositiveTimeSupported g) {τ : ℝ}
+    (hτ : 0 ≤ τ) :
+    (yukawaOneParticle m hm (timeShift τ g) : Lp ℂ 2 (massShellMeasure m hm))
+      =ᵐ[massShellMeasure m hm] fun ξ =>
+        ((Real.exp (-(τ * oneParticleEnergy m hm ξ)) : ℝ) : ℂ) *
+          (yukawaOneParticle m hm g : Lp ℂ 2 (massShellMeasure m hm)) ξ := by
+  filter_upwards [yukawaOneParticle_coeFn m hm (hg.timeShift hτ),
+    yukawaOneParticle_coeFn m hm hg] with ξ h1 h2
+  rw [h1, h2, yukawaLaplaceMode_timeShift _ hg hτ, yukawaDispersion_two_pi_mul m hm,
+    neg_mul, mul_comm (oneParticleEnergy m hm ξ) τ]
+  ring
+
+/-! ## 3. The tie -/
+
+/-- **The tie's map `R`:** `R f = Ψ[(2π)^{-1/2} ℒ_{2πm} f]`, a one-particle Fock vector.
+It is built from the test function's Laplace modes, not from `freeWightman`'s `fieldMap`. -/
+def yukawaFockVector (f : 𝓢₄) : ScalarFockSpace m hm :=
+  oneParticleVector m hm (yukawaOneParticle m hm f)
+
+theorem inner_vacuum_yukawaFockVector (f : 𝓢₄) :
+    inner ℂ ((WightmanTie.freeWightman m hm).vacuum) (yukawaFockVector m hm f) = 0 :=
+  inner_vacuum_oneParticleVector m hm _
+
+theorem inner_yukawaFockVector {f g : 𝓢₄} (hf : PositiveTimeSupported f)
+    (hg : PositiveTimeSupported g) :
+    inner ℂ (yukawaFockVector m hm f) (yukawaFockVector m hm g) =
+      ((yukawaForm (2 * Real.pi * m) (yukawaMass_pos m hm) (timeReflect f) g : ℝ) : ℂ) := by
+  rw [yukawaFockVector, yukawaFockVector, inner_oneParticleVector]
+  exact inner_yukawaOneParticle m hm hf hg
+
+/-- **The heat-semigroup tie.** For positive-time `f, g` and `τ ≥ 0`,
+`⟨R f, e^{-τ H} R g⟩ = S_{2,2πm}(θf, timeShift τ g)`, with `e^{-τH}` the spectral integral of
+`λ ↦ e^{-τλ}` against the free theory's energy PVM. -/
+theorem offDiagIntegralB_heat_yukawaFockVector {f g : 𝓢₄} (hf : PositiveTimeSupported f)
+    (hg : PositiveTimeSupported g) {τ : ℝ} (hτ : 0 ≤ τ) :
+    BorelPVM.offDiagIntegralB (freeEnergyPVM m hm)
+        (fun lam => ((Real.exp (-(τ * lam)) : ℝ) : ℂ))
+        (yukawaFockVector m hm f) (yukawaFockVector m hm g) =
+      ((yukawaForm (2 * Real.pi * m) (yukawaMass_pos m hm) (timeReflect f)
+        (timeShift τ g) : ℝ) : ℂ) := by
+  have hmeas : Measurable (fun lam : ℝ => ((Real.exp (-(τ * lam)) : ℝ) : ℂ)) :=
+    (Complex.continuous_ofReal.comp
+      (Real.continuous_exp.comp (continuous_const.mul continuous_id).neg)).measurable
+  have hbound : ∀ p, ‖((Real.exp (-(τ * oneParticleEnergy m hm p)) : ℝ) : ℂ)‖ ≤ 1 := by
+    intro p
+    rw [Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le, Real.exp_le_one_iff,
+      neg_nonpos]
+    exact mul_nonneg hτ (oneParticleEnergy_nonneg m hm p)
+  rw [yukawaFockVector, yukawaFockVector,
+    offDiagIntegralB_oneParticle m hm _ _ _ hmeas hbound,
+    ← inner_yukawaOneParticle m hm hf (hg.timeShift hτ)]
+  refine Eq.trans ?_ (L2.inner_def (𝕜 := ℂ)
+    (yukawaOneParticle m hm f : Lp ℂ 2 (massShellMeasure m hm))
+    (yukawaOneParticle m hm (timeShift τ g) : Lp ℂ 2 (massShellMeasure m hm))).symm
+  refine integral_congr_ae ?_
+  filter_upwards [yukawaOneParticle_timeShift_coeFn m hm hg hτ] with ξ h
+  rw [h, RCLike.inner_apply]
+  ring
+
+/-- **Free-field instance of the repaired Wightman-to-OS tie.** The free massive scalar theory
+`freeWightman m hm` realizes the Euclidean Yukawa two-point function at mass `2πm`: there is a
+map `R` with vacuum, Gram, heat-semigroup and nonzero-excitation ties. It ties the vacuum and
+the Hamiltonian, not the fields (`SchwartzTwoPointTie` does not mention `fieldMap`). -/
+theorem freeScalar_schwartzTwoPointTie :
+    SchwartzTwoPointTie (yukawaSchwartzTwoPoint (2 * Real.pi * m) (yukawaMass_pos m hm))
+      (WightmanTie.freeWightman m hm) := by
+  have h1 : ∀ f : 𝓢₄, PositiveTimeSupported f →
+      inner ℂ (WightmanTie.freeWightman m hm).vacuum (yukawaFockVector m hm f) =
+        (((yukawaSchwartzTwoPoint (2 * Real.pi * m) (yukawaMass_pos m hm)).S₁ f : ℝ) : ℂ) := by
+    intro f _
+    rw [yukawaSchwartzTwoPoint_S₁_apply, Complex.ofReal_zero]
+    exact inner_vacuum_yukawaFockVector m hm f
+  have h2 : ∀ f g : 𝓢₄, PositiveTimeSupported f → PositiveTimeSupported g →
+      inner ℂ (yukawaFockVector m hm f) (yukawaFockVector m hm g) =
+        (((yukawaSchwartzTwoPoint (2 * Real.pi * m) (yukawaMass_pos m hm)).S₂
+          (timeReflect f) g : ℝ) : ℂ) := by
+    intro f g hf hg
+    rw [yukawaSchwartzTwoPoint_S₂_apply]
+    exact inner_yukawaFockVector m hm hf hg
+  refine ⟨yukawaFockVector m hm, h1, h2, ?_, ?_⟩
+  · intro τ hτ f g hf hg
+    rw [freeWightman_pvm_eq', yukawaSchwartzTwoPoint_S₂_apply]
+    exact offDiagIntegralB_heat_yukawaFockVector m hm hf hg hτ
+  · refine ⟨positiveTimeWitness, positiveTimeWitness_supported, fun hzero => ?_⟩
+    have hsq := vacuum_perp_norm_sq_eq_connected_variance
+      (WightmanTie.freeWightman m hm).vacuum_norm
+      (h1 positiveTimeWitness positiveTimeWitness_supported)
+      (h2 positiveTimeWitness positiveTimeWitness positiveTimeWitness_supported
+        positiveTimeWitness_supported)
+    rw [hzero, norm_zero] at hsq
+    have hpos := yukawa_connected_variance_pos (yukawaMass_pos m hm)
+    nlinarith
+
+/-- **Euclidean mass gap of the free Wightman theory.** Some Euclidean two-point input `T`
+satisfies `SchwartzOSMassGapHypotheses T (2πm)` and is tied to `freeWightman m hm`; the rate is
+the theory's sharp gap (`WightmanTie.freeWightman_hasMassGap_iff`). -/
+theorem freeWightman_euclidean_massGap :
+    ∃ T : SchwartzEuclideanTwoPoint, SchwartzOSMassGapHypotheses T (2 * Real.pi * m) ∧
+      SchwartzTwoPointTie T (WightmanTie.freeWightman m hm) :=
+  ⟨yukawaSchwartzTwoPoint (2 * Real.pi * m) (yukawaMass_pos m hm),
+    yukawa_satisfies_massGapHypotheses (yukawaMass_pos m hm),
+    freeScalar_schwartzTwoPointTie m hm⟩
+
+/-- **A non-degenerate instance of `SchwartzOSReconstructionWithMassGapSpec Unit`.** At
+`T = yukawaSchwartzTwoPoint (2πm)` and gap `2πm`, the specification's hypotheses hold, and its
+conclusion holds with the repo's free scalar theory as the witness. This is one instance of the
+specification, not the specification itself (which quantifies over every `T`). -/
+theorem freeWightman_reconstruction_instance :
+    SchwartzOSMassGapHypotheses
+        (yukawaSchwartzTwoPoint (2 * Real.pi * m) (yukawaMass_pos m hm)) (2 * Real.pi * m) ∧
+      ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
+        (_ : CompleteSpace H) (qft : PhysProof.WightmanTheory Unit H),
+        qft.isNontrivial ∧ qft.hasMassGap (2 * Real.pi * m) ∧
+          SchwartzTwoPointTie
+            (yukawaSchwartzTwoPoint (2 * Real.pi * m) (yukawaMass_pos m hm)) qft :=
+  ⟨yukawa_satisfies_massGapHypotheses (yukawaMass_pos m hm),
+    ScalarFockSpace m hm, inferInstance, inferInstance, inferInstance,
+    WightmanTie.freeWightman m hm, WightmanTie.freeWightman_isNontrivial m hm,
+    WightmanTie.freeWightman_hasMassGap m hm, freeScalar_schwartzTwoPointTie m hm⟩
+
+/-! ## 4. Inline verification -/
+
+#check @scalarPVMMeasureB_oneParticle
+#check @offDiagIntegralB_oneParticle
+#check @yukawaDispersion_two_pi_mul
+#check @laplacePairing_eq_ofReal_yukawaForm
+#check @yukawaOneParticle
+#check @inner_yukawaOneParticle
+#check @offDiagIntegralB_heat_yukawaFockVector
+#check @freeScalar_schwartzTwoPointTie
+#check @freeWightman_euclidean_massGap
+#check @freeWightman_reconstruction_instance
+
+/-- Concrete instance at `m = 1`: the free scalar of mass parameter `1` realizes the Yukawa
+two-point function at mass `2π`. -/
+example : SchwartzTwoPointTie (yukawaSchwartzTwoPoint (2 * Real.pi * 1) (yukawaMass_pos 1 one_pos))
+    (WightmanTie.freeWightman 1 one_pos) :=
+  freeScalar_schwartzTwoPointTie 1 one_pos
+
+/-- Concrete instance at `m = 1`: the energy distribution of `Ψ_w` is the pushed-forward
+mass-shell density. -/
+example (w : OneParticleSpace 1 one_pos) :
+    (freeEnergyPVM 1 one_pos).scalarPVMMeasureB (oneParticleVector 1 one_pos w) =
+      oneParticleSpectralMeasure 1 one_pos w :=
+  scalarPVMMeasureB_oneParticle 1 one_pos w
+
+#print axioms scalarPVMMeasureB_oneParticle
+#print axioms offDiagIntegralB_oneParticle
+#print axioms laplacePairing_eq_ofReal_yukawaForm
+#print axioms inner_yukawaOneParticle
+#print axioms offDiagIntegralB_heat_yukawaFockVector
+#print axioms freeScalar_schwartzTwoPointTie
+#print axioms freeWightman_euclidean_massGap
+#print axioms freeWightman_reconstruction_instance
+
+end PhysProof.FreeScalarSchwartzTie
