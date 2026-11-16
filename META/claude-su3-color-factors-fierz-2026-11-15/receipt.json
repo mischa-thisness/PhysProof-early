@@ -1,0 +1,310 @@
+{
+ "task": "claude-su3-color-factors-fierz-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/su3-color-factors-fierz-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/QFT/SU3ColorFactors.lean",
+   "sha256": "10ec89f84e14e63643aa5b20210a707a1aa06662edcf931d65bc460b1bd5b27b",
+   "lines": 622
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su3-color-factors-fierz-2026-11-15 PhysProof/Physics/QFT/SU3ColorFactors.lean --olean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.QFT.SU3ColorFactors.su2_fundamental_casimir' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.killingForm_e8_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.killingForm_eq_six_trace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.naive_rescaled_casimir_not_scalar' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "note": "Final file. No errors, no warnings, no sorry; elaborates in about 27 s. Output is the #check and 8 #print axioms lines; all show [propext, Classical.choice, Quot.sound]. All 32 assert_pure_kernel guards pass."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su3-color-factors-fierz-2026-11-15 .scratch-work/LintCopy.lean  (copy of the module with `set_option linter.mathlibStandardSet true` inserted after the imports, because lean-check.sh does not pass the lakefile's weak.linter.mathlibStandardSet)",
+   "exit_code": 0,
+   "output_tail": "Single warning: module doc-string should be the first command after the imports, before `set_option linter.mathlibStandardSet true`. That set_option exists only in the lint copy; no other linter warnings (flexible simp, longLine, unused simp args) remain."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su3-color-factors-fierz-2026-11-15 .scratch-work/AxiomsAll.lean  (imports the module's overlay olean; #print axioms for every public theorem)",
+   "exit_code": 0,
+   "output_tail": "All 32 declarations: depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su3-color-factors-fierz-2026-11-15 .scratch-work/MutantControls.lean  (5 mutants importing the module; each must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantControls.lean:10:97: error: unsolved goals\n⊢ False\n.scratch-work/MutantControls.lean:16:89: error: unsolved goals\n⊢ False\n.scratch-work/MutantControls.lean:22:56: error: unsolved goals\nX : Matrix (Fin 3) (Fin 3) ℂ\n⊢ X.trace = 0\n.scratch-work/MutantControls.lean:27:60: error: unsolved goals\n⊢ False\n.scratch-work/MutantControls.lean:32:46: error: unsolved goals\ncase «0».«0».«0».«0»\n⊢ False\n\ncase «0».«0».«1».«1»\n⊢ False\n\ncase «0».«0».«2».«2»\n⊢ False\n\ncase «1».«1».«0».«0»\n⊢ False\n\ncase «1».«1».«1».«1»\n⊢ False\n\ncase «1».«1».«2».«2»\n⊢ False\n\ncase «2».«2».«0».«0»\n⊢ False\n\ncase «2».«2».«1».«1»\n⊢ False\n\ncase «2».«2».«2».«2»\n⊢ False"
+  }
+ ],
+ "axioms": {
+  "PhysProof.QFT.SU3ColorFactors.fierz_sandwich": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.fierz_casimir": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.fierz_adjoint_casimir": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.colorGen_of_ne_seven": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.colorGen_seven": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.colorCoeff_mul_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.colorGen_entry_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.colorGen_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.colorGen_isHermitian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.colorGen_traceless": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.gellMannMatrix_trace_gram": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su3_trace_normalization": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.gellMannMatrix_fierz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su3_fierz_identity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su3_fundamental_casimir": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su3_adjoint_casimir_general": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su3_adjoint_casimir": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su3_fundamental_casimir_eq_formula": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su3_color_factors": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su2_fundamental_casimir": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su2_fierz_identity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su2_fundamental_casimir_of_fierz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su2_adjoint_casimir": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.killingForm_e8_e8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.killingForm_e8_matrix": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su3AntiHermitian_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.killingForm_eq_six_trace": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.naive_rescaled_casimir_diag": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.naive_rescaled_casimir_not_scalar": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su3_fierz_needs_singlet_term": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su3_adjoint_casimir_on_identity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QFT.SU3ColorFactors.su3_adjoint_casimir_needs_traceless": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "naive_rescaled_casimir_not_scalar",
+   "kind": "in-file negative-control theorem (proved)",
+   "expected": "Using the rescaled gm7 = sqrt3*lambda8 as if it were lambda8 makes sum T_a T_a non-scalar",
+   "observed": "Proved: diagonal is (3/2, 3/2, 2) (naive_rescaled_casimir_diag), so no c with sum = c*1"
+  },
+  {
+   "name": "su3_fierz_needs_singlet_term",
+   "kind": "in-file negative-control theorem (proved)",
+   "expected": "FierzRelation colorGen (1/2) 0 is false",
+   "observed": "Proved false at index tuple (0,0,0,0): 1/3 vs 1/2"
+  },
+  {
+   "name": "su3_adjoint_casimir_needs_traceless",
+   "kind": "in-file negative-control theorem (proved)",
+   "expected": "Dropping the traceless hypothesis makes sum [T_a,[T_a,X]] = 3X false",
+   "observed": "Proved false at X = 1 (su3_adjoint_casimir_on_identity: the sum is 0)"
+  },
+  {
+   "name": "M1 sqrt3 not undone (weight 1/4 on gm7)",
+   "kind": "mutant, must fail to elaborate",
+   "expected": "error",
+   "observed": "error: unsolved goals |- False (Fierz entry (0,0,0,0) becomes 1/2 = 1/3)"
+  },
+  {
+   "name": "M2 SU(3) fundamental Casimir claimed as 3/4",
+   "kind": "mutant, must fail to elaborate",
+   "expected": "error",
+   "observed": "error: unsolved goals |- False"
+  },
+  {
+   "name": "M3 adjoint Casimir without the traceless hypothesis",
+   "kind": "mutant (dropped hypothesis), must fail",
+   "expected": "error",
+   "observed": "error: unsolved goals X : Matrix (Fin 3) (Fin 3) C |- X.trace = 0 (exactly the dropped hypothesis)"
+  },
+  {
+   "name": "M4 uniform Killing normalisation K(e7,e7) = -3",
+   "kind": "mutant, must fail to elaborate",
+   "expected": "error",
+   "observed": "error: unsolved goals |- False"
+  },
+  {
+   "name": "M5 Fierz without the singlet term",
+   "kind": "mutant, must fail to elaborate",
+   "expected": "error",
+   "observed": "error: unsolved goals |- False at exactly the 9 tuples with i=j and k=l, where the -1/N term lives"
+  }
+ ],
+ "declarations": {
+  "theorems": [
+   "PhysProof.QFT.SU3ColorFactors.fierz_sandwich",
+   "PhysProof.QFT.SU3ColorFactors.fierz_casimir",
+   "PhysProof.QFT.SU3ColorFactors.fierz_adjoint_casimir",
+   "PhysProof.QFT.SU3ColorFactors.colorGen_of_ne_seven",
+   "PhysProof.QFT.SU3ColorFactors.colorGen_seven",
+   "PhysProof.QFT.SU3ColorFactors.colorCoeff_mul_self",
+   "PhysProof.QFT.SU3ColorFactors.colorGen_entry_mul",
+   "PhysProof.QFT.SU3ColorFactors.colorGen_mul",
+   "PhysProof.QFT.SU3ColorFactors.colorGen_isHermitian",
+   "PhysProof.QFT.SU3ColorFactors.colorGen_traceless",
+   "PhysProof.QFT.SU3ColorFactors.gellMannMatrix_trace_gram",
+   "PhysProof.QFT.SU3ColorFactors.su3_trace_normalization",
+   "PhysProof.QFT.SU3ColorFactors.gellMannMatrix_fierz",
+   "PhysProof.QFT.SU3ColorFactors.su3_fierz_identity",
+   "PhysProof.QFT.SU3ColorFactors.su3_fundamental_casimir",
+   "PhysProof.QFT.SU3ColorFactors.su3_adjoint_casimir_general",
+   "PhysProof.QFT.SU3ColorFactors.su3_adjoint_casimir",
+   "PhysProof.QFT.SU3ColorFactors.su3_fundamental_casimir_eq_formula",
+   "PhysProof.QFT.SU3ColorFactors.su3_color_factors",
+   "PhysProof.QFT.SU3ColorFactors.su2_fundamental_casimir",
+   "PhysProof.QFT.SU3ColorFactors.su2_fierz_identity",
+   "PhysProof.QFT.SU3ColorFactors.su2_fundamental_casimir_of_fierz",
+   "PhysProof.QFT.SU3ColorFactors.su2_adjoint_casimir",
+   "PhysProof.QFT.SU3ColorFactors.killingForm_e8_e8",
+   "PhysProof.QFT.SU3ColorFactors.killingForm_e8_matrix",
+   "PhysProof.QFT.SU3ColorFactors.su3AntiHermitian_bracket",
+   "PhysProof.QFT.SU3ColorFactors.killingForm_eq_six_trace",
+   "PhysProof.QFT.SU3ColorFactors.naive_rescaled_casimir_diag",
+   "PhysProof.QFT.SU3ColorFactors.naive_rescaled_casimir_not_scalar",
+   "PhysProof.QFT.SU3ColorFactors.su3_fierz_needs_singlet_term",
+   "PhysProof.QFT.SU3ColorFactors.su3_adjoint_casimir_on_identity",
+   "PhysProof.QFT.SU3ColorFactors.su3_adjoint_casimir_needs_traceless"
+  ],
+  "definitions": [
+   "PhysProof.QFT.SU3ColorFactors.FierzRelation",
+   "PhysProof.QFT.SU3ColorFactors.colorCoeffR",
+   "PhysProof.QFT.SU3ColorFactors.colorGen",
+   "PhysProof.QFT.SU3ColorFactors.fierzWeight",
+   "PhysProof.QFT.SU3ColorFactors.su2Gen",
+   "PhysProof.QFT.SU3ColorFactors.su3AntiHermitian"
+  ]
+ },
+ "root_import": "PhysProof.Physics.QFT.SU3ColorFactors",
+ "premise_verification": [
+  "In-house grep (PhysProof/): no SU(3) Fierz, no matrix-derived C_F or C_A, and no full Killing matrix exist. QCDTest.lean:469/473 define qcd_w5_casimirFund (N^2-1)/(2N) and qcd_w5_casimirAdj N as formulas; KillingForm.lean pins only three Cartan-plane values and says the non-Cartan diagonal is not pinned. Mathlib has no Gell-Mann matrices.",
+  "Curvature.lean:2260 gellMannMatrix 0..6 are the standard lambda_1..lambda_7 and gellMannMatrix 7 = diag(1,1,-2) = sqrt3*lambda_8, as the scout said. Hand checks before investing: Fierz (0,0,0,0): 1/4 + 1/12 = 1/3 = (1/2)(1 - 1/3); (0,0,1,1): -1/4 + 1/12 = -1/6; (0,1,1,0): (1/4)(1 + 1) = 1/2.",
+  "KillingForm.lean is imported from PhysProof.lean (line 285), so its header line 'opt-in, not imported from PhysProof.lean' is stale; main's build holds its olean."
+ ],
+ "limitations": [
+  "Scope is N = 3 (Gell-Mann) and N = 2 (Pauli) only. The generic lemmas take the Fierz relation as a hypothesis; it is proved only for colorGen and su2Gen. The general-N formulas for C_F and C_A and the beta-function coefficient b0 = 11 C_A/3 - 4 T_F n_f/3 stay cited; b0 is not derived.",
+  "The Casimirs are computed in the fundamental representation and as the adjoint action on traceless complex matrices, i.e. on sl(N,C), the complexification of su(N). Irreducibility is not proved.",
+  "The Killing matrix is in the project's rescaled basis: -3 on e0..e6, -9 on e7 = -3*(sqrt3)^2. killingForm_eq_six_trace proves K = 6 tr(X_a X_b) = -3 G with G = diag(1,...,1,3). Reading -3 as -C_A uses 'adjoint Dynkin index = C_A', which is standard and NOT formalised here.",
+  "killingForm is not lifted to Mathlib's LinearMap.BilinForm API.",
+  "The module adds a @dashboard block (id su3_color_factors) and a PLAIN block; dashboard data, glossary coverage and the root import are left to the integrator.",
+  "lean-check.sh does not pass the lakefile's weak.linter.mathlibStandardSet option. I ran a lint copy with that set; the only warning is an artifact of the copy itself."
+ ],
+ "uncertainty": "Low for the Lean content: every theorem is sorry-free and pure-kernel in a local lean-check against main's build at b5e30e24c, and five mutants fail. The full lake build and root import have not been run (integration is pending). Medium for presentation: the dashboard 'phase: 2' and 'domain: particle_physics' fields, the PLAIN analogy (confidence 72) and the SVG are editorial choices.",
+ "events_emitted": 10
+}
