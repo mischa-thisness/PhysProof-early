@@ -24,6 +24,15 @@ also hold at `β = 0`, none separates `β > 0` from `β = 0`. For no `β > 0` do
 `WilsonTransferL2` show that `transfer ν hβ ≠ vacuumProj ν` or that `fluctuationTransfer ν hβ ≠ 0`,
 and neither file decides, for any `β > 0`, whether `transfer ν hβ` maps `unitState ν` into its own
 span (at `β = 0` it fixes `unitState ν`: `vacuumProj_unitState`).
+
+Update (session 1061): `WilsonTransferL2Strict` now separates the two couplings for gauge rank
+`N ≥ 2` and every `β > 0`: `re_inner_unitState_transfer_lt_one` (`Re ⟪1, T 1⟫ < 1`),
+`transfer_ne_vacuumProj`, `norm_transfer_lt_one` (`‖T‖ < 1`) and `fluctuationTransfer_ne_zero`
+(`Q T Q ≠ 0`). The statements above about this module and `WilsonTransferL2` remain true of those
+two files, and the question whether `transfer ν hβ` maps `unitState ν` into its own span at
+`β > 0` is still not decided anywhere. `WilsonGramPerronFrobenius.wilsonGram_groundState` gives a
+simple top eigenvalue with an almost-everywhere positive eigenvector for the real-L² version of
+this Gram operator. None of this is a statement about a transfer matrix or a Hamiltonian.
 -/
 
 noncomputable section

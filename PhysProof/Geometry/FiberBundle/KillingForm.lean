@@ -6,7 +6,7 @@ difficulty: easy
 blocks:
 blockedBy: curvature
 desc: Defines the Killing form K(X, Y) = trace(ad X ∘ ad Y) on the rescaled su(3) structure-constant algebra (gellMann) and pins three Cartan-plane values by kernel computation: K(T₃, T₃) = −3, K(e₇, e₇) = −9, K(T₃, e₇) = 0.
-relevance: Session 468's normalization brick for the "Mercedes-star" Cartan geometry on the Yang–Mills gauge side. It separates two claims often conflated: T₃ and e₇ commute (a bracket fact) AND are Killing-orthogonal (a trace fact proved here) — yet have different Killing norms, the factor 3 being exactly the (√3)² rescaling of λ₈ that keeps gellMann rational. Packaged as killingForm_cartan_diagonal. Openly scoped: the non-Cartan diagonal and the V₃, U₃ values are not pinned, and the form is not yet lifted to Mathlib's BilinForm API.
+relevance: Session 468's normalization brick for the "Mercedes-star" Cartan geometry on the Yang–Mills gauge side. It separates two claims often conflated: T₃ and e₇ commute (a bracket fact) AND are Killing-orthogonal (a trace fact proved here) — yet have different Killing norms, the factor 3 being exactly the (√3)² rescaling of λ₈ that keeps gellMann rational. Packaged as killingForm_cartan_diagonal. Openly scoped: this file does not pin the non-Cartan diagonal or the V₃, U₃ values (the full 8×8 matrix on the e8 basis is killingForm_e8_matrix in SU3ColorFactors, session 1061), and the form is not yet lifted to Mathlib's BilinForm API.
 ref: PhysProof/Geometry/FiberBundle/Curvature.lean
 integrity: 100
 findings: 0
@@ -79,9 +79,12 @@ normalised pair is `(T₃, e₇/√3) = (T₃, λ₈)`.
 
 ## What this file does NOT yet do
 
-* The non-Cartan diagonal (K(e_a, e_a) for a ∈ {0..6}) is not pinned —
-  the 64 off-diagonal Killing entries are computable by the same simp
-  + Fin.sum_univ_eight + norm_num pipeline but blow up the build cost.
+* The non-Cartan diagonal (K(e_a, e_a) for a ∈ {0..6}) is not pinned in this
+  file — the 64 entries are computable by the same simp + Fin.sum_univ_eight +
+  norm_num pipeline but blow up its build cost. Since session 1061 the full
+  8 × 8 matrix of this `killingForm` on the `e8` basis (−3 on e₀…e₆, −9 on e₇,
+  0 off the diagonal) is proved as `killingForm_e8_matrix` in
+  `PhysProof/Physics/QFT/SU3ColorFactors.lean`, which imports this file.
 * V₃ and U₃ Killing values are not proved in this file. Hand-computation
   via bilinearity gives `K(V₃, V₃) = K(U₃, U₃) = -3` and
   `K(V₃, U₃) = -3/2`, so {V₃, U₃} are *not* Killing-orthogonal in the

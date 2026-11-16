@@ -638,8 +638,9 @@ For any sample angles whose consecutive steps are shorter than `π` and whose
 path winds an odd number `w` of times around the Dirac point,
 `arg W = π`. The samples need not be equally spaced. With `w = 1` the step
 bound forces `N ≥ 3` (`three_le_of_winds_once`); `dirac_wilsonLoop_two` shows
-steps equal to `π` fail, and `longStep_wilsonLoop_arg` shows a step longer than
-`π` fails. -/
+steps equal to `π` fail, and `longStep_wilsonLoop_arg` gives one sampling with a
+step longer than `π` for which the conclusion fails. The step bound is shown sufficient,
+not necessary. -/
 theorem dirac_wilsonLoop_angles_arg_odd (θ : ℕ → ℝ) (N : ℕ) (w : ℤ) (hw : Odd w)
     (hstep : ∀ j < N, |θ (j + 1) - θ j| < Real.pi)
     (hwind : θ N = θ 0 + 2 * Real.pi * w) :
