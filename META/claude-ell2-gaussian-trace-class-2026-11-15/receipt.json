@@ -1,0 +1,300 @@
+{
+ "task": "claude-ell2-gaussian-trace-class-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/ell2-gaussian-trace-class-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "status": "delivered",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/FunctionalIntegral/EllTwoGaussian.lean",
+   "sha256": "7feaf602d847cd7dbc0932324040bbdc792ecc91230ddf1a33c20dc10a4ac33f",
+   "lines": 861
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ell2-gaussian-trace-class-2026-11-15 PhysProof/Analysis/FunctionalIntegral/EllTwoGaussian.lean",
+   "exit_code": 0,
+   "output_tail": "gaussianCharFunctionHolds_ell2 : ∀ (v : ℕ → ℝ≥0) (hv : Summable v),\n  GaussianCharFunctionHolds 0 (diagCovariance v hv) (ell2Gaussian v)\neq_ell2Gaussian_of_gaussianCharFunctionHolds : ∀ (v : ℕ → ℝ≥0) (hv : Summable v) (ν : Measure Ell2)\n  [IsProbabilityMeasure ν], GaussianCharFunctionHolds 0 (diagCovariance v hv) ν → ν = ell2Gaussian v\nnot_gaussianCharFunctionHolds_id : ∀ (m : Ell2) (μ : Measure Ell2) [IsProbabilityMeasure μ],\n  ¬GaussianCharFunctionHolds m (ContinuousLinearMap.id ℝ Ell2) μ\nell2Gaussian_map_add_covariance : ∀ (v : ℕ → ℝ≥0) (hv : Summable v) (k : Ell2),\n  Measure.map (fun x ↦ x + (diagCovariance v hv) k) (ell2Gaussian v) =\n    (ell2Gaussian v).withDensity (cameronMartinDensity (ell2GaussianMeasure v hv) k)",
+   "note": "0 errors, 0 warnings; output is the four inline #check lines; 24 assert_pure_kernel and 22 assert_no_sorry guards in the file all pass"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ell2-gaussian-trace-class-2026-11-15 PhysProof/Analysis/FunctionalIntegral/EllTwoGaussian.lean --olean ; /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ell2-gaussian-trace-class-2026-11-15 .scratch-work/Axioms.lean (26 #print axioms lines, scratch file not committed)",
+   "exit_code": 0,
+   "output_tail": "every printed declaration depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ell2-gaussian-trace-class-2026-11-15 .scratch-work/Mutants.lean (scratch, not committed)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants.lean:8:11: error: Type mismatch\n  charFun_ell2Gaussian v hv ξ\nhas type\n  charFun (ell2Gaussian v) ξ = Complex.exp (-↑(inner ℝ ξ ((diagCovariance v hv) ξ)) / 2)\nbut is expected to have type\n  charFun (ell2Gaussian v) ξ = Complex.exp (↑(inner ℝ ξ ((diagCovariance v hv) ξ)) / 2)\n.scratch-work/Mutants.lean:14:2: error: Type mismatch\n  gaussianCharFunctionHolds_ell2 v hv\nhas type\n  GaussianCharFunctionHolds 0 (diagCovariance v hv) (ell2Gaussian v)\nbut is expected to have type\n  GaussianCharFunctionHolds 0 (diagCovariance (fun n ↦ 2 * v n) hv2) (ell2Gaussian v)\n.scratch-work/Mutants.lean:18:33: error: Tactic `assumption` failed\n\nv : ℕ → ℝ≥0\n⊢ Summable v\n.scratch-work/Mutants.lean:22:25: error: unsolved goals\nξ : Ell2\n⊢ 1 = Complex.exp (-(↑(inner ℝ ξ ((diagCovariance geomVariance summable_geomVariance) ξ)) / 2))",
+   "note": "M1-M4 fail as required; C1 (proved refutation of an identity-covariance witness) compiles"
+  }
+ ],
+ "axioms": {
+  "PhysProof.EllTwoGaussian.instSeparableSpaceEll2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.lintegral_tsum_nnnorm_sq_productGaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.ae_memℓp_productGaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.aemeasurable_toEll2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.diagCovariance": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.diagCovariance_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.diagCovariance_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.hasSum_trace_diagCovariance": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.integral_exp_partialSum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.charFun_ell2Gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.gaussianCharFunctionHolds_ell2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.gaussianCharFunctionHolds_ell2_shift": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.eq_ell2Gaussian_of_gaussianCharFunctionHolds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.lintegral_nnnorm_sq_ell2Gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.ell2GaussianMeasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.ell2GaussianMeasureShift": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.ell2Gaussian_map_add_covariance": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.ell2Gaussian_map_add_covariance_absolutelyContinuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.tendsto_charFun_basisVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.not_gaussianCharFunctionHolds_id": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.not_gaussianCharFunctionHolds_dirac": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.charFun_ell2Gaussian_ne_flipped": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCharFunctionHolds.map_inner_eq_gaussianReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCharFunctionHolds.mgf_identity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianMeasure.ofCharFun": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCharFunctionHolds.tendsto_inner_basisVec_covariance_ell2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "M1 sign flip",
+   "kind": "compile-failure mutant",
+   "expected": "charFun_ell2Gaussian does not prove charFun = exp(+<xi,C xi>/2)",
+   "observed": "error: Type mismatch (exp(-.../2) vs exp(+.../2)) at Mutants.lean:8"
+  },
+  {
+   "name": "M2 wrong covariance 2C",
+   "kind": "compile-failure mutant",
+   "expected": "the witness does not certify covariance diag(2 v_n)",
+   "observed": "error: Type mismatch GaussianCharFunctionHolds 0 (diagCovariance v hv) vs (diagCovariance (fun n => 2 * v n) hv2) at Mutants.lean:14"
+  },
+  {
+   "name": "M3 drop trace class",
+   "kind": "compile-failure mutant",
+   "expected": "ae square-summability unavailable without Summable v",
+   "observed": "error: Tactic `assumption` failed, goal Summable v at Mutants.lean:18"
+  },
+  {
+   "name": "M4 Dirac witness",
+   "kind": "compile-failure mutant",
+   "expected": "Dirac mass does not satisfy the predicate for geomVariance",
+   "observed": "error: unsolved goals 1 = Complex.exp (-(<xi, C xi>)/2) at Mutants.lean:22"
+  },
+  {
+   "name": "C1 no identity-covariance Gaussian on l2",
+   "kind": "proved refutation (must compile)",
+   "expected": "compiles",
+   "observed": "compiles via not_gaussianCharFunctionHolds_id"
+  },
+  {
+   "name": "not_gaussianCharFunctionHolds_dirac",
+   "kind": "in-module proved negative control",
+   "expected": "pure kernel",
+   "observed": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "charFun_ell2Gaussian_ne_flipped",
+   "kind": "in-module proved negative control",
+   "expected": "pure kernel",
+   "observed": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "not_gaussianCharFunctionHolds_id",
+   "kind": "in-module necessity theorem (trace-class-type hypothesis cannot be dropped to identity)",
+   "expected": "pure kernel",
+   "observed": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "concrete instance v_n = 2^-n",
+   "kind": "inline examples",
+   "expected": "GaussianMeasure Ell2, charFun identity, not Dirac, E||X||^2 = sum 2^-n all elaborate",
+   "observed": "elaborate (lean-check exit 0)"
+  }
+ ],
+ "declarations": [
+  "PhysProof.EllTwoGaussian.Ell2",
+  "PhysProof.EllTwoGaussian.instMeasurableSpaceEll2",
+  "PhysProof.EllTwoGaussian.instBorelSpaceEll2",
+  "PhysProof.EllTwoGaussian.instSeparableSpaceEll2",
+  "PhysProof.EllTwoGaussian.basisVec",
+  "PhysProof.EllTwoGaussian.inner_basisVec_left",
+  "PhysProof.EllTwoGaussian.inner_basisVec_right",
+  "PhysProof.EllTwoGaussian.tendsto_coord_zero",
+  "PhysProof.EllTwoGaussian.productGaussian",
+  "PhysProof.EllTwoGaussian.isProbabilityMeasure_productGaussian",
+  "PhysProof.EllTwoGaussian.lintegral_nnnorm_sq_gaussianReal",
+  "PhysProof.EllTwoGaussian.lintegral_tsum_nnnorm_sq_productGaussian",
+  "PhysProof.EllTwoGaussian.memℓp_of_tsum_ne_top",
+  "PhysProof.EllTwoGaussian.ae_memℓp_productGaussian",
+  "PhysProof.EllTwoGaussian.toEll2",
+  "PhysProof.EllTwoGaussian.toEll2_apply",
+  "PhysProof.EllTwoGaussian.partialEll2",
+  "PhysProof.EllTwoGaussian.continuous_partialEll2",
+  "PhysProof.EllTwoGaussian.tendsto_partialEll2",
+  "PhysProof.EllTwoGaussian.aemeasurable_toEll2",
+  "PhysProof.EllTwoGaussian.ell2Gaussian",
+  "PhysProof.EllTwoGaussian.isProbabilityMeasure_ell2Gaussian",
+  "PhysProof.EllTwoGaussian.coe_le_tsum",
+  "PhysProof.EllTwoGaussian.diag_memℓp",
+  "PhysProof.EllTwoGaussian.diagCovariance",
+  "PhysProof.EllTwoGaussian.diagCovariance_apply",
+  "PhysProof.EllTwoGaussian.hasSum_inner_diagCovariance",
+  "PhysProof.EllTwoGaussian.diagCovariance_pos",
+  "PhysProof.EllTwoGaussian.diagCovariance_symm",
+  "PhysProof.EllTwoGaussian.inner_basisVec_diagCovariance",
+  "PhysProof.EllTwoGaussian.hasSum_trace_diagCovariance",
+  "PhysProof.EllTwoGaussian.integral_exp_partialSum",
+  "PhysProof.EllTwoGaussian.charFun_ell2Gaussian",
+  "PhysProof.EllTwoGaussian.gaussianCharFunctionHolds_ell2",
+  "PhysProof.EllTwoGaussian.ell2GaussianShift",
+  "PhysProof.EllTwoGaussian.isProbabilityMeasure_ell2GaussianShift",
+  "PhysProof.EllTwoGaussian.gaussianCharFunctionHolds_ell2_shift",
+  "PhysProof.EllTwoGaussian.eq_ell2Gaussian_of_gaussianCharFunctionHolds",
+  "PhysProof.EllTwoGaussian.nnnorm_sq_eq_tsum",
+  "PhysProof.EllTwoGaussian.lintegral_nnnorm_sq_ell2Gaussian",
+  "PhysProof.GaussianCharFunctionHolds.map_inner_eq_gaussianReal",
+  "PhysProof.GaussianCharFunctionHolds.mgf_identity",
+  "PhysProof.GaussianMeasure.ofCharFun",
+  "PhysProof.EllTwoGaussian.ell2GaussianMeasure",
+  "PhysProof.EllTwoGaussian.ell2GaussianMeasure_measure",
+  "PhysProof.EllTwoGaussian.ell2GaussianMeasure_covariance",
+  "PhysProof.EllTwoGaussian.ell2GaussianMeasure_mean",
+  "PhysProof.EllTwoGaussian.ell2GaussianMeasureShift",
+  "PhysProof.EllTwoGaussian.ell2Gaussian_map_add_covariance",
+  "PhysProof.EllTwoGaussian.ell2Gaussian_map_add_covariance_absolutelyContinuous",
+  "PhysProof.EllTwoGaussian.tendsto_charFun_basisVec",
+  "PhysProof.GaussianCharFunctionHolds.tendsto_inner_basisVec_covariance_ell2",
+  "PhysProof.EllTwoGaussian.not_gaussianCharFunctionHolds_id",
+  "PhysProof.EllTwoGaussian.not_gaussianCharFunctionHolds_dirac",
+  "PhysProof.EllTwoGaussian.charFun_ell2Gaussian_ne_flipped",
+  "PhysProof.EllTwoGaussian.geomVariance",
+  "PhysProof.EllTwoGaussian.summable_geomVariance"
+ ],
+ "root_import": "PhysProof.Analysis.FunctionalIntegral.EllTwoGaussian",
+ "premise_verification": {
+  "item_evidence": "confirmed: GaussianMeasure.lean GaussianCharFunctionHolds.placeholder_unconditional requires [FiniteDimensional ℝ H]; the only GaussianMeasure in the tree was trivialGaussianMeasure (Dirac); GaussianMeasure.lean header lists existence with prescribed trace-class covariance as not claimed",
+  "in_house_grep": "no existing lp/ℓ² Gaussian, no MeasurableSpace instance on lp (fun _ : ℕ => ℝ) 2 in PhysProof or Mathlib, no mgf-from-charFun lemma",
+  "mathlib_grep": "Measure.infinitePi + integral_restrict_infinitePi + charFun_gaussianReal + lp.hasSum_single/hasSum_inner exist; no Hilbert-space Gaussian on lp in Mathlib",
+  "concrete_case": "v_n = 2^-n instantiated; degenerate model v = 0 is consistent (product of Dirac masses, charFun 1)",
+  "circularity_conditional_form": "hypothesis is only Summable v; conclusion is the concrete charFun identity, not a repackaged hypothesis"
+ },
+ "limitations": [
+  "Only diagonal covariances in the standard basis of l2(N,R); the spectral reduction of a general positive self-adjoint trace-class operator on a separable Hilbert space to this case is not formalized.",
+  "Trace class is expressed as Summable v plus hasSum_trace_diagCovariance; Mathlib has no trace-class operator ideal.",
+  "Necessity proved only in weak form (<e_n, C e_n> -> 0 for any Gaussian charFun on l2), which excludes identity covariance; full Sazonov necessity (Gaussian on l2 forces trace class) is not proved.",
+  "toEll2 is proved only a.e.-measurable; total measurability is not claimed.",
+  "Adds global MeasurableSpace (borel), BorelSpace and SeparableSpace instances on lp (fun _ : N => R) 2; a later module defining a different measurable structure on that type would conflict.",
+  "Physics reading (free field on a box) is docstring context only; on L^2 of a d-dim box the free covariance is trace class only for d = 1."
+ ],
+ "uncertainty": "Low for the Lean content (pure kernel, single file, checked against main's build with lakefile options). Integration risk: the global instances on lp (fun _ => R) 2 and the names PhysProof.GaussianCharFunctionHolds.{map_inner_eq_gaussianReal, mgf_identity, tendsto_inner_basisVec_covariance_ell2} and PhysProof.GaussianMeasure.ofCharFun live in namespaces owned by GaussianMeasure.lean; no clash exists at base b5e30e24c.",
+ "events_emitted": 9
+}

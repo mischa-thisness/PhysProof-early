@@ -100,7 +100,10 @@ One-line answer: for every summable `v : ℕ → ℝ≥0` there is a probability
 
 A free Euclidean field on a finite box, expanded in the eigenbasis of its covariance
 `(−Δ + m²)⁻¹`, is a diagonal Gaussian of exactly this kind whenever that covariance is trace
-class on the chosen Hilbert space. Before this module the only `GaussianMeasure` in the tree
+class on the chosen Hilbert space. On `L²` of a `d`-dimensional box the eigenvalues
+`1/(μₙ + m²)` are summable only for `d = 1`; for `d ≥ 2` the field is a diagonal trace-class
+Gaussian only in the coordinates of a negative Sobolev space `H^{−s}`, `s > d/2 − 1` (a
+weighted `ℓ²`). That reading is context, not a Lean statement. Before this module the only `GaussianMeasure` in the tree
 was the Dirac mass (`trivialGaussianMeasure`) and the only `GaussianCharFunctionHolds`
 existence theorem required `FiniteDimensional`. Here the structure is inhabited by a
 non-degenerate infinite-dimensional measure, so the Cameron–Martin theorem of
@@ -255,8 +258,9 @@ theorem ae_memℓp_productGaussian (v : ℕ → ℝ≥0) (hv : Summable v) :
 
 open Classical in
 /-- The embedding of sequence space into `ℓ²`: the identity on square-summable sequences,
-    `0` on the rest. Not measurable as a total map in any useful sense we need; what is
-    proved is almost-everywhere measurability under `productGaussian v` for summable `v`. -/
+    `0` on the rest. Measurability of this total map is not proved here; what is proved, and
+    all that the construction uses, is almost-everywhere measurability under
+    `productGaussian v` for summable `v` (`aemeasurable_toEll2`). -/
 def toEll2 (y : ℕ → ℝ) : Ell2 := if h : Memℓp y 2 then ⟨y, h⟩ else 0
 
 lemma toEll2_apply {y : ℕ → ℝ} (hy : Memℓp y 2) (n : ℕ) :
