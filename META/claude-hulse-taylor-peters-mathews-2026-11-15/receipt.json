@@ -8,28 +8,34 @@
  "files": [
   {
    "path": "PhysProof/Validation/CosmologyGravity/HulseTaylorPetersMathews.lean",
-   "sha256": "0fee6bece3786dea5ce917e2ca55998bb8a2e0f0c067c51412c2930a73165ecf",
-   "lines": 1068
+   "sha256": "96b49a07bd7e7a7b7cdf78ef79aab9b2903e65057e4606bce3186c7d8d8c07db",
+   "lines": 1114
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hulse-taylor-peters-mathews-2026-11-15 PhysProof/Validation/CosmologyGravity/HulseTaylorPetersMathews.lean",
    "exit_code": 0,
-   "output_tail": "  |hulseTaylorPbdotIntr / hulseTaylorPbdotGR - ↑hulse_taylor_ratio.value| < ↑hulse_taylor_ratio.uncertainty ∧\n    hulseTaylorPbdotIntr / hulseTaylorPbdotGR ∈ hulse_taylor_ratio.interval\nPhysProof.hulse_taylor_ratio_central_needs_rounding_edge {p : ℝ} (hp : 99825 / 10 ^ 5 ≤ p / hulseTaylorPbdotGR) :\n  p < -(23984 / 10 ^ 16)\nPhysProof.hulseTaylor_printedMasses_miss_printed_pbdotGR :\n  -(240258 / 10 ^ 17) < petersMathewsPbdot hulseTaylorTsun hulseTaylorPb hulseTaylorEcc (1438 / 1000) (1390 / 1000)\nPhysProof.hulseTaylorTsun_matches_sunGravParam :\n  |hulseTaylorTsun - ↑sunGravParam_m3_s2 / ↑speedOfLight_m_s ^ 3| < 2 / 10 ^ 15",
-   "note": "The output has no error, warning or sorry. All 22 assert_pure_kernel guards elaborate; each throws on any non-standard axiom. The printed output is the #check block."
+   "output_tail": "PhysProof.hulse_taylor_ratio_matches_derived_pbdot :\n  |hulseTaylorPbdotIntr / hulseTaylorPbdotGR - ↑hulse_taylor_ratio.value| < ↑hulse_taylor_ratio.uncertainty ∧\n    hulseTaylorPbdotIntr / hulseTaylorPbdotGR ∈ hulse_taylor_ratio.interval\nPhysProof.hulse_taylor_derived_ratio_gr_offset :\n  12 / 10 * ↑hulse_taylor_ratio.uncertainty < 1 - hulseTaylorPbdotIntr / hulseTaylorPbdotGR ∧\n    1 - hulseTaylorPbdotIntr / hulseTaylorPbdotGR < 121 / 100 * ↑hulse_taylor_ratio.uncertainty\nPhysProof.hulse_taylor_ratio_central_needs_rounding_edge {p : ℝ} (hp : 99825 / 10 ^ 5 ≤ p / hulseTaylorPbdotGR) :\n  p < -(23984 / 10 ^ 16)\nPhysProof.hulseTaylor_printedMasses_miss_printed_pbdotGR :\n  -(240258 / 10 ^ 17) < petersMathewsPbdot hulseTaylorTsun hulseTaylorPb hulseTaylorEcc (1438 / 1000) (1390 / 1000)\nPhysProof.hulseTaylorTsun_matches_sunGravParam :\n  |hulseTaylorTsun - ↑sunGravParam_m3_s2 / ↑speedOfLight_m_s ^ 3| < 2 / 10 ^ 15",
+   "note": "Repair round re-run after the docstring edits and the new theorem. The output has no error, warning or sorry. All 26 assert_pure_kernel guards elaborate; each throws on any non-standard axiom. The printed output is the #check block. (Earlier records said 22 guards: that was the count at 4e85d270d; 7d323fbef added 3 and the repair round 1.)"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hulse-taylor-peters-mathews-2026-11-15 .scratch-work/HTAxioms.lean  (the module plus '#print axioms' for all 56 theorems; untracked scratch)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hulse-taylor-peters-mathews-2026-11-15 .scratch-work/HTAxioms2.lean  (the repaired module plus #print axioms for all 57 theorems; untracked scratch)",
    "exit_code": 0,
-   "output_tail": "'PhysProof.hulseTaylor_printedMasses_pbdot_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.hulseTaylor_printedMasses_miss_printed_pbdotGR' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.hulseTaylorTsun_matches_sunGravParam' depends on axioms: [propext, Classical.choice, Quot.sound]",
-   "note": "All 56 theorems print [propext, Classical.choice, Quot.sound]."
+   "output_tail": "'PhysProof.hulse_taylor_ratio_central_reachable_within_rounding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.hulseTaylor_printedMasses_pbdot_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.hulseTaylor_printedMasses_miss_printed_pbdotGR' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.hulseTaylorTsun_matches_sunGravParam' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "note": "All 57 theorems print [propext, Classical.choice, Quot.sound] (one line wraps in the output)."
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hulse-taylor-peters-mathews-2026-11-15 .scratch-work/HTMutants.lean  (the module plus 5 mutants; untracked scratch)",
    "exit_code": 1,
    "output_tail": ".scratch-work/HTMutants.lean:1077:40: error: failed to prove positivity/nonnegativity/nonzeroness\n.scratch-work/HTMutants.lean:1085:18: error: linarith failed to find a contradiction\ncase right\nh1 : 99807 / 10 ^ 5 < hulseTaylorPbdotIntr / hulseTaylorPbdotGR\nh2 : hulseTaylorPbdotIntr / hulseTaylorPbdotGR < 99808 / 10 ^ 5\nhval : ↑hulse_taylor_ratio.value = 9983 / 10000\na✝ : 1 / 10 ^ 4 ≤ 9983 / 10000 - hulseTaylorPbdotIntr / hulseTaylorPbdotGR\n⊢ False\nfailed\n.scratch-work/HTMutants.lean:1095:18: error: linarith failed to find a contradiction\ncase right\nh1 : -(24026303 / 10 ^ 19) < hulseTaylorPbdotGR\nh2 : hulseTaylorPbdotGR < -(24026301 / 10 ^ 19)\nhf1 : 118568366881704 / 10 ^ 13 < petersMathewsEnhancement hulseTaylorEcc\nhf2 : petersMathewsEnhancement hulseTaylorEcc < 118568366881705 / 10 ^ 13\nhf : 0 < petersMathewsEnhancement hulseTaylorEcc\na✝ : -(24026301 / 10 ^ 19) * petersMathewsEnhancement hulseTaylorEcc ≤ hulseTaylorPbdotGR\n⊢ False\nfailed\n.scratch-work/HTMutants.lean:1101:18: error: linarith failed to find a contradiction\ncase left\nh1 : -(24026303 / 10 ^ 19) < hulseTaylorPbdotGR\nh2 : hulseTaylorPbdotGR < -(24026301 / 10 ^ 19)\na✝ : hulseTaylorPbdotGR ≤ -(24022 / 10 ^ 16)\n⊢ False\nfailed\n.scratch-work/HTMutants.lean:1108:2: error: linarith failed to find a contradiction\nh1 : -(24022 / 10 ^ 16) < petersMathewsPbdot hulseTaylorTsun hulseTaylorPb hulseTaylorEcc (1438 / 1000) (1390 / 1000)\nh2 : petersMathewsPbdot hulseTaylorTsun hulseTaylorPb hulseTaylorEcc (1438 / 1000) (1390 / 1000) < -(24020 / 10 ^ 16)\na✝ : -(240258 / 10 ^ 17) ≤ petersMathewsPbdot hulseTaylorTsun hulseTaylorPb hulseTaylorEcc (1438 / 1000) (1390 / 1000)\n⊢ False\nfailed",
-   "note": "Failure was expected: all 5 mutants are rejected (see controls M1-M5)."
+   "note": "Original round, file at 7d323fbef contents. Failure was expected: all 5 mutants are rejected (see controls M1-M5)."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-hulse-taylor-peters-mathews-2026-11-15 .scratch-work/HTMutants2.lean  (the repaired module plus repair-round mutants R1 and R2; untracked scratch)",
+   "exit_code": 1,
+   "output_tail": "PhysProof.hulse_taylor_ratio_central_needs_rounding_edge {p : ℝ} (hp : 99825 / 10 ^ 5 ≤ p / hulseTaylorPbdotGR) :\n  p < -(23984 / 10 ^ 16)\nPhysProof.hulseTaylor_printedMasses_miss_printed_pbdotGR :\n  -(240258 / 10 ^ 17) < petersMathewsPbdot hulseTaylorTsun hulseTaylorPb hulseTaylorEcc (1438 / 1000) (1390 / 1000)\nPhysProof.hulseTaylorTsun_matches_sunGravParam :\n  |hulseTaylorTsun - ↑sunGravParam_m3_s2 / ↑speedOfLight_m_s ^ 3| < 2 / 10 ^ 15\n.scratch-work/HTMutants2.lean:1126:2: error: linarith failed to find a contradiction\nh1 : 99807 / 10 ^ 5 < hulseTaylorPbdotIntr / hulseTaylorPbdotGR\nh2 : hulseTaylorPbdotIntr / hulseTaylorPbdotGR < 99808 / 10 ^ 5\nhunc : ↑hulse_taylor_ratio.uncertainty = 16 / 10000\na✝ : 16 / 10000 ≤ 1 - hulseTaylorPbdotIntr / hulseTaylorPbdotGR\n⊢ False\nfailed\n.scratch-work/HTMutants2.lean:1134:46: error: failed to prove positivity/nonnegativity/nonzeroness",
+   "note": "Failure was expected. R1 (GR within one stored uncertainty of the derived ratio) fails in linarith. R2 (pkMasses_unique without m2 > 0) fails at positivity; it repeats M1 and is not counted as a new control."
   }
  ],
  "axioms": {
@@ -288,6 +294,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "PhysProof.hulse_taylor_derived_ratio_gr_offset": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "PhysProof.hulse_taylor_ratio_central_needs_rounding_edge": [
    "propext",
    "Classical.choice",
@@ -362,6 +373,18 @@
    "kind": "numerical observation (floating point, not Lean)",
    "expected": "A different 'yr' convention should not reproduce the paper.",
    "observed": "365.2422 d gives Pbdot_GR = -2.402757e-12, outside -2.40263 +- 0.00005. 365.25 d gives -2.4026302e-12."
+  },
+  {
+   "name": "R1 mutant_R1_gr_within_1sigma_of_derived",
+   "kind": "mutant (claim GR ratio 1 lies within one stored uncertainty of the derived ratio; the misreading in the explain event)",
+   "expected": "fails",
+   "observed": "error: linarith failed to find a contradiction; h1 : 99807 / 10 ^ 5 < hulseTaylorPbdotIntr / hulseTaylorPbdotGR, h2 : ... < 99808 / 10 ^ 5, a : 16 / 10000 <= 1 - hulseTaylorPbdotIntr / hulseTaylorPbdotGR |- False"
+  },
+  {
+   "name": "real-cube-root counterexample to \"Eq. 16 forces M > 0\"",
+   "kind": "numerical observation (floating point, not Lean): .scratch-work/cuberoot_mirror.py",
+   "expected": "a solution of Eqs. 16-17 with M < 0 and m2 > 0 exists when (m1+m2)^(2/3) is read as a real cube root squared",
+   "observed": "positive root: m1 = 1.43786456681  m2 = 1.39049574349\nreal-cube-root solution: m1 = -7.04721636409  m2 = 4.21885605379  M = -2.8283603103\n  eq16 rel. residual: 1.7693e-16\n  eq17 rel. residual: -1.0069e-15\n  under Mathlib rpow, eq16 at that point / omdot = -0.5"
   }
  ],
  "declarations": [
@@ -440,6 +463,7 @@
   "PhysProof.hulseTaylorPbdotIntr_eq",
   "PhysProof.hulseTaylor_derived_ratio_mem",
   "PhysProof.hulse_taylor_ratio_matches_derived_pbdot",
+  "PhysProof.hulse_taylor_derived_ratio_gr_offset",
   "PhysProof.hulse_taylor_ratio_central_needs_rounding_edge",
   "PhysProof.hulse_taylor_ratio_central_reachable_within_rounding",
   "PhysProof.hulseTaylor_printedMasses_pbdot_mem",
@@ -468,10 +492,28 @@
   "The derived ratio is 0.99807, not the stored 0.9983. A ratio of at least 0.99825 requires the unrounded intrinsic decay to be below -2.3984e-12, the top tenth of the rounding window of the printed -2.398 (proved). Which unrounded value the authors used is not known. The stored ratio is not edited.",
   "The values were checked against the arXiv accepted manuscript v1, not the typeset ApJ version.",
   "The rate is leading-order (quadrupole) GR only; higher-PN radiation reaction is not included.",
-  "pkMasses_unique excludes m1+m2 < 0 through Mathlib's rpow convention for negative bases (a cos(2 pi/3) factor). Physically, a negative total mass is excluded anyway.",
+  "pkMasses_unique and periastronAdvanceGR_totalMass_pos exclude m1+m2 < 0 only through Mathlib's rpow convention for a negative base (a cos(2 pi/3) = -1/2 factor). With a real cube root, (m1+m2)^(2/3) > 0 for m1+m2 < 0, and on the WH2016 data Eqs. 16-17 have another exact solution with m2 > 0: M = -2.8284, m1 = -7.0472, m2 = 4.2189 (floating-point check, residuals 2e-16 and 1e-15; not a Lean theorem). Physically, M > 0 therefore remains an assumption; the module header and both docstrings now say so.",
   "No @dashboard or @experiment block was added; the header follows HawkingRadiatedEnergy.lean's plain module docstring. A new dashboard row would change a public benchmark count, which is for the integrator or Mischa to decide.",
-  "The pre-commit hook printed a non-blocking .sorry-db drift WARN. .sorry-db lies outside the owned paths and was not touched, and this module contains no sorry."
+  "The pre-commit hook printed a non-blocking .sorry-db drift WARN. .sorry-db lies outside the owned paths and was not touched, and this module contains no sorry.",
+  "The derived ratio 0.99807 lies inside the stored 0.9983 +- 0.0016. That does not put GR's ratio 1 within one uncertainty: hulse_taylor_derived_ratio_gr_offset proves 1.2 sigma < 1 - ratio < 1.21 sigma (sigma = 0.0016, the paper's uncertainty used as a yardstick, nothing propagated), and PrecisionGRTest's gr_prediction_not_mem_hulse_taylor_1sigma / hulse_taylor_gr_deviation_eq put 1 at 17/16 sigma above the stored 0.9983, inside 2 sigma.",
+  "emit.sh truncates every message at 600 characters. All nine original-round events were cut at 600, so their closing scope sentences are missing from the feed: the explain, connection, struggle and proved events among them. The repair-round events (error 528b3675, discovery 491cfe88, pattern 565bd3a9, proved a3cb46e6) were each checked under 600 characters and are stored whole."
  ],
- "uncertainty": "Low for the kernel results: everything elaborates and every axiom is standard. Medium-low for the transcription. The values were read from the pdftotext output of the fetched PDF. The closed-form chain independently reproduces the paper's printed m1 and m2 to 3 decimals and Pbdot_GR to 6 significant figures, which is a strong cross-check on the digits and the unit conventions. Remaining risk: the typeset journal version could differ from arXiv v1 in some digit; the two were not compared. One emitted audience event (connection) quoted a 21,000-light-year distance that does not come from this paper and was not verified; a later struggle event says so.",
- "events_emitted": 9
+ "uncertainty": "Low for the kernel results: everything elaborates and every axiom is standard. Medium-low for the transcription. The values were read from the pdftotext output of the fetched PDF. The closed-form chain independently reproduces the paper's printed m1 and m2 to 3 decimals and Pbdot_GR to 6 significant figures, which is a strong cross-check on the digits and the unit conventions. Remaining risk: the typeset journal version could differ from arXiv v1 in some digit; the two were not compared. Feed record: the original connection event (3aa55706) quoted a 21,000-light-year distance that is not from WH2016 and was not verified, and the explain event (236d2c7d) said the measured rate agreed 'within its error bar', which a reader takes as GR within 1 sigma. No original-round event corrected either: the struggle event (ec5b0ff4) was cut at 600 characters and never mentions the distance, so an earlier version of this receipt was wrong to say it did. The repair-round error event 528b3675-1dfd-4aa2-95b9-2137c1a463a3 corrects both: the distance is unverified and not from WH2016, GR's ratio 1 sits 1.06 sigma above the stored ratio (inside 2 sigma) and 1.2 sigma above the derived one, the formulas are cited, and only central values are used.",
+ "events_emitted": 13,
+ "repair_round": {
+  "base_commit": "72b6a5430aaf2741dac5de5d2118c650c51fef29",
+  "issues_fixed": [
+   "major (claims): receipt said a later struggle event corrected the unverified 21,000-light-year distance; no stored event did (600-character truncation). Fixed by error event 528b3675 (487 characters, stored whole) and a rewritten uncertainty field.",
+   "minor (claims): explain event's 'within its error bar' read as GR within 1 sigma. Fixed in event 528b3675 and by the new theorem hulse_taylor_derived_ratio_gr_offset plus a header clarification.",
+   "minor (claims): 'no sign is assumed for m1' / 'Eq. 16 forces M > 0' depends on Mathlib's rpow convention. Header bullet, pkMasses_unique and periastronAdvanceGR_totalMass_pos docstrings now carry the caveat; limitation rewritten; discovery event 491cfe88.",
+   "minor (kernel/records): guard count 22 was stale (25 at 72b6a5430, 26 after the repair round). Fixed in checks[0].note; pattern event 565bd3a9."
+  ],
+  "statements_changed": "None. No existing theorem statement or definition changed; one theorem was added (hulse_taylor_derived_ratio_gr_offset) and four docstring passages were extended.",
+  "events": [
+   "528b3675-1dfd-4aa2-95b9-2137c1a463a3 (error, depth 1)",
+   "491cfe88-0227-4975-821c-a4bf68e067b0 (discovery)",
+   "565bd3a9-e9c2-43e5-86d6-25699162d552 (pattern)",
+   "a3cb46e6-cf52-4756-9d00-b3287c5f7096 (proved)"
+  ]
+ }
 }

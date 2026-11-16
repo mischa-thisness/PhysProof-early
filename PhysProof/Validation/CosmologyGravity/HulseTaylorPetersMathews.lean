@@ -31,8 +31,14 @@ from the orbital measurables alone; here the kernel checks the algebra).
 
 * `pkMasses_solve_postKeplerian`, `pkMasses_unique`: for any `T_⊙, P_b > 0`,
   `0 < e < 1`, `⟨ω̇⟩ > 0`, `γ ≥ 0`, the closed-form masses solve Eqs. 16–17
-  exactly, and they are the only solution with a positive companion mass (no
-  sign is assumed for `m₁`). The companion-mass hypothesis is necessary:
+  exactly, and they are the only solution with a positive companion mass. No
+  sign is assumed for `m₁`, but only because Eq. 16 forces `M = m₁ + m₂ > 0`
+  under Mathlib's `rpow` convention for a negative base, which multiplies by
+  `cos(2π/3) = −1/2`. With a real cube root, `(m₁+m₂)^(2/3)` is positive for
+  `M < 0`, and on the WH2016 data Eqs. 16–17 then have another exact solution
+  with `m₂ > 0`: `M ≈ −2.828`, `m₁ ≈ −7.047`, `m₂ ≈ 4.219` (a session-1061
+  floating-point check, not a theorem here). Physically, `M > 0` therefore
+  remains an assumption. The companion-mass hypothesis is necessary:
   `pkMasses_mirror_solve` gives a second solution with `m₂ < 0`.
 * `petersMathewsPbdot_pk`, `hulseTaylorPbdotGR_Tsun_independent`: the
   reduction above, and the `T_⊙`-independence of the predicted rate.
@@ -44,7 +50,13 @@ from the orbital measurables alone; here the kernel checks the algebra).
   and `1.390` (`hulseTaylorMasses_round_to_printed`).
 * `hulse_taylor_ratio_matches_derived_pbdot`: the paper's intrinsic decay
   `−2.398 × 10⁻¹²` divided by the derived rate lies in `(0.99807, 0.99808)`,
-  inside the stored 1σ interval `0.9983 ± 0.0016`.
+  inside the stored 1σ interval `0.9983 ± 0.0016`. This places the derived
+  ratio inside the stored measurement's interval. It does not place GR's
+  ratio `1` within one uncertainty: `hulse_taylor_derived_ratio_gr_offset`
+  puts `1` between `1.2` and `1.21` stored uncertainties above the derived
+  ratio, and PrecisionGRTest's `gr_prediction_not_mem_hulse_taylor_1sigma` and
+  `hulse_taylor_gr_deviation_eq` put it `17/16` of one above the stored
+  `0.9983`, inside 2σ.
 * `hulse_taylor_ratio_central_needs_rounding_edge` and
   `hulse_taylor_ratio_central_reachable_within_rounding`: the derived ratio is
   `0.99807`, not the stored `0.9983`. A ratio of at least `0.99825` needs an
@@ -356,7 +368,13 @@ theorem pkMasses_solve_postKeplerian {Tsun Pb e omdot gam : ℝ} (hT : 0 < Tsun)
 /-- A positive periastron advance forces a positive total mass. For
     `m₁ + m₂ < 0` the real power `(m₁+m₂)^(2/3)` is negative (Mathlib's `rpow`
     of a negative base carries the factor `cos(2π/3) = −1/2`), and for
-    `m₁ + m₂ = 0` it vanishes; either way Eq. 16 cannot equal `⟨ω̇⟩ > 0`. -/
+    `m₁ + m₂ = 0` it vanishes; either way Eq. 16 cannot equal `⟨ω̇⟩ > 0`.
+
+    **Convention dependence.** This lemma is a fact about Mathlib's `rpow`, not
+    about physics. With a real cube root, `(m₁+m₂)^(2/3)` is positive for
+    `m₁ + m₂ < 0`, and the lemma fails: on the WH2016 data the point
+    `M ≈ −2.828`, `m₁ ≈ −7.047`, `m₂ ≈ 4.219` solves Eqs. 16–17 (floating-point
+    check in session 1061, not a theorem here). -/
 theorem periastronAdvanceGR_totalMass_pos {Tsun Pb e omdot m1 m2 : ℝ} (hT : 0 < Tsun)
     (hPb : 0 < Pb) (he : e ^ 2 < 1) (hom : 0 < omdot)
     (h16 : periastronAdvanceGR Tsun Pb e m1 m2 = omdot) : 0 < m1 + m2 := by
@@ -380,7 +398,11 @@ theorem periastronAdvanceGR_totalMass_pos {Tsun Pb e omdot m1 m2 : ℝ} (hT : 0 
 /-- **Uniqueness of the post-Keplerian masses.** Any masses with `m₂ > 0` that
     satisfy Eqs. 16 and 17 for the given `⟨ω̇⟩, γ` are the closed forms. No
     sign is assumed for `m₁`: Eq. 16 forces `m₁ + m₂ > 0`
-    (`periastronAdvanceGR_totalMass_pos`). The hypothesis `m₂ > 0` does work:
+    (`periastronAdvanceGR_totalMass_pos`), but only under Mathlib's `rpow`
+    convention for negative bases. With a real cube root, a solution with
+    `m₁ + m₂ < 0` and `m₂ > 0` exists on the WH2016 data (`m₁ ≈ −7.047`,
+    `m₂ ≈ 4.219`, a floating-point check, not a theorem here), so physically
+    `M > 0` remains an assumption. The hypothesis `m₂ > 0` does work:
     Eq. 17 is a quadratic in `X = m₂/M` whose other root `−1 − X` gives a second
     solution with negative companion mass (`pkMasses_mirror_solve`). So the
     predicted `Ṗ_b` is a function of the measurements once the companion mass is
@@ -878,6 +900,28 @@ theorem hulse_taylor_ratio_matches_derived_pbdot :
     rw [hval, hunc]
     constructor <;> linarith
 
+/-- **What "inside the stored interval" does not say.** GR predicts the ratio
+    `1`. The derived ratio lies between `1.2` and `1.21` stored uncertainties
+    below it: `1.2 σ < 1 − ratio < 1.21 σ` with `σ = 0.0016`. So the derived
+    ratio is consistent with the stored measurement
+    (`hulse_taylor_ratio_matches_derived_pbdot`), but GR's `1` is not within
+    one stored uncertainty of it; it is within two. This matches
+    PrecisionGRTest, where `gr_prediction_not_mem_hulse_taylor_1sigma` and
+    `hulse_taylor_gr_deviation_eq` put `1` at `17/16 σ` above the stored
+    `0.9983`. The stored `σ` is the paper's uncertainty on its own ratio; it
+    is used here as the yardstick for the derived ratio, and no uncertainty is
+    propagated. -/
+theorem hulse_taylor_derived_ratio_gr_offset :
+    12 / 10 * (hulse_taylor_ratio.uncertainty : ℝ) <
+        1 - hulseTaylorPbdotIntr / hulseTaylorPbdotGR ∧
+      1 - hulseTaylorPbdotIntr / hulseTaylorPbdotGR <
+        121 / 100 * (hulse_taylor_ratio.uncertainty : ℝ) := by
+  obtain ⟨h1, h2⟩ := hulseTaylor_derived_ratio_mem
+  have hunc : (hulse_taylor_ratio.uncertainty : ℝ) = 16 / 10000 := by
+    simp [hulse_taylor_ratio]
+  rw [hunc]
+  constructor <;> linarith
+
 /-- **Why the computed ratio is `0.99807`, not the stored `0.9983`.** Any
     intrinsic decay `p` whose ratio to the computed prediction is at least
     `0.99825`, the smallest value that rounds to `0.9983`, satisfies
@@ -1033,6 +1077,7 @@ example :
 #check hulseTaylorPbdot_of_postKeplerian
 #check hulseTaylorMasses_round_to_printed
 #check hulse_taylor_ratio_matches_derived_pbdot
+#check hulse_taylor_derived_ratio_gr_offset
 #check hulse_taylor_ratio_central_needs_rounding_edge
 #check hulseTaylor_printedMasses_miss_printed_pbdotGR
 #check hulseTaylorTsun_matches_sunGravParam
@@ -1059,6 +1104,7 @@ assert_pure_kernel hulseTaylorMasses_round_to_printed
 assert_pure_kernel hulseTaylorMasses_solve_postKeplerian
 assert_pure_kernel hulseTaylorPbdot_of_postKeplerian
 assert_pure_kernel hulse_taylor_ratio_matches_derived_pbdot
+assert_pure_kernel hulse_taylor_derived_ratio_gr_offset
 assert_pure_kernel hulse_taylor_ratio_central_needs_rounding_edge
 assert_pure_kernel hulse_taylor_ratio_central_reachable_within_rounding
 assert_pure_kernel hulseTaylor_printedMasses_pbdot_mem
