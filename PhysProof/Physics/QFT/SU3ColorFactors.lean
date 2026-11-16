@@ -88,7 +88,7 @@ the Fierz completeness relation, instead of being stated as formulas in `N`.
 * `killingForm_e8_matrix` — the full `8 × 8` Killing matrix of the project's structure-constant
   `su(3)` (`KillingForm.killingForm`): `-3 δₐ_b` on `e₀ … e₆`, `-9` on `e₇`, zero off the
   diagonal. `killingForm_eq_six_trace` identifies it with `6 · tr(Xₐ X_b)` for the
-  anti-Hermitian matrices `Xₐ = -(i/2) λₐ` that realise `e8 a` under the matrix bridge
+  anti-Hermitian matrices `Xₐ = -(i/2) gmₐ` that realise `e8 a` under the matrix bridge
   `gellMannMatrix_bracket_eq`, which gives `C_A = 3` a second time, from structure constants.
 * Negative controls: `naive_rescaled_casimir_not_scalar` (forgetting the `√3` makes `∑ Tₐ Tₐ`
   not even a multiple of `1`), `su3_fierz_needs_singlet_term`,
@@ -452,10 +452,14 @@ theorem su3AntiHermitian_bracket (b c : Fin 8) :
   linear_combination (Complex.I * (gellMann a b c : ℂ) / 2) * hI
 
 /-- **`K = 6 tr`: the Killing form is `2N` times the trace form, at `N = 3`.**
-    `K(eₐ, e_b) = 6 · tr(Xₐ X_b)` for every pair, with `Xₐ = -(i/2) λₐ` the matrices that
-    realise `e8 a`. Since `tr(Xₐ X_b) = -(1/2) tr(Tₐ' T_b')` in the unit-normalised basis,
-    this is `K = -C_A · (Gram)` with `C_A = 3`: the structure constants give `C_A = 3` a second
-    way, independent of the Fierz route. -/
+    `K(eₐ, e_b) = 6 · tr(Xₐ X_b)` for every pair, with `Xₐ = -(i/2) gmₐ` the matrices that
+    realise `e8 a` (`su3AntiHermitian_bracket`). Since
+    `tr(Xₐ X_b) = -(1/4) tr(gmₐ gm_b) = -(1/2) Gₐ_b` with `G = diag(1, …, 1, 3)` (the `3` is the
+    `√3` rescaling of `e₇`), this reads `K = -3 G`. On directions normalised to `T_F = 1/2`
+    (`G = 1`) the Killing form is `-3 δₐ_b`: minus the adjoint Dynkin index, which equals `C_A`
+    because the adjoint representation has dimension `dim su(3) = 8`. So the structure
+    constants give `C_A = 3` a second way, independent of the Fierz route; that last
+    index-equals-Casimir step is standard and is not formalised here. -/
 theorem killingForm_eq_six_trace (a b : Fin 8) :
     ((GaugeLieAlgebra.killingForm (e8 a) (e8 b) : ℝ) : ℂ) =
       6 * (su3AntiHermitian a * su3AntiHermitian b).trace := by
