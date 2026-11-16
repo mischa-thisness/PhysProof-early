@@ -17,6 +17,11 @@
       "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-uniqueness-2026-11-16 PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceUniqueness.lean",
       "exit_code": 0,
       "output_tail": "no errors, no warnings; 10 #print axioms lines all [propext, Classical.choice, Quot.sound]; 27 assert_pure_kernel guards pass"
+    },
+    {
+      "command": "git log --oneline -1 (module commit)",
+      "exit_code": 0,
+      "output_tail": "2bcd9de96 Imaginary time fixes the spectrum: a cone-carried finite measure is determined by its Euclidean Laplace transform"
     }
   ],
   "axioms": {
@@ -154,5 +159,6 @@
     "support_hypothesis_load_bearing_uniqueness refutes the statement as written in the Bochner convention (divergent integral = 0); it says nothing about conventions assigning the divergent integral another value."
   ],
   "uncertainty": "Low for the Lean content: the file elaborates against main d1e7780fc with no warnings and every public theorem is assert_pure_kernel-guarded. The heavier import (GaussianCylindrical, which pulls Minlos) was chosen to reuse the in-house measure_ext_of_dotProduct; the integrator may prefer Mathlib's Measure.ext_of_charFunDual to keep this layer-1 module lighter. Root import not yet added (integrator's job).",
-  "events_emitted": 3
+  "events_emitted": 10,
+  "events_note": "10 authored live-feed events (strategy, insight, code, counterexample, discovery, proved, explain, connection, struggle, pattern); the dashboard added one automatic figure event after proved."
 }
