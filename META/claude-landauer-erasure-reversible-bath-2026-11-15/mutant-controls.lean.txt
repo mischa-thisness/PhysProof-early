@@ -69,3 +69,24 @@ theorem mutant_heat_any_beta {S B : Type*} [Fintype S] [Fintype B] [Nonempty B] 
   have h := landauer_entropy_heat_bound β E U p
   rw [ge_iff_le, div_le_iff₀ (by positivity)]
   linarith
+
+-- M9 (review round 2): infinite_temperature_only_half at β = 1 instead of β = 0,
+-- same proof script. Must fail (the swap at β = 1 with energies 0 and log 3 has
+-- error 1/4, swap_concrete_error), so the restriction to β = 0 is load-bearing.
+theorem mutant_only_half_any_beta {B : Type*} [Fintype B] [Nonempty B] (E : B → ℝ)
+    (U : (Bool × B) ≃ (Bool × B)) :
+    erasureError U fairCoin (gibbs 1 E) = 1 / 2 := by
+  have hc : (0 : ℝ) < Fintype.card B := by exact_mod_cast Fintype.card_pos
+  have hg : ∀ b, (gibbs 1 E).prob b = 1 / (Fintype.card B : ℝ) := by
+    intro b
+    simp [gibbs, partition]
+  have hz : ∀ b, (finalJoint U fairCoin (gibbs 1 E)).prob (true, b) =
+      1 / 2 * (1 / (Fintype.card B : ℝ)) := by
+    intro b
+    show fairCoin.prob (U.symm (true, b)).1 * (gibbs 1 E).prob (U.symm (true, b)).2 = _
+    rw [hg]
+    rfl
+  unfold erasureError
+  rw [FinDist.fst_prob, Finset.sum_congr rfl fun b _ => hz b, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul]
+  field_simp

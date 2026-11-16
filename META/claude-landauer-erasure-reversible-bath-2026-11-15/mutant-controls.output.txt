@@ -78,3 +78,12 @@ a✝ : 1 ≤ e
 ⊢ False
 failed
 .scratch-work/MutantControls.lean:70:33: error: failed to prove positivity/nonnegativity/nonzeroness
+.scratch-work/MutantControls.lean:80:66: error: unsolved goals
+B : Type u_1
+inst✝¹ : Fintype B
+inst✝ : Nonempty B
+E : B → ℝ
+U : Bool × B ≃ Bool × B
+hc : 0 < ↑(Fintype.card B)
+b : B
+⊢ Real.exp (-E b) / ∑ x, Real.exp (-E x) = (↑(Fintype.card B))⁻¹

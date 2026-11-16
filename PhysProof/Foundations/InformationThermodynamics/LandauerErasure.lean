@@ -24,8 +24,9 @@ end up more jumbled than before. A warm tray can only become more jumbled by
 taking in heat. The file proves that bill exactly. The heat in temperature
 units equals the disorder the coin lost, plus what the coin and marbles now
 share, plus how far the tray is pushed from its thermal shape. A coin left
-showing tails one time in four pays less than a perfectly reset coin. A
-finite warm tray can never make the coin perfectly reliable.
+showing tails one time in four can pay less than the kT ln 2 the slogan
+quotes for a perfect reset. A finite warm tray can never make the coin perfectly
+reliable.
 confidence: 78
 breaks: The coin-and-marbles box is classical and finite, so it says nothing about quantum baths or continuous motion. The analogy also hides that "heat" here means the tray's average energy rise; no claim is made about the work an external drive supplies, and no claim that any real device reaches the bound.
 -/
@@ -101,16 +102,20 @@ Exact erasure is impossible.
 * `swap_error_attained`, `fair_bit_attainable_errors` — every error strictly
   between `0` and `1` is attained exactly by the swap with a suitable
   two-level Gibbs bath, and for a fair bit with a two-level bath the errors
-  attained by bijective dynamics at any `β` are exactly `(0, 1)`. So the
-  impossibility is sharp at `0`. `approximate_erasure_reachable` is the
-  weaker corollary that errors arbitrarily close to `0` are reachable.
+  attained by some bijection at some real `β` (bath energies free) are
+  exactly `(0, 1)`. The `β` is chosen with the error: at a fixed `β = 0` the
+  bath is uniform and only `e = 1/2` occurs (`infinite_temperature_only_half`,
+  `attainable_errors_not_per_beta`). So the impossibility is sharp at `0`.
+  `approximate_erasure_reachable` is the weaker corollary that errors
+  arbitrarily close to `0` are reachable.
 * `swapEraser_witness`, `swap_concrete_reeb_wolf_terms` — the hypotheses are
   satisfiable with a strictly positive right-hand side, and each term of the
   identity is computed independently at the witness.
 * Controls: `naive_landauer_fails_imperfect_erasure`,
   `irreversible_reset_violates_bound`, `pure_bath_violates_bound`,
   `error_cap_hypothesis_needed`, `already_erased_control`,
-  `not_every_positive_error_reachable`, `heat_form_needs_positive_beta`.
+  `not_every_positive_error_reachable`, `attainable_errors_not_per_beta`,
+  `heat_form_needs_positive_beta`.
 
 ## Why this matters
 
@@ -581,9 +586,11 @@ theorem swap_error_attained (e : ℝ) (h0 : 0 < e) (h1 : e < 1) :
 
 /-- **The attainable errors are exactly `(0, 1)`.** For a fair bit and a
 two-level bath, an error `e` is attained by some bijection of `Bool × Bool` and
-some Gibbs bath (any real `β`, any energies) if and only if `0 < e < 1`. The
-forward direction is `exact_erasure_impossible_finite_bath` with
-`erasureError_lt_one`; the reverse is `swap_error_attained`. -/
+some Gibbs bath (with `β` and the energies chosen freely) if and only if
+`0 < e < 1`. The forward direction is `exact_erasure_impossible_finite_bath`
+with `erasureError_lt_one`; the reverse is `swap_error_attained`. The `β` is
+existential: at a fixed `β = 0` only `e = 1/2` occurs
+(`infinite_temperature_only_half`, `attainable_errors_not_per_beta`). -/
 theorem fair_bit_attainable_errors (e : ℝ) :
     (∃ (U : (Bool × Bool) ≃ (Bool × Bool)) (β : ℝ) (E : Bool → ℝ),
         erasureError U fairCoin (gibbs β E) = e) ↔ 0 < e ∧ e < 1 := by
@@ -726,6 +733,41 @@ theorem not_every_positive_error_reachable :
   have := (fair_bit_attainable_errors 1).1 (h 1 one_pos)
   exact lt_irrefl _ this.2
 
+/-- **At infinite temperature only `e = 1/2` occurs.** At `β = 0` the Gibbs bath
+is uniform for every energy function, so the initial joint law of a fair bit
+and the bath is uniform, every bijection leaves it uniform, and the bit ends
+at error `1/2`. This holds for any finite bath. -/
+theorem infinite_temperature_only_half [Nonempty B] (E : B → ℝ)
+    (U : (Bool × B) ≃ (Bool × B)) :
+    erasureError U fairCoin (gibbs 0 E) = 1 / 2 := by
+  have hc : (0 : ℝ) < Fintype.card B := by exact_mod_cast Fintype.card_pos
+  have hg : ∀ b, (gibbs 0 E).prob b = 1 / (Fintype.card B : ℝ) := by
+    intro b
+    simp [gibbs, partition]
+  have hz : ∀ b, (finalJoint U fairCoin (gibbs 0 E)).prob (true, b) =
+      1 / 2 * (1 / (Fintype.card B : ℝ)) := by
+    intro b
+    show fairCoin.prob (U.symm (true, b)).1 * (gibbs 0 E).prob (U.symm (true, b)).2 = _
+    rw [hg]
+    rfl
+  unfold erasureError
+  rw [FinDist.fst_prob, Finset.sum_congr rfl fun b _ => hz b, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul]
+  field_simp
+
+/-- **The attainable set is not `(0, 1)` at each `β` separately.** The reading
+"for each fixed `β`, every error in `(0, 1)` is attained" is false: at `β = 0`
+the error `1/4` is attained by no bijection and no energies
+(`infinite_temperature_only_half`). In `fair_bit_attainable_errors` the `β`
+is chosen together with the bijection and the energies. -/
+theorem attainable_errors_not_per_beta :
+    ¬ ∀ β e : ℝ, 0 < e → e < 1 → ∃ (U : (Bool × Bool) ≃ (Bool × Bool)) (E : Bool → ℝ),
+        erasureError U fairCoin (gibbs β E) = e := by
+  intro h
+  obtain ⟨U, E, hU⟩ := h 0 (1 / 4) (by norm_num) (by norm_num)
+  rw [infinite_temperature_only_half] at hU
+  norm_num at hU
+
 /-! ## Inline instances -/
 
 example : 1 * bathHeat binaryEnergy swapEraser fairCoin (gibbs 1 binaryEnergy) ≥
@@ -817,6 +859,8 @@ assert_pure_kernel erasureError_lt_one
 assert_pure_kernel swap_error_attained
 assert_pure_kernel fair_bit_attainable_errors
 assert_pure_kernel not_every_positive_error_reachable
+assert_pure_kernel infinite_temperature_only_half
+assert_pure_kernel attainable_errors_not_per_beta
 assert_pure_kernel binary_gibbs_prob_neg_one
 assert_pure_kernel heat_form_needs_positive_beta
 
