@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "ForwardConeLaplace",
+  "message": "Scratch module elaborates clean in ~3 s: coneLaplace mu z = integral exp(i q.z) dmu, HasFDerivAt on the open tube via hasFDerivAt_integral_of_dominated_of_fderiv_le with a.e. domination 4/a, ContinuousOn on the closed tube via continuousOn_of_dominated with bound 1, the boundary path x + i eps eta stays in the closed tube for any eta in the closed cone, and the smeared limit is plain dominated convergence with bound mu(univ)|g|. Fubini rewrites the boundary pairing as integral over q of the transform of g. No Fock import: the only project import is WightmanAxioms for forwardLightCone itself ||",
+  "timestamp": "2026-11-16T00:40:55.659532+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The proof never looks inside the spectrum; it only needs to know the spectrum stays in the cone and has finite total weight",
+  "analogy_conf": 85,
+  "event_id": "1b7d2229-d5c1-402f-9e03-061ba8da8401",
+  "session_id": "1061",
+  "investigation_id": "claude-forward-cone-laplace-boundary-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

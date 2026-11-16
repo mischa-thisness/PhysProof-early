@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "isotropic_ppn_gamma_iff_grr",
+  "message": "New: (dr/drho)^2/f(r(rho)) - (1 + 2 gamma M/rho) = o(M/rho) as rho -> infinity iff gamma = 1, proved by isLittleO_congr from the conformal identity on rho > M/2. Its control isotropic_grr_without_lapse_gamma_iff: (dr/drho)^2 alone, i.e. flat dr^2 pulled back, admits the same expansion iff gamma = 0, since (dr/drho)^2 = (1 - u^2/4)^2 has no linear term. Plus first_law_entropy_fails_at_zero_mass. Module: 69 declarations, all propext/Classical.choice/Quot.sound, 53 assert_pure_kernel guards, no linter warnings. || The thermometer now reads gravity's stretch through the one component where Schwarz",
+  "timestamp": "2026-11-16T01:34:38.917496+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The thermometer now reads gravity's stretch through the one component where Schwarzschild's 1/f actually sits; remove that factor and the dial reads zero, which shows the factor is doing the work.",
+  "analogy_conf": 80,
+  "event_id": "b25252df-db1c-45ca-a274-88d3adf3aac2",
+  "session_id": "1061",
+  "investigation_id": "claude-schwarzschild-isotropic-ppn-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

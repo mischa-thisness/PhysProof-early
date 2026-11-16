@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "NormedAtlasSpecialUnitary.su_existsUnique_horizontal",
+  "message": "Review caught a shape subtlety: su_existsUnique puts the SU(n) clause inside the exists-unique, so its uniqueness only ranges over lifts that are already in SU(n). New corollary su_existsUnique_horizontal splits the facts: uniqueness among ALL horizontal sections comes from the cover alone, and the trace, seam and det-one-start hypotheses put every such section in SU(n) in every chart. New control StartMutant.drop_start_refuted: on the SU(2) seam atlas with both atlas hypotheses in force, the section from diag(-1,1) has det -1 at t=0, so the start hypothesis does real work. 49 theorems, all [p",
+  "timestamp": "2026-11-16T01:34:50.870529+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A census that counts only residents who already hold a passport cannot tell you whether anyone else lives there; the new statement counts everybody first, then shows each one holds the passport.",
+  "analogy_conf": 78,
+  "event_id": "abffdd76-f8de-46cb-abad-e959dff4fdd7",
+  "session_id": "1061",
+  "investigation_id": "claude-normed-atlas-special-unitary-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

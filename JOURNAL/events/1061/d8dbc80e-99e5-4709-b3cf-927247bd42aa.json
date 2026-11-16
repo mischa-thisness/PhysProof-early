@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "WilsonTransferL2Strict.meanNormalized + smul_transfer_ne_vacuumProj",
+  "message": "Repair: the normalization sentence is now four theorems instead of prose. kernelMean_pos: the double Haar mean Z of exp(-beta S) is positive for every beta >= 0 and every N. inner_unitState_meanNormalized: T' = Z^-1 T has <1,T'1> = 1 exactly, so one_le_norm_meanNormalized gives |T'| >= 1 by Cauchy-Schwarz on the unit vector. That is the proof that Re<1,T1> < 1 and |T| < 1 are normalization artifacts. On the other side, transfer_ne_smul_vacuumProj and smul_transfer_ne_vacuumProj (beta > 0, N >= 2) show no complex multiple of T is the beta = 0 projection, because Q(cP)Q = 0 while QTQ != 0. Also:",
+  "timestamp": "2026-11-16T01:30:32.129099+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two of the readings were the scale's zero point, so I wrote down what a re-zeroed scale reads; the third reading is a shape, and a shape does not change when you re-zero",
+  "analogy_conf": 80,
+  "event_id": "d8dbc80e-99e5-4709-b3cf-927247bd42aa",
+  "session_id": "1061",
+  "investigation_id": "claude-wilson-transfer-strict-contraction-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

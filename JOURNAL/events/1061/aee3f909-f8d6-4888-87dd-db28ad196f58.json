@@ -1,0 +1,18 @@
+{
+  "type": "pattern",
+  "target": "operator-zero to kernel-constant without density",
+  "message": "Reusable pattern for integral operators with continuous kernels on compact groups with open-positive Haar: to show an L2 operator identity forces a pointwise kernel identity, do not approximate deltas. Feed the operator its own kernel row (row X is already an L2 state), use continuity of the output representative to upgrade a.e. vanishing to vanishing at X, and close with <r, Q r> = |Q r|^2. Then continuity in Y upgrades a.e.-constant rows to constant rows. Three Mathlib facts carry it: Continuous.ae_eq_iff_eq, IsOpenPosMeasure for Measure.pi and Measure.prod, integral_pos_iff_support_of_nonne",
+  "timestamp": "2026-11-16T00:29:31.539289+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "To learn whether a mirror is flat, look at the reflection of the mirror's own frame",
+  "analogy_conf": 50,
+  "analogy_breaks": "a mirror's frame is outside the mirror; here the row is a genuine element of the same Hilbert space, so the self-test is exact rather than an approximation",
+  "event_id": "aee3f909-f8d6-4888-87dd-db28ad196f58",
+  "session_id": "1061",
+  "investigation_id": "claude-wilson-transfer-strict-contraction-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "PhysProof.Util.AssertNativeCount",
+  "message": "Two trust instruments disagree about the same file. The stored kernel-trust report (generated 2026-11-14) tiers Util/AssertNativeCount compiler-trusted-direct, citing an escape site at line 60. That line is the shape test inside isGeneratedNativeAxiom: tactic == `bv_decide, a quoted Lean Name used to recognise generated axioms. The module runs no native evaluation; the scanner strips comments and strings but not Name literals. Because LiveAxiomInventory imports it, the ledger of 91 live axioms is itself tiered compiler-trusted-transitive. The glossary's kernel-pure entry is defined by measured",
+  "timestamp": "2026-11-16T00:58:33.904248+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A metal detector at the door beeps at a visitor carrying a book titled 'Knives': it matched the word on the cover, not a blade in the bag. Useful to know which alarm you are hearing before you search anyone.",
+  "analogy_conf": 78,
+  "event_id": "93eb7279-1139-4925-85ca-7e875658c48e",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-review-analysis-misc-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "mass gap: three readings in QFT/Axioms and HKClustering",
+  "message": "The library now uses 'mass gap' in three ways. (1) Spectral: WightmanTheory.hasMassGap and BoundedHKNet.hasJointMassGap ask that no energy-momentum spectrum lies between the vacuum and Δ, and only the first is about a Lorentz-invariant setting. (2) Euclidean decay: SchwartzOSMassGapHypotheses at m says the connected two-point function decays at least like e^{−mτ}, which holds for every smaller rate too, so it bounds the gap from below. (3) Clustering: HKTheory.hasMassGap, false on the free net at every Δ. The kernel proves each of these as stated; that the three agree on a physical theory is t",
+  "timestamp": "2026-11-16T01:34:10.747285+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Three thermometers labelled 'fever': one reads body temperature, one says 'at least this warm', one reads the room. All three are honest instruments, but you cannot swap one reading for another.",
+  "analogy_conf": 70,
+  "event_id": "7628e6a2-fdc2-4fc2-bb8a-cff9f12bf2aa",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-review-qft-hk-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

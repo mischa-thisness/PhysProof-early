@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "scripts/tautology-audit.py",
+  "message": "Proposed patch, unapplied, two hunks. (1) The signature now stops at an equation-compiler arm or the next declaration. (2) Comparison is case-sensitive. On the live tree the high count drops from 3 to 0, and the diff of findings is exactly those 3 removals with 0 additions. Ablation: each hunk alone leaves the other's findings standing. The extended fixture corpus fails on the unpatched detector, 2 false positives (the fixture reaches the branch). A guard mutant on the arm regex loses fraud_abs_restates. Patched harness: 10/10. || A spellchecker treated 'Polish' and 'polish' as one word and st",
+  "timestamp": "2026-11-16T00:49:39.414820+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A spellchecker treated 'Polish' and 'polish' as one word and stopped reading only at a full stop, so it ran on into the next sentence. Two fixes, each tested on the sentence that broke it, and each needed.",
+  "analogy_conf": 80,
+  "event_id": "de2fdc32-a12a-4361-be0a-cd591900a5d3",
+  "session_id": "1061",
+  "investigation_id": "claude-integrity-wave1-adjudication-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

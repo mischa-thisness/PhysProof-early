@@ -1,0 +1,17 @@
+{
+  "type": "attempt",
+  "target": "kernelOperator_isCompactOperator",
+  "message": "Three mutants that must fail, all fail: (1) drop [T2Space X]: the separation step cannot synthesize T2Space, a proof-route dependency (the theorem is expected for every compact X, not formalized); (2) drop the conjugate from the rank-one formula: the proof breaks, and not_kernelOperator_prodKernel_noConj refutes it in the kernel on a one-point probability space with a = 1, b = i, where the two sides pair to i and −i; (3) drop conjugate symmetry from kernelOperator_isSymmetric: the Fubini swap has nothing to rewrite with. Plus an in-kernel refutation of the halved norm bound at β = 0. || Pullin",
+  "timestamp": "2026-11-16T00:28:53.645600+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Pulling each load-bearing pin to watch the right part of the bridge sag.",
+  "analogy_conf": 74,
+  "event_id": "2b682038-d4b4-45cc-8616-43efe6c742ae",
+  "session_id": "1061",
+  "investigation_id": "claude-continuous-kernel-compact-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "error",
+  "target": "creationOnlyField_isNontrivial",
+  "message": "rw [inner_smul_right] and rw [inner_add_left] both failed on ⟨Ω, c • Ω⟩ in ScalarFockSpace m hm: the goal is 'not type-correct under implicit transparency' because ScalarFockSpace is a def over BoseFockSpace (OneParticleSpace m hm) and the SMul/Add instances arrive by two paths. The same pattern s904 recorded in scalarFPDomain's docstring. || Two identical keys cut from different blanks: the lock (exact) accepts both, the key-copying machine (rw) refuses to treat them as the same key.",
+  "timestamp": "2026-11-16T00:28:31.298815+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "Two identical keys cut from different blanks: the lock (exact) accepts both, the key-copying machine (rw) refuses to treat them as the same key.",
+  "analogy_conf": 65,
+  "analogy_breaks": "keys are physical; here the two instance paths are definitionally equal and differ only in how eagerly the elaborator unfolds them",
+  "event_id": "720a1548-553a-40f2-a426-3036939c7d73",
+  "session_id": "1061",
+  "investigation_id": "claude-clay-existence-creation-only-witness-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

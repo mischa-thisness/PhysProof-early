@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "ForwardConeLaplace",
+  "message": "Local check, pending integration: ForwardConeLaplace now imports only Mathlib and Util.AssertPureKernel; the layer gate, simulated on the live import graph, goes from one new upward edge (Analysis -> Physics.QFT.Axioms.WightmanAxioms) to none. The cone is {q | 0 <= q0, -q0^2+q1^2+q2^2+q3^2 <= 0} in coordinates; a Physics-side bridge (META, not in the build) proves it equals PhysProof.forwardLightCone and that the tube equals CPTTheorem's literal tube, then restates the theorems under W3. 91 theorems, all assert_pure_kernel. || The proof no longer reaches upstairs for the blueprint; the stairca",
+  "timestamp": "2026-11-16T01:46:01.614660+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The proof no longer reaches upstairs for the blueprint; the staircase to the physics floor is drawn and checked, waiting for someone with the key to that floor.",
+  "analogy_conf": 8,
+  "event_id": "2448908e-e834-4e38-a832-66f7755ea72f",
+  "session_id": "1061",
+  "investigation_id": "claude-forward-cone-laplace-boundary-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

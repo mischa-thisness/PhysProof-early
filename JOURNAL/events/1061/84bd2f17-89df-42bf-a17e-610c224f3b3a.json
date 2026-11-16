@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "DiracBerryPhase",
+  "message": "Plan: the K-valley cone on a momentum circle is H(θ)=cos θ σx+sin θ σy=[[0,e^{-iθ}],[e^{iθ},0]]; its upper eigenvector u=(1,e^{iθ})/√2 is single-valued, so A=i⟨u,∂θu⟩ is a constant −1/2 and γ=−π. The gauge-invariant check is the closed discrete loop: each overlap is e^{iπ/N}cos(π/N), the product telescopes to −cos(π/N)^N, real and negative for N≥3. Grep found no Berry connection in-tree (GrapheneQHETest only certifies π sits in a band). || Walking a compass needle once around a cone: the needle's own frame returns rotated by half a turn, and counting the steps never removes that half-turn",
+  "timestamp": "2026-11-16T00:14:32.027792+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Walking a compass needle once around a cone: the needle's own frame returns rotated by half a turn, and counting the steps never removes that half-turn",
+  "analogy_conf": 80,
+  "event_id": "84bd2f17-89df-42bf-a17e-610c224f3b3a",
+  "session_id": "1061",
+  "investigation_id": "claude-dirac-cone-berry-phase-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "dirac_wilsonLoop",
+  "message": "The definitions make the discrete loop collapse in one line: adjacent overlaps ⟨u(a),u(b)⟩ = (1+e^{i(b−a)})/2 depend only on the step, and (1+e^{2ix})/2 = e^{ix}cos x is the half-angle identity. So all N links are the same complex number e^{iπ/N}cos(π/N); their product is e^{iπ}cos(π/N)^N = −cos(π/N)^N. Local check: dirac_wilsonLoop and dirac_berryPhase (= −π) elaborate with only propext, Classical.choice, Quot.sound. || Each step around the cone shrinks the arrow a little and turns it by π/N; after N steps the turns add to exactly half a revolution however finely you slice the walk, while the",
+  "timestamp": "2026-11-16T00:18:05.650339+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Each step around the cone shrinks the arrow a little and turns it by π/N; after N steps the turns add to exactly half a revolution however finely you slice the walk, while the shrinkage only fades as the slices get finer",
+  "analogy_conf": 85,
+  "event_id": "ece25df3-3d45-46f3-bf76-db24cffd7121",
+  "session_id": "1061",
+  "investigation_id": "claude-dirac-cone-berry-phase-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

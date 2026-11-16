@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "WightmanFreeRealization",
+  "message": "Two headers are stale against the tree, both outside my claim: WightmanFreeRealization.lean says freeScalarField's only project axiom is the private locality axiom and that freeWightman_eq's closure names it, but #print axioms freeWightman_eq is now [propext, Classical.choice, Quot.sound] (ScalarField.lean retired the axiom and carries assert_pure_kernel freeScalarField). FreeScalarCPTWitness.lean says it does not identify ScalarField's private representation; freeWightman_rep_eq now does. Consequence: a statement can name freeScalarField itself and stay kernel-pure, so no freeWightman detour ",
+  "timestamp": "2026-11-16T00:38:42.414771+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A shop sign still reads 'one ingredient imported' after the kitchen started growing it in-house; the food is fine, the sign is wrong.",
+  "analogy_conf": 85,
+  "event_id": "3cebbb07-a3d4-47c4-90f9-5484c508f16a",
+  "session_id": "1061",
+  "investigation_id": "claude-cpt-free-scalar-wightman-instance-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

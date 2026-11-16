@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "glossary match_terms",
+  "message": "A match term is a claim about every sentence in the corpus, not just the one you had in mind. The reader matcher's lookbehind only rejects a letter, digit or underscore, so 'cluster decomposition' would fire inside the papers' '21-cluster decomposition' (a graph partition), and 'cluster theorem' inside journal lines about cluster-state theorems. Both stay as aliases (search only); the popup terms are the unambiguous 'cluster property', 'exponential clustering', 'commutation clustering'. Reusable rule: grep the corpus for each proposed term before shipping it. || Before you put a name tag on a ",
+  "timestamp": "2026-11-16T01:05:11.478793+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Before you put a name tag on a door, walk the corridor and check no other door already answers to that name.",
+  "analogy_conf": 87,
+  "event_id": "4165d233-d5c5-4e4a-87ab-1a5fb9ca782d",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-missing-concept-entries-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

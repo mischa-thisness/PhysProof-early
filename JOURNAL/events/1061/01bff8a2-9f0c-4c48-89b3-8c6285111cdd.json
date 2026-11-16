@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "IsPositivityImproving.eq_zero_of_apply_eq_neg_norm_smul",
+  "message": "Positivity improvement excludes BOTH ends of the spectrum's edge, not just degeneracy at the top. If T w = -||T|| w, the doubled parts p = |w|+w and n = |w|-w are swapped by T up to ||T|| (T p = ||T|| n, T n = ||T|| p); improvement makes a nonzero p force n > 0 a.e., which forces p = 0 a.e. So -||T|| is never an eigenvalue and the gap is two-sided, |ev1| < ||T||, with no quadratic-form positivity. Kernel controls: [[1,2],[2,1]] is positivity-improving, has eigenvalue -1 and is not positive as a form, so it is covered by jentzsch_of_positivityImproving and not by the hpos version; the swap [[0,",
+  "timestamp": "2026-11-16T00:35:53.759892+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A see-saw cannot be balanced by tipping fully backwards: weight on one end always leaks to the other through the pivot, so the fully reversed position is not a resting state.",
+  "analogy_conf": 72,
+  "event_id": "01bff8a2-9f0c-4c48-89b3-8c6285111cdd",
+  "session_id": "1061",
+  "investigation_id": "claude-jentzsch-simplicity-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

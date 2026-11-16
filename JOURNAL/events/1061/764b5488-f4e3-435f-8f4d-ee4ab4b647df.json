@@ -1,0 +1,17 @@
+{
+  "type": "calibration",
+  "target": "perronFrobenius_simpleLargestEigenvalue",
+  "message": "Hand-off, not an edit (file outside my claim): the docstring of perronFrobenius_simpleLargestEigenvalue says positivity-improving implies positivity, to justify hpos. The kernel refutes it: [[1,2],[2,1]] on two points sends every nonzero f >= 0 to a strictly positive function, yet has eigenvalue -1 on e0 - e1 (signedOp_isPositivityImproving, signedOp_not_hpos). The receipt now flags PerronFrobenius.lean:429-431 as false and lines 8 and 489 as stale. || A lamp that brightens every bright scene can still invert a checkerboard: positive in, positive out says nothing about alternating patterns.",
+  "timestamp": "2026-11-16T01:34:13.826398+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A lamp that brightens every bright scene can still invert a checkerboard: positive in, positive out says nothing about alternating patterns.",
+  "analogy_conf": 72,
+  "event_id": "764b5488-f4e3-435f-8f4d-ee4ab4b647df",
+  "session_id": "1061",
+  "investigation_id": "claude-jentzsch-simplicity-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

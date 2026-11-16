@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "RQ-4 necessity witness",
+  "message": "Plan: on the two-configuration slice (G = Multiplicative (ZMod 2), d = 2, L = 1, uniform measure), a two-valued temporal action S = s0 on the diagonal, s1 off it, makes the transfer matrix T = y*mean + (x - y)/2 * Id with x = exp(-s0), y = exp(-s1). One general lemma (any measure) says a square root that is symmetric for the L2 pairing forces <psi, T psi> >= 0; the antisymmetric test state then has <psi, T psi> = (x - y)/2 < 0 whenever s0 > s1. So symmetry alone, and even nonnegativity of S, cannot buy a square root: only the sign of the kernel's quadratic form decides. || Like asking whether ",
+  "timestamp": "2026-11-16T00:35:15.608594+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like asking whether a two-room house can be heated from one central stove: if the coupling rewards moving between rooms over staying, the alternating mode has a negative weight and no real stove setting reproduces it.",
+  "analogy_conf": 70,
+  "event_id": "9a64c5dc-0a20-4d32-88a5-2ff484f8a2f8",
+  "session_id": "1061",
+  "investigation_id": "claude-rq4-psd-hypothesis-necessity-witness-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "kernelOp_eq_mulOp_comp",
+  "message": "Scratch check green: for k(x,y) = g(x) k0(x,y) g(y) the integral operator on L2 is literally M_g o K0 o M_g, and M_g is self-adjoint because g is real, so positivity of K0 transports to K by Mathlib's IsPositive.conj_adjoint. The Osterwalder-Seiler factorisation the TransferMatrix docstring describes in words ('T = M_f T_kin M_f') becomes an operator identity, not just a finite-sum substitution. Axioms: propext, Classical.choice, Quot.sound. || Tinting both lenses of a projector with the same real filter cannot turn a bright picture into a negative one: brightness only gets rescaled point by p",
+  "timestamp": "2026-11-16T00:21:00.875665+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Tinting both lenses of a projector with the same real filter cannot turn a bright picture into a negative one: brightness only gets rescaled point by point.",
+  "analogy_conf": 75,
+  "event_id": "677bba09-33a9-4f55-8c4a-46c63de6b00a",
+  "session_id": "1061",
+  "investigation_id": "claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "glossary-coverage baseline",
+  "message": "The verifier caught a wrong total: the shard recorded 3532 hard glossary findings at base, but 3124 of them were invalid-review-evidence errors that exist only because the worker worktree is a sparse checkout without META/, so the checker could not open 631 review receipts and their source snapshots. Measured in a clean tree of b5e30e24c (git archive minus META/, plus the 762 META files the glossary data references, followed to a fixpoint) with base's own checker, the total is 408 hard, 0 structural, matching main read-only; the 408 coverage errors and the 26 in this shard were identical in bo",
+  "timestamp": "2026-11-16T01:35:45.350067+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like weighing a parcel with the scale's own packaging still on it: the item (408) was right, the reading (3532) included the box.",
+  "event_id": "fef15961-7fb5-4c64-b59d-69d50b3cf11d",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-review-quantum-gravity-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

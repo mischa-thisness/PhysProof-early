@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "upperBand_wilsonLoop_arg",
+  "message": "Review caught an overclaim: my explain event said the phase is exactly π for any encircling loop, but the module only proved the equally spaced unit circle (θ_j = 2πj/N). The repair proves the wider claim in discrete form. The overlap of neighbouring spinors factors as e^{iδ/2}cos(δ/2), so W = e^{i(θ_N−θ_0)/2}·∏cos(δ_j/2). Each step under π makes every cosine positive, and odd winding turns the prefactor into −1, so arg W = π for any sampling, any radii r_j > 0, and any normalised upper-band gauge that closes. The continuum γ is still computed only for the uniform circle. || A ship's heading c",
+  "timestamp": "2026-11-16T01:29:49.166539+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A ship's heading changes by steps; if no single turn exceeds half a circle, you can count full laps from the steps alone, and the spinor counts them the same way",
+  "analogy_conf": 80,
+  "event_id": "f2b1f4dc-b836-40f9-894a-af659e0d9b79",
+  "session_id": "1061",
+  "investigation_id": "claude-dirac-cone-berry-phase-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

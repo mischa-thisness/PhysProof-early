@@ -1,0 +1,16 @@
+{
+  "type": "pattern",
+  "target": "sparse checkout as instrument",
+  "message": "A checker whose evidence lives in a directory the checkout omits does not fail; it reports a larger number. The fix is not a disclaimer but a committed re-measurement script (measure_checker_base.py) that rebuilds the full evidence tree and refuses a snapshot that disagrees: a planted 3532 now exits 1. Coverage errors were checkout-independent, structural errors were not, so a per-category comparison between the two runs is what exposes the artefact. || A thermometer left in the sun reads high without breaking; you find out only by reading a second one in the shade and comparing.",
+  "timestamp": "2026-11-16T01:35:46.358217+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A thermometer left in the sun reads high without breaking; you find out only by reading a second one in the shade and comparing.",
+  "event_id": "359efbad-b170-41a5-a39c-def7c20bc55a",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-review-quantum-gravity-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

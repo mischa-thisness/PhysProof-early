@@ -1,0 +1,16 @@
+{
+  "type": "code",
+  "target": "killingForm_matrix_apply",
+  "message": "Elaborated (scratch, local check): killingForm R (Matrix n n R) X Y = 2*card n*tr(XY) - 2*tr X*tr Y over any commutative ring, via ad X o ad Y = L(XY) - L(X)R(Y) - L(Y)R(X) + R(YX) and trace(Z -> A Z B) = tr A * tr B on the E_ij basis. Then sl as a LieIdeal of gl, a LieEquiv to Mathlib's sl subalgebra, and LieIdeal.killingForm_eq give killingForm_sl_apply = 2*card n*tr(XY) over a PID domain. || The adjoint trace is a census of sandwiches: each of the four ways to wrap Z between two matrices contributes a product of traces, and on traceless matrices two of the four fall silent.",
+  "timestamp": "2026-11-16T00:35:49.064593+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The adjoint trace is a census of sandwiches: each of the four ways to wrap Z between two matrices contributes a product of traces, and on traceless matrices two of the four fall silent.",
+  "event_id": "faa50f53-9b8b-4228-9fe8-31dd333f96b9",
+  "session_id": "1061",
+  "investigation_id": "claude-sl-n-killing-form-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

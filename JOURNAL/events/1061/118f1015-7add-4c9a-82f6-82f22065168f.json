@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "NormedAtlasSpecialUnitary.chain_det_eq",
+  "message": "Seam-crossing det conservation compiles first try (scratch, axioms propext/choice/Quot.sound): induction on the itinerary chain, three rewrites per step: tail by IH in the piece's chart, the piece by Liouville on [c,d] (constant_of_has_deriv_right_zero plus the in-house hasDerivWithinAt_det_of_mulLeft, re-run off [0,T] because chart windows start at c), the seam by coord_change and det_mul. The chart-free reading falls out: for any start chart i and end chart j, det is the same number. || A relay race where every runner holds the baton steady and every handoff is clean: you never need to watch",
+  "timestamp": "2026-11-16T00:38:01.179099+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A relay race where every runner holds the baton steady and every handoff is clean: you never need to watch the whole race, only one leg and one handoff.",
+  "analogy_conf": 3,
+  "event_id": "118f1015-7add-4c9a-82f6-82f22065168f",
+  "session_id": "1061",
+  "investigation_id": "claude-normed-atlas-special-unitary-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

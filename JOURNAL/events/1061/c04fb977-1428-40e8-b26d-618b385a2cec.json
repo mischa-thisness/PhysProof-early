@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "chsh_deterministic_mem",
+  "message": "Six compile-fail mutants all fail as required. The instructive one is the naive variant 'every +-1 strategy scores 2': its unsolved goals are exactly 8 of the 16 sign cases, each reducing to False, so the deterministic strategies split evenly between +2 and -2. That split is read off the mutant's error output; it is NOT stated as a kernel theorem in this module. The others: value 3 for the all-+1 model, dropping b1's +-1 hypothesis (leaves b1 + b1 = +-2 open), strict 2 < c in the sharpness iff, 3/2 as greatest value, and range [-2, 3/2]. || Swapping one ingredient in a recipe and watching the ",
+  "timestamp": "2026-11-16T00:40:57.681118+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Swapping one ingredient in a recipe and watching the cake fail is how you learn which ingredient was holding it up.",
+  "analogy_conf": 70,
+  "event_id": "c04fb977-1428-40e8-b26d-618b385a2cec",
+  "session_id": "1061",
+  "investigation_id": "claude-chsh-local-bound-sharp-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

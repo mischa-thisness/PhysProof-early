@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "SpecialLinearKilling",
+  "message": "Local check, pending integration: PhysProof.Algebra.LieGroup.SpecialLinearKilling elaborates clean (exit 0, no warnings) against main b5e30e24c; 36 assert_pure_kernel guards pass and #print axioms shows only propext, Classical.choice, Quot.sound. Proved: kappa_gl(X,Y) = 2|n| tr(XY) - 2 trX trY (any commutative ring); kappa_sl(X,Y) = 2|n| tr(XY) on Mathlib's sl (PID domains); IsKilling K (sl n K) <-> |n| <= 1 or 2|n| != 0, hence an instance in characteristic zero; the in-house su(n) formula equals the complex Killing form of sl(n, C) at the same matrices. Not proved: the real su(n) Killing form",
+  "timestamp": "2026-11-16T00:42:08.331347+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The lab's hand-written ruler for SU(N) has now been laid against the library's standard ruler for sl(N, C), mark by mark; calibrating the real-form ruler itself is the next job.",
+  "analogy_conf": 80,
+  "event_id": "5e1be0d3-cc10-4c49-9d65-9b3ed83e01b9",
+  "session_id": "1061",
+  "investigation_id": "claude-sl-n-killing-form-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "su2_trace_normalization",
+  "message": "su2_trace_normalization: (su2Gen a * su2Gen b).trace = if a = b then 1/2 else 0, all 9 entries. The only entry simp cannot close alone is (sigma_y/2)^2, where (-i)(i) must become +1; feeding simp mul_mul_mul_comm and I_mul_I closes it. Two mutants fail as they should: claiming T_F = 1 fails at exactly the 3 diagonal entries, and claiming tr((sigma_y/2)^2) = -1/2 (the value i^2 = +1 would give) reduces to False. Local check, pending integration. || The y-axis spin matrix is the one whose entries are imaginary; its square only comes out positive because i times i is minus one, so that is the ent",
+  "timestamp": "2026-11-16T01:28:30.622597+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The y-axis spin matrix is the one whose entries are imaginary; its square only comes out positive because i times i is minus one, so that is the entry the check has to work for.",
+  "analogy_conf": 75,
+  "event_id": "018224ad-d404-4604-907a-0a09872b7c04",
+  "session_id": "1061",
+  "investigation_id": "claude-su3-color-factors-fierz-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

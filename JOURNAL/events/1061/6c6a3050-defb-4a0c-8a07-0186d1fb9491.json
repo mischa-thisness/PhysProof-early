@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "threeBoxCluster_region_kl_iff",
+  "message": "What it means physically: the 3x3 cluster state stores one qubit in two orthonormal code words. Noise is modelled as any set of Kraus operators acting only on a region A. Knill-Laflamme says such noise is exactly correctable iff every K_i^dagger K_j looks the same on both code words and never mixes them. The kernel now proves that this holds for every noise on A exactly when A is not one of the regions that can hold a logical Z: F, G, or H together with K. What the kernel does not supply: the recovery map itself. KL implying a recovery channel is the textbook theorem, not proved here. || If no",
+  "timestamp": "2026-11-16T00:43:09.305901+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "If no lever for the bit fits in the room, anything that happens in the room is the same story told to both bit values, so it can be undone.",
+  "analogy_conf": 70,
+  "event_id": "6c6a3050-defb-4a0c-8a07-0186d1fb9491",
+  "session_id": "1061",
+  "investigation_id": "claude-three-box-cluster-knill-laflamme-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

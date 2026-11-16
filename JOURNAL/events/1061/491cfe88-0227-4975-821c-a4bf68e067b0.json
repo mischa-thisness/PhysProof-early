@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "pkMasses_unique",
+  "message": "Review caught a convention leak: 'Eq. 16 forces M > 0, so m1 needs no sign' holds only for Mathlib's rpow, which gives a negative base a cos(2pi/3) = -1/2 factor. With a real cube root, M^(2/3) > 0 for M < 0, and the WH2016 data admit another exact solution with m2 > 0: M = -2.828, m1 = -7.047, m2 = 4.219 (floating point). Docstrings now say M > 0 is a physical assumption. Lesson: a sign lemma proved through rpow at a negative base is a fact about the library. || An odometer that only counts up says nothing about which way you drove.",
+  "timestamp": "2026-11-16T01:38:59.068166+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "An odometer that only counts up says nothing about which way you drove.",
+  "analogy_conf": 65,
+  "event_id": "491cfe88-0227-4975-821c-a4bf68e067b0",
+  "session_id": "1061",
+  "investigation_id": "claude-hulse-taylor-peters-mathews-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

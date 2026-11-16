@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "META/glossary-new-concepts-2026-11-15",
+  "message": "author-entries.py reads every cited Lean file from Git at b5e30e24c, locates each named declaration by line (aborting if one is missing), and writes the receipt before hashing it into the entry's v2 binding. validate-fragments.py runs the repo's own audit_entries, review_freshness, semantic linter and popup extractor, plus eight mutants (term collision, post-review wording edit, added bare 'E8', receipt tamper, source drift, wrong-target link, missing definition paragraph, fake declaration): all eight rejected, all eleven checks green. Local check only, pending integration. || A notary who pho",
+  "timestamp": "2026-11-16T01:05:12.098884+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A notary who photocopies the page they read and staples its fingerprint to the stamp, then tries to forge the stamp eight ways to show the stamp notices.",
+  "analogy_conf": 90,
+  "event_id": "bfcdc149-e011-4984-838f-ac1c5a7d8bdc",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-missing-concept-entries-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

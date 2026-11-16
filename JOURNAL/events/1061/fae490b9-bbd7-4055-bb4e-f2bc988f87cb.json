@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "glossary-review-lie-e8-octonion",
+  "message": "Checking the work item's missing-concept list against the modules corrected it in both directions. 'Weyl group' is absent from the glossary but none of the 44 modules names it; they use individual root reflections only, so it moves to absent_but_not_required. 'Quaternion' was not on the list, yet the 14 octonion modules depend on unit quaternions, and no entry's HTML mentions quaternions anywhere. The final list has 10 core concepts (e8, g2, root-system, cartan-matrix, cartan-subalgebra, maximal-torus, real-form, octonions, quaternions, no-small-subgroups) and 4 secondary ones. In-memory audit",
+  "timestamp": "2026-11-16T00:55:28.757641+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A shopping list written from the recipe's title, checked against the recipe itself: one item was never in the dish, and one essential ingredient was missing from the list.",
+  "analogy_conf": 72,
+  "analogy_breaks": "A wrong shopping list wastes one trip. A wrong concept list would send another worker to write a public entry nobody needs, while a needed one stays blank.",
+  "event_id": "fae490b9-bbd7-4055-bb4e-f2bc988f87cb",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-review-lie-e8-octonion-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

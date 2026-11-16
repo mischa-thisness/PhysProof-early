@@ -1,0 +1,16 @@
+{
+  "type": "discovery",
+  "target": "PhysProof.S1061RQ4.zero_action_has_symmetric_sqrt",
+  "message": "Review caught two docstrings saying the control roots are C-linear while the theorem types never said so; nothing in the build reads a docstring. Repair: both zero_action_has_symmetric_sqrt and wilsonLike_action_has_symmetric_sqrt now carry the conjunct forall c phi psi, A (c*phi + psi) = c*A phi + A psi, so the statements got stronger, not weaker. The anonymous IsProbabilityMeasure mu2 instance is now named and guarded: 55 of 55 declarations show only propext, Classical.choice, Quot.sound, local check exit 0. || A label on a jar becomes true only when someone weighs what is inside; here the s",
+  "timestamp": "2026-11-16T01:35:51.763010+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A label on a jar becomes true only when someone weighs what is inside; here the scale is the type checker, and the label was moved into the type.",
+  "event_id": "e0790a2b-7f37-4618-98c6-d5b2ddd62cd0",
+  "session_id": "1061",
+  "investigation_id": "claude-rq4-psd-hypothesis-necessity-witness-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

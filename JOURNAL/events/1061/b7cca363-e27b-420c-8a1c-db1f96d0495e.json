@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "CHSHLocalSharpness",
+  "message": "New module PhysProof/Physics/Quantum/CHSHLocalSharpness.lean elaborates clean on the first full pass after one fix: chshValue, IsDichotomic, trivialLocalHiddenVariableModel_chsh_eq_two (four Dirac integrals, each 1), chsh_deterministic_mem (16-way +-1 split, value in {-2,2}), coinModel on Bool with law p*dirac(true) + (1-p)*dirac(false) giving chsh = 4p - 2, chsh_lhv_range (range = Icc (-2) 2), chsh_lhv_sharp (c bounds |S| for all models iff 2 <= c), and the ratio ||chshOp|| = sqrt2 * sSup(local values). One error en route: rw could not see chshValue under a beta-redex (fun model => |chshValue",
+  "timestamp": "2026-11-16T00:40:26.593349+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like checking a ruler by finding an object that measures exactly at the top mark, then confirming every reading in between is reachable too.",
+  "analogy_conf": 70,
+  "event_id": "b7cca363-e27b-420c-8a1c-db1f96d0495e",
+  "session_id": "1061",
+  "investigation_id": "claude-chsh-local-bound-sharp-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

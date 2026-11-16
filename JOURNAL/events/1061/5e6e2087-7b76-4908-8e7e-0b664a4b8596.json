@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "hulseTaylorPbdotGR_mem",
+  "message": "Scratch check green: hulseTaylorPbdotGR lies in (-2.4026303, -2.4026301) x 1e-12, pure kernel. The enclosure is a product of four positive brackets: pi from Mathlib's 20-digit bounds, f(e) from a 15-digit sqrt(1-e^2) bracket (f = 11.85683668817), X(1-X) from a sqrt(1+4K) bracket (the concave quadratic is monotone because X = 0.4916 < 1/2), and S^2 sqrt(S) from a sqrt(S) bracket with S exact rational. Paper prints -2.40263(5); the kernel's value is -2.40263021. Pending: masses, uniqueness, ratio, controls. || Four calipers on four parts of one machine: each reads to fourteen digits, and the pro",
+  "timestamp": "2026-11-16T00:44:10.240332+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Four calipers on four parts of one machine: each reads to fourteen digits, and the product of their readings pins the whole to seven.",
+  "analogy_conf": 80,
+  "event_id": "5e6e2087-7b76-4908-8e7e-0b664a4b8596",
+  "session_id": "1061",
+  "investigation_id": "claude-hulse-taylor-peters-mathews-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-07T07:07:01.778301+00:00",
+  "generated": "2026-11-16T03:27:30.191133+00:00",
   "conditional_form": [
     {
       "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
@@ -76,7 +76,7 @@
     {
       "name": "wightman_to_haagKastler",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1062,
+      "line": 1075,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: hk, h_gap",
       "self_annotated": true,
@@ -128,11 +128,29 @@
       "counted_as_done": true
     },
     {
+      "name": "mem_shellVectors",
+      "file": "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean",
+      "line": 42,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 2/3 elements from hypotheses: f, hf, rfl",
+      "self_annotated": true,
+      "counted_as_done": false
+    },
+    {
       "name": "hydrogen_hamiltonian_selfadjoint",
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
       "line": 439,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_hilb, hnag, hips, hcs, T, hT",
+      "self_annotated": true,
+      "counted_as_done": true
+    },
+    {
+      "name": "lattice_massGap_uniform",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1525,
+      "classification": "CONDITIONAL-FORM",
+      "reason": "Anonymous constructor with 3/3 elements from hypotheses: \u0394\u2080, h\u0394\u2080, hbound",
       "self_annotated": true,
       "counted_as_done": true
     },
@@ -150,7 +168,7 @@
       "file": "PhysProof/Targets/MassGapFromOS.lean",
       "line": 566,
       "classification": "CONDITIONAL-FORM",
-      "reason": "Anonymous constructor with 6/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
+      "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
       "counted_as_done": true
     },
@@ -202,7 +220,7 @@
     {
       "name": "yang_mills_existence_and_mass_gap",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 283,
+      "line": 288,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 10/10 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -211,7 +229,7 @@
     {
       "name": "yang_mills_3d_mass_gap",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 763,
+      "line": 768,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -258,10 +276,10 @@
     }
   ],
   "stats": {
-    "total_theorems": 26100,
-    "conditional_count": 24,
+    "total_theorems": 28471,
+    "conditional_count": 26,
     "tautological_count": 4,
-    "done_counted": 21,
+    "done_counted": 22,
     "done_counted_undisclosed": 0,
     "done_counted_allowlisted": 1
   },
@@ -278,5 +296,5 @@
       "allowlist_reason": "Not conditional-form: an axiom-discharge (body = gribov_no_global_gauge_axiom \u03c4 h\u03c4 hG) that the detector's TAUTOLOGICAL bucket also matches. The docstring discloses it in the axiom-discharge idiom ('Discharged in session 239 via gribov_no_global_gauge_axiom'), classify-proof-kind files it as axiom_discharged, and s787 repaired the axiom (opaque GribovAdmissibleTopology hypothesis + gribov_hypothesis_is_necessary). Writing 'conditional form' into that docstring would be a false disclosure."
     }
   ],
-  "done_count_adjustment": "21 theorems counted as 'done' are actually conditional-form"
+  "done_count_adjustment": "22 theorems counted as 'done' are actually conditional-form"
 }

@@ -1,15 +1,15 @@
 {
-  "generated": "2026-11-07T07:09:23.853490+00:00",
+  "generated": "2026-11-16T03:26:31.666672+00:00",
   "stats": {
     "companions_total": 79,
     "by_classification": {
-      "axiom-shim": 25,
+      "type-equivalent": 8,
       "smuggle-only": 16,
       "specification": 12,
-      "type-equivalent": 7,
-      "no-conditional": 19
+      "no-conditional": 19,
+      "axiom-shim": 24
     },
-    "orphan_specified_count": 8
+    "orphan_specified_count": 10
   },
   "pairs": [
     {
@@ -513,7 +513,7 @@
       "conditional": {
         "name": "clebschGordanDecomp",
         "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-        "line": 753,
+        "line": 735,
         "kind": "genuine",
         "hypotheses": [
           "j1",
@@ -524,7 +524,7 @@
       "unconditional": {
         "name": "clebschGordanDecomp_unconditional",
         "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
-        "line": 868,
+        "line": 846,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -539,11 +539,9 @@
           "j1",
           "j2"
         ],
-        "witness_axioms": [
-          "clebschGordan_equivariant_iso_inhabited_axiom"
-        ],
+        "witness_axioms": [],
         "is_specified_conditional": false,
-        "classification": "axiom-shim"
+        "classification": "type-equivalent"
       },
       "discovery_source": "sorry-db-suffix"
     },
@@ -905,7 +903,7 @@
       "conditional": {
         "name": "freeScalarField_massGap",
         "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-        "line": 2626,
+        "line": 1857,
         "kind": "genuine",
         "hypotheses": [
           "h_nonzero_above_gap",
@@ -918,7 +916,7 @@
       "unconditional": {
         "name": "freeScalarField_massGap_unconditional",
         "file": "PhysProof/Physics/QFT/FreeField/ScalarMassGapConstruction.lean",
-        "line": 56,
+        "line": 65,
         "status": "source-only",
         "tags": [],
         "hypotheses": [
@@ -999,7 +997,7 @@
       "unconditional": {
         "name": "grand_unified_bootstrap_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 821,
+        "line": 822,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1035,11 +1033,8 @@
           "\u2264"
         ],
         "witness_axioms": [
-          "baez_huerta_commutative_axiom",
           "compact_simple_classification",
           "constructive_yang_mills_existence_axiom",
-          "inclPS_Spin10",
-          "inclSU5_Spin10",
           "placeholder"
         ],
         "is_specified_conditional": false,
@@ -1052,7 +1047,7 @@
       "conditional": {
         "name": "grand_unified_proof_spin10",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 427,
+        "line": 426,
         "kind": "genuine",
         "hypotheses": [
           "H_space",
@@ -1073,7 +1068,7 @@
           "\u2014",
           "\u2203"
         ],
-        "conclusion_preview": "/- 1. Baez-Huerta commutative diagram -/\n    (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) \u2227\n    /- 2. Spi"
+        "conclusion_preview": "/- 1. Baez-Huerta commutative diagram -/\n    (inclSU5_Spin10.comp inclSM =\n      inclPS_Spin10.comp PatiSalamHypercharge"
       },
       "unconditional": {
         "name": "grand_unified_proof_spin10_unconditional",
@@ -1087,7 +1082,7 @@
           "H_space",
           "\u2203"
         ],
-        "conclusion_preview": "/- 1. Baez-Huerta commutative diagram -/\n    (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) \u2227\n    /- 2. Spi"
+        "conclusion_preview": "/- 1. Baez-Huerta commutative diagram -/\n    (inclSU5_Spin10.comp inclSM =\n      inclPS_Spin10.comp PatiSalamHypercharge"
       },
       "depth_gap": {
         "smuggled_hypotheses": [
@@ -1172,8 +1167,6 @@
           "\u2203"
         ],
         "witness_axioms": [
-          "inclPS_Spin10",
-          "inclSU5_Spin10",
           "placeholder"
         ],
         "is_specified_conditional": false,
@@ -1368,7 +1361,7 @@
       "unconditional": {
         "name": "horizontalLift_exists_unconditional",
         "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-        "line": 1598,
+        "line": 1603,
         "status": "open",
         "tags": [
           "likely-bug"
@@ -1597,7 +1590,7 @@
       "conditional": {
         "name": "it_from_bit_not_LHV",
         "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-        "line": 786,
+        "line": 787,
         "kind": "?",
         "hypotheses": [
           "h_bell",
@@ -1612,7 +1605,7 @@
       "unconditional": {
         "name": "it_from_bit_not_LHV_unconditional",
         "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-        "line": 848,
+        "line": 849,
         "status": "done",
         "tags": [],
         "hypotheses": [
@@ -1800,7 +1793,7 @@
       "unconditional": {
         "name": "mass_gap_universality_unconditional",
         "file": "PhysProof/Targets/GrandUnification.lean",
-        "line": 743,
+        "line": 744,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -3266,7 +3259,7 @@
       "conditional": {
         "name": "wightman_to_haagKastler",
         "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-        "line": 1062,
+        "line": 1075,
         "kind": "specified",
         "hypotheses": [
           "h_gap",
@@ -3278,10 +3271,9 @@
       "unconditional": {
         "name": "wightman_to_haagKastler_unconditional",
         "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-        "line": 1327,
+        "line": 1353,
         "status": "done",
         "tags": [
-          "capstone",
           "honest-unconditional"
         ],
         "hypotheses": [
@@ -3308,7 +3300,7 @@
       "conditional": {
         "name": "yang_mills_3d_mass_gap",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 763,
+        "line": 768,
         "kind": "specified",
         "hypotheses": [
           "G",
@@ -3324,7 +3316,7 @@
       "unconditional": {
         "name": "yang_mills_3d_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 799,
+        "line": 804,
         "status": "done",
         "tags": [
           "capstone",
@@ -3403,7 +3395,7 @@
       "conditional": {
         "name": "yang_mills_existence_and_mass_gap",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 283,
+        "line": 288,
         "kind": "specified",
         "hypotheses": [
           "G",
@@ -3423,7 +3415,7 @@
       "unconditional": {
         "name": "yang_mills_existence_and_mass_gap_unconditional",
         "file": "PhysProof/Targets/YangMillsMassGap.lean",
-        "line": 552,
+        "line": 557,
         "status": "done",
         "tags": [
           "millennium-prize",
@@ -3496,6 +3488,20 @@
       "line": 1989,
       "classification": "CONDITIONAL-FORM",
       "expected_companion": "OSReconstructionWithMassGapProperty.exists_pos_gap_unconditional"
+    },
+    {
+      "conditional_name": "mem_shellVectors",
+      "file": "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean",
+      "line": 42,
+      "classification": "CONDITIONAL-FORM",
+      "expected_companion": "mem_shellVectors_unconditional"
+    },
+    {
+      "conditional_name": "lattice_massGap_uniform",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1525,
+      "classification": "CONDITIONAL-FORM",
+      "expected_companion": "lattice_massGap_uniform_unconditional"
     },
     {
       "conditional_name": "gram_schmidt_seminorm",

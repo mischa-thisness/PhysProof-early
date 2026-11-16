@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "RapidDecrease",
+  "message": "Mutant test of the def wall: with abbrev RapidDecrease := subtype, the file still compiles (our seminorm instance is declared later, so it wins), but deleting that instance makes #synth find instTopologicalSpaceSubtype, the pointwise topology of N -> R. With def, #synth fails. So the wall is not load-bearing for this file's proofs; it is load-bearing for every downstream file, which would otherwise see two non-defeq topologies on one type. Reusable rule: a function space defined as a submodule needs a def, not an abbrev, before you give it its own topology. || A new room built inside an old ho",
+  "timestamp": "2026-11-16T00:50:37.898771+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A new room built inside an old house: if you leave the old doorway open, visitors can walk in under the old rules even though you hung a new sign",
+  "analogy_conf": 85,
+  "event_id": "7b97ad16-42d9-4073-9f7d-b7b1166da05d",
+  "session_id": "1061",
+  "investigation_id": "claude-rapid-decrease-nuclear-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

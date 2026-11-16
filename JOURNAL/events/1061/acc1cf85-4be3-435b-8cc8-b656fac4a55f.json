@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "LocalHiddenVariableModel",
+  "message": "Reading BellTheorem.lean:134 closely: the LHV structure only demands |A|,|B| <= 1, so it already contains averaged (stochastic) local responses, and its prob field fixes the hidden-variable law independently of the settings. That means sharpness can be proved twice: once with the deterministic all-+1 strategy, and once for EVERY value in [-2,2] using only genuinely dichotomic +-1 outcomes, by mixing two deterministic strategies with a biased coin on Bool (chsh = 4p - 2). The set of LHV CHSH values is then exactly the interval, not just bounded by it. || Two sealed-room friends can hit any aver",
+  "timestamp": "2026-11-16T00:38:37.154927+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two sealed-room friends can hit any average score between -2 and 2 just by flipping a weighted coin between two fixed scripts; the coin never needs to talk to the other room.",
+  "analogy_conf": 75,
+  "event_id": "acc1cf85-4be3-435b-8cc8-b656fac4a55f",
+  "session_id": "1061",
+  "investigation_id": "claude-chsh-local-bound-sharp-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

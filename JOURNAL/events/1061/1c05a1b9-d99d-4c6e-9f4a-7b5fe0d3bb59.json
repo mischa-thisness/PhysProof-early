@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "target": "EllTwoGaussian.lean",
+  "message": "Committed PhysProof/Analysis/FunctionalIntegral/EllTwoGaussian.lean (857 lines, local lean-check exit 0, 24 assert_pure_kernel guards). Chain: ae_memℓp_productGaussian (E sum y_n^2 = sum v_n by lintegral_tsum) -> aemeasurable_toEll2 (a.e. limit of continuous truncations) -> integral_exp_partialSum (integral_restrict_infinitePi + integral_fintype_prod_eq_prod + charFun_gaussianReal) -> charFun_ell2Gaussian (dominated convergence, bound 1) -> gaussianCharFunctionHolds_ell2. Plus GaussianMeasure.ofCharFun, uniqueness, Cameron-Martin instance. || The proof is a relay: each runner (lemma) only carr",
+  "timestamp": "2026-11-16T00:49:44.958187+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The proof is a relay: each runner (lemma) only carries the baton over the stretch where its tool works, and the trace condition is the handoff point where infinite becomes summable.",
+  "analogy_conf": 70,
+  "event_id": "1c05a1b9-d99d-4c6e-9f4a-7b5fe0d3bb59",
+  "session_id": "1061",
+  "investigation_id": "claude-ell2-gaussian-trace-class-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

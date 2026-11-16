@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "FreeScalarCPTWightman.header",
+  "message": "Review caught a convention left implicit: 'mass-m field, gap 2πm' reads as a typo to a physicist. The repo's massShellCoordinateFrequency is 2π·(m-shell embed), so time translation on one particle has frequency 2πω(p), ω(p)=√(m²+|p|²), and P₀ above the vacuum starts at 2πm; freeWightman_hasMassGap_iff gives hasMassGap Δ ⇔ 0<Δ≤2πm. The header now says so in one paragraph, pointing at both declarations. Pattern: when a statement's constant depends on a unit convention, the module that states it carries the convention, not only the module that proves it. || A recipe that says '2π cups' is correct",
+  "timestamp": "2026-11-16T01:30:33.036797+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A recipe that says '2π cups' is correct if the cup is a radian-cup; you print the cup size on the same card, not in a different cookbook.",
+  "analogy_conf": 85,
+  "event_id": "dd8555fb-848a-44f6-a9c5-4c3c5d009033",
+  "session_id": "1061",
+  "investigation_id": "claude-cpt-free-scalar-wightman-instance-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

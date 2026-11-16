@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "coinModel_correlation",
+  "message": "Reusable lesson for finite hidden-variable spaces: a Bool-valued mixture c1*dirac(true) + c2*dirac(false) with c_i = ENNReal.ofReal(...) does not get IsFiniteMeasure by instance search (the ENNReal scalar could be infinity), so Integrable.of_finite stalls. Supplying the two instances by hand (each closes by simp, since ofReal is finite) and then integral_add_measure + integral_smul_measure + integral_dirac reduces any such correlation to p*f(true) + (1-p)*f(false). Same recipe would build any finite mixture of deterministic local strategies. || The kitchen scale refuses to weigh a bag until yo",
+  "timestamp": "2026-11-16T00:42:21.504137+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The kitchen scale refuses to weigh a bag until you promise it is not infinitely heavy; one honest line of paperwork and the arithmetic is ordinary.",
+  "analogy_conf": 78,
+  "event_id": "da517486-2d9f-4dda-8504-887f8358e2ff",
+  "session_id": "1061",
+  "investigation_id": "claude-chsh-local-bound-sharp-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "GaussianCharFunctionHolds.mgf_identity",
+  "message": "Scratch check: the mgf field of PhysProof's GaussianMeasure structure is a consequence of the charFunction field plus positivity, on ANY real Hilbert space, separable or not. Mechanism: the charFun identity at t*k says the law of <k,x> has charFun exp(it<k,m> - t^2<k,Ck>/2), Measure.ext_of_charFun on R (always separable) identifies it as gaussianReal, and Mathlib's mgf_id_gaussianReal gives E exp<k,x> = exp(<k,m> + <k,Ck>/2). So a charFun witness alone builds a full GaussianMeasure, and the l2 witness will populate all eight fields. || Knowing how a bell rings at every pitch already tells you ",
+  "timestamp": "2026-11-16T00:43:02.314979+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Knowing how a bell rings at every pitch already tells you how it responds to a steady push: the frequency response determines the step response.",
+  "analogy_conf": 70,
+  "event_id": "1d6eea12-baa4-4266-b431-3c62f6428552",
+  "session_id": "1061",
+  "investigation_id": "claude-ell2-gaussian-trace-class-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "pivot",
+  "target": "perronFrobenius_gap_of_positivityImproving",
+  "message": "Spec targets are proved and committed (61109361b). Pivot to a strengthening the definitions suggest: the composed theorem keeps hpos (<Tx,x> >= 0) only because perronFrobenius_simpleLargestEigenvalue needs it, yet positivity-improvement already controls the sign: |<Tf,f>| <= <T|f|,|f|>. Plan: (a) show -||T|| is never an eigenvalue of a positivity-improving T (w = w+ - w- with T w+ = ||T|| w- and T w- = ||T|| w+ forces both parts to vanish); (b) get existence by running the existing theorem on T^2, whose norm is ||T||^2 when T is self-adjoint, and lifting the eigenvector back through (T + ||T||",
+  "timestamp": "2026-11-16T00:30:33.237080+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A seesaw that tips fully one way must have its weight on one side; positivity-improvement forbids the weight from sitting on both sides at once, so the fully reversed mode cannot exist.",
+  "analogy_conf": 70,
+  "event_id": "18c11244-f2f8-4dcb-8c98-f8e396d35f46",
+  "session_id": "1061",
+  "investigation_id": "claude-jentzsch-simplicity-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

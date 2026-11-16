@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "NormedAtlasSpecialUnitary.TraceMutant",
+  "message": "Both hypotheses are load-bearing, and the kernel says so. Trace mutant: the form v -> v0 * i*1 is anti-Hermitian (so the lift stays in U(2)) but has trace 2i; if a horizontal section stayed in SU(2) its det would be constant on [0,1], yet Liouville forces d/dt det = tr(-A) det = -2i at t=0, so every horizontal section leaves SU(2). Det mutant: the traceless su(2) form with constant transition diag(-1,1); at t=1/2 the two chart determinants differ by a sign, so no section is SU(2) in both charts. U(2) vs SU(2) is exactly the overall phase, and both the form and the gluing can leak it. || A seal",
+  "timestamp": "2026-11-16T00:47:58.342390+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A sealed lock (SU) inside a vault (U): the vault holds either way, but a leaky gasket (trace) or a mislabeled transfer slip at the border (det -1 transition) quietly changes which lock you are in.",
+  "analogy_conf": 72,
+  "event_id": "19873f56-7408-47f3-87be-db13f08306bf",
+  "session_id": "1061",
+  "investigation_id": "claude-normed-atlas-special-unitary-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

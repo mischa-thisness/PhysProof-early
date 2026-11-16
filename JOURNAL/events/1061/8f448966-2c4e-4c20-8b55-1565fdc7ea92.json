@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "negative-controls",
+  "message": "Six mutants fail as they must (local check): the naive gl formula without -2 trX trY at X = Y = 1 (unsolved False: 0 vs 8); IsKilling for sl(2, ZMod 2) and for gl(2, Q) (no instance synthesized); coefficient |n| instead of 2|n| on sl(2) at H (False: 8 vs 4); sl(3, ZMod 3) through the sharp criterion (decide: 3 <= 1 or 2*3 != 0 is false); |n| != 0 in ZMod 2 for n = 2. Reusable lesson: a sharp iff turns every hypothesis into a testable mutant, because each dropped clause has a named small field where it fails. || A lock is only proven by the keys it refuses: each wrong key here is a specific sma",
+  "timestamp": "2026-11-16T00:40:46.464135+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A lock is only proven by the keys it refuses: each wrong key here is a specific small field or a dropped term, and each one jams.",
+  "analogy_conf": 80,
+  "event_id": "8f448966-2c4e-4c20-8b55-1565fdc7ea92",
+  "session_id": "1061",
+  "investigation_id": "claude-sl-n-killing-form-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-07T07:06:48Z",
+  "generated_at": "2026-11-16T03:28:01Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -50,12 +50,12 @@
       "class": "attackable",
       "verdict": "GREEN",
       "raw_verdict": "GREEN",
-      "attempts": 67,
-      "real_attempts": 31,
-      "distinct_families": 4,
+      "attempts": 92,
+      "real_attempts": 56,
+      "distinct_families": 5,
       "probes": 3,
       "mathlib_searches": 1,
-      "counterexample_attempts": 2,
+      "counterexample_attempts": 5,
       "postmortem_written": true,
       "ladder_max_step": 8,
       "family_counts": {
@@ -63,7 +63,8 @@
         "decomposition": 15,
         "direct": 15,
         "verification": 5,
-        "legacy": 31
+        "legacy": 31,
+        "brute": 25
       },
       "sessions_touched": [
         932,
@@ -110,7 +111,8 @@
         1056,
         1057,
         1058,
-        1059
+        1059,
+        1061
       ],
       "unmet": []
     },
@@ -1048,7 +1050,7 @@
     {
       "name": "theorem horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1620,
+      "line": 1625,
       "status": "open",
       "difficulty": "hard",
       "tags": [
@@ -1327,7 +1329,7 @@
     {
       "name": "theorem horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1598,
+      "line": 1603,
       "status": "open",
       "difficulty": "unknown",
       "tags": [

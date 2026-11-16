@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "SchwarzschildPPN",
+  "message": "Plan: pull the cited Schwarzschild line element back along r = rho(1+M/2rho)^2, prove the pulled-back spatial metric is conformally flat ((dr/drho)^2/f = (r/rho)^2 = (1+M/2rho)^4, valid off the isotropic horizon rho = M/2), then read gamma and beta as little-o characterisations (an iff, so the value is forced, not chosen), and get kappa = f'(2M)/2 from a HasDerivAt of the in-tree lapse rather than asserting 1/(4M) as BekensteinTest does. Kernel proves the algebra and the limits; the metric and the formula kappa = f'(r_h)/2 are cited inputs. || Like checking a map projection: the same coastline",
+  "timestamp": "2026-11-16T00:29:54.530732+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like checking a map projection: the same coastline (the Schwarzschild geometry) redrawn so that distances look the same in every direction near you, and then reading off how much the map stretches at first order (gamma) and how the clock rate bends at second order (beta).",
+  "analogy_conf": 70,
+  "event_id": "31411f5f-0c1b-4f50-95b6-84f6b6027fea",
+  "session_id": "1061",
+  "investigation_id": "claude-schwarzschild-isotropic-ppn-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

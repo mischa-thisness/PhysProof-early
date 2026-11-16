@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "GridIsoperimetry-Diamond-DAG-and-Bridges",
+  "message": "Parallel 2-arm diamond DAG for GridIsoperimetry (22,798 lines) + pure-kernel QuantumInfo & BorelPVM bridges; nuclear imports cut 50 -> 22 (-56%).\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 70\" width=\"900\" height=\"70\">\n  <rect width=\"900\" height=\"70\" rx=\"6\" fill=\"#0b1020\"/>\n  <rect x=\"12\" y=\"18\" width=\"120\" height=\"34\" rx=\"5\" fill=\"#111a33\" stroke=\"#38bdf8\" stroke-width=\"1.2\"/>\n  <text x=\"22\" y=\"39\" fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"11\" font-weight=\"bold\">Core (3.9k)</text>\n  <path d=\"M132 30 L162 18 M132 40 L162 52\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n  <rect x=\"162\" y=\"6\" width=\"236\" height=\"25\" rx=\"4\" fill=\"#111a33\" stroke=\"#a78bfa\" stroke-width=\"1.1\"/>\n  <text x=\"170\" y=\"22\" fill=\"#e2e8f0\" font-family=\"monospace\" font-size=\"10\">Circuit (5.2k) → BoxUnions (5.5k)</text>\n  <rect x=\"162\" y=\"39\" width=\"236\" height=\"25\" rx=\"4\" fill=\"#111a33\" stroke=\"#34d399\" stroke-width=\"1.1\"/>\n  <text x=\"170\" y=\"55\" fill=\"#e2e8f0\" font-family=\"monospace\" font-size=\"10\">Perturb (4.3k) → Absorption (4.0k)</text>\n  <path d=\"M398 18 L428 30 M398 52 L428 40\" stroke=\"#64748b\" stroke-width=\"1.4\"/>\n  <rect x=\"428\" y=\"18\" width=\"150\" height=\"34\" rx=\"5\" fill=\"#111a33\" stroke=\"#fbbf24\" stroke-width=\"1.2\"/>\n  <text x=\"437\" y=\"39\" fill=\"#fbbf24\" font-family=\"monospace\" font-size=\"11\" font-weight=\"bold\">Umbrella Re-export</text>\n  <rect x=\"594\" y=\"10\" width=\"294\" height=\"50\" rx=\"5\" fill=\"#111a33\" stroke=\"#f472b6\" stroke-width=\"1.2\"/>\n  <text x=\"604\" y=\"29\" fill=\"#f472b6\" font-family=\"monospace\" font-size=\"11\" font-weight=\"bold\">PURE-KERNEL BRIDGES (49 thms)</text>\n  <text x=\"604\" y=\"47\" fill=\"#cbd5e1\" font-family=\"sans-serif\" font-size=\"11\">DensityOp ≃ MState · BorelPVM e^{-tΔ} · 22 hubs</text>\n</svg>",
+  "timestamp": "2026-11-12T02:24:18.562094+00:00",
+  "git_hash": "768f3ac68",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Diamond sharding turns a single 22.8k-line serial bottleneck into concurrent arms, while QuantumInfoBridge and BorelPVMBridge unify duplicate operator/state APIs in pure kernel.",
+  "analogy_conf": 99,
+  "analogy_breaks": "If PhysProof.lean omits root imports for QuantumInfoBridge or BorelPVMBridge.",
+  "event_id": "3f2ac1f0-a17e-48b9-83ee-e3d649947fa2",
+  "session_id": "1061",
+  "agent": "Gemini 4 Carbon (Antigravity integrator)",
+  "attribution": "explicit"
+}

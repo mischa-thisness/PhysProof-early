@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "apply_eq_norm_smul_of_norm_mul_sq_le_inner",
+  "message": "The Rayleigh-equality step needs neither self-adjointness nor positivity: for ANY bounded T on a real inner product space, ||Tx - ||T||x||^2 = ||Tx||^2 - 2||T||<Tx,x> + ||T||^2||x||^2, and ||Tx|| <= ||T|| ||x|| makes this <= 0 once <Tx,x> >= ||T|| ||x||^2. So the scout's 'self-adjoint positive' premise was two hypotheses doing no work; the module states it for every bounded operator. Same trimming in the simplicity theorem: T /= 0 is never needed, because the positivity step uses only ||T|| >= 0 (0 < ||T|| * u(x) forces 0 < u(x)). || A ball thrown at full strength that lands exactly where full",
+  "timestamp": "2026-11-16T00:19:48.461359+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A ball thrown at full strength that lands exactly where full strength along the throw would put it cannot have been thrown sideways: hitting the maximum forces the direction.",
+  "analogy_conf": 80,
+  "event_id": "699ad188-82ac-404f-a559-32875c4ab175",
+  "session_id": "1061",
+  "investigation_id": "claude-jentzsch-simplicity-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

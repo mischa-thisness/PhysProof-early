@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "kineticAction_one_centerSlice",
+  "message": "Review caught a docstring number the kernel never saw: temporalOSKernelDecomposition_ne_trivial said the identity/center kinetic action 'is 2 * |E|' while the proof only showed it is positive. Fix by promotion, not deletion: the new lemma kineticAction_one_centerSlice proves kineticAction 1 (centerSlice ds L) = 2 * card (Edge ds L) for every ds (no NeZero ds; at ds = 0 both sides are 0, checked by example), and sum_centerSlice_neg and ne_trivial are now derived from it. A mutant dropping the factor 2 fails to elaborate (exit 1, unsolved goals; the concrete example kineticAction = 4 on (ZMod 2)",
+  "timestamp": "2026-11-16T01:29:17.489936+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The label on the jar said '2 kg'; the scale had only confirmed 'not empty'. Now the jar has been weighed.",
+  "analogy_conf": 80,
+  "event_id": "9f776045-d23c-4b5f-ac42-b7cd76cafe5a",
+  "session_id": "1061",
+  "investigation_id": "claude-wilson-temporal-gauge-transfer-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

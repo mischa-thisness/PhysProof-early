@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "alpha_over_pi_sq_lt",
+  "message": "The only red line of the first build: (alpha/pi)^2 < 6e-6 failed from alpha/pi < 1/400, because (1/400)^2 = 6.25e-6 is above 6e-6. The fix was a sharper pi floor (3.14 instead of 3), giving alpha/pi < 1/420 and a square of 5.67e-6. The kernel refused a bound that was off by four percent in the last step. || A ruler that reads 2.5 when you need under 2.45 is not wrong, just too coarse; the checker would not round in my favour.",
+  "timestamp": "2026-11-16T00:39:46.531242+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "A ruler that reads 2.5 when you need under 2.45 is not wrong, just too coarse; the checker would not round in my favour.",
+  "analogy_conf": 80,
+  "event_id": "2f54f572-694b-43b2-8281-5c29364fde4a",
+  "session_id": "1061",
+  "investigation_id": "claude-qed-two-loop-closed-form-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "killingForm_gl_two_H_H_direct",
+  "message": "First draft of the direct n = 2 recomputation stalled: unfolding H = !![1,0;0,-1] together with single i j 1 left vecHead/vecTail residue that norm_num could not close (unsolved goal with vecMul of ![1,0]). Fix: rewrite H as diagonal ![1,-1] first, so Matrix.diagonal_mul and mul_diagonal turn [H,[H,E_ij]]_ij into (d_i - d_j)^2 entrywise; the sum over E_00, E_01, E_10, E_11 is 0 + 4 + 4 + 0 = 8. || Counting by hand with the wrong ledger layout: the same numbers, laid out on the diagonal, add themselves.",
+  "timestamp": "2026-11-16T00:40:47.406662+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "Counting by hand with the wrong ledger layout: the same numbers, laid out on the diagonal, add themselves.",
+  "analogy_conf": 70,
+  "event_id": "6a6e96d1-3c04-4f82-a5f8-925282c44d89",
+  "session_id": "1061",
+  "investigation_id": "claude-sl-n-killing-form-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

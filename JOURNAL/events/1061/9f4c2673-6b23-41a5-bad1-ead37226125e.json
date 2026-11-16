@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "SchwarzschildPPN",
+  "message": "The PPN parameters become iff-theorems, not definitions: (A(u) - (1 - 2u + 2 beta u^2)) =o[u -> 0+] u^2 <-> beta = 1, and (B(u) - (1 + 2 gamma u)) =o u <-> gamma = 1. The forward direction is a six-line generic lemma: two little-o expansions against the same frequently-nonzero gauge g force equal coefficients, because (a - b) g =o g with a != b would make g =o g, which isLittleO_irrefl forbids. Scratch check clean, axioms propext/choice/Quot.sound. || A coefficient in an expansion is like a fingerprint at a given magnification: once you fix how closely you look (the u^2 scale), only one number",
+  "timestamp": "2026-11-16T00:34:12.306857+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A coefficient in an expansion is like a fingerprint at a given magnification: once you fix how closely you look (the u^2 scale), only one number can match the print, so 'GR predicts beta = 1' stops being a choice of convention and becomes the only value that fits.",
+  "analogy_conf": 75,
+  "event_id": "9f4c2673-6b23-41a5-bad1-ead37226125e",
+  "session_id": "1061",
+  "investigation_id": "claude-schwarzschild-isotropic-ppn-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

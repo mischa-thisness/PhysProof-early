@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "scoped_notation_shadowing",
+  "message": "Reusable lesson: in a module that uses named arguments like (phi := ...) from Mathlib signatures (ContinuousLinearMap.proj, Pi constructions), open scoped Nat is unsafe because it binds phi to the totient. Prefer n.factorial over the n ! notation in library modules, or scope the open to a section that never names phi. The symptom is a parse error at the named argument plus a cascade of sorryAx in every downstream assert_pure_kernel || Borrowing a dialect for one word can silently redefine another word you were already using",
+  "timestamp": "2026-11-16T00:54:13.024922+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Borrowing a dialect for one word can silently redefine another word you were already using",
+  "analogy_conf": 85,
+  "event_id": "2b1a9fa6-0eef-4f81-b585-da8095a08e03",
+  "session_id": "1061",
+  "investigation_id": "claude-forward-cone-laplace-boundary-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

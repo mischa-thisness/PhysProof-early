@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "tie_massiveGaussian_eigen",
+  "message": "Scratch check green, axioms propext/Classical.choice/Quot.sound: SchwartzTwoPointTie (massiveGaussianSchwartzTwoPoint m hm) qft forces a vector v != 0, orthogonal to the vacuum, with E({m}) v = v. The hinge is short: the tie hands over the Laplace transform of mu_v at every t >= 0, the semigroup law makes it e^{-mt} ||v||^2, spectralMeasureH_vanishes_below_zero makes e^{-t lam} bounded, and int (e^{-lam} - e^{-m})^2 dmu_v = 0 from t = 1 and t = 2 alone. Two sample times suffice; no Laplace-inversion theorem is needed. || A pure exponential echo has one source: two snapshots of a decay curve, a",
+  "timestamp": "2026-11-16T00:20:09.542099+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A pure exponential echo has one source: two snapshots of a decay curve, at 1 s and 2 s, already rule out a mixture of pitches when every pitch is non-negative.",
+  "analogy_conf": 75,
+  "event_id": "b17163a6-5a9d-424f-ac71-31460dd8419e",
+  "session_id": "1061",
+  "investigation_id": "claude-schwartz-spec-eigenvalue-obstruction-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

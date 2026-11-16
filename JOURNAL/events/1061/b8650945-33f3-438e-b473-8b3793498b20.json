@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "ae_not_memℓp_productGaussian",
+  "message": "The missing converse is now a kernel theorem, not prose: if sum v_n = infinity then almost every sample of the product Gaussian leaves l2. Hinge: E exp(-y^2) = (1+2v)^(-1/2) for y ~ N(0,v) (Gaussian integral), independence turns E exp(-sum_{n<N} y_n^2) into a product bounded by (1 + 2 sum_{n<N} v_n)^(-1/2) -> 0, and Markov's inequality kills every event {partial energies <= k}. Corollaries: ae_memℓp_productGaussian_iff (a.s. in l2 iff Summable v) and ell2Gaussian_eq_dirac_of_not_summable (without trace class the recipe IS the point mass at 0). Local check, pending integration. || To prove a su",
+  "timestamp": "2026-11-16T01:39:31.722887+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "To prove a sum of random squares blows up, check that its 'discount factor' e^(-sum) averages to zero: if even the average discount vanishes, the sum must be infinite almost every time.",
+  "analogy_conf": 75,
+  "event_id": "b8650945-33f3-438e-b473-8b3793498b20",
+  "session_id": "1061",
+  "investigation_id": "claude-ell2-gaussian-trace-class-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

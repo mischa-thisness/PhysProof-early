@@ -1,0 +1,16 @@
+{
+  "type": "strategy",
+  "target": "threeBoxCluster_region_kl_iff",
+  "message": "Plan: Knill-Laflamme on the 3x3 cluster code reduces to one fact about single operators. For any Kraus pair K_i, K_j supported on A, the product K_i^dagger K_j is again supported on A (adjoint and product keep support), so the existing compression constraints apply to it: outside the Z-eligible regions its 2x2 code compression has zero off-diagonal and equal diagonal, i.e. is c_ij times the identity. For the converse I will NOT use a single unitary (U^dagger U = 1 always passes KL); I use the two-Kraus logical dephasing {1/sqrt2, Z_L/sqrt2} built from the earned local Z gate, whose cross term ",
+  "timestamp": "2026-11-16T00:36:30.008281+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Whether noise in a room is harmless depends only on whether the room holds a lever for the stored bit: if no lever fits in the room, every disturbance there looks the same on both bit values.",
+  "event_id": "cc1fc902-e572-4681-ba4e-2e2d456e49aa",
+  "session_id": "1061",
+  "investigation_id": "claude-three-box-cluster-knill-laflamme-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

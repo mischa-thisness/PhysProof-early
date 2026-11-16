@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "WilsonTemporalTransfer",
+  "message": "Plan: build the temporal-gauge slice kernel K(U,V)=a(U)·exp(β Σ_e (tr(U_e V_e⁻¹)/N − 1))·a(V), a=exp(−(β/2)S_sp), on L²(product Haar over spatial links); copy the in-tree L² template (rows → continuous representative → contraction), get symmetry from tr(g⁻¹)=tr(g), positivity from the Gram expansion of exp(β Σ tr) after absorbing a into the test function, then CFC.sqrt. The coupling between adjacent slices is the new content; no Gauss-law projection is claimed. || Like checking a bridge one plank at a time: the span between two time slices must carry weight (positive) and look the same from bo",
+  "timestamp": "2026-11-16T00:16:33.980339+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like checking a bridge one plank at a time: the span between two time slices must carry weight (positive) and look the same from both banks (symmetric) before you can halve it into two equal steps (the square root).",
+  "analogy_conf": 4,
+  "event_id": "762adf3c-6381-40e0-8675-a04447b8fda2",
+  "session_id": "1061",
+  "investigation_id": "claude-wilson-temporal-gauge-transfer-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

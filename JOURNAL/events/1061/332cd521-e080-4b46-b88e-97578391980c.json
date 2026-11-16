@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "CasimirModeSum",
+  "message": "CasimirModeSum's header says first-principles derivation, but the step that turns the divergent sum of n^3 into 1/120 is a definition: casimirEnergyPerAreaFromZeta := casimirTransversePrefactor * Re zeta(-3), with the -pi^2 hbar c/(6 d^3) prefactor typed in. What the kernel proves is real (zeta(-3) = 1/120 from Mathlib's Bernoulli formula, dE/dd = -P by HasDerivAt, the finite Nicomachus sum), but no theorem connects the mode sum to zeta. The glossary has no entry for zeta-function regularization, which is exactly the concept a reader needs to see where the physics is supplied. || Like a recipe",
+  "timestamp": "2026-11-16T00:53:41.925619+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Like a recipe whose card says 'baked from scratch' while the crust is store-bought: everything after the crust really is homemade, and the card should say which part is which.",
+  "analogy_conf": 80,
+  "event_id": "332cd521-e080-4b46-b88e-97578391980c",
+  "session_id": "1061",
+  "investigation_id": "claude-glossary-review-quantum-gravity-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

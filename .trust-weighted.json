@@ -1,20 +1,20 @@
 {
-  "generated": "2026-11-07T07:09:23.897297+00:00",
-  "census_current": true,
-  "census_generated": "2026-11-07T07:08:43.933174+00:00",
+  "generated": "2026-11-16T03:28:10.819799+00:00",
+  "census_current": false,
+  "census_generated": "2026-11-14T04:00:49.048857+00:00",
   "raw_headline_done": 650,
-  "trust_weighted_done": 601.9,
-  "trust_ratio": 0.926,
+  "trust_weighted_done": 602.7,
+  "trust_ratio": 0.9272,
   "per_bucket": {
     "genuine": {
-      "count": 567,
+      "count": 570,
       "weight": 1.0,
-      "contribution": 567.0
+      "contribution": 570.0
     },
     "specified": {
-      "count": 21,
+      "count": 22,
       "weight": 0.3,
-      "contribution": 6.3
+      "contribution": 6.6
     },
     "vacuous": {
       "count": 3,
@@ -32,18 +32,18 @@
       "contribution": 0.0
     },
     "axiom_discharged": {
-      "count": 62,
+      "count": 58,
       "by_level": {
         "-1": {
-          "count": 4,
+          "count": 2,
           "weight": 0.4,
-          "contribution": 1.6,
+          "contribution": 0.8,
           "level_name": "Unknown (defaulted to L4)"
         },
         "2": {
-          "count": 9,
+          "count": 7,
           "weight": 0.85,
-          "contribution": 7.65,
+          "contribution": 5.95,
           "level_name": "Mathlib Debt"
         },
         "4": {
@@ -59,9 +59,9 @@
           "level_name": "Placeholder"
         }
       },
-      "total_contribution": 28.6,
-      "discharge_findings_total": 61,
-      "weighted_members": 62
+      "total_contribution": 26.1,
+      "discharge_findings_total": 58,
+      "weighted_members": 58
     }
   },
   "weights_used": {
@@ -83,13 +83,6 @@
   },
   "unknown_axioms_for_discharge": [
     {
-      "theorem": "killingForm_negative_definite",
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1345,
-      "axiom": "",
-      "reason": "no exact detector finding"
-    },
-    {
       "theorem": "cpt_theorem_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
       "line": 1640,
@@ -102,15 +95,8 @@
       "line": 1766,
       "axiom": "jost_cpt_theorem",
       "reason": "unresolved discharge reference"
-    },
-    {
-      "theorem": "classical_counts_with_background_floor",
-      "file": "PhysProof/Validation/QuantumInfo/AntibunchingBackgroundBridge.lean",
-      "line": 47,
-      "axiom": "contagion.",
-      "reason": "unresolved discharge reference"
     }
   ],
-  "unknown_axioms_count": 4,
+  "unknown_axioms_count": 2,
   "methodology": "Weights are applied per-bucket using `.proof-kind-summary.json` for genuine/specified/vacuous and the exact deduplicated classified sorry-db cohort for axiom-discharged. Direct and high-severity conclusion-defeq findings join by file/name/line; unresolved references receive the existing default weight and are disclosed. Resolved axiom chains use the least-trusted referenced axiom's existing weight. The total is the sum of contributions: count \u00d7 weight per bucket. The trust ratio is trust_weighted_done / raw_headline_done \u2014 a value below 1 indicates the kernel-honest count overstates trust because some 'done' entries lean on placeholder or extended physics axioms whose epistemological status is weaker than a Mathlib lemma."
 }

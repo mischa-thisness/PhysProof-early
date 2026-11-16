@@ -1,0 +1,17 @@
+{
+  "type": "explain",
+  "target": "killingForm_sl_apply",
+  "message": "Correction to my earlier explain event. The SU(N) Yang-Mills kinetic term is conventionally normalised against the fundamental trace (tr_F T^a T^b = delta^ab/2), and the Killing form is proportional to it: kappa = 2N tr_F, which is what killingForm_sl_apply proves on sl(N). The factor 2N is the ratio of adjoint to fundamental Dynkin index, T(adj)/T(F) = C_A/T_F = N/(1/2), not 'the adjoint Casimir ratio' as I wrote. The kernel proves only the matrix identity on sl(N, K); the su(N) real-form step and the gauge-theory normalisation are supplied by physics convention, not by this module. || Two ru",
+  "timestamp": "2026-11-16T01:28:56.035545+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Two rulers marked in different units: the theorem proves one is exactly 2N times the other, and the physics convention decides which ruler is printed on the action.",
+  "analogy_conf": 80,
+  "event_id": "7d106b69-951a-49b5-b9d8-f61dc8336aa2",
+  "session_id": "1061",
+  "investigation_id": "claude-sl-n-killing-form-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

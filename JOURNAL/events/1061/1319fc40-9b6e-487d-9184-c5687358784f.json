@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "hasFPowerSeriesOnBall_coneLaplace",
+  "message": "The hard part was not the physics but a missing theorem: in one complex variable, being complex-differentiable means being given by a convergent power series, and Mathlib knows that; in four variables the same fact (Hartogs, Osgood) is true but not formalized. So the module had to earn several-variable analyticity directly, by writing the Taylor series of the integral as an integral of Taylor series and controlling every term with one estimate tying the series radius to how deep inside the cone the imaginary displacement sits. It matters because the project's Wightman forward-tube property is ",
+  "timestamp": "2026-11-16T00:54:25.889772+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Knowing a road is smooth in every direction you test is not the same as having its map; here the map had to be drawn by hand",
+  "analogy_conf": 75,
+  "event_id": "1319fc40-9b6e-487d-9184-c5687358784f",
+  "session_id": "1061",
+  "investigation_id": "claude-forward-cone-laplace-boundary-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

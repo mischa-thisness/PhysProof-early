@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "finiteDimensional_range_of_mem_prodKernelSpan",
+  "message": "Build error worth keeping: LinearMap.range (kernelOperator μ K) does not elaborate, because a ContinuousLinearMap is not a →ₛₗ until coerced; and after rw [kernelOperator_add] the goal is ↑(T₁ + T₂) f, where ContinuousLinearMap.add_apply (now deprecated) finds no pattern. Fix: state the range of the coerced linear map and , which is definitional. The finite-rank theorem then goes through span induction with ranges ≤ 𝕜∙a, ⊥, sup, and the same range. || The parcel was addressed to the right house but written in the wrong alphabet; the postman needs the transliteration, not a new address.",
+  "timestamp": "2026-11-16T00:28:53.029272+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "The parcel was addressed to the right house but written in the wrong alphabet; the postman needs the transliteration, not a new address.",
+  "analogy_conf": 70,
+  "event_id": "fe901709-2586-4f52-a8f7-4c36b6b25151",
+  "session_id": "1061",
+  "investigation_id": "claude-continuous-kernel-compact-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

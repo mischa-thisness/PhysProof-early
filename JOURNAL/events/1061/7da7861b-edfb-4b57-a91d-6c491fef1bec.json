@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "not_spec_of_noPositiveEigen",
+  "message": "Review caught three places where prose outran the kernel. (1) 'The spec is refuted exactly if PositiveEnergyAtomsVanish holds' read as an iff; only hypothesis -> not spec is proved, so it now says 'if', converse not claimed. Correction to my 17:33:24 struggle event, which said 'exactly when'. (2) proj_singleton_ne_of_eigen only pins the produced vector; it does not refute 'some other vector sits at 2m', and the 2m mutant tests the proof script, not the falsity of the mutated statement. (3) Missing boost continuity is withdrawn as 'the obstacle': PoincareCover is a genuine semidirect product, s",
+  "timestamp": "2026-11-16T01:31:56.042075+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A receipt that says 'paid in full if and only if stamped' promises more than the stamp; the stamp only proves payment, not that every payment gets stamped.",
+  "analogy_conf": 75,
+  "event_id": "7da7861b-edfb-4b57-a91d-6c491fef1bec",
+  "session_id": "1061",
+  "investigation_id": "claude-schwartz-spec-eigenvalue-obstruction-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

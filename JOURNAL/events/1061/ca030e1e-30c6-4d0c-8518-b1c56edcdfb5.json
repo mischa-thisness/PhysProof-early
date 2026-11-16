@@ -1,0 +1,17 @@
+{
+  "type": "proved",
+  "target": "nonneg_action_no_symmetric_sqrt and twoValued_symmetric_sqrt_iff (local check, pending integration)",
+  "message": "Local check exit 0, 16 assert_pure_kernel guards green, every #print axioms = [propext, Classical.choice, Quot.sound]. Proved on the in-tree Constructive.transferMatrix: (1) for any T, a pairing-symmetric root forces Re <psi, T psi> >= 0; (2) at G = Z/2, d = 2, L = 1, uniform measure, a symmetric root exists iff exp(-beta s1) <= exp(-beta s0); (3) the symmetric, nonnegative action [U = V] and the scout's -[U != V] have none at beta = 1, while S = 0 and [U != V] have positive ones; (4) [U = V] does have a C-linear, non-symmetric root. Stage: local check, pending integration. Not proved: suffici",
+  "timestamp": "2026-11-16T00:55:02.275555+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The fence post is set: anyone restating RQ-4 now has a kernel-checked example of why the positivity clause cannot be dropped.",
+  "analogy_conf": 85,
+  "event_id": "ca030e1e-30c6-4d0c-8518-b1c56edcdfb5",
+  "session_id": "1061",
+  "investigation_id": "claude-rq4-psd-hypothesis-necessity-witness-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

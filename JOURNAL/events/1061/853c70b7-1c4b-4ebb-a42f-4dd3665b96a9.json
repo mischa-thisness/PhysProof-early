@@ -1,0 +1,17 @@
+{
+  "type": "struggle",
+  "target": "killingForm_sl_apply",
+  "message": "The hard part was not the arithmetic but the identity of the object. Mathlib's sl n R is a LieSubalgebra, while the restriction lemma LieIdeal.killingForm_eq speaks about a LieIdeal; the two carrier types are different Lean types with different Lie instances, and on Lean 4.36-rc2 the commutator bracket on matrices is not even a global instance. The bridge is a hand-built identity LieEquiv sl n R ~ slIdeal n R plus killingForm_of_equiv_apply, so the theorem lands on Mathlib's actual sl and is reusable by plain importers (checked: IsKilling Q (sl (Fin 3) Q) resolves downstream with no local inst",
+  "timestamp": "2026-11-16T00:41:07.845179+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 1,
+  "analogy": "Two keys cut from the same blank still need a fitting to prove they open the same door; the LieEquiv is that fitting.",
+  "analogy_conf": 70,
+  "event_id": "853c70b7-1c4b-4ebb-a42f-4dd3665b96a9",
+  "session_id": "1061",
+  "investigation_id": "claude-sl-n-killing-form-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

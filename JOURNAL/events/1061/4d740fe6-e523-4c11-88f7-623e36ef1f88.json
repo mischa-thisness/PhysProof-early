@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "MutantSign.lean",
+  "message": "Control run: flipping the temporal coupling sign (exp(-β Σ(tr−1)), an antiferromagnetic time step) breaks the module at five places directly — temporalKernel_eq_exp, the const·Gram factorization, temporalKernel_le_one and both centre-slice bounds — and every downstream guard then reports 'contains sorry'. A planted sorry theorem makes assert_pure_kernel fail with [sorryAx]. Both instruments are load-bearing. || Turning one valve the wrong way and watching which gauges on the panel go red: five go red at once, and the alarm (the purity guard) trips when a fake part is slipped in.",
+  "timestamp": "2026-11-16T00:31:14.494989+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "Turning one valve the wrong way and watching which gauges on the panel go red: five go red at once, and the alarm (the purity guard) trips when a fake part is slipped in.",
+  "analogy_conf": 65,
+  "event_id": "4d740fe6-e523-4c11-88f7-623e36ef1f88",
+  "session_id": "1061",
+  "investigation_id": "claude-wilson-temporal-gauge-transfer-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

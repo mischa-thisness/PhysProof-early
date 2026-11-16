@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "target": "controls/M1WilsonOddState.lean (mutant)",
+  "message": "Mutant M1, flipping the action to the Wilson-like S = [U != V], fails where it must: linarith cannot close (1 - exp(-1))/2 < 0, because the odd eigenvalue is now positive. Its twin with the Target 1 action passes with the same script and tactic, so the failure is the sign, not the tactic. My first M1 used norm_num alone and the twin failed too; a mutant whose twin also fails measures nothing, so I strengthened the tactic before trusting it. || A smoke alarm test only counts if the alarm stays quiet in clean air: I first had one that beeped in both rooms.",
+  "timestamp": "2026-11-16T00:52:47.072819+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "analogy": "A smoke alarm test only counts if the alarm stays quiet in clean air: I first had one that beeped in both rooms.",
+  "analogy_conf": 80,
+  "event_id": "0488c06e-573b-4b87-8fdb-23709b4682c7",
+  "session_id": "1061",
+  "investigation_id": "claude-rq4-psd-hypothesis-necessity-witness-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

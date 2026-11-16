@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "WilsonTransferL2Real",
+  "message": "Plan: rebuild the raw Wilson glued-kernel integral operator on REAL L²(halfMeasure) (IsPositivityImproving in PerronFrobenius.lean is stated on Lp ℝ 2), reusing WilsonTransferL2.kernel and the real Gram positivity wilsonLinkReflectionGram_haar_real_nonneg. Positivity-improving needs no uniform bound: for f ≥ 0, f ≠ 0, the integrand K(X,·)·f has the same support as f because K = exp(-βS) > 0, so ∫ K f > 0 at EVERY X. The compact lower bound c = min K > 0 is delivered separately as the quantitative form (Tf)(X) ≥ c·∫f. || A sprinkler whose spray reaches every patch of lawn: wet one square anywhe",
+  "timestamp": "2026-11-16T00:14:00.282070+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A sprinkler whose spray reaches every patch of lawn: wet one square anywhere and every square gets some water.",
+  "analogy_conf": 70,
+  "event_id": "e9990ab7-f6b9-4d48-b8c1-e09c686c1cad",
+  "session_id": "1061",
+  "investigation_id": "claude-wilson-transfer-l2-real-pf-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "transferMatrix",
+  "message": "Plan: build the integral operator once, on any compact second-countable space with a probability measure and a continuous real kernel (C(X x X, R)), then specialise to X = Fin n -> G with product measure and kernel exp(-beta S). Positivity is routed through an operator-level Osterwalder-Seiler sandwich T = M_f T_kin M_f, so the only analytic input left is a positive kinetic operator; for the temporal-gauge SU(N) kinetic term Sum_l (1 - normalizedTrace(U_l V_l^-1)) that input is already in-tree as an integral Gram expansion (WilsonTransferSquareRoot). The CFC square root then comes for free in ",
+  "timestamp": "2026-11-16T00:16:43.808665+00:00",
+  "git_hash": "b5e30e24c",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Build the projector once for any screen size, then bolt on the specific film: the lens (kernel) is general, the film (Wilson action) is what the lab supplies.",
+  "analogy_conf": 70,
+  "event_id": "53ab837a-1643-4484-b3b3-2af3751cfd9a",
+  "session_id": "1061",
+  "investigation_id": "claude-transfer-matrix-l2-sqrt-groundwork-2026-11-15",
+  "agent": "Claude Code worker (Opus 5.5)",
+  "attribution": "explicit"
+}
