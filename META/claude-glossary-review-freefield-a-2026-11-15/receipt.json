@@ -11,90 +11,169 @@
   "files": [
     {
       "path": "META/glossary-module-review-2026-11-15/freefield-a.json",
-      "sha256": "374f96a15236d96b01fa53a1a1c2fc002d8bebd32a60e1419abd3fa3fb3c20c2",
-      "lines": 2179
+      "sha256": "02fe91620259c1ec754862c6dbcd54b722e2ec5ce173731b3d1a24b5b9e467a2",
+      "lines": 2215
     },
     {
       "path": "META/claude-glossary-review-freefield-a-2026-11-15/validate.py",
-      "sha256": "63f7cb589167181bb038543ee4af7c73015ff5d695979f0fa2f24aa80a9b0aba",
-      "lines": 97
+      "sha256": "e4d20b8a746d7f5ad6c2207c0c7d646a03ba929ddb5ed3516379b3087640ab3a",
+      "lines": 221
     }
   ],
   "checks": [
     {
       "command": "python3 scripts/check-glossary-coverage.py --json  (worker worktree, sparse checkout)",
       "exit_code": 0,
-      "output_tail": "hard_findings 3532 = 3124 structural invalid-review-evidence + 400 new-module-review + 5 unmapped-domain + 3 unmapped-document; advisory 368. The 3124 structural errors are a sparse-checkout artifact: the worktree omits the META review receipts that entry reviews bind to."
+      "output_tail": "hard_findings 3532 = 3124 structural invalid-review-evidence + 400 new-module-review + 5 unmapped-domain + 3 unmapped-document; advisory 368. The 3124 structural errors are a sparse-checkout artifact: the worktree omits the META review receipts that entry reviews bind to.",
+      "round": 1
     },
     {
       "command": "cd /home/mischa/projects/PhysProof && python3 scripts/check-glossary-coverage.py --json  (main checkout, read-only)",
       "exit_code": 0,
-      "output_tail": "glossary coverage gap: 408 hard; 354 advisory. coverage errors: new-module-review 400, unmapped-domain 5, unmapped-document 3; structural errors 0. This shard is the 52 new-module-review paths matching FreeField/(Free|Scalar|Mass|Poincare|Symmetric)*."
+      "output_tail": "glossary coverage gap: 408 hard; 354 advisory. coverage errors: new-module-review 400, unmapped-domain 5, unmapped-document 3; structural errors 0. This shard is the 52 new-module-review paths matching FreeField/(Free|Scalar|Mass|Poincare|Symmetric)*.",
+      "round": 1
     },
     {
       "command": "python3 .scratch-work/build.py  (assemble + validate; untracked helper)",
       "exit_code": 0,
-      "output_tail": "modules 52 concepts 45 missing 19; coverage errors 408 -> 356 (in-memory audit_mapping with the 52 paths added to module_inventory; no file written)"
+      "output_tail": "modules 52 concepts 45 missing 19; coverage errors 408 -> 356 (in-memory audit_mapping with the 52 paths added to module_inventory; no file written)",
+      "round": 1
     },
     {
       "command": "for each record: git show b5e30e24c:<path> | sha256sum ; sha256sum <worktree path>",
       "exit_code": 0,
-      "output_tail": "checked 52 mismatches 0 (base blob and worktree copy both equal the recorded sha256)"
+      "output_tail": "checked 52 mismatches 0 (base blob and worktree copy both equal the recorded sha256)",
+      "round": 1
     },
     {
       "command": "python3 .scratch-work/controls.py  (validator negative controls)",
       "exit_code": 0,
-      "output_tail": "baseline: 0 error(s) | mutant_nonexistent_required_concept: 1 error(s) | mutant_existing_id_listed_missing: 2 error(s) | mutant_unknown_anchor: 1 error(s) | mutant_already_inventoried_module: 2 error(s) | mutant_dropped_module: 1 error(s)"
+      "output_tail": "baseline: 0 error(s) | mutant_nonexistent_required_concept: 1 error(s) | mutant_existing_id_listed_missing: 2 error(s) | mutant_unknown_anchor: 1 error(s) | mutant_already_inventoried_module: 2 error(s) | mutant_dropped_module: 1 error(s)",
+      "round": 1
     },
     {
       "command": "python3 META/claude-glossary-review-freefield-a-2026-11-15/validate.py --root . --controls",
       "exit_code": 0,
-      "output_tail": "delivered: 0 errors | nonexistent_required_concept: rejected=True | existing_id_listed_missing: rejected=True | wrong_anchor_line: rejected=True | wrong_sha256: rejected=True | dropped_module: rejected=True"
+      "output_tail": "(round 1, pre-repair validator; superseded by the round 2 run) delivered: 0 errors | nonexistent_required_concept: rejected=True | existing_id_listed_missing: rejected=True | wrong_anchor_line: rejected=True | wrong_sha256: rejected=True | dropped_module: rejected=True",
+      "round": 1
     },
     {
       "command": "python3 META/claude-glossary-review-freefield-a-2026-11-15/validate.py --root /home/mischa/projects/PhysProof --controls",
       "exit_code": 0,
-      "output_tail": "delivered: 0 errors | nonexistent_required_concept: rejected=True | existing_id_listed_missing: rejected=True | wrong_anchor_line: rejected=True | wrong_sha256: rejected=True | dropped_module: rejected=True"
+      "output_tail": "(round 1, pre-repair validator; superseded by the round 2 run) delivered: 0 errors | nonexistent_required_concept: rejected=True | existing_id_listed_missing: rejected=True | wrong_anchor_line: rejected=True | wrong_sha256: rejected=True | dropped_module: rejected=True",
+      "round": 1
+    },
+    {
+      "command": "repair round: git show b5e30e24c:PhysProof/Physics/QFT/FreeField/TubeDensity/{Density,Reduction,Refutation}.lean, read against the six affected headers",
+      "exit_code": 0,
+      "output_tail": "Density.lean: unique_continuation_of_transmutation, coefficient_vanishes_on_diamond (applies it to regularizedCoefficient from regularizedCoefficient_eq_zero_on_cylinder), tube_annihilator_propagates (docstring 'The tube uniqueness obligation of finite_tube_closure_criterion'), closure_le. Reduction.lean (namespace PhysProof.TubeDensityReduction) takes WitnessTubeDensity as a hypothesis; Refutation.lean proves witnessTubeDensity. TubeDensity files: 0 sorry or axiom tokens; all root-imported at base.",
+      "round": 2
+    },
+    {
+      "command": "repair round: sweep of all 52 base headers for 'obligation|unproved|open premise|remains open|will|pending'",
+      "exit_code": 0,
+      "output_tail": "beyond the six verifier-named modules: FreeScalarLocalityDomainExtension ('arbitrary-region HK estimate ... separate obligations') and FreeScalarLocalityFourierExtension ('Ambient chart inversion, matching to the original open tubes, and global geometry-independent HK propagation remain separate obligations'). No other hits that are stale.",
+      "round": 2
+    },
+    {
+      "command": "repair round: git log --diff-filter=A b5e30e24c for the 8 flagged headers and the later modules",
+      "exit_code": 0,
+      "output_tail": "Fourier 2026-10-26 15:36, Ambient 16:07, Domain 16:51; UniformCovarianceTransfer 2026-10-27 16:38, LocalRealKleinGordon 17:35, KleinGordonRegularization 18:13; TubeDensity/{Density,Refutation} 2026-11-11 19:20. Every 'Header predates' claim holds.",
+      "round": 2
+    },
+    {
+      "command": "repair round: git grep -E '^(theorem|def|noncomputable def|lemma) <name>( |$)' b5e30e24c for the 19 declarations the repaired text cites",
+      "exit_code": 0,
+      "output_tail": "19/19 resolve uniquely, each in the file the text attributes it to (TubeDensity/Density.lean, Reduction.lean, Refutation.lean, FiniteTubeCovarianceReduction, KleinGordonRegularization, LocalRealKleinGordon, UniformCovarianceTransfer, ScalarMassGapConstruction, LocalityDomainExtension).",
+      "round": 2
+    },
+    {
+      "command": "python3 META/claude-glossary-review-freefield-a-2026-11-15/validate.py --root . --controls  (repaired, base-pinned)",
+      "exit_code": 0,
+      "output_tail": "delivered: shard 52, checker audit_mapping agrees, 0 errors, advisory inventoried_live 0/52 | 8 mutants rejected=True | post_integration_simulation passed=True, inventoried_live 52/52, proposed_concepts_with_live_entry [c-star-algebra, clustering->clustering-of-correlations, forward-tube, schwartz-space]",
+      "round": 2
+    },
+    {
+      "command": "python3 META/claude-glossary-review-freefield-a-2026-11-15/validate.py --root /home/mischa/projects/PhysProof --controls  (repaired, base-pinned)",
+      "exit_code": 0,
+      "output_tail": "delivered: shard 52, checker audit_mapping agrees, 0 errors | post_integration_simulation passed=True, 52/52",
+      "round": 2
+    },
+    {
+      "command": "python3 .scratch-work/old_vs_new.py  (old validator at 100e35172 vs repaired, main checkout, in memory)",
+      "exit_code": 0,
+      "output_tail": "old validator, live state: 0 errors | old validator, after integrator appends 52 paths: 52 errors ('not a shard new-module-review finding') | old validator, after the parallel task's four entries land: 17 errors | new validator (base-pinned), any live state: 0 errors | coverage errors live 408 -> after append 356",
+      "round": 2
     }
   ],
   "axioms": {},
   "axioms_note": "No Lean declarations were added or changed, so there is nothing to print axioms for.",
   "controls": [
     {
-      "name": "delivered (validate.py, main checkout)",
+      "name": "delivered (validate.py, worktree and main checkout)",
       "kind": "positive control",
-      "expected": "0 errors on the committed review",
-      "observed": "0 errors"
+      "expected": "0 errors on the repaired review",
+      "observed": "0 errors in both; checker audit_mapping agrees with the base-pinned shard (52)"
+    },
+    {
+      "name": "post_integration_simulation",
+      "kind": "positive control (verifier finding 3)",
+      "expected": "0 errors after the 52 paths are appended to module_inventory and the four parallel entries land",
+      "observed": "passed=True; inventoried_live 52/52; four proposed concepts reported as landed, advisory only"
+    },
+    {
+      "name": "old_validator_post_integration",
+      "kind": "reproduction of verifier finding 3 (must fail)",
+      "expected": "the pre-repair validator rejects the delivered review after integration",
+      "observed": "52 errors after the append ('FreeScalarAnalyticGluing.lean: not a shard new-module-review finding'); 17 errors once the parallel entries land"
     },
     {
       "name": "nonexistent_required_concept",
-      "kind": "negative control (mutant must be rejected by validate.py)",
-      "expected": "rejected: 'clustering' is not an existing entry id",
-      "observed": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean: required concept clustering is not an entry id"
+      "kind": "negative control (mutant must be rejected)",
+      "expected": "rejected: 'clustering' is not an entry id at base",
+      "observed": "FreeScalarAnalyticGluing.lean: required concept clustering is not an entry id at base"
     },
     {
       "name": "existing_id_listed_missing",
-      "kind": "negative control (mutant must be rejected by validate.py)",
-      "expected": "rejected: an existing id cannot be listed as missing",
-      "observed": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean: missing concept free-field exists"
+      "kind": "negative control (mutant must be rejected)",
+      "expected": "rejected",
+      "observed": "FreeScalarAnalyticGluing.lean: missing concept free-field exists at base"
     },
     {
       "name": "wrong_anchor_line",
-      "kind": "negative control (mutant must be rejected by validate.py)",
-      "expected": "rejected: anchor must name one declaration at the stated base line",
-      "observed": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean: anchor continuation not found once at line 1"
+      "kind": "negative control (mutant must be rejected)",
+      "expected": "rejected",
+      "observed": "FreeScalarAnalyticGluing.lean: anchor continuation not found once at line 1"
     },
     {
       "name": "wrong_sha256",
-      "kind": "negative control (mutant must be rejected by validate.py)",
-      "expected": "rejected: recorded sha256 must equal git show <base>:<path>",
-      "observed": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean: sha256/lines differ from base"
+      "kind": "negative control (mutant must be rejected)",
+      "expected": "rejected",
+      "observed": "FreeScalarAnalyticGluing.lean: sha256/lines differ from base"
     },
     {
       "name": "dropped_module",
-      "kind": "negative control (mutant must be rejected by validate.py)",
-      "expected": "rejected: every shard new-module-review finding needs a record",
-      "observed": "PhysProof/Physics/QFT/FreeField/FreeScalarAnalyticGluing.lean: shard finding without record"
+      "kind": "negative control (mutant must be rejected)",
+      "expected": "rejected",
+      "observed": "FreeScalarAnalyticGluing.lean: shard finding without record"
+    },
+    {
+      "name": "already_inventoried_module",
+      "kind": "negative control (mutant must be rejected)",
+      "expected": "rejected: ScalarField.lean is in module_inventory at base",
+      "observed": "ScalarField.lean: not a base new-module-review finding in the shard"
+    },
+    {
+      "name": "stale_summary_count",
+      "kind": "negative control (mutant must be rejected)",
+      "expected": "rejected: summary must be derivable from the records",
+      "observed": "summary.required_concept_mappings = 275 but the records give 274"
+    },
+    {
+      "name": "flagged_header_without_note",
+      "kind": "negative control (mutant must be rejected)",
+      "expected": "rejected: a flagged header's rationale must say 'Header predates'",
+      "observed": "FreeScalarAnalyticGluing.lean: flagged as stale but its rationale does not say 'Header predates'"
     }
   ],
   "declarations": [],
@@ -133,22 +212,69 @@
       "strong-operator-topology",
       "weak-convergence"
     ],
-    "coverage_effect": "408 -> 356 coverage errors once the integrator appends the 52 paths to module_inventory"
+    "coverage_effect": "408 -> 356 coverage errors once the integrator appends the 52 paths to module_inventory",
+    "header_staleness": {
+      "count": 8,
+      "premise_now_proved_elsewhere": 5,
+      "premise_now_refuted_on_this_net": 4,
+      "note": "FreeScalarLocalityFourierExtension is in both lists."
+    },
+    "mass_gap_meanings": 4
   },
   "integrator_action": "Append the 52 new_modules[].path values to module_inventory in dashboard/src/data/glossary-coverage.json. The concept records stay in this META file, as with META/glossary-resume-2026-10-11/module-coverage-review.json.",
   "limitations": [
     "The review covers vocabulary only. Rationales come from module headers and named anchor statements; no proof bodies were audited, and there is no kernel replay or axiom census.",
-    "Missing concepts are proposed slugs. Four of them (clustering, forward-tube, schwartz-space, c-star-algebra) overlap the parallel task claude-glossary-missing-concept-entries-2026-11-15, whose final ids may differ. When those entries land, per-module required_concepts should be updated.",
-    "Four headers (FiniteTubeCovarianceReduction, TubeApproximationCost, TubeApproximationError, UniformCovarianceTransfer) predate TubeDensity and call a premise open. The rationales record the newer state, but the Lean docstrings are outside this task's owned paths and were not edited.",
-    "The statement that the uncompleted BoundedCovarianceEstimate cannot hold for positive rate and prefactor composes hasMassGap_of_bounded_estimate with TubeDensity.free_scalar_not_hasMassGap. It is a reading of the two statements and was not compiled as a separate declaration (this task bans lean-check).",
+    "Missing concepts are proposed slugs. Four overlap the parallel task claude-glossary-missing-concept-entries-2026-11-15 (branch head c402a5770): it names clustering-of-correlations where this review proposes clustering, and uses the same slugs schwartz-space, forward-tube and c-star-algebra. Each record carries parallel_slug; if those entries land, the integrator should move them from missing_concepts to required_concepts in the affected modules.",
+    "Eight headers (FiniteTubeCovarianceReduction, TubeApproximationCost, TubeApproximationError, UniformCovarianceTransfer, KleinGordonRegularization, LocalRealKleinGordon, LocalityDomainExtension, LocalityFourierExtension) call a premise or obligation open that a later in-tree theorem proves (five) or refutes on this net (four; Fourier in both). The rationales record the newer state; the Lean docstrings are outside this task's owned paths and were not edited.",
+    "That BoundedCovarianceEstimate fails at every positive rate and nonnegative prefactor is a composition of in-tree theorems (witnessTubeDensity, tubeApproximation_of_witnessDensity, no_bounded_estimate_of_tube_approximation); the same composition is the proof body of not_hasMassGap_of_witnessTubeDensity at the rate and prefactor hasMassGap unpacks to. It is not stated as its own universally quantified declaration and was not compiled here (this task bans lean-check).",
+    "LocalityFourierExtension's 'global geometry-independent HK propagation' is read as reaching the uniform HKTheory.hasMassGap estimate; the header does not name the predicate.",
     "domain_scope_advisory for PhysProof/Physics/QFT/FreeField is advisory only and must be reconciled with the freefield-b shard. No source_domains or documents records were added, because the item names none.",
     "ScalarField.lean and ScalarFieldSignDefect.lean match the shard prefixes but are already inventoried, so they were not re-reviewed."
   ],
   "uncertainty": [
-    "Entry fit is a judgement call in a few places. mass-gap on MassShellSpectrum is mapped as the physical concept whose geometric mechanism the symbol bound is; wick-rotation is mapped only for ComplexTimeCorrelation, where the real/imaginary-time boundary relation is proved; adjoint-operator on PoincareFourierAction refers to a finite-dimensional transpose.",
-    "The mass-shell missing-concept count (8) lists only modules whose header foregrounds the shell. Transitively, every module in the shard depends on it."
+    "Entry fit is a judgement call in a few places. mass-gap on MassShellSpectrum is mapped as the physical concept whose geometric mechanism the symbol bound is (now listed as meaning (2) in mass_gap_vocabulary_note); wick-rotation is mapped only for ComplexTimeCorrelation, where the real/imaginary-time boundary relation is proved; adjoint-operator on PoincareFourierAction refers to a finite-dimensional transpose.",
+    "The mass-shell missing-concept count (8) lists only modules whose header foregrounds the shell. Transitively, every module in the shard depends on it.",
+    "The sweep for stale headers used keyword search ('obligation', 'unproved', 'open premise', 'remains open', 'will', 'pending') plus the verifier's list; a stale claim phrased without those words could still be missed."
   ],
-  "events_emitted": 7,
-  "events_note": "strategy, insight, discovery, error (correction), pattern, explain (depth 1), connection (depth 1). The insight event carried --plg-conf 0.85, which emit's schema check reports as a missing 0-100 rating; later events use integers. The discovery event's '11 stale headers' was unmeasured, and the error event corrects it to the measured 4. Event messages are capped at 600 characters, so the explain event's last sentence was cut.",
-  "controls_note": "The untracked build-time validator (.scratch-work/controls.py) also rejected six mutants, including an already-inventoried module (ScalarField.lean); its outputs are in checks. validate.py is the committed instrument, so a reviewer can re-run it."
+  "events_emitted": 11,
+  "events_note": "First round 7: strategy, insight, discovery, error (correction), pattern, explain (depth 1), connection (depth 1). The insight event carried --plg-conf 0.85, which emit's schema check reports as a missing 0-100 rating; the discovery event's '11 stale headers' was unmeasured and the error event corrected it to 4; the explain event was cut at the 600-character cap. Repair round 4, all under the cap and confirmed in main's JOURNAL/activity.log with no .emit-queue: discovery (8 stale headers), pattern (reversed boilerplate), pattern (base-pinned validator), explain at depth 1 (four meanings of 'mass gap').",
+  "controls_note": "validate.py is the committed instrument. Its hard checks read the base revision through git, so a reviewer gets the same verdict before and after integration; live state is reported as advisory only.",
+  "repair_round": {
+    "date": "2026-11-16",
+    "previous_head": "100e35172cdbb7eeb1b9a5263daa1f20c60523ce",
+    "findings": [
+      {
+        "severity": "major",
+        "finding": "KleinGordonRegularization and LocalRealKleinGordon headers are stale; unique-continuation record says 'unproved' and overstates GaussianTimeLocalization",
+        "disposition": "fixed: both rationales name coefficient_vanishes_on_diamond / tube_annihilator_propagates and closure_le with their scope; header_staleness lists 8 (6 named by the verifier plus 2 from a sweep); unique-continuation.why_not_covered rewritten"
+      },
+      {
+        "severity": "major",
+        "finding": "boilerplate reversed Reduction/Refutation and, in UniformCovarianceTransfer and TubeApproximationError, named the premise TubeDensity refutes as one it supplies",
+        "disposition": "fixed per record: Refutation's witnessTubeDensity feeds Reduction's tubeApproximation_of_witnessDensity; TubeDensity supplies TubeVacuumApproximation and excludes BoundedCovarianceEstimate at positive rate and nonnegative prefactor"
+      },
+      {
+        "severity": "minor",
+        "finding": "validate.py rejects every record after integration",
+        "disposition": "fixed: hard checks pinned to the base revision; reproduced the old failure (52 errors, and 17 more once parallel entries land) and recorded the new pass"
+      },
+      {
+        "severity": "minor",
+        "finding": "mass_gap_vocabulary_note omits MassShellSpectrum's symbol-level gap",
+        "disposition": "fixed: four meanings"
+      },
+      {
+        "severity": "minor",
+        "finding": "2*pi*m gap attributed to the Wightman model",
+        "disposition": "fixed in the advisory and the note: 2*pi*m for the constructed joint PVM's energy marginal; the Wightman theorem states hasMassGap m"
+      },
+      {
+        "severity": "minor",
+        "finding": "parallel slug is clustering-of-correlations",
+        "disposition": "fixed: parallel_task names the actual slugs and parallel_slug records them"
+      }
+    ],
+    "beyond_the_findings": "A sweep of all 52 headers found LocalityDomainExtension and LocalityFourierExtension listing the now-refuted HK estimate as an open obligation, and Fourier's chart-inversion and tube-matching items taken up by its siblings. The validator now also checks that the summary is derivable from the records. Declaration names were normalized from 'TubeDensity.Density.X' to the Lean names 'TubeDensity.X (TubeDensity/Density.lean)'.",
+    "statement_changes": "None to required_concepts, missing_concepts, the 19 proposed slugs or the summary counts; only rationales, the vocabulary note, the advisory, header_staleness, two missing-concept records and the validator changed."
+  }
 }

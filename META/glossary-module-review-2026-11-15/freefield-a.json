@@ -12,7 +12,7 @@
     "sha256 and lines from `git show <base>:<path>`; the worktree copies are byte-identical at the base.",
     "Each module's /-! header and main declaration signatures and docstrings were read; anchors give the declarations whose statements the rationale paraphrases, with their line numbers at the base.",
     "Entry fit was checked against each candidate entry's reader-facing text (title, match_terms, definition), not its id alone.",
-    "Validator: every required concept is an existing id, every missing concept is absent from the entries and has a top-level record, and every anchor matches exactly one declaration at the base."
+    "Validator (META/claude-glossary-review-freefield-a-2026-11-15/validate.py): pinned to base_revision through git. The records must cover exactly the base's shard findings; every required concept is an entry id at base; every missing concept is absent at base and has a top-level record; every anchor matches exactly one declaration at its base line; the summary is derivable from the records. Live state is advisory only, so the verdict survives integration."
   ],
   "summary": {
     "modules_reviewed": 52,
@@ -99,13 +99,31 @@
     "header_staleness": {
       "modules": [
         "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean",
         "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean",
         "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
         "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean"
       ],
-      "note": "These four headers describe the tube-approximation or bounded-covariance premise as open or unproved. Each module proves only its conditional, so the headers are not false, but main now contains TubeDensity.free_scalar_not_hasMassGap, which discharges the tube premise for an explicit pair. The rationales record this. No Lean header was edited, because Lean files are outside this task's owned paths. Roughly fifteen other headers only disclaim the HK predicate ('not asserted', 'unchanged'), and those disclaimers remain accurate."
+      "count": 8,
+      "premise_now_proved_elsewhere": {
+        "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeCovarianceReduction.lean": "TubeVacuumApproximation premise, for an explicit pair: TubeDensityReduction.tubeApproximation_of_witnessDensity with TubeDensity.witnessTubeDensity",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarKleinGordonRegularization.lean": "unique continuation beyond the vanishing cylinder, on the tube diamond: TubeDensity.coefficient_vanishes_on_diamond (TubeDensity/Density.lean)",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean": "tube unique-continuation obligation of finite_tube_closure_criterion: TubeDensity.tube_annihilator_propagates and closure_le",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean": "local ambient chart inversion and matching to the open tubes: FreeScalarLocalityAmbientExtension and FreeScalarLocalityDomainExtension.continuation_spec (same shard)",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationCost.lean": "fixed-K TubeVacuumApproximation obligation (K = 2), for an explicit pair: TubeDensityReduction.tubeApproximation_of_witnessDensity with TubeDensity.witnessTubeDensity"
+      },
+      "premise_now_refuted_on_this_net": {
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityDomainExtension.lean": "arbitrary-region HK estimate: TubeDensity.free_scalar_not_hasMassGap",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean": "global geometry-independent HK propagation (read as HKTheory.hasMassGap): TubeDensity.free_scalar_not_hasMassGap",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean": "BoundedCovarianceEstimate at positive rate and nonnegative prefactor: no_bounded_estimate_of_tube_approximation with the TubeDensity witness",
+        "PhysProof/Physics/QFT/FreeField/FreeScalarUniformCovarianceTransfer.lean": "BoundedCovarianceEstimate at positive rate and nonnegative prefactor: no_bounded_estimate_of_tube_approximation with the TubeDensity witness"
+      },
+      "note": "These eight headers call a premise or obligation open or unproved, and a later in-tree theorem now proves it (five headers) or refutes it on this net (four; FreeScalarLocalityFourierExtension is in both lists). Each module proves only what its header says, so no header is false, but a reader would take the named item as pending. Each rationale says 'Header predates' and names the later theorem. The first round flagged four; the repair round's verifier found KleinGordonRegularization and LocalRealKleinGordon, and a sweep of all 52 headers for 'obligation' and 'unproved' found the two Locality*Extension headers. Every later module was added after the header it affects (git log --diff-filter=A at base). No Lean header was edited, because Lean files are outside this task's owned paths. Roughly fifteen other headers only disclaim the HK predicate ('not asserted', 'unchanged'), and those disclaimers remain accurate."
     },
-    "mass_gap_vocabulary_note": "In this shard 'mass gap' names three different statements. (1) A spectral gap of the constructed Hamiltonian: ScalarMassGapConstruction, proved at 2*pi*m, mapped to mass-gap. (2) The Haag-Kastler predicate HKTheory.hasMassGap: an exponential-clustering bound over all region pairs, refuted on this net at every rate by TubeDensity.free_scalar_not_hasMassGap; not mapped to mass-gap. (3) Exponential clustering on restricted region families (the box, subregion and time-width modules), proved and not mapped to mass-gap. With no clustering entry, readers of (2) and (3) have no correct definition to hover."
+    "mass_gap_vocabulary_note": "In this shard 'mass gap' names four different statements. (1) A spectral gap: constructedEnergy_hasGap gives HasGap (2*pi*m) for the energy marginal of the constructed joint PVM, and ScalarMassGapConstruction transfers it to the Wightman model as freeScalarField_massGap_unconditional, (freeScalarField m hm).hasMassGap m, weakened from 2*pi*m to m through constructedEnergy_hasGap_mass; mapped to mass-gap. (2) A symbol-level geometric gap: MassShellSpectrum's pointwise bound that the n-particle momentum symbol has invariant mass at least 2*pi*n*m; mapped to mass-gap as its geometric mechanism, not as a spectral theorem. (3) The Haag-Kastler predicate HKTheory.hasMassGap: an exponential-clustering bound over all region pairs, refuted on this net at every rate by TubeDensity.free_scalar_not_hasMassGap; not mapped to mass-gap. (4) Exponential clustering on restricted region families (the box, subregion and time-width modules), proved and not mapped to mass-gap. With no clustering entry, readers of (3) and (4) have no correct definition to hover."
   },
   "new_modules": [
     {
@@ -335,7 +353,7 @@
           "line": 124
         }
       ],
-      "coverage_rationale": "Bounds the covariance error by one forward vacuum image and proves a conditional incompatibility. A fixed-norm thin-tube approximation (TubeVacuumApproximation, stated as an open premise) together with a nonzero separated coefficient contradicts BoundedCovarianceEstimate at every positive rate. The module also proves that the uncompleted estimate implies its causally completed counterpart, and it proves causal-completion containments for the tubes. The module itself claims no unconditional refutation. Header predates the TubeDensity refutation on main: TubeDensity.Reduction (tubeApproximation_of_witnessDensity, not_hasMassGap_of_witnessTubeDensity) uses TubeDensity.Refutation.witnessTubeDensity to supply this premise for an explicit pair, and TubeDensity.free_scalar_not_hasMassGap refutes HKTheory.hasMassGap on this net at every rate. No module in this shard settles the completed-region estimate on this net."
+      "coverage_rationale": "Bounds the covariance error by one forward vacuum image and proves a conditional incompatibility. A fixed-norm thin-tube approximation (TubeVacuumApproximation, stated as an open premise) together with a nonzero separated coefficient contradicts BoundedCovarianceEstimate at every positive rate. The module also proves that the uncompleted estimate implies its causally completed counterpart, and it proves causal-completion containments for the tubes. The module itself claims no unconditional refutation. Header predates TubeDensity, which discharges this premise for an explicit pair: TubeDensity.witnessTubeDensity (TubeDensity/Refutation.lean) feeds TubeDensityReduction.tubeApproximation_of_witnessDensity (TubeDensity/Reduction.lean), which gives TubeVacuumApproximation with norm bound 2 for a pair with nonzero covariance. not_hasMassGap_of_witnessTubeDensity then applies this module's no_bounded_estimate_of_tube_approximation, and TubeDensity.free_scalar_not_hasMassGap refutes HKTheory.hasMassGap on this net at every rate. No module in this shard settles the completed-region estimate on this net."
     },
     {
       "path": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
@@ -497,7 +515,7 @@
           "line": 432
         }
       ],
-      "coverage_rationale": "Pairs an arbitrary one-particle vector with translated real Schwartz smearings. The result is a smooth spacetime coefficient that solves the Klein-Gordon equation and vanishes on an earned eroded cylinder. All polynomial shell moments come from the Schwartz factor, with no energy-moment hypothesis on the vector, and the Fourier phase and shell measure are those of the public restriction. Unique continuation beyond the vanishing cylinder is stated as a separate, unproved obligation."
+      "coverage_rationale": "Pairs an arbitrary one-particle vector with translated real Schwartz smearings. The result is a smooth spacetime coefficient that solves the Klein-Gordon equation and vanishes on an earned eroded cylinder. All polynomial shell moments come from the Schwartz factor, with no energy-moment hypothesis on the vector, and the Fourier phase and shell measure are those of the public restriction. This module does not prove unique continuation beyond the vanishing cylinder; its header calls that a separate, unproved obligation. Header predates TubeDensity: TubeDensity.coefficient_vanishes_on_diamond (TubeDensity/Density.lean) proves that continuation for this module's regularizedCoefficient, starting from regularizedCoefficient_eq_zero_on_cylinder, on the tube diamond |t| + |x - c| < T - r. It goes through the abstract unique_continuation_of_transmutation, which covers bounded continuous solutions in Gaussian-transmutation form. That is the instance the tube argument needs, not a general unique-continuation theorem for the Klein-Gordon equation."
     },
     {
       "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalRealKleinGordon.lean",
@@ -533,7 +551,7 @@
           "line": 161
         }
       ],
-      "coverage_rationale": "The public mass-shell restriction defines continuous real-linear functionals on real Schwartz tests that solve the Klein-Gordon equation. Real Hilbert orthogonality gives an exact criterion for closure of local one-particle test spaces, and compact cutoffs identify its test class, yielding a finite-tube closure criterion. The module proves neither unique continuation between the tubes and the remote box nor a uniform operator approximation. These real functionals are not identified with Mathlib's complex-test TemperedDistribution."
+      "coverage_rationale": "The public mass-shell restriction defines continuous real-linear functionals on real Schwartz tests that solve the Klein-Gordon equation. Real Hilbert orthogonality gives an exact criterion for closure of local one-particle test spaces, and compact cutoffs identify its test class, yielding a finite-tube closure criterion. The module proves neither unique continuation between the tubes and the remote box nor a uniform operator approximation. These real functionals are not identified with Mathlib's complex-test TemperedDistribution. Header predates TubeDensity: TubeDensity.tube_annihilator_propagates (TubeDensity/Density.lean), whose docstring calls it the tube uniqueness obligation of finite_tube_closure_criterion, proves that criterion's right-hand side at every tube index, and TubeDensity.closure_le then gives the inclusion of the remote box's closed real subspace in every tube's. The operator-approximation disclaimer is a separate matter: TubeDensity's approximation approximates forward vacuum images under a fixed norm bound for one explicit pair, and this review does not read it as the operator approximation the header disclaims."
     },
     {
       "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocality.lean",
@@ -686,7 +704,7 @@
           "line": 776
         }
       ],
-      "coverage_rationale": "Builds an open continuation domain from the full future and past tubes plus earned ambient balls at all uniformly separated real translations; region geometry fixes the domain before observables are chosen. Compatible actual coefficients then glue into one analytic function with the same operator-norm product bound. The arbitrary-region HK estimate and generic OS reconstruction remain separate obligations."
+      "coverage_rationale": "Builds an open continuation domain from the full future and past tubes plus earned ambient balls at all uniformly separated real translations; region geometry fixes the domain before observables are chosen. Compatible actual coefficients then glue into one analytic function with the same operator-norm product bound. The arbitrary-region HK estimate and generic OS reconstruction remain separate obligations. Header predates TubeDensity: of the two items it calls separate obligations, the arbitrary-region HK estimate is now refuted on this net (TubeDensity.free_scalar_not_hasMassGap, at every rate), so it is no longer open; generic OS reconstruction is unaffected."
     },
     {
       "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityFourierExtension.lean",
@@ -713,7 +731,7 @@
           "line": 196
         }
       ],
-      "coverage_rationale": "Feeds the bounded-region one-variable locality input into a uniform strip Fourier-extension construction, producing a jointly analytic covariance on a fixed smaller polystrip in a nondegenerate sine chart, bounded by the product of operator norms. Ambient chart inversion, matching to the original open tubes and geometry-independent HK propagation remain separate. The several-complex-variable strip machinery has no glossary entry; the review does not recommend one, because the module header names only its result."
+      "coverage_rationale": "Feeds the bounded-region one-variable locality input into a uniform strip Fourier-extension construction, producing a jointly analytic covariance on a fixed smaller polystrip in a nondegenerate sine chart, bounded by the product of operator norms. Ambient chart inversion, matching to the original open tubes and geometry-independent HK propagation remain separate. The several-complex-variable strip machinery has no glossary entry; the review does not recommend one, because the module header names only its result. Header predates its siblings and TubeDensity. Of the three items it calls separate obligations, two are taken up later in this shard: FreeScalarLocalityAmbientExtension gives a local (not global) inverse of the sine chart, and FreeScalarLocalityDomainExtension's continuation_spec matches the continuation to the future and past tubes. The third, read here as reaching the uniform HKTheory.hasMassGap estimate (the header does not name the predicate), is refuted on this net by TubeDensity.free_scalar_not_hasMassGap."
     },
     {
       "path": "PhysProof/Physics/QFT/FreeField/FreeScalarLocalityNeighborhood.lean",
@@ -1126,7 +1144,7 @@
           "line": 131
         }
       ],
-      "coverage_rationale": "This is a conditional incompatibility. Suppose tube-local operators converge diagonally in forward vacuum image to a target with nonzero limiting covariance. Then their norms, multiplied by the proposed exponential decay, cannot tend to zero while BoundedCovarianceEstimate holds; half-rate and full-rate budgets give the explicit scalar boundary. The approximating sequence is an explicit premise, no converse between the approximation premises is claimed, and the estimates concern the original uncompleted regions. Header predates the TubeDensity refutation on main: TubeDensity.Reduction (tubeApproximation_of_witnessDensity, not_hasMassGap_of_witnessTubeDensity) uses TubeDensity.Refutation.witnessTubeDensity to supply this premise for an explicit pair, and TubeDensity.free_scalar_not_hasMassGap refutes HKTheory.hasMassGap on this net at every rate."
+      "coverage_rationale": "This is a conditional incompatibility. Suppose tube-local operators converge diagonally in forward vacuum image to a target with nonzero limiting covariance. Then their norms, multiplied by the proposed exponential decay, cannot tend to zero while BoundedCovarianceEstimate holds; half-rate and full-rate budgets give the explicit scalar boundary. The approximating sequence is an explicit premise, no converse between the approximation premises is claimed, and the estimates concern the original uncompleted regions. Header predates TubeDensity: TubeDensity.witnessTubeDensity (TubeDensity/Refutation.lean) feeds TubeDensityReduction.tubeApproximation_of_witnessDensity (TubeDensity/Reduction.lean), which proves the fixed-K TubeVacuumApproximation obligation the header names, with K = 2, for an explicit pair with nonzero covariance; TubeDensity.free_scalar_not_hasMassGap refutes HKTheory.hasMassGap on this net at every rate."
     },
     {
       "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeApproximationError.lean",
@@ -1155,7 +1173,7 @@
           "line": 200
         }
       ],
-      "coverage_rationale": "Defines the best finite-tube approximation error as an infimum over tube-local bounded operators within a norm budget; zero is always admissible. Under the BoundedCovarianceEstimate hypothesis, a nonzero target covariance forces a finite-index error floor and an eventual positive one. Centering gives a coefficient-one bound on the covariance error. The clustering estimate is an explicit hypothesis whose validity the module does not assert, and the zero-budget and zero-target controls need no hypothesis. Header predates the TubeDensity refutation on main: TubeDensity.Reduction (tubeApproximation_of_witnessDensity, not_hasMassGap_of_witnessTubeDensity) uses TubeDensity.Refutation.witnessTubeDensity to supply this premise for an explicit pair, and TubeDensity.free_scalar_not_hasMassGap refutes HKTheory.hasMassGap on this net at every rate."
+      "coverage_rationale": "Defines the best finite-tube approximation error as an infimum over tube-local bounded operators within a norm budget; zero is always admissible. Under the BoundedCovarianceEstimate hypothesis, a nonzero target covariance forces a finite-index error floor and an eventual positive one. Centering gives a coefficient-one bound on the covariance error. The clustering estimate is an explicit hypothesis whose validity the module does not assert, and the zero-budget and zero-target controls need no hypothesis. Header predates TubeDensity, which refutes this hypothesis on the uncompleted regions instead of supplying it. With TubeDensity.witnessTubeDensity (TubeDensity/Refutation.lean), TubeDensityReduction.tubeApproximation_of_witnessDensity supplies the fixed-norm TubeVacuumApproximation premise (norm bound 2) for an explicit pair with nonzero covariance. no_bounded_estimate_of_tube_approximation then excludes BoundedCovarianceEstimate at every positive rate and nonnegative prefactor; that step is the proof body of not_hasMassGap_of_witnessTubeDensity, and TubeDensity.free_scalar_not_hasMassGap refutes HKTheory.hasMassGap on this net at every rate. The error-floor theorems here take any rate, so at positive rate and nonnegative prefactor their hypothesis fails on this net; this review does not examine the nonpositive-rate case."
     },
     {
       "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTubeBoundaryGluing.lean",
@@ -1342,7 +1360,7 @@
           "line": 296
         }
       ],
-      "coverage_rationale": "Conditional restriction removal. A geometry-independent bounded-region covariance estimate (BoundedCovarianceEstimate, an explicit premise) extends to arbitrary regions with prefactor 16 and the same distance and rate. The proof uses the actual vector state and norm-controlled finite-vector approximation, so the premise yields HKTheory.hasMassGap; the causally completed variant transfers the same way. The HK 'mass gap' is an exponential-clustering predicate, so the spectral mass-gap entry is deliberately not mapped. Header predates the TubeDensity refutation on main: TubeDensity.Reduction (tubeApproximation_of_witnessDensity, not_hasMassGap_of_witnessTubeDensity) uses TubeDensity.Refutation.witnessTubeDensity to supply this premise for an explicit pair, and TubeDensity.free_scalar_not_hasMassGap refutes HKTheory.hasMassGap on this net at every rate. With hasMassGap_of_bounded_estimate this means the uncompleted premise cannot hold for positive rate and prefactor; that composition is a reading of the two statements and is not checked as a separate declaration."
+      "coverage_rationale": "Conditional restriction removal. A geometry-independent bounded-region covariance estimate (BoundedCovarianceEstimate, an explicit premise) extends to arbitrary regions with prefactor 16 and the same distance and rate. The proof uses the actual vector state and norm-controlled finite-vector approximation, so the premise yields HKTheory.hasMassGap; the causally completed variant transfers the same way. The HK 'mass gap' is an exponential-clustering predicate, so the spectral mass-gap entry is deliberately not mapped. Header predates TubeDensity, which refutes this premise instead of supplying it. With TubeDensity.witnessTubeDensity (TubeDensity/Refutation.lean), TubeDensityReduction.tubeApproximation_of_witnessDensity supplies the fixed-norm TubeVacuumApproximation premise (norm bound 2) for an explicit pair with nonzero covariance. no_bounded_estimate_of_tube_approximation then excludes BoundedCovarianceEstimate at every positive rate and nonnegative prefactor; that step is the proof body of not_hasMassGap_of_witnessTubeDensity, and TubeDensity.free_scalar_not_hasMassGap refutes HKTheory.hasMassGap on this net at every rate. So hasMassGap_of_bounded_estimate, which requires 0 < Delta and 0 < C, stays true but has no instance on this net. The exclusion quantified over all positive rates and nonnegative prefactors is a composition of in-tree theorems, not a declaration of its own."
     },
     {
       "path": "PhysProof/Physics/QFT/FreeField/FreeScalarVacuumAlgebraNet.lean",
@@ -1799,7 +1817,7 @@
         "mass-gap"
       ],
       "why_not_covered": "No entry defines decay or factorization of vacuum correlations at large separation. cluster-expansion is a different (constructive perturbative) technique and must not be used. mass-gap is spectral, while HKTheory.hasMassGap is an exponential-clustering predicate refuted on the free net, so readers need the two kept apart.",
-      "parallel_task": "claude-glossary-missing-concept-entries-2026-11-15 lists 'clustering' among its planned fragments; its final slug may differ.",
+      "parallel_task": "claude-glossary-missing-concept-entries-2026-11-15 (branch head c402a5770) names this entry clustering-of-correlations (title 'Clustering of correlations (cluster property)', match terms including 'exponential clustering'). If it lands, the integrator should move 'clustering' in the 13 modules' missing_concepts to clustering-of-correlations in required_concepts.",
       "used_by": [
         "FreeScalarFiniteTubeCovarianceReduction.lean",
         "FreeScalarInvariantDistanceClustering.lean",
@@ -1815,7 +1833,8 @@
         "FreeScalarTubeApproximationError.lean",
         "FreeScalarUniformCovarianceTransfer.lean"
       ],
-      "used_by_count": 13
+      "used_by_count": 13,
+      "parallel_slug": "clustering-of-correlations"
     },
     {
       "proposed_id": "mass-shell",
@@ -1883,7 +1902,7 @@
         "distribution"
       ],
       "why_not_covered": "distribution mentions Schwartz test functions only as the domain of tempered distributions; the modules use the space and its topology directly.",
-      "parallel_task": "claude-glossary-missing-concept-entries-2026-11-15 lists 'Schwartz space'; its final slug may differ.",
+      "parallel_task": "claude-glossary-missing-concept-entries-2026-11-15 (branch head c402a5770) uses the same slug, schwartz-space. If it lands, the integrator should move it from these modules' missing_concepts to required_concepts.",
       "used_by": [
         "FreeScalarCompactSmearingApproximation.lean",
         "FreeScalarKleinGordonRegularization.lean",
@@ -1892,7 +1911,8 @@
         "PoincareFourierAction.lean",
         "ScalarMassShell.lean"
       ],
-      "used_by_count": 6
+      "used_by_count": 6,
+      "parallel_slug": "schwartz-space"
     },
     {
       "proposed_id": "forward-tube",
@@ -1903,7 +1923,7 @@
         "causal-structure"
       ],
       "why_not_covered": "No entry defines the complex domain R^4 + i V_+ on which positive-energy correlations continue analytically.",
-      "parallel_task": "claude-glossary-missing-concept-entries-2026-11-15 lists 'forward tube'; its final slug may differ.",
+      "parallel_task": "claude-glossary-missing-concept-entries-2026-11-15 (branch head c402a5770) uses the same slug, forward-tube. If it lands, the integrator should move it from these modules' missing_concepts to required_concepts.",
       "used_by": [
         "FreeScalarFutureTubeCorrelation.lean",
         "FreeScalarLocalityDomainExtension.lean",
@@ -1911,7 +1931,8 @@
         "FreeScalarSeparatedCovarianceNonzero.lean",
         "FreeScalarTubeBoundaryGluing.lean"
       ],
-      "used_by_count": 5
+      "used_by_count": 5,
+      "parallel_slug": "forward-tube"
     },
     {
       "proposed_id": "spectrum-condition",
@@ -1940,13 +1961,14 @@
         "haag-kastler"
       ],
       "why_not_covered": "star-ring covers the algebraic involution only. The local algebras here are norm-closed *-subalgebras of bounded operators.",
-      "parallel_task": "claude-glossary-missing-concept-entries-2026-11-15 lists 'C*-algebra'; its final slug may differ.",
+      "parallel_task": "claude-glossary-missing-concept-entries-2026-11-15 (branch head c402a5770) uses the same slug, c-star-algebra. If it lands, the integrator should move it from these modules' missing_concepts to required_concepts.",
       "used_by": [
         "FreeScalarNormControlledApproximation.lean",
         "FreeScalarUniformCovarianceTransfer.lean",
         "FreeScalarVacuumAlgebraNet.lean"
       ],
-      "used_by_count": 3
+      "used_by_count": 3,
+      "parallel_slug": "c-star-algebra"
     },
     {
       "proposed_id": "weyl-segal-operator",
@@ -2017,7 +2039,7 @@
       "nearest_existing": [
         "analytic-continuation"
       ],
-      "why_not_covered": "Three modules name unique continuation as an explicitly unproved obligation. analytic-continuation's identity theorem is the holomorphic case only.",
+      "why_not_covered": "No entry defines unique continuation for solutions of a PDE. analytic-continuation's identity theorem is the holomorphic case only. In this shard, KleinGordonRegularization and LocalRealKleinGordon name it as an obligation outside their own scope, and GaussianTimeLocalization only disclaims a unique-continuation theorem. TubeDensity/Density.lean (outside this shard) proves an abstract form, unique_continuation_of_transmutation, and its tube instance, coefficient_vanishes_on_diamond, as the key analytic step of the hasMassGap refutation; that may raise this concept's priority in the TubeDensity review.",
       "used_by": [
         "FreeScalarGaussianTimeLocalization.lean",
         "FreeScalarKleinGordonRegularization.lean",
@@ -2165,7 +2187,7 @@
         "correlation",
         "vacuum-state"
       ],
-      "suggested_scope_text": "Massive free scalar field in 3+1 dimensions built from the positive mass shell: one-particle and Fock spaces, the Segal field, a constructed joint momentum PVM with forward-cone support and a spectral gap at 2*pi*m transferred to the Wightman model, locality, a CPT witness, the Haag-Kastler vacuum net with global cyclicity, Euclidean and complex-time correlation analyticity, and exponential clustering for explicit region families. HKTheory.hasMassGap, the uniform arbitrary-region clustering predicate, is refuted on this net (TubeDensity); the spectral gap is a different statement. Interacting fields, generic reconstruction and local Reeh-Schlieder are not covered."
+      "suggested_scope_text": "Massive free scalar field in 3+1 dimensions built from the positive mass shell: one-particle and Fock spaces, the Segal field, a constructed joint momentum PVM with forward-cone support and a spectral gap at 2*pi*m for that PVM's energy marginal, transferred to the Wightman model as hasMassGap m, locality, a CPT witness, the Haag-Kastler vacuum net with global cyclicity, Euclidean and complex-time correlation analyticity, and exponential clustering for explicit region families. HKTheory.hasMassGap, the uniform arbitrary-region clustering predicate, is refuted on this net (TubeDensity); the spectral gap is a different statement. Interacting fields, generic reconstruction and local Reeh-Schlieder are not covered."
     }
   },
   "coverage_effect": {
@@ -2175,5 +2197,19 @@
     "new_module_review_findings_before": 400,
     "new_module_review_findings_after": 348,
     "integrator_action": "Append the 52 new_modules[].path values to module_inventory in dashboard/src/data/glossary-coverage.json. The concept records stay in this META file, as with META/glossary-resume-2026-10-11/module-coverage-review.json."
+  },
+  "repair_round": {
+    "date": "2026-11-16",
+    "fixed": [
+      "Two more stale headers (KleinGordonRegularization, LocalRealKleinGordon): rationales now name the TubeDensity theorems that discharge their unique-continuation obligation.",
+      "Reversed dependency and wrong premise in the four tube-premise rationales: Refutation's witnessTubeDensity feeds Reduction's tubeApproximation_of_witnessDensity; TubeDensity supplies TubeVacuumApproximation and refutes BoundedCovarianceEstimate, not the other way round.",
+      "unique-continuation record: no longer says 'unproved'; names the TubeDensity instance and says GaussianTimeLocalization only disclaims the theorem.",
+      "mass_gap_vocabulary_note: four meanings, including MassShellSpectrum's symbol-level geometric gap; the 2*pi*m gap is attributed to the constructed joint PVM and the Wightman theorem states hasMassGap m.",
+      "domain_scope_advisory: the same 2*pi*m attribution.",
+      "parallel_task fields name the parallel branch's actual slugs (clustering-of-correlations; the other three match) and add a machine-readable parallel_slug.",
+      "A sweep of all 52 headers found two more (LocalityDomainExtension, LocalityFourierExtension) that list the now-refuted HK estimate as an open obligation; Fourier's other two items are taken up by its siblings.",
+      "validate.py is pinned to the base revision, so it gives the same verdict after integration."
+    ],
+    "unchanged": "required_concepts and missing_concepts of every module, all summary counts other than header_staleness, and the 19 proposed slugs."
   }
 }
