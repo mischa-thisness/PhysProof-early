@@ -9,27 +9,33 @@
  "files": [
   {
    "path": "PhysProof/Analysis/FunctionalIntegral/EllTwoGaussian.lean",
-   "sha256": "7feaf602d847cd7dbc0932324040bbdc792ecc91230ddf1a33c20dc10a4ac33f",
-   "lines": 861
+   "sha256": "07bac44b9b9d4fc32e4cb40f98c855a20658b0e2b66297bd5302f8eb8681356c",
+   "lines": 1084
   }
  ],
  "checks": [
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ell2-gaussian-trace-class-2026-11-15 PhysProof/Analysis/FunctionalIntegral/EllTwoGaussian.lean",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ell2-gaussian-trace-class-2026-11-15 PhysProof/Analysis/FunctionalIntegral/EllTwoGaussian.lean --olean",
    "exit_code": 0,
-   "output_tail": "gaussianCharFunctionHolds_ell2 : ∀ (v : ℕ → ℝ≥0) (hv : Summable v),\n  GaussianCharFunctionHolds 0 (diagCovariance v hv) (ell2Gaussian v)\neq_ell2Gaussian_of_gaussianCharFunctionHolds : ∀ (v : ℕ → ℝ≥0) (hv : Summable v) (ν : Measure Ell2)\n  [IsProbabilityMeasure ν], GaussianCharFunctionHolds 0 (diagCovariance v hv) ν → ν = ell2Gaussian v\nnot_gaussianCharFunctionHolds_id : ∀ (m : Ell2) (μ : Measure Ell2) [IsProbabilityMeasure μ],\n  ¬GaussianCharFunctionHolds m (ContinuousLinearMap.id ℝ Ell2) μ\nell2Gaussian_map_add_covariance : ∀ (v : ℕ → ℝ≥0) (hv : Summable v) (k : Ell2),\n  Measure.map (fun x ↦ x + (diagCovariance v hv) k) (ell2Gaussian v) =\n    (ell2Gaussian v).withDensity (cameronMartinDensity (ell2GaussianMeasure v hv) k)",
-   "note": "0 errors, 0 warnings; output is the four inline #check lines; 24 assert_pure_kernel and 22 assert_no_sorry guards in the file all pass"
+   "output_tail": "  ¬GaussianCharFunctionHolds m (ContinuousLinearMap.id ℝ Ell2) μ\nell2Gaussian_map_add_covariance : ∀ (v : ℕ → ℝ≥0) (hv : Summable v) (k : Ell2),\n  Measure.map (fun x ↦ x + (diagCovariance v hv) k) (ell2Gaussian v) =\n    (ell2Gaussian v).withDensity (cameronMartinDensity (ell2GaussianMeasure v hv) k)\nae_memℓp_productGaussian_iff : ∀ (v : ℕ → ℝ≥0), (∀ᵐ (y : ℕ → ℝ) ∂productGaussian v, Memℓp y 2) ↔ Summable v\nell2Gaussian_eq_dirac_of_not_summable : ∀ (v : ℕ → ℝ≥0), ¬Summable v → ell2Gaussian v = Measure.dirac 0",
+   "note": "repair round: 0 errors, 0 warnings; output is the six inline #check lines; 30 assert_pure_kernel and 26 assert_no_sorry guards in the file all pass"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ell2-gaussian-trace-class-2026-11-15 PhysProof/Analysis/FunctionalIntegral/EllTwoGaussian.lean --olean ; /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ell2-gaussian-trace-class-2026-11-15 .scratch-work/Axioms.lean (26 #print axioms lines, scratch file not committed)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ell2-gaussian-trace-class-2026-11-15 .scratch-work/Axioms2.lean (34 #print axioms lines, scratch file not committed)",
    "exit_code": 0,
-   "output_tail": "every printed declaration depends on axioms: [propext, Classical.choice, Quot.sound]"
+   "output_tail": "every printed declaration (34) depends on axioms: [propext, Classical.choice, Quot.sound]"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ell2-gaussian-trace-class-2026-11-15 .scratch-work/Mutants.lean (scratch, not committed)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ell2-gaussian-trace-class-2026-11-15 .scratch-work/Mutants.lean (scratch, not committed; re-run against the repaired olean)",
    "exit_code": 1,
-   "output_tail": ".scratch-work/Mutants.lean:8:11: error: Type mismatch\n  charFun_ell2Gaussian v hv ξ\nhas type\n  charFun (ell2Gaussian v) ξ = Complex.exp (-↑(inner ℝ ξ ((diagCovariance v hv) ξ)) / 2)\nbut is expected to have type\n  charFun (ell2Gaussian v) ξ = Complex.exp (↑(inner ℝ ξ ((diagCovariance v hv) ξ)) / 2)\n.scratch-work/Mutants.lean:14:2: error: Type mismatch\n  gaussianCharFunctionHolds_ell2 v hv\nhas type\n  GaussianCharFunctionHolds 0 (diagCovariance v hv) (ell2Gaussian v)\nbut is expected to have type\n  GaussianCharFunctionHolds 0 (diagCovariance (fun n ↦ 2 * v n) hv2) (ell2Gaussian v)\n.scratch-work/Mutants.lean:18:33: error: Tactic `assumption` failed\n\nv : ℕ → ℝ≥0\n⊢ Summable v\n.scratch-work/Mutants.lean:22:25: error: unsolved goals\nξ : Ell2\n⊢ 1 = Complex.exp (-(↑(inner ℝ ξ ((diagCovariance geomVariance summable_geomVariance) ξ)) / 2))",
-   "note": "M1-M4 fail as required; C1 (proved refutation of an identity-covariance witness) compiles"
+   "output_tail": ".scratch-work/Mutants.lean:8:11: error: Type mismatch\n.scratch-work/Mutants.lean:14:2: error: Type mismatch\n.scratch-work/Mutants.lean:18:33: error: Tactic `assumption` failed\n.scratch-work/Mutants.lean:22:25: error: unsolved goals",
+   "note": "M1-M4 still fail as required; C1 (proved refutation of an identity-covariance Gaussian witness) compiles"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ell2-gaussian-trace-class-2026-11-15 .scratch-work/Mutants2.lean (scratch, not committed)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants2.lean:7:37: error: Tactic `assumption` failed\nv : ℕ → ℝ≥0\n⊢ ¬Summable v\n.scratch-work/Mutants2.lean:11:2: error: Type mismatch\n  integral_exp_neg_sq_gaussianReal v\nhas type\n  ∫ (x : ℝ), Real.exp (-x ^ 2) ∂gaussianReal 0 v = (√(1 + 2 * ↑v))⁻¹\nbut is expected to have type\n  ∫ (x : ℝ), Real.exp (-x ^ 2) ∂gaussianReal 0 v = (√(1 + ↑v))⁻¹\n.scratch-work/Mutants2.lean:15:57: error: Type mismatch: After simplification, term\n  summable_geomVariance\n has type\n  Summable geomVariance\nbut is expected to have type\n  ¬Summable geomVariance\n.scratch-work/Mutants2.lean:19:64: error: `exact?` could not close the goal. Try `apply?` to see partial suggestions.",
+   "note": "M5-M7 (repair-round mutants) fail as required; M8 (exact? cannot produce Summable v from nothing) is a trivial sanity line, not counted as a control"
   }
  ],
  "axioms": {
@@ -103,6 +109,21 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "PhysProof.GaussianCharFunctionHolds.map_inner_eq_gaussianReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCharFunctionHolds.mgf_identity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianMeasure.ofCharFun": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "PhysProof.EllTwoGaussian.ell2GaussianMeasure": [
    "propext",
    "Classical.choice",
@@ -128,6 +149,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "PhysProof.GaussianCharFunctionHolds.tendsto_inner_basisVec_covariance_ell2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "PhysProof.EllTwoGaussian.not_gaussianCharFunctionHolds_id": [
    "propext",
    "Classical.choice",
@@ -143,22 +169,42 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "PhysProof.GaussianCharFunctionHolds.map_inner_eq_gaussianReal": [
+  "PhysProof.EllTwoGaussian.integral_exp_neg_sq_gaussianReal": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "PhysProof.GaussianCharFunctionHolds.mgf_identity": [
+  "PhysProof.EllTwoGaussian.integral_exp_neg_partialSumSq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "PhysProof.GaussianMeasure.ofCharFun": [
+  "PhysProof.EllTwoGaussian.prod_inv_sqrt_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "PhysProof.GaussianCharFunctionHolds.tendsto_inner_basisVec_covariance_ell2": [
+  "PhysProof.EllTwoGaussian.tendsto_prod_inv_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.ae_not_memℓp_productGaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.ae_memℓp_productGaussian_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.ell2Gaussian_eq_dirac_of_not_summable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.EllTwoGaussian.charFun_ell2Gaussian_basisVec_ne_of_not_summable": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -180,7 +226,7 @@
   {
    "name": "M3 drop trace class",
    "kind": "compile-failure mutant",
-   "expected": "ae square-summability unavailable without Summable v",
+   "expected": "ae square-summability unavailable without Summable v (now also refuted outright by the in-module example ¬ ∀ v, ∀ᵐ y, Memℓp y 2)",
    "observed": "error: Tactic `assumption` failed, goal Summable v at Mutants.lean:18"
   },
   {
@@ -192,7 +238,7 @@
   {
    "name": "C1 no identity-covariance Gaussian on l2",
    "kind": "proved refutation (must compile)",
-   "expected": "compiles",
+   "expected": "compiles (refutes a Gaussian characteristic functional with identity covariance; says nothing about non-Gaussian measures)",
    "observed": "compiles via not_gaussianCharFunctionHolds_id"
   },
   {
@@ -209,7 +255,7 @@
   },
   {
    "name": "not_gaussianCharFunctionHolds_id",
-   "kind": "in-module necessity theorem (trace-class-type hypothesis cannot be dropped to identity)",
+   "kind": "in-module necessity theorem (no Gaussian characteristic functional with identity covariance on l2; non-Gaussian identity-covariance measures exist and are not excluded)",
    "expected": "pure kernel",
    "observed": "[propext, Classical.choice, Quot.sound]"
   },
@@ -218,6 +264,48 @@
    "kind": "inline examples",
    "expected": "GaussianMeasure Ell2, charFun identity, not Dirac, E||X||^2 = sum 2^-n all elaborate",
    "observed": "elaborate (lean-check exit 0)"
+  },
+  {
+   "name": "M5 drop divergence hypothesis",
+   "kind": "compile-failure mutant",
+   "expected": "ae_not_memℓp_productGaussian cannot be used without ¬ Summable v",
+   "observed": "error: Tactic `assumption` failed, goal ¬Summable v at Mutants2.lean:7"
+  },
+  {
+   "name": "M6 wrong Laplace exponent",
+   "kind": "compile-failure mutant",
+   "expected": "E exp(-x^2) under N(0,v) is not (1+v)^(-1/2)",
+   "observed": "error: Type mismatch (√(1 + 2 * ↑v))⁻¹ vs (√(1 + ↑v))⁻¹ at Mutants2.lean:11"
+  },
+  {
+   "name": "M7 collapse claimed in summable case",
+   "kind": "compile-failure mutant",
+   "expected": "ell2Gaussian geomVariance = dirac 0 not derivable (needs ¬ Summable geomVariance)",
+   "observed": "error: Type mismatch: Summable geomVariance vs ¬Summable geomVariance at Mutants2.lean:15"
+  },
+  {
+   "name": "naive variant without trace class is false",
+   "kind": "in-module proved refutation (example)",
+   "expected": "compiles: ¬ ∀ v, ∀ᵐ y ∂productGaussian v, Memℓp y 2 (counterexample v_n = 1)",
+   "observed": "elaborates (lean-check exit 0)"
+  },
+  {
+   "name": "dichotomy is sharp",
+   "kind": "in-module proved refutation (example)",
+   "expected": "compiles: ell2Gaussian geomVariance ≠ dirac 0",
+   "observed": "elaborates (lean-check exit 0)"
+  },
+  {
+   "name": "charFun_ell2Gaussian_basisVec_ne_of_not_summable",
+   "kind": "in-module proved negative control 3",
+   "expected": "pure kernel",
+   "observed": "[propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "concrete divergent case v_n = 1",
+   "kind": "inline example",
+   "expected": "ell2Gaussian (fun _ => 1) = dirac 0 elaborates",
+   "observed": "elaborates (lean-check exit 0)"
   }
  ],
  "declarations": [
@@ -277,12 +365,20 @@
   "PhysProof.EllTwoGaussian.not_gaussianCharFunctionHolds_dirac",
   "PhysProof.EllTwoGaussian.charFun_ell2Gaussian_ne_flipped",
   "PhysProof.EllTwoGaussian.geomVariance",
-  "PhysProof.EllTwoGaussian.summable_geomVariance"
+  "PhysProof.EllTwoGaussian.summable_geomVariance",
+  "PhysProof.EllTwoGaussian.integral_exp_neg_sq_gaussianReal",
+  "PhysProof.EllTwoGaussian.integral_exp_neg_partialSumSq",
+  "PhysProof.EllTwoGaussian.prod_inv_sqrt_le",
+  "PhysProof.EllTwoGaussian.tendsto_prod_inv_sqrt",
+  "PhysProof.EllTwoGaussian.ae_not_memℓp_productGaussian",
+  "PhysProof.EllTwoGaussian.ae_memℓp_productGaussian_iff",
+  "PhysProof.EllTwoGaussian.ell2Gaussian_eq_dirac_of_not_summable",
+  "PhysProof.EllTwoGaussian.charFun_ell2Gaussian_basisVec_ne_of_not_summable"
  ],
  "root_import": "PhysProof.Analysis.FunctionalIntegral.EllTwoGaussian",
  "premise_verification": {
   "item_evidence": "confirmed: GaussianMeasure.lean GaussianCharFunctionHolds.placeholder_unconditional requires [FiniteDimensional ℝ H]; the only GaussianMeasure in the tree was trivialGaussianMeasure (Dirac); GaussianMeasure.lean header lists existence with prescribed trace-class covariance as not claimed",
-  "in_house_grep": "no existing lp/ℓ² Gaussian, no MeasurableSpace instance on lp (fun _ : ℕ => ℝ) 2 in PhysProof or Mathlib, no mgf-from-charFun lemma",
+  "in_house_grep": "no existing lp/ℓ² Gaussian, no MeasurableSpace instance on lp (fun _ : ℕ => ℝ) 2 in PhysProof or Mathlib, no mgf-from-charFun lemma. Missed in round 1 and caught by review: PhysProof.lp.separableSpace_of_countable (PhysProof/Mathlib/LpSeparable.lean) already proves separability of lp over a countable index; the repair round deletes the local re-proof and derives instSeparableSpaceEll2 from it (the file registers no instance at p = 2 without a Fact (2 ≠ ∞), so the instance itself is still declared here).",
   "mathlib_grep": "Measure.infinitePi + integral_restrict_infinitePi + charFun_gaussianReal + lp.hasSum_single/hasSum_inner exist; no Hilbert-space Gaussian on lp in Mathlib",
   "concrete_case": "v_n = 2^-n instantiated; degenerate model v = 0 is consistent (product of Dirac masses, charFun 1)",
   "circularity_conditional_form": "hypothesis is only Summable v; conclusion is the concrete charFun identity, not a repackaged hypothesis"
@@ -290,11 +386,40 @@
  "limitations": [
   "Only diagonal covariances in the standard basis of l2(N,R); the spectral reduction of a general positive self-adjoint trace-class operator on a separable Hilbert space to this case is not formalized.",
   "Trace class is expressed as Summable v plus hasSum_trace_diagCovariance; Mathlib has no trace-class operator ideal.",
-  "Necessity proved only in weak form (<e_n, C e_n> -> 0 for any Gaussian charFun on l2), which excludes identity covariance; full Sazonov necessity (Gaussian on l2 forces trace class) is not proved.",
+  "Necessity proved only in weak form (<e_n, C e_n> -> 0 for any Gaussian characteristic functional on l2), which excludes a Gaussian characteristic functional with identity covariance; full Sazonov necessity (every Gaussian measure on l2 has trace-class covariance) is not proved. The converse ae_not_memℓp_productGaussian concerns this product construction only.",
+  "not_gaussianCharFunctionHolds_id excludes only GAUSSIAN measures with identity covariance. Non-Gaussian probability measures on l2 with identity (weak) covariance exist (x = eps p_N^(-1/2) e_N, with E||x||^2 = infinity); that example is cited in the docstring, not formalized.",
   "toEll2 is proved only a.e.-measurable; total measurability is not claimed.",
   "Adds global MeasurableSpace (borel), BorelSpace and SeparableSpace instances on lp (fun _ : N => R) 2; a later module defining a different measurable structure on that type would conflict.",
-  "Physics reading (free field on a box) is docstring context only; on L^2 of a d-dim box the free covariance is trace class only for d = 1."
+  "Physics reading (free field on a box) is docstring/dashboard context only; on L^2 of a d-dim box the free covariance is trace class only for d = 1 (for d >= 2 only in negative-Sobolev coordinates).",
+  "History: commit b747f8d28's subject says the Gaussians 'fit in l2 exactly when their variances sum'. When it was written only the 'if' half was proved; the repair round proves the converse (ae_memℓp_productGaussian_iff), so the subject is now accurate in the almost-sure sense. History was not rewritten (no rebase/force-push).",
+  "Feed events from round 1 that stated unproved facts (insight 2026-11-16T00:40:35Z 'silently returns a point mass at 0'; pattern 2026-11-16T00:52:08Z 'genuinely fails without summability'; explain 2026-11-16T00:51:46Z 'exactly when') cannot be retracted. The repair round proves the first as ell2Gaussian_eq_dirac_of_not_summable and the third as ae_memℓp_productGaussian_iff; the second is proved in the only form it can be stated (diagCovariance needs Summable v): charFun_ell2Gaussian_basisVec_ne_of_not_summable. A pivot event records the correction; the integrator may still add a journal note."
  ],
- "uncertainty": "Low for the Lean content (pure kernel, single file, checked against main's build with lakefile options). Integration risk: the global instances on lp (fun _ => R) 2 and the names PhysProof.GaussianCharFunctionHolds.{map_inner_eq_gaussianReal, mgf_identity, tendsto_inner_basisVec_covariance_ell2} and PhysProof.GaussianMeasure.ofCharFun live in namespaces owned by GaussianMeasure.lean; no clash exists at base b5e30e24c.",
- "events_emitted": 9
+ "uncertainty": "Low for the Lean content (pure kernel, single file, checked against main's build with lakefile options; repair round re-checked). Integration risk: the global instances on lp (fun _ => R) 2; the new import PhysProof.Mathlib.LpSeparable (already in the root build); and the names PhysProof.GaussianCharFunctionHolds.{map_inner_eq_gaussianReal, mgf_identity, tendsto_inner_basisVec_covariance_ell2} and PhysProof.GaussianMeasure.ofCharFun live in namespaces owned by GaussianMeasure.lean; no clash exists at base b5e30e24c.",
+ "events_emitted": 13,
+ "repair_round": {
+  "review_issues": [
+   {
+    "issue": "claims/major: \"no probability measure on l2 has identity covariance\" is false",
+    "fix": "desc line, header one-line answer, main-results bullet and the theorem docstring now say \"no probability measure on l2 has a Gaussian characteristic functional with identity covariance\"; the docstring cites the non-Gaussian counterexample x = eps p_N^(-1/2) e_N; PLAIN block says \"no bell-curve cloud\" and its breaks: line names the gap"
+   },
+   {
+    "issue": "claims/major: converse (\"only if\" / \"exactly when\") stated but unproved",
+    "fix": "proved the converse: ae_not_memℓp_productGaussian (sum v_n = infinity => a.s. not in l2) via E exp(-y^2) = (1+2v)^(-1/2), independence, prod (1+2v_n) >= 1 + 2 sum v_n and Markov; packaged as ae_memℓp_productGaussian_iff. PLAIN block reworded to \"almost surely ... when finite, and almost surely not ... when infinite\". The b747f8d28 subject is now accurate in the a.s. sense."
+   },
+   {
+    "issue": "claims/minor: instSeparableSpaceEll2 duplicated PhysProof.lp.separableSpace_of_countable",
+    "fix": "imports PhysProof.Mathlib.LpSeparable and defines the instance from it; local proof deleted; receipt in_house_grep records the miss"
+   },
+   {
+    "issue": "claims/minor: dashboard relevance line lacked the d = 1 caveat",
+    "fix": "relevance line now says \"(on L² of a box this holds only for d = 1; for d ≥ 2 only in negative-Sobolev coordinates; interpretation, not a Lean statement)\""
+   },
+   {
+    "issue": "claims/minor: feed events stated unproved non-summable behaviour",
+    "fix": "both statements are now theorems (ell2Gaussian_eq_dirac_of_not_summable, charFun_ell2Gaussian_basisVec_ne_of_not_summable); a pivot event records the correction; journal note left to the integrator"
+   }
+  ],
+  "statements_weakened": "none; no theorem was dropped or rescoped. Only prose was narrowed (identity-covariance sentence) and new theorems were added."
+ },
+ "events_note": "9 in round 1 (one used the deprecated type struggle, SCHEMA_WARN) + 4 in the repair round (strategy, discovery, pivot, explain)"
 }

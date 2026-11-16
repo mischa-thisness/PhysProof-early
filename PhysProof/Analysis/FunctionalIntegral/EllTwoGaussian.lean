@@ -10,8 +10,8 @@ phase: 1
 difficulty: medium
 blocks:
 blockedBy: gaussian
-desc: Constructs the centred Gaussian measure on ℓ²(ℕ, ℝ) with diagonal trace-class covariance C eₙ = vₙ eₙ (∑ vₙ < ∞) as the image of the countable product of real Gaussians N(0, vₙ), proves its characteristic functional is exp(−⟪ξ, Cξ⟫/2), and packages it as a GaussianMeasure (all eight fields, mgf derived from the characteristic functional). Also proves that no probability measure on ℓ² has identity covariance.
-relevance: The free Euclidean field on a finite box, written in the eigenbasis of its covariance (−Δ + m²)⁻¹, is exactly a diagonal Gaussian of this kind when the covariance is trace class. This is the first non-degenerate infinite-dimensional witness for GaussianCharFunctionHolds and for the GaussianMeasure structure, and the first non-degenerate instance of the in-house Cameron–Martin theorem.
+desc: Constructs the centred Gaussian measure on ℓ²(ℕ, ℝ) with diagonal trace-class covariance C eₙ = vₙ eₙ (∑ vₙ < ∞) as the image of the countable product of real Gaussians N(0, vₙ), proves its characteristic functional is exp(−⟪ξ, Cξ⟫/2), and packages it as a GaussianMeasure (all eight fields, mgf derived from the characteristic functional). Proves that the samples lie in ℓ² almost surely exactly when ∑ vₙ < ∞: if ∑ vₙ = ∞ almost every sample leaves ℓ² and the recipe collapses to the point mass at 0. Also proves that no probability measure on ℓ² has a Gaussian characteristic functional with identity covariance (there is no standard Gaussian on ℓ²; non-Gaussian measures with identity covariance do exist and are not excluded).
+relevance: The free Euclidean field on a finite box, written in the eigenbasis of its covariance (−Δ + m²)⁻¹, is exactly a diagonal Gaussian of this kind when the covariance is trace class (on L² of a box this holds only for d = 1; for d ≥ 2 only in negative-Sobolev coordinates; interpretation, not a Lean statement). This is the first non-degenerate infinite-dimensional witness for GaussianCharFunctionHolds and for the GaussianMeasure structure, and the first non-degenerate instance of the in-house Cameron–Martin theorem.
 ref: PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean, Mathlib/Probability/ProductMeasure.lean, Mathlib/Probability/Distributions/Gaussian/Real.lean
 links:
   - Bogachev, Gaussian Measures (AMS) | https://bookstore.ams.org/surv-62 | book
@@ -21,14 +21,15 @@ links:
 ---
 # Gaussian measure on ℓ² with diagonal trace-class covariance
 
-The countable product of `N(0, vₙ)` lands in ℓ² almost surely when `∑ vₙ < ∞`;
-its image there is the Gaussian with covariance `diag(vₙ)`.
+The countable product of `N(0, vₙ)` lands in ℓ² almost surely exactly when `∑ vₙ < ∞`
+(and almost surely outside ℓ² otherwise); in the summable case its image there is the
+Gaussian with covariance `diag(vₙ)`.
 -/
 
 /- PLAIN
-Picture infinitely many independent noisy dials, dial n jittering with spread vₙ. Read all of them at once and you get an infinite list of numbers. That list is a single finite-energy signal (a point of ℓ²) only if the total jitter ∑ vₙ is finite, and then the whole infinite cloud of possible signals is a genuine bell curve: its Fourier fingerprint is exp(−½ ∑ vₙ ξₙ²). If every dial jittered equally, no such cloud could exist at all.
+Picture infinitely many independent noisy dials, dial n jittering with spread vₙ. Read all of them at once and you get an infinite list of numbers. That list is almost surely a single finite-energy signal (a point of ℓ²) when the total jitter ∑ vₙ is finite, and almost surely not one when the total jitter is infinite. In the finite case the whole infinite cloud of possible signals is a genuine bell curve: its Fourier fingerprint is exp(−½ ∑ vₙ ξₙ²). If every dial jittered equally, no bell-curve cloud of signals could exist at all.
 confidence: 75
-breaks: The dial picture hides that "reading all dials at once" is only defined almost surely, that the bell curve lives on an infinite-dimensional space where most of the structure (Cameron–Martin, Feldman–Hájek) has no finite analogue, and that only diagonal covariances are built here.
+breaks: The dial picture hides that "reading all dials at once" is only defined almost surely, that the bell curve lives on an infinite-dimensional space where most of the structure (Cameron–Martin, Feldman–Hájek) has no finite analogue, and that only diagonal covariances are built here. "No cloud with equal jitter" is about bell-curve clouds only: a non-Gaussian cloud whose dials all have equal spread does exist (one randomly chosen dial, scaled up), and nothing here excludes it.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="8" y1="62" x2="74" y2="62" stroke="var(--text3)"/>
   <line x1="14" y1="62" x2="14" y2="18" stroke="var(--green)"/>
@@ -48,7 +49,9 @@ import Mathlib.Probability.ProductMeasure
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
+import PhysProof.Mathlib.LpSeparable
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Util.AssertPureKernel
 
@@ -56,13 +59,16 @@ import PhysProof.Util.AssertPureKernel
 
 One-line answer: for every summable `v : ℕ → ℝ≥0` there is a probability measure on
 `ℓ²(ℕ, ℝ)` whose characteristic functional is `exp(−⟪ξ, Cξ⟫/2)` with
-`C = diag(vₙ)`, and it is unique; with identity covariance no such measure exists.
+`C = diag(vₙ)`, and it is unique. The independent samples lie in `ℓ²` almost surely exactly
+when `∑ vₙ < ∞`. No probability measure on `ℓ²` has a Gaussian characteristic functional
+with identity covariance.
 
 ## Main definitions
 
 * `PhysProof.EllTwoGaussian.Ell2` — `lp (fun _ : ℕ => ℝ) 2`, with its Borel σ-algebra
-  (`instMeasurableSpaceEll2`, `instBorelSpaceEll2`) and a proof that it is separable
-  (`instSeparableSpaceEll2`, hence second countable).
+  (`instMeasurableSpaceEll2`, `instBorelSpaceEll2`) and its separability
+  (`instSeparableSpaceEll2`, hence second countable), taken from the in-house
+  `PhysProof.lp.separableSpace_of_countable` (`PhysProof/Mathlib/LpSeparable.lean`).
 * `productGaussian v` — `Measure.infinitePi (fun n => gaussianReal 0 (v n))` on `ℕ → ℝ`.
 * `toEll2` — the embedding `(ℕ → ℝ) → ℓ²`, the identity on square-summable sequences and
   `0` elsewhere; it is only almost-everywhere measurable (`aemeasurable_toEll2`).
@@ -76,6 +82,13 @@ One-line answer: for every summable `v : ℕ → ℝ≥0` there is a probability
 
 * `ae_memℓp_productGaussian` — under `∑ vₙ < ∞`, almost every sample is square-summable
   (`E ∑ yₙ² = ∑ vₙ`).
+* `ae_not_memℓp_productGaussian` — the converse: under `∑ vₙ = ∞`, almost every sample is
+  **not** square-summable. The proof is the Laplace transform
+  `E exp(−∑_{n<N} yₙ²) = ∏_{n<N} (1 + 2vₙ)^{−1/2} ≤ (1 + 2∑_{n<N} vₙ)^{−1/2} → 0`
+  with Markov's inequality. Together: `ae_memℓp_productGaussian_iff`.
+* `ell2Gaussian_eq_dirac_of_not_summable` — so without summability the recipe collapses to
+  the point mass at `0`, and `charFun_ell2Gaussian_basisVec_ne_of_not_summable` shows its
+  characteristic functional then misses the formal value `exp(−vₙ/2)` at some `eₙ`.
 * `gaussianCharFunctionHolds_ell2` — **`GaussianCharFunctionHolds 0 (diagCovariance v hv)
   (ell2Gaussian v)`**, the first infinite-dimensional non-degenerate witness of the predicate.
 * `gaussianCharFunctionHolds_ell2_shift` — the same with an arbitrary mean `m ∈ ℓ²`.
@@ -91,7 +104,10 @@ One-line answer: for every summable `v : ℕ → ℝ≥0` there is a probability
   this measure.
 * `GaussianCharFunctionHolds.tendsto_inner_basisVec_covariance_ell2` — on `ℓ²`, any
   Gaussian characteristic functional forces `⟪eₙ, C eₙ⟫ → 0`; corollary
-  `not_gaussianCharFunctionHolds_id`: there is no standard Gaussian measure on `ℓ²`.
+  `not_gaussianCharFunctionHolds_id`: no probability measure on `ℓ²` has a Gaussian
+  characteristic functional with identity covariance (there is no standard Gaussian on
+  `ℓ²`). This says nothing against non-Gaussian measures: identity covariance itself is
+  attainable on `ℓ²` (see the docstring of `not_gaussianCharFunctionHolds_id`).
 * Negative controls: `not_gaussianCharFunctionHolds_dirac` (the Dirac mass does not
   satisfy the predicate for `C ≠ 0` on `e₀`), `charFun_ell2Gaussian_ne_flipped` (the
   sign-flipped exponent `exp(+⟪ξ, Cξ⟫/2)` fails).
@@ -117,13 +133,16 @@ non-degenerate infinite-dimensional measure, so the Cameron–Martin theorem of
 * The trace-class hypothesis is the summability of the eigenvalues `v`; Mathlib has no
   trace-class operator ideal, so "trace class" is stated as `Summable v` together with
   `hasSum_trace_diagCovariance`.
-* Necessity is proved only in the weak form `⟪eₙ, C eₙ⟫ → 0` (enough to exclude identity
-  covariance). Full Sazonov necessity (a Gaussian measure on `ℓ²` forces a trace-class
-  covariance) is **not** proved.
+* Necessity is proved only in the weak form `⟪eₙ, C eₙ⟫ → 0` (enough to exclude a Gaussian
+  characteristic functional with identity covariance). Full Sazonov necessity (a Gaussian
+  measure on `ℓ²` forces a trace-class covariance) is **not** proved. The converse proved
+  here (`ae_not_memℓp_productGaussian`) is about this product construction only, not about
+  every Gaussian measure on `ℓ²`.
 * `toEll2` is only almost-everywhere measurable; it sends non-square-summable sequences to
-  `0`, a null set under `productGaussian v` when `∑ vₙ < ∞`. Without summability the same
-  recipe is still a probability measure (Mathlib's `Measure.map` always is), but the
-  characteristic-functional theorems are not claimed.
+  `0`, a null set under `productGaussian v` when `∑ vₙ < ∞` and a full-measure set when
+  `∑ vₙ = ∞`. In the second case the recipe is the Dirac mass at `0`
+  (`ell2Gaussian_eq_dirac_of_not_summable`); `diagCovariance` is not even defined there
+  (it takes `Summable v`).
 * The module adds global `MeasurableSpace`/`BorelSpace`/`SeparableSpace` instances on
   `lp (fun _ : ℕ => ℝ) 2` (Borel is the only choice compatible with `BorelSpace`).
 * The physics reading (free field on a box) is an interpretation; no Laplacian, box or mass
@@ -155,26 +174,13 @@ instance instBorelSpaceEll2 : BorelSpace Ell2 := ⟨rfl⟩
 /-- The standard basis vector `eₙ ∈ ℓ²`. -/
 def basisVec (n : ℕ) : Ell2 := lp.single 2 n (1 : ℝ)
 
-/-- `ℓ²(ℕ, ℝ)` is separable: the real span of the countable family `eₙ` is dense, because
-    every `x` is the limit of its partial sums `∑_{n<N} xₙ eₙ` (`lp.hasSum_single`).
-    Consequently it is second countable, as the Cameron–Martin theorem and
-    `Measure.ext_of_charFun` require. -/
-instance instSeparableSpaceEll2 : TopologicalSpace.SeparableSpace Ell2 := by
-  classical
-  set S : Set Ell2 := Set.range basisVec
-  have hS : TopologicalSpace.IsSeparable S := (Set.countable_range _).isSeparable
-  have hspan : TopologicalSpace.IsSeparable (Submodule.span ℝ S : Set Ell2) := hS.span
-  have hdense : ∀ x : Ell2, x ∈ closure (Submodule.span ℝ S : Set Ell2) := by
-    intro x
-    have h := lp.hasSum_single (E := fun _ : ℕ => ℝ) (p := 2) (by norm_num) x
-    refine mem_closure_of_tendsto h.tendsto_sum_nat (Eventually.of_forall fun N => ?_)
-    refine Submodule.sum_mem _ fun i _ => ?_
-    have : lp.single 2 i ((x : ℕ → ℝ) i) = ((x : ℕ → ℝ) i) • basisVec i := by
-      rw [basisVec, ← lp.single_smul]; simp
-    rw [this]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
-  rw [← TopologicalSpace.isSeparable_univ_iff]
-  exact hspan.closure.mono fun x _ => hdense x
+/-- `ℓ²(ℕ, ℝ)` is separable, hence second countable, as the Cameron–Martin theorem and
+    `Measure.ext_of_charFun` require. This is the in-house theorem
+    `PhysProof.lp.separableSpace_of_countable` (`PhysProof/Mathlib/LpSeparable.lean`) at
+    `p = 2`; that file gives no instance at `p = 2` without a `Fact (2 ≠ ∞)`, so the instance
+    is registered here. -/
+instance instSeparableSpaceEll2 : TopologicalSpace.SeparableSpace Ell2 :=
+  PhysProof.lp.separableSpace_of_countable (by norm_num)
 
 lemma inner_basisVec_left (n : ℕ) (x : Ell2) :
     @inner ℝ Ell2 _ (basisVec n) x = (x : ℕ → ℝ) n := by
@@ -254,6 +260,154 @@ theorem ae_memℓp_productGaussian (v : ℕ → ℝ≥0) (hv : Summable v) :
   filter_upwards [ae_lt_top (by fun_prop) hfin] with y hy
   exact memℓp_of_tsum_ne_top hy.ne
 
+/-! ### The converse: without summability the samples leave `ℓ²`
+
+The Laplace transform of `∑ yₙ²` detects divergence: `E exp(−yₙ²) = (1 + 2vₙ)^{−1/2}` for
+`yₙ ~ N(0, vₙ)`, the coordinates are independent, and `∏ (1 + 2vₙ) ≥ 1 + 2∑ vₙ`. So if
+`∑ vₙ = ∞` then `E exp(−∑_{n<N} yₙ²) → 0`, and Markov's inequality gives
+`P(∑_{n<N} yₙ² ≤ k for all N) = 0` for every `k`. -/
+
+/-- `∫ exp(−x²) dN(0, v) = (1 + 2v)^{−1/2}` (Gaussian integral; the case `v = 0` is the Dirac
+    mass, where both sides are `1`). -/
+lemma integral_exp_neg_sq_gaussianReal (v : ℝ≥0) :
+    ∫ x, Real.exp (-x ^ 2) ∂(gaussianReal 0 v) = (√(1 + 2 * (v : ℝ)))⁻¹ := by
+  by_cases hv : v = 0
+  · subst hv; simp [gaussianReal_zero_var]
+  have hvpos : (0 : ℝ) < v := NNReal.coe_pos.2 (pos_iff_ne_zero.2 hv)
+  rw [integral_gaussianReal_eq_integral_smul hv]
+  have h1 : (fun x : ℝ => gaussianPDFReal 0 v x • Real.exp (-x ^ 2)) =
+      fun x => (√(2 * Real.pi * v))⁻¹ * Real.exp (-(1 + (2 * (v : ℝ))⁻¹) * x ^ 2) := by
+    funext x
+    rw [gaussianPDFReal_def, smul_eq_mul, mul_assoc, ← Real.exp_add]
+    congr 2
+    field_simp
+    ring
+  rw [h1, integral_const_mul, integral_gaussian]
+  have h2 : Real.pi / (1 + (2 * (v : ℝ))⁻¹) = (2 * Real.pi * v) / (1 + 2 * v) := by
+    field_simp
+    ring
+  have h3 : 0 < √(2 * Real.pi * v) := Real.sqrt_pos.2 (by positivity)
+  have h4 : 0 < √(1 + 2 * (v : ℝ)) := Real.sqrt_pos.2 (by positivity)
+  rw [h2, Real.sqrt_div' _ (by positivity)]
+  field_simp
+
+/-- **Laplace transform of the partial energies.** Under `productGaussian v`,
+    `E exp(−∑_{n<N} yₙ²) = ∏_{n<N} (1 + 2vₙ)^{−1/2}` (finitely many independent coordinates,
+    as in `integral_exp_partialSum`). -/
+lemma integral_exp_neg_partialSumSq (v : ℕ → ℝ≥0) (N : ℕ) :
+    ∫ y, Real.exp (-∑ i ∈ Finset.range N, y i ^ 2) ∂(productGaussian v) =
+      ∏ i ∈ Finset.range N, (√(1 + 2 * (v i : ℝ)))⁻¹ := by
+  set s := Finset.range N
+  have hfun : (fun y : ℕ → ℝ => Real.exp (-∑ i ∈ s, y i ^ 2)) =
+      fun y => (fun z : (s → ℝ) => ∏ i : s, Real.exp (-(z i) ^ 2)) (s.restrict y) := by
+    funext y
+    simp only [Finset.restrict]
+    rw [Finset.prod_coe_sort s (fun i => Real.exp (-(y i) ^ 2)), ← Real.exp_sum,
+      Finset.sum_neg_distrib]
+  have key := integral_restrict_infinitePi (fun n => gaussianReal 0 (v n)) (s := s)
+    (f := fun z : (s → ℝ) => ∏ i : s, Real.exp (-(z i) ^ 2))
+    (Measurable.aestronglyMeasurable (by fun_prop))
+  rw [hfun, productGaussian, key]
+  rw [integral_fintype_prod_eq_prod (f := fun (_ : s) (x : ℝ) => Real.exp (-x ^ 2))]
+  simp_rw [integral_exp_neg_sq_gaussianReal]
+  rw [Finset.prod_coe_sort s (fun i => (√(1 + 2 * (v i : ℝ)))⁻¹)]
+
+/-- `∏_{n<N} (1 + 2vₙ)^{−1/2} ≤ (1 + 2∑_{n<N} vₙ)^{−1/2}`, from
+    `(1 + 2S)(1 + 2v) ≥ 1 + 2(S + v)`. -/
+lemma prod_inv_sqrt_le (v : ℕ → ℝ≥0) (N : ℕ) :
+    ∏ i ∈ Finset.range N, (√(1 + 2 * (v i : ℝ)))⁻¹ ≤
+      (√(1 + 2 * ∑ i ∈ Finset.range N, (v i : ℝ)))⁻¹ := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [Finset.prod_range_succ, Finset.sum_range_succ]
+    set S := ∑ i ∈ Finset.range N, (v i : ℝ)
+    have hS : 0 ≤ S := Finset.sum_nonneg fun i _ => (v i).2
+    have hv0 : 0 ≤ (v N : ℝ) := (v N).2
+    calc (∏ i ∈ Finset.range N, (√(1 + 2 * (v i : ℝ)))⁻¹) * (√(1 + 2 * (v N : ℝ)))⁻¹
+        ≤ (√(1 + 2 * S))⁻¹ * (√(1 + 2 * (v N : ℝ)))⁻¹ :=
+          mul_le_mul_of_nonneg_right ih (by positivity)
+      _ = (√((1 + 2 * S) * (1 + 2 * (v N : ℝ))))⁻¹ := by
+          rw [Real.sqrt_mul (by positivity), mul_inv]
+      _ ≤ (√(1 + 2 * (S + (v N : ℝ))))⁻¹ := by
+          apply inv_anti₀ (Real.sqrt_pos.2 (by positivity))
+          apply Real.sqrt_le_sqrt
+          nlinarith
+
+/-- If `∑ vₙ = ∞` the Laplace transforms `∏_{n<N} (1 + 2vₙ)^{−1/2}` tend to `0`. -/
+lemma tendsto_prod_inv_sqrt (v : ℕ → ℝ≥0) (hv : ¬ Summable v) :
+    Tendsto (fun N => ∏ i ∈ Finset.range N, (√(1 + 2 * (v i : ℝ)))⁻¹) atTop (𝓝 0) := by
+  have h1 := NNReal.not_summable_iff_tendsto_nat_atTop.1 hv
+  have h2 : Tendsto (fun N => ∑ i ∈ Finset.range N, (v i : ℝ)) atTop atTop := by
+    have := NNReal.tendsto_coe_atTop.2 h1
+    simpa [NNReal.coe_sum] using this
+  have h3 : Tendsto (fun N => 1 + 2 * ∑ i ∈ Finset.range N, (v i : ℝ)) atTop atTop :=
+    tendsto_atTop_mono (fun N => by linarith) (h2.const_mul_atTop two_pos)
+  have h4 : Tendsto (fun N => (√(1 + 2 * ∑ i ∈ Finset.range N, (v i : ℝ)))⁻¹) atTop (𝓝 0) :=
+    tendsto_inv_atTop_zero.comp (Real.tendsto_sqrt_atTop.comp h3)
+  exact squeeze_zero (fun N => Finset.prod_nonneg fun i _ => by positivity)
+    (fun N => prod_inv_sqrt_le v N) h4
+
+/-- **Converse: without trace class the samples leave `ℓ²`.** If `∑ vₙ = ∞` then almost
+    every sample of `productGaussian v` is **not** square-summable. For each `k`, the event
+    `{∑_{n<N} yₙ² ≤ k for all N}` has probability at most
+    `e^k · E exp(−∑_{n<N} yₙ²) = e^k ∏_{n<N} (1 + 2vₙ)^{−1/2} → 0`, and every square-summable
+    sample lies in one of these countably many events. -/
+theorem ae_not_memℓp_productGaussian (v : ℕ → ℝ≥0) (hv : ¬ Summable v) :
+    ∀ᵐ y ∂(productGaussian v), ¬ Memℓp y 2 := by
+  set P := productGaussian v
+  have hB : ∀ k : ℕ, P {y | ∀ N, ∑ i ∈ Finset.range N, y i ^ 2 ≤ k} = 0 := by
+    intro k
+    set B := {y : ℕ → ℝ | ∀ N, ∑ i ∈ Finset.range N, y i ^ 2 ≤ k}
+    have hle : ∀ N, P.real B ≤
+        Real.exp k * ∏ i ∈ Finset.range N, (√(1 + 2 * (v i : ℝ)))⁻¹ := by
+      intro N
+      have hint : Integrable (fun y : ℕ → ℝ => Real.exp (-∑ i ∈ Finset.range N, y i ^ 2)) P := by
+        refine Integrable.of_bound (Measurable.aestronglyMeasurable (by fun_prop)) 1
+          (ae_of_all _ fun y => ?_)
+        rw [Real.norm_of_nonneg (Real.exp_pos _).le, Real.exp_le_one_iff, neg_nonpos]
+        exact Finset.sum_nonneg fun i _ => sq_nonneg _
+      have hm := mul_meas_ge_le_integral_of_nonneg (μ := P)
+        (ae_of_all _ fun y => (Real.exp_pos _).le) hint (Real.exp (-(k : ℝ)))
+      rw [integral_exp_neg_partialSumSq] at hm
+      have hsub : B ⊆ {y | Real.exp (-(k : ℝ)) ≤ Real.exp (-∑ i ∈ Finset.range N, y i ^ 2)} := by
+        intro y hy
+        simp only [Set.mem_ofPred_eq, Real.exp_le_exp, neg_le_neg_iff]
+        exact hy N
+      have h2 := measureReal_mono (μ := P) hsub
+      have h3 := mul_le_mul_of_nonneg_left hm (Real.exp_pos (k : ℝ)).le
+      rw [← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul] at h3
+      exact h2.trans h3
+    have hlim : Tendsto (fun N => Real.exp k * ∏ i ∈ Finset.range N, (√(1 + 2 * (v i : ℝ)))⁻¹)
+        atTop (𝓝 (Real.exp k * 0)) := (tendsto_prod_inv_sqrt v hv).const_mul _
+    rw [mul_zero] at hlim
+    have h0 : P.real B ≤ 0 := ge_of_tendsto' hlim hle
+    exact (measureReal_eq_zero_iff).1 (le_antisymm h0 measureReal_nonneg)
+  rw [ae_iff]
+  simp only [not_not]
+  refine measure_mono_null ?_ (measure_iUnion_null hB)
+  intro y hy
+  rw [Set.mem_ofPred_eq] at hy
+  have hs : Summable (fun n => y n ^ 2) := by
+    have := hy.summable (by norm_num : (0 : ℝ) < (2 : ℝ≥0∞).toReal)
+    simpa [Real.rpow_two, sq_abs] using this
+  refine Set.mem_iUnion.2 ⟨⌈∑' n, y n ^ 2⌉₊, fun N => ?_⟩
+  calc ∑ i ∈ Finset.range N, y i ^ 2 ≤ ∑' n, y n ^ 2 :=
+        hs.sum_le_tsum _ (fun i _ => sq_nonneg _)
+    _ ≤ ⌈∑' n, y n ^ 2⌉₊ := Nat.le_ceil _
+
+/-- **Exactly when.** The independent samples `yₙ ~ N(0, vₙ)` lie in `ℓ²` almost surely if and
+    only if `∑ vₙ < ∞` (`ae_memℓp_productGaussian` and `ae_not_memℓp_productGaussian`). -/
+theorem ae_memℓp_productGaussian_iff (v : ℕ → ℝ≥0) :
+    (∀ᵐ y ∂(productGaussian v), Memℓp y 2) ↔ Summable v := by
+  refine ⟨fun h => ?_, ae_memℓp_productGaussian v⟩
+  by_contra hv
+  have hf : ∀ᵐ _ ∂(productGaussian v), False := by
+    filter_upwards [h, ae_not_memℓp_productGaussian v hv] with y h1 h2
+    exact h2 h1
+  exact IsProbabilityMeasure.ne_zero (productGaussian v)
+    (ae_eq_bot.1 (eventually_false_iff_eq_bot.1 hf))
+
 /-! ### The embedding into `ℓ²` -/
 
 open Classical in
@@ -303,6 +457,16 @@ def ell2Gaussian (v : ℕ → ℝ≥0) : Measure Ell2 := (productGaussian v).map
 instance isProbabilityMeasure_ell2Gaussian (v : ℕ → ℝ≥0) :
     IsProbabilityMeasure (ell2Gaussian v) := by
   unfold ell2Gaussian; infer_instance
+
+/-- **Without summability the recipe collapses to the point mass at `0`.** If `∑ vₙ = ∞`,
+    `toEll2` is almost everywhere `0` (`ae_not_memℓp_productGaussian`), so
+    `ell2Gaussian v = δ₀`. -/
+theorem ell2Gaussian_eq_dirac_of_not_summable (v : ℕ → ℝ≥0) (hv : ¬ Summable v) :
+    ell2Gaussian v = Measure.dirac 0 := by
+  have h : toEll2 =ᵐ[productGaussian v] fun _ => (0 : Ell2) := by
+    filter_upwards [ae_not_memℓp_productGaussian v hv] with y hy
+    simp [toEll2, hy]
+  rw [ell2Gaussian, Measure.map_congr h, Measure.map_const, measure_univ, one_smul]
 
 lemma coe_le_tsum (v : ℕ → ℝ≥0) (hv : Summable v) (n : ℕ) :
     (v n : ℝ) ≤ ∑' k, (v k : ℝ) :=
@@ -733,8 +897,16 @@ theorem _root_.PhysProof.GaussianCharFunctionHolds.tendsto_inner_basisVec_covari
   ring
 
 /-- **There is no standard Gaussian measure on `ℓ²`.** No probability measure on `ℓ²(ℕ, ℝ)`
-    has identity covariance, whatever its mean: `⟪eₙ, eₙ⟫ = 1` does not tend to `0`. This is
-    the classical reason the covariance must be compact (here: trace class). -/
+    has a Gaussian characteristic functional `exp(i⟪ξ, m⟫ − ‖ξ‖²/2)` with identity covariance,
+    whatever its mean `m`: `⟪eₙ, eₙ⟫ = 1` does not tend to `0`. This is the classical reason
+    the covariance of a Gaussian measure on `ℓ²` must be compact (for the construction here:
+    trace class).
+
+    The statement is about Gaussian characteristic functionals only. Identity covariance as
+    such is attainable on `ℓ²` by a non-Gaussian measure: pick `N` with `P(N = n) = pₙ > 0`
+    and an independent fair sign `ε`, and set `x = ε pₙ^{−1/2} e_N`; then `x ∈ ℓ²` surely, has
+    weak mean `0`, and `E ⟪x, ξ⟫⟪x, η⟫ = ⟪ξ, η⟫`, while `E ‖x‖² = ∑ₙ 1 = ∞`, so the covariance
+    is meant in the weak sense (classical example, not formalized here). -/
 theorem not_gaussianCharFunctionHolds_id (m : Ell2) (μ : Measure Ell2) [IsProbabilityMeasure μ] :
     ¬ GaussianCharFunctionHolds m (ContinuousLinearMap.id ℝ Ell2) μ := by
   intro h
@@ -778,6 +950,26 @@ theorem charFun_ell2Gaussian_ne_flipped (v : ℕ → ℝ≥0) (hv : Summable v) 
   have h4 : (v 0 : ℝ) = 0 := le_antisymm (by linarith) (v 0).coe_nonneg
   exact h0 (by exact_mod_cast h4)
 
+/-- **Negative control 3.** Without summability the formal Gaussian formula fails for the
+    recipe: if `∑ vₙ = ∞` some `vₙ ≠ 0`, and at `ξ = eₙ` the formal value
+    `exp(−½ ∑ₖ vₖ ξₖ²) = exp(−vₙ/2) < 1` differs from `charFun δ₀ eₙ = 1`. (The operator
+    `diagCovariance v` cannot be formed here, since it takes `Summable v`; the formal value is
+    written out directly.) -/
+theorem charFun_ell2Gaussian_basisVec_ne_of_not_summable (v : ℕ → ℝ≥0) (hv : ¬ Summable v) :
+    ∃ n, charFun (ell2Gaussian v) (basisVec n) ≠ Complex.exp (-((v n : ℝ) : ℂ) / 2) := by
+  obtain ⟨n, hn⟩ : ∃ n, v n ≠ 0 := by
+    by_contra h
+    simp only [not_exists, not_not] at h
+    exact hv (by rw [show v = 0 from funext h]; exact summable_zero)
+  refine ⟨n, fun h1 => hn ?_⟩
+  rw [ell2Gaussian_eq_dirac_of_not_summable v hv, charFun_dirac, inner_zero_left] at h1
+  have h2 := congrArg (fun z : ℂ => ‖z‖) h1
+  simp only [Complex.ofReal_zero, zero_mul, Complex.exp_zero, norm_one, Complex.norm_exp] at h2
+  have h3 := (Real.exp_eq_one_iff _).1 h2.symm
+  have h4 : (v n : ℝ) = 0 := by
+    simpa using h3
+  exact_mod_cast h4
+
 /-- Concrete trace-class variances `vₙ = 2⁻ⁿ` (total variance `2`). -/
 def geomVariance (n : ℕ) : ℝ≥0 := (1 / 2 : ℝ≥0) ^ n
 
@@ -805,6 +997,27 @@ example : ∫⁻ x, ((‖x‖₊ ^ 2 : ℝ≥0) : ℝ≥0∞) ∂(ell2Gaussian g
 #check @eq_ell2Gaussian_of_gaussianCharFunctionHolds
 #check @not_gaussianCharFunctionHolds_id
 #check @ell2Gaussian_map_add_covariance
+#check @ae_memℓp_productGaussian_iff
+#check @ell2Gaussian_eq_dirac_of_not_summable
+
+/-- The constant variances `vₙ = 1` are not summable, so the corresponding recipe is the
+    point mass at `0` (the converse at a concrete case). -/
+example : ell2Gaussian (fun _ : ℕ => (1 : ℝ≥0)) = Measure.dirac 0 :=
+  ell2Gaussian_eq_dirac_of_not_summable _ fun h =>
+    one_ne_zero (tendsto_nhds_unique tendsto_const_nhds (NNReal.tendsto_atTop_zero_of_summable h))
+
+/-- The naive variant without the trace-class hypothesis is false: for `vₙ = 1` almost every
+    sample leaves `ℓ²` (concrete counterexample to "the samples are always in `ℓ²`"). -/
+example : ¬ ∀ v : ℕ → ℝ≥0, ∀ᵐ y ∂(productGaussian v), Memℓp y 2 := fun h =>
+  (fun hs : Summable (fun _ : ℕ => (1 : ℝ≥0)) =>
+    one_ne_zero (tendsto_nhds_unique tendsto_const_nhds (NNReal.tendsto_atTop_zero_of_summable hs)))
+    ((ae_memℓp_productGaussian_iff _).1 (h _))
+
+/-- The dichotomy is sharp: for the summable `vₙ = 2⁻ⁿ` the measure is *not* the point mass
+    (it satisfies the Gaussian identity, which `δ₀` violates). -/
+example : ell2Gaussian geomVariance ≠ Measure.dirac 0 := fun h =>
+  not_gaussianCharFunctionHolds_dirac geomVariance summable_geomVariance (by simp [geomVariance])
+    (h ▸ gaussianCharFunctionHolds_ell2 geomVariance summable_geomVariance)
 
 end EllTwoGaussian
 
@@ -834,6 +1047,10 @@ assert_no_sorry PhysProof.GaussianCharFunctionHolds.tendsto_inner_basisVec_covar
 assert_no_sorry PhysProof.EllTwoGaussian.not_gaussianCharFunctionHolds_id
 assert_no_sorry PhysProof.EllTwoGaussian.not_gaussianCharFunctionHolds_dirac
 assert_no_sorry PhysProof.EllTwoGaussian.charFun_ell2Gaussian_ne_flipped
+assert_no_sorry PhysProof.EllTwoGaussian.ae_not_memℓp_productGaussian
+assert_no_sorry PhysProof.EllTwoGaussian.ae_memℓp_productGaussian_iff
+assert_no_sorry PhysProof.EllTwoGaussian.ell2Gaussian_eq_dirac_of_not_summable
+assert_no_sorry PhysProof.EllTwoGaussian.charFun_ell2Gaussian_basisVec_ne_of_not_summable
 
 assert_pure_kernel PhysProof.EllTwoGaussian.instSeparableSpaceEll2
 assert_pure_kernel PhysProof.EllTwoGaussian.ae_memℓp_productGaussian
@@ -859,3 +1076,9 @@ assert_pure_kernel PhysProof.GaussianCharFunctionHolds.tendsto_inner_basisVec_co
 assert_pure_kernel PhysProof.EllTwoGaussian.not_gaussianCharFunctionHolds_id
 assert_pure_kernel PhysProof.EllTwoGaussian.not_gaussianCharFunctionHolds_dirac
 assert_pure_kernel PhysProof.EllTwoGaussian.charFun_ell2Gaussian_ne_flipped
+assert_pure_kernel PhysProof.EllTwoGaussian.integral_exp_neg_sq_gaussianReal
+assert_pure_kernel PhysProof.EllTwoGaussian.integral_exp_neg_partialSumSq
+assert_pure_kernel PhysProof.EllTwoGaussian.ae_not_memℓp_productGaussian
+assert_pure_kernel PhysProof.EllTwoGaussian.ae_memℓp_productGaussian_iff
+assert_pure_kernel PhysProof.EllTwoGaussian.ell2Gaussian_eq_dirac_of_not_summable
+assert_pure_kernel PhysProof.EllTwoGaussian.charFun_ell2Gaussian_basisVec_ne_of_not_summable
