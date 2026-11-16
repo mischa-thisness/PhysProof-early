@@ -1,0 +1,95 @@
+{
+ "id": "spin-group-spinor",
+ "entry": {
+  "id": "spin-group-spinor",
+  "title": "Spin(n) group and spinor representation",
+  "category": {
+   "id": "sec-phys-found",
+   "title": "Physical foundations"
+  },
+  "aliases": [],
+  "html": "<p class=\"entry-definition\">$\\mathrm{Spin}(n)$ is the spin double cover of $SO(n)$, realizable in a Clifford algebra. For $n\\ge3$ it is simply connected; $\\mathrm{Spin}(2)$ is a circle. Spinor representations describe its characteristic action on spinor spaces.</p>\n<p class=\"entry-scope\">PhysProof’s <code>Spin10</code> is defined as <code>EuclideanSpin.Spin 10</code>, the spin group in the Clifford algebra of the positive Euclidean form on $\\mathbb{R}^{10}$; its <code>CompactSimpleLieGroup</code> instance is a theorem, not an axiom. For every $n$ the map to $SO(n)$ is proved to be a covering map, with two-point fibres for $n\\ge1$ (<code>toSpecialOrthogonal_two_sheeted</code>). Simple connectivity for $n\\ge3$ and the circle at $n=2$ are textbook facts that PhysProof does not prove. SpinorSpace16 is a sixteen-component vector space, and the displayed 16-dimensional branching counts are arithmetic identities; they do not themselves construct a Clifford action or prove a representation branching rule.</p>\n<!--P:spin-group-spinor--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A lifted rotation carries information lost when projected to an ordinary rotation. A list of sixteen components still needs the group action to become the intended spinor representation.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf\" target=\"_blank\" rel=\"noopener\">DiracNotes.pdf</a>, <code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <code>PhysProof/Algebra/LieGroup/EuclideanSpin.lean</code>, <code>PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean</code>.</p>\n",
+  "review": {
+   "date": "2026-11-16",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf",
+   "sources": [
+    "PhysProof/Physics/GUT/Spin10Model.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements, docstrings and module headers at the recorded revision, for the PhysProof-scope sentences that this revision changes and the unchanged PhysProof sentences of the same entry. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay, compiler run, axiom census or independent confirmation of imported dependencies; purity statements rest on the assert_pure_kernel guards in the sources."
+  },
+  "match_terms": [
+   "Spin(n)",
+   "spin group",
+   "spinor representation"
+  ],
+  "source_references": [
+   "https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf",
+   "PhysProof/Physics/GUT/Spin10Model.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-16",
+   "scope": "Revision of an existing entry: only sentences contradicted by the source at the recorded revision were replaced (plus recorded link-revision and spacing fixes), each listed with old and new text in the receipt; definition, scope, analogy and matching phrases re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf",
+    "revision_or_access_date": "Accessed 2026-10-11 (carried forward from the 2026-10-11 receipt; not re-fetched in this revision)",
+    "lines_or_sections": "§2.1, equations 2.1.18–2.1.20, page 26",
+    "supports": "Clifford construction, double cover, simply connected for n≥3 and circle at n=2 (the unchanged definition paragraph)."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "sha256_if_local": "17b33d64937de4fb1f16acd297f0d6682bf39a98af5f4e55455809a983b1784b",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; Spin10 (line 157); Spin10.instGroup (line 160); Spin10.instCompactSimpleLieGroup (line 194); SpinorSpace16 (line 239); spinor_su5_decomposition (line 257); spinor_ps_decomposition (line 262)",
+    "supports": "Spin10 is a def equal to EuclideanSpin.Spin 10; its CompactSimpleLieGroup instance is a theorem (assert_pure_kernel guard in the file); the file has no axiom declaration. SpinorSpace16 is Fin 16 → ℂ and the two decompositions are the arithmetic identities 10+5+1=16 and 4·2+4·2=16, with the docstring stating that no branching rule is proved (the unchanged SpinorSpace16 sentence)."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+    "sha256_if_local": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; quadraticForm (line 32); Spin (line 78)",
+    "supports": "Spin n is the subtype of Mathlib's spinGroup for quadraticForm n, the weightedSumSquares form with all weights 1 on Fin n → ℝ (positive Euclidean form)."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+    "sha256_if_local": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; toSpecialOrthogonal_isCoveringMap (line 44); toSpecialOrthogonal_fiber_ncard (line 84); toSpecialOrthogonal_two_sheeted (line 93); toSpecialOrthogonal_zero_one_sheeted (line 118); spin10_two_sheeted_control (line 157)",
+    "supports": "Covering map Spin n → SO(n) for every n; fibres of cardinality 2 and evenly covered with fibre Fin 2 for 0 < n; one sheet at n = 0; header: no universal-cover theorem is asserted."
+   }
+  ],
+  "findings": "Revision. The scope sentence 'PhysProof’s Spin10 is axiomatized as a group with additional structure' is contradicted at BASE: Spin10 is the def EuclideanSpin.Spin 10 and its CompactSimpleLieGroup instance is a theorem. Replaced by the construction, the proved covering with two-point fibres for n ≥ 1, and an explicit statement that simple connectivity for n ≥ 3 and Spin(2) ≅ circle (kept in the textbook definition) are not proved in PhysProof. The SpinorSpace16 sentence is unchanged and still accurate as worded ('do not themselves construct'). Not added: EuclideanSpin10Spinor and EuclideanSpin10SpinorIrreducible construct the two irreducible 16-dimensional chiral representations; mentioning them would broaden the entry and is left to a separate revision. The visible reference line now names the two new bound sources.",
+  "disposition": "corrected-and-source-reviewed",
+  "changes": [
+   {
+    "kind": "source-contradiction",
+    "old": "PhysProof’s Spin10 is axiomatized as a group with additional structure.",
+    "new": "PhysProof’s <code>Spin10</code> is defined as <code>EuclideanSpin.Spin 10</code>, the spin group in the Clifford algebra of the positive Euclidean form on $\\mathbb{R}^{10}$; its <code>CompactSimpleLieGroup</code> instance is a theorem, not an axiom. For every $n$ the map to $SO(n)$ is proved to be a covering map, with two-point fibres for $n\\ge1$ (<code>toSpecialOrthogonal_two_sheeted</code>). Simple connectivity for $n\\ge3$ and the circle at $n=2$ are textbook facts that PhysProof does not prove.",
+    "why": "Spin10Model.lean declares no axiom at BASE: Spin10 is a def equal to EuclideanSpin.Spin 10 (Mathlib spinGroup of the weight-one weightedSumSquares form in EuclideanSpin.lean) and Spin10.instCompactSimpleLieGroup is a theorem guarded by assert_pure_kernel. EuclideanSpinCovering.lean proves toSpecialOrthogonal_isCoveringMap for every n and toSpecialOrthogonal_two_sheeted (fibre Fin 2) for 0 < n. No SimplyConnectedSpace instance or circle identification for EuclideanSpin.Spin exists in PhysProof/ at BASE (grep recorded in validation.json), so the definition sentence's textbook facts are marked as not proved."
+   },
+   {
+    "kind": "added-source",
+    "old": "<code>PhysProof/Physics/GUT/Spin10Model.lean</code>.</p>",
+    "new": "<code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <code>PhysProof/Algebra/LieGroup/EuclideanSpin.lean</code>, <code>PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean</code>.</p>",
+    "why": "The new scope sentences rest on these two files; the visible reference line names them."
+   }
+  ],
+  "replaces": {
+   "base_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "base_content_sha256": "00b97e69055148f333111c19c121d7e59428b9b2734edbb78282fa0d5d4f329d",
+   "prior_receipt": {
+    "path": "META/glossary-source-verification-2026-10-11/batches/math/entries/spin-group-spinor.json",
+    "sha256": "a5ca8b2abbcc095b5b2000119d99e73d6c60d1cf055a6d68fbb097ddf0417854"
+   }
+  },
+  "verification_limit": "Source inspection at the recorded Git revision, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+ }
+}

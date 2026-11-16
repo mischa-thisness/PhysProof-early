@@ -1,0 +1,61 @@
+{
+ "id": "spin10-gut",
+ "title": "Spin(10) GUT / Baez-Huerta diagram",
+ "category": {
+  "id": "sec-physics",
+  "title": "Physics"
+ },
+ "aliases": [],
+ "html": "<p class=\"entry-definition\">Spin(10) grand unification places a generation, including a right-handed-neutrino degree of freedom, in a 16-dimensional chiral spinor. The mathematical framework includes SU(5) and Pati–Salam routes. PhysProof defines Spin10 as a Clifford spin group and both maps as homomorphisms, not axioms. The SU(5) map <code>inclSU5_Spin10</code> is <code>GUTStandardModelSpinDiagram.su5Spin10</code>: the continuous lift, through the covering Spin(10) → SO(10), of SU(5)’s real action on $\\mathbb{C}^5\\cong\\mathbb{R}^{10}$, followed by a fixed coordinate change, and it is proved injective. The Pati–Salam map <code>inclPS_Spin10</code> on SU(4)×SU(2)×SU(2) has kernel exactly $\\{1,(-I_4,-I_2,-I_2)\\}$. The two routes from the Standard Model group into Spin(10) agree by theorem when the Pati–Salam route uses the corrected map <code>betaPlus</code> (<code>baez_huerta_commutative</code>; <code>baez_huerta_commutative_axiom</code> keeps its old name but is also a proved theorem); with the legacy map <code>inclSM_PS</code> they differ (<code>baez_huerta_legacy_inclSM_PS_ne</code>). In Spin10Model the branching of the 16 is still only dimension arithmetic, and group maps are not fermion representations or dynamics.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/GUT/Spin10Model.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/Spin10Model.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean</a></p>\n<p><a href=\"https://arxiv.org/html/0904.1556v2\" rel=\"noopener\" target=\"_blank\">Source: https://arxiv.org/html/0904.1556v2</a></p>",
+ "review": {
+  "date": "2026-11-16",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Physics/GUT/Spin10Model.lean",
+  "sources": [
+   "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+   "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+   "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+   "https://arxiv.org/html/0904.1556v2"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements, docstrings and module headers at the recorded revision, for the PhysProof-scope sentences that this revision changes and the unchanged PhysProof sentences of the same entry. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay, compiler run, axiom census or independent confirmation of imported dependencies; purity statements rest on the assert_pure_kernel guards in the sources.",
+  "schema_version": 2,
+  "content_sha256": "f95eaccd41fb5bfedbdda3d64d172e20a912edef93f4c5dad438f11df65883df",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/reviews/spin10-gut.json",
+   "sha256": "23f76f3adf47b37ed478efd24c5f3aca512485dd5e62bd9015358d9047dd5dbd"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "sha256": "17b33d64937de4fb1f16acd297f0d6682bf39a98af5f4e55455809a983b1784b"
+   },
+   {
+    "path": "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+    "sha256": "6476f57443811cc4e24cd0cc96b6cf7f306aff9c9c01ec244b44e6a8cc6fd704"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+    "sha256": "ec268e08e9e9b742d50b24087034e9ac1ebeb160a3199b289f85915434fe2a40"
+   },
+   {
+    "path": "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+    "sha256": "8585394c50d08689f08a02f93b1a847b603a17ad6d80e4dd998594bc2b0ef98b"
+   }
+  ]
+ },
+ "match_terms": [
+  "Spin(10) GUT",
+  "Baez-Huerta diagram"
+ ],
+ "editorial_review": {
+  "date": "2026-11-16",
+  "scope": "Revision of an existing entry: only sentences contradicted by the source at the recorded revision were replaced (plus recorded link-revision and spacing fixes), each listed with old and new text in the receipt; definition, scope, analogy and matching phrases re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+ },
+ "source_references": [
+  "PhysProof/Physics/GUT/Spin10Model.lean",
+  "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+  "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+  "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+  "https://arxiv.org/html/0904.1556v2"
+ ]
+}

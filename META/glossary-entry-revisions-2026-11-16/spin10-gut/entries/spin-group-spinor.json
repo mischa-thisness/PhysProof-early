@@ -1,0 +1,56 @@
+{
+ "id": "spin-group-spinor",
+ "title": "Spin(n) group and spinor representation",
+ "category": {
+  "id": "sec-phys-found",
+  "title": "Physical foundations"
+ },
+ "aliases": [],
+ "html": "<p class=\"entry-definition\">$\\mathrm{Spin}(n)$ is the spin double cover of $SO(n)$, realizable in a Clifford algebra. For $n\\ge3$ it is simply connected; $\\mathrm{Spin}(2)$ is a circle. Spinor representations describe its characteristic action on spinor spaces.</p>\n<p class=\"entry-scope\">PhysProof’s <code>Spin10</code> is defined as <code>EuclideanSpin.Spin 10</code>, the spin group in the Clifford algebra of the positive Euclidean form on $\\mathbb{R}^{10}$; its <code>CompactSimpleLieGroup</code> instance is a theorem, not an axiom. For every $n$ the map to $SO(n)$ is proved to be a covering map, with two-point fibres for $n\\ge1$ (<code>toSpecialOrthogonal_two_sheeted</code>). Simple connectivity for $n\\ge3$ and the circle at $n=2$ are textbook facts that PhysProof does not prove. SpinorSpace16 is a sixteen-component vector space, and the displayed 16-dimensional branching counts are arithmetic identities; they do not themselves construct a Clifford action or prove a representation branching rule.</p>\n<!--P:spin-group-spinor--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A lifted rotation carries information lost when projected to an ordinary rotation. A list of sixteen components still needs the group action to become the intended spinor representation.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <a href=\"https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf\" target=\"_blank\" rel=\"noopener\">DiracNotes.pdf</a>, <code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <code>PhysProof/Algebra/LieGroup/EuclideanSpin.lean</code>, <code>PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean</code>.</p>\n",
+ "review": {
+  "date": "2026-11-16",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf",
+  "sources": [
+   "PhysProof/Physics/GUT/Spin10Model.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements, docstrings and module headers at the recorded revision, for the PhysProof-scope sentences that this revision changes and the unchanged PhysProof sentences of the same entry. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay, compiler run, axiom census or independent confirmation of imported dependencies; purity statements rest on the assert_pure_kernel guards in the sources.",
+  "schema_version": 2,
+  "content_sha256": "18516cc227acbf4083084285dfb043d4b4b7e45b76971ed016f1b2a3fd22f5e1",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/reviews/spin-group-spinor.json",
+   "sha256": "671bac428128d2afba66cd6b07a46b04747b6c164b8d7148da4e2ddf4e9bc94e"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "sha256": "17b33d64937de4fb1f16acd297f0d6682bf39a98af5f4e55455809a983b1784b"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+    "sha256": "e7511824543c03fb6804205b3a9d1504204ae06c3452f81fdd24870c34739c25"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+    "sha256": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649"
+   }
+  ]
+ },
+ "match_terms": [
+  "Spin(n)",
+  "spin group",
+  "spinor representation"
+ ],
+ "source_references": [
+  "https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf",
+  "PhysProof/Physics/GUT/Spin10Model.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-16",
+  "scope": "Revision of an existing entry: only sentences contradicted by the source at the recorded revision were replaced (plus recorded link-revision and spacing fixes), each listed with old and new text in the receipt; definition, scope, analogy and matching phrases re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+ }
+}

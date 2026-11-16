@@ -1,0 +1,725 @@
+{
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "existing_entries": 637,
+ "replacement_rows": 4,
+ "checks": {
+  "ids-exist": {
+   "ok": true,
+   "detail": {
+    "spin-group-spinor": 1,
+    "spin10-gut": 1,
+    "gut": 1,
+    "gut-embeddings": 1
+   }
+  },
+  "identity-and-match-terms-unchanged": {
+   "ok": true,
+   "detail": {
+    "drift": [],
+    "match_terms": {
+     "spin-group-spinor": [
+      "Spin(n)",
+      "spin group",
+      "spinor representation"
+     ],
+     "spin10-gut": [
+      "Spin(10) GUT",
+      "Baez-Huerta diagram"
+     ],
+     "gut": [
+      "GUT",
+      "grand unification",
+      "grand unified theory"
+     ],
+     "gut-embeddings": [
+      "grand unification embedding",
+      "GUT embedding",
+      "GUT embeddings"
+     ]
+    }
+   }
+  },
+  "change-log-reproduces-html": {
+   "ok": true,
+   "detail": {
+    "mismatch": [],
+    "changes": {
+     "spin-group-spinor": [
+      "source-contradiction",
+      "added-source"
+     ],
+     "spin10-gut": [
+      "source-contradiction",
+      "link-revision"
+     ],
+     "gut": [
+      "source-contradiction",
+      "editorial",
+      "added-source"
+     ],
+     "gut-embeddings": [
+      "source-contradiction",
+      "added-source"
+     ]
+    }
+   }
+  },
+  "contradicted-wording-removed": {
+   "ok": true,
+   "detail": {
+    "base": {
+     "spin-group-spinor": [
+      "axiomatiz"
+     ],
+     "spin10-gut": [
+      "axiomatiz",
+      "bare homomorphism",
+      "assumes the commuting"
+     ],
+     "gut": [
+      "axiomatic",
+      "bare inclusion"
+     ],
+     "gut-embeddings": [
+      "axiomatiz",
+      "bare homomorphism"
+     ]
+    },
+    "new": {
+     "spin-group-spinor": [],
+     "spin10-gut": [],
+     "gut": [],
+     "gut-embeddings": []
+    }
+   }
+  },
+  "premise-declarations-not-axioms": {
+   "ok": true,
+   "detail": {
+    "spin10model_axiom_lines": [],
+    "claimed_kind_mismatches": [],
+    "claimed_kinds": {
+     "Spin10": "def",
+     "Spin10.instCompactSimpleLieGroup": "theorem",
+     "inclSU5_Spin10": "def",
+     "inclSU5_Spin10_injective": "theorem",
+     "inclPS_Spin10": "def",
+     "inclPS_Spin10_ker": "theorem",
+     "inclPS_Spin10_eq_one_iff": "theorem",
+     "baez_huerta_commutative_axiom": "theorem",
+     "baez_huerta_commutative": "theorem",
+     "baez_huerta_legacy_inclSM_PS_ne": "theorem",
+     "su5Spin10": "def",
+     "su5Spin10_injective": "theorem",
+     "spinLift": "def",
+     "existsUnique_pointedLift": "theorem",
+     "Spin": "abbrev",
+     "toSpecialOrthogonal_isCoveringMap": "theorem",
+     "toSpecialOrthogonal_two_sheeted": "theorem",
+     "betaPlus": "def",
+     "diagonalSign": "def",
+     "diagonalSign_ne_one": "theorem",
+     "inclSM_quotient_injective": "theorem",
+     "constructive_yang_mills_existence_axiom": "axiom"
+    },
+    "code_name_violations": [],
+    "code_name_kinds": {
+     "spin-group-spinor::Spin10": [
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "def"
+     ],
+     "spin-group-spinor::CompactSimpleLieGroup": [
+      "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "class"
+     ],
+     "spin-group-spinor::toSpecialOrthogonal_two_sheeted": [
+      "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+      "theorem"
+     ],
+     "spin10-gut::inclSU5_Spin10": [
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "def"
+     ],
+     "spin10-gut::GUTStandardModelSpinDiagram.su5Spin10": [
+      "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+      "def"
+     ],
+     "spin10-gut::inclPS_Spin10": [
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "def"
+     ],
+     "spin10-gut::betaPlus": [
+      "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+      "def"
+     ],
+     "spin10-gut::baez_huerta_commutative": [
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "theorem"
+     ],
+     "spin10-gut::baez_huerta_commutative_axiom": [
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "theorem"
+     ],
+     "spin10-gut::inclSM_PS": [
+      "PhysProof/Physics/GUT/PatiSalam.lean",
+      "def"
+     ],
+     "spin10-gut::baez_huerta_legacy_inclSM_PS_ne": [
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "theorem"
+     ],
+     "gut::Spin10": [
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "def"
+     ],
+     "gut::inclSU5_Spin10": [
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "def"
+     ],
+     "gut::inclSU5_Spin10_injective": [
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "theorem"
+     ],
+     "gut-embeddings::betaPlus": [
+      "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+      "def"
+     ],
+     "gut-embeddings::baez_huerta_commutative": [
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "theorem"
+     ],
+     "gut-embeddings::baez_huerta_commutative_axiom": [
+      "PhysProof/Physics/GUT/Spin10Model.lean",
+      "theorem"
+     ]
+    }
+   }
+  },
+  "no-spin-simple-connectivity-at-base": {
+   "ok": true,
+   "detail": {
+    "simply_connected_spin_hits": [],
+    "circle_hits_in_EuclideanSpin_files": [],
+    "SimplyConnectedSpace_lines_total": 62,
+    "SimplyConnectedSpace_targets_seen": [
+     "SimplyConnectedSpace (A ",
+     "SimplyConnectedSpace (B ",
+     "SimplyConnectedSpace (Matrix.specialUnitaryGroup ",
+     "SimplyConnectedSpace (Metric.sphere ",
+     "SimplyConnectedSpace (S3 ",
+     "SimplyConnectedSpace (SU ",
+     "SimplyConnectedSpace (SU 1",
+     "SimplyConnectedSpace (SU 2",
+     "SimplyConnectedSpace (SU 3",
+     "SimplyConnectedSpace (SU n",
+     "SimplyConnectedSpace (SpecialUnitaryGroup 2",
+     "SimplyConnectedSpace (SpecialUnitaryGroup 3",
+     "SimplyConnectedSpace (SpecialUnitaryGroup 5",
+     "SimplyConnectedSpace (SpecialUnitaryGroup n",
+     "SimplyConnectedSpace (Sphere ",
+     "SimplyConnectedSpace (Sphere E",
+     "SimplyConnectedSpace (V i",
+     "SimplyConnectedSpace (X ",
+     "SimplyConnectedSpace (ℝ ",
+     "SimplyConnectedSpace A",
+     "SimplyConnectedSpace B",
+     "SimplyConnectedSpace F",
+     "SimplyConnectedSpace QuaternionPair ",
+     "SimplyConnectedSpace S ",
+     "SimplyConnectedSpace S3 ",
+     "SimplyConnectedSpace SU2 ",
+     "SimplyConnectedSpace SU4 ",
+     "SimplyConnectedSpace SU5 ",
+     "SimplyConnectedSpace U",
+     "SimplyConnectedSpace U ",
+     "SimplyConnectedSpace V",
+     "SimplyConnectedSpace V ",
+     "SimplyConnectedSpace X",
+     "SimplyConnectedSpace X ",
+     "SimplyConnectedSpace Y",
+     "SimplyConnectedSpace ℝ ",
+     "SimplyConnectedSpace.ofContractible ",
+     "SimplyConnectedSpace.paths_homotopic",
+     "SimplyConnectedSpace.paths_homotopic "
+    ]
+   }
+  },
+  "base-reviews-were-stale": {
+   "ok": true,
+   "detail": {
+    "spin-group-spinor": [
+     "PhysProof/Physics/GUT/Spin10Model.lean"
+    ],
+    "spin10-gut": [
+     "PhysProof/Physics/GUT/Spin10Model.lean"
+    ],
+    "gut": [
+     "PhysProof/Targets/GrandUnification.lean",
+     "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+     "PhysProof/Physics/GUT/Spin10Model.lean"
+    ],
+    "gut-embeddings": [
+     "PhysProof/Targets/GrandUnification.lean",
+     "PhysProof/Physics/GUT/Spin10Model.lean"
+    ]
+   }
+  },
+  "match-term-collisions": {
+   "ok": true,
+   "detail": []
+  },
+  "audit-entries-introduced-errors": {
+   "ok": true,
+   "detail": {
+    "introduced": [],
+    "cleared_for_these_ids": [
+     [
+      "invalid-review-evidence",
+      "spin-group-spinor",
+      "review receipt must be an existing repository file"
+     ],
+     [
+      "invalid-review-evidence",
+      "spin-group-spinor",
+      "source snapshot differs from authored evidence: PhysProof/Physics/GUT/Spin10Model.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "spin-group-spinor",
+      "source snapshots must cover every authored local source"
+     ],
+     [
+      "invalid-review-evidence",
+      "spin-group-spinor",
+      "review source lacks authored evidence: https://web.ma.utexas.edu/users/dafr/DiracNotes.pdf"
+     ],
+     [
+      "invalid-review-evidence",
+      "spin-group-spinor",
+      "review source lacks authored evidence: PhysProof/Physics/GUT/Spin10Model.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "spin10-gut",
+      "review receipt must be an existing repository file"
+     ],
+     [
+      "invalid-review-evidence",
+      "spin10-gut",
+      "source snapshot differs from authored evidence: PhysProof/Physics/GUT/Spin10Model.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "spin10-gut",
+      "source snapshots must cover every authored local source"
+     ],
+     [
+      "invalid-review-evidence",
+      "spin10-gut",
+      "review source lacks authored evidence: PhysProof/Physics/GUT/Spin10Model.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut",
+      "review receipt must be an existing repository file"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut",
+      "source snapshot differs from authored evidence: PhysProof/Targets/GrandUnification.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut",
+      "source snapshot differs from authored evidence: PhysProof/Physics/GUT/GeorgiGlashow.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut",
+      "source snapshot differs from authored evidence: PhysProof/Physics/GUT/Spin10Model.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut",
+      "source snapshots must cover every authored local source"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut",
+      "review source lacks authored evidence: PhysProof/Targets/GrandUnification.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut",
+      "review source lacks authored evidence: PhysProof/Physics/GUT/GeorgiGlashow.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut",
+      "review source lacks authored evidence: PhysProof/Physics/GUT/Spin10Model.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut",
+      "review source lacks authored evidence: https://math.ucr.edu/home/baez/guts.pdf"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut-embeddings",
+      "review receipt must be an existing repository file"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut-embeddings",
+      "source snapshot differs from authored evidence: PhysProof/Targets/GrandUnification.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut-embeddings",
+      "source snapshot differs from authored evidence: PhysProof/Physics/GUT/Spin10Model.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut-embeddings",
+      "source snapshots must cover every authored local source"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut-embeddings",
+      "review source lacks authored evidence: PhysProof/Targets/GrandUnification.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut-embeddings",
+      "review source lacks authored evidence: PhysProof/Physics/GUT/Spin10Model.lean"
+     ],
+     [
+      "invalid-review-evidence",
+      "gut-embeddings",
+      "review source lacks authored evidence: https://math.ucr.edu/home/baez/guts.pdf"
+     ]
+    ],
+    "baseline_errors_environment_only": 3200,
+    "combined_match_terms": 1616,
+    "baseline_match_terms": 1616
+   }
+  },
+  "rows-count-as-evidence-bound": {
+   "ok": true,
+   "detail": {
+    "bound": [
+     "spin-group-spinor",
+     "spin10-gut",
+     "gut",
+     "gut-embeddings"
+    ]
+   }
+  },
+  "review-freshness": {
+   "ok": true,
+   "detail": {
+    "spin-group-spinor": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "spin10-gut": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "gut": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "gut-embeddings": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    }
+   }
+  },
+  "snapshots-equal-base": {
+   "ok": true,
+   "detail": []
+  },
+  "popup-definition": {
+   "ok": true,
+   "detail": {
+    "spin-group-spinor": {
+     "chars": 1078,
+     "base_chars": 597,
+     "has_intuition": false
+    },
+    "spin10-gut": {
+     "chars": 1387,
+     "base_chars": 639,
+     "has_intuition": false
+    },
+    "gut": {
+     "chars": 1028,
+     "base_chars": 925,
+     "has_intuition": false
+    },
+    "gut-embeddings": {
+     "chars": 1250,
+     "base_chars": 896,
+     "has_intuition": false
+    }
+   }
+  },
+  "popup-length-within-base-range": {
+   "ok": true,
+   "detail": {
+    "base_max": 1720,
+    "base_median": 531,
+    "base_p99": 1500,
+    "new": {
+     "spin-group-spinor": 1078,
+     "spin10-gut": 1387,
+     "gut": 1028,
+     "gut-embeddings": 1250
+    }
+   }
+  },
+  "semantic-links": {
+   "ok": true,
+   "detail": []
+  },
+  "code-names-resolve": {
+   "ok": true,
+   "detail": {
+    "unresolved": [],
+    "code_spans_checked": 28
+   }
+  },
+  "prose-module-mentions-bound": {
+   "ok": true,
+   "detail": []
+  },
+  "sourcehut-links-at-base": {
+   "ok": true,
+   "detail": {
+    "stale": [],
+    "links_checked": 4
+   }
+  },
+  "mutation-controls-all-rejected": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "controls": [
+  {
+   "name": "wording-mutant: spin-group-spinor 'defined as' -> 'axiomatized as' after review",
+   "expected": "rejected",
+   "observed": {
+    "stale": [
+     "entry wording or matching forms changed after review"
+    ],
+    "stale_wording": [
+     "axiomatiz"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "matching-mutant: drop match term 'GUT embeddings' from gut-embeddings",
+   "expected": "rejected",
+   "observed": {
+    "stale": [
+     "entry wording or matching forms changed after review"
+    ],
+    "identity_drift": [
+     {
+      "entry": "gut-embeddings",
+      "field": "match_terms",
+      "base": [
+       "grand unification embedding",
+       "GUT embedding",
+       "GUT embeddings"
+      ],
+      "new": [
+       "grand unification embedding",
+       "GUT embedding"
+      ]
+     }
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "link-mutant: point spin10-gut's Spin10Model link back at 1b243a50",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "spin10-gut",
+     "revision": "1b243a5077a9464ed7bb6b209b4407e67916832b"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "unbound-mention-mutant: drop GUTStandardModelSpinDiagram.lean from spin10-gut snapshots",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "spin10-gut",
+     "mention": "GUTStandardModelSpinDiagram"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent su5Spin10Lift in spin10-gut",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "spin10-gut",
+     "name": "GUTStandardModelSpinDiagram.su5Spin10Lift"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "change-log-mutant: omit gut's editorial spacing change from its receipt log",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "gut",
+     "detail": "replaying the recorded changes does not give the new html"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "markup-mutant: remove gut's entry-definition paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "definition-count",
+     "term": "gut",
+     "detail": "expected exactly one nonempty entry-definition paragraph"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "instrument-mutant: the axiom-declaration pattern finds two synthetic axioms and skips the docstring line",
+   "expected": "rejected",
+   "observed": [
+    "axiom fake_axiom",
+    "@[simp] axiom fake_two"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "instrument-mutant: the simple-connectivity grep catches two synthetic Spin instances",
+   "expected": "rejected",
+   "observed": [
+    "PhysProof/X.lean:1:instance : SimplyConnectedSpace (EuclideanSpin.Spin 10) := sorry",
+    "PhysProof/X.lean:2:theorem t (n : ℕ) : SimplyConnectedSpace (Spin n) := sorry"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "receipt-tamper-mutant: gut receipt disposition edited after hashing (clean copy first)",
+   "expected": "rejected",
+   "observed": {
+    "clean_copy_ok": true,
+    "tampered": [
+     "authored review receipt changed",
+     "source snapshot differs from authored evidence: PhysProof/Targets/GrandUnification.lean",
+     "source snapshot differs from authored evidence: PhysProof/Physics/GUT/GeorgiGlashow.lean",
+     "source snapshot differs from authored evidence: PhysProof/Physics/GUT/Spin10Model.lean",
+     "source snapshot differs from authored evidence: PhysProof/Targets/YangMillsMassGap.lean",
+     "source snapshots must cover every authored local source",
+     "review source lacks authored evidence: PhysProof/Targets/GrandUnification.lean",
+     "review source lacks authored evidence: PhysProof/Physics/GUT/GeorgiGlashow.lean",
+     "review source lacks authored evidence: PhysProof/Physics/GUT/Spin10Model.lean",
+     "review source lacks authored evidence: PhysProof/Targets/YangMillsMassGap.lean",
+     "review source lacks authored evidence: https://math.ucr.edu/home/baez/guts.pdf"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "axiom-reintroduction-mutant: Spin10Model.lean declares baez_huerta_commutative_axiom as a bodiless axiom again; every row must go stale and both declaration checks must flag it",
+   "expected": "rejected",
+   "observed": {
+    "stale": {
+     "spin-group-spinor": [
+      "source changed: PhysProof/Physics/GUT/Spin10Model.lean"
+     ],
+     "spin10-gut": [
+      "source changed: PhysProof/Physics/GUT/Spin10Model.lean"
+     ],
+     "gut": [
+      "source changed: PhysProof/Physics/GUT/Spin10Model.lean"
+     ],
+     "gut-embeddings": [
+      "source changed: PhysProof/Physics/GUT/Spin10Model.lean"
+     ]
+    },
+    "claimed_flagged": [
+     {
+      "name": "baez_huerta_commutative_axiom",
+      "path": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "expected": "theorem",
+      "declared": "axiom"
+     }
+    ],
+    "code_flagged": [
+     {
+      "entry": "spin10-gut",
+      "name": "baez_huerta_commutative_axiom",
+      "declared": [
+       "PhysProof/Physics/GUT/Spin10Model.lean",
+       "axiom"
+      ]
+     },
+     {
+      "entry": "gut-embeddings",
+      "name": "baez_huerta_commutative_axiom",
+      "declared": [
+       "PhysProof/Physics/GUT/Spin10Model.lean",
+       "axiom"
+      ]
+     }
+    ],
+    "axiom_declarations_in_mutant": [
+     "axiom baez_huerta_commutative_axiom"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "source-drift-mutant: append a comment line to Spin10Model.lean; all four rows go stale",
+   "expected": "rejected",
+   "observed": {
+    "spin-group-spinor": [
+     "source changed: PhysProof/Physics/GUT/Spin10Model.lean"
+    ],
+    "spin10-gut": [
+     "source changed: PhysProof/Physics/GUT/Spin10Model.lean"
+    ],
+    "gut": [
+     "source changed: PhysProof/Physics/GUT/Spin10Model.lean"
+    ],
+    "gut-embeddings": [
+     "source changed: PhysProof/Physics/GUT/Spin10Model.lean"
+    ]
+   },
+   "rejected": true
+  }
+ ],
+ "corpus_reach": {
+  "spin-group-spinor": 30,
+  "spin10-gut": 12,
+  "gut": 646,
+  "gut-embeddings": 14
+ },
+ "corpus_files": 1508,
+ "failures": []
+}

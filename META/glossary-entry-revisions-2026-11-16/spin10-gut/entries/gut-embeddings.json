@@ -1,0 +1,56 @@
+{
+ "id": "gut-embeddings",
+ "title": "grand unification embeddings",
+ "category": {
+  "id": "sec-extended",
+  "title": "Physics & information theory (extended)"
+ },
+ "aliases": [],
+ "html": "<p class=\"entry-definition\">A grand-unification embedding places an appropriate Standard Model gauge group inside a larger group, with representations that restrict to the desired particle multiplets and charges. In common SU(5) conventions the embedded group is the product SU(3)×SU(2)×U(1) modulo a central six-element subgroup.</p>\n<p class=\"entry-scope\">Global quotients and representation conventions matter. PhysProof’s SU(5) capstone includes an injective map from the quotient. Its Spin(10) inclusions are definitions, not axioms: the SU(5) map is injective, the Pati–Salam map on SU(4)×SU(2)×SU(2) has kernel exactly the two-element sign subgroup, and the two routes from the Standard Model group into Spin(10) agree by theorem when the Pati–Salam route uses the corrected map <code>betaPlus</code> (<code>baez_huerta_commutative</code>; <code>baez_huerta_commutative_axiom</code> keeps its old name but is also a proved theorem). Mass-gap inputs or axiom-backed companions do not establish a physically complete unified theory. The familiar 16-dimensional chiral-spinor packaging includes a right-handed-neutrino degree of freedom as a model choice, not its observation.</p>\n<!--P:gut-embeddings--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">An embedding must preserve the structure of the smaller symmetry inside the larger one. Merely assigning a map or obtaining the desired number of slots does not show that particle charges and interactions fit.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PhysProof/Targets/GrandUnification.lean</code>, <code>PhysProof/Physics/GUT/Spin10Model.lean</code>, <code>PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean</code>, <a href=\"https://math.ucr.edu/home/baez/guts.pdf\" target=\"_blank\" rel=\"noopener\">guts.pdf</a>.</p>\n",
+ "review": {
+  "date": "2026-11-16",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Targets/GrandUnification.lean",
+  "sources": [
+   "PhysProof/Physics/GUT/Spin10Model.lean",
+   "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+   "https://math.ucr.edu/home/baez/guts.pdf"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements, docstrings and module headers at the recorded revision, for the PhysProof-scope sentences that this revision changes and the unchanged PhysProof sentences of the same entry. External citations are carried forward from the 2026-10-11 receipts with their original access date; the general-concept sentences they support are unchanged. This is not a kernel replay, compiler run, axiom census or independent confirmation of imported dependencies; purity statements rest on the assert_pure_kernel guards in the sources.",
+  "schema_version": 2,
+  "content_sha256": "b4fbc107b63c44d58291582e032a7fdb427ebd23148163782b55033908c8eadd",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/spin10-gut/reviews/gut-embeddings.json",
+   "sha256": "638c67f9e7232e6e30f6aa342cfa1ad508a224e795dd5358fc48e4c613c6ce4c"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Targets/GrandUnification.lean",
+    "sha256": "f1fac4f2a64df6c551d8a59d1ab9505efbf1c03620dac7a882c362b116cee542"
+   },
+   {
+    "path": "PhysProof/Physics/GUT/Spin10Model.lean",
+    "sha256": "17b33d64937de4fb1f16acd297f0d6682bf39a98af5f4e55455809a983b1784b"
+   },
+   {
+    "path": "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+    "sha256": "8585394c50d08689f08a02f93b1a847b603a17ad6d80e4dd998594bc2b0ef98b"
+   }
+  ]
+ },
+ "match_terms": [
+  "grand unification embedding",
+  "GUT embedding",
+  "GUT embeddings"
+ ],
+ "editorial_review": {
+  "date": "2026-11-16",
+  "scope": "Revision of an existing entry: only sentences contradicted by the source at the recorded revision were replaced (plus recorded link-revision and spacing fixes), each listed with old and new text in the receipt; definition, scope, analogy and matching phrases re-read together for overclaim, stale status and scope drift. Id, title, category, aliases and match terms are unchanged."
+ },
+ "source_references": [
+  "PhysProof/Targets/GrandUnification.lean",
+  "PhysProof/Physics/GUT/Spin10Model.lean",
+  "PhysProof/Physics/GUT/PatiSalamHyperchargeCandidate.lean",
+  "https://math.ucr.edu/home/baez/guts.pdf"
+ ]
+}
