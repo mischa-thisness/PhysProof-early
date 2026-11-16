@@ -1,0 +1,12 @@
+--- META/clay-existence-creation-only-2026-11-15/CreationOnlyClayWitness.lean	2026-11-15 17:26:30.136356136 -0700
++++ mutants/M4_symmetric_claim.lean	2026-11-15 17:27:50.820208808 -0700
+@@ -525,6 +525,9 @@
+ example : ¬ FieldsSymmetric (creationOnlyField Unit 1 one_pos) :=
+   creationOnlyField_not_fieldsSymmetric 1 one_pos
+ 
++example : FieldsSymmetric (creationOnlyField Unit 1 one_pos) :=
++  fun _ f x y => BoseFockSpace.creation_adjoint_of_finite (massShellRestriction 1 one_pos f) x.2 y.2
++
+ end ClayCreationOnly
+ 
+ /-! ## Kernel evidence -/

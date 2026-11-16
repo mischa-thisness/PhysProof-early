@@ -1,0 +1,11 @@
+--- META/clay-existence-creation-only-2026-11-15/CreationOnlyClayWitness.lean	2026-11-15 17:26:30.136356136 -0700
++++ mutants/M2_spinRep_zero.lean	2026-11-15 17:27:50.819983126 -0700
+@@ -103,7 +103,7 @@
+         Subtype.ext (BoseFockSpace.creation_add_of_finite _ _ x.2 y.2)
+       map_smul' := fun c x =>
+         Subtype.ext (BoseFockSpace.creation_smul_of_finite _ c x.2) }
+-  spinRep := fun _ α β => if α = β then 1 else 0
++  spinRep := fun _ _ _ => 0
+   poincareRep_domain := (freeWightman m hm).poincareRep_domain
+   covariance := fun g α f x => by
+     simp only [ite_smul, one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]

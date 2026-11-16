@@ -1,0 +1,11 @@
+--- META/clay-existence-creation-only-2026-11-15/CreationOnlyClayWitness.lean	2026-11-15 17:26:30.136356136 -0700
++++ mutants/M5_gap_above_2pim.lean	2026-11-15 17:27:50.820095983 -0700
+@@ -172,7 +172,7 @@
+   freeWightman_hasMassGap_iff m hm
+ 
+ theorem creationOnlyField_hasMassGap :
+-    (creationOnlyField FI m hm).hasMassGap (2 * Real.pi * m) :=
++    (creationOnlyField FI m hm).hasMassGap (2 * Real.pi * m + 1) :=
+   freeWightman_hasMassGap m hm
+ 
+ set_option backward.isDefEq.respectTransparency false in
