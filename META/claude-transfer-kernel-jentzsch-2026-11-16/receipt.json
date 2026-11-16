@@ -372,6 +372,8 @@
   "The generic positivity-improvement lemmas (kernel_integral_pos, kernelOperator_isPositivityImproving_of_pos, kernelOperator_ne_zero_of_pos, kernelOperator_groundState_of_pos) re-prove for an arbitrary kernel the argument of WilsonTransferL2Real.kernel_ge_of_compact / realApply_pos. They live in this module's own namespace PhysProof.Constructive.KernelTransferJentzsch, so they cannot collide with the parallel wave-2 item continuous-kernel-jentzsch (PhysProof/Analysis/ContinuousKernelJentzsch.lean, not on main at base and not importable here), which is expected to state the same generic result in the Analysis layer; after both land the integrator may dedupe by re-pointing this module at that one."
  ],
  "uncertainty": "Low. Every target elaborates against main at d1e7780fc with 0 warnings (also under the mathlib standard linter set) and every declaration is pure kernel. The checks ran with lean-check.sh against main's build, not a full lake build of the branch; the root import is left to the integrator.",
- "events_emitted": 4,
- "timestamp_utc": "2026-11-16T05:03:58Z"
+ "events_emitted": 8,
+ "events_note": "strategy, insight, discovery, explain (depth 1), pattern, connection (depth 1), struggle (depth 1; emit.sh printed SCHEMA_WARN that 'struggle' is deprecated in favour of 'stuck'), proved (stage: local check, pending integration)",
+ "hook_notes": "pre-commit sorry-db guard printed a WARN (diagnosis-only, drift relative to .sorry-db, which this worker does not own; the module has no sorry token, only assert_no_sorry guards). Commit proceeded with normal hooks.",
+ "timestamp_utc": "2026-11-16T05:05:23Z"
 }
