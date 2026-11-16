@@ -1,0 +1,45 @@
+import PhysProof.Foundations.InformationThermodynamics.LandauerErasure
+
+open PhysProof.InformationTheory PhysProof.CanonicalFeedback PhysProof.LandauerErasure
+
+-- M1: flipped inequality, same proof script. Must fail.
+theorem mutant_flipped {S B : Type*} [Fintype S] [Fintype B] [Nonempty B] (β : ℝ) (E : B → ℝ)
+    (U : (S × B) ≃ (S × B)) (p : FinDist S) :
+    β * bathHeat E U p (gibbs β E) ≤ H p - H (finalJoint U p (gibbs β E)).fst := by
+  rw [reeb_wolf_identity]
+  have h1 := mutualInfo_nonneg (finalJoint U p (gibbs β E))
+  have h2 := klDivD_nonneg (finalJoint U p (gibbs β E)).snd (gibbs β E) (gibbs_pos β E)
+  linarith
+
+-- M2: drop the cap ε ≤ 1/2, same proof script. Must fail.
+theorem mutant_no_cap {B : Type*} [Fintype B] [Nonempty B] (β : ℝ) (E : B → ℝ)
+    (U : (Bool × B) ≃ (Bool × B)) (ε : ℝ)
+    (herr : erasureError U fairCoin (gibbs β E) ≤ ε) :
+    β * bathHeat E U fairCoin (gibbs β E) ≥ Real.log 2 - Real.binEntropy ε := by
+  have h := landauer_bit_erasure_exact_error β E U
+  have h0 : 0 ≤ erasureError U fairCoin (gibbs β E) := FinDist.nonneg _ _
+  have hmono : Real.binEntropy (erasureError U fairCoin (gibbs β E)) ≤ Real.binEntropy ε :=
+    Real.binEntropy_strictMonoOn.monotoneOn
+      ⟨h0, by linarith⟩ ⟨h0.trans herr, by linarith⟩ herr
+  linarith
+
+-- M3: drop full support of the initial bit, same proof script. Must fail.
+theorem mutant_no_full_support {B : Type*} [Fintype B] [Nonempty B] (β : ℝ) (E : B → ℝ)
+    (U : (Bool × B) ≃ (Bool × B)) (p : FinDist Bool) :
+    0 < erasureError U p (gibbs β E) := by
+  exact final_system_full_support U p (gibbs β E) (fun s => by positivity) (gibbs_pos β E) true
+
+-- M4: the naive uncorrected slogan, stated as a theorem. Must fail (refuted by
+-- naive_landauer_fails_imperfect_erasure); the honest proof attempt is linarith
+-- from the corrected bound.
+theorem mutant_naive {B : Type*} [Fintype B] [Nonempty B] (β : ℝ) (E : B → ℝ)
+    (U : (Bool × B) ≃ (Bool × B)) :
+    β * bathHeat E U fairCoin (gibbs β E) ≥ Real.log 2 := by
+  have h := landauer_bit_erasure_exact_error β E U
+  have := Real.binEntropy_nonneg ((finalJoint U fairCoin (gibbs β E)).fst.nonneg true)
+    ((finalJoint U fairCoin (gibbs β E)).fst.prob_le_one true)
+  linarith
+
+-- M5: the guard bites: a sorry'd statement must be rejected by assert_pure_kernel.
+theorem mutant_sorried : (1 : ℝ) = 2 := by sorry
+assert_pure_kernel mutant_sorried

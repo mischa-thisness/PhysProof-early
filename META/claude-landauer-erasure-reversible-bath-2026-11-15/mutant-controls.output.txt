@@ -1,0 +1,61 @@
+.scratch-work/MutantControls.lean:12:2: error: linarith failed to find a contradiction
+S : Type u_1
+B : Type u_2
+inst✝² : Fintype S
+inst✝¹ : Fintype B
+inst✝ : Nonempty B
+β : ℝ
+E : B → ℝ
+U : S × B ≃ S × B
+p : FinDist S
+h1 : 0 ≤ mutualInfo (finalJoint U p (gibbs β E))
+h2 : 0 ≤ klDivD (finalJoint U p (gibbs β E)).snd (gibbs β E)
+a✝ :
+  H p - H (finalJoint U p (gibbs β E)).fst <
+    H p - H (finalJoint U p (gibbs β E)).fst + mutualInfo (finalJoint U p (gibbs β E)) +
+      klDivD (finalJoint U p (gibbs β E)).snd (gibbs β E)
+⊢ False
+failed
+.scratch-work/MutantControls.lean:23:14: error: linarith failed to find a contradiction
+B : Type u_1
+inst✝¹ : Fintype B
+inst✝ : Nonempty B
+β : ℝ
+E : B → ℝ
+U : Bool × B ≃ Bool × B
+ε : ℝ
+herr : erasureError U fairCoin (gibbs β E) ≤ ε
+h : β * bathHeat E U fairCoin (gibbs β E) ≥ Real.log 2 - Real.binEntropy (erasureError U fairCoin (gibbs β E))
+h0 : 0 ≤ erasureError U fairCoin (gibbs β E)
+a✝ : 2⁻¹ < erasureError U fairCoin (gibbs β E)
+⊢ False
+failed
+.scratch-work/MutantControls.lean:23:43: error: linarith failed to find a contradiction
+B : Type u_1
+inst✝¹ : Fintype B
+inst✝ : Nonempty B
+β : ℝ
+E : B → ℝ
+U : Bool × B ≃ Bool × B
+ε : ℝ
+herr : erasureError U fairCoin (gibbs β E) ≤ ε
+h : β * bathHeat E U fairCoin (gibbs β E) ≥ Real.log 2 - Real.binEntropy (erasureError U fairCoin (gibbs β E))
+h0 : 0 ≤ erasureError U fairCoin (gibbs β E)
+a✝ : 2⁻¹ < ε
+⊢ False
+failed
+.scratch-work/MutantControls.lean:30:63: error: failed to prove positivity/nonnegativity/nonzeroness
+.scratch-work/MutantControls.lean:41:2: error: linarith failed to find a contradiction
+B : Type u_1
+inst✝¹ : Fintype B
+inst✝ : Nonempty B
+β : ℝ
+E : B → ℝ
+U : Bool × B ≃ Bool × B
+h : β * bathHeat E U fairCoin (gibbs β E) ≥ Real.log 2 - Real.binEntropy (erasureError U fairCoin (gibbs β E))
+this : 0 ≤ Real.binEntropy ((finalJoint U fairCoin (gibbs β E)).fst.prob true)
+a✝ : β * bathHeat E U fairCoin (gibbs β E) < Real.log 2
+⊢ False
+failed
+.scratch-work/MutantControls.lean:44:8: warning: declaration uses `sorry`
+.scratch-work/MutantControls.lean:45:0: error: assert_pure_kernel failed: 'mutant_sorried' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
