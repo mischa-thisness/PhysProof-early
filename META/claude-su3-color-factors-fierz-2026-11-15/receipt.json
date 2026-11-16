@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Physics/QFT/SU3ColorFactors.lean",
-   "sha256": "3610a78d0238610acaa9b6a719753957d8494edf797d6eae97199ad8507b9398",
-   "lines": 648
+   "sha256": "4e3cff7e6a4964c5ff5d3449286be6c6cc3fda7b5ec81d240dcbbf1c6ba29ad7",
+   "lines": 651
   }
  ],
  "checks": [
@@ -50,6 +50,30 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su3-color-factors-fierz-2026-11-15 .scratch-work/MutantSu2Trace.lean  (2 SU(2) T_F mutants importing the module; each must fail)",
    "exit_code": 1,
    "output_tail": ".scratch-work/MutantSu2Trace.lean:8:60: error: unsolved goals\ncase «0».«0»\n⊢ False\n\ncase «1».«1»\n⊢ False\n\ncase «2».«2»\n⊢ False\n.scratch-work/MutantSu2Trace.lean:16:46: error: unsolved goals\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su3-color-factors-fierz-2026-11-15 PhysProof/Physics/QFT/SU3ColorFactors.lean --olean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.QFT.SU3ColorFactors.su2_trace_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.killingForm_e8_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.killingForm_eq_six_trace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.QFT.SU3ColorFactors.naive_rescaled_casimir_not_scalar' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "note": "Review round 2, final file (docstring/prose-only edits). Exit 0 and the output holds only the #check lines and the 9 #print axioms lines, all [propext, Classical.choice, Quot.sound]; it contains no 'warning', 'error' or 'sorry' line. About 33 s. The 33 assert_pure_kernel guards elaborate without error."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su3-color-factors-fierz-2026-11-15 .scratch-work/LintCopy.lean  (round-2 copy of the module with `set_option linter.mathlibStandardSet true` after the imports)",
+   "exit_code": 0,
+   "output_tail": "LintCopy.lean:56:0: warning: The module doc-string for a file should be the first command after the imports and any necessary `set_option` commands. Please, add a module doc-string (`/-! ... -/`) before `set_option linter.mathlibStandardSet true`.",
+   "note": "That is the only warning in the output, and it is caused by the set_option the copy inserts before the module doc-string. No longLine or other linter warning on the reworded prose."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su3-color-factors-fierz-2026-11-15 .scratch-work/AxiomsAll.lean  (imports the round-2 overlay olean; #print axioms for all 33 public theorems, now including su2_trace_normalization)",
+   "exit_code": 0,
+   "output_tail": "33 lines 'depends on axioms: [propext, Classical.choice, Quot.sound]'; no other axiom appears.",
+   "note": "The round-1 AxiomsAll file listed 32 theorems; su2_trace_normalization (added in the repair round) was covered only by the in-file #print axioms. It is now in the audit file too."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su3-color-factors-fierz-2026-11-15 .scratch-work/MutantControls.lean and .scratch-work/MutantSu2Trace.lean  (M1-M7 against the round-2 olean)",
+   "exit_code": 1,
+   "output_tail": "MutantControls.lean: 5 'error: unsolved goals' at lines 10, 16, 22, 27, 32 (M1-M5); MutantSu2Trace.lean: 2 'error: unsolved goals' at lines 8, 16 (M6, M7).",
+   "note": "All seven mutants still fail, as required."
   }
  ],
  "axioms": {
@@ -341,7 +365,7 @@
   "lean-check.sh does not pass the lakefile's weak.linter.mathlibStandardSet option. I ran a lint copy with that set; the only warning is an artifact of the copy itself.",
   "Follow-up for the integrator (outside this task's owned paths): once this lands, PhysProof/Geometry/FiberBundle/KillingForm.lean's 'What this file does NOT yet do' note and its @dashboard relevance ('the non-Cartan diagonal and the V3, U3 values are not pinned') are outdated. Suggested repoint: the full 8x8 Killing matrix is pinned in PhysProof.QFT.SU3ColorFactors.killingForm_e8_matrix (-3 on e0..e6, -9 on e7, zero off the diagonal); the V3/U3 values remain unpinned by name in KillingForm.lean; and the file is imported from PhysProof.lean (line 285 at base b5e30e24c), contrary to its header's 'not imported' line."
  ],
- "uncertainty": "Low for the Lean content: every theorem is sorry-free and pure-kernel in a local lean-check against main's build at b5e30e24c, and five mutants fail. The full lake build and root import have not been run (integration is pending). Medium for presentation: the dashboard 'phase: 2' and 'domain: particle_physics' fields, the PLAIN analogy (confidence 72) and the SVG are editorial choices.",
+ "uncertainty": "Low for the Lean content: every theorem is sorry-free and pure-kernel in a local lean-check against main's build at b5e30e24c, and seven mutants (M1-M7) fail. The full lake build and root import have not been run (integration is pending). Medium for presentation: the dashboard 'phase: 2' and 'domain: particle_physics' fields, the PLAIN analogy (confidence 72) and the SVG are editorial choices.",
  "events_emitted": 13,
  "repair_round": {
   "reviewer_findings": [
@@ -355,5 +379,30 @@
    "Receipt limitations now carry the KillingForm.lean scope-note follow-up for the integrator."
   ],
   "statements_weakened": "none; one theorem added, prose qualified"
+ },
+ "review_round_2": {
+  "reviewed_head": "a5963f942e800506310b5e40f0c3a7c062634c91",
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "'Why this matters' and the PLAIN block said C_F, with C_A and T_F, fixes the one-loop beta coefficient b0 = 11 C_A/3 - 4 T_F n_f/3, and that 4/3 and 3 both control how fast the force weakens. C_F does not appear in b0; it first enters the running of the coupling at two loops.",
+    "fix": "'Why this matters' now says C_A and T_F fix b0 (cited, not derived) and hence asymptotic freedom, and that C_F first enters the running of the coupling at two loops and sets the strength of gluon radiation off a quark. PLAIN now says the 3, with the number of quark types, sets how fast the force weakens at high energy, and the 4/3 sets how strongly a quark sheds gluons."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "Receipt 'uncertainty' said 'five mutants fail' while 'controls' lists seven (M1-M7).",
+    "fix": "Now reads 'seven mutants (M1-M7) fail'. All seven were re-run against the round-2 olean and still fail."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "The @dashboard desc, the header prose and the one-line answer said T_F = 1/2 is derived through/via the Fierz relation; T_F is computed directly from the trace Gram table (su3_trace_normalization via gellMannMatrix_trace_gram; su2_trace_normalization).",
+    "fix": "All three places now say T_F comes from the trace Gram table and C_F, C_A come through the Fierz completeness relation, for SU(3) and for SU(2). The desc avoids ': ' so the @dashboard block still parses with yaml.safe_load (checked)."
+   }
+  ],
+  "statements_changed": "none; prose only (dashboard desc, module header, PLAIN, module doc). No theorem statement or proof was touched; no sorry added.",
+  "events_emitted": "none in this round. The earlier explain event already placed C_A (not C_F) in b0, so no published event carries the corrected error."
  }
 }

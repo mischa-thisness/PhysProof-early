@@ -6,7 +6,7 @@ phase: 2
 difficulty: easy
 blocks:
 blockedBy: curvature, killing_form, pauli_algebra
-desc: Derives the QCD colour factors T_F = 1/2, C_F = 4/3 and C_A = 3 from the eight concrete 3x3 Gell-Mann matrices through the SU(3) Fierz completeness relation, the SU(2) values T_F = 1/2, C_F = 3/4, C_A = 2 from the Pauli matrices, and the full 8x8 Killing matrix of the structure-constant su(3) (diagonal -3, with -9 on the rescaled eighth generator).
+desc: Derives the QCD colour factor T_F = 1/2 from the trace Gram table, and C_F = 4/3 and C_A = 3 through the SU(3) Fierz completeness relation, from the eight concrete 3x3 Gell-Mann matrices; the SU(2) values T_F = 1/2, C_F = 3/4, C_A = 2 the same two ways from the Pauli matrices; and the full 8x8 Killing matrix of the structure-constant su(3) (diagonal -3, with -9 on the rescaled eighth generator).
 relevance: The colour factors set the one-loop running of the strong coupling (b0 = 11 C_A/3 - 4 T_F n_f/3) and the relative strength of quark and gluon radiation. Elsewhere in the tree they enter as typed-in formulas (QCDTest qcd_w5_casimirFund / qcd_w5_casimirAdj). Here the numbers are computed from the generators themselves, with the sqrt 3 rescaling of the eighth Gell-Mann matrix undone explicitly, and the one algebraic hinge (Fierz implies C_F and C_A) is proved once for any matrix family.
 ref: Peskin & Schroeder, An Introduction to QFT, Sec. 15.4 and 16.5; Georgi, Lie Algebras in Particle Physics, Ch. 7
 url: https://en.wikipedia.org/wiki/Casimir_element#Quadratic_Casimir_element
@@ -19,13 +19,14 @@ links:
 # QCD colour factors from the Gell-Mann matrices
 
 T_F = 1/2, C_F = 4/3 and C_A = 3 computed from the eight 3x3 Gell-Mann matrices
-(N = 3) and the SU(2) analogues 1/2, 3/4, 2 from the Pauli matrices (N = 2), via a
-Fierz completeness relation that is proved entrywise for both. Sorry-free and
+(N = 3) and the SU(2) analogues 1/2, 3/4, 2 from the Pauli matrices (N = 2). T_F
+comes from the trace Gram table of the generators; C_F and C_A come through a Fierz
+completeness relation that is proved entrywise for both. Sorry-free and
 pure-kernel. General-N Fierz and the beta-function coefficients themselves are
 not derived here.
 -/
 /- PLAIN
-Quarks carry a 'colour' charge with three values, and gluons carry eight. Physicists summarise how strongly a quark and a gluon feel the strong force with two numbers, 4/3 and 3, which control how fast the force weakens at high energy. This file stops typing those numbers in: it takes the eight concrete 3x3 grids that represent the gluons, multiplies them out, and the arithmetic itself produces 4/3 for a quark and 3 for a gluon. One completeness rule (the **Fierz identity**) does all the work, and the same rule applied to the three 2x2 Pauli grids gives the weak-isospin values 3/4 and 2.
+Quarks carry a 'colour' charge with three values, and gluons carry eight. Physicists summarise how strongly a quark and a gluon feel the strong force with two numbers, 4/3 and 3. The 3, together with the number of quark types, sets how fast the force weakens at high energy; the 4/3 sets how strongly a quark sheds gluons. This file stops typing those numbers in: it takes the eight concrete 3x3 grids that represent the gluons, multiplies them out, and the arithmetic itself produces 4/3 for a quark and 3 for a gluon. One completeness rule (the **Fierz identity**) does all the work, and the same rule applied to the three 2x2 Pauli grids gives the weak-isospin values 3/4 and 2.
 confidence: 72
 breaks: 'Charge felt' is a quadratic Casimir, an operator that is a multiple of the identity in an irreducible representation, not a measurable charge; the numbers fix one-loop coefficients only with a cited formula, which this file does not derive.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -55,8 +56,9 @@ import PhysProof.Util.AssertPureKernel
 /-! # QCD colour factors from the Gell-Mann matrices
 
 One-line answer: the colour factors `T_F = 1/2`, `C_F = 4/3`, `C_A = 3` of `SU(3)` and
-`1/2`, `3/4`, `2` of `SU(2)` are computed here from the concrete generator matrices, through
-the Fierz completeness relation, instead of being stated as formulas in `N`.
+`1/2`, `3/4`, `2` of `SU(2)` are computed here from the concrete generator matrices instead
+of being stated as formulas in `N`: `T_F` from the trace Gram table, `C_F` and `C_A` through
+the Fierz completeness relation.
 
 ## Main definitions
 
@@ -99,9 +101,10 @@ the Fierz completeness relation, instead of being stated as formulas in `N`.
 
 ## Why this matters
 
-`C_F` and `C_A` are the quark and gluon colour charges of perturbative QCD; with `T_F` they
+`C_F` and `C_A` are the quark and gluon colour charges of perturbative QCD. `C_A` and `T_F`
 fix the one-loop beta coefficient `b₀ = 11 C_A / 3 - 4 T_F n_f / 3` (cited, not derived
-here) and hence asymptotic freedom. The project's validation layer states
+here) and hence asymptotic freedom. `C_F` first enters the running of the coupling at two
+loops and sets the strength of gluon radiation off a quark. The project's validation layer states
 `C_F(N) = (N² - 1) / (2N)` and `C_A(N) = N` as definitions
 (`QCDTest.qcd_w5_casimirFund`, `qcd_w5_casimirAdj`); this module computes the `N = 3` and
 `N = 2` values from the generators, and the Killing matrix closes `KillingForm.lean`'s scoped
