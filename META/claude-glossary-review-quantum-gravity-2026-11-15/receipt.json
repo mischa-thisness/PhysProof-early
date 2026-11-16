@@ -9,13 +9,13 @@
   "files": [
     {
       "path": "META/glossary-module-review-2026-11-15/quantum-gravity.json",
-      "sha256": "f9c6856f62c6d0200abb0724c9ad932b0ce75897449a97fbfeb1915f02856270",
-      "lines": 675
+      "sha256": "209408803d69363eae07ad32cb643e3fd3def4dfdbd03bcf942de331d6e103b8",
+      "lines": 692
     },
     {
       "path": "META/claude-glossary-review-quantum-gravity-2026-11-15/build_review.py",
-      "sha256": "7f3b716b7df250fdc8640234b87062ccac18b53b1ecd15722582086b825e341a",
-      "lines": 672
+      "sha256": "d5ffcfa96dec07b8d27a1352c91beb8a67a74907fa9ce5316b4aa02cbc488db9",
+      "lines": 682
     },
     {
       "path": "META/claude-glossary-review-quantum-gravity-2026-11-15/simulate_integration.py",
@@ -24,35 +24,55 @@
     },
     {
       "path": "META/claude-glossary-review-quantum-gravity-2026-11-15/checker-findings-base.json",
-      "sha256": "620a5b6b060e545233a9d002c5bcc616914ed9096e545fe9d7ea8e8d2c8a0e4f",
-      "lines": 123
+      "sha256": "6544fa319e91ba622f57f6e255ddae10b352827adb25fb77f5f8583ff4192a75",
+      "lines": 145
+    },
+    {
+      "path": "META/claude-glossary-review-quantum-gravity-2026-11-15/measure_checker_base.py",
+      "sha256": "ede641fe538681554c146fde682190ba249c59bd097bc2bf4cf05f8eb5409697",
+      "lines": 165
     }
   ],
   "checks": [
     {
-      "command": "python3 scripts/check-glossary-coverage.py --json  (worker worktree at base)",
+      "command": "python3 -I META/claude-glossary-review-quantum-gravity-2026-11-15/measure_checker_base.py <empty dir under /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/> --write  (clean tree of b5e30e24c: git archive of every top-level path except META/, plus the 762 META/ files the glossary data references, followed to a fixpoint in 10 rounds; base's own checker)",
       "exit_code": 0,
-      "output_tail": "hard_findings 3532; coverage errors 408 (400 new-module-review, 5 unmapped-domain, 3 unmapped-document); in this shard 26: unmapped-domain PhysProof/Physics/Gravity + new-module-review for PhotonSphere.lean and 24 Physics/Quantum modules. Trimmed snapshot committed as checker-findings-base.json."
+      "output_tail": "{\"hard_findings\": 408, \"structural_error_total\": 0, \"coverage_error_total\": 408}  (408 = 400 new-module-review + 5 unmapped-domain + 3 unmapped-document; advisory 354; missing UI links 0; generated-id drift 0). In this shard: 26 (unmapped-domain PhysProof/Physics/Gravity + new-module-review for PhotonSphere.lean and 24 Physics/Quantum modules)."
     },
     {
-      "command": "python3 /home/mischa/projects/PhysProof/scripts/check-glossary-coverage.py --json  (main checkout at b5e30e24c, read-only)",
+      "command": "python3 -I META/claude-glossary-review-quantum-gravity-2026-11-15/measure_checker_base.py <second empty dir>  (compare mode: fresh measurement vs committed snapshot)",
       "exit_code": 0,
-      "output_tail": "408 coverage errors; the same 26 shard findings listed."
+      "output_tail": "committed snapshot matches fresh measurement: True | full: {'hard_findings': 408, 'advisory_findings': 354, 'structural_errors': 0, 'coverage_errors': 408, 'missing_ui_links': 0, 'generated_id_drift': 0} | sparse: {'hard_findings': 3532, 'advisory_findings': 368, 'structural_errors': 3124, 'coverage_errors': 408, 'missing_ui_links': 0, 'generated_id_drift': 0}"
     },
     {
-      "command": "for each of the 25 paths: git show b5e30e24c:<path> | sha256sum, compared with the shard's sha256",
+      "command": "cd /home/mischa/projects/PhysProof && python3 scripts/check-glossary-coverage.py --json  (main checkout at b5e30e24c, read-only corroboration)",
       "exit_code": 0,
-      "output_tail": "25/25 match; the working-tree files are identical to base."
+      "output_tail": "hard 408, advisory 354, structural 0, coverage 408 (same list, element for element, as the clean base tree). Main's working-tree dashboard/src/html/glossary.js is a modified generated file (sha256 4a8443fb... vs base 29458990...), so this run corroborates rather than defines the base figure; generated-id drift is 0 in both."
     },
     {
-      "command": "python3 -I META/claude-glossary-review-quantum-gravity-2026-11-15/build_review.py",
+      "command": "python3 scripts/check-glossary-coverage.py --json  (sparse worker worktree, META/ absent)",
+      "exit_code": 0,
+      "output_tail": "hard 3532 = 408 coverage + 3124 invalid-review-evidence structural errors (1250 review source lacks authored evidence, 719 source snapshot differs from authored evidence, 631 review receipt must be an existing repository file, 524 source snapshots must cover every authored local source). Artefact of the sparse checkout; the round-1 receipt and shard wrongly recorded 3532 as the base total."
+    },
+    {
+      "command": "for each of the 25 paths: git show b5e30e24c:<path> | sha256sum, compared with the shard's sha256 (performed inside build_review.py, which hashes git show output)",
+      "exit_code": 0,
+      "output_tail": "25/25 match; module records unchanged in the repair round."
+    },
+    {
+      "command": "python3 -I META/claude-glossary-review-quantum-gravity-2026-11-15/build_review.py --write; python3 -I META/claude-glossary-review-quantum-gravity-2026-11-15/build_review.py",
       "exit_code": 0,
       "output_tail": "shard matches rebuild from base: True  (validates every required/missing concept id against base glossary-entries.json and the module set against the checker snapshot)"
     },
     {
-      "command": "python3 META/claude-glossary-review-quantum-gravity-2026-11-15/simulate_integration.py",
+      "command": "python3 -I META/claude-glossary-review-quantum-gravity-2026-11-15/simulate_integration.py",
       "exit_code": 0,
       "output_tail": "before: 408 total errors; 26 in shard | after shard: 382 total errors; 0 in shard; delta 26 | errors introduced by shard: [] | controls PASS"
+    },
+    {
+      "command": "inline: in the clean base tree, apply the shard (25 inventory paths + Gravity domain record) to dashboard/src/data/glossary-coverage.json, run the checker's full analyze(), restore the file",
+      "exit_code": 0,
+      "output_tail": "full-tree hard before 408 after 382 | structural after 0 | shard errors after [] | introduced []"
     }
   ],
   "axioms": {},
@@ -86,6 +106,18 @@
       "kind": "negative",
       "expected": "dropping one module record must be refused",
       "observed": "module set mismatch: extra=[] missing=['PhysProof/Physics/Quantum/QuantumInfoBridge.lean']; exit 1"
+    },
+    {
+      "name": "mutant-stale-base-total",
+      "kind": "negative",
+      "expected": "setting the committed snapshot's hard_findings back to the round-1 value 3532 must make measure_checker_base.py (compare mode) exit 1",
+      "observed": "committed snapshot matches fresh measurement: False | full hard_findings 408; exit 1; snapshot restored byte-identical afterwards"
+    },
+    {
+      "name": "sparse-vs-full-checkout",
+      "kind": "positive",
+      "expected": "coverage errors identical between the sparse worktree and the full base tree; only structural errors differ",
+      "observed": "coverage errors 408 in both, identical lists (the script raises otherwise); structural 3124 (sparse) vs 0 (full)"
     }
   ],
   "declarations": [],
@@ -102,7 +134,9 @@
     "header_overstatements_noted": [
       "PhysProof/Physics/Gravity/PhotonSphere.lean",
       "PhysProof/Physics/Quantum/CasimirModeSum.lean"
-    ]
+    ],
+    "checker_hard_findings_base": 408,
+    "checker_hard_findings_after_integration_full_tree": 382
   },
   "integration": "Append the 25 new_modules paths to module_inventory and add source_domains['PhysProof/Physics/Gravity'] to dashboard/src/data/glossary-coverage.json. domain_scope_addenda['PhysProof/Physics/Quantum'] is an optional proposal. Clears 26 hard findings; the other 382 belong to other shards.",
   "limitations": [
@@ -112,11 +146,30 @@
     "The vn-entropy, density-matrix, spectral-gap and graph-basics entries are source-anchored to scripts/compute-universe-metrics.py (graph Laplacians); the mapping relies on their general definitions, and their anchors do not cite the Lean grid chain.",
     "PhysProof/Physics/Gravity/SchwarzschildPPN.lean (task schwarzschild-isotropic-ppn) is not on base and is not reviewed; the Gravity scope says a new record is needed when it lands.",
     "The 'first-principles derivation' wording in the @dashboard headers of PhotonSphere.lean and CasimirModeSum.lean is recorded as an overstatement but not changed; those files are outside this task's owned paths.",
-    "No dashboard data, docs, scripts or Lean files were edited."
+    "No dashboard data, docs, scripts or Lean files were edited.",
+    "The full-tree measurement extracts every non-META path of base but only the META/ files reachable from the glossary data by reference (762 files, fixpoint); a checker input under META/ that nothing references would be missed. Structural errors 0 and the read-only main-checkout run (same 408/354/0) indicate none is.",
+    "The integration totals (408 -> 382) are for base b5e30e24c; other shards landing first change both numbers but not this shard's 26."
   ],
   "uncertainty": [
     "Borderline but kept: general-relativity for PhotonSphere (framework context; Einstein's equations are not used), planck-units for CasimirModeSum (its natural-unit corollaries set hbar = c = 1), wheeler-dewitt for PageWoottersFiniteHamiltonian (finite analogue of a constraint only), circuit-boundary-budget for GridEdgeBell (one crossing gate), entanglement-area-law for GridMaximalCut, GridArbitraryCut and GridDiagonalGround (positioned against the area-law target, not proving it), graph-basics for GridLocalityWitness (graph distance two), logarithm and normed-space where log q bounds or vector-norm distances are the headline.",
     "Missing-concept ids are proposals; the entry author may merge local-operator into local-hamiltonian and entropy-region-inequalities into strong-subadditivity, as noted in each record's kind."
   ],
-  "events_emitted": 6
+  "events_emitted": 10,
+  "repair_round": {
+    "round": 2,
+    "findings_addressed": [
+      {
+        "severity": "major",
+        "issue": "baseline.checker_hard_findings_total recorded 3532, a sparse-checkout artefact (3124 invalid-review-evidence errors from META/ being absent)",
+        "fix": "re-measured in a clean full tree of b5e30e24c with the committed measure_checker_base.py: 408; checker-findings-base.json regenerated with the full-tree total, structural 0, and the sparse figure kept under sparse_worktree_artefact with its breakdown; shard regenerated; receipt check 0 corrected"
+      },
+      {
+        "severity": "minor",
+        "issue": "optional Physics/Quantum scope text called GridParentHamiltonian 'global, nonlocal' and said no 'continuum statement' beside the ideal parallel-plate Casimir formula",
+        "fix": "now: a global parent Hamiltonian 1 - |Omega><Omega| for which neither a locality decomposition nor a nonlocality theorem is asserted; failure to be onsite plus nearest-neighbour is proved only for the 2 x 2 opposite-corner Bell parent (GridLocalityWitness.oppositeCornerBell_parent_not_grid); a global matrix is not thereby nonlocal since for L = 1 the grid is one site; and 'no continuum field-theory derivation (the Casimir energy is defined, not derived from the mode sum)'"
+      }
+    ],
+    "unchanged": "all 25 module records, the Gravity domain record, the 17 missing concepts and the 26-finding integration effect"
+  },
+  "events_note": "6 in round 1; 4 in the repair round (discovery, pattern, insight, explain at depth 1). The three non-explain repair events passed --plg-conf as a decimal (0.85/0.8/0.85), which emit.sh drops as non-integer, so they carry no analogy_conf; the explain event records the intended 85/80/85 and itself carries 85."
 }

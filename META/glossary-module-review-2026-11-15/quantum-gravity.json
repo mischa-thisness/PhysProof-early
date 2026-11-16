@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-16T00:53:12.666119+00:00",
+  "recorded_at": "2026-11-16T01:35:09.381362+00:00",
   "session_id": "1061",
   "investigation_id": "claude-glossary-review-quantum-gravity-2026-11-15",
   "author": "Claude Code worker (Opus 5.5)",
@@ -8,8 +8,25 @@
   "scope": "Coverage review of the module headers, docstrings and principal statements of the 24 Physics/Quantum modules and the single Physics/Gravity module that the coverage checker reported as new-module-review at the base revision, plus the unmapped PhysProof/Physics/Gravity domain. This records vocabulary requirements, not independent scientific verification, kernel replay, a fresh build or an axiom census. Hashes are of the files at base_revision. Concept ids are limited to entries present at base_revision; concepts with no fitting entry are listed as missing instead of being mapped to a near neighbour.",
   "baseline": {
     "entries": 631,
-    "checker_hard_findings_total": 3532,
+    "checker_hard_findings_total": 408,
+    "checker_hard_findings_measured_in": "full tree of base revision (META/ references present)",
+    "checker_structural_errors_total": 0,
+    "checker_coverage_errors_total": 408,
     "checker_new_module_findings_total": 400,
+    "sparse_worktree_artefact": {
+      "explanation": "The worker worktree is a sparse checkout without META/. Run there, the checker cannot read the review receipts and source snapshots under META/ and reports extra invalid-review-evidence structural errors. These are a property of the checkout, not of the base revision; the coverage errors are identical in both runs.",
+      "hard_findings": 3532,
+      "advisory_findings": 368,
+      "structural_errors": 3124,
+      "structural_error_breakdown": {
+        "invalid-review-evidence: review source lacks authored evidence": 1250,
+        "invalid-review-evidence: source snapshot differs from authored evidence": 719,
+        "invalid-review-evidence: review receipt must be an existing repository file": 631,
+        "invalid-review-evidence: source snapshots must cover every authored local source": 524
+      },
+      "coverage_errors": 408,
+      "coverage_errors_identical_to_full_tree": true
+    },
     "checker_findings_in_this_shard": 26,
     "glossary_inputs_sha256": {
       "dashboard/src/data/glossary-entries.json": "b96fbef53ca5fca4b45795692eeaed39dbf60058cbc8f443216afb37143ec253",
@@ -496,7 +513,7 @@
         "casimir-effect",
         "page-wootters"
       ],
-      "proposed_scope_append": "Session 1061 review (META/glossary-module-review-2026-11-15/quantum-gravity.json) inventories 24 further modules: on the finite open L x L qudit grid, identities and inequalities for the entropy of actual reduced states (subadditivity, submodularity from Lean-QuantumInfo strong subadditivity, conditional-entropy and region-change bounds, qualitative continuity, volume-saturating states); finite gap and locality obstructions for one explicit 2 x 2 opposite-corner Bell state; a global, nonlocal parent Hamiltonian; an ideal parallel-plate Casimir formula whose zeta-regularization step is a definition; and finite-matrix Page-Wootters conditional dynamics. No area law, asymptotic family, infinite-volume or continuum statement and no explicit entropy-continuity modulus is claimed."
+      "proposed_scope_append": "Session 1061 review (META/glossary-module-review-2026-11-15/quantum-gravity.json) inventories 24 further modules: on the finite open L x L qudit grid, identities and inequalities for the entropy of actual reduced states (subadditivity, submodularity from Lean-QuantumInfo strong subadditivity, conditional-entropy and region-change bounds, qualitative continuity, volume-saturating states); finite gap and locality obstructions for one explicit 2 x 2 opposite-corner Bell state; a global parent Hamiltonian 1 - |Omega><Omega| for every normalized vector, for which neither a locality decomposition nor a nonlocality theorem is asserted (its failure to be a sum of onsite and nearest-neighbour terms is proved only for the 2 x 2 opposite-corner Bell parent, in GridLocalityWitness; a global matrix is not thereby nonlocal, since for L = 1 the grid is a single site); an ideal parallel-plate Casimir formula whose zeta-regularization step is a definition; and finite-matrix Page-Wootters conditional dynamics. No area law, asymptotic family or infinite-volume statement, no continuum field-theory derivation (the Casimir energy is defined, not derived from the mode sum) and no explicit entropy-continuity modulus is claimed."
     }
   },
   "missing_concepts": [

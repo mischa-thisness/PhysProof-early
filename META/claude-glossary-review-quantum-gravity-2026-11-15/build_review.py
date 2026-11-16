@@ -529,10 +529,16 @@ QUANTUM_ADDENDUM = {
             "submodularity from Lean-QuantumInfo strong subadditivity, conditional-entropy and "
             "region-change bounds, qualitative continuity, volume-saturating states); finite "
             "gap and locality obstructions for one explicit 2 x 2 opposite-corner Bell state; a "
-            "global, nonlocal parent Hamiltonian; an ideal parallel-plate Casimir formula whose "
-            "zeta-regularization step is a definition; and finite-matrix Page-Wootters "
-            "conditional dynamics. No area law, asymptotic family, infinite-volume or continuum "
-            "statement and no explicit entropy-continuity modulus is claimed."
+            "global parent Hamiltonian 1 - |Omega><Omega| for every normalized vector, for "
+            "which neither a locality decomposition nor a nonlocality theorem is asserted (its "
+            "failure to be a sum of onsite and nearest-neighbour terms is proved only for the "
+            "2 x 2 opposite-corner Bell parent, in GridLocalityWitness; a global matrix is not "
+            "thereby nonlocal, since for L = 1 the grid is a single site); an ideal "
+            "parallel-plate Casimir formula whose zeta-regularization step is a definition; and "
+            "finite-matrix Page-Wootters conditional dynamics. No area law, asymptotic family or "
+            "infinite-volume statement, no continuum field-theory derivation (the Casimir energy "
+            "is defined, not derived from the mode sum) and no explicit entropy-continuity "
+            "modulus is claimed."
         ),
     }
 }
@@ -632,7 +638,11 @@ def main() -> int:
         "baseline": {
             "entries": len(ids),
             "checker_hard_findings_total": cov["hard_findings"],
+            "checker_hard_findings_measured_in": cov["hard_findings_measured_in"],
+            "checker_structural_errors_total": cov["structural_error_total"],
+            "checker_coverage_errors_total": cov["coverage_error_total"],
             "checker_new_module_findings_total": cov["coverage_error_codes"]["new-module-review"],
+            "sparse_worktree_artefact": cov["sparse_worktree_artefact"],
             "checker_findings_in_this_shard": len(expected) + len(expected_domains),
             "glossary_inputs_sha256": cov["input_sha256"],
         },
