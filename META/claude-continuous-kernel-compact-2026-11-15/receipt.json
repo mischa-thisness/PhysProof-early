@@ -1,0 +1,336 @@
+{
+ "task": "claude-continuous-kernel-compact-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/continuous-kernel-compact-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "round": "repair 1 (after independent verification of head 7de563232)",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/ContinuousKernelCompact.lean",
+   "sha256": "ef71cca903fdc1d30d37e0517317acc79d402cc71d7dabbfc55ffbd51903342e",
+   "lines": 727
+  },
+  {
+   "path": "META/claude-continuous-kernel-compact-2026-11-15/staged/WilsonTransferL2Compact.lean",
+   "sha256": "037dfa53edb31503efd7ccb94d2b9658b71537b2b962e8f236c740eaf564c08f",
+   "lines": 164
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-continuous-kernel-compact-2026-11-15 PhysProof/Analysis/ContinuousKernelCompact.lean --olean",
+   "exit_code": 0,
+   "output_tail": "{'warnings': 0, 'errors': 0, 'axiom_lines': 7}; no warnings, no errors; 7 #print axioms lines all [propext, Classical.choice, Quot.sound]; 18 assert_pure_kernel guards passed. Last lines: 'PhysProof.ContinuousKernelCompact.not_kernelOperator_prodKernel_noConj' depends on axioms: [propext, | Classical.choice, | Quot.sound] | exit 0"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-continuous-kernel-compact-2026-11-15 .scratch-work/repair/CKCLinted.lean   (byte copy of the module with `set_option linter.mathlibStandardSet true` inserted after the module docstring, mimicking lakefile weak.linter.mathlibStandardSet, which lean-check.sh does not pass)",
+   "exit_code": 0,
+   "output_tail": "{'warnings': 0, 'errors': 0, 'axiom_lines': 7}; no warnings (the verifier's flexible-simp warning at the old line 574 is gone)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-continuous-kernel-compact-2026-11-15 .scratch-work/repair/CKCLintedFlexMutant.lean   (instrument control: the linted copy with the old `simp [μ₀] at h1` restored)",
+   "exit_code": 0,
+   "output_tail": "Classical.choice, | Quot.sound] | exit 0"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-continuous-kernel-compact-2026-11-15 META/claude-continuous-kernel-compact-2026-11-15/staged/WilsonTransferL2Compact.lean   (staged Physics-layer module; imports the Analysis module through the --olean overlay)",
+   "exit_code": 0,
+   "output_tail": "{'warnings': 0, 'errors': 0, 'axiom_lines': 5}; no warnings, no errors; 5 #print axioms lines all [propext, Classical.choice, Quot.sound]; 7 assert_pure_kernel guards passed. Last lines: 'PhysProof.WilsonTransferL2.norm_transfer_zero_eq_bound' depends on axioms: [propext, Classical.choice, Quot.sound] | 'PhysProof.WilsonTransferL2.norm_realKernelOperator_le_one' depends on axioms: [propext, Classical.choice, Quot.sound] | exit 0"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-continuous-kernel-compact-2026-11-15 .scratch-work/repair/WilsonCompactLinted.lean   (staged module with linter.mathlibStandardSet on)",
+   "exit_code": 0,
+   "output_tail": "{'warnings': 0, 'errors': 0, 'axiom_lines': 5}; no warnings"
+  },
+  {
+   "command": "python3 -I: load scripts/check-architecture-layers.py from the main checkout, add this branch's import edges to main's .module-import-graph.json, run its run(graph, baseline, gate=True)",
+   "exit_code": 0,
+   "output_tail": "main as is: new [] live 16 | repaired split (Analysis module + staged module at its intended Physics path): new [] live 16 | control, previous import set: new [('PhysProof.Analysis.ContinuousKernelCompact', 'PhysProof.Physics.QFT.Constructive.WilsonTransferL2')]"
+  }
+ ],
+ "axioms": {
+  "PhysProof.ContinuousKernelCompact.kernelOperator_isCompactOperator": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ContinuousKernelCompact.isCompactOperator_of_coeFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ContinuousKernelCompact.norm_kernelOperator_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ContinuousKernelCompact.norm_kernelOperator_one_eq_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ContinuousKernelCompact.finiteDimensional_range_of_mem_prodKernelSpan": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ContinuousKernelCompact.kernelOperator_isSymmetric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ContinuousKernelCompact.not_kernelOperator_prodKernel_noConj": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2.transfer_isCompactOperator  (staged module)": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2.realKernelOperator_isCompactOperator  (staged module)": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2.realKernelOperator_isSymmetric  (staged module)": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2.norm_transfer_zero_eq_bound  (staged module)": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.WilsonTransferL2.norm_realKernelOperator_le_one  (staged module)": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "assert_pure_kernel_guards": {
+  "PhysProof/Analysis/ContinuousKernelCompact.lean": [
+   "applyFn_eq_integral",
+   "kernelOperator",
+   "kernelOperator_coeFn",
+   "norm_kernelOperator_le",
+   "norm_kernelOperator_one",
+   "norm_kernelOperator_one_eq_bound",
+   "eq_kernelOperator_of_coeFn",
+   "kernelOperatorCLM",
+   "kernelOperator_prodKernel",
+   "isCompactOperator_kernelOperator_prodKernel",
+   "finiteDimensional_range_of_mem_prodKernelSpan",
+   "prodKernelAlgebra_separatesPoints",
+   "prodKernelAlgebra_dense",
+   "kernelOperator_isCompactOperator",
+   "isCompactOperator_of_coeFn",
+   "inner_kernelOperator_eq_integral",
+   "kernelOperator_isSymmetric",
+   "not_kernelOperator_prodKernel_noConj"
+  ],
+  "META/claude-continuous-kernel-compact-2026-11-15/staged/WilsonTransferL2Compact.lean": [
+   "transfer_eq_kernelOperator",
+   "transfer_isCompactOperator",
+   "norm_transfer_zero_eq_bound",
+   "realKernelOperator_coeFn",
+   "realKernelOperator_isCompactOperator",
+   "realKernelOperator_isSymmetric",
+   "norm_realKernelOperator_le_one"
+  ]
+ },
+ "controls": [
+  {
+   "name": "not_kernelOperator_prodKernel_noConj",
+   "kind": "in-kernel refutation of a naive variant",
+   "expected": "the rank-one formula without the conjugate, (innerSL b).smulRight a, is false over C",
+   "observed": "proved in the module (unchanged this round; its final simp is now a simp only): on Unit with dirac, a = 1, b = const I gives I = -I; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "halved norm bound on a one-point space (example in the Analysis module)",
+   "kind": "in-kernel refutation / sharpness",
+   "expected": "‖T_1‖ ≤ (1/2)·μ(X)·‖1‖∞ fails for the constant kernel on Unit with dirac",
+   "observed": "proved via norm_kernelOperator_one_eq_bound and norm_kernelOperator_one, then norm_num; replaces the Wilson-based sharpness control, which moved to the staged module"
+  },
+  {
+   "name": "halved norm bound for Wilson SU(2) at β = 0 (example in the staged module)",
+   "kind": "in-kernel refutation / sharpness",
+   "expected": "‖transfer 0‖ ≤ (1/2)·μ(X)·‖K₀‖ fails",
+   "observed": "proved via norm_transfer_zero_eq_bound and norm_transfer_zero (staged module check exit 0)"
+  },
+  {
+   "name": "MutantNoT2b: drop [T2Space X] from kernelOperator_isCompactOperator (repaired file, truncated after the main namespace)",
+   "kind": "mutant must fail to elaborate (proof-route dependency, not a counterexample)",
+   "expected": "failure at the Stone-Weierstrass separation step",
+   "observed": "exit 1: .scratch-work/repair/MutantNoT2b.lean:467:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class T2Space X "
+  },
+  {
+   "name": "MutantNoConjb: drop star from the kernelOperator_prodKernel statement",
+   "kind": "mutant must fail",
+   "expected": "proof fails; the statement is false over C",
+   "observed": "exit 1: .scratch-work/repair/MutantNoConjb.lean:284:2: error: 'change' tactic failed, pattern (incl 𝕜 μ) ((toCont μ (prodKernel a b)) f) = ⟪(incl 𝕜 μ) (star b), f⟫_𝕜 • (incl 𝕜 μ) a is not definitionally equal to target"
+  },
+  {
+   "name": "MutantNoSymmb: replace the conjugate-symmetry hypothesis of kernelOperator_isSymmetric by True",
+   "kind": "mutant must fail",
+   "expected": "the Fubini swap has nothing to rewrite with",
+   "observed": "exit 1: .scratch-work/repair/MutantNoSymmb.lean:523:8: error: Function expected at hK but this term has type"
+  },
+  {
+   "name": "MutantHalfNorm: state norm_kernelOperator_one as ‖T_1‖ = μ(X)/2",
+   "kind": "mutant must fail (new theorem this round)",
+   "expected": "both inequalities of the le_antisymm proof break",
+   "observed": "exit 1: .scratch-work/repair/MutantHalfNorm.lean:605:2: error: unsolved goals case a.calc.step 𝕜 : Type u_1"
+  },
+  {
+   "name": "linter instrument control",
+   "kind": "the check must be able to fail",
+   "expected": "the linted copy flags the old flexible `simp [μ₀] at h1`, as the verifier saw",
+   "observed": "warning reproduced on the old line (see checks[2]); the repaired file shows 0 warnings under the same instrument"
+  },
+  {
+   "name": "architecture-layer gate control",
+   "kind": "the check must be able to fail",
+   "expected": "the gate's own run() goes red on the previous import set",
+   "observed": "previous import set: exactly one new edge, ContinuousKernelCompact -> WilsonTransferL2; repaired split: none (checks[5])"
+  },
+  {
+   "name": "Perron-Frobenius interface is not vacuous",
+   "kind": "positive control; hypotheses satisfiable",
+   "expected": "all four hypotheses of perronFrobenius_simpleLargestEigenvalue hold together for some kernel operator",
+   "observed": "example in the Analysis module: constant kernel 1 on [0,1] (real, Lebesgue) is compact, symmetric, positive (⟪Tf,f⟫ = ⟪1,f⟫²) and nonzero (‖T‖ = 1), and the theorem applies with nothing left open; a rank-one toy"
+  },
+  {
+   "name": "concrete instances",
+   "kind": "positive controls",
+   "expected": "general theorem instantiates on L²[0,1] (C), Fin 2 counting measure (R); Wilson SU(2) β = 1 (complex and real) in the staged module",
+   "observed": "all examples elaborate"
+  }
+ ],
+ "declarations": [
+  "PhysProof.ContinuousKernelCompact.incl",
+  "PhysProof.ContinuousKernelCompact.row",
+  "PhysProof.ContinuousKernelCompact.continuous_row",
+  "PhysProof.ContinuousKernelCompact.norm_curry_le",
+  "PhysProof.ContinuousKernelCompact.norm_row_le",
+  "PhysProof.ContinuousKernelCompact.applyFn",
+  "PhysProof.ContinuousKernelCompact.continuous_applyFn",
+  "PhysProof.ContinuousKernelCompact.applyFn_eq_integral",
+  "PhysProof.ContinuousKernelCompact.applyCont",
+  "PhysProof.ContinuousKernelCompact.norm_applyCont_le",
+  "PhysProof.ContinuousKernelCompact.toCont",
+  "PhysProof.ContinuousKernelCompact.kernelOperator",
+  "PhysProof.ContinuousKernelCompact.kernelOperator_coeFn",
+  "PhysProof.ContinuousKernelCompact.norm_kernelOperator_le'",
+  "PhysProof.ContinuousKernelCompact.norm_incl_sq_le",
+  "PhysProof.ContinuousKernelCompact.norm_kernelOperator_le",
+  "PhysProof.ContinuousKernelCompact.eq_kernelOperator_of_coeFn",
+  "PhysProof.ContinuousKernelCompact.row_add",
+  "PhysProof.ContinuousKernelCompact.row_smul",
+  "PhysProof.ContinuousKernelCompact.toCont_add_apply",
+  "PhysProof.ContinuousKernelCompact.toCont_smul_apply",
+  "PhysProof.ContinuousKernelCompact.kernelOperator_add",
+  "PhysProof.ContinuousKernelCompact.kernelOperator_smul",
+  "PhysProof.ContinuousKernelCompact.kernelOperatorCLM",
+  "PhysProof.ContinuousKernelCompact.kernelOperatorCLM_apply",
+  "PhysProof.ContinuousKernelCompact.kernelOperator_zero",
+  "PhysProof.ContinuousKernelCompact.prodKernel",
+  "PhysProof.ContinuousKernelCompact.prodKernel_apply",
+  "PhysProof.ContinuousKernelCompact.row_prodKernel",
+  "PhysProof.ContinuousKernelCompact.kernelOperator_prodKernel",
+  "PhysProof.ContinuousKernelCompact.isCompactOperator_kernelOperator_prodKernel",
+  "PhysProof.ContinuousKernelCompact.prodKernels",
+  "PhysProof.ContinuousKernelCompact.prodKernelSpan",
+  "PhysProof.ContinuousKernelCompact.prodKernel_mem",
+  "PhysProof.ContinuousKernelCompact.finiteDimensional_range_of_mem_prodKernelSpan",
+  "PhysProof.ContinuousKernelCompact.prodKernel_mul",
+  "PhysProof.ContinuousKernelCompact.star_prodKernel",
+  "PhysProof.ContinuousKernelCompact.one_mem_prodKernelSpan",
+  "PhysProof.ContinuousKernelCompact.mul_mem_prodKernelSpan",
+  "PhysProof.ContinuousKernelCompact.star_mem_prodKernelSpan",
+  "PhysProof.ContinuousKernelCompact.prodKernelAlgebra",
+  "PhysProof.ContinuousKernelCompact.coe_prodKernelAlgebra",
+  "PhysProof.ContinuousKernelCompact.exists_continuousMap_ne",
+  "PhysProof.ContinuousKernelCompact.prodKernelAlgebra_separatesPoints",
+  "PhysProof.ContinuousKernelCompact.prodKernelAlgebra_dense",
+  "PhysProof.ContinuousKernelCompact.kernelOperator_isCompactOperator",
+  "PhysProof.ContinuousKernelCompact.isCompactOperator_of_coeFn",
+  "PhysProof.ContinuousKernelCompact.integrable_pairing",
+  "PhysProof.ContinuousKernelCompact.inner_kernelOperator_eq_integral",
+  "PhysProof.ContinuousKernelCompact.kernelOperator_isSymmetric",
+  "PhysProof.ContinuousKernelCompact.inner_incl_const",
+  "PhysProof.ContinuousKernelCompact.not_kernelOperator_prodKernel_noConj",
+  "PhysProof.ContinuousKernelCompact.norm_oneKernel_le",
+  "PhysProof.ContinuousKernelCompact.norm_incl_one_sq",
+  "PhysProof.ContinuousKernelCompact.kernelOperator_one_incl_one",
+  "PhysProof.ContinuousKernelCompact.norm_kernelOperator_one",
+  "PhysProof.ContinuousKernelCompact.norm_kernelOperator_one_eq_bound"
+ ],
+ "staged_declarations": [
+  "PhysProof.WilsonTransferL2.kernelCM",
+  "PhysProof.WilsonTransferL2.kernelCMComplex",
+  "PhysProof.WilsonTransferL2.norm_kernelCM_le_one",
+  "PhysProof.WilsonTransferL2.norm_kernelCMComplex_le_one",
+  "PhysProof.WilsonTransferL2.transfer_eq_kernelOperator",
+  "PhysProof.WilsonTransferL2.transfer_isCompactOperator",
+  "PhysProof.WilsonTransferL2.norm_transfer_zero_eq_bound",
+  "PhysProof.WilsonTransferL2.realKernelOperator",
+  "PhysProof.WilsonTransferL2.realKernelOperator_coeFn",
+  "PhysProof.WilsonTransferL2.realKernelOperator_isCompactOperator",
+  "PhysProof.WilsonTransferL2.realKernelOperator_isSymmetric",
+  "PhysProof.WilsonTransferL2.norm_realKernelOperator_le_one"
+ ],
+ "root_import": "PhysProof.Analysis.ContinuousKernelCompact",
+ "staged_module": {
+  "staged_at": "META/claude-continuous-kernel-compact-2026-11-15/staged/WilsonTransferL2Compact.lean",
+  "intended_path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Compact.lean",
+  "intended_module": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2Compact",
+  "root_import_after_placement": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2Compact",
+  "why_staged": "Its landing path is outside this claim's owned paths (the Analysis file and this META dir). Placing it is a byte copy; no edit is needed. Its imports point down or sideways only: Physics.WilsonTransferL2 (lateral), Analysis.ContinuousKernelCompact and Analysis.PerronFrobenius (down), Util.AssertPureKernel (down)."
+ },
+ "targets": {
+  "NEW kernelOperator with a norm bound": "done in the Analysis module: kernelOperator, kernelOperator_coeFn, norm_kernelOperator_le, kernelOperatorCLM; the bound is attained (norm_kernelOperator_one, norm_kernelOperator_one_eq_bound, new this round, for every finite μ including the empty space)",
+  "NEW finite product sums give finite rank; kernelOperator_isCompactOperator via Stone-Weierstrass": "done in the Analysis module (unchanged this round)",
+  "NEW WilsonTransferL2.transfer_isCompactOperator and the real-L2 analogue": "proved and checked, but moved out of the Analysis module to the staged Physics-layer module; it reaches the build only when the integrator copies it to its intended path and adds its root import"
+ },
+ "review_round": [
+  {
+   "issue": "major: Analysis module imported PhysProof.Physics.QFT.Constructive.WilsonTransferL2, a new upward edge that turns `make architecture-layers` red",
+   "fix": "split: the Analysis module now imports only PhysProof.Analysis.PerronFrobenius, PhysProof.Util.AssertPureKernel and Mathlib; the Wilson corollaries, Wilson examples, Wilson halved-bound control, Wilson Perron-Frobenius interface example and their guards moved unchanged to the staged Physics-layer module. Verified with the gate's own run(): no new upward edge (checks[5]). The Wilson-based sharpness claim in the Analysis header was replaced by a general theorem (norm_kernelOperator_one_eq_bound)."
+  },
+  {
+   "issue": "minor: flexible `simp [μ₀] at h1` under linter.mathlibStandardSet",
+   "fix": "replaced by the simp only list from simp?, with the two arguments the unusedSimpArgs linter flagged removed; linted copy shows 0 warnings and the instrument reproduces the old warning on the old line"
+  },
+  {
+   "issue": "minor: module not root-imported",
+   "fix": "outside owned paths; root_import names PhysProof.Analysis.ContinuousKernelCompact, and staged_module.root_import_after_placement names the Physics module"
+  },
+  {
+   "issue": "minor: Reed-Simon citation wording",
+   "fix": "now cites Thms VI.22-VI.23 (continuous kernel is L², hence Hilbert-Schmidt, hence compact) and says this module proves compactness by Stone-Weierstrass instead"
+  }
+ ],
+ "integration_notes": [
+  "Analysis module imports only modules on main: PhysProof.Analysis.PerronFrobenius (interface examples), PhysProof.Util.AssertPureKernel, and specific Mathlib modules. No whole-Mathlib import, no Physics import.",
+  "To land the Wilson corollaries: copy META/claude-continuous-kernel-compact-2026-11-15/staged/WilsonTransferL2Compact.lean to PhysProof/Physics/QFT/Constructive/WilsonTransferL2Compact.lean (byte copy; it carries a STAGED FILE note in its header that can be dropped), add both root imports, run the full lake build and make architecture-layers.",
+  "Name scan (read-only) of sibling worktrees: no other file named WilsonTransferL2Compact and no other definition of realKernelOperator, transfer_isCompactOperator or kernelCM. The sibling WilsonTransferL2Real uses namespace PhysProof.WilsonTransferL2Real, so no collision.",
+  "If the sibling's PhysProof.WilsonTransferL2Real.realTransfer lands, it is compact and equal to realKernelOperator ν β via ContinuousKernelCompact.isCompactOperator_of_coeFn / eq_kernelOperator_of_coeFn with kernelCM ν β, fed by its realTransfer_coeFn and realApply_eq_integral. Not checked: that module is not on main."
+ ],
+ "limitations": [
+  "Compactness only (with the sharp norm bound, finite rank of product sums, symmetry for conjugate-symmetric kernels). No spectral theorem is invoked; no eigenvalue discreteness, simplicity or gap is proved.",
+  "The Wilson corollaries are not in the build until the integrator places the staged module; the claim's owned paths did not include a Physics-layer path.",
+  "For the real Wilson operator, positivity of the quadratic form and T ≠ 0 are not proved; the Wilson Perron-Frobenius interface example keeps them as hypotheses. perronFrobenius_gap still assumes simplicity. The all-four-hypotheses example is the constant kernel on [0,1], a rank-one toy.",
+  "The Wilson operator is the unnormalized link-reflection Gram kernel exp(-β S(glue X Y)) on one finite volume (side-four 4D torus, N colors). It is not identified with a physical transfer matrix; nothing is uniform in volume or coupling.",
+  "Hypotheses: X compact Hausdorff with Borel σ-algebra, μ finite. T2 is used only to separate points (Urysohn); the theorem is expected for every compact X but that route is not formalized. kernelOperator_isSymmetric also assumes X second countable.",
+  "The proof uses the closed preimage of the compactOperator submodule instead of isCompactOperator_of_tendsto along a sequence; both rest on isClosed_setOfPred_isCompactOperator."
+ ],
+ "uncertainty": "Low for the mathematics: kernel-checked, standard axioms only. Checks ran against main's prebuilt oleans through lean-check.sh (main has not moved from base b5e30e24c), with the staged module compiled against this branch's Analysis olean in the worker overlay. A full lake build at integration, after placing the staged module, is the authoritative check. The linter check used set_option linter.mathlibStandardSet in a copy, not the lakefile option itself; it does reproduce the verifier's warning on the old code.",
+ "events_emitted": 15,
+ "events_note": "11 in the first round, 4 this round (pivot, code, pattern, proved). This round's four passed --plg-conf as 0.7-0.8; the feed schema wants an integer 0-100 and reads them as missing. Read them as 70-80.",
+ "timestamp_utc": "2026-11-16T01:33:20Z"
+}
