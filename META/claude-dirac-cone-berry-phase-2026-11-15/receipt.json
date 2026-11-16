@@ -8,370 +8,461 @@
  "files": [
   {
    "path": "PhysProof/Physics/CondensedMatter/DiracBerryPhase.lean",
-   "sha256": "cfc1d66131633d06dbbe51f7e5aabbfcc8461849687b62b4c68921207daaa5ae",
-   "lines": 931
+   "sha256": "ea34143ce4f0df1e60160c0ec9cacdd1284f01330e30b06b39c3de9a8ecdc72e",
+   "lines": 1316
   }
  ],
  "checks": [
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 PhysProof/Physics/CondensedMatter/DiracBerryPhase.lean",
-   "exit_code": 0,
-   "output_tail": "dirac_berryConnection : ∀ (θ : ℝ), berryConnection diracSpinor θ = -1 / 2\ndirac_berryPhase : berryPhase diracSpinor = -↑Real.pi\ndirac_wilsonLoop : ∀ (N : ℕ), N ≠ 0 → wilsonLoop (diracLoop N) N = ↑(-Real.cos (Real.pi / ↑N) ^ N)\ndirac_wilsonLoop_arg : ∀ (N : ℕ), 3 ≤ N → (wilsonLoop (diracLoop N) N).arg = Real.pi\nwilsonLoop_gauge_invariant : ∀ (u : ℕ → Fin 2 → ℂ) (φ : ℕ → ℝ) (N : ℕ),\n  phase (φ N) = phase (φ 0) → wilsonLoop (fun j ↦ phase (φ j) • u j) N = wilsonLoop u N\ndirac_wilsonLoop_tendsto : Filter.Tendsto (fun N ↦ wilsonLoop (diracLoop N) N) Filter.atTop\n  (nhds (cexp (-I * berryPhase diracSpinor)))\nmassive_berryPhase : ∀ (χ : ℝ), berryPhase (massiveSpinor χ) = -↑(Real.pi * (1 - Real.cos χ))\nmassive_holonomy_eq_neg_one_iff : ∀ (χ : ℝ), cexp (-I * berryPhase (massiveSpinor χ)) = -1 ↔ Real.cos χ = 0\nhoneycomb_dirac_point : honeycombFactor (2 * Real.pi / 3) (4 * Real.pi / 3) = 0",
-   "note": "no errors, no warnings; output is the inline #check lines; all 39 assert_pure_kernel guards passed"
-  },
-  {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 PhysProof/Physics/CondensedMatter/DiracBerryPhase.lean --olean",
    "exit_code": 0,
-   "output_tail": "(same output; olean written to the worker overlay for the axiom and mutant files)"
+   "output_tail": "    (∀ j < N, |θ (j + 1) - θ j| < Real.pi) →\n      θ N = θ 0 + 2 * Real.pi * ↑w →\n        ∀ (v : ℕ → Fin 2 → ℂ),\n          (∀ j ≤ N, 0 < r j) →\n            (∀ j ≤ N, diracHamiltonianK (r j * Real.cos (θ j)) (r j * Real.sin (θ j)) *ᵥ v j = ↑(r j) • v j) →\n              (∀ j ≤ N, overlap (v j) (v j) = 1) → v N = v 0 → (wilsonLoop v N).arg = Real.pi\nmassive_holonomy_physical_eq_neg_one_iff : ∀ (k m : ℝ),\n  cexp (-I * berryPhase (massiveSpinor (massAngle k m))) = -1 ↔ m = 0",
+   "note": "repair round, final state: no errors and no warnings under lean-check.sh (which applies the lakefile leanOptions but not weak.linter.mathlibStandardSet); output is the inline #check lines; all 56 assert_pure_kernel guards pass"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 .scratch-work/Axioms.lean  (import the module; #print axioms for each of the 68 theorems)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 .scratch-work/r2/DiracLint.lean  (byte copy of the module with `set_option linter.mathlibStandardSet true` inserted after `set_option autoImplicit false`)",
    "exit_code": 0,
-   "output_tail": "68 theorems; every one depends on exactly [propext, Classical.choice, Quot.sound]"
+   "output_tail": ".scratch-work/r2/DiracLint.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!\n.scratch-work/r2/DiracLint.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!\n.scratch-work/r2/DiracLint.lean:11:100: warning: This line exceeds the 100 character limit, please shorten it!\n.scratch-work/r2/DiracLint.lean:34:100: warning: This line exceeds the 100 character limit, please shorten it!",
+   "note": "with the Mathlib standard linter set on, the only warnings are 4 long lines in the @dashboard frontmatter (desc, relevance, ref) and the PLAIN SVG tag (lines 9, 10, 11, 34); the three flexible-simp warnings the review found are gone and no new style warning was introduced"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 .scratch-work/Mutants.lean  (2 mutants that must fail + 5 refutation examples that must pass)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 .scratch-work/r2/Axioms.lean  (import the module; #print axioms for every theorem)",
+   "exit_code": 0,
+   "output_tail": "85 theorems; every one depends on exactly [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 .scratch-work/r2/Mutants.lean  (2 hypothesis-drop mutants that must fail + 2 refutations that must compile)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/r2/Mutants.lean:10:35: error(lean.unknownIdentifier): Unknown identifier `hstep`\n.scratch-work/r2/Mutants.lean:45:48: error(lean.unknownIdentifier): Unknown identifier `hcl`\n(no error at the refutation examples R1, R2)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-dirac-cone-berry-phase-2026-11-15 .scratch-work/Mutants.lean  (2 mutants that must fail + 5 refutation examples that must pass)  [first round, superseded file version]",
    "exit_code": 1,
    "output_tail": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n.scratch-work/Mutants.lean:6:63: error: unsolved goals\nthis : berryConnection diracSpinor = fun x ↦ -1 / 2\n⊢ -↑Real.pi = ↑Real.pi\n.scratch-work/Mutants.lean:16:40: error: omega could not prove the goal:\nNo usable constraints found. You may need to unfold definitions so `omega` can see linear arithmetic facts about `Nat` and `Int`, which may also involve multiplication, division, and modular remainder by constants."
   }
  ],
  "axioms": {
-  "phase_eq": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.phase_eq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "star_phase": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.star_phase": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "phase_mul_star": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.phase_mul_star": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "phase_add": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.phase_add": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "phase_neg_mul": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.phase_neg_mul": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "phase_sum": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.phase_sum": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "phase_nat_mul": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.phase_nat_mul": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "phase_pi": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.phase_pi": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "phase_two_pi_add": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.phase_two_pi_add": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "phase_neg_two_pi": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.phase_neg_two_pi": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracHamiltonian_eq": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracHamiltonian_eq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracHamiltonian_sq": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracHamiltonian_sq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "star_invSqrtTwo": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.star_invSqrtTwo": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "invSqrtTwo_mul_self": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.invSqrtTwo_mul_self": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "overlap_eq_dotProduct": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.overlap_eq_dotProduct": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "overlap_smul": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.overlap_smul": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracSpinor_eigen": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracSpinor_eigen": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracSpinorLower_eigen": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracSpinorLower_eigen": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracSpinor_normalized": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracSpinor_normalized": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracSpinor_orthogonal": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracSpinor_orthogonal": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracSpinor_periodic": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracSpinor_periodic": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "hasDerivAt_phase": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.hasDerivAt_phase": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracSpinor_differentiable": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracSpinor_differentiable": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "deriv_diracSpinor_zero": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.deriv_diracSpinor_zero": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "deriv_diracSpinor_one": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.deriv_diracSpinor_one": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "dirac_berryConnection": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_berryConnection": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "dirac_berryPhase": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_berryPhase": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "berryConnection_gauge": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.berryConnection_gauge": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracSpinorSouth_eq": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracSpinorSouth_eq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracSpinorSouth_eigen": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracSpinorSouth_eigen": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracSpinorSouth_periodic": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracSpinorSouth_periodic": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracSouth_berryConnection": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracSouth_berryConnection": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracSouth_berryPhase": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracSouth_berryPhase": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "berryPhase_gauge_difference": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.berryPhase_gauge_difference": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "diracLoop_closed": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracLoop_closed": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "overlap_diracSpinor": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.overlap_diracSpinor": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "half_one_add_phase": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.half_one_add_phase": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "dirac_wilsonLoop": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "cos_pi_div_pos": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.cos_pi_div_pos": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "dirac_wilsonLoop_arg": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_arg": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "wilsonLoop_gauge": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.wilsonLoop_gauge": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "wilsonLoop_gauge_invariant": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.wilsonLoop_gauge_invariant": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "cos_pi_div_pow_tendsto": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.cos_pi_div_pow_tendsto": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "dirac_wilsonLoop_tendsto": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_tendsto": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "massiveHamiltonian_eq": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.phase_int_mul_two_pi": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "massiveSpinor_eigen": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.cos_half_pos": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "massiveSpinor_normalized": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_angles": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "massiveSpinor_periodic": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.prod_cos_half_pos": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "massive_berryConnection": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_angles_closed": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "massive_berryPhase": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_angles_arg_odd": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "massive_holonomy_eq_neg_one_iff": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.three_le_of_winds_once": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "invSqrtTwo_eq_cos_pi_div_four": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_angles_arg_even": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "massiveHamiltonian_massless": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracHamiltonianK_polar": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "massiveSpinor_massless": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracHamiltonianK_eigen": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "bandEnergy_pos": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracHamiltonian_eigen_eq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "cos_massAngle": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.wilsonLoop_unit_gauge": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "sin_massAngle": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.upperBand_wilsonLoop_arg": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "massiveDiracK_eq": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.massiveHamiltonian_eq": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "massiveDiracK_eigen": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.massiveSpinor_eigen": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "massive_berryPhase_physical": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.massiveSpinor_normalized": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "honeycomb_dirac_point": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.massiveSpinor_periodic": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "dirac_wilsonLoop_two": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.massive_berryConnection": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "dirac_wilsonLoop_one": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.massive_berryPhase": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "twisted_wilsonLoop_arg": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.massive_holonomy_eq_neg_one_iff": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "twisted_loop_not_closed": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.invSqrtTwo_eq_cos_pi_div_four": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "massive_holonomy_pi_div_three": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.massiveHamiltonian_massless": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "gauge_law_needs_normalization": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.massiveSpinor_massless": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "honeycomb_gamma_point": [
+  "PhysProof.CondensedMatter.DiracBerryPhase.bandEnergy_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.cos_massAngle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.sin_massAngle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.massiveDiracK_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.massiveDiracK_eigen": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.massive_berryPhase_physical": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.massive_holonomy_physical_eq_neg_one_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.honeycomb_dirac_point": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.twisted_wilsonLoop_arg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.twisted_loop_not_closed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.massive_holonomy_pi_div_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.gauge_law_needs_normalization": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.honeycomb_gamma_point": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.longStep_winds_once": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.longStep_wilsonLoop": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CondensedMatter.DiracBerryPhase.longStep_wilsonLoop_arg": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -443,6 +534,42 @@
    "kind": "mass spoils the pi; structure factor is 3 at the zone centre",
    "expected": "proved, pure kernel",
    "observed": "proved; assert_pure_kernel passed"
+  },
+  {
+   "name": "mutA_drop_step_bound",
+   "kind": "mutant (dirac_wilsonLoop_angles_arg_odd with hstep removed, same proof script)",
+   "expected": "fail",
+   "observed": "error: Unknown identifier `hstep` (the proof cannot proceed without it; R1 shows the weakened statement is false)"
+  },
+  {
+   "name": "mutB_drop_closure",
+   "kind": "mutant (upperBand_wilsonLoop_arg with hcl : v N = v 0 removed, same proof script)",
+   "expected": "fail",
+   "observed": "error: Unknown identifier `hcl`; unsolved goal v N 0 / invSqrtTwo = v 0 0 / invSqrtTwo (R2 shows the weakened statement is false)"
+  },
+  {
+   "name": "refutation R1: odd winding without the step bound",
+   "kind": "counterexample (samples 0, 3pi/2, 2pi; winds once by the angle lift, first step 3pi/2; arg W = 0)",
+   "expected": "compiles",
+   "observed": "compiled, no error"
+  },
+  {
+   "name": "refutation R2: upper-band theorem without closure",
+   "kind": "counterexample (half-twisted normalised upper-band states at N = 3 satisfy every other hypothesis; arg W = 0)",
+   "expected": "compiles",
+   "observed": "compiled, no error"
+  },
+  {
+   "name": "in-module: longStep_winds_once, longStep_wilsonLoop, longStep_wilsonLoop_arg",
+   "kind": "step-bound control: hwind holds with w = 1, the step bound fails, W = 1/2 and arg W = 0",
+   "expected": "proved, pure kernel",
+   "observed": "proved; assert_pure_kernel passed"
+  },
+  {
+   "name": "in-module examples: skewAngles, outAndBack, equally spaced re-derivation, massAngle 1 1",
+   "kind": "non-uniform sampling gives pi; a path that does not encircle gives 0; the general theorem re-derives dirac_wilsonLoop_arg; m = 1 gives holonomy not -1",
+   "expected": "compiles",
+   "observed": "compiled, no error"
   }
  ],
  "declarations": [
@@ -501,6 +628,20 @@
   "PhysProof.CondensedMatter.DiracBerryPhase.wilsonLoop_gauge_invariant",
   "PhysProof.CondensedMatter.DiracBerryPhase.cos_pi_div_pow_tendsto",
   "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_tendsto",
+  "PhysProof.CondensedMatter.DiracBerryPhase.phase_int_mul_two_pi",
+  "PhysProof.CondensedMatter.DiracBerryPhase.cos_half_pos",
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_angles",
+  "PhysProof.CondensedMatter.DiracBerryPhase.prod_cos_half_pos",
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_angles_closed",
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_angles_arg_odd",
+  "PhysProof.CondensedMatter.DiracBerryPhase.three_le_of_winds_once",
+  "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_angles_arg_even",
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracHamiltonianK",
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracHamiltonianK_polar",
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracHamiltonianK_eigen",
+  "PhysProof.CondensedMatter.DiracBerryPhase.diracHamiltonian_eigen_eq",
+  "PhysProof.CondensedMatter.DiracBerryPhase.wilsonLoop_unit_gauge",
+  "PhysProof.CondensedMatter.DiracBerryPhase.upperBand_wilsonLoop_arg",
   "PhysProof.CondensedMatter.DiracBerryPhase.massiveHamiltonian",
   "PhysProof.CondensedMatter.DiracBerryPhase.massiveSpinor",
   "PhysProof.CondensedMatter.DiracBerryPhase.massiveHamiltonian_eq",
@@ -522,6 +663,7 @@
   "PhysProof.CondensedMatter.DiracBerryPhase.massiveDiracK_eq",
   "PhysProof.CondensedMatter.DiracBerryPhase.massiveDiracK_eigen",
   "PhysProof.CondensedMatter.DiracBerryPhase.massive_berryPhase_physical",
+  "PhysProof.CondensedMatter.DiracBerryPhase.massive_holonomy_physical_eq_neg_one_iff",
   "PhysProof.CondensedMatter.DiracBerryPhase.honeycombFactor",
   "PhysProof.CondensedMatter.DiracBerryPhase.honeycomb_dirac_point",
   "PhysProof.CondensedMatter.DiracBerryPhase.dirac_wilsonLoop_two",
@@ -531,14 +673,20 @@
   "PhysProof.CondensedMatter.DiracBerryPhase.massive_holonomy_pi_div_three",
   "PhysProof.CondensedMatter.DiracBerryPhase.unnormalizedSpinor",
   "PhysProof.CondensedMatter.DiracBerryPhase.gauge_law_needs_normalization",
-  "PhysProof.CondensedMatter.DiracBerryPhase.honeycomb_gamma_point"
+  "PhysProof.CondensedMatter.DiracBerryPhase.honeycomb_gamma_point",
+  "PhysProof.CondensedMatter.DiracBerryPhase.longStepAngles",
+  "PhysProof.CondensedMatter.DiracBerryPhase.longStep_winds_once",
+  "PhysProof.CondensedMatter.DiracBerryPhase.longStep_wilsonLoop",
+  "PhysProof.CondensedMatter.DiracBerryPhase.longStep_wilsonLoop_arg",
+  "PhysProof.CondensedMatter.DiracBerryPhase.skewAngles",
+  "PhysProof.CondensedMatter.DiracBerryPhase.outAndBack"
  ],
  "root_import": "PhysProof.Physics.CondensedMatter.DiracBerryPhase",
  "targets": {
   "diracHamiltonian, diracSpinor, eigenvector lemmas": "delivered (diracHamiltonian, diracSpinor, diracSpinorLower, diracSpinor_eigen, diracSpinorLower_eigen, diracHamiltonian_sq, diracSpinor_normalized, diracSpinor_orthogonal, diracSpinor_periodic)",
   "dirac_berryConnection = -1/2; dirac_berryPhase = -pi": "delivered",
-  "dirac_wilsonLoop (N >= 3) = -(cos(pi/N))^N with arg = pi": "delivered (formula for N >= 1 as dirac_wilsonLoop; arg = pi for N >= 3 as dirac_wilsonLoop_arg); plus wilsonLoop_gauge_invariant and the continuum limit dirac_wilsonLoop_tendsto",
-  "massive_dirac_berryPhase = -pi(1 - cos chi)": "delivered as massive_berryPhase, plus massive_berryPhase_physical (-pi(1 - m/sqrt(k^2+m^2))) and massive_holonomy_eq_neg_one_iff",
+  "dirac_wilsonLoop (N >= 3) = -(cos(pi/N))^N with arg = pi": "delivered (formula for N >= 1 as dirac_wilsonLoop; arg = pi for N >= 3 as dirac_wilsonLoop_arg); plus wilsonLoop_gauge_invariant and the continuum limit dirac_wilsonLoop_tendsto; repair round adds dirac_wilsonLoop_angles (arbitrary sample angles), dirac_wilsonLoop_angles_arg_odd / _even, three_le_of_winds_once and upperBand_wilsonLoop_arg (any once-winding polygon k_j = r_j(cos theta_j, sin theta_j), r_j > 0, steps below pi, any normalised upper-band gauge that closes)",
+  "massive_dirac_berryPhase = -pi(1 - cos chi)": "delivered as massive_berryPhase, plus massive_berryPhase_physical (-pi(1 - m/sqrt(k^2+m^2))) and massive_holonomy_eq_neg_one_iff; repair round adds massive_holonomy_physical_eq_neg_one_iff (holonomy -1 iff m = 0) and drops the superfluous 0 < k from cos_massAngle and massive_berryPhase_physical",
   "optional honeycomb_dirac_point 1 + omega + omega^2 = 0": "delivered (phase coordinates only)"
  },
  "limitations": [
@@ -547,13 +695,37 @@
   "One loop around one Dirac point: no Bloch bundle over the Brillouin-zone torus, no Chern number, no spin or valley degeneracy, no Landau levels. The link from the pi phase to half-integer Hall plateaus is cited physics (Zhang et al. 2005; Novoselov et al. 2005), not proved.",
   "berryConnection is defined with deriv (junk value 0 where non-differentiable); every theorem is about explicit smooth families, and the general gauge law carries differentiability and normalisation hypotheses.",
   "berryPhase is the integral over [0, 2 pi]; it is a loop quantity only for 2 pi-periodic families, which is proved for the spinors used (diracSpinor_periodic, diracSpinorSouth_periodic, massiveSpinor_periodic).",
-  "The continuum-limit statement W_N -> exp(-i gamma) is proved for the Dirac spinor only, not as a general theorem relating Wilson loops to Berry phases.",
+  "The continuum Berry phase is computed for the uniformly parametrised unit circle only, and the limit W_N -> exp(-i gamma) is proved for the equally spaced Dirac loop only, not as a general theorem. Arbitrary encircling loops and samplings are covered in discrete form (dirac_wilsonLoop_angles_arg_odd, upperBand_wilsonLoop_arg) and need the step bound |theta_{j+1} - theta_j| < pi.",
+  "Winding is defined by the angle lift: theta_N = theta_0 + 2 pi w with steps of absolute value below pi. Its equivalence with other definitions of the winding number of the sampled polygon about the Dirac point is standard but not formalised.",
+  "upperBand_wilsonLoop_arg assumes normalised states; the argument is in fact unchanged by any nonzero rescaling, but that stronger form is not stated.",
   "GrapheneQHETest.graphene_berry_phase_matches_derived is unchanged; a bridge from this module to that validation node is left to the integrator or a later task (its docstring still says the Berry geometry is not built in-repo).",
   "Checked with lean-check.sh against main's build at base b5e30e24c; not yet built inside the full lake build or added to PhysProof.lean."
  ],
- "uncertainty": "Low for the mathematics: every result is kernel-checked with only the three standard axioms. Moderate for the physics framing: conventions (inner product conjugate-linear in the first slot, A = i<u, d u>, holonomy exp(-i gamma), counterclockwise loop) are stated in the header; other texts use the opposite sign of gamma, which changes -pi to +pi but not the holonomy -1. The References' DOIs were checked to resolve at doi.org on 2026-11-15. The live-feed event type 'struggle' is deprecated in emit.sh (SCHEMA_WARN) but was requested by the task and was accepted.",
- "events_emitted": 10,
+ "uncertainty": "Low for the mathematics: every result is kernel-checked with only the three standard axioms. Moderate for the physics framing: conventions (inner product conjugate-linear in the first slot, A = i<u, d u>, holonomy exp(-i gamma), counterclockwise loop) are stated in the header; other texts use the opposite sign of gamma, which changes -pi to +pi but not the holonomy -1. The References' DOIs were checked to resolve at doi.org on 2026-11-15. Earlier live-feed wording overclaimed in three places (any encircling loop; an m-iff no declaration stated; a Yang-Mills area law called a theorem); the first two are now backed by declarations and all three were corrected by events in the repair round. The live-feed event type 'struggle' is deprecated in emit.sh (SCHEMA_WARN) but was requested by the task and was accepted.",
+ "events_emitted": 14,
  "notes": [
-  "Heartbeat checkpoint hook suggested `make heartbeat`; not run, because heartbeats.md is outside this worker's owned paths."
- ]
+  "Heartbeat checkpoint hook suggested `make heartbeat`; not run, because heartbeats.md is outside this worker's owned paths.",
+  "Repair round: the verifier left probe files in the untracked .scratch-verify/ directory of this worktree; they are not committed."
+ ],
+ "repair_round": {
+  "trigger": "independent verifier findings on head b97844760 (4 minor, 0 major, 0 blocker)",
+  "fixes": [
+   {
+    "issue": "explain event 7b188f9e claimed pi for any encircling loop and any N >= 3; only the equally spaced unit circle was proved",
+    "fix": "proved the wider claim in discrete form: dirac_wilsonLoop_angles, prod_cos_half_pos, dirac_wilsonLoop_angles_closed, dirac_wilsonLoop_angles_arg_odd, dirac_wilsonLoop_angles_arg_even, three_le_of_winds_once, diracHamiltonianK(_polar, _eigen), diracHamiltonian_eigen_eq, wilsonLoop_unit_gauge, upperBand_wilsonLoop_arg; controls longStep_*; discovery event emitted. The continuum gamma remains uniform-circle only (stated in the header)."
+   },
+   {
+    "issue": "proved event and summary cited an m-iff that no declaration stated",
+    "fix": "added massive_holonomy_physical_eq_neg_one_iff (k m : R) : exp(-i gamma) = -1 <-> m = 0, with no hypothesis on k, after generalising cos_massAngle to all real k, m (its 0 < k was superfluous, as the verifier's Superfluous.lean also showed); massive_berryPhase_physical likewise loses its superfluous 0 < k; diracLoop_closed loses its superfluous N != 0. sin_massAngle, massiveDiracK_eq and massiveDiracK_eigen keep 0 < k, which they need."
+   },
+   {
+    "issue": "connection event d281e646 presented a Yang-Mills area law as a theorem",
+    "fix": "correcting connection event emitted: continuum confinement is open, an area law is proved only for lattice gauge theory at strong coupling (Osterwalder and Seiler 1978), and none is in this tree."
+   },
+   {
+    "issue": "\"no warnings\" held only without weak.linter.mathlibStandardSet; three flexible simps",
+    "fix": "replaced the three flexible simps with simp only (from simp?); rechecked a copy with linter.mathlibStandardSet on: the only remaining warnings are four long frontmatter/SVG lines, kept as in existing modules (e.g. Pauli.lean). The new guard line that exceeded 100 characters was wrapped."
+   }
+  ]
+ }
 }
