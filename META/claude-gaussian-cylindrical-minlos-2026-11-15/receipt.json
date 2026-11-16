@@ -1,0 +1,484 @@
+{
+ "task": "claude-gaussian-cylindrical-minlos-2026-11-15",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1061",
+ "branch": "claude/gaussian-cylindrical-minlos-2026-11-15",
+ "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+   "sha256": "d460b43bb7702fcee73c3163c60d82d8f5fad970b22ebd6c34f24061d0af038f",
+   "lines": 824
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-cylindrical-minlos-2026-11-15 PhysProof/Analysis/Measure/GaussianCylindrical.lean --olean   (repair-round final check of the committed file at 8256f0a6e; no errors, no warnings; 48 '#print axioms' lines, all [propext, Classical.choice, Quot.sound]; --olean rewrote the overlay olean the mutants import)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.CylindricalMeasure.mul_bilin_symm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.mul_bilin_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.scaledMul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.scaledMul_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.scaledMul_symm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.scaledMul_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.symmPart' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.symmPart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.symmPart_symm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.symmPart_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.exists_charFn_iff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.upperForm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.upperForm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CylindricalMeasure.upperForm_separates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-cylindrical-minlos-2026-11-15 .scratch-work/M1.lean  (re-run in the repair round against the updated module olean; mutant, imports the module via --olean overlay; must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/M1.lean:14:2: error: Type mismatch\n  h\nhas type\n  ∫ (v : Fin 1 → ℝ), cexp (I * ↑(v 0)) ∂gaussianVec (bilinGram B fun x ↦ f) = cexp (-↑((B f) f) / 2)\nbut is expected to have type\n  (CylindricalMeasure.gaussian B hsymm hpos).charFn f = cexp (-↑((B f) f))"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-cylindrical-minlos-2026-11-15 .scratch-work/M2.lean  (re-run in the repair round against the updated module olean; mutant, imports the module via --olean overlay; must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/M2.lean:11:4: error: failed to prove positivity/nonnegativity/nonzeroness"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-cylindrical-minlos-2026-11-15 .scratch-work/M3.lean  (re-run in the repair round against the updated module olean; mutant, imports the module via --olean overlay; must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/M3.lean:8:2: error: unsolved goals\ncase refine_1\nE : Type u_1\ninst✝¹ : AddCommGroup E\ninst✝ : Module ℝ E\nB : LinearMap.BilinForm ℝ E\nhpos : ∀ (f : E), 0 ≤ (B f) f\nn : ℕ\nf : Fin n → E\ni j : Fin n\n⊢ (B (f j)) (f i) = (B (f i)) (f j)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-cylindrical-minlos-2026-11-15 .scratch-work/M4.lean  (re-run in the repair round against the updated module olean; mutant, imports the module via --olean overlay; must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/M4.lean:13:55: error: `simp` made no progress"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-cylindrical-minlos-2026-11-15 .scratch-work/C1.lean  (re-run in the repair round against the updated module olean; concrete controls, later folded into the module as examples)",
+   "exit_code": 0,
+   "output_tail": "(no output: both examples elaborate)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-cylindrical-minlos-2026-11-15 .scratch-work/M5.lean  (repair-round mutant, imports the module via --olean overlay; must fail)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/M5.lean:9:15: error: unsolved goals\nE : Type u_1\ninst✝¹ : AddCommGroup E\ninst✝ : Module ℝ E\nB : LinearMap.BilinForm ℝ E\nhpos : ∀ (f : E), 0 ≤ (B f) f\nf g : E\n⊢ ((B f) g + (B g) f) / 2 = (B f) g"
+  }
+ ],
+ "axioms": {
+  "PhysProof.GaussianCylindrical.measure_ext_of_dotProduct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.integral_map_mulVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.isProbabilityMeasure_gaussianVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.integral_gaussianVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.integral_eval_multivariateGaussian_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.dotProduct_gram_mulVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.posSemidef_gram": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.sum_smul_sum_smul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.cexp_neg_half_eq_one_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_marginal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_charFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_marginal_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.twoPoint_comm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.twoPoint_symm_of_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_twoPoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.continuous_gaussian_charFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.continuous_gaussian_charFn_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_eq_diracZero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.gaussian_mul_eq_gaussianLine": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.not_exists_charFn_of_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.charFunctional_dirac_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.ne_dirac_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.cylinderMeasurableSpace_eq_comap_coeFn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.eq_of_extends": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.minlos_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.minlos_gaussian_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.minlos_gaussian_real": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.continuous_cexp_dotProduct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.charFun_map_toLp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.gaussianVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.GaussianCylindrical.bilinGram": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.twoPoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.mul_bilin_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.mul_bilin_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.scaledMul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.scaledMul_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.scaledMul_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.scaledMul_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.symmPart": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.symmPart_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.symmPart_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.symmPart_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.exists_charFn_iff_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.upperForm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.upperForm_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CylindricalMeasure.upperForm_separates": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "gaussian_eq_diracZero_iff / gaussian_zero",
+   "kind": "degenerate-model control (kernel theorem)",
+   "expected": "gaussian B = diracZero iff B f f = 0 for all f; B = 0 gives diracZero",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "gaussian_mul_eq_gaussianLine",
+   "kind": "agreement control with in-tree object (kernel theorem)",
+   "expected": "on E = R with B x y = x*y the construction equals CylindricalExtension.gaussianLine marginal by marginal",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "ne_dirac_of_extends_gaussian / minlos_gaussian_real",
+   "kind": "non-degeneracy control (kernel theorem)",
+   "expected": "every extension is not delta_0 once B f f != 0; on R every variance c > 0 gives an extension that is not delta_0",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "not_exists_charFn_of_neg (+ example with scaledMul (-1))",
+   "kind": "negative control for hpos (kernel theorem)",
+   "expected": "if B f f < 0 for one f, no cylindrical measure at all has charFn exp(-B g g/2)",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]; concrete instance B x y = -x y elaborates"
+  },
+  {
+   "name": "eq_of_extends / minlos_gaussian_unique",
+   "kind": "uniqueness (kernel theorem)",
+   "expected": "two extensions of one cylindrical measure on the weak dual (cylinder sigma-algebra) are equal; so the extension of gaussian B (the centred Gaussian with covariance B) is unique",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "twoPoint_comm / twoPoint_symm_of_eq",
+   "kind": "negative control for hsymm (kernel theorem)",
+   "expected": "two-point function of every cylindrical measure is symmetric, so a non-symmetric B is the two-point function of none. hsymm is needed for B to be the two-point function; the characteristic functional alone does not force it (exists_charFn_iff_nonneg, upperForm_separates)",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "example: charFn 1 != exp(-1) for B = x*y",
+   "kind": "concrete counterexample to the no-1/2 variant (kernel example in module)",
+   "expected": "elaborates",
+   "observed": "elaborates in the module check"
+  },
+  {
+   "name": "example: Gram matrix of B x y = -x y is not PosSemidef",
+   "kind": "concrete witness that posSemidef_gram consumes hpos (kernel example in module)",
+   "expected": "elaborates",
+   "observed": "elaborates in the module check"
+  },
+  {
+   "name": "M1 mutant: gaussian_charFn without the factor 1/2, same proof",
+   "kind": "mutant (must fail)",
+   "expected": "elaboration error",
+   "observed": ".scratch-work/M1.lean:14:2: error: Type mismatch\n  h\nhas type\n  ∫ (v : Fin 1 → ℝ), cexp (I * ↑(v 0)) ∂gaussianVec (bilinGram B fun x ↦ f) = cexp (-↑((B f) f) / 2)\nbut is expected to have type\n  (CylindricalMeasure.gaussian B hsymm hpos).charFn f = cexp (-↑((B f) f))",
+   "source": "import PhysProof.Analysis.Measure.GaussianCylindrical\nopen MeasureTheory Complex PhysProof PhysProof.GaussianCylindrical\n-- MUTANT M1 (drop the factor 1/2): same proof as gaussian_charFn, mutated conclusion.\ntheorem mutant_charFn_no_half {E : Type*} [AddCommGroup E] [Module ℝ E]\n    (B : LinearMap.BilinForm ℝ E) (hsymm : ∀ f g, B f g = B g f)\n    (hpos : ∀ f, 0 ≤ B f f) (f : E) :\n    (CylindricalMeasure.gaussian B hsymm hpos).charFn f = exp (-((B f f : ℝ) : ℂ)) := by\n  have h := integral_gaussianVec (posSemidef_gram B hsymm hpos (fun _ : Fin 1 => f))\n    (fun _ => 1)\n  rw [dotProduct_gram_mulVec] at h\n  have hdot : ∀ v : Fin 1 → ℝ, (fun _ : Fin 1 => (1 : ℝ)) ⬝ᵥ v = v 0 := fun v => by\n    simp [dotProduct]\n  simp only [hdot, Finset.univ_unique, Finset.sum_singleton, one_smul] at h\n  exact h\n",
+   "how_to_rerun": "save source under the worktree (untracked), build the module overlay with lean-check.sh <wt> PhysProof/Analysis/Measure/GaussianCylindrical.lean --olean, then lean-check.sh <wt> <mutant file>; expected exit 1"
+  },
+  {
+   "name": "M2 mutant: posSemidef_gram without hpos",
+   "kind": "mutant (must fail)",
+   "expected": "elaboration error",
+   "observed": ".scratch-work/M2.lean:11:4: error: failed to prove positivity/nonnegativity/nonzeroness",
+   "source": "import PhysProof.Analysis.Measure.GaussianCylindrical\nopen MeasureTheory Complex Matrix PhysProof PhysProof.GaussianCylindrical\n-- MUTANT M2 (drop hpos): the Gram matrix is no longer positive semidefinite.\ntheorem mutant_posSemidef_no_hpos {E : Type*} [AddCommGroup E] [Module ℝ E]\n    (B : LinearMap.BilinForm ℝ E) (hsymm : ∀ f g, B f g = B g f)\n    {n : ℕ} (f : Fin n → E) : (bilinGram B f).PosSemidef := by\n  refine PosSemidef.of_dotProduct_mulVec_nonneg ?_ fun x => ?_\n  · ext i j\n    simp [bilinGram, hsymm]\n  · rw [star_trivial, dotProduct_gram_mulVec]\n    positivity\n",
+   "how_to_rerun": "save source under the worktree (untracked), build the module overlay with lean-check.sh <wt> PhysProof/Analysis/Measure/GaussianCylindrical.lean --olean, then lean-check.sh <wt> <mutant file>; expected exit 1"
+  },
+  {
+   "name": "M3 mutant: posSemidef_gram without hsymm",
+   "kind": "mutant (must fail)",
+   "expected": "elaboration error (Hermitian goal B (f j) (f i) = B (f i) (f j) left open)",
+   "observed": "n : ℕ\nf : Fin n → E\ni j : Fin n\n⊢ (B (f j)) (f i) = (B (f i)) (f j)",
+   "source": "import PhysProof.Analysis.Measure.GaussianCylindrical\nopen MeasureTheory Complex Matrix PhysProof PhysProof.GaussianCylindrical\n-- MUTANT M3 (drop hsymm): Hermitian-ness of the Gram matrix is no longer provable.\ntheorem mutant_posSemidef_no_hsymm {E : Type*} [AddCommGroup E] [Module ℝ E]\n    (B : LinearMap.BilinForm ℝ E) (hpos : ∀ f, 0 ≤ B f f)\n    {n : ℕ} (f : Fin n → E) : (bilinGram B f).PosSemidef := by\n  refine PosSemidef.of_dotProduct_mulVec_nonneg ?_ fun x => ?_\n  · ext i j\n    simp [bilinGram]\n  · rw [star_trivial, dotProduct_gram_mulVec]\n    exact hpos _\n",
+   "how_to_rerun": "save source under the worktree (untracked), build the module overlay with lean-check.sh <wt> PhysProof/Analysis/Measure/GaussianCylindrical.lean --olean, then lean-check.sh <wt> <mutant file>; expected exit 1"
+  },
+  {
+   "name": "M4 mutant: ne_dirac_of_extends_gaussian without hf : B f f != 0",
+   "kind": "mutant (must fail)",
+   "expected": "elaboration error",
+   "observed": ".scratch-work/M4.lean:13:55: error: `simp` made no progress",
+   "source": "import PhysProof.Analysis.Measure.GaussianCylindrical\nopen MeasureTheory Complex PhysProof PhysProof.GaussianCylindrical PhysProof.CylindricalMeasure\n-- MUTANT M4 (drop hf : B f f ≠ 0): non-degeneracy without a non-degenerate direction.\ntheorem mutant_ne_dirac_no_hf {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]\n    (B : LinearMap.BilinForm ℝ E)\n    (hsymm : ∀ f g, B f g = B g f) (hpos : ∀ f, 0 ≤ B f f)\n    (ν : Measure (WeakDual ℝ E)) [IsProbabilityMeasure ν]\n    (hν : Extends ν (gaussian B hsymm hpos)) (f : E) :\n    ν ≠ Measure.dirac 0 := by\n  intro hzero\n  have h1 := charFn_eq_charFunctional_of_extends ν _ hν f\n  rw [gaussian_charFn, hzero, charFunctional_dirac_zero] at h1\n  exact absurd ((cexp_neg_half_eq_one_iff _).1 h1) (by simp)\n",
+   "how_to_rerun": "save source under the worktree (untracked), build the module overlay with lean-check.sh <wt> PhysProof/Analysis/Measure/GaussianCylindrical.lean --olean, then lean-check.sh <wt> <mutant file>; expected exit 1"
+  },
+  {
+   "name": "exists_charFn_iff_nonneg",
+   "kind": "scope control for hsymm and hpos (kernel theorem, added in the repair round)",
+   "expected": "for ANY bilinear form B, some cylindrical measure has charFn exp(-(B f f)/2) iff 0 <= B f f for all f; no symmetry needed (witness gaussian (symmPart B))",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "upperForm_separates",
+   "kind": "concrete separating example (kernel theorem, added in the repair round)",
+   "expected": "the non-symmetric form x0 y0 + x0 y1 + x1 y1 on R^2 is the characteristic exponent of some cylindrical measure and the two-point function of none",
+   "observed": "proved, axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "M5 mutant: symmetrised Gaussian claimed to have two-point function B (hsymm dropped)",
+   "kind": "mutant (must fail)",
+   "expected": "elaboration error with the open goal (B f g + B g f)/2 = B f g",
+   "observed": ".scratch-work/M5.lean:9:15: error: unsolved goals\nE : Type u_1\ninst✝¹ : AddCommGroup E\ninst✝ : Module ℝ E\nB : LinearMap.BilinForm ℝ E\nhpos : ∀ (f : E), 0 ≤ (B f) f\nf g : E\n⊢ ((B f) g + (B g) f) / 2 = (B f) g",
+   "source": "import PhysProof.Analysis.Measure.GaussianCylindrical\nopen MeasureTheory Complex PhysProof PhysProof.CylindricalMeasure\n-- MUTANT M5 (drop hsymm, keep B as the two-point function): the symmetrised\n-- Gaussian has two-point function (B f g + B g f)/2, not B f g.\ntheorem mutant_twoPoint_without_hsymm {E : Type*} [AddCommGroup E] [Module ℝ E]\n    (B : LinearMap.BilinForm ℝ E) (hpos : ∀ f, 0 ≤ B f f) :\n    ∃ μ : CylindricalMeasure E, ∀ f g, μ.twoPoint f g = B f g :=\n  ⟨gaussian (symmPart B) (symmPart_symm B) (fun f => by rw [symmPart_self]; exact hpos f),\n    fun f g => by rw [gaussian_twoPoint, symmPart_apply]⟩\n"
+  }
+ ],
+ "declarations": [
+  "PhysProof.GaussianCylindrical.continuous_cexp_dotProduct",
+  "PhysProof.GaussianCylindrical.charFun_map_toLp",
+  "PhysProof.GaussianCylindrical.measure_ext_of_dotProduct",
+  "PhysProof.GaussianCylindrical.integral_map_mulVec",
+  "PhysProof.GaussianCylindrical.gaussianVec",
+  "PhysProof.GaussianCylindrical.isProbabilityMeasure_gaussianVec",
+  "PhysProof.GaussianCylindrical.integral_gaussianVec",
+  "PhysProof.GaussianCylindrical.integral_eval_multivariateGaussian_zero",
+  "PhysProof.GaussianCylindrical.bilinGram",
+  "PhysProof.GaussianCylindrical.dotProduct_gram_mulVec",
+  "PhysProof.GaussianCylindrical.posSemidef_gram",
+  "PhysProof.GaussianCylindrical.sum_smul_sum_smul",
+  "PhysProof.GaussianCylindrical.cexp_neg_half_eq_one_iff",
+  "PhysProof.CylindricalMeasure.gaussian",
+  "PhysProof.CylindricalMeasure.gaussian_marginal",
+  "PhysProof.CylindricalMeasure.gaussian_charFn",
+  "PhysProof.CylindricalMeasure.gaussian_marginal_one",
+  "PhysProof.CylindricalMeasure.twoPoint",
+  "PhysProof.CylindricalMeasure.twoPoint_comm",
+  "PhysProof.CylindricalMeasure.twoPoint_symm_of_eq",
+  "PhysProof.CylindricalMeasure.gaussian_twoPoint",
+  "PhysProof.CylindricalMeasure.continuous_gaussian_charFn",
+  "PhysProof.CylindricalMeasure.continuous_gaussian_charFn_iff",
+  "PhysProof.CylindricalMeasure.gaussian_eq_diracZero_iff",
+  "PhysProof.CylindricalMeasure.gaussian_zero",
+  "PhysProof.CylindricalMeasure.mul_bilin_symm",
+  "PhysProof.CylindricalMeasure.mul_bilin_nonneg",
+  "PhysProof.CylindricalMeasure.gaussian_mul_eq_gaussianLine",
+  "PhysProof.CylindricalMeasure.not_exists_charFn_of_neg",
+  "PhysProof.CylindricalMeasure.charFunctional_dirac_zero",
+  "PhysProof.CylindricalMeasure.ne_dirac_of_extends_gaussian",
+  "PhysProof.CylindricalMeasure.cylinderMeasurableSpace_eq_comap_coeFn",
+  "PhysProof.CylindricalMeasure.eq_of_extends",
+  "PhysProof.CylindricalMeasure.minlos_gaussian",
+  "PhysProof.CylindricalMeasure.minlos_gaussian_unique",
+  "PhysProof.CylindricalMeasure.scaledMul",
+  "PhysProof.CylindricalMeasure.scaledMul_apply",
+  "PhysProof.CylindricalMeasure.scaledMul_symm",
+  "PhysProof.CylindricalMeasure.scaledMul_nonneg",
+  "PhysProof.CylindricalMeasure.minlos_gaussian_real",
+  "PhysProof.CylindricalMeasure.symmPart",
+  "PhysProof.CylindricalMeasure.symmPart_apply",
+  "PhysProof.CylindricalMeasure.symmPart_symm",
+  "PhysProof.CylindricalMeasure.symmPart_self",
+  "PhysProof.CylindricalMeasure.exists_charFn_iff_nonneg",
+  "PhysProof.CylindricalMeasure.upperForm",
+  "PhysProof.CylindricalMeasure.upperForm_apply",
+  "PhysProof.CylindricalMeasure.upperForm_separates"
+ ],
+ "declaration_namespaces": "GaussianCylindrical.* for the finite-dimensional plumbing and bilinGram; CylindricalMeasure.* for gaussian, twoPoint and everything stated about them; all under PhysProof.",
+ "root_import": "PhysProof.Analysis.Measure.GaussianCylindrical",
+ "limitations": [
+  "Not the free field: no IsHilbertNuclear instance for Schwartz space and no (-Delta+m^2)^{-1} bilinear form are in the tree; the only in-tree nuclear instance is R, so minlos_gaussian is instantiated in-tree only on R (minlos_gaussian_real).",
+  "Uniqueness is proved for the cylinder sigma-algebra of WeakDual R E (eq_of_extends, minlos_gaussian_unique), and it is uniqueness among extensions of gaussian B, i.e. among CENTRED laws with the Gram-Gaussian marginals. Not stated: uniqueness for a Borel sigma-algebra of the weak-* topology, or among all laws whose smeared values are jointly Gaussian with second moment B (a non-centred omega(x) = x X, X ~ N(m, 1 - m^2), 0 < |m| < 1, on E = R matches the second moments and is a different law; this counterexample is stated in the docstring, not formalised).",
+  "Gaussianity of nu beyond its finite-dimensional marginals (Mathlib's IsGaussian) is not stated; WeakDual R E is not a normed space.",
+  "Centred measures only (mean zero); no mean shift.",
+  "The sigma-algebra on WeakDual R E is the cylinder sigma-algebra of CylindricalBasic.lean.",
+  "Layer 4 HilbertGaussian (trace-class covariance on a Hilbert space) remains deferred per prop-2026-08-17-001.",
+  "twoPoint is a Bochner integral and reads 0 for non-integrable products; for gaussian B it equals B f g (gaussian_twoPoint)."
+ ],
+ "uncertainty": "Low for the kernel content: every public declaration is guarded by assert_pure_kernel and #print axioms shows only propext, Classical.choice, Quot.sound. The single-file check runs against main's current build (lean-check.sh); the integrator's full build with the root import has not been run by this worker. Repair round: the module was re-checked in full against main's current build (exit 0, no warnings) and mutants M1-M5 were re-run against the rewritten overlay olean (all fail as required); the integrator's full build with the root import has still not been run by this worker.",
+ "events_emitted": 13,
+ "notes": "Beyond the listed targets: eq_of_extends (uniqueness of extensions on WeakDual R E, cylinder sigma-algebra, for ANY cylindrical measure) and minlos_gaussian_unique (exists-unique form). hcont : Continuous (fun f => B f f) is shown by continuous_gaussian_charFn_iff to be equivalent to the continuity hypothesis of minlos_extension, so it is no extra assumption. Reused in-tree lemmas: norm_charFn_le_one and diracZero_charFn (CylindricalExtension.lean), minlos_extension (Minlos.lean), gaussianLine and measurable_gaussianLineCoords (CylindricalExtension.lean), isHilbertNuclear_real (MinlosSupport.lean). REPAIR ROUND (2026-11-15, module commit 8256f0a6e). Independent verifiers found four minor issues, all fixed or recorded here. (1)+(2) The limitation 'Uniqueness of the Minlos extension nu is not stated' was false (left over from 1110d6e9c, before 3efaf360c added eq_of_extends and minlos_gaussian_unique); it is replaced by a correct scope note. (3) The feed's explain event for minlos_gaussian (17:29:29) said B determines 'one and only one' distribution with jointly Gaussian smeared values and E[omega(f) omega(g)] = B(f,g), and omitted CENTRED. Correction: what is proved is uniqueness among extensions of gaussian B, i.e. among centred laws with the Gram-Gaussian marginals; without centring the claim is false (omega(x) = x X, X ~ N(m, 1 - m^2)). A correcting feed event was emitted (discovery, minlos_gaussian_unique, 18:28:22) and the module docstrings for the header and minlos_gaussian_unique now say 'centred' and name what is not claimed. (4) The phrase 'hsymm cannot be dropped' in commit 1110d6e9c's message and the previous report's bullet 'hsymm is necessary' were broader than twoPoint_symm_of_eq proves. Correct wording: hsymm is needed for B to be the two-point function; the characteristic functional alone does not force it. Commit messages on a pushed branch are not rewritten, so the correction lives here and in the new kernel theorems exists_charFn_iff_nonneg (charFn exp(-(B f f)/2) is realisable iff 0 <= B f f, any B) and upperForm_separates (concrete R^2 witness). emit.sh printed 'SCHEMA_WARN: analogy gloss incomplete - confidence rating missing (need an integer 0-100)' for the three repair-round events because --plg-conf was given as a decimal (0.75 to 0.85); the events are recorded in the feed.",
+ "events_emitted_detail": [
+  "strategy",
+  "insight",
+  "error",
+  "code",
+  "discovery",
+  "explain (depth 1)",
+  "connection (depth 1)",
+  "struggle (depth 1; emit.sh warns the type is deprecated in favour of stuck)",
+  "pattern",
+  "proved",
+  "repair round: discovery minlos_gaussian_unique (correction of the explain event: uniqueness is among centred laws, extensions of gaussian B)",
+  "repair round: insight exists_charFn_iff_nonneg (positivity makes the field exist, symmetry makes B its two-point function)",
+  "repair round: proved upperForm_separates (local check, pending integration)"
+ ],
+ "repair_round": {
+  "previous_head": "64ba7cf98b0a00d07c495d902e6704c587ead7f2",
+  "module_commit": "8256f0a6e",
+  "findings_fixed": [
+   "receipt limitation 'Uniqueness of the Minlos extension nu is not stated' was false: replaced with a correct scope note (cylinder sigma-algebra, centred laws only, no Borel statement)",
+   "explain event omitted 'centred': correcting feed event emitted; docstrings of the module header and minlos_gaussian_unique now say centred and give the non-centred counterexample (stated, not formalised)",
+   "'hsymm cannot be dropped' broader than proved: new kernel theorems exists_charFn_iff_nonneg and upperForm_separates make the boundary exact; docstring of twoPoint_symm_of_eq and header controls reworded; mutant M5 records that the symmetrised Gaussian does not have two-point function B"
+  ],
+  "statements_weakened": "none; the 40 earlier declarations are unchanged in statement and proof, 8 declarations were added"
+ }
+}
