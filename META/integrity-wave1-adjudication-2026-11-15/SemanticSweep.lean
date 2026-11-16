@@ -15,8 +15,8 @@ definitionally equal to the conclusion, at reducible transparency. The scope is 
 theorem in the import closure of the three modules above: modules under `PhysProof`, non-internal
 user-facing names, private theorems included. It does not cover the whole tree.
 
-The sweep has no imports in common with `scripts/tautology-audit.py`. It shows what a semantic
-instrument sees next to the string matcher:
+The sweep shares no code with `scripts/tautology-audit.py`. It shows what a semantic instrument
+sees next to the string matcher:
 * it does not report the three string-matcher "high" findings (`hasGap_of_le`, `hasGap_of_le'`,
   `rising_eq_ascPochhammer`);
 * it reports one theorem the string matcher misses,
@@ -26,8 +26,8 @@ instrument sees next to the string matcher:
   The theorem's docstring discloses this ("Trivially extracted from the input `hΔ`"), and
   `.sorry-db` has no entry for it, so it is not in any done count.
 
-The sweep proves nothing. Its output is recorded in `evidence/semantic-sweep.out`. It does not
-claim that the rest of the tree is free of restatements.
+The sweep proves no theorem. Its output is recorded in `evidence/lean-SemanticSweep.out`. It does
+not claim that the rest of the tree is free of restatements.
 -/
 
 open Lean Meta Elab Command
