@@ -1,0 +1,158 @@
+{
+  "task": "claude-forward-cone-laplace-uniqueness-2026-11-16",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1062",
+  "branch": "claude/forward-cone-laplace-uniqueness-2026-11-16",
+  "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "files": [
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceUniqueness.lean",
+      "sha256": "d62ba8b774d49c2340c4a3726f9fb5ea45c1fd24a540892d67dc2c786dd3350b",
+      "lines": 546
+    }
+  ],
+  "checks": [
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-uniqueness-2026-11-16 PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceUniqueness.lean",
+      "exit_code": 0,
+      "output_tail": "no errors, no warnings; 10 #print axioms lines all [propext, Classical.choice, Quot.sound]; 27 assert_pure_kernel guards pass"
+    }
+  ],
+  "axioms": {
+    "coneLaplace_realPoint_eq_dotProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "measure_eq_of_coneLaplace_eqOn_forwardTube": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coneLaplace_eqOn_forwardTube_of_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "measure_eq_of_euclideanLaplace_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "measure_eq_of_realLaplace_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "measure_eq_of_schwinger_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "timeAxis_uniqueness_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exists_euclidean_separating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "euclidean_separating_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "support_hypothesis_load_bearing_uniqueness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "controls": [
+    {
+      "name": "timeAxis_uniqueness_false",
+      "kind": "kernel theorem (in module): refutation of the time-axis-only variant",
+      "expected": "the unit masses at (1,0,0,0) and (1,1/2,0,0) agree at every i*tau*(1,0,0,0), tau>0, and differ; the variant of measure_eq_of_euclideanLaplace_eq with time-axis data is false",
+      "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "support_hypothesis_load_bearing_uniqueness",
+      "kind": "kernel theorem (in module): refutation with the support hypothesis on nu dropped",
+      "expected": "0 and pastHeavy = image of heavyTail under q -> -q (mass 2) both have transform 0 on the open tube (divergent integral, Bochner convention) and differ",
+      "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "exists_euclidean_separating / euclidean_separating_values",
+      "kind": "positive use of the main theorem + explicit witness",
+      "expected": "some i*y, y in the open cone, separates the two masses; explicitly y=(1,-1/2,0,0) gives e^-1 vs e^-3/4",
+      "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "name": "mutant: tilt removed (tiltedMomentum := (1,0,0,0))",
+      "kind": "mutant build (.scratch-work/MutantNoTilt.lean, untracked)",
+      "expected": "the time-axis control must fail because the two measures now coincide",
+      "observed": "exit 1; No goals to be solved ;; unsolved goals | this : True | ⊢ False ;; unsolved goals | ⊢ Complex.exp (-1) = Complex.exp (-(3 / 4)) (the first error is incidental: with the tilt removed, simp already closes tiltedMomentum_mem and the trailing norm_num has no goal; the load-bearing failures are timeDir_ne_tiltedMomentum, this : True |- False, and euclidean_separating_values, exp(-1) = exp(-3/4))"
+    },
+    {
+      "name": "mutant: convergent backward mass in place of pastHeavy",
+      "kind": "mutant build (.scratch-work/MutantConvergentPast.lean, untracked)",
+      "expected": "EqOn (coneLaplace 0) (coneLaplace dirac(-1,0,0,0)) forwardTube must fail: the support control needs the divergence, not just leaving the cone",
+      "observed": "exit 1; unsolved goals | ⊢ 0 = phase ![-1, 0, 0, 0] z"
+    },
+    {
+      "name": "mutant: line direction 1 instead of I in coneLaplace_eqOn_forwardTube_of_euclidean",
+      "kind": "mutant build (.scratch-work/MutantRealDirection.lean, untracked)",
+      "expected": "the real direction of the line does not reach Euclidean points; the agreement obligation must fail",
+      "observed": "exit 1; unsolved goals | ⊢ ↑(y i) * Complex.I + ↑s * ↑(x i) = ↑(y i) * Complex.I + Complex.I * ↑s * ↑(x i)"
+    }
+  ],
+  "declarations": [
+    "for",
+    "coneLaplace_realPoint_eq_dotProduct",
+    "approach_timeDir_mem_forwardTube",
+    "measure_eq_of_eq_on_approach",
+    "measure_eq_of_coneLaplace_eqOn_forwardTube",
+    "eqOn_of_eventually_eq_along",
+    "euclideanPoint",
+    "imPart_euclideanPoint",
+    "euclideanPoint_mem_forwardTube_iff",
+    "coneLaplace_euclideanPoint",
+    "imPart_line",
+    "coneLaplace_eqOn_forwardTube_of_euclidean",
+    "measure_eq_of_euclideanLaplace_eq",
+    "measure_eq_of_realLaplace_eq",
+    "line_timeDir_eq_approach",
+    "measure_eq_of_schwinger_eq",
+    "tiltedMomentum",
+    "tiltedMomentum_mem",
+    "timeDir_ne_tiltedMomentum",
+    "dirac_timeDir_ne_dirac_tiltedMomentum",
+    "coneLaplace_timeAxis_eq",
+    "timeAxis_uniqueness_false",
+    "exists_euclidean_separating",
+    "tiltedDirection",
+    "tiltedDirection_mem",
+    "euclidean_separating_values",
+    "pastHeavy",
+    "isFiniteMeasure_pastHeavy",
+    "pastHeavy_univ",
+    "phase_neg",
+    "not_integrable_phase_neg_heavyTail",
+    "coneLaplace_pastHeavy_eq_zero",
+    "support_hypothesis_load_bearing_uniqueness"
+  ],
+  "root_import": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceUniqueness",
+  "limitations": [
+    "Finite positive measures carried by the closed forward cone only, in ForwardConeLaplace's all-plus pairing exp(i sum q_i z_i); no tempered distributions, no infinite-mass Kallen-Lehmann measures, no boundary values in S'.",
+    "Uniqueness only: no inversion formula, no stability/continuity of the inverse map, no characterization of the image.",
+    "Euclidean hypotheses quantify over the whole open cone (pure-imaginary points i*y) or, for the Schwinger slice, over all tau>0 and all real spatial x; smaller sufficient sets are not explored; time-axis data alone are refuted.",
+    "No OS axioms, reflection positivity or reconstruction; nothing identifies the Schwinger/Wightman functions of a WightmanTheory/OSTheory with coneLaplace of a spectral measure; the spectral-measure reading in the header is explanatory and not formalized.",
+    "Retires no axiom (wightman_forward_tube_analyticity_axiom untouched) and discharges no sorry; the W3 restatement under forwardLightCone belongs in a later Physics bridge and is not provided.",
+    "support_hypothesis_load_bearing_uniqueness refutes the statement as written in the Bochner convention (divergent integral = 0); it says nothing about conventions assigning the divergent integral another value."
+  ],
+  "uncertainty": "Low for the Lean content: the file elaborates against main d1e7780fc with no warnings and every public theorem is assert_pure_kernel-guarded. The heavier import (GaussianCylindrical, which pulls Minlos) was chosen to reuse the in-house measure_ext_of_dotProduct; the integrator may prefer Mathlib's Measure.ext_of_charFunDual to keep this layer-1 module lighter. Root import not yet added (integrator's job).",
+  "events_emitted": 3
+}
