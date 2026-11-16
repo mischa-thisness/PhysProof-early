@@ -1,0 +1,185 @@
+{
+  "task": "claude-three-box-cluster-knill-laflamme-2026-11-15",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1061",
+  "branch": "claude/three-box-cluster-knill-laflamme-2026-11-15",
+  "base": "b5e30e24cb742c50eb70d94afa2e16f18c66271c",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "files": [
+    {
+      "path": "PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean",
+      "sha256": "21a21d958c4fb9ad7cdbda6e5a8052eb71a97d010ba1fac52f23bd969c9a5107",
+      "lines": 352
+    }
+  ],
+  "checks": [
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Targets/GridThreeBoxClusterRegionKnillLaflamme.lean --olean",
+      "exit_code": 0,
+      "output_tail": "no errors, no warnings; 13 #check lines; 13 #print axioms lines each [propext, Classical.choice, Quot.sound]; last line: 'PhysProof.GridAreaLaw.threeBoxCluster_region_kl_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/KLMutants.lean (imports the module via the --olean overlay; must fail)",
+      "exit_code": 1,
+      "output_tail": ".scratch-work/KLMutants.lean:12:82: error: Tactic `decide` proved that the proposition\n  ¬((1, 2) ∈ {(1, 2)} ∨ (1, 1) ∈ {(1, 2)} ∨ (0, 1) ∈ {(1, 2)} ∧ (0, 0) ∈ {(1, 2)})\nis false\n.scratch-work/KLMutants.lean:20:2: error: Tactic `tauto` failed\n\nA : Finset (Vertex 3)\n⊢ ¬((1, 2) ∈ A ∨ (1, 1) ∈ A ∨ (0, 1) ∈ A ∧ (0, 0) ∈ A) ↔ ¬((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ A))\n.scratch-work/KLMutants.lean:29:5: error: unsolved goals\n⊢ threeBoxClusterCoherentMinus = -threeBoxClusterCoherentMinus"
+    },
+    {
+      "command": "python3 scripts/detect-conditional-form.py --json (worktree; tracked report file restored afterwards)",
+      "exit_code": 0,
+      "output_tail": "0 findings mention GridThreeBoxClusterRegionKnillLaflamme; stats total_theorems 27258, conditional_count 26, tautological_count 4 (pre-existing)"
+    },
+    {
+      "command": "python3 scripts/detect-exfalso-vacuous.py --root <worktree> --json",
+      "exit_code": 0,
+      "output_tail": "total_findings 5 (pre-existing), 0 in the new module"
+    }
+  ],
+  "axioms": {
+    "threeBoxClusterCodeSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxClusterKnillLaflamme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxClusterCodeCompression_eq_smul_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxClusterKnillLaflamme_iff_codeSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxCluster_compression_scalar_of_not_eligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxCluster_kl_scalar_of_not_eligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxCluster_knillLaflamme_of_not_eligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxClusterDephasingKraus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxClusterDephasingKraus_tracePreserving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxClusterDephasingKraus_supported": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxClusterDephasingKraus_not_knillLaflamme": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxCluster_not_knillLaflamme_of_eligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "threeBoxCluster_region_kl_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "controls": [
+    {
+      "name": "correctable: one-site Z_H dephasing pair on {(0,1)}",
+      "kind": "positive (in-module example)",
+      "expected": "supported, trace preserving, satisfies KL",
+      "observed": "elaborates"
+    },
+    {
+      "name": "correctable: both maximal six-site private regions {(1,2),(1,1),t}^c, t in {H,K}",
+      "kind": "positive (in-module example)",
+      "expected": "card 6 and every finite trace-preserving family satisfies KL",
+      "observed": "elaborates"
+    },
+    {
+      "name": "eligible: H and K together {(0,1),(0,0)}",
+      "kind": "positive (in-module example)",
+      "expected": "a trace-preserving family violating KL exists",
+      "observed": "elaborates"
+    },
+    {
+      "name": "scout converse mutant: single-unitary channel {Z_F} on eligible F",
+      "kind": "negative control (in-module example proving the mutant false)",
+      "expected": "single-unitary family satisfies KL even on an eligible region, so it cannot witness the converse",
+      "observed": "elaborates: threeBoxClusterKnillLaflamme ![Z_F] proved"
+    },
+    {
+      "name": "X-eligibility mutant iff",
+      "kind": "negative control (in-module example proving the mutant false)",
+      "expected": "the iff with X-eligibility in place of Z-eligibility is false at A = {(1,2)}",
+      "observed": "elaborates: negation proved"
+    },
+    {
+      "name": "drop the sign flip: identity gate dephasing pair",
+      "kind": "negative control (in-module example)",
+      "expected": "identity gate fixes plus, and its dephasing pair satisfies KL",
+      "observed": "elaborates"
+    },
+    {
+      "name": "M1 scratch mutant: apply not-eligible theorem to F",
+      "kind": "must-fail",
+      "expected": "rejected",
+      "observed": "error: Tactic `decide` proved that the proposition ¬((1, 2) ∈ {(1, 2)} ∨ ...) is false"
+    },
+    {
+      "name": "M2 scratch mutant: iff with X-eligibility",
+      "kind": "must-fail",
+      "expected": "rejected",
+      "observed": "error: Tactic `tauto` failed; goal ¬(Z-elig) ↔ ¬(X-elig)"
+    },
+    {
+      "name": "M3 scratch mutant: dephasing refutation for identity gate",
+      "kind": "must-fail",
+      "expected": "rejected at the minus-column premise only",
+      "observed": "error: unsolved goals ⊢ threeBoxClusterCoherentMinus = -threeBoxClusterCoherentMinus (plus premise discharged)"
+    }
+  ],
+  "declarations": [
+    "PhysProof.GridAreaLaw.threeBoxClusterCodeSpace",
+    "PhysProof.GridAreaLaw.threeBoxClusterKnillLaflamme",
+    "PhysProof.GridAreaLaw.threeBoxClusterCodeCompression_eq_smul_one_iff",
+    "PhysProof.GridAreaLaw.threeBoxClusterKnillLaflamme_iff_codeSpace",
+    "PhysProof.GridAreaLaw.threeBoxCluster_compression_scalar_of_not_eligible",
+    "PhysProof.GridAreaLaw.threeBoxCluster_kl_scalar_of_not_eligible",
+    "PhysProof.GridAreaLaw.threeBoxCluster_knillLaflamme_of_not_eligible",
+    "PhysProof.GridAreaLaw.threeBoxClusterDephasingKraus",
+    "PhysProof.GridAreaLaw.threeBoxClusterDephasingKraus_tracePreserving",
+    "PhysProof.GridAreaLaw.threeBoxClusterDephasingKraus_supported",
+    "PhysProof.GridAreaLaw.threeBoxClusterDephasingKraus_not_knillLaflamme",
+    "PhysProof.GridAreaLaw.threeBoxCluster_not_knillLaflamme_of_eligible",
+    "PhysProof.GridAreaLaw.threeBoxCluster_region_kl_iff"
+  ],
+  "root_import": "PhysProof.Targets.GridThreeBoxClusterRegionKnillLaflamme",
+  "limitations": [
+    "One fixed nine-qubit code (the coherent cluster pair on the 3x3 grid, q = 2); not a general code-distance or approximate-correction statement.",
+    "The Knill-Laflamme condition is stated in orthonormal-basis compression form, shown equivalent to <phi, T psi> = c <phi, psi> on the code span; the implication KL => existence of a recovery channel is NOT proved here, and no recovery channel is constructed.",
+    "Mostly a reformulation of threeBoxCluster_supported_compression_constraints / threeBoxCluster_supported_code_action_iff lifted to Kraus families via SupportedOn.conjTranspose and SupportedOn.mul.",
+    "The iff quantifies over finite trace-preserving families with index type in Type (universe 0); the forward theorem threeBoxCluster_knillLaflamme_of_not_eligible holds for any index type, trace-preserving or not.",
+    "Low physics value per the work item's risk note."
+  ],
+  "uncertainty": "Low. All declarations elaborate with clean axioms against main's build at b5e30e24c via lean-check.sh; integration into PhysProof.lean (root import) and the full build are the integrator's job and untested here.",
+  "events_emitted": 10
+}
