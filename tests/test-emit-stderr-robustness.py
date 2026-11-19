@@ -31,13 +31,30 @@ _EMIT_OFFLINE_WARNED_PID compared to $$. This test pins:
     PID; the lock WARN; SCHEMA_WARN; the four PLG_HINT lines; nothing at all
     for a plain online note;
   * no run, offline or online, creates /tmp/physproof-emit-offline-warned.<pid>
-    for its own PID (the bash process the test starts is emit.sh, so its PID
-    is known; a file older than the run is a stale one and is ignored).
+    for its own PID (the test starts a bash wrapper that execs emit.sh, so
+    emit.sh keeps the wrapper's PID, which the test knows).
 
 The one deliberate stderr change is pinned by stale_marker_ignored: a marker
 left in /tmp for the same PID (planted by a wrapper that then execs emit.sh)
 used to hide the offline block; the block now prints. Stored bytes are the
 same either way.
+
+The test leaves alone every marker that is in /tmp when a run starts. The
+wrapper looks first: if a marker for its PID is already there (a stale file
+from an earlier process with that PID), it leaves the file alone, flags the
+PID as taken and exits before emit.sh runs, and the case starts again on a
+new PID. After a run, the test removes a marker only for a PID that had none
+when the run started. One case stays open: a process that is handed the PID
+in the moment between the run's exit and that removal, and writes its own
+marker there, would lose it.
+
+The first version of this test (a1a9cfb3b) told a run's marker from a stale
+one by mtime, and a run that touches the marker (the planted wrapper of
+stale_marker_ignored, or the tmp_marker_restored mutant) refreshes a stale
+file's mtime, so a stale marker whose PID came round again was deleted. StaleMarkerIsLeftAlone pins the new rule with a stand-in stale
+marker planted for the wrapper's PID while the wrapper waits at a gate, and
+shows that the wrapper without its check would touch the stand-in and the
+cleanup would then delete it.
 
 Every case runs a copy of emit.sh in a throwaway directory with the sandbox
 of tests/test-emit-truncation-warning.py: a GIT_CEILING_DIRECTORIES fence so
@@ -79,6 +96,35 @@ ROOT = Path(__file__).resolve().parents[1]
 EMIT = ROOT / 'scripts' / 'emit.sh'
 SUPPORT = ('session-record.py', '_session_continuity.py', 'emission-schema.py', 'plg_lib.py')
 MARKER = '/tmp/physproof-emit-offline-warned.{pid}'
+
+# Every run starts through this bash wrapper, which execs emit.sh, so emit.sh
+# keeps the wrapper's PID. PID_CHECK runs first: when a marker for that PID is
+# already in /tmp (a stale file, or a dangling link), the wrapper leaves it
+# alone, writes the sandbox flag $EMIT_TEST_PID_TAKEN and exits before emit.sh
+# runs, and Run starts the case again on a new PID. PLANT, for
+# stale_marker_ignored, runs only after the check.
+MARKER_VAR = 'm="/tmp/physproof-emit-offline-warned.$$"; '
+PID_CHECK = 'if [ -e "$m" ] || [ -L "$m" ]; then : > "$EMIT_TEST_PID_TAKEN"; exit 0; fi; '
+PLANT = 'touch "$m" && '
+EXEC = 'exec bash "$0" "$@"'
+PID_ATTEMPTS = 20
+
+
+def wrapper_source(plant_marker):
+    return MARKER_VAR + PID_CHECK + (PLANT if plant_marker else '') + EXEC
+
+
+def take_run_marker(pid):
+    """Remove the /tmp marker for `pid` if there is one; True when there was.
+
+    Run calls this only for a PID whose wrapper found no marker, so a marker
+    here was written during the run, unless the PID was handed to another
+    process in the moment between the run's exit and this call."""
+    marker = Path(MARKER.format(pid=pid))
+    if not (marker.exists() or marker.is_symlink()):
+        return False
+    marker.unlink()
+    return True
 
 OFFLINE_DASH = 'emit.sh: WARNING \u2014 PHYSPROOF_DASH_URL not set; events land in activity.log only.'
 OFFLINE_SYNC = 'emit.sh: WARNING \u2014 PHYSPROOF_SYNC_KEY not set; events land in activity.log only.'
@@ -128,37 +174,29 @@ class Run:
             if online:
                 base.update({'PHYSPROOF_DASH_URL': 'https://example.invalid', 'PHYSPROOF_SYNC_KEY': 'test'})
             base.update(env or {})
-            if plant_marker:
-                # The wrapper plants a marker for its own PID, then execs
-                # emit.sh, which keeps that PID: the stale-marker situation.
-                argv = ['bash', '-c', 'touch "/tmp/physproof-emit-offline-warned.$$" && exec bash "$0" "$@"',
-                        str(script), *args]
-            else:
-                argv = ['bash', str(script), *args]
+            taken = root / 'pid-taken'
+            base['EMIT_TEST_PID_TAKEN'] = str(taken)
+            # With plant_marker the wrapper plants a marker for its own PID,
+            # then execs emit.sh, which keeps that PID: the stale-marker
+            # situation. Either way it first checks that PID has no marker.
+            argv = ['bash', '-c', wrapper_source(plant_marker), str(script), *args]
             lock = None
             if hold_lock:
                 lock = open(root / '.activity-log.lock', 'a')
                 fcntl.flock(lock, fcntl.LOCK_EX)
-            start = time.time()
+            self.skipped_pids = []
             try:
-                if dead_stderr:
-                    # stderr is the write end of a pipe whose read end is
-                    # already closed. Popen restores SIGPIPE to its default
-                    # in the child (restore_signals=True), so a write by bash
-                    # itself kills it, as under a caller whose reader exited.
-                    read_end, write_end = os.pipe()
-                    os.close(read_end)
-                    try:
-                        proc = subprocess.Popen(argv, env=base, stdin=subprocess.DEVNULL,
-                                                stdout=subprocess.PIPE, stderr=write_end)
-                    finally:
-                        os.close(write_end)
-                    out, err = proc.communicate(timeout=90)
-                    err = b''
+                for _ in range(PID_ATTEMPTS):
+                    proc, out, err = self._spawn(argv, base, dead_stderr)
+                    if not taken.exists():
+                        break
+                    # A stale marker for this PID is in /tmp; the wrapper left
+                    # it alone and exited before emit.sh ran. Try a new PID.
+                    taken.unlink()
+                    self.skipped_pids.append(proc.pid)
                 else:
-                    proc = subprocess.Popen(argv, env=base, stdin=subprocess.DEVNULL,
-                                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-                    out, err = proc.communicate(timeout=90)
+                    raise RuntimeError(f'every one of {PID_ATTEMPTS} PIDs had a marker in /tmp: '
+                                       f'{self.skipped_pids}')
             finally:
                 if lock is not None:
                     fcntl.flock(lock, fcntl.LOCK_UN)
@@ -167,18 +205,10 @@ class Run:
             self.returncode = proc.returncode
             self.stdout = out.decode('utf-8', 'surrogateescape')
             self.stderr = err.decode('utf-8', 'surrogateescape')
-            # A marker for this PID written during the run is this run's; one
-            # older than the run is a stale file from a reused PID. Remove
-            # what the run (or a planted wrapper) wrote, so mutants leave no
-            # litter.
-            marker = Path(MARKER.format(pid=proc.pid))
-            self.tmp_marker = False
-            try:
-                if marker.stat().st_mtime >= start - 1.0:
-                    self.tmp_marker = True
-                    marker.unlink()
-            except FileNotFoundError:
-                pass
+            # The wrapper found no marker for this PID when the run started,
+            # so one present now was written by the run (the planted wrapper
+            # or a mutant). Remove it, so mutants leave no litter.
+            self.tmp_marker = take_run_marker(proc.pid)
             self.events = [json.loads(p.read_text(encoding='utf-8'))
                            for p in sorted((root / 'JOURNAL/events').glob('*/*.json'))]
             sent = root / 'sent.jsonl'
@@ -190,6 +220,28 @@ class Run:
             log = root / 'JOURNAL/activity.log'
             self.log = log.read_text(encoding='utf-8', errors='surrogateescape').splitlines() \
                 if log.exists() else []
+
+    @staticmethod
+    def _spawn(argv, env, dead_stderr):
+        """Run argv once; return (proc, stdout bytes, stderr bytes)."""
+        if dead_stderr:
+            # stderr is the write end of a pipe whose read end is already
+            # closed. Popen restores SIGPIPE to its default in the child
+            # (restore_signals=True), so a write by bash itself kills it, as
+            # under a caller whose reader exited.
+            read_end, write_end = os.pipe()
+            os.close(read_end)
+            try:
+                proc = subprocess.Popen(argv, env=env, stdin=subprocess.DEVNULL,
+                                        stdout=subprocess.PIPE, stderr=write_end)
+            finally:
+                os.close(write_end)
+            out, _ = proc.communicate(timeout=90)
+            return proc, out, b''
+        proc = subprocess.Popen(argv, env=env, stdin=subprocess.DEVNULL,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        out, err = proc.communicate(timeout=90)
+        return proc, out, err
 
 
 def stderr_matches(lines, expected):
@@ -350,6 +402,90 @@ class StderrRobustnessContract(unittest.TestCase):
         # The history comment may name the old marker; no command may.
         code = [l for l in self.source.splitlines() if not l.lstrip().startswith('#')]
         self.assertEqual([l for l in code if 'physproof-emit-offline-warned' in l], [])
+
+
+# ── Stale /tmp markers are left alone ────────────────────────────────────
+def marker_fingerprint(path):
+    """(inode, size, mtime_ns, bytes) of a marker file, or None when absent."""
+    try:
+        st = os.lstat(path)
+    except FileNotFoundError:
+        return None
+    return st.st_ino, st.st_size, st.st_mtime_ns, Path(path).read_bytes()
+
+
+class StaleMarkerIsLeftAlone(unittest.TestCase):
+    """A marker already in /tmp for a run's PID is neither changed nor removed.
+
+    The PID of the next process cannot be chosen, so each case holds the
+    wrapper at a gate (a read from stdin), creates a stand-in stale marker for
+    its PID with O_EXCL and an mtime a day old, then opens the gate. A PID
+    that already has a real marker is never used: that process is killed at
+    the gate, before the wrapper's own code runs, and a new one is started.
+    Each stand-in is removed afterwards only if it still holds this test's
+    own bytes. The script behind the wrapper is a stand-in that exits 0, so no
+    emit.sh runs here."""
+
+    def gated_run(self, wrapper):
+        with tempfile.TemporaryDirectory(prefix='emit-stderr-gate-') as tmp:
+            root = Path(tmp)
+            script = root / 'stand-in-emit.sh'
+            script.write_text('exit 0\n', encoding='utf-8')
+            taken = root / 'pid-taken'
+            env = dict(os.environ, EMIT_TEST_PID_TAKEN=str(taken))
+            for _ in range(PID_ATTEMPTS):
+                proc = subprocess.Popen(['bash', '-c', 'read -r _ || exit 3; ' + wrapper, str(script)],
+                                        env=env, stdin=subprocess.PIPE,
+                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                marker = Path(MARKER.format(pid=proc.pid))
+                own = f'stand-in stale marker, test pid {os.getpid()}, run pid {proc.pid}\n'.encode()
+                try:
+                    fd = os.open(marker, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o644)
+                except FileExistsError:
+                    proc.kill()
+                    proc.communicate()
+                    continue
+                self.addCleanup(self.remove_stand_in, marker, own)
+                with os.fdopen(fd, 'wb') as f:
+                    f.write(own)
+                day_ago = time.time_ns() - 86_400 * 10**9
+                os.utime(marker, ns=(day_ago, day_ago))
+                before = marker_fingerprint(marker)
+                _, err = proc.communicate(b'\n', timeout=30)
+                return {'pid': proc.pid, 'returncode': proc.returncode, 'taken': taken.exists(),
+                        'before': before, 'after': marker_fingerprint(marker),
+                        'stderr': err.decode('utf-8', 'replace')}
+            self.fail(f'every one of {PID_ATTEMPTS} PIDs already had a marker in /tmp')
+
+    @staticmethod
+    def remove_stand_in(marker, own):
+        try:
+            if not marker.is_symlink() and marker.read_bytes() == own:
+                marker.unlink()
+        except FileNotFoundError:
+            pass
+
+    def test_wrapper_leaves_a_stale_marker_alone(self):
+        for plant in (False, True):
+            with self.subTest(plant_marker=plant):
+                r = self.gated_run(wrapper_source(plant))
+                self.assertEqual(r['returncode'], 0, r['stderr'])
+                self.assertTrue(r['taken'], 'the wrapper did not flag the PID as taken')
+                self.assertEqual(r['after'], r['before'], 'the stale marker was changed or removed')
+
+    def test_wrapper_without_its_check_would_delete_it(self):
+        # Negated control: the wrapper of a1a9cfb3b had no PID_CHECK. It
+        # touches the stand-in (a new mtime, as a run's own marker would
+        # have), and the cleanup then removes it.
+        self.assertEqual(wrapper_source(True).count(PID_CHECK), 1)
+        r = self.gated_run(wrapper_source(True).replace(PID_CHECK, ''))
+        self.assertEqual(r['returncode'], 0, r['stderr'])
+        self.assertFalse(r['taken'])
+        self.assertIsNotNone(r['after'])
+        self.assertEqual(r['after'][3], r['before'][3])
+        self.assertGreater(r['after'][2], r['before'][2], 'the stand-in was not touched')
+        self.assertTrue(take_run_marker(r['pid']))
+        self.assertIsNone(marker_fingerprint(MARKER.format(pid=r['pid'])))
 
 
 # ── Mutation controls ────────────────────────────────────────────────────
