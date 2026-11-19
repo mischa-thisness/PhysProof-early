@@ -15,8 +15,9 @@ over PhysProof's unrestricted `VEnv`, the axiom `IsDefEq.closedN'` together with
 T-CONST rule derives `False`, because `VEnv` lets a constant's declared type be the open term
 `bvar 0` (`openConstEnv`). RQ-3 therefore asks that the `IsDefEq.*` axioms carry
 well-formedness hypotheses before `IsDefEq` becomes an inductive. This file is the positive
-control for that diagnosis: it shows that the closedness of constant types is exactly what is
-missing, in the s919 model.
+control for that diagnosis, in the s919 model: restricting T-CONST to constants whose declared
+type is closed removes the contradiction (a joint model exists), and dropping the restriction
+restores it (for every relation satisfying the abstraction).
 
 Throughout, "T-CONST" is the s919 restriction of Lean4Lean's rule: constants with zero
 universe parameters, used at the empty level list (where `instL [] = id`; PhysProof's
@@ -40,8 +41,9 @@ universe parameters, used at the empty level list (where `instL [] = id`; PhysPr
 * `TConstUnrestricted_incompatible`: no relation satisfying `IsDefEqTheory` satisfies the
   unrestricted T-CONST (the s919 refutation, restated in this file's vocabulary).
 * `empty_not_TConstClosedTypes`: the restricted rule is not vacuous: s919's degenerate empty
-  model (`isDefEqTheory_empty`) fails it, at `oneClosedConstEnv` (one constant of type
-  `sort 0`). So `wf_TConst_joint_model` needs a non-empty relation, and `closedRel` is one.
+  model (`isDefEqTheory_empty`) fails it, at `closedConstEnv` (every name a constant of type
+  `sort 0`: the shape of s919's `openConstEnv`, with a closed type in place of `bvar 0`).
+  So `wf_TConst_joint_model` needs a non-empty relation, and `closedRel` is one.
 
 ## What is NOT proved
 
@@ -82,8 +84,9 @@ def TConstClosedTypes (R : Rel) : Prop :=
 def ConstTypesClosed (env : VEnv) : Prop :=
   ∀ (c : Lean.Name) (ci : VConstant), env.constants c = some (some ci) → ci.type.Closed 0
 
-/-- An environment whose every name is a constant of type `sort 0` (closed). -/
-def oneClosedConstEnv : VEnv :=
+/-- An environment in which every name is a constant of type `sort 0` (closed). Same shape as
+    s919's `openConstEnv` (every name a constant of type `bvar 0`), with a closed type. -/
+def closedConstEnv : VEnv :=
   { constants := fun _ => some (some { uvars := 0, type := .sort .zero }),
     defeqs := fun _ => False }
 
@@ -123,21 +126,21 @@ theorem TConstUnrestricted_incompatible (R : Rel) (hR : IsDefEqTheory R) :
     ¬ TConstUnrestricted R :=
   fun h => closedN'_schema_refutes_TConst R h hR.1
 
-/-- `oneClosedConstEnv` satisfies `ConstTypesClosed`. -/
-theorem oneClosedConstEnv_constTypesClosed : ConstTypesClosed oneClosedConstEnv := by
+/-- `closedConstEnv` satisfies `ConstTypesClosed`. -/
+theorem closedConstEnv_constTypesClosed : ConstTypesClosed closedConstEnv := by
   intro c ci h
-  simp only [oneClosedConstEnv, Option.some.injEq] at h
+  simp only [closedConstEnv, Option.some.injEq] at h
   subst h
   trivial
 
 /-- **The restricted rule is not vacuous**: s919's degenerate empty model fails it. -/
 theorem empty_not_TConstClosedTypes : ¬ TConstClosedTypes (fun _ _ _ _ _ _ => False) :=
-  fun h => h oneClosedConstEnv 0 [] `x { uvars := 0, type := .sort .zero } rfl rfl trivial
+  fun h => h closedConstEnv 0 [] `x { uvars := 0, type := .sort .zero } rfl rfl trivial
 
-/-- Concrete instance: `closedRel` derives T-CONST's conclusion at `oneClosedConstEnv`
+/-- Concrete instance: `closedRel` derives T-CONST's conclusion at `closedConstEnv`
     through the environment-level form. -/
-example : closedRel oneClosedConstEnv 0 [] (.const `x []) (.const `x []) (.sort .zero) :=
-  closedRel_TConst_of_constTypesClosed oneClosedConstEnv oneClosedConstEnv_constTypesClosed
+example : closedRel closedConstEnv 0 [] (.const `x []) (.const `x []) (.sort .zero) :=
+  closedRel_TConst_of_constTypesClosed closedConstEnv closedConstEnv_constTypesClosed
     0 [] `x { uvars := 0, type := .sort .zero } rfl rfl
 
 end PhysProof.S1062Reverify.RQ3
@@ -149,25 +152,25 @@ end PhysProof.S1062Reverify.RQ3
 #print axioms PhysProof.S1062Reverify.RQ3.TConstUnrestricted
 #print axioms PhysProof.S1062Reverify.RQ3.TConstClosedTypes
 #print axioms PhysProof.S1062Reverify.RQ3.ConstTypesClosed
-#print axioms PhysProof.S1062Reverify.RQ3.oneClosedConstEnv
+#print axioms PhysProof.S1062Reverify.RQ3.closedConstEnv
 #print axioms PhysProof.S1062Reverify.RQ3.closedRel_TConstClosedTypes
 #print axioms PhysProof.S1062Reverify.RQ3.closedRel_TConst_of_constTypesClosed
 #print axioms PhysProof.S1062Reverify.RQ3.wf_TConst_joint_model
 #print axioms PhysProof.S1062Reverify.RQ3.openConstEnv_not_constTypesClosed
 #print axioms PhysProof.S1062Reverify.RQ3.closedRel_not_TConstUnrestricted
 #print axioms PhysProof.S1062Reverify.RQ3.TConstUnrestricted_incompatible
-#print axioms PhysProof.S1062Reverify.RQ3.oneClosedConstEnv_constTypesClosed
+#print axioms PhysProof.S1062Reverify.RQ3.closedConstEnv_constTypesClosed
 #print axioms PhysProof.S1062Reverify.RQ3.empty_not_TConstClosedTypes
 
 assert_pure_kernel PhysProof.S1062Reverify.RQ3.TConstUnrestricted
 assert_pure_kernel PhysProof.S1062Reverify.RQ3.TConstClosedTypes
 assert_pure_kernel PhysProof.S1062Reverify.RQ3.ConstTypesClosed
-assert_pure_kernel PhysProof.S1062Reverify.RQ3.oneClosedConstEnv
+assert_pure_kernel PhysProof.S1062Reverify.RQ3.closedConstEnv
 assert_pure_kernel PhysProof.S1062Reverify.RQ3.closedRel_TConstClosedTypes
 assert_pure_kernel PhysProof.S1062Reverify.RQ3.closedRel_TConst_of_constTypesClosed
 assert_pure_kernel PhysProof.S1062Reverify.RQ3.wf_TConst_joint_model
 assert_pure_kernel PhysProof.S1062Reverify.RQ3.openConstEnv_not_constTypesClosed
 assert_pure_kernel PhysProof.S1062Reverify.RQ3.closedRel_not_TConstUnrestricted
 assert_pure_kernel PhysProof.S1062Reverify.RQ3.TConstUnrestricted_incompatible
-assert_pure_kernel PhysProof.S1062Reverify.RQ3.oneClosedConstEnv_constTypesClosed
+assert_pure_kernel PhysProof.S1062Reverify.RQ3.closedConstEnv_constTypesClosed
 assert_pure_kernel PhysProof.S1062Reverify.RQ3.empty_not_TConstClosedTypes
