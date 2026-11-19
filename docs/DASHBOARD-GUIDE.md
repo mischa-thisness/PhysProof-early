@@ -617,7 +617,7 @@ Example: `./scripts/emit.sh explain "born_rule" "Probability = |amplitude|². Gl
 
 Inline SVG renders directly in event cards on the live feed. Use for physics explainers, proof celebrations, abstract art, session scoreboards, and dependency visualizations.
 
-Format: `viewBox="0 0 900 70"` (wide, short). Text 7-8px. Line spacing 14px. `emit.sh` truncates text-only messages to 600 characters and passes SVG payloads through whole. The Worker (`msgLimit` in `api/routes.js`) keeps 4000 characters of a message containing `<svg` and 2000 of any other, and `session-continuity.js` mirrors those limits. `formatEventMessage()` in `client-app.js` detects `<svg` (`msg.indexOf('<svg')`) and renders it inline with sanitization.
+Format: `viewBox="0 0 900 70"` (wide, short). Text 7-8px. Line spacing 14px. `emit.sh` truncates text-only messages to 600 characters and targets to 120, and warns on stderr with the total and dropped length when it cuts either (the stored text is what it was before the warning existed; lengths are in the shell's locale units: characters under UTF-8, bytes under `LC_ALL=C`). It passes SVG payloads, and `sysmetrics`/`vitals` messages, through whole. The Worker (`msgLimit` in `api/routes.js`) keeps 4000 characters of a message containing `<svg` and 2000 of any other, and `session-continuity.js` mirrors those limits. `formatEventMessage()` in `client-app.js` detects `<svg` (`msg.indexOf('<svg')`) and renders it inline with sanitization.
 
 Example:
 ```bash
