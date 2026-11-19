@@ -1,0 +1,51 @@
+@temporalKernelCM : {N ds L : ℕ} → [NeZero L] → ℝ → C(Slice N ds L × Slice N ds L, ℝ)
+realTemporalTransfer : (N ds L : ℕ) → [inst : NeZero L] → ℝ → ↥(RealSliceState N ds L) →L[ℝ] ↥(RealSliceState N ds L)
+realTemporalTransfer_isPositivityImproving : ∀ (N ds L : ℕ) [inst : NeZero L] (β : ℝ),
+  IsPositivityImproving (configMeasure N (Edge ds L)) ⇑(realTemporalTransfer N ds L β)
+temporalSlice_groundState : ∀ (N ds L : ℕ) [inst : NeZero L] (β : ℝ),
+  ∃ v₀,
+    ‖v₀‖ = 1 ∧
+      (realTemporalTransfer N ds L β) v₀ = ‖realTemporalTransfer N ds L β‖ • v₀ ∧
+        (∀ᵐ (U : ConfigSpace N (Edge ds L)) ∂configMeasure N (Edge ds L), 0 < ↑↑v₀ U) ∧
+          (∀ (w : ↥(RealSliceState N ds L)),
+              (realTemporalTransfer N ds L β) w = ‖realTemporalTransfer N ds L β‖ • w → ∃ c, w = c • v₀) ∧
+            ∃ δ,
+              0 ≤ δ ∧
+                δ < ‖realTemporalTransfer N ds L β‖ ∧
+                  ∀ (w : ↥(RealSliceState N ds L)), ⟪v₀, w⟫_ℝ = 0 → ‖(realTemporalTransfer N ds L β) w‖ ≤ δ * ‖w‖
+temporalTransfer_isCompactOperator : ∀ (N ds L : ℕ) [inst : NeZero L] {β : ℝ} (hβ : 0 ≤ β),
+  IsCompactOperator ⇑(temporalTransfer N ds L hβ)
+'PhysProof.WilsonTemporalGroundState.temporalTransfer_isCompactOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGroundState.realTemporalTransfer_isPositivityImproving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGroundState.temporalSlice_groundState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGroundState.temporalSlice_eigenvalue_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGroundState.not_uniformBound_without_orthogonality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGroundState.no_second_groundState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGroundState.realTemporalTransfer_zero_groundState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGroundState.realTemporalTransfer_ne_zeroCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGroundState.no_orthogonal_topEigenvectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGroundState.realSliceState_not_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGroundState.temporalSlice_groundState_gap_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonTemporalGroundState.not_negative_gapBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonTemporalGroundState.negative_gapBound_of_ds_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh     5.13s user 1.19s system 215% cpu 2.931 total

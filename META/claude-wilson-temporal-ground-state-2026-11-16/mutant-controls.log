@@ -1,0 +1,17 @@
+.scratch-work/MutantOrth.lean:13:55: error: Tactic `assumption` failed
+
+v₀ : ↥(RealSliceState 2 3 4)
+δ : ℝ
+hδ : δ < ‖realTemporalTransfer 2 3 4 1‖
+hw : ∀ (w : ↥(RealSliceState 2 3 4)), ⟪v₀, w⟫_ℝ = 0 → ‖(realTemporalTransfer 2 3 4 1) w‖ ≤ δ * ‖w‖
+w : ↥(RealSliceState 2 3 4)
+⊢ ⟪v₀, w⟫_ℝ = 0
+.scratch-work/MutantOrth.lean:35:83: error: unsolved goals
+v₀ : ↥(RealSliceState 2 3 4)
+h1 : ‖v₀‖ = 1
+hv : (realTemporalTransfer 2 3 4 (-1)) v₀ = ‖realTemporalTransfer 2 3 4 (-1)‖ • v₀
+hsimple :
+  ∀ (w : ↥(RealSliceState 2 3 4)),
+    (realTemporalTransfer 2 3 4 (-1)) w = ‖realTemporalTransfer 2 3 4 (-1)‖ • w → ∃ c, w = c • v₀
+hv0 : v₀ ≠ 0
+⊢ 1 ^ 2 = 0
