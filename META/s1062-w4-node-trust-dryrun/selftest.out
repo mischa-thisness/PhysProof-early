@@ -1,0 +1,16 @@
+baseline: 15 checks, 0 failed
+mutant module-keeps-suffix: killed by intended check; failing checks ['C1 false-pure flagged at L4', 'C2 pure node stays L1', 'C3 native_decide is a lower bound 2', 'C4 sorryAx raises to L6', 'C5 DAG attribution is not a kernel axiom', 'C6 same short name, different file', 'C7 private axiom maps to its level', 'C9 declaring module agrees with itself', 'C11 command-only module is not measured', "C12 own-file project axiom is not labelled 'by import'", 'C13 sorryAx without an own open record is not a gate case', "C14 omitted project axiom is labelled 'by import'", "C15 own permanent sorry under 'done' is a gate case", 'C10 table A membership and order']
+    C1 false-pure flagged at L4: got ('not-in-census', None), want ('impure', 4)
+mutant native-as-kernel: killed by intended check; failing checks ['C3 native_decide is a lower bound 2', 'C10 table A membership and order']
+    C3 native_decide is a lower bound 2: got (1, False, []), want (2, True, ['t._native.native_decide.ax_1_1'])
+mutant plain-names: killed by intended check; failing checks ['C5 DAG attribution is not a kernel axiom', 'C6 same short name, different file']
+    C6 same short name, different file: got (5, 5, []), want (5, 5, ['PhysProof/F/AxDecl.lean::placeholder'])
+mutant exact-name-only: killed by intended check; failing checks ['C6 same short name, different file', 'C7 private axiom maps to its level', 'C9 declaring module agrees with itself', "C12 own-file project axiom is not labelled 'by import'", 'C10 table A membership and order']
+    C7 private axiom maps to its level: got (2, 'impure'), want (3, 'impure')
+mutant census-walks-dag: killed by intended check; failing checks ['C5 DAG attribution is not a kernel axiom']
+    C5 DAG attribution is not a kernel axiom: got (5, 'impure', []), want (5, 'pure', ['PhysProof/F/Other.lean::Y', 'PhysProof/F/Other.lean::placeholder'])
+mutant coarse-project-label: killed by intended check; failing checks ["C12 own-file project axiom is not labelled 'by import'", 'C13 sorryAx without an own open record is not a gate case']
+    C12 own-file project axiom is not labelled 'by import': got (['project axiom reached by import, not by blockedBy'], []), want (['project axioms also in metadata closure'], [])
+mutant coarse-sorry-label: killed by intended check; failing checks ['C13 sorryAx without an own open record is not a gate case']
+    C13 sorryAx without an own open record is not a gate case: got (5, 6, False, ["sorryAx in module; node status 'done' skips the stratifier's sorry test", 'project axioms also in metadata closure']), want (5, 6, False, ['sorryAx in module; no open sorry record for the node or its file, so the status gate hides nothing', 'project axioms also in metadata closure'])
+SELF-TEST PASS

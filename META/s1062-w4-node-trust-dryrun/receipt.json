@@ -1,0 +1,481 @@
+{
+ "task": "claude-w4-node-trust-census-dryrun-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/w4-node-trust-census-dryrun-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "informs_decision": "s918-node-trust-kernel-census (open; JOURNAL/continuity/500f4476-e401-497a-a27d-9eda14e9ecbd.json)",
+ "kind": "META evidence (read-only dry run; not in the build, not a gate or detector; no stratifier, dashboard, ledger, sorry, label or count change; no theorem stated)",
+ "owned_path_note": "The work item named META/s1064-node-trust-dryrun/; the assignment's owned path is META/s1062-w4-node-trust-dryrun/, used here.",
+ "files": [
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/NodeTrustLiveCheck.lean",
+   "sha256": "33530c01f047563d5e011793845e7f8be18d5f95f12b0d1abecab72076728618",
+   "lines": 589
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/README.md",
+   "sha256": "30af05b8f728f7400f25ef0c76c4e6d9ad84cec334189d193a05981e40be5daf",
+   "lines": 316
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/TABLE.md",
+   "sha256": "abf78a0089f7b9611e964ddafb274209173f3e4dfbe1be2442af01567eac604f",
+   "lines": 195
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/controls/e1_mutant.out",
+   "sha256": "a912c8a7ff5c0c5fe587cad1ffa00abad635eb4a89a475cc7bdc39fcc8dd2643",
+   "lines": 9
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/controls/r6_mutant.out",
+   "sha256": "2cf6e3dc5130782db4bb82beaa06feae89210d44b71d4411df59dc133fd0a72a",
+   "lines": 7
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/controls/r6_mutant.py",
+   "sha256": "f13430c530b4ae0f2885ec406de1dd12bb29bb5486714c6727bdb0fc39243501",
+   "lines": 27
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/dryrun.json",
+   "sha256": "95de4fd4a69c7b73f440fcf02624c97a9c0f18a8a077ba3d6b702315eb4ff812",
+   "lines": 5113
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/livecheck.out",
+   "sha256": "638168bf41fc1293740e0d0d2bbc1812e84a26819e39ca4c00d5bcc98050f663",
+   "lines": 7
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/node_trust_dryrun.py",
+   "sha256": "b036c4a00f7dbe0dcaee0d548008b2715d14e496f28ef2ca59e0fad49e3bcb4b",
+   "lines": 1118
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/run.out",
+   "sha256": "ebaab1734899ee5ccc69fb53e25f216a0cfc00a4c74cd2580d23aeddfb45b136",
+   "lines": 136
+  },
+  {
+   "path": "META/s1062-w4-node-trust-dryrun/selftest.out",
+   "sha256": "207904f7f5a1c35d2296459c4258aeb6b545f2d478f7c9ec545792e4626ead0a",
+   "lines": 16
+  }
+ ],
+ "inputs": {
+  "root": "/home/mischa/projects/PhysProof",
+  "root_head": "dbdf44b2b2c8228d6534e6f1d4d2fc56943db1d2",
+  "stratifier": {
+   "path": "scripts/axiom-stratification.py",
+   "sha256": "e6e94084919c981e097d3cf7cd7985d5b07b58de93c0ec95d3d3000880f0841e",
+   "function": "compute_trust_scores (imported, unchanged)"
+  },
+  "census": {
+   "path": ".axiom-closure-census.json (working copy)",
+   "sha256": "7ecd6296adafcc03d2a9e753c1b5a72c335405fedab607f7c2b6f0a566455a09",
+   "census_id": "2bd95a462a79dcf1184536c8ff2a233b50cf2eae718331d0cebd65cf80709ac9",
+   "generated": "2026-11-16T03:38:50.088263+00:00",
+   "query_scope": "declaring-module-v2-all-constants",
+   "scanned": 74659,
+   "impure_count": 623,
+   "lean_max_mtime": 1794799450.4744334
+  },
+  "census_committed_at_root_head": {
+   "rev": "HEAD",
+   "census_id": "bfc72eba35b44cec3e7c924f6af33c16f64f98f141219030a7d724dc4154becf",
+   "generated": "2026-11-14T04:00:49.048857+00:00"
+  },
+  "sorry_db": {
+   "path": ".sorry-db (working copy)",
+   "sha256": "964a6ea763e0e99e6e4a28d9766834536e5c055cfc25cd8a66bba8e3103ab463",
+   "generated": "2026-11-15T20:54:59.074199",
+   "nodes": 653,
+   "sorrys": 866
+  },
+  "published_stratification": {
+   "path": ".axiom-stratification.json (working copy)",
+   "sha256": "cfb6d56f51c328dbf886c6c1b98dfbe8ce2acc0f092ac4ae43592156a47c8006",
+   "generated": "2026-11-16T03:56:12.984060+00:00",
+   "stats": {
+    "total_axioms": 91,
+    "by_level": {
+     "2": 20,
+     "3": 5,
+     "4": 65,
+     "5": 1
+    },
+    "avg_trust_level": 1.64,
+    "avg_node_trust_level": 1.64,
+    "avg_axiom_level": 3.52,
+    "nodes_total": 653,
+    "nodes_at_level_0_1": 535,
+    "nodes_at_level_3_plus": 97,
+    "degenerate_statement_count": 9,
+    "degenerate_statement_unmatched": []
+   }
+  }
+ },
+ "checks": [
+  {
+   "command": "python3 META/s1062-w4-node-trust-dryrun/node_trust_dryrun.py --self-test",
+   "exit_code": 0,
+   "output_tail": "mutant coarse-project-label: killed by intended check; failing checks [\"C12 own-file project axiom is not labelled 'by import'\", 'C13 sorryAx without an own open record is not a gate case']\n    C12 own-file project axiom is not labelled 'by import': got (['project axiom reached by import, not by blockedBy'], []), want (['project axioms also in metadata closure'], [])\nmutant coarse-sorry-label: killed by intended check; failing checks ['C13 sorryAx without an own open record is not a gate case']\n    C13 sorryAx without an own open record is not a gate case: got (5, 6, False, [\"sorryAx in module; node status 'done' skips the stratifier's sorry test\", 'project axioms also in metadata closure']), want (5, 6, False, ['sorryAx in module; no open sorry record for the node or its file, so the status gate hides nothing', 'project axioms also in metadata closure'])\nSELF-TEST PASS\n"
+  },
+  {
+   "command": "python3 META/s1062-w4-node-trust-dryrun/node_trust_dryrun.py --emit-lean META/s1062-w4-node-trust-dryrun/NodeTrustLiveCheck.lean > META/s1062-w4-node-trust-dryrun/run.out",
+   "exit_code": 0,
+   "output_tail": "{\"L1\": 576, \"L2\": 10, \"L2 (lower bound)\": 7, \"L3\": 6, \"L4\": 27, \"L5\": 1, \"L6\": 19, \"no-declarations\": 7} | {\"strat_L_le_1\": 535, \"strat_L_le_1_kernel_impure_module\": 19, \"non_l1_raised\": 5, \"non_l1_lowered\": 76, \"no_declarations\": 7} | R6 violations 0"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-node-trust-census-dryrun-2026-11-19 META/s1062-w4-node-trust-dryrun/NodeTrustLiveCheck.lean  (repair-round rerun; file byte-identical to round 1; output identical to livecheck.out)",
+   "exit_code": 0,
+   "output_tail": "E3 unfiltered mutant killed: live-only [Classical.choice, Quot.sound, propext]\nE1 MATCH 1300 of 1302 covered modules (71 with a non-empty union; changed modules reported above); census 2bd95a462a79dcf1184536c8ff2a233b50cf2eae718331d0cebd65cf80709ac9\nNEW 55 modules added since the census, 0 with a non-empty live union; 79215 constants scanned in all\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-node-trust-census-dryrun-2026-11-19 .scratch-work/MutantE1.lean  (NodeTrustLiveCheck.lean with PhysProof.compact_simple_classification removed from MassGapFromOS's expectation; negative control, must fail)  [round 1; the Lean file is byte-identical in the repair round]",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantE1.lean:586:0: error: FAILED (1):\nE1 PhysProof.Targets.MassGapFromOS: live-only [PhysProof.compact_simple_classification]; census-only []\nmutant exit=1\n"
+  },
+  {
+   "command": "python3 META/s1062-w4-node-trust-dryrun/controls/r6_mutant.py > META/s1062-w4-node-trust-dryrun/controls/r6_mutant.out  (negative control: plants each coarse-label mutant into the real run)",
+   "exit_code": 0,
+   "output_tail": "mutant coarse-project-label: R6 violations 89\n    compact_simple: 'project axiom reached by import, not by blockedBy' present=True, data says False\n    compact_simple: 'project axioms also in metadata closure' present=False, data says True\n    representations: 'project axiom reached by import, not by blockedBy' present=True, data says False\nmutant coarse-sorry-label: R6 violations 1\n    wick_rotation: 'sorryAx in module; node status 'done' skips the stratifier's sorry test' present=True, data says False\nunmutated: R6 violations 0\n"
+  }
+ ],
+ "axioms": {},
+ "axioms_note": "No theorem is stated. NodeTrustLiveCheck.lean declares only meta-level defs (data tables and CommandElabM/CoreM code) run by one run_cmd; #print axioms was not taken on them because they assert nothing. No assert_pure_kernel guard applies.",
+ "controls": [
+  {
+   "name": "R1 reproduction of the published trust_scores",
+   "kind": "real-data control",
+   "expected": "0 level and 0 closure mismatches over all nodes; same 91 axiom names",
+   "observed": "{\"nodes_level_mismatch\": [], \"nodes_closure_mismatch\": [], \"published_nodes_not_in_sorry_db\": [], \"axiom_names_equal\": true, \"live_axioms\": 91, \"published_axioms\": 91}"
+  },
+  {
+   "name": "R2 census integrity",
+   "kind": "real-data control",
+   "expected": "table_check mismatches [] and coverage complete",
+   "observed": "{\"table_check_method\": \"kernel-reverse-walk-v4\", \"table_check_mismatches\": [], \"coverage_complete\": true, \"foreign_axioms\": []}"
+  },
+  {
+   "name": "R3 census axiom join",
+   "kind": "real-data control",
+   "expected": "every census axiom classified; project axioms one-to-one with the stratifier's records",
+   "observed": "{\"census_axioms\": 124, \"classes\": {\"project\": 91, \"native_decide\": 32, \"sorry\": 1}, \"unmapped\": [], \"ambiguous_suffix_matches\": [], \"stratifier_axioms_without_census_record\": [], \"census_project_axioms_without_stratifier_record\": []}"
+  },
+  {
+   "name": "R5 census source binding vs disk",
+   "kind": "staleness control",
+   "expected": "list every changed/new source file since the census",
+   "observed": "{\"pure_sibling_present\": true, \"pair_census_id_equal\": true, \"pair_binding_sha256_equal\": true, \"pins_equal\": {\"lake-manifest.json\": true, \"lakefile.toml\": true, \"lean-toolchain\": true}, \"binding_files\": 1302, \"changed_or_deleted_files\": [\"PhysProof.lean\", \"PhysProof/Validation/Omnibus.lean\"], \"new_files\": 55, \"nodes_whose_module_changed\": [\"validation_omnibus\"]}"
+  },
+  {
+   "name": "R6 mechanism labels agree with each row's data",
+   "kind": "real-data control (repair round)",
+   "expected": "0 violations over every row with a mechanism list",
+   "observed": "{\"rows_with_mechanism\": 646, \"violations\": []}"
+  },
+  {
+   "name": "C1-C15 fixture checks",
+   "kind": "fixture self-test through the real compute_trust_scores",
+   "expected": "0 failed",
+   "observed": "baseline: 15 checks, 0 failed"
+  },
+  {
+   "name": "mutant module-keeps-suffix",
+   "kind": "planted mutant (Python join)",
+   "expected": "caught by C1",
+   "observed": "caught by C1: got ('not-in-census', None), want ('impure', 4)"
+  },
+  {
+   "name": "mutant native-as-kernel",
+   "kind": "planted mutant (Python join)",
+   "expected": "caught by C3",
+   "observed": "caught by C3: got (1, False, []), want (2, True, ['t._native.native_decide.ax_1_1'])"
+  },
+  {
+   "name": "mutant plain-names",
+   "kind": "planted mutant (Python join)",
+   "expected": "caught by C6",
+   "observed": "caught by C6: got (5, 5, []), want (5, 5, ['PhysProof/F/AxDecl.lean::placeholder'])"
+  },
+  {
+   "name": "mutant exact-name-only",
+   "kind": "planted mutant (Python join)",
+   "expected": "caught by C7",
+   "observed": "caught by C7: got (2, 'impure'), want (3, 'impure')"
+  },
+  {
+   "name": "mutant census-walks-dag",
+   "kind": "planted mutant (Python join)",
+   "expected": "caught by C5",
+   "observed": "caught by C5: got (5, 'impure', []), want (5, 'pure', [Other::Y, Other::placeholder])"
+  },
+  {
+   "name": "mutant coarse-project-label",
+   "kind": "planted mutant (Python join; restores the round-1 project label)",
+   "expected": "caught by C12",
+   "observed": "caught by C12: got (['project axiom reached by import, not by blockedBy'], []), want (['project axioms also in metadata closure'], [])"
+  },
+  {
+   "name": "mutant coarse-sorry-label",
+   "kind": "planted mutant (Python join; restores the round-1 sorry label)",
+   "expected": "caught by C13",
+   "observed": "caught by C13: got the 'done skips the stratifier's sorry test' label on a node with sorry_count 0 and only 'done' file records; want 'no open sorry record for the node or its file'"
+  },
+  {
+   "name": "E3 drop-one mutant",
+   "kind": "planted mutant (Lean comparison)",
+   "expected": "difference reported",
+   "observed": "E3 drop-one mutant killed: live-only [PhysProof.compact_simple_classification]"
+  },
+  {
+   "name": "E3 add-one mutant",
+   "kind": "planted mutant (Lean comparison)",
+   "expected": "difference reported",
+   "observed": "E3 add-one mutant killed: census-only [PhysProof.compact_simple_classification]"
+  },
+  {
+   "name": "E3 unfiltered mutant",
+   "kind": "planted mutant (Lean comparison)",
+   "expected": "difference reported",
+   "observed": "E3 unfiltered mutant killed: live-only [Classical.choice, Quot.sound, propext]"
+  },
+  {
+   "name": "E4 positive pin",
+   "kind": "positive control",
+   "expected": "collectAxioms PhysProof.compact_simple_classification contains itself",
+   "observed": "passed (no E4 failure; file exit 0)"
+  },
+  {
+   "name": "whole-file E1 mutant",
+   "kind": "negative control (enforced path)",
+   "expected": "exit 1 naming MassGapFromOS",
+   "observed": "exit 1: E1 PhysProof.Targets.MassGapFromOS: live-only [PhysProof.compact_simple_classification]; census-only []"
+  },
+  {
+   "name": "R6 real-data mutants",
+   "kind": "negative control (controls/r6_mutant.py)",
+   "expected": "R6 flags both coarse-label mutants on the real data; 0 unmutated",
+   "observed": "coarse-project-label: 89 violations; coarse-sorry-label: 1 (wick_rotation); unmutated: 0"
+  }
+ ],
+ "results": {
+  "summary": {
+   "nodes": 653,
+   "strat_L_le_1": 535,
+   "strat_L_le_1_kernel_impure_module": 19,
+   "strat_L_le_1_kernel_pure_module": 512,
+   "strat_L_le_1_not_in_census": 0,
+   "strat_L_le_1_command_only_module": 4,
+   "non_l1_raised": 5,
+   "non_l1_lowered": 76,
+   "non_l1_with_omitted_kernel_axioms": 7,
+   "not_in_census": 0,
+   "no_declarations": 7,
+   "distribution_metadata": {
+    "L1": 535,
+    "L2": 21,
+    "L3": 5,
+    "L4": 31,
+    "L5": 13,
+    "L6": 48
+   },
+   "distribution_census": {
+    "L1": 576,
+    "L2": 10,
+    "L2 (lower bound)": 7,
+    "L3": 6,
+    "L4": 27,
+    "L5": 1,
+    "L6": 19,
+    "no-declarations": 7
+   },
+   "graded_ge2_whose_census_level_is_1": 64
+  },
+  "table_a_nodes": [
+   "awareness_sun",
+   "chiang_test",
+   "cmc_awareness_bridge",
+   "compression_intelligence",
+   "gaia_simulation",
+   "global_workspace",
+   "honest_gaps",
+   "language_of_thought_compiled",
+   "tao_icm_compiled",
+   "causal_mixin",
+   "lcqft_causal_locality",
+   "mass_gap_lattice",
+   "mass_gap_os",
+   "bf_gap_correctness",
+   "gap_corr_computation",
+   "gap_corr_frames",
+   "gap_corr_structure",
+   "gap_corr_structure_native",
+   "gap_corr_structure_scan_checks"
+  ],
+  "s918_false_pure_now": {
+   "bf_gap_correctness": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 2
+   },
+   "causal_mixin": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 4
+   },
+   "gap_corr_computation": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 2
+   },
+   "gap_corr_frames": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 2
+   },
+   "gap_corr_structure": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 2
+   },
+   "gap_corr_structure_native": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 2
+   },
+   "gap_corr_structure_scan_checks": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 2
+   },
+   "mass_gap_os": {
+    "strat_level": 1,
+    "census_status": "impure",
+    "census_level": 3
+   },
+   "schrodinger": {
+    "strat_level": 1,
+    "census_status": "pure",
+    "census_level": 1
+   },
+   "spectral_thm": {
+    "strat_level": 1,
+    "census_status": "pure",
+    "census_level": 1
+   }
+  },
+  "live_recheck": "E1 MATCH 1300 of 1302 covered modules (71 non-empty); the 2 changed modules agree (printed); 55 new modules, 0 with a non-empty live union; 79215 constants scanned",
+  "R6": {
+   "rows_with_mechanism": 646,
+   "violations": 0,
+   "label_counts": {
+    "native_decide auxiliary axiom (no stratifier level)": 7,
+    "project axiom reached by import, not by blockedBy": 6,
+    "project axioms also in metadata closure": 45,
+    "sorryAx in module": 6,
+    "sorryAx in module; no open sorry record for the node or its file, so the status gate hides nothing": 1,
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test": 12
+   }
+  }
+ },
+ "declarations": [
+  "PhysProofMeta.NodeTrustLiveCheck.censusId",
+  "PhysProofMeta.NodeTrustLiveCheck.coverageCount",
+  "PhysProofMeta.NodeTrustLiveCheck.censusUnions",
+  "PhysProofMeta.NodeTrustLiveCheck.newModules",
+  "PhysProofMeta.NodeTrustLiveCheck.changedModules",
+  "PhysProofMeta.NodeTrustLiveCheck.kernelThree",
+  "PhysProofMeta.NodeTrustLiveCheck.firstDeclarer",
+  "PhysProofMeta.NodeTrustLiveCheck.moduleUnion",
+  "PhysProofMeta.NodeTrustLiveCheck.minus",
+  "PhysProofMeta.NodeTrustLiveCheck.runCheck"
+ ],
+ "declarations_count": 10,
+ "root_import": null,
+ "targets": [
+  {
+   "target": "A read-only script importing compute_trust_scores (scripts/axiom-stratification.py:574) through importlib",
+   "status": "delivered",
+   "where": "node_trust_dryrun.py (load_stratifier, classify_all, dry_run); control R1 reproduces the published trust_scores exactly"
+  },
+  {
+   "target": "A table of L<=1 nodes in kernel-impure modules, mismatched axioms and census-derived levels; a fixture self-test",
+   "status": "delivered",
+   "where": "TABLE.md Table A (19 nodes, with axioms, levels and mechanisms) and dryrun.json (per-row mechanism labels, checked by R6); --self-test (15 checks, 7 mutants); plus NodeTrustLiveCheck.lean re-measuring every module union in the live build"
+  }
+ ],
+ "limitations": [
+  "Per-module union is an upper envelope per node (chiang_test: 2 of 136 declarations carry sorryAx). A per-headline-declaration grade needs a node-to-declaration map that .sorry-db lacks (its ref field is a citation).",
+  "The join trusts each node's file field; four files carry several nodes, which then share a grade.",
+  "Axiom levels are the stratifier's own classify_axiom output, taken as given.",
+  "native_decide auxiliaries have no stratifier level: reported as a lower bound >=2, no level chosen. Command-only modules (7 nodes) get no level.",
+  "The live Lean re-measure reads Lean's per-module export tables (collectAxioms); it does not repeat the census's table-free kernel walk (leanprover/lean4#15226). For the 1300 unchanged modules the census's own walk covered those tables; for the 2 changed and 55 new modules the live values rest on the tables alone.",
+  "Python join logic and the Lean MetaM code are trusted as code (exercised by the planted mutants); no claim here is kernel-checked.",
+  "Inputs are main's working copies at HEAD dbdf44b2b on 2026-11-19; integration after this run can change them (rerun costs about 20 s).",
+  "The pre-commit sorry-db guard printed its default WARN (a staged .lean file outside the build); non-blocking, environment-related.",
+  "The first two live-feed events carried --plg-conf 4 (intended as 4 of 5); the scale is 0-100, corrected in the discovery event.",
+  "R6's two project-label conditions check consistency within each row: the label and the omitted/listed sets come from the same join. Only the sorry-gate condition is recomputed independently from the .sorry-db records. The label logic itself is tested by fixture checks C12-C15 and the two planted label mutants.",
+  "The mechanism label 'no open sorry record for the node or its file' is computed from data and does not by itself claim the sorryAx arrives by import. For its one row, wick_rotation, the import route was checked by hand in source: WickRotation.lean imports Reconstruction and uses the word sorry only in comments and docstrings."
+ ],
+ "uncertainty": "Low for the counts and set equalities (deterministic reruns, live re-measure agrees with the census for every covered module). Moderate for interpretation: whether the per-module grain, the sorry/native_decide treatment and lowering grades are right is the owner's decision, which this package informs and does not make.",
+ "events_emitted": 11,
+ "events": [
+  {
+   "id": "0f04a004",
+   "type": "struggle"
+  },
+  {
+   "id": "270ed874",
+   "type": "strategy"
+  },
+  {
+   "id": "302f4aaf",
+   "type": "pattern"
+  },
+  {
+   "id": "354d7cab",
+   "type": "insight"
+  },
+  {
+   "id": "5c0f78dd",
+   "type": "code"
+  },
+  {
+   "id": "b3149fff",
+   "type": "discovery"
+  },
+  {
+   "id": "c44ea5c9",
+   "type": "explain"
+  },
+  {
+   "id": "e438241a",
+   "type": "connection"
+  },
+  {
+   "id": "6a6c8650",
+   "type": "discovery"
+  },
+  {
+   "id": "9a16ac55",
+   "type": "code"
+  },
+  {
+   "id": "d37de675",
+   "type": "pattern"
+  }
+ ],
+ "repair_round": {
+  "reviewed_commit": "54ddeb9086c574871ce96a10c4a98dfd8239e94c",
+  "finding": "claims lens, minor: the dry_run mechanism labels were set from the class of axioms in the module union, not per row. 'project axiom reached by import, not by blockedBy' appeared whenever any project axiom was present, and the 'done skips the stratifier's sorry test' wording appeared whenever the node was done. 13 dryrun.json rows outside Table A were false (ym_mass_gap, sheaf_of_sorries, wick_rotation, curvature, gauge_quotient, gauge_transform, grand_unification, gut_georgi_glashow, gut_pati_salam, gut_symmetry_breaking, horizontal_lift_gap, jacobson_derivation, pregeometry_target). Table A and all levels were correct.",
+  "fix": "Labels are derived per row. 'by import' appears only when omitted_project_axioms is non-empty. 'project axioms also in metadata closure' appears when listed_project_axioms is non-empty. The done-gate wording appears only when sorry_count > 0 or the file has a non-done sorry record; otherwise the label is 'no open sorry record for the node or its file, so the status gate hides nothing'. New row fields listed_project_axioms and own_open_sorry_record. Fixture checks C12-C15 and mutants coarse-project-label and coarse-sorry-label, each caught by its named check. New real-data control R6 (0 violations) and its negative control controls/r6_mutant.py.",
+  "rows_relabelled": 14,
+  "rows_relabelled_note": "The 13 rows the review named, plus finite_mass, which has 2 omitted and 1 listed project axiom and now carries both labels.",
+  "unchanged": "Inputs: same HEAD dbdf44b2b and the same sha256 for the census, .sorry-db, published stratification and stratifier. All levels, counts and table memberships are unchanged. TABLE.md, NodeTrustLiveCheck.lean and livecheck.out are byte-identical. run.out differs only by the R6 entry."
+ }
+}

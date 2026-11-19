@@ -1,0 +1,7 @@
+mutant coarse-project-label: R6 violations 89
+    compact_simple: 'project axiom reached by import, not by blockedBy' present=True, data says False
+    compact_simple: 'project axioms also in metadata closure' present=False, data says True
+    representations: 'project axiom reached by import, not by blockedBy' present=True, data says False
+mutant coarse-sorry-label: R6 violations 1
+    wick_rotation: 'sorryAx in module; node status 'done' skips the stratifier's sorry test' present=True, data says False
+unmutated: R6 violations 0

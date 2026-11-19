@@ -1,0 +1,9 @@
+CHANGED PhysProof.Validation.Omnibus: 226 constants; live-only []; census-only []
+CHANGED PhysProof: 0 constants; live-only []; census-only []
+E3 drop-one mutant killed: live-only [PhysProof.compact_simple_classification,
+ PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom]
+E3 add-one mutant killed: census-only [PhysProof.compact_simple_classification]
+E3 unfiltered mutant killed: live-only [Classical.choice, PhysProof.compact_simple_classification, Quot.sound, propext]
+.scratch-work/MutantE1.lean:586:0: error: FAILED (1):
+E1 PhysProof.Targets.MassGapFromOS: live-only [PhysProof.compact_simple_classification]; census-only []
+mutant exit=1
