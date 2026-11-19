@@ -1,0 +1,567 @@
+{
+ "task": "claude-lie-group-rep-smooth-intended-reading-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/lie-group-rep-smooth-intended-reading-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "META evidence (no in-tree change, no count change)",
+ "informs_decision": "none recorded: no JOURNAL/continuity record names LieGroupRepIsSmooth; proposed id s1062-lie-rep-smooth-retirement-route (retirement route for the live Mathlib-debt axiom PhysProof.LieGroupRepIsSmooth.placeholder, MathLibDebt.lean:624-650)",
+ "premises_verified": [
+  "Representations.lean:196 opaque LieGroupRepIsSmooth, :210 axiom LieGroupRepIsSmooth.placeholder over every ρ : G →* (V →ₗ[ℂ] V), :238 LieGroupRep.smooth defaults to the axiom (checked at base d1e7780fc and on main)",
+  "docstring routes: lines 157-159 ('unfold ... into Smooth G (V →L[ℂ] V) ρ and replace the axiom with a real proof'), 190-192 ('state Continuous ρ directly'), 202; character_orthogonality hcont_ρ at 1374 with the 'will become derivable' claim at 1352 and NARRATIVE line 132",
+  "no in-tree discontinuous additive map or Hamel-basis construction (grep PhysProof/ and META/ .lean for Hamel, Basis.extend); Mathlib has no TopologicalSpace instance on ℂ →ₗ[ℂ] ℂ (#synth fails)"
+ ],
+ "files": [
+  {
+   "path": "META/s1062-lie-rep-smooth-intended-reading/LieRepContinuityReading.lean",
+   "sha256": "cdf3e0c358d8c1d44cbdb786732268b1decafa4b1bcb8085732bf41e4d29accc",
+   "lines": 721
+  },
+  {
+   "path": "META/s1062-lie-rep-smooth-intended-reading/README.md",
+   "sha256": "56fe886e2c97c6fca4412f467c16f49c5bc8def43301ebe2bd2cf9ad419c37ad",
+   "lines": 241
+  },
+  {
+   "path": "META/s1062-lie-rep-smooth-intended-reading/controls/M1RationalPartner.lean",
+   "sha256": "1ec398a22b16cd2c330e36be426a00e659597776245a899894da7c957395d591",
+   "lines": 18
+  },
+  {
+   "path": "META/s1062-lie-rep-smooth-intended-reading/controls/M2IndiscreteTopology.lean",
+   "sha256": "7636ca91db439132d862f141f433edb044bc3b0a7cd1b1bb8a12a920c5253d5a",
+   "lines": 16
+  },
+  {
+   "path": "META/s1062-lie-rep-smooth-intended-reading/controls/M3ContinuousCharacter.lean",
+   "sha256": "bc40d10745da5dfb688af0609e216f95c8400384849e2ec0ca9945f04b5727d7",
+   "lines": 19
+  },
+  {
+   "path": "META/s1062-lie-rep-smooth-intended-reading/controls/M4GuardInstrument.lean",
+   "sha256": "0423eeeb7e0ddc67357408a885c3fd5557b3b87d0cb0631e0d11af961a7dd0c9",
+   "lines": 11
+  },
+  {
+   "path": "META/s1062-lie-rep-smooth-intended-reading/controls/M5ConstantReadout.lean",
+   "sha256": "0c457e280f5293dab84af7f8a53b5fb76a51ca710ffd91abd86b94dc01f91c02",
+   "lines": 14
+  },
+  {
+   "path": "META/s1062-lie-rep-smooth-intended-reading/controls/M6GuardMsgsPin.lean",
+   "sha256": "13258e6c04dad290bbb5ce487c3a510d9ee325026cc8a73267fd54c3f7e5a240",
+   "lines": 18
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-group-rep-smooth-intended-reading-2026-11-16 META/s1062-lie-rep-smooth-intended-reading/LieRepContinuityReading.lean --olean",
+   "exit_code": 0,
+   "output_tail": "]\n'PhysProof.S1062LieRepSmooth.clm_not_contDiff_of_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062LieRepSmooth.rhoHamel_clm_not_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062LieRepSmooth.rhoHamelU_clm_not_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062LieRepSmooth.coeffContinuityReading_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062LieRepSmooth.reading_entailing_coeff_continuity_false' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062LieRepSmooth.unitary_coeffContinuityReading_false' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062LieRepSmooth.unitary_clmReading_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062LieRepSmooth.opaque_entailing_coeff_continuity_incompatible' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062LieRepSmooth.placeholder_does_not_entail_coeff_continuity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.LieGroupRepIsSmooth.placeholder]\n'PhysProof.S1062LieRepSmooth.discontinuousUnitaryLieGroupRep' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.LieGroupRepIsSmooth.placeholder]\n'PhysProof.S1062LieRepSmooth.lieGroupRep_unitary_discontinuous_exists' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.LieGroupRepIsSmooth.placeholder]",
+   "round": "repair (2026-11-18)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-group-rep-smooth-intended-reading-2026-11-16 META/s1062-lie-rep-smooth-intended-reading/controls/M1RationalPartner.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-lie-rep-smooth-intended-reading/controls/M1RationalPartner.lean:16:49: error: unsolved goals\nq : ℚ\nhq : ↑q = 2\n⊢ False",
+   "round": "repair (2026-11-18)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-group-rep-smooth-intended-reading-2026-11-16 META/s1062-lie-rep-smooth-intended-reading/controls/M2IndiscreteTopology.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-lie-rep-smooth-intended-reading/controls/M2IndiscreteTopology.lean:16:51: error: `fun_prop` was unable to prove `Continuous fun A ↦ A 1`\n\nIssues:",
+   "round": "repair (2026-11-18)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-group-rep-smooth-intended-reading-2026-11-16 META/s1062-lie-rep-smooth-intended-reading/controls/M3ContinuousCharacter.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-lie-rep-smooth-intended-reading/controls/M3ContinuousCharacter.lean:16:68: error: unsolved goals\nh : Continuous fun t ↦ ((expRep (AddMonoidHom.id ℝ)) t) 1\nthis : True\n⊢ False",
+   "round": "repair (2026-11-18)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-group-rep-smooth-intended-reading-2026-11-16 META/s1062-lie-rep-smooth-intended-reading/controls/M4GuardInstrument.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-lie-rep-smooth-intended-reading/controls/M4GuardInstrument.lean:11:0: error: assert_pure_kernel failed: 'PhysProof.S1062LieRepSmooth.placeholder_does_not_entail_coeff_continuity' depends on non-standard axiom(s) [PhysProof.LieGroupRepIsSmooth.placeholder] (only propext, Classical.choice, Quot.sound are allowed).",
+   "round": "repair (2026-11-18)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-group-rep-smooth-intended-reading-2026-11-16 META/s1062-lie-rep-smooth-intended-reading/controls/M5ConstantReadout.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-lie-rep-smooth-intended-reading/controls/M5ConstantReadout.lean:14:49: error: unsolved goals\n⊢ False",
+   "round": "repair (2026-11-18)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-group-rep-smooth-intended-reading-2026-11-16 META/s1062-lie-rep-smooth-intended-reading/controls/M6GuardMsgsPin.lean",
+   "exit_code": 1,
+   "output_tail": "'PhysProof.S1062LieRepSmooth.placeholder_does_not_entail_coeff_continuity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.LieGroupRepIsSmooth.placeholder]\nMETA/s1062-lie-rep-smooth-intended-reading/controls/M6GuardMsgsPin.lean:17:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:\n\n  info: 'PhysProof.S1062LieRepSmooth.placeholder_does_not_entail_coeff_continuity' depends on axioms: [propext,\n   Classical.choice,\n-  Quot.sound]\n+  Quot.sound,\n+  PhysProof.LieGroupRepIsSmooth.placeholder]",
+   "round": "repair (2026-11-18)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.S1062LieRepSmooth.one_sqrtTwo_linearIndepOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.one_two_not_linearIndepOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.HamelIdx": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelBasis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.idxOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.idxSqrtTwo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelBasis_idxOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelBasis_idxSqrtTwo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.idxSqrtTwo_ne_idxOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelCoord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelCoord_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelCoord_sqrt_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelCoord_rat_combination": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelF": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelF_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelF_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelF_sqrt_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelF_rat_combination": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.not_continuous_comp_hamelF": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.not_continuous_comp_hamelF_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.const_comp_hamelF_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelF_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.hamelF_not_real_homogeneous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.expChar": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.expChar_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.scalarRep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.scalarRep_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.expRep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.expRep_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.rhoHamel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.rhoHamel_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.expRep_coeff_continuous_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.real_homogeneous_of_expRep_coeff_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.expRep_id_coeff_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.rhoHamel_coeff_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.phaseRep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.phaseRep_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.phaseRep_norm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.phaseRep_inner": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.rhoHamelU": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.exp_I_ne_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.rhoHamelU_coeff_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.not_continuous_of_eval_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.rhoHamel_not_continuous_of_eval_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.rhoHamelU_not_continuous_of_eval_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.rhoHamel_continuous_indiscrete": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.eval_not_continuous_indiscrete": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.clm_not_continuous_of_coeff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.rhoHamel_clm_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.rhoHamelU_clm_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.clm_not_contDiff_of_coeff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.rhoHamel_clm_not_contDiff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.rhoHamelU_clm_not_contDiff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.coeffContinuityReading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.reading_entailing_coeff_continuity_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.unitary_coeffContinuityReading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.unitary_clmReading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.opaque_entailing_coeff_continuity_incompatible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062LieRepSmooth.placeholder_does_not_entail_coeff_continuity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieGroupRepIsSmooth.placeholder"
+  ],
+  "PhysProof.S1062LieRepSmooth.discontinuousUnitaryLieGroupRep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieGroupRepIsSmooth.placeholder"
+  ],
+  "PhysProof.S1062LieRepSmooth.lieGroupRep_unitary_discontinuous_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieGroupRepIsSmooth.placeholder"
+  ]
+ },
+ "controls": [
+  {
+   "name": "M1RationalPartner",
+   "kind": "mutant (√2 -> 2 in the independence proof)",
+   "expected": "fail: goal False unprovable from hq : ↑q = 2",
+   "observed": "exit 1: META/s1062-lie-rep-smooth-intended-reading/controls/M1RationalPartner.lean:16:49: error: unsolved goals\nq : ℚ\nhq : ↑q = 2\n⊢ False",
+   "twin": "negation proved in main file: one_two_not_linearIndepOn",
+   "observed_round": "repair (2026-11-18), against the repaired main file olean"
+  },
+  {
+   "name": "M2IndiscreteTopology",
+   "kind": "mutant (drop heval via τ = ⊤)",
+   "expected": "fail: heval at ⊤ unprovable (it is false)",
+   "observed": "exit 1: META/s1062-lie-rep-smooth-intended-reading/controls/M2IndiscreteTopology.lean:16:51: error: `fun_prop` was unable to prove `Continuous fun A ↦ A 1`\n\nIssues:",
+   "twin": "negation proved in main file: rhoHamel_continuous_indiscrete; eval_not_continuous_indiscrete",
+   "observed_round": "repair (2026-11-18), against the repaired main file olean"
+  },
+  {
+   "name": "M3ContinuousCharacter",
+   "kind": "mutant (Hamel coordinate -> id in the headline route)",
+   "expected": "fail: no contradiction, goal False stays open",
+   "observed": "exit 1: META/s1062-lie-rep-smooth-intended-reading/controls/M3ContinuousCharacter.lean:16:68: error: unsolved goals\nh : Continuous fun t ↦ ((expRep (AddMonoidHom.id ℝ)) t) 1\nthis : True\n⊢ False",
+   "twin": "negation proved in main file: expRep_id_coeff_continuous",
+   "observed_round": "repair (2026-11-18), against the repaired main file olean"
+  },
+  {
+   "name": "M4GuardInstrument",
+   "kind": "instrument (assert_pure_kernel on an axiom-using declaration)",
+   "expected": "fail: guard names PhysProof.LieGroupRepIsSmooth.placeholder",
+   "observed": "exit 1: META/s1062-lie-rep-smooth-intended-reading/controls/M4GuardInstrument.lean:11:0: error: assert_pure_kernel failed: 'PhysProof.S1062LieRepSmooth.placeholder_does_not_entail_coeff_continuity' depends on non-standard axiom(s) [PhysProof.LieGroupRepIsSmooth.placeholder] (only propext, Classical.choice, Quot.sound are allowed).",
+   "observed_round": "repair (2026-11-18), against the repaired main file olean"
+  },
+  {
+   "name": "M5ConstantReadout",
+   "kind": "mutant (drop φ 0 ≠ φ 1 with constant φ)",
+   "expected": "fail: goal 0 ≠ 0 reduces to False",
+   "observed": "exit 1: META/s1062-lie-rep-smooth-intended-reading/controls/M5ConstantReadout.lean:14:49: error: unsolved goals\n⊢ False",
+   "twin": "negation proved in main file: const_comp_hamelF_continuous",
+   "observed_round": "repair (2026-11-18), against the repaired main file olean"
+  },
+  {
+   "name": "M6GuardMsgsPin",
+   "kind": "instrument (#guard_msgs pinned to the pure-kernel list on an axiom-using declaration)",
+   "expected": "fail: #guard_msgs mismatch showing + PhysProof.LieGroupRepIsSmooth.placeholder",
+   "observed": "exit 1: META/s1062-lie-rep-smooth-intended-reading/controls/M6GuardMsgsPin.lean:17:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:\n\n  info: 'PhysProof.S1062LieRepSmooth.placeholder_does_not_entail_coeff_continuity' depends on axioms: [propext,\n   Classical.choice,",
+   "observed_round": "repair (2026-11-18), against the repaired main file olean"
+  }
+ ],
+ "declarations": [
+  "PhysProof.S1062LieRepSmooth.one_sqrtTwo_linearIndepOn",
+  "PhysProof.S1062LieRepSmooth.one_two_not_linearIndepOn",
+  "PhysProof.S1062LieRepSmooth.HamelIdx",
+  "PhysProof.S1062LieRepSmooth.hamelBasis",
+  "PhysProof.S1062LieRepSmooth.idxOne",
+  "PhysProof.S1062LieRepSmooth.idxSqrtTwo",
+  "PhysProof.S1062LieRepSmooth.hamelBasis_idxOne",
+  "PhysProof.S1062LieRepSmooth.hamelBasis_idxSqrtTwo",
+  "PhysProof.S1062LieRepSmooth.idxSqrtTwo_ne_idxOne",
+  "PhysProof.S1062LieRepSmooth.hamelCoord",
+  "PhysProof.S1062LieRepSmooth.hamelCoord_one",
+  "PhysProof.S1062LieRepSmooth.hamelCoord_sqrt_two",
+  "PhysProof.S1062LieRepSmooth.hamelCoord_rat_combination",
+  "PhysProof.S1062LieRepSmooth.hamelF",
+  "PhysProof.S1062LieRepSmooth.hamelF_apply",
+  "PhysProof.S1062LieRepSmooth.hamelF_one",
+  "PhysProof.S1062LieRepSmooth.hamelF_sqrt_two",
+  "PhysProof.S1062LieRepSmooth.hamelF_rat_combination",
+  "PhysProof.S1062LieRepSmooth.not_continuous_comp_hamelF",
+  "PhysProof.S1062LieRepSmooth.not_continuous_comp_hamelF_mul",
+  "PhysProof.S1062LieRepSmooth.const_comp_hamelF_continuous",
+  "PhysProof.S1062LieRepSmooth.hamelF_not_continuous",
+  "PhysProof.S1062LieRepSmooth.hamelF_not_real_homogeneous",
+  "PhysProof.S1062LieRepSmooth.expChar",
+  "PhysProof.S1062LieRepSmooth.expChar_apply",
+  "PhysProof.S1062LieRepSmooth.scalarRep",
+  "PhysProof.S1062LieRepSmooth.scalarRep_apply",
+  "PhysProof.S1062LieRepSmooth.expRep",
+  "PhysProof.S1062LieRepSmooth.expRep_apply",
+  "PhysProof.S1062LieRepSmooth.rhoHamel",
+  "PhysProof.S1062LieRepSmooth.rhoHamel_apply",
+  "PhysProof.S1062LieRepSmooth.expRep_coeff_continuous_iff",
+  "PhysProof.S1062LieRepSmooth.real_homogeneous_of_expRep_coeff_continuous",
+  "PhysProof.S1062LieRepSmooth.expRep_id_coeff_continuous",
+  "PhysProof.S1062LieRepSmooth.rhoHamel_coeff_not_continuous",
+  "PhysProof.S1062LieRepSmooth.phaseRep",
+  "PhysProof.S1062LieRepSmooth.phaseRep_apply",
+  "PhysProof.S1062LieRepSmooth.phaseRep_norm",
+  "PhysProof.S1062LieRepSmooth.phaseRep_inner",
+  "PhysProof.S1062LieRepSmooth.rhoHamelU",
+  "PhysProof.S1062LieRepSmooth.exp_I_ne_one",
+  "PhysProof.S1062LieRepSmooth.rhoHamelU_coeff_not_continuous",
+  "PhysProof.S1062LieRepSmooth.not_continuous_of_eval_continuous",
+  "PhysProof.S1062LieRepSmooth.rhoHamel_not_continuous_of_eval_continuous",
+  "PhysProof.S1062LieRepSmooth.rhoHamelU_not_continuous_of_eval_continuous",
+  "PhysProof.S1062LieRepSmooth.rhoHamel_continuous_indiscrete",
+  "PhysProof.S1062LieRepSmooth.eval_not_continuous_indiscrete",
+  "PhysProof.S1062LieRepSmooth.clm_not_continuous_of_coeff",
+  "PhysProof.S1062LieRepSmooth.rhoHamel_clm_not_continuous",
+  "PhysProof.S1062LieRepSmooth.rhoHamelU_clm_not_continuous",
+  "PhysProof.S1062LieRepSmooth.clm_not_contDiff_of_coeff",
+  "PhysProof.S1062LieRepSmooth.rhoHamel_clm_not_contDiff",
+  "PhysProof.S1062LieRepSmooth.rhoHamelU_clm_not_contDiff",
+  "PhysProof.S1062LieRepSmooth.coeffContinuityReading_false",
+  "PhysProof.S1062LieRepSmooth.reading_entailing_coeff_continuity_false",
+  "PhysProof.S1062LieRepSmooth.unitary_coeffContinuityReading_false",
+  "PhysProof.S1062LieRepSmooth.unitary_clmReading_false",
+  "PhysProof.S1062LieRepSmooth.opaque_entailing_coeff_continuity_incompatible",
+  "PhysProof.S1062LieRepSmooth.placeholder_does_not_entail_coeff_continuity",
+  "PhysProof.S1062LieRepSmooth.discontinuousUnitaryLieGroupRep",
+  "PhysProof.S1062LieRepSmooth.lieGroupRep_unitary_discontinuous_exists"
+ ],
+ "root_import": null,
+ "limitations": [
+  "The current axiom is NOT shown inconsistent: with the opaque left opaque the environment has the model LieGroupRepIsSmooth := True (metatheoretic, not kernel-checked). Only readings that give the opaque content entailing continuity of a matrix coefficient at G = Multiplicative ℝ, V = ℂ AND keep the axiom are refuted.",
+  "Scope of the refutation: every kernel result is about G = Multiplicative ℝ (directly, or as the witness inside the statements quantified over all topological groups). It covers every reading uniform in G, including both docstring routes, but NOT a reading that gives the opaque content only on compact (simple) groups, which is all character_orthogonality needs. Whether such a reading (README option (e)) keeps the axiom true rests on cited literature (van der Waerden 1933; the discontinuous SU(2) -> SL(2,ℂ) from a wild automorphism of ℂ), not checked.",
+  "The counterexample uses Classical.choice (Basis.extend / Zorn). In Solovay's model of ZF + DC (built from an inaccessible cardinal) every additive ℝ → ℝ is continuous, so ZF + DC cannot prove that a discontinuous ρ of this kind exists. This concerns provability, not definability: under V = L a definable (Δ¹₂) discontinuous one exists. Cited, not checked.",
+  "G = Multiplicative ℝ is a Lie group but no LieGroup / ContMDiff instance is used; smoothness is reached through continuity and through ContDiff along the chart ℝ.",
+  "The sibling placeholders LieAlgValued1FormIsSmooth.placeholder and LieAlgValued2FormIsSmooth.placeholder appear by inspection to have the same flaw; not kernel-checked.",
+  "Whether the in-tree LieGroupRep constructors (trivial, adjointRep, fundamentalRepSU, antiFundamentalRepSU, quarkColorRep, fiveBarRep) are continuous, as option (a) in the README would require, is not checked."
+ ],
+ "uncertainty": "Low for the kernel results (61 declarations elaborated against main's build; axiom report parsed and, in the repair round, re-checked identical). The literature remarks in the README (Solovay, Banach-Sierpiński, van der Waerden, Stone, Hall §3) are cited from memory without DOIs and are labelled as not checked. The proposed decision id is a suggestion; no continuity record was written (outside owned paths).",
+ "events_emitted": 12,
+ "commit_hook_note": "pre-commit printed a .sorry-db drift WARN (not a block) on the first commit; .sorry-db is outside owned paths and was not touched",
+ "repair_round": {
+  "date": "2026-11-18",
+  "reviewed_head": "cfd79c705f8fa19db2d368062dcb95aba3d03953",
+  "scope": "prose only: module header, two Part F docstrings, README, receipt. No theorem statement, proof, declaration or axiom set changed; the 61-line #print axioms report is identical to the first submission (checked by script).",
+  "fixes": [
+   {
+    "issue": "README 'no definable discontinuous ρ exists' (false under V = L)",
+    "severity": "minor",
+    "fix": "README Choice bullet now: ZF + DC cannot prove one exists (Solovay; inaccessible noted); V = L gives a definable one; receipt limitation reworded."
+   },
+   {
+    "issue": "Header 'every such reading' and README point 3 'true only under (a) or (b)' overstated the kernel scope (G = ℝ vs compact simple G); connection event omitted option (b)",
+    "severity": "minor",
+    "fix": "Header, README finding/points 2-3 and the docstrings of reading_entailing_coeff_continuity_false and opaque_entailing_coeff_continuity_incompatible now state the G = (ℝ,+) scope; option (e) (content only on compact groups, literature-dependent) added; correction event emitted."
+   },
+   {
+    "issue": "Commit 59db4247b and the 18:56:47 code event: the rational line 1 + q√2 'passes through 0' (it only accumulates there)",
+    "severity": "minor",
+    "fix": "Pushed history not rewritten. README 'Corrections' section records it and asks the integrator to write 'accumulates at 0' (and 'any continuity reading with content at G = ℝ') in the merge message; correction event emitted."
+   },
+   {
+    "issue": "19:01:37 explain event 'The kernel refutes that claim at G = R' readable as refuting the in-tree axiom",
+    "severity": "minor",
+    "fix": "Correction event: the kernel refutes the axiom only under readings entailing continuity at G = (ℝ,+); the current opaque axiom stays consistent (model True)."
+   }
+  ],
+  "events": [
+   "explain LieGroupRepIsSmooth.placeholder (scope + options correction; emitted with --plg-conf 4, a mis-scaled value on the 0-100 scale; the intended rating was about 70)",
+   "discovery LieRepContinuityReading ('accumulates at 0' and definability corrections; same --plg-conf 4 mis-scale; emit printed a SCHEMA_WARN asking for a breaks-down clause)",
+   "pattern opaque-plus-axiom (quantifier-scope lesson; --plg-conf 70 with --plg-breaks)"
+  ],
+  "merge_message_note_for_integrator": "If the merge message restates the hinge, write: the Hamel coordinate is 1 on the rational points 1 + q√2 (q ∈ ℚ), which accumulate at 0, where it is 0. Write 'any continuity reading with content at G = ℝ' rather than 'any continuity reading'."
+ }
+}
