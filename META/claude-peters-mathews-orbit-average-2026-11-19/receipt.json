@@ -8,20 +8,20 @@
  "files": [
   {
    "path": "PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean",
-   "sha256": "003dbbdc717b28ba5b9043853070ebf6ef2d3ad405479b2f59ddca0487c17927",
-   "lines": 773
+   "sha256": "f81453064be7688e44772291df05b76196adf06076f60cf1dfbee1089a1c4a33",
+   "lines": 775
   }
  ],
  "checks": [
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-peters-mathews-orbit-average-2026-11-19 PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-peters-mathews-orbit-average-2026-11-19 PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean  (repair round, after the docstring fixes)",
    "exit_code": 0,
-   "output_tail": "No warning or error lines (grep -c 'warning|error' = 0); output is the #check lines only. Last lines:\nPhysProof.PetersMathewsOrbitAverage.orbitAverageLuminosity_lt_angleAverage {G c m1 m2 a e : ℝ} (hG : 0 < G) (hc : 0 < c)\n  (hm1 : 0 < m1) (hm2 : 0 < m2) (ha : 0 < a) (he0 : e ≠ 0) (he : e ^ 2 < 1) :\n  orbitAverageLuminosity G c m1 m2 a e < (∫ (φ : ℝ) in 0..2 * π, petersMathewsLuminosity G c m1 m2 a e φ) / (2 * π)"
+   "output_tail": "No warning or error lines (grep -ciE 'warning|error' = 0); output is the #check lines only. Last lines:\nPhysProof.PetersMathewsOrbitAverage.orbitAverageLuminosity_lt_angleAverage {G c m1 m2 a e : ℝ} (hG : 0 < G) (hc : 0 < c)\n  (hm1 : 0 < m1) (hm2 : 0 < m2) (ha : 0 < a) (he0 : e ≠ 0) (he : e ^ 2 < 1) :\n  orbitAverageLuminosity G c m1 m2 a e < (∫ (φ : ℝ) in 0..2 * π, petersMathewsLuminosity G c m1 m2 a e φ) / (2 * π)"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-peters-mathews-orbit-average-2026-11-19 .scratch-work/AX.lean  (scratch copy of the module plus #print axioms for all 18 theorems)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-peters-mathews-orbit-average-2026-11-19 .scratch-work/AX2.lean  (scratch copy of the repaired module plus #print axioms for all 18 theorems)",
    "exit_code": 0,
-   "output_tail": "every theorem: [propext, Classical.choice, Quot.sound]; see axioms"
+   "output_tail": "18 'depends on axioms' lines, each [propext, Classical.choice, Quot.sound]; no warning or error lines"
   }
  ],
  "axioms": {
@@ -218,6 +218,28 @@
   "The eccentricity e is the instantaneous value at time t; its own evolution (Peters 1964, named for context only, not read) does not enter Pdot because E depends on a alone."
  ],
  "uncertainty": "Low for the kernel content: the module checks with exit 0 and no warning lines, and all 18 theorems are guarded pure (propext, Classical.choice, Quot.sound). The polynomial identities were cross-checked with exact rational arithmetic at e = 1/3, 1/2, 9/10, and the angle integral by numerical quadrature at e = 0.3, 0.617134, 0.9 (errors at most 1.2e-13). The physical reading depends on the cited luminosity and on Kepler mechanics. The PM63 equation numbers rest on one secondary source.",
- "events_emitted": 12,
- "events_note": "Counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation id claude-peters-mathews-orbit-average-2026-11-19: strategy, code, insight x2, discovery x2, proved, figure (auto-emitted with proved), explain (depth 1), connection (depth 1), struggle (depth 1, emit.sh warns the type is deprecated), pattern. Two early events name the pre-rename identifiers pmOrbitAverageLuminosity_eq and orbitAverage_lt_uniformAngleAverage; the proved event gives the final names."
+ "events_emitted": 15,
+ "events_note": "Counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation id claude-peters-mathews-orbit-average-2026-11-19: 12 from the first round (strategy, code, insight x2, discovery x2, proved, figure auto-emitted with proved, explain depth 1, connection depth 1, struggle depth 1, pattern) and 3 from the repair round (discovery on the PLAIN-text conflation; explain correcting the clock-correction wording of the 06:58 insight and of commit 8efd69fe2; explain correcting the 0.998 'lab' wording of the 07:12 connection event). Two early first-round events name the pre-rename identifiers pmOrbitAverageLuminosity_eq and orbitAverage_lt_uniformAngleAverage; the proved event gives the final names.",
+ "repair_round": {
+  "reviewed_issues": [
+   {
+    "issue": "PLAIN block said the polynomial 1 + 73/24 e² + 37/96 e⁴ makes Hulse-Taylor radiate about twelve times a circular orbit; at e = 0.6171340 the polynomial is 2.2143 and the 11.857 is the full f(e) including (1 - e²)^(-7/2) = 5.3546",
+    "fix": "PLAIN now names f(e) = (1 + 73/24 e² + 37/96 e⁴)/(1 - e²)^(7/2), compares with a circular orbit of the same period, and states the 2.2 x 5.4 split"
+   },
+   {
+    "issue": "@dashboard desc called the polynomial the Kepler-weighted average of P(φ)",
+    "fix": "desc now reads: Kepler-weighted average of P(φ) = (32/5)K·f(e), f = (1 + 73/24 e² + 37/96 e⁴)(1 - e²)^(-7/2)"
+   },
+   {
+    "issue": "commit 8efd69fe2 subject (\"Hulse-Taylor's 73/24 is a clock correction\") and two live-feed events overstated: the clock weight supplies only (1 - e²)^(3/2), uniform-angle averaging gives 181/24 at order e², and the 0.9983 observed/GR ratio is an astronomical result testing the whole chain, not the balance alone and not a lab number",
+    "fix": "No history rewrite (no rebase or force-push allowed). Two correction events emitted (explain, 2026-11-19T08:20). The integrator should use a precise merge subject, e.g. \"f(e) as the Kepler-weighted orbit average of the cited Peters-Mathews luminosity\"."
+   },
+   {
+    "issue": "(found while repairing) docstring of hulseTaylor_mutant_enhancement_gt said the bracket \"pins the coefficient\", a claim about all coefficients proved for one mutant",
+    "fix": "now says the bracket rules out this mutant"
+   }
+  ],
+  "statements_changed": false,
+  "note": "Only comments and docstrings changed; every theorem statement and proof is byte-identical to commit 291d80b69."
+ }
 }

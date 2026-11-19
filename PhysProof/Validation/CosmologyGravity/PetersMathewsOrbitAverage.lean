@@ -6,7 +6,7 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: precision_gr_test, classical_and_pta_test
-desc: The eccentricity factor 1 + 73/24 e² + 37/96 e⁴ as the Kepler-weighted average of P(φ).
+desc: Kepler-weighted average of P(φ) = (32/5)K·f(e), f = (1 + 73/24 e² + 37/96 e⁴)(1 − e²)^(−7/2).
 relevance: Turns the transcribed f(e) behind the Hulse–Taylor Ṗ_b into a computed orbit average.
 diffRationale: cos^k moments by Mathlib's reduction formula; an arctan primitive; rpow algebra.
 ref: P. C. Peters & J. Mathews, Phys. Rev. 131, 435 (1963)
@@ -29,11 +29,13 @@ partner, and very little while it drifts at the far end. To get the average outp
 simply average over the angle around the orbit, because the star does not spend equal time at
 every angle: Kepler's second law says it sweeps equal areas in equal times, so it rushes through
 the close passage. This file weights each angle by the time actually spent there and adds up the
-output exactly. The famous eccentricity factor 1 + 73/24 e² + 37/96 e⁴, which makes the
-Hulse–Taylor pulsar radiate about twelve times more than a circular orbit would, comes out of that
-sum. Averaging by angle alone gives a larger, wrong answer, and the file proves that too. Then
-the energy lost per orbit is turned into the rate at which the orbital period shrinks, using
-Kepler's rule linking the energy of an orbit to its period.
+output exactly. The famous eccentricity factor f(e) = (1 + 73/24 e² + 37/96 e⁴)/(1 − e²)^(7/2),
+which makes the Hulse–Taylor pulsar radiate about twelve times more than a circular orbit with
+the same period would, comes out of that sum. At the pulsar's eccentricity the polynomial alone
+is about 2.2; the power of (1 − e²) supplies the other factor of about 5.4. Averaging by angle
+alone gives a larger, wrong answer, and the file proves that too. Then the energy lost per orbit
+is turned into the rate at which the orbital period shrinks, using Kepler's rule linking the
+energy of an orbit to its period.
 confidence: 78
 breaks: The output formula, Kepler's laws and the energy-loss balance are cited, not derived here.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -640,7 +642,7 @@ theorem petersMathews_angle_integral_ne_mutant {e : ℝ} (he : e ≠ 0) :
 
 /-- **Mutant control on the Hulse–Taylor bracket.** With `73/12` in place of `73/24`, the
     factor at the WH2016 eccentricity exceeds `18`, above the upper edge `11.8568366881705` of
-    `hulseTaylor_enhancement_bounds`. The bracket therefore pins the coefficient. -/
+    `hulseTaylor_enhancement_bounds`. The bracket therefore rules out this mutant. -/
 theorem hulseTaylor_mutant_enhancement_gt :
     (118568366881705 / 10 ^ 13 : ℝ) < 18 ∧
       18 < (1 + 73 / 12 * hulseTaylorEcc ^ 2 + 37 / 96 * hulseTaylorEcc ^ 4) /
