@@ -34,12 +34,17 @@ import svg_physics_common as C  # noqa: E402
 def _content_for(entry, target, level, unblock_hint, diff_hint):
     """Build the (badge, kicker, primary, secondary, domain, …) content for a level.
 
-    Every level carries `decl` (the per-theorem seed), `principle` (the plain-
-    language "why", from svg_physics_common.principle_for) and `difficulty` so
-    the strip composer can render a unique, principle-teaching, honesty-scaled
-    motif. The intuitive level surfaces the principle as its caption; the other
-    levels keep their symbolic/locator caption and the principle rides the
-    [EXPLAIN] payload (via the intuitive content) so the feed's "?" reveals it.
+    Every level carries `decl` (the per-theorem seed) and `difficulty`, which
+    with the domain and the badge's tone set the strip's motif, and
+    `principle`, the caption line from svg_physics_common.principle_for: the
+    domain's textbook principle, a line naming the subject ("about the mass
+    gap: …") when one of its keywords matches (`reflection` only in the qft
+    and functional_integral domains) or the domain is `info`, or the
+    no-summary fallback for the `frontier` domain and unknown domains.
+    render_strip draws that line as the italic caption row at every level and
+    viewport; the levels differ in kicker and secondary line. The --explain
+    payload built in main() carries the name, locator, proof kind and
+    difficulty, not the principle.
     """
     if entry:
         decl = entry.get("decl_name") or target
