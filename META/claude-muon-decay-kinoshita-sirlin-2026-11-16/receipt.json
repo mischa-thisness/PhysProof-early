@@ -306,5 +306,9 @@
   "phaseSpaceF_zero uses Lean's log 0 = 0; the limit x^2 ln x -> 0 is stated in prose only."
  ],
  "uncertainty": "Low. All numeric claims rechecked in Python Decimal (ratio 0.99999440, no-loop 1.0042160, no-phase-space 1.0001815, tree 1.0044038, residual -7.62e-28 MeV^-4) and kernel-checked with margins >= 1.6e-7 in the ratio. Integration notes: the integrator adds the root import; dashboard/src/data/glossary-coverage.json module_inventory may need this module registered for the glossary-coverage gate (outside my owned paths).",
- "events_emitted": 0
+ "events_emitted": 9,
+ "events_note": "9 live-feed events (strategy, insight, code, discovery, explain d1, connection d1, pattern, struggle d1, proved). emit.sh printed SCHEMA_WARN that type 'struggle' is deprecated in favour of 'stuck'; the event was still logged.",
+ "commits": [
+  "6eee067b36d9b70b81beac4f86dc131083ddd5bf (module + interim receipt)"
+ ]
 }
