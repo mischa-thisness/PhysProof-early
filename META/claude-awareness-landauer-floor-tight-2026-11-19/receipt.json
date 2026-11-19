@@ -8,30 +8,36 @@
  "files": [
   {
    "path": "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean",
-   "sha256": "ed7ed6749a9fd4c5fa199d1a0092f99cf730e3b65e28e8609b462ca168f801f9",
-   "lines": 786
+   "sha256": "c67d1a58c5efcc7ecdd04134cccd5239c0442bfc320c699a90ea280f1285caf7",
+   "lines": 794
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean",
+   "round": "review round 2 (lean-check.sh now passes -Dweak.linter.mathlibStandardSet=true)",
    "exit_code": 0,
-   "output_tail": "          0 < Real.log 2 - E / (↑kB_J_per_K * T) ∧ Real.log 2 - E / (↑kB_J_per_K * T) ≤ residualEntropy T H U\n@swap_heat_tendsto_atTop : ∀ {T : ℝ},\n  0 < T → Tendsto (fun ε ↦ erasureHeat T (ε • qubitHamiltonian) (swapUnitary (Fin 2))) atTop atTop\nswap_pureBath_residual_zero : Sᵥₙ (finalState (swapUnitary (Fin 2)) MState.uniform pureBath).traceRight = 0\n(no errors, no warnings; repair round, after adding swap_pureBath_residual_zero)"
+   "output_lines": 33,
+   "warning_lines": 0,
+   "error_lines": 0,
+   "output_tail": "          0 < Real.log 2 - E / (↑kB_J_per_K * T) ∧ Real.log 2 - E / (↑kB_J_per_K * T) ≤ residualEntropy T H U\n@swap_heat_tendsto_atTop : ∀ {T : ℝ},\n  0 < T → Tendsto (fun ε ↦ erasureHeat T (ε • qubitHamiltonian) (swapUnitary (Fin 2))) atTop atTop\nswap_pureBath_residual_zero : Sᵥₙ (finalState (swapUnitary (Fin 2)) MState.uniform pureBath).traceRight = 0\n(review round 2: the output has no warning lines and no error lines; all 33 lines are the module's own #check output)"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Axioms.lean  (untracked copy of the module with '#print axioms' for each of the 55 assert_pure_kernel-guarded declarations appended)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Axioms.lean  (review round 2: untracked copy of the current module with '#print axioms' for each of the 55 assert_pure_kernel-guarded declarations appended)",
    "exit_code": 0,
-   "output_tail": "'PhysProof.Awareness.bracketGap_not_accounted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Awareness.dominates_all_floors_not_landauerAccounted' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+   "output_tail": "'PhysProof.Awareness.bracketGap_not_accounted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Awareness.dominates_all_floors_not_landauerAccounted' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n(55 'depends on axioms' lines, each exactly [propext, Classical.choice, Quot.sound]; no sorryAx)"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Mutants.lean  (first round: untracked copy of the module, #check/guard tail replaced by five mutant examples M1-M5)",
    "exit_code": 1,
-   "output_tail": ".scratch-work/Mutants.lean:695:2: error: linarith failed to find a contradiction\na✝ : 0 < ↑kB_J_per_K * 295 * Real.log 2\n⊢ False\nfailed\n.scratch-work/Mutants.lean:699:24: error: unsolved goals\n⊢ False\n.scratch-work/Mutants.lean:703:30: error: unsolved goals\n⊢ 0 < 0\n.scratch-work/Mutants.lean:709:4: error: unsolved goals\n⊢ False\n.scratch-work/Mutants.lean:714:38: error: unsolved goals\n⊢ False"
+   "output_tail": ".scratch-work/Mutants.lean:695:2: error: linarith failed to find a contradiction\na✝ : 0 < ↑kB_J_per_K * 295 * Real.log 2\n⊢ False\nfailed\n.scratch-work/Mutants.lean:699:24: error: unsolved goals\n⊢ False\n.scratch-work/Mutants.lean:703:30: error: unsolved goals\n⊢ 0 < 0\n.scratch-work/Mutants.lean:709:4: error: unsolved goals\n⊢ False\n.scratch-work/Mutants.lean:714:38: error: unsolved goals\n⊢ False",
+   "round": "earlier round (statements unchanged since; kept for the mutant record)"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Mutants2.lean  (repair round: untracked copy of the module with mutant M6 appended)",
    "exit_code": 1,
-   "output_tail": ".scratch-work/Mutants2.lean:787:91: error: unsolved goals\n⊢ 0 < 0"
+   "output_tail": ".scratch-work/Mutants2.lean:787:91: error: unsolved goals\n⊢ 0 < 0",
+   "round": "earlier round (statements unchanged since; kept for the mutant record)"
   }
  ],
  "axioms": {
@@ -463,8 +469,8 @@
   "swap_residual_entropy_tendsto_zero is proved for beta > 0; beta = 0 is refuted; beta < 0 is not treated.",
   "The A2Rich declared budget remains a declaration; whether a physical machine dissipates it is outside the kernel."
  ],
- "uncertainty": "Low for the Lean content: the module elaborates against main's build at base 1b787c6a0 with no errors or warnings, and all 55 guarded declarations print only propext, Classical.choice, Quot.sound. One upstream lemma is used for the rank argument: PosDef_traceRight (QuantumInfo/Finite/Entropy/SSA.lean), whose #print axioms is also clean, and it is already in main's import closure via QuantumLandauerErasure. swap_heat_eq ends in a non-terminal simp followed by unfold/ring, which could break under an upstream simp-set change. The physical reading (floors vs achievable heat) is stated in the docstrings and backed by swap_heat_tendsto_atTop.",
- "events_emitted": 14,
+ "uncertainty": "Low for the Lean content: the module elaborates against main's build at base 1b787c6a0 with no errors and, under the mathlibStandardSet linters, no warnings, and all 55 guarded declarations print only propext, Classical.choice, Quot.sound. One upstream lemma is used for the rank argument: PosDef_traceRight (QuantumInfo/Finite/Entropy/SSA.lean), whose #print axioms is also clean, and it is already in main's import closure via QuantumLandauerErasure. swap_heat_eq now uses a pinned simp only before unfold/ring (review round 2), so an upstream simp-set change no longer reaches it. The physical reading (floors vs achievable heat) is stated in the docstrings and backed by swap_heat_tendsto_atTop.",
+ "events_emitted": 16,
  "integrator_notes": [
   "Stale record on landing: PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean:9 (dashboard relevance line) says the residual-entropy rank argument is 'stated in the docstring of quantum_landauer_qubit, not formalized'. This module formalizes it (PhysProof.Awareness.finalState_traceRight_posDef, PhysProof.Awareness.residualEntropy_pos). That record should cross-reference PhysProof.Awareness.residualEntropy_pos once this lands. The docstring at QuantumLandauerErasure.lean:383-384 ('not formalized here') stays literally true. Not edited here: that file is outside this task's owned paths.",
   "Root import: PhysProof.Foundations.Awareness.ThermoQuantumLandauer (not added to PhysProof.lean by the worker)."
@@ -477,5 +483,51 @@
    "claims/minor: earlier summary said every mutant was rejected 'at the false claim'. M2 and M5 are rejected at the false side condition (0 < -1, 0 < 0) when the theorem is applied; the in-file negations upper_bound_fails_negative_temperature and swap_residual_needs_pos_beta refute those claims directly. Receipt wording kept as 'rejected at the false side condition'."
   ],
   "statements_changed": "none; one control theorem added (55 declarations, was 54)"
+ },
+ "superseded_checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean",
+   "exit_code": 0,
+   "output_tail": "          0 < Real.log 2 - E / (↑kB_J_per_K * T) ∧ Real.log 2 - E / (↑kB_J_per_K * T) ≤ residualEntropy T H U\n@swap_heat_tendsto_atTop : ∀ {T : ℝ},\n  0 < T → Tendsto (fun ε ↦ erasureHeat T (ε • qubitHamiltonian) (swapUnitary (Fin 2))) atTop atTop\nswap_pureBath_residual_zero : Sᵥₙ (finalState (swapUnitary (Fin 2)) MState.uniform pureBath).traceRight = 0\n(no errors, no warnings; repair round, after adding swap_pureBath_residual_zero)",
+   "note": "repair round, at ffdc3d7a0, before lean-check.sh applied weak.linter.mathlibStandardSet. Its 'no errors, no warnings' held for that check only: the same proofs under the linter set give 3 warnings (measured on the file with only the two round-2 prose edits applied, so line numbers there are +5; see review_round_2)."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Axioms.lean  (untracked copy of the module with '#print axioms' for each of the 55 assert_pure_kernel-guarded declarations appended)",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.Awareness.bracketGap_not_accounted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Awareness.dominates_all_floors_not_landauerAccounted' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "note": "repair round, at ffdc3d7a0; rerun in review round 2 on the current file, same result"
+  }
+ ],
+ "events_emitted_measured": {
+  "source": "/home/mischa/projects/PhysProof/JOURNAL/events/1062, files whose investigation_id is claude-awareness-landauer-floor-tight-2026-11-19",
+  "count": 16,
+  "note": "15 before review round 2 (the repair-round receipt said 14, an undercount), plus one correction event (discovery, target LandauerErasure_classical_twin, 2026-11-19T05:42:03Z)"
+ },
+ "review_round_2": {
+  "base_head": "ffdc3d7a0f81fa85dbd08962e217efe799f08f29",
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "NARRATIVE (lines 58-64 at ffdc3d7a0) glossed approximate_erasure_reachable and fair_bit_attainable_errors together as 'a swap with a two-level Gibbs bath reaches every error in (0, 1)' and said the module proves the quantum analogues of 'those two halves'. The module has no exact-attainment theorem; it proves only the analogue of approximate_erasure_reachable (swap_residual_entropy_tendsto_zero).",
+    "fix": "NARRATIVE reworded (now lines 58-69): the three classical results get separate glosses (approximate_erasure_reachable: errors arbitrarily close to 0; fair_bit_attainable_errors: attainable errors exactly (0, 1)); the module is said to prove analogues of the first two only, residualEntropy_pos for exact_erasure_impossible_finite_bath (rank in place of support) and swap_residual_entropy_tendsto_zero for approximate_erasure_reachable; and it now says the exact attainment in fair_bit_attainable_errors has no quantum counterpart here. The same pairing had gone to the live feed in the repair-round connection event (target LandauerErasure_classical_twin, 2026-11-19T05:14:56Z); events cannot be edited, so one correction event was emitted (discovery, same target, 2026-11-19T05:42:03Z, 492 characters, plg-conf 70). The repair commit message ffdc3d7a0 lists the three classical names as citations only and makes no attainment claim, so it needs no correction."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "Module docstring Main results bullet for residualEntropy_pos / quantumErasureFloor_lt_kTln2 / landauer_floor_not_attained read '... every real T, so every floor is strictly below k_B T ln 2', letting the strict bound inherit 'every real T'. That is false at T = 0 (floor = k_B T ln 2 = 0) and at T < 0 (upper_bound_fails_negative_temperature); both cited theorems carry (hT : 0 < T).",
+    "fix": "Bullet now reads '... every real `T`; hence, at `T > 0`, every floor is strictly below `k_B T ln 2` and the supremum is not a maximum.' The theorem docstrings were already correct and are unchanged."
+   },
+   {
+    "lens": "lint (task rule: fix every warning the linter-set check reports)",
+    "severity": "style",
+    "issue": "With weak.linter.mathlibStandardSet the check on ffdc3d7a0 reported 3 warnings: `show` changing the goal at line 369 (Sᵥₙ_pos_of_posDef_qubit) and at line 668 (bracketGap_dominates_all_floors), and a flexible `simp [ProbDistribution.uniform_def, qubitWeight]` followed by `unfold` at line 515 (swap_heat_eq).",
+    "fix": "Both `show` became `change`; the flexible simp became `simp only [qubitWeight, ...]` (the lemma list simp? suggested, plus qubitWeight, which the suggestion omitted and the following unfold needs). Tactic-only edits; no statement changed. The check now prints no warning lines."
+   }
+  ],
+  "statements_changed": "none",
+  "sorry_added": 0,
+  "declarations": 55,
+  "long_lines_note": "The only lines over 100 characters are in the leading comment blocks (dashboard header, PLAIN, REFERENCES), unchanged from earlier rounds; the file sets linter.style.longLine false, as 266 files in main do, and the check reports no long-line warning. All Lean code lines are within 100 characters."
  }
 }

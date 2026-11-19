@@ -57,11 +57,16 @@ entropy.
 
 The classical counterpart is already in the tree, in LandauerErasure.lean:
 exact_erasure_impossible_finite_bath (a full-support bit keeps full support
-after any bijection against a Gibbs bath) and approximate_erasure_reachable
-and fair_bit_attainable_errors (a swap with a two-level Gibbs bath reaches
-every error in (0, 1)). This module proves the quantum analogues of those two
-halves, for the von Neumann entropy floor of a unitary erasure, with the
-rank argument in place of the support argument.
+after any bijection against a Gibbs bath), approximate_erasure_reachable (a
+swap with a two-level Gibbs bath reaches errors arbitrarily close to 0) and
+fair_bit_attainable_errors (the attainable errors are exactly (0, 1)). This
+module proves the quantum analogues of the first two, for the von Neumann
+entropy floor of a unitary erasure: residualEntropy_pos for
+exact_erasure_impossible_finite_bath, with the rank argument in place of the
+support argument, and swap_residual_entropy_tendsto_zero for
+approximate_erasure_reachable. The exact attainment of every value in
+fair_bit_attainable_errors has no quantum counterpart here: no theorem in this
+module says which residual entropies are attained exactly.
 
 Everything rests on the wave-2 bound and so inherits its scope: finite
 dimension, a product initial state, a fixed bath Hamiltonian, heat as the
@@ -119,8 +124,8 @@ of `H`. The supremum is not attained: `S(ρ'_S) > 0` for every protocol.
 * `landauer_floor_isLUB` — `IsLUB (erasureFloors T) (k_B T ln 2)` for `T > 0`.
 * `residualEntropy_pos`, `quantumErasureFloor_lt_kTln2`,
   `landauer_floor_not_attained` — the residual entropy is strictly positive for
-  every protocol, every finite bath and every real `T`, so every floor is
-  strictly below `k_B T ln 2` and the supremum is not a maximum.
+  every protocol, every finite bath and every real `T`; hence, at `T > 0`,
+  every floor is strictly below `k_B T ln 2` and the supremum is not a maximum.
 * `landauer_real_iff_dominates_all_floors` — `k_B T ln 2 ≤ E` iff `E` is at
   least every floor (`T > 0`).
 * `LandauerAccounted.dominates_all_floors` — the ℚ-bracketed A2Rich predicate
@@ -366,7 +371,7 @@ theorem Sᵥₙ_pos_of_posDef_qubit (σ : MState (Fin 2)) (h : σ.M.mat.PosDef) 
   have h1 : 0 < σ.M.H.eigenvalues 1 := h.eigenvalues_pos 1
   have key : ∀ x : ℝ, 0 < x → x < 1 → 0 < Real.negMulLog x := fun x hx0 hx1 => by
     have := Real.mul_log_neg hx0 hx1
-    show 0 < -x * Real.log x
+    change 0 < -x * Real.log x
     linarith [neg_mul x (Real.log x)]
   rw [hS, Fin.sum_univ_two]
   exact add_pos (key _ h0 (by linarith)) (key _ h1 (by linarith))
@@ -512,7 +517,10 @@ theorem swap_heat_eq (T ε : ℝ) :
     HermitianMat.inner_smul_right, HermitianMat.inner_smul_right, gibbs_qubit_M,
     MState.uniform, MState.coe_ofClassical, qubitHamiltonian, inner_diagonal_diagonal,
     inner_diagonal_diagonal, Fin.sum_univ_two, Fin.sum_univ_two]
-  simp [ProbDistribution.uniform_def, qubitWeight]
+  simp only [qubitWeight, Fin.isValue, ProbDistribution.uniform_def, Finset.card_univ,
+    Fintype.card_fin, Nat.cast_ofNat, one_div, Matrix.cons_val_zero, mul_zero,
+    Matrix.cons_val_one, Matrix.cons_val_fin_one, mul_one, zero_add, Nat.succ_eq_add_one,
+    Nat.reduceAdd, Real.exp_zero]
   unfold qubitHamiltonian
   ring
 
@@ -665,7 +673,7 @@ theorem bracketGap_dominates_all_floors (n : ℕ) (H : HermitianMat (Fin (n + 1)
       (bracketGapAccounting.energyPerErasure_J : ℝ) := by
   refine (landauer_real_iff_dominates_all_floors
     (show (0 : ℝ) < ((295 : ℚ) : ℝ) by norm_num) _).mp ?_ n H U
-  show (kB_J_per_K : ℝ) * ((295 : ℚ) : ℝ) * Real.log 2 ≤
+  change (kB_J_per_K : ℝ) * ((295 : ℚ) : ℝ) * Real.log 2 ≤
     ((kB_J_per_K * 295 * (6931471807 / 10 ^ 10) : ℚ) : ℝ)
   push_cast
   exact mul_le_mul_of_nonneg_left log_two_lt_6931471807.le
