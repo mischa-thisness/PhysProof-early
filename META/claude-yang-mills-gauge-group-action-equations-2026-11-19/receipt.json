@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Physics/Classical/YangMillsGaugeGroupAction.lean",
-   "sha256": "536afc733c1c593ef08b4750e687642e865bac8520b4ec33d607fedec93fe758",
-   "lines": 1144
+   "sha256": "0c5d3a3ad598f1618bfe7cb94eeb939346b758b634192ba7303457c7afe1b12d",
+   "lines": 1215
   }
  ],
  "root_import": "PhysProof.Physics.Classical.YangMillsGaugeGroupAction",
@@ -17,17 +17,22 @@
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-yang-mills-gauge-group-action-equations-2026-11-19 PhysProof/Physics/Classical/YangMillsGaugeGroupAction.lean --olean",
    "exit_code": 0,
-   "output_tail": "no errors, no warnings; output is the #check lines only. Last lines: fundamental_not_covariant_without_unitarity : fundamentalCovariantDerivative |     (matrixGaugeTransform (fun x ↦ twoId) ⋯ su2Field) (fun x ↦ twoId.mulVec ![1, 0]) 0 0 ≠ |   twoId.mulVec (fundamentalCovariantDerivative su2Field (fun x ↦ ![1, 0]) 0 0)"
+   "output_tail": "repair round: no errors, no warnings; output is the #check lines only (now including trace_fderiv_mul_star_eq_zero_of_det_const and matrixGaugeTransform_trace_of_det_const). Last lines: fundamental_not_covariant_without_unitarity : fundamentalCovariantDerivative |     (matrixGaugeTransform (fun x ↦ twoId) ⋯ su2Field) (fun x ↦ twoId.mulVec ![1, 0]) 0 0 ≠ |   twoId.mulVec (fundamentalCovariantDerivative su2Field (fun x ↦ ![1, 0]) 0 0)"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-yang-mills-gauge-group-action-equations-2026-11-19 .scratch-work/AxiomsGGA.lean  (untracked scratch file: #print axioms for all 68 declarations, importing the module through the --olean overlay)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-yang-mills-gauge-group-action-equations-2026-11-19 .scratch-work/repair/AxiomsRepair.lean  (untracked scratch file: #print axioms for all 72 declarations, importing the module through the --olean overlay)",
    "exit_code": 0,
-   "output_tail": "68 of 68 declarations: depends on axioms: [propext, Classical.choice, Quot.sound]. First line: 'PhysProof.YangMillsGaugeGroupAction.gaugeField_ext' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   "output_tail": "72 of 72 declarations: depends on axioms: [propext, Classical.choice, Quot.sound]; none uses a project axiom. Includes the four declarations added in the repair round."
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-yang-mills-gauge-group-action-equations-2026-11-19 .scratch-work/MutantsGGA.lean  (untracked scratch file: two false variants of unitaryGaugeTransform_mul, proved by the same script)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-yang-mills-gauge-group-action-equations-2026-11-19 .scratch-work/MutantsGGA.lean  (untracked scratch file: two false variants of unitaryGaugeTransform_mul, proved by the same script; re-run in the repair round)",
    "exit_code": 1,
-   "output_tail": ".scratch-work/MutantsGGA.lean:12:70: error: unsolved goals | .scratch-work/MutantsGGA.lean:27:70: error: unsolved goals | mutant 1 (unitarity of g1 dropped) leaves abel with fderiv g2 * star g2 against fderiv g2 * (g1 * (star g1 * star g2)); mutant 2 (order g1 g2) leaves every term with g1 and g2 swapped. Both statements elaborate; the failures are at the false claim, not at a type error."
+   "output_tail": ".scratch-work/MutantsGGA.lean:12:70: error: unsolved goals | .scratch-work/MutantsGGA.lean:27:70: error: unsolved goals | mutant 1 (unitarity of g1 dropped) and mutant 2 (order g1 g2) fail at the false claim, not at a type error (unchanged from the first round)."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-yang-mills-gauge-group-action-equations-2026-11-19 .scratch-work/repair/MutantDetConst.lean  (untracked scratch file: kernel refutation of the trace law with the constant-determinant hypothesis dropped, plus a mutant that applies the law to the phase frame)",
+   "exit_code": 1,
+   "output_tail": "'refute_trace_law_without_det_const' depends on axioms: [propext, Classical.choice, Quot.sound] | .scratch-work/repair/MutantDetConst.lean:27:16: error: Type mismatch | rfl | has type | ?m.32 = ?m.32 | but is expected to have type | (phaseFrame x✝¹).det = (phaseFrame x✝).det"
   },
   {
    "command": "grep -rn isYangMillsSolution /home/mischa/projects/PhysProof/PhysProof (before writing)",
@@ -132,6 +137,16 @@
    "Quot.sound"
   ],
   "trace_fderiv_mul_star_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "trace_fderiv_mul_star_eq_zero_of_det_const": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "matrixGaugeTransform_trace_of_det_const": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -321,6 +336,16 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "iId_mem_unitaryGroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "iId_det": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "phaseFrame": [
    "propext",
    "Classical.choice",
@@ -398,6 +423,8 @@
   "matrixGaugeTransform_skewAdjoint",
   "isYangMillsSolution_matrixGaugeTransform_iff",
   "trace_fderiv_mul_star_eq_zero",
+  "trace_fderiv_mul_star_eq_zero_of_det_const",
+  "matrixGaugeTransform_trace_of_det_const",
   "matrixGaugeTransform_trace",
   "matrixGaugeTransform_mem_su",
   "mulVecCLM",
@@ -435,6 +462,8 @@
   "pureGauge_rotFrame_value",
   "pureGauge_rotFrame_ne_zero",
   "iId",
+  "iId_mem_unitaryGroup",
+  "iId_det",
   "phaseFrame",
   "phaseFrame_contDiff",
   "phaseFrame_mem_unitaryGroup",
@@ -480,9 +509,21 @@
   },
   {
    "name": "trace_ne_zero_for_U2_phase / trace_fails_for_U2_phase / phaseFrame_not_mem_specialUnitaryGroup",
-   "kind": "mutant: SU(2) weakened to U(2) in the trace law",
-   "expected": "tracelessness fails for a U(2)-valued gauge with non-constant determinant",
-   "observed": "phaseFrame = e^{ix0}*1 is U(2)-valued, not SU(2)-valued (det = -1 at x0 = pi/2), and tr A'_0(0) = -2i for A = 0"
+   "kind": "mutant: constant determinant weakened to U(2)-valuedness in the trace law",
+   "expected": "tracelessness fails for a U(2)-valued gauge whose determinant varies",
+   "observed": "phaseFrame = e^{ix0}*1 is U(2)-valued, not SU(2)-valued (det = -1 at x0 = pi/2; det = e^{2ix0} varies), and tr A'_0(0) = -2i for A = 0. This shows U(n)-valuedness alone is not enough; it does not show det g = 1 is necessary (see the i*1 positive control)."
+  },
+  {
+   "name": "iId positive control (example) / iId_mem_unitaryGroup / iId_det",
+   "kind": "positive control: the constant-determinant hypothesis is not det = 1 in disguise",
+   "expected": "the trace law applies to a U(2)-valued gauge with determinant different from 1",
+   "observed": "the constant gauge i*1 is in U(2) with det = -1 (iId_det), and an in-file example applies matrixGaugeTransform_trace_of_det_const to it (elaborates; exit 0)"
+  },
+  {
+   "name": "refute_trace_law_without_det_const / mutant_phaseFrame_trace (MutantDetConst.lean)",
+   "kind": "semantic refutation + mutant: drop hdet in matrixGaugeTransform_trace_of_det_const",
+   "expected": "the variant for every analytic U(2)-valued g is false, and the law cannot be applied to the phase frame",
+   "observed": "the negation of the hdet-dropped statement is kernel-proved (axioms propext, Classical.choice, Quot.sound) from trace_ne_zero_for_U2_phase; applying the law to phaseFrame fails exactly at hdet: 'Type mismatch rfl ... expected (phaseFrame x).det = (phaseFrame y).det' (exit 1)"
   },
   {
    "name": "fundamental_not_covariant_without_unitarity / fundamental_fails_without_unitarity",
@@ -513,13 +554,14 @@
   "Analytic gauge functions only (GaugeField.smooth is ContDiff R top, i.e. analytic in current Mathlib); inherited from YangMillsMatrixGaugeCovariance.",
   "Flat R^4, one global trivialisation; no bundle, no patching.",
   "isYangMillsSolution is the in-tree Euclidean index sum sum_mu D_mu F_{mu nu} = 0 (no Minkowski metric); only its gauge covariance is proved, plus pure gauges as solutions and su2Field as a non-solution. No existence theory.",
-  "su(n) preservation and the trace law are proved for Matrix (Fin n) (Fin n) C with SU(n)-valued g only, not for a generic normed star-algebra.",
-  "No semantic counterexample is given for the Yang-Mills iff with unitarity dropped; group-law and inverse-law mutants are given.",
-  "Matter: one representation at a time, as a continuous bilinear map with rho(ab)v = rho a (rho b v); the fundamental case is Matrix.mulVec on Fin n -> C. No matter action or Dirac operator.",
+  "su(n) preservation is stated for SU(n)-valued g; the trace law is stated for U(n)-valued g of constant determinant (matrixGaugeTransform_trace_of_det_const), with SU(n) as the det = 1 case. All for Matrix (Fin n) (Fin n) C only, not a generic normed star-algebra. The phase-frame control shows U(n)-valuedness alone is not enough; det g = 1 is not claimed to be necessary.",
+  "The Maurer-Cartan trace lemma is not new: trace_fderiv_mul_star_eq_zero_of_det_const applies the in-tree SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero (NormedAtlasSpecialUnitary.lean) to g packaged as a BaseUnitaryFrame (Fin 4 -> R); SpecialUnitaryAtlas.trace_gaugeForm is the matching trace law for OpenBaseConnection. Only the restatement for the GaugeField transformation matrixGaugeTransform is new.",
+  "No semantic counterexample is given for the Yang-Mills iff with unitarity dropped; group-law and inverse-law mutants are given. Unitarity is not shown necessary for the iff.",
+  "Matter: one action at a time, as a continuous bilinear map rho with rho(ab)v = rho a (rho b v), the same rho acting on g and on A_mu. This covers module-type matter (the fundamental representation Matrix.mulVec on Fin n -> C, direct sums, left multiplication), not the adjoint (Ad vs ad) or tensor representations; adjoint-type fields are covered by covariantDerivative_unitaryGauge in the covariance module. No matter action or Dirac operator.",
   "The group law, inverse law and anti-Hermitian preservation are stated for GaugeField; the same identities already exist in-tree for the different type OpenBaseConnection (NormedBaseGeometry.gauge_comp_form, gauge_inv_form; NormedBaseFrame.gaugeForm_anti). No 'first' claim is made.",
   "The remark that every Gaussian-integer SU(2) matrix is in {+-1, +-i sigma_x, +-i sigma_y, +-i sigma_z} is stated in the module header as not kernel-checked; the specific isx/isz refutation is kernel-checked."
  ],
- "uncertainty": "Low for the proved statements (local lean-check against main's build at base 1b787c6a0; all 68 declarations pure-kernel). Integration risk: the module imports PhysProof.Analysis.Matrix.DeterminantDerivative and PhysProof.Physics.Classical.YangMillsMatrixGaugeCovariance, both on main; it must be added to PhysProof.lean by the integrator. Docstring claims were re-read against the proved statements; value lemmas back every quoted control value.",
+ "uncertainty": "Low for the proved statements (local lean-check against main's build at base 1b787c6a0; all 72 declarations pure-kernel). Integration risk: the module imports PhysProof.Physics.Classical.YangMillsMatrixGaugeCovariance and PhysProof.Geometry.FiberBundle.NormedAtlasSpecialUnitary (replacing PhysProof.Analysis.Matrix.DeterminantDerivative in the repair round), both on main; the second adds the FiberBundle chain (about 30 in-house modules, all already built) to the import closure. The module must be added to PhysProof.lean by the integrator. Docstring claims were re-read against the proved statements; value lemmas back every quoted control value.",
  "premise_corrections": [
   "The assigned control 'the noncommuting constant SU(2) gauges isx and isz give different results for g2 g1 and g1 g2 on su2Field' is false: isx_isz_orders_agree proves the two orders agree on every gauge field. Replaced by isx with rz = diag(3/5+4i/5, 3/5-4i/5).",
   "The assignment's receipt path META/claude-yang-mills-gauge-group-action-2026-11-18 was superseded by the task brief's META/claude-yang-mills-gauge-group-action-equations-2026-11-19, which is used here."
@@ -532,7 +574,45 @@
   "isYangMillsSolution_matrixGaugeTransform_iff": "proved (generic form isYangMillsSolution_unitaryGaugeTransform_iff)",
   "fundamentalCovariantDerivative / fundamentalCovariantDerivative_gauge": "proved (generic form repCovariantDerivative_gauge)",
   "controls": "proved, with the isx/isz order control replaced (premise false) by isx/rz",
-  "stretch su(n)": "proved: trace_fderiv_mul_star_eq_zero, matrixGaugeTransform_trace, matrixGaugeTransform_mem_su"
+  "stretch su(n)": "proved: matrixGaugeTransform_mem_su (SU(n)); trace law generalised to constant determinant (matrixGaugeTransform_trace_of_det_const, matrixGaugeTransform_trace). The Maurer-Cartan lemma trace_fderiv_mul_star_eq_zero_of_det_const is derived from the in-tree SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero, not re-proved."
  },
- "events_emitted": 9
+ "events_emitted": 12,
+ "repair_round": {
+  "base_head": "d52688b6ad999eb19e560a83cc7ea80b099bf38a",
+  "findings": [
+   {
+    "severity": "major",
+    "finding": "su(n) stretch duplicated SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero (NormedAtlasSpecialUnitary.lean:345) without citing it, and trace_gaugeForm was not named",
+    "fix": "derived the lemma from the in-tree one by packaging g as a BaseUnitaryFrame (import NormedAtlasSpecialUnitary in place of DeterminantDerivative); generalised to constant determinant; both in-tree lemmas named in the In-tree neighbours paragraph and the receipt limitations; correction emitted to the live feed"
+   },
+   {
+    "severity": "minor",
+    "finding": "'needs det g = 1' overstated the phase-frame control",
+    "fix": "reworded in the header, the trace_fails_for_U2_phase docstring and the dashboard desc; constant-determinant sufficiency is now a theorem (matrixGaugeTransform_trace_of_det_const) with the i*1 (det -1) positive control"
+   },
+   {
+    "severity": "minor",
+    "finding": "PLAIN 'and only then' read as unitarity being necessary",
+    "fix": "replaced with 'a re-labelled field solves them only if the original did'"
+   },
+   {
+    "severity": "minor",
+    "finding": "'representation' broader than the same-rho matter law",
+    "fix": "docstrings and Where-it-breaks bullet now say the law covers module-type matter, not adjoint or tensor representations, and point adjoint fields to covariantDerivative_unitaryGauge"
+   },
+   {
+    "severity": "minor",
+    "finding": "Peskin-Schroeder DOI resolves to the CRC 2018 reissue",
+    "fix": "cited as CRC Press (2018 reissue of the 1995 Addison-Wesley edition)"
+   }
+  ],
+  "declarations_added": [
+   "trace_fderiv_mul_star_eq_zero_of_det_const",
+   "matrixGaugeTransform_trace_of_det_const",
+   "iId_mem_unitaryGroup",
+   "iId_det"
+  ],
+  "statements_changed": "none weakened: trace_fderiv_mul_star_eq_zero and matrixGaugeTransform_trace keep their SU(n) statements, now proved as corollaries of the constant-determinant versions",
+  "events_emitted_this_round": 3
+ }
 }
