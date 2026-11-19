@@ -1,0 +1,55 @@
+{
+ "id": "octonions",
+ "title": "Octonions (𝕆) and the Cayley–Dickson construction",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "𝕆",
+  "Cayley numbers",
+  "Cayley–Dickson doubling"
+ ],
+ "match_terms": [
+  "octonion",
+  "octonions",
+  "Cayley–Dickson construction",
+  "Cayley–Dickson product"
+ ],
+ "code_terms": [
+  "Octonion.Space",
+  "Octonion.mul"
+ ],
+ "html": "<p class=\"entry-definition\">The <strong>octonions</strong> $\\mathbb O$ form an eight-dimensional real algebra with unit, conjugation $x\\mapsto\\bar x$ and a positive norm $|x|^2=x\\bar x$ that is multiplicative, $|xy|=|x||y|$, so every nonzero octonion is invertible and there are no zero divisors. The product is neither commutative nor associative, but it is alternative: $x(xy)=(xx)y$ and $(xy)y=x(yy)$. The <strong>Cayley–Dickson construction</strong> doubles an algebra with conjugation: pairs of quaternions with $(a,b)(c,d)=(ac-d^*b,\\,da+bc^*)$ give the octonions. By Hurwitz’s theorem $\\mathbb R,\\mathbb C,\\mathbb H,\\mathbb O$ are the only normed division algebras over $\\mathbb R$.</p>\n<p class=\"entry-scope\"><code>OctonionAutomorphism</code> takes <code>Space</code> $=\\mathbb H\\times\\mathbb H$ with exactly that product as <code>mul</code>; Baez writes $(ac-db^*,\\,a^*d+cb)$, and $(a,b)\\mapsto(a,b^*)$ carries one product to the other. <code>mul</code> is a plain function, neither the componentwise product of pairs nor a Mathlib algebra instance. Proved: dimension 8 (<code>finrank_space</code>), multiplicative norm (<code>normSq_mul</code>), no zero divisors (<code>mul_eq_zero_iff</code>), two-sided inverses (<code>inverse_formula</code>), both alternative laws and an explicit failure of associativity (<code>not_associative</code>). Hurwitz’s theorem is not formalized.</p>\n<!--P:octonions--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Each doubling step buys twice the dimensions and gives up a rule: the quaternions give up commutativity, the octonions give up associativity but keep a multiplicative length, so division still works. The next doubling, the sedenions, loses division as well. The picture says what is lost, not why the norm survives. Fidelity: 80/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> With $\\ell=(0,1)$: $(ij)\\ell=(0,k)$ but $i(j\\ell)=(0,-k)$.</p>\n<p class=\"entry-references\">Source review: <code>OctonionAutomorphism.lean</code>; <a href=\"https://math.ucr.edu/home/baez/octonions/node5.html\" target=\"_blank\" rel=\"noopener\">Baez, The Octonions §2.2</a>; <a href=\"https://en.wikipedia.org/wiki/Cayley%E2%80%93Dickson_construction\" target=\"_blank\" rel=\"noopener\">Cayley–Dickson construction</a>; <a href=\"https://en.wikipedia.org/wiki/Octonion\" target=\"_blank\" rel=\"noopener\">Octonion</a>.</p><p>Related: <a href=\"#complex-numbers\">complex numbers</a> · <a href=\"#normed-space\">normed space</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from what is not formalized."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+  "sources": [
+   "https://math.ucr.edu/home/baez/octonions/node5.html",
+   "https://en.wikipedia.org/wiki/Cayley%E2%80%93Dickson_construction",
+   "https://en.wikipedia.org/w/index.php?title=Cayley%E2%80%93Dickson_construction&action=raw",
+   "https://en.wikipedia.org/wiki/Octonion"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements, assert_pure_kernel guards and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "cdcede7eb958440c6a51a74f254ddfbe77c4db875933ddad9195b106a84d8dc9",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/division-algebras/reviews/octonions.json",
+   "sha256": "e25b38f4fd353a13d59c045b4dc0b7cf47ee2dbe5615d1027a94eaa87a406957"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+    "sha256": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e"
+   }
+  ]
+ }
+}

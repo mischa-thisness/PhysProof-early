@@ -1,0 +1,105 @@
+{
+ "id": "g2",
+ "title": "Exceptional group G2 (automorphisms of the octonions)",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "G2",
+  "G₂",
+  "Aut(𝕆)",
+  "automorphism group of the octonions"
+ ],
+ "match_terms": [
+  "exceptional group G2",
+  "exceptional group G₂",
+  "exceptional Lie group G2",
+  "exceptional Lie group G₂",
+  "compact G2",
+  "compact G₂",
+  "octonion automorphism group",
+  "octonion automorphism groups"
+ ],
+ "code_terms": [
+  "Octonion.Aut"
+ ],
+ "html": "<p class=\"entry-definition\"><strong>G2</strong> names the smallest of the five exceptional simple Lie groups. Its compact real form is $\\mathrm{Aut}(\\mathbb O)$, the invertible real-linear maps of the octonions with $g(xy)=g(x)g(y)$ (Cartan, 1914): a compact, simply connected Lie group of dimension 14 and rank 2 with trivial center. Automorphisms fix 1 and preserve the seven imaginary octonions, so $G_2\\subset SO(7)$. The name also covers the complex and split forms and the Lie algebra $\\mathfrak g_2$.</p>\n<p class=\"entry-scope\"><code>SOConnectivity</code> defines <code>G₂</code> as <code>Octonion.Aut</code>, the invertible continuous linear maps of $\\mathbb H\\times\\mathbb H$ preserving the Cayley–Dickson product. A theorem, <code>instCompactSimpleLieGroupG₂</code>, fills every field of PhysProof’s topological <a href=\"#compact-simple-lie-group\">compact simple Lie group</a> interface: compact, path connected, Hausdorff, nonabelian, no small subgroups, and no proper nontrivial connected normal subgroup even without closedness (<code>normal_connected_eq_bot_or_top</code>). The center is trivial (<code>center_aut_eq_bot</code>); each automorphism acts on the imaginary octonions by a 7×7 orthogonal matrix of determinant one (<code>imaginaryMatrix_det_eq_one</code>).</p>\n<p class=\"entry-scope\">Not proved for this group: dimension 14, rank 2, a smooth structure (no small subgroups stands in; Gleason–Yamabe is not formalized), a Lie algebra of type $G_2$, simple connectivity, or an embedding into SO(7). In <code>CompactSimple</code>, 14 and 2 are entries of a label table for the abstract Dynkin type, and <code>lieDim</code> is chosen through the axiom <code>compact_simple_classification</code>, whose content does not depend on the group. The name rests on the classical identification.</p>\n<!--P:g2--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">G2 collects every rigid turning of the eight octonion directions that leaves the multiplication table intact. Fixing 1 leaves seven imaginary directions, and the table is so rigid that only a 14-dimensional family survives of the 21-dimensional rotations of those seven. The kernel proves that the family is compact, connected and topologically simple; it does not count the 14. Fidelity: 74/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>SOConnectivity.lean</code>, <code>CompactSimple.lean</code> and seven <code>Octonion*.lean</code> modules; <a href=\"https://math.ucr.edu/home/baez/octonions/node14.html\" target=\"_blank\" rel=\"noopener\">Baez, The Octonions §4.1</a>; <a href=\"https://en.wikipedia.org/wiki/G2_(mathematics)\" target=\"_blank\" rel=\"noopener\">G2 (mathematics)</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+  "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+  "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+  "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean",
+  "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean",
+  "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+  "PhysProof/Algebra/LieGroup/OctonionAutomorphismSimple.lean",
+  "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean",
+  "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from what is not formalized."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+  "sources": [
+   "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+   "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+   "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean",
+   "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean",
+   "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+   "PhysProof/Algebra/LieGroup/OctonionAutomorphismSimple.lean",
+   "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean",
+   "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean",
+   "https://math.ucr.edu/home/baez/octonions/node14.html",
+   "https://en.wikipedia.org/wiki/G2_(mathematics)"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements, assert_pure_kernel guards and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "8bd631e6547b4fb4697640f0728c2523d12e8aafa2cd6a3823a077bb4703347e",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/division-algebras/reviews/g2.json",
+   "sha256": "1609bfa36f90a47c435eeeebe1f29e4ad2ccf3ae5ce2970fb0a06d2945c6d2a4"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "sha256": "0ab446439eba1dd3b050bfa2bb9b7354a9a006c56900def3e9b3e6709636fdb9"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphism.lean",
+    "sha256": "8749f9cf01be760b2ada77e790d40f264c0c923358ec473b8a21be1b19e2508e"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNorm.lean",
+    "sha256": "2e572947e2dcade96d15ecc32cfeeddf00040dc6b67b9c95ba5ac6fdd6e8b0ab"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismConnected.lean",
+    "sha256": "a6c53a9f3677415b6e3b16b4ada230f8537b49adb6e6e858e39fb171bc2c8611"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+    "sha256": "9b42caeb5febe5a35accfad609f74d3281589971958307805e9d3c86f6f0e8ab"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismSimple.lean",
+    "sha256": "3d4d25e4dabbd7e9b9c22248c754d8fb151c1ae792564b30be31453720cfbfad"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismGeneration.lean",
+    "sha256": "48208f6b2f27630bd7ce570cc1ee7dedf616f496cb0e73931ab18e791086560b"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/OctonionImaginaryAction.lean",
+    "sha256": "1c2972d2bf1dc4ebd4a3655d41288dcf31be00ecf84bdf203c4778e10e0937c5"
+   }
+  ]
+ }
+}
