@@ -6,7 +6,7 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: muonic_hydrogen_proton_radius
-desc: Extends the muonic-hydrogen finite-size node from a charged shell to every spherical charge distribution, and settles the 2P level at the same order. A distribution is a finite measure ν on shell radii; its potential dent is the ν-superposition of shell dents, which is nonnegative, so Tonelli swaps the two integrals and the shell identity ∫4πr²δV dr = (2π/3)s² becomes (2π/3)∫s² dν for every finite ν with nonnegative support and finite second moment. The uniform ball (whose dent the superposition rebuilds, recovering the parent's ball identity without its polynomial integral) and the exponential (dipole) proton with ⟨r²⟩ = 12a² are instances; a shell at negative radius is a kernel counterexample to dropping the support condition. The 2P function r·e^{−r/2a} is proved to solve the l = 1 Coulomb equation at E = −α²m/8; its density vanishes at the origin, so for a, s > 0 a shell of radius s overlaps it by between e^{−s/a}(π/5)s⁴ and (π/5)s⁴: divided by s² this tends to 0 as s → 0⁺, while for 0 < s ≤ 0.003a the 2S overlap divided by s² stays above 0.99·8π/3. By superposition, every proton supported inside 0.004 a_μ (about 1.14 fm) has its first-order 2S shift within 1 % below c₀∫s² dν and its 2P shift at most ((R/a_μ)²/40)·c₀∫s² dν; for a uniformly charged proton with the extracted rms radius the 2P shift is below 2·10⁻⁶ meV.
+desc: Extends the muonic-hydrogen finite-size node from a charged shell to every nonnegative spherical charge distribution (a charge density that changes sign is not covered), and settles the 2P level at the same order. A distribution is a finite measure ν on shell radii; its potential dent is the ν-superposition of shell dents, which is nonnegative, so Tonelli swaps the two integrals and the shell identity ∫4πr²δV dr = (2π/3)s² becomes (2π/3)∫s² dν for every finite ν with nonnegative support and finite second moment. The uniform ball (whose dent the superposition rebuilds, recovering the parent's ball identity without its polynomial integral) and the exponential (dipole) proton with ⟨r²⟩ = 12a² are instances; a shell at negative radius is a kernel counterexample to dropping the support condition. The 2P function r·e^{−r/2a} is proved to solve the l = 1 Coulomb equation at E = −α²m/8; its density vanishes at the origin, so for a, s > 0 a shell of radius s overlaps it by between e^{−s/a}(π/5)s⁴ and (π/5)s⁴: divided by s² this tends to 0 as s → 0⁺, while for 0 < s ≤ 0.003a the 2S overlap divided by s² stays above 0.99·8π/3. By superposition, every proton supported inside 0.004 a_μ (about 1.14 fm) has its first-order 2S shift within 1 % below c₀∫s² dν and its 2P shift at most ((R/a_μ)²/40)·c₀∫s² dν; for a uniformly charged proton with the extracted rms radius the 2P shift is below 2·10⁻⁶ meV.
 relevance: Removes two items from the parent module's list of steps that were not formalised (superposition of shells; the 2P finite-size shift at this order) and extends its 1 % shell bracket to compactly supported distributions, including the uniform-ball proton of the extracted radius. First-order perturbation theory stays the definition, the potential of a distribution is taken as the superposition of shell potentials, and the 2P statements are non-relativistic.
 diffRationale: Tonelli on a nonnegative integrand (Mathlib lintegral_lintegral_swap) with ENNReal/Bochner conversions, withDensity measures for the ball and the exponential proton, polynomial interval integrals, Mathlib's Gamma integral, HasDerivAt for the l = 1 radial equation, a squeeze for the s → 0⁺ limit, and exact rational bounds for the muonic numbers.
 ref: Antognini et al., Ann. Phys. 331, 127 (2013) — the theory frame inherited from muonic_hydrogen_proton_radius; no new numerical values are cited here
@@ -14,16 +14,19 @@ ref: Antognini et al., Ann. Phys. 331, 127 (2013) — the theory frame inherited
 
 /- PLAIN
 A proton is not a thin shell of charge but a cloud. This module proves that whatever
-spherical shape the cloud has (with a finite mean-square radius), once it is built from thin
-shells, the muon's 2S level rises by the same amount per unit of mean-square radius that a
-single shell gives: the shells simply add. A uniformly charged ball and the exponential cloud behind the "dipole" formula
+spherical shape the cloud has (with a finite mean-square radius and a charge density that is
+nowhere negative), once it is built from thin shells, the leading-order rise of the muon's 2S
+level per unit of mean-square radius is the one a single shell gives: the shells simply add.
+For clouds that end inside about 1.14 fm the exact first-order rise is within 1 % of it; beyond
+that leading order the shape can still matter, and nothing is proved here about the exact rise
+for a cloud with an endless tail. A uniformly charged ball and the exponential cloud behind the "dipole" formula
 are worked out as examples. It also proves why the 2P level, the other end of the measured
 transition, barely moves: the 2P wave is zero at the centre, so a small cloud dents it by an
 amount that shrinks like the fourth power of its size instead of the square. For a uniformly
 charged proton of the measured size that is below two millionths of a meV, about a thousand
 times smaller than the experiment's error bar.
 confidence: 80
-breaks: That an energy shift is the overlap of the dent with the wave's density is first-order perturbation theory, taken as the definition. That a cloud's electric potential is the sum of its shells' potentials is the input, not derived from Gauss's law here. The 2P statements are non-relativistic; relativistic finite-size effects on P states are not modelled. The 1 % bracket needs the cloud to end inside about 1.14 fm, so it covers the uniform ball but not the exponential cloud, whose tail never ends.
+breaks: That an energy shift is the overlap of the dent with the wave's density is first-order perturbation theory, taken as the definition. That a cloud's electric potential is the sum of its shells' potentials is the input, not derived from Gauss's law here. The 2P statements are non-relativistic; relativistic finite-size effects on P states are not modelled. The 1 % bracket needs the cloud to end inside about 1.14 fm, so it covers the uniform ball but not the exponential cloud, whose tail never ends. A cloud whose charge density changes sign somewhere is not covered: the shells are added with nonnegative weights.
 -/
 
 import PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius
@@ -111,8 +114,11 @@ inside `2a` (`superposition_2S_bracket`); with `w = psi2P²` it bounds the 2P ov
 
 The extracted proton radius rests on the coefficient of `⟨r²⟩` in the 2S–2P splitting. The
 parent proved that coefficient's two ingredients only for a shell and cited the 2P side. Here
-the coefficient is shown to multiply `⟨r²⟩` for every spherical distribution with finite second
-moment (the shape enters the `(2π/3)` moment only through `∫ s² dν`), and, for every proton
+the leading-order moment `∫₀^∞ 4πr²·δV_ν` is shown to equal `(2π/3)·∫ s² dν` for every
+spherical distribution of nonnegative charge with finite second moment (the shape enters that
+moment only through `∫ s² dν`); the exact first-order 2S shift is pinned to within 1 % of `c₀·∫ s² dν` only for
+distributions supported inside `0.004·a_μ` (`firstOrderShift2S_bracket`), so beyond leading
+order the shape is not shown to drop out. For every proton
 supported inside a radius `R`, the 2P level is shown to contribute at most a fraction
 `(R/a_μ)²/40` of the leading 2S term. Within this first-order, non-relativistic model the
 splitting's size dependence at this order is therefore the 2S shift alone.
@@ -127,6 +133,10 @@ splitting's size dependence at this order is therefore the 2S shift alone.
 * `ν` is any finite measure; the physical normalisation `ν(ℝ) = 1` (total charge `e`), under
   which `∫ s² dν = ⟨r²⟩`, is not assumed by the theorems and is checked only for the two
   instances (`ballShells_total`, `dipoleShells_total`).
+* `ν` is a nonnegative measure: a charge density that changes sign is not covered. The
+  superposition step is Tonelli on a nonnegative integrand (`lintegral_lintegral_swap`); a
+  signed distribution would need Fubini with an integrability hypothesis (or a signed
+  measure) instead, which is not done here.
 * The 2P statements are non-relativistic Schrödinger statements for the radial function;
   the angular factor integrates to one for a spherical dent and is not formalised.
   Relativistic finite-size effects on P states are not modelled. `psi2P` is identified as
@@ -165,7 +175,8 @@ open MeasureTheory Set
 noncomputable def shellDent (s r : ℝ) : ℝ := if r < s then 1 / r - 1 / s else 0
 
 /-- **The dent of a general spherical charge distribution.** The distribution is a measure
-    `ν` on shell radii (for a charge density `ρ`, `ν(ds) = 4πs²ρ(s) ds`; `ν(ℝ)` is the total
+    `ν` on shell radii (for a charge density `ρ ≥ 0`, `ν(ds) = 4πs²ρ(s) ds`; `ν` is a
+    nonnegative measure, so a density that changes sign is not covered; `ν(ℝ)` is the total
     charge in units of `e`), and its dent is the superposition `∫ shellDent s r dν(s)`. That
     an electrostatic potential is the superposition of its shells' potentials (linearity and
     the shell theorem) is the modelling input; it is not derived here from Poisson's
@@ -323,9 +334,9 @@ theorem superposition_weighted (ν : Measure ℝ) [IsFiniteMeasure ν]
   · rw [integral_eq_lintegral_of_nonneg_ae hGae hGm, hL, hR,
       ENNReal.toReal_ofReal (integral_nonneg_of_ae hInner_nn)]
 
-/-- **Every spherical distribution obeys the `(2π/3)·⟨r²⟩` law.** For a finite measure `ν` on
-    shell radii whose support is `ν`-almost everywhere nonnegative and whose second moment
-    `∫ s² dν` is finite, `∫₀^∞ 4πr²·δV_ν(r) dr = (2π/3)·∫ s² dν(s)`, and the integrand is
+/-- **Every spherical distribution of nonnegative charge obeys the `(2π/3)·⟨r²⟩` law.** For
+    a finite (nonnegative) measure `ν` on shell radii whose support is `ν`-almost everywhere
+    nonnegative and whose second moment `∫ s² dν` is finite, `∫₀^∞ 4πr²·δV_ν(r) dr = (2π/3)·∫ s² dν(s)`, and the integrand is
     integrable on `(0, ∞)`. With `ν` normalised (`ν(ℝ) = 1`, total charge `e`) the right side
     is `(2π/3)·⟨r²⟩`. The proof is `superposition_weighted` with `w = 1` and the shell identity
     `shellDent_moment` under the integral. Nonnegative support is necessary
@@ -450,6 +461,10 @@ theorem superposedDent_ballShells_outside (R : ℝ) (hR : 0 < R) {r : ℝ} (hrR 
 
 /-- **The ball recovered from shells.** The statement of the parent's
     `ball_moment_eq_two_pi_third_msr`, `∫₀ᴿ 4πr²·δV_ball dr = (2π/3)·∫₀ᴿ r²·(3r²/R³) dr`,
+    for `R > 0` only (the parent's theorem holds for every real `R`; here `hR : 0 < R` is
+    needed because for `R ≤ 0` the interval `Ioc 0 R` is empty, `ballShells R` is the zero
+    measure, and the superposition route says nothing about the reversed-orientation
+    integrals),
     proved from `radial_superposition_moment` and `superposedDent_ballShells`, without the
     parent's `ball_potential_moment` polynomial integral. -/
 theorem ball_moment_eq_two_pi_third_msr_via_superposition (R : ℝ) (hR : 0 < R) :
@@ -888,9 +903,9 @@ theorem stronglyMeasurable_shell_weighted (w : ℝ → ℝ) (hw : Continuous w) 
     (h2.mul measurable_shellDent).stronglyMeasurable
   exact hFm.integral_prod_left (μ := volume.restrict (Ioi 0))
 
-/-- **2P bound for every spherical distribution with finite `⟨r⁴⟩`.** For a finite `ν` with
-    `ν`-a.e. nonnegative support and finite `∫ s⁴ dν`, the 2P overlap with the superposed dent
-    is integrable and lies in `[0, (π/5)·∫ s⁴ dν]`. -/
+/-- **2P bound for every spherical distribution of nonnegative charge with finite `⟨r⁴⟩`.**
+    For a finite (nonnegative) measure `ν` with `ν`-a.e. nonnegative support and finite
+    `∫ s⁴ dν`, the 2P overlap with the superposed dent is integrable and lies in `[0, (π/5)·∫ s⁴ dν]`. -/
 theorem superposition_2P_bound (a : ℝ) (ha : 0 < a) (ν : Measure ℝ) [IsFiniteMeasure ν]
     (hpos : ∀ᵐ s ∂ν, 0 ≤ s) (h4 : Integrable (fun s => s ^ 4) ν) :
     IntegrableOn (fun r => 4 * Real.pi * r ^ 2 * psi2P a r ^ 2 * superposedDent ν r) (Ioi 0) ∧

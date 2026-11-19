@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
-   "sha256": "1eb65243e83158063e344b777ff468d37e6b778496dcf9df44bfe1e7a45afeb5",
-   "lines": 1377
+   "sha256": "28aa0ccd27da803d1725517b5408f95fdbaa20393820a17ee0f9ef04a1a041bb",
+   "lines": 1392
   },
   {
    "path": "META/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19/mutants/MutantsA.lean.txt",
@@ -36,8 +36,15 @@
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19 PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
    "exit_code": 0,
+   "output_tail": "repair round, final file: no errors, no warnings, no sorry; 58 assert_pure_kernel guards pass silently; 14 #print axioms lines, all [propext, Classical.choice, Quot.sound]. Last output: _bracket' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.ballProton_firstOrderShift2P_lt' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.superposition_fails_for_negative_radius' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.psi2P_not_l0_solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "file_sha256": "28aa0ccd27da803d1725517b5408f95fdbaa20393820a17ee0f9ef04a1a041bb"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19 PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
+   "exit_code": 0,
    "output_tail": "no errors, no warnings; 58 assert_pure_kernel guards pass silently; 14 #print axioms lines, all [propext, Classical.choice, Quot.sound]. Last lines: axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.ballProton_firstOrderShift2P_lt' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.superposition_fails_for_negative_radius' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.psi2P_not_l0_solution' depends on axioms: [propext, Classical.choice, Quot.sound] ",
-   "file_sha256": "1eb65243e83158063e344b777ff468d37e6b778496dcf9df44bfe1e7a45afeb5"
+   "file_sha256": "1eb65243e83158063e344b777ff468d37e6b778496dcf9df44bfe1e7a45afeb5",
+   "note": "pre-repair run on commit 0407bfed7 (superseded by the repair-round check below; the repair changed docstrings only)"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19 PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean --olean",
@@ -342,6 +349,7 @@
   "First-order perturbation theory remains the definition of every shift (overlap of the dent with |psi|^2), as in the parent module; it is not derived from a Hilbert-space formalism.",
   "The dent of a distribution is defined as the nu-superposition of shell dents; that this is its electrostatic potential (linearity, shell theorem, Gauss/Poisson) is the modelling input, not derived.",
   "nu is any finite measure; the physical normalisation nu(R) = 1, under which int s^2 dnu = <r^2>, is not a hypothesis of the theorems and is checked only for the two instances (ballShells_total, dipoleShells_total).",
+  "nu is a nonnegative measure (Measure, not SignedMeasure): a spherical charge density that changes sign is not covered. The superposition step is Tonelli on a nonnegative integrand (lintegral_lintegral_swap); a signed distribution would need Fubini with an integrability hypothesis or a signed measure, not done here.",
   "2P statements are non-relativistic radial statements; the angular factor (integral of |Y_1m|^2 = 1 for a spherical dent) is not formalised; relativistic finite-size effects on P states are not modelled; psi2P is identified as 2P by its l = 1 equation, energy and absence of a radial node, completeness of the Coulomb spectrum is not proved.",
   "The general 2S bracket needs compact support (R <= 2a; R <= 0.004 a_mu for the 1% statement). The exponential (dipole) proton has unbounded support: only its moment identity is proved, no bracket and no explicit dent formula.",
   "The o(s^2) limit (shell2P_div_sq_tendsto) is for a single shell; for general nu the 2P result is the bound (pi/5) int s^4 dnu, or R^2 (pi/5) int s^2 dnu for support in [0, R].",
@@ -349,9 +357,32 @@
   "psi2S_sq_ge_of_le_four_thousandths is a deliberate variant of the parent's psi2S_sq_ge_of_small (threshold 0.004 instead of 0.003, needed for the uniform-ball edge 0.0038 a_mu); the parent file is outside this claim.",
   "The parent module's 'Where it breaks' text and its receipt still list superposition and the 2P shift as not formalised; cross-referencing this module there is outside the owned paths (integrator's call).",
   "Declaration count (57 theorems, 1 instance, 9 definitions; 58 of them guarded by assert_pure_kernel) exceeds the scout's 15-20 estimate because the general-distribution 2S/2P results and the uniform-ball instance were added.",
-  "No TestablePrediction instance: the module adds no new measurement comparison (the neighbouring HydrogenRecoilEnclosure module is a precedent)."
+  "No TestablePrediction instance: the module adds no new measurement comparison (the neighbouring HydrogenRecoilEnclosure module is a precedent).",
+  "ball_moment_eq_two_pi_third_msr_via_superposition proves the parent's ball identity for R > 0 only (hypothesis hR : 0 < R); the parent's theorem holds for every real R. For R <= 0 the shell measure ballShells R is zero and the superposition route says nothing about the reversed-orientation integrals.",
+  "Exact-vs-leading-order scope: for every shape only the leading-order moment int 4 pi r^2 dV_nu = (2 pi/3) int s^2 dnu is shape-independent. The exact first-order 2S shift is bracketed (to 1 %) only for nu supported in [0, R], R <= 0.004 a_mu; nothing is proved about the exponential proton's exact shift. The title of the pushed commit 0407bfed7 ('enters the muonic 2S shift only through <r^2>') overstates this and cannot be changed without a history rewrite; the integrator's merge message should read 'enters the leading-order 2S shift only through <r^2>'."
  ],
  "uncertainty": "Kernel content: low (sorry-free, 58 pure-kernel guards, axioms propext/Classical.choice/Quot.sound only, seven planted mutants fail on false content and four in-kernel controls hold). Physical reading: moderate, bounded by the modelling inputs above (first-order frame, shell-superposition potential, non-relativistic 2P, model proton shapes).",
- "events_emitted": 11,
- "events_note": "11 events emitted by this worker (strategy, pattern, insight, discovery, code, error, explain, connection, struggle, discovery [correction of the error event's count: seven planted mutants, plus four in-kernel controls], proved); emit.sh additionally auto-generated one 'figure' celebration on the proved event. Mutant tally in this receipt: seven planted mutants M1-M3, M6-M9 (numbering skips M4/M5, which became the in-kernel controls) plus four in-kernel controls."
+ "events_emitted": 14,
+ "events_note": "11 events emitted by this worker (strategy, pattern, insight, discovery, code, error, explain, connection, struggle, discovery [correction of the error event's count: seven planted mutants, plus four in-kernel controls], proved); emit.sh additionally auto-generated one 'figure' celebration on the proved event. Mutant tally in this receipt: seven planted mutants M1-M3, M6-M9 (numbering skips M4/M5, which became the in-kernel controls) plus four in-kernel controls. Repair round: 3 further events (discovery: leading-order vs exact 2S scope; pattern: Tonelli forces a nonnegative measure; discovery: ball theorem holds for R > 0 only, with the recheck result). Total 14 worker events.",
+ "repair_round": {
+  "base_commit": "0407bfed7be1e9b17bc5159988b979bac73fcdd1",
+  "findings_fixed": [
+   {
+    "finding": "PLAIN text and the 0407bfed7 commit title read as exact claims that the 2S shift depends on shape only through <r^2>",
+    "severity": "minor",
+    "fix": "PLAIN reworded to the leading-order rise, with the 1 % exact first-order statement only for clouds ending inside about 1.14 fm and an explicit 'nothing proved for an endless tail'; module 'Why this matters' reworded the same way; commit title cannot be rewritten, so the corrected wording is recorded in limitations and in the new commit for the integrator's merge message."
+   },
+   {
+    "finding": "ball_moment_eq_two_pi_third_msr_via_superposition docstring called it 'the statement of the parent's' theorem while adding hR : 0 < R",
+    "severity": "minor",
+    "fix": "docstring now says 'for R > 0 only' and explains why (Ioc 0 R empty, zero shell measure for R <= 0)."
+   },
+   {
+    "finding": "desc claimed 'every spherical charge distribution' although nu is a nonnegative measure and Tonelli needs a nonnegative integrand",
+    "severity": "minor",
+    "fix": "desc, PLAIN breaks, superposedDent, radial_superposition_moment and superposition_2P_bound docstrings now say nonnegative charge; new 'Where it breaks' bullet and receipt limitation on sign-changing densities."
+   }
+  ],
+  "statements_changed": "none (docstrings and comment blocks only; every theorem statement and proof is byte-identical to 0407bfed7)"
+ }
 }
