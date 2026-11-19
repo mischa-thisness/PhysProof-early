@@ -1,0 +1,202 @@
+{
+ "task": "claude-w4-free-scalar-gap-options-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/w4-free-scalar-gap-options-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "META evidence",
+ "informs_decision": "s919-free-scalar-gap-normalisation",
+ "files": [
+  {
+   "path": "META/s1062-w4-free-scalar-gap-options/FreeScalarGapOptions.lean",
+   "sha256": "9ad01c5b485c8dcc279788412b25ffabc3e600472c37d05fb9449a38f8f64d45",
+   "lines": 210
+  },
+  {
+   "path": "META/s1062-w4-free-scalar-gap-options/README.md",
+   "sha256": "11a7b23816993e67d6e37b2f99da11089b1a0b938c75dffd0cbe7ed37279ae1a",
+   "lines": 107
+  },
+  {
+   "path": "META/s1062-w4-free-scalar-gap-options/controls/M1MassParameterSharp.lean",
+   "sha256": "93afe219454fffc9d0c04d9482c1fbc607dfab9cdf4b8e5c9077c80d896747fd",
+   "lines": 19
+  },
+  {
+   "path": "META/s1062-w4-free-scalar-gap-options/controls/M1MassParameterSharpTwin.lean",
+   "sha256": "f4997fd92931fb8b280bb2b6142356c4411cdf233eb7b1cfd9b5f8d12f56b2f6",
+   "lines": 15
+  },
+  {
+   "path": "META/s1062-w4-free-scalar-gap-options/controls/M2StrictSharpness.lean",
+   "sha256": "dc13ab148c28de3f543111ad84771328e8f6385c8b9ff3cd7aaf6cdaaeaca79c",
+   "lines": 28
+  },
+  {
+   "path": "META/s1062-w4-free-scalar-gap-options/controls/M2StrictSharpnessTwin.lean",
+   "sha256": "e9c287e61c9bf565fecd7594bfe60e753136554090fed1f65ea5db55dc21ec82",
+   "lines": 23
+  },
+  {
+   "path": "META/s1062-w4-free-scalar-gap-options/controls/M3InvertedRescale.lean",
+   "sha256": "43e26b68b10656622298b64dd0eacfb109764a8545d460805544b2c0d0cc5eb5",
+   "lines": 23
+  },
+  {
+   "path": "META/s1062-w4-free-scalar-gap-options/controls/M3InvertedRescaleTwin.lean",
+   "sha256": "818c19692f833908ecfb091451ebf75136e81a2bde716c403465374583709add",
+   "lines": 19
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-free-scalar-gap-options-2026-11-19 META/s1062-w4-free-scalar-gap-options/FreeScalarGapOptions.lean",
+   "exit_code": 0,
+   "output_tail": "isGreatest_hasMassGap : ∀ (m : ℝ) (hm : 0 < m), IsGreatest {Δ | (freeScalarField m hm).hasMassGap Δ} (2 * Real.pi * m)\nproj_Ioo_eq_zero_iff : ∀ (m : ℝ) (hm : 0 < m) (Δ : ℝ),\n  (freeScalarField m hm).spectralMeasureH.pvm.proj (Ioo 0 Δ) ⋯ = OrthogonalProjection.zero ↔ Δ ≤ 2 * Real.pi * m\nisGreatest_hasMassGap_iff : ∀ (m : ℝ) {μ : ℝ} (hμ : 0 < μ),\n  IsGreatest {Δ | (freeScalarField μ hμ).hasMassGap Δ} m ↔ μ = m / (2 * Real.pi)\nrescaled_hasMassGap_iff : ∀ (m : ℝ) (hm : 0 < m) {Δ : ℝ},\n  (freeScalarField (m / (2 * Real.pi)) ⋯).hasMassGap Δ ↔ 0 < Δ ∧ Δ ≤ m\nmassGap_hypotheses_hold : ∀ (m : ℝ) (hm : 0 < m),\n  (∀ (S : Set ℝ) (hS : MeasurableSet S),\n      S ⊆ Ioo 0 m → (freeScalarField m hm).spectralMeasureH.pvm.proj S hS = OrthogonalProjection.zero) ∧\n    (freeScalarField m hm).spectralMeasureH.pvm.proj (Ici m) ⋯ ≠ OrthogonalProjection.zero\n'PhysProof.S1062FreeScalarGapOptions.isGreatest_hasMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062FreeScalarGapOptions.proj_Ioo_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062FreeScalarGapOptions.isGreatest_hasMassGap_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062FreeScalarGapOptions.rescaled_hasMassGap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062FreeScalarGapOptions.massGap_hypotheses_hold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062FreeScalarGapOptions.mass_parameter_not_sharp' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062FreeScalarGapOptions.timeOnly_rescaled_shell_exits_cone' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-free-scalar-gap-options-2026-11-19 META/s1062-w4-free-scalar-gap-options/controls/M1MassParameterSharp.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-w4-free-scalar-gap-options/controls/M1MassParameterSharp.lean:19:2: error: linarith failed to find a contradiction\nm : ℝ\nhm : 0 < m\nΔ : ℝ\nhΔ : Δ ∈ {Δ | (PhysProof.WightmanTie.freeWightman m hm).hasMassGap Δ}\nh : Δ ≤ 2 * Real.pi * m\na✝ : m < Δ\n⊢ False\nfailed\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-free-scalar-gap-options-2026-11-19 META/s1062-w4-free-scalar-gap-options/controls/M1MassParameterSharpTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output: exit 0, no warnings)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-free-scalar-gap-options-2026-11-19 META/s1062-w4-free-scalar-gap-options/controls/M2StrictSharpness.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-w4-free-scalar-gap-options/controls/M2StrictSharpness.lean:21:50: error: linarith failed to find a contradiction\nm : ℝ\nhm : 0 < m\nΔ : ℝ\nh0 : (PhysProof.freeScalarField m hm).spectralMeasureH.pvm.proj (Ioo 0 Δ) ⋯ = PhysProof.OrthogonalProjection.zero\nhlt : ¬Δ < 2 * Real.pi * m\na✝ : (Δ - 2 * Real.pi * m) / 2 ≤ 0\n⊢ False\nfailed\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-free-scalar-gap-options-2026-11-19 META/s1062-w4-free-scalar-gap-options/controls/M2StrictSharpnessTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output: exit 0, no warnings)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-free-scalar-gap-options-2026-11-19 META/s1062-w4-free-scalar-gap-options/controls/M3InvertedRescale.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-w4-free-scalar-gap-options/controls/M3InvertedRescale.lean:14:27: error: unsolved goals\nm μ : ℝ\nhμ : 0 < μ\nh : IsGreatest {Δ | (PhysProof.freeScalarField μ hμ).hasMassGap Δ} m\nhpi : 2 * Real.pi ≠ 0\nhg : IsGreatest {Δ | (PhysProof.freeScalarField μ hμ).hasMassGap Δ} (2 * Real.pi * μ)\n⊢ 1 = 2 ^ 2 * Real.pi ^ 2\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-w4-free-scalar-gap-options-2026-11-19 META/s1062-w4-free-scalar-gap-options/controls/M3InvertedRescaleTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output: exit 0, no warnings)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.S1062FreeScalarGapOptions.isGreatest_hasMassGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062FreeScalarGapOptions.proj_Ioo_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062FreeScalarGapOptions.isGreatest_hasMassGap_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062FreeScalarGapOptions.rescaled_hasMassGap_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062FreeScalarGapOptions.massGap_hypotheses_hold": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062FreeScalarGapOptions.mass_parameter_not_sharp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062FreeScalarGapOptions.timeOnly_rescaled_shell_exits_cone": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "mass_parameter_not_sharp",
+   "kind": "kernel-checked negation (theorem)",
+   "expected": "proves ¬ IsGreatest {Δ | (freeScalarField m hm).hasMassGap Δ} m for m > 0",
+   "observed": "compiles; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "example: strict variant of (b) is false",
+   "kind": "kernel-checked negation (example)",
+   "expected": "proves ¬ ∀ Δ, (E((0,Δ)) = 0 ↔ Δ < 2πm)",
+   "observed": "compiles in FreeScalarGapOptions.lean, no warnings"
+  },
+  {
+   "name": "example: inverted (c) factor",
+   "kind": "kernel-checked negation (example)",
+   "expected": "proves ¬ IsGreatest {Δ | (freeScalarField (2πm) _).hasMassGap Δ} m",
+   "observed": "compiles in FreeScalarGapOptions.lean, no warnings"
+  },
+  {
+   "name": "controls/M1MassParameterSharp.lean",
+   "kind": "mutant (option (d) read as sharp: greatest gap m)",
+   "expected": "exit 1 at the upper-bound step only, residual m < Δ ≤ 2πm",
+   "observed": "exit 1: linarith failed, context h : Δ ≤ 2 * Real.pi * m, a✝ : m < Δ; twin with target 2πm exits 0 with no output"
+  },
+  {
+   "name": "controls/M2StrictSharpness.lean",
+   "kind": "mutant (option (b) with strict <)",
+   "expected": "exit 1 at the window width at the boundary Δ = 2πm",
+   "observed": "exit 1: linarith failed, context hlt : ¬Δ < 2 * Real.pi * m, a✝ : (Δ - 2 * Real.pi * m) / 2 ≤ 0; twin with ≤ exits 0 with no output"
+  },
+  {
+   "name": "controls/M3InvertedRescale.lean",
+   "kind": "mutant (option (c) with parameter 2πm instead of m/(2π))",
+   "expected": "exit 1 with an unsolvable numeric goal",
+   "observed": "exit 1: unsolved goals ⊢ 1 = 2 ^ 2 * Real.pi ^ 2; twin with m/(2π) exits 0 with no output"
+  }
+ ],
+ "declarations": [
+  "PhysProof.S1062FreeScalarGapOptions.isGreatest_hasMassGap",
+  "PhysProof.S1062FreeScalarGapOptions.proj_Ioo_eq_zero_iff",
+  "PhysProof.S1062FreeScalarGapOptions.isGreatest_hasMassGap_iff",
+  "PhysProof.S1062FreeScalarGapOptions.rescaled_hasMassGap_iff",
+  "PhysProof.S1062FreeScalarGapOptions.massGap_hypotheses_hold",
+  "PhysProof.S1062FreeScalarGapOptions.mass_parameter_not_sharp",
+  "PhysProof.S1062FreeScalarGapOptions.timeOnly_rescaled_shell_exits_cone",
+  "example: (d) freeScalarField_massGap applied to massGap_hypotheses_hold",
+  "example: (b) record form at m = 1, Δ = 7",
+  "example: (a) at m = 1, greatest gap 2π",
+  "example: (c) at m = 1, parameter 1/(2π) has hasMassGap 1",
+  "example: control, strict (b) variant false",
+  "example: control, inverted (c) factor"
+ ],
+ "declarations_count": 13,
+ "declarations_count_note": "7 theorems + 6 examples in FreeScalarGapOptions.lean. The 6 control files (3 mutants, 3 twins, one example each) are outside the evidence build and not counted.",
+ "root_import": null,
+ "targets": {
+  "(a) via freeWightman_eq and freeWightman_hasMassGap": "proved: isGreatest_hasMassGap (hasMassGap (2πm) plus no larger Δ). Its first half is already in-tree (WightmanTie.freeWightman_hasMassGap; FreeScalarCPTWightman.pvm_hasGap on freeScalarField's name).",
+  "(b) sharpness clause": "proved as the record states it, in iff form: proj_Ioo_eq_zero_iff (E((0,Δ)) = 0 ↔ Δ ≤ 2πm, every real Δ). The suggested intermediate lemma freeScalarField_proj_Ici_ne_zero via scalarPVMMeasureB_oneParticle was NOT written: the in-tree FreeScalarCPTWightman.window_proj_ne_zero already gives the clause by monotonicity.",
+  "(c) parameter m/(2π) with freeWightman_hasMassGap_iff": "proved: isGreatest_hasMassGap_iff (existence and uniqueness, μ = m/(2π)) and rescaled_hasMassGap_iff (instance). Reparametrisation of current definitions, not a rescaled shell.",
+  "(d) hypotheses of freeScalarField_massGap discharged": "proved: massGap_hypotheses_hold, plus an example applying freeScalarField_massGap to them. The conclusion was already in-tree (freeScalarField_massGap_unconditional).",
+  "Controls": "3 kernel-checked negations + 3 mutants with passing twins (see controls)."
+ },
+ "limitations": [
+  "Statements concern WightmanTheory.hasMassGap (Borel-grade HasGap of the stored energy spectral measure), not HKTheory.hasMassGap.",
+  "The literal option (c), a rescaled massShellRestrictionFn, is not built. That uniform rescaling of all four shell coordinates by 1/(2π) is unitarily equivalent to parameter m/(2π) is paper-level.",
+  "That rescaling only the energy coordinate violates the spectral condition is paper-level; timeOnly_rescaled_shell_exits_cone checks only the real arithmetic √(p²+m²) < 2πp for some p > 0, about no model.",
+  "The complete spectrum {0} ∪ [2πm, ∞) is not proved; E([Δ,∞)) ≠ 0 for Δ > 2πm (unboundedness above) is not proved and no option needs it.",
+  "Reading m as a mass in cycles-per-length units and 2πm as the ħ = c = 1 mass is interpretation, not a theorem.",
+  "hasMassGap reads only the spectral measure; the in-tree WightmanTie.free_net_realizes_zero_field shows the same gap for the zero-field theory, so nothing here is about field operators.",
+  "Options (a) and (d) are restatements of in-tree content on freeScalarField's name; the new statement forms are the IsGreatest packaging, the (b) iff, and the (c) uniqueness iff.",
+  "No option is adopted; the choice is Mischa's (decision s919-free-scalar-gap-normalisation)."
+ ],
+ "uncertainty": "Low for the kernel statements (pure kernel, 0 warnings, checked against main's build via lean-check.sh, whose soundness assumes main's oleans match origin/main). The paper-level remarks on literal and time-only rescaling and on units are not machine-checked.",
+ "events_emitted": 9,
+ "events_detail": "9 events in JOURNAL/events/1062/ with investigation_id claude-w4-free-scalar-gap-options-2026-11-19: strategy, discovery, insight, discovery, explain (depth 1), connection (depth 1), proved, figure (auto-emitted by emit.sh with proved), pivot. The first two carry analogy_conf 3 and 4 from a misread scale (percent); the explain event records the correction."
+}
