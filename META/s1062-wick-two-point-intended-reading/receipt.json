@@ -10,13 +10,13 @@
  "files": [
   {
    "path": "META/s1062-wick-two-point-intended-reading/WickTwoPointIntendedReading.lean",
-   "sha256": "6cd84706a4cfe19208ae86b6ea274093004d03396bbfa010c03d03412bdd60c3",
-   "lines": 1338
+   "sha256": "adffb7801850d3c6fc1ffb8cffa9a7a1242818e1c20b091323fe4352823b2627",
+   "lines": 1340
   },
   {
    "path": "META/s1062-wick-two-point-intended-reading/README.md",
-   "sha256": "35cb6f7ba189f25e3e6457f35c5427294ff7eac39c336482603299e5c990276a",
-   "lines": 279
+   "sha256": "ce82e9b711c630881b4b2f2ba5d74e892cb6a41ffe12e58a5d34eff99f854258",
+   "lines": 317
   },
   {
    "path": "META/s1062-wick-two-point-intended-reading/controls/M1FlipPositivity.lean",
@@ -44,27 +44,31 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wick-two-point-intended-reading-2026-11-16 META/s1062-wick-two-point-intended-reading/WickTwoPointIntendedReading.lean --olean",
    "exit_code": 0,
    "output_tail": " Quot.sound]\n'PhysProof.S1062WickReading.schwartzWickReading_zeroField' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062WickReading.not_forall_not_schwartzWickReading_free' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062WickReading.not_forall_schwartzWickReading_free' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062WickReading.schwartz_allPairs_reading_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062WickReading.flipped_positivity_false' depends on axioms: [propext, Classical.choice, Quot.sound]",
-   "note": "Repair round re-run. 79 '#print axioms' lines: 77 = [propext, Classical.choice, Quot.sound]; 2 (wickRotation_holds, freeWickRotation) add PhysProof.WickTwoPointCompatible.placeholder by design; 77 assert_pure_kernel guards pass; 0 errors, 0 warnings, no sorry."
+   "note": "Review round 2 re-run (2026-11-18, after the docstring-only edits). Exit 0. Output: the #check lines and 79 '#print axioms' lines; 77 = [propext, Classical.choice, Quot.sound]; 2 (wickRotation_holds, freeWickRotation) add PhysProof.WickTwoPointCompatible.placeholder by design; 77 assert_pure_kernel guards pass silently. The output contains no 'error', 'warning' or 'sorry' line (grep)."
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wick-two-point-intended-reading-2026-11-16 META/s1062-wick-two-point-intended-reading/controls/M1FlipPositivity.lean",
    "exit_code": 1,
-   "output_tail": "META/s1062-wick-two-point-intended-reading/controls/M1FlipPositivity.lean:16:2: error: linarith failed to find a contradiction\nH : Type u_1\ninst✝² : NormedAddCommGroup H\ninst✝¹ : InnerProductSpace ℂ H\ninst✝ : CompleteSpace H\nE : BorelPVM H\nv : H\nhv : v ≠ 0\nτ : ℝ\nhτ : 0 ≤ τ\nh : 0 < (E.spectralLaplaceB v τ).re\na✝ : 0 ≤ (E.spectralLaplaceB v τ).re\n⊢ False\nfailed"
+   "output_tail": "inst✝ : CompleteSpace H\nE : BorelPVM H\nv : H\nhv : v ≠ 0\nτ : ℝ\nhτ : 0 ≤ τ\nh : 0 < (E.spectralLaplaceB v τ).re\na✝ : 0 ≤ (E.spectralLaplaceB v τ).re\n⊢ False\nfailed",
+   "note": "Review round 2 re-run: exit 1 as expected (mutant), same linarith failure as before."
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wick-two-point-intended-reading-2026-11-16 META/s1062-wick-two-point-intended-reading/controls/M1FlipPositivityTwin.lean",
    "exit_code": 0,
-   "output_tail": "(no output)"
+   "output_tail": "(no output)",
+   "note": "Review round 2 re-run: exit 0, empty output (unmutated twin)."
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wick-two-point-intended-reading-2026-11-16 META/s1062-wick-two-point-intended-reading/controls/M2MassAtThreshold.lean",
    "exit_code": 1,
-   "output_tail": "META/s1062-wick-two-point-intended-reading/controls/M2MassAtThreshold.lean:23:8: error: linarith failed to find a contradiction\nm : ℝ\nhm : 0 < m\nR : Physics.QFT.Axioms.SchwartzSpace4 → ScalarFockSpace m hm\nhR :\n  ∀ (f : Physics.QFT.Axioms.SchwartzSpace4),\n    PositiveTimeSupported f → inner ℂ (WightmanTie.freeWightman m hm).vacuum (R f) = 0\na✝ : 2 * Real.pi * m ≤ 2 * Real.pi * m\n⊢ False\nfailed"
+   "output_tail": "META/s1062-wick-two-point-intended-reading/controls/M2MassAtThreshold.lean:23:8: error: linarith failed to find a contradiction\nm : ℝ\nhm : 0 < m\nR : Physics.QFT.Axioms.SchwartzSpace4 → ScalarFockSpace m hm\nhR :\n  ∀ (f : Physics.QFT.Axioms.SchwartzSpace4),\n    PositiveTimeSupported f → inner ℂ (WightmanTie.freeWightman m hm).vacuum (R f) = 0\na✝ : 2 * Real.pi * m ≤ 2 * Real.pi * m\n⊢ False\nfailed",
+   "note": "Review round 2 re-run: exit 1 as expected (mutant), same linarith failure as before."
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wick-two-point-intended-reading-2026-11-16 META/s1062-wick-two-point-intended-reading/controls/M2MassAtThresholdTwin.lean",
    "exit_code": 0,
-   "output_tail": "(no output)"
+   "output_tail": "(no output)",
+   "note": "Review round 2 re-run: exit 0, empty output (unmutated twin)."
   }
  ],
  "axioms": {
@@ -675,7 +679,7 @@
   "Not in the root import: META evidence only.",
   "Repair round: the first three repair-round events (pivot, code, discovery) were emitted with --plg-conf 4, which emit.sh reads on a 0-100 scale; the intended analogy confidence was about 60-70. The fourth (pattern) uses --plg-conf 70 with a --plg-breaks clause."
  ],
- "events_emitted": 14,
+ "events_emitted": 15,
  "events_detail": [
   "strategy",
   "insight",
@@ -690,11 +694,15 @@
   "repair round: pivot (review caught the all-pairs gap)",
   "repair round: code (schwartz_allPairs_reading_false, schwartzWickReading_zeroField)",
   "repair round: discovery (correction of the first round's connection event)",
-  "repair round: pattern (run your own negative controls against the repaired shape; local check, pending integration)"
+  "repair round: pattern (run your own negative controls against the repaired shape; local check, pending integration)",
+  "review round 2: discovery f124f252-4c59-4a9c-aacf-846c25aac6be (one correction covering pattern event d4572b57 and explain event ba8d9f33; 539 characters; --plg-conf 60 with --plg-breaks)"
  ],
  "corrections": [
   "Live-feed correction: the first round's 'connection' event said that on the Schwartz layer 'the free field crosses' the Wick-rotation bridge at mass 2*pi*m. What is proved is a vacuum/Hamiltonian tie through the Laplace-mode map R, which also holds at the zero-field theory (schwartzWickReading_zeroField); it is not a field-level Wick rotation. A corrective 'discovery' event was emitted in the repair round.",
-  "Work-item title correction: 'the placeholder can retire only through the s920 repair' is replaced by: the all-pairs placeholder cannot retire by proof through the s920 repair under the discriminating readings tested; s920 is what a pair-by-pair replacement would stand on after the axiom is removed."
+  "Work-item title correction: 'the placeholder can retire only through the s920 repair' is replaced by: the all-pairs placeholder cannot retire by proof through the s920 repair under the discriminating readings tested; s920 is what a pair-by-pair replacement would stand on after the axiom is removed.",
+  "Live-feed correction (review round 2): the repair round's 'pattern' event d4572b57-f123-4e86-babb-d63ec80853bb said the Schwartz control 'already refuted the all-pairs axiom after the s920 repair' and that 'the honest route is remove the axiom and prove matched pairs'. No s920 repair has been made: the refutation (schwartz_allPairs_reading_false) is on the in-tree SchwartzEuclideanTwoPoint stand-in, under the reading with vacuum-orthogonal R. The route is an inference from the instances proved, not a recommendation; the package informs the owner decision and makes none.",
+  "Live-feed correction (review round 2): the first round's 'explain' event ba8d9f33-5d5c-4428-9477-060b58c8db09 said the legacy reading 'holds only for a theory with no excitations'. What is proved (connectedWickReading_iff) is not isNontrivial: the fields create no vacuum-orthogonal vector. zeroFieldTheory (WightmanFreeRealization.lean:290) keeps the Hilbert space, Poincare representation and Hamiltonian, and WightmanTheory has no cyclicity field, so such theories can have excitations. The phrase should read 'fields that create no vacuum-orthogonal vector'. One corrective 'discovery' event covering both, f124f252-4c59-4a9c-aacf-846c25aac6be, was emitted.",
+  "Commit-message correction (review round 2; pushed messages left unchanged): e3806b36a says the restatement 'turns it into matched-pair success'; that is shown only on the in-tree Schwartz stand-in (exists_schwartzWickReading_free). 56770c7b1 ('fails at every M < 2 pi m') and d14ab25d6 ('fails below it') omit the hypothesis that R is vacuum-orthogonal on positive-time f, which not_schwartzWickReading_yukawa_of_lt needs."
  ],
  "repair_round": {
   "review_findings_fixed": [
@@ -725,5 +733,38 @@
    }
   ],
   "statements_weakened_or_dropped": "none; all 72 first-round declarations are unchanged in statement"
+ },
+ "review_round_2": {
+  "lens": "claims",
+  "base_head": "e3806b36ae8bedd6b9a4ddcce83259755e92c8f9",
+  "scope": "prose only: README, the Lean module header (items 5 and 9) and one docstring (schwartz_allPairs_reading_false); no declaration, statement or proof changed; still 79 declarations, 77 pure kernel, 2 carrying the placeholder by design",
+  "issues": [
+   {
+    "severity": "minor",
+    "location": "README 'What it means' item 1; module header item 5",
+    "finding": "'not even one matched pair exists on the legacy layer' contradicts connectedWickReading_zeroField: (zeroFieldTheory (freeWightman m hm), trivialOSTheory) satisfies the reading and is matched (both sides 0). What connectedWickReading_iff proves is that no pair with a nontrivial Wightman theory satisfies it.",
+    "fix": "both places reworded: while the collapse lasts, no pair with a nontrivial Wightman theory satisfies the reading; only theories with not isNontrivial do, such as the zero-field theory (connectedWickReading_zeroField)"
+   },
+   {
+    "severity": "minor",
+    "location": "live-feed pattern event d4572b57-f123-4e86-babb-d63ec80853bb; explain event ba8d9f33-5d5c-4428-9477-060b58c8db09",
+    "finding": "pattern event cited a nonexistent 's920 repair' (the refutation is on the in-tree stand-in under the vacuum-orthogonal reading) and presented 'the honest route' as a conclusion; explain event said 'no excitations' where not isNontrivial is proved",
+    "fix": "README 'Corrections to live-feed events' list extended, two entries added to 'corrections' here, and one corrective discovery event f124f252-4c59-4a9c-aacf-846c25aac6be emitted covering both"
+   },
+   {
+    "severity": "minor",
+    "location": "README 'What it means' item 4",
+    "finding": "'it fails for every mass below 2 pi m' omitted the vacuum-orthogonal R hypothesis of not_schwartzWickReading_yukawa_of_lt",
+    "fix": "now 'for every mass below 2 pi m no vacuum-orthogonal R satisfies it (not_schwartzWickReading_yukawa_of_lt)'; the same omission in pushed commit messages 56770c7b1 and d14ab25d6 is noted in 'corrections'"
+   },
+   {
+    "severity": "minor",
+    "location": "README 'What it means' item 5; module header item 9",
+    "finding": "'turns the legacy layer's total failure into matched-pair success' stated as a fact about the s920 restatement what is shown only on the in-tree SchwartzEuclideanTwoPoint stand-in",
+    "fix": "both reworded: on the in-tree Schwartz stand-in a matched pair succeeds (exists_schwartzWickReading_free), so a restatement whose Euclidean side contains the Yukawa two-point functions would admit non-degenerate matched pairs; it does not make the all-pairs axiom provable. The same sentence in the schwartz_allPairs_reading_false docstring is scoped to the stand-in; the same claim in pushed commit message e3806b36a is noted in 'corrections'"
+   }
+  ],
+  "checks": "main file re-checked with lean-check.sh --olean (exit 0; 79 #print axioms lines as before; no error, warning or sorry line in the output); the four controls re-checked (mutants exit 1 with the same linarith failures, twins exit 0 with empty output)",
+  "statements_weakened_or_dropped": "none"
  }
 }

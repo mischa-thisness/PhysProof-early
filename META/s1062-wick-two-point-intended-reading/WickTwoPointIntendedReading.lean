@@ -40,8 +40,9 @@ no in-tree statement, axiom or count, and retires or relabels nothing.
    `(WightmanTie.freeWightman m hm, trivialOSTheory)` for every `m > 0` and every encoding `T`, so
    the placeholder axiom with the docstring meaning would be false. It holds at the zero-field
    theory (`connectedWickReading_zeroField`), which is the degenerate model. While `OSTheory` is
-   collapsed this failure is total: by `connectedWickReading_iff` no nontrivial Wightman theory is
-   compatible with the only `OSTheory`, so not even a single matched pair is available.
+   collapsed this failure is total: by `connectedWickReading_iff`, no pair with a nontrivial
+   Wightman theory satisfies the reading. Only theories with `¬ isNontrivial` do, such as that
+   zero-field theory.
 6. **The `W` used is the honest continuation** (`freeContinuedTwoPoint_*`): for the free field,
    `FreeScalarComplexTimeCorrelation.correlation` (in-tree) is holomorphic on the open upper
    half-plane (`freeContinuedTwoPoint_analytic`) and continuous on the closed one
@@ -72,9 +73,10 @@ no in-tree statement, axiom or count, and retires or relabels nothing.
    `schwartz_allPairs_reading_false`): "every Wightman theory admits a vacuum-orthogonal `R`
    satisfying the Schwartz reading against every Schwartz two-point function" fails at the
    mismatched pair `(freeWightman 1, yukawaSchwartzTwoPoint π)`. So under both discriminating
-   readings tested here (legacy and Schwartz) the placeholder's all-pairs shape is false. The s920
-   restatement turns the collapsed layer's total failure into a matched-pair success
-   (`exists_schwartzWickReading_free`); it does not make the all-pairs axiom provable.
+   readings tested here (legacy and Schwartz) the placeholder's all-pairs shape is false. On the
+   in-tree Schwartz stand-in a matched pair succeeds (`exists_schwartzWickReading_free`), so a
+   restatement whose Euclidean side contains the Yukawa two-point functions would admit
+   non-degenerate matched pairs. It does not make the all-pairs axiom provable.
 
 ## What this implies for the placeholder (an inference, stated, not a Lean theorem)
 
@@ -1063,9 +1065,9 @@ stand-in for the s920-restated Euclidean side) as "some `R` with vacuum-orthogon
 positive-time test functions satisfies `SchwartzWickReading T qft R`". Then "every Wightman theory
 is compatible with every `T`" is false, at `(freeWightman 1, yukawaSchwartzTwoPoint π)`. Together
 with `docstring_meaning_refutes_placeholder` (legacy layer): under either discriminating reading
-tested here, the all-pairs axiom is false on both layers, so the s920 restatement makes
-matched-pair instances satisfiable (`exists_schwartzWickReading_free`) but cannot turn the
-all-pairs axiom into a theorem. Stated at `FieldIndex = Unit`, `H : Type`. -/
+tested here, the all-pairs axiom is false on both layers. On this stand-in matched-pair instances
+are satisfiable (`exists_schwartzWickReading_free`), but the all-pairs axiom is not a theorem.
+Stated at `FieldIndex = Unit`, `H : Type`. -/
 theorem schwartz_allPairs_reading_false :
     ¬ ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
         (qft : WightmanTheory Unit H) (T : SchwartzEuclideanTwoPoint),

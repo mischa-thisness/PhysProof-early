@@ -54,7 +54,7 @@ Schwartz-domain layer (the setting of the s920 repair) does instead.
 
 ## What is proved
 
-File: `WickTwoPointIntendedReading.lean` (namespace `PhysProof.S1062WickReading`, 1338 lines).
+File: `WickTwoPointIntendedReading.lean` (namespace `PhysProof.S1062WickReading`, 1340 lines).
 79 declarations (`theorem`/`def`; 72 from the first round, 7 added in the repair round and marked
 "(repair round)" in the tables below). 77 are pure kernel (`#print axioms` =
 `[propext, Classical.choice, Quot.sound]`, each guarded by `assert_pure_kernel`). Two, `wickRotation_holds` and `freeWickRotation`, carry the
@@ -140,8 +140,8 @@ results are about that stand-in.
    (`fieldWickReading_iff`). The free field is nontrivial (in-tree `freeWightman_isNontrivial`),
    so the axiom's instance at `(freeWightman 1, trivialOSTheory)` would be false
    (`docstring_meaning_refutes_placeholder`). What the collapse of `OSTheory` adds is totality:
-   while it lasts, **no** nontrivial Wightman theory is compatible with the only OS theory, so not
-   even one matched pair exists on the legacy layer.
+   while it lasts, no pair with a nontrivial Wightman theory satisfies the reading. Only theories
+   with `¬ isNontrivial` do, such as the zero-field theory (`connectedWickReading_zeroField`).
 2. **The audit's fix would retire the axiom vacuously.** `AuditForm` is provable at every pair
    (`auditForm_holds`), so it would turn the placeholder into a theorem with no Wick-rotation
    content. Pinning `v` does not help (`auditFormAt_holds`). The project's forbidden-vacuous-close
@@ -151,16 +151,18 @@ results are about that stand-in.
    `kernel_pinned_on_open_false`, `not_halfSpaceForm`).
 4. **On the Schwartz layer the reading has matched-pair instances and discriminates the mass, not
    the fields.** It holds at the free field with the in-tree tie map at mass `2πm` and is
-   strictly positive there (not vacuous), and it fails for every mass below `2πm`. It also holds,
+   strictly positive there (not vacuous), and for every mass below `2πm` no vacuum-orthogonal `R`
+   satisfies it (`not_schwartzWickReading_yukawa_of_lt`). It also holds,
    with the same `R`, at the zero-field theory (`schwartzWickReading_zeroField`): the reading
    sees the vacuum, the Hamiltonian and the mass, not a Wick rotation of the fields.
 5. **The all-pairs shape is false on the Schwartz layer too.** "Every Wightman theory admits a
    vacuum-orthogonal `R` satisfying the Schwartz reading against every Schwartz two-point
    function" fails at the mismatched pair `(freeWightman 1, yukawaSchwartzTwoPoint π)`
    (`schwartz_allPairs_reading_false`, from `not_forall_schwartzWickReading_free`). So the s920
-   restatement cannot turn the all-pairs placeholder into a theorem under this reading either. What
-   it does is turn the legacy layer's total failure (item 1) into matched-pair success
-   (`exists_schwartzWickReading_free`).
+   restatement cannot turn the all-pairs placeholder into a theorem under this reading either. On
+   the in-tree Schwartz stand-in a matched pair succeeds (`exists_schwartzWickReading_free`), so a
+   restatement whose Euclidean side contains the Yukawa two-point functions would admit
+   non-degenerate matched pairs. It does not make the all-pairs axiom provable.
 6. **Inference (not a kernel theorem): what a retirement with content looks like.** For any reading
    `C`, the all-pairs axiom `∀ w os, C w os` is provable only if `C` holds at every pair, and a
    reading that holds at every pair imposes no relation between the two sides (`AuditForm` is the
@@ -184,11 +186,30 @@ needs the s920 restatement"). That is corrected by item 5: under the readings te
 all-pairs placeholder cannot retire *by proof* through the s920 repair. The s920 repair is what a
 pair-by-pair replacement would stand on, after the axiom is removed.
 
-**Correction to a live-feed event.** The first round's `connection` event (investigation
-`claude-wick-two-point-intended-reading-2026-11-16`) said that on the Schwartz layer "the free
-field crosses" the Wick-rotation bridge at mass `2πm`. What is proved there is a vacuum and
-Hamiltonian tie through the Laplace-mode map `R`; it holds at the zero-field theory too
-(`schwartzWickReading_zeroField`). It is not a field-level Wick rotation.
+**Corrections to live-feed events.** Live-feed events cannot be edited, so they are corrected
+here, in the receipt, and by later corrective events (investigation
+`claude-wick-two-point-intended-reading-2026-11-16`).
+
+* The first round's `connection` event said that on the Schwartz layer "the free field crosses"
+  the Wick-rotation bridge at mass `2πm`. What is proved there is a vacuum and Hamiltonian tie
+  through the Laplace-mode map `R`; it holds at the zero-field theory too
+  (`schwartzWickReading_zeroField`). It is not a field-level Wick rotation. (Corrective
+  `discovery` event emitted in the repair round.)
+* The repair round's `pattern` event (`d4572b57-f123-4e86-babb-d63ec80853bb`) said the Schwartz
+  control "already refuted the all-pairs axiom after the s920 repair" and that "the honest route
+  is remove the axiom and prove matched pairs". No s920 repair has been made. The refutation
+  (`schwartz_allPairs_reading_false`) is on the in-tree `SchwartzEuclideanTwoPoint` stand-in,
+  under the reading with vacuum-orthogonal `R`. The route is an inference from the instances
+  proved (item 6), not a recommendation: this package informs the owner decision and makes none.
+* The first round's `explain` event (`ba8d9f33-5d5c-4428-9477-060b58c8db09`) said the legacy
+  reading "holds only for a theory with no excitations". What is proved
+  (`connectedWickReading_iff`) is `¬ isNontrivial`: the fields create no vacuum-orthogonal vector.
+  Such a theory can have excitations: `zeroFieldTheory` (`WightmanFreeRealization.lean:290`) keeps
+  the full Hilbert space, Poincaré representation and Hamiltonian, and `WightmanTheory` has no
+  cyclicity field. The phrase should read "fields that create no vacuum-orthogonal vector".
+
+One corrective `discovery` event covering the last two (`f124f252-4c59-4a9c-aacf-846c25aac6be`)
+was emitted in review round 2.
 
 ## What is NOT proved
 
@@ -261,6 +282,23 @@ kernel refutations of the mutated claims are `flipped_positivity_false` and
 | The two compile-failure mutants are weak (minor) | Kept and labelled as sign and hypothesis sanity checks; the mutated claims are now refuted in the kernel by `flipped_positivity_false` and `not_forall_not_schwartzWickReading_free`. |
 
 No first-round theorem was weakened, dropped or restated.
+
+## Review round 2 (claims lens, session 1062)
+
+All four findings were minor and about prose. No declaration, statement or proof changed; the
+Lean file changed only in its module header and one docstring.
+
+| Finding | Fix |
+|---|---|
+| "Not even one matched pair exists on the legacy layer" (README item 1; module header item 5) contradicts the package's own `connectedWickReading_zeroField`: the zero-field theory with `trivialOSTheory` satisfies the reading, and both sides of the reading are `0` there, so the pair is matched. | Both places now say what `connectedWickReading_iff` proves: no pair with a nontrivial Wightman theory satisfies the reading; only theories with `¬ isNontrivial` do, such as the zero-field theory. |
+| Two live-feed events overstated: the repair round's `pattern` event ("after the s920 repair", "the honest route") and the first round's `explain` event ("no excitations"). | Correction list above and in the receipt, and one corrective `discovery` event covering both (`f124f252-4c59-4a9c-aacf-846c25aac6be`). |
+| Item 4 said the Schwartz reading "fails for every mass below `2πm`", leaving out the vacuum-orthogonality hypothesis on `R`. | Now: for every mass below `2πm` no vacuum-orthogonal `R` satisfies it (`not_schwartzWickReading_yukawa_of_lt`). |
+| Item 5 and module header item 9 stated as a fact about the s920 restatement ("turns the legacy layer's total failure into matched-pair success") what is shown only on the in-tree stand-in. | Both now say: on the in-tree Schwartz stand-in a matched pair succeeds, so a restatement whose Euclidean side contains the Yukawa two-point functions would admit non-degenerate matched pairs; it does not make the all-pairs axiom provable. The same sentence in the `schwartz_allPairs_reading_false` docstring is scoped to the stand-in too. |
+
+The same two overstatements appear in already-pushed commit messages, which stay as they are:
+`e3806b36a` ("the restatement turns it into matched-pair success") is scoped to the in-tree
+stand-in as above, and `56770c7b1` ("fails at every M < 2 pi m") and `d14ab25d6` ("fails below
+it") need the vacuum-orthogonal `R` hypothesis.
 
 ## Reproduce
 
