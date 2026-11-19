@@ -1,0 +1,383 @@
+{
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "base_entries": 637,
+ "revised": [
+  "wightman",
+  "cluster-expansion",
+  "forward-tube"
+ ],
+ "checks": {
+  "premises": {
+   "ok": true,
+   "detail": {
+    "ids_at_base": [
+     "wightman",
+     "cluster-expansion",
+     "forward-tube"
+    ],
+    "mass_gap_excluded": true,
+    "FreeScalarSchwartzTie:632 zeroFieldTheory_schwartzTwoPointTie": true,
+    "FreeScalarSchwartzTie:641 zeroFieldTheory_euclidean_massGap": true,
+    "ForwardConeLaplace:63-75 is the 'What is not claimed' list and disclaims retirement": true,
+    "CPTTheorem still declares the axiom": true
+   }
+  },
+  "unchanged-fields": {
+   "ok": true,
+   "detail": {
+    "drift": {
+     "wightman": [],
+     "cluster-expansion": [],
+     "forward-tube": []
+    },
+    "key_set_delta": {
+     "wightman": [],
+     "cluster-expansion": [],
+     "forward-tube": []
+    }
+   }
+  },
+  "changes-reproduce-html": {
+   "ok": true,
+   "detail": {
+    "wightman": {
+     "reproduces": true,
+     "problems": [],
+     "changes": 2,
+     "removed_text": []
+    },
+    "cluster-expansion": {
+     "reproduces": true,
+     "problems": [],
+     "changes": 2,
+     "removed_text": [
+      [
+       "ferpro07.pdf</a>.</p>"
+      ]
+     ]
+    },
+    "forward-tube": {
+     "reproduces": true,
+     "problems": [],
+     "changes": 3,
+     "removed_text": [
+      [
+       "This",
+       "covers",
+       "variable in one model;"
+      ],
+      [
+       "content."
+      ],
+      [
+       "<code>TubeDensity/Reduction.lean</code>;"
+      ]
+     ]
+    }
+   }
+  },
+  "receipt-base-fingerprint": {
+   "ok": true,
+   "detail": {
+    "wightman": "14956d06e2f2",
+    "cluster-expansion": "89f45be834a7",
+    "forward-tube": "1aa7a4e4f01e"
+   }
+  },
+  "audit-entries-introduced-errors": {
+   "ok": true,
+   "detail": {
+    "introduced": [],
+    "baseline_errors_environment_only": 3200,
+    "combined_errors": 3179,
+    "match_terms": [
+     1616,
+     1616
+    ]
+   }
+  },
+  "revised-entries-evidence-bound": {
+   "ok": true,
+   "detail": {
+    "bound": [
+     "wightman",
+     "cluster-expansion",
+     "forward-tube"
+    ]
+   }
+  },
+  "review-freshness": {
+   "ok": true,
+   "detail": {
+    "wightman": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "cluster-expansion": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "forward-tube": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    }
+   }
+  },
+  "snapshots-equal-base": {
+   "ok": true,
+   "detail": []
+  },
+  "popup-definition": {
+   "ok": true,
+   "detail": {
+    "wightman": {
+     "base_chars": 667,
+     "new_chars": 1589,
+     "growth": 922,
+     "added_plain_chars": 1008,
+     "has_intuition": false
+    },
+    "cluster-expansion": {
+     "base_chars": 831,
+     "new_chars": 1288,
+     "growth": 457,
+     "added_plain_chars": 496,
+     "has_intuition": false
+    },
+    "forward-tube": {
+     "base_chars": 1716,
+     "new_chars": 2131,
+     "growth": 415,
+     "added_plain_chars": 550,
+     "has_intuition": false
+    }
+   }
+  },
+  "semantic-links": {
+   "ok": true,
+   "detail": []
+  },
+  "cross-reference-present": {
+   "ok": true,
+   "detail": "cluster-expansion links to clustering-of-correlations by one of its match terms; the reverse link exists at BASE"
+  },
+  "code-names-resolve": {
+   "ok": true,
+   "detail": {
+    "unresolved": [],
+    "code_spans_checked": 26
+   }
+  },
+  "prose-module-mentions-bound": {
+   "ok": true,
+   "detail": []
+  },
+  "base-staleness-instrument": {
+   "ok": true,
+   "detail": {
+    "wightman": [
+     "source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean"
+    ],
+    "cluster-expansion": [],
+    "forward-tube": []
+   }
+  },
+  "mutation-controls-all-rejected": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "popup_length_report": {
+  "base_max": 1720,
+  "base_p99": 1500,
+  "base_median": 531,
+  "exceeds_base_max": [
+   "forward-tube"
+  ],
+  "new": {
+   "wightman": 1589,
+   "cluster-expansion": 1288,
+   "forward-tube": 2131
+  }
+ },
+ "base_review_freshness_at_main": {
+  "wightman": {
+   "bound": true,
+   "errors": [],
+   "stale": [
+    "source changed: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean"
+   ]
+  },
+  "cluster-expansion": {
+   "bound": true,
+   "errors": [],
+   "stale": []
+  },
+  "forward-tube": {
+   "bound": true,
+   "errors": [],
+   "stale": []
+  }
+ },
+ "main_catalogue_stale_reviews": {
+  "before": 352,
+  "after_if_merged": 351,
+  "revised_ids_stale_before": [
+   "wightman"
+  ],
+  "note": "Count of entries whose v2 review is stale against main's working tree (source drift across the catalogue). Merging these three revisions removes only the ids listed; mass-gap stays stale for the same WightmanAxioms.lean drift and is outside this package."
+ },
+ "controls": [
+  {
+   "name": "collision-mutant: add 'cluster property' to cluster-expansion",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "ambiguous-match-term",
+     "term": "cluster-expansion, clustering-of-correlations",
+     "detail": "cluster property"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "semantic-mutant: 'cluster property' link retargeted to #cluster-expansion",
+   "expected": "rejected",
+   "observed": [
+    [
+     "cluster property",
+     "cluster-expansion",
+     "clustering-of-correlations",
+     "high"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "wording-mutant: forward-tube claims the axiom is retired, after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "wording-mutant: wightman says the zero-field theory satisfies isNontrivial, after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "change-record-mutant: drop the 'not retired' change from the forward-tube record",
+   "expected": "rejected",
+   "observed": {
+    "reproduces": false
+   },
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent zeroFieldTheory_isNontrivial in wightman",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "wightman",
+     "name": "zeroFieldTheory_isNontrivial"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "unbound-mention-mutant: drop ForwardConeLaplace.lean (keep ForwardConeLaplaceW3.lean) from the forward-tube snapshots",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "forward-tube",
+     "mention": "ForwardConeLaplace",
+     "exact_component": true,
+     "family": [
+      "ForwardConeLaplace",
+      "ForwardConeLaplaceW3"
+     ]
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "unbound-mention-mutant: drop TubeDensity/Reduction.lean from the forward-tube snapshots",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "forward-tube",
+     "mention": "TubeDensity",
+     "exact_component": true,
+     "family": [
+      "TubeDensity"
+     ]
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "markup-mutant: duplicate the cluster-expansion definition paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "definition-count",
+     "term": "cluster-expansion",
+     "detail": "expected exactly one nonempty entry-definition paragraph"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "premise-mutant: the axiom is turned into a theorem in CPTTheorem.lean",
+   "expected": "rejected",
+   "observed": {
+    "FreeScalarSchwartzTie:632 zeroFieldTheory_schwartzTwoPointTie": true,
+    "FreeScalarSchwartzTie:641 zeroFieldTheory_euclidean_massGap": true,
+    "ForwardConeLaplace:63-75 is the 'What is not claimed' list and disclaims retirement": true,
+    "CPTTheorem still declares the axiom": false
+   },
+   "rejected": true
+  },
+  {
+   "name": "receipt-tamper-mutant: wightman receipt disposition edited after hashing (clean copy first)",
+   "expected": "rejected",
+   "observed": {
+    "clean_copy": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "tampered": [
+     "authored review receipt changed",
+     "source snapshot differs from authored evidence: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+     "source snapshot differs from authored evidence: PhysProof/Physics/QFT/HKClustering/WightmanFreeRealization.lean"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "source-drift-mutant: append a line to FreeScalarSchwartzTie.lean",
+   "expected": "rejected",
+   "observed": [
+    "source changed: PhysProof/Physics/QFT/FreeField/FreeScalarSchwartzTie.lean"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "retirement-drift-mutant: change the axiom's declaration in CPTTheorem.lean; forward-tube must go stale",
+   "expected": "rejected",
+   "observed": [
+    "source changed: PhysProof/Physics/QFT/Axioms/CPTTheorem.lean"
+   ],
+   "rejected": true
+  }
+ ],
+ "failures": []
+}

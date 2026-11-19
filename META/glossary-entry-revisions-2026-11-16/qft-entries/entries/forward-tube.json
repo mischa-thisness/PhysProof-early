@@ -1,0 +1,83 @@
+{
+ "id": "forward-tube",
+ "title": "Forward tube (future tube)",
+ "category": {
+  "id": "sec-physics",
+  "title": "Physics"
+ },
+ "aliases": [
+  "future tube",
+  "tube domain",
+  "complexified spacetime"
+ ],
+ "match_terms": [
+  "forward tube",
+  "forward tubes",
+  "future tube",
+  "future tubes"
+ ],
+ "code_terms": [
+  "futureTube",
+  "WightmanForwardTubeProperty"
+ ],
+ "html": "<p class=\"entry-definition\">The <strong>forward tube</strong> (future tube) of one spacetime variable is the set of complex points $z=x+iy$ whose imaginary part lies in the open forward light cone, $y^0&gt;|\\vec y|$; for example $(i,0,0,0)$, while real points lie on its boundary. If the energy-momentum spectrum lies in the closed forward cone, vacuum correlation functions extend analytically from real spacetime into the tube. Several-point versions constrain successive difference variables; conventions, including which part carries the cone, vary.</p>\n<p class=\"entry-scope\">PhysProof’s <code>futureTube</code> is $\\{z\\in\\mathbb C^4:\\operatorname{Im}z_0-\\|\\operatorname{Im}\\vec z\\|&gt;0\\}$. For the free massive scalar field, the vacuum-subtracted correlation of two Fock vectors is holomorphic there (<code>differentiableOn_correlation</code>), bounded on the closed tube by $e^{-2\\pi m\\sqrt{-\\langle\\operatorname{Im}z,\\operatorname{Im}z\\rangle}}$ times the vacuum-removed norms (<code>norm_correlation_le</code>), and has the real translation correlations as boundary values (<code>observableCorrelation_boundary_value</code>). For any finite positive measure carried by the closed forward cone, <code>ForwardConeLaplace</code> proves its Fourier–Laplace transform analytic on the tube and continuous on the closed tube, with $L^1$-smeared boundary values (<code>analyticOn_coneLaplace</code>, <code>tendsto_coneLaplace_smeared</code>); no theory’s Wightman function is identified with such a transform. Both results take one variable; no general n-point analyticity is proved.</p>\n<p class=\"entry-scope\"><code>WightmanForwardTubeProperty</code> is degenerate: it asks only for some function analytic on an open tube with value $\\|\\Omega\\|^2$ at the origin, which lies outside that tube, so a constant satisfies it and <code>wightman_forward_tube_analyticity_axiom</code> carries no analytic content; neither result above retires it. The thin timelike tubes of FreeScalarFiniteTubeGeometry and TubeDensity are real spacetime regions, not this tube.</p>\n<!--P:forward-tube--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Shifting time into the imaginary direction turns oscillating phases into decaying weights when energies are nonnegative. The forward tube lets all four coordinates take such imaginary shifts, provided the shift points inside the future light cone, where every allowed energy-momentum still produces decay rather than growth. The picture covers this damping only; boundary values of general Wightman distributions need more than pointwise limits. Fidelity: 75/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>FreeScalarFutureTubeCorrelation.lean</code>, <code>CPTTheorem.lean</code>, <code>FreeScalarFiniteTubeGeometry.lean</code>, <code>TubeDensity/Reduction.lean</code>, <code>ForwardConeLaplace.lean</code>, <code>ForwardConeLaplaceW3.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Tube_domain\" target=\"_blank\" rel=\"noopener\">Tube domain</a>; <a href=\"https://en.wikipedia.org/wiki/Wightman_axioms\" target=\"_blank\" rel=\"noopener\">Wightman axioms</a>.</p><p>Related: <a href=\"#wightman-functions\">Wightman functions</a> · <a href=\"#analytic-continuation\">analytic continuation</a> · <a href=\"#causal-structure\">light cone</a> · <a href=\"#wick-rotation\">Wick rotation</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+  "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+  "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean",
+  "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean",
+  "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Revision of an existing entry: text the base revision still supports kept verbatim; only sentences the current sources contradict or leave incomplete were replaced or added, each recorded with its old and new text. Definition, scope paragraphs, analogy and matching phrases re-read together for overclaim, stale status and collisions."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+  "sources": [
+   "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+   "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+   "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean",
+   "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean",
+   "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean",
+   "https://en.wikipedia.org/wiki/Tube_domain",
+   "https://en.wikipedia.org/wiki/Wightman_axioms"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external sources fetched on 2026-11-18. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies. A separate single-file check of the cited declarations against main's build is recorded in the package receipt.",
+  "schema_version": 2,
+  "content_sha256": "e13781a1b349a7a49f28ce4b00725b547e43a535cd9714cb1b6edffae7349d6a",
+  "receipt": {
+   "path": "META/glossary-entry-revisions-2026-11-16/qft-entries/reviews/forward-tube.json",
+   "sha256": "a7bbb48ddcf13cca4d3f15149b88c1d85239c4cf262c9389ad3a1b8cf3e6a410"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/FreeScalarFutureTubeCorrelation.lean",
+    "sha256": "855766aba4a5782db365ba81b8d241fa6a4d0dcd9e5fb97425bd887929268ee7"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+    "sha256": "2176d1c065d528ec9c2c5663fc6539f8c5202e0999b75a131da80a9aa93ce953"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/FreeScalarFiniteTubeGeometry.lean",
+    "sha256": "2391a2ab33429035c5b8d110f4328172e9ba48cfc64d3edad86ad7f57e7299ab"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/TubeDensity/Reduction.lean",
+    "sha256": "b6d4e747445beb6d5a3d76a184aba0c4b5ea2344be42846098942297666ce1ec"
+   },
+   {
+    "path": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplace.lean",
+    "sha256": "22ad52d69493158a78940f15b00b7c1609411910bd23e68467032ab5d6817c9d"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean",
+    "sha256": "9dbc580ff938f4d264f4a8dba5b7eec6701bcd1075ac7b9f21d0637534e70ae7"
+   }
+  ]
+ }
+}
