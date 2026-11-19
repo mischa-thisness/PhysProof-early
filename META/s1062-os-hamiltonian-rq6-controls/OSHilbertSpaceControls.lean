@@ -472,6 +472,7 @@ example (os : OSTheory) : TimeTranslationInvariant os.toReflectionPositive :=
 end PhysProof.S1062RQ6
 
 #print axioms PhysProof.S1062RQ6.osHilbertSpace_eq
+#print axioms PhysProof.S1062RQ6.norm_osPre
 #print axioms PhysProof.S1062RQ6.osEmbed_eq_iff
 #print axioms PhysProof.S1062RQ6.osEmbed_eq_zero_iff
 #print axioms PhysProof.S1062RQ6.eq_of_osEmbed_eq
@@ -483,10 +484,18 @@ end PhysProof.S1062RQ6
 #print axioms PhysProof.S1062RQ6.OS_HilbertSpace_eq_singleton
 #print axioms PhysProof.S1062RQ6.OS_HilbertSpace_endo_eq_id
 #print axioms PhysProof.S1062RQ6.OS_timeSemigroup_eq_id
+#print axioms PhysProof.S1062RQ6.apply_reflect_unitTimePoint
 #print axioms PhysProof.S1062RQ6.osForm_point
+#print axioms PhysProof.S1062RQ6.osForm_point_self
 #print axioms PhysProof.S1062RQ6.point_null_iff
+#print axioms PhysProof.S1062RQ6.timePoint_mem
+#print axioms PhysProof.S1062RQ6.timePoint_not_mem
+#print axioms PhysProof.S1062RQ6.timePoint_injective
+#print axioms PhysProof.S1062RQ6.unitTimePoint_eq
 #print axioms PhysProof.S1062RQ6.translate_unitTimePoint
 #print axioms PhysProof.S1062RQ6.timeTranslate_apply_unitTimePoint
+#print axioms PhysProof.S1062RQ6.timeIndicator_apply_self
+#print axioms PhysProof.S1062RQ6.timeIndicator_apply_ne
 #print axioms PhysProof.S1062RQ6.halfIndicator_null
 #print axioms PhysProof.S1062RQ6.halfIndicator_translate_form
 #print axioms PhysProof.S1062RQ6.descends_iff
@@ -518,6 +527,7 @@ assert_pure_kernel PhysProof.S1062RQ6.OS_HilbertSpace_subsingleton
 assert_pure_kernel PhysProof.S1062RQ6.OS_HilbertSpace_eq_singleton
 assert_pure_kernel PhysProof.S1062RQ6.OS_HilbertSpace_endo_eq_id
 assert_pure_kernel PhysProof.S1062RQ6.OS_timeSemigroup_eq_id
+assert_pure_kernel PhysProof.S1062RQ6.E4
 assert_pure_kernel PhysProof.S1062RQ6.apply_reflect_unitTimePoint
 assert_pure_kernel PhysProof.S1062RQ6.osForm_point
 assert_pure_kernel PhysProof.S1062RQ6.osForm_point_self
