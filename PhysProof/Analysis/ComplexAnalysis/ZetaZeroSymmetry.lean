@@ -51,7 +51,12 @@ Mathlib's functional equation (`riemannZeta_one_sub`) reads, for `s ∉ {0, -1, 
   `N(T) ~ (T / 2π) log (T / 2π)` is NOT proved here.
 * `offLine_criticalZero_four_distinct`: for `s ∈ criticalZeros` with `re s ≠ 1/2`, the list
   `[s, conj s, 1 - s, 1 - conj s]` has no duplicates. The zero hypothesis does work: it supplies
-  `im s ≠ 0` through `ZetaRealAxisNegative.im_ne_zero_of_riemannZeta_eq_zero`.
+  `im s ≠ 0` through `ZetaRealAxisNegative.im_ne_zero_of_riemannZeta_eq_zero`. No zero with
+  `re s ≠ 1/2` is known; under the Riemann hypothesis the hypotheses are never met and the
+  theorem has no instances. It records the shape such a zero would have to take.
+* `forall_nodup_iff_not_exists_zero_on_critical_line`: dropping `re s ≠ 1/2` from the previous
+  theorem gives a statement equivalent to "`ζ` has no zero on the critical line". The kernel
+  proves the equivalence only; the right side is false by Hardy 1914 (cited, not derived).
 * `forall_re_eq_half_iff_forall_re_le_half`: by the reflection, "every critical zero has
   `re s = 1/2`" is equivalent to "every critical zero has `re s ≤ 1/2`". Neither side is
   proved; this is a reformulation, not progress on the Riemann hypothesis.
@@ -76,17 +81,25 @@ Mathlib's functional equation (`riemannZeta_one_sub`) reads, for `s ∉ {0, -1, 
   `riemannZeta_ofReal_lt_zero_of_mem_Ioo_neg_two_one` combine it with that module's `[0, 1)`
   result to cover all of `(-2, 1)`.
 
-## Controls (kernel-checked)
+## Controls
 
-* `reflection_iff_needs_both_bounds`: the reflection equivalence fails when either strip bound is
-  dropped. At `s = -2` (`re s < 1` holds, `0 < re s` fails) `ζ (-2) = 0` but `ζ 3 ≠ 0`; at
-  `s = 3` (`0 < re s` holds, `re s < 1` fails) `ζ (1 - 3) = ζ (-2) = 0` but `ζ 3 ≠ 0`.
+Each entry says whether the kernel checks the control or a cited fact completes it.
+
+* `reflection_iff_needs_both_bounds` (kernel-checked): the reflection equivalence fails when
+  either strip bound is dropped. At `s = -2` (`re s < 1` holds, `0 < re s` fails)
+  `ζ (-2) = 0` but `ζ 3 ≠ 0`; at `s = 3` (`0 < re s` holds, `re s < 1` fails)
+  `ζ (1 - 3) = ζ (-2) = 0` but `ζ 3 ≠ 0`.
 * `one_sub_conj_eq_self_iff` and `not_nodup_of_re_eq_half`: on `re s = 1/2` the quadruple
-  collapses (`1 - conj s = s`), so `re s ≠ 1/2` cannot be dropped from
-  `offLine_criticalZero_four_distinct`. An example at the real point `s = 1/4` (not a zero)
-  shows the zero hypothesis cannot be dropped either (`conj s = s` there).
-* `negativity_fails_below_neg_two`: `-2 < σ` cannot be dropped. Mathlib's Bernoulli formula gives
-  `ζ (-3) = 1/120 > 0`.
+  collapses (`1 - conj s = s`), for every such `s`, zero or not (kernel-checked).
+* `forall_nodup_iff_not_exists_zero_on_critical_line`: the variant of
+  `offLine_criticalZero_four_distinct` without `re s ≠ 1/2` holds if and only if `ζ` has no zero
+  on the critical line (kernel-checked). So `re s ≠ 1/2` cannot be dropped as soon as one
+  critical-line zero exists, which Hardy 1914 gives (cited, not derived here; this module
+  exhibits no zero). The kernel does not refute the weakened statement on its own.
+* An example at the real point `s = 1/4` (not a zero) shows the zero hypothesis of
+  `offLine_criticalZero_four_distinct` cannot be dropped (`conj s = s` there; kernel-checked).
+* `negativity_fails_below_neg_two` (kernel-checked): `-2 < σ` cannot be dropped. Mathlib's
+  Bernoulli formula gives `ζ (-3) = 1/120 > 0`.
 * Instance: Mathlib's value `ζ (-1) = -1/12` (from `bernoulli' 2 = 1/6`) agrees in sign with
   `riemannZeta_neg_of_mem_Ioo_neg_two_zero` at `σ = -1`.
 
@@ -201,7 +214,10 @@ theorem one_sub_conj_eq_self_iff (s : ℂ) : 1 - conj s = s ↔ s.re = 1 / 2 := 
 /-- **Off-line zeros come in quadruples.** If `s ∈ criticalZeros` and `re s ≠ 1/2`, then
 `s, conj s, 1 - s, 1 - conj s` are pairwise distinct (and all four lie in `criticalZeros`,
 by `conj_mem_iff`, `one_sub_mem_iff`, `one_sub_conj_mem_iff`). The real parts separate the pairs
-across the line; `im s ≠ 0` (a zero with `re s ≥ 0` is not real) separates the conjugates. -/
+across the line; `im s ≠ 0` (a zero with `re s ≥ 0` is not real) separates the conjugates.
+
+No zero with `re s ≠ 1/2` is known. Under the Riemann hypothesis the hypotheses are never met
+and the theorem has no instances; it records the shape such a zero would have to take. -/
 theorem offLine_criticalZero_four_distinct {s : ℂ} (hs : s ∈ criticalZeros)
     (hre : s.re ≠ 1 / 2) : [s, conj s, 1 - s, 1 - conj s].Nodup := by
   have him : s.im ≠ 0 :=
@@ -219,13 +235,39 @@ theorem offLine_criticalZero_four_distinct {s : ℂ} (hs : s ∈ criticalZeros)
     key _ _ (Or.inr (by simp only [sub_im, one_im, conj_im]; intro h; apply him; linarith))
   simp [List.nodup_cons, h12, h13, h14, h23, h24, h34]
 
-/-- Control: on the critical line the quadruple collapses, so the hypothesis `re s ≠ 1/2` of
-`offLine_criticalZero_four_distinct` cannot be dropped. Holds for every `s` with
-`re s = 1/2`, zero or not. -/
+/-- Collapse on the critical line: for every `s` with `re s = 1/2`, zero or not, the list
+`[s, conj s, 1 - s, 1 - conj s]` has a duplicate (`1 - conj s = s`). This alone does not refute
+`offLine_criticalZero_four_distinct` without `re s ≠ 1/2`: that needs a zero on the line
+(see `forall_nodup_iff_not_exists_zero_on_critical_line`). -/
 theorem not_nodup_of_re_eq_half {s : ℂ} (hre : s.re = 1 / 2) :
     ¬ [s, conj s, 1 - s, 1 - conj s].Nodup := by
   rw [(one_sub_conj_eq_self_iff s).mpr hre]
   simp
+
+/-- **What dropping `re s ≠ 1/2` would assert.** "Every critical zero gives four distinct points
+`s, conj s, 1 - s, 1 - conj s`" holds if and only if `ζ` has no zero on the critical line. By
+`exists_zero_on_critical_line_iff_exists_hardyZ_nonneg` the right side is equivalent to
+`Z t < 0` for every real `t`.
+
+The kernel proves the equivalence only. The right side is false: Hardy (1914) proved that
+infinitely many zeros lie on the line (cited, not derived here; this module exhibits no zero).
+Hence the hypothesis `re s ≠ 1/2` of `offLine_criticalZero_four_distinct` cannot be dropped,
+with that last step resting on the citation. -/
+theorem forall_nodup_iff_not_exists_zero_on_critical_line :
+    (∀ s ∈ criticalZeros, [s, conj s, 1 - s, 1 - conj s].Nodup) ↔
+      ¬ ∃ t : ℝ, riemannZeta (1 / 2 + t * I) = 0 := by
+  constructor
+  · rintro h ⟨t, ht⟩
+    have hmem : (1 / 2 + t * I) ∈ criticalZeros := by
+      refine ⟨?_, ?_, ht⟩ <;> norm_num
+    exact not_nodup_of_re_eq_half (by simp) (h _ hmem)
+  · intro h s hs
+    by_cases hre : s.re = 1 / 2
+    · refine absurd ⟨s.im, ?_⟩ h
+      have hs' : (1 / 2 + (s.im : ℂ) * I) = s := Complex.ext (by simp [hre]) (by simp)
+      rw [hs']
+      exact hs.2.2
+    · exact offLine_criticalZero_four_distinct hs hre
 
 /-- Control: the zero hypothesis of `offLine_criticalZero_four_distinct` cannot be dropped. At
 the real point `s = 1/4` (in the strip, off the line, not a zero) `conj s = s`. -/
@@ -444,6 +486,7 @@ assert_pure_kernel criticalZeros_inter_abs_im_le_finite
 assert_pure_kernel one_sub_conj_eq_self_iff
 assert_pure_kernel offLine_criticalZero_four_distinct
 assert_pure_kernel not_nodup_of_re_eq_half
+assert_pure_kernel forall_nodup_iff_not_exists_zero_on_critical_line
 assert_pure_kernel forall_re_eq_half_iff_forall_re_le_half
 assert_pure_kernel hardyZ_zero_eq
 assert_pure_kernel hardyZ_zero_le_neg_one
@@ -461,6 +504,7 @@ assert_pure_kernel negativity_fails_below_neg_two
 #print axioms riemannZeta_one_sub_eq_zero_iff
 #print axioms criticalZeros_inter_abs_im_le_finite
 #print axioms offLine_criticalZero_four_distinct
+#print axioms forall_nodup_iff_not_exists_zero_on_critical_line
 #print axioms hardyZ_zero_eq
 #print axioms hardyZ_zero_neg
 #print axioms exists_zero_on_critical_line_iff_exists_hardyZ_nonneg
