@@ -1,0 +1,875 @@
+import PhysProof.Targets.SpectralGapUndecidability
+import PhysProof.Util.AssertPureKernel
+import Batteries.Tactic.OpenPrivate
+
+set_option autoImplicit false
+
+/-!
+# s1062: `hasSpectralGap` takes both values, and the CPW orientation flip keeps undecidability
+
+META evidence. It informs the orientation question on the axiom
+`PhysProof.cubitt_perez_wolf_encoding_halting`
+(`PhysProof/Targets/SpectralGapUndecidability.lean`). That question was proposal
+`prop-2026-08-09-001`, which auto-expired on 2026-09-09 without an answer. The s919 axiom
+sweep (`META/s919-scope/axiom-sweep/DIGEST.md`) rates the axiom UNDETERMINED. This work was
+queued under the open decision `s1061-loop-wave2`. No in-tree statement, axiom, sorry or count
+changes. Root import: none.
+
+The in-tree axiom states `(eval c 0).Dom ↔ ¬ (cubitt_perez_wolf_encoding c).hasSpectralGap`
+(halting ↔ gapless). CPW's Theorem 1, as quoted in the file's own s803 note, says
+halting ⇒ gapped. This file proves three things about that axiom without using it.
+
+## What is proved (sorry-free; `#print axioms` ⊆ {propext, Classical.choice, Quot.sound})
+
+1. **The zero interaction is gapless at every local dimension.** For every `d ≥ 2`,
+   `zeroDesc d` is the description whose interaction data are all `(0, 0)`. Its
+   interaction matrix is `0`, which is Hermitian (`zeroDesc_interaction_isHermitian`). So
+   `finiteVolumeHamiltonian L = 0` and `finiteVolumeGap L = 0` for every `L`
+   (`zeroDesc_finiteVolumeGap`), and `¬ hasSpectralGap` (`zeroDesc_not_hasSpectralGap`).
+   For `L ≥ 1` the gap is 0 because the ground space is degenerate. It is not 0 because of
+   the definition's `N < 2` or non-Hermitian fallback.
+
+2. **The penalty interaction `|1⟩⟨1| ⊗ I` is gapped.** `penaltyDesc` has `d = 2`. Its
+   interaction is the Hermitian 4×4 matrix `diag(0, 0, 1, 1)` in the in-tree row-major
+   two-site index `v₁ · 2 + v₂`, which is `|1⟩⟨1|` on the bond's first site
+   (`penaltyDesc_interaction`, `penaltyDesc_interaction_isHermitian`). The proof goes through
+   the in-tree definitions (`embedBondInteraction`, `latticeBonds`, `finiteVolumeHamiltonian`,
+   `finiteVolumeGap`), not a re-model, for every `L`:
+   * `penaltyDesc_finiteVolumeHamiltonian`: `H_L = diagonal (penaltyCount L)`, where
+     `penaltyCount L s` is the number of torus bonds whose first site carries digit 1 in
+     configuration `s`;
+   * only `s = 0` has `penaltyCount = 0` (`penaltyCount_zero`). Every other configuration
+     has `penaltyCount ≥ 1`, because each site is the first site of its own horizontal bond
+     (`exists_bond_fst`, `one_le_penaltyCount`);
+   * hence `1 ≤ finiteVolumeGap L` for **every** `L ≥ 1` (`penaltyDesc_finiteVolumeGap_ge_one`).
+     This is the general case, not the stated fallback `L = 1, 2`. So `hasSpectralGap` holds
+     with `Δ = 1`, `L₀ = 1` (`penaltyDesc_hasSpectralGap`).
+   * The bound is attained: `finiteVolumeGap 1 = 1` (`penaltyDesc_finiteVolumeGap_one`).
+   Together: `hasSpectralGap_takes_both_values`.
+
+   The spectral step is a counting argument (`diagonal_unique_zero_gap`). For a Hermitian
+   matrix equal to a real diagonal matrix, `eigenvalues₀` and the diagonal form the same
+   multiset, because both are the roots of the characteristic polynomial. If two
+   eigenvalues lay below 1, the value 0 would occur twice in that multiset, but it occurs
+   once on the diagonal.
+
+3. **The orientation flip keeps undecidability.**
+   * `not_computablePred_of_halting_reduction`: for every predicate `P` on a `Primcodable`
+     type, a computable `encode` with `(eval c 0).Dom ↔ P (encode c)` gives
+     `¬ ComputablePred P`.
+   * `spectral_gap_undecidable_published_orientation`: CPW's orientation
+     (`Dom ↔ hasSpectralGap`) gives `¬ ComputablePred hasSpectralGap`, the same conclusion
+     as the in-tree `spectral_gap_undecidable`.
+     `spectral_gap_undecidable_tree_orientation` re-derives the in-tree orientation from the
+     same generic lemma, using `ComputablePred.not`, so the two proofs differ by that one step.
+   * `CPWPublishedOrientationProperty` is the flipped form of the in-tree
+     `CubittPerezWolfEncodingProperty`. It yields the conclusions of
+     `CubittPerezWolfEncodingProperty.spectral_gap_undecidable`,
+     `CubittPerezWolfEncodingProperty.gap_detector_correct_but_not_universal` and the second
+     conjunct of `hierarchy_meets_undecidability` unchanged. The conclusion types are checked
+     equal to the in-tree ones by `example`s below.
+
+   Plus a necessity statement: a halting correspondence in either orientation forces the gap
+   predicate to take both values (`both_values_of_halting_correspondence`,
+   `tree_orientation_forces_both_values`, `published_orientation_forces_both_values`). So a
+   constant `encode`, which is the s919 model of the (data, computability) pair, satisfies
+   neither orientation (`constant_encoding_not_halting_correspondence`).
+
+## What is NOT proved
+
+* Nothing about the truth or consistency of `cubitt_perez_wolf_encoding_halting`, in either
+  orientation. It stays UNDETERMINED. Taking both values is a NECESSARY condition for the
+  axiom's statement (item 3), and items 1–2 show it holds. It is not sufficient.
+* The orientation result covers only the undecidability conclusions. The in-tree path-β
+  projections `CubittPerezWolfEncodingProperty.halts_implies_gapless`, `.gapless_implies_halts`
+  and `.gapped_implies_loops`, and the first conjunct of `hierarchy_meets_undecidability`, are
+  orientation-specific. Under a flip they become the counterparts proved here for
+  `CPWPublishedOrientationProperty` (`halts_implies_gapped`, `gapped_implies_halts`,
+  `gapless_implies_loops`). They do not carry over verbatim. The consumer list (in-file plus
+  `SpectralGapHierarchy.lean`) comes from a grep of `PhysProof/`, not from a kernel census.
+* Both toy models are classical: their Hamiltonians are diagonal and commuting, and the
+  penalty model is frustration-free. `¬ hasSpectralGap` here is the negation of CPW
+  Definition 1. It is not CPW Definition 2 ("gapless" with dense low spectrum): the zero
+  model's spectrum is a single degenerate point. Nothing here touches the CPW construction.
+-/
+
+namespace PhysProof.S1062CPWGap
+
+open PhysProof Matrix
+
+/-! ## 1. Spectra of real diagonal Hermitian matrices -/
+
+/-- For a Hermitian `A` equal to the real diagonal matrix `diagonal f`, Mathlib's sorted
+eigenvalues `eigenvalues₀` and the diagonal `f` are the same multiset (both are the roots of
+`A.charpoly`). -/
+theorem eigenvalues₀_multiset_of_diagonal {N : ℕ} (f : Fin N → ℝ)
+    {A : Matrix (Fin N) (Fin N) ℂ} (hA : A.IsHermitian)
+    (hAf : A = Matrix.diagonal (fun s => (f s : ℂ))) :
+    Multiset.map hA.eigenvalues₀ Finset.univ.val = Multiset.map f Finset.univ.val := by
+  have h1 := hA.roots_charpoly_eq_eigenvalues₀
+  have h2 : A.charpoly.roots = Multiset.map (fun s => (f s : ℂ)) Finset.univ.val := by
+    rw [hAf, Matrix.charpoly_diagonal, Polynomial.roots_prod]
+    · simp
+    · simp [Finset.prod_ne_zero_iff, Polynomial.X_sub_C_ne_zero]
+  rw [h2] at h1
+  have h3 := congrArg (Multiset.map Complex.re) h1
+  simp only [Multiset.map_map, Function.comp_def] at h3
+  simpa using h3.symm
+
+/-- Every `eigenvalues₀` entry of `A = diagonal f` is some diagonal value `f s`. -/
+theorem eigenvalues₀_exists_eq_of_diagonal {N : ℕ} (f : Fin N → ℝ)
+    {A : Matrix (Fin N) (Fin N) ℂ} (hA : A.IsHermitian)
+    (hAf : A = Matrix.diagonal (fun s => (f s : ℂ))) (k : Fin (Fintype.card (Fin N))) :
+    ∃ s, hA.eigenvalues₀ k = f s := by
+  have hm : hA.eigenvalues₀ k ∈ Multiset.map hA.eigenvalues₀ Finset.univ.val :=
+    Multiset.mem_map_of_mem _ (Finset.mem_univ_val k)
+  rw [eigenvalues₀_multiset_of_diagonal f hA hAf] at hm
+  obtain ⟨s, _, hs⟩ := Multiset.mem_map.mp hm
+  exact ⟨s, hs.symm⟩
+
+/-- For `A = diagonal f`, any predicate `p` holds for as many `eigenvalues₀` entries as
+diagonal entries. -/
+theorem card_filter_eigenvalues₀_of_diagonal {N : ℕ} (f : Fin N → ℝ)
+    {A : Matrix (Fin N) (Fin N) ℂ} (hA : A.IsHermitian)
+    (hAf : A = Matrix.diagonal (fun s => (f s : ℂ))) (p : ℝ → Prop) [DecidablePred p] :
+    (Finset.univ.filter (fun k => p (hA.eigenvalues₀ k))).card =
+      (Finset.univ.filter (fun s => p (f s))).card := by
+  have h := congrArg (fun m => Multiset.card (Multiset.filter p m))
+    (eigenvalues₀_multiset_of_diagonal f hA hAf)
+  simp only [Multiset.filter_map, Multiset.card_map] at h
+  exact h
+
+/-- **Counting lemma.** Let `A` be Hermitian and equal to `diagonal g` with `g : Fin N → ℕ`
+and `N ≥ 2`. Suppose `g` vanishes at exactly one configuration `s0` and is `≥ m ≥ 1`
+everywhere else. Then the smallest eigenvalue (`eigenvalues₀` at index `N - 1`) is `0`, and
+the second smallest (index `N - 2`) is `≥ m`. The hypothesis `1 ≤ m` does work: with
+`m = 0` the uniqueness clause is vacuous (see `controls/M1ThresholdZero.lean`). -/
+theorem diagonal_unique_zero_gap {N : ℕ} (hN : 2 ≤ N) (g : Fin N → ℕ) (s0 : Fin N)
+    (m : ℕ) (hm : 1 ≤ m) (hg0 : g s0 = 0) (hg1 : ∀ s, s ≠ s0 → m ≤ g s)
+    {A : Matrix (Fin N) (Fin N) ℂ} (hA : A.IsHermitian)
+    (hAg : A = Matrix.diagonal (fun s => (g s : ℂ)))
+    (i0 i1 : Fin (Fintype.card (Fin N))) (h0 : i0.val = N - 1) (h1 : i1.val = N - 2) :
+    hA.eigenvalues₀ i0 = 0 ∧ (m : ℝ) ≤ hA.eigenvalues₀ i1 := by
+  set f : Fin N → ℝ := fun s => (g s : ℝ) with hf
+  have hAf : A = Matrix.diagonal (fun s => (f s : ℂ)) := by
+    rw [hAg]; simp [hf]
+  -- every eigenvalue is a value of `g`
+  have hval : ∀ k, ∃ s, hA.eigenvalues₀ k = (g s : ℝ) :=
+    fun k => eigenvalues₀_exists_eq_of_diagonal f hA hAf k
+  have hnonneg : ∀ k, 0 ≤ hA.eigenvalues₀ k := by
+    intro k; obtain ⟨s, hs⟩ := hval k; rw [hs]; exact Nat.cast_nonneg _
+  -- exactly one diagonal entry is 0
+  have hf0 : (Finset.univ.filter (fun s => f s = 0)).card = 1 := by
+    rw [Finset.card_eq_one]
+    refine ⟨s0, ?_⟩
+    ext s
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton, hf,
+      Nat.cast_eq_zero]
+    constructor
+    · intro hs; by_contra hne; have := hg1 s hne; omega
+    · rintro rfl; exact hg0
+  have he0 := card_filter_eigenvalues₀_of_diagonal f hA hAf (fun x => x = 0)
+  rw [hf0] at he0
+  -- hence some eigenvalue is 0
+  obtain ⟨k0, hk0⟩ : ∃ k, hA.eigenvalues₀ k = 0 := by
+    have : (Finset.univ.filter (fun k => hA.eigenvalues₀ k = 0)).Nonempty := by
+      rw [← Finset.card_pos, he0]; exact Nat.one_pos
+    obtain ⟨k, hk⟩ := this
+    exact ⟨k, (Finset.mem_filter.mp hk).2⟩
+  -- the last index carries the minimum, which is 0
+  have hlast : hA.eigenvalues₀ i0 = 0 := by
+    have hle : k0 ≤ i0 := by
+      rw [Fin.le_def, h0]; have := k0.isLt; simp only [Fintype.card_fin] at this; omega
+    have := hA.eigenvalues₀_antitone hle
+    linarith [hnonneg i0]
+  refine ⟨hlast, ?_⟩
+  -- if the second smallest were `< m`, the value 0 would occur twice
+  by_contra hlt
+  have hlt : hA.eigenvalues₀ i1 < m := lt_of_not_ge hlt
+  obtain ⟨s, hs⟩ := hval i1
+  have hs0 : s = s0 := by
+    by_contra hne
+    have := hg1 s hne
+    have : (m : ℝ) ≤ (g s : ℝ) := by exact_mod_cast this
+    linarith
+  have hi1 : hA.eigenvalues₀ i1 = 0 := by rw [hs, hs0, hg0]; simp
+  have hne : i0 ≠ i1 := by
+    intro h; rw [h] at h0; omega
+  have hsub : ({i0, i1} : Finset _) ⊆ Finset.univ.filter (fun k => hA.eigenvalues₀ k = 0) := by
+    intro k hk
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hk
+    rcases hk with rfl | rfl
+    · simpa using hlast
+    · simpa using hi1
+  have := Finset.card_le_card hsub
+  rw [Finset.card_pair hne, he0] at this
+  omega
+
+/-- **Upper bound.** Under the hypotheses of `diagonal_unique_zero_gap` (minus the lower
+bound), the second smallest eigenvalue is at most `g s1` for any `s1 ≠ s0`. -/
+theorem diagonal_second_le {N : ℕ} (hN : 2 ≤ N) (g : Fin N → ℕ) (s0 s1 : Fin N)
+    (hs01 : s0 ≠ s1) (hg0 : g s0 = 0)
+    {A : Matrix (Fin N) (Fin N) ℂ} (hA : A.IsHermitian)
+    (hAg : A = Matrix.diagonal (fun s => (g s : ℂ)))
+    (i0 i1 : Fin (Fintype.card (Fin N))) (h0 : i0.val = N - 1) (h1 : i1.val = N - 2) :
+    hA.eigenvalues₀ i1 ≤ (g s1 : ℝ) := by
+  set f : Fin N → ℝ := fun s => (g s : ℝ) with hf
+  have hAf : A = Matrix.diagonal (fun s => (f s : ℂ)) := by
+    rw [hAg]; simp [hf]
+  by_contra hgt
+  have hgt : (g s1 : ℝ) < hA.eigenvalues₀ i1 := lt_of_not_ge hgt
+  have hc := card_filter_eigenvalues₀_of_diagonal f hA hAf (fun x => x ≤ (g s1 : ℝ))
+  -- at least two diagonal entries are `≤ g s1`
+  have hge : 2 ≤ (Finset.univ.filter (fun s => f s ≤ (g s1 : ℝ))).card := by
+    have hsub : ({s0, s1} : Finset _) ⊆ Finset.univ.filter (fun s => f s ≤ (g s1 : ℝ)) := by
+      intro s hs
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hs
+      rcases hs with rfl | rfl
+      · simp [hf, hg0]
+      · simp [hf]
+    have := Finset.card_le_card hsub
+    rwa [Finset.card_pair hs01] at this
+  -- but at most one eigenvalue (index `N - 1`) is `≤ g s1`
+  have hle : (Finset.univ.filter (fun k => hA.eigenvalues₀ k ≤ (g s1 : ℝ))).card ≤ 1 := by
+    apply Finset.card_le_one.mpr
+    intro a ha b hb
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha hb
+    have key : ∀ k : Fin (Fintype.card (Fin N)),
+        hA.eigenvalues₀ k ≤ (g s1 : ℝ) → k = i0 := by
+      intro k hk
+      by_contra hki
+      have hk1 : k ≤ i1 := by
+        rw [Fin.le_def, h1]
+        have := k.isLt; simp only [Fintype.card_fin] at this
+        have : k.val ≠ N - 1 := fun h => hki (Fin.ext (h.trans h0.symm))
+        omega
+      have := hA.eigenvalues₀_antitone hk1
+      linarith
+    rw [key a ha, key b hb]
+  omega
+
+/-! ## 2. Unfolding the in-tree `finiteVolumeGap` -/
+
+/-- `finiteVolumeGap` at a Hermitian finite-volume Hamiltonian with Hilbert-space dimension
+`N = d ^ (L * L) ≥ 2` is `eigenvalues₀ (N - 2) - eigenvalues₀ (N - 1)`. -/
+theorem finiteVolumeGap_eq_of_hermitian (desc : LatticeHamiltonianDesc) (L : ℕ)
+    (hN : 2 ≤ desc.localDim ^ (L * L))
+    (hH : (desc.finiteVolumeHamiltonian L).IsHermitian) :
+    desc.finiteVolumeGap L =
+      hH.eigenvalues₀ ⟨desc.localDim ^ (L * L) - 2, by rw [Fintype.card_fin]; omega⟩ -
+      hH.eigenvalues₀ ⟨desc.localDim ^ (L * L) - 1, by rw [Fintype.card_fin]; omega⟩ := by
+  unfold LatticeHamiltonianDesc.finiteVolumeGap
+  dsimp only
+  split_ifs with h1
+  · omega
+  · rfl
+
+/-- A Hermitian finite-volume Hamiltonian equal to `diagonal g` with a unique zero and all
+other entries `≥ m ≥ 1` has `finiteVolumeGap L ≥ m`. -/
+theorem finiteVolumeGap_ge_of_diagonal (desc : LatticeHamiltonianDesc) (L : ℕ)
+    (hN : 2 ≤ desc.localDim ^ (L * L)) (g : Fin (desc.localDim ^ (L * L)) → ℕ)
+    (s0 : Fin (desc.localDim ^ (L * L))) (m : ℕ) (hm : 1 ≤ m)
+    (hg0 : g s0 = 0) (hg1 : ∀ s, s ≠ s0 → m ≤ g s)
+    (hH : (desc.finiteVolumeHamiltonian L).IsHermitian)
+    (hAg : desc.finiteVolumeHamiltonian L = Matrix.diagonal (fun s => (g s : ℂ))) :
+    (m : ℝ) ≤ desc.finiteVolumeGap L := by
+  rw [finiteVolumeGap_eq_of_hermitian desc L hN hH]
+  obtain ⟨h0, h1⟩ := diagonal_unique_zero_gap hN g s0 m hm hg0 hg1 hH hAg
+    ⟨desc.localDim ^ (L * L) - 1, by rw [Fintype.card_fin]; omega⟩
+    ⟨desc.localDim ^ (L * L) - 2, by rw [Fintype.card_fin]; omega⟩ rfl rfl
+  linarith
+
+/-! ## 3. Zero interaction: gapless at every `L` -/
+
+/-- Local dimension `d`, interaction data identically `(0, 0)`. -/
+def zeroDesc (d : ℕ) (hd : 2 ≤ d) : LatticeHamiltonianDesc where
+  localDim := d
+  localDim_ge := hd
+  interactionData := List.replicate ((d * d) * (d * d)) (0, 0)
+  interactionData_length := List.length_replicate
+
+theorem zeroDesc_interaction (d : ℕ) (hd : 2 ≤ d) : (zeroDesc d hd).interaction = 0 := by
+  ext i j
+  simp [LatticeHamiltonianDesc.interaction, zeroDesc, List.getD_eq_getElem?_getD,
+    List.getElem?_replicate]
+  split_ifs <;> apply Complex.ext <;> simp
+
+/-- The zero interaction is Hermitian, so the gapless verdict below does not come from the
+non-Hermitian fallback of `finiteVolumeGap`. -/
+theorem zeroDesc_interaction_isHermitian (d : ℕ) (hd : 2 ≤ d) :
+    (zeroDesc d hd).interaction.IsHermitian := by
+  rw [zeroDesc_interaction]; exact Matrix.isHermitian_zero
+
+theorem embedBondInteraction_zero_matrix (d L : ℕ) (a b : Fin (L * L)) :
+    embedBondInteraction d L a b 0 = 0 := by
+  unfold embedBondInteraction
+  split_ifs
+  · rfl
+  · ext s t; simp
+
+theorem zeroDesc_finiteVolumeHamiltonian (d : ℕ) (hd : 2 ≤ d) (L : ℕ) :
+    (zeroDesc d hd).finiteVolumeHamiltonian L = 0 := by
+  unfold LatticeHamiltonianDesc.finiteVolumeHamiltonian
+  rw [zeroDesc_interaction]
+  simp [embedBondInteraction_zero_matrix]
+
+/-- The zero interaction has `finiteVolumeGap L = 0` for every `L` and every `d ≥ 2`. -/
+theorem zeroDesc_finiteVolumeGap (d : ℕ) (hd : 2 ≤ d) (L : ℕ) :
+    (zeroDesc d hd).finiteVolumeGap L = 0 := by
+  by_cases hN : 2 ≤ (zeroDesc d hd).localDim ^ (L * L)
+  · have hH : ((zeroDesc d hd).finiteVolumeHamiltonian L).IsHermitian := by
+      rw [zeroDesc_finiteVolumeHamiltonian]; exact Matrix.isHermitian_zero
+    rw [finiteVolumeGap_eq_of_hermitian _ L hN hH]
+    have hA0 : (zeroDesc d hd).finiteVolumeHamiltonian L =
+        Matrix.diagonal (fun s => (((fun _ => (0 : ℝ)) s : ℝ) : ℂ)) := by
+      rw [zeroDesc_finiteVolumeHamiltonian]; simp
+    obtain ⟨s, hs⟩ := eigenvalues₀_exists_eq_of_diagonal _ hH hA0
+      ⟨(zeroDesc d hd).localDim ^ (L * L) - 2, by rw [Fintype.card_fin]; omega⟩
+    obtain ⟨s', hs'⟩ := eigenvalues₀_exists_eq_of_diagonal _ hH hA0
+      ⟨(zeroDesc d hd).localDim ^ (L * L) - 1, by rw [Fintype.card_fin]; omega⟩
+    rw [hs, hs', sub_self]
+  · unfold LatticeHamiltonianDesc.finiteVolumeGap
+    dsimp only
+    rw [dite_eq_left (by omega)]
+
+/-- **Target 1.** The zero interaction has no spectral gap in the in-tree sense, at every
+local dimension `d ≥ 2`. -/
+theorem zeroDesc_not_hasSpectralGap (d : ℕ) (hd : 2 ≤ d) :
+    ¬ (zeroDesc d hd).hasSpectralGap := by
+  rintro ⟨Δ, hΔ, L₀, h⟩
+  have := h L₀ le_rfl
+  rw [zeroDesc_finiteVolumeGap] at this
+  linarith
+
+/-! ## 4. The penalty interaction `|1⟩⟨1| ⊗ I`: gapped at every `L ≥ 1` -/
+
+open private siteValue combinedSiteIdx from PhysProof.Targets.SpectralGapUndecidability
+
+/-- The private in-tree digit extractor is `(n / d ^ k) % d` (definitional check). -/
+theorem siteValue_eq (d n k : ℕ) : siteValue d n k = n / d ^ k % d := rfl
+
+/-- Base-`d` digits determine a number below `d ^ n`. -/
+theorem eq_of_digits_eq (d : ℕ) (hd : 0 < d) : ∀ (n s t : ℕ), s < d ^ n → t < d ^ n →
+    (∀ k < n, s / d ^ k % d = t / d ^ k % d) → s = t := by
+  intro n
+  induction n with
+  | zero => intro s t hs ht _; simp at hs ht; omega
+  | succ n ih =>
+    intro s t hs ht h
+    have h0 := h 0 (Nat.succ_pos n)
+    simp only [pow_zero, Nat.div_one] at h0
+    have hq : s / d = t / d := by
+      apply ih
+      · rw [Nat.div_lt_iff_lt_mul hd]; rw [pow_succ] at hs; exact hs
+      · rw [Nat.div_lt_iff_lt_mul hd]; rw [pow_succ] at ht; exact ht
+      · intro k hk
+        have := h (k + 1) (by omega)
+        rwa [pow_succ', ← Nat.div_div_eq_div_mul, ← Nat.div_div_eq_div_mul] at this
+    rw [← Nat.div_add_mod s d, ← Nat.div_add_mod t d, hq, h0]
+
+/-- Local dimension 2, interaction `|1⟩⟨1| ⊗ I`. In the in-tree row-major layout
+(entry `(i, j)` at index `4 i + j`), the entries `(2, 2)` (index 10) and `(3, 3)` (index 15)
+are 1 and all others are 0. Two-site index `i = v₁ · 2 + v₂`, so `i ∈ {2, 3}` iff `v₁ = 1`. -/
+def penaltyDesc : LatticeHamiltonianDesc where
+  localDim := 2
+  localDim_ge := le_refl 2
+  interactionData := [(0, 0), (0, 0), (0, 0), (0, 0),
+    (0, 0), (0, 0), (0, 0), (0, 0),
+    (0, 0), (0, 0), (1, 0), (0, 0),
+    (0, 0), (0, 0), (0, 0), (1, 0)]
+  interactionData_length := by decide
+
+theorem penaltyDesc_interaction (i j : Fin (2 * 2)) :
+    penaltyDesc.interaction i j = if i = j ∧ 2 ≤ i.val then 1 else 0 := by
+  fin_cases i <;> fin_cases j <;>
+    simp [LatticeHamiltonianDesc.interaction, penaltyDesc] <;> apply Complex.ext <;> simp
+
+theorem penaltyDesc_interaction_isHermitian : penaltyDesc.interaction.IsHermitian := by
+  apply Matrix.IsHermitian.ext
+  intro i j
+  have h1 : penaltyDesc.interaction j i = if j = i ∧ 2 ≤ j.val then 1 else 0 :=
+    penaltyDesc_interaction j i
+  have h2 : penaltyDesc.interaction i j = if i = j ∧ 2 ≤ i.val then 1 else 0 :=
+    penaltyDesc_interaction i j
+  rw [h1, h2]
+  by_cases hij : i = j
+  · subst hij; split_ifs <;> simp
+  · rw [ite_eq_right (fun h => hij h.1.symm), ite_eq_right (fun h => hij h.1)]; simp
+
+/-- One bond `(a, b)` of the penalty interaction, embedded by the in-tree
+`embedBondInteraction`, is the diagonal matrix with entry 1 exactly when site `a` carries
+digit 1. -/
+theorem penalty_embed (L : ℕ) (a b : Fin (L * L)) :
+    embedBondInteraction 2 L a b penaltyDesc.interaction =
+      Matrix.diagonal (fun s : Fin (2 ^ (L * L)) =>
+        if s.val / 2 ^ a.val % 2 = 1 then (1 : ℂ) else 0) := by
+  ext s t
+  unfold embedBondInteraction
+  simp only [OfNat.ofNat_ne_zero, ↓reduceDIte, Matrix.of_apply, Matrix.diagonal_apply]
+  rw [penaltyDesc_interaction]
+  have hsa : s.val / 2 ^ a.val % 2 < 2 := Nat.mod_lt _ (by norm_num)
+  have hsb : s.val / 2 ^ b.val % 2 < 2 := Nat.mod_lt _ (by norm_num)
+  have hta : t.val / 2 ^ a.val % 2 < 2 := Nat.mod_lt _ (by norm_num)
+  have htb : t.val / 2 ^ b.val % 2 < 2 := Nat.mod_lt _ (by norm_num)
+  have hcs : (combinedSiteIdx 2 (by norm_num) s.val a.val b.val).val =
+      s.val / 2 ^ a.val % 2 * 2 + s.val / 2 ^ b.val % 2 := rfl
+  have hct : (combinedSiteIdx 2 (by norm_num) t.val a.val b.val).val =
+      t.val / 2 ^ a.val % 2 * 2 + t.val / 2 ^ b.val % 2 := rfl
+  by_cases hst : s = t
+  · subst hst
+    rw [ite_eq_left (fun _ _ _ => rfl), ite_eq_left rfl]
+    simp only [true_and]
+    rw [hcs]
+    by_cases h1 : s.val / 2 ^ a.val % 2 = 1
+    · rw [ite_eq_left (by omega), ite_eq_left h1]
+    · rw [ite_eq_right (by omega), ite_eq_right h1]
+  · rw [ite_eq_right hst]
+    split_ifs with hag hcomb
+    · exfalso
+      apply hst
+      have heq := congrArg Fin.val hcomb.1
+      rw [hcs, hct] at heq
+      have ha : s.val / 2 ^ a.val % 2 = t.val / 2 ^ a.val % 2 := by omega
+      have hb : s.val / 2 ^ b.val % 2 = t.val / 2 ^ b.val % 2 := by omega
+      apply Fin.ext
+      apply eq_of_digits_eq 2 (by norm_num) (L * L) s.val t.val s.isLt t.isLt
+      intro k hk
+      by_cases hka : (⟨k, hk⟩ : Fin (L * L)) = a
+      · subst hka; exact ha
+      by_cases hkb : (⟨k, hk⟩ : Fin (L * L)) = b
+      · subst hkb; exact hb
+      exact hag ⟨k, hk⟩ hka hkb
+    · rfl
+    · rfl
+
+/-- Every site of the `L × L` torus is the first site of some bond in the in-tree
+`latticeBonds L`, namely its horizontal bond. -/
+theorem exists_bond_fst (L : ℕ) (k : Fin (L * L)) : ∃ b ∈ latticeBonds L, b.1 = k := by
+  have hL : L ≠ 0 := by rintro rfl; exact absurd k.isLt (by simp)
+  have hLpos : 0 < L := Nat.pos_of_ne_zero hL
+  have hx : k.val / L < L := by rw [Nat.div_lt_iff_lt_mul hLpos]; exact k.isLt
+  have hy : k.val % L < L := Nat.mod_lt _ hLpos
+  unfold latticeBonds
+  rw [dite_eq_right hL]
+  dsimp only
+  refine ⟨_, Finset.mem_union_left _ (Finset.mem_image_of_mem _
+    (Finset.mem_univ ((⟨k.val / L, hx⟩, ⟨k.val % L, hy⟩) : Fin L × Fin L))), ?_⟩
+  apply Fin.ext
+  simp [Nat.div_add_mod']
+
+/-- Number of bonds of the `L × L` torus whose first site carries digit 1 in the
+configuration `s` (base-2 digits, one per site). -/
+def penaltyCount (L s : ℕ) : ℕ :=
+  ((latticeBonds L).filter (fun b => s / 2 ^ b.1.val % 2 = 1)).card
+
+/-- The in-tree finite-volume Hamiltonian of `penaltyDesc` is `diagonal (penaltyCount L)`. -/
+theorem penaltyDesc_finiteVolumeHamiltonian (L : ℕ) :
+    penaltyDesc.finiteVolumeHamiltonian L =
+      Matrix.diagonal (fun s : Fin (2 ^ (L * L)) => (penaltyCount L s.val : ℂ)) := by
+  show ((latticeBonds L).sum fun bond =>
+      embedBondInteraction 2 L bond.1 bond.2 penaltyDesc.interaction) = _
+  rw [Finset.sum_congr rfl (fun b _ => penalty_embed L b.1 b.2)]
+  ext s t
+  rw [Matrix.sum_apply]
+  simp only [Matrix.diagonal_apply]
+  split_ifs with hst
+  · subst hst
+    rw [Finset.sum_boole]
+    simp [penaltyCount]
+  · simp
+
+theorem penaltyDesc_hermitian (L : ℕ) : (penaltyDesc.finiteVolumeHamiltonian L).IsHermitian := by
+  rw [penaltyDesc_finiteVolumeHamiltonian]
+  apply Matrix.isHermitian_diagonal_iff.mpr
+  intro i
+  simp [IsSelfAdjoint]
+
+theorem penaltyCount_zero (L : ℕ) : penaltyCount L 0 = 0 := by
+  simp [penaltyCount]
+
+/-- Every configuration other than the all-0 one is penalised by at least one bond. -/
+theorem one_le_penaltyCount (L s : ℕ) (hs : s < 2 ^ (L * L)) (hs0 : s ≠ 0) :
+    1 ≤ penaltyCount L s := by
+  obtain ⟨k, hk⟩ : ∃ k : Fin (L * L), s / 2 ^ k.val % 2 = 1 := by
+    by_contra h
+    simp only [not_exists] at h
+    apply hs0
+    apply eq_of_digits_eq 2 (by norm_num) (L * L) s 0 hs (Nat.two_pow_pos _)
+    intro j hj
+    have h1 : ¬ (s / 2 ^ j % 2 = 1) := h ⟨j, hj⟩
+    have h2 : s / 2 ^ j % 2 < 2 := Nat.mod_lt _ (by norm_num)
+    simp only [Nat.zero_div, Nat.zero_mod]
+    omega
+  obtain ⟨b, hb, hb1⟩ := exists_bond_fst L k
+  unfold penaltyCount
+  apply Finset.card_pos.mpr
+  exact ⟨b, Finset.mem_filter.mpr ⟨hb, by rw [hb1]; exact hk⟩⟩
+
+theorem two_le_penaltyDesc_dim (L : ℕ) (hL : 1 ≤ L) : 2 ≤ penaltyDesc.localDim ^ (L * L) := by
+  show 2 ≤ 2 ^ (L * L)
+  have : 1 ≤ L * L := Nat.one_le_iff_ne_zero.mpr (by positivity)
+  calc 2 = 2 ^ 1 := by norm_num
+    _ ≤ 2 ^ (L * L) := Nat.pow_le_pow_right (by norm_num) this
+
+/-- **Target 2 (finite volume).** For every `L ≥ 1`, the in-tree `finiteVolumeGap` of the
+penalty interaction is at least 1. -/
+theorem penaltyDesc_finiteVolumeGap_ge_one (L : ℕ) (hL : 1 ≤ L) :
+    1 ≤ penaltyDesc.finiteVolumeGap L := by
+  have h := finiteVolumeGap_ge_of_diagonal penaltyDesc L (two_le_penaltyDesc_dim L hL)
+    (fun s => penaltyCount L s.val) ⟨0, by have := two_le_penaltyDesc_dim L hL; omega⟩ 1 le_rfl
+    (penaltyCount_zero L)
+    (fun s hs => one_le_penaltyCount L s.val s.isLt (fun h => hs (Fin.ext h)))
+    (penaltyDesc_hermitian L) (penaltyDesc_finiteVolumeHamiltonian L)
+  simpa using h
+
+/-- **Target 2.** The penalty interaction has a spectral gap in the in-tree sense
+(`Δ = 1`, `L₀ = 1`). -/
+theorem penaltyDesc_hasSpectralGap : penaltyDesc.hasSpectralGap :=
+  ⟨1, one_pos, 1, fun L hL => penaltyDesc_finiteVolumeGap_ge_one L hL⟩
+
+theorem latticeBonds_one_eq : latticeBonds 1 = {(0, 0)} := by decide
+
+/-- The lower bound 1 is attained: at `L = 1` the gap is exactly 1. -/
+theorem penaltyDesc_finiteVolumeGap_one : penaltyDesc.finiteVolumeGap 1 = 1 := by
+  have hN := two_le_penaltyDesc_dim 1 le_rfl
+  have hH := penaltyDesc_hermitian 1
+  apply le_antisymm _ (penaltyDesc_finiteVolumeGap_ge_one 1 le_rfl)
+  rw [finiteVolumeGap_eq_of_hermitian penaltyDesc 1 hN hH]
+  have hup := diagonal_second_le hN (fun s => penaltyCount 1 s.val) ⟨0, by omega⟩ ⟨1, by omega⟩
+    (by simp [Fin.ext_iff]) (penaltyCount_zero 1) hH (penaltyDesc_finiteVolumeHamiltonian 1)
+    ⟨penaltyDesc.localDim ^ (1 * 1) - 1, by rw [Fintype.card_fin]; omega⟩
+    ⟨penaltyDesc.localDim ^ (1 * 1) - 2, by rw [Fintype.card_fin]; omega⟩ rfl rfl
+  have hlow := diagonal_unique_zero_gap hN (fun s => penaltyCount 1 s.val) ⟨0, by omega⟩ 1 le_rfl
+    (penaltyCount_zero 1)
+    (fun s hs => one_le_penaltyCount 1 s.val s.isLt (fun h => hs (Fin.ext h))) hH
+    (penaltyDesc_finiteVolumeHamiltonian 1)
+    ⟨penaltyDesc.localDim ^ (1 * 1) - 1, by rw [Fintype.card_fin]; omega⟩
+    ⟨penaltyDesc.localDim ^ (1 * 1) - 2, by rw [Fintype.card_fin]; omega⟩ rfl rfl
+  have hc : penaltyCount 1 1 = 1 := by
+    simp [penaltyCount, latticeBonds_one_eq]
+  simp only [hc, Nat.cast_one] at hup
+  linarith [hlow.1]
+
+/-- **Targets 1 + 2.** The in-tree gap predicate takes both values. -/
+theorem hasSpectralGap_takes_both_values :
+    (∃ D : LatticeHamiltonianDesc, D.hasSpectralGap) ∧
+      (∃ D : LatticeHamiltonianDesc, ¬ D.hasSpectralGap) :=
+  ⟨⟨penaltyDesc, penaltyDesc_hasSpectralGap⟩,
+   ⟨zeroDesc 2 le_rfl, zeroDesc_not_hasSpectralGap 2 le_rfl⟩⟩
+
+/-! ## 5. A halting correspondence forces both values (necessity, not sufficiency) -/
+
+/-- `Code.zero` halts on input 0. -/
+theorem exists_halting_code : ∃ c : Nat.Partrec.Code, (Nat.Partrec.Code.eval c 0).Dom :=
+  ⟨Nat.Partrec.Code.zero, by simp only [Nat.Partrec.Code.eval]; exact trivial⟩
+
+/-- Some code does not halt on input 0; otherwise halting on 0 would be the computable
+predicate `fun _ => True`, contradicting `ComputablePred.halting_problem`. -/
+theorem exists_nonhalting_code :
+    ∃ c : Nat.Partrec.Code, ¬ (Nat.Partrec.Code.eval c 0).Dom := by
+  by_contra h
+  simp only [not_exists, not_not] at h
+  apply ComputablePred.halting_problem 0
+  refine ComputablePred.computable_iff.mpr ⟨fun _ => true, Computable.const true, ?_⟩
+  funext c
+  simp [h c]
+
+/-- For ANY predicate `P` and ANY `encode` (computable or not), a halting correspondence
+`(eval c 0).Dom ↔ P (encode c)` forces `P` to take both values. -/
+theorem both_values_of_halting_correspondence (P : LatticeHamiltonianDesc → Prop)
+    (encode : Nat.Partrec.Code → LatticeHamiltonianDesc)
+    (h : ∀ c, (Nat.Partrec.Code.eval c 0).Dom ↔ P (encode c)) :
+    (∃ D, P D) ∧ (∃ D, ¬ P D) := by
+  obtain ⟨c1, hc1⟩ := exists_halting_code
+  obtain ⟨c2, hc2⟩ := exists_nonhalting_code
+  exact ⟨⟨encode c1, (h c1).mp hc1⟩, ⟨encode c2, fun hP => hc2 ((h c2).mpr hP)⟩⟩
+
+/-- The in-tree orientation (halting ↔ gapless), as a hypothesis, forces `hasSpectralGap`
+to take both values. This is the statement shape of `cubitt_perez_wolf_encoding_halting`.
+The axiom itself is NOT used. -/
+theorem tree_orientation_forces_both_values
+    (encode : Nat.Partrec.Code → LatticeHamiltonianDesc)
+    (h : ∀ c, (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (encode c).hasSpectralGap) :
+    (∃ D : LatticeHamiltonianDesc, D.hasSpectralGap) ∧
+      (∃ D : LatticeHamiltonianDesc, ¬ D.hasSpectralGap) := by
+  obtain ⟨⟨D1, h1⟩, ⟨D2, h2⟩⟩ :=
+    both_values_of_halting_correspondence (fun D => ¬ D.hasSpectralGap) encode h
+  exact ⟨⟨D2, not_not.mp h2⟩, ⟨D1, h1⟩⟩
+
+/-- CPW's published orientation (halting ↔ gapped), as a hypothesis, also forces both
+values. -/
+theorem published_orientation_forces_both_values
+    (encode : Nat.Partrec.Code → LatticeHamiltonianDesc)
+    (h : ∀ c, (Nat.Partrec.Code.eval c 0).Dom ↔ (encode c).hasSpectralGap) :
+    (∃ D : LatticeHamiltonianDesc, D.hasSpectralGap) ∧
+      (∃ D : LatticeHamiltonianDesc, ¬ D.hasSpectralGap) :=
+  both_values_of_halting_correspondence (fun D => D.hasSpectralGap) encode h
+
+/-- A constant encoding, which is the s919 model of the (data, computability) axiom pair,
+satisfies the halting correspondence in NEITHER orientation, whatever the constant `D`. -/
+theorem constant_encoding_not_halting_correspondence (D : LatticeHamiltonianDesc) :
+    (¬ ∀ c : Nat.Partrec.Code,
+        (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ ((fun _ => D) c).hasSpectralGap) ∧
+    (¬ ∀ c : Nat.Partrec.Code,
+        (Nat.Partrec.Code.eval c 0).Dom ↔ ((fun _ => D) c).hasSpectralGap) := by
+  obtain ⟨c1, hc1⟩ := exists_halting_code
+  obtain ⟨c2, hc2⟩ := exists_nonhalting_code
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · exact hc2 ((h c2).mpr ((h c1).mp hc1))
+  · exact hc2 ((h c2).mpr ((h c1).mp hc1))
+
+/-! ## 6. The orientation flip is neutral for the undecidability conclusions -/
+
+/-- Generic many-one reduction from halting: for any predicate `P` on a `Primcodable` type,
+a computable `encode` with `(eval c 0).Dom ↔ P (encode c)` makes `P` non-computable. -/
+theorem not_computablePred_of_halting_reduction {α : Type*} [Primcodable α] (P : α → Prop)
+    (encode : Nat.Partrec.Code → α) (h_comp : Computable encode)
+    (h : ∀ c, (Nat.Partrec.Code.eval c 0).Dom ↔ P (encode c)) :
+    ¬ ComputablePred P := by
+  intro hP
+  obtain ⟨f, hf, hp⟩ := ComputablePred.computable_iff.mp hP
+  apply ComputablePred.halting_problem 0
+  refine ComputablePred.computable_iff.mpr ⟨fun c => f (encode c), hf.comp h_comp, ?_⟩
+  funext c
+  apply propext
+  rw [h c, congrFun hp (encode c)]
+
+/-- **Target 3.** CPW's published orientation (halting ↔ gapped) gives the same
+undecidability conclusion as the in-tree `spectral_gap_undecidable`. -/
+theorem spectral_gap_undecidable_published_orientation
+    (encode : Nat.Partrec.Code → LatticeHamiltonianDesc) (h_comp : Computable encode)
+    (h_halting : ∀ c, (Nat.Partrec.Code.eval c 0).Dom ↔ (encode c).hasSpectralGap) :
+    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) :=
+  not_computablePred_of_halting_reduction _ encode h_comp h_halting
+
+/-- The in-tree orientation, re-derived from the same generic lemma through
+`ComputablePred.not`. The two orientations differ by this single complement step. -/
+theorem spectral_gap_undecidable_tree_orientation
+    (encode : Nat.Partrec.Code → LatticeHamiltonianDesc) (h_comp : Computable encode)
+    (h_halting : ∀ c, (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (encode c).hasSpectralGap) :
+    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) := fun hP =>
+  not_computablePred_of_halting_reduction (fun desc => ¬ desc.hasSpectralGap) encode h_comp
+    h_halting hP.not
+
+/-- Same statement as the in-tree `spectral_gap_undecidable` (checked both ways). -/
+example : type_of% @spectral_gap_undecidable_tree_orientation =
+    type_of% @PhysProof.spectral_gap_undecidable := rfl
+
+/-- The flipped named property: CPW Theorem 1's orientation, in the shape of the in-tree
+`CubittPerezWolfEncodingProperty`. A definition only; nothing here asserts it. -/
+def CPWPublishedOrientationProperty : Prop :=
+  ∃ (encode : Nat.Partrec.Code → LatticeHamiltonianDesc),
+    Computable encode ∧
+    ∀ (c : Nat.Partrec.Code),
+      (Nat.Partrec.Code.eval c 0).Dom ↔ (encode c).hasSpectralGap
+
+/-- The flipped property yields `¬ ComputablePred hasSpectralGap`, the conclusion of the
+in-tree `CubittPerezWolfEncodingProperty.spectral_gap_undecidable`. -/
+theorem CPWPublishedOrientationProperty.spectral_gap_undecidable
+    (h : CPWPublishedOrientationProperty) :
+    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) := by
+  obtain ⟨encode, hc, hh⟩ := h
+  exact spectral_gap_undecidable_published_orientation encode hc hh
+
+/-- The flipped property yields the conclusion of the in-tree
+`CubittPerezWolfEncodingProperty.gap_detector_correct_but_not_universal`. -/
+theorem CPWPublishedOrientationProperty.gap_detector_correct_but_not_universal
+    (h : CPWPublishedOrientationProperty) :
+    (∀ (spec : FiniteSpectrum),
+      (∃ (Δ : ℕ), FiniteSpectrumHasGap spec Δ) ↔ hasGap spec = true) ∧
+    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) :=
+  ⟨fun spec => (hasGap_iff_finiteSpectrumHasGap spec).symm, h.spectral_gap_undecidable⟩
+
+/-- Either orientation's property gives the same undecidability conclusion. -/
+theorem undecidable_of_either_orientation
+    (h : CubittPerezWolfEncodingProperty ∨ CPWPublishedOrientationProperty) :
+    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) := by
+  rcases h with h | h
+  · exact h.spectral_gap_undecidable
+  · exact h.spectral_gap_undecidable
+
+/-- The conclusion types match the in-tree consumers exactly. -/
+example (h : CPWPublishedOrientationProperty) :
+    type_of% (CubittPerezWolfEncodingProperty.spectral_gap_undecidable
+      (h := cubittPerezWolfEncodingProperty)) := h.spectral_gap_undecidable
+
+example (h : CPWPublishedOrientationProperty) :
+    type_of% (CubittPerezWolfEncodingProperty.gap_detector_correct_but_not_universal
+      (h := cubittPerezWolfEncodingProperty)) := h.gap_detector_correct_but_not_universal
+
+/-- The second conjunct of the in-tree `hierarchy_meets_undecidability` is the same
+`¬ ComputablePred hasSpectralGap`. -/
+example (h : CPWPublishedOrientationProperty) :
+    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) :=
+  h.spectral_gap_undecidable
+
+/-! Orientation-specific projections: these are what a flip changes. -/
+
+/-- Flipped counterpart of `CubittPerezWolfEncodingProperty.halts_implies_gapless`. -/
+theorem CPWPublishedOrientationProperty.halts_implies_gapped
+    (h : CPWPublishedOrientationProperty) :
+    ∃ encode : Nat.Partrec.Code → LatticeHamiltonianDesc, Computable encode ∧
+      ∀ c, (Nat.Partrec.Code.eval c 0).Dom → (encode c).hasSpectralGap := by
+  obtain ⟨encode, hc, hh⟩ := h
+  exact ⟨encode, hc, fun c => (hh c).mp⟩
+
+/-- Flipped counterpart of `CubittPerezWolfEncodingProperty.gapless_implies_halts`
+(here: gapped ⇒ halts). -/
+theorem CPWPublishedOrientationProperty.gapped_implies_halts
+    (h : CPWPublishedOrientationProperty) :
+    ∃ encode : Nat.Partrec.Code → LatticeHamiltonianDesc, Computable encode ∧
+      ∀ c, (encode c).hasSpectralGap → (Nat.Partrec.Code.eval c 0).Dom := by
+  obtain ⟨encode, hc, hh⟩ := h
+  exact ⟨encode, hc, fun c => (hh c).mpr⟩
+
+/-- Flipped counterpart of `CubittPerezWolfEncodingProperty.gapped_implies_loops`
+(here: gapless ⇒ loops). -/
+theorem CPWPublishedOrientationProperty.gapless_implies_loops
+    (h : CPWPublishedOrientationProperty) :
+    ∃ encode : Nat.Partrec.Code → LatticeHamiltonianDesc, Computable encode ∧
+      ∀ c, ¬ (encode c).hasSpectralGap → ¬ (Nat.Partrec.Code.eval c 0).Dom := by
+  obtain ⟨encode, hc, hh⟩ := h
+  exact ⟨encode, hc, fun c hg hd => hg ((hh c).mp hd)⟩
+
+/-! ## 7. Concrete instances and refuted naive variants -/
+
+example : (zeroDesc 5 (by norm_num)).finiteVolumeGap 3 = 0 := zeroDesc_finiteVolumeGap 5 _ 3
+example : 1 ≤ penaltyDesc.finiteVolumeGap 7 := penaltyDesc_finiteVolumeGap_ge_one 7 (by norm_num)
+example : ¬ (zeroDesc 3 (by norm_num)).hasSpectralGap := zeroDesc_not_hasSpectralGap 3 _
+
+/-- Naive variant "every Hermitian interaction is gapped" is false (zero interaction). -/
+theorem not_all_hermitian_gapped :
+    ¬ ∀ D : LatticeHamiltonianDesc, D.interaction.IsHermitian → D.hasSpectralGap :=
+  fun h => zeroDesc_not_hasSpectralGap 2 le_rfl
+    (h _ (zeroDesc_interaction_isHermitian 2 le_rfl))
+
+/-- Naive variant "every Hermitian interaction is gapless" is false (penalty interaction). -/
+theorem not_all_hermitian_gapless :
+    ¬ ∀ D : LatticeHamiltonianDesc, D.interaction.IsHermitian → ¬ D.hasSpectralGap :=
+  fun h => h _ penaltyDesc_interaction_isHermitian penaltyDesc_hasSpectralGap
+
+/-- The bound `1 ≤ gap` cannot be raised to `2 ≤ gap` at `L = 1`. -/
+theorem penaltyDesc_gap_one_not_ge_two : ¬ (2 ≤ penaltyDesc.finiteVolumeGap 1) := by
+  rw [penaltyDesc_finiteVolumeGap_one]; norm_num
+
+/-- The zero interaction does not satisfy the penalty model's bound. -/
+theorem zeroDesc_gap_not_ge_one (L : ℕ) : ¬ (1 ≤ (zeroDesc 2 le_rfl).finiteVolumeGap L) := by
+  rw [zeroDesc_finiteVolumeGap]; norm_num
+
+#check @hasSpectralGap_takes_both_values
+#check @spectral_gap_undecidable_published_orientation
+#check @tree_orientation_forces_both_values
+
+end PhysProof.S1062CPWGap
+
+/-! ## Kernel guards -/
+
+namespace PhysProof.S1062CPWGap
+
+assert_pure_kernel eigenvalues₀_multiset_of_diagonal
+assert_pure_kernel eigenvalues₀_exists_eq_of_diagonal
+assert_pure_kernel card_filter_eigenvalues₀_of_diagonal
+assert_pure_kernel diagonal_unique_zero_gap
+assert_pure_kernel diagonal_second_le
+assert_pure_kernel finiteVolumeGap_eq_of_hermitian
+assert_pure_kernel finiteVolumeGap_ge_of_diagonal
+assert_pure_kernel zeroDesc
+assert_pure_kernel zeroDesc_interaction
+assert_pure_kernel zeroDesc_interaction_isHermitian
+assert_pure_kernel embedBondInteraction_zero_matrix
+assert_pure_kernel zeroDesc_finiteVolumeHamiltonian
+assert_pure_kernel zeroDesc_finiteVolumeGap
+assert_pure_kernel zeroDesc_not_hasSpectralGap
+assert_pure_kernel siteValue_eq
+assert_pure_kernel eq_of_digits_eq
+assert_pure_kernel penaltyDesc
+assert_pure_kernel penaltyDesc_interaction
+assert_pure_kernel penaltyDesc_interaction_isHermitian
+assert_pure_kernel penalty_embed
+assert_pure_kernel exists_bond_fst
+assert_pure_kernel penaltyCount
+assert_pure_kernel penaltyDesc_finiteVolumeHamiltonian
+assert_pure_kernel penaltyDesc_hermitian
+assert_pure_kernel penaltyCount_zero
+assert_pure_kernel one_le_penaltyCount
+assert_pure_kernel two_le_penaltyDesc_dim
+assert_pure_kernel penaltyDesc_finiteVolumeGap_ge_one
+assert_pure_kernel penaltyDesc_hasSpectralGap
+assert_pure_kernel latticeBonds_one_eq
+assert_pure_kernel penaltyDesc_finiteVolumeGap_one
+assert_pure_kernel hasSpectralGap_takes_both_values
+assert_pure_kernel exists_halting_code
+assert_pure_kernel exists_nonhalting_code
+assert_pure_kernel both_values_of_halting_correspondence
+assert_pure_kernel tree_orientation_forces_both_values
+assert_pure_kernel published_orientation_forces_both_values
+assert_pure_kernel constant_encoding_not_halting_correspondence
+assert_pure_kernel not_computablePred_of_halting_reduction
+assert_pure_kernel spectral_gap_undecidable_published_orientation
+assert_pure_kernel spectral_gap_undecidable_tree_orientation
+assert_pure_kernel CPWPublishedOrientationProperty
+assert_pure_kernel CPWPublishedOrientationProperty.spectral_gap_undecidable
+assert_pure_kernel CPWPublishedOrientationProperty.gap_detector_correct_but_not_universal
+assert_pure_kernel undecidable_of_either_orientation
+assert_pure_kernel CPWPublishedOrientationProperty.halts_implies_gapped
+assert_pure_kernel CPWPublishedOrientationProperty.gapped_implies_halts
+assert_pure_kernel CPWPublishedOrientationProperty.gapless_implies_loops
+assert_pure_kernel not_all_hermitian_gapped
+assert_pure_kernel not_all_hermitian_gapless
+assert_pure_kernel penaltyDesc_gap_one_not_ge_two
+assert_pure_kernel zeroDesc_gap_not_ge_one
+
+end PhysProof.S1062CPWGap
+
+#print axioms PhysProof.S1062CPWGap.eigenvalues₀_multiset_of_diagonal
+#print axioms PhysProof.S1062CPWGap.eigenvalues₀_exists_eq_of_diagonal
+#print axioms PhysProof.S1062CPWGap.card_filter_eigenvalues₀_of_diagonal
+#print axioms PhysProof.S1062CPWGap.diagonal_unique_zero_gap
+#print axioms PhysProof.S1062CPWGap.diagonal_second_le
+#print axioms PhysProof.S1062CPWGap.finiteVolumeGap_eq_of_hermitian
+#print axioms PhysProof.S1062CPWGap.finiteVolumeGap_ge_of_diagonal
+#print axioms PhysProof.S1062CPWGap.zeroDesc
+#print axioms PhysProof.S1062CPWGap.zeroDesc_interaction
+#print axioms PhysProof.S1062CPWGap.zeroDesc_interaction_isHermitian
+#print axioms PhysProof.S1062CPWGap.embedBondInteraction_zero_matrix
+#print axioms PhysProof.S1062CPWGap.zeroDesc_finiteVolumeHamiltonian
+#print axioms PhysProof.S1062CPWGap.zeroDesc_finiteVolumeGap
+#print axioms PhysProof.S1062CPWGap.zeroDesc_not_hasSpectralGap
+#print axioms PhysProof.S1062CPWGap.siteValue_eq
+#print axioms PhysProof.S1062CPWGap.eq_of_digits_eq
+#print axioms PhysProof.S1062CPWGap.penaltyDesc
+#print axioms PhysProof.S1062CPWGap.penaltyDesc_interaction
+#print axioms PhysProof.S1062CPWGap.penaltyDesc_interaction_isHermitian
+#print axioms PhysProof.S1062CPWGap.penalty_embed
+#print axioms PhysProof.S1062CPWGap.exists_bond_fst
+#print axioms PhysProof.S1062CPWGap.penaltyCount
+#print axioms PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeHamiltonian
+#print axioms PhysProof.S1062CPWGap.penaltyDesc_hermitian
+#print axioms PhysProof.S1062CPWGap.penaltyCount_zero
+#print axioms PhysProof.S1062CPWGap.one_le_penaltyCount
+#print axioms PhysProof.S1062CPWGap.two_le_penaltyDesc_dim
+#print axioms PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_ge_one
+#print axioms PhysProof.S1062CPWGap.penaltyDesc_hasSpectralGap
+#print axioms PhysProof.S1062CPWGap.latticeBonds_one_eq
+#print axioms PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_one
+#print axioms PhysProof.S1062CPWGap.hasSpectralGap_takes_both_values
+#print axioms PhysProof.S1062CPWGap.exists_halting_code
+#print axioms PhysProof.S1062CPWGap.exists_nonhalting_code
+#print axioms PhysProof.S1062CPWGap.both_values_of_halting_correspondence
+#print axioms PhysProof.S1062CPWGap.tree_orientation_forces_both_values
+#print axioms PhysProof.S1062CPWGap.published_orientation_forces_both_values
+#print axioms PhysProof.S1062CPWGap.constant_encoding_not_halting_correspondence
+#print axioms PhysProof.S1062CPWGap.not_computablePred_of_halting_reduction
+#print axioms PhysProof.S1062CPWGap.spectral_gap_undecidable_published_orientation
+#print axioms PhysProof.S1062CPWGap.spectral_gap_undecidable_tree_orientation
+#print axioms PhysProof.S1062CPWGap.CPWPublishedOrientationProperty
+#print axioms PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.spectral_gap_undecidable
+#print axioms PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.gap_detector_correct_but_not_universal
+#print axioms PhysProof.S1062CPWGap.undecidable_of_either_orientation
+#print axioms PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.halts_implies_gapped
+#print axioms PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.gapped_implies_halts
+#print axioms PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.gapless_implies_loops
+#print axioms PhysProof.S1062CPWGap.not_all_hermitian_gapped
+#print axioms PhysProof.S1062CPWGap.not_all_hermitian_gapless
+#print axioms PhysProof.S1062CPWGap.penaltyDesc_gap_one_not_ge_two
+#print axioms PhysProof.S1062CPWGap.zeroDesc_gap_not_ge_one
