@@ -1,0 +1,475 @@
+{
+ "task": "claude-alpha-inverse-from-electron-g2-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/alpha-inverse-from-electron-g2-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "status": "delivered",
+ "files": [
+  {
+   "path": "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
+   "sha256": "5cbe5efe80fc5ec14ddfe5ea89c98535067c30710eab76d62705201dad735f40",
+   "lines": 948
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
+   "exit_code": 0,
+   "output_tail": "Only the 10 #check outputs; no error, warning or sorry. Last lines:\nakn2019_inversion_reproduced : (∃! x, x ∈ Set.Ioo 0 (1 / 100) ∧ fullSeries x = 115965218073 / 10 ^ 14) ∧\n  ∀ x ∈ Set.Ioo 0 (1 / 100),\n    fullSeries x = 115965218073 / 10 ^ 14 →\n      1370359991485 / 10 ^ 10 < 1 / (Real.pi * x) ∧ 1 / (Real.pi * x) < 1370359991510 / 10 ^ 10"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/AlphaAxiomsAll.lean  (the module with '#print axioms' appended for all 44 declarations; scratch, not committed)",
+   "exit_code": 0,
+   "output_tail": "44 of 44 declarations: depends on axioms: [propext, Classical.choice, Quot.sound]; no other axiom, no sorryAx"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutFullInsideCodata2022.lean  (scratch mutant, not committed)",
+   "exit_code": 1,
+   "output_tail": "line 583 in full_root: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) ha.2 hx hfx)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutThreeLoopInCodata2022.lean  (scratch mutant, not committed)",
+   "exit_code": 1,
+   "output_tail": "line 551 in three_loop_root: error: linarith failed to find a contradiction (at: (by unfold aeSeries; linarith) (by norm_num) ha.1 hx hfx)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutMonoNoC2Bound.lean  (scratch mutant, not committed)",
+   "exit_code": 1,
+   "output_tail": "line 202 in aeSeries_strictMonoOn: error: linarith failed to find a contradiction (at: have e1 := mul_nonneg (by linarith : (0 : ℝ) ≤ c2 + 1) (by linarith : (0 : ℝ) ≤ x + y))"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutFullLooseC4.lean  (scratch mutant, not committed)",
+   "exit_code": 1,
+   "output_tail": "line 583 in full_root: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) ha.2 hx hfx); line 586 in full_root: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) ha.1 hx hfx)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutHadronicDigitSwap.lean  (scratch mutant, not committed)",
+   "exit_code": 1,
+   "output_tail": "line 664 in akn2019_inversion_reproduced: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.AlphaFromElectronG2.aeSeries": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.monomial_le_of_mem_Icc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.aeSeries_strictMonoOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.aeSeries_existsUnique_root": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.inv_pi_mul_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.lt_inv_pi_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.aeSeries_root_inv_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.aeSeries_root_lt_inv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.electron_ae_interval_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.codata2022_interval_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.codata2018_interval_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.petermannSommerfield_bracket_tight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.fourLoopLaporta2017": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.fiveLoopAKN2019": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.fiveLoopVolkov2024": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.massDependent4": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.massDependent6": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.massDependent8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.massDependent10": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.hadronicAKN2019": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.electroweakAKN2019": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.twoLoopSeries": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.threeLoopSeries": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.fullSeries": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.fullSeriesVolkov": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.full_coeff_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.schwinger_only_misses": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.two_loop_root": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.three_loop_root": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.full_c0_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.full_root": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.full_root_at_lower_edge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.full_root_overlaps_codata2022": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.full_root_at_upper_edge_below_codata2022": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.akn2019_inversion_reproduced": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.full_root_volkov": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.full_root_volkov_overlaps_codata2022": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.without_four_loop_misses_codata2022": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.without_five_loop_misses_codata2022": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.without_hadronic_misses_codata2022": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.without_mass_dependent_misses_codata2022": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.without_electroweak_still_overlaps_codata2022": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.aeSeries_not_strictMonoOn_of_large_c2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.twoLoopSeries_second_root": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "MutFullInsideCodata2022",
+   "kind": "mutant (false claim): full_root with lower window edge raised to the CODATA 2022 lower edge 137.035999156 (claims every 1-sigma root lies inside CODATA 2022), evaluation point recomputed so the pi side-condition holds",
+   "expected": "must fail at the series evaluation, since full_root_at_upper_edge_below_codata2022 proves the opposite at the upper a_e edge",
+   "observed": "exit 1; line 583 in full_root: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) ha.2 hx hfx)"
+  },
+  {
+   "name": "MutThreeLoopInCodata2022",
+   "kind": "mutant (false claim): three_loop_root with upper window edge lowered to the CODATA 2022 upper edge 137.035999198, evaluation point recomputed",
+   "expected": "must fail at the series evaluation (the three-loop root is about 5.96e-6 higher)",
+   "observed": "exit 1; line 551 in three_loop_root: error: linarith failed to find a contradiction (at: (by unfold aeSeries; linarith) (by norm_num) ha.1 hx hfx)"
+  },
+  {
+   "name": "MutMonoNoC2Bound",
+   "kind": "mutant (dropped hypothesis): aeSeries_strictMonoOn without |c2| <= 1",
+   "expected": "must fail where c2 + 1 >= 0 is used; the statement is false (aeSeries_not_strictMonoOn_of_large_c2, c2 = -50)",
+   "observed": "exit 1; line 202 in aeSeries_strictMonoOn: error: linarith failed to find a contradiction (at: have e1 := mul_nonneg (by linarith : (0 : ℝ) ≤ c2 + 1) (by linarith : (0 : ℝ) ≤ x + y))"
+  },
+  {
+   "name": "MutFullLooseC4",
+   "kind": "mutant (weaker input): full_root using the two-loop module's petermannSommerfield_bracket (width 5e-8) instead of petermannSommerfield_bracket_tight",
+   "expected": "must fail at the series evaluations: the loose bracket smears the root by up to 2.2e-8, more than the window margin (the statement stays true; the tight bracket is load-bearing)",
+   "observed": "exit 1; line 583 in full_root: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) ha.2 hx hfx); line 586 in full_root: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) ha.1 hx hfx)"
+  },
+  {
+   "name": "MutHadronicDigitSwap",
+   "kind": "mutant (transcription slip): hadronicAKN2019 1.693e-12 -> 1.639e-12 (digit swap), with full_c0_eq and the electroweak-control rfl adjusted so only the physics changes",
+   "expected": "must fail at akn2019_inversion_reproduced (root moves about -6.4e-9, past the 5.5e-10 margin); other windows have margin to spare",
+   "observed": "exit 1; line 664 in akn2019_inversion_reproduced: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx)"
+  },
+  {
+   "name": "schwinger_only_misses",
+   "kind": "in-file negative control (truncation)",
+   "expected": "one-loop root outside [137.03, 137.04]",
+   "observed": "proved: 137.2436888 < 1/(pi x) < 137.2436890, not in band"
+  },
+  {
+   "name": "two_loop_root",
+   "kind": "in-file control (truncation)",
+   "expected": "two-loop root in band but not in CODATA 2022",
+   "observed": "proved"
+  },
+  {
+   "name": "three_loop_root",
+   "kind": "in-file negative control (truncation)",
+   "expected": "three-loop root > 5.9e-6 above CODATA 2022",
+   "observed": "proved"
+  },
+  {
+   "name": "without_four_loop_misses_codata2022",
+   "kind": "in-file negative control (drop A1(8))",
+   "expected": "root > 137.0360057, > 6.5e-6 above CODATA 2022",
+   "observed": "proved"
+  },
+  {
+   "name": "without_five_loop_misses_codata2022",
+   "kind": "in-file negative control (drop A1(10))",
+   "expected": "root < 137.03599914, below CODATA 2022",
+   "observed": "proved"
+  },
+  {
+   "name": "without_hadronic_misses_codata2022",
+   "kind": "in-file negative control (drop hadronic)",
+   "expected": "root < 137.03599911, below CODATA 2022",
+   "observed": "proved"
+  },
+  {
+   "name": "without_mass_dependent_misses_codata2022",
+   "kind": "in-file negative control (drop mass-dependent)",
+   "expected": "root < 137.03599910, below CODATA 2022",
+   "observed": "proved"
+  },
+  {
+   "name": "without_electroweak_still_overlaps_codata2022",
+   "kind": "in-file honest non-control (drop electroweak)",
+   "expected": "electroweak term NOT load-bearing at 1 sigma: root at lower a_e edge still inside CODATA 2022",
+   "observed": "proved"
+  },
+  {
+   "name": "full_root_at_upper_edge_below_codata2022",
+   "kind": "in-file limit of the overlap",
+   "expected": "at the upper a_e edge the root is below CODATA 2022: overlap is partial, not containment",
+   "observed": "proved"
+  },
+  {
+   "name": "aeSeries_not_strictMonoOn_of_large_c2",
+   "kind": "in-file counterexample to the naive monotonicity lemma",
+   "expected": "c2 = -50: f(0) = f(1/100) = 0",
+   "observed": "proved"
+  },
+  {
+   "name": "twoLoopSeries_second_root",
+   "kind": "in-file counterexample to uniqueness without the domain",
+   "expected": "second root of the two-loop equation in [1, 2]",
+   "observed": "proved"
+  },
+  {
+   "name": "akn2019_inversion_reproduced",
+   "kind": "in-file transcription check",
+   "expected": "reproduce AKN 2019 eq. (17) alpha^-1(a_e) = 137.0359991496 at the Harvard 2008 a_e",
+   "observed": "proved: root in (137.0359991485, 137.0359991510)"
+  }
+ ],
+ "declarations": [
+  "PhysProof.AlphaFromElectronG2.aeSeries",
+  "PhysProof.AlphaFromElectronG2.monomial_le_of_mem_Icc",
+  "PhysProof.AlphaFromElectronG2.aeSeries_strictMonoOn",
+  "PhysProof.AlphaFromElectronG2.aeSeries_existsUnique_root",
+  "PhysProof.AlphaFromElectronG2.inv_pi_mul_lt",
+  "PhysProof.AlphaFromElectronG2.lt_inv_pi_mul",
+  "PhysProof.AlphaFromElectronG2.aeSeries_root_inv_lt",
+  "PhysProof.AlphaFromElectronG2.aeSeries_root_lt_inv",
+  "PhysProof.AlphaFromElectronG2.electron_ae_interval_eq",
+  "PhysProof.AlphaFromElectronG2.codata2022_interval_eq",
+  "PhysProof.AlphaFromElectronG2.codata2018_interval_eq",
+  "PhysProof.AlphaFromElectronG2.petermannSommerfield_bracket_tight",
+  "PhysProof.AlphaFromElectronG2.fourLoopLaporta2017",
+  "PhysProof.AlphaFromElectronG2.fiveLoopAKN2019",
+  "PhysProof.AlphaFromElectronG2.fiveLoopVolkov2024",
+  "PhysProof.AlphaFromElectronG2.massDependent4",
+  "PhysProof.AlphaFromElectronG2.massDependent6",
+  "PhysProof.AlphaFromElectronG2.massDependent8",
+  "PhysProof.AlphaFromElectronG2.massDependent10",
+  "PhysProof.AlphaFromElectronG2.hadronicAKN2019",
+  "PhysProof.AlphaFromElectronG2.electroweakAKN2019",
+  "PhysProof.AlphaFromElectronG2.twoLoopSeries",
+  "PhysProof.AlphaFromElectronG2.threeLoopSeries",
+  "PhysProof.AlphaFromElectronG2.fullSeries",
+  "PhysProof.AlphaFromElectronG2.fullSeriesVolkov",
+  "PhysProof.AlphaFromElectronG2.full_coeff_bounds",
+  "PhysProof.AlphaFromElectronG2.schwinger_only_misses",
+  "PhysProof.AlphaFromElectronG2.two_loop_root",
+  "PhysProof.AlphaFromElectronG2.three_loop_root",
+  "PhysProof.AlphaFromElectronG2.full_c0_eq",
+  "PhysProof.AlphaFromElectronG2.full_root",
+  "PhysProof.AlphaFromElectronG2.full_root_at_lower_edge",
+  "PhysProof.AlphaFromElectronG2.full_root_overlaps_codata2022",
+  "PhysProof.AlphaFromElectronG2.full_root_at_upper_edge_below_codata2022",
+  "PhysProof.AlphaFromElectronG2.akn2019_inversion_reproduced",
+  "PhysProof.AlphaFromElectronG2.full_root_volkov",
+  "PhysProof.AlphaFromElectronG2.full_root_volkov_overlaps_codata2022",
+  "PhysProof.AlphaFromElectronG2.without_four_loop_misses_codata2022",
+  "PhysProof.AlphaFromElectronG2.without_five_loop_misses_codata2022",
+  "PhysProof.AlphaFromElectronG2.without_hadronic_misses_codata2022",
+  "PhysProof.AlphaFromElectronG2.without_mass_dependent_misses_codata2022",
+  "PhysProof.AlphaFromElectronG2.without_electroweak_still_overlaps_codata2022",
+  "PhysProof.AlphaFromElectronG2.aeSeries_not_strictMonoOn_of_large_c2",
+  "PhysProof.AlphaFromElectronG2.twoLoopSeries_second_root"
+ ],
+ "root_import": "PhysProof.Validation.ParticlePhysics.AlphaFromElectronGMinus2",
+ "targets": {
+  "existence_uniqueness": "aeSeries_existsUnique_root (generic), instantiated in every root theorem for every a in electron_ae_measured.interval",
+  "schwinger_only_misses": "proved, window (137.2436888, 137.2436890) (tighter than the item's (137.2436, 137.2438)); outside [137.03, 137.04]",
+  "two_loop_root": "proved, window (137.0342530, 137.0342532) (inside the item's (137.03425, 137.03426))",
+  "three_loop_root": "proved, window (137.0360051, 137.0360052) (the item's (137.036005, 137.036006) at finer resolution), excludes CODATA 2022 by > 5.9e-6",
+  "full_root": "proved: window (137.03599914, 137.03599919) for every a; excludes CODATA 2018 (full_root); overlaps CODATA 2022 (full_root_overlaps_codata2022, at the lower a_e edge); partial, not containment (full_root_at_upper_edge_below_codata2022)"
+ },
+ "deviations_from_item": [
+  "The item's 'AHKN 2019' is Aoyama, Kinoshita and Nio, Atoms 7, 28 (2019) (three authors; Hayakawa is not one). All its numbers were transcribed from the paper's Table 1, eq. (8) and Table 2 (fetched as PDF this run), not from the item: the item's memory values differed slightly (for example A2(6)(me/mmu)).",
+  "Owned receipt path is META/claude-alpha-inverse-from-electron-g2-2026-11-19/receipt.json (the item text said META/claude-alpha-from-electron-g2-2026-11-18; the assignment's owned path governs).",
+  "Added petermannSommerfield_bracket_tight (A1(4) to 1.7e-9): needed because the in-tree 5e-8 bracket smears the full root by up to 2.2e-8 (mutant MutFullLooseC4).",
+  "Added controls beyond the item: four-loop, five-loop, hadronic, mass-dependent dropped (each misses CODATA 2022), electroweak dropped (still overlaps), Volkov five-loop variant, AKN 2019 eq. (17) reproduction, monotonicity counterexample, second-root counterexample."
+ ],
+ "limitations": [
+  "Cited, not derived: identification of petermannSommerfield / laportaRemiddi with the 2- and 3-loop QED coefficients; A1(8) = -1.912245764926 (Laporta, PLB 772, 232 (2017), abstract; truncated to 12 decimals); A1(10) = 6.737 and the mass-dependent, hadronic (1.693e-12) and electroweak (0.03053e-12) numbers (AKN 2019). Central values only; quoted uncertainties not carried.",
+  "Five-loop dispute: Volkov arXiv:2404.00649 gives 5.891(61) vs AKN 6.737(159); both are run (conclusions hold for both). CODATA 2022 adopted 6.08(16) (its eq. (81)); that value is not run.",
+  "Omitted: tenth-order tau and mixed mass-dependent terms (AKN: O(1e-5); about 1e-18 in a_e). Hadronic and electroweak terms are fixed constants, not functions of alpha.",
+  "Circularity: CODATA 2022 takes the Fan 2023 a_e as input datum D1 (verified in arXiv:2409.03787 this run), so the CODATA 2022 overlap is a consistency check, not an independent test.",
+  "Only the a_e 1-sigma interval is propagated; theory uncertainties are not combined. The root is the perturbative one, selected by the domain (0, 1/100); the two-loop polynomial has a second root in [1, 2].",
+  "Root values quoted in docstrings (e.g. 137.0359991663 at the central a_e) are external 50-digit Python evaluations; the theorems prove only the stated windows.",
+  "No TestablePrediction instance, no @experiment block, no omnibus-registered theorem shape (by instruction)."
+ ],
+ "uncertainty": "Low for the Lean content (local lean-check exit 0, 44/44 declarations on the three standard axioms, 5 mutants fail where expected). The cited numbers carry transcription risk; mitigated by reproducing AKN 2019's own alpha^-1(a_e) = 137.0359991496 at the Harvard 2008 a_e (kernel window 137.0359991485..137.0359991510) and AKN Table 2's mass-dependent sum 2.7475720e-12 (Python, 2.74757199e-12). Checked against main's build at base 1b787c6a0 only; not yet built by the integrator.",
+ "external_numerics": {
+  "script": "Python Decimal 50-digit bisection (scratchpad, not committed)",
+  "roots_alpha_inverse_over_1sigma": {
+   "one_loop": "137.2436888732..137.2436889040",
+   "two_loop": "137.0342530669..137.0342530977",
+   "three_loop": "137.0360051560..137.0360051868",
+   "full_AKN": "137.0359991509..137.0359991817 (central 137.0359991663; Fan 2023 quote 137.035999166(15))",
+   "full_Volkov": "137.0359991441..137.0359991749",
+   "no_four_loop": "137.0360057391..137.0360057699",
+   "no_five_loop": "137.0359990970..137.0359991278",
+   "no_hadronic": "137.0359989505..137.0359989813",
+   "no_mass_dependent": "137.0359988257..137.0359988565",
+   "no_electroweak": "137.0359991473..137.0359991781",
+   "Harvard2008_a_e": "137.0359991497 (AKN eq. 17: 137.0359991496)"
+  }
+ },
+ "sources_read_this_run": [
+  "Aoyama, Kinoshita, Nio, Atoms 7, 28 (2019), PDF via inspirehep: Table 1, eq. (8), Table 2, eq. (14), eq. (17)",
+  "Laporta, arXiv:1704.06996 abstract (PLB 772, 232 (2017)): A1(8) digits",
+  "Volkov, arXiv:2404.00649 abstract: A1(10) = 5.891(61)",
+  "Mohr, Newell, Taylor, Tiesinga, CODATA 2022, arXiv:2409.03787: input datum D1 = Fan 2023 a_e; A1(10) = 6.08(16), eq. (81)"
+ ],
+ "events_emitted": 10,
+ "events_note": "10 events from this worker (strategy, discovery x2, insight, pattern, code, explain, connection, struggle, proved), all under 500 characters and confirmed whole in JOURNAL/events/1062 of the main checkout; emit.sh also wrote one automatic 'figure' record.",
+ "hooks": "Pre-commit passed on both code commits; it printed a non-blocking .sorry-db drift WARN (the module adds no sorry; .sorry-db is not an owned path and was not touched).",
+ "mutants_note": "Mutants are scratch copies of the final committed module (sha256 in files[]) with one change each; not committed."
+}
