@@ -33,16 +33,17 @@ counted separately). Each project axiom's type is sorted into one class:
 For every class-(i) and (i') axiom `A : ∀ xs, C args` the file checks, and the file fails to
 compile if any check fails:
 
-1. **Not provable as typed.** The tactic script `intros; exact trivial` does not close the
+1. **Not closed trivially.** The tactic script `intros; exact trivial` does not close the
    goal `A`'s type, and the kernel rejects the term `fun xs => True.intro` at that type
-   (`Environment.addDeclCore`, run without changing the environment).
+   with a type mismatch (`Environment.addDeclCore`, run without changing the
+   environment). This is evidence, not a proof, that `A` is unprovable without itself.
 2. **Model.** Replace `C` by its own stored kernel value (`opaqueInfo.value`, universe
    instantiated) and beta-reduce. The same script closes the result, the kernel accepts
    `fun xs => True.intro` there, and the closed proof is added as the theorem
    `PhysProofMeta.OpaquePlaceholderCensus.model.<axiom name>`, whose `collectAxioms` may
    contain only `propext`, `Classical.choice` and `Quot.sound` (seven model statements
-   mention Mathlib structures whose definitions use them; the proof term uses none). Every opaque found stores `fun xs => @default Prop instInhabitedProp`, which is
-   `True`.
+   mention Mathlib structures whose definitions use them; the proof term uses none).
+   Every opaque found stores `fun xs => @default Prop instInhabitedProp`, which is `True`.
 3. **Observers.** For every OTHER project axiom (the 32 `native_decide` auxiliaries
    included), the dependency closure of its type is computed: types of all constants,
    values of definitions, the constructors of inductive types, the inductive of a
@@ -52,24 +53,36 @@ compile if any check fails:
    one. The axioms whose closure contains `C` are reported.
 
 It also lists every field of a project structure whose type is headed by a class-(i)
-opaque, with its default-value function and whether that default uses the placeholder, the
-project constants whose value uses each class-(i) axiom directly, and the project constants
-with a binder (hypothesis) whose type is headed by a class-(i) opaque. It cross-checks the
+opaque, with its default-value function and whether that default uses the placeholder;
+every own or inherited default-value function whose value uses a class-(i) axiom; the
+project constants whose value uses each class-(i) axiom directly; and the project
+constants with a binder (hypothesis) whose type is headed by a class-(i) opaque. It cross-checks the
 class-(i) set against `.axiom-stratification.json` (read from the working tree) and against
 the in-tree ledger `PhysProof.Axioms.allLiveAxiomItems`.
 
 ## What is proved and what is not
 
-Kernel-checked here: items 1-3 for each class-(i)/(i') axiom, the joint models below, and
-the controls. NOT kernel-checked, and argued at the meta level in `README.md`: the
-consistency and conservativity readings. In the standard semantics an opaque denotes its
-value, so every class-(i) axiom is true there outright. Treating opaques as free constants
-(which is how the kernel treats them), replacing each class-(i) opaque by `True` in any
-model of the other axioms keeps those other axioms true when no non-class-(i) axiom
-observes the opaque; the census reports the one observation that exists (the private
-`gribov_no_global_gauge_axiom` observes `LieAlgValued1FormIsSmooth`) and a joint model is
-kernel-checked for it. Nothing here changes an in-tree statement, label, count or ledger.
--/
+Kernel-checked here: items 1-3 for each class-(i)/(i') axiom; two joint models (the
+private `gribov_no_global_gauge_axiom` with `GribovAdmissibleTopology := False`, and the
+four `*_through_adapter` axioms with `AgreesWithLean4Lean := False`); a locality check
+(no project axiom outside the 68 re-proved ones, and no `native_decide` auxiliary, has a
+reinterpreted opaque in its dependency closure); and the controls C1-C4.
+
+NOT kernel-checked, argued at the meta level in `README.md`, and resting on the standard
+reading of Lean's kernel (an opaque constant is a typed atom: no typing rule uses its
+value, so a model may read it as any element of its type):
+
+* relative consistency: if the 23 remaining project axioms together with the 32
+  `native_decide` auxiliaries have such a model, then so do all 91 project axioms (read
+  every class-(i) opaque as `True`, `GribovAdmissibleTopology` and `AgreesWithLean4Lean`
+  as `False`; the re-proofs above do not inspect anything else);
+* conservativity: a statement whose dependency closure contains none of the 65
+  reinterpreted opaques holds in every such model of the 23 + 32 whenever it is provable
+  from the full environment;
+* non-provability without the axiom in general (the checks above try two closing scripts
+  and one kernel term, not every proof).
+
+Nothing here changes an in-tree statement, label, count or ledger. -/
 
 open Lean Meta Elab Command Term
 
@@ -364,6 +377,11 @@ run_cmd liftTermElabM do
     let tm := typeMentions.getD c #[]
     let hu := hypUsers.getD c #[]
     let vu := valueUsers.getD n #[]
+    -- direct users that are theorems whose statement is exactly the (binder-free) opaque
+    let restating := vu.filter fun u =>
+      match env.find? u with
+      | some (.thmInfo t) => t.type.isConstOf c
+      | _ => false
     IO.println ("CENSUS-I " ++ (Json.mkObj [
       ("axiom", toString n), ("short", shortName n), ("class", s.tag),
       ("opaque", toString c), ("opaqueValueIsDefaultProp", toJson isDflt),
@@ -379,6 +397,8 @@ run_cmd liftTermElabM do
       ("observedByClassI", jstrs obsI), ("observedByOthers", jstrs obsOther),
       ("fields", toJson (fieldsOf.getD c #[])),
       ("directValueUsers", toJson vu.size), ("directValueUsersSample", jstrs (sample vu)),
+      ("directUsersRestatingOpaque", jstrs restating),
+      ("binders", toJson (← forallTelescope v.type fun xs _ => pure xs.size)),
       ("hypothesisUsers", toJson hu.size), ("hypothesisUsersSample", jstrs (sample hu)),
       ("statementsMentioningOpaque", toJson tm.size)]).compress)
   -- cross-check 1: .axiom-stratification.json in the working tree
@@ -504,6 +524,35 @@ run_cmd liftTermElabM do
     let r ← jointModel ax [(agrees, ← falseFamily agrees)]
       (`PhysProofMeta.OpaquePlaceholderCensus.joint.adapter_false ++ ax)
     IO.println s!"JOINT {short} [AgreesWithLean4Lean := False] axioms={r}"
+  -- (c) Locality of the reinterpretation. Let R be the reinterpreted opaques (every
+  -- class-(i) opaque, `GribovAdmissibleTopology`, `AgreesWithLean4Lean`) and Q the axioms
+  -- that are re-proved under it (the class-(i) axioms, the Gribov axiom, the four adapter
+  -- axioms). Every OTHER project axiom, the `native_decide` auxiliaries included, must
+  -- have no member of R in its dependency closure.
+  let mut shapes : Array (Name × Shape) := #[]
+  for (n, v) in projectAxioms env do shapes := shapes.push (n, ← classify v.type)
+  let classIOpaques := shapes.filterMap fun (_, s) =>
+    match s with | .opaqueOwnBinders c => some c | _ => none
+  let R : Array Name := classIOpaques ++ #[`PhysProof.GribovAdmissibleTopology, agrees]
+  let adapterShorts := ["uniq_through_adapter", "closedN'_through_adapter",
+    "weakN_through_adapter", "isType_through_adapter"]
+  let Q : Array Name := (shapes.filter fun (n, s) =>
+      (s matches .opaqueOwnBinders _) || n == gribov.1 || adapterShorts.contains (shortName n))
+    |>.map (·.1)
+  let mut rest : Array Name := #[]
+  let mut leaks : Array String := #[]
+  for (m, w) in projectAxioms env ++ projectAxioms env (native := true) do
+    if Q.contains m then continue
+    rest := rest.push m
+    let cl := depClosure env w.type.getUsedConstants
+    let hit := R.filter cl.contains
+    unless hit.isEmpty do leaks := leaks.push s!"{m} sees {hit}"
+  IO.println ("CENSUS-LOCALITY " ++ (Json.mkObj [
+    ("reinterpretedOpaques", toJson R.size), ("reprovedAxioms", toJson Q.size),
+    ("remainingAxiomsIncludingNative", toJson rest.size),
+    ("remainingProjectAxioms", jstrs (rest.filter (!·.components.contains `_native))),
+    ("remainingThatSeeAReinterpretedOpaque", toJson leaks)]).compress)
+  unless leaks.isEmpty do throwError "locality check failed: {leaks}"
 
 /-! ## Controls (each must behave as stated, or the file fails) -/
 
