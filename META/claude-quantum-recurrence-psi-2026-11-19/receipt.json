@@ -1,0 +1,236 @@
+{
+ "task": "claude-quantum-recurrence-psi-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/quantum-recurrence-psi-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean",
+   "sha256": "2f048bbfc994f64231a5bc47a32cd81d2c88426ff926df8fd7a368bb3fb63788",
+   "lines": 559
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean --olean",
+   "exit_code": 0,
+   "output_tail": "      Irrational (E k / E j) →\n        (∀ ε > 0, ∀ (T₀ : ℝ), ∃ t ≥ T₀, ‖psi α E t - psi α E 0‖ < ε) ∧ ∀ (T : ℝ), T ≠ 0 → psi α E T ≠ psi α E 0\n@psi_recurrence_eps_zero_false : ∀ {D : ℕ} (α : Fin D → ℂ) (E : Fin D → ℝ) (j k : Fin D),\n  α j ≠ 0 → α k ≠ 0 → Irrational (E k / E j) → ¬∀ (T₀ : ℝ), ∃ t ≥ T₀, ‖psi α E t - psi α E 0‖ ≤ 0",
+   "note": "Module elaborates against main's build with lakefile options; output is only the #check lines (no errors, no warnings). All 22 assert_no_sorry and 22 assert_pure_kernel guards pass inside the file."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 .scratch-work/QRAxioms.lean (imports the module; #print axioms for all 22 public theorems)",
+   "exit_code": 0,
+   "output_tail": "22 of 22 lines: '... depends on axioms: [propext, Classical.choice, Quot.sound]'"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 .scratch-work/QRMutant.lean (mutant: the (1, sqrt 2) universe returns exactly at t = 1)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/QRMutant.lean:4:91: error: unsolved goals\n⊢ psi ![1, 1] ![1, √2] 1 = ![1, 1]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 .scratch-work/QRCompanion.lean (kernel proof of the mutant's negation)",
+   "exit_code": 0,
+   "output_tail": "(no output: the example elaborates)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.CyclicUniverse.simultaneous_dirichlet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.simultaneous_dirichlet_scaled": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.phase_recurrence_quantitative": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.phase_recurrence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.norm_psi_sub_initial": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.psi_recurrence_quantitative": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.psi_recurrence_coord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.psi_recurrence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.psi_recurrence_frequently": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.psi_recurrence_l2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.observable_recurrence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.continuous_pa_vec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.continuous_sqb_state": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.pa_recurrence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.SQB_recurrence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.SQB_recurrence_frequently": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.quantum_recurrence_simultaneous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.exact_recurrence_of_commensurable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.ne_zero_of_irrational_ratio": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.recurrence_without_period": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.recurrence_distance_pos_of_irrational": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CyclicUniverse.psi_recurrence_eps_zero_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "psi_recurrence_eps_zero_false",
+   "kind": "kernel theorem (negation of the eps = 0 mutant)",
+   "expected": "The eps = 0 version of psi_recurrence (exact return at arbitrarily late times, written ||.|| <= 0) is false when two populated modes have an irrational energy ratio.",
+   "observed": "Proved in the module; axioms propext, Classical.choice, Quot.sound. Instantiated on the spectrum (1, sqrt 2) with amplitudes (1, 1) in an example."
+  },
+  {
+   "name": "eps-zero mutant without irrationality is refuted",
+   "kind": "kernel example",
+   "expected": "Dropping the irrationality hypothesis from the eps = 0 control makes it false: some spectrum returns exactly at arbitrarily late times.",
+   "observed": "Example in the module refutes 'for all alpha E : Fin 2, not exact late return' using the commensurable spectrum (1, 2) via exact_recurrence_of_commensurable. So the irrationality hypothesis is what makes the control bite."
+  },
+  {
+   "name": "simultaneous_dirichlet without 0 < M",
+   "kind": "kernel example",
+   "expected": "At M = 0, D = 1 the conclusion fails (M^D = 0 leaves no m >= 1).",
+   "observed": "Example in the module proves the negation of the conclusion at M = 0, D = 1."
+  },
+  {
+   "name": "exact Dirichlet approximation impossible",
+   "kind": "kernel example",
+   "expected": "The bound 1/M cannot be replaced by 0: for theta = sqrt 2, m >= 1 and integer p, m*theta - p != 0.",
+   "observed": "Example in the module, from irrational_sqrt_two.natCast_mul and ne_int."
+  },
+  {
+   "name": "lateness clause carries the content",
+   "kind": "kernel example",
+   "expected": "Without t >= T0, psi_recurrence is trivial at t = 0.",
+   "observed": "Example in the module: exists t, ||psi t - psi 0|| < eps by t = 0."
+  },
+  {
+   "name": "exact return at t = 1 for (1, sqrt 2)",
+   "kind": "compile mutant paired with kernel negation",
+   "expected": "The false claim psi (1,1) (1,sqrt2) 1 = psi ... 0 fails to elaborate, and its negation is kernel-proved.",
+   "observed": "Mutant: exit 1, 'unsolved goals: psi ![1, 1] ![1, sqrt 2] 1 = ![1, 1]'. Companion: exit 0, negation proved from recurrence_without_period part (ii). The mutant failure alone shows only that simp cannot prove it; the companion is the evidence of falsity.",
+   "mutant_source": "import PhysProof.Physics.Cosmology.CyclicUniverse.QuantumRecurrence\nopen PhysProof.CyclicUniverse\n-- Mutant: the (1, √2) universe returns exactly at t = 1 (false claim).\nexample : psi ![(1 : ℂ), 1] ![1, Real.sqrt 2] 1 = psi ![(1 : ℂ), 1] ![1, Real.sqrt 2] 0 := by\n  simp [psi]\n",
+   "companion_source": "import PhysProof.Physics.Cosmology.CyclicUniverse.QuantumRecurrence\nopen PhysProof.CyclicUniverse\n-- Kernel negation of mutant 1: the (1, √2) universe does NOT return exactly at t = 1.\nexample : psi ![(1 : ℂ), 1] ![1, Real.sqrt 2] 1 ≠ psi ![(1 : ℂ), 1] ![1, Real.sqrt 2] 0 :=\n  (recurrence_without_period _ _ 0 1 (by simp) (by simp)\n    (by simpa using irrational_sqrt_two)).2 1 one_ne_zero\n"
+  }
+ ],
+ "declarations": [
+  "PhysProof.CyclicUniverse.simultaneous_dirichlet",
+  "PhysProof.CyclicUniverse.simultaneous_dirichlet_scaled",
+  "PhysProof.CyclicUniverse.phase_recurrence_quantitative",
+  "PhysProof.CyclicUniverse.phase_recurrence",
+  "PhysProof.CyclicUniverse.norm_psi_sub_initial",
+  "PhysProof.CyclicUniverse.psi_recurrence_quantitative",
+  "PhysProof.CyclicUniverse.psi_recurrence_coord",
+  "PhysProof.CyclicUniverse.psi_recurrence",
+  "PhysProof.CyclicUniverse.psi_recurrence_frequently",
+  "PhysProof.CyclicUniverse.psi_recurrence_l2",
+  "PhysProof.CyclicUniverse.observable_recurrence",
+  "PhysProof.CyclicUniverse.continuous_pa_vec",
+  "PhysProof.CyclicUniverse.continuous_sqb_state",
+  "PhysProof.CyclicUniverse.pa_recurrence",
+  "PhysProof.CyclicUniverse.SQB_recurrence",
+  "PhysProof.CyclicUniverse.SQB_recurrence_frequently",
+  "PhysProof.CyclicUniverse.quantum_recurrence_simultaneous",
+  "PhysProof.CyclicUniverse.exact_recurrence_of_commensurable",
+  "PhysProof.CyclicUniverse.ne_zero_of_irrational_ratio",
+  "PhysProof.CyclicUniverse.recurrence_without_period",
+  "PhysProof.CyclicUniverse.recurrence_distance_pos_of_irrational",
+  "PhysProof.CyclicUniverse.psi_recurrence_eps_zero_false"
+ ],
+ "root_import": "PhysProof.Physics.Cosmology.CyclicUniverse.QuantumRecurrence",
+ "targets": {
+  "simultaneous_dirichlet": "proved, with strict < 1/M (stronger than the <= in the item). The K-scaled form is simultaneous_dirichlet_scaled; the item's K > 0 hypothesis does no work there and is not carried.",
+  "psi_recurrence": "proved in the sup norm (Mathlib's Pi norm, which is the sup norm; coordinatewise form psi_recurrence_coord), the squared l2 form psi_recurrence_l2, and the filter form psi_recurrence_frequently. Also psi_recurrence_quantitative with time bound t in [K, M^D K].",
+  "SQB_recurrence": "proved, plus pa_recurrence, SQB_recurrence_frequently and quantum_recurrence_simultaneous (state, all p_a and S_QB at one late time).",
+  "recurrence_without_period": "proved (conjunction of recurrence and no exact period).",
+  "control eps = 0": "proved as psi_recurrence_eps_zero_false, with the commensurable contrast."
+ },
+ "limitations": [
+  "Finite dimension D, the paper's diagonal energy-basis model, real energies only. No infinite-dimensional or continuous-spectrum statement.",
+  "psi_recurrence_quantitative gives only an upper bound on a recurrence time (t <= M^D K for per-coordinate accuracy 2 pi ||alpha_k|| / M). No lower bound on recurrence times, and no estimate of physical (e.g. doubly exponential in entropy) recurrence times, is proved.",
+  "SQB and p_a recurrence use only continuity of the quadratic forms. They hold for any Coarsegraining record; they say nothing about the size or shape of the entropy excursion.",
+  "Periodicity.lean's no_period_of_irrational still carries an E_j != 0 binder that its irrationality hypothesis already implies (x/0 = 0 is rational). This module derives it (ne_zero_of_irrational_ratio) instead of carrying it; Periodicity.lean is outside the owned paths and was not edited.",
+  "Nothing here touches the conjectural state-to-spacetime map (permanent by design) or any pillar count.",
+  "The @dashboard block omits the integrity/findings/contagion fields that neighbouring modules carry, since those are audit outputs this worker cannot produce.",
+  "Checked in isolation against main's build at the base commit (lean-check.sh); not yet built inside the root import, which is the integrator's step."
+ ],
+ "uncertainty": "Low for the mathematics: every theorem is kernel-checked with only the standard axioms. The claim that no D-dimensional Dirichlet exists elsewhere rests on greps of the pinned Mathlib (NumberTheory, Int.fract, exists_ne_map_eq_of_card_lt_of_maps_to) and of PhysProof/; a differently named lemma could exist. The Bocchieri-Loinger citation (Phys. Rev. 107 (1957) 337-338, doi:10.1103/PhysRev.107.337) was checked against bibliographic records by web search in this run; the paper's full text was not read, and it is cited for context only.",
+ "process_notes": [
+  "The orchestrator's scratchpad directory is shared by all workers. My first commit message file there (msg1.txt) was overwritten by another worker's message (subject 'Continuum white noise on S'(R) as the Hermite shadow of discrete white noise (WIP module)') between write and commit. The local commit was amended before any push; message files now live in the worktree's untracked .scratch-work/. The white-noise worker may want to confirm its own commit message."
+ ],
+ "events_emitted": 10
+}

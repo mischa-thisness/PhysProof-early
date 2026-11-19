@@ -60,8 +60,8 @@ evolution always comes back *arbitrarily close* to its start, appears there only
   every `ε > 0`, and `psi α E T ≠ psi α E 0` for every `T ≠ 0`. The hypothesis `E_j ≠ 0` of
   `no_period_of_irrational` is derived from irrationality (`ne_zero_of_irrational_ratio`), not
   assumed.
-  `recurrence_distance_pos_of_irrational` says the late-time distances are all positive, so
-  their infimum `0` is approached but never attained.
+  `recurrence_distance_pos_of_irrational` says the distance is positive at every `t ≠ 0`, so
+  on any window `t ≥ T₀` with `T₀ > 0` the distances drop below every `ε > 0` and are never `0`.
 * Controls. `psi_recurrence_eps_zero_false`: the `ε = 0` version (exact return at arbitrarily
   late times, written `‖·‖ ≤ 0`) is false under the same irrationality hypotheses, so
   `ε > 0` is load-bearing. `exact_recurrence_of_commensurable` shows the `ε = 0` version is
@@ -416,8 +416,8 @@ theorem recurrence_without_period (α : Fin D → ℂ) (E : Fin D → ℝ) (j k 
       (ne_zero_of_irrational_ratio hirr) hirr hT hper⟩
 
 /-- Under the hypotheses of `recurrence_without_period`, every nonzero time has a strictly
-    positive distance from the initial state. With `psi_recurrence`, the late-time distances
-    have infimum `0`, and the infimum is never attained. -/
+    positive distance from the initial state. With `psi_recurrence`: on any window `t ≥ T₀`
+    with `T₀ > 0` the distances drop below every `ε > 0` and are never `0`. -/
 theorem recurrence_distance_pos_of_irrational (α : Fin D → ℂ) (E : Fin D → ℝ) (j k : Fin D)
     (hj : α j ≠ 0) (hk : α k ≠ 0) (hirr : Irrational (E k / E j))
     {t : ℝ} (ht : t ≠ 0) : 0 < ‖psi α E t - psi α E 0‖ :=
