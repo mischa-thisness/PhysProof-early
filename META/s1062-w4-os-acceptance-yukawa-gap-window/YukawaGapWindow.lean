@@ -17,7 +17,10 @@ had a satisfying example on two nonzero inputs (`massiveGaussian_satisfies_massG
 which fail at every rate because their connected variance is zero. The scope note of
 `SchwartzYukawaControl.lean` records that the Yukawa bundle "holds for every rate
 `0 < m' ≤ m`, and nothing here shows that `m` is the gap". This file closes that question for
-the Yukawa family: a failing control on a nonzero input that passes at smaller rates.
+the bundle on the Yukawa family: `M` is the largest admissible rate. That does not by itself
+make `M` a spectral gap. The only spectral link here is theorem 3 below, at `M = 2πm`, through
+one model's energy measure (vacuum and Hamiltonian only). The file also gives a failing control
+on a nonzero input that passes at smaller rates.
 
 ## What is proved (sorry-free; `#print axioms` ⊆ {propext, Classical.choice, Quot.sound})
 
@@ -54,12 +57,16 @@ The examples at the end of the file instantiate items 1-3 and the O(4) note.
 * Item 1, domain test: met in-tree (`SchwartzTestFunctions.lean`: `integral_ne_zero`,
   `integral_translate`, `unitBump_not_coboundary`). Instantiated at every order `n`.
 * Item 2, inhabited model with a nonzero correlation, satisfying and failing gap controls:
-  met here at the claimed two-point scope (`SchwartzEuclideanTwoPoint`: `S₁`, `S₂` only).
-  Three naive variants are refuted in the kernel: on the Yukawa input at mass 1, the legacy
-  shape `↔ 0 < m'` and the strict window `m' < 1`; over all inputs, "a gapped `T` is gapped
-  at every positive rate".
-* Item 3, legacy collapse preserved: met in-tree (`OSTheoryCollapse.lean`). Instantiated,
-  next to the repaired bundle's failure at a positive rate.
+  partly met, at the two-point scope chosen here (`SchwartzEuclideanTwoPoint`: `S₁`, `S₂`
+  only). The decision record names no such scope, and no full OS specification exists in
+  the tree to inhabit, so the "full OS axioms" part of item 2 is not met. The gap-control
+  part is met on this input. Three naive variants are refuted in the kernel: on the Yukawa
+  input at mass 1, the legacy shape `↔ 0 < m'` and the strict window `m' < 1`; over all
+  inputs, "a gapped `T` is gapped at every positive rate".
+* Item 3, collapse proof over frozen legacy types: the collapse regression is present and
+  guarded in-tree over the current (legacy) `OSTheory` (`OSTheoryCollapse.lean`). No frozen
+  copy of the legacy types exists; freezing is a migration-time step, not yet applicable.
+  Instantiated, next to the repaired bundle's failure at a positive rate.
 * Item 4, consumer inventory and joint signature review: not a Lean item. A dated inventory
   exists in `docs/STATEMENT-REPAIR-PROTOTYPES.md` ("QFT consumer inventory"). It was not
   re-run here, and the review it asks for is not done.
@@ -187,8 +194,8 @@ example (n : ℕ) : PhysProof.OSSchwartz.integral n ≠ 0 ∧
 /-- Item 2 (satisfying and failing control on one nonzero input). `yukawaSchwartzTwoPoint 1`
 is not the zero input, has a strictly positive reflection-positive correlation, passes the
 bundle at the rates `1/2` and `1` (the window's top), and fails it at the rate `2`. The
-degenerate in-tree control (`not_schwartzOSMassGapHypotheses_zero`, which holds at every rate)
-is shown at rate `1`. -/
+degenerate in-tree control (`not_schwartzOSMassGapHypotheses_zero`: the zero input fails the
+bundle at every rate) is shown at rate `1`. -/
 example : yukawaSchwartzTwoPoint 1 one_pos ≠ zeroSchwartzTwoPoint ∧
     0 < (yukawaSchwartzTwoPoint 1 one_pos).S₂
       (timeReflect positiveTimeWitness) positiveTimeWitness ∧
@@ -221,9 +228,10 @@ example :
   · obtain ⟨T, Δ₀, -, hT, hfail⟩ := positive_rate_alone_insufficient
     exact hfail (Δ₀ + 1) (by linarith) (h T (Δ₀ + 1) ⟨Δ₀, hT⟩ (by linarith [hT.mass_pos]))
 
-/-- Item 3 (legacy collapse preserved, in-tree), next to the repaired bundle. Every legacy
-`OSTheory` is `trivialOSTheory` and is gapped at exactly the positive rates; the repaired
-bundle on the Yukawa input refuses the positive rate `2`. -/
+/-- Item 3 (the in-tree collapse regression over the current legacy `OSTheory`; no frozen copy
+of the legacy types exists yet), next to the repaired bundle. Every legacy `OSTheory` is
+`trivialOSTheory` and is gapped at exactly the positive rates; the repaired bundle on the
+Yukawa input refuses the positive rate `2`. -/
 example : (∀ os : PhysProof.OSTheory, os = PhysProof.trivialOSTheory) ∧
     (∀ (os : PhysProof.OSTheory) (Δ : ℝ), os.hasMassGap Δ ↔ 0 < Δ) ∧
     PhysProof.trivialOSTheory.hasMassGap 2 ∧

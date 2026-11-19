@@ -52,7 +52,9 @@ Relation to what was already in the tree:
 - The scope note of `SchwartzYukawaControl.lean` said the Yukawa bundle "holds for every
   rate `0 < m' ≤ m`, and nothing here shows that `m` is the gap". The window theorem proves
   the first half and settles the second for the bundle: `M` is the largest admissible rate.
-  What is new here is a failing control on a nonzero input that passes at smaller rates.
+  That alone does not make `M` a spectral gap; the only spectral link is the third theorem,
+  at `M = 2πm`, through one model's energy measure. What is new here is a failing control
+  on a nonzero input that passes at smaller rates.
 
 ## Acceptance table: `docs/STATEMENT-REPAIRS.md` section 2
 
@@ -62,8 +64,8 @@ Items 1-3 and the O(4) note are instantiated as `example`s at the end of
 | Item | Status | Evidence |
 | --- | --- | --- |
 | 1. Nonzero continuous translation-invariant functional; why the coboundary proof cannot apply | Met in-tree (not new here) | `OSSchwartz.integral_ne_zero`, `integral_translate`, `unitBump_not_coboundary`, instantiated at every order `n` |
-| 2. Inhabited model with a nonzero correlation; satisfying and failing mass-gap controls; positive Δ alone must not suffice | Met here, **at the two-point scope only** | Yukawa input at mass 1: `≠ zeroSchwartzTwoPoint`, `S₂(θw, w) > 0` for the positive-time witness `w`, passes at rates 1/2 and 1, fails at 2. In-kernel refutations of three naive variants: on the Yukawa input at mass 1, the legacy shape `↔ 0 < m'` and the strict window `m' < 1`; and, over all inputs, "a gapped input is gapped at every positive rate" |
-| 3. Old pure-kernel collapse preserved over frozen legacy types | Met in-tree (not new here) | `OSTheoryCollapse.OSTheory_eq_trivial`, `hasMassGap_iff`, instantiated next to the repaired bundle's refusal of rate 2 |
+| 2. Inhabited model of the proposed full OS axioms with a nonzero correlation; satisfying and failing mass-gap controls; positive Δ alone must not suffice | **Partly met: two-point scope only** (no full OS specification exists to inhabit; the two-point scope is this work's choice, not one the decision record claims). The gap-control part is met on this input | Yukawa input at mass 1: `≠ zeroSchwartzTwoPoint`, `S₂(θw, w) > 0` for the positive-time witness `w`, passes at rates 1/2 and 1, fails at 2. In-kernel refutations of three naive variants: on the Yukawa input at mass 1, the legacy shape `↔ 0 < m'` and the strict window `m' < 1`; and, over all inputs, "a gapped input is gapped at every positive rate" |
+| 3. Old pure-kernel collapse preserved over frozen legacy types | **Partly met in-tree (not new here)**: the collapse regression is present and guarded over the current (legacy) `OSTheory`; no frozen copy of the legacy types exists. Freezing is a migration-time step (`docs/STATEMENT-REPAIR-PROTOTYPES.md`: "Preserve the regression over frozen legacy definitions at migration"), not yet applicable | `OSTheoryCollapse.OSTheory_eq_trivial`, `hasMassGap_iff`, instantiated next to the repaired bundle's refusal of rate 2 |
 | 4. Consumer inventory; joint signature review; each remaining axiom reviewed | **Not met** | A dated inventory exists (`docs/STATEMENT-REPAIR-PROTOTYPES.md`, "QFT consumer inventory"). It was not re-run here. The review it asks for is not done |
 | 5. Regressions, full library, integrity; report what remains conditional | Not attempted (integrator's step) | This file was checked alone against main's build with `lean-check.sh` |
 | O(4) note | Recorded | `SchwartzEuclideanTwoPoint` has no rotation-covariance field. The massive Gaussian control passes the bundle and breaks O(4) (`massiveGaussianSchwartzTwoPoint_not_O4_invariant`). The Yukawa control passes it and is O(4)-invariant by a separate theorem (`yukawaForm_o4_invariant`). Neither the structure nor the bundle enforces Euclidean rotation covariance |
@@ -86,6 +88,8 @@ Items 1-3 and the O(4) note are instantiated as `example`s at the end of
 - **The massive Gaussian control's window** is not computed here. Its in-tree decay is an
   exact semigroup law at rate `m` (`massiveGaussian_semigroup_law`), so a window `(0, m]`
   is expected by the same two-sided argument, but it is not proved here.
+- **The freezing part of item 3.** The collapse proof runs over the live legacy `OSTheory`.
+  No frozen legacy copy exists; that happens at migration.
 - **Item 4 and item 5** above, and the specification review itself.
 
 ## Controls
@@ -103,6 +107,24 @@ at the false claim; its twin, with the same script on a true instance, passes.
 M3 shows where the refusal argument stops: it needs a level strictly above `M`, so it can
 refuse only rates strictly above `M`. That the rate `M` itself is admitted is the separate
 `←` direction of the window theorem.
+
+## Review round (2026-11-19)
+
+Independent verifiers raised five minor claims findings. No theorem statement or proof
+changed; the fixes are in wording and status only.
+
+1. Item 3 was marked "Met in-tree", but no frozen legacy copy exists. Now "Partly met".
+2. Item 2 was marked "Met", while no full OS specification exists to inhabit, and the
+   two-point scope was this work's choice. Now "Partly met: two-point scope only".
+3. The docstring of the item-2 example could be read as "the zero input satisfies the
+   bundle at every rate". It now says the zero input fails the bundle at every rate.
+4. The module header said the file "closes that question for the Yukawa family". It now
+   says this holds for the bundle, that `M` is the largest admissible rate, and that this
+   does not by itself make `M` a spectral gap.
+5. A live-feed event of the first round said M3 shows that "the window is closed at M".
+   M3 shows only where the refusal argument stops. That `M` is admitted comes from the
+   window theorem's `←` direction. A correction event was emitted, and the receipt records
+   it.
 
 ## Reproduce
 
