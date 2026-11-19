@@ -1,0 +1,755 @@
+{
+ "task": "claude-rq4-zmod5-sign-not-criterion-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/rq4-zmod5-sign-not-criterion-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "META evidence",
+ "informs_decision": "s919-degenerate-restatement-queue (open; JOURNAL/continuity/97d8d920-3dd5-4d50-acb9-94a030043a1a.json), item RQ-4 s919-restate-transfer-sqrt (META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md); informs, does not decide",
+ "targets": {
+  "zmod5_action_properties": "proved: S5_symm, S5_nonneg, S5_self, S5_diag_lt, sAct_strictMono, kernel_eq (weights exactly 1, 9/10, 1/100 via Real.exp_log)",
+  "negative_form_at_rational_vector": "proved: form_testState, Re <psi, T psi> = -2767/62500 at psi = (1, -4/5, 3/10, 3/10, -4/5); form_testState_neg",
+  "zmod5_no_symmetric_sqrt": "proved via no_symmetric_sqrt_of_neg_form (copied verbatim from META/s1061-rq4-psd-necessity, which is not importable: META is outside the build and outside this sparse worktree)",
+  "stretch_finite_group_iff": "proved: finite_symmetric_sqrt_iff and finite_exists_positive_symmetric_sqrt (CFC.sqrt on kmat, MatrixOrder) for any finite group, uniform measure, symmetric S",
+  "extras": "T5_eigen + eigState_ne_zero + eigLam_neg (exact eigenvalue (109 - 89 sqrt 5)/1000 < 0); finite_exists_linear_sqrt and zmod5_has_linear_nonsymmetric_sqrt (a C-linear root exists, not symmetric); zero_action_has_symmetric_sqrt; pairingSymmetric_comp_self; naive_diagonal_minimised_restatement_false"
+ },
+ "files": [
+  {
+   "path": "META/s1063-rq4-sign-not-criterion/TransferSignNotCriterion.lean",
+   "sha256": "e3745179016d6ed34a4aa72f66a454ccff5289a638eaf96283cdd7f53f3e03cb",
+   "lines": 704
+  },
+  {
+   "path": "META/s1063-rq4-sign-not-criterion/FiniteGroupSqrtCriterion.lean",
+   "sha256": "4680c7f6ad5443cd905a98f231515deef430ed960fd0c703e0f51aa8bfe3a0ae",
+   "lines": 383
+  },
+  {
+   "path": "META/s1063-rq4-sign-not-criterion/README.md",
+   "sha256": "e4ef0f74447836acd705e2c3593bb2bcbdee89d9fe47675083df823c4ef43a39",
+   "lines": 185
+  },
+  {
+   "path": "META/s1063-rq4-sign-not-criterion/controls/M1PSDWeight.lean",
+   "sha256": "4119960cc5d39d940d52dd23c14d5e4c86802dd5d4136b51a62b4ce0d35dbb13",
+   "lines": 44
+  },
+  {
+   "path": "META/s1063-rq4-sign-not-criterion/controls/M1PSDWeightTwin.lean",
+   "sha256": "db1288d1bce35f12903a74ea5be64a81f9f149d043664b5e2522cb8d7c4bab0b",
+   "lines": 44
+  },
+  {
+   "path": "META/s1063-rq4-sign-not-criterion/controls/M1PSDWeightValue.lean",
+   "sha256": "04eecb6e5dc96e9fef53ccfb12cca91b35a7ca586971b814a164aa45907687fb",
+   "lines": 46
+  },
+  {
+   "path": "META/s1063-rq4-sign-not-criterion/controls/M2PerronTestState.lean",
+   "sha256": "bed2d370c7ec5555a44f936a178df3984da0be9882b2d9b0a361d158172da005",
+   "lines": 30
+  },
+  {
+   "path": "META/s1063-rq4-sign-not-criterion/controls/M2PerronTestStateTwin.lean",
+   "sha256": "3e07226befbd93d1f73c504b86b1e036271f90bd947c318cb96e6a73a7a392fe",
+   "lines": 30
+  },
+  {
+   "path": "META/s1063-rq4-sign-not-criterion/controls/M3DropSymmetry.lean",
+   "sha256": "5f3eba070c9758dfe066e901de776d4bd805893e02e3f8f33b98511f7eb82fd6",
+   "lines": 26
+  },
+  {
+   "path": "META/s1063-rq4-sign-not-criterion/controls/M3DropSymmetryTwin.lean",
+   "sha256": "c0e41c15b0f0fccac008df1bb0424670a6f7e295fb514a1909621c4d43640dde",
+   "lines": 25
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-zmod5-sign-not-criterion-2026-11-19 META/s1063-rq4-sign-not-criterion/TransferSignNotCriterion.lean --olean",
+   "exit_code": 0,
+   "output_tail": "[75 #print axioms lines, all within propext/Classical.choice/Quot.sound; no error, warning or sorry in output] last lines: 'PhysProof.S1063RQ4.constState' depends on axioms: [propext, Classical.choice, Quot.sound] / 'PhysProof.S1063RQ4.T5_const' depends on axioms: [propext, Classical.choice, Quot.sound] / 'PhysProof.S1063RQ4.form_const' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-zmod5-sign-not-criterion-2026-11-19 META/s1063-rq4-sign-not-criterion/FiniteGroupSqrtCriterion.lean",
+   "exit_code": 0,
+   "output_tail": "[20 #print axioms lines, all within propext/Classical.choice/Quot.sound; no error, warning or sorry in output] last lines: 'PhysProof.S1063RQ4.finite_exists_linear_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] / 'PhysProof.S1063RQ4.zmod5_form_not_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] / 'PhysProof.S1063RQ4.zmod5_has_linear_nonsymmetric_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-zmod5-sign-not-criterion-2026-11-19 META/s1063-rq4-sign-not-criterion/controls/M1PSDWeightTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-zmod5-sign-not-criterion-2026-11-19 META/s1063-rq4-sign-not-criterion/controls/M1PSDWeight.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-rq4-sign-not-criterion/controls/M1PSDWeight.lean:37:88: error: unsolved goals\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-zmod5-sign-not-criterion-2026-11-19 META/s1063-rq4-sign-not-criterion/controls/M1PSDWeightValue.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-zmod5-sign-not-criterion-2026-11-19 META/s1063-rq4-sign-not-criterion/controls/M2PerronTestStateTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-zmod5-sign-not-criterion-2026-11-19 META/s1063-rq4-sign-not-criterion/controls/M2PerronTestState.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-rq4-sign-not-criterion/controls/M2PerronTestState.lean:23:94: error: unsolved goals\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-zmod5-sign-not-criterion-2026-11-19 META/s1063-rq4-sign-not-criterion/controls/M3DropSymmetryTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq4-zmod5-sign-not-criterion-2026-11-19 META/s1063-rq4-sign-not-criterion/controls/M3DropSymmetry.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-rq4-sign-not-criterion/controls/M3DropSymmetry.lean:24:4: error: unsolved goals\ncase refine_1\nA : Slice 2 1 G5 → Slice 2 1 G5\nhT : ∀ (ψ : Slice 2 1 G5), T5 ψ = A (A ψ)\n⊢ PairingSymmetric μ5 A"
+  }
+ ],
+ "axioms": {
+  "PhysProof.S1063RQ4.Slice": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.slicePairing": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.PairingSymmetric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.slicePairing_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.slicePairing_self_re_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.form_nonneg_of_symmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.no_symmetric_sqrt_of_neg_form": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.G5": [],
+  "PhysProof.S1063RQ4.instMeasurableSpaceG5": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.instMeasurableSingletonClassG5": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.instBorelSpaceG5": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.Cfg5": [
+   "propext"
+  ],
+  "PhysProof.S1063RQ4.μ5": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.instIsProbabilityMeasureμ5": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.card_G5": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.μ5_singleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.ν5_real_singleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.integral_cfg5": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.i0": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.cfg": [
+   "propext",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.pos_cfg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.cfg_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.cfgEquiv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.sum_cfg5": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.zdist": [],
+  "PhysProof.S1063RQ4.zdist_neg": [],
+  "PhysProof.S1063RQ4.zdist_eq_zero_iff": [
+   "propext"
+  ],
+  "PhysProof.S1063RQ4.cdist": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.cdist_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.cdist_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.cdist_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.sAct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.S5": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.sAct_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.sAct_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.sAct_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.log_nine_tenths_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.log_one_hundredth_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.sAct_strictMono": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.sAct_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.sAct_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.S5_symm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.S5_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.S5_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.S5_diag_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.kw": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.exp_neg_sAct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.kernel_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.cexp_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.TT": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.transfer_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.slicePairing_eq5": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.realState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.form_realState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.distTable": [
+   "propext"
+  ],
+  "PhysProof.S1063RQ4.zdist_table": [
+   "propext"
+  ],
+  "PhysProof.S1063RQ4.kernel_cfg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.T5": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.testVals": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.testState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.form_testState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.form_testState_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.zmod5_no_symmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.zmod5_sign_not_criterion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.naive_diagonal_minimised_restatement_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.eigLam": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.eigVals": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.eigState_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.eigLam_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.eig_row": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.T5_eigen": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.constState": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.T5_const": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.form_const": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.pairingSymmetric_comp_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.cellMass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.cellMass_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.uniform_singleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.pi_uniform_real_singleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.integral_pi_uniform": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.kmat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.TG": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.transferMatrix_eq_mulVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.slicePairing_eq_dotProduct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.kmat_isHermitian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.im_form_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.kmat_posSemidef": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.finite_exists_positive_symmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.finite_symmetric_sqrt_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.zero_action_has_symmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.exists_mul_self_eq_of_isHermitian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.finite_exists_linear_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.zmod5_form_not_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063RQ4.zmod5_has_linear_nonsymmetric_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "controls/M1PSDWeightTwin.lean",
+   "kind": "positive twin (weight 9/10, script of form_testState_neg)",
+   "expected": "pass",
+   "observed": "exit 0; no output"
+  },
+  {
+   "name": "controls/M1PSDWeight.lean",
+   "kind": "statement-level mutant: one line, distance-one weight 1/2 (PSD kernel numerically); claim form < 0 at the test state",
+   "expected": "fail on the arithmetic (form is +1213/62500)",
+   "observed": "exit 1; META/s1063-rq4-sign-not-criterion/controls/M1PSDWeight.lean:37:88: error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "controls/M1PSDWeightValue.lean",
+   "kind": "value witness for M1: the mutant definitions, claim = exact value 1213/62500",
+   "expected": "pass",
+   "observed": "exit 0; no output"
+  },
+  {
+   "name": "controls/M2PerronTestStateTwin.lean",
+   "kind": "positive twin (rational test state, script of form_testState)",
+   "expected": "pass",
+   "observed": "exit 0; no output"
+  },
+  {
+   "name": "controls/M2PerronTestState.lean",
+   "kind": "statement-level mutant: one line, constant test state (Perron mode); claim form < 0",
+   "expected": "fail on the arithmetic (form is 141/250, form_const)",
+   "observed": "exit 1; META/s1063-rq4-sign-not-criterion/controls/M2PerronTestState.lean:23:94: error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "controls/M3DropSymmetryTwin.lean",
+   "kind": "positive twin (claim keeps PairingSymmetric mu5 A)",
+   "expected": "pass",
+   "observed": "exit 0; no output"
+  },
+  {
+   "name": "controls/M3DropSymmetry.lean",
+   "kind": "statement-level mutant: drop the symmetry clause (plus the forced rintro / ?_ / done edits); claim no square root at all",
+   "expected": "fail exactly at the goal PairingSymmetric mu5 A; the claim is false by zmod5_has_linear_nonsymmetric_sqrt",
+   "observed": "exit 1; META/s1063-rq4-sign-not-criterion/controls/M3DropSymmetry.lean:24:4: error: unsolved goals case refine_1 A : Slice 2 1 G5 → Slice 2 1 G5 hT : ∀ (ψ : Slice 2 1 G5), T5 ψ = A (A ψ) ⊢ PairingSymmetric μ5 A"
+  },
+  {
+   "name": "zmod5_has_linear_nonsymmetric_sqrt (FiniteGroupSqrtCriterion.lean)",
+   "kind": "kernel-checked negation of the M3 mutant claim",
+   "expected": "proved",
+   "observed": "proved; axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "T5_const / form_const (TransferSignNotCriterion.lean)",
+   "kind": "in-file positive control: constant state eigenvalue and form 141/250 > 0",
+   "expected": "proved",
+   "observed": "proved; axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "zero_action_has_symmetric_sqrt (FiniteGroupSqrtCriterion.lean)",
+   "kind": "in-file positive control: S = 0 on any finite group has a positive symmetric linear root",
+   "expected": "proved",
+   "observed": "proved; axioms propext, Classical.choice, Quot.sound"
+  }
+ ],
+ "declarations": [
+  "PhysProof.S1063RQ4.Slice",
+  "PhysProof.S1063RQ4.slicePairing",
+  "PhysProof.S1063RQ4.PairingSymmetric",
+  "PhysProof.S1063RQ4.slicePairing_self",
+  "PhysProof.S1063RQ4.slicePairing_self_re_nonneg",
+  "PhysProof.S1063RQ4.form_nonneg_of_symmetric_sqrt",
+  "PhysProof.S1063RQ4.no_symmetric_sqrt_of_neg_form",
+  "PhysProof.S1063RQ4.G5",
+  "PhysProof.S1063RQ4.instMeasurableSpaceG5",
+  "PhysProof.S1063RQ4.instMeasurableSingletonClassG5",
+  "PhysProof.S1063RQ4.instBorelSpaceG5",
+  "PhysProof.S1063RQ4.Cfg5",
+  "PhysProof.S1063RQ4.μ5",
+  "PhysProof.S1063RQ4.instIsProbabilityMeasureμ5",
+  "PhysProof.S1063RQ4.card_G5",
+  "PhysProof.S1063RQ4.μ5_singleton",
+  "PhysProof.S1063RQ4.ν5_real_singleton",
+  "PhysProof.S1063RQ4.integral_cfg5",
+  "PhysProof.S1063RQ4.i0",
+  "PhysProof.S1063RQ4.pos",
+  "PhysProof.S1063RQ4.cfg",
+  "PhysProof.S1063RQ4.pos_cfg",
+  "PhysProof.S1063RQ4.cfg_pos",
+  "PhysProof.S1063RQ4.cfgEquiv",
+  "PhysProof.S1063RQ4.sum_cfg5",
+  "PhysProof.S1063RQ4.zdist",
+  "PhysProof.S1063RQ4.zdist_neg",
+  "PhysProof.S1063RQ4.zdist_eq_zero_iff",
+  "PhysProof.S1063RQ4.cdist",
+  "PhysProof.S1063RQ4.cdist_symm",
+  "PhysProof.S1063RQ4.cdist_self",
+  "PhysProof.S1063RQ4.cdist_eq_zero_iff",
+  "PhysProof.S1063RQ4.sAct",
+  "PhysProof.S1063RQ4.S5",
+  "PhysProof.S1063RQ4.sAct_zero",
+  "PhysProof.S1063RQ4.sAct_one",
+  "PhysProof.S1063RQ4.sAct_two",
+  "PhysProof.S1063RQ4.log_nine_tenths_neg",
+  "PhysProof.S1063RQ4.log_one_hundredth_lt",
+  "PhysProof.S1063RQ4.sAct_strictMono",
+  "PhysProof.S1063RQ4.sAct_pos",
+  "PhysProof.S1063RQ4.sAct_nonneg",
+  "PhysProof.S1063RQ4.S5_symm",
+  "PhysProof.S1063RQ4.S5_nonneg",
+  "PhysProof.S1063RQ4.S5_self",
+  "PhysProof.S1063RQ4.S5_diag_lt",
+  "PhysProof.S1063RQ4.kw",
+  "PhysProof.S1063RQ4.exp_neg_sAct",
+  "PhysProof.S1063RQ4.kernel_eq",
+  "PhysProof.S1063RQ4.cexp_eq",
+  "PhysProof.S1063RQ4.TT",
+  "PhysProof.S1063RQ4.transfer_apply",
+  "PhysProof.S1063RQ4.slicePairing_eq5",
+  "PhysProof.S1063RQ4.realState",
+  "PhysProof.S1063RQ4.form_realState",
+  "PhysProof.S1063RQ4.distTable",
+  "PhysProof.S1063RQ4.zdist_table",
+  "PhysProof.S1063RQ4.kernel_cfg",
+  "PhysProof.S1063RQ4.T5",
+  "PhysProof.S1063RQ4.testVals",
+  "PhysProof.S1063RQ4.testState",
+  "PhysProof.S1063RQ4.form_testState",
+  "PhysProof.S1063RQ4.form_testState_neg",
+  "PhysProof.S1063RQ4.zmod5_no_symmetric_sqrt",
+  "PhysProof.S1063RQ4.zmod5_sign_not_criterion",
+  "PhysProof.S1063RQ4.naive_diagonal_minimised_restatement_false",
+  "PhysProof.S1063RQ4.eigLam",
+  "PhysProof.S1063RQ4.eigVals",
+  "PhysProof.S1063RQ4.eigState_ne_zero",
+  "PhysProof.S1063RQ4.eigLam_neg",
+  "PhysProof.S1063RQ4.eig_row",
+  "PhysProof.S1063RQ4.T5_eigen",
+  "PhysProof.S1063RQ4.constState",
+  "PhysProof.S1063RQ4.T5_const",
+  "PhysProof.S1063RQ4.form_const",
+  "PhysProof.S1063RQ4.pairingSymmetric_comp_self",
+  "PhysProof.S1063RQ4.cellMass",
+  "PhysProof.S1063RQ4.cellMass_pos",
+  "PhysProof.S1063RQ4.uniform_singleton",
+  "PhysProof.S1063RQ4.pi_uniform_real_singleton",
+  "PhysProof.S1063RQ4.integral_pi_uniform",
+  "PhysProof.S1063RQ4.kmat",
+  "PhysProof.S1063RQ4.TG",
+  "PhysProof.S1063RQ4.transferMatrix_eq_mulVec",
+  "PhysProof.S1063RQ4.slicePairing_eq_dotProduct",
+  "PhysProof.S1063RQ4.kmat_isHermitian",
+  "PhysProof.S1063RQ4.im_form_eq_zero",
+  "PhysProof.S1063RQ4.kmat_posSemidef",
+  "PhysProof.S1063RQ4.finite_exists_positive_symmetric_sqrt",
+  "PhysProof.S1063RQ4.finite_symmetric_sqrt_iff",
+  "PhysProof.S1063RQ4.zero_action_has_symmetric_sqrt",
+  "PhysProof.S1063RQ4.exists_mul_self_eq_of_isHermitian",
+  "PhysProof.S1063RQ4.finite_exists_linear_sqrt",
+  "PhysProof.S1063RQ4.zmod5_form_not_nonneg",
+  "PhysProof.S1063RQ4.zmod5_has_linear_nonsymmetric_sqrt"
+ ],
+ "root_import": null,
+ "numerics": {
+  "tool": "python3 + numpy (exact rationals via fractions.Fraction for the forms)",
+  "model_spectrum_weight_9_10": "eigvalsh of (1/5) circulant(1, 0.9, 0.01, 0.01, 0.9): [-0.09001, -0.09001, 0.30801, 0.30801, 0.564]",
+  "mutant_spectrum_weight_1_2": "[0.03943, 0.03943, 0.25857, 0.25857, 0.404] (all positive; numerical only, no theorem relies on it)",
+  "form_values_exact": "test state (1,-4/5,3/10,3/10,-4/5): -2767/62500 (kernel-checked); same state with weight 1/2: +1213/62500 (kernel-checked in M1PSDWeightValue); constant state: 141/250 (kernel-checked, form_const)",
+  "critic_note_recheck": "the critic quoted circulant eigenvalues -0.0900 at j = 2, 3 and form -0.0443 at the rational vector; both reproduced, and the form is now exact in Lean"
+ },
+ "in_tree_prose_bearing": [
+  "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean docstring of transferMatrix_kernel_ne_zero (lines 203-212 at base; item 3, line 210): \"the kernel positivity ensures reflection positivity\". The Z/5 kernel is pointwise strictly positive yet its form is negative; reported in README, not edited.",
+  "Same file lines 424-429 (docstring of transferMatrix_spectral_square_root_exists, positivity with no hypothesis on the action): already reported by s1061; zmod5_sign_not_criterion is a second counterexample with a diagonal-minimised action."
+ ],
+ "limitations": [
+  "Finite groups and the uniform measure only; nothing about L2(G^N, Haar) on a compact Lie group, which is the RQ-4 build item.",
+  "Raw functions (SpatialLatticeHilbert) and a Bochner pairing, not Lp classes; transfer of the no-root result to IsSelfAdjoint A and 0 <= A on Lp is argued in the README, not kernel-checked.",
+  "The finite-group iff uses the symmetry of S (kmat Hermitian); the non-symmetric case is not explored beyond pairingSymmetric_comp_self.",
+  "Toy model: one spatial link, abelian group, hand-chosen action. Nothing about the Wilson action; its reflection positivity (Osterwalder-Seiler) is cited, not proved.",
+  "That 0.564 is the largest eigenvalue and the full spectrum are numerical; only the eigen-equations for 141/250 and (109 - 89 sqrt 5)/1000 are kernel-checked.",
+  "Uniform measure = normalised Haar measure of a finite group: standard, not restated in Lean.",
+  "Part A (slicePairing, PairingSymmetric, form_nonneg_of_symmetric_sqrt, no_symmetric_sqrt_of_neg_form and two helper lemmas) duplicates s1061 verbatim under namespace PhysProof.S1063RQ4, because the s1061 META module is not importable here; if both are ever built they do not clash (different namespaces)."
+ ],
+ "uncertainty": "Low for the Lean content: every target compiles against main at base with standard axioms only, and each mutant fails on its false claim with a passing twin. Moderate for the README reading of in-tree prose (TransferMatrix.lean line 210): \"kernel positivity\" is read as pointwise positivity, the subject of that docstring; a different reading would not be contradicted. The README cites Osterwalder-Seiler reflection positivity for Wilson from the s1061/FOLLOWUPS records, not from a primary source read in this run.",
+ "events_emitted": 10,
+ "events_note": "9 authored events (strategy, insight, discovery, pattern x2, explain, connection, struggle, proved) plus 1 figure event auto-generated by emit.sh on the proved event (caption \"RECORDED ... no plain-language summary yet\"). The first two events (strategy, insight) carried --plg-conf 4, a mis-scaled value on the 0-100 scale (it underclaims; intended about 60-70). The struggle type is flagged deprecated by emit.sh (use stuck)."
+}

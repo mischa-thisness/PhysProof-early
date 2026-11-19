@@ -14,17 +14,20 @@ set_option autoImplicit false
 
 META evidence for the open decision `s919-degenerate-restatement-queue`, item RQ-4
 `s919-restate-transfer-sqrt` (`META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md`).
-`META/s1061-rq4-psd-necessity` showed, on a two-configuration slice (`G = ℤ/2`), that a
-pairing-symmetric square root of the in-tree `PhysProof.Constructive.transferMatrix`
-exists iff the kernel's quadratic form is nonnegative, and that on that slice the
-criterion happens to coincide with "`S` is minimised on the diagonal". Its README argued,
-numerically and not in Lean, that the coincidence breaks on `ℤ/5`. This file makes that
-argument kernel-checked, on the in-tree definition `Constructive.transferMatrix` itself.
+`META/s1061-rq4-psd-necessity` showed, on a two-configuration slice (`G = ℤ/2`, action
+`s0` on the diagonal and `s1` off it), that a pairing-symmetric square root of the in-tree
+`PhysProof.Constructive.transferMatrix` exists iff `exp(-β s1) ≤ exp(-β s0)` (which s1061
+reads as positive semidefiniteness of the `2 × 2` kernel), i.e. for `β > 0` iff
+`s0 ≤ s1`: on that slice the criterion coincides with "`S` is minimised on the
+diagonal". Its README argued, numerically and not in Lean, that the coincidence breaks on
+`ℤ/5`. This file checks that argument in Lean, on the in-tree definition
+`Constructive.transferMatrix` itself.
 
 ## What is proved
 
-* **Part A (copied).** `slicePairing`, `PairingSymmetric`, `form_nonneg_of_symmetric_sqrt`
-  and `no_symmetric_sqrt_of_neg_form` are verbatim copies (new namespace) of the s1061
+* **Part A (copied).** `Slice`, `slicePairing`, `PairingSymmetric`, `slicePairing_self`,
+  `slicePairing_self_re_nonneg`, `form_nonneg_of_symmetric_sqrt` and
+  `no_symmetric_sqrt_of_neg_form` are verbatim copies (new namespace) of the s1061
   definitions and lemmas of the same names in
   `META/s1061-rq4-psd-necessity/TransferSqrtPSDNecessity.lean`. That file is META, not in
   main's build, and not importable from here, so its generic part is copied, not re-proved
@@ -39,11 +42,11 @@ argument kernel-checked, on the in-tree definition `Constructive.transferMatrix`
   - `S5_symm`, `S5_nonneg`, `S5_self`, `S5_diag_lt`: `S` is symmetric, nonnegative, zero
     on the diagonal and strictly larger off it. `sAct_strictMono`: `s(0) < s(1) < s(2)`,
     so `S` strictly increases with distance.
-  - `kernel_eq`: the kernel weights `exp(-S)` are exactly `1, 9/10, 1/100` (strictly
-    positive: the kernel is pointwise positive).
+  - `kernel_eq`: the kernel weights `exp(-S)` are exactly `1, 9/10, 1/100` at distances
+    `0, 1, 2`; all three are strictly positive, so the kernel is pointwise positive.
   - `transfer_apply`, `form_realState`: for ANY action `S` and ANY `β` on this slice, the
     transfer matrix is `(1/5)` times the kernel matrix, and the quadratic form of a
-    real-valued state is the corresponding `5 × 5` double sum over `1/25`.
+    real-valued state is `1/25` times the corresponding `5 × 5` double sum.
   - **`form_testState`**: at the rational state `ψ = (1, -4/5, 3/10, 3/10, -4/5)` (indexed
     by `ℤ/5`), `Re ⟪ψ, T ψ⟫ = -2767/62500 < 0` exactly.
   - **`zmod5_no_symmetric_sqrt`**: the transfer matrix has no pairing-symmetric square
@@ -53,13 +56,14 @@ argument kernel-checked, on the in-tree definition `Constructive.transferMatrix`
   - `naive_diagonal_minimised_restatement_false`: "every symmetric, nonnegative,
     diagonal-minimised action on this slice gives a transfer matrix with a pairing-symmetric
     square root" is false.
-  - `T5_eigen`, `eigLam_neg`: an exact eigenvector `(1, a, b, b, a)` with
-    `a = -(1 + √5)/4`, `b = (√5 - 1)/4` (the `j = 2` Fourier mode), with exact eigenvalue
-    `(109 - 89√5)/1000 ≈ -0.0900 < 0`.
+  - `T5_eigen`, `eigState_ne_zero`, `eigLam_neg`: a nonzero exact eigenvector
+    `(1, a, b, b, a)` with `a = -(1 + √5)/4`, `b = (√5 - 1)/4` (the `j = 2` Fourier
+    mode), with exact eigenvalue `(109 - 89√5)/1000 ≈ -0.0900 < 0`.
   - Positive control: `T5_const`: the constant state is an eigenvector with eigenvalue
-    `141/250 = 0.564 > 0` (the Perron mode of the positive kernel), and `form_const` gives
-    the form there, `141/250 > 0`. So the negative sign is a property of the test state,
-    not of the whole form.
+    `141/250 = 0.564 > 0`, and `form_const` gives the form there, `141/250 > 0`. So the
+    form is not negative everywhere; its sign depends on the state. (Numerically `0.564`
+    is the largest eigenvalue, the Perron mode of the positive kernel; only the
+    eigen-equation is kernel-checked.)
 
 ## What is NOT proved
 
@@ -448,6 +452,12 @@ noncomputable def eigVals : Fin 5 → ℝ :=
   ![1, -(1 + Real.sqrt 5) / 4, (Real.sqrt 5 - 1) / 4, (Real.sqrt 5 - 1) / 4,
     -(1 + Real.sqrt 5) / 4]
 
+/-- The eigenvector state is nonzero (its value at label `0` is `1`). -/
+theorem eigState_ne_zero : realState eigVals ≠ 0 := by
+  intro h
+  have h0 := congrFun h (cfg 0)
+  simp [realState, pos_cfg, eigVals] at h0
+
 lemma eigLam_neg : eigLam < 0 := by
   have h2 : (2 : ℝ) < Real.sqrt 5 := by
     rw [Real.lt_sqrt (by norm_num)]; norm_num
@@ -539,7 +549,7 @@ example : eigLam < -9 / 100 := by
 
 end PhysProof.S1063RQ4
 
-/-! ## Kernel evidence (all 74 declarations of this file, instances included) -/
+/-! ## Kernel evidence (all 75 declarations of this file, instances included) -/
 
 #print axioms PhysProof.S1063RQ4.Slice
 #print axioms PhysProof.S1063RQ4.slicePairing
@@ -609,6 +619,7 @@ end PhysProof.S1063RQ4
 #print axioms PhysProof.S1063RQ4.naive_diagonal_minimised_restatement_false
 #print axioms PhysProof.S1063RQ4.eigLam
 #print axioms PhysProof.S1063RQ4.eigVals
+#print axioms PhysProof.S1063RQ4.eigState_ne_zero
 #print axioms PhysProof.S1063RQ4.eigLam_neg
 #print axioms PhysProof.S1063RQ4.eig_row
 #print axioms PhysProof.S1063RQ4.T5_eigen
@@ -684,6 +695,7 @@ assert_pure_kernel PhysProof.S1063RQ4.zmod5_sign_not_criterion
 assert_pure_kernel PhysProof.S1063RQ4.naive_diagonal_minimised_restatement_false
 assert_pure_kernel PhysProof.S1063RQ4.eigLam
 assert_pure_kernel PhysProof.S1063RQ4.eigVals
+assert_pure_kernel PhysProof.S1063RQ4.eigState_ne_zero
 assert_pure_kernel PhysProof.S1063RQ4.eigLam_neg
 assert_pure_kernel PhysProof.S1063RQ4.eig_row
 assert_pure_kernel PhysProof.S1063RQ4.T5_eigen

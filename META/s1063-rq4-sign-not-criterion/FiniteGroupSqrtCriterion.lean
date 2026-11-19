@@ -33,9 +33,9 @@ a temporal action `S` that is **symmetric**, `S U V = S V U`.
   `CFC.sqrt M` (Mathlib's continuous functional calculus, `MatrixOrder`).
 * **`finite_symmetric_sqrt_iff`**: for symmetric `S`, a pairing-symmetric square root of
   `T` exists iff `0 ≤ Re ⟪ψ, T ψ⟫` for every `ψ`. Forward is the generic necessity lemma;
-  backward is the previous item. So on a finite group with the uniform measure, positivity
-  of the kernel's quadratic form is necessary AND sufficient, and the sign of `S` plays no
-  role beyond it.
+  backward is the previous item. So on a finite group with the uniform measure and a
+  symmetric action, nonnegativity of the transfer matrix's quadratic form is necessary
+  AND sufficient; the sign of `S` enters only through that form.
 * `exists_mul_self_eq_of_isHermitian`, **`finite_exists_linear_sqrt`**: for a symmetric
   action a ℂ-LINEAR square root of `T` always exists, whatever the sign of the form
   (conjugate the diagonal of complex square roots of the eigenvalues by the eigenvector
@@ -51,9 +51,10 @@ a temporal action `S` that is **symmetric**, `S U V = S V U`.
 * Only finite groups and only the uniform measure. Nothing here is about a compact Lie
   group, `L²(G^N, Haar)` or the RQ-4 statement on `Lp`; that remains the RQ-4 build item.
 * The symmetry hypothesis on `S` is used (it makes `M` Hermitian). Without it the iff is
-  not claimed: `A ∘ A` is pairing-symmetric whenever `A` is, so a non-symmetric `T` has no
-  pairing-symmetric root even when its form is nonnegative (stated in the README, not
-  proved here).
+  not claimed. `pairingSymmetric_comp_self` shows `A ∘ A` is pairing-symmetric whenever
+  `A` is, so a `T` that is not pairing-symmetric has no pairing-symmetric root whatever
+  its form; whether non-symmetric actions give such a `T` with nonnegative form is not
+  explored here.
 * Raw functions, not L² classes; on a finite set with the uniform measure they agree
   (full support), and `PairingSymmetric` is the raw-function form of self-adjointness.
 * No in-tree statement, axiom or count is changed.
@@ -68,6 +69,15 @@ section FiniteGroup
 
 variable {G : Type*} [Group G] [Fintype G] [TopologicalSpace G] [IsTopologicalGroup G]
   [MeasurableSpace G] [MeasurableSingletonClass G]
+
+omit [Group G] [Fintype G] [TopologicalSpace G] [IsTopologicalGroup G]
+  [MeasurableSingletonClass G] in
+/-- `A ∘ A` is pairing-symmetric whenever `A` is (any measure, any group): so only a
+pairing-symmetric `T` can have a pairing-symmetric square root. -/
+theorem pairingSymmetric_comp_self {d L : ℕ} (μ : Measure G) (A : Slice d L G → Slice d L G)
+    (hA : PairingSymmetric μ A) : PairingSymmetric μ (fun ψ => A (A ψ)) := by
+  intro φ ψ
+  rw [hA, hA]
 
 /-- The per-configuration mass of the product of uniform measures: `|G|^(-N)`. -/
 noncomputable def cellMass (G : Type*) [Fintype G] (d L : ℕ) : ℝ :=
@@ -328,8 +338,9 @@ theorem zmod5_has_linear_nonsymmetric_sqrt :
 
 end PhysProof.S1063RQ4
 
-/-! ## Kernel evidence (all 19 declarations of this file) -/
+/-! ## Kernel evidence (all 20 declarations of this file) -/
 
+#print axioms PhysProof.S1063RQ4.pairingSymmetric_comp_self
 #print axioms PhysProof.S1063RQ4.cellMass
 #print axioms PhysProof.S1063RQ4.cellMass_pos
 #print axioms PhysProof.S1063RQ4.uniform_singleton
@@ -350,6 +361,7 @@ end PhysProof.S1063RQ4
 #print axioms PhysProof.S1063RQ4.zmod5_form_not_nonneg
 #print axioms PhysProof.S1063RQ4.zmod5_has_linear_nonsymmetric_sqrt
 
+assert_pure_kernel PhysProof.S1063RQ4.pairingSymmetric_comp_self
 assert_pure_kernel PhysProof.S1063RQ4.cellMass
 assert_pure_kernel PhysProof.S1063RQ4.cellMass_pos
 assert_pure_kernel PhysProof.S1063RQ4.uniform_singleton
