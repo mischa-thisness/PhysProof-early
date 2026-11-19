@@ -1,0 +1,242 @@
+{
+ "task": "claude-lean-check-worktree-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/lean-check-worktree-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "tooling (blanket level-2 infrastructure, DIRECTIVES.md s837)",
+ "summary": "New standalone scripts/lean-check-worktree.sh: checks one Lean file of a worktree without .lake against a built checkout's oleans. Flags come only from scripts/lean-check-file.sh --print-flags. It refuses (exit 2) on an options mismatch (worktree lakefile vs build-root lakefile vs the -D options Lake recorded in the build's PhysProof.trace), a toolchain mismatch (lean-toolchain, `lean -g` vs the commit in the PhysProof.olean header, header version vs toolchain), or a manifest mismatch. --olean overlays are per worktree, written under an exclusive flock (readers take a shared one), produced in a temporary directory and renamed into place, and refused as stale when a fingerprint of the mirrored build files changes. A host slot semaphore and a timeout (exit 124) bound lean. tests/test-lean-check-worktree.py: 38 tests. 36 use a stub lean and need no lake, lean or node; two of them run 11 mutants (each caught by its own failure message) and check that the unmutated script passes the same checks. One runs the preflight against the real build when a built canonical checkout and lean exist (only `lean -g` executes), and one opt-in test (PHYSPROOF_LIVE_LEAN=1) runs real Lean on a two-file chain. No stored data, detector, count or published number changes; nothing calls the script yet.",
+ "files": [
+  {
+   "path": "scripts/lean-check-worktree.sh",
+   "sha256": "21e2e791e1b4e09321b4a5aed103cb42f0ed95bd62d40b106a51428434c9fafe",
+   "lines": 563
+  },
+  {
+   "path": "tests/test-lean-check-worktree.py",
+   "sha256": "365ee7f6e0388683d331a599ebf4f5bc1b4f9201beb527fa29f648ec0c59c6dd",
+   "lines": 864
+  },
+  {
+   "path": "META/claude-lean-check-worktree-2026-11-19/live-chain.txt",
+   "sha256": "01aa8390ba011e25cd331d34e302690d02c32544c4fbc1e78fb6ea209daf14f9",
+   "lines": 44
+  }
+ ],
+ "premise_checks": [
+  {
+   "premise": "lean-check-file.sh --print-flags derives the lakefile's flags (item evidence; the usage line at :77, the option's case arm at :109)",
+   "observed": "exit 0, six flags: -Dpp.unicode.fun=true -DautoImplicit=false -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true -DmaxSynthPendingDepth=3 -DmaxHeartbeats=500000",
+   "verdict": "confirmed"
+  },
+  {
+   "premise": "the loop's scratch lean-check.sh hard-codes its lean flags",
+   "observed": "lean-check.sh (65 lines, sha256 ed068c11937d48edac457f26b70cc6d5c79176ac5806503f2c1020e847346cb5) passes -DmaxHeartbeats=500000 -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -Dpp.unicode.fun=true -Dweak.linter.mathlibStandardSet=true literally; as a set they equal --print-flags today",
+   "verdict": "confirmed (no drift today; drift is possible because nothing ties them)"
+  },
+  {
+   "premise": "lean-check-file.sh refuses in a sparse worktree",
+   "observed": "bash scripts/lean-check-file.sh PhysProof/Linter.lean in this worktree: exit 2, 'lacks .lake/packages/quantumInfo, ... `lake env` would clone them'",
+   "verdict": "confirmed"
+  },
+  {
+   "premise": "the wrapper's --olean overlay is shared per worktree name and written by rm -f then lean -o in place, so a concurrent verifier can find no olean (wave-3 rq1 report: 4 control runs failed with 'object file ... does not exist')",
+   "observed": "the wrapper keys overlays by basename only and does rm -f \"$OV/$rel.olean\" before lean -o; the mutant 'remove, then write in place (the scratch wrapper)' reproduces it under the stub: a lock-free reader saw None (absent) and 'existing-' (partial)",
+   "verdict": "confirmed in a stub reproduction; the wave-3 runs themselves were not re-run"
+  },
+  {
+   "premise": "the scout's stale rule: record the build root's HEAD and PhysProof.olean mtime, refuse when either changes",
+   "observed": "main moved 2bba46ffd -> dbdf44b2b during wave 4 on two commits that touch no .lean file (git diff --stat 2bba46ffd..dbdf44b2b -- '*.lean' is empty) while PhysProof.olean kept its 2026-11-18 23:08:11 mtime; a single-module rebuild need not touch the root olean",
+   "verdict": "refined: the refusal keys on a fingerprint (path, size, mtime_ns, inode) of all 1357 mirrored import files plus the lean commit; a moved HEAD alone prints a warning"
+  },
+  {
+   "premise": "Lean 4.36 resolves a package's modules from the first LEAN_PATH entry holding its root directory, so the overlay must be a full mirror",
+   "observed": "Lean/Util/Path.lean findRootWithExt in the v4.36.0-rc2 toolchain sources: sp.findM? fun p => (p / pkg).isDir <||> ...; findWithExt then builds the path under that entry only",
+   "verdict": "confirmed from source"
+  }
+ ],
+ "checks": [
+  {
+   "command": "bash -n scripts/lean-check-worktree.sh",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "command": "python3 tests/test-lean-check-worktree.py -v",
+   "exit_code": 0,
+   "output_tail": "----------------------------------------------------------------------\nRan 38 tests in 37.401s\n\nOK (skipped=1)"
+  },
+  {
+   "command": "env PHYSPROOF_LIVE_LEAN=1 LEAN_CHECK_SLOT_DIR=/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/sem python3 tests/test-lean-check-worktree.py -v LiveLeanTests RealBuildRootTests",
+   "exit_code": 0,
+   "output_tail": "test_preflight_passes_against_the_real_build (__main__.RealBuildRootTests.test_preflight_passes_against_the_real_build) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 1.527s\n\nOK"
+  },
+  {
+   "command": "python3 tests/test-lean-check-file.py  (the existing test of lean-check-file.sh, whose --print-flags the new script calls; that script is unchanged)",
+   "exit_code": 0,
+   "output_tail": "----------------------------------------------------------------------\nRan 21 tests in 1.079s\n\nOK (skipped=2)"
+  },
+  {
+   "command": "python3 -c '<run JournalUpload.test_only_the_deploy_asks_for_a_full_push from tests/push-dashboard-journals.py>'  (the one test that scans every scripts/*.sh)",
+   "exit_code": 0,
+   "output_tail": "test_only_the_deploy_asks_for_a_full_push (p.JournalUpload.test_only_the_deploy_asks_for_a_full_push) ... ok\nRan 1 test in 0.504s\nOK"
+  },
+  {
+   "command": "bash scripts/lean-check-file.sh --print-flags",
+   "exit_code": 0,
+   "output_tail": "-Dpp.unicode.fun=true\n-DautoImplicit=false\n-DrelaxedAutoImplicit=false\n-Dweak.linter.mathlibStandardSet=true\n-DmaxSynthPendingDepth=3\n-DmaxHeartbeats=500000"
+  },
+  {
+   "command": "live chain with real Lean 4.36.0-rc2 against /home/mischa/projects/PhysProof (transcript: META/claude-lean-check-worktree-2026-11-19/live-chain.txt)",
+   "exit_code": 0,
+   "output_tail": "B without A's olean: exit 1 (object file ... of module PhysProof.LeanCheckWorktreeLiveA does not exist); A --olean: exit 0; B through the overlay: exit 0 with 'LeanCheckWorktreeLiveB.lean:6:100: warning: This line exceeds the 100 character limit'; worktree lakefile without the weak entry: exit 2 (options mismatch); worktree toolchain v4.35.0: exit 2 (toolchain mismatch)"
+  },
+  {
+   "command": "python3 <mutation table over tests/test-lean-check-worktree.py MUTANTS>",
+   "exit_code": 0,
+   "output_tail": "11 of 11 mutants caught with their own message; the unmutated script passes all 11 checks"
+  },
+  {
+   "command": "sha256sum /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh  (before work and at receipt time)",
+   "exit_code": 0,
+   "output_tail": "ed068c11937d48edac457f26b70cc6d5c79176ac5806503f2c1020e847346cb5 before; ed068c11937d48edac457f26b70cc6d5c79176ac5806503f2c1020e847346cb5 now (untouched)"
+  }
+ ],
+ "axioms": {},
+ "controls": [
+  {
+   "name": "mutant: hard-coded flags (the scratch wrapper's list)",
+   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour)",
+   "expected": "check_flags_derived fails with 'flags differ from --print-flags'; the unmutated script passes it",
+   "observed": "flags differ from --print-flags: ['-DmaxHeartbeats=500000', '-DautoImplicit=false', '-DrelaxedAutoImplicit=false', '-DmaxSynthPendingDepth=3', '-Dpp.unicode.fun=true', '-Dweak.linter.mathlibStandardSet=true'] | unmutated: pass"
+  },
+  {
+   "name": "mutant: no lakefile comparison",
+   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour)",
+   "expected": "check_lakefile_options_compared fails with 'options mismatch was not refused'; the unmutated script passes it",
+   "observed": "the options mismatch was not refused (exit 0):  | unmutated: pass"
+  },
+  {
+   "name": "mutant: no trace comparison",
+   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour)",
+   "expected": "check_trace_options_compared fails with 'options mismatch was not refused'; the unmutated script passes it",
+   "observed": "the options mismatch was not refused (exit 0):  | unmutated: pass"
+  },
+  {
+   "name": "mutant: no lean commit comparison",
+   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour)",
+   "expected": "check_lean_commit_compared fails with 'toolchain mismatch was not refused'; the unmutated script passes it",
+   "observed": "the toolchain mismatch was not refused (exit 0):  | unmutated: pass"
+  },
+  {
+   "name": "mutant: writers take the shared lock",
+   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour)",
+   "expected": "check_writers_serialize fails with 'two --olean writers overlapped'; the unmutated script passes it",
+   "observed": "two --olean writers overlapped: {'argv': ['-Dpp.unicode.fun=true', '-DautoImplicit=false', '-DrelaxedAutoImplicit=false', '-Dweak.linter.mathlibStandardSet=true', '-DmaxSynthPendingDepth=3', '-DmaxHeartbeats=500000', '--root=.', '-o', '<tmp | unmutated: pass"
+  },
+  {
+   "name": "mutant: readers skip the lock",
+   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour)",
+   "expected": "check_reader_waits_for_writer fails with 'the reader ran during the write'; the unmutated script passes it",
+   "observed": "the reader ran during the write | unmutated: pass"
+  },
+  {
+   "name": "mutant: remove, then write in place (the scratch wrapper)",
+   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour)",
+   "expected": "check_lockfree_reader_and_build_root fails with 'absent or partial'; the unmutated script passes it",
+   "observed": "a lock-free reader saw an absent or partial olean: ['None', 'existing-', 'existing-v1', 'existing-v2'] | unmutated: pass"
+  },
+  {
+   "name": "mutant: write through the mirror link",
+   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour)",
+   "expected": "check_lockfree_reader_and_build_root fails with 'reached the build root'; the unmutated script passes it",
+   "observed": "the write reached the build root through the mirror link | unmutated: pass"
+  },
+  {
+   "name": "mutant: no stale check",
+   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour)",
+   "expected": "check_stale_refused fails with 'a stale overlay was used'; the unmutated script passes it",
+   "observed": "a stale overlay was used (exit 0):  | unmutated: pass"
+  },
+  {
+   "name": "mutant: no slot semaphore",
+   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour)",
+   "expected": "check_one_slot_serializes fails with 'two checks ran at once with one slot'; the unmutated script passes it",
+   "observed": "two checks ran at once with one slot | unmutated: pass"
+  },
+  {
+   "name": "mutant: no timeout",
+   "kind": "mutation (a copy of the script with one guard removed, or replaced by the scratch wrapper's behaviour)",
+   "expected": "check_timeout fails with 'expected exit 124'; the unmutated script passes it",
+   "observed": "expected exit 124 on a timeout, got 0 | unmutated: pass"
+  },
+  {
+   "name": "two slots let two checks overlap",
+   "kind": "positive control for the one-slot test",
+   "expected": "with --slots 2 the two stub intervals overlap",
+   "observed": "overlap (SlotAndTimeoutTests.test_two_slots_let_two_checks_overlap passes)"
+  },
+  {
+   "name": "writers of two worktrees overlap",
+   "kind": "positive control for the writer-serialization test",
+   "expected": "the lock is per overlay, so writers in two worktrees run at once",
+   "observed": "overlap (ConcurrencyTests.test_writers_in_two_worktrees_do_not_wait_for_each_other passes)"
+  },
+  {
+   "name": "live: B without A's olean",
+   "kind": "negative control, real Lean",
+   "expected": "fails: A exists only in the overlay",
+   "observed": "exit 1, object file ... PhysProof/LeanCheckWorktreeLiveA.olean ... does not exist"
+  },
+  {
+   "name": "live: lakefile without weak.linter.mathlibStandardSet",
+   "kind": "negative control, real build root",
+   "expected": "refused before lean runs",
+   "observed": "exit 2, options mismatch: the worktree's lakefile.toml gives ... the build root's gives ... -Dweak.linter.mathlibStandardSet=true ..."
+  },
+  {
+   "name": "live: worktree toolchain v4.35.0",
+   "kind": "negative control, real build root",
+   "expected": "refused before lean runs",
+   "observed": "exit 2, toolchain mismatch: the worktree pins 'leanprover/lean4:v4.35.0', the build root 'leanprover/lean4:v4.36.0-rc2'"
+  }
+ ],
+ "declarations": [],
+ "declarations_count": 0,
+ "root_import": null,
+ "deviations_from_item": [
+  "Stale rule: the scout asked for a refusal when the build root's HEAD or PhysProof.olean mtime changes. The script refuses on a fingerprint of all mirrored import files (path, size, mtime_ns, inode) plus the lean commit, which catches rebuilds that leave the root olean alone and added or removed modules; a moved HEAD alone prints a warning, because commits that touch no Lean file move HEAD without changing any olean (observed in wave 4).",
+  "Lock file: <overlay-root>/<name>.lock beside the overlay, not <overlay>/.lock inside it, so --reset-overlay can delete and recreate the directory while the lock is held (a lock file deleted while held would let a second process lock a new inode).",
+  "Overlay key: the worktree's directory name plus 12 hex digits of sha256 of its real path, so two worktrees with one name do not share an overlay.",
+  "Mirror: links only the import artifacts lean reads (.olean, .olean.server, .olean.private, .ir, .ir.sig; Lean 4.36 Environment.lean), 1357 links for the current build, where the wrapper's cp -as mirrors every file (6656 links in one of its overlays).",
+  "Defaults: overlays and slots live under ${XDG_CACHE_HOME:-~/.cache}/physproof-lean-check-worktree, not in the loop's scratch directory; --slot-dir can point at the loop's sem/ directory, whose slot<i>.lock names the script shares.",
+  "Also refused (not asked for): a manifest mismatch and a missing package directory, and a trace without an options record."
+ ],
+ "limitations": [
+  "Valid only for a change confined to ONE file (s904): FILE sees the build root's oleans plus whatever the worktree compiled into its overlay with --olean.",
+  "A pass speaks for the branch only while the build root's oleans match the branch's base. The fingerprint shows the build did not change after the overlay was made, not that it matches any commit; a rebuild that starts while lean runs is not detected.",
+  "The trace comparison reads only the root module's PhysProof.trace and compares -D options only; weakLeanArgs and moreLeanArgs are compared only between the two lakefiles (the trace records them as Module.leanArgs, which the script does not parse).",
+  "Options reach lean as -D flags, not through Lake's --setup file, with the scope and refusals lean-check-file.sh documents.",
+  "The olean header offsets (version at 7..40, commit at 40..80, format byte 2) were read from this build's PhysProof.olean and Lean 4.36's own `lean -g`, not from Lean's C++ source, which the toolchain does not ship; another header format is refused, not guessed.",
+  "Only the PhysProof tree is mirrored (the lakefile's one [[lean_lib]]). --olean on a file outside it writes into the overlay under its own top directory.",
+  "Lock-free readers (other tools) see each previously existing file old or new during a successful swap; a failed --olean removes FILE's parts, and the several parts of a module-system file are swapped one by one.",
+  "Overlays are not garbage-collected; --reset-overlay deletes one. Needs GNU/Linux tools: flock, timeout, mv -T, mktemp -d, sha256sum.",
+  "Not a gate and called by nothing yet; the loop's scratch wrapper is untouched, and switching the fleet to this script is the integrator's call."
+ ],
+ "uncertainty": "The concurrency tests rely on timing (stub sleeps of 1 to 1.5 s and start/end stamps); they passed on every run here, but a heavily loaded host could stretch a preflight past a sleep. The live run used a two-file chain that imports only Mathlib.Init; a heavy PhysProof module was not checked through the script. The stub fixtures model Lake's trace shape from one real trace (PhysProof.trace at the current build), not from Lake's source.",
+ "live_run_note": "The item asked for stub tests only. One live validation through the loop's shared 10-slot semaphore ran real Lean on two tiny fixture modules (each check under 2 s) so the receipt does not rest on the stub alone.",
+ "events_emitted": 9,
+ "event_ids": [
+  "7ea0ac9b-fcbb-4a23-8f1d-7d5d32b8916b",
+  "0d219c49-a236-44e0-9af2-503780e3dd5b",
+  "02577d0e-1152-4803-9646-0ca750df007e",
+  "a4e8651f-6eb8-48c0-a143-2fb276f60b05",
+  "82e341ed-f0d6-461d-b057-dd5875f1e69f",
+  "624a6eb2-c4e2-4710-b0fe-d9de88da9dcc",
+  "847714e8-d313-47a6-a62c-5cb37787fa8a",
+  "5218c912-324d-4654-89de-3380ae127036",
+  "628dbd18-2d48-45a9-90fd-e3f28290750e"
+ ],
+ "events_count_source": "JOURNAL/events/1062/*.json in the main checkout, matched on investigation id claude-lean-check-worktree-2026-11-19"
+}

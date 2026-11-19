@@ -6,7 +6,8 @@ it on a fixture build root with fake oleans that carry a real-format header, a
 Lake-shaped trace, and the real lakefile.toml and lake-manifest.json. A stub
 `lean` records its argv, cwd and LEAN_PATH. It writes its -o and -i outputs in
 two steps with a pause between them, and it can sleep, fail or report another
-commit. The default suite runs no lake, lean or node. It checks
+commit. By default the suite runs no lake or node, and no lean except one
+`lean -g` (see the end). It checks
 
 - flags: exactly `lean-check-file.sh --print-flags` for the worktree, with the
   weak.linter.mathlibStandardSet entry; a lakefile without that entry changes
@@ -16,20 +17,26 @@ commit. The default suite runs no lake, lean or node. It checks
   in the olean header, the header's version, package revisions and directories;
 - the LEAN_PATH order, the mirror's contents, and the default build root found
   through the git common dir of a real `git worktree`;
-- concurrency: two --olean writers serialize; a reader that uses the script waits
-  for a writer and then sees the new olean; a reader that ignores the locks sees
-  the old or the new olean, never none and never a partial file; a write never
-  reaches the build root through a mirror symlink;
+- concurrency: two --olean writers of one worktree serialize, while writers of two
+  worktrees overlap (the control); a reader that uses the script waits for a
+  writer and then sees the new olean; a reader that ignores the locks sees the old
+  or the new olean, never none and never a partial file; a write never reaches the
+  build root through a mirror symlink; a killed writer's temporary directory is
+  cleared by the next writer;
 - the stale-build refusal for a changed or added build olean, a warning only for
   a moved HEAD, and --reset-overlay;
 - the slot semaphore (serial with one slot, overlapping with two) and the timeout
   (exit 124);
-- mutation: each guard above is removed in turn from a copy of the script, and the
+- mutation: 11 copies of the script, each with one guard removed or replaced by
+  the scratch wrapper's behaviour (derived flags; the lakefile, trace and lean
+  commit comparisons; the exclusive and the shared lock; the temporary-directory
+  write, broken two ways; the stale check; the slot semaphore; the timeout). The
   matching check must then fail with its own message, not for another reason.
 
-Opt-in: with a built canonical checkout and `lean` on PATH, the preflight passes
-against the real build (only `lean -g` runs). With PHYSPROOF_LIVE_LEAN=1, real
-Lean checks a two-file chain through the overlay.
+When a built canonical checkout and `lean` on PATH exist, one test (skipped
+otherwise) runs the preflight against the real build; only `lean -g` executes, and
+the elaboration goes to a stub. With PHYSPROOF_LIVE_LEAN=1, real Lean checks a
+two-file chain through the overlay.
 """
 from pathlib import Path
 import hashlib
@@ -146,8 +153,9 @@ class Fixture:
         self.stub = self.base / "bin" / "lean"
         self.header_version = header_version
         real = LAKEFILE.read_text()
-        for root, lakefile, tc in ((self.wt, wt_lakefile or real, toolchain),
-                                   (self.build, build_lakefile or real, build_toolchain or toolchain)):
+        sides = ((self.wt, wt_lakefile or real, toolchain),
+                 (self.build, build_lakefile or real, build_toolchain or toolchain))
+        for root, lakefile, tc in sides:
             (root / "PhysProof").mkdir(parents=True)
             (root / "lakefile.toml").write_text(lakefile)
             (root / "lean-toolchain").write_text(tc + "\n")
@@ -215,9 +223,10 @@ class Fixture:
                               capture_output=True, text=True, env=self.env(env),
                               cwd=worktree or self.wt, timeout=120)
 
-    def start(self, *args, env=None, script=SCRIPT):
-        return subprocess.Popen(self.command(args, script, None, True), stdout=subprocess.PIPE,
-                                stderr=subprocess.PIPE, text=True, env=self.env(env), cwd=self.wt)
+    def start(self, *args, env=None, script=SCRIPT, worktree=None):
+        return subprocess.Popen(self.command(args, script, worktree, True), stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, text=True, env=self.env(env),
+                                cwd=worktree or self.wt)
 
     def calls(self):
         if not self.log.exists():
@@ -303,7 +312,8 @@ def check_writers_serialize(fx, script):
     procs = [fx.start("--slots", "4", "--olean", f"PhysProof/{n}.lean",
                       env={"STUB_SLEEP": "1"}, script=script) for n in ("A", "B")]
     outs = finish(*procs)
-    expect(all(p.returncode == 0 for p in procs), f"writer exits {[p.returncode for p in procs]}: {outs}")
+    exits = [p.returncode for p in procs]
+    expect(exits == [0, 0], f"writer exits {exits}: {outs}")
     a, b = writes_of(fx, "PhysProof/A.lean")[-1], writes_of(fx, "PhysProof/B.lean")[-1]
     expect(not overlap(a, b), f"two --olean writers overlapped: {a} {b}")
 
@@ -313,7 +323,8 @@ def check_reader_waits_for_writer(fx, script):
     expect(first.returncode == 0, f"exit {first.returncode}: {first.stderr}")
     marker = fx.base / "writer-started"
     writer = fx.start("--slots", "4", "--olean", "PhysProof/A.lean", script=script,
-                      env={"STUB_SLEEP": "1.5", "STUB_PAYLOAD": "A-v2", "STUB_STARTED": str(marker)})
+                      env={"STUB_SLEEP": "1.5", "STUB_PAYLOAD": "A-v2",
+                           "STUB_STARTED": str(marker)})
     try:
         wait_for(marker)
         reader = fx.run("--slots", "4", "PhysProof/B.lean", script=script,
@@ -346,7 +357,8 @@ def check_lockfree_reader_and_build_root(fx, script):
             time.sleep(0.005)
     finally:
         out = finish(writer)
-    expect(in_build.read_bytes() == before, "the write reached the build root through the mirror link")
+    expect(in_build.read_bytes() == before,
+           "the write reached the build root through the mirror link")
     expect(seen <= {"existing-v1", "existing-v2"},
            f"a lock-free reader saw an absent or partial olean: {sorted(map(str, seen))}")
     expect("existing-v1" in seen, "the poller never saw the old olean (the test did not race)")
@@ -508,11 +520,13 @@ class LeanPathAndOverlayTests(FixtureTestCase):
         fx = self.fixture()
         result = fx.run("--olean", "PhysProof/A.lean")
         self.assertEqual(result.returncode, 0, result.stderr)
-        links = sorted(str(p.relative_to(fx.overlay)) for p in fx.overlay.rglob("*") if p.is_symlink())
+        links = sorted(str(p.relative_to(fx.overlay))
+                       for p in fx.overlay.rglob("*") if p.is_symlink())
         self.assertEqual(links, ["PhysProof.olean", "PhysProof/Existing.olean",
                                  "PhysProof/Sub/Deep.olean"])
         for rel in links:
-            self.assertEqual(os.readlink(fx.overlay / rel), str(Path(os.path.realpath(fx.lib)) / rel))
+            target = Path(os.path.realpath(fx.lib)) / rel
+            self.assertEqual(os.readlink(fx.overlay / rel), str(target))
         dirs = [p for p in fx.overlay.rglob("*") if p.is_dir()]
         self.assertTrue(dirs and not any(p.is_symlink() for p in dirs))
         for name in ("A.olean", "A.ilean"):
@@ -563,6 +577,29 @@ class ConcurrencyTests(FixtureTestCase):
 
     def test_a_lock_free_reader_sees_old_or_new_and_the_build_root_is_untouched(self):
         check_lockfree_reader_and_build_root(self.fixture(), SCRIPT)
+
+    def test_writers_in_two_worktrees_do_not_wait_for_each_other(self):
+        # The control for test_two_olean_writers_serialize: the lock is per overlay.
+        fx = self.fixture()
+        other = fx.base / "wt2"
+        shutil.copytree(fx.wt, other)
+        procs = [fx.start("--slots", "4", "--olean", "PhysProof/A.lean", worktree=w,
+                          env={"STUB_SLEEP": "1"}) for w in (fx.wt, other)]
+        outs = finish(*procs)
+        self.assertEqual([p.returncode for p in procs], [0, 0], outs)
+        a, b = writes_of(fx, "PhysProof/A.lean")[-2:]
+        self.assertNotEqual(a["cwd"], b["cwd"])
+        self.assertTrue(overlap(a, b), "writers of two different overlays waited for each other")
+
+    def test_a_killed_writers_temporary_directory_is_cleared(self):
+        fx = self.fixture()
+        self.assertEqual(fx.run("--olean", "PhysProof/A.lean").returncode, 0)
+        leftover = fx.overlay / "PhysProof/.lean-check-tmp.A.dead00"
+        leftover.mkdir()
+        (leftover / "A.olean").write_bytes(b"partial")
+        self.assertEqual(fx.run("--olean", "PhysProof/A.lean").returncode, 0)
+        self.assertFalse(leftover.exists())
+        self.assertEqual(list(fx.overlay.rglob(".lean-check-tmp.*")), [])
 
 
 class StaleOverlayTests(FixtureTestCase):
@@ -665,8 +702,9 @@ def mutant_script(directory, edits):
     return scripts / "lean-check-worktree.sh"
 
 
-MOVE_STEP = 'if [ "$OLEAN" -eq 1 ]; then\n    if [ "$rc" -eq 0 ] && [ ! -f "$TMP/$BASE.olean" ]; then'
-MOVE_STEP_OFF = 'if false; then\n    if [ "$rc" -eq 0 ] && [ ! -f "$TMP/$BASE.olean" ]; then'
+MOVE_CHECK = '\n    if [ "$rc" -eq 0 ] && [ ! -f "$TMP/$BASE.olean" ]; then'
+MOVE_STEP = 'if [ "$OLEAN" -eq 1 ]; then' + MOVE_CHECK
+MOVE_STEP_OFF = 'if false; then' + MOVE_CHECK
 NO_WEAK = {"wt_lakefile": lakefile_without_weak(), "build_lakefile": lakefile_without_weak(),
            "trace_flags": FLAGS_WITHOUT_WEAK}
 MUTANTS = {
@@ -719,12 +757,15 @@ MUTANTS = {
 }
 
 
+PREFIX = "lean-check-mutant-"
+
+
 class MutationTests(unittest.TestCase):
     """Each guard removed from a copy of the script; its check must fail with its own message."""
 
     def test_each_mutant_is_caught_for_its_own_reason(self):
         for name, (edits, check, kwargs, needle) in MUTANTS.items():
-            with self.subTest(name), tempfile.TemporaryDirectory(prefix="lean-check-mutant-") as tmp:
+            with self.subTest(name), tempfile.TemporaryDirectory(prefix=PREFIX) as tmp:
                 script = mutant_script(tmp, edits)
                 fx = Fixture(Path(tmp) / "fx", **kwargs)
                 with self.assertRaises(AssertionError) as caught:
@@ -733,7 +774,7 @@ class MutationTests(unittest.TestCase):
 
     def test_the_unmutated_script_passes_every_mutant_check(self):
         for name, (_, check, kwargs, _) in MUTANTS.items():
-            with self.subTest(name), tempfile.TemporaryDirectory(prefix="lean-check-mutant-") as tmp:
+            with self.subTest(name), tempfile.TemporaryDirectory(prefix=PREFIX) as tmp:
                 check(Fixture(tmp, **kwargs), SCRIPT)
 
 
@@ -755,7 +796,8 @@ def canonical_build_root():
 BUILD_ROOT = canonical_build_root()
 
 
-@unittest.skipUnless(BUILD_ROOT and shutil.which("lean") and (ROOT / "PhysProof/Linter.lean").is_file(),
+@unittest.skipUnless(BUILD_ROOT and shutil.which("lean")
+                     and (ROOT / "PhysProof/Linter.lean").is_file(),
                      "no built canonical checkout, lean or PhysProof/Linter.lean")
 class RealBuildRootTests(unittest.TestCase):
     """Only `lean -g` runs; the elaboration goes to a recording stub."""

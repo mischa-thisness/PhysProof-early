@@ -39,20 +39,24 @@
 # worktree's directory name and a hash of its path, under --overlay-root.
 #   - Locks. A run with --olean or --reset-overlay holds an exclusive flock on
 #     <overlay-root>/<name>.lock from before it reads or creates the overlay until
-#     lean's outputs are in place; every other run that uses the overlay holds a
-#     shared lock on it until lean exits. The lock file lies beside the overlay,
-#     not in it, so --reset-overlay can replace the directory under the lock.
-#     Locks are taken overlay first and slot second, so a slot holder never waits
-#     for an overlay lock and the two cannot deadlock.
+#     lean's outputs are in place; every other run holds a shared lock on it
+#     until lean exits. So, among runs of this script, two writers of one overlay
+#     never overlap and a reader never runs while a writer works; overlays of
+#     different worktrees have different locks. The lock file lies beside the
+#     overlay, not in it, so --reset-overlay can replace the directory under the
+#     lock. Locks are taken overlay first and slot second, so a slot holder never
+#     waits for an overlay lock and the two cannot deadlock.
 #   - Atomic outputs. Lean writes into a fresh temporary directory beside the
 #     target. When lean exits 0 each output is renamed into place: rename(2) is
 #     atomic per file, and it replaces a mirror symlink instead of writing through
 #     it into the build root. A part this compile did not produce is removed. On
 #     any other exit FILE's parts are removed from the overlay, mirror links
 #     included, so no importer reads an olean of an older FILE; --reset-overlay
-#     restores the mirror. A reader that bypasses the locks sees each file old or
-#     new, never absent or partial; for a module-system file (several parts) the
-#     parts are swapped one by one, so only a locked reader sees them together.
+#     restores the mirror. A reader that bypasses the locks (another tool) sees a
+#     file that existed before the run either old or new, never absent or
+#     partial, while a successful run swaps it; for a module-system file (several
+#     parts) the parts are swapped one by one, so only a locked reader is sure to
+#     see them together.
 #   - Stale-build refusal. The overlay records a fingerprint of the build it
 #     mirrors: the build root's path, the commit in its PhysProof.olean header,
 #     and the relative path, size, mtime and inode of every mirrored file. Every
@@ -160,7 +164,9 @@ done
 
 positive_int --slots "$SLOTS"; SLOTS=$((10#$SLOTS))
 positive_int --timeout "$TIMEOUT"; TIMEOUT=$((10#$TIMEOUT))
-case "$POLL" in ''|*[!0-9.]*) die "LEAN_CHECK_SLOT_POLL must be a number of seconds (got '$POLL')" ;; esac
+case "$POLL" in
+    ''|*[!0-9.]*) die "LEAN_CHECK_SLOT_POLL must be a number of seconds (got '$POLL')" ;;
+esac
 if [ -z "$FILE" ]; then
     [ "$RESET" -eq 1 ] || { usage >&2; die "no FILE given"; }
     [ "$OLEAN" -eq 0 ] || die "--olean needs a FILE"
@@ -350,7 +356,10 @@ def preflight(checker, wt, build, lean, file):
             + ", ".join(differ))
     lean_path = [lib]
     for p in packages:
-        rel_dir = p.get("dir") if p.get("type") == "path" else os.path.join(pkg_dir, str(p.get("name")))
+        if p.get("type") == "path":
+            rel_dir = p.get("dir")
+        else:
+            rel_dir = os.path.join(pkg_dir, str(p.get("name")))
         pkg = os.path.normpath(os.path.join(build, str(rel_dir)))
         if not os.path.isdir(pkg):
             die(f"the build root lacks the package directory {pkg}")
@@ -429,8 +438,8 @@ else:
     die(f"internal: unknown mode {sys.argv[1]!r}")
 PY
 
-pre="$(python3 -I -c "$PY" preflight "$SCRIPT_DIR/lean-check-file.sh" "$WT" "$BUILD" "$LEAN" "$FILE")" \
-    || exit 2
+pre="$(python3 -I -c "$PY" preflight "$SCRIPT_DIR/lean-check-file.sh" \
+    "$WT" "$BUILD" "$LEAN" "$FILE")" || exit 2
 REL=""; LPATH=""; STATE_NOW=""; HEAD_NOW=""; FLAGS=()
 while IFS= read -r line; do
     case "$line" in
@@ -446,7 +455,9 @@ done <<< "$pre"
 
 mkdir -p -- "$OVERLAY_ROOT" "$SLOT_DIR" || die "cannot create $OVERLAY_ROOT or $SLOT_DIR"
 OVERLAY_ROOT="$(cd "$OVERLAY_ROOT" && pwd -P)" || die "cannot enter $OVERLAY_ROOT"
-case "$OVERLAY_ROOT" in *:*) die "the overlay root $OVERLAY_ROOT contains ':' (LEAN_PATH separator)" ;; esac
+case "$OVERLAY_ROOT" in
+    *:*) die "the overlay root $OVERLAY_ROOT contains ':' (LEAN_PATH separator)" ;;
+esac
 KEY="$(basename "$WT")-$(printf '%s' "$WT" | sha256sum | cut -c1-12)"
 OV="$OVERLAY_ROOT/$KEY"
 LOCKFILE="$OVERLAY_ROOT/$KEY.lock"
@@ -502,7 +513,8 @@ if [ "$OLEAN" -eq 1 ]; then
         *) die "$DEST resolves outside the overlay $OV" ;;
     esac
     rm -rf -- "$DEST/.lean-check-tmp.$BASE".*  # left by a killed writer; we hold the lock
-    TMP="$(mktemp -d "$DEST/.lean-check-tmp.$BASE.XXXXXX")" || die "cannot create a temporary directory in $DEST"
+    TMP="$(mktemp -d "$DEST/.lean-check-tmp.$BASE.XXXXXX")" \
+        || die "cannot create a temporary directory in $DEST"
     OUTARGS=(-o "$TMP/$BASE.olean" -i "$TMP/$BASE.ilean")
 fi
 
