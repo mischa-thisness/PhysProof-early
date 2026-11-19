@@ -8,15 +8,15 @@
  "files": [
   {
    "path": "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean",
-   "sha256": "e1a0992fd7791620c63410d60eff87ad9b774e0eaf65cb1b53a855946acab635",
-   "lines": 600
+   "sha256": "9602eca757814a7de8eacf26522450fbaf1fbab2b8104ce2383a10113136e301",
+   "lines": 785
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-neutron-lifetime-vud-ga-2026-11-16 PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean",
    "exit_code": 0,
-   "output_tail": "(no errors, no warnings; only the #check outputs) auPredicted ∈ Set.Icc 877 880 ∧\n      (∀ (f rc v lam : ℝ),\n          InputBox f rc v lam →\n            lifetimeAt f rc v lam ∈ Set.Icc (8764 / 10) (8805 / 10) ∧\n              9 * (↑beamStat ^ 2 + ↑beamSyst ^ 2) < (↑beamLifetime - lifetimeAt f rc v lam) ^ 2) ∧\n        TestablePrediction.isConsistent\n"
+   "output_tail": "(repair round; no errors, no warnings; only the #check outputs) t.Icc (8764 / 10) (8805 / 10) ∧\n              9 * (↑beamStat ^ 2 + ↑beamSyst ^ 2) < (↑beamLifetime - lifetimeAt f rc v lam) ^ 2) ∧\n        (∀ (f rc v lam : ℝ),\n            JointRCBox f rc v lam →\n              lifetimeAt f rc v lam ∈ Set.Icc (8764 / 10) (88093 / 100) ∧\n                9 * (↑beamStat ^ 2 + ↑beamSyst ^ 2) < (↑beamLifetime - lifetimeAt f rc v lam) ^ 2) ∧\n          TestablePrediction.isConsistent\nexit 0\n"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-neutron-lifetime-vud-ga-2026-11-16 PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean --olean",
@@ -24,12 +24,12 @@
    "output_tail": "overlay olean written for the axiom report and mutant imports"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-neutron-lifetime-vud-ga-2026-11-16 .scratch-work/NLAxioms.lean  (#print axioms for all 27 public theorems)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-neutron-lifetime-vud-ga-2026-11-16 .scratch-work/NLAxioms2.lean  (#print axioms for all 34 public theorems)",
    "exit_code": 0,
-   "output_tail": "Quot.sound]\n'PhysProof.NeutronLifetimeMasterFormula.neutronLifetimeMasterFormulaTest_consistent' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.NeutronLifetimeMasterFormula.neutron_lifetime_master_formula_verdict' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+   "output_tail": "f.NeutronLifetimeMasterFormula.controls_miss_window' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.NeutronLifetimeMasterFormula.neutronLifetimeMasterFormulaTest_consistent' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.NeutronLifetimeMasterFormula.neutron_lifetime_master_formula_verdict' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
   },
   {
-   "command": "assert_pure_kernel guards for 27 theorems inside the module",
+   "command": "assert_pure_kernel guards for 34 theorems inside the module",
    "exit_code": 0,
    "output_tail": "all guards elaborate (part of the module check above)"
   }
@@ -95,6 +95,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "lifetime_cms19_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "lifetime_directVud_mem": [
    "propext",
    "Classical.choice",
@@ -106,6 +111,21 @@
    "Quot.sound"
   ],
   "inputBox_subset_wideBox": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inputBox_subset_jointRCBox": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "jointRCBox_subset_wideBox": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "cms19_central_mem_jointRCBox": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -125,7 +145,22 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "lifetimeAt_mem_jointRCBox": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "beam_excluded_over_box": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "beam_excluded_over_jointRCBox": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "beam_not_three_sigma_at_adsBjSR_corner": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -197,70 +232,82 @@
    "observed": "exit 1; linarith failed to find a contradiction, case hhi (the upper-bound step)"
   },
   {
+   "name": "M5 JointRCBox enclosure claimed to top out at 880.91 s",
+   "kind": "mutant (false numeric claim)",
+   "expected": "fail at the upper-bound step: corner (1.6886, 0.03915, 0.97419, -1.2741) gives 880.9199 s",
+   "observed": "exit 1; .scratch-work/mut/M5.lean:12:4: error: linarith failed to find a contradiction\ncase hhi\nf rc v lam : ℝ\nhf : f ∈ Set.Icc  ... case hhi ... a: 88091 / 100 * (f * (1 + rc) * v ^ 2 * (1 + 3 * lam ^ 2)) < 86112527 / 10 ^ 4 |- False"
+  },
+  {
+   "name": "M6 three-sigma beam exclusion claimed at the AdS/BjSR -1 sigma corner RC = 0.03910",
+   "kind": "mutant (false numeric claim)",
+   "expected": "fail: tau = 880.9623 s, gap 6.7377 s < 6.7417 s; the negation is proved in-module as beam_not_three_sigma_at_adsBjSR_corner",
+   "observed": "exit 1; .scratch-work/mut/M6.lean:15:2: error: linarith failed to find a contradiction, with h1 : 880962/1000 <= tau, h2 : tau <= 880963/1000 in context"
+  },
+  {
    "name": "in-module negative controls",
    "kind": "proved negations",
    "expected": "compile",
-   "observed": "lifetime_without_radiative_correction_mem (913.50-913.51 s), lifetime_pre2002_gA_mem (891.95-891.96 s), controls_miss_window, beam_not_mem_window, beam_not_three_sigma_at_wideBox_corner all elaborate, pure kernel"
+   "observed": "lifetime_without_radiative_correction_mem (913.50-913.51 s), lifetime_pre2002_gA_mem (891.95-891.96 s), controls_miss_window, beam_not_mem_window, beam_not_three_sigma_at_wideBox_corner, beam_not_three_sigma_at_adsBjSR_corner, and the second half of cms19_central_mem_jointRCBox (CMS 2019 RC is outside InputBox) all elaborate, pure kernel"
   }
  ],
  "declarations": [
-  "hbarMeVs",
-  "gFermiMeVm2",
-  "masterK",
-  "kCoeff",
   "masterK_eq",
   "kCoeff_bounds",
   "pi_sq_bounds",
   "masterK_mem",
   "masterK_mem_target",
-  "lifetimeAt",
   "lifetimeAt_neg_lambda",
   "lifetimeAt_mem_Icc_of",
   "mul_mem_Icc_of_nonneg",
-  "phaseSpaceF",
-  "radCorrDR",
-  "radCorrMS06",
-  "lambdaPDG",
-  "lambdaPre2002",
-  "vudDirect",
-  "beamLifetime",
-  "beamStat",
-  "beamSyst",
-  "tauPredicted",
   "tauPredicted_mem",
   "tauPredicted_mem_target",
   "tauPredicted_near_pdg",
   "lifetime_ms06_mem",
+  "lifetime_cms19_mem",
   "lifetime_directVud_mem",
-  "InputBox",
-  "WideBox",
   "central_mem_inputBox",
   "inputBox_subset_wideBox",
+  "inputBox_subset_jointRCBox",
+  "jointRCBox_subset_wideBox",
+  "cms19_central_mem_jointRCBox",
   "denom_mem",
   "lifetimeAt_mem_box",
   "lifetimeAt_mem_wideBox",
+  "lifetimeAt_mem_jointRCBox",
   "beam_excluded_over_box",
+  "beam_excluded_over_jointRCBox",
+  "beam_not_three_sigma_at_adsBjSR_corner",
   "beam_excluded_over_wideBox",
   "beam_not_three_sigma_at_wideBox_corner",
   "beam_not_mem_window",
   "lifetime_without_radiative_correction_mem",
   "lifetime_pre2002_gA_mem",
   "controls_miss_window",
-  "NeutronLifetimeMasterFormulaTest",
   "neutronLifetimeMasterFormulaTest_consistent",
   "neutron_lifetime_master_formula_verdict"
  ],
  "root_import": "PhysProof.Validation.ParticlePhysics.NeutronLifetimeMasterFormula",
  "limitations": [
-  "The master formula (Czarnecki-Marciano-Sirlin 2018 eq. 1), f = 1.6887 and RC = 0.03992 are cited, not derived; RC is a 4% effect and load-bearing (RC = 0 gives 913.5 s).",
-  "The item's factorization (1+dR')(1+DR) with dR' = 0.014902 was replaced by the cited total RC = 0.03992(22) (CMS 2019, arXiv:1907.06737, eq. 35, built on Seng et al. DR = 0.02467(22)); 0.014902 was not found in the two CMS papers consulted.",
+  "The master formula (Czarnecki-Marciano-Sirlin 2018 eq. 1), f = 1.6887(1) and the total radiative correction RC are cited, not derived; RC is a 4% effect and load-bearing (RC = 0 gives 913.5 s).",
+  "RC choice (corrected in the repair round): RC = 0.03992(22) is the dispersion-relation result of Seng, Gorchtein, Patel & Ramsey-Musolf, PRL 121, 241804 (2018), as quoted for comparison in CMS 2019 (PRD 100, 073008) eq. 35 / Table I line 1; it is not CMS's own value. CMS 2019's own value is 0.03947(32) (Table I line 5, average of AdS/BjSR 0.03942(32), eq. 33, and three-resonance 0.03952(32)). The central prediction and InputBox use the Seng et al. value, the most favourable of the three evaluations to excluding the beam value.",
+  "With CMS 2019's own RC included (JointRCBox, RC in [0.03915, 0.04014]) the enclosure is [876.4, 880.93] s and the 3-sigma beam exclusion is proved, but its margin is about 0.04 s (box max 880.920 s vs 3-sigma line 880.958 s, 3.02 beam sigma). It fails just outside the box: at RC = 0.03910 (AdS/BjSR value minus 1 sigma) the corner is 2.998 sigma (proved: beam_not_three_sigma_at_adsBjSR_corner).",
+  "K is computed from the in-tree G_F and m_e. K/(f(1+RC)) = 4908.59 s at RC = 0.03886 matches CMS 2018 eq. 2 (4908.6(1.9) s); at RC = 0.03947 it is 4905.71 s while CMS 2019 eq. 49 prints 4906.4(1.7) s. The 0.7 s difference is unexplained here; with 4906.4 s the JointRCBox maximum would rise about 0.12 s and the 3-sigma margin would vanish. These are Python numbers, not kernel statements.",
+  "The item's factorization (1+dR')(1+DR) with dR' = 0.014902 was replaced by the cited total RC values; 0.014902 was not found in the two CMS papers consulted.",
   "Box theorems are worst-case ranges (all inputs at their 1-sigma edges together), not statistical confidence intervals; no correlations modelled. G_F and m_e uncertainties are not propagated (h is exact); their effect is estimated below 0.01 s, not proved.",
   "Independence of inputs from tau_n is cited: G_F from the muon lifetime, lambda from decay asymmetries; the in-tree V_ud is the PDG 2022 CKM global-fit output, which leans on unitarity; that its direct V_ud input excludes neutron data is our reading of the PDG review, not verified line by line.",
-  "The 3-sigma beam exclusion holds on the global-fit/dispersive-RC box only; with the 2006 RC and the direct superallowed V_ud allowed (WideBox) the margin is > 2 sigma and provably not 3 at the worst corner.",
-  "The 0.04 s agreement with the PDG average 878.4 s is far inside the ~2 s half-width of the box enclosure; it is not a precision test.",
-  "Adds a TestablePrediction instance NeutronLifetimeMasterFormulaTest and its consistency theorem; the omnibus regeneration and root import are the integrator's.",
-  "The commit hook's sorry-db-guard printed WARN (fresh scan would change the .sorry-db catalogue hash 77553b06 -> 93eb9071); .sorry-db is not an owned path and the module contains no sorry, so it was left untouched."
+  "With the 2006 RC and the direct superallowed V_ud allowed (WideBox) the margin is > 2 sigma and provably not 3 at the worst corner.",
+  "The 0.04 s agreement with the PDG average 878.4 s is far inside the ~2 s half-width of the box enclosure; with CMS 2019's own RC the central value is 878.82 s. It is not a precision test.",
+  "Adds a TestablePrediction instance NeutronLifetimeMasterFormulaTest (band = InputBox enclosure [876.4, 880.5] s, the narrower and harder consistency test) and its consistency theorem; the omnibus regeneration and root import are the integrator's.",
+  "Commit message of 4da527fe7 says 'Czarnecki-Marciano-Sirlin 2019' for RC = 0.03992; that attribution is wrong (it is Seng et al. 2018 as quoted by CMS 2019). The repair commit records the correction; the integrator may fix the wording when squashing.",
+  "The commit hook's sorry-db-guard printed WARN in the first round (fresh scan would change the .sorry-db catalogue hash); .sorry-db is not an owned path and the module contains no sorry, so it was left untouched."
  ],
- "uncertainty": "Kernel claims are exact. Physics uncertainty sits in the cited literals: PDG 2024 lambda = -1.2754(13) (S = 2.7) was confirmed via a PDG 2024 table search, one PDG listing page shows -1.2753; f = 1.6887(1) and RC = 0.03886(38) confirmed in the CMS 2018 text; RC = 0.03992(22) (eq. 35) confirmed in the CMS 2019 text via ar5iv; Yue et al. 887.7 +- 1.2 +- 1.9 s confirmed. Publication venue PRD 100, 073008 for CMS 2019 taken from a citing paper's reference list.",
- "events_emitted": 10
+ "uncertainty": "Kernel claims are exact. Physics uncertainty sits in the cited literals and the RC choice. Repair round: re-extracted arXiv:1907.06737 (CMS 2019) with pdftotext: eq. 35 reads 'RC = 0.03992(22) DR result [13]', [13] = Seng, Gorchtein, Patel, Ramsey-Musolf PRL 121, 241804 (2018); Table I lines 1-5 read 0.03992(22) [13], 0.03886(38) [10] 2006, 0.03942(32) AdS BjSR, 0.03952(32) three-resonance, 0.03947(32) average; eq. 49 4906.4(1.7) s. Re-extracted arXiv:1802.01804 (CMS 2018): eq. 1 formula, f = 1.6887(1), RC = +0.03886(38) from [32] = Marciano & Sirlin PRL 96, 032002, eq. 2 4908.6(1.9) s, pre-2002 gA = 1.2637(21). From round 1: PDG 2024 lambda = -1.2754(13) (S = 2.7) via a PDG table search; Yue et al. 887.7 +- 1.2 +- 1.9 s confirmed. Publication venue PRD 100, 073008 for CMS 2019 taken from a citing paper's reference list.",
+ "events_emitted": 14,
+ "repair_round": {
+  "review_findings": [
+   "claims/major: RC = 0.03992(22) misattributed to CMS 2019; fixed by re-attribution to Seng et al. 2018 (as quoted in CMS 2019 eq. 35), adding CMS's own radCorrCMS19 = 0.03947(32) and radCorrAdS = 0.03942(32), the JointRCBox enclosure and 3-sigma theorem, the AdS-edge failure theorem, and a verdict conjunct for JointRCBox",
+   "claims/minor: celebration SVG fallback text 'pushes the boundary of what has been rigorously proved' comes from scripts/svg_physics_common.py (not an owned path); not changed here"
+  ],
+  "statements_weakened": "none; all round-1 theorems keep their statements; the verdict gained a conjunct"
+ }
 }

@@ -6,10 +6,10 @@ phase: 4
 difficulty: easy
 blocks:
 blockedBy: particle_zoo_test, higgs_test, cp_violation_test
-desc: Evaluates the neutron-decay master formula τ_n = K / (f (1 + RC) |V_ud|² (1 + 3λ²)) with K = 2π³ħ / (G_F² m_e⁵) built from three in-tree literals (the muon-decay G_F of HiggsTest, the CODATA 2022 electron mass and the SI-exact Planck constant of ParticleZooTest), the in-tree CKM global-fit |V_ud| of CPViolationTest, the PDG average λ = g_A/g_V = −1.2754, and two cited theory numbers (the rate function f = 1.6887 and the total radiative correction RC = 0.03992). Proves K ∈ [8611.2525, 8611.2527] s, τ_n ∈ [878.43, 878.44] s at the central inputs (0.04 s from the PDG average 878.4 s), τ_n ∈ [876.4, 880.5] s for every input in a stated ±1σ box, and that the NIST beam value 887.7 s lies more than three of its own combined standard deviations above every value in that box.
+desc: Evaluates the neutron-decay master formula τ_n = K / (f (1 + RC) |V_ud|² (1 + 3λ²)) with K = 2π³ħ / (G_F² m_e⁵) built from three in-tree literals (the muon-decay G_F of HiggsTest, the CODATA 2022 electron mass and the SI-exact Planck constant of ParticleZooTest), the in-tree CKM global-fit |V_ud| of CPViolationTest, the PDG average λ = g_A/g_V = −1.2754, and cited theory numbers (the rate function f = 1.6887 and the total radiative correction RC, for which three published evaluations are used: the Seng et al. dispersive 0.03992, Czarnecki–Marciano–Sirlin's own 2019 value 0.03947 and the 2006 value 0.03886). Proves K ∈ [8611.2525, 8611.2527] s, τ_n ∈ [878.43, 878.44] s at the central inputs with the dispersive RC (0.04 s from the PDG average 878.4 s; 878.82 s with the CMS 2019 RC), τ_n ∈ [876.4, 880.5] s over the ±1σ box with the dispersive RC and [876.4, 880.93] s when the RC range also covers the CMS 2019 value, and that the NIST beam value 887.7 s lies more than three of its own combined standard deviations above every value in both boxes; in the second box the margin is about 0.04 s, and it fails just outside it.
 relevance: The bottle and beam neutron-lifetime methods disagree by about 9 s. The master formula ties τ_n to quantities measured without timing neutrons (G_F from the muon lifetime, |V_ud|, and λ from decay asymmetries), so it is an independent referee. Here the referee's verdict is a kernel-checked interval statement over the input box, not a single central number.
 diffRationale: Exact rational interval arithmetic; π enters only as π², bracketed with Mathlib's 20-digit π bounds. The box enclosure is a monotonicity argument on a product of four positive factors.
-ref: Czarnecki, Marciano & Sirlin, Phys. Rev. Lett. 120, 202002 (2018); Czarnecki, Marciano & Sirlin, Phys. Rev. D 100, 073008 (2019); Seng, Gorchtein, Patel & Ramsey-Musolf, Phys. Rev. Lett. 121, 241804 (2018); Yue et al., Phys. Rev. Lett. 111, 222501 (2013); S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)
+ref: Czarnecki, Marciano & Sirlin, Phys. Rev. Lett. 120, 202002 (2018); Czarnecki, Marciano & Sirlin, Phys. Rev. D 100, 073008 (2019); Seng, Gorchtein, Patel & Ramsey-Musolf, Phys. Rev. Lett. 121, 241804 (2018); Marciano & Sirlin, Phys. Rev. Lett. 96, 032002 (2006); Yue et al., Phys. Rev. Lett. 111, 222501 (2013); S. Navas et al. (PDG), Phys. Rev. D 110, 030001 (2024)
 links:
   - Czarnecki, Marciano & Sirlin 2018, Neutron Lifetime and Axial Coupling Connection | https://doi.org/10.1103/PhysRevLett.120.202002 | paper
   - Czarnecki, Marciano & Sirlin 2019, Radiative Corrections to Neutron and Nuclear Beta Decays Revisited | https://arxiv.org/abs/1907.06737 | paper
@@ -25,12 +25,15 @@ other counts the protons that come out of a passing beam. The bottle says about
 uses no stopwatch on neutrons at all: the decay rate is fixed by the strength of
 the weak force (measured from muon decays), the electron's mass, one entry of the
 quark-mixing table, and a ratio measured from which way the electrons fly. Put
-those into the textbook formula and the hourglass should run out in 878.4
-seconds. Even when every input is pushed to the edge of its error bar, the answer
-stays between 876.4 and 880.5 seconds, on the bottle's side. The beam's 887.7 is
-more than three of its own error bars away from all of those.
-confidence: 75
-breaks: The formula is not derived here: two of its factors, the phase-space number f and the 4% radiative correction, are taken from theory papers and only their stated values are used. The 0.04 s match with the bottle average is luck within a 2 s spread of the inputs, not precision. The verdict also leans on the quark-mixing entry being the global-fit value; with the direct value and the older radiative correction, the beam value is only about two error bars away.
+those into the textbook formula and the hourglass should run out in about 878.4
+to 878.8 seconds, depending on which theory group's 4% radiative correction you
+use. Even when every input is pushed to the edge of its error bar, the answer
+stays between 876.4 and 880.9 seconds, on the bottle's side. The beam's 887.7 is
+more than three of its own error bars away from all of those, but only just: with
+the theorists' own correction pushed to the edge, the margin is a few hundredths of
+a second.
+confidence: 70
+breaks: The formula is not derived here: two of its factors, the phase-space number f and the 4% radiative correction, are taken from theory papers and only their stated values are used. Three published evaluations of that correction disagree by more than their error bars; the central number uses the one most favourable to the bottle (Seng et al.'s dispersive 0.03992). With Czarnecki, Marciano and Sirlin's own 2019 value 0.03947 pushed to its −1σ edge the box reaches 880.92 s and the beam gap is 3.02 error bars, a margin that disappears at the edge of their AdS value or if their printed master-formula constant 4906.4 s is used instead of the one recomputed here. The 0.04 s match with the bottle average is luck within a 2 s spread of the inputs, not precision. The verdict also leans on the quark-mixing entry being the global-fit value; with the direct value and the older radiative correction, the beam value is only about two error bars away.
 -/
 
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -78,12 +81,20 @@ Plain rationals introduced here (no new `Measurement`):
   convention is immaterial (`lifetimeAt_neg_lambda`).
 * `f = 1.6887 ± 0.0001` (`phaseSpaceF`), the statistical rate function, as given by
   Czarnecki, Marciano & Sirlin (2018).
-* `RC = 0.03992 ± 0.00022` (`radCorrDR`), the total neutron radiative correction of
-  Czarnecki, Marciano & Sirlin, Phys. Rev. D 100, 073008 (2019), eq. (35), built on the
-  dispersive inner correction `Δ_R^V = 0.02467(22)` of Seng, Gorchtein, Patel &
-  Ramsey-Musolf, Phys. Rev. Lett. 121, 241804 (2018). The older total
-  `RC = 0.03886 ± 0.00038` (2018 paper, with `Δ_R^V = 0.02361(38)` of Marciano &
-  Sirlin 2006) is `radCorrMS06`.
+* Three evaluations of the total neutron radiative correction `RC` are used. They
+  differ by more than their quoted errors, and the choice matters for the beam verdict:
+  - `RC = 0.03992 ± 0.00022` (`radCorrDR`): the dispersion-relation result of Seng,
+    Gorchtein, Patel & Ramsey-Musolf, Phys. Rev. Lett. 121, 241804 (2018) (inner
+    correction `Δ_R^V = 0.02467(22)`), **as quoted** by Czarnecki, Marciano & Sirlin,
+    Phys. Rev. D 100, 073008 (2019), eq. (35) and Table I line 1. CMS 2019 quote it for
+    comparison; it is not their own evaluation.
+  - `RC = 0.03947 ± 0.00032` (`radCorrCMS19`): Czarnecki, Marciano & Sirlin's own value
+    in that 2019 paper (Table I line 5, the average of their AdS/Bjorken-sum-rule value
+    `0.03942(32)`, eq. (33), and their three-resonance value `0.03952(32)`), which they
+    use for their implications section.
+  - `RC = 0.03886 ± 0.00038` (`radCorrMS06`): the 2006 Marciano & Sirlin evaluation
+    (Phys. Rev. Lett. 96, 032002, inner correction `Δ_R^V = 0.02361(38)`), as used in
+    Czarnecki, Marciano & Sirlin (2018) and listed in Table I line 2 of the 2019 paper.
 * Beam value `887.7 s`, `1.2 s` statistical, `1.9 s` systematic (`beamLifetime`,
   `beamStat`, `beamSyst`).
 
@@ -95,12 +106,24 @@ Plain rationals introduced here (no new `Measurement`):
   `tauPredicted_mem_target`: `τ_n ∈ [877, 880] s`;
   `tauPredicted_near_pdg`: `|τ_n − 878.4 s| < 0.05 s`.
 * `lifetimeAt_mem_box`: for every `(f, RC, V_ud, λ)` in the box
-  `f ∈ [1.6886, 1.6888]`, `RC ∈ [0.03970, 0.04014]`, `V_ud ∈ [0.97419, 0.97451]`,
-  `λ ∈ [−1.2767, −1.2741]` (each input's cited ±1σ range, all varied at once), the
-  formula gives `τ_n ∈ [876.4, 880.5] s`.
+  `f ∈ [1.6886, 1.6888]`, `RC ∈ [0.03970, 0.04014]` (the Seng et al. dispersive value
+  ±1σ), `V_ud ∈ [0.97419, 0.97451]`, `λ ∈ [−1.2767, −1.2741]` (each input's cited ±1σ
+  range, all varied at once), the formula gives `τ_n ∈ [876.4, 880.5] s`.
 * `beam_excluded_over_box`: for every input in that box, `τ_n < 887.7 s` and
   `(887.7 − τ_n)² > 9 (1.2² + 1.9²)`, i.e. the beam value is more than three combined
   beam standard deviations (`√(1.2² + 1.9²) ≈ 2.25 s`) above the prediction.
+* `lifetimeAt_mem_jointRCBox`, `beam_excluded_over_jointRCBox`: on the box that widens
+  the `RC` range to `[0.03915, 0.04014]`, covering both the Seng et al. value ±1σ and
+  Czarnecki, Marciano & Sirlin's own 2019 value `0.03947 ± 0.00032`, `τ_n ∈ [876.4,
+  880.93] s` and the beam value is still more than three combined beam deviations above
+  every value. The margin is thin: the box maximum is `880.920 s` against the
+  three-deviation line at `880.958 s`.
+* `beam_not_three_sigma_at_adsBjSR_corner`: the three-deviation statement fails just
+  outside that box. At `RC = 0.03910` (the lower ±1σ edge of CMS 2019's AdS/Bjorken
+  value `0.03942(32)`, eq. (33)) with the other inputs at their long-lifetime edges,
+  `τ_n ≈ 880.962 s` and `(887.7 − τ_n)² < 9 (1.2² + 1.9²)`.
+* `lifetime_cms19_mem`: with CMS 2019's own `RC = 0.03947` the central value is in
+  `[878.81, 878.82] s`.
 * `lifetimeAt_mem_wideBox`, `beam_excluded_over_wideBox`: on the wider box that also
   covers the older radiative correction (`RC ∈ [0.03848, 0.04014]`) and the direct
   superallowed `V_ud` (`V_ud ∈ [0.97342, 0.97451]`), `τ_n ∈ [876.4, 883] s` and the beam
@@ -113,13 +136,32 @@ Plain rationals introduced here (no new `Measurement`):
   axial-coupling average `|λ| = 1.2637` gives `[891.95, 891.96] s`, also outside), and
   `beam_not_mem_window`.
 * `neutronLifetimeMasterFormulaTest_consistent`: the PDG interval `[877.9, 878.9] s`
-  lies inside the box enclosure `[876.4, 880.5] s`.
+  lies inside the box enclosure `[876.4, 880.5] s` (it also lies inside the wider
+  `JointRCBox` enclosure `[876.4, 880.93] s`; the registry keeps the narrower band,
+  which is the harder consistency test).
 
 ## What is not proved
 
 * The master formula, `f` and `RC` are cited, not derived. In particular the
   radiative correction is a 4% effect (`lifetime_without_radiative_correction_mem`
   shows it is load-bearing) and its value is taken from the literature.
+* Which `RC` to use is not settled here. The central prediction and `InputBox` use
+  the Seng et al. dispersive value, the evaluation most favourable to excluding the beam
+  value among the three listed above. Czarnecki, Marciano & Sirlin's own 2019 value
+  `0.03947(32)` lies below `InputBox`'s `RC` range; with it the ±1σ box reaches
+  `880.92 s` instead of `880.45 s`, and the three-deviation beam verdict survives
+  (`beam_excluded_over_jointRCBox`) with about `0.04 s` to spare
+  (`3.02` beam deviations). It fails at the lower edge of their AdS/Bjorken value
+  (`beam_not_three_sigma_at_adsBjSR_corner`), and with the 2006 value and the direct
+  `V_ud` it is only more than two deviations (`beam_excluded_over_wideBox`).
+* `K` is computed here from the in-tree `G_F` and `m_e`, not taken from the papers'
+  rounded master-formula constants. `K / (f (1 + RC))` at `RC = 0.03886` is
+  `4908.59 s`, matching the `4908.6(1.9) s` of Czarnecki, Marciano & Sirlin (2018),
+  eq. (2). At `RC = 0.03947` it is `4905.71 s`, while CMS 2019 eq. (49) prints
+  `4906.4(1.7) s` for the same `RC`; the `0.7 s` difference is not explained here. Had
+  `4906.4 s` been used, the box maximum would move up by about `0.12 s` and the
+  three-deviation margin of `beam_excluded_over_jointRCBox` would be gone. These
+  numbers are a Python recomputation, not kernel statements.
 * The box is a worst-case range (all inputs moved together to their ±1σ edges), not a
   statistical confidence interval; no correlations or probability distributions are
   modelled. The uncertainties of `G_F`, `m_e` and `h` are not propagated (`h` is exact;
@@ -137,7 +179,8 @@ Plain rationals introduced here (no new `Measurement`):
   if any, causes the bottle–beam difference, and nothing about exotic decay channels.
 * The work item proposed splitting `1 + RC = (1 + δ_R′)(1 + Δ_R)` with
   `δ_R′ = 0.014902`; that value was not found in the two Czarnecki–Marciano–Sirlin
-  papers consulted, so this module uses their quoted total `RC` instead.
+  papers consulted, so this module uses the total `RC` values those papers quote
+  (their own and the Seng et al. value they compare against) instead.
 -/
 
 set_option autoImplicit false
@@ -254,14 +297,27 @@ theorem mul_mem_Icc_of_nonneg {a b alo ahi blo bhi : ℝ}
     Phys. Rev. Lett. 120, 202002 (2018), quoting Wilkinson's analysis). -/
 def phaseSpaceF : ℚ := 16887 / 10000
 
-/-- Total neutron radiative correction `RC = 0.03992 ± 0.00022` (Czarnecki, Marciano &
-    Sirlin, Phys. Rev. D 100, 073008 (2019), arXiv:1907.06737, eq. (35)), using the
-    dispersive `Δ_R^V = 0.02467(22)` of Seng, Gorchtein, Patel & Ramsey-Musolf,
-    Phys. Rev. Lett. 121, 241804 (2018). -/
+/-- Total neutron radiative correction `RC = 0.03992 ± 0.00022` from the dispersion-
+    relation evaluation of Seng, Gorchtein, Patel & Ramsey-Musolf, Phys. Rev. Lett. 121,
+    241804 (2018) (`Δ_R^V = 0.02467(22)`), as quoted by Czarnecki, Marciano & Sirlin,
+    Phys. Rev. D 100, 073008 (2019), arXiv:1907.06737, eq. (35) and Table I line 1.
+    CMS 2019 quote it for comparison; their own value is `radCorrCMS19`. Of the three
+    evaluations used here it gives the shortest lifetime. -/
 def radCorrDR : ℚ := 3992 / 100000
 
-/-- The earlier total `RC = 0.03886 ± 0.00038` (Czarnecki, Marciano & Sirlin 2018),
-    built on `Δ_R^V = 0.02361(38)` (Marciano & Sirlin 2006). -/
+/-- Czarnecki, Marciano & Sirlin's own total `RC = 0.03947 ± 0.00032` (Phys. Rev. D 100,
+    073008 (2019), Table I line 5: the average of their AdS/Bjorken-sum-rule value
+    `radCorrAdS` and their three-resonance value `0.03952(32)`). -/
+def radCorrCMS19 : ℚ := 3947 / 100000
+
+/-- Czarnecki, Marciano & Sirlin's AdS/Bjorken-sum-rule total `RC = 0.03942 ± 0.00032`
+    (Phys. Rev. D 100, 073008 (2019), eq. (33)); used for the edge case
+    `beam_not_three_sigma_at_adsBjSR_corner`. -/
+def radCorrAdS : ℚ := 3942 / 100000
+
+/-- The 2006 total `RC = 0.03886 ± 0.00038` of Marciano & Sirlin, Phys. Rev. Lett. 96,
+    032002 (2006) (`Δ_R^V = 0.02361(38)`), as used by Czarnecki, Marciano & Sirlin (2018)
+    and listed in Table I line 2 of their 2019 paper. -/
 def radCorrMS06 : ℚ := 3886 / 100000
 
 /-- `λ = g_A/g_V = −1.2754 ± 0.0013` (PDG 2024 average, error includes `S = 2.7`;
@@ -326,6 +382,15 @@ theorem lifetime_ms06_mem :
   push_cast
   exact lifetimeAt_mem_Icc_of _ _ _ _ _ _ (by norm_num) (by norm_num) (by norm_num)
 
+/-- With Czarnecki, Marciano & Sirlin's own 2019 value `RC = 0.03947` the central value
+    is `878.819 s`, in `[878.81, 878.82]`. -/
+theorem lifetime_cms19_mem :
+    lifetimeAt phaseSpaceF radCorrCMS19 ckm_vud.value lambdaPDG ∈
+      Set.Icc (87881 / 100 : ℝ) (87882 / 100) := by
+  simp only [phaseSpaceF, radCorrCMS19, lambdaPDG, ckm_vud]
+  push_cast
+  exact lifetimeAt_mem_Icc_of _ _ _ _ _ _ (by norm_num) (by norm_num) (by norm_num)
+
 /-- With the direct superallowed `|V_ud| = 0.97373` in place of the global fit the
     central value is `879.557 s`, in `[879.55, 879.56]`. -/
 theorem lifetime_directVud_mem :
@@ -337,12 +402,24 @@ theorem lifetime_directVud_mem :
 
 /-! ## The input box -/
 
-/-- The ±1σ input box: `f ∈ [1.6886, 1.6888]`, `RC ∈ [0.03970, 0.04014]`,
+/-- The ±1σ input box: `f ∈ [1.6886, 1.6888]`, `RC ∈ [0.03970, 0.04014]` (the Seng et
+    al. dispersive `radCorrDR` ± its uncertainty; Czarnecki, Marciano & Sirlin's own
+    2019 value `0.03947` lies below this range, see `JointRCBox`),
     `V ∈ [0.97419, 0.97451]` (global-fit `ckm_vud` ± its uncertainty),
     `λ ∈ [−1.2767, −1.2741]`. A deterministic range, not a probability model. -/
 def InputBox (f rc v lam : ℝ) : Prop :=
   f ∈ Set.Icc (16886 / 10000 : ℝ) (16888 / 10000) ∧
   rc ∈ Set.Icc (3970 / 100000 : ℝ) (4014 / 100000) ∧
+  v ∈ Set.Icc (97419 / 100000 : ℝ) (97451 / 100000) ∧
+  lam ∈ Set.Icc (-12767 / 10000 : ℝ) (-12741 / 10000)
+
+/-- As `InputBox`, but with `RC ∈ [0.03915, 0.04014]`, the union of the Seng et al.
+    range `radCorrDR ± 0.00022` and Czarnecki, Marciano & Sirlin's own 2019 range
+    `radCorrCMS19 ± 0.00032` (the two overlap). `f`, the global-fit `V` and `λ` keep
+    their ±1σ ranges. -/
+def JointRCBox (f rc v lam : ℝ) : Prop :=
+  f ∈ Set.Icc (16886 / 10000 : ℝ) (16888 / 10000) ∧
+  rc ∈ Set.Icc (3915 / 100000 : ℝ) (4014 / 100000) ∧
   v ∈ Set.Icc (97419 / 100000 : ℝ) (97451 / 100000) ∧
   lam ∈ Set.Icc (-12767 / 10000 : ℝ) (-12741 / 10000)
 
@@ -367,6 +444,28 @@ theorem inputBox_subset_wideBox {f rc v lam : ℝ} (h : InputBox f rc v lam) :
     WideBox f rc v lam := by
   obtain ⟨hf, ⟨hr1, hr2⟩, ⟨hv1, hv2⟩, hl⟩ := h
   exact ⟨hf, ⟨by linarith, hr2⟩, ⟨by linarith, hv2⟩, hl⟩
+
+/-- `InputBox ⊆ JointRCBox`. -/
+theorem inputBox_subset_jointRCBox {f rc v lam : ℝ} (h : InputBox f rc v lam) :
+    JointRCBox f rc v lam := by
+  obtain ⟨hf, ⟨hr1, hr2⟩, hv, hl⟩ := h
+  exact ⟨hf, ⟨by linarith, hr2⟩, hv, hl⟩
+
+/-- `JointRCBox ⊆ WideBox`. -/
+theorem jointRCBox_subset_wideBox {f rc v lam : ℝ} (h : JointRCBox f rc v lam) :
+    WideBox f rc v lam := by
+  obtain ⟨hf, ⟨hr1, hr2⟩, ⟨hv1, hv2⟩, hl⟩ := h
+  exact ⟨hf, ⟨by linarith, hr2⟩, ⟨by linarith, hv2⟩, hl⟩
+
+/-- The central inputs with Czarnecki, Marciano & Sirlin's own 2019 `RC` lie in
+    `JointRCBox` but not in `InputBox`. -/
+theorem cms19_central_mem_jointRCBox :
+    JointRCBox (phaseSpaceF : ℝ) radCorrCMS19 ckm_vud.value lambdaPDG ∧
+    ¬ InputBox (phaseSpaceF : ℝ) radCorrCMS19 ckm_vud.value lambdaPDG := by
+  simp only [JointRCBox, InputBox, phaseSpaceF, radCorrCMS19, ckm_vud, lambdaPDG,
+    Set.mem_Icc]
+  push_cast
+  norm_num
 
 /-- Denominator bounds for a box with lower edges `(f₁, r₁, v₁, l)` and upper edges
     `(f₂, r₂, v₂, l')`, `0 < v₁`, `λ ∈ [−1.2767, −1.2741]`. -/
@@ -413,13 +512,29 @@ theorem lifetimeAt_mem_wideBox {f rc v lam : ℝ} (h : WideBox f rc v lam) :
   · linarith [hD.2]
   · linarith [hD.1]
 
+/-- **For every input in `JointRCBox`, `τ_n ∈ [876.4, 880.93] s`** (exact image
+    endpoints `876.429 s` and `880.920 s`; the maximum sits at `RC = 0.03915`, the
+    lower ±1σ edge of Czarnecki, Marciano & Sirlin's own 2019 value). -/
+theorem lifetimeAt_mem_jointRCBox {f rc v lam : ℝ} (h : JointRCBox f rc v lam) :
+    lifetimeAt f rc v lam ∈ Set.Icc (8764 / 10 : ℝ) (88093 / 100) := by
+  obtain ⟨hf, hr, hv, hl⟩ := h
+  have hD := denom_mem hf hr hv hl (by norm_num) (by norm_num) (by norm_num)
+  have hDpos : 0 < f * (1 + rc) * v ^ 2 * (1 + 3 * lam ^ 2) :=
+    lt_of_lt_of_le (by norm_num) hD.1
+  apply lifetimeAt_mem_Icc_of _ _ _ _ _ _ hDpos
+  · linarith [hD.2]
+  · linarith [hD.1]
+
 /-! ## The beam value against the prediction -/
 
 /-- **The beam value is excluded at three of its own standard deviations over the
     whole ±1σ box.** For every input in `InputBox`, `τ_n < 887.7 s` and
     `(887.7 − τ_n)² > 9 (1.2² + 1.9²)`, i.e. `887.7 − τ_n > 3 √(1.2² + 1.9²) ≈ 6.74 s`
     (the actual gap is at least `7.2 s`). Only the beam's own uncertainty is used as
-    the yardstick; the prediction's spread is covered by quantifying over the box. -/
+    the yardstick; the prediction's spread is covered by quantifying over the box.
+    `InputBox` uses the Seng et al. `RC`, the most favourable of the three evaluations
+    for this verdict; `beam_excluded_over_jointRCBox` is the statement that also covers
+    Czarnecki, Marciano & Sirlin's own 2019 `RC`. -/
 theorem beam_excluded_over_box {f rc v lam : ℝ} (h : InputBox f rc v lam) :
     lifetimeAt f rc v lam < (beamLifetime : ℝ) ∧
     9 * ((beamStat : ℝ) ^ 2 + (beamSyst : ℝ) ^ 2) <
@@ -431,6 +546,48 @@ theorem beam_excluded_over_box {f rc v lam : ℝ} (h : InputBox f rc v lam) :
   constructor
   · linarith
   · nlinarith
+
+/-- **The three-deviation exclusion also holds when the `RC` range covers Czarnecki,
+    Marciano & Sirlin's own 2019 value.** For every input in `JointRCBox`,
+    `τ_n < 887.7 s` and `(887.7 − τ_n)² > 9 (1.2² + 1.9²)`. The gap is at least
+    `6.77 s` against the three-deviation line `6.742 s`: the box maximum `880.920 s`
+    is `3.02` beam deviations below `887.7 s`, so the verdict holds with about `0.04 s`
+    to spare and fails just outside the box
+    (`beam_not_three_sigma_at_adsBjSR_corner`). -/
+theorem beam_excluded_over_jointRCBox {f rc v lam : ℝ} (h : JointRCBox f rc v lam) :
+    lifetimeAt f rc v lam < (beamLifetime : ℝ) ∧
+    9 * ((beamStat : ℝ) ^ 2 + (beamSyst : ℝ) ^ 2) <
+      ((beamLifetime : ℝ) - lifetimeAt f rc v lam) ^ 2 := by
+  have hb := (lifetimeAt_mem_jointRCBox h).2
+  simp only [beamLifetime, beamStat, beamSyst]
+  push_cast
+  have hx : (677 / 100 : ℝ) ≤ 8877 / 10 - lifetimeAt f rc v lam := by linarith
+  constructor
+  · linarith
+  · nlinarith
+
+/-- **The three-deviation exclusion is at its edge**: at `RC = 0.03910`, the lower ±1σ
+    edge of Czarnecki, Marciano & Sirlin's AdS/Bjorken value `radCorrAdS = 0.03942(32)`
+    (just below `JointRCBox`), with `f = 1.6886`, `V = 0.97419`, `λ = −1.2741`, the
+    lifetime is in `[880.962, 880.963] s` and `(887.7 − τ_n)² < 9 (1.2² + 1.9²)`
+    (`2.998` beam deviations). -/
+theorem beam_not_three_sigma_at_adsBjSR_corner :
+    lifetimeAt (16886 / 10000) (radCorrAdS - 32 / 100000) (97419 / 100000)
+        (-12741 / 10000) ∈ Set.Icc (880962 / 1000 : ℝ) (880963 / 1000) ∧
+    ((beamLifetime : ℝ) - lifetimeAt (16886 / 10000) (radCorrAdS - 32 / 100000)
+        (97419 / 100000) (-12741 / 10000)) ^ 2 <
+      9 * ((beamStat : ℝ) ^ 2 + (beamSyst : ℝ) ^ 2) := by
+  have h := lifetimeAt_mem_Icc_of (16886 / 10000) (3910 / 100000) (97419 / 100000)
+    (-12741 / 10000) (880962 / 1000) (880963 / 1000) (by norm_num) (by norm_num)
+    (by norm_num)
+  have hrc : ((radCorrAdS : ℝ) - 32 / 100000) = 3910 / 100000 := by
+    simp only [radCorrAdS]; push_cast; norm_num
+  rw [hrc]
+  refine ⟨h, ?_⟩
+  obtain ⟨h1, h2⟩ := h
+  simp only [beamLifetime, beamStat, beamSyst]
+  push_cast
+  nlinarith
 
 /-- **On the wide box the beam value is still more than two combined standard
     deviations above every prediction**: `(887.7 − τ_n)² > 4 (1.2² + 1.9²)`
@@ -522,9 +679,12 @@ theorem neutronLifetimeMasterFormulaTest_consistent :
   constructor <;> norm_num [neutron_lifetime]
 
 /-- **The master-formula verdict in one statement**: `K ∈ [8611.25, 8611.26] s`, the
-    central prediction lies in `[877, 880] s`, every input in the ±1σ box gives a
-    lifetime in `[876.4, 880.5] s` more than three beam deviations below `887.7 s`,
-    and the PDG average is consistent with the box enclosure. -/
+    central prediction (Seng et al. `RC`) lies in `[877, 880] s`, every input in the
+    ±1σ box `InputBox` gives a lifetime in `[876.4, 880.5] s` more than three beam
+    deviations below `887.7 s`, every input in `JointRCBox` (which also covers
+    Czarnecki, Marciano & Sirlin's own 2019 `RC`) gives a lifetime in
+    `[876.4, 880.93] s` still more than three beam deviations below `887.7 s`, and the
+    PDG average is consistent with the `InputBox` enclosure. -/
 theorem neutron_lifetime_master_formula_verdict :
     masterK ∈ Set.Icc (861125 / 100 : ℝ) (861126 / 100) ∧
     tauPredicted ∈ Set.Icc (877 : ℝ) 880 ∧
@@ -532,9 +692,14 @@ theorem neutron_lifetime_master_formula_verdict :
       lifetimeAt f rc v lam ∈ Set.Icc (8764 / 10 : ℝ) (8805 / 10) ∧
       9 * ((beamStat : ℝ) ^ 2 + (beamSyst : ℝ) ^ 2) <
         ((beamLifetime : ℝ) - lifetimeAt f rc v lam) ^ 2) ∧
+    (∀ f rc v lam : ℝ, JointRCBox f rc v lam →
+      lifetimeAt f rc v lam ∈ Set.Icc (8764 / 10 : ℝ) (88093 / 100) ∧
+      9 * ((beamStat : ℝ) ^ 2 + (beamSyst : ℝ) ^ 2) <
+        ((beamLifetime : ℝ) - lifetimeAt f rc v lam) ^ 2) ∧
     TestablePrediction.isConsistent (alpha := NeutronLifetimeMasterFormulaTest) :=
   ⟨masterK_mem_target, tauPredicted_mem_target,
    fun _ _ _ _ h => ⟨lifetimeAt_mem_box h, (beam_excluded_over_box h).2⟩,
+   fun _ _ _ _ h => ⟨lifetimeAt_mem_jointRCBox h, (beam_excluded_over_jointRCBox h).2⟩,
    neutronLifetimeMasterFormulaTest_consistent⟩
 
 /-! ## Checks and instances -/
@@ -545,7 +710,20 @@ theorem neutron_lifetime_master_formula_verdict :
 #check lifetimeAt_mem_box
 #check beam_excluded_over_box
 #check beam_excluded_over_wideBox
+#check beam_excluded_over_jointRCBox
+#check beam_not_three_sigma_at_adsBjSR_corner
 #check neutron_lifetime_master_formula_verdict
+
+/-- The joint-`RC` box theorem at its long-lifetime corner, `RC = 0.03915`. -/
+example : lifetimeAt (16886 / 10000) (3915 / 100000) (97419 / 100000) (-12741 / 10000) ≤
+    88093 / 100 :=
+  (lifetimeAt_mem_jointRCBox ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩).2
+
+/-- Czarnecki, Marciano & Sirlin's own central `RC` gives a lifetime more than three
+    beam deviations below `887.7 s`. -/
+example : 9 * ((beamStat : ℝ) ^ 2 + (beamSyst : ℝ) ^ 2) <
+    ((beamLifetime : ℝ) - lifetimeAt phaseSpaceF radCorrCMS19 ckm_vud.value lambdaPDG) ^ 2 :=
+  (beam_excluded_over_jointRCBox cms19_central_mem_jointRCBox.1).2
 
 /-- The box theorem applied at the central inputs recovers a (weaker) enclosure of
     `tauPredicted`. -/
@@ -581,13 +759,20 @@ assert_pure_kernel tauPredicted_mem
 assert_pure_kernel tauPredicted_mem_target
 assert_pure_kernel tauPredicted_near_pdg
 assert_pure_kernel lifetime_ms06_mem
+assert_pure_kernel lifetime_cms19_mem
 assert_pure_kernel lifetime_directVud_mem
 assert_pure_kernel central_mem_inputBox
 assert_pure_kernel inputBox_subset_wideBox
+assert_pure_kernel inputBox_subset_jointRCBox
+assert_pure_kernel jointRCBox_subset_wideBox
+assert_pure_kernel cms19_central_mem_jointRCBox
 assert_pure_kernel denom_mem
 assert_pure_kernel lifetimeAt_mem_box
 assert_pure_kernel lifetimeAt_mem_wideBox
+assert_pure_kernel lifetimeAt_mem_jointRCBox
 assert_pure_kernel beam_excluded_over_box
+assert_pure_kernel beam_excluded_over_jointRCBox
+assert_pure_kernel beam_not_three_sigma_at_adsBjSR_corner
 assert_pure_kernel beam_excluded_over_wideBox
 assert_pure_kernel beam_not_three_sigma_at_wideBox_corner
 assert_pure_kernel beam_not_mem_window
