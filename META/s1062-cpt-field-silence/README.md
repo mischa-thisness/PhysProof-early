@@ -31,12 +31,13 @@ The physical CPT theorem (Streater–Wightman Thm 4-3) also says how `Θ` acts o
 `cpt_theorem` docstring (`CPTTheorem.lean:347-349`) already says this field law "is NOT part of
 this statement", and the s919 sweep (`DIGEST.md:605`) says by inspection that "no field
 operator appears". Neither showed whether the three conjuncts nevertheless force the field law.
-This directory shows, kernel-checked, that they do not.
+This directory shows, kernel-checked, that they do not: at the repo's free scalar field the
+conclusion is met by operators that obey no scalar test-function field law.
 
 ## What is proved (all sorry-free; `#print axioms` = propext, Classical.choice, Quot.sound)
 
 Two modules (namespaces `PhysProof.S1062CPT`, 47 declarations, and
-`PhysProof.S1062CPT.FreeField`, 31 declarations). Every declaration in both files carries an
+`PhysProof.S1062CPT.FreeField`, 35 declarations). Every declaration in both files carries an
 `assert_pure_kernel` guard and a `#print axioms` line; both files import
 `PhysProof.Util.AssertPureKernel`, not `AxiomCarriers` or `AssertNativeCount`. The only other
 `#print axioms` line is a comparison print of the in-tree `jost_cpt_theorem`, whose closure
@@ -51,7 +52,7 @@ names `wightman_forward_tube_analyticity_axiom` and `wightman_reconstruction_ant
 | `CPTConclusion qft Θ` | The three conjuncts above. `property_iff`, `jost_cpt_theorem_shape`, `cpt_theorem_unconditional_shape`, `cpt_implies_equal_masses_unconditional_shape` and `antiunitary_axiom_shape` check by `rfl` that it is literally the in-tree conclusion (no use of the axiom-backed proofs). |
 | **`twist_conclusion`** (target 1) | For every `qft`, every `Θ` with `CPTConclusion qft Θ` and every `u` on the circle, `Θ ∘ V_u` meets `CPTConclusion qft`. `V_u` fixes `Ω`, keeps `D` and commutes with every unitary `U(g)` that fixes `Ω` (`vacPhase_comm`). |
 | **`qftTwist_injective`**, `qftTwist_exp_injOn` (target 2) | In a nontrivial theory (`qft.isNontrivial`) the maps `Θ ∘ V_u` are pairwise distinct; `α ↦ Θ ∘ V_{e^{iα}}` is injective on `[0, 2π)`. `twist_injective` needs only a nonzero vector orthogonal to `Ω`. |
-| `property_circle_injective` | From any witness `h` of `WightmanReconstructionAntiunitaryProperty qft` (assumed, not derived), a nontrivial theory has an injective circle of `CPTConclusion` operators through `h`'s own operator. |
+| `property_circle_injective` | From any witness `h` of `WightmanReconstructionAntiunitaryProperty qft` (assumed, not derived), a nontrivial theory has an injective circle of `CPTConclusion` operators through `h`'s own operator. The hypothesis is met at `freeScalarField` (`free_property_circle_injective`). |
 | `FieldLaw qft Θ hdom θ` | The scalar field law `Θ (φ_α(f) x) = φ_α(θ f) (Θ x)` for all `α`, real `f` and `x ∈ D`. |
 | `twist_fieldLaw_iff` | If `Θ` meets the conclusion and `FieldLaw θ`, and some `φ_α(θ f) Ω` is not a multiple of `Ω`, then `Θ ∘ V_u` meets `FieldLaw θ` iff `u = 1`. |
 | `conclusion_not_entails_fieldLaw_of_witness` | In a nontrivial theory where SOME operator meets the conclusion and `FieldLaw θ` for an involutive `θ`, not every operator meeting the conclusion meets `FieldLaw θ`. |
@@ -73,6 +74,7 @@ names `wightman_forward_tube_analyticity_axiom` and `wightman_reconstruction_ant
 | `freeTwist_fieldLaw_iff`, `conclusion_not_entails_fieldLaw` | `Θ_u` meets `FieldLaw reflect` iff `u = 1`; so the conclusion at `freeScalarField` does not entail the field law for `reflect`. |
 | **`freeTwist_no_fieldLaw`** | For `u ≠ 1` there is NO map `θ' : SchwartzSpace4 → SchwartzSpace4` with `FieldLaw θ'` for `Θ_u`. The law at `Ω` forces `(θ' f)^|shell = ū (reflect f)^|shell`; the law at `φ(f) Ω`, projected on the two-particle vector `W = a†(F) a†(F) Ω` (`two_particle_projection`), forces `ū = ū²`. |
 | `freeTwist_has_fieldLaw_iff`, `flip_no_fieldLaw`, `conclusion_not_entails_any_fieldLaw` | `Θ_u` meets some field law iff `u = 1`; `Θ_π` meets none (in particular not `θ' f = -reflect f`); the conclusion does not even entail that `Θ` implements SOME test-function map. |
+| `free_forwardTube`, `free_antiunitaryProperty`, `free_property_circle_injective` | `WightmanReconstructionAntiunitaryProperty (freeScalarField m hm)` holds without the antiunitary axiom (positive control; see Controls), and `property_circle_injective` applies at this theory. |
 
 ## Controls
 
@@ -87,6 +89,13 @@ Kernel-checked negations (theorems in the two modules, pure kernel):
   "the conclusion gives the field law" is refuted at the free field.
 * Positive controls: `free_fieldLaw` (the field-law predicate is met by the in-tree operator, so
   it is not vacuous or unsatisfiable) and `freeTwist_fieldLaw_iff` at `u = 1`.
+* Positive control for `property_circle_injective`, whose witness of
+  `WightmanReconstructionAntiunitaryProperty` is assumed: `free_antiunitaryProperty` builds one
+  at `freeScalarField` without either project axiom (Jost conjunct: the s919 degenerate
+  forward-tube witness `ζ₀ = (i, 0, 0, 0)`, `F = ‖Ω‖²`, through the in-tree theorems
+  `bargmann_hall_wightman_extension_axiom` and `jost_point_total_reflection_axiom`; existential:
+  `free_conclusion`), and `free_property_circle_injective` applies the lemma there. So its
+  hypothesis is satisfiable, not vacuous. (Added in the repair round after review.)
 
 Compile-failure mutants, each with an unmutated twin that runs the identical tactic script
 (`controls/`):
@@ -102,16 +111,24 @@ Compile-failure mutants, each with an unmutated twin that runs the identical tac
 
 1. The operator-level conclusion that the antiunitary axiom asserts, and that
    `jost_cpt_theorem`, `cpt_theorem_unconditional` and `cpt_implies_equal_masses_unconditional`
-   inherit, is met by a whole circle of distinct operators whenever it is met at all
-   (`twist_conclusion`, `qftTwist_injective`). At the free scalar field only one of them, `u = 1`,
-   implements the CPT field law, and the others implement no field law of the scalar form at all
-   (`freeTwist_no_fieldLaw`). So the conclusion carries no information about fields: the reading
-   "the chain proves `Θ φ(f) Θ⁻¹ = φ(f_CPT)`" is not available from these statements.
+   inherit, is met, in any nontrivial theory (`qft.isNontrivial`) and whenever it is met at all,
+   by a whole circle of distinct operators (`twist_conclusion`, `qftTwist_injective`; in a
+   trivial theory the twists can coincide, `line_twist_not_injective`). At the free scalar field
+   only one of them, `u = 1`, implements the CPT field law, and the others implement no field law
+   of the scalar form at all (`freeTwist_no_fieldLaw`). So the conclusion does not determine how
+   `Θ` acts on fields: it does not entail any scalar test-function field law (shown at
+   `freeScalarField`, `conclusion_not_entails_any_fieldLaw`), and the reading "the chain proves
+   `Θ φ(f) Θ⁻¹ = φ(f_CPT)`" is not available from these statements. (The conclusion does still
+   constrain `Θ`, for instance on the domain `D`; the claim is non-entailment of a field law,
+   not that it says nothing.)
 2. Consequence for a restatement of the CPT chain (RQ-5 restates only the forward tube): an
    honest operator-level conclusion has to carry a field-law conjunct, e.g.
    `∀ α f, ∀ x ∈ D, Θ (φ_α(f) x) = ε_α φ̄_α(f_CPT) (Θ x)` (scalar case: `FieldLaw qft Θ _ reflect`).
-   With that conjunct the twists drop out (`twist_fieldLaw_iff`), and the free field meets it
-   (`free_fieldLaw`), so the restated conclusion is not unsatisfiable.
+   With that conjunct the twists drop out (`twist_fieldLaw_iff`), and the free field meets the
+   scalar case (`free_fieldLaw`), so the restated conclusion is satisfiable at `freeScalarField`.
+   Whether a restated axiom quantified over every `WightmanTheory` is true, and how `ε_α` and
+   the conjugate field `φ̄_α` would be expressed on the in-tree structure (which has no
+   conjugate-field or spin-sign data), is not addressed here.
 3. Physically: `V_u` is a symmetry of the vacuum, the domain and the whole Poincaré
    representation, and it multiplies every non-vacuum vector by the same phase `u`. An operator
    with a field law is pinned on multi-particle vectors by its action on one-particle vectors
@@ -133,6 +150,13 @@ Compile-failure mutants, each with an unmutated twin that runs the identical tac
   non-entailment (`conclusion_not_entails_fieldLaw_of_witness`) needs, in another theory, an
   operator that meets both the conclusion and the field law; this directory supplies one only
   for the free field.
+* Nothing about a restated CPT conclusion with a field-law conjunct beyond satisfiability of
+  its scalar case at `freeScalarField` (`free_fieldLaw`): not whether a restated axiom over every
+  `WightmanTheory` holds, and not how a sign `ε_α` or a conjugate field `φ̄_α` would be encoded,
+  since the in-tree `WightmanTheory` has no conjugate-field or spin-sign data.
+* `free_antiunitaryProperty` shows the axiom's conclusion holds at one theory, through the s919
+  degenerate forward-tube witness. It is not evidence that the axiom is true, and its Jost
+  conjunct says nothing about the Wightman functions.
 * Not new as prose: `CPTTheorem.lean:347-349` and `DIGEST.md:605` already note that the field
   law is absent from the statement. What is new is the kernel-checked non-entailment.
 

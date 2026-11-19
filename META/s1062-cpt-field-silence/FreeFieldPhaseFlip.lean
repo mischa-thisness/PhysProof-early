@@ -43,6 +43,11 @@ generic twist `Θ_u = Θ ∘ V_u`, `V_u = P_Ω + u (1 - P_Ω)`, to that operator
   `φ(f) Ω`, projected on the two-particle vector `a†(F) a†(F) Ω`, then forces `ū = ū²`.
   `conclusion_not_entails_any_fieldLaw` packages this: the conclusion does not even entail that
   `Θ` implements some test-function map.
+* Positive control `free_antiunitaryProperty`, `free_property_circle_injective`:
+  `WightmanReconstructionAntiunitaryProperty (freeScalarField m hm)` holds without the
+  antiunitary axiom (Jost conjunct from the s919 degenerate forward-tube witness through two
+  in-tree theorems; existential from the in-tree operator), so the assumed hypothesis of the
+  generic `property_circle_injective` is satisfiable, and the lemma applies here.
 
 ## Not proved here
 
@@ -52,6 +57,9 @@ generic twist `Θ_u = Θ ∘ V_u`, `V_u = P_Ω + u (1 - P_Ω)`, to that operator
   acting on real test functions. Laws that mix `φ` with other operators (for instance with a
   spin matrix or a charge conjugation onto a different field) are not ruled out by this file.
 * No claim that every operator meeting the conclusion has the form `Θ ∘ V_u`.
+* `free_antiunitaryProperty` is one theory. It does not show that the antiunitary axiom (a
+  statement about every `WightmanTheory`) is true, and its Jost conjunct carries no
+  information about the Wightman functions (s919: the forward-tube property is degenerate).
 -/
 
 noncomputable section
@@ -430,6 +438,59 @@ example : ¬ ∀ (Θ : CPTOperator (ScalarFockSpace 1 one_pos))
     (WightmanTie.freeWightman_isNontrivial 1 one_pos) _ (free_conclusion 1 one_pos)
     (free_fieldLaw 1 one_pos)
 
+/-! ## Positive control: the hypothesis of `property_circle_injective` is met here
+
+`property_circle_injective` (in `CPTPhaseFamily.lean`) takes an assumed witness of
+`WightmanReconstructionAntiunitaryProperty qft`. The three declarations below build such a
+witness at `freeScalarField` without `wightman_reconstruction_antiunitary_axiom` or
+`wightman_forward_tube_analyticity_axiom`, so that hypothesis is satisfiable.
+
+The Jost conjunct comes from the s919 degenerate forward-tube witness (`ζ₀ = (i, 0, 0, 0)` and
+the constant `F = ‖Ω‖²`; s919 `S919QFT.wightman_forward_tube_analyticity_provable`, restated
+here because META modules are not in the build) through the in-tree theorems
+`bargmann_hall_wightman_extension_axiom` and `jost_point_total_reflection_axiom` (theorems
+despite their names). It says nothing about the smeared Wightman functions, which
+`WightmanForwardTubeProperty` never mentions. The existential conjunct is the in-tree operator
+(`free_conclusion`). This is one theory. It does not show that the antiunitary axiom, which
+quantifies over every `WightmanTheory`, is true. -/
+
+/-- The point `(i, 0, 0, 0)` meets the first conjunct of `WightmanForwardTubeProperty`:
+positive imaginary time part, and timelike imaginary part. -/
+theorem forwardTube_point :
+    0 < ((fun μ : Fin 4 => if μ = 0 then Complex.I else 0) 0).im ∧
+    lorentzInner (fun μ => ((fun μ : Fin 4 => if μ = 0 then Complex.I else 0) μ).im)
+                 (fun μ => ((fun μ : Fin 4 => if μ = 0 then Complex.I else 0) μ).im) < 0 := by
+  constructor
+  · simp
+  · simp [lorentzInner, minkowskiMetric, Matrix.mulVec, dotProduct, Fin.sum_univ_four,
+      Matrix.diagonal]
+
+/-- `WightmanForwardTubeProperty` at `freeScalarField`, by the s919 degenerate witness (a
+constant `F`). No project axiom; no statement about the Wightman functions. -/
+theorem free_forwardTube : WightmanForwardTubeProperty (freeScalarField m hm) :=
+  ⟨⟨fun μ : Fin 4 => if μ = 0 then Complex.I else 0, forwardTube_point⟩,
+   ⟨fun _ => (‖(freeScalarField m hm).vacuum‖ : ℂ) ^ 2, analyticOn_const, rfl⟩⟩
+
+/-- The antiunitary axiom's conclusion `WightmanReconstructionAntiunitaryProperty` holds at
+`freeScalarField` without the axiom: the Jost conjunct through the in-tree theorems from
+`free_forwardTube`, the existential from the in-tree operator. One theory only. -/
+theorem free_antiunitaryProperty :
+    WightmanReconstructionAntiunitaryProperty (freeScalarField m hm) :=
+  ⟨jost_point_total_reflection_axiom _
+      (bargmann_hall_wightman_extension_axiom _ (free_forwardTube m hm)),
+    FreeScalarCPT.operator m hm, free_conclusion m hm⟩
+
+/-- `property_circle_injective` instantiated at `freeScalarField` with the witness
+`free_antiunitaryProperty`: an injective circle of operators meeting `CPTConclusion`, whose
+value at `1` is the witness's operator. -/
+theorem free_property_circle_injective :
+    ∃ F : Circle → CPTOperator (ScalarFockSpace m hm),
+      Function.Injective (fun u => (F u).toFun) ∧
+      (∀ u, CPTConclusion (freeScalarField m hm) (F u)) ∧
+      (F 1).toFun = (free_antiunitaryProperty m hm).cptOperator.toFun :=
+  property_circle_injective _ (free_antiunitaryProperty m hm)
+    (WightmanTie.freeWightman_isNontrivial m hm)
+
 #check @freeTwist_conclusion
 #check @freeTwist_injective
 #check @freeTwist_poincare
@@ -440,6 +501,8 @@ example : ¬ ∀ (Θ : CPTOperator (ScalarFockSpace 1 one_pos))
 #check @conclusion_not_entails_fieldLaw
 #check @freeTwist_no_fieldLaw
 #check @conclusion_not_entails_any_fieldLaw
+#check @free_antiunitaryProperty
+#check @free_property_circle_injective
 
 assert_pure_kernel free_conclusion
 assert_pure_kernel free_fieldLaw
@@ -472,6 +535,10 @@ assert_pure_kernel freeTwist_no_fieldLaw
 assert_pure_kernel freeTwist_has_fieldLaw_iff
 assert_pure_kernel flip_no_fieldLaw
 assert_pure_kernel conclusion_not_entails_any_fieldLaw
+assert_pure_kernel forwardTube_point
+assert_pure_kernel free_forwardTube
+assert_pure_kernel free_antiunitaryProperty
+assert_pure_kernel free_property_circle_injective
 
 #print axioms free_conclusion
 #print axioms free_fieldLaw
@@ -504,5 +571,9 @@ assert_pure_kernel conclusion_not_entails_any_fieldLaw
 #print axioms two_particle_projection
 #print axioms fieldMap_mk_congr
 #print axioms free_fieldMap_apply
+#print axioms forwardTube_point
+#print axioms free_forwardTube
+#print axioms free_antiunitaryProperty
+#print axioms free_property_circle_injective
 
 end PhysProof.S1062CPT.FreeField

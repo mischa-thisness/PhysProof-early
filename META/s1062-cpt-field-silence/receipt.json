@@ -10,13 +10,13 @@
  "files": [
   {
    "path": "META/s1062-cpt-field-silence/CPTPhaseFamily.lean",
-   "sha256": "4fee4edf6477e3cade1a7928523b075bea5e6ff638b743f7b04eeb4a72b4bed8",
-   "lines": 582
+   "sha256": "e0421b234dd43e8b27ec43355f755953dbcfa2da6763983f7d5a6a17b3ffcadd",
+   "lines": 585
   },
   {
    "path": "META/s1062-cpt-field-silence/FreeFieldPhaseFlip.lean",
-   "sha256": "d5837c819e960dbae35eb00ea550a6297ba831c5e246ff3fe42e6d9ab96bc825",
-   "lines": 508
+   "sha256": "1a803737aa6538ec72e94ecd2453e7b9a99d616533d6f6be8b119bd8cf3bb67a",
+   "lines": 579
   },
   {
    "path": "META/s1062-cpt-field-silence/controls/M1PhaseOffCircle.lean",
@@ -40,46 +40,46 @@
   },
   {
    "path": "META/s1062-cpt-field-silence/README.md",
-   "sha256": "7465e8d4a0a19e65b779840313176f63f255659b4488ff722ab3405808f89c14",
-   "lines": 150
+   "sha256": "b9c9e18efa214258efabb1ee5ddf32f822d2a1f0d8ece5788550fdcecdd6e914",
+   "lines": 174
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-conclusion-field-silence-2026-11-16 META/s1062-cpt-field-silence/CPTPhaseFamily.lean --olean",
    "exit_code": 0,
-   "output_tail": "'PhysProof.S1062CPT.property_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.vacuum_inner_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.qftTwist' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.qftTwist_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.qftTwist_one_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.vacPhase_mem_domain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.exists_orthogonal_of_isNontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FieldLaw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.fieldMap_at_fixed_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.jost_cpt_theorem' depends on axioms: [propext,\n Classical.choice,\n wightman_forward_tube_analyticity_axiom,\n wightman_reconstruction_antiunitary_axiom,\n Quot.sound]",
-   "note": "generic module; also writes the overlay olean imported by the free-field module and M1; 48 '#print axioms' lines: 47 for this file's 47 declarations, all [propext, Classical.choice, Quot.sound], and 1 comparison line for the in-tree PhysProof.jost_cpt_theorem, which names the two project axioms; every declaration also has an assert_pure_kernel guard; no errors, no warnings"
+   "output_tail": "'PhysProof.S1062CPT.qftTwist' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.qftTwist_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.qftTwist_one_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.vacPhase_mem_domain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.exists_orthogonal_of_isNontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FieldLaw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.fieldMap_at_fixed_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.jost_cpt_theorem' depends on axioms: [propext,\n Classical.choice,\n wightman_forward_tube_analyticity_axiom,\n wightman_reconstruction_antiunitary_axiom,\n Quot.sound]",
+   "note": "repair round re-check after header docstring edits (two sentences scoped); generic module; writes the overlay olean imported by the free-field module and M1; 48 '#print axioms' lines: 47 for this file's 47 declarations, all [propext, Classical.choice, Quot.sound], and 1 comparison line for the in-tree PhysProof.jost_cpt_theorem, which names the two project axioms; every declaration has an assert_pure_kernel guard; no errors, no warnings"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-conclusion-field-silence-2026-11-16 META/s1062-cpt-field-silence/FreeFieldPhaseFlip.lean --olean",
    "exit_code": 0,
-   "output_tail": "'PhysProof.S1062CPT.FreeField.operator_onePt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.exists_onePt_reflect_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.circle_exp_pi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.annihilation_creation_creation_vacuum' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062CPT.FreeField.creation_vacuum_inj' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.creation_creation_vacuum_ne_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062CPT.FreeField.segalField_sq_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.two_particle_projection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.fieldMap_mk_congr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.free_fieldMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]",
-   "note": "free-field module; writes the overlay olean imported by M2; 31 '#print axioms' lines for this file's 31 declarations, all [propext, Classical.choice, Quot.sound]; every declaration also has an assert_pure_kernel guard; no errors, no warnings"
+   "output_tail": "'PhysProof.S1062CPT.FreeField.creation_vacuum_inj' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.creation_creation_vacuum_ne_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062CPT.FreeField.segalField_sq_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.two_particle_projection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.fieldMap_mk_congr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.free_fieldMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.forwardTube_point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.free_forwardTube' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.free_antiunitaryProperty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPT.FreeField.free_property_circle_injective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "note": "repair round re-check after adding the positive control (forwardTube_point, free_forwardTube, free_antiunitaryProperty, free_property_circle_injective); 35 '#print axioms' lines for 35 declarations, all [propext, Classical.choice, Quot.sound]; every declaration has an assert_pure_kernel guard; no errors, no warnings"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-conclusion-field-silence-2026-11-16 META/s1062-cpt-field-silence/controls/M1PhaseOffCircle.lean",
    "exit_code": 1,
    "output_tail": "META/s1062-cpt-field-silence/controls/M1PhaseOffCircle.lean:25:29: error: unsolved goals\nH : Type u_1\ninst✝¹ : NormedAddCommGroup H\ninst✝ : InnerProductSpace ℂ H\nΩ : H\nΘ : CPTOperator H\nhΩ : ⟪Ω, Ω⟫_ℂ = 1\nhΘΩ : Θ.toFun Ω = Ω\nu : ℂ\nx : H\n⊢ ‖u‖ = 1",
-   "note": "mutant M1: expected exit 1 at the unimodularity goal"
+   "note": "mutant; re-run in the repair round, same single error"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-conclusion-field-silence-2026-11-16 META/s1062-cpt-field-silence/controls/M1PhaseOffCircleTwin.lean",
    "exit_code": 0,
-   "output_tail": "(no output)",
-   "note": "twin of M1: expected exit 0"
+   "output_tail": "",
+   "note": "unmutated twin; re-run in the repair round"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-conclusion-field-silence-2026-11-16 META/s1062-cpt-field-silence/controls/M2FlipKeepsLaw.lean",
    "exit_code": 1,
    "output_tail": "META/s1062-cpt-field-silence/controls/M2FlipKeepsLaw.lean:27:60: error: unsolved goals\nm : ℝ\nhm : 0 < m\nf : SchwartzSpace4\n⊢ -1 = 1",
-   "note": "mutant M2: expected exit 1 at the phase goal"
+   "note": "mutant; re-run in the repair round, same single error"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpt-conclusion-field-silence-2026-11-16 META/s1062-cpt-field-silence/controls/M2FlipKeepsLawTwin.lean",
    "exit_code": 0,
-   "output_tail": "(no output)",
-   "note": "twin of M2: expected exit 0"
+   "output_tail": "",
+   "note": "unmutated twin; re-run in the repair round"
   }
  ],
  "axioms": {
@@ -472,6 +472,26 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "PhysProof.S1062CPT.FreeField.forwardTube_point": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPT.FreeField.free_forwardTube": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPT.FreeField.free_antiunitaryProperty": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPT.FreeField.free_property_circle_injective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "axioms_comparison_in_tree": {
@@ -508,6 +528,12 @@
    "kind": "positive-control",
    "expected": "the field-law predicate is met by the in-tree operator (not vacuous, not unsatisfiable)",
    "observed": "proved; #print axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "free_antiunitaryProperty / free_property_circle_injective (positive control for property_circle_injective; repair round)",
+   "kind": "positive-control",
+   "expected": "the assumed hypothesis of property_circle_injective (a witness of WightmanReconstructionAntiunitaryProperty) is satisfiable: a witness is built at freeScalarField without wightman_reconstruction_antiunitary_axiom or wightman_forward_tube_analyticity_axiom, and the lemma applies there",
+   "observed": "proved; #print axioms [propext, Classical.choice, Quot.sound] for forwardTube_point, free_forwardTube, free_antiunitaryProperty, free_property_circle_injective. Jost conjunct via the s919 degenerate forward-tube witness (zeta0 = (i,0,0,0), constant F = ||Omega||^2) and the in-tree theorems bargmann_hall_wightman_extension_axiom, jost_point_total_reflection_axiom; existential via free_conclusion"
   },
   {
    "name": "M1PhaseOffCircle (mutant: twist involution step with u : C instead of u : Circle, identical script)",
@@ -618,7 +644,11 @@
   "PhysProof.S1062CPT.FreeField.freeTwist_no_fieldLaw",
   "PhysProof.S1062CPT.FreeField.freeTwist_has_fieldLaw_iff",
   "PhysProof.S1062CPT.FreeField.flip_no_fieldLaw",
-  "PhysProof.S1062CPT.FreeField.conclusion_not_entails_any_fieldLaw"
+  "PhysProof.S1062CPT.FreeField.conclusion_not_entails_any_fieldLaw",
+  "PhysProof.S1062CPT.FreeField.forwardTube_point",
+  "PhysProof.S1062CPT.FreeField.free_forwardTube",
+  "PhysProof.S1062CPT.FreeField.free_antiunitaryProperty",
+  "PhysProof.S1062CPT.FreeField.free_property_circle_injective"
  ],
  "root_import": null,
  "targets": [
@@ -652,7 +682,7 @@
   },
   {
    "target": "targets read only: wightman_reconstruction_antiunitary_axiom, jost_cpt_theorem, cpt_theorem_unconditional, cpt_implies_equal_masses_unconditional",
-   "status": "read only; their conclusions matched by rfl shape checks, none of them used in a proof",
+   "status": "read only; their conclusions matched by rfl shape checks, none of them used in a proof; the repair-round positive control uses two other in-tree theorems of the chain, bargmann_hall_wightman_extension_axiom and jost_point_total_reflection_axiom (theorems despite their names, pure kernel), not the four targets",
    "decls": [
     "PhysProof.S1062CPT.antiunitary_axiom_shape",
     "PhysProof.S1062CPT.jost_cpt_theorem_shape",
@@ -677,14 +707,20 @@
   "FieldLaw is the scalar reading: one test-function map for every field component, real test functions. Laws with a spin matrix, a charge conjugation onto another field, or other operator-valued corrections are not ruled out.",
   "The field-law non-entailment is exhibited on one theory, freeScalarField m hm (every m > 0). The generic corollary conclusion_not_entails_fieldLaw_of_witness needs an operator meeting both the conclusion and the field law, supplied here only for the free field.",
   "No claim that every operator meeting the conclusion is a twist Theta o V_u, and no claim about which operator the axiom's existential picks.",
-  "The field silence of the statement was already noted in prose (CPTTheorem.lean:347-349; DIGEST.md:605). New here is the kernel-checked non-entailment, not the observation."
+  "The field silence of the statement was already noted in prose (CPTTheorem.lean:347-349; DIGEST.md:605). New here is the kernel-checked non-entailment, not the observation.",
+  "A restated CPT conclusion with a field-law conjunct is shown satisfiable only in its scalar case at freeScalarField (free_fieldLaw). Whether a restated axiom quantified over every WightmanTheory is true, and how a sign eps_alpha or a conjugate field phi-bar_alpha would be encoded on the in-tree WightmanTheory (which has no conjugate-field or spin-sign data), is not addressed.",
+  "free_antiunitaryProperty shows the antiunitary axiom's conclusion at one theory, through the s919 degenerate forward-tube witness; it is not evidence that the axiom is true, and its Jost conjunct says nothing about the Wightman functions.",
+  "Distinctness of the twists needs a nontrivial theory (qft.isNontrivial, or a nonzero vector orthogonal to Omega); in a trivial theory the twists can coincide (line_twist_not_injective)."
  ],
- "uncertainty": "Low for the Lean content: every new declaration elaborates sorry-free with closure [propext, Classical.choice, Quot.sound] against main d1e7780fc. The checks ran through lean-check.sh against main's prebuilt oleans, not a fresh lake build of an integrated tree. The physical gloss (field law pinned on n-particle vectors by one-particle data) is an explanation of the two-particle kernel argument, not a separate theorem. The decision mapping (to s919-degenerate-restatement-queue / RQ-5) is my reading; the task did not name a decision id.",
+ "uncertainty": "Low for the Lean content: every package declaration (47 + 35, including the 4 repair-round declarations) elaborates sorry-free with closure [propext, Classical.choice, Quot.sound] against main d1e7780fc. The checks ran through lean-check.sh against main's prebuilt oleans, not a fresh lake build of an integrated tree. The physical gloss (field law pinned on n-particle vectors by one-particle data) is an explanation of the two-particle kernel argument, not a separate theorem. The decision mapping (to s919-degenerate-restatement-queue / RQ-5) is my reading; the task did not name a decision id.",
  "process_notes": [
   "A first run of this task (2026-11-16) wrote CPTPhaseFamily.lean and a scratch free-field draft, then stopped; this run (2026-11-19 UTC) re-verified the generic module, finished the free-field module, added controls, README and receipt.",
   "simp only [inner_add_right, ...] made no progress on the inner product of ScalarFockSpace although the goal had the right shape; stating the projection over an abstract InnerProductSpace (two_particle_projection) and applying it by unification closed it. Root cause not isolated.",
-  "Live-feed analogy ratings: the first four events of this run used --plg-conf 3 or 4 on a mistaken 1-5 scale; a calibration event corrects this (scale is 0-100)."
+  "Live-feed analogy ratings: the first four events of this run used --plg-conf 3 or 4 on a mistaken 1-5 scale; a calibration event corrects this (scale is 0-100).",
+  "Repair round (2026-11-18/19 UTC) after independent review; all five findings were minor claims-lens issues, all fixed: (1) README 'met by a whole circle whenever it is met at all' now scoped to nontrivial theories; (2) 'the conclusion carries no information about fields' replaced by 'does not determine how Theta acts on fields: does not entail any scalar test-function field law (shown at freeScalarField)'; (3) the restatement clause now says only 'satisfiable at freeScalarField' and names what is not addressed (a restated axiom over every WightmanTheory; encoding eps_alpha and the conjugate field), mirrored in 'What is NOT proved'; (4) the explain live-feed event's 'obeys no field law' is corrected by a discovery event to 'no scalar test-function field law (freeTwist_no_fieldLaw)'; (5) positive control added for property_circle_injective (free_antiunitaryProperty, free_property_circle_injective).",
+  "Also scoped in the repair round: the README question section and the CPTPhaseFamily header sentence 'the results below show the conclusion does not entail it either' now say the non-entailment is exhibited at freeScalarField for the scalar law, and is generically conditional on a witness.",
+  "The explain event (2026-11-18, topic cpt_theorem_unconditional) said the flipped operator 'obeys no field law'; the proved scope is no field law of the scalar form Theta phi(f) = phi(theta' f) Theta for a test-function map theta' (freeTwist_no_fieldLaw). The correction was emitted as a discovery event. The auto-generated celebration figure text is emit.sh boilerplate, not a claim of this package."
  ],
- "events_emitted": 11,
- "events_detail": "2 events from the first run (strategy, insight) and 9 from this run (pivot, pattern, discovery, code, calibration, struggle, explain, connection, proved). The proved event says local check, pending integration; emit.sh added one auto-generated celebration figure event, not counted."
+ "events_emitted": 15,
+ "events_detail": "2 events from the first run (strategy, insight) and 9 from this run (pivot, pattern, discovery, code, calibration, struggle, explain, connection, proved). The proved event says local check, pending integration; emit.sh added one auto-generated celebration figure event, not counted. Repair round: 4 more events (discovery: scope correction of the explain event; code: positive control added; pattern: prose scope words drop hypotheses; proved: repair re-check, local check, pending integration)."
 }

@@ -21,7 +21,9 @@ conjunct only. This file names the three-conjunct predicate `CPTConclusion qft �
 by `rfl` that these are literally those conclusions. No field operator occurs in it.
 `cpt_theorem`'s docstring (`CPTTheorem.lean:347-349`) already says the field law is not part
 of the statement, and the s919 sweep (`META/s919-scope/axiom-sweep/DIGEST.md:605`) says so by
-inspection; the results below show the conclusion does not entail it either.
+inspection; the results below, with the free-field witness of `FreeFieldPhaseFlip.lean`,
+show that the conclusion does not entail the scalar field law either (non-entailment is
+exhibited at `freeScalarField`; generically it is conditional on such a witness).
 
 ## Proved here (all pure kernel)
 
@@ -37,7 +39,8 @@ inspection; the results below show the conclusion does not entail it either.
   `[0, 2π)`), as soon as some nonzero vector is orthogonal to `Ω`; `qft.isNontrivial` gives one.
 * `property_circle_injective`: from any witness of `WightmanReconstructionAntiunitaryProperty qft`
   (assumed, not derived), a nontrivial theory gets an injective circle of `CPTConclusion`
-  witnesses through the witness's own operator.
+  witnesses through the witness's own operator. The assumed witness exists at
+  `freeScalarField` (`FreeField.free_property_circle_injective` in `FreeFieldPhaseFlip.lean`).
 * `twist_fieldLaw_iff`: if `Θ` meets the conclusion AND the field law
   `Θ φ_α(f) x = φ_α(θ f) Θ x` on `D` for a test-function map `θ`, and some `φ_α(θ f) Ω` is not a
   multiple of `Ω`, then `Θ ∘ V_u` meets that same field law iff `u = 1`.
