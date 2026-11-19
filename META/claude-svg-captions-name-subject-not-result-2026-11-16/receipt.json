@@ -9,8 +9,8 @@
   "files": [
     {
       "path": "scripts/svg_physics_common.py",
-      "sha256": "0b5c3c363f0673d3b2fec98b89d459834d01297d52869980259afaa5f403a74b",
-      "lines": 1335
+      "sha256": "5094f29edab427f653d31a873b6453f3932525dce05e446993458c15d4a87fd3",
+      "lines": 1337
     },
     {
       "path": "tests/test-svg-principle-captions.py",
@@ -112,6 +112,41 @@
       "command": "principle_for over main's .sorry-db entries for gap_detector_correct_but_not_universal and uniform_area_law_unconditional",
       "exit_code": 0,
       "output_tail": "gap_detector_correct_but_not_universal spectral -> energy levels sit in a discrete ladder with a gap above the ground state\nuniform_area_law_unconditional holography -> a region's information is capped by its boundary area, not its volume"
+    },
+    {
+      "command": "python3 .scratch-work/count_live_captions.py   # main checkout JOURNAL/events, every *.json, each old caption string (and its HTML-escaped apostrophe forms), 2026-11-19T03:23Z",
+      "exit_code": 0,
+      "output_tail": "massgap 29 (27 type 'figure' session_NNN_briefing strips, sessions 983-1000, 1002, 1005-1012; 2 are my own 1062 strategy/connection text events quoting the line)\nfallback 231 (229 'figure', of which 39 in 1061 and 46 in 1062; 2 are 1062 discovery text events quoting the line)\nkT 2 (1061 celebration_landauer_entropy_heat_bound, 1062 celebration_quantum_landauer_heat_bound)\nbell 1 (1061 celebration_chsh_lhv_sharp)\nkraft 0, reflection positivity 0, decidability 0"
+    },
+    {
+      "command": "visible <text> of each of the 27 mass-gap briefing strips",
+      "exit_code": 0,
+      "output_tail": "every one: 'NEXT GAP | session N · build UNKNOWN · 99% proved | Wightman_massGap_implies_OS_massGap | the spectrum has a strictly positive mass gap — no massless excitations | Reconstruction.lean:2068'"
+    },
+    {
+      "command": "main .sorry-db entry for Wightman_massGap_implies_OS_massGap",
+      "exit_code": 0,
+      "output_tail": "{'file': 'PhysProof/Physics/QFT/Axioms/Reconstruction.lean', 'line': 2092, 'name': 'theorem Wightman_massGap_implies_OS_massGap', 'status': 'open', 'description': ''}"
+    },
+    {
+      "command": "principle_for(dom, that .sorry-db entry) for dom in spectral, frontier, qft, pick_domain(entry)   # this branch",
+      "exit_code": 0,
+      "output_tail": "all four -> 'about the mass gap: whether the spectrum has a gap above the vacuum'"
+    },
+    {
+      "command": "python3 -m py_compile scripts/svg_physics_common.py tests/test-svg-principle-captions.py   # review round 2",
+      "exit_code": 0,
+      "output_tail": "compiled"
+    },
+    {
+      "command": "python3 tests/test-svg-principle-captions.py   # review round 2, after the comment edit",
+      "exit_code": 0,
+      "output_tail": "Ran 11 tests in 0.253s\n\nOK"
+    },
+    {
+      "command": "python3 scripts/smoke-session-svg.py --check-generators ; --strict ; --counts   # review round 2",
+      "exit_code": 0,
+      "output_tail": "smoke-session-svg(generators): clean (all three exit 0)"
     }
   ],
   "axioms": {},
@@ -164,17 +199,18 @@
     "The measurement and awareness domain lines wrap to 3 rows at the mobile twin's 38-character width and lose their last row (pre-existing; not changed here). The new lines are tested to fit 2 rows.",
     "tests/test-svg-principle-captions.py is not wired into make test (the Makefile is not an owned path); the integrator may add it.",
     "PLAIN-LANGUAGE-PROTOCOL.md:81 still calls principle_for a 'curated analogy bank' (not an owned path).",
-    "The refutation-caption defect was latent, not live. No archived strip carries a refutation with an affirmative caption: no proved event has named free_scalar_not_hasMassGap or naive_landauer_fails_imperfect_erasure, so neither got a celebration strip. Two earlier texts overstate this. The 1062 connection event 9729077e says 'The old strip captioned that refutation' and that the figures 'now stop contradicting' the refutations. Commit 77f067b2d, paragraph 1, says the refutation 'was captioned'; it should read 'principle_for gives'. The commit is not rewritten (no rebase or force-push on a submitted branch); the 1062 discovery event of 2026-11-19T02:34Z corrects the event, and the module and test comments now say 'would'. Only the fallback's 'pushes the boundary' line was live (39 of 41 session-1061 strips).",
+    "The refutation-caption defect was latent, not live. No archived strip carries a refutation with an affirmative caption: no proved event has named free_scalar_not_hasMassGap or naive_landauer_fails_imperfect_erasure, so neither got a celebration strip. Two earlier texts overstate this. The 1062 connection event 9729077e says 'The old strip captioned that refutation' and that the figures 'now stop contradicting' the refutations. Commit 77f067b2d, paragraph 1, says the refutation 'was captioned'; it should read 'principle_for gives'. The commit is not rewritten (no rebase or force-push on a submitted branch); the 1062 discovery event of 2026-11-19T02:34Z corrects the event, and the module and test comments now say 'would'. Two changed lines were live as wrong verdicts. The fallback's 'pushes the boundary' line was on 39 of 41 session-1061 celebration strips (229 archived figure events in all at 2026-11-19T03:23Z; the review counted 226, and session-1062 strips keep adding to it while main runs the old module). The mass-gap keyword line was on 27 briefing strips, one per session in sessions 983-1012 (1001, 1003 and 1004 have no briefing strip), under the open NEXT GAP target Wightman_massGap_implies_OS_massGap (status 'open' in main's .sorry-db); this branch's subject line gives that target 'about the mass gap: whether the spectrum has a gap above the vacuum' once integrated. Two more old lines were live on theorems they fit: the kT·ln2 line on 2 strips (celebration_landauer_entropy_heat_bound in 1061, celebration_quantum_landauer_heat_bound in 1062) and the Bell line on 1 (celebration_chsh_lhv_sharp in 1061). The Kraft, reflection-positivity and decidability lines are on no archived strip. Only the refutation-specific captions were latent. The repair-round text 'Only the fallback ... was live' (this receipt at 10a183cd5, and discovery event 3835fbee) overstated this; discovery event 5a958bdb corrects the event.",
     "Scope: only eight captions stopped asserting results, the fallback, the info line and the six keyword lines. Domain lines are unchanged for decls found in .sorry-db and for briefing targets, and some still read as a verdict: gap_detector_correct_but_not_universal gets the spectral gap line, and uniform_area_law_unconditional, an open target, gets the holography line on the briefing strip. The 1062 explain event of 2026-11-19T01:08:10Z ('It no longer announces a verdict') overstates this; the 1062 discovery event on svg_physics_common.principle_for in the repair round corrects it. Nothing is integrated yet.",
     "Non-owned follow-up: the _content_for docstring in scripts/generate-celebration-svg.py (lines 37-42 at d1e7780fc) still says only the intuitive level shows the principle as its caption and the other levels carry it in the [EXPLAIN] payload. This is the same stale claim corrected here in docs/SVG-PROTOCOL.md. render_strip draws the caption at every level, and the --explain payload holds only the name and locator.",
     "The first repair-round event (discovery, free_scalar_not_hasMassGap, 2026-11-19T02:34Z) was emitted with --plg-conf 8 when 70 was meant; the feed records analogy_conf 8. The later pattern event says so."
   ],
   "uncertainty": "Low. The change is wording plus a table that keeps routing; the partition check over all 866 .sorry-db entries shows every old caption maps to one new caption except the shared kT·ln2 string, which now splits into its two routes (info domain vs landauer keyword), and no two old captions merge. Readers may find the 'about …' lines flatter than the old slogans; that is the intended trade.",
-  "events_emitted": 11,
+  "events_emitted": 12,
   "commits": [
     "77f067b2d (code, test, doc, first receipt)",
     "242aa79df (receipt: events, file hashes rechecked)",
-    "repair-round commit carrying this receipt (comment and docstring fixes, receipt limitations)"
+    "10a183cd5 (repair round: comment and docstring fixes, receipt limitations)",
+    "review-round-2 commit carrying this receipt (module comment parenthetical, receipt limitations count)"
   ],
   "events": [
     "strategy",
@@ -187,7 +223,8 @@
     "struggle (depth 1; emit.sh warns the type is deprecated)",
     "discovery (repair: latent defect correction; logged --plg-conf 8, meant 70)",
     "discovery (repair: scope correction)",
-    "pattern (repair: PAIRS provenance)"
+    "pattern (repair: PAIRS provenance)",
+    "discovery (review round 2: 5a958bdb corrects the last sentence of 3835fbee; --plg-conf 70, 492 characters)"
   ],
   "repair_round": {
     "date": "2026-11-18",
@@ -211,5 +248,19 @@
     ],
     "code_behaviour_changed": false,
     "note": "Only comments and docstrings changed in this round; the 11-test run, the smoke checks and the base-module control give the same results as in the first round."
+  },
+  "review_round_2": {
+    "date": "2026-11-18 (local; events at 2026-11-19 UTC)",
+    "issues": [
+      {
+        "lens": "claims",
+        "severity": "minor",
+        "issue": "receipt limitations (repair-round entry 'The refutation-caption defect was latent, not live') and live-feed discovery 3835fbee said only the fallback's 'pushes the boundary' line was live; the old mass-gap line was also live as a wrong verdict on 27 briefing strips under the open target Wightman_massGap_implies_OS_massGap, and the kT·ln2 and Bell lines were live on theorems they fit",
+        "fix": "limitations sentence replaced with recounted figures (the fallback count is 229 now, 226 at review; the 27 strips span sessions 983-1012 with none in 1001, 1003, 1004); module comment parenthetical in scripts/svg_physics_common.py now names both live wrong-verdict lines (comment only, no code change); one correction event emitted, discovery 5a958bdb on free_scalar_not_hasMassGap, 492 characters, --plg-conf 70. Commit 10a183cd5's message does not say 'only' and stays as is; the test docstring does not say 'only' and is unchanged."
+      }
+    ],
+    "code_behaviour_changed": false,
+    "lean_files_changed": "none; this is a tooling task, so lean-check.sh does not apply",
+    "note": "The base-module control (repaired test file vs the d1e7780fc module) was not rerun: neither the test file nor the routing code changed this round."
   }
 }

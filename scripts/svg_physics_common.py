@@ -472,8 +472,10 @@ def pick_domain(entry: dict | None) -> str:
 # 2026-11-16) would still get one. A line that asserts a result ("the spectrum
 # has a strictly positive mass gap") is then false on one member of a theorem /
 # refutation pair. That defect was latent: as of 2026-11-18 no `proved` event
-# had named either refutation, so no archived strip carries one (the fallback's
-# "pushes the boundary" line was live). Since 2026-11-16
+# had named either refutation, so no archived strip carries one. Two of the
+# changed lines were live as wrong verdicts: the fallback's "pushes the
+# boundary", and the mass-gap line on 27 briefing strips (sessions 983-1012)
+# under the open NEXT GAP target Wightman_massGap_implies_OS_massGap. Since 2026-11-16
 # the `info` line and every keyword line in `_SUBJECT_LINES` NAME THE SUBJECT
 # ("about the mass gap: …") instead of asserting a result, and the no-keyword
 # fallback says plainly that no summary exists. Only those eight lines changed.
