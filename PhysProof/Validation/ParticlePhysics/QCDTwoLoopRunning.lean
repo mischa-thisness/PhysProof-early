@@ -47,7 +47,9 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Topology.Order.MonotoneContinuity
 
 /-! # α_s(m_τ) from α_s(M_Z) by exact two-loop running
 
@@ -92,6 +94,8 @@ window and the one-loop value stays below `0.300`.
 * `RunsTo.unique`, `chain_bracket`, `chain_exists` — uniqueness, bracket propagation
   through a two-step chain from sign checks of `G` at rationals, and existence by the
   intermediate value theorem.
+* `exists_flow_solution` — the differential equation has a positive differentiable
+  solution through any `a₀ > 0` on any `t`-interval the `G`-range allows (inverse of `G`).
 * `twoLoop_tau_central` — central input: `α_s(m_b) ∈ (0.2235, 0.2236)`,
   `α_s(m_τ) ∈ (0.313, 0.314)`.
 * `oneLoop_tau_central` — central input, one loop: `α_s(m_b) ∈ (0.2119, 0.2123)`,
@@ -99,7 +103,8 @@ window and the one-loop value stays below `0.300`.
 * `twoLoop_tau_band`, `oneLoop_tau_band` — for every `α_s(M_Z)` in its 1σ interval, the
   two-loop `α_s(m_τ)` lies in the τ 1σ interval and the one-loop one lies below `0.300`.
 * `twoLoop_ode_tau_in_window` — the same conclusion stated for functions solving the
-  differential equation on the two log-scale intervals.
+  differential equation on the two log-scale intervals; `twoLoop_ode_solution_exists`
+  shows such functions exist for every input in the band.
 * `tau_two_loop_inside_one_loop_outside` — the headline conjunction, with existence of
   both chains so neither universal statement is vacuous.
 
@@ -113,9 +118,10 @@ window and the one-loop value stays below `0.300`.
   `m̄_c(m̄_c) = 1.273 GeV < m_τ`). The three-flavour comparison is not proved here.
 * Circularity: the PDG `α_s(M_Z)` world average includes the τ determination among
   its inputs, so the agreement is a consistency check, not an independent prediction.
-* Existence of a differentiable solution of the differential equation is not proved;
-  existence of the `G`-form solution is (`twoLoop_tau_exists`, `twoLoop_tau_band_exists`).
-  `twoLoop_ode_tau_in_window` is a statement about every positive solution.
+* The differential-equation form needs the solution to stay positive on each interval;
+  `twoLoop_ode_solution_exists` supplies such solutions for every input in the band, so
+  `twoLoop_ode_tau_in_window` is not vacuous. Picard–Lindelöf uniqueness of ODE solutions
+  is not used: uniqueness here is of the `G`-form end point (`RunsTo.unique`).
 * That the two-loop coefficient of the MS-bar beta function is `102 − 38 n_f/3` is cited
   physics (Caswell 1974; Jones 1974); `QCDTest` encodes the formula, the kernel checks
   the arithmetic.
@@ -258,7 +264,129 @@ theorem exists_twoLoopG_eq {b0 b1 lo hi c : ℝ} (hb0 : 0 < b0) (hb1 : 0 ≤ b1)
   obtain ⟨a, ha, hfa⟩ := intermediate_value_Icc' hle hcont ⟨h1, h2⟩
   exact ⟨a, ha, hfa⟩
 
+/-- **Existence of a solution of the differential equation.** Let `0 < lo < a₀ < hi` and
+`G(hi) < G(a₀) + (s − t)`. Then some `a : ℝ → ℝ` has `a t = a₀` and, at every
+`τ ∈ [s, t]`, is positive and solves `da/dτ = −b0 a² − b1 a³`. The solution is
+`a(τ) = G⁻¹(G(a₀) + (τ − t))`, with `G⁻¹` the inverse of `G` on `(lo, hi)`; it is
+continuous because it is monotone with an interval as image, and differentiable by the
+inverse-function rule since `G′ ≠ 0`. -/
+theorem exists_flow_solution {b0 b1 lo hi a0 s t : ℝ} (hb0 : 0 < b0) (hb1 : 0 ≤ b1)
+    (hlo : 0 < lo) (hlo0 : lo < a0) (h0hi : a0 < hi)
+    (hreach : twoLoopG b0 b1 hi < twoLoopG b0 b1 a0 + (s - t)) :
+    ∃ a : ℝ → ℝ, a t = a0 ∧ ∀ τ ∈ Set.Icc s t,
+      0 < a τ ∧ HasDerivAt a (-(b0 * a τ ^ 2 + b1 * a τ ^ 3)) τ := by
+  have S := twoLoopG_strictAntiOn hb0 hb1
+  have hUsub : Set.Ioo lo hi ⊆ Set.Ioi 0 := fun x hx => lt_trans hlo hx.1
+  have hinj : Set.InjOn (twoLoopG b0 b1) (Set.Ioo lo hi) := (S.mono hUsub).injOn
+  have hlohi : lo < hi := lt_trans hlo0 h0hi
+  have hGlohi : twoLoopG b0 b1 hi < twoLoopG b0 b1 lo :=
+    S (Set.mem_Ioi.mpr hlo) (Set.mem_Ioi.mpr (lt_trans hlo hlohi)) hlohi
+  -- every value strictly between `G hi` and `G lo` is attained on `(lo, hi)`
+  have hsurj : ∀ y ∈ Set.Ioo (twoLoopG b0 b1 hi) (twoLoopG b0 b1 lo),
+      ∃ x ∈ Set.Ioo lo hi, twoLoopG b0 b1 x = y := by
+    intro y hy
+    obtain ⟨x, hx, hGx⟩ := exists_twoLoopG_eq hb0 hb1 hlo hlohi.le hy.1.le hy.2.le
+    refine ⟨x, ⟨lt_of_le_of_ne hx.1 ?_, lt_of_le_of_ne hx.2 ?_⟩, hGx⟩
+    · rintro rfl
+      exact absurd hGx (ne_of_gt hy.2)
+    · rintro rfl
+      exact absurd hGx (ne_of_lt hy.1)
+  set g : ℝ → ℝ := Function.invFunOn (twoLoopG b0 b1) (Set.Ioo lo hi) with hg_def
+  have hgy : ∀ y ∈ Set.Ioo (twoLoopG b0 b1 hi) (twoLoopG b0 b1 lo),
+      g y ∈ Set.Ioo lo hi ∧ twoLoopG b0 b1 (g y) = y := fun y hy =>
+    ⟨Function.invFunOn_mem (hsurj y hy), Function.invFunOn_eq (hsurj y hy)⟩
+  have hgG : ∀ x ∈ Set.Ioo lo hi, g (twoLoopG b0 b1 x) = x := fun x hx =>
+    hinj.leftInvOn_invFunOn hx
+  -- `g` is continuous on the open value interval
+  have hcont : ∀ y ∈ Set.Ioo (twoLoopG b0 b1 hi) (twoLoopG b0 b1 lo), ContinuousAt g y := by
+    intro y hy
+    set ψ : ℝ → ℝ := fun z => g (-z) with hψ_def
+    have hmono : MonotoneOn ψ (Set.Ioo (-twoLoopG b0 b1 lo) (-twoLoopG b0 b1 hi)) := by
+      intro z1 hz1 z2 hz2 hz
+      have h1 := hgy (-z1) ⟨by linarith [hz1.2], by linarith [hz1.1]⟩
+      have h2 := hgy (-z2) ⟨by linarith [hz2.2], by linarith [hz2.1]⟩
+      by_contra h0
+      have hlt := S (hUsub h2.1) (hUsub h1.1) (not_le.mp h0)
+      rw [h1.2, h2.2] at hlt
+      linarith
+    have hs : Set.Ioo (-twoLoopG b0 b1 lo) (-twoLoopG b0 b1 hi) ∈ nhds (-y) :=
+      Ioo_mem_nhds (by linarith [hy.2]) (by linarith [hy.1])
+    have hψy : ψ (-y) = g y := by simp [hψ_def]
+    have hfs : ψ '' Set.Ioo (-twoLoopG b0 b1 lo) (-twoLoopG b0 b1 hi) ∈ nhds (ψ (-y)) := by
+      rw [hψy]
+      apply Filter.mem_of_superset (Ioo_mem_nhds (hgy y hy).1.1 (hgy y hy).1.2)
+      intro x hx
+      have hx0 : (0 : ℝ) < x := hUsub hx
+      have hGx1 : twoLoopG b0 b1 x < twoLoopG b0 b1 lo :=
+        S (Set.mem_Ioi.mpr hlo) (Set.mem_Ioi.mpr hx0) hx.1
+      have hGx2 : twoLoopG b0 b1 hi < twoLoopG b0 b1 x :=
+        S (Set.mem_Ioi.mpr hx0) (Set.mem_Ioi.mpr (lt_trans hlo hlohi)) hx.2
+      refine ⟨-twoLoopG b0 b1 x, ⟨by linarith, by linarith⟩, ?_⟩
+      simp only [hψ_def, neg_neg]
+      exact hgG x hx
+    have hψc := continuousAt_of_monotoneOn_of_image_mem_nhds hmono hs hfs
+    have hgψ : g = fun y => ψ (-y) := by
+      funext y
+      simp [hψ_def]
+    rw [hgψ]
+    exact hψc.comp continuous_neg.continuousAt
+  -- `g` solves `g′ = −(b0 g² + b1 g³)` on the open value interval
+  have hderiv : ∀ y ∈ Set.Ioo (twoLoopG b0 b1 hi) (twoLoopG b0 b1 lo),
+      HasDerivAt g (-(b0 * g y ^ 2 + b1 * g y ^ 3)) y := by
+    intro y hy
+    obtain ⟨hgU, -⟩ := hgy y hy
+    have hpos : 0 < g y := hUsub hgU
+    have hd : 0 < b0 + b1 * g y := add_pos_of_pos_of_nonneg hb0 (mul_nonneg hb1 hpos.le)
+    have hG := twoLoopG_hasDerivAt hb0.ne' hpos.ne' hd.ne'
+    have hne : -1 / (g y ^ 2 * (b0 + b1 * g y)) ≠ 0 :=
+      div_ne_zero (by norm_num) (by positivity)
+    have hev : ∀ᶠ y' in nhds y, twoLoopG b0 b1 (g y') = y' :=
+      Filter.mem_of_superset (Ioo_mem_nhds hy.1 hy.2) (fun y' hy' => (hgy y' hy').2)
+    have h := HasDerivAt.of_local_left_inverse (hcont y hy) hG hne hev
+    convert h using 1
+    have hd' : b0 + g y * b1 ≠ 0 := by rw [mul_comm (g y) b1]; exact hd.ne'
+    field_simp
+  -- the solution in `τ`
+  refine ⟨fun τ => g (twoLoopG b0 b1 a0 + (τ - t)), ?_, ?_⟩
+  · simp only [sub_self, add_zero]
+    exact hgG a0 ⟨hlo0, h0hi⟩
+  · intro τ hτ
+    have hG0 : twoLoopG b0 b1 a0 < twoLoopG b0 b1 lo :=
+      S (Set.mem_Ioi.mpr hlo) (Set.mem_Ioi.mpr (lt_trans hlo hlo0)) hlo0
+    have hy : twoLoopG b0 b1 a0 + (τ - t) ∈ Set.Ioo (twoLoopG b0 b1 hi) (twoLoopG b0 b1 lo) :=
+      ⟨by linarith [hτ.1], by linarith [hτ.2]⟩
+    refine ⟨hUsub (hgy _ hy).1, ?_⟩
+    have hlin : HasDerivAt (fun τ : ℝ => twoLoopG b0 b1 a0 + (τ - t)) 1 τ := by
+      simpa using ((hasDerivAt_id τ).sub_const t).const_add (twoLoopG b0 b1 a0)
+    have := (hderiv _ hy).comp τ hlin
+    rw [mul_one] at this
+    exact this
+
 /-! ## Bracket propagation through a two-step chain -/
+
+/-- **One-step bracket.** If `G(a) = G(a₀) + L`, `a₀ ∈ [A1, A2]`, and the sign checks
+`G(A1) + L < G(B1)`, `G(B2) < G(A2) + L` hold, then `a ∈ (B1, B2)`. Only monotonicity of
+`G` is used. -/
+theorem step_bracket {b0 c L A1 A2 B1 B2 a0 a : ℝ} (hb0 : 0 < b0) (hc : 0 ≤ c)
+    (hA1 : 0 < A1) (hB1 : 0 < B1) (hB2 : 0 < B2) (hA1a : A1 ≤ a0) (haA2 : a0 ≤ A2)
+    (n1 : twoLoopG b0 c A1 + L < twoLoopG b0 c B1)
+    (n2 : twoLoopG b0 c B2 < twoLoopG b0 c A2 + L)
+    (ha : 0 < a) (h : twoLoopG b0 c a = twoLoopG b0 c a0 + L) : B1 < a ∧ a < B2 := by
+  have S := (twoLoopG_strictAntiOn hb0 hc).antitoneOn
+  have ha0 : (0 : ℝ) < a0 := lt_of_lt_of_le hA1 hA1a
+  have hA2 : (0 : ℝ) < A2 := lt_of_lt_of_le ha0 haA2
+  have g0lo : twoLoopG b0 c A2 ≤ twoLoopG b0 c a0 :=
+    S (Set.mem_Ioi.mpr ha0) (Set.mem_Ioi.mpr hA2) haA2
+  have g0hi : twoLoopG b0 c a0 ≤ twoLoopG b0 c A1 :=
+    S (Set.mem_Ioi.mpr hA1) (Set.mem_Ioi.mpr ha0) hA1a
+  constructor
+  · by_contra h0
+    have := S (Set.mem_Ioi.mpr ha) (Set.mem_Ioi.mpr hB1) (not_lt.mp h0)
+    linarith
+  · by_contra h0
+    have := S (Set.mem_Ioi.mpr hB2) (Set.mem_Ioi.mpr ha) (not_lt.mp h0)
+    linarith
+
 
 /-- **Bracket propagation.** For a two-step chain `a₀ → ab → aτ` with
 `G₅(ab) = G₅(a₀) + L1` and `G₄(aτ) = G₄(ab) + L2`, four sign checks of `G` at the bracket
@@ -275,39 +403,8 @@ theorem chain_bracket {b05 c5 b04 c4 L1 L2 A1 A2 B1 B2 T1 T2 a0 ab aτ : ℝ}
     (hab : 0 < ab) (h1 : twoLoopG b05 c5 ab = twoLoopG b05 c5 a0 + L1)
     (haτ : 0 < aτ) (h2 : twoLoopG b04 c4 aτ = twoLoopG b04 c4 ab + L2) :
     (B1 < ab ∧ ab < B2) ∧ (T1 < aτ ∧ aτ < T2) := by
-  have S5 := (twoLoopG_strictAntiOn hb05 hc5).antitoneOn
-  have S4 := (twoLoopG_strictAntiOn hb04 hc4).antitoneOn
-  have ha0 : (0 : ℝ) < a0 := lt_of_lt_of_le hA1 hA1a
-  have hA2 : (0 : ℝ) < A2 := lt_of_lt_of_le ha0 haA2
-  have g0lo : twoLoopG b05 c5 A2 ≤ twoLoopG b05 c5 a0 :=
-    S5 (Set.mem_Ioi.mpr ha0) (Set.mem_Ioi.mpr hA2) haA2
-  have g0hi : twoLoopG b05 c5 a0 ≤ twoLoopG b05 c5 A1 :=
-    S5 (Set.mem_Ioi.mpr hA1) (Set.mem_Ioi.mpr ha0) hA1a
-  have hb1 : B1 < ab := by
-    by_contra h0
-    have h := not_lt.mp h0
-    have := S5 (Set.mem_Ioi.mpr hab) (Set.mem_Ioi.mpr hB1) h
-    linarith
-  have hb2 : ab < B2 := by
-    by_contra h0
-    have h := not_lt.mp h0
-    have := S5 (Set.mem_Ioi.mpr hB2) (Set.mem_Ioi.mpr hab) h
-    linarith
-  have g4lo : twoLoopG b04 c4 B2 ≤ twoLoopG b04 c4 ab :=
-    S4 (Set.mem_Ioi.mpr hab) (Set.mem_Ioi.mpr hB2) hb2.le
-  have g4hi : twoLoopG b04 c4 ab ≤ twoLoopG b04 c4 B1 :=
-    S4 (Set.mem_Ioi.mpr hB1) (Set.mem_Ioi.mpr hab) hb1.le
-  have ht1 : T1 < aτ := by
-    by_contra h0
-    have h := not_lt.mp h0
-    have := S4 (Set.mem_Ioi.mpr haτ) (Set.mem_Ioi.mpr hT1) h
-    linarith
-  have ht2 : aτ < T2 := by
-    by_contra h0
-    have h := not_lt.mp h0
-    have := S4 (Set.mem_Ioi.mpr hT2) (Set.mem_Ioi.mpr haτ) h
-    linarith
-  exact ⟨⟨hb1, hb2⟩, ⟨ht1, ht2⟩⟩
+  obtain ⟨hb1, hb2⟩ := step_bracket hb05 hc5 hA1 hB1 hB2 hA1a haA2 n1 n2 hab h1
+  exact ⟨⟨hb1, hb2⟩, step_bracket hb04 hc4 hB1 hT1 hT2 hb1.le hb2.le n3 n4 haτ h2⟩
 
 /-- **Existence for a two-step chain.** Under the same four sign checks, a chain
 `a₀ → ab → aτ` exists, with `ab ∈ [B1, B2]` and `aτ ∈ [T1, T2]`. -/
@@ -902,7 +999,7 @@ theorem tau_two_loop_inside_one_loop_outside :
 and `a4` solve `da/dt = −β₀(4) a² − β₁(4) a³` on `t ∈ [ln m_τ², ln m_b²]`, both positive
 there, with `a5(ln M_Z²) = α₀/(4π)` for some `α₀` in the 1σ interval of `alpha_s_mz` and
 `a4 = a5` at `ln m_b²`. Then `4π a4(ln m_τ²)` lies in the 1σ interval of `alpha_s_tau`.
-Existence of such solutions is not proved here (see the module header). -/
+`twoLoop_ode_solution_exists` shows such solutions exist for every such `α₀`. -/
 theorem twoLoop_ode_tau_in_window {α0 : ℝ} (hα0 : α0 ∈ alpha_s_mz.interval) (a5 a4 : ℝ → ℝ)
     (h5 : ∀ t ∈ Set.Icc (Real.log (mB ^ 2)) (Real.log (mZ ^ 2)),
       HasDerivAt a5 (-(qcd_w9_beta0 3 5 * a5 t ^ 2 + qcd_w23_twoLoopBeta1 3 5 * a5 t ^ 3)) t)
@@ -950,6 +1047,69 @@ theorem twoLoop_ode_tau_central (a5 a4 : ℝ → ℝ)
     exact ⟨r5, r4⟩
   exact (twoLoop_tau_central hc).2
 
+/-- **The two-loop solutions exist.** For every `α₀` in the 1σ interval of `alpha_s_mz`
+there are functions `a5`, `a4` meeting every hypothesis of `twoLoop_ode_tau_in_window`:
+`a5` solves the `n_f = 5` equation and stays positive on `[ln m_b², ln M_Z²]` with
+`a5(ln M_Z²) = α₀/(4π)`, and `a4` solves the `n_f = 4` equation and stays positive on
+`[ln m_τ², ln m_b²]` with `a4 = a5` at `ln m_b²`. Built with `exists_flow_solution`; the
+reach conditions come from the band sign checks `tlb_n2`, `tlb_n4`. -/
+theorem twoLoop_ode_solution_exists {α0 : ℝ} (hα0 : α0 ∈ alpha_s_mz.interval) :
+    ∃ a5 a4 : ℝ → ℝ,
+      (∀ t ∈ Set.Icc (Real.log (mB ^ 2)) (Real.log (mZ ^ 2)),
+        HasDerivAt a5 (-(qcd_w9_beta0 3 5 * a5 t ^ 2 + qcd_w23_twoLoopBeta1 3 5 * a5 t ^ 3)) t) ∧
+      (∀ t ∈ Set.Icc (Real.log (mB ^ 2)) (Real.log (mZ ^ 2)), 0 < a5 t) ∧
+      a5 (Real.log (mZ ^ 2)) = α0 / (4 * Real.pi) ∧
+      (∀ t ∈ Set.Icc (Real.log (mTau ^ 2)) (Real.log (mB ^ 2)),
+        HasDerivAt a4 (-(qcd_w9_beta0 3 4 * a4 t ^ 2 + qcd_w23_twoLoopBeta1 3 4 * a4 t ^ 3)) t) ∧
+      (∀ t ∈ Set.Icc (Real.log (mTau ^ 2)) (Real.log (mB ^ 2)), 0 < a4 t) ∧
+      a4 (Real.log (mB ^ 2)) = a5 (Real.log (mB ^ 2)) := by
+  rw [beta0_five, beta1_five, beta0_four, beta1_four]
+  obtain ⟨hA1, hA2⟩ := a0_band_bounds hα0
+  set a0 := α0 / (4 * Real.pi) with ha0_def
+  have ha0 : 0 < a0 := lt_of_lt_of_le (by norm_num) hA1
+  have S5 := twoLoopG_strictAntiOn (b0 := 23 / 3) (b1 := 116 / 3) (by norm_num) (by norm_num)
+  have S4 := twoLoopG_strictAntiOn (b0 := 25 / 3) (b1 := 154 / 3) (by norm_num) (by norm_num)
+  have hL1 : Real.log (mB ^ 2) - Real.log (mZ ^ 2) = Real.log (17497489 / 8315251344 : ℝ) := by
+    rw [← logL1_eq, Real.log_div (pow_ne_zero 2 mB_pos.ne')
+      (pow_ne_zero 2 (lt_of_lt_of_le mB_pos mB_le_mZ).ne')]
+  have hL2 : Real.log (mTau ^ 2) - Real.log (mB ^ 2) = 2 * Real.log (177693 / 418300 : ℝ) := by
+    rw [← logL2_eq, Real.log_div (pow_ne_zero 2 mTau_pos.ne') (pow_ne_zero 2 mB_pos.ne')]
+  -- the `n_f = 5` solution through `a0` at `ln M_Z²`
+  have hreach5 : twoLoopG (23 / 3) (116 / 3) (1 / 10) <
+      twoLoopG (23 / 3) (116 / 3) a0 + (Real.log (mB ^ 2) - Real.log (mZ ^ 2)) := by
+    rw [hL1]
+    have e1 : twoLoopG (23 / 3) (116 / 3) (1 / 10) < twoLoopG (23 / 3) (116 / 3) (363 / 20000) :=
+      S5 (Set.mem_Ioi.mpr (by norm_num)) (Set.mem_Ioi.mpr (by norm_num)) (by norm_num)
+    have e2 : twoLoopG (23 / 3) (116 / 3) (4731 / 500000) ≤ twoLoopG (23 / 3) (116 / 3) a0 :=
+      S5.antitoneOn (Set.mem_Ioi.mpr ha0) (Set.mem_Ioi.mpr (by norm_num)) hA2
+    linarith [tlb_n2]
+  obtain ⟨a5, ha5Z, ha5⟩ := exists_flow_solution (lo := a0 / 2) (hi := 1 / 10)
+    (by norm_num) (by norm_num) (by positivity) (half_lt_self ha0)
+    (lt_of_le_of_lt hA2 (by norm_num)) hreach5
+  -- its value at `m_b` is bracketed
+  obtain ⟨hab, hGab⟩ := runsTo_of_ode (b0 := 23 / 3) (b1 := 116 / 3) (by norm_num) (by norm_num)
+    mB_pos mB_le_mZ (fun t ht => (ha5 t ht).2) (fun t ht => (ha5 t ht).1)
+  rw [ha5Z, logL1_eq] at hGab
+  obtain ⟨-, hb2⟩ := step_bracket (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) hA1 hA2 tlb_n1 tlb_n2 hab hGab
+  -- the `n_f = 4` solution through `a5(ln m_b²)` at `ln m_b²`
+  have hreach4 : twoLoopG (25 / 3) (154 / 3) (1 / 10) <
+      twoLoopG (25 / 3) (154 / 3) (a5 (Real.log (mB ^ 2))) +
+        (Real.log (mTau ^ 2) - Real.log (mB ^ 2)) := by
+    rw [hL2]
+    have e1 : twoLoopG (25 / 3) (154 / 3) (1 / 10) <
+        twoLoopG (25 / 3) (154 / 3) (26101 / 1000000) :=
+      S4 (Set.mem_Ioi.mpr (by norm_num)) (Set.mem_Ioi.mpr (by norm_num)) (by norm_num)
+    have e2 : twoLoopG (25 / 3) (154 / 3) (363 / 20000) ≤
+        twoLoopG (25 / 3) (154 / 3) (a5 (Real.log (mB ^ 2))) :=
+      S4.antitoneOn (Set.mem_Ioi.mpr hab) (Set.mem_Ioi.mpr (by norm_num)) hb2.le
+    linarith [tlb_n4]
+  obtain ⟨a4, ha4b, ha4⟩ := exists_flow_solution (lo := a5 (Real.log (mB ^ 2)) / 2)
+    (hi := 1 / 10) (by norm_num) (by norm_num) (by positivity) (half_lt_self hab)
+    (lt_trans hb2 (by norm_num)) hreach4
+  exact ⟨a5, a4, fun t ht => (ha5 t ht).2, fun t ht => (ha5 t ht).1, ha5Z,
+    fun t ht => (ha4 t ht).2, fun t ht => (ha4 t ht).1, ha4b⟩
+
 /-! ## Inline checks -/
 
 #check @twoLoopG_hasDerivAt
@@ -963,6 +1123,8 @@ theorem twoLoop_ode_tau_central (a5 a4 : ℝ → ℝ)
 #check @oneLoop_tau_band
 #check tau_two_loop_inside_one_loop_outside
 #check @twoLoop_ode_tau_in_window
+#check @twoLoop_ode_solution_exists
+#check @exists_flow_solution
 
 /-- One loop is `G` with `β₁ = 0`: at `n_f = 5`, `G(1) = 3/23`. -/
 example : twoLoopG (23 / 3) 0 1 = 3 / 23 := by
@@ -1001,6 +1163,14 @@ example {ab aτ ab' aτ' : ℝ}
   have := (twoLoop_tau_central h).2.1
   have := (oneLoop_tau_central h').2.2
   linarith
+
+/-- The ODE statement is not vacuous at the central input: solutions exist and every one
+ends at `α_s(m_τ) ∈ (0.313, 0.314)`. -/
+example : ∃ a4 : ℝ → ℝ, 313 / 1000 < 4 * Real.pi * a4 (Real.log (mTau ^ 2)) ∧
+    4 * Real.pi * a4 (Real.log (mTau ^ 2)) < 314 / 1000 := by
+  obtain ⟨a5, a4, h5, h5pos, h5Z, h4, h4pos, hm⟩ :=
+    twoLoop_ode_solution_exists (Measurement.value_mem_interval alpha_s_mz)
+  exact ⟨a4, twoLoop_ode_tau_central a5 a4 h5 h5pos h5Z h4 h4pos hm⟩
 
 assert_pure_kernel twoLoopG_zero_b1
 assert_pure_kernel twoLoopG_eval
@@ -1041,6 +1211,9 @@ assert_pure_kernel oneLoop_tau_band_exists
 assert_pure_kernel tau_two_loop_inside_one_loop_outside
 assert_pure_kernel twoLoop_ode_tau_in_window
 assert_pure_kernel twoLoop_ode_tau_central
+assert_pure_kernel twoLoop_ode_solution_exists
+assert_pure_kernel exists_flow_solution
+assert_pure_kernel step_bracket
 
 assert_pure_kernel log_L1_bounds
 assert_pure_kernel log_L2h_bounds
