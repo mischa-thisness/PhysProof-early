@@ -1,0 +1,208 @@
+META/s1062-transfer-sqrt-reverify/s919-verbatim/MutantSqrtBroken.lean:34:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+META/s1062-transfer-sqrt-reverify/s919-verbatim/MutantSqrtBroken.lean:52:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+META/s1062-transfer-sqrt-reverify/s919-verbatim/MutantSqrtBroken.lean:75:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?e ((Equiv.symm ?e) ?x)
+in the target expression
+  ↑((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩)) = a
+
+case refine_1
+α : Type u_1
+s : Setoid α
+hinf : ∀ (a : α), {b | s a b}.Infinite
+he : ∀ (q : Quotient s), Nonempty (Fib s q ⊕ Fib s q ≃ Fib s q)
+e : (q : Quotient s) → Fib s q ⊕ Fib s q ≃ Fib s q := fun q ↦ Classical.choice ⋯
+σ : α → α := fun a ↦ ↑((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩).swap)
+side : α → Bool := fun a ↦ ((e ⟦a⟧).symm ⟨a, ⋯⟩).isRight
+key : ∀ (q : Quotient s) (w : Fib s q), σ ↑w = ↑((e q) ((e q).symm w).swap) ∧ side ↑w = ((e q).symm w).isRight
+a : α
+hσa : σ a = ↑((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩).swap)
+hside : side a = ((e ⟦a⟧).symm ⟨a, ⋯⟩).isRight
+k1 : σ ↑((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩).swap) = ↑((e ⟦a⟧) ((e ⟦a⟧).symm ((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩).swap)).swap)
+k2 : side ↑((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩).swap) = ((e ⟦a⟧).symm ((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩).swap)).isRight
+⊢ ↑((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩)) = a
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⟨a, ⋯⟩
+  has type
+    { a_1 // ⟦a_1⟧ = ⟦a⟧ }
+  but is expected to have type
+    Fib s ⟦a⟧
+  in the application
+    (e ⟦a⟧).symm ⟨a, ⋯⟩
+META/s1062-transfer-sqrt-reverify/s919-verbatim/MutantSqrtBroken.lean:224:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+META/s1062-transfer-sqrt-reverify/s919-verbatim/MutantSqrtBroken.lean:250:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  cact ?hf (?u * ?w) ?C
+in the target expression
+  cact hf (u0⁻¹ * u) ⟦x⟧ = ⟦x⟧
+
+case h
+V : Type u_1
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+f : V → V
+hf : ∀ (c : ℂ) (v : V), f (c • v) = c • f v
+x : { v // v ≠ 0 }
+hfin : {D | (orbSetoid hf) ⟦x⟧ D}.Finite
+hcov : Set.univ ⊆ ⋃ D ∈ {D | (orbSetoid hf) ⟦x⟧ D}, {u | cact hf u ⟦x⟧ = D}
+D : Comp f
+u0 : ℂˣ
+hu0 : cact hf u0 ⟦x⟧ = D
+u : ℂˣ
+hu : u ∈ {u | cact hf u ⟦x⟧ = D}
+hu' : cact hf u ⟦x⟧ = D
+⊢ cact hf (u0⁻¹ * u) ⟦x⟧ = ⟦x⟧
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⟦x⟧
+  has type
+    Quotient (compSetoid f)
+  but is expected to have type
+    Comp f
+  in the application
+    cact hf (u0⁻¹ * u) ⟦x⟧
+META/s1062-transfer-sqrt-reverify/s919-verbatim/MutantSqrtBroken.lean:279:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+META/s1062-transfer-sqrt-reverify/s919-verbatim/MutantSqrtBroken.lean:289:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+META/s1062-transfer-sqrt-reverify/s919-verbatim/MutantSqrtBroken.lean:289:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+META/s1062-transfer-sqrt-reverify/s919-verbatim/MutantSqrtBroken.lean:295:10: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+META/s1062-transfer-sqrt-reverify/s919-verbatim/MutantSqrtBroken.lean:295:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+META/s1062-transfer-sqrt-reverify/s919-verbatim/MutantSqrtBroken.lean:326:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a⁻¹ * ?a
+in the target expression
+  f v = ↑(u (σ C) * (u (σ C))⁻¹) • f v
+
+case neg
+V : Type u_1
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+f : V → V
+hf : ∀ (c : ℂ) (v : V), f (c • v) = c • f v
+σ : Comp f → Comp f
+side : Comp f → Bool
+hσ : ∀ (a : Comp f), σ (σ a) = a ∧ (orbSetoid hf) (σ a) a ∧ side (σ a) = !side a
+u : Comp f → ℂˣ
+hu : ∀ (C : Comp f), cact hf (u C) C = σ C
+h0 : f 0 = 0
+g0 : sqrtFun f σ side u 0 = 0
+v : V
+hv : ¬v = 0
+hsF : ∀ (w : V) (hw : w ≠ 0), side ⟦⟨w, hw⟩⟧ = false → sqrtFun f σ side u w = ↑(u ⟦⟨w, hw⟩⟧) • w
+hsT : ∀ (w : V) (hw : w ≠ 0), side ⟦⟨w, hw⟩⟧ = true → sqrtFun f σ side u w = f (↑(u (σ ⟦⟨w, hw⟩⟧))⁻¹ • w)
+C : Quotient (compSetoid f) := ⟦⟨v, hv⟩⟧
+hs : side C = true
+hC : C = ⟦⟨v, hv⟩⟧
+hC0 : σ (σ C) = C
+hside0 : side (σ C) = false
+hfv : ¬f v = 0
+hw : ↑(u (σ C))⁻¹ • f v ≠ 0
+hfvC : ⟦⟨f v, hfv⟩⟧ = C
+hwC : ⟦⟨↑(u (σ C))⁻¹ • f v, hw⟩⟧ = σ C
+⊢ f v = ↑(u (σ C) * (u (σ C))⁻¹) • f v
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    C
+  has type
+    Quotient (compSetoid f)
+  but is expected to have type
+    Comp f
+  in the application
+    σ C
+'S919LatticeTransfer.homogeneous_has_sqrt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'S919LatticeTransfer.transferMatrixSquareRootProperty_always' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'S919LatticeTransfer.transferMatrix_spectral_square_root_exists_proved' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+PhysProof.Constructive.transferMatrix_spectral_square_root_exists : ∀ (d : ℕ) (G : Type u_1) [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [inst_3 : MeasurableSpace G] (L : ℕ) (β : ℝ),
+  0 < β →
+    1 ≤ L →
+      2 ≤ d →
+        ∀ (μ : MeasureTheory.Measure G)
+          (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ),
+          PhysProof.Constructive.TransferMatrixSquareRootProperty d G L β μ temporalAction
+axiom PhysProof.Constructive.transferMatrix_spectral_square_root_exists.{u_1} : ∀ (d : ℕ) (G : Type u_1)
+  [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [inst_3 : MeasurableSpace G] (L : ℕ) (β : ℝ),
+  0 < β →
+    1 ≤ L →
+      2 ≤ d →
+        ∀ (μ : MeasureTheory.Measure G)
+          (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ),
+          PhysProof.Constructive.TransferMatrixSquareRootProperty d G L β μ temporalAction
+PhysProof.Constructive.TransferMatrixSquareRootProperty : (d : ℕ) →
+  (G : Type u_1) →
+    [Group G] →
+      [inst : TopologicalSpace G] →
+        [CompactSpace G] →
+          [inst : MeasurableSpace G] →
+            (L : ℕ) →
+              ℝ →
+                MeasureTheory.Measure G →
+                  ((Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) → Prop
+PhysProof.Constructive.transferMatrix : (G : Type u_1) →
+  [inst : Group G] →
+    [inst_1 : TopologicalSpace G] →
+      [inst_2 : CompactSpace G] →
+        [inst_3 : MeasurableSpace G] →
+          (d L : ℕ) →
+            ℝ →
+              MeasureTheory.Measure G →
+                ((Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) →
+                  PhysProof.Constructive.SpatialLatticeHilbert d L G →
+                    PhysProof.Constructive.SpatialLatticeHilbert d L G
+def PhysProof.Constructive.SpatialLatticeHilbert.{u_2} : ℕ →
+  ℕ → (G : Type u_2) → [Group G] → [inst : TopologicalSpace G] → [CompactSpace G] → [MeasurableSpace G] → Type u_2 :=
+fun d L G [Group G] [TopologicalSpace G] [CompactSpace G] [MeasurableSpace G] ↦ (Fin ((d - 1) * L ^ (d - 1)) → G) → ℂ
+S919LatticeTransfer.transferMatrix_spectral_square_root_exists_proved : ∀ (d : ℕ) (G : Type u_1) [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [inst_3 : MeasurableSpace G] (L : ℕ) (β : ℝ),
+  0 < β →
+    1 ≤ L →
+      2 ≤ d →
+        ∀ (μ : MeasureTheory.Measure G)
+          (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ),
+          PhysProof.Constructive.TransferMatrixSquareRootProperty d G L β μ temporalAction
+'verbatim_unfolded_proved' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
