@@ -19,9 +19,9 @@ for any coefficients in stated bounds, that the series rises strictly on [0, 1/1
 the intermediate value theorem then gives exactly one root there. Each α⁻¹ window is
 two exact evaluations of the series at rational points, one each side of the root,
 over the whole 1σ range of the measurement. Truncating after one, two, three loops
-gives three different windows; only the series with the cited four- and five-loop,
+gives three different windows; the series with the cited four- and five-loop,
 mass-dependent and hadronic terms lands on CODATA 2022, and dropping any one of those
-pieces moves the root off it again.
+four pieces moves the root off it again. The electroweak term is too small to matter.
 -/
 
 /- PLAIN
@@ -29,8 +29,10 @@ The strength of electromagnetism, the fine-structure constant, is read off from 
 strongly an electron's spin responds to a magnetic field. Quantum electrodynamics gives
 that response as a sum of ever-smaller corrections. Running the sum backwards from the
 measured response gives the constant. Stopping after the first correction gives the
-wrong answer in the fourth digit; each further correction moves the answer, and only
-with all of them does it agree with the official 2022 value.
+wrong answer in the fourth digit. Each further correction moves the answer, and it
+agrees with the official 2022 value only once the four- and five-loop corrections, the
+muon and tau loops and the hadronic contribution are all included; the weak-force
+contribution is too small to matter at this precision.
 confidence: 80
 breaks: The four- and five-loop numbers and the hadronic and weak contributions are copied from the literature; the kernel checks the arithmetic of the inversion, not those calculations. The official 2022 value itself used this same measurement, so agreeing with it is a consistency check, not an independent test.
 -/
@@ -44,8 +46,9 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 /-! # α⁻¹ from the measured electron g−2, by inverting the QED series
 
 One-line answer: for every `a` in the 1σ interval of the Fan et al. 2023 measurement
-`a_e = 0.00115965218059(13)`, the equation `a = c₀ + x/2 + c₂x² + c₃x³ + c₄x⁴ + c₅x⁵` has
-exactly one root `x = α/π` in `(0, 1/100)`, and the kernel brackets `α⁻¹ = 1/(πx)`:
+`a_e = 0.00115965218059(13)` and for each coefficient set used here, the equation
+`a = c₀ + x/2 + c₂x² + c₃x³ + c₄x⁴ + c₅x⁵` has exactly one root `x = α/π` in `(0, 1/100)`,
+and the kernel brackets `α⁻¹ = 1/(πx)`:
 
 | series                                   | proved window for `1/(πx)`    |
 |------------------------------------------|-------------------------------|
@@ -93,8 +96,9 @@ interval (it falls below it at the upper edge).
 * `akn2019_inversion_reproduced` — at the Harvard 2008 value `a_e = 0.00115965218073`, the
   root lies in `(137.0359991485, 137.0359991510)`, around the published
   `α⁻¹(a_e) = 137.0359991496` of AKN 2019, eq. (17): a check on the transcription.
-* Controls: `without_five_loop_misses_codata2022`, `without_hadronic_misses_codata2022`,
-  `without_mass_dependent_misses_codata2022` (each piece is needed),
+* Controls: `without_four_loop_misses_codata2022`, `without_five_loop_misses_codata2022`,
+  `without_hadronic_misses_codata2022`, `without_mass_dependent_misses_codata2022` (each
+  piece is needed),
   `without_electroweak_still_overlaps_codata2022` (the electroweak term is not resolved at
   1σ), `aeSeries_not_strictMonoOn_of_large_c2` (a coefficient bound is needed), and
   `twoLoopSeries_second_root` (the domain `(0, 1/100)` is needed for uniqueness).
@@ -112,13 +116,16 @@ interval (it falls below it at the upper edge).
 * The five-loop coefficient is disputed: Volkov (arXiv:2404.00649) finds `5.891(61)`
   against AKN's `6.737(159)`. Switching moves the root by about `−6.8×10⁻⁹`; the CODATA 2022
   overlap and the CODATA 2018 exclusion hold with either value (`full_root_volkov`,
-  `full_root_volkov_overlaps_codata2022`).
+  `full_root_volkov_overlaps_codata2022`). CODATA 2022 itself adopted `6.08(16)`, a
+  combination of AKN 2019 and Volkov 2019 with an expansion factor `2.1` (CODATA 2022,
+  eq. (81)); that value is not run here.
 * The tenth-order tau and muon–tau mass-dependent terms, listed as `O(10⁻⁵)` by AKN, are
   omitted (at most about `10⁻¹⁸` in `a_e`). The hadronic and electroweak terms enter as
   fixed numbers, not as functions of `α`.
-* Circularity: the CODATA 2022 value of `α` uses the Fan 2023 `a_e` among its inputs, so
-  the overlap with CODATA 2022 is a consistency check, not an independent test. CODATA
-  2018 predates that measurement.
+* Circularity: the CODATA 2022 adjustment takes the Fan 2023 `a_e` as an input datum
+  (entry D1, superseding Hanneke et al. 2008), and `a_e` is one of its three most accurate
+  determinations of `α`. The overlap with CODATA 2022 is therefore a consistency check, not
+  an independent test. CODATA 2018 predates that measurement.
 * Only the measurement's 1σ interval is propagated; theory uncertainties are not combined
   with it. The root is selected by the domain `(0, 1/100)`: the two-loop polynomial has a
   second root in `[1, 2]` (`twoLoopSeries_second_root`).
@@ -328,7 +335,8 @@ theorem codata2018_interval_eq :
 module's `petermannSommerfield_bracket`). Inputs: Mathlib's 20-digit `π` bounds,
 `Real.log_two_near_10` (`ln 2` to `10⁻¹⁰`) and the three-loop module's 20-term
 `aperyConstant_bracket_tight` (`ζ(3)` to `8×10⁻¹⁰`). The full-series windows below need it:
-with the wider bracket the root moves by up to `2.2×10⁻⁸`. -/
+with the wider bracket the root can move by up to `2.2×10⁻⁸` (external evaluation), and the
+`full_root` window no longer follows (negative control in the receipt). -/
 theorem petermannSommerfield_bracket_tight :
     (-3284789665 / 10 ^ 10 : ℝ) < petermannSommerfield ∧
       petermannSommerfield < -3284789648 / 10 ^ 10 := by
@@ -708,6 +716,36 @@ theorem full_root_volkov_overlaps_codata2022 :
 
 /-! ## Controls: which pieces are load-bearing -/
 
+/-- **Control: the four-loop term is needed.** With Laporta's `A₁⁽⁸⁾` dropped (only the
+eighth-order mass-dependent terms kept), for every `a` in the 1σ interval the unique root has
+`α⁻¹ = 1/(πx) > 137.0360057`, more than `6.5×10⁻⁶` above the CODATA 2022 1σ interval.
+External evaluation: `137.0360057391…137.0360057699`. -/
+theorem without_four_loop_misses_codata2022 {a : ℝ} (ha : a ∈ electron_ae_measured.interval) :
+    (∃! x, x ∈ Set.Ioo (0 : ℝ) (1 / 100) ∧
+      aeSeries (hadronicAKN2019 + electroweakAKN2019) (petermannSommerfield + massDependent4)
+        (laportaRemiddi + massDependent6) massDependent8
+        (fiveLoopAKN2019 + massDependent10) x = a) ∧
+    ∀ x ∈ Set.Ioo (0 : ℝ) (1 / 100),
+      aeSeries (hadronicAKN2019 + electroweakAKN2019) (petermannSommerfield + massDependent4)
+        (laportaRemiddi + massDependent6) massDependent8
+        (fiveLoopAKN2019 + massDependent10) x = a →
+      (1370360057 / 10 ^ 7 : ℝ) < 1 / (Real.pi * x) ∧
+      65 / 10 ^ 7 < 1 / (Real.pi * x) - 137035999198 / 10 ^ 9 ∧
+      1 / (Real.pi * x) ∉ alpha_inverse_codata2022.interval := by
+  rw [electron_ae_interval_eq] at ha
+  obtain ⟨b2, b3, -, b5, -, -, -, -, -, -⟩ := full_coeff_bounds
+  have b4 : |massDependent8| ≤ 2 := by
+    simp only [massDependent8]; rw [abs_le]; constructor <;> norm_num
+  obtain ⟨hA1, hA2⟩ := petermannSommerfield_bracket_tight
+  obtain ⟨hB1, hB2⟩ := laportaRemiddi_bracket
+  refine ⟨aeSeries_existsUnique_root b2 b3 b4 b5 (by rw [full_c0_eq]; linarith [ha.1])
+    (by rw [full_c0_eq]; linarith [ha.2]), fun x hx hfx => ?_⟩
+  have hL := aeSeries_root_lt_inv b2 b3 b4 b5 (rH := 23228193536276 / 10 ^ 16)
+    (aH := 115965218072 / 10 ^ 14) (L := 1370360057 / 10 ^ 7) (by norm_num) (by norm_num)
+    (by unfold_cited; linarith) (by norm_num) (by norm_num) ha.2 hx hfx
+  rw [codata2022_interval_eq]
+  exact ⟨hL, by linarith, fun h => by linarith [h.2]⟩
+
 /-- **Control: the five-loop term is needed.** With `A₁⁽¹⁰⁾` dropped (only the tenth-order
 mass-dependent term kept), for every `a` in the 1σ interval the unique root has
 `α⁻¹ = 1/(πx) < 137.03599914`, below the CODATA 2022 1σ interval. External evaluation:
@@ -817,7 +855,8 @@ theorem without_electroweak_still_overlaps_codata2022 :
 /-- **Control: a coefficient bound is needed for monotonicity.** With `c₂ = −50` the series
 `x/2 − 50x²` takes the value `0` at both `x = 0` and `x = 1/100`, so it is not strictly
 increasing on `[0, 1/100]`. (The bound `|c₂| ≤ 1` in `aeSeries_strictMonoOn` is generous;
-with the other coefficients `0`, strict monotonicity on `[0, 1/100]` fails once `c₂ ≤ −25`.) -/
+with the other coefficients `0`, strict monotonicity on `[0, 1/100]` fails exactly when
+`c₂ < −25`.) -/
 theorem aeSeries_not_strictMonoOn_of_large_c2 :
     ¬ StrictMonoOn (aeSeries 0 (-50) 0 0 0) (Set.Icc 0 (1 / 100)) := by
   intro h
@@ -898,6 +937,7 @@ assert_pure_kernel full_root_at_upper_edge_below_codata2022
 assert_pure_kernel akn2019_inversion_reproduced
 assert_pure_kernel full_root_volkov
 assert_pure_kernel full_root_volkov_overlaps_codata2022
+assert_pure_kernel without_four_loop_misses_codata2022
 assert_pure_kernel without_five_loop_misses_codata2022
 assert_pure_kernel without_hadronic_misses_codata2022
 assert_pure_kernel without_mass_dependent_misses_codata2022
