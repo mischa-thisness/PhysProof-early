@@ -675,8 +675,9 @@ theorem continuous_kineticIntegrand (β : ℝ) :
   Real.continuous_exp.comp (continuous_const.mul (continuous_finsetSum _ fun e _ =>
     (continuous_normalizedTrace.comp (continuous_apply e)).sub continuous_const))
 
-/-- The constant slice with every link `diag(-1, -1, 1, …, 1)` has a negative kinetic exponent
-sum, once the torus has a link (`0 < ds`). -/
+/-- For `2 ≤ N`, the constant slice with every link `diag(-1, -1, 1, …, 1)`
+(`WilsonTransferL2Strict.flipTwo`) has a negative kinetic exponent sum
+`Σ_e (ntr(flipTwo) - 1) < 0`, once the torus has a link (`0 < ds`). -/
 theorem sum_flipTwo_neg (hN : 2 ≤ N) (hds : 0 < ds) :
     ∑ _e : Edge ds L, (normalizedTrace (WilsonTransferL2Strict.flipTwo hN) - 1) < 0 := by
   have hne : (Finset.univ : Finset (Edge ds L)).Nonempty := ⟨originLink hds, Finset.mem_univ _⟩
