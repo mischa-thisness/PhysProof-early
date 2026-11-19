@@ -55,6 +55,14 @@ that, the upstream lemma PosDef_traceRight keeps it under the partial trace,
 and a positive-definite qubit has two eigenvalues in (0, 1), hence positive
 entropy.
 
+The classical counterpart is already in the tree, in LandauerErasure.lean:
+exact_erasure_impossible_finite_bath (a full-support bit keeps full support
+after any bijection against a Gibbs bath) and approximate_erasure_reachable
+and fair_bit_attainable_errors (a swap with a two-level Gibbs bath reaches
+every error in (0, 1)). This module proves the quantum analogues of those two
+halves, for the von Neumann entropy floor of a unitary erasure, with the
+rank argument in place of the support argument.
+
 Everything rests on the wave-2 bound and so inherits its scope: finite
 dimension, a product initial state, a fixed bath Hamiltonian, heat as the
 bath's mean-energy rise. The theorem is about floors. The protocols that
@@ -133,8 +141,12 @@ of `H`. The supremum is not attained: `S(ρ'_S) > 0` for every protocol.
 * `exact_erasure_impossible` — the hypothesis `S(ρ'_S) = 0` has no instance, so
   no result here assumes it.
 * `entropy_pos_needs_posDef` — without positive definiteness a qubit can have
-  zero entropy (the pure state), so the full-rank bath is load-bearing in the
-  rank argument.
+  zero entropy (the pure state), so the `PosDef` hypothesis of
+  `Sᵥₙ_pos_of_posDef_qubit` is load-bearing.
+* `swap_pureBath_residual_zero` — swapping the fair qubit with the rank-one
+  bath state `|0⟩⟨0|` (wave-2 `pureBath`, not a Gibbs state at any real `β`)
+  leaves residual entropy exactly `0`, so the full rank of the Gibbs bath is
+  load-bearing in the rank argument.
 * `swap_residual_needs_pos_beta` — at `β = 0` the swap's residual entropy is a
   positive constant, so `0 < β` is load-bearing in
   `swap_residual_entropy_tendsto_zero`.
@@ -591,13 +603,29 @@ theorem exact_erasure_impossible (T : ℝ) :
 
 /-- **Control: positive definiteness is load-bearing** in
 `Sᵥₙ_pos_of_posDef_qubit`. Without it the claim fails at the pure qubit
-`|0⟩⟨0|` (wave-2 `pureBath`, entropy `0`). This is why the rank argument
-needs the full-rank Gibbs bath. -/
+`|0⟩⟨0|` (wave-2 `pureBath`, entropy `0`). This control is about the helper's
+hypothesis only. That the bath's full rank matters for the protocol is the
+separate control `swap_pureBath_residual_zero`. -/
 theorem entropy_pos_needs_posDef : ¬ ∀ σ : MState (Fin 2), 0 < Sᵥₙ σ := by
   intro h
   have := h pureBath
   rw [Sᵥₙ_pureBath] at this
   exact lt_irrefl _ this
+
+/-- **Control: the bath's full rank is load-bearing** in the rank argument
+(`finalState_traceRight_posDef`, `residualEntropy_pos`). Replace the Gibbs bath
+by the rank-one state `|0⟩⟨0|` (wave-2 `pureBath`) and swap: the qubit ends in
+`|0⟩⟨0|` and its residual entropy is exactly `0`, so exact erasure happens.
+`pureBath` is not the Gibbs state of any qubit Hamiltonian at any real `β`
+(wave-2 `pureBath_ne_gibbsState`), so this protocol lies outside
+`erasureFloors` and does not contradict `exact_erasure_impossible`. -/
+theorem swap_pureBath_residual_zero :
+    Sᵥₙ (finalState (swapUnitary (Fin 2)) MState.uniform pureBath).traceRight = 0 := by
+  rw [swap_traceRight, Sᵥₙ_pureBath]
+
+-- The rank-one bath is outside the Gibbs family at every real `β`.
+example (β : ℝ) (H : HermitianMat (Fin 2) ℂ) : pureBath ≠ gibbsState β H :=
+  pureBath_ne_gibbsState β H
 
 /-- **Control: `0 < β` is load-bearing** in `swap_residual_entropy_tendsto_zero`.
 At `β = 0` the bath qubit is the same full-rank state for every gap, so the
@@ -697,6 +725,7 @@ example : 0 < residualEntropy 295 qubitHamiltonian (swapUnitary (Fin 2)) :=
 #check @LandauerAccounted.dominates_all_floors
 #check @erasure_quality_needed
 #check @swap_heat_tendsto_atTop
+#check @swap_pureBath_residual_zero
 
 assert_pure_kernel gibbsState_smul
 assert_pure_kernel qubitWeight
@@ -746,6 +775,7 @@ assert_pure_kernel bare_landauer_fails
 assert_pure_kernel upper_bound_fails_negative_temperature
 assert_pure_kernel exact_erasure_impossible
 assert_pure_kernel entropy_pos_needs_posDef
+assert_pure_kernel swap_pureBath_residual_zero
 assert_pure_kernel swap_residual_needs_pos_beta
 assert_pure_kernel log_two_lt_6931471807
 assert_pure_kernel bracketGapAccounting

@@ -8,25 +8,30 @@
  "files": [
   {
    "path": "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean",
-   "sha256": "6ae255f10afb3568cdfed48f1b519d5fe299beea98ea174f83e665099ccfa92d",
-   "lines": 756
+   "sha256": "ed7ed6749a9fd4c5fa199d1a0092f99cf730e3b65e28e8609b462ca168f801f9",
+   "lines": 786
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean",
    "exit_code": 0,
-   "output_tail": "  {T E : ℝ},\n  0 < T →\n    E < ↑kB_J_per_K * T * Real.log 2 →\n      ∀ (H : HermitianMat dB ℂ) (U : ↥𝐔[Fin 2 × dB]),\n        erasureHeat T H U ≤ E →\n          0 < Real.log 2 - E / (↑kB_J_per_K * T) ∧ Real.log 2 - E / (↑kB_J_per_K * T) ≤ residualEntropy T H U\n@swap_heat_tendsto_atTop : ∀ {T : ℝ},\n  0 < T → Tendsto (fun ε ↦ erasureHeat T (ε • qubitHamiltonian) (swapUnitary (Fin 2))) atTop atTop\n(no errors, no warnings; output is only the #check lines)"
+   "output_tail": "          0 < Real.log 2 - E / (↑kB_J_per_K * T) ∧ Real.log 2 - E / (↑kB_J_per_K * T) ≤ residualEntropy T H U\n@swap_heat_tendsto_atTop : ∀ {T : ℝ},\n  0 < T → Tendsto (fun ε ↦ erasureHeat T (ε • qubitHamiltonian) (swapUnitary (Fin 2))) atTop atTop\nswap_pureBath_residual_zero : Sᵥₙ (finalState (swapUnitary (Fin 2)) MState.uniform pureBath).traceRight = 0\n(no errors, no warnings; repair round, after adding swap_pureBath_residual_zero)"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Axioms.lean  (untracked copy of the module with '#print axioms' for each of the 54 guarded declarations appended)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Axioms.lean  (untracked copy of the module with '#print axioms' for each of the 55 assert_pure_kernel-guarded declarations appended)",
    "exit_code": 0,
    "output_tail": "'PhysProof.Awareness.bracketGap_not_accounted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.Awareness.dominates_all_floors_not_landauerAccounted' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Mutants.lean  (untracked copy of the module, #check/guard tail replaced by five mutant examples M1-M5)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Mutants.lean  (first round: untracked copy of the module, #check/guard tail replaced by five mutant examples M1-M5)",
    "exit_code": 1,
    "output_tail": ".scratch-work/Mutants.lean:695:2: error: linarith failed to find a contradiction\na✝ : 0 < ↑kB_J_per_K * 295 * Real.log 2\n⊢ False\nfailed\n.scratch-work/Mutants.lean:699:24: error: unsolved goals\n⊢ False\n.scratch-work/Mutants.lean:703:30: error: unsolved goals\n⊢ 0 < 0\n.scratch-work/Mutants.lean:709:4: error: unsolved goals\n⊢ False\n.scratch-work/Mutants.lean:714:38: error: unsolved goals\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-awareness-landauer-floor-tight-2026-11-19 .scratch-work/Mutants2.lean  (repair round: untracked copy of the module with mutant M6 appended)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants2.lean:787:91: error: unsolved goals\n⊢ 0 < 0"
   }
  ],
  "axioms": {
@@ -270,6 +275,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "PhysProof.Awareness.swap_pureBath_residual_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "PhysProof.Awareness.swap_residual_needs_pos_beta": [
    "propext",
    "Classical.choice",
@@ -323,8 +333,14 @@
   {
    "name": "entropy_pos_needs_posDef",
    "kind": "in-file kernel-proved negation",
-   "expected": "positive entropy fails for a qubit without positive definiteness (pure state)",
+   "expected": "positive entropy fails for a qubit without positive definiteness (pure state); this tests only the PosDef hypothesis of the helper Sᵥₙ_pos_of_posDef_qubit, not the bath's rank (that is swap_pureBath_residual_zero)",
    "observed": "proved (pure kernel) at wave-2 pureBath, S = 0"
+  },
+  {
+   "name": "swap_pureBath_residual_zero",
+   "kind": "in-file kernel-proved control (added in the repair round)",
+   "expected": "the bath's full rank is load-bearing in the rank argument: swapping the fair qubit with the rank-one bath |0><0| (wave-2 pureBath, not a Gibbs state at any real beta by pureBath_ne_gibbsState) leaves residual entropy exactly 0",
+   "observed": "proved (pure kernel): rw [swap_traceRight, Sᵥₙ_pureBath]"
   },
   {
    "name": "swap_residual_needs_pos_beta",
@@ -359,7 +375,7 @@
   {
    "name": "M3 mutant: 0 < S(pureBath) (positivity without PosDef)",
    "kind": "mutant run",
-   "expected": "rejected because S(pureBath) = 0",
+   "expected": "rejected because S(pureBath) = 0 (helper-level: positivity without PosDef)",
    "observed": "unsolved goals: 0 < 0"
   },
   {
@@ -373,6 +389,12 @@
    "kind": "mutant run",
    "expected": "rejected at the false side condition 0 < 0",
    "observed": "unsolved goals: False"
+  },
+  {
+   "name": "M6 mutant: 0 < S(rho'_S) for the swap against the rank-one bath pureBath",
+   "kind": "mutant run (repair round)",
+   "expected": "rejected because the residual entropy there is exactly 0 (rank argument needs a full-rank bath)",
+   "observed": ".scratch-work/Mutants2.lean:787:91: error: unsolved goals ⊢ 0 < 0"
   }
  ],
  "declarations": [
@@ -424,6 +446,7 @@
   "PhysProof.Awareness.upper_bound_fails_negative_temperature",
   "PhysProof.Awareness.exact_erasure_impossible",
   "PhysProof.Awareness.entropy_pos_needs_posDef",
+  "PhysProof.Awareness.swap_pureBath_residual_zero",
   "PhysProof.Awareness.swap_residual_needs_pos_beta",
   "PhysProof.Awareness.log_two_lt_6931471807",
   "PhysProof.Awareness.bracketGapAccounting",
@@ -440,6 +463,19 @@
   "swap_residual_entropy_tendsto_zero is proved for beta > 0; beta = 0 is refuted; beta < 0 is not treated.",
   "The A2Rich declared budget remains a declaration; whether a physical machine dissipates it is outside the kernel."
  ],
- "uncertainty": "Low for the Lean content: the module elaborates against main's build at base 1b787c6a0 with no errors or warnings, and all 54 guarded declarations print only propext, Classical.choice, Quot.sound. One upstream lemma is used for the rank argument: PosDef_traceRight (QuantumInfo/Finite/Entropy/SSA.lean), whose #print axioms is also clean, and it is already in main's import closure via QuantumLandauerErasure. swap_heat_eq ends in a non-terminal simp followed by unfold/ring, which could break under an upstream simp-set change. The physical reading (floors vs achievable heat) is stated in the docstrings and backed by swap_heat_tendsto_atTop.",
- "events_emitted": 11
+ "uncertainty": "Low for the Lean content: the module elaborates against main's build at base 1b787c6a0 with no errors or warnings, and all 55 guarded declarations print only propext, Classical.choice, Quot.sound. One upstream lemma is used for the rank argument: PosDef_traceRight (QuantumInfo/Finite/Entropy/SSA.lean), whose #print axioms is also clean, and it is already in main's import closure via QuantumLandauerErasure. swap_heat_eq ends in a non-terminal simp followed by unfold/ring, which could break under an upstream simp-set change. The physical reading (floors vs achievable heat) is stated in the docstrings and backed by swap_heat_tendsto_atTop.",
+ "events_emitted": 14,
+ "integrator_notes": [
+  "Stale record on landing: PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean:9 (dashboard relevance line) says the residual-entropy rank argument is 'stated in the docstring of quantum_landauer_qubit, not formalized'. This module formalizes it (PhysProof.Awareness.finalState_traceRight_posDef, PhysProof.Awareness.residualEntropy_pos). That record should cross-reference PhysProof.Awareness.residualEntropy_pos once this lands. The docstring at QuantumLandauerErasure.lean:383-384 ('not formalized here') stays literally true. Not edited here: that file is outside this task's owned paths.",
+  "Root import: PhysProof.Foundations.Awareness.ThermoQuantumLandauer (not added to PhysProof.lean by the worker)."
+ ],
+ "repair_round": {
+  "review_findings_addressed": [
+   "claims/minor: header and entropy_pos_needs_posDef docstring claimed the full-rank bath is load-bearing while the cited control only tests the helper's PosDef hypothesis. Fixed by adding the protocol-level control swap_pureBath_residual_zero (with assert_pure_kernel) and repointing both texts; the old control's text now says it is about the helper only.",
+   "claims/minor: receipt did not flag the stale wave-2 dashboard record. Fixed: integrator_notes names QuantumLandauerErasure.lean:9.",
+   "claims/minor: classical analogue not cited. Fixed: NARRATIVE now cites LandauerErasure.lean exact_erasure_impossible_finite_bath, approximate_erasure_reachable and fair_bit_attainable_errors.",
+   "claims/minor: earlier summary said every mutant was rejected 'at the false claim'. M2 and M5 are rejected at the false side condition (0 < -1, 0 < 0) when the theorem is applied; the in-file negations upper_bound_fails_negative_temperature and swap_residual_needs_pos_beta refute those claims directly. Receipt wording kept as 'rejected at the false side condition'."
+  ],
+  "statements_changed": "none; one control theorem added (55 declarations, was 54)"
+ }
 }
