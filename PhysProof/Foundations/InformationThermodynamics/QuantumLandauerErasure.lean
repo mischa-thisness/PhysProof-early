@@ -6,7 +6,7 @@ phase: 10
 difficulty: medium
 blockedBy: spectrum_broadcast_information_loss, spectrum_broadcast_quantum_criterion
 desc: Finite-dimensional quantum Reeb-Wolf identity. A system state rho starts uncorrelated with a bath state gamma, and a unitary U acts on the joint space. For every gamma, with no hypothesis, <rho'_B - gamma, -log gamma> = [S(rho) - S(rho'_S)] + I(S':B') + <rho'_B, log rho'_B - log gamma>, where < , > is Re Tr of the product and S is von Neumann entropy. When the support of rho'_B lies in the support of gamma (in particular for full-rank gamma), Klein's inequality gives <rho'_B - gamma, -log gamma> >= S(rho) - S(rho'_S). For the Gibbs bath gamma = exp(-beta H)/Z the left side is beta times the bath's energy increase Q, so beta*Q >= S(rho) - S(rho'_S) for every real beta, and Q >= (S(rho) - S(rho'_S))/beta when beta > 0; for a fair qubit this reads beta*Q >= log 2 - S(rho'_S). A swap with a qubit Gibbs bath at beta != 0 drops the system entropy strictly and forces Q > 0 at beta > 0, with the bound strict there. Kernel-checked controls: a pure bath with the swap violates the bound (support is load-bearing), the heat form fails for a non-Gibbs bath, and a CNOT with a pure bath shows the mutual-information term cannot be dropped from the identity. Finite dimension only.
-relevance: Quantum counterpart of LandauerErasure.lean (classical finite Reeb-Wolf). Validation/LandauerTest.lean compares measured erasure heats with kT ln 2; this module derives that line, with its correction, for unitary dynamics on density matrices. It does not touch the experimental literals or their open s921 owner decision.
+relevance: Quantum counterpart of LandauerErasure.lean (classical finite Reeb-Wolf). Validation/LandauerTest.lean compares measured erasure heats with kT ln 2. For unitary dynamics on finite density matrices this module derives beta*Q >= log 2 - S(rho'_S) for a fair qubit: the kT ln 2 line lowered by the residual entropy S(rho'_S) of the bit after the unitary. Against a full-rank bath that residual is positive, so the derived bound sits strictly below log 2 (a rank argument stated in the docstring of quantum_landauer_qubit, not formalized). Reeb and Wolf's finite-size corrections are not formalized. It does not touch the experimental literals or their open s921 owner decision.
 ref: Reeb & Wolf, New J. Phys. 16, 103011 (2014)
 url: https://arxiv.org/abs/1306.4352
 links:
@@ -375,9 +375,14 @@ theorem Sᵥₙ_uniform_qubit : Sᵥₙ (MState.uniform : MState (Fin 2)) = Real
   rw [MState.uniform, Sᵥₙ_ofClassical, Hₛ_uniform, Finset.card_univ, Fintype.card_fin]
   norm_num
 
-/-- **Fair-qubit form.** Erasing a maximally mixed qubit against any finite
-Gibbs bath, with any unitary: `β·Q ≥ log 2 − S(ρ'_S)` for every real `β`. The
-residual entropy `S(ρ'_S)` of the imperfectly erased bit is part of the bound. -/
+/-- **Fair-qubit form.** A maximally mixed qubit, any finite Gibbs bath and any
+unitary: `β·Q ≥ log 2 − S(ρ'_S)` for every real `β`. The residual entropy
+`S(ρ'_S)` of the bit after the unitary is part of the bound, so this is not the
+bare `kT ln 2` line. Against a Gibbs bath (full rank, `gibbsState_ker`) the bit
+is never erased exactly: `ρ ⊗ γ` has full rank, so does its unitary conjugate,
+and the partial trace of a positive definite matrix is positive definite, so
+`S(ρ'_S) > 0` and the right side of the bound is strictly below `log 2`. That
+rank argument is not formalized here; the theorem states only the inequality. -/
 theorem quantum_landauer_qubit [Nonempty dB] (β : ℝ) (H : HermitianMat dB ℂ)
     (U : 𝐔[Fin 2 × dB]) :
     Real.log 2 - Sᵥₙ (finalState U MState.uniform (gibbsState β H)).traceRight ≤

@@ -8,25 +8,30 @@
  "files": [
   {
    "path": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean",
-   "sha256": "ead406b5e0b5b00a9120d01de844b2538ba550f0a9795669c4b9274ef57c7163",
-   "lines": 773
+   "sha256": "0fd77efda9b71022163e11f5e9efd027a4b1ee8434d0763490210b157d2cc441",
+   "lines": 778
+  },
+  {
+   "path": "META/claude-quantum-landauer-reeb-wolf-2026-11-16/mutants-appendix.lean.txt",
+   "sha256": "2baf07f14fba9e1b228d5a92b35f217c0884f602cce8272c966d8df813a7fa75",
+   "lines": 66
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-reeb-wolf-2026-11-16 PhysProof/Foundations/InformationThermodynamics/QuantumLandauerErasure.lean",
    "exit_code": 0,
-   "output_tail": "0 errors, 0 warnings; only the 7 inline #check lines print.     ⟪↑(finalState U ρ γ).traceLeft - ↑γ, -(↑γ).log⟫ =       Sᵥₙ ρ - Sᵥₙ (finalState U ρ γ).traceRight +         ⟪↑(finalState U ρ γ).traceLeft, (↑(finalState U ρ γ).traceLeft).log - (↑γ).log⟫"
+   "output_tail": "Repair round, after the docstring edits: 0 errors, 0 warnings; all 57 assert_pure_kernel guards pass; only the 7 inline #check lines print (last: identity_needs_mutualInfo_term : ¬∀ (U : ↥𝐔[Fin 2 × Fin 2]) (ρ γ : MState (Fin 2)), ...). Changes in this round are docstring-only (the dashboard relevance line and the docstring of quantum_landauer_qubit); no statement or proof changed."
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-reeb-wolf-2026-11-16 .scratch-work/QLAxioms.lean  (module body + #print axioms for all 57 asserted declarations; untracked scratch)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-reeb-wolf-2026-11-16 .scratch-work/QLAxioms2.lean  (current module minus its last line + #print axioms for all 57 asserted declarations; untracked scratch)",
    "exit_code": 0,
-   "output_tail": "57 of 57 declarations depend on axioms: [propext, Classical.choice, Quot.sound] or a subset; no sorryAx, no project axiom"
+   "output_tail": "57 of 57 declarations print 'depends on axioms': 45 on one line [propext, Classical.choice, Quot.sound], 12 wrapped over three lines with the same three axioms; 0 sorryAx, 0 errors, no project axiom."
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-reeb-wolf-2026-11-16 .scratch-work/QLMutants.lean  (module body + META/claude-quantum-landauer-reeb-wolf-2026-11-16/mutants-appendix.lean.txt; scratch copy, untracked)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-reeb-wolf-2026-11-16 .scratch-work/QLMutantRepro2.lean  (current module minus its last line `end PhysProof.QuantumLandauerErasure`, then the committed META/claude-quantum-landauer-reeb-wolf-2026-11-16/mutants-appendix.lean.txt verbatim; untracked scratch)",
    "exit_code": 1,
-   "output_tail": "4 errors, one per mutant (QLMutants.lean lines 777, 788, 803, 809); the two refutation examples after them elaborate. Re-run from the committed appendix (module minus its last line, then the appendix): exit 1, exactly 4 errors at lines 781, 792, 807, 813 (shifted by the appendix's 4-line comment header)."
+   "output_tail": "Exactly 4 errors, one per mutant: 786:58 unsolved goals ⊢ (↑γ).ker ≤ (↑(finalState U ρ γ).traceLeft).ker (M1); 797:2 linarith failed (M2); 812:2 linarith failed (M3); 818:2 linarith failed (M4). The four closing examples (lines 825-842), which cite bound_needs_support_hypothesis, heat_bound_flip_fails, identity_needs_mutualInfo_term and heat_bound_needs_gibbs_bath, elaborate with no error."
   }
  ],
  "axioms": {
@@ -327,7 +332,7 @@
    "name": "mutant M1: drop the support hypothesis, same proof script as quantum_landauer_bound_of_support",
    "kind": "mutant (must fail)",
    "expected": "fails at the Klein step because supp rho'_B in supp gamma is no longer available",
-   "observed": "QLMutants.lean:777: error: unsolved goals | ⊢ (↑γ).ker ≤ (↑(finalState U ρ γ).traceLeft).ker"
+   "observed": "QLMutantRepro2.lean:786:58: error: unsolved goals | ⊢ (↑γ).ker ≤ (↑(finalState U ρ γ).traceLeft).ker"
   },
   {
    "name": "heat_bound_needs_gibbs_bath / pure_bath_violates_heat_bound",
@@ -339,7 +344,7 @@
    "name": "mutant M4: Gibbs hypothesis dropped from the heat bound",
    "kind": "mutant (must fail)",
    "expected": "fails: nothing relates beta*Q to the log-flux for a non-Gibbs bath",
-   "observed": "QLMutants.lean:809: error: linarith failed to find a contradiction | a✝ : β * ((finalState U ρ γ).traceLeft.exp_val H - γ.exp_val H) < Sᵥₙ ρ - Sᵥₙ (finalState U ρ γ).traceRight | ⊢ False"
+   "observed": "QLMutantRepro2.lean:818:2: error: linarith failed to find a contradiction | a✝ : β * ((finalState U ρ γ).traceLeft.exp_val H - γ.exp_val H) < Sᵥₙ ρ - Sᵥₙ (finalState U ρ γ).traceRight | ⊢ False"
   },
   {
    "name": "identity_needs_mutualInfo_term (CNOT into a pure bath)",
@@ -351,7 +356,7 @@
    "name": "mutant M3: identity without the mutual-information term, same proof script",
    "kind": "mutant (must fail)",
    "expected": "linarith fails because the S(rho'_B) + S(rho'_S) - S(rho') bookkeeping no longer closes",
-   "observed": "QLMutants.lean:803: error: linarith failed to find a contradiction | a✝ : -⟪↑σ, (↑γ).log⟫ - -⟪↑γ, (↑γ).log⟫ < Sᵥₙ ρ - Sᵥₙ (finalState U ρ γ).traceRight + (⟪↑σ, (↑σ).log⟫ - ⟪↑σ, (↑γ).log⟫) | ⊢ False"
+   "observed": "QLMutantRepro2.lean:812:2: error: linarith failed to find a contradiction | a✝ : -⟪↑σ, (↑γ).log⟫ - -⟪↑γ, (↑γ).log⟫ < Sᵥₙ ρ - Sᵥₙ (finalState U ρ γ).traceRight + (⟪↑σ, (↑σ).log⟫ - ⟪↑σ, (↑γ).log⟫) | ⊢ False"
   },
   {
    "name": "heat_bound_flip_fails / swap_gibbs_qubit_bound_strict",
@@ -362,8 +367,8 @@
   {
    "name": "mutant M2: heat bound with the inequality flipped",
    "kind": "mutant (must fail)",
-   "expected": "linarith fails; the module refutes the universal flipped claim at beta = 1 (second example in the mutant file elaborates)",
-   "observed": "QLMutants.lean:788: error: linarith failed to find a contradiction | a✝ : Sᵥₙ ρ - Sᵥₙ (finalState U ρ (gibbsState β H)).traceRight < β * bathHeat H U ρ (gibbsState β H) | ⊢ False"
+   "expected": "linarith fails; the module refutes the universal flipped claim at beta = 1 (heat_bound_flip_fails; the M2 example in the appendix elaborates)",
+   "observed": "QLMutantRepro2.lean:797:2: error: linarith failed to find a contradiction | a✝ : Sᵥₙ ρ - Sᵥₙ (finalState U ρ (gibbsState β H)).traceRight < β * bathHeat H U ρ (gibbsState β H) | ⊢ False"
   },
   {
    "name": "pure_bath_swap_terms",
@@ -445,8 +450,44 @@
   "HermitianMat.log uses Real.log 0 = 0 on the kernel, so for singular gamma the identity's left side is not a heat and its last term can be negative (pure_bath_swap_terms). The bound is stated under gamma.ker <= rho'_B.ker and under gamma.ker = bot.",
   "Upstream qRelativeEnt is not used (its definition embeds an admitted proof); the relative-entropy term is the explicit trace <rho'_B, log rho'_B - log gamma>, tied to the in-tree umegakiEntropy for full-rank gamma.",
   "Validation/LandauerTest.lean, its experimental literals and the open s921 owner decision are untouched.",
-  "LandauerErasure.lean (classical module, not owned here) still says at lines 52 and 133 that the quantum statement is not formalized; after integration that sentence is stale and should point to this module (integrator or a follow-up claim)."
+  "LandauerErasure.lean (classical module, not owned here) still says at lines 52 and 133 that the quantum statement is not formalized; after integration that sentence is stale and should point to this module (integrator or a follow-up claim).",
+  "quantum_landauer_qubit proves beta*Q >= log 2 - S(rho'_S), not the bare kT ln 2. Against a full-rank (Gibbs) bath the bit is never erased exactly: rho (x) gamma has full rank, so does U(rho (x) gamma)U*, and its system marginal is positive definite, so S(rho'_S) > 0 and the right side is strictly below log 2. That rank argument is stated in the theorem's docstring and is not formalized."
  ],
- "uncertainty": "Low for the mathematics: every result is kernel-checked against main's build at base d1e7780fc with lakefile options, and all 57 asserted declarations are pure kernel. Residual risk is integration-side: the module is not yet imported from PhysProof.lean, so the full build, name-exists and glossary gates have not run on it; lean-check is sound only while main's oleans match origin/main. The dashboard id quantum_landauer_erasure_reeb_wolf is new and its blockedBy ids were copied from the imported modules' headers.",
- "events_emitted": 8
+ "uncertainty": "Low for the mathematics: every result is kernel-checked against main's build at base d1e7780fc with lakefile options, and all 57 asserted declarations are pure kernel (re-checked in the repair round). Residual risk is integration-side: the module is not yet imported from PhysProof.lean, so the full build, name-exists and glossary gates have not run on it; lean-check is sound only while main's oleans match origin/main. The dashboard id quantum_landauer_erasure_reeb_wolf is new and its blockedBy ids were copied from the imported modules' headers.",
+ "events_emitted": 11,
+ "repair_round": {
+  "trigger": "independent verifiers, claims lens, six minor findings; no blocker or major finding",
+  "findings": [
+   {
+    "finding": "Live-feed connection event 93b634e2 said lost information is only relocated into correlations or a displaced bath and only D costs heat; that contradicts beta*Q = dS + I + D.",
+    "disposition": "fixed by an append-only correction event (discovery, quantum_reeb_wolf_identity, activity.log [19:30:02] local, event timestamp 2026-11-19T02:30:02Z): heat over temperature = entropy drop + mutual information + relative-trace displacement, and I + D is the entropy production beta*Q - dS; rho'_B = gamma forces dS = -I <= 0."
+   },
+   {
+    "finding": "Auto figure caption 'erasing one bit costs at least kT ln 2' (event 79c44213) claims more than was proved.",
+    "disposition": "fixed by a correction event (explain, depth 1, quantum_landauer_qubit, activity.log [19:30:03] local, 2026-11-19T02:30:03Z) naming the proved form beta*Q >= log 2 - S(rho'_S) and the strict gap below log 2 for a full-rank bath; the same note is now in the docstring of quantum_landauer_qubit and in limitations. The caption text itself comes from the figure pipeline, which is outside my owned paths."
+   },
+   {
+    "finding": "Commit 4d44a67ea subject 'Lost qubit entropy reappears as correlation plus bath displacement' misdescribes the identity.",
+    "disposition": "no history rewrite (forbidden and unnecessary). The repair commit's subject and body state the result correctly: heat over temperature = lost entropy + correlation + bath displacement. Integrator: use that phrasing in the merge commit and landing record."
+   },
+   {
+    "finding": "Dashboard relevance line 'derives that line, with its correction' is ambiguous next to Reeb-Wolf's finite-size corrections.",
+    "disposition": "fixed: the line now says the module derives beta*Q >= log 2 - S(rho'_S) for a fair qubit, the kT ln 2 line lowered by the residual entropy, and that Reeb-Wolf finite-size corrections are not formalized."
+   },
+   {
+    "finding": "LandauerErasure.lean:133 (and :52) still say the quantum statement is not formalized.",
+    "disposition": "not an owned path; left for the integrator, recorded in limitations. Suggested change: point that bullet to PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure (finite dimension only) in the same change that adds the root import."
+   },
+   {
+    "finding": "mutants-appendix.lean.txt comment promised four kernel refutations but listed two examples.",
+    "disposition": "fixed: the comment names all four module theorems and the appendix now has four examples (M1 bound_needs_support_hypothesis, M2 heat_bound_flip_fails, M3 identity_needs_mutualInfo_term, M4 heat_bound_needs_gibbs_bath); re-running it gives exactly four errors and the four examples elaborate (checks[2])."
+   }
+  ],
+  "statements_changed": false,
+  "events": [
+   "discovery quantum_reeb_wolf_identity (connection-event correction)",
+   "explain quantum_landauer_qubit depth 1 (caption correction)",
+   "pattern quantum_landauer_erasure_reeb_wolf (docstring and appendix repair)"
+  ]
+ }
 }
