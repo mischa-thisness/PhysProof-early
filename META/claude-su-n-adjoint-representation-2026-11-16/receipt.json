@@ -1,0 +1,679 @@
+{
+ "task": "claude-su-n-adjoint-representation-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/su-n-adjoint-representation-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "module_commit": "c8eecc39fb68d9967227ca2d4de83c24474292ed",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryAdjoint.lean",
+   "sha256": "08284d2445833397da9ce9e6edd84b9c83337f8fac49536a1cdcaa745ed20800",
+   "lines": 828
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-adjoint-representation-2026-11-16 PhysProof/Algebra/LieGroup/SpecialUnitaryAdjoint.lean",
+   "exit_code": 0,
+   "output_tail": "repair round, after commit c8eecc39f: 0 errors, 0 warnings (grep -c \"warning\\|error\" = 0); output is the six #check lines only:\n@Ad : {n : ℕ} → SpecialUnitaryGroup n → LieAlg n → LieAlg n\nadRep : (n : ℕ) → Representation ℝ (SpecialUnitaryGroup n) ↥(suSubmodule n)\n@Ad_bracket : ∀ {n : ℕ} (g : SpecialUnitaryGroup n) (X Y : LieAlg n), Ad g (bracket X Y) = bracket (Ad g X) (Ad g Y)\n@killingForm_Ad : ∀ {n : ℕ} (g : SpecialUnitaryGroup n) (X Y : LieAlg n),\n  killingForm n (Ad g X) (Ad g Y) = killingForm n X Y\n@hasDerivAt_Ad_expMap : ∀ {n : ℕ} (X Y : LieAlg n),\n  HasDerivAt (fun s ↦ of.symm ↑(Ad (expMap n (rsmul s X)) Y)) (of.symm (↑X * ↑Y - ↑Y * ↑X)) 0\nSU2Control.Ad_ne_id : Ad SU2Control.diagI ≠ id"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-adjoint-representation-2026-11-16 .scratch-work/LintCheck.lean  (copy of the module with `set_option linter.mathlibStandardSet true` inserted before `noncomputable section`; this is the in-file form of the lakefile option weak.linter.mathlibStandardSet, which lean-check.sh does not pass)",
+   "exit_code": 0,
+   "output_tail": "0 warnings, 0 errors (the 5 warnings the review found at the old lines 325, 593, 599, 617, 629 are gone)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-adjoint-representation-2026-11-16 .scratch-work/LintControl.lean  (instrument control: LintCheck.lean with `change` reverted to `show` in Ad_eq_self_iff)",
+   "exit_code": 0,
+   "output_tail": ".scratch-work/LintControl.lean:340:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.\nHowever, this tactic invocation changed the goal. Please use `change` instead for these purposes.\n(so the linter-on probe is live, and its clean result is not a silent pass)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-adjoint-representation-2026-11-16 PhysProof/Algebra/LieGroup/SpecialUnitaryAdjoint.lean --olean",
+   "exit_code": 0,
+   "output_tail": "olean of the repaired module written to the worker overlay so that the axiom and mutant files below import the current module"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-adjoint-representation-2026-11-16 .scratch-work/Axioms.lean  (one #print axioms per declaration, 84 lines)",
+   "exit_code": 0,
+   "output_tail": "84 declarations, each: depends on axioms: [propext, Classical.choice, Quot.sound]; none on sorryAx or a project axiom"
+  },
+  {
+   "command": "python3 scan of the module: declarations (theorem/def, with SU2Control. prefix inside that namespace) vs assert_pure_kernel lines",
+   "exit_code": 0,
+   "output_tail": "84 declarations, 84 guards, 84 distinct; unguarded [] ; extra []"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-adjoint-representation-2026-11-16 .scratch-work/Mutants.lean",
+   "exit_code": 1,
+   "output_tail": "5 errors, all \"unsolved goals\":\n.scratch-work/Mutants.lean:9:60: error: unsolved goals\n.scratch-work/Mutants.lean:19:77: error: unsolved goals\n.scratch-work/Mutants.lean:27:49: error: unsolved goals\n.scratch-work/Mutants.lean:38:75: error: unsolved goals\n.scratch-work/Mutants.lean:48:53: error: unsolved goals\nThe five refutation examples in the same file elaborate without error."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-adjoint-representation-2026-11-16 .scratch-work/MutantM3Orig.lean  (M3 retried with the module's own proof of hasDerivAt_Ad_expMap_apply_zero)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantM3Orig.lean:13:2: error: Type mismatch: The rewritten hypothesis\n  h\nhas type\n  HasDerivAt (fun s ↦ ↑(Ad (expMap 2 (rsmul s X)) Y) i j) ((↑X * ↑Y - ↑Y * ↑X) i j) 0\nbut is expected to have type\n  HasDerivAt (fun s ↦ ↑(Ad (expMap 2 (rsmul s X)) Y) i j) ((↑Y * ↑X - ↑X * ↑Y) i j) 0"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-adjoint-representation-2026-11-16 .scratch-work/InstrumentCheck.lean  (first round; instrument validation: deliberate rfl : 1 = 2)",
+   "exit_code": 1,
+   "output_tail": "error: Type mismatch rfl ... expected to have type 1 = 2  (checker reports errors; it is not silently green)"
+  }
+ ],
+ "axioms": {
+  "one_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mul_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "inv_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "val_mul_conjTranspose": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "conjTranspose_mul_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lieAlg_ext": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_inv_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_inv_Ad": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_Ad_inv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_bijective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "AdPerm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "AdPerm_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_inv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "suSubmodule": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "mem_suSubmodule": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lieAlgEquiv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "conjLinear": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "adRep": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "adRep_apply_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "adRep_lieAlgEquiv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bracket_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bracket_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ad": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ad_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "conj_mul_conj": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ad_Ad": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ad_bracket_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "trace_conj": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "killingForm_Ad": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "killingForm_ad": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_eq_self_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "expMap_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_expMap_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "toMatrixUnits": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "expMap_Ad": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rsmul_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rsmul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rsmul_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "expMap_rsmul_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_expMap_rsmul_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_Ad_expMap_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_Ad_expMap_apply_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "deriv_Ad_expMap_apply_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_Ad_expMap_at": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_Ad_expMap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "su_one_val_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Ad_su_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.diagI_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.diagI": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.diagI_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.T₁_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.T₂_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.T₃_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.expMap_pi_T₃": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.Ad_diagI_T₁_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.Ad_diagI_T₃": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.T₁_val_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.Ad_diagI_T₁_ne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.Ad_ne_id": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.not_forall_Ad_eq_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.AdPerm_ne_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.ad_T₃_T₁": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.hasDerivAt_Ad_expMap_T₃_T₁": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.not_hasDerivAt_Ad_expMap_T₃_T₁_flipped": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.squeeze": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.squeezeInv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.squeeze_control": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.squeeze_conj_T₃": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.squeeze_conj_T₃_trace_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.squeeze_changes_trace_form": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.negOne_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.negOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.negOne_val": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.negOne_ne_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.Ad_negOne": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.expMap_two_pi_T₃": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SU2Control.AdPerm_not_injective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "SU2Control.Ad_ne_id / not_forall_Ad_eq_self / AdPerm_ne_one",
+   "kind": "non-triviality (proved)",
+   "expected": "Ad is not the identity map on SU(2): Ad(diag(-i,i)) T1 = -T1 != T1",
+   "observed": "proved, pure kernel; diag(-i,i) = exp(pi T3) by expMap_pi_T3"
+  },
+  {
+   "name": "Ad_su_one (degenerate model n = 1)",
+   "kind": "degenerate-model check (proved)",
+   "expected": "on SU(1) every general theorem also holds for the identity, since su(1) = 0",
+   "observed": "proved; the SU(2) controls are what separate Ad from an identity map"
+  },
+  {
+   "name": "M1 mutant_M1: unitarity dropped (det g = 1, g h = 1) in Ad_mem's skew-Hermitian proof for g X g^-1",
+   "kind": "mutant (must fail)",
+   "expected": "tactic proof fails on the false claim; negation proved from squeeze = diag(2,1/2)",
+   "observed": ".scratch-work/Mutants.lean:9:60: error: unsolved goals\ng h : Matrix (Fin 2) (Fin 2) ℂ\nhg : g.det = 1\nhgh : g * h = 1\nX : LieAlg 2\n⊢ -(hᴴ * (↑X * gᴴ)) = -(g * (↑X * h))\nRefutation `¬ ∀ g h, det g = 1 → g h = 1 → ∀ X, (g X h)ᴴ = -(g X h)` elaborates from squeeze_control.",
+   "tactic_note": "Reuses the module tactic (M1: Ad_mem skew-Hermitian branch; M2: Ad_one)."
+  },
+  {
+   "name": "M2 mutant_M2: identity-placeholder claim Ad g X = X on SU(2)",
+   "kind": "mutant (must fail)",
+   "expected": "fails; negation is not_forall_Ad_eq_self",
+   "observed": ".scratch-work/Mutants.lean:19:77: error: unsolved goals\ng : SpecialUnitaryGroup 2\nX : LieAlg 2\n⊢ ↑g * ↑X * (↑g)ᴴ = ↑X\nRefutation `¬ ∀ g X, Ad g X = X` elaborates as not_forall_Ad_eq_self.",
+   "tactic_note": "Reuses the module tactic (M1: Ad_mem skew-Hermitian branch; M2: Ad_one)."
+  },
+  {
+   "name": "M3 mutant_M3: sign-flipped derivative (YX - XY)",
+   "kind": "mutant (must fail)",
+   "expected": "fails; negation via not_hasDerivAt_Ad_expMap_T3_T1_flipped (entry (0,1): -1/2 vs +1/2)",
+   "observed": ".scratch-work/Mutants.lean:27:49: error: unsolved goals\nX Y : LieAlg 2\ni j : Fin 2\nh : HasDerivAt (fun s ↦ ↑(Ad (expMap 2 (rsmul s X)) Y) i j) ((↑X * ↑Y - ↑Y * ↑X) i j) 0\n⊢ (↑Y * ↑X - ↑X * ↑Y) i j = (↑X * ↑Y - ↑Y * ↑X) i j\nRefutation of the universal flipped claim elaborates from not_hasDerivAt_Ad_expMap_T₃_T₁_flipped.",
+   "tactic_note": "Stand-in tactic: `convert h using 1` from the true theorem, not a copy of the module proof. The proved negation not_hasDerivAt_Ad_expMap_T₃_T₁_flipped carries the evidence. See M3-orig for the module's own tactic."
+  },
+  {
+   "name": "M4 mutant_M4: trace form invariant under X -> g X g-dagger for det-1 non-unitary g",
+   "kind": "mutant (must fail)",
+   "expected": "fails; negation via squeeze_changes_trace_form (tr((squeeze T3 squeeze†)^2) = -4 - 1/64 vs tr(T3^2) = -1/2)",
+   "observed": ".scratch-work/Mutants.lean:38:75: error: unsolved goals\ng : Matrix (Fin 2) (Fin 2) ℂ\nhg : g.det = 1\nX Y : LieAlg 2\n⊢ (↑X * (gᴴ * (g * (↑Y * (gᴴ * g))))).trace = (↑X * ↑Y).trace\nRefutation elaborates from squeeze_changes_trace_form.",
+   "tactic_note": "Stand-in tactic: a one-off simp only / trace_mul_comm script. The module proof of killingForm_Ad goes through conj_mul_conj, which needs g in SU(n); running it on a bare matrix g would fail as a type error, not on the false claim, so it is not used. The proved squeeze_changes_trace_form carries the evidence."
+  },
+  {
+   "name": "M5 mutant_M5: AdPerm 2 injective (Ad faithful on SU(2))",
+   "kind": "mutant (must fail)",
+   "expected": "fails; negation AdPerm_not_injective via exp(2 pi T3) = -1 and Ad(-1) = id",
+   "observed": ".scratch-work/Mutants.lean:48:53: error: unsolved goals\ng h : SpecialUnitaryGroup 2\na✝ : (AdPerm 2) g = (AdPerm 2) h\n⊢ ↑g = ↑h\nRefutation `¬ Function.Injective (AdPerm 2)` elaborates as AdPerm_not_injective.",
+   "tactic_note": "Not an attempt at a proof: `intro g h _; apply Subtype.ext` only shows the goal stays open. No proof of injectivity exists to reuse. The proved AdPerm_not_injective (exp(2 pi T3) = -1, Ad(-1) = id) carries the evidence."
+  },
+  {
+   "name": "squeeze_conj_T3_trace_ne_zero",
+   "kind": "negative control (proved)",
+   "expected": "without unitarity, g X g† leaves su(2) through the trace",
+   "observed": "proved: squeeze T3 squeeze† = diag(-2i, i/8), trace -15i/8 != 0"
+  },
+  {
+   "name": "consistency examples",
+   "kind": "cross-check",
+   "expected": "expMap_pi_T3 combined with Ad_diagI_T3 / Ad_diagI_T1_val gives Ad(exp(pi T3)) T3 = T3 and Ad(exp(pi T3)) T1 = -T1",
+   "observed": "both examples elaborate in the module"
+  },
+  {
+   "name": "M3-orig mutant_M3_orig: sign-flipped derivative with the module's own proof (specialise hasDerivAt_Ad_expMap_apply at t = 0, rwa [expMap_rsmul_zero, Ad_one, ad_val])",
+   "kind": "mutant (must fail), original tactic",
+   "expected": "fails because the derivative value is XY - YX, not YX - XY; the statement itself is well-typed (its universal negation elaborates in Mutants.lean)",
+   "observed": ".scratch-work/MutantM3Orig.lean:13:2: error: Type mismatch: The rewritten hypothesis\n  h\nhas type\n  HasDerivAt (fun s ↦ ↑(Ad (expMap 2 (rsmul s X)) Y) i j) ((↑X * ↑Y - ↑Y * ↑X) i j) 0\nbut is expected to have type\n  HasDerivAt (fun s ↦ ↑(Ad (expMap 2 (rsmul s X)) Y) i j) ((↑Y * ↑X - ↑X * ↑Y) i j) 0"
+  },
+  {
+   "name": "linter probe control (LintControl.lean)",
+   "kind": "instrument control",
+   "expected": "reverting change -> show must bring back the linter.style.show warning",
+   "observed": "warning at LintControl.lean:340:4: The `show` tactic ... changed the goal. Please use `change` instead"
+  }
+ ],
+ "declarations": [
+  "Ad",
+  "AdPerm",
+  "AdPerm_apply",
+  "Ad_Ad_inv",
+  "Ad_bijective",
+  "Ad_bracket",
+  "Ad_eq_self_iff",
+  "Ad_expMap_rsmul_val",
+  "Ad_expMap_self",
+  "Ad_inv",
+  "Ad_inv_Ad",
+  "Ad_inv_val",
+  "Ad_mem",
+  "Ad_mul",
+  "Ad_one",
+  "Ad_su_one",
+  "Ad_val",
+  "SU2Control.AdPerm_ne_one",
+  "SU2Control.AdPerm_not_injective",
+  "SU2Control.Ad_diagI_T₁_ne",
+  "SU2Control.Ad_diagI_T₁_val",
+  "SU2Control.Ad_diagI_T₃",
+  "SU2Control.Ad_ne_id",
+  "SU2Control.Ad_negOne",
+  "SU2Control.T₁_val",
+  "SU2Control.T₁_val_ne_zero",
+  "SU2Control.T₂_val",
+  "SU2Control.T₃_val",
+  "SU2Control.ad_T₃_T₁",
+  "SU2Control.diagI",
+  "SU2Control.diagI_mem",
+  "SU2Control.diagI_val",
+  "SU2Control.expMap_pi_T₃",
+  "SU2Control.expMap_two_pi_T₃",
+  "SU2Control.hasDerivAt_Ad_expMap_T₃_T₁",
+  "SU2Control.negOne",
+  "SU2Control.negOne_mem",
+  "SU2Control.negOne_ne_one",
+  "SU2Control.negOne_val",
+  "SU2Control.not_forall_Ad_eq_self",
+  "SU2Control.not_hasDerivAt_Ad_expMap_T₃_T₁_flipped",
+  "SU2Control.squeeze",
+  "SU2Control.squeezeInv",
+  "SU2Control.squeeze_changes_trace_form",
+  "SU2Control.squeeze_conj_T₃",
+  "SU2Control.squeeze_conj_T₃_trace_ne_zero",
+  "SU2Control.squeeze_control",
+  "ad",
+  "adRep",
+  "adRep_apply_val",
+  "adRep_lieAlgEquiv",
+  "ad_Ad",
+  "ad_bracket_val",
+  "ad_val",
+  "bracket",
+  "bracket_mem",
+  "bracket_val",
+  "conjLinear",
+  "conjTranspose_mul_val",
+  "conj_mul_conj",
+  "deriv_Ad_expMap_apply_zero",
+  "expMap_Ad",
+  "expMap_rsmul_zero",
+  "expMap_val",
+  "hasDerivAt_Ad_expMap",
+  "hasDerivAt_Ad_expMap_apply",
+  "hasDerivAt_Ad_expMap_apply_zero",
+  "hasDerivAt_Ad_expMap_at",
+  "inv_val",
+  "killingForm_Ad",
+  "killingForm_ad",
+  "lieAlgEquiv",
+  "lieAlg_ext",
+  "mem_suSubmodule",
+  "mul_val",
+  "one_val",
+  "rsmul",
+  "rsmul_mem",
+  "rsmul_val",
+  "suSubmodule",
+  "su_one_val_eq_zero",
+  "toMatrixUnits",
+  "trace_conj",
+  "val_mul_conjTranspose"
+ ],
+ "root_import": "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjoint",
+ "limitations": [
+  "No continuity or smoothness of g -> Ad g is proved; LieAlg n carries no topology here.",
+  "Ad(exp X) = exp(ad X) is not proved as an operator identity. The derivative is proved entrywise at every t, and as a map into Fin n -> Fin n -> ℂ.",
+  "On SU(2), only -1 in ker Ad is proved in this module. That the kernel is exactly {+-1} and that Ad(SU(2)) is all of SO(3) are already proved in the tree, sorry-free, for the same formula U X U-dagger: PhysProof.SpecialOrthogonalGroup.SU2_double_covers_SO3 (surjective hom SU(2) ->* SO(3), kernel of ncard 2), ker_subset_pair and SU2_to_SO3_surjective in PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean. They are stated for the private adjointAction2 and the private hom SU2_to_SO3 in coordinates on R^3, and are not yet linked to this module's Ad; linking them is open work, not a missing theorem.",
+  "killingForm_Ad and killingForm_ad concern the in-house formula killingForm n X Y = 2n·Re tr(XY) from MatrixLieGroup.lean. Its equality with tr(ad X ∘ ad Y) for su(n) as a real Lie algebra is not proved here.",
+  "The SU(2) non-triviality controls are for n = 2 only. A non-identity Ad for every n ≥ 2 is not stated.",
+  "No LieRing/LieAlgebra instance is put on LieAlg n, and Ad is not packaged as a Mathlib LieEquiv. Ad_bracket proves bracket preservation; with Ad_bijective and the R-linearity of adRep n g (the same map on suSubmodule n, adRep_lieAlgEquiv), Ad g is a bracket-preserving linear bijection of su(n). The bracket is the explicit commutator `bracket`.",
+  "The placeholders PhysProof.adjointAction (PhysProof/Geometry/FiberBundle/Connection.lean, the identity), PhysProof.adjointRep (PhysProof/Algebra/LieGroup/Representations.lean, the identity on LieAlgebraOf G) and the structure PhysProof.AdjointRep (PhysProof/Physics/Classical/YangMillsClassical.lean, whose only inhabitant acts as the identity) are unchanged. Rewiring them to this Ad would change their statements, which needs Mischa's approval.",
+  "Declarations live in the namespace PhysProof.SpecialUnitaryAdjoint. This avoids clashes with other wave-2 workers that may add declarations under PhysProof.SpecialUnitaryGroup, so the names differ from the scouts' `SpecialUnitaryGroup.Ad`."
+ ],
+ "uncertainty": "Low for the mathematics: every declaration elaborates, carries an assert_pure_kernel guard (84 of 84), and depends only on the standard three axioms (re-checked through a re-imported olean after the repair). The module is warning-free both under lean-check.sh and with linter.mathlibStandardSet on (the lakefile weak option), and the linter probe was shown live by a reverted-show control. Remaining risks are integration risks: the full root build was not run (the integrator owns it); simp attributes on one_val, mul_val and inv_val are global simp lemmas about the in-house SpecialUnitaryGroup (all rfl). The check script compiles against main's oleans at base d1e7780fc. The four simp only lists come from simp? and may need refreshing if Mathlib renames a simp lemma.",
+ "events_emitted": 13,
+ "mutant_source": {
+  "path": ".scratch-work/Mutants.lean (untracked, reproduced here; check with lean-check.sh after --olean of the module)",
+  "text": "import PhysProof.Algebra.LieGroup.SpecialUnitaryAdjoint\n\nopen Matrix\nopen PhysProof PhysProof.SpecialUnitaryAdjoint PhysProof.SpecialUnitaryAdjoint.SU2Control\nopen PhysProof.SpecialUnitaryGroup (LieAlg expMap killingForm)\n\n-- M1: unitarity dropped (det = 1 and a two-sided inverse only); Ad_mem's tactic proof.\ntheorem mutant_M1 (g h : Matrix (Fin 2) (Fin 2) ℂ) (hg : g.det = 1) (hgh : g * h = 1)\n    (X : LieAlg 2) : (g * X.val * h)ᴴ = -(g * X.val * h) := by\n  rw [conjTranspose_mul, conjTranspose_mul, X.prop.1]\n  simp only [Matrix.neg_mul, Matrix.mul_neg, Matrix.mul_assoc]\n\n-- M1 is well-typed and false:\nexample : ¬ ∀ (g h : Matrix (Fin 2) (Fin 2) ℂ), g.det = 1 → g * h = 1 →\n    ∀ X : LieAlg 2, (g * X.val * h)ᴴ = -(g * X.val * h) := fun H =>\n  squeeze_control.2.2.2 (H squeeze squeezeInv squeeze_control.2.1 squeeze_control.1 _)\n\n-- M2: the identity-placeholder claim Ad g X = X.\ntheorem mutant_M2 (g : SpecialUnitaryGroup 2) (X : LieAlg 2) : Ad g X = X := by\n  apply lieAlg_ext; simp\n\nexample : ¬ ∀ (g : SpecialUnitaryGroup 2) (X : LieAlg 2), Ad g X = X := not_forall_Ad_eq_self\n\n-- M3: sign-flipped derivative YX - XY.\ntheorem mutant_M3 (X Y : LieAlg 2) (i j : Fin 2) :\n    HasDerivAt (fun s : ℝ => (Ad (expMap 2 (rsmul s X)) Y).val i j)\n      ((Y.val * X.val - X.val * Y.val) i j) 0 := by\n  have h := hasDerivAt_Ad_expMap_apply_zero X Y i j\n  convert h using 1\n\nexample : ¬ ∀ (X Y : LieAlg 2) (i j : Fin 2),\n    HasDerivAt (fun s : ℝ => (Ad (expMap 2 (rsmul s X)) Y).val i j)\n      ((Y.val * X.val - X.val * Y.val) i j) 0 := fun H =>\n  not_hasDerivAt_Ad_expMap_T₃_T₁_flipped (H _ _ 0 1)\n\n-- M4: trace form under a det-1 non-unitary g with g† in place of g⁻¹.\ntheorem mutant_M4 (g : Matrix (Fin 2) (Fin 2) ℂ) (hg : g.det = 1) (X Y : LieAlg 2) :\n    ((g * X.val * gᴴ) * (g * Y.val * gᴴ)).trace = (X.val * Y.val).trace := by\n  simp only [Matrix.mul_assoc]\n  rw [Matrix.trace_mul_comm]\n  simp only [Matrix.mul_assoc]\n\nexample : ¬ ∀ (g : Matrix (Fin 2) (Fin 2) ℂ), g.det = 1 → ∀ (X Y : LieAlg 2),\n    ((g * X.val * gᴴ) * (g * Y.val * gᴴ)).trace = (X.val * Y.val).trace := fun H =>\n  squeeze_changes_trace_form (H squeeze squeeze_control.2.1 _ _)\n\n-- M5: Ad faithful on SU(2).\ntheorem mutant_M5 : Function.Injective (AdPerm 2) := by\n  intro g h _\n  apply Subtype.ext\n\nexample : ¬ Function.Injective (AdPerm 2) := AdPerm_not_injective\n"
+ },
+ "previous_module_commits": [
+  "ff363801c",
+  "affc3ba33"
+ ],
+ "repair_round": {
+  "round": 1,
+  "findings_fixed": [
+   "claims: report said every public declaration had an assert_pure_kernel guard; it was 60 of 84. Fixed: 24 guards added, 84 of 84 guarded (scan in checks).",
+   "claims: \"0 warnings\" held only without weak.linter.mathlibStandardSet. Fixed: show -> change (Ad_eq_self_iff), four flexible simp at h -> simp only lists from simp?; linter-on run gives 0 warnings; reverted-show control shows the probe is live.",
+   "claims: the first-round commit bade2fef3 message says each mutant fails \"under the original tactic\". Only M1 and M2 reuse a module tactic; M3-M5 are stand-ins (tactic_note on each control). Commits are not rewritten (no force-push), so this receipt is the correction. M3 was also re-run with the module's own tactic (M3-orig): it fails on the flipped value.",
+   "claims: the kernel/surjectivity limitation read as a tree-wide gap. Fixed in the header and limitations: not proved in this module; the tree proves both via SpecialOrthogonalGroup.SU2_double_covers_SO3 / ker_subset_pair / SU2_to_SO3_surjective for the private adjointAction2, not yet linked to Ad.",
+   "claims: the live-feed explain event said a gauge rotation sends A to gAg^-1; that is the global law only. Correction event emitted (explain, 19:36:58): local transformations add -(dg)g^-1, only F transforms homogeneously, and that is where killingForm_Ad gives invariance of tr F^2.",
+   "claims: placeholder labels were not Lean names. Fixed: PhysProof.adjointAction, PhysProof.adjointRep, PhysProof.AdjointRep, each with its file.",
+   "claims: Ad_bracket docstring called Ad g a Lie algebra automorphism. Fixed: \"Ad g preserves the bracket\", with the linear-bijection statement assembled from Ad_bijective and adRep, and the note that no LieEquiv is built."
+  ],
+  "statements_changed": "none; no theorem statement was weakened, dropped or rescoped. Changes are docstrings, the module header, 24 added guards, the proof scripts of three control lemmas (squeeze_control, squeeze_conj_T₃_trace_ne_zero, squeeze_changes_trace_form: flexible simp -> simp only), and Ad_eq_self_iff (show -> change).",
+  "events_emitted_this_round": 3
+ }
+}
