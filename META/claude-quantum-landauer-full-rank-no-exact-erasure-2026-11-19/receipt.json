@@ -9,25 +9,25 @@
  "files": [
   {
    "path": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
-   "sha256": "14fda1b638680cd44f2ffa00bf58180144b4f8c7543f6f36075a8b39ce4a7ddd",
-   "lines": 509
+   "sha256": "e6fd4bc1a894eaa0e500bb881ace0ba8461b49e76d3e3ec276fc3bdba9cf9bc3",
+   "lines": 600
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19 PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
    "exit_code": 0,
-   "output_tail": "No errors and no warnings. Output is only the 8 #check lines; last: no_uniform_gap : ∀ (ε : ℝ), 0 < ε → ∃ γ, (↑γ).ker = ⊥ ∧ Sᵥₙ (finalState (swapUnitary (Fin 2)) MState.uniform γ).traceRight < ε"
+   "output_tail": "Repair round, final file: no errors and no warnings. Output is only the 9 #check lines; last: exact_erasure_does_not_need_pure_bath : ¬∀ (U : ↥𝐔[Fin 2 × Fin 2 × Fin 2]) (γ : MState (Fin 2 × Fin 2)), (∃ ψ, (finalState U MState.uniform γ).traceRight = MState.pure ψ) → Sᵥₙ γ = 0"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19 .scratch-work/Axioms.lean  (untracked copy of the module with '#print axioms D' for each of the 29 assert_pure_kernel declarations)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19 .scratch-work/Axioms2.lean  (untracked copy of the final module with #print axioms D for each of the 37 assert_pure_kernel declarations)",
    "exit_code": 0,
-   "output_tail": "29 declarations; every one: depends on axioms: [propext, Classical.choice, Quot.sound]"
+   "output_tail": "37 declarations: 36 depend on axioms [propext, Classical.choice, Quot.sound]; swapFirst (a def) does not depend on any axioms. No sorryAx."
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19 .scratch-work/Mutants.lean  (untracked copy of the module plus 5 mutants that must fail)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-landauer-full-rank-no-exact-erasure-2026-11-19 .scratch-work/Mutants2.lean  (untracked copy of the final module plus 7 mutants that must fail)",
    "exit_code": 1,
-   "output_tail": "Mutants.lean:516:2: error: unsolved goals\nMutants.lean:520:78: error: unsolved goals\nMutants.lean:529:2: error: linarith failed to find a contradiction\nMutants.lean:536:2: error: unsolved goals\nMutants.lean:543:2: error: linarith failed to find a contradiction\n(5 errors, one per mutant; see controls)"
+   "output_tail": "Mutants2.lean:607:2: error: unsolved goals\nMutants2.lean:610:78: error: unsolved goals\nMutants2.lean:619:2: error: linarith failed to find a contradiction\nMutants2.lean:626:2: error: unsolved goals\nMutants2.lean:633:2: error: linarith failed to find a contradiction\nMutants2.lean:637:67: error: unsolved goals\nMutants2.lean:649:2: error: unsolved goals\n(7 errors, one per mutant; see controls)"
   },
   {
    "command": "grep -c sorry PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
@@ -141,6 +141,42 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "swapFirst": [],
+  "prod_relabel_swapFirst": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finalState_swapFirst": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "halfPureBath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "Sᵥₙ_halfPureBath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "halfPureBath_swap_exact_erasure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "halfPureBath_ker_ne_bot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "exact_erasure_does_not_need_pure_bath": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "U_conj_one": [
    "propext",
    "Classical.choice",
@@ -248,6 +284,36 @@
    "kind": "mutant that must fail",
    "expected": "1/100 <= S(rho'_S) for all full-rank qubit baths under the swap is false; refuted by no_bath_independent_gap",
    "observed": "error: linarith failed to find a contradiction"
+  },
+  {
+   "name": "halfPureBath_swap_exact_erasure",
+   "kind": "kernel theorem (positive control, repair round)",
+   "expected": "with the two-qubit bath |0><0| (x) I/2 (entropy log 2), the unitary of swapFirst leaves the fair qubit marginal exactly MState.pure (Ket.basis 0)",
+   "observed": "proved; axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "exact_erasure_does_not_need_pure_bath",
+   "kind": "kernel theorem (naive claim refuted, repair round)",
+   "expected": "the claim withdrawn from live-feed event ce5c1273, \"if some unitary erases the fair qubit exactly then the bath has entropy 0\", is false",
+   "observed": "proved: witness permUnitary swapFirst and halfPureBath, with Sᵥₙ halfPureBath = log 2 > 0"
+  },
+  {
+   "name": "halfPureBath_ker_ne_bot",
+   "kind": "kernel theorem (repair round)",
+   "expected": "the positive-entropy erasing bath is not full rank, consistent with no_exact_erasure_full_rank_bath",
+   "observed": "proved from no_exact_erasure_full_rank_bath and halfPureBath_swap_exact_erasure"
+  },
+  {
+   "name": "mutant_halfPureBath_zero_entropy",
+   "kind": "mutant (must fail, repair round)",
+   "expected": "claiming Sᵥₙ halfPureBath = 0 with the entropy computation leaves the false goal log 2 = 0",
+   "observed": "error: unsolved goals ⊢ Real.log 2 = 0"
+  },
+  {
+   "name": "mutant_fullrank_bath_swapFirst_erases",
+   "kind": "mutant (must fail, repair round)",
+   "expected": "replacing the pure factor by uniform (full-rank bath uniform ⊗ uniform) breaks exact erasure: rewriting with finalState_swapFirst leaves uniform = pure |0>",
+   "observed": "error: unsolved goals ⊢ MState.uniform = MState.pure (Ket.basis 0); the claim is refuted in-file by no_exact_erasure_full_rank_bath"
   }
  ],
  "declarations": [
@@ -272,6 +338,14 @@
   "pure_bath_swap_exact_erasure",
   "no_exact_erasure_needs_full_rank_bath",
   "qubit_strict_needs_full_rank_bath",
+  "swapFirst",
+  "prod_relabel_swapFirst",
+  "finalState_swapFirst",
+  "halfPureBath",
+  "Sᵥₙ_halfPureBath",
+  "halfPureBath_swap_exact_erasure",
+  "halfPureBath_ker_ne_bot",
+  "exact_erasure_does_not_need_pure_bath",
   "U_conj_one",
   "pure_system_stays_pure",
   "no_exact_erasure_needs_full_rank_system",
@@ -301,8 +375,38 @@
   "no_uniform_gap_gibbs uses the state-dependent Hamiltonian H = -log gamma at beta = 1; it does not compute the entropy of the fixed qubitHamiltonian Gibbs state as beta -> infinity.",
   "Reeb and Wolf's quantitative finite-size corrections are not formalized.",
   "Outside this path (integrator fixes, not made here): QuantumLandauerErasure.lean line 9 (relevance) and lines 380-385 (quantum_landauer_qubit docstring) still say the rank argument is not formalized; LandauerErasure.lean lines 133-134 still say the quantum statement is not formalized although QuantumLandauerErasure.lean proves it.",
-  "The module imports QuantumInfo.Finite.Entropy.SSA (0 sorry tokens) only for PosDef_traceRight; it does not import Relative.lean."
+  "The module imports QuantumInfo.Finite.Entropy.SSA (0 sorry tokens) directly, only for PosDef_traceRight. It does not import QuantumInfo.Finite.Entropy.Relative (2 sorry tokens) directly, but Relative is reached transitively through QuantumLandauerErasure (QuantumLandauerErasure -> SpectrumBroadcastInformationLoss -> SpectrumBroadcastPointerDephasing -> FiniteQuantumHolevoSaturation -> SpectrumBroadcastQuantumApproximation -> SpectrumBroadcastQuantumCriterion -> Relative). #print axioms shows no sorryAx on any of the 37 declarations, so no admitted Relative.lean lemma is used.",
+  "The theorems give one direction: full rank => no exact erasure. A bath that is not full rank need not allow exact erasure. Zero bath entropy is not necessary for exact erasure (exact_erasure_does_not_need_pure_bath, witness |0><0| (x) I/2). The sharp rank condition (for a fair qubit, rank gamma <= d_B/2, suggested by a rank count) is not formalized.",
+  "Integration note: the wave-3 branch claude/awareness-landauer-floor-tight-2026-11-19 (PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean, not on main) proves a qubit- and Gibbs-specialised version of the same rank argument (finalState_traceRight_posDef, Sᵥₙ_pos_of_posDef_qubit, residualEntropy_pos, exact_erasure_impossible). This module proves the general full-rank version. If both land, the integrator can re-derive that module's rank lemmas from traceRight_finalState_ker_eq_bot and Sᵥₙ_pos_of_ker_eq_bot, or record the duplication in the atlas. Not checked here: that branch was not read beyond the reviewer's description."
  ],
- "uncertainty": "Low for the mathematics: every declaration is kernel-checked with the standard three axioms, against main's build at base 1b787c6a0 via lean-check.sh. Residual risk is integration-time drift (main's oleans changing before the root import is added) and docstring wording, which no build checks.",
- "events_emitted": 9
+ "uncertainty": "Low for the mathematics: every declaration is kernel-checked with at most the standard three axioms, against main's build via lean-check.sh (main HEAD 32349eeb4 at the repair check, which differs from base 1b787c6a0 only in non-Lean glossary records). Residual risk is integration-time drift and docstring or feed wording, which no build checks; the repair round exists because one feed event overstated the result.",
+ "events_emitted": 12,
+ "repair_round": {
+  "review_findings": [
+   {
+    "finding": "live-feed connection event ce5c1273 claimed perfect erasure needs a zero-entropy (pure) bath",
+    "fix": "withdrawn by a discovery correction event under the same investigation id; the counterexample is now a kernel theorem (exact_erasure_does_not_need_pure_bath) with two new controls and two new mutants; module header and frontmatter state the one-directional scope"
+   },
+   {
+    "finding": "receipt said the module does not import Relative.lean, true only of direct imports",
+    "fix": "limitation reworded with the transitive path, checked by an import-graph walk, plus the no-sorryAx axiom report"
+   },
+   {
+    "finding": "duplication with claude/awareness-landauer-floor-tight-2026-11-19",
+    "fix": "recorded as an integration note in limitations; no change to that branch (outside owned paths)"
+   }
+  ],
+  "new_declarations": [
+   "swapFirst",
+   "prod_relabel_swapFirst",
+   "finalState_swapFirst",
+   "halfPureBath",
+   "Sᵥₙ_halfPureBath",
+   "halfPureBath_swap_exact_erasure",
+   "halfPureBath_ker_ne_bot",
+   "exact_erasure_does_not_need_pure_bath"
+  ],
+  "statements_changed": "none; all 29 earlier declarations are unchanged, 8 added"
+ },
+ "events_note": "12 events emitted by this worker under the investigation id: 9 in the first round (strategy, insight, code, discovery, explain, connection, struggle, pattern, proved) and 3 in the repair round (discovery correction, code, pattern). emit.sh also auto-emitted 1 figure event (celebration SVG strip after proved, figure channel), not counted above."
 }

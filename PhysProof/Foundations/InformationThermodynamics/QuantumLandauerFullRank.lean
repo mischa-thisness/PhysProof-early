@@ -5,7 +5,7 @@ domain: information_theory
 phase: 10
 difficulty: medium
 blockedBy: quantum_landauer_erasure_reeb_wolf
-desc: Formalizes the rank argument that QuantumLandauerErasure.lean left in the docstring of quantum_landauer_qubit. For finite-dimensional states, if the system state rho and the bath state gamma both have trivial kernel (full rank), then for every unitary U the joint state U (rho (x) gamma) U* and its system marginal rho'_S have trivial kernel. A full-rank state in dimension at least 2 has von Neumann entropy strictly above 0, so S(rho'_S) > 0 and the system marginal is never pure. For a fair qubit and a full-rank bath this gives log 2 - S(rho'_S) < log 2 for every U: the entropy drop that the quantum Reeb-Wolf bound charges is strictly below log 2, so the derived lower bound on beta*Q sits strictly below the kT ln 2 line (it does not say beta*Q itself is below log 2). A finite Gibbs bath at any real beta is full rank, and every full-rank state is the Gibbs state of H = -log gamma at beta = 1, so full rank coincides with being the beta = 1 Gibbs state of some Hamiltonian. Kernel-checked controls: a pure bath with the swap leaves the bit exactly pure, a pure system with the identity unitary stays pure, entropy positivity fails in dimension 1, and no bath-independent gap exists (for every epsilon > 0, swapping the fair qubit with some full-rank qubit bath leaves S(rho'_S) < epsilon). Finite dimension only; the strictness is pointwise in U and the bath, not a uniform gap.
+desc: Formalizes the rank argument that QuantumLandauerErasure.lean left in the docstring of quantum_landauer_qubit. For finite-dimensional states, if the system state rho and the bath state gamma both have trivial kernel (full rank), then for every unitary U the joint state U (rho (x) gamma) U* and its system marginal rho'_S have trivial kernel. A full-rank state in dimension at least 2 has von Neumann entropy strictly above 0, so S(rho'_S) > 0 and the system marginal is never pure. For a fair qubit and a full-rank bath this gives log 2 - S(rho'_S) < log 2 for every U: the entropy drop that the quantum Reeb-Wolf bound charges is strictly below log 2, so the derived lower bound on beta*Q sits strictly below the kT ln 2 line (it does not say beta*Q itself is below log 2). A finite Gibbs bath at any real beta is full rank, and every full-rank state is the Gibbs state of H = -log gamma at beta = 1, so full rank coincides with being the beta = 1 Gibbs state of some Hamiltonian. Kernel-checked controls: a pure bath with the swap leaves the bit exactly pure, a two-qubit bath |0><0| (x) I/2 of entropy log 2 also lets a swap leave the bit exactly pure (so full rank, not positive bath entropy, is what forbids exact erasure; zero bath entropy is not necessary), a pure system with the identity unitary stays pure, entropy positivity fails in dimension 1, and no bath-independent gap exists (for every epsilon > 0, swapping the fair qubit with some full-rank qubit bath leaves S(rho'_S) < epsilon). Finite dimension only; the strictness is pointwise in U and the bath, not a uniform gap.
 relevance: Quantum counterpart of LandauerErasure.exact_erasure_impossible_finite_bath (classical, full-support bit and finite Gibbs bath). It proves the rank argument that the relevance line of QuantumLandauerErasure.lean marks as not formalized; updating that line is an integration task outside this module. It does not formalize Reeb and Wolf's finite-size corrections, and it does not touch the experimental literals in Validation/LandauerTest.lean or their open s921 owner decision.
 ref: Reeb & Wolf, New J. Phys. 16, 103011 (2014)
 url: https://arxiv.org/abs/1306.4352
@@ -42,7 +42,8 @@ positivity: a positive definite joint matrix has a positive definite marginal
 the eigenvalues of a trace-one positive definite matrix are positive and sum
 to 1, so in dimension at least 2 one of them lies strictly inside (0, 1), and
 its -x log x term is positive. Controls mark each hypothesis: the pure bath
-with a swap erases exactly, a pure system under the identity stays pure, a
+with a swap erases exactly, a bath of entropy log 2 with a zero eigenvalue
+(|0><0| (x) I/2) erases exactly too, a pure system under the identity stays pure, a
 one-dimensional system has zero entropy, and full-rank qubit baths of small
 entropy show that the gap is not uniform.
 -/
@@ -101,6 +102,11 @@ state.
   `pure_system_stays_pure`, `no_exact_erasure_needs_full_rank_system`,
   `entropy_pos_needs_nontrivial`, `no_uniform_gap`, `no_bath_independent_gap`,
   `no_uniform_gap_gibbs`.
+* Control on the converse: `swapFirst`, `finalState_swapFirst`,
+  `halfPureBath_swap_exact_erasure`, `halfPureBath_ker_ne_bot`,
+  `exact_erasure_does_not_need_pure_bath` — the bath `|0⟩⟨0| ⊗ I/2` has entropy
+  `log 2`, is not full rank, and lets a swap erase a fair qubit exactly, so
+  exact erasure does not need a zero-entropy bath.
 
 ## Where it breaks
 
@@ -116,6 +122,11 @@ state.
   identity derives. Nothing here says the heat `β·Q` itself is below
   `log 2`; the in-tree swap witness `swap_gibbs_qubit_bound_strict` shows the
   heat can exceed that lower bound.
+* One direction only: full rank ⇒ no exact erasure. A bath that is not full
+  rank need not allow exact erasure, and the sharp rank condition (for a fair
+  qubit, `rank γ ≤ d_B / 2`, suggested by a rank count) is not formalized.
+  Zero bath entropy is not necessary for exact erasure
+  (`exact_erasure_does_not_need_pure_bath`).
 * "Exact erasure" is read as "the system marginal is a pure state"
   (`MState.pure ψ` for some ket `ψ`), which covers erasure to `|0⟩⟨0|` and to
   any other pure target.
@@ -353,6 +364,77 @@ theorem qubit_strict_needs_full_rank_bath :
   rw [swap_traceRight, Sᵥₙ_pureBath, sub_zero] at h1
   exact lt_irrefl _ h1
 
+/-! ## Control: a mixed bath with a zero eigenvalue also erases exactly
+
+The proved direction is "exact erasure ⇒ the bath is not full rank". A pure
+bath is enough (`pure_bath_swap_exact_erasure`), but zero bath entropy is not
+needed: the two-qubit bath `|0⟩⟨0| ⊗ I/2` has entropy `log 2` and still lets a
+swap erase a fair qubit exactly. What the rank argument rules out is full rank,
+not positive entropy. A rank count suggests that for a fair qubit the sharp
+condition is `rank γ ≤ d_B / 2`; that condition is not formalized here. -/
+
+/-- The permutation `(a, (b, e)) ↦ (b, (a, e))`: swap the system with the
+first factor of a product bath. -/
+def swapFirst (d e : Type*) : Equiv.Perm (d × (d × e)) where
+  toFun x := (x.2.1, (x.1, x.2.2))
+  invFun x := (x.2.1, (x.1, x.2.2))
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+/-- Relabelling `ρ ⊗ (σ ⊗ τ)` by `swapFirst` gives `σ ⊗ (ρ ⊗ τ)`. -/
+theorem prod_relabel_swapFirst {d e : Type*} [Fintype d] [DecidableEq d] [Fintype e]
+    [DecidableEq e] (ρ σ : MState d) (τ : MState e) :
+    (ρ ⊗ᴹ (σ ⊗ᴹ τ)).relabel (swapFirst d e) = σ ⊗ᴹ (ρ ⊗ᴹ τ) := by
+  apply MState.ext_m
+  ext x y
+  change ((ρ.M.kronecker (σ.M.kronecker τ.M)).mat) ((swapFirst d e) x) ((swapFirst d e) y) =
+    (σ.M.kronecker (ρ.M.kronecker τ.M)).mat x y
+  simp only [HermitianMat.kronecker_mat, Matrix.kroneckerMap_apply, swapFirst, Equiv.coe_fn_mk]
+  ring
+
+/-- With a product bath `σ ⊗ τ`, the unitary of `swapFirst` hands the system
+the old state `σ` of the first bath factor, for every system state `ρ`. -/
+theorem finalState_swapFirst {d e : Type*} [Fintype d] [DecidableEq d] [Fintype e]
+    [DecidableEq e] (ρ σ : MState d) (τ : MState e) :
+    (finalState (permUnitary (swapFirst d e)) ρ (σ ⊗ᴹ τ)).traceRight = σ := by
+  rw [finalState, U_conj_permUnitary, prod_relabel_swapFirst, MState.traceRight_prod_eq]
+
+/-- The two-qubit bath `|0⟩⟨0| ⊗ I/2`: one pure qubit beside one maximally
+mixed qubit. -/
+def halfPureBath : MState (Fin 2 × Fin 2) := pureBath ⊗ᴹ MState.uniform
+
+/-- The bath `|0⟩⟨0| ⊗ I/2` has entropy `log 2`, not `0`. -/
+theorem Sᵥₙ_halfPureBath : Sᵥₙ halfPureBath = Real.log 2 := by
+  rw [halfPureBath, PhysProof.QuantumDarwinism.SpectrumBroadcastInformationLoss.entropy_product,
+    Sᵥₙ_pureBath, Sᵥₙ_uniform_qubit, zero_add]
+
+/-- **Control: a bath of entropy `log 2` erases exactly.** Swapping the fair
+qubit with the pure first factor of `|0⟩⟨0| ⊗ I/2` leaves the qubit in the
+pure state `|0⟩⟨0|`. -/
+theorem halfPureBath_swap_exact_erasure :
+    (finalState (permUnitary (swapFirst (Fin 2) (Fin 2))) MState.uniform
+      halfPureBath).traceRight = MState.pure (Ket.basis 0) := by
+  rw [halfPureBath, finalState_swapFirst, pureBath_eq_pure]
+
+/-- The bath `|0⟩⟨0| ⊗ I/2` is not full rank. The proof runs through the
+module's own theorem: a full-rank bath would forbid the exact erasure of
+`halfPureBath_swap_exact_erasure` (`no_exact_erasure_full_rank_bath`). -/
+theorem halfPureBath_ker_ne_bot : halfPureBath.M.ker ≠ ⊥ := fun h =>
+  no_exact_erasure_full_rank_bath _ halfPureBath h ⟨Ket.basis 0, halfPureBath_swap_exact_erasure⟩
+
+/-- **Control: exact erasure does not need a zero-entropy bath.** The naive
+claim "if some unitary erases the fair qubit exactly, the bath has entropy
+`0`" is false: `|0⟩⟨0| ⊗ I/2` has entropy `log 2 > 0` and erases exactly
+under `swapFirst`. -/
+theorem exact_erasure_does_not_need_pure_bath :
+    ¬ ∀ (U : 𝐔[Fin 2 × (Fin 2 × Fin 2)]) (γ : MState (Fin 2 × Fin 2)),
+      (∃ ψ : Ket (Fin 2), (finalState U MState.uniform γ).traceRight = MState.pure ψ) →
+        Sᵥₙ γ = 0 := by
+  intro h
+  have h0 := h _ halfPureBath ⟨Ket.basis 0, halfPureBath_swap_exact_erasure⟩
+  rw [Sᵥₙ_halfPureBath] at h0
+  exact (Real.log_pos one_lt_two).ne' h0
+
 /-- The identity unitary leaves every state unchanged: `1 ρ 1† = ρ`. -/
 theorem U_conj_one {d : Type*} [Fintype d] [DecidableEq d] (ρ : MState d) :
     ρ.U_conj 1 = ρ := by
@@ -475,6 +557,7 @@ example : gibbsState 1 (-(MState.uniform : MState (Fin 2)).M.log) = MState.unifo
 #check @ker_eq_bot_iff_gibbs
 #check @no_exact_erasure_needs_full_rank_bath
 #check @no_uniform_gap
+#check @exact_erasure_does_not_need_pure_bath
 
 assert_pure_kernel prod_ker_eq_bot
 assert_pure_kernel U_conj_ker_eq_bot
@@ -497,6 +580,14 @@ assert_pure_kernel pureBath_eq_pure
 assert_pure_kernel pure_bath_swap_exact_erasure
 assert_pure_kernel no_exact_erasure_needs_full_rank_bath
 assert_pure_kernel qubit_strict_needs_full_rank_bath
+assert_pure_kernel swapFirst
+assert_pure_kernel prod_relabel_swapFirst
+assert_pure_kernel finalState_swapFirst
+assert_pure_kernel halfPureBath
+assert_pure_kernel Sᵥₙ_halfPureBath
+assert_pure_kernel halfPureBath_swap_exact_erasure
+assert_pure_kernel halfPureBath_ker_ne_bot
+assert_pure_kernel exact_erasure_does_not_need_pure_bath
 assert_pure_kernel U_conj_one
 assert_pure_kernel pure_system_stays_pure
 assert_pure_kernel no_exact_erasure_needs_full_rank_system
