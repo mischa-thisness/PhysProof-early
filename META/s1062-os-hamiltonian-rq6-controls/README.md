@@ -22,8 +22,8 @@ whether it can be tested and what hypotheses it needs:
 
 ## What is proved (all sorry-free; `#print axioms` = propext, Classical.choice, Quot.sound)
 
-File `OSHilbertSpaceControls.lean` (namespace `PhysProof.S1062RQ6`), 47 declarations, each with
-an `assert_pure_kernel` guard; the 38 theorems among them also carry `#print axioms` in the log. It imports
+File `OSHilbertSpaceControls.lean` (namespace `PhysProof.S1062RQ6`), 50 declarations, each with
+an `assert_pure_kernel` guard; the 41 theorems among them also carry `#print axioms` in the log. It imports
 `PhysProof.Util.AssertPureKernel`, not `AxiomCarriers` or `AssertNativeCount`.
 
 The instance trap: `positiveTimeTestFunctions` is a submodule of `ℝ⁴ → ℝ`, whose product
@@ -42,6 +42,7 @@ the OS seminorm; `osHilbertSpace_eq` checks by `rfl` that its completed separati
 | **`OS_HilbertSpace_subsingleton`**, `OS_HilbertSpace_eq_singleton` (target 1) | For every `os : OSTheory`, `OS_HilbertSpace os` is a single point. |
 | `OS_HilbertSpace_endo_eq_id` | Every endofunction of `OS_HilbertSpace os` is `id`. |
 | **`OS_timeSemigroup_eq_id`** (target 1) | `OS_timeSemigroup os τ = id` for every `os` and every `τ`. |
+| `OS_HilbertSpace_norm_eq_zero`, `OS_HilbertSpace_no_unit_vector` | With the norm Mathlib puts on the completion of the OS seminorm (carrier definitionally `OS_HilbertSpace os`), every vector has norm `0`, so there is no unit vector: the one point is the zero vector, and no normalized state, a vacuum included, lives on the space. |
 | `osForm_point` | For `pointReflectionPositive`, on positive-time functions `B(f, g) = f p · g p`, `p = (1,0,0,0)`. |
 | `halfIndicator_null`, `halfIndicator_translate_form` (target 2) | The indicator of `(1/2,0,0,0)` is null; its translate by the in-tree `timeTranslateOnPositiveTime (1/2)` has `B = 1`. |
 | **`point_not_descends_half`** (target 2) | No function on `OSHilbertSpace pointReflectionPositive` intertwines `T_{1/2}` with the canonical map. |
@@ -50,9 +51,10 @@ the OS seminorm; `osHilbertSpace_eq` checks by `rfl` that its completed separati
 | `key_reduction` | For any `rp` with time-translation-invariant `S₂`: `B(T_τ f, T_τ f) = B(f, T_{2τ} f)` (the in-tree `OS_contraction_key_reduction`, re-proved off `OSTheory`). |
 | `descends_of_invariant` | Invariance of `S₂` ⇒ every `T_τ`, `τ ≥ 0`, descends. Cauchy–Schwarz, no bound. |
 | `point_not_invariant` | `pointReflectionPositive.S₂` is not time-translation invariant. |
-| `OSTheory_descends` | On `OSTheory` inputs every `T_τ` descends, vacuously (one-point space). |
+| `OSTheory_descends` | On `OSTheory` inputs every `T_τ` descends, trivially (one-point space; `id` intertwines). |
 | `not_forall_subsingleton`, `point_nontrivial` (controls) | The naive "every `OSHilbertSpace rp` is one point" is false; `pointReflectionPositive` has two distinct points. |
 | `point_ne_toReflectionPositive` (control) | The failing input is not `os.toReflectionPositive` for any `os`. |
+| `point_has_unit_vector` (control) | For `pointReflectionPositive` the same completion norm has a unit vector (the class of the indicator of `p`), so the no-unit-vector theorem comes from `S₂ ≡ 0`, not from the construction. |
 
 Instantiations in the file (`example`): `OS_timeSemigroup trivialOSTheory 1 = id`;
 `OS_Hamiltonian os = id` (this one goes through the marker axiom `OSHamiltonian_axiom`, so it is
@@ -72,7 +74,9 @@ invariant, its quotient is nontrivial, and the descended `T(t) = e^{-t} • id` 
 ## What it means for RQ-6
 
 1. **On `OSTheory` inputs, a restated Hamiltonian cannot be tested.** While `OSTheory` is
-   collapsed, `OS_HilbertSpace os` is one point for every `os`. Any operator a restatement
+   collapsed, `OS_HilbertSpace os` is one point for every `os`, and that point is the zero
+   vector: the reconstructed space is the zero space, with no unit vector and so no state at
+   all, not a one-state world holding only the vacuum (`OS_HilbertSpace_no_unit_vector`). Any operator a restatement
    defines on this same type is `id` (and, with any additive structure, also `0`), so
    self-adjointness, non-negativity and `exp(-tH) = OS_timeSemigroup t` would all hold with
    nothing to check. The restatement needs a non-collapsed input first, i.e. decision
@@ -91,7 +95,8 @@ invariant, its quotient is nontrivial, and the descended `T(t) = e^{-t} • id` 
    (`IsBlockTranslateInvariant`) as an argument of `osTimeTranslate`, and
    `SchwartzPositiveControls.timeKernelForm` is a nonzero invariant form on which the
    descended semigroup is `e^{-t} • id`. That layer, not `ReflPos`, is where an RQ-6 generator
-   could be exercised today. It is a one-dimensional toy.
+   could be exercised today. It is a one-dimensional toy (in-tree
+   `rank_osPreHilbert_timeKernelForm`).
 4. **Prose refinement for the integrator (not edited here).** The `ReflectionPositivity.lean`
    NARRATIVE (lines 155–157) says time translation "need not descend ...; for
    `pointReflectionPositive` it does not". Read per time `τ`, that holds exactly for
@@ -135,6 +140,28 @@ the hypothesis or value restored and passes.
 The main file proves the negation of M2 (`not_forall_subsingleton`), refutes M3 at
 `pointReflectionPositive`, `τ = 1/2` (`point_not_descends_half`), and refutes M1 and M4 by the
 exact range `point_descends_iff`.
+
+## Review round (repair, session 1062)
+
+Independent verifiers flagged three minor claim issues in the first submission (f7a350acc).
+All are fixed here; no theorem statement was weakened or dropped.
+
+1. The module header said `pointReflectionPositive`'s OS space "is one-dimensional". Nothing
+   here proves that (only `point_nontrivial`, two distinct points). The header now attributes
+   one-dimensionality to the in-tree docstring and says what this file proves.
+2. The header said the map from `descends_of_invariant` is "in general neither linear nor
+   continuous off the dense image", an unproved negative. It now says the map is built by
+   choice in `descends_iff` (the induced map on the image of `osEmbed`, `id` off it) and is not
+   claimed linear or continuous.
+3. A live-feed `explain` event said a collapsed theory reconstructs "one state, the vacuum".
+   The one point is the class of `0`, and a zero space has no unit vector, so no state at all.
+   This is now kernel-checked: `OS_HilbertSpace_norm_eq_zero`, `OS_HilbertSpace_no_unit_vector`,
+   with `point_has_unit_vector` as the control showing the same norm does have a unit vector
+   when `S₂` is nonzero. A correction event was emitted in the same investigation.
+
+Also reworded: `OSTheory_descends` holds "trivially", not "vacuously". The integrator may note
+that emit.sh's auto figure for a `proved` event carries the default caption about pushing the
+boundary of what has been rigorously proved; for this META package that overstates.
 
 ## Reproduce
 

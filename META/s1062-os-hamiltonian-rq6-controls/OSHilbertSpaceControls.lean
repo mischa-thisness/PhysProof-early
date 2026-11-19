@@ -30,7 +30,10 @@ restatement would meet, on the in-tree definitions themselves. It changes no in-
   (`OS_HilbertSpace_endo_eq_id`), and in particular `OS_timeSemigroup os τ = id` for every `τ`
   (`OS_timeSemigroup_eq_id`). So any operator a restatement defines on this same type, the
   RQ-6 generator `H` included, is the identity of a one-point space (with any additive
-  structure, also its zero map). A restatement on a different carrier built from
+  structure, also its zero map). The one point is the zero vector: with the norm Mathlib puts
+  on the completion of the OS seminorm, every vector has norm `0`
+  (`OS_HilbertSpace_norm_eq_zero`), so the space has no unit vector
+  (`OS_HilbertSpace_no_unit_vector`) and carries no normalized state, a vacuum included. A restatement on a different carrier built from
   `os.toReflectionPositive` (a complexification, a domain subtype) is not covered by these
   theorems, although it would be fed the same `S₂ ≡ 0`.
 * **Part C (`ReflPos.pointReflectionPositive`).** On positive-time functions its reflected form is
@@ -52,15 +55,18 @@ restatement would meet, on the in-tree definitions themselves. It changes no in-
 * **Controls.** `not_forall_subsingleton` (the naive "every `OSHilbertSpace rp` is one point"
   is false; `pointReflectionPositive` is the counterexample), `point_nontrivial`,
   `point_ne_toReflectionPositive` (the failing input is not in the image of
-  `OSTheory.toReflectionPositive`). Mutants under `controls/`.
+  `OSTheory.toReflectionPositive`), `point_has_unit_vector` (on `pointReflectionPositive` the
+  same completion norm has a unit vector, so the no-state theorem is not an artifact of the
+  construction). Mutants under `controls/`.
 
 ## What is NOT proved
 
 * Nothing here constructs or restates the OS Hamiltonian; RQ-6 stays open.
-* `Descends` asks only for a bare function. `descends_of_invariant` gives a map on the
-  completion that is in general neither linear nor continuous off the dense image; a bounded
-  extension to the completion needs a contraction bound (in-tree:
-  `OS_contraction_property`, from OS temperedness), which is not used or proved here.
+* `Descends` asks only for a bare function. `descends_of_invariant` gives some map on the
+  completion, built by choice in `descends_iff` (the induced map on the image of `osEmbed`,
+  `id` off it); it is not claimed linear or continuous, and no bounded extension is proved.
+  Such an extension needs a contraction bound (in-tree: `OS_contraction_property`, from OS
+  temperedness), which is not used or proved here.
 * No nonzero `ReflectionPositive` satisfying `TimeTranslationInvariant` is exhibited. The only
   in-tree inputs known to satisfy it have `S₂ ≡ 0` (`OSTheory.toReflectionPositive`, by
   `OS_S2_timeTranslation_invariance` or by `S₂ ≡ 0`). Whether invariance on ALL functions
@@ -68,8 +74,9 @@ restatement would meet, on the in-tree definitions themselves. It changes no in-
   linear functional (`OSTheoryCollapse.linear_invariant_zero`), is open. Nonzero invariant
   reflection-positive forms exist in the Schwartz prototype: see
   `SchwartzDescentPointer.lean` (`timeKernelForm`, `osTimeTranslate`).
-* `pointReflectionPositive` is a rank-one toy (its OS space is one-dimensional), not the
-  Schwinger function of any field.
+* `pointReflectionPositive` is a rank-one toy (one-dimensional per the in-tree docstring;
+  this file proves only that its OS space has two distinct points, `point_nontrivial`), not
+  the Schwinger function of any field.
 -/
 
 noncomputable section
@@ -185,6 +192,25 @@ theorem OS_HilbertSpace_endo_eq_id (os : OSTheory)
 /-- **Part B, semigroup.** `OS_timeSemigroup os τ = id` for every `os : OSTheory` and every `τ`. -/
 theorem OS_timeSemigroup_eq_id (os : OSTheory) (τ : ℝ) : OS_timeSemigroup os τ = id :=
   OS_HilbertSpace_endo_eq_id os _
+
+/-- **Part B, the one point is zero.** Give `OS_HilbertSpace os` the norm Mathlib puts on the
+completion of the separation quotient of the synonym (the in-tree OS seminorm
+`√(S₂(θ f, f))`, `norm_osPre`; the carrier is definitionally `OS_HilbertSpace os`,
+`osHilbertSpace_eq`). Then every vector has norm `0`: the single point is the zero vector. -/
+theorem OS_HilbertSpace_norm_eq_zero (os : OSTheory)
+    (x : UniformSpace.Completion (SeparationQuotient (OSPre os.toReflectionPositive))) :
+    ‖x‖ = 0 := by
+  have hx : x = 0 := @Subsingleton.elim _ (OS_HilbertSpace_subsingleton os) _ _
+  rw [hx, norm_zero]
+
+/-- **Part B, no state.** With that norm, `OS_HilbertSpace os` has no unit vector, so no
+normalized state (a vacuum included) lives on it. It is the zero space, not a one-state world. -/
+theorem OS_HilbertSpace_no_unit_vector (os : OSTheory) :
+    ¬ ∃ x : UniformSpace.Completion (SeparationQuotient (OSPre os.toReflectionPositive)),
+      ‖x‖ = 1 := by
+  rintro ⟨x, hx⟩
+  rw [OS_HilbertSpace_norm_eq_zero os x] at hx
+  exact zero_ne_one hx
 
 /-! ## Part C: `pointReflectionPositive` -/
 
@@ -397,7 +423,8 @@ theorem descends_of_invariant (rp : ReflectionPositive) (hinv : TimeTranslationI
 theorem point_not_invariant : ¬ TimeTranslationInvariant pointReflectionPositive :=
   fun h => point_not_descends_half (descends_of_invariant _ h _ _)
 
-/-- On `OSTheory` inputs every `T_τ` descends, vacuously: the space is one point. -/
+/-- On `OSTheory` inputs every `T_τ` descends, trivially: the space is one point and `id`
+intertwines. -/
 theorem OSTheory_descends (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ) :
     Descends os.toReflectionPositive (timeTranslateOnPositiveTime τ hτ) :=
   ⟨id, fun _ => @Subsingleton.elim _ (OS_HilbertSpace_subsingleton os) _ _⟩
@@ -420,6 +447,18 @@ theorem point_nontrivial : Nontrivial (OSHilbertSpace pointReflectionPositive) :
   rw [pointReflectionPositive_osForm_indicator] at this
   norm_num at this
 
+/-- **Control on the no-state theorem.** For `pointReflectionPositive` the same completion norm
+has a unit vector, the class of the indicator of `p` (`B = 1` there), so
+`OS_HilbertSpace_no_unit_vector` comes from `S₂ ≡ 0`, not from how the completion is built. -/
+theorem point_has_unit_vector :
+    ∃ x : UniformSpace.Completion (SeparationQuotient (OSPre pointReflectionPositive)),
+      ‖x‖ = 1 := by
+  refine ⟨osEmbed pointReflectionPositive unitTimeIndicator, ?_⟩
+  unfold osEmbed
+  rw [UniformSpace.Completion.norm_coe, SeparationQuotient.norm_mk, norm_osPre]
+  change Real.sqrt (osForm pointReflectionPositive unitTimeIndicator unitTimeIndicator) = 1
+  rw [pointReflectionPositive_osForm_indicator, Real.sqrt_one]
+
 /-- The failing input is outside the image of `OSTheory.toReflectionPositive`. -/
 theorem point_ne_toReflectionPositive (os : OSTheory) :
     os.toReflectionPositive ≠ pointReflectionPositive := by
@@ -433,6 +472,7 @@ theorem point_ne_toReflectionPositive (os : OSTheory) :
 
 #check @subsingleton_iff
 #check @OS_timeSemigroup_eq_id
+#check @OS_HilbertSpace_no_unit_vector
 #check @point_descends_iff
 #check @descends_of_invariant
 
@@ -484,6 +524,8 @@ end PhysProof.S1062RQ6
 #print axioms PhysProof.S1062RQ6.OS_HilbertSpace_eq_singleton
 #print axioms PhysProof.S1062RQ6.OS_HilbertSpace_endo_eq_id
 #print axioms PhysProof.S1062RQ6.OS_timeSemigroup_eq_id
+#print axioms PhysProof.S1062RQ6.OS_HilbertSpace_norm_eq_zero
+#print axioms PhysProof.S1062RQ6.OS_HilbertSpace_no_unit_vector
 #print axioms PhysProof.S1062RQ6.apply_reflect_unitTimePoint
 #print axioms PhysProof.S1062RQ6.osForm_point
 #print axioms PhysProof.S1062RQ6.osForm_point_self
@@ -508,6 +550,7 @@ end PhysProof.S1062RQ6
 #print axioms PhysProof.S1062RQ6.OSTheory_descends
 #print axioms PhysProof.S1062RQ6.not_forall_subsingleton
 #print axioms PhysProof.S1062RQ6.point_nontrivial
+#print axioms PhysProof.S1062RQ6.point_has_unit_vector
 #print axioms PhysProof.S1062RQ6.point_ne_toReflectionPositive
 
 assert_pure_kernel PhysProof.S1062RQ6.OSPre
@@ -527,6 +570,8 @@ assert_pure_kernel PhysProof.S1062RQ6.OS_HilbertSpace_subsingleton
 assert_pure_kernel PhysProof.S1062RQ6.OS_HilbertSpace_eq_singleton
 assert_pure_kernel PhysProof.S1062RQ6.OS_HilbertSpace_endo_eq_id
 assert_pure_kernel PhysProof.S1062RQ6.OS_timeSemigroup_eq_id
+assert_pure_kernel PhysProof.S1062RQ6.OS_HilbertSpace_norm_eq_zero
+assert_pure_kernel PhysProof.S1062RQ6.OS_HilbertSpace_no_unit_vector
 assert_pure_kernel PhysProof.S1062RQ6.E4
 assert_pure_kernel PhysProof.S1062RQ6.apply_reflect_unitTimePoint
 assert_pure_kernel PhysProof.S1062RQ6.osForm_point
@@ -556,4 +601,5 @@ assert_pure_kernel PhysProof.S1062RQ6.point_not_invariant
 assert_pure_kernel PhysProof.S1062RQ6.OSTheory_descends
 assert_pure_kernel PhysProof.S1062RQ6.not_forall_subsingleton
 assert_pure_kernel PhysProof.S1062RQ6.point_nontrivial
+assert_pure_kernel PhysProof.S1062RQ6.point_has_unit_vector
 assert_pure_kernel PhysProof.S1062RQ6.point_ne_toReflectionPositive

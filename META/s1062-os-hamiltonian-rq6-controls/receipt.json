@@ -10,8 +10,8 @@
  "files": [
   {
    "path": "META/s1062-os-hamiltonian-rq6-controls/OSHilbertSpaceControls.lean",
-   "sha256": "7497c13b3176a027368c9dd0ee8c07ec1fb7ad0976683a164d4b05d9f438a868",
-   "lines": 559
+   "sha256": "386aef7ed116cb5ed716b00005b66b076eb8f9f347a381f1428c3921307b8ee0",
+   "lines": 605
   },
   {
    "path": "META/s1062-os-hamiltonian-rq6-controls/SchwartzDescentPointer.lean",
@@ -20,8 +20,8 @@
   },
   {
    "path": "META/s1062-os-hamiltonian-rq6-controls/README.md",
-   "sha256": "4664c1b5b0da42b092ba3e42e1d72691995f29ec2d5dd6ec432ca143344ac20f",
-   "lines": 151
+   "sha256": "870be94aba1ef30f067aacf61379f04c1155f010a58edc4c70dffde62efdcce0",
+   "lines": 178
   },
   {
    "path": "META/s1062-os-hamiltonian-rq6-controls/controls/M1TauBranchHalf.lean",
@@ -68,7 +68,7 @@
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-hilbert-space-rq6-controls-2026-11-16 META/s1062-os-hamiltonian-rq6-controls/OSHilbertSpaceControls.lean --olean",
    "exit_code": 0,
-   "output_tail": "38 lines of the form: 'PhysProof.S1062RQ6.<decl>' depends on axioms: [propext, Classical.choice, Quot.sound]; no other axiom set, no error, warning or sorry; 47 assert_pure_kernel guards pass. Last lines: 'PhysProof.S1062RQ6.point_ne_toReflectionPositive' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   "output_tail": "41 lines of the form: 'PhysProof.S1062RQ6.<decl>' depends on axioms: [propext, Classical.choice, Quot.sound]; no other axiom set, no error, warning or sorry; 50 assert_pure_kernel guards pass. New in the repair round: 'PhysProof.S1062RQ6.OS_HilbertSpace_norm_eq_zero', 'PhysProof.S1062RQ6.OS_HilbertSpace_no_unit_vector', 'PhysProof.S1062RQ6.point_has_unit_vector' depend on axioms: [propext, Classical.choice, Quot.sound]. Last line: 'PhysProof.S1062RQ6.point_ne_toReflectionPositive' depends on axioms: [propext, Classical.choice, Quot.sound]"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-os-hilbert-space-rq6-controls-2026-11-16 META/s1062-os-hamiltonian-rq6-controls/SchwartzDescentPointer.lean",
@@ -311,6 +311,21 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.OS_HilbertSpace_norm_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.OS_HilbertSpace_no_unit_vector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062RQ6.point_has_unit_vector": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "controls": [
@@ -379,6 +394,12 @@
    "kind": "kernel-checked-control",
    "expected": "the sufficiency hypothesis excludes the failing input",
    "observed": "proved (from descends_of_invariant and point_not_descends_half)"
+  },
+  {
+   "name": "point_has_unit_vector (in main file)",
+   "kind": "kernel-checked-control",
+   "expected": "the no-unit-vector theorem is not an artifact of the completion: with S2 nonzero the same norm has a unit vector",
+   "observed": "proved; the class of the indicator of p = (1,0,0,0) has norm sqrt(B(1_p,1_p)) = 1 in the completion of the synonym for pointReflectionPositive"
   }
  ],
  "declarations": [
@@ -399,6 +420,8 @@
   "PhysProof.S1062RQ6.OS_HilbertSpace_eq_singleton",
   "PhysProof.S1062RQ6.OS_HilbertSpace_endo_eq_id",
   "PhysProof.S1062RQ6.OS_timeSemigroup_eq_id",
+  "PhysProof.S1062RQ6.OS_HilbertSpace_norm_eq_zero",
+  "PhysProof.S1062RQ6.OS_HilbertSpace_no_unit_vector",
   "PhysProof.S1062RQ6.E4",
   "PhysProof.S1062RQ6.apply_reflect_unitTimePoint",
   "PhysProof.S1062RQ6.osForm_point",
@@ -428,12 +451,13 @@
   "PhysProof.S1062RQ6.OSTheory_descends",
   "PhysProof.S1062RQ6.not_forall_subsingleton",
   "PhysProof.S1062RQ6.point_nontrivial",
+  "PhysProof.S1062RQ6.point_has_unit_vector",
   "PhysProof.S1062RQ6.point_ne_toReflectionPositive",
   "PhysProof.S1062RQ6.Pointer.schwartz_descent_pointer"
  ],
  "root_import": null,
  "targets": {
-  "target_1": "DELIVERED. subsingleton_iff (any rp: subsingleton iff osForm vanishes on the diagonal), subsingleton_of_S2_eq_zero, OS_HilbertSpace_subsingleton, OS_HilbertSpace_eq_singleton (with nonemptiness: a single point), OS_HilbertSpace_endo_eq_id, OS_timeSemigroup_eq_id.",
+  "target_1": "DELIVERED. subsingleton_iff (any rp: subsingleton iff osForm vanishes on the diagonal), subsingleton_of_S2_eq_zero, OS_HilbertSpace_subsingleton, OS_HilbertSpace_eq_singleton (with nonemptiness: a single point), OS_HilbertSpace_endo_eq_id, OS_timeSemigroup_eq_id. Repair round: plus OS_HilbertSpace_norm_eq_zero and OS_HilbertSpace_no_unit_vector (the one point is the zero vector; no unit vector, so no normalized state).",
   "target_2": "DELIVERED. halfIndicator_null, halfIndicator_translate_form, point_not_descends_half (no function on OSHilbertSpace pointReflectionPositive intertwines T_1/2), sharpened to point_descends_iff (descends iff tau = 0 or tau >= 1).",
   "target_3": "DELIVERED as a pointer. SchwartzDescentPointer.lean: #check of osTimeTranslate (takes IsBlockTranslateInvariant) and schwartz_descent_pointer, a repackaging of four in-tree SchwartzPositiveControls theorems. Plus, beyond the item: descends_iff and descends_of_invariant on the ReflPos side."
  },
@@ -442,10 +466,21 @@
   "Descends asks for a bare function; the map built by descends_iff is defined by choice and is not claimed linear or continuous. No bounded extension to the completion is proved; that needs a contraction bound (in-tree OS_contraction_property, OSTheory only).",
   "No nonzero ReflectionPositive satisfying TimeTranslationInvariant is exhibited; the only in-tree inputs known to satisfy it have S2 = 0. descends_of_invariant may therefore apply only to degenerate inputs on the ReflPos side.",
   "Part B theorems cover operators on the type OS_HilbertSpace os; a restatement on a different carrier (complexification, domain subtype) is not covered, though it would be fed the same S2 = 0.",
-  "pointReflectionPositive is a rank-one toy; the file proves its OS space has at least two points, not that it is exactly one-dimensional.",
+  "OS_HilbertSpace_norm_eq_zero and OS_HilbertSpace_no_unit_vector use the norm Mathlib puts on the completion of the separation quotient of the synonym OSPre (the in-tree OS seminorm). The tree registers no norm on OSHilbertSpace rp; the carrier is definitionally the same (osHilbertSpace_eq), the instance is supplied here.",
+  "pointReflectionPositive is a rank-one toy (one-dimensional per the in-tree docstring); this file proves only that its OS space has two distinct points (point_nontrivial) and a unit vector (point_has_unit_vector), not that it is exactly one-dimensional.",
   "The Schwartz pointer is a repackaging; its quotient is one-dimensional, uncompleted and single-order, and its rate is a kernel parameter, not a spectral gap.",
   "The example OS_Hamiltonian os = id depends on the project axiom OSHamiltonian_axiom (through OS_Hamiltonian); it is an example, not a pinned theorem."
  ],
- "uncertainty": "Low for the kernel-checked statements (checked against main d1e7780fc oleans via lean-check.sh, sound while main oleans match origin/main). Open and stated as open: whether a time-translation-invariant reflection-positive bilinear form on all functions R4 -> R must be degenerate. The README prose refinement of ReflectionPositivity.lean NARRATIVE lines 155-157 is a reading, not an edit.",
- "events_emitted": 10
+ "uncertainty": "Low for the kernel-checked statements (checked against main d1e7780fc oleans via lean-check.sh, main HEAD still d1e7780fc at check time; sound while main oleans match origin/main). Open and stated as open: whether a time-translation-invariant reflection-positive bilinear form on all functions R4 -> R must be degenerate. The README prose refinement of ReflectionPositivity.lean NARRATIVE lines 155-157 is a reading, not an edit.",
+ "events_emitted": 13,
+ "review_round": {
+  "previous_head": "f7a350accb284ded11c61f1212594d70e58c4f7b",
+  "findings_fixed": [
+   "claims/minor: module header asserted pointReflectionPositive's OS space is one-dimensional; reworded to attribute it to the in-tree docstring and state that only point_nontrivial is proved here.",
+   "claims/minor: module header asserted the map from descends_of_invariant is 'in general neither linear nor continuous off the dense image' (unproved negative); reworded: built by choice in descends_iff (induced map on the image of osEmbed, id off it), not claimed linear or continuous, no bounded extension proved.",
+   "claims/minor: live-feed explain event said a collapsed OSTheory reconstructs 'one state, the vacuum'; the one point is the zero vector and there is no unit vector. Correction event emitted, and the statement is now kernel-checked (OS_HilbertSpace_norm_eq_zero, OS_HilbertSpace_no_unit_vector, control point_has_unit_vector)."
+  ],
+  "also": "OSTheory_descends docstring and README row say 'trivially', not 'vacuously'. README gains a review-round section. The auto 'frontier' caption on the earlier proved-event figure was written by emit.sh, not edited here; noted for the integrator. No statement was weakened or dropped; the 8 controls were re-run with unchanged results.",
+  "event_note": "The correction event was emitted with --plg-conf 4 by a scale slip (0-100 scale); the follow-up code event says to read it as 65."
+ }
 }
