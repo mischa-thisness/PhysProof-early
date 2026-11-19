@@ -1,0 +1,677 @@
+{
+ "task": "claude-lie-algvalued-form-placeholder-reading-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/lie-algvalued-form-placeholder-reading-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "META evidence (no in-tree statement, axiom, sorry or count changes)",
+ "informs_decision": "No continuity record holds an open decision on these axioms (search of JOURNAL/continuity/*.json at main 32349eeb4 for LieAlgValued, IsSmooth, lie-rep-smooth, smooth-retirement, smoothness placeholder: no match). Sibling s1062 proposed s1062-lie-rep-smooth-retirement-route (also unrecorded). Proposed id: s1063-lie-form-smooth-retirement-route, or one decision for all three smoothness placeholders (MathLibDebt.lean:622-624).",
+ "premises_verified": [
+  "Connection.lean:179 opaque LieAlgValued1FormIsSmooth over apply : P → TangentData P → LieAlgebraOf G; :187 axiom for every apply; :223 smooth field default; :177-178 docstring route \"unfold … into Smooth (uncurry apply) and replace the axiom with a proof\" (base 1b787c6a0; unchanged at main 32349eeb4).",
+  "Curvature.lean:261 opaque LieAlgValued2FormIsSmooth; :274 axiom for every apply; :309 smooth field; :233-234 route Smooth (fun p u v => apply p u v).",
+  "LieAlgebraOf G (Connection.lean) is a structure with the single field coords : ℕ → ℝ and never uses G; TangentData P has basePoint and coords : ℕ → ℝ; no TopologicalSpace instance on either exists in the tree.",
+  "Both axioms are live in activeMathlibDebtItems (MathLibDebt.lean:2061-2062).",
+  "s1062 README:180-186 flags the sibling step-function objection as not kernel-checked; no in-tree or META module proves it (grep of PhysProof/ and META/ for LieAlgValued*IsSmooth; registry has no other claim on it).",
+  "Repair round (Parts E, F; base 1b787c6a0, unchanged at main 32349eeb4): LieAlgebraOf.bracket returns LieAlgebraOf.zero G (Curvature.lean:327); CurvatureForm.apply is that bracket (Curvature.lean:371-385), no dω term; localFieldStrength (Curvature.lean:474) and ConnectionForm.localGaugePotential (Connection.lean:529-544) are 'if x ∈ U then pullback else LieAlgebraOf.zero G'.",
+  "PrincipalBundle.LocalSection (PrincipalBundle.lean:316) has only toFun and in_fiber (no continuity, no openness of U); CrossChartWitness.trivBundle (CrossChartLift.lean:645, scoped MulAction instance) and HorizontalLiftGap.canonicalConnection (HorizontalLiftGap.lean:136, form canonicalForm at :120, apply _ v = ⟨v.coords⟩) exist on main and were reused, not re-proved.",
+  "In-tree CurvatureForm.is_horizontal (Curvature.lean:419) already says in its docstring that CurvatureForm is identically zero and proves it under an unused verticality hypothesis; Part E's statements are the hypothesis-free versions, not a first observation."
+ ],
+ "files": [
+  {
+   "path": "META/s1063-lie-algvalued-form-smooth-reading/LieFormContinuityReading.lean",
+   "sha256": "ab7acd787cef81f9c85a7ee9c11ba50c7b123409cb85ca24f45d64309079c16a",
+   "lines": 1173
+  },
+  {
+   "path": "META/s1063-lie-algvalued-form-smooth-reading/README.md",
+   "sha256": "451fe6a7fa944d2bc88a19618dc916b54d943202d41a1f4db5304b131ad3bada",
+   "lines": 256
+  },
+  {
+   "path": "META/s1063-lie-algvalued-form-smooth-reading/controls/M1OpenSet.lean",
+   "sha256": "236f60dd1b0df76cf5e63ae448e1cd94302216ef07eab3952fb6155065730430",
+   "lines": 18
+  },
+  {
+   "path": "META/s1063-lie-algvalued-form-smooth-reading/controls/M2IndiscreteCodomain.lean",
+   "sha256": "94ba80e3b51b0a69e6b9f363a99d56669afbdafd0de0caf7c291b6eb7e4b1418",
+   "lines": 19
+  },
+  {
+   "path": "META/s1063-lie-algvalued-form-smooth-reading/controls/M3DiscreteBase.lean",
+   "sha256": "cb581fb046ce7203c33e29ecec4ce3302c74a07a1d4eaa76489f5710029c72c4",
+   "lines": 18
+  },
+  {
+   "path": "META/s1063-lie-algvalued-form-smooth-reading/controls/M4GuardInstrument.lean",
+   "sha256": "030ba9e5ed7cc454c10da3376b166571030f6436596e78a922f73ca2611ef931",
+   "lines": 11
+  },
+  {
+   "path": "META/s1063-lie-algvalued-form-smooth-reading/controls/M5GuardMsgsPin.lean",
+   "sha256": "811379758c2e3f614a3cc97c02d2c1180c1c1346ee6e4d779f45e26621aefd49",
+   "lines": 18
+  },
+  {
+   "path": "META/s1063-lie-algvalued-form-smooth-reading/controls/M6ConstantStepAntisymm.lean",
+   "sha256": "34e674593895a6ea0e8b519321dc720db604c54a74d222e91e54426349bcb84d",
+   "lines": 21
+  },
+  {
+   "path": "META/s1063-lie-algvalued-form-smooth-reading/controls/M7ZeroVectorField.lean",
+   "sha256": "a4c6990b0849c6e9087a6d30d112feb58da4d09a7d438326674f5eef812c3e8d",
+   "lines": 18
+  },
+  {
+   "path": "META/s1063-lie-algvalued-form-smooth-reading/controls/M8GlobalGauge.lean",
+   "sha256": "a5d5fd511ce9a04a56c7ad065977aabe3284e50f5a64c5e00b6699e02b05029a",
+   "lines": 23
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-algvalued-form-placeholder-reading-2026-11-19 META/s1063-lie-algvalued-form-smooth-reading/LieFormContinuityReading.lean --olean",
+   "exit_code": 0,
+   "output_tail": "ontinuous' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.LieAlgValued2FormIsSmooth.placeholder]\n'PhysProof.S1063LieFormSmooth.localFieldStrength_apply_eq_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.LieAlgValued2FormIsSmooth.placeholder]\n'PhysProof.S1063LieFormSmooth.localFieldStrength_coeff_continuous' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.LieAlgValued2FormIsSmooth.placeholder]\n'PhysProof.S1063LieFormSmooth.ind_preimage_Iio_half' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1063LieFormSmooth.ind_not_continuous_of_not_isClosed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1063LieFormSmooth.not_isClosed_Ioi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1063LieFormSmooth.constSection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_coeff_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.LieAlgValued1FormIsSmooth.placeholder]\n'PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_coeff_not_continuous' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.LieAlgValued1FormIsSmooth.placeholder]\n'PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_univ_coeff_continuous' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.LieAlgValued1FormIsSmooth.placeholder]\n",
+   "note": "0 errors, 0 warnings; 74 #print axioms reports (61 pure kernel, 13 project-axiom users); 61 assert_pure_kernel guards and 13 #guard_msgs pins pass (repair round, after Parts E and F)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-algvalued-form-placeholder-reading-2026-11-19 META/s1063-lie-algvalued-form-smooth-reading/controls/M1OpenSet.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-lie-algvalued-form-smooth-reading/controls/M1OpenSet.lean:18:50: error: unsolved goals\nv0 : TangentData ℝ\n⊢ False\n",
+   "note": "expected exit 1 (negative control); rerun in the repair round against the updated main file"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-algvalued-form-placeholder-reading-2026-11-19 META/s1063-lie-algvalued-form-smooth-reading/controls/M2IndiscreteCodomain.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-lie-algvalued-form-smooth-reading/controls/M2IndiscreteCodomain.lean:19:71: error: `fun_prop` was unable to prove `Continuous fun x ↦ x.coords 0`\n\nIssues:\n  No theorems found for `PhysProof.LieAlgebraOf.coords` in order to prove `Continuous fun x ↦ x.coords 0`\n",
+   "note": "expected exit 1 (negative control); rerun in the repair round against the updated main file"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-algvalued-form-placeholder-reading-2026-11-19 META/s1063-lie-algvalued-form-smooth-reading/controls/M3DiscreteBase.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-lie-algvalued-form-smooth-reading/controls/M3DiscreteBase.lean:17:53: error: unsolved goals\n⊢ False\n",
+   "note": "expected exit 1 (negative control); rerun in the repair round against the updated main file"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-algvalued-form-placeholder-reading-2026-11-19 META/s1063-lie-algvalued-form-smooth-reading/controls/M4GuardInstrument.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-lie-algvalued-form-smooth-reading/controls/M4GuardInstrument.lean:11:0: error: assert_pure_kernel failed: 'PhysProof.S1063LieFormSmooth.placeholder2_does_not_entail_continuity' depends on non-standard axiom(s) [PhysProof.LieAlgValued2FormIsSmooth.placeholder] (only propext, Classical.choice, Quot.sound are allowed).\n",
+   "note": "expected exit 1 (negative control); rerun in the repair round against the updated main file"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-algvalued-form-placeholder-reading-2026-11-19 META/s1063-lie-algvalued-form-smooth-reading/controls/M5GuardMsgsPin.lean",
+   "exit_code": 1,
+   "output_tail": "'PhysProof.S1063LieFormSmooth.discontinuousLieAlgValued1Form' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.LieAlgValued1FormIsSmooth.placeholder]\nMETA/s1063-lie-algvalued-form-smooth-reading/controls/M5GuardMsgsPin.lean:17:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:\n\n  info: 'PhysProof.S1063LieFormSmooth.discontinuousLieAlgValued1Form' depends on axioms: [propext,\n   Classical.choice,\n-  Quot.sound]\n+  Quot.sound,\n+  PhysProof.LieAlgValued1FormIsSmooth.placeholder]\n",
+   "note": "expected exit 1 (negative control); rerun in the repair round against the updated main file"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-algvalued-form-placeholder-reading-2026-11-19 META/s1063-lie-algvalued-form-smooth-reading/controls/M6ConstantStepAntisymm.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-lie-algvalued-form-smooth-reading/controls/M6ConstantStepAntisymm.lean:15:82: error: unsolved goals\ncase pos\np : ℝ\nu v : TangentData ℝ\nx✝ : ℕ\nh✝ : 0 ≤ p\n⊢ False\n",
+   "note": "expected exit 1 (negative control); rerun in the repair round against the updated main file"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-algvalued-form-placeholder-reading-2026-11-19 META/s1063-lie-algvalued-form-smooth-reading/controls/M7ZeroVectorField.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-lie-algvalued-form-smooth-reading/controls/M7ZeroVectorField.lean:18:5: error: unsolved goals\n⊢ False\n",
+   "note": "expected exit 1 (negative control); rerun in the repair round against the updated main file"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lie-algvalued-form-placeholder-reading-2026-11-19 META/s1063-lie-algvalued-form-smooth-reading/controls/M8GlobalGauge.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-lie-algvalued-form-smooth-reading/controls/M8GlobalGauge.lean:23:46: error: unsolved goals\n⊢ False\n",
+   "note": "expected exit 1 (negative control); rerun in the repair round against the updated main file"
+  }
+ ],
+ "axioms": {
+  "PhysProof.S1063LieFormSmooth.ind": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.ind_preimage_Ioi_half": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.ind_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.step": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.step_eq_ind": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.not_isOpen_Ici_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.step_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.indForm1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.linIndForm1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.linIndForm1_linear": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.indForm1_coeff_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.linIndForm1_coeff_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.linIndForm1_coeff_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.stepForm1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.stepForm1_coords_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.stepForm1_eq_indForm1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.stepForm1_coeff_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.form1_reading_entailing_continuity_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.form1_reading_false_of_not_isOpen": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.form1_coeffContinuity_iff_discrete": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.linear_form1_reading_false_of_not_isOpen": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.linear_form1_reading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.form1_not_continuous_uncurry_of_coeff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.stepForm1_uncurry_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.stepForm1_uncurry_continuous_indiscrete": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.coords_not_continuous_indiscrete": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.opaque1_entailing_continuity_incompatible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.opaque1_entailing_continuity_incompatible_of_not_discrete": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.placeholder1_does_not_entail_continuity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+  ],
+  "PhysProof.S1063LieFormSmooth.discontinuousLieAlgValued1Form": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+  ],
+  "PhysProof.S1063LieFormSmooth.lieAlgValued1Form_discontinuous_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+  ],
+  "PhysProof.S1063LieFormSmooth.indForm2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.stepForm2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.stepForm2_coords_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.coordVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.areaIndForm2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.areaIndForm2_antisymm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.areaIndForm2_bilinear_left": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.areaIndForm2_coeff_coordVec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.indForm2_coeff_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.areaIndForm2_coeff_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.stepForm2_coeff_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.form2_reading_entailing_continuity_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.form2_reading_false_of_not_isOpen": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.form2_coeffContinuity_iff_discrete": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.antisymm_form2_reading_false_of_not_isOpen": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.form2_not_continuous_uncurry_of_coeff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.opaque2_entailing_continuity_incompatible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.opaque2_entailing_continuity_incompatible_of_not_discrete": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.placeholder2_does_not_entail_continuity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
+  ],
+  "PhysProof.S1063LieFormSmooth.discontinuousLieAlgValued2Form": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
+  ],
+  "PhysProof.S1063LieFormSmooth.lieAlgValued2Form_discontinuous_exists": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
+  ],
+  "PhysProof.S1063LieFormSmooth.constForm1": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.constForm2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.constForm1_coeff_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.constForm2_coeff_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.indForm1_univ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.linIndForm1_zero_field_coeff_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.nat_form1_coeff_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.step_continuous_indiscrete": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.step_continuous_discrete_base": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.stepForm1_not_linear": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.stepForm2_not_antisymm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.curvatureForm_apply_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
+  ],
+  "PhysProof.S1063LieFormSmooth.curvatureForm_coeff_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
+  ],
+  "PhysProof.S1063LieFormSmooth.localFieldStrength_apply_eq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
+  ],
+  "PhysProof.S1063LieFormSmooth.localFieldStrength_coeff_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued2FormIsSmooth.placeholder"
+  ],
+  "PhysProof.S1063LieFormSmooth.ind_preimage_Iio_half": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.ind_not_continuous_of_not_isClosed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.not_isClosed_Ioi_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.constSection": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_coeff_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+  ],
+  "PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_coeff_not_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+  ],
+  "PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_univ_coeff_continuous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+  ]
+ },
+ "controls": [
+  {
+   "name": "M1OpenSet",
+   "kind": "mutant (engine at the open set univ: constant form 1)",
+   "expected": "fail: side goal ¬ IsOpen univ is false",
+   "observed": "exit 1: META/s1063-lie-algvalued-form-smooth-reading/controls/M1OpenSet.lean:18:50: error: unsolved goals\nv0 : TangentData ℝ\n⊢ False",
+   "twin": "negation proved in main file: constForm1_coeff_continuous; indForm1_univ"
+  },
+  {
+   "name": "M2IndiscreteCodomain",
+   "kind": "mutant (drop heval via ⊤ on LieAlgebraOf G)",
+   "expected": "fail: heval at ⊤ unprovable (it is false: coords_not_continuous_indiscrete)",
+   "observed": "exit 1: META/s1063-lie-algvalued-form-smooth-reading/controls/M2IndiscreteCodomain.lean:19:71: error: `fun_prop` was unable to prove `Continuous fun x ↦ x.coords 0`\n\nIssues:\n  No theorems found for `PhysProof.LieAlgebraOf.coords` in order to prove `Continuous fun x ↦ x.coords 0`",
+   "twin": "negation proved in main file: stepForm1_uncurry_continuous_indiscrete; coords_not_continuous_indiscrete"
+  },
+  {
+   "name": "M3DiscreteBase",
+   "kind": "mutant (general-base refutation on discrete ℕ, U = {0})",
+   "expected": "fail: side goal ¬ IsOpen {0} in ℕ is false",
+   "observed": "exit 1: META/s1063-lie-algvalued-form-smooth-reading/controls/M3DiscreteBase.lean:17:53: error: unsolved goals\n⊢ False",
+   "twin": "negation proved in main file: nat_form1_coeff_continuous"
+  },
+  {
+   "name": "M4GuardInstrument",
+   "kind": "instrument (assert_pure_kernel on an axiom user)",
+   "expected": "fail naming PhysProof.LieAlgValued2FormIsSmooth.placeholder",
+   "observed": "exit 1: META/s1063-lie-algvalued-form-smooth-reading/controls/M4GuardInstrument.lean:11:0: error: assert_pure_kernel failed: 'PhysProof.S1063LieFormSmooth.placeholder2_does_not_entail_continuity' depends on non-standard axiom(s) [PhysProof.LieAlgValued2FormIsSmooth.placeholder] (only propext, Classical.choice, Quot.sound are allowed)."
+  },
+  {
+   "name": "M5GuardMsgsPin",
+   "kind": "instrument (#guard_msgs pinned to the pure-kernel list on an axiom user)",
+   "expected": "fail: message mismatch showing + PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+   "observed": "exit 1: 'PhysProof.S1063LieFormSmooth.discontinuousLieAlgValued1Form' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n PhysProof.LieAlgValued1FormIsSmooth.placeholder]\nMETA/s1063-lie-algvalued-form-smooth-reading/controls/M5GuardMsgsPin.lean:17:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:\n\n  info: 'PhysProof.S1063LieFormSmooth.discontinuousLieAlgValued1Form' depen"
+  },
+  {
+   "name": "M6ConstantStepAntisymm",
+   "kind": "mutant (constant step 2-form claimed antisymmetric)",
+   "expected": "fail: branch 0 ≤ p leaves 1 = -1, simplified to False",
+   "observed": "exit 1: META/s1063-lie-algvalued-form-smooth-reading/controls/M6ConstantStepAntisymm.lean:15:82: error: unsolved goals\ncase pos\np : ℝ\nu v : TangentData ℝ\nx✝ : ℕ\nh✝ : 0 ≤ p\n⊢ False",
+   "twin": "negation proved in main file: stepForm2_not_antisymm"
+  },
+  {
+   "name": "M7ZeroVectorField",
+   "kind": "mutant (fibre-linear form along the zero field; drop (v p).coords n = 1)",
+   "expected": "fail: side goal ∀ p, 0 = 1 is false",
+   "observed": "exit 1: META/s1063-lie-algvalued-form-smooth-reading/controls/M7ZeroVectorField.lean:18:5: error: unsolved goals\n⊢ False",
+   "twin": "negation proved in main file: linIndForm1_zero_field_coeff_continuous"
+  },
+  {
+   "name": "M8GlobalGauge",
+   "kind": "mutant (Part F in the global gauge U = univ instead of the open patch (0, oo))",
+   "expected": "fail: side goal ¬ IsClosed univ is false",
+   "observed": "exit 1: META/s1063-lie-algvalued-form-smooth-reading/controls/M8GlobalGauge.lean:23:46: error: unsolved goals\n⊢ False",
+   "twin": "negation proved in main file: localGaugePotential_trivBundle_univ_coeff_continuous"
+  }
+ ],
+ "declarations": [
+  "PhysProof.S1063LieFormSmooth.ind",
+  "PhysProof.S1063LieFormSmooth.ind_preimage_Ioi_half",
+  "PhysProof.S1063LieFormSmooth.ind_not_continuous",
+  "PhysProof.S1063LieFormSmooth.step",
+  "PhysProof.S1063LieFormSmooth.step_eq_ind",
+  "PhysProof.S1063LieFormSmooth.not_isOpen_Ici_zero",
+  "PhysProof.S1063LieFormSmooth.step_not_continuous",
+  "PhysProof.S1063LieFormSmooth.indForm1",
+  "PhysProof.S1063LieFormSmooth.linIndForm1",
+  "PhysProof.S1063LieFormSmooth.linIndForm1_linear",
+  "PhysProof.S1063LieFormSmooth.indForm1_coeff_not_continuous",
+  "PhysProof.S1063LieFormSmooth.linIndForm1_coeff_eq",
+  "PhysProof.S1063LieFormSmooth.linIndForm1_coeff_not_continuous",
+  "PhysProof.S1063LieFormSmooth.stepForm1",
+  "PhysProof.S1063LieFormSmooth.stepForm1_coords_zero",
+  "PhysProof.S1063LieFormSmooth.stepForm1_eq_indForm1",
+  "PhysProof.S1063LieFormSmooth.stepForm1_coeff_not_continuous",
+  "PhysProof.S1063LieFormSmooth.form1_reading_entailing_continuity_false",
+  "PhysProof.S1063LieFormSmooth.form1_reading_false_of_not_isOpen",
+  "PhysProof.S1063LieFormSmooth.form1_coeffContinuity_iff_discrete",
+  "PhysProof.S1063LieFormSmooth.linear_form1_reading_false_of_not_isOpen",
+  "PhysProof.S1063LieFormSmooth.linear_form1_reading_false",
+  "PhysProof.S1063LieFormSmooth.form1_not_continuous_uncurry_of_coeff",
+  "PhysProof.S1063LieFormSmooth.stepForm1_uncurry_not_continuous",
+  "PhysProof.S1063LieFormSmooth.stepForm1_uncurry_continuous_indiscrete",
+  "PhysProof.S1063LieFormSmooth.coords_not_continuous_indiscrete",
+  "PhysProof.S1063LieFormSmooth.opaque1_entailing_continuity_incompatible",
+  "PhysProof.S1063LieFormSmooth.opaque1_entailing_continuity_incompatible_of_not_discrete",
+  "PhysProof.S1063LieFormSmooth.placeholder1_does_not_entail_continuity",
+  "PhysProof.S1063LieFormSmooth.discontinuousLieAlgValued1Form",
+  "PhysProof.S1063LieFormSmooth.lieAlgValued1Form_discontinuous_exists",
+  "PhysProof.S1063LieFormSmooth.indForm2",
+  "PhysProof.S1063LieFormSmooth.stepForm2",
+  "PhysProof.S1063LieFormSmooth.stepForm2_coords_zero",
+  "PhysProof.S1063LieFormSmooth.coordVec",
+  "PhysProof.S1063LieFormSmooth.areaIndForm2",
+  "PhysProof.S1063LieFormSmooth.areaIndForm2_antisymm",
+  "PhysProof.S1063LieFormSmooth.areaIndForm2_bilinear_left",
+  "PhysProof.S1063LieFormSmooth.areaIndForm2_coeff_coordVec",
+  "PhysProof.S1063LieFormSmooth.indForm2_coeff_not_continuous",
+  "PhysProof.S1063LieFormSmooth.areaIndForm2_coeff_not_continuous",
+  "PhysProof.S1063LieFormSmooth.stepForm2_coeff_not_continuous",
+  "PhysProof.S1063LieFormSmooth.form2_reading_entailing_continuity_false",
+  "PhysProof.S1063LieFormSmooth.form2_reading_false_of_not_isOpen",
+  "PhysProof.S1063LieFormSmooth.form2_coeffContinuity_iff_discrete",
+  "PhysProof.S1063LieFormSmooth.antisymm_form2_reading_false_of_not_isOpen",
+  "PhysProof.S1063LieFormSmooth.form2_not_continuous_uncurry_of_coeff",
+  "PhysProof.S1063LieFormSmooth.opaque2_entailing_continuity_incompatible",
+  "PhysProof.S1063LieFormSmooth.opaque2_entailing_continuity_incompatible_of_not_discrete",
+  "PhysProof.S1063LieFormSmooth.placeholder2_does_not_entail_continuity",
+  "PhysProof.S1063LieFormSmooth.discontinuousLieAlgValued2Form",
+  "PhysProof.S1063LieFormSmooth.lieAlgValued2Form_discontinuous_exists",
+  "PhysProof.S1063LieFormSmooth.constForm1",
+  "PhysProof.S1063LieFormSmooth.constForm2",
+  "PhysProof.S1063LieFormSmooth.constForm1_coeff_continuous",
+  "PhysProof.S1063LieFormSmooth.constForm2_coeff_continuous",
+  "PhysProof.S1063LieFormSmooth.indForm1_univ",
+  "PhysProof.S1063LieFormSmooth.linIndForm1_zero_field_coeff_continuous",
+  "PhysProof.S1063LieFormSmooth.nat_form1_coeff_continuous",
+  "PhysProof.S1063LieFormSmooth.step_continuous_indiscrete",
+  "PhysProof.S1063LieFormSmooth.step_continuous_discrete_base",
+  "PhysProof.S1063LieFormSmooth.stepForm1_not_linear",
+  "PhysProof.S1063LieFormSmooth.stepForm2_not_antisymm",
+  "PhysProof.S1063LieFormSmooth.curvatureForm_apply_eq_zero",
+  "PhysProof.S1063LieFormSmooth.curvatureForm_coeff_continuous",
+  "PhysProof.S1063LieFormSmooth.localFieldStrength_apply_eq_zero",
+  "PhysProof.S1063LieFormSmooth.localFieldStrength_coeff_continuous",
+  "PhysProof.S1063LieFormSmooth.ind_preimage_Iio_half",
+  "PhysProof.S1063LieFormSmooth.ind_not_continuous_of_not_isClosed",
+  "PhysProof.S1063LieFormSmooth.not_isClosed_Ioi_zero",
+  "PhysProof.S1063LieFormSmooth.constSection",
+  "PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_coeff_eq",
+  "PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_coeff_not_continuous",
+  "PhysProof.S1063LieFormSmooth.localGaugePotential_trivBundle_univ_coeff_continuous"
+ ],
+ "root_import": null,
+ "limitations": [
+  "The current axioms are not shown inconsistent: with the opaques left opaque, the model := True validates them (metatheoretic, not kernel-checked). Only the route that gives an opaque continuity content AND keeps its axiom is refuted.",
+  "Refutation holds at every topological group G (binders [Group G] [TopologicalSpace G] [IsTopologicalGroup G]) and every NON-DISCRETE base P; on a discrete base the continuity reading is vacuous (form1/form2_coeffContinuity_iff_discrete).",
+  "Readings with content only for connection forms on P (equivariance, fundamental fields) or curvature forms of a connection are not covered; Part F does not refute them (localGaugePotential is a form on the base M, not a connection form) and Part E shows the current curvature forms are 0. Covered restricted classes are fibre-linear 1-forms and antisymmetric, left-additive 2-forms. The only ConnectionForm instantiated is canonicalConnection on trivBundle (Part F).",
+  "No smooth-manifold structure: Smooth (uncurry apply) is addressed through continuity, for every pair of topologies on TangentData P and LieAlgebraOf G in which the coordinate readout is continuous; ContMDiff is not stated.",
+  "\"No choice needed\" is mathematical (step/indicator exist in ZF with excluded middle); every declaration still lists Classical.choice via Mathlib reals, decidable order and Set.indicator.",
+  "In-tree instances (Parts E, F; kernel-checked, axiom users through definitions only). localFieldStrength (Curvature.lean:474) is identically 0 on and off U while LieAlgebraOf.bracket is the zero placeholder and CurvatureForm has no dω term, so its coefficients are continuous for every bundle, connection, U and section (localFieldStrength_coeff_continuous): its zero-off-U indicator shape is latent, not live, until a dω term or non-zero bracket lands. localGaugePotential (Connection.lean:529-544) is live for one in-tree input: canonicalConnection on CrossChartWitness.trivBundle, constant gauge over the open (0, oo), coefficient along a unit-coordinate vector = indicator of (0, oo), jumps at 0 (localGaugePotential_trivBundle_coeff_not_continuous). Which bundles, connections and sections give a live jump in general is not characterised (prose: boundary points of U where the pulled-back coefficients do not tend to 0).",
+  "M2 fails with a fun_prop automation message (no lemma for LieAlgebraOf.coords); its statement is nonetheless unprovable, since the main file proves its negation (stepForm1_uncurry_continuous_indiscrete) and refutes its open goal (coords_not_continuous_indiscrete).",
+  "Part E depends on the current placeholders: CurvatureForm and localFieldStrength are zero only because LieAlgebraOf.bracket returns zero and no dω term exists; if either changes, Part E's statements may become false.",
+  "Part F is evidence about the in-tree extension-by-zero definition of localGaugePotential (patch open, gauge the restriction of a global section), not a claim that a smooth gauge field in physics jumps. The effect of a jump on the field strength is not formalized; README item 4 gives an uncited heuristic only (a normal-component jump is pure gauge distributionally)."
+ ],
+ "uncertainty": "Low for the kernel results (all 74 declarations elaborate with 0 errors and 0 warnings; axiom reports as listed; 8 controls fail as recorded). Moderate for the prose options in the README. The physical remark in README item 4 about what a jump does to the field strength is a heuristic, uncited and not formalized; no physics claim here rests on a citation.",
+ "events_emitted": 13,
+ "events_note": "9 authored events (strategy, insight, code, pattern, discovery, explain d1, connection d1, struggle d1, proved); emit.sh auto-emitted one celebration figure after the proved event. The 21:36:42 code event said 62 declarations / 56 pure kernel; a later twin (linIndForm1_zero_field_coeff_continuous) made the round-1 final 63 / 57, as the struggle and proved events state (the repair round brings it to 74 / 61). Repair round: 4 authored events (discovery correcting localFieldStrength, discovery on the live localGaugePotential jump, explain d1 correcting the physics claim, proved). The first repair event passed --plg-conf 0.8 and drew a SCHEMA_WARN (the scale is 0-100); it still reached the activity log. CORRECTIONS to round-1 events: (1) discovery event 42f69d68 (04:40:18Z) said in-tree localFieldStrength would generally fail at the boundary of U under a continuity reading. That is false for the current tree: localFieldStrength is identically 0 (Part E, localFieldStrength_apply_eq_zero), so its indicator shape is latent. The live in-tree instance is localGaugePotential (Part F). (2) connection event d0c90cc3 (04:42:45Z) said 'in physics (cited, not formalized here) a potential that jumps across a wall has curvature concentrated on the wall'. No citation was supplied, so 'cited' was unsupported, and the claim is too broad: it can hold only for jumps in tangential components; a jump in the normal component alone is pure gauge distributionally (A = theta(x) c dx = d(x theta(x) c), F = 0); the package's 1-form witnesses live on the 1-dimensional base R and carry no curvature. Heuristic, uncited.",
+ "commit_hook_note": "Both commits passed the pre-commit hooks (no --no-verify). On 94f8e2b21 scripts/sorry-db-guard.sh printed a WARN (non-blocking) that a fresh scan would change .sorry-db. Diagnosed into a scratch copy (SORRY_DB_OUT=.scratch-work/sdb.snap, .sorry-db untouched): the 866 sorry entries are identical; the difference is classifier-owned stats fields (done 650 vs 664, done_proof_form_raw, done_source, done_scanner_raw, done_evidence_status) present at base, unrelated to this package, whose .lean files contain no sorry. .sorry-db is not an owned path and was not changed. Repair-round commits b706c47ec and 67f094e90 passed the pre-commit hooks (no --no-verify).",
+ "repair_round": {
+  "review_findings": [
+   "claims/minor: README item 3, receipt limitations[5] and discovery event 42f69d68 cited localFieldStrength as an in-tree form of the refuted shape; it is identically zero in the current tree.",
+   "claims/minor: connection event d0c90cc3 called an uncited physics claim 'cited' and stated it too broadly; receipt 'uncertainty' repeated 'cited physics'."
+  ],
+  "fixes": [
+   "Part E (kernel-checked): curvatureForm_apply_eq_zero, curvatureForm_coeff_continuous, localFieldStrength_apply_eq_zero, localFieldStrength_coeff_continuous.",
+   "Part F (kernel-checked, beyond the requested prose fix): ind_preimage_Iio_half, ind_not_continuous_of_not_isClosed, not_isClosed_Ioi_zero, constSection, localGaugePotential_trivBundle_coeff_eq, localGaugePotential_trivBundle_coeff_not_continuous, localGaugePotential_trivBundle_univ_coeff_continuous; control M8GlobalGauge.",
+   "README items 2(a), 3, 4 and the not-proved list rewritten; limitations[2], [5] rewritten and two added; uncertainty no longer says cited; events_note records both corrections."
+  ],
+  "new_imports": [
+   "PhysProof.Geometry.FiberBundle.CrossChartLift",
+   "PhysProof.Geometry.FiberBundle.HorizontalLiftGap"
+  ],
+  "previous_head": "c797911b43b972745650ff30d58b1332208d3b19"
+ }
+}
