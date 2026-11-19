@@ -1,0 +1,77 @@
+{
+ "id": "white-noise",
+ "title": "White noise (Gaussian white noise)",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "white-noise measure",
+  "uncorrelated noise",
+  "i.i.d. noise"
+ ],
+ "match_terms": [
+  "white noise",
+  "white-noise",
+  "Gaussian white noise",
+  "discrete white noise"
+ ],
+ "code_terms": [
+  "whiteNoise_exists",
+  "whiteNoise_unique"
+ ],
+ "html": "<p class=\"entry-definition\"><strong>White noise</strong> is a random signal whose values at distinct times or indices have mean zero, a common variance and no correlation, so its power spectrum is flat. In <strong>Gaussian white noise</strong> the values are jointly Gaussian, hence independent. In continuous time it is not a function: Gaussian white noise on $\\mathbb R$ is a random tempered distribution $w$ with $\\mathbb E\\,e^{i\\langle w,\\varphi\\rangle}=e^{-\\|\\varphi\\|_2^2/2}$ and formal covariance $\\delta(t-s)$; its law exists and is unique by the Bochner–Minlos theorem.</p>\n<p class=\"entry-scope\"><code>whiteNoise_exists</code> and <code>whiteNoise_unique</code> give exactly one probability measure on the dual $s'$ of the rapidly decreasing sequences (cylinder σ-algebra) whose finite marginals are the centred Gaussians with covariance <code>ell2Cov</code> $(f,g)=\\sum_n f_ng_n$; its characteristic functional is $e^{-\\sum_n f_n^2/2}$. This is discrete white noise. That the coordinates $\\omega(\\delta_n)$ are independent standard Gaussians is the classical reading, not a stated theorem, and nothing carries the measure to $\\mathcal S'(\\mathbb R)$.</p>\n<p class=\"entry-scope\">The phrase is also used loosely: <code>noisyZ</code> is an equal mixture of a Z-basis record state and the maximally mixed two-qubit state, and the coin net in <code>HKClustering/WhiteNoise.lean</code> puts independent fair coins at the points of Minkowski space. Neither is the Gaussian measure above.</p>\n<!--P:white-noise--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">White noise is static with no memory: the hiss at one instant says nothing about the next, and every pitch is equally loud. The picture fails in continuous time, where a single instant would have infinite variance; only averages against test functions are genuine random numbers. Fidelity: 80/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>RapidDecreaseWhiteNoise.lean</code>, <code>RapidDecreaseNuclear.lean</code>, <code>GaussianCylindrical.lean</code>, <code>WhiteNoise.lean</code>, <code>SpectrumBroadcastPointerAlgebra.lean</code>; <a href=\"https://en.wikipedia.org/wiki/White_noise\" target=\"_blank\" rel=\"noopener\">White noise</a>; <a href=\"https://en.wikipedia.org/wiki/Nuclear_space\" target=\"_blank\" rel=\"noopener\">Nuclear space</a>.</p><p>Related: <a href=\"#gaussian-measure\">Gaussian measure</a> · <a href=\"#characteristic-function\">characteristic function</a> · <a href=\"#distribution\">distribution theory</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean",
+  "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+  "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+  "PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean",
+  "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean",
+  "sources": [
+   "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+   "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+   "PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+   "https://en.wikipedia.org/wiki/White_noise",
+   "https://en.wikipedia.org/wiki/Nuclear_space"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "115e64cff6d26d57bf2720255f3a3aa0f879e25167bf783a481588333c827851",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/reviews/white-noise.json",
+   "sha256": "6a80fa27c6ae7cb80dabca744d7a9cbd8878f1a5a66518f165ca355ae3d5d66a"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Analysis/Measure/RapidDecreaseWhiteNoise.lean",
+    "sha256": "325c880963d2e69176b175a37e7be10f25416969dba32f7bf618d02836299d95"
+   },
+   {
+    "path": "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+    "sha256": "a6aa597f549904ae72a83554b58562314c472f42486e58423a5f765e830a82e2"
+   },
+   {
+    "path": "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+    "sha256": "d460b43bb7702fcee73c3163c60d82d8f5fad970b22ebd6c34f24061d0af038f"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/HKClustering/WhiteNoise.lean",
+    "sha256": "0ada3e3cd0ba150e0e2bac4f5f145aa88f6605a193d4e0c9116af885c9d139af"
+   },
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerAlgebra.lean",
+    "sha256": "cd9e8cfa313b77aee6fcdd330e75f4347aedc9f358fecd2e568b3922b1161fbc"
+   }
+  ]
+ }
+}

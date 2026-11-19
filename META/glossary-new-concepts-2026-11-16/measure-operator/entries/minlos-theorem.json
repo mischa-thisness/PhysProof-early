@@ -1,0 +1,85 @@
+{
+ "id": "minlos-theorem",
+ "title": "Minlos’s theorem (Bochner–Minlos theorem)",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "characteristic functional",
+  "nuclear space",
+  "cylindrical measure",
+  "Bochner–Minlos–Sazonov theorem"
+ ],
+ "match_terms": [
+  "Minlos's theorem",
+  "Minlos’s theorem",
+  "Minlos theorem",
+  "Bochner–Minlos theorem",
+  "Bochner–Minlos"
+ ],
+ "code_terms": [
+  "minlos_extension",
+  "IsHilbertNuclear"
+ ],
+ "html": "<p class=\"entry-definition\"><strong>Minlos’s theorem</strong> (Bochner–Minlos): on a nuclear space $A$, every continuous positive-definite functional $C$ with $C(0)=1$ is the Fourier transform of a unique probability measure $\\mu$ on the dual $A'$: $C(f)=\\int e^{i\\omega(f)}\\,d\\mu(\\omega)$. It is used to build probability measures on spaces of distributions; the Gaussian case $C(f)=e^{-\\|f\\|^2/2}$ gives the white-noise measure.</p>\n<p class=\"entry-scope\"><code>minlos_extension</code> starts from a <code>CylindricalMeasure</code>, a linearly consistent family of finite-dimensional marginals, rather than from a bare functional, so the finite-dimensional Bochner step is avoided. If its characteristic functional is continuous and the separable space $E$ satisfies <code>IsHilbertNuclear</code> (countably many Hilbertian seminorms generating the topology, with Hilbert–Schmidt inclusions), some probability measure on <code>WeakDual ℝ E</code> has exactly those marginals, unique by <code>eq_of_extends</code>. The σ-algebra is the cylinder σ-algebra, not a Borel one.</p>\n<p class=\"entry-scope\">The spaces proved <code>IsHilbertNuclear</code> at this revision are $\\mathbb R$ and the rapidly decreasing sequences $s$ (<code>isHilbertNuclear_rapidDecrease</code>). On such spaces <code>minlos_gaussian</code> gives the centred Gaussian with characteristic functional $e^{-B(f,f)/2}$ for a symmetric positive semidefinite form $B$ with continuous $f\\mapsto B(f,f)$. Schwartz space is not shown nuclear (no Hermite isomorphism $\\mathcal S(\\mathbb R)\\cong s$), so no free-field measure on tempered distributions follows yet.</p>\n<!--P:minlos-theorem--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A characteristic functional answers every question of the form “what is the average of exp(i times measurement f)?”. Minlos says that on a nuclear space a consistent, continuous set of answers comes from one genuine random linear functional. Nuclearity keeps that random object a functional on the test space instead of something too rough to evaluate. Fidelity: 70/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>Minlos.lean</code>, <code>CylindricalBasic.lean</code>, <code>CylindricalExtension.lean</code>, <code>GaussianCylindrical.lean</code>, <code>MinlosSupport.lean</code>, <code>RapidDecreaseNuclear.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Nuclear_space\" target=\"_blank\" rel=\"noopener\">Nuclear space</a>.</p><p>Related: <a href=\"#characteristic-function\">characteristic function</a> · <a href=\"#gaussian-measure\">Gaussian measure</a> · <a href=\"#schwartz-space\">Schwartz space</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Analysis/Measure/Minlos.lean",
+  "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+  "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+  "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+  "PhysProof/Analysis/Measure/MinlosSupport.lean",
+  "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Analysis/Measure/Minlos.lean",
+  "sources": [
+   "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+   "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+   "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+   "PhysProof/Analysis/Measure/MinlosSupport.lean",
+   "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+   "https://en.wikipedia.org/wiki/Nuclear_space",
+   "https://en.wikipedia.org/wiki/White_noise"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "2cc4d58f15c0e8cfefb948ae6004da0f1ba8cfa94f247d679b82373bdd4ffa48",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/reviews/minlos-theorem.json",
+   "sha256": "48f51a64b59164361c8d5add7c634942830499f26abbaf40fbbe41dde0dd98e7"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Analysis/Measure/Minlos.lean",
+    "sha256": "3e3bb92dd9ad27f911af0e704c325f0e8fa859adc09545cf0c12043f9f6746cc"
+   },
+   {
+    "path": "PhysProof/Analysis/Measure/CylindricalBasic.lean",
+    "sha256": "d13a6386b0ed5cdef593a7b11450a73187d75196beb2cd60dcb8362fb6896f4f"
+   },
+   {
+    "path": "PhysProof/Analysis/Measure/CylindricalExtension.lean",
+    "sha256": "c3f59f416bfeabdb734a55bf02f5b67e027c82c002348433e4dd3ae67467ed47"
+   },
+   {
+    "path": "PhysProof/Analysis/Measure/GaussianCylindrical.lean",
+    "sha256": "d460b43bb7702fcee73c3163c60d82d8f5fad970b22ebd6c34f24061d0af038f"
+   },
+   {
+    "path": "PhysProof/Analysis/Measure/MinlosSupport.lean",
+    "sha256": "12eab952dcc011cd4a4cf236c5d905a3af9299c4a003dec59e9c6136f8e92626"
+   },
+   {
+    "path": "PhysProof/Analysis/Measure/RapidDecreaseNuclear.lean",
+    "sha256": "a6aa597f549904ae72a83554b58562314c472f42486e58423a5f765e830a82e2"
+   }
+  ]
+ }
+}

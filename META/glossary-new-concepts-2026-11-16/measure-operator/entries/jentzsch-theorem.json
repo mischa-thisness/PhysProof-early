@@ -1,0 +1,75 @@
+{
+ "id": "jentzsch-theorem",
+ "title": "Jentzsch’s theorem (Perron–Frobenius for positivity-improving operators)",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "Perron root",
+  "Perron eigenvector",
+  "positivity improvement",
+  "Perron–Frobenius–Jentzsch theorem"
+ ],
+ "match_terms": [
+  "Jentzsch's theorem",
+  "Jentzsch’s theorem",
+  "Jentzsch theorem",
+  "Perron–Frobenius theorem",
+  "Perron–Frobenius theory",
+  "positivity-improving"
+ ],
+ "code_terms": [
+  "IsPositivityImproving",
+  "IsPositivityPreserving"
+ ],
+ "html": "<p class=\"entry-definition\">The <strong>Perron–Frobenius theorem</strong>: a square matrix with strictly positive entries has a simple positive eigenvalue $r$ with a positive eigenvector, exceeding the modulus of every other eigenvalue (for irreducible nonnegative matrices, other eigenvalues of modulus $r$ can occur). <strong>Jentzsch’s theorem</strong> carries this to integral operators with positive kernel. In operator form, $T$ on real $L^2(X,\\mu)$ is <em>positivity-improving</em> if every nonzero $f\\ge0$ goes to $Tf&gt;0$ a.e.; then an eigenvalue $\\|T\\|$ is simple, with an a.e. strictly positive eigenvector.</p>\n<p class=\"entry-scope\"><code>IsPositivityImproving.topEigenspace_simple</code> proves that simplicity from positivity improvement alone, given one nonzero eigenvector for $\\|T\\|$. For compact self-adjoint $T\\neq0$, <code>jentzsch_of_positivityImproving</code> adds existence, an a.e. positive unit eigenvector $v_0$ and $|\\lambda|&lt;\\|T\\|$ for every eigenvector orthogonal to it; <code>jentzsch_uniformGap_of_positivityImproving</code> adds one bound $\\delta&lt;\\|T\\|$ on $v_0^\\perp$. Positivity-preserving is not enough: the identity on two points has a two-dimensional top eigenspace.</p>\n<p class=\"entry-scope\">The only lattice-gauge operator proved positivity-improving at this revision is the link-reflection Gram operator of the Wilson weight on the 4D side-four torus, $\\beta\\ge0$ (<code>realTransfer_isPositivityImproving</code>); <code>wilsonGram_groundState</code> gives it a simple a.e.-positive top eigenvector with every other eigenvalue strictly below $\\|T\\|$. It is not the <a href=\"#transfer-matrix\">transfer matrix</a>, no gap size is estimated, and no Yang–Mills mass gap follows.</p>\n<!--P:jentzsch-theorem--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">If every part of a system passes some influence to every other part, the most persistent pattern cannot split into a positive camp and a negative camp: merging the camps scores at least as well, so the top pattern has one sign everywhere, and two one-signed patterns are never orthogonal, so there is only one. The picture suggests mixing over time; the theorem is an inequality about one fixed operator. Fidelity: 74/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PerronFrobenius.lean</code>, <code>JentzschSimplicity.lean</code>, <code>WilsonTransferL2Real.lean</code>, <code>WilsonGramPerronFrobenius.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem\" target=\"_blank\" rel=\"noopener\">Perron–Frobenius theorem</a>.</p><p>Related: <a href=\"#eigenvalue-eigenvector\">eigenvalue</a> · <a href=\"#compact-operator\">compact operator</a> · <a href=\"#reflection-positivity\">reflection positivity</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Analysis/PerronFrobenius.lean",
+  "PhysProof/Analysis/JentzschSimplicity.lean",
+  "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+  "PhysProof/Physics/QFT/Constructive/WilsonGramPerronFrobenius.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Analysis/PerronFrobenius.lean",
+  "sources": [
+   "PhysProof/Analysis/JentzschSimplicity.lean",
+   "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+   "PhysProof/Physics/QFT/Constructive/WilsonGramPerronFrobenius.lean",
+   "https://en.wikipedia.org/wiki/Perron%E2%80%93Frobenius_theorem",
+   "https://en.wikipedia.org/wiki/Krein%E2%80%93Rutman_theorem",
+   "https://www.johndcook.com/blog/2017/11/21/a-circle-of-zeros-jentzschs-theorem/"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "f70a6dfecb808855b0aebff892e413ffcbb4a2ed8a770043b1fa35943a54709c",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/measure-operator/reviews/jentzsch-theorem.json",
+   "sha256": "e907e7674539e740c8183c45702696bb404bba8fb6462f3d179e3ac85762ab26"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Analysis/PerronFrobenius.lean",
+    "sha256": "f1e2de09177103ae510e6ba0bd3f276198aa4b606a2e11a7c20b576ba959b91c"
+   },
+   {
+    "path": "PhysProof/Analysis/JentzschSimplicity.lean",
+    "sha256": "e8f936a53313624423aefcdc9bc4ea1df4c115acba84bcd0234143cf8d07c0b8"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferL2Real.lean",
+    "sha256": "30117743d61b2627898ab972db5b320487fd771394250c7b574f6a9450d36358"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/Constructive/WilsonGramPerronFrobenius.lean",
+    "sha256": "e1db054d819b3fd102e169877c192492544c992f2f944824ad7bae0290b8f476"
+   }
+  ]
+ }
+}
