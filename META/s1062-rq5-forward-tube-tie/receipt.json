@@ -1,0 +1,366 @@
+{
+ "task": "claude-rq5-forward-tube-tie-free-field-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/rq5-forward-tube-tie-free-field-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "informs_decision": "s919-degenerate-restatement-queue (RQ-5)",
+ "files": [
+  {
+   "path": "META/s1062-rq5-forward-tube-tie/ForwardTubeTieFreeField.lean",
+   "sha256": "448468b6a68f5acea8455e53f01900990411121118d63d604a2bbe701cc879a6",
+   "lines": 821
+  },
+  {
+   "path": "META/s1062-rq5-forward-tube-tie/README.md",
+   "sha256": "68b8628e897a8a19c41a21d0350b30e3800856c8ffb1aa83d25bf6e92cf74f2d",
+   "lines": 110
+  },
+  {
+   "path": "META/s1062-rq5-forward-tube-tie/controls/MutantConstantWitness.lean",
+   "sha256": "7698bf38ec1d28446088929707abd85907bcac0f1035d2b70330ec880640cba0",
+   "lines": 76
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq5-forward-tube-tie-free-field-2026-11-16 META/s1062-rq5-forward-tube-tie/ForwardTubeTieFreeField.lean",
+   "exit_code": 0,
+   "output_tail": "F₂ →\n      ∀ {M₁ M₂ : ℝ},\n        (∀ z ∈ closure cptTube, ‖F₁ z‖ ≤ M₁) → (∀ z ∈ closure cptTube, ‖F₂ z‖ ≤ M₂) → EqOn F₁ F₂ (closure cptTube)\n'PhysProof.ForwardTubeTie.correlation_analyticOn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.freeScalarField_tie' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.freeScalarField_tieBounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.eqOn_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.eqOn_needs_boundary_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.free_bounded_witness_eq_correlation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ForwardTubeTie.free_connected_not_constant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.s919_constant_separates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.tie_without_closure_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.negative_energy_wave_control' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.zeroField_bounded_witness_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ForwardTubeTie.zeroField_s919_constant_fails' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "note": "0 errors, 0 warnings; 54 assert_pure_kernel guards pass silently"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-rq5-forward-tube-tie-free-field-2026-11-16 META/s1062-rq5-forward-tube-tie/controls/MutantConstantWitness.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-rq5-forward-tube-tie/controls/MutantConstantWitness.lean:57:67: error: unsolved goals\nf : SchwartzSpace4\nx : MinkowskiSpace\n⊢ 1 = connectedTwoPoint (freeScalarField 1 ⋯) () () f f x\nMETA/s1062-rq5-forward-tube-tie/controls/MutantConstantWitness.lean:65:67: error: unsolved goals\nf : SchwartzSpace4\nx : MinkowskiSpace\nh0 : smearedVacuum (zeroField (freeScalarField 1 ⋯)) () f = 0\n⊢ False\n",
+   "note": "expected failure (negative control)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.ForwardTubeTie.correlation_analyticOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.freeScalarField_tie": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.freeScalarField_tieBounded": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.eqOn_of_bounded": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.eqOn_needs_boundary_agreement": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.free_bounded_witness_eq_correlation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.free_connected_not_constant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.s919_constant_separates": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.tie_without_closure_degenerate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.negative_energy_wave_control": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.zeroField_bounded_witness_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.zeroField_s919_constant_fails": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardTubeTie.cptTube": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.cptTube_eq_forwardTube": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.isOpen_cptTube": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.smearedVacuum": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.connectedTwoPoint": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.TieWitness": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.ForwardTubeTieCandidate": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.ForwardTubeTieBounded": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.ForwardTubeTieBounded.toCandidate": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.realPoint_not_mem_cptTube": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.approach_timeDir_mem_cptTube": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.tendsto_approach_timeDir": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.realPoint_mem_closure": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.TieWitness.tendsto_boundary": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.TieWitness.tendsto_time_approach": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.TieWitness.edge_eq_of_tube_eq": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.line": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.line_im": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.differentiable_line": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.line_I": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.line_ofReal": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.line_mem_cptTube": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.line_mem_closure": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.TieWitness.eqOn_of_bounded": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.s919_constant_witness": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.zeroField": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.zeroField_smearedVacuum": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.zeroField_connectedTwoPoint": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.zeroField_not_isNontrivial": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.zeroField_tieBounded": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.zeroField_witness_edge_zero": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.massiveBand_subset_closedForwardCone": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.integral_cutSymbol_eq_coneLaplace": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.analyticOn_integral_cutSymbol": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.cptTube_subset_closedFutureTube": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.isClosed_closedFutureTube": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.closure_cptTube_subset": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.correlation_continuousOn": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.correlation_norm_le": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.free_connectedTwoPoint_eq": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.free_constant_fails": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ],
+  "PhysProof.ForwardTubeTie.free_tie_witness_not_constant_on_tube": [
+   "checked by assert_pure_kernel: subset of [propext, Classical.choice, Quot.sound]"
+  ]
+ },
+ "controls": [
+  {
+   "name": "s919_constant_separates",
+   "kind": "proved theorem (contrast)",
+   "expected": "s919 constant proves WightmanForwardTubeProperty (freeScalarField m hm), is AnalyticOn cptTube and ContinuousOn its closure, and is NOT a TieWitness for some f",
+   "observed": "elaborates; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "free_constant_fails",
+   "kind": "proved negation",
+   "expected": "no constant c is a TieWitness on the free theory (for some f with nonzero mass-shell restriction)",
+   "observed": "elaborates; axioms clean"
+  },
+  {
+   "name": "free_tie_witness_not_constant_on_tube",
+   "kind": "proved negation",
+   "expected": "no free-theory witness is constant on the open tube",
+   "observed": "elaborates; axioms clean"
+  },
+  {
+   "name": "free_connected_not_constant",
+   "kind": "proved",
+   "expected": "connected function is nonzero at x=0 and tends to 0 under spatial translation to infinity",
+   "observed": "elaborates; axioms clean"
+  },
+  {
+   "name": "tie_without_closure_degenerate",
+   "kind": "proved (clause-drop mutant made a theorem)",
+   "expected": "with continuity only on the open tube, every WightmanTheory has a witness that is 0 on the tube",
+   "observed": "elaborates; axioms clean"
+  },
+  {
+   "name": "eqOn_needs_boundary_agreement",
+   "kind": "proved negation (hypothesis-drop counterexample)",
+   "expected": "constants 0 and 1 are analytic, bounded, continuous, and differ on closure cptTube",
+   "observed": "elaborates; axioms clean"
+  },
+  {
+   "name": "zeroField_witness_edge_zero / zeroField_bounded_witness_zero / zeroField_s919_constant_fails",
+   "kind": "proved",
+   "expected": "zero-field witnesses vanish on R^4 (unbounded) or on the closed tube (bounded); s919 constant is not a witness",
+   "observed": "elaborate; axioms clean"
+  },
+  {
+   "name": "negative_energy_wave_control",
+   "kind": "proved",
+   "expected": "exp(-i z0) analytic on tube, continuous, modulus 1 on reals, unbounded on tube",
+   "observed": "elaborates; axioms clean"
+  },
+  {
+   "name": "in-file example: mutant hypothesis (s919 constant 1 is a witness for every f) implies False",
+   "kind": "proved refutation",
+   "expected": "False derived",
+   "observed": "elaborates"
+  },
+  {
+   "name": "controls/MutantConstantWitness.lean mutant 1 (free theory, s919 constant as witness)",
+   "kind": "must-fail mutant",
+   "expected": "regularity clauses close; only the boundary tie is left unsolved",
+   "observed": "error: unsolved goals  ⊢ 1 = connectedTwoPoint (freeScalarField 1 ⋯) () () f f x"
+  },
+  {
+   "name": "controls/MutantConstantWitness.lean mutant 2 (zero field, s919 constant as witness)",
+   "kind": "must-fail mutant",
+   "expected": "boundary tie reduces to False",
+   "observed": "error: unsolved goals  h0 : smearedVacuum (zeroField ...) () f = 0  ⊢ False"
+  }
+ ],
+ "declarations": [
+  "PhysProof.ForwardTubeTie.cptTube",
+  "PhysProof.ForwardTubeTie.cptTube_eq_forwardTube",
+  "PhysProof.ForwardTubeTie.isOpen_cptTube",
+  "PhysProof.ForwardTubeTie.smearedVacuum",
+  "PhysProof.ForwardTubeTie.connectedTwoPoint",
+  "PhysProof.ForwardTubeTie.TieWitness",
+  "PhysProof.ForwardTubeTie.ForwardTubeTieCandidate",
+  "PhysProof.ForwardTubeTie.ForwardTubeTieBounded",
+  "PhysProof.ForwardTubeTie.ForwardTubeTieBounded.toCandidate",
+  "PhysProof.ForwardTubeTie.realPoint_not_mem_cptTube",
+  "PhysProof.ForwardTubeTie.approach_timeDir_mem_cptTube",
+  "PhysProof.ForwardTubeTie.tendsto_approach_timeDir",
+  "PhysProof.ForwardTubeTie.realPoint_mem_closure",
+  "PhysProof.ForwardTubeTie.TieWitness.tendsto_boundary",
+  "PhysProof.ForwardTubeTie.TieWitness.tendsto_time_approach",
+  "PhysProof.ForwardTubeTie.TieWitness.edge_eq_of_tube_eq",
+  "PhysProof.ForwardTubeTie.line",
+  "PhysProof.ForwardTubeTie.line_im",
+  "PhysProof.ForwardTubeTie.differentiable_line",
+  "PhysProof.ForwardTubeTie.line_I",
+  "PhysProof.ForwardTubeTie.line_ofReal",
+  "PhysProof.ForwardTubeTie.line_mem_cptTube",
+  "PhysProof.ForwardTubeTie.line_mem_closure",
+  "PhysProof.ForwardTubeTie.eqOn_of_bounded",
+  "PhysProof.ForwardTubeTie.TieWitness.eqOn_of_bounded",
+  "PhysProof.ForwardTubeTie.eqOn_needs_boundary_agreement",
+  "PhysProof.ForwardTubeTie.s919_constant_witness",
+  "PhysProof.ForwardTubeTie.tie_without_closure_degenerate",
+  "PhysProof.ForwardTubeTie.negative_energy_wave_control",
+  "PhysProof.ForwardTubeTie.zeroField",
+  "PhysProof.ForwardTubeTie.zeroField_smearedVacuum",
+  "PhysProof.ForwardTubeTie.zeroField_connectedTwoPoint",
+  "PhysProof.ForwardTubeTie.zeroField_not_isNontrivial",
+  "PhysProof.ForwardTubeTie.zeroField_tieBounded",
+  "PhysProof.ForwardTubeTie.zeroField_witness_edge_zero",
+  "PhysProof.ForwardTubeTie.zeroField_bounded_witness_zero",
+  "PhysProof.ForwardTubeTie.zeroField_s919_constant_fails",
+  "PhysProof.ForwardTubeTie.massiveBand_subset_closedForwardCone",
+  "PhysProof.ForwardTubeTie.integral_cutSymbol_eq_coneLaplace",
+  "PhysProof.ForwardTubeTie.analyticOn_integral_cutSymbol",
+  "PhysProof.ForwardTubeTie.cptTube_subset_closedFutureTube",
+  "PhysProof.ForwardTubeTie.isClosed_closedFutureTube",
+  "PhysProof.ForwardTubeTie.closure_cptTube_subset",
+  "PhysProof.ForwardTubeTie.correlation_analyticOn",
+  "PhysProof.ForwardTubeTie.correlation_continuousOn",
+  "PhysProof.ForwardTubeTie.correlation_norm_le",
+  "PhysProof.ForwardTubeTie.free_connectedTwoPoint_eq",
+  "PhysProof.ForwardTubeTie.freeScalarField_tie",
+  "PhysProof.ForwardTubeTie.freeScalarField_tieBounded",
+  "PhysProof.ForwardTubeTie.free_bounded_witness_eq_correlation",
+  "PhysProof.ForwardTubeTie.free_connected_not_constant",
+  "PhysProof.ForwardTubeTie.free_constant_fails",
+  "PhysProof.ForwardTubeTie.free_tie_witness_not_constant_on_tube",
+  "PhysProof.ForwardTubeTie.s919_constant_separates"
+ ],
+ "root_import": null,
+ "suggested_in_tree_path": "PhysProof/Physics/QFT/FreeField/ForwardTubeTieFreeField.lean (needs a claim; module imports only modules on main)",
+ "limitations": [
+  "ForwardTubeTieCandidate is a worker candidate, not the owner RQ-5 text: it uses smeared vectors, U(x,1) and a vacuum subtraction, pointwise; RQ-5 in FOLLOWUPS asks for distributional boundary values equal to smearedWightmanFunction 2 ![f, g] in the difference variable.",
+  "Proved only for freeScalarField m hm (and trivially for zeroField qft). Not proved for a general WightmanTheory: that needs U(x,1) = boundedOp(jointSpectralMeasure, exp(i q.x)), which no in-tree lemma provides (WightmanTheory ties the joint measure to the generators componentwise only).",
+  "Uniqueness (eqOn_of_bounded) needs a bound on both functions; uniqueness of unbounded witnesses (classically Schwarz reflection on each line) is not proved. Hence for the zero field the unbounded candidate forces F = 0 only on R^4, not inside the tube.",
+  "The unbounded candidate does not encode the sign of the energy (negative_energy_wave_control); the bounded variant does exclude that example.",
+  "No tempered distributions, no n-point functions, no smearedWightmanFunction. The zero-field theory is trivial (zeroField_not_isNontrivial).",
+  "Does not retire, relabel or restate wightman_forward_tube_analyticity_axiom or WightmanForwardTubeProperty; the candidate is a replacement shape, not a strengthening (its witnesses need not satisfy F 0 = norm(Omega)^2).",
+  "s919_constant_witness duplicates META/s919-scope/axiom-sweep/qft-axioms/ForwardTubeDegenerate.lean; it is restated for the in-file contrast.",
+  "Local single-file check against main at d1e7780fc; integration pending."
+ ],
+ "uncertainty": "Low for the kernel-checked statements (local check, axioms clean). Medium for the claim that the candidate holds for every Wightman theory classically: it rests on the standard spectral argument and the Stone sign convention (generator = lim (U(t)x - x)/(it), so U(x) = exp(i sum x_mu P_mu) with spectrum in the closed forward cone, matching the future tube), not on a Lean proof. Whether the owner prefers this shape, the bounded shape, or the distributional RQ-5 shape is a decision for Mischa.",
+ "events_emitted": 10
+}
