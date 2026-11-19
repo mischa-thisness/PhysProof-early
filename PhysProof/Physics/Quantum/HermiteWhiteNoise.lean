@@ -55,7 +55,9 @@ existence comes from Minlos on `s` (already in the tree), transported by a measu
   It is defined through Mathlib's `toLpCLM`, with no reference to Hermite functions.
 * `schwartzWhiteNoiseCyl = gaussian l2Form …`, the centred Gaussian cylindrical measure on
   `𝓢(ℝ, ℝ)` with covariance `∫ f g`.
-* `schwartzDiagCov c hc f g = ∑ₙ cₙ (hermiteSeq f)ₙ (hermiteSeq g)ₙ` for a tempered sequence `c`.
+* `schwartzDiagCov c hc f g = ∑ₙ cₙ (hermiteSeq f)ₙ (hermiteSeq g)ₙ` for a tempered sequence `c`
+  (`Tempered c`: `|cₙ| ≤ C (n+1)^(2k)` for some `C`, `k`), and `schwartzDiagGaussian hc hnn`, the
+  centred Gaussian cylindrical measure with that covariance when every `cₙ ≥ 0`.
 
 ## Main results
 
