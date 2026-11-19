@@ -1,0 +1,252 @@
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:106:5: error: unknown namespace `PhysProof.Awareness`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:225:9: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:387:55: error(lean.unknownIdentifier): Unknown identifier `ProofKind`
+
+Note: It is not possible to treat `ProofKind` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:389:43: error(lean.unknownIdentifier): Unknown identifier `ProofKind.genuine`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:390:31: error(lean.unknownIdentifier): Unknown identifier `ProofKind.specified`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:405:49: error: unsolved goals
+h : IsCompatible edges2 tops2 phantomFamily
+hw : True
+⊢ False
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:409:8: warning: declaration uses `sorry`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:414:36: error(lean.unknownIdentifier): Unknown identifier `ProofKind`
+
+Note: It is not possible to treat `ProofKind` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:548:23: error(lean.unknownIdentifier): Unknown identifier `ProofKind`
+
+Note: It is not possible to treat `ProofKind` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:549:13: error(lean.unknownIdentifier): Unknown identifier `ProofKind.genuine`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:549:31: error(lean.unknownIdentifier): Unknown identifier `ProofKind.specified`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:554:12: error(lean.unknownIdentifier): Unknown identifier `ProofKind.genuine`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:554:32: error(lean.unknownIdentifier): Unknown identifier `ProofKind.specified`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:552:36: error: unsolved goals
+h : sigma = 1
+⊢ False
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:560:38: error(lean.unknownIdentifier): Unknown identifier `ProofKind`
+
+Note: It is not possible to treat `ProofKind` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:571:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ sorry
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:587:8: warning: declaration uses `sorry`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:589:2: warning: Unused tactic linter: `have hab :=
+  hh "a" (by simp [tops]) "b" (by simp [tops]) ⟨"p", memDown_a_p, memDown_b_p⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:591:2: warning: Unused tactic linter: `have hbc :=
+  hh "b" (by simp [tops]) "c" (by simp [tops]) ⟨"q", memDown_b_q, memDown_c_q⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:593:2: warning: Unused tactic linter: `have hac :=
+  hh "a" (by simp [tops]) "c" (by simp [tops]) ⟨"r", memDown_a_r, memDown_c_r⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:595:2: warning: Unused tactic linter: `rw [show gW "a" "b" = sigma by simp [gW]] at hab` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:596:2: warning: Unused tactic linter: `rw [show gW "b" "c" = 1 by simp [gW]] at hbc` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:597:2: warning: Unused tactic linter: `rw [show gW "a" "c" = 1 by simp [gW]] at hac` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:598:2: warning: Unused tactic linter: `have hbc' : h "b" = h "c" := mul_inv_eq_one.mp hbc.symm` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:599:2: warning: Unused tactic linter: `have hac' : h "a" = h "c" := mul_inv_eq_one.mp hac.symm` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:600:2: warning: Unused tactic linter: `have hσ : sigma = 1 := by
+  rw [hab, hac', ← hbc']
+  simp` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:603:2: warning: Unused tactic linter: `exact sigma_ne_one hσ` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:589:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:591:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:593:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:595:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:596:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:597:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:598:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:599:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:600:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:603:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:612:40: error(lean.unknownIdentifier): Unknown identifier `ProofKind`
+
+Note: It is not possible to treat `ProofKind` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:859:47: error(lean.unknownIdentifier): Unknown identifier `ProofKind`
+
+Note: It is not possible to treat `ProofKind` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:874:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+⊢ sorry
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:897:8: warning: declaration uses `sorry`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:899:2: warning: Unused tactic linter: `have habc :=
+  hg "a" (by simp [tops]) "b" (by simp [tops]) "c" (by simp [tops])
+    ⟨"p", memDown_a_p, memDown_b_p, memDown_c_p⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:901:2: warning: Unused tactic linter: `have habd :=
+  hg "a" (by simp [tops]) "b" (by simp [tops]) "d" (by simp [tops])
+    ⟨"q", memDown_a_q, memDown_b_q, memDown_d_q⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:903:2: warning: Unused tactic linter: `have hacd :=
+  hg "a" (by simp [tops]) "c" (by simp [tops]) "d" (by simp [tops])
+    ⟨"r", memDown_a_r, memDown_c_r, memDown_d_r⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:905:2: warning: Unused tactic linter: `have hbcd :=
+  hg "b" (by simp [tops]) "c" (by simp [tops]) "d" (by simp [tops])
+    ⟨"s", memDown_b_s, memDown_c_s, memDown_d_s⟩` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:907:2: warning: Unused tactic linter: `rw [show wT "a" "b" "c" = TriangleWitness.sigma by simp [wT, onFace]] at habc` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:908:2: warning: Unused tactic linter: `rw [show wT "a" "b" "d" = 1 by simp [wT, onFace]] at habd` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:909:2: warning: Unused tactic linter: `rw [show wT "a" "c" "d" = 1 by simp [wT, onFace]] at hacd` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:910:2: warning: Unused tactic linter: `rw [show wT "b" "c" "d" = 1 by simp [wT, onFace]] at hbcd` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:911:2: warning: Unused tactic linter: `have habd' : g "a" "b" * g "b" "d" = g "a" "d" := mul_inv_eq_one.mp habd.symm` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:913:2: warning: Unused tactic linter: `have hacd' : g "a" "c" * g "c" "d" = g "a" "d" := mul_inv_eq_one.mp hacd.symm` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:915:2: warning: Unused tactic linter: `have hbcd' : g "b" "c" * g "c" "d" = g "b" "d" := mul_inv_eq_one.mp hbcd.symm` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:917:2: warning: Unused tactic linter: `have hkey : g "a" "b" * g "b" "c" = g "a" "c" :=
+  by
+  have hchain : g "a" "b" * g "b" "c" * g "c" "d" = g "a" "c" * g "c" "d" := by rw [mul_assoc, hbcd', habd', hacd']
+  exact mul_right_cancel hchain` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:921:2: warning: Unused tactic linter: `have hσ : TriangleWitness.sigma = 1 := by rw [habc, hkey, mul_inv_cancel]` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:923:2: warning: Unused tactic linter: `exact TriangleWitness.sigma_ne_one hσ` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:899:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:901:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:903:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:905:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:907:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:908:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:909:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:910:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:911:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:913:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:915:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:917:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:921:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:923:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:932:40: error(lean.unknownIdentifier): Unknown identifier `ProofKind`
+
+Note: It is not possible to treat `ProofKind` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+@gluingProperty_holds : ∀ {V : Type u_3} (imp : V → V → Prop) (M : List V) (A : Type u_4) [Inhabited A],
+  GluingProperty imp M A
+@gluesTo_unique_on_cover : ∀ {V : Type u_3} {A : Type u_4} (imp : V → V → Prop) (M : List V) (fam : LocalFamily imp A)
+  {c₁ c₂ : V → A}, GluesTo imp M fam c₁ → GluesTo imp M fam c₂ → ∀ (v : V), (∃ m, m ∈ M ∧ MemDown imp m v) → c₁ v = c₂ v
+@h1_trivial_singleton : ∀ {V : Type u_3} (imp : V → V → Prop) (m : V) (Γ : Type u_4) [inst : Group Γ],
+  ¬H1Nontrivial imp [m] Γ
+PairWitness.phantomFamily_not_gluable : ¬∃ c, GluesTo PairWitness.edges2 PairWitness.tops2 PairWitness.phantomFamily c
+TriangleWitness.h1Nontrivial_triangle : H1Nontrivial TriangleWitness.edges TriangleWitness.tops (Equiv.Perm sorry)
+TetrahedronWitness.h2Nontrivial_tetrahedron : H2Nontrivial TetrahedronWitness.edges TetrahedronWitness.tops
+  (Equiv.Perm sorry)
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:979:29: error(lean.unknownIdentifier): Unknown identifier `ProofKind.genuine`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:985:2: error: typeclass instance problem is stuck
+  DecidableEq ?m.8
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `DecidableEq` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:11:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:12:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:13:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:26:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:30:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:32:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T10_cech_minus_awareness_core.lean:33:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

@@ -1,0 +1,151 @@
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:168:0: warning: The module doc-string for a file should be the first command after the imports
+and any necessary `set_option` commands.
+Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
+
+Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
+
+Note: This linter can be disabled with `set_option linter.style.header false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:206:47: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:263:40: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:288:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:316:47: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:427:62: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:352:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:376:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:407:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:539:14: warning: `diagOnBasis_apply_basis` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:642:40: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:658:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:664:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:665:41: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:669:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:679:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:669:15: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:691:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:703:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:748:40: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:819:0: warning: Definition `ssh1Herm` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:931:15: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:943:15: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:1194:12: error(lean.unknownIdentifier): Unknown identifier `FiniteSpectrum`
+
+Note: It is not possible to treat `FiniteSpectrum` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:1195:14: error(lean.unknownIdentifier): Unknown identifier `FiniteSpectrumEmbedsInSpectrum`
+
+Note: It is not possible to treat `FiniteSpectrumEmbedsInSpectrum` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:1199:18: error(lean.unknownIdentifier): Unknown identifier `SpectralMeasureSupportsSpectrum`
+
+Note: It is not possible to treat `SpectralMeasureSupportsSpectrum` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:1200:19: error(lean.unknownIdentifier): Unknown identifier `FiniteSpectrumHasGap`
+
+Note: It is not possible to treat `FiniteSpectrumHasGap` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:1201:2: error(lean.unknownIdentifier): Unknown identifier `it_from_bit_bridge`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:11:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:82:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:84:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:85:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+.scratch-work/trials/T7_bandgap_minus_itfrombitbridge.lean:111:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
