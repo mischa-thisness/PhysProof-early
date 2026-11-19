@@ -33,10 +33,14 @@ The file's NARRATIVE (line 132) and the docstring of `character_orthogonality` (
 1346-1352) add that the continuity hypotheses `hcont_ρ`/`hcont_σ` (line 1374) "will become
 derivable once `LieGroupRep.smooth` carries real content".
 
-**Finding:** each of these readings makes the axiom's statement false, so neither route can
-keep the axiom. The counterexample needs no exotic structure. It uses the simplest Lie group
-`(ℝ, +)` acting on the one-dimensional space `ℂ`, with standard topologies and a unitary
-action.
+**Finding:** every reading of the opaque that, at `G = (ℝ, +)` and `V = ℂ`, entails
+continuity of the matrix coefficient `t ↦ ρ t 1` makes the axiom's statement false. That
+covers every reading uniform in `G`, in particular both docstring routes, so neither route
+can keep the axiom. It also covers the NARRATIVE's claim when "real content" means content at
+every `G`. It does not cover a reading that gives the opaque content only on compact simple
+groups, which is all `character_orthogonality` needs; see point 3 below. The counterexample
+needs no exotic structure. It uses the simplest Lie group `(ℝ, +)` acting on the
+one-dimensional space `ℂ`, with standard topologies and a unitary action.
 
 ## What is proved
 
@@ -110,18 +114,37 @@ because `f` is additive, so `exp(f(s+t)) = exp(f s) exp(f t)`.
    (c) Keep the opaque + axiom as it is. That is consistent but carries no content, and
    `character_orthogonality` then keeps its explicit `hcont_ρ`/`hcont_σ` hypotheses. Route
    (d), "define the opaque as continuity or smoothness and prove the axiom", is the one
-   refuted here.
+   refuted here, for every such definition that has content at `G = (ℝ, +)`. (e) Give the
+   opaque content only on compact (semisimple) groups, for instance "if `G` is compact
+   semisimple and `ρ` is unitary on a finite-dimensional `V`, then `ρ` is continuous", and
+   `True` elsewhere. Nothing here refutes or supports (e) in the kernel. By the literature
+   in "Compact groups" below (not checked), the axiom would then state van der Waerden's
+   automatic-continuity theorem, which is true but would itself be unproved Mathlib debt.
+   Without the unitarity clause, the cited `SU(2)` example would make the axiom false again.
 3. **The `character_orthogonality` claim needs a qualifier.** "These will become derivable
-   once `LieGroupRep.smooth` carries real content" (line 1352) is true only under option (a)
-   or (b). Under the current axiom, `lieGroupRep_unitary_discontinuous_exists` shows that
+   once `LieGroupRep.smooth` carries real content" (line 1352). Among readings with content
+   at `G = (ℝ, +)`, which includes every `G`-uniform one, the kernel results leave only
+   option (a) or (b). `character_orthogonality` assumes `[CompactSimpleLieGroup G]`, though,
+   so a reading of type (e) is also a candidate, and nothing here rules it out. Read against
+   the theorem's hypotheses (prose, not checked): a type-(e) reading would yield `hcont_σ`,
+   because `σ` is assumed unitary (`hunit_σ`), but it would not yield `hcont_ρ` as the
+   theorem is stated, because `ρ` carries no unitarity hypothesis. The docstring's remark
+   that "every finite-dimensional complex representation of a compact group admits an
+   invariant inner product" does not close that gap without continuity: the Haar average
+   needs a measurable action, and (by van der Waerden, cited) the discontinuous
+   `SU(2) → SL(2, ℂ)` described below cannot preserve any inner product. Whether the axiom
+   is even consistent under (e) rests on the cited literature, not on this package. Under
+   the current axiom, `lieGroupRep_unitary_discontinuous_exists` shows that
    `LieGroupRep` membership plus unitarity does not yield `hcont_ρ`, at least on the
    non-compact group `ℝ`.
 4. **Physically**, `rhoHamelU` is a one-parameter unitary group on a one-dimensional quantum
    state space with no Hamiltonian. Stone's theorem gives `U(t) = e^{-iHt}` only for
    strongly continuous groups, and `rhoHamelU` is not strongly continuous. Its "phase" `f(t)`
-   is additive in time, yet it jumps everywhere. A smoothness axiom quantified over all
-   homomorphisms asserts in effect that every such time evolution has a generator, and that
-   is false. (Stone's theorem itself is cited, not used or proved here.)
+   is additive in time, yet it jumps everywhere. Read as smoothness (the docstring's intended
+   reading), an axiom quantified over all homomorphisms would assert in effect that every such
+   time evolution has a generator, and that is false. With the opaque left opaque, the
+   current axiom asserts nothing of the kind and stays consistent. (Stone's theorem itself is
+   cited, not used or proved here.)
 
 ## What is NOT proved
 
@@ -130,20 +153,26 @@ because `f` is additive, so `exp(f(s+t)) = exp(f s) exp(f t)`.
   the routes that would give the opaque content AND keep the axiom are refuted. The model
   argument is metatheoretic, not kernel-checked.
 * **Choice.** The counterexample uses `Classical.choice`, because `Basis.extend` uses Zorn's
-  lemma. That is unavoidable. In Solovay's model of ZF + DC (Annals of Math. 92, 1970) every
-  set of reals is Lebesgue measurable. There, by the Banach-Sierpiński theorem, every
-  additive `ℝ → ℝ` (and hence every homomorphism `ℝ → ℂˣ` arising this way) is continuous.
-  So the refutation is a choice phenomenon, and no definable discontinuous `ρ` exists. Lean's
-  logic includes choice, and the axiom's quantifier ranges over choice-built `ρ` too, so in
-  Lean the reading is refuted. These set-theory facts are literature, not checked here.
+  lemma. Some use of choice beyond ZF + DC is unavoidable. In Solovay's model of ZF + DC
+  (Annals of Math. 92, 1970; its construction assumes an inaccessible cardinal) every set of
+  reals is Lebesgue measurable. There, by the Banach-Sierpiński theorem, every additive
+  `ℝ → ℝ` is continuous, so no discontinuous `ρ` of this kind exists. Hence ZF + DC cannot
+  prove that a discontinuous `ρ` of this kind exists. This is a statement about provability,
+  not about definability: in ZFC + V = L there is a definable (Δ¹₂) Hamel basis, and hence a
+  definable discontinuous `ρ` of this kind. Lean's logic includes choice, and the axiom's
+  quantifier ranges over choice-built `ρ` too, so in Lean the reading is refuted. These
+  set-theory facts are literature, not checked here. (Repair round: an earlier version of
+  this bullet said "no definable discontinuous `ρ` exists", which is false in ZFC + V = L.)
 * **Compact groups.** `character_orthogonality` assumes `[CompactSimpleLieGroup G]`. Nothing
   here is about compact groups. Literature (not checked here): van der Waerden (Math. Z. 36,
   1933) proved that every homomorphism from a compact semisimple Lie group into a compact
-  group is continuous, so a unitary representation of such a group is automatically
-  continuous. Into non-compact `GL(n, ℂ)`, discontinuous homomorphisms of `SU(2)` exist:
-  apply a discontinuous field automorphism of `ℂ` entrywise (choice again). An axiom
-  restricted to compact semisimple `G` and unitary `ρ` might therefore survive a continuity
-  reading. The in-tree axiom is not restricted that way: it covers `G = ℝ`.
+  group is continuous, so a unitary representation of such a group on a finite-dimensional
+  space is automatically continuous. Into non-compact `GL(n, ℂ)`, discontinuous homomorphisms
+  of `SU(2)` exist: apply a discontinuous field automorphism of `ℂ` entrywise (choice again).
+  An axiom restricted to compact semisimple `G` and unitary `ρ` might therefore survive a
+  continuity reading (option (e) above). The in-tree axiom is not restricted that way: it
+  covers `G = ℝ`. A reading of the opaque with content only on compact groups is outside
+  every kernel result in this package.
 * **No `LieGroup`/`ContMDiff` instance is used.** `Multiplicative ℝ` is a Lie group, but the
   binders are those of the axiom (`[Group G] [TopologicalSpace G]`), plus `IsTopologicalGroup`
   in the restricted shapes. Smoothness is reached through continuity, and through `ContDiff`
@@ -156,6 +185,34 @@ because `f` is additive, so `exp(f(s+t)) = exp(f s) exp(f t)`.
   would already break a continuity reading, with no choice needed. This is not
   kernel-checked here.
 * No in-tree statement, axiom, sorry or count changes.
+
+## Corrections from the repair round (independent review)
+
+An independent claims review of the first submission (head `cfd79c705`) found four minor
+wording defects. None touched a theorem statement or proof. The repair changed only prose.
+
+1. **Definability.** The "Choice" bullet said "no definable discontinuous `ρ` exists". That
+   is false as a ZFC statement, since V = L gives a definable one. It now says that ZF + DC
+   cannot prove one exists (Solovay).
+2. **Scope of "every reading".** The module header and point 3 above said that every reading,
+   the NARRATIVE's included, makes the axiom false, and that line 1352 holds "only under (a)
+   or (b)". The kernel covers readings with content at `G = (ℝ, +)`, which includes every
+   `G`-uniform reading. It does not cover a reading with content only on compact simple
+   groups. The header, two Part F docstrings (`reading_entailing_coeff_continuity_false`,
+   `opaque_entailing_coeff_continuity_incompatible`) and points 2 and 3 now say so, and
+   option (e) is listed.
+3. **Commit message of `59db4247b`** (pushed, not rewritten) says the rational line
+   `1 + q√2` (`q ∈ ℚ`) "passes through 0". It does not: reaching `0` would need
+   `q = -1/√2`, which is irrational. The real line through those points contains `0`, and
+   the rational points *accumulate* at `0`. The Lean proof (density at `s = -√2/2`), its
+   docstring and this README were already right. **For the integrator:** please write
+   "accumulates at 0" if the merge message restates the hinge, and write "any continuity
+   reading with content at `G = ℝ`" in place of that subject's "any continuity reading".
+4. **Live-feed events.** The 19:01:37 `explain` event said that the kernel refutes "that
+   claim at G = R" without saying that it refutes the axiom only under a continuity reading.
+   The 19:01:38 `connection` event said that the `hcont` hypotheses can become derivable
+   "only by deleting the axiom", which omitted option (b) and the compact-only option (e).
+   Correction events were emitted in the repair round.
 
 ## Negative controls (`controls/`, each expected to FAIL; not part of the evidence build)
 

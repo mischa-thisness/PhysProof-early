@@ -27,9 +27,19 @@ The opaque's docstring gives two retirement routes: "unfold this `opaque` into
 `[TopologicalSpace V]` and a topology on `V →ₗ[ℂ] V` (e.g. via `V →L[ℂ] V`), then state
 `Continuous ρ` directly". The NARRATIVE of the same file says the continuity hypotheses of
 `character_orthogonality` "become derivable once the smoothness placeholder carries real
-content". This file shows that every such reading makes the axiom's statement FALSE, because
-the axiom quantifies over all homomorphisms, and there are discontinuous ones even for the
-simplest Lie group `(ℝ, +)` acting on `ℂ`.
+content". This file shows that every reading of the opaque which, at `G = Multiplicative ℝ`
+and `V = ℂ`, entails continuity of the matrix coefficient `t ↦ ρ t 1` makes the axiom's
+statement FALSE, because the axiom quantifies over all homomorphisms, and there are
+discontinuous ones even for the simplest Lie group `(ℝ, +)` acting on `ℂ`. That covers every
+reading that is uniform in `G`, in particular both docstring routes, and stays true when the
+reading is restricted to unitary `ρ` on finite-dimensional `V`.
+
+Scope of that conclusion. `character_orthogonality` needs its continuity hypotheses only for
+compact simple `G`. A reading that gives the opaque content ONLY on compact (simple) groups
+is not covered by anything proved here; the NARRATIVE's claim is refuted by this file only in
+its `G`-uniform form. What happens to a compact-only reading rests on literature the README
+cites and this file does not check (van der Waerden's automatic continuity, and the
+discontinuous `SU(2) → SL(2, ℂ)` obtained from a discontinuous field automorphism of `ℂ`).
 
 ## What is proved
 
@@ -106,8 +116,9 @@ All declarations below except the three in Part F are pure kernel
   discusses what that means; no choice-free variant is attempted.
 * Nothing is said about COMPACT (or compact simple) groups, where `character_orthogonality`
   lives: on a compact group the continuity hypotheses might or might not follow from
-  `LieGroupRep` plus unitarity. The README records known literature on this; nothing about
-  it is kernel-checked.
+  `LieGroupRep` plus unitarity, and a reading of the opaque with content only on compact
+  groups is outside every theorem here. The README records known literature on this;
+  nothing about it is kernel-checked.
 * No in-tree statement, axiom, sorry or count changes.
 -/
 
@@ -469,7 +480,8 @@ theorem coeffContinuityReading_false :
     ¬ ∀ (ρ : Multiplicative ℝ →* (ℂ →ₗ[ℂ] ℂ)) (v : ℂ), Continuous (fun t => ρ t v) :=
   fun h => rhoHamel_coeff_not_continuous (h rhoHamel 1)
 
-/-- **Any reading.** For EVERY predicate `P` on representations of `(ℝ, +)` on `ℂ` that
+/-- **Any reading at `(ℝ, +)` on `ℂ`.** For EVERY predicate `P` on representations of
+`(ℝ, +)` on `ℂ` that
 entails continuity of the coefficient at `1`, the axiom-shaped statement `∀ ρ, P ρ` is
 false. The hypothesis `hP` is satisfiable (e.g. by `P ρ := Continuous (fun t => ρ t 1)`). -/
 theorem reading_entailing_coeff_continuity_false
@@ -504,8 +516,9 @@ theorem unitary_clmReading_false :
 /-- **The in-tree opaque (pure kernel).** At `G = Multiplicative ℝ`, `V = ℂ`, "the opaque
 `PhysProof.LieGroupRepIsSmooth` entails continuity of the coefficient at `1`" and "it holds
 for every `ρ`" (the statement of `LieGroupRepIsSmooth.placeholder` there) cannot both hold.
-Any definition of the opaque that entails continuity therefore refutes the axiom. Does not
-use the axiom. -/
+Any definition of the opaque that, at this `G` and `V`, entails continuity of that
+coefficient therefore refutes the axiom; a definition with content only on other groups
+(for instance only on compact ones) is not covered. Does not use the axiom. -/
 theorem opaque_entailing_coeff_continuity_incompatible :
     ¬ ((∀ ρ : Multiplicative ℝ →* (ℂ →ₗ[ℂ] ℂ),
           PhysProof.LieGroupRepIsSmooth (Multiplicative ℝ) ℂ ρ →
