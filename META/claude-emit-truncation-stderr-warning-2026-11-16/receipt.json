@@ -1,0 +1,273 @@
+{
+ "task": "claude-emit-truncation-stderr-warning-2026-11-16",
+ "item": "emit-truncation-stderr-warning",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/emit-truncation-stderr-warning-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "tooling fix (shell + Python test + one doc sentence); no Lean, no lean-check",
+ "premise_check": {
+  "emit.sh:668-675 truncation block": "verified at base: TARGET=\"${TARGET:0:120}\" and, for non-sysmetrics/vitals non-SVG messages, MESSAGE=\"${MESSAGE:0:600}\"; no output when either cuts",
+  "set -uo pipefail, no -e": "verified (emit.sh line 31, at base d1e7780fc and at HEAD)",
+  "no caller merges emit.sh stderr into stdout": "verified with one nuance: .codex/hooks/auto-emit-build.sh merges both into /dev/null; nothing parses either stream",
+  "497 of 6760 archived non-SVG events exactly 600": "re-measured: 497 of 6915 (archive grew; the 600-count did not)",
+  "DASHBOARD-GUIDE.md:620": "verified; it described the 600 cap but not the 120 target cap or the sysmetrics/vitals exemption, now both stated"
+ },
+ "change": {
+  "scripts/emit.sh": "Before each cut, _emit_cut_warning prints one stderr line: 'emit.sh: WARNING — <field> is <N> <characters|bytes>[, including the .sorry-db note emit.sh appended to this proved event]; truncated to the first <cap>, dropping <N-cap>.' The numbers come from the same ${#VAR} that drives the cut; the unit is named by measuring one two-byte UTF-8 character. The printf runs in a subshell, '( printf ... >&2 ) || true', so a write to a stderr pipe whose reader has gone can raise SIGPIPE only in that child; emit.sh still archives, sends and logs the event (repair round, see repair_round). Caps are plain assignments (_EMIT_TARGET_CAP=120, _EMIT_MESSAGE_CAP=600), not environment reads. _EMIT_ENRICHED is reset to empty before the proved-event enrichment and set to 1 only when the note is appended. Exit status, caps, cuts and every stored byte are unchanged in the 17 tested cases, including the broken-stderr case.",
+  "tests/test-emit-truncation-warning.py": "17 sandboxed cases + 11 mutation controls (see controls); sandbox copied from tests/test-emission-identity.py (GIT_CEILING_DIRECTORIES fence, PHYSPROOF_* stripped, stub curl answering 503, never live). Case broken_stderr_pipe runs emit.sh with stderr on a pipe whose read end is closed (subprocess restores SIGPIPE to its default in the child) and checks rc 0 plus the archived, sent and logged bytes; warnings are unreadable there, so only their absence from stdout is checked.",
+  "docs/DASHBOARD-GUIDE.md": "line 620 now states both caps, the stderr warning with total and dropped length, the locale unit, and the SVG and sysmetrics/vitals exemptions.",
+  "META/claude-emit-truncation-stderr-warning-2026-11-16/differential.py": "base-vs-new stored-bytes comparator with a --control mode; reads the base script with git show; runs the broken_stderr_pipe case with the same broken stderr on both sides."
+ },
+ "files": [
+  {
+   "path": "scripts/emit.sh",
+   "sha256": "97464bd500ec77a91bb1d14a40f556ec6e5a7201ecf343d4d6ca1ea394ada948",
+   "lines": 887
+  },
+  {
+   "path": "tests/test-emit-truncation-warning.py",
+   "sha256": "0bc279910cb7a4ee6b31af411929d895c14de256676016164174cc8b87f6ce62",
+   "lines": 429
+  },
+  {
+   "path": "docs/DASHBOARD-GUIDE.md",
+   "sha256": "d83de1824d1c050bcdbdc0fc6caf539ac8c559b86033e8d8845f42cc2ce394a9",
+   "lines": 1083
+  },
+  {
+   "path": "META/claude-emit-truncation-stderr-warning-2026-11-16/differential.py",
+   "sha256": "e62bf9c42c3565e1e94d66d5cfbe80625ca804159ff5c824d005e711afeda402",
+   "lines": 56
+  }
+ ],
+ "checks": [
+  {
+   "command": "cd <worktree> && bash -n scripts/emit.sh",
+   "exit_code": 0,
+   "output_tail": "",
+   "note": "syntax check of the edited script; no output"
+  },
+  {
+   "command": "cd <worktree> && python3 tests/test-emit-truncation-warning.py",
+   "exit_code": 0,
+   "output_tail": " | ---------------------------------------------------------------------- | Ran 3 tests in 3.034s |  | OK"
+  },
+  {
+   "command": "cd <worktree> && python3 tests/test-emission-identity.py",
+   "exit_code": 0,
+   "output_tail": "Ran 6 tests in 0.398s |  | OK"
+  },
+  {
+   "command": "cd <worktree> && bash tests/emit-flush-selftest.sh",
+   "exit_code": 0,
+   "output_tail": "case 5: conservation |   ok   sent(5) + queued(4) + archived(3) == 12 | emit-flush-selftest: all cases pass"
+  },
+  {
+   "command": "cd <worktree> && python3 META/claude-emit-truncation-stderr-warning-2026-11-16/differential.py",
+   "exit_code": 0,
+   "output_tail": "proved_enrichment: identical (archived=1, sent=1, log_lines=2) | env_cannot_fake_enrichment: identical (archived=1, sent=1, log_lines=2) | env_cannot_move_cap: identical (archived=1, sent=1, log_lines=2) | cases differing: 0 of 17"
+  },
+  {
+   "command": "cd <worktree> && python3 META/claude-emit-truncation-stderr-warning-2026-11-16/differential.py --control",
+   "exit_code": 1,
+   "output_tail": "proved_enrichment: DIFFERENT (archived=1, sent=1, log_lines=2) | env_cannot_fake_enrichment: DIFFERENT (archived=1, sent=1, log_lines=2) | env_cannot_move_cap: DIFFERENT (archived=1, sent=1, log_lines=2) | cases differing: 11 of 17",
+   "note": "EXPECTED exit 1: the control moves the working cap to 550 and the comparator must see it (11 of 17 cases differ)"
+  },
+  {
+   "command": "cd <worktree> && python3 scripts/check-doc-freshness.py docs/DASHBOARD-GUIDE.md",
+   "exit_code": 0,
+   "output_tail": "docs/DASHBOARD-GUIDE.md: fresh |  | {scanned: 1} of 1 listed doc files | All doc files pass numeric-freshness check"
+  },
+  {
+   "command": "python3 .scratch-work/midchar.py  (scratch, not committed: base vs new, LC_ALL=C, message \"a\" + 300 x U+00E9 = 601 bytes)",
+   "exit_code": 0,
+   "output_tail": "base rc 1 archived 0 [session-record: 'utf-8' codec can't encode character '\\udcc3' ... surrogates not allowed | emit.sh: ERROR - event archive failed] | new rc 1 archived 0 [emit.sh: WARNING - message is 601 bytes; truncated to the first 600, dropping 1. | same session-record error | same ERROR]",
+   "note": "pre-existing defect, identical on base; reported, not fixed (see limitations)"
+  },
+  {
+   "command": "grep for callers of scripts/emit.sh that capture or merge its stderr (scripts/, tests/, Makefile, .claude/hooks, .codex/hooks; main checkout, read-only)",
+   "exit_code": 0,
+   "output_tail": ".codex/hooks/auto-emit-build.sh:70 runs emit.sh with >/dev/null 2>&1 (discards); tests/emit-flush-selftest.sh discards for --flush only; .claude/hooks/plg-emit-guard.sh:64 contains \"2>&1 | tail -1\" inside a self-test command STRING it classifies, never executed; no caller parses emit.sh stderr or stdout"
+  },
+  {
+   "command": "python3 (read-only) over /home/mischa/projects/PhysProof/JOURNAL/events/*/*.json: lengths of non-SVG messages and targets",
+   "exit_code": 0,
+   "output_tail": "files 7319, non-SVG 6915, SVG 404; message length exactly 600: 497, over 600: 0; lengths 590..599: {590:3, 592:3, 593:2, 595:4, 596:3, 597:1, 598:1, 599:1}; target exactly 120: 43, over 120: 0. The scout figure was 497 of 6760; the archive has grown since, the 600-count has not."
+  },
+  {
+   "command": "python3 .scratch-work/brokenpipe.py <script>  (scratch, not committed: emit.sh note with a 500- and a 700-character message, stderr = write end of a pipe whose read end is closed; base d1e7780fc vs the given script)",
+   "exit_code": 0,
+   "output_tail": "pre-repair HEAD 767821199: base 500 rc=0 archived=1 | base 700 rc=0 archived=1 | file:.scratch-work/emit-head.sh 500 rc=0 archived=1 | file:.scratch-work/emit-head.sh 700 rc=-13 archived=0 || repaired: base 500 rc=0 archived=1 | base 700 rc=0 archived=1 | file:scripts/emit.sh 500 rc=0 archived=1 | file:scripts/emit.sh 700 rc=0 archived=1",
+   "note": "repair round: reproduces the reviewer finding on 767821199 (rc -13, nothing archived on a cut) and shows the subshell fix (rc 0, archived 1); messages under the cap were never affected"
+  },
+  {
+   "command": "python3 .scratch-work/observe.py  (scratch: every mutant on its case, plus the pre-repair script and a subshell-kept/|| true-dropped variant on broken_stderr_pipe)",
+   "exit_code": 0,
+   "output_tail": "subshell_removed: case broken_stderr_pipe -> ['archive-missing', 'exit-code', 'log-missing', 'sigpipe', 'transport-missing'] | pre-repair HEAD 767821199 on broken_stderr_pipe -> same five tags | subshell kept, || true dropped (informational) -> [] | real script on broken_stderr_pipe -> []",
+   "note": "the subshell is the load-bearing part; '|| true' only keeps the function's status 0 (emit.sh has no set -e, so the shell continues either way)"
+  }
+ ],
+ "axioms": {},
+ "controls": [
+  {
+   "name": "mutant_warning_removed",
+   "kind": "negative (mutation)",
+   "expected": "case message_700 reports no-warning",
+   "observed": "['no-warning']"
+  },
+  {
+   "name": "mutant_warning_on_stdout",
+   "kind": "negative (mutation)",
+   "expected": "case message_700 reports warning-on-stdout",
+   "observed": "['no-warning', 'warning-on-stdout']"
+  },
+  {
+   "name": "mutant_dropped_off_by_one",
+   "kind": "negative (mutation)",
+   "expected": "case message_601 reports wrong-numbers",
+   "observed": "['wrong-numbers']"
+  },
+  {
+   "name": "mutant_warns_at_the_cap",
+   "kind": "negative (mutation, boundary)",
+   "expected": "case message_600 reports spurious-warning",
+   "observed": "['spurious-warning']"
+  },
+  {
+   "name": "mutant_unit_always_characters",
+   "kind": "negative (mutation)",
+   "expected": "case c_locale_bytes reports wrong-unit",
+   "observed": "['wrong-unit']"
+  },
+  {
+   "name": "mutant_cap_moved_550",
+   "kind": "negative (mutation, stored bytes)",
+   "expected": "case message_700 reports stored-message",
+   "observed": "['log-line', 'sent-message', 'stored-message', 'wrong-numbers']"
+  },
+  {
+   "name": "mutant_cut_removed",
+   "kind": "negative (mutation, stored bytes)",
+   "expected": "case message_700 reports stored-message",
+   "observed": "['log-line', 'sent-message', 'stored-message']"
+  },
+  {
+   "name": "mutant_target_warning_removed",
+   "kind": "negative (mutation)",
+   "expected": "case target_130 reports no-warning",
+   "observed": "['no-warning']"
+  },
+  {
+   "name": "mutant_cap_read_from_env",
+   "kind": "negative (mutation)",
+   "expected": "case env_cannot_move_cap reports stored-message",
+   "observed": "['log-line', 'no-warning', 'sent-message', 'stored-message']"
+  },
+  {
+   "name": "mutant_note_from_env",
+   "kind": "negative (mutation)",
+   "expected": "case env_cannot_fake_enrichment reports wrong-note",
+   "observed": "['wrong-note']"
+  },
+  {
+   "name": "mutant_subshell_removed",
+   "kind": "negative (mutation, broken stderr)",
+   "expected": "case broken_stderr_pipe reports sigpipe and archive-missing: the printf back in emit.sh's own shell with '|| true' kept is killed by SIGPIPE before the archive step",
+   "observed": "['archive-missing', 'exit-code', 'log-missing', 'sigpipe', 'transport-missing']"
+  },
+  {
+   "name": "mutant_hygiene",
+   "kind": "guard",
+   "expected": "every mutant anchor occurs exactly once, every mutant passes bash -n, every mutant except subshell_removed exits 0, and the real script passes the same case",
+   "observed": "asserted inside MutationControls.test_mutants_are_caught; ok"
+  },
+  {
+   "name": "differential_control_cap_550",
+   "kind": "negative (control of the comparator)",
+   "expected": "base-vs-new differential reports differences when the working cap is moved to 550",
+   "observed": "11 of 17 cases DIFFERENT (message_700, message_600, message_601, both_cut, shorthand_cut, broken_stderr_pipe, c_locale_bytes, utf8_locale_cut, proved_enrichment, env_cannot_fake_enrichment, env_cannot_move_cap); exit 1"
+  },
+  {
+   "name": "differential_real",
+   "kind": "positive",
+   "expected": "base d1e7780fc and new emit.sh store identical fields in all 17 cases",
+   "observed": "0 of 17 differ; exit 0"
+  },
+  {
+   "name": "no_warning_at_or_under_cap_and_for_exempt",
+   "kind": "positive (boundary)",
+   "expected": "no warning for message_600, target_120, svg_900, vitals_700, structured_analogy (700-char --plg gloss), utf8_locale_chars (303 chars / 603 bytes under UTF-8)",
+   "observed": "all six cases pass with no WARNING line"
+  },
+  {
+   "name": "broken_stderr_pipe",
+   "kind": "positive (repair round)",
+   "expected": "both fields cut with stderr on a pipe whose reader has gone: rc 0, one archived event, one sent payload, one log line, all carrying target[:120] and message[:600]",
+   "observed": "passes on the repaired script; the pre-repair script 767821199 reports archive-missing, exit-code, log-missing, sigpipe, transport-missing"
+  }
+ ],
+ "declarations": [],
+ "root_import": null,
+ "limitations": [
+  "The new test is not listed in the Makefile targets that run tests/test-emission-identity.py (test, line 607; test-session, line 719); the Makefile is outside this claim. The integrator can add \"@python3 tests/test-emit-truncation-warning.py\" next to those lines.",
+  "Coverage is 17 sampled cases plus a base-vs-new differential on the same 17, not a proof over all strings. The cut lines keep the same ${VAR:0:N} expansion, with the literal cap replaced by a variable assigned the same value.",
+  "Only the new warning is protected against a broken stderr pipe. Other stderr lines in emit.sh keep the exposure they had on base: the flock WARN and the offline (DASH_URL/SYNC_KEY unset) warning come before the archive step, SCHEMA_WARN and PLG_HINT after it. A stderr pipe whose reader is alive but not reading would block any of these writes once its buffer fills; the subshell does not change that and it is not tested.",
+  "Callers that discard emit.sh stderr never show the warning (.codex/hooks/auto-emit-build.sh, background Popen calls with stderr to DEVNULL). Claude Code hooks that run emit.sh show hook stderr only in verbose or transcript mode.",
+  "Pre-existing and NOT fixed (out of claim; a fix would change stored bytes): under LC_ALL=C a 600-byte cut through a multibyte character leaves invalid UTF-8, session-record.py refuses it, and emit.sh exits 1 with the event neither archived nor sent. Identical on base d1e7780fc. The warning prints before that failure, which is why it describes the cut ('truncated to the first 600') rather than claiming what is stored. A follow-up could cut on a character boundary or force a UTF-8 locale for the cut; either changes stored bytes in C-locale runs and needs its own decision.",
+  "When a '<formal> || <gloss>' message is cut, the separate analogy field still holds the whole gloss (it is split off before the cut; pinned by case shorthand_cut). The warning does not mention this. emit.sh never caps the analogy field; the Worker's own limits are outside this change.",
+  "The 497-of-6915 figure in the emit.sh comment is a snapshot of the main checkout archive on 2026-11-18; a message of exactly 600 is evidence of a cut, not proof for each one (the length histogram from 590 to 599 shows at most 4 per length)."
+ ],
+ "uncertainty": "Low for the change itself: stderr-only, stored bytes pinned and diffed against base in 17 cases, including a broken stderr pipe. Medium for how often authors will see the warning, since several automated callers discard stderr.",
+ "events_emitted": 13,
+ "events": [
+  "strategy emit_truncation_warning",
+  "discovery emit_cut_units",
+  "calibration emit_cut_test_model",
+  "code emit_truncation_warning",
+  "pattern stored_bytes_differential",
+  "explain live_feed_cut_warning (depth 1)",
+  "connection it_from_bit_erasure_record (depth 1)",
+  "struggle stored_bytes_unchanged (depth 1)",
+  "milestone emit_truncation_warning (local check, pending integration)",
+  "discovery emit_c_locale_midchar_loss",
+  "discovery emit_cut_warning_sigpipe (repair round)",
+  "code emit_cut_warning_subshell (repair round)",
+  "pattern advisory_before_durable_write (repair round)"
+ ],
+ "event_notes": [
+  "emission-schema.py flagged two events at emit time: connection (plg-conf 55) lacked a --plg-breaks clause, though its formal text states the boundary ('Nothing here is proved in Lean and no physics follows'); struggle is a deprecated type (schema suggests stuck), used because the assignment named it. Archived events are immutable, so neither was re-emitted.",
+  "The code event names commit 4515a241a (the first commit). A later commit on this branch reworded the warning from \"the stored event keeps the first N and drops M\" to \"truncated to the first N, dropping M\" after the C-locale finding; numbers and behaviour are unchanged.",
+  "All events were under 550 characters, so none triggered the new warning.",
+  "The repair-round code event names commit 5e6862a0f.",
+  "All three repair-round events were under 550 characters and exited 0."
+ ],
+ "repair_round": {
+  "reviewed_commit": "767821199dc18d7c32b3424b3656a26cc1c922e2",
+  "findings": [
+   {
+    "finding": "warning before the archive step: with stderr on a pipe whose reader has gone, SIGPIPE killed emit.sh (rc -13) and nothing was archived, while base archived and exited 0; the \"stderr only, stored bytes unchanged\" claim was false on that path",
+    "resolution": "reproduced, then fixed in code: printf in a subshell, ( ... ) || true; new case broken_stderr_pipe and mutant subshell_removed; comment, receipt and commit text now state the broken-pipe case explicitly",
+    "commit": "5e6862a0f"
+   },
+   {
+    "finding": "receipt said 'set -uo pipefail' is on emit.sh line 30",
+    "resolution": "corrected to line 31 (verified at base and HEAD)"
+   },
+   {
+    "finding": "test docstring listed 8 of the 10 mutants (omitted cap_read_from_env and note_from_env)",
+    "resolution": "docstring now lists all 11 mutants, including the new subshell_removed",
+    "commit": "5e6862a0f"
+   },
+   {
+    "finding": "receipt quoted the warning with an ASCII hyphen; the script prints an em dash",
+    "resolution": "change.scripts/emit.sh now quotes the em dash (U+2014)"
+   },
+   {
+    "finding": "new test not run by make test / make test-session (Makefile outside the claim)",
+    "resolution": "still open; left to the integrator (limitations[0])"
+   }
+  ]
+ }
+}
