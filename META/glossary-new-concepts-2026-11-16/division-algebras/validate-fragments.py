@@ -390,6 +390,43 @@ def main() -> int:
     newly_bound = [i for i in IDS if i not in combined["unreviewed_entries"] and i not in combined["unbound_source_reviews"]]
     check("fragments-count-as-evidence-bound", newly_bound == IDS, {"bound": newly_bound})
 
+    # 3c. The sparse worktree lacks the other entries' receipts, so the comparison above has thousands of
+    #     environment-only baseline errors. Assemble a temporary root holding, from BASE, every file the
+    #     catalogue's reviews and references point at (plus the glossary template), add this package, and
+    #     audit the whole catalogue there: the baseline must be error-free and the insertion must stay so.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        wanted = {"dashboard/src/html/glossary-template.html"}
+        for e in existing:
+            review = e.get("review") or {}
+            receipt = review.get("receipt") or {}
+            wanted.update(p for p in [receipt.get("path"), review.get("source")] + list(review.get("sources") or [])
+                          + [s.get("path") for s in review.get("source_snapshots") or []]
+                          + list(e.get("source_references") or [])
+                          if isinstance(p, str) and not p.startswith("https://"))
+        present = set(git("ls-tree", "-r", "--name-only", BASE).split("\n"))
+        for rel in sorted(wanted & present):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / rel).write_bytes(git_show(rel))
+        for snap_path in {s["path"] for e in mine for s in e["review"]["source_snapshots"]}:
+            (root / snap_path).parent.mkdir(parents=True, exist_ok=True)
+            (root / snap_path).write_bytes(git_show(snap_path))
+        pkg = HERE.relative_to(WORKTREE)
+        shutil.copytree(HERE, root / pkg, ignore=shutil.ignore_patterns("__pycache__"))
+        full_base = cov.audit_entries(copy.deepcopy(existing), root)
+        full_combined = cov.audit_entries(copy.deepcopy(existing) + copy.deepcopy(mine), root)
+        check("assembled-root-full-catalogue-audit",
+              not full_base["errors"] and not full_combined["errors"]
+              and full_combined["evidence_bound_reviews"] == full_base["evidence_bound_reviews"] + len(IDS)
+              and not (set(IDS) & set(full_combined["unreviewed_entries"])),
+              {"files_assembled": len(wanted & present), "referenced_but_absent_at_base": len(wanted - present),
+               "baseline_errors": len(full_base["errors"]), "combined_errors": len(full_combined["errors"]),
+               "first_errors": full_combined["errors"][:5],
+               "evidence_bound_before": full_base["evidence_bound_reviews"],
+               "evidence_bound_after": full_combined["evidence_bound_reviews"],
+               "entries_after": len(existing) + len(mine), "match_terms_after": full_combined["match_terms"],
+               "code_terms_after": full_combined["code_terms"]})
+
     # 4. Version-2 binding of each fragment to its receipt and sources.
     fresh = {e["id"]: cov.review_freshness(e, WORKTREE) for e in mine}
     check("review-freshness", all(r["bound"] and not r["errors"] and not r["stale"] for r in fresh.values()), fresh)
