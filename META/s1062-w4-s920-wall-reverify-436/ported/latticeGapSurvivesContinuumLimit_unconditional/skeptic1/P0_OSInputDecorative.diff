@@ -1,0 +1,45 @@
+--- META/s1062-w4-s920-wall-reverify-436/verbatim/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean	2026-11-19 00:10:11.545915786 -0700
++++ META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean	2026-11-19 00:14:35.299747441 -0700
+@@ -1,4 +1,12 @@
+ import PhysProof.Physics.QFT.Axioms.Reconstruction
++-- s1062 port (Lean v4.36.0-rc2), four proof-level edits in `exists_not_integrable_mul`, no
++-- statement change: (1) Mathlib renamed the class `NoAtoms` (singletons are null) to
++-- `NullSingletonClass` and kept `NoAtoms` only as a deprecated alias, which is not accepted as
++-- an instance binder, so `[NoAtoms μ]` became `[NullSingletonClass μ]`; (2) `simpa [hPdef]
++-- using h0` no longer matches the new simp normal form and became `exact h0` (the two sides
++-- agree by unfolding); (3) the lambda passed to `Set.indicator_of_notMem` got the binder
++-- type `x ∈ B k`, which the elaborator no longer infers; (4) `zero_le _` became `zero_le`
++-- (its argument is now implicit).
+ set_option autoImplicit false
+ 
+ /-!
+@@ -38,7 +46,7 @@
+ measure, a function that is not a.e. zero has a multiplier making it non-integrable. -/
+ theorem exists_not_integrable_mul
+     {E : Type*} [MetricSpace E] [ProperSpace E] [SecondCountableTopology E]
+-    [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [IsLocallyFiniteMeasure μ] [NoAtoms μ]
++    [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [IsLocallyFiniteMeasure μ] [NullSingletonClass μ]
+     (h : E → ℝ) (hm : AEStronglyMeasurable h μ) (hne : ¬ (h =ᵐ[μ] 0)) :
+     ∃ u : E → ℝ, ¬ Integrable (fun x => h x * u x) μ := by
+   set h' := hm.mk h with hh'def
+@@ -51,7 +59,7 @@
+     apply hne
+     have : h' =ᵐ[μ] 0 := by
+       rw [Filter.EventuallyEq, ae_iff]
+-      simpa [hPdef] using h0
++      exact h0
+     exact hh'.trans this
+   obtain ⟨c, _, hc⟩ := exists_mem_forall_mem_nhdsWithin_pos_measure hP0
+   set B : ℕ → Set E := fun k => P ∩ ball c (1 / ((k : ℝ) + 1)) with hBdef
+@@ -109,9 +117,9 @@
+         show (∑' k, (B k).indicator (fun _ => (μ (B k))⁻¹) x) = 0
+         apply ENNReal.tsum_eq_zero.mpr
+         intro k
+-        exact Set.indicator_of_notMem (fun hB => hxP hB.1) _
++        exact Set.indicator_of_notMem (fun hB : x ∈ B k => hxP hB.1) _
+       rw [hΦ0]
+-      exact zero_le _
++      exact zero_le
+   have hmono := lintegral_mono_ae hle
+   rw [hΦint, top_le_iff] at hmono
+   exact absurd hfin (by rw [HasFiniteIntegral, hmono]; exact lt_irrefl _)
