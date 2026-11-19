@@ -1,0 +1,532 @@
+{
+ "task": "claude-gloss-new-topological-groups-2026-11-16",
+ "item": "gloss-new-topological-groups",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/gloss-new-topological-groups-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "glossary data review (JSON only; no committed Lean)",
+ "summary": {
+  "new_concepts": 4,
+  "entry_fragments": 4,
+  "v2_review_receipts": 4,
+  "match_terms_added": 27,
+  "code_terms_added": 7,
+  "distinct_local_source_files_bound": 18,
+  "entry_source_bindings": 24,
+  "external_pages_fetched": 10,
+  "validation_checks_passed": 16,
+  "validation_checks_total": 16,
+  "mutation_controls_rejected": 18,
+  "mutation_controls_total": 18,
+  "advisory_source_domain_additions": 2,
+  "advisory_module_concept_links": 17,
+  "existing_entries_at_base": 637,
+  "entries_after_insertion": 641,
+  "popup_chars_base_catalogue": {
+   "base_median": 531,
+   "base_p99": 1500,
+   "base_max": 1720
+  },
+  "coverage_hard_findings_base": 0,
+  "coverage_hard_findings_if_merged": 0
+ },
+ "entries": [
+  {
+   "id": "topological-group",
+   "title": "Topological group / identity component",
+   "category": "sec-math",
+   "match_terms": [
+    "topological group",
+    "topological groups",
+    "compact group",
+    "compact groups",
+    "identity component",
+    "identity components"
+   ],
+   "code_terms": [
+    "IsTopologicalGroup",
+    "connectedComponentOfOne"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/topological-groups/entries/topological-group.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/topological-groups/reviews/topological-group.json",
+   "review_receipt_sha256": "816968129e878ea77936c65893c60ff1da8dd36e750431a57b2e8b454f155e1f",
+   "content_sha256": "02d766d1a37f00590cd3c13734e40f3d9e46f7410ea78db2d86f5cd43557e73f",
+   "local_sources": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpin.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCompact.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinConnected.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinActionKernel.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactExponential.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean"
+   ],
+   "external_sources": [
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Algebra/Group/Defs.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Algebra/Group/Subgroup.lean",
+    "https://en.wikipedia.org/wiki/Topological_group"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1526,
+   "corpus_reach": 71
+  },
+  {
+   "id": "normal-subgroup-simple-group",
+   "title": "Normal subgroup / quotient group / simple group",
+   "category": "sec-math",
+   "match_terms": [
+    "normal subgroup",
+    "normal subgroups",
+    "quotient group",
+    "quotient groups",
+    "simple group",
+    "simple groups"
+   ],
+   "code_terms": [
+    "IsSimpleGroup"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/topological-groups/entries/normal-subgroup-simple-group.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/topological-groups/reviews/normal-subgroup-simple-group.json",
+   "review_receipt_sha256": "e643c779c049a71dfc8437741c489eaf5273793ebce601951989e98a70f12724",
+   "content_sha256": "531f2515ca087d6390e5d154be5480e15c41674537a4445913ca8414c2efd01c",
+   "local_sources": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinSimple.lean",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+    "PhysProof/Physics/Classical/YangMillsClassical.lean"
+   ],
+   "external_sources": [
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/GroupTheory/Subgroup/Simple.lean",
+    "https://en.wikipedia.org/wiki/Normal_subgroup",
+    "https://en.wikipedia.org/wiki/Simple_group"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1592,
+   "corpus_reach": 78
+  },
+  {
+   "id": "no-small-subgroups",
+   "title": "No small subgroups (NSS)",
+   "category": "sec-math",
+   "match_terms": [
+    "no small subgroups",
+    "no-small-subgroups",
+    "NSS",
+    "Hilbert's fifth problem"
+   ],
+   "code_terms": [
+    "noSmallSubgroups"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/topological-groups/entries/no-small-subgroups.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/topological-groups/reviews/no-small-subgroups.json",
+   "review_receipt_sha256": "0ec82f93528e21cad22f6c2fbda4d9783e43da92ee8fde135fc2b8c1f8173473",
+   "content_sha256": "c120c8fe6f312fcde2da95dc22ffc89320e4e4160a2a514032f4937baee5540e",
+   "local_sources": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+    "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean"
+   ],
+   "external_sources": [
+    "https://en.wikipedia.org/wiki/Hilbert%27s_fifth_problem"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1315,
+   "corpus_reach": 37
+  },
+  {
+   "id": "covering-map",
+   "title": "Covering map / double cover / simply connected",
+   "category": "sec-math",
+   "match_terms": [
+    "covering map",
+    "covering maps",
+    "covering space",
+    "covering spaces",
+    "double cover",
+    "double covers",
+    "universal cover",
+    "simply connected",
+    "simply-connected",
+    "simple connectivity",
+    "evenly covered"
+   ],
+   "code_terms": [
+    "IsCoveringMap",
+    "IsEvenlyCovered",
+    "SimplyConnectedSpace"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/topological-groups/entries/covering-map.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/topological-groups/reviews/covering-map.json",
+   "review_receipt_sha256": "4d4952b3f844986714beb394b3ddc3184695b17f67b791fea6b70fb66145f793",
+   "content_sha256": "02dada004cc12a7825f69722ba5a7646517d275645ca66b450ac215358bac344",
+   "local_sources": [
+    "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+    "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean"
+   ],
+   "external_sources": [
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Covering/Basic.lean",
+    "https://en.wikipedia.org/wiki/Covering_space",
+    "https://en.wikipedia.org/wiki/Spin_group"
+   ],
+   "disposition": "new-source-reviewed-concept",
+   "popup_chars": 1439,
+   "corpus_reach": 86
+  }
+ ],
+ "integration": {
+  "steps": [
+   "Insert the four objects from entries/*.json into dashboard/src/data/glossary-entries.json unchanged (category sec-math). Their review blocks carry schema_version 2, content_sha256, the receipt path and sha256, and source_snapshots.",
+   "Optionally union the add_terms of coverage-proposals.json source_domain_term_additions into the existing records PhysProof/Algebra/LieGroup and PhysProof/Topology of dashboard/src/data/glossary-coverage.json (union, not replace: other wave-2 packages may add to the same records). Validation shows merging adds no coverage error (0 before, 0 after).",
+   "Run python3 scripts/build-glossary.py, python3 scripts/check-glossary-coverage.py --gate, python3 scripts/check-glossary-semantic.py and make glossary-test after the dashboard build."
+  ],
+  "do_not_edit": "Do not edit reviews/*.json: their sha256 is bound into each entry. Changing an entry's wording or match terms marks its review stale (by design); edits to any of the 18 bound Lean files mark the citing reviews stale.",
+  "cross_links": "The four fragments link only to existing ids (group, lie-group-algebra, compact-simple-lie-group, manifold, su-n, spin-group-spinor), not to each other, so any subset can be inserted (validator check no-links-between-new-fragments; subset-insertion mutant).",
+  "sibling_packages_checked": {
+   "source": "PhysProof-scratch/loop-2026-11-15/tasks2.json (sha256 1d5df53906c850b3d91baec3be03345e8daf57f6f013b8a9d9e96354012740ef): 29 proposed ids and 35 quoted matching phrases of the other wave-2 glossary packages; plus every sibling fragment present on disk at validation time (claude-gloss-*-2026-11-16 worktrees, read-only): 36 fragments including poincare-cover, special-orthogonal-group, clifford-algebra, chiral-spinor and the revised spin-group-spinor.",
+   "result": "No id or match/code-term collision. 'double cover' is assigned here by the item text (the relativistic-kinematics target says poincare-cover does not take it). The sibling special-orthogonal-group and revised spin-group-spinor fragments state the same covering and simple-connectivity scope as covering-map (Spin(n) -> SO(n) is a covering map; Spin(n) simple connectivity not proved)."
+  }
+ },
+ "checks": [
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/topological-groups/author-entries.py",
+   "exit_code": 0,
+   "output_tail": "topological-group 02d766d1a37f 816968129e87\nnormal-subgroup-simple-group 531f2515ca08 e643c779c049\nno-small-subgroups c120c8fe6f31 0ec82f93528e\ncovering-map 02dada004cc1 4d4952b3f844"
+  },
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/topological-groups/author-coverage-proposals.py",
+   "exit_code": 0,
+   "output_tail": "{\"domains\": 2, \"modules\": 17}"
+  },
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/topological-groups/validate-fragments.py --main /home/mischa/projects/PhysProof",
+   "exit_code": 0,
+   "output_tail": "{\"failures\": [], \"checks\": {\"ids-are-new\": true, \"match-term-collisions\": true, \"sibling-fragments-on-disk\": true, \"audit-entries-introduced-errors\": true, \"fragments-count-as-evidence-bound\": true, \"no-links-between-new-fragments\": true, \"review-freshness\": true, \"snapshots-equal-base\": true, \"popup-definition\": true, \"popup-length-within-base-range\": true, \"semantic-links\": true, \"code-names-resolve\": true, \"prose-module-mentions-bound\": true, \"negative-scope-claims\": true, \"mutation-controls-all-rejected\": true, \"coverage-proposals\": true}, \"controls_rejected\": \"18/18\", \"corpus_reach\": {\"topological-group\": 71, \"normal-subgroup-simple-group\": 78, \"no-small-subgroups\": 37, \"covering-map\": 86}}"
+  },
+  {
+   "command": "premise check (read-only, base catalogue of 637 entries): ids, titles, aliases, match_terms and code_terms grepped for topolog, normal sub, simple group, small subgroup, cover, simply connected, identity component, connected component, kernel, spin, compact",
+   "exit_code": 0,
+   "output_tail": "No entry carries the four concepts. Nearest: connectivity owns 'connected component' (graph sense); spin-group-spinor says 'double cover' and 'simply connected' in prose without match terms; compact-simple-lie-group distinguishes its convention from abstract simplicity without defining it; group stops before normal subgroups; interval-topology covers open/closed sets only."
+  },
+  {
+   "command": "corpus counts (grep -rIiw over JOURNAL docs Papers and root manuals of the main checkout) for candidate terms",
+   "exit_code": 0,
+   "output_tail": "topological group 51; identity component 13; compact group 31; normal subgroup 49; simple group 22; quotient group 1; no small subgroups 10; no-small-subgroups 17; NSS 30 (all in the NSS sense); Hilbert's fifth 7; covering map 9; covering space 1; double cover 60; simply connected 19; simply-connected 8; simple connectivity 21; universal cover 5; evenly covered 0"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/YMGaugeGroupSimplicityCheck.lean   (untracked scratch, sha256 5e835792b3552e973a1e7bfad91fd7877a340b63df774fa93bc4c1fdd4c00836; source in scratch_sources)",
+   "exit_code": 0,
+   "output_tail": "'su2_not_ymGaugeGroup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'e8_ymGaugeGroup' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> .scratch-work/YMGaugeGroupSimplicityMutant.lean   (negative control, expected to fail; sha256 7a9f0e5859500297dd6ea6231e5921b4b46531c1d6e36ba30996cec2d6405a6d)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/YMGaugeGroupSimplicityMutant.lean:15:48: error: don't know how to synthesize placeholder\ncontext:\nh : CompactSimpleLieGroup (SpecialUnitaryGroup 2)\nthis✝ : IsTopologicalGroup (SpecialUnitaryGroup 2) := CompactSimpleLieGroup.topGroup\nthis : T2Space (SpecialUnitaryGroup 2) := CompactSimpleLieGroup.t2\n⊢ ConnectedSpace ↥(Subgroup.center (SpecialUnitaryGroup 2))"
+  }
+ ],
+ "axioms": {},
+ "scratch_axioms": {
+  "su2_not_ymGaugeGroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "e8_ymGaugeGroup": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "note": "Scratch-only theorems supporting one glossary sentence and the YMGaugeGroup discovery; not committed, not part of the deliverable."
+ },
+ "declarations": [],
+ "root_import": null,
+ "controls": [
+  {
+   "name": "collision-mutant: add 'connected component' (owned by connectivity) to topological-group",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"ambiguous-match-term\", \"term\": \"connectivity, topological-group\", \"detail\": \"connected component\"}]"
+  },
+  {
+   "name": "collision-mutant: add 'Spin(n)' (owned by spin-group-spinor) to covering-map",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"ambiguous-match-term\", \"term\": \"covering-map, spin-group-spinor\", \"detail\": \"spin(n)\"}]"
+  },
+  {
+   "name": "sibling-collision-mutant: add 'Haar measure' (measure-operator package) to no-small-subgroups",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"term\": \"Haar measure\", \"in_sibling_terms\": true}"
+  },
+  {
+   "name": "wording-mutant: covering-map 'two-sheeted' -> 'three-sheeted' after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
+  },
+  {
+   "name": "matching-mutant: add bare 'kernel' to normal-subgroup-simple-group after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
+  },
+  {
+   "name": "receipt-tamper-mutant: covering-map receipt disposition edited after hashing (clean copy first)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"clean_copy\": {\"bound\": true, \"errors\": [], \"stale\": []}, \"tampered\": [\"authored review receipt changed\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean\", \"source snapshot differs from authored evidence: PhysProof/Phys"
+  },
+  {
+   "name": "claim-drift-mutant: a Spin simple-connectivity theorem appears in EuclideanSpinCovering.lean; review must go stale AND the 'not proved' classifier must fire",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"stale\": [\"source changed: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean\"], \"classifier\": [[\"PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean\", \"SimplyConnectedSpace (Spin\"]]}"
+  },
+  {
+   "name": "claim-drift-mutant: an IsCoveringMap statement for SU2_to_SO3 appears; the 'algebraic only' classifier must fire",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [[\"PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean\", \"theorem SU2_to_SO3_isCoveringMap : IsCoveringMap SU2_to_SO3 := by\"]]"
+  },
+  {
+   "name": "claim-drift-mutant: a new IsSimpleGroup instance for SO(3) appears; the census classifier must fire",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [[\"PhysProof/Algebra/LieGroup/SOConnectivity.lean\", \"instance : IsSimpleGroup (SpecialOrthogonalGroup 3) := by\"]]"
+  },
+  {
+   "name": "claim-drift-mutant: a Gleason-Yamabe theorem appears; the 'not formalized' classifier must fire",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [[\"PhysProof/Algebra/LieGroup/CompactSimple.lean\", \"theorem gleason_yamabe_lie_of_nss (G : Type*) :\"]]"
+  },
+  {
+   "name": "unbound-mention-mutant: drop SOConnectivity.lean from the no-small-subgroups snapshots",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"no-small-subgroups\", \"mention\": \"SOConnectivity\", \"needs_bound_source_matching\": \"SOConnectivity\"}]"
+  },
+  {
+   "name": "semantic-mutant: 'covering map' linked to #spin-group-spinor",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [[\"covering map\", \"spin-group-spinor\", \"covering-map\", \"high\"]]"
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent toSpecialOrthogonal_three_sheeted in covering-map",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"covering-map\", \"name\": \"toSpecialOrthogonal_three_sheeted\"}]"
+  },
+  {
+   "name": "declaration-mutant: cite a Gleason-Yamabe-style Mathlib name IsLieGroupOfNSS that does not exist",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"no-small-subgroups\", \"name\": \"IsLieGroupOfNSS\"}]"
+  },
+  {
+   "name": "mention-is-not-declaration-mutant: cite Mathlib's existsUnique_continuousMap_lifts, which the bound SpecialUnitarySpinLift.lean mentions but does not declare (the 2026-11-15 leaf-occurrence rule would accept it)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"unresolved\": [{\"entry\": \"covering-map\", \"name\": \"existsUnique_continuousMap_lifts\"}], \"mentioned_in_bound_source\": true}"
+  },
+  {
+   "name": "length-mutant: repeat the topological-group scope paragraph (popup must exceed the base maximum)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"chars\": 2104, \"base_max\": 1720}"
+  },
+  {
+   "name": "markup-mutant: remove the entry-definition paragraph",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"definition-count\", \"term\": \"topological-group\", \"detail\": \"expected exactly one nonempty entry-definition paragraph\"}]"
+  },
+  {
+   "name": "subset-insertion-mutant: link normal-subgroup-simple-group to the new covering-map id and insert it alone",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"broken-cross-reference\", \"term\": \"normal-subgroup-simple-group\", \"detail\": \"#covering-map\"}]"
+  },
+  {
+   "name": "lean-mutant: run the SU(2)-center argument against CompactSimpleLieGroup instead of YMGaugeGroup",
+   "kind": "Lean negative control (scratch)",
+   "expected": "fails at the connectedness premise only (normality and closedness of the center typecheck)",
+   "observed": "exit 1; the only unsynthesized placeholder is ⊢ ConnectedSpace ↥(Subgroup.center (SpecialUnitaryGroup 2)) at 15:48 (errors at 12:2 and 13:2 are its cascade). The Lie-sense field cannot see the finite center, which is the claim of the entry."
+  },
+  {
+   "name": "lean-positive-control: the compact E8 identity component inhabits YMGaugeGroup",
+   "kind": "Lean positive control (scratch)",
+   "expected": "compiles, axioms clean",
+   "observed": "exit 0; e8_ymGaugeGroup depends on [propext, Classical.choice, Quot.sound], so the class is not vacuous and the SU(2) exclusion is not an artefact of an unsatisfiable class."
+  }
+ ],
+ "scratch_sources": {
+  ".scratch-work/YMGaugeGroupSimplicityCheck.lean": "import PhysProof.Algebra.LieGroup.SOConnectivity\nimport PhysProof.Algebra.LieGroup.E8GeckCompactSimple\nimport PhysProof.Physics.Classical.YangMillsClassical\n\n/-! Scratch check (not committed): the classical `YMGaugeGroup` class asks for\nabstract simplicity (`IsSimpleGroup`). Its docstring lists SU(2) as an example,\nbut the two-element center of SU(2) is a proper nontrivial normal subgroup.\nPositive control: the compact E8 identity component does satisfy the class. -/\n\nopen PhysProof\n\ntheorem su2_not_ymGaugeGroup : ¬ YMGaugeGroup (SpecialUnitaryGroup 2) := by\n  intro h\n  rcases h.isSimple.eq_bot_or_eq_top_of_normal (Subgroup.center (SpecialUnitaryGroup 2)) with hb | ht\n  · exact su2_center_ne_bot_and_ne_top.1 hb\n  · exact su2_center_ne_bot_and_ne_top.2 ht\n\n/-- Positive control: the class is not vacuous; the compact E8 group inhabits it. -/\ntheorem e8_ymGaugeGroup : YMGaugeGroup E8GeckCompactSimple.Carrier where\n  topGroup := inferInstance\n  isCompact := inferInstance\n  isSimple := E8GeckCompactGroupSimplicity.groupSimple\n  isConnected := inferInstance\n\n/-- The Lie-sense interface does hold for SU(2): the two notions really differ. -/\nexample : CompactSimpleLieGroup (SpecialUnitaryGroup 2) := instCompactSimpleLieGroupSU 2 (by norm_num)\n\n#print axioms su2_not_ymGaugeGroup\n#print axioms e8_ymGaugeGroup\n",
+  ".scratch-work/YMGaugeGroupSimplicityMutant.lean": "import PhysProof.Algebra.LieGroup.SOConnectivity\n\n/-! Negative control (expected to FAIL): run the same center argument against the\nLie-sense interface. Normality and closedness of the center are supplied; the\nremaining goal is connectedness of the two-element center, which is false, so the\nLie-sense simplicity field cannot exclude SU(2). -/\n\nopen PhysProof\n\ntheorem su2_not_compactSimple_mutant : ¬ CompactSimpleLieGroup (SpecialUnitaryGroup 2) := by\n  intro h\n  letI : IsTopologicalGroup (SpecialUnitaryGroup 2) := h.topGroup\n  letI : T2Space (SpecialUnitaryGroup 2) := h.t2\n  rcases h.simple (Subgroup.center (SpecialUnitaryGroup 2)) inferInstance\n      (CompactSimpleLieGroup.center_isClosed _) ?_ with hb | ht\n  · exact su2_center_ne_bot_and_ne_top.1 hb\n  · exact su2_center_ne_bot_and_ne_top.2 ht\n"
+ },
+ "external_sources_fetched": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Topological_group",
+   "accessed": "2026-11-19"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Normal_subgroup",
+   "accessed": "2026-11-19"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Simple_group",
+   "accessed": "2026-11-19"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hilbert%27s_fifth_problem",
+   "accessed": "2026-11-19"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Covering_space",
+   "accessed": "2026-11-19"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Spin_group",
+   "accessed": "2026-11-19"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Algebra/Group/Defs.lean",
+   "accessed": "2026-11-19"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Algebra/Group/Subgroup.lean",
+   "accessed": "2026-11-19"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/GroupTheory/Subgroup/Simple.lean",
+   "accessed": "2026-11-19"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Covering/Basic.lean",
+   "accessed": "2026-11-19"
+  }
+ ],
+ "missing_concepts": [
+  {
+   "concept": "fundamental group / path homotopy (as its own entry)",
+   "seen_in": "PhysProof/Topology/PresentationVanKampen.lean, TwoChartSimplyConnected.lean (covering-map defines only 'simply connected')"
+  },
+  {
+   "concept": "van Kampen theorem",
+   "seen_in": "PhysProof/Topology/TwoChartSimplyConnected.lean, PresentationVanKampen.lean, SpecialUnitarySimplyConnected.lean"
+  },
+  {
+   "concept": "path connected / locally path connected space",
+   "seen_in": "SpecialUnitaryLocPathConnected.lean, EuclideanSpinConnected.lean (Joined); topological-group paraphrases connectedness only"
+  },
+  {
+   "concept": "first isomorphism theorem / faithful action",
+   "seen_in": "lie-su-gut shard suggestion; normal-subgroup-simple-group states kernels are normal but does not define the isomorphism G/ker f ~ image"
+  },
+  {
+   "concept": "van Dantzig's theorem / totally disconnected group",
+   "seen_in": "CompactSimple.lean center_finite"
+  }
+ ],
+ "discoveries": [
+  "YMGaugeGroup (PhysProof/Physics/Classical/YangMillsClassical.lean:206) has the field isSimple : IsSimpleGroup G, abstract simplicity, while its docstring calls it 'A compact simple Lie group' and lists SU(2), SU(3), SO(3), G2 as examples. SU(2) cannot inhabit the class: scratch theorem su2_not_ymGaugeGroup (axioms propext, Classical.choice, Quot.sound) proves it from su2_center_ne_bot_and_ne_top. SU(3) is excluded by the same argument from its three-element center; that is standard mathematics but was not checked in this run (no in-tree SU(3) center lemma exists at base). The compact E8 group does inhabit it (scratch e8_ymGaugeGroup). The class has no instances at d1e7780fc and is used only by ymLieAlgebra, so nothing downstream is currently unsound, but the field's meaning contradicts its docstring and the Millennium convention. Reported here and in the normal-subgroup-simple-group entry; the Lean is untouched (outside this claim; changing the field would change a public statement, Mischa's call).",
+  "The word 'simple group' in the corpus (22 mentions) mostly refers to unifying GUT groups such as SU(5), which are simple only in the Lie sense. The entry therefore puts both senses in its definition paragraph so the popup is correct in those contexts.",
+  "'double cover' names three kinds of object in the tree: a proved IsCoveringMap (Spin(n) -> SO(n)), an algebraic two-to-one homomorphism (SU2_double_covers_SO3), and a type named as a cover in docstrings (PoincareCover over sl2c_to_lorentz). Only the first carries topology.",
+  "A grep classifier for absence claims must itself be tested both ways: the first run of the Gleason-Yamabe classifier flagged zippingRecoversLanguageTrees ('zippin') and Montgomery's pair-correlation conjecture; narrowed to the theorem's own names it is clean, and an injected gleason_yamabe_lie_of_nss line still trips it.",
+  "The precedent's code-name check accepted any name whose leaf occurs in a bound source; this package requires a declaration (or a pinned-Mathlib declaration with the Mathlib file cited). The mention-is-not-declaration control shows the difference: existsUnique_continuousMap_lifts occurs in SpecialUnitarySpinLift.lean but is declared in Mathlib, and is now rejected."
+ ],
+ "limitations": [
+  "Source review, not kernel replay: the committed deliverable contains no Lean. Purity statements about cited theorems rest on the assert_pure_kernel guards present in the sources, not on a fresh #print axioms in this run (except the two scratch theorems recorded under scratch_axioms).",
+  "External pages were fetched on 2026-11-19 through a summarizing fetch tool; the four Mathlib files were cross-checked against the local Mathlib checkout at the lake-manifest revision 9d581dfff2e4, the six Wikipedia pages were not byte-compared. No DOI or arXiv identifier was written.",
+  "The covering-map definition's lifting sentence follows the hypotheses of Mathlib's IsCoveringMap.existsUnique_continuousMap_lifts as used in SpecialUnitarySpinLift.lean; the fetched Covering space page states path and homotopy lifting but not this criterion in that form.",
+  "The p-adic NSS counterexample and the Gleason/Montgomery-Zippin/Yamabe attribution are taken from the fetched Hilbert's fifth problem page; the theorem itself is not formalized anywhere checked (PhysProof at base, pinned Mathlib).",
+  "Validation ran the repository's checkers on the base catalogue plus the fragments in a sparse worktree; the full build-glossary.py generation, make glossary-test and browser reader checks were not run (they would write generated dashboard files outside the owned path).",
+  "Negative claims ('not proved', 'no covering property is stated', 'IsSimpleGroup only for E8 and the YMGaugeGroup field') are grep classifications of PhysProof/*.lean at d1e7780fc; a later commit can change them, which the classifiers in validate-fragments.py would then report. The snapshots bind only the 18 cited files, so a new theorem in an uncited file does not mark a review stale.",
+  "Sibling-collision checks used the wave-2 targets in tasks2.json and the sibling fragments present on disk at validation time; packages still in progress could add colliding terms later.",
+  "The registry claim had expired (expires_at 2026-11-16T16:45Z) before work started; it was renewed with coordination.py renew (ttl 43200 s). The 'struggle' event was accepted with SCHEMA_WARN (type deprecated in favour of 'stuck').",
+  "My 'code' live-feed event said '23 hashed Lean files'; the correct figure is 18 distinct files (24 bindings). A follow-up discovery event corrected it."
+ ],
+ "uncertainty": [
+  "Analogy fidelity scores (70-75/100) are editorial judgements.",
+  "Whether 'compact group' and 'simple group' should be popup terms is a style choice: both have corpus reach (31 and 22 mentions) and the definitions cover the senses used there, but a reader may expect 'simple group' to open the Lie-sense entry; the definition paragraph points there.",
+  "Including the YMGaugeGroup sentence in a glossary entry reports a statement defect to readers before Mischa decides on it; the integrator may prefer to drop that sentence and keep the finding in this receipt only (dropping it changes the content hash, so the receipt would need re-authoring with author-entries.py)."
+ ],
+ "events_emitted": 10,
+ "files": [
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/author-coverage-proposals.py",
+   "sha256": "95e97423b741ad0ed7c4c2abd1fb911198a284c593f2d734d340fa7c9ec95147",
+   "lines": 81
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/author-entries.py",
+   "sha256": "af5833f21f19eb0d0cdced68bbaa678c99f7a2340beaef140fbb52208a3b465f",
+   "lines": 497
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/coverage-proposals.json",
+   "sha256": "74ccf4c169a059befd206b1e3c46d9a1ab09d48bdb3dba5c2c5c28b52853b01b",
+   "lines": 169
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/entries/covering-map.json",
+   "sha256": "42207cb0fcde0efaa9f59ee630faa558cbb0a84e0a5e93230dda4bacbcb6e9a6",
+   "lines": 88
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/entries/no-small-subgroups.json",
+   "sha256": "65b3f2f7c44858525dfe5b4c1760ca6d148d4c89cbf4f8417b2d3739dfc39971",
+   "lines": 76
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/entries/normal-subgroup-simple-group.json",
+   "sha256": "d9e0b930c98932e4b6cb54152dfead401a52e02b6e7f096510dc3ccb2e8a25ba",
+   "lines": 82
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/entries/topological-group.json",
+   "sha256": "de463fcce2dedd59d1db1c4135c620c6e33f26d97a338399f3d539aa35d762e8",
+   "lines": 105
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/reviews/covering-map.json",
+   "sha256": "4d4952b3f844986714beb394b3ddc3184695b17f67b791fea6b70fb66145f793",
+   "lines": 122
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/reviews/no-small-subgroups.json",
+   "sha256": "0ec82f93528e21cad22f6c2fbda4d9783e43da92ee8fde135fc2b8c1f8173473",
+   "lines": 98
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/reviews/normal-subgroup-simple-group.json",
+   "sha256": "e643c779c049a71dfc8437741c489eaf5273793ebce601951989e98a70f12724",
+   "lines": 116
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/reviews/topological-group.json",
+   "sha256": "816968129e878ea77936c65893c60ff1da8dd36e750431a57b2e8b454f155e1f",
+   "lines": 151
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/validate-fragments.py",
+   "sha256": "e6c01a7518050208bb5872ceeba9b676059e1e6d516328ea17d751831895d861",
+   "lines": 535
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/validation.json",
+   "sha256": "53a4e18d5532934a308cfe71634542ec22a6a42cc7f2e1baca5ff8bb2628db92",
+   "lines": 462
+  }
+ ]
+}
