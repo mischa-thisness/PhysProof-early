@@ -1,0 +1,228 @@
+{
+ "task": "claude-su-n-real-killing-form-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/su-n-real-killing-form-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryRealKilling.lean",
+   "sha256": "817bee6f27131ad0303d3faaae3b0367758c676768bd2de586eb5f3c8ebfe07e",
+   "lines": 658
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-real-killing-form-2026-11-16 PhysProof/Algebra/LieGroup/SpecialUnitaryRealKilling.lean",
+   "exit_code": 0,
+   "output_tail": "'PhysProof.SpecialUnitaryRealKilling.isSemisimple_suLie' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.SpecialUnitaryRealKilling.instIsKillingComplexification' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.SpecialUnitaryRealKilling.finrank_suLie' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.SpecialUnitaryRealKilling.not_isKilling_uLie' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.SpecialUnitaryRealKilling.killingForm_suH' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.SpecialUnitaryRealKilling.killingForm_suH_direct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "note": "no errors, no warnings; output is the inline #check lines and #print axioms; all 58 assert_pure_kernel guards passed (a failing guard is an error)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-real-killing-form-2026-11-16 PhysProof/Algebra/LieGroup/SpecialUnitaryRealKilling.lean --olean",
+   "exit_code": 0,
+   "output_tail": "same output as above; writes the overlay olean used by the two scratch checks below"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-real-killing-form-2026-11-16 .scratch-work/MutantsSu.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantsSu.lean:6:49: error: unsolved goals\n⊢ False\n.scratch-work/MutantsSu.lean:10:80: error: unsolved goals\n⊢ False\n.scratch-work/MutantsSu.lean:14:66: error: unsolved goals\n⊢ False",
+   "note": "expected failure: three mutants, each reduced to the goal False (see controls)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-su-n-real-killing-form-2026-11-16 .scratch-work/IndepSu.lean",
+   "exit_code": 0,
+   "output_tail": "killingForm_suH_direct reaches suComplexEquiv: false\nkillingForm_suH_direct reaches SpecialLinearKilling.killingForm_sl_apply: false\nkillingForm_suH_direct reaches LieModule.traceForm_baseChange: false\nkillingForm_suH reaches suComplexEquiv: true\ninstIsKillingSuLie reaches SpecialUnitaryGroup.killingForm_negative_definite: true",
+   "note": "transitive constant-reachability walk over theorem and definition bodies; the two 'true' rows validate the instrument (a first version that read ConstantInfo.value? returned no theorem bodies and reported false everywhere; it was fixed to read thmInfo.value before these results were taken)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.SpecialUnitaryRealKilling.suComplexEquiv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suLie_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suLie_apply_complex": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suLie_eq_inHouse": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suLie_eq_killingForm_sl": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suLie_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryRealKilling.instIsKillingSuLie": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryRealKilling.isSemisimple_suLie": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryRealKilling.instIsKillingComplexification": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryRealKilling.finrank_suLie": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryRealKilling.not_isKilling_uLie": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suH": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suH_direct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "not_isKilling_uLie",
+   "kind": "negative control, drop hypothesis (kernel theorem)",
+   "expected": "u(n) = skew-Hermitian matrices with trace free is NOT Killing for n >= 1, since i*1 is central",
+   "observed": "proved: theorem not_isKilling_uLie [NeZero n] : ¬ IsKilling ℝ (uLie n); axioms propext, Classical.choice, Quot.sound"
+  },
+  {
+   "name": "killingForm_suH_not_pos",
+   "kind": "negative control, flipped inequality (kernel theorem)",
+   "expected": "kappa(H,H) is not positive at H = diag(i,-i) in su(2)",
+   "observed": "proved: ¬ 0 < killingForm ℝ (suLie 2) suH suH"
+  },
+  {
+   "name": "killingForm_suH_ne_half",
+   "kind": "negative control, wrong coefficient (kernel theorem)",
+   "expected": "kappa(H,H) = -8 differs from n*Re tr(H^2) = -4 at n = 2",
+   "observed": "proved: killingForm ℝ (suLie 2) suH suH ≠ 2 * (matH * matH).trace.re"
+  },
+  {
+   "name": "M1 mutant: 0 < killingForm ℝ (suLie 2) suH suH",
+   "kind": "mutant that must fail (flip inequality)",
+   "expected": "fails at the false numeric claim 0 < -8, not at a type error",
+   "observed": ".scratch-work/MutantsSu.lean:6:49: error: unsolved goals ⊢ False (after rw [killingForm_suH]; norm_num)"
+  },
+  {
+   "name": "M2 mutant: killingForm ℝ (suLie 2) suH suH = 2 * (matH * matH).trace.re",
+   "kind": "mutant that must fail (coefficient n instead of 2n)",
+   "expected": "fails at -8 = -4",
+   "observed": ".scratch-work/MutantsSu.lean:10:80: error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "M3 mutant: killingForm ℝ (uLie 2) (uCentral 2) (uCentral 2) < 0",
+   "kind": "mutant that must fail (negativity without tracelessness)",
+   "expected": "fails at 0 < 0 for the nonzero central element i*1 of u(2)",
+   "observed": ".scratch-work/MutantsSu.lean:14:66: error: unsolved goals ⊢ False"
+  },
+  {
+   "name": "killingForm_suH vs killingForm_suH_direct",
+   "kind": "independent recomputation",
+   "expected": "the formula route (complexification + killingForm_sl_apply) and the definition route (tr(ad H o ad H) on the basis i sigma_1, i sigma_2, i sigma_3, eigenvalues -4,-4,0) agree",
+   "observed": "both prove killingForm ℝ (suLie 2) suH suH = -8; the reachability walk confirms the direct proof uses neither suComplexEquiv, killingForm_sl_apply nor traceForm_baseChange"
+  },
+  {
+   "name": "degenerate model n <= 1",
+   "kind": "degenerate-case check",
+   "expected": "su(n) = 0 for n <= 1, so IsKilling/negativity are vacuous there; content needs n >= 2",
+   "observed": "two_le_of_suLie_ne_zero proves X ≠ 0 → 2 ≤ n; killingForm_suH = -8 ≠ 0 shows su(2) is a nonzero witness, so the n = 2 instance is not vacuous"
+  }
+ ],
+ "declarations": [
+  "PhysProof.SpecialUnitaryRealKilling.suLie",
+  "PhysProof.SpecialUnitaryRealKilling.mem_suLie_iff",
+  "PhysProof.SpecialUnitaryRealKilling.toSl",
+  "PhysProof.SpecialUnitaryRealKilling.toSl_val",
+  "PhysProof.SpecialUnitaryRealKilling.toLieAlg",
+  "PhysProof.SpecialUnitaryRealKilling.two_le_of_suLie_ne_zero",
+  "PhysProof.SpecialUnitaryRealKilling.finrank_suLie",
+  "PhysProof.SpecialUnitaryRealKilling.skewMat",
+  "PhysProof.SpecialUnitaryRealKilling.hermMat",
+  "PhysProof.SpecialUnitaryRealKilling.skewMat_add_I_smul_hermMat",
+  "PhysProof.SpecialUnitaryRealKilling.skewMat_mem",
+  "PhysProof.SpecialUnitaryRealKilling.hermMat_mem",
+  "PhysProof.SpecialUnitaryRealKilling.skewMat_smul_of_skew",
+  "PhysProof.SpecialUnitaryRealKilling.hermMat_smul_of_skew",
+  "PhysProof.SpecialUnitaryRealKilling.skewMat_add",
+  "PhysProof.SpecialUnitaryRealKilling.hermMat_add",
+  "PhysProof.SpecialUnitaryRealKilling.complexForward",
+  "PhysProof.SpecialUnitaryRealKilling.complexForward_tmul",
+  "PhysProof.SpecialUnitaryRealKilling.skewPart",
+  "PhysProof.SpecialUnitaryRealKilling.hermPart",
+  "PhysProof.SpecialUnitaryRealKilling.complexBackward",
+  "PhysProof.SpecialUnitaryRealKilling.complexBackward_add",
+  "PhysProof.SpecialUnitaryRealKilling.complexBackward_forward",
+  "PhysProof.SpecialUnitaryRealKilling.complexForward_backward",
+  "PhysProof.SpecialUnitaryRealKilling.complexForward_lie",
+  "PhysProof.SpecialUnitaryRealKilling.suComplexEquiv",
+  "PhysProof.SpecialUnitaryRealKilling.suComplexEquiv_tmul",
+  "PhysProof.SpecialUnitaryRealKilling.suComplexEquiv_symm_apply",
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_baseChange_one_tmul",
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suLie_eq_killingForm_sl",
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suLie_eq_inHouse",
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suLie_apply",
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suLie_apply_complex",
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suLie_neg",
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suLie_self_nonpos",
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suLie_self_eq_zero_iff",
+  "PhysProof.SpecialUnitaryRealKilling.instIsKillingSuLie",
+  "PhysProof.SpecialUnitaryRealKilling.isSemisimple_suLie",
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suLie_nondegenerate",
+  "PhysProof.SpecialUnitaryRealKilling.instIsKillingComplexification",
+  "PhysProof.SpecialUnitaryRealKilling.uLie",
+  "PhysProof.SpecialUnitaryRealKilling.uCentral",
+  "PhysProof.SpecialUnitaryRealKilling.ad_uCentral",
+  "PhysProof.SpecialUnitaryRealKilling.not_isKilling_uLie",
+  "PhysProof.SpecialUnitaryRealKilling.matH",
+  "PhysProof.SpecialUnitaryRealKilling.matB1",
+  "PhysProof.SpecialUnitaryRealKilling.matB2",
+  "PhysProof.SpecialUnitaryRealKilling.matH_mem",
+  "PhysProof.SpecialUnitaryRealKilling.matB1_mem",
+  "PhysProof.SpecialUnitaryRealKilling.matB2_mem",
+  "PhysProof.SpecialUnitaryRealKilling.suH",
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suH",
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suH_not_pos",
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suH_ne_half",
+  "PhysProof.SpecialUnitaryRealKilling.suB",
+  "PhysProof.SpecialUnitaryRealKilling.suB_linearIndependent",
+  "PhysProof.SpecialUnitaryRealKilling.ad_suH_sq",
+  "PhysProof.SpecialUnitaryRealKilling.killingForm_suH_direct"
+ ],
+ "root_import": "PhysProof.Algebra.LieGroup.SpecialUnitaryRealKilling",
+ "limitations": [
+  "Statements hold for every n : ℕ, but for n <= 1 su(n) = 0 and IsKilling, semisimplicity and negativity are vacuous; the content is n >= 2.",
+  "'Compact type' is not a Mathlib predicate; it is represented here by killingForm_suLie_neg (negative definite Killing form). Nothing is proved about the Lie group SU(n), its exponential map, CompactSimpleLieGroup, HasDynkinType, RQ-1 or the compact-simple classification.",
+  "Negativity reuses the in-house SpecialUnitaryGroup.killingForm_negative_definite (MatrixLieGroup.lean) and the formula reuses SpecialLinearKilling.killingForm_sl_apply and su_killingForm_eq_killingForm_sl; finrank_suLie transports the in-house SpecialUnitaryGroup.liealgebra_dim. All are pure-kernel per #print axioms of the dependents.",
+  "Simplicity of su(n) (as opposed to semisimplicity) is not proved.",
+  "SpecialLinearKilling.lean's header (lines 52-55) still lists the base change su(n) ⊗ ℂ ≅ sl(n, ℂ) as a follow-up; this module supplies it, but that file is outside this task's owned paths and was not edited. The integrator may want to update that pointer.",
+  "The bracket on Matrix (Fin n) (Fin n) ℂ comes from a local LieRing.ofAssociativeRing instance (priority 100), as in SpecialLinearKilling.lean; downstream files that state new results about suLie need the same local instance to elaborate brackets on raw matrices."
+ ],
+ "uncertainty": "Low for the Lean content: every declaration is kernel-checked against main's build with only propext, Classical.choice, Quot.sound. The check ran with lean-check.sh against main's oleans at the time of the run, not a full lake build of a merged tree; integration (root import plus build) is pending.",
+ "events_emitted": 9
+}
