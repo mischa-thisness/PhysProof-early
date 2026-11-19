@@ -1,0 +1,12 @@
+import PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceOpenSet
+
+open MeasureTheory Set
+open PhysProof.ForwardConeLaplace PhysProof.ForwardConeLaplaceUniqueness PhysProof.ForwardConeLaplaceOpenSet
+
+-- Mutant M2: the open-set theorem with IsOpen dropped (S nonempty, inside the cone).
+theorem mutant_drop_open {μ ν : Measure (Fin 4 → ℝ)} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
+    (hμ : ∀ᵐ q ∂μ, q ∈ closedForwardCone) (hν : ∀ᵐ q ∂ν, q ∈ closedForwardCone)
+    {S : Set (Fin 4 → ℝ)} (hSne : S.Nonempty) (hSc : S ⊆ openForwardCone)
+    (h : ∀ y ∈ S, coneLaplace μ (euclideanPoint y) = coneLaplace ν (euclideanPoint y)) :
+    μ = ν := by
+  refine measure_eq_of_euclideanLaplace_eqOn_open hμ hν ?_ hSne hSc h

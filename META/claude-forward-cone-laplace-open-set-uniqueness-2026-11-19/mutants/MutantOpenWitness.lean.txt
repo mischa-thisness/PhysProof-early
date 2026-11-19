@@ -1,0 +1,21 @@
+import PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceOpenSet
+
+open MeasureTheory Set
+open PhysProof.ForwardConeLaplace PhysProof.ForwardConeLaplaceUniqueness PhysProof.ForwardConeLaplaceOpenSet
+
+-- Mutant M4: in the nonopen control, swap the empty-interior witness timeRay for the open ball
+-- of radius 1/4 about the time direction. The two unit masses must then agree on the ball.
+theorem mutant_open_witness :
+    ∀ y ∈ Metric.ball timeDir (1 / 4), coneLaplace (Measure.dirac timeDir) (euclideanPoint y) =
+      coneLaplace (Measure.dirac tiltedMomentum) (euclideanPoint y) := by
+  intro y hy
+  rw [coneLaplace_dirac, coneLaplace_dirac, phase, phase]
+  simp [euclideanPoint, timeDir, tiltedMomentum, Fin.sum_univ_four]
+
+-- Its negation is a theorem (from exists_separating_near_timeDir at r = 1/4):
+theorem mutant_open_witness_negation :
+    ¬ ∀ y ∈ Metric.ball timeDir (1 / 4), coneLaplace (Measure.dirac timeDir) (euclideanPoint y) =
+      coneLaplace (Measure.dirac tiltedMomentum) (euclideanPoint y) := by
+  intro h
+  obtain ⟨y, -, hy, hne⟩ := exists_separating_near_timeDir (r := 1 / 4) (by norm_num)
+  exact hne (h y (Metric.mem_ball.2 hy))

@@ -1,0 +1,239 @@
+{
+ "task": "claude-forward-cone-laplace-open-set-uniqueness-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/forward-cone-laplace-open-set-uniqueness-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceOpenSet.lean",
+   "sha256": "17c6f7d0fad4ab7cd4a1a6e85b4f66734befcec6c556fe39c5e546706b9e1541",
+   "lines": 450
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-open-set-uniqueness-2026-11-19 PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceOpenSet.lean",
+   "exit_code": 0,
+   "output_tail": " Classical.choice,\n Quot.sound]\n'PhysProof.ForwardConeLaplaceOpenSet.exists_separating_near_timeDir' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.ForwardConeLaplaceOpenSet.ball_timeDir_quarter_subset' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-open-set-uniqueness-2026-11-19 .scratch-work/MutantDropNonempty.lean  (untracked mutant; imports the module via --olean overlay)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantDropNonempty.lean:11:13: error: unsolved goals\n⊢ U.Nonempty"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-open-set-uniqueness-2026-11-19 .scratch-work/MutantDropOpen.lean  (untracked mutant; imports the module via --olean overlay)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantDropOpen.lean:11:13: error: unsolved goals\n⊢ IsOpen S"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-open-set-uniqueness-2026-11-19 .scratch-work/MutantDropCone.lean  (untracked mutant; imports the module via --olean overlay)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantDropCone.lean:11:13: error: unsolved goals\n⊢ U ⊆ openForwardCone"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-open-set-uniqueness-2026-11-19 .scratch-work/MutantOpenWitness.lean  (untracked mutant; imports the module via --olean overlay)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutantOpenWitness.lean:10:71: error: unsolved goals\ny : Fin 4 → ℝ\nhy : y ∈ Metric.ball timeDir (1 / 4)\n⊢ Complex.exp (Complex.I * (↑(y 0) * Complex.I)) =\n    Complex.exp (Complex.I * (↑(y 0) * Complex.I + 2⁻¹ * (↑(y 1) * Complex.I)))"
+  }
+ ],
+ "axioms": {
+  "PhysProof.ForwardConeLaplaceOpenSet.starConvex_forwardTube": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplaceOpenSet.isPreconnected_forwardTube": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplaceOpenSet.coneLaplace_eqOn_imPart_preimage": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplaceOpenSet.coneLaplace_eqOn_forwardTube_of_euclidean_open": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplaceOpenSet.measure_eq_of_euclideanLaplace_eqOn_open": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplaceOpenSet.measure_eq_of_realLaplace_eqOn_open": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplaceOpenSet.open_set_uniqueness_empty_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplaceOpenSet.open_set_uniqueness_nonopen_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplaceOpenSet.interior_timeRay": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplaceOpenSet.open_set_uniqueness_outside_cone_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplaceOpenSet.exists_separating_near_timeDir": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ForwardConeLaplaceOpenSet.ball_timeDir_quarter_subset": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "assert_pure_kernel_guards": 22,
+ "controls": [
+  {
+   "name": "MutantDropNonempty",
+   "kind": "mutant (must fail)",
+   "description": "drop U.Nonempty from measure_eq_of_euclideanLaplace_eqOn_open",
+   "expected": "elaboration error",
+   "observed": "exit 1: .scratch-work/MutantDropNonempty.lean:11:13: error: unsolved goals | ⊢ U.Nonempty"
+  },
+  {
+   "name": "MutantDropOpen",
+   "kind": "mutant (must fail)",
+   "description": "drop IsOpen U (S nonempty, inside the cone)",
+   "expected": "elaboration error",
+   "observed": "exit 1: .scratch-work/MutantDropOpen.lean:11:13: error: unsolved goals | ⊢ IsOpen S"
+  },
+  {
+   "name": "MutantDropCone",
+   "kind": "mutant (must fail)",
+   "description": "drop U inside openForwardCone",
+   "expected": "elaboration error",
+   "observed": "exit 1: .scratch-work/MutantDropCone.lean:11:13: error: unsolved goals | ⊢ U ⊆ openForwardCone"
+  },
+  {
+   "name": "MutantOpenWitness",
+   "kind": "mutant (must fail)",
+   "description": "swap the empty-interior witness timeRay for the open ball of radius 1/4 about timeDir and claim the two unit masses agree there",
+   "expected": "elaboration error",
+   "observed": "exit 1: .scratch-work/MutantOpenWitness.lean:10:71: error: unsolved goals | y : Fin 4 → ℝ | hy : y ∈ Metric.ball timeDir (1 / 4) | ⊢ Complex.exp (Complex.I * (↑(y 0) * Complex.I)) = |     Complex.exp (Complex.I * (↑(y 0) * Complex.I + 2⁻¹ * (↑(y 1) * Complex.I)))"
+  },
+  {
+   "name": "open_set_uniqueness_empty_false",
+   "kind": "kernel refutation",
+   "description": "variant without U.Nonempty is false: U = empty, dirac (1,0,0,0) vs dirac (1,1/2,0,0)",
+   "expected": "theorem elaborates, axioms propext/choice/Quot.sound",
+   "observed": "elaborates; axioms ['propext', 'Classical.choice', 'Quot.sound']"
+  },
+  {
+   "name": "open_set_uniqueness_nonopen_false",
+   "kind": "kernel refutation",
+   "description": "variant without IsOpen is false: the time ray (interior_timeRay: empty interior) with the same two unit masses",
+   "expected": "theorem elaborates",
+   "observed": "elaborates; axioms ['propext', 'Classical.choice', 'Quot.sound']"
+  },
+  {
+   "name": "open_set_uniqueness_outside_cone_false",
+   "kind": "kernel refutation (Bochner convention)",
+   "description": "variant without U inside the open cone is false as written: on {y0 < 0} heavyTail and 0 both have transform 0 (divergent integral has Bochner value 0)",
+   "expected": "theorem elaborates",
+   "observed": "elaborates; axioms ['propext', 'Classical.choice', 'Quot.sound']"
+  }
+ ],
+ "declarations": [
+  "PhysProof.ForwardConeLaplaceOpenSet.openForwardCone",
+  "PhysProof.ForwardConeLaplaceOpenSet.mem_openForwardCone_iff",
+  "PhysProof.ForwardConeLaplaceOpenSet.isOpen_openForwardCone",
+  "PhysProof.ForwardConeLaplaceOpenSet.euclideanPoint_mem_forwardTube",
+  "PhysProof.ForwardConeLaplaceOpenSet.timeDir_mem_openForwardCone",
+  "PhysProof.ForwardConeLaplaceOpenSet.spatialNorm_smul",
+  "PhysProof.ForwardConeLaplaceOpenSet.margin_smul_add_timeDir",
+  "PhysProof.ForwardConeLaplaceOpenSet.starConvex_forwardTube",
+  "PhysProof.ForwardConeLaplaceOpenSet.isPathConnected_forwardTube",
+  "PhysProof.ForwardConeLaplaceOpenSet.isPreconnected_forwardTube",
+  "PhysProof.ForwardConeLaplaceOpenSet.coneLaplace_eqOn_imPart_preimage",
+  "PhysProof.ForwardConeLaplaceOpenSet.coneLaplace_eqOn_forwardTube_of_euclidean_open",
+  "PhysProof.ForwardConeLaplaceOpenSet.measure_eq_of_euclideanLaplace_eqOn_open",
+  "PhysProof.ForwardConeLaplaceOpenSet.measure_eq_of_realLaplace_eqOn_open",
+  "PhysProof.ForwardConeLaplaceOpenSet.open_set_uniqueness_empty_false",
+  "PhysProof.ForwardConeLaplaceOpenSet.timeRay",
+  "PhysProof.ForwardConeLaplaceOpenSet.timeRay_nonempty",
+  "PhysProof.ForwardConeLaplaceOpenSet.timeRay_subset_openForwardCone",
+  "PhysProof.ForwardConeLaplaceOpenSet.interior_timeRay",
+  "PhysProof.ForwardConeLaplaceOpenSet.open_set_uniqueness_nonopen_false",
+  "PhysProof.ForwardConeLaplaceOpenSet.coneLaplace_heavyTail_euclidean_eq_zero",
+  "PhysProof.ForwardConeLaplaceOpenSet.open_set_uniqueness_outside_cone_false",
+  "PhysProof.ForwardConeLaplaceOpenSet.exists_separating_near_timeDir",
+  "PhysProof.ForwardConeLaplaceOpenSet.ball_timeDir_quarter_subset"
+ ],
+ "targets": {
+  "starConvex_forwardTube (about timeI = i*(1,0,0,0)); isPreconnected_forwardTube": "proved",
+  "coneLaplace_eqOn_imPart_preimage": "proved",
+  "coneLaplace_eqOn_forwardTube_of_euclidean_open, measure_eq_of_euclideanLaplace_eqOn_open, measure_eq_of_realLaplace_eqOn_open (U open, nonempty, inside the open cone)": "proved",
+  "controls: U empty fails; set with empty interior fails": "proved as open_set_uniqueness_empty_false and open_set_uniqueness_nonopen_false (+ interior_timeRay); extra control open_set_uniqueness_outside_cone_false"
+ },
+ "root_import": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceOpenSet",
+ "limitations": [
+  "Finite positive measures carried by the closed forward cone only, all-plus pairing exp(i sum q_i z_i), one complex 4-vector variable; uniqueness only (no inversion formula, no stability estimate).",
+  "U must be open, nonempty and inside the open cone. The outside-cone control refutes the variant only in Lean's Bochner convention (divergent integral = 0); it says nothing about open sets outside the cone where the integrals converge.",
+  "The empty-interior control shows one set with empty interior (the time ray) fails; which sets with empty interior suffice is not explored.",
+  "Star-convexity of the tube about i*(1,0,0,0) is proved; full convexity is not formalized.",
+  "No Osterwalder-Schrader axiom, no Wightman/OS theory identification, no spectral-measure identification; retires no axiom (not wightman_forward_tube_analyticity_axiom), discharges no sorry, W3 restatement untouched.",
+  "The sentence in ForwardConeLaplaceUniqueness.lean 'What is not claimed' ('agreement on any nonempty open subset ... standard, not formalized here') is now formalized by this module; that file is outside this task's owned paths and was not edited. The integrator may wish to point it here."
+ ],
+ "uncertainty": "Low. All public theorems elaborate against main 1b787c6a0's build with the lakefile options (lean-check.sh, exit 0, no warnings) and print only propext, Classical.choice, Quot.sound. The check is single-file against main's oleans; the root import and a full lake build are the integrator's.",
+ "events_emitted": 9,
+ "commits": [
+  "2e498b3b9",
+  "2ac2e0cf0"
+ ],
+ "mutant_sources": [
+  {
+   "path": "META/claude-forward-cone-laplace-open-set-uniqueness-2026-11-19/mutants/MutantDropCone.lean.txt",
+   "sha256": "38cbd82d7e364e3505af87f4bd40da2af5c7d8d0f829ac76104da4155a20a9c3"
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-open-set-uniqueness-2026-11-19/mutants/MutantDropCone.out.txt",
+   "sha256": "7329c7e0a808d707f7b578c1e47c12a53b382122b8409747337e79b5db1e0ef0"
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-open-set-uniqueness-2026-11-19/mutants/MutantDropNonempty.lean.txt",
+   "sha256": "3531d700fd456104981e407faa922639a9f91c2bfd6c312e18c0853ff2b8aa48"
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-open-set-uniqueness-2026-11-19/mutants/MutantDropNonempty.out.txt",
+   "sha256": "e04056bd2eae3f38f473a3c942f12e1051bb4bf2b4439d53ed9ada4355c12176"
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-open-set-uniqueness-2026-11-19/mutants/MutantDropOpen.lean.txt",
+   "sha256": "c0efcac966898dac74ace1c449154255b50a0445f85f7dbc14b196c8dbffd029"
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-open-set-uniqueness-2026-11-19/mutants/MutantDropOpen.out.txt",
+   "sha256": "f9148f11fb429fca5c4aa0e4d212b8df9e6dc78d7a219611b61cdfd875a00fc0"
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-open-set-uniqueness-2026-11-19/mutants/MutantOpenWitness.lean.txt",
+   "sha256": "d8bf743b556fdd24356fa2b1845ce0897500ac2e1e8dae689fdeac3595845222"
+  },
+  {
+   "path": "META/claude-forward-cone-laplace-open-set-uniqueness-2026-11-19/mutants/MutantOpenWitness.out.txt",
+   "sha256": "c3b383f77ef539fea07cb74cf66b953c8c136418918cffdd031bfdae2a12d03e"
+  }
+ ],
+ "mutant_reproduction": "Copy a mutants/*.lean.txt file to <worktree>/.scratch-work/<name>.lean, build the module overlay with lean-check.sh <worktree> PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceOpenSet.lean --olean, then run lean-check.sh <worktree> .scratch-work/<name>.lean; each must exit 1 with the error recorded in the matching .out.txt.",
+ "note_on_mutants": "MutantDropNonempty/Open/Cone fail because the dropped hypothesis is exactly the unsolved goal; that alone shows only that the proof uses it. Falsity of each dropped-hypothesis variant is shown by the kernel refutations open_set_uniqueness_empty_false, open_set_uniqueness_nonopen_false and open_set_uniqueness_outside_cone_false (the last in the Bochner convention only). MutantOpenWitness fails on a residual equation that is false whenever y1 != 0, and its negation compiles."
+}
