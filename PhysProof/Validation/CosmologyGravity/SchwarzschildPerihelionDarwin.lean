@@ -15,10 +15,10 @@ import PhysProof.Util.AssertPureKernel
 `ClassicalAndPTATest.mercuryGRPrecession_arcsec_per_century` evaluates the
 textbook perihelion advance `Δϖ = 6πGM/(c² a (1 − e²))` per orbit on Mercury's
 elements and gets `42.9807″` per Julian century. Its section note says the
-per-orbit formula is "Cited, NOT derived in Lean". This file derives that
-formula as the first-order term of the exact advance of a Schwarzschild
-test-particle orbit, with an explicit second-order remainder, and evaluates the
-remainder on the same Mercury elements.
+per-orbit formula is "Cited, NOT derived in Lean". Starting from the cited
+Schwarzschild orbit equation, this file derives that formula as the
+first-order term of the exact advance of a test-particle orbit, with an
+explicit remainder, and evaluates the remainder on the same Mercury elements.
 
 Units are `G = c = 1`, so `M` is the gravitational radius `GM/c²` (a length)
 and `u = 1/r`.
@@ -31,10 +31,12 @@ equation in first-integral form
 
     (du/dφ)² = F(u) := (E² − (1 − 2Mu)(1 + L²u²)) / L²,
 
-a cubic in `u` (`orbitRHS`). For a bound orbit with turning points
-`u₁ = (1 − e)/p` and `u₂ = (1 + e)/p`, the coefficients force the third root
+a cubic in `u` (`orbitRHS`). Asking for turning points `u₁ = (1 − e)/p` and
+`u₂ = (1 + e)/p` and matching coefficients gives the third root
 `u₃ = 1/(2M) − 2/p`, `L² = Mp²/(p − (3 + e²)M)` and
-`E² = ((p − 2M)² − 4e²M²)/(p(p − (3 + e²)M))` (`orbitRHS_darwin_factor`).
+`E² = ((p − 2M)² − 4e²M²)/(p(p − (3 + e²)M))`; `orbitRHS_darwin_factor`
+checks the factorisation with these values (the matching itself is the
+motivation, not a theorem here).
 Darwin's substitution `u = (1 + e cos χ)/p` then turns the orbit equation into
 `dφ/dχ = (1 − y(χ))^(−1/2)` with `y(χ) = 2M(3 + e cos χ)/p`, so the azimuth
 swept from one perihelion to the next is `∫₀^{2π} (1 − y)^(−1/2) dχ`. On
@@ -47,42 +49,66 @@ advance is `6πM/p` plus at most `2π((6 + 2e)M/p)²`.
 
 ## What is proved (pure kernel, no `sorry`)
 
+Call `M > 0`, `0 ≤ e ≤ 1`, `p > (6 + 2e)M` the orbit window. For `e < 1` the
+condition `p > (6 + 2e)M` is the cited one separating bound orbits with two
+turning points from plunging ones (Chandrasekhar, Chapter 3).
+
 * `orbitRHS_darwin_factor`, `darwinL2_pos`, `darwinE2_pos`, `darwinE2_lt_one`:
-  the cubic factorisation, and `L² > 0`, `0 < E² < 1` (a bound orbit) whenever
-  `M > 0`, `0 ≤ e < 1` and `p > (6 + 2e)M`.
+  the cubic factorisation, `L² > 0` and `E² > 0` on the orbit window, and
+  `E² < 1` (a bound orbit) when also `e < 1`.
 * `darwin_identity` (the item's first target): `u′(χ)² = F(u(χ)) · φ′(χ)²`
-  along Darwin's curve, for every `χ`.
+  along Darwin's curve at every `χ` with `y(χ) < 1`, which is every `χ` on the
+  orbit window (`darwinY_lt_one`).
 * `hasDerivAt_darwinU_eq_W_mul_rate`, `hasDerivAt_darwinW`, `darwinW_sq`: the
   Binet system in the `χ` parametrisation. With `w(χ)` the slope `du/dφ`,
-  `u′(χ) = w φ′(χ)` and `w′(χ) = (M/L² + 3Mu² − u) φ′(χ)`, and `w² = F(u)`.
-  The second-order equation removes the turning-point ambiguity of the squared
-  first integral, whose constant solutions at a root are spurious.
-* `darwinOrbit_binet_equation`, `darwinOrbit_first_integral`: with
-  `φ(χ) = ∫₀^χ φ′` inverted (`darwinChi`, a continuous inverse, since `φ` is a
-  strictly increasing surjection of `ℝ`), the orbit `u(φ)` (`darwinOrbit`)
+  `u′(χ) = w φ′(χ)`, `w′(χ) = (M/L² + 3Mu² − u) φ′(χ)` and `w² = F(u)`.
+* `darwinOrbit_binet_equation`, `darwinOrbit_first_integral`: on the orbit
+  window `φ(χ) = ∫₀^χ φ′` is a strictly increasing surjection of `ℝ` with a
+  continuous inverse (`darwinChi`), and the orbit `u(φ)` (`darwinOrbit`)
   satisfies `u″ + u = M/L² + 3Mu²` and `u′² = F(u)` at every azimuth `φ`.
-* `darwinOrbit_add_period`, `darwinOrbit_eq_perihelion_iff`: `u(φ)` has
-  azimuthal period `2π + Δφ`, and for `0 < e` its maximum `(1 + e)/p` (the
-  perihelion) is attained exactly at `φ ∈ (2π + Δφ)ℤ`. So `darwinAdvance` is the
-  perihelion advance per radial period, not just a name.
-* `darwinAdvance_bounds` (the item's second target): for `0 ≤ e ≤ 1`, `M ≥ 0`
-  and `p ≥ (12 + 4e)M`,
-  `6πM/p ≤ Δφ ≤ 6πM/p + 2π((6 + 2e)M/p)²`.
+  `constant_perihelion_spurious` shows why the second-order form is the one to
+  check: the constant `u ≡ (1 + e)/p` solves `u′² = F(u)` but, for `0 < e`, not
+  Binet's equation.
+* `darwinOrbit_add_period`, `darwinOrbit_eq_perihelion_iff`: on the orbit
+  window `u(φ + 2π + Δφ) = u(φ)`, and for `0 < e` the maximum `(1 + e)/p` (the
+  perihelion) is attained exactly at `φ ∈ (2π + Δφ)ℤ`. So `darwinAdvance` is
+  the perihelion advance per radial period, not just a name.
+  `darwinOrbit_two_pi_not_perihelion`: for `0 < e` and `p ≥ (12 + 4e)M`,
+  `u(2π) < (1 + e)/p`; after one full turn the orbit is not back at perihelion.
+* `darwinAdvance_bounds` (the item's second target): for `M ≥ 0`, `p > 0`,
+  `0 ≤ e ≤ 1` and `p ≥ (12 + 4e)M` (so `y ≤ 1/2`),
+  `6πM/p ≤ Δφ ≤ 6πM/p + 2π((6 + 2e)M/p)²`. The lower bound is strict when
+  `M > 0` (`first_order_lt_darwinAdvance`).
 * `darwinAdvance_second_order`: on the same window,
   `Δφ − 6πM/p − (3/2)π(18 + e²)(M/p)² ∈ [0, 2π((6 + 2e)M/p)³]`, from
   `1 + y/2 + 3y²/8 ≤ (1 − y)^(−1/2) ≤ 1 + y/2 + 3y²/8 + y³`.
-* `darwinAdvance_div_tendsto`: `Δφ / (M/p) → 6π` as `M → 0⁺` at fixed `p`, `e`.
-  The first-order coefficient is `6π`, and no other constant is.
+* `darwinAdvance_div_tendsto`: `Δφ / (M/p) → 6π` as `M → 0⁺` at fixed `p > 0`
+  and `0 ≤ e ≤ 1`. The first-order coefficient is `6π`, and no other constant
+  is.
 * `mercuryDarwin_mem_window` (the item's third target): on the in-file Mercury
-  elements of `ClassicalAndPTATest` (`GM_⊙`, `c`, `a`, `e`, `T`), the exact
-  advance converted to arcseconds per Julian century lies in
+  elements of `ClassicalAndPTATest` (`GM_⊙`, `c`, `a`, `e`, `T`), with
+  `M = GM_⊙/c²` and `p = a(1 − e²)`, the exact advance converted to arcseconds
+  per Julian century lies in
   `[mercuryGRPrecession, mercuryGRPrecession · (1 + 10⁻⁶)]`, and
   `mercuryDarwin_in_node_band` places it in the `MercuryPerihelionTest` band
-  `[42.5, 43.5]`.
-* `mercuryDarwin_exceeds_first_order`: the exact value is strictly above
-  `mercuryGRPrecession · (1 + 10⁻⁷)`, so the first-order formula is not exact
-  at that precision. The second-order term is `≈ 1.2 × 10⁻⁷` relative, about
-  `5 × 10⁻⁶″` per century.
+  `[42.5, 43.5]`. `mercuryDarwin_first_order_eq` shows the first-order term
+  is exactly `mercuryGRPrecession_arcsec_per_century`.
+* `mercuryDarwin_second_order_window`, `mercuryDarwin_second_order_arcsec`: the
+  value is `mercuryGRPrecession · (1 + δ)` with
+  `δ ∈ [1.2009, 1.2010] × 10⁻⁷`, i.e. between `5.16` and `5.17`
+  micro-arcseconds per century above the first-order `42.9807″`.
+
+## Controls (each a theorem; failing mutants are logged in the receipt)
+
+* `darwinAdvance_zero_mass`: `M = 0` gives `Δφ = 0`; the advance is not built
+  into the definitions.
+* `kepler_ellipse_not_schwarzschild_orbit`: the closed ellipse `φ = χ` fails
+  Darwin's identity at `χ = π/2` whenever `M > 0` and `e ≠ 0`.
+* `inv_sqrt_upper_bound_fails_outside_window`: at `y = 9/10` the upper bound
+  `1 + y/2 + y²` is false, so the window hypothesis does work.
+* `mercuryDarwin_exceeds_first_order`: the exact Mercury value is strictly
+  above `mercuryGRPrecession · (1 + 10⁻⁷)`, so the mutant claim that the
+  first-order formula is exact to `10⁻⁷` is false.
 
 ## What is cited, not derived
 
@@ -93,12 +119,17 @@ advance is `6πM/p` plus at most `2π((6 + 2e)M/p)²`.
   `a(1 − e²)`. Here `a` is defined as the mean of the two turning radii in
   Schwarzschild coordinates, which gives `p = a(1 − e²)` exactly
   (`darwin_semi_major_axis`). Equating that `a` with the published osculating
-  element (a different coordinate system, barycentric, fitted) is cited. A
-  coordinate shift of order `M` in `r` changes `p` by about `M/p ≈ 3 × 10⁻⁸`
-  relative, which is inside the `10⁻⁶` window but is not a theorem here.
+  element (other coordinates, barycentric, fitted) is cited. Coordinate
+  choices move `r` by amounts of order `M`, which moves `p` and the
+  first-order term by a relative amount of order `M/p ≈ 3 × 10⁻⁸` (an
+  estimate, not a theorem here).
 * The per-century conversion: `648000/π` arcseconds per radian times
   `36525/T` orbits per Julian century with Mercury's sidereal period `T`, the
-  same conversion `mercuryGRPrecession_arcsec_per_century` uses.
+  same conversion `mercuryGRPrecession_arcsec_per_century` uses. The advance
+  per radial period strictly belongs with the anomalistic period, which for
+  Mercury differs from the sidereal one by a relative amount of order `10⁻⁶`
+  when the full observed precession is counted (an estimate, not a theorem
+  here). The theorems are exact for the stated conversion.
 
 ## Scope limits
 
@@ -107,18 +138,24 @@ advance is `6πM/p` plus at most `2π((6 + 2e)M/p)²`.
   perturbations (`≈ 532″` per century) are not modelled. The result says what
   the Schwarzschild integral gives on these elements. It is not a fit to
   Mercury's observed motion.
-* The Park et al. comparison in `ClassicalAndPTATest` is unchanged: the
-  second-order shift is about `180` times smaller than the `0.0009″` band, and
-  this file does not restate that comparison.
+* The second-order term (`≈ 1.2 × 10⁻⁷` relative) is of the same order as the
+  coordinate and period-convention ambiguities above. It is a statement about
+  the Schwarzschild integral at `p = a(1 − e²)`, not a separately observable
+  correction to Mercury's perihelion rate.
+* The Park et al. comparison in `ClassicalAndPTATest` is not restated here. The
+  second-order shift is more than `170` times smaller than its `0.0009″` band.
 
 ## References
 
-* C. G. Darwin, "The gravity field of a particle", Proc. R. Soc. Lond. A 249,
-  180–194 (1959), doi:10.1098/rspa.1959.0015.
-* S. Chandrasekhar, The Mathematical Theory of Black Holes (Oxford, 1983), §19
-  (bound timelike orbits, `p > 6 + 2e`).
-* C. W. Misner, K. S. Thorne, J. A. Wheeler, Gravitation (1973), §25.6 and
-  §40.5.
+* C. G. Darwin, "The gravity field of a particle", Proc. R. Soc. Lond. A 249
+  (1257), 180–194 (1959), doi:10.1098/rspa.1959.0015 (bibliographic record
+  checked against Crossref in session 1062; the paper itself was not fetched).
+* S. Chandrasekhar, The Mathematical Theory of Black Holes (Oxford, 1983),
+  Chapter 3, time-like geodesics of the Schwarzschild space-time (bound orbits
+  for `p > 6 + 2e`). Not fetched in session 1062.
+* C. W. Misner, K. S. Thorne, J. A. Wheeler, Gravitation (1973), Chapter 25
+  (Schwarzschild orbits) and Chapter 40 (perihelion shift). Not fetched in
+  session 1062.
 -/
 
 set_option autoImplicit false
@@ -271,11 +308,13 @@ theorem darwin_identity (M p e χ : ℝ) (hM : M ≠ 0) (hp : p ≠ 0)
 
 /-! ## The Binet system along Darwin's curve -/
 
+/-- `u′(χ) = −e sin χ / p`. -/
 theorem hasDerivAt_darwinU (p e χ : ℝ) :
     HasDerivAt (darwinU p e) (-(e * sin χ) / p) χ := by
   have := (((hasDerivAt_cos χ).const_mul e).const_add 1).div_const p
   exact this.congr_deriv (by ring)
 
+/-- `y′(χ) = −2Me sin χ / p`. -/
 theorem hasDerivAt_darwinY (M p e χ : ℝ) :
     HasDerivAt (darwinY M p e) (-(2 * M * e * sin χ) / p) χ := by
   have := ((((hasDerivAt_cos χ).const_mul e).const_add 3).const_mul (2 * M)).div_const p
@@ -344,12 +383,14 @@ theorem darwinW_sq {M p e χ : ℝ} (hM : M ≠ 0) (hp : p ≠ 0)
 
 /-! ## The azimuth `φ(χ)` -/
 
+/-- `y(χ) ≥ 0` for `M ≥ 0`, `p > 0`, `0 ≤ e ≤ 1`. -/
 theorem darwinY_nonneg {M p e : ℝ} (hM : 0 ≤ M) (hp : 0 < p) (he0 : 0 ≤ e) (he1 : e ≤ 1)
     (χ : ℝ) : 0 ≤ darwinY M p e χ := by
   unfold darwinY
   have : 0 ≤ 3 + e * cos χ := by nlinarith [neg_one_le_cos χ, cos_le_one χ]
   positivity
 
+/-- `y(χ) ≤ (6 + 2e)M/p` for `M ≥ 0`, `p > 0`, `e ≥ 0`. -/
 theorem darwinY_le {M p e : ℝ} (hM : 0 ≤ M) (hp : 0 < p) (he0 : 0 ≤ e)
     (χ : ℝ) : darwinY M p e χ ≤ (6 + 2 * e) * M / p := by
   unfold darwinY
@@ -362,9 +403,11 @@ theorem darwinY_lt_one {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e)
   have hp0 : 0 < p := by nlinarith
   exact lt_of_le_of_lt (darwinY_le hM hp0 he0 χ) ((div_lt_one hp0).2 hp)
 
+/-- `y` is continuous. -/
 theorem continuous_darwinY (M p e : ℝ) : Continuous (darwinY M p e) := by
   unfold darwinY; fun_prop
 
+/-- The azimuth rate is continuous where `y < 1` everywhere. -/
 theorem continuous_darwinRate {M p e : ℝ} (h : ∀ χ, darwinY M p e χ < 1) :
     Continuous (darwinRate M p e) := by
   unfold darwinRate
@@ -372,10 +415,12 @@ theorem continuous_darwinRate {M p e : ℝ} (h : ∀ χ, darwinY M p e χ < 1) :
   · exact (continuous_const.sub (continuous_darwinY M p e)).sqrt
   · intro χ; exact (Real.sqrt_pos.2 (by linarith [h χ])).ne'
 
+/-- The azimuth rate is positive where `y < 1`. -/
 theorem darwinRate_pos {M p e χ : ℝ} (hy : darwinY M p e χ < 1) : 0 < darwinRate M p e χ := by
   unfold darwinRate
   exact one_div_pos.2 (Real.sqrt_pos.2 (by linarith))
 
+/-- The azimuth rate is at least `1` where `0 ≤ y < 1`. -/
 theorem one_le_darwinRate {M p e χ : ℝ} (hy0 : 0 ≤ darwinY M p e χ) (hy : darwinY M p e χ < 1) :
     1 ≤ darwinRate M p e χ := by
   unfold darwinRate
@@ -384,21 +429,26 @@ theorem one_le_darwinRate {M p e χ : ℝ} (hy0 : 0 ≤ darwinY M p e χ) (hy : 
   rw [le_div_iff₀ hs, one_mul]
   exact hs1
 
+/-- `φ′(χ) = (1 − y(χ))^(−1/2)` (fundamental theorem of calculus). -/
 theorem hasDerivAt_darwinAzimuth {M p e : ℝ} (h : ∀ χ, darwinY M p e χ < 1) (χ : ℝ) :
     HasDerivAt (darwinAzimuth M p e) (darwinRate M p e χ) χ :=
   ((continuous_darwinRate h).integral_hasStrictDerivAt 0 χ).hasDerivAt
 
+/-- `φ` is continuous. -/
 theorem continuous_darwinAzimuth {M p e : ℝ} (h : ∀ χ, darwinY M p e χ < 1) :
     Continuous (darwinAzimuth M p e) :=
   continuous_iff_continuousAt.2 fun χ => (hasDerivAt_darwinAzimuth h χ).continuousAt
 
+/-- `φ(0) = 0`: azimuth is measured from the perihelion. -/
 theorem darwinAzimuth_zero (M p e : ℝ) : darwinAzimuth M p e 0 = 0 := by
   simp [darwinAzimuth]
 
+/-- `φ` is strictly increasing where `y < 1` everywhere. -/
 theorem darwinAzimuth_strictMono {M p e : ℝ} (h : ∀ χ, darwinY M p e χ < 1) :
     StrictMono (darwinAzimuth M p e) :=
   strictMono_of_hasDerivAt_pos (hasDerivAt_darwinAzimuth h) (fun χ => darwinRate_pos (h χ))
 
+/-- The azimuth rate has period `2π` in `χ`. -/
 theorem darwinRate_periodic (M p e : ℝ) : Function.Periodic (darwinRate M p e) (2 * π) := by
   intro χ
   unfold darwinRate darwinY
@@ -438,6 +488,8 @@ theorem darwinAzimuth_sub_self_monotone {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 �
     show 0 ≤ darwinRate M p e χ - 1
     linarith
 
+/-- On the orbit window `φ` maps `ℝ` onto `ℝ` (it is continuous, `φ(χ) ≥ χ`
+    for `χ ≥ 0` and `φ(χ) ≤ χ` for `χ ≤ 0`). -/
 theorem darwinAzimuth_surjective {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
     (hp : (6 + 2 * e) * M < p) :
     Function.Surjective (darwinAzimuth M p e) := by
@@ -464,16 +516,19 @@ def darwinOrbit (M p e φ : ℝ) : ℝ := darwinU p e (darwinChi M p e φ)
 /-- The orbit slope as a function of the azimuth. -/
 def darwinOrbitSlope (M p e φ : ℝ) : ℝ := darwinW M p e (darwinChi M p e φ)
 
+/-- `φ(χ(φ)) = φ`. -/
 theorem darwinAzimuth_darwinChi {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
     (hp : (6 + 2 * e) * M < p) (φ : ℝ) :
     darwinAzimuth M p e (darwinChi M p e φ) = φ :=
   Function.invFun_eq (darwinAzimuth_surjective hM he0 he1 hp φ)
 
+/-- `χ(φ(χ)) = χ`. -/
 theorem darwinChi_darwinAzimuth {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e)
     (hp : (6 + 2 * e) * M < p) (χ : ℝ) :
     darwinChi M p e (darwinAzimuth M p e χ) = χ :=
   Function.leftInverse_invFun (darwinAzimuth_strictMono (darwinY_lt_one hM he0 hp)).injective χ
 
+/-- `χ(φ)` is strictly increasing. -/
 theorem darwinChi_strictMono {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
     (hp : (6 + 2 * e) * M < p) : StrictMono (darwinChi M p e) := by
   intro a b hab
@@ -483,12 +538,14 @@ theorem darwinChi_strictMono {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 :
   rw [darwinAzimuth_darwinChi hM he0 he1 hp, darwinAzimuth_darwinChi hM he0 he1 hp] at this
   linarith
 
+/-- `χ(φ)` is continuous (a monotone surjection of `ℝ`). -/
 theorem continuous_darwinChi {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
     (hp : (6 + 2 * e) * M < p) : Continuous (darwinChi M p e) := by
   refine (darwinChi_strictMono hM he0 he1 hp).monotone.continuous_of_surjective ?_
   intro χ
   exact ⟨darwinAzimuth M p e χ, darwinChi_darwinAzimuth hM he0 hp χ⟩
 
+/-- `χ′(φ) = 1/φ′(χ(φ))` (inverse function rule). -/
 theorem hasDerivAt_darwinChi {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
     (hp : (6 + 2 * e) * M < p) (φ : ℝ) :
     HasDerivAt (darwinChi M p e) (darwinRate M p e (darwinChi M p e φ))⁻¹ φ := by
@@ -610,6 +667,8 @@ theorem darwinOrbit_eq_perihelion_iff {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 < e)
 
 /-! ## Pointwise bounds on `(1 − y)^(−1/2)` -/
 
+/-- `1 + y/2 ≤ (1 − y)^(−1/2)` for `0 ≤ y < 1`, via
+    `((1 + y/2)√(1 − y))² = 1 − y²(3 + y)/4`. -/
 theorem one_add_half_le_inv_sqrt {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y < 1) :
     1 + y / 2 ≤ 1 / √(1 - y) := by
   have hs : 0 < √(1 - y) := Real.sqrt_pos.2 (by linarith)
@@ -623,6 +682,7 @@ theorem one_add_half_le_inv_sqrt {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y < 1) :
     linarith
   nlinarith
 
+/-- Strict form of `one_add_half_le_inv_sqrt` for `0 < y < 1`. -/
 theorem one_add_half_lt_inv_sqrt {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) :
     1 + y / 2 < 1 / √(1 - y) := by
   have hs : 0 < √(1 - y) := Real.sqrt_pos.2 (by linarith)
@@ -636,6 +696,8 @@ theorem one_add_half_lt_inv_sqrt {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) :
     linarith
   nlinarith
 
+/-- `(1 − y)^(−1/2) ≤ 1 + y/2 + y²` for `0 ≤ y ≤ 1/2`, via
+    `((1 + y/2 + y²)√(1 − y))² = 1 + y²(5(1 − y)/4 − y³)`. -/
 theorem inv_sqrt_le_one_add_half_add_sq {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y ≤ 1 / 2) :
     1 / √(1 - y) ≤ 1 + y / 2 + y ^ 2 := by
   have hs : 0 < √(1 - y) := Real.sqrt_pos.2 (by linarith)
@@ -653,6 +715,7 @@ theorem inv_sqrt_le_one_add_half_add_sq {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y ≤ 1
   have hx2' : 1 ≤ ((1 + y / 2 + y ^ 2) * √(1 - y)) ^ 2 := by rw [hx2]; linarith
   nlinarith
 
+/-- `1 + y/2 + 3y²/8 ≤ (1 − y)^(−1/2)` for `0 ≤ y < 1`. -/
 theorem second_order_le_inv_sqrt {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y < 1) :
     1 + y / 2 + 3 * y ^ 2 / 8 ≤ 1 / √(1 - y) := by
   have hs : 0 < √(1 - y) := Real.sqrt_pos.2 (by linarith)
@@ -667,6 +730,7 @@ theorem second_order_le_inv_sqrt {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y < 1) :
     linarith
   nlinarith
 
+/-- `(1 − y)^(−1/2) ≤ 1 + y/2 + 3y²/8 + y³` for `0 ≤ y ≤ 1/2`. -/
 theorem inv_sqrt_le_second_order_add_cube {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y ≤ 1 / 2) :
     1 / √(1 - y) ≤ 1 + y / 2 + 3 * y ^ 2 / 8 + y ^ 3 := by
   have hs : 0 < √(1 - y) := Real.sqrt_pos.2 (by linarith)
@@ -689,10 +753,12 @@ theorem inv_sqrt_le_second_order_add_cube {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y ≤
 
 /-! ## The integrals -/
 
+/-- `y` is interval integrable. -/
 theorem intervalIntegrable_darwinY (M p e a b : ℝ) :
     IntervalIntegrable (darwinY M p e) MeasureTheory.volume a b :=
   (continuous_darwinY M p e).intervalIntegrable a b
 
+/-- `∫₀^{2π} (1 + y/2) = 2π + 6πM/p`: the `e cos χ` term integrates to zero. -/
 theorem integral_first_order (M p e : ℝ) :
     ∫ s in (0 : ℝ)..(2 * π), (1 + darwinY M p e s / 2) = 2 * π + 6 * π * M / p := by
   have h : ∀ s, 1 + darwinY M p e s / 2 = (1 + 3 * M / p) + (M * e / p) * cos s := by
@@ -704,6 +770,8 @@ theorem integral_first_order (M p e : ℝ) :
   simp only [sin_two_pi, sin_zero, smul_eq_mul]
   ring
 
+/-- `∫₀^{2π} (1 + y/2 + 3y²/8) = 2π + 6πM/p + (3/2)π(18 + e²)(M/p)²`,
+    using `∫₀^{2π} cos = 0` and `∫₀^{2π} cos² = π`. -/
 theorem integral_second_order (M p e : ℝ) :
     ∫ s in (0 : ℝ)..(2 * π), (1 + darwinY M p e s / 2 + 3 * darwinY M p e s ^ 2 / 8) =
       2 * π + 6 * π * M / p + 3 / 2 * π * (18 + e ^ 2) * (M / p) ^ 2 := by
@@ -950,27 +1018,37 @@ end SchwarzschildDarwin
 
 open Real SchwarzschildDarwin
 
-/-- Mercury's `M = GM_⊙/c²` in metres. -/
+/-- The Sun's gravitational radius `M = GM_⊙/c²` in metres, from the in-file
+    `GM_⊙` and `c` of `ClassicalAndPTATest`. -/
 def mercuryDarwinGravRadius_m : ℝ := (sunGravParam_m3_s2 : ℝ) / (speedOfLight_m_s : ℝ) ^ 2
 
-/-- Mercury's semi-latus rectum `p = a(1 − e²)` in metres. -/
+/-- Mercury's semi-latus rectum `p = a(1 − e²)` in metres, from the in-file
+    elements. Reading it as the Schwarzschild `p` is the cited identification
+    (see the module note). -/
 def mercuryDarwinSemiLatus_m : ℝ :=
   (mercurySemiMajorAxis_m : ℝ) * (1 - (mercuryEccentricity : ℝ) ^ 2)
 
-/-- Arcseconds per radian times orbits per Julian century. -/
+/-- Arcseconds per radian (`648000/π`) times orbits per Julian century
+    (`36525/T`, sidereal `T`), the conversion of
+    `mercuryGRPrecession_arcsec_per_century`. -/
 def mercuryDarwinConversion : ℝ :=
   648000 / π * ((julianCentury_days : ℝ) / (mercuryPeriod_days : ℝ))
 
-/-- The exact Schwarzschild advance on Mercury's elements, arcsec per century. -/
+/-- The exact Schwarzschild test-particle advance `darwinAdvance` on Mercury's
+    in-file elements, in arcseconds per Julian century. -/
 def mercuryDarwinAdvance_arcsec_per_century : ℝ :=
   darwinAdvance mercuryDarwinGravRadius_m mercuryDarwinSemiLatus_m mercuryEccentricity *
     mercuryDarwinConversion
 
+/-- The conversion factor is positive. -/
 theorem mercuryDarwinConversion_pos : 0 < mercuryDarwinConversion := by
   unfold mercuryDarwinConversion julianCentury_days mercuryPeriod_days
   push_cast
   positivity
 
+/-- Mercury's elements satisfy the hypotheses of the bounds. (`p/M` is about
+    `3.8 × 10⁷`, far above `12 + 4e`; that figure is a session-1062 rational
+    computation, not a theorem here.) -/
 theorem mercuryDarwin_hyps :
     0 < mercuryDarwinGravRadius_m ∧ 0 < mercuryDarwinSemiLatus_m ∧
       0 ≤ (mercuryEccentricity : ℝ) ∧ (mercuryEccentricity : ℝ) ≤ 1 ∧
@@ -994,6 +1072,9 @@ theorem mercuryDarwin_first_order_eq :
   field_simp
   ring
 
+/-- The quadratic remainder bound on Mercury's elements is below `10⁻⁶` of the
+    first-order value. (It is about `3.65 × 10⁻⁷` of it; that figure is a
+    session-1062 rational computation, not a theorem here.) -/
 theorem mercuryDarwin_quadratic_term :
     2 * π * ((6 + 2 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m /
         mercuryDarwinSemiLatus_m) ^ 2 * mercuryDarwinConversion ≤
@@ -1013,7 +1094,11 @@ theorem mercuryDarwin_quadratic_term :
   push_cast
   norm_num
 
-/-- **Mercury, exact Schwarzschild advance** (the item's third target). -/
+/-- **Mercury, exact Schwarzschild advance** (the item's third target). On the
+    in-file elements the exact advance per century lies in
+    `[mercuryGRPrecession, mercuryGRPrecession · (1 + 10⁻⁶)]`: the cited
+    textbook value is its first-order term, and the remainder is below one
+    part in a million. -/
 theorem mercuryDarwin_mem_window :
     (mercuryGRPrecession_arcsec_per_century : ℝ) ≤ mercuryDarwinAdvance_arcsec_per_century ∧
       mercuryDarwinAdvance_arcsec_per_century ≤

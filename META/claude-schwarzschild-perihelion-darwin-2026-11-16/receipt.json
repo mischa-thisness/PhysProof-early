@@ -1,0 +1,581 @@
+{
+ "task": "claude-schwarzschild-perihelion-darwin-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/schwarzschild-perihelion-darwin-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean",
+   "sha256": "dd70402c15f3abb64f21b57a78a0ba41ca89c91a4f0d7b1b53174374b91663c0",
+   "lines": 1342
+  },
+  {
+   "path": "META/claude-schwarzschild-perihelion-darwin-2026-11-16/axioms.log",
+   "sha256": "205c3808da870a0257e35268cb28625cba7d5d37aacf6b374405d8cf707e9d48",
+   "lines": 88
+  },
+  {
+   "path": "META/claude-schwarzschild-perihelion-darwin-2026-11-16/mutants.log",
+   "sha256": "47e761cde129aee233bdacf1c44ec6290d00a7305b097d1f9b057caeede01734",
+   "lines": 48
+  },
+  {
+   "path": "META/claude-schwarzschild-perihelion-darwin-2026-11-16/mutants.lean.txt",
+   "sha256": "b04a8605c51b27420a9036761b8e10566edb2fb4f291d4890dce4ca91189acab",
+   "lines": 83
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-schwarzschild-perihelion-darwin-2026-11-16 PhysProof/Validation/CosmologyGravity/SchwarzschildPerihelionDarwin.lean --olean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; output is the #check lines only, last: PhysProof.mercuryDarwin_exceeds_first_order : ↑mercuryGRPrecession_arcsec_per_century * (1 + 1 / 10 ^ 7) < mercuryDarwinAdvance_arcsec_per_century (rechecked after the final docstring edit: exit 0, no errors or warnings)"
+  },
+  {
+   "command": "lean-check.sh <worktree> .scratch-work/Axioms10.lean  (#print axioms for all 72 theorems of the module; output copied to META/claude-schwarzschild-perihelion-darwin-2026-11-16/axioms.log)",
+   "exit_code": 0,
+   "output_tail": "72 of 72 theorems: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "lean-check.sh <worktree> .scratch-work/Mut9.lean  (four mutants; source copied to META/claude-schwarzschild-perihelion-darwin-2026-11-16/mutants.lean.txt, output to META/claude-schwarzschild-perihelion-darwin-2026-11-16/mutants.log)",
+   "exit_code": 1,
+   "output_tail": "4 errors, one per mutant, each on the false step: linarith failed (A), ring unsolved goals (B, C), norm_num leaves False (D); no type or name errors"
+  }
+ ],
+ "axioms": {
+  "PhysProof.SchwarzschildDarwin.orbitRHS_darwin_factor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.orbitRHS_darwin_turning_points": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwin_q_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinL2_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinE2_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinE2_lt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwin_semi_major_axis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwin_identity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinU": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinY": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinU_eq_W_mul_rate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.binet_darwin_algebra": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinW": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinW_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinY_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinY_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinY_lt_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.continuous_darwinY": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.continuous_darwinRate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinRate_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.one_le_darwinRate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinAzimuth": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.continuous_darwinAzimuth": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_strictMono": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinRate_periodic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_add_two_pi": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_int_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_sub_self_monotone": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_surjective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_darwinChi": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinChi_darwinAzimuth": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinChi_strictMono": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.continuous_darwinChi": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinChi": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinOrbit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinOrbitSlope": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinOrbit_binet_equation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinOrbit_first_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinChi_add_period": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinOrbit_add_period": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinOrbit_le_perihelion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinOrbit_eq_perihelion_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.one_add_half_le_inv_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.one_add_half_lt_inv_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.inv_sqrt_le_one_add_half_add_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.second_order_le_inv_sqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.inv_sqrt_le_second_order_add_cube": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.intervalIntegrable_darwinY": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.integral_first_order": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.integral_second_order": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinY_le_half": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinAdvance_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.first_order_lt_darwinAdvance": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinAdvance_second_order": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinAdvance_div_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinAdvance_zero_mass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.kepler_ellipse_not_schwarzschild_orbit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.inv_sqrt_upper_bound_fails_outside_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.darwinOrbit_two_pi_not_perihelion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.SchwarzschildDarwin.constant_perihelion_spurious": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mercuryDarwinConversion_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mercuryDarwin_hyps": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mercuryDarwin_first_order_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mercuryDarwin_quadratic_term": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mercuryDarwin_mem_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mercuryGRPrecession_real_enclosure": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mercuryDarwin_in_node_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mercuryDarwin_second_order_terms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mercuryDarwin_second_order_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mercuryDarwin_second_order_arcsec": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.mercuryDarwin_exceeds_first_order": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "darwinAdvance_zero_mass",
+   "kind": "degenerate model (theorem)",
+   "expected": "M = 0 gives Delta-phi = 0",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "kepler_ellipse_not_schwarzschild_orbit",
+   "kind": "counterexample to naive variant (theorem)",
+   "expected": "closed ellipse phi = chi fails Darwin's identity at chi = pi/2 for M > 0, e != 0",
+   "observed": "proved, pure kernel; also instantiated at M=1, p=100, e=1/2"
+  },
+  {
+   "name": "constant_perihelion_spurious",
+   "kind": "why the second-order form matters (theorem)",
+   "expected": "u = (1+e)/p constant solves u'^2 = F(u) but not u''+u = M/L^2+3Mu^2 for e > 0",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "inv_sqrt_upper_bound_fails_outside_window",
+   "kind": "hypothesis does work (theorem)",
+   "expected": "at y = 9/10, (1-y)^(-1/2) > 1 + y/2 + y^2",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "first_order_lt_darwinAdvance",
+   "kind": "first-order formula not exact (theorem)",
+   "expected": "6piM/p < Delta-phi for M > 0",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "mercuryDarwin_exceeds_first_order",
+   "kind": "mutant window refuted (theorem)",
+   "expected": "exact Mercury value > GR*(1+1e-7)",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "darwinOrbit_two_pi_not_perihelion",
+   "kind": "precession visible (theorem)",
+   "expected": "u(2pi) < (1+e)/p for M > 0, 0 < e",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "mutantA (window y<1 in place of y<=1/2, script of inv_sqrt_le_one_add_half_add_sq)",
+   "kind": "failing mutant",
+   "expected": "fails on the false inequality",
+   "observed": "Mut9.lean:26:36 linarith failed, goal with hypothesis 5/4*(1-y) - y^3 < 0 (false near y = 1)"
+  },
+  {
+   "name": "mutantB (Kepler rate 1, script of darwin_identity)",
+   "kind": "failing mutant",
+   "expected": "final ring fails",
+   "observed": "Mut9.lean:35:78 unsolved goals; residual e^2 cos^2 M*6 - e^2 M*6 - e^3 cos M*2 + e^3 cos^3 M*2, the relativistic terms"
+  },
+  {
+   "name": "mutantC (force 2Mu^2 in place of 3Mu^2, script of binet_darwin_algebra)",
+   "kind": "failing mutant",
+   "expected": "final ring fails",
+   "observed": "Mut9.lean:48:82 unsolved goals; cos coefficient 4 vs 6, extra -M"
+  },
+  {
+   "name": "mutantD (Mercury quadratic term below 1e-7, script of mercuryDarwin_quadratic_term)",
+   "kind": "failing mutant",
+   "expected": "norm_num refutes",
+   "observed": "Mut9.lean:67:69 unsolved goals: False after norm_num"
+  }
+ ],
+ "declarations": [
+  "PhysProof.SchwarzschildDarwin.orbitRHS",
+  "PhysProof.SchwarzschildDarwin.binetRHS",
+  "PhysProof.SchwarzschildDarwin.darwinL2",
+  "PhysProof.SchwarzschildDarwin.darwinE2",
+  "PhysProof.SchwarzschildDarwin.darwinU",
+  "PhysProof.SchwarzschildDarwin.darwinY",
+  "PhysProof.SchwarzschildDarwin.darwinRate",
+  "PhysProof.SchwarzschildDarwin.darwinW",
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth",
+  "PhysProof.SchwarzschildDarwin.darwinAdvance",
+  "PhysProof.SchwarzschildDarwin.darwinChi",
+  "PhysProof.SchwarzschildDarwin.darwinOrbit",
+  "PhysProof.SchwarzschildDarwin.darwinOrbitSlope",
+  "PhysProof.mercuryDarwinGravRadius_m",
+  "PhysProof.mercuryDarwinSemiLatus_m",
+  "PhysProof.mercuryDarwinConversion",
+  "PhysProof.mercuryDarwinAdvance_arcsec_per_century",
+  "PhysProof.SchwarzschildDarwin.orbitRHS_darwin_factor",
+  "PhysProof.SchwarzschildDarwin.orbitRHS_darwin_turning_points",
+  "PhysProof.SchwarzschildDarwin.darwin_q_pos",
+  "PhysProof.SchwarzschildDarwin.darwinL2_pos",
+  "PhysProof.SchwarzschildDarwin.darwinE2_pos",
+  "PhysProof.SchwarzschildDarwin.darwinE2_lt_one",
+  "PhysProof.SchwarzschildDarwin.darwin_semi_major_axis",
+  "PhysProof.SchwarzschildDarwin.darwin_identity",
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinU",
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinY",
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinU_eq_W_mul_rate",
+  "PhysProof.SchwarzschildDarwin.binet_darwin_algebra",
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinW",
+  "PhysProof.SchwarzschildDarwin.darwinW_sq",
+  "PhysProof.SchwarzschildDarwin.darwinY_nonneg",
+  "PhysProof.SchwarzschildDarwin.darwinY_le",
+  "PhysProof.SchwarzschildDarwin.darwinY_lt_one",
+  "PhysProof.SchwarzschildDarwin.continuous_darwinY",
+  "PhysProof.SchwarzschildDarwin.continuous_darwinRate",
+  "PhysProof.SchwarzschildDarwin.darwinRate_pos",
+  "PhysProof.SchwarzschildDarwin.one_le_darwinRate",
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinAzimuth",
+  "PhysProof.SchwarzschildDarwin.continuous_darwinAzimuth",
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_zero",
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_strictMono",
+  "PhysProof.SchwarzschildDarwin.darwinRate_periodic",
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_add_two_pi",
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_int_mul",
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_sub_self_monotone",
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_surjective",
+  "PhysProof.SchwarzschildDarwin.darwinAzimuth_darwinChi",
+  "PhysProof.SchwarzschildDarwin.darwinChi_darwinAzimuth",
+  "PhysProof.SchwarzschildDarwin.darwinChi_strictMono",
+  "PhysProof.SchwarzschildDarwin.continuous_darwinChi",
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinChi",
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinOrbit",
+  "PhysProof.SchwarzschildDarwin.hasDerivAt_darwinOrbitSlope",
+  "PhysProof.SchwarzschildDarwin.darwinOrbit_binet_equation",
+  "PhysProof.SchwarzschildDarwin.darwinOrbit_first_integral",
+  "PhysProof.SchwarzschildDarwin.darwinChi_add_period",
+  "PhysProof.SchwarzschildDarwin.darwinOrbit_add_period",
+  "PhysProof.SchwarzschildDarwin.darwinOrbit_le_perihelion",
+  "PhysProof.SchwarzschildDarwin.darwinOrbit_eq_perihelion_iff",
+  "PhysProof.SchwarzschildDarwin.one_add_half_le_inv_sqrt",
+  "PhysProof.SchwarzschildDarwin.one_add_half_lt_inv_sqrt",
+  "PhysProof.SchwarzschildDarwin.inv_sqrt_le_one_add_half_add_sq",
+  "PhysProof.SchwarzschildDarwin.second_order_le_inv_sqrt",
+  "PhysProof.SchwarzschildDarwin.inv_sqrt_le_second_order_add_cube",
+  "PhysProof.SchwarzschildDarwin.intervalIntegrable_darwinY",
+  "PhysProof.SchwarzschildDarwin.integral_first_order",
+  "PhysProof.SchwarzschildDarwin.integral_second_order",
+  "PhysProof.SchwarzschildDarwin.darwinY_le_half",
+  "PhysProof.SchwarzschildDarwin.darwinAdvance_bounds",
+  "PhysProof.SchwarzschildDarwin.first_order_lt_darwinAdvance",
+  "PhysProof.SchwarzschildDarwin.darwinAdvance_second_order",
+  "PhysProof.SchwarzschildDarwin.darwinAdvance_div_tendsto",
+  "PhysProof.SchwarzschildDarwin.darwinAdvance_zero_mass",
+  "PhysProof.SchwarzschildDarwin.kepler_ellipse_not_schwarzschild_orbit",
+  "PhysProof.SchwarzschildDarwin.inv_sqrt_upper_bound_fails_outside_window",
+  "PhysProof.SchwarzschildDarwin.darwinOrbit_two_pi_not_perihelion",
+  "PhysProof.SchwarzschildDarwin.constant_perihelion_spurious",
+  "PhysProof.mercuryDarwinConversion_pos",
+  "PhysProof.mercuryDarwin_hyps",
+  "PhysProof.mercuryDarwin_first_order_eq",
+  "PhysProof.mercuryDarwin_quadratic_term",
+  "PhysProof.mercuryDarwin_mem_window",
+  "PhysProof.mercuryGRPrecession_real_enclosure",
+  "PhysProof.mercuryDarwin_in_node_band",
+  "PhysProof.mercuryDarwin_second_order_terms",
+  "PhysProof.mercuryDarwin_second_order_window",
+  "PhysProof.mercuryDarwin_second_order_arcsec",
+  "PhysProof.mercuryDarwin_exceeds_first_order"
+ ],
+ "root_import": "PhysProof.Validation.CosmologyGravity.SchwarzschildPerihelionDarwin",
+ "limitations": [
+  "Cited, not derived: the Schwarzschild metric and the geodesic first integrals giving (du/dphi)^2 = F(u); orbitRHS is a definition. No Lorentzian-manifold layer.",
+  "Darwin's E^2, L^2 are given by formula; orbitRHS_darwin_factor checks the factorisation with them. The coefficient matching that motivates them (the converse) is not a theorem here.",
+  "Identification of the Schwarzschild-coordinate p with the ephemeris a(1-e^2) is cited; darwin_semi_major_axis only shows p = a(1-e^2) when a is the mean of the Schwarzschild turning radii. Coordinate shifts of order M move p by a relative amount of order M/p ~ 3e-8 (estimate, not a theorem).",
+  "Per-century conversion uses 648000/pi and 36525/T with the sidereal period, as mercuryGRPrecession_arcsec_per_century does; the anomalistic period differs by order 1e-6 relative when the full observed precession is counted (estimate, not a theorem). The theorems are exact for the stated conversion.",
+  "Test particle in the Schwarzschild exterior: Mercury's mass, solar J2, Lense-Thirring and planetary perturbations not modelled.",
+  "The second-order Mercury window (delta in [1.2009, 1.2010]e-7) is a statement about the Schwarzschild integral at the in-file p; it is of the same order as the coordinate and period-convention ambiguities above, so it is not presented as an observable correction.",
+  "Bounds need p >= (12+4e)M (y <= 1/2); the Binet/orbit theorems need the window M > 0, 0 <= e <= 1, p > (6+2e)M. Hyperbolic orbits (e > 1) are not covered.",
+  "Chandrasekhar and MTW references were not fetched in session 1062; Darwin's bibliographic record was checked against Crossref only."
+ ],
+ "uncertainty": "Low for the kernel statements (72 theorems, pure kernel, mutants fail on the false step). Moderate for the physical reading of the second-order term, which is coordinate- and convention-dependent at its own order of magnitude; the docstring says so.",
+ "events_emitted": 10
+}

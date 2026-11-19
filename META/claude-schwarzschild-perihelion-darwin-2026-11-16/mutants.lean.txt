@@ -1,0 +1,83 @@
+import PhysProof.Validation.CosmologyGravity.SchwarzschildPerihelionDarwin
+
+set_option autoImplicit false
+
+noncomputable section
+namespace PhysProof
+namespace SchwarzschildDarwin
+open Real
+
+/-! Mutants. Each copies the proof script of the real theorem onto a false
+variant; each must fail on the false step, not on a type error. -/
+
+/-- MUTANT A (window dropped): the upper bound `(1 − y)^(−1/2) ≤ 1 + y/2 + y²`
+    with `y < 1` in place of `y ≤ 1/2`. Same script as
+    `inv_sqrt_le_one_add_half_add_sq`; `hy3` and `key` lose their footing. -/
+theorem mutantA {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y < 1) :
+    1 / √(1 - y) ≤ 1 + y / 2 + y ^ 2 := by
+  have hs : 0 < √(1 - y) := Real.sqrt_pos.2 (by linarith)
+  have hss : √(1 - y) ^ 2 = 1 - y := Real.sq_sqrt (by linarith)
+  rw [div_le_iff₀ hs]
+  have hx0 : 0 ≤ (1 + y / 2 + y ^ 2) * √(1 - y) := by positivity
+  have hx2 : ((1 + y / 2 + y ^ 2) * √(1 - y)) ^ 2 =
+      1 + y ^ 2 * (5 / 4 * (1 - y) - y ^ 3) := by
+    rw [mul_pow, hss]; ring
+  have key : 0 ≤ y ^ 2 * (5 / 4 * (1 - y) - y ^ 3) := by
+    apply mul_nonneg (sq_nonneg y); nlinarith
+  have hx2' : 1 ≤ ((1 + y / 2 + y ^ 2) * √(1 - y)) ^ 2 := by rw [hx2]; linarith
+  nlinarith
+
+/-- MUTANT B (Kepler rate): Darwin's identity with `φ′ ≡ 1`. Same script as
+    `darwin_identity`; the final `ring` faces a false polynomial identity. -/
+theorem mutantB (M p e χ : ℝ) (hM : M ≠ 0) (hp : p ≠ 0)
+    (hq : p - (3 + e ^ 2) * M ≠ 0) :
+    (-(e * sin χ) / p) ^ 2 =
+      orbitRHS M (darwinE2 M p e) (darwinL2 M p e) (darwinU p e χ) * 1 ^ 2 := by
+  rw [orbitRHS_darwin_factor M p e _ hM hp hq]
+  unfold darwinU
+  have hs : sin χ ^ 2 = 1 - cos χ ^ 2 := by rw [← sin_sq_add_cos_sq χ]; ring
+  field_simp
+  rw [hs]
+  ring
+
+/-- MUTANT C (force term `2Mu²` in place of `3Mu²`): Binet's algebraic hinge.
+    Same script as `binet_darwin_algebra`; the final `ring` fails. -/
+theorem mutantC {M p e χ : ℝ} (hM : M ≠ 0) (hp : p ≠ 0)
+    (hq : p - (3 + e ^ 2) * M ≠ 0) :
+    M / darwinL2 M p e + 2 * M * darwinU p e χ ^ 2 - darwinU p e χ =
+      -(e * cos χ / p) * (1 - darwinY M p e χ) - M * e ^ 2 * sin χ ^ 2 / p ^ 2 := by
+  have hs : sin χ ^ 2 = 1 - cos χ ^ 2 := by rw [← sin_sq_add_cos_sq χ]; ring
+  rw [hs]
+  unfold darwinL2 darwinU darwinY
+  generalize hQ : p - (3 + e ^ 2) * M = q at hq ⊢
+  field_simp
+  subst hQ
+  ring
+
+end SchwarzschildDarwin
+
+open Real SchwarzschildDarwin
+
+/-- MUTANT D (first order exact to `10⁻⁷`): Mercury's window with `10⁻⁷`.
+    Same script as `mercuryDarwin_mem_window` plus `quadratic_term`; the
+    `norm_num` on the quadratic term must fail (`3.6 × 10⁻⁷ > 10⁻⁷`). -/
+theorem mutantD :
+    2 * π * ((6 + 2 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m /
+        mercuryDarwinSemiLatus_m) ^ 2 * mercuryDarwinConversion ≤
+      (mercuryGRPrecession_arcsec_per_century : ℝ) * (1 / 10 ^ 7) := by
+  have hπ : π ≠ 0 := pi_ne_zero
+  have : 2 * π * ((6 + 2 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m /
+        mercuryDarwinSemiLatus_m) ^ 2 * mercuryDarwinConversion =
+      1296000 * ((6 + 2 * (mercuryEccentricity : ℝ)) * mercuryDarwinGravRadius_m /
+        mercuryDarwinSemiLatus_m) ^ 2 * ((julianCentury_days : ℝ) / (mercuryPeriod_days : ℝ)) := by
+    unfold mercuryDarwinConversion
+    field_simp
+    ring
+  rw [this]
+  unfold mercuryDarwinGravRadius_m mercuryDarwinSemiLatus_m mercuryGRPrecession_arcsec_per_century
+  unfold sunGravParam_m3_s2 speedOfLight_m_s mercurySemiMajorAxis_m mercuryEccentricity
+    julianCentury_days mercuryPeriod_days
+  push_cast
+  norm_num
+
+end PhysProof
