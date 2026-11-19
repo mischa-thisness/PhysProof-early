@@ -1,0 +1,916 @@
+{
+ "task": "claude-lcqft-placeholder-intended-readings-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/lcqft-placeholder-intended-readings-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "META evidence (no in-tree change, no count change, nothing retired or relabelled)",
+ "informs_decision": "no continuity record names IsGloballyHyperbolicP, HasCauchySurfaceP, CausallyConvexM or PreservesOrientationM (grep of JOURNAL/continuity/*.json). Nearest open decision: s920-haag-kastler-restatement (JOURNAL/continuity/6ac926b6-f126-426b-b9eb-518998adc6f3.json), since an honest LCQFT layer must decide what to do with IsCauchyMorphism (LCQFT.lean:383, conjuncts HasCauchySurfaceP and CausallyConvexM). Context: the opaque census META/s1062-opaque-placeholder-census (informs s918-node-trust-kernel-census) left intended readings unexamined. Proposed id: s1063-lcqft-placeholder-retirement-route.",
+ "premises_verified": [
+  "LCQFT.lean at base: opaques at 126/136/166/175, axioms at 130/139/170/179, GlobHypSpacetime 151 (defaults to the two GH axioms), LocMorphism 202 (defaults to the two map axioms); none takes a metric, order or topology",
+  "in-tree intended readings: GlobHypSpacetime docstring 142-150 (no closed causal curves; compact J+ cap J-; Cauchy surface), LocMorphism docstring 187-190 (order-preserving; causal convexity), MathLibDebt.lean 1468-1477 and 1546-1548 (O'Neill, Geroch, Bernal-Sanchez, BFV 2003 section 2.1)",
+  "HasCausalOrder (CausalStructure.lean) is a preorder; its docstring allows closed causal curves; CausalOrderOn (CausalMixin.lean) is an optional mixin; minkowskiGlobHyp, minkowskiRegion, minkowskiRegionEmbed, causalSymmetryMorphism, CausalGlobHyp.mink/region, CausalEmbedding.regionEmbed exist as described",
+  "antisymmetry of MinkowskiPrecedes already in-tree as PoissonMinkowskiCausalSet.precedes_antisymm (EuclideanSpace form): reused by transport, not reproved; diamond compactness in-tree as PoissonMinkowskiCausalSet.diamond_compact: reused by transport",
+  "no in-tree causal-convexity predicate, parity Lorentz map on MinkowskiSpace, determinant-sign reading, chaotic order, or Minkowski LorentzianGlobHypSpacetime (only timelikeLine) found by grep of PhysProof/. The tree does have a spatial parity on the Euclidean Spacetime, spaceReflectSpacetime (SchwartzTestFunctions.lean:616, negates coordinates 1-3); it is not a Lorentz map on MinkowskiSpace, so the new parity duplicates nothing (premise narrowed in the repair round; the first-round wording 'no parity map' was false)",
+  "the s920 draft META/s920-structure-census/LocMorphism/P1_structure.lean was not opened or ported (its STATUS.md: nothing there may be cited)",
+  "every concrete causal order the tree attaches is antisymmetric (grep of PhysProof/ for HasCausalOrder / CausalOrderOn / CausalGlobHyp constructions at base): the s793 instance on Fin 4 -> R (MinkowskiCausal.lean:188, antisymmetric by minkowski_isAntisymmOrder), its restrictions via HasCausalOrder.instSubtype (CausalMixin.lean:127, 304; LCQFTCausalLocality.lean:338, 345), and the generic CausalOrderOn.toHasCausalOrder / CausalGlobHyp.ofMixin, which attach no new concrete order. Restriction preserving antisymmetry is immediate and not stated as a separate lemma. So Part E's causality refutation rests on a newly attached, type-legal chaotic order; Part F uses the tree's own order and topology"
+ ],
+ "files": [
+  {
+   "path": "META/s1063-lcqft-placeholder-intended-readings/LCQFTPlaceholderReadings.lean",
+   "sha256": "bed8c21cefb3ce5fe3f8bd6c49b19bd57a44248f81b4682becff5345f6fef063",
+   "lines": 1461
+  },
+  {
+   "path": "META/s1063-lcqft-placeholder-intended-readings/README.md",
+   "sha256": "28fa2516d3ad57fad6b5a2efe2f83464aa735e58a27e634ead8a4d13fe232b4c",
+   "lines": 271
+  },
+  {
+   "path": "META/s1063-lcqft-placeholder-intended-readings/controls/M1ChaoticSingleton.lean",
+   "sha256": "692c776eb65a0f9b9410ebda769c6dd7ad507ed71beb48114577df9836687ea8",
+   "lines": 18
+  },
+  {
+   "path": "META/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean",
+   "sha256": "b5803f858db12494e7ea4a0ba21e4a5d114bbfbbd93c6d29eac17ae6f97c4fa6",
+   "lines": 26
+  },
+  {
+   "path": "META/s1063-lcqft-placeholder-intended-readings/controls/M3NegOrthochronous.lean",
+   "sha256": "6a1c1598580023d0188b35a841e11f95fe6414c02a1bdbf872f4fe57da1146b1",
+   "lines": 18
+  },
+  {
+   "path": "META/s1063-lcqft-placeholder-intended-readings/controls/M4ParityDetPositive.lean",
+   "sha256": "0381f7f6aae575bbbbbdc28efdd236128b323a0e9a6af0307b58cb4c03aa46a5",
+   "lines": 16
+  },
+  {
+   "path": "META/s1063-lcqft-placeholder-intended-readings/controls/M5DropReadingHypothesis.lean",
+   "sha256": "5d0fa16f2f0e1df31bf066def7ad45936889607ff04e6f5142c1128a972ae37a",
+   "lines": 20
+  },
+  {
+   "path": "META/s1063-lcqft-placeholder-intended-readings/controls/M6GuardInstrument.lean",
+   "sha256": "aecb0a9cc5a7ab4254d1867a6878cc09ecef76c02d8f1a6465ebc15551ae4bed",
+   "lines": 11
+  },
+  {
+   "path": "META/s1063-lcqft-placeholder-intended-readings/controls/M7GuardMsgsPin.lean",
+   "sha256": "bf8317579bf328e062237e0e4d9ae27354c10bc0ec11f31a41597835d0c49ddf",
+   "lines": 24
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/LCQFTPlaceholderReadings.lean --olean",
+   "exit_code": 0,
+   "output_tail": "convexityReading_not_universal : ∀ (P : (M : GlobHypSpacetime) → (M.carrier → minkowskiGlobHyp.carrier) → Prop),\n  (∀ (M : GlobHypSpacetime) (f : M.carrier → minkowskiGlobHyp.carrier), P M f → IsCausallyConvex (Set.range f)) →\n    ¬∀ (M : GlobHypSpacetime) (f : M.carrier → minkowskiGlobHyp.carrier), Function.Injective f → P M f\ntimeOrientationReading_not_universal : ∀ (P : (MinkowskiSpace → MinkowskiSpace) → Prop),\n  (∀ (f : MinkowskiSpace → MinkowskiSpace), P f → TimeOrientationReading f) →\n    ¬∀ (f : (Fin 4 → ℝ) → Fin 4 → ℝ), Function.Injective f → IsLorentzMap f → P f\ndetSignReading_not_universal : ∀ (P : (MinkowskiSpace → MinkowskiSpace) → Prop),\n  (∀ (f : MinkowskiSpace → MinkowskiSpace), P f → DetSignReading f) →\n    ¬∀ (f : (Fin 4 → ℝ) → Fin 4 → ℝ), IsLorentzMap f → IsCausalSymmetry f → P f\nglobHypReading_not_universal : ∀ (P : Type → ℕ → Prop),\n  P chaoticGlobHyp.carrier chaoticGlobHyp.dim →\n    ¬∀ (M : GlobHypSpacetime) (c : CausalOrderOn M), P M.carrier M.dim → IsAntisymmOrder CausalOrderOn.order\ncompactDiamondReading_not_universal : ∀ (P : Type → ℕ → Prop),\n  P puncturedRegion.carrier puncturedRegion.dim →\n    ¬∀ (O : Set MinkowskiSpace),\n        P (minkowskiRegion O).carrier (minkowskiRegion O).dim → DiamondsCompact (minkowskiRegion O)\n",
+   "warning_lines": 0
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M1ChaoticSingleton.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M1ChaoticSingleton.lean:14:63: error: unsolved goals\ncase false\nhxz : PhysProof.causallyPrecedes true false\nhzy : PhysProof.causallyPrecedes false true\n⊢ False\n",
+   "warning_lines": 0
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean:22:4: error: linarith failed to find a contradiction\ncase «1».h1\nx y : PhysProof.MinkowskiSpace\nh1 : x 0 ≤ y 0\nh2 : y 0 ≤ x 0\nht : x 0 = y 0\na✝ : x 1 < y 1\n⊢ False\nfailed\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean:24:4: error: linarith failed to find a contradiction\ncase «2».h1\nx y : PhysProof.MinkowskiSpace\nh1 : x 0 ≤ y 0\nh2 : y 0 ≤ x 0\nht : x 0 = y 0\na✝ : x 2 < y 2\n⊢ False\nfailed\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean:26:4: error: linarith failed to find a contradiction\ncase «3».h1\nx y : PhysProof.MinkowskiSpace\nh1 : x 0 ≤ y 0\nh2 : y 0 ≤ x 0\nht : x 0 = y 0\na✝ : x 3 < y 3\n⊢ False\nfailed\n",
+   "warning_lines": 0
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M3NegOrthochronous.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M3NegOrthochronous.lean:16:46: error: linarith failed to find a contradiction\nu : Fin 4 → ℝ\nhu : FuturePointingCausal u\na✝ : -u 0 < 0\n⊢ False\nfailed\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M3NegOrthochronous.lean:17:46: error: linarith failed to find a contradiction\nu : Fin 4 → ℝ\nhu : FuturePointingCausal u\na✝ : -u 0 < 0\n⊢ False\nfailed\n",
+   "warning_lines": 0
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M4ParityDetPositive.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M4ParityDetPositive.lean:14:34: error: unsolved goals\n⊢ False\n",
+   "warning_lines": 0
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M5DropReadingHypothesis.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M5DropReadingHypothesis.lean:17:33: error: unsolved goals\nP : Type → ℕ → Prop\nh : ∀ (M : GlobHypSpacetime) (c : CausalOrderOn M), P M.carrier M.dim → IsAntisymmOrder CausalOrderOn.order\n⊢ P chaoticGlobHyp.carrier chaoticGlobHyp.dim\n",
+   "warning_lines": 0
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M6GuardInstrument.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1063-lcqft-placeholder-intended-readings/controls/M6GuardInstrument.lean:11:0: error: assert_pure_kernel failed: 'PhysProof.S1063LCQFTReadings.causallyConvexM_convexityReading_false' depends on non-standard axiom(s) [PhysProof.LCQFT.CausallyConvexM.placeholder,\n PhysProof.LCQFT.HasCauchySurfaceP.placeholder,\n PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder] (only propext, Classical.choice, Quot.sound are allowed).\n",
+   "warning_lines": 0
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lcqft-placeholder-intended-readings-2026-11-19 META/s1063-lcqft-placeholder-intended-readings/controls/M7GuardMsgsPin.lean",
+   "exit_code": 1,
+   "output_tail": "'PhysProof.S1063LCQFTReadings.causallyConvexM_convexityReading_false' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n CausallyConvexM.placeholder,\n HasCauchySurfaceP.placeholder,\n IsGloballyHyperbolicP.placeholder]\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M7GuardMsgsPin.lean:23:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:\n\n  info: 'PhysProof.S1063LCQFTReadings.causallyConvexM_convexityReading_false' depends on axioms: [propext,\n   Classical.choice,\n   Quot.sound,\n+  CausallyConvexM.placeholder,\n   HasCauchySurfaceP.placeholder,\n   IsGloballyHyperbolicP.placeholder]\n",
+   "warning_lines": 0
+  }
+ ],
+ "axioms": {
+  "PhysProof.S1063LCQFTReadings.minkowskiPrecedes_antisymm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.IsAntisymmOrder": [],
+  "PhysProof.S1063LCQFTReadings.HasClosedCausalLoop": [],
+  "PhysProof.S1063LCQFTReadings.isAntisymmOrder_iff_not_closedLoop": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.minkowski_isAntisymmOrder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.timeOnly_not_antisymm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.IsCausallyConvex": [],
+  "PhysProof.S1063LCQFTReadings.pairAB": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.midAB": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.ptA_precedes_midAB": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.midAB_precedes_ptB": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.midAB_notMem_pairAB": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.pairAB_not_causallyConvex": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.timeSlab_isCausallyConvex": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.univ_isCausallyConvex": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.singleton_isCausallyConvex": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.pairRegion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.pairEmbed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.pairEmbed_range": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.pairEmbed_causallyConvexM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.pairEmbed_image_not_causallyConvex": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.causalEmbedding_reflects_but_image_not_convex": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.exists_locMorphism_causallyConvexM_not_causallyConvex": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.convexityReading_not_universal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.causallyConvexM_universal_reading_incompatible": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.causallyConvexM_convexityReading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.TimeOrientationReading": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.neg_precedes_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.neg_not_timeOrientation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.id_timeOrientation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.translation_timeOrientation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.negMorphism": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.negMorphism_preservesOrientationM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.negMorphism_isLorentzMap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.minkLorentzian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.negIsometric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.timeOrientationReading_not_universal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.preservesOrientationM_timeReading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.parityMatrix": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.parity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.parity_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.parityMatrix_det": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.parity_involutive": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.parity_isLorentzMap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.parity_isOrthochronous": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.parity_isCausalSymmetry": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.parity_timeOrientation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.DetSignReading": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.affineRep_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.parity_not_detSign": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.neg_detSign": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.id_detSign": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.translation_detSign": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.orientation_readings_independent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.detSignReading_not_universal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.parityMorphism": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.parityMorphism_preservesOrientationM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.parityIsometric": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.preservesOrientationM_detReading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.BFVOrientationReading": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.isometric_orientation_readings_violated": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.CausallyConvexM.placeholder",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.preservesOrientationM_bfvReading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder",
+   "PhysProof.LCQFT.PreservesOrientationM.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.id_translation_bfv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.chaoticOrder": [],
+  "PhysProof.S1063LCQFTReadings.chaoticOrder_closedLoop": [],
+  "PhysProof.S1063LCQFTReadings.chaoticOrder_not_antisymm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.chaotic_singleton_not_causallyConvex": [
+   "propext"
+  ],
+  "PhysProof.S1063LCQFTReadings.chaoticGlobHyp": [
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.chaoticOn": [
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.chaoticGlobHyp_props_and_loop": [
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.carrierDimReading_refuted": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.falseReading_entails_antisymm": [],
+  "PhysProof.S1063LCQFTReadings.globHypReading_not_universal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.isGloballyHyperbolicP_antisymmReading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.hasCauchySurfaceP_antisymmReading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.minkowskiChaoticOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.minkowskiGlobHyp_order_blind": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.minkChaotic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.minkChaotic_same_skeleton": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.mink_ne_minkChaotic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.noCarrierDimPredicate_decides_antisymm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.causalGlobHyp_antisymmReading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.timeAxis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.timeAxis_apply_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.timeAxis_precedes": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.timeAxis_injective": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.continuous_timeAxis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.ptA_eq_timeAxis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.ptB_eq_timeAxis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.punctured": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.puncturedRegion": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.ptA_mem_punctured": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.ptB_mem_punctured": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.punctured_diamond_not_compact": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.minkowski_diamond_compact": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.DiamondsCompact": [
+   "propext",
+   "Quot.sound"
+  ],
+  "PhysProof.S1063LCQFTReadings.minkowskiGlobHyp_diamondsCompact": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.puncturedRegion_not_diamondsCompact": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.compactDiamondReading_not_universal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.isGloballyHyperbolicP_compactDiamondReading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ],
+  "PhysProof.S1063LCQFTReadings.hasCauchySurfaceP_compactDiamondReading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound",
+   "PhysProof.LCQFT.HasCauchySurfaceP.placeholder",
+   "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder"
+  ]
+ },
+ "axiom_summary": {
+  "declarations": 101,
+  "pure_kernel": 60,
+  "using_project_axioms": 41,
+  "disclosure": "the 41 non-pure declarations build or mention a concrete GlobHypSpacetime value (impossible without IsGloballyHyperbolicP.placeholder and HasCauchySurfaceP.placeholder, the field types being opaque) and, where a LocMorphism is built, carry CausallyConvexM.placeholder and PreservesOrientationM.placeholder through its default fields; the opaque-instance corollaries add the axiom of the opaque they instantiate. Each list is pinned exactly by #guard_msgs on #print axioms.",
+  "kernel_status": "Not 'axioms clean' as a whole: 60 declarations are pure kernel (guarded); 41 depend on exactly the four placeholder axioms under study (some subset of IsGloballyHyperbolicP.placeholder, HasCauchySurfaceP.placeholder, CausallyConvexM.placeholder, PreservesOrientationM.placeholder) and nothing else, each list pinned exactly. No sorryAx, no other project axiom."
+ },
+ "controls": [
+  {
+   "name": "M1ChaoticSingleton",
+   "kind": "mutant (proof of singleton_isCausallyConvex run under the chaotic order on Bool)",
+   "expected": "fail: case z = false stays open (antisymmetry missing)",
+   "observed": "exit 1: META/s1063-lcqft-placeholder-intended-readings/controls/M1ChaoticSingleton.lean:14:63: error: unsolved goals\ncase false\nhxz : PhysProof.causallyPrecedes true false\nhzy : PhysProof.causallyPrecedes false true\n⊢ False\n",
+   "twin": "chaotic_singleton_not_causallyConvex"
+  },
+  {
+   "name": "M2TimeOnlyAntisymm",
+   "kind": "mutant (antisymmetry with the Lorentz clause of MinkowskiPrecedes dropped)",
+   "expected": "fail at the spatial coordinates",
+   "observed": "exit 1: ysProof.MinkowskiSpace\nh1 : x 0 ≤ y 0\nh2 : y 0 ≤ x 0\nht : x 0 = y 0\na✝ : x 1 < y 1\n⊢ False\nfailed\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean:24:4: error: linarith failed to find a contradiction\ncase «2».h1\nx y : PhysProof.MinkowskiSpace\nh1 : x 0 ≤ y 0\nh2 : y 0 ≤ x 0\nht : x 0 = y 0\na✝ : x 2 < y 2\n⊢ False\nfailed\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M2TimeOnlyAntisymm.lean:26:4: error: linarith failed to find a contradiction\ncase «3».h1\nx y : PhysProof.MinkowskiSpace\nh1 : x 0 ≤ y 0\nh2 : y 0 ≤ x 0\nht : x 0 = y 0\na✝ : x 3 < y 3\n⊢ False\nfailed\n",
+   "twin": "timeOnly_not_antisymm"
+  },
+  {
+   "name": "M3NegOrthochronous",
+   "kind": "mutant (time-orientation reading for x -> -x by parity's route; isLorentzMap_neg holds, orthochronicity is the only false step)",
+   "expected": "fail: 0 <= -u 0 not derivable from 0 <= u 0",
+   "observed": "exit 1: META/s1063-lcqft-placeholder-intended-readings/controls/M3NegOrthochronous.lean:16:46: error: linarith failed to find a contradiction\nu : Fin 4 → ℝ\nhu : FuturePointingCausal u\na✝ : -u 0 < 0\n⊢ False\nfailed\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M3NegOrthochronous.lean:17:46: error: linarith failed to find a contradiction\nu : Fin 4 → ℝ\nhu : FuturePointingCausal u\na✝ : -u 0 < 0\n⊢ False\nfailed\n",
+   "twin": "neg_not_timeOrientation"
+  },
+  {
+   "name": "M4ParityDetPositive",
+   "kind": "mutant (claim 0 < det parityMatrix)",
+   "expected": "fail: reduces to 0 < -1",
+   "observed": "exit 1: META/s1063-lcqft-placeholder-intended-readings/controls/M4ParityDetPositive.lean:14:34: error: unsolved goals\n⊢ False\n",
+   "twin": "parityMatrix_det; parity_not_detSign"
+  },
+  {
+   "name": "M5DropReadingHypothesis",
+   "kind": "mutant (drop hP from globHypReading_not_universal)",
+   "expected": "fail: goal P chaoticGlobHyp.carrier chaoticGlobHyp.dim stays open",
+   "observed": "exit 1: META/s1063-lcqft-placeholder-intended-readings/controls/M5DropReadingHypothesis.lean:17:33: error: unsolved goals\nP : Type → ℕ → Prop\nh : ∀ (M : GlobHypSpacetime) (c : CausalOrderOn M), P M.carrier M.dim → IsAntisymmOrder CausalOrderOn.order\n⊢ P chaoticGlobHyp.carrier chaoticGlobHyp.dim\n",
+   "twin": "falseReading_entails_antisymm (with P = False the entailment holds, so hP does real work)"
+  },
+  {
+   "name": "M6GuardInstrument",
+   "kind": "instrument (assert_pure_kernel on causallyConvexM_convexityReading_false)",
+   "expected": "fail naming the placeholder axioms",
+   "observed": "exit 1: META/s1063-lcqft-placeholder-intended-readings/controls/M6GuardInstrument.lean:11:0: error: assert_pure_kernel failed: 'PhysProof.S1063LCQFTReadings.causallyConvexM_convexityReading_false' depends on non-standard axiom(s) [PhysProof.LCQFT.CausallyConvexM.placeholder,\n PhysProof.LCQFT.HasCauchySurfaceP.placeholder,\n PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder] (only propext, Classical.choice, Quot.sound are allowed).\n",
+   "twin": null
+  },
+  {
+   "name": "M7GuardMsgsPin",
+   "kind": "instrument (#guard_msgs pin of causallyConvexM_convexityReading_false without CausallyConvexM.placeholder; PhysProof.LCQFT opened as in the main file)",
+   "expected": "fail with diff exactly + CausallyConvexM.placeholder",
+   "observed": "exit 1: causallyConvexM_convexityReading_false' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n CausallyConvexM.placeholder,\n HasCauchySurfaceP.placeholder,\n IsGloballyHyperbolicP.placeholder]\nMETA/s1063-lcqft-placeholder-intended-readings/controls/M7GuardMsgsPin.lean:23:0: error: ❌️ Docstring on `#guard_msgs` does not match generated message:\n\n  info: 'PhysProof.S1063LCQFTReadings.causallyConvexM_convexityReading_false' depends on axioms: [propext,\n   Classical.choice,\n   Quot.sound,\n+  CausallyConvexM.placeholder,\n   HasCauchySurfaceP.placeholder,\n   IsGloballyHyperbolicP.placeholder]\n",
+   "twin": null,
+   "note": "first version also differed in name qualification (namespace not opened); fixed so the only diff is the dropped axiom"
+  }
+ ],
+ "declarations": [
+  "PhysProof.S1063LCQFTReadings.minkowskiPrecedes_antisymm",
+  "PhysProof.S1063LCQFTReadings.IsAntisymmOrder",
+  "PhysProof.S1063LCQFTReadings.HasClosedCausalLoop",
+  "PhysProof.S1063LCQFTReadings.isAntisymmOrder_iff_not_closedLoop",
+  "PhysProof.S1063LCQFTReadings.minkowski_isAntisymmOrder",
+  "PhysProof.S1063LCQFTReadings.timeOnly_not_antisymm",
+  "PhysProof.S1063LCQFTReadings.IsCausallyConvex",
+  "PhysProof.S1063LCQFTReadings.pairAB",
+  "PhysProof.S1063LCQFTReadings.midAB",
+  "PhysProof.S1063LCQFTReadings.ptA_precedes_midAB",
+  "PhysProof.S1063LCQFTReadings.midAB_precedes_ptB",
+  "PhysProof.S1063LCQFTReadings.midAB_notMem_pairAB",
+  "PhysProof.S1063LCQFTReadings.pairAB_not_causallyConvex",
+  "PhysProof.S1063LCQFTReadings.timeSlab_isCausallyConvex",
+  "PhysProof.S1063LCQFTReadings.univ_isCausallyConvex",
+  "PhysProof.S1063LCQFTReadings.singleton_isCausallyConvex",
+  "PhysProof.S1063LCQFTReadings.pairRegion",
+  "PhysProof.S1063LCQFTReadings.pairEmbed",
+  "PhysProof.S1063LCQFTReadings.pairEmbed_range",
+  "PhysProof.S1063LCQFTReadings.pairEmbed_causallyConvexM",
+  "PhysProof.S1063LCQFTReadings.pairEmbed_image_not_causallyConvex",
+  "PhysProof.S1063LCQFTReadings.causalEmbedding_reflects_but_image_not_convex",
+  "PhysProof.S1063LCQFTReadings.exists_locMorphism_causallyConvexM_not_causallyConvex",
+  "PhysProof.S1063LCQFTReadings.convexityReading_not_universal",
+  "PhysProof.S1063LCQFTReadings.causallyConvexM_universal_reading_incompatible",
+  "PhysProof.S1063LCQFTReadings.causallyConvexM_convexityReading_false",
+  "PhysProof.S1063LCQFTReadings.TimeOrientationReading",
+  "PhysProof.S1063LCQFTReadings.neg_precedes_iff",
+  "PhysProof.S1063LCQFTReadings.neg_not_timeOrientation",
+  "PhysProof.S1063LCQFTReadings.id_timeOrientation",
+  "PhysProof.S1063LCQFTReadings.translation_timeOrientation",
+  "PhysProof.S1063LCQFTReadings.negMorphism",
+  "PhysProof.S1063LCQFTReadings.negMorphism_preservesOrientationM",
+  "PhysProof.S1063LCQFTReadings.negMorphism_isLorentzMap",
+  "PhysProof.S1063LCQFTReadings.minkLorentzian",
+  "PhysProof.S1063LCQFTReadings.negIsometric",
+  "PhysProof.S1063LCQFTReadings.timeOrientationReading_not_universal",
+  "PhysProof.S1063LCQFTReadings.preservesOrientationM_timeReading_false",
+  "PhysProof.S1063LCQFTReadings.parityMatrix",
+  "PhysProof.S1063LCQFTReadings.parity",
+  "PhysProof.S1063LCQFTReadings.parity_apply",
+  "PhysProof.S1063LCQFTReadings.parityMatrix_det",
+  "PhysProof.S1063LCQFTReadings.parity_involutive",
+  "PhysProof.S1063LCQFTReadings.parity_isLorentzMap",
+  "PhysProof.S1063LCQFTReadings.parity_isOrthochronous",
+  "PhysProof.S1063LCQFTReadings.parity_isCausalSymmetry",
+  "PhysProof.S1063LCQFTReadings.parity_timeOrientation",
+  "PhysProof.S1063LCQFTReadings.DetSignReading",
+  "PhysProof.S1063LCQFTReadings.affineRep_unique",
+  "PhysProof.S1063LCQFTReadings.parity_not_detSign",
+  "PhysProof.S1063LCQFTReadings.neg_detSign",
+  "PhysProof.S1063LCQFTReadings.id_detSign",
+  "PhysProof.S1063LCQFTReadings.translation_detSign",
+  "PhysProof.S1063LCQFTReadings.orientation_readings_independent",
+  "PhysProof.S1063LCQFTReadings.detSignReading_not_universal",
+  "PhysProof.S1063LCQFTReadings.parityMorphism",
+  "PhysProof.S1063LCQFTReadings.parityMorphism_preservesOrientationM",
+  "PhysProof.S1063LCQFTReadings.parityIsometric",
+  "PhysProof.S1063LCQFTReadings.preservesOrientationM_detReading_false",
+  "PhysProof.S1063LCQFTReadings.BFVOrientationReading",
+  "PhysProof.S1063LCQFTReadings.isometric_orientation_readings_violated",
+  "PhysProof.S1063LCQFTReadings.preservesOrientationM_bfvReading_false",
+  "PhysProof.S1063LCQFTReadings.id_translation_bfv",
+  "PhysProof.S1063LCQFTReadings.chaoticOrder",
+  "PhysProof.S1063LCQFTReadings.chaoticOrder_closedLoop",
+  "PhysProof.S1063LCQFTReadings.chaoticOrder_not_antisymm",
+  "PhysProof.S1063LCQFTReadings.chaotic_singleton_not_causallyConvex",
+  "PhysProof.S1063LCQFTReadings.chaoticGlobHyp",
+  "PhysProof.S1063LCQFTReadings.chaoticOn",
+  "PhysProof.S1063LCQFTReadings.chaoticGlobHyp_props_and_loop",
+  "PhysProof.S1063LCQFTReadings.carrierDimReading_refuted",
+  "PhysProof.S1063LCQFTReadings.falseReading_entails_antisymm",
+  "PhysProof.S1063LCQFTReadings.globHypReading_not_universal",
+  "PhysProof.S1063LCQFTReadings.isGloballyHyperbolicP_antisymmReading_false",
+  "PhysProof.S1063LCQFTReadings.hasCauchySurfaceP_antisymmReading_false",
+  "PhysProof.S1063LCQFTReadings.minkowskiChaoticOn",
+  "PhysProof.S1063LCQFTReadings.minkowskiGlobHyp_order_blind",
+  "PhysProof.S1063LCQFTReadings.minkChaotic",
+  "PhysProof.S1063LCQFTReadings.minkChaotic_same_skeleton",
+  "PhysProof.S1063LCQFTReadings.mink_ne_minkChaotic",
+  "PhysProof.S1063LCQFTReadings.noCarrierDimPredicate_decides_antisymm",
+  "PhysProof.S1063LCQFTReadings.causalGlobHyp_antisymmReading_false",
+  "PhysProof.S1063LCQFTReadings.timeAxis",
+  "PhysProof.S1063LCQFTReadings.timeAxis_apply_zero",
+  "PhysProof.S1063LCQFTReadings.timeAxis_precedes",
+  "PhysProof.S1063LCQFTReadings.timeAxis_injective",
+  "PhysProof.S1063LCQFTReadings.continuous_timeAxis",
+  "PhysProof.S1063LCQFTReadings.ptA_eq_timeAxis",
+  "PhysProof.S1063LCQFTReadings.ptB_eq_timeAxis",
+  "PhysProof.S1063LCQFTReadings.punctured",
+  "PhysProof.S1063LCQFTReadings.puncturedRegion",
+  "PhysProof.S1063LCQFTReadings.ptA_mem_punctured",
+  "PhysProof.S1063LCQFTReadings.ptB_mem_punctured",
+  "PhysProof.S1063LCQFTReadings.punctured_diamond_not_compact",
+  "PhysProof.S1063LCQFTReadings.minkowski_diamond_compact",
+  "PhysProof.S1063LCQFTReadings.DiamondsCompact",
+  "PhysProof.S1063LCQFTReadings.minkowskiGlobHyp_diamondsCompact",
+  "PhysProof.S1063LCQFTReadings.puncturedRegion_not_diamondsCompact",
+  "PhysProof.S1063LCQFTReadings.compactDiamondReading_not_universal",
+  "PhysProof.S1063LCQFTReadings.isGloballyHyperbolicP_compactDiamondReading_false",
+  "PhysProof.S1063LCQFTReadings.hasCauchySurfaceP_compactDiamondReading_false"
+ ],
+ "root_import": null,
+ "limitations": [
+  "No axiom or opaque is shown false or inconsistent; with each opaque modelled by True (its stored value per the census) all axioms hold. Only readings entailing the tested properties are refuted.",
+  "Textbook definitions are not formalized (no causal curves, Lorentzian manifolds or Cauchy surfaces in the tree). The links curve-convexity => order-convexity, no closed causal curves => antisymmetry of J+, global hyperbolicity => compact diamonds, Cauchy surface => global hyperbolicity (Geroch 1970), BFV morphisms preserve orientation and time orientation (BFV 2003 section 2.1, cited via MathLibDebt.lean, not re-read) are prose.",
+  "Punctured region: the in-tree region order is the ambient order restricted; agreement with the intrinsic J+ of R^4 minus {e0/2} for endpoints 0 and e0 is a prose argument, not kernel-checked.",
+  "Spacetime-opaque readings phrased through structure the tree does not attach (e.g. an order chosen per carrier type) are not covered.",
+  "Readings compared at universe 0 only (a universe-polymorphic reading restricts there).",
+  "Compactness is stated only for Minkowski regions with the subspace topology.",
+  "Where the orders come from: every concrete order the tree attaches is antisymmetric, so Part E's causality refutation rests on a newly attached chaotic order (type-legal: CausalOrderOn and CausalGlobHyp accept any preorder, HasCausalOrder's docstring allows closed causal curves, LocCovMonoidQFT quantifies over every CausalGlobHyp), but no in-tree spacetime carries it. Part F is the global-hyperbolicity refutation on the tree's own order and topology.",
+  "Counterexample provenance: they are in-tree objects (minkowskiGlobHyp, CausalGlobHyp.mink, the s793 order) or in-tree constructors (minkowskiRegion, minkowskiRegionEmbed, causalSymmetryMorphism, CausalOrderOn, CausalGlobHyp, CausalEmbedding.regionEmbed) applied to new arguments ({0, e0}, the puncture, x -> -x, parity, chaotic orders). The specific morphisms, parity, minkLorentzian and the chaotic spacetimes are new in this package.",
+  "Uneditable live-feed wording from the first round: the 'proved' event says the readings are 'refuted on in-tree objects' and the 'code' event calls negMorphism and parity 'in-tree LocMorphisms'; both overstate 'in-tree' as corrected above. The 'code' event (21:45:49) reports counts at commit 0b87224fc (100 declarations, 60 pure kernel, 40 pinned); one theorem (causalEmbedding_reflects_but_image_not_convex) was added afterwards, giving 101/60/41. The first repair-round event (discovery, in-tree wording) was sent with --plg-conf 7 where 70 was meant (the scale is 0-100); the next event says so."
+ ],
+ "uncertainty": "Kernel results are checked against main's build at base 1b787c6a0 via lean-check.sh (sound while main's oleans match origin/main). The interpretive step, that each tested property is entailed by the corresponding textbook notion, rests on standard GR facts stated as prose and cited, not re-read in this run. The proposed decision id is a suggestion; no record names these axioms.",
+ "events_emitted": 15,
+ "checks_note": "Review round 2 (2026-11-18 local, 2026-11-19 UTC): all checks re-run after the edits. lean-check.sh now applies weak.linter.mathlibStandardSet; the first run of the main file in this round reported 5 style warnings (module docstring after set_option at line 6, and 4 goal-changing `show` at negIsometric, parityIsometric and the two bullets of punctured_diamond_not_compact). All 5 were fixed. Final run: main file exit 0, full output stored above, with no warning lines and no error lines, and a fresh .olean in the overlay. Each of the 7 controls (unchanged files) exits 1 at the same step as in rounds 1 and 2, with the same error text and no warning lines.",
+ "repair_round": {
+  "date": "2026-11-18",
+  "previous_head": "d07b533a68da85a7ff8cfb52b61e500d9985ed79",
+  "fixes": [
+   "kernel/minor: controls/M7GuardMsgsPin.lean docstring '40 pins' -> '41 pins' (recounted: 41 '#guard_msgs in' + '#print axioms' pairs, 60 assert_pure_kernel guards).",
+   "kernel/minor: axioms_clean overstated in the first report; the structured report now says axioms_clean false with the exact split, and axiom_summary.kernel_status records it. No code change.",
+   "claims/minor: module header and README 'Finding' no longer say the counterexamples are 'already in the tree'; they name in-tree objects vs in-tree constructors at new arguments. Docstrings of pairRegion, pairEmbed, pairEmbed_image_not_causallyConvex, causalEmbedding_reflects_but_image_not_convex, minkLorentzian, isometric_orientation_readings_violated, puncturedRegion and two README table rows reworded the same way. Header and README 'What is NOT proved' gain the antisymmetric-orders sentence.",
+   "claims/minor: premises_verified[4] narrowed: the Euclidean spaceReflectSpacetime exists in-tree; there is no parity Lorentz map on MinkowskiSpace.",
+   "claims/minor: README cites U46__audit-008 as the prior informal observation and proposed route (b)/(c), and notes the uneditable 'proved' and 'code' event wording."
+  ],
+  "statements_changed": "none (docstring, README, receipt and one control docstring only; every theorem statement and proof is unchanged)"
+ },
+ "events_note": "Measured from /home/mischa/projects/PhysProof/JOURNAL/events/1062 by investigation_id claude-lcqft-placeholder-intended-readings-2026-11-19: 15 events. First round 11 (10 typed by the worker: strategy, insight, code, pattern, pivot, discovery, proved, explain, connection, struggle; plus 1 'figure' celebration that emit.sh produced with the proved event), repair round 3 (discovery, pattern, discovery), review round 2 1 (discovery a36525db, the correction). The previous receipt's 13 counted typed events only and left out the auto-emitted figure event; by investigation id it was 14 at that head.",
+ "review_round_2": {
+  "date": "2026-11-18 (local), 2026-11-19 UTC",
+  "previous_head": "3154ac255a4c5c832d9565a6f98bb69b2bb3bb88",
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "Module header Part D bullet and the Part D section heading labelled the determinant-sign reading 'spatial orientation'. The sign of det is the total (spacetime) orientation, which BFV 2003 calls orientation; under the old label, neg_detSign read as 'x -> -x preserves spatial orientation', which is false (x -> -x is PT and reverses handedness).",
+    "fix": "Both occurrences now say 'spacetime orientation (determinant sign)'. The header bullet gains: the determinant sign is the total, spacetime orientation that the BFV morphism condition calls 'orientation'; it is not spatial handedness; x -> -x (PT) keeps the determinant sign while reversing both time orientation and spatial handedness, marked as prose (the file proves the determinant and time facts, not handedness). The same physical error sat in the first-round 'code' event's analogy ('one flips past and future but keeps handedness'); the README 'Live-feed wording' bullet now records it and the correction event a36525db corrects it. No theorem statement or proof changed by this fix."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "The pushed first-round commit messages 0b87224fc (subject 'in-tree Minkowski maps break each textbook reading'; body 'exhibits in-tree objects that carry each Prop') and d07b533a6 (body 'any in-tree object that violates a textbook property') and the first-round 'strategy' event ('build in-tree Minkowski maps') carry the 'in-tree' overstatement fixed elsewhere in round 1, and the README note did not mention them.",
+    "fix": "README 'Live-feed wording' bullet extended: names both commits and the strategy event with their quoted wording and says the accurate statement is the one in 'Finding' (in-tree objects, or in-tree constructors applied to new arguments). Pushed commit messages are unchanged; the review-round-2 commit message names 0b87224fc and d07b533a6 and states the correction. One correction event emitted (discovery, 545 chars, event a36525db-c59c-491a-825f-7cc95c1f0ff6) covering the strategy event, the two commits and the code event's handedness analogy."
+   }
+  ],
+  "lint_fixes": [
+   "set_option autoImplicit false moved from before the module docstring to just after it (linter.style.header). No semantic change: lean-check.sh also passes -DautoImplicit=false.",
+   "Four goal-changing `show` replaced by `change` with the identical goal term (linter.style.show): negIsometric.isometric, parityIsometric.isometric, and the two bullets of punctured_diamond_not_compact. Proof scripts only; every statement is unchanged, and every assert_pure_kernel guard and #guard_msgs axiom pin still passes."
+  ],
+  "statements_changed": "none (module-header and section-heading comments, four show -> change, one set_option moved, README bullet and receipt; every theorem statement is unchanged)",
+  "axioms": "unchanged: 60 declarations guarded pure kernel by assert_pure_kernel (propext, Classical.choice, Quot.sound at most), 41 pinned exactly by #guard_msgs on #print axioms to subsets of the four placeholder axioms under study; all guards pass in the final run. No sorry.",
+  "check_output": "main file: exit 0, no warning lines, no error lines; controls M1-M7: exit 1 each at the recorded step, no warning lines"
+ }
+}
