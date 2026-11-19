@@ -71,3 +71,59 @@ WilsonTemporalTransfer.not_forall_temporalKernel_le_one : ∀ (ds L : ℕ) [inst
   ∃ c > 0, ∀ (X Y : WilsonLinkHaar.HalfConfig N ν), c ≤ WilsonTransferL2.kernel ν β X Y
 WilsonTransferL2Real.gaugeGroup_zero_subsingleton : Subsingleton ↥(WilsonConfiguration.GaugeGroup 0)
 WilsonTransferL2Real.gaugeGroup_one_subsingleton : Subsingleton ↥(WilsonConfiguration.GaugeGroup 1)
+WilsonTemporalGroundState.no_orthogonal_topEigenvectors : ∀ (N ds L : ℕ) [inst : NeZero L] (β : ℝ),
+  ¬∃ v w,
+      (WilsonTemporalGroundState.realTemporalTransfer N ds L β) v =
+          ‖WilsonTemporalGroundState.realTemporalTransfer N ds L β‖ • v ∧
+        v ≠ 0 ∧
+          w ≠ 0 ∧
+            inner ℝ v w = 0 ∧
+              (WilsonTemporalGroundState.realTemporalTransfer N ds L β) w =
+                ‖WilsonTemporalGroundState.realTemporalTransfer N ds L β‖ • w
+WilsonTemporalGroundState.no_second_groundState : ∀ (N ds L : ℕ) [inst : NeZero L] (β : ℝ),
+  ∃ v₀,
+    ‖v₀‖ = 1 ∧
+      (WilsonTemporalGroundState.realTemporalTransfer N ds L β) v₀ =
+          ‖WilsonTemporalGroundState.realTemporalTransfer N ds L β‖ • v₀ ∧
+        (∀ᵐ (U :
+            WilsonConfiguration.ConfigSpace N
+              (LatticeRectangle.Edge ds L)) ∂WilsonConfiguration.configMeasure N (LatticeRectangle.Edge ds L),
+            0 < ↑↑v₀ U) ∧
+          ¬∃ w,
+              w ≠ 0 ∧
+                inner ℝ v₀ w = 0 ∧
+                  (WilsonTemporalGroundState.realTemporalTransfer N ds L β) w =
+                    ‖WilsonTemporalGroundState.realTemporalTransfer N ds L β‖ • w
+WilsonTemporalGroundState.realSliceState_not_line : ∀ (ds L : ℕ) [inst : NeZero L] [NeZero ds],
+  ¬∃ v, ∀ (w : ↥(WilsonTemporalGroundState.RealSliceState 2 ds L)), ∃ a, w = a • v
+WilsonTemporalGroundState.exists_ne_zero_inner_eq_zero : ∀ (ds L : ℕ) [inst : NeZero L] [NeZero ds]
+  (v₀ : ↥(WilsonTemporalGroundState.RealSliceState 2 ds L)), ∃ w, w ≠ 0 ∧ inner ℝ v₀ w = 0
+WilsonTemporalGroundState.temporalSlice_groundState_gap_nonvacuous : ∀ (ds L : ℕ) [inst : NeZero L] [NeZero ds] (β : ℝ),
+  ∃ v₀,
+    ‖v₀‖ = 1 ∧
+      (WilsonTemporalGroundState.realTemporalTransfer 2 ds L β) v₀ =
+          ‖WilsonTemporalGroundState.realTemporalTransfer 2 ds L β‖ • v₀ ∧
+        (∀ᵐ (U :
+            WilsonConfiguration.ConfigSpace 2
+              (LatticeRectangle.Edge ds L)) ∂WilsonConfiguration.configMeasure 2 (LatticeRectangle.Edge ds L),
+            0 < ↑↑v₀ U) ∧
+          ∃ w,
+            w ≠ 0 ∧
+              inner ℝ v₀ w = 0 ∧
+                ‖(WilsonTemporalGroundState.realTemporalTransfer 2 ds L β) w‖ <
+                  ‖WilsonTemporalGroundState.realTemporalTransfer 2 ds L β‖ * ‖w‖
+WilsonTemporalGroundState.not_negative_gapBound : ∀ (ds L : ℕ) [inst : NeZero L] [NeZero ds] (β : ℝ),
+  ¬∃ v₀,
+      ∃ δ < 0,
+        ∀ (w : ↥(WilsonTemporalGroundState.RealSliceState 2 ds L)),
+          inner ℝ v₀ w = 0 → ‖(WilsonTemporalGroundState.realTemporalTransfer 2 ds L β) w‖ ≤ δ * ‖w‖
+WilsonTemporalGroundState.negative_gapBound_of_ds_zero : ∀ (N L : ℕ) [inst : NeZero L] (β : ℝ),
+  ∃ v₀,
+    ‖v₀‖ = 1 ∧
+      ∃ δ < 0,
+        ∀ (w : ↥(WilsonTemporalGroundState.RealSliceState N 0 L)),
+          inner ℝ v₀ w = 0 → ‖(WilsonTemporalGroundState.realTemporalTransfer N 0 L β) w‖ ≤ δ * ‖w‖
+@WilsonTemporalGroundState.slice_subsingleton_of_ds_zero : ∀ {N L : ℕ},
+  Subsingleton (WilsonTemporalTransfer.Slice N 0 L)
+WilsonTemporalGroundState.centerSlice_ne_one : ∀ (ds L : ℕ) [NeZero ds], WilsonTemporalTransfer.centerSlice ds L ≠ 1
+WilsonTemporalTransfer.centerSlice : (ds L : ℕ) → WilsonTemporalTransfer.Slice 2 ds L

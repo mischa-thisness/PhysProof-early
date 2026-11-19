@@ -50,15 +50,26 @@ below means one `δ` for all of `v₀ᗮ`; it does not mean uniform in the volum
   complex operator `WilsonTemporalTransfer.temporalTransfer` of session 1061 is the
   continuous-kernel operator of `temporalKernelCMComplex β`, hence compact.
 * `norm_realTemporalTransfer_le_one` (`0 ≤ β`) and `norm_realTemporalTransfer_pos`.
+* `temporalSlice_groundState_gap_nonvacuous` (`SU(2)`, `ds ≠ 0`, every `L ≠ 0`, every real
+  `β`): the ground state together with a nonzero state `w ⊥ v₀` that is damped,
+  `‖T w‖ < ‖T‖ ‖w‖`. It rests on `realSliceState_not_line` (real `L²` of the `SU(2)` slice space
+  is not a line) and `exists_ne_zero_inner_eq_zero` (every vector has a nonzero orthogonal
+  vector), so the gap clause of `temporalSlice_groundState` is not vacuous there.
+* `no_second_groundState` restates the simplicity clause of `temporalSlice_groundState` for the
+  Jentzsch vector `v₀` (no nonzero eigenvector for `‖T‖` is orthogonal to `v₀`). It is a
+  corollary of that clause, not an independent control.
 * Controls: `not_isPositivityImproving_zero` (the predicate is not vacuous on this measure
   space); `not_uniformBound_without_orthogonality` (the bound by `δ` fails on the whole space,
-  so the restriction to `v₀ᗮ` does work); `no_second_groundState` (there is no nonzero
-  eigenvector for `‖T‖` orthogonal to `v₀`); `avgOp_eq_realTemporalTransfer_zero` and
-  `realTemporalTransfer_zero_groundState` (at `β = 0` the operator is the rank-one averaging
-  operator, the constant state is the ground state and `δ = 0` works);
-  `realTemporalTransfer_ne_zeroCoupling` (for `SU(2)`, `ds ≠ 0`, `β > 0` the operator is not
-  that rank-one operator); `slice_subsingleton_of_ds_zero` (the degenerate model, see below);
-  and examples at `N = 2`, `ds = 3`, `L = 4`, at `β = 1` and at `β = -1`.
+  so the restriction to `v₀ᗮ` does work); `no_orthogonal_topEigenvectors` (the negation of the
+  mutant "there are two orthogonal nonzero eigenvectors for `‖T‖`", for every pair, not only
+  pairs containing `v₀`); `not_negative_gapBound` against `negative_gapBound_of_ds_zero` (the
+  mutant "some `δ < 0` bounds `T` on `v₀ᗮ`" is false for `SU(2)` with `ds ≠ 0` and true in the
+  one-point model `ds = 0`, so this control tells the two apart);
+  `avgOp_eq_realTemporalTransfer_zero` and `realTemporalTransfer_zero_groundState` (at `β = 0`
+  the operator is the rank-one averaging operator, the constant state is the ground state and
+  `δ = 0` works); `realTemporalTransfer_ne_zeroCoupling` (for `SU(2)`, `ds ≠ 0`, `β > 0` the
+  operator is not that rank-one operator); `slice_subsingleton_of_ds_zero` (the degenerate
+  model, see below); and examples at `N = 2`, `ds = 3`, `L = 4`, at `β = 1` and at `β = -1`.
 
 ## Why this matters
 
@@ -93,9 +104,13 @@ statement here also covers `β < 0`.
 * **Degenerate cases.** For `ds = 0` the torus has no edges and the slice space is one point
   (`slice_subsingleton_of_ds_zero`); for `N ≤ 1` the gauge group is one point
   (`WilsonTransferL2Real.gaugeGroup_zero_subsingleton`, `…_one_subsingleton`). In both cases
-  real `L²` is one-dimensional and the statement is about a positive scalar, with `δ = 0`
-  possible. The content is at `N ≥ 2`, `ds ≥ 1`; the examples instantiate `N = 2`, `ds = 3`,
-  `L = 4`.
+  real `L²` is one-dimensional and the statement is about a positive scalar: `v₀ᗮ = {0}`, so
+  the gap clause holds for every `δ`, even a negative one (`negative_gapBound_of_ds_zero`, for
+  `ds = 0` and the constant state). Non-degeneracy is proved here only for `SU(2)` with `ds ≠ 0`
+  and any `L ≠ 0` (`realSliceState_not_line`, `exists_ne_zero_inner_eq_zero`,
+  `temporalSlice_groundState_gap_nonvacuous`); that covers the examples at `N = 2`, `ds = 3`,
+  `L = 4`. For `N ≥ 3` with `ds ≥ 1` it is expected by the same argument, from a non-identity
+  element of `SU(N)`, but it is not proved here.
 * **The ground state is not identified.** At `β = 0` it is the constant state
   (`realTemporalTransfer_zero_groundState`). At `β ≠ 0` nothing here says what `v₀` is, in
   particular not whether it is the constant state, and `‖T‖` has no closed form here.
@@ -404,8 +419,11 @@ theorem not_uniformBound_without_orthogonality (β : ℝ) :
   rw [hv, norm_smul, h1, norm_norm, mul_one, mul_one] at h
   linarith
 
-/-- **Control: there is no second ground state.** For the unit, almost-everywhere positive
-ground state `v₀`, no nonzero eigenvector for `‖T‖` is orthogonal to `v₀`. -/
+/-- **Corollary of simplicity: no ground state orthogonal to `v₀`.** For the unit,
+almost-everywhere positive ground state `v₀`, no nonzero eigenvector for `‖T‖` is orthogonal to
+`v₀`. This restates the simplicity clause of `temporalSlice_groundState` and cannot fail
+independently of it, so it is not a control; the control for this clause is
+`no_orthogonal_topEigenvectors`. -/
 theorem no_second_groundState (β : ℝ) :
     ∃ v₀ : RealSliceState N ds L, ‖v₀‖ = 1 ∧
       realTemporalTransfer N ds L β v₀ = ‖realTemporalTransfer N ds L β‖ • v₀ ∧
@@ -420,6 +438,24 @@ theorem no_second_groundState (β : ℝ) :
   have hc : c = 0 := by simpa using horth
   rw [hc, zero_smul] at hw0
   exact hw0 rfl
+
+/-- **Control: no two orthogonal ground states**, at every real `β`. This is the negation of the
+mutant "there are nonzero eigenvectors `v`, `w` for `‖T‖` with `⟪v, w⟫ = 0`", for every pair,
+not only pairs containing the Jentzsch vector `v₀`. Proof: by simplicity `v = a • v₀` and
+`w = b • v₀` with `a, b ≠ 0`, and then `⟪v, w⟫ = a b ‖v₀‖² = a b ≠ 0`. -/
+theorem no_orthogonal_topEigenvectors (β : ℝ) :
+    ¬ ∃ v w : RealSliceState N ds L,
+      realTemporalTransfer N ds L β v = ‖realTemporalTransfer N ds L β‖ • v ∧ v ≠ 0 ∧
+      w ≠ 0 ∧ ⟪v, w⟫_ℝ = 0 ∧
+      realTemporalTransfer N ds L β w = ‖realTemporalTransfer N ds L β‖ • w := by
+  rintro ⟨v, w, hv, hv0, hw0, horth, hw⟩
+  obtain ⟨v₀, h1, -, -, hsimple, -⟩ := temporalSlice_groundState N ds L β
+  obtain ⟨a, rfl⟩ := hsimple v hv
+  obtain ⟨b, rfl⟩ := hsimple w hw
+  rw [inner_smul_left, inner_smul_right, real_inner_self_eq_norm_sq, h1] at horth
+  have ha : a ≠ 0 := by rintro rfl; exact hv0 (zero_smul _ _)
+  have hb : b ≠ 0 := by rintro rfl; exact hw0 (zero_smul _ _)
+  simp [ha, hb] at horth
 
 end GroundState
 
@@ -495,6 +531,141 @@ theorem realTemporalTransfer_ne_zeroCoupling (ds L : ℕ) [NeZero L] [NeZero ds]
 
 end NonDegeneracy
 
+/-! ## The gap clause is not vacuous (`SU(2)`, `ds ≠ 0`); it is vacuous at `ds = 0` -/
+
+section GapContent
+
+variable (ds L : ℕ) [NeZero L] [NeZero ds]
+
+omit [NeZero L] in
+/-- The `SU(2)` center slice (every link `-1`) is not the identity slice once the torus has an
+edge (`ds ≠ 0`). -/
+theorem centerSlice_ne_one : centerSlice ds L ≠ (1 : Slice 2 ds L) := by
+  intro h
+  obtain ⟨e⟩ : Nonempty (Edge ds L) := inferInstance
+  have h2 := congrArg (fun g : GaugeGroup 2 => ((g : Matrix (Fin 2) (Fin 2) ℂ) 0 0))
+    (congrFun h e)
+  simp [centerSlice] at h2
+  norm_num at h2
+
+/-- **Real `L²` of the `SU(2)` slice space is not a line** (`ds ≠ 0`, any `L ≠ 0`): no single
+vector has every state as a real multiple. Proof: the identity slice and the center slice have
+disjoint open neighbourhoods `u`, `u'`, both of positive Haar measure; if both indicators were
+multiples of one vector `v`, then `b • 1_u = a • 1_{u'}` almost everywhere, a point of `u' \ u`
+forces `a = 0`, and then `1_u = a • v = 0`, against `μ u > 0`. -/
+theorem realSliceState_not_line :
+    ¬ ∃ v : RealSliceState 2 ds L, ∀ w : RealSliceState 2 ds L, ∃ a : ℝ, w = a • v := by
+  rintro ⟨v, hdecomp⟩
+  have : (suHaar 2).IsOpenPosMeasure := by unfold suHaar; infer_instance
+  obtain ⟨u, u', hu, hu', h1u, hcu', huu'⟩ := t2_separation (centerSlice_ne_one ds L).symm
+  have hμu : configMeasure 2 (Edge ds L) u ≠ 0 :=
+    (hu.measure_pos (configMeasure 2 (Edge ds L)) ⟨_, h1u⟩).ne'
+  have hμu' : configMeasure 2 (Edge ds L) u' ≠ 0 :=
+    (hu'.measure_pos (configMeasure 2 (Edge ds L)) ⟨_, hcu'⟩).ne'
+  let fA : RealSliceState 2 ds L :=
+    indicatorConstLp 2 hu.measurableSet (measure_ne_top _ u) (1 : ℝ)
+  let fB : RealSliceState 2 ds L :=
+    indicatorConstLp 2 hu'.measurableSet (measure_ne_top _ u') (1 : ℝ)
+  have eA : (fA : Slice 2 ds L → ℝ) =ᵐ[configMeasure 2 (Edge ds L)]
+      u.indicator fun _ => (1 : ℝ) := indicatorConstLp_coeFn
+  have eB : (fB : Slice 2 ds L → ℝ) =ᵐ[configMeasure 2 (Edge ds L)]
+      u'.indicator fun _ => (1 : ℝ) := indicatorConstLp_coeFn
+  obtain ⟨a, ha⟩ := hdecomp fA
+  obtain ⟨b, hb⟩ := hdecomp fB
+  have hAB : b • fA = a • fB := by rw [ha, hb, smul_smul, smul_smul, mul_comm]
+  have hae : ∀ᵐ U ∂configMeasure 2 (Edge ds L),
+      b * u.indicator (fun _ => (1 : ℝ)) U = a * u'.indicator (fun _ => (1 : ℝ)) U := by
+    filter_upwards [Lp.coeFn_smul b fA, Lp.coeFn_smul a fB, eA, eB] with U h1 h2 h3 h4
+    have hU := congrArg (fun g : RealSliceState 2 ds L => (g : Slice 2 ds L → ℝ) U) hAB
+    rw [h1, h2, Pi.smul_apply, Pi.smul_apply, h3, h4, smul_eq_mul, smul_eq_mul] at hU
+    exact hU
+  obtain ⟨W, hWu', hW⟩ :=
+    Measure.exists_mem_of_measure_ne_zero_of_ae hμu' (ae_restrict_of_ae hae)
+  have hWu : W ∉ u := Set.disjoint_right.mp huu' hWu'
+  rw [Set.indicator_of_mem hWu', Set.indicator_of_notMem hWu, mul_one, mul_zero] at hW
+  have hfA : fA = 0 := by rw [ha, ← hW, zero_smul]
+  have hz : ∀ᵐ U ∂configMeasure 2 (Edge ds L), u.indicator (fun _ => (1 : ℝ)) U = 0 := by
+    filter_upwards [eA, Lp.coeFn_zero ℝ 2 (configMeasure 2 (Edge ds L))] with U h3 h0
+    rw [← h3, hfA, h0]
+    rfl
+  obtain ⟨X, hXu, hX⟩ :=
+    Measure.exists_mem_of_measure_ne_zero_of_ae hμu (ae_restrict_of_ae hz)
+  rw [Set.indicator_of_mem hXu] at hX
+  exact one_ne_zero hX
+
+/-- **Every vector has a nonzero orthogonal vector** in real `L²` of the `SU(2)` slice space
+(`ds ≠ 0`). Otherwise every `w` would equal `(⟪v₀, w⟫ / ‖v₀‖²) • v₀`, against
+`realSliceState_not_line`. -/
+theorem exists_ne_zero_inner_eq_zero (v₀ : RealSliceState 2 ds L) :
+    ∃ w : RealSliceState 2 ds L, w ≠ 0 ∧ ⟪v₀, w⟫_ℝ = 0 := by
+  by_contra hcon
+  push Not at hcon
+  apply realSliceState_not_line ds L
+  refine ⟨v₀, fun w => ⟨⟪v₀, w⟫_ℝ / ‖v₀‖ ^ 2, ?_⟩⟩
+  by_contra hne
+  apply hcon _ (sub_ne_zero.mpr hne)
+  rw [inner_sub_right, inner_smul_right, real_inner_self_eq_norm_sq]
+  rcases eq_or_ne v₀ 0 with rfl | hv
+  · simp
+  · have : ‖v₀‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hv)
+    field_simp
+    ring
+
+/-- **The ground state with a gap clause that has content** (`SU(2)`, `ds ≠ 0`, every `L ≠ 0`,
+every real `β`). There is a unit, almost-everywhere positive eigenvector `v₀` for `‖T‖` and a
+nonzero state `w` orthogonal to it with `‖T w‖ < ‖T‖ ‖w‖`. So the bound on `v₀ᗮ` in
+`temporalSlice_groundState` is not satisfied vacuously by `v₀ᗮ = {0}`. -/
+theorem temporalSlice_groundState_gap_nonvacuous (β : ℝ) :
+    ∃ v₀ : RealSliceState 2 ds L, ‖v₀‖ = 1 ∧
+      realTemporalTransfer 2 ds L β v₀ = ‖realTemporalTransfer 2 ds L β‖ • v₀ ∧
+      (∀ᵐ U ∂configMeasure 2 (Edge ds L), 0 < v₀ U) ∧
+      ∃ w : RealSliceState 2 ds L, w ≠ 0 ∧ ⟪v₀, w⟫_ℝ = 0 ∧
+        ‖realTemporalTransfer 2 ds L β w‖ < ‖realTemporalTransfer 2 ds L β‖ * ‖w‖ := by
+  obtain ⟨v₀, h1, hv, hpos, -, δ, -, hδ, hw⟩ := temporalSlice_groundState 2 ds L β
+  obtain ⟨w, hw0, horth⟩ := exists_ne_zero_inner_eq_zero ds L v₀
+  exact ⟨v₀, h1, hv, hpos, w, hw0, horth,
+    (hw w horth).trans_lt (mul_lt_mul_of_pos_right hδ (norm_pos_iff.mpr hw0))⟩
+
+/-- **Control: a negative `δ` is impossible** (`SU(2)`, `ds ≠ 0`, every real `β`). For no vector
+`v₀` does some `δ < 0` satisfy `‖T w‖ ≤ δ ‖w‖` on all of `v₀ᗮ`, because `v₀ᗮ` contains a nonzero
+`w`. The same mutant is true at `ds = 0` (`negative_gapBound_of_ds_zero`), so this control
+separates the non-degenerate case from the one-point model. -/
+theorem not_negative_gapBound (β : ℝ) :
+    ¬ ∃ v₀ : RealSliceState 2 ds L, ∃ δ : ℝ, δ < 0 ∧
+      ∀ w : RealSliceState 2 ds L, ⟪v₀, w⟫_ℝ = 0 →
+        ‖realTemporalTransfer 2 ds L β w‖ ≤ δ * ‖w‖ := by
+  rintro ⟨v₀, δ, hδ, hw⟩
+  obtain ⟨w, hw0, horth⟩ := exists_ne_zero_inner_eq_zero ds L v₀
+  have h := hw w horth
+  have hpos : 0 < ‖w‖ := norm_pos_iff.mpr hw0
+  nlinarith [norm_nonneg (realTemporalTransfer 2 ds L β w)]
+
+end GapContent
+
+/-- **Degenerate model: the gap clause is vacuous at `ds = 0`** (every `N`, every real `β`).
+The slice space is one point (`slice_subsingleton_of_ds_zero`), so every state orthogonal to the
+constant state is zero, and the bound on that orthogonal complement holds even with `δ = -1`.
+This is the model in which the mutant refuted by `not_negative_gapBound` is true. -/
+theorem negative_gapBound_of_ds_zero (N L : ℕ) [NeZero L] (β : ℝ) :
+    ∃ v₀ : RealSliceState N 0 L, ‖v₀‖ = 1 ∧ ∃ δ : ℝ, δ < 0 ∧
+      ∀ w : RealSliceState N 0 L, ⟪v₀, w⟫_ℝ = 0 →
+        ‖realTemporalTransfer N 0 L β w‖ ≤ δ * ‖w‖ := by
+  refine ⟨realOne N 0 L, norm_realOne N 0 L, -1, by norm_num, fun w hw => ?_⟩
+  have hw0 : w = 0 := by
+    have hone : JentzschControls.oneL2 (configMeasure N (Edge 0 L)) = realOne N 0 L := rfl
+    rw [← hone, JentzschControls.inner_oneL2] at hw
+    have := slice_subsingleton_of_ds_zero (N := N) (L := L)
+    have hconst : ∀ U : Slice N 0 L, w U = w 1 := fun U => congrArg _ (Subsingleton.elim U 1)
+    have hint : ∫ U, w U ∂configMeasure N (Edge 0 L) = w 1 := by
+      rw [integral_congr_ae (Filter.Eventually.of_forall hconst), integral_const, probReal_univ,
+        one_smul]
+    rw [hint] at hw
+    rw [Lp.eq_zero_iff_ae_eq_zero]
+    exact Filter.Eventually.of_forall fun U => by
+      rw [hconst U, hw]
+      rfl
+  rw [hw0, map_zero, norm_zero, mul_zero]
+
 /-! ## Checks, concrete instances and kernel guards -/
 
 #check @temporalKernelCM
@@ -548,6 +719,31 @@ example : realTemporalTransfer 2 3 4 1 ≠ realTemporalTransfer 2 3 4 0 :=
 /-- The degenerate model has a one-point slice space. -/
 example : Subsingleton (Slice 2 0 4) := slice_subsingleton_of_ds_zero
 
+/-- The gap clause at `N = 2`, `ds = 3`, `L = 4` has content at `β = 1` and at `β = -1`: some
+nonzero state orthogonal to the ground state is damped strictly below `‖T‖`. -/
+example : (∃ v₀ : RealSliceState 2 3 4, ‖v₀‖ = 1 ∧
+      ∃ w : RealSliceState 2 3 4, w ≠ 0 ∧ ⟪v₀, w⟫_ℝ = 0 ∧
+        ‖realTemporalTransfer 2 3 4 1 w‖ < ‖realTemporalTransfer 2 3 4 1‖ * ‖w‖) ∧
+    (∃ v₀ : RealSliceState 2 3 4, ‖v₀‖ = 1 ∧
+      ∃ w : RealSliceState 2 3 4, w ≠ 0 ∧ ⟪v₀, w⟫_ℝ = 0 ∧
+        ‖realTemporalTransfer 2 3 4 (-1) w‖ < ‖realTemporalTransfer 2 3 4 (-1)‖ * ‖w‖) := by
+  constructor
+  · obtain ⟨v₀, h1, -, -, hw⟩ := temporalSlice_groundState_gap_nonvacuous 3 4 1
+    exact ⟨v₀, h1, hw⟩
+  · obtain ⟨v₀, h1, -, -, hw⟩ := temporalSlice_groundState_gap_nonvacuous 3 4 (-1)
+    exact ⟨v₀, h1, hw⟩
+
+/-- The negative-`δ` mutant is false at `N = 2`, `ds = 3`, `L = 4` and true at `ds = 0`. -/
+example : (¬ ∃ v₀ : RealSliceState 2 3 4, ∃ δ : ℝ, δ < 0 ∧
+      ∀ w : RealSliceState 2 3 4, ⟪v₀, w⟫_ℝ = 0 →
+        ‖realTemporalTransfer 2 3 4 1 w‖ ≤ δ * ‖w‖) ∧
+    (∃ v₀ : RealSliceState 2 0 4, ∃ δ : ℝ, δ < 0 ∧
+      ∀ w : RealSliceState 2 0 4, ⟪v₀, w⟫_ℝ = 0 →
+        ‖realTemporalTransfer 2 0 4 1 w‖ ≤ δ * ‖w‖) := by
+  refine ⟨not_negative_gapBound 3 4 1, ?_⟩
+  obtain ⟨v₀, -, h⟩ := negative_gapBound_of_ds_zero 2 4 1
+  exact ⟨v₀, h⟩
+
 assert_no_sorry temporalTransfer_eq_kernelOperator
 assert_no_sorry temporalTransfer_isCompactOperator
 assert_no_sorry realTemporalTransfer_isCompactOperator
@@ -561,6 +757,12 @@ assert_no_sorry no_second_groundState
 assert_no_sorry avgOp_eq_realTemporalTransfer_zero
 assert_no_sorry realTemporalTransfer_zero_groundState
 assert_no_sorry realTemporalTransfer_ne_zeroCoupling
+assert_no_sorry no_orthogonal_topEigenvectors
+assert_no_sorry realSliceState_not_line
+assert_no_sorry exists_ne_zero_inner_eq_zero
+assert_no_sorry temporalSlice_groundState_gap_nonvacuous
+assert_no_sorry not_negative_gapBound
+assert_no_sorry negative_gapBound_of_ds_zero
 
 assert_pure_kernel temporalKernelCM
 assert_pure_kernel temporalKernelCM_apply
@@ -597,6 +799,13 @@ assert_pure_kernel avgOp_eq_realTemporalTransfer_zero
 assert_pure_kernel realTemporalTransfer_zero_groundState
 assert_pure_kernel inner_realOne_realTemporalTransfer_realOne
 assert_pure_kernel realTemporalTransfer_ne_zeroCoupling
+assert_pure_kernel no_orthogonal_topEigenvectors
+assert_pure_kernel centerSlice_ne_one
+assert_pure_kernel realSliceState_not_line
+assert_pure_kernel exists_ne_zero_inner_eq_zero
+assert_pure_kernel temporalSlice_groundState_gap_nonvacuous
+assert_pure_kernel not_negative_gapBound
+assert_pure_kernel negative_gapBound_of_ds_zero
 
 #print axioms temporalTransfer_isCompactOperator
 #print axioms realTemporalTransfer_isPositivityImproving
@@ -606,5 +815,10 @@ assert_pure_kernel realTemporalTransfer_ne_zeroCoupling
 #print axioms no_second_groundState
 #print axioms realTemporalTransfer_zero_groundState
 #print axioms realTemporalTransfer_ne_zeroCoupling
+#print axioms no_orthogonal_topEigenvectors
+#print axioms realSliceState_not_line
+#print axioms temporalSlice_groundState_gap_nonvacuous
+#print axioms not_negative_gapBound
+#print axioms negative_gapBound_of_ds_zero
 
 end PhysProof.WilsonTemporalGroundState
