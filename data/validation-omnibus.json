@@ -1,16 +1,16 @@
 {
-  "generated": "2026-11-19T03:42:37.587636+00:00",
+  "generated": "2026-11-19T05:55:13.706614+00:00",
   "module": "PhysProof/Validation/Omnibus.lean",
-  "registered_predictions": 254,
-  "registered_refutations": 92,
-  "registered_band_claims": 61,
+  "registered_predictions": 258,
+  "registered_refutations": 93,
+  "registered_band_claims": 62,
   "skipped_predictions": [],
   "experiments_total": 373,
-  "experiments_covered": 263,
-  "experiments_uncovered": 110,
-  "coverage_pct": 70.5,
+  "experiments_covered": 266,
+  "experiments_uncovered": 107,
+  "coverage_pct": 71.3,
   "uncovered_by_reason": {
-    "no TestablePrediction instance": 106,
+    "no TestablePrediction instance": 103,
     "refutation-only": 4
   },
   "uncovered": [
@@ -155,11 +155,6 @@
       "reason": "refutation-only"
     },
     {
-      "lean_def": "ckm_vud",
-      "source_file": "CPViolationTest.lean",
-      "reason": "no TestablePrediction instance"
-    },
-    {
       "lean_def": "ckm_vus",
       "source_file": "CPViolationTest.lean",
       "reason": "no TestablePrediction instance"
@@ -277,16 +272,6 @@
     {
       "lean_def": "entanglement_distance",
       "source_file": "TeleportationTest.lean",
-      "reason": "no TestablePrediction instance"
-    },
-    {
-      "lean_def": "sat3_sat_count_n60_a55",
-      "source_file": "SATHardnessTest.lean",
-      "reason": "no TestablePrediction instance"
-    },
-    {
-      "lean_def": "sat3_sat_count_n60_a70",
-      "source_file": "SATHardnessTest.lean",
       "reason": "no TestablePrediction instance"
     },
     {
@@ -599,6 +584,7 @@
     "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
     "PhysProof/Validation/ParticlePhysics/BellTest.lean",
     "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+    "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
     "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
     "PhysProof/Validation/ParticlePhysics/CPViolationTest.lean",
     "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
@@ -614,6 +600,7 @@
     "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
     "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
     "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean",
+    "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
     "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
     "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
     "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
@@ -647,6 +634,7 @@
     "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
     "PhysProof/Validation/QuantumSpeedLimitTest.lean",
     "PhysProof/Validation/SATHardnessTest.lean",
+    "PhysProof/Validation/SATPopperCellBinomial.lean",
     "PhysProof/Validation/SolarComputeTest.lean",
     "PhysProof/Validation/StacksLabelFidelityTest.lean",
     "PhysProof/Validation/UltimateLaptopTest.lean",
@@ -1417,6 +1405,13 @@
       "measurement": "storz_chsh"
     },
     {
+      "theorem": "CKMVudNeutron.ckmVudNeutronTest_consistent",
+      "alpha": "CKMVudNeutron.CKMVudNeutronTest",
+      "file": "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
+      "line": 536,
+      "measurement": "ckm_vud"
+    },
+    {
       "theorem": "baseTest_consistent",
       "alpha": "BaseQMRatioTest",
       "file": "PhysProof/Validation/ParticlePhysics/CPTTest.lean",
@@ -1660,6 +1655,13 @@
       "file": "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean",
       "line": 672,
       "measurement": "neutron_lifetime"
+    },
+    {
+      "theorem": "positroniumOrderAlpha4Test_consistent",
+      "alpha": "PositroniumOrderAlpha4Test",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 428,
+      "measurement": "positronium_1s_2s_fee1993"
     },
     {
       "theorem": "proton_mass_supports_gap",
@@ -2348,6 +2350,20 @@
       "measurement": "sat3_sat_fraction_n60_a55"
     },
     {
+      "theorem": "SatPopperCell.sat3PopperCellTest_consistent",
+      "alpha": "SatPopperCell.Sat3PopperCellTest",
+      "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "line": 571,
+      "measurement": "sat3_sat_count_n60_a70"
+    },
+    {
+      "theorem": "SatPopperCell.sat3TailBandN60A55Test_consistent",
+      "alpha": "SatPopperCell.Sat3TailBandN60A55Test",
+      "file": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "line": 643,
+      "measurement": "sat3_sat_count_n60_a55"
+    },
+    {
       "theorem": "biosphere_consistent_below_sun_ceiling",
       "alpha": "Biosphere_Below_Sun_Compute_Ceiling",
       "file": "PhysProof/Validation/SolarComputeTest.lean",
@@ -2922,6 +2938,14 @@
       "line": 222
     },
     {
+      "theorem": "positronium_alpha4_not_consistent_at_1e6",
+      "measurement": "positronium_1s_2s_fee1993",
+      "bound": "(Set.Icc ((positroniumPrediction_1s_2s_alpha4 * (1 - 1 / 10 ^ 6) : ℚ) : ℝ)\n        ((positroniumPrediction_1s_2s_alpha4 * (1 + 1 / 10 ^ 6) : ℚ) : ℝ))",
+      "module": "PhysProof.Validation.ParticlePhysics.PositroniumOrderAlphaFour",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 469
+    },
+    {
       "theorem": "massless_up_quark_falsified",
       "measurement": "up_quark_mass",
       "bound": "(Set.Icc (-1/10 : ℝ) (1/10))",
@@ -3482,6 +3506,14 @@
       "module": "PhysProof.Validation.ParticlePhysics.NeutrinoTest",
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
       "line": 313
+    },
+    {
+      "theorem": "positronium_alpha4_consistent_at_hydrogen_tolerance",
+      "measurement": "positronium_1s_2s_fee1993",
+      "bound": "(Set.Icc ((positroniumPrediction_1s_2s_alpha4 * (1 - bohrTolerance) : ℚ) : ℝ)\n        ((positroniumPrediction_1s_2s_alpha4 * (1 + bohrTolerance) : ℚ) : ℝ))",
+      "module": "PhysProof.Validation.ParticlePhysics.PositroniumOrderAlphaFour",
+      "file": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "line": 437
     },
     {
       "theorem": "hydrogen_1s_2s_consistent_with_rydberg",
