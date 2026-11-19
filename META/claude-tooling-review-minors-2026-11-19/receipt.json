@@ -1,0 +1,321 @@
+{
+ "task": "claude-tooling-review-minors-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/tooling-review-minors-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "tooling fix (DIRECTIVES.md s837 level-2 infrastructure); no Lean",
+ "summary": "Three reviewer minors closed. (1) scripts/lint-name-existence.py refuses a --report that is empty or names an existing directory (not a symlink) with argparse exit 2 before the scan; base ran the full scan then died with IsADirectoryError, exit 1. Exit-code docstring and --json help reworded. (2) tests/test-emit-stderr-robustness.py starts every run through a wrapper that first checks for a /tmp marker for its own PID and, if one exists, leaves it alone and reruns on a new PID; the old mtime rule deleted a stale marker whose PID came round in a touching run. (3) the _content_for docstring in scripts/generate-celebration-svg.py now matches the code (caption drawn at every level and viewport, not in --explain; three kinds of caption line). No finding, count, stored byte or valid-input exit code changed.",
+ "targets": [
+  {
+   "target": "Refuse a --report that names a directory or is empty, before the scan; fix the exit-code docstring and the --json help",
+   "status": "done",
+   "where": "scripts/lint-name-existence.py main() and module docstring; tests/test-name-existence-scan-json.py (3 new cases, --verbose reading of before-the-scan)"
+  },
+  {
+   "target": "Restore any pre-existing /tmp marker in the emit-stderr test",
+   "status": "done, by a stronger route: a pre-existing marker is never touched (no restore needed), its PID is skipped",
+   "where": "tests/test-emit-stderr-robustness.py Run, wrapper_source, take_run_marker, StaleMarkerIsLeftAlone"
+  },
+  {
+   "target": "Reword the svg caption docs only where they are verifiably false",
+   "status": "done for scripts/generate-celebration-svg.py _content_for docstring; docs/PLAIN-LANGUAGE-PROTOCOL.md:81 not edited (not in this claim's registry scopes; assessed imprecise, not false; see limitations)",
+   "where": "scripts/generate-celebration-svg.py:35-49"
+  }
+ ],
+ "files": [
+  {
+   "path": "scripts/lint-name-existence.py",
+   "sha256": "e0a53d79446edc9b23e0de80f64da31ecfe79d3e874519485d3f9212257468de",
+   "lines": 1471
+  },
+  {
+   "path": "tests/test-name-existence-scan-json.py",
+   "sha256": "c45122fa77d59317fd287d2384b693862d5103cafd085e128983eb6d042a8328",
+   "lines": 266
+  },
+  {
+   "path": "tests/test-emit-stderr-robustness.py",
+   "sha256": "63604e13451f7eb2e7aa6e41ed5198139940cc1b33130613542eb8a7578bb0b7",
+   "lines": 557
+  },
+  {
+   "path": "scripts/generate-celebration-svg.py",
+   "sha256": "f742a502ee4bd9ed8cd48d68d93f6633bf17d806f0a147d59fb32084189cce56",
+   "lines": 145
+  },
+  {
+   "path": "META/claude-tooling-review-minors-2026-11-19/lint-mutation-control.py",
+   "sha256": "c14005c271a9d28f83524ab4e268530a10773e24f1b92b1d7ec70ae7af17598b",
+   "lines": 180
+  },
+  {
+   "path": "META/claude-tooling-review-minors-2026-11-19/emit-marker-control.py",
+   "sha256": "68cc8962474a473c8a2c05677077e02fd87441e41f0dd2914258f9a791b7a5aa",
+   "lines": 185
+  },
+  {
+   "path": "META/claude-tooling-review-minors-2026-11-19/svg-docstring-check.py",
+   "sha256": "3006db77c9f0d2d7f4c7d7d9dde06af4419df6861985bd4680b1a1c053b951d1",
+   "lines": 163
+  }
+ ],
+ "checks": [
+  {
+   "label": "BEFORE (base 2bba46ffd): --report names an existing directory",
+   "command": "python3 scripts/lint-name-existence.py --summary --verbose --report $PWD/.scratch-work/dirreport",
+   "exit_code": 1,
+   "output_tail": "  indexed 219843 tokens from 2093 implementation files\n...\nIsADirectoryError: [Errno 21] Is a directory: '/home/mischa/projects/PhysProof-worktrees/claude-tooling-review-minors-2026-11-19/.scratch-work/dirreport.ad6w2o6b.tmp' -> '/home/mischa/projects/PhysProof-worktrees/claude-tooling-review-minors-2026-11-19/.scratch-work/dirreport'\npython3 scripts/lint-name-existence.py --summary --verbose --report   7.01s user 0.90s system 99% cpu 7.956 total"
+  },
+  {
+   "label": "BEFORE (base 2bba46ffd): --report is an empty string",
+   "command": "python3 scripts/lint-name-existence.py --summary --verbose --report ''",
+   "exit_code": 1,
+   "output_tail": "  indexed 219843 tokens from 2093 implementation files\n...\nIsADirectoryError: [Errno 21] Is a directory: '/home/mischa/projects/PhysProof-worktrees/claude-tooling-review-minors-2026-11-19.jevgrfwu.tmp' -> '/home/mischa/projects/PhysProof-worktrees/claude-tooling-review-minors-2026-11-19'\npython3 scripts/lint-name-existence.py --summary --verbose --report ''  7.01s user 0.89s system 100% cpu 7.865 total"
+  },
+  {
+   "label": "BEFORE (base test file): emit-stderr test, with /tmp marker snapshots around it",
+   "command": "python3 tests/test-emit-stderr-robustness.py  (worktree at base, before any edit)",
+   "exit_code": 0,
+   "output_tail": "Ran 4 tests in 17.113s\n\nOK\npython3 tests/test-emit-stderr-robustness.py  1.68s user 0.50s system 12% cpu 17.156 total\n36 markers before, 36 after, set unchanged (no PID collision occurred; the defect is latent, reproduced by emit-marker-control.py)"
+  },
+  {
+   "label": "py_compile edited scripts and tests",
+   "command": "python3 -m py_compile scripts/lint-name-existence.py scripts/generate-celebration-svg.py tests/test-name-existence-scan-json.py tests/test-emit-stderr-robustness.py META/claude-tooling-review-minors-2026-11-19/lint-mutation-control.py META/claude-tooling-review-minors-2026-11-19/emit-marker-control.py META/claude-tooling-review-minors-2026-11-19/svg-docstring-check.py && echo ok",
+   "exit_code": 0,
+   "seconds": 0.0,
+   "output_tail": "ok"
+  },
+  {
+   "label": "name-existence test, after (fixed script)",
+   "command": "python3 tests/test-name-existence-scan-json.py -v",
+   "exit_code": 0,
+   "seconds": 16.0,
+   "output_tail": "test_empty_report_is_refused_before_the_scan (__main__.NameExistenceScanJsonTests.test_empty_report_is_refused_before_the_scan) ... ok\ntest_existing_directory_report_is_refused_before_the_scan (__main__.NameExistenceScanJsonTests.test_existing_directory_report_is_refused_before_the_scan) ... ok\ntest_exit_status_is_unchanged_by_the_output_mode (__main__.NameExistenceScanJsonTests.test_exit_status_is_unchanged_by_the_output_mode) ... ok\ntest_json_counts_equal_the_summary_line (__main__.NameExistenceScanJsonTests.test_json_counts_equal_the_summary_line) ... ok\ntest_json_stdout_is_the_report_object (__main__.NameExistenceScanJsonTests.test_json_stdout_is_the_report_object) ... ok\ntest_missing_report_directory_is_refused_before_the_scan (__main__.NameExistenceScanJsonTests.test_missing_report_directory_is_refused_before_the_scan) ... ok\ntest_report_flag_leaves_the_tracked_report_untouched (__main__.NameExistenceScanJsonTests.test_report_flag_leaves_the_tracked_report_untouched) ... ok\ntest_summary_line_matches_its_own_report (__main__.NameExistenceScanJsonTests.test_summary_line_matches_its_own_report) ... ok\ntest_symlink_to_a_directory_is_still_accepted (__main__.NameExistenceScanJsonTests.test_symlink_to_a_directory_is_still_accepted) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 15.932s\n\nOK"
+  },
+  {
+   "label": "name-existence test, before (base test file on the base script)",
+   "command": "NAME_EXISTENCE_LINT_SCRIPT=/home/mischa/projects/PhysProof-worktrees/claude-tooling-review-minors-2026-11-19/.scratch-work/lne-mutants/M1-base-script/scripts/lint-name-existence.py python3 .scratch-work/base-tests/tests/test-name-existence-scan-json.py -v",
+   "exit_code": 0,
+   "seconds": 16.1,
+   "output_tail": "test_json_counts_equal_the_summary_line (__main__.NameExistenceScanJsonTests.test_json_counts_equal_the_summary_line) ... ok\ntest_json_stdout_is_the_report_object (__main__.NameExistenceScanJsonTests.test_json_stdout_is_the_report_object) ... ok\ntest_missing_report_directory_is_refused_before_the_scan (__main__.NameExistenceScanJsonTests.test_missing_report_directory_is_refused_before_the_scan) ... ok\ntest_report_flag_leaves_the_tracked_report_untouched (__main__.NameExistenceScanJsonTests.test_report_flag_leaves_the_tracked_report_untouched) ... ok\ntest_summary_line_matches_its_own_report (__main__.NameExistenceScanJsonTests.test_summary_line_matches_its_own_report) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 16.065s\n\nOK"
+  },
+  {
+   "label": "lint --self-test",
+   "command": "python3 scripts/lint-name-existence.py --self-test",
+   "exit_code": 0,
+   "seconds": 1.7,
+   "output_tail": "  --check-records synthetic test: PASS (['A.in_bc', 'PhysProof.Demo.EmptyPkg', 'PhysProof.Demo.EvilStr.ghost_in_str', 'PhysProof.Demo.GhostMod', 'PhysProof.Demo.RealMod.hsep', 'PhysProof.FakeRoot.lean', 'totally_fabricated_s1059_thm'])\n\n  ALL PASS\n  indexed 219904 tokens from 2093 implementation files"
+  },
+  {
+   "label": "test-lint-records-namespaces (exercises --check-records)",
+   "command": "python3 tests/test-lint-records-namespaces.py",
+   "exit_code": 0,
+   "seconds": 8.2,
+   "output_tail": "----------------------------------------------------------------------\nRan 9 tests in 8.123s\n\nOK (skipped=1)"
+  },
+  {
+   "label": "test-infra-audit-fixes test_lint_name_existence_check_records",
+   "command": "cd tests && python3 -c 'import importlib.util,sys,unittest;s=importlib.util.spec_from_file_location(\"t\",\"test-infra-audit-fixes.py\");m=importlib.util.module_from_spec(s);sys.modules[\"t\"]=m;s.loader.exec_module(m);r=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite([m.HonestyScannerClassifierAndDetectorsTests(\"test_lint_name_existence_check_records\")]));sys.exit(0 if r.wasSuccessful() else 1)'",
+   "exit_code": 0,
+   "seconds": 0.2,
+   "output_tail": "----------------------------------------------------------------------\nRan 1 test in 0.090s\n\nOK"
+  },
+  {
+   "label": "lint mutation controls (M0..M3)",
+   "command": "python3 META/claude-tooling-review-minors-2026-11-19/lint-mutation-control.py --work-dir .scratch-work/lne-mutants --base 2bba46ffd",
+   "exit_code": 0,
+   "seconds": 99.2,
+   "output_tail": "    ],\n    \"as_expected\": true\n  }\n]"
+  },
+  {
+   "label": "lint default-run equivalence vs base (prior worker harness, copied so REPO is this worktree)",
+   "command": "python3 .scratch-work/equiv-harness/mutation-control.py --work-dir .scratch-work/lne-equiv --default-equivalence 2bba46ffd",
+   "exit_code": 0,
+   "seconds": 48.0,
+   "output_tail": "{\n  \"rev\": \"2bba46ffd\",\n  \"all_equal\": true,\n  \"modes\": [\n    {\n      \"mode\": \"--summary\",\n      \"exit_old\": 0,\n      \"exit_new\": 0,\n      \"stdout_sha256_equal\": true,\n      \"report_sha256_equal\": true,\n      \"report_sha256\": \"550a641d9c512b780be563892844c53ae2a21a6a2b6df533b70d0501433de1e8\"\n    },\n    {\n      \"mode\": \"<text>\",\n      \"exit_old\": 0,\n      \"exit_new\": 0,\n      \"stdout_sha256_equal\": true,\n      \"report_sha256_equal\": true,\n      \"report_sha256\": \"550a641d9c512b780be563892844c53ae2a21a6a2b6df533b70d0501433de1e8\"\n    },\n    {\n      \"mode\": \"--summary --strict\",\n      \"exit_old\": 1,\n      \"exit_new\": 1,\n      \"stdout_sha256_equal\": true,\n      \"report_sha256_equal\": true,\n      \"report_sha256\": \"550a641d9c512b780be563892844c53ae2a21a6a2b6df533b70d0501433de1e8\"\n    }\n  ]\n}"
+  },
+  {
+   "label": "tracked .name-existence-report.json sha256 before/after all lint runs",
+   "command": "sha256sum .name-existence-report.json",
+   "exit_code": 0,
+   "output_tail": "c5f78d8eedaf09b179702eb040030fb64d98f7180202738fb7578757d76e2c89\nc5f78d8eedaf09b179702eb040030fb64d98f7180202738fb7578757d76e2c89"
+  },
+  {
+   "label": "/tmp marker snapshot before emit runs",
+   "command": "python3 .scratch-work/marker-snapshot.py .scratch-work/markers-final-before.json",
+   "exit_code": 0,
+   "seconds": 0.0,
+   "output_tail": "36 markers"
+  },
+  {
+   "label": "emit-stderr test, after",
+   "command": "python3 tests/test-emit-stderr-robustness.py",
+   "exit_code": 0,
+   "seconds": 17.0,
+   "output_tail": "test_mutants_are_caught (__main__.MutationControls.test_mutants_are_caught) ... ok\ntest_wrapper_leaves_a_stale_marker_alone (__main__.StaleMarkerIsLeftAlone.test_wrapper_leaves_a_stale_marker_alone) ... ok\ntest_wrapper_without_its_check_would_delete_it (__main__.StaleMarkerIsLeftAlone.test_wrapper_without_its_check_would_delete_it) ... ok\ntest_dead_stderr_reader (__main__.StderrRobustnessContract.test_dead_stderr_reader) ... ok\ntest_live_stderr (__main__.StderrRobustnessContract.test_live_stderr) ... ok\ntest_no_marker_path_in_code_lines (__main__.StderrRobustnessContract.test_no_marker_path_in_code_lines) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 16.978s\n\nOK"
+  },
+  {
+   "label": "emit marker controls (base defect, retry loop)",
+   "command": "python3 META/claude-tooling-review-minors-2026-11-19/emit-marker-control.py --base 2bba46ffd",
+   "exit_code": 0,
+   "seconds": 0.3,
+   "output_tail": "      \"pid\": 3468489,\n      \"returncode\": 0,\n      \"before\": [\n        1515918,\n        50,\n        1794988976082406907\n      ],\n      \"after_run\": [\n        1515918,\n        50,\n        1794988976082406907\n      ],\n      \"removed_by_cleanup\": false,\n      \"exists_after_cleanup\": true\n    },\n    \"as_expected\": true\n  },\n  {\n    \"control\": \"retry: first PID reported taken, case offline_unset_both\",\n    \"expected\": \"check passes, one PID skipped\",\n    \"observed\": {\n      \"fails\": [],\n      \"skipped_pids\": [\n        3468491\n      ],\n      \"pid\": 3468492\n    },\n    \"as_expected\": true\n  },\n  {\n    \"control\": \"retry: first PID reported taken, case stale_marker_ignored\",\n    \"expected\": \"check passes, one PID skipped\",\n    \"observed\": {\n      \"fails\": [],\n      \"skipped_pids\": [\n        3468528\n      ],\n      \"pid\": 3468529\n    },\n    \"as_expected\": true\n  },\n  {\n    \"control\": \"retry: first PID reported taken, case quiet_online\",\n    \"expected\": \"check passes, one PID skipped\",\n    \"observed\": {\n      \"fails\": [],\n      \"skipped_pids\": [\n        3468560\n      ],\n      \"pid\": 3468564\n    },\n    \"as_expected\": true\n  },\n  {\n    \"control\": \"retry: every PID reported taken\",\n    \"expected\": \"RuntimeError after PID_ATTEMPTS tries\",\n    \"observed\": \"every one of 20 PIDs had a marker in /tmp: [3468624, 3468627, 3468630, 3468633, 3468634, 3468635, 3468636, 3468637, 3468638, 3468639, 3468640, 3468641, 3468642,\",\n    \"as_expected\": true\n  }\n]"
+  },
+  {
+   "label": "/tmp marker snapshot after emit runs, compared",
+   "command": "python3 .scratch-work/marker-snapshot.py .scratch-work/markers-final-after.json && cmp .scratch-work/markers-final-before.json .scratch-work/markers-final-after.json && echo \"marker set unchanged (name, inode, size, mtime_ns)\"",
+   "exit_code": 0,
+   "seconds": 0.0,
+   "output_tail": "36 markers\nmarker set unchanged (name, inode, size, mtime_ns)"
+  },
+  {
+   "label": "svg caption test",
+   "command": "python3 tests/test-svg-principle-captions.py",
+   "exit_code": 0,
+   "seconds": 0.4,
+   "output_tail": "----------------------------------------------------------------------\nRan 11 tests in 0.325s\n\nOK"
+  },
+  {
+   "label": "smoke-session-svg --check-generators",
+   "command": "python3 scripts/smoke-session-svg.py --check-generators",
+   "exit_code": 0,
+   "seconds": 5.4,
+   "output_tail": "smoke-session-svg(generators): clean"
+  },
+  {
+   "label": "smoke-session-svg --check-generators --strict",
+   "command": "python3 scripts/smoke-session-svg.py --check-generators --strict",
+   "exit_code": 0,
+   "seconds": 5.1,
+   "output_tail": "smoke-session-svg(generators): clean"
+  },
+  {
+   "label": "svg docstring check (working tree vs base)",
+   "command": "python3 META/claude-tooling-review-minors-2026-11-19/svg-docstring-check.py --base 2bba46ffd --db /home/mischa/projects/PhysProof/.sorry-db --work-dir .scratch-work/svg-check",
+   "exit_code": 0,
+   "seconds": 19.4,
+   "output_tail": "{\n  \"generator_under_test\": \"working tree\",\n  \"sorry_db_entries\": 866,\n  \"caption_classes\": {\n    \"domain textbook principle\": 759,\n    \"no-summary fallback\": 67,\n    \"keyword subject line\": 36,\n    \"info subject line\": 4\n  },\n  \"textbook_domains\": 20,\n  \"missing_target_caption\": \"no plain-language summary yet; the Lean statement is the claim\",\n  \"unknown_domain_caption\": \"no plain-language summary yet; the Lean statement is the claim\",\n  \"classification_ok\": true,\n  \"targets\": [\n    \"inst_CompactSimpleLieGroup\",\n    \"adjointFieldMap_exists\",\n    \"hille_yosida_forward\",\n    \"spectralUnitaryGroup_strong_continuity\",\n    \"scan_loop_step_invariant\",\n    \"regge_parallels_wilson\",\n    \"holonomyGroup\",\n    \"hasIndirectBandGap\",\n    \"SL2C\",\n    \"confinement_iff_center_symmetric\",\n    \"hermiteFunction_x_product_integrable\",\n    \"transferMatrix_largestEigenvalue\",\n    \"zz_not_a_decl_target\"\n  ],\n  \"renders\": 156,\n  \"base_vs_working_tree_output_differences\": 0,\n  \"principle_drawn\": 156,\n  \"explain_payloads\": 156,\n  \"explain_payloads_with_principle\": 0,\n  \"render_ok\": true\n}"
+  },
+  {
+   "label": "svg docstring check, negated control (old-doc mutant, must exit 1)",
+   "command": "python3 META/claude-tooling-review-minors-2026-11-19/svg-docstring-check.py --base 2bba46ffd --db /home/mischa/projects/PhysProof/.sorry-db --work-dir .scratch-work/svg-check-mut --old-doc-mutant",
+   "exit_code": 1,
+   "seconds": 23.7,
+   "output_tail": "{\n  \"generator_under_test\": \"old-doc mutant\",\n  \"sorry_db_entries\": 866,\n  \"caption_classes\": {\n    \"domain textbook principle\": 759,\n    \"no-summary fallback\": 67,\n    \"keyword subject line\": 36,\n    \"info subject line\": 4\n  },\n  \"textbook_domains\": 20,\n  \"missing_target_caption\": \"no plain-language summary yet; the Lean statement is the claim\",\n  \"unknown_domain_caption\": \"no plain-language summary yet; the Lean statement is the claim\",\n  \"classification_ok\": true,\n  \"targets\": [\n    \"inst_CompactSimpleLieGroup\",\n    \"adjointFieldMap_exists\",\n    \"hille_yosida_forward\",\n    \"spectralUnitaryGroup_strong_continuity\",\n    \"scan_loop_step_invariant\",\n    \"regge_parallels_wilson\",\n    \"holonomyGroup\",\n    \"hasIndirectBandGap\",\n    \"SL2C\",\n    \"confinement_iff_center_symmetric\",\n    \"hermiteFunction_x_product_integrable\",\n    \"transferMatrix_largestEigenvalue\",\n    \"zz_not_a_decl_target\"\n  ],\n  \"renders\": 156,\n  \"base_vs_working_tree_output_differences\": 156,\n  \"principle_drawn\": 52,\n  \"explain_payloads\": 156,\n  \"explain_payloads_with_principle\": 156,\n  \"render_ok\": false\n}"
+  }
+ ],
+ "axioms": {},
+ "controls": [
+  {
+   "name": "lint M0-identity",
+   "kind": "identity control on the mirror",
+   "expected": "all tests pass",
+   "observed": "all tests passed; test exit 0; ; as_expected=True"
+  },
+  {
+   "name": "lint M1-base-script",
+   "kind": "mutation (tests/test-name-existence-scan-json.py via NAME_EXISTENCE_LINT_SCRIPT)",
+   "expected": "fails exactly test_empty_report_is_refused_before_the_scan, test_existing_directory_report_is_refused_before_the_scan with '1 != 2'",
+   "observed": "failed test_empty_report_is_refused_before_the_scan, test_existing_directory_report_is_refused_before_the_scan; test exit 1; AssertionError: 1 != 2 : exit 1; stderr tail '^\\n  File \"/home/mischa/projects/PhysProof-worktrees/claude-tooling-review-minors-2026-11-19/.scratch-wo; as_expected=True"
+  },
+  {
+   "name": "lint M2-refusal-after-scan",
+   "kind": "mutation (tests/test-name-existence-scan-json.py via NAME_EXISTENCE_LINT_SCRIPT)",
+   "expected": "fails exactly test_empty_report_is_refused_before_the_scan, test_existing_directory_report_is_refused_before_the_scan with 'the scan started before --report was refused'",
+   "observed": "failed test_empty_report_is_refused_before_the_scan, test_existing_directory_report_is_refused_before_the_scan; test exit 1; AssertionError: <re.Match object; span=(0, 54), match='  indexed 218064 tokens from 2059 implementation > is not None : the scan started before --repo; as_expected=True"
+  },
+  {
+   "name": "lint M3-symlink-refused",
+   "kind": "mutation (tests/test-name-existence-scan-json.py via NAME_EXISTENCE_LINT_SCRIPT)",
+   "expected": "fails exactly test_symlink_to_a_directory_is_still_accepted with '2 != 0'",
+   "observed": "failed test_symlink_to_a_directory_is_still_accepted; test exit 1; AssertionError: 2 != 0 : usage: lint-name-existence.py [-h] [--strict] [--summary] [--json]; as_expected=True"
+  },
+  {
+   "name": "lint default-run equivalence vs base 2bba46ffd",
+   "kind": "differential",
+   "expected": "equal exit codes, stdout bytes and report bytes in --summary, text and --summary --strict modes; equal bytes for --json --strict --report, --check-records --json, --self-test",
+   "observed": "final run (checks list): all_equal true, exit 0/0, 0/0, 1/1, stdout and report bytes equal in each mode (report sha256 550a641d). An earlier manual run, before the test-file edits changed the scanned tree (report 754a2f7c in both), also compared --json --strict --report (stdout 4e312807 on both, exit 1/1), --check-records JOURNAL/session-1061.md --json (c6ea5ba2 on both, exit 0/0) and --self-test (ALL PASS on both)"
+  },
+  {
+   "name": "lint edge inputs, base vs fixed, in one-file mirror roots",
+   "kind": "differential",
+   "expected": "fixed refuses '' and an existing directory with exit 2 before the scan; symlink-to-directory, missing parent and ordinary path behave as base",
+   "observed": "base: '' rc 1 (IsADirectoryError after scan), dir rc 1 (IsADirectoryError after scan), dirlink rc 0 (link replaced by report), missing rc 2, ok rc 0. fixed: '' rc 2 'the path is empty', dir rc 2 'names a directory', no 'indexed' line; dirlink rc 0 (link replaced), missing rc 2, ok rc 0. Unwritable dir: rc 1 PermissionError after the scan (as the new docstring says)"
+  },
+  {
+   "name": "emit StaleMarkerIsLeftAlone.test_wrapper_without_its_check_would_delete_it",
+   "kind": "negated control, in the test file",
+   "expected": "the wrapper with PID_CHECK removed (MARKER_VAR kept, so it does not fail on an unset variable) exits 0, touches the stand-in (mtime grows, bytes same) and take_run_marker deletes it",
+   "observed": "passes in every run of the test (see checks)"
+  },
+  {
+   "name": "emit base-defect: base planting wrapper + base cleanup rule",
+   "kind": "control script META/claude-tooling-review-minors-2026-11-19/emit-marker-control.py",
+   "expected": "stand-in deleted",
+   "observed": "{\"pid\": 3468487, \"returncode\": 0, \"before\": [1515914, 50, 1794988976079631237], \"after_run\": [1515914, 50, 1795075376079854714], \"removed_by_cleanup\": true, \"exists_after_cleanup\": false}; as_expected=True"
+  },
+  {
+   "name": "emit base rule, wrapper that does not touch the marker",
+   "kind": "control script META/claude-tooling-review-minors-2026-11-19/emit-marker-control.py",
+   "expected": "stand-in kept",
+   "observed": "{\"pid\": 3468489, \"returncode\": 0, \"before\": [1515918, 50, 1794988976082406907], \"after_run\": [1515918, 50, 1794988976082406907], \"removed_by_cleanup\": false, \"exists_after_cleanup\": true}; as_expected=True"
+  },
+  {
+   "name": "emit retry: first PID reported taken, case offline_unset_both",
+   "kind": "control script META/claude-tooling-review-minors-2026-11-19/emit-marker-control.py",
+   "expected": "check passes, one PID skipped",
+   "observed": "{\"fails\": [], \"skipped_pids\": [3468491], \"pid\": 3468492}; as_expected=True"
+  },
+  {
+   "name": "emit retry: first PID reported taken, case stale_marker_ignored",
+   "kind": "control script META/claude-tooling-review-minors-2026-11-19/emit-marker-control.py",
+   "expected": "check passes, one PID skipped",
+   "observed": "{\"fails\": [], \"skipped_pids\": [3468528], \"pid\": 3468529}; as_expected=True"
+  },
+  {
+   "name": "emit retry: first PID reported taken, case quiet_online",
+   "kind": "control script META/claude-tooling-review-minors-2026-11-19/emit-marker-control.py",
+   "expected": "check passes, one PID skipped",
+   "observed": "{\"fails\": [], \"skipped_pids\": [3468560], \"pid\": 3468564}; as_expected=True"
+  },
+  {
+   "name": "emit retry: every PID reported taken",
+   "kind": "control script META/claude-tooling-review-minors-2026-11-19/emit-marker-control.py",
+   "expected": "RuntimeError after PID_ATTEMPTS tries",
+   "observed": "\"every one of 20 PIDs had a marker in /tmp: [3468624, 3468627, 3468630, 3468633, 3468634, 3468635, 3468636, 3468637, 3468638, 3468639, 3468640, 3468641, 3468642,\"; as_expected=True"
+  },
+  {
+   "name": "emit MutationControls (8 emit.sh mutants from wave 3)",
+   "kind": "mutation, unchanged",
+   "expected": "each still caught by its targeted check under the new wrapper",
+   "observed": "test_mutants_are_caught ok"
+  },
+  {
+   "name": "svg docstring check, old-doc mutant",
+   "kind": "negated control (svg-docstring-check.py --old-doc-mutant)",
+   "expected": "exit 1: output differs from base, principle missing from non-intuitive strips, payload holds it",
+   "observed": "exit 1; differences 156/156, principle drawn 52/156, payloads holding it 156/156"
+  }
+ ],
+ "declarations": [],
+ "declarations_count": 0,
+ "root_import": null,
+ "limitations": [
+  "docs/PLAIN-LANGUAGE-PROTOCOL.md:81 ('reuse the curated analogy bank in scripts/svg_physics_common.py (principle_for, PRINCIPLE) for the domain's \"why\"') was listed by the scout but is not in this claim's registry scopes, so it is unchanged. Assessment: not false, since 20 of the 22 PRINCIPLE lines state a domain's textbook principle; imprecise, since the info line, the frontier fallback and principle_for's six keyword lines are not a 'why' (since 77f067b2d they name a subject or say no summary exists; 107 of 866 .sorry-db entries get one). A possible integrator wording: 'reuse the per-domain principle lines (PRINCIPLE in scripts/svg_physics_common.py) for the domain's \"why\"; the info, frontier and keyword lines name a subject instead'.",
+  "The text-ladder comment just below the _content_for docstring still says 'general principle'; it is a comment, not the docstring this item scoped, and is imprecise rather than false for the 107 subject/fallback captions.",
+  "lint-name-existence.py: an unwritable --report directory is still found only after the scan (traceback, exit 1). The docstring now says so. A pre-check would need os.access, which can disagree with the real write; not added.",
+  "lint-name-existence.py: '--report newdir/' with newdir absent still writes a file named newdir (base behaviour, kept, because refusing it would change a run that exits 0 today). A symlink to a directory is likewise still accepted and replaced by the report, as on base; the docstring and a test say so.",
+  "allow_abbrev was not set to False: that would change which abbreviated flags parse. '--r' stays ambiguous between --root and --report (argparse exit 2); no caller in Makefile, scripts or tests abbreviates.",
+  "Emit test: one case stays open and is stated in the docstring: a process handed the run's PID between the run's exit and the cleanup, which writes its own marker in that moment, would lose it.",
+  "Emit test: the fresh-PID retry loop never fires in an ordinary run (36 stale markers among a pid_max of 4194304); it is exercised by emit-marker-control.py with a simulated first collision and with every PID taken, not by a real collision.",
+  "Neither tests/test-name-existence-scan-json.py nor tests/test-emit-stderr-robustness.py is wired into a Makefile target (the Makefile is not an owned path); carried over from wave 3.",
+  "All lint runs here are in a sparse worktree without .lake/packages; its counts and report hashes (754a2f7c, later 550a641d after this branch's test edits changed the scanned tests/ tree) differ from main's. The tests compare runs with each other, never with fixed numbers. The 'about 30 s per scan on main' figure in the commit message is cited from the wave-3 reviewer, not measured here (8 s here).",
+  "During the svg check a temporary copy of the base generator was briefly written as scripts/.gcs-base-tmp.py in this worktree (untracked) and deleted about a minute later; it was never staged or committed, and the check that used it was rerun from .scratch-work.",
+  "Live feed: the 'struggle' event type drew SCHEMA_WARN (deprecated, use stuck) and the depth-1 connection event (confidence 40) drew SCHEMA_WARN for lacking a 'breaks down where' clause; both were archived as written."
+ ],
+ "uncertainty": "Low. Each change was measured against base 2bba46ffd: the lint defect and the emit-test defect were reproduced before the fix, the fixes' tests pass, every mutant fails for its named reason, and the default lint runs and the svg generator output are byte-equal to base. The residual open cases are listed in limitations.",
+ "events_emitted": 9,
+ "events_counted_from": "main checkout JOURNAL/events/1062/*.json with investigation_id == claude-tooling-review-minors-2026-11-19, counted after the last emission"
+}
