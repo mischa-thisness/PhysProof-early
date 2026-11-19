@@ -1,0 +1,155 @@
+{
+  "task": "claude-name-existence-json-scan-mode-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1062",
+  "branch": "claude/name-existence-json-scan-mode-2026-11-19",
+  "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "kind": "tooling fix (level-2 infrastructure, DIRECTIVES.md s837); output format only, no verdict change",
+  "summary": "lint-name-existence.py: on the whole-tree scan, --json now prints the scan result as JSON on stdout (the same object written to the report file) instead of the text report, and a new --report PATH option (default: the tracked .name-existence-report.json) redirects the report write so a worker or test can run the lint without rewriting the tracked file. --json takes precedence over --summary, as it already did under --check-records. A --report directory that does not exist is refused (argparse exit 2) before the scan. Findings, allowlist, the --summary line, the text report and every exit code are unchanged; the run without --json/--report was shown byte-equal to the base script on this tree.",
+  "premise_verification": {
+    "claim": "--json is ignored on the whole-tree scan and the scan always rewrites the tracked report",
+    "observed_before_edit": "python3 scripts/lint-name-existence.py --json (base script) exited 0 in 8 s, printed the text banner 'NAME/PATH EXISTENCE LINT ...' (json.loads failed: 'Expecting value: line 1 column 1 (char 0)'), and changed the tracked .name-existence-report.json sha256 c5f78d8e... -> 3f25cc1e...; restored with git checkout -- .name-existence-report.json",
+    "line_refs_checked": "--json declared at :1303 and read only at :1318 (check-records branch); write_json(REPORT, ...) at :1349; REPORT at :82 (base numbering)",
+    "callers": "grep of scripts/, tests/, Makefile, docs/ in the main checkout: Makefile name-exists-lint (--summary), name-exists-lint-full (no flags), name-exists-selftest and :627 (--self-test); tests/test-infra-audit-fixes.py and tests/test-lint-records-namespaces.py use --json only with --check-records; scripts/repo_state.py lists the report name. No caller uses --json on the scan path, so no caller's output changes."
+  },
+  "files": [
+    {
+      "path": "scripts/lint-name-existence.py",
+      "sha256": "ea07fea4a2ac1fc5336ab34859c1f027e6e1a1dabf249c85573860699df5d018",
+      "lines": 1445
+    },
+    {
+      "path": "tests/test-name-existence-scan-json.py",
+      "sha256": "25d175c1017f4a7a22bfcf2cd85dcb01471001d8ccad1fc76baa5fa41a489404",
+      "lines": 191
+    },
+    {
+      "path": "META/claude-name-existence-json-scan-mode-2026-11-19/mutation-control.py",
+      "sha256": "314cacacaa0f880b2cd3cc1e5f0e48f21f8908d68f007799cd0d95eb4b2854e6",
+      "lines": 227
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 tests/test-name-existence-scan-json.py -v",
+      "exit_code": 0,
+      "output_tail": "Ran 6 tests in 17.611s\n\nOK"
+    },
+    {
+      "command": "python3 META/claude-name-existence-json-scan-mode-2026-11-19/mutation-control.py --work-dir .scratch-work/lne-mutants",
+      "exit_code": 0,
+      "output_tail": "M0-identity: as expected; failing=[]\nM1-no-json-branch: as expected; failing=[test_exit_status..., test_json_counts..., test_json_stdout...]\nM2-report-flag-ignored: as expected; failing=[test_json_stdout..., test_report_flag..., test_summary_line...]\nM2b-report-flag-ignored-same-bytes: as expected; (same three)\nM3-json-exit-forced-zero: as expected; failing=[test_exit_status_is_unchanged_by_the_output_mode]"
+    },
+    {
+      "command": "python3 META/claude-name-existence-json-scan-mode-2026-11-19/mutation-control.py --work-dir .scratch-work/lne-equiv --default-equivalence 1b787c6a0",
+      "exit_code": 0,
+      "output_tail": "all_equal: true; --summary exit 0/0, <text> exit 0/0, --summary --strict exit 1/1; stdout and report sha256 equal in every mode (report 862e9a3a...)"
+    },
+    {
+      "command": "python3 .scratch-work/equiv_negated.py  (scratch, uncommitted: default_equivalence against a copy whose --summary line prints 'critical!')",
+      "exit_code": 0,
+      "output_tail": "all_equal: false (--summary and --summary --strict stdout differ, text equal); negated control rc = 1 (expected 1)"
+    },
+    {
+      "command": "python3 scripts/lint-name-existence.py --self-test",
+      "exit_code": 0,
+      "output_tail": "--check-records synthetic test: PASS (...)\n\n  ALL PASS"
+    },
+    {
+      "command": "python3 tests/test-lint-records-namespaces.py -v",
+      "exit_code": 0,
+      "output_tail": "Ran 9 tests in 7.576s\n\nOK (skipped=1)  [skip: META/gemini-arch-layers-and-lean-followups-2026-11-12/receipt.md is absent from this sparse checkout; the skip comes after that test's --json --check-records CLI assertions, which ran]"
+    },
+    {
+      "command": "python3 tests/test-infra-audit-fixes.py -v HonestyScannerClassifierAndDetectorsTests.test_lint_name_existence_check_records",
+      "exit_code": 0,
+      "output_tail": "Ran 1 test in 0.091s\n\nOK"
+    },
+    {
+      "command": "python3 -m py_compile scripts/lint-name-existence.py tests/test-name-existence-scan-json.py META/.../mutation-control.py",
+      "exit_code": 0,
+      "output_tail": "compiled"
+    },
+    {
+      "command": "python3 scripts/lint-name-existence.py --report /tmp/claude-1000/nonexistent-dir-xyz/r.json --summary",
+      "exit_code": 2,
+      "output_tail": "lint-name-existence.py: error: --report: directory does not exist: /tmp/claude-1000/nonexistent-dir-xyz"
+    },
+    {
+      "command": "python3 scripts/lint-name-existence.py --report .scratch-work/tmp.*/r.json  (text mode)",
+      "exit_code": 0,
+      "output_tail": "SUMMARY: 61 fabricated-name, 97 fabricated-path, 415 advisory, 160 planned (...; 4 allowlisted)\nReport: .scratch-work/tmp.LKbmno728L/r.json"
+    },
+    {
+      "command": "sha256sum .name-existence-report.json  (after every run above)",
+      "exit_code": 0,
+      "output_tail": "c5f78d8eedaf09b179702eb040030fb64d98f7180202738fb7578757d76e2c89 (equal to HEAD's blob throughout; git status shows only the owned paths)"
+    }
+  ],
+  "axioms": {},
+  "controls": [
+    {
+      "name": "M0-identity",
+      "kind": "positive control on the mirror instrument",
+      "expected": "unmutated script in the symlink mirror passes all 6 tests",
+      "observed": "test exit 0, no failing tests"
+    },
+    {
+      "name": "M1-no-json-branch",
+      "kind": "mutation (the new --json branch deleted)",
+      "expected": "fails because --json stdout is not JSON",
+      "observed": "3 tests fail; AssertionError: --json stdout is not JSON (Expecting value: line 1 column 1 (char 0)); it begins \"=====...NAME/PATH EX"
+    },
+    {
+      "name": "M2-report-flag-ignored",
+      "kind": "mutation (--report parsed, write goes to the tracked REPORT)",
+      "expected": "tracked-report fingerprint changes and the --report file is missing",
+      "observed": "3 tests fail; AssertionError: Lists differ: ['sha256', 'inode', 'size', 'mtime_ns'] != []; '--report PATH was not written'"
+    },
+    {
+      "name": "M2b-report-flag-ignored-same-bytes",
+      "kind": "mutation, byte-identical rewrite",
+      "expected": "sha256 and size equal, inode and mtime catch the rewrite",
+      "observed": "AssertionError: Lists differ: ['inode', 'mtime_ns'] != []"
+    },
+    {
+      "name": "M3-json-exit-forced-zero",
+      "kind": "mutation (--json returns 0 under --strict)",
+      "expected": "exit-status test fails",
+      "observed": "AssertionError: 0 != 1 : --json --strict with 158 critical"
+    },
+    {
+      "name": "default-equivalence vs 1b787c6a0",
+      "kind": "regression control (no new flag)",
+      "expected": "byte-equal stdout, equal exit codes and byte-equal report in --summary, text, --summary --strict",
+      "observed": "all_equal true"
+    },
+    {
+      "name": "default-equivalence negated",
+      "kind": "negated control on the equivalence check",
+      "expected": "a planted change to the --summary line makes the check report unequal",
+      "observed": "all_equal false, rc 1"
+    },
+    {
+      "name": "premise reproduction",
+      "kind": "pre-edit observation",
+      "expected": "--json on the scan prints text and rewrites the tracked report",
+      "observed": "text banner printed; json.loads fails at char 0; tracked report sha changed (restored)"
+    }
+  ],
+  "declarations": [],
+  "root_import": null,
+  "limitations": [
+    "Counts measured in this sparse worktree (no .lake/packages, no META/) are not main's: 158 critical (61 name, 97 path), 415 advisory, 160 planned, 4 allowlisted, versus 75 critical (54 name, 21 path) in gates-1118-final; Mathlib-backed names and paths cannot resolve here. The test compares runs with each other, never with a fixed number, so it holds on either tree; it was run only in this worktree.",
+    "The test runs two whole-tree scans (17.6 s here). On main, where the token index also walks .lake/packages, a scan takes longer; each subprocess has a 900 s timeout. The scout reported a full scan well inside 300 s on main; I did not measure that.",
+    "The JSON-versus-summary comparison spans two scans. A git ref that adds a cited .lean path between them could move a fabricated path to moved; the same-run checks (stdout equals the run's --report file; the summary line equals its own report) do not have this exposure.",
+    "The default run without --report still rewrites the tracked report, by design; the test cannot exercise that path without dirtying the file it protects. That path is covered by the default-equivalence control against the base script instead.",
+    "The new test is standalone: no Makefile target runs it (the Makefile is outside the owned paths).",
+    "The inode/mtime part of the tracked-report fingerprint assumes a filesystem where os.replace yields a new inode or a new mtime; both changed on this btrfs host.",
+    "Out of scope and unchanged: the module docstring's exit-code line says 1 only under --strict, but --check-records already exits 1 on any finding without --strict."
+  ],
+  "uncertainty": "Low. The change is confined to main()'s output routing; scan(), the allowlist and the summary/text printers are untouched, and default-mode stdout, exit code and report bytes were compared byte for byte against the base script on this tree.",
+  "events_emitted": 8,
+  "events_note": "8 emit.sh calls: insight, strategy, code, discovery, pattern, explain (depth 1), connection (depth 1), code. The first (insight) was sent with --plg-conf 5, a slip for the 0-100 scale, so it carries analogy confidence 5 and a schema warning."
+}

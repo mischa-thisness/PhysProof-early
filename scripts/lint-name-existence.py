@@ -65,6 +65,17 @@ that must NOT be flagged. Run it after any change to the filters:
 
     python3 scripts/lint-name-existence.py --self-test
 
+## Output
+
+The whole-tree scan always writes its JSON report, by default to the tracked
+`.name-existence-report.json`. `--report PATH` sends that write elsewhere, so a
+worker or a test can run the lint without rewriting the tracked file. On
+stdout the scan prints the text report, the one-line `--summary`, or, with
+`--json`, the same JSON object it wrote to the report (`--json` wins over
+`--summary`, as it does under `--check-records`). The output mode changes no
+finding, count or exit code. `--report` applies to the whole-tree scan only:
+`--check-records` and `--self-test` write no report.
+
 Exit codes: 0 clean (or advisory-only), 1 on any critical finding under
 `--strict`. Stdlib only.
 """
@@ -1300,7 +1311,13 @@ def main() -> int:
     ap.add_argument("--strict", action="store_true",
                     help="exit 1 when any critical finding survives the allowlist")
     ap.add_argument("--summary", action="store_true", help="one-line output")
-    ap.add_argument("--json", action="store_true", help="emit JSON report on stdout")
+    ap.add_argument("--json", action="store_true",
+                    help="emit the JSON report on stdout instead of the text "
+                         "report (whole-tree scan and --check-records)")
+    ap.add_argument("--report", metavar="PATH", default=REPORT,
+                    help="where the whole-tree scan writes its JSON report "
+                         f"(default: {os.path.relpath(REPORT, ROOT)}); point it "
+                         "elsewhere to leave the tracked report untouched")
     ap.add_argument("--self-test", action="store_true",
                     help="replay the s738 fabrications + control set")
     ap.add_argument("--check-records", nargs="+", metavar="FILE_OR_DIR",
@@ -1341,12 +1358,24 @@ def main() -> int:
                 )
         return 1 if rec["findings"] else 0
 
+    report_path = os.path.abspath(args.report)
+    if not os.path.isdir(os.path.dirname(report_path)):
+        # Fail before the scan, not after it: the atomic write needs the
+        # directory to exist, and a scan costs seconds to minutes.
+        ap.error(f"--report: directory does not exist: {os.path.dirname(report_path)}")
+
     res = scan(verbose=args.verbose)
     st = res["stats"]
 
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from _atomic_json import write_json
-    write_json(REPORT, res, indent=2)
+    write_json(report_path, res, indent=2)
+
+    if args.json:
+        # The same object the report file holds; the exit status is the one
+        # the text and --summary modes return.
+        print(json.dumps(res, indent=2))
+        return 1 if (args.strict and st["critical"]) else 0
 
     if args.summary:
         print(f"name-existence: {st['critical']} critical "
@@ -1405,7 +1434,8 @@ def main() -> int:
           f"({st['referents_checked']} referents checked against "
           f"{st['lean_tokens_indexed']} indexed Lean tokens; "
           f"{len(res['allowlisted'])} allowlisted)")
-    print(f"Report: {os.path.relpath(REPORT, ROOT)}")
+    in_root = os.path.commonpath([report_path, ROOT]) == ROOT
+    print(f"Report: {os.path.relpath(report_path, ROOT) if in_root else report_path}")
     print("=" * 64)
 
     return 1 if (args.strict and st["critical"]) else 0
