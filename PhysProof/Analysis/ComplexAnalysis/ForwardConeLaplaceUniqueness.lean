@@ -40,9 +40,9 @@ statement. This module proves that the transform determines `μ`, from three kin
   `∫ exp (-q₀τ + i(q₁x₁ + q₂x₂ + q₃x₃)) dμ(q)`, implies `μ = ν`. Proof: the identity theorem in
   `z₀` on the upper half-plane, then the boundary limit.
 
-**Classical content.** This is the uniqueness half of the standard finite-measure
-correspondence between cone-supported measures and their tube transforms: Lévy's uniqueness
-theorem for characteristic functions, plus the identity theorem on a totally real set
+**Classical content.** This is the uniqueness half of the standard finite-measure correspondence
+between cone-supported measures and their tube transforms: Lévy's uniqueness theorem for
+characteristic functions, plus the identity theorem on a totally real set
 (Streater–Wightman, *PCT, Spin and Statistics, and All That*, ch. 2–3; Reed–Simon II, ch. IX).
 For a vector `ψ` in a representation with joint energy-momentum spectrum in `V̄⁺`, the spectral
 measure `⟨ψ, E(·) ψ⟩` is a finite measure of this kind and `coneLaplace` at `(iτ, x⃗)` is the
@@ -58,7 +58,10 @@ Wightman data".
   map, no characterization of which functions on the tube are transforms.
 * The Euclidean hypotheses quantify over the whole open cone (or, for the Schwinger slice, over
   all `τ > 0` and all real `x⃗`). Data on the imaginary time axis alone do not suffice
-  (`timeAxis_uniqueness_false`). Smaller sufficient data sets are not explored.
+  (`timeAxis_uniqueness_false`). That control does not show that the whole open cone is needed,
+  and this is not claimed: the map `y ↦ ∫ exp (-q·y) dμ(q)` is real-analytic on the open cone,
+  so agreement on any nonempty open subset of it already forces `μ = ν` (standard, not
+  formalized here). Smaller sufficient data sets are not explored.
 * No Osterwalder–Schrader axiom, reflection positivity or reconstruction appears. Nothing here
   identifies the Schwinger or Wightman functions of a `WightmanTheory` or `OSTheory` with the
   transform of a spectral measure. The module retires no axiom, in particular not
@@ -138,7 +141,9 @@ theorem measure_eq_of_eq_on_approach {μ ν : Measure (Fin 4 → ℝ)}
 /-- **Tube values determine the measure.** Two finite measures carried by the closed forward
 cone whose transforms agree on the open forward tube are equal. Both support hypotheses are
 used (through the boundary limit); `support_hypothesis_load_bearing_uniqueness` shows that
-dropping one of them makes the statement false. -/
+dropping one of them makes the statement as written false in Lean's Bochner convention, where a
+divergent integral is `0`. That refutation does not show the support hypothesis is needed when
+the defining integrals converge. -/
 theorem measure_eq_of_coneLaplace_eqOn_forwardTube {μ ν : Measure (Fin 4 → ℝ)}
     [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (hμ : ∀ᵐ q ∂μ, q ∈ closedForwardCone) (hν : ∀ᵐ q ∂ν, q ∈ closedForwardCone)

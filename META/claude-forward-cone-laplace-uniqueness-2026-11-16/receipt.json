@@ -8,20 +8,30 @@
   "files": [
     {
       "path": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceUniqueness.lean",
-      "sha256": "d62ba8b774d49c2340c4a3726f9fb5ea45c1fd24a540892d67dc2c786dd3350b",
-      "lines": 546
+      "sha256": "7d52fdb992bace3ef02068f7b4359a3fd36e255c20c6b438eaf15bd3f60caaf5",
+      "lines": 551
     }
   ],
   "checks": [
     {
       "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-uniqueness-2026-11-16 PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceUniqueness.lean",
       "exit_code": 0,
-      "output_tail": "no errors, no warnings; 10 #print axioms lines all [propext, Classical.choice, Quot.sound]; 27 assert_pure_kernel guards pass"
+      "output_tail": "repair round, re-run on the edited file: exit 0, no errors, no warnings; 10 #print axioms lines all [propext, Classical.choice, Quot.sound]; 27 assert_pure_kernel guards pass"
     },
     {
       "command": "git log --oneline -1 (module commit)",
       "exit_code": 0,
       "output_tail": "2bcd9de96 Imaginary time fixes the spectrum: a cone-carried finite measure is determined by its Euclidean Laplace transform"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-forward-cone-laplace-uniqueness-2026-11-16 .scratch-work/SanityMutant.lean (untracked copy with phase_neg's statement changed to phase (-q) z = phase q z)",
+      "exit_code": 1,
+      "output_tail": "error: unsolved goals at phase_neg; downstream timeout in coneLaplace_pastHeavy_eq_zero; assert_pure_kernel failed for phase_neg, coneLaplace_pastHeavy_eq_zero, support_hypothesis_load_bearing_uniqueness ([sorryAx]). Confirms the checker elaborates this file and the guards bite."
+    },
+    {
+      "command": "grep -cE '^(theorem|def|instance) ' PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceUniqueness.lean",
+      "exit_code": 0,
+      "output_tail": "32 (the phantom 'for' from header line 45 is gone after rewrapping; no docstring line starts with a declaration keyword)"
     }
   ],
   "axioms": {
@@ -115,7 +125,6 @@
     }
   ],
   "declarations": [
-    "for",
     "coneLaplace_realPoint_eq_dotProduct",
     "approach_timeDir_mem_forwardTube",
     "measure_eq_of_eq_on_approach",
@@ -156,9 +165,20 @@
     "Euclidean hypotheses quantify over the whole open cone (pure-imaginary points i*y) or, for the Schwinger slice, over all tau>0 and all real spatial x; smaller sufficient sets are not explored; time-axis data alone are refuted.",
     "No OS axioms, reflection positivity or reconstruction; nothing identifies the Schwinger/Wightman functions of a WightmanTheory/OSTheory with coneLaplace of a spectral measure; the spectral-measure reading in the header is explanatory and not formalized.",
     "Retires no axiom (wightman_forward_tube_analyticity_axiom untouched) and discharges no sorry; the W3 restatement under forwardLightCone belongs in a later Physics bridge and is not provided.",
-    "support_hypothesis_load_bearing_uniqueness refutes the statement as written in the Bochner convention (divergent integral = 0); it says nothing about conventions assigning the divergent integral another value."
+    "support_hypothesis_load_bearing_uniqueness refutes the statement as written in the Bochner convention (divergent integral = 0); it says nothing about conventions assigning the divergent integral another value.",
+    "The time-axis control timeAxis_uniqueness_false shows only that data on the imaginary time axis are insufficient. It does not show that the whole open cone is needed, and that is not claimed: y -> ∫exp(-q·y)dμ is real-analytic on the open cone, so agreement on any nonempty open subset should already force μ = ν (standard argument, not formalized). Commit 2bcd9de96's message ('so the cone of Euclidean directions is needed') and the round-1 live-feed counterexample event ('The full open cone of directions i*y is needed') overstated this; the commit is pushed history and is not rewritten, and a correction event was emitted."
   ],
   "uncertainty": "Low for the Lean content: the file elaborates against main d1e7780fc with no warnings and every public theorem is assert_pure_kernel-guarded. The heavier import (GaussianCylindrical, which pulls Minlos) was chosen to reuse the in-house measure_ext_of_dotProduct; the integrator may prefer Mathlib's Measure.ext_of_charFunDual to keep this layer-1 module lighter. Root import not yet added (integrator's job).",
-  "events_emitted": 10,
-  "events_note": "10 authored live-feed events (strategy, insight, code, counterexample, discovery, proved, explain, connection, struggle, pattern); the dashboard added one automatic figure event after proved."
+  "events_emitted": 13,
+  "events_note": "13 authored live-feed events: 10 in round 1 (strategy, insight, code, counterexample, discovery, proved, explain, connection, struggle, pattern; the dashboard added one automatic figure event after proved) and 3 in the repair round (discovery correcting the cone-necessity claim, explain correcting the Mathlib and sign-convention wording, pattern on the phantom declaration and the Bochner caveat). The repair discovery event carries --plg-conf 4 by a scale slip (the scale is 0-100; intended about 65), which only under-rates its analogy.",
+  "repair_round": {
+    "review_findings_addressed": [
+      "major (claims): round-1 event said the full open cone is needed; corrected by a discovery event (only time-axis insufficiency is shown; necessity is neither claimed nor true) and by the module header bullet and the limitation above.",
+      "minor (kernel+claims): receipt listed a phantom declaration 'for'; header lines 44-46 rewrapped so no line starts with 'theorem', declarations recomputed (32 names, matching the module).",
+      "minor (kernel+claims): measure_eq_of_coneLaplace_eqOn_forwardTube docstring now says the support-hypothesis refutation holds as written in Lean's Bochner convention (divergent integral = 0) and does not show the hypothesis is needed when the integrals converge.",
+      "minor (claims): commit 2bcd9de96 message overreach recorded in limitations (history not rewritten).",
+      "minor (claims): round-1 struggle/connection wording corrected by an explain event: Mathlib has the several-variable identity theorem (AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq) and lacks only the totally-real-set version; the mass-gap condition in the project's (-,+,+,+) signature is no spectral mass with 0 < m^2 < Delta^2, m^2 = -minkowskiSq q."
+    ],
+    "statements_changed": "none; only docstrings and the module header changed, plus the receipt"
+  }
 }
