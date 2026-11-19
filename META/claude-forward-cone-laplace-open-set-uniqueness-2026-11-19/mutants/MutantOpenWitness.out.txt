@@ -1,0 +1,5 @@
+.scratch-work/MutantOpenWitness.lean:10:71: error: unsolved goals
+y : Fin 4 → ℝ
+hy : y ∈ Metric.ball timeDir (1 / 4)
+⊢ Complex.exp (Complex.I * (↑(y 0) * Complex.I)) =
+    Complex.exp (Complex.I * (↑(y 0) * Complex.I + 2⁻¹ * (↑(y 1) * Complex.I)))

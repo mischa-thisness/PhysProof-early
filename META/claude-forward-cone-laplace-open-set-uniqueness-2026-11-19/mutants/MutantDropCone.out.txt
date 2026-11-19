@@ -1,0 +1,11 @@
+.scratch-work/MutantDropCone.lean:11:13: error: unsolved goals
+μ ν : Measure (Fin 4 → ℝ)
+inst✝¹ : IsFiniteMeasure μ
+inst✝ : IsFiniteMeasure ν
+hμ : ∀ᵐ (q : Fin 4 → ℝ) ∂μ, q ∈ closedForwardCone
+hν : ∀ᵐ (q : Fin 4 → ℝ) ∂ν, q ∈ closedForwardCone
+U : Set (Fin 4 → ℝ)
+hUo : IsOpen U
+hUne : U.Nonempty
+h : ∀ y ∈ U, coneLaplace μ (euclideanPoint y) = coneLaplace ν (euclideanPoint y)
+⊢ U ⊆ openForwardCone
