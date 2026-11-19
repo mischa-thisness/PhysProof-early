@@ -6,8 +6,8 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: immirzi_barbero_test, spin_network_test
-desc: Defines the Domagala–Lewandowski / Meissner horizon puncture-counting function f(γ) = Σ_{k≥1} 2·exp(−πγ√(k(k+2))) as a real series and proves in the kernel that it is summable and strictly decreasing for γ > 0, continuous there, above 1 at γ = 0.2375 (and at 0.237) and below 1 at γ = 0.2376 (and at 0.238). Hence the series sums to 1 at exactly one real γ, and that γ lies in (0.2375, 0.2376). The root lies in the 1σ band of the Meissner 2004 literal 0.23753 ± 0.0001 used by the Immirzi test file. Keeping only the k = 1 term gives the ABCK value ln 2/(π√3) exactly, and the full root lies above it. That this equation is the black-hole state-counting condition is cited, not derived.
-relevance: The Barbero–Immirzi value that two quantum-gravity test files quote as a root verified outside Lean is now a kernel object, the unique solution of the counting equation, located in a window 10⁻⁴ wide.
+desc: Defines the Domagala–Lewandowski / Meissner horizon puncture-counting function f(γ) = Σ_{k≥1} 2·exp(−πγ√(k(k+2))) as a real series and proves in the kernel that it is summable and strictly decreasing for γ > 0, continuous there, above 1 at γ = 0.2375 (and at 0.237) and below 1 at γ = 0.2376 (and at 0.238). Hence the series sums to 1 at exactly one real γ, and that γ lies in (0.2375, 0.2376). The root lies in the 1σ band of the Meissner 2004 literal 0.23753 ± 0.0001 in ImmirziBarberoTest. Keeping only the k = 1 term gives the ABCK value ln 2/(π√3) exactly, and the full root lies above it. That this equation is the black-hole state-counting condition is cited, not derived.
+relevance: The Barbero–Immirzi value γ_M that SpinNetworkTest records as a root checked outside Lean, and that LoopQuantumCosmologyBounceTest notes is not built in-repo, is now a kernel object: the unique solution of the counting equation, located in a window 10⁻⁴ wide.
 ref: Meissner, Class. Quantum Grav. 21, 5245 (2004); Domagala & Lewandowski, Class. Quantum Grav. 21, 5233 (2004)
 -/
 
@@ -18,8 +18,8 @@ Bekenstein–Hawking entropy A/4. Domagala and Lewandowski, and independently
 Meissner, reduced that requirement in 2004 to one equation: a sum over the spin
 labels j = 1/2, 1, 3/2, … of the horizon punctures, Σ_j 2·exp(−2πγ√(j(j+1))) = 1.
 Writing k = 2j gives f(γ) = Σ_{k≥1} 2·exp(−πγ√(k(k+2))) = 1. Its root, about
-0.237533, appears in SpinNetworkTest and ImmirziBarberoTest as a decimal literal
-with the note that the root was verified outside Lean. This module builds f as a
+0.237533, appears as a decimal literal in SpinNetworkTest, which records a root
+value checked outside Lean, and in ImmirziBarberoTest. This module builds f as a
 real series and locates the root in the kernel. Every term falls strictly as γ
 grows, so f is strictly decreasing for γ > 0. Thirteen explicit terms already
 push f(0.2375) above 1. Fourteen explicit terms plus a geometric tail hold
@@ -27,8 +27,8 @@ f(0.2376) below 1. Each term is pinned by a squared-decimal bracket for
 √(k(k+2)), Mathlib's six-digit bounds on π, and a Taylor bracket for the
 exponential. Continuity and the intermediate value theorem then give exactly one
 root, inside (0.2375, 0.2376). The first term alone is the 1998
-Ashtekar–Baez–Corichi–Krasnov equation, whose root ln 2/(π√3) ≈ 0.1274 the full
-equation overshoots, so counting the higher-spin punctures raises γ.
+Ashtekar–Baez–Corichi–Krasnov equation. At its root ln 2/(π√3) ≈ 0.1274 the full
+sum already exceeds 1, so counting the higher-spin punctures raises γ.
 -/
 
 /- PLAIN
@@ -36,7 +36,7 @@ A black hole's entropy is set by its horizon area, and loop quantum gravity
 counts that entropy by counting the ways the horizon can be pierced by threads
 of quantized area. One free dial, γ, sets how much area each thread carries,
 and the count only comes out right if a certain infinite sum equals exactly 1.
-This file adds up that sum with exact fractions, keeping enough terms to trap
+This file bounds that sum with exact fractions, keeping enough terms to trap
 it above 1 at one dial setting and below 1 at a setting a ten-thousandth
 higher. Since the sum falls steadily as the dial turns, exactly one setting in
 between balances it: γ ≈ 0.2375.
@@ -95,10 +95,12 @@ and inside the `1σ` band `[0.23743, 0.23763]` of the Meissner 2004 literal.
 
 ## Why this matters
 
-`SpinNetworkTest` and `ImmirziBarberoTest` carry `γ_M ≈ 0.23753` as a decimal literal and
-say the root was verified outside Lean. The literal's band now has a kernel relation to the
-equation it came from. If the literal moved outside `[0.2375, 0.2376]` by more than its
-stated `±0.0001`, `meissnerGamma_mem_meissner2004_interval` would fail.
+`SpinNetworkTest` carries `γ_M` as the literal `0.2375 ± 0.001` and records a root value
+checked outside Lean; `ImmirziBarberoTest` carries `0.23753 ± 0.0001`;
+`LoopQuantumCosmologyBounceTest` notes that the counting condition is not built in-repo.
+Both literals' bands now have a kernel relation to the equation they came from. Re-keying
+`immirzi_meissner_2004` so that its band no longer covers `(0.2375, 0.2376)` breaks
+`meissnerGamma_mem_meissner2004_interval`.
 
 ## Where it breaks
 
@@ -111,8 +113,9 @@ stated `±0.0001`, `meissnerGamma_mem_meissner2004_interval` would fail.
   `0.2375` (the outside-Lean value `0.23753295…`) are not certified here.
 * `meissnerSum γ` is a `tsum`, which Lean sets to `0` when the series diverges (`γ ≤ 0`).
   The root statements are phrased through `HasSum`, and `meissnerSum_eq_one_iff` shows that
-  `meissnerSum γ = 1` is equivalent, so no statement depends on that default value.
-  `not_strictAntiOn_univ` records where the default value would mislead.
+  `meissnerSum γ = 1` is equivalent, so no root statement depends on that default value.
+  The one statement that uses it is the control `not_strictAntiOn_univ`, which records
+  where the default value would mislead.
 * `ImmirziBarberoTest` and `SpinNetworkTest` are unchanged; their literals stay cited.
 
 Provenance: session 1062, task `claude-meissner-immirzi-root-2026-11-16`.
@@ -130,8 +133,8 @@ open Real Finset
 /-! ## The counting function -/
 
 /-- `√((n+1)(n+3))`: with `k = n + 1 = 2j` this is `√(k(k+2)) = 2√(j(j+1))`, the area
-eigenvalue of a spin-`j` puncture in units of `4π γ ℓ_P²`. The shift `k = n + 1` lets the
-series run over all of `ℕ`. -/
+eigenvalue `8π γ ℓ_P² √(j(j+1))` of a spin-`j` puncture in units of `4π γ ℓ_P²`. The shift
+`k = n + 1` lets the series run over all of `ℕ`. -/
 noncomputable def punctureArea (n : ℕ) : ℝ := Real.sqrt (((n : ℝ) + 1) * ((n : ℝ) + 3))
 
 /-- The `k = n + 1` term of the Domagala–Lewandowski / Meissner counting series,
@@ -871,6 +874,17 @@ example : (0.55 : ℝ) < punctureTerm 0.237 0 := by
       (by norm_num [abs_le]) (by norm_num [taylorBaseLow, Finset.sum_range_succ, Nat.factorial])
       (by norm_num [taylorBaseLow, Finset.sum_range_succ, Nat.factorial])
   linarith
+
+/-- The single-term certificates are tight: the `k = 1` term at `γ = 0.237` lies in
+`[0.5507552, 0.55075633]`, a window `1.2×10⁻⁶` wide (true value `≈ 0.5507556`). -/
+example : (0.5507552 : ℝ) ≤ punctureTerm 0.237 0 ∧ punctureTerm 0.237 0 ≤ 0.55075633 :=
+  ⟨le_punctureTerm_of_bounds (h := 1.732051) (y := 1.289612) (m := 2)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num [abs_le]) (by norm_num [taylorBaseLow, Finset.sum_range_succ, Nat.factorial])
+      (by norm_num [taylorBaseLow, Finset.sum_range_succ, Nat.factorial]),
+    punctureTerm_le_of_bounds (l := 1.73205) (y := 1.28961) (m := 2)
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num [abs_le]) (by norm_num [taylorBaseHigh, Finset.sum_range_succ, Nat.factorial])⟩
 
 /-- The four-digit truncation `0.2375` of the root is not itself a root. -/
 example : ¬ HasSum (punctureTerm 0.2375) 1 := not_hasSum_one_of_le_02375 le_rfl
