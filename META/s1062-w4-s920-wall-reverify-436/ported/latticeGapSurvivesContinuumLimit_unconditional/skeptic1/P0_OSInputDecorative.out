@@ -1,19 +1,19 @@
-META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:10:0: warning: The module doc-string for a file should be the first command after the imports
+META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:12:0: warning: The module doc-string for a file should be the first command after the imports
 and any necessary `set_option` commands.
 Please, add a module doc-string (`/-! ... -/`) before `set_option autoImplicit false`.
 
 Hint: Type `m(odule docstring) + [tab]` to insert a template via snippet.
 
 Note: This linter can be disabled with `set_option linter.style.header false`
-META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:94:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:97:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
 However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
 
 Note: This linter can be disabled with `set_option linter.style.show false`
-META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:117:8: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:120:8: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
 However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
 
 Note: This linter can be disabled with `set_option linter.style.show false`
-META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:118:14: warning: `ENNReal.tsum_eq_zero` has been deprecated: Use `tsum_eq_zero_iff` instead
+META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:121:14: warning: `ENNReal.tsum_eq_zero` has been deprecated: Use `tsum_eq_zero_iff` instead
 
 Note: The updated constant has a different type:
   ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]
@@ -23,9 +23,6 @@ instead of
   ∀ {α : Type u_1} {f : α → ℝ≥0∞}, ∑' (i : α), f i = 0 ↔ ∀ (i : α), f i = 0
 
 Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_eq_zero` to `tsum_eq_zero_iff x`).
-META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:49:100: warning: This line exceeds the 100 character limit, please shorten it!
-
-Note: This linter can be disabled with `set_option linter.style.longLine false`
 'S919QFT.exists_not_integrable_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'S919QFT.os_hasMassGap_schwinger_two_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'S919QFT.twoPointTie_of_hasMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -10,6 +10,7 @@ import PhysProof.Physics.QFT.FreeField.FreeScalarSchwartzTie
 import PhysProof.Physics.QFT.Axioms.CausalMixin
 import PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality
 import PhysProof.Foundations.Metatheory.Soundness
+import PhysProof.Foundations.ItFromBit.PinnedComputation
 import PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit
 import PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects
 import PhysProof.Targets.LatticeGapStatementAuditTargets
@@ -18,22 +19,28 @@ import PhysProof.Physics.QFT.Constructive.WilsonBlockLink
 import PhysProof.Physics.QFT.Constructive.WilsonDecimationRG
 
 /-!
-# s1062: in-tree successors of the seven s920 walls, checked to exist on Lean 4.36
+# s1062: in-tree declarations bearing on the seven s920 walls, checked to exist on Lean 4.36
 
 META evidence for the open decision `s920-statement-finding-walls-open-count`. For each of the
-seven walls s920 classified as statement findings, this file names the in-tree declarations
-that now carry the honest version of what the wall was meant to say (its "successors"), and
-checks on `v4.36.0-rc2`, against main's build, that each one exists, has the type printed
-below, and has the closure printed below. Where a successor bears on the live wall itself, an
-`example` ties the two by type.
+seven walls s920 classified as statement findings, this file names in-tree declarations that
+bear on the wall (called "successors" in the README): a degeneracy certificate, an obstruction,
+or a replacement proved at a narrower grade. It checks on `v4.36.0-rc2`, against main's build,
+that each one exists, has the type printed below, and has the closure printed below. Where a
+successor bears on the live wall itself, an `example` ties the two by type.
 
 No new declaration: every item is an `example`, a `#check` or a `#print axioms`.
 
-A successor is not a closure of its wall. None of these declarations proves, restates, retires
-or re-points a wall, and several are proved at a narrower grade than the wall's statement
-(abelian or matrix structure group, one chart, a monoid rather than a C*-algebra, the
-strong-coupling window, a defined block map without the RG bound). The README's table says,
-per successor, what it covers and what it does not.
+A successor is not a closure of its wall, and only some carry a repaired version of what the
+wall meant. For `Wightman_massGap_implies_OS_massGap` the Schwartz layer checked here is the
+converse, OS-to-Wightman direction; for `self_verification_chain` no repaired statement
+exists; for `uv_stability` there is no RG bound. None of these declarations proves, restates,
+retires or re-points a wall, and the replacements are proved at a narrower grade than the
+wall's statement (abelian or unitary structure group, one chart, a monoid rather than a
+C*-algebra, the strong-coupling window). Several predate s920 (s799, s803, s852 and the August
+2026 statement audits, most already cited in s920's VERDICTS.md); others were added later
+(the normed transport atlas 2026-10-14; the local Haag-Kastler theorem, the Wilson block maps
+and the rung-4 objects 2026-11-06). The README's table gives, per successor, what it covers,
+what it does not, and its first commit.
 
 The eighth open sorry, `uniform_area_law_unconditional`, is handled in `AreaLawControls.lean`.
 -/
@@ -68,8 +75,10 @@ example (hex : type_of% @PhysProof.horizontalLift_exists_unconditional.{0, 0, 0}
 
 /-! ## `Wightman_massGap_implies_OS_massGap`
 
-The wall's conclusion is exactly `0 < Δ` because `OSTheory` has one inhabitant; the repaired
-specification lives over Schwartz test functions. -/
+The wall's conclusion is exactly `0 < Δ` because `OSTheory` has one inhabitant. The Schwartz
+test-function layer checked below is the converse direction (an OS-to-Wightman reconstruction
+specification, realized by the free scalar); no Wightman-to-OS statement over Schwartz test
+functions is checked here. -/
 
 example (Δ : ℝ) : (∃ os : PhysProof.OSTheory, os.hasMassGap Δ) ↔ 0 < Δ :=
   PhysProof.OSTheoryCollapse.exists_hasMassGap_iff Δ
@@ -100,15 +109,21 @@ monoid-valued theory with a non-commutative model) and the s799 causal companion
 /-! ## `self_verification_chain`
 
 The in-tree degeneracy certificate proves the live wall with its three links unused, and the
-pinned-input repair is blocked by a cardinality theorem, not by effort. -/
+cardinality theorem blocks the wall docstring's pinned-input strategy at the current `VEnv`
+type (no injective byte encoder of the environment exists). The pinned-input shape `PinnedOn`
+(2026-11-06) is a candidate specification; by its own docstring it does not restate or advance
+the wall, so no repaired statement exists. -/
 
 example : type_of% @PhysProof.Metatheory.self_verification_chain :=
   fun _ _ _ => PhysProof.Metatheory.self_verification_chain_conclusion_degenerate
 
 #check @PhysProof.Metatheory.no_injective_venv_byte_encoder
+#check @PhysProof.PinnedOn
+#check @PhysProof.gapDetector_pinned
 
 #print axioms PhysProof.Metatheory.self_verification_chain_conclusion_degenerate
 #print axioms PhysProof.Metatheory.no_injective_venv_byte_encoder
+#print axioms PhysProof.gapDetector_pinned
 
 /-! ## `latticeGapSurvivesContinuumLimit_unconditional`
 

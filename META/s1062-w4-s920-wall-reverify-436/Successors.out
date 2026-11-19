@@ -184,10 +184,14 @@ PhysProof.LCQFT.freeFunctor_fails_locality : ¬∀ (O₁ O₂ : Set PhysProof.Mi
  PhysProof.LCQFT.PreservesOrientationM.placeholder]
 PhysProof.Metatheory.no_injective_venv_byte_encoder : ∀ (enc : PhysProof.Metatheory.VEnv → List UInt8),
   ¬Function.Injective enc
+@PhysProof.PinnedOn : {α : Type u_1} → (α → List UInt8) → (α → UInt8) → Prop
+PhysProof.gapDetector_pinned : PhysProof.PinnedOn PhysProof.encodeUnary fun spec ↦
+  if PhysProof.hasGap spec = true then 1 else 0
 'PhysProof.Metatheory.self_verification_chain_conclusion_degenerate' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'PhysProof.Metatheory.no_injective_venv_byte_encoder' depends on axioms: [propext, Quot.sound]
+'PhysProof.gapDetector_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
 PhysProof.Constructive.LatticeLimitStatementAudit.targetConclusion_iff_exists_pos : PhysProof.Constructive.LatticeLimitStatementAudit.TargetConclusion ↔
   ∃ x, 0 < x
 @PhysProof.Constructive.LatticeLimitStatementAudit.targets_near_continuum_iff : ∀ {G : Type u_1}

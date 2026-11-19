@@ -18,14 +18,14 @@
  ],
  "root_import": null,
  "classification": {
-  "horizontalLift_exists_unconditional": "choice-dependent; jointly unsatisfiable with horizontalLift_unique (in-tree HorizontalLiftChoice.live_pair_unsat applied to the live walls in Successors.lean; s920 files re-run)",
-  "horizontalLift_unique": "choice-dependent; jointly unsatisfiable with horizontalLift_exists_unconditional",
+  "horizontalLift_exists_unconditional": "choice-dependent (s920's reading; not kernel-checked here) and jointly unsatisfiable with horizontalLift_unique (kernel-checked: in-tree HorizontalLiftChoice.live_pair_unsat applied to the live walls in Successors.lean); s920 files re-run",
+  "horizontalLift_unique": "choice-dependent (s920's reading; not kernel-checked here) and jointly unsatisfiable with horizontalLift_exists_unconditional (kernel-checked)",
   "Wightman_massGap_implies_OS_massGap": "provable as typed, degenerate (ExactTypeBothWays.lean)",
   "haagKastler_is_lcqft_on_minkowski_unconditional": "provable as typed, degenerate (ExactTypeBothWays.lean)",
   "self_verification_chain": "provable as typed, degenerate (ExactTypeBothWays.lean)",
   "latticeGapSurvivesContinuumLimit_unconditional": "provable as typed, degenerate (ExactTypeBothWays.lean)",
   "uv_stability": "provable as typed, degenerate (ExactTypeBothWays.lean)",
-  "uniform_area_law_unconditional": "genuine mathematics, open in this tree; not degenerate in the three tested s920 senses (AreaLawControls.lean); an unrefereed manuscript proof and a META bridge from TNLean (separate Lean v4.35 package) are on record and were not re-run"
+  "uniform_area_law_unconditional": "genuine open target, open in this tree; not degenerate in the senses tested in AreaLawControls.lean (hypotheses satisfiable at J = Δ = 1 for every q ≥ 2 and every L; conclusion false with all Hamiltonian hypotheses deleted; locality not replaceable by a global norm bound; the content is exactly uniformity in L; constant floor log 2/2 shown only at q = 2, J = 2, Δ = 1). Gap-only and uniqueness-only mutants not tested; truth not established here. An unrefereed manuscript proof and a META bridge from TNLean (separate Lean v4.35 package) are on record and were not re-run"
  },
  "declarations": [
   "S1062WallReverify436.GlobalNormAreaLaw (def, AreaLawControls.lean)",
@@ -102,7 +102,7 @@
   {
    "path": "META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean",
    "diff": "META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.diff",
-   "change": "[NoAtoms μ] -> [NullSingletonClass μ]; simpa [hPdef] using h0 -> exact h0; lambda binder annotated (hB : x ∈ B k); zero_le _ -> zero_le; 8-line comment; no statement change. Also covers the byte-identical skeptic2/S919_OSInputDecorative.lean"
+   "change": "All inside exists_not_integrable_mul: one instance binder in its signature renamed, [NoAtoms μ] -> [NullSingletonClass μ] (Mathlib has `alias NoAtoms := NullSingletonClass`, deprecated, NullSingletonClass.lean:35; the alias is rejected as an instance binder: 'invalid binder annotation, type is not a class instance'; the binder line is wrapped to stay under 100 columns), and three proof-level edits: simpa [hPdef] using h0 -> exact h0; lambda binder annotated (hB : x ∈ B k); zero_le _ -> zero_le. 10-line comment. No change of meaning (the same class under its new name). The port keeps the s920 text's inherited style and deprecation warnings (module-header placement, two `show`, ENNReal.tsum_eq_zero); the long-line warning the first-round binder rename introduced is gone. Also covers the byte-identical skeptic2/S919_OSInputDecorative.lean"
   },
   {
    "path": "META/s1062-transfer-sqrt-reverify/TransferSqrtWitness.lean (wave-1, on main; not copied into this package)",
@@ -116,16 +116,20 @@
   "The external area-law proof (META/claude-uniform-area-law-2026-10-26, TNLean bridge, Lean v4.35.0-rc3) is cited, not re-run; its own report says TNLean's closure did not build on this tree's Mathlib as of 2026-11-06.",
   "Comparison with s920 outputs filters style-linter and deprecation warnings and normalises file paths; the remaining differences are listed per file in verbatim_manifest. S2EnvScan's axiom count (182 -> 136) is that probe's own count over import PhysProof and is not reconciled with the project's published axiom count.",
   "All checks ran through lean-check.sh against main's build at main_head_at_check (dbdf44b2b), not at this branch's base 2bba46ffd; they are sound only while main's oleans match that commit (the script's own caveat). Main is two record commits past the base, and `git diff --stat 2bba46ffd dbdf44b2b` over Foundations/Metatheory, Foundations/ItFromBit, Geometry/FiberBundle, Physics/QFT/Axioms, Physics/QFT/Constructive, Targets/GridAreaLaw.lean and Physics/Quantum/GridState.lean is empty, so the walls and the definitions sigdiff.py compares are the same in both.",
-  "The commit hook's sorry-db-guard printed WARN (a fresh scan would change the .sorry-db catalogue hash). .sorry-db is outside this task's owned paths and was not touched; sorry-scan.sh scans PhysProof/ only, so the META files are not the cause."
+  "The commit hook's sorry-db-guard printed WARN (a fresh scan would change the .sorry-db catalogue hash). .sorry-db is outside this task's owned paths and was not touched; sorry-scan.sh scans PhysProof/ only, so the META files are not the cause.",
+  "The successors are declarations bearing on each wall (certificate, obstruction or narrower-grade replacement), not repairs: for Wightman_massGap_implies_OS_massGap only the converse (OS-to-Wightman) Schwartz direction is checked; self_verification_chain has no repaired statement (PinnedOn is a candidate shape that by its own docstring does not restate the wall); uv_stability's successors carry no RG bound. Ten of the mapped declarations predate s920 (successor_first_commit).",
+  "sigdiff.py text-compares the 8 statements and the 34 declarations it lists (28 for the s920 walls, 6 for the area law); definitions those read in turn (the VExpr inductive, BFInstruction, interpreter internals such as bfExecOne) are not compared, and some of their files changed after s920 (Interpreter.lean, GapDetector.lean, PrincipalBundle.lean, WightmanAxioms.lean). The re-run probes, which elaborate against them, are the evidence there.",
+  "Verbatim copies and both ports keep the s920 text's style-linter and deprecation warnings (left unfixed so copies stay byte-identical and ports minimal). Only the new files (ExactTypeBothWays, Successors, AreaLawControls, six control files) are warning-free.",
+  "Pushed commit messages 7d39d54a2 ('five files renamed': nine copies, five distinct names), b7c73cf07 and 3aab6149d ('one real theorem'; mapped declarations 'now carry' honest content; 'passes every degeneracy test') overstate and cannot be rewritten; README section 'Corrections after review' is the record."
  ],
- "uncertainty": "Low for the re-run and exact-type results (kernel-checked, deterministic). Moderate for the prose classification of each successor's scope, which comes from reading module headers and statements, not from kernel checks beyond existence, types and closures.",
+ "uncertainty": "Low for the re-run and exact-type results (kernel-checked, deterministic). Moderate for the prose classification of each successor's scope, which comes from reading module headers and statements, not from kernel checks beyond existence, types and closures. The successor first-commit dates are git log -S measurements of the name string; a name can first appear in a comment or under an earlier structure before its present declaration.",
  "main_head_at_check": "dbdf44b2b2c8228d6534e6f1d4d2fc56943db1d2",
  "checked_at": "2026-11-19T00:32:54-0700",
  "files": [
   {
    "path": "META/s1062-w4-s920-wall-reverify-436/AreaLawControls.lean",
-   "sha256": "5f0ce78c89d3041f498540b8af800a767783aeba68000a24843bc79948ec65ef",
-   "lines": 195
+   "sha256": "844dee687be8cc832aed4127aff00fd9a883929b37b6a7f17f93560612ededf1",
+   "lines": 197
   },
   {
    "path": "META/s1062-w4-s920-wall-reverify-436/AreaLawControls.out",
@@ -144,18 +148,18 @@
   },
   {
    "path": "META/s1062-w4-s920-wall-reverify-436/README.md",
-   "sha256": "148ed56a1a32f4175cd99e7fd2c99681b7cf0495cacc5099e208094f55eea943",
-   "lines": 277
+   "sha256": "bbb7505cd292c01bc324cefe308ca8aabe4cafe12577ecc9aadb43257dd34433",
+   "lines": 345
   },
   {
    "path": "META/s1062-w4-s920-wall-reverify-436/Successors.lean",
-   "sha256": "398e73c9403b0d6422f82b121329a650b9b77c0d392decf64444b35863f5678b",
-   "lines": 150
+   "sha256": "eee9ec2780c9323c917c41fa6342e0dec482f0b58b3c20311b93c5f0b6a58f98",
+   "lines": 165
   },
   {
    "path": "META/s1062-w4-s920-wall-reverify-436/Successors.out",
-   "sha256": "a43ebfc1907b37a02643557291c0775481241814093dc3772ba177d31313965b",
-   "lines": 252
+   "sha256": "a22ab6dab270ba734a4652463a6c69f1cfd8fa7f518ac64facf82ccd8d21d8a6",
+   "lines": 256
   },
   {
    "path": "META/s1062-w4-s920-wall-reverify-436/sigdiff.py",
@@ -239,18 +243,18 @@
   },
   {
    "path": "META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.diff",
-   "sha256": "2c8baa490f9ef155541199f8708455f85bf15cd7d2438e2dca1b61e8ac27cbc7",
-   "lines": 45
+   "sha256": "52032332d7ddd0ebfac1b290cf34b162b3d75e916f777205103bc6986df7b9ed",
+   "lines": 48
   },
   {
    "path": "META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean",
-   "sha256": "c747d889e2febf67a0e0f77706d37effc6a3fea9999e555a4f64346351afe309",
-   "lines": 205
+   "sha256": "1a9ab53527a89b3327c164a4e5f1b35e2c33c8d8dde270d509897879cfc1a15c",
+   "lines": 208
   },
   {
    "path": "META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.out",
-   "sha256": "809178b30752814f58cfc0700e82e6d289e185e3629e9861511c0e3968674470",
-   "lines": 34
+   "sha256": "ce1cb8f5aa383d657751172179fc931656256c3d39912f3773bc0c161cf3cb07",
+   "lines": 31
   },
   {
    "path": "META/s1062-w4-s920-wall-reverify-436/verbatim/Wightman_massGap_implies_OS_massGap/SingletonRun.lean",
@@ -3011,7 +3015,8 @@
    "command": "lean-check.sh <worktree> META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean",
    "exit_code": 0,
    "output_file": "META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.out",
-   "output_tail": "linter.style.show false`\nMETA/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:118:14: warning: `ENNReal.tsum_eq_zero` has been deprecated: Use `tsum_eq_zero_iff` instead\n\nNote: The updated constant has a different type:\n  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]\n    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],\n    ∑' (i : ι), f i = 0 ↔ ∀ (i : ι), f i = 0\ninstead of\n  ∀ {α : Type u_1} {f : α → ℝ≥0∞}, ∑' (i : α), f i = 0 ↔ ∀ (i : α), f i = 0\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_eq_zero` to `tsum_eq_zero_iff x`).\nMETA/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:49:100: warning: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\n'S919QFT.exists_not_integrable_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFT.os_hasMassGap_schwinger_two_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFT.twoPointTie_of_hasMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFT.os_reconstruction_axiom_iff_existence' depends on axioms: [propext, Classical.choice, Quot.sound]\n\nexit=0"
+   "output_tail": "1/P0_OSInputDecorative.lean:120:8: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.\nHowever, this tactic invocation changed the goal. Please use `change` instead for these purposes.\n\nNote: This linter can be disabled with `set_option linter.style.show false`\nMETA/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean:121:14: warning: `ENNReal.tsum_eq_zero` has been deprecated: Use `tsum_eq_zero_iff` instead\n\nNote: The updated constant has a different type:\n  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]\n    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],\n    ∑' (i : ι), f i = 0 ↔ ∀ (i : ι), f i = 0\ninstead of\n  ∀ {α : Type u_1} {f : α → ℝ≥0∞}, ∑' (i : α), f i = 0 ↔ ∀ (i : α), f i = 0\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_eq_zero` to `tsum_eq_zero_iff x`).\n'S919QFT.exists_not_integrable_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFT.os_hasMassGap_schwinger_two_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFT.twoPointTie_of_hasMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'S919QFT.os_reconstruction_axiom_iff_existence' depends on axioms: [propext, Classical.choice, Quot.sound]\n\nexit=0",
+   "rerun": "repair round 2026-11-19, main dbdf44b2b"
   },
   {
    "command": "lean-check.sh <worktree> .scratch-work/t/TransferSqrtWitness.lean",
@@ -3029,13 +3034,15 @@
    "command": "lean-check.sh <worktree> META/s1062-w4-s920-wall-reverify-436/Successors.lean",
    "exit_code": 0,
    "output_file": "META/s1062-w4-s920-wall-reverify-436/Successors.out",
-   "output_tail": "              ∃ rg_steps,\n                (rg_steps 0).coupling_in = g ∧\n                  (∀ (k : ℕ), (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) ∧\n                    (∀ (k : ℕ), (rg_steps k).coupling_out < (rg_steps k).coupling_in) ∧\n                      (∀ (k : ℕ),\n                          (rg_steps 0).coupling_in⁻¹ ^ 2 + ↑k * (betaCoefficient_SUN N / 2) ≤\n                            (rg_steps k).coupling_in⁻¹ ^ 2) ∧\n                        ∃ M, ∀ (k : ℕ), (rg_steps k).coupling_in⁻¹ ^ 2 ≤ (rg_steps 0).coupling_in⁻¹ ^ 2 + ↑k * M\n@PhysProof.WilsonBlockLink.blockLink : {N d m : ℕ} →\n  PhysProof.WilsonConfiguration.ConfigSpace N (PhysProof.LatticeRectangle.Edge d (2 * m)) →\n    PhysProof.WilsonConfiguration.ConfigSpace N (PhysProof.LatticeRectangle.Edge d m)\n@PhysProof.WilsonDecimationRG.blockEffAction : {N : ℕ} →\n  {E : Type u_1} →\n    [Fintype E] → Finset (Fin 4 → E × Bool) → Finset E → ℝ → PhysProof.WilsonConfiguration.ConfigSpace N E → ℝ\n'PhysProof.Constructive.RenormalizationGroupStatementAudit.uv_stability_conclusion_is_gameable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.Constructive.RenormalizationGroupStatementAudit.rate_bounded_conclusion_still_gameable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonBlockLink.blockLink' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonDecimationRG.blockEffAction' depends on axioms: [propext, Classical.choice, Quot.sound]\n\nexit=0"
+   "output_tail": "              ∃ rg_steps,\n                (rg_steps 0).coupling_in = g ∧\n                  (∀ (k : ℕ), (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) ∧\n                    (∀ (k : ℕ), (rg_steps k).coupling_out < (rg_steps k).coupling_in) ∧\n                      (∀ (k : ℕ),\n                          (rg_steps 0).coupling_in⁻¹ ^ 2 + ↑k * (betaCoefficient_SUN N / 2) ≤\n                            (rg_steps k).coupling_in⁻¹ ^ 2) ∧\n                        ∃ M, ∀ (k : ℕ), (rg_steps k).coupling_in⁻¹ ^ 2 ≤ (rg_steps 0).coupling_in⁻¹ ^ 2 + ↑k * M\n@PhysProof.WilsonBlockLink.blockLink : {N d m : ℕ} →\n  PhysProof.WilsonConfiguration.ConfigSpace N (PhysProof.LatticeRectangle.Edge d (2 * m)) →\n    PhysProof.WilsonConfiguration.ConfigSpace N (PhysProof.LatticeRectangle.Edge d m)\n@PhysProof.WilsonDecimationRG.blockEffAction : {N : ℕ} →\n  {E : Type u_1} →\n    [Fintype E] → Finset (Fin 4 → E × Bool) → Finset E → ℝ → PhysProof.WilsonConfiguration.ConfigSpace N E → ℝ\n'PhysProof.Constructive.RenormalizationGroupStatementAudit.uv_stability_conclusion_is_gameable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.Constructive.RenormalizationGroupStatementAudit.rate_bounded_conclusion_still_gameable' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.WilsonBlockLink.blockLink' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.WilsonDecimationRG.blockEffAction' depends on axioms: [propext, Classical.choice, Quot.sound]\n\nexit=0",
+   "rerun": "repair round 2026-11-19, main dbdf44b2b"
   },
   {
    "command": "lean-check.sh <worktree> META/s1062-w4-s920-wall-reverify-436/AreaLawControls.lean",
    "exit_code": 0,
    "output_file": "META/s1062-w4-s920-wall-reverify-436/AreaLawControls.out",
-   "output_tail": "onian hv he) Ω E₀ →\n          FullSystemGap (Hamiltonian hv he) Ω E₀ Δ →\n            0 < Δ →\n              ∀ (A : Finset (Vertex L)),\n                HasStateSchmidtRankLe A φ 1 →\n                  inner ℂ Ω φ ≠ 0 →\n                    ∀ (m : ℕ),\n                      richardsonRatio E₀ Δ (3 * ↑L ^ 2 * J) ^ m * ‖φ‖ / ‖inner ℂ Ω φ‖ < 1 →\n                        have E_max := 3 * ↑L ^ 2 * J;\n                        vonNeumannEntropy Ω A ≤\n                          ↑m * Real.log ↑(2 + Fintype.card (CrossingEdge A) * q ^ 2) +\n                            2 * ↑q ^ A.card * √(4 * (richardsonRatio E₀ Δ E_max ^ m * ‖φ‖ / ‖inner ℂ Ω φ‖))\n'PhysProof.GridAreaLaw.uniform_area_law_unconditional' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'PhysProof.GridAreaLaw.not_uniform_unitGap_linear_entropy_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.GridAreaLaw.not_uniform_all_state_qudit_linear_entropy_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.GridAreaLaw.vonNeumannEntropy_le_half_mul_log_boundary' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.GridQuantumState.productHamiltonian_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.GridQuantumState.bellGrid_ground_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.GridAreaLaw.grid_hamiltonian_richardson_entropy_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\nexit=0"
+   "output_tail": "onian hv he) Ω E₀ →\n          FullSystemGap (Hamiltonian hv he) Ω E₀ Δ →\n            0 < Δ →\n              ∀ (A : Finset (Vertex L)),\n                HasStateSchmidtRankLe A φ 1 →\n                  inner ℂ Ω φ ≠ 0 →\n                    ∀ (m : ℕ),\n                      richardsonRatio E₀ Δ (3 * ↑L ^ 2 * J) ^ m * ‖φ‖ / ‖inner ℂ Ω φ‖ < 1 →\n                        have E_max := 3 * ↑L ^ 2 * J;\n                        vonNeumannEntropy Ω A ≤\n                          ↑m * Real.log ↑(2 + Fintype.card (CrossingEdge A) * q ^ 2) +\n                            2 * ↑q ^ A.card * √(4 * (richardsonRatio E₀ Δ E_max ^ m * ‖φ‖ / ‖inner ℂ Ω φ‖))\n'PhysProof.GridAreaLaw.uniform_area_law_unconditional' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'PhysProof.GridAreaLaw.not_uniform_unitGap_linear_entropy_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.GridAreaLaw.not_uniform_all_state_qudit_linear_entropy_bound' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.GridAreaLaw.vonNeumannEntropy_le_half_mul_log_boundary' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.GridQuantumState.productHamiltonian_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.GridQuantumState.bellGrid_ground_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.GridAreaLaw.grid_hamiltonian_richardson_entropy_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n\nexit=0",
+   "rerun": "repair round 2026-11-19, main dbdf44b2b"
   },
   {
    "command": "lean-check.sh <worktree> META/s1062-w4-s920-wall-reverify-436/controls/M1GlobalNormAtOne.lean",
@@ -3330,6 +3337,11 @@
    "Classical.choice",
    "Quot.sound",
    "propext"
+  ],
+  "PhysProof.gapDetector_pinned": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "axioms_ported": {
@@ -7125,7 +7137,7 @@
    ]
   }
  },
- "events_emitted": 11,
+ "events_emitted": 14,
  "events": [
   {
    "event_id": "df3952f2-52d3-45bf-8093-c1387b57e9dc",
@@ -7192,7 +7204,93 @@
    "type": "figure",
    "target": "celebration_s920 walls on 4.36",
    "timestamp": "2026-11-19T07:33:59.337814+00:00"
+  },
+  {
+   "event_id": "5d923ca5-e4a2-4e09-abb2-f5e4da009c8a",
+   "type": "discovery",
+   "target": "Open: 8 (correction)",
+   "timestamp": "2026-11-19T08:29:51.530188+00:00"
+  },
+  {
+   "event_id": "4cc97b5c-cd91-43bf-b379-80e64609c137",
+   "type": "explain",
+   "target": "Yang-Mills walls (correction)",
+   "timestamp": "2026-11-19T08:29:52.043013+00:00"
+  },
+  {
+   "event_id": "69489219-23a4-448a-b750-f41c7443ed37",
+   "type": "pattern",
+   "target": "dated successor claims",
+   "timestamp": "2026-11-19T08:29:52.559732+00:00"
   }
  ],
- "events_note": "events_emitted counts every event in JOURNAL/events/1062/ whose JSON names this task, including the figure the feed attached automatically to the proved event (caption: 'RECORDED ... no plain-language summary yet; the Lean statement is the claim'). The strategy and discovery events carry a non-integer --plg-conf (0.8, 0.85), which the schema check reported as a missing confidence rating; later events use integers. The 'error' event goes to the lifecycle channel. The 'struggle' type is deprecated in favour of 'stuck' (schema warning); the event was still recorded."
+ "events_note": "events_emitted counts every event in JOURNAL/events/1062/ whose JSON names this task, including the figure the feed attached automatically to the proved event (caption: 'RECORDED ... no plain-language summary yet; the Lean statement is the claim'). The strategy and discovery events carry a non-integer --plg-conf (0.8, 0.85), which the schema check reported as a missing confidence rating; later events use integers. The 'error' event goes to the lifecycle channel. The 'struggle' type is deprecated in favour of 'stuck' (schema warning); the event was still recorded. Repair round: three correction events were emitted (5d923ca5 discovery 'Open: 8 (correction)', 4cc97b5c explain depth 1 'Yang-Mills walls (correction)', 69489219 pattern 'dated successor claims'), correcting the overclaims in explain 7295d117 and connection 88d7a087 (area-law hypotheses 'all do work'; classification 'kernel-checked' including choice-dependence; Wightman content 'moved' to a successor). events_emitted is recounted from JOURNAL/events/1062/ by investigation_id.",
+ "successor_first_commit": {
+  "method": "git log -S <name> --reverse --format='%h %ad' --date=short -- PhysProof, in the main checkout at dbdf44b2b; s920 is f4c7143b4 (2026-10-06)",
+  "exists_horizontalLift_Icc_zero_one_of_linear": "e00dca850 2026-08-02 (before s920)",
+  "horizontalLift_deriv_existence": "70b9d1def 2026-08-07 (before s920)",
+  "horizontalLift_deriv_uniqueness": "70b9d1def 2026-08-07 (before s920)",
+  "LCQFT.haagKastler_is_lcqft_on_minkowski_causal": "ea2a0c4ff 2026-08-07 (s799, before s920)",
+  "Metatheory.self_verification_chain_conclusion_degenerate": "db4ad7578 2026-08-11 (s803, before s920)",
+  "Metatheory.no_injective_venv_byte_encoder": "07d33de24 2026-08-11 (s803, before s920)",
+  "horizontalLift_Icc_unique_of_linear": "d043652c3 2026-08-17 (before s920)",
+  "RenormalizationGroupStatementAudit.uv_stability_conclusion_is_gameable": "c3e8269c1 2026-08-18 (s852, before s920)",
+  "RenormalizationGroupStatementAudit.rate_bounded_conclusion_still_gameable": "afcf350d5 2026-08-19 (before s920)",
+  "LatticeLimitStatementAudit.targetConclusion_iff_exists_pos": "0a9d6d46c 2026-08-19 (before s920)",
+  "HorizontalLiftChoice.live_pair_unsat": "f4c7143b4 2026-10-06 (s920 itself)",
+  "OSTheoryCollapse.OSTheory_eq_trivial": "f4c7143b4 2026-10-06 (s920 itself)",
+  "OSTheoryCollapse.exists_hasMassGap_iff": "f4c7143b4 2026-10-06 (s920 itself)",
+  "NormedTransportAtlas.existsUnique_horizontal": "486fa7a04 2026-10-08 (the name; `NormedTransportAtlas` as a string first at dd0e4de3a 2026-10-14)",
+  "NormedTransportAtlas.horizontal_exists_of_start / horizontal_eq_of_start": "8b1335c9c 2026-11-06",
+  "BundleConnection.horizontalLift_exists_bundle / horizontalLift_unique_bundle": "9e2141295 2026-11-06",
+  "LCQFT.haagKastler_is_lcqft_on_minkowski_local, trace_mink_timelike_noncomm, freeFunctor_fails_locality": "ee9f508ec 2026-11-06",
+  "LatticeGapRung4Objects.LatticeGapRung4, rung4_inequality_on_strong_window; LatticeLimitStatementAudit.targets_near_continuum_iff": "9c90f467a 2026-11-06",
+  "LatticeGapRung4Objects.latticeGapRung4_one": "4d22f7dd1 2026-11-06",
+  "WilsonBlockLink.blockLink, WilsonDecimationRG.blockEffAction": "da58c7549 2026-11-06",
+  "PinnedOn, gapDetector_pinned": "a3e2a92e5 2026-11-06 (added to Successors.lean in the repair round)",
+  "Physics.QFT.Axioms.SchwartzOSReconstructionWithMassGapSpec": "1edca8ddd 2026-11-11",
+  "FreeScalarSchwartzTie.freeWightman_reconstruction_instance": "bcf3a077a 2026-11-15"
+ },
+ "repair_round": {
+  "date": "2026-11-19",
+  "main_head_at_check": "dbdf44b2b2c8228d6534e6f1d4d2fc56943db1d2",
+  "rechecked": [
+   "META/s1062-w4-s920-wall-reverify-436/Successors.lean",
+   "META/s1062-w4-s920-wall-reverify-436/ported/latticeGapSurvivesContinuumLimit_unconditional/skeptic1/P0_OSInputDecorative.lean",
+   "META/s1062-w4-s920-wall-reverify-436/AreaLawControls.lean"
+  ],
+  "findings_and_fixes": [
+   {
+    "severity": "major",
+    "finding": "README Finding 2, line 162, Successors.lean header and commit 3aab6149d said each wall's successor carries its honest content and was built since s920",
+    "fix": "Reworded in README (Answer, layout row, successors section, Finding 2) and Successors.lean header and Wightman/self_verification sections; added a first-commit column measured with git log -S (ten mapped declarations predate s920); stated per wall whether a same-direction repair exists; added PinnedOn/gapDetector_pinned checks (candidate shape, not a repair). Commit messages cannot be rewritten; README 'Corrections after review' records the correction."
+   },
+   {
+    "severity": "minor",
+    "finding": "'one real theorem' for uniform_area_law_unconditional",
+    "fix": "README Answer and Finding 1 now say 'one genuine open target (open in this tree; external formal proof on record, not re-run)'; receipt classification updated."
+   },
+   {
+    "severity": "minor",
+    "finding": "explain event 7295d117 overclaimed (all hypotheses do work; whole classification kernel-checked, incl. choice-dependence)",
+    "fix": "correction event 5d923ca5 (discovery) emitted; README and receipt classification state that only joint unsatisfiability of the horizontal-lift pair is kernel-checked and that gap-only and uniqueness-only mutants are untested."
+   },
+   {
+    "severity": "minor",
+    "finding": "connection event 88d7a087 said the Wightman wall's content moved to a successor",
+    "fix": "correction event 4cc97b5c (explain, depth 1) emitted: converse-direction successor only; uv successors carry no RG bound; no repaired self_verification statement; ten successors predate s920."
+   },
+   {
+    "severity": "minor",
+    "finding": "P0 port described as 'no statement change' though the signature's instance binder changed",
+    "fix": "port comment, README and receipt ports[].change now say: one instance binder renamed to the class the deprecated alias names, three proof-level edits, no change of meaning; the long binder line was wrapped (removing the long-line warning the rename introduced); port recompiled, exit 0, closures unchanged (kernel three); .diff and .out regenerated."
+   },
+   {
+    "severity": "minor",
+    "finding": "unqualified forms (five files renamed; 28 declarations unchanged; log 2/2 floor; satisfiable at every L)",
+    "fix": "README Answer now says '28 declarations they read that sigdiff.py lists' with deeper definitions named as not compared; 'What is NOT proved' and 'Corrections after review' give the qualified forms (nine copies; floor at q = 2, J = 2, Δ = 1; non-vacuity at J = Δ = 1). AreaLawControls.lean's header table, facts list and non-vacuity section title now say the hypotheses are shown satisfiable at J = Δ = 1 only, and its scope note adds that the uniqueness-only mutant is untested and that the controls do not show every hypothesis does work (docstring-only change; recompiled, exit 0, no warnings, output unchanged)."
+   }
+  ]
+ },
+ "checked_at_repair": "2026-11-19T01:30:00-0700"
 }

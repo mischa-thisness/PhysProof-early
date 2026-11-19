@@ -1,12 +1,14 @@
 import PhysProof.Physics.QFT.Axioms.Reconstruction
--- s1062 port (Lean v4.36.0-rc2), four proof-level edits in `exists_not_integrable_mul`, no
--- statement change: (1) Mathlib renamed the class `NoAtoms` (singletons are null) to
--- `NullSingletonClass` and kept `NoAtoms` only as a deprecated alias, which is not accepted as
--- an instance binder, so `[NoAtoms μ]` became `[NullSingletonClass μ]`; (2) `simpa [hPdef]
--- using h0` no longer matches the new simp normal form and became `exact h0` (the two sides
--- agree by unfolding); (3) the lambda passed to `Set.indicator_of_notMem` got the binder
--- type `x ∈ B k`, which the elaborator no longer infers; (4) `zero_le _` became `zero_le`
--- (its argument is now implicit).
+-- s1062 port (Lean v4.36.0-rc2), all inside `exists_not_integrable_mul`: one instance binder
+-- in its signature renamed, three proof-level edits; no change of meaning. (1) Mathlib renamed
+-- the class `NoAtoms` (singletons are null) to `NullSingletonClass` and kept
+-- `alias NoAtoms := NullSingletonClass` (deprecated; NullSingletonClass.lean:35), which an
+-- instance binder does not accept, so the binder `[NoAtoms μ]` became `[NullSingletonClass μ]`
+-- (the same class under its new name; the binder line is wrapped to stay under 100 columns);
+-- (2) `simpa [hPdef] using h0` no longer matches the new simp normal form and became
+-- `exact h0` (the two sides agree by unfolding); (3) the lambda passed to
+-- `Set.indicator_of_notMem` got the binder type `x ∈ B k`, which the elaborator no longer
+-- infers; (4) `zero_le _` became `zero_le` (its argument is now implicit).
 set_option autoImplicit false
 
 /-!
@@ -46,7 +48,8 @@ namespace S919QFT
 measure, a function that is not a.e. zero has a multiplier making it non-integrable. -/
 theorem exists_not_integrable_mul
     {E : Type*} [MetricSpace E] [ProperSpace E] [SecondCountableTopology E]
-    [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [IsLocallyFiniteMeasure μ] [NullSingletonClass μ]
+    [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [IsLocallyFiniteMeasure μ]
+    [NullSingletonClass μ]
     (h : E → ℝ) (hm : AEStronglyMeasurable h μ) (hne : ¬ (h =ᵐ[μ] 0)) :
     ∃ u : E → ℝ, ¬ Integrable (fun x => h x * u x) μ := by
   set h' := hm.mk h with hh'def

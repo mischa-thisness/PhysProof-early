@@ -18,14 +18,15 @@ predicates (`IsGridHamiltonian`, `UniqueGround`, `FullSystemGap`, `vonNeumannEnt
 
 | s920 failure mode | test here | result |
 |---|---|---|
-| hypotheses never satisfiable (vacuous) | product Hamiltonian at every `q ≥ 2`, `L` | satisfiable |
+| hypotheses never satisfiable | product Hamiltonian, all `q ≥ 2`, `L`; `J = Δ = 1` | satisfiable |
 | conclusion true without the hypotheses | drop every Hamiltonian hypothesis | false |
 | a hypothesis decorative | replace locality by a global norm bound | false |
 | existential gamed by a witness | let `C` depend on `L` | true, so all content is uniformity |
 
 Facts used and where they live (all in-tree, all checked here by instantiation):
 
-* non-vacuity: `GridQuantumState.productHamiltonian_isGrid`, `_uniqueGround`, `_gap`;
+* non-vacuity (checked at `J = Δ = 1` only): `GridQuantumState.productHamiltonian_isGrid`,
+  `_uniqueGround`, `_gap`;
 * hypothesis-free conclusion false: `GridAreaLaw.not_uniform_all_state_qudit_linear_entropy_bound`;
 * locality-free statement false: `GridAreaLaw.not_uniform_unitGap_linear_entropy_bound`, restated
   below in the target's exact shape as `not_globalNormAreaLaw`;
@@ -56,7 +57,8 @@ Hence no argument that uses only Hermiticity, a unique ground state, the gap and
 can prove the target: a proof has to use the onsite/edge (local) structure. And a proof has to
 use some hypothesis beyond normalisation (the hypothesis-free mutant is false). Whether the
 gap hypothesis alone, with locality kept, can be dropped is not tested here (that needs a
-gapless local family with growing entropy).
+gapless local family with growing entropy), and neither is dropping ground-state uniqueness
+alone; so these controls do not show that every hypothesis does work.
 "Open" here means open in this tree, not open in the literature. A proof is claimed in an
 unrefereed manuscript (OpenAI family 265, 2026-09-24), and the META package
 `META/claude-uniform-area-law-2026-10-26/` records a kernel-checked derivation of a mirrored
@@ -141,7 +143,7 @@ example : UniformAreaLaw → SizeDependentAreaLaw := by
   obtain ⟨C, hC, hall⟩ := h q hq J Δ hJ hΔ
   exact ⟨C, hC, hall L hL⟩
 
-/-! ## Non-vacuity: the hypotheses hold at every lattice size and every `q ≥ 2` -/
+/-! ## Non-vacuity: at `J = Δ = 1` the hypotheses hold at every lattice size and every `q ≥ 2` -/
 
 example (q : ℕ) (hq : 2 ≤ q) (L : ℕ) :
     ∃ (hv : Vertex L → Operator L q) (he : Edge L → Operator L q) (Ω : State L q),
