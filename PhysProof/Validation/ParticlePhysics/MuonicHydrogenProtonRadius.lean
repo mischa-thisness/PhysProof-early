@@ -50,7 +50,8 @@ the proton's size: about 5.2 meV for every square femtometre of radius. This mod
 computes that 5.2 from the fine-structure constant, the muon and proton masses and
 the exact SI values of h, c and e, then reads the proton's radius off the measured
 level splitting. The answer, 0.84087 fm, matches today's accepted value and sits
-seven standard deviations below the 2010 value from ordinary hydrogen. The computed
+seven standard deviations below the 2010 value from ordinary hydrogen and electron
+scattering. The computed
 coefficient alone is not enough: the small corrections to it, which are quoted from
 the 2013 theory paper, move the radius by 0.0024 fm, six times the error bar.
 confidence: 80
@@ -119,7 +120,7 @@ electron vacuum polarisation (0.0275) and smaller radiative terms (their Eq. (24
   `s`; `ball_moment_eq_two_pi_third_msr` — the uniform ball gives `(2π/3)·⟨r²⟩` too.
 * `MuonicHydrogen.psi2S_radial_equation` — `psi2S (1/(αm))` solves
   `−(1/2m)(ψ'' + 2ψ'/r) − (α/r)ψ = −(α²m/8)ψ` for `r ≠ 0`; `psi2S_node` — node at `2a`;
-  `psi2S_norm` — `∫₀^∞ 4πr²·psi2S² = 32π a³`; `psi2S_density_origin` — any normalising
+  `psi2S_eq_zero_iff` — it is the only zero; `psi2S_norm` — `∫₀^∞ 4πr²·psi2S² = 32π a³`; `psi2S_density_origin` — any normalising
   constant gives `|ψ(0)|² = 1/(8π a³)`.
 * `MuonicHydrogen.finiteSizeLeadingCoeff_eq_structural` — the coefficient equals
   `(2π/3)·α·ħc·(1/(8π a_μ³))·10⁹`; `muonicBohrRadiusFm_bounds` — `a_μ ∈ (284.74, 284.75)` fm;
@@ -146,21 +147,35 @@ electron vacuum polarisation (0.0275) and smaller radiative terms (their Eq. (24
   statement for inclusion in the CODATA-2022 interval is false (explicit witness).
 * `muonicLambShiftCodata2022Test_consistent` — `TestablePrediction` instance: the
   measured Lamb shift lies in the band the theory predicts over the CODATA-2022 radius.
-* `muonic_lamb_shift_refutes_codata2010_radius` — the measured Lamb shift lies outside
-  the band the theory predicts over the CODATA-2010 radius.
-* `muonic_lamb_shift_refutes_leading_order_theory` — the measured Lamb shift lies
-  outside the band of the leading-order theory over the CODATA-2022 radius.
+* `muonic_lamb_shift_refutes_codata2010_radius` — the measured Lamb shift's 1σ interval
+  is not contained in the band the theory predicts over the CODATA-2010 radius;
+  `codata2010_band_below_muonic_lamb_shift` — every point of that band lies below every
+  point of the measured interval (so the two are disjoint,
+  `muonic_lamb_shift_disjoint_codata2010_band`).
+* `muonic_lamb_shift_refutes_leading_order_theory` — the measured Lamb shift's 1σ
+  interval is not contained in the band of the leading-order theory over the CODATA-2022
+  radius; `muonic_lamb_shift_below_leading_order_band` — it lies wholly below that band
+  (disjoint: `muonic_lamb_shift_disjoint_leading_order_band`).
 * `MuonicHydrogen.muonic_radius_band_1sigma` — every nonnegative root of the theory with
   all four inputs in their 1σ boxes lies in `[0.840, 0.842]` fm;
-  `proton_radius_codata2010_outside_muonic_band` — the CODATA-2010 1σ interval does not.
+  `proton_radius_codata2010_outside_muonic_band` — the CODATA-2010 1σ interval is not
+  contained in that band; `muonic_band_below_codata2010` — it lies wholly above it
+  (disjoint: `codata2010_disjoint_muonic_band`).
+* `MuonicHydrogen.codata2010_central_mem_coarse_band`,
+  `codata2010_overshoots_coarse_band` — the node's coarse `[0.82, 0.88]` fm band
+  contains the 2010 central value but not its 1σ interval.
 
 ## Why this matters
 
 The repo's proton-radius node (`FundamentalConstantsTest.proton_charge_radius`) carried
-the CODATA-2022 value with a coarse `[0.82, 0.88]` fm band that the superseded 2010 value
-also passes. This module gives the node a route from a measurement: the muonic Lamb shift
-fixes `r_p` to `±0.0004` fm because the muon's density at the proton is
-`(m_r^μ/m_r^e)³ ≈ 6.4×10⁶` times the electron's, and it separates the 2010 and 2022
+the CODATA-2022 value with a coarse `[0.82, 0.88]` fm band. That band contains the
+superseded 2010 central value 0.8775 fm (`codata2010_central_mem_coarse_band`); the 2010
+1σ interval `[0.8724, 0.8826]` fm reaches 0.0026 fm past its upper edge, so the 2010
+record fails `consistentWith` on it, but only by that margin
+(`codata2010_overshoots_coarse_band`). This module gives the node a route from a
+measurement: the muonic Lamb shift fixes `r_p` to `±0.0004` fm because the muon's
+density at the proton is `(m_r^μ/m_r^e)³ ≈ 6.4×10⁶` times the electron's, and it separates
+the 2010 and 2022
 values by more than seven standard deviations. The dominant size coefficient is computed
 from encoded constants instead of copied, and the module shows that the cited 0.6 % of
 corrections to it shift the radius by six standard deviations, so they cannot be dropped.
@@ -175,7 +190,9 @@ corrections to it shift the radius by six standard deviations, so they cannot be
   `shellFirstOrderShift`); the extension of the shell results to an arbitrary spherical
   charge distribution by superposition; and the 2P levels' finite-size shift (zero at
   this order, cited). `psi2S` is identified as the 2S state by its radial equation, its
-  energy `−α²m/8` and its single node; completeness of the Coulomb spectrum is not used.
+  energy `−α²m/8` and its single node (`psi2S_eq_zero_iff`); that an `l = 0` eigenfunction
+  with one node is the 2S state (Sturm oscillation, completeness of the Coulomb spectrum)
+  is not proved.
 * The 1 % bracket (`shellFirstOrderShift_bracket`) is for a shell-shaped proton. It shows
   the `|ψ(r)|² → |ψ(0)|²` step costs at most 1 % in that model; it does not compute the
   third-Zemach-moment correction of the real proton, which is part of the cited terms.
@@ -387,7 +404,7 @@ that can be checked without a Hilbert-space formalism:
 2. **The 2S wavefunction.** `psi2S a r = (2 − r/a)·e^{−r/(2a)}` solves the `l = 0` radial
    Coulomb equation with `E = −α²m/8` (the `n = 2` Bohr level) when `a = 1/(α m)`
    (`psi2S_radial_equation`, natural units), has its one radial node at `r = 2a`
-   (`psi2S_node`), and `∫₀^∞ 4πr²·psi2S² dr = 32π a³` (`psi2S_norm`, through Mathlib's
+   (`psi2S_node`; the only zero by `psi2S_eq_zero_iff`), and `∫₀^∞ 4πr²·psi2S² dr = 32π a³` (`psi2S_norm`, through Mathlib's
    Gamma integral). Any normalising constant therefore gives `|ψ(0)|² = 1/(8π a³)`
    (`psi2S_density_origin`).
 3. **Assembly.** `finiteSizeLeadingCoeff_eq_structural`: the coefficient equals
@@ -600,9 +617,16 @@ theorem psi2S_radial_equation (α m r : ℝ) (hm : m ≠ 0) (hr : r ≠ 0) :
   field_simp
   ring
 
-/-- The 2S state has its single radial node at `r = 2a`. -/
+/-- The 2S radial function vanishes at `r = 2a`. That this is its only zero is
+    `psi2S_eq_zero_iff`. -/
 theorem psi2S_node (a : ℝ) (ha : a ≠ 0) : psi2S a (2 * a) = 0 := by
   unfold psi2S; field_simp; ring
+
+/-- **The node at `r = 2a` is the only zero of `psi2S a`** (for `a ≠ 0`): the exponential
+    never vanishes, so `psi2S a r = 0` exactly when `2 − r/a = 0`. -/
+theorem psi2S_eq_zero_iff (a r : ℝ) (ha : a ≠ 0) : psi2S a r = 0 ↔ r = 2 * a := by
+  unfold psi2S
+  rw [mul_eq_zero, or_iff_left (Real.exp_ne_zero _), sub_eq_zero, eq_div_iff ha, eq_comm]
 
 /-- The arithmetic of the assembly: `(2π/3)·(1/(8π)) = 1/12`. -/
 theorem two_pi_third_times_density_factor :
@@ -1175,6 +1199,28 @@ theorem codata2022_inside_muonic_band :
   · rw [r2022_value, r2022_unc]; norm_num
   · rw [r2022_value, r2022_unc]; norm_num
 
+/-- The proton-radius node's coarse band `[0.82, 0.88]` fm
+    (`proton_charge_radius_consistent`) contains the superseded CODATA-2010 central value
+    `0.8775` fm. -/
+theorem codata2010_central_mem_coarse_band :
+    (proton_charge_radius_codata2010.value : ℝ) ∈ Set.Icc (82 / 100 : ℝ) (88 / 100) := by
+  rw [r2010_value]; norm_num
+
+/-- The same coarse band does not contain the CODATA-2010 1σ interval `[0.8724, 0.8826]` fm:
+    its upper end passes `0.88` (by `0.0026` fm), so the record is not `consistentWith` the
+    band. Stated as a conjunction on purpose: the omnibus generator registers a bare
+    `¬ m.consistentWith B` theorem as a refutation of a rival theory's band, and
+    `[0.82, 0.88]` is the node's own coarse band, not a rival theory, so it must not be
+    counted there. -/
+theorem codata2010_overshoots_coarse_band :
+    (88 / 100 : ℝ) <
+        (proton_charge_radius_codata2010.value : ℝ) + proton_charge_radius_codata2010.uncertainty ∧
+      ¬ proton_charge_radius_codata2010.consistentWith (Set.Icc (82 / 100 : ℝ) (88 / 100)) := by
+  refine ⟨?_, ?_⟩
+  · rw [r2010_value, r2010_unc]; norm_num
+  · rw [Measurement.consistentWith_Icc_iff, r2010_value, r2010_unc]
+    norm_num
+
 /-- The Lamb shift (meV) the cited theory predicts at the CODATA-2010 central radius,
     `ΔE_L(0.8775) = 202.04159…` meV. An energy, so the gap below compares energies. -/
 noncomputable def predictedLambShiftCodata2010 : ℝ :=
@@ -1234,8 +1280,9 @@ theorem muonicLambShiftCodata2022Test_consistent :
 
 /-- **The muonic Lamb shift refutes the CODATA-2010 radius.** The cited theory evaluated over
     the CODATA-2010 1σ interval `[0.8724, 0.8826]` fm predicts `[201.99468, 202.08825]` meV;
-    the measured `[202.3683, 202.3729]` meV lies wholly above it. CODATA 2010 did not use the
-    muonic data, so this comparison is not circular. -/
+    the measured `[202.3683, 202.3729]` meV is not contained in it. (It lies wholly above it:
+    `codata2010_band_below_muonic_lamb_shift`.) CODATA 2010 did not use the muonic data, so
+    this comparison is not circular. -/
 theorem muonic_lamb_shift_refutes_codata2010_radius :
     ¬ (muonic_hydrogen_lamb_shift_2013.consistentWith
       (MuonicHydrogen.lambShiftBandOf proton_charge_radius_codata2010)) := by
@@ -1247,17 +1294,61 @@ theorem muonic_lamb_shift_refutes_codata2010_radius :
     MuonicHydrogen.lamb_unc]
   norm_num
 
+/-- **The CODATA-2010 band lies wholly below the measured muonic Lamb shift**: every value
+    `y` the cited theory predicts over the CODATA-2010 1σ radius interval (at most
+    `202.08825` meV) is below every value `x` in the measured 1σ interval (at least
+    `202.3683` meV). -/
+theorem codata2010_band_below_muonic_lamb_shift :
+    ∀ y ∈ MuonicHydrogen.lambShiftBandOf proton_charge_radius_codata2010,
+      ∀ x ∈ muonic_hydrogen_lamb_shift_2013.interval, y < x := by
+  intro y hy x hx
+  unfold MuonicHydrogen.lambShiftBandOf MuonicHydrogen.lambShiftTheory
+    MuonicHydrogen.lambShiftRadiusIndependent MuonicHydrogen.lambShiftTPE
+    MuonicHydrogen.lambShiftRadiusCoeff at hy
+  unfold Measurement.interval at hx
+  rw [MuonicHydrogen.r2010_value, MuonicHydrogen.r2010_unc] at hy
+  rw [MuonicHydrogen.lamb_value, MuonicHydrogen.lamb_unc] at hx
+  simp only [Set.mem_Icc] at hx hy
+  norm_num at hx hy
+  linarith [hx.1, hy.2]
+
+/-- The measured muonic Lamb shift interval and the CODATA-2010 theory band are disjoint. -/
+theorem muonic_lamb_shift_disjoint_codata2010_band :
+    Disjoint muonic_hydrogen_lamb_shift_2013.interval
+      (MuonicHydrogen.lambShiftBandOf proton_charge_radius_codata2010) :=
+  Set.disjoint_left.2 fun x hx hy =>
+    lt_irrefl x (codata2010_band_below_muonic_lamb_shift x hy x hx)
+
 /-- **Kernel backing for the CODATA-2010 node's `pass: false`.** Its 1σ interval
     `[0.8724, 0.8826]` fm is not inside the muonic radius band `[0.840, 0.842]` fm
-    (`MuonicHydrogen.muonic_radius_band_1sigma`); it lies wholly above it. -/
+    (`MuonicHydrogen.muonic_radius_band_1sigma`). (It lies wholly above it:
+    `muonic_band_below_codata2010`.) -/
 theorem proton_radius_codata2010_outside_muonic_band :
     ¬ (proton_charge_radius_codata2010.consistentWith (Set.Icc (84 / 100 : ℝ) (842 / 1000))) := by
   rw [Measurement.consistentWith_Icc_iff, MuonicHydrogen.r2010_value, MuonicHydrogen.r2010_unc]
   norm_num
 
+/-- **The muonic radius band lies wholly below the CODATA-2010 interval**: every `y` in
+    `[0.840, 0.842]` fm is below every `x` in `[0.8724, 0.8826]` fm. -/
+theorem muonic_band_below_codata2010 :
+    ∀ y ∈ Set.Icc (84 / 100 : ℝ) (842 / 1000),
+      ∀ x ∈ proton_charge_radius_codata2010.interval, y < x := by
+  intro y hy x hx
+  unfold Measurement.interval at hx
+  rw [MuonicHydrogen.r2010_value, MuonicHydrogen.r2010_unc] at hx
+  simp only [Set.mem_Icc] at hx hy
+  norm_num at hx
+  linarith [hx.1, hy.2]
+
+/-- The CODATA-2010 1σ radius interval and the muonic radius band are disjoint. -/
+theorem codata2010_disjoint_muonic_band :
+    Disjoint proton_charge_radius_codata2010.interval (Set.Icc (84 / 100 : ℝ) (842 / 1000)) :=
+  Set.disjoint_left.2 fun x hx hy => lt_irrefl x (muonic_band_below_codata2010 x hy x hx)
+
 /-- **The leading-order theory fails at the measurement's precision.** With `5.2275`
     replaced by the computed `5.19745…`, the band over the CODATA-2022 1σ radius is
-    `[202.3873, 202.3986]` meV, wholly above the measured `[202.3683, 202.3729]` meV. Partly
+    `[202.3873, 202.3986]` meV, and the measured `[202.3683, 202.3729]` meV is not contained
+    in it. (It lies wholly below it: `muonic_lamb_shift_below_leading_order_band`.) Partly
     circular (CODATA 2022 contains the muonic data, analysed with the full theory); the
     non-circular form is `MuonicHydrogen.leadingOrder_shift_exceeds_six_sigma`. -/
 theorem muonic_lamb_shift_refutes_leading_order_theory :
@@ -1274,6 +1365,31 @@ theorem muonic_lamb_shift_refutes_leading_order_theory :
   intro h
   have := h.1
   nlinarith
+
+/-- **The measured muonic Lamb shift lies wholly below the leading-order band**: every `x`
+    in the measured 1σ interval (at most `202.3729` meV) is below every `z` the leading-order
+    theory predicts over the CODATA-2022 1σ radius interval (at least `202.3873` meV, using
+    `finiteSizeLeadingCoeff < 5.19746`). -/
+theorem muonic_lamb_shift_below_leading_order_band :
+    ∀ x ∈ muonic_hydrogen_lamb_shift_2013.interval,
+      ∀ z ∈ MuonicHydrogen.leadingOrderBandOf proton_charge_radius, x < z := by
+  intro x hx z hz
+  obtain ⟨_, hc⟩ := MuonicHydrogen.finiteSizeLeadingCoeff_bounds
+  unfold MuonicHydrogen.leadingOrderBandOf MuonicHydrogen.leadingOrderTheory
+    MuonicHydrogen.lambShiftRadiusIndependent MuonicHydrogen.lambShiftTPE at hz
+  unfold Measurement.interval at hx
+  rw [MuonicHydrogen.r2022_value, MuonicHydrogen.r2022_unc] at hz
+  rw [MuonicHydrogen.lamb_value, MuonicHydrogen.lamb_unc] at hx
+  simp only [Set.mem_Icc] at hx hz
+  norm_num at hx hz
+  linarith [hx.2, hz.1]
+
+/-- The measured muonic Lamb shift interval and the leading-order band are disjoint. -/
+theorem muonic_lamb_shift_disjoint_leading_order_band :
+    Disjoint muonic_hydrogen_lamb_shift_2013.interval
+      (MuonicHydrogen.leadingOrderBandOf proton_charge_radius) :=
+  Set.disjoint_left.2 fun x hx hz =>
+    lt_irrefl x (muonic_lamb_shift_below_leading_order_band x hx x hz)
 
 end PhysProof
 
@@ -1342,6 +1458,15 @@ open PhysProof PhysProof.MuonicHydrogen
 #check @muonicRadius_mem_band
 #check @codata2022_inside_muonic_band
 #check @muonic_lamb_shift_in_yaml_band
+#check @psi2S_eq_zero_iff
+#check @codata2010_central_mem_coarse_band
+#check @codata2010_overshoots_coarse_band
+#check @codata2010_band_below_muonic_lamb_shift
+#check @muonic_lamb_shift_disjoint_codata2010_band
+#check @muonic_band_below_codata2010
+#check @codata2010_disjoint_muonic_band
+#check @muonic_lamb_shift_below_leading_order_band
+#check @muonic_lamb_shift_disjoint_leading_order_band
 
 -- Concrete instances: a 1 fm shell, and the 2S density for a = 1.
 example : ∫ r in (0 : ℝ)..1, 4 * Real.pi * r ^ 2 * (1 / r - 1 / 1) = 2 * Real.pi / 3 := by
@@ -1350,6 +1475,11 @@ example : (1 / (32 * Real.pi)) * psi2S 1 0 ^ 2 = 1 / (8 * Real.pi) := by
   have h := psi2S_density_origin 1 (1 / (32 * Real.pi)) one_pos (by
     rw [psi2S_norm 1 one_pos]; have : Real.pi ≠ 0 := Real.pi_ne_zero; field_simp)
   simpa using h
+-- The node is unique: for a = 1, psi2S vanishes at r = 2 and nowhere else (e.g. not at r = 3).
+example : psi2S 1 2 = 0 := (psi2S_eq_zero_iff 1 2 one_ne_zero).2 (by norm_num)
+example : psi2S 1 3 ≠ 0 := fun h => by
+  have := (psi2S_eq_zero_iff 1 3 one_ne_zero).1 h
+  norm_num at this
 
 end Checks
 
@@ -1406,6 +1536,33 @@ assert_pure_kernel PhysProof.MuonicHydrogen.muonicRadius_mem_band
 assert_pure_kernel PhysProof.MuonicHydrogen.codata2022_inside_muonic_band
 assert_pure_kernel PhysProof.MuonicHydrogen.lambShiftBandOf_codata2022_subset
 assert_pure_kernel PhysProof.MuonicHydrogen.muonic_lamb_shift_in_yaml_band
+
+-- Input unfoldings and positivity helpers (used by the guarded theorems above).
+assert_pure_kernel PhysProof.MuonicHydrogen.alphaInv_value
+assert_pure_kernel PhysProof.MuonicHydrogen.muonMass_value
+assert_pure_kernel PhysProof.MuonicHydrogen.protonMass_value
+assert_pure_kernel PhysProof.MuonicHydrogen.lamb_value
+assert_pure_kernel PhysProof.MuonicHydrogen.lamb_unc
+assert_pure_kernel PhysProof.MuonicHydrogen.r2010_value
+assert_pure_kernel PhysProof.MuonicHydrogen.r2010_unc
+assert_pure_kernel PhysProof.MuonicHydrogen.r2022_value
+assert_pure_kernel PhysProof.MuonicHydrogen.r2022_unc
+assert_pure_kernel PhysProof.MuonicHydrogen.hcMeVfm_pos
+assert_pure_kernel PhysProof.MuonicHydrogen.fineStructure_pos
+assert_pure_kernel PhysProof.MuonicHydrogen.reducedMassMeV_pos
+assert_pure_kernel PhysProof.MuonicHydrogen.muonicRadiusSq_pos
+assert_pure_kernel PhysProof.MuonicHydrogen.leadingOrderNumerator_eq
+
+-- Repair round: the single node, the strict orderings behind "wholly above", the coarse band.
+assert_pure_kernel PhysProof.MuonicHydrogen.psi2S_eq_zero_iff
+assert_pure_kernel PhysProof.MuonicHydrogen.codata2010_central_mem_coarse_band
+assert_pure_kernel PhysProof.MuonicHydrogen.codata2010_overshoots_coarse_band
+assert_pure_kernel PhysProof.codata2010_band_below_muonic_lamb_shift
+assert_pure_kernel PhysProof.muonic_lamb_shift_disjoint_codata2010_band
+assert_pure_kernel PhysProof.muonic_band_below_codata2010
+assert_pure_kernel PhysProof.codata2010_disjoint_muonic_band
+assert_pure_kernel PhysProof.muonic_lamb_shift_below_leading_order_band
+assert_pure_kernel PhysProof.muonic_lamb_shift_disjoint_leading_order_band
 
 #print axioms PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_bounds
 #print axioms PhysProof.MuonicHydrogen.muonicRadius_mem_codata2022

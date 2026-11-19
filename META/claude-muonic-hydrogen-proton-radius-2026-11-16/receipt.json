@@ -1,618 +1,734 @@
 {
-  "task": "claude-muonic-hydrogen-proton-radius-2026-11-16",
-  "author": "Claude Code worker (Opus 5.5)",
-  "session_id": "1062",
-  "branch": "claude/muonic-hydrogen-proton-radius-2026-11-16",
-  "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
-  "toolchain": "leanprover/lean4:v4.36.0-rc2",
-  "files": [
-    {
-      "path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
-      "sha256": "b2a8767e6381850a5730c46c0703f0acc5a1140728d77b0c51d0dae5085f67c5",
-      "lines": 1417
-    },
-    {
-      "path": "META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants.lean.txt",
-      "sha256": "7aa535821e1f4270f4222985557a473046b60df804b6476d9bf68c164c93ef28",
-      "lines": 107
-    },
-    {
-      "path": "META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants.out.txt",
-      "sha256": "2a2302df5b50826915f8090313e9878b900024b3a489b718d106878db283df73",
-      "lines": 45
-    },
-    {
-      "path": "META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants2.lean.txt",
-      "sha256": "65e9f4b890f72a9196a930c856bc93cff881b1e36d99ee31b6d20da3e2e95b9a",
-      "lines": 53
-    },
-    {
-      "path": "META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants2.out.txt",
-      "sha256": "d542f8cb678099f84278adbfdc756fb8e29a2b3664bc2f34e4bcec21e6c3026c",
-      "lines": 32
-    }
-  ],
-  "checks": [
-    {
-      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-proton-radius-2026-11-16 PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
-      "exit_code": 0,
-      "output_tail": "'PhysProof.MuonicHydrogen.psi2S_radial_equation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_eq_structural' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.MuonicHydrogen.shellFirstOrderShift_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.muonicLambShiftCodata2022Test_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]\n(0 lines matching error|warning|sorry in the full output)"
-    },
-    {
-      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-proton-radius-2026-11-16 .scratch-work/MuonicAxioms.lean  (#print axioms for every theorem in the module)",
-      "exit_code": 0,
-      "output_tail": "67 theorems; every axiom set is a subset of [propext, Classical.choice, Quot.sound]"
-    },
-    {
-      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-proton-radius-2026-11-16 .scratch-work/MuonicMutants.lean  (copy: META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants.lean.txt)",
-      "exit_code": 1,
-      "output_tail": ".scratch-work/MuonicMutants.lean:10:2: error: linarith failed to find a contradiction\n.scratch-work/MuonicMutants.lean:20:32: error: linarith failed to find a contradiction\n.scratch-work/MuonicMutants.lean:28:2: error: unsolved goals\n.scratch-work/MuonicMutants.lean:65:2: error: linarith failed to find a contradiction\n.scratch-work/MuonicMutants.lean:91:2: error: unsolved goals\n.scratch-work/MuonicMutants.lean:98:2: error: linarith failed to find a contradiction"
-    },
-    {
-      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-proton-radius-2026-11-16 .scratch-work/MuonicMutants2.lean  (copy: META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants2.lean.txt)",
-      "exit_code": 1,
-      "output_tail": ".scratch-work/MuonicMutants2.lean:8:90: error: unsolved goals\n.scratch-work/MuonicMutants2.lean:22:54: error: unsolved goals\n.scratch-work/MuonicMutants2.lean:31:50: error: unsolved goals"
-    },
-    {
-      "command": "python3 scripts/detect-dimensional-inconsistency.py --root <scratch copy of this module + FundamentalConstantsTest + ParticleZooTest> --json",
-      "exit_code": 0,
-      "output_tail": "gating_findings 0; findings from this module: robust_codata2022_inclusion_fails (medium, soft convention: Lamb-shift energy and proton_charge_radius tagged dimensionless) and the MuonicLambShiftCodata2022Test bound (medium, advisory: bound built from the dimensionless-tagged proton_charge_radius). Before the restatement in 2eb830d2e the same run gave 3 high findings (energy vs length) that are now gone."
-    },
-    {
-      "command": "python3 scripts/detect-measurement-hygiene.py --root <same scratch corpus> --json",
-      "exit_code": 0,
-      "output_tail": "23 records, sigfig coherent 23/23; 3 informational findings, those touching this module: stale-codata-edition on proton_charge_radius_codata2010 (deliberate historical record) and a cross-source tension between the 2010 and 2022 radii (the subject of the module)."
-    },
-    {
-      "command": "python3 scripts/check-module-header.py --dir <scratch copy> --json <scratch>",
-      "exit_code": 0,
-      "output_tail": "CONFORMING (all six template sections present, provenance present)"
-    },
-    {
-      "command": "python3 scripts/generate-validation-omnibus.py --stats",
-      "exit_code": 0,
-      "output_tail": "scanner registers 1 prediction (muonicLambShiftCodata2022Test_consistent) and 3 refutations (muonic_lamb_shift_refutes_codata2010_radius, proton_radius_codata2010_outside_muonic_band, muonic_lamb_shift_refutes_leading_order_theory) from this file; Omnibus.lean not regenerated (integrator's job)"
-    }
-  ],
-  "axioms": {
-    "PhysProof.MuonicHydrogen.alphaInv_value": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.muonMass_value": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.protonMass_value": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.lamb_value": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.lamb_unc": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.r2010_value": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.r2010_unc": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.r2022_value": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.r2022_unc": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.hcMeVfm_pos": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.hcMeVfm_eq": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.hbarcMeVfm_bounds": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_eq": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.leadingCoeffOverPiSq_bounds": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_bounds": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_near_5_1975": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_gap": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.shell_potential_moment": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.ball_potential_moment": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.ball_mean_square_radius": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.ball_moment_eq_two_pi_third_msr": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.integral_pow_mul_exp_neg_div": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.integrableOn_pow_mul_exp_neg_div": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.psi2S_sq": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.psi2S_norm": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.psi2S_density_origin": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.psi2S_hasDerivAt": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.psi2S_deriv_eq": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.psi2S_deriv2": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.psi2S_radial_equation": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.psi2S_node": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.two_pi_third_times_density_factor": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.fineStructure_pos": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.reducedMassMeV_pos": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_eq_structural": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.muonicBohrRadiusFm_bounds": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.muonic_over_electronic_coeff": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.muonicRadiusSq_eq": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.muonicRadiusSq_pos": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.lambShiftTheory_muonicRadius": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.muonicRadius_bounds": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.proton_over_bohr_radius_lt": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.muonicRadius_mem_codata2022": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.psi2S_sq_antitone": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.shell_first_order_bracket": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.psi2S_sq_ge_of_small": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.shellFirstOrderShift_bracket": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.leadingOrderNumerator_eq": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.leadingOrderRadiusSq_bounds": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.leadingOrderRadius_bounds": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.leadingOrderRadius_not_mem_codata2022": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.muonicRadiusVar_bounds": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.leadingOrder_shift_exceeds_six_sigma": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.codata2010_tension_sigma": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.muonicRadiusSq_lt_codata2010_lower_robust": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.robust_codata2022_inclusion_fails": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.muonic_radius_band_1sigma": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.muonicRadius_mem_band": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.codata2022_inside_muonic_band": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.predictedLambShiftCodata2010_eq": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.codata2010_lamb_shift_gap": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.muonicLambShiftCodata2022Test_consistent": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.muonic_lamb_shift_refutes_codata2010_radius": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.proton_radius_codata2010_outside_muonic_band": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.muonic_lamb_shift_refutes_leading_order_theory": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.lambShiftBandOf_codata2022_subset": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "PhysProof.MuonicHydrogen.muonic_lamb_shift_in_yaml_band": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ]
+ "task": "claude-muonic-hydrogen-proton-radius-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/muonic-hydrogen-proton-radius-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+   "sha256": "ddbb5b43ec186d7590a833c03c510f6061fb0e3ebc9da8dc8ed5afcbcadfab58",
+   "lines": 1574
   },
-  "controls": [
-    {
-      "name": "M1 coefficient below 5.1974",
-      "kind": "mutant (flipped numeric claim)",
-      "expected": "fails; negation proved",
-      "observed": "MuonicMutants.lean:10 linarith failed to find a contradiction; the negation example compiles"
-    },
-    {
-      "name": "M2 leading-order radius inside CODATA-2022 interval",
-      "kind": "mutant (negated theorem)",
-      "expected": "fails",
-      "observed": "MuonicMutants.lean:20 linarith failed to find a contradiction"
-    },
-    {
-      "name": "M3 drop the 0.0332 two-photon term, claim r = 0.83709 in CODATA-2022 interval",
-      "kind": "mutant (dropped subleading term)",
-      "expected": "fails at the arithmetic; negation proved",
-      "observed": "MuonicMutants.lean:28 unsolved goals (case left reduces to False); negation example compiles"
-    },
-    {
-      "name": "M4 robust exclusion widened from 10 sigma to 50 sigma",
-      "kind": "mutant (over-strong universal)",
-      "expected": "fails; explicit 50-sigma corner refutes it",
-      "observed": "MuonicMutants.lean:65 linarith failed to find a contradiction; the negation (witness corner r^2 = 3.9862/5.1775 = 0.7699 > 0.8724^2) compiles"
-    },
-    {
-      "name": "M5 measured Lamb shift consistent with the CODATA-2010 band",
-      "kind": "mutant (flipped refutation)",
-      "expected": "fails",
-      "observed": "MuonicMutants.lean:91 unsolved goals (case hhi reduces to False)"
-    },
-    {
-      "name": "M6 CODATA-2010 tension below 7.0 sigma",
-      "kind": "mutant (weakened significance)",
-      "expected": "fails; negation proved",
-      "observed": "MuonicMutants.lean:98 linarith failed to find a contradiction; negation example compiles"
-    },
-    {
-      "name": "M7 shell moment with 2pi/5 instead of 2pi/3",
-      "kind": "mutant (wrong coefficient)",
-      "expected": "fails; negation at s = 1 proved",
-      "observed": "MuonicMutants2.lean:8 unsolved goals (residual goal 5 = 3); negation compiles"
-    },
-    {
-      "name": "M8 |psi_2S(0)|^2 = 1/(4 pi a^3) instead of 1/(8 pi a^3)",
-      "kind": "mutant (wrong density)",
-      "expected": "fails",
-      "observed": "MuonicMutants2.lean:22 unsolved goals (residual goal 4 = 8)"
-    },
-    {
-      "name": "M9 radial equation with the n = 1 energy -alpha^2 m/2",
-      "kind": "mutant (wrong eigenvalue)",
-      "expected": "fails; false at alpha = m = r = 1",
-      "observed": "MuonicMutants2.lean:31 unsolved goals (polynomial mismatch); negation at alpha = m = r = 1 compiles"
-    },
-    {
-      "name": "M10 small-s bound sharpened from 0.99 to 0.999",
-      "kind": "proved negation (counterexample a = 1, s = 0.003)",
-      "expected": "negation compiles",
-      "observed": "compiles (no error at MuonicMutants2.lean M10 block)"
-    },
-    {
-      "name": "robust_codata2022_inclusion_fails",
-      "kind": "in-module negative control (theorem)",
-      "expected": "the 1-sigma worst-case box does not fit inside the CODATA-2022 interval",
-      "observed": "proved: corner A+dA, C+dC, E-dE, B-dB gives r^2 = 0.70831 > 0.84139^2"
-    },
-    {
-      "name": "leadingOrderRadius_not_mem_codata2022 / muonic_lamb_shift_refutes_leading_order_theory",
-      "kind": "in-module negative control (theorem)",
-      "expected": "the leading coefficient alone fails",
-      "observed": "proved"
-    }
-  ],
-  "declarations": [
-    "PhysProof.muonic_hydrogen_lamb_shift_2013",
-    "PhysProof.proton_charge_radius_codata2010",
-    "PhysProof.MuonicHydrogen.alphaInv_value",
-    "PhysProof.MuonicHydrogen.muonMass_value",
-    "PhysProof.MuonicHydrogen.protonMass_value",
-    "PhysProof.MuonicHydrogen.lamb_value",
-    "PhysProof.MuonicHydrogen.lamb_unc",
-    "PhysProof.MuonicHydrogen.r2010_value",
-    "PhysProof.MuonicHydrogen.r2010_unc",
-    "PhysProof.MuonicHydrogen.r2022_value",
-    "PhysProof.MuonicHydrogen.r2022_unc",
-    "PhysProof.MuonicHydrogen.planckConstantSI",
-    "PhysProof.MuonicHydrogen.speedOfLightSI",
-    "PhysProof.MuonicHydrogen.elementaryChargeSI",
-    "PhysProof.MuonicHydrogen.hcMeVfm",
-    "PhysProof.MuonicHydrogen.hbarcMeVfm",
-    "PhysProof.MuonicHydrogen.fineStructure",
-    "PhysProof.MuonicHydrogen.reducedMassMeV",
-    "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff",
-    "PhysProof.MuonicHydrogen.leadingCoeffOverPiSq",
-    "PhysProof.MuonicHydrogen.hcMeVfm_pos",
-    "PhysProof.MuonicHydrogen.hcMeVfm_eq",
-    "PhysProof.MuonicHydrogen.hbarcMeVfm_bounds",
-    "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_eq",
-    "PhysProof.MuonicHydrogen.leadingCoeffOverPiSq_bounds",
-    "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_bounds",
-    "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_near_5_1975",
-    "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_gap",
-    "PhysProof.MuonicHydrogen.shell_potential_moment",
-    "PhysProof.MuonicHydrogen.ball_potential_moment",
-    "PhysProof.MuonicHydrogen.ball_mean_square_radius",
-    "PhysProof.MuonicHydrogen.ball_moment_eq_two_pi_third_msr",
-    "PhysProof.MuonicHydrogen.integral_pow_mul_exp_neg_div",
-    "PhysProof.MuonicHydrogen.integrableOn_pow_mul_exp_neg_div",
-    "PhysProof.MuonicHydrogen.psi2S",
-    "PhysProof.MuonicHydrogen.psi2S_sq",
-    "PhysProof.MuonicHydrogen.psi2S_norm",
-    "PhysProof.MuonicHydrogen.psi2S_density_origin",
-    "PhysProof.MuonicHydrogen.psi2S_hasDerivAt",
-    "PhysProof.MuonicHydrogen.psi2S_deriv_eq",
-    "PhysProof.MuonicHydrogen.psi2S_deriv2",
-    "PhysProof.MuonicHydrogen.psi2S_radial_equation",
-    "PhysProof.MuonicHydrogen.psi2S_node",
-    "PhysProof.MuonicHydrogen.two_pi_third_times_density_factor",
-    "PhysProof.MuonicHydrogen.muonicBohrRadiusFm",
-    "PhysProof.MuonicHydrogen.fineStructure_pos",
-    "PhysProof.MuonicHydrogen.reducedMassMeV_pos",
-    "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_eq_structural",
-    "PhysProof.MuonicHydrogen.muonicBohrRadiusFm_bounds",
-    "PhysProof.MuonicHydrogen.electronReducedMassMeV",
-    "PhysProof.MuonicHydrogen.leadingCoeffFor",
-    "PhysProof.MuonicHydrogen.muonic_over_electronic_coeff",
-    "PhysProof.MuonicHydrogen.lambShiftRadiusIndependent",
-    "PhysProof.MuonicHydrogen.lambShiftRadiusIndependentUnc",
-    "PhysProof.MuonicHydrogen.lambShiftRadiusCoeff",
-    "PhysProof.MuonicHydrogen.lambShiftRadiusCoeffUnc",
-    "PhysProof.MuonicHydrogen.lambShiftTPE",
-    "PhysProof.MuonicHydrogen.lambShiftTPEUnc",
-    "PhysProof.MuonicHydrogen.lambShiftTheory",
-    "PhysProof.MuonicHydrogen.leadingOrderTheory",
-    "PhysProof.MuonicHydrogen.lambShiftBandOf",
-    "PhysProof.MuonicHydrogen.leadingOrderBandOf",
-    "PhysProof.MuonicHydrogen.muonicRadiusSq",
-    "PhysProof.MuonicHydrogen.muonicRadius",
-    "PhysProof.MuonicHydrogen.muonicRadiusSq_eq",
-    "PhysProof.MuonicHydrogen.muonicRadiusSq_pos",
-    "PhysProof.MuonicHydrogen.lambShiftTheory_muonicRadius",
-    "PhysProof.MuonicHydrogen.muonicRadius_bounds",
-    "PhysProof.MuonicHydrogen.proton_over_bohr_radius_lt",
-    "PhysProof.MuonicHydrogen.muonicRadius_mem_codata2022",
-    "PhysProof.MuonicHydrogen.psi2S_sq_antitone",
-    "PhysProof.MuonicHydrogen.shell_first_order_bracket",
-    "PhysProof.MuonicHydrogen.psi2S_sq_ge_of_small",
-    "PhysProof.MuonicHydrogen.shellFirstOrderShift",
-    "PhysProof.MuonicHydrogen.shellFirstOrderShift_bracket",
-    "PhysProof.MuonicHydrogen.leadingOrderRadiusSq",
-    "PhysProof.MuonicHydrogen.leadingOrderRadius",
-    "PhysProof.MuonicHydrogen.leadingOrderNumerator_eq",
-    "PhysProof.MuonicHydrogen.leadingOrderRadiusSq_bounds",
-    "PhysProof.MuonicHydrogen.leadingOrderRadius_bounds",
-    "PhysProof.MuonicHydrogen.leadingOrderRadius_not_mem_codata2022",
-    "PhysProof.MuonicHydrogen.muonicRadiusSqVar",
-    "PhysProof.MuonicHydrogen.muonicRadiusVar",
-    "PhysProof.MuonicHydrogen.muonicRadiusVar_bounds",
-    "PhysProof.MuonicHydrogen.leadingOrder_shift_exceeds_six_sigma",
-    "PhysProof.MuonicHydrogen.codata2010_tension_sigma",
-    "PhysProof.MuonicHydrogen.muonicRadiusSq_lt_codata2010_lower_robust",
-    "PhysProof.MuonicHydrogen.robust_codata2022_inclusion_fails",
-    "PhysProof.MuonicHydrogen.muonic_radius_band_1sigma",
-    "PhysProof.MuonicHydrogen.muonicRadius_mem_band",
-    "PhysProof.MuonicHydrogen.codata2022_inside_muonic_band",
-    "PhysProof.MuonicHydrogen.predictedLambShiftCodata2010",
-    "PhysProof.MuonicHydrogen.predictedLambShiftCodata2010_eq",
-    "PhysProof.MuonicHydrogen.codata2010_lamb_shift_gap",
-    "PhysProof.MuonicLambShiftCodata2022Test",
-    "PhysProof.muonicLambShiftCodata2022Test_consistent",
-    "PhysProof.muonic_lamb_shift_refutes_codata2010_radius",
-    "PhysProof.proton_radius_codata2010_outside_muonic_band",
-    "PhysProof.muonic_lamb_shift_refutes_leading_order_theory",
-    "PhysProof.MuonicHydrogen.lambShiftBandOf_codata2022_subset",
-    "PhysProof.MuonicHydrogen.muonic_lamb_shift_in_yaml_band"
-  ],
-  "root_import": "PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius",
-  "targets": {
-    "leading coefficient (1/12) alpha^4 m_r^3/(hbar c)^2 ~ 5.1975 meV/fm^2 from encoded inputs": "proved: finiteSizeLeadingCoeff_bounds (5.19745, 5.19746); finiteSizeLeadingCoeff_near_5_1975; inputs alpha_inverse_codata2022, muon_mass_mev, proton_mass_mev, SI-exact h, c, e",
-    "r_p^2 = (206.0336 + 0.0332 - 202.3706)/5.2275 => r_p in CODATA-2022 1 sigma; leading coefficient alone gives 0.8433 (outside)": "proved: muonicRadiusSq_eq (36962/52275), muonicRadius_bounds, muonicRadius_mem_codata2022, leadingOrderRadius_bounds (0.8433, 0.84331), leadingOrderRadius_not_mem_codata2022, leadingOrder_shift_exceeds_six_sigma",
-    "the electronic CODATA-2010 value 0.8775 excluded": "proved: codata2010_tension_sigma (7.1-7.2 combined sigma), muonicRadiusSq_lt_codata2010_lower_robust (every input within 10 sigma), muonic_lamb_shift_refutes_codata2010_radius, proton_radius_codata2010_outside_muonic_band"
+  {
+   "path": "META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants.lean.txt",
+   "sha256": "7aa535821e1f4270f4222985557a473046b60df804b6476d9bf68c164c93ef28",
+   "lines": 107
   },
-  "beyond_targets": "The 1/12 is assembled from proved ingredients: shell_potential_moment ((2pi/3)s^2), ball_moment_eq_two_pi_third_msr, psi2S_radial_equation (l = 0 Coulomb equation, E = -alpha^2 m/8), psi2S_norm (32 pi a^3 via Mathlib Gamma integral), psi2S_density_origin (1/(8 pi a^3)), finiteSizeLeadingCoeff_eq_structural; shellFirstOrderShift_bracket bounds the |psi(r)|^2 -> |psi(0)|^2 step to 1 percent for a shell-shaped proton.",
-  "references_checked": "Antognini et al., Ann. Phys. 331, 127 (2013), arXiv:1208.2637, Eq. (26)/(35): Delta E_L = 206.0336(15) - 5.2275(10) r^2 + 0.0332(20) meV; Table II non-relativistic finite-size -5.1973 (Borie) / -5.1975 (Karshenboim, Pachucki) r^2; text p. 9: b_a = -(2 pi alpha/3)|Psi(0)|^2 = -5.1973 meV/fm^2 [Borie]. Measured 202.3706(23) meV and r_p = 0.84087(39) fm, CODATA-2010 0.8775(51) fm and '7 sigma': Carlson, Prog. Part. Nucl. Phys. 82, 59 (2015), arXiv:1502.05314, Eqs. (15), (16), (18)-(20). Read from the arXiv PDFs on 2026-11-18.",
-  "limitations": [
-    "Cited, not derived: the radius-independent 206.0336(15) meV (vacuum polarisation, self-energy, recoil), the 0.0300 meV/fm^2 of relativistic and radiative corrections to the size coefficient (5.2275 - 5.19745), and the 0.0332(20) meV two-photon exchange; all from Antognini et al. 2013.",
-    "Not formalised: that the first-order energy shift equals the overlap of the potential change with the density (first-order perturbation theory is taken as the definition of shellFirstOrderShift and of the coefficient); the extension of the shell results to an arbitrary spherical distribution by superposition; the vanishing of the 2P finite-size shift at this order.",
-    "psi2S is identified as the 2S state by its radial equation, its eigenvalue -alpha^2 m/8 and its single node at 2a; completeness of the Coulomb spectrum is not used or proved.",
-    "The 1 percent bracket (shellFirstOrderShift_bracket) is for a shell-shaped proton only; it does not compute the third-Zemach-moment correction of the real proton.",
-    "Circularity: CODATA 2022 includes the muonic-hydrogen data, so muonicRadius_mem_codata2022, muonicLambShiftCodata2022Test_consistent, codata2022_inside_muonic_band and muonic_lamb_shift_refutes_leading_order_theory are consistency checks, not independent tests. The non-circular statements are the extraction, the 6-sigma leading-order shift and the CODATA-2010 exclusion (CODATA 2010 excluded the muonic data).",
-    "sigma(r_p) is first-order propagation with the four quoted uncertainties in quadrature (a convention); no probability statement is proved. The robust theorems are worst-case boxes, not confidence levels. muonicRadius_mem_codata2022 holds for the central value only; robust_codata2022_inclusion_fails proves the 1-sigma box does not fit.",
-    "Uncertainties of alpha, m_mu and m_p are not propagated into finiteSizeLeadingCoeff (relative effect below 1e-7, dominated by 3 x the muon-mass relative error 2.2e-8, against the 2e-6 relative width of the proved bracket; an estimate, not proved).",
-    "proton_charge_radius keeps its owner-pending s921 dimensionless tag (untouched); two medium findings of detect-dimensional-inconsistency trace to it. The new CODATA-2010 record is tagged Dimension.length_.",
-    "Omnibus.lean, PhysProof.lean, the experiment benchmark and dashboard data are not regenerated here (integrator's job)."
+  {
+   "path": "META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants.out.txt",
+   "sha256": "2a2302df5b50826915f8090313e9878b900024b3a489b718d106878db283df73",
+   "lines": 45
+  },
+  {
+   "path": "META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants2.lean.txt",
+   "sha256": "65e9f4b890f72a9196a930c856bc93cff881b1e36d99ee31b6d20da3e2e95b9a",
+   "lines": 53
+  },
+  {
+   "path": "META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants2.out.txt",
+   "sha256": "d542f8cb678099f84278adbfdc756fb8e29a2b3664bc2f34e4bcec21e6c3026c",
+   "lines": 32
+  },
+  {
+   "path": "META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants3.lean.txt",
+   "sha256": "bdc6b30f72b0e0252d012e22724929be31ae740998ae8e20949327f124e8da0b",
+   "lines": 63
+  },
+  {
+   "path": "META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants3.out.txt",
+   "sha256": "6b94215bd43e79f67289458152a7d3a96b4265697c9a488ae4d8471ca4f574f0",
+   "lines": 23
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-proton-radius-2026-11-16 PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean --olean",
+   "exit_code": 0,
+   "output_tail": " Classical.choice,\n Quot.sound]\n'PhysProof.MuonicHydrogen.shellFirstOrderShift_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.muonicLambShiftCodata2022Test_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]\n(0 lines matching error|warning|sorry in the full output; repair round, final file sha256 ddbb5b43ec18)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-proton-radius-2026-11-16 .scratch-work/MuonicAxioms.lean  (#print axioms for every theorem in the module, generated from the theorem list)",
+   "exit_code": 0,
+   "output_tail": "76 theorems; all 76 report exactly [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-proton-radius-2026-11-16 .scratch-work/MuonicMutants3.lean  (copy: controls/MuonicMutants3.lean.txt; repair-round mutants M11-M15)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MuonicMutants3.lean:17:2: error: linarith failed to find a contradiction\ny x : ℝ\nhx : 2023683 / 10000 ≤ x ∧ x ≤ 2023729 / 10000\nhy : 2019946676221 / 10000000000 ≤ y ∧ y ≤ 505220612749 / 2500000000\na✝ : y ≤ x\n⊢ False\nfailed\n.scratch-work/MuonicMutants3.lean:28:2: error: linarith failed to find a contradiction\ny x : ℝ\nhy : 84 / 100 ≤ y ∧ y ≤ 88 / 100\nhx : 2181 / 2500 ≤ x ∧ x ≤ 4413 / 5000\na✝ : x ≤ y\n⊢ False\nfailed\n.scratch-work/MuonicMutants3.lean:50:2: error: linarith failed to find a contradiction\nx z : ℝ\nhx : 2023683 / 10000 ≤ x ∧ x ≤ 2023729 / 10000\nhz : 809464234567789 / 4000000000000 ≤ z ∧ z ≤ 809509239578989 / 4000000000000\na✝ : z ≤ x\n⊢ False\nfailed\n.scratch-work/MuonicMutants3.lean:61:96: error: unsolved goals\n⊢ False"
+  },
+  {
+   "command": "awk theorem list vs grep assert_pure_kernel list over the module (comm -3)",
+   "exit_code": 0,
+   "output_tail": "76 theorems, 76 assert_pure_kernel guards, 0 unguarded, 0 stale"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-proton-radius-2026-11-16 .scratch-work/MuonicMutants.lean  (copy: META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants.lean.txt)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MuonicMutants.lean:10:2: error: linarith failed to find a contradiction\n.scratch-work/MuonicMutants.lean:20:32: error: linarith failed to find a contradiction\n.scratch-work/MuonicMutants.lean:28:2: error: unsolved goals\n.scratch-work/MuonicMutants.lean:65:2: error: linarith failed to find a contradiction\n.scratch-work/MuonicMutants.lean:91:2: error: unsolved goals\n.scratch-work/MuonicMutants.lean:98:2: error: linarith failed to find a contradiction"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-proton-radius-2026-11-16 .scratch-work/MuonicMutants2.lean  (copy: META/claude-muonic-hydrogen-proton-radius-2026-11-16/controls/MuonicMutants2.lean.txt)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MuonicMutants2.lean:8:90: error: unsolved goals\n.scratch-work/MuonicMutants2.lean:22:54: error: unsolved goals\n.scratch-work/MuonicMutants2.lean:31:50: error: unsolved goals"
+  },
+  {
+   "command": "python3 scripts/detect-dimensional-inconsistency.py --root <scratch copy of this module + FundamentalConstantsTest + ParticleZooTest> --json",
+   "exit_code": 0,
+   "output_tail": "Re-run in the repair round on a scratch corpus (this module + FundamentalConstantsTest + ParticleZooTest): gating_findings 0; findings from this module unchanged: robust_codata2022_inclusion_fails (comparison, medium) and the muonic_hydrogen_lamb_shift_2013 bound (bound-measurement-dimension-mismatch, medium), both tracing to the dimensionless tag on proton_charge_radius (owner-pending s921). The repair-round theorems add no findings."
+  },
+  {
+   "command": "python3 scripts/detect-measurement-hygiene.py --root <same scratch corpus> --json",
+   "exit_code": 0,
+   "output_tail": "23 records, sigfig coherent 23/23; 3 informational findings, those touching this module: stale-codata-edition on proton_charge_radius_codata2010 (deliberate historical record) and a cross-source tension between the 2010 and 2022 radii (the subject of the module)."
+  },
+  {
+   "command": "python3 scripts/check-module-header.py --dir <scratch copy> --json <scratch>",
+   "exit_code": 0,
+   "output_tail": "Re-run in the repair round: CONFORMING (1 file, all template sections present)"
+  },
+  {
+   "command": "python3 scripts/generate-validation-omnibus.py --stats",
+   "exit_code": 0,
+   "output_tail": "Re-run in the repair round: from this file the scanner registers 1 prediction (muonicLambShiftCodata2022Test_consistent) and 3 refutations (muonic_lamb_shift_refutes_codata2010_radius, proton_radius_codata2010_outside_muonic_band, muonic_lamb_shift_refutes_leading_order_theory), unchanged. codata2010_overshoots_coarse_band is deliberately a conjunction so it is not registered as a refutation of a rival band (the [0.82, 0.88] band is the node's own). Omnibus.lean not regenerated (integrator's job)."
+  }
+ ],
+ "axioms": {
+  "PhysProof.codata2010_band_below_muonic_lamb_shift": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ],
-  "uncertainty": "Low for the kernel statements (all 67 theorems check with standard axioms only, 9 mutants fail at the false arithmetic). Medium for the physics framing: the identification of the computed coefficient with Antognini's leading term rests on the cited formula (2 pi alpha/3)|psi(0)|^2, whose two ingredients are proved here but whose perturbative frame is not; our 5.19745 differs from Borie's 5.1973 by 2e-4 (4e-5 relative), consistent with the 5.1975 of the other two groups and with CODATA-2022 versus older constants.",
-  "events_emitted": 10,
-  "commits": [
-    "75236b365",
-    "6caca9bef",
-    "e1f52ceff",
-    "2eb830d2e"
+  "PhysProof.codata2010_disjoint_muonic_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.muonic_band_below_codata2010": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.alphaInv_value": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.ball_mean_square_radius": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.ball_moment_eq_two_pi_third_msr": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.ball_potential_moment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.codata2010_central_mem_coarse_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.codata2010_lamb_shift_gap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.codata2010_overshoots_coarse_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.codata2010_tension_sigma": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.codata2022_inside_muonic_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.fineStructure_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_eq_structural": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_gap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_near_5_1975": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.hbarcMeVfm_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.hcMeVfm_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.hcMeVfm_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.integrableOn_pow_mul_exp_neg_div": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.integral_pow_mul_exp_neg_div": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.lambShiftBandOf_codata2022_subset": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.lambShiftTheory_muonicRadius": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.lamb_unc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.lamb_value": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.leadingCoeffOverPiSq_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.leadingOrderNumerator_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.leadingOrderRadius_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.leadingOrderRadius_not_mem_codata2022": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.leadingOrderRadiusSq_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.leadingOrder_shift_exceeds_six_sigma": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.muonicBohrRadiusFm_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.muonic_lamb_shift_in_yaml_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.muonic_over_electronic_coeff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.muonic_radius_band_1sigma": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.muonicRadius_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.muonicRadius_mem_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.muonicRadius_mem_codata2022": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.muonicRadiusSq_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.muonicRadiusSq_lt_codata2010_lower_robust": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.muonicRadiusSq_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.muonicRadiusVar_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.muonMass_value": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.predictedLambShiftCodata2010_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.protonMass_value": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.proton_over_bohr_radius_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.psi2S_density_origin": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.psi2S_deriv2": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.psi2S_deriv_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.psi2S_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.psi2S_hasDerivAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.psi2S_node": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.psi2S_norm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.psi2S_radial_equation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.psi2S_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.psi2S_sq_antitone": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.psi2S_sq_ge_of_small": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.r2010_unc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.r2010_value": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.r2022_unc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.r2022_value": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.reducedMassMeV_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.robust_codata2022_inclusion_fails": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.shell_first_order_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.shellFirstOrderShift_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.shell_potential_moment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.two_pi_third_times_density_factor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.muonic_lamb_shift_below_leading_order_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.muonicLambShiftCodata2022Test_consistent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.muonic_lamb_shift_disjoint_codata2010_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.muonic_lamb_shift_disjoint_leading_order_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.muonic_lamb_shift_refutes_codata2010_radius": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.muonic_lamb_shift_refutes_leading_order_theory": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.proton_radius_codata2010_outside_muonic_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
+ },
+ "controls": [
+  {
+   "name": "M1 coefficient below 5.1974",
+   "kind": "mutant (flipped numeric claim)",
+   "expected": "fails; negation proved",
+   "observed": "MuonicMutants.lean:10 linarith failed to find a contradiction; the negation example compiles"
+  },
+  {
+   "name": "M2 leading-order radius inside CODATA-2022 interval",
+   "kind": "mutant (negated theorem)",
+   "expected": "fails",
+   "observed": "MuonicMutants.lean:20 linarith failed to find a contradiction"
+  },
+  {
+   "name": "M3 drop the 0.0332 two-photon term, claim r = 0.83709 in CODATA-2022 interval",
+   "kind": "mutant (dropped subleading term)",
+   "expected": "fails at the arithmetic; negation proved",
+   "observed": "MuonicMutants.lean:28 unsolved goals (case left reduces to False); negation example compiles"
+  },
+  {
+   "name": "M4 robust exclusion widened from 10 sigma to 50 sigma",
+   "kind": "mutant (over-strong universal)",
+   "expected": "fails; explicit 50-sigma corner refutes it",
+   "observed": "MuonicMutants.lean:65 linarith failed to find a contradiction; the negation (witness corner r^2 = 3.9862/5.1775 = 0.7699 > 0.8724^2) compiles"
+  },
+  {
+   "name": "M5 measured Lamb shift consistent with the CODATA-2010 band",
+   "kind": "mutant (flipped refutation)",
+   "expected": "fails",
+   "observed": "MuonicMutants.lean:91 unsolved goals (case hhi reduces to False)"
+  },
+  {
+   "name": "M6 CODATA-2010 tension below 7.0 sigma",
+   "kind": "mutant (weakened significance)",
+   "expected": "fails; negation proved",
+   "observed": "MuonicMutants.lean:98 linarith failed to find a contradiction; negation example compiles"
+  },
+  {
+   "name": "M7 shell moment with 2pi/5 instead of 2pi/3",
+   "kind": "mutant (wrong coefficient)",
+   "expected": "fails; negation at s = 1 proved",
+   "observed": "MuonicMutants2.lean:8 unsolved goals (residual goal 5 = 3); negation compiles"
+  },
+  {
+   "name": "M8 |psi_2S(0)|^2 = 1/(4 pi a^3) instead of 1/(8 pi a^3)",
+   "kind": "mutant (wrong density)",
+   "expected": "fails",
+   "observed": "MuonicMutants2.lean:22 unsolved goals (residual goal 4 = 8)"
+  },
+  {
+   "name": "M9 radial equation with the n = 1 energy -alpha^2 m/2",
+   "kind": "mutant (wrong eigenvalue)",
+   "expected": "fails; false at alpha = m = r = 1",
+   "observed": "MuonicMutants2.lean:31 unsolved goals (polynomial mismatch); negation at alpha = m = r = 1 compiles"
+  },
+  {
+   "name": "M10 small-s bound sharpened from 0.99 to 0.999",
+   "kind": "proved negation (counterexample a = 1, s = 0.003)",
+   "expected": "negation compiles",
+   "observed": "compiles (no error at MuonicMutants2.lean M10 block)"
+  },
+  {
+   "name": "robust_codata2022_inclusion_fails",
+   "kind": "in-module negative control (theorem)",
+   "expected": "the 1-sigma worst-case box does not fit inside the CODATA-2022 interval",
+   "observed": "proved: corner A+dA, C+dC, E-dE, B-dB gives r^2 = 0.70831 > 0.84139^2"
+  },
+  {
+   "name": "leadingOrderRadius_not_mem_codata2022 / muonic_lamb_shift_refutes_leading_order_theory",
+   "kind": "in-module negative control (theorem)",
+   "expected": "the leading coefficient alone fails",
+   "observed": "proved"
+  },
+  {
+   "name": "M11 CODATA-2010 band claimed ABOVE the measured Lamb shift (ordering flipped)",
+   "kind": "mutant, same proof",
+   "expected": "fails on the false arithmetic",
+   "observed": "MuonicMutants3.lean:17:2: linarith failed (hx: 202.3683 <= x <= 202.3729, hy: y <= 202.0882..., goal y <= x -> False)"
+  },
+  {
+   "name": "M12 muonic radius band widened to the coarse upper edge 0.88",
+   "kind": "mutant, same proof + proved negation",
+   "expected": "mutant fails; negation (y = 0.88, x = 0.8724) compiles",
+   "observed": "MuonicMutants3.lean:28:2: linarith failed (hy: y <= 0.88, hx: 0.8724 <= x); the negation block compiles"
+  },
+  {
+   "name": "M13 full-theory band in place of the leading-order band",
+   "kind": "mutant, same proof",
+   "expected": "fails: the measured interval lies inside the full-theory band, not below it",
+   "observed": "MuonicMutants3.lean:50:2: linarith failed (hz: 202.3660... <= z <= 202.3773...)"
+  },
+  {
+   "name": "M14 psi2S_eq_zero_iff with a != 0 dropped",
+   "kind": "proved counterexample to the naive variant",
+   "expected": "negation compiles (a = r = 0: psi2S 0 0 = 2 because r/0 = 0 in Lean)",
+   "observed": "compiles (no error in the M14 block)"
+  },
+  {
+   "name": "M15 CODATA-2010 record claimed consistentWith the coarse band [0.82, 0.88]",
+   "kind": "mutant, same proof",
+   "expected": "fails: upper end 0.8826 > 0.88",
+   "observed": "MuonicMutants3.lean:61:96: unsolved goals |- False after norm_num"
+  }
+ ],
+ "declarations": [
+  "PhysProof.muonic_hydrogen_lamb_shift_2013",
+  "PhysProof.proton_charge_radius_codata2010",
+  "PhysProof.MuonicHydrogen.alphaInv_value",
+  "PhysProof.MuonicHydrogen.muonMass_value",
+  "PhysProof.MuonicHydrogen.protonMass_value",
+  "PhysProof.MuonicHydrogen.lamb_value",
+  "PhysProof.MuonicHydrogen.lamb_unc",
+  "PhysProof.MuonicHydrogen.r2010_value",
+  "PhysProof.MuonicHydrogen.r2010_unc",
+  "PhysProof.MuonicHydrogen.r2022_value",
+  "PhysProof.MuonicHydrogen.r2022_unc",
+  "PhysProof.MuonicHydrogen.planckConstantSI",
+  "PhysProof.MuonicHydrogen.speedOfLightSI",
+  "PhysProof.MuonicHydrogen.elementaryChargeSI",
+  "PhysProof.MuonicHydrogen.hcMeVfm",
+  "PhysProof.MuonicHydrogen.hbarcMeVfm",
+  "PhysProof.MuonicHydrogen.fineStructure",
+  "PhysProof.MuonicHydrogen.reducedMassMeV",
+  "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff",
+  "PhysProof.MuonicHydrogen.leadingCoeffOverPiSq",
+  "PhysProof.MuonicHydrogen.hcMeVfm_pos",
+  "PhysProof.MuonicHydrogen.hcMeVfm_eq",
+  "PhysProof.MuonicHydrogen.hbarcMeVfm_bounds",
+  "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_eq",
+  "PhysProof.MuonicHydrogen.leadingCoeffOverPiSq_bounds",
+  "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_bounds",
+  "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_near_5_1975",
+  "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_gap",
+  "PhysProof.MuonicHydrogen.shell_potential_moment",
+  "PhysProof.MuonicHydrogen.ball_potential_moment",
+  "PhysProof.MuonicHydrogen.ball_mean_square_radius",
+  "PhysProof.MuonicHydrogen.ball_moment_eq_two_pi_third_msr",
+  "PhysProof.MuonicHydrogen.integral_pow_mul_exp_neg_div",
+  "PhysProof.MuonicHydrogen.integrableOn_pow_mul_exp_neg_div",
+  "PhysProof.MuonicHydrogen.psi2S",
+  "PhysProof.MuonicHydrogen.psi2S_sq",
+  "PhysProof.MuonicHydrogen.psi2S_norm",
+  "PhysProof.MuonicHydrogen.psi2S_density_origin",
+  "PhysProof.MuonicHydrogen.psi2S_hasDerivAt",
+  "PhysProof.MuonicHydrogen.psi2S_deriv_eq",
+  "PhysProof.MuonicHydrogen.psi2S_deriv2",
+  "PhysProof.MuonicHydrogen.psi2S_radial_equation",
+  "PhysProof.MuonicHydrogen.psi2S_node",
+  "PhysProof.MuonicHydrogen.two_pi_third_times_density_factor",
+  "PhysProof.MuonicHydrogen.muonicBohrRadiusFm",
+  "PhysProof.MuonicHydrogen.fineStructure_pos",
+  "PhysProof.MuonicHydrogen.reducedMassMeV_pos",
+  "PhysProof.MuonicHydrogen.finiteSizeLeadingCoeff_eq_structural",
+  "PhysProof.MuonicHydrogen.muonicBohrRadiusFm_bounds",
+  "PhysProof.MuonicHydrogen.electronReducedMassMeV",
+  "PhysProof.MuonicHydrogen.leadingCoeffFor",
+  "PhysProof.MuonicHydrogen.muonic_over_electronic_coeff",
+  "PhysProof.MuonicHydrogen.lambShiftRadiusIndependent",
+  "PhysProof.MuonicHydrogen.lambShiftRadiusIndependentUnc",
+  "PhysProof.MuonicHydrogen.lambShiftRadiusCoeff",
+  "PhysProof.MuonicHydrogen.lambShiftRadiusCoeffUnc",
+  "PhysProof.MuonicHydrogen.lambShiftTPE",
+  "PhysProof.MuonicHydrogen.lambShiftTPEUnc",
+  "PhysProof.MuonicHydrogen.lambShiftTheory",
+  "PhysProof.MuonicHydrogen.leadingOrderTheory",
+  "PhysProof.MuonicHydrogen.lambShiftBandOf",
+  "PhysProof.MuonicHydrogen.leadingOrderBandOf",
+  "PhysProof.MuonicHydrogen.muonicRadiusSq",
+  "PhysProof.MuonicHydrogen.muonicRadius",
+  "PhysProof.MuonicHydrogen.muonicRadiusSq_eq",
+  "PhysProof.MuonicHydrogen.muonicRadiusSq_pos",
+  "PhysProof.MuonicHydrogen.lambShiftTheory_muonicRadius",
+  "PhysProof.MuonicHydrogen.muonicRadius_bounds",
+  "PhysProof.MuonicHydrogen.proton_over_bohr_radius_lt",
+  "PhysProof.MuonicHydrogen.muonicRadius_mem_codata2022",
+  "PhysProof.MuonicHydrogen.psi2S_sq_antitone",
+  "PhysProof.MuonicHydrogen.shell_first_order_bracket",
+  "PhysProof.MuonicHydrogen.psi2S_sq_ge_of_small",
+  "PhysProof.MuonicHydrogen.shellFirstOrderShift",
+  "PhysProof.MuonicHydrogen.shellFirstOrderShift_bracket",
+  "PhysProof.MuonicHydrogen.leadingOrderRadiusSq",
+  "PhysProof.MuonicHydrogen.leadingOrderRadius",
+  "PhysProof.MuonicHydrogen.leadingOrderNumerator_eq",
+  "PhysProof.MuonicHydrogen.leadingOrderRadiusSq_bounds",
+  "PhysProof.MuonicHydrogen.leadingOrderRadius_bounds",
+  "PhysProof.MuonicHydrogen.leadingOrderRadius_not_mem_codata2022",
+  "PhysProof.MuonicHydrogen.muonicRadiusSqVar",
+  "PhysProof.MuonicHydrogen.muonicRadiusVar",
+  "PhysProof.MuonicHydrogen.muonicRadiusVar_bounds",
+  "PhysProof.MuonicHydrogen.leadingOrder_shift_exceeds_six_sigma",
+  "PhysProof.MuonicHydrogen.codata2010_tension_sigma",
+  "PhysProof.MuonicHydrogen.muonicRadiusSq_lt_codata2010_lower_robust",
+  "PhysProof.MuonicHydrogen.robust_codata2022_inclusion_fails",
+  "PhysProof.MuonicHydrogen.muonic_radius_band_1sigma",
+  "PhysProof.MuonicHydrogen.muonicRadius_mem_band",
+  "PhysProof.MuonicHydrogen.codata2022_inside_muonic_band",
+  "PhysProof.MuonicHydrogen.predictedLambShiftCodata2010",
+  "PhysProof.MuonicHydrogen.predictedLambShiftCodata2010_eq",
+  "PhysProof.MuonicHydrogen.codata2010_lamb_shift_gap",
+  "PhysProof.MuonicLambShiftCodata2022Test",
+  "PhysProof.muonicLambShiftCodata2022Test_consistent",
+  "PhysProof.muonic_lamb_shift_refutes_codata2010_radius",
+  "PhysProof.proton_radius_codata2010_outside_muonic_band",
+  "PhysProof.muonic_lamb_shift_refutes_leading_order_theory",
+  "PhysProof.MuonicHydrogen.lambShiftBandOf_codata2022_subset",
+  "PhysProof.MuonicHydrogen.muonic_lamb_shift_in_yaml_band",
+  "PhysProof.MuonicHydrogen.psi2S_eq_zero_iff",
+  "PhysProof.MuonicHydrogen.codata2010_central_mem_coarse_band",
+  "PhysProof.MuonicHydrogen.codata2010_overshoots_coarse_band",
+  "PhysProof.codata2010_band_below_muonic_lamb_shift",
+  "PhysProof.muonic_lamb_shift_disjoint_codata2010_band",
+  "PhysProof.muonic_band_below_codata2010",
+  "PhysProof.codata2010_disjoint_muonic_band",
+  "PhysProof.muonic_lamb_shift_below_leading_order_band",
+  "PhysProof.muonic_lamb_shift_disjoint_leading_order_band"
+ ],
+ "root_import": "PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius",
+ "targets": {
+  "leading coefficient (1/12) alpha^4 m_r^3/(hbar c)^2 ~ 5.1975 meV/fm^2 from encoded inputs": "proved: finiteSizeLeadingCoeff_bounds (5.19745, 5.19746); finiteSizeLeadingCoeff_near_5_1975; inputs alpha_inverse_codata2022, muon_mass_mev, proton_mass_mev, SI-exact h, c, e",
+  "r_p^2 = (206.0336 + 0.0332 - 202.3706)/5.2275 => r_p in CODATA-2022 1 sigma; leading coefficient alone gives 0.8433 (outside)": "proved: muonicRadiusSq_eq (36962/52275), muonicRadius_bounds, muonicRadius_mem_codata2022, leadingOrderRadius_bounds (0.8433, 0.84331), leadingOrderRadius_not_mem_codata2022, leadingOrder_shift_exceeds_six_sigma",
+  "the electronic CODATA-2010 value 0.8775 excluded": "proved: codata2010_tension_sigma (7.1-7.2 combined sigma), muonicRadiusSq_lt_codata2010_lower_robust (every input within 10 sigma), muonic_lamb_shift_refutes_codata2010_radius, proton_radius_codata2010_outside_muonic_band"
+ },
+ "beyond_targets": "The 1/12 is assembled from proved ingredients: shell_potential_moment ((2pi/3)s^2), ball_moment_eq_two_pi_third_msr, psi2S_radial_equation (l = 0 Coulomb equation, E = -alpha^2 m/8), psi2S_norm (32 pi a^3 via Mathlib Gamma integral), psi2S_density_origin (1/(8 pi a^3)), finiteSizeLeadingCoeff_eq_structural; shellFirstOrderShift_bracket bounds the |psi(r)|^2 -> |psi(0)|^2 step to 1 percent for a shell-shaped proton.",
+ "references_checked": "Antognini et al., Ann. Phys. 331, 127 (2013), arXiv:1208.2637, Eq. (26)/(35): Delta E_L = 206.0336(15) - 5.2275(10) r^2 + 0.0332(20) meV; Table II non-relativistic finite-size -5.1973 (Borie) / -5.1975 (Karshenboim, Pachucki) r^2; text p. 9: b_a = -(2 pi alpha/3)|Psi(0)|^2 = -5.1973 meV/fm^2 [Borie]. Measured 202.3706(23) meV and r_p = 0.84087(39) fm, CODATA-2010 0.8775(51) fm and '7 sigma': Carlson, Prog. Part. Nucl. Phys. 82, 59 (2015), arXiv:1502.05314, Eqs. (15), (16), (18)-(20). Read from the arXiv PDFs on 2026-11-18.",
+ "limitations": [
+  "Cited, not derived: the radius-independent 206.0336(15) meV (vacuum polarisation, self-energy, recoil), the 0.0300 meV/fm^2 of relativistic and radiative corrections to the size coefficient (5.2275 - 5.19745), and the 0.0332(20) meV two-photon exchange; all from Antognini et al. 2013.",
+  "Not formalised: that the first-order energy shift equals the overlap of the potential change with the density (first-order perturbation theory is taken as the definition of shellFirstOrderShift and of the coefficient); the extension of the shell results to an arbitrary spherical distribution by superposition; the vanishing of the 2P finite-size shift at this order.",
+  "psi2S is identified as the 2S state by its radial equation, its eigenvalue -alpha^2 m/8 and its single node at 2a (uniqueness of the node is proved: psi2S_eq_zero_iff); that an l = 0 eigenfunction with one node is the 2S state (Sturm oscillation, completeness of the Coulomb spectrum) is not proved.",
+  "The 1 percent bracket (shellFirstOrderShift_bracket) is for a shell-shaped proton only; it does not compute the third-Zemach-moment correction of the real proton.",
+  "Circularity: CODATA 2022 includes the muonic-hydrogen data, so muonicRadius_mem_codata2022, muonicLambShiftCodata2022Test_consistent, codata2022_inside_muonic_band and muonic_lamb_shift_refutes_leading_order_theory are consistency checks, not independent tests. The non-circular statements are the extraction, the 6-sigma leading-order shift and the CODATA-2010 exclusion (CODATA 2010 excluded the muonic data).",
+  "sigma(r_p) is first-order propagation with the four quoted uncertainties in quadrature (a convention); no probability statement is proved. The robust theorems are worst-case boxes, not confidence levels. muonicRadius_mem_codata2022 holds for the central value only; robust_codata2022_inclusion_fails proves the 1-sigma box does not fit.",
+  "Uncertainties of alpha, m_mu and m_p are not propagated into finiteSizeLeadingCoeff (relative effect below 1e-7, dominated by 3 x the muon-mass relative error 2.2e-8, against the 2e-6 relative width of the proved bracket; an estimate, not proved).",
+  "proton_charge_radius keeps its owner-pending s921 dimensionless tag (untouched); two medium findings of detect-dimensional-inconsistency trace to it. The new CODATA-2010 record is tagged Dimension.length_.",
+  "Omnibus.lean, PhysProof.lean, the experiment benchmark and dashboard data are not regenerated here (integrator's job)."
+ ],
+ "uncertainty": "Low for the kernel statements (all 76 theorems check with standard axioms only and each has an assert_pure_kernel guard; 13 mutants fail at the false arithmetic, 3 proved counterexamples). Medium for the physics framing: the identification of the computed coefficient with Antognini's leading term rests on the cited formula (2 pi alpha/3)|psi(0)|^2, whose two ingredients are proved here but whose perturbative frame is not; our 5.19745 differs from Borie's 5.1973 by 2e-4 (4e-5 relative), consistent with the 5.1975 of the other two groups and with CODATA-2022 versus older constants.",
+ "events_emitted": 10,
+ "commits": [
+  "75236b365",
+  "6caca9bef",
+  "e1f52ceff",
+  "2eb830d2e"
+ ],
+ "repair_round": {
+  "date": "2026-11-18",
+  "review_findings_addressed": [
+   "Guard count: the first report said every theorem had an assert_pure_kernel guard; 53 of 67 did. All 14 helpers (input unfoldings rfl, positivity lemmas, leadingOrderNumerator_eq) are now guarded; 76 theorems, 76 guards.",
+   "'Wholly above' docstrings on three not-a-subset theorems: the docstrings now say 'is not contained in', and the ordering is proved as separate theorems (codata2010_band_below_muonic_lamb_shift, muonic_band_below_codata2010, muonic_lamb_shift_below_leading_order_band: every point of one interval below every point of the other) with Disjoint corollaries.",
+   "Header claim that the coarse [0.82, 0.88] band is one 'the superseded 2010 value also passes': false under consistentWith (upper end 0.8826). Reworded; both halves kernel-checked: codata2010_central_mem_coarse_band (central value inside) and codata2010_overshoots_coarse_band (upper end above 0.88, not consistentWith).",
+   "PLAIN said the 2010 value came 'from ordinary hydrogen': now 'from ordinary hydrogen and electron scattering'.",
+   "'Single node' was asserted but only the zero at 2a was proved: psi2S_eq_zero_iff now proves r = 2a is the only zero (a != 0).",
+   "Live-feed inaccuracies (8 vs 6.4 million; 0.0332 two-photon term not named in the explain event; 'two' vs three borrowed terms in the proved event): the log is append-only; a corrective event in this round names all three cited terms."
+  ],
+  "statements_weakened": "none; the three refutation theorems are unchanged, the ordering theorems are added beside them"
+ }
 }

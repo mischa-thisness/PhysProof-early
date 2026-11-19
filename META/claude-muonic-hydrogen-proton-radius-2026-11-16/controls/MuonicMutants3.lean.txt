@@ -1,0 +1,63 @@
+import PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius
+
+set_option autoImplicit false
+open PhysProof PhysProof.MuonicHydrogen
+
+-- M11: ordering flipped (CODATA-2010 band ABOVE the measured shift). Must fail at linarith.
+example : ∀ y ∈ lambShiftBandOf proton_charge_radius_codata2010,
+    ∀ x ∈ muonic_hydrogen_lamb_shift_2013.interval, x < y := by
+  intro y hy x hx
+  unfold lambShiftBandOf lambShiftTheory lambShiftRadiusIndependent lambShiftTPE
+    lambShiftRadiusCoeff at hy
+  unfold Measurement.interval at hx
+  rw [r2010_value, r2010_unc] at hy
+  rw [lamb_value, lamb_unc] at hx
+  simp only [Set.mem_Icc] at hx hy
+  norm_num at hx hy
+  linarith [hx.2, hy.1]
+
+-- M12: muonic radius band widened to the node's coarse upper edge 0.88. Must fail
+-- (y = 0.88 is not below x = 0.8724).
+example : ∀ y ∈ Set.Icc (84 / 100 : ℝ) (88 / 100),
+    ∀ x ∈ proton_charge_radius_codata2010.interval, y < x := by
+  intro y hy x hx
+  unfold Measurement.interval at hx
+  rw [r2010_value, r2010_unc] at hx
+  simp only [Set.mem_Icc] at hx hy
+  norm_num at hx
+  linarith [hx.1, hy.2]
+-- M12 negation (proved): y = 0.88, x = 0.8724 is a counterexample.
+example : ¬ ∀ y ∈ Set.Icc (84 / 100 : ℝ) (88 / 100),
+    ∀ x ∈ proton_charge_radius_codata2010.interval, y < x := by
+  intro h
+  have hx : (8724 / 10000 : ℝ) ∈ proton_charge_radius_codata2010.interval := by
+    unfold Measurement.interval; rw [r2010_value, r2010_unc]; norm_num
+  have := h (88 / 100) (by norm_num) _ hx
+  norm_num at this
+
+-- M13: the full-theory band in place of the leading-order band. Must fail
+-- (the measured interval lies INSIDE the full-theory band, not below it).
+example : ∀ x ∈ muonic_hydrogen_lamb_shift_2013.interval,
+    ∀ z ∈ lambShiftBandOf proton_charge_radius, x < z := by
+  intro x hx z hz
+  unfold lambShiftBandOf lambShiftTheory lambShiftRadiusIndependent lambShiftTPE
+    lambShiftRadiusCoeff at hz
+  unfold Measurement.interval at hx
+  rw [r2022_value, r2022_unc] at hz
+  rw [lamb_value, lamb_unc] at hx
+  simp only [Set.mem_Icc] at hx hz
+  norm_num at hx hz
+  linarith [hx.2, hz.1]
+
+-- M14: psi2S_eq_zero_iff with the hypothesis a ≠ 0 dropped is false (a = r = 0: Lean's
+-- r/0 = 0 makes psi2S 0 0 = 2). Proved counterexample to the naive variant.
+example : ¬ ∀ a r : ℝ, psi2S a r = 0 ↔ r = 2 * a := by
+  intro h
+  have := (h 0 0).2 (by norm_num)
+  unfold psi2S at this
+  norm_num at this
+
+-- M15: the CODATA-2010 record claimed consistent with the coarse band. Must fail at norm_num.
+example : proton_charge_radius_codata2010.consistentWith (Set.Icc (82 / 100 : ℝ) (88 / 100)) := by
+  rw [Measurement.consistentWith_Icc_iff, r2010_value, r2010_unc]
+  norm_num

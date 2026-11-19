@@ -1,0 +1,23 @@
+.scratch-work/MuonicMutants3.lean:17:2: error: linarith failed to find a contradiction
+y x : ℝ
+hx : 2023683 / 10000 ≤ x ∧ x ≤ 2023729 / 10000
+hy : 2019946676221 / 10000000000 ≤ y ∧ y ≤ 505220612749 / 2500000000
+a✝ : y ≤ x
+⊢ False
+failed
+.scratch-work/MuonicMutants3.lean:28:2: error: linarith failed to find a contradiction
+y x : ℝ
+hy : 84 / 100 ≤ y ∧ y ≤ 88 / 100
+hx : 2181 / 2500 ≤ x ∧ x ≤ 4413 / 5000
+a✝ : x ≤ y
+⊢ False
+failed
+.scratch-work/MuonicMutants3.lean:50:2: error: linarith failed to find a contradiction
+x z : ℝ
+hx : 2023683 / 10000 ≤ x ∧ x ≤ 2023729 / 10000
+hz : 809464234567789 / 4000000000000 ≤ z ∧ z ≤ 809509239578989 / 4000000000000
+a✝ : z ≤ x
+⊢ False
+failed
+.scratch-work/MuonicMutants3.lean:61:96: error: unsolved goals
+⊢ False
