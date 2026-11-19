@@ -1,0 +1,91 @@
+{
+ "id": "trace-distance-helstrom",
+ "title": "Trace distance and the Helstrom measurement",
+ "category": {
+  "id": "sec-infocs",
+  "title": "Information & computation"
+ },
+ "aliases": [
+  "Holevo–Helstrom theorem",
+  "Helstrom bound",
+  "quantum state discrimination",
+  "trace-norm distance"
+ ],
+ "match_terms": [
+  "trace distance",
+  "trace distances",
+  "Helstrom measurement",
+  "Helstrom measurements",
+  "Holevo–Helstrom theorem"
+ ],
+ "code_terms": [
+  "TrDistance",
+  "helstromPOVM",
+  "binarySuccess"
+ ],
+ "html": "<p class=\"entry-definition\">The <strong>trace distance</strong> of two density operators is $T(\\rho,\\sigma)=\\tfrac12\\|\\rho-\\sigma\\|_1$, half the sum of the absolute eigenvalues of $\\rho-\\sigma$. It lies in $[0,1]$, equals 1 exactly for orthogonal supports, and for states diagonal in one basis is the <a href=\"#total-variation-distance\">total variation distance</a> of the diagonals. The Holevo–Helstrom theorem: given $\\rho_0$ or $\\rho_1$ with priors $\\lambda,1-\\lambda$, every measurement guesses right with probability at most $\\tfrac12+\\tfrac12\\|\\lambda\\rho_0-(1-\\lambda)\\rho_1\\|_1$, attained by a projective <strong>Helstrom measurement</strong>; with equal priors this is $(1+T)/2$.</p>\n<p class=\"entry-scope\">PhysProof uses Lean-QuantumInfo’s <code>TrDistance</code> on finite-dimensional states and proves the equal-prior case: <code>binarySuccess_isGreatest</code> makes $(1+T)/2$ the greatest binary-POVM success, attained by <code>helstromPOVM</code>, whose accepting effect projects onto the nonnegative eigenspace of $\\rho-\\sigma$. <code>traceDistance_le_one</code> and <code>state_traceDistance_triangle</code> are proved without the dependency’s admitted trace-norm lemma. The spectrum-broadcast approximations state errors in this distance, e.g. $T\\le\\sqrt C$ for a conditional correlation $C$ in nats (<code>quantum_approximation</code>); the opaque <code>StrongQDImpliesApproxSBS</code> is unchanged.</p>\n<!--P:trace-distance-helstrom--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">You are handed one of two sealed boxes and may make one well-chosen inspection. The trace distance is the largest gap in odds any inspection can open between the two boxes; the Helstrom measurement is an inspection that opens it fully. The picture hides that the best inspection depends on both states and that only a single copy is examined. Fidelity: 74/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> Qubits with Bloch vectors $(0,0,\\tfrac12)$ and $(\\tfrac12,0,0)$ do not commute; $T=\\sqrt2/4\\approx0.354$ and the best equal-prior guess is right with probability $\\approx0.677$ (<code>mixed_noncommuting_control</code>).</p>\n<p class=\"entry-references\">Source review: <code>FiniteQuantumRecordDiscrimination.lean</code>, <code>FiniteQuantumPerfectRecords.lean</code>, <code>SpectrumBroadcastPointerDephasing.lean</code>, <code>SpectrumBroadcastDiagonalApproximation.lean</code>, <code>SpectrumBroadcastQuantumApproximation.lean</code>, <code>SpectrumBroadcast.lean</code>; <a href=\"https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf\" target=\"_blank\" rel=\"noopener\">Watrous, TQI ch. 3</a>; <a href=\"https://en.wikipedia.org/wiki/Trace_distance\" target=\"_blank\" rel=\"noopener\">Trace distance</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+  "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+  "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+  "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean",
+  "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+  "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from what is not formalized."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+  "sources": [
+   "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+   "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+   "lake-manifest.json",
+   "https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf",
+   "https://en.wikipedia.org/wiki/Trace_distance"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements, docstrings and module headers at the recorded revision, of the Lean-QuantumInfo dependency files at the revision pinned in lake-manifest.json (read from the local package checkout), plus the external pages fetched on 2026-11-18 for the general definitions. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "feaf255f767bc6d627ec30b5f9b27a126979534322e3ca8a553604c442e9664e",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/quantum-measurement/reviews/trace-distance-helstrom.json",
+   "sha256": "cac51c64845ff490990b3f24e5c771a961519014e31544c0a5c0f0af67ad0437"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumRecordDiscrimination.lean",
+    "sha256": "0f95feee659e74b658513eb25d2b85dd77caf4f238905955edd321994455be2f"
+   },
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumPerfectRecords.lean",
+    "sha256": "8692f69cc2315eb1db6c51bc72361facc698ecba30182002eeb6c5911f2def50"
+   },
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+    "sha256": "75cbd0a0ba3f68abcd30702d889211f59f56016ab73e525a0ec2aae1e08a601d"
+   },
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalApproximation.lean",
+    "sha256": "49894a050b858e85c9baebe56b73cb03999a1a130d9bd3e4130f6bfcc6966316"
+   },
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumApproximation.lean",
+    "sha256": "784f3862bf5f12365a68ed83846b46c1fc05f87988ab460c96fdcfac2f8e9872"
+   },
+   {
+    "path": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+    "sha256": "cdde44b1b06817e99c8a2f2504d7c1f1d081e1b8de7be57803c4cc8a91cb9e70"
+   },
+   {
+    "path": "lake-manifest.json",
+    "sha256": "13efc4c7b4ddfc0a446875e15193889961436599e895d7f661621b0483696724"
+   }
+  ]
+ }
+}
