@@ -360,6 +360,20 @@ theorem TieWitness.eqOn_of_bounded {qft : WightmanTheory FI H} {α β : FI}
 
 /-! ### Controls valid for every theory -/
 
+/-- **Control: boundary agreement is load-bearing in `eqOn_of_bounded`.** The constants `0`
+and `1` are analytic on the tube, continuous and bounded by `1` on its closure, and differ
+there. -/
+theorem eqOn_needs_boundary_agreement :
+    AnalyticOn ℂ (fun _ : Fin 4 → ℂ => (0 : ℂ)) cptTube ∧
+    AnalyticOn ℂ (fun _ : Fin 4 → ℂ => (1 : ℂ)) cptTube ∧
+    (∀ z ∈ closure cptTube, ‖(fun _ : Fin 4 → ℂ => (0 : ℂ)) z‖ ≤ 1) ∧
+    (∀ z ∈ closure cptTube, ‖(fun _ : Fin 4 → ℂ => (1 : ℂ)) z‖ ≤ 1) ∧
+    ¬ EqOn (fun _ : Fin 4 → ℂ => (0 : ℂ)) (fun _ => 1) (closure cptTube) := by
+  refine ⟨analyticOn_const, analyticOn_const, fun _ _ => by simp, fun _ _ => by simp, ?_⟩
+  intro h
+  have h0 := h (realPoint_mem_closure 0)
+  simp at h0
+
 /-- **The s919 witness, re-proved here for contrast.** The constant `‖Ω‖²` with
 `ζ₀ = (i, 0, 0, 0)` proves `WightmanForwardTubeProperty qft` for every theory, using no
 property of `qft` beyond its vacuum. This duplicates `META/s919-scope/axiom-sweep/qft-axioms/
@@ -761,6 +775,7 @@ assert_pure_kernel line_mem_cptTube
 assert_pure_kernel line_mem_closure
 assert_pure_kernel eqOn_of_bounded
 assert_pure_kernel TieWitness.eqOn_of_bounded
+assert_pure_kernel eqOn_needs_boundary_agreement
 assert_pure_kernel s919_constant_witness
 assert_pure_kernel tie_without_closure_degenerate
 assert_pure_kernel negative_energy_wave_control
@@ -794,6 +809,7 @@ assert_pure_kernel s919_constant_separates
 #print axioms freeScalarField_tie
 #print axioms freeScalarField_tieBounded
 #print axioms eqOn_of_bounded
+#print axioms eqOn_needs_boundary_agreement
 #print axioms free_bounded_witness_eq_correlation
 #print axioms free_connected_not_constant
 #print axioms s919_constant_separates
