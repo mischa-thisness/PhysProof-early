@@ -1,0 +1,469 @@
+{
+ "task": "claude-gloss-new-roots-cartan-simple-2026-11-16",
+ "item": "gloss-new-roots-cartan-simple",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/gloss-new-roots-cartan-simple-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "glossary data review (JSON only; no Lean)",
+ "summary": {
+  "new_concepts": 4,
+  "entry_fragments": 4,
+  "v2_review_receipts": 4,
+  "match_terms_added": 16,
+  "code_terms_added": 6,
+  "local_source_files_reviewed": 13,
+  "external_pages_fetched": 12,
+  "validation_checks_passed": 20,
+  "validation_checks_total": 20,
+  "mutation_controls_rejected": 14,
+  "mutation_controls_total": 14,
+  "existing_entries_at_base": 637,
+  "entries_after_insertion": 641,
+  "evidence_bound_reviews_base_to_combined": [
+   285,
+   289
+  ],
+  "popup_chars_new_entries": {
+   "root-system": 1682,
+   "cartan-matrix": 1680,
+   "cartan-subalgebra": 1657,
+   "simple-lie-algebra": 1698
+  },
+  "popup_chars_base_catalogue": {
+   "base_median": 531,
+   "base_p99": 1500,
+   "base_max": 1720
+  },
+  "corpus_reach_lexical": {
+   "root-system": 34,
+   "cartan-matrix": 11,
+   "cartan-subalgebra": 10,
+   "simple-lie-algebra": 16
+  }
+ },
+ "entries": [
+  {
+   "id": "root-system",
+   "title": "Root system (simple roots)",
+   "category": "sec-math",
+   "match_terms": [
+    "root system",
+    "root systems",
+    "simple root",
+    "simple roots"
+   ],
+   "code_terms": [
+    "RootPairing"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/root-system.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/reviews/root-system.json",
+   "review_receipt_sha256": "f77b69d59fc6628f850205a556f016ffb731cfed58841df65ddaf887b274a41e",
+   "content_sha256": "26511aa2ac375862bd2f70ae109ce57308aad08f713baf8f33c7532f52485947",
+   "local_sources": [
+    "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+    "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean"
+   ],
+   "external_sources": [
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Defs.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Base.lean",
+    "https://en.wikipedia.org/wiki/Root_system"
+   ],
+   "links_to_existing_ids": [
+    "compact-simple-lie-group",
+    "e8-root-system",
+    "inner-product",
+    "lie-group-algebra"
+   ],
+   "popup_chars": 1682,
+   "disposition": "new-source-reviewed-concept"
+  },
+  {
+   "id": "cartan-matrix",
+   "title": "Cartan matrix (Dynkin diagram)",
+   "category": "sec-math",
+   "match_terms": [
+    "Cartan matrix",
+    "Cartan matrices",
+    "Dynkin diagram",
+    "Dynkin diagrams"
+   ],
+   "code_terms": [
+    "CartanMatrix"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/cartan-matrix.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/reviews/cartan-matrix.json",
+   "review_receipt_sha256": "a7f9ffe4d81fbd74daced2e82ff9ed62913388719de3516848867ab76a47b033",
+   "content_sha256": "69759a2c01430aaccfe2a90ecd092e676ebd9efee1d93ba4336bed4dd90356b5",
+   "local_sources": [
+    "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+    "PhysProof/Algebra/LieGroup/E8CartanGeometry.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean"
+   ],
+   "external_sources": [
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/CartanMatrix.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean",
+    "https://en.wikipedia.org/wiki/Cartan_matrix",
+    "https://en.wikipedia.org/wiki/Root_system"
+   ],
+   "links_to_existing_ids": [
+    "determinant",
+    "e8-root-system",
+    "matrix"
+   ],
+   "popup_chars": 1680,
+   "disposition": "new-source-reviewed-concept"
+  },
+  {
+   "id": "cartan-subalgebra",
+   "title": "Cartan subalgebra",
+   "category": "sec-math",
+   "match_terms": [
+    "Cartan subalgebra",
+    "Cartan subalgebras"
+   ],
+   "code_terms": [
+    "IsCartanSubalgebra"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/cartan-subalgebra.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/reviews/cartan-subalgebra.json",
+   "review_receipt_sha256": "8d07a7456d61b87b144474e85d219ef62d6869b3e13dd6a587ed60665cbf3531",
+   "content_sha256": "486154f4fe9c567bb01c7d267910a6d69ad55c0e8e0ec644b80382c3000b379d",
+   "local_sources": [
+    "PhysProof/Algebra/LieGroup/E8GeckConstruction.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean"
+   ],
+   "external_sources": [
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Algebra/Lie/CartanSubalgebra.lean",
+    "https://en.wikipedia.org/wiki/Cartan_subalgebra"
+   ],
+   "links_to_existing_ids": [
+    "e8-root-system",
+    "killing-form",
+    "lie-group-algebra"
+   ],
+   "popup_chars": 1657,
+   "disposition": "new-source-reviewed-concept"
+  },
+  {
+   "id": "simple-lie-algebra",
+   "title": "Simple and semisimple Lie algebra (Lie ideal)",
+   "category": "sec-math",
+   "match_terms": [
+    "simple Lie algebra",
+    "simple Lie algebras",
+    "semisimple Lie algebra",
+    "semisimple Lie algebras",
+    "Lie ideal",
+    "Lie ideals"
+   ],
+   "code_terms": [
+    "LieIdeal",
+    "LieAlgebra.IsSimple",
+    "LieAlgebra.IsSemisimple"
+   ],
+   "fragment": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/simple-lie-algebra.json",
+   "review_receipt": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/reviews/simple-lie-algebra.json",
+   "review_receipt_sha256": "e71a91fdc748cb37b910a385aead449fcd7af54303a012a6ca4a0e207a5716c4",
+   "content_sha256": "080fe424fe214ead2241050f1bb2f71afe5aa2fde1068b981a3115f3ed036a8e",
+   "local_sources": [
+    "PhysProof/Algebra/LieGroup/E8GeckKillingForm.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckSimplicity.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckCompactSimplicity.lean",
+    "PhysProof/Algebra/LieGroup/E8GeckScalarCentroid.lean",
+    "PhysProof/Algebra/LieGroup/SpecialLinearKilling.lean"
+   ],
+   "external_sources": [
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Algebra/Lie/Semisimple/Defs.lean",
+    "https://en.wikipedia.org/wiki/Simple_Lie_algebra",
+    "https://en.wikipedia.org/wiki/Semisimple_Lie_algebra",
+    "https://en.wikipedia.org/wiki/Lie_algebra"
+   ],
+   "links_to_existing_ids": [
+    "compact-simple-lie-group",
+    "e8-root-system",
+    "killing-form",
+    "lie-group-algebra"
+   ],
+   "popup_chars": 1698,
+   "disposition": "new-source-reviewed-concept"
+  }
+ ],
+ "external_sources_fetched": {
+  "access_date": "2026-11-18",
+  "urls": [
+   "https://en.wikipedia.org/wiki/Cartan_matrix",
+   "https://en.wikipedia.org/wiki/Cartan_subalgebra",
+   "https://en.wikipedia.org/wiki/Lie_algebra",
+   "https://en.wikipedia.org/wiki/Root_system",
+   "https://en.wikipedia.org/wiki/Semisimple_Lie_algebra",
+   "https://en.wikipedia.org/wiki/Simple_Lie_algebra",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Algebra/Lie/CartanSubalgebra.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Algebra/Lie/Semisimple/Defs.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Base.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/CartanMatrix.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Defs.lean"
+  ],
+  "note": "Each URL was fetched in this run with WebFetch; the Mathlib raw files are pinned to the lake-manifest revision 9d581dfff2e41de989072ea63abf3daf69311520 and agreed with the local .lake copy read with read-only greps. No DOI or arXiv identifier is written anywhere in the package."
+ },
+ "files": [
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/author-entries.py",
+   "sha256": "8efde526d4bbdbe9250f26fd5503abf73af9bb43c3d7d3542f04175a5d5c158b",
+   "lines": 533
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/cartan-matrix.json",
+   "sha256": "0eb642d314177bb0138befd28f76ed53a172378022bf5417b7941a320e3c690e",
+   "lines": 77
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/cartan-subalgebra.json",
+   "sha256": "f40f77436ddcf516e11ec5d7b852cd2971e9b6624eec71d23de1d21c0cd946ff",
+   "lines": 68
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/root-system.json",
+   "sha256": "dcff208cc782dcedf9dc1edfb36ad0172df72dee4c503c2d4585d3d050f65ff8",
+   "lines": 71
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/entries/simple-lie-algebra.json",
+   "sha256": "081226f6e349ffd0d26f274d9e978004c0ef278098a7d89ccd770bce252d6039",
+   "lines": 81
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/reviews/cartan-matrix.json",
+   "sha256": "a7f9ffe4d81fbd74daced2e82ff9ed62913388719de3516848867ab76a47b033",
+   "lines": 117
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/reviews/cartan-subalgebra.json",
+   "sha256": "8d07a7456d61b87b144474e85d219ef62d6869b3e13dd6a587ed60665cbf3531",
+   "lines": 93
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/reviews/root-system.json",
+   "sha256": "f77b69d59fc6628f850205a556f016ffb731cfed58841df65ddaf887b274a41e",
+   "lines": 102
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/reviews/simple-lie-algebra.json",
+   "sha256": "e71a91fdc748cb37b910a385aead449fcd7af54303a012a6ca4a0e207a5716c4",
+   "lines": 121
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/validate-fragments.py",
+   "sha256": "37d200a632619a72ffad0e570c1512905512d6f3466620cfbabe05ec67e7bcfe",
+   "lines": 560
+  },
+  {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/validation.json",
+   "sha256": "b8d2e1a30b1db0b04665c9179cd96c48885b6b4ce5f572595fa9848369417772",
+   "lines": 577
+  }
+ ],
+ "checks": [
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/roots-cartan-simple/author-entries.py",
+   "exit_code": 0,
+   "output_tail": "root-system 26511aa2ac37 f77b69d59fc6\ncartan-matrix 69759a2c0143 a7f9ffe4d81f\ncartan-subalgebra 486154f4fe9c 8d07a7456d61\nsimple-lie-algebra 080fe424fe21 e71a91fdc748"
+  },
+  {
+   "command": "python3 META/glossary-new-concepts-2026-11-16/roots-cartan-simple/validate-fragments.py --main /home/mischa/projects/PhysProof --siblings /home/mischa/projects/PhysProof-worktrees",
+   "exit_code": 0,
+   "output_tail": "{\"failures\": [], \"checks\": {\"ids-are-new\": true, \"match-term-collisions\": true, \"audit-entries-introduced-errors\": true, \"fragments-count-as-evidence-bound\": true, \"full-catalogue-audit-base-overlay\": true, \"subset-insertable-links\": true, \"review-freshness\": true, \"snapshots-equal-base\": true, \"popup-definition\": true, \"popup-length-within-base-range\": true, \"semantic-links\": true, \"code-names-resolve\": true, \"prose-module-mentions-bound\": true, \"no-bare-cartan\": true, \"matcher-routing\": true, \"claim-guards\": true, \"inhouse-rootsystem-used-only-in-CompactSimple\": true, \"mathlib-pin-proves-E8-det\": true, \"mutation-controls-all-rejected\": true, \"sibling-fragments-no-clash\": true}, \"controls_rejected\": \"14/14\"}"
+  },
+  {
+   "command": "full-catalogue-audit-base-overlay (inside validate-fragments.py: cov.audit_entries over the 637 base entries plus the 4 fragments, in a temporary root holding every file the catalogue's reviews name, taken from git at the base)",
+   "exit_code": 0,
+   "output_tail": "{\"files_copied_from_base\": 979, \"named_but_absent_at_base\": 0, \"base_errors\": 0, \"combined_errors\": [], \"base_evidence_bound\": 285, \"combined_evidence_bound\": 289, \"base_match_terms\": 1616, \"combined_match_terms\": 1632}"
+  },
+  {
+   "command": "git grep -nicE 'weyl ?group|weylGroup' d1e7780fc -- PhysProof",
+   "exit_code": 0,
+   "output_tail": "d1e7780fc2626629b561abfc788240c4de5af4c3:PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:1  (one REFERENCES string: 'Compact group structure of SO(n), maximal torus, Weyl group')"
+  },
+  {
+   "command": "git grep -nw RootSystem d1e7780fc -- PhysProof | grep -v Mathlib.LinearAlgebra.RootSystem | grep -v Mathlib/LinearAlgebra/RootSystem",
+   "exit_code": 0,
+   "output_tail": "d1e7780fc2626629b561abfc788240c4de5af4c3:PhysProof/Algebra/LieGroup/CompactSimple.lean:60:* `RootSystem` -- the abstract root system classifying the Lie algebra\nd1e7780fc2626629b561abfc788240c4de5af4c3:PhysProof/Algebra/LieGroup/CompactSimple.lean:563:structure RootSystem (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]\nd1e7780fc2626629b561abfc788240c4de5af4c3:PhysProof/Algebra/LieGroup/CompactSimple.lean:589:def RootSystem.IsIrreducible {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]\nd1e7780fc2626629b561abfc788240c4de5af4c3:PhysProof/Algebra/LieGroup/CompactSimple.lean:591:    (Φ : RootSystem V) : Prop :=\nd1e7780fc2626629b561abfc788240c4de5af4c3:PhysProof/Algebra/LieGroup/CompactSimple.lean:790:  ∃ (Φ : RootSystem (EuclideanSpace ℝ (Fin τ.rank))),\nd1e7780fc2626629b561abfc788240c4de5af4c3:PhysProof/Algebra/LieGroup/CompactSimple.lean:809:  -- DEPENDENCIES: RootSystem (proved), DynkinType (proved)"
+  },
+  {
+   "command": "git grep -nw DynkinDiagram d1e7780fc -- PhysProof",
+   "exit_code": 0,
+   "output_tail": "d1e7780fc2626629b561abfc788240c4de5af4c3:PhysProof/Algebra/LieGroup/CompactSimple.lean:59:* `DynkinDiagram` -- the Dynkin diagram encoding root system structure"
+  },
+  {
+   "command": "git grep -lw IsCartanSubalgebra d1e7780fc -- PhysProof",
+   "exit_code": 0,
+   "output_tail": "d1e7780fc2626629b561abfc788240c4de5af4c3:PhysProof/Algebra/LieGroup/E8GeckCompactCartan.lean\nd1e7780fc2626629b561abfc788240c4de5af4c3:PhysProof/Algebra/LieGroup/E8GeckConstruction.lean\nd1e7780fc2626629b561abfc788240c4de5af4c3:PhysProof/Algebra/LieGroup/E8GeckRealStructure.lean\nd1e7780fc2626629b561abfc788240c4de5af4c3:PhysProof/Algebra/LieGroup/SpecialLinearKilling.lean"
+  },
+  {
+   "command": "git grep -lE Cartan d1e7780fc -- PhysProof | wc -l",
+   "exit_code": 0,
+   "output_tail": "40 files; senses found by reading: Cartan matrix, Cartan subalgebra (also 'Cartan generator/plane/element/directions'), Cartan involution ('Cartan positivity', E8GeckKillingForm), Killing-Cartan classification (CompactSimple), Cartan-Dieudonne (SpecialOrthogonalReflections, EuclideanSpinReflectionLifts), Maurer-Cartan (YangMillsClassical), Hadamard CartanBounds"
+  },
+  {
+   "command": "git commit -F <msg> -- <owned paths>  (pre-commit hooks)",
+   "exit_code": 0,
+   "output_tail": "no bound widenings ✓ / ✅ Pre-commit checks passed - proceeding with commit"
+  }
+ ],
+ "axioms": {},
+ "declarations": [],
+ "root_import": null,
+ "controls": [
+  {
+   "name": "bare-cartan-mutant: add match term 'Cartan' to cartan-matrix",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"cartan-matrix\", \"field\": \"match_terms\", \"term\": \"Cartan\"}]"
+  },
+  {
+   "name": "bare-cartan-prose-mutant: 'Not the Cartan subalgebra' -> 'Not the Cartan'",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"cartan-matrix\", \"field\": \"html\", \"context\": \" up to isomorphism. \\n Not the Cartan, Cartan involution, Killing–C\"}]"
+  },
+  {
+   "name": "collision-mutant: add 'Lie algebra' to simple-lie-algebra",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"ambiguous-match-term\", \"term\": \"lie-group-algebra, simple-lie-algebra\", \"detail\": \"lie algebra\"}]"
+  },
+  {
+   "name": "matching-mutant: root-system also claims 'E8 root system' (audit and matcher must both object)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"audit\": [{\"code\": \"ambiguous-match-term\", \"term\": \"e8-root-system, root-system\", \"detail\": \"e8 root system\"}], \"routing\": [{\"phrase\": \"the E8 root system\", \"code\": false, \"expected\": [\"e8-root-system\"], \"got\": [\"root-system\"]}]}"
+  },
+  {
+   "name": "wording-mutant: cartan-subalgebra 'nilpotent' -> 'abelian' after review",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"entry wording or matching forms changed after review\"]"
+  },
+  {
+   "name": "receipt-tamper-mutant: root-system receipt disposition edited after hashing (clean copy first)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"clean_copy\": {\"bound\": true, \"errors\": [], \"stale\": []}, \"tampered\": [\"authored review receipt changed\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/E8RootSystem.lean\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/E8SimpleBase.lean\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean\", \"source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/CompactSimple.lean\", \"source snapshots must cover every authored local source\", \"review source lacks authored evidenc"
+  },
+  {
+   "name": "axiom-discharge-mutant: compact_simple_classification becomes a theorem; review stale and guard fails",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"stale\": [\"source changed: PhysProof/Algebra/LieGroup/CompactSimple.lean\"], \"guard\": false}"
+  },
+  {
+   "name": "weyl-mutant: a Weyl-group declaration appears in E8RootSystem.lean; review stale and guard fails",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"stale\": [\"source changed: PhysProof/Algebra/LieGroup/E8RootSystem.lean\"], \"guard\": false}"
+  },
+  {
+   "name": "unbound-mention-mutant: drop CompactSimple.lean from the root-system snapshots",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"root-system\", \"mention\": \"CompactSimple\", \"needs_bound_source_matching\": \"CompactSimple\"}]"
+  },
+  {
+   "name": "semantic-mutant: link text 'simple Lie algebra' pointed at #compact-simple-lie-group",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [[\"simple Lie algebra\", \"compact-simple-lie-group\", \"simple-lie-algebra\", \"high\"]]"
+  },
+  {
+   "name": "length-mutant: repeat one root-system scope paragraph (popup must exceed the base maximum)",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: {\"chars\": 2066, \"base_max\": 1720}"
+  },
+  {
+   "name": "markup-mutant: remove the cartan-matrix entry-definition paragraph",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"code\": \"definition-count\", \"term\": \"cartan-matrix\", \"detail\": \"expected exactly one nonempty entry-definition paragraph\"}]"
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent gellMann_cartan_minimality in cartan-subalgebra",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [{\"entry\": \"cartan-subalgebra\", \"name\": \"gellMann_cartan_minimality\"}]"
+  },
+  {
+   "name": "subset-mutant: cartan-matrix links to sibling fragment #root-system",
+   "kind": "mutation (negative control)",
+   "expected": "rejected",
+   "observed": "rejected: [\"root-system\"]"
+  },
+  {
+   "name": "historical instrument check: first validator run on these fragments",
+   "kind": "instrument validation",
+   "expected": "each check reads real data (no vacuous pass)",
+   "observed": "popup check failed the first drafts (1855-1957 chars against the base maximum 1720) and forced the rewrites; sibling scan read 29 on-disk wave-2 fragments; base overlay audit copied 979 files and found 0 base errors, so a clean result there is a measurement, not an empty set"
+  }
+ ],
+ "premise_verification": [
+  "No base entry has any of the four ids or any of the 22 matching forms (validator: ids-are-new, match-term-collisions); the 29 wave-2 sibling target ids from the session-1062 task list are distinct, and the 29 sibling fragments already on disk (read-only scan) share no id or matching form with this package.",
+  "e8-root-system keeps 'E8 root system': the reader matcher (ported) takes the earliest, longest match, so 'the E8 root system' routes to e8-root-system and 'root system' to root-system; a mutant that shares the term is rejected by both the repository audit and the routing check.",
+  "Bare 'Cartan' is never a matching form, alias or unqualified prose word (no-bare-cartan guard, two mutants).",
+  "No Weyl group is constructed: case-insensitive grep at the base finds only one bibliography string; the root-system entry says so only for its cited E8 modules and a claim guard checks those hashed sources.",
+  "Scout premise corrected: the killing-form entry's su(3) 'Cartan directions' do span a Cartan subalgebra in the textbook sense; Curvature.lean proves commutation and the maximal-abelian property (gellMann_cartan_maximality), not Mathlib's IsCartanSubalgebra, and the entry states exactly that.",
+  "Stale E8 header sentences about 'original E8 axioms/interfaces' (E8CartanGeometry line 16, E8GeckKillingForm line 14) are not repeated; the receipts name them as stale."
+ ],
+ "integration": {
+  "steps": [
+   "Insert the four objects from entries/*.json into dashboard/src/data/glossary-entries.json unchanged (any position; category sec-math). Their review blocks carry schema_version 2, content_sha256, the receipt path and sha256, and source_snapshots.",
+   "The fragments link only to ids that exist at the base (subset-insertable-links), so any subset can be inserted; once all four are in, the reader's automatic matching connects them to each other.",
+   "Run python3 scripts/build-glossary.py, python3 scripts/check-glossary-coverage.py --gate, python3 scripts/check-glossary-semantic.py and make glossary-test after the dashboard build."
+  ],
+  "do_not_edit": "Do not edit reviews/*.json: their sha256 is bound into each entry. Changing an entry's wording or matching forms, or any of the 13 bound Lean sources, marks its review stale (by design).",
+  "coverage_map": "No glossary-coverage.json record is proposed here. The E8 modules' needed_by lists in META/glossary-module-review-2026-11-15/lie-e8-octonion.json (proposed ids root-system, cartan-matrix, cartan-subalgebra, simple-lie-algebra) use exactly these ids."
+ },
+ "advisory_findings": [
+  "E8CartanGeometry.lean says its determinant proof avoids 'Mathlib's unproved determinant placeholder'; at the Mathlib pin 9d581dfff, CartanMatrix.E₈_det is proved (norm_det) and E₈ is a deprecated alias of E 8.",
+  "CompactSimple.lean's module docstring lists a 'DynkinDiagram' bullet; no declaration has that name (the type is DynkinType, a list of labels).",
+  "The killing-form entry's 'Cartan directions' sentence is accurate as written; the work item's claim that it is a different concept from the Cartan subalgebra is not."
+ ],
+ "limitations": [
+  "Source reviews of statements at the base revision, not kernel replays, compiler runs or axiom censuses of the cited declarations.",
+  "The routing check is a Python port of createGlossaryMatcher; node on this host fails to load (libsimdjson.so.36 missing), so the browser code itself was not executed.",
+  "Corpus reach and the sibling scan read live, changing trees (main checkout prose, sibling worktrees); their numbers are lexical snapshots, not definition reviews.",
+  "The tree-wide sentences ('No theorem relates it to the E8 pairing'; no Weyl group outside the cited modules) rest on read-only greps at the base, re-run by the validator, not on hashed sources.",
+  "Not formalized anywhere in PhysProof and stated only as textbook context: the Weyl group, Dynkin diagrams as graphs, the classification of simple Lie algebras, conjugacy of Cartan subalgebras, simplicity of sl(n)."
+ ],
+ "uncertainty": [
+  "'simple root' also names a root of multiplicity one of a polynomial; no such use exists in the corpus at the base, but a later paper could trigger the wrong popup.",
+  "Popups are 1657-1698 characters, inside the base maximum 1720 but in the top 1% of the catalogue; the integrator may prefer shorter scope paragraphs.",
+  "The su(3) Cartan-subalgebra statement relies on the textbook fact that a maximal abelian subalgebra of a compact semisimple real Lie algebra is a Cartan subalgebra; that fact is not proved in-tree."
+ ],
+ "missing_concepts_not_defined_here": [
+  {
+   "concept": "Weyl group",
+   "note": "mentioned in root-system text only; nothing constructs it in-tree"
+  },
+  {
+   "concept": "maximal torus",
+   "seen_in": "E8GeckCompactTorus, E8GeckCompactMaximalTorus, E8GeckCompactTorusCentralizer"
+  },
+  {
+   "concept": "real forms / Cartan involution",
+   "seen_in": "E8GeckKillingForm, E8GeckCompactDual, E8GeckCompactComplexification"
+  },
+  {
+   "concept": "derivation of a Lie algebra",
+   "seen_in": "E8GeckCompactDerivation"
+  }
+ ],
+ "events_emitted": 9
+}

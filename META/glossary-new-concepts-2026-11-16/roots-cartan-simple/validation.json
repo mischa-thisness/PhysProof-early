@@ -1,0 +1,577 @@
+{
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "existing_entries": 637,
+ "new_entries": 4,
+ "checks": {
+  "ids-are-new": {
+   "ok": true,
+   "detail": {
+    "existing": [],
+    "sibling_targets": []
+   }
+  },
+  "match-term-collisions": {
+   "ok": true,
+   "detail": {
+    "collisions": [],
+    "duplicates": [],
+    "terms_checked": 22
+   }
+  },
+  "audit-entries-introduced-errors": {
+   "ok": true,
+   "detail": {
+    "introduced": [],
+    "baseline_errors_environment_only": 3200,
+    "combined_match_terms": 1632,
+    "baseline_match_terms": 1616
+   }
+  },
+  "fragments-count-as-evidence-bound": {
+   "ok": true,
+   "detail": {
+    "bound": [
+     "root-system",
+     "cartan-matrix",
+     "cartan-subalgebra",
+     "simple-lie-algebra"
+    ]
+   }
+  },
+  "full-catalogue-audit-base-overlay": {
+   "ok": true,
+   "detail": {
+    "files_copied_from_base": 979,
+    "named_but_absent_at_base": 0,
+    "base_errors": 0,
+    "combined_errors": [],
+    "base_evidence_bound": 285,
+    "combined_evidence_bound": 289,
+    "base_match_terms": 1616,
+    "combined_match_terms": 1632
+   }
+  },
+  "subset-insertable-links": {
+   "ok": true,
+   "detail": {
+    "root-system": [
+     "compact-simple-lie-group",
+     "e8-root-system",
+     "inner-product",
+     "lie-group-algebra"
+    ],
+    "cartan-matrix": [
+     "determinant",
+     "e8-root-system",
+     "matrix"
+    ],
+    "cartan-subalgebra": [
+     "e8-root-system",
+     "killing-form",
+     "lie-group-algebra"
+    ],
+    "simple-lie-algebra": [
+     "compact-simple-lie-group",
+     "e8-root-system",
+     "killing-form",
+     "lie-group-algebra"
+    ]
+   }
+  },
+  "review-freshness": {
+   "ok": true,
+   "detail": {
+    "root-system": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "cartan-matrix": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "cartan-subalgebra": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "simple-lie-algebra": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    }
+   }
+  },
+  "snapshots-equal-base": {
+   "ok": true,
+   "detail": []
+  },
+  "popup-definition": {
+   "ok": true,
+   "detail": {
+    "root-system": {
+     "chars": 1682,
+     "has_intuition": false
+    },
+    "cartan-matrix": {
+     "chars": 1680,
+     "has_intuition": false
+    },
+    "cartan-subalgebra": {
+     "chars": 1657,
+     "has_intuition": false
+    },
+    "simple-lie-algebra": {
+     "chars": 1698,
+     "has_intuition": false
+    }
+   }
+  },
+  "popup-length-within-base-range": {
+   "ok": true,
+   "detail": {
+    "base_max": 1720,
+    "base_median": 531,
+    "base_p99": 1500,
+    "new": {
+     "root-system": 1682,
+     "cartan-matrix": 1680,
+     "cartan-subalgebra": 1657,
+     "simple-lie-algebra": 1698
+    }
+   }
+  },
+  "semantic-links": {
+   "ok": true,
+   "detail": []
+  },
+  "code-names-resolve": {
+   "ok": true,
+   "detail": {
+    "unresolved": [],
+    "code_spans_checked": 52
+   }
+  },
+  "prose-module-mentions-bound": {
+   "ok": true,
+   "detail": []
+  },
+  "no-bare-cartan": {
+   "ok": true,
+   "detail": []
+  },
+  "matcher-routing": {
+   "ok": true,
+   "detail": {
+    "failures": [],
+    "phrases": 16
+   }
+  },
+  "claim-guards": {
+   "ok": true,
+   "detail": {
+    "root-system: E8 modules build no Weyl group": true,
+    "root-system: compact_simple_classification is a declared axiom": true,
+    "root-system: HasDynkinType body uses RootSystem and never mentions G": true,
+    "cartan-matrix: DynkinType has exactly nine constructors": true,
+    "cartan-subalgebra: Curvature.lean states no IsCartanSubalgebra": true,
+    "cartan-subalgebra: compact Cartan is a Mathlib IsCartanSubalgebra instance": true,
+    "simple-lie-algebra: SpecialLinearKilling proves no IsSimple and says so": true,
+    "simple-lie-algebra: both E8 simplicity modules carry product_not_simple": true
+   }
+  },
+  "inhouse-rootsystem-used-only-in-CompactSimple": {
+   "ok": true,
+   "detail": []
+  },
+  "mathlib-pin-proves-E8-det": {
+   "ok": true,
+   "detail": {
+    "file": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Cartan/Basic.lean",
+    "found": true
+   }
+  },
+  "mutation-controls-all-rejected": {
+   "ok": true,
+   "detail": []
+  },
+  "sibling-fragments-no-clash": {
+   "ok": true,
+   "detail": {
+    "fragments_seen": 29,
+    "clashes": []
+   }
+  }
+ },
+ "controls": [
+  {
+   "name": "bare-cartan-mutant: add match term 'Cartan' to cartan-matrix",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "cartan-matrix",
+     "field": "match_terms",
+     "term": "Cartan"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "bare-cartan-prose-mutant: 'Not the Cartan subalgebra' -> 'Not the Cartan'",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "cartan-matrix",
+     "field": "html",
+     "context": " up to isomorphism. \n Not the Cartan, Cartan involution, Killing–C"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "collision-mutant: add 'Lie algebra' to simple-lie-algebra",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "ambiguous-match-term",
+     "term": "lie-group-algebra, simple-lie-algebra",
+     "detail": "lie algebra"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "matching-mutant: root-system also claims 'E8 root system' (audit and matcher must both object)",
+   "expected": "rejected",
+   "observed": {
+    "audit": [
+     {
+      "code": "ambiguous-match-term",
+      "term": "e8-root-system, root-system",
+      "detail": "e8 root system"
+     }
+    ],
+    "routing": [
+     {
+      "phrase": "the E8 root system",
+      "code": false,
+      "expected": [
+       "e8-root-system"
+      ],
+      "got": [
+       "root-system"
+      ]
+     }
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "wording-mutant: cartan-subalgebra 'nilpotent' -> 'abelian' after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "receipt-tamper-mutant: root-system receipt disposition edited after hashing (clean copy first)",
+   "expected": "rejected",
+   "observed": {
+    "clean_copy": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "tampered": [
+     "authored review receipt changed",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/CompactSimple.lean",
+     "source snapshots must cover every authored local source",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/CompactSimple.lean",
+     "review source lacks authored evidence: https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Defs.lean",
+     "review source lacks authored evidence: https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Base.lean",
+     "review source lacks authored evidence: https://en.wikipedia.org/wiki/Root_system"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "axiom-discharge-mutant: compact_simple_classification becomes a theorem; review stale and guard fails",
+   "expected": "rejected",
+   "observed": {
+    "stale": [
+     "source changed: PhysProof/Algebra/LieGroup/CompactSimple.lean"
+    ],
+    "guard": false
+   },
+   "rejected": true
+  },
+  {
+   "name": "weyl-mutant: a Weyl-group declaration appears in E8RootSystem.lean; review stale and guard fails",
+   "expected": "rejected",
+   "observed": {
+    "stale": [
+     "source changed: PhysProof/Algebra/LieGroup/E8RootSystem.lean"
+    ],
+    "guard": false
+   },
+   "rejected": true
+  },
+  {
+   "name": "unbound-mention-mutant: drop CompactSimple.lean from the root-system snapshots",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "root-system",
+     "mention": "CompactSimple",
+     "needs_bound_source_matching": "CompactSimple"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "semantic-mutant: link text 'simple Lie algebra' pointed at #compact-simple-lie-group",
+   "expected": "rejected",
+   "observed": [
+    [
+     "simple Lie algebra",
+     "compact-simple-lie-group",
+     "simple-lie-algebra",
+     "high"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "length-mutant: repeat one root-system scope paragraph (popup must exceed the base maximum)",
+   "expected": "rejected",
+   "observed": {
+    "chars": 2066,
+    "base_max": 1720
+   },
+   "rejected": true
+  },
+  {
+   "name": "markup-mutant: remove the cartan-matrix entry-definition paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "definition-count",
+     "term": "cartan-matrix",
+     "detail": "expected exactly one nonempty entry-definition paragraph"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent gellMann_cartan_minimality in cartan-subalgebra",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "cartan-subalgebra",
+     "name": "gellMann_cartan_minimality"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "subset-mutant: cartan-matrix links to sibling fragment #root-system",
+   "expected": "rejected",
+   "observed": [
+    "root-system"
+   ],
+   "rejected": true
+  }
+ ],
+ "sibling_scan": [
+  {
+   "path": "claude-gloss-new-analysis-fourier-l2-2026-11-16/META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/entries/fourier-transform.json",
+   "id": "fourier-transform",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-analysis-fourier-l2-2026-11-16/META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/entries/l2-function-space.json",
+   "id": "l2-function-space",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-analysis-fourier-l2-2026-11-16/META/glossary-new-concepts-2026-11-16/analysis-fourier-l2/entries/strong-operator-topology.json",
+   "id": "strong-operator-topology",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-clifford-spin-orthogonal-2026-11-16/META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/chiral-spinor.json",
+   "id": "chiral-spinor",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-clifford-spin-orthogonal-2026-11-16/META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/clifford-algebra.json",
+   "id": "clifford-algebra",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-clifford-spin-orthogonal-2026-11-16/META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/exterior-algebra.json",
+   "id": "exterior-algebra",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-clifford-spin-orthogonal-2026-11-16/META/glossary-new-concepts-2026-11-16/clifford-spin-orthogonal/entries/special-orthogonal-group.json",
+   "id": "special-orthogonal-group",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-division-algebras-2026-11-16/META/glossary-new-concepts-2026-11-16/division-algebras/entries/g2.json",
+   "id": "g2",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-division-algebras-2026-11-16/META/glossary-new-concepts-2026-11-16/division-algebras/entries/octonions.json",
+   "id": "octonions",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-division-algebras-2026-11-16/META/glossary-new-concepts-2026-11-16/division-algebras/entries/quaternions.json",
+   "id": "quaternions",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-entangled-states-2026-11-16/META/glossary-new-concepts-2026-11-16/entangled-states/entries/cluster-state.json",
+   "id": "cluster-state",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-entangled-states-2026-11-16/META/glossary-new-concepts-2026-11-16/entangled-states/entries/maximally-entangled-state.json",
+   "id": "maximally-entangled-state",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-entangled-states-2026-11-16/META/glossary-new-concepts-2026-11-16/entangled-states/entries/parent-hamiltonian.json",
+   "id": "parent-hamiltonian",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-entangled-states-2026-11-16/META/glossary-new-concepts-2026-11-16/entangled-states/entries/perfect-tensor.json",
+   "id": "perfect-tensor",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-measure-operator-2026-11-16/META/glossary-new-concepts-2026-11-16/measure-operator/entries/haar-measure.json",
+   "id": "haar-measure",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-measure-operator-2026-11-16/META/glossary-new-concepts-2026-11-16/measure-operator/entries/jentzsch-theorem.json",
+   "id": "jentzsch-theorem",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-measure-operator-2026-11-16/META/glossary-new-concepts-2026-11-16/measure-operator/entries/minlos-theorem.json",
+   "id": "minlos-theorem",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-measure-operator-2026-11-16/META/glossary-new-concepts-2026-11-16/measure-operator/entries/white-noise.json",
+   "id": "white-noise",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-quantum-measurement-2026-11-16/META/glossary-new-concepts-2026-11-16/quantum-measurement/entries/holevo-quantity.json",
+   "id": "holevo-quantity",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-quantum-measurement-2026-11-16/META/glossary-new-concepts-2026-11-16/quantum-measurement/entries/povm.json",
+   "id": "povm",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-quantum-measurement-2026-11-16/META/glossary-new-concepts-2026-11-16/quantum-measurement/entries/trace-distance-helstrom.json",
+   "id": "trace-distance-helstrom",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-relativistic-kinematics-2026-11-16/META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/klein-gordon-equation.json",
+   "id": "klein-gordon-equation",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-relativistic-kinematics-2026-11-16/META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/mass-shell.json",
+   "id": "mass-shell",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-relativistic-kinematics-2026-11-16/META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/poincare-cover.json",
+   "id": "poincare-cover",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-relativistic-kinematics-2026-11-16/META/glossary-new-concepts-2026-11-16/relativistic-kinematics/entries/spectrum-condition.json",
+   "id": "spectrum-condition",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-topological-groups-2026-11-16/META/glossary-new-concepts-2026-11-16/topological-groups/entries/covering-map.json",
+   "id": "covering-map",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-topological-groups-2026-11-16/META/glossary-new-concepts-2026-11-16/topological-groups/entries/no-small-subgroups.json",
+   "id": "no-small-subgroups",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-topological-groups-2026-11-16/META/glossary-new-concepts-2026-11-16/topological-groups/entries/normal-subgroup-simple-group.json",
+   "id": "normal-subgroup-simple-group",
+   "id_clash": false,
+   "term_clash": []
+  },
+  {
+   "path": "claude-gloss-new-topological-groups-2026-11-16/META/glossary-new-concepts-2026-11-16/topological-groups/entries/topological-group.json",
+   "id": "topological-group",
+   "id_clash": false,
+   "term_clash": []
+  }
+ ],
+ "corpus_reach": {
+  "root-system": 34,
+  "cartan-matrix": 11,
+  "cartan-subalgebra": 10,
+  "simple-lie-algebra": 16
+ },
+ "corpus_files": 1508,
+ "failures": []
+}

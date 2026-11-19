@@ -1,0 +1,71 @@
+{
+ "id": "root-system",
+ "title": "Root system (simple roots)",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "root pairing",
+  "base of a root system",
+  "crystallographic root system"
+ ],
+ "match_terms": [
+  "root system",
+  "root systems",
+  "simple root",
+  "simple roots"
+ ],
+ "code_terms": [
+  "RootPairing"
+ ],
+ "html": "<p class=\"entry-definition\">A <strong>root system</strong> is a finite set $\\Phi$ of nonzero vectors, the roots, that spans a real inner-product space and is mapped to itself by the reflection in each root’s orthogonal hyperplane. It is <em>crystallographic</em> when every $2(\\beta,\\alpha)/(\\alpha,\\alpha)$ is an integer, <em>reduced</em> when $\\pm\\alpha$ are the only roots proportional to $\\alpha$, and <em>irreducible</em> when it does not split into two nonempty orthogonal parts. <strong>Simple roots</strong> form a base: linearly independent roots in which every root has integer coefficients all $\\ge0$ or all $\\le0$. The reflections generate the finite Weyl group.</p>\n<p class=\"entry-scope\">Mathlib’s <code>RootPairing</code> also stores coroots. <code>E8RootSystem.pairing</code> makes the 240 E8 vectors a crystallographic, reduced, irreducible root system, and <code>E8SimpleBase.base</code> gives eight simple roots from same-sign integer coordinates (<code>root_mem_or_neg_mem</code>); <code>rootEquivalence</code> identifies it with the roots of the split E8 Lie algebra. These modules use single reflections and build no Weyl group.</p>\n<p class=\"entry-scope\"><code>CompactSimple.lean</code> has its own <code>RootSystem</code> structure, used only in <code>HasDynkinType</code>, whose body never mentions the group; so the declared axiom <code>compact_simple_classification</code> asserts only that some irreducible root system with the right rank and root count exists. No theorem relates it to the E8 pairing.</p>\n<!--P:root-system--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Think of a kaleidoscope: put a mirror perpendicular to each arrow and every mirror maps the whole pattern of arrows to itself. Crystallographic means the arrows sit on a lattice, and the simple roots are a minimal set of arrows from which every other arrow is built with coefficients of one sign. The picture hides the coroots that Mathlib stores separately and says nothing about which Lie algebra produced the arrows. Fidelity: 75/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> $A_2$ is six equal vectors in the plane at successive angles of 60°; two at 120° form a base, and the Weyl group is the six symmetries of an equilateral triangle.</p>\n<p class=\"entry-references\">Source review: <code>E8RootSystem.lean</code>, <code>E8SimpleBase.lean</code>, <code>E8GeckRootIdentification.lean</code>, <code>CompactSimple.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Defs.lean\" target=\"_blank\" rel=\"noopener\">Mathlib RootSystem/Defs.lean</a>, <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Base.lean\" target=\"_blank\" rel=\"noopener\">Base.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Root_system\" target=\"_blank\" rel=\"noopener\">Root system</a>.</p><p>Related: <a href=\"#e8-root-system\">E8 root system</a> · <a href=\"#lie-group-algebra\">Lie algebra</a> · <a href=\"#compact-simple-lie-group\">compact simple Lie group</a> · <a href=\"#inner-product\">inner product</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+  "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+  "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+  "PhysProof/Algebra/LieGroup/CompactSimple.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets; no bare 'Cartan' matching form."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+  "sources": [
+   "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+   "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+   "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Defs.lean",
+   "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/LinearAlgebra/RootSystem/Base.lean",
+   "https://en.wikipedia.org/wiki/Root_system"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "26511aa2ac375862bd2f70ae109ce57308aad08f713baf8f33c7532f52485947",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/roots-cartan-simple/reviews/root-system.json",
+   "sha256": "f77b69d59fc6628f850205a556f016ffb731cfed58841df65ddaf887b274a41e"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8RootSystem.lean",
+    "sha256": "fb7198238767ad7a877fa52f9ab3abff57bde947998ec6b65983eaaeaf45379f"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8SimpleBase.lean",
+    "sha256": "efda4a48e6588034ad478c91fb952847854ae3013cbf8dd6bf436998e813acd8"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckRootIdentification.lean",
+    "sha256": "466d8cd01793ecc5ee4eaff011e44f05d95e6026bc88783107a080365144ad6a"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7"
+   }
+  ]
+ }
+}
