@@ -1,0 +1,537 @@
+{
+ "task": "claude-lean-check-file-lakefile-options-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/lean-check-file-lakefile-options-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "tooling fix (DIRECTIVES.md s837 level-2 infrastructure); no Lean source, statement, count, detector verdict or stored data changes",
+ "files": [
+  {
+   "path": "scripts/lean-check-file.sh",
+   "sha256": "b74de894530081650f09ad7c81866061a852f7e76b2e83cbca16a9e043c20abe",
+   "lines": 308
+  },
+  {
+   "path": "tests/test-lean-check-file.py",
+   "sha256": "12428b5a46fd19013a1f02442b300c84d33d1c47d8b50131113a157c060ae036",
+   "lines": 412
+  },
+  {
+   "path": "docs/SESSION-PROTOCOL.md",
+   "sha256": "b3f617e81e618701156fcefe53ebe98f3c2507c9977a24a11cd463573f3a8492",
+   "lines": 505
+  },
+  {
+   "path": "META/claude-lean-check-file-lakefile-options-2026-11-16/mutate-script.py",
+   "sha256": "84c792a5680c48856307db7f9d4dfe7fe1110e3468bf99944a9648b4e4cdd4a3",
+   "lines": 76
+  },
+  {
+   "path": "META/claude-lean-check-file-lakefile-options-2026-11-16/fixtures/LongLineFixture.lean.txt",
+   "sha256": "a835894eaa29af9177d9474a59e246369a527edebe92d2c399afc4338d48b23f",
+   "lines": 4
+  },
+  {
+   "path": "META/claude-lean-check-file-lakefile-options-2026-11-16/fixtures/LongLineFixtureSetOn.lean.txt",
+   "sha256": "cd3c10f0e632519bb369fdeef7931104feb9e7f9c22bb51026510ed5eb62a3f7",
+   "lines": 6
+  }
+ ],
+ "checks": [
+  {
+   "command": "bash -n scripts/lean-check-file.sh",
+   "exit_code": 0,
+   "output_tail": "",
+   "round": 1
+  },
+  {
+   "command": "bash scripts/lean-check-file.sh --print-flags",
+   "exit_code": 0,
+   "output_tail": "-Dpp.unicode.fun=true\n-DautoImplicit=false\n-DrelaxedAutoImplicit=false\n-Dweak.linter.mathlibStandardSet=true\n-DmaxSynthPendingDepth=3\n-DmaxHeartbeats=500000",
+   "round": 1
+  },
+  {
+   "command": "python3 tests/test-lean-check-file.py -v",
+   "exit_code": 0,
+   "output_tail": "test_mutant_lakefile_reaches_lean_without_the_weak_flag (__main__.InvocationTests.test_mutant_lakefile_reaches_lean_without_the_weak_flag) ... ok\ntest_refuses_lakefile_lean_beside_default (__main__.InvocationTests.test_refuses_lakefile_lean_beside_default) ... ok\ntest_refuses_missing_file_and_second_file (__main__.InvocationTests.test_refuses_missing_file_and_second_file) ... ok\ntest_refuses_when_a_manifest_package_is_missing (__main__.InvocationTests.test_refuses_when_a_manifest_package_is_missing) ... ok\ntest_refuses_without_manifest (__main__.InvocationTests.test_refuses_without_manifest) ... ok\ntest_runs_lake_env_lean_from_root_with_flags_then_file (__main__.InvocationTests.test_runs_lake_env_lean_from_root_with_flags_then_file) ... ok\ntest_long_line_is_reported_only_with_the_weak_entry (__main__.LiveLongLineTests.test_long_line_is_reported_only_with_the_weak_entry) ... skipped 'live Lean check is opt-in: PHYSPROOF_LIVE_LEAN=1'\n\n----------------------------------------------------------------------\nRan 16 tests in 0.523s\n\nOK (skipped=2)",
+   "round": 1
+  },
+  {
+   "command": "env PHYSPROOF_LAKE_TRACE=/home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof/Linter.trace python3 tests/test-lean-check-file.py -v FlagDerivationTests.test_flags_match_lake_build_trace",
+   "exit_code": 0,
+   "output_tail": "test_flags_match_lake_build_trace (__main__.FlagDerivationTests.test_flags_match_lake_build_trace) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.019s\n\nOK",
+   "round": 1
+  },
+  {
+   "command": "env PHYSPROOF_LAKE_TRACE=/home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof.trace python3 tests/test-lean-check-file.py -v FlagDerivationTests.test_flags_match_lake_build_trace",
+   "exit_code": 0,
+   "output_tail": "test_flags_match_lake_build_trace (__main__.FlagDerivationTests.test_flags_match_lake_build_trace) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.032s\n\nOK",
+   "round": 1
+  },
+  {
+   "command": "bash scripts/lean-check-file.sh PhysProof/Linter.lean",
+   "exit_code": 2,
+   "output_tail": "lean-check-file: /home/mischa/projects/PhysProof-worktrees/claude-lean-check-file-lakefile-options-2026-11-16 lacks .lake/packages/quantumInfo, .lake/packages/mathlib, .lake/packages/plausible, .lake/packages/LeanSearchClient, .lake/packages/importGraph, .lake/packages/proofwidgets, .lake/packages/aesop, .lake/packages/Qq, .lake/packages/batteries, .lake/packages/Cli; `lake env` would clone them. Run this from a checkout with a built .lake.",
+   "round": 1
+  },
+  {
+   "command": "python3 tests/test-briefing-pipeline.py",
+   "exit_code": 0,
+   "output_tail": "...........................................\n----------------------------------------------------------------------\nRan 43 tests in 2.231s\n\nOK",
+   "round": 1
+  },
+  {
+   "command": "python3 scripts/check-doc-freshness.py docs/SESSION-PROTOCOL.md",
+   "exit_code": 0,
+   "output_tail": "docs/SESSION-PROTOCOL.md: fresh\n\n{scanned: 1} of 1 listed doc files\nAll doc files pass numeric-freshness check",
+   "round": 1
+  },
+  {
+   "command": "python3 tests/test-doc-freshness-selftest.py",
+   "exit_code": 1,
+   "output_tail": "  File \"/home/mischa/projects/PhysProof-worktrees/claude-lean-check-file-lakefile-options-2026-11-16/tests/test-doc-freshness-selftest.py\", line 89, in test_update_doc_state_check_mode_is_readonly_and_catches_drift\n    self.assertEqual(uds.render_papers(), '24')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '(paper count unavailable)' != '24'\n- (paper count unavailable)\n+ 24\n\n\n----------------------------------------------------------------------\nRan 7 tests in 0.069s\n\nFAILED (failures=1)",
+   "round": 1
+  },
+  {
+   "command": "python3 META/claude-lean-check-file-lakefile-options-2026-11-16/mutate-script.py  (five script mutants; script sha256 identical before/after: True)",
+   "exit_code": 0,
+   "output_tail": "[{\"name\": \"M1 weak.-prefixed options dropped (the session-1061 wrapper bug)\", \"exit\": 1, \"failed\": [\"test_default_lakefile_is_the_repository_one\", \"test_flags_from_real_lakefile_are_exactly_the_pinned_set\", \"test_runs_lake_env_lean_from_root_with_flags_then_file\"]}, {\"name\": \"M2 bare lake env lean (no lakefile flags)\", \"exit\": 1, \"failed\": [\"test_mutant_lakefile_reaches_lean_without_the_weak_flag\", \"test_runs_lake_env_lean_from_root_with_flags_then_file\"]}, {\"name\": \"M3 nested tables not flattened\", \"exit\": 1, \"failed\": [\"test_default_lakefile_is_the_repository_one\", \"test_flags_from_real_lakefile_are_exactly_the_pinned_set\", \"test_models_array_form_args_build_type_and_nesting\", \"test_mutant_lakefile_reaches_lean_without_the_weak_flag\", \"test_mutant_without_weak_entry_fails_the_pin\", \"test_runs_lake_env_lean_from_root_with_flags_then_file\"]}, {\"name\": \"M4 clone guard ignored\", \"exit\": 1, \"failed\": [\"test_refuses_when_a_manifest_package_is_missing\", \"test_refuses_without_manifest\"]}, {\"name\": \"M5 lake runs from the caller cwd, not the project root\", \"exit\": 1, \"failed\": [\"test_runs_lake_env_lean_from_root_with_flags_then_file\"]}]",
+   "round": 1
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lean-check-file-lakefile-options-2026-11-16 .scratch-work/LongLineFixture.lean  (fixture text: META/claude-lean-check-file-lakefile-options-2026-11-16/fixtures/LongLineFixture.lean.txt)",
+   "exit_code": 0,
+   "output_tail": "(no output)",
+   "round": 1
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-lean-check-file-lakefile-options-2026-11-16 .scratch-work/LongLineFixtureSetOn.lean  (fixture text: META/claude-lean-check-file-lakefile-options-2026-11-16/fixtures/LongLineFixtureSetOn.lean.txt)",
+   "exit_code": 0,
+   "output_tail": ".scratch-work/LongLineFixtureSetOn.lean:3:0: warning: The module doc-string for a file should be the first command after the imports\nand any necessary `set_option` commands.\nPlease, add a module doc-string (`/-! ... -/`) before `set_option linter.mathlibStandardSet true`.\n\nHint: Type `m(odule docstring) + [tab]` to insert a template via snippet.\n\nNote: This linter can be disabled with `set_option linter.style.header false`\n.scratch-work/LongLineFixtureSetOn.lean:6:100: warning: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`",
+   "round": 1
+  },
+  {
+   "round": 2,
+   "command": "bash -n scripts/lean-check-file.sh",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "round": 2,
+   "command": "bash scripts/lean-check-file.sh --print-flags",
+   "exit_code": 0,
+   "output_tail": "-Dpp.unicode.fun=true\n-DautoImplicit=false\n-DrelaxedAutoImplicit=false\n-Dweak.linter.mathlibStandardSet=true\n-DmaxSynthPendingDepth=3\n-DmaxHeartbeats=500000"
+  },
+  {
+   "round": 2,
+   "command": "python3 tests/test-lean-check-file.py -v",
+   "exit_code": 0,
+   "output_tail": "test_runs_lake_env_lean_from_root_with_flags_then_file (__main__.InvocationTests.test_runs_lake_env_lean_from_root_with_flags_then_file) ... ok\ntest_long_line_is_reported_only_with_the_weak_entry (__main__.LiveLongLineTests.test_long_line_is_reported_only_with_the_weak_entry) ... skipped 'live Lean check is opt-in: PHYSPROOF_LIVE_LEAN=1'\ntest_missing_root_and_missing_lakefile (__main__.UsageRefusalTests.test_missing_root_and_missing_lakefile) ... ok\ntest_option_missing_its_argument (__main__.UsageRefusalTests.test_option_missing_its_argument) ... ok\ntest_python_without_tomllib (__main__.UsageRefusalTests.test_python_without_tomllib) ... ok\ntest_root_without_search_permission (__main__.UsageRefusalTests.test_root_without_search_permission) ... ok\ntest_unknown_option (__main__.UsageRefusalTests.test_unknown_option) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 0.950s\n\nOK (skipped=2)"
+  },
+  {
+   "round": 2,
+   "command": "env PHYSPROOF_LAKE_TRACE=/home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof/Linter.trace python3 tests/test-lean-check-file.py -v FlagDerivationTests.test_flags_match_lake_build_trace",
+   "exit_code": 0,
+   "output_tail": "test_flags_match_lake_build_trace (__main__.FlagDerivationTests.test_flags_match_lake_build_trace) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.021s\n\nOK"
+  },
+  {
+   "round": 2,
+   "command": "env PHYSPROOF_LAKE_TRACE=/home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof.trace python3 tests/test-lean-check-file.py -v FlagDerivationTests.test_flags_match_lake_build_trace",
+   "exit_code": 0,
+   "output_tail": "test_flags_match_lake_build_trace (__main__.FlagDerivationTests.test_flags_match_lake_build_trace) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.026s\n\nOK"
+  },
+  {
+   "round": 2,
+   "command": "bash scripts/lean-check-file.sh PhysProof/Linter.lean",
+   "exit_code": 2,
+   "output_tail": "lean-check-file: /home/mischa/projects/PhysProof-worktrees/claude-lean-check-file-lakefile-options-2026-11-16 lacks .lake/packages/quantumInfo, .lake/packages/mathlib, .lake/packages/plausible, .lake/packages/LeanSearchClient, .lake/packages/importGraph, .lake/packages/proofwidgets, .lake/packages/aesop, .lake/packages/Qq, .lake/packages/batteries, .lake/packages/Cli; `lake env` would clone them. Run this from a checkout with a built .lake."
+  },
+  {
+   "round": 2,
+   "command": "python3 tests/test-briefing-pipeline.py",
+   "exit_code": 0,
+   "output_tail": "...........................................\n----------------------------------------------------------------------\nRan 43 tests in 2.228s\n\nOK"
+  },
+  {
+   "round": 2,
+   "command": "python3 scripts/check-doc-freshness.py docs/SESSION-PROTOCOL.md",
+   "exit_code": 0,
+   "output_tail": "docs/SESSION-PROTOCOL.md: fresh\n\n{scanned: 1} of 1 listed doc files\nAll doc files pass numeric-freshness check"
+  },
+  {
+   "round": 2,
+   "command": "python3 tests/test-doc-freshness-selftest.py",
+   "exit_code": 1,
+   "output_tail": "  File \"/home/mischa/projects/PhysProof-worktrees/claude-lean-check-file-lakefile-options-2026-11-16/tests/test-doc-freshness-selftest.py\", line 89, in test_update_doc_state_check_mode_is_readonly_and_catches_drift\n    self.assertEqual(uds.render_papers(), '24')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '(paper count unavailable)' != '24'\n- (paper count unavailable)\n+ 24\n\n\n----------------------------------------------------------------------\nRan 7 tests in 0.060s\n\nFAILED (failures=1)"
+  },
+  {
+   "round": 2,
+   "command": "python3 .scratch-work/oldsuite/tests/test-lean-check-file.py  (the round-1 test file from 0f131cf50, run against the repaired script through a symlink farm)",
+   "exit_code": 0,
+   "output_tail": "....s..........s\n----------------------------------------------------------------------\nRan 16 tests in 0.533s\n\nOK (skipped=2)"
+  },
+  {
+   "round": 2,
+   "command": "python3 META/claude-lean-check-file-lakefile-options-2026-11-16/mutate-script.py  (repaired suite; fourteen mutants; script sha256 identical before/after: True)",
+   "exit_code": 0,
+   "output_tail": "M1: exit 1, FAILED (failures=3, skipped=2)\nM2: exit 1, FAILED (failures=2, skipped=2)\nM3: exit 1, FAILED (failures=6, skipped=2)\nM4: exit 1, FAILED (failures=2, skipped=2)\nM5: exit 1, FAILED (failures=1, skipped=2)\nM6: exit 1, FAILED (failures=2, skipped=2)\nM7: exit 1, FAILED (failures=2, skipped=2)\nM8: exit 1, FAILED (failures=2, skipped=2)\nM9: exit 1, FAILED (failures=1, skipped=2)\nM10: exit 1, FAILED (failures=1, skipped=2)\nM11: exit 1, FAILED (failures=1, skipped=2)\nM12: exit 1, FAILED (failures=2, skipped=2)\nM13: exit 1, FAILED (failures=2, skipped=2)\nM14: exit 1, FAILED (failures=5, skipped=2)"
+  },
+  {
+   "round": 2,
+   "command": "python3 META/claude-lean-check-file-lakefile-options-2026-11-16/mutate-script.py --tests .scratch-work/oldsuite/tests/test-lean-check-file.py  (round-1 suite; fourteen mutants; script sha256 identical before/after: True)",
+   "exit_code": 0,
+   "output_tail": "M1: exit 1, FAILED (failures=3, skipped=2)\nM2: exit 1, FAILED (failures=2, skipped=2)\nM3: exit 1, FAILED (failures=6, skipped=2)\nM4: exit 1, FAILED (failures=2, skipped=2)\nM5: exit 1, FAILED (failures=1, skipped=2)\nM6: exit 0, OK (skipped=2)\nM7: exit 0, OK (skipped=2)\nM8: exit 0, OK (skipped=2)\nM9: exit 0, OK (skipped=2)\nM10: exit 0, OK (skipped=2)\nM11: exit 0, OK (skipped=2)\nM12: exit 0, OK (skipped=2)\nM13: exit 0, OK (skipped=2)\nM14: exit 0, OK (skipped=2)"
+  },
+  {
+   "round": 3,
+   "command": "bash -n scripts/lean-check-file.sh",
+   "exit_code": 0,
+   "output_tail": ""
+  },
+  {
+   "round": 3,
+   "command": "bash scripts/lean-check-file.sh --print-flags",
+   "exit_code": 0,
+   "output_tail": "-Dpp.unicode.fun=true\n-DautoImplicit=false\n-DrelaxedAutoImplicit=false\n-Dweak.linter.mathlibStandardSet=true\n-DmaxSynthPendingDepth=3\n-DmaxHeartbeats=500000"
+  },
+  {
+   "round": 3,
+   "command": "bash scripts/lean-check-file.sh --print-flags (this round's script) vs bash <(git show 6850de246:scripts/lean-check-file.sh) --print-flags --root .",
+   "exit_code": 0,
+   "output_tail": "cmp: identical (6 flags)"
+  },
+  {
+   "round": 3,
+   "command": "python3 tests/test-lean-check-file.py -v",
+   "exit_code": 0,
+   "output_tail": "test_missing_root_and_missing_lakefile (__main__.UsageRefusalTests.test_missing_root_and_missing_lakefile) ... ok\ntest_option_missing_its_argument (__main__.UsageRefusalTests.test_option_missing_its_argument) ... ok\ntest_python_without_tomllib (__main__.UsageRefusalTests.test_python_without_tomllib) ... ok\ntest_root_without_search_permission (__main__.UsageRefusalTests.test_root_without_search_permission) ... ok\ntest_unknown_option (__main__.UsageRefusalTests.test_unknown_option) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 0.931s\n\nOK (skipped=2)"
+  },
+  {
+   "round": 3,
+   "command": "env PHYSPROOF_LAKE_TRACE=/home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof/Linter.trace python3 tests/test-lean-check-file.py -v FlagDerivationTests.test_flags_match_lake_build_trace",
+   "exit_code": 0,
+   "output_tail": "Ran 1 test in 0.018s\n\nOK"
+  },
+  {
+   "round": 3,
+   "command": "env PHYSPROOF_LAKE_TRACE=/home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof.trace python3 tests/test-lean-check-file.py -v FlagDerivationTests.test_flags_match_lake_build_trace",
+   "exit_code": 0,
+   "output_tail": "Ran 1 test in 0.021s\n\nOK"
+  },
+  {
+   "round": 3,
+   "command": "bash scripts/lean-check-file.sh PhysProof/Linter.lean",
+   "exit_code": 2,
+   "output_tail": "lean-check-file: /home/mischa/projects/PhysProof-worktrees/claude-lean-check-file-lakefile-options-2026-11-16 lacks .lake/packages/quantumInfo, .lake/packages/mathlib, .lake/packages/plausible, .lake/packages/LeanSearchClient, .lake/packages/importGraph, .lake/packages/proofwidgets, .lake/packages/aesop, .lake/packages/Qq, .lake/packages/batteries, .lake/packages/Cli; `lake env` would clone them. Run this from a checkout with a built .lake."
+  },
+  {
+   "round": 3,
+   "command": "python3 .scratch-work/round2suite/tests/test-lean-check-file.py  (the repair round's test file from 6850de246, run against this round's script through a symlink farm built like .scratch-work/oldsuite)",
+   "exit_code": 0,
+   "output_tail": "Ran 21 tests in 0.847s\n\nOK (skipped=2)"
+  },
+  {
+   "round": 3,
+   "command": "python3 .scratch-work/oldsuite/tests/test-lean-check-file.py  (the round-1 test file from 0f131cf50, against this round's script)",
+   "exit_code": 0,
+   "output_tail": "Ran 16 tests in 0.480s\n\nOK (skipped=2)"
+  },
+  {
+   "round": 3,
+   "command": "python3 META/claude-lean-check-file-lakefile-options-2026-11-16/mutate-script.py  (this round's suite; seventeen mutants; script sha256 identical before/after: True)",
+   "exit_code": 0,
+   "output_tail": "M1: exit 1, FAILED (failures=3, skipped=2)\nM2: exit 1, FAILED (failures=2, skipped=2)\nM3: exit 1, FAILED (failures=6, skipped=2)\nM4: exit 1, FAILED (failures=2, skipped=2)\nM5: exit 1, FAILED (failures=1, skipped=2)\nM6: exit 1, FAILED (failures=2, skipped=2)\nM7: exit 1, FAILED (failures=2, skipped=2)\nM8: exit 1, FAILED (failures=2, skipped=2)\nM9: exit 1, FAILED (failures=1, skipped=2)\nM10: exit 1, FAILED (failures=1, skipped=2)\nM11: exit 1, FAILED (failures=1, skipped=2)\nM12: exit 1, FAILED (failures=2, skipped=2)\nM13: exit 1, FAILED (failures=3, skipped=2)\nM14: exit 1, FAILED (failures=8, skipped=2)\nM15: exit 1, FAILED (failures=3, skipped=2)\nM16: exit 1, FAILED (failures=3, skipped=2)\nM17: exit 1, FAILED (failures=1, skipped=2)"
+  },
+  {
+   "round": 3,
+   "command": "python3 META/claude-lean-check-file-lakefile-options-2026-11-16/mutate-script.py --tests .scratch-work/round2suite/tests/test-lean-check-file.py  (repair-round suite; seventeen mutants; script sha256 identical before/after: True)",
+   "exit_code": 0,
+   "output_tail": "M1: exit 1, FAILED (failures=3, skipped=2)\nM2: exit 1, FAILED (failures=2, skipped=2)\nM3: exit 1, FAILED (failures=6, skipped=2)\nM4: exit 1, FAILED (failures=2, skipped=2)\nM5: exit 1, FAILED (failures=1, skipped=2)\nM6: exit 1, FAILED (failures=2, skipped=2)\nM7: exit 1, FAILED (failures=2, skipped=2)\nM8: exit 1, FAILED (failures=2, skipped=2)\nM9: exit 1, FAILED (failures=1, skipped=2)\nM10: exit 1, FAILED (failures=1, skipped=2)\nM11: exit 1, FAILED (failures=1, skipped=2)\nM12: exit 1, FAILED (failures=2, skipped=2)\nM13: exit 1, FAILED (failures=2, skipped=2)\nM14: exit 1, FAILED (failures=5, skipped=2)\nM15: exit 0, OK (skipped=2)\nM16: exit 0, OK (skipped=2)\nM17: exit 0, OK (skipped=2)"
+  },
+  {
+   "round": 3,
+   "command": "python3 META/claude-lean-check-file-lakefile-options-2026-11-16/mutate-script.py --tests .scratch-work/oldsuite/tests/test-lean-check-file.py  (round-1 suite; seventeen mutants; script sha256 identical before/after: True)",
+   "exit_code": 0,
+   "output_tail": "M1: exit 1, FAILED (failures=3, skipped=2)\nM2: exit 1, FAILED (failures=2, skipped=2)\nM3: exit 1, FAILED (failures=6, skipped=2)\nM4: exit 1, FAILED (failures=2, skipped=2)\nM5: exit 1, FAILED (failures=1, skipped=2)\nM6: exit 0, OK (skipped=2)\nM7: exit 0, OK (skipped=2)\nM8: exit 0, OK (skipped=2)\nM9: exit 0, OK (skipped=2)\nM10: exit 0, OK (skipped=2)\nM11: exit 0, OK (skipped=2)\nM12: exit 0, OK (skipped=2)\nM13: exit 0, OK (skipped=2)\nM14: exit 0, OK (skipped=2)\nM15: exit 0, OK (skipped=2)\nM16: exit 0, OK (skipped=2)\nM17: exit 0, OK (skipped=2)"
+  }
+ ],
+ "axioms": {},
+ "axioms_note": "No Lean declarations: this task adds a shell script, a Python test and a doc edit.",
+ "controls": [
+  {
+   "name": "lakefile copy without the weak.linter.mathlibStandardSet line (flag derivation)",
+   "kind": "mutation of input",
+   "expected": "derived set = pinned six minus the weak flag; the pin assertion rejects it",
+   "observed": "FlagDerivationTests.test_mutant_without_weak_entry_fails_the_pin passes: set(flags) == EXPECTED - {WEAK} and != EXPECTED",
+   "round": 1
+  },
+  {
+   "name": "same mutant lakefile through the stub lake (invocation)",
+   "kind": "mutation of input",
+   "expected": "argv reaching lake lacks -Dweak.linter.mathlibStandardSet=true and carries the other five",
+   "observed": "InvocationTests.test_mutant_lakefile_reaches_lean_without_the_weak_flag passes",
+   "round": 1
+  },
+  {
+   "name": "M1 weak.-prefixed options dropped (the session-1061 wrapper bug)",
+   "kind": "mutation of scripts/lean-check-file.sh",
+   "expected": "at least one named test fails on the false behaviour, not on a crash",
+   "observed": "suite exit 1; failed: test_default_lakefile_is_the_repository_one, test_flags_from_real_lakefile_are_exactly_the_pinned_set, test_runs_lake_env_lean_from_root_with_flags_then_file || round 2 (repaired suite, 21 tests, 19 run): exit 1; failed: test_default_lakefile_is_the_repository_one, test_flags_from_real_lakefile_are_exactly_the_pinned_set, test_runs_lake_env_lean_from_root_with_flags_then_file",
+   "round": 1
+  },
+  {
+   "name": "M2 bare lake env lean (no lakefile flags)",
+   "kind": "mutation of scripts/lean-check-file.sh",
+   "expected": "at least one named test fails on the false behaviour, not on a crash",
+   "observed": "suite exit 1; failed: test_mutant_lakefile_reaches_lean_without_the_weak_flag, test_runs_lake_env_lean_from_root_with_flags_then_file || round 2 (repaired suite, 21 tests, 19 run): exit 1; failed: test_mutant_lakefile_reaches_lean_without_the_weak_flag, test_runs_lake_env_lean_from_root_with_flags_then_file",
+   "round": 1
+  },
+  {
+   "name": "M3 nested tables not flattened",
+   "kind": "mutation of scripts/lean-check-file.sh",
+   "expected": "at least one named test fails on the false behaviour, not on a crash",
+   "observed": "suite exit 1; failed: test_default_lakefile_is_the_repository_one, test_flags_from_real_lakefile_are_exactly_the_pinned_set, test_models_array_form_args_build_type_and_nesting, test_mutant_lakefile_reaches_lean_without_the_weak_flag, test_mutant_without_weak_entry_fails_the_pin, test_runs_lake_env_lean_from_root_with_flags_then_file || round 2 (repaired suite, 21 tests, 19 run): exit 1; failed: test_default_lakefile_is_the_repository_one, test_flags_from_real_lakefile_are_exactly_the_pinned_set, test_models_array_form_args_build_type_and_nesting, test_mutant_lakefile_reaches_lean_without_the_weak_flag, test_mutant_without_weak_entry_fails_the_pin, test_runs_lake_env_lean_from_root_with_flags_then_file",
+   "round": 1
+  },
+  {
+   "name": "M4 clone guard ignored",
+   "kind": "mutation of scripts/lean-check-file.sh",
+   "expected": "at least one named test fails on the false behaviour, not on a crash",
+   "observed": "suite exit 1; failed: test_refuses_when_a_manifest_package_is_missing, test_refuses_without_manifest || round 2 (repaired suite, 21 tests, 19 run): exit 1; failed: test_refuses_when_a_manifest_package_is_missing, test_refuses_without_manifest",
+   "round": 1
+  },
+  {
+   "name": "M5 lake runs from the caller cwd, not the project root",
+   "kind": "mutation of scripts/lean-check-file.sh",
+   "expected": "at least one named test fails on the false behaviour, not on a crash",
+   "observed": "suite exit 1; failed: test_runs_lake_env_lean_from_root_with_flags_then_file || round 2 (repaired suite, 21 tests, 19 run): exit 1; failed: test_runs_lake_env_lean_from_root_with_flags_then_file",
+   "round": 1
+  },
+  {
+   "name": "Lake build trace as an independent oracle",
+   "kind": "cross-check against the build's own record",
+   "expected": "the six -D options Lake recorded in main's PhysProof/Linter.trace and PhysProof.trace equal --print-flags",
+   "observed": "test_flags_match_lake_build_trace passes against both traces (read-only from the main checkout)",
+   "round": 1
+  },
+  {
+   "name": "live-test fixture validated with the loop wrapper (instrument check, not the script)",
+   "kind": "fixture validation",
+   "expected": "the fixture's 143-character line is silent without the linter set and reported with it",
+   "observed": "lean-check.sh (which lacks the weak flag): LongLineFixture exit 0, no output; LongLineFixtureSetOn (set_option linter.mathlibStandardSet true) exit 0 with 'This line exceeds the 100 character limit' at 6:100",
+   "round": 1
+  },
+  {
+   "name": "clone guard on a worktree without .lake",
+   "kind": "negative control (real environment)",
+   "expected": "refuses with exit 2 before lake runs",
+   "observed": "bash scripts/lean-check-file.sh PhysProof/Linter.lean in this worker worktree: exit 2, lists the ten missing .lake/packages dirs",
+   "round": 1
+  },
+  {
+   "round": 2,
+   "name": "M6 newline guard removed (a value with a newline splits into two lean arguments)",
+   "kind": "mutation of scripts/lean-check-file.sh (refusal path added to the tests in the repair round)",
+   "expected": "survives the round-1 test file; killed by the repaired suite on the false behaviour",
+   "observed": "round-1 suite: exit 0, OK (skipped=2) (survives). Repaired suite: exit 1; failed: test_refuses_what_it_does_not_model [newline in a value]; test_refuses_what_it_does_not_model [newline in an argument]. Failing assertion: AssertionError: 0 != 2 (the value 'a\\nb' printed as two lines, -Ds=a and b)"
+  },
+  {
+   "round": 2,
+   "name": "M7 empty option name accepted (emits -D=1)",
+   "kind": "mutation of scripts/lean-check-file.sh (refusal path added to the tests in the repair round)",
+   "expected": "survives the round-1 test file; killed by the repaired suite on the false behaviour",
+   "observed": "round-1 suite: exit 0, OK (skipped=2) (survives). Repaired suite: exit 1; failed: test_refuses_what_it_does_not_model [empty key, table form]; test_refuses_what_it_does_not_model [empty name, array form]. Failing assertion: AssertionError: 0 != 2 (the mutant printed -D=1)"
+  },
+  {
+   "round": 2,
+   "name": "M8 per-library weakLeanArgs and buildType accepted",
+   "kind": "mutation of scripts/lean-check-file.sh (refusal path added to the tests in the repair round)",
+   "expected": "survives the round-1 test file; killed by the repaired suite on the false behaviour",
+   "observed": "round-1 suite: exit 0, OK (skipped=2) (survives). Repaired suite: exit 1; failed: test_refuses_what_it_does_not_model [library build type]; test_refuses_what_it_does_not_model [library weak args]. Failing assertion: AssertionError: 0 != 2 (per-library weakLeanArgs and buildType accepted)"
+  },
+  {
+   "round": 2,
+   "name": "M9 scalar leanOptions accepted (silently no options)",
+   "kind": "mutation of scripts/lean-check-file.sh (refusal path added to the tests in the repair round)",
+   "expected": "survives the round-1 test file; killed by the repaired suite on the false behaviour",
+   "observed": "round-1 suite: exit 0, OK (skipped=2) (survives). Repaired suite: exit 1; failed: test_refuses_what_it_does_not_model [leanOptions scalar]. Failing assertion: AssertionError: 0 != 2 (leanOptions = 5 accepted with no flags)"
+  },
+  {
+   "round": 2,
+   "name": "M10 unknown command-line option ignored",
+   "kind": "mutation of scripts/lean-check-file.sh (refusal path added to the tests in the repair round)",
+   "expected": "survives the round-1 test file; killed by the repaired suite on the false behaviour",
+   "observed": "round-1 suite: exit 0, OK (skipped=2) (survives). Repaired suite: exit 1; failed: test_unknown_option. Failing assertion: AssertionError: 0 != 2 (--bogus ignored and the flags printed)"
+  },
+  {
+   "round": 2,
+   "name": "M11 failed cd into the root not caught (the pre-repair line; ROOT becomes empty)",
+   "kind": "mutation of scripts/lean-check-file.sh (refusal path added to the tests in the repair round)",
+   "expected": "survives the round-1 test file; killed by the repaired suite on the false behaviour",
+   "observed": "round-1 suite: exit 0, OK (skipped=2) (survives). Repaired suite: exit 1; failed: test_root_without_search_permission. Failing assertion: 'cannot enter project root' not found; the mutant printed 'no lakefile at /lakefile.toml', the pre-repair defect"
+  },
+  {
+   "round": 2,
+   "name": "M12 weakLeanArgs/moreLeanArgs type check removed (message-level: still exits 2, by a TypeError)",
+   "kind": "mutation of scripts/lean-check-file.sh (refusal path added to the tests in the repair round)",
+   "expected": "survives the round-1 test file; killed by the repaired suite on the false behaviour",
+   "observed": "round-1 suite: exit 0, OK (skipped=2) (survives). Repaired suite: exit 1; failed: test_refuses_what_it_does_not_model [moreLeanArgs not an array]; test_refuses_what_it_does_not_model [weakLeanArgs not strings]. Failing assertion: message-level: the mutant still exits 2, through a TypeError traceback, and the stated message is missing"
+  },
+  {
+   "round": 2,
+   "name": "M13 [[lean_exe]] settings ignored (only [[lean_lib]] checked)",
+   "kind": "mutation of scripts/lean-check-file.sh (refusal path added to the tests in the repair round)",
+   "expected": "survives the round-1 test file; killed by the repaired suite on the false behaviour",
+   "observed": "round-1 suite: exit 0, OK (skipped=2) (survives). Repaired suite: exit 1; failed: test_refuses_what_it_does_not_model [executable options]; test_refuses_what_it_does_not_model [executable plugins]. Failing assertion: AssertionError: 0 != 2 ([[lean_exe]] leanOptions and plugins accepted)"
+  },
+  {
+   "round": 2,
+   "name": "M14 plugins, dynlibs and precompileImports ignored",
+   "kind": "mutation of scripts/lean-check-file.sh (refusal path added to the tests in the repair round)",
+   "expected": "survives the round-1 test file; killed by the repaired suite on the false behaviour",
+   "observed": "round-1 suite: exit 0, OK (skipped=2) (survives). Repaired suite: exit 1; failed: test_refuses_what_it_does_not_model [executable plugins]; test_refuses_what_it_does_not_model [library dynlibs]; test_refuses_what_it_does_not_model [library precompileImports]; test_refuses_what_it_does_not_model [package plugins]; test_refuses_what_it_does_not_model [precompileImports]. Failing assertion: AssertionError: 0 != 2 (package plugins, target dynlibs and precompileImports = true accepted)"
+  },
+  {
+   "round": 2,
+   "name": "unenterable --root (directory mode 0600), round-1 script against repaired script",
+   "kind": "negative control (real environment)",
+   "expected": "a refusal that names the root",
+   "observed": "round-1 script (git show 0f131cf50:scripts/lean-check-file.sh): 'cd: ... Permission denied' then 'lean-check-file: no lakefile at /lakefile.toml', exit 2 (ROOT became empty; a /lakefile.toml would have been read). Repaired script: 'lean-check-file: cannot enter project root .scratch-work/rootperm/noexec', exit 2."
+  },
+  {
+   "round": 2,
+   "name": "real lakefile: repaired script against round-1 script",
+   "kind": "behaviour preservation",
+   "expected": "byte-identical --print-flags output",
+   "observed": "identical: True (6 flags)"
+  },
+  {
+   "round": 3,
+   "name": "M14 plugins, dynlibs and the precompile settings ignored (renamed from 'M14 plugins, dynlibs and precompileImports ignored'; its anchor moved to the rewritten refuse_loaders comment)",
+   "kind": "mutation of scripts/lean-check-file.sh",
+   "expected": "killed by this round's suite on the false behaviour, now including the precompileModules and precompileLibrary subtests",
+   "observed": "exit 1; failed: test_refuses_what_it_does_not_model [executable plugins]; test_refuses_what_it_does_not_model [library dynlibs]; test_refuses_what_it_does_not_model [library precompileImports]; test_refuses_what_it_does_not_model [library precompileLibrary]; test_refuses_what_it_does_not_model [library precompileModules]; test_refuses_what_it_does_not_model [package plugins]; test_refuses_what_it_does_not_model [package precompileModules]; test_refuses_what_it_does_not_model [precompileImports]. Failing assertion: AssertionError: 0 != 2"
+  },
+  {
+   "round": 3,
+   "name": "M15 precompileModules and precompileLibrary ignored (only precompileImports checked; the repair round's behaviour)",
+   "kind": "mutation of scripts/lean-check-file.sh (refusal added in review round 2)",
+   "expected": "survives the repair round's test file; killed by this round's suite on exit status",
+   "observed": "repair-round suite: exit 0, OK (skipped=2) (survives). This round's suite: exit 1; failed: test_refuses_what_it_does_not_model [library precompileLibrary]; test_refuses_what_it_does_not_model [library precompileModules]; test_refuses_what_it_does_not_model [package precompileModules]. Failing assertion: AssertionError: 0 != 2"
+  },
+  {
+   "round": 3,
+   "name": "M16 srcDir ignored",
+   "kind": "mutation of scripts/lean-check-file.sh (refusal added in review round 2)",
+   "expected": "survives the repair round's test file; killed by this round's suite on exit status",
+   "observed": "repair-round suite: exit 0, OK (skipped=2) (survives). This round's suite: exit 1; failed: test_refuses_what_it_does_not_model [executable srcDir]; test_refuses_what_it_does_not_model [library srcDir]; test_refuses_what_it_does_not_model [package srcDir]. Failing assertion: AssertionError: 0 != 2"
+  },
+  {
+   "round": 3,
+   "name": "M17 missing-manifest message lost (the isfile check removed: open() raises, Python prints a traceback, and `|| exit 2` still exits 2)",
+   "kind": "mutation of scripts/lean-check-file.sh (message assertion added in review round 2)",
+   "expected": "survives the repair round's test file; killed by this round's suite on the message only",
+   "observed": "repair-round suite: exit 0, OK (skipped=2) (survives). This round's suite: exit 1; failed: test_refuses_without_manifest. Failing assertion: 'would resolve and clone every dependency' not found in the FileNotFoundError traceback. Run directly, the mutant exits 2 and its traceback names .../lake-manifest.json, so the single assertIn(\"lake-manifest.json\") the review proposed would not kill it; the second assertion on the message's own words does."
+  },
+  {
+   "round": 3,
+   "name": "inert values of the new refusal keys",
+   "kind": "over-refusal guard",
+   "expected": "precompileModules = false and srcDir = \".\" at package level, precompileModules = false, precompileLibrary = false and srcDir = \".\" on a [[lean_lib]], and srcDir = \".\" on a [[lean_exe]] are accepted with no flags",
+   "observed": "test_models_array_form_args_build_type_and_nesting (inert variant) passes: exit 0, empty stdout"
+  },
+  {
+   "round": 3,
+   "name": "real lakefile: this round's script against the repair round's script",
+   "kind": "behaviour preservation",
+   "expected": "byte-identical --print-flags output; both earlier test files still pass",
+   "observed": "identical (6 flags); round-1 suite 16 tests OK (skipped=2), repair-round suite 21 tests OK (skipped=2)"
+  }
+ ],
+ "declarations": [],
+ "root_import": null,
+ "premise_verification": [
+  "lakefile.toml:6-12 [leanOptions] has six entries; tomllib parses the dotted keys as nested tables (pp.unicode.fun, weak.linter.mathlibStandardSet), flattened by the script as Lake's decodeLeanOptionsAux does (Lake/Load/Toml.lean).",
+  "lake env (Lake/CLI/Main.lean env) only loads the workspace and spawns the command with its env vars; no lean option reaches lean. The build passes options in the --setup JSON (Lake/Build/Module.lean mkModuleSetup; main's PhysProof/Linter.setup.json carries all six).",
+  "Lean 4.36 accepts -Dweak.X=v on the command line: Lean/Shell.lean setConfigOption stores an unregistered name as a string, Lean/Language/Lean.lean reparseOptions strips the weak prefix after imports and parses the value against the now-registered decl.",
+  "Lake records the options as -D{name}={value} only in its trace (traceOptions in Lake/Build/Module.lean); string values are quoted there, so the script passes strings raw, the form lean -D expects.",
+  "Lean defaults (4.36 source): pp.unicode.fun false (Lean/PrettyPrinter/Delaborator/Options.lean:36-37), maxHeartbeats 200000 (Lean/CoreM.lean:30-31), autoImplicit true and relaxedAutoImplicit true (Lean/Elab/AutoBound.lean:17-23), maxSynthPendingDepth 1 (Lean/Meta/Basic.lean:630-631), and a register_linter_set option such as linter.mathlibStandardSet has defValue false (Lean/Linter/Sets.lean:27). So all six lakefile options differ from Lean's defaults. pp.unicode.fun changes printed messages, so it alters pass/fail only where a file compares printed output (#guard_msgs; 2 PhysProof files use it). [Repair round: the round-1 receipt left out pp.unicode.fun and the linter-set default, and commit 0f131cf50 says 'Four of the six differ'.]",
+  "The loop wrapper /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh passes five -D options and not -Dweak.linter.mathlibStandardSet=true (read; out of this task's paths).",
+  "The build lints long lines: main's .last-build-output (2026-11-15) holds 3080 'exceeds the 100 character limit' warnings. They are warnings; lake build does not fail on them.",
+  "No in-tree script reads [leanOptions] (grep of scripts/, tests/, Makefile for leanOptions/mathlibStandardSet/DmaxHeartbeats found only a comment in scripts/run-lint.sh). Upstream `lake lean FILE` does apply the options, but it builds the file's imports first, outside the project's .lake-build.lock, so it is not a lock-free single-file check.",
+  "Lake materializes (clones) manifest packages missing from .lake/packages when it loads a workspace (Lake/Load/Workspace.lean loadWorkspace -> materializeDeps); the script refuses before that."
+ ],
+ "limitations": [
+  "The opt-in live test (PHYSPROOF_LIVE_LEAN=1, LiveLongLineTests) was NOT run: worker rules forbid running lake, and the script runs `lake env lean`. The link 'lean -Dweak.linter.mathlibStandardSet=true turns the set on' rests on the Lean source read above plus the build's own behaviour, not on a run of this script. Run it in the main checkout: PHYSPROOF_LIVE_LEAN=1 python3 tests/test-lean-check-file.py LiveLongLineTests",
+  "Valid only for a change confined to one file (s904): lake env builds nothing, so imports are read as built.",
+  "Package-level settings only. The script refuses (exit 2) on [[lean_lib]] or [[lean_exe]] leanOptions/moreLeanArgs/weakLeanArgs/buildType; non-empty plugins or dynlibs, or precompileImports other than false, at package or target level; precompileModules other than false at package or [[lean_lib]] level; precompileLibrary other than false on a [[lean_lib]]; srcDir other than \".\" at package, [[lean_lib]] or [[lean_exe]] level; quoted dotted keys; values other than string/bool/non-negative integer; and a lakefile.lean beside the default lakefile.toml. Together with the fields the header names as not reaching elaboration, this covers every LeanConfig field of Lake 4.36. The other PackageConfig, LeanLibConfig and LeanExeConfig fields (output directories, roots and globs, metadata and the like) were not traced field by field and are neither applied nor refused. It reads only the root lakefile, so a dependency's own precompile settings are not seen. It does not pass the module setup's package id or pre-resolved import artifacts, which the build passes via --setup, and it does not show the import warnings Lake prints for requiresModuleSystem/allowNonModules.",
+  "LEAN_ARGS after -- override lakefile options on the command line; Lake's `lake lean FILE -- ARGS` would keep the lakefile's values.",
+  "Not wired into `make test` (the Makefile is outside this task's paths); run directly.",
+  "The loop wrapper lean-check.sh still lacks -Dweak.linter.mathlibStandardSet=true; the integrator owns it. It could derive its flags from `bash scripts/lean-check-file.sh --print-flags` instead of a hand-kept list.",
+  "Other bare `lake env lean` uses were left alone: scripts/axiom-audit.sh, scripts/proof-metrics.sh, scripts/run-lint.sh, Makefile lint targets, docs/AXIOM-LEDGER.md:110, and the `lake env lean --run Mathlib/Tactic/Find.lean` line at docs/SESSION-PROTOCOL.md:59 (not examined).",
+  "tests/test-doc-freshness-selftest.py fails one test (render_papers returns '(paper count unavailable)' instead of '24') both with and without this branch's doc edit; pre-existing and unrelated.",
+  "Untested refusal paths: the final `cd \"$ROOT\" || die` (reachable only if the root vanishes or loses permission between the early check and the run). Unhandled crashes, such as an unreadable lakefile or a malformed lake-manifest.json, exit 2 through `|| exit 2` but print a Python traceback instead of a message, and have no test."
+ ],
+ "uncertainty": "Low for the flag set (pinned, mutation-checked, and equal to Lake's own trace record) and for the refusals (27 of 28 refusal sites have a test, the final cd being the exception; the precompile site covers three keys, each with its own subtest; all seventeen mutants are killed). Moderate-low for the end-to-end lint behaviour, which is source-verified but not run through this script here.",
+ "events_emitted": 13,
+ "repair_round": {
+  "base_commit": "0f131cf5063abb0d662a8aada62013f0f18cec74",
+  "findings_and_fixes": [
+   {
+    "finding": "Commit 0f131cf50's message says 'Four of the six differ from Lean's defaults' and lists five options; all six differ (pp.unicode.fun default false, relaxedAutoImplicit default true were the omissions in the count).",
+    "fix": "Verified each default in the Lean 4.36 source (premise_verification). The pushed commit cannot be amended without a force-push, which worker rules forbid, so the correction is carried in the repair commit's message, this receipt, and the script header, which now lists all six with pp.unicode.fun's narrower effect (printed messages; pass/fail only where a file compares output, as #guard_msgs does)."
+   },
+   {
+    "finding": "The session-1062 insight event (2026-11-19T01:05:33) repeats 'four of six'.",
+    "fix": "A correction event (type discovery) was emitted; the original event is left as it was."
+   },
+   {
+    "finding": "The round-1 report said the tests 'cover each refusal'; several die() paths had none.",
+    "fix": "Counted: the round-1 script has 23 refusal sites and 12 had no test. The repaired suite tests 11 of them (--lakefile and --root without an argument, unknown option, missing root, missing lakefile, Python without tomllib, empty or non-string option name, scalar leanOptions, non-string weakLeanArgs/moreLeanArgs, a newline in an argument or value, no FILE) plus per-library weakLeanArgs and buildType, and the new cannot-enter-root refusal. Still untested: the final cd into the root, which fails only if the root changes after the earlier checks. Mutants M6-M12 survive the round-1 test file and are killed by the repaired one."
+   },
+   {
+    "finding": "Found while enumerating the refusal paths (not raised by the reviewers): ROOT=\"$(cd \"$ROOT\" && pwd)\" did not check the cd. A --root directory without search permission left ROOT empty, and the script then read /lakefile.toml.",
+    "fix": "The line now refuses with 'cannot enter project root DIR' (exit 2); test_root_without_search_permission and mutant M11 cover it. Every other behaviour is unchanged (the round-1 suite still passes on the repaired script)."
+   },
+   {
+    "finding": "Found while checking the repair commit's own draft subject, a universal ('refuses every input it does not model'), before pushing it: Lake 4.36's LeanConfig is shared by the package, [[lean_lib]] and [[lean_exe]], and the script neither applied nor refused [[lean_exe]] leanOptions/moreLeanArgs/weakLeanArgs/buildType, nor plugins, dynlibs or precompileImports, which change what lean loads while elaborating (Lake/Config/LeanConfig.lean, LeanExeConfig.lean:18, PackageConfig.lean:28).",
+    "fix": "The script now refuses those too (non-empty plugins/dynlibs, precompileImports other than false, at package or target level; [[lean_exe]] settings as for [[lean_lib]]; a lean_lib or lean_exe that is not an array of tables). The header names the LeanConfig fields left unapplied and unrefused because they do not reach elaboration (moreServerOptions, compile and link settings, requiresModuleSystem/allowNonModules). Seven new subtests, an inert-settings acceptance check, and mutants M13-M14 cover this. The derived flags for the real lakefile are byte-identical to round 1's, and the round-1 test file still passes. The local commit with the universal subject was amended before any push."
+   }
+  ],
+  "corrections_of_round_1_records": [
+   "Commit 0f131cf50 message: 'Four of the six differ from Lean's defaults' -> all six differ.",
+   "Round-1 receipt premise 'Lean defaults (4.36 source): ...' omitted pp.unicode.fun and the linter-set default; replaced above.",
+   "Round-1 report summary: 'They cover each refusal' -> 11 of the round-1 script's 23 refusal sites were tested in round 1. The repaired script has 27 (cannot-enter-root, two loader refusals and the target-array guard are new) and 26 are tested; the final cd stays untested.",
+   "Repair-round live-feed event at the coverage fix said '7 refusal paths had no test'; the correct number is 12. A further correction event was emitted."
+  ],
+  "round_1_suite_farm": "The round-1 test file runs against the repaired script from .scratch-work/oldsuite (untracked): tests/test-lean-check-file.py = `git show 0f131cf50:tests/test-lean-check-file.py`, and symlinks scripts, docs, lakefile.toml and lake-manifest.json to the worktree's own, so the test's ROOT resolves to the farm and SCRIPT to the real script.",
+  "correction_of_commit_6850de246_mutant_split": "Commit 6850de246 says eight of M6-M14 are caught on the wrong behaviour and only M12 on its message. Seven (M6-M10, M13, M14) are caught on exit status; M11 and M12 are caught on the message, M11's message showing that /lakefile.toml was read (its control row above already said so). Recorded in review round 2."
+ },
+ "events_note": "9 in round 1; repair round: a correction of the four-of-six miscount, the coverage discovery, a correction of that event's '7 untested paths' (actually 12), and a closing pattern event.",
+ "review_round_2": {
+  "base_commit": "6850de246e4620dbdd63233c9fc1c81d60a23828",
+  "rounds_note": "Checks and controls marked round 3 belong to this review round.",
+  "findings_and_fixes": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "finding": "Script header lines 46-58 said the script refuses 'when the lakefile uses something it does not model', but precompileModules (package and [[lean_lib]]), precompileLibrary ([[lean_lib]]) and a non-default srcDir (package and [[lean_lib]]) were neither refused, applied nor listed; each exited 0.",
+    "fix": "Read Lake 4.36 (Config/LeanLib.lean:104-120: precompileImports := precompileModules || pkg.precompileImports || config.precompileImports, shouldPrecompile := precompileModules || precompileLibrary; Build/Module.lean:150-170 fetchImportLibs; LeanLib.lean:33-39 and Package.lean:355-361 srcDir; Build/Module.lean:718-722 mkModuleSetup passes lean the module name mod.name, and Config/Module.lean:52 (findModuleBySrc?), :66 and :88 resolve module names and source files below the library's srcDir). The script now refuses precompileModules other than false at package or [[lean_lib]] level, precompileLibrary other than false on a [[lean_lib]], and srcDir other than \".\" at package, [[lean_lib]] or [[lean_exe]] level (LeanExeConfig.lean:25 has srcDir too, documented as lean's -R, so the executable case was added with the others). Six subtests in test_refuses_what_it_does_not_model and the inert variant cover them; mutants M15 and M16 survive the repair-round suite and are killed by this one on exit status. The header no longer states a general rule: it lists what is refused, says the two lists cover every LeanConfig field, and says the other PackageConfig/LeanLibConfig/LeanExeConfig fields were not traced field by field and are neither applied nor refused. The real lakefile sets none of these, and its derived flags are byte-identical to the repair round's. Refusal sites: 28 (one new, for srcDir; the precompile site now covers three keys), 27 tested."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "finding": "The test docstring says every refusal is checked 'with its message', but test_refuses_without_manifest checked only the exit status and that lake did not run.",
+    "fix": "Added assertIn(\"lake-manifest.json\", stderr), as proposed, and a second assertIn on the message's own words ('would resolve and clone every dependency'). Mutant M17 shows why the second is needed: with the isfile check removed, open() raises, the traceback names lake-manifest.json, and `|| exit 2` still exits 2, so the first assertion alone passes. M17 survives the repair-round suite and is killed by this one on the message."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "finding": "Commit 6850de246 message paragraph 3 (and the repair-round worker report) says eight of the new mutants are caught on the wrong behaviour and only M12 on its message; M11 also still exits 2 and is caught only on its message.",
+    "fix": "Pushed history is not rewritten. The correction is in this round's commit message and in repair_round.correction_of_commit_6850de246_mutant_split: seven (M6-M10, M13, M14) are caught on exit status, M11 and M12 on the message, with M11's message showing that /lakefile.toml was read. Of this round's new mutants, M15 and M16 are caught on exit status and M17 on the message."
+   }
+  ],
+  "not_changed": "No event was the subject of a finding, so no live-feed correction was emitted this round. No .lean file changed, so lean-check.sh and #print axioms do not apply; the receipt's axioms stay empty."
+ }
+}

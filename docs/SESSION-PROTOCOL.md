@@ -50,8 +50,10 @@ bash scripts/lake-build.sh
 # Build a single file (fast iteration)
 bash scripts/lake-build.sh PhysProof.Analysis.UnboundedOperator.Basic
 
-# Check a single file without building dependencies
-lake env lean PhysProof/Analysis/UnboundedOperator/Basic.lean
+# Check a single file without building dependencies, with lakefile.toml's
+# [leanOptions] applied (bare `lake env lean` applies none of them). Valid only
+# for a change confined to this one file: its imports are read from disk as built.
+bash scripts/lean-check-file.sh PhysProof/Analysis/UnboundedOperator/Basic.lean
 
 # Search Mathlib for a lemma
 lake env lean --run Mathlib/Tactic/Find.lean  # or use LeanSearch web tool
