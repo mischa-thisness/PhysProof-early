@@ -1,0 +1,204 @@
+{
+ "task": "claude-elitzur-source-bound-z2-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/elitzur-source-bound-z2-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/GUT/ElitzurInequality.lean",
+   "sha256": "7e6c10dbb7ab72364238c9a6f5ed9d29f11a3853f262e471ab233ac7356995ed",
+   "lines": 831
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-elitzur-source-bound-z2-2026-11-19 PhysProof/Physics/GUT/ElitzurInequality.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; 11 #print axioms lines, each [propext, Classical.choice, Quot.sound]; 48 assert_pure_kernel and 4 assert_no_sorry guards passed. Last line: 'PhysProof.ElitzurInequality.control_source_polarizes' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-elitzur-source-bound-z2-2026-11-19 PhysProof/Physics/GUT/ElitzurInequality.lean --olean",
+   "exit_code": 0,
+   "output_tail": "olean written to the worker overlay (used only to compile the scratch mutant file below); checked at the pre-edit version 8efb1cd97 of the module, which differs from the final file only in one docstring sentence"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-elitzur-source-bound-z2-2026-11-19 .scratch-work/Mutants.lean (untracked scratch, imports the module)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants.lean:8:62: error: unsolved goals\nSinv : (Fin 2 → ℤˣ) → ℝ\nJ : ℝ\n⊢ ∀ (u : ℤˣ) (σ : Fin 2 → ℤˣ), Sinv ((z2GaugeAt twoLinkGraph 0 u) σ) = Sinv σ\n.scratch-work/Mutants.lean:23:44: error: unsolved goals\nB M : ℝ\nhsrc : ∀ (u : ℤˣ) (σ : Fin 2 → ℤˣ), |linkSource ((z2GaugeAt twoLinkGraph 0 u) σ) - linkSource σ| ≤ B\nhO : ∀ (σ : Fin 2 → ℤˣ), |wilsonLoop σ| ≤ M\n⊢ ∀ (ω : Fin 2 → ℤˣ), ∑ k, wilsonLoop ((z2GaugeAt twoLinkGraph 0 k) ω) = 0\n'mutant_drop_invariance_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'mutant_drop_cancellation_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'mutant_all_sources_false' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+ ],
+ "axioms": {
+  "elitzur_bound_perm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "elitzur_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "z2_link_expectation_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "z2_link_expectation_zero_source": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "z2_no_local_gauge_breaking": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "z2_torus_link_bound": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "z2_torus_no_local_gauge_breaking": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "control_noninvariant_action": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "control_invariant_observable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "control_noninvariant_not_enough": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "control_source_polarizes": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "control_noninvariant_action",
+   "kind": "kernel-checked counterexample (dropped hypothesis: gauge invariance of Sinv)",
+   "expected": "with Sinv = -sigma_0 (not gauge invariant), link 0, endpoint 0, J = 0, the conclusion of z2_link_expectation_bound_of_site fails",
+   "observed": "proved in the module: not IsGaugeInvariant, the Xor endpoint hypothesis holds, and <sigma_0>_0 > 0 while the bound exp 0 - 1 = 0; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "control_invariant_observable",
+   "kind": "kernel-checked counterexample (dropped hypothesis: orbit sum of O vanishes)",
+   "expected": "gauge-invariant Wilson loop sigma_0 sigma_1 with gauge-invariant action -sigma_0 sigma_1 has nonzero expectation at J = 0",
+   "observed": "proved: the action is gauge invariant, the orbit sum is 2 W(sigma), never 0, and for every B, M the conclusion |<W>_0| <= (exp(|0| B) - 1) M fails"
+  },
+  {
+   "name": "control_noninvariant_not_enough",
+   "kind": "kernel-checked counterexample (non-invariance alone is not the operative hypothesis)",
+   "expected": "1 + sigma_0 is not gauge invariant yet has positive expectation at J = 0",
+   "observed": "proved: a site gauge changes 1 + sigma_0, its orbit sum is 2 at every configuration, and <1 + sigma_0>_0 > 0 with the zero action"
+  },
+  {
+   "name": "control_source_polarizes",
+   "kind": "non-vacuity control",
+   "expected": "the bounded quantity is not identically zero for J != 0",
+   "observed": "proved: with the zero action, <sigma_0>_J > 0 for every J > 0 on the two-link graph"
+  },
+  {
+   "name": "mutant_drop_invariance_attempt (scratch)",
+   "kind": "mutant that must fail",
+   "expected": "proof attempt of the Z2 bound for every Sinv fails at the invariance obligation, not on a type error",
+   "observed": "error: unsolved goals ... forall (u : Z-units) (sigma : Fin 2 -> Z-units), Sinv ((z2GaugeAt twoLinkGraph 0 u) sigma) = Sinv sigma; its negation mutant_drop_invariance_false is kernel-checked"
+  },
+  {
+   "name": "mutant_drop_cancellation_attempt (scratch)",
+   "kind": "mutant that must fail",
+   "expected": "proof attempt of the general bound for the Wilson loop fails at the orbit-sum obligation",
+   "observed": "error: unsolved goals ... forall omega, sum_k wilsonLoop ((z2GaugeAt twoLinkGraph 0 k) omega) = 0; its negation mutant_drop_cancellation_false is kernel-checked"
+  },
+  {
+   "name": "mutant_all_sources_false (scratch)",
+   "kind": "claim proved only at the central value",
+   "expected": "'<sigma_0>_J = 0 for every J' is false",
+   "observed": "kernel-checked refutation from control_source_polarizes at J = 1"
+  },
+  {
+   "name": "L = 1 self-loop example (in module)",
+   "kind": "hypothesis-necessity example",
+   "expected": "2 <= L in shift_ne_self is needed",
+   "observed": "example: on side length 1, shift x mu = x for every x, mu (Subsingleton.elim)"
+  }
+ ],
+ "declarations": [
+  "gibbsWeight",
+  "partitionFunction",
+  "gibbsExpect",
+  "gibbsWeight_pos",
+  "partitionFunction_pos",
+  "abs_exp_sub_one_le_exp_abs_sub_one",
+  "gibbsWeight_shift",
+  "card_mul_numerator_eq",
+  "elitzur_bound_perm",
+  "elitzur_bound",
+  "LinkGraph",
+  "LinkGraph.degree",
+  "gaugeTransform",
+  "IsGaugeInvariant",
+  "gaugeTransform_involutive",
+  "gaugePerm",
+  "z2GaugeAt",
+  "z2GaugeAt_apply",
+  "linkSpin",
+  "linkSource",
+  "abs_linkSpin",
+  "z2GaugeAt_apply_of_not_incident",
+  "linkSource_z2GaugeAt_sub",
+  "linkSpin_orbit_sum_eq_zero",
+  "z2_link_expectation_bound_of_site",
+  "z2_link_expectation_bound",
+  "z2_link_expectation_zero_source",
+  "z2_no_local_gauge_breaking",
+  "torusGraph",
+  "shift_injective",
+  "shift_ne_self",
+  "torus_degree_le",
+  "z2_torus_link_bound",
+  "z2_torus_no_local_gauge_breaking",
+  "twoLinkGraph",
+  "twoLinkGraph_degree_zero",
+  "sum_fin_two_units",
+  "tiltedAction",
+  "tiltedAction_not_gaugeInvariant",
+  "tilted_expectation_pos",
+  "control_noninvariant_action",
+  "wilsonLoop",
+  "wilsonLoop_gaugeInvariant",
+  "wilsonLoop_orbit_sum",
+  "wilsonLoop_ne_zero",
+  "wilson_expectation_pos",
+  "control_invariant_observable",
+  "control_noninvariant_not_enough",
+  "control_source_polarizes"
+ ],
+ "root_import": "PhysProof.Physics.GUT.ElitzurInequality",
+ "limitations": [
+  "Finite sums only: no infinite-volume limit is constructed. The uniform bounds would pass to any thermodynamic limit point, but that step is not formalised.",
+  "Z2 only for the lattice corollaries; the general elitzur_bound covers any finite group or finite family of bijections on a finite configuration space, not compact Lie groups with Haar measure. The SU(N) stretch target was not attempted.",
+  "The Z2 corollaries use the uniform link source -sum_e sigma_e. Other sources need their own B in elitzur_bound_perm.",
+  "The bound is informative only for |J| B < log 2; beyond that it is weaker than |<O>| <= sup|O|.",
+  "torus_degree_le proves deg <= 2d (not equality). z2_torus_link_bound carries [NeZero L] together with 2 <= L; the instance is implied by the hypothesis but is needed to state the finite sum.",
+  "ElitzurTheoremHolds and ElitzurTheoremHolds.placeholder (SymmetryBreaking.lean) are untouched. This module is a candidate referent only; the opaque's docstring ('non-invariant O has zero expectation') is refuted as literally stated by control_noninvariant_not_enough, which matches WilsonGaugeAveraging's existing note.",
+  "Elitzur, Phys. Rev. D 12 (1975) 3978 is cited, not read in this run; the argument was reconstructed and checked by the kernel, not transcribed.",
+  "The module has 49 declarations (48 guarded; the structure LinkGraph is not), against the scout's atlas estimate of 12-14, because of the torus instance and the controls."
+ ],
+ "uncertainty": "Low for the kernel content: every theorem elaborates against main's build at 1b787c6a0 with axioms [propext, Classical.choice, Quot.sound]. Moderate for the physical framing in the docstrings (the comparison with global symmetry breaking is prose, not a theorem). The module imports PhysProof.Physics.QFT.Constructive.LatticeRectangle (and with it WilsonGibbsMeasure) for the torus instance; no import cycle was observed, since that module does not import anything under GUT/, but the integrator's full build is the real test.",
+ "events_emitted": 9,
+ "events_note": "9 events emitted by this worker (strategy, insight, code, discovery, explain [depth 1], connection [depth 1], struggle [depth 1; emit.sh printed SCHEMA_WARN that 'struggle' is deprecated but logged it], pattern, proved). emit.sh also logged one automatic 'figure' celebration line after the proved event; it is not counted."
+}

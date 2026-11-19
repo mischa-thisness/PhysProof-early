@@ -460,8 +460,9 @@ theorem z2_link_expectation_zero_source [Fintype E] [DecidableEq E] [DecidableEq
   exact abs_nonpos_iff.mp h
 
 /-- **No spontaneous breaking of the local `ℤ₂` gauge symmetry, uniformly in the volume.**
-For every `d : ℕ` and `ε > 0` there is `J₀ > 0`, depending only on `d` and `ε` (namely
-`J₀ = log (1 + ε) / (2 (d + 1))`), with the following property. Take any finite link graph
+For every `d : ℕ` and `ε > 0` there is `J₀ > 0`, chosen before the graph and so depending
+only on `d` and `ε` (the proof uses `J₀ = log (1 + ε) / (2 (d + 1))`), with the following
+property. Take any finite link graph
 `G` (vertex and link types in any universe), any gauge-invariant action `Sinv`, any link `e`
 and any endpoint `v` of `e` at exactly one end with `deg v ≤ d`. Then `|J| < J₀` implies
 `|⟨σ_e⟩_J| < ε`. Only the degree of the one endpoint `v` is constrained, so the statement
