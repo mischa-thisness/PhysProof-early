@@ -1,8 +1,8 @@
 {
-  "generated": "2026-11-19T03:26:59.281753+00:00",
+  "generated": "2026-11-19T03:42:37.587636+00:00",
   "module": "PhysProof/Validation/Omnibus.lean",
-  "registered_predictions": 252,
-  "registered_refutations": 91,
+  "registered_predictions": 254,
+  "registered_refutations": 92,
   "registered_band_claims": 61,
   "skipped_predictions": [],
   "experiments_total": 373,
@@ -608,6 +608,7 @@
     "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
     "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
     "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
+    "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
     "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
     "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
     "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
@@ -1589,6 +1590,20 @@
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
       "line": 534,
       "measurement": "hydrogen_ionization_nist"
+    },
+    {
+      "theorem": "lambShiftRecoilTwoLoopTest_consistent",
+      "alpha": "LambShiftRecoilTwoLoopTest",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
+      "line": 810,
+      "measurement": "lamb_shift_2s_2p"
+    },
+    {
+      "theorem": "lambShiftRecoilTwoLoopQedTest_consistent",
+      "alpha": "LambShiftRecoilTwoLoopQedTest",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
+      "line": 828,
+      "measurement": "lamb_shift_qed_prediction"
     },
     {
       "theorem": "lambShiftTest_consistent",
@@ -2849,6 +2864,14 @@
       "module": "PhysProof.Validation.ParticlePhysics.HydrogenSpectrumTest",
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
       "line": 568
+    },
+    {
+      "theorem": "lamb_infinite_mass_two_term_band_refuted",
+      "measurement": "lamb_shift_2s_2p",
+      "bound": "(Set.Icc (10590337 / 10 ^ 4 : ℝ) (10596342 / 10 ^ 4))",
+      "module": "PhysProof.Validation.ParticlePhysics.LambShiftRecoilTwoLoop",
+      "file": "PhysProof/Validation/ParticlePhysics/LambShiftRecoilTwoLoop.lean",
+      "line": 857
     },
     {
       "theorem": "lamb_shift_falsifies_dirac",

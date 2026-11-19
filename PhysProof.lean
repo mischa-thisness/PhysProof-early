@@ -1028,6 +1028,7 @@ import PhysProof.Validation.QuantumInfo.MagicStateDistillationThreshold
 import PhysProof.Validation.CosmologyGravity.GW250114MassesTest
 import PhysProof.Validation.CosmologyGravity.HulseTaylorPetersMathews
 import PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie
+import PhysProof.Validation.CosmologyGravity.SchwarzschildPerihelionDarwin
 import PhysProof.Validation.ParticlePhysics.ChargeAndUnitarityTest
 import PhysProof.Validation.LandauerLadderTest
 import PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest
@@ -1039,6 +1040,7 @@ import PhysProof.Validation.ParticlePhysics.NeutronLifetimeMasterFormula
 import PhysProof.Validation.ParticlePhysics.QCDTwoLoopRunning
 import PhysProof.Validation.ParticlePhysics.QEDThreeLoopClosedForm
 import PhysProof.Validation.ParticlePhysics.WMassRadiativeWindow
+import PhysProof.Validation.ParticlePhysics.LambShiftRecoilTwoLoop
 import PhysProof.Validation.Omnibus
 import PhysProof.Validation.Unified
 import PhysProof.Foundations.Metatheory.PvsNPCompiled
