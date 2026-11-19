@@ -96,7 +96,12 @@ The same invariance-and-induction argument appears for one specific filter opera
   `T`, irreducibility) are not treated.
 * No physical operator is instantiated. The Wilson Gram kernel of `WilsonTransferL2` is
   continuous and positive on a compact space, but applying this module to it, or to any transfer
-  operator, is not done here.
+  operator, is not done here. The closest in-tree instance is
+  `PhysProof.WilsonGramPerronFrobenius.wilsonGram_groundState` (session 1061), which reaches
+  that operator by another route (`realTransfer = realKernelOperator` plus the positivity
+  improvement proved in `WilsonTransferL2Real`) and gives the per-eigenvalue form of Jentzsch
+  (`perronFrobenius_gap_of_positivityImproving`: each other eigenvalue is below `‖T‖`), not the
+  uniform `δ` or the power decay proved here.
 
 ## References
 

@@ -8,15 +8,15 @@
  "files": [
   {
    "path": "PhysProof/Analysis/ContinuousKernelJentzsch.lean",
-   "sha256": "827072f3c489e130cb016d5d21ae2bd24cd478175f59d292e24db149dfa2629f",
-   "lines": 805
+   "sha256": "67931ff8d3dd5517c5040e82e764c0b9263a64f5b9611588a816bffdb3c544e3",
+   "lines": 810
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-continuous-kernel-jentzsch-2026-11-16 PhysProof/Analysis/ContinuousKernelJentzsch.lean",
    "exit_code": 0,
-   "output_tail": "no errors, no warnings; 0 sorryAx; 15 #print axioms results all exactly [propext, Classical.choice, Quot.sound]; 41 assert_pure_kernel guards (one per theorem) pass"
+   "output_tail": "repair round (header-only edit, file sha256 above): exit 0, no errors, no warnings; 0 sorryAx; 15 #print axioms results all exactly [propext, Classical.choice, Quot.sound]; 41 theorems, 41 assert_pure_kernel guards pass"
   },
   {
    "command": "python3 scripts/detect-conditional-form.py --summary --root <copy of the new module only>",
@@ -36,7 +36,7 @@
   {
    "command": "python3 scripts/check-module-header.py --dir <copy of the new module only> -v",
    "exit_code": 0,
-   "output_tail": "classification CONFORMING; position header; sections title, one_line_answer, main_definitions, main_results, why_matters, where_breaks all present; provenance true"
+   "output_tail": "classification CONFORMING; position header; sections title, one_line_answer, main_definitions, main_results, why_matters, where_breaks all present; provenance true; re-run on the repaired file in the repair round: classification CONFORMING (1 file, 100%)"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-continuous-kernel-jentzsch-2026-11-16 .scratch-work/MutantSorry.lean  (copy with exists_pos_le_kernel proved by sorry)",
@@ -47,80 +47,85 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-continuous-kernel-jentzsch-2026-11-16 .scratch-work/MutantNonneg.lean  (copy with hK : 0 < K p weakened to 0 <= K p in kernelOperator_isPositivityImproving_of_pos)",
    "exit_code": 1,
    "output_tail": "4 'Application type mismatch' errors where the weakened hypothesis is passed to kernelOperator_apply_pos or used by callers, then 7 assert_pure_kernel failures downstream. This shows where strictness is consumed; that the weakened claim is FALSE (not merely unproved) is the separate kernel-checked theorem groundState_fails_for_nonneg_kernel."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-continuous-kernel-jentzsch-2026-11-16 .scratch-work/NamesCheck.lean  (copy of the module with `#check @<name>` appended for every name in this receipt's declarations and axioms lists)",
+   "exit_code": 0,
+   "output_tail": "all 44 fully qualified names resolve; 0 'Unknown identifier' errors. Before this repair the receipt listed the five generic power lemmas without their `Jentzsch.` segment; the reviewer's #check on those short forms failed with Unknown identifier."
   }
  ],
  "axioms": {
-  "exists_pos_le_kernel": [
+  "PhysProof.ContinuousKernelJentzsch.exists_pos_le_kernel": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "kernelOperator_apply_pos": [
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_apply_pos": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "kernelOperator_isPositivityImproving_of_pos": [
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_isPositivityImproving_of_pos": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "kernelOperator_ne_zero_of_pos": [
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_ne_zero_of_pos": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "kernelOperator_groundState_of_pos": [
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_groundState_of_pos": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Jentzsch.pow_apply_le_of_orthogonal": [
+  "PhysProof.ContinuousKernelJentzsch.Jentzsch.pow_apply_le_of_orthogonal": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "Jentzsch.inner_pow_sub_le": [
+  "PhysProof.ContinuousKernelJentzsch.Jentzsch.inner_pow_sub_le": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "kernelOperator_pow_decay_of_pos": [
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_pow_decay_of_pos": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "kernelOperator_normalizedPow_tendsto": [
+  "PhysProof.ContinuousKernelJentzsch.kernelOperator_normalizedPow_tendsto": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "oneKernel_groundState_gap_zero": [
+  "PhysProof.ContinuousKernelJentzsch.oneKernel_groundState_gap_zero": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "groundState_fails_for_nonneg_kernel": [
+  "PhysProof.ContinuousKernelJentzsch.groundState_fails_for_nonneg_kernel": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "isPositivityImproving_fails_for_nonneg_kernel": [
+  "PhysProof.ContinuousKernelJentzsch.isPositivityImproving_fails_for_nonneg_kernel": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "groundState_fails_without_symmetry": [
+  "PhysProof.ContinuousKernelJentzsch.groundState_fails_without_symmetry": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "ne_zero_fails_for_zero_measure": [
+  "PhysProof.ContinuousKernelJentzsch.ne_zero_fails_for_zero_measure": [
    "propext",
    "Classical.choice",
    "Quot.sound"
   ],
-  "inner_pow_sub_le_fails_without_nonneg": [
+  "PhysProof.ContinuousKernelJentzsch.inner_pow_sub_le_fails_without_nonneg": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -189,11 +194,11 @@
   }
  ],
  "declarations": [
-  "PhysProof.ContinuousKernelJentzsch.inner_apply_eq_zero_of_orthogonal",
-  "PhysProof.ContinuousKernelJentzsch.inner_pow_apply_eq_zero_of_orthogonal",
-  "PhysProof.ContinuousKernelJentzsch.pow_apply_eigen",
-  "PhysProof.ContinuousKernelJentzsch.pow_apply_le_of_orthogonal",
-  "PhysProof.ContinuousKernelJentzsch.inner_pow_sub_le",
+  "PhysProof.ContinuousKernelJentzsch.Jentzsch.inner_apply_eq_zero_of_orthogonal",
+  "PhysProof.ContinuousKernelJentzsch.Jentzsch.inner_pow_apply_eq_zero_of_orthogonal",
+  "PhysProof.ContinuousKernelJentzsch.Jentzsch.pow_apply_eigen",
+  "PhysProof.ContinuousKernelJentzsch.Jentzsch.pow_apply_le_of_orthogonal",
+  "PhysProof.ContinuousKernelJentzsch.Jentzsch.inner_pow_sub_le",
   "PhysProof.ContinuousKernelJentzsch.exists_pos_le_kernel",
   "PhysProof.ContinuousKernelJentzsch.integrable_kernel_mul",
   "PhysProof.ContinuousKernelJentzsch.integral_pos_of_nonneg_of_ne_zero",
@@ -242,8 +247,19 @@
   "Strict positivity of K at every point is required; weaker conditions (positivity of a power of T, irreducibility) are not treated.",
   "No physical operator is instantiated. The Wilson Gram kernel of WilsonTransferL2 fits the hypotheses, but applying this module to it, or to any transfer operator, is not done here.",
   "The generic power lemmas are named PhysProof.ContinuousKernelJentzsch.Jentzsch.* (not PhysProof.Analysis.Jentzsch.*) to avoid name collisions with parallel wave-2 modules.",
-  "The module is not registered in the glossary or docs (outside owned paths); the integrator's glossary-coverage gate may list it as unregistered."
+  "The module is not registered in the glossary or docs (outside owned paths); the integrator's glossary-coverage gate may list it as unregistered.",
+  "Duplication across wave-2 branches (not with main): claude/transfer-kernel-jentzsch-2026-11-16 (KernelTransferJentzsch.lean @ b91693087) re-proves the generic kernel layer under PhysProof.Constructive.KernelTransferJentzsch (kernelOperator_isPositivityImproving_of_pos, kernelOperator_ne_zero_of_pos, kernelOperator_groundState_of_pos, integrable_kernel_mul, integral_pos_of_nonneg_of_ne_zero). The integrator should land one copy; this PhysProof/Analysis module is the generic home, and the other module could import it and keep only its instantiations.",
+  "The closest in-tree instance is PhysProof.WilsonGramPerronFrobenius.wilsonGram_groundState (session 1061): per-eigenvalue Jentzsch for the Wilson Gram operator, without a uniform delta or power decay. The module header now cites it."
  ],
  "uncertainty": "Low for the mathematics: every theorem compiles sorry-free against main d1e7780fc with lakefile options, and #print axioms shows only propext, Classical.choice, Quot.sound. The check ran through lean-check.sh against main's current build, not a full lake build after integration; the integrator's build is the binding check. Root import not added (integrator's job).",
- "events_emitted": 9
+ "events_emitted": 12,
+ "repair_round": {
+  "review_findings_fixed": [
+   "receipt declarations: the five generic lemmas are now listed as PhysProof.ContinuousKernelJentzsch.Jentzsch.{inner_apply_eq_zero_of_orthogonal, inner_pow_apply_eq_zero_of_orthogonal, pow_apply_eigen, pow_apply_le_of_orthogonal, inner_pow_sub_le}; axioms keys are now fully qualified too; every name checked by NamesCheck.lean",
+   "module header 'Where it breaks' now cites WilsonGramPerronFrobenius.wilsonGram_groundState as the closest in-tree instance and says what it does not give",
+   "cross-branch duplication with claude/transfer-kernel-jentzsch-2026-11-16 recorded under limitations for the integrator"
+  ],
+  "commit_subject_correction": "The subject of commit 9a01d8a27 ('A kernel that never vanishes has one ground state ...') overstates the theorem, which needs 0 < K at every point: K = -1 never vanishes, and T = -avg has no unit v with T v = ||T|| v. The branch history is not rewritten (no rebase or force-push); an integrator merge or squash message should say 'A kernel that is positive everywhere ...'. The module, its docstrings and the commit body were already precise.",
+  "statements_changed": false
+ }
 }
