@@ -90,8 +90,11 @@ The instances (`ι = RealComplexL2.ofRealL2`):
   `RealComplexL2.complexified_jentzsch_uniformGap`; nothing bounds `‖T‖ - δ` or `‖A‖ - √δ` from
   below, and nothing is uniform in the volume, `N`, `n` or `β`.
 * **`transferL2` needs positivity.** `sqrtTransferL2_complexGroundState` assumes
-  `(transferL2 μ β S hS).IsPositive`; the tree proves it only for the temporal-gauge `SU(N)`
-  actions at `0 ≤ β`. The square-root axiom `transferMatrix_spectral_square_root_exists` is not
+  `(transferL2 μ β S hS).IsPositive`. Unconditionally, the tree proves it for the `SU(N)`
+  kinetic and temporal-gauge actions at `0 ≤ β` (`wilsonKinetic_transferL2_isPositive`,
+  `wilsonTemporalGauge_transferL2_isPositive`); its other positivity results for `transferL2`
+  (`transferL2_halfSandwich_isPositive`, `transferL2_isPositive_of_osKernelDecomposition`) take
+  a positivity hypothesis. The square-root axiom `transferMatrix_spectral_square_root_exists` is not
   used, restated or discharged here, and nothing here is about `Constructive.transferMatrix`.
 * **The ground state is identified only at `β = 0`.**
 
@@ -124,7 +127,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteS
 `T ≥ 0`, a nonzero `v` with `T v = r • v` (any real `r`), and every solution of `T w = r • w` a
 complex multiple of `v`: `CFC.sqrt T v = √r • v`. Simplicity is used: `A = CFC.sqrt T` commutes
 with `T = A * A`, so `A v` is a multiple `c • v`, and `c = ⟪v, A v⟫ / ‖v‖²` is real, `≥ 0`, with
-`c² = r`. -/
+`c² = r`. (The conclusion also holds without simplicity, by the functional calculus on the
+spectral subspace; that general form is not proved here, and every use below has simplicity.) -/
 theorem sqrt_apply_eq {T : E →L[ℂ] E} (hT : 0 ≤ T) {v : E} (hv : v ≠ 0) {r : ℝ}
     (hTv : T v = (r : ℂ) • v) (hsimple : ∀ w : E, T w = (r : ℂ) • w → ∃ c : ℂ, w = c • v) :
     CFC.sqrt T v = (√r : ℂ) • v := by
@@ -436,7 +440,8 @@ the positive square root of the slice transfer operator with action
 `s U / 2 + wilsonKineticAction N n U V + s V / 2` on `L²((SU(N))ⁿ, Haar)` keeps the ground
 state: `sqrtTransferL2_complexGroundState` with positivity from
 `wilsonTemporalGauge_transferL2_isPositive`. No Gauss-law projection; `s` is arbitrary; one
-finite volume. Here only the square-root clauses are stated. -/
+finite volume. The eigen-equation and gap bound of the operator itself are omitted here (they are
+in `sqrtTransferL2_complexGroundState`); `δ < ‖T‖` is kept. -/
 theorem sqrtTemporalGauge_complexGroundState (N n : ℕ) {β : ℝ} (hβ : 0 ≤ β)
     (s : (Fin n → GaugeGroup N) → ℝ) (hs : Continuous s) :
     ∃ v₀ : RealSliceState (suHaar N) n, ‖v₀‖ = 1 ∧
