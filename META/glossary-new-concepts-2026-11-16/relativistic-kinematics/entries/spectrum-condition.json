@@ -1,0 +1,75 @@
+{
+ "id": "spectrum-condition",
+ "title": "Spectrum condition (positive energy)",
+ "category": {
+  "id": "sec-physics",
+  "title": "Physics"
+ },
+ "aliases": [
+  "spectral condition",
+  "positive-energy condition",
+  "joint energy-momentum spectrum",
+  "Wightman axiom W3"
+ ],
+ "match_terms": [
+  "spectrum condition",
+  "spectrum conditions"
+ ],
+ "code_terms": [
+  "forwardLightCone",
+  "spectralCondition"
+ ],
+ "html": "<p class=\"entry-definition\">The <strong>spectrum condition</strong> requires the joint spectrum of the energy–momentum operators $(P_0,\\vec P)$, the generators of spacetime translations, to lie in the closed forward cone $\\{p:\\ p_0\\ge0,\\ p_0^2-|\\vec p|^2\\ge0\\}$. Energy is then nonnegative in every inertial frame and no state has spacelike total momentum. It is a stability assumption of the Wightman axioms, which call it the spectral condition, and of the Haag–Kastler framework; the positive sheet of a mass shell lies inside the cone.</p>\n<p class=\"entry-scope\">PhysProof’s <code>forwardLightCone</code> is $\\{p:\\ 0\\le p_0,\\ \\langle p,p\\rangle\\le0\\}$ for the $(-,+,+,+)$ form <code>lorentzInner</code>. <code>WightmanTheory.spectralCondition</code> (W3) requires the joint Borel spectral measure of the four energy–momentum operators to vanish on every measurable set outside it, and <code>translations_generated</code> ties those operators to <code>poincareRep</code>. For the free massive scalar, the joint spectral measure generating its Fock translations satisfies this (<code>forwardCone_support</code>). For a finite measure supported in the cone, the Laplace transform is analytic on the forward tube (<code>analyticOn_coneLaplace_W3</code>); no Wightman two-point function is identified with such a transform.</p>\n<p class=\"entry-scope\"><code>HKTheory.spectralCondition</code> states no spectrum condition: it asks only that the vacuum functional be invariant under time translations, a special case of <code>vacuum_invariant</code>, and its docstring calls it a placeholder.</p>\n<!--P:spectrum-condition--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Think of the spectrum as the catalogue of energy and momentum values the theory can carry. The condition says every entry points into the future light cone, so no inertial observer can extract energy from the vacuum. The picture hides that the joint spectrum is a projection-valued measure rather than a list, and it says nothing about a gap above zero. Fidelity: 78/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>WightmanAxioms.lean</code>, <code>ForwardConeLaplaceW3.lean</code>, <code>FreeScalarTranslationSpectrum.lean</code>, <code>HaagKastler.lean</code>, <code>Convention.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Wightman_axioms\" target=\"_blank\" rel=\"noopener\">Wightman axioms</a>.</p><p>Related: <a href=\"#wightman\">Wightman axioms</a> · <a href=\"#forward-tube\">forward tube</a> · <a href=\"#pvm\">projection-valued measure</a> · <a href=\"#mass-gap\">mass gap</a> · <a href=\"#haag-kastler\">Haag–Kastler axioms</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+  "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean",
+  "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean",
+  "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+  "PhysProof/Foundations/Convention.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status, sign and 2-pi conventions, and collisions with existing vocabulary; formal results kept separate from the general concept and from textbook facts that the repository does not prove."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+  "sources": [
+   "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean",
+   "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean",
+   "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+   "PhysProof/Foundations/Convention.lean",
+   "https://en.wikipedia.org/wiki/Wightman_axioms"
+  ],
+  "scope": "Direct inspection of the cited local definitions, structure fields, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "9d5880960fc21f14fe05bf57e13b58638f35731aebff9dccdb207304d9b0d235",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/reviews/spectrum-condition.json",
+   "sha256": "972490558154bb254cd3352d0ee486fa5767b852c3fd63f98368874ceb69d225"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+    "sha256": "5603a891e562bc42ce71578f7f19df3fb70ac87310431c6ddeccc751906255a7"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/ForwardConeLaplaceW3.lean",
+    "sha256": "9dbc580ff938f4d264f4a8dba5b7eec6701bcd1075ac7b9f21d0637534e70ae7"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/FreeScalarTranslationSpectrum.lean",
+    "sha256": "0d3dd221dbf09797ffe29c6dabc93d5470e179ff6e60cf5dee4538549c70cc04"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+    "sha256": "e48d5848d950c65200c4fc54509a42cd28b505c053cda588f9e22c7e07047f8f"
+   },
+   {
+    "path": "PhysProof/Foundations/Convention.lean",
+    "sha256": "6c470081556931d04ca81fdefd0af53c8cfc7a2cf59033655c977cee1836de0d"
+   }
+  ]
+ }
+}

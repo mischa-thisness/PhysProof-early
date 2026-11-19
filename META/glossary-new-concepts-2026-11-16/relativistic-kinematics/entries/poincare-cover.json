@@ -1,0 +1,80 @@
+{
+ "id": "poincare-cover",
+ "title": "Poincaré cover (ℝ⁴ ⋊ SL(2,ℂ))",
+ "category": {
+  "id": "sec-phys-found",
+  "title": "Physical foundations"
+ },
+ "aliases": [
+  "inhomogeneous SL(2,C)",
+  "universal cover of the Poincaré group",
+  "SL(2,C) cover of the Lorentz group",
+  "spinor cover of the Lorentz group"
+ ],
+ "match_terms": [
+  "Poincaré cover",
+  "Poincare cover",
+  "SL(2,ℂ)",
+  "SL(2,C)"
+ ],
+ "code_terms": [
+  "PoincareCover",
+  "SL2C",
+  "sl2c_to_lorentz"
+ ],
+ "html": "<p class=\"entry-definition\">The restricted Poincaré group $\\mathbb R^4\\rtimes SO^+(1,3)$ combines translations with proper orthochronous Lorentz transformations. Its double (universal) cover, the <strong>Poincaré cover</strong> $\\mathbb R^4\\rtimes SL(2,\\mathbb C)$, uses the complex $2\\times2$ matrices of determinant one, acting on Minkowski vectors written as Hermitian matrices by $X\\mapsto AXA^\\dagger$, which preserves $\\det X=x_0^2-|\\vec x|^2$. The induced map onto $SO^+(1,3)$ is two-to-one with kernel $\\{\\pm I\\}$: rotations by $\\theta$ about $x^3$ lift continuously from $I$ to $\\mathrm{diag}(e^{-i\\theta/2},e^{i\\theta/2})$, which reaches $-I$ at $\\theta=2\\pi$. Spin-½ fields need the cover; representations of the Lorentz group itself cannot describe them.</p>\n<p class=\"entry-scope\"><code>PoincareCover</code> is $\\mathbb R^4\\times$<code>SL2C</code> with $(a,A)(b,B)=(a+\\Lambda(A)b,\\,AB)$, where $\\Lambda=$ <code>sl2c_to_lorentz</code> is a continuous homomorphism into <code>RestrictedLorentzGroup</code> built from that action; a private lemma gives $\\Lambda(-A)=\\Lambda(A)$. No in-tree theorem proves $\\Lambda$ surjective, its kernel $\\{\\pm I\\}$ or a covering property, though PoincareGroup’s comments call it a 2:1 cover; here these are textbook facts.</p>\n<p class=\"entry-scope\"><code>WightmanTheory.poincareRep</code> and the Haag–Kastler <code>poincareAction</code> are indexed by <code>PoincareCover</code>; the Wightman record demands strong continuity only of translations. The free scalar’s Fock family <code>poincare</code> is multiplicative (<code>poincare_mul</code>) and strongly continuous on the whole cover (<code>continuous_poincare</code>).</p>\n<!--P:poincare-cover--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The cover is a finer set of controls for the same spacetime motions: each Lorentz transformation has two settings, A and -A. A full turn of a rotation brings spacetime back but flips the setting from I to -I, and only a second turn restores it; spin-½ states notice the flip as a sign. The picture leaves out boosts and the topology that makes the cover universal. Fidelity: 80/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>PoincareGroup.lean</code>, <code>WightmanAxioms.lean</code>, <code>FockAntiunitaryPoincare.lean</code>, <code>FockPoincareStrongContinuity.lean</code>, <code>HaagKastler.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Poincar%C3%A9_group\" target=\"_blank\" rel=\"noopener\">Poincaré group</a>; <a href=\"https://en.wikipedia.org/wiki/Lorentz_group\" target=\"_blank\" rel=\"noopener\">Lorentz group</a>; <a href=\"https://en.wikipedia.org/wiki/Wightman_axioms\" target=\"_blank\" rel=\"noopener\">Wightman axioms</a>.</p><p>Related: <a href=\"#special-relativity\">special relativity</a> · <a href=\"#spin-spinor\">spinor</a> · <a href=\"#lie-group-algebra\">Lie group</a> · <a href=\"#wightman\">Wightman axioms</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+  "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+  "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean",
+  "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
+  "PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-18",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status, sign and 2-pi conventions, and collisions with existing vocabulary; formal results kept separate from the general concept and from textbook facts that the repository does not prove."
+ },
+ "review": {
+  "date": "2026-11-18",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+  "sources": [
+   "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+   "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean",
+   "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
+   "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+   "https://en.wikipedia.org/wiki/Poincar%C3%A9_group",
+   "https://en.wikipedia.org/wiki/Lorentz_group",
+   "https://en.wikipedia.org/wiki/Wightman_axioms"
+  ],
+  "scope": "Direct inspection of the cited local definitions, structure fields, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-18 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "d87d839102991a0d5b332c2f71a63e27cf89a0d922c6ca442dcf032a4787e750",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/relativistic-kinematics/reviews/poincare-cover.json",
+   "sha256": "98c45021316dffd0a9517bbe6806f443f717a64c44cb34576166dfd1ef16314a"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+    "sha256": "0ce718090c9da5ebba03d62dcd364e73584a27868e43fdf18f3afcd6412030d1"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+    "sha256": "5603a891e562bc42ce71578f7f19df3fb70ac87310431c6ddeccc751906255a7"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean",
+    "sha256": "d0c329f0a19367b49270fd15f83b94bbb90940d488054207e09fd7624f88b5ad"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
+    "sha256": "e90a98e06912e38ff2c03203aa038f571d240e8e57d51e3e1a36834bb88b913b"
+   },
+   {
+    "path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+    "sha256": "e48d5848d950c65200c4fc54509a42cd28b505c053cda588f9e22c7e07047f8f"
+   }
+  ]
+ }
+}

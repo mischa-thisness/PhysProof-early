@@ -1,0 +1,509 @@
+{
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "existing_entries": 637,
+ "new_entries": 4,
+ "checks": {
+  "ids-are-new": {
+   "ok": true,
+   "detail": []
+  },
+  "match-term-collisions": {
+   "ok": true,
+   "detail": {
+    "collisions": [],
+    "duplicates": [],
+    "terms_checked": 23
+   }
+  },
+  "sibling-term-collisions": {
+   "ok": true,
+   "detail": {
+    "term_hits": [],
+    "id_hits": [],
+    "sibling_ids": 29,
+    "sibling_phrases": 37
+   }
+  },
+  "audit-entries-introduced-errors": {
+   "ok": true,
+   "detail": {
+    "introduced": [],
+    "baseline_errors_environment_only": 3200,
+    "combined_match_terms": 1630,
+    "baseline_match_terms": 1616,
+    "combined_code_terms": 31,
+    "baseline_code_terms": 22
+   }
+  },
+  "fragments-count-as-evidence-bound": {
+   "ok": true,
+   "detail": {
+    "bound": [
+     "mass-shell",
+     "spectrum-condition",
+     "poincare-cover",
+     "klein-gordon-equation"
+    ]
+   }
+  },
+  "each-fragment-alone-clean": {
+   "ok": true,
+   "detail": {
+    "mass-shell": [],
+    "spectrum-condition": [],
+    "poincare-cover": [],
+    "klein-gordon-equation": []
+   }
+  },
+  "links-target-base-ids": {
+   "ok": true,
+   "detail": {
+    "links": {
+     "mass-shell": [
+      "free-field",
+      "mass-gap",
+      "measure-theory",
+      "special-relativity"
+     ],
+     "spectrum-condition": [
+      "forward-tube",
+      "haag-kastler",
+      "mass-gap",
+      "pvm",
+      "wightman"
+     ],
+     "poincare-cover": [
+      "lie-group-algebra",
+      "special-relativity",
+      "spin-spinor",
+      "wightman"
+     ],
+     "klein-gordon-equation": [
+      "distribution",
+      "free-field",
+      "schrodinger-equation",
+      "schwartz-space"
+     ]
+    },
+    "missing": {
+     "mass-shell": [],
+     "spectrum-condition": [],
+     "poincare-cover": [],
+     "klein-gordon-equation": []
+    }
+   }
+  },
+  "review-freshness": {
+   "ok": true,
+   "detail": {
+    "mass-shell": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "spectrum-condition": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "poincare-cover": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "klein-gordon-equation": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    }
+   }
+  },
+  "snapshots-equal-base": {
+   "ok": true,
+   "detail": []
+  },
+  "popup-definition": {
+   "ok": true,
+   "detail": {
+    "mass-shell": {
+     "chars": 1478,
+     "has_intuition": false
+    },
+    "spectrum-condition": {
+     "chars": 1625,
+     "has_intuition": false
+    },
+    "poincare-cover": {
+     "chars": 1697,
+     "has_intuition": false
+    },
+    "klein-gordon-equation": {
+     "chars": 1474,
+     "has_intuition": false
+    }
+   }
+  },
+  "popup-length-within-base-range": {
+   "ok": true,
+   "detail": {
+    "base_max": 1720,
+    "base_median": 531,
+    "base_p99": 1500,
+    "new": {
+     "mass-shell": 1478,
+     "spectrum-condition": 1625,
+     "poincare-cover": 1697,
+     "klein-gordon-equation": 1474
+    }
+   }
+  },
+  "semantic-links": {
+   "ok": true,
+   "detail": []
+  },
+  "code-names-resolve": {
+   "ok": true,
+   "detail": {
+    "unresolved": [],
+    "code_spans_checked": 49
+   }
+  },
+  "prose-module-mentions-bound": {
+   "ok": true,
+   "detail": []
+  },
+  "body-claims-hold": {
+   "ok": true,
+   "detail": [
+    {
+     "entry": "mass-shell",
+     "path": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+     "claim": "massShell is Set.univ in R^3 (the chart domain)",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "mass-shell",
+     "path": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+     "claim": "onShellEnergy p = sqrt(||p||^2 + m^2)",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "mass-shell",
+     "path": "PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean",
+     "claim": "massShellMeasure has density 1/(2 omega)",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "spectrum-condition",
+     "path": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+     "claim": "forwardLightCone = {p | 0 <= p 0 and lorentzInner p p <= 0}",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "spectrum-condition",
+     "path": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+     "claim": "W3: joint PVM vanishes on measurable sets outside the cone",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "spectrum-condition",
+     "path": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+     "claim": "HKTheory.spectralCondition is time-translation invariance of the vacuum only",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "spectrum-condition",
+     "path": "PhysProof/Foundations/Convention.lean",
+     "claim": "metric diag(-1,1,1,1)",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "poincare-cover",
+     "path": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+     "claim": "SL2C is Mathlib's SL(2,C)",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "poincare-cover",
+     "path": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+     "claim": "PoincareCover = R^4 x SL2C",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "poincare-cover",
+     "path": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+     "claim": "cover law (a,A)(b,B) = (a + Lambda(A) b, AB)",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "poincare-cover",
+     "path": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+     "claim": "private lemma: Lambda(-A) = Lambda(A)",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "poincare-cover",
+     "path": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+     "claim": "action X -> A X A^dagger",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "klein-gordon-equation",
+     "path": "PhysProof/Physics/QFT/FreeField/PauliJordanWaveEquation.lean",
+     "claim": "kleinGordon = d0^2 - sum di^2 + (2 pi m)^2",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "klein-gordon-equation",
+     "path": "PhysProof/Physics/QFT/FreeField/PauliJordanClassicalSolution.lean",
+     "claim": "classical solution satisfies the pointwise equation with mass 2 pi m",
+     "matches": true,
+     "bound": true
+    },
+    {
+     "entry": "poincare-cover",
+     "path": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+     "claim": "only translations_generated mentions continuity among WightmanTheory field types",
+     "matches": true,
+     "bound": true,
+     "fields": [
+      "translations_generated"
+     ]
+    }
+   ]
+  },
+  "absence-claims-hold": {
+   "ok": true,
+   "detail": [
+    {
+     "entry": "poincare-cover",
+     "claim": "no theorem on surjectivity, kernel, covering or simple connectivity of sl2c_to_lorentz / SL2C",
+     "files_scanned": 1301,
+     "hits": []
+    },
+    {
+     "entry": "klein-gordon-equation",
+     "claim": "no statement combining the Fock field segalFieldFn with the Klein-Gordon operator",
+     "files_scanned": 1301,
+     "hits": []
+    }
+   ]
+  },
+  "mutation-controls-all-rejected": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "controls": [
+  {
+   "name": "collision-mutant: add 'spectral gap' to spectrum-condition",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "ambiguous-match-term",
+     "term": "spectral-gap, spectrum-condition",
+     "detail": "spectral gap"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "sibling-mutant: add 'double cover' (declared by the covering-map package) to poincare-cover",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "poincare-cover",
+     "term": "double cover",
+     "sibling": "covering-map"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "wording-mutant: spectrum-condition p_0 >= 0 flipped to p_0 <= 0 after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "matching-mutant: add the excluded 'spectral condition' to spectrum-condition after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "receipt-tamper-mutant: poincare-cover receipt disposition edited after hashing (clean copy first)",
+   "expected": "rejected",
+   "observed": {
+    "clean_copy": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "tampered": [
+     "authored review receipt changed",
+     "source snapshot differs from authored evidence: PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+     "source snapshot differs from authored evidence: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+     "source snapshot differs from authored evidence: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean",
+     "source snapshot differs from authored evidence: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
+     "source snapshot differs from authored evidence: PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+     "source snapshots must cover every authored local source",
+     "review source lacks authored evidence: PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+     "review source lacks authored evidence: PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+     "review source lacks authored evidence: PhysProof/Physics/QFT/FreeField/FockAntiunitaryPoincare.lean",
+     "review source lacks authored evidence: PhysProof/Physics/QFT/FreeField/FockPoincareStrongContinuity.lean",
+     "review source lacks authored evidence: PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+     "review source lacks authored evidence: https://en.wikipedia.org/wiki/Poincar%C3%A9_group",
+     "review source lacks authored evidence: https://en.wikipedia.org/wiki/Lorentz_group",
+     "review source lacks authored evidence: https://en.wikipedia.org/wiki/Wightman_axioms"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "surjectivity-mutant: plant a sl2c_to_lorentz surjectivity theorem in PoincareGroup.lean; poincare-cover review must go stale and the absence scan must catch it",
+   "expected": "rejected",
+   "observed": {
+    "stale": [
+     "source changed: PhysProof/Physics/QFT/Axioms/PoincareGroup.lean"
+    ],
+    "scan_hits": [
+     {
+      "path": "PoincareGroup.lean (planted)",
+      "line": 1377,
+      "text": "theorem sl2c_to_lorentz_surjective : Function.Surjective sl2c_to_lorentz := by"
+     }
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "hk-upgrade-mutant: replace HKTheory.spectralCondition's body; spectrum-condition review must go stale and the body claim must fail",
+   "expected": "rejected",
+   "observed": {
+    "stale": [
+     "source changed: PhysProof/Physics/QFT/Axioms/HaagKastler.lean"
+    ],
+    "body_claim_fails": true
+   },
+   "rejected": true
+  },
+  {
+   "name": "mass-shell-body-mutant: massShell no longer Set.univ; review must go stale and the body claim fail",
+   "expected": "rejected",
+   "observed": {
+    "stale": [
+     "source changed: PhysProof/Physics/QFT/FreeField/ScalarMassShell.lean"
+    ],
+    "body_claim_fails": true
+   },
+   "rejected": true
+  },
+  {
+   "name": "fock-kg-mutant: a planted Fock-field Klein-Gordon theorem must be caught by the absence scan",
+   "expected": "rejected",
+   "observed": [
+    {
+     "path": "Planted.lean",
+     "line": 1,
+     "text": "theorem segalFieldFn_kleinGordon : segalFieldFn m hm (kleinGordon m f) = 0 := by"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "unbound-mention-mutant: drop PoincareGroup.lean from the poincare-cover snapshots",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "poincare-cover",
+     "mention": "PoincareGroup",
+     "needs_bound_source_matching": "PoincareGroup"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "semantic-mutant: 'mass shell' linked to #special-relativity",
+   "expected": "rejected",
+   "observed": [
+    [
+     "mass shell",
+     "special-relativity",
+     "mass-shell",
+     "high"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "subset-link-mutant: klein-gordon-equation linking #mass-shell, inserted alone",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "broken-cross-reference",
+     "term": "klein-gordon-equation",
+     "detail": "#mass-shell"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "length-mutant: repeat the first poincare-cover scope paragraph (popup must exceed the base maximum)",
+   "expected": "rejected",
+   "observed": {
+    "chars": 2119,
+    "base_max": 1720
+   },
+   "rejected": true
+  },
+  {
+   "name": "markup-mutant: remove the mass-shell entry-definition paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "definition-count",
+     "term": "mass-shell",
+     "detail": "expected exactly one nonempty entry-definition paragraph"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent sl2c_to_lorentz_surjective in poincare-cover",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "poincare-cover",
+     "name": "sl2c_to_lorentz_surjective"
+    }
+   ],
+   "rejected": true
+  }
+ ],
+ "corpus_reach": {
+  "mass-shell": 44,
+  "spectrum-condition": 41,
+  "poincare-cover": 11,
+  "klein-gordon-equation": 6
+ },
+ "corpus_files": 1508,
+ "failures": []
+}
