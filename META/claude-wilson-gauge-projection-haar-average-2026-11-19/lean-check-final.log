@@ -1,0 +1,64 @@
+@gaugeProjection_toLp_complex : ∀ {N ds L : ℕ} [inst : NeZero L] {F : Slice N ds L → ℂ} (hF : Continuous F),
+  (gaugeProjection N ds L) (MemLp.toLp F ⋯) = MemLp.toLp (orbitAverage F) ⋯
+@gaugeProjection_toLp_eq_gaugeAverage : ∀ {N ds L : ℕ} [inst : NeZero L] {F : Slice N ds L → ℝ} (hF : Continuous F),
+  (gaugeProjection N ds L) (MemLp.toLp (fun U ↦ ↑(F U)) ⋯) = MemLp.toLp (fun U ↦ ↑(gaugeAverage F U)) ⋯
+@gaugeProjection_eq_integral : ∀ {N ds L : ℕ} [inst : NeZero L] (f : ↥(State N ds L)),
+  (gaugeProjection N ds L) f = ∫ (g : Site ds L → ↥(GaugeGroup N)), (gaugeOp N ds L g) f ∂configMeasure N (Site ds L)
+@toLp_orbitAverage_eq_integral : ∀ {N ds L : ℕ} [inst : NeZero L] {F : Slice N ds L → ℂ} (hF : Continuous F),
+  MemLp.toLp (orbitAverage F) ⋯ =
+    ∫ (g : Site ds L → ↥(GaugeGroup N)), (gaugeOp N ds L g) (MemLp.toLp F ⋯) ∂configMeasure N (Site ds L)
+'PhysProof.WilsonGaugeProjectionAverage.continuous_gaugeOp_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.integrable_gaugeOp_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.gaugeProjection_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.continuous_orbitAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.orbitAverage_siteGauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.orbitAverage_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.toLp_orbitAverage_mem_gaugeInvariantSubspace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.inner_toLp_orbitAverage_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.inner_toLp_orbitAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.inner_fluctuation_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.gaugeProjection_toLp_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.toLp_orbitAverage_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.gaugeProjection_toLp_eq_gaugeAverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.gaugeProjection_plaquetteState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.orbitAverage_linkEntryFn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.gaugeProjection_linkEntryState' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.linkEntryState_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.not_forall_gaugeProjection_toLp_eq_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WilsonGaugeProjectionAverage.inner_linkEntry_fluctuation_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

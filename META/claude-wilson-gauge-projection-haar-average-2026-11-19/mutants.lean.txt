@@ -1,0 +1,93 @@
+import PhysProof.Physics.QFT.Constructive.WilsonGaugeProjectionAverage
+
+/-! Negative controls (mutants) for WilsonGaugeProjectionAverage. Not committed. -/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace PhysProof.WilsonGaugeProjectionAverageMutants
+
+open MeasureTheory WilsonConfiguration WilsonGibbs LatticeRectangle WilsonPlaquetteGraph
+open WilsonTorusGauge WilsonTorusGaugeMeasure WilsonTemporalTransfer
+open WilsonTemporalGaugeCovariance WilsonGaugeAveraging WilsonGaugeProjectionAverage
+open WilsonTorusSymmetry
+open scoped ComplexConjugate InnerProductSpace
+
+/-! ### Mutant 1: Haar measure replaced by the point mass at the identity gauge.
+The proof of `gaugeProjection_eq_integral`, copied verbatim with `Measure.dirac 1`: must fail at
+the invariance step (the point mass is not right invariant). -/
+theorem mutant_dirac (f : State 2 1 2) :
+    gaugeProjection 2 1 2 f =
+      ∫ g : Site 1 2 → GaugeGroup 2, gaugeOp 2 1 2 g f
+        ∂Measure.dirac (1 : Site 1 2 → GaugeGroup 2) := by
+  unfold gaugeProjection
+  apply Submodule.eq_starProjection_of_mem_orthogonal
+  · rw [mem_gaugeInvariantSubspace]
+    intro h
+    rw [← LinearIsometry.integral_comp_comm]
+    simp_rw [← gaugeOp_mul_apply]
+    exact integral_mul_right_eq_self (fun g => gaugeOp 2 1 2 g f) h
+  · sorry
+
+/-- The mutant's statement is false (kernel-checked): the point-mass average is the identity,
+and the projection is not the identity on `SU(2)` states over `(ZMod 2)^1`. -/
+theorem mutant_dirac_false :
+    ¬ ∀ f : State 2 1 2, gaugeProjection 2 1 2 f =
+      ∫ g : Site 1 2 → GaugeGroup 2, gaugeOp 2 1 2 g f
+        ∂Measure.dirac (1 : Site 1 2 → GaugeGroup 2) := by
+  intro H
+  apply not_forall_gaugeProjection_toLp_eq_self (L := 2) (show 0 < 1 by norm_num)
+  intro F hF
+  rw [H, integral_dirac, gaugeOp_one_apply]
+
+/-! ### Mutant 2: drop the invariance hypothesis `hh` of `inner_toLp_orbitAverage`.
+Same proof script: must fail where invariance is used. The false claim itself is refuted in the
+module by `inner_linkEntry_fluctuation_ne_zero`. -/
+theorem mutant_no_invariance {N ds L : ℕ} [NeZero L] {F : Slice N ds L → ℂ} (hF : Continuous F)
+    (h : State N ds L) :
+    ⟪h, (memLp_of_continuous (continuous_orbitAverage hF)).toLp (orbitAverage F)⟫_ℂ =
+      ⟪h, (memLp_of_continuous hF).toLp F⟫_ℂ := by
+  rw [inner_toLp_orbitAverage_eq_integral hF h]
+  have h3 : ∀ g : Site ds L → GaugeGroup N,
+      ⟪h, gaugeOp N ds L g ((memLp_of_continuous hF).toLp F)⟫_ℂ =
+        ⟪h, (memLp_of_continuous hF).toLp F⟫_ℂ := fun g => by
+    exact (gaugeOp N ds L g).inner_map_map _ _
+  simp_rw [h3]
+  simp
+
+/-- Mutant 2's statement is false (kernel-checked) at `SU(2)`, `(ZMod 1)^1`. -/
+theorem mutant_no_invariance_false :
+    ¬ ∀ (F : Slice 2 1 1 → ℂ) (hF : Continuous F) (h : State 2 1 1),
+      ⟪h, (memLp_of_continuous (continuous_orbitAverage hF)).toLp (orbitAverage F)⟫_ℂ =
+        ⟪h, (memLp_of_continuous hF).toLp F⟫_ℂ := by
+  intro H
+  apply inner_linkEntry_fluctuation_ne_zero (originLink (L := 1) (show 0 < 1 by norm_num))
+  rw [inner_sub_right, H _ (continuous_linkEntryFn _), sub_eq_zero]
+  rfl
+
+/-! ### Mutant 3: the real identity with the average deleted (`gaugeAverage F` replaced by `F`).
+False for `SU(3)` on `(ZMod 2)^1`: the link-trace state is real, continuous and not invariant. -/
+theorem mutant_real_identity_false :
+    ¬ ∀ (F : Slice 3 1 2 → ℝ) (hF : Continuous F),
+      gaugeProjection 3 1 2
+          ((memLp_of_continuous (Complex.continuous_ofReal.comp hF)).toLp fun U => (F U : ℂ)) =
+        (memLp_of_continuous (Complex.continuous_ofReal.comp hF)).toLp fun U => (F U : ℂ) := by
+  intro H
+  have hc : Continuous fun U : Slice 3 1 2 => normalizedTrace (U (originLink (by norm_num))) :=
+    continuous_normalizedTrace.comp (continuous_apply _)
+  have hm := Submodule.starProjection_apply_mem (gaugeInvariantSubspace 3 1 2)
+    ((memLp_of_continuous (Complex.continuous_ofReal.comp hc)).toLp
+      fun U => (normalizedTrace (U (originLink (by norm_num))) : ℂ))
+  change gaugeProjection 3 1 2 _ ∈ _ at hm
+  rw [H _ hc] at hm
+  exact linkTraceState_not_mem_gaugeInvariantSubspace (N := 3) (L := 2) (by norm_num)
+    (show 0 < 1 by norm_num) (le_refl 2) hm
+
+/-! ### Live-checker control: a planted false statement must fail. -/
+example : (1 : ℕ) = 2 := rfl
+
+#print axioms mutant_dirac_false
+#print axioms mutant_no_invariance_false
+#print axioms mutant_real_identity_false
+
+end PhysProof.WilsonGaugeProjectionAverageMutants
