@@ -1,0 +1,993 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-19T06:50:33+00:00",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-review-w3-validation-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5), assembled by Claude Code loop integrator (Opus 5.5)",
+  "base_revision": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+  "shard": "w3-validation",
+  "scope": "Shard w3-validation (seat Claude, Claude Code worker (Opus 5.5)): glossary coverage review of the eight wave-3 Validation modules that scripts/check-glossary-coverage.py reports as new-module-review: PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean, PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean, PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean, PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean, PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean, PhysProof/Validation/SATPopperCellBinomial.lean, PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean and PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean. Each was read in full, header first, read-only in the wave-3 integration tree /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD ec9d45d7cbc0d5b4ee29d612722ffb40fb278f57 ('Root imports and omnibus entries for the 25 wave-3 modules'), whose merge base with main was main itself (32349eeb49b8e6375816212c25c4d83c99e59c99) when the review ran; main has since advanced to 2bba46ffd ('Wave-3 integration receipt: 33 verified tasks landed at ec9d45d7c'), which has ec9d45d7c as parent and adds only META/claude-integration-2026-11-19/README.md, so the eight files are now on main, byte-identical to the reviewed ones (git rev-parse main:path equals HEAD:path for all eight). None of the eight was on 32349eeb4. On the first-parent line they arrived in merges 7cfc174da (BoseEinsteinIntegrals), 08d5b0617 (AlphaFromElectronGMinus2), e259d9fc5 (PositroniumOrderAlphaFour), 3887522a4 (MuonicHydrogenRadialSuperposition), c80fc8770 (PPNLightDeflectionIntegral), 38b25dbb3 (SATPopperCellBinomial), 3b2263550 (AluminumPippardPenetration) and ef1082b48 (CKMVudFromNeutronLifetime), and ec9d45d7c added their root imports and the omnibus entries for their TestablePrediction instances. git diff 32349eeb4..HEAD and git diff main..HEAD are both empty for dashboard/src/data/glossary-entries.json, dashboard/src/data/glossary-coverage.json, scripts/check-glossary-coverage.py, docs/DASHBOARD-GLOSSARY.md and META/glossary-new-concepts-2026-11-16, and git status shows no change in those paths or under PhysProof/Validation; the working copy's uncommitted changes are generated reports at the root and untracked node_modules. sha256 and line counts come from sha256sum and wc -l in that tree. Concepts were chosen against glossary-entries.json (637 entries) and the 33 entry ids in META/glossary-new-concepts-2026-11-16/*/entries/*.json, none of which is applied yet. The assert_pure_kernel counts come from grep over the source. This is a review of the vocabulary each module needs, not a build, a kernel replay or an axiom census: the guard lines were read, not run. After an independent audit the shard was repaired and re-checked read-only at the same HEAD, and the hashes, line counts, checker findings and cited source lines were confirmed again. Nothing was written to the repository, and no git write, lake, lean or make was run. Besides reading files and read-only git queries, the only command was python3 -I scripts/check-glossary-coverage.py --json, run read-only with no --output, once for the review and once for the re-check, with stdout going to a scratchpad file outside the tree.",
+  "baseline": {
+    "checker": "python3 scripts/check-glossary-coverage.py --json",
+    "hard_findings_at_wave3_landing": 55,
+    "hard_findings_by_code": {
+      "new-module-review": 55
+    },
+    "shard_new_modules": 8
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean",
+      "sha256": "b374d40857800c81465daf5c138e53085ad49a8da8f7b29edaeba8bc3303a4ab",
+      "lines": 966,
+      "required_concepts": [
+        "riemann-zeta",
+        "tsum-summable",
+        "bochner-integral",
+        "fundamental-constants",
+        "codata",
+        "measurement-struct",
+        "planck-2018",
+        "validation-as-proof",
+        "kernel-pure"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "bose-einstein-distribution",
+        "mellin-transform",
+        "gamma-function",
+        "blackbody-radiation",
+        "debye-model",
+        "bose-einstein-condensation",
+        "thermal-de-broglie-wavelength",
+        "baryon-to-photon-ratio"
+      ],
+      "coverage_rationale": "Proves through Mathlib's hasSum_mellin on the geometric series that, for every complex s with 1 < Re s, the Mellin transform of the Bose-Einstein occupation 1/(e^t - 1) is Complex.Gamma s times riemannZeta s, and that the transform of e^t/(e^t - 1)^2 is Gamma(s) zeta(s - 1) for 2 < Re s; kernel-checked controls (every theorem, 45 of 45, carries assert_pure_kernel) show that 1/(e^t - 1) is not integrable on (0, infinity), that the identity fails at s = 1, where Lean's Bochner integral is 0 and Mathlib's Gamma(1) zeta(1) = (gamma - log 4 pi)/2 is not, and that the mutant Gamma(3/2) = 1 is false. The specialisations give (sqrt(pi)/2) zeta(3/2) with the in-tree HeliumIdealBoseMiss.zetaThreeHalves, so idealBoseTc_iff_degeneracy holds with zeta(3/2) replaced by (2/sqrt(pi)) times that integral for positive k_B, m, n and T, then 2 zeta(3) with the in-tree Apery constant, pi^4/15, and 9 times 4 pi^4/15 = 12 pi^4/5, so 9 times the Debye integral times (T/Theta_D)^3 equals pi^4 times cm_classics_w5_debyeT3Factor T Theta_D = (12/5)(T/Theta_D)^3 for all rational T and Theta_D. With SI-exact h, k_B and c, the photon density (2 zeta(3)/pi^2)(k_B T/hbar c)^3 lies in [410.4, 411.1] cm^-3 for every T in the encoded CMB interval [2.7249, 2.7261] K (cmb_temperature, Fixsen 2009), sigma = 2 pi^5 k_B^4/(15 h^3 c^2) lies in (5.670374419, 5.670374420) x 10^-8 W m^-2 K^-4, and at 2.7255 K the coefficient 10^10 rho_crit,100/(m_p n_gamma) lies in (273.41, 273.42), so the 273.9 that bbnEta10 cites exceeds it by 0.17-0.18 % of 273.9, with G equal to the in-tree CODATA 2022 record and m_p within 10^-8 MeV of it. Only the integrals are derived: the photon and Debye densities of states with the cited Debye factor 9, the radiance-to-flux factor pi, the thermodynamic limit, the condensation criterion, the T -> 0 Debye limit and the Friedmann critical density with m_p as the mass per baryon are cited, G and m_p are central values without uncertainties, the 0.17-0.18 % gap is reported and not explained, and no Measurement or TestablePrediction instance is added."
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
+      "sha256": "93e36e9cd411e6ec6b2e8504899cae66f4eae673e8ec619da643a480eeb3b06c",
+      "lines": 1132,
+      "required_concepts": [
+        "fine-structure-constant",
+        "codata",
+        "measurement-struct",
+        "validation-as-proof",
+        "kernel-pure"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "anomalous-magnetic-moment",
+        "perturbative-loop-expansion",
+        "intermediate-value-theorem",
+        "input-box-enclosure"
+      ],
+      "coverage_rationale": "Writes the truncated QED series a_e = c0 + x/2 + c2 x^2 + c3 x^3 + c4 x^4 + c5 x^5 in x = alpha/pi and proves it strictly increasing on [0, 1/100] whenever |c2| <= 1, |c3| <= 2, |c4| <= 2 and |c5| <= 10, so that for c0 < a < c0 + 0.0048 the intermediate value theorem gives exactly one root in (0, 1/100); controls show that c2 = -50 breaks monotonicity and that the two-loop equation has a second root in [1, 2]. For every a in the 1 sigma interval of the Fan et al. 2023 measurement it brackets 1/(pi x): Schwinger's term alone gives (137.2436888, 137.2436890), outside [137.03, 137.04]; two loops with the in-tree Petermann-Sommerfield closed form, bracketed here to 1.7 x 10^-9, give (137.0342530, 137.0342532); adding the Laporta-Remiddi closed form gives (137.0360051, 137.0360052), more than 5.9 x 10^-6 above CODATA 2022's 1 sigma interval; and adding the cited four-loop, five-loop, mass-dependent, hadronic and electroweak numbers gives (137.03599914, 137.03599919), outside CODATA 2018's interval, inside CODATA 2022's at the lower edge of the a interval and below it at the upper edge, with the CODATA 2018 exclusion and the lower-edge inclusion also proved for Volkov's five-loop number. Kernel-checked controls (every theorem, 35 of 35, carries assert_pure_kernel) show that dropping the four-loop, the five-loop, the hadronic, all mass-dependent or only the muon mass-dependent terms moves the root off CODATA 2022 for every a in the interval, that without the tau terms or the electroweak term the lower-edge root stays inside it, and akn2019_inversion_reproduced, a transcription check, puts the root at the Harvard 2008 value in (137.0359991485, 137.0359991510), around AKN 2019's published 137.0359991496. That the closed forms are the two- and three-loop diagram sums is cited, the higher-order and non-QED coefficients are transcribed central values with no uncertainties carried, only the measurement's 1 sigma interval is propagated, and the overlap with CODATA 2022 is a consistency check because that adjustment uses the Fan 2023 datum."
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "sha256": "2022c78d3b1a7ce2133b7ddf170655f31e160111d0b4a2afcc5e0bf3045d7306",
+      "lines": 661,
+      "required_concepts": [
+        "fine-structure-constant",
+        "codata",
+        "measurement-struct",
+        "testable-prediction-class",
+        "consistent-with",
+        "falsifier",
+        "empirical-slack",
+        "validation-as-proof",
+        "kernel-pure"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "positronium",
+        "breit-pauli-hamiltonian",
+        "hydrogen-like-bound-state",
+        "rydberg-constant",
+        "perturbative-loop-expansion"
+      ],
+      "coverage_rationale": "Takes the O(m alpha^4) energy of a positronium nS level, (1/n^3)(11/(64n) - 1/2 + (7/12) delta_S1) in units of m alpha^4, from Czarnecki, Melnikov and Yelkhovsky 1999, and proves for every n that it equals their spin-averaged-plus-hyperfine form and that six named Breit-Pauli and annihilation contributions add up to it, with the annihilation term zero in the singlet; the six rational expectation values were checked outside the kernel for n = 1 to 6 only. With m alpha^4 c^2/h = 2 R_inf c alpha^2 from the in-tree CODATA 2018 R_inf c and the CODATA 2022 alpha, the 1^3S_1-2^3S_1 coefficient -719/3072 puts the prediction nu_4 in (1 233 608 729.520, 1 233 608 729.521) MHz, and the Fee 1993 datum lies 1513.120-1513.121 MHz below it, a residual 55-56 times smaller than the in-tree Bohr value's and 0.5-0.6 of m alpha^5 c^2/h. PositroniumOrderAlpha4Test registers a literal band locked inside nu_4(1 +- 2 x 10^-6), which contains the Fee interval, as does nu_4(1 +- 3 x 10^-5), the tolerance at which the Bohr value is refuted, while nu_4(1 +- 10^-6) is refuted with a modus-tollens wrapper, the prediction without the annihilation term is refuted at 3 x 10^-5, and the cited CMY total theory lies 5.78 MHz above the datum, within 2 sigma (every theorem, 18 of 18, carries assert_pure_kernel). The level formula, the operator forms and their expectation values are cited physics, not derived from QED in the kernel; the 2 x 10^-6 band is slack by design at the size of the omitted order; no input uncertainty is propagated; and the CMY total was computed with older inputs."
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
+      "sha256": "62b9a89c4397a9492d0ab6d97adff387d191ba605a848ec25c78ce1aa035d46c",
+      "lines": 1392,
+      "required_concepts": [
+        "measure-theory",
+        "bochner-integral",
+        "deriv-fderiv",
+        "filter-tendsto",
+        "coulomb-hamiltonian",
+        "reduced-mass",
+        "fine-structure-constant",
+        "validation-as-proof",
+        "kernel-pure"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "first-order-perturbation-theory",
+        "hydrogen-like-bound-state",
+        "proton-charge-radius",
+        "lamb-shift",
+        "fubini-tonelli",
+        "almost-everywhere"
+      ],
+      "coverage_rationale": "Models a spherical proton as a finite measure nu on shell radii whose potential dent is defined as the nu-superposition of shell dents (1/r - 1/s) 1_{r<s}, a modelling input not derived from Poisson's equation, and proves by Tonelli that for every finite nu with nu-a.e. nonnegative support and finite integral of s^2 the moment of 4 pi r^2 times the dent over (0, infinity) is (2 pi/3) times that integral; a Dirac mass at radius -1 refutes the law without the support condition, the uniform ball recovers the parent's ball identity for R > 0, and the exponential proton has <r^2> = 12 a^2. It proves with deriv that r e^{-r/(2a)} solves the l = 1 radial Coulomb equation at E = -alpha^2 m/8 for m != 0 and r != 0 and vanishes only at r = 0 (the l = 0 equation fails), and that for a, s > 0 its overlap with one shell lies between e^{-s/a}(pi/5)s^4 and (pi/5)s^4, so divided by s^2 it tends to 0 as s -> 0+, while the 2S overlap divided by s^2 stays at least 0.99 times 8 pi/3 for 0 < s <= 0.003a. For finite nu supported in [0, R], the first-order shifts with the parent's encoded constants satisfy 0.99 c0 S <= Delta E_2S <= c0 S, with S the integral of s^2, when R <= 0.004 a_mu (about 1.14 fm), and 0 <= Delta E_2P <= ((R/a_mu)^2/40) c0 S for every R, so a uniformly charged proton with the central extracted rms radius has its 2S shift in [0.99, 1] c0 r_p^2 and its 2P shift below 2 x 10^-6 meV (every theorem, 57 of 57, and the one instance carry assert_pure_kernel). First-order perturbation theory is the definition of a shift, the 2P statements are non-relativistic and identify the 2P state only by its equation, energy and lack of a radial node, sign-changing charge densities and the exponential proton's first-order shift are not covered, and the numbers use the parent's central extracted r_p, which rests on cited Lamb-shift theory coefficients."
+    },
+    {
+      "path": "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean",
+      "sha256": "013173f6e33212125b8614ba2781ea6c75e82820071ee44dfd450af55e9a1ade",
+      "lines": 740,
+      "required_concepts": [
+        "general-relativity",
+        "bochner-integral",
+        "deriv-fderiv",
+        "filter-tendsto",
+        "measurement-struct",
+        "fundamental-constants",
+        "codata",
+        "validation-as-proof",
+        "kernel-pure"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "ppn-formalism",
+        "gravitational-light-deflection",
+        "brans-dicke-theory",
+        "schwarzschild-metric",
+        "landau-notation",
+        "junk-value"
+      ],
+      "coverage_rationale": "Proves with Mathlib's whole-line fundamental theorem of calculus that the integral over the real line of b/(b^2 + z^2)^{3/2} is 2/b for every b != 0 (the half-line z > 0 gives 1/b), computes dU/db = -M b/(b^2 + z^2)^{3/2} for U = M/sqrt(b^2 + z^2) as a derivative, and evaluates the cited weak-field eikonal formula alpha = (1 + gamma) times the integral of -dU/db, encoded as a definition, to 2(1 + gamma)M/b = (4M/b) ppnShapiroFactor(gamma - 1) for all real gamma and M and every b != 0: gamma = 1 gives 4M/b, gamma = 0 half of it, every gamma admitted by the isotropic Schwarzschild little-o expansion 4M/b, and the cited Brans-Dicke gamma(omega) bends less than GR for omega > -2, M > 0, b > 0. For M != 0 and b != 0 the image of the encoded Cassini gamma interval [0.999998, 1.000044] under alpha(gamma)/alpha(1) is exactly [1 - 10^-6, 1 + 2.2 x 10^-5], and from the in-tree GM_sun, c and R_sun the solar-limb deflection lies in (1.75118, 1.75120) arcseconds at gamma = 1, in (1.75118, 1.75123) over the Cassini interval and in (0.87559, 0.87560) at gamma = 0, while G M_sun over CODATA 2022's 1 sigma interval of G gives (1.75167, 1.75175) because the in-tree M_sun = 1.989 x 10^30 kg lies above GM_sun/G, which an example bounds in (1.988, 1.9885) x 10^30 kg. Kernel-checked controls (every theorem, 35 of 35, carries assert_pure_kernel) show that the whole-line integral is not the one-sided value, that the window statement fails at M = 0, where the ratio is Lean's 0/0 = 0, that gamma = 0 and its ratio 1/2 lie outside the Cassini interval and window, and that the work item's wider window was not sharp. The eikonal formula, the straight unperturbed path, the point-mass potential and linear order in U are cited approximations, not derived from a null geodesic; the kernel integral fixes only the normalisation 4M/b, while the gamma dependence is the cited formula's prefactor; and no deflection measurement is encoded, so nothing is compared with the 1919 or VLBI data and no TestablePrediction instance is added."
+    },
+    {
+      "path": "PhysProof/Validation/SATPopperCellBinomial.lean",
+      "sha256": "6d368cfe6e67ac2a27edf7b4d97e26f2bb8eba5d56420b34017b92de36e5a48c",
+      "lines": 949,
+      "required_concepts": [
+        "sat",
+        "phase-transition",
+        "finset-fintype",
+        "probability-expectation",
+        "falsifiability",
+        "testable-prediction-class",
+        "measurement-struct",
+        "consistent-with",
+        "validation-as-proof",
+        "kernel-pure"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "union-bound",
+        "markov-inequality",
+        "binomial-distribution",
+        "independence-product-measure",
+        "prediction-interval",
+        "junk-value"
+      ],
+      "coverage_rationale": "Treats N independent uniform draws from a finite type A as one uniform point of Fin N -> A, so sample probabilities are ratios of Finset cardinalities, and proves for every finite A, every subset S of A and every N that exactly |A|^N - (|A| - |S|)^N tuples hit S (hit fraction 1 - (1 - |S|/|A|)^N, the empty type included through the rationals' x/0 = 0), that 1 - (1 - p)^N <= N p for every p <= 2 (Bernoulli, so the hit fraction is at most N|S|/|A|), and that at most C(N,k)|S|^k |A|^(N-k) tuples hit S at least k times. With S = RandomSAT.satisfiable 60 420, the probability that 200 model-W formulas contain a satisfiable one is exactly 1 - (1 - satProb 60 420)^200 and below 10^-3 (through satProb_le and first_moment_n60_alpha7), the probability of at least k satisfiable ones is at most E^k for every k and hence at most E/k for k >= 1, with E = 200 2^60 (7/8)^420 (the inequality sat3_markov_falsifier cited, proved as a union bound without invoking Markov's inequality), and at (60, 330) the probability of at least 45 is at most C(200,45) 0.085^45 < 10^-3. Sat3PopperCellTest registers the alpha = 7 count 0 +- 0 against [0, 0.999], which a count leaves exactly when some sampled formula is satisfiable, and Sat3TailBandN60A55Test registers the alpha = 5.5 count 0 +- 0 against [0, 44] rather than the expectation band [0, 16.81]; controls (every theorem, 41 of 41, and the six defs carry assert_pure_kernel) show that the 10^-4 level is not certified, that no band [0, K] with K <= 43 is certified at 10^-3 with the constant 0.085, that Bernoulli fails at p = 4, N = 3, and that the union bound is strict at |A| = 2, |S| = 1, N = 2. The probabilities are model-W ceilings, not the exact chance; that scripts/sat-hardness.py draws iid model-W formulas and that its DPLL solver is correct are empirical assumptions; the finite counting model is not connected to Mathlib's measure theory; and nothing here bears on P versus NP."
+    },
+    {
+      "path": "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean",
+      "sha256": "23380e90bb35487c5c66da1536e415fae5495ade4dd16275a566f0a7601c74ca",
+      "lines": 1461,
+      "required_concepts": [
+        "superconductivity",
+        "codata",
+        "fundamental-constants",
+        "measurement-struct",
+        "testable-prediction-class",
+        "bochner-integral",
+        "validation-as-proof",
+        "kernel-pure"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "london-penetration-depth",
+        "pippard-nonlocal-electrodynamics",
+        "bcs-coherence-length",
+        "free-electron-model",
+        "input-box-enclosure"
+      ],
+      "coverage_rationale": "Evaluates the local London depth lambda_L^2 = m_e/(mu_0 n e^2) of free-electron aluminium from the CODATA 2022 m_e and mu_0, the SI-exact e and the cited n = 18.06 x 10^28 m^-3, proving lambda_L in (12.504, 12.505) nm and lambda_L < 30 nm for every n >= 3.2 x 10^28 m^-3, below the cited [30, 70] nm band of LondonPenetrationAlTest and the recorded [45, 55] nm interval of london_penetration_al, which the header reads as aluminium's bulk effective (nonlocal) depth, so the miss does not refute the record; at 3.1 x 10^28 m^-3 the local depth is inside the band. It proves that the integral of x/(x^3 + 1) over (0, infinity) is 2 pi/(3 sqrt 3) and that of ln(1 + x^-3) is 2 pi/sqrt 3, so the cited Reuter-Sondheimer specular and diffuse depth formulas applied to the cited large-q Pippard tail 3 pi/(4 xi L q) give lambda^3 = c xi L with c = (8/9)^3 sqrt 3/(2 pi) and sqrt 3/(2 pi) for every xi, L > 0, the specular depth being 8/9 of the diffuse one; for every xi_0 in the [1500, 1700] nm interval of aluminum_coherence_length and every c between the two, each real cube-law solution lies in [35.6, 42] nm, inside the band and below 45 nm, exactly one exists, and lambda/lambda_L lies in (2.8, 3.4) with lambda/xi_0 < 0.03. Since xi_0 lambda_L^2 does not depend on the carrier mass when both inputs use one mass (proved), the all-free-electron pair with xi_0 in [2350, 2370] nm gives diffuse solutions in [46.6, 46.8] nm, inside the recorded interval, and specular ones in [41.4, 41.6] nm, below it; controls (every theorem, 67 of 67, carries assert_pure_kernel) show that lambda <= 42 fails at xi_0 = 2000 nm, that the double-counted (9/8)^3 coefficient puts every solution in [45, 47.1] nm, and that the in-tree literal lambda_L = 16 nm puts the diffuse solution in [47, 49.4] nm and the specular one in [42, 43.9] nm. The London, Pippard, BCS and Reuter-Sondheimer formulas and the replacement of the kernel by its large-q tail are cited, not derived; which surface convention fits, partial specularity, finite temperature and band-structure corrections are not decided; the inputs carry no uncertainties; and no TestablePrediction instance and no agreement with the measurement is claimed."
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
+      "sha256": "e7ff0a5fd112d4ce1b51d697c648e438f0660b651dc4001d07e7d35c0630cb75",
+      "lines": 790,
+      "required_concepts": [
+        "measurement-struct",
+        "testable-prediction-class",
+        "consistent-with",
+        "pdg",
+        "experimental-tension",
+        "empirical-slack",
+        "validation-omnibus",
+        "validation-as-proof",
+        "kernel-pure"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "ckm-matrix",
+        "fermi-constant",
+        "axial-vector-coupling",
+        "decay-width",
+        "input-box-enclosure",
+        "perturbative-loop-expansion"
+      ],
+      "coverage_rationale": "Inverts the cited neutron-decay master formula of NeutronLifetimeMasterFormula as |V_ud| = sqrt(K/(f(1 + RC) tau_n (1 + 3 lambda^2))) with the same kernel-bracketed K = 2 pi^3 hbar/(G_F^2 m_e^5), proving both round trips for positive f, 1 + RC and tau_n (and positive V), that this is the only non-negative V giving lifetime tau_n (-V also does), and that only lambda^2 enters. For every (f, RC, tau_n, lambda) in TauBox (f in [1.6886, 1.6888], the Seng et al. dispersive RC in [0.03970, 0.04014], tau_n in the PDG 2024 interval [877.9, 878.9] s, lambda in [-1.2767, -1.2741]) the value lies in [0.9731, 0.9757], and in [0.9731, 0.9759] with RC widened to [0.03915, 0.04014] to cover Czarnecki-Marciano-Sirlin 2019; corner brackets show the band cannot be narrowed to [0.97314, 0.9757] or [0.9731, 0.97560], the central inputs give [0.97437, 0.97438], and CKMVudNeutronTest registers the PDG 2022 global-fit 0.97435 +- 0.00016 as consistent with the band, more than 0.001 inside each edge, with the direct superallowed 0.97373 +- 0.00031 also inside. Controls (every theorem, 41 of 41, carries assert_pure_kernel) put |V_ud| outside the band without RC, with the pre-2002 lambda and with the NIST beam lifetime 887.7 s, each at the central values of the other inputs; every tau_n >= 885.45 s with f, RC and lambda in the wider ranges gives at most 0.9717, which covers the beam's lower one-deviation edge of about 885.4528 s, and the threshold cannot be lowered to 885.44 s. No new input is added: the master formula, f and both RC values are cited, the boxes are deterministic worst cases rather than confidence intervals, G_F and m_e enter at central values, PDG 2024 tau_n and lambda are mixed with PDG 2022 |V_ud|, input independence is cited and not checked, the band is about 16 times wider than the global-fit uncertainty, so the check is weak, and the entry tests the same relation as NeutronLifetimeMasterFormulaTest, so it is not an independent one."
+    }
+  ],
+  "missing_concepts": [
+    {
+      "proposed_id": "bose-einstein-distribution",
+      "concept": "Bose-Einstein occupation number 1/(e^x - 1) at zero chemical potential and its moment integrals, the integral of t^(s-1)/(e^t - 1) over (0, infinity) = Gamma(s) zeta(s) for Re s > 1",
+      "priority": "medium",
+      "nearest_existing": [
+        "partition-function",
+        "symmetric-antisymmetric",
+        "riemann-zeta"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean"
+      ],
+      "note": "BoseEinsteinIntegrals is built on this one function: boseIntegral_eq states its Mellin transform for every complex s with 1 < Re s, and the photon gas, the Debye phonons and the ideal-gas condensation criterion all reuse it. An entry should say that the module cites the step from Bose statistics to the integral (densities of states and the thermodynamic limit) and proves only the integral identity; and that the identity fails at s = 1, where the integrand is not integrable (boseIntegrand_one_not_integrableOn). partition-function shows only the canonical Gibbs sum."
+    },
+    {
+      "proposed_id": "mellin-transform",
+      "concept": "Mellin transform (Mathlib's mellin f s = integral over (0, infinity) of t^(s-1) f(t)) and its term-by-term evaluation of a Dirichlet-type series (hasSum_mellin)",
+      "priority": "medium",
+      "nearest_existing": [
+        "bochner-integral",
+        "riemann-zeta",
+        "analytic-continuation",
+        "characteristic-function"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean"
+      ],
+      "note": "boseIntegral_eq, debyeIntegral_eq and debyeIntegral_eq_mul_boseIntegral are stated with Mathlib's mellin, and mellin_ofReal_eq ties it to the real integral without an integrability hypothesis because both sides follow the same Bochner convention. That convention is why boseIntegral_at_one gives 0 at s = 1, so an entry should repeat the bochner-integral warning for this transform. No 2026-11-16 package or earlier shard proposes this id."
+    },
+    {
+      "proposed_id": "gamma-function",
+      "concept": "Gamma function: Gamma(s) as the Euler integral, Gamma(s + 1) = s Gamma(s), Gamma(1/2) = sqrt(pi) and Gamma(n + 1) = n!",
+      "priority": "medium",
+      "nearest_existing": [
+        "riemann-zeta",
+        "analytic-continuation",
+        "power-series",
+        "myrheim-meyer-dimension"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean"
+      ],
+      "also_proposed_by": [
+        "foundations.json"
+      ],
+      "note": "Wave 1 (foundations.json, for the Myrheim-Meyer Gamma-ratio modules) proposed this id with myrheim-meyer-dimension as its nearest entry; riemann-zeta, analytic-continuation and power-series are added here because BoseEinsteinIntegrals pairs Gamma with zeta. BoseEinsteinIntegrals uses Complex.Gamma in its headline identities and the values Gamma(3/2) = sqrt(pi)/2, Gamma(3) = 2, Gamma(4) = 6, Gamma(5) = 24, and its mutant control shows that dropping Gamma(3/2) forces pi = 4. Raised from low to medium because a third module now needs it."
+    },
+    {
+      "proposed_id": "blackbody-radiation",
+      "concept": "Blackbody (Planck) radiation: the photon number density (2 zeta(3)/pi^2)(k_B T/hbar c)^3, the energy integral pi^4/15 and the Stefan-Boltzmann constant 2 pi^5 k_B^4/(15 h^3 c^2)",
+      "priority": "medium",
+      "nearest_existing": [
+        "fundamental-constants",
+        "planck-units",
+        "planck-2018",
+        "partition-function"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean"
+      ],
+      "note": "photonNumberDensity_cmb_bracket, photonNumberDensity_cmb_central, stefanBoltzmann_eq and stefanBoltzmann_bracket evaluate these with SI-exact h, k_B and c. The module defines each quantity as a cited prefactor (two polarizations, the mode density 4 pi p^2 dp/h^3, the radiance-to-flux factor pi, the thermodynamic limit) times a kernel-evaluated integral, and an entry should keep those two parts apart. planck-units is about Planck-scale units, not Planck's radiation law."
+    },
+    {
+      "proposed_id": "debye-model",
+      "concept": "Debye model of lattice heat capacity and its low-temperature T^3 law C_V/(N k_B) = (12 pi^4/5)(T/Theta_D)^3",
+      "priority": "low",
+      "nearest_existing": [
+        "partition-function",
+        "bravais-lattice"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean"
+      ],
+      "note": "debye_lowT_prefactor proves 9 times the integral of t^4 e^t/(e^t - 1)^2 equals 12 pi^4/5, and debye_lowT_matches_debyeT3Factor shows the 12/5 literal of CondensedMatterClassicsTest's cm_classics_w5_debyeT3Factor is 9 (4 pi^4/15)/pi^4. The factor 9 (three acoustic branches normalised to 3N modes) and the T -> 0 limit are cited, and the finite-cutoff Debye function is not treated. It could be a section of a phonon or heat-capacity entry."
+    },
+    {
+      "proposed_id": "bose-einstein-condensation",
+      "concept": "Bose-Einstein condensation of an ideal (non-interacting) Bose gas: criterion n lambda_T^3 = zeta(3/2) and condensation temperature T_BEC",
+      "priority": "medium",
+      "nearest_existing": [
+        "symmetric-antisymmetric",
+        "symmetric-exterior-power",
+        "partition-function",
+        "riemann-zeta"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean"
+      ],
+      "also_proposed_by": [
+        "validation-other.json"
+      ],
+      "note": "Reused from validation-other (for HeliumIdealBoseMiss). BoseEinsteinIntegrals adds the missing link that validation-other noted: boseCriticalPhaseSpaceDensity_eq proves (2/sqrt(pi)) times the integral of sqrt(t)/(e^t - 1) equals the in-tree zeta(3/2), and idealBoseTc_iff_integral_degeneracy restates the criterion with the integral. That this integral is the critical phase-space density (density of states and thermodynamic limit) stays cited, so the entry's earlier caveat now reads: the integral is formalised, the criterion is not."
+    },
+    {
+      "proposed_id": "thermal-de-broglie-wavelength",
+      "concept": "Thermal de Broglie wavelength lambda_T = h / sqrt(2 pi m k_B T)",
+      "priority": "low",
+      "nearest_existing": [
+        "fundamental-constants",
+        "partition-function"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean"
+      ],
+      "also_proposed_by": [
+        "validation-other.json"
+      ],
+      "note": "Reused from validation-other. idealBoseTc_iff_integral_degeneracy is stated with the in-tree cm_classics_w5_thermalDeBroglieSq, as HeliumIdealBoseMiss.idealBoseTc_iff_degeneracy is. As validation-other said, it could be folded into bose-einstein-condensation."
+    },
+    {
+      "proposed_id": "baryon-to-photon-ratio",
+      "concept": "Baryon-to-photon ratio eta_10 = 10^10 n_b/n_gamma and its relation to Omega_b h^2 through the Friedmann critical density 3H^2/(8 pi G)",
+      "priority": "low",
+      "nearest_existing": [
+        "planck-2018",
+        "codata",
+        "fundamental-constants"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean"
+      ],
+      "note": "eta10Coefficient_eq, eta10Coefficient_central_bracket, eta10Coefficient_cmb_bracket and eta10Coefficient_gap_to_bbnEta10 compute the coefficient 10^10 rho_crit,100/(m_p n_gamma), show that both factors of pi cancel, and find it 0.17-0.18 % below the 273.9 that BBNDeuteriumTest's bbnEta10 cites. An entry should say that m_p as the mass per baryon and the Friedmann critical density are conventions, and that the gap is reported, not explained."
+    },
+    {
+      "proposed_id": "anomalous-magnetic-moment",
+      "concept": "Electron anomalous magnetic moment (g - 2) and its QED series in alpha/pi",
+      "priority": "high",
+      "nearest_existing": [
+        "fine-structure-constant",
+        "codata",
+        "riemann-zeta"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean"
+      ],
+      "also_proposed_by": [
+        "session-other.json",
+        "validation-particle.json",
+        "validation-polished.json"
+      ],
+      "note": "Reused from wave-1 session-other, validation-particle and validation-polished. Every headline theorem of AlphaFromElectronGMinus2 inverts the series a_e = c0 + x/2 + ... + c5 x^5 for alpha at every a_e in the Fan 2023 1 sigma interval. An entry should keep apart the closed forms evaluated in the kernel (two and three loops), the transcribed four-loop, five-loop, mass-dependent, hadronic and electroweak numbers, and the 2025 Set V revision that moves the five-loop value. Raised to high because four modules now need it."
+    },
+    {
+      "proposed_id": "perturbative-loop-expansion",
+      "concept": "Perturbative loop expansion and radiative corrections: loop order, cited coefficients, truncation (in alpha/pi, in alpha and Z alpha, or in powers of m alpha for bound states)",
+      "priority": "high",
+      "nearest_existing": [
+        "coupling-constant",
+        "renormalization-group",
+        "fine-structure-constant",
+        "omitted-correction-budget"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
+        "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+        "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle.json",
+        "validation-polished.json"
+      ],
+      "note": "Reused from validation-particle and validation-polished. AlphaFromElectronGMinus2 truncates a_e after one, two, three and five loops and shows each truncation moves the root (schwinger_only_misses, two_loop_root, three_loop_root, full_root). PositroniumOrderAlphaFour adds the bound-state expansion in m alpha^n: it evaluates O(m alpha^4) and shows the omitted O(m alpha^5) order is resolved by the datum (positronium_alpha4_not_consistent_at_1e6). CKMVudFromNeutronLifetime carries the cited total radiative correction RC, and its control drops it. As before, an entry must keep 'coefficient evaluated' apart from 'coefficient equals the diagram sum' and must say that a residual is not a bound on the truncation."
+    },
+    {
+      "proposed_id": "intermediate-value-theorem",
+      "concept": "Intermediate value theorem (with strict monotonicity for uniqueness)",
+      "priority": "low",
+      "nearest_existing": [
+        "interval-topology",
+        "filter-tendsto",
+        "deriv-fderiv"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle.json",
+        "lie-quantum.json"
+      ],
+      "note": "Reused from validation-particle and lie-quantum. aeSeries_existsUnique_root gets existence from intermediate_value_Icc and uniqueness from aeSeries_strictMonoOn, and twoLoopSeries_second_root uses intermediate_value_Icc' to show that a second root exists in [1, 2], so the domain (0, 1/100) is what selects the perturbative root."
+    },
+    {
+      "proposed_id": "input-box-enclosure",
+      "concept": "Worst-case input enclosure: universal statements over an input range or box (for example all inputs moved together to their +-k sigma edges), carried through a formula to an enclosure of the output, as opposed to a confidence interval",
+      "priority": "medium",
+      "nearest_existing": [
+        "uncertainty-multiplier",
+        "sigma-significance",
+        "measurement-struct",
+        "certified-approximation",
+        "empirical-slack"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
+        "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean",
+        "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle.json"
+      ],
+      "note": "Reused from validation-particle. CKMVudFromNeutronLifetime's TauBox and JointRCTauBox are the module's headline objects, and its header says they are deterministic worst cases, not confidence intervals. AlphaFromElectronGMinus2 states every window for every a_e in the measurement's 1 sigma interval and says theory uncertainties are not combined with it. AluminumPippardPenetration's pippard_depth_mem quantifies over the coherence-length interval and every coefficient between the specular and diffuse values."
+    },
+    {
+      "proposed_id": "positronium",
+      "concept": "Positronium (the e+ e- bound state): equal-mass reduced mass m/2, Bohr levels (3/8) R_inf c for 1S-2S, ortho/para spin states and virtual one-photon annihilation",
+      "priority": "medium",
+      "nearest_existing": [
+        "reduced-mass",
+        "coulomb-hamiltonian",
+        "finite-mass-correction",
+        "fine-structure-centroid"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean"
+      ],
+      "note": "PositroniumOrderAlphaFour is about the 1^3S_1-2^3S_1 interval throughout. Its distinctive physics, the annihilation term that hydrogen lacks, is load-bearing: positronium_annihilation_triplet_only shows it vanishes in the singlet, and positronium_alpha4_without_annihilation_refuted shows dropping it fails even the hydrogen tolerance. HydrogenLikeLadderTest, already inventoried, has the Bohr-level positronium node. reduced-mass and finite-mass-correction describe hydrogen, not equal masses."
+    },
+    {
+      "proposed_id": "breit-pauli-hamiltonian",
+      "concept": "Breit-Pauli Hamiltonian: the order (Z alpha)^2 relativistic, Darwin, orbit-orbit (retardation) and spin-spin (Fermi contact) corrections to Coulomb levels",
+      "priority": "low",
+      "nearest_existing": [
+        "hamiltonian",
+        "coulomb-hamiltonian",
+        "fine-structure-centroid"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean"
+      ],
+      "note": "positroniumSAlpha4_breit_decomposition checks that six named contributions (kinetic, Darwin, orbit-orbit, the two annihilation parts and Fermi contact) add up to the cited CMY formula for every n. Their rational values are expectation values computed outside the kernel for n = 1 to 6 only, and the operator forms are neither derived nor source-checked; an entry must say both."
+    },
+    {
+      "proposed_id": "hydrogen-like-bound-state",
+      "concept": "Hydrogen-like bound states: Bohr levels, Bohr radius, radial functions and their nodes",
+      "priority": "medium",
+      "nearest_existing": [
+        "coulomb-hamiltonian",
+        "schrodinger-equation",
+        "reduced-mass",
+        "eigenvalue-eigenvector"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+        "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle.json"
+      ],
+      "note": "Reused from validation-particle (for MuonicHydrogenProtonRadius). MuonicHydrogenRadialSuperposition adds the 2P radial function r e^{-r/(2a)}: psi2P_radial_equation proves the l = 1 equation at E = -alpha^2 m/8, psi2P_eq_zero_iff its lack of a radial node, and psi2P_not_l0_solution that the centrifugal term is needed; completeness of the Coulomb spectrum is not proved. PositroniumOrderAlphaFour uses the Bohr value (3/8) R_inf c and Coulomb nS wavefunctions (outside the kernel). Raised from low to medium."
+    },
+    {
+      "proposed_id": "rydberg-constant",
+      "concept": "Rydberg constant R_inf = alpha^2 m_e c/(2h) and the frequency unit R_inf c, with m_e c^2/h = 2 R_inf c/alpha^2",
+      "priority": "low",
+      "nearest_existing": [
+        "codata",
+        "fundamental-constants",
+        "fine-structure-constant"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean"
+      ],
+      "also_proposed_by": [
+        "validation-polished.json"
+      ],
+      "note": "Reused from validation-polished. positroniumMAlpha4_Hz is m alpha^4 c^2/h = 2 R_inf c alpha^2, written from the in-tree CODATA 2018 rydbergFrequency with the CODATA 2022 alpha; the module header estimates the effect of using the CODATA 2022 R_inf c instead at about 0.3 kHz."
+    },
+    {
+      "proposed_id": "first-order-perturbation-theory",
+      "concept": "First-order (Rayleigh-Schrodinger) perturbation theory: Delta E = <psi|delta V|psi>",
+      "priority": "medium",
+      "nearest_existing": [
+        "eigenvalue-eigenvector",
+        "hamiltonian",
+        "coulomb-hamiltonian"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle.json"
+      ],
+      "note": "Reused from validation-particle (for MuonicHydrogenProtonRadius). MuonicHydrogenRadialSuperposition defines firstOrderShift2S, firstOrderShift2P and shell2PFirstOrderShift as overlaps of the dent with the normalised density and says first-order perturbation theory is taken as the definition, not derived from a Hilbert-space formalism."
+    },
+    {
+      "proposed_id": "proton-charge-radius",
+      "concept": "Proton charge radius, the finite-size shift of S levels, and the proton-radius puzzle",
+      "priority": "medium",
+      "nearest_existing": [
+        "reduced-mass",
+        "finite-mass-correction",
+        "experimental-tension",
+        "coulomb-hamiltonian",
+        "codata"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle.json",
+        "validation-polished.json"
+      ],
+      "note": "Reused from validation-particle and validation-polished. MuonicHydrogenRadialSuperposition extends the finite-size coefficient from a shell to every nonnegative spherical distribution (radial_superposition_moment), gives the uniform-ball and exponential (dipole) proton as instances, and bounds the 2P finite-size shift; its numbers use the parent's central extracted r_p."
+    },
+    {
+      "proposed_id": "lamb-shift",
+      "concept": "Lamb shift: the 2S1/2-2P1/2 splitting of hydrogen-like atoms, built from self-energy (with the Bethe logarithm), vacuum-polarization, recoil and nuclear-size terms",
+      "priority": "medium",
+      "nearest_existing": [
+        "fine-structure-centroid",
+        "omitted-correction-budget",
+        "coulomb-hamiltonian",
+        "finite-mass-correction",
+        "reduced-mass"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle.json",
+        "validation-polished.json"
+      ],
+      "note": "Reused from validation-particle (for MuonicHydrogenProtonRadius) and validation-polished (for LambShiftRecoilTwoLoop), with validation-polished's concept text and nearest ids. MuonicHydrogenRadialSuperposition's header gives its relevance as the size dependence of the 2S-2P splitting: the first-order 2S finite-size shift lies between 0.99 and 1 times c0 times the integral of s^2 for distributions supported inside 0.004 a_mu, and the 2P shift is at most the fraction (R/a_mu)^2/40 of that leading term, so within its first-order, non-relativistic model the splitting's size dependence at this order is the 2S shift alone. The self-energy, vacuum-polarization and recoil terms are not treated here, and the parent's extracted r_p rests on cited Lamb-shift theory coefficients. Stays medium; two wave-2 modules and this one now need it."
+    },
+    {
+      "proposed_id": "fubini-tonelli",
+      "concept": "Fubini and Tonelli theorems: exchanging the order of iterated integrals, for nonnegative integrands without integrability (Tonelli, lintegral_lintegral_swap) and for integrable ones (Fubini)",
+      "priority": "medium",
+      "nearest_existing": [
+        "bochner-integral",
+        "measure-theory",
+        "ennreal"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean"
+      ],
+      "note": "superposition_weighted, the module's core theorem, swaps the r and shell-radius integrals by Tonelli on the nonnegative integrand, passing through ENNReal lower integrals; the header says a sign-changing charge density would need Fubini with an integrability hypothesis instead, which is not done. measure-theory and bochner-integral do not cover iterated integrals. Distinct from the measure-hermite proposal dominated-convergence-theorem, which exchanges a limit with an integral."
+    },
+    {
+      "proposed_id": "almost-everywhere",
+      "concept": "Almost everywhere / almost surely: a property that holds outside a null set (Mathlib's 'for almost every x with respect to mu' filter and a.e. equality), and almost-everywhere measurability",
+      "priority": "low",
+      "nearest_existing": [
+        "measure-theory",
+        "probability-expectation",
+        "bochner-integral"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean"
+      ],
+      "also_proposed_by": [
+        "measure-hermite.json"
+      ],
+      "note": "Reused from measure-hermite. The hypotheses of radial_superposition_moment, superposition_2P_bound, superposition_2S_bracket, firstOrderShift2S_bracket and firstOrderShift2P_le are nu-almost-everywhere statements about the support (for almost every s with respect to nu, 0 <= s, or s in [0, R]), and superposition_fails_for_negative_radius shows the support condition is needed."
+    },
+    {
+      "proposed_id": "ppn-formalism",
+      "concept": "Parametrized post-Newtonian (PPN) parameters gamma and beta (standard PPN gauge, weak-field expansion of g_tt and g_ij)",
+      "priority": "medium",
+      "nearest_existing": [
+        "general-relativity",
+        "metric-curvature",
+        "measurement-struct"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean"
+      ],
+      "also_proposed_by": [
+        "session-other.json",
+        "validation-other.json"
+      ],
+      "note": "Reused from wave-1 session-other and validation-other. PPNLightDeflectionIntegral is the third module: it ties the deflection ratio alpha(gamma)/alpha(1) to PrecisionGRTest's ppnShapiroFactor and pgr_s995_ppnDeflectionFactor and maps the encoded Cassini gamma interval exactly onto [1 - 10^-6, 1 + 2.2 x 10^-5]. That the gamma dependence (1 + gamma) is the cited eikonal formula's prefactor, not something the integral derives, belongs in the entry."
+    },
+    {
+      "proposed_id": "gravitational-light-deflection",
+      "concept": "Gravitational deflection of light: the weak-field angle (1 + gamma) 2GM/(c^2 b) along the unperturbed ray (4GM/(c^2 b) = 1.75 arcseconds at the solar limb in GR), and its eclipse and VLBI tests",
+      "priority": "medium",
+      "nearest_existing": [
+        "general-relativity",
+        "metric-curvature"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean"
+      ],
+      "note": "Every headline theorem of PPNLightDeflectionIntegral is about this angle: deflection_eq, deflection_gr, deflection_gamma_zero and the solar-limb brackets. An entry should say that the eikonal formula is a cited linear-order approximation along a straight path for a point mass, that only its line-of-sight integral is evaluated, and that no deflection measurement is encoded in the tree. It could be a section of ppn-formalism."
+    },
+    {
+      "proposed_id": "brans-dicke-theory",
+      "concept": "Brans-Dicke scalar-tensor gravity and its coupling omega (PPN gamma = (1 + omega)/(2 + omega), beta = 1)",
+      "priority": "low",
+      "nearest_existing": [
+        "general-relativity",
+        "coupling-constant"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean"
+      ],
+      "also_proposed_by": [
+        "validation-other.json"
+      ],
+      "note": "Reused from validation-other. bransDicke_deflection_lt_gr proves that for omega > -2, M > 0 and b > 0 the Brans-Dicke deflection is strictly below the GR value, through PPNSchwarzschildCassiniTie.bransDickeGamma_lt_one with the cited formula."
+    },
+    {
+      "proposed_id": "schwarzschild-metric",
+      "concept": "Schwarzschild metric (lapse f = 1 - 2M/r, geometric units G = c = 1) and its coordinate charts",
+      "priority": "medium",
+      "nearest_existing": [
+        "general-relativity",
+        "metric-curvature",
+        "black-hole-horizon"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean"
+      ],
+      "also_proposed_by": [
+        "quantum-gravity.json",
+        "session-other.json",
+        "validation-other.json",
+        "validation-polished.json"
+      ],
+      "note": "Reused from wave-1 quantum-gravity and session-other, validation-other and validation-polished. schwarzschild_admitted_deflection takes as hypothesis that the isotropic Schwarzschild spatial factor (1 + u/2)^4 has the PPN expansion 1 + 2 gamma u + o(u), and concludes 4M/b through SchwarzschildPPN.ppn_gamma_iff. The metric is cited, as in the other modules."
+    },
+    {
+      "proposed_id": "landau-notation",
+      "concept": "Landau asymptotic notation in Mathlib: Asymptotics.IsLittleO / IsBigO, written f =o[l] g and f =O[l] g along a filter l",
+      "priority": "medium",
+      "nearest_existing": [
+        "filter-tendsto",
+        "asymptotic-additive-constant"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean"
+      ],
+      "also_proposed_by": [
+        "validation-other.json"
+      ],
+      "note": "Reused from validation-other. The hypothesis of schwarzschild_admitted_deflection is a little-o statement along nhdsWithin 0 (Ioi 0), so PPNLightDeflectionIntegral is another module that writes =o[."
+    },
+    {
+      "proposed_id": "junk-value",
+      "concept": "Junk value (Lean totalization): division and similar total functions return a conventional value outside their intended domain, e.g. x/0 = 0 and sqrt of a negative real = 0",
+      "priority": "low",
+      "nearest_existing": [
+        "logarithm",
+        "tsum-summable",
+        "deriv-fderiv",
+        "bochner-integral"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean",
+        "PhysProof/Validation/SATPopperCellBinomial.lean"
+      ],
+      "also_proposed_by": [
+        "grid-targets.json",
+        "validation-other.json",
+        "validation-polished.json"
+      ],
+      "note": "Reused from wave-1 grid-targets, validation-other and validation-polished. In PPNLightDeflectionIntegral the control deflection_ratio_needs_mass rests on the ratio being 0/0 = 0 at M = 0, and the header notes that at b = 0 both sides of integral_impact_kernel would be 0, so b != 0 excludes only that case. In SATPopperCellBinomial hitFraction_eq and tailFraction_le need no hypotheses because the empty-type case holds under the rationals' x/0 = 0."
+    },
+    {
+      "proposed_id": "union-bound",
+      "concept": "Union bound (Boole's inequality) and Bernoulli's inequality 1 - (1 - p)^N <= N p: the probability of at least one, or at least k, of N events is at most the sum over the events, here N p and C(N,k) p^k",
+      "priority": "medium",
+      "nearest_existing": [
+        "probability-expectation",
+        "measure-theory",
+        "finset-fintype"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/SATPopperCellBinomial.lean"
+      ],
+      "note": "hitFraction_le, tailTuples_card_le, tailFraction_le and popper_tail_le_pow are union bounds over positions or k-subsets of positions, and one_sub_one_sub_pow_le is Bernoulli's inequality from Mathlib's one_add_mul_le_pow. Controls show Bernoulli fails without p <= 2 (bernoulli_needs_hypothesis) and the bound is strict in general (union_bound_strict_example). Bernoulli could be a separate entry."
+    },
+    {
+      "proposed_id": "markov-inequality",
+      "concept": "Markov's inequality P(X >= k) <= E[X]/k for a nonnegative random variable (Mathlib's MeasureTheory.mul_meas_ge_le_lintegral₀)",
+      "priority": "medium",
+      "nearest_existing": [
+        "probability-expectation",
+        "measure-theory",
+        "falsifier"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/SATPopperCellBinomial.lean"
+      ],
+      "note": "SATHardnessTest's sat3_markov_falsifier cited this step, and SATPopperCellBinomial replaces it for the alpha = 7 cell: popper_tail_le_markov_form proves the Markov-form bound E/k for k >= 1 as a union bound, without invoking Markov's inequality, in a finite counting model not connected to Mathlib's measure theory. Its header also uses Markov to explain why the alpha = 5.5 expectation band [0, 16.81] is not a prediction interval. An entry must keep 'the Markov-form inequality holds here' apart from 'Markov's inequality was applied'. Wave 1 proposed the related ids variance-chebyshev (foundations.json) and variance-and-chebyshev-inequality (freefield-b.json), so the probability-inequality ids should be reconciled together."
+    },
+    {
+      "proposed_id": "binomial-distribution",
+      "concept": "Binomial count: the number of successes among N independent trials with success probability p, and its tails",
+      "priority": "low",
+      "nearest_existing": [
+        "probability-expectation",
+        "finset-fintype"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/SATPopperCellBinomial.lean"
+      ],
+      "note": "hitCount is the number of the N draws that land in S, and hitFraction and tailFraction are its probabilities under uniform iid sampling; the module bounds the tail by C(N,k) p^k rather than computing the binomial law. Could be folded into union-bound or independence-product-measure."
+    },
+    {
+      "proposed_id": "independence-product-measure",
+      "concept": "Statistical independence of random variables (iIndepFun) and countable product measure (Measure.infinitePi)",
+      "priority": "medium",
+      "nearest_existing": [
+        "probability-expectation",
+        "measure-theory",
+        "gaussian-measure",
+        "correlation"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/SATPopperCellBinomial.lean"
+      ],
+      "also_proposed_by": [
+        "measure-hermite.json",
+        "qft-hk.json",
+        "session-other.json"
+      ],
+      "note": "Reused from measure-hermite (and wave-1 qft-hk and session-other). SATPopperCellBinomial models N independent uniform draws as one uniform point of Fin N -> A, so independence is the product structure of a finite counting measure (missTuples_card: the miss event is a product box), not iIndepFun. measure-hermite notes three overlapping wave-1 ids (this one, statistical-independence and independence-of-random-variables) that should be reconciled into one; that the session-904 sampler realises iid draws is an empirical assumption the module states."
+    },
+    {
+      "proposed_id": "prediction-interval",
+      "concept": "Prediction interval (prediction region): a band with a proved upper bound on its exit probability under a stated model, as distinct from an expectation band or a measurement's 1 sigma interval",
+      "priority": "medium",
+      "nearest_existing": [
+        "testable-prediction-class",
+        "empirical-slack",
+        "sigma-significance",
+        "falsifiability"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/SATPopperCellBinomial.lean"
+      ],
+      "note": "popper_band_exit_fraction_lt and a55_tail_band_exit_fraction_lt prove that under model W the registered bands [0, 0.999] and [0, 44] are left with probability below 10^-3, and the module does not register the alpha = 5.5 expectation band [0, 16.81], because from its ceiling 16.81 Markov's inequality certifies no useful level (arithmetic in the header, not a theorem). testable-prediction-class describes containment, not exit probability. An entry should say the level holds only under the stated model and sampling assumptions."
+    },
+    {
+      "proposed_id": "london-penetration-depth",
+      "concept": "London penetration depth lambda_L^2 = m/(mu_0 n_s e^2) (local London electrodynamics), as distinct from the measured effective penetration depth",
+      "priority": "medium",
+      "nearest_existing": [
+        "superconductivity",
+        "fundamental-constants"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean"
+      ],
+      "note": "londonDepthNm_bracket, londonDepthNm_lt_30 and londonDepthNm_misses evaluate the local free-electron depth of aluminium (12.504-12.505 nm). The module notes that the in-tree record london_penetration_al is labelled lambda_L but its 50 +- 5 nm is the bulk effective (nonlocal) depth, so an entry must keep the local London depth and the measured effective depth apart. superconductivity mentions field expulsion only in general terms."
+    },
+    {
+      "proposed_id": "pippard-nonlocal-electrodynamics",
+      "concept": "Pippard nonlocal electrodynamics of superconductors: the coherence-length kernel, its extreme-anomalous large-q tail 3 pi/(4 xi_0 lambda_L^2 q), the specular and diffuse (Reuter-Sondheimer) depth formulas and the cube law lambda^3 = c xi_0 lambda_L^2",
+      "priority": "medium",
+      "nearest_existing": [
+        "superconductivity",
+        "bochner-integral"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean"
+      ],
+      "note": "specularDepth_pippardTail_cube and diffuseDepth_pippardTail_cube derive the two coefficients from the cited depth formulas with kernel-proved integrals, and pippard_depth_mem, pippard_exists_unique and pippard_freeElectron_consistent evaluate the depth. An entry should say that the kernel, its tail, the replacement of the kernel by the tail and the depth formulas are cited, that the surface convention is not decided, and that the module's header corrects the work item's swapped specular/diffuse assignment."
+    },
+    {
+      "proposed_id": "bcs-coherence-length",
+      "concept": "BCS (Pippard) coherence length xi_0 = hbar v_F/(pi Delta_0)",
+      "priority": "low",
+      "nearest_existing": [
+        "superconductivity"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean"
+      ],
+      "note": "freeElectronCoherenceNm reuses CondensedMatterClassicsTest's cm_classics_s991_bcsCoherence, and coherence_london_product_mass_free shows that xi_0 lambda_L^2 does not depend on the carrier mass when both use one mass. The in-tree 1600 nm record is Tinkham's effective-v_F value, not this formula with free-electron v_F (about 2363 nm). Could be a section of pippard-nonlocal-electrodynamics."
+    },
+    {
+      "proposed_id": "free-electron-model",
+      "concept": "Free-electron (Drude-Sommerfeld) model of a metal: conduction-electron density n, Fermi wave vector k_F, Fermi velocity v_F = hbar k_F/m and effective mass",
+      "priority": "low",
+      "nearest_existing": [
+        "band-gap",
+        "tight-binding",
+        "bloch-theorem"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/CondensedMatter/AluminumPippardPenetration.lean"
+      ],
+      "note": "AluminumPippardPenetration takes n = 18.06 x 10^28 m^-3 (three electrons per atom, Ashcroft-Mermin) and the free-electron v_F, and its central caveat is that Tinkham's coherence length uses an effective v_F, so pairing it with the free-electron lambda_L mixes two models (coherence_london_product_mixed rescales the product by m2/m1). The existing band-structure entries do not describe the free-electron gas."
+    },
+    {
+      "proposed_id": "ckm-matrix",
+      "concept": "CKM quark-mixing matrix and |V_ud| (global fit versus direct superallowed)",
+      "priority": "medium",
+      "nearest_existing": [
+        "standard-model",
+        "fermion-generation",
+        "pdg"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle.json"
+      ],
+      "note": "Reused from validation-particle (for NeutronLifetimeMasterFormula). CKMVudFromNeutronLifetime outputs |V_ud| itself and registers the PDG 2022 global fit against its band; the direct superallowed value is a control, and the header notes that the two differ by 0.0006 and both lie inside the band."
+    },
+    {
+      "proposed_id": "fermi-constant",
+      "concept": "Fermi constant G_F (muon-decay definition)",
+      "priority": "high",
+      "nearest_existing": [
+        "standard-model",
+        "coupling-constant",
+        "pdg"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle.json"
+      ],
+      "note": "Reused from validation-particle. K = 2 pi^3 hbar/(G_F^2 m_e^5) enters vudFromLifetime and, through masterK_mem, every enclosure and control of CKMVudFromNeutronLifetime, with G_F at its central value and no uncertainty propagated."
+    },
+    {
+      "proposed_id": "axial-vector-coupling",
+      "concept": "Nucleon axial-vector coupling ratio lambda = g_A/g_V",
+      "priority": "low",
+      "nearest_existing": [
+        "standard-model",
+        "pdg"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean"
+      ],
+      "also_proposed_by": [
+        "validation-particle.json"
+      ],
+      "note": "Reused from validation-particle. vudFromLifetime_neg_lambda shows only lambda^2 enters, and vud_pre2002_gA_mem shows the pre-2002 lambda moves |V_ud| above the band."
+    },
+    {
+      "proposed_id": "decay-width",
+      "concept": "Decay width, decay rate and lifetime (tau = hbar/Gamma), with phase-space factors",
+      "priority": "medium",
+      "nearest_existing": [
+        "standard-model",
+        "pdg"
+      ],
+      "needed_by": [
+        "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean"
+      ],
+      "also_proposed_by": [
+        "session-other.json",
+        "validation-particle.json"
+      ],
+      "note": "Reused from wave-1 session-other and validation-particle. CKMVudFromNeutronLifetime reads the neutron lifetime master formula backwards, with the cited phase-space factor f."
+    }
+  ],
+  "domain_record_observations": [
+    {
+      "record": "PhysProof/Validation",
+      "observation": "Mapped. SATPopperCellBinomial sits directly in this directory, and its dashboard header gives the domain information_theory. The scope sentence ('Measurement records, interval consistency, derived-bound provenance, necessary omitted-correction budgets and aggregate registries') fits: the module registers two self-measured count rows as TestablePrediction instances and proves exit probabilities for their bands. Three of the record's terms, measurement-struct, testable-prediction-class and consistent-with, are among the module's required concepts. No new source_domains record is needed. Advisory only: if prediction-interval becomes an entry, it would be a natural term here, because the module's point is a band with a proved exit probability rather than an expectation band."
+    },
+    {
+      "record": "PhysProof/Validation/CondensedMatter",
+      "observation": "Mapped. The scope is 'Condensed-matter observations and their modeled consistency checks' and the terms are casimir-effect, quantum-hall-effect, josephson-effect and superconductivity. AluminumPippardPenetration fits and uses superconductivity. BoseEinsteinIntegrals fits only loosely and uses none of the four terms: its core is an integral identity, and three of its evaluations, the CMB photon density, the Stefan-Boltzmann constant and the BBN eta_10 coefficient, are cosmological or radiation physics, not condensed matter. No new source_domains record is needed. Advisory: bose-einstein-condensation (needed by HeliumIdealBoseMiss and BoseEinsteinIntegrals) and london-penetration-depth would be natural terms once they exist."
+    },
+    {
+      "record": "PhysProof/Validation/CosmologyGravity",
+      "observation": "Mapped. The scope is 'Cosmological and gravitational measurements with reference/model scope' and the terms are general-relativity, black-hole-horizon, planck-2018 and gw150914. PPNLightDeflectionIntegral fits and uses general-relativity, though it encodes no deflection measurement; its only Measurement records are ppn_gamma (Cassini) and gravitational_constant_scaled (CODATA 2022 G), while GM_sun, R_sun and M_sun enter as plain in-tree literals and c as the SI-exact value. No new source_domains record is needed. Advisory: validation-polished already named schwarzschild-metric (with perihelion-precession) as a natural term for this record once it exists; ppn-formalism and gravitational-light-deflection would join it. validation-other proposed ppn-formalism and schwarzschild-metric as entries but made no observation on this record."
+    },
+    {
+      "record": "PhysProof/Validation/ParticlePhysics",
+      "observation": "Mapped. The scope ('Particle measurements, Bell experiments and model-specific parameter tests, including hydrogen finite-mass input envelopes and necessary omitted-correction budgets') fits all four modules here: AlphaFromElectronGMinus2, PositroniumOrderAlphaFour, MuonicHydrogenRadialSuperposition and CKMVudFromNeutronLifetime. Two of the record's terms are used: reduced-mass (MuonicHydrogenRadialSuperposition) and experimental-tension (CKMVudFromNeutronLifetime). No new source_domains record is needed. Advisory, repeating validation-particle: the terms list does not name fine-structure-constant, measurement-struct or codata, which these four records use 3, 3 and 2 times. validation-polished's advice that lamb-shift and proton-charge-radius would be natural terms once they exist now also covers MuonicHydrogenRadialSuperposition, which needs both."
+    }
+  ],
+  "summary": "Shard w3-validation reviews 8 wave-3 Validation modules. Each was read in full, header first, read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at ec9d45d7c, which is main 32349eeb4 plus wave 3. main has since advanced to 2bba46ffd, which adds only a META README on top of ec9d45d7c, so the eight files are now on main, byte-identical to the reviewed ones. Records (wc -l): BoseEinsteinIntegrals 966, AlphaFromElectronGMinus2 1132, PositroniumOrderAlphaFour 661, MuonicHydrogenRadialSuperposition 1392, PPNLightDeflectionIntegral 740, SATPopperCellBinomial 949, AluminumPippardPenetration 1461 and CKMVudFromNeutronLifetime 790, 8091 lines in all. The sha256 values match sha256sum in that tree.\n\nRepair after an independent audit: the three low findings are fixed. The CosmologyGravity observation no longer credits validation-other with a term suggestion it did not make, and it now says that ppn_gamma and gravitational_constant_scaled are the module's only Measurement records, with GM_sun, R_sun and M_sun entering as plain literals. The scope no longer says that the eight files are absent from main. The audit's wording notes are applied to the Bose rationale (the (T/Theta_D)^3 factor), the SAT rationale (S is a subset of A), the CKM rationale (the check is weak and not independent, for separate reasons) and this summary. Its three optional additions are taken: phase-transition as a required id for SAT, lamb-shift as a missing id for Muonic, and a sentence on the wave-1 Chebyshev proposals in the markov-inequality note. Each change was re-checked in the tree.\n\nChecker: a read-only run there (--json, no --output) reports 55 hard findings, all new-module-review, and coverage.new_domains is empty; a second run in the re-check gave the same. 30 are the wave-2 modules whose records are on main in META/glossary-module-review-2026-11-19 but not yet applied to module_inventory. 8 are this shard's. The other 17 are wave-3 modules outside this shard and are not reviewed here.\n\nDirectories: the four directories, PhysProof/Validation, PhysProof/Validation/CondensedMatter, PhysProof/Validation/CosmologyGravity and PhysProof/Validation/ParticlePhysics, are all in source_domains, with every parent mapped. No directory is unmapped, so there is no separate hard finding for the integrator to record.\n\nRationales: each has 4 sentences. They run 267 to 379 words (Positronium 267, CKM 322, Alpha 330, Bose 336, Muonic 344, SAT 349, PPN 355, Aluminum 379), and the longest sentence has 130 words (the first of PPN). That is long, as in the settled shards. Each rationale names the hypotheses of the theorems it cites and ends with what is cited or not proved.\n\nRequired ids: 68 references to 29 distinct ids, all among the 637 entries. Per module the counts are 9, 5, 9, 9, 9, 10, 8 and 9. validation-as-proof (the stated convention) and kernel-pure are listed for all 8, so each module also lists 3 to 8 ids specific to its content. SAT's 8 include phase-transition, whose entry covers the first-moment bounds (satProb_le, first_moment_n60_alpha7) that its headline theorems use. kernel-pure follows validation-other and validation-polished. grep shows assert_pure_kernel on every theorem: 45/45, 35/35, 18/18, 57/57 plus the one instance, 35/35, 41/41 plus the six defs, 67/67 and 41/41. These lines were read, not run.\n\nPending: all eight lists are empty. None of the 33 ids in the unapplied 2026-11-16 packages fits; fourier-transform appears only in a Muonic docstring remark about the dipole form factor.\n\nMissing: 46 references to 40 distinct ids, with priorities 3 high, 24 medium and 13 low.\n- 17 new ids: bose-einstein-distribution, mellin-transform, blackbody-radiation, debye-model, baryon-to-photon-ratio, positronium, breit-pauli-hamiltonian, fubini-tonelli, gravitational-light-deflection, union-bound, markov-inequality, binomial-distribution, prediction-interval, london-penetration-depth, pippard-nonlocal-electrodynamics, bcs-coherence-length and free-electron-model.\n- 23 ids reused from earlier shards, each with also_proposed_by. lamb-shift, from validation-particle and validation-polished, is the one the repair adds.\n- Checks: none of the 40 exists among the entries or the package ids, every nearest_existing id exists, every needed_by list matches the module records, and every also_proposed_by list names exactly the earlier shards that propose the id.\n- Priority changes to reused ids: gamma-function and hydrogen-like-bound-state rise from low to medium, and anomalous-magnetic-moment from medium to high, because more modules now need them. gamma-function also gains riemann-zeta, analytic-continuation and power-series as nearest ids, next to wave 1's myrheim-meyer-dimension. lamb-shift stays medium.\n\nDomain observations: four, all advisory. BoseEinsteinIntegrals fits the CondensedMatter scope only loosely, and some terms could be added to the CondensedMatter, ParticlePhysics, CosmologyGravity and Validation records.\n\nIntegration: append the 8 paths to module_inventory, together with the 30 wave-2 records. I did not re-check the Node blocker on the dashboard gate that the wave-2 records mention. Nothing was written to the repository, and no git write, lake, lean or make was run.",
+  "review": {
+    "final": "PASS-after-repair",
+    "audits": [
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "low",
+            "path": "domain_record_observations[record=PhysProof/Validation/CosmologyGravity]",
+            "description": "The advisory credits two earlier shards with something neither said: \"Advisory, as validation-other and validation-polished already said: ppn-formalism and schwarzschild-metric would be natural terms once they exist\". On main, validation-other.json has a single domain observation, on PhysProof/Physics/Gravity, and makes no term suggestion for PhysProof/Validation/CosmologyGravity. ppn-formalism and schwarzschild-metric appear there only as missing_concepts. validation-polished.json's CosmologyGravity observation names schwarzschild-metric and perihelion-precession, not ppn-formalism.",
+            "fix": "Replace the last sentence of that observation with: \"Advisory: validation-polished already named schwarzschild-metric (with perihelion-precession) as a natural term for this record once it exists; ppn-formalism and gravitational-light-deflection would join it. validation-other proposed ppn-formalism and schwarzschild-metric as entries but made no observation on this record.\""
+          },
+          {
+            "severity": "low",
+            "path": "domain_record_observations[record=PhysProof/Validation/CosmologyGravity]",
+            "description": "\"its only measured inputs are the Cassini gamma and CODATA G intervals\" is false as written. The solar-limb brackets (solar_limb_deflection_bracket, _cassini_bracket, _half_deflection_bracket) take the measured GM_sun = 1.32712440018e20 m^3 s^-2, which ClassicalAndPTATest.sunGravParam_m3_s2 stores as a plain rational literal. solar_limb_deflection_from_G_mass also uses the literal M_sun = 1.989e30 kg (SolarComputeSubstrate.solarMass_kg). What is true is that ppn_gamma and gravitational_constant_scaled are the only Measurement records the module uses.",
+            "fix": "Replace \"its only measured inputs are the Cassini gamma and CODATA G intervals\" with \"its only Measurement records are ppn_gamma (Cassini) and gravitational_constant_scaled (CODATA 2022 G); GM_sun, R_sun and M_sun enter as plain in-tree literals\"."
+          },
+          {
+            "severity": "low",
+            "path": "scope",
+            "description": "Two scope claims are now stale: \"whose merge base with main is main itself (32349eeb4...)\" and \"None of the eight is on main\". main has moved to 2bba46ffd ('Wave-3 integration receipt: 33 verified tasks landed at ec9d45d7c', 2026-11-18 23:06 -0700). Its parent is ec9d45d7c, and it only adds META/claude-integration-2026-11-19/README.md. All eight files are on main now, with blobs byte-identical to the reviewed ones (git rev-parse main:path == HEAD:path for all 8). The records stay valid, but these two sentences would be false once the shard is committed.",
+            "fix": "Change the sentence to: \"...at HEAD ec9d45d7c... ('Root imports and omnibus entries for the 25 wave-3 modules'), whose merge base with main was main itself (32349eeb4) when the review ran; main has since advanced to 2bba46ffd, which has ec9d45d7c as parent and adds only META/claude-integration-2026-11-19/README.md, so the eight files are now on main, byte-identical to the reviewed ones.\" Then replace \"None of the eight is on main.\" with \"None of the eight was on 32349eeb4.\""
+          },
+          {
+            "severity": "info",
+            "path": "summary",
+            "description": "The summary paragraph on domain observations ends with \"some terms could be added to the ParticlePhysics, CosmologyGravity and Validation records\". It leaves out the CondensedMatter record, whose observation also suggests terms (bose-einstein-condensation, london-penetration-depth).",
+            "fix": "Write \"...to the CondensedMatter, ParticlePhysics, CosmologyGravity and Validation records\"."
+          },
+          {
+            "severity": "info",
+            "path": "new_modules[PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean].coverage_rationale",
+            "description": "The last clause, \"the entry tests the same relation as NeutronLifetimeMasterFormulaTest, so it is a weak check, not an independent one\", treats both qualities as coming from one cause. The header separates them. The check is weak because the band is wide (0.0026, about 16 times the global-fit uncertainty, so the direct and global-fit values both fit). It is not independent because it tests the same relation.",
+            "fix": "Reword to: \"...and the band is about 16 times wider than the global-fit uncertainty, so the check is weak, and the entry tests the same relation as NeutronLifetimeMasterFormulaTest, so it is not an independent one.\""
+          },
+          {
+            "severity": "info",
+            "path": "new_modules[PhysProof/Validation/CondensedMatter/BoseEinsteinIntegrals.lean].coverage_rationale",
+            "description": "\"9 times 4 pi^4/15 = 12 pi^4/5, which equals pi^4 times the stated 12/5 of cm_classics_w5_debyeT3Factor for all rational T and Theta_D\" leaves out the (T/Theta_D)^3 factor. debye_lowT_matches_debyeT3Factor states 9 * (integral) * (T/Theta_D)^3 = pi^4 * cm_classics_w5_debyeT3Factor T Theta_D.",
+            "fix": "Write \"...and 9 times 4 pi^4/15 = 12 pi^4/5, so 9 times the Debye integral times (T/Theta_D)^3 equals pi^4 times cm_classics_w5_debyeT3Factor T Theta_D for all rational T and Theta_D\"."
+          },
+          {
+            "severity": "info",
+            "path": "new_modules[PhysProof/Validation/SATPopperCellBinomial.lean].coverage_rationale",
+            "description": "\"every S in A\" can be read as an element of A. In the theorems S is a Finset of A, a subset; the module header writes S ⊆ A.",
+            "fix": "Replace \"every S in A\" with \"every subset S of A\"."
+          },
+          {
+            "severity": "info",
+            "path": "new_modules / missing_concepts",
+            "description": "Optional additions, none required. (a) SATPopperCellBinomial consumes the model-W first-moment bounds (satProb_le, first_moment_n60_alpha7), and the existing entry phase-transition covers them ('PhysProof proves first-moment bounds' for random 3-SAT). It could be a required id. (b) MuonicHydrogenRadialSuperposition's relevance is the size dependence of the 2S-2P splitting; the reused id lamb-shift (validation-particle, validation-polished) could go in its missing_concepts. (c) The markov-inequality note could mention the related wave-1 proposals variance-chebyshev (foundations.json) and variance-and-chebyshev-inequality (freefield-b.json), so the probability-inequality ids are reconciled together.",
+            "fix": "Optional: add phase-transition to SAT's required_concepts, add lamb-shift (also_proposed_by validation-particle.json, validation-polished.json) to Muonic's missing_concepts, and add one sentence on the Chebyshev proposals to the markov-inequality note."
+          }
+        ],
+        "summary": "Audited read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at ec9d45d7c. Nothing was written to the repo; the only command beyond reading was the glossary checker with --json, stdout to the scratchpad. Verdict: FIX-NEEDED, for three low issues in the domain observations and the scope.\n\nChecks that passed:\n- **Hashes and line counts:** all 8 sha256 values and wc -l counts match (8091 lines in all). git status is clean in PhysProof/Validation and the glossary paths. The arrival merges named in the scope are confirmed (each file has a single first-parent commit), and ec9d45d7c adds the 8 root imports and omnibus entries for PositroniumOrderAlpha4Test, Sat3PopperCellTest, Sat3TailBandN60A55Test and CKMVudNeutronTest.\n- **Coverage:** every module is covered exactly once.\n- **Required ids:** all 28 distinct ids (67 references) exist among the 637 entries. Per-module counts 9/5/9/9/9/9/8/9 are correct. All pending lists are empty, and that is right: none of the 33 package ids fits; fourier-transform appears only in a Muonic docstring remark.\n- **Missing ids:** 39 distinct ids, 45 references; priorities 3 high, 23 medium, 13 low. None of the 39 exists as an entry or package id. Every nearest_existing id exists, and every needed_by list matches the module records. The 22 also_proposed_by lists match the earlier shards exactly, and the 17 new ids appear in no earlier shard. The priority raises are confirmed: gamma-function low to medium, hydrogen-like-bound-state low to medium, anomalous-magnetic-moment medium to high.\n- **assert_pure_kernel guards:** each module's guard names match its theorem names one for one: 45, 35, 18, 57 plus the ballShells instance, 35, 41 plus the six defs, 67 and 41. Instances and defs are covered where the rationales say so.\n- **Rationales:** each of the eight was checked against the theorem statements and their hypotheses: complex s with 1 < Re s and 2 < Re s; the coefficient bounds and (0, 1/100); nu-a.e. support and finite second moment; m != 0 and r != 0; b != 0 and M != 0; the TauBox and JointRCTauBox ranges; tau >= 885.45 s; the coherence interval and the coefficient range; p <= 2. The numerical brackets and the control statements also match. None claims more than the theorems prove, and each ends with what is cited.\n- **Summary numbers:** 4 sentences per rationale, 267 to 379 words, longest sentence 130 words (the first of PPN). The checker reports 55 new-module-review findings: 30 wave-2, these 8, and the 17 listed outside the shard; new_domains is empty. All four directories are mapped in source_domains, so no directory is unmapped.\n\nLow issues:\n1. The CosmologyGravity observation says validation-other and validation-polished suggested ppn-formalism and schwarzschild-metric as terms for this record. validation-other made no observation on this record, and validation-polished named schwarzschild-metric and perihelion-precession, not ppn-formalism.\n2. The same observation calls the Cassini gamma and CODATA G intervals PPN's \"only measured inputs\". GM_sun is a measured value the module uses, stored as a plain rational literal; the accurate statement is that these are its only Measurement records.\n3. The scope's \"merge base with main is main itself\" and \"None of the eight is on main\" became false when main advanced to 2bba46ffd (parent ec9d45d7c, which adds only a META README). The eight files are now on main, byte-identical to the ones reviewed.\n\nThe info items are wording fixes and optional additions; the issues list gives the exact replacement text for each."
+      },
+      {
+        "verdict": "PASS",
+        "issues": [
+          {
+            "severity": "info",
+            "path": "missing_concepts[perturbative-loop-expansion].nearest_existing",
+            "description": "This id is reused from validation-particle and validation-polished, and both of those shards list coupling-unification (which exists) among the nearest ids. This shard drops it without saying so. The summary does disclose the nearest-id change for gamma-function, so a reader could assume no other reused id changed. junk-value and decay-width also carry one earlier shard's list and not the other's (validation-polished rather than validation-other; validation-particle rather than session-other). That is harmless, because nearest_existing is advisory.",
+            "fix": "Optional: add coupling-unification back to perturbative-loop-expansion's nearest_existing, or add a clause to the note saying it was dropped, so the integrator can merge the three proposals without guessing."
+          },
+          {
+            "severity": "info",
+            "path": "new_modules[SATPopperCellBinomial].coverage_rationale",
+            "description": "Sentence 2 says the probability is 'exactly 1 - (1 - satProb 60 420)^200'. Sentence 4 says 'The probabilities are model-W ceilings, not the exact chance.' The second sentence echoes the module header and is meant for the numerical bounds (10^-3, E^k, E/k, C(200,45)0.085^45). Read literally, it contradicts the exact hit-fraction identity. It claims less than the theorems prove, not more, so it is not an overclaim.",
+            "fix": "Optional: replace 'The probabilities are model-W ceilings, not the exact chance' with 'The numerical bounds are model-W ceilings; satProb itself is not evaluated, so the exact chance is not computed'."
+          },
+          {
+            "severity": "info",
+            "path": "new_modules[AlphaFromElectronGMinus2].required_concepts",
+            "description": "Five ids, of which three are specific to the content. That is the low edge of the 3-7 guideline. petermannSommerfield_bracket_tight is a named main result, and the rationale uses it ('bracketed here to 1.7 x 10^-9'). It is built from the in-tree zeta(3) bracket and Mathlib's ln 2, so riemann-zeta (and possibly logarithm) would be defensible required ids. Leaving them out is not wrong.",
+            "fix": "Optional: add riemann-zeta to AlphaFromElectronGMinus2's required_concepts, then update the summary's counts (69 references, 30 distinct ids, per-module 9, 6, 9, 9, 9, 10, 8, 9) and the 'each module also lists 3 to 8 ids specific to its content' sentence."
+          },
+          {
+            "severity": "info",
+            "path": "new_modules[MuonicHydrogenRadialSuperposition].coverage_rationale",
+            "description": "The rationale says r e^{-r/(2a)} solves the l = 1 equation at E = -alpha^2 m/8 for m != 0 and r != 0. It does not say that psi2P_radial_equation sets a = 1/(alpha m), the Bohr radius. The energy is only correct at that a. This is a precision nit; the header states it.",
+            "fix": "Optional: write 'r e^{-r/(2a)} with a = 1/(alpha m) solves ...'."
+          }
+        ],
+        "summary": "PASS: no finding of severity low or above. There are four info notes, all optional.\n\nI audited read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD ec9d45d7c. The only command besides reads and read-only git queries was python3 -I scripts/check-glossary-coverage.py --json, with no --output and stdout going to the scratchpad.\n\n**(1) Hashes and lines.** All 8 sha256 values and wc -l counts match. They total 8091 lines. git rev-parse main:path equals HEAD:path for all 8 files. Main is 2bba46ffd, whose parent is ec9d45d7c, and it adds only META/claude-integration-2026-11-19/README.md. None of the 8 files is on 32349eeb4, and the first-parent merges that added them match the scope text. The glossary inputs have empty diffs against both 32349eeb4 and main.\n\n**(2) Ids.**\n- Required: all 29 distinct ids exist among the 637 entries. There are 68 references, and the per-module counts are 9, 5, 9, 9, 9, 10, 8, 9.\n- Pending: all lists are empty. None of the 33 package ids fits; fourier-transform appears only in a Muonic docstring.\n- Missing: 46 references to 40 distinct ids, none of which exists among the entries or the package ids. All nearest_existing ids exist.\n- Priorities: 3 high, 24 medium and 13 low. The only changes to reused ids are gamma-function and hydrogen-like-bound-state (low to medium) and anomalous-magnetic-moment (medium to high), and the summary discloses all three.\n- Every needed_by list matches the module records.\n- Every also_proposed_by list matches, exactly, the earlier shards in META/glossary-module-review-2026-11-15 and META/glossary-module-review-2026-11-19 that propose the id. There are 17 new ids and 23 reused ones.\n\n**(3)–(4) Concepts and rationales.** Every theorem named in the rationales and notes exists, with the stated hypotheses. Examples: boseIntegral_eq needs 1 < Re s; idealBoseTc_iff_integral_degeneracy needs positive kB, m, n, T; aeSeries_strictMonoOn has the coefficient bounds |c2| <= 1, |c3| <= 2, |c4| <= 2 and |c5| <= 10; radial_superposition_moment has an a.e. nonnegative support and integrable s^2; firstOrderShift2S_bracket needs R <= 0.004 a_mu; deflection_ratio needs M != 0 and b != 0; one_sub_one_sub_pow_le needs p <= 2; pippard_depth_mem holds over the coherence interval and c between the specular and diffuse values; lifetimeAt_eq_iff needs V >= 0. The numeric windows match the Lean literals. consistentWith is interval containment, so 'contains the Fee interval' and 'refuted' are read correctly. The cited/not-derived caveats match each header's scope notes.\n\nassert_pure_kernel matches every theorem: 45/45, 35/35, 18/18, 57/57 plus the ballShells instance, 35/35, 41/41 plus the 6 defs, 67/67 and 41/41.\n\n**(5) Summary counts.** All 8 rationales have 4 sentences. Word counts are Positronium 267, CKM 322, Alpha 330, Bose 336, Muonic 344, SAT 349, PPN 355 and Aluminum 379; the longest sentence is PPN's first, at 130 words. All match. The checker gives 55 hard findings, all new-module-review, and new_domains is empty. They split into 30 wave-2 records, this shard's 8 and 17 others.\n\n**Directories.** PhysProof/Validation, Validation/CondensedMatter, Validation/CosmologyGravity and Validation/ParticlePhysics are all in source_domains. The checker excludes the PhysProof root, so no directory is unmapped and there is no separate hard finding for the integrator. The domain observations' term lists, usage counts (3, 3, 2) and cross-references to earlier shards are accurate.\n\n**(6) Coverage.** All 8 listed modules are covered exactly once."
+      }
+    ]
+  },
+  "integration": {
+    "coverage_map_changes": [
+      "append every new_modules[].path to module_inventory in dashboard/src/data/glossary-coverage.json"
+    ],
+    "pending_concepts_note": "pending_concepts name ids from the unapplied wave-2 packages META/glossary-new-concepts-2026-11-16/; apply those packages first or alongside.",
+    "blocked_on": "the dashboard pre-commit build gate needs Node, which is broken on the host"
+  }
+}

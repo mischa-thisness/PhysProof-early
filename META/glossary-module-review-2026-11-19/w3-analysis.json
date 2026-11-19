@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-19T06:50:33+00:00",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-review-w3-analysis-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5), assembled by Claude Code loop integrator (Opus 5.5)",
+  "base_revision": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+  "shard": "w3-analysis",
+  "scope": "Shard w3-analysis: glossary coverage review of the six wave-3 Analysis modules that scripts/check-glossary-coverage.py reports as new-module-review: PhysProof/Analysis/ComplexAnalysis/Residues/ArgumentPrinciple.lean, PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceOpenSet.lean, PhysProof/Analysis/ComplexAnalysis/ZetaRealAxisNegative.lean, PhysProof/Analysis/Measure/RapidDecreaseDual.lean, PhysProof/Analysis/ContinuousKernelTrace.lean and PhysProof/Analysis/Measure/GaussianCylindricalIsserlis.lean. Each was read in full, header first, read-only in the wave-3 integration tree /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD ec9d45d7cbc0d5b4ee29d612722ffb40fb278f57 ('Root imports and omnibus entries for the 25 wave-3 modules'); main 32349eeb49b8e6375816212c25c4d83c99e59c99 is an ancestor. All six files are tracked and unmodified there, and PhysProof.lean imports all six; the tree's uncommitted changes are generated reports (.axiom-closure-census.json, .sorry-db and similar) plus untracked node_modules, none in the paths named here. Their last first-parent merges are 0fc9b1c4e (ArgumentPrinciple), dc9d700f2 (ForwardConeLaplaceOpenSet), b1ef65462 (ZetaRealAxisNegative), 559a437db (RapidDecreaseDual), 593111713 (ContinuousKernelTrace) and 516dd1049 (GaussianCylindricalIsserlis). sha256 values come from sha256sum and line counts from wc -l in that tree. dashboard/src/data/glossary-entries.json (637 entries), dashboard/src/data/glossary-coverage.json and the checker are identical between main and HEAD. Concepts were chosen against those 637 entries and the 33 ids in META/glossary-new-concepts-2026-11-16/*/entries/*.json, none of which is in glossary-entries.json yet; missing ids were checked for reuse against the 2026-11-15 and 2026-11-19 module-review shards. The checker was run with --json and no --output, stdout redirected to a scratchpad file outside the tree, once for the review and once more for this repair; git status --porcelain of the tree was identical before and after the second run. The assert_pure_kernel counts come from grep over the source: they were read, not run. This is a review of the vocabulary each module needs, not a build, a kernel replay or an axiom census. Nothing was written to the tree, and no git write, lake, lean or make was run. This version repairs the shard after an independent audit (verdict FIX-NEEDED, one low finding and five info notes): the ForwardConeLaplaceOpenSet rationale now says that the controls test only the three hypotheses on U, and the info notes were applied as listed at the end of the summary.",
+  "baseline": {
+    "checker": "python3 scripts/check-glossary-coverage.py --json",
+    "hard_findings_at_wave3_landing": 55,
+    "hard_findings_by_code": {
+      "new-module-review": 55
+    },
+    "shard_new_modules": 6
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Residues/ArgumentPrinciple.lean",
+      "sha256": "cba2f57ad60df4a57f99e5f5d43077c08b68ea8e17851ca8987b122dec528ccc",
+      "lines": 649,
+      "required_concepts": [
+        "hurwitz-zeta-residue",
+        "analytic-continuation",
+        "deriv-fderiv",
+        "filter-tendsto",
+        "bochner-integral"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "meromorphic-order",
+        "argument-principle",
+        "junk-value"
+      ],
+      "coverage_rationale": "For f meromorphic on a closed axis-parallel rectangle (z.re <= w.re, z.im <= w.im) with meromorphic order 0 at every border point (order 0, not f p != 0, which differ at removable singularities where the junk value f p may be 0), the normalized four-edge integral RectangleIntegral' of logDeriv f equals the sum over the rectangle of ord_p f, zeros counting +multiplicity and poles -multiplicity; the proof feeds logDeriv f into the ported simple-pole rectangle residue theorem after showing residue (logDeriv f) p = ord_p f for every f meromorphic at p, and the border hypothesis, with meromorphy on the closed rectangle, forces finite order and finitely many zeros and poles, so the finsum form carries no finiteness hypothesis. Corollaries are the zero count with multiplicity for f analytic at every point of the rectangle and nonzero on its border, and the Cauchy integral formula RectangleIntegral' (f(s)/(s - p)) = f p for f holomorphic on the rectangle and p in its interior. Kernel-checked controls (all 31 public declarations carry assert_pure_kernel; the 9 private helper lemmas do not) give 2 for s^2 on the square with corners -1 - i and 1 + i, also by a route that avoids the argument principle, -1 for 1/s, residue -2 for logDeriv (1/s^2) at the double pole, and, for f = s on the square with corners 0 and 1 + i whose zero sits at the corner, the integral 1/4 against the order sum 1 because Lean gives the two non-integrable edge integrals the value 0, so the border hypothesis cannot be dropped. Only axis-parallel rectangles and the ported RectangleIntegral' are covered: no general contours, winding numbers, homotopy invariance or Rouche's theorem, and no zero count of zeta or of any L-function, so the module does not clear the riemann pillar blocker."
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceOpenSet.lean",
+      "sha256": "17c6f7d0fad4ab7cd4a1a6e85b4f66734befcec6c556fe39c5e546706b9e1541",
+      "lines": 450,
+      "required_concepts": [
+        "forward-tube",
+        "analytic-continuation",
+        "causal-structure",
+        "measure-theory",
+        "bochner-integral"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "laplace-transform"
+      ],
+      "coverage_rationale": "For finite positive measures mu, nu on R^4 carried by the closed forward cone, equality of coneLaplace mu (i y) = integral of exp(-sum_i q_i y_i) dmu with the same transform of nu for every y in a nonempty open set U contained in the open forward cone V+ forces mu = nu (also stated with the real integrals), which ForwardConeLaplaceUniqueness records as standard but states, in its Euclidean-point form, only for U = V+. The route proves the open forward tube star-convex about i(1, 0, 0, 0), hence preconnected, spreads the agreement from U to the open set {z | Im z in U} by the strip argument along complex lines (agreement is needed only near s = 0, which openness of U supplies), then to the whole tube by the several-variable identity theorem, and finishes with the parent's tube uniqueness theorem. Kernel-checked controls (all 22 theorems carry assert_pure_kernel; the definitions openForwardCone and timeRay do not) show that each of the three hypotheses on U (nonempty, open, inside V+) is needed as stated (the finiteness and closed-cone support hypotheses on mu and nu are kept from the parent and not tested here): with U empty the unit masses at (1, 0, 0, 0) and (1, 1/2, 0, 0) differ, on the open time ray (nonempty, empty interior) their transforms agree although they differ, and without U inside V+ the zero measure and the parent's heavyTail both have transform 0 on {y_0 < 0}, the latter only because Lean's Bochner integral of a non-integrable function is 0, which refutes the literal statement and says nothing about open sets outside the cone where the integrals converge; which sets with empty interior do suffice is not explored, and every neighbourhood of the time direction contains a direction separating the two masses. Only uniqueness is proved, for one complex 4-vector variable and the all-plus pairing: no inversion formula or stability estimate, no tempered distributions or Osterwalder-Schrader axioms, no identification with the Schwinger functions of any WightmanTheory or OSTheory, and no axiom (in particular not wightman_forward_tube_analyticity_axiom) or sorry is retired."
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/ZetaRealAxisNegative.lean",
+      "sha256": "f731dcdd48f3f37b38d04f276b3ad9e69e7a9b1ee8709deff7138e43cf4a86f2",
+      "lines": 637,
+      "required_concepts": [
+        "riemann-zeta",
+        "nontrivial-zero",
+        "analytic-continuation",
+        "bochner-integral",
+        "tsum-summable"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "mellin-transform",
+        "abel-summation",
+        "junk-value"
+      ],
+      "coverage_rationale": "For real 0 < sigma < 1 the module proves that Mathlib's riemannZeta sigma is real with (zeta sigma).re <= sigma/(sigma - 1) < 0 (the bound is proved non-strict), adds sigma = 0 from zeta 0 = -1/2, and concludes that zeta has no zero on the real half-line [0, infinity) (the part sigma >= 1 is Mathlib's) and that every zero s with 0 <= re s, in particular every zero in the critical strip, has im s != 0. The route writes G(s) = integral over t > 1 of {t} t^(-s-1) dt as a Mellin transform holomorphic on re s > 0, gets zeta s = 1/(s - 1) + 1 - s G(s) on re s > 1 by Abel summation, extends it to re s > 0 with s != 1 through Mathlib's entire riemannZeta0 by the identity theorem on the connected half-plane, and identifies G(sigma) >= 0 with Mathlib's ZetaAsymptotics.termTSum sigma for real sigma > 0. Kernel-checked controls (all 37 theorems and 3 definitions carry assert_pure_kernel) show that negativity fails at sigma = 2 and at the trivial zero sigma = -2, that the identity fails at s = 0 and at s = 1 (where Mathlib's junk value zeta 1 = (gamma - log 4 pi)/2 meets Lean's 1/0 = 0), and that the literal series form of Mathlib's zeta_limit_aux1 is false for every 0 < sigma <= 1, where the divergent series has tsum 0, so what extends past sigma = 1 is the identity for zeta, not the series statement. Negativity on (-2, 0), which the header calls a standard consequence of the functional equation, is not proved, nothing is said about zeros off the real axis, so apart from excluding real zeros with re s >= 0 this is no progress toward the Riemann hypothesis, and the value zeta(1/2) of about -1.4604 is cited, not derived (the proved instance is (zeta(1/2)).re <= -1)."
+    },
+    {
+      "path": "PhysProof/Analysis/Measure/RapidDecreaseDual.lean",
+      "sha256": "7a9117ee12e984442c0182906416e68ef3b7e75985e7a247a03e112f0eb077ff",
+      "lines": 766,
+      "required_concepts": [
+        "lp-space",
+        "tsum-summable",
+        "continuous-linear-map",
+        "equiv-iso",
+        "module-submodule",
+        "measure-theory",
+        "gaussian-measure"
+      ],
+      "pending_concepts": [
+        "white-noise",
+        "minlos-theorem"
+      ],
+      "missing_concepts": [
+        "rapid-decrease-sequence-space",
+        "weak-dual-topology",
+        "pushforward-measure",
+        "independence-product-measure",
+        "almost-everywhere",
+        "schauder-basis"
+      ],
+      "coverage_rationale": "On the rapidly decreasing sequence space s (seminorms p_k(f) = ||((n+1)^k f_n)_n||_l2), every f is the unconditionally convergent expansion sum_n f_n delta_n in the topology of s and the coefficients of any expansion converging along initial segments are unique, so (delta_n) is an unconditional Schauder-type basis and not an algebraic one; every omega in s' = WeakDual R s satisfies omega f = sum_n f_n omega(delta_n), is determined by its coordinates and obeys |omega(delta_n)| <= C (n+1)^k with C and k depending on omega, and omega -> (omega(delta_n))_n is a linear equivalence onto the submodule of slowly increasing (Tempered) sequences with inverse c -> (f -> sum_n c_n f_n). For measures on s' with the cylinder sigma-algebra, that sigma-algebra is the pull-back of the product sigma-algebra along the countable coordinate map, two measures with the same coordinate law are equal, a measure extends the white-noise Gaussian cylindrical measure (covariance ell2Cov) iff its coordinate law is the product of standard normals, and under white noise almost every omega is not an l2 functional; the almost-sure coordinate expansion holds for every omega, so it adds no probabilistic content. Kernel-checked controls (all 41 theorems and 7 definitions carry assert_pure_kernel) show that no single exponent bounds every omega, that (2^n) is the coordinate sequence of no omega in s', that a linear functional obtained by choice vanishes on every delta_n but not on (2^-n), so it is not continuous and continuity is what the expansion uses, and that coefficient uniqueness fails for the repeated system (delta_0, delta_0, ...). The identification is of real vector spaces only: neither the weak-* topology nor the cylinder sigma-algebra is transported to the sequences and nothing is called Borel, completeness of s and the strong dual topology are not treated, the almost-sure growth of omega(delta_n) is not proved, and nothing concerns Schwartz space, Hermite functions, a free field or Yang-Mills."
+    },
+    {
+      "path": "PhysProof/Analysis/ContinuousKernelTrace.lean",
+      "sha256": "5a557fc6c08770f67b1ebc18d129119b71dba9ae2adfb73388d2a852760e360b",
+      "lines": 716,
+      "required_concepts": [
+        "hilbert-schmidt-operator",
+        "trace",
+        "orthonormal-basis",
+        "adjoint-operator",
+        "polarization-identity",
+        "tsum-summable",
+        "rclike"
+      ],
+      "pending_concepts": [
+        "l2-function-space"
+      ],
+      "missing_concepts": [
+        "integral-kernel-operator",
+        "trace-class-operator",
+        "fubini-theorem"
+      ],
+      "coverage_rationale": "For a compact space X with its Borel sigma-algebra, a finite measure mu, RCLike scalars and continuous kernels K, L, the module proves with no Hausdorff or countability hypothesis that sum_i <T_K b_i, T_L b_i> converges unconditionally to the iterated integral of conj K(x,y) L(x,y) in every Hilbert basis b of L2(mu), by polarizing the in-tree Hilbert-Schmidt sum without Fubini, and it defines the composed kernel (K * L)(x,z) = integral of K(x,y) L(y,z) dmu(y) as a continuous kernel. With second countability added so that Fubini applies on X x X, it proves T_K^dagger = T_{K^dagger} with K^dagger(x,y) = conj K(y,x), T_K o T_L = T_{K * L}, the basis-independent diagonal sum sum_i <b_i, T_K T_L b_i> = iterated integral of K(x,y) L(y,x) = integral of (K * L)(x,x), its cyclicity, and sum_i <b_i, T_K^m b_i> = integral of K^{*m}(x,x) for every m >= 2. Kernel-checked controls (all 41 theorems and 9 definitions carry assert_pure_kernel) give the diagonal sum 1 for the constant kernel with normalized Haar measure on the circle and 2 for the swap kernel on two points with counting measure (the match with the trace of the 2 x 2 identity matrix is informal), and show that the conjugate cannot be dropped from the inner-product formula (constant kernel i on one point gives 1, not -1), that the transpose cannot be dropped from the trace formula (the matrix unit E01 gives 0, not 1), and that composition does not commute for E01 and E10. No trace functional is defined on the in-tree IsTraceClass, nothing is claimed for a single T_K (no Tr T_K = integral of K(x,x), which is why powers start at m = 2), no Lidskii or Mercer theorem, eigenvalue sum or determinant is proved, whether second countability can be removed is left open, and no physical operator is treated."
+    },
+    {
+      "path": "PhysProof/Analysis/Measure/GaussianCylindricalIsserlis.lean",
+      "sha256": "be5a01735594e42c47d1d83550403ba91157bf65fb61f5089479c4ee2792f195",
+      "lines": 795,
+      "required_concepts": [
+        "gaussian-measure",
+        "correlation",
+        "probability-expectation",
+        "positive-semidefinite",
+        "deriv-fderiv"
+      ],
+      "pending_concepts": [
+        "minlos-theorem",
+        "white-noise"
+      ],
+      "missing_concepts": [
+        "isserlis-wick-theorem",
+        "moment-generating-function",
+        "rapid-decrease-sequence-space",
+        "weak-dual-topology"
+      ],
+      "coverage_rationale": "For every measure nu on WeakDual R E (cylinder sigma-algebra) that extends the centred Gaussian cylindrical measure of a symmetric positive semidefinite bilinear form B, the module proves that (omega f)^4 is integrable with integral 3 (B f f)^2, that third moments and the three-point function vanish, the four-point Isserlis formula integral of omega f1 omega f2 omega f3 omega f4 dnu = B12 B34 + B13 B24 + B14 B23 (equivalently, with each B_ij replaced by the second moment of nu, so the connected four-point function vanishes), and the factorization of the integral of (omega f)^2 (omega g)^2 into second moments when B f g = 0. The one-dimensional input, integral of x^4 d(gaussianReal 0 v) = 3 v^2 and of x^3 = 0, is the fourth (third) derivative at 0 of the moment-generating function exp(v t^2/2), the mixed moments follow by inclusion-exclusion polarization over the sixteen subsets of four indices, which uses the symmetry of B, and the instances are white noise on s' (fourth moment 3 for each coordinate and integral of omega(delta_m)^2 omega(delta_n)^2 = 1 for m != n, packaged unconditionally through whiteNoise_exists) and the tempered diagonal Gaussians (3 c_n^2 and c_m c_n). Kernel-checked controls (all 41 theorems and 7 definitions carry assert_pure_kernel) show that the Rademacher law on WeakDual R R has the variance-1 two-point function but fourth moment 1, not 3, so it extends no variance-1 Gaussian and its connected four-point function is nonzero, that the coefficient is 3 and not 1, that two pairings do not suffice for white noise at f_i = delta_0 (3 against 2), and that the bilinear identity fails for the non-symmetric form x.1 y.2 (12 against 48). Only three and four points are treated: the general 2n-point Wick theorem, odd moments beyond three points, Wick-ordered powers :phi^n: and Gaussians with a mean are not stated, the orthogonal factorization is consistent with independence at fourth order but does not prove it, and nothing concerns a free field, Schwartz space, renormalization or Yang-Mills."
+    }
+  ],
+  "missing_concepts": [
+    {
+      "proposed_id": "meromorphic-order",
+      "concept": "Meromorphic function and its order at a point (zeros and poles counted with multiplicity; order top for a function that vanishes on a punctured neighbourhood)",
+      "priority": "medium",
+      "nearest_existing": [
+        "hurwitz-zeta-residue",
+        "analytic-continuation",
+        "riemann-zeta",
+        "power-series"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/ComplexAnalysis/Residues/ArgumentPrinciple.lean"
+      ],
+      "note": "ArgumentPrinciple states every result through Mathlib's MeromorphicOn and meromorphicOrderAt, valued in WithTop Z and read through untop0, so an order of top (f locally zero off p) counts as 0. Its local facts are residue (logDeriv f) p = ord_p f for every f meromorphic at p, that logDeriv f has at most simple poles wherever f is meromorphic, and that on the preconnected rectangle, for f meromorphic on the closed rectangle, an order of 0 at one corner rules out order top everywhere. The border hypothesis is order 0, not f p != 0; the two differ at removable singularities, where the junk value f p can be 0. riemann-zeta says only that zeta extends meromorphically, and no entry defines the order or the multiplicity of zeros and poles."
+    },
+    {
+      "proposed_id": "argument-principle",
+      "concept": "Argument principle: the normalized contour integral of f'/f counts zeros minus poles with multiplicity (formalized on closed axis-parallel rectangles)",
+      "priority": "medium",
+      "nearest_existing": [
+        "hurwitz-zeta-residue",
+        "analytic-continuation",
+        "deriv-fderiv"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/ComplexAnalysis/Residues/ArgumentPrinciple.lean"
+      ],
+      "note": "The residue half of hurwitz-zeta-residue describes only the inspected simple-pole rectangle theorem. ArgumentPrinciple applies that theorem to logDeriv f and gets the rectangle argument principle, a zero count for functions analytic on the rectangle and nonzero on its border, and the Cauchy integral formula on rectangles; the last could instead be one sentence here or in hurwitz-zeta-residue. The entry must say that only axis-parallel rectangles and the ported four-edge RectangleIntegral' are covered (no general contours, winding numbers, homotopy invariance or Rouche's theorem), that the border hypothesis is load-bearing (the corner control gives 1/4 against an order sum of 1), and that no zero count of zeta or of any L-function is proved, so the riemann pillar blocker is not cleared. The wave-1 id winding-number (session-other.json, low) concerns a different, angle-lift notion in DiracBerryPhase and should not be read as formalized here."
+    },
+    {
+      "proposed_id": "junk-value",
+      "concept": "Lean's totalized junk values: x/0 = 0, the Bochner integral of a non-integrable function and the tsum of a non-summable family are 0, a finsum over an infinite support is 0, and a function has an arbitrary value at a removable singularity or pole",
+      "priority": "low",
+      "nearest_existing": [
+        "bochner-integral",
+        "tsum-summable",
+        "riemann-zeta",
+        "logarithm"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/ComplexAnalysis/Residues/ArgumentPrinciple.lean",
+        "PhysProof/Analysis/ComplexAnalysis/ZetaRealAxisNegative.lean"
+      ],
+      "also_proposed_by": [
+        "grid-targets.json",
+        "validation-other.json",
+        "validation-polished.json"
+      ],
+      "note": "Wave 1 (grid-targets.json) and two 2026-11-19 shards (validation-other.json, validation-polished.json) proposed this id; these are two more modules that depend on it explicitly. ArgumentPrinciple states its border hypothesis as meromorphic order 0 because f p may be the junk value 0 at a removable singularity, uses the finsum form only after proving the support finite, and its corner control gets 1/4 because Lean's interval integrals give the two non-integrable edges the value 0. In ZetaRealAxisNegative the continuation identity fails at s = 1 because Mathlib's zeta 1 = (gamma - log 4 pi)/2 is a junk value and 1/0 = 0, termTSumC takes its Bochner junk value for re s <= 0, and the series form of Mathlib's zeta_limit_aux1 is false for 0 < sigma <= 1 because the divergent series has tsum 0. ForwardConeLaplaceOpenSet's outside-cone control also uses the Bochner 0, which its required bochner-integral entry already explains, so it is not listed there. The existing entries each describe only their own operation's totalized value."
+    },
+    {
+      "proposed_id": "laplace-transform",
+      "concept": "Fourier-Laplace transform of a finite measure carried by a cone, on the tube over that cone, and its uniqueness",
+      "priority": "medium",
+      "nearest_existing": [
+        "characteristic-function",
+        "forward-tube",
+        "analytic-continuation"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceOpenSet.lean"
+      ],
+      "also_proposed_by": [
+        "kernel-jentzsch.json"
+      ],
+      "note": "Proposed by the 2026-11-19 shard kernel-jentzsch.json for ForwardConeLaplaceUniqueness; ForwardConeLaplaceOpenSet is a second module that needs it. It proves that equal real Laplace transforms, the integrals of exp(-sum_i q_i y_i), for every y in a nonempty open subset U of the open forward cone determine a finite measure carried by the closed cone, and it refutes the statement when U is empty, when U is the time ray (nonempty, empty interior) and, in Lean's Bochner convention only, when U leaves the cone; the finiteness and cone-support hypotheses on the measures are kept from the parent and not tested by a control. The entry should state these hypotheses and say that only uniqueness is proved (no inversion formula, no stability estimate, no tempered or infinite-mass measures). The kernel-jentzsch rationale for ForwardConeLaplaceUniqueness says, following that module's header, that any open subset would suffice but is 'not formalized'; at this revision measure_eq_of_euclideanLaplace_eqOn_open formalizes it, and the entry should point there."
+    },
+    {
+      "proposed_id": "mellin-transform",
+      "concept": "Mellin transform M f(s) = integral over t > 0 of t^(s-1) f(t) dt and its holomorphy in a vertical strip",
+      "priority": "low",
+      "nearest_existing": [
+        "riemann-zeta",
+        "analytic-continuation",
+        "bochner-integral"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/ComplexAnalysis/ZetaRealAxisNegative.lean"
+      ],
+      "note": "ZetaRealAxisNegative writes G(s) = integral over t > 1 of {t} t^(-s-1) dt as Mathlib's mellin of the weight 1_{t>1} {t} at -s (termTSumC_eq_mellin) and gets holomorphy on re s > 0 from mellin_differentiableAt_of_isBigO_rpow, whose hypotheses are a bound O(t^0) at infinity and a bound near 0 (the weight vanishes on (0, 1]). Outside that half-plane the integral takes its Bochner junk value and nothing is claimed. The Mellin transform is a Laplace transform after t = e^u, so one entry on integral transforms could also cover laplace-transform if it keeps the two conventions apart."
+    },
+    {
+      "proposed_id": "abel-summation",
+      "concept": "Abel (partial) summation: a Dirichlet series as s times the integral of its summatory function against t^(-s-1)",
+      "priority": "low",
+      "nearest_existing": [
+        "riemann-zeta",
+        "tsum-summable",
+        "bochner-integral"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/ComplexAnalysis/ZetaRealAxisNegative.lean"
+      ],
+      "note": "ZetaRealAxisNegative's identity zeta s = 1/(s - 1) + 1 - s G(s) starts from Mathlib's LSeries_eq_mul_integral_of_nonneg with coefficients 1, valid only on the half-plane of absolute convergence 1 < re s, where it gives zeta s = s times the integral over t > 1 of floor(t) t^(-s-1) dt; the extension to 0 < re s is by the identity theorem, not by summation. The riemann-zeta entry gives the Dirichlet series and the continuation but not this integral representation."
+    },
+    {
+      "proposed_id": "rapid-decrease-sequence-space",
+      "concept": "The rapidly decreasing sequence space s (seminorms p_k(f) = ||((n+1)^k f_n)_n||_l2), its unit sequences delta_n and its dual s' of slowly increasing sequences",
+      "priority": "high",
+      "nearest_existing": [
+        "schwartz-space",
+        "lp-space",
+        "normed-space",
+        "distribution"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/Measure/RapidDecreaseDual.lean",
+        "PhysProof/Analysis/Measure/GaussianCylindricalIsserlis.lean"
+      ],
+      "also_proposed_by": [
+        "measure-hermite.json"
+      ],
+      "note": "Proposed at high priority by the 2026-11-19 shard measure-hermite.json for four wave-2 modules. RapidDecreaseDual supplies the part that note found undefined anywhere, the dual: as real vector spaces WeakDual R s is linearly equivalent to the submodule of slowly increasing (Tempered) sequences by omega -> (omega(delta_n))_n, with inverse c -> (f -> sum_n c_n f_n). The entry must keep the grades apart: the identification is linear only, with neither the weak-* topology nor the cylinder sigma-algebra transported; the polynomial exponent depends on omega (not_exists_uniform_exponent); the algebraic dual is strictly larger (a functional built by choice vanishes on every delta_n and is not continuous); and (delta_n) is an unconditional Schauder-type basis of s, not an algebraic one. GaussianCylindricalIsserlis uses s' for its white-noise and tempered diagonal-Gaussian instances."
+    },
+    {
+      "proposed_id": "weak-dual-topology",
+      "concept": "Weak dual WeakDual R E (continuous linear functionals with the weak-* topology) and the cylinder sigma-algebra on it",
+      "priority": "medium",
+      "nearest_existing": [
+        "continuous-linear-map",
+        "distribution",
+        "borel-sigma-algebra",
+        "normed-space"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/Measure/RapidDecreaseDual.lean",
+        "PhysProof/Analysis/Measure/GaussianCylindricalIsserlis.lean"
+      ],
+      "also_proposed_by": [
+        "measure-hermite.json"
+      ],
+      "note": "Proposed at low priority by the 2026-11-19 shard measure-hermite.json for three wave-2 modules. With RapidDecreaseDual and GaussianCylindricalIsserlis, at least five reviewed modules state their main results about measures on WeakDual R E, so the priority is raised to medium. RapidDecreaseDual proves that on s' the cylinder sigma-algebra, generated by all evaluations omega -> omega f, is the pull-back of the product sigma-algebra along the countable coordinate map, so a measure on s' is determined by its coordinate law, and its scope note says the weak-* topology is not transported and nothing is called Borel. GaussianCylindricalIsserlis works on WeakDual R E for any real module E with a topology, with the cylinder sigma-algebra of CylindricalBasic.lean; its Rademacher control lives on WeakDual R R."
+    },
+    {
+      "proposed_id": "pushforward-measure",
+      "concept": "Pushforward (image) measure mu.map g and the law of a random variable",
+      "priority": "medium",
+      "nearest_existing": [
+        "measure-theory",
+        "probability-expectation",
+        "gaussian-measure"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/Measure/RapidDecreaseDual.lean"
+      ],
+      "also_proposed_by": [
+        "freefield-b.json",
+        "measure-hermite.json"
+      ],
+      "note": "Reuses the id of freefield-b.json and measure-hermite.json. RapidDecreaseDual's measure_ext_of_map_coords (two measures on s' whose pushforwards along omega -> (omega(delta_n))_n agree are equal, with no finiteness assumption) and extends_whiteNoise_iff_coords (a measure extends white noise iff that pushforward is the product of standard normals) are statements about mu.map."
+    },
+    {
+      "proposed_id": "independence-product-measure",
+      "concept": "Independence of random variables and (infinite) product measures",
+      "priority": "medium",
+      "nearest_existing": [
+        "probability-expectation",
+        "measure-theory",
+        "gaussian-measure",
+        "correlation"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/Measure/RapidDecreaseDual.lean"
+      ],
+      "also_proposed_by": [
+        "qft-hk.json",
+        "session-other.json",
+        "measure-hermite.json"
+      ],
+      "note": "Reuses the id of wave 1 (qft-hk.json, session-other.json) and of measure-hermite.json, which lists the overlapping ids to reconcile. RapidDecreaseDual's extends_whiteNoise_iff_coords characterizes white noise on s' by a coordinate law equal to Measure.infinitePi (fun _ => gaussianReal 0 1); it is the converse of RapidDecreaseWhiteNoiseCoordinates' whiteNoise_coords_map_eq_infinitePi. GaussianCylindricalIsserlis is not listed: its integral_eval_sq_mul_sq_of_orthogonal gives E[X^2 Y^2] = E[X^2] E[Y^2] for B-orthogonal directions, which its scope note calls consistent with independence at fourth order and not a proof of it, and the entry should keep that distinction as the measure-hermite note asks for orthonormality."
+    },
+    {
+      "proposed_id": "almost-everywhere",
+      "concept": "Almost everywhere / almost surely (statements that hold off a null set)",
+      "priority": "low",
+      "nearest_existing": [
+        "measure-theory",
+        "probability-expectation",
+        "bochner-integral"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/Measure/RapidDecreaseDual.lean"
+      ],
+      "also_proposed_by": [
+        "measure-hermite.json"
+      ],
+      "note": "Reuses the measure-hermite.json id. RapidDecreaseDual's whiteNoise_ae_not_ell2_functional is a genuine almost-sure statement (a white-noise sample is almost surely not an l2 functional), while ae_hasSum_coord holds for every omega and its docstring says the almost-sure form adds no probabilistic content; that pair could show the entry's reader the difference between 'almost every' and 'every'."
+    },
+    {
+      "proposed_id": "schauder-basis",
+      "concept": "Schauder (topological) basis and unconditional basis of a topological vector space, as opposed to an algebraic (Hamel) basis",
+      "priority": "low",
+      "nearest_existing": [
+        "orthonormal-basis",
+        "tsum-summable",
+        "continuous-linear-map"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/Measure/RapidDecreaseDual.lean"
+      ],
+      "note": "orthonormal-basis separates algebraic bases from Hilbert bases, but s is not a Hilbert space. RapidDecreaseDual's hasSum_smul_unitSeq_iff proves that sum_n a_n delta_n converges unconditionally to f iff a = (f_n)_n, the coefficients are unique even for convergence along initial segments, and the coefficient functionals are continuous; no Mathlib Basis is built, (2^-n) is not in the linear span of the delta_n, and uniqueness fails for the repeated system (delta_0, delta_0, ...)."
+    },
+    {
+      "proposed_id": "integral-kernel-operator",
+      "concept": "Integral operator f -> integral of K(x,y) f(y) dmu(y) on L2(mu), with a continuous kernel on a compact space",
+      "priority": "high",
+      "nearest_existing": [
+        "compact-operator",
+        "hilbert-schmidt-operator",
+        "transfer-matrix",
+        "bochner-integral"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/ContinuousKernelTrace.lean"
+      ],
+      "also_proposed_by": [
+        "session-other.json",
+        "session-qft.json",
+        "kernel-jentzsch.json",
+        "wilson-temporal.json"
+      ],
+      "note": "Proposed in wave 1 (session-other.json, session-qft.json) and in the 2026-11-19 review by kernel-jentzsch.json (high) and wilson-temporal.json (medium). ContinuousKernelTrace adds the kernel calculus the entry should list with its hypotheses: for continuous kernels on a compact Borel X with a finite measure and any RCLike field, the Hilbert-Schmidt inner product sum_i <T_K b_i, T_L b_i> equals the iterated integral of conj K times L in every Hilbert basis with no Hausdorff or countability hypothesis, while T_K^dagger = T_{K^dagger}, T_K o T_L = T_{K * L} and the trace formulas assume second countability, which supplies Fubini on X x X."
+    },
+    {
+      "proposed_id": "trace-class-operator",
+      "concept": "Trace-class operator (infinite-dimensional trace) and the in-tree IsTraceClass predicate",
+      "priority": "medium",
+      "nearest_existing": [
+        "trace",
+        "hilbert-schmidt-operator"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/ContinuousKernelTrace.lean"
+      ],
+      "also_proposed_by": [
+        "session-other.json",
+        "kernel-jentzsch.json"
+      ],
+      "note": "Proposed in wave 1 (session-other.json) and by kernel-jentzsch.json, whose note says the entry must state that IsTraceClass has 'no trace functional on it and no trace formula Tr(T_K o T_L) = double integral of K(x,y)L(y,x)'. At this revision the second half is out of date: ContinuousKernelTrace proves sum_i <b_i, T_K T_L b_i> = iterated integral of K(x,y) L(y,x) in every Hilbert basis (compact second-countable X, finite Borel measure, any RCLike field), its basis independence and cyclicity, and the analogue for T_K^m with m >= 2. The first half still holds: no trace functional is defined on IsTraceClass, and nothing is stated for a single T_K. The entry should say both; the trace entry covers only finite matrices."
+    },
+    {
+      "proposed_id": "fubini-theorem",
+      "concept": "Fubini-Tonelli theorem: iterated integrals of an integrable function on a product space equal its integral against the product measure",
+      "priority": "low",
+      "nearest_existing": [
+        "measure-theory",
+        "bochner-integral",
+        "borel-sigma-algebra"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/ContinuousKernelTrace.lean"
+      ],
+      "note": "ContinuousKernelTrace splits its hypotheses on it: the Hilbert-Schmidt inner product formula and the composed kernel need no Fubini, while the adjoint, composition, trace and cyclicity results assume SecondCountableTopology X so that a continuous kernel is measurable for the product sigma-algebra and integral_integral_swap applies; whether that hypothesis can be removed is left open. The kernel-jentzsch integral-kernel-operator note uses the same hypothesis for symmetry of the kernel operator. No entry names the theorem."
+    },
+    {
+      "proposed_id": "isserlis-wick-theorem",
+      "concept": "Isserlis' theorem (Wick's rule): moments of a centred Gaussian are sums over pairings of products of covariances",
+      "priority": "medium",
+      "nearest_existing": [
+        "gaussian-measure",
+        "correlation",
+        "probability-expectation",
+        "wick-rotation"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/Measure/GaussianCylindricalIsserlis.lean"
+      ],
+      "note": "GaussianCylindricalIsserlis proves the three- and four-point cases for every measure on a weak dual that extends a centred Gaussian cylindrical measure with symmetric positive semidefinite covariance B: the three-point function vanishes and the four-point function is the sum over the three pairings, so the connected four-point function vanishes. The entry must keep the theorem apart from wick-rotation (analytic continuation to imaginary time) and from Wick ordering :phi^n:, which the module does not state, say that the general 2n-point formula over (2n-1)!! pairings is not proved, and note that the symmetry of B is used (the non-symmetric control) and that the formula does not follow from the two-point function (the Rademacher control)."
+    },
+    {
+      "proposed_id": "moment-generating-function",
+      "concept": "Moment-generating function t -> E[exp(tX)] and moments as its derivatives at 0",
+      "priority": "low",
+      "nearest_existing": [
+        "characteristic-function",
+        "probability-expectation",
+        "deriv-fderiv"
+      ],
+      "needed_by": [
+        "PhysProof/Analysis/Measure/GaussianCylindricalIsserlis.lean"
+      ],
+      "note": "GaussianCylindricalIsserlis gets the fourth and third moments of gaussianReal 0 v (3 v^2 and 0) from Mathlib's iteratedDeriv_mgf_zero applied to mgf_id_gaussianReal, t -> exp(v t^2/2), whose exponential moments exist for every t; the derivatives are computed by hand. characteristic-function covers E[exp(i t X)], which needs no exponential-moment hypothesis. The moment-determinacy id (freefield-b.json, measure-hermite.json) answers a different question, whether moments determine a law."
+    }
+  ],
+  "domain_record_observations": [
+    {
+      "record": "PhysProof/Analysis/ComplexAnalysis",
+      "observation": "Scope 'Complex functions, growth, zeros and residue techniques.' with terms analytic-continuation, riemann-zeta and hadamard-factorization. ZetaRealAxisNegative fits the scope (real zeros of zeta) and the terms riemann-zeta and analytic-continuation. ForwardConeLaplaceOpenSet is a second module, after ForwardConeLaplaceUniqueness, about Fourier-Laplace transforms of finite cone-supported measures on the forward tube in C^4; with the inventoried ForwardConeLaplace that makes three of the nine modules directly in this directory. The 2026-11-19 shard kernel-jentzsch.json already recorded the advisory that the scope sentence could name tube-domain transforms of measures and add forward-tube to the terms; ForwardConeLaplaceOpenSet supports the same rewording, and the two advisories should become one. Separately, the analytic-continuation entry states the identity theorem for one complex variable only, while ForwardConeLaplaceOpenSet uses the several-variable identity theorem on the preconnected tube; a sentence there would help. Advisory only: the directory is mapped and the checker reports no finding for it."
+    },
+    {
+      "record": "PhysProof/Analysis/ComplexAnalysis/Residues",
+      "observation": "Scope 'Contour residue calculations and their rectangular-domain hypotheses.' with terms analytic-continuation and hurwitz-zeta-residue fits ArgumentPrinciple, which applies the ported rectangle residue theorem to logDeriv f under a hypothesis on the rectangle's border. The hurwitz-zeta-residue entry joins two separate constructions, and its residue half names only the simple-pole rectangle theorem. If argument-principle and meromorphic-order are added to the glossary, they belong in this record's terms. No finding."
+    },
+    {
+      "record": "PhysProof/Analysis/Measure",
+      "observation": "The 2026-11-19 shard measure-hermite.json recorded that the scope sentence 'Measure extension, cylindrical data and signed Riesz representation.' and the terms [measure-theory, riesz-representation] no longer describe the directory's main content (then ten of sixteen modules). RapidDecreaseDual (the dual s' as slowly increasing sequences, coordinates that generate the cylinder sigma-algebra, white noise characterized by its coordinate law) and GaussianCylindricalIsserlis (third and fourth moments of Gaussians on weak duals) are two more modules of that kind, so it is now twelve of the eighteen modules in the directory. The suggested rewording should also name the dual of s and Gaussian moments; gaussian-measure, already suggested for the terms, is required by both. Advisory only: the directory is mapped."
+    },
+    {
+      "record": "PhysProof/Analysis",
+      "observation": "Scope 'Analytic foundations for the operator and field constructions; child mappings specify their concepts.' with terms hilbert-space, spectral-theorem, measure-theory and distribution. ContinuousKernelTrace sits directly in PhysProof/Analysis, so no child mapping specifies its concepts; it uses hilbert-space (L2(mu)) and measure-theory but neither spectral-theorem nor distribution. It is the fifth continuous-kernel module directly in the directory (with ContinuousKernelCompact, ContinuousKernelHilbertSchmidt, ContinuousKernelJentzsch and RealComplexL2Jentzsch), out of ten direct children, and the terms name neither hilbert-schmidt-operator nor compact-operator. kernel-jentzsch.json judged the record to fit as written, and it still does not misdescribe the module. Advisory only: adding hilbert-schmidt-operator (and integral-kernel-operator when it lands) to the terms would describe the direct children better."
+    }
+  ],
+  "summary": "Reviewed 6 wave-3 modules: 3 in PhysProof/Analysis/ComplexAnalysis (ForwardConeLaplaceOpenSet, ZetaRealAxisNegative, and ArgumentPrinciple in its Residues subdirectory), 2 in PhysProof/Analysis/Measure (RapidDecreaseDual, GaussianCylindricalIsserlis) and 1 directly in PhysProof/Analysis (ContinuousKernelTrace). All four directories (PhysProof/Analysis, PhysProof/Analysis/ComplexAnalysis, PhysProof/Analysis/ComplexAnalysis/Residues, PhysProof/Analysis/Measure) have source_domains records in dashboard/src/data/glossary-coverage.json, so no directory is unmapped and there is no separate hard finding for the integrator; the checker's new_domains is empty.\n\nChecker (python3 scripts/check-glossary-coverage.py --json, read-only, at ec9d45d7c, re-run for this repair with the same result): 55 hard findings, all new-module-review. 30 are the wave-2 modules of the 2026-11-19 shards, whose module_inventory additions are not applied in this tree, and 25 are wave-3 modules, among them exactly these 6, one finding each. None of the 6 is in module_inventory (1301 paths); appending the 6 paths removes their 6 findings.\n\nPer module (lines from wc -l; sha256 in new_modules): ArgumentPrinciple 649, ForwardConeLaplaceOpenSet 450, ZetaRealAxisNegative 637, RapidDecreaseDual 766, ContinuousKernelTrace 716, GaussianCylindricalIsserlis 795. Kernel guards by grep (read, not run): ArgumentPrinciple 31 of 31 public declarations (27 theorems, 4 lemmas; its 9 private lemmas are unguarded); ForwardConeLaplaceOpenSet all 22 theorems (its 2 definitions, openForwardCone and timeRay, are unguarded); ZetaRealAxisNegative 40 of 40 (37 theorems, 3 definitions); RapidDecreaseDual 48 of 48 (41, 7); ContinuousKernelTrace 50 of 50 (41, 9); GaussianCylindricalIsserlis 48 of 48 (41, 7). No file declares an axiom or contains a sorry term. The one whole-word 'sorry' match is the header phrase 'discharges no sorry' in ForwardConeLaplaceOpenSet; a substring grep also matches assert_no_sorry guard lines, 4 in RapidDecreaseDual (lines 696-699) and 2 in GaussianCylindricalIsserlis (lines 694-695). None of the six is a Validation module, so validation-as-proof is not listed.\n\nRationales: each of the 6 has exactly 4 sentences (24 in all), 1680 to 2114 characters per rationale and 252 to 942 characters per sentence; the sentences are long because each carries the exact hypotheses and scope limits of the theorems it names.\n\nConcept counts:\n- Required: 34 mentions over 25 distinct existing ids, 5 to 7 per module (5 for ArgumentPrinciple, ForwardConeLaplaceOpenSet, ZetaRealAxisNegative and GaussianCylindricalIsserlis; 7 for RapidDecreaseDual and ContinuousKernelTrace). The most used are analytic-continuation, bochner-integral and tsum-summable (3 each), then deriv-fderiv, measure-theory and gaussian-measure (2 each). All 25 exist in glossary-entries.json, as does every nearest_existing id.\n- Pending: 5 mentions over 3 ids, white-noise (2), minlos-theorem (2) and l2-function-space (1). All 3 exist under META/glossary-new-concepts-2026-11-16/*/entries/ (white-noise and minlos-theorem in measure-operator, l2-function-space in analysis-fourier-l2) and none is applied yet. ArgumentPrinciple, ForwardConeLaplaceOpenSet and ZetaRealAxisNegative have no pending id.\n- Missing: 17 distinct ids with 20 module mentions: 2 high (rapid-decrease-sequence-space, integral-kernel-operator), 8 medium (meromorphic-order, argument-principle, laplace-transform, weak-dual-topology, pushforward-measure, independence-product-measure, trace-class-operator, isserlis-wick-theorem) and 7 low (junk-value, mellin-transform, abel-summation, almost-everywhere, schauder-basis, fubini-theorem, moment-generating-function). 9 reuse earlier proposals (junk-value, laplace-transform, rapid-decrease-sequence-space, weak-dual-topology, pushforward-measure, independence-product-measure, almost-everywhere, integral-kernel-operator, trace-class-operator) and 8 are new. weak-dual-topology is raised from low to medium because at least five reviewed modules now state their main results on WeakDual. None of the 17 exists among the 637 entries or the 33 pending ids. No module is fully covered by existing plus pending entries.\n\nFlags for the integrator:\n1. Pending white-noise entry (measure-operator package). measure-hermite.json already flagged its sentence that independence of the coordinates omega(delta_n) is 'the classical reading, not a stated theorem'. Wave 3 adds the converse, RapidDecreaseDual.extends_whiteNoise_iff_coords, and makes a second clause stale: 'nothing carries the measure to S'(R)'. HermiteWhiteNoise (another wave-3 shard) declares schwartzWhiteNoise_exists, and its header describes white noise on WeakDual R S(R, R) built without Minlos's theorem on S(R) or its nuclearity. For that module I read only the header and the declaration names. The entry should be revised before the package is applied.\n2. trace-class-operator. The kernel-jentzsch.json note requires the entry to say there is 'no trace formula Tr(T_K o T_L) = double integral of K(x,y)L(y,x)'. ContinuousKernelTrace now proves that formula as a diagonal sum in every Hilbert basis, assuming second countability, so that half of the note is out of date. The other half still holds: no trace functional exists on IsTraceClass.\n3. laplace-transform. The kernel-jentzsch rationale for ForwardConeLaplaceUniqueness says, following that module's header (lines 63-64), that agreement on any nonempty open subset of the cone would suffice, and calls this 'not formalized'. ForwardConeLaplaceOpenSet.measure_eq_of_euclideanLaplace_eqOn_open formalizes it. The rationale describes that header correctly, but a dashboard reader would take it as a statement about the whole tree, so a pointer to the new module would avoid that reading.\n4. Cross-shard merges. weak-dual-topology, rapid-decrease-sequence-space, pushforward-measure, independence-product-measure and almost-everywhere are shared with measure-hermite.json. integral-kernel-operator is shared with kernel-jentzsch.json and wilson-temporal.json, and trace-class-operator with kernel-jentzsch.json only (wilson-temporal.json does not propose it). junk-value is shared with validation-other.json, validation-polished.json and wave-1 grid-targets.json. Each should become one entry. The ComplexAnalysis and Measure domain advisories add to those of kernel-jentzsch.json and measure-hermite.json, and each pair should become one rewording.\n5. Possible entry updates, advisory only. ZetaRealAxisNegative's im_ne_zero_of_riemannZeta_eq_zero covers every PhysProof.RiemannHypothesis.NontrivialZetaZero record: the header gives the term im_ne_zero_of_riemannZeta_eq_zero z.isZero z.re_pos.le, which the module does not compile because it does not import PhysProof.Targets.RiemannHypothesis (it checks only an unbundled example). The nontrivial-zero entry could add that such zeros are not real, without claiming more. The analytic-continuation entry could add the several-variable identity theorem used by ForwardConeLaplaceOpenSet.\n\nRepair after the independent audit (verdict FIX-NEEDED). Low finding fixed: the ForwardConeLaplaceOpenSet rationale said the controls 'show that each hypothesis is needed as stated'; they test only the three hypotheses on U (nonempty, open, inside V+), and the rationale now says so and adds that the finiteness and closed-cone support hypotheses on mu and nu are kept from the parent and not tested (the laplace-transform note says the same). Info notes applied: the ArgumentPrinciple rationale now says the border hypothesis forces finite order 'with meromorphy on the closed rectangle', since both lemmas take MeromorphicOn f (Rectangle z w) and the meromorphic-order note was qualified the same way; the ZetaRealAxisNegative rationale now calls negativity on (-2, 0) what the header calls it, 'a standard consequence of the functional equation', instead of saying it needs that equation; the sorry count is stated as whole-word, with the assert_no_sorry substring matches named; and flag 4 attaches wilson-temporal.json to integral-kernel-operator only. The last info note is left to the integrator: this shard carries only scope, new_modules, missing_concepts, domain_record_observations and summary, so schema_version, recorded_at, session_id, investigation_id, author, shard, baseline, review and integration, with base_revision ec9d45d7cbc0d5b4ee29d612722ffb40fb278f57, are added when the shard is recorded. No other rationale, id or count changed except the rationale lengths above.\n\nIntegration needs only module_inventory appends for the 6 paths, plus the new and pending entries above when the packages are applied.",
+  "review": {
+    "final": "PASS-after-repair",
+    "audits": [
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "low",
+            "path": "PhysProof/Analysis/ComplexAnalysis/ForwardConeLaplaceOpenSet.lean",
+            "description": "The third sentence of the coverage_rationale says the controls 'show that each hypothesis is needed as stated'. measure_eq_of_euclideanLaplace_eqOn_open has five kinds of hypothesis: IsFiniteMeasure for mu and nu, support in the closed cone (hmu, hnu), IsOpen U, U.Nonempty and U subset of openForwardCone. The module's controls (open_set_uniqueness_empty_false, open_set_uniqueness_nonopen_false, open_set_uniqueness_outside_cone_false) test only the three hypotheses on U. The header says the finiteness and support hypotheses are 'kept' from the parent; it never says they are needed. The sentence therefore claims more than the theorems show.",
+            "fix": "In the ForwardConeLaplaceOpenSet coverage_rationale, replace 'show that each hypothesis is needed as stated:' with 'show that each of the three hypotheses on U (nonempty, open, inside V+) is needed as stated:'. Optionally add, inside the same sentence, '(the finiteness and closed-cone support hypotheses on mu and nu are kept from the parent and not tested here)'. The rationale keeps its 4 sentences."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Analysis/ComplexAnalysis/Residues/ArgumentPrinciple.lean",
+            "description": "The rationale says 'the border hypothesis alone forces finite order and finitely many zeros and poles'. meromorphicOrderAt_ne_top_of_rectangleBorder and finite_rectangle_inter_meromorphicOrderAt_ne_zero also take MeromorphicOn f (Rectangle z w). In Mathlib, meromorphicOrderAt is 0 by convention for a non-meromorphic f, so the border hypothesis by itself forces nothing. The sentence opens with 'For f meromorphic on ...', so in context this is acceptable.",
+            "fix": "Optional: change 'the border hypothesis alone forces' to 'the border hypothesis, with meromorphy on the closed rectangle, forces'."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Analysis/ComplexAnalysis/ZetaRealAxisNegative.lean",
+            "description": "The rationale says 'Negativity on (-2, 0), which needs the functional equation, is not proved'. The header (line 94-95) says only that this part is 'a standard consequence of the functional equation'. 'Needs' asserts a necessity the source does not state.",
+            "fix": "Optional: change 'which needs the functional equation' to 'which follows from the functional equation'."
+          },
+          {
+            "severity": "info",
+            "description": "The summary says 'the one 'sorry' match in ForwardConeLaplaceOpenSet is the header phrase'. That holds only for whole-word matching. A substring grep also matches the assert_no_sorry lines: 4 in RapidDecreaseDual (lines 696-699) and 2 in GaussianCylindricalIsserlis (lines 694-695).",
+            "fix": "Optional: write 'the one whole-word 'sorry' match'."
+          },
+          {
+            "severity": "info",
+            "description": "Flag 4 says integral-kernel-operator and trace-class-operator are 'shared with kernel-jentzsch.json (and wilson-temporal.json)'. wilson-temporal.json proposes only integral-kernel-operator, not trace-class-operator. The also_proposed_by lists of the two entries are correct.",
+            "fix": "Optional: move the parenthetical so that it attaches only to integral-kernel-operator."
+          },
+          {
+            "severity": "info",
+            "description": "The settled shards (kernel-jentzsch.json, validation-other.json, measure-hermite.json) carry the top-level keys schema_version, recorded_at, session_id, investigation_id, author, base_revision, shard, baseline, review and integration. This shard has scope, new_modules, missing_concepts, domain_record_observations and summary. The base revision ec9d45d7c appears only in the scope prose. These keys may be added at integration.",
+            "fix": "The integrator adds the metadata keys, with base_revision ec9d45d7cbc0d5b4ee29d612722ffb40fb278f57, when recording the shard."
+          }
+        ],
+        "summary": "Audit of shard w3-analysis: one low finding (ForwardConeLaplaceOpenSet rationale overclaim), everything else verified. Read-only, in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD ec9d45d7cbc0d5b4ee29d612722ffb40fb278f57; main 32349eeb4 is an ancestor. The one write was the checker's stdout and scratch notes, saved to the scratchpad at /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-quizzical-gagarin-a90105/4ef3715f-65df-4268-acc4-221582d92663/scratchpad. No git write, lake, lean or make was run.\n\n1. Hashes and line counts. All 6 sha256 values (sha256sum) and line counts (wc -l: 649, 450, 637, 766, 716, 795) match. The six files are unmodified in the tree and none is on main. PhysProof.lean imports all six, and the last first-parent merges are 0fc9b1c4e, dc9d700f2, b1ef65462, 559a437db, 593111713 and 516dd1049, as stated.\n\n2. Ids exist. All 25 distinct required ids are among the 637 entries in glossary-entries.json, and so is every nearest_existing id. The 3 pending ids exist in the wave-2 packages: white-noise and minlos-theorem in measure-operator/entries, l2-function-space in analysis-fourier-l2/entries. None of the 33 pending ids is applied yet. None of the 17 missing ids exists among the entries or the pending ids. Reuse matches the earlier shards:\n   - junk-value: grid-targets, validation-other, validation-polished.\n   - laplace-transform: kernel-jentzsch.\n   - rapid-decrease-sequence-space (high, 4 modules), weak-dual-topology (low, 3 modules), almost-everywhere: measure-hermite.\n   - pushforward-measure: freefield-b, measure-hermite.\n   - independence-product-measure: qft-hk, session-other, measure-hermite.\n   - integral-kernel-operator: session-other, session-qft, kernel-jentzsch (high), wilson-temporal (medium).\n   - trace-class-operator: session-other, kernel-jentzsch.\n   The other 8 ids are new. The quoted kernel-jentzsch notes and the measure-hermite flag on the white-noise sentence are accurate.\n\n3. Concepts. I read each module in full. Required, pending and missing concepts match what the main statements use:\n   - residue is defined through limUnder on the punctured filter, which justifies filter-tendsto.\n   - logDeriv is the deriv-fderiv use.\n   - V+ is the causal-structure use.\n   - slowlyIncreasingEquiv (a linear equivalence onto a submodule) is the equiv-iso and module-submodule use.\n   - iteratedDeriv_mgf_zero is the deriv-fderiv use for the moment-generating function.\n   - The Minlos-Gaussian and white-noise instances support the pending minlos-theorem and white-noise ids.\n\n4. Rationales. I checked every claim against the theorem statements and their hypotheses:\n   - ArgumentPrinciple: the border-order and corner 1/4 control and the Cauchy formula.\n   - ZetaRealAxisNegative: the non-strict bound, the s=0 and s=1 junk-value controls, zeta_limit_aux1 and the cited value -1.4604.\n   - RapidDecreaseDual: the Schauder-type basis, the linear-only identification and the coordinate-law characterization of white noise.\n   - ContinuousKernelTrace: which results need second countability, the controls (1, 2, conjugate, transpose, non-commuting) and m >= 2.\n   - GaussianCylindricalIsserlis: the Rademacher, coefficient, two-pairing and asymmetric-form controls.\n   All of these are faithful. The one exception is ForwardConeLaplaceOpenSet's 'each hypothesis is needed as stated' (low): the controls test only the three hypotheses on U, not the finiteness or cone-support hypotheses on mu and nu. Two optional wording notes: 'alone' in the ArgumentPrinciple rationale and 'needs' in the ZetaRealAxisNegative rationale.\n\n5. Summary counts. All verified:\n   - Checker: python3 scripts/check-glossary-coverage.py --json reports 55 hard findings, all new-module-review: 30 wave-2 modules from the 2026-11-19 shards and 25 wave-3 modules, including these 6. new_domains is empty, module_inventory has 1301 paths, none of the 6 is in it, and the entries file, coverage file and checker are identical to main.\n   - Kernel guards: 31/31 public declarations (9 private lemmas unguarded), 22 theorems (2 definitions unguarded), 40 (37+3), 48 (41+7), 50 (41+9) and 48 (41+7). No axioms; the only whole-word sorry is the header phrase in ForwardConeLaplaceOpenSet.\n   - Rationales: 4 sentences each, 1643 to 2041 characters.\n   - Concept counts: required 34 mentions over 25 ids, with the stated per-id frequencies; pending 5 over 3; missing 20 over 17, split 2 high, 8 medium and 7 low.\n   - Domain observations: 3 of 9, 12 of 18 and 5 of 10 direct children are correct, and kernel-jentzsch did say the Analysis record 'fits as written'.\n   - Flags: HermiteWhiteNoise's schwartzWhiteNoise_exists and its header statement that it uses neither Minlos on S(R) nor its nuclearity, the NontrivialZetaZero fields, and the header line 63 claim of ForwardConeLaplaceUniqueness are all accurate.\n\n6. Coverage. Each of the 6 required paths appears exactly once. All four directories (PhysProof/Analysis, .../ComplexAnalysis, .../ComplexAnalysis/Residues, .../Measure) have source_domains records, so no directory is unmapped and the integrator has no separate finding to record."
+      },
+      {
+        "verdict": "PASS",
+        "issues": [
+          {
+            "severity": "info",
+            "path": "PhysProof/Analysis/ComplexAnalysis/Residues/ArgumentPrinciple.lean",
+            "description": "The meromorphic-order note in top-level missing_concepts says 'ArgumentPrinciple states every result through Mathlib's MeromorphicOn and meromorphicOrderAt'. Two of the six main theorems do not. rectangleIntegral'_logDeriv_eq_finsum_analyticOrderNatAt (lines 362-367) assumes AnalyticOnNhd ℂ f (Rectangle z w) and f p ≠ 0 on the border, and its conclusion uses analyticOrderNatAt. cauchyIntegralFormula_rectangle (lines 380-383) assumes HolomorphicOn. The note is about the form of the statements, not about what they prove, so this is not an overclaim of content.",
+            "fix": "Replace 'states every result through Mathlib's MeromorphicOn and meromorphicOrderAt' with 'states its argument-principle results through Mathlib's MeromorphicOn and meromorphicOrderAt (the zero-count corollary uses AnalyticOnNhd and analyticOrderNatAt, and the Cauchy formula uses HolomorphicOn)'."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Analysis/ComplexAnalysis/Residues/ArgumentPrinciple.lean",
+            "description": "The rationale calls the Cauchy integral formula one of the 'Corollaries', and the argument-principle note says the module 'applies that theorem to logDeriv f and gets ... the Cauchy integral formula'. cauchyIntegralFormula_rectangle does not come from the argument principle or from logDeriv f. It applies the ported ResidueTheoremOnRectangleWithSimplePole' to f(s)/(s - p) (line 384). The header lists it as a separate main theorem.",
+            "fix": "In the rationale, write 'Further results are the zero count ... and, from the ported simple-pole theorem applied to f(s)/(s - p), the Cauchy integral formula ...'. In the argument-principle note, end the sentence with '... nonzero on its border; applied to f(s)/(s - p), the same ported simple-pole machinery gives the Cauchy integral formula on rectangles'."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Analysis/Measure/GaussianCylindricalIsserlis.lean",
+            "description": "The rationale says 'the mixed moments follow by inclusion-exclusion polarization over the sixteen subsets of four indices, which uses the symmetry of B'. That holds for the four-point formula. The three-point function, also a mixed moment, comes from polarization over the eight subsets of {1,2,3} (mul_three_eq_sum_pow_three, integral_eval_mul_three_of_extends_gaussian) and does not use the symmetry of B. The wording follows the header's own loose phrasing, so this is a precision edit, not a correction.",
+            "fix": "Write 'the four-point mixed moments follow by inclusion-exclusion polarization over the sixteen subsets of four indices, which uses the symmetry of B (the three-point function by the eight subsets of three indices)'."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Analysis/ContinuousKernelTrace.lean",
+            "description": "Minor consistency point. The PhysProof/Analysis domain observation says ContinuousKernelTrace 'uses hilbert-space (L2(mu)) and measure-theory', but the module's required_concepts list neither. L2(mu) is covered by the pending l2-function-space, and every main statement is an iterated Bochner integral against a finite measure. The sibling ContinuousKernelHilbertSchmidt in kernel-jentzsch.json lists measure-theory.",
+            "fix": "Optional: add measure-theory (and bochner-integral if wanted) to ContinuousKernelTrace's required_concepts, which would make it 8-9 ids. Alternatively, reword the observation to 'it works on L2(mu) of a finite measure (l2-function-space, pending)' and update the concept counts in the summary."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Analysis/ComplexAnalysis/Residues/ArgumentPrinciple.lean",
+            "description": "The meromorphic-order note says 'no entry defines the order or the multiplicity of zeros and poles'. That is correct. However, hadamard-factorization is the one existing entry that mentions zeros counted with multiplicities (of entire functions), and it is the closest neighbour for the multiplicity reading.",
+            "fix": "Optional: add hadamard-factorization to meromorphic-order's nearest_existing (it exists in glossary-entries.json)."
+          }
+        ],
+        "summary": "Verdict: PASS. Nothing at low severity or above. There are five info-level wording notes, listed in issues.\n\nI audited read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD ec9d45d7c; main 32349eeb4 is an ancestor. I read each of the six modules in full. The only commands were sha256sum, wc, grep, read-only git log and diff, and scripts/check-glossary-coverage.py --json with stdout sent to a scratchpad file; git status --porcelain was identical before and after. I wrote nothing in the tree.\n\n1. **Hashes and lines:** all six sha256 values match, as do the line counts (649, 450, 637, 766, 716, 795). All six files are tracked and unmodified, and PhysProof.lean imports all six (lines 1172-1190). The last first-parent merges (0fc9b1c4e, dc9d700f2, b1ef65462, 559a437db, 593111713, 516dd1049) match. glossary-entries.json, glossary-coverage.json and the checker are identical between main and HEAD.\n\n2. **Ids:** all 25 distinct required ids (34 mentions) exist among the 637 entries, and so does every nearest_existing id. The three pending ids are in the wave-2 packages: white-noise and minlos-theorem in measure-operator, l2-function-space in analysis-fourier-l2. None of the 17 missing ids is among the 637 entries or the 33 pending ids. The reuse claims all check out by grep of the 2026-11-15 and 2026-11-19 shards: junk-value, laplace-transform, rapid-decrease-sequence-space, weak-dual-topology, pushforward-measure (freefield-b uses the 'concept' key), independence-product-measure, almost-everywhere, integral-kernel-operator and trace-class-operator (not proposed in wilson-temporal). The other 8 ids are new. The priorities quoted from earlier shards are correct (high/4 modules, low/3 modules and so on).\n\n3. **Concepts:** they match what the statements use. For example, residue is defined through limUnder, so filter-tendsto fits; RapidDecreaseDual uses infinitePi, Measure.map, ∀ᵐ and HasSum bases; ContinuousKernelTrace uses Lp, HilbertBasis, adjoint and polarization.\n\n4. **Rationales:** each was checked against the theorem statements and their binders. Points confirmed include:\n   - **ArgumentPrinciple:** the border hypothesis is order 0, and the corner control gives 1/4 against an order sum of 1.\n   - **ForwardConeLaplaceOpenSet:** the controls test only the three hypotheses on U, and the outside-cone refutation holds only in the Bochner convention.\n   - **ZetaRealAxisNegative:** the upper bound is non-strict, the identity needs s ≠ 1 and 0 < re s, the series form fails for 0 < σ ≤ 1, and negativity on (-2, 0) is not proved.\n   - **RapidDecreaseDual:** the identification is linear only, measure_ext and extends_whiteNoise_iff need no finiteness hypothesis, and the almost-sure expansion is deterministic.\n   - **ContinuousKernelTrace:** the Hilbert-Schmidt inner-product formula assumes no countability, while the adjoint, composition, trace and power results assume SecondCountableTopology, with m ≥ 2.\n   - **GaussianCylindricalIsserlis:** the theorems hold for every ν that extends a centred Gaussian with symmetric positive semidefinite B, and the controls give 12 against 48 and 3 against 2.\n\n   Every rationale has exactly 4 sentences: 1680-2114 characters per rationale and 252-942 per sentence.\n\n5. **Summary counts:**\n   - The checker reports 55 hard findings, all new-module-review: 30 wave-2 modules from the 2026-11-19 shards and 25 wave-3 modules, including these 6, one finding each.\n   - module_inventory has 1301 paths and none of the six is in it; new_domains is empty.\n   - Kernel guards: 31 public (27 theorems + 4 lemmas, 9 private lemmas unguarded); 22 theorems (openForwardCone and timeRay unguarded); 40 (37 + 3); 48 (41 + 7, including the @[simp] slowlyIncreasingEquiv_apply); 50 (41 + 9); 48 (41 + 7).\n   - Sorry: the only whole-word match is the header phrase 'discharges no sorry' at line 46 of ForwardConeLaplaceOpenSet. The assert_no_sorry lines are at 696-699 (RapidDecreaseDual) and 694-695 (GaussianCylindricalIsserlis). No file declares an axiom.\n   - Concept counts: required 34 mentions over 25 distinct ids; pending 5 mentions over 3 ids; missing 17 ids with 20 module mentions (2 high, 8 medium, 7 low); every needed_by is consistent with the per-module lists.\n   - Cross-references hold: the white-noise entry quotes, HermiteWhiteNoise.schwartzWhiteNoise_exists and its no-Minlos-on-S(R) header, the kernel-jentzsch 'not formalized' text (ForwardConeLaplaceUniqueness lines 63-64) and its 'record fits as written' remark, the NontrivialZetaZero fields, and the directory counts (Analysis has 10 direct modules, ComplexAnalysis 9, Measure 18).\n\n6. **Coverage:** each of the six modules appears exactly once. All four directories (PhysProof/Analysis, ComplexAnalysis, ComplexAnalysis/Residues, Measure) have source_domains records, so no directory is unmapped and there is no separate hard finding."
+      }
+    ]
+  },
+  "integration": {
+    "coverage_map_changes": [
+      "append every new_modules[].path to module_inventory in dashboard/src/data/glossary-coverage.json"
+    ],
+    "pending_concepts_note": "pending_concepts name ids from the unapplied wave-2 packages META/glossary-new-concepts-2026-11-16/; apply those packages first or alongside.",
+    "blocked_on": "the dashboard pre-commit build gate needs Node, which is broken on the host"
+  }
+}

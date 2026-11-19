@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-19T06:50:33+00:00",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-review-w3-ym-operators-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5), assembled by Claude Code loop integrator (Opus 5.5)",
+  "base_revision": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+  "shard": "w3-ym-operators",
+  "scope": "Shard w3-ym-operators: glossary coverage review of the four wave-3 modules of this shard that scripts/check-glossary-coverage.py reports as new-module-review: PhysProof/Physics/QFT/Constructive/WilsonTransferComplexGroundStates.lean, PhysProof/Physics/QFT/Constructive/WilsonTemporalVacuum.lean, PhysProof/Physics/Classical/YangMillsGaugeGroupAction.lean and PhysProof/Physics/GUT/ElitzurInequality.lean. Each was read in full, header first, read-only in the wave-3 integration tree /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD ec9d45d7cbc0d5b4ee29d612722ffb40fb278f57 (\"Root imports and omnibus entries for the 25 wave-3 modules\"), the base revision of this review. When the shard was written that tree had main (32349eeb4) as an ancestor. Main has since advanced to 2bba46ffd, which contains ec9d45d7c plus one receipt commit that touches only META/claude-integration-2026-11-19/README.md; git diff ec9d45d7c main changes nothing under PhysProof/, dashboard/src/data/ or META/glossary-new-concepts-2026-11-16, so nothing reviewed here changed, and main was still 2bba46ffd in the second repair pass. On the first-parent line the four modules arrive in the merges fbcacec4c, 1e3130c33, 23ff4744a and 788bbb8e2. The four files, dashboard/src/data/glossary-entries.json and dashboard/src/data/glossary-coverage.json are committed and clean there; the tree's uncommitted changes are generated reports and untracked node_modules, none of them in these paths. Hashes come from sha256sum and line counts from wc -l in that tree, and were re-measured unchanged in both repair passes. Required ids were checked against glossary-entries.json (637 entries) and pending ids against the 33 \"id\" fields of META/glossary-new-concepts-2026-11-16/*/entries/*.json, which are identical on main and in the tree and none of which is yet in glossary-entries.json. The format follows the session-1062 shards in META/glossary-module-review-2026-11-19 (validation-other.json, kernel-jentzsch.json, wilson-temporal.json). The assert_pure_kernel counts come from reading the source, not from running it. This is a review of the vocabulary each module needs; it is not a build, a kernel replay or an axiom census. Nothing was written to the repository and no git write, lake, lean or make was run. check-glossary-coverage.py was run read-only (--json, stdout redirected to the session scratchpad) once at review and once in each of the two repair passes, and git status was the same before and after each run. This version repairs the shard after a second independent audit (verdict FIX-NEEDED, two low findings and four info notes), which followed a first (verdict FIX-NEEDED, three low findings and six info notes); the summary lists what changed in each pass.",
+  "baseline": {
+    "checker": "python3 scripts/check-glossary-coverage.py --json",
+    "hard_findings_at_wave3_landing": 55,
+    "hard_findings_by_code": {
+      "new-module-review": 55
+    },
+    "shard_new_modules": 4
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferComplexGroundStates.lean",
+      "sha256": "3adfe2c594e8f8d70fcaac9b608be787596777ddd0ed46aef40f3e570c2a383c",
+      "lines": 1096,
+      "required_concepts": [
+        "transfer-matrix",
+        "lattice-gauge",
+        "su-n",
+        "wilson-plaquette",
+        "eigenvalue-eigenvector",
+        "spectral-gap",
+        "hilbert-schmidt-operator",
+        "orthonormal-basis",
+        "filter-tendsto"
+      ],
+      "pending_concepts": [
+        "jentzsch-theorem",
+        "haar-measure",
+        "l2-function-space"
+      ],
+      "missing_concepts": [
+        "complexification",
+        "trace-class-operator",
+        "integral-kernel-operator",
+        "temporal-gauge"
+      ],
+      "coverage_rationale": "Composing the wave-2 kernel layers with no new analysis, the module proves for three Wilson-weight integral operators in one finite volume (the temporal-gauge SU(N) slice operator temporalTransfer on (ZMod L)^ds, the slice transfer operator transferL2 with kernel exp(-beta S) on n links of a compact, second-countable Borel space G with a probability measure, and the side-four link-reflection Gram operator WilsonTransferL2.transfer) that each complex operator is the complexification of its real one (temporalTransfer and WilsonTransferL2.transfer at beta >= 0, where they are defined, their continuous-kernel versions at every real beta, transferL2 at every real beta and jointly continuous S), so the real Jentzsch conclusion holds on complex L2: a unit real v0 > 0 almost everywhere with ||Tc|| = ||Tr|| and Tc(iota v0) = ||Tc|| iota v0, every complex top eigenvector a complex multiple of iota v0, and some 0 <= delta < ||Tc|| bounding Tc on the complement of iota v0 (for transferL2 with symmetric S and Hausdorff G). Each decay theorem restates a Jentzsch v0 with its own existential gap delta, or ratio r, and proves ||T^n w|| <= delta^n ||w|| on the complement of v0, |<f, T^n g> - ||T||^n <f, v0><v0, g>| <= delta^n ||f|| ||g|| and convergence of <f, T^n g>/||T||^n to <f, v0><v0, g> at a ratio r < 1 for the real operators at every real beta, and the n-step bound on the complement of iota v0 for the complex operators where they are defined (for transferL2, real and complex, again with symmetric S and Hausdorff G); each complex operator is Hilbert-Schmidt (transferL2 needs G : Type), T o T satisfies the in-tree IsTraceClass, and in every Hilbert basis the Hilbert-Schmidt sum is the iterated double integral of the weight at coupling 2 beta. Kernel-checked controls (all 43 public theorems carry assert_pure_kernel): at beta = 0 the complex ground state of temporalTransfer and of the Gram operator is unitState and the Hilbert-Schmidt sum is 1 = ||Tc||^2; i iota v0 is a top eigenvector of temporalTransfer and no real multiple of iota v0, and no real vector spans that eigenspace over R; no delta < ||Tc|| bounds temporalTransfer or its powers on the whole space; zero-coupling uniqueness fails without positivity; for SU(2), ds != 0 and beta > 0, temporalTransfer is not the complexification of the beta = 0 real operator; and for SU(2), ds != 0, L != 0 and beta >= 0 the complex gap clause has content. Not proved: a Yang-Mills mass gap or physical time evolution, since delta is unestimated and not uniform in L, ds, n, N, beta or the volume (delta/||T|| may tend to 1), the Gram operator is not a transfer matrix, temporalTransfer has no Gauss-law projection, transferL2 allows any symmetric continuous S, and the decay concerns powers of these lattice operators, not osTimeTranslate, an OS space, a Hamiltonian or a correlation function; IsTraceClass is a predicate with no trace computed or equated with a partition function; the gap clauses are vacuous on one-point configuration spaces (ds = 0 or N <= 1 for the slice operator, n = 0 or one-point G for transferL2, N <= 1 for the Gram operator), non-degeneracy is proved only for temporalTransfer at SU(2) with ds != 0, and v0 is identified only at beta = 0."
+    },
+    {
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalVacuum.lean",
+      "sha256": "987d20f5217046ba663b379c51fb5398b2073357041f678263c573e7888344a6",
+      "lines": 1132,
+      "required_concepts": [
+        "transfer-matrix",
+        "lattice-gauge",
+        "su-n",
+        "wilson-plaquette",
+        "eigenvalue-eigenvector",
+        "spectral-gap"
+      ],
+      "pending_concepts": [
+        "jentzsch-theorem",
+        "haar-measure",
+        "l2-function-space"
+      ],
+      "missing_concepts": [
+        "temporal-gauge",
+        "gauge-transformation",
+        "invariant-subspace",
+        "complexification",
+        "integral-kernel-operator"
+      ],
+      "coverage_rationale": "On one finite periodic spatial torus (ZMod L)^ds, at every real beta, the real temporal-gauge slice operator T = realTemporalTransfer N ds L beta commutes with the pullback realGaugeOp g along every time-independent site gauge g, and every eigenvector of T for ||T|| is gauge invariant (Jentzsch simplicity, positivity of pullbacks and the isometry force G_g v0 = v0), so iota v0 lies in the group-level Gauss-law subspace S of WilsonTemporalGaugeCovariance; for beta >= 0 every complex top eigenvector of temporalTransfer is gauge invariant, the compression of temporalTransfer to S has norm ||T||, its top eigenvectors are exactly the complex multiples of iota v0, and one delta < ||T|| bounds the real operator on the complement of v0, the complex operator on the complement of iota v0 and the compression on the part of S orthogonal to iota v0. With no spatial plaquettes (ds < 2), at every real beta, T 1 = kineticMass 1, ||T|| = kineticMass = (Haar integral over SU(N) of exp(beta (ntr g - 1)))^(ds L^ds), not evaluated in closed form, and every unit, almost everywhere positive top eigenvector is the constant state; with 0 < N, beta != 0 and some slice of positive spatial action, T 1 is no multiple of 1 (beta > 0 through the complex operator, beta < 0 by a direct row-mass argument), so for 2 <= N, 2 <= L and beta != 0 the constant state is an eigenvector, and the ground state, exactly when ds < 2; and for 2 <= N, 0 < ds the kinetic mass is below 1 at beta > 0 and above 1 at beta < 0, so at ds = 1 the norm is below 1 for beta > 0 and above 1 for beta < 0, where T is not a contraction. Kernel-checked controls (57 theorems and the def realGaugeOp, every public declaration, carry assert_pure_kernel): for 2 <= N, 0 < ds, 2 <= L the witness gauge operator is not the identity and S is proper while iota v0 is fixed; for SU(2) on (ZMod 4)^2 and every beta >= 0 a nonzero gauge-invariant state orthogonal to iota v0 is damped strictly; complex multiples cannot be replaced by real ones; at ds < 2 the unit-norm and positivity hypotheses of the constant-state identification do work; beta != 0 and 2 <= N do work (the constant state is an eigenvector at beta = 0 with N = ds = L = 2, and at N = 1 with ds = L = 2, beta = 1); and ||T|| <= 1 is false for SU(2) on ZMod 3 at beta = -1. Not proved: 'vacuum' in the names is the top eigenvector of one finite-volume slice operator, not the Yang-Mills vacuum, and nothing is a mass gap, since temporal links are fixed at 1, the Wilson Gibbs measure is not Gauss-law reduced, gaugeProjection is not identified with the Haar average of G_g or temporal-link integration, Gauss's law is only group-level invariance, and delta is unestimated and may approach ||T|| as L grows; complex statements need beta >= 0; L = 1 with 2 <= ds is undecided, as is properness of S at L = 1 for N >= 3; at 2 <= ds the ground state is identified only as not constant; and the complexification is a private local lemma that, with the complex gap clause, duplicates public results of the sibling wave-3 module WilsonTransferComplexGroundStates."
+    },
+    {
+      "path": "PhysProof/Physics/Classical/YangMillsGaugeGroupAction.lean",
+      "sha256": "0c5d3a3ad598f1618bfe7cb94eeb939346b758b634192ba7303457c7afe1b12d",
+      "lines": 1215,
+      "required_concepts": [
+        "gauge-theory",
+        "gauge-connection",
+        "field-strength",
+        "yang-mills",
+        "su-n",
+        "determinant",
+        "trace",
+        "fundamental-adjoint-rep",
+        "star-ring",
+        "deriv-fderiv"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "gauge-transformation",
+        "covariant-derivative",
+        "yang-mills-equations",
+        "contdiff-order",
+        "unitary-group",
+        "jacobi-liouville-formula"
+      ],
+      "coverage_rationale": "For the in-tree transformation A' = g A g^dagger - (dg) g^dagger of a GaugeField on flat R^4 (D = d + A, commutator bracket), with gauge functions ContDiff R top, which is analytic in current Mathlib, valued in a normed star-algebra, the module proves that transforming by g1 and then g2 is transforming by x -> g2 x * g1 x when g1 is unitary-valued (g2 need not be), that the constant gauge 1 acts as the identity, that g^dagger undoes g in both orders for unitary-valued g, and that -g acts like g for every analytic g; for unitary-valued g, anti-Hermitian (u(n)) fields stay anti-Hermitian and the Yang-Mills current is conjugated, sum_mu D_{A'} F'_{mu nu} = g (sum_mu D_A F_{mu nu}) g^dagger, so A' solves the in-tree isYangMillsSolution exactly when A does. For U(n)-valued matrix gauges of constant determinant, tr((d_v g) g^dagger) = 0 is the in-tree SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero (Liouville's formula) applied to g packaged as a BaseUnitaryFrame, not a new proof, so tr A'_mu = tr A_mu and su(n)-valued fields stay in su(n) under SU(n)-valued gauges; for unitary-valued g, a continuous bilinear action rho with rho(ab)v = rho a (rho b v) and psi differentiable at x, D_{A'}(rho(g) psi) = rho(g) D_A psi with D_A psi = d psi + rho(A) psi, whose Matrix.mulVec case is D_{A'}(g psi) = g D_A psi for U(n)-valued g and C^n-valued fundamental matter; and for unitary-valued g the pure gauge -(dg) g^dagger has zero field strength and solves the equation. Kernel-checked controls (all 72 declarations, 63 theorems and 9 defs, carry assert_pure_kernel): the constant SU(2) gauges i sigma_x and rz = diag(3/5 + 4i/5, 3/5 - 4i/5) show that order matters, while the anticommuting pair i sigma_x, i sigma_z first proposed cannot, because -g acts like g (a recorded premise correction); the non-unitary 2*1 breaks the group, inverse and matter laws, and the non-unitary (1 + x0)*1 the u(n) law; the U(2)-valued phase frame e^{i x0}*1, whose determinant varies, breaks the trace law, while the constant i*1 of determinant -1 satisfies it (an elaborated example from guarded lemmas, itself unguarded), so det g = 1 is sufficient but not necessary; the pure gauge of rotFrame is nonzero and, by an unguarded example from the guarded pureGauge_isYangMillsSolution, a solution; and the constant su(2) field of the covariance module is not a solution, so the iff is not between two always-true statements. Not covered: gauge functions that are only C-infinity; bundles, patching or more than one global frame on R^4; a Minkowski-signature equation (isYangMillsSolution sums sum_mu D_mu F_{mu nu} with no metric) and solutions beyond pure gauges; the trace law beyond matrices; a mutant for the Yang-Mills iff without unitarity; and matter whose group and Lie-algebra actions differ, such as the adjoint or tensor products (adjoint-type fields use the covariance module's covariantDerivative_unitaryGauge), with no Dirac operator or matter action defined and the older fieldStrength_gauge_covariant and AdjointRep untouched."
+    },
+    {
+      "path": "PhysProof/Physics/GUT/ElitzurInequality.lean",
+      "sha256": "345ce638e8cf5a087595c1cd330ab91fafbc7ea4e0d7e1d2b2e0f3d41da5dace",
+      "lines": 833,
+      "required_concepts": [
+        "gibbs-measure",
+        "partition-function",
+        "probability-expectation",
+        "lattice-gauge",
+        "graph-basics",
+        "group",
+        "higgs-symmetry-breaking"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "elitzur-theorem",
+        "spontaneous-symmetry-breaking",
+        "gauge-transformation"
+      ],
+      "coverage_rationale": "For a finite Gibbs system with weight exp(-Sinv - J Ssrc) on a nonempty finite configuration space and a nonempty finite family of bijections (no group axioms are used; elitzur_bound is the MulAction corollary for a finite group) that leaves Sinv invariant and moves the source by at most B, the module proves the orbit-averaging identity and Elitzur's inequality |<O>_J| <= (exp(|J| B) - 1) M for every real J and every observable with |O| <= M whose orbit sum vanishes at every configuration. For Z2 lattice gauge theory on a finite oriented link multigraph (self-loops and multiple links allowed), with site gauges sigma_e -> g(src e) sigma_e g(tgt e) and the uniform link source -sum_e sigma_e, a gauge transformation at a site v moves the source by at most 2 deg v, so |<sigma_e>_J| <= exp(2 |J| deg v) - 1 whenever the action is invariant under the gauge transformations at an endpoint v of e at exactly one end (e is not a self-loop); for fully gauge-invariant actions <sigma_e>_0 = 0 off self-loops and one J0 > 0, depending only on d and epsilon, gives |<sigma_e>_J| < epsilon whenever |J| < J0 and deg v <= d (v again an endpoint of e at exactly one end) on every finite link graph; and on the in-tree periodic lattice torusGraph d L (deg v <= 2d) the bound is exp(4 d |J|) - 1, with one J0 for every side L >= 2. Kernel-checked controls on two sites joined by two parallel links (all 34 theorems and 14 of the 15 definitions carry assert_pure_kernel, the structure LinkGraph not): a non-invariant action gives <sigma_0>_0 > 0 against the claimed bound 0; the invariant loop sigma_0 sigma_1 under the invariant action -sigma_0 sigma_1 has nonvanishing orbit sum and positive expectation at J = 0, so without cancellation the bound fails there for every B and M; the non-invariant 1 + sigma_0 has orbit sum 2 and, under the zero action at J = 0, positive expectation, so non-invariance alone is not the operative hypothesis (refuting a literal reading of the opaque ElitzurTheoremHolds docstring); and the zero action with J > 0 gives <sigma_0>_J > 0; separately, a Lean example on Site d 1 (elaborated, but an example carries no assert_pure_kernel guard) shows that at side L = 1 every torus link is a self-loop, which is why L >= 2 is assumed. Everything is a finite sum: no infinite-volume limit is constructed, and that a limit would inherit the volume-uniform bound is a remark, not a theorem; only finite groups are covered, not SU(N) with Haar measure, whose zero-source finite-volume counterpart is the Haar projection of WilsonGaugeAveraging; the bound adds nothing to |<O>| <= M once |J| B >= log 2; Elitzur's paper is cited, not read, and the argument was reconstructed; and the opaque ElitzurTheoremHolds with its placeholder axiom in SymmetryBreaking is untouched, this module being only a candidate referent."
+    }
+  ],
+  "missing_concepts": [
+    {
+      "proposed_id": "complexification",
+      "concept": "Complexification of a real Hilbert space and of a bounded real operator (RealComplexL2.IsComplexificationOf on L2)",
+      "priority": "high",
+      "nearest_existing": [
+        "complex-numbers",
+        "inner-product-space",
+        "hilbert-space",
+        "continuous-linear-map"
+      ],
+      "note": "Wave 2 (kernel-jentzsch.json) proposed this id at medium for RealComplexL2Jentzsch. Two wave-3 modules now rest on it. WilsonTransferComplexGroundStates proves that temporalTransfer, transferL2 and WilsonTransferL2.transfer are the complexifications of their real operators and carries the Jentzsch ground state, the gap and the n-step bound to complex L2 that way. WilsonTemporalVacuum uses the same fact, through a private lemma, to reach the complex top eigenvectors and the gauge-invariant compression. With three modules, high fits. The entry must say that simplicity carries over as complex multiples of iota v0, not real ones (temporalTransfer_not_realSimplicity refutes the real-multiple form for every candidate v0), and that the bridge pairs the two operators at the same coupling (temporalTransfer_not_isComplexificationOf_zeroCoupling). It should stay apart from realification-real-structure proposed in lie-su-gut.json (C^n as R^2n and conjugate-linear involutions on a complex vector space, which that proposal keeps apart from real forms of Lie algebras); a conjugation on a complexified real Hilbert space is a real structure, so the two entries should cross-link. In the tree the relation is operator-level, Tc (iota u) = iota (Tr u) with iota = ofRealL2 from L2(mu; R) into L2(mu; C), and RealComplexL2Jentzsch defines no conjugation. Needed by: WilsonTransferComplexGroundStates, WilsonTemporalVacuum (and RealComplexL2Jentzsch)."
+    },
+    {
+      "proposed_id": "integral-kernel-operator",
+      "concept": "Integral operator f -> integral of K(x,y) f(y) dmu(y) on L2(mu), with a continuous kernel on a compact space",
+      "priority": "high",
+      "nearest_existing": [
+        "compact-operator",
+        "hilbert-schmidt-operator",
+        "transfer-matrix"
+      ],
+      "note": "Proposed in wave 1 (session-qft.json, session-other.json) and wave 2 (kernel-jentzsch.json at high, wilson-temporal.json at medium). WilsonTransferComplexGroundStates states its every-beta results for the continuous-kernel versions (ContinuousKernelCompact.kernelOperator of the complex kernel) of temporalTransfer and WilsonTransferL2.transfer, and carries them to the named operators at beta >= 0 through temporalTransfer_eq_kernelOperator and WilsonTransferL2.transfer_eq_kernelOperator; its transferL2 results are stated for transferL2 itself at every beta, and reach the kernel layer through KernelTransferJentzsch.transferL2_eq_kernelOperator inside the proofs. Its Hilbert-Schmidt sums are iterated integrals of the squared kernel. WilsonTemporalVacuum decides the constant state through the kernel row mass unitResponse, the integral of K_beta(U, V) over V, which it proves continuous as ContinuousKernelCompact.applyFn. One entry should serve all these shards. Needed by: WilsonTransferComplexGroundStates, WilsonTemporalVacuum."
+    },
+    {
+      "proposed_id": "temporal-gauge",
+      "concept": "Temporal (axial) gauge, its residual time-independent gauge symmetry, and the group-level Gauss-law (gauge-invariant) subspace",
+      "priority": "high",
+      "nearest_existing": [
+        "lattice-gauge",
+        "gauge-theory",
+        "wilson-plaquette"
+      ],
+      "note": "Proposed in wave 1 (session-qft.json) and wave 2 (wilson-temporal.json at high, kernel-jentzsch.json at medium). Both wave-3 Wilson modules work in this gauge, with temporal links fixed to 1. WilsonTemporalVacuum proves that the slice ground state lies in the group-level Gauss-law subspace (invariance under every time-independent site gauge) and that the compression to that subspace keeps the norm, the top eigenvector and the gap bound. It does not integrate temporal links, does not remove Polyakov loops and does not identify gaugeProjection with the Haar average of the gauge operators. The entry must keep the group-level Gauss law, its infinitesimal divergence form and the Gauss-law reduction of the Wilson Gibbs measure apart. Needed by: WilsonTransferComplexGroundStates, WilsonTemporalVacuum."
+    },
+    {
+      "proposed_id": "gauge-transformation",
+      "concept": "Gauge transformation: a local change of internal frame and its action on links, gauge potentials and matter",
+      "priority": "high",
+      "nearest_existing": [
+        "gauge-theory",
+        "lattice-gauge",
+        "field-strength",
+        "fundamental-adjoint-rep"
+      ],
+      "note": "Proposed in wave 2 (wilson-temporal.json) for WilsonTemporalGaugeCovariance and YangMillsMatrixGaugeCovariance. Three wave-3 modules add to what the entry must state. YangMillsGaugeGroupAction proves the action laws of A -> g A g^dagger - (dg) g^dagger: g1 then g2 is g2 g1 when g1 is unitary-valued (unitarity of g1 is load-bearing, mul_fails_without_unitarity), the order matters (gauge_order_matters), g^dagger undoes g, -g acts like g, and pure gauges -(dg) g^dagger of unitary-valued g are flat. WilsonTemporalVacuum acts on slice states by pullback along the time-independent site gauges U_e -> g(x) U_e g(y)^-1. ElitzurInequality uses the Z2 action sigma_e -> g(src e) sigma_e g(tgt e), where each g(x) is its own inverse, and gauge transformations at a single site. Needed by: WilsonTemporalVacuum, YangMillsGaugeGroupAction, ElitzurInequality (and the two wave-2 modules)."
+    },
+    {
+      "proposed_id": "invariant-subspace",
+      "concept": "Invariant and reducing closed subspace; compression of an operator to it",
+      "priority": "high",
+      "nearest_existing": [
+        "orthogonal-projection",
+        "hilbert-space",
+        "representation-theory"
+      ],
+      "note": "Proposed in wave 1 (analysis-misc.json) and wave 2 (wilson-temporal.json). WilsonTemporalVacuum studies the compression gaugeInvariantTransfer of temporalTransfer to the reducing gauge-invariant subspace S: the compression has the full norm (norm_gaugeInvariantTransfer_eq), its top eigenvectors are the complex multiples of iota v0, and the gap bound holds on the part of S orthogonal to iota v0. The entry should say that a compression to a reducing subspace that contains the top eigenvector keeps the norm and satisfies the same gap bound, and, as the module says, whether its best gap constant is strictly smaller is not addressed there. Needed by: WilsonTemporalVacuum."
+    },
+    {
+      "proposed_id": "trace-class-operator",
+      "concept": "Trace-class operator (infinite-dimensional trace) and the in-tree IsTraceClass predicate",
+      "priority": "medium",
+      "nearest_existing": [
+        "trace",
+        "hilbert-schmidt-operator"
+      ],
+      "note": "Proposed in wave 1 (session-other.json) and wave 2 (kernel-jentzsch.json). WilsonTransferComplexGroundStates proves PhysProof.Analysis.IsTraceClass for T o T for temporalTransfer, transferL2 and WilsonTransferL2.transfer, and says that no trace is computed and nothing is equated with a partition function. In the wave-3 tree the module ContinuousKernelTrace (another wave-3 shard) proves basis-independent diagonal sums of T_K T_L and of T_K^m (m >= 2) as iterated integrals of composed kernels, still with no trace functional on IsTraceClass; no module applies it to these Wilson operators. The entry must keep the predicate ('a product of two Hilbert-Schmidt operators'), those diagonal-sum formulas and a partition function apart. Needed by: WilsonTransferComplexGroundStates."
+    },
+    {
+      "proposed_id": "covariant-derivative",
+      "concept": "Gauge covariant derivative, in adjoint form D_A w = dw + [A, w] and in module form D_A psi = d psi + rho(A) psi",
+      "priority": "medium",
+      "nearest_existing": [
+        "curvature-2form",
+        "field-strength",
+        "gauge-connection",
+        "fundamental-adjoint-rep"
+      ],
+      "note": "Proposed in wave 2 (wilson-temporal.json), whose note says the fundamental-representation law D_{A'}(g psi) = g D_A psi is not stated. That stays true of YangMillsMatrixGaugeCovariance, but in the wave-3 tree YangMillsGaugeGroupAction proves it for U(n)-valued g (fundamentalCovariantDerivative_gauge, psi differentiable at x) together with the generic law for unitary-valued g and any continuous bilinear action rho with rho(ab)v = rho a (rho b v). The entry should give both forms: the adjoint form used by isYangMillsSolution, and the module form, which covers the fundamental representation, its direct sums and left multiplication but not representations whose group and Lie-algebra actions differ (adjoint, tensor products). Needed by: YangMillsGaugeGroupAction (and YangMillsMatrixGaugeCovariance)."
+    },
+    {
+      "proposed_id": "yang-mills-equations",
+      "concept": "Classical Yang-Mills field equation sum_mu D_mu F_{mu nu} = 0 (the in-tree isYangMillsSolution)",
+      "priority": "medium",
+      "nearest_existing": [
+        "yang-mills",
+        "field-strength",
+        "euler-lagrange",
+        "minkowski-euclidean-signature"
+      ],
+      "note": "New id. YangMillsGaugeGroupAction's header records that before it a grep of the tree found no theorem about isYangMillsSolution. It proves the equation gauge covariant under analytic unitary-valued gauges, that pure gauges of unitary-valued g solve it and that the constant su(2) field of the covariance module does not. The yang-mills entry describes the theory and its action, not the field equation. The entry must say that the in-tree equation sums the index with no metric (a Euclidean index sum, not the Minkowski D^mu F_{mu nu} = 0), that this module does not derive it as the Euler-Lagrange equation of yangMillsAction, and that no solutions beyond pure gauges are constructed here. Needed by: YangMillsGaugeGroupAction."
+    },
+    {
+      "proposed_id": "contdiff-order",
+      "concept": "Mathlib smoothness order ContDiff k n with n : WithTop ENat (n = infinity is smooth, n = top is omega, analytic)",
+      "priority": "medium",
+      "nearest_existing": [
+        "deriv-fderiv",
+        "analytic-continuation"
+      ],
+      "note": "Proposed in wave 2 (wilson-temporal.json) for YangMillsMatrixGaugeCovariance. YangMillsGaugeGroupAction inherits the hypothesis: every gauge function is ContDiff R top, analytic in current Mathlib, so its group-action, u(n), su(n), Yang-Mills and matter laws do not cover C-infinity bump-function gauges; its header and its PLAIN 'breaks' line say so. Needed by: YangMillsGaugeGroupAction (and YangMillsMatrixGaugeCovariance)."
+    },
+    {
+      "proposed_id": "unitary-group",
+      "concept": "Unitary elements of a star-ring (Mathlib's unitary A), the matrix group U(n) and its Lie algebra u(n) of anti-Hermitian matrices",
+      "priority": "medium",
+      "nearest_existing": [
+        "unitary-operator",
+        "su-n",
+        "star-ring",
+        "determinant"
+      ],
+      "note": "Proposed at low in wave 2 (wilson-temporal.json) as optional. YangMillsGaugeGroupAction makes the U(n) versus SU(n) distinction load-bearing: its generic theorems take values in unitary A of a normed star-algebra, u(n) fields are preserved by U(n)-valued gauges, su(n) fields by SU(n)-valued gauges and more generally by U(n)-valued gauges of constant determinant, and the U(2)-valued phase frame e^{i x0}*1 breaks the trace law. unitary-operator is about Hilbert-space operators and su-n adds determinant one; neither states u(n) or the constant-determinant condition, so the priority is raised to medium. Needed by: YangMillsGaugeGroupAction (and YangMillsMatrixGaugeCovariance)."
+    },
+    {
+      "proposed_id": "elitzur-theorem",
+      "concept": "Elitzur's theorem: a gauge-variant expectation is bounded by the symmetry-breaking source, uniformly in the volume (gauge-averaging selection rule)",
+      "priority": "medium",
+      "nearest_existing": [
+        "higgs-symmetry-breaking",
+        "higgs-mechanism",
+        "lattice-gauge",
+        "gibbs-measure"
+      ],
+      "note": "Proposed in wave 1 (qft-hk.json) for WilsonGaugeAveraging as the gauge-averaging selection rule. ElitzurInequality is the source-dependent form: an expectation whose orbit sum vanishes is bounded by (exp(|J| B) - 1) M, and a Z2 link expectation by exp(2 |J| deg v) - 1, uniformly in the volume. The entry must keep three things apart: the finite-volume inequality (finite sums, finite groups only); the zero-source SU(N) Haar projection of WilsonGaugeAveraging; and the infinite-volume claim that a local gauge symmetry cannot break spontaneously, which needs a limit that is not constructed. It must also say that the opaque ElitzurTheoremHolds and its placeholder axiom in SymmetryBreaking are untouched, so the higgs-mechanism entry's 'opaque placeholders' stays accurate, and that non-invariance alone does not force a zero expectation (control_noninvariant_not_enough). Needed by: ElitzurInequality (and WilsonGaugeAveraging)."
+    },
+    {
+      "proposed_id": "spontaneous-symmetry-breaking",
+      "concept": "Spontaneous symmetry breaking defined through a symmetry-breaking source and the order of limits (volume first, then source to zero)",
+      "priority": "medium",
+      "nearest_existing": [
+        "higgs-symmetry-breaking",
+        "gibbs-measure",
+        "probability-expectation"
+      ],
+      "note": "New id. ElitzurInequality's headline is the absence of spontaneous breaking of a local gauge symmetry, and its 'Why this matters' section contrasts the global flip, whose source cost 2|E| grows with the volume. No entry defines spontaneous breaking through a source and the order of limits; higgs-symmetry-breaking covers the Higgs vacuum picture and gut names breaking patterns. The entry should state that at finite volume a source does polarize the link (control_source_polarizes), that a bound uniform in the volume would pass to any limit, and that in this tree neither that inheritance nor the limit is formalized. Needed by: ElitzurInequality."
+    },
+    {
+      "proposed_id": "jacobi-liouville-formula",
+      "concept": "Jacobi-Liouville formula d/dt det g = det g * tr(g^-1 dg/dt)",
+      "priority": "low",
+      "nearest_existing": [
+        "determinant",
+        "trace",
+        "su-n"
+      ],
+      "note": "Proposed in wave 1 (session-other.json) for NormedAtlasSpecialUnitary and not yet applied. YangMillsGaugeGroupAction's su(n) law rests on tr((d_v g) g^dagger) = 0 for U(n)-valued g of constant determinant, which is SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero (Liouville's formula along tau -> g(x + tau v)) applied to g packaged as a BaseUnitaryFrame, not a new proof. The entry should note that a constant determinant, not only determinant one, suffices. Needed by: YangMillsGaugeGroupAction (and NormedAtlasSpecialUnitary)."
+    }
+  ],
+  "domain_record_observations": [
+    {
+      "record": "PhysProof/Physics/QFT/Constructive",
+      "observation": "Mapped; advisory only. The wave-2 shards wilson-temporal and kernel-jentzsch asked for one rewording of the scope's closing clause, 'a genuine one-step Wilson transfer operator, transfer square root, and spectral correlation decay bridge on the Wilson lattice remain open'. Wave 3 adds two modules. WilsonTransferComplexGroundStates carries the Jentzsch ground state, an unestimated gap, n-step decay of powers and Hilbert-Schmidt membership to the complex temporalTransfer, transferL2 and WilsonTransferL2.transfer. WilsonTemporalVacuum shows the slice ground state is gauge invariant, keeps the gap in the gauge-invariant compression, and decides for 2 <= N, 2 <= L and every beta != 0 that the ground state is the constant state exactly when ds < 2. Neither ties a slice operator to wilsonGibbs or a partition function, and the decay is about operator powers, not a spectral correlation-decay bridge, so the clause is still not false; the rewording should name the open items (temporal-link and Gauss-law reduction, a gap uniform in the volume, the correlation-decay bridge). Two wording hazards for the entries: the match term 'ground state' routes to ground-state-vacuum, defined as the bottom of a Hamiltonian's spectrum, while these modules mean the top eigenvector of a transfer-type operator; and WilsonTemporalVacuum names that eigenvector 'vacuum', which its header says is not the Yang-Mills vacuum. The terms list lacks haar-measure and jentzsch-theorem (pending) and temporal-gauge, gauge-transformation and complexification (proposed here)."
+    },
+    {
+      "record": "PhysProof/Physics/Classical",
+      "observation": "Mapped and fits. The scope 'Classical mechanics, Maxwell and classical Yang-Mills equations' and the term gauge-theory cover YangMillsGaugeGroupAction (group-action laws of the unitary gauge transformation, u(n) and su(n) preservation, covariance of the Yang-Mills equation and of matter). Advisory: the in-tree equation isYangMillsSolution sums sum_mu D_mu F_{mu nu} without a metric, so 'classical Yang-Mills equations' should not be read as the Minkowski-signature equation; yang-mills and field-strength could join the terms. No new record is needed."
+    },
+    {
+      "record": "PhysProof/Physics/GUT",
+      "observation": "Mapped, so no new source_domains record is needed, but the fit is loose. ElitzurInequality sits beside SymmetryBreaking, whose opaque ElitzurTheoremHolds it is a candidate referent for, yet its content is a finite-volume Z2 lattice-gauge Gibbs bound: it imports Constructive's LatticeRectangle, and its vocabulary (lattice-gauge, gibbs-measure, partition-function, graph-basics) is not among the record's terms (gut, gut-embeddings, anomaly-cancellation, higgs-mechanism, coupling-unification). The scope's 'symmetry breaking' covers it only in the sense that a local gauge symmetry is shown not to break at small source. Advisory: name ElitzurInequality in the scope as a finite-volume Z2 bound, distinct from the still opaque ElitzurTheoremHolds and its placeholder axiom; the higgs-mechanism entry's statement that the named Elitzur result is an opaque placeholder stays accurate."
+    }
+  ],
+  "summary": "Reviewed 4 modules: 2 under PhysProof/Physics/QFT/Constructive, 1 under PhysProof/Physics/Classical and 1 under PhysProof/Physics/GUT. All three directories already have source_domains records in glossary-coverage.json, and the checker, run at ec9d45d7c at review and again in each repair pass, reports new_domains empty, so there is no unmapped directory and no separate hard finding to record; the GUT fit is loose (advisory observation). The checker reports 55 hard findings, all new-module-review: the 30 wave-2 modules recorded in META/glossary-module-review-2026-11-19, which are still absent from module_inventory here and on main (2bba46ffd), and 25 wave-3 modules (the 25 PhysProof files added between 32349eeb4 and ec9d45d7c), 4 of which are this shard. Adding the 4 paths to module_inventory clears them. None of the 4 is under PhysProof/Validation, so validation-as-proof is not listed.\n\nModule facts (sha256sum and wc -l in the tree, re-measured unchanged in both repair passes; guards read from source and recounted in the second repair pass):\n- WilsonTransferComplexGroundStates: 1096 lines, 43 public theorems, all 43 with assert_pure_kernel; its 9 private helpers have none.\n- WilsonTemporalVacuum: 1132 lines, 57 public theorems and the def realGaugeOp, all 58 with assert_pure_kernel; the private isComplexificationOf_local has none.\n- YangMillsGaugeGroupAction: 1215 lines, 63 theorems and 9 defs, all 72 with assert_pure_kernel; its 9 examples, two of which the controls sentence cites, carry none.\n- ElitzurInequality: 833 lines, 34 theorems and 15 definitions (14 defs and the structure LinkGraph); all 34 theorems and the 14 defs carry assert_pure_kernel, LinkGraph does not. Its side-1 self-loop control is a Lean example, which no guard can name.\n\nRationales: each is exactly 4 sentences (what is proved; the further results; the kernel-checked controls; what is not proved), of 3236, 3076, 3032 and 2831 characters. They are longer than most wave-2 records, which run from 870 to 3,181 characters (median about 1,510; 19 of 30 are under 1,600, and only LambShiftRecoilTwoLoop at 2,978 and SchwarzschildPerihelionDarwin at 3,181 exceed 2,500); WilsonTransferComplexGroundStates, at 3,236, is longer than any of them. The length comes from the exact hypotheses the sentences carry (beta >= 0 against every real beta, symmetric S and Hausdorff G for both the real and the complex transferL2 decay, 2 <= N, 2 <= L, beta != 0, unitary-valued g, only g1 unitary-valued in the group law, constant determinant, an endpoint at exactly one end, L >= 2, J = 0 in two Elitzur controls) and from the header scope notes.\n\nConcept counts:\n- Required: 32 mentions over 24 distinct existing ids (9, 6, 10 and 7 per module); lattice-gauge and su-n are used 3 times, transfer-matrix, eigenvalue-eigenvector, spectral-gap and wilson-plaquette twice. Every required id and every nearest_existing id exists in glossary-entries.json (637 entries).\n- Pending: 6 mentions over 3 ids, jentzsch-theorem and haar-measure (measure-operator) and l2-function-space (analysis-fourier-l2), for the two Wilson modules only; the Yang-Mills and Elitzur modules have no pending fit.\n- Missing: 18 mentions over 13 ids, none of them in glossary-entries.json or the 33 pending ids: 5 high (complexification, integral-kernel-operator, temporal-gauge, gauge-transformation, invariant-subspace), 7 medium (trace-class-operator, covariant-derivative, yang-mills-equations, contdiff-order, unitary-group, elitzur-theorem, spontaneous-symmetry-breaking) and 1 low (jacobi-liouville-formula). Eleven reuse earlier proposals; yang-mills-equations and spontaneous-symmetry-breaking are new. complexification is raised from medium to high and unitary-group from low to medium. gauge-transformation is needed by 3 of the 4 modules. No module is fully covered by existing plus pending entries.\n\nFlags for the integrator:\n1. Duplicate declarations in the wave-3 tree: WilsonTemporalVacuum's private isComplexificationOf_local and the complex gap clause of its gaugeInvariantTransfer_groundState duplicate WilsonTransferComplexGroundStates.temporalTransfer_isComplexificationOf and temporalTransfer_complexGroundState. WilsonTemporalVacuum's header integration note anticipates this without naming the sibling. Neither module imports the other; only PhysProof.lean imports any of the four.\n2. Cross-shard text that stays true of the modules it describes but no longer of the tree: kernel-jentzsch's flag 3 (no module carries the real ground states to the complex operators) is answered by WilsonTransferComplexGroundStates; the pending jentzsch-theorem entry's sentence that the only lattice-gauge operator proved positivity-improving is the Gram operator is further out of date; wilson-temporal's covariant-derivative note ('the fundamental-representation law is not stated') and the 'not covered' list of its YangMillsMatrixGaugeCovariance record (composition law, fundamental law, u(n) preservation) are now proved in YangMillsGaugeGroupAction. wilson-temporal's gauge-transformation note stays accurate (the current entries still state neither transformation law), but its 'Needed by' list should be extended to WilsonTemporalVacuum, YangMillsGaugeGroupAction and ElitzurInequality. WilsonTemporalVacuum identifies the slice ground state at ds < 2 for every real beta, and its header says it answers, for ds = 1 and 2 <= N, whether ||T|| <= 1 fails at negative coupling (WilsonTemporalGroundState proves the bound only for beta >= 0).\n3. The Constructive scope advisories of wave 2 and this shard concern the same closing clause and should become one rewording. The match term 'ground state' of ground-state-vacuum (bottom of a Hamiltonian's spectrum) misreads these modules, which mean the top eigenvector of a transfer-type operator.\n4. In the wave-3 tree ContinuousKernelTrace (another shard) proves diagonal-sum trace formulas for T_K T_L and T_K^m but defines no trace functional and is not applied to the Wilson operators, so WilsonTransferComplexGroundStates's 'no trace is computed' still holds; the trace-class-operator entry must keep the two apart.\n\nSecond repair, after the second independent audit (verdict FIX-NEEDED; two low findings, both fixed, and four info notes, all adopted). Hashes, line counts, guard counts, the 33 pending ids, the 637 entries, main at 2bba46ffd and the checker's 55 findings with empty new_domains were re-measured unchanged:\n- Low, WilsonTransferComplexGroundStates rationale, sentence 2: the closing parenthesis now reads '(for transferL2, real and complex, again with symmetric S and Hausdorff G)'. realTransferL2_pow_decay and realTransferL2_normalizedPow_tendsto take [T2Space G] and hsymm, as transferL2_pow_decay does; only transferL2_isComplexificationOf and the Hilbert-Schmidt and trace-class results allow any jointly continuous S. 3217 to 3236 characters.\n- Low, ElitzurInequality rationale, sentence 3: control_invariant_observable and control_noninvariant_not_enough are now stated at J = 0, the second under the zero action, as their statements are; at J != 0, 'the bound fails for every B and M' would be false for large B. 2783 to 2831 characters.\n- Info, adopted: wilson-plaquette joins WilsonTransferComplexGroundStates's required ids, because hasSum_norm_sq_wilsonKernelOperator and hasSum_norm_sq_wilsonTransfer state the Gram Hilbert-Schmidt sum through wilsonGibbsAction (torusPlaquettes 4 4) (8 to 9 ids).\n- Info, adopted: gauge-connection joins YangMillsGaugeGroupAction's required ids, for the gauge potential A (GaugeField) that every statement transforms (9 to 10 ids). Only the entry's local-gauge-potential reading applies, since the module works in one global frame on R^4; the entry's principal-bundle and ConnectionForm scope does not describe this module.\n- Info, adopted: the YangMillsGaugeGroupAction controls sentence now marks the i*1 trace law and the rotFrame pure-gauge solution as unguarded examples built from guarded lemmas (matrixGaugeTransform_trace_of_det_const, iId_mem_unitaryGroup and iId_det; pureGauge_isYangMillsSolution, with nonzeroness from the guarded pureGauge_rotFrame_ne_zero). It also says that det g = 1 is sufficient but not necessary, which the i*1 example of determinant -1 shows. 2899 to 3032 characters.\n- Info, adopted: the invariant-subspace note now says, as the module's header does, that the compression satisfies the same gap bound and that whether its best gap constant is strictly smaller is not addressed; it no longer says the constant 'need not improve'.\n- Together these change the required counts from 30 mentions over 23 distinct ids to 32 mentions over 24 (wilson-plaquette was already required by WilsonTemporalVacuum, and gauge-connection is new to the shard); pending and missing counts are unchanged.\n\nFirst repair, after the first independent audit (verdict FIX-NEEDED; three low findings, all fixed, and six info notes, five adopted). Character counts in this list are those of that pass:\n- Low, YangMillsGaugeGroupAction rationale, sentence 2: the matter law and the pure-gauge law now carry 'for unitary-valued g' (U(n)-valued g in the Matrix.mulVec case), the hypothesis hu that repCovariantDerivative_gauge, fundamentalCovariantDerivative_gauge, pureGauge_fieldStrength and pureGauge_isYangMillsSolution all take; this removes the clash with the control that the non-unitary 2*1 breaks the matter law. The same hypothesis was added where the gauge-transformation, covariant-derivative and yang-mills-equations notes mention pure gauges or the matter law. The rationale grew from 2839 to 2899 characters.\n- Low, summary: the comparison with the wave-2 record lengths is restated with the measured range, median and outliers above.\n- Low, complexification note: realification-real-structure is now described as lie-su-gut.json proposes it (C^n as R^2n and conjugate-linear involutions on a complex vector space, kept apart there from real forms of Lie algebras), with a cross-link suggested and a note that RealComplexL2Jentzsch defines no conjugation.\n- Info, adopted: the scope records ec9d45d7c as the base revision and main's advance to 2bba46ffd (receipt only; nothing reviewed here changed), since this output has no base_revision field; the Elitzur side-1 self-loop example is moved out of the two-link control list and marked as an unguarded example (2668 to 2783 characters); 'With the same v0 and delta' in WilsonTransferComplexGroundStates is replaced by the fact that each decay theorem restates its own existential v0 and delta or ratio r, with the real and complex hypotheses named (2982 to 3217 characters); flag 2 no longer lists the gauge-transformation note as out of date; and the integral-kernel-operator note now says that only temporalTransfer and WilsonTransferL2.transfer have every-beta continuous-kernel versions carried to beta >= 0, while transferL2 results are stated for transferL2 itself and use transferL2_eq_kernelOperator in the proofs.\n- Info, not adopted: unitary-operator is not added to WilsonTemporalVacuum's required ids. Its statements type realGaugeOp, and the gaugeOp of WilsonTemporalGaugeCovariance, as linear isometries (Mathlib's measure-preserving pullback on Lp), not as unitary operators, and the module's argument needs only that G_g is an isometry, so that pass left the counts unchanged.\n\nWork was read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07: nothing was written to the repository, and no git write, lake, lean or make was run.",
+  "review": {
+    "final": "PASS-after-repair",
+    "audits": [
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "low",
+            "path": "PhysProof/Physics/Classical/YangMillsGaugeGroupAction.lean",
+            "description": "In the second rationale sentence, the matter clause and the pure-gauge clause leave out the hypothesis that g is unitary-valued, which both theorems require. repCovariantDerivative_gauge and fundamentalCovariantDerivative_gauge take hu : ∀ x, g x ∈ unitary 𝔸 (or Matrix.unitaryGroup), and pureGauge_fieldStrength and pureGauge_isYangMillsSolution take the same hu. The clauses list other hypotheses explicitly ('a continuous bilinear action rho with rho(ab)v = rho a (rho b v) and psi differentiable at x'). They sit in a sentence that opens with 'For U(n)-valued matrix gauges of constant determinant', which is too narrow for the generic star-algebra law and adds a condition (constant determinant) the matter law does not need. Read literally, the matter law is claimed for every analytic g. The controls sentence then says that the non-unitary 2*1 breaks the matter law, so the record contradicts itself, which is the same pattern as the wave-2 low finding on WilsonTemporalGaugeCovariance (0 < ds).",
+            "fix": "Change '; for a continuous bilinear action rho with rho(ab)v = rho a (rho b v) and psi differentiable at x, D_{A'}(rho(g) psi) = rho(g) D_A psi with D_A psi = d psi + rho(A) psi, whose Matrix.mulVec case is D_{A'}(g psi) = g D_A psi for C^n-valued fundamental matter; and pure gauges -(dg) g^dagger have zero field strength and solve the equation.' to '; for unitary-valued g, a continuous bilinear action rho with rho(ab)v = rho a (rho b v) and psi differentiable at x, D_{A'}(rho(g) psi) = rho(g) D_A psi with D_A psi = d psi + rho(A) psi, whose Matrix.mulVec case is D_{A'}(g psi) = g D_A psi for U(n)-valued g and C^n-valued fundamental matter; and for unitary-valued g the pure gauge -(dg) g^dagger has zero field strength and solves the equation.' Then update the 2839-character figure in the summary to the new length."
+          },
+          {
+            "severity": "low",
+            "path": "(shard summary)",
+            "description": "The summary says the rationales are longer than 'the wave-2 records (about 1,600 to 2,500 characters)'. The 30 wave-2 records in META/glossary-module-review-2026-11-19 actually run from 870 characters (SpecialUnitaryRealKilling) to 3,181 (SchwarzschildPerihelionDarwin), with a median of about 1,510. 19 of the 30 are under 1,600, and two exceed 2,500: LambShiftRecoilTwoLoop at 2,978 and SchwarzschildPerihelionDarwin at 3,181. The task asks the summary to state lengths accurately.",
+            "fix": "Replace '(about 1,600 to 2,500 characters)' with: 'longer than most wave-2 records, which run from 870 to 3,181 characters (median about 1,510; 19 of 30 are under 1,600, and only LambShiftRecoilTwoLoop at 2,978 and SchwarzschildPerihelionDarwin at 3,181 exceed 2,500)'. Keep the explanation that follows (exact hypotheses and header scope notes)."
+          },
+          {
+            "severity": "low",
+            "path": "(top-level missing_concepts: complexification)",
+            "description": "The note calls realification-real-structure 'the Lie-algebra realification-real-structure proposed in lie-su-gut.json'. That proposal (META/glossary-module-review-2026-11-15/lie-su-gut.json) is about vector spaces, not Lie algebras: forgetting complex structure identifies C^n with R^2n, and a conjugate-linear involution has a real fixed subspace. It is used for the SU(4) to SO(6) action on Lambda^2 C^4, and the proposal says explicitly that it is distinct from real forms of Lie algebras. The id is named correctly, but the description gets wrong the very distinction that proposal draws.",
+            "fix": "Change 'It should stay apart from the Lie-algebra realification-real-structure proposed in lie-su-gut.json.' to 'It should stay apart from realification-real-structure proposed in lie-su-gut.json (C^n as R^2n and conjugate-linear involutions on a complex vector space, which that proposal keeps apart from real forms of Lie algebras); a conjugation on a complexified real Hilbert space is a real structure, so the two entries should cross-link.'"
+          },
+          {
+            "severity": "info",
+            "path": "(shard scope)",
+            "description": "Main has moved since the shard was written. The scope says the tree 'has main (32349eeb4) as an ancestor', but main is now 2bba46ffd. Main now contains ec9d45d7c, plus one receipt commit that touches only META/claude-integration-2026-11-19/README.md. git diff ec9d45d7c main shows no change to PhysProof/, dashboard/src/data/ or META/glossary-new-concepts-2026-11-16. All four sha256 values and line counts match at ec9d45d7c. The four modules and the 30 wave-2 modules are still absent from module_inventory in main's committed glossary-coverage.json. The shard also has no base_revision field; HEAD appears only in the scope prose.",
+            "fix": "Optional: add 'main has since advanced to 2bba46ffd (receipt only); nothing reviewed here changed', and add a base_revision field when assembling the shard."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Physics/GUT/ElitzurInequality.lean",
+            "description": "The controls sentence opens with 'Kernel-checked controls on two sites joined by two parallel links' but ends with the L = 1 item ('at side L = 1 every torus link is a self-loop'). That item is an `example` on torusGraph (Site d 1), not on twoLinkGraph, and it has no assert_pure_kernel guard. It is elaborated by Lean, so 'kernel-checked' holds, but it is not one of the two-link controls.",
+            "fix": "Optional: move the L = 1 item out of the two-link list, e.g. '...; and an example shows that at side L = 1 every torus link is a self-loop, which is why L >= 2 is assumed.'"
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferComplexGroundStates.lean",
+            "description": "'With the same v0 and delta it proves ...' follows the header ('with the Jentzsch v0 and delta'). However, each *_pow_decay theorem is its own existential, and nothing equates its delta with the delta of the *_complexGroundState theorems. What is literally proved: inside each decay theorem the one-step gap, the n-step bound and the matrix-element bound share v0 and delta, and the complex decay reuses the real decay's v0 and delta. v0 agrees by uniqueness of the positive unit top eigenvector, but that lemma is private.",
+            "fix": "Optional: 'Each decay theorem restates the Jentzsch v0 and gap delta and proves with them ...'."
+          },
+          {
+            "severity": "info",
+            "path": "(shard summary, flag 2)",
+            "description": "Flag 2 lists wilson-temporal's gauge-transformation note among texts made out of date by YangMillsGaugeGroupAction. That note claims nothing about unproved laws. It says only that the current entries do not state the transformation laws (still true) and that the concept is needed by WilsonTemporalGaugeCovariance and YangMillsMatrixGaugeCovariance (true, but now incomplete). The covariant-derivative note and the YangMillsMatrixGaugeCovariance 'not covered' list are correctly identified.",
+            "fix": "Optional: say instead that the gauge-transformation note's 'Needed by' list should be extended to WilsonTemporalVacuum, YangMillsGaugeGroupAction and ElitzurInequality."
+          },
+          {
+            "severity": "info",
+            "path": "(top-level missing_concepts: integral-kernel-operator)",
+            "description": "The note says WilsonTransferComplexGroundStates states its every-beta results for ContinuousKernelCompact.kernelOperator and moves them to the named operators through three *_eq_kernelOperator lemmas, including transferL2_eq_kernelOperator. For transferL2 there is no separate kernel-operator version: its every-beta results are stated directly for transferL2, and transferL2_eq_kernelOperator is used inside the proofs. Only temporalTransfer and WilsonTransferL2.transfer have every-beta kernel-operator versions that are carried to the beta >= 0 named operators.",
+            "fix": "Optional: 'states its every-beta results for the continuous-kernel versions of temporalTransfer and WilsonTransferL2.transfer and carries them to the named operators at beta >= 0 (temporalTransfer_eq_kernelOperator, WilsonTransferL2.transfer_eq_kernelOperator); transferL2 results go through transferL2_eq_kernelOperator in the proofs'."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Physics/QFT/Constructive/WilsonTemporalVacuum.lean",
+            "description": "An optional concept refinement, not a defect. realGaugeOp is defined as a real linear isometry, and the module's mechanism (G_g v0 = v0 because G_g is an isometry) rests on it. The complex gaugeOp it intertwines with is unitary. unitary-operator (used for WilsonTemporalGaugeCovariance in wave 2) would help a reader, but the six required ids are defensible as they stand.",
+            "fix": "Optional: add unitary-operator to WilsonTemporalVacuum's required_concepts (and update the summary counts if adopted)."
+          }
+        ],
+        "summary": "The shard needs three small fixes (FIX-NEEDED). I audited it read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD ec9d45d7c. In that tree I ran only sha256sum, wc -l, grep and Python reads, and scripts/check-glossary-coverage.py once with --json, with stdout sent to the scratchpad. git status was the same before and after the run.\n\n**The three fixes (all low):**\n- **YangMillsGaugeGroupAction rationale, sentence 2:** the matter law and the pure-gauge law are stated without \"g unitary-valued\". All four theorems behind them need it (repCovariantDerivative_gauge, fundamentalCovariantDerivative_gauge, pureGauge_fieldStrength, pureGauge_isYangMillsSolution). As written, the clause also contradicts the record's own control sentence, which says the non-unitary 2*1 breaks the matter law.\n- **Summary, wave-2 length comparison:** it says the wave-2 records run \"about 1,600 to 2,500 characters\". They actually run from 870 to 3,181, with a median of about 1,510, and two of them are 2,978 and 3,181.\n- **complexification note:** it calls realification-real-structure a \"Lie-algebra\" concept. That proposal is about vector-space realification and real structures, and it says explicitly that it is distinct from real forms of Lie algebras.\n\n**What checks out:**\n1. **Hashes and line counts:** all four sha256 values match, and so do the line counts (1096, 1132, 1215, 833).\n2. **Ids:** all 23 required ids and every nearest_existing id are in glossary-entries.json (637 entries). The three pending ids are real \"id\" fields of the 33 wave-2 package entries: jentzsch-theorem and haar-measure in measure-operator, l2-function-space in analysis-fourier-l2. Those files are byte-identical on main and in the tree, and none is applied yet. None of the 13 missing ids exists in either place. The 11 reuse claims match the wave-1 and wave-2 shards; yang-mills-equations and spontaneous-symmetry-breaking are new.\n3. **Concepts:** each module's concepts match what its statements use.\n4. **Rationales:** I read all four modules in full and checked each rationale against the theorem statements. Apart from the Yang-Mills omission above, the hypotheses are stated correctly. Examples:\n   - beta >= 0 for the complex statements, every real beta for the real ones.\n   - symmetric S and Hausdorff G for the transferL2 ground state, and G : Type for its Hilbert-Schmidt and trace-class results.\n   - 2 <= N, 2 <= L, beta != 0 for the ds < 2 decision.\n   - only g1 unitary in the group law; constant determinant for the trace law.\n   - an endpoint at exactly one end, and L >= 2, for the Elitzur bounds.\n\n   The scope limits are kept: finite volume, unestimated delta, no mass gap, no limit constructed, ElitzurTheoremHolds untouched.\n5. **Summary counts:**\n   - The checker reports 55 hard findings, all new-module-review: the 30 wave-2 modules plus 25 wave-3 modules. new_domains is empty.\n   - Declaration counts and assert_pure_kernel guards are correct for all four modules: 43/43; 57+1/58; 63+9/72; 34 theorems and 14 of 15 definitions, LinkGraph unguarded.\n   - Each rationale is exactly 4 sentences, of 2982, 3076, 2839 and 2668 characters.\n   - Required ids: 30 mentions over 23 ids. Pending: 6 over 3. Missing: 18 over 13, of which 5 high, 7 medium and 1 low.\n   - Flags 1, 3 and 4 hold: the duplicate private complexification lemma, the same-sentence Constructive advisories, and ContinuousKernelTrace not being applied to the Wilson operators.\n6. **Coverage:** each of the four modules appears exactly once. None is in module_inventory, in the tree or on main.\n\n**Domains:** PhysProof/Physics/QFT/Constructive, PhysProof/Physics/Classical and PhysProof/Physics/GUT are all keys in source_domains, so no directory is unmapped and there is no separate hard finding to record.\n\n**Info notes (not blocking):**\n- main has advanced to 2bba46ffd, a receipt-only commit that changes nothing reviewed here.\n- The Elitzur L = 1 example is grouped with the two-link controls.\n- \"same v0 and delta\" in WilsonTransferComplexGroundStates spans separate existentials.\n- Flag 2 should not list wilson-temporal's gauge-transformation note as made out of date by YangMillsGaugeGroupAction.\n- The integral-kernel-operator note is imprecise about how transferL2 is handled.\n- unitary-operator could optionally be added to WilsonTemporalVacuum's required ids."
+      },
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "low",
+            "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferComplexGroundStates.lean",
+            "description": "The coverage_rationale, sentence 2, leaves out two hypotheses of the real transferL2 decay results. It says the real n-step bound, the matrix-element bound and the normalized-power convergence hold 'for the real operators at every real beta'. Only after the complex clause does it add '(for transferL2 again with symmetric S and Hausdorff G)', and the natural reading attaches that only to the complex operators. But realTransferL2_pow_decay (L463) and realTransferL2_normalizedPow_tendsto (L483) both take [T2Space G] and hsymm : ∀ U V, S U V = S V U, as the header says ('realTransferL2_pow_decay (symmetric S, G Hausdorff)'). As written, the sentence lets a reader take the real transferL2 decay as holding for every jointly continuous S, the hypothesis of transferL2_isComplexificationOf and the Hilbert-Schmidt results.",
+            "fix": "In sentence 2, replace '(for transferL2 again with symmetric S and Hausdorff G);' with '(for transferL2, real and complex, again with symmetric S and Hausdorff G);'. The rationale goes from 3217 to 3236 characters. Update the summary's length list (3217 -> 3236); 'longer than any of them' stays true."
+          },
+          {
+            "severity": "low",
+            "path": "PhysProof/Physics/GUT/ElitzurInequality.lean",
+            "description": "The coverage_rationale, sentence 3, does not say that two controls hold only at J = 0. control_invariant_observable (L688) proves, at J = 0 only, that ∀ B M, ¬(|<W>_0| <= (exp(|0| B) - 1) M). That holds because the bound is 0 at J = 0. The rationale says the Wilson loop 'has nonvanishing orbit sum and positive expectation, so without cancellation the bound fails for every B and M' and names no coupling. At J != 0 that claim is false for large B (the bound (exp(|J|B) - 1) M exceeds |<W>| <= 1 once M >= 1 and exp(|J|B) >= 2). control_noninvariant_not_enough (L705) likewise proves positivity only under the zero action at J = 0, and the rationale states it with no action or coupling. The first control in the same sentence does carry its coupling ('<sigma_0>_0'), and the module header names J = 0 for both of these controls.",
+            "fix": "In sentence 3, replace 'has nonvanishing orbit sum and positive expectation, so without cancellation the bound fails for every B and M; the non-invariant 1 + sigma_0 has orbit sum 2 and positive expectation,' with 'has nonvanishing orbit sum and positive expectation at J = 0, so without cancellation the bound fails there for every B and M; the non-invariant 1 + sigma_0 has orbit sum 2 and, under the zero action at J = 0, positive expectation,'. The rationale goes from 2783 to 2831 characters. Update the summary's length list (2783 -> 2831)."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Physics/Classical/YangMillsGaugeGroupAction.lean",
+            "description": "Sentence 3 lists two facts among the 'Kernel-checked controls (all 72 declarations ... carry assert_pure_kernel)' that come from unguarded `example`s: that the constant i*1 of determinant -1 satisfies the trace law (example at L853) and that the rotFrame pure gauge solves the equation (example at L1016). Both follow at once from guarded declarations (matrixGaugeTransform_trace_of_det_const, iId_mem_unitaryGroup, iId_det, pureGauge_isYangMillsSolution), so the rationale stays true. But the Elitzur rationale in the same shard was repaired to set its example apart, and this one was not. Separately, 'so det g = 1 is sufficient and not shown necessary' understates what the i*1 example shows, which is that det g = 1 is not necessary.",
+            "fix": "Optional: write 'so det g = 1 is sufficient but not necessary (an elaborated example from guarded lemmas)', or mark both facts as examples built from guarded lemmas."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Physics/QFT/Constructive/WilsonTransferComplexGroundStates.lean",
+            "description": "wilson-plaquette could join the required ids: the Gram operator's Hilbert-Schmidt sum is stated as an integral of exp(-(2 beta) wilsonGibbsAction (torusPlaquettes 4 4) (glue X Y)), and wilson-plaquette is required for WilsonTemporalVacuum. This is a judgement call. The current 8 ids are all used by the statements.",
+            "fix": "Optional: add wilson-plaquette to required_concepts. If added, update the summary counts (31 mentions over 23 distinct ids)."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Physics/Classical/YangMillsGaugeGroupAction.lean",
+            "description": "The existing entry gauge-connection ('Connection / gauge potential') fits the GaugeField A that every statement transforms. It appears among nearest_existing for covariant-derivative but is not in required_concepts. This is a judgement call, not an error.",
+            "fix": "Optional: add gauge-connection to required_concepts and update the summary counts."
+          },
+          {
+            "severity": "info",
+            "description": "The invariant-subspace note says the compression's 'best gap constant need not improve (the module does not address it)'. The module says only that whether the best constant is strictly smaller is not addressed. 'Need not improve' is true in general but is not shown here.",
+            "fix": "Optional: write 'whether its best gap constant improves is not addressed'."
+          }
+        ],
+        "summary": "I audited shard w3-ym-operators read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD ec9d45d7c. Main is now 2bba46ffd; it differs from that HEAD only in META/claude-integration-2026-11-19/README.md. Nothing was written to the repository. check-glossary-coverage.py --json ran once, read-only, with output in the scratchpad, and git status was the same before and after.\n\n1. Hashes and lines: all four sha256 values and wc -l counts (1096, 1132, 1215, 833) match.\n2. Ids:\n   - All 23 distinct required ids (30 mentions) and every nearest_existing id exist in glossary-entries.json (637 entries).\n   - The 3 pending ids (jentzsch-theorem and haar-measure in measure-operator, l2-function-space in analysis-fourier-l2) are among the 33 wave-2 package ids, and none of the 33 is applied yet.\n   - None of the 13 missing ids exists in either place.\n   - Earlier-proposal provenance and priorities are correct: complexification was medium, unitary-group low, integral-kernel-operator high/medium and temporal-gauge medium/high in wave 2. yang-mills-equations and spontaneous-symmetry-breaking are new.\n   - The description of realification-real-structure matches lie-su-gut.json.\n3. Concepts: they fit the statements. Two optional additions are listed as info (wilson-plaquette for the Gram Hilbert-Schmidt sum, gauge-connection for GaugeField).\n4. Rationales: I checked them against every named theorem.\n   - Low: the WilsonTransferComplexGroundStates rationale states the real transferL2 decay results without symmetric S and Hausdorff G, which realTransferL2_pow_decay and realTransferL2_normalizedPow_tendsto require.\n   - Low: the ElitzurInequality rationale states two two-link controls without J = 0. As written, 'the bound fails for every B and M' is false at J != 0 for large B.\n   - Everything else is faithful, including the beta >= 0 versus every-real-beta splits, 2 <= N, 2 <= L, beta != 0, unitary-valued g1 only, constant determinant, the endpoint at exactly one end, L >= 2, and positivity proved through the guarded tilted_expectation_pos and wilson_expectation_pos.\n5. Summary counts are correct:\n   - 55 hard findings, all new-module-review: the 30 wave-2 modules, still absent from module_inventory here and on main, plus the 25 wave-3 additions.\n   - The checker reports new_domains empty, and all three directories are mapped in source_domains.\n   - Guard counts: 43 public theorems and 9 private helpers; 57 theorems plus the def realGaugeOp and 1 private lemma; 63 theorems and 9 defs; 34 theorems, 14 defs and the unguarded structure LinkGraph.\n   - Each rationale has 4 sentences, of 3217, 3076, 2899 and 2783 characters. The wave-2 stats are right: range 870-3181, median 1509.5, 19 of 30 under 1600, and only LambShiftRecoilTwoLoop and SchwarzschildPerihelionDarwin over 2500.\n   - The first-parent merges fbcacec4c, 1e3130c33, 23ff4744a and 788bbb8e2 are right, and only PhysProof.lean imports the four modules.\n   - Flags 1-4 hold: the private isComplexificationOf_local duplicates the sibling's public results, kernel-jentzsch's flag 3 is answered, the wilson-temporal notes are now proved, and ContinuousKernelTrace defines no trace functional.\n6. Coverage: each of the 4 modules appears exactly once. None is under PhysProof/Validation, so validation-as-proof is correctly absent.\n\nVerdict: FIX-NEEDED for the two low wording fixes, each a one-clause edit given exactly in the issues. The summary's character counts must change with them: 3217 to 3236 and 2783 to 2831."
+      },
+      {
+        "verdict": "PASS",
+        "issues": [
+          {
+            "severity": "info",
+            "path": "summary, flag 2 (pending jentzsch-theorem entry)",
+            "description": "The flag calls the pending jentzsch-theorem sentence ('The only lattice-gauge operator proved positivity-improving at this revision is the link-reflection Gram operator') 'further out of date'. None of the 25 wave-3 files adds a positivity-improving theorem. The sentence was already false at wave 2: kernel-jentzsch flag 1 points to realTransferL2_isPositivityImproving and realTemporalTransfer_isPositivityImproving. Wave 3 adds complex ground states for three operators, not new positivity-improving ones.",
+            "fix": "Optional rewording: 'the pending jentzsch-theorem entry's sentence that the only lattice-gauge operator proved positivity-improving is the Gram operator was already out of date at wave 2 (kernel-jentzsch flag 1); wave 3 adds no positivity-improving operator, but it does carry complex ground states to three operators.'"
+          },
+          {
+            "severity": "info",
+            "path": "new_modules[3] ElitzurInequality required_concepts",
+            "description": "higgs-symmetry-breaking is a loose fit. That entry is about the Higgs VEV picture, and the shard's own spontaneous-symmetry-breaking note says so. The module's statements involve no Higgs field. Keeping it is defensible: the entry names Elitzur's theorem, its match term is 'symmetry breaking', and the module is a candidate referent for ElitzurTheoremHolds in SymmetryBreaking.lean, the entry's source. Not a defect.",
+            "fix": "None required. Optionally, say in the summary why it is kept: it names Elitzur's theorem and the module is a candidate referent for the SymmetryBreaking placeholder."
+          },
+          {
+            "severity": "info",
+            "path": "missing_concepts[unitary-group].note",
+            "description": "The note says su(n) fields are kept 'more generally by U(n)-valued gauges of constant determinant'. No single theorem states that. matrixGaugeTransform_mem_su is SU(n) only. The general case follows from combining matrixGaugeTransform_skewAdjoint and matrixGaugeTransform_trace_of_det_const, as the module header's one-line answer says. The rationale itself states only the SU(n) case, which is accurate.",
+            "fix": "Optional: write '(by combining matrixGaugeTransform_skewAdjoint with matrixGaugeTransform_trace_of_det_const)' after 'constant determinant'."
+          },
+          {
+            "severity": "info",
+            "path": "new_modules[3] ElitzurInequality coverage_rationale, sentence 2",
+            "description": "Read alone, 'the bound is exp(4 d |J|) - 1, with one J0 for every side L >= 2' leaves it unclear whether L >= 2 also governs the bound. z2_torus_link_bound takes hL : 2 <= L. Sentence 3 settles this ('which is why L >= 2 is assumed'), so the rationale as a whole is faithful.",
+            "fix": "Optional: 'for every side L >= 2 the bound is exp(4 d |J|) - 1, with one J0 for all such L'."
+          }
+        ],
+        "summary": "PASS. I checked all four records read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD ec9d45d7c. Main is at 2bba46ffd, and git diff ec9d45d7c main touches only META/claude-integration-2026-11-19/README.md. The four first-parent merges fbcacec4c, 1e3130c33, 23ff4744a and 788bbb8e2 are confirmed.\n\n(1) The sha256 values and line counts (1096, 1132, 1215, 833) match sha256sum and wc -l.\n\n(2) All 24 distinct required ids (32 mentions) and every nearest_existing id exist in glossary-entries.json (637 entries). The 3 pending ids (jentzsch-theorem, haar-measure, l2-function-space) are real \"id\" fields among the 33 in the wave-2 packages, which are identical on main and in the tree, and none of the 33 is in glossary-entries.json. None of the 13 missing ids (18 mentions; 5 high, 7 medium, 1 low) exists in either place. Eleven appear in earlier shards at the priorities the notes give. yang-mills-equations and spontaneous-symmetry-breaking appear nowhere in META. The lie-su-gut realification proposal is described accurately.\n\n(3) The concepts match the statements and agree with the wave-2 sibling records.\n\n(4) I read all four modules in full. Every rationale clause matches the exact hypotheses:\n- WilsonTransferComplexGroundStates: beta >= 0 against every beta; [T2Space G] and hsymm for both the real and the complex transferL2 decay; G : Type for Hilbert-Schmidt.\n- WilsonTemporalVacuum: 0 < N, 2 <= N, 2 <= L, beta != 0; ds = 1 norms.\n- YangMillsGaugeGroupAction: only g1 unitary in the group law; hu on the matter and pure-gauge laws; constant determinant; the unguarded i*1 and rotFrame examples marked as such.\n- ElitzurInequality: Xor endpoint; J = 0 in two controls; L >= 2; the L = 1 example marked unguarded.\nThe cited in-tree names exist: ElitzurTheoremHolds and its placeholder axiom, isYangMillsSolution with no metric, SpecialUnitaryAtlas.trace_fderiv_mul_star_eq_zero, covariantDerivative_unitaryGauge, ContinuousKernelTrace's scope. The guard counts are confirmed by matching every declaration to its assert_pure_kernel line: 43/43 (9 private theorems unguarded); 57 theorems plus realGaugeOp; 63 theorems plus 9 defs; 34 theorems plus 14 defs, with only the structure LinkGraph unguarded.\n\n(5) The summary's numbers check out:\n- Each rationale is 4 sentences, of 3236, 3076, 3032 and 2831 characters.\n- Wave-2 rationales run from 870 to 3181 characters, median 1509.5, 19 of 30 under 1600; only LambShiftRecoilTwoLoop (2978) and SchwarzschildPerihelionDarwin (3181) exceed 2500.\n- I ran check-glossary-coverage.py --json once, with output in the scratchpad and git status unchanged. It reports 55 hard findings, all new-module-review: the 30 wave-2 modules plus exactly the 25 .lean files added in 32349eeb4..ec9d45d7c. new_domains is empty.\n\n(6) Each of the four modules is covered exactly once, and none is under PhysProof/Validation. All three directories (QFT/Constructive, Classical, GUT) have source_domains records, so there is no unmapped directory and no separate hard finding. The domain observations are accurate (terms lists, ground-state-vacuum match term, closing clause), and so are flags 1, 3 and 4.\n\nOnly the four info notes remain, none at low or above."
+      }
+    ]
+  },
+  "integration": {
+    "coverage_map_changes": [
+      "append every new_modules[].path to module_inventory in dashboard/src/data/glossary-coverage.json"
+    ],
+    "pending_concepts_note": "pending_concepts name ids from the unapplied wave-2 packages META/glossary-new-concepts-2026-11-16/; apply those packages first or alongside.",
+    "blocked_on": "the dashboard pre-commit build gate needs Node, which is broken on the host"
+  }
+}

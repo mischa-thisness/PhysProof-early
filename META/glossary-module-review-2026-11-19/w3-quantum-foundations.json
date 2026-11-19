@@ -1,0 +1,640 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-19T06:50:33+00:00",
+  "session_id": "1062",
+  "investigation_id": "claude-glossary-review-w3-quantum-foundations-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5), assembled by Claude Code loop integrator (Opus 5.5)",
+  "base_revision": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+  "shard": "w3-quantum-foundations",
+  "scope": "Shard w3-quantum-foundations, seat Claude (Claude Code worker (Opus 5.5)). This is a glossary coverage review of the seven wave-3 modules that scripts/check-glossary-coverage.py reports as new-module-review: PhysProof/Physics/Quantum/HermiteWhiteNoise.lean, PhysProof/Physics/Quantum/PhaseCovariantCloning.lean, PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean, PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean, PhysProof/Foundations/Awareness/ThermoBekensteinSI.lean, PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean and PhysProof/Algebra/LieGroup/SpecialUnitaryAdjointKilling.lean.\n\nEach module was read in full, header first, read-only in the wave-3 integration tree /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD ec9d45d7cbc0d5b4ee29d612722ffb40fb278f57 ('Root imports and omnibus entries for the 25 wave-3 modules'). git status is clean for PhysProof/, dashboard/src/data and META/glossary-new-concepts-2026-11-16. The tree's other uncommitted changes, all outside those paths, are generated report files and the untracked dashboard/node_modules and tests/node_modules directories. On the first-parent line the seven modules were last touched, in the order listed, by merges 426ede023, 0524ca40c, e339779e6, b023e66b8, aeef57835, 9de59b83d and 31d1041dc. Hashes and line counts come from sha256sum and wc -l in that tree.\n\nRequired ids were checked against dashboard/src/data/glossary-entries.json (637 entries). Pending ids were checked against the 33 ids in META/glossary-new-concepts-2026-11-16/*/entries/*.json, none of which is applied in that tree. Missing ids collide with neither set. Reused ids were matched against the missing-concept lists of the 12 wave-1 shards (META/glossary-module-review-2026-11-15) and the 7 wave-2 shards (META/glossary-module-review-2026-11-19) on main. The style follows those wave-2 shards, chiefly validation-other.json and kernel-jentzsch.json.\n\nThe counts of declarations and of assert_pure_kernel and assert_no_sorry guards come from greps of the source; the guards were not re-run. This review covers the vocabulary each module needs. It is not a build, a kernel replay or an axiom census. Nothing was written to the repository, and no git write, lake, lean or make was run. The only script run in the tree was python3 scripts/check-glossary-coverage.py --json, with stdout redirected to the session scratchpad; the other commands were read-only (sha256sum, wc -l, grep, git status/log). This record was revised after two independent audits (each verdict FIX-NEEDED: two low findings in the first, one in the second); after each, the revised sentences were re-checked against the source in the same tree at the same HEAD, read-only, and the seven hashes and line counts were re-measured unchanged.",
+  "baseline": {
+    "checker": "python3 scripts/check-glossary-coverage.py --json",
+    "hard_findings_at_wave3_landing": 55,
+    "hard_findings_by_code": {
+      "new-module-review": 55
+    },
+    "shard_new_modules": 7
+  },
+  "new_modules": [
+    {
+      "path": "PhysProof/Physics/Quantum/HermiteWhiteNoise.lean",
+      "sha256": "2ef60281f598e6aaa254f92cde9fd4844e92cd58df80d252791d91caf6a31c2e",
+      "lines": 598,
+      "required_concepts": [
+        "gaussian-measure",
+        "distribution",
+        "schwartz-space",
+        "harmonic-oscillator",
+        "orthonormal-basis",
+        "characteristic-function",
+        "correlation",
+        "continuous-linear-map"
+      ],
+      "pending_concepts": [
+        "white-noise",
+        "minlos-theorem",
+        "l2-function-space"
+      ],
+      "missing_concepts": [
+        "rapid-decrease-sequence-space",
+        "pushforward-measure",
+        "wiener-isometry",
+        "weak-dual-topology"
+      ],
+      "coverage_rationale": "Joins HermiteRapidDecrease, HermiteCompleteness and RapidDecreaseWhiteNoise: the three L^2 classes of phi_n are proved equal, Parseval sum_n (hermiteSeq f)_n (hermiteSeq g)_n = ∫ f g holds for all real Schwartz f, g, hermiteSeq : S(R, R) ->L[R] s is injective, and the transpose dualPullback, omega -> omega ∘ hermiteSeq from s' to S'(R) = WeakDual R S(R, R), is measurable for the cylinder sigma-algebras and carries every extension of a cylindrical measure on s to an extension of its pull-back. Hence exactly one probability measure on WeakDual R S(R, R) (cylinder sigma-algebra) extends the centred Gaussian cylindrical measure with covariance ∫ f g, and it is the push-forward of discrete white noise; every extension has characteristic functional exp(-(∫ f^2)/2), one-point laws N(0, ∫ f^2) and two-point function ∫ f g, is IsGaussian, and has an injective Wiener map that is an isometry for the L^2(R) norm, while push-forward along dualPullback of the diagonal Gaussian on s' (diagonalGaussian_exists) gives existence, and eq_of_extends uniqueness, for the Hermite-diagonal covariance sum_n c_n (hermiteSeq f)_n (hermiteSeq g)_n at every tempered c >= 0, with c ≡ 1 giving ∫ f g. Kernel-checked controls show that the bump of HermiteRapidDecrease has positive variance, so no extension is the point mass at 0, that the halved covariance (∫ f g)/2 fails at the bump for every extension (and one exists), and that Parseval with the index 0 dropped fails. Neither Minlos's theorem on S(R), nuclearity of S(R), surjectivity of hermiteSeq nor S(R) ≅ s is proved or used (existence is Minlos on s, transported by a measurable map), the setting is one-dimensional with real test functions and no Borel sigma-algebra, uniqueness is only among extensions of this cylindrical measure, which continuum operator a diagonal c represents is computed only for c ≡ 1, no free field, higher dimension or Yang-Mills statement is made, and all 48 declarations carry assert_pure_kernel guards (not re-run)."
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/PhaseCovariantCloning.lean",
+      "sha256": "98586ae84d63e66db4cbfc136bdd443d6b1f7fe7d04f418b5945389fa323e045",
+      "lines": 866,
+      "required_concepts": [
+        "qubit",
+        "density-operator",
+        "positive-semidefinite",
+        "quantum-state",
+        "measurement-struct",
+        "testable-prediction-class"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "approximate-quantum-cloning",
+        "quantum-fidelity",
+        "isometry-dilation",
+        "bloch-sphere",
+        "w-state"
+      ],
+      "coverage_rationale": "Builds the ancilla-free map a|0> + b|1> -> a|W> + b|W̄> as a three-qubit amplitude table stored scaled by sqrt 3, proves <Phi(psi), Phi(psi')> = 3 <psi, psi'>, so Phi/sqrt 3 is an isometry C^2 -> C^8, and computes the three one-qubit marginals by explicit partial traces: they are equal and, for every a, b, equal (2/3)|psi><psi| + (1/3) diag(|b|^2, |a|^2), positive semidefinite for every a, b and of trace one for unit input. With fidelity read as the single-clone overlap <psi|rho|psi> on pure inputs, each clone has fidelity 2/3 + (2/3)|a|^2 |b|^2 = 2/3 + (1 - z^2)/6 for unit input: exactly 5/6 on every equatorial input (|a|^2 = |b|^2 = 1/2, no phase convention) and, among unit inputs, only there; exactly 2/3 at the two poles and only there; unchanged under b -> u b for |u| = 1; and 7/9 under the spherical-coordinate average, which the module takes as its definition of the sphere average. The bridge to QuantumCloningTest proves that 5/6 equals the cited phaseCovariantFidelityOdd 3 and lies in the encoded Sciarrino 1-sigma interval [0.813, 0.853] and the SciarrinoPhaseCovariantTest band [7/9, 0.86], and that the average equals the cited wernerUniversalFidelity 3 = 7/9 while the pole value 2/3 lies below it (so the map is not universal at Werner's level); separately, on unit inputs the clone equals the Buzek-Hillery 1->2 clone (BuzekHillery.cloneA) iff the input is equatorial; kernel-checked controls show that 5/6 fails at a pole, that |a|^2 = 1/2 alone does not give 5/6, and that the basis-copying (GHZ-type) map gives 1/2 on the equator and 1 at the north pole. Only achievability is proved: optimality of 5/6 among phase-covariant cloners and Werner's 7/9 are cited, the 7/9 match is an equality of numbers (no twirling argument), the change of variables c = cos theta behind latitudeAverage, the unitary extension of the isometry and the cloner as a channel on mixed inputs are not formalized, no TestablePrediction instance is added, and the 55 theorems carry assert_pure_kernel guards while the 12 defs do not (not re-run)."
+    },
+    {
+      "path": "PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean",
+      "sha256": "0b01b0aa493dec37ccbbb95a79e61fe1e51142815a624cd041374a8d7bd4d9d2",
+      "lines": 685,
+      "required_concepts": [
+        "quantum-recurrence",
+        "commensurable-spectrum",
+        "quantum-boltzmann-entropy",
+        "quantum-state",
+        "normed-space",
+        "filter-tendsto"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "simultaneous-dirichlet-approximation",
+        "irrational-number",
+        "junk-value"
+      ],
+      "coverage_rationale": "For the cyclic-universe state (psi alpha E t)_k = alpha_k e^{-i E_k t} in finite dimension D, with any amplitudes alpha (normalised or not) and any real spectrum E, it proves approximate recurrence: for every epsilon > 0 and T0 some t >= T0 has ||psi alpha E t - psi alpha E 0|| < epsilon in the sup norm, coordinatewise and in the squared form sum_k ||.||^2 < epsilon^2, frequently along atTop, and for M > 0 and K >= 0 some t in [K, M^D K] puts every coordinate k within 2 pi ||alpha_k||/M (an upper bound on a recurrence time only), all from a pigeonhole proof of simultaneous Dirichlet approximation |m theta_k - p_k| < 1/M with 1 <= m <= M^D. Any observable continuous at alpha recurs, in particular the Born weights p_a and S_QB of BoltzmannEntropy.lean, all epsilon-close at one late time, and only continuity of the quadratic forms is used (Hermiticity, completeness and idempotency of the coarse-graining play no role). Exact return at some T != 0 holds iff some omega > 0 makes every populated energy (alpha_k != 0) an integer multiple of omega, and an irrational ratio E_k/E_j between two populated modes rules out every nonzero period while recurrence persists (E_j != 0 is derived from irrationality through Lean's x/0 = 0); kernel-checked controls show that the epsilon = 0 version then fails, that full-spectrum Commensurable is sufficient but not necessary for exact return (alpha = (1, 0), E = (1, sqrt 2)), that the populated qualifier cannot be dropped, and that M > 0 and t >= T0 are load-bearing. The scope is the paper's diagonal energy-basis model with real energies: the general Bocchieri-Loinger theorem is cited, not used, nothing bounds recurrence times from below or estimates physical ones beyond M^D K, nothing touches the paper's state-to-spacetime map, and all 26 theorems carry assert_pure_kernel and assert_no_sorry guards (not re-run)."
+    },
+    {
+      "path": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
+      "sha256": "46f27f30fc8fffbf48f0df9dcf61775123e6af34e7452bc12158209ea00224be",
+      "lines": 600,
+      "required_concepts": [
+        "landauer",
+        "vn-entropy",
+        "density-operator",
+        "unitary-operator",
+        "kronecker-product",
+        "determinant",
+        "eigenvalue-eigenvector",
+        "cfc"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "positive-definite",
+        "quantum-gibbs-state"
+      ],
+      "coverage_rationale": "For finite-dimensional states it proves that full rank (trivial kernel) passes from rho and gamma to the Kronecker product rho ⊗ gamma, to U (rho ⊗ gamma) U† for every unitary U, and through the partial trace (QuantumInfo's PosDef_traceRight) to the system marginal rho'_S, and that a full-rank state of dimension at least 2 has S > 0; so, in system dimension at least 2, S(rho'_S) > 0 and no unitary leaves rho'_S pure, and for a fair qubit and any full-rank bath log 2 - S(rho'_S) < log 2, which is a statement about the lower bound on beta*Q in quantum_landauer_qubit, not about beta*Q. A finite Gibbs bath at any real beta is full rank and also satisfies the heat bound log 2 - S(rho'_S) <= beta*Q, and every full-rank state equals gibbsState 1 (-log gamma), so full rank is exactly being the beta = 1 Gibbs state of some Hamiltonian. Kernel-checked controls show that a pure bath under the swap erases exactly (the full-rank bath hypothesis is load-bearing), that the bath |0><0| ⊗ I/2 of entropy log 2, which is not full rank, also lets a swap erase exactly (zero bath entropy is not necessary), that a pure system under the identity stays pure, that entropy positivity fails in dimension 1, and that no positive constant bounds S(rho'_S) below over all full-rank qubit baths (coin baths diag(p, 1 - p), also in Gibbs form at beta = 1). Only the direction full rank => no exact erasure is proved: the strictness is pointwise in U and the bath; a gap uniform over U for one fixed bath, the sharp fair-qubit condition rank gamma <= d_B/2 (suggested by a rank count) and Reeb-Wolf finite-size corrections are not formalized; the experimental literals of Validation/LandauerTest.lean and their open s921 owner decision are not touched; and all 37 declarations carry assert_pure_kernel guards (not re-run)."
+    },
+    {
+      "path": "PhysProof/Foundations/Awareness/ThermoBekensteinSI.lean",
+      "sha256": "c93e0b4eddb783379227ecd5614962706f5449ef0150b68532e114c2306397ec",
+      "lines": 554,
+      "required_concepts": [
+        "bekenstein",
+        "fundamental-constants",
+        "logarithm",
+        "a2-thermodynamic-grounding",
+        "awareness"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "rich-a2-thermo-accounting"
+      ],
+      "coverage_rationale": "With c and h at their exact SI values and the in-tree hbar = reducedPlanckJouleSeconds proved equal to h/(2 pi), it defines the coefficient 2 pi c/(hbar ln 2) = 4 pi^2 c/(h ln 2) of the Bekenstein bound in bits with E = M c^2 and, from Mathlib's rational brackets on pi and ln 2, places it in (2.5767 x 10^43, 2.577 x 10^43) bit/(kg m), so Thermo.lean's stored 2.5 x 10^43 is a lower bracket under 3.1% below it. WithinBekenstein therefore lifts to storedBits <= 2 pi R (M c^2)/(hbar c ln 2), which the 295 K dossier bfThermo (10^12 bits, 1 kg, 0.1 m) satisfies; for fixed rational M and R the rational check implies the real one for every bit count iff M R >= 0, and a nonnegative bit count lifts with no sign hypothesis on M or R. Kernel-checked controls show that 2.6 x 10^43 is not a lower bracket, that with no sign hypothesis at all the lift fails (M = -1, R = 1 and a negative bit count), that a 3 x 10^42-bit claim in 1 kg and 0.1 m violates the real bound, and that a 2.575 x 10^42-bit claim satisfies it yet fails WithinBekenstein, so the implication is one-way. This is arithmetic on declared numbers and exact constants: Bekenstein's bound is cited, not derived, E = M c^2 is the mass_kg field's stated meaning, nothing checks the dossier against a machine, no formal bridge to the natural-units bekensteinBound of BekensteinBound.lean is stated, and the 16 theorems carry assert_pure_kernel and assert_no_sorry guards while the 5 defs do not (not re-run)."
+    },
+    {
+      "path": "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean",
+      "sha256": "c67d1a58c5efcc7ecdd04134cccd5239c0442bfc320c699a90ea280f1285caf7",
+      "lines": 794,
+      "required_concepts": [
+        "landauer",
+        "vn-entropy",
+        "density-operator",
+        "unitary-operator",
+        "partition-function",
+        "fundamental-constants",
+        "filter-tendsto",
+        "a2-thermodynamic-grounding"
+      ],
+      "pending_concepts": [],
+      "missing_concepts": [
+        "rich-a2-thermo-accounting",
+        "quantum-gibbs-state",
+        "positive-definite",
+        "supremum-least-upper-bound",
+        "junk-value"
+      ],
+      "coverage_rationale": "For T > 0 and beta = 1/(k_B T) with Thermo.lean's exact kB_J_per_K, it defines the floor k_B T (ln 2 - S(rho'_S)) that the wave-2 bound quantum_landauer_heat_bound_of_pos forces on the bath heat when a unitary acts on a fair qubit and the Gibbs state of any H on Fin (n+1), and proves that k_B T ln 2 is the least upper bound (IsLUB) of all such floors over n, H and U and is not attained. The upper bound is S >= 0; tightness comes from gibbsState beta (eps H) = gibbsState (beta eps) H, since swapping with the Gibbs qubit of eps diag(0, 1) at fixed beta > 0 leaves residual entropy tending to 0 as eps -> infinity; non-attainment is the rank argument (uniform ⊗ Gibbs is positive definite, unitary conjugation and the partial trace keep that, and a positive-definite qubit has positive entropy), which gives S(rho'_S) > 0 for every protocol and every real T, with T = 0 entering as beta = 0 through Lean's 1/0 = 0. Consequences: k_B T ln 2 <= E iff E clears every floor; LandauerAccounted (rational bracket ln2_ub) implies that but not conversely (bracketGapAccounting); a budget E < k_B T ln 2 forces residual entropy at least ln 2 - E/(k_B T) > 0 in every protocol with heat at most E; and the approximating swaps pay heat eps (1/2 - p_1(beta eps)), which tends to +infinity, so the result concerns forced floors, not any protocol paying near k_B T ln 2. Kernel-checked controls show that the identity pays 0 (so 'every unitary pays at least k_B T ln 2' is false at every T > 0), that k_B T ln 2 is not an upper bound at T = -1, that a pure-bath swap leaves residual entropy 0, and that beta > 0 is needed for the swap limit and positive definiteness for the qubit entropy lemma; achievability, energy conservation, drive work, finite-size corrections and erasure beyond a fair qubit are not formalized, and all 55 declarations carry assert_pure_kernel guards (not re-run)."
+    },
+    {
+      "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryAdjointKilling.lean",
+      "sha256": "659108d88c112f549e6945a4fd6e06457251e94d3841277be09449c3f470aced",
+      "lines": 727,
+      "required_concepts": [
+        "su-n",
+        "killing-form",
+        "fundamental-adjoint-rep",
+        "lie-group-algebra",
+        "group-representation",
+        "group",
+        "equiv-iso",
+        "trace"
+      ],
+      "pending_concepts": [
+        "normal-subgroup-simple-group"
+      ],
+      "missing_concepts": [
+        "lie-algebra-automorphism",
+        "lie-algebra-derivation"
+      ],
+      "coverage_rationale": "Makes Ad g : X -> g X g† a Mathlib Lie algebra equivalence adSuLie g of the real Lie algebra suLie n (inverse adSuLie g^-1, Ad 1 = 1, Ad(gh) = Ad g ∘ Ad h, compatible with the in-house SpecialUnitaryAdjoint.Ad) and proves that it preserves Mathlib's Killing form tr_R(ad X ∘ ad Y), once by killingForm_of_equiv_apply and once, for the bare linear map, through kappa = 2n Re tr(XY) and in-house trace cyclicity; the two routes share killingForm_of_equiv_apply (through killingForm_suLie_eq_inHouse), and the second does not test the factor 2n, since c Re tr(XY) is Ad-invariant for every real c. It identifies the in-house ad with Mathlib's LieAlgebra.ad, proves the in-house kappa(X, Y) = tr_R(ad X ∘ ad Y) on suLie n (the identity SpecialUnitaryAdjoint.lean lists as not proved there), and packages Ad both as a group homomorphism adSuAut n into lieAutSubgroup, a stand-in defined here because the pinned Mathlib has no group structure on Lie equivalences (its elements are exactly the linear equivalences underlying them, and each preserves the Killing form of a finite free module), and as a Mathlib Representation adSuRep n, the in-house adRep transported along suSubmoduleEquiv. SU(2) controls show that adSuLie diagI moves T1 (to -T1, by the imported Ad_diagI_T₁_val), with kappa = -2 there, that Ad(-1) = 1 so adSuAut 2 and adSuRep 2 are not injective, that the real-linear automorphism X -> 2X changes kappa(H, H) from -8 to -32, so linear equivalences need not preserve kappa and this one is not in lieAutSubgroup, and that (adSuLie q).symm != adSuLie q for the quarter turn q with q^2 = diagI; on SU(1) every adSuLie g is the identity, so the general statements alone do not separate Ad from the identity. Not proved: a kernel of adSuAut 2 equal to {+1, -1}, an image equal to all Lie automorphisms or to SO(3) (the tree's SU2_double_covers_SO3 uses private declarations and is not linked), surjectivity onto lieAutSubgroup (the outer automorphism X -> conj X for n >= 3 is cited), continuity, or Ad(exp X) = exp(ad X); the placeholders adjointAction, adjointRep and AdjointRep are not rewired, nothing consumes the module yet, and all 63 declarations carry assert_pure_kernel guards (not re-run)."
+    }
+  ],
+  "missing_concepts": [
+    {
+      "proposed_id": "rapid-decrease-sequence-space",
+      "concept": "Rapidly decreasing sequence space s (Koethe space), its Hilbertian seminorms, tempered coefficient sequences and its weak dual s'",
+      "priority": "high",
+      "nearest_existing": [
+        "schwartz-space",
+        "lp-space",
+        "normed-space",
+        "distribution"
+      ],
+      "needed_by": [
+        "PhysProof/Physics/Quantum/HermiteWhiteNoise.lean"
+      ],
+      "also_proposed_by": [
+        "measure-hermite.json"
+      ],
+      "note": "Reuses the id and tier of measure-hermite.json (wave 2), which lists four consumers; HermiteWhiteNoise is a fifth. Its headline map is hermiteSeq : S(R, R) ->L[R] s, now proved injective (hermiteSeq_injective) but not proved surjective (classically it is onto, which gives S(R) ≅ s). Its transpose dualPullback goes from s' to S'(R), and schwartzDiagCov takes a tempered c (|c_n| <= C (n+1)^(2k)). The entry should keep apart the forward map, injectivity and the unproved isomorphism S(R) ≅ s."
+    },
+    {
+      "proposed_id": "pushforward-measure",
+      "concept": "Pushforward (image) measure nu.map g and the law of a random variable, including marginals of a measure on a dual space",
+      "priority": "medium",
+      "nearest_existing": [
+        "measure-theory",
+        "probability-expectation",
+        "gaussian-measure"
+      ],
+      "needed_by": [
+        "PhysProof/Physics/Quantum/HermiteWhiteNoise.lean"
+      ],
+      "also_proposed_by": [
+        "freefield-b.json",
+        "measure-hermite.json"
+      ],
+      "note": "Reuses the id and tier of measure-hermite.json. In HermiteWhiteNoise, existence is a push-forward. Extends.map_weakDualComap says that pushing an extension of mu forward along the transpose of a continuous linear map L gives an extension of mu.comapLinear L. The continuum white noise is nu0.map dualPullback for any nu0 that extends discrete white noise (eq_map_dualPullback_of_extends), and map_eval_of_extends_schwartzWhiteNoise is the one-point law. The entry should say that the map must be measurable for the sigma-algebras in use, here cylinder ones."
+    },
+    {
+      "proposed_id": "wiener-isometry",
+      "concept": "Wiener (isonormal) isometry f -> omega(f) from a covariance space into L^2 of a Gaussian measure",
+      "priority": "medium",
+      "nearest_existing": [
+        "gaussian-measure",
+        "correlation",
+        "inner-product-space",
+        "lp-space"
+      ],
+      "needed_by": [
+        "PhysProof/Physics/Quantum/HermiteWhiteNoise.lean"
+      ],
+      "also_proposed_by": [
+        "measure-hermite.json"
+      ],
+      "note": "Reuses the id and tier of measure-hermite.json. HermiteWhiteNoise gives the first instance on Schwartz space: ||W f||_{L^2(nu)} = ||f||_{L^2(R)} (norm_wienerMap_schwartzWhiteNoise). W is injective because ∫ f^2 is positive definite on S(R, R), which l2Form_self_pos derives from Parseval and the injectivity of hermiteSeq. As measure-hermite's note says, the extension to the completion and the first Wiener chaos are not formalized."
+    },
+    {
+      "proposed_id": "weak-dual-topology",
+      "concept": "Weak-* topology on the dual E' (Mathlib's WeakDual), the cylinder sigma-algebra on E' as opposed to a Borel one, and the transpose of a continuous linear map on weak duals",
+      "priority": "low",
+      "nearest_existing": [
+        "continuous-linear-map",
+        "distribution",
+        "borel-sigma-algebra",
+        "normed-space"
+      ],
+      "needed_by": [
+        "PhysProof/Physics/Quantum/HermiteWhiteNoise.lean"
+      ],
+      "also_proposed_by": [
+        "measure-hermite.json"
+      ],
+      "note": "Reuses the id and tier of measure-hermite.json. HermiteWhiteNoise is a fourth consumer, so the integrator may raise the tier. Every main statement is about a measure on WeakDual R S(R, R) with the cylinder sigma-algebra, and the scope note says no statement is made for a Borel sigma-algebra. The module adds weakDualComap L : F' -> E', omega -> omega ∘ L. It is measurable for the cylinder sigma-algebras because each of its evaluations is an evaluation on F'. The entry could cover this transpose."
+    },
+    {
+      "proposed_id": "approximate-quantum-cloning",
+      "concept": "Approximate (optimal) quantum cloning: universal and phase-covariant 1->M cloners, single-clone fidelity, and the optimal values (Buzek-Hillery 5/6 for universal 1->2, Werner (2M+1)/(3M) for universal 1->M, 1/2 + (M+1)/(4M) for phase-covariant 1->M with odd M)",
+      "priority": "medium",
+      "nearest_existing": [
+        "no-cloning",
+        "cptp-map",
+        "qubit",
+        "density-operator"
+      ],
+      "needed_by": [
+        "PhysProof/Physics/Quantum/PhaseCovariantCloning.lean"
+      ],
+      "also_proposed_by": [],
+      "note": "New id. The no-cloning entry describes the constructor-form impossibility and says that result is not the standard tensor-product copying theorem. No entry defines approximate cloning or its optimal fidelities. The gap predates this module: the inventoried BuzekHillery.lean and QuantumCloningTest.lean, and the session-954 optimal universal 1->2 CPTP result named in the Physics/Quantum scope, rest on the same concept. The entry must keep three things apart: achievability, proved here for one explicit 1->3 phase-covariant isometry; optimality, which is cited (Fan et al. 2002, D'Ariano-Macchiavello 2003, Werner 1998); and the fidelity convention, the single-clone overlap <psi|rho|psi> with a pure input."
+    },
+    {
+      "proposed_id": "quantum-fidelity",
+      "concept": "Fidelity between quantum states and its two conventions (squared overlap versus its square root)",
+      "priority": "low",
+      "nearest_existing": [
+        "quantum-state",
+        "inner-product",
+        "density-matrix"
+      ],
+      "needed_by": [
+        "PhysProof/Physics/Quantum/PhaseCovariantCloning.lean"
+      ],
+      "also_proposed_by": [
+        "grid-targets.json",
+        "lie-quantum.json"
+      ],
+      "note": "Reuses the id and tier of grid-targets.json and lie-quantum.json. quantum-gravity.json proposed the same concept under the id fidelity, and lie-quantum asked the integrator to merge the two. PhaseCovariantCloning uses the squared-overlap form <psi|rho|psi> for a pure input psi and a clone marginal rho. cloneFidelity is the real part of that quadratic form, and it is a fidelity only for unit input. The Sciarrino and Werner comparisons depend on this convention."
+    },
+    {
+      "proposed_id": "isometry-dilation",
+      "concept": "Isometry, Naimark/Stinespring dilation and purification",
+      "priority": "medium",
+      "nearest_existing": [
+        "unitary-operator",
+        "schmidt-decomposition",
+        "cptp-map"
+      ],
+      "needed_by": [
+        "PhysProof/Physics/Quantum/PhaseCovariantCloning.lean"
+      ],
+      "also_proposed_by": [
+        "foundations.json"
+      ],
+      "note": "Reuses the wave-1 id and tier of foundations.json. PhaseCovariantCloning's cloner is an isometry C^2 -> C^8 up to the disclosed factor 3 (pcOutput_inner). The header says its extension to a unitary on a larger space, and the cloner as a channel on mixed inputs, are standard and not formalized. The pending povm entry already has the alias 'Naimark dilation', so the integrator should decide which entry owns that sense."
+    },
+    {
+      "proposed_id": "bloch-sphere",
+      "concept": "Bloch sphere: parametrization a = cos(theta/2), b = e^{i phi} sin(theta/2) of a pure qubit, Bloch z-coordinate |a|^2 - |b|^2, equator and poles, and the normalized surface average",
+      "priority": "low",
+      "nearest_existing": [
+        "qubit",
+        "quantum-state",
+        "density-matrix"
+      ],
+      "needed_by": [
+        "PhysProof/Physics/Quantum/PhaseCovariantCloning.lean"
+      ],
+      "also_proposed_by": [],
+      "note": "New id. It must not be confused with bloch-theorem (band structure), which owns the match terms 'Bloch theorem' and 'Bloch's theorem'. PhaseCovariantCloning states its results by latitude (cloneFidelity_unit_latitude, cloneFidelity_bloch). It takes the spherical-coordinate formula (1/4 pi) ∫∫ F sin theta dtheta dphi as its definition of the sphere average; the formula is not derived from a measure on a sphere."
+    },
+    {
+      "proposed_id": "w-state",
+      "concept": "W state (|001> + |010> + |100>)/sqrt 3 and its complement (|011> + |101> + |110>)/sqrt 3",
+      "priority": "low",
+      "nearest_existing": [
+        "ghz",
+        "entanglement",
+        "qubit"
+      ],
+      "needed_by": [
+        "PhysProof/Physics/Quantum/PhaseCovariantCloning.lean"
+      ],
+      "also_proposed_by": [],
+      "note": "New id. PhaseCovariantCloning's two code words are W and W-bar, proved orthonormal (wState_orthogonal_wBarState, wState_norm, wBarState_norm). The ghz entry covers only GHZ states and Mermin inequalities; here the GHZ-type basis-copying map serves only as a control. The module states nothing about entanglement classes, so the entry should not cite it for one."
+    },
+    {
+      "proposed_id": "simultaneous-dirichlet-approximation",
+      "concept": "Dirichlet's simultaneous approximation theorem in pigeonhole form: for theta in R^D and M > 0 there are 1 <= m <= M^D and integers p_k with |m theta_k - p_k| < 1/M",
+      "priority": "low",
+      "nearest_existing": [
+        "commensurable-spectrum",
+        "quantum-recurrence",
+        "finset-fintype"
+      ],
+      "needed_by": [
+        "PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean"
+      ],
+      "also_proposed_by": [],
+      "note": "New id. simultaneous_dirichlet drives every recurrence theorem in QuantumRecurrence. The header records two Mathlib results: the one-dimensional Real.exists_int_int_abs_mul_sub_le, and a Haar-measure form, NormedAddCommGroup.exists_norm_nsmul_le, which would give the non-strict bound after a volume computation that is not done here. The concept is distinct from dirichlet-mode (boundary conditions) and from Dirichlet series."
+    },
+    {
+      "proposed_id": "irrational-number",
+      "concept": "Irrational real number (Mathlib's Irrational x: x is not the cast of a rational)",
+      "priority": "low",
+      "nearest_existing": [
+        "commensurable-spectrum",
+        "quantum-recurrence"
+      ],
+      "needed_by": [
+        "PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean"
+      ],
+      "also_proposed_by": [],
+      "note": "New id. The recurrence/no-period dichotomy of QuantumRecurrence and of the inventoried Periodicity.lean turns on Irrational (E_k / E_j) for two populated modes. commensurable-spectrum names rational relations, but no entry defines irrationality. The entry should say that Irrational (x / y) forces y != 0 only because Lean's x / 0 = 0 is rational (ne_zero_of_irrational_ratio)."
+    },
+    {
+      "proposed_id": "junk-value",
+      "concept": "Junk value (Lean totalization): division and similar total functions return a conventional value outside their intended domain, e.g. x/0 = 0",
+      "priority": "low",
+      "nearest_existing": [
+        "logarithm",
+        "tsum-summable",
+        "deriv-fderiv",
+        "bochner-integral"
+      ],
+      "needed_by": [
+        "PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean",
+        "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean"
+      ],
+      "also_proposed_by": [
+        "grid-targets.json",
+        "validation-other.json",
+        "validation-polished.json"
+      ],
+      "note": "Reuses the id and tier of the three earlier shards. QuantumRecurrence derives E_j != 0 from Irrational (E_k / E_j) because x/0 = 0 is rational. In ThermoQuantumLandauer, invTemp 0 = 1/(k_B * 0) = 0. So residualEntropy_pos and exact_erasure_impossible hold 'for every real T' partly by reading T = 0 as the infinite-temperature bath beta = 0. The module's docstring says so, and every result that needs beta > 0 assumes 0 < T."
+    },
+    {
+      "proposed_id": "quantum-gibbs-state",
+      "concept": "Quantum Gibbs (thermal, canonical) state e^{-beta H}/Tr e^{-beta H}",
+      "priority": "secondary",
+      "nearest_existing": [
+        "partition-function",
+        "gibbs-measure",
+        "density-matrix",
+        "hamiltonian"
+      ],
+      "needed_by": [
+        "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
+        "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean"
+      ],
+      "also_proposed_by": [
+        "lie-quantum.json"
+      ],
+      "note": "Reuses the id and tier of lie-quantum.json, where QuantumLandauerErasure was the only consumer. With these two modules there are three consumers, so the integrator may want to raise the tier. QuantumLandauerFullRank proves that every full-rank state is gibbsState 1 (-log gamma) (ker_eq_bot_iff_gibbs). A 'Gibbs bath' therefore adds nothing beyond full rank unless H is fixed. Fixing beta alone restricts nothing when beta != 0: QuantumLandauerErasure defines gibbsState beta H = Z^-1 • exp((-beta) • H), so every full-rank gamma equals gibbsState beta (-(1/beta) log gamma) by the computation of gibbsState_neg_log (Z = 1), though QuantumLandauerFullRank proves only beta = 1. At beta = 0 the definition gives the maximally mixed state for every H. The entry should say so. ThermoQuantumLandauer uses gibbsState beta (eps H) = gibbsState (beta eps) H, the qubit weights p_1 = e^{-b} p_0 of diag(0, 1), and the limit S(gamma_b) -> 0 as b -> infinity."
+    },
+    {
+      "proposed_id": "positive-definite",
+      "concept": "Positive definite (full-rank) Hermitian matrix and density matrix: for a positive semidefinite matrix, trivial kernel, nonsingularity and positive definiteness coincide",
+      "priority": "medium",
+      "nearest_existing": [
+        "positive-semidefinite",
+        "determinant",
+        "density-matrix",
+        "eigenvalue-eigenvector"
+      ],
+      "needed_by": [
+        "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
+        "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean"
+      ],
+      "also_proposed_by": [],
+      "note": "New id. Both quantum Landauer modules of this shard rest on it. Full rank survives Kronecker products, unitary conjugation and the partial trace (QuantumInfo's PosDef_traceRight), and a positive-definite state of dimension at least 2 has positive von Neumann entropy. The positive-semidefinite entry explicitly allows a nontrivial kernel. The inner-product entries use positive definiteness only for inner products, not for matrices or states."
+    },
+    {
+      "proposed_id": "rich-a2-thermo-accounting",
+      "concept": "Rich A2 thermodynamic accounting of Thermo.lean: the ThermoAccounting dossier, LandauerAccounted (rational ln 2 bracket), WithinBekenstein (stored 2.5 x 10^43 bit/(kg m) bracket) and A2Rich",
+      "priority": "medium",
+      "nearest_existing": [
+        "a2-thermodynamic-grounding",
+        "awareness",
+        "landauer",
+        "bekenstein"
+      ],
+      "needed_by": [
+        "PhysProof/Foundations/Awareness/ThermoBekensteinSI.lean",
+        "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean"
+      ],
+      "also_proposed_by": [],
+      "note": "New id. No entry mentions ThermoAccounting, LandauerAccounted, WithinBekenstein or A2Rich. a2-thermodynamic-grounding describes Core's A2 (temperature > 0) and says that A2 alone compares no Landauer floor with a Bekenstein ceiling; awareness says A2 proves neither bound. Both modules here concern the rich predicates of the inventoried Thermo.lean. ThermoBekensteinSI lifts WithinBekenstein to the real Bekenstein bound in bits. ThermoQuantumLandauer shows that real-form A2Rich (k_B T ln 2 <= E) is exactly clearing every quantum second-law floor, and that LandauerAccounted is strictly stronger. The entry must say that the dossier's numbers are declared design commitments checked by arithmetic, not measurements of a machine."
+    },
+    {
+      "proposed_id": "supremum-least-upper-bound",
+      "concept": "Least upper bound (supremum, Mathlib's IsLUB and sSup) versus maximum (an attained bound)",
+      "priority": "low",
+      "nearest_existing": [
+        "partial-order",
+        "filter-tendsto",
+        "interval-topology"
+      ],
+      "needed_by": [
+        "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean"
+      ],
+      "also_proposed_by": [],
+      "note": "New id. ThermoQuantumLandauer's headline is IsLUB (erasureFloors T) (k_B T ln 2) together with non-attainment (landauer_floor_not_attained), and landauer_real_iff_dominates_all_floors is an application of isLUB_le_iff. partial-order defines the order but not suprema. The entry should say that a supremum need not be attained, and that sSup of an empty or unbounded set of reals is a junk value."
+    },
+    {
+      "proposed_id": "lie-algebra-automorphism",
+      "concept": "Lie algebra automorphism (Lie equivalence L ≃ₗ⁅R⁆ L), the automorphism group Aut(g), inner automorphisms Ad g and outer automorphisms, and invariance of the Killing form under them",
+      "priority": "medium",
+      "nearest_existing": [
+        "equiv-iso",
+        "fundamental-adjoint-rep",
+        "killing-form",
+        "group",
+        "lie-group-algebra"
+      ],
+      "needed_by": [
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryAdjointKilling.lean"
+      ],
+      "also_proposed_by": [],
+      "note": "New id. SpecialUnitaryAdjointKilling's headline objects are adSuLie g : suLie n ≃ₗ⁅R⁆ suLie n and adSuAut n : SU(n) →* lieAutSubgroup R (suLie n). equiv-iso covers Equiv and LinearEquiv but not Lie equivalences, fundamental-adjoint-rep gives only the action g X g^-1, and killing-form does not state invariance under automorphisms. The entry should say three things: lieAutSubgroup is an in-tree stand-in, because the pinned Mathlib has no group structure on Lie equivalences; a linear automorphism need not preserve the Killing form (X -> 2X); and the outer automorphism of su(n) for n >= 3 is cited, not proved."
+    },
+    {
+      "proposed_id": "lie-algebra-derivation",
+      "concept": "Derivation of a Lie algebra and the inner derivation ad X = [X, .]",
+      "priority": "secondary",
+      "nearest_existing": [
+        "lie-group-algebra",
+        "fundamental-adjoint-rep",
+        "killing-form"
+      ],
+      "needed_by": [
+        "PhysProof/Algebra/LieGroup/SpecialUnitaryAdjointKilling.lean"
+      ],
+      "also_proposed_by": [
+        "lie-e8-octonion.json",
+        "lie-quantum.json"
+      ],
+      "note": "Reuses the id and tier of lie-e8-octonion.json and lie-quantum.json. SpecialUnitaryAdjointKilling identifies the in-house ad with Mathlib's LieAlgebra.ad (ad_eq_lieAlgebra_ad, adInHouseLinear_eq) and writes the in-house Killing form as the trace of ad X ∘ ad Y. It also proves ad (Ad g X) = Ad g ∘ ad X ∘ Ad g^-1 for Mathlib's ad (lieAlgebra_ad_adSuLie). killing-form uses ad without defining it."
+    }
+  ],
+  "domain_record_observations": [
+    {
+      "record": "PhysProof/Physics/Quantum",
+      "observation": "Advisory; the directory stays mapped, so the checker reports no finding. The scope opens 'Quantum mechanics, finite circuits, Bell bounds, Coulomb spectral work', and none of its 27 terms is a measure-theoretic concept. HermiteWhiteNoise, placed here beside the three wave-2 Hermite modules, constructs continuum Gaussian white noise on S'(R) with the cylinder sigma-algebra, a probability-measure result rather than quantum mechanics. PhaseCovariantCloning adds an explicit 1->3 phase-covariant cloner whose achievability of 5/6 on the equator is proved and whose optimality is cited. Suggest adding gaussian-measure to terms now and white-noise when the wave-2 package lands. This extends measure-hermite's advisory, which suggested harmonic-oscillator and schwartz-space. The scope could gain a clause for the Hermite and white-noise chain with its limits: one dimension, cylinder sigma-algebra, no nuclearity of S(R) and no free field. A second clause could say for the cloner what the session-954 sentence says for the 1->2 result, that the constructor-form no-cloning entry is not its anchor and that only achievability is proved."
+    },
+    {
+      "record": "PhysProof/Foundations/Awareness",
+      "observation": "Advisory; the directory is mapped and the scope 'Structural A1-A4 predicates and their limits; no inference of subjective experience.' still fits. ThermoBekensteinSI and ThermoQuantumLandauer are about the Bekenstein and Landauer halves of rich A2, yet landauer and bekenstein, both existing entries, are not among the record's seven terms. Suggest adding them. The scope could also say that rich A2's thresholds are now tied to exact SI constants and to the quantum second-law floors as statements about declared numbers, not about a machine."
+    },
+    {
+      "record": "PhysProof/Foundations/InformationThermodynamics",
+      "observation": "Advisory. The scope 'Physical resource bounds and explicitly scoped computation models.' fits QuantumLandauerFullRank. The terms (landauer, margolus-levitin, ultimate-laptop, gaia-hypothesis) do not include vn-entropy, which this module and the wave-2 QuantumLandauerErasure state their results in. Adding it would cover both."
+    },
+    {
+      "record": "PhysProof/Analysis/Measure",
+      "observation": "Outside this shard's directories; noticed because HermiteWhiteNoise imports three of its modules. measure-hermite.json suggested a scope clause ending 'no Schwartz-space or continuum white noise'. That clause stays true of PhysProof/Analysis/Measure itself, but continuum white noise on S'(R) now exists in PhysProof/Physics/Quantum/HermiteWhiteNoise.lean. If the clause is adopted, it should point there so that it does not read as a statement about the whole tree. Advisory only."
+    }
+  ],
+  "summary": "Reviewed 7 modules in 5 directories:\n- PhysProof/Physics/Quantum: HermiteWhiteNoise, PhaseCovariantCloning.\n- PhysProof/Physics/Cosmology/CyclicUniverse: QuantumRecurrence.\n- PhysProof/Foundations/InformationThermodynamics: QuantumLandauerFullRank.\n- PhysProof/Foundations/Awareness: ThermoBekensteinSI, ThermoQuantumLandauer.\n- PhysProof/Algebra/LieGroup: SpecialUnitaryAdjointKilling.\n\n**Directories.** All five have exact source_domains records in dashboard/src/data/glossary-coverage.json, and the checker's new_domains is empty. No directory is unmapped, so there is no separate hard finding. The CyclicUniverse and LieGroup records fit as written. Advisory observations are recorded for Physics/Quantum, Foundations/Awareness, Foundations/InformationThermodynamics and, outside the shard, Analysis/Measure.\n\n**Checker.** I ran it read-only at ec9d45d7c, with stdout redirected to the scratchpad. It reports 55 hard findings, all new-module-review, and 637 glossary entries. Of the 55, 30 are exactly the 30 modules of the wave-2 review shards (their records are not yet applied in this tree), and 25 are wave-3 modules. All 7 modules of this shard are among them, and none is in module_inventory. Appending the 7 paths removes exactly these 7 findings.\n\n**Modules.**\n- Line counts, in the order listed above: 598, 866, 685, 600, 554, 794, 727.\n- Each coverage_rationale has exactly 4 sentences and runs from 1468 to 2207 characters.\n- Guards, from greps (not re-run):\n  - Every declaration carries assert_pure_kernel in HermiteWhiteNoise (48 of 48), QuantumLandauerFullRank (37 of 37), ThermoQuantumLandauer (55 of 55) and SpecialUnitaryAdjointKilling (63 of 63).\n  - PhaseCovariantCloning guards its 55 theorems but not its 12 defs.\n  - ThermoBekensteinSI guards its 16 theorems with both assert_pure_kernel and assert_no_sorry, but not its 5 defs.\n  - QuantumRecurrence guards all 26 theorems with both.\n- No module contains code-level sorry, axiom or native_decide. The source mentions of those words are prose.\n\n**Concepts.**\n- Required: 49 mentions of 40 distinct existing ids, all present among the 637 entries. density-operator is used 3 times; quantum-state, filter-tendsto, landauer, vn-entropy, unitary-operator, fundamental-constants and a2-thermodynamic-grounding 2 times each.\n- Pending: 4 mentions of 4 ids, all from the 2026-11-16 packages, none yet applied. white-noise, minlos-theorem and l2-function-space are for HermiteWhiteNoise; normal-subgroup-simple-group is for SpecialUnitaryAdjointKilling.\n- Missing: 18 distinct ids, 22 module mentions.\n  - high (1): rapid-decrease-sequence-space.\n  - medium (7): pushforward-measure, wiener-isometry, approximate-quantum-cloning, isometry-dilation, positive-definite, rich-a2-thermo-accounting, lie-algebra-automorphism.\n  - low (8): weak-dual-topology, quantum-fidelity, bloch-sphere, w-state, simultaneous-dirichlet-approximation, irrational-number, junk-value, supremum-least-upper-bound.\n  - secondary (2): quantum-gibbs-state, lie-algebra-derivation, keeping the tier word of the shards that first proposed them.\n- 9 missing ids reuse earlier proposals: rapid-decrease-sequence-space, pushforward-measure, wiener-isometry, weak-dual-topology, quantum-fidelity, isometry-dilation, junk-value, quantum-gibbs-state, lie-algebra-derivation. The other 9 are new. None of the 18 exists among the entries or the pending ids, and every nearest_existing id exists.\n- Every module has at least one missing concept, so none is fully covered.\n\n**Flags for the integrator.**\n1. **Pending white-noise entry is stale again.** It says 'nothing carries the measure to S'(R)', but HermiteWhiteNoise.schwartzWhiteNoise_exists_unique does exactly that, by push-forward along dualPullback with the cylinder sigma-algebra. The entry also says the law on S'(R) 'exists and is unique by the Bochner-Minlos theorem', while the in-tree route avoids Minlos on S(R). Revise it before the package is applied, together with measure-hermite's flag on coordinate independence.\n2. **Pending minlos-theorem entry.** Its sentence that Schwartz space is not shown nuclear, so no free-field measure on tempered distributions follows yet, is still true. HermiteWhiteNoise proves neither nuclearity nor S(R) ≅ s and builds no free field. The entry could add that Gaussian measures on S'(R) now exist by push-forward without nuclearity: covariance ∫ f g, and Hermite-diagonal tempered covariances.\n3. **quantum-recurrence entry.** It cites only Spectrum.lean and Periodicity.lean and describes the in-tree result as the exact-period one. QuantumRecurrence now proves approximate recurrence for the model, and exact return iff the populated spectrum is commensurable. commensurable-spectrum's rule that a necessity claim must refer to occupied components is now a theorem (exact_return_iff_populated_commensurable).\n4. **Duplicate rank argument.** QuantumLandauerFullRank and ThermoQuantumLandauer each say they formalize the rank argument of quantum_landauer_qubit's docstring, and neither imports the other.\n   - FullRank works in any dimension with any full-rank bath (traceRight_finalState_ker_eq_bot, Sᵥₙ_pos_of_ker_eq_bot, no_exact_erasure_gibbs_bath).\n   - ThermoQuantumLandauer works with a fair qubit and a Gibbs bath (finalState_traceRight_posDef, Sᵥₙ_pos_of_posDef_qubit, residualEntropy_pos, exact_erasure_impossible).\n   - Both have a pure-bath swap control (pure_bath_swap_exact_erasure, swap_pureBath_residual_zero), and both show the residual entropy can be made arbitrarily small (no_uniform_gap_gibbs, swap_residual_entropy_tendsto_zero).\n   - QuantumLandauerErasure's relevance line still calls the rank argument 'not formalized'. FullRank's dashboard block calls updating it an integration task.\n5. **Stale headers (not glossary).** HermiteRapidDecrease lists injectivity, Parseval and white noise on S'(R) as not proved; HermiteWhiteNoise proves all three and says it edits no other module's scope sentence. SpecialUnitaryAdjoint lists the trace-form identity as not proved; SpecialUnitaryRealKilling proves it for Mathlib's ad, and SpecialUnitaryAdjointKilling for the in-house ad.\n6. **Fit choices.**\n   - k_B is anchored on fundamental-constants, not codata. Its value is exact in the SI, and the codata entry describes adjusted values. ThermoQuantumLandauer's wording 'exact CODATA value' is still accurate.\n   - a2-thermodynamic-grounding is listed for both Thermo modules as context, but it describes Core's A2 (T > 0). Rich A2 is the missing rich-a2-thermo-accounting.\n   - no-cloning is deliberately not listed for PhaseCovariantCloning: it is the constructor-form impossibility, which the module does not use, and it stays only as a nearest_existing id of approximate-quantum-cloning, matching the Physics/Quantum scope's no-anchor sentence.\n   - validation-as-proof is not listed for PhaseCovariantCloning: it is not a Validation module and adds no TestablePrediction instance, although its bridge theorems compare an ideal value with an encoded interval and band.\n7. **Cross-shard tiers.** quantum-gibbs-state now has three consumers (with wave-2's QuantumLandauerErasure), and weak-dual-topology has four. positive-definite and rich-a2-thermo-accounting each have two consumers in this shard.\n\n**Repair after the first audit.** A first independent audit returned FIX-NEEDED with two low findings, both fixed and re-checked read-only at ec9d45d7c:\n1. QuantumLandauerFullRank's rationale no longer says the LandauerTest literals are 'not formalized'. They are formal Measurement defs (landauer_erasure_berut, landauer_erasure_jun), and the rationale now repeats the module's relevance note: the experimental literals of Validation/LandauerTest.lean and their open s921 owner decision are not touched.\n2. The rapid-decrease-sequence-space note now says hermiteSeq is not proved surjective (classically it is onto, which gives S(R) ≅ s), instead of 'still not surjective'.\nThe five info points were also applied: the system-dimension hypothesis ([Nontrivial dS]) in QuantumLandauerFullRank, 'every coordinate k' in QuantumRecurrence (one t for all k), the Buzek-Hillery iff split off the QuantumCloningTest bridge in PhaseCovariantCloning, existence by push-forward and uniqueness by eq_of_extends for the diagonal covariance in HermiteWhiteNoise, and the scope's wording on what was run. The optional parity point (tsum-summable or lp-space for HermiteWhiteNoise) was not applied, so the concept lists and counts were unchanged; the rationale character range, re-measured after those edits, was unchanged.\n\n**Repair after the second audit.** A second independent audit returned FIX-NEEDED with one low finding, fixed and re-checked read-only at ec9d45d7c:\n1. The quantum-gibbs-state note said a 'Gibbs bath' adds nothing beyond full rank 'unless H or beta is fixed'. The beta half was false. QuantumLandauerErasure defines gibbsState beta H = Z^-1 • exp((-beta) • H), so for any fixed beta != 0 every full-rank gamma equals gibbsState beta (-(1/beta) log gamma), by the computation of gibbsState_neg_log, which QuantumLandauerFullRank proves only for beta = 1. At beta = 0 the definition gives the maximally mixed state for every H. The note now says that only fixing H restricts, and states the beta = 0 case.\nIts five info points were also applied after re-checking the source:\n- HermiteWhiteNoise: existence for the diagonal covariance (schwartzDiagonalGaussian_exists) is the push-forward along dualPullback of the diagonal Gaussian on s' (diagonalGaussian_exists), not of discrete white noise.\n- ThermoQuantumLandauer: the refuted claim is quoted as 'every unitary pays at least k_B T ln 2', false at every T > 0, since bare_landauer_fails assumes 0 < T.\n- QuantumLandauerFullRank: rank gamma <= d_B/2 is called the sharp fair-qubit condition suggested by a rank count, as the module's header does.\n- SpecialUnitaryAdjointKilling: adSuLie diagI moves T1 (adSuLie_diagI_T₁_ne), with the value -T1 from the imported Ad_diagI_T₁_val, and adSuRep n is the in-house adRep transported along suSubmoduleEquiv (adSuRep_suSubmoduleEquiv).\n- Scope: the untracked dashboard/node_modules and tests/node_modules directories are named among the uncommitted changes.\nNo id, tier, needed_by list or count changed. Every rationale still has exactly 4 sentences; the character range, re-measured after these edits, is now 1468 to 2207 (it was 1468 to 2153).\n\nNothing was written to the repository, and no git write, lake, lean or make was run. Scratchpad files only: the checker's stdout, this record's builder, validator and two repair scripts.",
+  "review": {
+    "final": "needs-integrator",
+    "audits": [
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "low",
+            "path": "new_modules[PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean].coverage_rationale (sentence 4)",
+            "description": "The rationale says 'the LandauerTest literals are not formalized'. That is false about the tree: Validation/LandauerTest.lean holds them as formal Measurement defs (landauer_erasure_berut, landauer_erasure_jun). The module header says only that the module 'does not touch the experimental literals in Validation/LandauerTest.lean or their open s921 owner decision'. The rationale should repeat that scope note, not reword it.",
+            "fix": "Replace sentence 4 with: \"Only the direction full rank => no exact erasure is proved: the strictness is pointwise in U and the bath; a gap uniform over U for one fixed bath, the sharp condition rank gamma <= d_B/2 and Reeb-Wolf finite-size corrections are not formalized; the experimental literals of Validation/LandauerTest.lean and their open s921 owner decision are not touched; and all 37 declarations carry assert_pure_kernel guards (not re-run).\" The rationale stays at 4 sentences. Its length (about 1700 characters) stays inside the summary's 1468-2153 range, so the summary does not change."
+          },
+          {
+            "severity": "low",
+            "path": "missing_concepts[rapid-decrease-sequence-space].note",
+            "description": "The note says hermiteSeq is 'now proved injective (hermiteSeq_injective) but still not surjective'. Read literally, that says the map is not surjective, which is mathematically false: classically the Hermite map is onto s, and that is what gives S(R) ≅ s. The fact is that surjectivity is not proved. HermiteWhiteNoise's header says 'Not proved: surjectivity of hermiteSeq, an inverse, the isomorphism'. The same note then asks the entry to keep the unproved isomorphism apart, so it should not state non-surjectivity itself.",
+            "fix": "Change 'now proved injective (hermiteSeq_injective) but still not surjective.' to 'now proved injective (hermiteSeq_injective) but not proved surjective (classically it is onto, which gives S(R) ≅ s).'"
+          },
+          {
+            "severity": "info",
+            "path": "new_modules[PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean].coverage_rationale (sentence 1)",
+            "description": "'some t in [K, M^D K] puts coordinate k within 2 pi ||alpha_k||/M' leaves the quantifier order open. psi_recurrence_quantitative gives one t for all k.",
+            "fix": "Write 'puts every coordinate k within 2 pi ||alpha_k||/M'."
+          },
+          {
+            "severity": "info",
+            "path": "new_modules[PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean].coverage_rationale (sentence 1)",
+            "description": "'so S(rho'_S) > 0, no unitary leaves rho'_S pure' carries the system-dimension hypothesis only through the preceding clause. Sᵥₙ_traceRight_finalState_pos and no_exact_erasure_full_rank both take [Nontrivial dS], and in dimension 1 the marginal is always pure.",
+            "fix": "Write 'so, in system dimension at least 2, S(rho'_S) > 0 and no unitary leaves rho'_S pure'."
+          },
+          {
+            "severity": "info",
+            "path": "new_modules[PhysProof/Physics/Quantum/PhaseCovariantCloning.lean].coverage_rationale (sentence 3)",
+            "description": "The sentence credits 'The bridge to QuantumCloningTest' with the Buzek-Hillery iff (marginal1_eq_buzekHillery_cloneA_iff). That is a comparison with BuzekHillery.cloneA, not part of the QuantumCloningTest bridge section. The theorem itself is described correctly.",
+            "fix": "Split the clause off, e.g. '... (so the map is not universal at Werner's level); separately, on unit inputs the clone equals the Buzek-Hillery 1->2 clone iff the input is equatorial; ...'."
+          },
+          {
+            "severity": "info",
+            "path": "new_modules[PhysProof/Physics/Quantum/HermiteWhiteNoise.lean].coverage_rationale (sentence 2)",
+            "description": "'the same push-forward gives existence and uniqueness for the Hermite-diagonal covariance'. The push-forward gives existence only. Uniqueness comes from CylindricalMeasure.eq_of_extends (schwartzDiagonalGaussian_unique).",
+            "fix": "Write 'the same push-forward gives existence, and eq_of_extends uniqueness, for the Hermite-diagonal covariance ...'."
+          },
+          {
+            "severity": "info",
+            "path": "scope",
+            "description": "The scope says 'The only process run in the tree was python3 scripts/check-glossary-coverage.py --json'. The same paragraph says hashes and line counts came from sha256sum and wc -l in that tree, and the git status and first-parent claims need git reads. The intended claim is clearly 'the only script', and all of it was read-only.",
+            "fix": "Write 'The only script run in the tree was python3 scripts/check-glossary-coverage.py --json, with stdout redirected to the session scratchpad; the other commands were read-only (sha256sum, wc -l, grep, git status/log).'"
+          },
+          {
+            "severity": "info",
+            "path": "new_modules[PhysProof/Physics/Quantum/HermiteWhiteNoise.lean].required_concepts / missing_concepts",
+            "description": "Optional consistency point, no change required. The wave-2 sibling GaussianCylindricalMoments (Wiener map into L^2(nu)) lists lp-space as required and lp-function-space as missing, and RapidDecreaseDiagonalGaussian lists tsum-summable. HermiteWhiteNoise also states Lp-class equalities (hermiteL2_eq via Lp.ext), L^2 norms and tsum covariances (schwartzDiagCov), but lists only the pending l2-function-space. That pending entry covers Mathlib's Lp 2, so the current lists are defensible.",
+            "fix": "Optional: add tsum-summable (or lp-space) to required_concepts for parity with the wave-2 siblings. If added, update the summary's required counts to 51 or 52 mentions and 41 or 42 distinct ids."
+          }
+        ],
+        "summary": "Verdict FIX-NEEDED: two low findings, both one-line wording fixes. Everything else checked out against the wave-3 tree /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD ec9d45d7c. In that tree git status is clean for PhysProof/, dashboard/src/data and META/glossary-new-concepts-2026-11-16. I ran the checker read-only, with stdout to my scratchpad, and git status was the same before and after.\n\n1. **Hashes and lines.** All 7 sha256 values and line counts (598, 866, 685, 600, 554, 794, 727) match. The first-parent last-touch merges 426ede023 … 31d1041dc match too.\n\n2. **Ids.** All 41 distinct required ids exist among the 637 entries; there are 50 mentions, density-operator is used 3 times, and the 7 ids listed as used twice are right. The 4 pending ids exist among the 33 ids of the 2026-11-16 packages, and none of the 33 is applied. None of the 18 missing ids collides with either set, and every nearest_existing id exists. The reuse claims hold: freefield-b uses the key 'concept' for pushforward-measure, and the tiers match the earlier shards. The 22 needed_by links agree with the per-module missing lists.\n\n3. **Concept fit.** Each list matches what the module's statements use, and each choice is defensible:\n   - fidelity read as an overlap, partial traces through density-operator, and Measurement/TestablePrediction for PhaseCovariantCloning;\n   - Frequently atTop for QuantumRecurrence;\n   - cfc and determinant for QuantumLandauerFullRank;\n   - Representation and LieEquiv for SpecialUnitaryAdjointKilling;\n   - normal-subgroup-simple-group pending for SpecialUnitaryAdjointKilling, as wave 2 listed it for SpecialUnitaryAdjoint.\n\n   No module is in Validation/, so leaving out validation-as-proof is correct. The shard explains why it does so for PhaseCovariantCloning. Every claim in the notes that an entry is missing or absent is confirmed by text search: no ThermoAccounting, IsLUB, Irrational, Lie-equivalence or W-state text, bloch-theorem owns the Bloch match terms, and povm has the alias 'Naimark dilation'.\n\n4. **Rationales.** All seven were read against the full source. Hypotheses and scope notes are rendered faithfully: cylinder sigma-algebra, Nontrivial and full rank, T > 0 against every real T with 1/0 = 0, M·R ≥ 0, unit input, Module.Free/Finite, and private SU2_double_covers_SO3. One error: the QuantumLandauerFullRank rationale says the LandauerTest literals are 'not formalized', but they are formal Measurement defs that the module does not touch (low). Five smaller precision points are recorded as info.\n\n5. **Summary counts.** All confirmed:\n   - Each rationale has 4 sentences, 1468 to 2153 characters.\n   - Guard counts all hold, with every theorem guarded:\n     - HermiteWhiteNoise: 48 of 48.\n     - PhaseCovariantCloning: 55 theorems guarded, 12 defs not.\n     - QuantumRecurrence: 26 theorems, both guards.\n     - QuantumLandauerFullRank: 37 of 37.\n     - ThermoBekensteinSI: 16 theorems with both guards, 5 defs not.\n     - ThermoQuantumLandauer: 55 of 55.\n     - SpecialUnitaryAdjointKilling: 63 of 63.\n   - No code-level sorry, axiom or native_decide.\n   - Missing tiers: 1 high, 7 medium, 8 low, 2 secondary; 9 reused and 9 new.\n   - Checker: 55 new-module-review findings, 30 of them the wave-2 modules and 25 others, all 7 shard modules among them; 637 entries; new_domains empty.\n   - All 7 integrator flags are confirmed. For example, the white-noise entry's 'nothing carries the measure to S'(R)', quantum-recurrence citing only Spectrum.lean and Periodicity.lean, the duplicated rank-argument names, and the stale headers of HermiteRapidDecrease and SpecialUnitaryAdjoint.\n\n   The other low finding is in the rapid-decrease-sequence-space note: 'still not surjective' should say 'not proved surjective'.\n\n6. **Coverage.** Each of the 7 required paths appears exactly once. All 5 directories have exact source_domains records, so there is no unmapped directory and no separate hard finding. The domain observations are accurate: Physics/Quantum has 27 terms with none measure-theoretic, Awareness's 7 terms lack landauer and bekenstein, InformationThermodynamics's terms lack vn-entropy, and measure-hermite's proposed Analysis/Measure clause is quoted correctly.\n\nScratchpad files only (my rationale-length script, the checker output and listing diffs) in /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-quizzical-gagarin-a90105/4ef3715f-65df-4268-acc4-221582d92663/scratchpad. Nothing was written to the repository; no git write, lake, lean or make was run."
+      },
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "low",
+            "path": "top-level missing_concepts[quantum-gibbs-state].note (needed_by PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean, PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean)",
+            "description": "The note says a 'Gibbs bath' adds nothing beyond full rank 'unless H or beta is fixed, and the entry should say so'. The beta half is false. QuantumLandauerErasure defines gibbsState beta H = Z^-1 • exp((-beta) • H) (line 244). For any fixed beta != 0 and full-rank gamma, H = -(1/beta) log gamma gives exp(log gamma) = gamma with Z = 1, the same computation as gibbsState_neg_log. So fixing beta restricts nothing unless beta = 0, where only the maximally mixed state remains. The module proves only the beta = 1 case (ker_eq_bot_iff_gibbs). As written, the note would lead the integrator to put a false restriction into the new entry.",
+            "fix": "Replace the sentence 'A 'Gibbs bath' therefore adds nothing beyond full rank unless H or beta is fixed, and the entry should say so.' with: 'A 'Gibbs bath' therefore adds nothing beyond full rank unless H is fixed. Fixing beta alone restricts nothing when beta != 0, since -(1/beta) log gamma is a Hamiltonian for gamma, though the module proves only beta = 1. At beta = 0 only the maximally mixed state remains. The entry should say so.'"
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Physics/Quantum/HermiteWhiteNoise.lean (coverage_rationale, sentence 2)",
+            "description": "'the same push-forward gives existence ... for the Hermite-diagonal covariance' can be read as pushing forward discrete white noise. schwartzDiagonalGaussian_exists pushes forward a different measure along the same map: the diagonal Gaussian on s' from diagonalGaussian_exists.",
+            "fix": "Optional: write 'push-forward along dualPullback of the diagonal Gaussian on s' gives existence, and eq_of_extends uniqueness, ...'."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean (coverage_rationale, sentence 4)",
+            "description": "The paraphrased mutant 'every unitary pays k_B T ln 2' drops 'at least'. bare_landauer_fails refutes forall n H U, k_B T ln 2 <= erasureHeat, and only for T > 0. The paraphrase is still true, but it is not the module's statement.",
+            "fix": "Optional: write \"(so 'every unitary pays at least k_B T ln 2' is false at every T > 0)\"."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean (coverage_rationale, sentence 4)",
+            "description": "The rationale says 'the sharp condition rank gamma <= d_B/2' with no qualifier. The module's header qualifies it: 'for a fair qubit, rank gamma <= d_B / 2, suggested by a rank count'. The condition is in fact sharp, so nothing false is claimed.",
+            "fix": "Optional: write 'the sharp fair-qubit condition rank gamma <= d_B/2 (suggested by a rank count)'."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Algebra/LieGroup/SpecialUnitaryAdjointKilling.lean (coverage_rationale, sentence 3)",
+            "description": "This module proves only adSuLie diagI T1 != T1 (adSuLie_diagI_T₁_ne). The value -T1 comes from the imported SpecialUnitaryAdjoint.SU2Control.Ad_diagI_T₁_val, which the docstring cites. Also, 'a Mathlib Representation adSuRep n that transports the in-house adRep' reverses the direction: adSuRep is adRep transported along suSubmoduleEquiv.",
+            "fix": "Optional: write 'moves T1 (to -T1, by the imported Ad_diagI_T₁_val)' and 'adSuRep n, the in-house adRep transported along suSubmoduleEquiv'."
+          },
+          {
+            "severity": "info",
+            "path": "scope",
+            "description": "The scope says the tree's other uncommitted changes are generated report files. git status also shows the untracked dashboard/node_modules and tests/node_modules, which are not report files. Nothing under PhysProof/, dashboard/src/data or META/glossary-new-concepts-2026-11-16 differs from HEAD, as the scope says.",
+            "fix": "Optional: write 'generated report files and the untracked node_modules directories, all outside those paths'."
+          }
+        ],
+        "summary": "The shard needs one low fix. The quantum-gibbs-state missing-concept note says fixing beta restricts a Gibbs bath. That is false for any beta other than 0, because -(1/beta) log gamma gives a Hamiltonian for every full-rank gamma. The exact replacement sentence is in the issues. The rest of the shard checks out. I worked read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD ec9d45d7c and wrote only to the scratchpad. The other findings are info only.\n\nAudit item 1, hashes and lines:\n- All 7 sha256 values and line counts match: 598, 866, 685, 600, 554, 794, 727.\n- git status is clean for PhysProof/, dashboard/src/data and META/glossary-new-concepts-2026-11-16.\n- The seven first-parent last-touch merges match, in the order the scope lists them.\n\nAudit item 2, ids:\n- All 41 distinct required ids exist among the 637 entries (50 mentions). The repeat counts are as stated.\n- All 4 pending ids exist among the 33 ids of the unapplied 2026-11-16 packages.\n- None of the 18 missing ids is an entry or a pending id, and every nearest_existing id exists.\n- Mentions and needed_by agree: 22 module mentions in all. The tiers are 1 high, 7 medium, 8 low and 2 secondary.\n- I checked every also_proposed_by claim against the 12 wave-1 and 7 wave-2 shards on main, including the ids and tiers. A full-text search confirms that the 9 ids called new appear in no earlier shard.\n\nAudit items 3 and 4, concepts and rationales:\n- I read all seven modules in full.\n- Each rationale matches the theorem statements and their exact hypotheses, for example [Nontrivial dS], 0 < T, 0 <= K, the cylinder sigma-algebra, unit inputs and the populated qualifier.\n- The guard counts are exact by grep:\n  - assert_pure_kernel on every declaration in HermiteWhiteNoise (48), QuantumLandauerFullRank (37), ThermoQuantumLandauer (55) and SpecialUnitaryAdjointKilling (63).\n  - PhaseCovariantCloning: 55 theorems guarded, 12 defs not.\n  - ThermoBekensteinSI: 16 theorems with both guards, 5 defs without.\n  - QuantumRecurrence: 26 theorems with both guards.\n- No module has a code-level sorry, axiom or native_decide.\n- Each rationale has 4 sentences and runs from 1468 to 2153 characters, as stated.\n\nAudit item 5, summary counts:\n- I re-ran the checker with stdout sent to the scratchpad; the tree was unchanged afterwards.\n- It reports 55 hard findings, all new-module-review, and 637 entries. Of these, 30 are exactly the wave-2 shard modules and 25 are wave-3, including all 7 of this shard. None of the 7 is in module_inventory.\n- All five directories have source_domains records and new_domains is empty, so there is no unmapped-directory hard finding.\n- The four domain observations hold: the Physics/Quantum record has 27 terms, Awareness has 7 without landauer or bekenstein, and InformationThermodynamics has no vn-entropy. The quote from measure-hermite is accurate.\n- Integrator flags 1 to 7 hold against the sources: the stale white-noise and quantum-recurrence entries, the HermiteRapidDecrease and SpecialUnitaryAdjoint headers, the QuantumLandauerErasure relevance line, kB_J_per_K = 1380649/10^29, and the landauer_erasure_berut and landauer_erasure_jun defs.\n\nAudit item 6, coverage:\n- Each of the 7 listed modules is covered exactly once.\n\nThe five info items are optional wording fixes. Each is in the issues with its exact text."
+      },
+      {
+        "verdict": "FIX-NEEDED",
+        "issues": [
+          {
+            "severity": "low",
+            "path": "PhysProof/Physics/Quantum/PhaseCovariantCloning.lean",
+            "description": "PhaseCovariantCloning's required_concepts lists no-cloning, which none of the module's statements use. The module never mentions no-cloning. Its bridge theorems use only phaseCovariantFidelityOdd, wernerUniversalFidelity, the Sciarrino Measurement and SciarrinoPhaseCovariantTest; they do not use QuantumCloningTest's tensor-product no-cloning theorem. The no-cloning entry describes the constructor (direct-sum) form and says it should not be cited for tensor-product copying. The summary admits the id is listed 'only as the neighbouring entry'. That conflicts with the field's definition ('existing entry ids the main statements actually use'). It also conflicts with the PhysProof/Physics/Quantum source_domains scope, which says 'The constructor-form no-cloning entry is not the formalization anchor for this CPTP result' (session-954 convention, META/session-954-glossary-review/renew.py). The shard's own Physics/Quantum observation proposes the same caveat for this cloner. Check 3 (the concepts are the ones the statements use) fails for this one id.",
+            "fix": "Drop 'no-cloning' from new_modules[1].required_concepts. That leaves qubit, density-operator, positive-semidefinite, quantum-state, measurement-struct and testable-prediction-class. Keep no-cloning in approximate-quantum-cloning.nearest_existing. In the summary, change 'Required: 50 mentions of 41 distinct existing ids' to 'Required: 49 mentions of 40 distinct existing ids' (no-cloning occurs only here). Replace flag 6's third bullet with: 'no-cloning is deliberately not listed for PhaseCovariantCloning: it is the constructor-form impossibility, which the module does not use, and it stays only as a nearest_existing id of approximate-quantum-cloning, matching the Physics/Quantum scope's no-anchor sentence.' No other count, tier or id changes."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Physics/Quantum/HermiteWhiteNoise.lean",
+            "description": "The rationale opens 'Joins HermiteRapidDecrease, HermiteCompleteness and RapidDecreaseWhiteNoise: the three L^2 classes of phi_n are proved equal'. That reads as if the three L^2 classes come from those three modules. The module header says the three classes come from the three Hermite modules: HermiteRapidDecrease, HermiteCompleteness and HermiteFunctionSchwartz (hermiteL2_eq, hermiteLp_eq). RapidDecreaseWhiteNoise builds no L^2 class of phi_n.",
+            "fix": "Optional: write 'the three in-tree L^2 classes of phi_n (HermiteRapidDecrease, HermiteCompleteness, HermiteFunctionSchwartz) are proved equal'. The sentence count stays 4."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Foundations/InformationThermodynamics/QuantumLandauerFullRank.lean",
+            "description": "Summary flag 4 says FullRank 'works in any dimension with any full-rank bath' and cites no_exact_erasure_gibbs_bath. That theorem is the fair-qubit, Gibbs-bath case. Sᵥₙ_pos_of_ker_eq_bot also needs [Nontrivial d], so the system dimension must be at least 2. The module's general statement is no_exact_erasure_full_rank, with [Nontrivial dS].",
+            "fix": "Optional: write 'FullRank works in any system dimension at least 2 with any full-rank system and bath (traceRight_finalState_ker_eq_bot, Sᵥₙ_pos_of_ker_eq_bot, no_exact_erasure_full_rank)'."
+          },
+          {
+            "severity": "info",
+            "path": "PhysProof/Foundations/Awareness/ThermoQuantumLandauer.lean",
+            "description": "Parity points, not defects. (a) TQL lists partition-function, but QLFR does not, although gibbsState_neg_log's key step is partitionFunction 1 (-log gamma) = 1. (b) QuantumRecurrence's pa_recurrence concerns Born weights; born-rule exists and is a Physics/Quantum term, but quantum-boltzmann-entropy already covers p_a. (c) a2-thermodynamic-grounding is listed for both Thermo modules as A2 context. That is defensible, since A2Rich refines A2, and the shard discloses it. (d) The isometry-dilation note's 'up to the disclosed factor 3' is the inner-product scale; the vector scale is sqrt 3, as the rationale states.",
+            "fix": "None required."
+          }
+        ],
+        "summary": "I audited the shard read-only in /home/mischa/projects/PhysProof/.worktrees/claude-loop-2026-11-07 at HEAD ec9d45d7cbc0d5b4ee29d612722ffb40fb278f57 (git status for PhysProof/, dashboard/src/data and META/glossary-new-concepts-2026-11-16 is clean). The only script I ran was python3 scripts/check-glossary-coverage.py --json, without --output, so it writes no file. Its stdout went to /tmp/claude-1000/-home-mischa-projects-PhysProof--claude-worktrees-quizzical-gagarin-a90105/4ef3715f-65df-4268-acc4-221582d92663/scratchpad/w3qf-checker.json. I ran no lake, lean, make or git write.\n\nVerified:\n1. All seven sha256 values and line counts match (598, 866, 685, 600, 554, 794, 727). Each module is covered exactly once, in the required order. The first-parent last-touch merges 426ede023 through 31d1041dc match.\n2. All 41 distinct required ids (50 mentions) exist among the 637 entries; the repeat counts are as stated. The 4 pending ids (white-noise, minlos-theorem, l2-function-space, normal-subgroup-simple-group) are among the 33 wave-2 package ids, none of them applied. The 18 missing ids collide with neither set, and every nearest_existing id exists. Tiers are 1 high, 7 medium, 8 low and 2 secondary, with 22 module mentions. I checked all 9 reused ids, with their tiers and also_proposed_by files, against the wave-1 and wave-2 shards. The consumer counts match: rapid-decrease is the fifth, weak-dual the fourth, quantum-gibbs-state the third.\n3. Guard counts match the declarations by name. HWN has 48 guarded of 48. PCC guards its 55 theorems but not its 12 defs. QR guards all 26 theorems with both assert_pure_kernel and assert_no_sorry. QLFR has 37 guarded of 37. TBS guards its 16 theorems with both guards but not its 5 defs. TQL has 55 guarded of 55 and SUAK 63 of 63. No module has code-level sorry, axiom or native_decide.\n4. I read each module and checked every rationale clause against the theorem statements and their exact hypotheses. Examples: Minlos is used only on s; the uniqueness scope comes from eq_of_extends; the PCC Sciarrino interval [0.813, 0.853] and band [7/9, 0.86] match; the Buzek-Hillery iff holds under unit input; the QR bound in [K, M^D K] needs K >= 0; QLFR needs [Nontrivial dS]; T = 0 reads as beta = 0; IsLUB and non-attainment hold at T > 0; the TBS iff needs M R >= 0; the SUAK controls hold; the reducedPlanckJouleSeconds bridge is a def. The rationales are faithful, and each has exactly 4 sentences of 1468 to 2207 characters.\n5. The summary's checker facts are correct: 55 new-module-review findings (30 wave-2 plus 25 wave-3), new_domains empty, all five directories mapped exactly, none of the seven in module_inventory. Flags 1 to 7 check out against the source, including the stale white-noise, minlos and HermiteRapidDecrease text.\n\nOne low finding blocks PASS: no-cloning is in PhaseCovariantCloning's required_concepts although no statement uses it. This conflicts with the field's definition and with the Physics/Quantum scope's explicit 'not the formalization anchor' sentence. The exact fix is to drop it and change the summary to 49 mentions of 40 distinct ids. The other notes are info only."
+      }
+    ],
+    "integrator_fixes": "The integrator applied the last audit's one low-severity fix verbatim: no-cloning dropped from PhaseCovariantCloning's required_concepts, and the summary's id counts and flag-6 bullet corrected to match. Not re-audited after this edit."
+  },
+  "integration": {
+    "coverage_map_changes": [
+      "append every new_modules[].path to module_inventory in dashboard/src/data/glossary-coverage.json"
+    ],
+    "pending_concepts_note": "pending_concepts name ids from the unapplied wave-2 packages META/glossary-new-concepts-2026-11-16/; apply those packages first or alongside.",
+    "blocked_on": "the dashboard pre-commit build gate needs Node, which is broken on the host"
+  }
+}
