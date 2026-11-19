@@ -45,6 +45,7 @@ TEXTBOOK: M. E. Peskin, D. V. Schroeder, An Introduction to Quantum Field Theory
 -/
 
 import PhysProof.Physics.Classical.YangMillsMatrixGaugeCovariance
+import PhysProof.Analysis.Matrix.DeterminantDerivative
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import Mathlib.Analysis.Calculus.FDeriv.Star
 import Mathlib.LinearAlgebra.Matrix.ToLin
@@ -402,6 +403,71 @@ theorem isYangMillsSolution_matrixGaugeTransform_iff
       isYangMillsSolution ringBracket A :=
   isYangMillsSolution_unitaryGaugeTransform_iff hg hu A
 
+/-! ### `su(n)`: tracelessness is preserved by `SU(n)` gauges -/
+
+/-- **Jacobi's identity for `SU(n)` gauges**: if `g` is analytic with values in `SU(n)`,
+then `tr((∂_v g)(x) g(x)†) = 0` for every direction `v`. The derivative of
+`τ ↦ det g(x + τ v)` is `tr((∂_v g) g†) · det g(x)` by the in-tree Liouville formula
+`MatrixDeterminantDerivative.hasDerivAt_det_of_mulLeft`; it vanishes because
+`det g ≡ 1`. -/
+theorem trace_fderiv_mul_star_eq_zero {g : (Fin 4 → ℝ) → Matrix (Fin n) (Fin n) ℂ}
+    (hg : ContDiff ℝ ⊤ g) (hu : ∀ x, g x ∈ Matrix.specialUnitaryGroup (Fin n) ℂ)
+    (x v : Fin 4 → ℝ) :
+    Matrix.trace (fderiv ℝ g x v * star (g x)) = 0 := by
+  set γ : ℝ → Matrix (Fin n) (Fin n) ℂ := fun τ => g (x + τ • v) with hγdef
+  have hline : HasDerivAt (fun τ : ℝ => x + τ • v) v 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add x
+  have hgx : HasFDerivAt g (fderiv ℝ g x) (x + (0 : ℝ) • v) := by
+    rw [zero_smul, add_zero]
+    exact (hg.differentiable (by simp) x).hasFDerivAt
+  have hγ : HasDerivAt γ (fderiv ℝ g x v) 0 := hgx.comp_hasDerivAt (0 : ℝ) hline
+  have hγ0 : γ 0 = g x := by simp [hγdef]
+  have hsg : star (g x) * g x = 1 :=
+    Unitary.star_mul_self_of_mem (Matrix.mem_specialUnitaryGroup_iff.1 (hu x)).1
+  have hX : fderiv ℝ g x v * star (g x) * γ 0 = fderiv ℝ g x v := by
+    rw [hγ0, mul_assoc, hsg, mul_one]
+  have hentry : ∀ i j, HasDerivAt (fun τ => γ τ i j)
+      ((fderiv ℝ g x v * star (g x) * γ 0) i j) 0 := by
+    intro i j
+    rw [hX]
+    exact (LinearMap.toContinuousLinearMap
+      (Matrix.entryLinearMap ℝ ℂ i j :
+        Matrix (Fin n) (Fin n) ℂ →ₗ[ℝ] ℂ)).hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ
+  have hdet := MatrixDeterminantDerivative.hasDerivAt_det_of_mulLeft γ
+    (fderiv ℝ g x v * star (g x)) 0 hentry
+  have hconst : (fun τ => (γ τ).det) = fun _ => (1 : ℂ) :=
+    funext fun τ => (Matrix.mem_specialUnitaryGroup_iff.1 (hu _)).2
+  rw [hconst, hγ0, (Matrix.mem_specialUnitaryGroup_iff.1 (hu x)).2, mul_one] at hdet
+  exact hdet.unique (hasDerivAt_const (0 : ℝ) (1 : ℂ))
+
+/-- **The trace of each component is gauge invariant under `SU(n)` gauges**:
+`tr A'_μ(x) = tr A_μ(x)` for analytic `SU(n)`-valued `g`. -/
+theorem matrixGaugeTransform_trace {g : (Fin 4 → ℝ) → Matrix (Fin n) (Fin n) ℂ}
+    (hg : ContDiff ℝ ⊤ g) (hu : ∀ x, g x ∈ Matrix.specialUnitaryGroup (Fin n) ℂ)
+    (A : GaugeField (Matrix (Fin n) (Fin n) ℂ)) (x : Fin 4 → ℝ) (μ : Fin 4) :
+    Matrix.trace ((matrixGaugeTransform g hg A).toFun x μ) = Matrix.trace (A.toFun x μ) := by
+  have hsg : (g x)ᴴ * g x = 1 := by
+    rw [← Matrix.star_eq_conjTranspose]
+    exact Unitary.star_mul_self_of_mem (Matrix.mem_specialUnitaryGroup_iff.1 (hu x)).1
+  have hJ := trace_fderiv_mul_star_eq_zero hg hu x (Pi.single μ 1)
+  rw [Matrix.star_eq_conjTranspose] at hJ
+  rw [matrixGaugeTransform_toFun, Matrix.trace_sub, hJ, sub_zero, Matrix.trace_mul_comm,
+    ← mul_assoc, hsg, one_mul]
+
+/-- **`su(n)` is preserved by `SU(n)` gauges.** If every component of `A` is
+anti-Hermitian and traceless and `g` is analytic with values in `SU(n)`, every component
+of `A'` is anti-Hermitian and traceless. -/
+theorem matrixGaugeTransform_mem_su {g : (Fin 4 → ℝ) → Matrix (Fin n) (Fin n) ℂ}
+    (hg : ContDiff ℝ ⊤ g) (hu : ∀ x, g x ∈ Matrix.specialUnitaryGroup (Fin n) ℂ)
+    {A : GaugeField (Matrix (Fin n) (Fin n) ℂ)}
+    (hA : ∀ x μ, (A.toFun x μ)ᴴ = -A.toFun x μ ∧ Matrix.trace (A.toFun x μ) = 0)
+    (x : Fin 4 → ℝ) (μ : Fin 4) :
+    ((matrixGaugeTransform g hg A).toFun x μ)ᴴ = -(matrixGaugeTransform g hg A).toFun x μ ∧
+      Matrix.trace ((matrixGaugeTransform g hg A).toFun x μ) = 0 :=
+  ⟨matrixGaugeTransform_skewAdjoint hg
+      (fun y => (Matrix.mem_specialUnitaryGroup_iff.1 (hu y)).1) (fun y ν => (hA y ν).1) x μ,
+    (matrixGaugeTransform_trace hg hu A x μ).trans (hA x μ).2⟩
+
 /-- `Matrix.mulVec` as a continuous `ℝ`-bilinear map (finite dimensions). -/
 def mulVecCLM (n : ℕ) :
     Matrix (Fin n) (Fin n) ℂ →L[ℝ] (Fin n → ℂ) →L[ℝ] (Fin n → ℂ) :=
@@ -431,5 +497,338 @@ theorem fundamentalCovariantDerivative_gauge {g : (Fin 4 → ℝ) → Matrix (Fi
     (fun a b v => (Matrix.mulVec_mulVec v a b).symm) hg hu A hψ μ
 
 end Matrices
+
+/-! ## Constant gauges and pure gauges -/
+
+section ConstantAndPure
+
+variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [StarRing 𝔸] [StarModule ℝ 𝔸]
+  [ContinuousStar 𝔸]
+
+/-- A constant gauge function conjugates every component, whatever smoothness proof is
+supplied. -/
+theorem unitaryGaugeTransform_const_toFun (g₀ : 𝔸)
+    (hg : ContDiff ℝ ⊤ (fun _ : Fin 4 → ℝ => g₀)) (A : GaugeField 𝔸) (x : Fin 4 → ℝ)
+    (μ : Fin 4) :
+    (unitaryGaugeTransform (fun _ => g₀) hg A).toFun x μ = g₀ * A.toFun x μ * star g₀ := by
+  rw [unitaryGaugeTransform_toFun]
+  simp
+
+/-- The **pure gauge** `A_μ = −(∂_μ g) g†`, the transform of the zero field. -/
+def pureGauge (g : (Fin 4 → ℝ) → 𝔸) (hg : ContDiff ℝ ⊤ g) : GaugeField 𝔸 :=
+  unitaryGaugeTransform g hg (constGaugeField 0)
+
+theorem pureGauge_toFun (g : (Fin 4 → ℝ) → 𝔸) (hg : ContDiff ℝ ⊤ g) (x : Fin 4 → ℝ)
+    (μ : Fin 4) :
+    (pureGauge g hg).toFun x μ = -(fderiv ℝ g x (Pi.single μ 1) * star (g x)) := by
+  simp [pureGauge, unitaryGaugeTransform_toFun, constGaugeField]
+
+omit [StarRing 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+/-- The zero field has zero field strength. -/
+theorem fieldStrength_zeroField (x : Fin 4 → ℝ) (μ ν : Fin 4) :
+    fieldStrength ringBracket (constGaugeField (0 : Fin 4 → 𝔸)) x μ ν = 0 := by
+  rw [fieldStrength_const]
+  simp [ringBracket]
+
+omit [StarRing 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+/-- The zero field solves the Yang–Mills equation. -/
+theorem isYangMillsSolution_zeroField :
+    isYangMillsSolution ringBracket (constGaugeField (0 : Fin 4 → 𝔸)) := by
+  intro x ν
+  simp only [covariantDerivative, fieldStrength_zeroField]
+  simp [ringBracket]
+
+/-- **Pure gauges are flat**: for analytic unitary-valued `g`, the field strength of
+`−(∂g) g†` vanishes everywhere. -/
+theorem pureGauge_fieldStrength {g : (Fin 4 → ℝ) → 𝔸} (hg : ContDiff ℝ ⊤ g)
+    (hu : ∀ x, g x ∈ unitary 𝔸) (x : Fin 4 → ℝ) (μ ν : Fin 4) :
+    fieldStrength ringBracket (pureGauge g hg) x μ ν = 0 := by
+  rw [pureGauge, fieldStrength_unitaryGaugeTransform hg hu, fieldStrength_zeroField,
+    mul_zero, zero_mul]
+
+/-- **Pure gauges solve the Yang–Mills equation**, for analytic unitary-valued `g`. -/
+theorem pureGauge_isYangMillsSolution {g : (Fin 4 → ℝ) → 𝔸} (hg : ContDiff ℝ ⊤ g)
+    (hu : ∀ x, g x ∈ unitary 𝔸) :
+    isYangMillsSolution ringBracket (pureGauge g hg) :=
+  (isYangMillsSolution_unitaryGaugeTransform_iff hg hu _).2 isYangMillsSolution_zeroField
+
+end ConstantAndPure
+
+/-! ## Controls -/
+
+section Controls
+
+open scoped Matrix Matrix.Norms.L2Operator
+
+/-! ### The order of composition -/
+
+/-- `iσ_z iσ_x = −(iσ_x iσ_z)`. -/
+theorem isz_mul_isx : isz * isx = -(isx * isz) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [isx, isz, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- **Premise correction.** For the anticommuting constant gauges `iσ_x`, `iσ_z`, the two
+orders agree on every gauge field: transforming by `iσ_x` and then `iσ_z` equals
+transforming by `iσ_x iσ_z`, because `iσ_z iσ_x = −(iσ_x iσ_z)` and `−g` acts like `g`.
+So this pair cannot witness that the order of composition matters. -/
+theorem isx_isz_orders_agree (A : GaugeField (Matrix (Fin 2) (Fin 2) ℂ)) :
+    matrixGaugeTransform (fun _ => isz) contDiff_const
+        (matrixGaugeTransform (fun _ => isx) contDiff_const A) =
+      matrixGaugeTransform (fun _ => isx * isz) contDiff_const A := by
+  rw [matrixGaugeTransform_mul contDiff_const contDiff_const (fun _ => isx_mem_unitaryGroup)]
+  unfold matrixGaugeTransform
+  rw [unitaryGaugeTransform_congr _ (contDiff_const (c := isx * isz)).neg
+    (funext fun _ => isz_mul_isx) A]
+  exact unitaryGaugeTransform_neg contDiff_const A
+
+/-- The unit complex number `3/5 + 4i/5`. -/
+def rzc : ℂ := ⟨3 / 5, 4 / 5⟩
+
+/-- The rational `SU(2)` rotation `rz = diag(3/5 + 4i/5, 3/5 − 4i/5)`. -/
+def rz : Matrix (Fin 2) (Fin 2) ℂ := !![rzc, 0; 0, star rzc]
+
+theorem star_rz : star rz = !![star rzc, 0; 0, rzc] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [rz, Matrix.star_apply]
+
+theorem star_isx_eq : star isx = !![0, -Complex.I; -Complex.I, 0] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [isx, Matrix.star_apply]
+
+theorem rz_mem_specialUnitaryGroup : rz ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+  rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff, star_rz]
+  refine ⟨?_, ?_⟩
+  · rw [rz, Matrix.mul_fin_two, Matrix.one_fin_two]
+    simp [rzc, Complex.ext_iff]
+    norm_num
+  · simp [rz, rzc, Matrix.det_fin_two, Complex.ext_iff]
+    norm_num
+
+theorem rz_mem_unitaryGroup : rz ∈ Matrix.unitaryGroup (Fin 2) ℂ :=
+  (Matrix.mem_specialUnitaryGroup_iff.1 rz_mem_specialUnitaryGroup).1
+
+/-- The values behind `gauge_order_matters`: entry `(0,1)` of the `A_1` component at
+`x = 0`, after `iσ_x` then `rz` (left) and after the single gauge `iσ_x rz` (right). -/
+theorem gauge_order_values :
+    (matrixGaugeTransform (fun _ => rz) contDiff_const
+        (matrixGaugeTransform (fun _ => isx) contDiff_const su2Field)).toFun 0 1 0 1 =
+      -(24 / 25 : ℂ) - (7 / 25 : ℂ) * Complex.I ∧
+    (matrixGaugeTransform (fun _ => isx * rz) contDiff_const su2Field).toFun 0 1 0 1 =
+      (24 / 25 : ℂ) - (7 / 25 : ℂ) * Complex.I := by
+  unfold matrixGaugeTransform
+  simp only [unitaryGaugeTransform_const_toFun, star_mul, star_rz, star_isx_eq]
+  have h1 : su2Field.toFun 0 1 = isx := rfl
+  rw [h1]
+  simp only [rz, isx, Matrix.mul_fin_two]
+  constructor <;> simp [rzc, Complex.ext_iff] <;> norm_num
+
+/-- **Control: the order of composition matters.** Transforming `su2Field` by `iσ_x` and
+then by `rz` is not transforming by `iσ_x rz` (by `matrixGaugeTransform_mul` it is
+transforming by `rz iσ_x`). Both gauges are constant and in `SU(2)`. -/
+theorem gauge_order_matters :
+    matrixGaugeTransform (fun _ => rz) contDiff_const
+        (matrixGaugeTransform (fun _ => isx) contDiff_const su2Field) ≠
+      matrixGaugeTransform (fun _ => isx * rz) contDiff_const su2Field := by
+  intro h
+  have h1 : (matrixGaugeTransform (fun _ => rz) contDiff_const
+        (matrixGaugeTransform (fun _ => isx) contDiff_const su2Field)).toFun 0 1 0 1 =
+      (matrixGaugeTransform (fun _ => isx * rz) contDiff_const su2Field).toFun 0 1 0 1 := by
+    rw [h]
+  rw [gauge_order_values.1, gauge_order_values.2] at h1
+  norm_num [Complex.ext_iff] at h1
+
+/-! ### Unitarity is load-bearing -/
+
+/-- The values behind `mul_fails_without_unitarity` (entry `(0,0)` of the `μ = 0`
+component at `x = 0`): `−i` for the two-step transform, `−4i` for the one-step one. -/
+theorem mul_without_unitarity_values :
+    (matrixGaugeTransform rotFrame rotFrame_contDiff
+        (matrixGaugeTransform (fun _ => twoId) contDiff_const (constGaugeField 0))).toFun
+          0 0 0 0 = -Complex.I ∧
+    (matrixGaugeTransform (fun x => rotFrame x * twoId) (rotFrame_contDiff.mul contDiff_const)
+        (constGaugeField 0)).toFun 0 0 0 0 = -4 * Complex.I := by
+  have hd : DifferentiableAt ℝ rotFrame 0 := rotFrame_contDiff.differentiable (by simp) 0
+  constructor
+  · rw [matrixGaugeTransform_toFun, matrixGaugeTransform_toFun, rotFrame_zero,
+      fderiv_rotFrame_zero]
+    simp [constGaugeField, isz]
+  · rw [matrixGaugeTransform_toFun,
+      fderiv_mul_apply_eq (f := rotFrame) (h := fun _ => twoId) hd (differentiableAt_const _),
+      rotFrame_zero, fderiv_rotFrame_zero, ← Matrix.star_eq_conjTranspose, star_mul, star_twoId]
+    simp [constGaugeField, isz, twoId]
+    ring
+
+/-- **Mutant: drop unitarity of `g₁` in the group law.** With the non-unitary constant
+`g₁ = 2·1` and the `x`-dependent `SU(2)` gauge `g₂ = rotFrame`, transforming the zero
+field by `g₁` then `g₂` differs from transforming by `g₂ g₁`. -/
+theorem mul_fails_without_unitarity :
+    matrixGaugeTransform rotFrame rotFrame_contDiff
+        (matrixGaugeTransform (fun _ => twoId) contDiff_const (constGaugeField 0)) ≠
+      matrixGaugeTransform (fun x => rotFrame x * twoId) (rotFrame_contDiff.mul contDiff_const)
+        (constGaugeField 0) := by
+  intro h
+  have h1 := mul_without_unitarity_values
+  rw [h, h1.2] at h1
+  have h2 := h1.1
+  norm_num [Complex.ext_iff] at h2
+
+/-- **Mutant: drop unitarity in the inverse law.** For the non-unitary constant
+`g = 2·1`, transforming `su2Field` by `g` and then by `g†` does not return `su2Field`
+(the `A_0` component becomes `16 iσ_z`). -/
+theorem inverse_fails_without_unitarity :
+    unitaryGaugeTransform (fun x => star ((fun _ : Fin 4 → ℝ => twoId) x))
+        (contDiff_star_comp contDiff_const)
+        (unitaryGaugeTransform (fun _ => twoId) contDiff_const su2Field) ≠ su2Field := by
+  intro h
+  have h1 : (unitaryGaugeTransform (fun x => star ((fun _ : Fin 4 → ℝ => twoId) x))
+        (contDiff_star_comp contDiff_const)
+        (unitaryGaugeTransform (fun _ => twoId) contDiff_const su2Field)).toFun 0 0 0 0 =
+      su2Field.toFun 0 0 0 0 := by rw [h]
+  simp only [unitaryGaugeTransform_const_toFun, star_twoId] at h1
+  simp [su2Field, constGaugeField, twoId, isz, Matrix.mul_apply, Fin.sum_univ_two] at h1
+  norm_num [Complex.ext_iff] at h1
+
+/-- The non-unitary analytic gauge `g(x) = (1 + x₀) · 1`. -/
+def linScale (x : Fin 4 → ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  (1 + x 0) • (1 : Matrix (Fin 2) (Fin 2) ℂ)
+
+theorem linScale_contDiff : ContDiff ℝ ⊤ linScale :=
+  (contDiff_const.add (contDiff_apply ℝ (fun _ : Fin 4 => ℝ) 0)).smul contDiff_const
+
+theorem fderiv_linScale_zero : fderiv ℝ linScale 0 (Pi.single 0 1) = 1 := by
+  have h : HasFDerivAt (fun y : Fin 4 → ℝ => (1 + y 0) • (1 : Matrix (Fin 2) (Fin 2) ℂ))
+      ((ContinuousLinearMap.proj 0 : (Fin 4 → ℝ) →L[ℝ] ℝ).smulRight
+        (1 : Matrix (Fin 2) (Fin 2) ℂ)) 0 :=
+    ((hasFDerivAt_apply 0 0).const_add 1).smul_const 1
+  rw [show linScale = fun y : Fin 4 → ℝ => (1 + y 0) • (1 : Matrix (Fin 2) (Fin 2) ℂ)
+    from rfl, h.fderiv]
+  simp
+
+/-- **Mutant: drop unitarity in the `u(n)` law.** The zero field is anti-Hermitian, but
+its transform by the non-unitary analytic gauge `(1 + x₀)·1` has `μ = 0` component `−1`
+at `x = 0`, which is not anti-Hermitian. -/
+theorem skewAdjoint_fails_without_unitarity :
+    star ((matrixGaugeTransform linScale linScale_contDiff (constGaugeField 0)).toFun 0 0) ≠
+      -(matrixGaugeTransform linScale linScale_contDiff (constGaugeField 0)).toFun 0 0 := by
+  rw [matrixGaugeTransform_toFun, fderiv_linScale_zero]
+  intro h
+  have h00 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 0) h
+  simp [linScale, constGaugeField, Matrix.star_apply] at h00
+  norm_num [Complex.ext_iff] at h00
+
+/-! ### The Yang–Mills equation is not trivial -/
+
+/-- The Yang–Mills current of `su2Field` at `ν = 1`: `∑_μ D_μ F_{μ1} = [iσ_z, [iσ_z, iσ_x]]
+= −4 iσ_x = !![0, -4i; -4i, 0]`. -/
+theorem su2Field_yangMillsCurrent (x : Fin 4 → ℝ) :
+    (∑ μ : Fin 4, covariantDerivative ringBracket su2Field
+        (fun y => fieldStrength ringBracket su2Field y μ 1) x μ) =
+      !![0, -4 * Complex.I; -4 * Complex.I, 0] := by
+  simp only [su2Field, fieldStrength_const, covariantDerivative]
+  simp [Fin.sum_univ_four, constGaugeField, ringBracket]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [isx, isz] <;> ring_nf
+
+/-- **Control: `su2Field` is not a Yang–Mills solution.** -/
+theorem su2Field_not_isYangMillsSolution : ¬ isYangMillsSolution ringBracket su2Field := by
+  intro h
+  have h1 := h 0 1
+  rw [su2Field_yangMillsCurrent] at h1
+  have h01 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 1) h1
+  norm_num [Complex.ext_iff] at h01
+
+/-- **Control: the pure gauge of `rotFrame` is a nonzero field** (its `μ = 0` component at
+`x = 0` is `−iσ_z`), so `pureGauge_isYangMillsSolution` is not about the zero field only. -/
+theorem pureGauge_rotFrame_ne_zero :
+    pureGauge rotFrame rotFrame_contDiff ≠ constGaugeField 0 := by
+  intro h
+  have h1 : (pureGauge rotFrame rotFrame_contDiff).toFun 0 0 =
+      (constGaugeField (0 : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ)).toFun 0 0 := by rw [h]
+  rw [pureGauge_toFun, rotFrame_zero, fderiv_rotFrame_zero] at h1
+  have h00 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 0) h1
+  simp [constGaugeField, isz] at h00
+
+/-! ### `SU(n)` rather than `U(n)` is needed for `su(n)` -/
+
+/-- `i · 1` in `2 × 2` matrices. -/
+def iId : Matrix (Fin 2) (Fin 2) ℂ := !![Complex.I, 0; 0, Complex.I]
+
+/-- The `U(2)` phase frame `g(x) = cos x₀ · 1 + sin x₀ · (i·1) = e^{ix₀} · 1`
+(determinant `e^{2ix₀}`, so not `SU(2)`-valued). -/
+def phaseFrame (x : Fin 4 → ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  Real.cos (x 0) • (1 : Matrix (Fin 2) (Fin 2) ℂ) + Real.sin (x 0) • iId
+
+theorem phaseFrame_contDiff : ContDiff ℝ ⊤ phaseFrame :=
+  ((Real.contDiff_cos.comp (contDiff_apply ℝ (fun _ : Fin 4 => ℝ) 0)).smul contDiff_const).add
+    ((Real.contDiff_sin.comp (contDiff_apply ℝ (fun _ : Fin 4 => ℝ) 0)).smul contDiff_const)
+
+/-- `phaseFrame x ∈ U(2)` for every `x`. -/
+theorem phaseFrame_mem_unitaryGroup (x : Fin 4 → ℝ) :
+    phaseFrame x ∈ Matrix.unitaryGroup (Fin 2) ℂ := by
+  rw [Matrix.mem_unitaryGroup_iff]
+  have h := Real.cos_sq_add_sin_sq (x 0)
+  unfold phaseFrame
+  generalize Real.cos (x 0) = c at h ⊢
+  generalize Real.sin (x 0) = s at h ⊢
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [iId, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, Complex.ext_iff]
+  all_goals exact ⟨by linear_combination h, by ring⟩
+
+theorem phaseFrame_zero : phaseFrame 0 = 1 := by
+  simp [phaseFrame]
+
+/-- `∂_0 g(0) = i · 1` for the phase frame. -/
+theorem fderiv_phaseFrame_zero : fderiv ℝ phaseFrame 0 (Pi.single 0 1) = iId := by
+  have hc : HasFDerivAt (fun y : Fin 4 → ℝ => Real.cos (y 0))
+      (-(Real.sin ((0 : Fin 4 → ℝ) 0)) •
+        (ContinuousLinearMap.proj 0 : (Fin 4 → ℝ) →L[ℝ] ℝ)) 0 :=
+    (Real.hasDerivAt_cos _).comp_hasFDerivAt (0 : Fin 4 → ℝ) (hasFDerivAt_apply 0 0)
+  have hs : HasFDerivAt (fun y : Fin 4 → ℝ => Real.sin (y 0))
+      (Real.cos ((0 : Fin 4 → ℝ) 0) •
+        (ContinuousLinearMap.proj 0 : (Fin 4 → ℝ) →L[ℝ] ℝ)) 0 :=
+    (Real.hasDerivAt_sin _).comp_hasFDerivAt (0 : Fin 4 → ℝ) (hasFDerivAt_apply 0 0)
+  have h := (hc.smul_const (1 : Matrix (Fin 2) (Fin 2) ℂ)).add (hs.smul_const iId)
+  rw [show phaseFrame =
+    (fun y : Fin 4 → ℝ => Real.cos (y 0) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) +
+      (fun y => Real.sin (y 0) • iId) from rfl, h.fderiv]
+  simp
+
+/-- **Mutant: replace `SU(2)` by `U(2)` in the `su(n)` law.** The zero field is traceless,
+but its transform by the `U(2)`-valued phase frame has `tr A'_0(0) = −2i`: the trace law
+`matrixGaugeTransform_trace` needs `det g = 1`. -/
+theorem trace_fails_for_U2_phase :
+    Matrix.trace ((matrixGaugeTransform phaseFrame phaseFrame_contDiff
+      (constGaugeField 0)).toFun 0 0) = -2 * Complex.I := by
+  rw [matrixGaugeTransform_toFun, phaseFrame_zero, fderiv_phaseFrame_zero]
+  simp [constGaugeField, iId, Matrix.trace_fin_two]
+  ring
+
+theorem trace_ne_zero_for_U2_phase :
+    Matrix.trace ((matrixGaugeTransform phaseFrame phaseFrame_contDiff
+      (constGaugeField 0)).toFun 0 0) ≠ 0 := by
+  rw [trace_fails_for_U2_phase]
+  norm_num [Complex.ext_iff]
+
+/-! ### Matter: unitarity is load-bearing -/
+
+/-- **Mutant: drop unitarity in the matter law.** For the non-unitary constant `g = 2·1`,
+`su2Field` and the constant `ψ = (1, 0)`, entry `0` of `D_{A'}(g ψ)(0)_0` is `8i` while
+entry `0` of `g (D_A ψ)(0)_0` is `2i`. -/
+theorem fundamental_fails_without_unitarity :
+    fundamentalCovariantDerivative (matrixGaugeTransform (fun _ => twoId) contDiff_const su2Field)
+        (fun _ => twoId *ᵥ ![1, 0]) 0 0 0 = 8 * Complex.I ∧
+      (twoId *ᵥ fundamentalCovariantDerivative su2Field (fun _ => ![1, 0]) 0 0) 0 =
+        2 * Complex.I := by
+  unfold fundamentalCovariantDerivative matrixGaugeTransform
+  simp only [unitaryGaugeTransform_const_toFun, star_twoId]
+  have h1 : su2Field.toFun 0 0 = isz := rfl
+  rw [h1]
+  refine ⟨?_, ?_⟩
+  · simp [twoId, isz, dotProduct, Fin.sum_univ_two]
+    ring
+  · simp [twoId, isz, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+end Controls
 
 end PhysProof.YangMillsGaugeGroupAction
