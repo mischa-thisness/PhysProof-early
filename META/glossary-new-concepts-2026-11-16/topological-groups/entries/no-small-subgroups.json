@@ -1,0 +1,76 @@
+{
+ "id": "no-small-subgroups",
+ "title": "No small subgroups (NSS)",
+ "category": {
+  "id": "sec-math",
+  "title": "Mathematical foundations"
+ },
+ "aliases": [
+  "NSS",
+  "no-small-subgroups property",
+  "Hilbert's fifth problem",
+  "Gleason–Montgomery–Zippin theorem"
+ ],
+ "match_terms": [
+  "no small subgroups",
+  "no-small-subgroups",
+  "NSS",
+  "Hilbert's fifth problem"
+ ],
+ "code_terms": [
+  "noSmallSubgroups"
+ ],
+ "html": "<p class=\"entry-definition\">A <a href=\"#group\">group</a> with a topology has <strong>no small subgroups</strong> (NSS) when some neighbourhood of the identity contains no subgroup except {1}. The circle group has NSS; the additive p-adic integers do not, since every neighbourhood of 0 contains a subgroup $p^k\\mathbb Z_p$. Gleason, Montgomery–Zippin and Yamabe showed that among locally compact groups the <a href=\"#lie-group-algebra\">Lie groups</a> are exactly those with NSS, which answered <strong>Hilbert’s fifth problem</strong>.</p>\n<p class=\"entry-scope\"><code>CompactSimpleLieGroup</code> has NSS as a field (<code>noSmallSubgroups</code>) in place of a smooth structure. The Gleason–Montgomery–Zippin–Yamabe theorem is not formalized in PhysProof or the pinned Mathlib, so the field does not make a carrier a Lie group; inside the interface, with compactness and simplicity, it gives a finite center (<code>center_finite</code>). NSS is proved for SU(n) and SO(n) through the matrix exponential (<code>SOConnectivity</code>), for any group with a faithful continuous homomorphism into a real Banach algebra (<code>noSmallSubgroups_of_faithful_hom</code>, used for octonion automorphisms and E8), and for Spin(n), whose vector action is not faithful, by also excluding −1 (<code>spin_noSmallSubgroups</code>).</p>\n<!--P:no-small-subgroups--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">In a Lie group, any element close enough to the identity eventually walks away when you keep repeating it, so no subgroup can hide inside a tiny ball. In a p-adic group whole subgroups live arbitrarily close to the identity. The picture says nothing about the deep converse, that this property already forces smooth structure. Fidelity: 70/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>CompactSimple.lean</code>, <code>OctonionAutomorphismNSS.lean</code>, <code>SOConnectivity.lean</code>, <code>EuclideanSpinNSS.lean</code>, <code>E8GeckCompactSimple.lean</code>; <a href=\"https://en.wikipedia.org/wiki/Hilbert%27s_fifth_problem\" target=\"_blank\" rel=\"noopener\">Hilbert’s fifth problem</a>.</p><p>Related: <a href=\"#compact-simple-lie-group\">compact simple Lie group</a> · <a href=\"#lie-group-algebra\">Lie group</a> · <a href=\"#manifold\">manifold</a>.</p>\n",
+ "source_references": [
+  "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+  "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+  "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+  "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean",
+  "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean"
+ ],
+ "editorial_review": {
+  "date": "2026-11-19",
+  "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+ },
+ "review": {
+  "date": "2026-11-19",
+  "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+  "source": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+  "sources": [
+   "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+   "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+   "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean",
+   "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+   "https://en.wikipedia.org/wiki/Hilbert%27s_fifth_problem"
+  ],
+  "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-19 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies.",
+  "schema_version": 2,
+  "content_sha256": "c120c8fe6f312fcde2da95dc22ffc89320e4e4160a2a514032f4937baee5540e",
+  "receipt": {
+   "path": "META/glossary-new-concepts-2026-11-16/topological-groups/reviews/no-small-subgroups.json",
+   "sha256": "0ec82f93528e21cad22f6c2fbda4d9783e43da92ee8fde135fc2b8c1f8173473"
+  },
+  "source_snapshots": [
+   {
+    "path": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+    "sha256": "272bd240f41d80f8d699b1e1ea4498be588ab377bf1b93b04a3eba76a7cf80b7"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/OctonionAutomorphismNSS.lean",
+    "sha256": "9b42caeb5febe5a35accfad609f74d3281589971958307805e9d3c86f6f0e8ab"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+    "sha256": "0ab446439eba1dd3b050bfa2bb9b7354a9a006c56900def3e9b3e6709636fdb9"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/EuclideanSpinNSS.lean",
+    "sha256": "00644966e30ee8379b81d675a0c4f8301ffdf2a64ff9b78273b9d506cc73e2bc"
+   },
+   {
+    "path": "PhysProof/Algebra/LieGroup/E8GeckCompactSimple.lean",
+    "sha256": "b413d3ace7b3b3f28bc5f8d257b3a84c173dbb4c31aac81144deb1f50eb70863"
+   }
+  ]
+ }
+}

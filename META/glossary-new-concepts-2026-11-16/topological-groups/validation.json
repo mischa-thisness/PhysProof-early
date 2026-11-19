@@ -1,0 +1,462 @@
+{
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "existing_entries": 637,
+ "new_entries": 4,
+ "checks": {
+  "ids-are-new": {
+   "ok": true,
+   "detail": {
+    "in_catalogue": [],
+    "in_sibling_packages": []
+   }
+  },
+  "match-term-collisions": {
+   "ok": true,
+   "detail": {
+    "collisions": [],
+    "duplicates": [],
+    "sibling_term_hits": [],
+    "terms_checked": 34,
+    "sibling_terms_checked": 35,
+    "tasks2_sha256": "1d5df53906c850b3d91baec3be03345e8daf57f6f013b8a9d9e96354012740ef",
+    "owned_here": {
+     "double cover": "covering-map (relativistic-kinematics target: not 'double cover')"
+    }
+   }
+  },
+  "sibling-fragments-on-disk": {
+   "ok": true,
+   "detail": {
+    "fragments_seen": [
+     "fourier-transform",
+     "l2-function-space",
+     "strong-operator-topology",
+     "chiral-spinor",
+     "clifford-algebra",
+     "exterior-algebra",
+     "special-orthogonal-group",
+     "cluster-state",
+     "maximally-entangled-state",
+     "parent-hamiltonian",
+     "perfect-tensor",
+     "holevo-quantity",
+     "povm",
+     "trace-distance-helstrom",
+     "klein-gordon-equation",
+     "mass-shell",
+     "poincare-cover",
+     "spectrum-condition",
+     "anomaly-cancellation",
+     "anomaly",
+     "lie-group-algebra",
+     "su2-irrep",
+     "symmetric-exterior-power",
+     "holographic-entropy",
+     "myrheim-meyer-dimension",
+     "quantum-discord",
+     "spectrum-broadcast-structure",
+     "sprinkling",
+     "tensor-network",
+     "cluster-expansion",
+     "forward-tube",
+     "wightman",
+     "gut-embeddings",
+     "gut",
+     "spin-group-spinor",
+     "spin10-gut"
+    ],
+    "collisions": []
+   }
+  },
+  "audit-entries-introduced-errors": {
+   "ok": true,
+   "detail": {
+    "introduced": [],
+    "baseline_errors_environment_only": 3200,
+    "combined_match_terms": 1643,
+    "baseline_match_terms": 1616
+   }
+  },
+  "fragments-count-as-evidence-bound": {
+   "ok": true,
+   "detail": {
+    "bound": [
+     "topological-group",
+     "normal-subgroup-simple-group",
+     "no-small-subgroups",
+     "covering-map"
+    ]
+   }
+  },
+  "no-links-between-new-fragments": {
+   "ok": true,
+   "detail": []
+  },
+  "review-freshness": {
+   "ok": true,
+   "detail": {
+    "topological-group": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "normal-subgroup-simple-group": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "no-small-subgroups": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "covering-map": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    }
+   }
+  },
+  "snapshots-equal-base": {
+   "ok": true,
+   "detail": []
+  },
+  "popup-definition": {
+   "ok": true,
+   "detail": {
+    "topological-group": {
+     "chars": 1526,
+     "has_intuition": false
+    },
+    "normal-subgroup-simple-group": {
+     "chars": 1592,
+     "has_intuition": false
+    },
+    "no-small-subgroups": {
+     "chars": 1315,
+     "has_intuition": false
+    },
+    "covering-map": {
+     "chars": 1439,
+     "has_intuition": false
+    }
+   }
+  },
+  "popup-length-within-base-range": {
+   "ok": true,
+   "detail": {
+    "base_max": 1720,
+    "base_median": 531,
+    "base_p99": 1500,
+    "new": {
+     "topological-group": 1526,
+     "normal-subgroup-simple-group": 1592,
+     "no-small-subgroups": 1315,
+     "covering-map": 1439
+    }
+   }
+  },
+  "semantic-links": {
+   "ok": true,
+   "detail": []
+  },
+  "code-names-resolve": {
+   "ok": true,
+   "detail": {
+    "unresolved": [],
+    "names_checked": 65,
+    "mathlib_manifest_rev_matches": true
+   }
+  },
+  "prose-module-mentions-bound": {
+   "ok": true,
+   "detail": []
+  },
+  "negative-scope-claims": {
+   "ok": true,
+   "detail": {
+    "violations": {
+     "covering-only-spin-to-so": [],
+     "no-spin-simply-connected": [],
+     "issimplegroup-only-e8-and-ymgaugegroup": [],
+     "no-gleason-yamabe-declaration": [],
+     "pinned-mathlib-has-no-nss": []
+    },
+    "covering_hits_examined": 23,
+    "simply_connected_files": [
+     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+     "PhysProof/Algebra/LieGroup/SU2Sphere.lean",
+     "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareAction.lean",
+     "PhysProof/Algebra/LieGroup/SpecialUnitaryExteriorSquareSpinLift.lean",
+     "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionAction.lean",
+     "PhysProof/Algebra/LieGroup/SpecialUnitaryQuaternionSpinLift.lean",
+     "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
+     "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+     "PhysProof/Physics/GUT/GUTStandardModelSpinDiagram.lean",
+     "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+     "PhysProof/Topology/PresentationVanKampen.lean",
+     "PhysProof/Topology/SphereCover.lean",
+     "PhysProof/Topology/TwoChartSimplyConnected.lean"
+    ],
+    "issimplegroup_hits": [
+     [
+      "PhysProof/Algebra/LieGroup/E8GeckCompactGroupSimplicity.lean",
+      "instance groupSimple : IsSimpleGroup Group where"
+     ],
+     [
+      "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "  isSimple : IsSimpleGroup G"
+     ]
+    ],
+    "gleason_mentions_examined": 33
+   }
+  },
+  "mutation-controls-all-rejected": {
+   "ok": true,
+   "detail": []
+  },
+  "coverage-proposals": {
+   "ok": true,
+   "detail": {
+    "unknown_terms": [],
+    "missing_domains": [],
+    "added_errors": [],
+    "hash_mismatch": [],
+    "unknown_link_terms": [],
+    "hard_coverage_errors_before": 0,
+    "hard_coverage_errors_after": 0
+   }
+  }
+ },
+ "controls": [
+  {
+   "name": "collision-mutant: add 'connected component' (owned by connectivity) to topological-group",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "ambiguous-match-term",
+     "term": "connectivity, topological-group",
+     "detail": "connected component"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "collision-mutant: add 'Spin(n)' (owned by spin-group-spinor) to covering-map",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "ambiguous-match-term",
+     "term": "covering-map, spin-group-spinor",
+     "detail": "spin(n)"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "sibling-collision-mutant: add 'Haar measure' (measure-operator package) to no-small-subgroups",
+   "expected": "rejected",
+   "observed": {
+    "term": "Haar measure",
+    "in_sibling_terms": true
+   },
+   "rejected": true
+  },
+  {
+   "name": "wording-mutant: covering-map 'two-sheeted' -> 'three-sheeted' after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "matching-mutant: add bare 'kernel' to normal-subgroup-simple-group after review",
+   "expected": "rejected",
+   "observed": [
+    "entry wording or matching forms changed after review"
+   ],
+   "rejected": true
+  },
+  {
+   "name": "receipt-tamper-mutant: covering-map receipt disposition edited after hashing (clean copy first)",
+   "expected": "rejected",
+   "observed": {
+    "clean_copy": {
+     "bound": true,
+     "errors": [],
+     "stale": []
+    },
+    "tampered": [
+     "authored review receipt changed",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+     "source snapshot differs from authored evidence: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+     "source snapshot differs from authored evidence: PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+     "source snapshots must cover every authored local source",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+     "review source lacks authored evidence: PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+     "review source lacks authored evidence: PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+     "review source lacks authored evidence: https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Covering/Basic.lean",
+     "review source lacks authored evidence: https://en.wikipedia.org/wiki/Covering_space",
+     "review source lacks authored evidence: https://en.wikipedia.org/wiki/Spin_group"
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "claim-drift-mutant: a Spin simple-connectivity theorem appears in EuclideanSpinCovering.lean; review must go stale AND the 'not proved' classifier must fire",
+   "expected": "rejected",
+   "observed": {
+    "stale": [
+     "source changed: PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean"
+    ],
+    "classifier": [
+     [
+      "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+      "SimplyConnectedSpace (Spin"
+     ]
+    ]
+   },
+   "rejected": true
+  },
+  {
+   "name": "claim-drift-mutant: an IsCoveringMap statement for SU2_to_SO3 appears; the 'algebraic only' classifier must fire",
+   "expected": "rejected",
+   "observed": [
+    [
+     "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+     "theorem SU2_to_SO3_isCoveringMap : IsCoveringMap SU2_to_SO3 := by"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "claim-drift-mutant: a new IsSimpleGroup instance for SO(3) appears; the census classifier must fire",
+   "expected": "rejected",
+   "observed": [
+    [
+     "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+     "instance : IsSimpleGroup (SpecialOrthogonalGroup 3) := by"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "claim-drift-mutant: a Gleason-Yamabe theorem appears; the 'not formalized' classifier must fire",
+   "expected": "rejected",
+   "observed": [
+    [
+     "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+     "theorem gleason_yamabe_lie_of_nss (G : Type*) :"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "unbound-mention-mutant: drop SOConnectivity.lean from the no-small-subgroups snapshots",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "no-small-subgroups",
+     "mention": "SOConnectivity",
+     "needs_bound_source_matching": "SOConnectivity"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "semantic-mutant: 'covering map' linked to #spin-group-spinor",
+   "expected": "rejected",
+   "observed": [
+    [
+     "covering map",
+     "spin-group-spinor",
+     "covering-map",
+     "high"
+    ]
+   ],
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent toSpecialOrthogonal_three_sheeted in covering-map",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "covering-map",
+     "name": "toSpecialOrthogonal_three_sheeted"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "declaration-mutant: cite a Gleason-Yamabe-style Mathlib name IsLieGroupOfNSS that does not exist",
+   "expected": "rejected",
+   "observed": [
+    {
+     "entry": "no-small-subgroups",
+     "name": "IsLieGroupOfNSS"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "mention-is-not-declaration-mutant: cite Mathlib's existsUnique_continuousMap_lifts, which the bound SpecialUnitarySpinLift.lean mentions but does not declare (the 2026-11-15 leaf-occurrence rule would accept it)",
+   "expected": "rejected",
+   "observed": {
+    "unresolved": [
+     {
+      "entry": "covering-map",
+      "name": "existsUnique_continuousMap_lifts"
+     }
+    ],
+    "mentioned_in_bound_source": true
+   },
+   "rejected": true
+  },
+  {
+   "name": "length-mutant: repeat the topological-group scope paragraph (popup must exceed the base maximum)",
+   "expected": "rejected",
+   "observed": {
+    "chars": 2104,
+    "base_max": 1720
+   },
+   "rejected": true
+  },
+  {
+   "name": "markup-mutant: remove the entry-definition paragraph",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "definition-count",
+     "term": "topological-group",
+     "detail": "expected exactly one nonempty entry-definition paragraph"
+    }
+   ],
+   "rejected": true
+  },
+  {
+   "name": "subset-insertion-mutant: link normal-subgroup-simple-group to the new covering-map id and insert it alone",
+   "expected": "rejected",
+   "observed": [
+    {
+     "code": "broken-cross-reference",
+     "term": "normal-subgroup-simple-group",
+     "detail": "#covering-map"
+    }
+   ],
+   "rejected": true
+  }
+ ],
+ "corpus_reach": {
+  "topological-group": 71,
+  "normal-subgroup-simple-group": 78,
+  "no-small-subgroups": 37,
+  "covering-map": 86
+ },
+ "corpus_files": 1508,
+ "failures": []
+}

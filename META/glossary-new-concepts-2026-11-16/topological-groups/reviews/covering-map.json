@@ -1,0 +1,122 @@
+{
+ "id": "covering-map",
+ "entry": {
+  "id": "covering-map",
+  "title": "Covering map / double cover / simply connected",
+  "category": {
+   "id": "sec-math",
+   "title": "Mathematical foundations"
+  },
+  "aliases": [
+   "covering space",
+   "double cover",
+   "universal cover",
+   "simply connected",
+   "evenly covered"
+  ],
+  "match_terms": [
+   "covering map",
+   "covering maps",
+   "covering space",
+   "covering spaces",
+   "double cover",
+   "double covers",
+   "universal cover",
+   "simply connected",
+   "simply-connected",
+   "simple connectivity",
+   "evenly covered"
+  ],
+  "code_terms": [
+   "IsCoveringMap",
+   "IsEvenlyCovered",
+   "SimplyConnectedSpace"
+  ],
+  "html": "<p class=\"entry-definition\">A continuous map p : E → B is a <strong>covering map</strong> when every point of B has an open neighbourhood U that is <strong>evenly covered</strong>: p⁻¹(U) is a disjoint union of open sheets, each mapped homeomorphically onto U, so every fibre is discrete. A <strong>double cover</strong> has two sheets. A space is <strong>simply connected</strong> when it is path connected and every loop contracts to a point; a simply connected covering space is a <strong>universal cover</strong>. Maps from a simply connected, locally path-connected space lift through a covering, uniquely once one value is fixed.</p>\n<p class=\"entry-scope\">Mathlib’s <code>IsCoveringMap</code> does not require surjectivity. <code>toSpecialOrthogonal_isCoveringMap</code> proves Spin(n) → SO(n) a covering for every n, two-sheeted for n ≥ 1 (<code>toSpecialOrthogonal_two_sheeted</code>); Spin(1) is a disconnected double cover. SU(n) is simply connected for n ≥ 1 by a two-chart van Kampen induction (<code>simplyConnected</code>); with local path connectedness, SU(n) → SO(2n) then lifts uniquely to Spin(2n) with 1 ↦ 1 (<code>existsUnique_pointedLift</code>). Simple connectivity of Spin(n), and so its role as universal cover of SO(n) for n ≥ 3, is not proved. <code>SU2_double_covers_SO3</code> and the SL(2,ℂ) <code>PoincareCover</code> are algebraic: no covering property is stated for them.</p>\n<!--P:covering-map--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">A spiral staircase over a circular courtyard: from above, each spot of the courtyard has several steps directly over it, and near any spot the staircase looks like separate flat copies. A double cover has exactly two steps over every spot. The image hides that a covering can be disconnected and that lifting needs the source to be simply connected. Fidelity: 70/100.</p></div></details><!--/P-->\n<p class=\"entry-references\">Source review: <code>EuclideanSpinCovering.lean</code>, <code>SpecialUnitarySimplyConnected.lean</code>, <code>SpecialUnitarySpinLift.lean</code>, <code>SpecialOrthogonalGroup.lean</code>, <code>PoincareGroup.lean</code>; <a href=\"https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Covering/Basic.lean\" target=\"_blank\" rel=\"noopener\">Mathlib Covering/Basic.lean</a>; <a href=\"https://en.wikipedia.org/wiki/Covering_space\" target=\"_blank\" rel=\"noopener\">Covering space</a>, <a href=\"https://en.wikipedia.org/wiki/Spin_group\" target=\"_blank\" rel=\"noopener\">Spin group</a>.</p><p>Related: <a href=\"#spin-group-spinor\">spin group</a> · <a href=\"#su-n\">SU(N)</a> · <a href=\"#manifold\">manifold</a> · <a href=\"#lie-group-algebra\">Lie group</a>.</p>\n",
+  "source_references": [
+   "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+   "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
+   "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+   "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+   "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean"
+  ],
+  "editorial_review": {
+   "date": "2026-11-19",
+   "scope": "Definition, visible scope paragraphs, example, analogy and explicit matching phrases reviewed together for overclaim, stale status and collisions with existing vocabulary; formal results kept separate from the general concept and from open targets."
+  },
+  "review": {
+   "date": "2026-11-19",
+   "source_revision": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+   "source": "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+   "sources": [
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
+    "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+    "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+    "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+    "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Covering/Basic.lean",
+    "https://en.wikipedia.org/wiki/Covering_space",
+    "https://en.wikipedia.org/wiki/Spin_group"
+   ],
+   "scope": "Direct inspection of the cited local definitions, theorem statements and module headers at the recorded revision, plus the external pages fetched on 2026-11-19 for the general definition. The review checks the glossary wording against those sources; it is not a new kernel replay, compiler run, axiom census or independent confirmation of imported dependencies."
+  }
+ },
+ "evidence": {
+  "sources": [
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/EuclideanSpinCovering.lean",
+    "sha256_if_local": "169dddd9f576fa394de45b4f04de8ec38536783122cd18a471b42e53b172a649",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; toSpecialOrthogonal_kernel_finite (line 22); toSpecialOrthogonal_isQuotientCoveringMap (line 34); toSpecialOrthogonal_isCoveringMap (line 44); toSpecialOrthogonal_fiber_ncard (line 84); toSpecialOrthogonal_two_sheeted (line 93); toSpecialOrthogonal_zero_one_sheeted (line 118); spin_one_covering_disconnected_control (line 130); spin10_two_sheeted_control (line 157)",
+    "supports": "IsCoveringMap for every n from compactness, continuity, surjectivity and the finite sign kernel; fibres of size 2 and IsEvenlyCovered with fiber Fin 2 for 0 < n; one sheet at n = 0; Spin(1) two-sheeted but not connected; header disclaims global sections and a universal-cover theorem."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SpecialUnitarySimplyConnected.lean",
+    "sha256_if_local": "89b29df9c35fd49f7ef1a80b9b1cc0aa4dfa36eea389c9803efd4a6b23bb7739",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; simplyConnected_succ (line 34); simplyConnected (line 57)",
+    "supports": "SimplyConnectedSpace (SU n) for 1 <= n by induction from SU(1) with two product charts and the two-chart van Kampen criterion; header: no simple-connectivity axiom."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SpecialUnitarySpinLift.lean",
+    "sha256_if_local": "ec268e08e9e9b742d50b24087034e9ac1ebeb160a3199b289f85915434fe2a40",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "module header; native_simplyConnected (line 22); existsUnique_pointedLift (line 32)",
+    "supports": "Unique continuous lift of the realification SU(n) -> SO(2n) through the Spin covering, sending 1 to 1, via IsCoveringMap.existsUnique_continuousMap_lifts with simple and local path connectivity."
+   },
+   {
+    "path_or_url": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+    "sha256_if_local": "b5334413f0df00cef57330f0482dd844660e890e284080a5b2e93a1a2eb5224f",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "SU2_double_covers_SO3 (line 2151)",
+    "supports": "An SU(2) -> SO(3) homomorphism that is surjective with a two-element kernel; no topology is in the statement."
+   },
+   {
+    "path_or_url": "PhysProof/Physics/QFT/Axioms/PoincareGroup.lean",
+    "sha256_if_local": "0ce718090c9da5ebba03d62dcd364e73584a27868e43fdf18f3afcd6412030d1",
+    "revision_or_access_date": "Git revision d1e7780fc2626629b561abfc788240c4de5af4c3",
+    "lines_or_sections": "SL2C (line 364); sl2c_to_lorentz (line 821); PoincareCover (line 834)",
+    "supports": "SL2C is Matrix.SpecialLinearGroup (Fin 2) C, sl2c_to_lorentz is a group homomorphism and PoincareCover is the semidirect-product type; docstrings call it the universal cover, but the file contains no IsCoveringMap or SimplyConnectedSpace statement."
+   },
+   {
+    "path_or_url": "https://raw.githubusercontent.com/leanprover-community/mathlib4/9d581dfff2e41de989072ea63abf3daf69311520/Mathlib/Topology/Covering/Basic.lean",
+    "revision_or_access_date": "Accessed 2026-11-19 (fetched in this review)",
+    "lines_or_sections": "module docstring; def IsEvenlyCovered; def IsCoveringMap",
+    "supports": "Evenly covered neighbourhood with discrete fiber; covering map; f is not assumed surjective."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Covering_space",
+    "revision_or_access_date": "Accessed 2026-11-19 (fetched in this review)",
+    "lines_or_sections": "Definition; degree of a covering; lifting properties; universal covering",
+    "supports": "Evenly covered neighbourhoods, sheets, discrete fibres; degree; unique lifts of homotopies and paths; a universal covering is a simply connected covering."
+   },
+   {
+    "path_or_url": "https://en.wikipedia.org/wiki/Spin_group",
+    "revision_or_access_date": "Accessed 2026-11-19 (fetched in this review)",
+    "lines_or_sections": "lead; topological considerations",
+    "supports": "Spin(n) is the double cover of SO(n) with kernel {1, -1}; for n > 2 it is simply connected and the universal cover of SO(n)."
+   }
+  ],
+  "findings": "New entry. Every PhysProof clause names its declaration; the Spin results hold for every n with the n = 0 one-sheet and n = 1 disconnected cases kept. A grep of PhysProof at the base revision finds IsCoveringMap proved only in EuclideanSpinCovering.lean (used again in the SpecialUnitary*SpinLift files) and no SimplyConnectedSpace statement for Spin, so the universal-cover sentence is stated as not proved. The lifting sentence in the definition is the hypothesis set of Mathlib's IsCoveringMap.existsUnique_continuousMap_lifts as used in SpecialUnitarySpinLift.lean; the fetched Wikipedia page states path and homotopy lifting, not this criterion. 'double cover' also names algebraic two-to-one maps (SU2_double_covers_SO3, PoincareCover); the scope paragraph says no covering property is stated for them. Bare 'covering' and 'lift' are not match terms.",
+  "disposition": "new-source-reviewed-concept"
+ }
+}
