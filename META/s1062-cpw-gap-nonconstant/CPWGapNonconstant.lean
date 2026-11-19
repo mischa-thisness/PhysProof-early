@@ -1,4 +1,5 @@
 import PhysProof.Targets.SpectralGapUndecidability
+import PhysProof.Targets.SpectralGapHierarchy
 import PhysProof.Util.AssertPureKernel
 import Batteries.Tactic.OpenPrivate
 
@@ -805,7 +806,8 @@ theorem spectral_gap_undecidable_tree_orientation
   not_computablePred_of_halting_reduction (fun desc => ¬ desc.hasSpectralGap) encode h_comp
     h_halting hP.not
 
-/-- Same statement as the in-tree `spectral_gap_undecidable` (checked both ways). -/
+/-- Same statement as the in-tree `spectral_gap_undecidable`: the elaborated types are equal by
+`rfl`. -/
 example : type_of% @spectral_gap_undecidable_tree_orientation =
     type_of% @PhysProof.spectral_gap_undecidable := rfl
 
@@ -842,19 +844,24 @@ theorem undecidable_of_either_orientation
   · exact h.spectral_gap_undecidable
   · exact h.spectral_gap_undecidable
 
-/-- The conclusion types match the in-tree consumers exactly. -/
-example (h : CPWPublishedOrientationProperty) :
-    type_of% (CubittPerezWolfEncodingProperty.spectral_gap_undecidable
-      (h := cubittPerezWolfEncodingProperty)) := h.spectral_gap_undecidable
+/-- The conclusion types match the in-tree consumers exactly. The in-tree property enters
+only as a variable `h'`, so the axiom-derived witness `cubittPerezWolfEncodingProperty` is not
+used. -/
+example (h' : CubittPerezWolfEncodingProperty) (h : CPWPublishedOrientationProperty) :
+    type_of% (CubittPerezWolfEncodingProperty.spectral_gap_undecidable h') :=
+  h.spectral_gap_undecidable
 
-example (h : CPWPublishedOrientationProperty) :
-    type_of% (CubittPerezWolfEncodingProperty.gap_detector_correct_but_not_universal
-      (h := cubittPerezWolfEncodingProperty)) := h.gap_detector_correct_but_not_universal
+example (h' : CubittPerezWolfEncodingProperty) (h : CPWPublishedOrientationProperty) :
+    type_of% (CubittPerezWolfEncodingProperty.gap_detector_correct_but_not_universal h') :=
+  h.gap_detector_correct_but_not_universal
 
-/-- The second conjunct of the in-tree `hierarchy_meets_undecidability` is the same
-`¬ ComputablePred hasSpectralGap`. -/
-example (h : CPWPublishedOrientationProperty) :
-    ¬ ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) :=
+/-- The second conjunct of the in-tree `hierarchy_meets_undecidability`
+(`SpectralGapHierarchy.lean`) has the same type, so the flipped property supplies it too.
+Its first conjunct is orientation-specific. -/
+example (e : Nat.Partrec.Code → LatticeHamiltonianDesc) (hc : Computable e)
+    (hh : ∀ c, (Nat.Partrec.Code.eval c 0).Dom ↔ ¬ (e c).hasSpectralGap)
+    (h : CPWPublishedOrientationProperty) :
+    type_of% (hierarchy_meets_undecidability e hc hh).2 :=
   h.spectral_gap_undecidable
 
 /-! Orientation-specific projections: these are what a flip changes. -/

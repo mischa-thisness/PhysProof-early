@@ -1,0 +1,541 @@
+{
+ "task": "claude-cpw-spectral-gap-nonconstant-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/cpw-spectral-gap-nonconstant-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "informs_decision": "Orientation of axiom PhysProof.cubitt_perez_wolf_encoding_halting: proposal prop-2026-08-09-001 (expired unanswered 2026-09-09; a re-raise would be the decision served); s919 axiom-sweep verdict UNDETERMINED (META/s919-scope/axiom-sweep/DIGEST.md, non-constancy 'checked by hand, not by the kernel'); queued under open decision s1061-loop-wave2. No open continuity decision names this axiom directly.",
+ "kind": "META evidence (no in-tree statement, axiom, sorry or count change)",
+ "files": [
+  {
+   "path": "META/s1062-cpw-gap-nonconstant/CPWGapNonconstant.lean",
+   "sha256": "47ef420fd0ece1a33a84d00034a6220bb9e8635f3c2aae6641df6f4b77f01fa1",
+   "lines": 1080
+  },
+  {
+   "path": "META/s1062-cpw-gap-nonconstant/README.md",
+   "sha256": "990a1df6d4912e8a70b795490e28b05e234cc4c60b3c057081d1ff358218baef",
+   "lines": 119
+  },
+  {
+   "path": "META/s1062-cpw-gap-nonconstant/controls/M1ZeroClaimedGapped.lean",
+   "sha256": "df6ce82de3ed43fb5585e67218187dab71061c45de920c1e0d678d15314fdb84",
+   "lines": 18
+  },
+  {
+   "path": "META/s1062-cpw-gap-nonconstant/controls/M1ZeroClaimedGappedTwin.lean",
+   "sha256": "1e168ac4e258cf99b63073b1401b1890d651e42401f7e4b99b0fb2d9b2ca416d",
+   "lines": 12
+  },
+  {
+   "path": "META/s1062-cpw-gap-nonconstant/controls/M2KeepNegation.lean",
+   "sha256": "f455123a442c1d69e74e8aef1d0c68a1e1ad72d72c975a81b1ab9c2fea3aa975",
+   "lines": 29
+  },
+  {
+   "path": "META/s1062-cpw-gap-nonconstant/controls/M2KeepNegationTwin.lean",
+   "sha256": "5794815edb4d685274b4b4aa5982958db46caa24c8a42e89d160410a4454a272",
+   "lines": 22
+  },
+  {
+   "path": "META/s1062-cpw-gap-nonconstant/controls/M3DataLayout.lean",
+   "sha256": "d906a11deb2a1c7b7f968f0ae93ea676b6156fc33199544d0cc5cec2f1b0af5d",
+   "lines": 28
+  },
+  {
+   "path": "META/s1062-cpw-gap-nonconstant/controls/M3DataLayoutTwin.lean",
+   "sha256": "1a8cd9827e80afa7182c1f484d5757e83974de6b438ac2db79966dd6f9bc67e7",
+   "lines": 22
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpw-spectral-gap-nonconstant-2026-11-16 META/s1062-cpw-gap-nonconstant/CPWGapNonconstant.lean --olean",
+   "exit_code": 0,
+   "output_tail": "ysProof.S1062CPWGap.undecidable_of_either_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.halts_implies_gapped' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.gapped_implies_halts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.gapless_implies_loops' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062CPWGap.not_all_hermitian_gapped' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPWGap.not_all_hermitian_gapless' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPWGap.penaltyDesc_gap_one_not_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPWGap.zeroDesc_gap_not_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062CPWGap.counting_without_uniqueness_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "note": "62 '#print axioms' lines; every closure within [propext, Classical.choice, Quot.sound] (exists_halting_code: no axioms); 62 assert_pure_kernel guards pass; no errors, no warnings; the #check lines print the three headline signatures"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpw-spectral-gap-nonconstant-2026-11-16 META/s1062-cpw-gap-nonconstant/controls/M1ZeroClaimedGapped.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-cpw-gap-nonconstant/controls/M1ZeroClaimedGapped.lean:18:29: error: unsolved goals\nL : ℕ\nx✝ : 1 ≤ L\n⊢ False\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpw-spectral-gap-nonconstant-2026-11-16 META/s1062-cpw-gap-nonconstant/controls/M1ZeroClaimedGappedTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpw-spectral-gap-nonconstant-2026-11-16 META/s1062-cpw-gap-nonconstant/controls/M2KeepNegation.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-cpw-gap-nonconstant/controls/M2KeepNegation.lean:25:2: error: unsolved goals\ncase refine_2.false\nencode : Nat.Partrec.Code → LatticeHamiltonianDesc\nh_comp : Computable encode\nh_halting : ∀ (c : Nat.Partrec.Code), (c.eval 0).Dom ↔ (encode c).hasSpectralGap\nhgap : ComputablePred fun desc ↦ desc.hasSpectralGap\nf : LatticeHamiltonianDesc → Bool\nhf : Computable f\nhp : (fun desc ↦ desc.hasSpectralGap) = fun a ↦ f a = true\nc : Nat.Partrec.Code\nhpc : (encode c).hasSpectralGap = (f (encode c) = true)\nhfe : f (encode c) = false\n⊢ False\n\ncase refine_2.true\nencode : Nat.Partrec.Code → LatticeHamiltonianDesc\nh_comp : Computable encode\nh_halting : ∀ (c : Nat.Partrec.Code), (c.eval 0).Dom ↔ (encode c).hasSpectralGap\nhgap : ComputablePred fun desc ↦ desc.hasSpectralGap\nf : LatticeHamiltonianDesc → Bool\nhf : Computable f\nhp : (fun desc ↦ desc.hasSpectralGap) = fun a ↦ f a = true\nc : Nat.Partrec.Code\nhpc : (encode c).hasSpectralGap = (f (encode c) = true)\nhfe : f (encode c) = true\n⊢ False\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpw-spectral-gap-nonconstant-2026-11-16 META/s1062-cpw-gap-nonconstant/controls/M2KeepNegationTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpw-spectral-gap-nonconstant-2026-11-16 META/s1062-cpw-gap-nonconstant/controls/M3DataLayout.lean",
+   "exit_code": 1,
+   "output_tail": "META/s1062-cpw-gap-nonconstant/controls/M3DataLayout.lean:26:71: error: unsolved goals\ncase «2».«1».a\n⊢ False\n\ncase «2».«2».a\n⊢ False\n"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-cpw-spectral-gap-nonconstant-2026-11-16 META/s1062-cpw-gap-nonconstant/controls/M3DataLayoutTwin.lean",
+   "exit_code": 0,
+   "output_tail": "(no output)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.S1062CPWGap.eigenvalues₀_multiset_of_diagonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.eigenvalues₀_exists_eq_of_diagonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.card_filter_eigenvalues₀_of_diagonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.diagonal_unique_zero_gap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.diagonal_second_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.finiteVolumeGap_eq_of_hermitian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.finiteVolumeGap_ge_of_diagonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.zeroDesc": [
+   "propext",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.zeroDesc_interaction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.zeroDesc_interaction_isHermitian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.embedBondInteraction_zero_matrix": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.zeroDesc_finiteVolumeHamiltonian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.zeroDesc_finiteVolumeGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.zeroDesc_not_hasSpectralGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.siteValue_eq": [
+   "propext"
+  ],
+  "PhysProof.S1062CPWGap.eq_of_digits_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyDesc": [
+   "propext",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyDesc_interaction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyDesc_interaction_isHermitian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penalty_embed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.exists_bond_fst": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyCount": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeHamiltonian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyDesc_hermitian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyCount_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.exists_site_digit_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.one_le_penaltyCount": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.two_le_penaltyDesc_dim": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_ge_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyDesc_hasSpectralGap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.latticeBonds_one_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.pred_succ_mod": [
+   "propext",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.two_bonds_fst": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.two_le_penaltyCount": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.one_div_two_pow_mod_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.card_filter_image_le_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyCount_one_le_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_eq_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.hasSpectralGap_takes_both_values": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.exists_halting_code": [],
+  "PhysProof.S1062CPWGap.exists_nonhalting_code": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.both_values_of_halting_correspondence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.tree_orientation_forces_both_values": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.published_orientation_forces_both_values": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.constant_encoding_not_halting_correspondence": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.not_computablePred_of_halting_reduction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.spectral_gap_undecidable_published_orientation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.spectral_gap_undecidable_tree_orientation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.CPWPublishedOrientationProperty": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.spectral_gap_undecidable": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.gap_detector_correct_but_not_universal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.undecidable_of_either_orientation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.halts_implies_gapped": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.gapped_implies_halts": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.gapless_implies_loops": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.not_all_hermitian_gapped": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.not_all_hermitian_gapless": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyDesc_gap_one_not_ge_two": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.zeroDesc_gap_not_ge_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.S1062CPWGap.counting_without_uniqueness_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "M1ZeroClaimedGapped (mutant: zero interaction claimed gapped with Delta = 1, L0 = 1)",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: after rw [zeroDesc_finiteVolumeGap] the goal is 0 >= 1, false",
+   "observed": "exit 1; META/s1062-cpw-gap-nonconstant/controls/M1ZeroClaimedGapped.lean:18:29: error: unsolved goals\nL : ℕ\nx✝ : 1 ≤ L\n⊢ False"
+  },
+  {
+   "name": "M1ZeroClaimedGappedTwin (same script, true bound gap >= -1)",
+   "kind": "positive-control",
+   "expected": "pass (the failure in M1 is the false bound, not the tactic)",
+   "observed": "exit 0, no output"
+  },
+  {
+   "name": "M2KeepNegation (mutant: in-tree spectral_gap_undecidable script with its Bool negation, applied to CPW's orientation Dom <-> hasSpectralGap)",
+   "kind": "mutant-compile-failure",
+   "expected": "fail: the reduced predicate is the complement of halting, both Bool cases leave False",
+   "observed": "exit 1; META/s1062-cpw-gap-nonconstant/controls/M2KeepNegation.lean:25:2: error: unsolved goals case refine_2.false encode : Nat.Partrec.Code → LatticeHamiltonianDesc h_comp : Computable encode h_halting : ∀ (c : Nat.Partrec.Code), (c.eval 0).Dom ↔ (encode c).hasSpectralGap hgap : ComputablePred fun desc ↦ desc.hasSpectralGap f : LatticeHamiltonianDesc → Bool hf : Computable f hp : (fun desc ↦ desc.hasSpectralGap) = fun a ↦ f a = true c : Nat.Partrec.Code hpc : (encode c).hasSpectralGap = (f (encode c) = true) hfe : f (encode c) = false ⊢ False case refine_2.true encode : Nat.Partrec.Code → LatticeHamiltonianDesc h_comp : Computable encode h_halting : ∀ (c : Nat.Partrec.Code), (c.eval 0).Dom ↔ (enco"
+  },
+  {
+   "name": "M2KeepNegationTwin (same script on the in-tree orientation Dom <-> not hasSpectralGap)",
+   "kind": "positive-control",
+   "expected": "pass (the two orientations differ by exactly that one negation)",
+   "observed": "exit 0, no output"
+  },
+  {
+   "name": "M3DataLayout (mutant: penalty data with the first 1 at row-major index 9 = entry (2,1) instead of 10 = (2,2))",
+   "kind": "mutant-compile-failure",
+   "expected": "fail at entries (2,1) and (2,2): the claimed diag(0,0,1,1) formula is false for the mutant data",
+   "observed": "exit 1; META/s1062-cpw-gap-nonconstant/controls/M3DataLayout.lean:26:71: error: unsolved goals case «2».«1».a ⊢ False case «2».«2».a ⊢ False"
+  },
+  {
+   "name": "M3DataLayoutTwin (index 10 restored, same script)",
+   "kind": "positive-control",
+   "expected": "pass (the row-major decoding is checked, not assumed)",
+   "observed": "exit 0, no output"
+  },
+  {
+   "name": "counting_without_uniqueness_false (in main file)",
+   "kind": "proved-negation",
+   "expected": "the counting lemma's ground-state-uniqueness hypothesis does work",
+   "observed": "proved: for N = 2, g = 0, A = 0 the second eigenvalue is 0, not >= 1; closure [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "penaltyDesc_finiteVolumeGap_zero (in main file)",
+   "kind": "proved-negation",
+   "expected": "the L >= 1 hypothesis of penaltyDesc_finiteVolumeGap_ge_one does work",
+   "observed": "proved: finiteVolumeGap 0 = 0 for the penalty model (fallback N = 1 < 2)"
+  },
+  {
+   "name": "penaltyDesc_gap_one_not_ge_two, zeroDesc_gap_not_ge_one, not_all_hermitian_gapped, not_all_hermitian_gapless (in main file)",
+   "kind": "proved-negation",
+   "expected": "naive variants are false",
+   "observed": "proved: the >= 1 bound is sharp at L = 1; the zero model misses it at every L; neither 'all Hermitian interactions gapped' nor 'all gapless' holds"
+  }
+ ],
+ "declarations": [
+  "PhysProof.S1062CPWGap.eigenvalues₀_multiset_of_diagonal",
+  "PhysProof.S1062CPWGap.eigenvalues₀_exists_eq_of_diagonal",
+  "PhysProof.S1062CPWGap.card_filter_eigenvalues₀_of_diagonal",
+  "PhysProof.S1062CPWGap.diagonal_unique_zero_gap",
+  "PhysProof.S1062CPWGap.diagonal_second_le",
+  "PhysProof.S1062CPWGap.finiteVolumeGap_eq_of_hermitian",
+  "PhysProof.S1062CPWGap.finiteVolumeGap_ge_of_diagonal",
+  "PhysProof.S1062CPWGap.zeroDesc",
+  "PhysProof.S1062CPWGap.zeroDesc_interaction",
+  "PhysProof.S1062CPWGap.zeroDesc_interaction_isHermitian",
+  "PhysProof.S1062CPWGap.embedBondInteraction_zero_matrix",
+  "PhysProof.S1062CPWGap.zeroDesc_finiteVolumeHamiltonian",
+  "PhysProof.S1062CPWGap.zeroDesc_finiteVolumeGap",
+  "PhysProof.S1062CPWGap.zeroDesc_not_hasSpectralGap",
+  "PhysProof.S1062CPWGap.siteValue_eq",
+  "PhysProof.S1062CPWGap.eq_of_digits_eq",
+  "PhysProof.S1062CPWGap.penaltyDesc",
+  "PhysProof.S1062CPWGap.penaltyDesc_interaction",
+  "PhysProof.S1062CPWGap.penaltyDesc_interaction_isHermitian",
+  "PhysProof.S1062CPWGap.penalty_embed",
+  "PhysProof.S1062CPWGap.exists_bond_fst",
+  "PhysProof.S1062CPWGap.penaltyCount",
+  "PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeHamiltonian",
+  "PhysProof.S1062CPWGap.penaltyDesc_hermitian",
+  "PhysProof.S1062CPWGap.penaltyCount_zero",
+  "PhysProof.S1062CPWGap.exists_site_digit_one",
+  "PhysProof.S1062CPWGap.one_le_penaltyCount",
+  "PhysProof.S1062CPWGap.two_le_penaltyDesc_dim",
+  "PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_ge_one",
+  "PhysProof.S1062CPWGap.penaltyDesc_hasSpectralGap",
+  "PhysProof.S1062CPWGap.latticeBonds_one_eq",
+  "PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_one",
+  "PhysProof.S1062CPWGap.pred_succ_mod",
+  "PhysProof.S1062CPWGap.two_bonds_fst",
+  "PhysProof.S1062CPWGap.two_le_penaltyCount",
+  "PhysProof.S1062CPWGap.one_div_two_pow_mod_two",
+  "PhysProof.S1062CPWGap.card_filter_image_le_one",
+  "PhysProof.S1062CPWGap.penaltyCount_one_le_two",
+  "PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_eq_two",
+  "PhysProof.S1062CPWGap.hasSpectralGap_takes_both_values",
+  "PhysProof.S1062CPWGap.exists_halting_code",
+  "PhysProof.S1062CPWGap.exists_nonhalting_code",
+  "PhysProof.S1062CPWGap.both_values_of_halting_correspondence",
+  "PhysProof.S1062CPWGap.tree_orientation_forces_both_values",
+  "PhysProof.S1062CPWGap.published_orientation_forces_both_values",
+  "PhysProof.S1062CPWGap.constant_encoding_not_halting_correspondence",
+  "PhysProof.S1062CPWGap.not_computablePred_of_halting_reduction",
+  "PhysProof.S1062CPWGap.spectral_gap_undecidable_published_orientation",
+  "PhysProof.S1062CPWGap.spectral_gap_undecidable_tree_orientation",
+  "PhysProof.S1062CPWGap.CPWPublishedOrientationProperty",
+  "PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.spectral_gap_undecidable",
+  "PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.gap_detector_correct_but_not_universal",
+  "PhysProof.S1062CPWGap.undecidable_of_either_orientation",
+  "PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.halts_implies_gapped",
+  "PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.gapped_implies_halts",
+  "PhysProof.S1062CPWGap.CPWPublishedOrientationProperty.gapless_implies_loops",
+  "PhysProof.S1062CPWGap.not_all_hermitian_gapped",
+  "PhysProof.S1062CPWGap.not_all_hermitian_gapless",
+  "PhysProof.S1062CPWGap.penaltyDesc_gap_one_not_ge_two",
+  "PhysProof.S1062CPWGap.zeroDesc_gap_not_ge_one",
+  "PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_zero",
+  "PhysProof.S1062CPWGap.counting_without_uniqueness_false"
+ ],
+ "root_import": null,
+ "targets": {
+  "zero interaction => finiteVolumeGap = 0 => not hasSpectralGap": "PROVED for every local dimension d >= 2 and every L (zeroDesc_finiteVolumeGap, zeroDesc_not_hasSpectralGap); the zero interaction is Hermitian, so for L >= 1 the gap is 0 from degeneracy, not from a fallback branch",
+  "|1><1| (x) I => diagonal H_L with unique 0 entry => finiteVolumeGap L >= 1 => hasSpectralGap": "PROVED for EVERY L >= 1 (not the L = 1, 2 fallback): penaltyDesc_finiteVolumeHamiltonian, one_le_penaltyCount, diagonal_unique_zero_gap, penaltyDesc_finiteVolumeGap_ge_one, penaltyDesc_hasSpectralGap; plus exact values gap = 1 at L = 1 and gap = 2 for every L >= 2 (penaltyDesc_finiteVolumeGap_one, penaltyDesc_finiteVolumeGap_eq_two)",
+  "halts <-> gapped orientation also yields not ComputablePred hasSpectralGap": "PROVED (spectral_gap_undecidable_published_orientation; generic not_computablePred_of_halting_reduction; CPWPublishedOrientationProperty supplies the conclusions of the in-tree consumers, checked by type_of% examples)"
+ },
+ "limitations": [
+  "The truth or consistency of cubitt_perez_wolf_encoding_halting is not addressed in either orientation; it stays UNDETERMINED. Non-constancy is necessary for the axiom's statement, not sufficient.",
+  "Orientation neutrality covers the undecidability conclusions only. The path-beta projections halts_implies_gapless / gapless_implies_halts / gapped_implies_loops and the first conjunct of hierarchy_meets_undecidability change direction under a flip; flipped counterparts are proved here, they do not carry over verbatim.",
+  "The consumer list (in-file + SpectralGapHierarchy.lean; other PhysProof/ hits are docstrings and the MathLibDebt.lean name list) comes from a grep, not a kernel census.",
+  "Both models are classical (diagonal, commuting; the penalty model is frustration-free with a product ground state). not hasSpectralGap is the negation of CPW Definition 1, not CPW Definition 2 (dense low spectrum). Nothing here touches the CPW construction.",
+  "The s919 digest formula H_L = 2 * (number of excited sites) is not proved; only H_L = diagonal(penaltyCount L) and the exact gap values are.",
+  "The module reaches the in-tree private siteValue / combinedSiteIdx with open private (Batteries.Tactic.OpenPrivate); siteValue_eq records by rfl that siteValue d n k = n / d^k % d."
+ ],
+ "uncertainty": "Low for the kernel results: every declaration is guarded by assert_pure_kernel and the closure check was re-run on the final file. Medium for the decision reading: 'downstream-neutral' depends on the grep-based consumer list and on the in-tree s803 quotation of CPW Theorem 1, which I did not re-read against the PDF.",
+ "events_emitted": 10,
+ "events_detail": [
+  "strategy cubitt_perez_wolf_encoding_halting",
+  "insight LatticeHamiltonianDesc.finiteVolumeGap (sent without the '|| analogy' part; SCHEMA_WARN)",
+  "discovery LatticeHamiltonianDesc.hasSpectralGap",
+  "pattern not_computablePred_of_halting_reduction",
+  "code META/s1062-cpw-gap-nonconstant/controls",
+  "discovery penaltyDesc_finiteVolumeGap_eq_two",
+  "explain hasSpectralGap (depth 1)",
+  "connection cubitt_perez_wolf_encoding_halting (depth 1)",
+  "struggle penalty_embed (depth 1; SCHEMA_WARN: type deprecated in favour of stuck)",
+  "proved hasSpectralGap_takes_both_values (local check, pending integration)"
+ ]
+}
