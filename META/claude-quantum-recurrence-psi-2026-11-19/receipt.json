@@ -8,21 +8,43 @@
  "files": [
   {
    "path": "PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean",
-   "sha256": "4cfb9ec538d160542f3740797938c62bd3516a288f8de8b567207210e8ffd8b4",
-   "lines": 683
+   "sha256": "0b01b0aa493dec37ccbbb95a79e61fe1e51142815a624cd041374a8d7bd4d9d2",
+   "lines": 685
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean --olean",
+   "round": "review round 2 (after the header fix)",
    "exit_code": 0,
    "output_tail": "@exact_return_iff_populated_commensurable : ∀ {D : ℕ} (α : Fin D → ℂ) (E : Fin D → ℝ),\n  (∃ T, T ≠ 0 ∧ psi α E T = psi α E 0) ↔ ∃ ω, 0 < ω ∧ ∀ (k : Fin D), α k ≠ 0 → ∃ p, E k = ↑p * ω\nexact_return_without_commensurable : (∀ (T₀ : ℝ), ∃ t ≥ T₀, psi ![1, 0] ![1, √2] t = psi ![1, 0] ![1, √2] 0) ∧\n  ¬∃ ω, Commensurable ![1, √2] ω\n@psi_recurrence_eps_zero_false : ∀ {D : ℕ} (α : Fin D → ℂ) (E : Fin D → ℝ) (j k : Fin D),\n  α j ≠ 0 → α k ≠ 0 → Irrational (E k / E j) → ¬∀ (T₀ : ℝ), ∃ t ≥ T₀, ‖psi α E t - psi α E 0‖ ≤ 0",
-   "note": "Repair round. Module elaborates against main's build with lakefile options; output is only the #check lines (no errors, no warnings). All 26 assert_no_sorry and 26 assert_pure_kernel guards pass inside the file."
+   "note": "Run with the lakefile's weak.linter.mathlibStandardSet now applied by lean-check.sh. The output (32 lines) has no warning lines and no error lines: it is only the #check output. All 26 assert_no_sorry and 26 assert_pure_kernel guards pass inside the file."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 .scratch-work/QRAxioms.lean (imports the round-2 olean; #print axioms for all 26 public theorems)",
+   "round": "review round 2",
+   "exit_code": 0,
+   "output_tail": "26 of 26 entries: '... depends on axioms: [propext, Classical.choice, Quot.sound]' (checked after whitespace normalisation, since Lean wraps 4 of the lines). The only other output is the header linter's warning about the scratch probe file itself (no module doc in a 27-line probe); the probe is not committed."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean",
+   "round": "review round 2, BEFORE the header fix, at the submitted head 98d22f96e",
+   "exit_code": 0,
+   "output_tail": "PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean:113:0: warning: The module doc-string for a file should be the first command after the imports",
+   "note": "The single warning line, from Mathlib's header linter (linter.style.header, part of mathlibStandardSet). The round-1 and repair-round checks ran without the linter set, so they could not see it. Fixed by the comment reorder described in review_round_2."
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 PhysProof/Physics/Cosmology/CyclicUniverse/QuantumRecurrence.lean --olean",
+   "exit_code": 0,
+   "output_tail": "@exact_return_iff_populated_commensurable : ∀ {D : ℕ} (α : Fin D → ℂ) (E : Fin D → ℝ),\n  (∃ T, T ≠ 0 ∧ psi α E T = psi α E 0) ↔ ∃ ω, 0 < ω ∧ ∀ (k : Fin D), α k ≠ 0 → ∃ p, E k = ↑p * ω\nexact_return_without_commensurable : (∀ (T₀ : ℝ), ∃ t ≥ T₀, psi ![1, 0] ![1, √2] t = psi ![1, 0] ![1, √2] 0) ∧\n  ¬∃ ω, Commensurable ![1, √2] ω\n@psi_recurrence_eps_zero_false : ∀ {D : ℕ} (α : Fin D → ℂ) (E : Fin D → ℝ) (j k : Fin D),\n  α j ≠ 0 → α k ≠ 0 → Irrational (E k / E j) → ¬∀ (T₀ : ℝ), ∃ t ≥ T₀, ‖psi α E t - psi α E 0‖ ≤ 0",
+   "note": "Repair round. Module elaborates against main's build with lakefile options; output is only the #check lines (no errors, no warnings). All 26 assert_no_sorry and 26 assert_pure_kernel guards pass inside the file.",
+   "superseded_by": "review round 2 (see the first two checks)"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 .scratch-work/QRAxioms.lean (imports the module; #print axioms for all 26 public theorems)",
    "exit_code": 0,
-   "output_tail": "26 of 26 entries: '... depends on axioms: [propext, Classical.choice, Quot.sound]'"
+   "output_tail": "26 of 26 entries: '... depends on axioms: [propext, Classical.choice, Quot.sound]'",
+   "superseded_by": "review round 2 (see the first two checks)"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-quantum-recurrence-psi-2026-11-19 .scratch-work/QRMutantPopulated.lean (mutant: exact return at T != 0 iff the WHOLE spectrum is Commensurable, with the repaired proof script)",
@@ -268,14 +290,15 @@
   "Nothing here touches the conjectural state-to-spacetime map (permanent by design) or any pillar count.",
   "The @dashboard block omits the integrity/findings/contagion fields that neighbouring modules carry, since those are audit outputs this worker cannot produce.",
   "Checked in isolation against main's build at the base commit (lean-check.sh); not yet built inside the root import, which is the integrator's step.",
-  "exact_return_iff_populated_commensurable characterises exact return at a single nonzero time; it does not compute the minimal period or relate it to the paper's T_* = 2 pi / omega beyond the sufficient direction."
+  "exact_return_iff_populated_commensurable characterises exact return at a single nonzero time; it does not compute the minimal period or relate it to the paper's T_* = 2 pi / omega beyond the sufficient direction.",
+  "exact_return_without_commensurable refutes the literal Commensurable reading of sibling prose that says exact periodicity needs a commensurable spectrum: Periodicity.lean:10 (dashboard relevance, 'Commensurability is therefore necessary, not decorative'), :26 (PLAIN, 'only if their lap times are whole-number multiples of one shared beat'), :53-56 (header, 'exactly the condition for exact periodicity'), and CommensurabilityOrigin.lean:10 (relevance, no_period_of_irrational 'shows exact periodicity demands it') and :22 (NARRATIVE, 'recurs exactly only when its energy spectrum is commensurable'). Two further sites of the same reading, found while checking these: Periodicity.lean:22 (NARRATIVE, exact recurrence 'demands this commensurate-spectrum condition') and CommensurabilityOrigin.lean:26 (PLAIN, 'only then does the whole song loop back perfectly'). Line numbers are at base 1b787c6a0 and unchanged on origin/main 32349eeb4. Counterexample in the tree: alpha = (1, 0), E = (1, sqrt 2) returns exactly at arbitrarily late times (exact_return_without_commensurable; for instance at every t = 2 pi n), yet no omega makes (1, sqrt 2) Commensurable. These files are outside the owned paths and were not edited. The integrator or a follow-up claim should reword them to: commensurability of the populated energies (alpha_k != 0) is necessary and sufficient for exact return (exact_return_iff_populated_commensurable); the full-spectrum Commensurable predicate is sufficient but not necessary. Read as being about populated energies, each of these sentences is exactly what exact_return_iff_populated_commensurable proves; the theorems in those files (psi_periodic, period_forces_rational_ratio, no_period_of_irrational) are correct as stated."
  ],
  "uncertainty": "Low for the mathematics: every theorem is kernel-checked with only the standard axioms. simultaneous_dirichlet is new in this tree as a stated specialization, not as mathematics: Mathlib's general compact-group Dirichlet theorem NormedAddCommGroup.exists_norm_nsmul_le (Mathlib/NumberTheory/WellApproximable.lean) would give the non-strict form on the torus Fin D -> AddCircle after a Haar-volume computation for sup-balls, which this run did not carry out in Lean. The Bocchieri-Loinger citation (Phys. Rev. 107 (1957) 337-338, doi:10.1103/PhysRev.107.337) was checked against bibliographic records by web search in the first round; the paper's full text was not read, and it is cited for context only.",
  "process_notes": [
   "The orchestrator's scratchpad directory is shared by all workers. My first commit message file there (msg1.txt) was overwritten by another worker's message (subject 'Continuum white noise on S'(R) as the Hermite shadow of discrete white noise (WIP module)') between write and commit. The local commit was amended before any push; message files now live in the worktree's untracked .scratch-work/. The white-noise worker may want to confirm its own commit message.",
   "Repair round: the two repair-round discovery/insight events were emitted with --plg-conf 0.8 (a fraction), which emit.sh reads as a missing 0-100 rating and flags with SCHEMA_WARN; the events landed in JOURNAL/activity.log (22:10:28, 22:10:29) without a confidence rating. Later events use integer ratings."
  ],
- "events_emitted": 14,
+ "events_emitted": 16,
  "review_repairs": [
   {
    "finding": "claims, minor: prose (dashboard relevance line 10, section header, first commit subject 409d93c0d, first-round explain event) said exact return happens only for commensurable spectra. False in the model: Commensurable constrains zero-amplitude modes; verifier's kernel counterexample alpha = (1, 0), E = (1, sqrt 2).",
@@ -286,5 +309,29 @@
    "fix": "Header now cites it and says the lemma is new as a stated specialization, not as mathematics; the Haar-volume step that would derive it from Mathlib is named as not done here."
   }
  ],
- "events_note": "10 in the first round, 4 in the repair round (discovery, insight, pattern, proved), all emitted before this receipt was committed."
+ "events_note": "Measured 2026-11-18 from /home/mischa/projects/PhysProof/JOURNAL/events/1062 by investigation_id = claude-quantum-recurrence-psi-2026-11-19: 16 events. First round 11 (strategy, code x2, insight, discovery, pattern, explain, connection, struggle, proved, figure), repair round 5 (discovery, insight, pattern, proved, figure). The two 'figure' events (target celebration_QuantumRecurrence) are emitted automatically after a 'proved' event; the earlier receipt's 14 counted only the hand-emitted events. No event was emitted in review round 2: its one finding is about the receipt, not about an event.",
+ "review_round_2": {
+  "submitted_head_reviewed": "98d22f96ebf2d3f0c35cf970fd778a32d68cb421",
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "finding": "The repair round's kernel theorem exact_return_without_commensurable contradicts the literal wording of sibling records (Periodicity.lean:10, :26, :53-56; CommensurabilityOrigin.lean:10, :22) that say exact periodicity needs a Commensurable spectrum. The receipt recorded only the lesser Periodicity.lean defect (the redundant E_j != 0 binder), so nothing pointed the integrator to this correction.",
+    "fix": "Added a limitations entry naming every site, the counterexample, and the replacement wording (commensurability of the populated energies is necessary and sufficient, exact_return_iff_populated_commensurable). It also names two further sites of the same reading found while checking (Periodicity.lean:22 NARRATIVE, CommensurabilityOrigin.lean:26 PLAIN). Those files are outside the owned paths and were not edited. No theorem changed."
+   }
+  ],
+  "also_fixed_in_this_round": [
+   {
+    "source": "lean-check.sh with weak.linter.mathlibStandardSet (new in this round's check)",
+    "finding": "One warning: 'The module doc-string for a file should be the first command after the imports' at QuantumRecurrence.lean:113 (the set_option line). The module's exposition sat in a plain /- -/ comment above the imports, so the module had no /-! doc.",
+    "fix": "Comment reorder only: the Copyright lines stay in a /- -/ block above the imports; the exposition (title through References, text unchanged) moved into a /-! -/ module doc placed directly after the imports and before set_option. Imports, declarations, statements and proofs are byte-identical; the file grew from 683 to 685 lines (one extra -/ and one blank line). The check output now has no warning lines."
+   },
+   {
+    "source": "receipt measurement",
+    "finding": "events_emitted was 14; the event log holds 16 events under this investigation id.",
+    "fix": "events_emitted set to 16 with the breakdown in events_note."
+   }
+  ],
+  "unchanged": "All 26 theorem statements, all proofs, and the guards. #print axioms still gives propext, Classical.choice, Quot.sound for all 26. No sorry (the only 'sorry' token in the file is in the prose 'No axiom, no sorry.')."
+ }
 }

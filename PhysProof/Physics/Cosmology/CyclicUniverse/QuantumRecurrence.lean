@@ -17,7 +17,17 @@ links:
 /-
 Copyright (c) 2026 PhysProof contributors. All rights reserved.
 Released under the Apache 2.0 license.
+-/
 
+import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy
+import Mathlib.Algebra.Order.Floor.Ring
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Int.Interval
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.NumberTheory.Real.Irrational
+import PhysProof.Util.AssertPureKernel
+
+/-!
 # The quantum cyclic universe: quantum recurrence without exact periodicity
 
 `Periodicity.lean` proves one half of the dichotomy in **arXiv:2605.30405v1**
@@ -100,14 +110,6 @@ Charter Layer: Physics/Cosmology. No axiom, no sorry.
 * P. Bocchieri, A. Loinger, "Quantum recurrence theorem," Phys. Rev. 107 (1957) 337-338,
   doi:10.1103/PhysRev.107.337 (the general theorem; cited for context, not used).
 -/
-
-import PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Int.Interval
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.NumberTheory.Real.Irrational
-import PhysProof.Util.AssertPureKernel
 
 -- The @dashboard block carries long prose (desc/relevance) by design.
 set_option linter.style.longLine false
