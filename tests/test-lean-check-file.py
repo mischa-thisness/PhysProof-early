@@ -12,8 +12,12 @@ session 1061 the missing weak.linter.mathlibStandardSet = true let a
 - compare the set with the option record Lake itself wrote into a build trace,
   when one is on disk (skipped otherwise);
 - check the exact command line, working directory and exit status through a
-  stub `lake`, and the refusals (missing dependency directory, constructs the
-  script does not model);
+  stub `lake`;
+- check every refusal (exit 2 with its message) the script states, except the
+  final `cd` into the root, which fails only if the root vanishes or loses
+  permission after the earlier checks. Unhandled crashes (an unreadable
+  lakefile, a malformed lake-manifest.json) also exit 2, through `|| exit 2`,
+  but print a traceback and are not tested;
 - opt in, with PHYSPROOF_LIVE_LEAN=1 in a checkout with a built .lake, run
   Lean on a fixture whose long line only the mathlib linter set reports, once
   with the real lakefile and once with the mutant. The default run never
@@ -24,6 +28,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -153,6 +158,13 @@ class FlagDerivationTests(unittest.TestCase):
         self.assertEqual(nested.stdout.splitlines(), ["-Da.b.c=1", "-Dx.y=z"])
         debug = self.variant('buildType = "debug"\n')
         self.assertEqual(debug.stdout.splitlines(), ["-DdebugAssertions=true"])
+        # Settings that load nothing pass: empty loader arrays, precompileImports off,
+        # and compile-side keys that never reach elaboration.
+        inert = self.variant('plugins = []\nprecompileImports = false\nbackend = "c"\n'
+                             '[[lean_lib]]\nname = "X"\ndynlibs = []\nmoreLinkArgs = ["-s"]\n'
+                             '[[lean_exe]]\nname = "e"\nroot = "Main"\n')
+        self.assertEqual(inert.returncode, 0, inert.stderr)
+        self.assertEqual(inert.stdout, "")
 
     def test_refuses_what_it_does_not_model(self):
         cases = {
@@ -164,9 +176,34 @@ class FlagDerivationTests(unittest.TestCase):
                                 "package-level settings only"),
             "library args": ('[[lean_lib]]\nname = "X"\nmoreLeanArgs = ["-q"]\n',
                              "package-level settings only"),
+            "library weak args": ('[[lean_lib]]\nname = "X"\nweakLeanArgs = ["-q"]\n',
+                                  "package-level settings only"),
+            "library build type": ('[[lean_lib]]\nname = "X"\nbuildType = "debug"\n',
+                                   "package-level settings only"),
+            "executable options": ('[[lean_exe]]\nname = "e"\n[lean_exe.leanOptions]\nfoo = true\n',
+                                   "package-level settings only"),
+            "lean_lib not an array": ('[lean_lib]\nname = "X"\n', "must be an array of tables"),
+            "package plugins": ('plugins = ["Foo"]\n', "--plugin or --load-dynlib"),
+            "library dynlibs": ('[[lean_lib]]\nname = "X"\ndynlibs = ["Foo"]\n',
+                                "--plugin or --load-dynlib"),
+            "executable plugins": ('[[lean_exe]]\nname = "e"\nplugins = ["Foo"]\n',
+                                   "--plugin or --load-dynlib"),
+            "precompileImports": ("precompileImports = true\n", "native libraries"),
+            "library precompileImports": ('[[lean_lib]]\nname = "X"\nprecompileImports = true\n',
+                                          "native libraries"),
             "bad build type": ('buildType = "fast"\n', "buildType"),
             "bad entry": ('leanOptions = [["a", 1, 2]]\n', "neither"),
             "not toml": ("[leanOptions\n", "invalid TOML"),
+            "leanOptions scalar": ("leanOptions = 5\n", "must be a table or an array"),
+            "weakLeanArgs not strings": ("weakLeanArgs = [1]\n",
+                                         "weakLeanArgs must be an array of strings"),
+            "moreLeanArgs not an array": ('moreLeanArgs = "-q"\n',
+                                          "moreLeanArgs must be an array of strings"),
+            "empty name, array form": ('leanOptions = [["", 1]]\n', "non-empty string"),
+            "non-string name": ("leanOptions = [[1, 2]]\n", "non-empty string"),
+            "empty key, table form": ('[leanOptions]\n"" = 1\n', "non-empty string"),
+            "newline in an argument": ('moreLeanArgs = ["a\\nb"]\n', "contains a newline"),
+            "newline in a value": ('[leanOptions]\ns = "a\\nb"\n', "contains a newline"),
         }
         for label, (text, needle) in cases.items():
             with self.subTest(label):
@@ -174,6 +211,59 @@ class FlagDerivationTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 2, result.stdout)
                 self.assertIn(needle, result.stderr)
                 self.assertEqual(result.stdout, "")
+
+
+class UsageRefusalTests(unittest.TestCase):
+    """Command-line and environment refusals that stop before lake could run."""
+
+    def assertRefused(self, result, needle):
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn(needle, result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_unknown_option(self):
+        self.assertRefused(run("--print-flags", "--bogus"), "unknown option '--bogus'")
+
+    def test_option_missing_its_argument(self):
+        self.assertRefused(run("--print-flags", "--lakefile"), "--lakefile needs a path")
+        self.assertRefused(run("--print-flags", "--root"), "--root needs a directory")
+
+    def test_missing_root_and_missing_lakefile(self):
+        with tempfile.TemporaryDirectory(prefix="lean-check-file-") as tmp:
+            self.assertRefused(run("--print-flags", "--root", Path(tmp) / "absent"),
+                               "no such project root")
+            self.assertRefused(run("--print-flags", "--root", tmp), "no lakefile at")
+            self.assertRefused(run("--print-flags", "--lakefile", Path(tmp) / "absent.toml"),
+                               "no lakefile at")
+
+    @unittest.skipIf(os.geteuid() == 0, "root can enter a directory without search permission")
+    def test_root_without_search_permission(self):
+        # Before the repair round this read /lakefile.toml, because the failed cd left ROOT empty.
+        with tempfile.TemporaryDirectory(prefix="lean-check-file-") as tmp:
+            locked = Path(tmp) / "locked"
+            locked.mkdir()
+            shutil.copy(LAKEFILE, locked / "lakefile.toml")
+            locked.chmod(0o600)
+            try:
+                self.assertRefused(run("--print-flags", "--root", locked),
+                                   "cannot enter project root")
+            finally:
+                locked.chmod(0o700)
+
+    def test_python_without_tomllib(self):
+        # A python3 on PATH whose `import tomllib` raises ModuleNotFoundError, as on Python < 3.11.
+        with tempfile.TemporaryDirectory(prefix="lean-check-file-") as tmp:
+            shim = Path(tmp) / "python3"
+            shim.write_text(
+                f"#!{sys.executable}\n"
+                "import sys\n"
+                "sys.modules['tomllib'] = None\n"
+                "assert sys.argv[1:3] == ['-I', '-'], sys.argv\n"
+                "sys.argv = ['-'] + sys.argv[3:]\n"
+                "exec(compile(sys.stdin.read(), '<stdin>', 'exec'), {'__name__': '__main__'})\n")
+            shim.chmod(0o755)
+            result = run("--print-flags", env={"PATH": f"{tmp}{os.pathsep}{os.environ['PATH']}"})
+        self.assertRefused(result, "needs Python 3.11 or later (tomllib)")
 
 
 class InvocationTests(unittest.TestCase):
@@ -254,8 +344,13 @@ class InvocationTests(unittest.TestCase):
     def test_refuses_missing_file_and_second_file(self):
         missing = self.check("--root", self.root, self.root / "Nope.lean")
         self.assertEqual(missing.returncode, 2)
+        self.assertIn("no such file", missing.stderr)
         two = self.check("--root", self.root, self.file, self.file)
         self.assertEqual(two.returncode, 2)
+        self.assertIn("one file at a time", two.stderr)
+        none = self.check("--root", self.root)
+        self.assertEqual(none.returncode, 2)
+        self.assertIn("no FILE given", none.stderr)
         self.assertFalse(self.record.exists())
 
 

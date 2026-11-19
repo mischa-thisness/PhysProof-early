@@ -4,17 +4,22 @@
 # `lake env lean FILE` runs lean in Lake's environment (LEAN_PATH over the
 # workspace's built .olean directories, and similar variables) and nothing
 # more. It applies none of lakefile.toml's [leanOptions], so a bare
-# single-file check runs with Lean's defaults where the build does not:
+# single-file check runs with Lean's defaults where the build does not. All
+# six options in the lakefile differ from those defaults (Lean 4.36 source):
+#   - pp.unicode.fun false instead of true (functions print as `fun a => b`
+#     rather than `fun a ↦ b`; this changes messages, and so pass/fail only
+#     where a file compares printed output, as `#guard_msgs` does);
 #   - maxHeartbeats 200000 instead of 500000 (s904: deterministic heartbeat
 #     timeouts in long-green code that the build accepts);
 #   - autoImplicit / relaxedAutoImplicit true instead of false (an auto-bound
 #     implicit elaborates here and is an error in the build);
 #   - maxSynthPendingDepth 1 instead of 3 (nested instance problems the build
 #     solves can fail here);
-#   - weak.linter.mathlibStandardSet unset. In session 1061 a single-file check
-#     that passed the other five options but not this one let a 103-character
-#     line through with exit 0; the build reports such lines, because Mathlib's
-#     longLine linter is a member of that set (a warning, not an error).
+#   - weak.linter.mathlibStandardSet unset (a linter set is off unless set).
+#     In session 1061 a single-file check that passed the other five options
+#     but not this one let a 103-character line through with exit 0; the build
+#     reports such lines, because Mathlib's longLine linter is a member of that
+#     set (a warning, not an error).
 #
 # This script reads the package-level `leanOptions` (table or array form) with
 # Python's tomllib, flattens nested keys the way Lake's decodeLeanOptions does
@@ -39,11 +44,18 @@
 # Package-level weakLeanArgs and moreLeanArgs are passed too, in Lake's order
 # (weak first), followed by the -D flags; buildType = "debug" adds
 # -DdebugAssertions=true as Lake does. The script REFUSES (exit 2) rather than
-# guess when the lakefile uses something it does not model: per-library
-# ([[lean_lib]]) leanOptions, moreLeanArgs, weakLeanArgs or buildType, a quoted
-# key containing a dot, an option value other than a string, boolean or
-# non-negative integer (Lake rejects those too), or a lakefile.lean beside the
-# default lakefile.toml. moreServerOptions are editor-only and not applied.
+# guess when the lakefile uses something it does not model: per-target
+# ([[lean_lib]] or [[lean_exe]]) leanOptions, moreLeanArgs, weakLeanArgs or
+# buildType; non-empty plugins or dynlibs, or precompileImports = true, at
+# package or target level (they change what lean loads); a quoted key
+# containing a dot; an option value other than a string, boolean or
+# non-negative integer (Lake rejects those too); or a lakefile.lean beside the
+# default lakefile.toml. Not applied and not refused, because they do not
+# reach lean's elaboration: moreServerOptions (editor only), the compile and
+# link settings (backend, moreLeancArgs, weakLeancArgs, moreLinkObjs,
+# moreLinkLibs, moreLinkArgs, weakLinkArgs, platformIndependent), and
+# requiresModuleSystem / allowNonModules, whose import warnings Lake itself
+# prints in the build and this check therefore does not show.
 # Before running it also refuses when lake-manifest.json or any package
 # directory it lists is missing, because loading the workspace would then try
 # to clone the dependencies. Not a gate; read by no detector.
@@ -96,7 +108,8 @@ while [ $# -gt 0 ]; do
 done
 
 [ -d "$ROOT" ] || die "no such project root: $ROOT"
-ROOT="$(cd "$ROOT" && pwd)"
+ROOT_ARG="$ROOT"
+ROOT="$(cd "$ROOT_ARG" && pwd)" || die "cannot enter project root $ROOT_ARG"
 if [ -z "$LAKEFILE" ]; then
     LAKEFILE="$ROOT/lakefile.toml"
     [ -f "$ROOT/lakefile.lean" ] && die "$ROOT has a lakefile.lean; this script reads lakefile.toml only"
@@ -180,11 +193,28 @@ elif isinstance(lean_options, list):
 else:
     die("leanOptions must be a table or an array")
 
-for lib in cfg.get("lean_lib", []):
-    for key in ("leanOptions", "moreLeanArgs", "weakLeanArgs", "buildType"):
-        if key in lib:
-            die(f"[[lean_lib]] {lib.get('name')!r} sets {key}; this script applies "
-                "package-level settings only and would diverge from the build")
+def refuse_loaders(where, table):
+    # LeanConfig fields that change what lean loads while elaborating.
+    for key in ("plugins", "dynlibs"):
+        if table.get(key):
+            die(f"{where} sets {key}; the build passes them to lean (--plugin or "
+                "--load-dynlib) and this script does not")
+    if table.get("precompileImports", False) is not False:
+        die(f"{where} sets precompileImports; the build then loads the imports as "
+            "native libraries and this script does not")
+
+
+refuse_loaders("the package", cfg)
+for kind in ("lean_lib", "lean_exe"):  # both extend Lake's LeanConfig
+    targets = cfg.get(kind, [])
+    if not isinstance(targets, list) or not all(isinstance(t, dict) for t in targets):
+        die(f"{kind} must be an array of tables ([[{kind}]])")
+    for lib in targets:
+        for key in ("leanOptions", "moreLeanArgs", "weakLeanArgs", "buildType"):
+            if key in lib:
+                die(f"[[{kind}]] {lib.get('name')!r} sets {key}; this script applies "
+                    "package-level settings only and would diverge from the build")
+        refuse_loaders(f"[[{kind}]] {lib.get('name')!r}", lib)
 
 
 def string_list(key):
