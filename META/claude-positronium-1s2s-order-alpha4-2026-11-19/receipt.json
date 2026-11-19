@@ -1,0 +1,330 @@
+{
+  "task": "claude-positronium-1s2s-order-alpha4-2026-11-19",
+  "author": "Claude Code worker (Opus 5.5)",
+  "session_id": "1062",
+  "branch": "claude/positronium-1s2s-order-alpha4-2026-11-19",
+  "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+  "toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "files": [
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "sha256": "2022c78d3b1a7ce2133b7ddf170655f31e160111d0b4a2afcc5e0bf3045d7306",
+      "lines": 661
+    },
+    {
+      "path": "META/claude-positronium-1s2s-order-alpha4-2026-11-19/breit_crosscheck.py",
+      "sha256": "505b5eebe1b2a2cdb870275863ff4befb8a67f31e8c0d1fdf07355cf0661d49e",
+      "lines": 102
+    },
+    {
+      "path": "META/claude-positronium-1s2s-order-alpha4-2026-11-19/breit_crosscheck.out",
+      "sha256": "35fcf28533f479980b1c70b847be454637483b15591306689f0eb8ddf192ed12",
+      "lines": 13
+    }
+  ],
+  "checks": [
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-positronium-1s2s-order-alpha4-2026-11-19 PhysProof/Validation/ParticlePhysics/PositroniumOrderAlphaFour.lean",
+      "exit_code": 0,
+      "output_tail": "'PhysProof.positronium_alpha4_residual_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.positroniumOrderAlpha4Test_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.positronium_alpha4_not_consistent_at_1e6' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-positronium-1s2s-order-alpha4-2026-11-19 .scratch-work/AxiomsAudit.lean  (imports the module via --olean overlay; #print axioms for all 37 declarations)",
+      "exit_code": 0,
+      "output_tail": "'PhysProof.positronium_alpha4_gap_vs_cited_higher_orders' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.positroniumGroundHfsAlpha4_Hz' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.positronium_ground_hfs_alpha4_matches_derived' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.instTestablePredictionPositroniumOrderAlpha4Test' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-positronium-1s2s-order-alpha4-2026-11-19 .scratch-work/MutantControls.lean  (six false-claim mutants; must fail)",
+      "exit_code": 1,
+      "output_tail": ".scratch-work/MutantControls.lean:8:78: error: unsolved goals\n⊢ False\n.scratch-work/MutantControls.lean:17:86: error: unsolved goals\n⊢ False\n.scratch-work/MutantControls.lean:23:86: error: unsolved goals\n⊢ False\n.scratch-work/MutantControls.lean:32:96: error: unsolved goals\n⊢ False\n.scratch-work/MutantControls.lean:43:34: error: unsolved goals\n⊢ False\n.scratch-work/MutantControls.lean:53:71: error: unsolved goals\n⊢ False"
+    },
+    {
+      "command": "python3 -I META/claude-positronium-1s2s-order-alpha4-2026-11-19/breit_crosscheck.py",
+      "exit_code": 0,
+      "output_tail": "naive/alpha4 residual ratio = 55.1963153515826\nground hfs (7/12) m a^4/h [GHz] = 204.3866303543476\nCMY 1999 eq. (97) total theory 1233607222.18 MHz: minus nu4 = -1507.34082198143 MHz; datum minus it = -5.7799999713897705 MHz\nALL ROWS OK"
+    }
+  ],
+  "axioms": {
+    "positroniumSAlpha4Aver": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumSAlpha4Hfs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumSAlpha4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumSAlpha4_closed_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumBreitKinetic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumBreitDarwin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumBreitOrbitOrbit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumAnnihilationAver": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumFermiContactHfs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumAnnihilationHfs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumSAlpha4_breit_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumAnnihilationLevel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positronium_annihilation_triplet_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumMAlpha4_Hz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumMAlpha5_Hz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumAlpha4Shift_1s_2s": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumPrediction_1s_2s_alpha4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumAlpha4_coefficient_1s_2s": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumMAlpha_scales": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumPrediction_1s_2s_alpha4_matches_derived": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumPrediction_1s_2s_alpha4_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positronium_alpha4_residual_bracket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positronium_alpha4_tolerance_below_next_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positronium_alpha4_band_lock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PositroniumOrderAlpha4Test": [],
+    "positroniumOrderAlpha4Test_consistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positronium_alpha4_consistent_at_hydrogen_tolerance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positronium_alpha4_rescues_hydrogen_tolerance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positronium_alpha4_not_consistent_at_1e6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positronium_alpha4_at_1e6_refuted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumPrediction_1s_2s_alpha4_noAnnihilation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positronium_alpha4_without_annihilation_refuted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positronium_1s_2s_theory_cmy1999_Hz": [
+      "propext",
+      "Quot.sound"
+    ],
+    "positronium_alpha4_gap_vs_cited_higher_orders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positroniumGroundHfsAlpha4_Hz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "positronium_ground_hfs_alpha4_matches_derived": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "instTestablePredictionPositroniumOrderAlpha4Test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "controls": [
+    {
+      "name": "M1 flip the 1e-6 refutation into consistency",
+      "kind": "mutant (scratch, not committed)",
+      "expected": "fails: the datum lies outside nu4(1 +- 1e-6)",
+      "observed": "error: unsolved goals ⊢ False (line 8)"
+    },
+    {
+      "name": "M2 transcription slip 11/64 -> 11/32 at n = 1 triplet",
+      "kind": "mutant",
+      "expected": "fails",
+      "observed": "error: unsolved goals ⊢ False (line 17)"
+    },
+    {
+      "name": "M3 residual sign flipped (0 < datum - nu4)",
+      "kind": "mutant",
+      "expected": "fails",
+      "observed": "error: unsolved goals ⊢ False (line 23)"
+    },
+    {
+      "name": "M4 no-annihilation prediction claimed consistent at bohrTolerance",
+      "kind": "mutant",
+      "expected": "fails",
+      "observed": "error: unsolved goals ⊢ False (line 32)"
+    },
+    {
+      "name": "M5 orbit-orbit term dropped from the Breit decomposition (n = 1)",
+      "kind": "mutant",
+      "expected": "fails",
+      "observed": "error: unsolved goals ⊢ False (line 43)"
+    },
+    {
+      "name": "M6 naive Bohr value claimed consistent at the registry tolerance 2e-6",
+      "kind": "mutant",
+      "expected": "fails",
+      "observed": "error: unsolved goals ⊢ False (line 53)"
+    },
+    {
+      "name": "positronium_alpha4_not_consistent_at_1e6",
+      "kind": "in-file refutation (exact derived band)",
+      "expected": "datum outside nu4(1 +- 1e-6)",
+      "observed": "proved; band lower edge exceeds datum upper edge by 276 MHz (86 sigma)"
+    },
+    {
+      "name": "positronium_alpha4_without_annihilation_refuted",
+      "kind": "in-file control refutation",
+      "expected": "dropping annihilation fails bohrTolerance",
+      "observed": "proved; nu_noann = nu4 + (7/32) m a^4/h, lower band edge 41.1 GHz above datum upper edge"
+    }
+  ],
+  "declarations": [
+    "positroniumSAlpha4Aver",
+    "positroniumSAlpha4Hfs",
+    "positroniumSAlpha4",
+    "positroniumSAlpha4_closed_form",
+    "positroniumBreitKinetic",
+    "positroniumBreitDarwin",
+    "positroniumBreitOrbitOrbit",
+    "positroniumAnnihilationAver",
+    "positroniumFermiContactHfs",
+    "positroniumAnnihilationHfs",
+    "positroniumSAlpha4_breit_decomposition",
+    "positroniumAnnihilationLevel",
+    "positronium_annihilation_triplet_only",
+    "positroniumMAlpha4_Hz",
+    "positroniumMAlpha5_Hz",
+    "positroniumAlpha4Shift_1s_2s",
+    "positroniumPrediction_1s_2s_alpha4",
+    "positroniumAlpha4_coefficient_1s_2s",
+    "positroniumMAlpha_scales",
+    "positroniumPrediction_1s_2s_alpha4_matches_derived",
+    "positroniumPrediction_1s_2s_alpha4_eq",
+    "positronium_alpha4_residual_bracket",
+    "positronium_alpha4_tolerance_below_next_order",
+    "positronium_alpha4_band_lock",
+    "PositroniumOrderAlpha4Test",
+    "positroniumOrderAlpha4Test_consistent",
+    "positronium_alpha4_consistent_at_hydrogen_tolerance",
+    "positronium_alpha4_rescues_hydrogen_tolerance",
+    "positronium_alpha4_not_consistent_at_1e6",
+    "positronium_alpha4_at_1e6_refuted",
+    "positroniumPrediction_1s_2s_alpha4_noAnnihilation",
+    "positronium_alpha4_without_annihilation_refuted",
+    "positronium_1s_2s_theory_cmy1999_Hz",
+    "positronium_alpha4_gap_vs_cited_higher_orders",
+    "positroniumGroundHfsAlpha4_Hz",
+    "positronium_ground_hfs_alpha4_matches_derived",
+    "instTestablePredictionPositroniumOrderAlpha4Test"
+  ],
+  "root_import": "PhysProof.Validation.ParticlePhysics.PositroniumOrderAlphaFour",
+  "limitations": [
+    "The O(m alpha^4) S-state level formula is cited from Czarnecki, Melnikov & Yelkhovsky, Phys. Rev. A 59, 4316 (1999), arXiv:hep-ph/9901394v2, eqs. (91)-(93), read in this run; it is not derived from QED or from the Breit Hamiltonian in Lean.",
+    "Attribution corrected: the work item named Fulton & Martin, Phys. Rev. 95, 811 (1954). Its APS abstract (read) describes the alpha^3 Ry (order m alpha^5) corrections to the n = 2 levels; its full text was not read and it is not used as the source. It is listed in REFERENCES with that note.",
+    "The six Breit-Pauli/annihilation contributions enter as rational functions of n whose values were checked outside the kernel against exact Coulomb integrals for n = 1..6 only (breit_crosscheck.py); the operator forms are standard physics, neither derived nor source-checked here. The kernel checks only that they sum to the cited formula for every n.",
+    "Inputs: R inf c is the repo's CODATA-2018 rydbergFrequency and alpha the CODATA-2022 alpha_inverse_codata2022; using the CODATA-2022 R inf c would lower nu4 by about 0.3 kHz (2.5e-13). No input uncertainty is propagated (alpha's moves the shift by about 25 Hz).",
+    "The CMY total theory value 1 233 607 222.18(58) MHz (eq. 97) is cited and was computed with older R inf c and alpha (about 0.05 MHz mismatch against this module's inputs).",
+    "HydrogenLikeLadderTest's docstrings (lines ~235 and ~845-856) still say positronium's O(alpha^2) structure is 'cited, not derived'. That remains accurate for the formula; this worker did not edit that file (not an owned path). The integrator may wish to add a pointer to this module there.",
+    "The @experiment row reuses the existing record positronium_1s_2s_fee1993 under a new row name; benchmark counts that key on lean_def alone could count the Fee datum twice."
+  ],
+  "uncertainty": "Low for the kernel statements (exact rational arithmetic, clean axioms, six mutants fail at goal False). Moderate for the physics attribution of the formula: two independent routes agree (CMY 1999 text and an outside-kernel Breit expectation-value computation for n = 1..6), but neither is derived in Lean and the operator forms are taken as standard. The residual's attribution to O(m alpha^5) and higher terms rests on the cited CMY total, not on a computation here.",
+  "events_emitted": 8
+}
