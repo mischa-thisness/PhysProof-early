@@ -6,10 +6,10 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: superconductor_test, condensed_matter_classics_test
-desc: Evaluates the local London penetration depth λ_L² = m_e/(μ₀ n e²) of free-electron aluminium exactly (CODATA 2022 m_e and μ₀, SI-exact e, n = 18.06×10²⁸ m⁻³ from Ashcroft–Mermin Table 1.1) and proves λ_L lies in (12.504, 12.505) nm, below the cited [30, 70] nm band of LondonPenetrationAlTest and below the recorded 50 ± 5 nm. The miss holds for every electron density of at least 3.2×10²⁸ m⁻³ and fails at 3.1×10²⁸ m⁻³. Pippard's extreme-anomalous cube law λ³ = c·ξ₀·λ_L² is then stated for every ξ₀ in the coherence-length interval [1500, 1700] nm and every coefficient c between the specular value (8/9)³·√3/(2π) and the diffuse value √3/(2π): every real λ solving it lies in [35.6, 42] nm, inside [30, 70] and below 45 nm. Such a λ exists and is unique.
+desc: Evaluates the local London penetration depth λ_L² = m_e/(μ₀ n e²) of free-electron aluminium exactly (CODATA 2022 m_e and μ₀, SI-exact e, n = 18.06×10²⁸ m⁻³ from Ashcroft–Mermin Table 1.1) and proves λ_L lies in (12.504, 12.505) nm, below the cited [30, 70] nm band of LondonPenetrationAlTest and below the recorded 50 ± 5 nm. The miss holds for every electron density of at least 3.2×10²⁸ m⁻³ and fails at 3.1×10²⁸ m⁻³. Pippard's extreme-anomalous cube law λ³ = c·ξ₀·λ_L² is then stated for every ξ₀ in the coherence-length interval [1500, 1700] nm and every coefficient c between the specular value (8/9)³·√3/(2π) and the diffuse value √3/(2π): every real λ solving it lies in [35.6, 42] nm, inside [30, 70] and below 45 nm. Such a λ exists and is unique. The two coefficients are derived, not quoted: the improper integrals ∫₀^∞ x/(x³+1) dx = 2π/(3√3) and ∫₀^∞ ln(1+x⁻³) dx = 2π/√3 are proved, so the cited Reuter–Sondheimer specular and diffuse depth formulas, applied to the cited large-q Pippard kernel tail 3π/(4ξ₀λ_L²q), give exactly these cube laws.
 relevance: The [30, 70] nm band of LondonPenetrationAlTest is cited and the aluminium coherence length had been used only beside a literal λ_L = 16 nm. This module shows that the local free-electron formula cannot supply the band. Pippard's nonlocal correction, fed the in-tree coherence-length measurement, does land in it. Nonlocality is load-bearing for the band claim. The prediction stays below the recorded 1σ interval [45, 55] nm, and theorems below show that this residual depends on the coefficient and on the λ_L input.
-diffRationale: Exact rational arithmetic on cited inputs; √3 and π enter through rational brackets (Mathlib's six-digit π bounds); cube roots are avoided by stating every Pippard result on the cube and using the strict monotonicity of x ↦ x³.
-ref: A. B. Pippard, Proc. R. Soc. Lond. A 216, 547 (1953), doi:10.1098/rspa.1953.0040; N. W. Ashcroft & N. D. Mermin, Solid State Physics (1976), Table 1.1; G. E. H. Reuter & E. H. Sondheimer, Proc. R. Soc. Lond. A 195, 336 (1948), doi:10.1098/rspa.1948.0123; J. Gao, PhD thesis, Caltech (2008), doi:10.7907/RAT0-VM75
+diffRationale: Exact rational arithmetic on cited inputs; √3 and π enter through rational brackets (Mathlib's six-digit π bounds); cube roots are avoided by stating every Pippard result on the cube and using the strict monotonicity of x ↦ x³. The two integral constants come from one shared log/arctan antiderivative and Mathlib's improper-integral fundamental theorem, plus the scaling substitution q = kx.
+ref: A. B. Pippard, Proc. R. Soc. Lond. A 216, 547 (1953), doi:10.1098/rspa.1953.0040; N. W. Ashcroft & N. D. Mermin, Solid State Physics (1976), Table 1.1; G. E. H. Reuter & E. H. Sondheimer, Proc. R. Soc. Lond. A 195, 336 (1948); J. Gao, The Physics of Superconducting Microwave Resonators, PhD thesis, California Institute of Technology (2008)
 -/
 
 /- PLAIN
@@ -25,7 +25,7 @@ accounts for that averaging. Fed the measured pair size, it gives 36 to 42 nanom
 depending on how electrons bounce off the surface. That lands inside the band, though still a
 little below the recorded value.
 confidence: 80
-breaks: The London formula, the Pippard cube law and the surface-scattering coefficients are quoted, not derived from BCS theory here. The file proves the arithmetic: where those formulas land on cited inputs. It does not explain the remaining gap to 50 nm.
+breaks: The London formula, Pippard's kernel and the two surface-scattering depth formulas are quoted, not derived from BCS theory here. The file proves the integrals those formulas need and where they land on cited inputs. It does not explain the remaining gap to 50 nm.
 -/
 
 import PhysProof.Validation.CondensedMatter.SuperconductorTest
@@ -34,6 +34,10 @@ import PhysProof.Util.AssertPureKernel
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
 /-!
 # Aluminium penetration depth: local London misses, Pippard's nonlocal limit lands
@@ -51,23 +55,26 @@ the recorded 1σ interval `[45, 55] nm`.
   is this formula. `londonDepthNm n` is `√(10¹⁸ λ_L²)`, the depth in nanometres.
 * **Pippard, extreme anomalous limit.** When the coherence length is much longer than the
   penetration depth, the field-current kernel can be replaced by its large-`q` tail
-  `K(q) = K∞ / q` with `K∞ = 3π / (4 ξ₀ λ_L²)`. The tail comes from Pippard's kernel
-  `3 e^{-r/ξ} r̂ r̂ / (4π ξ₀ r²)`, Pippard (1953), Eq. (1.35) of Arovas's lecture notes
-  (UCSD Physics 239, 2014). Two surface conventions then give
-  `λ³ = c · ξ₀ · λ_L²`:
-  - diffuse electron scattering: `λ = π / ∫₀^∞ ln(1 + K(q)/q²) dq`
-    (Reuter & Sondheimer 1948; Gao 2008, Eqs. 2.36, 2.39 and 2.44). With
-    `∫₀^∞ ln(1 + x⁻³) dx = 2π/√3` this gives `c = √3/(2π)` (`pippardDiffuseCoeff`);
-  - specular reflection: `λ = (2/π) ∫₀^∞ dq / (q² + K(q))` (Gao 2008, Eq. 2.35). With
-    `∫₀^∞ x dx / (x³ + 1) = 2π/(3√3)` this gives `c = (8/9)³ · √3/(2π)`
-    (`pippardSpecularCoeff`).
+  `K(q) = K∞ / q` with `K∞ = 3π / (4 ξ₀ λ_L²)` (`pippardTail`). The tail comes from
+  Pippard's kernel `3 e^{-r/ξ} r̂ r̂ / (4π ξ₀ r²)`, Pippard (1953), Eq. (1.35) of Arovas's
+  lecture notes (UCSD Physics 239, 2014); it is cited here. Two surface conventions then
+  give `λ³ = c · ξ₀ · λ_L²`:
+  - diffuse electron scattering: `λ = π / ∫₀^∞ ln(1 + K(q)/q²) dq` (`diffuseDepth`;
+    Reuter & Sondheimer 1948, as quoted in Gao 2008, Eqs. 2.36 and 2.39). With
+    `∫₀^∞ ln(1 + x⁻³) dx = 2π/√3` (proved: `integral_log_one_add_inv_cube`) this gives
+    `c = √3/(2π)` (`pippardDiffuseCoeff`; proved: `diffuseDepth_pippardTail_cube`);
+  - specular reflection: `λ = (2/π) ∫₀^∞ dq / (q² + K(q))` (`specularDepth`; Gao 2008,
+    Eq. 2.35). With `∫₀^∞ x dx / (x³ + 1) = 2π/(3√3)` (proved:
+    `integral_x_div_cube_add_one`) this gives `c = (8/9)³ · √3/(2π)`
+    (`pippardSpecularCoeff`; proved: `specularDepth_pippardTail_cube`).
   The diffuse value `(√3/(2π))^{1/3} = (3/(4π²))^{1/6}` is the coefficient that Arovas's
-  notes attribute to Pippard (1953).
+  notes attribute to Pippard (1953), and Gao's Eq. 2.44 is the same diffuse result.
 
 **Correction to the scouting note.** The work item called `√3/(2π)` the specular
 coefficient and said diffuse scattering multiplies the depth by `9/8`, giving about 46 nm.
 The formulas above give the reverse. `√3/(2π)` is the diffuse coefficient and specular
-reflection multiplies the depth by `8/9` (`specular_eq_eight_ninths_diffuse`). The 46 nm
+reflection multiplies the depth by `8/9` (`specularDepth_eq_eight_ninths_diffuseDepth`,
+proved from the two depth formulas). The 46 nm
 figure applies the `9/8` twice. `ninthEighths_variant_enters_measurement` records where
 that variant would land.
 
@@ -111,11 +118,26 @@ that variant would land.
 * `pippard_regime_selfconsistent`: `λ / ξ₀ < 0.03`. The output satisfies the
   `λ ≪ ξ₀` condition that the extreme-anomalous limit assumes. This is a consistency
   check, not an error bound.
-* `diffuse_cube_law`, `specular_cube_law`: the algebra from the cited integral constants
-  and `k³ = K∞ = 3π/(4 ξ₀ λ_L²)` to the two coefficients. If `λ = π / (k · 2π/√3)`
+* `diffuse_cube_law`, `specular_cube_law`: the algebra from the integral constants and
+  `k³ = K∞ = 3π/(4 ξ₀ λ_L²)` to the two coefficients. If `λ = π / (k · 2π/√3)`
   (diffuse) or `λ = (2/π)(2π/(3√3)) / k` (specular), then `λ³ = c ξ₀ λ_L²` with the
   stated `c`.
 * `specular_eq_eight_ninths_diffuse`: the specular solution is `8/9` of the diffuse one.
+* `integral_x_div_cube_add_one`: `∫₀^∞ x / (x³ + 1) dx = 2π / (3√3)`, and
+  `integral_log_one_add_inv_cube`: `∫₀^∞ ln(1 + x⁻³) dx = 2π / √3`. Both come from the
+  antiderivatives `specAnti` and `diffAnti` (built on `log(x + 1)`, `log(x² − x + 1)` and
+  `arctan((2x − 1)/√3)`) and `integral_Ioi_of_hasDerivAt_of_nonneg`.
+* `integral_specular_tail`, `integral_diffuse_tail`: for every `k > 0`, the two depth
+  integrals of the tail `k³/q` equal `(2π/(3√3))/k` and `k · 2π/√3` (substitution
+  `q = k x`).
+* `specularDepth_pippardTail_cube`, `diffuseDepth_pippardTail_cube`: for every `ξ > 0` and
+  `L > 0`, the specular and diffuse depths of `pippardTail ξ L` satisfy
+  `λ³ = pippardSpecularCoeff · ξ · L` and `λ³ = pippardDiffuseCoeff · ξ · L`.
+  `specularDepth_eq_eight_ninths_diffuseDepth`: specular depth `= (8/9) ·` diffuse depth.
+* `aluminumDiffuseDepth_mem`, `aluminumSpecularDepth_mem`: for every `ξ₀` in the
+  coherence-length interval, the diffuse depth of the aluminium tail lies in `[40, 42] nm`
+  and the specular depth in `[35.6, 37.3] nm`, each inside the `[30, 70]` band and outside
+  the recorded 1σ interval.
 
 ## Controls (proved, so the conclusions above are not automatic)
 
@@ -136,16 +158,17 @@ that variant would land.
 
 ## What is not proved
 
-* None of the formulas is derived from BCS theory here: not the London equation, not
-  Pippard's kernel and its large-`q` tail `K∞ = 3π/(4 ξ₀ λ_L²)`, not the
-  Reuter–Sondheimer boundary formulas, and not the extreme-anomalous replacement of `K(q)`
-  by its tail. The two integral constants `2π/√3` and `2π/(3√3)` are cited
-  (Gao 2008 states the first). Both were checked numerically in this run, together with
-  the large-`q` limit of Pippard's kernel. Neither is proved in Lean, and neither is the
-  substitution `q = k x` that brings them in.
+* None of the physical formulas is derived from BCS theory here: not the London
+  equation, not Pippard's kernel or its large-`q` tail `K∞ = 3π/(4 ξ₀ λ_L²)`, not the
+  Reuter–Sondheimer specular and diffuse depth formulas (`specularDepth` and
+  `diffuseDepth` are those formulas as definitions), and not the extreme-anomalous
+  replacement of the full kernel by its tail at every `q`. The depth of the full Pippard
+  kernel is not computed. The large-`q` limit of Pippard's kernel was checked numerically
+  in this run and is not proved in Lean. The integrals and the substitution that turn
+  these formulas into the coefficients are proved.
 * Pippard's 1953 paper was not readable in this run (HTTP 403). The coefficient is
   attributed to it through Arovas's lecture notes. The diffuse/specular assignment rests
-  on the formulas quoted from Gao (2008), not on the primary paper.
+  on the depth formulas as quoted in Gao (2008), not on the primary paper.
 * Partially specular surfaces are not treated. `pippard_depth_mem` covers every
   coefficient between the two pure conventions, but this file does not prove that a
   partially specular surface yields such a coefficient.
@@ -318,11 +341,13 @@ theorem pi_lt_rat : Real.pi < 3141593 / 10 ^ 6 := by
   linarith
 
 /-- **Diffuse-scattering coefficient** of Pippard's extreme-anomalous cube law,
-`√3 / (2π)`; `λ³ = (√3/(2π)) ξ₀ λ_L²` (cited; see the module header). -/
+`√3 / (2π)`: `λ³ = (√3/(2π)) ξ₀ λ_L²`. `diffuseDepth_pippardTail_cube` below derives it from
+the cited diffuse depth formula and kernel tail. -/
 noncomputable def pippardDiffuseCoeff : ℝ := Real.sqrt 3 / (2 * Real.pi)
 
 /-- **Specular-reflection coefficient** of the extreme-anomalous cube law,
-`(8/9)³ · √3/(2π)` (cited; see the module header). -/
+`(8/9)³ · √3/(2π)`. `specularDepth_pippardTail_cube` below derives it from the cited
+specular depth formula and kernel tail. -/
 noncomputable def pippardSpecularCoeff : ℝ := (8 / 9) ^ 3 * pippardDiffuseCoeff
 
 theorem pippardDiffuseCoeff_bracket :
@@ -524,7 +549,8 @@ theorem pippard_regime_selfconsistent {c ξ lam : ℝ}
 
 /-- **Diffuse cube law from its integral constant.** Whenever `k³ · 4 ξ L = 3π` (that is,
 `k³ = K∞ = 3π / (4 ξ L)`, the kernel-tail constant), the diffuse value
-`λ = π / (k · 2π/√3)`, where `2π/√3 = ∫₀^∞ ln(1 + x⁻³) dx` (cited), satisfies
+`λ = π / (k · 2π/√3)`, where `2π/√3 = ∫₀^∞ ln(1 + x⁻³) dx`
+(`integral_log_one_add_inv_cube`), satisfies
 `λ³ = (√3/(2π)) ξ L`. The hypothesis forces `k ≠ 0`; no sign condition is needed. -/
 theorem diffuse_cube_law {ξ L k : ℝ} (hK : k ^ 3 * (4 * ξ * L) = 3 * Real.pi) :
     (Real.pi / (k * (2 * Real.pi / Real.sqrt 3))) ^ 3 = pippardDiffuseCoeff * ξ * L := by
@@ -540,7 +566,7 @@ theorem diffuse_cube_law {ξ L k : ℝ} (hK : k ^ 3 * (4 * ξ * L) = 3 * Real.pi
 
 /-- **Specular cube law from its integral constant.** Whenever `k³ · 4 ξ L = 3π`, the
 specular value `λ = (2/π) · (2π/(3√3)) / k`, where `2π/(3√3) = ∫₀^∞ x dx / (x³ + 1)`
-(cited), satisfies `λ³ = (8/9)³ (√3/(2π)) ξ L`. -/
+(`integral_x_div_cube_add_one`), satisfies `λ³ = (8/9)³ (√3/(2π)) ξ L`. -/
 theorem specular_cube_law {ξ L k : ℝ} (hK : k ^ 3 * (4 * ξ * L) = 3 * Real.pi) :
     (2 / Real.pi * (2 * Real.pi / (3 * Real.sqrt 3)) / k) ^ 3 =
       pippardSpecularCoeff * ξ * L := by
@@ -553,6 +579,380 @@ theorem specular_cube_law {ξ L k : ℝ} (hK : k ^ 3 * (4 * ξ * L) = 3 * Real.p
   unfold pippardSpecularCoeff pippardDiffuseCoeff
   field_simp
   linear_combination (-13824 * k ^ 3 * ξ * L * (Real.sqrt 3 ^ 2 + 3)) * hs - 31104 * hK
+
+/-! ## The two integral constants, and the depths of the kernel tail
+
+The specular and diffuse penetration depths of a transverse kernel `K` are taken in the
+Reuter–Sondheimer form (Gao 2008, Eqs. 2.35, 2.36 and 2.39; cited, not derived here):
+`specularDepth K = (2/π) ∫₀^∞ dq / (q² + K(q))` and
+`diffuseDepth K = π / ∫₀^∞ ln(1 + K(q)/q²) dq`. For the extreme-anomalous tail
+`K(q) = 3π / (4 ξ L q)` (`pippardTail`) both integrals are evaluated below, so the two cube
+coefficients are derived from those formulas instead of quoted. -/
+
+section TailIntegrals
+
+open Filter Topology MeasureTheory Set
+
+/-- `x² − x + 1 > 0` for every real `x`. -/
+theorem quad_pos (x : ℝ) : 0 < x ^ 2 - x + 1 := by nlinarith [sq_nonneg (x - 1 / 2)]
+
+theorem sqrt3_sq : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+
+theorem sqrt3_pos : 0 < Real.sqrt 3 := by positivity
+
+/-- The arctangent part of both antiderivatives. -/
+noncomputable def atanPart (x : ℝ) : ℝ := Real.arctan ((2 * x - 1) / Real.sqrt 3)
+
+/-- The logarithmic part `log(x² − x + 1) − 2 log(x + 1)`. -/
+noncomputable def logPart (x : ℝ) : ℝ := Real.log (x ^ 2 - x + 1) - 2 * Real.log (x + 1)
+
+theorem atanPart_zero : atanPart 0 = -(Real.pi / 6) := by
+  unfold atanPart
+  have : (2 * (0 : ℝ) - 1) / Real.sqrt 3 = -(Real.sqrt 3)⁻¹ := by
+    rw [neg_inv]; field_simp; ring
+  rw [this, Real.arctan_neg, Real.arctan_inv_sqrt_three]
+
+theorem logPart_zero : logPart 0 = 0 := by
+  unfold logPart; norm_num
+
+theorem atanPart_tendsto : Tendsto atanPart atTop (𝓝 (Real.pi / 2)) := by
+  have h1 : Tendsto (fun x : ℝ => (2 * x - 1) / Real.sqrt 3) atTop atTop := by
+    apply Tendsto.atTop_div_const sqrt3_pos
+    have : Tendsto (fun x : ℝ => 2 * x) atTop atTop := tendsto_id.const_mul_atTop two_pos
+    simpa [sub_eq_add_neg] using tendsto_atTop_add_const_right atTop (-1) this
+  exact (Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds).comp h1
+
+theorem logPart_tendsto : Tendsto logPart atTop (𝓝 0) := by
+  have ht : Tendsto (fun x : ℝ => x⁻¹) atTop (𝓝 0) := tendsto_inv_atTop_zero
+  have hr : Tendsto (fun x : ℝ => (1 - x⁻¹ + x⁻¹ ^ 2) / (1 + x⁻¹) ^ 2) atTop
+      (𝓝 ((1 - 0 + 0 ^ 2) / (1 + 0) ^ 2)) :=
+    ((tendsto_const_nhds.sub ht).add (ht.pow 2)).div
+      ((tendsto_const_nhds.add ht).pow 2) (by norm_num)
+  have h1 : ((1 : ℝ) - 0 + 0 ^ 2) / (1 + 0) ^ 2 = 1 := by norm_num
+  rw [h1] at hr
+  have hlog := (Real.continuousAt_log one_ne_zero).tendsto.comp hr
+  rw [Real.log_one] at hlog
+  refine hlog.congr' ?_
+  filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
+  have hx1 : 0 < x + 1 := by linarith
+  have hq := quad_pos x
+  unfold logPart
+  have hratio : (1 - x⁻¹ + x⁻¹ ^ 2) / (1 + x⁻¹) ^ 2 = (x ^ 2 - x + 1) / (x + 1) ^ 2 := by
+    field_simp
+  simp only [Function.comp]
+  rw [hratio, Real.log_div hq.ne' (by positivity), Real.log_pow]
+  push_cast
+  ring
+
+/-- Antiderivative of `x / (x³ + 1)`. -/
+noncomputable def specAnti (x : ℝ) : ℝ := logPart x / 6 + atanPart x / Real.sqrt 3
+
+theorem hasDerivAt_logLin (x : ℝ) (hx1 : x + 1 ≠ 0) :
+    HasDerivAt (fun y : ℝ => Real.log (y + 1)) (1 / (x + 1)) x :=
+  (((hasDerivAt_id' x).add_const 1).log hx1).congr_deriv (by simp)
+
+theorem hasDerivAt_logQuad (x : ℝ) :
+    HasDerivAt (fun y : ℝ => Real.log (y ^ 2 - y + 1)) ((2 * x - 1) / (x ^ 2 - x + 1)) x := by
+  have h1 : HasDerivAt (fun y : ℝ => y ^ 2 - y + 1) (2 * x - 1) x :=
+    (((hasDerivAt_pow 2 x).sub (hasDerivAt_id' x)).add_const 1).congr_deriv (by norm_num)
+  exact h1.log (quad_pos x).ne'
+
+theorem hasDerivAt_atanPart (x : ℝ) :
+    HasDerivAt atanPart (1 / (1 + ((2 * x - 1) / Real.sqrt 3) ^ 2) * (2 / Real.sqrt 3)) x :=
+  ((((hasDerivAt_id' x).const_mul 2).sub_const 1).div_const (Real.sqrt 3)).arctan.congr_deriv
+    (by ring)
+
+theorem atan_deriv_eq (x : ℝ) :
+    1 / (1 + ((2 * x - 1) / Real.sqrt 3) ^ 2) * (2 / Real.sqrt 3) / Real.sqrt 3 =
+      1 / (2 * (x ^ 2 - x + 1)) := by
+  have hs := sqrt3_sq
+  have hs0 := sqrt3_pos
+  have hq := quad_pos x
+  have key : 1 + ((2 * x - 1) / Real.sqrt 3) ^ 2 = 4 * (x ^ 2 - x + 1) / 3 := by
+    rw [div_pow, hs]; ring
+  have hq' : x ^ 2 - x + 1 ≠ 0 := hq.ne'
+  rw [key]
+  field_simp
+  linear_combination (-4 * (x ^ 2 - x + 1)⁻¹) * hs
+
+theorem specAnti_hasDerivAt (x : ℝ) (hx : 0 ≤ x) :
+    HasDerivAt specAnti (x / (x ^ 3 + 1)) x := by
+  have hx1 : x + 1 ≠ 0 := by positivity
+  have hq := quad_pos x
+  have h := (((hasDerivAt_logQuad x).sub ((hasDerivAt_logLin x hx1).const_mul 2)).div_const 6).add
+    ((hasDerivAt_atanPart x).div_const (Real.sqrt 3))
+  refine h.congr_deriv ?_
+  rw [atan_deriv_eq]
+  have hx3 : x ^ 3 + 1 = (x + 1) * (x ^ 2 - x + 1) := by ring
+  have hq' : x ^ 2 - x + 1 ≠ 0 := hq.ne'
+  have hqinv : (x ^ 2 - x + 1) * (x ^ 2 - x + 1)⁻¹ = 1 := mul_inv_cancel₀ hq'
+  rw [hx3]
+  field_simp
+  linear_combination 4 * hqinv
+
+/-- **`∫₀^∞ x / (x³ + 1) dx = 2π / (3√3)`.** -/
+theorem integral_x_div_cube_add_one :
+    ∫ x in Ioi (0 : ℝ), x / (x ^ 3 + 1) = 2 * Real.pi / (3 * Real.sqrt 3) := by
+  have hderiv : ∀ x ∈ Ici (0 : ℝ), HasDerivAt specAnti (x / (x ^ 3 + 1)) x :=
+    fun x hx => specAnti_hasDerivAt x hx
+  have hpos : ∀ x ∈ Ioi (0 : ℝ), 0 ≤ x / (x ^ 3 + 1) := by
+    intro x hx
+    have : (0 : ℝ) < x := hx
+    positivity
+  have hlim : Tendsto specAnti atTop (𝓝 (0 / 6 + Real.pi / 2 / Real.sqrt 3)) :=
+    (logPart_tendsto.div_const 6).add (atanPart_tendsto.div_const (Real.sqrt 3))
+  rw [integral_Ioi_of_hasDerivAt_of_nonneg' hderiv hpos hlim]
+  unfold specAnti
+  rw [logPart_zero, atanPart_zero]
+  have hs0 := sqrt3_pos
+  field_simp
+  ring
+
+/-- Antiderivative of `1 / (x³ + 1)`. -/
+noncomputable def diffG (x : ℝ) : ℝ := -logPart x / 6 + atanPart x / Real.sqrt 3
+
+theorem diffG_hasDerivAt (x : ℝ) (hx : 0 ≤ x) :
+    HasDerivAt diffG (1 / (x ^ 3 + 1)) x := by
+  have hx1 : x + 1 ≠ 0 := by positivity
+  have hq := quad_pos x
+  have h := ((((hasDerivAt_logQuad x).sub ((hasDerivAt_logLin x hx1).const_mul 2)).neg).div_const 6).add
+    ((hasDerivAt_atanPart x).div_const (Real.sqrt 3))
+  refine h.congr_deriv ?_
+  rw [atan_deriv_eq]
+  have hx3 : x ^ 3 + 1 = (x + 1) * (x ^ 2 - x + 1) := by ring
+  have hq' : x ^ 2 - x + 1 ≠ 0 := hq.ne'
+  have hqinv : (x ^ 2 - x + 1) * (x ^ 2 - x + 1)⁻¹ = 1 := mul_inv_cancel₀ hq'
+  rw [hx3]
+  field_simp
+  linear_combination (-4) * hqinv
+
+/-- Antiderivative of `log(1 + x⁻³)` on `(0, ∞)`. -/
+noncomputable def diffAnti (x : ℝ) : ℝ := x * Real.log (1 + (x ^ 3)⁻¹) + 3 * diffG x
+
+theorem diffAnti_hasDerivAt (x : ℝ) (hx : 0 < x) :
+    HasDerivAt diffAnti (Real.log (1 + (x ^ 3)⁻¹)) x := by
+  have hx3 : x ^ 3 ≠ 0 := by positivity
+  have hpos : 1 + (x ^ 3)⁻¹ ≠ 0 := by positivity
+  have hinv : HasDerivAt (fun y : ℝ => (y ^ 3)⁻¹) (-(3 * x ^ 2) / (x ^ 3) ^ 2) x :=
+    ((hasDerivAt_pow 3 x).fun_inv hx3).congr_deriv (by norm_num)
+  have hlog : HasDerivAt (fun y : ℝ => Real.log (1 + (y ^ 3)⁻¹))
+      (-(3 * x ^ 2) / (x ^ 3) ^ 2 / (1 + (x ^ 3)⁻¹)) x :=
+    (hinv.const_add 1).log hpos
+  have h := ((hasDerivAt_id' x).mul hlog).add ((diffG_hasDerivAt x hx.le).const_mul 3)
+  refine h.congr_deriv ?_
+  have hx1 : x ^ 3 + 1 ≠ 0 := by positivity
+  field_simp
+  ring
+
+theorem diffAnti_continuousWithinAt : ContinuousWithinAt diffAnti (Ici 0) 0 := by
+  have hA : ContinuousAt (fun y : ℝ => y * Real.log (y ^ 3 + 1) - 3 * (y * Real.log y)) 0 := by
+    have h1 : ContinuousAt (fun y : ℝ => y * Real.log (y ^ 3 + 1)) 0 :=
+      continuousAt_id.mul (ContinuousAt.log (by fun_prop) (by norm_num))
+    exact h1.sub (Real.continuous_mul_log.continuousAt.const_mul 3)
+  have hG : ContinuousAt (fun y : ℝ => 3 * diffG y) 0 :=
+    ((diffG_hasDerivAt 0 le_rfl).continuousAt).const_mul 3
+  have hsum := (hA.add hG).continuousWithinAt (s := Ici (0 : ℝ))
+  refine hsum.congr (fun y hy => ?_) ?_
+  · show diffAnti y = (y * Real.log (y ^ 3 + 1) - 3 * (y * Real.log y)) + 3 * diffG y
+    unfold diffAnti
+    rcases (show (0 : ℝ) ≤ y from hy).eq_or_lt with h | h
+    · subst h; simp
+    · have hy3 : y ^ 3 ≠ 0 := by positivity
+      have : 1 + (y ^ 3)⁻¹ = (y ^ 3 + 1) / y ^ 3 := by field_simp
+      rw [this, Real.log_div (by positivity) hy3, Real.log_pow]
+      push_cast
+      ring
+  · unfold diffAnti; simp
+
+/-- The boundary term `x ln(1 + x⁻³)` vanishes at infinity: it is squeezed between `0` and
+`x⁻²` by `ln(1 + t) ≤ t`. -/
+theorem xlog_tendsto : Tendsto (fun x : ℝ => x * Real.log (1 + (x ^ 3)⁻¹)) atTop (𝓝 0) := by
+  have ht : Tendsto (fun x : ℝ => x⁻¹ ^ 2) atTop (𝓝 0) := by
+    simpa using (tendsto_inv_atTop_zero (𝕜 := ℝ)).pow 2
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds ht ?_ ?_
+  · filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
+    have : 0 ≤ Real.log (1 + (x ^ 3)⁻¹) := Real.log_nonneg (by
+      have : 0 ≤ (x ^ 3)⁻¹ := by positivity
+      linarith)
+    positivity
+  · filter_upwards [eventually_gt_atTop (0 : ℝ)] with x hx
+    have hl : Real.log (1 + (x ^ 3)⁻¹) ≤ (x ^ 3)⁻¹ := by
+      have := Real.log_le_sub_one_of_pos (show 0 < 1 + (x ^ 3)⁻¹ by positivity)
+      linarith
+    calc x * Real.log (1 + (x ^ 3)⁻¹) ≤ x * (x ^ 3)⁻¹ :=
+          mul_le_mul_of_nonneg_left hl hx.le
+      _ = x⁻¹ ^ 2 := by field_simp
+
+/-- **`∫₀^∞ log(1 + x⁻³) dx = 2π / √3`.** -/
+theorem integral_log_one_add_inv_cube :
+    ∫ x in Ioi (0 : ℝ), Real.log (1 + (x ^ 3)⁻¹) = 2 * Real.pi / Real.sqrt 3 := by
+  have hpos : ∀ x ∈ Ioi (0 : ℝ), 0 ≤ Real.log (1 + (x ^ 3)⁻¹) := by
+    intro x hx
+    have : (0 : ℝ) < x := hx
+    exact Real.log_nonneg (by have : 0 ≤ (x ^ 3)⁻¹ := by positivity
+                              linarith)
+  have hlimG : Tendsto diffG atTop (𝓝 (-0 / 6 + Real.pi / 2 / Real.sqrt 3)) :=
+    ((logPart_tendsto.neg).div_const 6).add (atanPart_tendsto.div_const (Real.sqrt 3))
+  have hlim : Tendsto diffAnti atTop (𝓝 (0 + 3 * (-0 / 6 + Real.pi / 2 / Real.sqrt 3))) :=
+    xlog_tendsto.add (hlimG.const_mul 3)
+  rw [integral_Ioi_of_hasDerivAt_of_nonneg diffAnti_continuousWithinAt
+    (fun x hx => diffAnti_hasDerivAt x hx) hpos hlim]
+  unfold diffAnti diffG
+  rw [logPart_zero, atanPart_zero]
+  have hs0 := sqrt3_pos
+  simp
+  field_simp
+  ring
+
+/-- **Specular-reflection penetration depth** of a transverse kernel `K`, in the
+Reuter–Sondheimer form `(2/π) ∫₀^∞ dq / (q² + K(q))` (Gao 2008, Eq. 2.35; cited, used here as
+the definition). -/
+noncomputable def specularDepth (K : ℝ → ℝ) : ℝ :=
+  2 / Real.pi * ∫ q in Ioi (0 : ℝ), 1 / (q ^ 2 + K q)
+
+/-- **Diffuse-scattering penetration depth** of a transverse kernel `K`, in the
+Reuter–Sondheimer form `π / ∫₀^∞ ln(1 + K(q)/q²) dq` (Gao 2008, Eqs. 2.36 and 2.39; cited,
+used here as the definition). -/
+noncomputable def diffuseDepth (K : ℝ → ℝ) : ℝ :=
+  Real.pi / ∫ q in Ioi (0 : ℝ), Real.log (1 + K q / q ^ 2)
+
+/-- The extreme-anomalous kernel tail `K(q) = 3π / (4 ξ L q)`: the large-`q` limit of
+Pippard's kernel with coherence length `ξ` and `L = λ_L²` (cited; checked numerically in
+this run, not proved). -/
+noncomputable def pippardTail (ξ L : ℝ) : ℝ → ℝ := fun q => 3 * Real.pi / (4 * ξ * L) / q
+
+/-- **The specular tail integral:** for every `k > 0`,
+`∫₀^∞ dq / (q² + k³/q) = (2π/(3√3)) / k` (substitution `q = k x`). -/
+theorem integral_specular_tail {k : ℝ} (hk : 0 < k) :
+    ∫ q in Ioi (0 : ℝ), 1 / (q ^ 2 + k ^ 3 / q) = 2 * Real.pi / (3 * Real.sqrt 3) / k := by
+  have hcomp := integral_comp_mul_left_Ioi (fun q : ℝ => 1 / (q ^ 2 + k ^ 3 / q)) 0 hk
+  rw [mul_zero, smul_eq_mul] at hcomp
+  have heq : ∫ x in Ioi (0 : ℝ), 1 / ((k * x) ^ 2 + k ^ 3 / (k * x)) =
+      ∫ x in Ioi (0 : ℝ), (k ^ 2)⁻¹ * (x / (x ^ 3 + 1)) := by
+    refine setIntegral_congr_fun measurableSet_Ioi (fun x hx => ?_)
+    have hx0 : (0 : ℝ) < x := hx
+    have : x ^ 3 + 1 ≠ 0 := by positivity
+    field_simp
+  rw [heq, integral_const_mul, integral_x_div_cube_add_one] at hcomp
+  have hk0 : k ≠ 0 := hk.ne'
+  set I := ∫ q in Ioi (0 : ℝ), 1 / (q ^ 2 + k ^ 3 / q)
+  calc I = k * (k⁻¹ * I) := by field_simp
+    _ = k * ((k ^ 2)⁻¹ * (2 * Real.pi / (3 * Real.sqrt 3))) := by rw [← hcomp]
+    _ = 2 * Real.pi / (3 * Real.sqrt 3) / k := by field_simp
+
+/-- **The diffuse tail integral:** for every `k > 0`,
+`∫₀^∞ ln(1 + (k³/q)/q²) dq = k · 2π/√3` (substitution `q = k x`). -/
+theorem integral_diffuse_tail {k : ℝ} (hk : 0 < k) :
+    ∫ q in Ioi (0 : ℝ), Real.log (1 + k ^ 3 / q / q ^ 2) = k * (2 * Real.pi / Real.sqrt 3) := by
+  have hcomp := integral_comp_mul_left_Ioi (fun q : ℝ => Real.log (1 + k ^ 3 / q / q ^ 2)) 0 hk
+  rw [mul_zero, smul_eq_mul] at hcomp
+  have heq : ∫ x in Ioi (0 : ℝ), Real.log (1 + k ^ 3 / (k * x) / (k * x) ^ 2) =
+      ∫ x in Ioi (0 : ℝ), Real.log (1 + (x ^ 3)⁻¹) := by
+    refine setIntegral_congr_fun measurableSet_Ioi (fun x hx => ?_)
+    have hx0 : (0 : ℝ) < x := hx
+    have hk0 : k ≠ 0 := hk.ne'
+    congr 2
+    field_simp
+  rw [heq, integral_log_one_add_inv_cube] at hcomp
+  have hk0 : k ≠ 0 := hk.ne'
+  set I := ∫ q in Ioi (0 : ℝ), Real.log (1 + k ^ 3 / q / q ^ 2)
+  calc I = k * (k⁻¹ * I) := by field_simp
+    _ = k * (2 * Real.pi / Real.sqrt 3) := by rw [← hcomp]
+
+theorem specularDepth_tail {k : ℝ} (hk : 0 < k) :
+    specularDepth (fun q => k ^ 3 / q) = 2 / Real.pi * (2 * Real.pi / (3 * Real.sqrt 3)) / k := by
+  unfold specularDepth
+  rw [integral_specular_tail hk]
+  ring
+
+theorem diffuseDepth_tail {k : ℝ} (hk : 0 < k) :
+    diffuseDepth (fun q => k ^ 3 / q) = Real.pi / (k * (2 * Real.pi / Real.sqrt 3)) := by
+  unfold diffuseDepth
+  rw [integral_diffuse_tail hk]
+
+/-- For `ξ > 0` and `L > 0`, the tail constant `3π/(4 ξ L)` has a positive real cube root
+`k`, so `pippardTail ξ L = k³/q` and `k³ · 4 ξ L = 3π`. -/
+theorem tail_cube_root {ξ L : ℝ} (hξ : 0 < ξ) (hL : 0 < L) :
+    ∃ k : ℝ, 0 < k ∧ pippardTail ξ L = (fun q => k ^ 3 / q) ∧
+      k ^ 3 * (4 * ξ * L) = 3 * Real.pi := by
+  have ha : 0 < 3 * Real.pi / (4 * ξ * L) := by positivity
+  refine ⟨(3 * Real.pi / (4 * ξ * L)) ^ ((3 : ℕ) : ℝ)⁻¹, Real.rpow_pos_of_pos ha _, ?_, ?_⟩
+  · rw [Real.rpow_inv_natCast_pow ha.le (by norm_num)]
+    rfl
+  · rw [Real.rpow_inv_natCast_pow ha.le (by norm_num)]
+    field_simp
+
+/-- **The specular coefficient, derived.** For every `ξ > 0` and `L > 0`, the specular depth
+of the Pippard tail satisfies `λ³ = (8/9)³ (√3/(2π)) ξ L`. -/
+theorem specularDepth_pippardTail_cube {ξ L : ℝ} (hξ : 0 < ξ) (hL : 0 < L) :
+    specularDepth (pippardTail ξ L) ^ 3 = pippardSpecularCoeff * ξ * L := by
+  obtain ⟨k, hk, hfun, hK⟩ := tail_cube_root hξ hL
+  rw [hfun, specularDepth_tail hk]
+  exact specular_cube_law hK
+
+/-- **The diffuse coefficient, derived.** For every `ξ > 0` and `L > 0`, the diffuse depth of
+the Pippard tail satisfies `λ³ = (√3/(2π)) ξ L`. -/
+theorem diffuseDepth_pippardTail_cube {ξ L : ℝ} (hξ : 0 < ξ) (hL : 0 < L) :
+    diffuseDepth (pippardTail ξ L) ^ 3 = pippardDiffuseCoeff * ξ * L := by
+  obtain ⟨k, hk, hfun, hK⟩ := tail_cube_root hξ hL
+  rw [hfun, diffuseDepth_tail hk]
+  exact diffuse_cube_law hK
+
+end TailIntegrals
+
+/-! ## Aluminium from the depth formulas -/
+
+/-- The diffuse depth of the extreme-anomalous tail for aluminium at coherence length `ξ`
+(nm), with the free-electron `λ_L²` at the cited density. -/
+noncomputable def aluminumDiffuseDepth (ξ : ℝ) : ℝ :=
+  diffuseDepth (pippardTail ξ (londonDepthSqNm aluminumElectronDensity))
+
+/-- The specular depth of the extreme-anomalous tail for aluminium at coherence length `ξ`
+(nm), with the free-electron `λ_L²` at the cited density. -/
+noncomputable def aluminumSpecularDepth (ξ : ℝ) : ℝ :=
+  specularDepth (pippardTail ξ (londonDepthSqNm aluminumElectronDensity))
+
+theorem londonDepthSqNm_pos : 0 < londonDepthSqNm aluminumElectronDensity := by
+  linarith [londonDepthSqNm_bracket.1]
+
+/-- **Aluminium, diffuse surface, from the depth formula.** For every `ξ₀` in the
+coherence-length interval `[1500, 1700] nm`, the diffuse depth of the extreme-anomalous tail
+lies in `[40, 42] nm`, inside the `[30, 70] nm` band, and outside the recorded 1σ interval
+`[45, 55] nm`. The cube coefficient is not an input here: `diffuseDepth_pippardTail_cube`
+derives it from the depth formula. -/
+theorem aluminumDiffuseDepth_mem {ξ : ℝ} (hξ : ξ ∈ aluminum_coherence_length.interval) :
+    (40 : ℝ) ≤ aluminumDiffuseDepth ξ ∧ aluminumDiffuseDepth ξ ≤ 42 ∧
+      aluminumDiffuseDepth ξ ∈
+        TestablePrediction.theoreticalBound (alpha := LondonPenetrationAlTest) ∧
+      aluminumDiffuseDepth ξ ∉ london_penetration_al.interval := by
+  have hξ0 : 0 < ξ := by linarith [(coherence_interval_bounds hξ).1]
+  have hrel := diffuseDepth_pippardTail_cube hξ0 londonDepthSqNm_pos
+  obtain ⟨h1, h2⟩ := pippardDiffuse_depth_mem hξ hrel
+  obtain ⟨hb, -, -, hn⟩ := pippard_in_band_below_measurement
+    ⟨pippardSpecularCoeff_le_diffuse, le_rfl⟩ hξ hrel
+  exact ⟨h1, h2, hb, hn⟩
+
+/-- **Aluminium, specular surface, from the depth formula.** For every `ξ₀` in the
+coherence-length interval, the specular depth of the extreme-anomalous tail lies in
+`[35.6, 37.3] nm`, inside the band, and outside the recorded 1σ interval. -/
+theorem aluminumSpecularDepth_mem {ξ : ℝ} (hξ : ξ ∈ aluminum_coherence_length.interval) :
+    (356 / 10 : ℝ) ≤ aluminumSpecularDepth ξ ∧ aluminumSpecularDepth ξ ≤ 373 / 10 ∧
+      aluminumSpecularDepth ξ ∈
+        TestablePrediction.theoreticalBound (alpha := LondonPenetrationAlTest) ∧
+      aluminumSpecularDepth ξ ∉ london_penetration_al.interval := by
+  have hξ0 : 0 < ξ := by linarith [(coherence_interval_bounds hξ).1]
+  have hrel := specularDepth_pippardTail_cube hξ0 londonDepthSqNm_pos
+  obtain ⟨h1, h2⟩ := pippardSpecular_depth_mem hξ hrel
+  obtain ⟨hb, -, -, hn⟩ := pippard_in_band_below_measurement
+    ⟨le_rfl, pippardSpecularCoeff_le_diffuse⟩ hξ hrel
+  exact ⟨h1, h2, hb, hn⟩
+
+/-- **Specular is `8/9` of diffuse**, for every positive `ξ` and `L`, now for the depths
+themselves: `specularDepth (pippardTail ξ L) = (8/9) · diffuseDepth (pippardTail ξ L)`. -/
+theorem specularDepth_eq_eight_ninths_diffuseDepth {ξ L : ℝ} (hξ : 0 < ξ) (hL : 0 < L) :
+    specularDepth (pippardTail ξ L) = 8 / 9 * diffuseDepth (pippardTail ξ L) :=
+  specular_eq_eight_ninths_diffuse (specularDepth_pippardTail_cube hξ hL)
+    (diffuseDepth_pippardTail_cube hξ hL)
 
 /-! ## Controls for the Pippard statements -/
 
@@ -658,6 +1058,15 @@ theorem pippard_with_literal_16nm {ξ lamD lamS : ℝ}
 #check @pippard_coherence_hypothesis_needed
 #check @ninthEighths_variant_enters_measurement
 #check @pippard_with_literal_16nm
+#check @integral_x_div_cube_add_one
+#check @integral_log_one_add_inv_cube
+#check @integral_specular_tail
+#check @integral_diffuse_tail
+#check @specularDepth_pippardTail_cube
+#check @diffuseDepth_pippardTail_cube
+#check @specularDepth_eq_eight_ninths_diffuseDepth
+#check @aluminumDiffuseDepth_mem
+#check @aluminumSpecularDepth_mem
 
 /-- One conduction electron per atom (`6.02 × 10²⁸ m⁻³`) still gives a local depth below
 30 nm. -/
@@ -684,6 +1093,21 @@ example :
   obtain ⟨h1, h2⟩ := pippardDiffuse_depth_mem hξ hrel
   obtain ⟨hb, -, -, hn⟩ := pippard_in_band_below_measurement hc hξ hrel
   exact ⟨h1, h2, hb, hn⟩
+
+/-- The central coherence length `ξ₀ = 1600 nm`, from the depth formulas themselves: the
+diffuse depth lies in `[40, 42] nm`, the specular depth in `[35.6, 37.3] nm`, and the specular
+depth is `8/9` of the diffuse one. -/
+example :
+    ((40 : ℝ) ≤ aluminumDiffuseDepth 1600 ∧ aluminumDiffuseDepth 1600 ≤ 42) ∧
+      ((356 / 10 : ℝ) ≤ aluminumSpecularDepth 1600 ∧ aluminumSpecularDepth 1600 ≤ 373 / 10) ∧
+      aluminumSpecularDepth 1600 = 8 / 9 * aluminumDiffuseDepth 1600 := by
+  have hξ : (1600 : ℝ) ∈ aluminum_coherence_length.interval := by
+    have := aluminum_coherence_length.value_mem_interval
+    simpa [aluminum_coherence_length] using this
+  obtain ⟨d1, d2, -, -⟩ := aluminumDiffuseDepth_mem hξ
+  obtain ⟨s1, s2, -, -⟩ := aluminumSpecularDepth_mem hξ
+  exact ⟨⟨d1, d2⟩, ⟨s1, s2⟩,
+    specularDepth_eq_eight_ninths_diffuseDepth (by norm_num) londonDepthSqNm_pos⟩
 
 assert_pure_kernel londonDepthSqNm_eq
 assert_pure_kernel londonDepthSqNm_bracket
@@ -717,4 +1141,33 @@ assert_pure_kernel pippard_coherence_hypothesis_needed
 assert_pure_kernel ninthEighths_variant_enters_measurement
 assert_pure_kernel pippard_with_literal_16nm
 
+assert_pure_kernel quad_pos
+assert_pure_kernel sqrt3_sq
+assert_pure_kernel sqrt3_pos
+assert_pure_kernel atanPart_zero
+assert_pure_kernel logPart_zero
+assert_pure_kernel atanPart_tendsto
+assert_pure_kernel logPart_tendsto
+assert_pure_kernel hasDerivAt_logLin
+assert_pure_kernel hasDerivAt_logQuad
+assert_pure_kernel hasDerivAt_atanPart
+assert_pure_kernel atan_deriv_eq
+assert_pure_kernel specAnti_hasDerivAt
+assert_pure_kernel integral_x_div_cube_add_one
+assert_pure_kernel diffG_hasDerivAt
+assert_pure_kernel diffAnti_hasDerivAt
+assert_pure_kernel diffAnti_continuousWithinAt
+assert_pure_kernel xlog_tendsto
+assert_pure_kernel integral_log_one_add_inv_cube
+assert_pure_kernel integral_specular_tail
+assert_pure_kernel integral_diffuse_tail
+assert_pure_kernel specularDepth_tail
+assert_pure_kernel diffuseDepth_tail
+assert_pure_kernel tail_cube_root
+assert_pure_kernel specularDepth_pippardTail_cube
+assert_pure_kernel diffuseDepth_pippardTail_cube
+assert_pure_kernel londonDepthSqNm_pos
+assert_pure_kernel aluminumDiffuseDepth_mem
+assert_pure_kernel aluminumSpecularDepth_mem
+assert_pure_kernel specularDepth_eq_eight_ninths_diffuseDepth
 end PhysProof.AluminumPippardPenetration
