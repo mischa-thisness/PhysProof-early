@@ -1,0 +1,344 @@
+{
+ "task": "claude-argument-principle-rectangle-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/argument-principle-rectangle-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/ComplexAnalysis/Residues/ArgumentPrinciple.lean",
+   "sha256": "cba2f57ad60df4a57f99e5f5d43077c08b68ea8e17851ca8987b122dec528ccc",
+   "lines": 649
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-argument-principle-rectangle-2026-11-19 PhysProof/Analysis/ComplexAnalysis/Residues/ArgumentPrinciple.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; #print axioms tail: sidues.rectangleIntegral'_logDeriv_eq_finsum_analyticOrderNatAt' depends on axioms: [propext,  Classical.choice,  Quot.sound] 'PhysProof.ComplexAnalysis.RectangleResidues.cauchyIntegralFormula_rectangle' depends on axioms: [propext,  Classical.choice,  Quot.sound] 'PhysProof.ComplexAnalysis.RectangleResidues.not_argumentPrinciple_without_border_hypothesis' depends on axioms: [propext,  Classical.choice,  Quot.sound] "
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-argument-principle-rectangle-2026-11-19 PhysProof/Analysis/ComplexAnalysis/Residues/ArgumentPrinciple.lean --olean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings (olean written to the worker overlay for the import checks below)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-argument-principle-rectangle-2026-11-19 .scratch-work/Axioms.lean  (untracked; imports the module and runs #print axioms on all 31 public declarations)",
+   "exit_code": 0,
+   "output_tail": "all 31 declarations: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-argument-principle-rectangle-2026-11-19 .scratch-work/Mutants.lean  (untracked; four mutants that must fail, one positive use that must pass)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutants.lean:7:85: error: unsolved goals | ⊢ False | .scratch-work/Mutants.lean:11:83: error: unsolved goals | ⊢ False | .scratch-work/Mutants.lean:15:74: error: unsolved goals | ⊢ False | .scratch-work/Mutants.lean:23:76: error: simp_all made no progress"
+  }
+ ],
+ "axioms": {
+  "logDeriv_eventuallyEq_zero_of_meromorphicOrderAt_eq_top": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "meromorphicOrderAt_logDeriv_eq_top": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "neg_one_le_meromorphicOrderAt_logDeriv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasSimplePolesOn_logDeriv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "meromorphicOrderAt_logDeriv_neg_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "poles_logDeriv_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "residue_logDeriv_eq_order": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "left_mem_rectangleBorder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isPreconnected_rectangle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "isCompact_rectangle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "meromorphicOrderAt_ne_top_of_rectangleBorder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finite_rectangle_inter_meromorphicOrderAt_ne_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rectangleIntegral'_logDeriv_eq_sum_order": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rectangleIntegral'_logDeriv_eq_finsum_order": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rectangleIntegral'_logDeriv_eq_intCast": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rectangleIntegral'_logDeriv_eq_zeros_sub_poles": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rectangleIntegral'_logDeriv_eq_finsum_analyticOrderNatAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "cauchyIntegralFormula_rectangle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rectangleIntegral'_logDeriv_sq_square": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rectangleIntegral'_logDeriv_sq_square_direct": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rectangleIntegral'_logDeriv_sq_square_ne_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rectangleIntegral'_logDeriv_inv_square": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rectangleIntegral'_logDeriv_inv_square_ne_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_hasSimplePolesOn_inv_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "residue_logDeriv_inv_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "cauchyIntegralFormula_rectangle_exp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_border_order_zero_corner": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rectangleIntegral'_logDeriv_id_corner": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "finsum_order_id_corner": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_argumentPrinciple_without_border_hypothesis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_forall_argumentPrinciple_without_border_hypothesis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "rectangleIntegral'_logDeriv_sq_square",
+   "kind": "positive instance of the main theorem (finsum form)",
+   "expected": "RectangleIntegral' (logDeriv (s^2)) (-1-i) (1+i) = 2",
+   "observed": "proved; assert_pure_kernel passes"
+  },
+  {
+   "name": "rectangleIntegral'_logDeriv_sq_square_direct",
+   "kind": "cross-check by an independent route (logDeriv_pow + in-tree ResidueTheoremInRectangle; no argument-principle theorem, no residue_logDeriv_eq_order)",
+   "expected": "same value 2",
+   "observed": "proved; assert_pure_kernel passes"
+  },
+  {
+   "name": "rectangleIntegral'_logDeriv_sq_square_ne_one",
+   "kind": "negative (distinct-zero count is wrong)",
+   "expected": "integral != 1",
+   "observed": "proved"
+  },
+  {
+   "name": "rectangleIntegral'_logDeriv_inv_square",
+   "kind": "positive instance (pole counts negatively)",
+   "expected": "RectangleIntegral' (logDeriv (1/s)) (-1-i) (1+i) = -1",
+   "observed": "proved"
+  },
+  {
+   "name": "rectangleIntegral'_logDeriv_inv_square_ne_one",
+   "kind": "negative (pole counted like a zero is wrong)",
+   "expected": "integral != 1",
+   "observed": "proved"
+  },
+  {
+   "name": "not_hasSimplePolesOn_inv_sq",
+   "kind": "negative (HasSimplePolesOn has content)",
+   "expected": "1/s^2 does not have simple poles on {0} (order -2)",
+   "observed": "proved"
+  },
+  {
+   "name": "residue_logDeriv_inv_sq",
+   "kind": "positive instance of hasSimplePolesOn_logDeriv and residue_logDeriv_eq_order at a double pole",
+   "expected": "logDeriv (1/s^2) has simple poles on univ and residue -2 at 0",
+   "observed": "proved"
+  },
+  {
+   "name": "cauchyIntegralFormula_rectangle_exp",
+   "kind": "positive instance of the optional Cauchy formula",
+   "expected": "RectangleIntegral' (exp s / (s - 0)) (-1-i) (1+i) = exp 0 = 1",
+   "observed": "proved"
+  },
+  {
+   "name": "not_border_order_zero_corner",
+   "kind": "negative (border hypothesis fails when a zero is on the border)",
+   "expected": "f = s on Rectangle 0 (1+i): order at the corner 0 is 1, not 0",
+   "observed": "proved"
+  },
+  {
+   "name": "rectangleIntegral'_logDeriv_id_corner",
+   "kind": "computation for the border-zero mutant",
+   "expected": "RectangleIntegral' (logDeriv s) 0 (1+i) = 1/4 (two edges non-integrable, Lean gives them 0)",
+   "observed": "proved"
+  },
+  {
+   "name": "finsum_order_id_corner",
+   "kind": "computation for the border-zero mutant",
+   "expected": "order sum over Rectangle 0 (1+i) = 1",
+   "observed": "proved"
+  },
+  {
+   "name": "not_argumentPrinciple_without_border_hypothesis",
+   "kind": "negative (drop the border hypothesis: all other hypotheses hold, conclusion false)",
+   "expected": "1/4 != 1",
+   "observed": "proved"
+  },
+  {
+   "name": "not_forall_argumentPrinciple_without_border_hypothesis",
+   "kind": "negative (the universal variant without the border hypothesis is false)",
+   "expected": "refuted by f = s, Rectangle 0 (1+i)",
+   "observed": "proved"
+  },
+  {
+   "name": "Mutant A (scratch, compile)",
+   "kind": "mutant that must fail",
+   "expected": "claiming the s^2 integral is 1 fails at the false claim",
+   "observed": "error: unsolved goals |- False (norm_num reduced 2 = 1 to False)"
+  },
+  {
+   "name": "Mutant B (scratch, compile)",
+   "kind": "mutant that must fail",
+   "expected": "claiming the 1/s integral is +1 fails at the false claim",
+   "observed": "error: unsolved goals |- False"
+  },
+  {
+   "name": "Mutant C (scratch, compile)",
+   "kind": "mutant that must fail",
+   "expected": "claiming the corner-zero integral is the order sum 1 fails at the false claim",
+   "observed": "error: unsolved goals |- False (value is 1/4)"
+  },
+  {
+   "name": "Mutant D (scratch, compile)",
+   "kind": "mutant that must fail",
+   "expected": "discharging the main theorem without a border hypothesis fails",
+   "observed": "error: simp_all made no progress (the border goal cannot be supplied); the universal claim itself is refuted in-module by not_forall_argumentPrinciple_without_border_hypothesis"
+  }
+ ],
+ "declarations": [
+  "logDeriv_eventuallyEq_zero_of_meromorphicOrderAt_eq_top",
+  "meromorphicOrderAt_logDeriv_eq_top",
+  "neg_one_le_meromorphicOrderAt_logDeriv",
+  "hasSimplePolesOn_logDeriv",
+  "meromorphicOrderAt_logDeriv_neg_iff",
+  "poles_logDeriv_eq",
+  "residue_logDeriv_eq_order",
+  "left_mem_rectangleBorder",
+  "isPreconnected_rectangle",
+  "isCompact_rectangle",
+  "meromorphicOrderAt_ne_top_of_rectangleBorder",
+  "finite_rectangle_inter_meromorphicOrderAt_ne_zero",
+  "rectangleIntegral'_logDeriv_eq_sum_order",
+  "rectangleIntegral'_logDeriv_eq_finsum_order",
+  "rectangleIntegral'_logDeriv_eq_intCast",
+  "rectangleIntegral'_logDeriv_eq_zeros_sub_poles",
+  "rectangleIntegral'_logDeriv_eq_finsum_analyticOrderNatAt",
+  "cauchyIntegralFormula_rectangle",
+  "rectangleIntegral'_logDeriv_sq_square",
+  "rectangleIntegral'_logDeriv_sq_square_direct",
+  "rectangleIntegral'_logDeriv_sq_square_ne_one",
+  "rectangleIntegral'_logDeriv_inv_square",
+  "rectangleIntegral'_logDeriv_inv_square_ne_one",
+  "not_hasSimplePolesOn_inv_sq",
+  "residue_logDeriv_inv_sq",
+  "cauchyIntegralFormula_rectangle_exp",
+  "not_border_order_zero_corner",
+  "rectangleIntegral'_logDeriv_id_corner",
+  "finsum_order_id_corner",
+  "not_argumentPrinciple_without_border_hypothesis",
+  "not_forall_argumentPrinciple_without_border_hypothesis"
+ ],
+ "root_import": "PhysProof.Analysis.ComplexAnalysis.Residues.ArgumentPrinciple",
+ "limitations": [
+  "Axis-parallel rectangles only (the ported RectangleIntegral'); no general cycles, winding numbers or homotopy invariance.",
+  "Rouche's theorem is not proved.",
+  "The border hypothesis is meromorphicOrderAt f p = 0 on RectangleBorder, not f p != 0; the analytic corollary uses f p != 0 with AnalyticOnNhd.",
+  "rectangleIntegral'_logDeriv_eq_sum_order carries hfin only to name the Finset; it is always dischargeable (finite_rectangle_inter_meromorphicOrderAt_ne_zero with meromorphicOrderAt_ne_top_of_rectangleBorder), and the finsum form has no such hypothesis.",
+  "The corner mutant's value 1/4 uses Lean's convention that a non-integrable interval integral is 0; the refutation (1/4 != 1) is about the statement as formalized.",
+  "No zero counts of zeta or of any L-function; does not clear the riemann pillar blocker (kind mathlib_pr_series); no referent_theorems added.",
+  "The pre-commit sorry-db-guard warned that a fresh scan would change .sorry-db (a new .lean file); .sorry-db is not an owned path, so it was left to the integrator. The module contains no sorry."
+ ],
+ "uncertainty": "Low for the mathematics: every declaration elaborated against main's build at base 1b787c6a0 with exit 0 and the three standard axioms. The checks used lean-check.sh against main's current oleans, not a full lake build of the integrated tree; the integrator's build after adding the root import is the remaining check.",
+ "events_emitted": 9,
+ "notes": "Before writing, grep at base found no argument principle, Rouche or residue_logDeriv lemma in PhysProof or in the pinned Mathlib (Mathlib has AnalyticAt.tendsto_mul_logDeriv_simple_zero for simple zeros only, and meromorphicOrderAt_logDeriv_eq_neg_one / _nonneg, which are used here)."
+}
