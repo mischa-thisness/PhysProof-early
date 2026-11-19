@@ -1,0 +1,157 @@
+{
+ "task": "claude-module-header-file-mode-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/module-header-file-mode-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "tooling fix (Python only; no Lean, no lean-check)",
+ "files": [
+  {
+   "path": "scripts/check-module-header.py",
+   "sha256": "62827e38cdb78277fd5b53be9d05a7b74b4b12b98e6ed58e4c10e9064619559a",
+   "lines": 1200
+  },
+  {
+   "path": "tests/test-module-header-file-mode.py",
+   "sha256": "3c40dcc5504ab1e1fc14f5f64594f63b2fb644dfcfc9c039a440e3e3b56ee5c1",
+   "lines": 453
+  }
+ ],
+ "checks": [
+  {
+   "command": "python3 -m py_compile scripts/check-module-header.py tests/test-module-header-file-mode.py && echo compiled; rm -rf tests/__pycache__",
+   "exit_code": 0,
+   "output_tail": "compiled"
+  },
+  {
+   "command": "python3 scripts/check-module-header.py --self-test",
+   "exit_code": 0,
+   "output_tail": "self-test: PASS"
+  },
+  {
+   "command": "python3 tests/test-module-header-file-mode.py",
+   "exit_code": 0,
+   "output_tail": "test_dir_json_matches_base (__main__.FileMode.test_dir_json_matches_base) ... ok\ntest_file_mode_classes_match_fixture_table_and_dir_scan (__main__.FileMode.test_file_mode_classes_match_fixture_table_and_dir_scan) ... ok\ntest_file_mode_conforming_and_nonconforming_direct (__main__.FileMode.test_file_mode_conforming_and_nonconforming_direct) ... ok\ntest_file_mode_gate_keeps_its_meaning (__main__.FileMode.test_file_mode_gate_keeps_its_meaning) ... ok\ntest_file_mode_refuses_dir_and_json (__main__.FileMode.test_file_mode_refuses_dir_and_json) ... ok\ntest_file_mode_unreadable_path_exits_2_and_still_reports_the_rest (__main__.FileMode.test_file_mode_unreadable_path_exits_2_and_still_reports_the_rest) ... ok\ntest_file_mode_writes_nothing (__main__.FileMode.test_file_mode_writes_nothing) ... ok\ntest_full_run_matches_base (__main__.FileMode.test_full_run_matches_base) ... ok\ntest_partial_dir_explicit_json_at_default_report_warns (__main__.FileMode.test_partial_dir_explicit_json_at_default_report_warns) ... ok\ntest_partial_dir_leaves_default_report (__main__.FileMode.test_partial_dir_leaves_default_report) ... ok\ntest_partial_dir_leaves_tracked_report_on_this_checkout (__main__.FileMode.test_partial_dir_leaves_tracked_report_on_this_checkout) ... ok\ntest_every_mutant_fails_its_property_without_crashing (__main__.MutationControl.test_every_mutant_fails_its_property_without_crashing) ... mutant killed: partial --dir writes the default report again -> partial --dir PhysProof/Sub rewrote the default report (rollup files now 2)\nmutant killed: --file writes the default report -> --file changed files under the root: ['.module-header-report.json']\nmutant killed: --file prints CONFORMING for every file -> --file classes differ from FIXTURES: {'/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/section-header-early.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/untitled-header.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/after-narrative.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/partial.lean': ('PRESENT_PARTIAL', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/docstring-only.lean': ('ABSENT', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/late-after-decl.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/absent.lean': ('ABSENT', 'CONFORMING')}\nmutant killed: the full run stops writing the default report -> new run () wrote no default report\nmutant killed: the population root is compared as a string, not a resolved path -> new run ('--dir', 'PhysProof') wrote no default report\nok\n\n----------------------------------------------------------------------\nRan 12 tests in 1.826s\n\nOK"
+  },
+  {
+   "command": "PHYSPROOF_MODULE_HEADER_BASE=0000000000000000000000000000000000000000 python3 tests/test-module-header-file-mode.py 2>&1 | grep -E '^(Ran|FAILED|OK)'; exit ${PIPESTATUS[0]}",
+   "exit_code": 1,
+   "output_tail": "Ran 12 tests in 0.995s\nFAILED (failures=4)"
+  },
+  {
+   "command": "python3 scripts/check-module-header.py --file tests/fixtures/module-header/conforming.lean tests/fixtures/module-header/partial.lean",
+   "exit_code": 0,
+   "output_tail": "check-module-header --file \u2014 LEI A5 module-header convention (report-only; this mode writes no report)\n  tests/fixtures/module-header/conforming.lean: CONFORMING\n      position header; first /-! at line 7; first declaration at line 19; Provenance: yes\n  tests/fixtures/module-header/partial.lean: PRESENT_PARTIAL\n      reason: missing: one_line_answer, main_definitions, main_results, why_matters, where_breaks\n      position header; first /-! at line 3; first declaration at line 12; Provenance: no\n      sections missing: one_line_answer, main_definitions, main_results, why_matters, where_breaks\n  2 file(s) analysed, 1 non-conforming; no report written (--file never writes one)"
+  },
+  {
+   "command": "sha256sum .module-header-report.json; python3 scripts/check-module-header.py --dir PhysProof/Util | tail -1; sha256sum .module-header-report.json",
+   "exit_code": 0,
+   "output_tail": "42cd914ac2ca9dca0818810a2cbf323a8c2a9b9aa8c4bbee89145037ca2b4625  .module-header-report.json\n  report: none written \u2014 --dir PhysProof/Util is not the population root (PhysProof/), so the tracked .module-header-report.json is left as it was; pass --json PATH to write this partial report\n42cd914ac2ca9dca0818810a2cbf323a8c2a9b9aa8c4bbee89145037ca2b4625  .module-header-report.json"
+  },
+  {
+   "command": "T=$(mktemp -d .scratch-work/premise.XXXX) && mkdir -p $T/scripts $T/PhysProof/Sub && git show 1b787c6a04d9279f7cc454d5af729be79507563d:scripts/check-module-header.py > $T/scripts/check-module-header.py && cp tests/fixtures/module-header/conforming.lean $T/PhysProof/A.lean && cp tests/fixtures/module-header/partial.lean $T/PhysProof/Sub/B.lean && (cd $T && PYTHONPATH=/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/scripts python3 scripts/check-module-header.py >/dev/null && python3 -c \"import json;print('base, full run: rollup files', json.load(open('.module-header-report.json'))['rollup']['files'])\" && PYTHONPATH=/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/scripts python3 scripts/check-module-header.py --dir PhysProof/Sub >/dev/null && python3 -c \"import json;print('base, after --dir PhysProof/Sub: rollup files', json.load(open('.module-header-report.json'))['rollup']['files'])\"); rm -rf $T",
+   "exit_code": 0,
+   "output_tail": "base, full run: rollup files 2\nbase, after --dir PhysProof/Sub: rollup files 1"
+  },
+  {
+   "command": "S=.scratch-work/realtree && rm -rf $S && mkdir -p $S/base/scripts && git show 1b787c6a04d9279f7cc454d5af729be79507563d:scripts/check-module-header.py > $S/base/scripts/check-module-header.py && PYTHONPATH=$PWD/scripts python3 $S/base/scripts/check-module-header.py --dir $PWD/PhysProof --json $S/base.json > $S/base.out && python3 scripts/check-module-header.py --dir $PWD/PhysProof --json $S/new.json > $S/new.out && python3 .scratch-work/compare_realtree.py $S $PWD",
+   "exit_code": 0,
+   "output_tail": "real tree: 1331 files {'ABSENT': 134, 'PRESENT_LATE': 429, 'PRESENT_PARTIAL': 736, 'CONFORMING': 32}\nJSON identical after masking 'generated' and the absolute label prefix: True\nstdout identical after masking the label prefix and report path: True"
+  },
+  {
+   "command": "git status --short -- .module-header-report.json; echo tracked-report-clean=$([ -z \"$(git status --short -- .module-header-report.json)\" ] && echo yes || echo no)",
+   "exit_code": 0,
+   "output_tail": "tracked-report-clean=yes"
+  }
+ ],
+ "axioms": {},
+ "controls": [
+  {
+   "name": "mutant: partial --dir writes the default report again",
+   "kind": "mutation (planted in a temp-root copy of the current script)",
+   "expected": "mutant runs cleanly and fails exactly its target property (kind=property, not crash)",
+   "observed": "killed: partial --dir PhysProof/Sub rewrote the default report (rollup files now 2)"
+  },
+  {
+   "name": "mutant: --file writes the default report",
+   "kind": "mutation (planted in a temp-root copy of the current script)",
+   "expected": "mutant runs cleanly and fails exactly its target property (kind=property, not crash)",
+   "observed": "killed: --file changed files under the root: ['.module-header-report.json']"
+  },
+  {
+   "name": "mutant: --file prints CONFORMING for every file",
+   "kind": "mutation (planted in a temp-root copy of the current script)",
+   "expected": "mutant runs cleanly and fails exactly its target property (kind=property, not crash)",
+   "observed": "killed: --file classes differ from FIXTURES: {'/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tests/fixtures/module-header/section-header-early.lean': ('PRESENT_LATE', 'CONFORMING'), '/home/mischa/projects/PhysProof-worktrees/claude-module-header-file-mode-2026-11-19/tes ..."
+  },
+  {
+   "name": "mutant: the full run stops writing the default report",
+   "kind": "mutation (planted in a temp-root copy of the current script)",
+   "expected": "mutant runs cleanly and fails exactly its target property (kind=property, not crash)",
+   "observed": "killed: new run () wrote no default report"
+  },
+  {
+   "name": "mutant: the population root is compared as a string, not a resolved path",
+   "kind": "mutation (planted in a temp-root copy of the current script)",
+   "expected": "mutant runs cleanly and fails exactly its target property (kind=property, not crash)",
+   "observed": "killed: new run ('--dir', 'PhysProof') wrote no default report"
+  },
+  {
+   "name": "base revision unavailable",
+   "kind": "fail-closed control",
+   "expected": "the base-comparison tests FAIL (not skip) when BASE_REV is missing",
+   "observed": "PHYSPROOF_MODULE_HEADER_BASE=0000... -> FAILED, exit 1 (see checks[3])"
+  },
+  {
+   "name": "--file combined with --dir or --json",
+   "kind": "negative control",
+   "expected": "argparse refuses, exit 2, no file written",
+   "observed": "exit 2 both ways; x.json not created (test_file_mode_refuses_dir_and_json)"
+  },
+  {
+   "name": "--file with an unreadable path",
+   "kind": "negative control",
+   "expected": "exit 2, UNREADABLE named, readable files still classified",
+   "observed": "exit 2; absent.lean still ABSENT (test_file_mode_unreadable_path_exits_2_and_still_reports_the_rest)"
+  },
+  {
+   "name": "--file --gate",
+   "kind": "two-sided control",
+   "expected": "0 on conforming.lean, 1 on partial.lean",
+   "observed": "0 / 1 (test_file_mode_gate_keeps_its_meaning)"
+  },
+  {
+   "name": "premise reproduction",
+   "kind": "premise check on the BASE script",
+   "expected": "base script with a partial --dir overwrites the default report with a partial rollup",
+   "observed": "base, full run: rollup files 2; base, after --dir PhysProof/Sub: rollup files 1"
+  }
+ ],
+ "declarations": [
+  "scripts/check-module-header.py: new CLI flag --file PATH [PATH ...]",
+  "scripts/check-module-header.py: file_mode(paths, gate) (new)",
+  "scripts/check-module-header.py: _is_population_root(d) (new), _same_file(a, b) (new, wording only)",
+  "scripts/check-module-header.py: _label(p) (lifted out of scan() unchanged)",
+  "scripts/check-module-header.py: main() --json default None; default report written only when --dir resolves to LEAN_DIR or --json is explicit",
+  "tests/test-module-header-file-mode.py: 12 unittest cases incl. a 5-mutant mutation control"
+ ],
+ "root_import": null,
+ "targets": {
+  "file_mode": "delivered: --file analyses only the named files, prints class + reason + position + missing sections, writes no report, exits 0 (2 on a usage error, 1 under --gate with a non-conforming file)",
+  "partial_dir_no_write": "delivered: a --dir not resolving to LEAN_DIR writes nothing unless --json is explicit, and prints 'report: none written ...'",
+  "default_run_unchanged": "delivered: same report path, rollup, crosscheck, stdout; verified byte-identical (except 'generated') against the base script in temp roots for 4 spellings of the population root, and on the real tree (1331 files) via explicit --json",
+  "tests": "delivered: tests/test-module-header-file-mode.py, 12 cases, mutation control with 5 mutants"
+ },
+ "limitations": [
+  "tests/test-module-header-file-mode.py is not wired into `make test` or `make module-header-selftest`: the Makefile is not an owned path. The integrator may add `@python3 tests/test-module-header-file-mode.py` to the `test:` recipe.",
+  "The script's own --self-test is unchanged and does not exercise --file or the write rule; only the new test file covers them.",
+  "Every default run still rewrites the tracked .module-header-report.json with a fresh 'generated' timestamp even when nothing else moved (existing behaviour; noted in the docstring, not changed).",
+  "An explicit --json naming the tracked report on a partial --dir still writes it, as the item specifies (write when --json is explicit); the script prints a warning line but does not refuse.",
+  "Labels keep the existing rule: a path is shown relative to ROOT only when it lies under ROOT as given; a relative path is not resolved first, so --file/--dir run from another cwd show cwd-relative labels (unchanged behaviour, kept for byte-identity).",
+  "The base-comparison tests read the base script from git at 1b787c6a0 (override with PHYSPROOF_MODULE_HEADER_BASE); without that revision they fail closed rather than skip.",
+  "Emission formatting: the first five live-feed events passed --plg-conf as a fraction (0.75-0.85) instead of a 0-100 integer, and emission-schema.py warned on two of them (insight, discovery); the 'struggle' type is flagged deprecated by the schema (the task asked for it)."
+ ],
+ "uncertainty": "Low. The change is confined to argument handling and the write decision; classification, rollup, crosscheck and baseline code are untouched, and the real-tree comparison shows identical output on 1331 files.",
+ "events_emitted": 8
+}
