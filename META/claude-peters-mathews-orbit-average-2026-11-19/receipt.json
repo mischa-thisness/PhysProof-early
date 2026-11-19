@@ -1,0 +1,245 @@
+{
+ "task": "claude-peters-mathews-orbit-average-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/peters-mathews-orbit-average-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean",
+   "sha256": "f81453064be7688e44772291df05b76196adf06076f60cf1dfbee1089a1c4a33",
+   "lines": 775
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-peters-mathews-orbit-average-2026-11-19 PhysProof/Validation/CosmologyGravity/PetersMathewsOrbitAverage.lean  (repair round, after the docstring fixes)",
+   "exit_code": 0,
+   "output_tail": "No warning or error lines (grep -ciE 'warning|error' = 0); output is the #check lines only. Last lines:\nPhysProof.PetersMathewsOrbitAverage.orbitAverageLuminosity_lt_angleAverage {G c m1 m2 a e : ℝ} (hG : 0 < G) (hc : 0 < c)\n  (hm1 : 0 < m1) (hm2 : 0 < m2) (ha : 0 < a) (he0 : e ≠ 0) (he : e ^ 2 < 1) :\n  orbitAverageLuminosity G c m1 m2 a e < (∫ (φ : ℝ) in 0..2 * π, petersMathewsLuminosity G c m1 m2 a e φ) / (2 * π)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-peters-mathews-orbit-average-2026-11-19 .scratch-work/AX2.lean  (scratch copy of the repaired module plus #print axioms for all 18 theorems)",
+   "exit_code": 0,
+   "output_tail": "18 'depends on axioms' lines, each [propext, Classical.choice, Quot.sound]; no warning or error lines"
+  }
+ ],
+ "axioms": {
+  "integral_cos_pow_moments": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_cos_poly": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "petersMathews_angle_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "uniform_angle_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "one_add_mul_cos_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "keplerTimeWeight_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_inv_one_add_mul_cos_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "keplerTimeWeight_integral": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "orbitAverageLuminosity_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "rpow_third_pow": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "keplerSemiMajorAxis_cube": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "keplerPeriod_keplerSemiMajorAxis": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_keplerOrbitalEnergy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pbdot_iff_energy_balance": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hulseTaylor_energyBalance_pbdot_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "petersMathews_angle_integral_ne_mutant": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hulseTaylor_mutant_enhancement_gt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "orbitAverageLuminosity_lt_angleAverage": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "petersMathews_angle_integral_ne_mutant",
+   "kind": "kernel theorem (in module)",
+   "expected": "for every e != 0 the angle integral is not 24*pi*(1 + 73/12 e^2 + 37/96 e^4)",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "hulseTaylor_mutant_enhancement_gt",
+   "kind": "kernel theorem (in module)",
+   "expected": "the 73/12 mutant of f at e_HT = 0.6171340 lies above the upper edge 11.8568366881705 of hulseTaylor_enhancement_bounds",
+   "observed": "proved: upper edge < 18 < mutant (float value 18.0598)"
+  },
+  {
+   "name": "orbitAverageLuminosity_lt_angleAverage",
+   "kind": "kernel theorem (in module): drop the Kepler weight",
+   "expected": "uniform-in-angle average strictly above the time average for all G,c,m1,m2,a > 0, e != 0, e^2 < 1",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "circular_orbit_example",
+   "kind": "example (in module)",
+   "expected": "e = 0 gives (32/5) K, f(0) = 1",
+   "observed": "elaborates"
+  },
+  {
+   "name": "energy_balance_satisfiable_example",
+   "kind": "example (in module)",
+   "expected": "the balance hypothesis holds for P(s) = P_b + s * hulseTaylorPbdotGR at s = 0 (non-vacuity)",
+   "observed": "elaborates"
+  },
+  {
+   "name": "MutA_angle_integral_73_over_2_to_73",
+   "kind": "mutant (scratch .scratch-work/MutA.lean, same proof, 73/2 -> 73 i.e. f coefficient 73/12)",
+   "expected": "fail",
+   "observed": "exit 1; error: unsolved goals ... ⊢ π * 24 + π * e ^ 2 * 73 + π * e ^ 4 * (37 / 4) = π * 24 + π * e ^ 2 * 146 + π * e ^ 4 * (37 / 4); downstream assert_pure_kernel failed for petersMathews_angle_integral and orbitAverageLuminosity_eq (sorryAx)"
+  },
+  {
+   "name": "MutB_drop_bound_orbit_hypothesis",
+   "kind": "mutant (scratch MutB.lean, one_add_mul_cos_pos with e^2 < 4 instead of e^2 < 1)",
+   "expected": "fail (false at e = 3/2, phi = pi)",
+   "observed": "exit 1; error: linarith failed to find a contradiction (h' : 1 + e * cos φ ≤ 0, he : e ^ 2 < 4); the downstream type mismatch is a consequence"
+  },
+  {
+   "name": "MutC_energy_slope_2_instead_of_3",
+   "kind": "mutant (scratch MutC.lean, hasDerivAt_keplerOrbitalEnergy claims G m1 m2/(2 a P))",
+   "expected": "fail",
+   "observed": "exit 1; error: unsolved goals ... ⊢ G * m1 * m2 * 3 = G * m1 * m2 * 2"
+  },
+  {
+   "name": "MutD_weight_integrates_to_2T",
+   "kind": "mutant (scratch MutD.lean, keplerTimeWeight_integral claims 2 * keplerPeriod)",
+   "expected": "fail",
+   "observed": "exit 1; error: unsolved goals ... ⊢ 1 = 2; assert_pure_kernel failed: keplerTimeWeight_integral depends on non-standard axiom(s) [sorryAx]"
+  }
+ ],
+ "declarations": {
+  "theorems": [
+   "integral_cos_pow_moments",
+   "integral_cos_poly",
+   "petersMathews_angle_integral",
+   "uniform_angle_integral",
+   "one_add_mul_cos_pos",
+   "keplerTimeWeight_eq",
+   "integral_inv_one_add_mul_cos_sq",
+   "keplerTimeWeight_integral",
+   "orbitAverageLuminosity_eq",
+   "rpow_third_pow",
+   "keplerSemiMajorAxis_cube",
+   "keplerPeriod_keplerSemiMajorAxis",
+   "hasDerivAt_keplerOrbitalEnergy",
+   "pbdot_iff_energy_balance",
+   "hulseTaylor_energyBalance_pbdot_mem",
+   "petersMathews_angle_integral_ne_mutant",
+   "hulseTaylor_mutant_enhancement_gt",
+   "orbitAverageLuminosity_lt_angleAverage"
+  ],
+  "defs": [
+   "keplerRadius",
+   "keplerAngularMomentum",
+   "keplerTimeWeight",
+   "keplerPeriod",
+   "petersMathewsLuminosity",
+   "orbitAverageLuminosity",
+   "keplerSemiMajorAxis",
+   "keplerOrbitalEnergy"
+  ],
+  "examples": 2
+ },
+ "declarations_count": 28,
+ "declaration_cap": 30,
+ "root_import": "PhysProof.Validation.CosmologyGravity.PetersMathewsOrbitAverage",
+ "limitations": [
+  "Cited, not derived: the instantaneous luminosity petersMathewsLuminosity (Peters & Mathews 1963 Eq. 15, the quadrupole formula on a Kepler orbit) enters as a definition; nothing derives it from the quadrupole formula or the field equations.",
+  "Cited, not derived: Newtonian Kepler orbits (r(phi), Kepler's second law dphi/dt = h/r^2, the period 2 pi sqrt(a^3/GM), the binding energy -G m1 m2/(2a)) enter as definitions. The identification of the time average (1/T) int_0^T L dt with the angle integral weighted by r^2/h is the change of variables t -> phi; it is not formalised as an integral over time. The kernel checks that the weight integrates to the period (keplerTimeWeight_integral).",
+  "Cited physical hypothesis: the orbit-averaged energy balance dE/dt = -<L> (adiabatic inspiral) is a hypothesis of pbdot_iff_energy_balance, not a theorem. The iff and the in-module example show it is satisfiable.",
+  "Equation numbers of Peters & Mathews 1963 (Eq. 15 instantaneous, Eq. 16 average) are as quoted by Mead 2015, arXiv:1503.04866v1 Eqs. 41-44 (PDF sha256 eee9a9eb3d8c125742e6812ddd46638832a517d69a900cc136164fd0363115f8). The original Phys. Rev. paper was not read in this session. The prefactor (32/5)(1+e cos)^4((1+e cos)^2 + e^2/12 sin^2) agrees with that quotation and with the in-tree f(e).",
+  "Leading-order quadrupole radiation reaction on Newtonian orbits; no post-Newtonian corrections. Central values only; no uncertainty propagation. No TestablePrediction or Measurement is registered; the Hulse-Taylor result is a membership inherited from hulseTaylorPbdotGR_mem.",
+  "Units: G, c, M_sun are positive reals in any consistent system, with no dimension types. The Hulse-Taylor instance uses geometric units G = c = 1 with M_sun = T_sun in seconds. The general theorem derives T_sun = G M_sun / c^3 instead of assuming it.",
+  "The eccentricity e is the instantaneous value at time t; its own evolution (Peters 1964, named for context only, not read) does not enter Pdot because E depends on a alone."
+ ],
+ "uncertainty": "Low for the kernel content: the module checks with exit 0 and no warning lines, and all 18 theorems are guarded pure (propext, Classical.choice, Quot.sound). The polynomial identities were cross-checked with exact rational arithmetic at e = 1/3, 1/2, 9/10, and the angle integral by numerical quadrature at e = 0.3, 0.617134, 0.9 (errors at most 1.2e-13). The physical reading depends on the cited luminosity and on Kepler mechanics. The PM63 equation numbers rest on one secondary source.",
+ "events_emitted": 15,
+ "events_note": "Counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation id claude-peters-mathews-orbit-average-2026-11-19: 12 from the first round (strategy, code, insight x2, discovery x2, proved, figure auto-emitted with proved, explain depth 1, connection depth 1, struggle depth 1, pattern) and 3 from the repair round (discovery on the PLAIN-text conflation; explain correcting the clock-correction wording of the 06:58 insight and of commit 8efd69fe2; explain correcting the 0.998 'lab' wording of the 07:12 connection event). Two early first-round events name the pre-rename identifiers pmOrbitAverageLuminosity_eq and orbitAverage_lt_uniformAngleAverage; the proved event gives the final names.",
+ "repair_round": {
+  "reviewed_issues": [
+   {
+    "issue": "PLAIN block said the polynomial 1 + 73/24 e² + 37/96 e⁴ makes Hulse-Taylor radiate about twelve times a circular orbit; at e = 0.6171340 the polynomial is 2.2143 and the 11.857 is the full f(e) including (1 - e²)^(-7/2) = 5.3546",
+    "fix": "PLAIN now names f(e) = (1 + 73/24 e² + 37/96 e⁴)/(1 - e²)^(7/2), compares with a circular orbit of the same period, and states the 2.2 x 5.4 split"
+   },
+   {
+    "issue": "@dashboard desc called the polynomial the Kepler-weighted average of P(φ)",
+    "fix": "desc now reads: Kepler-weighted average of P(φ) = (32/5)K·f(e), f = (1 + 73/24 e² + 37/96 e⁴)(1 - e²)^(-7/2)"
+   },
+   {
+    "issue": "commit 8efd69fe2 subject (\"Hulse-Taylor's 73/24 is a clock correction\") and two live-feed events overstated: the clock weight supplies only (1 - e²)^(3/2), uniform-angle averaging gives 181/24 at order e², and the 0.9983 observed/GR ratio is an astronomical result testing the whole chain, not the balance alone and not a lab number",
+    "fix": "No history rewrite (no rebase or force-push allowed). Two correction events emitted (explain, 2026-11-19T08:20). The integrator should use a precise merge subject, e.g. \"f(e) as the Kepler-weighted orbit average of the cited Peters-Mathews luminosity\"."
+   },
+   {
+    "issue": "(found while repairing) docstring of hulseTaylor_mutant_enhancement_gt said the bracket \"pins the coefficient\", a claim about all coefficients proved for one mutant",
+    "fix": "now says the bracket rules out this mutant"
+   }
+  ],
+  "statements_changed": false,
+  "note": "Only comments and docstrings changed; every theorem statement and proof is byte-identical to commit 291d80b69."
+ }
+}
