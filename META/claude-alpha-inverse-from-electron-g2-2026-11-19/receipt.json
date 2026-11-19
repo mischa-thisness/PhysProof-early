@@ -9,28 +9,33 @@
  "files": [
   {
    "path": "PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
-   "sha256": "126a2088bf3a00ff331c623b1073f7571bf4e216826b627323f5875dece70716",
-   "lines": 1052
+   "sha256": "93e36e9cd411e6ec6b2e8504899cae66f4eae673e8ec619da643a480eeb3b06c",
+   "lines": 1132
   }
  ],
  "checks": [
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 PhysProof/Validation/ParticlePhysics/AlphaFromElectronGMinus2.lean",
    "exit_code": 0,
-   "output_tail": "Repair round, final file (sha256 above): only the 12 #check outputs; no error, warning or sorry. Last lines:\nwithout_tau_still_overlaps_codata2022 : ∃ a ∈ electron_ae_measured.interval,\n  ∃ x ∈ Set.Ioo 0 (1 / 100),\n    aeSeries (hadronicAKN2019 + electroweakAKN2019) (petermannSommerfield + muonMassDependent4)\n          (laportaRemiddi + muonMassDependent6) (fourLoopLaporta2017 + muonMassDependent8)\n          (fiveLoopAKN2019 + massDependent10) x =\n        a ∧\n      1 / (Real.pi * x) ∈ alpha_inverse_codata2022.interval"
+   "output_tail": "Review round 2, final file (sha256 above), checked with the weak.linter.mathlibStandardSet option: the output is only the 13 #check outputs (86 lines); it has no warning lines, no error and no sorry (grep -c ': warning' = 0). Before this round the same check printed one warning, line 109: 'This line exceeds the 100 character limit' (main-results list in the module docstring); that line is rewrapped. Last lines:\nwithout_tau_at_lower_edge : (∃! x,\n    x ∈ Set.Ioo 0 (1 / 100) ∧\n      aeSeries (hadronicAKN2019 + electroweakAKN2019) (petermannSommerfield + muonMassDependent4)\n          (laportaRemiddi + muonMassDependent6) (fourLoopLaporta2017 + muonMassDependent8)\n          (fiveLoopAKN2019 + massDependent10) x =\n        115965218046 / 10 ^ 14) ∧\n  ∀ x ∈ Set.Ioo 0 (1 / 100),\n    aeSeries (hadronicAKN2019 + electroweakAKN2019) (petermannSommerfield + muonMassDependent4)\n          (laportaRemiddi + muonMassDependent6) (fourLoopLaporta2017 + muonMassDependent8)\n          (fiveLoopAKN2019 + massDependent10) x =\n        115965218046 / 10 ^ 14 →\n      137035999170 / 10 ^ 9 < 1 / (Real.pi * x) ∧\n        1 / (Real.pi * x) < 13703599919 / 10 ^ 8 ∧ 1 / (Real.pi * x) ∈ alpha_inverse_codata2022.interval"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/AlphaAxiomsAll.lean  (the final module with #print axioms appended for all 49 declarations; scratch, not committed)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/AlphaAxiomsAll.lean  (the review-round-2 module with #print axioms appended for all 52 declarations; scratch, not committed)",
    "exit_code": 0,
-   "output_tail": "49 of 49 declarations: depends on axioms: [propext, Classical.choice, Quot.sound]; no other axiom, no sorryAx"
+   "output_tail": "52 of 52 declarations: depends on axioms: [propext, Classical.choice, Quot.sound]; no other axiom, no sorryAx; no warning or error line"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutTauDroppedMisses.lean  (scratch mutant, not committed)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutTauLowerEdgeWindow.lean  (review-round-2 mutant, full copy of the final module; not committed)",
+   "exit_code": 1,
+   "output_tail": "line 960 in without_tau_at_lower_edge: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx); lines 1125-1126: assert_pure_kernel failed: without_tau_at_lower_edge and without_tau_still_overlaps_codata2022 depend on [sorryAx] (consequence of the first error)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutTauDroppedMisses.lean  (scratch mutant of the repair-round module, sha256 126a2088...; not committed)",
    "exit_code": 1,
    "output_tail": "line 887 in without_muon_misses_codata2022: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) ha.1 hx hfx); line 1046: error: assert_pure_kernel failed: without_muon_misses_codata2022 depends on [sorryAx] (consequence of the first error)"
   },
   {
-   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutMuonDroppedOverlaps.lean  (scratch mutant, not committed)",
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-alpha-inverse-from-electron-g2-2026-11-19 .scratch-work/MutMuonDroppedOverlaps.lean  (scratch mutant of the repair-round module, sha256 126a2088...; not committed)",
    "exit_code": 1,
    "output_tail": "line 920 in without_tau_still_overlaps_codata2022: error: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx); line 1047: error: assert_pure_kernel failed: without_tau_still_overlaps_codata2022 depends on [sorryAx] (consequence of the first error)"
   },
@@ -256,6 +261,11 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "PhysProof.AlphaFromElectronG2.full_root_volkov_at_lower_edge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "PhysProof.AlphaFromElectronG2.full_root_volkov_overlaps_codata2022": [
    "propext",
    "Classical.choice",
@@ -286,7 +296,17 @@
    "Classical.choice",
    "Quot.sound"
   ],
+  "PhysProof.AlphaFromElectronG2.without_tau_at_lower_edge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
   "PhysProof.AlphaFromElectronG2.without_tau_still_overlaps_codata2022": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.AlphaFromElectronG2.without_electroweak_at_lower_edge": [
    "propext",
    "Classical.choice",
    "Quot.sound"
@@ -351,6 +371,12 @@
    "observed": "exit 1; line 920: linarith failed to find a contradiction (at: (by unfold_cited; linarith) (by norm_num) (by norm_num) le_rfl hx hfx); the only other error is the assert_pure_kernel guard reporting sorryAx"
   },
   {
+   "name": "MutTauLowerEdgeWindow",
+   "kind": "mutant (false claim), full-file copy of the review-round-2 module: without_tau_at_lower_edge with its lower window edge raised from 137.035999170 to 137.035999185 (claims every root at the lower a_e edge has alpha^-1 > 137.035999185), evaluation point rH recomputed so the pi side-condition holds",
+   "expected": "must fail at the series evaluation: the no-tau root at the lower edge is 137.0359991806 (external), 4.4e-9 below the mutant edge, more than the coefficient-bracket blur",
+   "observed": "exit 1; line 960 in without_tau_at_lower_edge: linarith failed to find a contradiction (at: (by unfold_cited; linarith) ...); the only other errors are the assert_pure_kernel guards reporting sorryAx"
+  },
+  {
    "name": "schwinger_only_misses",
    "kind": "in-file negative control (truncation)",
    "expected": "one-loop root outside [137.03, 137.04]",
@@ -399,16 +425,16 @@
    "observed": "proved"
   },
   {
-   "name": "without_tau_still_overlaps_codata2022",
+   "name": "without_tau_at_lower_edge, without_tau_still_overlaps_codata2022",
    "kind": "in-file honest non-control (drop every tau-involving term: A2(me/mtau) and A3 at orders 4, 6, 8)",
    "expected": "tau terms NOT load-bearing at 1 sigma: root at lower a_e edge still inside CODATA 2022",
-   "observed": "proved: root in (137.035999170, 137.03599919) at a = 0.00115965218046"
+   "observed": "proved: at a = 0.00115965218046 the no-tau series has a unique root in (0, 1/100) and every root there has alpha^-1 in (137.035999170, 137.03599919), inside CODATA 2022 (without_tau_at_lower_edge, review round 2); the exists-form overlap theorem is derived from it. Before round 2 the window was proved inside the proof but not exported."
   },
   {
-   "name": "without_electroweak_still_overlaps_codata2022",
+   "name": "without_electroweak_at_lower_edge, without_electroweak_still_overlaps_codata2022",
    "kind": "in-file honest non-control (drop electroweak)",
    "expected": "electroweak term NOT load-bearing at 1 sigma: root at lower a_e edge still inside CODATA 2022",
-   "observed": "proved"
+   "observed": "proved: at a = 0.00115965218046 the no-electroweak series has a unique root in (0, 1/100) and every root there has alpha^-1 in (137.035999170, 137.03599919), inside CODATA 2022 (without_electroweak_at_lower_edge, review round 2); the exists-form overlap theorem is derived from it."
   },
   {
    "name": "full_root_at_upper_edge_below_codata2022",
@@ -475,13 +501,16 @@
   "PhysProof.AlphaFromElectronG2.full_root_at_upper_edge_below_codata2022",
   "PhysProof.AlphaFromElectronG2.akn2019_inversion_reproduced",
   "PhysProof.AlphaFromElectronG2.full_root_volkov",
+  "PhysProof.AlphaFromElectronG2.full_root_volkov_at_lower_edge",
   "PhysProof.AlphaFromElectronG2.full_root_volkov_overlaps_codata2022",
   "PhysProof.AlphaFromElectronG2.without_four_loop_misses_codata2022",
   "PhysProof.AlphaFromElectronG2.without_five_loop_misses_codata2022",
   "PhysProof.AlphaFromElectronG2.without_hadronic_misses_codata2022",
   "PhysProof.AlphaFromElectronG2.without_mass_dependent_misses_codata2022",
   "PhysProof.AlphaFromElectronG2.without_muon_misses_codata2022",
+  "PhysProof.AlphaFromElectronG2.without_tau_at_lower_edge",
   "PhysProof.AlphaFromElectronG2.without_tau_still_overlaps_codata2022",
+  "PhysProof.AlphaFromElectronG2.without_electroweak_at_lower_edge",
   "PhysProof.AlphaFromElectronG2.without_electroweak_still_overlaps_codata2022",
   "PhysProof.AlphaFromElectronG2.aeSeries_not_strictMonoOn_of_large_c2",
   "PhysProof.AlphaFromElectronG2.twoLoopSeries_second_root"
@@ -503,14 +532,14 @@
  ],
  "limitations": [
   "Cited, not derived: identification of petermannSommerfield / laportaRemiddi with the 2- and 3-loop QED coefficients; A1(8) = -1.912245764926 (Laporta, PLB 772, 232 (2017), abstract; truncated to 12 decimals); A1(10) = 6.737 and the mass-dependent, hadronic (1.693e-12) and electroweak (0.03053e-12) numbers (AKN 2019). Central values only; quoted uncertainties not carried.",
-  "Five-loop dispute: Volkov arXiv:2404.00649 gives 5.891(61) vs AKN 6.737(159); both are run (conclusions hold for both). CODATA 2022 adopted 6.08(16) (its eq. (81)); that value is not run.",
+  "Five-loop coefficient: AKN 2019's 6.737(159) was about 5 sigma from Volkov's 5.891(61) (arXiv:2404.00649). Aoyama, Hayakawa, Hirayama and Nio, Phys. Rev. D 111, L031902 (2025), arXiv:2412.06473 (read this run, see sources), recomputed 98 Set V integrals and revised Set V from 7.668(159) to 6.800(128), consistent with Volkov; the paper states no new total. Substituting it into AKN's total gives about 5.87 (arithmetic here), whose root is about 1.8e-10 below the Volkov-based one (external evaluation). So full_root_volkov is the variant closer to the revised value; the headline fullSeries keeps AKN 2019's 6.737 because akn2019_inversion_reproduced checks the transcription against that paper. The CODATA 2018 exclusion and CODATA 2022 overlap are proved for both 6.737 and 5.891. CODATA 2022 adopted 6.08(16) (its eq. (81)); that value is not run.",
   "Omitted: tenth-order tau and mixed mass-dependent terms (AKN: O(1e-5); about 1e-18 in a_e). Hadronic and electroweak terms are fixed constants, not functions of alpha.",
   "Circularity: CODATA 2022 takes the Fan 2023 a_e as input datum D1 (verified in arXiv:2409.03787 this run), so the CODATA 2022 overlap is a consistency check, not an independent test.",
   "Only the a_e 1-sigma interval is propagated; theory uncertainties are not combined. The root is the perturbative one, selected by the domain (0, 1/100); the two-loop polynomial has a second root in [1, 2].",
   "Root values quoted in docstrings (e.g. 137.0359991663 at the central a_e) are external 50-digit Python evaluations; the theorems prove only the stated windows.",
   "No TestablePrediction instance, no @experiment block, no omnibus-registered theorem shape (by instruction)."
  ],
- "uncertainty": "Low for the Lean content (local lean-check exit 0, 49/49 declarations on the three standard axioms, 7 mutants fail at the intended evaluation). The cited numbers carry transcription risk; mitigated by reproducing AKN 2019's own alpha^-1(a_e) = 137.0359991496 at the Harvard 2008 a_e (kernel window 137.0359991485..137.0359991510) and AKN Table 2's mass-dependent sum 2.7475720e-12 (Python, 2.74757199e-12). Checked against main's build at base 1b787c6a0 only; not yet built by the integrator.",
+ "uncertainty": "Low for the Lean content (local lean-check exit 0, 52/52 declarations on the three standard axioms, 8 mutants fail at the intended evaluation). The cited numbers carry transcription risk; mitigated by reproducing AKN 2019's own alpha^-1(a_e) = 137.0359991496 at the Harvard 2008 a_e (kernel window 137.0359991485..137.0359991510) and AKN Table 2's mass-dependent sum 2.7475720e-12 (Python, 2.74757199e-12). Checked against main's build at base 1b787c6a0 only; not yet built by the integrator.",
  "external_numerics": {
   "script": "Python Decimal 50-digit Newton/bisection (scratchpad, not committed); the repair round re-ran the full, no-tau, no-muon and no-mass cases and reproduced the full and no-mass windows to 1e-10",
   "roots_alpha_inverse_over_1sigma": {
@@ -527,18 +556,42 @@
    "Harvard2008_a_e": "137.0359991497 (AKN eq. 17: 137.0359991496)",
    "no_muon_A2": "137.0359988268..137.0359988576",
    "no_tau_and_muon_tau": "137.0359991498..137.0359991806"
+  },
+  "lower_edge_alpha_inverse": {
+   "full_AKN": "137.0359991817",
+   "full_Volkov": "137.0359991749",
+   "no_tau_and_muon_tau": "137.0359991806",
+   "no_electroweak": "137.0359991781",
+   "note": "review round 2: re-evaluated with an independent Python Decimal (70-digit) script, constants computed in the script (Machin pi, series for ln 2 and Li4(1/2), Euler-Maclaurin zeta(3), zeta(5))"
+  },
+  "loose_two_loop_bracket": {
+   "setting": "c2 at both ends of petermannSommerfield_bracket (-0.32847900, -0.32847895) plus massDependent4, c3 at both ends of laportaRemiddi_bracket and at the closed form, a over the whole 1-sigma interval",
+   "full_root_range": "137.0359991288..137.0359991917",
+   "lower_edge_range": "137.0359991596..137.0359991917 (inside CODATA 2022 [137.035999156, 137.035999198])",
+   "upper_edge_range": "137.0359991288..137.0359991609 (reaches above 137.035999156)",
+   "max_shift_at_central_a": "2.2e-8",
+   "conclusion": "the CODATA 2018 exclusion (worst case 2.4e-8 above its upper edge 137.035999105) and the lower-edge CODATA 2022 overlap survive the loose bracket; the tight bracket is needed for the stated full_root window and for full_root_at_upper_edge_below_codata2022"
+  },
+  "five_loop_revised": {
+   "A1_10_substituted": "6.737 - 7.668 + 6.800 = 5.869 (arithmetic here; arXiv:2412.06473 gives only the Set V value)",
+   "roots_alpha_inverse_lower_central_upper": "137.0359991747, 137.0359991593, 137.0359991440",
+   "shift_vs_Volkov_5891_at_central_a": "-1.8e-10"
   }
  },
  "sources_read_this_run": [
   "Aoyama, Kinoshita, Nio, Atoms 7, 28 (2019), PDF via inspirehep: Table 1, eq. (8), Table 2, eq. (14), eq. (17)",
   "Laporta, arXiv:1704.06996 abstract (PLB 772, 232 (2017)): A1(8) digits",
   "Volkov, arXiv:2404.00649 abstract: A1(10) = 5.891(61)",
-  "Mohr, Newell, Taylor, Tiesinga, CODATA 2022, arXiv:2409.03787: input datum D1 = Fan 2023 a_e; A1(10) = 6.08(16), eq. (81)"
+  "Mohr, Newell, Taylor, Tiesinga, CODATA 2022, arXiv:2409.03787: input datum D1 = Fan 2023 a_e; A1(10) = 6.08(16), eq. (81)",
+  "Review round 2, accessed 2026-11-18 (local; 2026-11-19 UTC): https://arxiv.org/abs/2412.06473 (abstract, v1 9 Dec 2024, v3 14 Mar 2025): about 5 sigma discrepancy, 98 diagrams recalculated, revised result 6.800(128), 'resolving the discrepancy'",
+  "Review round 2, accessed 2026-11-18: https://arxiv.org/html/2412.06473v3 (full text): eq. (3) Set V AHKN2019 = 7.668(159) (cites Atoms 7, 28 (2019)), eq. (4) AHKN2020 = 7.604(140), eq. (9) AHKN2024 = 6.800(128); 'the 5 sigma discrepancy ... has been resolved'; revised value consistent with Volkov2019 and Volkov2024; no revised total A1(10) stated",
+  "Review round 2, accessed 2026-11-18: https://inspirehep.net/api/arxiv/2412.06473 (INSPIRE record): Phys. Rev. D 111 (2025) L031902, DOI 10.1103/PhysRevD.111.L031902; authors Aoyama, Hayakawa, Hirayama, Nio",
+  "Review round 2, accessed 2026-11-18: https://arxiv.org/abs/2404.00649 (Volkov abstract, re-read): A1(10) = 5.891(61), 'The discrepancy is 5 sigma'"
  ],
- "events_emitted": 13,
- "events_note": "13 events from this worker: 10 in the first round (strategy, discovery x2, insight, pattern, code, explain, connection, struggle, proved) and 3 in the repair round (discovery: dashboard relevance claim; discovery: muon/tau split controls; pattern: correction of the first-round code event, which said 31 theorems when the file had 30, and of the example docstring). The first-round explain event repeats the muon/tau loops phrasing that the repair round corrected. All under 550 characters; emit.sh also wrote one automatic figure record in the first round.",
- "hooks": "Pre-commit passed on both first-round code commits and on the repair-round commit; each time it printed a non-blocking .sorry-db drift WARN (the module adds no sorry; .sorry-db is not an owned path and was not touched).",
- "mutants_note": "First-round mutants (MutFullInsideCodata2022, MutThreeLoopInCodata2022, MutMonoNoC2Bound, MutFullLooseC4, MutHadronicDigitSwap) are copies of the first-round module (sha256 5cbe5efe80fc5ec14ddfe5ea89c98535067c30710eab76d62705201dad735f40) with one change each, each also truncated after the theorem it targets (earlier wording omitted the truncation). Repair-round mutants (MutTauDroppedMisses, MutMuonDroppedOverlaps) are full, untruncated copies of the final module with one claim changed. None is committed. The repair round changed no proof the first-round mutants target.",
+ "events_emitted": 16,
+ "events_note": "16 records under investigation id claude-alpha-inverse-from-electron-g2-2026-11-19 in /home/mischa/projects/PhysProof/JOURNAL/events/1062, counted 2026-11-19T05:48Z: 15 authored events plus the one automatic figure record emit.sh wrote in the first round (earlier receipts counted 13 and named the figure record separately; the measured count includes it). First round 10 (strategy, discovery x2, insight, pattern, code, explain, connection, struggle, proved) + figure; repair round 3 (discovery 3b185dce, discovery 6bd2aee7, pattern c472dea4); review round 2 two corrections, both type discovery, 504 and 523 characters: 1e448641 corrects insight ec44a886 and struggle b1551a7e (the loose 5e-8 bracket never reaches CODATA 2018; it is needed for the stated window and the upper-edge result), d0aec67d updates discovery 79cbbba0 (the 2025 Set V revision is consistent with Volkov). The first-round explain event repeats the muon/tau loops phrasing that the repair round corrected. All authored events are under 550 characters.",
+ "hooks": "Pre-commit passed on both first-round code commits and on the repair-round commit; each time it printed a non-blocking .sorry-db drift WARN (the module adds no sorry; .sorry-db is not an owned path and was not touched). Review round 2: pre-commit passed on code commit 3b3210b93 (the same non-blocking .sorry-db drift WARN; the module adds no sorry).",
+ "mutants_note": "First-round mutants (MutFullInsideCodata2022, MutThreeLoopInCodata2022, MutMonoNoC2Bound, MutFullLooseC4, MutHadronicDigitSwap) are copies of the first-round module (sha256 5cbe5efe80fc5ec14ddfe5ea89c98535067c30710eab76d62705201dad735f40) with one change each, each also truncated after the theorem it targets (earlier wording omitted the truncation). Repair-round mutants (MutTauDroppedMisses, MutMuonDroppedOverlaps) are full, untruncated copies of the repair-round module (sha256 126a2088...) with one claim changed; their line numbers refer to that file. None is committed. The repair round changed no proof the first-round mutants target. Review-round-2 mutant MutTauLowerEdgeWindow is a full copy of the final module (sha256 93e36e9c...) with one window edge raised and its evaluation point recomputed.",
  "repair_round": {
   "trigger": "independent verifier findings on commit 60ae67e66 (one major, three minor, all claims lens)",
   "fixes": [
@@ -560,5 +613,32 @@
    }
   ],
   "events_this_round": 3
+ },
+ "review_round_2": {
+  "trigger": "independent verifier findings on head d85b077f0 (three minor, all claims lens), via polish4.json",
+  "commits": {
+   "code": "3b3210b93 (Revised Set V settles the five-loop gap; lower-edge windows now in the types)",
+   "receipt": "the commit that adds this section"
+  },
+  "statements_changed": "none; three theorems added (full_root_volkov_at_lower_edge, without_tau_at_lower_edge, without_electroweak_at_lower_edge); 49 -> 52 declarations",
+  "fixes": [
+   {
+    "finding": "minor (claims): module 'Where it breaks' five-loop bullet and the fiveLoopVolkov2024 docstring said the five-loop coefficient 'is disputed' in the present tense; Aoyama, Hayakawa, Hirayama and Nio (PRD 111, L031902 (2025), arXiv:2412.06473) revised Set V to 6.800(128), consistent with Volkov; receipt limitations[1] and event 79cbbba0 carried the same framing",
+    "fix": "Cited from sources fetched this run (URLs and access date in sources_read_this_run), not from memory. The bullet now says AKN 2019's 6.737(159) WAS about 5 sigma from Volkov's 5.891(61), that the 2025 paper traced the gap to 98 Set V integrals and revised Set V from 7.668(159) to 6.800(128), consistent with Volkov, that the paper states no new total (the substituted total, about 5.87, is labelled as arithmetic done here, its root about 2e-10 below the Volkov-based one by external evaluation), that full_root_volkov is the variant closer to the revised value, and that the AKN 2019 series stays the headline because akn2019_inversion_reproduced checks the transcription against that paper. fiveLoopVolkov2024's docstring says the same in short; fiveLoopAKN2019's docstring points to the revision and says why the 2019 value is kept. The finding's 'found a bug' is worded as 'recomputed' here: the fetched text describes higher-statistics recomputation of 98 integrals whose differences were not random, not a named bug. limitations[1] rewritten to match. Correction event d0aec67d emitted for 79cbbba0."
+   },
+   {
+    "finding": "minor (claims): docstrings of full_root_volkov_overlaps_codata2022, without_tau_still_overlaps_codata2022 and without_electroweak_still_overlaps_codata2022 described a fixed a, 'the unique root' and a numeric window that their exists-statements do not export",
+    "fix": "Took the finding's first option without changing any existing statement: added full_root_volkov_at_lower_edge, without_tau_at_lower_edge and without_electroweak_at_lower_edge in the form of full_root_at_lower_edge (a = 115965218046/10^14 fixed, the exists-unique root from aeSeries_existsUnique_root, and L < 1/(pi x) < U and CODATA 2022 membership for every root in (0, 1/100)); the window bounds hL, hU that the old proofs computed and discarded are now the exported conclusions. The three overlap theorems keep their statements, are derived from the new ones, and their docstrings now say 'some a in the 1 sigma interval (the proof uses its lower edge) has a root in (0, 1/100) inside the CODATA 2022 1 sigma interval' and point to the new theorem for uniqueness and the window. Same fix applied to the sibling full_root_overlaps_codata2022 docstring, which said 'its unique perturbative root'. Module main-results list, assert_pure_kernel guards and receipt controls updated. Mutant MutTauLowerEdgeWindow (window edge raised to 137.035999185) fails at the series evaluation, so the exported window is load-bearing."
+   },
+   {
+    "finding": "minor (claims): insight event ec44a886 and struggle event b1551a7e said the in-tree 5e-8 Petermann-Sommerfield bracket blurs or exceeds the gap to the CODATA 2018 exclusion; it does not",
+    "fix": "Re-evaluated independently (Python Decimal, 70 digits, constants computed in the script): with c2 at both loose-bracket ends and c3 at both bracket ends, over the whole a_e interval, the full root stays in 137.0359991288..137.0359991917, at least 2.4e-8 above CODATA 2018's 137.035999105; the lower-edge range 137.0359991596..137.0359991917 stays inside CODATA 2022; the upper-edge range reaches 137.0359991609 > 137.035999156. So the tight bracket is needed only for the stated full_root window (MutFullLooseC4) and for full_root_at_upper_edge_below_codata2022. Events cannot be edited: one correction emitted, discovery 1e448641 (504 characters, --plg-conf 80). The module docstring and receipt already stated this correctly and are unchanged on this point; events_emitted is now the measured 16 and events_note lists the correction."
+   },
+   {
+    "finding": "lean-check warning (task rule: fix every warning): line 109, main-results list in the module docstring, over 100 characters",
+    "fix": "rewrapped while adding the new theorems to that list; the final check output has no warning lines"
+   }
+  ],
+  "events_this_round": 2
  }
 }
