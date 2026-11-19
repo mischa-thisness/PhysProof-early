@@ -1,0 +1,314 @@
+{
+ "task": "claude-muon-decay-kinoshita-sirlin-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/muon-decay-kinoshita-sirlin-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/ParticlePhysics/MuonDecayRadiativeCorrection.lean",
+   "sha256": "4f3651a4e3444a9d848b729dffb1a0435336496a8ec630b783d3c7b504657121",
+   "lines": 602
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muon-decay-kinoshita-sirlin-2026-11-16 PhysProof/Validation/ParticlePhysics/MuonDecayRadiativeCorrection.lean --olean",
+   "exit_code": 0,
+   "output_tail": "phaseSpaceF : ℝ → ℝ\nkinoshitaSirlinDelta : ℝ → ℝ\nPhysProof.MuonDecayRadiativeCorrection.lifetimeRatio_tight : lifetimeRatio ∈ Set.Icc (999994 / 10 ^ 6) (999995 / 10 ^ 6)\nPhysProof.MuonDecayRadiativeCorrection.lifetimeRatio_mem_window :\n  lifetimeRatio ∈ Set.Icc (1 - 5 / 10 ^ 5) (1 + 5 / 10 ^ 5)\nPhysProof.MuonDecayRadiativeCorrection.lifetimeRatioNoLoop_gt : 1004 / 1000 < lifetimeRatioNoLoop\nPhysProof.MuonDecayRadiativeCorrection.gFermiSq_corrected_residual_lt_tree_gap :\n  600 * |gFermiSqPDG_MeVm4 - gFermiSqCorrected_MeVm4| < gFermiSqPDG_MeVm4 - gFermiSq_tree_MeVm4\n(no warnings, no errors; only the #check output)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muon-decay-kinoshita-sirlin-2026-11-16 .scratch-work/MuonAxioms.lean   (untracked scratch: imports the module, #print axioms for all 30 assert_pure_kernel targets)",
+   "exit_code": 0,
+   "output_tail": "30/30 declarations: depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muon-decay-kinoshita-sirlin-2026-11-16 .scratch-work/MuonMutants.lean   (untracked scratch: five mutants plus one unmutated twin)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MuonMutants.lean:10:43: error: unsolved goals\n.scratch-work/MuonMutants.lean:16:43: error: unsolved goals\n.scratch-work/MuonMutants.lean:27:43: error: unsolved goals\n.scratch-work/MuonMutants.lean:33:5: error: unsolved goals\n.scratch-work/MuonMutants.lean:49:2: error: unsolved goals\nEach mutant's error message ends in '⊢ False' after norm_num evaluated the false numeric claim; the unmutated twin (line 53) elaborates."
+  },
+  {
+   "command": "python3 scripts/check-module-header.py analyse() on a copy of the module",
+   "exit_code": 0,
+   "output_tail": "{'classification': 'CONFORMING', 'position': 'header', 'has_module_doc': True}"
+  },
+  {
+   "command": "LEAN_DIR=PhysProof bash scripts/dashboard-yaml-lint.sh on a copy of the module",
+   "exit_code": 0,
+   "output_tail": "SUMMARY: 1/1 files fully valid  Errors: 0  Warnings: 0"
+  }
+ ],
+ "axioms": {
+  "phaseSpaceF_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "phaseSpaceF_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kinoshitaSirlinDelta_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "kinoshitaSirlinDelta_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatioWith_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ratioPrefactor_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatioWith_eq_tree": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatioTree_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "electronMuonMassRatioSq_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "alphaCodata2022_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "pi_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "log_electronMuonMassRatioSq_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "phaseSpaceF_bounds_of_neg_log": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "phaseSpaceF_at_electron_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "one_add_kinoshitaSirlinDelta_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatioWith_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatio_tight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatio_mem_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatioNoLoop_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatioNoLoop_gt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatioNoPhaseSpace_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatioTree_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatioNoLoop_not_mem_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatioNoPhaseSpace_not_mem_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatioTree_not_mem_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatioSignFlipped_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "lifetimeRatioSignFlipped_not_mem_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gFermiSqCorrected_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gFermiSq_corrected_residual_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "gFermiSq_corrected_residual_lt_tree_gap": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "lifetimeRatioNoLoop_not_mem_window",
+   "kind": "proved negation (drop the loop factor)",
+   "expected": "ratio without (1+delta) is outside [1-5e-5,1+5e-5]",
+   "observed": "proved; lifetimeRatioNoLoop_mem gives [1.0042,1.0043], lifetimeRatioNoLoop_gt gives > 1.004"
+  },
+  {
+   "name": "lifetimeRatioNoPhaseSpace_not_mem_window",
+   "kind": "proved negation (drop the phase-space factor)",
+   "expected": "ratio without F(x) is outside the window",
+   "observed": "proved; lifetimeRatioNoPhaseSpace_mem gives [1.00018,1.00019]"
+  },
+  {
+   "name": "lifetimeRatioTree_not_mem_window",
+   "kind": "proved negation (drop both)",
+   "expected": "tree ratio outside the window",
+   "observed": "proved; lifetimeRatioTree_mem gives [1.0044,1.0045]"
+  },
+  {
+   "name": "lifetimeRatioSignFlipped_not_mem_window",
+   "kind": "proved negation (coefficient pi^2-25/4 instead of 25/4-pi^2)",
+   "expected": "outside the window",
+   "observed": "proved; lifetimeRatioSignFlipped_mem gives [1.0084,1.0085]"
+  },
+  {
+   "name": "mutant M1 (scratch line 10)",
+   "kind": "main proof run against the dropped-loop variant",
+   "expected": "fail on the false upper numeric bound",
+   "observed": "error: unsolved goals ⊢ False at the upper-bound norm_num (10:43)"
+  },
+  {
+   "name": "mutant M2 (scratch line 16)",
+   "kind": "main proof run against the dropped-phase-space variant",
+   "expected": "fail on the false upper numeric bound",
+   "observed": "error: unsolved goals ⊢ False (16:43)"
+  },
+  {
+   "name": "mutant M3 (scratch line 27)",
+   "kind": "main proof run against the sign-flipped coefficient",
+   "expected": "fail on the false upper numeric bound",
+   "observed": "error: unsolved goals ⊢ False (27:43)"
+  },
+  {
+   "name": "mutant M4 (scratch line 33)",
+   "kind": "main proof with the window shrunk to 1e-6",
+   "expected": "fail on the false LOWER bound (true ratio 0.9999944)",
+   "observed": "error: unsolved goals ⊢ False at the lower-bound norm_num (33:5)"
+  },
+  {
+   "name": "mutant M5 (scratch line 49)",
+   "kind": "phase-space bracket shifted up by 1e-4",
+   "expected": "fail on the false lower F bound",
+   "observed": "error: unsolved goals, case left, ⊢ False (49:2)"
+  },
+  {
+   "name": "unmutated twin (scratch line 53)",
+   "kind": "positive control in the same mutant file",
+   "expected": "elaborates",
+   "observed": "no error reported at line 53"
+  }
+ ],
+ "declarations": [
+  "PhysProof.MuonDecayRadiativeCorrection.phaseSpaceF",
+  "PhysProof.MuonDecayRadiativeCorrection.kinoshitaSirlinDelta",
+  "PhysProof.MuonDecayRadiativeCorrection.phaseSpaceF_one",
+  "PhysProof.MuonDecayRadiativeCorrection.phaseSpaceF_zero",
+  "PhysProof.MuonDecayRadiativeCorrection.kinoshitaSirlinDelta_eq",
+  "PhysProof.MuonDecayRadiativeCorrection.kinoshitaSirlinDelta_neg",
+  "PhysProof.MuonDecayRadiativeCorrection.electronMuonMassRatioSq",
+  "PhysProof.MuonDecayRadiativeCorrection.alphaCodata2022",
+  "PhysProof.MuonDecayRadiativeCorrection.gFermiSqPDG_MeVm4",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioWith",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatio",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioNoLoop",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioNoPhaseSpace",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioTree",
+  "PhysProof.MuonDecayRadiativeCorrection.ratioPrefactor",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioWith_eq",
+  "PhysProof.MuonDecayRadiativeCorrection.ratioPrefactor_eq",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioWith_eq_tree",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioTree_eq",
+  "PhysProof.MuonDecayRadiativeCorrection.electronMuonMassRatioSq_eq",
+  "PhysProof.MuonDecayRadiativeCorrection.alphaCodata2022_eq",
+  "PhysProof.MuonDecayRadiativeCorrection.pi_bracket",
+  "PhysProof.MuonDecayRadiativeCorrection.log_electronMuonMassRatioSq_bounds",
+  "PhysProof.MuonDecayRadiativeCorrection.phaseSpaceF_bounds_of_neg_log",
+  "PhysProof.MuonDecayRadiativeCorrection.phaseSpaceF_at_electron_bounds",
+  "PhysProof.MuonDecayRadiativeCorrection.one_add_kinoshitaSirlinDelta_bounds",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioWith_mem",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatio_tight",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatio_mem_window",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioNoLoop_mem",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioNoLoop_gt",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioNoPhaseSpace_mem",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioTree_mem",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioNoLoop_not_mem_window",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioNoPhaseSpace_not_mem_window",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioTree_not_mem_window",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioSignFlipped_mem",
+  "PhysProof.MuonDecayRadiativeCorrection.lifetimeRatioSignFlipped_not_mem_window",
+  "PhysProof.MuonDecayRadiativeCorrection.gFermiSqCorrected_MeVm4",
+  "PhysProof.MuonDecayRadiativeCorrection.gFermiSqCorrected_eq",
+  "PhysProof.MuonDecayRadiativeCorrection.gFermiSq_corrected_residual_mem",
+  "PhysProof.MuonDecayRadiativeCorrection.gFermiSq_corrected_residual_lt_tree_gap"
+ ],
+ "root_import": "PhysProof.Validation.ParticlePhysics.MuonDecayRadiativeCorrection",
+ "limitations": [
+  "Circularity: PDG/CODATA extract G_F from tau_mu with this formula plus its higher-order terms, so the result is a consistency check of the encoded literals, not an independent prediction of G_F.",
+  "The phase-space function F(x) and the one-loop coefficient 25/4 - pi^2 are cited (PDG 2024 electroweak review; Kinoshita-Sirlin 1959), not derived; no phase-space integral or loop diagram is evaluated.",
+  "Omitted: two-loop QED (van Ritbergen-Stuart 1999), running of alpha to m_mu, m_e corrections to the one-loop coefficient, W-propagator term. Their sizes are not computed; the residual ratio-1 in [-6e-6,-5e-6] is not attributed.",
+  "The 5e-5 window is a chosen tolerance; that it covers the omitted terms is not proved. Input uncertainties are not propagated; all theorems use central values.",
+  "phaseSpaceF_zero uses Lean's log 0 = 0; the limit x^2 ln x -> 0 is stated in prose only."
+ ],
+ "uncertainty": "Low. All numeric claims rechecked in Python Decimal (ratio 0.99999440, no-loop 1.0042160, no-phase-space 1.0001815, tree 1.0044038, residual -7.62e-28 MeV^-4) and kernel-checked with margins >= 1.6e-7 in the ratio. Integration notes: the integrator adds the root import; dashboard/src/data/glossary-coverage.json module_inventory may need this module registered for the glossary-coverage gate (outside my owned paths).",
+ "events_emitted": 9,
+ "events_note": "9 live-feed events (strategy, insight, code, discovery, explain d1, connection d1, pattern, struggle d1, proved). emit.sh printed SCHEMA_WARN that type 'struggle' is deprecated in favour of 'stuck'; the event was still logged.",
+ "commits": [
+  "6eee067b36d9b70b81beac4f86dc131083ddd5bf (module + interim receipt)"
+ ]
+}
