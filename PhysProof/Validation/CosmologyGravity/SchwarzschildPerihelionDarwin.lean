@@ -421,6 +421,437 @@ theorem darwinAzimuth_int_mul {M p e : ℝ} (h : ∀ χ, darwinY M p e χ < 1) (
     (fun a b => (continuous_darwinRate h).intervalIntegrable a b)
   simpa [zsmul_eq_mul] using this
 
+
+/-! ## The orbit as a function of the azimuth -/
+
+/-- For `χ ≥ 0`, `φ(χ) ≥ χ`; for `χ ≤ 0`, `φ(χ) ≤ χ` (the rate is at least 1). -/
+theorem darwinAzimuth_sub_self_monotone {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) :
+    Monotone (fun χ => darwinAzimuth M p e χ - χ) := by
+  have hp0 : 0 < p := by nlinarith
+  have h := darwinY_lt_one hM he0 hp
+  apply monotone_of_hasDerivAt_nonneg (f' := fun χ => darwinRate M p e χ - 1)
+  · intro χ
+    exact (hasDerivAt_darwinAzimuth h χ).sub (hasDerivAt_id χ)
+  · intro χ
+    have := one_le_darwinRate (darwinY_nonneg hM hp0 he0 he1 χ) (h χ)
+    show 0 ≤ darwinRate M p e χ - 1
+    linarith
+
+theorem darwinAzimuth_surjective {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) :
+    Function.Surjective (darwinAzimuth M p e) := by
+  have h := darwinY_lt_one hM he0 hp
+  have hmono := darwinAzimuth_sub_self_monotone hM he0 he1 hp
+  have hge : ∀ χ, 0 ≤ χ → χ ≤ darwinAzimuth M p e χ := fun χ hχ => by
+    have := hmono hχ
+    simp only [darwinAzimuth_zero, sub_zero] at this
+    linarith
+  have hle : ∀ χ, χ ≤ 0 → darwinAzimuth M p e χ ≤ χ := fun χ hχ => by
+    have := hmono hχ
+    simp only [darwinAzimuth_zero, sub_zero] at this
+    linarith
+  refine (continuous_darwinAzimuth h).surjective ?_ ?_
+  · exact tendsto_atTop_mono' atTop (eventually_ge_atTop 0 |>.mono hge) tendsto_id
+  · exact tendsto_atBot_mono' atBot (eventually_le_atBot 0 |>.mono hle) tendsto_id
+
+/-- The inverse of the azimuth map: the Darwin angle `χ` at azimuth `φ`. -/
+def darwinChi (M p e : ℝ) : ℝ → ℝ := Function.invFun (darwinAzimuth M p e)
+
+/-- The orbit as a function of the azimuth, `u(φ) = u(χ(φ))`. -/
+def darwinOrbit (M p e φ : ℝ) : ℝ := darwinU p e (darwinChi M p e φ)
+
+/-- The orbit slope as a function of the azimuth. -/
+def darwinOrbitSlope (M p e φ : ℝ) : ℝ := darwinW M p e (darwinChi M p e φ)
+
+theorem darwinAzimuth_darwinChi {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) (φ : ℝ) :
+    darwinAzimuth M p e (darwinChi M p e φ) = φ :=
+  Function.invFun_eq (darwinAzimuth_surjective hM he0 he1 hp φ)
+
+theorem darwinChi_darwinAzimuth {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e)
+    (hp : (6 + 2 * e) * M < p) (χ : ℝ) :
+    darwinChi M p e (darwinAzimuth M p e χ) = χ :=
+  Function.leftInverse_invFun (darwinAzimuth_strictMono (darwinY_lt_one hM he0 hp)).injective χ
+
+theorem darwinChi_strictMono {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) : StrictMono (darwinChi M p e) := by
+  intro a b hab
+  have hmono := darwinAzimuth_strictMono (darwinY_lt_one hM he0 hp)
+  by_contra hcon
+  have := hmono.monotone (not_lt.1 hcon)
+  rw [darwinAzimuth_darwinChi hM he0 he1 hp, darwinAzimuth_darwinChi hM he0 he1 hp] at this
+  linarith
+
+theorem continuous_darwinChi {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) : Continuous (darwinChi M p e) := by
+  refine (darwinChi_strictMono hM he0 he1 hp).monotone.continuous_of_surjective ?_
+  intro χ
+  exact ⟨darwinAzimuth M p e χ, darwinChi_darwinAzimuth hM he0 hp χ⟩
+
+theorem hasDerivAt_darwinChi {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) (φ : ℝ) :
+    HasDerivAt (darwinChi M p e) (darwinRate M p e (darwinChi M p e φ))⁻¹ φ := by
+  have h := darwinY_lt_one hM he0 hp
+  exact HasDerivAt.of_local_left_inverse
+    (continuous_darwinChi hM he0 he1 hp).continuousAt
+    (hasDerivAt_darwinAzimuth h _) (darwinRate_pos (h _)).ne'
+    (Eventually.of_forall (darwinAzimuth_darwinChi hM he0 he1 hp))
+
+/-- `du/dφ` along the orbit is the slope `w`. -/
+theorem hasDerivAt_darwinOrbit {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) (φ : ℝ) :
+    HasDerivAt (darwinOrbit M p e) (darwinOrbitSlope M p e φ) φ := by
+  have h := darwinY_lt_one hM he0 hp
+  have hc := hasDerivAt_darwinChi hM he0 he1 hp φ
+  have hu := hasDerivAt_darwinU_eq_W_mul_rate (h (darwinChi M p e φ))
+  have := hu.comp φ hc
+  refine this.congr_deriv ?_
+  have hr := (darwinRate_pos (h (darwinChi M p e φ))).ne'
+  unfold darwinOrbitSlope
+  field_simp
+
+/-- `d²u/dφ² = M/L² + 3Mu² − u` along the orbit. -/
+theorem hasDerivAt_darwinOrbitSlope {M p e : ℝ} (hM : 0 < M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) (φ : ℝ) :
+    HasDerivAt (darwinOrbitSlope M p e)
+      (binetRHS M (darwinL2 M p e) (darwinOrbit M p e φ) - darwinOrbit M p e φ) φ := by
+  have h := darwinY_lt_one hM.le he0 hp
+  have hp0 : 0 < p := by nlinarith
+  have hq := darwin_q_pos hM he0 he1 hp
+  have hc := hasDerivAt_darwinChi hM.le he0 he1 hp φ
+  have hw := hasDerivAt_darwinW hM.ne' hp0.ne' hq.ne' (h (darwinChi M p e φ))
+  have := hw.comp φ hc
+  refine this.congr_deriv ?_
+  have hr := (darwinRate_pos (h (darwinChi M p e φ))).ne'
+  unfold darwinOrbit
+  field_simp
+
+/-- **Binet's equation.** On the bound-orbit window, the orbit `u(φ)` satisfies
+    `u″(φ) + u(φ) = M/L² + 3M u(φ)²` at every azimuth. -/
+theorem darwinOrbit_binet_equation {M p e : ℝ} (hM : 0 < M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) (φ : ℝ) :
+    deriv (deriv (darwinOrbit M p e)) φ + darwinOrbit M p e φ =
+      M / darwinL2 M p e + 3 * M * darwinOrbit M p e φ ^ 2 := by
+  have hd : deriv (darwinOrbit M p e) = darwinOrbitSlope M p e :=
+    funext fun ψ => (hasDerivAt_darwinOrbit hM.le he0 he1 hp ψ).deriv
+  rw [hd, (hasDerivAt_darwinOrbitSlope hM he0 he1 hp φ).deriv]
+  unfold binetRHS
+  ring
+
+/-- The first integral along the orbit: `u′(φ)² = F(u(φ))`. -/
+theorem darwinOrbit_first_integral {M p e : ℝ} (hM : 0 < M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) (φ : ℝ) :
+    deriv (darwinOrbit M p e) φ ^ 2 =
+      orbitRHS M (darwinE2 M p e) (darwinL2 M p e) (darwinOrbit M p e φ) := by
+  have hp0 : 0 < p := by nlinarith
+  rw [(hasDerivAt_darwinOrbit hM.le he0 he1 hp φ).deriv]
+  exact darwinW_sq hM.ne' hp0.ne' (darwin_q_pos hM he0 he1 hp).ne'
+    (darwinY_lt_one hM.le he0 hp _)
+
+/-- `χ(φ + φ(2π)) = χ(φ) + 2π`. -/
+theorem darwinChi_add_period {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) (φ : ℝ) :
+    darwinChi M p e (φ + darwinAzimuth M p e (2 * π)) = darwinChi M p e φ + 2 * π := by
+  have h := darwinY_lt_one hM he0 hp
+  conv_lhs => rw [← darwinAzimuth_darwinChi hM he0 he1 hp φ, ← darwinAzimuth_add_two_pi h]
+  exact darwinChi_darwinAzimuth hM he0 hp _
+
+/-- The orbit has azimuthal period `φ(2π) = 2π + Δφ`. -/
+theorem darwinOrbit_add_period {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 ≤ e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) (φ : ℝ) :
+    darwinOrbit M p e (φ + (2 * π + darwinAdvance M p e)) = darwinOrbit M p e φ := by
+  have : 2 * π + darwinAdvance M p e = darwinAzimuth M p e (2 * π) := by
+    unfold darwinAdvance; ring
+  rw [this]
+  unfold darwinOrbit
+  rw [darwinChi_add_period hM he0 he1 hp]
+  unfold darwinU
+  rw [cos_add_two_pi]
+
+/-- `u(φ) ≤ (1 + e)/p`: the perihelion value is the maximum of `u`. -/
+theorem darwinOrbit_le_perihelion {M p e : ℝ} (hp0 : 0 < p) (he0 : 0 ≤ e) (φ : ℝ) :
+    darwinOrbit M p e φ ≤ (1 + e) / p := by
+  unfold darwinOrbit darwinU
+  rw [div_le_div_iff_of_pos_right hp0]
+  nlinarith [cos_le_one (darwinChi M p e φ),
+    mul_le_mul_of_nonneg_left (cos_le_one (darwinChi M p e φ)) he0]
+
+/-- **The perihelia sit exactly at `(2π + Δφ)ℤ`.** For `0 < e` on the
+    bound-orbit window, `u(φ)` attains its maximum `(1 + e)/p` exactly when
+    `φ = n(2π + Δφ)` for an integer `n`. -/
+theorem darwinOrbit_eq_perihelion_iff {M p e : ℝ} (hM : 0 ≤ M) (he0 : 0 < e) (he1 : e ≤ 1)
+    (hp : (6 + 2 * e) * M < p) (φ : ℝ) :
+    darwinOrbit M p e φ = (1 + e) / p ↔
+      ∃ n : ℤ, φ = n * (2 * π + darwinAdvance M p e) := by
+  have hp0 : 0 < p := by nlinarith
+  have h := darwinY_lt_one hM he0.le hp
+  have hper : 2 * π + darwinAdvance M p e = darwinAzimuth M p e (2 * π) := by
+    unfold darwinAdvance; ring
+  rw [hper]
+  have hcos : darwinOrbit M p e φ = (1 + e) / p ↔ cos (darwinChi M p e φ) = 1 := by
+    unfold darwinOrbit darwinU
+    constructor
+    · intro hh
+      field_simp at hh
+      have : e * (cos (darwinChi M p e φ) - 1) = 0 := by linarith
+      rcases mul_eq_zero.1 this with h1 | h1
+      · exact absurd h1 he0.ne'
+      · linarith
+    · intro hh; rw [hh]; ring
+  rw [hcos, cos_eq_one_iff]
+  constructor
+  · rintro ⟨n, hn⟩
+    refine ⟨n, ?_⟩
+    rw [← darwinAzimuth_int_mul h, hn, darwinAzimuth_darwinChi hM he0.le he1 hp]
+  · rintro ⟨n, hn⟩
+    refine ⟨n, ?_⟩
+    rw [hn, ← darwinAzimuth_int_mul h, darwinChi_darwinAzimuth hM he0.le hp]
+
+/-! ## Pointwise bounds on `(1 − y)^(−1/2)` -/
+
+theorem one_add_half_le_inv_sqrt {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y < 1) :
+    1 + y / 2 ≤ 1 / √(1 - y) := by
+  have hs : 0 < √(1 - y) := Real.sqrt_pos.2 (by linarith)
+  have hss : √(1 - y) ^ 2 = 1 - y := Real.sq_sqrt (by linarith)
+  rw [le_div_iff₀ hs]
+  have hx0 : 0 ≤ (1 + y / 2) * √(1 - y) := by positivity
+  have hx2 : ((1 + y / 2) * √(1 - y)) ^ 2 = 1 - y ^ 2 * (3 + y) / 4 := by
+    rw [mul_pow, hss]; ring
+  have hx2' : ((1 + y / 2) * √(1 - y)) ^ 2 ≤ 1 := by
+    rw [hx2]; have : 0 ≤ y ^ 2 * (3 + y) := by positivity
+    linarith
+  nlinarith
+
+theorem one_add_half_lt_inv_sqrt {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) :
+    1 + y / 2 < 1 / √(1 - y) := by
+  have hs : 0 < √(1 - y) := Real.sqrt_pos.2 (by linarith)
+  have hss : √(1 - y) ^ 2 = 1 - y := Real.sq_sqrt (by linarith)
+  rw [lt_div_iff₀ hs]
+  have hx0 : 0 ≤ (1 + y / 2) * √(1 - y) := by positivity
+  have hx2 : ((1 + y / 2) * √(1 - y)) ^ 2 = 1 - y ^ 2 * (3 + y) / 4 := by
+    rw [mul_pow, hss]; ring
+  have hx2' : ((1 + y / 2) * √(1 - y)) ^ 2 < 1 := by
+    rw [hx2]; have : 0 < y ^ 2 * (3 + y) := by positivity
+    linarith
+  nlinarith
+
+theorem inv_sqrt_le_one_add_half_add_sq {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y ≤ 1 / 2) :
+    1 / √(1 - y) ≤ 1 + y / 2 + y ^ 2 := by
+  have hs : 0 < √(1 - y) := Real.sqrt_pos.2 (by linarith)
+  have hss : √(1 - y) ^ 2 = 1 - y := Real.sq_sqrt (by linarith)
+  rw [div_le_iff₀ hs]
+  have hx0 : 0 ≤ (1 + y / 2 + y ^ 2) * √(1 - y) := by positivity
+  have hx2 : ((1 + y / 2 + y ^ 2) * √(1 - y)) ^ 2 =
+      1 + y ^ 2 * (5 / 4 * (1 - y) - y ^ 3) := by
+    rw [mul_pow, hss]; ring
+  have hy3 : y ^ 3 ≤ 1 / 8 := by
+    calc y ^ 3 ≤ (1 / 2) ^ 3 := pow_le_pow_left₀ hy0 hy1 3
+      _ = 1 / 8 := by norm_num
+  have key : 0 ≤ y ^ 2 * (5 / 4 * (1 - y) - y ^ 3) := by
+    apply mul_nonneg (sq_nonneg y); linarith
+  have hx2' : 1 ≤ ((1 + y / 2 + y ^ 2) * √(1 - y)) ^ 2 := by rw [hx2]; linarith
+  nlinarith
+
+theorem second_order_le_inv_sqrt {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y < 1) :
+    1 + y / 2 + 3 * y ^ 2 / 8 ≤ 1 / √(1 - y) := by
+  have hs : 0 < √(1 - y) := Real.sqrt_pos.2 (by linarith)
+  have hss : √(1 - y) ^ 2 = 1 - y := Real.sq_sqrt (by linarith)
+  rw [le_div_iff₀ hs]
+  have hx0 : 0 ≤ (1 + y / 2 + 3 * y ^ 2 / 8) * √(1 - y) := by positivity
+  have hx2 : ((1 + y / 2 + 3 * y ^ 2 / 8) * √(1 - y)) ^ 2 =
+      1 - y ^ 3 * (40 + 15 * y + 9 * y ^ 2) / 64 := by
+    rw [mul_pow, hss]; ring
+  have hx2' : ((1 + y / 2 + 3 * y ^ 2 / 8) * √(1 - y)) ^ 2 ≤ 1 := by
+    rw [hx2]; have : 0 ≤ y ^ 3 * (40 + 15 * y + 9 * y ^ 2) := by positivity
+    linarith
+  nlinarith
+
+theorem inv_sqrt_le_second_order_add_cube {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y ≤ 1 / 2) :
+    1 / √(1 - y) ≤ 1 + y / 2 + 3 * y ^ 2 / 8 + y ^ 3 := by
+  have hs : 0 < √(1 - y) := Real.sqrt_pos.2 (by linarith)
+  have hss : √(1 - y) ^ 2 = 1 - y := Real.sq_sqrt (by linarith)
+  rw [div_le_iff₀ hs]
+  have hx0 : 0 ≤ (1 + y / 2 + 3 * y ^ 2 / 8 + y ^ 3) * √(1 - y) := by positivity
+  have hx2 : ((1 + y / 2 + 3 * y ^ 2 / 8 + y ^ 3) * √(1 - y)) ^ 2 =
+      1 + y ^ 3 * (11 / 8 - 79 / 64 * y - 25 / 64 * y ^ 2 + y ^ 3 / 4 - y ^ 4) := by
+    rw [mul_pow, hss]; ring
+  have hy2 : y ^ 2 ≤ 1 / 4 := by nlinarith
+  have hy4 : y ^ 4 ≤ 1 / 16 := by nlinarith
+  have hb : 0 ≤ 11 / 8 - 79 / 64 * y - 25 / 64 * y ^ 2 + y ^ 3 / 4 - y ^ 4 := by
+    have : 0 ≤ y ^ 3 := by positivity
+    linarith
+  have key : 0 ≤ y ^ 3 * (11 / 8 - 79 / 64 * y - 25 / 64 * y ^ 2 + y ^ 3 / 4 - y ^ 4) :=
+    mul_nonneg (by positivity) hb
+  have hx2' : 1 ≤ ((1 + y / 2 + 3 * y ^ 2 / 8 + y ^ 3) * √(1 - y)) ^ 2 := by
+    rw [hx2]; linarith
+  nlinarith
+
+/-! ## The integrals -/
+
+theorem intervalIntegrable_darwinY (M p e a b : ℝ) :
+    IntervalIntegrable (darwinY M p e) MeasureTheory.volume a b :=
+  (continuous_darwinY M p e).intervalIntegrable a b
+
+theorem integral_first_order (M p e : ℝ) :
+    ∫ s in (0 : ℝ)..(2 * π), (1 + darwinY M p e s / 2) = 2 * π + 6 * π * M / p := by
+  have h : ∀ s, 1 + darwinY M p e s / 2 = (1 + 3 * M / p) + (M * e / p) * cos s := by
+    intro s; unfold darwinY; ring
+  simp_rw [h]
+  rw [intervalIntegral.integral_add intervalIntegrable_const
+    ((continuous_cos.intervalIntegrable _ _).const_mul _)]
+  rw [intervalIntegral.integral_const, intervalIntegral.integral_const_mul, integral_cos]
+  simp only [sin_two_pi, sin_zero, smul_eq_mul]
+  ring
+
+theorem integral_second_order (M p e : ℝ) :
+    ∫ s in (0 : ℝ)..(2 * π), (1 + darwinY M p e s / 2 + 3 * darwinY M p e s ^ 2 / 8) =
+      2 * π + 6 * π * M / p + 3 / 2 * π * (18 + e ^ 2) * (M / p) ^ 2 := by
+  have h : ∀ s, 1 + darwinY M p e s / 2 + 3 * darwinY M p e s ^ 2 / 8 =
+      ((1 + 3 * M / p + 27 / 2 * (M / p) ^ 2) + (M * e / p + 9 * e * (M / p) ^ 2) * cos s) +
+        (3 / 2 * e ^ 2 * (M / p) ^ 2) * cos s ^ 2 := by
+    intro s; unfold darwinY; ring
+  simp_rw [h]
+  have hc : IntervalIntegrable cos MeasureTheory.volume 0 (2 * π) :=
+    continuous_cos.intervalIntegrable _ _
+  have hc2 : IntervalIntegrable (fun s => cos s ^ 2) MeasureTheory.volume 0 (2 * π) :=
+    (continuous_cos.pow 2).intervalIntegrable _ _
+  rw [intervalIntegral.integral_add (intervalIntegrable_const.add (hc.const_mul _))
+    (hc2.const_mul _)]
+  rw [intervalIntegral.integral_add intervalIntegrable_const (hc.const_mul _)]
+  rw [intervalIntegral.integral_const, intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_const_mul, integral_cos, integral_cos_sq]
+  simp only [sin_two_pi, sin_zero, cos_two_pi, cos_zero, smul_eq_mul]
+  ring
+
+/-- The window used by the bounds: `p ≥ (12 + 4e)M` gives `y ≤ 1/2`. -/
+theorem darwinY_le_half {M p e : ℝ} (hM : 0 ≤ M) (hp : 0 < p) (he0 : 0 ≤ e)
+    (hsmall : (12 + 4 * e) * M ≤ p) (χ : ℝ) : darwinY M p e χ ≤ 1 / 2 := by
+  have hK : (6 + 2 * e) * M / p ≤ 1 / 2 := by
+    rw [div_le_iff₀ hp]; linarith
+  exact (darwinY_le hM hp he0 χ).trans hK
+
+/-- **The perihelion advance, first order with a quadratic remainder** (the
+    item's second target). For `M ≥ 0`, `0 ≤ e ≤ 1` and `p ≥ (12 + 4e)M`,
+    `6πM/p ≤ Δφ ≤ 6πM/p + 2π((6 + 2e)M/p)²`. -/
+theorem darwinAdvance_bounds {M p e : ℝ} (hM : 0 ≤ M) (hp : 0 < p) (he0 : 0 ≤ e) (he1 : e ≤ 1)
+    (hsmall : (12 + 4 * e) * M ≤ p) :
+    6 * π * M / p ≤ darwinAdvance M p e ∧
+      darwinAdvance M p e ≤ 6 * π * M / p + 2 * π * ((6 + 2 * e) * M / p) ^ 2 := by
+  have hhalf := darwinY_le_half hM hp he0 hsmall
+  have hy1 : ∀ χ, darwinY M p e χ < 1 := fun χ => by linarith [hhalf χ]
+  have h2pi : (0 : ℝ) ≤ 2 * π := by positivity
+  have hIlo : IntervalIntegrable (fun s => 1 + darwinY M p e s / 2) MeasureTheory.volume
+      0 (2 * π) := intervalIntegrable_const.add ((intervalIntegrable_darwinY M p e _ _).div_const 2)
+  have hIhi : IntervalIntegrable (fun s => 1 + darwinY M p e s / 2 + ((6 + 2 * e) * M / p) ^ 2)
+      MeasureTheory.volume 0 (2 * π) := hIlo.add intervalIntegrable_const
+  have hIr : IntervalIntegrable (darwinRate M p e) MeasureTheory.volume 0 (2 * π) :=
+    (continuous_darwinRate hy1).intervalIntegrable _ _
+  unfold darwinAdvance darwinAzimuth
+  constructor
+  · have := intervalIntegral.integral_mono_on h2pi hIlo hIr (fun χ _ =>
+      one_add_half_le_inv_sqrt (darwinY_nonneg hM hp he0 he1 χ) (hy1 χ))
+    rw [integral_first_order] at this
+    linarith
+  · have := intervalIntegral.integral_mono_on h2pi hIr hIhi (fun χ _ => by
+      have h0 := darwinY_nonneg hM hp he0 he1 χ
+      have hrate := inv_sqrt_le_one_add_half_add_sq h0 (hhalf χ)
+      have hsq : darwinY M p e χ ^ 2 ≤ ((6 + 2 * e) * M / p) ^ 2 :=
+        pow_le_pow_left₀ h0 (darwinY_le hM hp he0 χ) 2
+      show darwinRate M p e χ ≤ _
+      unfold darwinRate
+      linarith)
+    rw [intervalIntegral.integral_add hIlo intervalIntegrable_const, integral_first_order,
+      intervalIntegral.integral_const, smul_eq_mul] at this
+    linarith
+
+/-- The first-order term is strictly below the exact advance when `M > 0`. -/
+theorem first_order_lt_darwinAdvance {M p e : ℝ} (hM : 0 < M) (hp : 0 < p) (he0 : 0 ≤ e)
+    (he1 : e ≤ 1) (hsmall : (12 + 4 * e) * M ≤ p) :
+    6 * π * M / p < darwinAdvance M p e := by
+  have hhalf := darwinY_le_half hM.le hp he0 hsmall
+  have hy1 : ∀ χ, darwinY M p e χ < 1 := fun χ => by linarith [hhalf χ]
+  have hlt := intervalIntegral.integral_lt_integral_of_continuousOn_of_le_of_exists_lt
+    (f := fun s => 1 + darwinY M p e s / 2) (g := darwinRate M p e) (a := 0) (b := 2 * π)
+    (by positivity)
+    ((continuous_const.add ((continuous_darwinY M p e).div_const 2)).continuousOn)
+    (continuous_darwinRate hy1).continuousOn
+    (fun χ _ => one_add_half_le_inv_sqrt (darwinY_nonneg hM.le hp he0 he1 χ) (hy1 χ))
+    ⟨0, ⟨le_refl _, by positivity⟩, by
+      have hpos : 0 < darwinY M p e 0 := by
+        unfold darwinY; rw [cos_zero]; positivity
+      exact one_add_half_lt_inv_sqrt hpos (hy1 0)⟩
+  rw [integral_first_order] at hlt
+  unfold darwinAdvance darwinAzimuth
+  linarith
+
+/-- **Second order.** On the same window,
+    `Δφ − 6πM/p − (3/2)π(18 + e²)(M/p)² ∈ [0, 2π((6 + 2e)M/p)³]`. -/
+theorem darwinAdvance_second_order {M p e : ℝ} (hM : 0 ≤ M) (hp : 0 < p) (he0 : 0 ≤ e)
+    (he1 : e ≤ 1) (hsmall : (12 + 4 * e) * M ≤ p) :
+    6 * π * M / p + 3 / 2 * π * (18 + e ^ 2) * (M / p) ^ 2 ≤ darwinAdvance M p e ∧
+      darwinAdvance M p e ≤ 6 * π * M / p + 3 / 2 * π * (18 + e ^ 2) * (M / p) ^ 2 +
+        2 * π * ((6 + 2 * e) * M / p) ^ 3 := by
+  have hhalf := darwinY_le_half hM hp he0 hsmall
+  have hy1 : ∀ χ, darwinY M p e χ < 1 := fun χ => by linarith [hhalf χ]
+  have h2pi : (0 : ℝ) ≤ 2 * π := by positivity
+  have hIlo : IntervalIntegrable (fun s => 1 + darwinY M p e s / 2 + 3 * darwinY M p e s ^ 2 / 8)
+      MeasureTheory.volume 0 (2 * π) :=
+    ((continuous_const.add ((continuous_darwinY M p e).div_const 2)).add
+      (((continuous_darwinY M p e).pow 2).const_mul 3 |>.div_const 8)).intervalIntegrable _ _
+  have hIhi : IntervalIntegrable (fun s => 1 + darwinY M p e s / 2 + 3 * darwinY M p e s ^ 2 / 8 +
+      ((6 + 2 * e) * M / p) ^ 3) MeasureTheory.volume 0 (2 * π) := hIlo.add intervalIntegrable_const
+  have hIr : IntervalIntegrable (darwinRate M p e) MeasureTheory.volume 0 (2 * π) :=
+    (continuous_darwinRate hy1).intervalIntegrable _ _
+  unfold darwinAdvance darwinAzimuth
+  constructor
+  · have := intervalIntegral.integral_mono_on h2pi hIlo hIr (fun χ _ =>
+      second_order_le_inv_sqrt (darwinY_nonneg hM hp he0 he1 χ) (hy1 χ))
+    rw [integral_second_order] at this
+    linarith
+  · have := intervalIntegral.integral_mono_on h2pi hIr hIhi (fun χ _ => by
+      have h0 := darwinY_nonneg hM hp he0 he1 χ
+      have hrate := inv_sqrt_le_second_order_add_cube h0 (hhalf χ)
+      have hcube : darwinY M p e χ ^ 3 ≤ ((6 + 2 * e) * M / p) ^ 3 :=
+        pow_le_pow_left₀ h0 (darwinY_le hM hp he0 χ) 3
+      show darwinRate M p e χ ≤ _
+      unfold darwinRate
+      linarith)
+    rw [intervalIntegral.integral_add hIlo intervalIntegrable_const, integral_second_order,
+      intervalIntegral.integral_const, smul_eq_mul] at this
+    linarith
+
+/-- **The first-order coefficient is `6π`.** At fixed `p > 0` and `0 ≤ e ≤ 1`,
+    `Δφ / (M/p) → 6π` as `M → 0⁺`. -/
+theorem darwinAdvance_div_tendsto {p e : ℝ} (hp : 0 < p) (he0 : 0 ≤ e) (he1 : e ≤ 1) :
+    Tendsto (fun M => darwinAdvance M p e / (M / p)) (𝓝[>] 0) (𝓝 (6 * π)) := by
+  have hpos : (0 : ℝ) < p / (12 + 4 * e) := by positivity
+  have hev : ∀ᶠ M in 𝓝[>] (0 : ℝ), 0 < M ∧ (12 + 4 * e) * M ≤ p := by
+    filter_upwards [Ioo_mem_nhdsGT hpos] with M hM
+    refine ⟨hM.1, ?_⟩
+    have := hM.2
+    rw [lt_div_iff₀ (by positivity)] at this
+    linarith
+  have hup : Tendsto (fun M : ℝ => 6 * π + 2 * π * (6 + 2 * e) ^ 2 * (M / p)) (𝓝[>] 0)
+      (𝓝 (6 * π)) := by
+    have : Continuous (fun M : ℝ => 6 * π + 2 * π * (6 + 2 * e) ^ 2 * (M / p)) := by fun_prop
+    have h := this.tendsto 0
+    simp only [zero_div, mul_zero, add_zero] at h
+    exact tendsto_nhdsWithin_of_tendsto_nhds h
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hup ?_ ?_
+  · filter_upwards [hev] with M hM
+    have hmp : 0 < M / p := div_pos hM.1 hp
+    rw [le_div_iff₀ hmp]
+    have := (darwinAdvance_bounds hM.1.le hp he0 he1 hM.2).1
+    calc 6 * π * (M / p) = 6 * π * M / p := by ring
+      _ ≤ _ := this
+  · filter_upwards [hev] with M hM
+    have hmp : 0 < M / p := div_pos hM.1 hp
+    rw [div_le_iff₀ hmp]
+    have := (darwinAdvance_bounds hM.1.le hp he0 he1 hM.2).2
+    calc darwinAdvance M p e ≤ 6 * π * M / p + 2 * π * ((6 + 2 * e) * M / p) ^ 2 := this
+      _ = _ := by ring
+
 end SchwarzschildDarwin
 
 end PhysProof
