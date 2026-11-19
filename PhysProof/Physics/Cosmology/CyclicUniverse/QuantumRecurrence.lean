@@ -6,8 +6,8 @@ phase: 10
 difficulty: easy
 blocks:
 blockedBy: cyclic_universe_entropy
-desc: The approximate-recurrence half of the Carroll-Diachenko-Dulani (2026) dichotomy, proved for the model rather than cited. For every amplitude vector α, every real spectrum E, every ε > 0 and every T₀ there is t ≥ T₀ with ‖psi α E t − psi α E 0‖ < ε (sup norm, and also in the squared ℓ² form), and the Born probabilities and S_QB return ε-close at the same time. With an irrational energy ratio between populated modes the state recurs but never returns exactly.
-relevance: Periodicity.lean cites "the quantum recurrence theorem" in prose and proves only the exact-periodicity half (commensurable ⟹ periodic, irrational ⟹ no period). This node proves the other half for the paper's finite-dimensional model by a D-dimensional Dirichlet pigeonhole, with an explicit time bound t ≤ M^D·K for per-coordinate accuracy 2π‖α_k‖/M. Together with no_period_of_irrational it gives the dichotomy "recurrence always, exact periodicity only for commensurable spectra" as kernel-checked statements.
+desc: The approximate-recurrence half of the Carroll-Diachenko-Dulani (2026) dichotomy, proved for the model rather than cited. For every amplitude vector α, every real spectrum E, every ε > 0 and every T₀ there is t ≥ T₀ with ‖psi α E t − psi α E 0‖ < ε (sup norm, and also in the squared ℓ² form), and the Born probabilities and S_QB return ε-close at the same time. Exact return at a nonzero time happens iff the energies of the populated modes are integer multiples of one scale; with an irrational energy ratio between populated modes the state recurs but never returns exactly.
+relevance: Periodicity.lean cites "the quantum recurrence theorem" in prose and proves only the exact-periodicity half (commensurable ⟹ periodic, irrational ⟹ no period). This node proves the other half for the paper's finite-dimensional model by a D-dimensional Dirichlet pigeonhole, with an explicit time bound t ≤ M^D·K for per-coordinate accuracy 2π‖α_k‖/M. It also proves that exact return at some nonzero time happens iff the energies of the populated modes (α_k ≠ 0) are integer multiples of one scale ω > 0. Together with psi_periodic and no_period_of_irrational this gives the kernel-checked dichotomy: approximate recurrence for every spectrum; exact return for a commensurable spectrum, and never when two populated modes have an irrational energy ratio. Commensurability of the whole spectrum is sufficient but not necessary for exact return, because Commensurable also constrains modes with zero amplitude (exact_return_without_commensurable).
 diffRationale: Easy. One pigeonhole argument (Finset.exists_ne_map_eq_of_card_lt_of_maps_to on M^D+1 multiples and M^D boxes), the bound ‖e^{ix} − 1‖ ≤ |x|, and continuity of S_QB in the state. Zero axioms, zero sorrys.
 ref: Carroll, Diachenko, Dulani, arXiv:2605.30405 (2026), §II; Dirichlet simultaneous approximation (pigeonhole)
 url: https://arxiv.org/abs/2605.30405
@@ -34,8 +34,13 @@ evolution always comes back *arbitrarily close* to its start, appears there only
   `p : Fin D → ℤ` with `|m θ_k − p_k| < 1/M` for every `k` (strict inequality). The proof
   places the `M^D + 1` points `(fract (j θ_k))_k`, `j = 0, …, M^D`, into the `M^D` boxes of
   side `1/M` and takes the difference of two indices that share a box. Mathlib has the
-  one-dimensional `Real.exists_int_int_abs_mul_sub_le`; a grep of the pinned Mathlib and of
-  this tree found no `D`-dimensional version.
+  one-dimensional `Real.exists_int_int_abs_mul_sub_le` and, more generally, Dirichlet's
+  theorem for compact connected normed groups with a Haar measure,
+  `NormedAddCommGroup.exists_norm_nsmul_le` (`Mathlib/NumberTheory/WellApproximable.lean`).
+  Applied to the torus `Fin D → AddCircle`, after computing the Haar volume of sup-balls (not
+  done here), it would give the non-strict form `≤ 1/M`. So the lemma is new in this tree as a
+  stated specialization, not as mathematics; this file proves the elementary pigeonhole form
+  directly.
 * `phase_recurrence_quantitative`, `phase_recurrence`: all `D` phases `e^{-i E_k t}` are
   simultaneously within `δ` of `1` at some `t ≥ T₀`. Quantitatively, for every `M > 0` and
   real `K`, some `t = m K` with `1 ≤ m ≤ M^D` puts every phase within `2π/M` of `1`.
@@ -62,12 +67,25 @@ evolution always comes back *arbitrarily close* to its start, appears there only
   assumed.
   `recurrence_distance_pos_of_irrational` says the distance is positive at every `t ≠ 0`, so
   on any window `t ≥ T₀` with `T₀ > 0` the distances drop below every `ε > 0` and are never `0`.
+* `exact_return_iff_populated_commensurable`: `psi α E T = psi α E 0` for some `T ≠ 0` iff
+  there is `ω > 0` with every *populated* energy (`α_k ≠ 0`) an integer multiple of `ω`.
+  `psi_return_of_populated_commensurable` gives the return at every `t = n·2π/ω`, `n : ℤ`, and
+  `exact_recurrence_of_populated_commensurable` the late-time form, which generalizes
+  `exact_recurrence_of_commensurable`. `exact_return_without_commensurable` (the
+  counterexample `α = (1, 0)`, `E = (1, √2)`, found by an independent verifier) shows that the
+  full-spectrum predicate `Commensurable` is sufficient but not necessary: it also constrains
+  modes with zero amplitude. So the exact statement of the dichotomy is: approximate
+  recurrence for every spectrum (`psi_recurrence`); exact return at a nonzero time iff the
+  populated part of the spectrum is commensurable; in particular never when two populated
+  modes have an irrational energy ratio.
 * Controls. `psi_recurrence_eps_zero_false`: the `ε = 0` version (exact return at arbitrarily
   late times, written `‖·‖ ≤ 0`) is false under the same irrationality hypotheses, so
   `ε > 0` is load-bearing. `exact_recurrence_of_commensurable` shows the `ε = 0` version is
   true on a commensurable spectrum, so the irrationality hypothesis is what makes the control
-  bite. Further examples at the end check the `M > 0` hypothesis of `simultaneous_dirichlet`,
-  the role of `t ≥ T₀`, and a concrete spectrum `(1, √2)`.
+  bite. A kernel example refutes the variant of `exact_return_iff_populated_commensurable`
+  with the populated qualifier dropped. Further examples at the end check the `M > 0`
+  hypothesis of `simultaneous_dirichlet`, the role of `t ≥ T₀`, and a concrete spectrum
+  `(1, √2)`.
 
 ## Scope
 
@@ -383,7 +401,8 @@ theorem quantum_recurrence_simultaneous (C : Coarsegraining D m) (α : Fin D →
   have := (dist_pi_lt_iff hε).mp h2 a
   rwa [Real.dist_eq] at this
 
-/-! ## The dichotomy: recurrence always, exact return only for commensurable spectra -/
+/-! ## The dichotomy: recurrence always; exact return iff the populated spectrum is commensurable,
+    ruled out by an irrational ratio between populated modes -/
 
 /-- **Exact recurrence on a commensurable spectrum.** If `E` is commensurable with scale `ω`,
     the state returns *exactly* to `psi α E 0` at arbitrarily late times (at integer multiples
@@ -394,6 +413,85 @@ theorem exact_recurrence_of_commensurable (α : Fin D → ℂ) {E : Fin D → �
   obtain ⟨n, hn⟩ := exists_nat_ge (T₀ / period ω)
   refine ⟨n * period ω, ?_, (psi_periodic' α h).nat_mul_eq n⟩
   rwa [div_le_iff₀ hT] at hn
+
+/-- **Exact return from a commensurable populated spectrum.** If every populated energy
+    (`α_k ≠ 0`) is an integer multiple of one scale `ω > 0`, the state is back at `psi α E 0`
+    at every time `t = n · 2π/ω`, `n : ℤ`. Modes with `α_k = 0` carry no condition: their
+    coordinate is `0` at all times. -/
+theorem psi_return_of_populated_commensurable (α : Fin D → ℂ) (E : Fin D → ℝ) {ω : ℝ}
+    (hω : 0 < ω) (h : ∀ k, α k ≠ 0 → ∃ p : ℤ, E k = (p : ℝ) * ω) (n : ℤ) :
+    psi α E ((n : ℝ) * (2 * π / ω)) = psi α E 0 := by
+  funext k
+  rw [psi_zero]
+  by_cases hk : α k = 0
+  · simp [psi, hk]
+  obtain ⟨p, hp⟩ := h k hk
+  have key : Complex.exp ((↑(-(E k) * ((n : ℝ) * (2 * π / ω))) : ℂ) * Complex.I) = 1 :=
+    phase_one_iff.mpr ⟨-(p * n), by rw [hp]; push_cast; field_simp⟩
+  unfold psi
+  rw [key, mul_one]
+
+/-- **Exact recurrence at arbitrarily late times from a commensurable populated spectrum.**
+    Under the hypotheses of `psi_return_of_populated_commensurable`, for every `T₀` there is
+    `t ≥ T₀` with `psi α E t = psi α E 0`. This generalizes `exact_recurrence_of_commensurable`,
+    whose `Commensurable E ω` constrains every mode, populated or not. -/
+theorem exact_recurrence_of_populated_commensurable (α : Fin D → ℂ) (E : Fin D → ℝ) {ω : ℝ}
+    (hω : 0 < ω) (h : ∀ k, α k ≠ 0 → ∃ p : ℤ, E k = (p : ℝ) * ω) (T₀ : ℝ) :
+    ∃ t ≥ T₀, psi α E t = psi α E 0 := by
+  have hP : 0 < 2 * π / ω := by positivity
+  obtain ⟨n, hn⟩ := exists_nat_ge (T₀ / (2 * π / ω))
+  refine ⟨((n : ℤ) : ℝ) * (2 * π / ω), ?_, psi_return_of_populated_commensurable α E hω h n⟩
+  rw [div_le_iff₀ hP] at hn
+  push_cast
+  exact hn
+
+/-- **Exact return is characterised by the populated spectrum.** The state returns exactly to
+    its start at some nonzero time iff there is a scale `ω > 0` of which every populated
+    energy (`α_k ≠ 0`) is an integer multiple. For `→`, a return at `T ≠ 0` puts every
+    populated phase `E_k T` in `2πℤ` (`phase_one_of_period`), so `ω = 2π/|T|` works. For `←`,
+    `T = 2π/ω` works (`psi_return_of_populated_commensurable`). Energies of modes with zero
+    amplitude are unconstrained in both directions. -/
+theorem exact_return_iff_populated_commensurable (α : Fin D → ℂ) (E : Fin D → ℝ) :
+    (∃ T : ℝ, T ≠ 0 ∧ psi α E T = psi α E 0) ↔
+      ∃ ω : ℝ, 0 < ω ∧ ∀ k, α k ≠ 0 → ∃ p : ℤ, E k = (p : ℝ) * ω := by
+  constructor
+  · rintro ⟨T, hT, hper⟩
+    refine ⟨2 * π / |T|, div_pos (by positivity) (abs_pos.mpr hT), fun k hk => ?_⟩
+    obtain ⟨n, hn⟩ := phase_one_iff.mp (phase_one_of_period α E k hk hper)
+    rcases lt_or_gt_of_ne hT with hneg | hpos
+    · refine ⟨n, ?_⟩
+      rw [abs_of_neg hneg]
+      field_simp
+      linarith
+    · refine ⟨-n, ?_⟩
+      rw [abs_of_pos hpos]
+      field_simp
+      push_cast
+      linarith
+  · rintro ⟨ω, hω, h⟩
+    refine ⟨2 * π / ω, (div_pos (by positivity) hω).ne', ?_⟩
+    simpa using psi_return_of_populated_commensurable α E hω h 1
+
+/-- **Commensurability of the whole spectrum is not necessary for exact return.** With
+    `α = (1, 0)` and `E = (1, √2)` the state returns exactly at arbitrarily late times (its only
+    populated energy is `1`), yet no scale `ω` makes `E` commensurable, because
+    `Commensurable E ω` also constrains the empty mode with energy `√2`. So the converse of
+    `exact_recurrence_of_commensurable` is false as stated, and the necessary-and-sufficient
+    condition is the populated one of `exact_return_iff_populated_commensurable`.
+    (Counterexample found by an independent verifier of this module.) -/
+theorem exact_return_without_commensurable :
+    (∀ T₀ : ℝ, ∃ t ≥ T₀,
+        psi ![(1 : ℂ), 0] ![1, Real.sqrt 2] t = psi ![(1 : ℂ), 0] ![1, Real.sqrt 2] 0) ∧
+      ¬ ∃ ω, Commensurable ![(1 : ℝ), Real.sqrt 2] ω := by
+  refine ⟨exact_recurrence_of_populated_commensurable _ _ (ω := 1) one_pos ?_, ?_⟩
+  · intro k hk
+    fin_cases k
+    · exact ⟨1, by simp⟩
+    · simp at hk
+  · rintro ⟨ω, hc⟩
+    exact no_period_of_irrational ![(1 : ℂ), 1] ![1, Real.sqrt 2] 0 1 (by simp) (by simp)
+      (by simp) (by simpa using irrational_sqrt_two) (period_pos hc.1).ne'
+      (by rw [psi_period_eq_initial _ hc, psi_zero])
 
 /-- An irrational ratio `E_k / E_j` forces `E_j ≠ 0`: in Lean `x / 0 = 0`, which is rational.
     So the `E_j ≠ 0` hypothesis of `no_period_of_irrational` is not carried separately below. -/
@@ -450,6 +548,8 @@ theorem psi_recurrence_eps_zero_false (α : Fin D → ℂ) (E : Fin D → ℝ) (
 #check @SQB_recurrence
 #check @quantum_recurrence_simultaneous
 #check @recurrence_without_period
+#check @exact_return_iff_populated_commensurable
+#check @exact_return_without_commensurable
 #check @psi_recurrence_eps_zero_false
 
 /-- Concrete instance: the two-mode spectrum `(1, √2)` with amplitudes `(1, 1)` recurs
@@ -484,6 +584,22 @@ example : ¬ ∀ (α : Fin 2 → ℂ) (E : Fin 2 → ℝ),
   obtain ⟨t, ht, he⟩ := exact_recurrence_of_commensurable ![(1 : ℂ), 1] (E := ![1, 2]) (ω := 1)
     ⟨one_pos, fun k => by fin_cases k <;> [exact ⟨1, by simp⟩; exact ⟨2, by simp⟩]⟩ T₀
   exact ⟨t, ht, by rw [he, sub_self, norm_zero]⟩
+
+/-- Control for `exact_return_iff_populated_commensurable`: the mutant with the populated
+    qualifier dropped ("an exact return at a nonzero time forces the whole spectrum to be
+    commensurable") is false, refuted by `exact_return_without_commensurable`. -/
+example : ¬ ∀ (α : Fin 2 → ℂ) (E : Fin 2 → ℝ),
+    (∃ T : ℝ, T ≠ 0 ∧ psi α E T = psi α E 0) → ∃ ω, Commensurable E ω := by
+  intro h
+  obtain ⟨hret, hnot⟩ := exact_return_without_commensurable
+  obtain ⟨t, ht, he⟩ := hret 1
+  exact hnot (h _ _ ⟨t, (lt_of_lt_of_le one_pos ht).ne', he⟩)
+
+/-- Concrete instance of `exact_return_iff_populated_commensurable`, `←` direction: the
+    spectrum `(1, 2)` with amplitudes `(1, 1)` (scale `ω = 1`) returns exactly at `T = 2π`. -/
+example : ∃ T : ℝ, T ≠ 0 ∧ psi ![(1 : ℂ), 1] ![1, 2] T = psi ![(1 : ℂ), 1] ![1, 2] 0 :=
+  (exact_return_iff_populated_commensurable _ _).mpr
+    ⟨1, one_pos, fun k _ => by fin_cases k <;> [exact ⟨1, by simp⟩; exact ⟨2, by simp⟩]⟩
 
 /-- Control for `simultaneous_dirichlet`: without `0 < M` the statement fails at `M = 0`,
     `D = 1` (then `M^D = 0` leaves no `m ≥ 1`). -/
@@ -529,6 +645,10 @@ assert_no_sorry CyclicUniverse.SQB_recurrence
 assert_no_sorry CyclicUniverse.SQB_recurrence_frequently
 assert_no_sorry CyclicUniverse.quantum_recurrence_simultaneous
 assert_no_sorry CyclicUniverse.exact_recurrence_of_commensurable
+assert_no_sorry CyclicUniverse.psi_return_of_populated_commensurable
+assert_no_sorry CyclicUniverse.exact_recurrence_of_populated_commensurable
+assert_no_sorry CyclicUniverse.exact_return_iff_populated_commensurable
+assert_no_sorry CyclicUniverse.exact_return_without_commensurable
 assert_no_sorry CyclicUniverse.ne_zero_of_irrational_ratio
 assert_no_sorry CyclicUniverse.recurrence_without_period
 assert_no_sorry CyclicUniverse.recurrence_distance_pos_of_irrational
@@ -551,6 +671,10 @@ assert_pure_kernel CyclicUniverse.SQB_recurrence
 assert_pure_kernel CyclicUniverse.SQB_recurrence_frequently
 assert_pure_kernel CyclicUniverse.quantum_recurrence_simultaneous
 assert_pure_kernel CyclicUniverse.exact_recurrence_of_commensurable
+assert_pure_kernel CyclicUniverse.psi_return_of_populated_commensurable
+assert_pure_kernel CyclicUniverse.exact_recurrence_of_populated_commensurable
+assert_pure_kernel CyclicUniverse.exact_return_iff_populated_commensurable
+assert_pure_kernel CyclicUniverse.exact_return_without_commensurable
 assert_pure_kernel CyclicUniverse.ne_zero_of_irrational_ratio
 assert_pure_kernel CyclicUniverse.recurrence_without_period
 assert_pure_kernel CyclicUniverse.recurrence_distance_pos_of_irrational
