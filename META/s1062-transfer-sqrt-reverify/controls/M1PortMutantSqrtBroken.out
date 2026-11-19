@@ -1,4 +1,4 @@
-META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:400:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:403:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
   ?a⁻¹ * ?a
 in the target expression
   f v = ↑(u (σ C) * (u (σ C))⁻¹) • f v
@@ -36,6 +36,8 @@ PhysProof.S1062TransferSqrt.homogeneous_has_sqrt : (∀ (c : ℂ) (v : ℂ × �
 PhysProof.S1062TransferSqrt.swap01_no_sqrt : ¬∃ g, ∀ (v : ℂ), PhysProof.S1062TransferSqrt.swap01 v = g (g v)
 PhysProof.S1062TransferSqrt.nilShift_no_linear_sqrt :
   ¬∃ A, ∀ (v : ℂ × ℂ), PhysProof.S1062TransferSqrt.nilShift v = A (A v)
+PhysProof.S1062TransferSqrt.linearMap_has_setSqrt.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℂ V] (A : V →ₗ[ℂ] V) :
+  ∃ g, ∀ (v : V), A v = g (g v)
 PhysProof.Constructive.transferMatrix_spectral_square_root_exists : ∀ (d : ℕ) (G : Type u_1) [inst : Group G]
   [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [inst_3 : MeasurableSpace G] (L : ℕ) (β : ℝ),
   0 < β →
@@ -127,11 +129,13 @@ PhysProof.S1062TransferSqrt.transferMatrix_positive_unconditional_proved : ∀ (
 'PhysProof.S1062TransferSqrt.nilShift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PhysProof.S1062TransferSqrt.nilShift_has_sqrt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'PhysProof.S1062TransferSqrt.nilShift_no_linear_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
-META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:754:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.homogeneous_has_sqrt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
-META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:757:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrixSquareRootProperty_always' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
-META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:758:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrix_spectral_square_root_exists_proved' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
-META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:759:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrix_positive_unconditional_proved' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
-META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:760:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrix_positive_unconditional_verbatim' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
-META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:761:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrix_spectral_square_root_exists_verbatim' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
-META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:762:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.s1061_action_squareRootProperty' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
-META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:771:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.nilShift_has_sqrt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+'PhysProof.S1062TransferSqrt.linearMap_has_setSqrt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:772:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.homogeneous_has_sqrt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:775:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrixSquareRootProperty_always' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:776:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrix_spectral_square_root_exists_proved' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:777:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrix_positive_unconditional_proved' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:778:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrix_positive_unconditional_verbatim' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:779:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.transferMatrix_spectral_square_root_exists_verbatim' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:780:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.s1061_action_squareRootProperty' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:789:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.nilShift_has_sqrt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:791:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.linearMap_has_setSqrt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).

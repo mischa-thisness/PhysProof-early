@@ -26,34 +26,34 @@
   {
    "target": "re-run lattice-transfer-verify/MutantSqrtBroken.lean (must fail); contrast note with META/s1061-rq4-psd-necessity",
    "status": "done, with a finding",
-   "detail": "it fails, but first at :75 (drift), like its unmutated twin, so it no longer discriminates; replaced by M1 on the port (fails only at the mutated line 400). Contrast note in README; s1061_action_squareRootProperty instantiates the degenerate property at the s1061 action."
+   "detail": "it exits 1 like its unmutated twin TransferSqrtRecheck.lean (both fail at :75 and :250 from toolchain drift), so the exit code no longer separates them; the error sets still do: the mutant adds 326:10, the mutation's own goal. M1 on the port restores the clean twin-passes/mutant-fails form (mutated line 403). Contrast note in README; s1061_action_squareRootProperty instantiates the degenerate property at the s1061 action."
   }
  ],
  "files": [
   {
    "path": "META/s1062-transfer-sqrt-reverify/README.md",
-   "sha256": "0941e9a63c825ae7f5e41b42b455abd35126a033c75302db6d1746aca883fa2f",
-   "lines": 190
+   "sha256": "2877c592279ffae23e0cfd27dd986eb7051abd910ab52e34fc5ad8f5518e2286",
+   "lines": 276
   },
   {
    "path": "META/s1062-transfer-sqrt-reverify/TransferSqrtWitness.lean",
-   "sha256": "9b04b415a95fec40897260937480f560fcec1f0abc2de49b55e91b39d25e1430",
-   "lines": 772
+   "sha256": "fd4d9764a27149068be591bdf87b95184ce8658909c8808a516b788280776053",
+   "lines": 791
   },
   {
    "path": "META/s1062-transfer-sqrt-reverify/TransferSqrtWitness.out",
-   "sha256": "23e5451852cdee0753e64a885c6abb9a9f5bf0e1dc7e16898b704b5e4c94ad2f",
-   "lines": 89
+   "sha256": "36a4a01db1f97d833d7d485135166d0da3f8edcfcb37a068cb8c71ecfc06b952",
+   "lines": 92
   },
   {
    "path": "META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean",
-   "sha256": "f9716afce7d1ab4763a93f73bf01dadafee218b836c5525e2d9f036980fd538a",
-   "lines": 772
+   "sha256": "eeaa986df98ff32deba444de218d00ab03c42d409b3073ee9acb0fbe8693c809",
+   "lines": 791
   },
   {
    "path": "META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.out",
-   "sha256": "1038d1e761fe4d6d095839ba718c282adb6983630d9144c5834e79b987441786",
-   "lines": 137
+   "sha256": "be3e5f1629e1510146b35b6d8b5e1056e15d10002c3ed50cfd7a39b24cc494d5",
+   "lines": 141
   },
   {
    "path": "META/s1062-transfer-sqrt-reverify/controls/M2SwapRoute.lean",
@@ -111,40 +111,43 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-sqrt-witness-port-and-consumer-2026-11-16 META/s1062-transfer-sqrt-reverify/s919-verbatim/TransferSqrtProvable.lean",
    "exit_code": 1,
    "output_tail": "META/s1062-transfer-sqrt-reverify/s919-verbatim/TransferSqrtProvable.lean:75:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?e ((Equiv.symm ?e) ?x)\nin the target expression\n  ↑((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩)) = a\n\ncase refine_1\nα : Type u_1\ns : Setoid α\nhinf : ∀ (a : α), {b | s a b}.Infinite\nhe : ∀ (q : Quotient s), Nonempty (Fib s q ⊕ Fib s q ≃ Fib s q)\ne : (q : Quotient s) → Fib s q ⊕ Fib s q ≃ Fib s q := fun q ↦ Classical.choice ⋯\nσ : α → α := fun a ↦ ↑((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩).swap)\nside : α → Bool := fun a ↦ ((e ⟦a⟧).symm ⟨a, ⋯⟩).isRight\nkey : ∀ (q : Quotient s) (w : Fib s q), σ ↑w = ↑((e q) ((e q).symm w).swap) ∧ side ↑w = ((e q).symm w).isRight\na :\n...\ndeprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\n'S919LatticeTransfer.homogeneous_has_sqrt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'S919LatticeTransfer.transferMatrixSquareRootProperty_always' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'S919LatticeTransfer.transferMatrix_spectral_square_root_exists_proved' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]",
-   "note": "s919 lattice-transfer/TransferSqrtProvable.lean, byte-identical copy; run against main d1e7780fc; first error at :75 (rw target not type-correct at implicit transparency; def Fib), second at :250 (same, def Comp)"
+   "note": "s919 lattice-transfer/TransferSqrtProvable.lean, byte-identical copy; run against main d1e7780fc; first error at :75 (rw target not type-correct at implicit transparency; def Fib), second at :250 (same, def Comp); re-run in the repair round (2026-11-19): exit 1, output byte-identical"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-sqrt-witness-port-and-consumer-2026-11-16 META/s1062-transfer-sqrt-reverify/s919-verbatim/TransferSqrtRecheck.lean",
    "exit_code": 1,
    "output_tail": "META/s1062-transfer-sqrt-reverify/s919-verbatim/TransferSqrtRecheck.lean:75:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?e ((Equiv.symm ?e) ?x)\nin the target expression\n  ↑((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩)) = a\n\ncase refine_1\nα : Type u_1\ns : Setoid α\nhinf : ∀ (a : α), {b | s a b}.Infinite\nhe : ∀ (q : Quotient s), Nonempty (Fib s q ⊕ Fib s q ≃ Fib s q)\ne : (q : Quotient s) → Fib s q ⊕ Fib s q ≃ Fib s q := fun q ↦ Classical.choice ⋯\nσ : α → α := fun a ↦ ↑((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩).swap)\nside : α → Bool := fun a ↦ ((e ⟦a⟧).symm ⟨a, ⋯⟩).isRight\nkey : ∀ (q : Quotient s) (w : Fib s q), σ ↑w = ↑((e q) ((e q).symm w).swap) ∧ side ↑w = ((e q).symm w).isRight\na : \n...\nG : Type u_1) [inst : Group G]\n  [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [inst_3 : MeasurableSpace G] (L : ℕ) (β : ℝ),\n  0 < β →\n    1 ≤ L →\n      2 ≤ d →\n        ∀ (μ : MeasureTheory.Measure G)\n          (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ),\n          PhysProof.Constructive.TransferMatrixSquareRootProperty d G L β μ temporalAction\n'verbatim_unfolded_proved' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
-   "note": "s919 lattice-transfer-verify/TransferSqrtRecheck.lean, byte-identical copy; run against main d1e7780fc; first error at :75 (rw target not type-correct at implicit transparency; def Fib), second at :250 (same, def Comp)"
+   "note": "s919 lattice-transfer-verify/TransferSqrtRecheck.lean, byte-identical copy; run against main d1e7780fc; first error at :75 (rw target not type-correct at implicit transparency; def Fib), second at :250 (same, def Comp); re-run in the repair round (2026-11-19): exit 1, output byte-identical"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-sqrt-witness-port-and-consumer-2026-11-16 META/s1062-transfer-sqrt-reverify/s919-verbatim/MutantSqrtBroken.lean",
    "exit_code": 1,
    "output_tail": "META/s1062-transfer-sqrt-reverify/s919-verbatim/MutantSqrtBroken.lean:75:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?e ((Equiv.symm ?e) ?x)\nin the target expression\n  ↑((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩)) = a\n\ncase refine_1\nα : Type u_1\ns : Setoid α\nhinf : ∀ (a : α), {b | s a b}.Infinite\nhe : ∀ (q : Quotient s), Nonempty (Fib s q ⊕ Fib s q ≃ Fib s q)\ne : (q : Quotient s) → Fib s q ⊕ Fib s q ≃ Fib s q := fun q ↦ Classical.choice ⋯\nσ : α → α := fun a ↦ ↑((e ⟦a⟧) ((e ⟦a⟧).symm ⟨a, ⋯⟩).swap)\nside : α → Bool := fun a ↦ ((e ⟦a⟧).symm ⟨a, ⋯⟩).isRight\nkey : ∀ (q : Quotient s) (w : Fib s q), σ ↑w = ↑((e q) ((e q).symm w).swap) ∧ side ↑w = ((e q).symm w).isRight\na : α\nh\n...\nG : Type u_1) [inst : Group G]\n  [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [inst_3 : MeasurableSpace G] (L : ℕ) (β : ℝ),\n  0 < β →\n    1 ≤ L →\n      2 ≤ d →\n        ∀ (μ : MeasureTheory.Measure G)\n          (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ),\n          PhysProof.Constructive.TransferMatrixSquareRootProperty d G L β μ temporalAction\n'verbatim_unfolded_proved' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
-   "note": "s919 lattice-transfer-verify/MutantSqrtBroken.lean, byte-identical copy; run against main d1e7780fc; first error at :75 (rw target not type-correct at implicit transparency; def Fib), second at :250 (same, def Comp); mutant's own mutation error at :326 is third"
+   "note": "s919 lattice-transfer-verify/MutantSqrtBroken.lean, byte-identical copy; run against main d1e7780fc; first error at :75 (rw target not type-correct at implicit transparency; def Fib), second at :250 (same, def Comp); mutant's own mutation error at :326 is third; re-run in the repair round (2026-11-19): exit 1, output byte-identical"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-sqrt-witness-port-and-consumer-2026-11-16 META/s1062-transfer-sqrt-reverify/TransferSqrtWitness.lean --olean",
    "exit_code": 0,
-   "output_tail": "ioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062TransferSqrt.transferMatrix_positive_unconditional_verbatim' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062TransferSqrt.transferMatrix_spectral_square_root_exists_verbatim' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062TransferSqrt.s1061_action_squareRootProperty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.swap01' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.swap01_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.swap01_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.swap01_not_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.swap01_no_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.not_every_selfMap_has_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.nilShift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.nilShift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.nilShift_has_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.nilShift_no_linear_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]",
-   "note": "no errors, no warnings; 39 '#print axioms' lines, all within [propext, Classical.choice, Quot.sound]; 39 assert_pure_kernel guards pass"
+   "output_tail": "al_verbatim' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062TransferSqrt.transferMatrix_spectral_square_root_exists_verbatim' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062TransferSqrt.s1061_action_squareRootProperty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.swap01' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.swap01_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.swap01_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.swap01_not_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.swap01_no_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.not_every_selfMap_has_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.nilShift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.nilShift_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.nilShift_has_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.nilShift_no_linear_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062TransferSqrt.linearMap_has_setSqrt' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "note": "repair round: no errors, no warnings; 40 '#print axioms' lines, all within [propext, Classical.choice, Quot.sound]; 40 assert_pure_kernel guards pass"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-sqrt-witness-port-and-consumer-2026-11-16 META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean",
    "exit_code": 1,
-   "output_tail": "META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:400:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a⁻¹ * ?a\nin the target expression\n  f v = ↑(u (σ C) * (u (σ C))⁻¹) • f v\n\ncase neg\nV : Type u_1\ninst✝¹ : AddCommGroup V\ninst✝ : Module ℂ V\nf : V → V\nhf : ∀ (c : ℂ) (v : V), f (c • v) = c • f v\nσ : Comp f → Comp f\nside : Comp f → Bool\nhσ : ∀ (a : Comp f), σ (σ a) = a ∧ (orbSetoid hf) (σ a) a ∧ side (σ a) = !side a\nu : Comp f → ℂˣ\nhu : ∀ (C : Comp f), cact hf (u C) C = σ C\nh0 : f 0 = 0\ng0 : sqrtFun f σ side u 0 = 0\nv : V\nhv : ¬v = 0\nhsF : ∀ (w : V) (hw : w ≠ 0), side ⟦⟨w, hw⟩⟧ = false → sqrtFun f σ side u w = ↑(u ⟦⟨w, hw⟩⟧) • w\nhsT : ∀ (w : V) (hw : w ≠ 0), side ⟦⟨w, hw⟩⟧ = true → sqrtFun f σ side u w = f (↑(u (σ ⟦⟨w, hw⟩⟧))⁻¹ • w)\nC : Quotient (compSetoid f) := ⟦⟨v, hv⟩⟧\nhs : side C = true\nhC : C = ⟦⟨v, hv⟩⟧\nhC0 : σ (σ C) = C\nhside0 : "
+   "output_tail": "META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:403:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a⁻¹ * ?a\nin the target expression\n  f v = ↑(u (σ C) * (u (σ C))⁻¹) • f v\n\ncase neg\nV : Type u_1\ninst✝¹ : AddCommGroup V\ninst✝ : Module ℂ V\nf : V → V\nhf : ∀ (c : ℂ) (v : V), f (c • v) = c • f v\nσ : Comp f → Comp f\nside : Comp f → Bool\nhσ : ∀ (a : Comp f), σ (σ a) = a ∧ (orbSetoid hf) (σ a) a ∧ side (σ a) = !side a\nu : Comp f → ℂˣ\nhu : ∀ (C : C\n...\npends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\nMETA/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:780:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.s1061_action_squareRootProperty' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\nMETA/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:789:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.nilShift_has_sqrt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\nMETA/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:791:0: error: assert_pure_kernel failed: 'PhysProof.S1062TransferSqrt.linearMap_has_setSqrt' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).\n",
+   "note": "repair round: regenerated from the repaired main file; mutation at line 403"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-sqrt-witness-port-and-consumer-2026-11-16 META/s1062-transfer-sqrt-reverify/controls/M2SwapRouteTwin.lean",
    "exit_code": 0,
-   "output_tail": "(no output)"
+   "output_tail": "",
+   "note": "repair round re-run against the new olean; no output"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-transfer-sqrt-witness-port-and-consumer-2026-11-16 META/s1062-transfer-sqrt-reverify/controls/M2SwapRoute.lean",
    "exit_code": 1,
-   "output_tail": "META/s1062-transfer-sqrt-reverify/controls/M2SwapRoute.lean:15:35: error: unsolved goals\nc v : ℂ\n⊢ swap01 (c * v) = c * swap01 v\n"
+   "output_tail": "Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nMETA/s1062-transfer-sqrt-reverify/controls/M2SwapRoute.lean:15:35: error: unsolved goals\nc v : ℂ\n⊢ swap01 (c * v) = c * swap01 v\n",
+   "note": "repair round re-run; output identical to the first round's"
   }
  ],
  "axioms": {
@@ -334,20 +337,25 @@
    "Classical.choice",
    "Quot.sound"
   ],
-  "PhysProof.S1062TransferSqrt.swap_isRight": []
+  "PhysProof.S1062TransferSqrt.swap_isRight": [],
+  "PhysProof.S1062TransferSqrt.linearMap_has_setSqrt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
  },
  "controls": [
   {
    "name": "s919-verbatim/MutantSqrtBroken.lean (the s919 mutant, re-run verbatim as assigned)",
    "kind": "mutant-compile-failure (inherited)",
-   "expected": "fail at its mutation (line 326)",
-   "observed": "exit 1, but the FIRST error is at :75 (toolchain drift), identical to its unmutated twin s919-verbatim/TransferSqrtProvable.lean, which also exits 1; the mutation's own error at :326 comes third. The inherited control no longer discriminates; replaced by M1."
+   "expected": "fail at its mutation (line 326); twin TransferSqrtRecheck.lean passes",
+   "observed": "exit 1 with errors at 75:56, 250:8 and 326:10 (goal 'f v = ↑(u (σ C) * (u (σ C))⁻¹) • f v', the mutation's own). The twin TransferSqrtRecheck.lean also exits 1, with errors at 75:56 and 250:8 only (toolchain drift). Exit code no longer discriminates; the error set still does (326:10 is in the mutant only). Re-run in the repair round: outputs byte-identical to the first round's. Repair-round correction: the first round's README, struggle event 6e126c0c, error event 448d7798 and commit e9fc403e9 overstated this as 'no longer discriminates'."
   },
   {
-   "name": "controls/M1PortMutantSqrtBroken.lean (port with the s919 mutation: mul_inv_cancel -> inv_mul_cancel at line 400; twin TransferSqrtWitness.lean)",
+   "name": "controls/M1PortMutantSqrtBroken.lean (port with the s919 mutation: mul_inv_cancel -> inv_mul_cancel at line 403; twin TransferSqrtWitness.lean; regenerated from the repaired main file, was line 400 in the first round)",
    "kind": "instrument control (proof-level mutation, not a statement mutation)",
-   "expected": "fail at line 400 only; twin passes",
-   "observed": "exit 1; META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:400:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern with goal 'f v = ↑(u (σ C) * (u (σ C))⁻¹) • f v' (the s919 mutant's goal); the other 8 errors are assert_pure_kernel guards reporting sorryAx in downstream declarations. Twin: exit 0."
+   "expected": "fail at line 403 only; twin passes",
+   "observed": "exit 1; META/s1062-transfer-sqrt-reverify/controls/M1PortMutantSqrtBroken.lean:403:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern ?a⁻¹ * ?a, goal 'f v = ↑(u (σ C) * (u (σ C))⁻¹) • f v' (the s919 mutant's goal); the other 9 errors are assert_pure_kernel guards reporting sorryAx in 9 downstream declarations (homogeneous_has_sqrt, transferMatrixSquareRootProperty_always, both _proved, both _verbatim, s1061_action_squareRootProperty, nilShift_has_sqrt, linearMap_has_setSqrt). Twin: exit 0."
   },
   {
    "name": "controls/M2SwapRouteTwin.lean (homogeneous_has_sqrt on z ↦ 2 * z, obligation by simp only [smul_eq_mul]; ring)",
@@ -372,6 +380,12 @@
    "kind": "kernel-checked counterexample: ask for a linear root instead of a bare function",
    "expected": "proved",
    "observed": "proved; axioms ['propext', 'Classical.choice', 'Quot.sound']"
+  },
+  {
+   "name": "linearMap_has_setSqrt (main file, repair round)",
+   "kind": "kernel-checked refutation of a published sentence (module page :202, .papers-db TransferMatrix paper text)",
+   "expected": "proved",
+   "observed": "proved; axioms ['propext', 'Classical.choice', 'Quot.sound']; instantiated at nilShift by an example"
   }
  ],
  "declarations": [
@@ -413,21 +427,34 @@
   "PhysProof.S1062TransferSqrt.nilShift",
   "PhysProof.S1062TransferSqrt.nilShift_apply",
   "PhysProof.S1062TransferSqrt.nilShift_has_sqrt",
-  "PhysProof.S1062TransferSqrt.nilShift_no_linear_sqrt"
+  "PhysProof.S1062TransferSqrt.nilShift_no_linear_sqrt",
+  "PhysProof.S1062TransferSqrt.linearMap_has_setSqrt"
  ],
  "root_import": null,
  "sorry_db_observation": {
   "decl": "PhysProof.Constructive.transferMatrix_positive_unconditional",
-  "record": {
-   "line": 801,
+  "record_at_base_d1e7780fc": {
    "proof_kind": "genuine",
    "proof_form_kind": "genuine",
+   "proof_evidence_status": "unverified",
+   "proof_evidence_extra_axioms": null,
+   "source": ".sorry-db at d1e7780fc (generated 2026-11-15T20:27:12), sorrys[645]"
+  },
+  "closure_at_base_d1e7780fc": {
+   "axioms": [
+    "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
+   ],
+   "source": ".axiom-closure-census.json at d1e7780fc (generated 2026-11-14T04:00:49Z), impure entry for the consumer; the carriers list names the consumer among the axiom's dependents"
+  },
+  "headline_scope_ledger": "PhysProof/Validation/HeadlineScopeLedger.lean at d1e7780fc: grade toy_model \"bare-function A with T=A∘A; no L2, adjoint or positivity\", axioms [transferMatrix_spectral_square_root_exists]",
+  "values_not_in_base": {
    "proof_evidence_status": "non-kernel-axioms",
    "proof_evidence_extra_axioms": [
     "PhysProof.Constructive.transferMatrix_spectral_square_root_exists"
-   ]
+   ],
+   "source": "main checkout's regenerated, uncommitted .sorry-db (git status ' M .sorry-db'); also on branch claude/preserve-integrate-wt-2026-11-16 at f92b73188, not an ancestor of d1e7780fc"
   },
-  "headline_scope_ledger": "PhysProof/Validation/HeadlineScopeLedger.lean: grade toy_model \"bare-function A with T=A∘A; no L2, adjoint or positivity\", axioms [transferMatrix_spectral_square_root_exists]",
+  "correction": "The first round attributed the values_not_in_base to the base record (README, this field, two Lean docstrings, commits 1db0ab4b7 and e9fc403e9). Corrected in the repair round in README and docstrings; commit messages are not rewritten.",
   "action": "reported, not changed. The records describe the in-tree proof correctly; the statement itself holds without the axiom."
  },
  "stale_citations_reported": [
@@ -440,17 +467,20 @@
  "limitations": [
   "Nothing about a linear, positive or self-adjoint square root of the transfer matrix on L2 (the RQ-4 restatement); the root is a choice-built bare function on raw functions.",
   "Nothing about symmetry of the bare-function root at the s1061 action (s1061 proves no symmetric root exists there; not re-proved here).",
-  "No in-tree edit: the five stale citations of the s919 file, the .sorry-db genuine label and the HeadlineScopeLedger axioms entry are reported only.",
+  "No in-tree edit: the five stale citations of the s919 file, the .sorry-db genuine label, the HeadlineScopeLedger axioms entry, the module page line 202 and the .papers-db TransferMatrix paper text are reported only.",
+  "linearMap_has_setSqrt is over C only (the proof uses that the unit group of C is uncountable); nothing is claimed over other fields.",
   "The 4.36 failure of the verbatim s919 file is measured against main d1e7780fc via lean-check.sh (lakefile options applied); not bisected to a Lean or Mathlib commit.",
-  "M1 is a proof-level instrument control; the statement-level controls are M2 and the two counterexample theorems."
+  "M1 is a proof-level instrument control; the statement-level controls are M2 and the counterexample theorems."
  ],
- "uncertainty": "Low for the Lean results (kernel-checked, exact types compared both ways by type_of%). The checks are sound only while main's oleans match origin/main d1e7780fc (lean-check.sh precondition); main HEAD was d1e7780fc when the checks ran. The claim that no earlier type_of% check of the consumer exists rests on a grep of META/ and PhysProof/ on 2026-11-18.",
+ "uncertainty": "Low for the Lean results (kernel-checked, exact types compared both ways by type_of%). The checks are sound only while main's oleans match origin/main d1e7780fc (lean-check.sh precondition); main HEAD and origin/main were d1e7780fc when the repair-round checks ran (2026-11-19 UTC). The claim that no earlier type_of% check of the consumer exists rests on a grep of META/ and PhysProof/ on 2026-11-18.",
  "process_notes": [
   "git commit pre-commit hook printed a sorry-db-guard WARN (staged .lean files would change a fresh scan's catalogue); .sorry-db was not touched, per the claim's rules.",
   "The first four live-feed events used --plg-conf 4 on emit.sh's 0-100 scale; later events use 55-70 with a breaks clause.",
-  "Two live-feed events (error, pattern) say 'instance transparency'; Lean's note says the implicit transparency level. Corrected in README and the Lean header."
+  "Two live-feed events (error, pattern) and commit 1db0ab4b7's message say 'instance transparency'; Lean's note says the implicit transparency level. Corrected in README and the Lean header; commit history not rewritten.",
+  "Repair round: struggle event 6e126c0c, error event 448d7798 and commit e9fc403e9 overstated the s919 mutant as no longer discriminating; corrected in README, controls and the repair event 8232aa19.",
+  "Repair round: repair event 126bfb78 is 560 characters, above the 550 target and under emit.sh's 600-character cap; it was stored whole."
  ],
- "events_emitted": 11,
+ "events_emitted": 14,
  "events_detail": [
   {
    "type": "strategy",
@@ -506,6 +536,54 @@
    "type": "figure",
    "event_id": "ffc71367-87bb-4d82-9dd3-16ea7e16ce50",
    "note": "auto-generated after proved; template caption 'this pushes the boundary of what has been rigorously proved' is not a claim of this work"
+  },
+  {
+   "type": "discovery",
+   "event_id": "4c584e27-a132-4bf8-bfcc-daf345e0a48d",
+   "note": "repair round: sorry-db attribution correction; plg-conf 70"
+  },
+  {
+   "type": "discovery",
+   "event_id": "8232aa19-1107-4654-a5a4-4fad1ce8d34c",
+   "note": "repair round: s919 mutant error-set correction; plg-conf 65"
+  },
+  {
+   "type": "discovery",
+   "event_id": "126bfb78-e411-4611-9d5b-87e13dc84490",
+   "note": "repair round: published record refuted, linearMap_has_setSqrt local check; plg-conf 65; 560 chars"
+  }
+ ],
+ "published_record_contradicted": {
+  "records": [
+   "Papers/modules/PhysProof_Physics_QFT_Constructive_TransferMatrix.html:202 (at d1e7780fc)",
+   ".papers-db files['PhysProof/Physics/QFT/Constructive/TransferMatrix.lean'].paper (at d1e7780fc)"
+  ],
+  "claim": "a purely set-theoretic square root of an arbitrary linear endomorphism need not exist (nilpotent Jordan block has none), so positivity and compactness cannot be bypassed by choice alone",
+  "refuted_over_C_by": [
+   "PhysProof.S1062TransferSqrt.nilShift_has_sqrt",
+   "PhysProof.S1062TransferSqrt.linearMap_has_setSqrt",
+   "PhysProof.S1062TransferSqrt.transferMatrixSquareRootProperty_always"
+  ],
+  "true_reading": "PhysProof.S1062TransferSqrt.nilShift_no_linear_sqrt (no C-linear root)",
+  "scope": "complex scalars only; nothing claimed over other fields",
+  "note": "s919 FOLLOWUPS.md:365 lists line 190 of the page, not 202. Reported, not edited (outside owned paths)."
+ },
+ "repair_round": [
+  {
+   "issue": "sorry-db values attributed to the base record",
+   "fix": "README finding 3, sorry_db_observation, two Lean docstrings; census cited for the closure"
+  },
+  {
+   "issue": "s919 mutant described as no longer discriminating",
+   "fix": "README finding 1 and controls table; error-set comparison recorded; live-feed and commit overstatements listed"
+  },
+  {
+   "issue": "module page :202 and .papers-db sentence not reported",
+   "fix": "README section 'A published record this package contradicts'; new corollary linearMap_has_setSqrt; published_record_contradicted field"
+  },
+  {
+   "issue": "commit 1db0ab4b7 'instance transparency' slip",
+   "fix": "recorded in README live-feed notes and process_notes"
   }
  ]
 }

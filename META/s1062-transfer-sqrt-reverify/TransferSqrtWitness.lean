@@ -40,9 +40,12 @@ This file is the port. The mathematics is the s919 argument; the changes are lis
   elaborated type of the axiom, without the axiom.
 * `transferMatrix_positive_unconditional_proved :
   type_of% @PhysProof.Constructive.transferMatrix_positive_unconditional`: the exact
-  elaborated type of the theorem `.sorry-db` records as the axiom's `genuine` consumer
-  (`proof_evidence_status: non-kernel-axioms`, extra axiom = the square-root axiom), here
-  without the axiom. Its `0 < β` binder is unused.
+  elaborated type of the theorem whose closure holds the axiom
+  (`.axiom-closure-census.json` at `d1e7780fc`; `.sorry-db` at `d1e7780fc` labels it
+  `proof_kind: genuine`), here without the axiom. Its `0 < β` binder is unused.
+* `linearMap_has_setSqrt`: every ℂ-linear endomorphism of a ℂ-module has a bare-function
+  square root (`homogeneous_has_sqrt` at a linear map). Complex scalars only; nothing is
+  claimed over other fields.
 * Controls that bracket `homogeneous_has_sqrt` (both kernel-checked):
   - `swap01_not_homogeneous` and `swap01_no_sqrt`: the transposition of `0` and `1` on
     `ℂ` is not ℂ-homogeneous and has NO functional square root. So the homogeneity
@@ -450,10 +453,11 @@ theorem transferMatrix_spectral_square_root_exists_proved.{u} :
   exact transferMatrixSquareRootProperty_always d G L β μ S
 
 /-- The exact elaborated type of `PhysProof.Constructive.transferMatrix_positive_unconditional`
-    (recorded in `.sorry-db` as `proof_kind: genuine` with the square-root axiom in its
-    closure), proved without the axiom. Like the theorem it copies, the conclusion is a
-    bare-function square root, so "positivity" names intended content that the type does
-    not carry; the `0 < β` binder is unused. -/
+    (labelled `proof_kind: genuine` in `.sorry-db` at `d1e7780fc`; its closure holds the
+    square-root axiom per `.axiom-closure-census.json` there), proved without the axiom.
+    Like the theorem it copies, the conclusion is a bare-function square root, so
+    "positivity" names intended content that the type does not carry; the `0 < β` binder
+    is unused. -/
 theorem transferMatrix_positive_unconditional_proved.{u} :
     type_of% @PhysProof.Constructive.transferMatrix_positive_unconditional.{u} := by
   intro d G _ _ _ _ _ L β _ μ S
@@ -509,7 +513,8 @@ Two kernel-checked counterexamples to naive variants of the general theorem:
 dropping homogeneity makes it false (`swap01_no_sqrt`), and asking for a LINEAR root makes
 it false (`nilShift_no_linear_sqrt`). Together they locate the degeneracy: the axiom's
 statement is a theorem because the transfer matrix is homogeneous AND the root is a bare
-function. -/
+function. The section ends with `linearMap_has_setSqrt`, the general theorem specialised to
+ℂ-linear maps (added in the repair round). -/
 
 section Controls
 
@@ -609,6 +614,15 @@ theorem nilShift_no_linear_sqrt :
   have : (1 : ℂ) = 0 := by linear_combination -h3
   exact one_ne_zero this
 
+/-- **Every ℂ-linear endomorphism has a set-theoretic square root.** For any ℂ-module `V`
+    and any `A : V →ₗ[ℂ] V` there is a bare function `g : V → V` with `A v = g (g v)` for
+    all `v`: `homogeneous_has_sqrt` applied to a linear map. Scope: complex scalars only
+    (the proof uses that `ℂˣ` is uncountable); nothing is claimed over other fields, and
+    `g` need not be linear (`nilShift_no_linear_sqrt`). -/
+theorem linearMap_has_setSqrt {V : Type*} [AddCommGroup V] [Module ℂ V] (A : V →ₗ[ℂ] V) :
+    ∃ g : V → V, ∀ v, A v = g (g v) :=
+  homogeneous_has_sqrt (fun c v => A.map_smul c v)
+
 end Controls
 
 end PhysProof.S1062TransferSqrt
@@ -681,6 +695,9 @@ example : PhysProof.Constructive.TransferMatrixSquareRootProperty 2 Unit 1 (-1)
     ∃ g : ℂ × ℂ → ℂ × ℂ, ∀ v, PhysProof.S1062TransferSqrt.nilShift v = g (g v))
 #check PhysProof.S1062TransferSqrt.swap01_no_sqrt
 #check PhysProof.S1062TransferSqrt.nilShift_no_linear_sqrt
+#check PhysProof.S1062TransferSqrt.linearMap_has_setSqrt
+example : ∃ g : ℂ × ℂ → ℂ × ℂ, ∀ v, PhysProof.S1062TransferSqrt.nilShift v = g (g v) :=
+  PhysProof.S1062TransferSqrt.linearMap_has_setSqrt PhysProof.S1062TransferSqrt.nilShift
 
 /-! ## Elaborated signatures (for the receipt) -/
 
@@ -730,6 +747,7 @@ example : PhysProof.Constructive.TransferMatrixSquareRootProperty 2 Unit 1 (-1)
 #print axioms PhysProof.S1062TransferSqrt.nilShift_apply
 #print axioms PhysProof.S1062TransferSqrt.nilShift_has_sqrt
 #print axioms PhysProof.S1062TransferSqrt.nilShift_no_linear_sqrt
+#print axioms PhysProof.S1062TransferSqrt.linearMap_has_setSqrt
 
 assert_pure_kernel PhysProof.S1062TransferSqrt.fib_infinite
 assert_pure_kernel PhysProof.S1062TransferSqrt.swap_isRight
@@ -770,3 +788,4 @@ assert_pure_kernel PhysProof.S1062TransferSqrt.nilShift
 assert_pure_kernel PhysProof.S1062TransferSqrt.nilShift_apply
 assert_pure_kernel PhysProof.S1062TransferSqrt.nilShift_has_sqrt
 assert_pure_kernel PhysProof.S1062TransferSqrt.nilShift_no_linear_sqrt
+assert_pure_kernel PhysProof.S1062TransferSqrt.linearMap_has_setSqrt
