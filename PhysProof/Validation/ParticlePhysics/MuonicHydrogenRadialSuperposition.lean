@@ -6,8 +6,8 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: muonic_hydrogen_proton_radius
-desc: Extends the muonic-hydrogen finite-size node from a charged shell to every nonnegative spherical charge distribution (a charge density that changes sign is not covered), and settles the 2P level at the same order. A distribution is a finite measure ν on shell radii; its potential dent is the ν-superposition of shell dents, which is nonnegative, so Tonelli swaps the two integrals and the shell identity ∫4πr²δV dr = (2π/3)s² becomes (2π/3)∫s² dν for every finite ν with nonnegative support and finite second moment. The uniform ball (whose dent the superposition rebuilds, recovering the parent's ball identity without its polynomial integral) and the exponential (dipole) proton with ⟨r²⟩ = 12a² are instances; a shell at negative radius is a kernel counterexample to dropping the support condition. The 2P function r·e^{−r/2a} is proved to solve the l = 1 Coulomb equation at E = −α²m/8; its density vanishes at the origin, so for a, s > 0 a shell of radius s overlaps it by between e^{−s/a}(π/5)s⁴ and (π/5)s⁴: divided by s² this tends to 0 as s → 0⁺, while for 0 < s ≤ 0.003a the 2S overlap divided by s² stays above 0.99·8π/3. By superposition, every proton supported inside 0.004 a_μ (about 1.14 fm) has its first-order 2S shift within 1 % below c₀∫s² dν and its 2P shift at most ((R/a_μ)²/40)·c₀∫s² dν; for a uniformly charged proton with the extracted rms radius the 2P shift is below 2·10⁻⁶ meV.
-relevance: Removes two items from the parent module's list of steps that were not formalised (superposition of shells; the 2P finite-size shift at this order) and extends its 1 % shell bracket to compactly supported distributions, including the uniform-ball proton of the extracted radius. First-order perturbation theory stays the definition, the potential of a distribution is taken as the superposition of shell potentials, and the 2P statements are non-relativistic.
+desc: Extends the muonic-hydrogen finite-size node from a charged shell to every nonnegative spherical charge distribution (a charge density that changes sign is not covered), and settles the 2P level at the same order. A distribution is a finite measure ν on shell radii; its potential dent is the ν-superposition of shell dents, which is nonnegative, so Tonelli swaps the two integrals and the shell identity ∫4πr²δV dr = (2π/3)s² becomes (2π/3)∫s² dν for every finite ν with nonnegative support and finite second moment. The uniform ball (whose dent the superposition rebuilds, recovering the parent's ball identity for R > 0 without its polynomial integral) and the exponential (dipole) proton with ⟨r²⟩ = 12a² are instances; a shell at negative radius is a kernel counterexample to dropping the support condition. The 2P function r·e^{−r/2a} is proved to solve the l = 1 Coulomb equation at E = −α²m/8; its density vanishes at the origin, so for a, s > 0 a shell of radius s overlaps it by between e^{−s/a}(π/5)s⁴ and (π/5)s⁴: divided by s² this tends to 0 as s → 0⁺, while for 0 < s ≤ 0.003a the 2S overlap divided by s² stays above 0.99·8π/3. By superposition, every proton supported inside 0.004 a_μ (about 1.14 fm) has its first-order 2S shift within 1 % below c₀∫s² dν and its 2P shift at most ((R/a_μ)²/40)·c₀∫s² dν; for a uniformly charged proton with the extracted rms radius the 2P shift is below 2·10⁻⁶ meV.
+relevance: Removes two items from the parent module's list of steps that were not formalised (superposition of shells; the 2P finite-size shift at this order) and extends its 1 % shell bracket to every distribution supported inside 0.004 a_μ (about 1.14 fm), including the uniform-ball proton of the extracted radius. First-order perturbation theory stays the definition, the potential of a distribution is taken as the superposition of shell potentials, and the 2P statements are non-relativistic.
 diffRationale: Tonelli on a nonnegative integrand (Mathlib lintegral_lintegral_swap) with ENNReal/Bochner conversions, withDensity measures for the ball and the exponential proton, polynomial interval integrals, Mathlib's Gamma integral, HasDerivAt for the l = 1 radial equation, a squeeze for the s → 0⁺ limit, and exact rational bounds for the muonic numbers.
 ref: Antognini et al., Ann. Phys. 331, 127 (2013) — the theory frame inherited from muonic_hydrogen_proton_radius; no new numerical values are cited here
 -/
@@ -54,7 +54,7 @@ superposition, and the vanishing of the 2P finite-size shift at this order. This
 proves both, inside the same model.
 
 *Superposition.* A spherical distribution is a measure `ν` on shell radii (for a density
-`ρ`, `ν(ds) = 4πs²ρ(s) ds`). Its dent is `δV_ν(r) = ∫ shellDent s r dν(s)` with
+`ρ ≥ 0`, `ν(ds) = 4πs²ρ(s) ds`). Its dent is `δV_ν(r) = ∫ shellDent s r dν(s)` with
 `shellDent s r = (1/r − 1/s)·1_{r<s}` in units of `αħc`. For `r > 0` the integrand is
 nonnegative, so for any continuous weight `w ≥ 0` Tonelli gives
 `∫₀^∞ 4πr²·w·δV_ν = ∫ (∫₀^∞ 4πr²·w·shellDent s) dν(s)` (`superposition_weighted`): the
@@ -91,7 +91,7 @@ inside `2a` (`superposition_2S_bracket`); with `w = psi2P²` it bounds the 2P ov
   `superposition_fails_for_negative_radius` — the support condition cannot be dropped.
 * `MuonicHydrogen.superposedDent_ballShells` — the superposition rebuilds the ball's dent;
   `ball_moment_eq_two_pi_third_msr_via_superposition` — the parent's ball identity
-  recovered; `dipoleShells_second_moment` (`⟨r²⟩ = 12a²`), `dipole_superposition_moment`
+  recovered for `R > 0`; `dipoleShells_second_moment` (`⟨r²⟩ = 12a²`), `dipole_superposition_moment`
   (`8πa²`); `ballShells_total`, `dipoleShells_total` — both carry total charge `1`.
 * `MuonicHydrogen.psi2P_radial_equation` — the `l = 1` radial equation at `E = −α²m/8`;
   `psi2P_eq_zero_iff` — no radial node; `psi2P_norm` — `∫₀^∞ 4πr²·psi2P² = 96π a⁵`;
@@ -116,11 +116,11 @@ The extracted proton radius rests on the coefficient of `⟨r²⟩` in the 2S–
 parent proved that coefficient's two ingredients only for a shell and cited the 2P side. Here
 the leading-order moment `∫₀^∞ 4πr²·δV_ν` is shown to equal `(2π/3)·∫ s² dν` for every
 spherical distribution of nonnegative charge with finite second moment (the shape enters that
-moment only through `∫ s² dν`); the exact first-order 2S shift is pinned to within 1 % of `c₀·∫ s² dν` only for
-distributions supported inside `0.004·a_μ` (`firstOrderShift2S_bracket`), so beyond leading
-order the shape is not shown to drop out. For every proton
-supported inside a radius `R`, the 2P level is shown to contribute at most a fraction
-`(R/a_μ)²/40` of the leading 2S term. Within this first-order, non-relativistic model the
+moment only through `∫ s² dν`); the exact first-order 2S shift is pinned to within 1 % of
+`c₀·∫ s² dν` only for distributions supported inside `0.004·a_μ`
+(`firstOrderShift2S_bracket`), so beyond leading order the shape is not shown to drop out.
+For every proton supported inside a radius `R`, the 2P level is shown to contribute at most
+a fraction `(R/a_μ)²/40` of the leading 2S term. Within this first-order, non-relativistic model the
 splitting's size dependence at this order is therefore the 2S shift alone.
 
 ## Where it breaks
@@ -302,7 +302,7 @@ theorem superposition_weighted (ν : Measure ℝ) [IsFiniteMeasure ν]
   have hGae : 0 ≤ᵐ[volume.restrict (Ioi 0)]
       (fun r => 4 * Real.pi * r ^ 2 * w r * superposedDent ν r) := by
     refine (ae_restrict_iff' measurableSet_Ioi).mpr (Filter.Eventually.of_forall (fun r hr => ?_))
-    show 0 ≤ 4 * Real.pi * r ^ 2 * w r * superposedDent ν r
+    change 0 ≤ 4 * Real.pi * r ^ 2 * w r * superposedDent ν r
     rw [hG r]
     exact integral_nonneg (hFnn r hr)
   set inner : ℝ → ℝ := fun s => ∫ r in Ioi (0 : ℝ), F r s with hinner
@@ -328,7 +328,7 @@ theorem superposition_weighted (ν : Measure ℝ) [IsFiniteMeasure ν]
   have hR : ∫⁻ s, ENNReal.ofReal (inner s) ∂ν = ENNReal.ofReal (∫ s, inner s ∂ν) :=
     (ofReal_integral_eq_lintegral_ofReal hInt hInner_nn).symm
   constructor
-  · show Integrable _ (volume.restrict (Ioi 0))
+  · change Integrable _ (volume.restrict (Ioi 0))
     rw [← lintegral_ofReal_ne_top_iff_integrable hGm hGae, hL, hR]
     exact ENNReal.ofReal_ne_top
   · rw [integral_eq_lintegral_of_nonneg_ae hGae hGm, hL, hR,
@@ -1012,7 +1012,7 @@ theorem superposition_2P_bound_support (a R : ℝ) (ha : 0 < a) (ν : Measure �
   rw [← integral_const_mul, ← integral_const_mul, ← integral_const_mul]
   refine integral_mono_ae (h4.const_mul _) ((h2.const_mul _).const_mul _)
     (hsupp.mono fun s hs => ?_)
-  show Real.pi / 5 * s ^ 4 ≤ R ^ 2 * (Real.pi / 5 * s ^ 2)
+  change Real.pi / 5 * s ^ 4 ≤ R ^ 2 * (Real.pi / 5 * s ^ 2)
   have hs2 : s ^ 2 ≤ R ^ 2 := pow_le_pow_left₀ hs.1 hs.2 2
   have hpi := Real.pi_pos
   have : s ^ 4 = s ^ 2 * s ^ 2 := by ring

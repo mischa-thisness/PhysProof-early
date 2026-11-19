@@ -8,7 +8,7 @@
  "files": [
   {
    "path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
-   "sha256": "28aa0ccd27da803d1725517b5408f95fdbaa20393820a17ee0f9ef04a1a041bb",
+   "sha256": "62b9a89c4397a9492d0ab6d97adff387d191ba605a848ec25c78ce1aa035d46c",
    "lines": 1392
   },
   {
@@ -36,15 +36,23 @@
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19 PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
    "exit_code": 0,
+   "output_tail": "review round 2, final file, with lean-check.sh now passing -Dweak.linter.mathlibStandardSet=true (the lakefile's linter set): the output has no warning lines and no error lines, no sorry; 58 assert_pure_kernel guards pass silently; 14 #print axioms lines, all [propext, Classical.choice, Quot.sound]. Last output: ogen.firstOrderShift2P_le' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.ballProton_firstOrderShift2S_bracket' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.ballProton_firstOrderShift2P_lt' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.superposition_fails_for_negative_radius' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.psi2P_not_l0_solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "file_sha256": "62b9a89c4397a9492d0ab6d97adff387d191ba605a848ec25c78ce1aa035d46c",
+   "linter_set": "weak.linter.mathlibStandardSet=true"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19 PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
+   "exit_code": 0,
    "output_tail": "repair round, final file: no errors, no warnings, no sorry; 58 assert_pure_kernel guards pass silently; 14 #print axioms lines, all [propext, Classical.choice, Quot.sound]. Last output: _bracket' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.ballProton_firstOrderShift2P_lt' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.superposition_fails_for_negative_radius' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.psi2P_not_l0_solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
-   "file_sha256": "28aa0ccd27da803d1725517b5408f95fdbaa20393820a17ee0f9ef04a1a041bb"
+   "file_sha256": "28aa0ccd27da803d1725517b5408f95fdbaa20393820a17ee0f9ef04a1a041bb",
+   "note": "review round 1 run on commit 2147e3424. 'no warnings' held only for lean-check.sh as it then was, without weak.linter.mathlibStandardSet. Under the build's linter set this file gave four warnings: 119:100 line over 100 characters (added in 2147e3424) and `show` changing the goal at 305, 331 and 1015 (present since b6bab0957). Superseded by the review-round-2 check above."
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19 PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
    "exit_code": 0,
    "output_tail": "no errors, no warnings; 58 assert_pure_kernel guards pass silently; 14 #print axioms lines, all [propext, Classical.choice, Quot.sound]. Last lines: axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.ballProton_firstOrderShift2P_lt' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.superposition_fails_for_negative_radius' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.psi2P_not_l0_solution' depends on axioms: [propext, Classical.choice, Quot.sound] ",
    "file_sha256": "1eb65243e83158063e344b777ff468d37e6b778496dcf9df44bfe1e7a45afeb5",
-   "note": "pre-repair run on commit 0407bfed7 (superseded by the repair-round check below; the repair changed docstrings only)"
+   "note": "pre-repair run on commit 0407bfed7 (superseded by the repair-round check below; the repair changed docstrings only); its 'no warnings' was likewise without the build's linter set, under which the three `show` warnings (305, 331, 1015) were already present"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19 PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean --olean",
@@ -362,8 +370,8 @@
   "Exact-vs-leading-order scope: for every shape only the leading-order moment int 4 pi r^2 dV_nu = (2 pi/3) int s^2 dnu is shape-independent. The exact first-order 2S shift is bracketed (to 1 %) only for nu supported in [0, R], R <= 0.004 a_mu; nothing is proved about the exponential proton's exact shift. The title of the pushed commit 0407bfed7 ('enters the muonic 2S shift only through <r^2>') overstates this and cannot be changed without a history rewrite; the integrator's merge message should read 'enters the leading-order 2S shift only through <r^2>'."
  ],
  "uncertainty": "Kernel content: low (sorry-free, 58 pure-kernel guards, axioms propext/Classical.choice/Quot.sound only, seven planted mutants fail on false content and four in-kernel controls hold). Physical reading: moderate, bounded by the modelling inputs above (first-order frame, shell-superposition potential, non-relativistic 2P, model proton shapes).",
- "events_emitted": 14,
- "events_note": "11 events emitted by this worker (strategy, pattern, insight, discovery, code, error, explain, connection, struggle, discovery [correction of the error event's count: seven planted mutants, plus four in-kernel controls], proved); emit.sh additionally auto-generated one 'figure' celebration on the proved event. Mutant tally in this receipt: seven planted mutants M1-M3, M6-M9 (numbering skips M4/M5, which became the in-kernel controls) plus four in-kernel controls. Repair round: 3 further events (discovery: leading-order vs exact 2S scope; pattern: Tonelli forces a nonnegative measure; discovery: ball theorem holds for R > 0 only, with the recheck result). Total 14 worker events.",
+ "events_emitted": 15,
+ "events_note": "Measured 2026-11-19T05:41:21Z from /home/mischa/projects/PhysProof/JOURNAL/events/1062 by investigation_id claude-muonic-hydrogen-shell-superposition-2p-2026-11-19: 15 events (strategy, pattern, insight, discovery, code, error, explain, connection, struggle, discovery, proved, figure, discovery, pattern, discovery). That is 14 events emitted by this worker (11 in the first round, 3 in review round 1) plus one 'figure' celebration that emit.sh auto-generated on the proved event. The earlier receipt value 14 counted worker events only. Review round 2 emitted no event: none of its issues concerned a live-feed event. Earlier note: 11 events emitted by this worker (strategy, pattern, insight, discovery, code, error, explain, connection, struggle, discovery [correction of the error event's count: seven planted mutants, plus four in-kernel controls], proved); emit.sh additionally auto-generated one 'figure' celebration on the proved event. Mutant tally in this receipt: seven planted mutants M1-M3, M6-M9 (numbering skips M4/M5, which became the in-kernel controls) plus four in-kernel controls. Repair round: 3 further events (discovery: leading-order vs exact 2S scope; pattern: Tonelli forces a nonnegative measure; discovery: ball theorem holds for R > 0 only, with the recheck result). Total 14 worker events.",
  "repair_round": {
   "base_commit": "0407bfed7be1e9b17bc5159988b979bac73fcdd1",
   "findings_fixed": [
@@ -384,5 +392,56 @@
    }
   ],
   "statements_changed": "none (docstrings and comment blocks only; every theorem statement and proof is byte-identical to 0407bfed7)"
+ },
+ "review_round_2": {
+  "base_commit": "2147e34248aee9e7e09dd0169f9ef28213f53f8a",
+  "issues": [
+   {
+    "lens": "kernel",
+    "severity": "minor",
+    "issue": "Line 119 (module docstring 'Why this matters', added in 2147e3424) was 111 characters, before the file's `set_option linter.style.longLine false`, so the build's linter set warned 119:100; lean-check.sh did not then pass weak.linter.mathlibStandardSet, and the receipt and worker report said 'no warnings'.",
+    "fix": "Rewrapped the paragraph (lines 117-124); no line of the module docstring now exceeds 100 characters. Rechecked with the linter set: no warning lines."
+   },
+   {
+    "lens": "kernel",
+    "severity": "minor",
+    "issue": "Three Mathlib linter.style.show warnings at 305, 331 and 1015 (`show` changed the goal), present since b6bab0957.",
+    "fix": "`show` replaced by `change` at all three places; proofs otherwise byte-identical. Rechecked: exit 0, no warning lines, 14 axiom prints clean."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "@dashboard relevance said the 1 % bracket extends to 'compactly supported distributions'; firstOrderShift2S_bracket needs support inside R <= 0.004 a_mu, and mutant M6 shows the bracket fails at 0.02 a_mu.",
+    "fix": "relevance now reads 'extends its 1 % shell bracket to every distribution supported inside 0.004 a_μ (about 1.14 fm), including the uniform-ball proton of the extracted radius'."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor (optional nit)",
+    "issue": "Module header bullet and desc said 'the parent's ball identity recovered' without R > 0, though the theorem carries hR : 0 < R.",
+    "fix": "Header bullet now 'recovered for `R > 0`'; desc now 'recovering the parent's ball identity for R > 0 without its polynomial integral'."
+   },
+   {
+    "lens": "claims",
+    "severity": "minor (optional nit)",
+    "issue": "'The physics' Superposition paragraph wrote 'for a density ρ' without ρ ≥ 0.",
+    "fix": "Now 'for a density `ρ ≥ 0`', matching the superposedDent docstring and the 'Where it breaks' bullet."
+   }
+  ],
+  "commit_message_correction": "The message of 2147e3424 says 'lean-check exit 0, no errors or warnings'. That held only for lean-check.sh without weak.linter.mathlibStandardSet. Under the build's linter set the file at 2147e3424 gave four warnings (119:100 long line; `show` at 305, 331, 1015). After this round the check with the linter set has no warning lines.",
+  "statements_changed": "none. Theorem statements are byte-identical to 2147e3424; three proof lines change `show` to `change` (same goal, no other proof edit); the other edits are docstring, @dashboard desc/relevance and module-header text.",
+  "check": {
+   "exit_code": 0,
+   "warning_lines": 0,
+   "error_lines": 0,
+   "sorry": 0,
+   "axiom_prints": 14,
+   "axioms_all": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "file_sha256": "62b9a89c4397a9492d0ab6d97adff387d191ba605a848ec25c78ce1aa035d46c",
+   "lines": 1392
+  }
  }
 }
