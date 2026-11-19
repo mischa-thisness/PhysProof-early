@@ -12,7 +12,9 @@ carried by the closed forward cone `V̄⁺`, agreement of the transforms
 `coneLaplace μ (i·y) = ∫ exp (-∑ᵢ qᵢ yᵢ) dμ(q)` for **every** `y` in the open forward cone
 `V⁺` forces `μ = ν` (`measure_eq_of_euclideanLaplace_eq`). Its header records, as standard and
 not formalized there, that agreement on any nonempty open subset of `V⁺` already suffices.
-This module proves that statement.
+This module proves that statement. Throughout, `μ` and `ν` are finite positive measures on
+`ℝ⁴` carried by `V̄⁺`; every theorem below about `coneLaplace μ`, `coneLaplace ν` carries both
+the finiteness and the support hypothesis.
 
 * `starConvex_forwardTube`, `isPreconnected_forwardTube`: the open forward tube is star-convex
   about `i·(1, 0, 0, 0)` (`timeI`), hence path-connected and preconnected. The computation is
@@ -63,9 +65,9 @@ integral can diverge and the hypothesis would then be about Lean's Bochner value
   function is `0`. This refutes the statement in that convention only; it says nothing about
   open sets outside the cone on which the defining integrals converge.
 * `exists_separating_near_timeDir`: the main theorem in use. For every `r > 0` some `y ∈ V⁺`
-  with `dist y (1, 0, 0, 0) < r` separates those two masses, although no point of the time ray
-  does: every open neighbourhood of the time direction, however small, sees the spatial
-  momentum that the ray itself cannot.
+  with `dist y (1, 0, 0, 0) < r` (sup-norm distance) separates those two masses, although no
+  point of the time ray does (`coneLaplace_timeAxis_eq`). So every open neighbourhood of the
+  time direction, however small, contains a separating direction.
 -/
 
 noncomputable section
@@ -380,9 +382,9 @@ theorem ball_timeDir_quarter_subset : Metric.ball timeDir (1 / 4) ⊆ openForwar
   simp only [minkowskiSq]
   nlinarith [h0.1, h0.2, h1.1, h1.2, h2.1, h2.2, h3.1, h3.2]
 
-/-- A massless instance on a small ball: a cone measure whose real Laplace transform equals
-`exp (-(y₀ + y₁))` on the ball of radius `1/4` about `(1, 0, 0, 0)` is the unit mass at the
-null vector `(1, 1, 0, 0)`. -/
+/-- A massless instance on a small ball: a finite measure carried by the closed cone whose real
+Laplace transform equals `exp (-(y₀ + y₁))` on the sup-norm ball of radius `1/4` about
+`(1, 0, 0, 0)` is the unit mass at the null vector `(1, 1, 0, 0)`. -/
 example (ν : Measure (Fin 4 → ℝ)) [IsFiniteMeasure ν] (hν : ∀ᵐ q ∂ν, q ∈ closedForwardCone)
     (h : ∀ y ∈ Metric.ball timeDir (1 / 4),
       ∫ q, Real.exp (-∑ i, q i * y i) ∂ν = Real.exp (-(y 0 + y 1))) :
