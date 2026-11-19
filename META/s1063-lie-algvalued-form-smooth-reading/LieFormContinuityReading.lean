@@ -12,18 +12,18 @@ set_option autoImplicit false
 META evidence for the retirement of two Mathlib-debt placeholder pairs:
 
 * `PhysProof.LieAlgValued1FormIsSmooth` (an `opaque` Prop,
-  `PhysProof/Geometry/FiberBundle/Connection.lean:176`) and
+  `PhysProof/Geometry/FiberBundle/Connection.lean:179`) and
   `PhysProof.LieAlgValued1FormIsSmooth.placeholder` (an `axiom` proving it for EVERY
-  `apply : P → TangentData P → LieAlgebraOf G`, line 184), the default proof of the `smooth`
+  `apply : P → TangentData P → LieAlgebraOf G`, line 187), the default proof of the `smooth`
   field of `LieAlgValued1Form` (line 223);
 * `PhysProof.LieAlgValued2FormIsSmooth` (`Curvature.lean:261`) and
   `PhysProof.LieAlgValued2FormIsSmooth.placeholder` (an `axiom` proving it for EVERY
   `apply : P → TangentData P → TangentData P → LieAlgebraOf G`, line 274), which supplies the
-  `smooth` field of `LieAlgValued2Form` (line 300).
+  `smooth` field of `LieAlgValued2Form` (line 309).
 
 The docstrings give one retirement route for both: "unfold this `opaque` into
-`Smooth (uncurry apply)` and replace the axiom with a proof" (Connection.lean:181-182; the
-2-form docstring, Curvature.lean:232-234, says `Smooth (fun p u v => apply p u v)`). This
+`Smooth (uncurry apply)` and replace the axiom with a proof" (Connection.lean:177-178; the
+2-form docstring, Curvature.lean:233-234, says `Smooth (fun p u v => apply p u v)`). This
 file shows that every reading of either opaque that entails continuity of a coordinate
 coefficient `p ↦ (apply p (v p)).coords n` (for one fixed choice of tangent vectors `v` and
 coordinate `n`) at a non-discrete base `P` makes the axiom's statement FALSE there. The
@@ -33,7 +33,8 @@ step `θ(p) = [0 ≤ p]` on `ℝ`) is a legal `apply`, and its coefficient is di
 Hamel basis is needed (unlike the s1062 package for `LieGroupRepIsSmooth`).
 
 Scope of that conclusion. The refutation is uniform in `G`: it holds for EVERY topological
-group `G`, compact or not, because `LieAlgebraOf G` never uses `G`. It is not uniform in the
+group `G` (the opaque's binders `[Group G] [TopologicalSpace G] [IsTopologicalGroup G]`),
+compact or not, because `LieAlgebraOf G` never uses `G`. It is not uniform in the
 base: on a DISCRETE base every coefficient is continuous, so a continuity reading is vacuous
 there (`form1_coeffContinuity_iff_discrete`, `form2_coeffContinuity_iff_discrete`). A reading
 that gives the opaque content only for some restricted class of `apply` beyond those treated
@@ -91,7 +92,9 @@ All declarations below except the six listed under "uses the project axioms" are
   `step_continuous_discrete_base` (out of the discrete topology on `ℝ` it is continuous);
   `nat_form1_coeff_continuous` (on the discrete base `ℕ` every coefficient is continuous);
   `stepForm1_not_linear`, `stepForm2_not_antisymm` (the constant step forms violate the
-  in-tree structure fields, so the structure inhabitants need `linIndForm1`/`areaIndForm2`).
+  in-tree structure fields, so the structure inhabitants need `linIndForm1`/`areaIndForm2`);
+  `linIndForm1_zero_field_coeff_continuous` (along the zero vector field a fibre-linear form
+  has coefficient `0`, so the unit-coordinate hypothesis is load-bearing).
 * **Uses the project axioms (disclosed; pinned by `#guard_msgs` on `#print axioms`, not by
   `assert_pure_kernel`).** `placeholder1_does_not_entail_continuity`,
   `discontinuousLieAlgValued1Form`, `lieAlgValued1Form_discontinuous_exists` use
@@ -599,6 +602,14 @@ theorem indForm1_univ : indForm1 G (Set.univ : Set P) = constForm1 G 1 := by
   show (⟨fun _ => ind Set.univ p⟩ : LieAlgebraOf G) = ⟨fun _ => 1⟩
   simp [ind]
 
+/-- Twin of mutant M7: along the zero vector field the fibre-linear step form has coefficient
+`0`, which is continuous (a fibre-linear form vanishes on the zero vector), so the hypothesis
+`(v p).coords n = 1` of `linIndForm1_coeff_not_continuous` is load-bearing. -/
+theorem linIndForm1_zero_field_coeff_continuous (U : Set P) (n : ℕ) :
+    Continuous (fun p => (linIndForm1 G U p ⟨p, fun _ => 0⟩).coords n) := by
+  simp only [linIndForm1, mul_zero]
+  exact continuous_const
+
 /-- Twin of mutant M3: on the discrete base `ℕ` every 1-form coefficient is continuous. -/
 theorem nat_form1_coeff_continuous (v : ℕ → TangentData ℕ) (n : ℕ)
     (apply : ℕ → TangentData ℕ → LieAlgebraOf G) :
@@ -672,6 +683,18 @@ example : ¬ ((∀ apply : ℝ → PhysProof.TangentData ℝ → PhysProof.Tange
       PhysProof.LieAlgValued2FormIsSmooth (Multiplicative ℝ) ℝ apply)) :=
   PhysProof.S1063LieFormSmooth.opaque2_entailing_continuity_incompatible _ _ _
 
+/-- The antisymmetric, left-additive restricted shape at `P = ℝ`, `G = Multiplicative ℝ`. -/
+example : ¬ ∀ apply : ℝ → PhysProof.TangentData ℝ → PhysProof.TangentData ℝ →
+      PhysProof.LieAlgebraOf (Multiplicative ℝ),
+    (∀ (p : ℝ) (u v : PhysProof.TangentData ℝ), apply p u v = -(apply p v u)) →
+    (∀ (p : ℝ) (u₁ u₂ v : PhysProof.TangentData ℝ),
+      apply p ⟨u₁.basePoint, fun i => u₁.coords i + u₂.coords i⟩ v =
+        apply p u₁ v + apply p u₂ v) →
+    Continuous (fun p => (apply p (PhysProof.S1063LieFormSmooth.coordVec 0 p)
+      (PhysProof.S1063LieFormSmooth.coordVec 1 p)).coords 0) :=
+  PhysProof.S1063LieFormSmooth.antisymm_form2_reading_false_of_not_isOpen _ _
+    PhysProof.S1063LieFormSmooth.not_isOpen_Ici_zero 0
+
 /-- The general-base theorem at the non-discrete base `ℝ` (it is not discrete because
 `[0, ∞)` is not open). -/
 example : ¬ DiscreteTopology ℝ := fun h =>
@@ -743,6 +766,7 @@ example : (PhysProof.S1063LieFormSmooth.stepForm1 (Multiplicative ℝ) (-1) ⟨0
 #print axioms PhysProof.S1063LieFormSmooth.constForm1_coeff_continuous
 #print axioms PhysProof.S1063LieFormSmooth.constForm2_coeff_continuous
 #print axioms PhysProof.S1063LieFormSmooth.indForm1_univ
+#print axioms PhysProof.S1063LieFormSmooth.linIndForm1_zero_field_coeff_continuous
 #print axioms PhysProof.S1063LieFormSmooth.nat_form1_coeff_continuous
 #print axioms PhysProof.S1063LieFormSmooth.step_continuous_indiscrete
 #print axioms PhysProof.S1063LieFormSmooth.step_continuous_discrete_base
@@ -802,6 +826,7 @@ assert_pure_kernel PhysProof.S1063LieFormSmooth.constForm2
 assert_pure_kernel PhysProof.S1063LieFormSmooth.constForm1_coeff_continuous
 assert_pure_kernel PhysProof.S1063LieFormSmooth.constForm2_coeff_continuous
 assert_pure_kernel PhysProof.S1063LieFormSmooth.indForm1_univ
+assert_pure_kernel PhysProof.S1063LieFormSmooth.linIndForm1_zero_field_coeff_continuous
 assert_pure_kernel PhysProof.S1063LieFormSmooth.nat_form1_coeff_continuous
 assert_pure_kernel PhysProof.S1063LieFormSmooth.step_continuous_indiscrete
 assert_pure_kernel PhysProof.S1063LieFormSmooth.step_continuous_discrete_base
