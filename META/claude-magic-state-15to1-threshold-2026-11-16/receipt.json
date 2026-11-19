@@ -1,0 +1,962 @@
+{
+ "task": "claude-magic-state-15to1-threshold-2026-11-16",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/magic-state-15to1-threshold-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+   "sha256": "2aefa52c5f3ab7f243679926645531058c548848b6e8bb57bfbe4e992a87c024",
+   "lines": 1404
+  },
+  {
+   "path": "META/claude-magic-state-15to1-threshold-2026-11-16/crosscheck.py",
+   "sha256": "d4cc929f4718d1cf479b7d40ec0866a4c39c5618a599c446bf1ff105b113bbff",
+   "lines": 64
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-magic-state-15to1-threshold-2026-11-16 PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean",
+   "exit_code": 0,
+   "output_tail": "0 lines matching error|warning (repair round, 2026-11-18). Last #check output:\n@iterate_tendsto_zero_iff : ∀ {ε : ℝ},\n  ε ∈ Ioo 0 (1 / 2) → (Tendsto (fun n ↦ epsOut^[n] ε) atTop (𝓝 0) ↔ ε < bkThreshold)\nPhysProof.MagicStateDistillation.literal_does_not_distill :\n  ↑magicStateErrorRateThreshold < epsOut ↑magicStateErrorRateThreshold"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh <worktree> PhysProof/Validation/QuantumInfo/MagicStateDistillationThreshold.lean --olean ; then lean-check.sh <worktree> .scratch-work/RepairAxioms.lean   (imports the module; collectAxioms over every non-internal constant of the module plus #print axioms on the five new theorems; scratch, not committed)",
+   "exit_code": 0,
+   "output_tail": "124 user declarations (148 constants including 24 auto-generated equation lemmas and matchers), all within {propext, Classical.choice, Quot.sound}; 0 sorryAx, 0 project axioms.\n'PhysProof.MagicStateDistillation.ye2023_Htype_intervals_distill' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.MagicStateDistillation.node_record_interval_misses_ye2023_values' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.MagicStateDistillation.magic_state_input_fidelity_consistent_derived' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-magic-state-15to1-threshold-2026-11-16 .scratch-work/MutSexticCoeff.lean   (negative-control mutant: q with -15z^3 in place of -14z^3; scratch, not committed)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutSexticCoeff.lean:470:44: error: unsolved goals\nε : ℝ\n.scratch-work/MutSexticCoeff.lean:484:60: error: unsolved goals\nz : ℝ\n.scratch-work/MutSexticCoeff.lean:614:61: error: unsolved goals\n⊢ False\n.scratch-work/MutSexticCoeff.lean:700:50: error: unsolved goals\n⊢ False"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-magic-state-15to1-threshold-2026-11-16 .scratch-work/MutEq36Sign.lean   (negative-control mutant: eq. (36) with +15y^7 in place of -15y^7; scratch, not committed)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutEq36Sign.lean:441:50: error: unsolved goals\nε : ℝ\n.scratch-work/MutEq36Sign.lean:470:44: error: unsolved goals\nε : ℝ\n.scratch-work/MutEq36Sign.lean:885:2: error: linarith failed to find a contradiction\nε : ℝ\n.scratch-work/MutEq36Sign.lean:1176:51: error: unsolved goals\ncase left"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-magic-state-15to1-threshold-2026-11-16 .scratch-work/MutWeightCount.lean   (negative-control mutant: claims 36 weight-3 Hamming codewords; scratch, not committed)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutWeightCount.lean:350:2: error: Tactic `decide` proved that the proposition\n  countSW 15 0 0 = 1 ∧\n.scratch-work/MutWeightCount.lean:355:76: error: unsolved goals\nh0 : hammingWeightCount 0 = 1\n.scratch-work/MutWeightCount.lean:378:66: error: unsolved goals\nf : ℕ → ℝ\n.scratch-work/MutWeightCount.lean:1210:0: error: assert_pure_kernel failed: 'PhysProof.MagicStateDistillation.hammingWeightCount_values' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.so\n.scratch-work/MutWeightCount.lean:1211:0: error: assert_pure_kernel failed: 'PhysProof.MagicStateDistillation.hammingWeightDistribution' depends on non-standard"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-magic-state-15to1-threshold-2026-11-16 .scratch-work/MutBracketLiteral.lean   (negative-control mutant: bracket lower edge moved to the literal 0.1415; scratch, not committed)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutBracketLiteral.lean:611:61: error: unsolved goals\n⊢ False\n.scratch-work/MutBracketLiteral.lean:626:5: error: Application type mismatch: The argument\n  LT.lt.le sexticInEps_lo\n.scratch-work/MutBracketLiteral.lean:694:4: error: Application type mismatch: The argument\n  LT.lt.le sexticInEps_lo\n.scratch-work/MutBracketLiteral.lean:1229:0: error: assert_pure_kernel failed: 'PhysProof.MagicStateDistillation.exists_root_bracket' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound\n.scratch-work/MutBracketLiteral.lean:1230:0: error: assert_pure_kernel failed: 'PhysProof.MagicStateDistillation.exists_fixedPoint' depends on non-standard axio"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-magic-state-15to1-threshold-2026-11-16 .scratch-work/MutTightShift.lean   (negative-control mutant: tight bracket shifted up one 7th-digit unit to [0.1414803, 0.1414804]; scratch, not committed)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutTightShift.lean:700:5: error: unsolved goals\n⊢ False\n.scratch-work/MutTightShift.lean:1066:18: error: linarith failed to find a contradiction\ncase left\n.scratch-work/MutTightShift.lean:1079:18: error: linarith failed to find a contradiction\ncase left\n.scratch-work/MutTightShift.lean:1237:0: error: assert_pure_kernel failed: 'PhysProof.MagicStateDistillation.bkThreshold_mem_Icc_tight' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sou\n.scratch-work/MutTightShift.lean:1256:0: error: assert_pure_kernel failed: 'PhysProof.MagicStateDistillation.literal_sub_bkThreshold_mem' depends on non-standar"
+  },
+  {
+   "command": "python3 scripts/check-module-header.py --dir <scratch copy of the module> --json <scratch>",
+   "exit_code": 0,
+   "output_tail": "CONFORMING 1/1 (repair round rerun): title, one_line_answer, main_definitions, main_results, why_matters, where_breaks, Provenance all present"
+  },
+  {
+   "command": "python3 -c 'yaml.safe_load(@dashboard block)'",
+   "exit_code": 0,
+   "output_tail": "parses; id magic_state_distillation_threshold (unique in tree), domain quantum_info, phase 10, difficulty medium, blockedBy quantum_algorithm_benchmarks_test"
+  },
+  {
+   "command": "python3 scripts/lint-name-claim.py --root <scratch dir holding only the module> --summary",
+   "exit_code": 0,
+   "output_tail": "Name-claim findings: 0 (0 high / 0 medium / 0 info) over 1 files"
+  },
+  {
+   "command": "python3 -I META/claude-magic-state-15to1-threshold-2026-11-16/crosscheck.py",
+   "exit_code": 0,
+   "output_tail": "Hamming weight distribution [1, 0, 0, 35, 105, 168, 280, 435, 435, 280, 168, 105, 35, 0, 0, 1] total 2048\neq. (36) == odd/total codeword mass at 5 rational points\nz* = 0.5141455222156299  eps* = 0.14148029265616724  F* = 1 - eps* = 0.8585197073438328\nCardano: w* = 2.4591201583666105  z* = 0.5141455222156294  eps* = 0.14148029265616746\n0.1415 - eps* = 1.9707343832747748e-05\neps_out(0.1415) - 0.1415 = 3.8296855783099415e-05\neps_out(0.15) = 0.16749378948097304  vs 35*0.15^3 = 0.11812499999999998\n1/sqrt(35) = 0.1690308509457033\n0.859 - (1 - eps*) = 0.00048029265616722494 (< 5e-4: three digits; >= 4.8e-4: not four)\n|A^pi/4>_L interval (0.8762, 0.878) 1-sigma lower edge minus (1 - eps*) = 0.017680292656167218  eps_out(1-(F-s)) < 1-(F-s): True  upper edge reaches the node record lower edge 0.94: False\n|H>_L interval (0.9081, 0.9099) 1-sigma lower edge minus (1 - eps*) = 0.04958029265616726  eps_out(1-(F-s)) < 1-(F-s): True  upper edge reaches the node record lower edge 0.94: False\n|T>_L interval (0.888, 0.89) 1-sigma lower edge minus (1 - eps*) = 0.02948029265616725  eps_out(1-(F-s)) < 1-(F-s): True  upper edge reaches the node record lower edge 0.94: False"
+  },
+  {
+   "command": "source check: pdftotext of arXiv:quant-ph/0403025 (Bravyi-Kitaev), sec. on H-type distillation",
+   "exit_code": 0,
+   "output_tail": "eq. (35) p_s = (1 + 15(1-2e)^8)/16 and eq. (36) e_out = (1 - 15(1-2e)^7 + 15(1-2e)^8 - (1-2e)^15)/(2(1 + 15(1-2e)^8)) match epsOut/successProb; eq. (38) e_out ~ 35e^3; threshold quoted as e0 ~ 0.141; e = 1 - F_H^2 with F_H the root fidelity (Theorem 3 quotes F_H ~ 0.927); Lemma 1: L1-perp = L2 + [1] is the Hamming code"
+  },
+  {
+   "command": "lean-check.sh <worktree> .scratch-work/MutYeFourDigits.lean   (mutant: |(1 - e*) - 0.859| < 5e-5, i.e. Ye's 0.859 agrees to four digits; scratch, not committed)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutYeFourDigits.lean:7:18: error: linarith failed to find a contradiction\ncase left\nh1 : 1414802 / 10000000 ≤ bkThreshold\nh2 : bkThreshold ≤ 1414803 / 10000000\na✝ : 1 - bkThreshold - 859 / 1000 ≤ -(5 / 100000)\n⊢ False\nfailed"
+  },
+  {
+   "command": "lean-check.sh <worktree> .scratch-work/MutRecordHoldsPaper.lean   (mutant: Ye's |H>_L value 0.9090 lies in the node record's interval; scratch, not committed)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/MutRecordHoldsPaper.lean:4:93: error: unsolved goals\ncase left\n⊢ False"
+  },
+  {
+   "command": "source check (repair round): arXiv API id_list=2305.15972 and Crossref works/10.1103/PhysRevLett.131.210603 and works/10.1038/s41586-023-05740-2",
+   "exit_code": 0,
+   "output_tail": "arXiv 2305.15972v2 abstract: logical fidelities 0.8771 +- 0.0009 (|A^pi/4>_L), 0.9090 +- 0.0009 (|H>_L), 0.8890 +- 0.0010 (|T>_L); thresholds 0.859 (H-type), 0.827 (T-type); authors Ye, He, Huang, ... (Zuchongzhi 2.1). Crossref: 10.1103/PhysRevLett.131.210603 = this paper, PRL 131, 210603 (2023). Crossref: 10.1038/s41586-023-05740-2 (the node record's DOI) = Kumar et al., 'Quantum-enabled millimetre wave to optical transduction using neutral atoms', Nature 615, 614-619."
+  }
+ ],
+ "axioms": {
+  "PhysProof.MagicStateDistillation.add_inv_strictAntiOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.bitWeight": [
+   "propext"
+  ],
+  "PhysProof.MagicStateDistillation.bitWeight_congr": [
+   "propext",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.bitWeight_le": [
+   "propext",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.bitWeight_mem_range": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.bkThreshold": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.bkThreshold_eq_cardanoEps": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.bkThreshold_lt_leadingOrder_fixedPoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.bkThreshold_lt_literal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.bkThreshold_mem_Icc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.bkThreshold_mem_Icc_tight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.bkThreshold_mem_Ioo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.bkThreshold_mem_of_sign_change": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.bkThreshold_near_literal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.cardanoEps": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.cardanoSum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.cardanoSum_cubic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.cardanoW": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.cardanoZ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.cardanoZ_add_inv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.cardanoZ_mem_Ioo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.continuous_epsOut": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.continuous_epsOutRatio": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.continuous_successProb": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.countSW": [
+   "propext"
+  ],
+  "PhysProof.MagicStateDistillation.countSW_eq_card": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.cubeRoot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.cubeRoot_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.cubeRoot_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.cubeRoot_of_pow_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.cubeRoot_pow_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.derived_band_subset_node_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOutRatio": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOutRatio_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_bkThreshold": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_denom_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_eq_code_ratio": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_eq_cube_mul_ratio": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_eq_oddWeightMass_div": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_eq_self_iff_sign": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_lt_half": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_lt_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_lt_self_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_lt_self_iff_needs_range": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_lt_self_iff_sign": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_sub_self": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.epsOut_sub_self_eq_mul_sign": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.eq_bkThreshold_of_fixedPoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.evenWeightMass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.existsUnique_fixedPoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.existsUnique_sextic_root": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.exists_fixedPoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.exists_root_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.fidelityThreshold_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.fixedPoint_unique": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.hammingCode": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.hammingCode_card": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.hammingSyndrome": [
+   "propext"
+  ],
+  "PhysProof.MagicStateDistillation.hammingSyndrome_congr": [
+   "propext",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.hammingWeightCount": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.hammingWeightCount_eq_countSW": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.hammingWeightCount_values": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.hammingWeightDistribution": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.iterate_bkThreshold": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.iterate_mem_above": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.iterate_mem_below": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.iterate_tendsto_half": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.iterate_tendsto_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.iterate_tendsto_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.leadingOrder_criterion_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.leadingOrder_fixedPoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.leadingOrder_misjudges": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.literal_does_not_distill": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.literal_sub_bkThreshold_mem": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.magicStateErrorRateThreshold_real": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.magic_state_input_fidelity_consistent_derived": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.mem_Ioo_of_mem_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.node_band_edge_lt_fidelityThreshold": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.node_record_interval_misses_ye2023_values": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.oddWeightMass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.oddWeightMass_eq_code_sum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.oddWeightMass_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.one_le_add_inv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.patternProb": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.prefactor_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.self_lt_epsOut_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.self_lt_epsOut_iff_sign": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.seven_lt_cardanoSum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.sexticInEps": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.sexticInEps_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.sexticInEps_hi": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.sexticInEps_lo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.signFunction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.signFunction_bkThreshold": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.signFunction_strictMonoOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.sq_mem_Ioo": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.successProb": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.successProb_eq_code_sum": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.successProb_eq_weightMass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.successProb_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.sum_hammingCode_by_weight": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.sum_hammingCode_by_weight_explicit": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.swSet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.swSet_succ_high": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.swSet_succ_low": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.tendsto_epsOut_div_leadingOrder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.thresholdCubic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.thresholdCubic_cardanoW": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.thresholdCubic_strictMonoOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.thresholdRoot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.thresholdRoot_eq_cardanoZ": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.thresholdRoot_mem_Icc": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.thresholdSextic": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.thresholdSextic_eq_cube_mul": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.thresholdSextic_eq_zero_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.two_lt_cardanoW": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.worst_case_input_distills": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.xor_eq_iff": [
+   "propext",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.ye2023_Htype_intervals_distill": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.ye2023_Htype_intervals_in_derived_band": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.ye2023_quoted_threshold_near": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MagicStateDistillation.ye2023_quoted_threshold_not_four_digits": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "leadingOrder_criterion_false",
+   "kind": "in-module theorem (negation of naive variant)",
+   "expected": "the leading-order criterion \"one round helps iff 35e^3 < e\" is false on (0,1/2)",
+   "observed": "proved: at e = 0.15, 35e^3 = 0.118 < 0.15 but epsOut 0.15 = 0.1675 > 0.15 (exact rational evaluation)"
+  },
+  {
+   "name": "bkThreshold_lt_leadingOrder_fixedPoint",
+   "kind": "in-module theorem (mutant misses)",
+   "expected": "the leading-order fixed point 1/sqrt35 is not the threshold",
+   "observed": "proved: e* + 1/40 < 1/sqrt35 (1/sqrt35 = 0.16903 vs e* = 0.14148); leadingOrder_fixedPoint proves 35(1/sqrt35)^3 = 1/sqrt35"
+  },
+  {
+   "name": "epsOut_lt_self_iff_needs_range",
+   "kind": "in-module theorem (dropped hypothesis)",
+   "expected": "the range hypothesis e in (0,1/2) is load-bearing",
+   "observed": "proved: not (forall e : R, epsOut e < e <-> e < e*); fails at e = -0.1"
+  },
+  {
+   "name": "literal_does_not_distill",
+   "kind": "in-module theorem (finding against the node literal)",
+   "expected": "test whether the in-tree literal 0.1415 is itself a distilling error rate",
+   "observed": "proved: epsOut 0.1415 > 0.1415; with bkThreshold_lt_literal and literal_sub_bkThreshold_mem (0.1415 - e* in [1.97e-5, 1.98e-5])"
+  },
+  {
+   "name": "MutSexticCoeff",
+   "kind": "scratch mutant (must fail)",
+   "expected": "-15z^3 in q breaks the factorization and the palindrome",
+   "observed": "exit 1: epsOut_sub_self ring residual nonzero (unsolved goals); thresholdSextic_eq_cube_mul unsolved (palindrome broken); sexticInEps_hi at 0.14149 reduces to False; assert_pure_kernel reports sorryAx downstream"
+  },
+  {
+   "name": "MutEq36Sign",
+   "kind": "scratch mutant (must fail)",
+   "expected": "a sign slip in eq. (36) is rejected by the code-derived identity",
+   "observed": "exit 1: epsOut_eq_oddWeightMass_div ring residual nonzero; epsOut_sub_self unsolved; epsOut_lt_half linarith fails"
+  },
+  {
+   "name": "MutWeightCount",
+   "kind": "scratch mutant (must fail)",
+   "expected": "a wrong weight-3 count (36) is rejected by the kernel count",
+   "observed": "exit 1: decide proved that the proposition (countSW 15 0 3 = 36 among the conjuncts) is false"
+  },
+  {
+   "name": "MutBracketLiteral",
+   "kind": "scratch mutant (must fail)",
+   "expected": "the literal 0.1415 cannot serve as a lower bracket edge (q > 0 there)",
+   "observed": "exit 1: sexticInEps (14150/100000) < 0 reduces by norm_num to False (unsolved goals: False)"
+  },
+  {
+   "name": "MutTightShift",
+   "kind": "scratch mutant (must fail)",
+   "expected": "the tight bracket is sharp to its last digit",
+   "observed": "exit 1: sexticInEps (1414803/10^7) <= 0 reduces to False; downstream linarith fails in literal_sub_bkThreshold_mem and fidelityThreshold_mem"
+  },
+  {
+   "name": "ye2023_quoted_threshold_not_four_digits",
+   "kind": "in-module theorem (sharpness control)",
+   "expected": "Ye's quoted 0.859 matches 1 - e* to three digits only",
+   "observed": "proved: not |(1 - e*) - 0.859| < 4.8e-4 (from the tight bracket); with ye2023_quoted_threshold_near (< 5e-4)"
+  },
+  {
+   "name": "node_record_interval_misses_ye2023_values",
+   "kind": "in-module theorem (check of the audit's numerical claim)",
+   "expected": "the node record's interval [0.94, 0.96] contains none of the three values Ye et al. report",
+   "observed": "proved: every F in 0.8771 +- 0.0009, 0.9090 +- 0.0009 or 0.8890 +- 0.0010 lies outside magic_state_input_fidelity.interval"
+  },
+  {
+   "name": "MutYeFourDigits",
+   "kind": "scratch mutant (must fail)",
+   "expected": "the claim that 0.859 agrees with 1 - e* to four digits is rejected",
+   "observed": "exit 1: linarith failed to find a contradiction (case left: 1 - e* - 0.859 <= -5e-5 is consistent with the tight bracket)"
+  },
+  {
+   "name": "MutRecordHoldsPaper",
+   "kind": "scratch mutant (must fail)",
+   "expected": "the claim that the record's interval holds Ye's |H>_L value 0.9090 is rejected",
+   "observed": "exit 1: unsolved goals, case left: False (0.95 - 0.01 <= 0.909 reduces to False). An earlier run failed on unknown identifiers (namespace not opened); that run was discarded as a name error and rerun with `open PhysProof` so that the failure is on the false claim."
+  }
+ ],
+ "declarations": [
+  "PhysProof.MagicStateDistillation.epsOut",
+  "PhysProof.MagicStateDistillation.successProb",
+  "PhysProof.MagicStateDistillation.epsOut_denom_pos",
+  "PhysProof.MagicStateDistillation.successProb_pos",
+  "PhysProof.MagicStateDistillation.hammingSyndrome",
+  "PhysProof.MagicStateDistillation.bitWeight",
+  "PhysProof.MagicStateDistillation.hammingSyndrome_congr",
+  "PhysProof.MagicStateDistillation.bitWeight_congr",
+  "PhysProof.MagicStateDistillation.bitWeight_le",
+  "PhysProof.MagicStateDistillation.swSet",
+  "PhysProof.MagicStateDistillation.countSW",
+  "PhysProof.MagicStateDistillation.xor_eq_iff",
+  "PhysProof.MagicStateDistillation.swSet_succ_low",
+  "PhysProof.MagicStateDistillation.swSet_succ_high",
+  "PhysProof.MagicStateDistillation.countSW_eq_card",
+  "PhysProof.MagicStateDistillation.hammingCode",
+  "PhysProof.MagicStateDistillation.hammingWeightCount",
+  "PhysProof.MagicStateDistillation.hammingWeightCount_eq_countSW",
+  "PhysProof.MagicStateDistillation.hammingWeightCount_values",
+  "PhysProof.MagicStateDistillation.hammingWeightDistribution",
+  "PhysProof.MagicStateDistillation.bitWeight_mem_range",
+  "PhysProof.MagicStateDistillation.sum_hammingCode_by_weight",
+  "PhysProof.MagicStateDistillation.sum_hammingCode_by_weight_explicit",
+  "PhysProof.MagicStateDistillation.hammingCode_card",
+  "PhysProof.MagicStateDistillation.patternProb",
+  "PhysProof.MagicStateDistillation.oddWeightMass",
+  "PhysProof.MagicStateDistillation.evenWeightMass",
+  "PhysProof.MagicStateDistillation.successProb_eq_code_sum",
+  "PhysProof.MagicStateDistillation.oddWeightMass_eq_code_sum",
+  "PhysProof.MagicStateDistillation.successProb_eq_weightMass",
+  "PhysProof.MagicStateDistillation.epsOut_eq_oddWeightMass_div",
+  "PhysProof.MagicStateDistillation.epsOut_eq_code_ratio",
+  "PhysProof.MagicStateDistillation.thresholdSextic",
+  "PhysProof.MagicStateDistillation.thresholdCubic",
+  "PhysProof.MagicStateDistillation.epsOut_sub_self",
+  "PhysProof.MagicStateDistillation.epsOut_lt_iff",
+  "PhysProof.MagicStateDistillation.thresholdSextic_eq_cube_mul",
+  "PhysProof.MagicStateDistillation.thresholdCubic_strictMonoOn",
+  "PhysProof.MagicStateDistillation.add_inv_strictAntiOn",
+  "PhysProof.MagicStateDistillation.one_le_add_inv",
+  "PhysProof.MagicStateDistillation.sq_mem_Ioo",
+  "PhysProof.MagicStateDistillation.signFunction",
+  "PhysProof.MagicStateDistillation.signFunction_strictMonoOn",
+  "PhysProof.MagicStateDistillation.epsOut_sub_self_eq_mul_sign",
+  "PhysProof.MagicStateDistillation.prefactor_pos",
+  "PhysProof.MagicStateDistillation.epsOut_lt_self_iff_sign",
+  "PhysProof.MagicStateDistillation.self_lt_epsOut_iff_sign",
+  "PhysProof.MagicStateDistillation.epsOut_eq_self_iff_sign",
+  "PhysProof.MagicStateDistillation.sexticInEps",
+  "PhysProof.MagicStateDistillation.sexticInEps_lo",
+  "PhysProof.MagicStateDistillation.sexticInEps_hi",
+  "PhysProof.MagicStateDistillation.exists_root_bracket",
+  "PhysProof.MagicStateDistillation.sexticInEps_eq_zero_iff",
+  "PhysProof.MagicStateDistillation.mem_Ioo_of_mem_bracket",
+  "PhysProof.MagicStateDistillation.exists_fixedPoint",
+  "PhysProof.MagicStateDistillation.fixedPoint_unique",
+  "PhysProof.MagicStateDistillation.existsUnique_fixedPoint",
+  "PhysProof.MagicStateDistillation.bkThreshold",
+  "PhysProof.MagicStateDistillation.bkThreshold_mem_Ioo",
+  "PhysProof.MagicStateDistillation.epsOut_bkThreshold",
+  "PhysProof.MagicStateDistillation.eq_bkThreshold_of_fixedPoint",
+  "PhysProof.MagicStateDistillation.bkThreshold_mem_of_sign_change",
+  "PhysProof.MagicStateDistillation.bkThreshold_mem_Icc",
+  "PhysProof.MagicStateDistillation.bkThreshold_mem_Icc_tight",
+  "PhysProof.MagicStateDistillation.signFunction_bkThreshold",
+  "PhysProof.MagicStateDistillation.epsOut_lt_self_iff",
+  "PhysProof.MagicStateDistillation.self_lt_epsOut_iff",
+  "PhysProof.MagicStateDistillation.thresholdRoot",
+  "PhysProof.MagicStateDistillation.thresholdSextic_eq_zero_iff",
+  "PhysProof.MagicStateDistillation.existsUnique_sextic_root",
+  "PhysProof.MagicStateDistillation.thresholdRoot_mem_Icc",
+  "PhysProof.MagicStateDistillation.cubeRoot",
+  "PhysProof.MagicStateDistillation.cubeRoot_pow_three",
+  "PhysProof.MagicStateDistillation.cubeRoot_nonneg",
+  "PhysProof.MagicStateDistillation.cubeRoot_mul",
+  "PhysProof.MagicStateDistillation.cubeRoot_of_pow_three",
+  "PhysProof.MagicStateDistillation.cardanoSum",
+  "PhysProof.MagicStateDistillation.cardanoW",
+  "PhysProof.MagicStateDistillation.cardanoZ",
+  "PhysProof.MagicStateDistillation.cardanoEps",
+  "PhysProof.MagicStateDistillation.cardanoSum_cubic",
+  "PhysProof.MagicStateDistillation.seven_lt_cardanoSum",
+  "PhysProof.MagicStateDistillation.two_lt_cardanoW",
+  "PhysProof.MagicStateDistillation.thresholdCubic_cardanoW",
+  "PhysProof.MagicStateDistillation.cardanoZ_mem_Ioo",
+  "PhysProof.MagicStateDistillation.cardanoZ_add_inv",
+  "PhysProof.MagicStateDistillation.thresholdRoot_eq_cardanoZ",
+  "PhysProof.MagicStateDistillation.bkThreshold_eq_cardanoEps",
+  "PhysProof.MagicStateDistillation.oddWeightMass_pos",
+  "PhysProof.MagicStateDistillation.epsOut_pos",
+  "PhysProof.MagicStateDistillation.epsOut_lt_half",
+  "PhysProof.MagicStateDistillation.epsOutRatio",
+  "PhysProof.MagicStateDistillation.epsOut_eq_cube_mul_ratio",
+  "PhysProof.MagicStateDistillation.epsOutRatio_zero",
+  "PhysProof.MagicStateDistillation.continuous_successProb",
+  "PhysProof.MagicStateDistillation.continuous_epsOutRatio",
+  "PhysProof.MagicStateDistillation.continuous_epsOut",
+  "PhysProof.MagicStateDistillation.iterate_mem_below",
+  "PhysProof.MagicStateDistillation.iterate_tendsto_zero",
+  "PhysProof.MagicStateDistillation.iterate_mem_above",
+  "PhysProof.MagicStateDistillation.iterate_tendsto_half",
+  "PhysProof.MagicStateDistillation.iterate_bkThreshold",
+  "PhysProof.MagicStateDistillation.iterate_tendsto_zero_iff",
+  "PhysProof.MagicStateDistillation.tendsto_epsOut_div_leadingOrder",
+  "PhysProof.MagicStateDistillation.magicStateErrorRateThreshold_real",
+  "PhysProof.MagicStateDistillation.bkThreshold_near_literal",
+  "PhysProof.MagicStateDistillation.bkThreshold_lt_literal",
+  "PhysProof.MagicStateDistillation.literal_sub_bkThreshold_mem",
+  "PhysProof.MagicStateDistillation.literal_does_not_distill",
+  "PhysProof.MagicStateDistillation.fidelityThreshold_mem",
+  "PhysProof.MagicStateDistillation.node_band_edge_lt_fidelityThreshold",
+  "PhysProof.MagicStateDistillation.derived_band_subset_node_band",
+  "PhysProof.MagicStateDistillation.magic_state_input_fidelity_consistent_derived",
+  "PhysProof.MagicStateDistillation.worst_case_input_distills",
+  "PhysProof.MagicStateDistillation.leadingOrder_fixedPoint",
+  "PhysProof.MagicStateDistillation.bkThreshold_lt_leadingOrder_fixedPoint",
+  "PhysProof.MagicStateDistillation.leadingOrder_misjudges",
+  "PhysProof.MagicStateDistillation.leadingOrder_criterion_false",
+  "PhysProof.MagicStateDistillation.epsOut_lt_self_iff_needs_range",
+  "PhysProof.MagicStateDistillation.ye2023_quoted_threshold_near",
+  "PhysProof.MagicStateDistillation.ye2023_quoted_threshold_not_four_digits",
+  "PhysProof.MagicStateDistillation.ye2023_Htype_intervals_in_derived_band",
+  "PhysProof.MagicStateDistillation.ye2023_Htype_intervals_distill",
+  "PhysProof.MagicStateDistillation.node_record_interval_misses_ye2023_values"
+ ],
+ "root_import": "PhysProof.Validation.QuantumInfo.MagicStateDistillationThreshold",
+ "targets": {
+  "epsOut formula (BK eq. 36)": "defined as epsOut; checked against the paper text; rederived from the kernel-counted Hamming weight distribution (epsOut_eq_code_ratio, successProb_eq_code_sum)",
+  "epsOut_lt_iff": "proved for every real e (epsOut_lt_iff, from epsOut_sub_self)",
+  "unique root z* of q in (0,1)": "proved (existsUnique_sextic_root; thresholdRoot_mem_Icc gives [0.5141, 0.5142])",
+  "bracket e* in [0.14147, 0.14149]": "proved (bkThreshold_mem_Icc), tightened to [0.1414802, 0.1414803] (bkThreshold_mem_Icc_tight)",
+  "consistency with magicStateErrorRateThreshold": "proved |e* - 0.1415| < 5e-5 (bkThreshold_near_literal); also e* < 0.1415 and epsOut 0.1415 > 0.1415",
+  "mutant: leading-order fixed point 1/sqrt35 misses": "proved (bkThreshold_lt_leadingOrder_fixedPoint, leadingOrder_criterion_false)"
+ },
+ "beyond_targets": [
+  "Hamming [15,11] weight distribution counted in the kernel (decide +kernel on a recursive counter proved equal to a Finset card; no native_decide), hammingCode_card = 2^11",
+  "palindromic reduction q(z) = z^3 g(z + 1/z), g(w) = w^3 + w^2 - 2w - 16, giving uniqueness by monotonicity",
+  "closed form in radicals bkThreshold_eq_cardanoEps: e* = (1 - sqrt z*)/2, z* = (w* - sqrt(w*^2 - 4))/2, w* = (cbrt(206 + 3 sqrt4677) + cbrt(206 - 3 sqrt4677) - 1)/3",
+  "convergence dichotomy: iterate_tendsto_zero_iff (to 0 iff e < e*), iterate_tendsto_half (to 1/2 above e*), iterate_bkThreshold",
+  "leading order: tendsto_epsOut_div_leadingOrder (epsOut e / (35 e^3) -> 1), linking to the in-tree qalgo_bk15to1OutputError",
+  "derived band: magic_state_input_fidelity_consistent_derived (the node's recorded magic_state_input_fidelity, 0.95 +- 0.01, attributed to Ye 2023; audit U62__empirical-008 found that the value, DOI and journal do not match that paper, so this is a fact about the in-tree record) lies inside [1 - e*, 1]; derived_band_subset_node_band; worst_case_input_distills at the record's 1-sigma lower edge e = 0.06",
+  "against the paper the node cites (Ye et al., PRL 131, 210603 (2023), arXiv:2305.15972; literals typed from the abstract): ye2023_Htype_intervals_in_derived_band, ye2023_Htype_intervals_distill (0.8771 +- 0.0009 and 0.9090 +- 0.0009 clear 1 - e*, the lower by ~0.0177), ye2023_quoted_threshold_near (0.859 = 1 - e* to three digits), ye2023_quoted_threshold_not_four_digits, node_record_interval_misses_ye2023_values"
+ ],
+ "findings": [
+  "The in-tree literal magicStateErrorRateThreshold = 0.1415 is e* rounded to four digits but lies above e* by 1.97e-5 to 1.98e-5 (kernel). At e = 0.1415 one round raises the error (exact). Equivalently the node band edge 0.8585 lies below the derived fidelity threshold 1 - e* in [0.8585197, 0.8585198]. Neither 0.1415 nor 0.8585 is printed by Bravyi-Kitaev (they print e0 ~ 0.141 and F_H ~ 0.927). The node record magic_state_input_fidelity (0.95 +- 0.01) clears the derived edge, but it is not Ye et al.'s value (audit U62__empirical-008); the values Ye et al. report for their H-type states (0.8771 +- 0.0009, 0.9090 +- 0.0009) also clear it, and the threshold they quote, 0.859, is 1 - e* to three digits. The node is untouched (statement-preserving item); whether to change the literal, the band edge or the record is an owner decision.",
+  "Convention note for the node prose: BK quote the threshold for the root fidelity F_H = sqrt(1 - e) ~ 0.927 (Theorem 3); 0.8585 is the squared overlap 1 - e. The node docstring calls the measurement \"Uhlmann fidelity\"; it matches only in the squared convention.",
+  "The node record magic_state_input_fidelity still carries the defects of audit U62__empirical-008 (value 0.95 +- 0.01, DOI resolving to an unrelated Nature paper, journal 'Nature 616, 56' instead of PRL 131, 210603, lab 'Google Quantum AI / UCSB' instead of USTC). This module does not repeat them and does not fix them: the node is outside the owned paths. node_record_interval_misses_ye2023_values checks the audit's numerical claim in the kernel."
+ ],
+ "limitations": [
+  "Cited, not formalized: the circuit analysis of BK sec. VI (dephased inputs (1-e)|A0><A0| + e|A1><A1|, independent phase errors, acceptance iff the error pattern lies in L1-perp = Hamming code, logical failure iff odd weight). From that combinatorial description on, everything is kernel-checked.",
+  "Ideal Clifford operations and measurements, as in the paper; the noise model is the dephased i.i.d. one.",
+  "The dynamics iterate the one-round map on the error rate; acceptance probability and yield (copies consumed per level) are not modelled.",
+  "The threshold is specific to the 15-to-1 protocol and this noise model.",
+  "Integration: the glossary gate (scripts/check-glossary-coverage.py) reports every new Lean module as new-module-review until it is registered in dashboard/src/data/glossary-coverage.json, which is outside this task's owned paths. No TestablePrediction instance is added, so the omnibus needs no new entry (same as the wave-1 derivation modules).",
+  "The pre-commit hook printed a non-blocking .sorry-db drift WARN (environmental; this module has no sorry); the commit proceeded with normal hooks.",
+  "The Ye et al. values are literals typed from the arXiv abstract (v2, 2023-05-31); no build step checks them against the paper. The comparison reads the paper's 'logical fidelity' as the overlap 1 - e, an interpretation supported by its quoted thresholds (0.859 ~ 1 - 0.141, 0.827 ~ 1 - 0.173). Treating |A^pi/4>_L and |H>_L as the H-type states governed by the 15-to-1 threshold follows the paper's own labels."
+ ],
+ "uncertainty": "Low for the mathematics: every statement is kernel-checked with standard axioms only, and an independent Python enumeration and bisection agree (e* = 0.14148029, z* = 0.51414552, Cardano value agrees to 1e-15). Moderate-low for the physics mapping, which rests on the cited BK circuit analysis; the formula itself was checked against the paper text (eqs. 35, 36, 38, Lemma 1, Theorem 3). The decide +kernel weight count costs about 8 s of kernel time; the whole module elaborates in about 12 s. Repair round: the paper values rest on the arXiv abstract (v2) and Crossref records retrieved 2026-11-19 UTC; the published PRL version was not read.",
+ "events_emitted": 14,
+ "repair_round": {
+  "date": "2026-11-18",
+  "issues_fixed": [
+   "MAJOR (claims): the module called the node record's 0.95 +- 0.01 'the Ye 2023 reading' and the receipt said 'Ye 2023 is unaffected'. Audit finding U62__empirical-008 (META/audit-2026-09-03, raised to CRITICAL by its verifier) shows that value, the record's DOI (10.1038/s41586-023-05740-2 resolves to Kumar et al., Nature 615, 614) and its journal do not match Ye et al., who published in Phys. Rev. Lett. 131, 210603 (2023), arXiv:2305.15972. Rechecked independently this round via the arXiv API (abstract v2) and Crossref. Fixed: all four docstring sites (Main results, magic_state_input_fidelity_consistent_derived, worst_case_input_distills, the inline example at e = 0.05) now name the in-tree record and cite the audit; a Where-it-breaks bullet records the defect; the receipt finding and beyond_targets entry are reworded. The theorems using the record are unchanged in statement: they are true facts about the record.",
+   "ADDED (the paper's own values, as the review suggested): ye2023_Htype_intervals_in_derived_band (the 1-sigma intervals 0.8771 +- 0.0009 for |A^pi/4>_L and 0.9090 +- 0.0009 for |H>_L lie inside [1 - e*, 1]), ye2023_Htype_intervals_distill (every fidelity in them distills under the exact map), ye2023_quoted_threshold_near (Ye's quoted H-type threshold 0.859 is 1 - e* to three digits), ye2023_quoted_threshold_not_four_digits (control: |(1 - e*) - 0.859| >= 4.8e-4), node_record_interval_misses_ye2023_values (the record's interval [0.94, 0.96] contains none of the paper's three values: the numerical half of U62__empirical-008 in the kernel). The |T>_L value (0.8890 +- 0.0010) is T-type and is not compared with the H-type threshold.",
+   "MINOR (claims): the @dashboard relevance said the 0.8585 edge was 'copied from the paper' and Why-this-matters said 0.8585 and 0.1415 were 'both quoted from the paper'. Bravyi-Kitaev print only e0 ~ 0.141 and F_H ~ 0.927 (receipt source check). Both lines now say 'attributed to Bravyi-Kitaev' and state what the paper prints.",
+   "MINOR (claims): the previous delivery report said assert_pure_kernel guards 'all 62 public theorems'; the file had 96 theorems and 66 guards (65 theorems plus bkThreshold). Fixed by guarding every theorem: the file now has 101 theorems and 102 assert_pure_kernel lines (101 theorems plus the def bkThreshold).",
+   "MINOR (live feed): the old discovery event f3dca01a repeated the misattribution; it is left as is, and the correction events of this round describe the 0.95 +- 0.01 as the in-tree record."
+  ],
+  "checks_this_round": "module re-elaborated (exit 0, no errors or warnings); --olean overlay rebuilt and all 124 user declarations' axioms dumped (histogram: {propext,Classical.choice,Quot.sound}: 117, {propext,Quot.sound}: 4, {propext}: 3); two new scratch mutants fail on their false claims (see controls); header checker CONFORMING; name-claim lint 0 findings; @dashboard YAML parses; crosscheck.py extended with the paper values and rerun (exit 0).",
+  "events_emitted_this_round": 4,
+  "events_note": "10 events in the first round plus 4 in this repair round (discovery, insight, explain at depth 1, proved). Auto-generated 'figure' events from the relay are not counted."
+ }
+}
