@@ -32,6 +32,11 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-sqrt-ground-states-2026-11-19 .scratch-work/MutantSuite.lean  (imports the module; mutants M1, M2 must fail; kernel refutations M3, M4 must pass; scratch, not committed)",
    "exit_code": 1,
    "output_tail": "MutantSuite.lean:13:32: error: unsolved goals ⊢ √δ ≤ δ | MutantSuite.lean:19:2: error: could not synthesize default value for parameter 'ha' using tactics; unsolved goals ⊢ 0 ≤ T | 'mutant_eigenvalue_norm_false' depends on axioms: [propext, Classical.choice, Quot.sound] | 'mutant_eigenspace_simple_negative_r_false' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wilson-sqrt-ground-states-2026-11-19 PhysProof/Physics/QFT/Constructive/WilsonSquareRootGroundStates.lean (repair round, unchanged file, against main dbdf44b2b)",
+   "exit_code": 0,
+   "output_tail": "          (∀ (w : EuclideanSpace ℂ (Fin 2)), T w = ↑‖T‖ • w → ∃ c, w = c • v) →\n            0 ≤ δ →\n              δ < ‖T‖ →\n                (∀ (w : EuclideanSpace ℂ (Fin 2)), ⟪v, w⟫_ℂ = 0 → ‖T w‖ ≤ δ * ‖w‖) →\n                  ∀ (w : EuclideanSpace ℂ (Fin 2)), ⟪v, w⟫_ℂ = 0 → ‖(CFC.sqrt T) w‖ ≤ δ * ‖w‖\n[79 output lines, all #check output; 0 lines containing error or warning]"
   }
  ],
  "axioms": {
@@ -215,6 +220,29 @@
   "Non-vacuity of the square-root gap clause is proved only for the temporal slice operator at SU(2), ds != 0; for degenerate configuration spaces (one point) the gap clause holds vacuously, as in WilsonTransferComplexGroundStates."
  ],
  "uncertainty": "Low. All statements are kernel-checked with pure axioms against main at 2bba46ffd. The module uses a local instance (as WilsonTransferL2SquareRoot and TransferMatrixL2 do) for the isometric CFC on Lp ℂ 2 μ; instance arguments of CFC.sqrt differ syntactically between the generic lemma and the Lp statements but agree by proof irrelevance (the CFC classes are Prop-valued), which the kernel accepted.",
- "events_emitted": 11,
- "events_note": "11 events under investigation id claude-wilson-sqrt-ground-states-2026-11-19 in /home/mischa/projects/PhysProof/JOURNAL/events/1062/ (counted from the archive): strategy, insight, discovery, code, error, pattern, explain, connection, struggle, proved (10 authored) plus 1 auto-generated figure on the proved event. The first two events carry analogy confidence 4 and 3 by a 0-100 scale mistake; the code event states the correction."
+ "events_emitted": 14,
+ "events_note": "14 events under investigation id claude-wilson-sqrt-ground-states-2026-11-19 in /home/mischa/projects/PhysProof/JOURNAL/events/1062/ (counted from the archive after the repair round): first round strategy, insight, discovery, code, error, pattern, explain, connection, struggle, proved (10 authored) plus 1 auto-generated figure on the proved event; repair round explain 3fff2752, discovery 6487db92, pattern 5b5a61ee (3 authored). The first three events (strategy 461b6a70, insight 7ca7b502, discovery e8a0caf2) carry analogy confidence 4, 4 and 3 by a 0-100 scale mistake; the code event 59c061a5 corrects it but names only two of them, and repair event 5b5a61ee names all three.",
+ "commit_notes": "Commit 42ac673a6 has the subject 'The half step keeps the vacuum: square roots of the Wilson kernel operators share the ground state'. 'Vacuum' is wrong for the Wilson Gram operator, whose top eigenvector the tree says is not a Yang-Mills vacuum, and the tree uses 'vacuum' only as a disclaimed short name for the temporal slice ground state. The commit is pushed and is not rewritten (no force-push). Read the subject as 'The half step keeps the ground state: square roots of the Wilson kernel operators share the top eigenvector'; the integrator may use that wording in the merge commit.",
+ "repair_round": {
+  "base_main": "dbdf44b2b",
+  "lean_changes": "none; the module text and sha256 are unchanged, and it re-checks clean against main dbdf44b2b",
+  "findings": [
+   {
+    "finding": "explain event 690a0570 said lowest-energy state, presupposing T = exp(-H)",
+    "fix": "correcting explain event 3fff2752: top eigenvector of the operator, no Hamiltonian constructed, T not shown to be exp(-H)"
+   },
+   {
+    "finding": "connection event 9b938825 identified CFC.sqrt T with a half-slab transfer and called the shared eigenvector a vacuum",
+    "fix": "correcting discovery event 6487db92: A is the positive square root in T = A-dagger A, not identified with any half-slab transfer; the shared top eigenvector is not a Yang-Mills vacuum"
+   },
+   {
+    "finding": "commit 42ac673a6 subject says the half step keeps the vacuum",
+    "fix": "commit_notes in this receipt gives the corrected reading and suggested merge wording; pattern event 5b5a61ee states it; history not rewritten"
+   },
+   {
+    "finding": "events_note named two scale-slip events; there are three (4, 4, 3)",
+    "fix": "events_note rewritten to name strategy 461b6a70, insight 7ca7b502 and discovery e8a0caf2"
+   }
+  ]
+ }
 }
