@@ -1,8 +1,8 @@
 {
-  "generated": "2026-11-12T06:02:36.886049+00:00",
+  "generated": "2026-11-19T03:26:59.281753+00:00",
   "module": "PhysProof/Validation/Omnibus.lean",
-  "registered_predictions": 250,
-  "registered_refutations": 88,
+  "registered_predictions": 252,
+  "registered_refutations": 91,
   "registered_band_claims": 61,
   "skipped_predictions": [],
   "experiments_total": 373,
@@ -610,7 +610,9 @@
     "PhysProof/Validation/ParticlePhysics/HydrogenSpectrumTest.lean",
     "PhysProof/Validation/ParticlePhysics/LambShiftTest.lean",
     "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
+    "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
     "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+    "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean",
     "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
     "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
     "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
@@ -1610,6 +1612,13 @@
       "measurement": "muon_amu_fnal"
     },
     {
+      "theorem": "muonicLambShiftCodata2022Test_consistent",
+      "alpha": "MuonicLambShiftCodata2022Test",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1261,
+      "measurement": "muonic_hydrogen_lamb_shift_2013"
+    },
+    {
       "theorem": "neutrinoGenerationTest_consistent",
       "alpha": "NeutrinoGenerationTest",
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
@@ -1629,6 +1638,13 @@
       "file": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
       "line": 360,
       "measurement": "delta_m21_squared"
+    },
+    {
+      "theorem": "NeutronLifetimeMasterFormula.neutronLifetimeMasterFormulaTest_consistent",
+      "alpha": "NeutronLifetimeMasterFormula.NeutronLifetimeMasterFormulaTest",
+      "file": "PhysProof/Validation/ParticlePhysics/NeutronLifetimeMasterFormula.lean",
+      "line": 672,
+      "measurement": "neutron_lifetime"
     },
     {
       "theorem": "proton_mass_supports_gap",
@@ -2849,6 +2865,30 @@
       "module": "PhysProof.Validation.ParticlePhysics.MuonGMinus2Test",
       "file": "PhysProof/Validation/ParticlePhysics/MuonGMinus2Test.lean",
       "line": 315
+    },
+    {
+      "theorem": "muonic_lamb_shift_refutes_codata2010_radius",
+      "measurement": "muonic_hydrogen_lamb_shift_2013",
+      "bound": "(MuonicHydrogen.lambShiftBandOf proton_charge_radius_codata2010)",
+      "module": "PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1280
+    },
+    {
+      "theorem": "proton_radius_codata2010_outside_muonic_band",
+      "measurement": "proton_charge_radius_codata2010",
+      "bound": "(Set.Icc (84 / 100 : ℝ) (842 / 1000))",
+      "module": "PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1321
+    },
+    {
+      "theorem": "muonic_lamb_shift_refutes_leading_order_theory",
+      "measurement": "muonic_hydrogen_lamb_shift_2013",
+      "bound": "(MuonicHydrogen.leadingOrderBandOf proton_charge_radius)",
+      "module": "PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius",
+      "file": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenProtonRadius.lean",
+      "line": 1347
     },
     {
       "theorem": "not_four_generations",
