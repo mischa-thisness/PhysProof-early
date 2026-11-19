@@ -39,10 +39,15 @@ no in-tree statement, axiom or count, and retires or relabels nothing.
    `docstring_meaning_refutes_placeholder`): the connected reading is false at
    `(WightmanTie.freeWightman m hm, trivialOSTheory)` for every `m > 0` and every encoding `T`, so
    the placeholder axiom with the docstring meaning would be false. It holds at the zero-field
-   theory (`connectedWickReading_zeroField`), which is the degenerate model.
+   theory (`connectedWickReading_zeroField`), which is the degenerate model. While `OSTheory` is
+   collapsed this failure is total: by `connectedWickReading_iff` no nontrivial Wightman theory is
+   compatible with the only `OSTheory`, so not even a single matched pair is available.
 6. **The `W` used is the honest continuation** (`freeContinuedTwoPoint_*`): for the free field,
    `FreeScalarComplexTimeCorrelation.correlation` (in-tree) is holomorphic on the open upper
-   half-plane; its real boundary is `⟨u, U(t e₀, 1) u⟩ - ⟨u, Ω⟩⟨Ω, u⟩` with
+   half-plane (`freeContinuedTwoPoint_analytic`) and continuous on the closed one
+   (`freeContinuedTwoPoint_continuousOn`); its boundary value at real `t`
+   (`freeContinuedTwoPoint_boundary_value`, from the in-tree `correlation_boundary_value`) is
+   `⟨u, U(t e₀, 1) u⟩ - ⟨u, Ω⟩⟨Ω, u⟩` with
    `U = (freeWightman m hm).poincareRep` (`correlation_real_eq`); at `z = iτ`, `τ ≥ 0`, it equals
    `schwingerTwoPointB (freeWightman m hm) (centered u) τ` (`correlation_imaginary_eq`). With
    `u = φ(f)Ω`: for every `os` and every encoding `T` there is one `f` at which the legacy reading
@@ -58,9 +63,31 @@ no in-tree statement, axiom or count, and retires or relabels nothing.
    function `yukawaSchwartzTwoPoint (2πm)` equals `schwingerTwoPointB (freeWightman m hm) (R f) τ`
    for every positive-time `f` and `τ ≥ 0`, with `R` the in-tree tie map, and is strictly positive
    at the witness. `not_schwartzWickReading_yukawa_of_lt` (negative control): for `0 < M < 2πm` no
-   vacuum-orthogonal `R` satisfies the same reading with `yukawaSchwartzTwoPoint M`. The in-tree
-   controls `freeScalar_schwartzTwoPointTie`, `not_schwartzTwoPointTie_yukawa_of_lt` and
-   `not_schwartzTwoPointTie_zero` are cited, not re-proved.
+   vacuum-orthogonal `R` satisfies the same reading with `yukawaSchwartzTwoPoint M`. The reading
+   discriminates the mass, not the fields: the same `R` satisfies it at the zero-field theory
+   (`schwartzWickReading_zeroField`). The in-tree controls `freeScalar_schwartzTwoPointTie`,
+   `not_schwartzTwoPointTie_yukawa_of_lt`, `not_schwartzTwoPointTie_zero` and
+   `zeroFieldTheory_schwartzTwoPointTie` are cited, not re-proved.
+9. **The all-pairs shape is false on the Schwartz layer too** (`not_forall_schwartzWickReading_free`,
+   `schwartz_allPairs_reading_false`): "every Wightman theory admits a vacuum-orthogonal `R`
+   satisfying the Schwartz reading against every Schwartz two-point function" fails at the
+   mismatched pair `(freeWightman 1, yukawaSchwartzTwoPoint π)`. So under both discriminating
+   readings tested here (legacy and Schwartz) the placeholder's all-pairs shape is false. The s920
+   restatement turns the collapsed layer's total failure into a matched-pair success
+   (`exists_schwartzWickReading_free`); it does not make the all-pairs axiom provable.
+
+## What this implies for the placeholder (an inference, stated, not a Lean theorem)
+
+For any reading `C`, the all-pairs axiom `∀ w os, C w os` is provable only if `C` holds at every
+pair, and a reading that holds at every pair imposes no relation between the two sides (the
+audit's form, `auditForm_holds`, is the example found here). Every non-vacuous reading tested here
+fails at some pair: the field readings and the half-space form on the legacy layer (items 5 and
+7), the Schwartz reading on the Schwartz layer (item 9). So a retirement with Wick-rotation content
+cannot keep the all-pairs shape: it means removing the axiom itself (and, as the U49__audit-006
+verdict's minimal repair already asks, the field default that lets `{}` build `WickRotation`),
+then proving `WickRotation` pair by pair under a discriminating reading. The s920 restatement is
+what lets such matched-pair instances be non-degenerate. This module proves the instances, not
+the general implication.
 
 ## Scope (read before citing)
 
@@ -78,6 +105,10 @@ no in-tree statement, axiom or count, and retires or relabels nothing.
   its fields: the map `R` is built from Laplace modes of the test function, exactly as in
   `FreeScalarSchwartzTie` (whose scope note applies). A field-level Wick-rotation tie on the
   Schwartz layer is not proved anywhere in the tree, nor here.
+* The Schwartz layer is represented by the in-tree `SchwartzEuclideanTwoPoint` (Yukawa family);
+  the type an s920 restatement would land is not fixed, so the Schwartz-layer results are about
+  this stand-in. The all-pairs refutation needs only one mismatched pair, which any restated type
+  containing the Yukawa two-point functions would also contain.
 * `OSTheory` stays collapsed; nothing here restates it. The decision whether and how to restate
   `OSTheory` (and then `WickTwoPointCompatible`) is the owner's.
 -/
@@ -468,6 +499,26 @@ theorem freeContinuedTwoPoint_imaginary (f : PhysProof.SchwartzSpace4) {τ : ℝ
         (centeredField (WightmanTie.freeWightman m hm) () f) τ := by
   rw [freeContinuedTwoPoint, correlation_imaginary_eq m hm _ hτ, centered_eq]
   rfl
+
+/-- It is continuous on the closed upper half-plane (in-tree `continuousOn_correlation`). -/
+theorem freeContinuedTwoPoint_continuousOn (f : PhysProof.SchwartzSpace4) :
+    ContinuousOn (freeContinuedTwoPoint m hm f) {z : ℂ | 0 ≤ z.im} :=
+  FreeScalarComplexTimeCorrelation.continuousOn_correlation m hm _ _
+
+/-- **Boundary value.** As `z → t` within the closed upper half-plane, the continuation tends to
+the connected Wightman coefficient of `freeWightman m hm` at real time `t` (the in-tree
+`correlation_boundary_value`, restated for `φ(f)Ω`). With `freeContinuedTwoPoint_analytic` and
+`freeContinuedTwoPoint_imaginary` this is what "the continuation of the Wightman two-point
+coefficient" means here: holomorphic inside, continuous up to the real axis, with the Wightman
+coefficient as its real boundary value and `schwingerTwoPointB` on the imaginary axis. -/
+theorem freeContinuedTwoPoint_boundary_value (f : PhysProof.SchwartzSpace4) (t : ℝ) :
+    Filter.Tendsto (freeContinuedTwoPoint m hm f) (nhdsWithin (t : ℂ) {z : ℂ | 0 ≤ z.im})
+      (nhds (inner ℂ (freeFieldVacuum m hm f) ((WightmanTie.freeWightman m hm).poincareRep
+          ((Pi.single 0 t : MinkowskiSpace), (1 : SL2C)) (freeFieldVacuum m hm f)) -
+        inner ℂ (freeFieldVacuum m hm f) (WightmanTie.freeWightman m hm).vacuum *
+          inner ℂ (WightmanTie.freeWightman m hm).vacuum (freeFieldVacuum m hm f))) := by
+  rw [← freeContinuedTwoPoint_real m hm f t]
+  exact freeContinuedTwoPoint_continuousOn m hm f _ (by simp)
 
 /-- **The literal reading against the honest continuation fails at every Euclidean time.** For
 every `os` and every encoding `T` there is a test function `f` with
@@ -869,7 +920,9 @@ theorem yukawaFockVector_witness_ne_zero :
 /-- **Positive control on the Schwartz layer.** At the free field the Schwartz reading holds with
 the in-tree tie map, and it is not vacuous: the Schwartz two-point function is strictly positive
 at the witness for every `τ ≥ 0`. (Contrast `not_connectedWickReading_free` on the legacy layer.)
-Scope: `R` ties the vacuum and the Hamiltonian, not the fields. -/
+Scope: `R` ties the vacuum and the Hamiltonian, not the fields; the same `R` satisfies the reading
+at the zero-field theory (`schwartzWickReading_zeroField`). What this reading discriminates is
+the mass (`not_schwartzWickReading_yukawa_of_lt`), not the fields. -/
 theorem schwartzWickReading_free :
     SchwartzWickReading
         (yukawaSchwartzTwoPoint (2 * Real.pi * m) (FreeScalarSchwartzTie.yukawaMass_pos m hm))
@@ -961,6 +1014,84 @@ theorem not_schwartzWickReading_yukawa_mass_parameter
     ¬ SchwartzWickReading (yukawaSchwartzTwoPoint m hm) (WightmanTie.freeWightman m hm) R :=
   not_schwartzWickReading_yukawa_of_lt m hm hm (by nlinarith [Real.pi_gt_three]) R hR
 
+/-- **Scope control: the Schwartz reading does not see the fields.** The same tie map `R`
+satisfies the Schwartz reading at the zero-field theory built from `freeWightman m hm` (same
+vacuum and Hamiltonian, every field zero), which is not nontrivial. So `schwartzWickReading_free`
+certifies the vacuum, the Hamiltonian and the mass, not a Wick rotation of the fields. This
+mirrors the in-tree `FreeScalarSchwartzTie.zeroFieldTheory_schwartzTwoPointTie`. Contrast the
+legacy-layer `connectedWickReading_iff`, which does see the fields (it holds iff the theory is not
+nontrivial). -/
+theorem schwartzWickReading_zeroField :
+    SchwartzWickReading
+        (yukawaSchwartzTwoPoint (2 * Real.pi * m) (FreeScalarSchwartzTie.yukawaMass_pos m hm))
+        (WightmanTie.zeroFieldTheory (WightmanTie.freeWightman m hm))
+        (FreeScalarSchwartzTie.yukawaFockVector m hm) ∧
+      ¬ (WightmanTie.zeroFieldTheory (WightmanTie.freeWightman m hm)).isNontrivial :=
+  ⟨fun f hf τ hτ => (schwartzWickReading_free m hm).1 f hf τ hτ,
+    WightmanTie.zeroFieldTheory_not_isNontrivial _⟩
+
+/-- **Control: the hypothesis `M < 2πm` of the negative control is load-bearing**, in the kernel.
+The negative control with that hypothesis dropped ("for every `M > 0`, no vacuum-orthogonal `R`
+satisfies the reading") is false, refuted at `M = 2πm` by `exists_schwartzWickReading_free`. This
+is the claim the compile-failure mutant `controls/M2MassAtThreshold.lean` instantiates. -/
+theorem not_forall_not_schwartzWickReading_free :
+    ¬ ∀ (M : ℝ) (hM : 0 < M) (R : 𝓢₄ → ScalarFockSpace m hm),
+      (∀ f, PositiveTimeSupported f →
+        inner ℂ (WightmanTie.freeWightman m hm).vacuum (R f) = 0) →
+      ¬ SchwartzWickReading (yukawaSchwartzTwoPoint M hM) (WightmanTie.freeWightman m hm) R := by
+  intro h
+  obtain ⟨R, hR, hread⟩ := exists_schwartzWickReading_free m hm
+  exact h _ _ R hR hread
+
+/-- **The Schwartz reading, quantified over the Euclidean side, fails at the free field.** Not
+every Yukawa two-point function admits a vacuum-orthogonal `R` satisfying the Schwartz reading
+against `freeWightman m hm`: the mismatched mass `M = πm < 2πm` admits none
+(`not_schwartzWickReading_yukawa_of_lt`). -/
+theorem not_forall_schwartzWickReading_free :
+    ¬ ∀ (M : ℝ) (hM : 0 < M), ∃ R : 𝓢₄ → ScalarFockSpace m hm,
+      (∀ f, PositiveTimeSupported f →
+        inner ℂ (WightmanTie.freeWightman m hm).vacuum (R f) = 0) ∧
+      SchwartzWickReading (yukawaSchwartzTwoPoint M hM) (WightmanTie.freeWightman m hm) R := by
+  intro h
+  have hπm : 0 < Real.pi * m := mul_pos Real.pi_pos hm
+  obtain ⟨R, hR, hread⟩ := h (Real.pi * m) hπm
+  exact not_schwartzWickReading_yukawa_of_lt m hm hπm (by linarith) R hR hread
+
+/-- **The placeholder's all-pairs shape is false on the Schwartz layer too.** Read compatibility
+of a Wightman theory `qft` with a Schwartz-domain Euclidean two-point function `T` (the in-tree
+stand-in for the s920-restated Euclidean side) as "some `R` with vacuum-orthogonal values on
+positive-time test functions satisfies `SchwartzWickReading T qft R`". Then "every Wightman theory
+is compatible with every `T`" is false, at `(freeWightman 1, yukawaSchwartzTwoPoint π)`. Together
+with `docstring_meaning_refutes_placeholder` (legacy layer): under either discriminating reading
+tested here, the all-pairs axiom is false on both layers, so the s920 restatement makes
+matched-pair instances satisfiable (`exists_schwartzWickReading_free`) but cannot turn the
+all-pairs axiom into a theorem. Stated at `FieldIndex = Unit`, `H : Type`. -/
+theorem schwartz_allPairs_reading_false :
+    ¬ ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (qft : WightmanTheory Unit H) (T : SchwartzEuclideanTwoPoint),
+        ∃ R : 𝓢₄ → H, (∀ f, PositiveTimeSupported f → inner ℂ qft.vacuum (R f) = 0) ∧
+          SchwartzWickReading T qft R :=
+  fun h => not_forall_schwartzWickReading_free 1 one_pos
+    (fun M hM => h (ScalarFockSpace 1 one_pos) (WightmanTie.freeWightman 1 one_pos)
+      (yukawaSchwartzTwoPoint M hM))
+
+/-- **Control for mutant M1, in the kernel.** The flipped positivity claim
+("`Re ⟨v, e^{-τ max(H,0)} v⟩ < 0` for every Borel PVM, `v ≠ 0`, `τ ≥ 0`") is false: at the free
+field's energy PVM, the vacuum and `τ = 0` the value is `‖Ω‖² = 1`. -/
+theorem flipped_positivity_false :
+    ¬ ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+        (E : BorelPVM H) (v : H), v ≠ 0 → ∀ τ : ℝ, 0 ≤ τ →
+          (BorelPVM.spectralLaplaceB E v τ).re < 0 := by
+  intro h
+  have hv : (WightmanTie.freeWightman 1 one_pos).vacuum ≠ 0 := norm_ne_zero_iff.mp (by
+    rw [(WightmanTie.freeWightman 1 one_pos).vacuum_norm]
+    norm_num)
+  have h1 := h (ScalarFockSpace 1 one_pos)
+    (WightmanTie.freeWightman 1 one_pos).spectralMeasureH.pvm _ hv 0 le_rfl
+  have h2 := re_spectralLaplaceB_pos
+    (WightmanTie.freeWightman 1 one_pos).spectralMeasureH.pvm hv (le_refl (0 : ℝ))
+  linarith
+
 end Schwartz
 
 /-! ## 8. Inline verification -/
@@ -975,11 +1106,14 @@ section Checks
 #check @OSTheoryCollapse.OSTheory_eq_trivial
 #check @FreeScalarComplexTimeCorrelation.correlation_imaginary
 #check @FreeScalarComplexTimeCorrelation.correlation_real
+#check @FreeScalarComplexTimeCorrelation.continuousOn_correlation
+#check @FreeScalarComplexTimeCorrelation.correlation_boundary_value
 -- In-tree Schwartz-layer controls, cited (not re-proved here).
 #check @FreeScalarSchwartzTie.freeScalar_schwartzTwoPointTie
 #check @FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_of_lt
 #check @FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_mass_parameter
 #check @not_schwartzTwoPointTie_zero
+#check @FreeScalarSchwartzTie.zeroFieldTheory_schwartzTwoPointTie
 #check @yukawaSchwartzTwoPoint_ne_zero
 
 -- Target 1 on a concrete pair: the empty instance elaborates at (free field of mass 1, trivial OS).
@@ -1021,6 +1155,22 @@ example : SchwartzWickReading
     (yukawaSchwartzTwoPoint (2 * Real.pi * 1) (FreeScalarSchwartzTie.yukawaMass_pos 1 one_pos))
     (WightmanTie.freeWightman 1 one_pos) (FreeScalarSchwartzTie.yukawaFockVector 1 one_pos) :=
   (schwartzWickReading_free 1 one_pos).1
+
+-- Repair round: the zero-field theory satisfies the Schwartz reading at mass `2π` (scope control).
+example : SchwartzWickReading
+    (yukawaSchwartzTwoPoint (2 * Real.pi * 1) (FreeScalarSchwartzTie.yukawaMass_pos 1 one_pos))
+    (WightmanTie.zeroFieldTheory (WightmanTie.freeWightman 1 one_pos))
+    (FreeScalarSchwartzTie.yukawaFockVector 1 one_pos) :=
+  (schwartzWickReading_zeroField 1 one_pos).1
+
+-- Repair round: at mass parameter 2 the Euclidean side `yukawaSchwartzTwoPoint (π * 2)` admits no
+-- vacuum-orthogonal `R` (the mismatched pair behind `not_forall_schwartzWickReading_free`).
+example (R : PhysProof.Physics.QFT.Axioms.SchwartzSpace4 → ScalarFockSpace 2 two_pos)
+    (hR : ∀ f, PositiveTimeSupported f →
+      inner ℂ (WightmanTie.freeWightman 2 two_pos).vacuum (R f) = 0) :
+    ¬ SchwartzWickReading (yukawaSchwartzTwoPoint (Real.pi * 2) (by positivity))
+      (WightmanTie.freeWightman 2 two_pos) R :=
+  not_schwartzWickReading_yukawa_of_lt 2 two_pos (by positivity) (by linarith [Real.pi_pos]) R hR
 
 end Checks
 
@@ -1101,6 +1251,13 @@ end PhysProof.S1062WickReading
 #print axioms PhysProof.S1062WickReading.exists_schwartzWickReading_free
 #print axioms PhysProof.S1062WickReading.not_schwartzWickReading_yukawa_of_lt
 #print axioms PhysProof.S1062WickReading.not_schwartzWickReading_yukawa_mass_parameter
+#print axioms PhysProof.S1062WickReading.freeContinuedTwoPoint_continuousOn
+#print axioms PhysProof.S1062WickReading.freeContinuedTwoPoint_boundary_value
+#print axioms PhysProof.S1062WickReading.schwartzWickReading_zeroField
+#print axioms PhysProof.S1062WickReading.not_forall_not_schwartzWickReading_free
+#print axioms PhysProof.S1062WickReading.not_forall_schwartzWickReading_free
+#print axioms PhysProof.S1062WickReading.schwartz_allPairs_reading_false
+#print axioms PhysProof.S1062WickReading.flipped_positivity_false
 
 assert_pure_kernel PhysProof.S1062WickReading.wickRotation_iff
 assert_pure_kernel PhysProof.S1062WickReading.reading_iff
@@ -1172,3 +1329,10 @@ assert_pure_kernel PhysProof.S1062WickReading.schwartzWickReading_free
 assert_pure_kernel PhysProof.S1062WickReading.exists_schwartzWickReading_free
 assert_pure_kernel PhysProof.S1062WickReading.not_schwartzWickReading_yukawa_of_lt
 assert_pure_kernel PhysProof.S1062WickReading.not_schwartzWickReading_yukawa_mass_parameter
+assert_pure_kernel PhysProof.S1062WickReading.freeContinuedTwoPoint_continuousOn
+assert_pure_kernel PhysProof.S1062WickReading.freeContinuedTwoPoint_boundary_value
+assert_pure_kernel PhysProof.S1062WickReading.schwartzWickReading_zeroField
+assert_pure_kernel PhysProof.S1062WickReading.not_forall_not_schwartzWickReading_free
+assert_pure_kernel PhysProof.S1062WickReading.not_forall_schwartzWickReading_free
+assert_pure_kernel PhysProof.S1062WickReading.schwartz_allPairs_reading_false
+assert_pure_kernel PhysProof.S1062WickReading.flipped_positivity_false

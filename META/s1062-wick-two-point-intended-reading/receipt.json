@@ -10,18 +10,18 @@
  "files": [
   {
    "path": "META/s1062-wick-two-point-intended-reading/WickTwoPointIntendedReading.lean",
-   "sha256": "debcfac5b56da33daf60fbb9782d203fb71955ba0d8c674e390facbf6361a29f",
-   "lines": 1174
+   "sha256": "6cd84706a4cfe19208ae86b6ea274093004d03396bbfa010c03d03412bdd60c3",
+   "lines": 1338
   },
   {
    "path": "META/s1062-wick-two-point-intended-reading/README.md",
-   "sha256": "e9f93e2f9c9a3fa6bfcbab6f2f7d249864ff432e23748dc6d95a185d1ab2eea5",
-   "lines": 209
+   "sha256": "35cb6f7ba189f25e3e6457f35c5427294ff7eac39c336482603299e5c990276a",
+   "lines": 279
   },
   {
    "path": "META/s1062-wick-two-point-intended-reading/controls/M1FlipPositivity.lean",
-   "sha256": "5da0cab8bd3007050664a689c00d5143059d46bc83b21793294bb395ec1d1d77",
-   "lines": 14
+   "sha256": "73d65ae5bdb4b90e03b2b9b89a7da05c3c09b0fa52f5657ebe73096433c02fde",
+   "lines": 16
   },
   {
    "path": "META/s1062-wick-two-point-intended-reading/controls/M1FlipPositivityTwin.lean",
@@ -30,8 +30,8 @@
   },
   {
    "path": "META/s1062-wick-two-point-intended-reading/controls/M2MassAtThreshold.lean",
-   "sha256": "08c1fc9a24de3afc1216690ec6e9564c9fc5f04755af8b8ea077c7e9ee7811b9",
-   "lines": 19
+   "sha256": "8c4347de634e73c30b2864dcaea5fdff6d671193e1e2519557c0bfa3f224ec7b",
+   "lines": 23
   },
   {
    "path": "META/s1062-wick-two-point-intended-reading/controls/M2MassAtThresholdTwin.lean",
@@ -43,13 +43,13 @@
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wick-two-point-intended-reading-2026-11-16 META/s1062-wick-two-point-intended-reading/WickTwoPointIntendedReading.lean --olean",
    "exit_code": 0,
-   "output_tail": "'PhysProof.S1062WickReading.SchwartzWickReading' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062WickReading.heat_eq_schwingerTwoPointB' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062WickReading.yukawa_S₂_eq_schwingerTwoPointB' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062WickReading.yukawaFockVector_witness_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062WickReading.schwartzWickReading_free' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062WickReading.exists_schwartzWickReading_free' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062WickReading.not_schwartzWickReading_yukawa_of_lt' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062WickReading.not_schwartzWickReading_yukawa_mass_parameter' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
-   "note": "72 '#print axioms' lines: 70 = [propext, Classical.choice, Quot.sound]; 2 (wickRotation_holds, freeWickRotation) add PhysProof.WickTwoPointCompatible.placeholder by design; 70 assert_pure_kernel guards pass; 0 errors, 0 warnings"
+   "output_tail": " Quot.sound]\n'PhysProof.S1062WickReading.schwartzWickReading_zeroField' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062WickReading.not_forall_not_schwartzWickReading_free' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062WickReading.not_forall_schwartzWickReading_free' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.S1062WickReading.schwartz_allPairs_reading_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.S1062WickReading.flipped_positivity_false' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "note": "Repair round re-run. 79 '#print axioms' lines: 77 = [propext, Classical.choice, Quot.sound]; 2 (wickRotation_holds, freeWickRotation) add PhysProof.WickTwoPointCompatible.placeholder by design; 77 assert_pure_kernel guards pass; 0 errors, 0 warnings, no sorry."
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wick-two-point-intended-reading-2026-11-16 META/s1062-wick-two-point-intended-reading/controls/M1FlipPositivity.lean",
    "exit_code": 1,
-   "output_tail": "META/s1062-wick-two-point-intended-reading/controls/M1FlipPositivity.lean:14:2: error: linarith failed to find a contradiction\nH : Type u_1\ninst✝² : NormedAddCommGroup H\ninst✝¹ : InnerProductSpace ℂ H\ninst✝ : CompleteSpace H\nE : BorelPVM H\nv : H\nhv : v ≠ 0\nτ : ℝ\nhτ : 0 ≤ τ\nh : 0 < (E.spectralLaplaceB v τ).re\na✝ : 0 ≤ (E.spectralLaplaceB v τ).re\n⊢ False\nfailed"
+   "output_tail": "META/s1062-wick-two-point-intended-reading/controls/M1FlipPositivity.lean:16:2: error: linarith failed to find a contradiction\nH : Type u_1\ninst✝² : NormedAddCommGroup H\ninst✝¹ : InnerProductSpace ℂ H\ninst✝ : CompleteSpace H\nE : BorelPVM H\nv : H\nhv : v ≠ 0\nτ : ℝ\nhτ : 0 ≤ τ\nh : 0 < (E.spectralLaplaceB v τ).re\na✝ : 0 ≤ (E.spectralLaplaceB v τ).re\n⊢ False\nfailed"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wick-two-point-intended-reading-2026-11-16 META/s1062-wick-two-point-intended-reading/controls/M1FlipPositivityTwin.lean",
@@ -59,7 +59,7 @@
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wick-two-point-intended-reading-2026-11-16 META/s1062-wick-two-point-intended-reading/controls/M2MassAtThreshold.lean",
    "exit_code": 1,
-   "output_tail": "META/s1062-wick-two-point-intended-reading/controls/M2MassAtThreshold.lean:19:8: error: linarith failed to find a contradiction\nm : ℝ\nhm : 0 < m\nR : Physics.QFT.Axioms.SchwartzSpace4 → ScalarFockSpace m hm\nhR :\n  ∀ (f : Physics.QFT.Axioms.SchwartzSpace4),\n    PositiveTimeSupported f → inner ℂ (WightmanTie.freeWightman m hm).vacuum (R f) = 0\na✝ : 2 * Real.pi * m ≤ 2 * Real.pi * m\n⊢ False\nfailed"
+   "output_tail": "META/s1062-wick-two-point-intended-reading/controls/M2MassAtThreshold.lean:23:8: error: linarith failed to find a contradiction\nm : ℝ\nhm : 0 < m\nR : Physics.QFT.Axioms.SchwartzSpace4 → ScalarFockSpace m hm\nhR :\n  ∀ (f : Physics.QFT.Axioms.SchwartzSpace4),\n    PositiveTimeSupported f → inner ℂ (WightmanTie.freeWightman m hm).vacuum (R f) = 0\na✝ : 2 * Real.pi * m ≤ 2 * Real.pi * m\n⊢ False\nfailed"
   },
   {
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-wick-two-point-intended-reading-2026-11-16 META/s1062-wick-two-point-intended-reading/controls/M2MassAtThresholdTwin.lean",
@@ -429,6 +429,41 @@
    "propext",
    "Classical.choice",
    "Quot.sound"
+  ],
+  "freeContinuedTwoPoint_continuousOn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "freeContinuedTwoPoint_boundary_value": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "schwartzWickReading_zeroField": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_forall_not_schwartzWickReading_free": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "not_forall_schwartzWickReading_free": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "schwartz_allPairs_reading_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "flipped_positivity_false": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
   ]
  },
  "axiom_carriers_by_design": {
@@ -439,8 +474,8 @@
   {
    "name": "M1FlipPositivity (mutant: positivity of spectralLaplaceB flipped to < 0, same script)",
    "kind": "mutant-compile-failure",
-   "expected": "fail: re_spectralLaplaceB_pos proves 0 < Re, so the flipped goal is false and linarith cannot close it",
-   "observed": "exit 1; META/s1062-wick-two-point-intended-reading/controls/M1FlipPositivity.lean:14:2: error: linarith failed to find a contradiction; context contains h : 0 < (E.spectralLaplaceB v τ).re ⊢ False"
+   "expected": "fail: re_spectralLaplaceB_pos proves 0 < Re, so the flipped goal is false and linarith cannot close it. Scope: a sign sanity check on an already-proved lemma; the flipped claim is refuted in the kernel by flipped_positivity_false (repair round)",
+   "observed": "exit 1; META/s1062-wick-two-point-intended-reading/controls/M1FlipPositivity.lean:16:2: error: linarith failed to find a contradiction; context contains h : 0 < (E.spectralLaplaceB v τ).re ⊢ False"
   },
   {
    "name": "M1FlipPositivityTwin (unmutated twin of M1)",
@@ -451,8 +486,8 @@
   {
    "name": "M2MassAtThreshold (mutant: Schwartz negative control at M = 2*pi*m, same script)",
    "kind": "mutant-compile-failure",
-   "expected": "fail: the hypothesis 2*pi*m < 2*pi*m is false; the mutant's claim is refuted in the kernel by exists_schwartzWickReading_free",
-   "observed": "exit 1; META/s1062-wick-two-point-intended-reading/controls/M2MassAtThreshold.lean:19:8: error: linarith failed to find a contradiction; context a : 2 * Real.pi * m ≤ 2 * Real.pi * m ⊢ False"
+   "expected": "fail: the hypothesis 2*pi*m < 2*pi*m is false; the mutant's claim is refuted in the kernel by exists_schwartzWickReading_free. Scope: a hypothesis sanity check (the tactic failure shows only that the side condition cannot be discharged); the kernel refutation of the hypothesis-dropped claim is not_forall_not_schwartzWickReading_free (repair round)",
+   "observed": "exit 1; META/s1062-wick-two-point-intended-reading/controls/M2MassAtThreshold.lean:23:8: error: linarith failed to find a contradiction; context a✝ : 2 * Real.pi * m ≤ 2 * Real.pi * m ⊢ False"
   },
   {
    "name": "M2MassAtThresholdTwin (twin at mass pi*m < 2*pi*m)",
@@ -505,8 +540,32 @@
   {
    "name": "in-tree Schwartz controls cited by #check",
    "kind": "cited in-tree control",
-   "expected": "freeScalar_schwartzTwoPointTie, not_schwartzTwoPointTie_yukawa_of_lt, not_schwartzTwoPointTie_yukawa_mass_parameter, not_schwartzTwoPointTie_zero, yukawaSchwartzTwoPoint_ne_zero elaborate as stated",
+   "expected": "freeScalar_schwartzTwoPointTie, not_schwartzTwoPointTie_yukawa_of_lt, not_schwartzTwoPointTie_yukawa_mass_parameter, not_schwartzTwoPointTie_zero, yukawaSchwartzTwoPoint_ne_zero, zeroFieldTheory_schwartzTwoPointTie (repair round), continuousOn_correlation and correlation_boundary_value (repair round) elaborate as stated",
    "observed": "#check output in the main log; not re-proved"
+  },
+  {
+   "name": "schwartzWickReading_zeroField (repair round)",
+   "kind": "kernel-proved degenerate-model control",
+   "expected": "the Schwartz reading HOLDS, with the same R, at zeroFieldTheory (freeWightman m hm), which is not nontrivial: the Schwartz reading does not see the fields",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "not_forall_not_schwartzWickReading_free (repair round)",
+   "kind": "kernel-proved naive-variant refutation",
+   "expected": "the Schwartz negative control with M < 2*pi*m dropped is false (refuted at M = 2*pi*m); kernel form of mutant M2",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "flipped_positivity_false (repair round)",
+   "kind": "kernel-proved naive-variant refutation",
+   "expected": "the flipped positivity claim (Re < 0 for every Borel PVM, v != 0, tau >= 0) is false at the free field's vacuum, tau = 0; kernel form of mutant M1",
+   "observed": "proved, pure kernel"
+  },
+  {
+   "name": "exists_schwartzWickReading_free as control for schwartz_allPairs_reading_false (repair round)",
+   "kind": "kernel-proved non-vacuity control",
+   "expected": "the matched pair (freeWightman m, yukawa 2*pi*m) satisfies the reading, so the all-pairs refutation rests on a mismatched pair, not on an unsatisfiable reading",
+   "observed": "proved, pure kernel (first round theorem, reused)"
   }
  ],
  "declarations": [
@@ -581,31 +640,42 @@
   "schwartzWickReading_free",
   "exists_schwartzWickReading_free",
   "not_schwartzWickReading_yukawa_of_lt",
-  "not_schwartzWickReading_yukawa_mass_parameter"
+  "not_schwartzWickReading_yukawa_mass_parameter",
+  "freeContinuedTwoPoint_continuousOn",
+  "freeContinuedTwoPoint_boundary_value",
+  "schwartzWickReading_zeroField",
+  "not_forall_not_schwartzWickReading_free",
+  "not_forall_schwartzWickReading_free",
+  "schwartz_allPairs_reading_false",
+  "flipped_positivity_false"
  ],
  "root_import": null,
  "targets": {
   "1 WickRotation inhabited for every pair via the default field": "proved: wickRotation_holds (WickRotation is a Prop; {} proves it through WickTwoPointCompatible.placeholder, disclosed), wickRotation_iff (pure), freeWickRotation",
-  "2 every reading S2(T f tau) = W(f,tau) with W nonzero somewhere is false at (freeWightman m, trivialOSTheory); test the audit's fix": "proved: reading_iff / not_reading_of_ne_zero (every os, every T, W, A); connectedWickReading_iff, fieldWickReading_iff (every qft, os, T); not_connectedWickReading_free, docstring_meaning_refutes_placeholder, free_literal_reading_false (W = in-tree holomorphic continuation of the free field's coefficient). Audit: auditForm_holds, auditFormAt_holds (vacuous at every pair), not_halfSpaceForm (half-space pinning false), audit_dichotomy_free",
-  "3 Schwartz-layer positive/negative controls": "proved: yukawa_S₂_eq_schwingerTwoPointB, schwartzWickReading_free (positive, non-vacuous), not_schwartzWickReading_yukawa_of_lt and _mass_parameter (negative), exists_schwartzWickReading_free; in-tree freeScalar_schwartzTwoPointTie, not_schwartzTwoPointTie_yukawa_of_lt cited"
+  "2 every reading S2(T f tau) = W(f,tau) with W nonzero somewhere is false at (freeWightman m, trivialOSTheory); test the audit's fix": "proved: reading_iff / not_reading_of_ne_zero (every os, every T, W, A); connectedWickReading_iff, fieldWickReading_iff (every qft, os, T); not_connectedWickReading_free, docstring_meaning_refutes_placeholder, free_literal_reading_false (W = in-tree holomorphic continuation of the free field's coefficient). Audit: auditForm_holds, auditFormAt_holds (vacuous at every pair), not_halfSpaceForm (half-space pinning false), audit_dichotomy_free; repair round: freeContinuedTwoPoint_continuousOn, freeContinuedTwoPoint_boundary_value (the real-axis values are boundary values, from in-tree correlation_boundary_value)",
+  "3 Schwartz-layer positive/negative controls": "proved: yukawa_S₂_eq_schwingerTwoPointB, schwartzWickReading_free (positive, non-vacuous), not_schwartzWickReading_yukawa_of_lt and _mass_parameter (negative), exists_schwartzWickReading_free; in-tree freeScalar_schwartzTwoPointTie, not_schwartzTwoPointTie_yukawa_of_lt cited; repair round: schwartzWickReading_zeroField (the reading does not see the fields), not_forall_schwartzWickReading_free and schwartz_allPairs_reading_false (the all-pairs shape is false on the Schwartz layer too)"
  },
  "limitations": [
   "The docstring meaning is not a Lean term: ConnectedWickReading, FieldWickReading, AuditForm, AuditFormAt and HalfSpaceForm are renderings chosen here and stated in full; reading_iff covers every reading of the form 'legacy S2 of some function equals some complex number'.",
-  "The Schwartz-layer positive control ties the vacuum and the Hamiltonian of freeWightman, not its fields: R is the in-tree Laplace-mode tie map (FreeScalarSchwartzTie scope note applies). No field-level Wick-rotation tie on the Schwartz layer is proved here or in the tree.",
+  "The Schwartz-layer positive control ties the vacuum and the Hamiltonian of freeWightman, not its fields: R is the in-tree Laplace-mode tie map (FreeScalarSchwartzTie scope note applies), and the reading holds with the same R at the zero-field theory (schwartzWickReading_zeroField). It discriminates the mass, not the fields. No field-level Wick-rotation tie on the Schwartz layer is proved here or in the tree.",
   "The Schwartz negative control assumes <Omega, R f> = 0 on positive-time f; masses M > 2*pi*m are neither realized nor refuted.",
   "schwingerTwoPointB clamps the heat kernel to 1 below zero energy and is 0 for tau < 0 by definition; its identification with e^{-tau H} is proved here only for the free field on vacuum-orthogonal vectors (heat_eq_schwingerTwoPointB).",
   "Field-level readings smear the pointwise S2(tau, x); the spatial argument is absorbed into the free encoding T. A pointwise free-field Wightman kernel is not in the tree.",
-  "docstring_meaning_refutes_placeholder is stated at FieldIndex = Unit and H : Type, one universe instance of the placeholder's shape.",
+  "docstring_meaning_refutes_placeholder and schwartz_allPairs_reading_false are stated at FieldIndex = Unit and H : Type, one universe instance of the placeholder's shape.",
   "timePoint is defined here (time tau, spatial origin); the audit text names a timePoint absent from the tree.",
-  "The statement 'a contentful retirement needs the s920 restatement' is an inference from the readings tested, not a kernel theorem; deleting or relabelling the unused placeholder is not evaluated."
+  "Corrected in the repair round. The first round's inference 'a contentful retirement needs the s920 restatement' (and the work item's title 'the placeholder can retire only through the s920 repair') was wrong as stated: under both discriminating readings tested, the all-pairs placeholder is false on the legacy layer (docstring_meaning_refutes_placeholder) AND on the Schwartz layer (schwartz_allPairs_reading_false, at the mismatched pair freeWightman 1 vs yukawaSchwartzTwoPoint pi). So the s920 restatement cannot retire the all-pairs axiom by proof. Stated inference (not a kernel theorem): a retirement with Wick-rotation content means removing the axiom WickTwoPointCompatible.placeholder together with the field default (removing the default alone is the U49__audit-006 verdict's minimal repair, which keeps the axiom), then proving WickRotation pair by pair under a discriminating reading; the s920 restatement is what makes matched-pair instances non-degenerate. Collapse of OSTheory makes the legacy failure total (no nontrivial theory is compatible with the only OSTheory). Removing the axiom was not built or checked here.",
+  "The Schwartz layer is represented by the in-tree SchwartzEuclideanTwoPoint (Yukawa family); the type an s920 restatement would land is not fixed.",
+  "The Schwartz all-pairs refutation uses the reading with vacuum-orthogonal R (the in-tree tie forces this via S1 = 0 for Yukawa); whether the reading without that constraint is also refuted at the mismatched pair is not checked.",
+  "The compile-failure mutants M1 and M2 are sign/hypothesis sanity checks only; the kernel refutations of their mutated claims are flipped_positivity_false and not_forall_not_schwartzWickReading_free."
  ],
- "uncertainty": "Low on the kernel content (all checks pass, axioms clean, mutants fail for the false claim with passing twins). Moderate on interpretation: whether these renderings capture what the owner means by the docstring is a judgement; the general schema reading_iff and the free encoding T are meant to make the conclusion insensitive to that choice on the legacy layer.",
+ "uncertainty": "Low on the kernel content (all checks pass, axioms clean, mutants fail with passing twins, mutated claims also refuted in the kernel). Moderate on interpretation: whether these renderings capture what the owner means by the docstring is a judgement, and the Schwartz layer is the in-tree stand-in SchwartzEuclideanTwoPoint, not a fixed s920 type. The route 'remove the axiom, prove matched pairs' is an inference from the instances proved, not a theorem.",
  "process_notes": [
   "The commit hook printed a sorry-db-guard WARN (a fresh scan would change the .sorry-db catalogue); this package adds no sorry and does not edit .sorry-db (not an owned path), so the WARN was left for the integrator's close-out.",
   "Mutant/twin control files import the main file as META.«s1062-wick-two-point-intended-reading».WickTwoPointIntendedReading, so the main file is checked with --olean first (overlay under the scratch dir).",
-  "Not in the root import: META evidence only."
+  "Not in the root import: META evidence only.",
+  "Repair round: the first three repair-round events (pivot, code, discovery) were emitted with --plg-conf 4, which emit.sh reads on a 0-100 scale; the intended analogy confidence was about 60-70. The fourth (pattern) uses --plg-conf 70 with a --plg-breaks clause."
  ],
- "events_emitted": 10,
+ "events_emitted": 14,
  "events_detail": [
   "strategy",
   "insight",
@@ -616,6 +686,44 @@
   "explain (depth 1)",
   "connection (depth 1)",
   "struggle (depth 1; emit.sh printed SCHEMA_WARN that 'struggle' is deprecated in favour of 'stuck')",
-  "proved (local check, pending integration)"
- ]
+  "proved (local check, pending integration)",
+  "repair round: pivot (review caught the all-pairs gap)",
+  "repair round: code (schwartz_allPairs_reading_false, schwartzWickReading_zeroField)",
+  "repair round: discovery (correction of the first round's connection event)",
+  "repair round: pattern (run your own negative controls against the repaired shape; local check, pending integration)"
+ ],
+ "corrections": [
+  "Live-feed correction: the first round's 'connection' event said that on the Schwartz layer 'the free field crosses' the Wick-rotation bridge at mass 2*pi*m. What is proved is a vacuum/Hamiltonian tie through the Laplace-mode map R, which also holds at the zero-field theory (schwartzWickReading_zeroField); it is not a field-level Wick rotation. A corrective 'discovery' event was emitted in the repair round.",
+  "Work-item title correction: 'the placeholder can retire only through the s920 repair' is replaced by: the all-pairs placeholder cannot retire by proof through the s920 repair under the discriminating readings tested; s920 is what a pair-by-pair replacement would stand on after the axiom is removed."
+ ],
+ "repair_round": {
+  "review_findings_fixed": [
+   {
+    "severity": "major",
+    "finding": "decision-facing inference omitted that the package's own Schwartz negative control makes the all-pairs shape false after the s920 restatement too",
+    "fix": "added not_forall_schwartzWickReading_free and schwartz_allPairs_reading_false (pure kernel); reworded README 'What it means' items 1, 5, 6, module header items 5 and 9 plus a new 'What this implies' section, and the receipt limitation; explained 'while OSTheory stays collapsed' (collapse makes the failure total)"
+   },
+   {
+    "severity": "minor",
+    "finding": "Schwartz positive control does not look at the fields; no degenerate-model control on the Schwartz layer",
+    "fix": "added schwartzWickReading_zeroField; README item 4 and schwartzWickReading_free docstring say the reading discriminates the mass, not the fields"
+   },
+   {
+    "severity": "minor",
+    "finding": "connection event overstated the Schwartz-layer result",
+    "fix": "correction paragraph in README, 'corrections' entry here, corrective discovery event emitted"
+   },
+   {
+    "severity": "minor",
+    "finding": "continuation claim did not cite continuity up to the real axis",
+    "fix": "added freeContinuedTwoPoint_continuousOn and freeContinuedTwoPoint_boundary_value; #check continuousOn_correlation, correlation_boundary_value"
+   },
+   {
+    "severity": "minor",
+    "finding": "mutants M1, M2 are weak",
+    "fix": "kept and labelled as sign/hypothesis sanity checks; added kernel refutations of the mutated claims (flipped_positivity_false, not_forall_not_schwartzWickReading_free)"
+   }
+  ],
+  "statements_weakened_or_dropped": "none; all 72 first-round declarations are unchanged in statement"
+ }
 }

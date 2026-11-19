@@ -54,8 +54,9 @@ Schwartz-domain layer (the setting of the s920 repair) does instead.
 
 ## What is proved
 
-File: `WickTwoPointIntendedReading.lean` (namespace `PhysProof.S1062WickReading`, 1174 lines).
-72 declarations (`theorem`/`def`). 70 are pure kernel (`#print axioms` =
+File: `WickTwoPointIntendedReading.lean` (namespace `PhysProof.S1062WickReading`, 1338 lines).
+79 declarations (`theorem`/`def`; 72 from the first round, 7 added in the repair round and marked
+"(repair round)" in the tables below). 77 are pure kernel (`#print axioms` =
 `[propext, Classical.choice, Quot.sound]`, each guarded by `assert_pure_kernel`). Two, `wickRotation_holds` and `freeWickRotation`, carry the
 project axiom `PhysProof.WickTwoPointCompatible.placeholder` **by design**: they exhibit that `{}`
 proves `WickRotation` through the default field. The file imports
@@ -82,6 +83,7 @@ proves `WickRotation` through the default field. The file imports
 | `not_connectedWickReading_free` | Every `m > 0`, every `T`: `¬ ConnectedWickReading (freeWightman m hm) trivialOSTheory T`. |
 | `docstring_meaning_refutes_placeholder` | Every `T`: `¬ ∀ (H : Type) [...] (qft : WightmanTheory Unit H) (os : OSTheory), ConnectedWickReading qft os T` (the placeholder's shape at `FieldIndex = Unit`). |
 | `correlation_imaginary_eq`, `correlation_real_eq`, `freeContinuedTwoPoint_analytic` | The in-tree `FreeScalarComplexTimeCorrelation.correlation u u` is holomorphic on the open upper half-plane, equals `⟨u, U(t e₀, 1) u⟩ - ⟨u, Ω⟩⟨Ω, u⟩` on the real axis with `U = (freeWightman m hm).poincareRep`, and equals `schwingerTwoPointB (freeWightman m hm) (centered u) τ` at `z = iτ`, `τ ≥ 0`. |
+| `freeContinuedTwoPoint_continuousOn`, `freeContinuedTwoPoint_boundary_value` | (repair round) It is continuous on the closed upper half-plane, and as `z → t` within it the limit is that real-time Wightman coefficient (from the in-tree `continuousOn_correlation`, `correlation_boundary_value`). So the real-axis values are boundary values of the holomorphic function, not just values of a function defined there. |
 | `free_literal_reading_false` | Every `os`, every encoding `T`: there is one `f` such that, for every `τ ≥ 0`, `0 < Re W_free(f, iτ)` and `S₂(T f τ) ≠ W_free(f, iτ)`, where `W_free(f, z)` is that continuation at `u = φ(f)Ω`. |
 
 `ConnectedWickReading qft os T` is: for all `α`, `f`, `τ > 0`,
@@ -118,20 +120,28 @@ contains an open set. Neither retires the placeholder honestly.
 | `exists_schwartzWickReading_free` | Some vacuum-orthogonal `R` satisfies it at mass `2πm` (refutes mutant M2). |
 | `not_schwartzWickReading_yukawa_of_lt` (negative control) | For `0 < M < 2πm`, no `R` with `⟨Ω, R f⟩ = 0` on positive-time `f` satisfies the reading for `yukawaSchwartzTwoPoint M`. |
 | `not_schwartzWickReading_yukawa_mass_parameter` | The mass parameter `m` itself is refuted. |
+| `schwartzWickReading_zeroField` (repair round; scope control) | The same `R` satisfies the reading at `zeroFieldTheory (freeWightman m hm)` (same vacuum and Hamiltonian, every field zero), which is not nontrivial. The Schwartz reading sees the vacuum, the Hamiltonian and the mass, not the fields. |
+| `not_forall_schwartzWickReading_free` (repair round) | `¬ ∀ M (hM : 0 < M), ∃ R, (⟨Ω, R f⟩ = 0 on positive-time f) ∧ SchwartzWickReading (yukawaSchwartzTwoPoint M hM) (freeWightman m hm) R`, refuted at `M = πm`. |
+| `schwartz_allPairs_reading_false` (repair round) | The placeholder's all-pairs shape on the Schwartz layer, `¬ ∀ (H : Type) [...] (qft : WightmanTheory Unit H) (T : SchwartzEuclideanTwoPoint), ∃ R, (⟨Ω, R f⟩ = 0 on positive-time f) ∧ SchwartzWickReading T qft R`, refuted at `(freeWightman 1, yukawaSchwartzTwoPoint π)`. |
 
 In-tree controls cited by `#check` (not re-proved): `freeScalar_schwartzTwoPointTie`,
 `not_schwartzTwoPointTie_yukawa_of_lt`, `not_schwartzTwoPointTie_yukawa_mass_parameter`,
-`not_schwartzTwoPointTie_zero`, `yukawaSchwartzTwoPoint_ne_zero`.
+`not_schwartzTwoPointTie_zero`, `yukawaSchwartzTwoPoint_ne_zero`,
+`zeroFieldTheory_schwartzTwoPointTie`. The Schwartz layer is represented by the in-tree
+`SchwartzEuclideanTwoPoint`; the type an s920 restatement would land is not fixed, so these
+results are about that stand-in.
 
 ## What it means for `s920-ostheory-test-function-restatement`
 
-1. **Replacing the opaque by its documented meaning makes the placeholder axiom false while
-   `OSTheory` stays collapsed.** Under the connected rendering, compatibility of a Wightman theory
-   with the (only) OS theory is equivalent to `¬ qft.isNontrivial`, i.e. every `φ_α(f)Ω` is a
-   multiple of `Ω` (`connectedWickReading_iff`); under the full rendering, to every `φ_α(f)Ω`
-   being `0` (`fieldWickReading_iff`). The free field is nontrivial (in-tree
-   `freeWightman_isNontrivial`), so the axiom's instance at `(freeWightman 1, trivialOSTheory)`
-   would be false (`docstring_meaning_refutes_placeholder`).
+1. **Replacing the opaque by its documented meaning makes the placeholder axiom false.** Under the
+   connected rendering, compatibility of a Wightman theory with the (only) OS theory is
+   equivalent to `¬ qft.isNontrivial`, i.e. every `φ_α(f)Ω` is a multiple of `Ω`
+   (`connectedWickReading_iff`); under the full rendering, to every `φ_α(f)Ω` being `0`
+   (`fieldWickReading_iff`). The free field is nontrivial (in-tree `freeWightman_isNontrivial`),
+   so the axiom's instance at `(freeWightman 1, trivialOSTheory)` would be false
+   (`docstring_meaning_refutes_placeholder`). What the collapse of `OSTheory` adds is totality:
+   while it lasts, **no** nontrivial Wightman theory is compatible with the only OS theory, so not
+   even one matched pair exists on the legacy layer.
 2. **The audit's fix would retire the axiom vacuously.** `AuditForm` is provable at every pair
    (`auditForm_holds`), so it would turn the placeholder into a theorem with no Wick-rotation
    content. Pinning `v` does not help (`auditFormAt_holds`). The project's forbidden-vacuous-close
@@ -139,16 +149,46 @@ In-tree controls cited by `#check` (not re-proved): `freeScalar_schwartzTwoPoint
 3. **Pointwise kernel readings cannot rescue the legacy layer:** pinned on a null set they are
    free, pinned on an open set they are false (`kernel_pinned_on_null_set`,
    `kernel_pinned_on_open_false`, `not_halfSpaceForm`).
-4. **On the Schwartz layer the reading is satisfiable and discriminating at the free field:** it
-   holds with the in-tree tie map at mass `2πm`, is strictly positive (not vacuous), and fails for
-   every mass below `2πm`.
-5. **Inference (not a kernel theorem):** among the readings tested, none replaces the placeholder
-   by a theorem with content while `OSTheory` is collapsed: the documented meaning makes it false,
-   the audit's form makes it vacuous. The Schwartz layer is where a contentful reading was found
-   to hold. This supports, and does not prove, that a contentful retirement needs the s920
-   restatement of the Euclidean side on Schwartz test functions. Deleting or relabelling the
-   placeholder (no declaration outside `WickRotation.lean` uses it or `WickRotation`; it is listed
-   by name in `MathLibDebt.lean`) is a separate option this package does not evaluate. The package informs the decision and makes none.
+4. **On the Schwartz layer the reading has matched-pair instances and discriminates the mass, not
+   the fields.** It holds at the free field with the in-tree tie map at mass `2πm` and is
+   strictly positive there (not vacuous), and it fails for every mass below `2πm`. It also holds,
+   with the same `R`, at the zero-field theory (`schwartzWickReading_zeroField`): the reading
+   sees the vacuum, the Hamiltonian and the mass, not a Wick rotation of the fields.
+5. **The all-pairs shape is false on the Schwartz layer too.** "Every Wightman theory admits a
+   vacuum-orthogonal `R` satisfying the Schwartz reading against every Schwartz two-point
+   function" fails at the mismatched pair `(freeWightman 1, yukawaSchwartzTwoPoint π)`
+   (`schwartz_allPairs_reading_false`, from `not_forall_schwartzWickReading_free`). So the s920
+   restatement cannot turn the all-pairs placeholder into a theorem under this reading either. What
+   it does is turn the legacy layer's total failure (item 1) into matched-pair success
+   (`exists_schwartzWickReading_free`).
+6. **Inference (not a kernel theorem): what a retirement with content looks like.** For any reading
+   `C`, the all-pairs axiom `∀ w os, C w os` is provable only if `C` holds at every pair, and a
+   reading that holds at every pair imposes no relation between the two sides (`AuditForm` is the
+   example found here). Every non-vacuous reading tested here fails at some pair: the connected
+   and full field readings and the half-space form on the legacy layer (items 1 and 3), the
+   Schwartz reading on the Schwartz layer (item 5). So a retirement with Wick-rotation content cannot keep the all-pairs
+   shape: it means removing the axiom `WickTwoPointCompatible.placeholder` itself, together with
+   the field default that lets `{}` build `WickRotation` (removing the default alone is the
+   minimal repair in the `U49__audit-006` verdict, which leaves the axiom in place and makes
+   call sites name it), and then proving `WickRotation` pair by pair under a discriminating
+   reading. The s920 restatement is what lets those matched-pair instances be non-degenerate. No
+   Lean declaration outside `WickRotation.lean` refers to the placeholder or to `WickRotation`
+   (`git grep` on base `d1e7780fc`); the name appears as a string in `MathLibDebt.lean` (line
+   1485) and in comments in `OSTheoryCollapse.lean` and `RenormalizationGroup.lean`, which a
+   removal would have to update. This package did not build or check that removal. It informs
+   the decision and makes none.
+
+**Correction to the work item's title.** The item was titled "the placeholder can retire only
+through the s920 repair", and the first round of this package echoed it ("a contentful retirement
+needs the s920 restatement"). That is corrected by item 5: under the readings tested, the
+all-pairs placeholder cannot retire *by proof* through the s920 repair. The s920 repair is what a
+pair-by-pair replacement would stand on, after the axiom is removed.
+
+**Correction to a live-feed event.** The first round's `connection` event (investigation
+`claude-wick-two-point-intended-reading-2026-11-16`) said that on the Schwartz layer "the free
+field crosses" the Wick-rotation bridge at mass `2πm`. What is proved there is a vacuum and
+Hamiltonian tie through the Laplace-mode map `R`; it holds at the zero-field theory too
+(`schwartzWickReading_zeroField`). It is not a field-level Wick rotation.
 
 ## What is NOT proved
 
@@ -156,8 +196,19 @@ In-tree controls cited by `#check` (not re-proved): `freeScalar_schwartzTwoPoint
   definition. The renderings are stated in full in the file and are choices.
 * The Schwartz-layer positive control ties the vacuum and the Hamiltonian, not the fields. `R` is
   built from Laplace modes of the test function, as in `FreeScalarSchwartzTie` (whose scope note
-  applies, including `zeroFieldTheory_schwartzTwoPointTie`). A field-level Wick-rotation tie
-  (Wick-rotated `φ(f)Ω` on the Schwartz layer) is not proved here or elsewhere in the tree.
+  applies, including `zeroFieldTheory_schwartzTwoPointTie`), and the reading holds with the same
+  `R` at the zero-field theory (`schwartzWickReading_zeroField`, compiled here). A field-level
+  Wick-rotation tie (Wick-rotated `φ(f)Ω` on the Schwartz layer) is not proved here or elsewhere
+  in the tree.
+* The general implication in "What it means" item 6 (an all-pairs axiom under a discriminating
+  reading cannot be a theorem; retirement with content means removing the axiom) is an inference
+  stated in prose. The kernel proves its instances: the two all-pairs refutations
+  (`docstring_meaning_refutes_placeholder`, `schwartz_allPairs_reading_false`) and the vacuous
+  all-pairs form (`auditForm_holds`). Removing the axiom was not built or checked here.
+* The all-pairs refutations quantify over Wightman theories with `FieldIndex = Unit` and
+  `H : Type`; the Schwartz one uses the reading with vacuum-orthogonal `R` (the in-tree tie forces
+  vacuum orthogonality through `S₁ = 0` for the Yukawa family). Whether the reading without that
+  constraint is also refuted at the mismatched pair is not checked.
 * The Schwartz negative control assumes `⟨Ω, R f⟩ = 0` on positive-time `f` (the in-tree tie
   forces this through `S₁ = 0`). Masses `M > 2πm` are neither realized nor refuted.
 * `schwingerTwoPointB` uses a heat kernel clamped to `1` below zero energy, and is `0` for
@@ -167,8 +218,8 @@ In-tree controls cited by `#check` (not re-proved): `freeScalar_schwartzTwoPoint
 * The field-level readings smear the docstring's pointwise `S₂(τ, x)`; the spatial argument `x`
   is absorbed into the free encoding `T`. A pointwise Wightman kernel of the free field is not in
   the tree.
-* `docstring_meaning_refutes_placeholder` is stated at `FieldIndex = Unit` and `H : Type`, one
-  universe instance of the placeholder's shape.
+* `docstring_meaning_refutes_placeholder` and `schwartz_allPairs_reading_false` are stated at
+  `FieldIndex = Unit` and `H : Type`, one universe instance of the placeholder's shape.
 
 ## Controls
 
@@ -182,8 +233,15 @@ Kernel-proved refutations of naive variants (in the main file):
 | `reading_iff` (right-to-left) | With `W ≡ 0` on `A` the reading holds: "W nonzero somewhere" is load-bearing. |
 | `halfSpaceForm_zero` | The half-space form holds at `v = 0`: `v ≠ 0` in `not_halfSpaceForm` is load-bearing. |
 | `exists_schwartzWickReading_free` | The threshold mass `2πm` is realized: `M < 2πm` is load-bearing. |
+| `not_forall_not_schwartzWickReading_free` (repair round) | The Schwartz negative control with `M < 2πm` dropped is false (refuted at `M = 2πm`): the kernel form of mutant M2. |
+| `flipped_positivity_false` (repair round) | The flipped positivity claim (`Re < 0` for every PVM, `v ≠ 0`, `τ ≥ 0`) is false at the free field's vacuum: the kernel form of mutant M1. |
+| `schwartzWickReading_zeroField` (repair round) | The Schwartz reading holds at the zero-field theory: it does not see the fields (degenerate-model control for the Schwartz layer). |
 
-Compile-failure mutants, each with an unmutated twin that passes (`controls/`):
+Compile-failure mutants, each with an unmutated twin that passes (`controls/`). These are sign and
+hypothesis sanity checks: M1 flips an already-proved lemma, and M2 fails because its side
+condition `2πm < 2πm` cannot be discharged. Neither exercises a theorem's content by itself; the
+kernel refutations of the mutated claims are `flipped_positivity_false` and
+`not_forall_not_schwartzWickReading_free` above.
 
 | Mutant | Change | Observed |
 |---|---|---|
@@ -191,6 +249,18 @@ Compile-failure mutants, each with an unmutated twin that passes (`controls/`):
 | `M1FlipPositivityTwin.lean` | unflipped | exit 0 |
 | `M2MassAtThreshold.lean` | negative control at `M = 2πm`, same script | exit 1: `linarith failed`, context `2 * Real.pi * m ≤ 2 * Real.pi * m ⊢ False` (the hypothesis `2πm < 2πm` is false; the claim itself is refuted by `exists_schwartzWickReading_free`) |
 | `M2MassAtThresholdTwin.lean` | mass `πm` | exit 0 |
+
+## Repair round (independent review, session 1062)
+
+| Finding (severity) | Fix |
+|---|---|
+| The inference "contentful retirement needs the s920 restatement" left out that the file's own Schwartz negative control makes the all-pairs shape false there too (major) | `not_forall_schwartzWickReading_free`, `schwartz_allPairs_reading_false` added (pure kernel). "What it means" items 1, 5, 6, the module header and the receipt reworded: the all-pairs placeholder is false under both discriminating readings tested; retirement with content means removing the axiom and proving pairs one at a time; s920 makes matched pairs non-degenerate. The qualifier "while `OSTheory` stays collapsed" is now explained (collapse makes the failure total). The work item's title is corrected above. |
+| The Schwartz positive control never looks at the fields (minor) | `schwartzWickReading_zeroField` added; item 4 and the `schwartzWickReading_free` docstring now say the reading discriminates the mass, not the fields. |
+| A live-feed `connection` event overstated the Schwartz-layer result (minor) | Correction paragraph above, in the receipt, and a corrective live-feed event. |
+| The continuation claim did not cite continuity up to the real axis (minor) | `freeContinuedTwoPoint_continuousOn`, `freeContinuedTwoPoint_boundary_value` added; `continuousOn_correlation` and `correlation_boundary_value` cited by `#check`. |
+| The two compile-failure mutants are weak (minor) | Kept and labelled as sign and hypothesis sanity checks; the mutated claims are now refuted in the kernel by `flipped_positivity_false` and `not_forall_not_schwartzWickReading_free`. |
+
+No first-round theorem was weakened, dropped or restated.
 
 ## Reproduce
 
