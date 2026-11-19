@@ -90,31 +90,35 @@ Epochs are mixed: `τ_n` and `λ` are PDG 2024 values, both `|V_ud|` values are 
   (shown to lie in the boxes) the value is in `[0.97313, 0.97314]`, `[0.97560, 0.97561]`
   and `[0.97586, 0.97587]`, so the `TauBox` band's lower edge is within `0.00004` and its
   upper edge within `0.0001` of a value attained in the box, and the `JointRCTauBox`
-  band's upper edge within `0.00004`; `band_lower_edge_sharp` and `band_upper_edge_sharp` state that the band cannot
-  be narrowed to `[0.97314, 0.9757]` or `[0.9731, 0.97560]`, and
-  `jointRC_band_exceeds_tauBox_band` that `JointRCTauBox` does leave the `TauBox` band.
+  band's upper edge within `0.00004`; `band_lower_edge_sharp` and `band_upper_edge_sharp`
+  state that the band cannot be narrowed to `[0.97314, 0.9757]` or `[0.9731, 0.97560]`,
+  and `jointRC_band_exceeds_tauBox_band` that `JointRCTauBox` does leave the `TauBox` band.
   "Cannot be narrowed" means only to those corner brackets: the exact image of the box,
   about `[0.973139, 0.975606]` (a numerical corner recomputation that assumes
   monotonicity in each input, not proved in Lean; see `vudFromLifetime_mem_box`), is
-  itself narrower than the stated
-  4-decimal band `[0.9731, 0.9757]`.
+  itself narrower than the stated 4-decimal band `[0.9731, 0.9757]`.
 * `vudCentral_mem`: at the central inputs `|V_ud| ∈ [0.97437, 0.97438]`;
   `vudCentral_near_ckm_vud`: within `0.00003` of `ckm_vud.value = 0.97435`.
 * `ckmVudNeutronTest_consistent`: the global-fit interval `[0.97419, 0.97451]` lies inside
   `[0.9731, 0.9757]`; `ckm_vud_margin`: with more than `0.001` to spare on each side.
 * Control `vudDirect_mem_band`: the direct superallowed `0.97373 ± 0.00031`, i.e.
   `[0.97342, 0.97404]`, also lies inside `[0.9731, 0.9757]`.
-* Negative controls, each at the central values of the other inputs: dropping `RC` gives `[0.99362, 0.99363]`
-  (`vud_without_radiative_correction_mem`), the pre-2002 `|λ| = 1.2637` gives
-  `[0.98184, 0.98185]` (`vud_pre2002_gA_mem`), and the beam lifetime `887.7 s` gives
+* Negative controls, each at the central values of the other inputs: dropping `RC` gives
+  `[0.99362, 0.99363]` (`vud_without_radiative_correction_mem`), the pre-2002
+  `|λ| = 1.2637` gives `[0.98184, 0.98185]` (`vud_pre2002_gA_mem`), and the beam lifetime
+  `887.7 s` gives
   `[0.96925, 0.96926]` (`vud_from_beam_lifetime_mem`), all outside the band
   (`controls_miss_band`). `vud_below_band_of_tau_ge`: every `τ ≥ 885.45 s`, with `f`,
   `RC` and `λ` anywhere in the `JointRCTauBox` ranges (a hypothesis), gives
   `|V_ud| ≤ 0.9717`, below the band; `vud_below_band_of_beam_range` is its corollary for
   every `τ` at or above the beam's lower edge `887.7 − √(1.2² + 1.9²) s ≈ 885.4528 s`.
-  This is the tightest kernel bound in the module (about `0.000005` of room at the worst
-  corner, by the Python recheck), and `tau_threshold_sharp` shows the threshold cannot
-  be lowered to `885.44 s`.
+  Among the universally quantified enclosures (the `TauBox` and `JointRCTauBox` bands and
+  this threshold bound) it has the least room: about `0.000005` in `V` at the worst corner
+  `τ = 885.45 s`, against `0.000036` (`JointRCTauBox` upper edge), `0.000039` (`TauBox`
+  lower edge) and `0.000094` (`TauBox` upper edge), by the Python recheck. The 5-decimal
+  point brackets at single inputs (`vudCentral_mem` and the corner and control `_mem`
+  theorems) have less room, down to about `5e-7`. `tau_threshold_sharp` shows the
+  threshold cannot be lowered to `885.44 s`.
 
 ## What is not proved
 
@@ -134,8 +138,9 @@ Epochs are mixed: `τ_n` and `λ` are PDG 2024 values, both `|V_ud|` values are 
   wave-2 module).
 * The band is wide (`0.0026`, about 16 times the global-fit uncertainty `0.00016`), so
   `ckmVudNeutronTest_consistent` is a weak test: the direct superallowed value and the
-  global fit, which differ by `0.0006`, both lie inside the band. The controls show which inputs it can
-  discriminate: the radiative correction, the post-2002 `λ`, and bottle versus beam.
+  global fit, which differ by `0.0006`, both lie inside the band. The controls show which
+  inputs it can discriminate: the radiative correction, the post-2002 `λ`, and bottle
+  versus beam.
 * Independence of the inputs is cited, not checked: whether the PDG CKM global fit uses
   neutron data, and how the PDG `λ` average relates to `τ_n`, are not examined here.
 * `vud_below_band_of_beam_range` is a worst-case statement about the beam value and its

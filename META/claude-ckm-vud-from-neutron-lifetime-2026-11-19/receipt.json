@@ -8,8 +8,8 @@
  "files": [
   {
    "path": "PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean",
-   "sha256": "2cf9b6e401a45c9a020b8e2d9d30d601cd3d37723e51262c6ff608c7af0ac326",
-   "lines": 785
+   "sha256": "e7ff0a5fd112d4ce1b51d697c648e438f0660b651dc4001d07e7d35c0630cb75",
+   "lines": 790
   }
  ],
  "checks": [
@@ -52,6 +52,21 @@
    "command": "python3 exact-rational recheck of the repair-round margins (fractions.Fraction, K in [8611.2525, 8611.2527])",
    "exit_code": 0,
    "output_tail": "worst corner (1.6886, 0.03915, tau, -1.2741): tau=885.45 -> V=0.9716948 (V^2-0.9717^2 = -1.02e-5), tau=885.44 -> V=0.9717002 (V^2-0.9717^2 = +4.6e-7 at K=8611.2525); TauBox low corner 0.9731390 (room 0.0000390), TauBox high corner 0.9756060 (room 0.0000940), JointRC high corner 0.9758641 (room 0.0000359)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 PhysProof/Validation/ParticlePhysics/CKMVudFromNeutronLifetime.lean  [review round 2, with -Dweak.linter.mathlibStandardSet=true]",
+   "exit_code": 0,
+   "output_tail": "The output has no warning lines and no error lines (grep -cE 'warning|error' = 0; 26 lines, all #check output). Last lines:\nPhysProof.CKMVudNeutron.tau_threshold_sharp :\n  ¬∀ (f rc τ lam : ℝ),\n      f ∈ Set.Icc (16886 / 10000) (16888 / 10000) →\n        rc ∈ Set.Icc (3915 / 100000) (4014 / 100000) →\n          lam ∈ Set.Icc (-12767 / 10000) (-12741 / 10000) → 88544 / 100 ≤ τ → vudFromLifetime f rc τ lam ≤ 9717 / 10000"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ckm-vud-from-neutron-lifetime-2026-11-19 .scratch-work/AxiomsRound2.lean  [review round 2; the final module minus its closing `end`, plus #print axioms for all 41 guarded theorems and the defs vudFromLifetime, vudCentral; untracked scratch]",
+   "exit_code": 0,
+   "output_tail": "43 'depends on axioms' lines, all exactly [propext, Classical.choice, Quot.sound]; 0 sorryAx; no warning or error lines. Last lines:\n'PhysProof.CKMVudNeutron.tau_threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CKMVudNeutron.ckm_vud_from_neutron_lifetime_verdict' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  },
+  {
+   "command": "python3 -I .scratch-work/margins-round2.py  [review round 2; exact rationals (fractions.Fraction), K in [8611.2525, 8611.2527], square root in 40-digit Decimal]",
+   "exit_code": 0,
+   "output_tail": "Point brackets (least room to either edge): vud_without_radiative_correction_mem 5.1e-7, vud_pre2002_gA_mem 6.5e-7, vud_lowCorner_mem 9.9e-7, vudCentral_mem 1.34e-6, vud_from_beam_lifetime_mem 3.9e-6, vud_highCorner_mem 4.0e-6, vud_jointHighCorner_mem 4.1e-6. Universal statements: vud_below_band_of_tau_ge 5.24e-6, JointRCTauBox upper edge 3.59e-5, TauBox lower edge 3.90e-5, TauBox upper edge 9.40e-5."
   }
  ],
  "axioms": {
@@ -432,15 +447,36 @@
   "The beam control (vud_below_band_of_tau_ge and its corollary vud_below_band_of_beam_range) is a worst-case statement with f, RC and lambda restricted to the JointRCTauBox ranges as hypotheses; it says nothing outside those ranges, nor about which systematic causes the bottle-beam difference.",
   "\"Cannot be narrowed\" (band_lower_edge_sharp, band_upper_edge_sharp) means only to the corner brackets 0.97314 and 0.97560; the numerical image [0.973139, 0.975606] is itself narrower than the stated 4-decimal band [0.9731, 0.9757]."
  ],
- "uncertainty": "Low on the mathematics (every enclosure is exact rational arithmetic, checked by the kernel). Tightest kernel margin: vud_below_band_of_tau_ge, about 0.000005 in V at the worst corner tau = 885.45 s (0.9716948 vs 0.9717; tau_threshold_sharp shows 885.44 s fails). Among the bands: JointRCTauBox upper edge 0.000036 (0.9758641 vs 0.9759), then TauBox lower edge 0.000039 (0.9731390 vs 0.9731), then TauBox upper edge 0.000094. Margins are exact-rational Python recomputations; the kernel proves the enclosures, not the margins. The physical reading inherits the wave-2 module's cited inputs; the band's weight in the omnibus is the integrator's call.",
- "events_emitted": 13,
+ "uncertainty": "Low on the mathematics (every enclosure is exact rational arithmetic, checked by the kernel). Among the universally quantified enclosures (the TauBox and JointRCTauBox bands and the tau-threshold bound), the one with the least room is vud_below_band_of_tau_ge, about 0.000005 in V at the worst corner tau = 885.45 s (0.9716948 vs 0.9717; tau_threshold_sharp shows 885.44 s fails); next come the JointRCTauBox upper edge 0.000036 (0.9758641 vs 0.9759), the TauBox lower edge 0.000039 (0.9731390 vs 0.9731) and the TauBox upper edge 0.000094. The 5-decimal point brackets at single inputs have less room: vud_without_radiative_correction_mem about 5.1e-7, vud_pre2002_gA_mem 6.5e-7, vud_lowCorner_mem 9.9e-7, vudCentral_mem 1.3e-6, and vud_from_beam_lifetime_mem, vud_highCorner_mem, vud_jointHighCorner_mem about 3.9e-6 to 4.1e-6. Margins are exact-rational Python recomputations; the kernel proves the enclosures, not the margins. The physical reading inherits the wave-2 module's cited inputs; the band's weight in the omnibus is the integrator's call.",
+ "events_emitted": 16,
  "repair_round": {
   "review_findings_addressed": [
-   "claims/minor: receipt uncertainty named the TauBox lower edge (0.000039) as the tightest margin; corrected to vud_below_band_of_tau_ge (~0.000005), then JointRC upper (0.000036), then TauBox lower (0.000039).",
+   "claims/minor: receipt uncertainty named the TauBox lower edge (0.000039) as the tightest margin; corrected to: among the universally quantified enclosures (TauBox and JointRCTauBox bands, tau threshold) the least room is vud_below_band_of_tau_ge (~0.000005), then JointRC upper (0.000036), then TauBox lower (0.000039). [Scope added in review round 2: this repair-round text first said 'Tightest kernel margin' without that scope; the 5-decimal point brackets have less room, down to ~5e-7.]",
    "claims/minor: feed event 1831eab2 said every lifetime above 885.45 s gives V <= 0.9717 while the theorem assumed tau >= 885.4528 s and omitted the f/RC/lambda box; added vud_below_band_of_tau_ge (hypothesis 88545/100 <= tau, box ranges explicit) with vud_below_band_of_beam_range as its corollary, plus tau_threshold_sharp. The feed cannot be edited; repair events state the box condition.",
    "claims/minor: feed event f4615337 said both edges within 0.00004 (self-corrected in-feed); header now says \"cannot be narrowed\" refers only to the corner brackets at 5-decimal resolution."
   ],
   "statements_weakened": "none; vud_below_band_of_beam_range keeps its exact statement and is now proved as a corollary of the stronger threshold form.",
   "events": "3 repair-round events emitted (pivot vud_below_band_of_tau_ge 22:15:58, calibration vud_below_band_of_tau_ge 22:17:11, proved tau_threshold_sharp 22:18:14), all present untruncated in JOURNAL/activity.log; total 13 with the 10 from the first round. The proved event also triggered an automatic figure line (celebration_tau_threshold_sharp) that I did not emit myself and do not count."
+ },
+ "events_emitted_breakdown": "Measured in /home/mischa/projects/PhysProof/JOURNAL/events/1062 by investigation id claude-ckm-vud-from-neutron-lifetime-2026-11-19: 16 event files. 14 I emitted (10 first round, 3 repair round, 1 review round 2: b9c38103 discovery) and 2 automatic figure lines (aea8f0e1, 03218ab2) that the proved events triggered. The repair-round receipt reported 13, which excluded the figure lines.",
+ "review_round_2": {
+  "base_head": "bff0e269ae402bea8cfcda34db37bced6b86acdb",
+  "issues": [
+   {
+    "lens": "claims",
+    "severity": "minor",
+    "issue": "Wrong superlative: the module header called vud_below_band_of_tau_ge 'the tightest kernel bound in the module (about 0.000005 of room)', and the receipt said 'Tightest kernel margin: vud_below_band_of_tau_ge'. That holds only among the universally quantified statements; several point-bracket theorems have less room (down to ~5.1e-7). Commit bff0e269a's message and calibration event e610e355 carry the same implication.",
+    "fix": [
+     "Module header (the vud_below_band_of_tau_ge bullet under 'What is proved'): the superlative is now scoped to the universally quantified enclosures (TauBox and JointRCTauBox bands and the threshold bound), with the next three margins (0.000036, 0.000039, 0.000094), and states that the 5-decimal point brackets at single inputs (vudCentral_mem and the corner and control _mem theorems) have less room, down to about 5e-7.",
+     "Receipt: 'uncertainty' rewritten with the same scope and the point-bracket margins listed; repair_round.review_findings_addressed[0] scoped, with a note that the scope was added in this round.",
+     "Margins independently recomputed (python3 -I .scratch-work/margins-round2.py, exact rationals); they match the reviewer's numbers: 5.1e-7, 6.5e-7, 9.9e-7, 1.3e-6, 3.9e-6 to 4.1e-6 for the point brackets; 5.24e-6, 3.59e-5, 3.90e-5, 9.40e-5 for the universal statements.",
+     "Commit message correction: the pushed message of bff0e269a ('The tightest kernel bound is actually the beam bound') stays as pushed; read it as 'tightest among the band and threshold bounds'. The round-2 commit message states this.",
+     "Feed correction: event e610e355 cannot be edited; one discovery event b9c38103 (target vud_below_band_of_tau_ge, 488 characters, --plg-conf 90) scopes it to the universal bounds and lists the point-bracket margins."
+    ]
+   }
+  ],
+  "linter_fixes": "With -Dweak.linter.mathlibStandardSet=true the first check of this round reported 3 linter.style.longLine warnings, all in the module docstring (old lines 93, 107, 141, which precede `set_option linter.style.longLine false`). The earlier rounds' checks ran without that option and so did not report them. The three paragraphs are reflowed with identical wording; the final check output has no warning lines. The file's `set_option linter.style.longLine false` (present since 061dc95da, a pattern shared by other ParticlePhysics test modules) still covers the code below it; one line there (the beam_lower_edge_ge statement, 102 characters) is over 100 characters and is not reported; it is a theorem statement line and was left unchanged.",
+  "statements_changed": "none; only docstring prose changed (the scoped superlative and three reflowed paragraphs).",
+  "sorry": "none added (0 sorryAx in the #print axioms report)."
  }
 }
