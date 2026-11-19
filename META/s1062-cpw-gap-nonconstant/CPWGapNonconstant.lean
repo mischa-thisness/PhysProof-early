@@ -28,6 +28,8 @@ halting ⇒ gapped. This file proves three things about that axiom without using
    (`zeroDesc_finiteVolumeGap`), and `¬ hasSpectralGap` (`zeroDesc_not_hasSpectralGap`).
    For `L ≥ 1` the gap is 0 because the ground space is degenerate. It is not 0 because of
    the definition's `N < 2` or non-Hermitian fallback.
+   (At `L = 0` the in-tree gap is the fallback 0 for every description, the penalty one
+   included: `penaltyDesc_finiteVolumeGap_zero`. So the gapped claim needs `L ≥ 1`.)
 
 2. **The penalty interaction `|1⟩⟨1| ⊗ I` is gapped.** `penaltyDesc` has `d = 2`. Its
    interaction is the Hermitian 4×4 matrix `diag(0, 0, 1, 1)` in the in-tree row-major
@@ -44,7 +46,12 @@ halting ⇒ gapped. This file proves three things about that axiom without using
    * hence `1 ≤ finiteVolumeGap L` for **every** `L ≥ 1` (`penaltyDesc_finiteVolumeGap_ge_one`).
      This is the general case, not the stated fallback `L = 1, 2`. So `hasSpectralGap` holds
      with `Δ = 1`, `L₀ = 1` (`penaltyDesc_hasSpectralGap`).
-   * The bound is attained: `finiteVolumeGap 1 = 1` (`penaltyDesc_finiteVolumeGap_one`).
+   * The gap is computed exactly: `finiteVolumeGap 1 = 1` (`penaltyDesc_finiteVolumeGap_one`).
+     For every `L ≥ 2`, `finiteVolumeGap L = 2` (`penaltyDesc_finiteVolumeGap_eq_two`): each
+     site starts two distinct bonds (`two_bonds_fst`), and the single excitation at site 0 is
+     penalised by at most two (`penaltyCount_one_le_two`). This kernel-checks the s919
+     digest's hand value "gap = 2 for all L ≥ 2". The digest's diagonal formula
+     `H_L = 2 · (number of excited sites)` is not proved here; only the gap is.
    Together: `hasSpectralGap_takes_both_values`.
 
    The spectral step is a counting argument (`diagonal_unique_zero_gap`). For a Hermitian
@@ -487,19 +494,23 @@ theorem penaltyDesc_hermitian (L : ℕ) : (penaltyDesc.finiteVolumeHamiltonian L
 theorem penaltyCount_zero (L : ℕ) : penaltyCount L 0 = 0 := by
   simp [penaltyCount]
 
+/-- A nonzero configuration below `2 ^ (L * L)` has some site carrying digit 1. -/
+theorem exists_site_digit_one (L s : ℕ) (hs : s < 2 ^ (L * L)) (hs0 : s ≠ 0) :
+    ∃ k : Fin (L * L), s / 2 ^ k.val % 2 = 1 := by
+  by_contra h
+  simp only [not_exists] at h
+  apply hs0
+  apply eq_of_digits_eq 2 (by norm_num) (L * L) s 0 hs (Nat.two_pow_pos _)
+  intro j hj
+  have h1 : ¬ (s / 2 ^ j % 2 = 1) := h ⟨j, hj⟩
+  have h2 : s / 2 ^ j % 2 < 2 := Nat.mod_lt _ (by norm_num)
+  simp only [Nat.zero_div, Nat.zero_mod]
+  omega
+
 /-- Every configuration other than the all-0 one is penalised by at least one bond. -/
 theorem one_le_penaltyCount (L s : ℕ) (hs : s < 2 ^ (L * L)) (hs0 : s ≠ 0) :
     1 ≤ penaltyCount L s := by
-  obtain ⟨k, hk⟩ : ∃ k : Fin (L * L), s / 2 ^ k.val % 2 = 1 := by
-    by_contra h
-    simp only [not_exists] at h
-    apply hs0
-    apply eq_of_digits_eq 2 (by norm_num) (L * L) s 0 hs (Nat.two_pow_pos _)
-    intro j hj
-    have h1 : ¬ (s / 2 ^ j % 2 = 1) := h ⟨j, hj⟩
-    have h2 : s / 2 ^ j % 2 < 2 := Nat.mod_lt _ (by norm_num)
-    simp only [Nat.zero_div, Nat.zero_mod]
-    omega
+  obtain ⟨k, hk⟩ := exists_site_digit_one L s hs hs0
   obtain ⟨b, hb, hb1⟩ := exists_bond_fst L k
   unfold penaltyCount
   apply Finset.card_pos.mpr
@@ -549,6 +560,149 @@ theorem penaltyDesc_finiteVolumeGap_one : penaltyDesc.finiteVolumeGap 1 = 1 := b
     simp [penaltyCount, latticeBonds_one_eq]
   simp only [hc, Nat.cast_one] at hup
   linarith [hlow.1]
+
+/-! ### Exact value for `L ≥ 2` -/
+
+theorem pred_succ_mod (L kx : ℕ) (hL : 0 < L) (hx : kx < L) :
+    ((kx + L - 1) % L + 1) % L = kx := by
+  rcases Nat.eq_zero_or_pos kx with h0 | hpos
+  · subst h0
+    rw [Nat.mod_eq_of_lt (by omega : 0 + L - 1 < L)]
+    rw [show 0 + L - 1 + 1 = L by omega, Nat.mod_self]
+  · rw [show kx + L - 1 = (kx - 1) + L by omega, Nat.add_mod_right,
+      Nat.mod_eq_of_lt (by omega : kx - 1 < L), show kx - 1 + 1 = kx by omega,
+      Nat.mod_eq_of_lt hx]
+
+/-- For `L ≥ 2`, every site is the first site of two DISTINCT bonds of the in-tree torus
+(its horizontal bond and one vertical bond). -/
+theorem two_bonds_fst (L : ℕ) (hL : 2 ≤ L) (k : Fin (L * L)) :
+    ∃ b ∈ latticeBonds L, ∃ b' ∈ latticeBonds L, b ≠ b' ∧ b.1 = k ∧ b'.1 = k := by
+  have hL0 : L ≠ 0 := by omega
+  have hLpos : 0 < L := by omega
+  have hx : k.val / L < L := by rw [Nat.div_lt_iff_lt_mul hLpos]; exact k.isLt
+  have hy : k.val % L < L := Nat.mod_lt _ hLpos
+  have hx' : (k.val / L + L - 1) % L < L := Nat.mod_lt _ hLpos
+  unfold latticeBonds
+  rw [dite_eq_right hL0]
+  dsimp only
+  refine ⟨_, Finset.mem_union_left _ (Finset.mem_image_of_mem _
+    (Finset.mem_univ ((⟨k.val / L, hx⟩, ⟨k.val % L, hy⟩) : Fin L × Fin L))),
+    _, Finset.mem_union_right _ (Finset.mem_image_of_mem _
+    (Finset.mem_univ ((⟨(k.val / L + L - 1) % L, hx'⟩, ⟨k.val % L, hy⟩) : Fin L × Fin L))),
+    ?_, ?_, ?_⟩
+  · intro h
+    have h2 := congrArg (fun b => b.2.val) h
+    simp at h2
+    have hm := congrArg (· % L) h2
+    simp only [Nat.mul_add_mod', Nat.mod_mod] at hm
+    rw [Nat.add_mod, Nat.mod_eq_of_lt (show 1 < L by omega)] at hm
+    by_cases hlt : k.val % L + 1 < L
+    · rw [Nat.mod_eq_of_lt hlt] at hm; omega
+    · rw [show k.val % L + 1 = L by omega, Nat.mod_self] at hm; omega
+  · apply Fin.ext; simp [Nat.div_add_mod']
+  · apply Fin.ext
+    simp only
+    rw [pred_succ_mod L _ hLpos hx, Nat.div_add_mod']
+
+/-- For `L ≥ 2`, every configuration other than the all-0 one is penalised by at least two
+bonds. -/
+theorem two_le_penaltyCount (L s : ℕ) (hL : 2 ≤ L) (hs : s < 2 ^ (L * L)) (hs0 : s ≠ 0) :
+    2 ≤ penaltyCount L s := by
+  obtain ⟨k, hk⟩ := exists_site_digit_one L s hs hs0
+  obtain ⟨b, hb, b', hb', hne, h1, h1'⟩ := two_bonds_fst L hL k
+  have hsub : ({b, b'} : Finset _) ⊆
+      (latticeBonds L).filter (fun b => s / 2 ^ b.1.val % 2 = 1) := by
+    intro x hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl
+    · exact Finset.mem_filter.mpr ⟨hb, by rw [h1]; exact hk⟩
+    · exact Finset.mem_filter.mpr ⟨hb', by rw [h1']; exact hk⟩
+  have := Finset.card_le_card hsub
+  rwa [Finset.card_pair hne] at this
+
+theorem one_div_two_pow_mod_two (j : ℕ) : 1 / 2 ^ j % 2 = 1 ↔ j = 0 := by
+  constructor
+  · intro h
+    by_contra hj
+    have h2 : 2 ≤ 2 ^ j := by
+      calc 2 = 2 ^ 1 := by norm_num
+        _ ≤ 2 ^ j := Nat.pow_le_pow_right (by norm_num) (Nat.one_le_iff_ne_zero.mpr hj)
+    rw [Nat.div_eq_of_lt (by omega)] at h
+    simp at h
+  · rintro rfl; simp
+
+theorem card_filter_image_le_one {L : ℕ} (f : Fin L × Fin L → Fin (L * L) × Fin (L * L))
+    (hf : ∀ x y, (f x).1.val = 0 → (f y).1.val = 0 → x = y) :
+    ((Finset.univ.image f).filter (fun b => 1 / 2 ^ b.1.val % 2 = 1)).card ≤ 1 := by
+  apply Finset.card_le_one.mpr
+  intro a ha b hb
+  simp only [Finset.mem_filter, Finset.mem_image, Finset.mem_univ, true_and] at ha hb
+  obtain ⟨⟨x, rfl⟩, hpa⟩ := ha
+  obtain ⟨⟨y, rfl⟩, hpb⟩ := hb
+  rw [one_div_two_pow_mod_two] at hpa hpb
+  rw [hf x y hpa hpb]
+
+/-- The configuration with a single 1 at site 0 is penalised by at most two bonds: one
+horizontal and one vertical bond start at site 0. -/
+theorem penaltyCount_one_le_two (L : ℕ) : penaltyCount L 1 ≤ 2 := by
+  unfold penaltyCount latticeBonds
+  by_cases hL : L = 0
+  · subst hL; simp
+  have hLpos : 0 < L := Nat.pos_of_ne_zero hL
+  rw [dite_eq_right hL]
+  dsimp only
+  rw [Finset.filter_union]
+  refine (Finset.card_union_le _ _).trans ?_
+  refine (Nat.add_le_add (card_filter_image_le_one _ ?_) (card_filter_image_le_one _ ?_)).trans
+    (le_refl 2)
+  · rintro ⟨x1, y1⟩ ⟨x2, y2⟩ h1 h2
+    simp only at h1 h2
+    obtain ⟨hx1, hy1⟩ := Nat.eq_zero_of_add_eq_zero h1
+    obtain ⟨hx2, hy2⟩ := Nat.eq_zero_of_add_eq_zero h2
+    have hx1' : x1.val = 0 := (Nat.mul_eq_zero.mp hx1).resolve_right hL
+    have hx2' : x2.val = 0 := (Nat.mul_eq_zero.mp hx2).resolve_right hL
+    exact Prod.ext (Fin.ext (hx1'.trans hx2'.symm)) (Fin.ext (hy1.trans hy2.symm))
+  · rintro ⟨x1, y1⟩ ⟨x2, y2⟩ h1 h2
+    simp only at h1 h2
+    obtain ⟨hx1, hy1⟩ := Nat.eq_zero_of_add_eq_zero h1
+    obtain ⟨hx2, hy2⟩ := Nat.eq_zero_of_add_eq_zero h2
+    have hx1' : (x1.val + 1) % L = 0 := (Nat.mul_eq_zero.mp hx1).resolve_right hL
+    have hx2' : (x2.val + 1) % L = 0 := (Nat.mul_eq_zero.mp hx2).resolve_right hL
+    have e1 : x1.val + 1 = L := by
+      by_contra hne
+      rw [Nat.mod_eq_of_lt (by have := x1.isLt; omega)] at hx1'; omega
+    have e2 : x2.val + 1 = L := by
+      by_contra hne
+      rw [Nat.mod_eq_of_lt (by have := x2.isLt; omega)] at hx2'; omega
+    exact Prod.ext (Fin.ext (show x1.val = x2.val by omega)) (Fin.ext (hy1.trans hy2.symm))
+
+/-- For `L ≥ 2` the in-tree gap of the penalty interaction is exactly 2. -/
+theorem penaltyDesc_finiteVolumeGap_eq_two (L : ℕ) (hL : 2 ≤ L) :
+    penaltyDesc.finiteVolumeGap L = 2 := by
+  have hL1 : 1 ≤ L := by omega
+  have hN := two_le_penaltyDesc_dim L hL1
+  have hH := penaltyDesc_hermitian L
+  apply le_antisymm
+  · rw [finiteVolumeGap_eq_of_hermitian penaltyDesc L hN hH]
+    have hup := diagonal_second_le hN (fun s => penaltyCount L s.val) ⟨0, by omega⟩
+      ⟨1, by omega⟩ (by simp [Fin.ext_iff]) (penaltyCount_zero L) hH
+      (penaltyDesc_finiteVolumeHamiltonian L)
+      ⟨penaltyDesc.localDim ^ (L * L) - 1, by rw [Fintype.card_fin]; omega⟩
+      ⟨penaltyDesc.localDim ^ (L * L) - 2, by rw [Fintype.card_fin]; omega⟩ rfl rfl
+    have hlow := diagonal_unique_zero_gap hN (fun s => penaltyCount L s.val) ⟨0, by omega⟩ 1
+      le_rfl (penaltyCount_zero L)
+      (fun s hs => one_le_penaltyCount L s.val s.isLt (fun h => hs (Fin.ext h))) hH
+      (penaltyDesc_finiteVolumeHamiltonian L)
+      ⟨penaltyDesc.localDim ^ (L * L) - 1, by rw [Fintype.card_fin]; omega⟩
+      ⟨penaltyDesc.localDim ^ (L * L) - 2, by rw [Fintype.card_fin]; omega⟩ rfl rfl
+    have hc : (penaltyCount L 1 : ℝ) ≤ 2 := by exact_mod_cast penaltyCount_one_le_two L
+    simp only at hup
+    linarith [hlow.1]
+  · have h := finiteVolumeGap_ge_of_diagonal penaltyDesc L hN (fun s => penaltyCount L s.val)
+      ⟨0, by omega⟩ 2 (by norm_num) (penaltyCount_zero L)
+      (fun s hs => two_le_penaltyCount L s.val hL s.isLt (fun h => hs (Fin.ext h)))
+      hH (penaltyDesc_finiteVolumeHamiltonian L)
+    simpa using h
 
 /-- **Targets 1 + 2.** The in-tree gap predicate takes both values. -/
 theorem hasSpectralGap_takes_both_values :
@@ -815,12 +969,20 @@ assert_pure_kernel penaltyCount
 assert_pure_kernel penaltyDesc_finiteVolumeHamiltonian
 assert_pure_kernel penaltyDesc_hermitian
 assert_pure_kernel penaltyCount_zero
+assert_pure_kernel exists_site_digit_one
 assert_pure_kernel one_le_penaltyCount
 assert_pure_kernel two_le_penaltyDesc_dim
 assert_pure_kernel penaltyDesc_finiteVolumeGap_ge_one
 assert_pure_kernel penaltyDesc_hasSpectralGap
 assert_pure_kernel latticeBonds_one_eq
 assert_pure_kernel penaltyDesc_finiteVolumeGap_one
+assert_pure_kernel pred_succ_mod
+assert_pure_kernel two_bonds_fst
+assert_pure_kernel two_le_penaltyCount
+assert_pure_kernel one_div_two_pow_mod_two
+assert_pure_kernel card_filter_image_le_one
+assert_pure_kernel penaltyCount_one_le_two
+assert_pure_kernel penaltyDesc_finiteVolumeGap_eq_two
 assert_pure_kernel hasSpectralGap_takes_both_values
 assert_pure_kernel exists_halting_code
 assert_pure_kernel exists_nonhalting_code
@@ -872,12 +1034,20 @@ end PhysProof.S1062CPWGap
 #print axioms PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeHamiltonian
 #print axioms PhysProof.S1062CPWGap.penaltyDesc_hermitian
 #print axioms PhysProof.S1062CPWGap.penaltyCount_zero
+#print axioms PhysProof.S1062CPWGap.exists_site_digit_one
 #print axioms PhysProof.S1062CPWGap.one_le_penaltyCount
 #print axioms PhysProof.S1062CPWGap.two_le_penaltyDesc_dim
 #print axioms PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_ge_one
 #print axioms PhysProof.S1062CPWGap.penaltyDesc_hasSpectralGap
 #print axioms PhysProof.S1062CPWGap.latticeBonds_one_eq
 #print axioms PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_one
+#print axioms PhysProof.S1062CPWGap.pred_succ_mod
+#print axioms PhysProof.S1062CPWGap.two_bonds_fst
+#print axioms PhysProof.S1062CPWGap.two_le_penaltyCount
+#print axioms PhysProof.S1062CPWGap.one_div_two_pow_mod_two
+#print axioms PhysProof.S1062CPWGap.card_filter_image_le_one
+#print axioms PhysProof.S1062CPWGap.penaltyCount_one_le_two
+#print axioms PhysProof.S1062CPWGap.penaltyDesc_finiteVolumeGap_eq_two
 #print axioms PhysProof.S1062CPWGap.hasSpectralGap_takes_both_values
 #print axioms PhysProof.S1062CPWGap.exists_halting_code
 #print axioms PhysProof.S1062CPWGap.exists_nonhalting_code
