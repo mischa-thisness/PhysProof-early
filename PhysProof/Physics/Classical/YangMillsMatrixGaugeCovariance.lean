@@ -468,6 +468,28 @@ theorem unitaryGaugeTransform_const (g₀ : 𝔸) (M : Fin 4 → 𝔸) :
   funext x μ
   simp
 
+/-- **Mutant transformation** with the sign of the inhomogeneous term flipped,
+`A''_μ = g A_μ g† + (∂_μ g) g†`. It is still a `GaugeField` (same smoothness proof as
+`unitaryGaugeTransform`); `wrongSign_not_covariant` shows it is not covariant. -/
+def wrongSignGaugeTransform (g : (Fin 4 → ℝ) → 𝔸) (hg : ContDiff ℝ ⊤ g)
+    (A : GaugeField 𝔸) : GaugeField 𝔸 where
+  toFun := fun x μ => g x * A.toFun x μ * star (g x) +
+    fderiv ℝ g x (Pi.single μ 1) * star (g x)
+  smooth := by
+    have hA : ∀ μ : Fin 4, ContDiff ℝ ⊤ (fun y => A.toFun y μ) := fun μ =>
+      (contDiff_apply ℝ (fun _ : Fin 4 => 𝔸) μ).comp A.smooth
+    have hs : ContDiff ℝ ⊤ (fun y => star (g y)) :=
+      (starL' ℝ : 𝔸 ≃L[ℝ] 𝔸).contDiff.comp hg
+    have hG : ∀ μ : Fin 4, ContDiff ℝ ⊤ (fun y => fderiv ℝ g y (Pi.single μ 1)) :=
+      fun μ => (hg.fderiv_right le_top).clm_apply contDiff_const
+    exact contDiff_pi.2 fun μ =>
+      ((hg.mul (hA μ)).mul hs).add ((hG μ).mul hs)
+
+theorem wrongSignGaugeTransform_toFun (g : (Fin 4 → ℝ) → 𝔸) (hg : ContDiff ℝ ⊤ g)
+    (A : GaugeField 𝔸) (x : Fin 4 → ℝ) (μ : Fin 4) :
+    (wrongSignGaugeTransform g hg A).toFun x μ =
+      g x * A.toFun x μ * star (g x) + fderiv ℝ g x (Pi.single μ 1) * star (g x) := rfl
+
 end ConstantFields
 
 section SU2Controls
@@ -543,7 +565,7 @@ def twoId : Matrix (Fin 2) (Fin 2) ℂ := !![2, 0; 0, 2]
 
 theorem star_twoId : star twoId = twoId := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [twoId, Matrix.star_apply, map_ofNat]
+  fin_cases i <;> fin_cases j <;> simp [twoId, Matrix.star_apply]
 
 theorem twoId_not_mem_unitaryGroup : twoId ∉ Matrix.unitaryGroup (Fin 2) ℂ := by
   rw [Matrix.mem_unitaryGroup_iff, star_twoId]
@@ -567,12 +589,44 @@ theorem not_covariant_without_unitarity :
   ring_nf at h01
   norm_num [Complex.ext_iff] at h01
 
-/-- **Mutant: flip the sign of the inhomogeneous term.** With `A' = g A g† + (∂g) g†`
-the product-rule expansion of `F[A']` no longer reduces to `g F g†`: at `g = g† = 1`,
-`A = 0`, `∂_μ g = iσ_x`, `∂_ν g = iσ_y` (an anti-Hermitian pair, so admissible
-derivatives of a unitary path through `1`), the wrong-sign combination is
-`2 [iσ_x, iσ_y] = −4iσ_z ≠ 0`. This refutes the algebraic core with the sign flipped;
-it is not a statement about a particular `x`-dependent gauge function. -/
+/-- The values behind `not_covariant_without_unitarity`: for `g = 2 · 1`,
+`F'_{01} = 16 F_{01}` and `g F_{01} gᴴ = 4 F_{01}`. -/
+theorem twoId_transform_values (x : Fin 4 → ℝ) :
+    fieldStrength ringBracket (matrixGaugeTransform (fun _ => twoId) contDiff_const su2Field)
+        x 0 1 = (16 : ℂ) • fieldStrength ringBracket su2Field x 0 1 ∧
+      twoId * fieldStrength ringBracket su2Field x 0 1 * twoIdᴴ =
+        (4 : ℂ) • fieldStrength ringBracket su2Field x 0 1 := by
+  rw [fieldStrength_su2Field]
+  unfold matrixGaugeTransform su2Field
+  rw [unitaryGaugeTransform_const, fieldStrength_const, ← Matrix.star_eq_conjTranspose,
+    star_twoId]
+  constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+    simp [ringBracket, twoId, isx, isz, Matrix.mul_apply, Fin.sum_univ_two] <;> ring_nf <;>
+    simp [Complex.I_sq]
+
+/-- The left side of `fieldStrength_conj_core` with the sign of every inhomogeneous term
+flipped, i.e. the product-rule expansion of `F[A'']` for `A'' = g A h + (∂g) h`. -/
+def wrongSignCore {R : Type*} [Ring R] (g h a b da db Gμ Gν S : R) : R :=
+  (g * b * (-(h * Gμ * h)) + (g * db + Gμ * b) * h + (Gν * (-(h * Gμ * h)) + S * h)) -
+    (g * a * (-(h * Gν * h)) + (g * da + Gν * a) * h + (Gμ * (-(h * Gν * h)) + S * h)) +
+    ((g * a * h + Gμ * h) * (g * b * h + Gν * h) - (g * b * h + Gν * h) * (g * a * h + Gμ * h))
+
+/-- Value of the wrong-sign expansion at `g = h = 1`, `A = 0`, `S = 0`,
+`∂_μ g = iσ_x`, `∂_ν g = iσ_y`: it is `2 [iσ_x, iσ_y] = −4iσ_z`. -/
+theorem wrongSignCore_value :
+    wrongSignCore (1 : Matrix (Fin 2) (Fin 2) ℂ) 1 0 0 0 0 isx isy 0 =
+      !![-4 * Complex.I, 0; 0, 4 * Complex.I] := by
+  unfold wrongSignCore
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [isx, isy] <;> ring_nf
+
+/-- **Mutant: flip the sign of the inhomogeneous term (algebraic core).** With
+`A'' = g A g† + (∂g) g†` the product-rule expansion of `F[A'']` no longer reduces to
+`g F g†`: at `g = g† = 1`, `A = 0`, `∂_μ g = iσ_x`, `∂_ν g = iσ_y` (an anti-Hermitian
+pair, as derivatives of a unitary path through `1` must be) it is
+`2 [iσ_x, iσ_y] = −4iσ_z ≠ 0` (`wrongSignCore_value`). The function-level counterpart,
+with an `x`-dependent `SU(2)` gauge function and the in-tree `covariantDerivative`, is
+`wrongSign_not_covariant`. -/
 theorem sign_mutant_core_fails :
     ∃ g h a b da db Gμ Gν S : Matrix (Fin 2) (Fin 2) ℂ, h * g = 1 ∧
       (g * b * (-(h * Gμ * h)) + (g * db + Gμ * b) * h + (Gν * (-(h * Gμ * h)) + S * h)) -
@@ -581,10 +635,118 @@ theorem sign_mutant_core_fails :
           (g * b * h + Gν * h) * (g * a * h + Gμ * h)) ≠
       g * (db - da + (a * b - b * a)) * h := by
   refine ⟨1, 1, 0, 0, 0, 0, isx, isy, 0, one_mul 1, ?_⟩
+  change wrongSignCore (1 : Matrix (Fin 2) (Fin 2) ℂ) 1 0 0 0 0 isx isy 0 ≠ _
+  rw [wrongSignCore_value]
   intro h
   have h00 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 0) h
-  simp [isx, isy, Matrix.mul_apply] at h00
   norm_num [Complex.ext_iff] at h00
+
+/-! ### An `x`-dependent `SU(2)` gauge function -/
+
+/-- The rotating frame `g(x) = cos x₀ · 1 + sin x₀ · iσ_z = diag(e^{ix₀}, e^{−ix₀})`. -/
+def rotFrame (x : Fin 4 → ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  Real.cos (x 0) • (1 : Matrix (Fin 2) (Fin 2) ℂ) + Real.sin (x 0) • isz
+
+/-- `rotFrame` is analytic (`ContDiff ℝ ⊤`, the order `GaugeField` demands). -/
+theorem rotFrame_contDiff : ContDiff ℝ ⊤ rotFrame :=
+  ((Real.contDiff_cos.comp (contDiff_apply ℝ (fun _ : Fin 4 => ℝ) 0)).smul contDiff_const).add
+    ((Real.contDiff_sin.comp (contDiff_apply ℝ (fun _ : Fin 4 => ℝ) 0)).smul contDiff_const)
+
+/-- `rotFrame x ∈ SU(2)` for every `x`. -/
+theorem rotFrame_mem_specialUnitaryGroup (x : Fin 4 → ℝ) :
+    rotFrame x ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+  rw [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff]
+  have h := Real.cos_sq_add_sin_sq (x 0)
+  unfold rotFrame
+  generalize Real.cos (x 0) = c at h ⊢
+  generalize Real.sin (x 0) = s at h ⊢
+  refine ⟨?_, ?_⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [isz, Matrix.mul_apply, Fin.sum_univ_two, Matrix.star_apply, Complex.ext_iff]
+    all_goals exact ⟨by linear_combination h, by ring⟩
+  · simp [isz, Matrix.det_fin_two, Complex.ext_iff]
+    constructor <;> nlinarith [h]
+
+theorem rotFrame_mem_unitaryGroup (x : Fin 4 → ℝ) :
+    rotFrame x ∈ Matrix.unitaryGroup (Fin 2) ℂ :=
+  (Matrix.mem_specialUnitaryGroup_iff.1 (rotFrame_mem_specialUnitaryGroup x)).1
+
+theorem rotFrame_zero : rotFrame 0 = 1 := by
+  simp [rotFrame]
+
+/-- `rotFrame` is not constant: `g(0) = 1` but `g(π/2, …) = iσ_z`. -/
+theorem rotFrame_nonconstant : rotFrame 0 ≠ rotFrame (fun _ => Real.pi / 2) := by
+  intro h
+  have h00 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 0) h
+  simp [rotFrame, isz, Complex.ext_iff] at h00
+
+/-- `∂_0 g(0) = iσ_z` for the rotating frame. -/
+theorem fderiv_rotFrame_zero : fderiv ℝ rotFrame 0 (Pi.single 0 1) = isz := by
+  have hc : HasFDerivAt (fun y : Fin 4 → ℝ => Real.cos (y 0))
+      (-(Real.sin ((0 : Fin 4 → ℝ) 0)) •
+        (ContinuousLinearMap.proj 0 : (Fin 4 → ℝ) →L[ℝ] ℝ)) 0 :=
+    (Real.hasDerivAt_cos _).comp_hasFDerivAt (0 : Fin 4 → ℝ) (hasFDerivAt_apply 0 0)
+  have hs : HasFDerivAt (fun y : Fin 4 → ℝ => Real.sin (y 0))
+      (Real.cos ((0 : Fin 4 → ℝ) 0) •
+        (ContinuousLinearMap.proj 0 : (Fin 4 → ℝ) →L[ℝ] ℝ)) 0 :=
+    (Real.hasDerivAt_sin _).comp_hasFDerivAt (0 : Fin 4 → ℝ) (hasFDerivAt_apply 0 0)
+  have h := (hc.smul_const (1 : Matrix (Fin 2) (Fin 2) ℂ)).add (hs.smul_const isz)
+  rw [show rotFrame = (fun y : Fin 4 → ℝ => Real.cos (y 0) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) +
+    (fun y => Real.sin (y 0) • isz) from rfl, h.fderiv]
+  simp
+
+/-- **Instantiation with an `x`-dependent gauge.** The covariance law at the rotating
+frame, for every gauge field. -/
+theorem fieldStrength_rotFrame (A : GaugeField (Matrix (Fin 2) (Fin 2) ℂ))
+    (x : Fin 4 → ℝ) (μ ν : Fin 4) :
+    fieldStrength ringBracket (matrixGaugeTransform rotFrame rotFrame_contDiff A) x μ ν =
+      rotFrame x * fieldStrength ringBracket A x μ ν * (rotFrame x)ᴴ :=
+  fieldStrength_matrixGaugeTransform rotFrame_contDiff rotFrame_mem_unitaryGroup A x μ ν
+
+/-- With the correct sign, the `x`-dependent rotation `ω' = g (iσ_x) g†` of the
+constant adjoint field `iσ_x` is covariantly constant for the transformed trivial
+connection: `D_{A'} ω' (0)_0 = g (D_0 iσ_x) g† = 0`. -/
+theorem covariantDerivative_rotFrame_zero :
+    covariantDerivative ringBracket
+        (matrixGaugeTransform rotFrame rotFrame_contDiff (constGaugeField 0))
+        (fun y => rotFrame y * isx * (rotFrame y)ᴴ) 0 0 = 0 := by
+  rw [show (fun y => rotFrame y * isx * (rotFrame y)ᴴ) =
+      (fun y => rotFrame y * (fun _ => isx) y * (rotFrame y)ᴴ) from rfl,
+    covariantDerivative_matrixGauge rotFrame_contDiff rotFrame_mem_unitaryGroup _
+      (differentiableAt_const isx)]
+  simp [covariantDerivative, constGaugeField, ringBracket]
+
+/-- **Mutant: flip the sign of the inhomogeneous term (function level).** For the
+`x`-dependent `SU(2)` frame `rotFrame` and the trivial connection, the wrong-sign
+transform `A'' = g A g† + (∂g) g†` gives
+`D_{A''} (g iσ_x g†)(0)_0 = 2 [iσ_z, iσ_x] = !![0, -4; 4, 0]`. -/
+theorem wrongSign_covariantDerivative_value :
+    covariantDerivative ringBracket
+        (wrongSignGaugeTransform rotFrame rotFrame_contDiff (constGaugeField 0))
+        (fun y => rotFrame y * isx * star (rotFrame y)) 0 0 = !![0, -4; 4, 0] := by
+  simp only [covariantDerivative]
+  rw [show (fun y => rotFrame y * isx * star (rotFrame y)) =
+      (fun y => rotFrame y * (fun _ => isx) y * star (rotFrame y)) from rfl,
+    fderiv_conj_apply rotFrame_contDiff rotFrame_mem_unitaryGroup
+      (differentiableAt_const isx), wrongSignGaugeTransform_toFun, rotFrame_zero,
+    fderiv_rotFrame_zero]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [constGaugeField, ringBracket, isx, isz] <;> ring_nf
+
+/-- **Mutant: flip the sign (function level), conclusion.** The wrong-sign transform is not
+covariant: `D_{A''}(g ω g†)(0)_0 ≠ g(0) (D_0 ω)(0)_0 g(0)† (= 0)` for `ω = iσ_x`,
+`A = 0` and the `x`-dependent `SU(2)` gauge `rotFrame`. -/
+theorem wrongSign_not_covariant :
+    covariantDerivative ringBracket
+        (wrongSignGaugeTransform rotFrame rotFrame_contDiff (constGaugeField 0))
+        (fun y => rotFrame y * isx * star (rotFrame y)) 0 0 ≠
+      rotFrame 0 * covariantDerivative ringBracket (constGaugeField 0) (fun _ => isx) 0 0 *
+        star (rotFrame 0) := by
+  rw [wrongSign_covariantDerivative_value]
+  intro h
+  have h01 := congrArg (fun M : Matrix (Fin 2) (Fin 2) ℂ => M 0 1) h
+  simp [covariantDerivative, constGaugeField, ringBracket] at h01
 
 end SU2Controls
 
