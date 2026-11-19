@@ -1,0 +1,257 @@
+{
+ "task": "claude-gut-beta-coefficients-from-field-content-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/gut-beta-coefficients-from-field-content-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Physics/GUT/BetaCoefficientsFromContent.lean",
+   "sha256": "6bd3e062fce7792abfbf388127eb93b9af1f5855ce102053c2d14fe9c9729128",
+   "lines": 497
+  },
+  {
+   "path": "META/claude-gut-beta-coefficients-from-field-content-2026-11-19/BetaFromContentValidationTies.lean",
+   "sha256": "10bee3a37923e67b22eb755db6b101b292838fdf8c2b97956607257dddef77d4",
+   "lines": 94
+  },
+  {
+   "path": "META/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean",
+   "sha256": "b2d3b3c0b6ed9532d01d677ff21b34809493980e20f5d3e2f91a7cd8b213ee88",
+   "lines": 61
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gut-beta-coefficients-from-field-content-2026-11-19 PhysProof/Physics/GUT/BetaCoefficientsFromContent.lean --olean",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings; 9 #print axioms all [propext, Classical.choice, Quot.sound]; 14/14 assert_pure_kernel pass; last lines:\n'PhysProof.BetaFromContent.smBetaFromContent_eq_betaCoeff_SM' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.BetaFromContent.mssmBetaFromContent_eq_betaCoeff_MSSM' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.BetaFromContent.b3_asymptoticallyFree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.BetaFromContent.beta_controls' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gut-beta-coefficients-from-field-content-2026-11-19 META/claude-gut-beta-coefficients-from-field-content-2026-11-19/BetaFromContentValidationTies.lean",
+   "exit_code": 0,
+   "output_tail": "0 errors, 0 warnings (against the module olean from the previous command); 3/3 assert_pure_kernel pass; last lines:\n'PhysProof.BetaFromContentTies.pureGauge_eq_betaCoefficient_SUN' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.BetaFromContentTies.content_unification_asymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gut-beta-coefficients-from-field-content-2026-11-19 META/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean",
+   "exit_code": 1,
+   "output_tail": "expected failure: 7 errors, each `unsolved goals ... ⊢ False`, 0 warnings; first lines:\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:17:42: error: unsolved goals\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:23:84: error: unsolved goals\n⊢ False\nMETA/claude-gut-beta-coefficients-from-field-content-2026-11-19/mutant_controls.lean:29:85: error: unsolved goals\ncase pos\na b : Fin 8\nh✝ : a = b"
+  }
+ ],
+ "axioms": {
+  "PhysProof.BetaFromContent.su3Factors_from_generators": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BetaFromContent.su2Factors_from_generators": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BetaFromContent.generation_traces": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BetaFromContent.gut_normalization_and_weinberg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BetaFromContent.weinbergAngle_running_eq_content": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BetaFromContent.smBetaFromContent_eq_betaCoeff_SM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BetaFromContent.mssmBetaFromContent_eq_betaCoeff_MSSM": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BetaFromContent.b3_asymptoticallyFree_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BetaFromContent.beta_controls": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BetaFromContentTies.b3_eq_qcd_w9_beta0": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BetaFromContentTies.pureGauge_eq_betaCoefficient_SUN": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.BetaFromContentTies.content_unification_asymmetry": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "assert_pure_kernel": {
+  "module": [
+   "nonAbelianB_supermultiplet",
+   "su3Factors_from_generators",
+   "su2Factors_from_generators",
+   "content_dims",
+   "generation_traces",
+   "neutrinoR_contributes_nothing",
+   "gut_normalization_and_weinberg",
+   "weinbergAngle_running_eq_content",
+   "smBetaFromContent_formula",
+   "smBetaFromContent_eq_betaCoeff_SM",
+   "mssmBetaFromContent_formula",
+   "mssmBetaFromContent_eq_betaCoeff_MSSM",
+   "b3_asymptoticallyFree_iff",
+   "beta_controls"
+  ],
+  "meta_ties": [
+   "b3_eq_qcd_w9_beta0",
+   "pureGauge_eq_betaCoefficient_SUN",
+   "content_unification_asymmetry"
+  ]
+ },
+ "controls": [
+  {
+   "name": "M1_dirac_weight_on_weyl_sums",
+   "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
+   "expected": "fails because the mutated claim is false: Dirac coefficient 4/3 applied to Weyl index sums claimed to give betaCoeff_SM.b3 = 7; it gives 3",
+   "observed": "error: unsolved goals; ⊢ False"
+  },
+  {
+   "name": "M2_drop_three_fifths",
+   "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
+   "expected": "fails because the mutated claim is false: b1 without the 3/5 claimed equal to betaCoeff_SM.b1 = -41/10; it is -41/6",
+   "observed": "error: unsolved goals; ⊢ False"
+  },
+  {
+   "name": "M3_trace_norm_t_equals_one",
+   "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
+   "expected": "fails because the mutated claim is false: tr(T_a T_b) = delta_ab (t = 1) claimed for colorGen; true value 1/2",
+   "observed": "error: unsolved goals; case pos | a b : Fin 8 | h✝ : a = b | ⊢ False"
+  },
+  {
+   "name": "M4_nine_generations_af",
+   "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
+   "expected": "fails because the mutated claim is false: 0 < b3 claimed at nGen = 9; b3 = -1",
+   "observed": "error: unsolved goals; ⊢ False"
+  },
+  {
+   "name": "M5_higgs_Y_equals_one",
+   "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
+   "expected": "fails because the mutated claim is false: Higgs with Y = 1 (Y = 2(Q - T3) convention) while fermions keep Q = T3 + Y, claimed to give -41/10; gives -22/5",
+   "observed": "error: unsolved goals; ⊢ False"
+  },
+  {
+   "name": "M6_three_fifths_on_higgs",
+   "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
+   "expected": "fails because the mutated claim is false: sum T3^2 / sum Y^2 = 3/5 claimed on the Higgs doublet alone; it is 1",
+   "observed": "error: unsolved goals; ⊢ False"
+  },
+  {
+   "name": "M7_mssm_one_higgs_doublet",
+   "kind": "mutant (must fail to elaborate), META/.../mutant_controls.lean",
+   "expected": "fails because the mutated claim is false: MSSM b2 with one Higgs doublet claimed = -1; it is -1/2",
+   "observed": "NOT FOUND"
+  },
+  {
+   "name": "beta_controls",
+   "kind": "proved in-module control theorem",
+   "expected": "no Higgs b2 = 10/3; no 3/5 b1 = -41/6 and != betaCoeff_SM.b1; Dirac-weighted Weyl sum b3 = 3; four generations b3 = 17/3; T3^2/Y^2 ratio 1 on Higgs, 9 on quark doublet",
+   "observed": "proved; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "su3Factors_from_generators / su2Factors_from_generators (forward direction)",
+   "kind": "uniqueness: any other (c, t) violates the generator identities",
+   "expected": "only (t, c) = (1/2, 3) for SU(3) and (1/2, 2) for SU(2)",
+   "observed": "proved as iff for all complex c, t; axioms [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "name": "content_dims",
+   "kind": "guard on the if-else index functions",
+   "expected": "every SMFieldType has colour dim 1 or 3 and isospin dim 1 or 2",
+   "observed": "proved by cases"
+  }
+ ],
+ "declarations": [
+  "nonAbelianB",
+  "nonAbelianB_supermultiplet",
+  "GaugeFactors",
+  "su3Factors",
+  "su2Factors",
+  "su3Factors_from_generators",
+  "su2Factors_from_generators",
+  "Multiplet",
+  "ofField",
+  "higgs",
+  "su3Index",
+  "su2Index",
+  "ySq",
+  "qSq",
+  "content_dims",
+  "generation_traces",
+  "neutrinoR_contributes_nothing",
+  "gutNormalization",
+  "weinbergFromContent",
+  "gut_normalization_and_weinberg",
+  "weinbergAngle_running_eq_content",
+  "smBetaFromContent",
+  "mssmBetaFromContent",
+  "smBetaFromContent_formula",
+  "smBetaFromContent_eq_betaCoeff_SM",
+  "mssmBetaFromContent_formula",
+  "mssmBetaFromContent_eq_betaCoeff_MSSM",
+  "b3_asymptoticallyFree_iff",
+  "beta_controls"
+ ],
+ "declarations_count": 29,
+ "declaration_cap": 30,
+ "meta_tie_declarations_not_in_build": [
+  "b3_eq_qcd_w9_beta0",
+  "pureGauge_eq_betaCoefficient_SUN",
+  "content_unification_asymmetry"
+ ],
+ "root_import": "PhysProof.Physics.GUT.BetaCoefficientsFromContent",
+ "imports_note": "Imports PhysProof.Physics.GUT.CouplingUnification (which imports Mathlib and StandardModelGroup), PhysProof.Physics.QFT.SU3ColorFactors and PhysProof.Util.AssertPureKernel; no whole `import Mathlib` in the new file. Physics/GUT -> Physics/QFT is the lateral edge the scouts named; check-architecture-layers.py was not run by this worker.",
+ "targets": {
+  "one-loop formulas as cited defs (tree sign convention)": "nonAbelianB (cited; abelian = same formula with C2 = 0 and k Y^2); SUSY form derived as nonAbelianB_supermultiplet rather than a second cited def",
+  "group inputs tied to SU3ColorFactors": "su3Factors_from_generators (su3_trace_normalization, su3_adjoint_casimir), su2Factors_from_generators (su2_trace_normalization, su2_adjoint_casimir), as iff uniqueness statements",
+  "sums over SMFieldType with nGen, nH": "smBetaFromContent, generation_traces, smBetaFromContent_formula (all nGen, nH)",
+  "smBetaFromContent 3 1 = betaCoeff_SM; mssmBetaFromContent 3 = betaCoeff_MSSM; neutrinoR_contributes_nothing": "proved",
+  "gutNormalization = 3/5; sin^2 = 3/8 = weinbergAngle_GUT": "gut_normalization_and_weinberg (+ 3/5 on the 5bar and 10 subsets), weinbergAngle_running_eq_content",
+  "controls": "beta_controls, b3_asymptoticallyFree_iff (all nGen, nH), 7 failing mutants",
+  "QCDTest and GUTTest ties in a compiled META file": "BetaFromContentValidationTies.lean: b3_eq_qcd_w9_beta0, pureGauge_eq_betaCoefficient_SUN, content_unification_asymmetry",
+  "hard cap 30 declarations": "29 declarations in the module (META tie file: 3 theorems, outside the build)"
+ },
+ "limitations": [
+  "The one-loop formula b = 11/3 C2 - 2/3 S_Weyl - 1/3 S_complex-scalar is cited (Gross-Wilczek, Politzer 1973; Machacek-Vaughn 1983), not derived; no loop integral, no renormalisation, no two-loop or threshold terms.",
+  "T(adjoint) = C_A, used to count gauginos in the MSSM, is cited.",
+  "gutNormalization = sum T3^2 / sum Y^2 rests on the cited equal-normalisation condition for generators of a simple group; weinbergFromContent = tr T3^2 / tr Q^2 is the cited Georgi-Glashow tree-level relation. No SU(5) representation is constructed; the 5bar and 10 subsets are named by SM fields.",
+  "su3Index and su2Index give T_F for dimension 3 (resp. 2) and 0 otherwise: the Dynkin index only for the dimensions in this content (content_dims); not a general Dynkin index.",
+  "sum T3^2 is computed as the SU(2) index sum (tr T3^2 = T_F on a doublet, su2_trace_normalization 2 2), not from separately listed T3 eigenvalues; qSq does use explicit T3 = +-1/2 through electricCharge.",
+  "The tie lemmas fix T_F and C_A from the generator matrices but do not prove irreducibility of the fundamental or adjoint representations.",
+  "CouplingUnification.lean is not edited: its notes at lines 337-338 and 430-431 that the beta-coefficients are not assembled from Dynkin/Casimir group theory become stale on integration; fixing them is the integrator's job.",
+  "The META tie file is not in the build; landing it in QCDTest/GUTTest needs a claim on those paths.",
+  "References were cited from memory and not read in this run; journal volume/page given, no DOIs added."
+ ],
+ "uncertainty": "Low for the kernel content (exact rational arithmetic, pure-kernel axioms, reproduced literals). The physics premises (one-loop coefficients 11/3, 2/3, 1/3; the SUSY gaugino counting; the equal-normalisation and Georgi-Glashow relations) are standard and cross-checked only by reproducing the two independently recorded in-tree literal triples and by an independent Python Fraction recheck, not by reading the primary sources in this run.",
+ "events_emitted": 10,
+ "events_note": "counted from /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation_id; one event used type error for mutant results (routed to the lifecycle channel); struggle is deprecated in emit.sh but was recorded",
+ "commits": [
+  "778dcf73e3d4a6a81b9541a4d40a197a3e4ed4d2 The 3/5 holds on each SU(5) multiplet; ties to QCDTest, GUTTest and pure-glue running",
+  "d3f4b9d66c98688e7d8efeb81cde58cbb43997f6 Beta coefficients rebuilt from the field content: SM and MSSM literals reproduced"
+ ]
+}
