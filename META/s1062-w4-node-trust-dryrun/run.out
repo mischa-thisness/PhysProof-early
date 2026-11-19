@@ -1,0 +1,124 @@
+{
+ "inputs": {
+  "path": ".axiom-closure-census.json (working copy)",
+  "sha256": "7ecd6296adafcc03d2a9e753c1b5a72c335405fedab607f7c2b6f0a566455a09",
+  "census_id": "2bd95a462a79dcf1184536c8ff2a233b50cf2eae718331d0cebd65cf80709ac9",
+  "generated": "2026-11-16T03:38:50.088263+00:00",
+  "query_scope": "declaring-module-v2-all-constants",
+  "scanned": 74659,
+  "impure_count": 623,
+  "lean_max_mtime": 1794799450.4744334
+ },
+ "summary": {
+  "nodes": 653,
+  "strat_L_le_1": 535,
+  "strat_L_le_1_kernel_impure_module": 19,
+  "strat_L_le_1_kernel_pure_module": 512,
+  "strat_L_le_1_not_in_census": 0,
+  "strat_L_le_1_command_only_module": 4,
+  "non_l1_raised": 5,
+  "non_l1_lowered": 76,
+  "non_l1_with_omitted_kernel_axioms": 7,
+  "not_in_census": 0,
+  "no_declarations": 7,
+  "crosstab": {
+   "strat L1 -> census no-declarations": 4,
+   "strat L1 -> census 1": 512,
+   "strat L1 -> census 2": 6,
+   "strat L1 -> census 3": 2,
+   "strat L1 -> census 4": 2,
+   "strat L1 -> census 6": 9,
+   "strat L2 -> census no-declarations": 1,
+   "strat L2 -> census 1": 11,
+   "strat L2 -> census 2": 6,
+   "strat L2 -> census 3": 1,
+   "strat L2 -> census 6": 2,
+   "strat L3 -> census 1": 3,
+   "strat L3 -> census 3": 2,
+   "strat L4 -> census 1": 10,
+   "strat L4 -> census 4": 19,
+   "strat L4 -> census 6": 2,
+   "strat L5 -> census 1": 9,
+   "strat L5 -> census 2": 1,
+   "strat L5 -> census 4": 2,
+   "strat L5 -> census 5": 1,
+   "strat L6 -> census no-declarations": 2,
+   "strat L6 -> census 1": 31,
+   "strat L6 -> census 2": 4,
+   "strat L6 -> census 3": 1,
+   "strat L6 -> census 4": 4,
+   "strat L6 -> census 6": 6
+  },
+  "distribution_metadata": {
+   "L1": 535,
+   "L2": 21,
+   "L3": 5,
+   "L4": 31,
+   "L5": 13,
+   "L6": 48
+  },
+  "distribution_census": {
+   "L1": 576,
+   "L2": 10,
+   "L2 (lower bound)": 7,
+   "L3": 6,
+   "L4": 27,
+   "L5": 1,
+   "L6": 19,
+   "no-declarations": 7
+  },
+  "graded_ge2_whose_census_level_is_1": 64
+ },
+ "controls": {
+  "R1_reproduces_published": {
+   "nodes_level_mismatch": 0,
+   "nodes_closure_mismatch": 0,
+   "published_nodes_not_in_sorry_db": 0,
+   "axiom_names_equal": true,
+   "live_axioms": 91,
+   "published_axioms": 91
+  },
+  "R2_census_integrity": {
+   "table_check_method": "kernel-reverse-walk-v4",
+   "table_check_mismatches": 0,
+   "coverage_complete": true,
+   "foreign_axioms": 0
+  },
+  "R3_axiom_join": {
+   "census_axioms": 124,
+   "classes": {
+    "project": 91,
+    "native_decide": 32,
+    "sorry": 1
+   },
+   "unmapped": 0,
+   "ambiguous_suffix_matches": 0,
+   "stratifier_axioms_without_census_record": 0,
+   "census_project_axioms_without_stratifier_record": 0
+  },
+  "R5_source_binding": {
+   "pure_sibling_present": true,
+   "pair_census_id_equal": true,
+   "pair_binding_sha256_equal": true,
+   "pins_equal": {
+    "lake-manifest.json": true,
+    "lakefile.toml": true,
+    "lean-toolchain": true
+   },
+   "binding_files": 1302,
+   "changed_or_deleted_files": 2,
+   "new_files": 55,
+   "nodes_whose_module_changed": 1
+  },
+  "R4_staleness": {
+   "disk_modules": 1356,
+   "census_coverage_modules": 1302,
+   "census_modules_with_declarations": 1291,
+   "census_covered_modules_without_declarations": 10,
+   "disk_modules_not_in_census": 55,
+   "disk_modules_not_in_census_but_root_imported": 55,
+   "census_modules_not_on_disk": 0,
+   "disk_lean_max_mtime": 1795068339.9166172
+  }
+ }
+}

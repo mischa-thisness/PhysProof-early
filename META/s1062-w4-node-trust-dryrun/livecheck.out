@@ -1,0 +1,7 @@
+CHANGED PhysProof.Validation.Omnibus: 226 constants; live-only []; census-only []
+CHANGED PhysProof: 0 constants; live-only []; census-only []
+E3 drop-one mutant killed: live-only [PhysProof.compact_simple_classification]
+E3 add-one mutant killed: census-only [PhysProof.compact_simple_classification]
+E3 unfiltered mutant killed: live-only [Classical.choice, Quot.sound, propext]
+E1 MATCH 1300 of 1302 covered modules (71 with a non-empty union; changed modules reported above); census 2bd95a462a79dcf1184536c8ff2a233b50cf2eae718331d0cebd65cf80709ac9
+NEW 55 modules added since the census, 0 with a non-empty live union; 79215 constants scanned in all

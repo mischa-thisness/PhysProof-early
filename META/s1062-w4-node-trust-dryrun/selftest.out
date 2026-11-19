@@ -1,0 +1,12 @@
+baseline: 11 checks, 0 failed
+mutant module-keeps-suffix: killed by intended check; failing checks ['C1 false-pure flagged at L4', 'C2 pure node stays L1', 'C3 native_decide is a lower bound 2', 'C4 sorryAx raises to L6', 'C5 DAG attribution is not a kernel axiom', 'C6 same short name, different file', 'C7 private axiom maps to its level', 'C9 declaring module agrees with itself', 'C11 command-only module is not measured', 'C10 table A membership and order']
+    C1 false-pure flagged at L4: got ('not-in-census', None), want ('impure', 4)
+mutant native-as-kernel: killed by intended check; failing checks ['C3 native_decide is a lower bound 2', 'C10 table A membership and order']
+    C3 native_decide is a lower bound 2: got (1, False, []), want (2, True, ['t._native.native_decide.ax_1_1'])
+mutant plain-names: killed by intended check; failing checks ['C5 DAG attribution is not a kernel axiom', 'C6 same short name, different file']
+    C6 same short name, different file: got (5, 5, []), want (5, 5, ['PhysProof/F/AxDecl.lean::placeholder'])
+mutant exact-name-only: killed by intended check; failing checks ['C6 same short name, different file', 'C7 private axiom maps to its level', 'C9 declaring module agrees with itself', 'C10 table A membership and order']
+    C7 private axiom maps to its level: got (2, 'impure'), want (3, 'impure')
+mutant census-walks-dag: killed by intended check; failing checks ['C5 DAG attribution is not a kernel axiom']
+    C5 DAG attribution is not a kernel axiom: got (5, 'impure', []), want (5, 'pure', ['PhysProof/F/Other.lean::Y', 'PhysProof/F/Other.lean::placeholder'])
+SELF-TEST PASS

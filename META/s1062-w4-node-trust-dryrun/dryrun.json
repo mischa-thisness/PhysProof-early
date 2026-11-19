@@ -1,0 +1,4837 @@
+{
+ "instrument": "META/s1062-w4-node-trust-dryrun/node_trust_dryrun.py",
+ "decision": "s918-node-trust-kernel-census",
+ "inputs": {
+  "root": "/home/mischa/projects/PhysProof",
+  "root_head": "dbdf44b2b2c8228d6534e6f1d4d2fc56943db1d2",
+  "stratifier": {
+   "path": "scripts/axiom-stratification.py",
+   "sha256": "e6e94084919c981e097d3cf7cd7985d5b07b58de93c0ec95d3d3000880f0841e",
+   "function": "compute_trust_scores (imported, unchanged)"
+  },
+  "census": {
+   "path": ".axiom-closure-census.json (working copy)",
+   "sha256": "7ecd6296adafcc03d2a9e753c1b5a72c335405fedab607f7c2b6f0a566455a09",
+   "census_id": "2bd95a462a79dcf1184536c8ff2a233b50cf2eae718331d0cebd65cf80709ac9",
+   "generated": "2026-11-16T03:38:50.088263+00:00",
+   "query_scope": "declaring-module-v2-all-constants",
+   "scanned": 74659,
+   "impure_count": 623,
+   "lean_max_mtime": 1794799450.4744334
+  },
+  "census_committed_at_root_head": {
+   "rev": "HEAD",
+   "census_id": "bfc72eba35b44cec3e7c924f6af33c16f64f98f141219030a7d724dc4154becf",
+   "generated": "2026-11-14T04:00:49.048857+00:00"
+  },
+  "sorry_db": {
+   "path": ".sorry-db (working copy)",
+   "sha256": "964a6ea763e0e99e6e4a28d9766834536e5c055cfc25cd8a66bba8e3103ab463",
+   "generated": "2026-11-15T20:54:59.074199",
+   "nodes": 653,
+   "sorrys": 866
+  },
+  "published_stratification": {
+   "path": ".axiom-stratification.json (working copy)",
+   "sha256": "cfb6d56f51c328dbf886c6c1b98dfbe8ce2acc0f092ac4ae43592156a47c8006",
+   "generated": "2026-11-16T03:56:12.984060+00:00",
+   "stats": {
+    "total_axioms": 91,
+    "by_level": {
+     "2": 20,
+     "3": 5,
+     "4": 65,
+     "5": 1
+    },
+    "avg_trust_level": 1.64,
+    "avg_node_trust_level": 1.64,
+    "avg_axiom_level": 3.52,
+    "nodes_total": 653,
+    "nodes_at_level_0_1": 535,
+    "nodes_at_level_3_plus": 97,
+    "degenerate_statement_count": 9,
+    "degenerate_statement_unmatched": []
+   }
+  }
+ },
+ "controls": {
+  "R1_reproduces_published": {
+   "nodes_level_mismatch": [],
+   "nodes_closure_mismatch": [],
+   "published_nodes_not_in_sorry_db": [],
+   "axiom_names_equal": true,
+   "live_axioms": 91,
+   "published_axioms": 91
+  },
+  "R2_census_integrity": {
+   "table_check_method": "kernel-reverse-walk-v4",
+   "table_check_mismatches": [],
+   "coverage_complete": true,
+   "foreign_axioms": []
+  },
+  "R3_axiom_join": {
+   "census_axioms": 124,
+   "classes": {
+    "project": 91,
+    "native_decide": 32,
+    "sorry": 1
+   },
+   "unmapped": [],
+   "ambiguous_suffix_matches": [],
+   "stratifier_axioms_without_census_record": [],
+   "census_project_axioms_without_stratifier_record": []
+  },
+  "R5_source_binding": {
+   "pure_sibling_present": true,
+   "pair_census_id_equal": true,
+   "pair_binding_sha256_equal": true,
+   "pins_equal": {
+    "lake-manifest.json": true,
+    "lakefile.toml": true,
+    "lean-toolchain": true
+   },
+   "binding_files": 1302,
+   "changed_or_deleted_files": [
+    "PhysProof.lean",
+    "PhysProof/Validation/Omnibus.lean"
+   ],
+   "new_files": 55,
+   "nodes_whose_module_changed": [
+    "validation_omnibus"
+   ]
+  },
+  "R4_staleness": {
+   "disk_modules": 1356,
+   "census_coverage_modules": 1302,
+   "census_modules_with_declarations": 1291,
+   "census_covered_modules_without_declarations": [
+    "PhysProof.Analysis.ComplexAnalysis.Hadamard.HadamardSupport",
+    "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
+    "PhysProof.Computable.HydrogenDiracEnclosure",
+    "PhysProof.Foundations.ComputableAnalysis.NeuralGapAxiomAudit",
+    "PhysProof.Geometry.FiberBundle.ConnectionKernelAudit",
+    "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
+    "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
+    "PhysProof.Targets.CapstoneVacuityAudit",
+    "PhysProof.Targets.GridIsoperimetry",
+    "PhysProof.Validation.HeadlineScopeLedger"
+   ],
+   "disk_modules_not_in_census": [
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjoint",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjointKilling",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryRealKilling",
+    "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceOpenSet",
+    "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceUniqueness",
+    "PhysProof.Analysis.ComplexAnalysis.Residues.ArgumentPrinciple",
+    "PhysProof.Analysis.ComplexAnalysis.ZetaRealAxisNegative",
+    "PhysProof.Analysis.ContinuousKernelHilbertSchmidt",
+    "PhysProof.Analysis.ContinuousKernelJentzsch",
+    "PhysProof.Analysis.ContinuousKernelTrace",
+    "PhysProof.Analysis.Measure.GaussianCylindricalIsserlis",
+    "PhysProof.Analysis.Measure.GaussianCylindricalMoments",
+    "PhysProof.Analysis.Measure.RapidDecreaseDiagonalGaussian",
+    "PhysProof.Analysis.Measure.RapidDecreaseDual",
+    "PhysProof.Analysis.Measure.RapidDecreaseWhiteNoiseCoordinates",
+    "PhysProof.Analysis.RealComplexL2Jentzsch",
+    "PhysProof.Foundations.Awareness.ThermoBekensteinSI",
+    "PhysProof.Foundations.Awareness.ThermoQuantumLandauer",
+    "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure",
+    "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerFullRank",
+    "PhysProof.Physics.Classical.YangMillsGaugeGroupAction",
+    "PhysProof.Physics.Classical.YangMillsMatrixGaugeCovariance",
+    "PhysProof.Physics.Cosmology.CyclicUniverse.QuantumRecurrence",
+    "PhysProof.Physics.GUT.ElitzurInequality",
+    "PhysProof.Physics.QFT.Constructive.KernelTransferJentzsch",
+    "PhysProof.Physics.QFT.Constructive.WilsonTemporalConstantState",
+    "PhysProof.Physics.QFT.Constructive.WilsonTemporalGaugeCovariance",
+    "PhysProof.Physics.QFT.Constructive.WilsonTemporalGroundState",
+    "PhysProof.Physics.QFT.Constructive.WilsonTemporalVacuum",
+    "PhysProof.Physics.QFT.Constructive.WilsonTransferComplexGroundStates",
+    "PhysProof.Physics.Quantum.HermiteCompleteness",
+    "PhysProof.Physics.Quantum.HermiteFunctionSchwartz",
+    "PhysProof.Physics.Quantum.HermiteRapidDecrease",
+    "PhysProof.Physics.Quantum.HermiteWhiteNoise",
+    "PhysProof.Physics.Quantum.PhaseCovariantCloning",
+    "PhysProof.Validation.CondensedMatter.AluminumPippardPenetration",
+    "PhysProof.Validation.CondensedMatter.BoseEinsteinIntegrals",
+    "PhysProof.Validation.CondensedMatter.HeliumIdealBoseMiss",
+    "PhysProof.Validation.CosmologyGravity.PPNLightDeflectionIntegral",
+    "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
+    "PhysProof.Validation.CosmologyGravity.SchwarzschildPerihelionDarwin",
+    "PhysProof.Validation.ParticlePhysics.AlphaFromElectronGMinus2",
+    "PhysProof.Validation.ParticlePhysics.CKMVudFromNeutronLifetime",
+    "PhysProof.Validation.ParticlePhysics.LambShiftRecoilTwoLoop",
+    "PhysProof.Validation.ParticlePhysics.MuonDecayRadiativeCorrection",
+    "PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius",
+    "PhysProof.Validation.ParticlePhysics.MuonicHydrogenRadialSuperposition",
+    "PhysProof.Validation.ParticlePhysics.NeutronLifetimeMasterFormula",
+    "PhysProof.Validation.ParticlePhysics.PositroniumOrderAlphaFour",
+    "PhysProof.Validation.ParticlePhysics.QCDTwoLoopRunning",
+    "PhysProof.Validation.ParticlePhysics.QEDThreeLoopClosedForm",
+    "PhysProof.Validation.ParticlePhysics.WMassRadiativeWindow",
+    "PhysProof.Validation.QuantumGravity.MeissnerImmirziRoot",
+    "PhysProof.Validation.QuantumInfo.MagicStateDistillationThreshold",
+    "PhysProof.Validation.SATPopperCellBinomial"
+   ],
+   "disk_modules_not_in_census_but_root_imported": [
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjoint",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjointKilling",
+    "PhysProof.Algebra.LieGroup.SpecialUnitaryRealKilling",
+    "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceOpenSet",
+    "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceUniqueness",
+    "PhysProof.Analysis.ComplexAnalysis.Residues.ArgumentPrinciple",
+    "PhysProof.Analysis.ComplexAnalysis.ZetaRealAxisNegative",
+    "PhysProof.Analysis.ContinuousKernelHilbertSchmidt",
+    "PhysProof.Analysis.ContinuousKernelJentzsch",
+    "PhysProof.Analysis.ContinuousKernelTrace",
+    "PhysProof.Analysis.Measure.GaussianCylindricalIsserlis",
+    "PhysProof.Analysis.Measure.GaussianCylindricalMoments",
+    "PhysProof.Analysis.Measure.RapidDecreaseDiagonalGaussian",
+    "PhysProof.Analysis.Measure.RapidDecreaseDual",
+    "PhysProof.Analysis.Measure.RapidDecreaseWhiteNoiseCoordinates",
+    "PhysProof.Analysis.RealComplexL2Jentzsch",
+    "PhysProof.Foundations.Awareness.ThermoBekensteinSI",
+    "PhysProof.Foundations.Awareness.ThermoQuantumLandauer",
+    "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerErasure",
+    "PhysProof.Foundations.InformationThermodynamics.QuantumLandauerFullRank",
+    "PhysProof.Physics.Classical.YangMillsGaugeGroupAction",
+    "PhysProof.Physics.Classical.YangMillsMatrixGaugeCovariance",
+    "PhysProof.Physics.Cosmology.CyclicUniverse.QuantumRecurrence",
+    "PhysProof.Physics.GUT.ElitzurInequality",
+    "PhysProof.Physics.QFT.Constructive.KernelTransferJentzsch",
+    "PhysProof.Physics.QFT.Constructive.WilsonTemporalConstantState",
+    "PhysProof.Physics.QFT.Constructive.WilsonTemporalGaugeCovariance",
+    "PhysProof.Physics.QFT.Constructive.WilsonTemporalGroundState",
+    "PhysProof.Physics.QFT.Constructive.WilsonTemporalVacuum",
+    "PhysProof.Physics.QFT.Constructive.WilsonTransferComplexGroundStates",
+    "PhysProof.Physics.Quantum.HermiteCompleteness",
+    "PhysProof.Physics.Quantum.HermiteFunctionSchwartz",
+    "PhysProof.Physics.Quantum.HermiteRapidDecrease",
+    "PhysProof.Physics.Quantum.HermiteWhiteNoise",
+    "PhysProof.Physics.Quantum.PhaseCovariantCloning",
+    "PhysProof.Validation.CondensedMatter.AluminumPippardPenetration",
+    "PhysProof.Validation.CondensedMatter.BoseEinsteinIntegrals",
+    "PhysProof.Validation.CondensedMatter.HeliumIdealBoseMiss",
+    "PhysProof.Validation.CosmologyGravity.PPNLightDeflectionIntegral",
+    "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
+    "PhysProof.Validation.CosmologyGravity.SchwarzschildPerihelionDarwin",
+    "PhysProof.Validation.ParticlePhysics.AlphaFromElectronGMinus2",
+    "PhysProof.Validation.ParticlePhysics.CKMVudFromNeutronLifetime",
+    "PhysProof.Validation.ParticlePhysics.LambShiftRecoilTwoLoop",
+    "PhysProof.Validation.ParticlePhysics.MuonDecayRadiativeCorrection",
+    "PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius",
+    "PhysProof.Validation.ParticlePhysics.MuonicHydrogenRadialSuperposition",
+    "PhysProof.Validation.ParticlePhysics.NeutronLifetimeMasterFormula",
+    "PhysProof.Validation.ParticlePhysics.PositroniumOrderAlphaFour",
+    "PhysProof.Validation.ParticlePhysics.QCDTwoLoopRunning",
+    "PhysProof.Validation.ParticlePhysics.QEDThreeLoopClosedForm",
+    "PhysProof.Validation.ParticlePhysics.WMassRadiativeWindow",
+    "PhysProof.Validation.QuantumGravity.MeissnerImmirziRoot",
+    "PhysProof.Validation.QuantumInfo.MagicStateDistillationThreshold",
+    "PhysProof.Validation.SATPopperCellBinomial"
+   ],
+   "census_modules_not_on_disk": [],
+   "disk_lean_max_mtime": 1795068339.9166172
+  }
+ },
+ "summary": {
+  "nodes": 653,
+  "strat_L_le_1": 535,
+  "strat_L_le_1_kernel_impure_module": 19,
+  "strat_L_le_1_kernel_pure_module": 512,
+  "strat_L_le_1_not_in_census": 0,
+  "strat_L_le_1_command_only_module": 4,
+  "non_l1_raised": 5,
+  "non_l1_lowered": 76,
+  "non_l1_with_omitted_kernel_axioms": 7,
+  "not_in_census": 0,
+  "no_declarations": 7,
+  "crosstab": {
+   "strat L1 -> census no-declarations": 4,
+   "strat L1 -> census 1": 512,
+   "strat L1 -> census 2": 6,
+   "strat L1 -> census 3": 2,
+   "strat L1 -> census 4": 2,
+   "strat L1 -> census 6": 9,
+   "strat L2 -> census no-declarations": 1,
+   "strat L2 -> census 1": 11,
+   "strat L2 -> census 2": 6,
+   "strat L2 -> census 3": 1,
+   "strat L2 -> census 6": 2,
+   "strat L3 -> census 1": 3,
+   "strat L3 -> census 3": 2,
+   "strat L4 -> census 1": 10,
+   "strat L4 -> census 4": 19,
+   "strat L4 -> census 6": 2,
+   "strat L5 -> census 1": 9,
+   "strat L5 -> census 2": 1,
+   "strat L5 -> census 4": 2,
+   "strat L5 -> census 5": 1,
+   "strat L6 -> census no-declarations": 2,
+   "strat L6 -> census 1": 31,
+   "strat L6 -> census 2": 4,
+   "strat L6 -> census 3": 1,
+   "strat L6 -> census 4": 4,
+   "strat L6 -> census 6": 6
+  },
+  "distribution_metadata": {
+   "L1": 535,
+   "L2": 21,
+   "L3": 5,
+   "L4": 31,
+   "L5": 13,
+   "L6": 48
+  },
+  "distribution_census": {
+   "L1": 576,
+   "L2": 10,
+   "L2 (lower bound)": 7,
+   "L3": 6,
+   "L4": 27,
+   "L5": 1,
+   "L6": 19,
+   "no-declarations": 7
+  },
+  "graded_ge2_whose_census_level_is_1": 64
+ },
+ "s918_false_pure_now": {
+  "bf_gap_correctness": {
+   "strat_level": 1,
+   "census_status": "impure",
+   "census_level": 2,
+   "census_level_is_lower_bound": true,
+   "census_axioms": [
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1",
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1"
+   ]
+  },
+  "causal_mixin": {
+   "strat_level": 1,
+   "census_status": "impure",
+   "census_level": 4,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "LCQFT.CausallyConvexM.placeholder",
+    "LCQFT.HasCauchySurfaceP.placeholder",
+    "LCQFT.IsGloballyHyperbolicP.placeholder",
+    "LCQFT.PreservesOrientationM.placeholder"
+   ]
+  },
+  "gap_corr_computation": {
+   "strat_level": 1,
+   "census_status": "impure",
+   "census_level": 2,
+   "census_level_is_lower_bound": true,
+   "census_axioms": [
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1"
+   ]
+  },
+  "gap_corr_frames": {
+   "strat_level": 1,
+   "census_status": "impure",
+   "census_level": 2,
+   "census_level_is_lower_bound": true,
+   "census_axioms": [
+    "scan_iter_frame_0._native.native_decide.ax_1_1",
+    "scan_iter_frame_010._native.native_decide.ax_1_1",
+    "scan_iter_frame_100._native.native_decide.ax_1_1",
+    "scan_iter_frame_110._native.native_decide.ax_1_1",
+    "scan_iter_frame_255._native.native_decide.ax_1_1"
+   ]
+  },
+  "gap_corr_structure": {
+   "strat_level": 1,
+   "census_status": "impure",
+   "census_level": 2,
+   "census_level_is_lower_bound": true,
+   "census_axioms": [
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1",
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1"
+   ]
+  },
+  "gap_corr_structure_native": {
+   "strat_level": 1,
+   "census_status": "impure",
+   "census_level": 2,
+   "census_level_is_lower_bound": true,
+   "census_axioms": [
+    "add_nonzero_monotone_check._native.native_decide.ax_1_1",
+    "allPositions_single1_verified._native.native_decide.ax_1_1",
+    "all_ones_match._native.native_decide.ax_1_1",
+    "all_positions_match._native.native_decide.ax_1_1",
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "endToEnd_alt_tail_verified._native.native_decide.ax_1_1",
+    "phases14_fuel_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1"
+   ]
+  },
+  "gap_corr_structure_scan_checks": {
+   "strat_level": 1,
+   "census_status": "impure",
+   "census_level": 2,
+   "census_level_is_lower_bound": true,
+   "census_axioms": [
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1",
+    "scanBody_cell10_check_00._native.native_decide.ax_1_1",
+    "scanBody_cell10_check_01._native.native_decide.ax_1_1",
+    "scanBody_cell10_check_10._native.native_decide.ax_1_1",
+    "scanBody_cell10_check_11._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1"
+   ]
+  },
+  "mass_gap_os": {
+   "strat_level": 1,
+   "census_status": "impure",
+   "census_level": 3,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "compact_simple_classification",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ]
+  },
+  "schrodinger": {
+   "strat_level": 1,
+   "census_status": "pure",
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": []
+  },
+  "spectral_thm": {
+   "strat_level": 1,
+   "census_status": "pure",
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": []
+  }
+ },
+ "table_a_l1_in_kernel_impure_module": [
+  {
+   "node_id": "awareness_sun",
+   "file": "PhysProof/Foundations/Awareness/Sun.lean",
+   "module": "PhysProof.Foundations.Awareness.Sun",
+   "node_status": "done",
+   "node_sorry_count": 3,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+   ],
+   "example_carrier": {
+    "sorryAx": "Awareness.sun_alphabetization_closure_open"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "sorryAx"
+   ],
+   "census_classes": {
+    "sorry": 1
+   },
+   "module_impure_decls": 3,
+   "module_decls": 17,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "chiang_test",
+   "file": "PhysProof/Foundations/Metatheory/ChiangTest.lean",
+   "module": "PhysProof.Foundations.Metatheory.ChiangTest",
+   "node_status": "done",
+   "node_sorry_count": 2,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+   ],
+   "example_carrier": {
+    "sorryAx": "Metatheory.Chiang.first_person_voice_tension"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "sorryAx"
+   ],
+   "census_classes": {
+    "sorry": 1
+   },
+   "module_impure_decls": 2,
+   "module_decls": 136,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "cmc_awareness_bridge",
+   "file": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+   "module": "PhysProof.Foundations.Cognition.AwarenessBridge",
+   "node_status": "done",
+   "node_sorry_count": 3,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+   ],
+   "example_carrier": {
+    "sorryAx": "Cognition.boxological_alignment_not_verification"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "sorryAx"
+   ],
+   "census_classes": {
+    "sorry": 1
+   },
+   "module_impure_decls": 3,
+   "module_decls": 152,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "compression_intelligence",
+   "file": "PhysProof/Foundations/Metatheory/CompressionIntelligence.lean",
+   "module": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+   "node_status": "done",
+   "node_sorry_count": 3,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+   ],
+   "example_carrier": {
+    "sorryAx": "Metatheory.Compression.compression_is_not_understanding"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "sorryAx"
+   ],
+   "census_classes": {
+    "sorry": 1
+   },
+   "module_impure_decls": 3,
+   "module_decls": 166,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "gaia_simulation",
+   "file": "PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean",
+   "module": "PhysProof.Foundations.InformationThermodynamics.GaiaSimulation",
+   "node_status": "done",
+   "node_sorry_count": 2,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+   ],
+   "example_carrier": {
+    "sorryAx": "InformationThermodynamics.a1_selfmodel_regress_unpriced_open"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "sorryAx"
+   ],
+   "census_classes": {
+    "sorry": 1
+   },
+   "module_impure_decls": 2,
+   "module_decls": 145,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "global_workspace",
+   "file": "PhysProof/Foundations/Metatheory/GlobalWorkspace.lean",
+   "module": "PhysProof.Foundations.Metatheory.GlobalWorkspace",
+   "node_status": "done",
+   "node_sorry_count": 2,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+   ],
+   "example_carrier": {
+    "sorryAx": "Metatheory.GlobalWorkspace.jlens_true_workspace_gap"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "sorryAx"
+   ],
+   "census_classes": {
+    "sorry": 1
+   },
+   "module_impure_decls": 2,
+   "module_decls": 165,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "honest_gaps",
+   "file": "PhysProof/Foundations/Metatheory/HonestGaps.lean",
+   "module": "PhysProof.Foundations.Metatheory.HonestGaps",
+   "node_status": "done",
+   "node_sorry_count": 3,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+   ],
+   "example_carrier": {
+    "sorryAx": "Metatheory.HonestGaps.is_implies_ought_gap"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "sorryAx"
+   ],
+   "census_classes": {
+    "sorry": 1
+   },
+   "module_impure_decls": 3,
+   "module_decls": 4,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "language_of_thought_compiled",
+   "file": "PhysProof/Foundations/Metatheory/LanguageOfThought.lean",
+   "module": "PhysProof.Foundations.Metatheory.LanguageOfThought",
+   "node_status": "done",
+   "node_sorry_count": 3,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+   ],
+   "example_carrier": {
+    "sorryAx": "Metatheory.LanguageOfThought.language_as_compression_tool_uncompared"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "sorryAx"
+   ],
+   "census_classes": {
+    "sorry": 1
+   },
+   "module_impure_decls": 3,
+   "module_decls": 131,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "tao_icm_compiled",
+   "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
+   "module": "PhysProof.Foundations.Metatheory.TaoICM",
+   "node_status": "done",
+   "node_sorry_count": 3,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+   ],
+   "example_carrier": {
+    "sorryAx": "Metatheory.TaoICM.community_acceptance_not_author_optimizable"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "sorryAx"
+   ],
+   "census_classes": {
+    "sorry": 1
+   },
+   "module_impure_decls": 3,
+   "module_decls": 165,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "causal_mixin",
+   "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+   "module": "PhysProof.Physics.QFT.Axioms.CausalMixin",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "LCQFT.CausallyConvexM.placeholder": "LCQFT.canonicalEmbed",
+    "LCQFT.HasCauchySurfaceP.placeholder": "LCQFT.canonicalEmbed",
+    "LCQFT.IsGloballyHyperbolicP.placeholder": "LCQFT.canonicalEmbed",
+    "LCQFT.PreservesOrientationM.placeholder": "LCQFT.canonicalEmbed"
+   },
+   "census_level": 4,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "LCQFT.CausallyConvexM.placeholder",
+    "LCQFT.HasCauchySurfaceP.placeholder",
+    "LCQFT.IsGloballyHyperbolicP.placeholder",
+    "LCQFT.PreservesOrientationM.placeholder"
+   ],
+   "census_classes": {
+    "project": 4
+   },
+   "module_impure_decls": 36,
+   "module_decls": 72,
+   "omitted_project_axioms": [
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::CausallyConvexM.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::HasCauchySurfaceP.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::IsGloballyHyperbolicP.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::PreservesOrientationM.placeholder"
+   ],
+   "omitted_other": [],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "lcqft_causal_locality",
+   "file": "PhysProof/Physics/QFT/Axioms/LCQFTCausalLocality.lean",
+   "module": "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "LCQFT.CausallyConvexM.placeholder": "LCQFT.CausalEmbedding.causallyConvex._inherited_default",
+    "LCQFT.HasCauchySurfaceP.placeholder": "LCQFT.CausalEmbedding.regionEmbed",
+    "LCQFT.IsGloballyHyperbolicP.placeholder": "LCQFT.CausalEmbedding.regionEmbed",
+    "LCQFT.PreservesOrientationM.placeholder": "LCQFT.CausalEmbedding.comp"
+   },
+   "census_level": 4,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "LCQFT.CausallyConvexM.placeholder",
+    "LCQFT.HasCauchySurfaceP.placeholder",
+    "LCQFT.IsGloballyHyperbolicP.placeholder",
+    "LCQFT.PreservesOrientationM.placeholder"
+   ],
+   "census_classes": {
+    "project": 4
+   },
+   "module_impure_decls": 81,
+   "module_decls": 165,
+   "omitted_project_axioms": [
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::CausallyConvexM.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::HasCauchySurfaceP.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::IsGloballyHyperbolicP.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::PreservesOrientationM.placeholder"
+   ],
+   "omitted_other": [],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "mass_gap_lattice",
+   "file": "PhysProof/Targets/MassGapFromLattice.lean",
+   "module": "PhysProof.Targets.MassGapFromLattice",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "compact_simple_classification": "lattice_to_wightman",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom": "lattice_to_wightman_unconditional"
+   },
+   "census_level": 3,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "compact_simple_classification",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "census_classes": {
+    "project": 2
+   },
+   "module_impure_decls": 3,
+   "module_decls": 138,
+   "omitted_project_axioms": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "omitted_other": [],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "mass_gap_os",
+   "file": "PhysProof/Targets/MassGapFromOS.lean",
+   "module": "PhysProof.Targets.MassGapFromOS",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "compact_simple_classification": "os_reconstruction_with_mass_gap",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom": "os_reconstruction_with_mass_gap_unconditional"
+   },
+   "census_level": 3,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "compact_simple_classification",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "census_classes": {
+    "project": 2
+   },
+   "module_impure_decls": 3,
+   "module_decls": 51,
+   "omitted_project_axioms": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "omitted_other": [],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "bf_gap_correctness",
+   "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
+   "module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "native_decide auxiliary axiom (no stratifier level)"
+   ],
+   "example_carrier": {
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "phases14_scanState_verified._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1": "gapDetectorBitmap_correct",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1": "gapDetectorBitmap_correct"
+   },
+   "census_level": 2,
+   "census_level_is_lower_bound": true,
+   "census_axioms": [
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1",
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1"
+   ],
+   "census_classes": {
+    "native_decide": 17
+   },
+   "module_impure_decls": 2,
+   "module_decls": 48,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1",
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "gap_corr_computation",
+   "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "native_decide auxiliary axiom (no stratifier level)"
+   ],
+   "example_carrier": {
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1": "bitmap_check_nonzero_at",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1": "bitmap_check_zero_at"
+   },
+   "census_level": 2,
+   "census_level_is_lower_bound": true,
+   "census_axioms": [
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1"
+   ],
+   "census_classes": {
+    "native_decide": 2
+   },
+   "module_impure_decls": 8,
+   "module_decls": 221,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "gap_corr_frames",
+   "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean",
+   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessFrames",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "native_decide auxiliary axiom (no stratifier level)"
+   ],
+   "example_carrier": {
+    "scan_iter_frame_0._native.native_decide.ax_1_1": "scan_iter_frame_0",
+    "scan_iter_frame_010._native.native_decide.ax_1_1": "scan_iter_frame_010",
+    "scan_iter_frame_100._native.native_decide.ax_1_1": "scan_iter_frame_100",
+    "scan_iter_frame_110._native.native_decide.ax_1_1": "scan_iter_frame_110",
+    "scan_iter_frame_255._native.native_decide.ax_1_1": "scan_iter_frame_255"
+   },
+   "census_level": 2,
+   "census_level_is_lower_bound": true,
+   "census_axioms": [
+    "scan_iter_frame_0._native.native_decide.ax_1_1",
+    "scan_iter_frame_010._native.native_decide.ax_1_1",
+    "scan_iter_frame_100._native.native_decide.ax_1_1",
+    "scan_iter_frame_110._native.native_decide.ax_1_1",
+    "scan_iter_frame_255._native.native_decide.ax_1_1"
+   ],
+   "census_classes": {
+    "native_decide": 5
+   },
+   "module_impure_decls": 11,
+   "module_decls": 19,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "scan_iter_frame_0._native.native_decide.ax_1_1",
+    "scan_iter_frame_010._native.native_decide.ax_1_1",
+    "scan_iter_frame_100._native.native_decide.ax_1_1",
+    "scan_iter_frame_110._native.native_decide.ax_1_1",
+    "scan_iter_frame_255._native.native_decide.ax_1_1"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "gap_corr_structure",
+   "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructure",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "native_decide auxiliary axiom (no stratifier level)"
+   ],
+   "example_carrier": {
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "phases14_scanState_verified._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1": "bitmap_any_nonzero_tail_eq"
+   },
+   "census_level": 2,
+   "census_level_is_lower_bound": true,
+   "census_axioms": [
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1",
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1"
+   ],
+   "census_classes": {
+    "native_decide": 17
+   },
+   "module_impure_decls": 8,
+   "module_decls": 70,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1",
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "gap_corr_structure_native",
+   "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "native_decide auxiliary axiom (no stratifier level)"
+   ],
+   "example_carrier": {
+    "phases14_fuel_verified._native.native_decide.ax_1_1": "phases14_fuel_verified",
+    "phases14_scanState_verified._native.native_decide.ax_1_1": "phases14_scanState_verified",
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1": "bitmap_run_at_position",
+    "add_nonzero_monotone_check._native.native_decide.ax_1_1": "add_nonzero_monotone_check",
+    "allPositions_single1_verified._native.native_decide.ax_1_1": "allPositions_single1_verified",
+    "all_ones_match._native.native_decide.ax_1_1": "all_ones_match",
+    "all_positions_match._native.native_decide.ax_1_1": "all_positions_match",
+    "endToEnd_alt_tail_verified._native.native_decide.ax_1_1": "endToEnd_alt_tail_verified"
+   },
+   "census_level": 2,
+   "census_level_is_lower_bound": true,
+   "census_axioms": [
+    "add_nonzero_monotone_check._native.native_decide.ax_1_1",
+    "allPositions_single1_verified._native.native_decide.ax_1_1",
+    "all_ones_match._native.native_decide.ax_1_1",
+    "all_positions_match._native.native_decide.ax_1_1",
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "endToEnd_alt_tail_verified._native.native_decide.ax_1_1",
+    "phases14_fuel_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1"
+   ],
+   "census_classes": {
+    "native_decide": 8
+   },
+   "module_impure_decls": 15,
+   "module_decls": 112,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "add_nonzero_monotone_check._native.native_decide.ax_1_1",
+    "allPositions_single1_verified._native.native_decide.ax_1_1",
+    "all_ones_match._native.native_decide.ax_1_1",
+    "all_positions_match._native.native_decide.ax_1_1",
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "endToEnd_alt_tail_verified._native.native_decide.ax_1_1",
+    "phases14_fuel_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "gap_corr_structure_scan_checks",
+   "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 1,
+   "strat_closure": [],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "native_decide auxiliary axiom (no stratifier level)"
+   ],
+   "example_carrier": {
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1": "phases14_c8c9_expected_verified",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1": "phases14_canonical_state",
+    "phases14_scanState_verified._native.native_decide.ax_1_1": "phases14_canonical_state",
+    "scanBody_cell10_check_00._native.native_decide.ax_1_1": "scanBody_cell10_check_00",
+    "scanBody_cell10_check_01._native.native_decide.ax_1_1": "scanBody_cell10_check_01",
+    "scanBody_cell10_check_10._native.native_decide.ax_1_1": "scanBody_cell10_check_10",
+    "scanBody_cell10_check_11._native.native_decide.ax_1_1": "scanBody_cell10_check_11",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1": "scanBody_postState_single",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1": "scanBody_postState_single",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1": "scanBody_postState_single",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1": "scanBody_postState_single",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1": "scanBody_tapeCheck_correct",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1": "scanBody_tapeCheck_correct",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1": "scanBody_tapeCheck_correct",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1": "scanBody_tapeCheck_correct",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1": "scanBody_wideTape_extract",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1": "scanBody_wideTape_extract",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1": "scanBody_wideTape_extract",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1": "scanBody_wideTape_extract"
+   },
+   "census_level": 2,
+   "census_level_is_lower_bound": true,
+   "census_axioms": [
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1",
+    "scanBody_cell10_check_00._native.native_decide.ax_1_1",
+    "scanBody_cell10_check_01._native.native_decide.ax_1_1",
+    "scanBody_cell10_check_10._native.native_decide.ax_1_1",
+    "scanBody_cell10_check_11._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1"
+   ],
+   "census_classes": {
+    "native_decide": 19
+   },
+   "module_impure_decls": 46,
+   "module_decls": 125,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1",
+    "scanBody_cell10_check_00._native.native_decide.ax_1_1",
+    "scanBody_cell10_check_01._native.native_decide.ax_1_1",
+    "scanBody_cell10_check_10._native.native_decide.ax_1_1",
+    "scanBody_cell10_check_11._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1"
+   ],
+   "extra_in_strat_closure": []
+  }
+ ],
+ "non_l1_census_level_raised": [
+  {
+   "node_id": "finite_mass",
+   "file": "PhysProof/Targets/YangMillsMassGap.lean",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "constructive_yang_mills_existence_axiom"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "compact_simple_classification": "constructive_yang_mills_existence_axiom",
+    "constructive_yang_mills_existence_axiom": "constructive_yang_mills_existence_axiom",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom": "yang_mills_3d_mass_gap_unconditional"
+   },
+   "census_level": 3,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "compact_simple_classification",
+    "constructive_yang_mills_existence_axiom",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "census_classes": {
+    "project": 3
+   },
+   "module_impure_decls": 11,
+   "module_decls": 14,
+   "omitted_project_axioms": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "omitted_other": [],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "p_vs_np_compiled",
+   "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+   "module": "PhysProof.Foundations.Metatheory.PvsNPCompiled",
+   "node_status": "done",
+   "node_sorry_count": 3,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+   ],
+   "example_carrier": {
+    "sorryAx": "Metatheory.PvsNPCompiled.p_ne_np_open"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "sorryAx"
+   ],
+   "census_classes": {
+    "sorry": 1
+   },
+   "module_impure_decls": 3,
+   "module_decls": 227,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "sheaf_of_sorries",
+   "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+   "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+   "node_status": "done",
+   "node_sorry_count": 2,
+   "strat_level": 4,
+   "strat_closure": [
+    "correspondence_falsifier_specified_to_H1",
+    "correspondence_falsifier_axiom_discharged_to_H2"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test",
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2": "Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2",
+    "Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1": "Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1",
+    "sorryAx": "Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2_unconditional"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2",
+    "Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1",
+    "sorryAx"
+   ],
+   "census_classes": {
+    "project": 2,
+    "sorry": 1
+   },
+   "module_impure_decls": 4,
+   "module_decls": 65,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "tegmark_ipam_compiled",
+   "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+   "module": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+   "node_status": "done",
+   "node_sorry_count": 3,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+   ],
+   "example_carrier": {
+    "sorryAx": "Metatheory.TegmarkIPAM.asymptotic_internal_transparency_open"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "sorryAx"
+   ],
+   "census_classes": {
+    "sorry": 1
+   },
+   "module_impure_decls": 3,
+   "module_decls": 186,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "wick_rotation",
+   "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+   "module": "PhysProof.Physics.QFT.Constructive.WickRotation",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 4,
+   "strat_closure": [
+    "WickTwoPointCompatible.placeholder",
+    "OSHamiltonian_axiom"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test",
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "WickTwoPointCompatible.placeholder": "WickRotation.twoPointCompatible._default",
+    "sorryAx": "massGap_equivalence"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "WickTwoPointCompatible.placeholder",
+    "sorryAx"
+   ],
+   "census_classes": {
+    "project": 1,
+    "sorry": 1
+   },
+   "module_impure_decls": 4,
+   "module_decls": 82,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": [
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom"
+   ]
+  }
+ ],
+ "non_l1_census_level_lowered": [
+  {
+   "node_id": "associated_bundle",
+   "file": "PhysProof/Geometry/FiberBundle/AssociatedBundle.lean",
+   "module": "PhysProof.Geometry.FiberBundle.AssociatedBundle",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 5,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 48,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification"
+   ]
+  },
+  {
+   "node_id": "benincasa_dowker_test",
+   "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+   "module": "PhysProof.Validation.QuantumGravity.BenincasaDowkerTest",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 4,
+   "strat_closure": [
+    "BDActionContinuumLimitHolds.placeholder",
+    "order_plus_number_eq_geometry",
+    "bekenstein_constrains_causet_size"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 98,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean::BDActionContinuumLimitHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean::bekenstein_constrains_causet_size",
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean::order_plus_number_eq_geometry"
+   ]
+  },
+  {
+   "node_id": "bounded_verification_asymmetry",
+   "file": "PhysProof/Foundations/Complexity/BoundedVerificationAsymmetry.lean",
+   "module": "PhysProof.Foundations.Complexity.BoundedVerificationAsymmetry",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 9,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "bracket_extraction",
+   "file": "PhysProof/Geometry/FiberBundle/BracketExtraction.lean",
+   "module": "PhysProof.Geometry.FiberBundle.BracketExtraction",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 5,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "bundle_horizontal_lift",
+   "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
+   "module": "PhysProof.Geometry.FiberBundle.BundleHorizontalLift",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 16,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "certified_superoptimization",
+   "file": "PhysProof/Foundations/ItFromBit/CertifiedSuperoptimization.lean",
+   "module": "PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 73,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "charge_and_unitarity_test",
+   "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+   "module": "PhysProof.Validation.ParticlePhysics.ChargeAndUnitarityTest",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 5,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 117,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification"
+   ]
+  },
+  {
+   "node_id": "constructive_proof_chain",
+   "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+   "module": "PhysProof.Targets.ConstructiveProofChain",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "[open sorry in renormalization_group]",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness",
+    "WickTwoPointCompatible.placeholder",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "transferMatrix_spectral_square_root_exists",
+    "OSHamiltonian_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in renormalization_group]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 90,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_cluster_decomposition",
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_temperedness",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists",
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::WickTwoPointCompatible.placeholder"
+   ]
+  },
+  {
+   "node_id": "constructive_qft_test",
+   "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
+   "module": "PhysProof.Validation.ParticlePhysics.ConstructiveQFTTest",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "[open sorry in renormalization_group]",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness",
+    "transferMatrix_spectral_square_root_exists"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in renormalization_group]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 31,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_cluster_decomposition",
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_temperedness",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists"
+   ]
+  },
+  {
+   "node_id": "constructor_impossibility_triangle",
+   "file": "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean",
+   "module": "PhysProof.Foundations.ConstructorTheory.ImpossibilityTriangle",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 4,
+   "strat_closure": [
+    "ConstructorRetainsAbility.placeholder"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 27,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Foundations/ConstructorTheory/Task.lean::ConstructorRetainsAbility.placeholder"
+   ]
+  },
+  {
+   "node_id": "continuum",
+   "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+   "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "[open sorry in os_recon]",
+    "transferMatrix_spectral_square_root_exists",
+    "OSHamiltonian_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in os_recon]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 45,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists"
+   ]
+  },
+  {
+   "node_id": "cross_chart_lift",
+   "file": "PhysProof/Geometry/FiberBundle/CrossChartLift.lean",
+   "module": "PhysProof.Geometry.FiberBundle.CrossChartLift",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 59,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "curvature",
+   "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
+   "module": "PhysProof.Geometry.FiberBundle.Curvature",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "LieAlgValued1FormIsSmooth.placeholder": "localFieldStrength_eq_dA_plus_AwedgeA",
+    "LieAlgValued2FormIsSmooth.placeholder": "CurvatureForm"
+   },
+   "census_level": 2,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "LieAlgValued2FormIsSmooth.placeholder"
+   ],
+   "census_classes": {
+    "project": 2
+   },
+   "module_impure_decls": 23,
+   "module_decls": 310,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification"
+   ]
+  },
+  {
+   "node_id": "cybenko_lemma1",
+   "file": "PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean",
+   "module": "PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting",
+    "gribov_no_global_gauge_axiom",
+    "borchers_wightman_hk_net",
+    "borchers_wightman_hk_gap_transfer",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "OSHamiltonian_axiom",
+    "LieGroupRepIsSmooth.placeholder",
+    "transferMatrix_spectral_square_root_exists",
+    "constructive_yang_mills_existence_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 13,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean::gribov_no_global_gauge_axiom",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_gap_transfer",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_net",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting",
+    "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_axiom"
+   ]
+  },
+  {
+   "node_id": "digital_physics",
+   "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+   "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting",
+    "gribov_no_global_gauge_axiom",
+    "borchers_wightman_hk_net",
+    "borchers_wightman_hk_gap_transfer",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "OSHamiltonian_axiom",
+    "LieGroupRepIsSmooth.placeholder",
+    "transferMatrix_spectral_square_root_exists",
+    "constructive_yang_mills_existence_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "Metatheory.IsDefEq": "verified_digital_physics_bootstrap"
+   },
+   "census_level": 2,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "Metatheory.IsDefEq"
+   ],
+   "census_classes": {
+    "project": 1
+   },
+   "module_impure_decls": 1,
+   "module_decls": 110,
+   "omitted_project_axioms": [
+    "PhysProof/Foundations/Metatheory/Soundness.lean::IsDefEq"
+   ],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean::gribov_no_global_gauge_axiom",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_gap_transfer",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_net",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting",
+    "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_axiom"
+   ]
+  },
+  {
+   "node_id": "electroweak_higgs_mechanism",
+   "file": "PhysProof/Physics/GUT/ElectroweakHiggs.lean",
+   "module": "PhysProof.Physics.GUT.ElectroweakHiggs",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 5,
+   "strat_closure": [
+    "ElitzurTheoremHolds.placeholder",
+    "FmsMechanismHolds.placeholder",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieGroupRepIsSmooth.placeholder"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 155,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Physics/GUT/SymmetryBreaking.lean::ElitzurTheoremHolds.placeholder",
+    "PhysProof/Physics/GUT/SymmetryBreaking.lean::FmsMechanismHolds.placeholder"
+   ]
+  },
+  {
+   "node_id": "exterior_derivative",
+   "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+   "module": "PhysProof.Geometry.FiberBundle.ExteriorDerivative",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 11,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "gauge_quotient",
+   "file": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
+   "module": "PhysProof.Geometry.FiberBundle.GaugeQuotient",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "gribov_no_global_gauge_axiom",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "LieAlgValued1FormIsSmooth.placeholder": "GaugeQuotientSpace"
+   },
+   "census_level": 2,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "LieAlgValued1FormIsSmooth.placeholder"
+   ],
+   "census_classes": {
+    "project": 1
+   },
+   "module_impure_decls": 2,
+   "module_decls": 2,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean::gribov_no_global_gauge_axiom"
+   ]
+  },
+  {
+   "node_id": "gauge_transform",
+   "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+   "module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "gribov_no_global_gauge_axiom",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "LieAlgValued1FormIsSmooth.placeholder": "GaugeEquivalent",
+    "gribov_no_global_gauge_axiom": "gribov_no_global_gauge"
+   },
+   "census_level": 4,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "gribov_no_global_gauge_axiom"
+   ],
+   "census_classes": {
+    "project": 2
+   },
+   "module_impure_decls": 22,
+   "module_decls": 197,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification"
+   ]
+  },
+  {
+   "node_id": "general_c1_assembly",
+   "file": "PhysProof/Geometry/FiberBundle/GeneralC1Assembly.lean",
+   "module": "PhysProof.Geometry.FiberBundle.GeneralC1Assembly",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 22,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "grand_unification",
+   "file": "PhysProof/Targets/GrandUnification.lean",
+   "module": "PhysProof.Targets.GrandUnification",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "BekensteinVerificationBoundHolds.placeholder",
+    "constructive_yang_mills_existence_axiom",
+    "ElitzurTheoremHolds.placeholder",
+    "FmsMechanismHolds.placeholder",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieGroupRepIsSmooth.placeholder",
+    "PatiSalamSpinIsomorphismHolds.placeholder",
+    "[open sorry in renormalization_group]",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness",
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "transferMatrix_spectral_square_root_exists",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "OSHamiltonian_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in renormalization_group]"
+   ],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "BekensteinVerificationBoundHolds.placeholder": "BekensteinVerificationBoundHolds.placeholder",
+    "compact_simple_classification": "grand_unified_bootstrap",
+    "constructive_yang_mills_existence_axiom": "grand_unified_bootstrap_unconditional"
+   },
+   "census_level": 4,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "BekensteinVerificationBoundHolds.placeholder",
+    "compact_simple_classification",
+    "constructive_yang_mills_existence_axiom"
+   ],
+   "census_classes": {
+    "project": 3
+   },
+   "module_impure_decls": 15,
+   "module_decls": 42,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder",
+    "PhysProof/Physics/GUT/PatiSalam.lean::PatiSalamSpinIsomorphismHolds.placeholder",
+    "PhysProof/Physics/GUT/SymmetryBreaking.lean::ElitzurTheoremHolds.placeholder",
+    "PhysProof/Physics/GUT/SymmetryBreaking.lean::FmsMechanismHolds.placeholder",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_cluster_decomposition",
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_temperedness",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists"
+   ]
+  },
+  {
+   "node_id": "gut_anomaly",
+   "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+   "module": "PhysProof.Physics.GUT.AnomalyCancellation",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 5,
+   "strat_closure": [
+    "LieGroupRepIsSmooth.placeholder",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 51,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "gut_coupling",
+   "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+   "module": "PhysProof.Physics.GUT.CouplingUnification",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "[open sorry in renormalization_group]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieGroupRepIsSmooth.placeholder",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness",
+    "transferMatrix_spectral_square_root_exists"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in renormalization_group]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 64,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_cluster_decomposition",
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_temperedness",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists"
+   ]
+  },
+  {
+   "node_id": "gut_georgi_glashow",
+   "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+   "module": "PhysProof.Physics.GUT.GeorgiGlashow",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 5,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieGroupRepIsSmooth.placeholder"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "LieGroupRepIsSmooth.placeholder": "fiveBarRep"
+   },
+   "census_level": 2,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "LieGroupRepIsSmooth.placeholder"
+   ],
+   "census_classes": {
+    "project": 1
+   },
+   "module_impure_decls": 2,
+   "module_decls": 61,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification"
+   ]
+  },
+  {
+   "node_id": "gut_pati_salam",
+   "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+   "module": "PhysProof.Physics.GUT.PatiSalam",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 5,
+   "strat_closure": [
+    "PatiSalamSpinIsomorphismHolds.placeholder",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "PatiSalamSpinIsomorphismHolds.placeholder": "PatiSalamSpinIsomorphismHolds.placeholder"
+   },
+   "census_level": 4,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "PatiSalamSpinIsomorphismHolds.placeholder"
+   ],
+   "census_classes": {
+    "project": 1
+   },
+   "module_impure_decls": 2,
+   "module_decls": 46,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification"
+   ]
+  },
+  {
+   "node_id": "gut_spin10",
+   "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+   "module": "PhysProof.Physics.GUT.Spin10Model",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 5,
+   "strat_closure": [
+    "PatiSalamSpinIsomorphismHolds.placeholder",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieGroupRepIsSmooth.placeholder"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 29,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Physics/GUT/PatiSalam.lean::PatiSalamSpinIsomorphismHolds.placeholder"
+   ]
+  },
+  {
+   "node_id": "gut_symmetry_breaking",
+   "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+   "module": "PhysProof.Physics.GUT.SymmetryBreaking",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 5,
+   "strat_closure": [
+    "ElitzurTheoremHolds.placeholder",
+    "FmsMechanismHolds.placeholder",
+    "LieGroupRepIsSmooth.placeholder",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "ElitzurTheoremHolds.placeholder": "ElitzurTheoremHolds.placeholder",
+    "FmsMechanismHolds.placeholder": "FmsMechanismHolds.placeholder"
+   },
+   "census_level": 4,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "ElitzurTheoremHolds.placeholder",
+    "FmsMechanismHolds.placeholder"
+   ],
+   "census_classes": {
+    "project": 2
+   },
+   "module_impure_decls": 4,
+   "module_decls": 72,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "holographic_entropy_cone",
+   "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+   "module": "PhysProof.Targets.HolographicEntropyCone",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 4,
+   "strat_closure": [
+    "BoussoBoundHolds.placeholder",
+    "CasiniBoundHolds.placeholder",
+    "HolographicPrincipleHolds.placeholder",
+    "EntanglementIsGeometryHolds.placeholder",
+    "IsPerfectHaPPY.placeholder",
+    "MeraEntanglementAreaLawHolds.placeholder",
+    "BondIsBekenstein.placeholder"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 72,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Foundations/Pregeometry/TensorNetwork.lean::BondIsBekenstein.placeholder",
+    "PhysProof/Foundations/Pregeometry/TensorNetwork.lean::IsPerfectHaPPY.placeholder",
+    "PhysProof/Foundations/Pregeometry/TensorNetwork.lean::MeraEntanglementAreaLawHolds.placeholder",
+    "PhysProof/Targets/HolographicEntropy.lean::BoussoBoundHolds.placeholder",
+    "PhysProof/Targets/HolographicEntropy.lean::CasiniBoundHolds.placeholder",
+    "PhysProof/Targets/HolographicEntropy.lean::EntanglementIsGeometryHolds.placeholder",
+    "PhysProof/Targets/HolographicEntropy.lean::HolographicPrincipleHolds.placeholder"
+   ]
+  },
+  {
+   "node_id": "horizontal_lift_gap",
+   "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftGap",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "LieAlgValued1FormIsSmooth.placeholder": "HorizontalLiftGap.canonicalConnection"
+   },
+   "census_level": 2,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "LieAlgValued1FormIsSmooth.placeholder"
+   ],
+   "census_classes": {
+    "project": 1
+   },
+   "module_impure_decls": 6,
+   "module_decls": 20,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification"
+   ]
+  },
+  {
+   "node_id": "horizontal_lift_picard",
+   "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftPicard",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 100,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "horizontal_velocity",
+   "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalVelocity",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 17,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "jacobson_derivation",
+   "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+   "module": "PhysProof.Physics.Quantum.JacobsonDerivation",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "VerlindeEntropicGravityHolds.placeholder",
+    "IsGloballyHyperbolicP.placeholder",
+    "HasCauchySurfaceP.placeholder",
+    "CausallyConvexM.placeholder",
+    "PreservesOrientationM.placeholder",
+    "[open sorry in lcqft]",
+    "borchers_wightman_hk_net",
+    "borchers_wightman_hk_gap_transfer"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in lcqft]"
+   ],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "Jacobson.VerlindeEntropicGravityHolds.placeholder": "Jacobson.VerlindeEntropicGravityHolds.placeholder"
+   },
+   "census_level": 4,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "Jacobson.VerlindeEntropicGravityHolds.placeholder"
+   ],
+   "census_classes": {
+    "project": 1
+   },
+   "module_impure_decls": 2,
+   "module_decls": 110,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_gap_transfer",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_net",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::CausallyConvexM.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::HasCauchySurfaceP.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::IsGloballyHyperbolicP.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::PreservesOrientationM.placeholder"
+   ]
+  },
+  {
+   "node_id": "killing_form",
+   "file": "PhysProof/Geometry/FiberBundle/KillingForm.lean",
+   "module": "PhysProof.Geometry.FiberBundle.KillingForm",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 17,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "lattice_gap",
+   "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+   "module": "PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "transferMatrix_spectral_square_root_exists"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 99,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists"
+   ]
+  },
+  {
+   "node_id": "lattice_limit_statement_audit",
+   "file": "PhysProof/Physics/QFT/Constructive/LatticeLimitStatementAudit.lean",
+   "module": "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "[open sorry in lattice_limit]",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "transferMatrix_spectral_square_root_exists",
+    "OSHamiltonian_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in lattice_limit]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 20,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_cluster_decomposition",
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_temperedness",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists"
+   ]
+  },
+  {
+   "node_id": "live_import_hollow",
+   "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+   "module": "PhysProof.Foundations.Metatheory.LiveImportHollow",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 4,
+   "strat_closure": [
+    "correspondence_falsifier_specified_to_H1",
+    "correspondence_falsifier_axiom_discharged_to_H2"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 117,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::correspondence_falsifier_axiom_discharged_to_H2",
+    "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::correspondence_falsifier_specified_to_H1"
+   ]
+  },
+  {
+   "node_id": "local_triviality",
+   "file": "PhysProof/Geometry/FiberBundle/LocalTriviality.lean",
+   "module": "PhysProof.Geometry.FiberBundle.LocalTriviality",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 5,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 111,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification"
+   ]
+  },
+  {
+   "node_id": "mass_gap_impossible",
+   "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+   "module": "PhysProof.Foundations.ConstructorTheory.MassGapAsImpossibility",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 4,
+   "strat_closure": [
+    "ConstructorRetainsAbility.placeholder"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 90,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Foundations/ConstructorTheory/Task.lean::ConstructorRetainsAbility.placeholder"
+   ]
+  },
+  {
+   "node_id": "matrix_horizontal_lift",
+   "file": "PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean",
+   "module": "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 83,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "maxwell",
+   "file": "PhysProof/Physics/Classical/Maxwell.lean",
+   "module": "PhysProof.Physics.Classical.Maxwell",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 24,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "neural_approx",
+   "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+   "module": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting",
+    "gribov_no_global_gauge_axiom",
+    "borchers_wightman_hk_net",
+    "borchers_wightman_hk_gap_transfer",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "OSHamiltonian_axiom",
+    "LieGroupRepIsSmooth.placeholder",
+    "transferMatrix_spectral_square_root_exists",
+    "constructive_yang_mills_existence_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 373,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean::gribov_no_global_gauge_axiom",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_gap_transfer",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_net",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting",
+    "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_axiom"
+   ]
+  },
+  {
+   "node_id": "neural_gap_detection",
+   "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+   "module": "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting",
+    "gribov_no_global_gauge_axiom",
+    "borchers_wightman_hk_net",
+    "borchers_wightman_hk_gap_transfer",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "OSHamiltonian_axiom",
+    "LieGroupRepIsSmooth.placeholder",
+    "transferMatrix_spectral_square_root_exists",
+    "constructive_yang_mills_existence_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 118,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean::gribov_no_global_gauge_axiom",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_gap_transfer",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_net",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting",
+    "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_axiom"
+   ]
+  },
+  {
+   "node_id": "neural_verification",
+   "file": "PhysProof/Targets/NeuralVerification.lean",
+   "module": "PhysProof.Targets.NeuralVerification",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting",
+    "gribov_no_global_gauge_axiom",
+    "borchers_wightman_hk_net",
+    "borchers_wightman_hk_gap_transfer",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "OSHamiltonian_axiom",
+    "LieGroupRepIsSmooth.placeholder",
+    "transferMatrix_spectral_square_root_exists",
+    "constructive_yang_mills_existence_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 134,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean::gribov_no_global_gauge_axiom",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_gap_transfer",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_net",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting",
+    "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_axiom"
+   ]
+  },
+  {
+   "node_id": "os_axioms",
+   "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+   "module": "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 3,
+   "strat_closure": [
+    "OSHamiltonian_axiom"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 86,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom"
+   ]
+  },
+  {
+   "node_id": "os_halfspace_bridge",
+   "file": "PhysProof/Physics/QFT/Axioms/OSHalfSpaceBridge.lean",
+   "module": "PhysProof.Physics.QFT.Axioms.OSHalfSpaceBridge",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 3,
+   "strat_closure": [
+    "OSHamiltonian_axiom"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 17,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom"
+   ]
+  },
+  {
+   "node_id": "parallel_transport_along",
+   "file": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
+   "module": "PhysProof.Geometry.FiberBundle.ParallelTransportAlong",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 12,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "plaquette_model",
+   "file": "PhysProof/Geometry/FiberBundle/PlaquetteModel.lean",
+   "module": "PhysProof.Geometry.FiberBundle.PlaquetteModel",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 26,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "prediction_equiv",
+   "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+   "module": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting",
+    "gribov_no_global_gauge_axiom",
+    "borchers_wightman_hk_net",
+    "borchers_wightman_hk_gap_transfer",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "OSHamiltonian_axiom",
+    "LieGroupRepIsSmooth.placeholder",
+    "transferMatrix_spectral_square_root_exists",
+    "constructive_yang_mills_existence_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 31,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean::gribov_no_global_gauge_axiom",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_gap_transfer",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_net",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting",
+    "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_axiom"
+   ]
+  },
+  {
+   "node_id": "pregeometry_discrete_minimum_triangle",
+   "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
+   "module": "PhysProof.Foundations.Pregeometry.Triangle",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 4,
+   "strat_closure": [
+    "BDActionContinuumLimitHolds.placeholder",
+    "VolumeOperatorSelfAdjointHolds.placeholder",
+    "SpinNetworkFromTriangulationHolds.placeholder",
+    "SpinNetworkHolonomyHolds.placeholder",
+    "order_plus_number_eq_geometry",
+    "bekenstein_constrains_causet_size",
+    "LieGroupRepIsSmooth.placeholder"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 53,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean::BDActionContinuumLimitHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean::bekenstein_constrains_causet_size",
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean::order_plus_number_eq_geometry",
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean::SpinNetworkFromTriangulationHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean::SpinNetworkHolonomyHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean::VolumeOperatorSelfAdjointHolds.placeholder"
+   ]
+  },
+  {
+   "node_id": "pregeometry_target",
+   "file": "PhysProof/Targets/PregeometryTarget.lean",
+   "module": "PhysProof.Targets.PregeometryTarget",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "PregeometryThesisHolds.placeholder",
+    "BitsToGeometryHolds.placeholder",
+    "GeometryToGravityHolds.placeholder",
+    "GravityToMatterHolds.placeholder",
+    "BootstrapHolds.placeholder",
+    "UniverseBitCountBoundHolds.placeholder",
+    "order_plus_number_eq_geometry",
+    "bekenstein_constrains_causet_size",
+    "HauptvermutungHolds.placeholder",
+    "MalamentTheoremHolds.placeholder",
+    "KleitmanRothschildHolds.placeholder",
+    "CheegerMullerSchraderHolds.placeholder",
+    "ReggeParallelsWilsonHolds.placeholder",
+    "IsPerfectHaPPY.placeholder",
+    "MeraEntanglementAreaLawHolds.placeholder",
+    "BondIsBekenstein.placeholder",
+    "IsGloballyHyperbolicP.placeholder",
+    "HasCauchySurfaceP.placeholder",
+    "CausallyConvexM.placeholder",
+    "PreservesOrientationM.placeholder",
+    "[open sorry in lcqft]",
+    "VerlindeEntropicGravityHolds.placeholder",
+    "WdwVsStoneHolds.placeholder",
+    "PageWoottersMechanismHolds.placeholder",
+    "HartleHawkingNoBoundaryHolds.placeholder",
+    "BoussoBoundHolds.placeholder",
+    "CasiniBoundHolds.placeholder",
+    "HolographicPrincipleHolds.placeholder",
+    "EntanglementIsGeometryHolds.placeholder",
+    "SpontaneousDimensionalReductionHolds.placeholder",
+    "LawWithoutLawHolds.placeholder",
+    "BitCountDeterminesDimensionHolds.placeholder",
+    "BDActionContinuumLimitHolds.placeholder",
+    "RideoutSorkinClassificationHolds.placeholder",
+    "SprinklingExpectedCountHolds.placeholder",
+    "MyrheimMeyerDimensionHolds.placeholder",
+    "CdtPhaseStructureHolds.placeholder",
+    "CdtSpectralDimensionReductionHolds.placeholder",
+    "VolumeOperatorSelfAdjointHolds.placeholder",
+    "SpinNetworkFromTriangulationHolds.placeholder",
+    "SpinNetworkHolonomyHolds.placeholder",
+    "SpinfoamBoundaryHolds.placeholder",
+    "BarrettCraneAmplitudeHolds.placeholder",
+    "EPRLAmplitudeHolds.placeholder",
+    "SpinfoamReggeLimitHolds.placeholder",
+    "SpinfoamPartitionFunctionHolds.placeholder",
+    "SpinfoamCosmologicalConstantHolds.placeholder",
+    "SpinfoamCompositionHolds.placeholder",
+    "borchers_wightman_hk_net",
+    "borchers_wightman_hk_gap_transfer",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting",
+    "gribov_no_global_gauge_axiom",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "OSHamiltonian_axiom",
+    "LieGroupRepIsSmooth.placeholder",
+    "transferMatrix_spectral_square_root_exists",
+    "constructive_yang_mills_existence_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in lcqft]"
+   ],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "PregeometryTarget.BitsToGeometryHolds.placeholder": "PregeometryTarget.BitsToGeometryHolds.placeholder",
+    "PregeometryTarget.BootstrapHolds.placeholder": "PregeometryTarget.BootstrapHolds.placeholder",
+    "PregeometryTarget.GeometryToGravityHolds.placeholder": "PregeometryTarget.GeometryToGravityHolds.placeholder",
+    "PregeometryTarget.GravityToMatterHolds.placeholder": "PregeometryTarget.GravityToMatterHolds.placeholder",
+    "PregeometryTarget.PregeometryThesisHolds.placeholder": "PregeometryTarget.PregeometryThesisHolds.placeholder",
+    "PregeometryTarget.UniverseBitCountBoundHolds.placeholder": "PregeometryTarget.UniverseBitCountBoundHolds.placeholder"
+   },
+   "census_level": 4,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "PregeometryTarget.BitsToGeometryHolds.placeholder",
+    "PregeometryTarget.BootstrapHolds.placeholder",
+    "PregeometryTarget.GeometryToGravityHolds.placeholder",
+    "PregeometryTarget.GravityToMatterHolds.placeholder",
+    "PregeometryTarget.PregeometryThesisHolds.placeholder",
+    "PregeometryTarget.UniverseBitCountBoundHolds.placeholder"
+   ],
+   "census_classes": {
+    "project": 6
+   },
+   "module_impure_decls": 12,
+   "module_decls": 31,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean::BDActionContinuumLimitHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean::CdtPhaseStructureHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean::CdtSpectralDimensionReductionHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean::bekenstein_constrains_causet_size",
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean::order_plus_number_eq_geometry",
+    "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean::RideoutSorkinClassificationHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean::BitCountDeterminesDimensionHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean::LawWithoutLawHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean::SpontaneousDimensionalReductionHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::HauptvermutungHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::KleitmanRothschildHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::MalamentTheoremHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean::CheegerMullerSchraderHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean::ReggeParallelsWilsonHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean::SpinNetworkFromTriangulationHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean::SpinNetworkHolonomyHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean::VolumeOperatorSelfAdjointHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean::BarrettCraneAmplitudeHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean::EPRLAmplitudeHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean::SpinfoamBoundaryHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean::SpinfoamCompositionHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean::SpinfoamCosmologicalConstantHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean::SpinfoamPartitionFunctionHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean::SpinfoamReggeLimitHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean::MyrheimMeyerDimensionHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean::SprinklingExpectedCountHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/TensorNetwork.lean::BondIsBekenstein.placeholder",
+    "PhysProof/Foundations/Pregeometry/TensorNetwork.lean::IsPerfectHaPPY.placeholder",
+    "PhysProof/Foundations/Pregeometry/TensorNetwork.lean::MeraEntanglementAreaLawHolds.placeholder",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean::gribov_no_global_gauge_axiom",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_gap_transfer",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_net",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::CausallyConvexM.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::HasCauchySurfaceP.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::IsGloballyHyperbolicP.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::PreservesOrientationM.placeholder",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists",
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean::VerlindeEntropicGravityHolds.placeholder",
+    "PhysProof/Physics/Quantum/WheelerDeWitt.lean::HartleHawkingNoBoundaryHolds.placeholder",
+    "PhysProof/Physics/Quantum/WheelerDeWitt.lean::PageWoottersMechanismHolds.placeholder",
+    "PhysProof/Physics/Quantum/WheelerDeWitt.lean::WdwVsStoneHolds.placeholder",
+    "PhysProof/Targets/HolographicEntropy.lean::BoussoBoundHolds.placeholder",
+    "PhysProof/Targets/HolographicEntropy.lean::CasiniBoundHolds.placeholder",
+    "PhysProof/Targets/HolographicEntropy.lean::EntanglementIsGeometryHolds.placeholder",
+    "PhysProof/Targets/HolographicEntropy.lean::HolographicPrincipleHolds.placeholder",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting",
+    "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_axiom"
+   ]
+  },
+  {
+   "node_id": "principal_bundle",
+   "file": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean",
+   "module": "PhysProof.Geometry.FiberBundle.PrincipalBundle",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 5,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 124,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification"
+   ]
+  },
+  {
+   "node_id": "problem_frontier",
+   "file": "PhysProof/Foundations/ProofEconomy/Frontier.lean",
+   "module": "PhysProof.Foundations.ProofEconomy.Frontier",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 61,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "qd_causal_records",
+   "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
+   "module": "PhysProof.Foundations.QuantumDarwinism.CausalRecords",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 4,
+   "strat_closure": [
+    "order_plus_number_eq_geometry",
+    "bekenstein_constrains_causet_size"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 10,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean::bekenstein_constrains_causet_size",
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean::order_plus_number_eq_geometry"
+   ]
+  },
+  {
+   "node_id": "qd_emergence_chain",
+   "file": "PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean",
+   "module": "PhysProof.Foundations.QuantumDarwinism.EmergenceChain",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "VerlindeEntropicGravityHolds.placeholder",
+    "IsGloballyHyperbolicP.placeholder",
+    "HasCauchySurfaceP.placeholder",
+    "CausallyConvexM.placeholder",
+    "PreservesOrientationM.placeholder",
+    "[open sorry in lcqft]",
+    "borchers_wightman_hk_net",
+    "borchers_wightman_hk_gap_transfer"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in lcqft]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 34,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_gap_transfer",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_net",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::CausallyConvexM.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::HasCauchySurfaceP.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::IsGloballyHyperbolicP.placeholder",
+    "PhysProof/Physics/QFT/Axioms/LCQFT.lean::PreservesOrientationM.placeholder",
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean::VerlindeEntropicGravityHolds.placeholder"
+   ]
+  },
+  {
+   "node_id": "renormalization_group_statement_audit",
+   "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+   "module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "[open sorry in renormalization_group]",
+    "mathlib_debt_limit_cluster_decomposition",
+    "mathlib_debt_limit_temperedness",
+    "transferMatrix_spectral_square_root_exists"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in renormalization_group]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 24,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_cluster_decomposition",
+    "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_temperedness",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists"
+   ]
+  },
+  {
+   "node_id": "schmidhuber_compiled",
+   "file": "PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean",
+   "module": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 311,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "schwartz_yukawa_o4_control",
+   "file": "PhysProof/Physics/QFT/Axioms/SchwartzYukawaControl.lean",
+   "module": "PhysProof.Physics.QFT.Axioms.SchwartzYukawaControl",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 3,
+   "strat_closure": [
+    "OSHamiltonian_axiom"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 149,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom"
+   ]
+  },
+  {
+   "node_id": "second_order_transport",
+   "file": "PhysProof/Geometry/FiberBundle/SecondOrderTransport.lean",
+   "module": "PhysProof.Geometry.FiberBundle.SecondOrderTransport",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 33,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "short_gap_detector",
+   "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+   "module": "PhysProof.Foundations.ItFromBit.ShortGapDetector",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 83,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "sm_gauge_group",
+   "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+   "module": "PhysProof.Physics.GUT.StandardModelGroup",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 5,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 72,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification"
+   ]
+  },
+  {
+   "node_id": "smooth_horizontal_lift",
+   "file": "PhysProof/Geometry/FiberBundle/SmoothHorizontalLift.lean",
+   "module": "PhysProof.Geometry.FiberBundle.SmoothHorizontalLift",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 127,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "so_connectivity",
+   "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+   "module": "PhysProof.Algebra.LieGroup.SOConnectivity",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 5,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 263,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification"
+   ]
+  },
+  {
+   "node_id": "spectral_hierarchy",
+   "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
+   "module": "PhysProof.Targets.SpectralGapHierarchy",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 6,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "spin_network_test",
+   "file": "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
+   "module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 4,
+   "strat_closure": [
+    "VolumeOperatorSelfAdjointHolds.placeholder",
+    "SpinNetworkFromTriangulationHolds.placeholder",
+    "SpinNetworkHolonomyHolds.placeholder",
+    "LieGroupRepIsSmooth.placeholder"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 77,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean::SpinNetworkFromTriangulationHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean::SpinNetworkHolonomyHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean::VolumeOperatorSelfAdjointHolds.placeholder"
+   ]
+  },
+  {
+   "node_id": "sprinkling_expected_count_boundary",
+   "file": "PhysProof/Foundations/Pregeometry/SprinklingExpectedCountBoundary.lean",
+   "module": "PhysProof.Foundations.Pregeometry.SprinklingExpectedCountBoundary",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 4,
+   "strat_closure": [
+    "HauptvermutungHolds.placeholder",
+    "MalamentTheoremHolds.placeholder",
+    "KleitmanRothschildHolds.placeholder",
+    "order_plus_number_eq_geometry",
+    "bekenstein_constrains_causet_size"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 36,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean::bekenstein_constrains_causet_size",
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean::order_plus_number_eq_geometry",
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::HauptvermutungHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::KleitmanRothschildHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean::MalamentTheoremHolds.placeholder"
+   ]
+  },
+  {
+   "node_id": "su2_irreps",
+   "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+   "module": "PhysProof.Algebra.LieGroup.SU2Irreps",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "LieGroupRepIsSmooth.placeholder"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 200,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "su3_color_factors",
+   "file": "PhysProof/Physics/QFT/SU3ColorFactors.lean",
+   "module": "PhysProof.Physics.QFT.SU3ColorFactors",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 63,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "tao_math2_compiled",
+   "file": "PhysProof/Foundations/Metatheory/TaoMath2.lean",
+   "module": "PhysProof.Foundations.Metatheory.TaoMath2",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 186,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "theophyseval_gemini_compiled",
+   "file": "PhysProof/Foundations/Metatheory/TheoPhysEvalGemini.lean",
+   "module": "PhysProof.Foundations.Metatheory.TheoPhysEvalGemini",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 204,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "triangle_pattern_meta",
+   "file": "PhysProof/Foundations/TrianglePattern.lean",
+   "module": "PhysProof.Foundations.TrianglePattern",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 4,
+   "strat_closure": [
+    "ConstructorRetainsAbility.placeholder",
+    "BDActionContinuumLimitHolds.placeholder",
+    "VolumeOperatorSelfAdjointHolds.placeholder",
+    "SpinNetworkFromTriangulationHolds.placeholder",
+    "SpinNetworkHolonomyHolds.placeholder",
+    "order_plus_number_eq_geometry",
+    "bekenstein_constrains_causet_size",
+    "LieGroupRepIsSmooth.placeholder"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 47,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Foundations/ConstructorTheory/Task.lean::ConstructorRetainsAbility.placeholder",
+    "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean::BDActionContinuumLimitHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean::bekenstein_constrains_causet_size",
+    "PhysProof/Foundations/Pregeometry/CausalSet.lean::order_plus_number_eq_geometry",
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean::SpinNetworkFromTriangulationHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean::SpinNetworkHolonomyHolds.placeholder",
+    "PhysProof/Foundations/Pregeometry/SpinNetwork.lean::VolumeOperatorSelfAdjointHolds.placeholder"
+   ]
+  },
+  {
+   "node_id": "uat_it_from_bit",
+   "file": "PhysProof/Targets/ItFromBitUAT.lean",
+   "module": "PhysProof.Targets.ItFromBitUAT",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting",
+    "gribov_no_global_gauge_axiom",
+    "borchers_wightman_hk_net",
+    "borchers_wightman_hk_gap_transfer",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "OSHamiltonian_axiom",
+    "LieGroupRepIsSmooth.placeholder",
+    "transferMatrix_spectral_square_root_exists",
+    "constructive_yang_mills_existence_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 31,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean::gribov_no_global_gauge_axiom",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_gap_transfer",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_net",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting",
+    "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_axiom"
+   ]
+  },
+  {
+   "node_id": "unitary_bundle_lift",
+   "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+   "module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 200,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "verification_asymmetry",
+   "file": "PhysProof/Foundations/Interpretability/VerificationAsymmetry.lean",
+   "module": "PhysProof.Foundations.Interpretability.VerificationAsymmetry",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 10,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "ym_action",
+   "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+   "module": "PhysProof.Physics.Classical.YangMillsClassical",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 83,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "ym_equations",
+   "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+   "module": "PhysProof.Physics.Classical.YangMillsClassical",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "pure",
+   "mechanism": [],
+   "example_carrier": {},
+   "census_level": 1,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [],
+   "census_classes": {},
+   "module_impure_decls": 0,
+   "module_decls": 83,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder"
+   ]
+  },
+  {
+   "node_id": "ym_mass_gap",
+   "file": "PhysProof/Targets/YangMillsMassGap.lean",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "constructive_yang_mills_existence_axiom",
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "[open sorry in os_recon]",
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "transferMatrix_spectral_square_root_exists",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "OSHamiltonian_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in os_recon]"
+   ],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "compact_simple_classification": "constructive_yang_mills_existence_axiom",
+    "constructive_yang_mills_existence_axiom": "constructive_yang_mills_existence_axiom",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom": "yang_mills_3d_mass_gap_unconditional"
+   },
+   "census_level": 3,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "compact_simple_classification",
+    "constructive_yang_mills_existence_axiom",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "census_classes": {
+    "project": 3
+   },
+   "module_impure_decls": 11,
+   "module_decls": 14,
+   "omitted_project_axioms": [],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists"
+   ]
+  }
+ ],
+ "non_l1_with_omitted_kernel_axioms": [
+  {
+   "node_id": "digital_physics",
+   "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+   "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 6,
+   "strat_closure": [
+    "KillingFormNegativeDefinite.placeholder",
+    "compact_simple_classification",
+    "LieAlgValued1FormIsSmooth.placeholder",
+    "[open sorry in connection]",
+    "LieAlgValued2FormIsSmooth.placeholder",
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting",
+    "gribov_no_global_gauge_axiom",
+    "borchers_wightman_hk_net",
+    "borchers_wightman_hk_gap_transfer",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "OSHamiltonian_axiom",
+    "LieGroupRepIsSmooth.placeholder",
+    "transferMatrix_spectral_square_root_exists",
+    "constructive_yang_mills_existence_axiom"
+   ],
+   "strat_sorry_markers": [
+    "[open sorry in connection]"
+   ],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "Metatheory.IsDefEq": "verified_digital_physics_bootstrap"
+   },
+   "census_level": 2,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "Metatheory.IsDefEq"
+   ],
+   "census_classes": {
+    "project": 1
+   },
+   "module_impure_decls": 1,
+   "module_decls": 110,
+   "omitted_project_axioms": [
+    "PhysProof/Foundations/Metatheory/Soundness.lean::IsDefEq"
+   ],
+   "omitted_other": [],
+   "extra_in_strat_closure": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean::gribov_no_global_gauge_axiom",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_gap_transfer",
+    "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_net",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting",
+    "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_axiom"
+   ]
+  },
+  {
+   "node_id": "finite_mass",
+   "file": "PhysProof/Targets/YangMillsMassGap.lean",
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "constructive_yang_mills_existence_axiom"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "compact_simple_classification": "constructive_yang_mills_existence_axiom",
+    "constructive_yang_mills_existence_axiom": "constructive_yang_mills_existence_axiom",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom": "yang_mills_3d_mass_gap_unconditional"
+   },
+   "census_level": 3,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "compact_simple_classification",
+    "constructive_yang_mills_existence_axiom",
+    "os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "census_classes": {
+    "project": 3
+   },
+   "module_impure_decls": 11,
+   "module_decls": 14,
+   "omitted_project_axioms": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom"
+   ],
+   "omitted_other": [],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "fuel_bounded_agree_bf",
+   "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+   "module": "PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "native_decide auxiliary axiom (no stratifier level)"
+   ],
+   "example_carrier": {
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "phases14_scanState_verified._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1": "Interpretability.gapDetectorBitmap_meets_gapOracle"
+   },
+   "census_level": 2,
+   "census_level_is_lower_bound": true,
+   "census_axioms": [
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1",
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1"
+   ],
+   "census_classes": {
+    "native_decide": 17
+   },
+   "module_impure_decls": 3,
+   "module_decls": 42,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
+    "bitmap_correct_zero_tail._native.native_decide.ax_1_1",
+    "phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
+    "phases14_fullTape_verified._native.native_decide.ax_1_1",
+    "phases14_scanState_verified._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_00._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_01._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_10._native.native_decide.ax_1_1",
+    "scanBody_fullCheck_11._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_tapeCheck_11._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_00._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_01._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_10._native.native_decide.ax_1_1",
+    "scanBody_wideTapeCheck_11._native.native_decide.ax_1_1"
+   ],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "p_vs_np_compiled",
+   "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+   "module": "PhysProof.Foundations.Metatheory.PvsNPCompiled",
+   "node_status": "done",
+   "node_sorry_count": 3,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+   ],
+   "example_carrier": {
+    "sorryAx": "Metatheory.PvsNPCompiled.p_ne_np_open"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "sorryAx"
+   ],
+   "census_classes": {
+    "sorry": 1
+   },
+   "module_impure_decls": 3,
+   "module_decls": 227,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "sheaf_of_sorries",
+   "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+   "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+   "node_status": "done",
+   "node_sorry_count": 2,
+   "strat_level": 4,
+   "strat_closure": [
+    "correspondence_falsifier_specified_to_H1",
+    "correspondence_falsifier_axiom_discharged_to_H2"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test",
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2": "Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2",
+    "Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1": "Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1",
+    "sorryAx": "Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2_unconditional"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2",
+    "Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1",
+    "sorryAx"
+   ],
+   "census_classes": {
+    "project": 2,
+    "sorry": 1
+   },
+   "module_impure_decls": 4,
+   "module_decls": 65,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": []
+  },
+  {
+   "node_id": "tegmark_ipam_compiled",
+   "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
+   "module": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+   "node_status": "done",
+   "node_sorry_count": 3,
+   "strat_level": 2,
+   "strat_closure": [
+    "cubitt_perez_wolf_encoding",
+    "cubitt_perez_wolf_encoding_computable",
+    "cubitt_perez_wolf_encoding_halting"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+   ],
+   "example_carrier": {
+    "sorryAx": "Metatheory.TegmarkIPAM.asymptotic_internal_transparency_open"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "sorryAx"
+   ],
+   "census_classes": {
+    "sorry": 1
+   },
+   "module_impure_decls": 3,
+   "module_decls": 186,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": [
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_computable",
+    "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding_halting"
+   ]
+  },
+  {
+   "node_id": "wick_rotation",
+   "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+   "module": "PhysProof.Physics.QFT.Constructive.WickRotation",
+   "node_status": "done",
+   "node_sorry_count": 0,
+   "strat_level": 4,
+   "strat_closure": [
+    "WickTwoPointCompatible.placeholder",
+    "OSHamiltonian_axiom"
+   ],
+   "strat_sorry_markers": [],
+   "census_status": "impure",
+   "mechanism": [
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test",
+    "project axiom reached by import, not by blockedBy"
+   ],
+   "example_carrier": {
+    "WickTwoPointCompatible.placeholder": "WickRotation.twoPointCompatible._default",
+    "sorryAx": "massGap_equivalence"
+   },
+   "census_level": 6,
+   "census_level_is_lower_bound": false,
+   "census_axioms": [
+    "WickTwoPointCompatible.placeholder",
+    "sorryAx"
+   ],
+   "census_classes": {
+    "project": 1,
+    "sorry": 1
+   },
+   "module_impure_decls": 4,
+   "module_decls": 82,
+   "omitted_project_axioms": [],
+   "omitted_other": [
+    "sorryAx"
+   ],
+   "extra_in_strat_closure": [
+    "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom"
+   ]
+  }
+ ],
+ "nodes_not_in_census": [],
+ "nodes_in_command_only_modules": [
+  "capstone_vacuity_audit",
+  "connection_kernel_audit",
+  "fockspace_continuity_harness",
+  "headline_scope_ledger",
+  "neural_gap_axiom_audit",
+  "pvm_continuous_axiom_audit",
+  "transfer_matrix_kernel_audit"
+ ],
+ "census_axiom_classes": {
+  "PhysProof.BekensteinVerificationBoundHolds.placeholder": "project",
+  "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder": "project",
+  "PhysProof.Constructive.ContinuumLimitImpliesPoincareHolds.placeholder": "project",
+  "PhysProof.Constructive.ItFromBitHandlesContinuousSymmetriesHolds.placeholder": "project",
+  "PhysProof.Constructive.WilsonActionClassicalLimitHolds.placeholder": "project",
+  "PhysProof.Constructive.mathlib_debt_limit_cluster_decomposition": "project",
+  "PhysProof.Constructive.mathlib_debt_limit_temperedness": "project",
+  "PhysProof.Constructive.transferMatrix_spectral_square_root_exists": "project",
+  "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder": "project",
+  "PhysProof.ElitzurTheoremHolds.placeholder": "project",
+  "PhysProof.FmsMechanismHolds.placeholder": "project",
+  "PhysProof.HolographicEntropy.BoussoBoundHolds.placeholder": "project",
+  "PhysProof.HolographicEntropy.CasiniBoundHolds.placeholder": "project",
+  "PhysProof.HolographicEntropy.EntanglementIsGeometryHolds.placeholder": "project",
+  "PhysProof.HolographicEntropy.HolographicPrincipleHolds.placeholder": "project",
+  "PhysProof.Jacobson.VerlindeEntropicGravityHolds.placeholder": "project",
+  "PhysProof.LCQFT.CausallyConvexM.placeholder": "project",
+  "PhysProof.LCQFT.HasCauchySurfaceP.placeholder": "project",
+  "PhysProof.LCQFT.IsGloballyHyperbolicP.placeholder": "project",
+  "PhysProof.LCQFT.PreservesOrientationM.placeholder": "project",
+  "PhysProof.LieAlgValued1FormIsSmooth.placeholder": "project",
+  "PhysProof.LieAlgValued2FormIsSmooth.placeholder": "project",
+  "PhysProof.LieGroupRepIsSmooth.placeholder": "project",
+  "PhysProof.Metatheory.IsDefEq": "project",
+  "PhysProof.Metatheory.IsDefEq.closedN'": "project",
+  "PhysProof.Metatheory.IsDefEq.isType": "project",
+  "PhysProof.Metatheory.IsDefEq.uniq": "project",
+  "PhysProof.Metatheory.IsDefEq.weakN": "project",
+  "PhysProof.Metatheory.Lean4LeanAdapter.closedN'_through_adapter": "project",
+  "PhysProof.Metatheory.Lean4LeanAdapter.isType_through_adapter": "project",
+  "PhysProof.Metatheory.Lean4LeanAdapter.uniq_through_adapter": "project",
+  "PhysProof.Metatheory.Lean4LeanAdapter.weakN_through_adapter": "project",
+  "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2": "project",
+  "PhysProof.Metatheory.SheafOfSorries.correspondence_falsifier_specified_to_H1": "project",
+  "PhysProof.Metatheory.typeCheck_sound": "project",
+  "PhysProof.PatiSalamSpinIsomorphismHolds.placeholder": "project",
+  "PhysProof.Pregeometry.BDActionContinuumLimitHolds.placeholder": "project",
+  "PhysProof.Pregeometry.BarrettCraneAmplitudeHolds.placeholder": "project",
+  "PhysProof.Pregeometry.BitCountDeterminesDimensionHolds.placeholder": "project",
+  "PhysProof.Pregeometry.BondIsBekenstein.placeholder": "project",
+  "PhysProof.Pregeometry.CdtPhaseStructureHolds.placeholder": "project",
+  "PhysProof.Pregeometry.CdtSpectralDimensionReductionHolds.placeholder": "project",
+  "PhysProof.Pregeometry.CheegerMullerSchraderHolds.placeholder": "project",
+  "PhysProof.Pregeometry.EPRLAmplitudeHolds.placeholder": "project",
+  "PhysProof.Pregeometry.HauptvermutungHolds.placeholder": "project",
+  "PhysProof.Pregeometry.IsPerfectHaPPY.placeholder": "project",
+  "PhysProof.Pregeometry.KleitmanRothschildHolds.placeholder": "project",
+  "PhysProof.Pregeometry.LawWithoutLawHolds.placeholder": "project",
+  "PhysProof.Pregeometry.MalamentTheoremHolds.placeholder": "project",
+  "PhysProof.Pregeometry.MeraEntanglementAreaLawHolds.placeholder": "project",
+  "PhysProof.Pregeometry.MyrheimMeyerDimensionHolds.placeholder": "project",
+  "PhysProof.Pregeometry.ReggeParallelsWilsonHolds.placeholder": "project",
+  "PhysProof.Pregeometry.RideoutSorkinClassificationHolds.placeholder": "project",
+  "PhysProof.Pregeometry.SpinNetworkFromTriangulationHolds.placeholder": "project",
+  "PhysProof.Pregeometry.SpinNetworkHolonomyHolds.placeholder": "project",
+  "PhysProof.Pregeometry.SpinfoamBoundaryHolds.placeholder": "project",
+  "PhysProof.Pregeometry.SpinfoamCompositionHolds.placeholder": "project",
+  "PhysProof.Pregeometry.SpinfoamCosmologicalConstantHolds.placeholder": "project",
+  "PhysProof.Pregeometry.SpinfoamPartitionFunctionHolds.placeholder": "project",
+  "PhysProof.Pregeometry.SpinfoamReggeLimitHolds.placeholder": "project",
+  "PhysProof.Pregeometry.SpontaneousDimensionalReductionHolds.placeholder": "project",
+  "PhysProof.Pregeometry.SprinklingExpectedCountHolds.placeholder": "project",
+  "PhysProof.Pregeometry.VolumeOperatorSelfAdjointHolds.placeholder": "project",
+  "PhysProof.Pregeometry.bekenstein_constrains_causet_size": "project",
+  "PhysProof.Pregeometry.order_plus_number_eq_geometry": "project",
+  "PhysProof.PregeometryTarget.BitsToGeometryHolds.placeholder": "project",
+  "PhysProof.PregeometryTarget.BootstrapHolds.placeholder": "project",
+  "PhysProof.PregeometryTarget.GeometryToGravityHolds.placeholder": "project",
+  "PhysProof.PregeometryTarget.GravityToMatterHolds.placeholder": "project",
+  "PhysProof.PregeometryTarget.PregeometryThesisHolds.placeholder": "project",
+  "PhysProof.PregeometryTarget.UniverseBitCountBoundHolds.placeholder": "project",
+  "PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs": "project",
+  "PhysProof.ReflPos.OSHamiltonian_axiom": "project",
+  "PhysProof.RiemannHypothesis.ConnesTraceFormulaHolds.placeholder": "project",
+  "PhysProof.RiemannHypothesis.MontgomeryPairCorrelationHolds.placeholder": "project",
+  "PhysProof.RiemannHypothesis.riemann_hypothesis_axiom": "project",
+  "PhysProof.WheelerDeWitt.HartleHawkingNoBoundaryHolds.placeholder": "project",
+  "PhysProof.WheelerDeWitt.PageWoottersMechanismHolds.placeholder": "project",
+  "PhysProof.WheelerDeWitt.WdwVsStoneHolds.placeholder": "project",
+  "PhysProof.WickTwoPointCompatible.placeholder": "project",
+  "PhysProof.borchers_wightman_hk_gap_transfer": "project",
+  "PhysProof.borchers_wightman_hk_net": "project",
+  "PhysProof.compact_simple_classification": "project",
+  "PhysProof.constructive_yang_mills_existence_axiom": "project",
+  "PhysProof.cubitt_perez_wolf_encoding": "project",
+  "PhysProof.cubitt_perez_wolf_encoding_computable": "project",
+  "PhysProof.cubitt_perez_wolf_encoding_halting": "project",
+  "PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom": "project",
+  "PhysProof.phases14_c8c9_expected_verified._native.native_decide.ax_1_1": "native_decide",
+  "PhysProof.phases14_fuel_verified._native.native_decide.ax_1_1": "native_decide",
+  "PhysProof.phases14_fullTape_verified._native.native_decide.ax_1_1": "native_decide",
+  "PhysProof.phases14_scanState_verified._native.native_decide.ax_1_1": "native_decide",
+  "PhysProof.scan_iter_frame_0._native.native_decide.ax_1_1": "native_decide",
+  "PhysProof.scan_iter_frame_010._native.native_decide.ax_1_1": "native_decide",
+  "PhysProof.scan_iter_frame_100._native.native_decide.ax_1_1": "native_decide",
+  "PhysProof.scan_iter_frame_110._native.native_decide.ax_1_1": "native_decide",
+  "PhysProof.scan_iter_frame_255._native.native_decide.ax_1_1": "native_decide",
+  "PhysProof.wightman_forward_tube_analyticity_axiom": "project",
+  "PhysProof.wightman_reconstruction_antiunitary_axiom": "project",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_nonzero_tail._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessComputation.0.PhysProof.bitmap_correct_zero_tail._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative.0.PhysProof.add_nonzero_monotone_check._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative.0.PhysProof.allPositions_single1_verified._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative.0.PhysProof.all_ones_match._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative.0.PhysProof.all_positions_match._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative.0.PhysProof.endToEnd_alt_tail_verified._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_cell10_check_00._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_cell10_check_01._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_cell10_check_10._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_cell10_check_11._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_00._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_01._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_10._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_fullCheck_11._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_tapeCheck_00._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_tapeCheck_01._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_tapeCheck_10._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_tapeCheck_11._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_wideTapeCheck_00._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_wideTapeCheck_01._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_wideTapeCheck_10._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks.0.PhysProof.scanBody_wideTapeCheck_11._native.native_decide.ax_1_1": "native_decide",
+  "_private.PhysProof.Geometry.FiberBundle.GaugeTransformation.0.PhysProof.gribov_no_global_gauge_axiom": "project",
+  "sorryAx": "sorry"
+ }
+}
