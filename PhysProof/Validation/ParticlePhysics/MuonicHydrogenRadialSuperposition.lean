@@ -6,7 +6,7 @@ phase: 10
 difficulty: medium
 blocks:
 blockedBy: muonic_hydrogen_proton_radius
-desc: Extends the muonic-hydrogen finite-size node from a charged shell to every spherical charge distribution, and settles the 2P level at the same order. A distribution is a finite measure ν on shell radii; its potential dent is the ν-superposition of shell dents, which is nonnegative, so Tonelli swaps the two integrals and the shell identity ∫4πr²δV dr = (2π/3)s² becomes (2π/3)∫s² dν for every finite ν with nonnegative support and finite second moment. The uniform ball (whose dent the superposition rebuilds, recovering the parent's ball identity without its polynomial integral) and the exponential (dipole) proton with ⟨r²⟩ = 12a² are instances; a shell at negative radius is a kernel counterexample to dropping the support condition. The 2P function r·e^{−r/2a} is proved to solve the l = 1 Coulomb equation at E = −α²m/8; its density vanishes at the origin, so a shell of radius s overlaps it by between e^{−s/a}(π/5)s⁴ and (π/5)s⁴: divided by s² this tends to 0, while the 2S overlap divided by s² stays above 0.99·8π/3. By superposition, every proton supported inside 0.004 a_μ (about 1.14 fm) has its first-order 2S shift within 1 % below c₀∫s² dν and its 2P shift at most ((R/a_μ)²/40)·c₀∫s² dν; for a uniformly charged proton with the extracted rms radius the 2P shift is below 2·10⁻⁶ meV.
+desc: Extends the muonic-hydrogen finite-size node from a charged shell to every spherical charge distribution, and settles the 2P level at the same order. A distribution is a finite measure ν on shell radii; its potential dent is the ν-superposition of shell dents, which is nonnegative, so Tonelli swaps the two integrals and the shell identity ∫4πr²δV dr = (2π/3)s² becomes (2π/3)∫s² dν for every finite ν with nonnegative support and finite second moment. The uniform ball (whose dent the superposition rebuilds, recovering the parent's ball identity without its polynomial integral) and the exponential (dipole) proton with ⟨r²⟩ = 12a² are instances; a shell at negative radius is a kernel counterexample to dropping the support condition. The 2P function r·e^{−r/2a} is proved to solve the l = 1 Coulomb equation at E = −α²m/8; its density vanishes at the origin, so for a, s > 0 a shell of radius s overlaps it by between e^{−s/a}(π/5)s⁴ and (π/5)s⁴: divided by s² this tends to 0 as s → 0⁺, while for 0 < s ≤ 0.003a the 2S overlap divided by s² stays above 0.99·8π/3. By superposition, every proton supported inside 0.004 a_μ (about 1.14 fm) has its first-order 2S shift within 1 % below c₀∫s² dν and its 2P shift at most ((R/a_μ)²/40)·c₀∫s² dν; for a uniformly charged proton with the extracted rms radius the 2P shift is below 2·10⁻⁶ meV.
 relevance: Removes two items from the parent module's list of steps that were not formalised (superposition of shells; the 2P finite-size shift at this order) and extends its 1 % shell bracket to compactly supported distributions, including the uniform-ball proton of the extracted radius. First-order perturbation theory stays the definition, the potential of a distribution is taken as the superposition of shell potentials, and the 2P statements are non-relativistic.
 diffRationale: Tonelli on a nonnegative integrand (Mathlib lintegral_lintegral_swap) with ENNReal/Bochner conversions, withDensity measures for the ball and the exponential proton, polynomial interval integrals, Mathlib's Gamma integral, HasDerivAt for the l = 1 radial equation, a squeeze for the s → 0⁺ limit, and exact rational bounds for the muonic numbers.
 ref: Antognini et al., Ann. Phys. 331, 127 (2013) — the theory frame inherited from muonic_hydrogen_proton_radius; no new numerical values are cited here
@@ -14,9 +14,9 @@ ref: Antognini et al., Ann. Phys. 331, 127 (2013) — the theory frame inherited
 
 /- PLAIN
 A proton is not a thin shell of charge but a cloud. This module proves that whatever
-spherical shape the cloud has, once it is built from thin shells, the muon's 2S level rises
-by the same amount per unit of mean-square radius that a single shell gives: the shells
-simply add. A uniformly charged ball and the exponential cloud behind the "dipole" formula
+spherical shape the cloud has (with a finite mean-square radius), once it is built from thin
+shells, the muon's 2S level rises by the same amount per unit of mean-square radius that a
+single shell gives: the shells simply add. A uniformly charged ball and the exponential cloud behind the "dipole" formula
 are worked out as examples. It also proves why the 2P level, the other end of the measured
 transition, barely moves: the 2P wave is zero at the centre, so a small cloud dents it by an
 amount that shrinks like the fourth power of its size instead of the square. For a uniformly
@@ -37,9 +37,9 @@ One-line answer: for every finite measure `ν` on shell radii with nonnegative s
 finite second moment, the superposed potential dent obeys
 `∫₀^∞ 4πr²·δV_ν(r) dr = (2π/3)·∫ s² dν(s)` (`radial_superposition_moment`); the 2P radial
 function `r·e^{−r/(2a)}` solves the `l = 1` Coulomb equation at `E = −α²m/8`
-(`psi2P_radial_equation`), and its overlap with a shell of radius `s` lies between
-`e^{−s/a}(π/5)s⁴` and `(π/5)s⁴` (`shell2P_bracket`), so divided by `s²` it tends to `0`
-(`shell2P_div_sq_tendsto`).
+(`psi2P_radial_equation`), and for `a, s > 0` its overlap with a shell of radius `s` lies
+between `e^{−s/a}(π/5)s⁴` and `(π/5)s⁴` (`shell2P_bracket`), so divided by `s²` it tends to
+`0` as `s → 0⁺` (`shell2P_div_sq_tendsto`).
 
 ## The physics
 

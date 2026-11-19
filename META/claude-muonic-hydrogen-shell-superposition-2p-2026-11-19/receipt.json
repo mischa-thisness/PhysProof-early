@@ -1,0 +1,357 @@
+{
+ "task": "claude-muonic-hydrogen-shell-superposition-2p-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/muonic-hydrogen-shell-superposition-2p-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
+   "sha256": "1eb65243e83158063e344b777ff468d37e6b778496dcf9df44bfe1e7a45afeb5",
+   "lines": 1377
+  },
+  {
+   "path": "META/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19/mutants/MutantsA.lean.txt",
+   "sha256": "4389e078c50efbfc8e09ad6c54b7771d463e1dc20c65286b3223b1e3310694eb",
+   "lines": 98
+  },
+  {
+   "path": "META/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19/mutants/MutantsB.lean.txt",
+   "sha256": "4fd3d0083139e2bbb3b0e568face84796f177c5c13bd62e1ca0ca863a3145925",
+   "lines": 57
+  },
+  {
+   "path": "META/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19/mutants/MutantsA.output.txt",
+   "sha256": "ab5600cc7dbf038fa8f86e632c41ddd0ec412f83f56da8c40c8fba5555c137a8",
+   "lines": 48
+  },
+  {
+   "path": "META/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19/mutants/MutantsB.output.txt",
+   "sha256": "38b123b6e3b3d4eb7ffe87ecc8c2ae9ed0de5b7cef844475fd0bba7025f9bafd",
+   "lines": 34
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19 PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings; 58 assert_pure_kernel guards pass silently; 14 #print axioms lines, all [propext, Classical.choice, Quot.sound]. Last lines: axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.ballProton_firstOrderShift2P_lt' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.superposition_fails_for_negative_radius' depends on axioms: [propext, Classical.choice, Quot.sound] 'PhysProof.MuonicHydrogen.psi2P_not_l0_solution' depends on axioms: [propext, Classical.choice, Quot.sound] ",
+   "file_sha256": "1eb65243e83158063e344b777ff468d37e6b778496dcf9df44bfe1e7a45afeb5"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19 PhysProof/Validation/ParticlePhysics/MuonicHydrogenRadialSuperposition.lean --olean",
+   "exit_code": 0,
+   "output_tail": "no errors; run on the committed version b6bab0957 (sha256 c8df593ea1ef6463ab71a56df0ba0f066cb39c84fe802e5034726554beec4e26), which differs from the final file only in three docstring edits (module header and @dashboard/PLAIN wording); the olean feeds MutantsB",
+   "file_sha256": "c8df593ea1ef6463ab71a56df0ba0f066cb39c84fe802e5034726554beec4e26"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19 .scratch-work/MutantsA.lean   (copy: META/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19/mutants/MutantsA.lean.txt)",
+   "exit_code": 1,
+   "output_tail": "[apply] ring_nf The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form. Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead. .scratch-work/MutantsA.lean:77:2: error: unsolved goals case inr s : ℝ hs : s ≠ 0 h : ∀ (r : ℝ), 4 * Real.pi * r ^ 2 * (1 / r - 1 / s) * r ^ 2 = 4 * Real.pi * r ^ 3 - 4 * Real.pi / s * r ^ 4 ⊢ s ^ 5 * 16 = s ^ 5 * 20 .scratch-work/MutantsA.lean:96:2: error: linarith failed to find a contradiction a s : ℝ ha : 0 < a hsa : s ≤ 2 / 100 * a hx : s / a ≤ 2 / 100 he : 1 - s / a ≤ Real.exp (-s / a) h1 : (2 - 2 / 100) ^ 2 ≤ (2 - s / a) ^ 2 h2 : 1 - 2 / 100 ≤ Real.exp (-s / a) h3 : (2 - 2 / 100) ^ 2 * (1 - 2 / 100) ≤ (2 - s / a) ^ 2 * Real.exp (-s / a) a✝ : (2 - s / a) ^ 2 * Real.exp (-s / a) < 99 / 100 * 2 ^ 2 ⊢ False failed "
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19 .scratch-work/MutantsB.lean   (copy: META/claude-muonic-hydrogen-shell-superposition-2p-2026-11-19/mutants/MutantsB.lean.txt; imports the module via the --olean overlay)",
+   "exit_code": 1,
+   "output_tail": " to obtain a normal form. Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead. .scratch-work/MutantsB.lean:40:48: error: unsolved goals a : ℝ ha : 0 < a h : ∀ (s : ℝ), s ^ 2 * Real.exp (-s / a) / (2 * a ^ 3) * s ^ 2 = 1 / (2 * a ^ 3) * (s ^ 4 * Real.exp (-s / a)) ⊢ a ^ 5 * 24 = a ^ 5 * 12 .scratch-work/MutantsB.lean:55:5: error: unsolved goals ⊢ 1 ≤ 0 .scratch-work/MutantsB.lean:55:14: warning: This simp argument is unused: ae_dirac_iff Hint: Omit it from the simp argument list. [apply] simp Note: This linter can be disabled with `set_option linter.unusedSimpArgs false` "
+  }
+ ],
+ "axioms": {
+  "PhysProof.MuonicHydrogen.radial_superposition_moment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.superposition_weighted": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.ball_moment_eq_two_pi_third_msr_via_superposition": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.dipole_superposition_moment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.psi2P_radial_equation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.shell2P_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.shell2P_div_sq_tendsto": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.shell2PFirstOrderShift_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.firstOrderShift2S_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.firstOrderShift2P_le": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.ballProton_firstOrderShift2S_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.ballProton_firstOrderShift2P_lt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.superposition_fails_for_negative_radius": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MuonicHydrogen.psi2P_not_l0_solution": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "assert_pure_kernel_guarded": [
+  "PhysProof.MuonicHydrogen.measurable_shellDent",
+  "PhysProof.MuonicHydrogen.shellDent_nonneg",
+  "PhysProof.MuonicHydrogen.shellDent_le",
+  "PhysProof.MuonicHydrogen.shellDent_eq_zero_of_le",
+  "PhysProof.MuonicHydrogen.shellDent_of_lt",
+  "PhysProof.MuonicHydrogen.integrableOn_shell_weighted",
+  "PhysProof.MuonicHydrogen.shellDent_moment",
+  "PhysProof.MuonicHydrogen.superposition_weighted",
+  "PhysProof.MuonicHydrogen.radial_superposition_moment",
+  "PhysProof.MuonicHydrogen.ballShells_isFiniteMeasure",
+  "PhysProof.MuonicHydrogen.ballShells_ae_mem",
+  "PhysProof.MuonicHydrogen.ballShells_ae_nonneg",
+  "PhysProof.MuonicHydrogen.integral_ballShells",
+  "PhysProof.MuonicHydrogen.ballShells_total",
+  "PhysProof.MuonicHydrogen.ballShells_integrable_sq",
+  "PhysProof.MuonicHydrogen.ballShells_second_moment",
+  "PhysProof.MuonicHydrogen.superposedDent_ballShells",
+  "PhysProof.MuonicHydrogen.superposedDent_ballShells_outside",
+  "PhysProof.MuonicHydrogen.ball_moment_eq_two_pi_third_msr_via_superposition",
+  "PhysProof.MuonicHydrogen.dipoleShells_isFiniteMeasure",
+  "PhysProof.MuonicHydrogen.dipoleShells_ae_nonneg",
+  "PhysProof.MuonicHydrogen.integral_dipoleShells",
+  "PhysProof.MuonicHydrogen.dipoleShells_total",
+  "PhysProof.MuonicHydrogen.dipoleShells_integrable_sq",
+  "PhysProof.MuonicHydrogen.dipoleShells_second_moment",
+  "PhysProof.MuonicHydrogen.dipole_superposition_moment",
+  "PhysProof.MuonicHydrogen.superposedDent_dirac",
+  "PhysProof.MuonicHydrogen.superposition_fails_for_negative_radius",
+  "PhysProof.MuonicHydrogen.psi2P_sq",
+  "PhysProof.MuonicHydrogen.psi2P_zero",
+  "PhysProof.MuonicHydrogen.psi2P_eq_zero_iff",
+  "PhysProof.MuonicHydrogen.psi2P_hasDerivAt",
+  "PhysProof.MuonicHydrogen.psi2P_deriv_eq",
+  "PhysProof.MuonicHydrogen.psi2P_deriv2",
+  "PhysProof.MuonicHydrogen.psi2P_radial_equation",
+  "PhysProof.MuonicHydrogen.psi2P_norm",
+  "PhysProof.MuonicHydrogen.shell2P_moment",
+  "PhysProof.MuonicHydrogen.shell2P_bracket",
+  "PhysProof.MuonicHydrogen.shell2P_div_sq_tendsto",
+  "PhysProof.MuonicHydrogen.shell2S_div_sq_ge",
+  "PhysProof.MuonicHydrogen.shell2PFirstOrderShift_bounds",
+  "PhysProof.MuonicHydrogen.shell_weighted_eq_interval",
+  "PhysProof.MuonicHydrogen.stronglyMeasurable_shell_weighted",
+  "PhysProof.MuonicHydrogen.superposition_2P_bound",
+  "PhysProof.MuonicHydrogen.superposition_2S_bracket",
+  "PhysProof.MuonicHydrogen.superposition_2P_bound_support",
+  "PhysProof.MuonicHydrogen.shell2P_pos",
+  "PhysProof.MuonicHydrogen.psi2P_not_l0_solution",
+  "PhysProof.MuonicHydrogen.psi2S_sq_ge_of_le_four_thousandths",
+  "PhysProof.MuonicHydrogen.alpha_hbarc_pos",
+  "PhysProof.MuonicHydrogen.firstOrderShift2S_bracket",
+  "PhysProof.MuonicHydrogen.firstOrderShift2P_le",
+  "PhysProof.MuonicHydrogen.ballProtonRadius_bounds",
+  "PhysProof.MuonicHydrogen.ballProton_mean_square_radius",
+  "PhysProof.MuonicHydrogen.ballProton_firstOrderShift2S_bracket",
+  "PhysProof.MuonicHydrogen.ballProton_firstOrderShift2P_lt",
+  "PhysProof.MuonicHydrogen.firstOrderShift2S_dirac",
+  "PhysProof.MuonicHydrogen.firstOrderShift2P_dirac"
+ ],
+ "controls": [
+  {
+   "name": "superposition_fails_for_negative_radius",
+   "kind": "in-kernel counterexample (theorem)",
+   "expected": "moment law false for nu = dirac(-1) when the nonnegative-support hypothesis is dropped",
+   "observed": "proved: LHS = 0, RHS = 2*pi/3, so LHS != RHS; axioms clean"
+  },
+  {
+   "name": "psi2P_not_l0_solution",
+   "kind": "in-kernel negation (theorem)",
+   "expected": "psi2P does not solve the l = 0 radial equation at E = -alpha^2 m/8 (alpha = m = r = 1)",
+   "observed": "proved by linarith from psi2P_radial_equation and psi2P(1,1) > 0"
+  },
+  {
+   "name": "shell2P_pos",
+   "kind": "in-kernel control (theorem)",
+   "expected": "the 2P shell overlap is not exactly zero (the 2P statement must be o(s^2), not a vanishing)",
+   "observed": "proved: strictly positive for a, s > 0"
+  },
+  {
+   "name": "shell2S_div_sq_ge",
+   "kind": "in-kernel contrast (theorem)",
+   "expected": "the 2S shell overlap divided by s^2 does not tend to 0",
+   "observed": "proved: >= 0.99*(8*pi/3) for 0 < s <= 0.003a"
+  },
+  {
+   "name": "M1 wrong energy (1S energy -alpha^2 m/2 in the 2P equation)",
+   "kind": "planted mutant, same proof",
+   "expected": "fail on the false identity",
+   "observed": "exit 1: unsolved goal -(m^2 r^2 alpha^2) = -(m^2 r^2 alpha^2 * 4) after field_simp/ring"
+  },
+  {
+   "name": "M3 centrifugal term dropped (l = 0 equation, general alpha, m, r)",
+   "kind": "planted mutant, same proof",
+   "expected": "fail on the false identity",
+   "observed": "exit 1: unsolved goal -64 - 8 m^2 r^2 alpha^2 = -(8 m^2 r^2 alpha^2)"
+  },
+  {
+   "name": "M2 2P shell moment pi/4 instead of pi/5",
+   "kind": "planted mutant, same proof",
+   "expected": "fail on the false value",
+   "observed": "exit 1: unsolved goal s^5 * 16 = s^5 * 20"
+  },
+  {
+   "name": "M6 1% window widened from 0.004a to 0.02a",
+   "kind": "planted mutant, same proof",
+   "expected": "fail: the statement is false at s = 0.02a, where psi2S(s)^2/psi2S(0)^2 = 1.98^2 e^-0.02/4 = 0.9607 < 0.99",
+   "observed": "exit 1: linarith failed (nlinarith) on 99/100*2^2 <= (2 - s/a)^2 exp(-s/a)"
+  },
+  {
+   "name": "M7 ball dent with +r^2",
+   "kind": "planted mutant, same proof (imports the module)",
+   "expected": "fail on the false formula",
+   "observed": "exit 1: unsolved goal ... + r^3 * 3 = ... - r^3 * 3"
+  },
+  {
+   "name": "M8 exponential proton <r^2> = 6a^2",
+   "kind": "planted mutant, same proof (imports the module)",
+   "expected": "fail on the false value",
+   "observed": "exit 1: unsolved goal a^5 * 24 = a^5 * 12"
+  },
+  {
+   "name": "M9 moment law applied to dirac(-1) through radial_superposition_moment",
+   "kind": "planted mutant (instantiation)",
+   "expected": "the nonnegative-support hypothesis cannot be discharged",
+   "observed": "exit 1: unsolved goal 1 <= 0 (the integrability side closed; only the false support condition remains)"
+  }
+ ],
+ "declarations": [
+  "shellDent",
+  "superposedDent",
+  "measurable_shellDent",
+  "shellDent_nonneg",
+  "shellDent_le",
+  "shellDent_eq_zero_of_le",
+  "shellDent_of_lt",
+  "integrableOn_shell_weighted",
+  "shellDent_moment",
+  "superposition_weighted",
+  "radial_superposition_moment",
+  "ballShells",
+  "ballShells_isFiniteMeasure",
+  "ballShells_ae_mem",
+  "ballShells_ae_nonneg",
+  "integral_ballShells",
+  "ballShells_total",
+  "ballShells_integrable_sq",
+  "ballShells_second_moment",
+  "superposedDent_ballShells",
+  "superposedDent_ballShells_outside",
+  "ball_moment_eq_two_pi_third_msr_via_superposition",
+  "dipoleShells",
+  "dipoleShells_isFiniteMeasure",
+  "dipoleShells_ae_nonneg",
+  "integral_dipoleShells",
+  "dipoleShells_total",
+  "dipoleShells_integrable_sq",
+  "dipoleShells_second_moment",
+  "dipole_superposition_moment",
+  "superposedDent_dirac",
+  "superposition_fails_for_negative_radius",
+  "psi2P",
+  "psi2P_sq",
+  "psi2P_zero",
+  "psi2P_eq_zero_iff",
+  "psi2P_hasDerivAt",
+  "psi2P_deriv_eq",
+  "psi2P_deriv2",
+  "psi2P_radial_equation",
+  "psi2P_norm",
+  "shell2P_moment",
+  "shell2P_bracket",
+  "shell2P_div_sq_tendsto",
+  "shell2S_div_sq_ge",
+  "shell2PFirstOrderShift",
+  "shell2PFirstOrderShift_bounds",
+  "shell_weighted_eq_interval",
+  "stronglyMeasurable_shell_weighted",
+  "superposition_2P_bound",
+  "superposition_2S_bracket",
+  "superposition_2P_bound_support",
+  "shell2P_pos",
+  "psi2P_not_l0_solution",
+  "psi2S_sq_ge_of_le_four_thousandths",
+  "firstOrderShift2S",
+  "firstOrderShift2P",
+  "alpha_hbarc_pos",
+  "firstOrderShift2S_bracket",
+  "firstOrderShift2P_le",
+  "ballProtonRadius",
+  "ballProtonRadius_bounds",
+  "ballProton_mean_square_radius",
+  "ballProton_firstOrderShift2S_bracket",
+  "ballProton_firstOrderShift2P_lt",
+  "firstOrderShift2S_dirac",
+  "firstOrderShift2P_dirac"
+ ],
+ "root_import": "PhysProof.Validation.ParticlePhysics.MuonicHydrogenRadialSuperposition",
+ "targets": {
+  "radial_superposition_moment": "proved (radial_superposition_moment; general weighted form superposition_weighted)",
+  "ball and exponential instances recovering ball_moment_eq_two_pi_third_msr": "proved (ball_moment_eq_two_pi_third_msr_via_superposition, superposedDent_ballShells, dipoleShells_second_moment, dipole_superposition_moment)",
+  "psi2P_radial_equation": "proved (psi2P_radial_equation, psi2P_norm, psi2P_eq_zero_iff)",
+  "shell2P_shift_le and shift/s^2 -> 0": "proved (shell2P_bracket with C = pi/5 and lower bound e^{-s/a} pi/5 s^4; shell2P_div_sq_tendsto; shell2PFirstOrderShift_bounds at r_p)"
+ },
+ "beyond_targets": [
+  "superposition_2S_bracket / firstOrderShift2S_bracket: the parent's 1% shell bracket extended to every finite nu supported in [0, R], R <= 0.004 a_mu",
+  "superposition_2P_bound, superposition_2P_bound_support, firstOrderShift2P_le: 2P bound for general distributions",
+  "ballProton_firstOrderShift2S_bracket, ballProton_firstOrderShift2P_lt: uniform-ball proton with the extracted rms radius",
+  "firstOrderShift2S_dirac, firstOrderShift2P_dirac: the general functionals reduce to the shell functionals on dirac(s)"
+ ],
+ "limitations": [
+  "First-order perturbation theory remains the definition of every shift (overlap of the dent with |psi|^2), as in the parent module; it is not derived from a Hilbert-space formalism.",
+  "The dent of a distribution is defined as the nu-superposition of shell dents; that this is its electrostatic potential (linearity, shell theorem, Gauss/Poisson) is the modelling input, not derived.",
+  "nu is any finite measure; the physical normalisation nu(R) = 1, under which int s^2 dnu = <r^2>, is not a hypothesis of the theorems and is checked only for the two instances (ballShells_total, dipoleShells_total).",
+  "2P statements are non-relativistic radial statements; the angular factor (integral of |Y_1m|^2 = 1 for a spherical dent) is not formalised; relativistic finite-size effects on P states are not modelled; psi2P is identified as 2P by its l = 1 equation, energy and absence of a radial node, completeness of the Coulomb spectrum is not proved.",
+  "The general 2S bracket needs compact support (R <= 2a; R <= 0.004 a_mu for the 1% statement). The exponential (dipole) proton has unbounded support: only its moment identity is proved, no bracket and no explicit dent formula.",
+  "The o(s^2) limit (shell2P_div_sq_tendsto) is for a single shell; for general nu the 2P result is the bound (pi/5) int s^4 dnu, or R^2 (pi/5) int s^2 dnu for support in [0, R].",
+  "Muonic numbers (shell2PFirstOrderShift_bounds, ballProton_*) are evaluated at the central extracted radius only and inherit the parent's encoded constants and cited Lamb-shift coefficients; the uniform ball is a model of the proton.",
+  "psi2S_sq_ge_of_le_four_thousandths is a deliberate variant of the parent's psi2S_sq_ge_of_small (threshold 0.004 instead of 0.003, needed for the uniform-ball edge 0.0038 a_mu); the parent file is outside this claim.",
+  "The parent module's 'Where it breaks' text and its receipt still list superposition and the 2P shift as not formalised; cross-referencing this module there is outside the owned paths (integrator's call).",
+  "Declaration count (57 theorems, 1 instance, 9 definitions; 58 of them guarded by assert_pure_kernel) exceeds the scout's 15-20 estimate because the general-distribution 2S/2P results and the uniform-ball instance were added.",
+  "No TestablePrediction instance: the module adds no new measurement comparison (the neighbouring HydrogenRecoilEnclosure module is a precedent)."
+ ],
+ "uncertainty": "Kernel content: low (sorry-free, 58 pure-kernel guards, axioms propext/Classical.choice/Quot.sound only, seven planted mutants fail on false content and four in-kernel controls hold). Physical reading: moderate, bounded by the modelling inputs above (first-order frame, shell-superposition potential, non-relativistic 2P, model proton shapes).",
+ "events_emitted": 11,
+ "events_note": "11 events emitted by this worker (strategy, pattern, insight, discovery, code, error, explain, connection, struggle, discovery [correction of the error event's count: seven planted mutants, plus four in-kernel controls], proved); emit.sh additionally auto-generated one 'figure' celebration on the proved event. Mutant tally in this receipt: seven planted mutants M1-M3, M6-M9 (numbering skips M4/M5, which became the in-kernel controls) plus four in-kernel controls."
+}
