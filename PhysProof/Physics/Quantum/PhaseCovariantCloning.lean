@@ -7,7 +7,7 @@ difficulty: medium
 blockedBy: quantum_cloning_test, buzek_hillery_cloner
 blocks:
 desc: An explicit ancilla-free 1→3 qubit cloner, |0⟩ ↦ |W⟩ = (|001⟩+|010⟩+|100⟩)/√3 and |1⟩ ↦ |W̄⟩ = (|011⟩+|101⟩+|110⟩)/√3, written as a three-qubit amplitude table. Its three single-qubit marginals are computed by explicit partial traces and proved equal to (2/3)|ψ⟩⟨ψ| + (1/3)·diag(|b|²,|a|²) for input ψ = a|0⟩ + b|1⟩. For unit inputs the clone fidelity is 2/3 + (2/3)|a|²|b|²: exactly 5/6 for every equatorial input (and only there), exactly 2/3 at the two poles (and only there), and 7/9 on average over the Bloch sphere.
-relevance: QuantumCloningTest.lean records the Sciarrino 2005 phase-covariant measurement F ≈ 0.833 ± 0.02 and cites the optimal phase-covariant law phaseCovariantFidelityOdd 3 = 5/6 with no achieving map in the tree. This module supplies an achieving map, an isometry, with all three clones at fidelity exactly 5/6 on every equatorial input, and shows by its poles (2/3 < 7/9) that it is not a universal cloner. That 5/6 is optimal among phase-covariant cloners stays cited (Fan et al. 2002; D'Ariano–Macchiavello 2003); only achievability is proved.
+relevance: QuantumCloningTest.lean records the Sciarrino 2005 phase-covariant measurement F ≈ 0.833 ± 0.02 and cites the optimal phase-covariant law phaseCovariantFidelityOdd 3 = 5/6 with no achieving map in the tree. This module supplies an achieving map, an isometry, with all three clones at fidelity exactly 5/6 on every equatorial input. Its fidelity varies with the input and falls to 2/3 < 7/9 at the poles, so it does not reach the universal 1→3 value on every input. That 5/6 is optimal among phase-covariant cloners stays cited (Fan et al. 2002; D'Ariano–Macchiavello 2003); only achievability is proved.
 ref: Sciarrino & De Martini, PRA 72, 062313 (2005); Fan, Matsumoto, Wang, Wadati, PRA 65, 012304 (2002); D'Ariano & Macchiavello, PRA 67, 042306 (2003); Werner, PRA 58, 1827 (1998)
 url: https://doi.org/10.1103/PhysRevA.72.062313
 -/
@@ -52,8 +52,10 @@ import PhysProof.Util.AssertPureKernel
 `QuantumCloningTest.lean` cites the optimal phase-covariant `1→M` fidelity for
 odd `M`, `phaseCovariantFidelityOdd M = 1/2 + (M+1)/(4M)`, whose `M = 3`
 value `5/6` is the number behind the Sciarrino–De Martini (2005) measurement
-`F ≈ 0.833 ± 0.02`. The tree had no map attaining it. This module builds one
-and computes all three of its clones exactly.
+`F ≈ 0.833 ± 0.02`. No map attaining it was in the tree (a search of
+`PhysProof/` for phase-covariant, economical, W-state and 1→3 cloner
+constructions on 2026-11-18 found none). This module builds one and computes
+all three of its clones exactly.
 
 ## Construction
 
@@ -360,9 +362,10 @@ theorem qform_marginal1_ofReal (a b : ℂ) :
   push_cast
   ring
 
-/-- The clone fidelity `⟨ψ|ρ₁|ψ⟩` as a real number (its real part; it has no
-imaginary part, `qform_marginal1_eq_ofReal`). It is the fidelity of every clone
-(`qform_marginal2`, `qform_marginal3`). -/
+/-- The quadratic form `⟨ψ|ρ₁|ψ⟩` as a real number (its real part; it has no
+imaginary part, `qform_marginal1_eq_ofReal`). For a unit input `(a, b)` this is
+the clone fidelity, and it is the same for all three clones (`qform_marginal2`,
+`qform_marginal3`); for other `(a, b)` it is only the quadratic form. -/
 noncomputable def cloneFidelity (a b : ℂ) : ℝ := (qform (marginal1 a b) a b).re
 
 /-- `F(a, b) = (2/3)(|a|²+|b|²)² + (2/3)|a|²|b|²`, for every `a, b`. -/
