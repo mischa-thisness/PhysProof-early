@@ -37,6 +37,11 @@
    "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-white-noise-coords-iid-2026-11-16 .scratch-work/MutantNoInj.lean",
    "exit_code": 1,
    "output_tail": ".scratch-work/MutantNoInj.lean:119:54: error: unsolved goals\nk : ℕ\ne : Fin k → ℕ\ni j : Fin k\n⊢ (if e i = e j then 1 else 0) = if i = j then 1 else 0"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-white-noise-coords-iid-2026-11-16 PhysProof/Analysis/Measure/RapidDecreaseWhiteNoiseCoordinates.lean  (repair round 2026-11-19, module unchanged, sha256 0fd1d830…, main still at d1e7780fc)",
+   "exit_code": 0,
+   "output_tail": " Quot.sound]\n'PhysProof.RapidDecreaseWhiteNoise.whiteNoise_weighted_meanEnergy' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.RapidDecreaseWhiteNoise.dirac_zero_coords_ne_infinitePi' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.RapidDecreaseWhiteNoise.whiteNoise_weighted_law_ne_dirac' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
   }
  ],
  "axioms": {
@@ -347,12 +352,15 @@
   "The tree proves only a.e. measurability of EllTwoGaussian.toEll2 (under a summable-variance product law); the ℓ² laws are push-forwards along it. Total measurability is neither used nor proved.",
   "ℓ² results are for diagonal weights in the unit-sequence basis only.",
   "Names are added to the existing namespace PhysProof.RapidDecreaseWhiteNoise; isProbabilityMeasure_of_extends is stated for any E but lives in that namespace (integrator may relocate).",
-  "The commit hook's sorry-db guard printed WARN (a new .lean file staged, .sorry-db not staged). .sorry-db is outside the owned paths and was not touched; the module contains no sorry."
+  "The commit hook's sorry-db guard printed WARN (a new .lean file staged, .sorry-db not staged). .sorry-db is outside the owned paths and was not touched; the module contains no sorry.",
+  "Overlap with two parallel wave-2 branches (no clash: different namespaces; nothing on main at d1e7780fc duplicates this module, which main touches only through the two concrete examples ell2Cov δ₁ δ₁ = 1 and ell2Cov δ₁ δ₂ = 0 at RapidDecreaseNuclear.lean:732-736): claude/minlos-gaussian-moments-wiener-isometry-2026-11-16 @9a024c2d6 has GaussianCylindricalMoments.lean:428 ell2Cov_unitSeq (the same identity as this module's ell2Cov_unitSeq) and :484 map_eval_unitSeq_whiteNoise (the same statement as whiteNoise_coord_map); claude/rapid-decrease-diagonal-gaussian-2026-11-16 @e7d024566 has RapidDecreaseDiagonalGaussian.lean:204 diagCov_unitSeq, a weighted analogue for tempered weights c. If both land, the integrator should keep one copy of the Gram identity and of the per-coordinate N(0,1) law and have the other module cite it."
  ],
  "uncertainty": [
   "Provenance: at the start of this run the module file already existed UNTRACKED in this worktree (mtime 2026-11-15 22:09) with a scratch file .scratch-work/A.lean, apparently from an earlier uncommitted run of this same claim. This run did not trust it: compiled it (3 errors, 3 sorryAx-tainted declarations), fixed the errors, removed an idle hypothesis from whiteNoise_scaled_law (true without Summable, both sides δ₀), split the a.s. statements so the iff docstring claims only what the iff says, reworded a scope note that implied toEll2 is non-measurable, added the non-degeneracy control whiteNoise_weighted_law_ne_dirac and guards on all 40 declarations, then re-verified.",
   "lean-check elaborates against main's .lake build at base d1e7780fc; the result is sound only while main's oleans match that base. The check is fast (about 2 s wall on this host); the failing first run and the two mutants show it elaborates proof bodies.",
-  "Live feed: the first two events (strategy, insight) carry --plg-conf 4 and 5, typed on a 0-10 scale by mistake; the scale is 0-100 (a later discovery event says so)."
+  "Live feed: the first two events (strategy, insight) carry --plg-conf 4 and 5, typed on a 0-10 scale by mistake; the scale is 0-100 (a later discovery event says so).",
+  "Feed provenance (corrected in the repair round): the feed holds 16 events under investigation id claude-white-noise-coords-iid-2026-11-16. 3 come from the earlier uncommitted run of 2026-11-16 that left the untracked draft: strategy f2584b03, insight dcff58c8, pivot 0af11921. dcff58c8 says the law 'closed on the first elaboration'; this run cannot confirm that, and the draft as found failed to compile at three other sites (ae_of_ae_map motive, see checks). 9 are this delivery run's (strategy 72443d8e, insight 26788108, error df1cb07e, discovery 6ad276be, explain a6a47da2, connection a56bbbca, struggle 6c0b76ae, pattern caa92974, proved c75ee48c); 1 is the figure 9e37ed0f that emit.sh generated automatically from the proved event; 3 are the repair round's (discovery 75ed08c8, discovery e911324f, pattern 61c022ef). events_emitted = 12 counts the delivery and repair events this worker typed; it excludes the earlier run's 3 and the automatic figure.",
+  "Feed corrections (repair round, after independent review): connection a56bbbca wrongly said lattice-gauge measures start from Gaussian noise on a distribution space (Wilson lattice measures are Haar-based measures on finite products of compact groups) and called 'the reason Euclidean fields need distributions' a consequence; it is a heuristic. Corrected by 75ed08c8. Insight 26788108 said 'independence is not proved'; whiteNoise_coords_iIndepFun proves it, read off the identity covariance rather than argued separately. The automatic figure 9e37ed0f carries emit.sh's tagline 'this pushes the boundary of what has been rigorously proved'; that is false here: the result is textbook probability, and what this module adds is a kernel-checked statement about the tree's own objects. Both corrected by e911324f. The module, its docstrings and the commit messages did not carry these errors and are unchanged."
  ],
- "events_emitted": 9
+ "events_emitted": 12
 }
