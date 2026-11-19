@@ -158,11 +158,13 @@ class FlagDerivationTests(unittest.TestCase):
         self.assertEqual(nested.stdout.splitlines(), ["-Da.b.c=1", "-Dx.y=z"])
         debug = self.variant('buildType = "debug"\n')
         self.assertEqual(debug.stdout.splitlines(), ["-DdebugAssertions=true"])
-        # Settings that load nothing pass: empty loader arrays, precompileImports off,
-        # and compile-side keys that never reach elaboration.
+        # Settings that load nothing pass: empty loader arrays, the precompile settings
+        # off, srcDir at its default, and compile-side keys that never reach elaboration.
         inert = self.variant('plugins = []\nprecompileImports = false\nbackend = "c"\n'
+                             'precompileModules = false\nsrcDir = "."\n'
                              '[[lean_lib]]\nname = "X"\ndynlibs = []\nmoreLinkArgs = ["-s"]\n'
-                             '[[lean_exe]]\nname = "e"\nroot = "Main"\n')
+                             'precompileModules = false\nprecompileLibrary = false\nsrcDir = "."\n'
+                             '[[lean_exe]]\nname = "e"\nroot = "Main"\nsrcDir = "."\n')
         self.assertEqual(inert.returncode, 0, inert.stderr)
         self.assertEqual(inert.stdout, "")
 
@@ -191,6 +193,15 @@ class FlagDerivationTests(unittest.TestCase):
             "precompileImports": ("precompileImports = true\n", "native libraries"),
             "library precompileImports": ('[[lean_lib]]\nname = "X"\nprecompileImports = true\n',
                                           "native libraries"),
+            "package precompileModules": ("precompileModules = true\n",
+                                          "implies precompileImports"),
+            "library precompileModules": ('[[lean_lib]]\nname = "X"\nprecompileModules = true\n',
+                                          "implies precompileImports"),
+            "library precompileLibrary": ('[[lean_lib]]\nname = "X"\nprecompileLibrary = true\n',
+                                          "module of another library that imports it"),
+            "package srcDir": ('srcDir = "src"\n', "path below srcDir"),
+            "library srcDir": ('[[lean_lib]]\nname = "X"\nsrcDir = "src"\n', "path below srcDir"),
+            "executable srcDir": ('[[lean_exe]]\nname = "e"\nsrcDir = "src"\n', "path below srcDir"),
             "bad build type": ('buildType = "fast"\n', "buildType"),
             "bad entry": ('leanOptions = [["a", 1, 2]]\n', "neither"),
             "not toml": ("[leanOptions\n", "invalid TOML"),
@@ -332,6 +343,9 @@ class InvocationTests(unittest.TestCase):
         (self.root / "lake-manifest.json").unlink()
         result = self.check("--root", self.root, self.file)
         self.assertEqual(result.returncode, 2)
+        self.assertIn("lake-manifest.json", result.stderr)
+        # A traceback from open() would also name the file; this part is the message's own.
+        self.assertIn("would resolve and clone every dependency", result.stderr)
         self.assertFalse(self.record.exists())
 
     def test_refuses_lakefile_lean_beside_default(self):

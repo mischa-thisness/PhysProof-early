@@ -7,6 +7,8 @@ Run from the repository root:
 --tests defaults to tests/test-lean-check-file.py. M1-M5 are the first round's mutants.
 M6-M14 target refusal paths the repair round added tests for; running them against the
 first round's test file (see receipt.json) shows those paths were unguarded before.
+M15-M17 target what review round 2 added: the precompileModules, precompileLibrary and
+srcDir refusals, and the missing-manifest message; they pass the repair round's test file.
 """
 import json
 import re
@@ -49,9 +51,15 @@ mutants = {
          '    if False:\n'),
     'M13 [[lean_exe]] settings ignored (only [[lean_lib]] checked)':
         ('for kind in ("lean_lib", "lean_exe"):', 'for kind in ("lean_lib",):'),
-    'M14 plugins, dynlibs and precompileImports ignored':
-        ('    # LeanConfig fields that change what lean loads while elaborating.\n',
+    'M14 plugins, dynlibs and the precompile settings ignored':
+        ("    # Settings that change what lean loads while elaborating: LeanConfig's plugins,\n",
          '    return\n'),
+    'M15 precompileModules and precompileLibrary ignored (only precompileImports checked)':
+        ('    for key in precompile_keys:\n', '    for key in ("precompileImports",):\n'),
+    'M16 srcDir ignored':
+        ('    if table.get("srcDir", ".") != ".":\n', '    if False:\n'),
+    'M17 missing-manifest message lost (open() traceback, still exit 2 through || exit 2)':
+        ('if not os.path.isfile(manifest):\n', 'if False:\n'),
 }
 results = []
 try:

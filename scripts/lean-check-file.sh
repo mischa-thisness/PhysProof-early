@@ -44,18 +44,30 @@
 # Package-level weakLeanArgs and moreLeanArgs are passed too, in Lake's order
 # (weak first), followed by the -D flags; buildType = "debug" adds
 # -DdebugAssertions=true as Lake does. The script REFUSES (exit 2) rather than
-# guess when the lakefile uses something it does not model: per-target
-# ([[lean_lib]] or [[lean_exe]]) leanOptions, moreLeanArgs, weakLeanArgs or
-# buildType; non-empty plugins or dynlibs, or precompileImports = true, at
-# package or target level (they change what lean loads); a quoted key
-# containing a dot; an option value other than a string, boolean or
-# non-negative integer (Lake rejects those too); or a lakefile.lean beside the
-# default lakefile.toml. Not applied and not refused, because they do not
-# reach lean's elaboration: moreServerOptions (editor only), the compile and
-# link settings (backend, moreLeancArgs, weakLeancArgs, moreLinkObjs,
-# moreLinkLibs, moreLinkArgs, weakLinkArgs, platformIndependent), and
-# requiresModuleSystem / allowNonModules, whose import warnings Lake itself
-# prints in the build and this check therefore does not show.
+# guess when the lakefile sets any of the following, which it does not model:
+# per-target ([[lean_lib]] or [[lean_exe]]) leanOptions, moreLeanArgs,
+# weakLeanArgs or buildType; non-empty plugins or dynlibs, or precompileImports
+# other than false, at package or target level; precompileModules other than
+# false at package or [[lean_lib]] level, or precompileLibrary other than false
+# on a [[lean_lib]] (these change what lean loads as native code: Lake 4.36's
+# precompileModules implies precompileImports, and a library with
+# precompileLibrary is loaded into every module of another library that
+# imports it); srcDir other than "." at package or target level (the build
+# names a module by its path below srcDir, this script by its path below the
+# project root); a quoted key containing a dot; an option value other than a
+# string, boolean or non-negative integer (Lake rejects those too); or a
+# lakefile.lean beside the default lakefile.toml. Not applied and not refused,
+# because they do not reach lean's elaboration: moreServerOptions (editor
+# only), the compile and link settings (backend, moreLeancArgs, weakLeancArgs,
+# moreLinkObjs, moreLinkLibs, moreLinkArgs, weakLinkArgs,
+# platformIndependent), and requiresModuleSystem / allowNonModules, whose
+# import warnings Lake itself prints in the build and this check therefore
+# does not show. These two lists cover every field of Lake 4.36's LeanConfig,
+# which the package, [[lean_lib]] and [[lean_exe]] share. Of the fields only
+# the package, a library or an executable has, precompileModules,
+# precompileLibrary and srcDir are refused as above; the others (output
+# directories, roots and globs, metadata and the like) were not traced field
+# by field, and the script neither applies nor refuses them.
 # Before running it also refuses when lake-manifest.json or any package
 # directory it lists is missing, because loading the workspace would then try
 # to clone the dependencies. Not a gate; read by no detector.
@@ -193,18 +205,42 @@ elif isinstance(lean_options, list):
 else:
     die("leanOptions must be a table or an array")
 
-def refuse_loaders(where, table):
-    # LeanConfig fields that change what lean loads while elaborating.
+PRECOMPILE = {
+    "precompileImports": "the build then loads the imports as native libraries "
+                         "and this script does not",
+    "precompileModules": "the build then loads the imports as native libraries "
+                         "(precompileModules implies precompileImports) and this script does not",
+    "precompileLibrary": "the build then loads this library as a native library into every "
+                         "module of another library that imports it, and this script does not",
+}
+
+
+def refuse_loaders(where, table, precompile_keys):
+    # Settings that change what lean loads while elaborating: LeanConfig's plugins,
+    # dynlibs and precompileImports; precompileModules (package and [[lean_lib]]) and
+    # precompileLibrary ([[lean_lib]]).
     for key in ("plugins", "dynlibs"):
         if table.get(key):
             die(f"{where} sets {key}; the build passes them to lean (--plugin or "
                 "--load-dynlib) and this script does not")
-    if table.get("precompileImports", False) is not False:
-        die(f"{where} sets precompileImports; the build then loads the imports as "
-            "native libraries and this script does not")
+    for key in precompile_keys:
+        if table.get(key, False) is not False:
+            die(f"{where} sets {key}; {PRECOMPILE[key]}")
 
 
-refuse_loaders("the package", cfg)
+def refuse_src_dir(where, table):
+    # Lake names a module by its path below srcDir (its docs: srcDir is lean's -R).
+    if table.get("srcDir", ".") != ".":
+        die(f"{where} sets srcDir = {table['srcDir']!r}; the build names a module by its "
+            "path below srcDir, and this script by its path below the project root")
+
+
+refuse_loaders("the package", cfg, ("precompileImports", "precompileModules"))
+refuse_src_dir("the package", cfg)
+TARGET_PRECOMPILE = {  # precompileModules and precompileLibrary are LeanLibConfig fields
+    "lean_lib": ("precompileImports", "precompileModules", "precompileLibrary"),
+    "lean_exe": ("precompileImports",),
+}
 for kind in ("lean_lib", "lean_exe"):  # both extend Lake's LeanConfig
     targets = cfg.get(kind, [])
     if not isinstance(targets, list) or not all(isinstance(t, dict) for t in targets):
@@ -214,7 +250,8 @@ for kind in ("lean_lib", "lean_exe"):  # both extend Lake's LeanConfig
             if key in lib:
                 die(f"[[{kind}]] {lib.get('name')!r} sets {key}; this script applies "
                     "package-level settings only and would diverge from the build")
-        refuse_loaders(f"[[{kind}]] {lib.get('name')!r}", lib)
+        refuse_loaders(f"[[{kind}]] {lib.get('name')!r}", lib, TARGET_PRECOMPILE[kind])
+        refuse_src_dir(f"[[{kind}]] {lib.get('name')!r}", lib)
 
 
 def string_list(key):
