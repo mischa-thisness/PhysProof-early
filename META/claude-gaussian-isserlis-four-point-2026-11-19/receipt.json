@@ -1,0 +1,407 @@
+{
+ "task": "claude-gaussian-isserlis-four-point-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/gaussian-isserlis-four-point-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/Measure/GaussianCylindricalIsserlis.lean",
+   "sha256": "be5a01735594e42c47d1d83550403ba91157bf65fb61f5089479c4ee2792f195",
+   "lines": 795
+  },
+  {
+   "path": "META/claude-gaussian-isserlis-four-point-2026-11-19/controls/IsserlisMutants.lean",
+   "sha256": "a261d26f3f2c6f42225156c803d599392fd5d5cc638e84d04348d5dfd14df09d",
+   "lines": 56
+  },
+  {
+   "path": "META/claude-gaussian-isserlis-four-point-2026-11-19/controls/IsserlisMutants.out",
+   "sha256": "4f8b387034cfe485d66aa717446cb5cfb443b3c0aa7d28ea224e6535623ccc39",
+   "lines": 18
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-isserlis-four-point-2026-11-19 PhysProof/Analysis/Measure/GaussianCylindricalIsserlis.lean",
+   "exit_code": 0,
+   "output_tail": "no errors, no warnings, no sorry; 48 '#print axioms' lines, one per theorem/def; 46 are [propext, Classical.choice, Quot.sound] and GaussianCylindricalIsserlis.subsetSum, GaussianCylindricalIsserlis.subsetSum₃ depend on [propext] only; 48 assert_pure_kernel guards (one per theorem/def, checked by diffing declaration names against guard names) and 2 assert_no_sorry guards pass. Last lines:\n Quot.sound]\n'PhysProof.GaussianCylindricalIsserlis.integral_id_pow_four_gaussianReal_one_ne_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.GaussianCylindricalIsserlis.asymmForm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.GaussianCylindricalIsserlis.asymmForm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-isserlis-four-point-2026-11-19 PhysProof/Analysis/Measure/GaussianCylindricalIsserlis.lean --olean",
+   "exit_code": 0,
+   "output_tail": "same as above; olean written to the worker overlay so the control file below can import the module (rerun this step before the control until the module is on main)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gaussian-isserlis-four-point-2026-11-19 META/claude-gaussian-isserlis-four-point-2026-11-19/controls/IsserlisMutants.lean",
+   "exit_code": 1,
+   "output_tail": "expected failure: all six mutants fail with the goal reduced to False (not a type or elaboration error). Full output in META/claude-gaussian-isserlis-four-point-2026-11-19/controls/IsserlisMutants.out:\nMETA/claude-gaussian-isserlis-four-point-2026-11-19/controls/IsserlisMutants.lean:8:48: error: unsolved goals\n⊢ False\nMETA/claude-gaussian-isserlis-four-point-2026-11-19/controls/IsserlisMutants.lean:16:75: error: unsolved goals\nν : Measure (WeakDual ℝ RapidDecrease)\nhν : Extends ν (gaussian ell2Cov ell2Cov_symm ell2Cov_nonneg)\n⊢ False\nMETA/claude-gaussian-isserlis-four-point-2026-11-19/controls/IsserlisMutants.lean:28:73: error: unsolved goals\nν : Measure (WeakDual ℝ RapidDecrease)\nhν : Extends ν (gaussian ell2Cov ell2Cov_symm ell2Cov_nonneg)\n⊢ False\nMETA/claude-gaussian-isserlis-four-point-2026-11-19/controls/IsserlisMutants.lean:33:72: error: unsolved goals\n⊢ False\nMETA/claude-gaussian-isserlis-four-point-2026-11-19/controls/IsserlisMutants.lean:44:62: error: unsolved goals\n⊢ False\nMETA/claude-gaussian-isserlis-four-point-2026-11-19/controls/IsserlisMutants.lean:54:46: error: unsolved goals\nν : Measure (WeakDual ℝ RapidDecrease)\nhν : Extends ν (gaussian ell2Cov ell2Cov_symm ell2Cov_nonneg)\n⊢ False"
+  },
+  {
+   "command": "grep -rln 'Isserlis\\|isserlis' /home/mischa/projects/PhysProof/PhysProof ; grep -rn 'Isserlis\\|isserlis\\|Wick' /home/mischa/projects/PhysProof/.lake/packages/mathlib/Mathlib/Probability",
+   "exit_code": 0,
+   "output_tail": "at base 1b787c6a0 the only in-tree hit is PhysProof/Analysis/Measure/RapidDecreaseDiagonalGaussian.lean (its scope note: 'No Wick / Isserlis (higher-moment) statement is made'); Mathlib/Probability: no hit. No fourth-moment formula for gaussianReal found in Mathlib (Gaussian/Real.lean has mean, variance, mgf, memLp only). Exit code shown is of the first grep."
+  }
+ ],
+ "axioms": {
+  "GaussianCylindricalIsserlis.hasDerivAt_exp_mul_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.deriv_exp_mul_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.deriv_two_exp_mul_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.deriv_three_exp_mul_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.deriv_four_exp_mul_sq_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.mgf_id_gaussianReal_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_id_pow_four_gaussianReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_id_pow_three_gaussianReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integrable_pow_four_gaussianReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integrable_pow_three_gaussianReal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.subsetSign": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.subsetSum": [
+   "propext"
+  ],
+  "GaussianCylindricalIsserlis.subsetSign₃": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.subsetSum₃": [
+   "propext"
+  ],
+  "GaussianCylindricalIsserlis.mul_four_eq_sum_pow_four": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.mul_three_eq_sum_pow_three": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.sum_sign_mul_three_mul_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integrable_eval_pow_four_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integrable_eval_pow_three_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_pow_four_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_pow_three_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_mul_four_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_mul_four_eq_pairings_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_mul_three_of_extends_gaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_sq_mul_sq_of_orthogonal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_mul_four_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_unitSeq_pow_four_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_unitSeq_sq_mul_sq_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.exists_whiteNoise_four_point": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_mul_four_diagGaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_unitSeq_pow_four_diagGaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_unitSeq_sq_mul_sq_diagGaussian": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.idDual": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.rademacherDual": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.isProbabilityMeasure_rademacherDual": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_rademacherDual": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_one_sq_rademacherDual": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_one_pow_four_rademacherDual": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_eval_mul_four_ne_pairings_rademacherDual": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.not_extends_gaussian_rademacherDual": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.not_forall_integral_eval_pow_four_of_second_moment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.integral_id_pow_four_gaussianReal_one_ne_one": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.not_forall_integral_id_pow_four_eq_sq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.not_forall_integral_eval_pow_four_eq_sq_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.not_forall_two_pairings_whiteNoise": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.asymmForm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.asymmForm_apply": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "GaussianCylindricalIsserlis.sum_sign_mul_three_mul_sq_asymmForm": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "C1 non-Gaussian law with the Gaussian two-point function (Rademacher on WeakDual R R)",
+   "kind": "in-module theorems: integral_eval_one_sq_rademacherDual, integral_eval_one_pow_four_rademacherDual, integral_eval_mul_four_ne_pairings_rademacherDual, not_extends_gaussian_rademacherDual, not_forall_integral_eval_pow_four_of_second_moment",
+   "expected": "same second moment 1 as N(0,1) but fourth moment 1 != 3; the B-free pairing form gives 1 vs 3; hence it extends no variance-1 Gaussian",
+   "observed": "all five proved, axioms standard; not_extends_gaussian_rademacherDual uses integral_eval_pow_four_of_extends_gaussian, so the Gaussian hypothesis of the fourth-moment theorem does work"
+  },
+  {
+   "name": "M1 coefficient 1 instead of 3 on N(0,1)",
+   "kind": "mutant (changed constant), proof script of the true statement",
+   "expected": "fails at the false content 3 = 1",
+   "observed": "rc 1, unsolved goal False (controls/IsserlisMutants.lean:8). In-module refutations: integral_id_pow_four_gaussianReal_one_ne_one, not_forall_integral_id_pow_four_eq_sq"
+  },
+  {
+   "name": "M2 coefficient 1 instead of 3 on the weak dual (white noise, f = delta_0)",
+   "kind": "mutant (changed constant)",
+   "expected": "fails at 3 = 1",
+   "observed": "rc 1, unsolved goal False (controls/IsserlisMutants.lean:16). In-module unconditional refutation: not_forall_integral_eval_pow_four_eq_sq_whiteNoise (uses whiteNoise_exists)"
+  },
+  {
+   "name": "M3 drop the third pairing",
+   "kind": "mutant (dropped term)",
+   "expected": "fails at 3 = 2 (white noise, f1 = f2 = f3 = f4 = delta_0)",
+   "observed": "rc 1, unsolved goal False (controls/IsserlisMutants.lean:28). In-module unconditional refutation: not_forall_two_pairings_whiteNoise"
+  },
+  {
+   "name": "M4 drop the Extends (Gaussian) hypothesis",
+   "kind": "mutant (dropped hypothesis): fourth-moment identity claimed for rademacherDual",
+   "expected": "fails at 1 = 3",
+   "observed": "rc 1, unsolved goal False (controls/IsserlisMutants.lean:33)"
+  },
+  {
+   "name": "M5 drop symmetry of B in the bilinear polarization identity",
+   "kind": "mutant (dropped hypothesis) on the non-symmetric form asymmForm x y = x.1 * y.2 at (e1, e1, e2, e2)",
+   "expected": "fails at 12 = 48",
+   "observed": "rc 1, unsolved goal False (controls/IsserlisMutants.lean:44). In-module: sum_sign_mul_three_mul_sq_asymmForm proves the two sides are 12 and 48"
+  },
+  {
+   "name": "M6 nonzero three-point function",
+   "kind": "mutant (claim int omega(delta_0)^3-product = 1 under white noise)",
+   "expected": "fails at 0 = 1",
+   "observed": "rc 1, unsolved goal False (controls/IsserlisMutants.lean:54)"
+  }
+ ],
+ "declarations": [
+  "GaussianCylindricalIsserlis.hasDerivAt_exp_mul_sq",
+  "GaussianCylindricalIsserlis.deriv_exp_mul_sq",
+  "GaussianCylindricalIsserlis.deriv_two_exp_mul_sq",
+  "GaussianCylindricalIsserlis.deriv_three_exp_mul_sq",
+  "GaussianCylindricalIsserlis.deriv_four_exp_mul_sq_zero",
+  "GaussianCylindricalIsserlis.mgf_id_gaussianReal_zero",
+  "GaussianCylindricalIsserlis.integral_id_pow_four_gaussianReal",
+  "GaussianCylindricalIsserlis.integral_id_pow_three_gaussianReal",
+  "GaussianCylindricalIsserlis.integrable_pow_four_gaussianReal",
+  "GaussianCylindricalIsserlis.integrable_pow_three_gaussianReal",
+  "GaussianCylindricalIsserlis.subsetSign",
+  "GaussianCylindricalIsserlis.subsetSum",
+  "GaussianCylindricalIsserlis.subsetSign₃",
+  "GaussianCylindricalIsserlis.subsetSum₃",
+  "GaussianCylindricalIsserlis.mul_four_eq_sum_pow_four",
+  "GaussianCylindricalIsserlis.mul_three_eq_sum_pow_three",
+  "GaussianCylindricalIsserlis.sum_sign_mul_three_mul_sq",
+  "GaussianCylindricalIsserlis.integrable_eval_pow_four_of_extends_gaussian",
+  "GaussianCylindricalIsserlis.integrable_eval_pow_three_of_extends_gaussian",
+  "GaussianCylindricalIsserlis.integral_eval_pow_four_of_extends_gaussian",
+  "GaussianCylindricalIsserlis.integral_eval_pow_three_of_extends_gaussian",
+  "GaussianCylindricalIsserlis.integral_eval_mul_four_of_extends_gaussian",
+  "GaussianCylindricalIsserlis.integral_eval_mul_four_eq_pairings_of_extends_gaussian",
+  "GaussianCylindricalIsserlis.integral_eval_mul_three_of_extends_gaussian",
+  "GaussianCylindricalIsserlis.integral_eval_sq_mul_sq_of_orthogonal",
+  "GaussianCylindricalIsserlis.integral_eval_mul_four_whiteNoise",
+  "GaussianCylindricalIsserlis.integral_eval_unitSeq_pow_four_whiteNoise",
+  "GaussianCylindricalIsserlis.integral_eval_unitSeq_sq_mul_sq_whiteNoise",
+  "GaussianCylindricalIsserlis.exists_whiteNoise_four_point",
+  "GaussianCylindricalIsserlis.integral_eval_mul_four_diagGaussian",
+  "GaussianCylindricalIsserlis.integral_eval_unitSeq_pow_four_diagGaussian",
+  "GaussianCylindricalIsserlis.integral_eval_unitSeq_sq_mul_sq_diagGaussian",
+  "GaussianCylindricalIsserlis.idDual",
+  "GaussianCylindricalIsserlis.rademacherDual",
+  "GaussianCylindricalIsserlis.isProbabilityMeasure_rademacherDual",
+  "GaussianCylindricalIsserlis.integral_rademacherDual",
+  "GaussianCylindricalIsserlis.integral_eval_one_sq_rademacherDual",
+  "GaussianCylindricalIsserlis.integral_eval_one_pow_four_rademacherDual",
+  "GaussianCylindricalIsserlis.integral_eval_mul_four_ne_pairings_rademacherDual",
+  "GaussianCylindricalIsserlis.not_extends_gaussian_rademacherDual",
+  "GaussianCylindricalIsserlis.not_forall_integral_eval_pow_four_of_second_moment",
+  "GaussianCylindricalIsserlis.integral_id_pow_four_gaussianReal_one_ne_one",
+  "GaussianCylindricalIsserlis.not_forall_integral_id_pow_four_eq_sq",
+  "GaussianCylindricalIsserlis.not_forall_integral_eval_pow_four_eq_sq_whiteNoise",
+  "GaussianCylindricalIsserlis.not_forall_two_pairings_whiteNoise",
+  "GaussianCylindricalIsserlis.asymmForm",
+  "GaussianCylindricalIsserlis.asymmForm_apply",
+  "GaussianCylindricalIsserlis.sum_sign_mul_three_mul_sq_asymmForm"
+ ],
+ "root_import": "PhysProof.Analysis.Measure.GaussianCylindricalIsserlis",
+ "imports": [
+  "Mathlib.Probability.Distributions.Gaussian.Real",
+  "Mathlib.Probability.Moments.MGFAnalytic",
+  "Mathlib.Util.AssertNoSorry",
+  "PhysProof.Analysis.Measure.GaussianCylindricalMoments",
+  "PhysProof.Analysis.Measure.RapidDecreaseDiagonalGaussian",
+  "PhysProof.Util.AssertPureKernel"
+ ],
+ "targets": {
+  "integral_id_pow_four_gaussianReal": "proved as stated: int x^4 d(gaussianReal 0 v) = 3 v^2 for every v : R>=0 (mgf route, iteratedDeriv_mgf_zero at n = 4)",
+  "integral_eval_pow_four_of_extends_gaussian": "proved as stated: int (omega f)^4 dnu = 3 (B f f)^2 for every nu extending gaussian B hsymm hpos and every f",
+  "integral_eval_mul_four_of_extends_gaussian": "proved as stated: int omega f1 * omega f2 * omega f3 * omega f4 dnu = B12 B34 + B13 B24 + B14 B23 for every such nu and all f1..f4; also the B-free form integral_eval_mul_four_eq_pairings_of_extends_gaussian",
+  "instances (white noise, diagGaussian)": "proved: integral_eval_mul_four_whiteNoise, integral_eval_unitSeq_pow_four_whiteNoise (= 3), integral_eval_unitSeq_sq_mul_sq_whiteNoise (= 1 for m != n), unconditional exists_whiteNoise_four_point; integral_eval_mul_four_diagGaussian, integral_eval_unitSeq_pow_four_diagGaussian (= 3 c_n^2), integral_eval_unitSeq_sq_mul_sq_diagGaussian (= c_m c_n for m != n)",
+  "controls": "proved in-module (C1, refutations of M1, M2, M3, M5) and mutant file failing with goal False (M1-M6)",
+  "beyond the item": "third moment int x^3 dN(0,v) = 0, three-point function vanishes (integral_eval_mul_three_of_extends_gaussian), fourth-order factorization for B-orthogonal directions (integral_eval_sq_mul_sq_of_orthogonal)"
+ },
+ "limitations": [
+  "Only n = 3 and n = 4: no general 2n-point Wick theorem (sum over perfect matchings), no vanishing of odd moments beyond three points, no Wick-ordered powers :phi^n:.",
+  "Centred Gaussians only (the in-tree gaussian B hsymm hpos has mean zero); B must be symmetric and positive semidefinite, which the gaussian construction requires.",
+  "Statements are about integrals under nu; independence of the white-noise coordinates is not proved (integral_eval_sq_mul_sq_of_orthogonal is one fourth-order identity independence would imply, not a proof of independence).",
+  "Analysis layer only: no free field, no Schwartz space, no renormalization or Yang-Mills; cylinder sigma-algebra on WeakDual R E.",
+  "The item's atlas estimate was 10-12 declarations; the module has 48, most of them small helpers (derivative steps, subset encoding) and controls.",
+  "The receipt path in the scout item read META/claude-gaussian-isserlis-four-point-2026-11-18; the assignment's owned path ...-2026-11-19 is used."
+ ],
+ "uncertainty": "Low. All targets are kernel-checked against main's build at base 1b787c6a0 with the lakefile options applied; the soundness of that check assumes main's oleans match origin/main (lean-check.sh caveat). The control file imports the module through the worker overlay and must be rerun after the --olean step until the module is on main.",
+ "events_emitted": 11,
+ "events_note": "11 events: strategy, attempt, insight, code, discovery, explain (depth 1), connection (depth 1), struggle (depth 1; emit.sh warns the type is deprecated but records it), pattern, proved, explain (correction of the proved event's line and #print-axioms counts, which predate the final added #print axioms lines). Counts quoted inside earlier events (13 or 16 #print axioms, 42 guards, 763 lines) describe intermediate states."
+}
