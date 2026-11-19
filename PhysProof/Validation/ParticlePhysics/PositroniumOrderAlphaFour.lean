@@ -45,23 +45,25 @@ Bohr formula earns in hydrogen. The reason is that at the next order, mα⁴, po
 three effects of comparable size where hydrogen has one dominant one: the relativistic
 motion of BOTH particles, the magnetic interaction of two equal magnetic moments, and an
 effect hydrogen does not have at all — the electron and positron can briefly annihilate
-into a virtual photon and reappear. The closed form of all three for S states is a
-textbook result; this module takes it from Czarnecki, Melnikov and Yelkhovsky (1999),
+into a virtual photon and reappear. The closed form of the S-state levels at this order is
+a standard result; this module takes it from Czarnecki, Melnikov and Yelkhovsky (1999),
 checks it against an independent term-by-term evaluation of the Breit–Pauli operators in
-exact Coulomb wavefunctions for n = 1 to 6, and lets the kernel do the bookkeeping: the
+exact Coulomb wavefunctions for n = 1 to 6 (outside the kernel), and lets the kernel do
+the bookkeeping: the
 two quoted forms of the formula agree for every n, the six terms add up to it, the 1S→2S
 triplet coefficient is −719/3072, and with mα⁴c²/h = 2R∞cα² the shift is −82.0 GHz. The
 gap to the datum drops to −1.51 GHz, about 0.6 of the next order's natural size mα⁵/h.
 The kernel proves the datum lies inside a band of ±2 parts per million around the new
 prediction, and NOT inside ±1 ppm — the next order is visible. Removing the annihilation
-term alone makes the prediction fail even the hydrogen tolerance. The cited full theory to
-order mα⁶ sits 5.8 MHz from the datum, 1.8 standard errors.
+term alone makes the prediction fail even the hydrogen tolerance. The cited full theory
+(through mα⁶, plus the leading mα⁷ ln²α term) sits 5.8 MHz from the datum, 1.8 standard
+errors.
 -/
 
 /- PLAIN
 A tuning fork made of two identical prongs is harder to tune than one with a heavy prong
 and a light one, because both prongs wobble and they also tug on each other. The simple
-pitch rule, borrowed from the lopsided fork, comes out 70 parts per million sharp. Adding
+pitch rule, borrowed from the lopsided fork, comes out 68 parts per million sharp. Adding
 the three next-order effects — both prongs' extra wobble, their magnetic tug, and a brief
 moment in which the two prongs merge into a flash of light and separate again — brings
 the computed pitch to within about one part per million of the measured one. The file also
@@ -130,10 +132,12 @@ text was not read here, and it is not used as the source.
    (Breit retardation) term, the spin-independent part of the one-photon annihilation term, the
    Fermi contact spin–spin term and the spin part of the annihilation term — add up to `E_aver`
    and `E_hfs` for every `n`. Their values as rational functions of `n` are the S-state
-   expectation values of the standard Breit–Pauli operators with reduced mass `m/2`, computed
-   OUTSIDE the kernel (exact rational integrals of the Coulomb `nS` wavefunctions for
-   `n = 1, …, 6`, script `META/claude-positronium-1s2s-order-alpha4-2026-11-19/breit_crosscheck.py`).
-   The kernel does not evaluate any integral; it checks that the two sources agree.
+   expectation values of the Breit–Pauli and annihilation operators written in each
+   definition's docstring, with reduced mass `m/2`. Those rational functions were checked
+   OUTSIDE the kernel against exact rational integrals of the Coulomb `nS` wavefunctions for
+   `n = 1, …, 6` only (script `META/claude-positronium-1s2s-order-alpha4-2026-11-19/breit_crosscheck.py`);
+   the operator forms themselves are standard physics, neither derived nor source-checked here.
+   The kernel does not evaluate any integral; it checks that the two sources agree for all `n`.
    A by-product: the annihilation term vanishes in the singlet and is `1/(4n³)` in the triplet
    (`positronium_annihilation_triplet_only`), as a one-photon intermediate state requires.
 
@@ -164,8 +168,9 @@ text was not read here, and it is not used as the source.
 * The level formula and its six-term decomposition are cited physics; nothing here derives the
   Breit Hamiltonian, the annihilation operator or their expectation values inside the kernel.
 * Inputs: `R∞c` is the repo's CODATA-2018 `rydbergFrequency`, `α` the CODATA-2022
-  `alpha_inverse_codata2022`; the mixed epochs move `ν₄` by far less than `1 kHz`. No input
-  uncertainty is propagated (the `α` uncertainty moves the shift by about `25 Hz`).
+  `alpha_inverse_codata2022`; using the CODATA-2022 `R∞c` (`818 Hz` lower) instead would lower
+  `ν₄` by about `0.3 kHz` (`2.5×10⁻¹³` relative). No input uncertainty is propagated (the `α`
+  uncertainty moves the shift by about `25 Hz`).
 * The CMY total theory value is cited and was computed with older inputs
   (`R∞c = 3 289 841 960.394 MHz`, `α⁻¹ = 137.035 999 59`); against this module's inputs that
   mismatch is about `0.05 MHz`, inside the `(−1508, −1507)` MHz bracket.
@@ -205,7 +210,8 @@ theorem positroniumSAlpha4_closed_form (n : ℕ) (triplet : Bool) :
 
 /-- Kinetic (relativistic mass) term `−p⁴/(4m³)` of the two equal-mass particles in a Coulomb
     `nS` state of reduced mass `m/2`, units of `mα⁴`: `3/(64n⁴) − 1/(8n³)`. Expectation value
-    computed outside the kernel (`breit_crosscheck.py`), not derived here. -/
+    checked outside the kernel against the exact integral for `n = 1, …, 6`
+    (`breit_crosscheck.py`), not derived here; the same holds for the five terms below. -/
 def positroniumBreitKinetic (n : ℕ) : ℚ := 3 / (64 * (n : ℚ) ^ 4) - 1 / (8 * (n : ℚ) ^ 3)
 
 /-- Darwin term `(πα/m²)δ³(r)` (both particles), units of `mα⁴`: `1/(8n³)`. Outside the kernel. -/
