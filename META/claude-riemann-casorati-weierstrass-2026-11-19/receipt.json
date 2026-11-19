@@ -1,0 +1,180 @@
+{
+ "task": "claude-riemann-casorati-weierstrass-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/riemann-casorati-weierstrass-2026-11-19",
+ "base": "2bba46ffdfa2960a709d1a2f47362180424cc6b1",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Analysis/ComplexAnalysis/Residues/CasoratiWeierstrass.lean",
+   "sha256": "652ef2a38d2dc5399a1aac8de8217d83b5d4a2e8f85f7df7907fa9a8dae21e0c",
+   "lines": 443
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-riemann-casorati-weierstrass-2026-11-19 PhysProof/Analysis/ComplexAnalysis/Residues/CasoratiWeierstrass.lean",
+   "exit_code": 0,
+   "output_tail": "dense_image_exp_inv : ∀ U ∈ 𝓝[≠] 0, Dense ((fun z ↦ Complex.exp z⁻¹) '' U)\n'PhysProof.CasoratiWeierstrass.casorati_weierstrass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CasoratiWeierstrass.isolatedSingularity_trichotomy' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.CasoratiWeierstrass.dense_image_exp_inv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.CasoratiWeierstrass.halfPlaneIndicator_in_no_branch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysProof.CasoratiWeierstrass.not_forall_casorati_weierstrass_without_differentiability' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+   "note": "0 warning lines, 0 error lines (weak.linter.mathlibStandardSet applied); 15 assert_pure_kernel guards pass; output is only the 3 #check lines and 5 #print axioms lines"
+  },
+  {
+   "command": "#print axioms for all 15 public declarations (scratch file .scratch-work/CWAxioms.lean importing the module via the --olean overlay; not committed)",
+   "exit_code": 0,
+   "output_tail": "every one of the 15 public declarations: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "command": "grep -rli casorati over /home/mischa/projects/PhysProof/PhysProof and .lake/packages/mathlib/Mathlib",
+   "exit_code": 1,
+   "output_tail": "(no matches) -- no in-tree or Mathlib Casorati-Weierstrass at the pinned revision"
+  }
+ ],
+ "axioms": {
+  "PhysProof.CasoratiWeierstrass.meromorphicAt_of_isBoundedUnder": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.casorati_weierstrass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.tendsto_nhds_iff_meromorphicAt_order_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.tendsto_cobounded_iff_meromorphicAt_order_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.exists_not_dense_image_of_meromorphicAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.dense_image_iff_not_meromorphicAt": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.isolatedSingularity_trichotomy": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.not_exists_tendsto_nhds_exp_inv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.not_tendsto_cobounded_exp_inv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.not_meromorphicAt_exp_inv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.dense_image_exp_inv": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.inv_pole": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.inv_mem_pole_branch": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.halfPlaneIndicator_in_no_branch": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.CasoratiWeierstrass.not_forall_casorati_weierstrass_without_differentiability": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "axioms_note": "The two private helpers (tendsto_ofReal_nhdsWithin, norm_exp_inv_ofReal) are not guarded by name; they are used by guarded public declarations, so their axioms are included in those reports.",
+ "controls": [
+  {
+   "name": "not_exists_tendsto_nhds_exp_inv + not_tendsto_cobounded_exp_inv + not_meromorphicAt_exp_inv + dense_image_exp_inv",
+   "kind": "positive (essential branch inhabited)",
+   "expected": "exp(1/z) at 0: no finite limit (x->0+ gives e^(1/x)->infinity), not tending to infinity (x->0- gives ->0), not meromorphic, every punctured image dense",
+   "observed": "all four proved; axioms propext/Classical.choice/Quot.sound"
+  },
+  {
+   "name": "inv_pole, inv_mem_pole_branch",
+   "kind": "positive (pole branch inhabited; hard direction of the pole characterization exercised)",
+   "expected": "z^-1 at 0: MeromorphicAt with order < 0 recovered from |z^-1| -> infinity alone; no finite limit; some punctured image not dense",
+   "observed": "proved"
+  },
+  {
+   "name": "halfPlaneIndicator_in_no_branch",
+   "kind": "negative (kernel-checked counterexample to the trichotomy without hd)",
+   "expected": "g z = if 0 < re z then 1 else 0: not meromorphic, no limit, not tending to infinity, no dense image (so in no branch), hence (via the trichotomy) not differentiable on any punctured neighbourhood of 0",
+   "observed": "proved"
+  },
+  {
+   "name": "not_forall_casorati_weierstrass_without_differentiability",
+   "kind": "negative (the naive variant of the theorem with hd dropped is refuted in the kernel)",
+   "expected": "not (forall f p, not MeromorphicAt f p -> forall U in punctured nhds, Dense (f '' U))",
+   "observed": "proved, witness: the half-plane indicator"
+  },
+  {
+   "name": "scratch mutant B: meromorphicAt_of_isBoundedUnder with DifferentiableAt weakened to ContinuousAt",
+   "kind": "hypothesis-usage check (fails at elaboration; this is a type-level failure showing where hd is consumed, NOT the refutation of a false claim; the false claim is refuted by the kernel control above)",
+   "expected": "rejected where Mathlib's removable-singularity theorem needs DifferentiableAt",
+   "observed": "error: Application type mismatch: The argument hd has type ∀ᶠ (z : ℂ) in 𝓝[≠] p, ContinuousAt f z but is expected to have type ∀ᶠ (z : ℂ) in 𝓝[≠] p, DifferentiableAt ℂ f z in the application meromorphicAt_of_isBoundedUnder hd"
+  },
+  {
+   "name": "scratch mutant C: flipped exp(1/z) claim 'exp(1/z) has a pole at 0' via the pole characterization",
+   "kind": "flip check (tactic-level failure; the flipped claim itself is refuted in the kernel by not_tendsto_cobounded_exp_inv)",
+   "expected": "MeromorphicAt (fun z => exp z^-1) 0 cannot be established",
+   "observed": "error: `fun_prop` was unable to prove `MeromorphicAt (fun x ↦ Complex.exp x⁻¹) 0` ... No theorems found for `Complex.exp`"
+  }
+ ],
+ "declarations": [
+  "meromorphicAt_of_isBoundedUnder",
+  "casorati_weierstrass",
+  "tendsto_nhds_iff_meromorphicAt_order_nonneg",
+  "tendsto_cobounded_iff_meromorphicAt_order_neg",
+  "exists_not_dense_image_of_meromorphicAt",
+  "dense_image_iff_not_meromorphicAt",
+  "isolatedSingularity_trichotomy",
+  "tendsto_ofReal_nhdsWithin (private)",
+  "norm_exp_inv_ofReal (private)",
+  "not_exists_tendsto_nhds_exp_inv",
+  "not_tendsto_cobounded_exp_inv",
+  "not_meromorphicAt_exp_inv",
+  "dense_image_exp_inv",
+  "inv_pole",
+  "inv_mem_pole_branch",
+  "halfPlaneIndicator_in_no_branch",
+  "not_forall_casorati_weierstrass_without_differentiability"
+ ],
+ "declarations_count": 17,
+ "declaration_cap": 18,
+ "root_import": "PhysProof.Analysis.ComplexAnalysis.Residues.CasoratiWeierstrass",
+ "limitations": [
+  "Codomain is C: the pole branch and Casorati-Weierstrass use 1/f and 1/(f-w); vector-valued f is not treated.",
+  "'Essential' is characterized by density of images (Casorati-Weierstrass property) and proved equivalent to not MeromorphicAt under hd; Picard's great theorem is not proved.",
+  "Differentiability is the Mathlib-style eventual hypothesis on the punctured neighbourhood filter; f p is never used.",
+  "No removable-branch example beyond the general characterization (the removable branch is inhabited by any analytic f; not separately exhibited)."
+ ],
+ "uncertainty": "Low. All statements kernel-checked; the only judgement call is the choice of formal definitions for the three branches (limit in nhds, Tendsto to cobounded, density of every punctured image), which are the textbook ones. The scout's evidence (RemovableSingularity.lean, Order.lean:225/:234, Basic.lean:40/:266) was re-verified; the proof used Complex.tendsto_limUnder_of_differentiable_on_punctured_nhds_of_bounded_under and Complex.analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt rather than differentiableOn_update_limUnder_of_bddAbove, and MeromorphicAt.congr rather than meromorphicAt_congr.",
+ "events_emitted": 12,
+ "events_note": "counted in /home/mischa/projects/PhysProof/JOURNAL/events/1062/ by investigation id before writing this receipt (includes one auto-generated 'figure' event)"
+}
