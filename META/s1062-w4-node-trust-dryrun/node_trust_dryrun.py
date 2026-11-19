@@ -29,8 +29,21 @@ the node's module, not only the node's headline theorem. A node whose own theore
 kernel-pure but which shares its module with an impure declaration is counted impure.
 The script reports, per flagged node, how many of the module's declarations are impure.
 
+Each impure row carries a `mechanism` list, derived per row from the row's own data:
+
+* "project axiom reached by import, not by blockedBy" only when some project axiom of the
+  union is absent from the metadata closure (`omitted_project_axioms` non-empty). The
+  closure already holds every axiom declared in the node's own file and in the files of
+  its `blockedBy` ancestors, so an omitted one is declared elsewhere and reached by import;
+* "project axioms also in metadata closure" when some project axiom of the union is
+  listed by the closure (`listed_project_axioms` non-empty); both can hold for one row;
+* "... node status 'done' skips the stratifier's sorry test" only when the node is `done`
+  AND the stratifier's test would otherwise fire for it (`sorry_count > 0`, or a
+  non-`done` sorry record on its file); a `done` node without such a record gets "no open
+  sorry record for the node or its file, so the status gate hides nothing".
+
 Outputs (only into --out-dir): dryrun.json and TABLE.md. With --self-test it runs a
-synthetic fixture through the real `compute_trust_scores` and five planted mutants of
+synthetic fixture through the real `compute_trust_scores` and seven planted mutants of
 this script's own join, each of which must be caught by the named check.
 
 Usage:
@@ -58,7 +71,14 @@ NATIVE_RE = re.compile(r"\._native\.native_decide\.ax_[0-9_]+$")
 NATIVE_LOWER_BOUND = 2
 SORRY_LEVEL = 6
 MUTANTS = ("module-keeps-suffix", "native-as-kernel", "plain-names",
-           "exact-name-only", "census-walks-dag")
+           "exact-name-only", "census-walks-dag", "coarse-project-label",
+           "coarse-sorry-label")
+MECH_PROJECT_IMPORT = "project axiom reached by import, not by blockedBy"
+MECH_PROJECT_LISTED = "project axioms also in metadata closure"
+MECH_SORRY_GATE = "sorryAx in module; node status 'done' skips the stratifier's sorry test"
+MECH_SORRY_NO_GATE = ("sorryAx in module; no open sorry record for the node or its file, "
+                      "so the status gate hides nothing")
+MECH_SORRY_NOT_DONE = "sorryAx in module"
 S918_FALSE_PURE = [  # META/s918-scope/ym-closure-audit/false_pure_nodes.out
     "bf_gap_correctness", "causal_mixin", "gap_corr_computation", "gap_corr_frames",
     "gap_corr_structure", "gap_corr_structure_native", "gap_corr_structure_scan_checks",
@@ -188,6 +208,8 @@ def dry_run(nodes, sorrys, classified, census, strat, mutant=None):
     totals = census.get("module_totals", {})
     covered = set((census.get("coverage") or {}).get("modules") or [])
     node_by_id = {n["id"]: n for n in nodes}
+    # The stratifier's own open-sorry set (compute_trust_scores: status not 'done').
+    open_sorry_files = {s.get("file", "") for s in sorrys if s.get("status") != "done"}
     amap = {}
 
     def cls(a):
@@ -247,18 +269,31 @@ def dry_run(nodes, sorrys, classified, census, strat, mutant=None):
             ckeys = {c["key"] for c in live.values() if c["class"] == "project"}
         strat_has_sorry = tp["trust_level"] >= SORRY_LEVEL
         omitted = sorted(ckeys - sclos)
+        listed = sorted(ckeys & sclos)
         omitted_other = sorted(
             short(a) for a, c in live.items()
             if c["class"] in ("native_decide", "unmapped")
             or (c["class"] == "sorry" and not strat_has_sorry))
+        # Would the stratifier's sorry test fire for this node if it were not 'done'?
+        own_open_sorry = (n.get("sorry_count", 0) > 0
+                          or n.get("file", "") in open_sorry_files)
         mech = []
         kinds = {c["class"] for c in live.values()}
         if "sorry" in kinds:
-            mech.append("sorryAx in module; node status 'done' skips the stratifier's "
-                        "sorry test" if n.get("status") == "done"
-                        else "sorryAx in module")
+            if n.get("status") != "done":
+                mech.append(MECH_SORRY_NOT_DONE)
+            elif own_open_sorry or mutant == "coarse-sorry-label":
+                mech.append(MECH_SORRY_GATE)
+            else:
+                mech.append(MECH_SORRY_NO_GATE)
         if "project" in kinds:
-            mech.append("project axiom reached by import, not by blockedBy")
+            if mutant == "coarse-project-label":
+                mech.append(MECH_PROJECT_IMPORT)
+            else:
+                if omitted:
+                    mech.append(MECH_PROJECT_IMPORT)
+                if listed:
+                    mech.append(MECH_PROJECT_LISTED)
         if "native_decide" in kinds:
             mech.append("native_decide auxiliary axiom (no stratifier level)")
         if "unmapped" in kinds:
@@ -276,6 +311,8 @@ def dry_run(nodes, sorrys, classified, census, strat, mutant=None):
             "module_decls": (totals[module].get("pure", 0)
                              + totals[module].get("impure", 0)),
             "omitted_project_axioms": omitted,
+            "listed_project_axioms": listed,
+            "own_open_sorry_record": own_open_sorry,
             "omitted_other": omitted_other,
             "extra_in_strat_closure": sorted(sclos - ckeys),
         })
@@ -444,6 +481,24 @@ def real_run(root, out_dir):
         r5["nodes_whose_module_changed"] = sorted(
             r["node_id"] for r in rows.values() if r["module"] in changed_modules)
 
+    # Control R6: every row's mechanism labels agree with that row's data, with the
+    # stratifier's open-sorry condition recomputed here from the sorry-db records.
+    r6_open_files = {s.get("file", "") for s in sorrys if s.get("status") != "done"}
+    r6_viol, r6_counts = [], Counter()
+    for r in rows.values():
+        m = r.get("mechanism")
+        if m is None:
+            continue
+        r6_counts.update(m)
+        gate = (r["node_status"] == "done" and "sorry" in r["census_classes"]
+                and (r["node_sorry_count"] > 0 or r["file"] in r6_open_files))
+        for label, want in ((MECH_PROJECT_IMPORT, bool(r["omitted_project_axioms"])),
+                            (MECH_PROJECT_LISTED, bool(r["listed_project_axioms"])),
+                            (MECH_SORRY_GATE, gate)):
+            if (label in m) != want:
+                r6_viol.append(f"{r['node_id']}: '{label}' present={label in m}, "
+                               f"data says {want}")
+
     s918 = {nid: ({k: rows[nid].get(k) for k in
                    ("strat_level", "census_status", "census_level",
                     "census_level_is_lower_bound", "census_axioms")}
@@ -495,6 +550,10 @@ def real_run(root, out_dir):
                 "census_project_axioms_without_stratifier_record": sorted(
                     census_keys - strat_keys)},
             "R5_source_binding": r5,
+            "R6_mechanism_labels": {
+                "rows_with_mechanism": sum(1 for r in rows.values() if "mechanism" in r),
+                "label_counts": dict(sorted(r6_counts.items())),
+                "violations": r6_viol},
             "R4_staleness": {
                 "disk_modules": len(disk_modules),
                 "census_coverage_modules": len(covered),
@@ -889,17 +948,25 @@ def fixture():
         {"id": "false_pure", "file": "PhysProof/F/UsesX.lean", "blockedBy": []},
         {"id": "pure", "file": "PhysProof/F/Pure.lean", "blockedBy": []},
         {"id": "native", "file": "PhysProof/F/Native.lean", "blockedBy": []},
-        {"id": "sorried", "file": "PhysProof/F/Sorried.lean", "blockedBy": []},
+        # A permanent admission in a 'done' node (the Table A sorry rows).
+        {"id": "sorried", "file": "PhysProof/F/Sorried.lean", "blockedBy": [],
+         "sorry_count": 1},
         {"id": "axdecl", "file": "PhysProof/F/Other.lean", "blockedBy": []},
         {"id": "dag", "file": "PhysProof/F/Downstream.lean", "blockedBy": ["axdecl"]},
         {"id": "mixed", "file": "PhysProof/F/Mixed.lean", "blockedBy": ["axdecl"]},
         {"id": "private", "file": "PhysProof/F/UsesSecret.lean", "blockedBy": []},
         {"id": "fresh", "file": "PhysProof/F/New.lean", "blockedBy": []},
         {"id": "audit", "file": "PhysProof/F/AuditOnly.lean", "blockedBy": ["axdecl"]},
+        # sorryAx reached by import; the node's own records are all 'done', and its
+        # project axiom is declared upstream along blockedBy (the wick_rotation shape).
+        {"id": "sorry_import", "file": "PhysProof/F/SorryImport.lean",
+         "blockedBy": ["axdecl"]},
     ]
     for n in nodes:
         n.setdefault("status", "done")
         n.setdefault("sorry_count", 0)
+    sorrys = [{"file": "PhysProof/F/Sorried.lean", "status": "permanent"},
+              {"file": "PhysProof/F/SorryImport.lean", "status": "done"}]
     priv = "_private.PhysProof.F.AxDecl.0.PhysProof.secret_axiom"
     native = "PhysProof.t._native.native_decide.ax_1_1"
     impure = {
@@ -917,18 +984,21 @@ def fixture():
         "PhysProof.s": {"module": "PhysProof.F.Sorried", "axioms": ["sorryAx"]},
         "PhysProof.m": {"module": "PhysProof.F.Mixed", "axioms": ["PhysProof.Foo.placeholder"]},
         "PhysProof.u": {"module": "PhysProof.F.UsesSecret", "axioms": [priv]},
+        "PhysProof.si": {"module": "PhysProof.F.SorryImport",
+                         "axioms": ["sorryAx", "PhysProof.Y"]},
     }
     totals = {m: {"pure": 3, "impure": 0} for m in
               ["PhysProof.F.AxDecl", "PhysProof.F.Other", "PhysProof.F.UsesX",
                "PhysProof.F.Pure", "PhysProof.F.Native", "PhysProof.F.Sorried",
-               "PhysProof.F.Downstream", "PhysProof.F.Mixed", "PhysProof.F.UsesSecret"]}
+               "PhysProof.F.Downstream", "PhysProof.F.Mixed", "PhysProof.F.UsesSecret",
+               "PhysProof.F.SorryImport"]}
     carriers = defaultdict(list)
     for d, r in impure.items():
         for a in r["axioms"]:
             carriers[a].append(d)
     census = {"impure": impure, "module_totals": totals, "carriers": dict(carriers),
               "coverage": {"modules": sorted(totals) + ["PhysProof.F.AuditOnly"]}}
-    return nodes, [], classified, census
+    return nodes, sorrys, classified, census
 
 
 EXPECT = {
@@ -954,6 +1024,19 @@ EXPECT = {
                                                (5, 5)),
     "C11 command-only module is not measured": ("audit", ("strat_level", "census_status"),
                                                 (5, "no-declarations")),
+    "C12 own-file project axiom is not labelled 'by import'": (
+        "axdecl", ("mechanism", "omitted_project_axioms"),
+        ([MECH_PROJECT_LISTED], [])),
+    "C13 sorryAx without an own open record is not a gate case": (
+        "sorry_import",
+        ("strat_level", "census_level", "own_open_sorry_record", "mechanism"),
+        (5, 6, False, [MECH_SORRY_NO_GATE, MECH_PROJECT_LISTED])),
+    "C14 omitted project axiom is labelled 'by import'": (
+        "false_pure", ("mechanism", "listed_project_axioms"),
+        ([MECH_PROJECT_IMPORT], [])),
+    "C15 own permanent sorry under 'done' is a gate case": (
+        "sorried", ("strat_level", "own_open_sorry_record", "mechanism"),
+        (1, True, [MECH_SORRY_GATE])),
 }
 MUTANT_EXPECTED_KILL = {
     "module-keeps-suffix": "C1 false-pure flagged at L4",
@@ -961,6 +1044,8 @@ MUTANT_EXPECTED_KILL = {
     "plain-names": "C6 same short name, different file",
     "exact-name-only": "C7 private axiom maps to its level",
     "census-walks-dag": "C5 DAG attribution is not a kernel axiom",
+    "coarse-project-label": "C12 own-file project axiom is not labelled 'by import'",
+    "coarse-sorry-label": "C13 sorryAx without an own open record is not a gate case",
 }
 
 

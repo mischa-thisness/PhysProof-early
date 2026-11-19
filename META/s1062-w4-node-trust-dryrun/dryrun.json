@@ -100,6 +100,18 @@
     "validation_omnibus"
    ]
   },
+  "R6_mechanism_labels": {
+   "rows_with_mechanism": 646,
+   "label_counts": {
+    "native_decide auxiliary axiom (no stratifier level)": 7,
+    "project axiom reached by import, not by blockedBy": 6,
+    "project axioms also in metadata closure": 45,
+    "sorryAx in module": 6,
+    "sorryAx in module; no open sorry record for the node or its file, so the status gate hides nothing": 1,
+    "sorryAx in module; node status 'done' skips the stratifier's sorry test": 12
+   },
+   "violations": []
+  },
   "R4_staleness": {
    "disk_modules": 1356,
    "census_coverage_modules": 1302,
@@ -476,6 +488,8 @@
    "module_impure_decls": 3,
    "module_decls": 17,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -508,6 +522,8 @@
    "module_impure_decls": 2,
    "module_decls": 136,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -540,6 +556,8 @@
    "module_impure_decls": 3,
    "module_decls": 152,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -572,6 +590,8 @@
    "module_impure_decls": 3,
    "module_decls": 166,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -604,6 +624,8 @@
    "module_impure_decls": 2,
    "module_decls": 145,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -636,6 +658,8 @@
    "module_impure_decls": 2,
    "module_decls": 165,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -668,6 +692,8 @@
    "module_impure_decls": 3,
    "module_decls": 4,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -700,6 +726,8 @@
    "module_impure_decls": 3,
    "module_decls": 131,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -732,6 +760,8 @@
    "module_impure_decls": 3,
    "module_decls": 165,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -775,6 +805,8 @@
     "PhysProof/Physics/QFT/Axioms/LCQFT.lean::IsGloballyHyperbolicP.placeholder",
     "PhysProof/Physics/QFT/Axioms/LCQFT.lean::PreservesOrientationM.placeholder"
    ],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": []
   },
@@ -816,6 +848,8 @@
     "PhysProof/Physics/QFT/Axioms/LCQFT.lean::IsGloballyHyperbolicP.placeholder",
     "PhysProof/Physics/QFT/Axioms/LCQFT.lean::PreservesOrientationM.placeholder"
    ],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": []
   },
@@ -851,6 +885,8 @@
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom"
    ],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": []
   },
@@ -886,6 +922,8 @@
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom"
    ],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": []
   },
@@ -948,6 +986,8 @@
    "module_impure_decls": 2,
    "module_decls": 48,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [
     "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
     "bitmap_correct_zero_tail._native.native_decide.ax_1_1",
@@ -998,6 +1038,8 @@
    "module_impure_decls": 8,
    "module_decls": 221,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [
     "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
     "bitmap_correct_zero_tail._native.native_decide.ax_1_1"
@@ -1039,6 +1081,8 @@
    "module_impure_decls": 11,
    "module_decls": 19,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [
     "scan_iter_frame_0._native.native_decide.ax_1_1",
     "scan_iter_frame_010._native.native_decide.ax_1_1",
@@ -1107,6 +1151,8 @@
    "module_impure_decls": 8,
    "module_decls": 70,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [
     "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
     "bitmap_correct_zero_tail._native.native_decide.ax_1_1",
@@ -1169,6 +1215,8 @@
    "module_impure_decls": 15,
    "module_decls": 112,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [
     "add_nonzero_monotone_check._native.native_decide.ax_1_1",
     "allPositions_single1_verified._native.native_decide.ax_1_1",
@@ -1244,6 +1292,8 @@
    "module_impure_decls": 46,
    "module_decls": 125,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [
     "phases14_c8c9_expected_verified._native.native_decide.ax_1_1",
     "phases14_fullTape_verified._native.native_decide.ax_1_1",
@@ -1282,7 +1332,8 @@
    "strat_sorry_markers": [],
    "census_status": "impure",
    "mechanism": [
-    "project axiom reached by import, not by blockedBy"
+    "project axiom reached by import, not by blockedBy",
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "compact_simple_classification": "constructive_yang_mills_existence_axiom",
@@ -1305,6 +1356,10 @@
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom"
    ],
+   "listed_project_axioms": [
+    "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_axiom"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": []
   },
@@ -1339,6 +1394,8 @@
    "module_impure_decls": 3,
    "module_decls": 227,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -1363,7 +1420,7 @@
    "census_status": "impure",
    "mechanism": [
     "sorryAx in module; node status 'done' skips the stratifier's sorry test",
-    "project axiom reached by import, not by blockedBy"
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2": "Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2",
@@ -1378,12 +1435,17 @@
     "sorryAx"
    ],
    "census_classes": {
-    "project": 2,
-    "sorry": 1
+    "sorry": 1,
+    "project": 2
    },
    "module_impure_decls": 4,
    "module_decls": 65,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::correspondence_falsifier_axiom_discharged_to_H2",
+    "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::correspondence_falsifier_specified_to_H1"
+   ],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -1420,6 +1482,8 @@
    "module_impure_decls": 3,
    "module_decls": 186,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -1443,8 +1507,8 @@
    "strat_sorry_markers": [],
    "census_status": "impure",
    "mechanism": [
-    "sorryAx in module; node status 'done' skips the stratifier's sorry test",
-    "project axiom reached by import, not by blockedBy"
+    "sorryAx in module; no open sorry record for the node or its file, so the status gate hides nothing",
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "WickTwoPointCompatible.placeholder": "WickRotation.twoPointCompatible._default",
@@ -1463,6 +1527,10 @@
    "module_impure_decls": 4,
    "module_decls": 82,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::WickTwoPointCompatible.placeholder"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [
     "sorryAx"
    ],
@@ -1494,6 +1562,8 @@
    "module_impure_decls": 0,
    "module_decls": 48,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -1523,6 +1593,8 @@
    "module_impure_decls": 0,
    "module_decls": 98,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean::BDActionContinuumLimitHolds.placeholder",
@@ -1553,6 +1625,8 @@
    "module_impure_decls": 0,
    "module_decls": 9,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
@@ -1586,6 +1660,8 @@
    "module_impure_decls": 0,
    "module_decls": 5,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -1619,6 +1695,8 @@
    "module_impure_decls": 0,
    "module_decls": 16,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -1649,6 +1727,8 @@
    "module_impure_decls": 0,
    "module_decls": 73,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
@@ -1678,6 +1758,8 @@
    "module_impure_decls": 0,
    "module_decls": 117,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -1713,6 +1795,8 @@
    "module_impure_decls": 0,
    "module_decls": 90,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
@@ -1749,6 +1833,8 @@
    "module_impure_decls": 0,
    "module_decls": 31,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_cluster_decomposition",
@@ -1777,6 +1863,8 @@
    "module_impure_decls": 0,
    "module_decls": 27,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Foundations/ConstructorTheory/Task.lean::ConstructorRetainsAbility.placeholder"
@@ -1808,6 +1896,8 @@
    "module_impure_decls": 0,
    "module_decls": 45,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
@@ -1841,6 +1931,8 @@
    "module_impure_decls": 0,
    "module_decls": 59,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -1867,7 +1959,7 @@
    ],
    "census_status": "impure",
    "mechanism": [
-    "project axiom reached by import, not by blockedBy"
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "LieAlgValued1FormIsSmooth.placeholder": "localFieldStrength_eq_dA_plus_AwedgeA",
@@ -1885,6 +1977,11 @@
    "module_impure_decls": 23,
    "module_decls": 310,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/Curvature.lean::LieAlgValued2FormIsSmooth.placeholder"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -1929,6 +2026,8 @@
    "module_impure_decls": 0,
    "module_decls": 13,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -1996,6 +2095,8 @@
    "omitted_project_axioms": [
     "PhysProof/Foundations/Metatheory/Soundness.lean::IsDefEq"
    ],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2040,6 +2141,8 @@
    "module_impure_decls": 0,
    "module_decls": 155,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2076,6 +2179,8 @@
    "module_impure_decls": 0,
    "module_decls": 11,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2103,7 +2208,7 @@
    ],
    "census_status": "impure",
    "mechanism": [
-    "project axiom reached by import, not by blockedBy"
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "LieAlgValued1FormIsSmooth.placeholder": "GaugeQuotientSpace"
@@ -2119,6 +2224,10 @@
    "module_impure_decls": 2,
    "module_decls": 2,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2145,7 +2254,7 @@
    ],
    "census_status": "impure",
    "mechanism": [
-    "project axiom reached by import, not by blockedBy"
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "LieAlgValued1FormIsSmooth.placeholder": "GaugeEquivalent",
@@ -2163,6 +2272,11 @@
    "module_impure_decls": 22,
    "module_decls": 197,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder",
+    "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean::gribov_no_global_gauge_axiom"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2195,6 +2309,8 @@
    "module_impure_decls": 0,
    "module_decls": 22,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2232,7 +2348,7 @@
    ],
    "census_status": "impure",
    "mechanism": [
-    "project axiom reached by import, not by blockedBy"
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "BekensteinVerificationBoundHolds.placeholder": "BekensteinVerificationBoundHolds.placeholder",
@@ -2252,6 +2368,12 @@
    "module_impure_decls": 15,
    "module_decls": 42,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Targets/GrandUnification.lean::BekensteinVerificationBoundHolds.placeholder",
+    "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_axiom"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2291,6 +2413,8 @@
    "module_impure_decls": 0,
    "module_decls": 51,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2327,6 +2451,8 @@
    "module_impure_decls": 0,
    "module_decls": 64,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2352,7 +2478,7 @@
    "strat_sorry_markers": [],
    "census_status": "impure",
    "mechanism": [
-    "project axiom reached by import, not by blockedBy"
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "LieGroupRepIsSmooth.placeholder": "fiveBarRep"
@@ -2368,6 +2494,10 @@
    "module_impure_decls": 2,
    "module_decls": 61,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2389,7 +2519,7 @@
    "strat_sorry_markers": [],
    "census_status": "impure",
    "mechanism": [
-    "project axiom reached by import, not by blockedBy"
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "PatiSalamSpinIsomorphismHolds.placeholder": "PatiSalamSpinIsomorphismHolds.placeholder"
@@ -2405,6 +2535,10 @@
    "module_impure_decls": 2,
    "module_decls": 46,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Physics/GUT/PatiSalam.lean::PatiSalamSpinIsomorphismHolds.placeholder"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2435,6 +2569,8 @@
    "module_impure_decls": 0,
    "module_decls": 29,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2460,7 +2596,7 @@
    "strat_sorry_markers": [],
    "census_status": "impure",
    "mechanism": [
-    "project axiom reached by import, not by blockedBy"
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "ElitzurTheoremHolds.placeholder": "ElitzurTheoremHolds.placeholder",
@@ -2478,6 +2614,11 @@
    "module_impure_decls": 4,
    "module_decls": 72,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Physics/GUT/SymmetryBreaking.lean::ElitzurTheoremHolds.placeholder",
+    "PhysProof/Physics/GUT/SymmetryBreaking.lean::FmsMechanismHolds.placeholder"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2512,6 +2653,8 @@
    "module_impure_decls": 0,
    "module_decls": 72,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Foundations/Pregeometry/TensorNetwork.lean::BondIsBekenstein.placeholder",
@@ -2541,7 +2684,7 @@
    ],
    "census_status": "impure",
    "mechanism": [
-    "project axiom reached by import, not by blockedBy"
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "LieAlgValued1FormIsSmooth.placeholder": "HorizontalLiftGap.canonicalConnection"
@@ -2557,6 +2700,10 @@
    "module_impure_decls": 6,
    "module_decls": 20,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Geometry/FiberBundle/Connection.lean::LieAlgValued1FormIsSmooth.placeholder"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2589,6 +2736,8 @@
    "module_impure_decls": 0,
    "module_decls": 100,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2622,6 +2771,8 @@
    "module_impure_decls": 0,
    "module_decls": 17,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2651,7 +2802,7 @@
    ],
    "census_status": "impure",
    "mechanism": [
-    "project axiom reached by import, not by blockedBy"
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "Jacobson.VerlindeEntropicGravityHolds.placeholder": "Jacobson.VerlindeEntropicGravityHolds.placeholder"
@@ -2667,6 +2818,10 @@
    "module_impure_decls": 2,
    "module_decls": 110,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Physics/Quantum/JacobsonDerivation.lean::VerlindeEntropicGravityHolds.placeholder"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_gap_transfer",
@@ -2704,6 +2859,8 @@
    "module_impure_decls": 0,
    "module_decls": 17,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2733,6 +2890,8 @@
    "module_impure_decls": 0,
    "module_decls": 99,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean::transferMatrix_spectral_square_root_exists"
@@ -2766,6 +2925,8 @@
    "module_impure_decls": 0,
    "module_decls": 20,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom",
@@ -2797,6 +2958,8 @@
    "module_impure_decls": 0,
    "module_decls": 117,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::correspondence_falsifier_axiom_discharged_to_H2",
@@ -2825,6 +2988,8 @@
    "module_impure_decls": 0,
    "module_decls": 111,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2852,6 +3017,8 @@
    "module_impure_decls": 0,
    "module_decls": 90,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Foundations/ConstructorTheory/Task.lean::ConstructorRetainsAbility.placeholder"
@@ -2883,6 +3050,8 @@
    "module_impure_decls": 0,
    "module_decls": 83,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2917,6 +3086,8 @@
    "module_impure_decls": 0,
    "module_decls": 24,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -2963,6 +3134,8 @@
    "module_impure_decls": 0,
    "module_decls": 373,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -3020,6 +3193,8 @@
    "module_impure_decls": 0,
    "module_decls": 118,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -3077,6 +3252,8 @@
    "module_impure_decls": 0,
    "module_decls": 134,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -3117,6 +3294,8 @@
    "module_impure_decls": 0,
    "module_decls": 86,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom"
@@ -3143,6 +3322,8 @@
    "module_impure_decls": 0,
    "module_decls": 17,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom"
@@ -3174,6 +3355,8 @@
    "module_impure_decls": 0,
    "module_decls": 12,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -3207,6 +3390,8 @@
    "module_impure_decls": 0,
    "module_decls": 26,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -3252,6 +3437,8 @@
    "module_impure_decls": 0,
    "module_decls": 31,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -3298,6 +3485,8 @@
    "module_impure_decls": 0,
    "module_decls": 53,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
@@ -3386,7 +3575,7 @@
    ],
    "census_status": "impure",
    "mechanism": [
-    "project axiom reached by import, not by blockedBy"
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "PregeometryTarget.BitsToGeometryHolds.placeholder": "PregeometryTarget.BitsToGeometryHolds.placeholder",
@@ -3412,6 +3601,15 @@
    "module_impure_decls": 12,
    "module_decls": 31,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Targets/PregeometryTarget.lean::BitsToGeometryHolds.placeholder",
+    "PhysProof/Targets/PregeometryTarget.lean::BootstrapHolds.placeholder",
+    "PhysProof/Targets/PregeometryTarget.lean::GeometryToGravityHolds.placeholder",
+    "PhysProof/Targets/PregeometryTarget.lean::GravityToMatterHolds.placeholder",
+    "PhysProof/Targets/PregeometryTarget.lean::PregeometryThesisHolds.placeholder",
+    "PhysProof/Targets/PregeometryTarget.lean::UniverseBitCountBoundHolds.placeholder"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -3494,6 +3692,8 @@
    "module_impure_decls": 0,
    "module_decls": 124,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -3523,6 +3723,8 @@
    "module_impure_decls": 0,
    "module_decls": 61,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
@@ -3552,6 +3754,8 @@
    "module_impure_decls": 0,
    "module_decls": 10,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Foundations/Pregeometry/CausalSet.lean::bekenstein_constrains_causet_size",
@@ -3588,6 +3792,8 @@
    "module_impure_decls": 0,
    "module_decls": 34,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Physics/QFT/Axioms/HaagKastler.lean::borchers_wightman_hk_gap_transfer",
@@ -3625,6 +3831,8 @@
    "module_impure_decls": 0,
    "module_decls": 24,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean::mathlib_debt_limit_cluster_decomposition",
@@ -3655,6 +3863,8 @@
    "module_impure_decls": 0,
    "module_decls": 311,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
@@ -3683,6 +3893,8 @@
    "module_impure_decls": 0,
    "module_decls": 149,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean::OSHamiltonian_axiom"
@@ -3714,6 +3926,8 @@
    "module_impure_decls": 0,
    "module_decls": 33,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -3744,6 +3958,8 @@
    "module_impure_decls": 0,
    "module_decls": 83,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
@@ -3773,6 +3989,8 @@
    "module_impure_decls": 0,
    "module_decls": 72,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -3805,6 +4023,8 @@
    "module_impure_decls": 0,
    "module_decls": 127,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -3834,6 +4054,8 @@
    "module_impure_decls": 0,
    "module_decls": 263,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -3863,6 +4085,8 @@
    "module_impure_decls": 0,
    "module_decls": 6,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
@@ -3894,6 +4118,8 @@
    "module_impure_decls": 0,
    "module_decls": 77,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
@@ -3927,6 +4153,8 @@
    "module_impure_decls": 0,
    "module_decls": 36,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Foundations/Pregeometry/CausalSet.lean::bekenstein_constrains_causet_size",
@@ -3957,6 +4185,8 @@
    "module_impure_decls": 0,
    "module_decls": 200,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder"
@@ -3989,6 +4219,8 @@
    "module_impure_decls": 0,
    "module_decls": 63,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -4020,6 +4252,8 @@
    "module_impure_decls": 0,
    "module_decls": 186,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
@@ -4050,6 +4284,8 @@
    "module_impure_decls": 0,
    "module_decls": 204,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
@@ -4085,6 +4321,8 @@
    "module_impure_decls": 0,
    "module_decls": 47,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/Representations.lean::LieGroupRepIsSmooth.placeholder",
@@ -4135,6 +4373,8 @@
    "module_impure_decls": 0,
    "module_decls": 31,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -4180,6 +4420,8 @@
    "module_impure_decls": 0,
    "module_decls": 200,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -4210,6 +4452,8 @@
    "module_impure_decls": 0,
    "module_decls": 10,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Targets/SpectralGapUndecidability.lean::cubitt_perez_wolf_encoding",
@@ -4244,6 +4488,8 @@
    "module_impure_decls": 0,
    "module_decls": 83,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -4279,6 +4525,8 @@
    "module_impure_decls": 0,
    "module_decls": 83,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -4310,7 +4558,7 @@
    ],
    "census_status": "impure",
    "mechanism": [
-    "project axiom reached by import, not by blockedBy"
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "compact_simple_classification": "constructive_yang_mills_existence_axiom",
@@ -4330,6 +4578,12 @@
    "module_impure_decls": 11,
    "module_decls": 14,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
+    "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+    "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_axiom"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -4389,6 +4643,8 @@
    "omitted_project_axioms": [
     "PhysProof/Foundations/Metatheory/Soundness.lean::IsDefEq"
    ],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": [
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::KillingFormNegativeDefinite.placeholder",
@@ -4421,7 +4677,8 @@
    "strat_sorry_markers": [],
    "census_status": "impure",
    "mechanism": [
-    "project axiom reached by import, not by blockedBy"
+    "project axiom reached by import, not by blockedBy",
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "compact_simple_classification": "constructive_yang_mills_existence_axiom",
@@ -4444,6 +4701,10 @@
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::compact_simple_classification",
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::os_reconstruction_with_mass_gap_and_nontriviality_axiom"
    ],
+   "listed_project_axioms": [
+    "PhysProof/Targets/YangMillsMassGap.lean::constructive_yang_mills_existence_axiom"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [],
    "extra_in_strat_closure": []
   },
@@ -4510,6 +4771,8 @@
    "module_impure_decls": 3,
    "module_decls": 42,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": false,
    "omitted_other": [
     "bitmap_correct_nonzero_tail._native.native_decide.ax_1_1",
     "bitmap_correct_zero_tail._native.native_decide.ax_1_1",
@@ -4566,6 +4829,8 @@
    "module_impure_decls": 3,
    "module_decls": 227,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -4590,7 +4855,7 @@
    "census_status": "impure",
    "mechanism": [
     "sorryAx in module; node status 'done' skips the stratifier's sorry test",
-    "project axiom reached by import, not by blockedBy"
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2": "Metatheory.SheafOfSorries.correspondence_falsifier_axiom_discharged_to_H2",
@@ -4605,12 +4870,17 @@
     "sorryAx"
    ],
    "census_classes": {
-    "project": 2,
-    "sorry": 1
+    "sorry": 1,
+    "project": 2
    },
    "module_impure_decls": 4,
    "module_decls": 65,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::correspondence_falsifier_axiom_discharged_to_H2",
+    "PhysProof/Foundations/Metatheory/SheafOfSorries.lean::correspondence_falsifier_specified_to_H1"
+   ],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -4647,6 +4917,8 @@
    "module_impure_decls": 3,
    "module_decls": 186,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [],
+   "own_open_sorry_record": true,
    "omitted_other": [
     "sorryAx"
    ],
@@ -4670,8 +4942,8 @@
    "strat_sorry_markers": [],
    "census_status": "impure",
    "mechanism": [
-    "sorryAx in module; node status 'done' skips the stratifier's sorry test",
-    "project axiom reached by import, not by blockedBy"
+    "sorryAx in module; no open sorry record for the node or its file, so the status gate hides nothing",
+    "project axioms also in metadata closure"
    ],
    "example_carrier": {
     "WickTwoPointCompatible.placeholder": "WickRotation.twoPointCompatible._default",
@@ -4690,6 +4962,10 @@
    "module_impure_decls": 4,
    "module_decls": 82,
    "omitted_project_axioms": [],
+   "listed_project_axioms": [
+    "PhysProof/Physics/QFT/Constructive/WickRotation.lean::WickTwoPointCompatible.placeholder"
+   ],
+   "own_open_sorry_record": false,
    "omitted_other": [
     "sorryAx"
    ],
