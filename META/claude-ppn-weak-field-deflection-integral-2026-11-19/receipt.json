@@ -1,0 +1,342 @@
+{
+ "task": "claude-ppn-weak-field-deflection-integral-2026-11-19",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/ppn-weak-field-deflection-integral-2026-11-19",
+ "base": "1b787c6a04d9279f7cc454d5af729be79507563d",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "files": [
+  {
+   "path": "PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean",
+   "sha256": "013173f6e33212125b8614ba2781ea6c75e82820071ee44dfd450af55e9a1ade",
+   "lines": 740
+  }
+ ],
+ "checks": [
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ppn-weak-field-deflection-integral-2026-11-19 PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean  (repair round)",
+   "exit_code": 0,
+   "output_tail": "  M ≠ 0 →\n    b ≠ 0 →\n      (fun γ ↦ eikonalDeflection γ M b / eikonalDeflection 1 M b) '' ppn_gamma.interval =\n        Set.Icc (1 - 1 / 1000000) (1 + 22 / 1000000)\nsolar_limb_deflection_bracket : 175118 / 100000 < solarLimbDeflection_arcsec 1 ∧\n  solarLimbDeflection_arcsec 1 < 175120 / 100000\nsolar_limb_deflection_from_G_mass : ∀ g ∈ gravitational_constant_scaled.interval,\n  175167 / 100000 < solarLimbDeflectionGM_arcsec g ∧ solarLimbDeflectionGM_arcsec g < 175175 / 100000\n(no errors, no warnings; output is only the #check lines)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ppn-weak-field-deflection-integral-2026-11-19 PhysProof/Validation/CosmologyGravity/PPNLightDeflectionIntegral.lean --olean  (then) /home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ppn-weak-field-deflection-integral-2026-11-19 .scratch-work/Axioms.lean  (#print axioms for the 35 guarded theorems; scratch file, untracked; repair round)",
+   "exit_code": 0,
+   "output_tail": "35 of 35 reports read: depends on axioms: [propext, Classical.choice, Quot.sound]; no other axiom report"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ppn-weak-field-deflection-integral-2026-11-19 .scratch-work/Mutants.lean  (five original mutants, re-run against the repaired module; must fail)",
+   "exit_code": 1,
+   "output_tail": "5 errors, identical to the first round: 8:58 unsolved goals ⊢ 2 = 1; 21:18 linarith failed (1 + (γ - 1)/2 < 1 - 1/10000000); 29:66 linarith failed (... ≤ 17513/10000 * 3.141593); 33:84 unsolved goals ⊢ M * ppnShapiroFactor (γ - 1) / M = ppnShapiroFactor (γ - 1); 43:66 linarith failed (2 * (1 + 0) * sunCompactness * 648000 ≤ 175118/100000 * 3.141593)"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-ppn-weak-field-deflection-integral-2026-11-19 .scratch-work/Mutant6.lean  (repair-round mutant: 1.989e30 claimed as the 4-figure rounding of GM_sun/G; must fail, positive twin must pass)",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/Mutant6.lean:14:2: error: linarith failed to find a contradiction\nhpos : 0 < 667430 / 100000 / 10 ^ 11\na✝ : 132712440018 * 10 ^ 9 < 19885 * 10 ^ 26 * (667430 / 100000 / 10 ^ 11)\n⊢ False\nfailed\n(only the mutant at line 14 errors; the positive twin twin_mass_not_rounding, same script with the true inequality, elaborates)"
+  }
+ ],
+ "axioms": {
+  "rpow_three_halves": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_impactPrimitive": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "impactPrimitive_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tendsto_impactPrimitive_atTop": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "tendsto_impactPrimitive_atBot": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integrable_inv_rpow_three_halves": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_inv_rpow_three_halves": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_impact_kernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_Ioi_impact_kernel": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "hasDerivAt_pointMassPotential": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transverseGradient_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transverseGradient_neg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "deflection_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "deflection_eq_shapiroFactor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "deflection_eq_ppnDeflectionFactor": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "deflection_gr": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "deflection_gamma_zero": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "eikonalDeflection_pos": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "schwarzschild_admitted_deflection": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "bransDicke_deflection_lt_gr": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "deflection_ratio": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "cassini_deflection_window": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "cassini_deflection_window_image": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "solarLimbDeflection_rad_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sunCompactness_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "arcsec_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "solar_limb_deflection_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "solar_limb_deflection_cassini_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "solar_limb_half_deflection_bracket": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "solarLimbDeflectionGM_arcsec_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "solar_limb_deflection_from_G_mass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "integral_impact_kernel_ne_one_sided": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "deflection_ratio_needs_mass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "half_deflection_excluded_by_cassini": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "scout_window_not_sharp": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "mutant_kernel_one_sided",
+   "kind": "mutant (scratch, same proof script, RHS 2/b -> 1/b)",
+   "expected": "fail",
+   "observed": "error: unsolved goals ... ⊢ 2 = 1. Kernel refutation in module: integral_impact_kernel_ne_one_sided."
+  },
+  {
+   "name": "mutant_window_too_tight",
+   "kind": "mutant (scratch, Cassini window lower edge 1 - 1e-6 -> 1 - 1e-7)",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction (case left: 1 + (γ - 1)/2 < 1 - 1/10000000). Kernel refutation in module: cassini_deflection_window_image (1 - 1e-6 is attained, at γ = 0.999998)."
+  },
+  {
+   "name": "mutant_solar_bracket_shifted",
+   "kind": "mutant (scratch, lower edge 1.75118 -> 1.7513 arcsec)",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction (2*(1+1)*sunCompactness*648000 ≤ 17513/10000*3.141593). Kernel refutation in module: solar_limb_deflection_bracket (value < 1.75120)."
+  },
+  {
+   "name": "mutant_ratio_no_mass",
+   "kind": "mutant (scratch, hypothesis M ≠ 0 dropped from deflection_ratio)",
+   "expected": "fail",
+   "observed": "error: unsolved goals ⊢ M * ppnShapiroFactor (γ - 1) / M = ppnShapiroFactor (γ - 1). Kernel refutation in module: deflection_ratio_needs_mass (at M = 0 the ratio is 0/0 = 0)."
+  },
+  {
+   "name": "mutant_half_is_full",
+   "kind": "mutant (scratch, GR bracket claimed at γ = 0)",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction (2*(1+0)*sunCompactness*648000 ≤ 175118/100000*3.141593). Kernel refutation in module: solar_limb_half_deflection_bracket (0.87559 < value < 0.87560)."
+  },
+  {
+   "name": "half_deflection_excluded_by_cassini",
+   "kind": "kernel theorem (in module)",
+   "expected": "proves γ = 0 ∉ ppn_gamma.interval and ratio 1/2 ∉ window",
+   "observed": "proved, axioms clean"
+  },
+  {
+   "name": "scout_window_not_sharp",
+   "kind": "kernel theorem (in module)",
+   "expected": "1 - 1e-5 lies in the work item's window [1 - 1.1e-5, 1 + 2.2e-5] but not in the image",
+   "observed": "proved, axioms clean"
+  },
+  {
+   "name": "mutant_mass_is_rounding",
+   "kind": "mutant (scratch, repair round): 19885e26 ≤ GM_sun/(6.67430e-11), i.e. the in-tree 1.989e30 would be the 4-figure rounding of GM_sun/G",
+   "expected": "fail",
+   "observed": "error: linarith failed to find a contradiction (a✝ : 132712440018 * 10^9 < 19885 * 10^26 * (667430/100000/10^11)). Positive twin (strict <) passes with the same script; the module's example after solar_limb_deflection_from_G_mass proves 1.988e30 < GM_sun/G < 1.9885e30 < solarMass_kg for every G in CODATA's 1-sigma interval."
+  }
+ ],
+ "declarations": {
+  "theorems": [
+   "rpow_three_halves",
+   "hasDerivAt_impactPrimitive",
+   "impactPrimitive_neg",
+   "tendsto_impactPrimitive_atTop",
+   "tendsto_impactPrimitive_atBot",
+   "integrable_inv_rpow_three_halves",
+   "integral_inv_rpow_three_halves",
+   "integral_impact_kernel",
+   "integral_Ioi_impact_kernel",
+   "hasDerivAt_pointMassPotential",
+   "transverseGradient_eq",
+   "transverseGradient_neg",
+   "deflection_eq",
+   "deflection_eq_shapiroFactor",
+   "deflection_eq_ppnDeflectionFactor",
+   "deflection_gr",
+   "deflection_gamma_zero",
+   "eikonalDeflection_pos",
+   "schwarzschild_admitted_deflection",
+   "bransDicke_deflection_lt_gr",
+   "deflection_ratio",
+   "cassini_deflection_window",
+   "cassini_deflection_window_image",
+   "solarLimbDeflection_rad_eq",
+   "sunCompactness_bounds",
+   "arcsec_bracket",
+   "solar_limb_deflection_bracket",
+   "solar_limb_deflection_cassini_bracket",
+   "solar_limb_half_deflection_bracket",
+   "solarLimbDeflectionGM_arcsec_eq",
+   "solar_limb_deflection_from_G_mass",
+   "integral_impact_kernel_ne_one_sided",
+   "deflection_ratio_needs_mass",
+   "half_deflection_excluded_by_cassini",
+   "scout_window_not_sharp"
+  ],
+  "defs": [
+   "impactPrimitive",
+   "pointMassPotential",
+   "transverseGradient",
+   "eikonalDeflection",
+   "sunCompactness",
+   "solarLimbDeflection_rad",
+   "arcsecPerRad",
+   "solarLimbDeflection_arcsec",
+   "solarLimbDeflectionGM_arcsec"
+  ]
+ },
+ "root_import": "PhysProof.Validation.CosmologyGravity.PPNLightDeflectionIntegral",
+ "limitations": [
+  "Cited, not derived: the weak-field eikonal formula alpha = (1 + gamma) * integral(-dU/db) dz along the unperturbed straight path, for the PPN metric at linear order in U (Will 2014). eikonalDeflection encodes it as a definition. The kernel evaluates its integral and does not derive it from null geodesics. The point-mass potential, the straight path and the linear order are the formula's approximations; M^2/b^2 terms and the solar quadrupole are absent.",
+  "No measured deflection is encoded (none exists in the tree), so no Measurement, @experiment or TestablePrediction instance is added. The 1919 and VLBI measurements are cited for history only and are not compared with anything. Adding a deflection @experiment is an integrator call.",
+  "Data inputs are the in-tree literals. GM_sun = 1.32712440018e20 (ClassicalAndPTATest; its own note says the source was not re-checked, and that it differs from fetched DE430 by about 1.8e-10 relative). R_sun = 6.957e8 m (IAU 2015 nominal, SolarComputeSubstrate). The G * M_sun cross-check sits about 3e-4 above the GM_sun bracket because the in-tree M_sun = 1.989e30 kg (SolarComputeSubstrate.solarMass_kg) is about 2.97e-4 above GM_sun/G = 1.98841e30 kg at CODATA's central G. It is a legacy 4-figure value, not the 4-figure rounding of GM_sun/G, which is 1.988e30 over G's whole 1-sigma interval (kernel-checked example in the module). The CODATA G record carries FundamentalConstantsTest's s921 dimension-tag defect, which does not change its number.",
+  "Units are geometric (G = c = 1); no dimension type is attached. At the solar limb M = GM_sun/c^2 in metres and b = R_sun in metres.",
+  "b ≠ 0 in integral_impact_kernel and deflection_eq excludes only a degenerate case: at b = 0 both sides are 0 in Lean (zero integrand, 2/0 = 0). This is stated in the docstrings. b > 0 is the physical case.",
+  "The work item's target window [1 - 1.1e-5, 1 + 2.2e-5] was not sharp. The module proves the exact image [1 - 1e-6, 1 + 2.2e-5] plus a control showing the proposed window is strictly larger.",
+  "The Dyson–Eddington–Davidson DOI was checked only for resolution, and the Einstein 1916 DOI only through its Crossref metadata (both in session 1062). Will 2014 section and equation numbers were not re-read; no equation number is cited.",
+  "The pre-commit sorry-db-guard WARNed that .sorry-db is unstaged and a fresh scan would change its hash. .sorry-db is outside the owned paths and was left for the integrator. The new module has no sorry.",
+  "For the integrator (outside the owned paths, not changed): the docstring of SolarComputeSubstrate.solarMass_kg says 'M_sun = GM_sun/G, IAU 2015 GM_sun', but with CODATA 2022 G the literal 1.989e30 disagrees with GM_sun/G at the 4th figure (1.98841e30). The value is the 4-figure rounding of GM_sun/G only for G between about 6.6707e-11 and 6.6740e-11.",
+  "Already-emitted live-feed event (JOURNAL/activity.log, connection on eikonalDeflection, 21:38:44) said a Yang-Mills Wilson line and the deflection integral 'both live at first order around a background path'. That overstates: a non-abelian Wilson line is a path-ordered exponential, exact in the connection; the first-order statement holds only for an abelian or linearised holonomy. A correcting explain event was emitted in the repair round; the original event is not an owned path.",
+  "Atlas footprint: the module adds 44 declarations (35 theorems, 9 defs), about 3x the work item's 12-15 estimate. The extras are helpers (rpow_three_halves, impactPrimitive_neg, arcsec_bracket) and labelled controls. They were left public so their assert_pure_kernel guards and the receipt's declaration list stay unchanged; making the three helpers private is an integrator option.",
+  "Commit 12764d62f's subject ('(1 + gamma)/2 from the line-of-sight sum') overstates what the integral delivers, as the review noted: the gamma dependence is the cited prefactor and the ratio (1 + gamma)/2 needs only that the integral is nonzero; the integral fixes the normalisation 4M/b. The history is not rewritten (no rebase); the module text and this receipt carry the corrected wording."
+ ],
+ "uncertainty": "Low for the kernel content: the repaired module checks with exit 0 and no warnings, and all 35 guarded theorems have axioms propext, Classical.choice, Quot.sound. The physical reading depends on the cited eikonal formula and the in-tree data literals listed in limitations. The legacy-value reading of solarMass_kg is an arithmetic fact about the literal; its actual provenance was not traced.",
+ "events_emitted": 11,
+ "repair_round": {
+  "verifier_findings_addressed": [
+   "claims/minor: false cause of the 3e-4 G*M_sun offset (4-figure rounding) -> reworded in the header Data bullet, the docstring of solar_limb_deflection_from_G_mass and limitations[2]; new kernel-checked example (1.988e30 < GM_sun/G < 1.9885e30 < solarMass_kg over G's 1-sigma interval) and mutant_mass_is_rounding",
+   "claims/minor: 'Eddington's 1.75″' -> 'Einstein's 1.75″ (the value the 1919 Eddington expeditions tested)' in the @dashboard label/relevance and the solar_limb_deflection_bracket docstring",
+   "claims/minor: 'comes out of an integral' overstated -> relevance field, module title and the Main results line now state the division of labour (prefactor cited, ratio needs only I != 0, integral fixes 4M/b)",
+   "claims/minor: atlas footprint 44 vs 12-15 -> flagged in limitations for the integrator (no visibility change)",
+   "claims/minor: Wilson-line event overstated first order -> correcting explain event emitted; recorded in limitations"
+  ],
+  "statements_changed": "none; every theorem statement and proof is unchanged. Changes are docstrings, the @dashboard header, the module header text and one new example."
+ },
+ "events_note": "8 events emitted in the first round (strategy, code, discovery, explain, pattern, connection, struggle, proved; the activity log also shows an automatic 'figure' celebration after 'proved') plus 3 in the repair round (discovery, explain depth 1, pattern)."
+}
