@@ -1,0 +1,308 @@
+import «META».«s1063-rq4-sign-not-criterion».TransferSignNotCriterion
+import Mathlib.Analysis.Matrix.Order
+import PhysProof.Util.AssertPureKernel
+
+set_option autoImplicit false
+
+/-!
+# s1063 RQ-4: on a finite group, a symmetric transfer-matrix root exists iff the form is nonnegative
+
+META evidence for the open decision `s919-degenerate-restatement-queue`, item RQ-4
+`s919-restate-transfer-sqrt`. Companion to `TransferSignNotCriterion.lean` (same
+directory), whose generic Part A (copied from `META/s1061-rq4-psd-necessity`) gives the
+necessity direction.
+
+## What is proved
+
+Setting: `G` a finite group (`[Fintype G]`) with any topology making it a topological
+group (it is then compact) and any σ-algebra with measurable singletons; `μ` the uniform
+probability measure `uniformOn Set.univ` (on a finite group this is the normalised Haar
+measure; that identification is standard and not restated here); any `d`, `L`, `β`; and
+a temporal action `S` that is **symmetric**, `S U V = S V U`.
+
+* `transferMatrix_eq_mulVec`, `slicePairing_eq_dotProduct`: the in-tree
+  `Constructive.transferMatrix G d L β μ S` acts as the matrix
+  `M U V = c · exp(-β S(U,V))`, `c = |G|^(-N)` (`N` the number of spatial links), and the
+  μ-weighted pairing is `c · (star φ ⬝ᵥ ψ)`. No symmetry is needed for these two.
+* `kmat_isHermitian`: `M` is Hermitian when `S` is symmetric.
+* **`finite_exists_positive_symmetric_sqrt`**: if `S` is symmetric and
+  `0 ≤ Re ⟪ψ, T ψ⟫` for every state `ψ`, then `T = A ∘ A` for a map `A` that is
+  pairing-symmetric, ℂ-linear and has nonnegative form; `A` is multiplication by
+  `CFC.sqrt M` (Mathlib's continuous functional calculus, `MatrixOrder`).
+* **`finite_symmetric_sqrt_iff`**: for symmetric `S`, a pairing-symmetric square root of
+  `T` exists iff `0 ≤ Re ⟪ψ, T ψ⟫` for every `ψ`. Forward is the generic necessity lemma;
+  backward is the previous item. So on a finite group with the uniform measure, positivity
+  of the kernel's quadratic form is necessary AND sufficient, and the sign of `S` plays no
+  role beyond it.
+* Instances: `zmod5_form_not_nonneg` (the `ℤ/5` action of the companion file fails the
+  criterion, consistent with its no-root theorem) and `zero_action_has_symmetric_sqrt`
+  (`S ≡ 0` on every finite group: the form is `c² |Σ ψ|² ≥ 0`, so a positive symmetric
+  root exists).
+
+## What is NOT proved
+
+* Only finite groups and only the uniform measure. Nothing here is about a compact Lie
+  group, `L²(G^N, Haar)` or the RQ-4 statement on `Lp`; that remains the RQ-4 build item.
+* The symmetry hypothesis on `S` is used (it makes `M` Hermitian). Without it the iff is
+  not claimed: `A ∘ A` is pairing-symmetric whenever `A` is, so a non-symmetric `T` has no
+  pairing-symmetric root even when its form is nonnegative (stated in the README, not
+  proved here).
+* Raw functions, not L² classes; on a finite set with the uniform measure they agree
+  (full support), and `PairingSymmetric` is the raw-function form of self-adjointness.
+* No in-tree statement, axiom or count is changed.
+-/
+
+namespace PhysProof.S1063RQ4
+
+open MeasureTheory ProbabilityTheory PhysProof.Constructive Matrix
+open scoped MatrixOrder ComplexOrder
+
+section FiniteGroup
+
+variable {G : Type*} [Group G] [Fintype G] [TopologicalSpace G] [IsTopologicalGroup G]
+  [MeasurableSpace G] [MeasurableSingletonClass G]
+
+/-- The per-configuration mass of the product of uniform measures: `|G|^(-N)`. -/
+noncomputable def cellMass (G : Type*) [Fintype G] (d L : ℕ) : ℝ :=
+  ((Fintype.card G : ℝ)⁻¹) ^ ((d - 1) * L ^ (d - 1))
+
+omit [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G]
+  [MeasurableSingletonClass G] in
+lemma cellMass_pos (d L : ℕ) : 0 < cellMass G d L := by
+  unfold cellMass
+  have : (0 : ℝ) < Fintype.card G := by exact_mod_cast Fintype.card_pos
+  positivity
+
+omit [Group G] [TopologicalSpace G] [IsTopologicalGroup G] in
+lemma uniform_singleton (g : G) : (uniformOn Set.univ : Measure G) {g} = (Fintype.card G : ENNReal)⁻¹ := by
+  rw [uniformOn_univ, Measure.count_singleton, one_div]
+
+omit [Group G] [TopologicalSpace G] [IsTopologicalGroup G] in
+lemma pi_uniform_real_singleton [Nonempty G] (d L : ℕ) (V : Fin ((d - 1) * L ^ (d - 1)) → G) :
+    (Measure.pi fun _ : Fin ((d - 1) * L ^ (d - 1)) =>
+      (uniformOn Set.univ : Measure G)).real {V} = cellMass G d L := by
+  rw [measureReal_def, Measure.pi_singleton]
+  simp only [uniform_singleton, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+  rw [ENNReal.toReal_pow, ENNReal.toReal_inv, ENNReal.toReal_natCast]
+  rfl
+
+omit [Group G] [TopologicalSpace G] [IsTopologicalGroup G] in
+lemma integral_pi_uniform [Nonempty G] (d L : ℕ) (f : (Fin ((d - 1) * L ^ (d - 1)) → G) → ℂ) :
+    ∫ V, f V ∂(Measure.pi fun _ : Fin ((d - 1) * L ^ (d - 1)) =>
+      (uniformOn Set.univ : Measure G)) = (cellMass G d L : ℂ) * ∑ V, f V := by
+  rw [integral_fintype Integrable.of_finite]
+  simp only [pi_uniform_real_singleton, Complex.real_smul, Finset.mul_sum]
+
+/-- The transfer matrix as a matrix: `M U V = c · exp(-β S(U,V))`. -/
+noncomputable def kmat (G : Type*) [Fintype G] (d L : ℕ) (β : ℝ)
+    (S : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) :
+    Matrix (Fin ((d - 1) * L ^ (d - 1)) → G) (Fin ((d - 1) * L ^ (d - 1)) → G) ℂ :=
+  fun U V => ((cellMass G d L * Real.exp (-β * S U V) : ℝ) : ℂ)
+
+/-- The in-tree transfer matrix on a finite group with the uniform measure, typed on raw
+slice states. -/
+noncomputable def TG (G : Type*) [Group G] [Fintype G] [TopologicalSpace G]
+    [IsTopologicalGroup G] [MeasurableSpace G] (d L : ℕ) (β : ℝ)
+    (S : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) :
+    Slice d L G → Slice d L G :=
+  transferMatrix G d L β (uniformOn Set.univ) S
+
+/-- **The transfer matrix is matrix multiplication by `kmat`** (no symmetry needed). -/
+theorem transferMatrix_eq_mulVec (d L : ℕ) (β : ℝ)
+    (S : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ)
+    (ψ : Slice d L G) : TG G d L β S ψ = kmat G d L β S *ᵥ ψ := by
+  funext U
+  show ∫ V, Complex.exp (-(β : ℂ) * ((S U V : ℝ) : ℂ)) * ψ V
+      ∂(Measure.pi fun _ : Fin ((d - 1) * L ^ (d - 1)) => (uniformOn Set.univ : Measure G)) = _
+  rw [integral_pi_uniform]
+  simp only [mulVec, dotProduct, kmat, cexp_eq, Finset.mul_sum]
+  refine Finset.sum_congr rfl (fun V _ => ?_)
+  push_cast
+  ring
+
+omit [TopologicalSpace G] [IsTopologicalGroup G] in
+/-- **The μ-weighted pairing is `c · (star φ ⬝ᵥ ψ)`.** -/
+theorem slicePairing_eq_dotProduct (d L : ℕ) (φ ψ : Slice d L G) :
+    slicePairing (uniformOn Set.univ : Measure G) φ ψ = (cellMass G d L : ℂ) * (star φ ⬝ᵥ ψ) := by
+  unfold slicePairing
+  rw [integral_pi_uniform]
+  rfl
+
+omit [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G]
+  [MeasurableSingletonClass G] in
+/-- `kmat` is Hermitian when the action is symmetric. -/
+theorem kmat_isHermitian (d L : ℕ) (β : ℝ)
+    (S : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ)
+    (hS : ∀ U V, S U V = S V U) : (kmat G d L β S).IsHermitian := by
+  ext U V
+  simp only [conjTranspose_apply, kmat, RCLike.star_def, Complex.conj_ofReal, hS V U]
+
+/-- For a Hermitian matrix the quadratic form is real. -/
+lemma im_form_eq_zero {n : Type*} [Fintype n] {M : Matrix n n ℂ} (hM : M.IsHermitian)
+    (x : n → ℂ) : (star x ⬝ᵥ M *ᵥ x).im = 0 := by
+  have h := congrArg Complex.im (hM.star_dotProduct_mulVec_comm x x)
+  simp only [Complex.star_def, Complex.conj_im] at h
+  linarith
+
+/-- A nonnegative form on a symmetric action makes `kmat` positive semidefinite. -/
+theorem kmat_posSemidef (d L : ℕ) (β : ℝ)
+    (S : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ)
+    (hS : ∀ U V, S U V = S V U)
+    (hform : ∀ ψ : Slice d L G,
+      0 ≤ (slicePairing (uniformOn Set.univ : Measure G) ψ (TG G d L β S ψ)).re) :
+    (kmat G d L β S).PosSemidef := by
+  have hH := kmat_isHermitian d L β S hS
+  refine PosSemidef.of_dotProduct_mulVec_nonneg hH (fun x => ?_)
+  have h := hform x
+  rw [slicePairing_eq_dotProduct, transferMatrix_eq_mulVec, Complex.re_ofReal_mul] at h
+  have hre : 0 ≤ (star x ⬝ᵥ kmat G d L β S *ᵥ x).re :=
+    (mul_nonneg_iff_of_pos_left (cellMass_pos d L)).mp h
+  exact Complex.nonneg_iff.mpr ⟨hre, (im_form_eq_zero hH x).symm⟩
+
+/-- **Sufficiency on a finite group.** For a symmetric action whose transfer matrix has a
+nonnegative quadratic form, `T = A ∘ A` with `A` pairing-symmetric, with nonnegative form
+and ℂ-linear: `A` is multiplication by `CFC.sqrt (kmat …)`. -/
+theorem finite_exists_positive_symmetric_sqrt (d L : ℕ) (β : ℝ)
+    (S : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ)
+    (hS : ∀ U V, S U V = S V U)
+    (hform : ∀ ψ : SpatialLatticeHilbert d L G,
+      0 ≤ (slicePairing (d := d) (L := L) (uniformOn Set.univ : Measure G) ψ
+        (transferMatrix G d L β (uniformOn Set.univ) S ψ)).re) :
+    ∃ A : SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G,
+      PairingSymmetric (d := d) (L := L) (uniformOn Set.univ : Measure G) A ∧
+      (∀ ψ, 0 ≤ (slicePairing (d := d) (L := L) (uniformOn Set.univ : Measure G) ψ (A ψ)).re) ∧
+      (∀ (c : ℂ) (φ ψ : SpatialLatticeHilbert d L G),
+        A (fun V => c * φ V + ψ V) = fun V => c * A φ V + A ψ V) ∧
+      ∀ ψ, transferMatrix G d L β (uniformOn Set.univ) S ψ = A (A ψ) := by
+  classical
+  have hPSD := kmat_posSemidef d L β S hS hform
+  have hM0 : 0 ≤ kmat G d L β S := nonneg_iff_posSemidef.mpr hPSD
+  set B := CFC.sqrt (kmat G d L β S) with hB_def
+  have hBpsd : B.PosSemidef := nonneg_iff_posSemidef.mp (CFC.sqrt_nonneg _)
+  have hBB : B * B = kmat G d L β S := CFC.sqrt_mul_sqrt_self _ hM0
+  refine ⟨fun ψ => B *ᵥ ψ, ?_, ?_, ?_, ?_⟩
+  · intro φ ψ
+    show slicePairing (uniformOn Set.univ : Measure G) (B *ᵥ φ) ψ =
+      slicePairing (uniformOn Set.univ : Measure G) φ (B *ᵥ ψ)
+    rw [slicePairing_eq_dotProduct, slicePairing_eq_dotProduct, star_mulVec,
+      ← dotProduct_mulVec, hBpsd.isHermitian.eq]
+  · intro ψ
+    show 0 ≤ (slicePairing (uniformOn Set.univ : Measure G) ψ (B *ᵥ ψ)).re
+    rw [slicePairing_eq_dotProduct, Complex.re_ofReal_mul]
+    exact mul_nonneg (cellMass_pos d L).le
+      (Complex.nonneg_iff.mp (hBpsd.dotProduct_mulVec_nonneg ψ)).1
+  · intro c φ ψ
+    funext U
+    show ∑ V, B U V * (c * φ V + ψ V) = c * ∑ V, B U V * φ V + ∑ V, B U V * ψ V
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl (fun V _ => ?_)
+    ring
+  · show ∀ ψ : Slice d L G, TG G d L β S ψ = B *ᵥ (B *ᵥ ψ)
+    intro ψ
+    rw [mulVec_mulVec, hBB, transferMatrix_eq_mulVec]
+
+/-- **The finite-group criterion.** For a symmetric action on a finite group with the
+uniform measure, the in-tree transfer matrix has a pairing-symmetric square root iff its
+quadratic form is nonnegative. -/
+theorem finite_symmetric_sqrt_iff (d L : ℕ) (β : ℝ)
+    (S : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ)
+    (hS : ∀ U V, S U V = S V U) :
+    (∃ A : SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G,
+      PairingSymmetric (d := d) (L := L) (uniformOn Set.univ : Measure G) A ∧
+      ∀ ψ, transferMatrix G d L β (uniformOn Set.univ) S ψ = A (A ψ)) ↔
+    ∀ ψ : SpatialLatticeHilbert d L G,
+      0 ≤ (slicePairing (d := d) (L := L) (uniformOn Set.univ : Measure G) ψ
+        (transferMatrix G d L β (uniformOn Set.univ) S ψ)).re := by
+  constructor
+  · rintro ⟨A, hA, hT⟩ ψ
+    exact form_nonneg_of_symmetric_sqrt _ (transferMatrix G d L β (uniformOn Set.univ) S)
+      A hA hT ψ
+  · intro hform
+    obtain ⟨A, hA, -, -, hT⟩ := finite_exists_positive_symmetric_sqrt d L β S hS hform
+    exact ⟨A, hA, hT⟩
+
+/-- **Control: the zero action on any finite group.** The form is `c² |Σ ψ|² ≥ 0`, so a
+pairing-symmetric, positive, ℂ-linear square root exists. -/
+theorem zero_action_has_symmetric_sqrt (d L : ℕ) (β : ℝ) :
+    ∃ A : SpatialLatticeHilbert d L G → SpatialLatticeHilbert d L G,
+      PairingSymmetric (d := d) (L := L) (uniformOn Set.univ : Measure G) A ∧
+      (∀ ψ, 0 ≤ (slicePairing (d := d) (L := L) (uniformOn Set.univ : Measure G) ψ (A ψ)).re) ∧
+      (∀ (c : ℂ) (φ ψ : SpatialLatticeHilbert d L G),
+        A (fun V => c * φ V + ψ V) = fun V => c * A φ V + A ψ V) ∧
+      ∀ ψ, transferMatrix G d L β (uniformOn Set.univ) (fun _ _ => 0) ψ = A (A ψ) := by
+  refine finite_exists_positive_symmetric_sqrt d L β _ (fun _ _ => rfl) ?_
+  show ∀ ψ : Slice d L G,
+    0 ≤ (slicePairing (uniformOn Set.univ : Measure G) ψ (TG G d L β (fun _ _ => 0) ψ)).re
+  intro ψ
+  rw [slicePairing_eq_dotProduct, transferMatrix_eq_mulVec, Complex.re_ofReal_mul]
+  refine mul_nonneg (cellMass_pos d L).le ?_
+  have h : star ψ ⬝ᵥ kmat G d L β (fun _ _ => 0) *ᵥ ψ =
+      ((cellMass G d L : ℝ) : ℂ) * (star (∑ V, ψ V) * ∑ V, ψ V) := by
+    simp only [dotProduct, mulVec, kmat, mul_zero, Real.exp_zero, mul_one, Pi.star_apply,
+      star_sum, Finset.mul_sum, Finset.sum_mul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun U _ => Finset.sum_congr rfl (fun V _ => ?_))
+    ring
+  rw [h, Complex.re_ofReal_mul]
+  refine mul_nonneg (cellMass_pos d L).le ?_
+  rw [RCLike.star_def, Complex.conj_mul']
+  norm_cast
+  positivity
+
+end FiniteGroup
+
+/-- The `ℤ/5` action of the companion file fails the finite-group criterion (its form is
+negative at the rational test state), consistent with `zmod5_no_symmetric_sqrt`. -/
+theorem zmod5_form_not_nonneg :
+    ¬ ∀ ψ : SpatialLatticeHilbert 2 1 G5,
+      0 ≤ (slicePairing (d := 2) (L := 1) (uniformOn Set.univ : Measure G5) ψ
+        (transferMatrix G5 2 1 1 (uniformOn Set.univ) S5 ψ)).re :=
+  fun h => absurd (h testState) (not_le.mpr form_testState_neg)
+
+/-- The criterion and the direct proof agree on `ℤ/5`: the iff turns the failed form into
+non-existence of a symmetric root. -/
+example : ¬ ∃ A : SpatialLatticeHilbert 2 1 G5 → SpatialLatticeHilbert 2 1 G5,
+    PairingSymmetric (d := 2) (L := 1) (uniformOn Set.univ : Measure G5) A ∧
+    ∀ ψ, transferMatrix G5 2 1 1 (uniformOn Set.univ) S5 ψ = A (A ψ) :=
+  fun h => zmod5_form_not_nonneg ((finite_symmetric_sqrt_iff 2 1 1 S5 S5_symm).mp h)
+
+#check (finite_symmetric_sqrt_iff (G := G5) 2 1 1 S5 S5_symm)
+#check (zero_action_has_symmetric_sqrt (G := G5) 2 1 1)
+
+end PhysProof.S1063RQ4
+
+/-! ## Kernel evidence (all 16 declarations of this file) -/
+
+#print axioms PhysProof.S1063RQ4.cellMass
+#print axioms PhysProof.S1063RQ4.cellMass_pos
+#print axioms PhysProof.S1063RQ4.uniform_singleton
+#print axioms PhysProof.S1063RQ4.pi_uniform_real_singleton
+#print axioms PhysProof.S1063RQ4.integral_pi_uniform
+#print axioms PhysProof.S1063RQ4.kmat
+#print axioms PhysProof.S1063RQ4.TG
+#print axioms PhysProof.S1063RQ4.transferMatrix_eq_mulVec
+#print axioms PhysProof.S1063RQ4.slicePairing_eq_dotProduct
+#print axioms PhysProof.S1063RQ4.kmat_isHermitian
+#print axioms PhysProof.S1063RQ4.im_form_eq_zero
+#print axioms PhysProof.S1063RQ4.kmat_posSemidef
+#print axioms PhysProof.S1063RQ4.finite_exists_positive_symmetric_sqrt
+#print axioms PhysProof.S1063RQ4.finite_symmetric_sqrt_iff
+#print axioms PhysProof.S1063RQ4.zero_action_has_symmetric_sqrt
+#print axioms PhysProof.S1063RQ4.zmod5_form_not_nonneg
+
+assert_pure_kernel PhysProof.S1063RQ4.cellMass
+assert_pure_kernel PhysProof.S1063RQ4.cellMass_pos
+assert_pure_kernel PhysProof.S1063RQ4.uniform_singleton
+assert_pure_kernel PhysProof.S1063RQ4.pi_uniform_real_singleton
+assert_pure_kernel PhysProof.S1063RQ4.integral_pi_uniform
+assert_pure_kernel PhysProof.S1063RQ4.kmat
+assert_pure_kernel PhysProof.S1063RQ4.TG
+assert_pure_kernel PhysProof.S1063RQ4.transferMatrix_eq_mulVec
+assert_pure_kernel PhysProof.S1063RQ4.slicePairing_eq_dotProduct
+assert_pure_kernel PhysProof.S1063RQ4.kmat_isHermitian
+assert_pure_kernel PhysProof.S1063RQ4.im_form_eq_zero
+assert_pure_kernel PhysProof.S1063RQ4.kmat_posSemidef
+assert_pure_kernel PhysProof.S1063RQ4.finite_exists_positive_symmetric_sqrt
+assert_pure_kernel PhysProof.S1063RQ4.finite_symmetric_sqrt_iff
+assert_pure_kernel PhysProof.S1063RQ4.zero_action_has_symmetric_sqrt
+assert_pure_kernel PhysProof.S1063RQ4.zmod5_form_not_nonneg
