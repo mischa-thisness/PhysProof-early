@@ -80,6 +80,16 @@
       "command": "find /tmp -maxdepth 1 -name 'deploy-js-check-*' -mmin -5   # after the fixed-branch reruns above",
       "exit_code": 0,
       "output_tail": "0 entries (the base runs of the same tests leave a file and a directory per aborted run; this worker removed the 14 it created, by name, and left the 38 older ones, dated before this run, that it did not create)"
+    },
+    {
+      "command": "repair round: cp tests/test-deploy-layer2-node-failure.py .scratch-work/base/tests/ && cd .scratch-work/base && DEPLOY_TEST_NODE=/home/mischa/.cache/uv/archive-v0/rFwhUXerbDfRPPZt/playwright/driver/node python3 tests/test-deploy-layer2-node-failure.py -v   # base script = git show 2bba46ffd:scripts/deploy-dashboard.sh (cmp identical)",
+      "exit_code": 1,
+      "output_tail": "13 methods: 7 ok, 6 FAIL. FAIL methods: test_each_node_death_reaches_layer4_and_exits_2 (subtests exit127, sigkill, pass-then-1 all FAIL), test_without_the_status_check_pass_then_exit_1_passes, test_node_missing_from_path_is_127_and_recorded, test_pass_then_exit_1_is_not_a_pass, test_sigkilled_node_is_137_and_recorded, test_the_node_call_is_captured_once_and_checked.\nRan 13 tests in 0.372s\nFAILED (failures=8)\nfind /tmp -maxdepth 1 -name 'deploy-js-check-*' -mmin -3 | wc -l -> 0 (this base run left nothing in /tmp)"
+    },
+    {
+      "command": "repair round re-check on the unchanged branch files: sha256sum scripts/deploy-dashboard.sh tests/test-deploy-layer2-node-failure.py; bash -n scripts/deploy-dashboard.sh; python3 tests/test-deploy-layer2-node-failure.py; DEPLOY_TEST_NODE=<playwright node v26.13.0> python3 tests/test-deploy-layer2-node-failure.py",
+      "exit_code": 0,
+      "output_tail": "hashes 591c3329...a595 and b0299090...429f, equal to files[]; bash -n: no output; host node: Ran 13 tests, OK (skipped=2); working node: Ran 13 tests, OK"
     }
   ],
   "axioms": {},
@@ -100,7 +110,7 @@
       "name": "base script under the new test file",
       "kind": "regression",
       "expected": "the 127/137/PASS-then-1 cases and the shape check fail on 2bba46ffd",
-      "observed": "FAILED (failures=8): rc 127/137/1 where 0 or 2 was required; capture count 0 != 1"
+      "observed": "6 of the 13 test methods fail (unittest prints FAILED (failures=8): 8 failure records, because test_each_node_death_reaches_layer4_and_exits_2 fails in each of its 3 subtests). Failing methods: DeployContinuesToTheVerdict.test_each_node_death_reaches_layer4_and_exits_2 (rc 127/137/1 where 2 was required), Mutants.test_without_the_status_check_pass_then_exit_1_passes, NodeDiesInLayer2.test_node_missing_from_path_is_127_and_recorded, NodeDiesInLayer2.test_pass_then_exit_1_is_not_a_pass, NodeDiesInLayer2.test_sigkilled_node_is_137_and_recorded (rc 127/1/137 where 0 was required), SourceShape.test_the_node_call_is_captured_once_and_checked (capture count 0 != 1)"
     },
     {
       "name": "real missing node (NodeDiesInLayer2.test_node_missing_from_path_is_127_and_recorded)",
@@ -134,10 +144,30 @@
     "Pre-existing, unrelated failures (identical on base): tests/test_glossary_publication.py looks for a deploy-script string absent at base; tests/push-dashboard-journals.py and one tests/deploy-verdict.py case need a working /usr/bin/node."
   ],
   "uncertainty": "Low. The test cuts the shipped block and runs it under set -euo pipefail; the mutants show each half of the change is load-bearing. Not checked against a real Cloudflare deploy.",
-  "events_emitted": 10,
-  "events_count_method": "grep -l for the investigation id in /home/mischa/projects/PhysProof/JOURNAL/events/1062/*.json; 10 files (strategy, discovery, code, insight, pattern, explain, connection, struggle, discovery, code). The first two were sent with --plg-conf 4 on a 0-100 scale (a mistake; they carry a low-confidence tag).",
+  "events_emitted": 13,
+  "events_count_method": "grep -l for the investigation id in /home/mischa/projects/PhysProof/JOURNAL/events/1062/*.json; 13 files. Round 1 (10): strategy, discovery, code, insight, pattern, explain, connection, struggle, discovery, code; the first two were sent with --plg-conf 4 on a 0-100 scale (a mistake; they carry a low-confidence tag). Repair round (3, 08:22Z): discovery (base-failure count correction), explain at depth 1 (atlas/sync scope correction), pattern (counting units and reading a step's own code).",
   "commits": [
     "6f1c22ed1",
-    "c3d2c07a6"
-  ]
+    "c3d2c07a6",
+    "00703d08b"
+  ],
+  "corrections": [
+    {
+      "where": "commit 00703d08b message ('Run against the base script, 8 of its tests fail'); live-feed code events 2026-11-19T07:28:25Z ('on base 2bba46ffd 8 ...') and 07:31:31Z ('8 failures on base'); the round-1 structured summary ('8 of the 13 fail on the base script')",
+      "wrong": "8 of the 13 tests fail on base",
+      "right": "6 of the 13 test methods fail on base 2bba46ffd; unittest reports 8 failure records because test_each_node_death_reaches_layer4_and_exits_2 fails in all 3 of its subtests (exit127, sigkill, pass-then-1). Re-run in the repair round with the same result.",
+      "fixed_by": "this receipt (controls, checks, corrections), the repair commit's message, and a live-feed correction event. 00703d08b is already pushed and submitted and is not rewritten (no force-push)."
+    },
+    {
+      "where": "live-feed explain event 2026-11-19T07:30:52Z",
+      "wrong": "the deploy puts new site code live, checks it, then sends the data (sorry counts, the atlas, journals), and the fix lets that data still go out",
+      "right": "the post-Layer-2 sync is scripts/push-dashboard.sh (deploy-dashboard.sh:1288-1289), which sends the sorry/state data and the journals; its only atlas mention is a comment. The Proof Atlas KV writes run before the Worker switch (deploy-dashboard.sh:678-721, 'worker_ordering_check \"before the Atlas upload\"'), so they have already happened when Layer 2 runs; after Layer 2 the atlas is only hash-verified by Layer 4 (deploy-dashboard.sh:1386-1413). The fix restores the state/journal sync and the Layer 3 and Layer 4 checks, not an atlas upload.",
+      "fixed_by": "this receipt and a live-feed explain correction event."
+    }
+  ],
+  "integrator_notes": [
+    "tests/test-deploy-layer2-node-failure.py is not run by any make target (the Makefile is outside this claim). Suggested: add `python3 tests/test-deploy-layer2-node-failure.py` next to `python3 tests/deploy-verdict.py` in the test-dashboard target.",
+    "If the merge commit message restates the base-failure count, use '6 of the 13 tests fail on base (8 failure records, counting the 3 subtests of the through-verdict test)'."
+  ],
+  "repair_round": "2026-11-19: verifier findings (claims lens, all minor) addressed in this receipt; scripts/deploy-dashboard.sh and tests/test-deploy-layer2-node-failure.py unchanged from 00703d08b (hashes re-checked)."
 }
