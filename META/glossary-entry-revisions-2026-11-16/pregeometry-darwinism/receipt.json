@@ -1,0 +1,752 @@
+{
+ "task": "claude-gloss-rev-pregeometry-darwinism-2026-11-16",
+ "item": "gloss-rev-pregeometry-darwinism",
+ "author": "Claude Code worker (Opus 5.5)",
+ "session_id": "1062",
+ "branch": "claude/gloss-rev-pregeometry-darwinism-2026-11-16",
+ "base": "d1e7780fc2626629b561abfc788240c4de5af4c3",
+ "toolchain": "leanprover/lean4:v4.36.0-rc2",
+ "kind": "glossary entry revisions (JSON data and v2 review receipts; no Lean deliverable)",
+ "summary": {
+  "entries_revised": 6,
+  "ids": [
+   "myrheim-meyer-dimension",
+   "sprinkling",
+   "tensor-network",
+   "quantum-discord",
+   "spectrum-broadcast-structure",
+   "holographic-entropy"
+  ],
+  "v2_review_receipts": 6,
+  "changes_total": 14,
+  "changes_by_kind": {
+   "source-contradiction": 2,
+   "added-source": 5,
+   "reference-line": 6,
+   "editorial": 1
+  },
+  "match_terms_changed": 0,
+  "aliases_changed": 0,
+  "titles_changed": 0,
+  "validation_checks_passed": 24,
+  "validation_checks_total": 24,
+  "mutation_controls_rejected": 17,
+  "mutation_controls_total": 17,
+  "census_declarations": 35,
+  "census_pure_kernel": [
+   "PhysProof.FourQutritPerfectTensor.all_balanced_marginals",
+   "PhysProof.FourQutritPerfectTensor.scaledFlattening_unitary",
+   "PhysProof.HolographicEntropy.rt_subadditivity",
+   "PhysProof.MyrheimMeyerDimensionConsistency.ae_dimension_consistency",
+   "PhysProof.MyrheimMeyerDimensionConsistency.estimate",
+   "PhysProof.MyrheimMeyerDimensionConsistency.estimate_some_iff",
+   "PhysProof.PoissonMinkowskiCausalSet.retainedCausalSet",
+   "PhysProof.PoissonMinkowskiFiniteVolumeLaw.finiteVolume_count_law",
+   "PhysProof.PoissonMinkowskiFirstMoment.expected_mass",
+   "PhysProof.PoissonMinkowskiLocallyFinite.sampleMeasure_isLocallyFinite",
+   "PhysProof.PoissonMinkowskiLorentzLaw.countingMeasureLaw_lorentz",
+   "PhysProof.PoissonMinkowskiPoincareLaw.countingMeasureLaw_poincare",
+   "PhysProof.PoissonMinkowskiSimplicity.samplingLaw_ae_simple",
+   "PhysProof.Pregeometry.PoissonSpatial.countIn_iIndepFun_of_pairwise_disjoint",
+   "PhysProof.Pregeometry.PoissonSpatial.countIn_law",
+   "PhysProof.Pregeometry.PoissonSpatial.spatialLaw_ae_noCollisions",
+   "PhysProof.Pregeometry.myrheimMeyer_2d",
+   "PhysProof.Pregeometry.myrheimMeyer_2d_finite_poisson_bias",
+   "PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.bell_all_bases_control",
+   "PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.correlation_attained",
+   "PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.cq_zero_discord",
+   "PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.discord_bounds",
+   "PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.product_control",
+   "PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.exists_basis_sbs_iff",
+   "PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.ghz_every_basis_obstruction",
+   "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.arbitrary_state_sbs_approximation",
+   "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.arbitrary_state_sbs_iff",
+   "PhysProof.QuantumDarwinism.quantumDiscord_nonneg",
+   "PhysProof.QuantumDarwinism.sbs_characterization",
+   "PhysProof.ThreeQutritBulkEntropy.entropy_eq_min_generalizedCost",
+   "PhysProof.TwoPerfectTensorContraction.two_cut_entropy_identity"
+  ],
+  "census_placeholder_backed": {
+   "PhysProof.Pregeometry.myrheimMeyerDimension": [
+    "PhysProof.Pregeometry.MyrheimMeyerDimensionHolds.placeholder"
+   ],
+   "PhysProof.Pregeometry.sprinklingExpectedCount": [
+    "PhysProof.Pregeometry.SprinklingExpectedCountHolds.placeholder"
+   ],
+   "PhysProof.Pregeometry.trivialHaPPYCode": [
+    "PhysProof.Pregeometry.IsPerfectHaPPY.placeholder"
+   ],
+   "PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs": [
+    "PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs"
+   ]
+  },
+  "gate_dry_run": {
+   "hard_findings_before_after": [
+    0,
+    0
+   ],
+   "advisory_findings_before_after": [
+    353,
+    348
+   ],
+   "stale_reviews_renewed": [
+    "holographic-entropy",
+    "myrheim-meyer-dimension",
+    "quantum-discord",
+    "spectrum-broadcast-structure",
+    "sprinkling"
+   ]
+  },
+  "premise_verified": "Item premises checked at BASE: Sprinkling.lean declares MyrheimMeyerDimensionHolds opaque with axiom MyrheimMeyerDimensionHolds.placeholder, MyrheimMeyer2dHolds as a def and MyrheimMeyer2dHolds.placeholder as a theorem (opaque plus axiom at 1b243a5); estimate_some_iff forces 2 ≤ d; projectiveDiscord ranges over unitary bases of the first factor; StrongQDImpliesApproxSBS is opaque with axiom strong_qd_implies_approx_sbs; IsPerfectHaPPY is opaque with an axiom and HaPPYCode is used only in TensorNetwork.lean (and the MathLibDebt list). One scout premise was false: the suggested sprinkling wording said infinite volume and Lorentz covariance are missing, but PhysProof/Physics/QFT/FreeField/PoissonMinkowski* constructs both; the row names that family instead."
+ },
+ "entries": [
+  {
+   "id": "myrheim-meyer-dimension",
+   "title": "Myrheim-Meyer dimension",
+   "fragment": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/myrheim-meyer-dimension.json",
+   "review_receipt": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/myrheim-meyer-dimension.json",
+   "review_receipt_sha256": "fb6632043ad18ca68eecb730d04aca73579a62e842c62e9ec5ef0964d8963e2c",
+   "content_sha256": "4598f4e3cdaff80686376b7ca3dc9c833fbe90aba2536c3d45660613f269e040",
+   "replaces_base_content_sha256": "b211ab4df133c84d55b418a7cd66544a136dcd62c4214c5246123f622696a685",
+   "base_review_status_at_base": "stale",
+   "match_terms_unchanged": [
+    "Myrheim-Meyer dimension",
+    "Myrheim-Meyer estimator"
+   ],
+   "bound_local_sources": [
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerGammaRatio.lean",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerStrongLaw.lean",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerDiamondTransport.lean",
+    "PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean"
+   ],
+   "popup_chars": 1547,
+   "changes": [
+    {
+     "kind": "source-contradiction",
+     "old": "PhysProof’s two named dimension results are opaque placeholder axioms, with no implemented estimator or convergence statement in their types. Fluctuations and manifold assumptions remain essential.</p>",
+     "new": "PhysProof’s generic-dimension statement <code>MyrheimMeyerDimensionHolds</code> remains an opaque placeholder asserted by axiom. The 1+1-dimensional <code>myrheimMeyer_2d</code> is instead a proved concrete statement for every nondegenerate causal diamond: comparable-pair probability 1/2, mean ordering fraction 1/2 for N ≥ 2 iid uniform points, mean related-pair count r²/4 for a Poisson sample of mean size r, and mean fraction 1/2 given at least two points but below 1/2 unconditionally.</p>\n<p class=\"entry-scope\">The implemented <code>estimate</code> clips a positive observed R/N² at 1/4 before inverting the Gamma formula, so it never reports d &lt; 2; a nonpositive ratio returns no estimate. Along an iid uniform stream of points in a 2D diamond, its estimates converge almost surely to 2 (<code>ae_dimension_consistency</code>). No sampling law for the ordering fraction, and no estimator consistency, is proved for d &gt; 2. Fluctuations and manifold assumptions remain essential.</p>",
+     "reason": "At BASE only MyrheimMeyerDimensionHolds is opaque with an axiom; MyrheimMeyer2dHolds is a def proved by MyrheimMeyer2dHolds.placeholder (a theorem), and estimate plus its almost-sure 2D consistency are implemented in MyrheimMeyerDimensionConsistency.lean."
+    },
+    {
+     "kind": "reference-line",
+     "old": "Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>",
+     "new": "Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>, <code>PhysProof/Foundations/Pregeometry/MyrheimMeyerDimensionConsistency.lean</code>, <code>PhysProof/Foundations/Pregeometry/MyrheimMeyerPoisson.lean</code>",
+     "reason": "Names the two sources of the new sentences in the visible source line."
+    }
+   ]
+  },
+  {
+   "id": "sprinkling",
+   "title": "causal set sprinkling",
+   "fragment": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/sprinkling.json",
+   "review_receipt": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/sprinkling.json",
+   "review_receipt_sha256": "563cb2cef646d6881f745564a8bfb3d50ab5382ffb0e0d8658bb2305e9df3f66",
+   "content_sha256": "79eda8d42a48c9216ffe18c223ee16b95b2b9b7f48d566c710372f536c8a1986",
+   "replaces_base_content_sha256": "128c5c00cb3c9b8e9d240852641a283adba4f783618dd3e81652be6c9cf0f32f",
+   "base_review_status_at_base": "stale",
+   "match_terms_unchanged": [
+    "causal set sprinkling",
+    "Poisson sprinkling"
+   ],
+   "bound_local_sources": [
+    "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatial.lean",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialLaw.lean",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialFiniteIndependence.lean",
+    "PhysProof/Foundations/Pregeometry/PoissonSpatialNoncollision.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLocallyFinite.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFirstMoment.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiFiniteVolumeLaw.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiLorentzLaw.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiSimplicity.lean",
+    "PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean"
+   ],
+   "popup_chars": 1526,
+   "changes": [
+    {
+     "kind": "added-source",
+     "old": "the expected-count claim remains an opaque placeholder.</p>",
+     "new": "the expected-count claim remains an opaque placeholder.</p>\n<p class=\"entry-scope\">Actual Poisson constructions are separate. The finite-volume sample of the PoissonSpatial modules draws a Poisson number of iid positions from a probability law: each measurable region’s count is Poisson, counts in finitely many disjoint regions are independent, and positions are almost surely distinct for an atomless law. On four-dimensional Minkowski coordinates, the PoissonMinkowski modules build a locally finite Poisson random measure with mean count density times four-volume on every measurable region and a law invariant under the restricted Poincaré group; its points are almost surely distinct, and for every sample the retained points form a countable locally finite causal set. Neither instantiates the finite Sprinkling record; curved manifolds and a probability law on abstract causal sets are not covered.</p>",
+     "reason": "The unchanged scope paragraph correctly describes the finite Sprinkling record, but read as a whole the entry implied that PhysProof has no Poisson law at all; two separate actual Poisson constructions exist at BASE."
+    },
+    {
+     "kind": "reference-line",
+     "old": "Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>",
+     "new": "Source review: <code>PhysProof/Foundations/Pregeometry/Sprinkling.lean</code>, <code>PhysProof/Foundations/Pregeometry/PoissonSpatial.lean</code>, <code>PhysProof/Physics/QFT/FreeField/PoissonMinkowskiPoincareLaw.lean</code>, <code>PhysProof/Physics/QFT/FreeField/PoissonMinkowskiCausalSet.lean</code>",
+     "reason": "Names representative sources of the new paragraph in the visible source line."
+    }
+   ]
+  },
+  {
+   "id": "tensor-network",
+   "title": "tensor network (MERA / HaPPY)",
+   "fragment": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/tensor-network.json",
+   "review_receipt": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/tensor-network.json",
+   "review_receipt_sha256": "45c344d0597375fdd4aaaa23fdfef7bbbcd5d2484755dfb0b777ff8f5784c133",
+   "content_sha256": "dbbfc747dc34daa3d26442ce14543e084c2f17e0b50f901a0e8b41ff6ddfbc2a",
+   "replaces_base_content_sha256": "6c503398429cce25424aca531abaa5223cab616cc3ce20ee048bce2297ba0ce6",
+   "base_review_status_at_base": "fresh",
+   "match_terms_unchanged": [
+    "tensor network",
+    "tensor networks",
+    "MERA",
+    "HaPPY code"
+   ],
+   "bound_local_sources": [
+    "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+    "PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean",
+    "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean"
+   ],
+   "popup_chars": 1316,
+   "changes": [
+    {
+     "kind": "added-source",
+     "old": "These structures alone do not derive a physical spacetime geometry or an entanglement-area law.</p>",
+     "new": "These structures alone do not derive a physical spacetime geometry or an entanglement-area law.</p>\n<p class=\"entry-scope\">Explicit finite tensors are built separately. <code>FourQutritPerfectTensor</code> is the four-qutrit state with amplitude 1/3 on the nine words (i, j, i+j, i+2j) over ℤ/3: every two-site marginal is maximally mixed and each balanced flattening, rescaled by 3, is unitary. <code>TwoPerfectTensorContraction</code> contracts two copies along one qutrit bond into a normalized six-qutrit boundary state; for two specified boundary regions its entropy, computed from actual partial traces, equals the graph min-cut times log 3. Neither builds a <code>HaPPYCode</code> or discharges <code>IsPerfectHaPPY</code>, and they prove no tiling or general network theorem.</p>",
+     "reason": "The unchanged paragraph is true of the TensorNetwork and HaPPYCode records, but the entry read as if PhysProof had no explicit tensor or contraction; FourQutritPerfectTensor and TwoPerfectTensorContraction construct both."
+    },
+    {
+     "kind": "reference-line",
+     "old": "Source review: <code>PhysProof/Foundations/Pregeometry/TensorNetwork.lean</code>",
+     "new": "Source review: <code>PhysProof/Foundations/Pregeometry/TensorNetwork.lean</code>, <code>PhysProof/Foundations/Pregeometry/FourQutritPerfectTensor.lean</code>, <code>PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean</code>",
+     "reason": "Names the two sources of the new paragraph in the visible source line."
+    }
+   ]
+  },
+  {
+   "id": "quantum-discord",
+   "title": "Quantum discord",
+   "fragment": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/quantum-discord.json",
+   "review_receipt": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/quantum-discord.json",
+   "review_receipt_sha256": "0cf63682618b39e42a3bcc36a00527295e63933d9564b7ff9e29ac76a5d968f1",
+   "content_sha256": "72930dadad99e62e0f36a0b08161cb8a5088485c5cc21818a0f5f823d6b42c9a",
+   "replaces_base_content_sha256": "9979c1af274a9640229b05fd093e15579aec729fe62b08450f5742463186c4b9",
+   "base_review_status_at_base": "stale",
+   "match_terms_unchanged": [
+    "quantum discord"
+   ],
+   "bound_local_sources": [
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean"
+   ],
+   "popup_chars": 1322,
+   "changes": [
+    {
+     "kind": "source-contradiction",
+     "old": "PhysProof’s current quantumDiscord is a different proxy",
+     "new": "PhysProof’s original quantumDiscord is a different proxy",
+     "reason": "'current' implied it is the only discord in PhysProof; FiniteQuantumProjectiveDiscord.lean now defines the optimized projectiveDiscord. 'original' is the word the new module's header uses for the unchanged interface."
+    },
+    {
+     "kind": "added-source",
+     "old": "does not by itself establish a spectrum broadcast structure.</p>",
+     "new": "does not by itself establish a spectrum broadcast structure.</p>\n<p class=\"entry-scope\">The separate <code>projectiveDiscord</code> (FiniteQuantumProjectiveDiscord.lean) is the optimized one-sided quantity for finite density matrices: mutual information minus the largest mutual information that survives a complete rank-one projective measurement of the first factor, the optimum over all unitary bases being attained. It lies between zero and the mutual information, vanishes on product states and on states classical on the measured factor, and equals log 2 (natural log) for a Bell pair. General POVMs are not optimized over, and the original proxy is unchanged.</p>",
+     "reason": "Names the optimized projective discord and its scope limit (projective, first factor)."
+    },
+    {
+     "kind": "reference-line",
+     "old": "Source: https://arxiv.org/html/quant-ph/0105072v3</a></p>",
+     "new": "Source: https://arxiv.org/html/quant-ph/0105072v3</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/d1e7780fc2626629b561abfc788240c4de5af4c3/item/PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/QuantumDarwinism/FiniteQuantumProjectiveDiscord.lean</a></p>",
+     "reason": "Adds a source link in the entry's existing link style, pinned to BASE, which sourcehut/main contains."
+    }
+   ]
+  },
+  {
+   "id": "spectrum-broadcast-structure",
+   "title": "Spectrum broadcast structure (SBS)",
+   "fragment": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/spectrum-broadcast-structure.json",
+   "review_receipt": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/spectrum-broadcast-structure.json",
+   "review_receipt_sha256": "0e8556bbd18cfb57c97ca1ba8cf61d6b4382c1f27d736b7067fd727a282c474d",
+   "content_sha256": "c6ba95fb779ce0a56a0c60e41c9d3a37954d2aa553372dc3deb9f7abb1f2a5db",
+   "replaces_base_content_sha256": "813ffd09e50fe5b21f8933d57192042a12a4b3c600885babcf767962e03ae7e8",
+   "base_review_status_at_base": "stale",
+   "match_terms_unchanged": [
+    "spectrum broadcast structure",
+    "SBS"
+   ],
+   "bound_local_sources": [
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastDiagonalCriterion.lean",
+    "PhysProof/Foundations/QuantumDarwinism/FiniteQuantumHolevoSaturation.lean",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastQuantumCriterion.lean",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastConditionalIndependence.lean",
+    "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean"
+   ],
+   "popup_chars": 1461,
+   "changes": [
+    {
+     "kind": "added-source",
+     "old": "no universal ranking of all objectivity formalisms is asserted.</p>",
+     "new": "no universal ranking of all objectivity formalisms is asserted.</p>\n<p class=\"entry-scope\">PhysProof’s <code>SpectrumBroadcastStructure</code> record stores pointer states, weights and orthogonal fragment records but no joint state, and <code>sbs_characterization</code> only returns its orthogonality field. Separate finite modules treat three fragments in a fixed pointer basis: a state has this form there (<code>FixedPointerSBS3</code>) exactly when it has no pointer coherence, each fragment’s records carry the full pointer information, and the pointer-conditioned fragments have zero total correlation (<code>arbitrary_state_sbs_iff</code>). Under saturated local records, a trace-distance bound to an explicit SBS state and a criterion for SBS in some basis (<code>exists_basis_sbs_iff</code>) follow; a GHZ-type state has perfect local records but no SBS in any basis. The Le–Olaya-Castro approximate converse remains the opaque placeholder <code>StrongQDImpliesApproxSBS</code>, asserted by axiom.</p>",
+     "reason": "The entry said nothing about what PhysProof formalizes; the record is accessor-level, finite three-fragment criteria are proved separately, and the approximate converse is an opaque placeholder with an axiom."
+    },
+    {
+     "kind": "reference-line",
+     "old": "<p>Source: <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean</code></p>",
+     "new": "<p>Source: <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean</code>, <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastPointerDephasing.lean</code>, <code>PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcastCommonPointer.lean</code></p>",
+     "reason": "Names the sources of the new criteria in the visible source line."
+    }
+   ]
+  },
+  {
+   "id": "holographic-entropy",
+   "title": "Ryu-Takayanagi / holographic entropy",
+   "fragment": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/holographic-entropy.json",
+   "review_receipt": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/holographic-entropy.json",
+   "review_receipt_sha256": "a88d2a962c57cd4cf01bfd73e3447afadce4db653c715d68db8423ad4e35dc13",
+   "content_sha256": "48bb28e6d442ffcbf56fac2cfcf076f2e533661e7c0f17c7d92fe0e4aee7836c",
+   "replaces_base_content_sha256": "cee927aa25cfbbd13619b6eed1cfeab7e1f2727feabbebe4ac7ca0a5a7b4f34a",
+   "base_review_status_at_base": "stale",
+   "match_terms_unchanged": [
+    "Ryu-Takayanagi",
+    "holographic entropy"
+   ],
+   "bound_local_sources": [
+    "PhysProof/Targets/HolographicEntropy.lean",
+    "PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean",
+    "PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean"
+   ],
+   "popup_chars": 1345,
+   "changes": [
+    {
+     "kind": "editorial",
+     "old": "real area by4G.",
+     "new": "real area by 4G.",
+     "reason": "Missing space."
+    },
+    {
+     "kind": "added-source",
+     "old": "calculate a boundary density matrix or prove AdS/CFT.</p>",
+     "new": "calculate a boundary density matrix or prove AdS/CFT.</p>\n<p class=\"entry-scope\">Separate finite qutrit codes compute boundary entropies from actual partial traces and prove they equal minimal cut costs on small fixed graphs: two contracted four-qutrit perfect tensors for two boundary regions (<code>two_cut_entropy_identity</code>), and a three-qutrit code whose cut cost adds the logical state’s entropy when the cut encloses the bulk vertex, for all eight boundary regions (<code>entropy_eq_min_generalizedCost</code>). These are finite instances, not a general RT theorem.</p>",
+     "reason": "Optional item: finite-code entropy/min-cut identities from actual partial traces exist and are cited as instances, not as a general RT theorem."
+    },
+    {
+     "kind": "reference-line",
+     "old": "Source review: <code>PhysProof/Targets/HolographicEntropy.lean</code>",
+     "new": "Source review: <code>PhysProof/Targets/HolographicEntropy.lean</code>, <code>PhysProof/Foundations/Pregeometry/TwoPerfectTensorContraction.lean</code>, <code>PhysProof/Foundations/Pregeometry/ThreeQutritBulkEntropy.lean</code>",
+     "reason": "Names the two sources of the new paragraph in the visible source line."
+    }
+   ]
+  }
+ ],
+ "files": [
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/author-entries.py",
+   "sha256": "d8a9c231d944ec9ef7b8ceb4e6a83eaaf2a4dffea70d2aa00f07bf90352b76a2",
+   "lines": 588
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/holographic-entropy.json",
+   "sha256": "a232495b65deaf5037ff746cdce5d7ca7aed7497a84184761f2aecbcaf4e032f",
+   "lines": 55
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/myrheim-meyer-dimension.json",
+   "sha256": "20372dfd723618ed3477ea78144a7f04129b241f2d2178ec7797407938b0c018",
+   "lines": 79
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/quantum-discord.json",
+   "sha256": "5c6d36b8f5620418f9acf96e370dea2c1676019b32280276f15bcf064f58a7f4",
+   "lines": 48
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/spectrum-broadcast-structure.json",
+   "sha256": "4c62152736b8d67186eec435dfc65ae7df5ba71a676087b84fec0438392ca986",
+   "lines": 79
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/sprinkling.json",
+   "sha256": "3a3aab9ca8cdc896aae09c5c86f6786865f557e9f99ab6c6156768119ab9472c",
+   "lines": 109
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/entries/tensor-network.json",
+   "sha256": "22c521d4a1e6c221469a744a4787dd85bd8ce78ce5ef78b40e5db852804a74fe",
+   "lines": 57
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/gate-dry-run.json",
+   "sha256": "66b055b828b5d6f86dd89dea7a77e07f9805294d39347658be2f920823739498",
+   "lines": 54
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/gate-dry-run.py",
+   "sha256": "af1f9f290be4b2c09a7fa25daccd42dc34981dbe44216e9506bd976f7bb7ea5b",
+   "lines": 118
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/holographic-entropy.json",
+   "sha256": "a88d2a962c57cd4cf01bfd73e3447afadce4db653c715d68db8423ad4e35dc13",
+   "lines": 102
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/myrheim-meyer-dimension.json",
+   "sha256": "fb6632043ad18ca68eecb730d04aca73579a62e842c62e9ec5ef0964d8963e2c",
+   "lines": 132
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/quantum-discord.json",
+   "sha256": "0cf63682618b39e42a3bcc36a00527295e63933d9564b7ff9e29ac76a5d968f1",
+   "lines": 92
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/spectrum-broadcast-structure.json",
+   "sha256": "0e8556bbd18cfb57c97ca1ba8cf61d6b4382c1f27d736b7067fd727a282c474d",
+   "lines": 132
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/sprinkling.json",
+   "sha256": "563cb2cef646d6881f745564a8bfb3d50ab5382ffb0e0d8658bb2305e9df3f66",
+   "lines": 177
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/reviews/tensor-network.json",
+   "sha256": "45c344d0597375fdd4aaaa23fdfef7bbbcd5d2484755dfb0b777ff8f5784c133",
+   "lines": 98
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/validate-fragments.py",
+   "sha256": "b470fd507d5d711687f5ba31a8b2c534101607d62952c5e1afb485ae9be22ad6",
+   "lines": 578
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/validation.json",
+   "sha256": "b3221a21e02d069754802ee4f4dc9e47e653ce68bd7c300f2cbb28f4626f7c6c",
+   "lines": 546
+  },
+  {
+   "path": "META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/write-receipt.py",
+   "sha256": "50de3db859cf7dd76fa68139b4c7f358a02923d4951ed591a9a7b83862edced5",
+   "lines": 188
+  }
+ ],
+ "checks": [
+  {
+   "command": "python3 META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/author-entries.py",
+   "exit_code": 0,
+   "output_tail": "myrheim-meyer-dimension 4598f4e3cdaf fb6632043ad1\nsprinkling 79eda8d42a48 563cb2cef646\ntensor-network dbbfc747dc34 45c344d05973\nquantum-discord 72930dadad99 0cf63682618b\nspectrum-broadcast-structure c6ba95fb779c 0e8556bbd18c\nholographic-entropy 48bb28e6d442 a88d2a962c57\n(id, content fingerprint, receipt sha256 prefixes; regeneration left the committed rows byte-identical)"
+  },
+  {
+   "command": "python3 META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/validate-fragments.py --main /home/mischa/projects/PhysProof",
+   "exit_code": 0,
+   "output_tail": "{\n \"failures\": [],\n \"checks\": { ...\nchecks 24/24 ok; controls rejected 17/17 (full report: validation.json)"
+  },
+  {
+   "command": "python3 META/glossary-entry-revisions-2026-11-16/pregeometry-darwinism/gate-dry-run.py .scratch-work/gate-root",
+   "exit_code": 0,
+   "output_tail": "baseline: glossary coverage gap: 0 hard; 353 advisory (source/concept review); merged: glossary coverage gap: 0 hard; 348 advisory (source/concept review); evidence-bound 285 -> 290; semantic: All glossary files pass semantic-link check; build: Glossary: 637 shared entries; 7 classifier categories; HTML, palette and documentation generated; other rows changed: []"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gloss-rev-pregeometry-darwinism-2026-11-16 .scratch-work/GlossaryClaimAxiomCensus.lean",
+   "exit_code": 0,
+   "output_tail": " Quot.sound]\n'PhysProof.HolographicEntropy.rt_subadditivity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PhysProof.ThreeQutritBulkEntropy.entropy_eq_min_generalizedCost' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nexit=0 seconds=3"
+  },
+  {
+   "command": "/home/mischa/projects/PhysProof-scratch/loop-2026-11-15/lean-check.sh /home/mischa/projects/PhysProof-worktrees/claude-gloss-rev-pregeometry-darwinism-2026-11-16 .scratch-work/GlossaryPlaceholderDefeqControl.lean",
+   "exit_code": 1,
+   "output_tail": ".scratch-work/GlossaryPlaceholderDefeqControl.lean:8:49: error: Type mismatch\n  rfl\nhas type\n  ?m.3 = ?m.3\nbut is expected to have type\n  PhysProof.Pregeometry.MyrheimMeyerDimensionHolds = PhysProof.Pregeometry.MyrheimMeyer2dHolds\nexit=1 seconds=2\n(expected failure: negative control)"
+  }
+ ],
+ "axioms": {
+  "PhysProof.Pregeometry.myrheimMeyer_2d": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Pregeometry.myrheimMeyer_2d_finite_poisson_bias": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Pregeometry.myrheimMeyerDimension": [
+   "PhysProof.Pregeometry.MyrheimMeyerDimensionHolds.placeholder"
+  ],
+  "PhysProof.MyrheimMeyerDimensionConsistency.estimate": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MyrheimMeyerDimensionConsistency.estimate_some_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.MyrheimMeyerDimensionConsistency.ae_dimension_consistency": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Pregeometry.sprinklingExpectedCount": [
+   "PhysProof.Pregeometry.SprinklingExpectedCountHolds.placeholder"
+  ],
+  "PhysProof.Pregeometry.PoissonSpatial.countIn_law": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Pregeometry.PoissonSpatial.countIn_iIndepFun_of_pairwise_disjoint": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Pregeometry.PoissonSpatial.spatialLaw_ae_noCollisions": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.PoissonMinkowskiLocallyFinite.sampleMeasure_isLocallyFinite": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.PoissonMinkowskiFirstMoment.expected_mass": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.PoissonMinkowskiFiniteVolumeLaw.finiteVolume_count_law": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.PoissonMinkowskiLorentzLaw.countingMeasureLaw_lorentz": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.PoissonMinkowskiPoincareLaw.countingMeasureLaw_poincare": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.PoissonMinkowskiSimplicity.samplingLaw_ae_simple": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.PoissonMinkowskiCausalSet.retainedCausalSet": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.Pregeometry.trivialHaPPYCode": [
+   "PhysProof.Pregeometry.IsPerfectHaPPY.placeholder"
+  ],
+  "PhysProof.FourQutritPerfectTensor.all_balanced_marginals": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.FourQutritPerfectTensor.scaledFlattening_unitary": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.TwoPerfectTensorContraction.two_cut_entropy_identity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QuantumDarwinism.quantumDiscord_nonneg": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.correlation_attained": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.discord_bounds": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.product_control": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.cq_zero_discord": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.bell_all_bases_control": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QuantumDarwinism.sbs_characterization": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs": [
+   "PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs"
+  ],
+  "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.arbitrary_state_sbs_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.arbitrary_state_sbs_approximation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.exists_basis_sbs_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.ghz_every_basis_obstruction": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.HolographicEntropy.rt_subadditivity": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "PhysProof.ThreeQutritBulkEntropy.entropy_eq_min_generalizedCost": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "controls": [
+  {
+   "name": "wording-mutant: myrheim placeholder 'remains ... asserted by axiom' -> 'is proved' after review",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "contradiction-reinsertion-mutant: myrheim row reintroduces the BASE claim",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "matching-mutant: add 'broadcast structure' to spectrum-broadcast-structure",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "change-log-mutant: omit holographic-entropy's editorial 'by 4G' change from its log",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "premise-instrument-mutant: Sprinkling.lean with MyrheimMeyer2dHolds re-declared opaque plus axiom",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "guard-mutant: call the placeholder-backed myrheimMeyerDimension proved",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "declaration-mutant: cite nonexistent ae_dimension_consistency_four",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "unbound-mention-mutant: drop every PoissonMinkowski snapshot from sprinkling",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "negative-claim-instrument-mutant: a synthetic 4D causalFraction module outside the allowed set",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "sprinkling-value-instrument-mutant: the pattern sees a constructed Sprinkling value",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "cross-reference-mutant: link tensor-network to the absent id #perfect-tensor",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "link-mutant: pin the projectiveDiscord link to a nonexistent revision",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "receipt-tamper-mutant: myrheim receipt disposition edited after hashing (clean copy first)",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "source-drift-mutant: append a comment to MyrheimMeyerDimensionConsistency.lean",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "semantic-mutant: 'mass gap' linked to #spectral-gap",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "length-mutant: repeat sprinkling's new scope paragraph (popup must exceed the base maximum)",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "markup-mutant: remove quantum-discord's entry-definition paragraph",
+   "kind": "mutation (validate-fragments.py)",
+   "expected": "rejected",
+   "observed": "rejected"
+  },
+  {
+   "name": "lean-negative-control: MyrheimMeyerDimensionHolds = MyrheimMeyer2dHolds := rfl",
+   "kind": "Lean elaboration (scratch, .scratch-work/GlossaryPlaceholderDefeqControl.lean)",
+   "expected": "elaboration error: the opaque generic-dimension placeholder is not definitionally the proved 2D specification",
+   "observed": ".scratch-work/GlossaryPlaceholderDefeqControl.lean:8:49: error: Type mismatch\n  rfl\nhas type\n  ?m.3 = ?m.3\nbut is expected to have type\n  PhysProof.Pregeometry.MyrheimMeyerDimensionHolds = PhysProof.Pregeometry.MyrheimMeyer2dHolds\nexit=1 seconds=2",
+   "scope_note": "Shows only definitional distinctness of the two Props; it is not a proof that they are propositionally different, and the receipt does not claim that."
+  }
+ ],
+ "census_source": "import PhysProof.Foundations.Pregeometry.Sprinkling\nimport PhysProof.Foundations.Pregeometry.MyrheimMeyerDimensionConsistency\nimport PhysProof.Foundations.Pregeometry.PoissonSpatialLaw\nimport PhysProof.Foundations.Pregeometry.PoissonSpatialFiniteIndependence\nimport PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision\nimport PhysProof.Foundations.Pregeometry.TensorNetwork\nimport PhysProof.Foundations.Pregeometry.TwoPerfectTensorContraction\nimport PhysProof.Foundations.Pregeometry.ThreeQutritBulkEntropy\nimport PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord\nimport PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast\nimport PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer\nimport PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw\nimport PhysProof.Physics.QFT.FreeField.PoissonMinkowskiLorentzLaw\nimport PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFirstMoment\nimport PhysProof.Physics.QFT.FreeField.PoissonMinkowskiSimplicity\nimport PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet\nimport PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw\nimport PhysProof.Targets.HolographicEntropy\n\n/-! Scratch census (not a deliverable): the axiom closure of every declaration the\nrevised glossary rows call proved, and of the placeholders they call axioms. -/\n\n-- myrheim-meyer-dimension\n#print axioms PhysProof.Pregeometry.myrheimMeyer_2d\n#print axioms PhysProof.Pregeometry.myrheimMeyer_2d_finite_poisson_bias\n#print axioms PhysProof.Pregeometry.myrheimMeyerDimension\n#print axioms PhysProof.MyrheimMeyerDimensionConsistency.estimate\n#print axioms PhysProof.MyrheimMeyerDimensionConsistency.estimate_some_iff\n#print axioms PhysProof.MyrheimMeyerDimensionConsistency.ae_dimension_consistency\n-- sprinkling\n#print axioms PhysProof.Pregeometry.sprinklingExpectedCount\n#print axioms PhysProof.Pregeometry.PoissonSpatial.countIn_law\n#print axioms PhysProof.Pregeometry.PoissonSpatial.countIn_iIndepFun_of_pairwise_disjoint\n#print axioms PhysProof.Pregeometry.PoissonSpatial.spatialLaw_ae_noCollisions\n#print axioms PhysProof.PoissonMinkowskiLocallyFinite.sampleMeasure_isLocallyFinite\n#print axioms PhysProof.PoissonMinkowskiFirstMoment.expected_mass\n#print axioms PhysProof.PoissonMinkowskiFiniteVolumeLaw.finiteVolume_count_law\n#print axioms PhysProof.PoissonMinkowskiLorentzLaw.countingMeasureLaw_lorentz\n#print axioms PhysProof.PoissonMinkowskiPoincareLaw.countingMeasureLaw_poincare\n#print axioms PhysProof.PoissonMinkowskiSimplicity.samplingLaw_ae_simple\n#print axioms PhysProof.PoissonMinkowskiCausalSet.retainedCausalSet\n-- tensor-network\n#print axioms PhysProof.Pregeometry.trivialHaPPYCode\n#print axioms PhysProof.FourQutritPerfectTensor.all_balanced_marginals\n#print axioms PhysProof.FourQutritPerfectTensor.scaledFlattening_unitary\n#print axioms PhysProof.TwoPerfectTensorContraction.two_cut_entropy_identity\n-- quantum-discord\n#print axioms PhysProof.QuantumDarwinism.quantumDiscord_nonneg\n#print axioms PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.correlation_attained\n#print axioms PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.discord_bounds\n#print axioms PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.product_control\n#print axioms PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.cq_zero_discord\n#print axioms PhysProof.QuantumDarwinism.FiniteQuantumProjectiveDiscord.bell_all_bases_control\n-- spectrum-broadcast-structure\n#print axioms PhysProof.QuantumDarwinism.sbs_characterization\n#print axioms PhysProof.QuantumDarwinism.strong_qd_implies_approx_sbs\n#print axioms PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.arbitrary_state_sbs_iff\n#print axioms PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.arbitrary_state_sbs_approximation\n#print axioms PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.exists_basis_sbs_iff\n#print axioms PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.ghz_every_basis_obstruction\n-- holographic-entropy\n#print axioms PhysProof.HolographicEntropy.rt_subadditivity\n#print axioms PhysProof.ThreeQutritBulkEntropy.entropy_eq_min_generalizedCost\n",
+ "declarations": [],
+ "root_import": null,
+ "limitations": [
+  "No Lean deliverable: the package changes glossary data only; nothing is added to PhysProof.lean.",
+  "Source review, not verification: the rows were checked against declarations, docstrings and module headers at d1e7780fc; purity of cited results rests on the scratch #print axioms census against the main checkout's build (lean-check.sh, sound only while main's oleans match d1e7780fc) and on in-source assert_pure_kernel guards. sbs_characterization has no in-source guard; its purity is from the census only.",
+  "External citations (arXiv 1903.11544, 1306.2164, quant-ph/0105072v3, 1312.6588v2, hep-th/0603001) are carried forward from the 2026-10-11 receipts with their original access date and were not re-fetched; the general-concept sentences they support are unchanged.",
+  "Negative statements are scoped: 'No sampling law for the ordering fraction, and no estimator consistency, is proved for d > 2' rests on a BASE grep whose allowed hits include two Validation tests that evaluate closed-form values; the sprinkling row says curved manifolds and a law on abstract causal sets are not covered by the two named constructions, not that they are absent project-wide.",
+  "'Under saturated local records' in the SBS row summarizes two different hypotheses (LocalInformationSaturation for the trace-distance bound, OriginalLocalSaturation for exists_basis_sbs_iff); the review receipt records both.",
+  "Observation not acted on: SpectrumBroadcast.lean's 2026-08-06 audit note says the original quantumDiscord is zero for every state; the quantum-discord row's existing wording does not contradict it and was left as is.",
+  "The tensor-network BASE review was still fresh at BASE; this revision replaces it because of scope drift, not staleness. The other five BASE reviews were stale (a bound source had changed).",
+  "The quantum-discord row keeps its 1b243a5-pinned SpectrumBroadcast.lean link (only an import line and the REFERENCES block changed since) and adds a d1e7780fc-pinned link that sourcehut/main contains per the local remote-tracking ref; the live sourcehut page was not fetched.",
+  "Popup lengths 1316-1547 characters are within the BASE maximum (1720) but two rows exceed the BASE p99 (1500)."
+ ],
+ "uncertainty": "Low for the contradiction fix (declaration forms are mechanical and census-confirmed). Moderate for paraphrase precision in the new scope paragraphs (e.g. 'carry the full pointer information', 'restricted Poincaré group' for PoincareGroup := MinkowskiSpace × RestrictedLorentzGroup), which a reader-level review could tighten. Concurrent glossary packages were checked for overlapping ids at submission time only.",
+ "events_emitted": 10
+}
